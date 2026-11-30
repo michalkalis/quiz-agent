@@ -72,7 +72,7 @@ struct HomeViewStateContractTests {
             // Session settings — where difficulty / language / round length /
             // categories are chosen before starting (TestFlight build 90: one
             // settings list under the deck, was three pills).
-            for id in ["home-language-menu", "home-difficulty-menu", "home.questionCount", "home.categories.chooseSeveral"] {
+            for id in ["home-language-menu", "home-difficulty-menu", "home.playStyle", "home.categories.chooseSeveral"] {
                 #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: id) }
             }
 

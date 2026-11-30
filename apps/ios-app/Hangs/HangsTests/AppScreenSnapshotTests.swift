@@ -63,6 +63,9 @@ enum AppScreen: String, CaseIterable {
     case homeFamily46, homeFamily79, homeFamily1012, familyBandSheet
     /// "No sound" (founder 2026-11-22): Home with the switch on, a silent question.
     case homeSilent, questionSilent, questionSilentMCQ
+    /// #253: the start setup's three questions (and the sound after "With
+    /// kids", one dot fewer), and the Home "How you play" sheet.
+    case setupWho, setupPace, setupSound, setupKidsSound, homePlayStyleSheet, homePlayStyleSheetKids
 
     /// Settings is a long scroll view; a device-height frame would freeze only its
     /// first screenful, so it renders on a tall canvas instead — tall enough for

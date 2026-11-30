@@ -1,9 +1,7 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-
-    },
+    "" : {},
     "\"Repeat\" and \"next\" work while the question is read, on the iPhone speaker or a hands-free call route. The question then plays at call volume" : {
       "localizations" : {
         "cs" : {
@@ -9243,29 +9241,6 @@
         }
       }
     },
-    "Mode" : {
-      "comment" : "#236 family mode „S deťmi“: name of the Home switch Quiz | With kids (VoiceOver)",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Režim"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Režim"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Режим"
-          }
-        }
-      }
-    },
     "More" : {
       "localizations" : {
         "cs" : {
@@ -12861,52 +12836,6 @@
         }
       }
     },
-    "Quick game" : {
-      "comment" : "Home game mode option: right or wrong only, no explanation",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rychlá hra"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rýchla hra"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Швидка гра"
-          }
-        }
-      }
-    },
-    "Only right or wrong, your score at the end" : {
-      "comment" : "Home game mode menu: what the quick game shows",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jen správně, nebo špatně, skóre na konci"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Len správne alebo nesprávne, skóre na konci"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Лише правильно чи ні, рахунок у кінці"
-          }
-        }
-      }
-    },
     "With explanations" : {
       "comment" : "Home game mode option: each answer shows its explanation and source",
       "localizations" : {
@@ -12930,29 +12859,6 @@
         }
       }
     },
-    "Every answer with an explanation and its source" : {
-      "comment" : "Home game mode menu: what the explained game shows",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ke každé odpovědi vysvětlení a zdroj"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ku každej odpovedi vysvetlenie a zdroj"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "До кожної відповіді пояснення і джерело"
-          }
-        }
-      }
-    },
     "Sound mode" : {
       "comment" : "Home: row that picks audio game or text game",
       "localizations" : {
@@ -12972,98 +12878,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Режим звуку"
-          }
-        }
-      }
-    },
-    "Audio game" : {
-      "comment" : "Home sound mode option: questions read aloud, answers by voice",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Audio hra"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Audio hra"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Аудіогра"
-          }
-        }
-      }
-    },
-    "Questions read aloud, you answer by voice" : {
-      "comment" : "Home sound mode menu: what the audio game does",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otázky zní nahlas, odpovídáš hlasem"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otázky znejú nahlas, odpovedáš hlasom"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Питання звучать уголос, відповідаєш голосом"
-          }
-        }
-      }
-    },
-    "Text game" : {
-      "comment" : "Home sound mode option: no sound, the player reads and types or taps",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Písemná hra"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Písomná hra"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Текстова гра"
-          }
-        }
-      }
-    },
-    "No sound: read the questions, type or pick the answer" : {
-      "comment" : "Home sound mode menu: what the text game does",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bez zvuku: otázky čteš, odpověď napíšeš nebo vybereš"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bez zvuku: otázky čítaš, odpoveď napíšeš alebo vyberieš"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Без звуку: читаєш питання, відповідь пишеш або обираєш"
           }
         }
       }
@@ -13248,29 +13062,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Тут поки немає гри. Гра ведучого з'явиться тут сама."
-          }
-        }
-      }
-    },
-    "Quiz" : {
-      "comment" : "Home section label above the category deck and the quiz settings",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kvíz"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kvíz"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вікторина"
           }
         }
       }
@@ -23346,6 +23137,351 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Нова · до %@"
+          }
+        }
+      }
+    },
+    "Who's playing?" : {
+      "comment" : "Start setup, step 1: who plays",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kdo hraje?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kto hrá?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хто грає?"
+          }
+        }
+      }
+    },
+    "This phone" : {
+      "comment" : "Start setup and How you play: one phone, the player answers",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento telefon"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento telefón"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей телефон"
+          }
+        }
+      }
+    },
+    "You play, with people around if you like" : {
+      "comment" : "Start setup: what This phone means",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hraješ ty, klidně i s lidmi kolem"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hráš ty, pokojne aj s ľuďmi okolo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Граєш ти, можна й з людьми поруч"
+          }
+        }
+      }
+    },
+    "Multiplayer" : {
+      "comment" : "Start setup: everyone plays on their own phone (the Together tab)",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplayer"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplayer"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мультиплеєр"
+          }
+        }
+      }
+    },
+    "Fast or with explanations?" : {
+      "comment" : "Start setup, step 2: the game mode",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rychle, nebo s vysvětlením?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rýchlo, alebo s vysvetlením?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Швидко чи з поясненнями?"
+          }
+        }
+      }
+    },
+    "Fast" : {
+      "comment" : "Game mode: question after question, no explanations",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rychle"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rýchlo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Швидко"
+          }
+        }
+      }
+    },
+    "Question after question, score at the end" : {
+      "comment" : "Start setup: what Fast means",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otázka za otázkou, skóre na konci"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otázka za otázkou, skóre na konci"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Питання за питанням, рахунок у кінці"
+          }
+        }
+      }
+    },
+    "After each question you learn why" : {
+      "comment" : "Start setup: what With explanations means",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po každé otázce se dozvíš proč"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po každej otázke sa dozvieš prečo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Після кожного питання дізнаєшся чому"
+          }
+        }
+      }
+    },
+    "By voice or quietly?" : {
+      "comment" : "Start setup, step 3: the sound mode",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasem, nebo potichu?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasom, alebo potichu?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосом чи тихо?"
+          }
+        }
+      }
+    },
+    "By voice" : {
+      "comment" : "Sound mode: questions read aloud, answers by voice",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasem"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasom"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосом"
+          }
+        }
+      }
+    },
+    "You listen and answer out loud" : {
+      "comment" : "Start setup: what By voice means",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posloucháš a odpovídáš nahlas"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počúvaš a odpovedáš nahlas"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слухаєш і відповідаєш уголос"
+          }
+        }
+      }
+    },
+    "Quietly" : {
+      "comment" : "Sound mode: no sound, the player reads and types",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potichu"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potichu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тихо"
+          }
+        }
+      }
+    },
+    "You read and type, no sound" : {
+      "comment" : "Start setup: what Quietly means",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čteš a píšeš, bez zvuku"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čítaš a píšeš, bez zvuku"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читаєш і пишеш, без звуку"
+          }
+        }
+      }
+    },
+    "How you play" : {
+      "comment" : "Home: card and sheet with who plays, game mode, sound mode, number of questions",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak hraješ"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako hráš"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Як граєш"
+          }
+        }
+      }
+    },
+    "Who's playing" : {
+      "comment" : "How you play sheet: this phone or with kids",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kdo hraje"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kto hrá"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хто грає"
           }
         }
       }

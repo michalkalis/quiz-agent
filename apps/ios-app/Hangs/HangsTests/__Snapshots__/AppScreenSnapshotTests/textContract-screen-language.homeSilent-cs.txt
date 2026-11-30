@@ -32,14 +32,6 @@ Jazyk
 English
 Jazyk
 English
-Rychlá hra
-Jen správně, nebo špatně, skóre na konci
-S vysvětlením
-Ke každé odpovědi vysvětlení a zdroj
-Herní režim
-With explanations
-Herní režim
-With explanations
 Easy
 Medium
 Hard
@@ -48,22 +40,8 @@ Obtížnost
 Random
 Obtížnost
 Random
-5
-8
-10
-15
-Počet otázek
-8
-Počet otázek
-8
-Audio hra
-Otázky zní nahlas, odpovídáš hlasem
-Písemná hra
-Bez zvuku: otázky čteš, odpověď napíšeš nebo vybereš
-Režim zvuku
-Text game
-Režim zvuku
-Text game
+Jak hraješ
+S vysvětlením · Potichu · 8 otázek
 trubbo
 Nastavení
 Start
@@ -76,21 +54,12 @@ home-language-menu
 home.language.en
 home.language.sk
 home.language.cs
-home.quickGame
-home.gameMode.quick
-home.gameMode.explained
 home-difficulty-menu
 home.difficulty.easy
 home.difficulty.medium
 home.difficulty.hard
 home.difficulty.random
-home.questionCount
-home.questionCount.5
-home.questionCount.8
-home.questionCount.10
-home.questionCount.15
-home.silentMode
-home.soundMode.audio
-home.soundMode.text
+home.playStyle
+home.playStyle.summary
 home.settings
 home.startQuiz

@@ -1,0 +1,28 @@
+# texts
+How you play
+Done
+Who's playing
+This phone
+With kids
+Who's playing
+Game mode
+Fast
+With explanations
+Game mode
+Sound mode
+By voice
+Quietly
+Sound mode
+Number of questions
+5
+8
+10
+15
+Number of questions
+# identifiers
+home.playStyle.sheet
+home.playStyle.done
+home.playStyle.who
+home.playStyle.pace
+home.playStyle.sound
+home.playStyle.questions

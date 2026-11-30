@@ -267,19 +267,17 @@ struct SilentModeTests {
         }
     }
 
-    // WHY: the choice must be findable where the round is set up, also in the
-    // family list, whose rounds play on the same question screen. #252: it is
-    // "Sound mode" now, and the row names the mode in play so the player sees
-    // a text game is on before Start.
-    @Test("Home shows the Sound mode row with the mode in play", arguments: [false, true])
+    // WHY: the player must see before Start that a quiet game is on. #253:
+    // the Home card "How you play" names the sound mode in play, with the
+    // start setup's words.
+    @Test("Home's How you play card names the sound mode in play", arguments: [false, true])
     func homeRow(silent: Bool) async throws {
         let rig = makeRig(silent: silent)
+        #expect(rig.vm.playStyleSummary.contains(.sound(silent ? .quiet : .voice)))
         let view = HomeView(viewModel: rig.vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.silentMode") }
-            #expect(throws: Never.self) { try tree.find(text: "Sound mode") }
-            #expect(throws: Never.self) { try tree.find(text: silent ? "Text game" : "Audio game") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.playStyle") }
         }
     }
 

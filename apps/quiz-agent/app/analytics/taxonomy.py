@@ -260,6 +260,13 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     "extra_category_quiz_started": frozenset({"category"}),
     # action = other_topic | home, on the end-of-round screen of a band round.
     "family_round_end_action": frozenset({"action"}),
+    # #253: the start setup before Home. trigger = first | away | new_day;
+    # who = this_phone | kids | multiplayer, pace = fast | explained, sound =
+    # voice | quiet (pace and sound left out when the branch skipped them).
+    "start_setup_shown": frozenset({"trigger"}),
+    "start_setup_completed": frozenset({"who", "pace", "sound"}),
+    # #253: the Home "How you play" card opened its sheet.
+    "home_play_settings_opened": frozenset(),
     "voice_experiment_guard": frozenset(
         {"flag", "reason", "from_route", "to_route", "exp_gen"}
     ),

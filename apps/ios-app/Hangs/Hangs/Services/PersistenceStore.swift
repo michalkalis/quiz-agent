@@ -126,6 +126,19 @@ protocol PersistenceStoreProtocol: Sendable {
     var noAnswerOfferHeardCount: Int { get }
 
     func incrementNoAnswerOfferHeardCount()
+
+    // MARK: - Start setup (#253)
+
+    /// When the player last finished the start setup; nil = never.
+    var startSetupCompletedAt: Date? { get }
+
+    func setStartSetupCompletedAt(_ date: Date)
+
+    /// When the phone window last went to the background, kept across
+    /// launches; read and cleared on the next return.
+    var lastBackgroundAt: Date? { get }
+
+    func setLastBackgroundAt(_ date: Date?)
 }
 
 /// Unified UserDefaults-based persistence storage.
@@ -154,6 +167,8 @@ final class PersistenceStore: PersistenceStoreProtocol {
     private let extraCategoriesKey = "extra_categories"
     private let voiceLimitNoticeKey = "voice_limit_notice_month"
     private let noAnswerOfferCountKey = "no_answer_offer_heard_count"
+    private let startSetupCompletedKey = "start_setup_completed_at"
+    private let lastBackgroundKey = "last_background_at"
 
     /// How many library question ids the history keeps (#200, founder
     /// 2026-10-12). Only an exclusion list: older ids may come back, which is
@@ -443,5 +458,22 @@ final class PersistenceStore: PersistenceStoreProtocol {
     func incrementNoAnswerOfferHeardCount() {
         userDefaults.set(noAnswerOfferHeardCount + 1, forKey: noAnswerOfferCountKey)
     }
-}
 
+    // MARK: - Start setup (#253)
+
+    var startSetupCompletedAt: Date? {
+        userDefaults.object(forKey: startSetupCompletedKey) as? Date
+    }
+
+    func setStartSetupCompletedAt(_ date: Date) {
+        userDefaults.set(date, forKey: startSetupCompletedKey)
+    }
+
+    var lastBackgroundAt: Date? {
+        userDefaults.object(forKey: lastBackgroundKey) as? Date
+    }
+
+    func setLastBackgroundAt(_ date: Date?) {
+        userDefaults.set(date, forKey: lastBackgroundKey)
+    }
+}

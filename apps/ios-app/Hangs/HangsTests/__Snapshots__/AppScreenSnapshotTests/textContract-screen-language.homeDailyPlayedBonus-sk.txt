@@ -37,14 +37,6 @@ Jazyk
 Slovenčina
 Jazyk
 Slovenčina
-Rýchla hra
-Len správne alebo nesprávne, skóre na konci
-S vysvetlením
-Ku každej odpovedi vysvetlenie a zdroj
-Herný režim
-With explanations
-Herný režim
-With explanations
 Easy
 Medium
 Hard
@@ -53,22 +45,8 @@ Náročnosť
 Random
 Náročnosť
 Random
-5
-8
-10
-15
-Počet otázok
-8
-Počet otázok
-8
-Audio hra
-Otázky znejú nahlas, odpovedáš hlasom
-Písomná hra
-Bez zvuku: otázky čítaš, odpoveď napíšeš alebo vyberieš
-Režim zvuku
-Audio game
-Režim zvuku
-Audio game
+Ako hráš
+S vysvetlením · Hlasom · 8 otázok
 trubbo
 Nastavenia
 Štart
@@ -86,21 +64,12 @@ home-language-menu
 home.language.en
 home.language.sk
 home.language.cs
-home.quickGame
-home.gameMode.quick
-home.gameMode.explained
 home-difficulty-menu
 home.difficulty.easy
 home.difficulty.medium
 home.difficulty.hard
 home.difficulty.random
-home.questionCount
-home.questionCount.5
-home.questionCount.8
-home.questionCount.10
-home.questionCount.15
-home.silentMode
-home.soundMode.audio
-home.soundMode.text
+home.playStyle
+home.playStyle.summary
 home.settings
 home.startQuiz

@@ -154,5 +154,19 @@ final class MockPersistenceStore: PersistenceStoreProtocol {
     func incrementNoAnswerOfferHeardCount() {
         noAnswerOfferHeardCount += 1
     }
+
+    // MARK: - Start setup (#253)
+
+    var startSetupCompletedAt: Date?
+
+    func setStartSetupCompletedAt(_ date: Date) {
+        startSetupCompletedAt = date
+    }
+
+    var lastBackgroundAt: Date?
+
+    func setLastBackgroundAt(_ date: Date?) {
+        lastBackgroundAt = date
+    }
 }
 #endif

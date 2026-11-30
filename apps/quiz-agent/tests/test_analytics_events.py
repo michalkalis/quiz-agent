@@ -246,6 +246,25 @@ async def test_home_settings_events_keep_only_the_round_length():
     assert changed == {"questions": 8}
 
 
+async def test_start_setup_events_keep_only_the_picks():
+    # #253: how often the start setup comes up and why, and what players pick
+    # in it (the founder's question: which ways of playing people choose);
+    # nothing about the player rides along.
+    shown = clean_properties(
+        CLIENT_EVENTS["start_setup_shown"], {"trigger": "away", "name": "x"}
+    )
+    assert shown == {"trigger": "away"}
+    completed = clean_properties(
+        CLIENT_EVENTS["start_setup_completed"],
+        {"who": "this_phone", "pace": "fast", "sound": "quiet", "name": "x"},
+    )
+    assert completed == {"who": "this_phone", "pace": "fast", "sound": "quiet"}
+    opened = clean_properties(
+        CLIENT_EVENTS["home_play_settings_opened"], {"name": "x"}
+    )
+    assert opened == {}
+
+
 async def test_quick_game_events_keep_only_the_mode():
     # #224.8: compares skipping and finishing in the quick quiz with the
     # normal flow, and whether the switch gets used; nothing else rides along.

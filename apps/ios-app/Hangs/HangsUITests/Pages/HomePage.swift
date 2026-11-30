@@ -14,27 +14,34 @@ struct HomePage {
         app.buttons["home.startQuiz"]
     }
 
-    /// #252: "Sound mode", a menu of Audio game / Text game (was the "No
-    /// sound" switch).
-    var soundModeMenu: XCUIElement {
-        app.buttons["home.silentMode"].firstMatch
+    /// #253: the card "How you play" under the settings list; it opens the
+    /// sheet with who plays, game mode, sound mode and the round length.
+    var playStyleCard: XCUIElement {
+        app.buttons["home.playStyle"]
     }
 
-    /// #252: "Game mode", a menu of Quick game / With explanations (was the
-    /// "Quick quiz" switch).
-    var gameModeMenu: XCUIElement {
-        app.buttons["home.quickGame"].firstMatch
+    /// #253: one choice of the "How you play" sheet, by its segmented picker
+    /// (`home.playStyle.who` / `.pace` / `.sound` / `.questions`) and the
+    /// segment's place: who = This phone, With kids; pace = Fast, With
+    /// explanations; sound = By voice, Quietly.
+    func playStyleSegment(_ picker: String, _ index: Int) -> XCUIElement {
+        app.segmentedControls["home.playStyle.\(picker)"].buttons.element(boundBy: index)
     }
 
-    /// Opens a Home picker menu and taps one of its options.
-    func choose(_ option: String, in menu: XCUIElement, scenario: String) {
-        if !menu.isHittable { app.swipeUp() }
-        XCTAssertTrue(menu.waitForExistence(timeout: 3), "\(scenario): \(menu) missing")
-        menu.tap()
-        let item = app.buttons[option].firstMatch
-        XCTAssertTrue(item.waitForExistence(timeout: 3), "\(scenario): menu option \(option) missing")
-        item.tap()
-        if !startQuizButton.isHittable { app.swipeDown() }
+    /// Opens "How you play", taps one segment and closes the sheet again.
+    func choosePlayStyle(_ picker: String, _ index: Int, scenario: String) {
+        openPlayStyle(scenario: scenario)
+        let segment = playStyleSegment(picker, index)
+        XCTAssertTrue(segment.waitForExistence(timeout: 3), "\(scenario): \(picker) segment \(index) missing")
+        segment.tap()
+        app.buttons["home.playStyle.done"].tap()
+        XCTAssertTrue(startQuizButton.waitForExistence(timeout: 3), "\(scenario): Home did not come back")
+    }
+
+    func openPlayStyle(scenario: String) {
+        if !playStyleCard.isHittable { app.swipeUp() }
+        XCTAssertTrue(playStyleCard.waitForExistence(timeout: 3), "\(scenario): home.playStyle missing")
+        playStyleCard.tap()
     }
 
     /// TestFlight build 90 (Home A1): the gear at the top opens Settings.
@@ -77,12 +84,9 @@ struct HomePage {
         app.buttons["home.startFamily"]
     }
 
-    /// #236: the "With kids" half of the mode switch. A segment of a
-    /// segmented picker may not carry its tag's identifier, so the second
-    /// segment of `home.mode` stands in for it.
+    /// #236 / #253: "With kids" in the "How you play" sheet (second segment).
     var familyModeSegment: XCUIElement {
-        let tagged = app.buttons["home.mode.family"]
-        return tagged.exists ? tagged : app.segmentedControls["home.mode"].buttons.element(boundBy: 1)
+        playStyleSegment("who", 1)
     }
 
     /// #236: an age band in the first-flip sheet ("kids_4_6").

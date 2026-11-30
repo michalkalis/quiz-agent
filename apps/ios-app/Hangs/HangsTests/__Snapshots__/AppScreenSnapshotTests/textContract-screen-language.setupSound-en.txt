@@ -1,0 +1,15 @@
+# texts
+trubbo
+By voice or quietly?
+By voice
+You listen and answer out loud
+Quietly
+You read and type, no sound
+Done
+# identifiers
+setup.root
+setup.sound
+setup.sound.voice
+setup.sound.quiet
+setup.steps
+setup.next

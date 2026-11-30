@@ -101,7 +101,7 @@ final nonisolated class RSResultTests: XCTestCase {
         let app = RSFlow.launch()
         let home = HomePage(app: app)
         home.assertVisible()
-        home.choose("home.gameMode.quick", in: home.gameModeMenu, scenario: "RS-46")
+        home.choosePlayStyle("pace", 0, scenario: "RS-46")
 
         let question = RSFlow.startQuiz(app)
         question.textInputToggle.tap()
@@ -125,7 +125,7 @@ final nonisolated class RSResultTests: XCTestCase {
         let app = RSFlow.launch()
         let home = HomePage(app: app)
         home.assertVisible()
-        home.choose("home.soundMode.text", in: home.soundModeMenu, scenario: "RS-48")
+        home.choosePlayStyle("sound", 1, scenario: "RS-48")
 
         let question = RSFlow.startQuiz(app)
         XCTAssertTrue(question.textField.waitForExistence(timeout: 3), "RS-48: the typed field is not open at once")

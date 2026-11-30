@@ -92,9 +92,10 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-42 | `RSRoomTests.testRS42…` | Home button press; the host moves on over the test listener while the guest is away |
 | RS-43 | `RSSharedQuizTests.testRS43…` | slow `startSharedQuiz` so the waiting link's start is seen on Home |
 | RS-45 | `RSPaywallTests.testRS45…` (+ unit `SoloPaceAndRewardTests`) | `--ui-test-quota-mid-round` (the graded answer throws the 429 with a verdict); the timing of the paywall after the round end is unit only |
-| RS-46 | `RSResultTests.testRS46…` | Home `home.quickGame` on, so the skip skips the result screen |
+| RS-46 | `RSResultTests.testRS46…` | "Fast" picked in the Home "How you play" sheet (`home.playStyle.pace`), so the skip skips the result screen |
 | RS-47 | `RSPaywallTests.testRS47…` (+ unit `VoiceAllowanceTests`) | `--ui-test-voice-limit` (every voice upload throws the 429 `voice_limit_reached`) |
-| RS-48 | `RSResultTests.testRS48…` (+ unit `SilentModeTests`) | Home `home.silentMode` on ("No sound") |
+| RS-48 | `RSResultTests.testRS48…` (+ unit `SilentModeTests`) | "Quietly" picked in the Home "How you play" sheet (`home.playStyle.sound`) |
+| RS-49 | `RSStartSetupTests.testRS49…` (+ unit `StartSetupGateTests`, `StartSetupFlowTests`) | `--ui-test-start-setup` (the setup is off in every other scenario) |
 | RS-start / correct / incorrect / long / mcq-long / mcq-long-options / paywall / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged |
 | (a11y) | `A11yIdentifierTests.testHomeMenuItemsAreLocatableByIdentifier` | #180 track E guard: SwiftUI Menu items still expose their identifier to XCUITest |
 
@@ -1057,7 +1058,7 @@ questions), offers no "Send to a friend" (the server refuses to share a
 round with kids), and Play Again replays the family round.
 
 **Steps:** (a) launch with `--app-config-family --ui-test-family-repeats
---app-config-shared-quiz`; tap the "With kids" segment of `home.mode`,
+--app-config-shared-quiz`; open `home.playStyle`, tap the "With kids" segment of `home.playStyle.who`,
 `family.band.kids_4_6`, `home.startFamily`; tap `mcq.option.a` on each of
 6 questions, continuing from each result; tap `completion.playAgain`.
 (b) launch with `--app-config-family`, pick `family.band.kids_7_9`, skip 10
@@ -1097,7 +1098,7 @@ result screen, so the question screen stays up; the answer field the player
 opened must still close when the next question arrives (founder, TestFlight
 build 90: the field stayed open, Type greyed out).
 
-**Preconditions:** `--ui-test`; Home `home.quickGame` switched on.
+**Preconditions:** `--ui-test`; "Fast" picked in the Home "How you play" sheet (`home.playStyle.pace`).
 
 **Steps:** start a quiz, tap `question.textInputToggle`, wait for
 `question.textField`, tap `question.skip`.
@@ -1140,7 +1141,7 @@ counts down: the question opens with the typed field ready, the mic never
 opens by itself, and the typed answer reaches a result that offers nothing
 to hear.
 
-**Preconditions:** `--ui-test`; Home `home.silentMode` switched on.
+**Preconditions:** `--ui-test`; "Quietly" picked in the Home "How you play" sheet (`home.playStyle.sound`).
 
 **Steps:** start a quiz; wait 5 s on the question; type "Paris" into
 `question.textField`, tap `question.textSubmit`.
@@ -1149,6 +1150,30 @@ to hear.
 `question.textInputToggle` do not; after 5 s the probe reads `askingQuestion`,
 no `question.stop`, no `listen-bar`; the result appears without
 `result.hearIt`. App alive.
+
+---
+
+## RS-49: The start setup stands before Home and hands its picks to it
+
+**Type:** XCUITest (`RSStartSetupTests`). #253 (founder 2026-11-29/30).
+
+**Hypothesis:** the setup comes before Home with nothing picked, Next stays
+off until a pick, "This phone" asks the pace and the sound and Home's "How
+you play" card then names them; "Multiplayer" ends it at once on the
+Together tab. The timing rules (2 h away, a new day, links, CarPlay) are
+unit tests (`StartSetupGateTests`).
+
+**Preconditions:** `--ui-test --ui-test-start-setup --app-config-multiplayer`
+(the mock store has never seen the setup, so it comes at launch).
+
+**Steps:** (a) `setup.who.this_phone`, `setup.next`, `setup.pace.fast`,
+`setup.next`, `setup.sound.quiet`, `setup.next`. (b) relaunch,
+`setup.who.multiplayer`, `setup.next`.
+
+**Asserts:** `setup.root` at launch and no `home.startQuiz`; `setup.next`
+disabled before each pick and enabled after; (a) Home appears and
+`home.playStyle` reads "Fast · Quietly"; (b) `room.host` on the Together
+tab. App alive.
 
 ---
 

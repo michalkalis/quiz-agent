@@ -1,0 +1,28 @@
+# texts
+Як граєш
+Готово
+Хто грає
+Цей телефон
+З дітьми
+Хто грає
+Режим гри
+Швидко
+З поясненнями
+Режим гри
+Режим звуку
+Голосом
+Тихо
+Режим звуку
+Кількість питань
+5
+8
+10
+15
+Кількість питань
+# identifiers
+home.playStyle.sheet
+home.playStyle.done
+home.playStyle.who
+home.playStyle.pace
+home.playStyle.sound
+home.playStyle.questions

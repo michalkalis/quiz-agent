@@ -1,0 +1,15 @@
+# texts
+trubbo
+Швидко чи з поясненнями?
+Швидко
+Питання за питанням, рахунок у кінці
+З поясненнями
+Після кожного питання дізнаєшся чому
+Далі
+# identifiers
+setup.root
+setup.pace
+setup.pace.fast
+setup.pace.explained
+setup.steps
+setup.next

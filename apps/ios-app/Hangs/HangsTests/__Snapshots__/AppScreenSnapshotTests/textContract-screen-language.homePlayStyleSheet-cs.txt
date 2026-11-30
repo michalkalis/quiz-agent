@@ -1,0 +1,28 @@
+# texts
+Jak hraješ
+Hotovo
+Kdo hraje
+Tento telefon
+S dětmi
+Kdo hraje
+Herní režim
+Rychle
+S vysvětlením
+Herní režim
+Režim zvuku
+Hlasem
+Potichu
+Režim zvuku
+Počet otázek
+5
+8
+10
+15
+Počet otázek
+# identifiers
+home.playStyle.sheet
+home.playStyle.done
+home.playStyle.who
+home.playStyle.pace
+home.playStyle.sound
+home.playStyle.questions

@@ -125,49 +125,51 @@ enum VoiceCommandLexicon {
     ) -> [String] {
         switch (language, command) {
         // Founder 2026-11-22: the Answer button's word and its close forms.
-        case (.english, .answer): return ["answer"]
+        case (.english, .answer): return ["answer", "reply", "respond"]
         // #224 (founder, TF 2026-11-02): the button reads "Next" — easier to
         // say than "skip"; the old words stay as hidden synonyms.
         case (.english, .next): return ["next", "skip", "pass"]
-        case (.english, .repeatQuestion): return ["repeat"]
+        case (.english, .repeatQuestion): return ["repeat"] // not "replay": one letter from "reply" (answer)
         // #185 5.3 (founder 2026-09-24): "no" / "wrong" / "one more time" ask
         // for the answer again. The two-word phrases arrive as ONE token
         // (`phrases(for:)`). "no" and "wrong" start sentences, so they act on a
         // final only (`finalOnlyVariants`).
-        case (.english, .again): return ["again", "retry", "no", "wrong", "onemoretime", "oncemore", "tryagain", "playagain"]
+        case (.english, .again): return ["again", "retry", "no", "wrong", "onemoretime", "oncemore", "tryagain", "playagain", "redo"]
         // #243 decision 5: the round end only.
-        case (.english, .home): return ["home"]
-        // „odpovedz“ (the button), „odpovedaj“, „odpoveď“.
-        case (.slovak, .answer): return ["odpovedz", "odpovedaj", "odpoved"]
+        case (.english, .home): return ["home", "back", "exit"]
+        // „odpovedz“ (the button), „odpovedaj“, „odpoveď“. #251 (founder
+        // 2026-11-30): players do not remember the exact word, so the close
+        // forms count too („odpovedať“, „odpovedám“), in every command.
+        case (.slovak, .answer): return ["odpovedz", "odpovedaj", "odpoved", "odpovedat", "odpovedam"]
         // The question button reads "Ďalšia"; "preskoč" / "vynechaj" stay as
         // hidden synonyms. The empty-answer sheet's "Ďalej" is a button word
         // there only (`VoiceCommandLexicon+Buttons.swift`): "ďalej?" is
         // conversation on the question screen.
-        case (.slovak, .next): return ["dalsia", "preskoc", "vynechaj"]
-        case (.slovak, .repeatQuestion): return ["zopakuj", "opakuj"]
+        case (.slovak, .next): return ["dalsia", "preskoc", "vynechaj", "dalsie", "dalsi", "preskocit", "vynechat", "nasledujuca"]
+        case (.slovak, .repeatQuestion): return ["zopakuj", "opakuj", "zopakovat", "opakovat", "zopakujte"]
         // #185 5.3: "nie", "zle", "ešte raz", "znova" = record the answer again.
         // Founder 2026-10-13: the "Skús znova" / "Hraj znova" buttons.
-        case (.slovak, .again): return ["znova", "znovu", "nie", "zle", "esteraz", "skusznova", "hrajznova"]
-        case (.slovak, .home): return ["domov"]
+        case (.slovak, .again): return ["znova", "znovu", "nie", "zle", "esteraz", "skusznova", "hrajznova", "odznova", "nanovo"]
+        case (.slovak, .home): return ["domov", "koniec"]
         // Czech (#175): "odpověz" folds to "odpovez", "přeskoč" to "preskoc" —
         // the same folding the Slovak set relies on.
-        case (.czech, .answer): return ["odpovez", "odpovidej", "odpoved"]
-        case (.czech, .next): return ["dalsi", "preskoc", "vynech"]
-        case (.czech, .repeatQuestion): return ["zopakuj", "opakuj"]
-        case (.czech, .again): return ["znovu", "znova", "ne", "spatne", "jestejednou", "zkusznovu", "hrajznovu"]
+        case (.czech, .answer): return ["odpovez", "odpovidej", "odpoved", "odpovedet", "odpovidam"]
+        case (.czech, .next): return ["dalsi", "preskoc", "vynech", "preskocit", "vynechat", "nasledujici"]
+        case (.czech, .repeatQuestion): return ["zopakuj", "opakuj", "zopakovat", "opakovat", "zopakujte"]
+        case (.czech, .again): return ["znovu", "znova", "ne", "spatne", "jestejednou", "zkusznovu", "hrajznovu", "odznova", "nanovo"]
         // „domů“ folds to "domu", so a recognizer writing „domu“ matches too.
-        case (.czech, .home): return ["domu"]
+        case (.czech, .home): return ["domu", "konec"]
         // Ukrainian (#231): «відповідай» (the button) and «відповідь».
         // Stored unfolded: Cyrillic is never diacritic-folded.
-        case (.ukrainian, .answer): return ["відповідай", "відповідь"]
+        case (.ukrainian, .answer): return ["відповідай", "відповідь", "відповісти", "відповідаю"]
         // The button reads "Пропусти"; "наступне" (sk "ďalšia") stays a synonym.
-        case (.ukrainian, .next): return ["пропусти", "наступне", "наступна", "наступний"]
-        case (.ukrainian, .repeatQuestion): return ["повтори"]
+        case (.ukrainian, .next): return ["пропусти", "наступне", "наступна", "наступний", "пропустити"]
+        case (.ukrainian, .repeatQuestion): return ["повтори", "повторити", "повторіть"]
         // "ще раз" (the button) and "знову" (a hidden synonym); "ні" and
         // "неправильно" act on a final only, like sk "nie" / "zle", and only
         // when heard exactly (`exactOnlyVariants`: «правильно», «неправда» are answers).
-        case (.ukrainian, .again): return ["щераз", "знову", "ні", "неправильно", "спробуйщераз", "зіграйщераз"]
-        case (.ukrainian, .home): return ["додому"]
+        case (.ukrainian, .again): return ["щераз", "знову", "ні", "неправильно", "спробуйщераз", "зіграйщераз", "заново"]
+        case (.ukrainian, .home): return ["додому", "кінець"]
         }
     }
 

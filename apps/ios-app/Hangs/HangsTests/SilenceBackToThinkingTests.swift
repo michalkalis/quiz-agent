@@ -19,7 +19,7 @@ import SwiftUI
 import Testing
 import ViewInspector
 
-@Suite("#243.4 silence goes back to thinking; the no-answer sheet leads back to the question")
+@Suite("#243.4 / #251 silence opens the no-answer sheet, which leads back to the question")
 @MainActor
 struct SilenceBackToThinkingTests {
     private static let questionURL = "https://example.com/q_001.mp3"
@@ -72,51 +72,28 @@ struct SilenceBackToThinkingTests {
 
     // MARK: - Silence
 
-    /// WHY (decision 2): silence means "still thinking". No "didn't catch
-    /// that", no hint on screen; "Think more." and a fresh window, and the mic
-    /// opens only when that window runs out — never at once.
-    @Test("silence: back to thinking with 'Think more.', no hint, the mic shut until the window ends")
-    func silenceGoesBackToThinking() async throws {
-        let clock = TestClock()
-        let (vm, silence, network, audio) = makeVM(clock: clock)
+    /// WHY (founder 2026-11-30, #251): "Think more." added a line and a
+    /// second wait before the player learned what to say. The first silent
+    /// window now opens the sheet, whose offer names repeat, again and next;
+    /// the mic stays shut and nothing is skipped.
+    @Test("silence: the sheet with its offer at once, no 'Think more.', no new think window")
+    func silenceOpensTheSheet() async throws {
+        let (vm, silence, network, audio) = makeVM(clock: TestClock())
         network.submitVoiceAnswerError = NetworkError.serverError(statusCode: 400, message: "speech not understood")
-        let thinkMore = try #require(clip(.thinkMore))
-        let answer = try #require(clip(.answer))
+        let offer = try #require(clip(.noAnswerOffer))
 
         await missAnswer(vm, silence, heard: false)
 
-        await pumpUntil({ audio.lastPlayedData == thinkMore }, "'Think more.' never played")
-        await pumpUntil({ vm.thinkingTimeCountdown == 10 }, "no fresh think window")
-        #expect(vm.quizState == .askingQuestion)
-        #expect(silence.isAnswerCaptureActive == false, "the mic reopened at once")
-        #expect(network.synthesizedTexts.isEmpty, "silence got the spoken hint")
-        #expect(vm.showsEmptyAnswerRetryHint == false, "silence got the hint on screen")
-        #expect(vm.showAnswerConfirmation == false)
-
-        await clock.advance(by: .milliseconds(9999))
-        #expect(vm.quizState == .askingQuestion, "the mic opened before the window ran out")
-        await clock.advance(by: .milliseconds(2))
-        await pumpUntil({ audio.lastPlayedData == answer }, "'Answer.' never played")
-        await pumpUntil({ vm.quizState == .recording && silence.isAnswerCaptureActive }, "the window's end never opened the mic")
+        await pumpUntil({ vm.noAnswerCaptured && vm.showAnswerConfirmation }, "the sheet never opened")
+        await pumpUntil({ audio.lastPlayedData == offer }, "the offer never played")
+        #expect(audio.playedData.filter { $0 == clip(.think(seconds: nil)) || $0 == clip(.think(seconds: 10)) }.isEmpty,
+                "silence went back to thinking")
+        #expect(vm.thinkingTimeCountdown == 0, "a new think window started")
+        #expect(silence.isAnswerCaptureActive == false, "the mic reopened")
+        #expect(network.synthesizedTexts.isEmpty, "silence got the spoken 'didn't catch' hint")
+        #expect(network.submitTextInputCallCount == 0, "the question was skipped")
+        #expect(vm.taskBag.contains(.autoConfirm) == false, "the sheet waits for the player")
         #expect(vm.attemptLedger.invariantViolations.isEmpty)
-    }
-
-    /// WHY: "Think more." belongs to that one window. A later window of the
-    /// same question (a repeat, say) says the ordinary line again.
-    @Test("'Think more.' is said once, then the ordinary think line")
-    func thinkMoreIsOneShot() async throws {
-        let clock = TestClock()
-        let (vm, silence, network, audio) = makeVM(clock: clock)
-        network.submitVoiceAnswerError = NetworkError.serverError(statusCode: 400, message: "speech not understood")
-        await missAnswer(vm, silence, heard: false)
-        await pumpUntil({ vm.thinkingTimeCountdown == 10 }, "no fresh think window")
-
-        vm.quizTimersController.cancelThinkingTime()
-        vm.startRecordingOrTimer()
-        await pumpUntil({ vm.thinkingTimeCountdown == 10 }, "no second window")
-        #expect(audio.lastPlayedData == clip(.think(seconds: 10)))
-        #expect(audio.playedData.count { $0 == clip(.thinkMore) } == 1)
-        vm.quizTimersController.cancelThinkingTime()
     }
 
     // MARK: - Heard but not understood
@@ -133,7 +110,7 @@ struct SilenceBackToThinkingTests {
 
         await pumpUntil({ vm.quizState == .recording && silence.isAnswerCaptureActive }, "the retry never re-opened the mic")
         #expect(network.synthesizedTexts == [SpokenPrompt.didNotCatch.text(language: .english)])
-        #expect(!audio.playedData.contains(clip(.thinkMore) ?? Data()), "a heard miss went back to thinking")
+        #expect(vm.showAnswerConfirmation == false, "a heard miss went to the sheet")
     }
 
     /// WHY (TF drive 2026-11-23): the phone mic recorded the tail of the

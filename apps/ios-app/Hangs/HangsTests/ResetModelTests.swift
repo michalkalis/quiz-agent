@@ -155,12 +155,11 @@ struct ResetModelTests {
     }
 
     /// WHY: the founder's exact TF trace — the answer window expires,
-    /// auto-record opens and captures dead air. Never an upload. #243.4
-    /// (founder 2026-11-24, decision 2): dead air is a player still thinking,
-    /// so it no longer takes the spoken retry — the quiz goes back to
-    /// thinking with a fresh window and the mic shut.
-    @Test("dead air during auto-record goes back to thinking, never an upload")
-    func deadAirDuringAutoRecordRetries() async throws {
+    /// auto-record opens and captures dead air. Never an upload. #251
+    /// (founder 2026-11-30): "Think more." is gone, dead air opens the
+    /// no-answer sheet at once, with no spoken retry and the mic shut.
+    @Test("dead air during auto-record opens the no-answer sheet, never an upload")
+    func deadAirDuringAutoRecordOpensSheet() async throws {
         let (viewModel, mockNetwork) = Fixtures.makeViewModelWithNetwork()
         viewModel.currentSession = Fixtures.makeActiveSession()
         viewModel.currentQuestion = Fixtures.makeQuestion()
@@ -172,12 +171,12 @@ struct ResetModelTests {
         await viewModel.recordingCoordinator.stopRecordingAndSubmit(reason: .noSpeechWindow)
 
         #expect(mockNetwork.submitVoiceAnswerCallCount == 0, "dead air is not a transcription job")
-        #expect(viewModel.showAnswerConfirmation == false)
+        #expect(viewModel.showAnswerConfirmation, "the no-answer sheet did not open")
+        #expect(viewModel.noAnswerCaptured)
         #expect(viewModel.isAutoRecording == false)
         #expect(viewModel.errorMessage == nil)
-        #expect(viewModel.taskBag.contains(.emptyAnswerRetry) == false, "no spoken retry for silence")
-        #expect(viewModel.quizState == .askingQuestion, "back to thinking, the mic shut")
-        #expect(viewModel.taskBag.contains(.thinkingTime), "a fresh think window")
+        #expect(mockNetwork.synthesizedTexts.isEmpty, "silence got the spoken 'didn't catch' retry")
+        #expect(viewModel.taskBag.contains(.thinkingTime) == false, "no new think window")
     }
 
     /// WHY: a spoken-but-lost answer (speech was heard, the server's transcript

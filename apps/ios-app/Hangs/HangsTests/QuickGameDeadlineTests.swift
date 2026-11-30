@@ -109,16 +109,15 @@ struct QuickGameDeadlineTests {
         await rig.vm.recordingCoordinator.stopRecordingAndSubmit()
 
         await expectTimedOut(rig, mode: .voice, kind: .open)
-        #expect(!rig.audio.playedData.contains(PhasePrompt.thinkMore.audio(language: .english) ?? Data()), "'Think more.' in a quick game")
         #expect(rig.network.synthesizedTexts.isEmpty, "the retry hint in a quick game")
         #expect(rig.vm.showAnswerConfirmation == false, "the Again / Skip sheet in a quick game")
         #expect(rig.vm.attemptLedger.invariantViolations.isEmpty)
     }
 
-    /// WHY: the control. With explanations a silent window still goes back
-    /// to thinking, as #243.4 decided; nothing is skipped.
-    @Test("voice with explanations: silence still goes back to thinking")
-    func explanationsKeepThinkingAgain() async {
+    /// WHY: the control. With explanations a silent window opens the
+    /// no-answer sheet (#251) and waits there; nothing is skipped or counted.
+    @Test("voice with explanations: silence opens the sheet, nothing is skipped")
+    func explanationsOpenTheSheet() async {
         let rig = makeRig(quick: false, silent: false)
         rig.network.submitVoiceAnswerError = NetworkError.serverError(statusCode: 400, message: "speech not understood")
 
@@ -126,7 +125,7 @@ struct QuickGameDeadlineTests {
         rig.silence.simulateAnswerAudio(Data(count: 16000))
         await rig.vm.recordingCoordinator.stopRecordingAndSubmit()
 
-        await pumpUntil({ rig.vm.thinkingTimeCountdown == 10 }, "no fresh think window")
+        await pumpUntil({ rig.vm.noAnswerCaptured && rig.vm.showAnswerConfirmation }, "the sheet never opened")
         #expect(rig.network.submitTextInputCallCount == 0)
         #expect(rig.vm.quickSkipNote == nil)
         rig.vm.taskBag.cancelAll()

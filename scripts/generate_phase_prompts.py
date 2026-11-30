@@ -11,9 +11,8 @@ The texts live in `PHASE_PROMPTS` below and MUST match
 `apps/ios-app/Hangs/Hangs/Utilities/PhasePrompt.swift` (a unit test there
 checks that every case has a bundled file per language).
 
-Two short lines still read back unsure (sk "Odpovedaj." as Polish, uk
-"Подумай ще." as Bulgarian in Whisper's language guess) and wait for the
-founder's ear on device (#243.3).
+One short line still reads back unsure (sk "Odpovedaj." as Polish in
+Whisper's language guess) and waits for the founder's ear on device (#243.3).
 
 Usage (repo root; reads the ElevenLabs key from the root .env like the app):
     cd apps/quiz-agent && uv run --no-sync python ../../scripts/generate_phase_prompts.py
@@ -65,12 +64,6 @@ PHASE_PROMPTS: dict[str, dict[str, str]] = {
         "en": "Think, you have thirty seconds.",
         "uk": "Подумай, маєш тридцять секунд.",
     },
-    "think-more": {
-        "sk": "Premýšľaj ešte.",
-        "cs": "Přemýšlej ještě.",
-        "en": "Keep thinking.",
-        "uk": "Подумай ще.",
-    },
     "answer": {
         "sk": "Odpovedaj.",
         "cs": "Odpovídej.",
@@ -114,7 +107,6 @@ VOICE_SETTINGS = {
     "think-10": CALM,
     "think-20": CALM,
     "think-30": CALM,
-    "think-more": CALM,
     "no-answer-offer": CALM,
     "no-answer-offer-short": CALM,
     "answer": SLOWER,

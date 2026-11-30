@@ -229,7 +229,10 @@ final nonisolated class RegressionTests: XCTestCase {
     @MainActor
     func testRSMCQLongReveal() async throws {
         let app = XCUIApplication()
-        app.launchArguments = RSFlow.baseLaunchArguments + ["--ui-test-mcq", "--ui-test-long"]
+        app.launchArguments = RSFlow.baseLaunchArguments + ["--ui-test-mcq", "--ui-test-long", "--ui-test-park-speech-window"]
+        // #251: silence now opens the no-answer sheet instead of a new think
+        // window, so the answer window is held open (as RS-09 does) for the
+        // slow layout queries below to see it recording.
         app.launch()
 
         let home = HomePage(app: app)

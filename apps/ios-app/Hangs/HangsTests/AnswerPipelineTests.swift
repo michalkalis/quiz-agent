@@ -293,7 +293,8 @@ struct AnswerReadBackTests {
         #expect(countdownWhilePlaying == 0, "auto-confirm must not run under the read-back")
 
         await pumpUntil({ !vm.isPlayingAnswerReadBack }, "read-back never finished")
-        #expect(vm.autoConfirmCountdown == Config.autoConfirmDelaySecs, "auto-confirm arms once the read-back is done")
+        // #251: the confirm-tip check sits between the read-back and the arming.
+        await pumpUntil({ vm.autoConfirmCountdown == Config.autoConfirmDelaySecs }, "auto-confirm never armed after the read-back")
     }
 
     /// WHY: mute wins everywhere TTS starts (#85) — and the sheet must still arm

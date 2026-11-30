@@ -56,7 +56,7 @@ private let sheetIntents: [SpokenIntent] = [
     SpokenIntent(name: "no (no answer)", screen: .noAnswer, expected: .again, sk: "nie", cs: "ne", en: "no", uk: "ні"),
     // #251 (founder 2026-11-30): players do not remember the exact command
     // word, so the close forms of every command work too.
-    SpokenIntent(name: "answer, infinitive", screen: .question, expected: .answer, sk: "odpovedať", cs: "odpovědět", en: "reply", uk: "відповісти"),
+    SpokenIntent(name: "answer, infinitive", screen: .question, expected: .answer, sk: "odpovedať", cs: "odpovědět", en: "answer", uk: "відповісти"),
     SpokenIntent(name: "answer, noun", screen: .question, expected: .answer, sk: "Odpoveď.", cs: "Odpověď.", en: "respond", uk: "відповідь"),
     SpokenIntent(name: "skip, infinitive", screen: .question, expected: .next, sk: "preskočiť", cs: "přeskočit", en: "pass", uk: "пропустити"),
     SpokenIntent(name: "next, other form", screen: .question, expected: .next, sk: "ďalšie", cs: "následující", en: "skip", uk: "наступна"),

@@ -125,11 +125,11 @@ enum VoiceCommandLexicon {
     ) -> [String] {
         switch (language, command) {
         // Founder 2026-11-22: the Answer button's word and its close forms.
-        case (.english, .answer): return ["answer", "reply", "respond"]
+        case (.english, .answer): return ["answer", "respond"] // not "reply": a half-heard "rep…" is "repeat"
         // #224 (founder, TF 2026-11-02): the button reads "Next" — easier to
         // say than "skip"; the old words stay as hidden synonyms.
         case (.english, .next): return ["next", "skip", "pass"]
-        case (.english, .repeatQuestion): return ["repeat"] // not "replay": one letter from "reply" (answer)
+        case (.english, .repeatQuestion): return ["repeat"] // not "replay": a half-heard "rep…" must stay one command
         // #185 5.3 (founder 2026-09-24): "no" / "wrong" / "one more time" ask
         // for the answer again. The two-word phrases arrive as ONE token
         // (`phrases(for:)`). "no" and "wrong" start sentences, so they act on a

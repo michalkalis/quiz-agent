@@ -79,7 +79,7 @@ extension VoiceCommandLexicon {
             [
                 "answer", "next", "skip", "pass", "repeat", "again", "retry", "no", "wrong",
                 "one more time", "once more", "try again", "next question", "skip question", "repeat the question", "home",
-                "reply", "respond", "redo", "back", "exit",
+                "respond", "redo", "back", "exit",
             ]
         case .slovak:
             [

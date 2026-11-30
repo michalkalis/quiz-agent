@@ -59,8 +59,7 @@ Ukrajinčina (beta): preložiť podľa pravidiel 21 až 26 v `copy-style.md`, pr
 |---|---|---|
 | 253.1 | Písomná hra bez automatickej klávesnice; rýchla hra: pevný čas (hlasom podľa času na premýšľanie, potichu 5 s výber / 15 s písanie), po čase nesprávne a ďalšia, bez pauzy; testy s injektovaným časom | fix |
 | 253.2 | Úvodné nastavenie (3 kroky, pravidlo 2 h / nový deň), Úvod s kartou „Ako hráš“ a panelom, premenovanie hodnôt, analytika, snímky | feat |
-| 253.3 | TestFlight build len na požiadanie foundera | — |
 
 ## Stav
 
-- 2026-11-30: rozhodnutia hotové, 253.1 a 253.2 sa robia paralelne.
+- 2026-11-30: rozhodnutia hotové; 253.1 (pevný čas v rýchlej hre, bez automatickej klávesnice) a 253.2 (úvodné nastavenie a karta „Ako hráš“) sa robia paralelne.

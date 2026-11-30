@@ -1,7 +1,4 @@
 # texts
-Вікторина
-З дітьми
-Режим
 Теми для 7–9
 LEGO
 10 питання
@@ -37,22 +34,13 @@ Superschopnosti zvierat
 LEGO
 Тема
 LEGO
-Аудіогра
-Питання звучать уголос, відповідаєш голосом
-Текстова гра
-Без звуку: читаєш питання, відповідь пишеш або обираєш
-Режим звуку
-Audio game
-Режим звуку
-Audio game
+Як граєш
+З дітьми · Голосом
 trubbo
 Налаштування
 Відповідаєш ти, а діти вгадують разом із тобою.
 Старт із дітьми
 # identifiers
-home.mode
-home.mode.quiz
-home.mode.family
 home.familyDeck
 home.familyDeck.previous
 home.familyDeck.next
@@ -69,9 +57,8 @@ home.topic.family-lego
 home.topic.family-minecraft
 home.topic.family-how-things-are-made
 home.topic.family-animal-superpowers
-home.silentMode
-home.soundMode.audio
-home.soundMode.text
+home.playStyle
+home.playStyle.summary
 home.settings
 home.family.adultAnswers
 home.startFamily

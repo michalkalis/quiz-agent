@@ -1,0 +1,18 @@
+# texts
+trubbo
+Who's playing?
+This phone
+You play, with people around if you like
+With kids
+You answer, the kids guess along with you.
+Multiplayer
+Everyone answers on their own phone.
+Next
+# identifiers
+setup.root
+setup.who
+setup.who.this_phone
+setup.who.kids
+setup.who.multiplayer
+setup.steps
+setup.next

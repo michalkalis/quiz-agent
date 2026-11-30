@@ -1,0 +1,15 @@
+# texts
+trubbo
+Fast or with explanations?
+Fast
+Question after question, score at the end
+With explanations
+After each question you learn why
+Next
+# identifiers
+setup.root
+setup.pace
+setup.pace.fast
+setup.pace.explained
+setup.steps
+setup.next

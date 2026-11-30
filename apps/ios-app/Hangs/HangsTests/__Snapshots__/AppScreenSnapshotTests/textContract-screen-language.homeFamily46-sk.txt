@@ -1,7 +1,4 @@
 # texts
-Kvíz
-S deťmi
-Režim
 Témy pre 4–6
 Dinosaury
 6 otázok
@@ -33,22 +30,13 @@ Téma
 Dinosaury
 Téma
 Dinosaury
-Audio hra
-Otázky znejú nahlas, odpovedáš hlasom
-Písomná hra
-Bez zvuku: otázky čítaš, odpoveď napíšeš alebo vyberieš
-Režim zvuku
-Audio game
-Režim zvuku
-Audio game
+Ako hráš
+S deťmi · Hlasom
 trubbo
 Nastavenia
 Odpovedáš ty, deti hádajú s tebou.
 Štart s deťmi
 # identifiers
-home.mode
-home.mode.quiz
-home.mode.family
 home.familyDeck
 home.familyDeck.previous
 home.familyDeck.next
@@ -64,9 +52,8 @@ home.topic.menu
 home.topic.family-dinosaurs
 home.topic.family-gross-but-true
 home.topic.family-your-body
-home.silentMode
-home.soundMode.audio
-home.soundMode.text
+home.playStyle
+home.playStyle.summary
 home.settings
 home.family.adultAnswers
 home.startFamily

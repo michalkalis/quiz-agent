@@ -1,0 +1,15 @@
+# texts
+trubbo
+Hlasom, alebo potichu?
+Hlasom
+Počúvaš a odpovedáš nahlas
+Potichu
+Čítaš a píšeš, bez zvuku
+Hotovo
+# identifiers
+setup.root
+setup.sound
+setup.sound.voice
+setup.sound.quiet
+setup.steps
+setup.next

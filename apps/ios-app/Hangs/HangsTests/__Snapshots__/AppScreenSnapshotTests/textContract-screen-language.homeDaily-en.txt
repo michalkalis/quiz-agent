@@ -35,14 +35,6 @@ Language
 Slovenčina
 Language
 Slovenčina
-Quick game
-Only right or wrong, your score at the end
-With explanations
-Every answer with an explanation and its source
-Game mode
-With explanations
-Game mode
-With explanations
 Easy
 Medium
 Hard
@@ -51,22 +43,8 @@ Difficulty
 Random
 Difficulty
 Random
-5
-8
-10
-15
-Number of questions
-8
-Number of questions
-8
-Audio game
-Questions read aloud, you answer by voice
-Text game
-No sound: read the questions, type or pick the answer
-Sound mode
-Audio game
-Sound mode
-Audio game
+How you play
+With explanations · By voice · 8 questions
 trubbo
 Settings
 Start
@@ -81,21 +59,12 @@ home-language-menu
 home.language.en
 home.language.sk
 home.language.cs
-home.quickGame
-home.gameMode.quick
-home.gameMode.explained
 home-difficulty-menu
 home.difficulty.easy
 home.difficulty.medium
 home.difficulty.hard
 home.difficulty.random
-home.questionCount
-home.questionCount.5
-home.questionCount.8
-home.questionCount.10
-home.questionCount.15
-home.silentMode
-home.soundMode.audio
-home.soundMode.text
+home.playStyle
+home.playStyle.summary
 home.settings
 home.startQuiz

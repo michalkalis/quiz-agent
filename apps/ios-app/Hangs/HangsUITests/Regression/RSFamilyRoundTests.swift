@@ -88,7 +88,11 @@ final nonisolated class RSFamilyRoundTests: XCTestCase {
     @MainActor
     private func startFamilyRound(_: XCUIApplication, home: HomePage, band: String) {
         home.assertVisible()
-        XCTAssertTrue(home.familyModeSegment.waitForExistence(timeout: 10), "RS-44: no mode switch on Home")
+        // #253: who plays is chosen in the "How you play" sheet; the first
+        // "With kids" closes it and Home asks for the age.
+        XCTAssertTrue(home.playStyleCard.waitForExistence(timeout: 10), "RS-44: no How you play card on Home")
+        home.openPlayStyle(scenario: "RS-44")
+        XCTAssertTrue(home.familyModeSegment.waitForExistence(timeout: 10), "RS-44: no Who's playing choice in the sheet")
         home.familyModeSegment.tap()
         let bandButton = home.familyBand(band)
         XCTAssertTrue(bandButton.waitForExistence(timeout: 5), "RS-44: the first flip did not ask for the age")

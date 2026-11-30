@@ -32,14 +32,6 @@ Slovenčina
 English
 Мова
 English
-Швидка гра
-Лише правильно чи ні, рахунок у кінці
-З поясненнями
-До кожної відповіді пояснення і джерело
-Режим гри
-With explanations
-Режим гри
-With explanations
 Easy
 Medium
 Hard
@@ -48,22 +40,8 @@ Random
 Random
 Складність
 Random
-5
-8
-10
-15
-Кількість питань
-8
-Кількість питань
-8
-Аудіогра
-Питання звучать уголос, відповідаєш голосом
-Текстова гра
-Без звуку: читаєш питання, відповідь пишеш або обираєш
-Режим звуку
-Audio game
-Режим звуку
-Audio game
+Як граєш
+З поясненнями · Голосом · 8 питання
 trubbo
 Налаштування
 Старт
@@ -76,21 +54,12 @@ home-language-menu
 home.language.en
 home.language.sk
 home.language.cs
-home.quickGame
-home.gameMode.quick
-home.gameMode.explained
 home-difficulty-menu
 home.difficulty.easy
 home.difficulty.medium
 home.difficulty.hard
 home.difficulty.random
-home.questionCount
-home.questionCount.5
-home.questionCount.8
-home.questionCount.10
-home.questionCount.15
-home.silentMode
-home.soundMode.audio
-home.soundMode.text
+home.playStyle
+home.playStyle.summary
 home.settings
 home.startQuiz

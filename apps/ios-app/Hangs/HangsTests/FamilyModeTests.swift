@@ -355,19 +355,19 @@ struct FamilyModeHomeViewTests {
         return found
     }
 
-    @Test("Switch off: Home has no switch and keeps difficulty, categories and Quick quiz")
+    // #253: who plays moved from a switch on Home into the "How you play" sheet.
+    @Test("Switch off: Home keeps difficulty, categories and the How you play card")
     func switchOffHomeUnchanged() async throws {
         let store = MockPersistenceStore()
         store.familySettings = FamilySettings(isOn: true, band: .kids4to6)
         let (vm, _) = makeFamilyViewModel(store: store)
         let found = try await ids(HomeView(viewModel: vm, appConfig: appConfig(on: false)))
 
-        #expect(!found.contains("home.mode"))
         #expect(!found.contains("home.startFamily"))
-        #expect(found.isSuperset(of: ["home-difficulty-menu", "home.categories.chooseSeveral", "home.questionCount", "home.quickGame", "home.startQuiz"]))
+        #expect(found.isSuperset(of: ["home-difficulty-menu", "home.categories.chooseSeveral", "home.playStyle", "home.startQuiz"]))
     }
 
-    @Test("Mode on: switch, Vek and Téma rows, Štart s deťmi; Quick quiz and Choose several gone")
+    @Test("Mode on: Vek and Téma rows, Štart s deťmi; difficulty and Choose several gone")
     func modeOnHome() async throws {
         let store = MockPersistenceStore()
         store.familySettings = FamilySettings(isOn: true, band: .kids7to9)
@@ -375,7 +375,7 @@ struct FamilyModeHomeViewTests {
         await vm.refreshFamilyTopics(enabled: true, language: "sk")
         let found = try await ids(HomeView(viewModel: vm, appConfig: appConfig(on: true)))
 
-        #expect(found.isSuperset(of: ["home.mode", "home.band.menu", "home.topic.menu", "home.startFamily", "home.family.adultAnswers"]))
-        #expect(found.isDisjoint(with: ["home-difficulty-menu", "home-categories-menu", "home.questionCount", "home.quickGame", "home.categories.chooseSeveral", "home.startQuiz"]))
+        #expect(found.isSuperset(of: ["home.band.menu", "home.topic.menu", "home.playStyle", "home.startFamily", "home.family.adultAnswers"]))
+        #expect(found.isDisjoint(with: ["home-difficulty-menu", "home-categories-menu", "home.categories.chooseSeveral", "home.startQuiz"]))
     }
 }

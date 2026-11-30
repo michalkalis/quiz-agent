@@ -19,6 +19,8 @@ struct ContentView: View {
     /// card keeps its last state while a quiz runs.
     @StateObject private var dailyChallenge: DailyChallengeViewModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The phone window's own phase (the car screen keeps the app active).
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showOnboarding: Bool
     @State private var showOnboardingReplay = false
     // #58 §9 / #217.4: contextual sign-in sheet after every purchase (decision 10).
@@ -37,12 +39,17 @@ struct ContentView: View {
     @ObservedObject private var appConfig: AppConfigStore
     /// #232: a friend's quiz link waiting to start.
     @ObservedObject private var sharedQuiz: SharedQuizInbox
+    /// #253: the start setup before Home.
+    @ObservedObject private var startSetup: StartSetupGate
+    /// #253: "Multiplayer" in the setup opens the Together tab once the tabs are back.
+    @State private var opensTogetherTab = false
 
     init(appState: AppState) {
         let quizViewModel = appState.sharedQuizViewModel()
         _viewModel = StateObject(wrappedValue: quizViewModel)
         _appConfig = ObservedObject(wrappedValue: appState.appConfig)
         _sharedQuiz = ObservedObject(wrappedValue: appState.sharedQuizInbox)
+        _startSetup = ObservedObject(wrappedValue: appState.startSetup)
         _dailyChallenge = StateObject(wrappedValue: DailyChallengeViewModel(network: appState.networkService))
         _onboardingVM = StateObject(wrappedValue: OnboardingViewModel(
             audioService: appState.audioService,
@@ -78,11 +85,16 @@ struct ContentView: View {
                         showOnboarding = false
                         // A friend's link that waited for the AI disclosure.
                         openPendingSharedQuiz()
+                        startSetup.onboardingFinished(startSetupContext)
                     }
+            } else if startSetup.isPresented {
+                startSetupScreen
             } else {
                 mainContent
             }
         }
+        .animation(reduceMotion ? nil : .easeInOut, value: startSetup.isPresented)
+        .onChange(of: scenePhase, initial: true) { _, phase in windowPhaseChanged(phase) }
         // #232: a friend's link opens over the first launch's onboarding once
         // the AI disclosure on its first page was accepted (#240 audit finding 23).
         .onReceive(sharedQuiz.$token) { token in
@@ -95,6 +107,56 @@ struct ContentView: View {
             guard appConfig.sharedQuizEnabled else { return }
             await sharedQuiz.checkClipboard()
         }
+    }
+
+    // MARK: - Start setup (#253)
+
+    private var startSetupScreen: some View {
+        StartSetupView(
+            whoOptions: viewModel.startSetupWhoOptions(multiplayerEnabled: appConfig.multiplayerEnabled),
+            onFinish: finishStartSetup
+        )
+        // Home is not on screen yet, so the setup asks for the family topics
+        // itself: "With kids" is offered only while there are some.
+        .task(id: startSetupFamilyRequest) {
+            await viewModel.refreshFamilyTopics(enabled: startSetupFamilyRequest.enabled, language: startSetupFamilyRequest.language)
+        }
+    }
+
+    private struct FamilyTopicsRequest: Equatable {
+        let enabled: Bool
+        let language: String
+    }
+
+    private var startSetupFamilyRequest: FamilyTopicsRequest {
+        FamilyTopicsRequest(enabled: appConfig.familyModeEnabled, language: Language.selectable(viewModel.settings.language).id)
+    }
+
+    /// What decides whether the setup may come up now.
+    private var startSetupContext: StartSetupGate.Context {
+        StartSetupGate.Context(
+            isOnboardingShown: showOnboarding,
+            opensLink: sharedQuiz.token != nil || appState.roomInvites.invite != nil,
+            isCarPlayActive: viewModel.isCarPlaySceneForeground,
+            isAtRest: isAtRestForSignInPrompt(quizState: viewModel.quizState) && viewModel.quizScreen == .home
+        )
+    }
+
+    private func windowPhaseChanged(_ phase: ScenePhase) {
+        switch phase {
+        case .active: startSetup.windowBecameActive(startSetupContext)
+        case .background: startSetup.windowEnteredBackground()
+        default: break
+        }
+    }
+
+    /// The setup comes before Home: it ends on Home (or Together), never on
+    /// a screen left open before the break.
+    private func finishStartSetup(_ picks: StartSetupFlow.Picks) {
+        navModel.clearAll()
+        viewModel.applyStartSetup(picks)
+        opensTogetherTab = picks.who == .multiplayer
+        startSetup.complete(picks)
     }
 
     /// #82 item 5: replay presents as a cover over the existing navigation
@@ -219,6 +281,7 @@ struct ContentView: View {
         // launch, so it opens once the fetch turns the switch on.
         if appConfig.multiplayerHiddenByChannel { return }
         guard room == nil, viewModel.quizScreen == .home, let invite = appState.roomInvites.take() else { return }
+        startSetup.linkOpened()
         openRoom(invite: invite)
     }
 
@@ -233,6 +296,7 @@ struct ContentView: View {
               SharedQuizInbox.mayOpen(isOnboardingShown: showOnboarding),
               let token = sharedQuiz.take() else { return }
         showOnboarding = false
+        startSetup.linkOpened()
         viewModel.beginSharedQuiz(token: token)
     }
 
@@ -343,6 +407,11 @@ struct ContentView: View {
         // (onDisappear force-resets it).
         .onAppear {
             screenAwakeWriter.apply(state: viewModel.quizState, isNarratingRecap: viewModel.isNarratingRecap)
+            // #253: after the setup, so the tab's own `onChange` builds its room.
+            if opensTogetherTab {
+                opensTogetherTab = false
+                navModel.selectedTab = .together
+            }
         }
         .onDisappear {
             screenAwakeWriter.reset()

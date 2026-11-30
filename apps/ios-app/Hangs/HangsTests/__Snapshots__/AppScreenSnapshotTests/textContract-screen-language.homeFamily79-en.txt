@@ -1,7 +1,4 @@
 # texts
-Quiz
-With kids
-Mode
 Topics for 7–9
 LEGO
 10 questions
@@ -37,22 +34,13 @@ Topic
 LEGO
 Topic
 LEGO
-Audio game
-Questions read aloud, you answer by voice
-Text game
-No sound: read the questions, type or pick the answer
-Sound mode
-Audio game
-Sound mode
-Audio game
+How you play
+With kids · By voice
 trubbo
 Settings
 You answer, the kids guess along with you.
 Start with kids
 # identifiers
-home.mode
-home.mode.quiz
-home.mode.family
 home.familyDeck
 home.familyDeck.previous
 home.familyDeck.next
@@ -69,9 +57,8 @@ home.topic.family-lego
 home.topic.family-minecraft
 home.topic.family-how-things-are-made
 home.topic.family-animal-superpowers
-home.silentMode
-home.soundMode.audio
-home.soundMode.text
+home.playStyle
+home.playStyle.summary
 home.settings
 home.family.adultAnswers
 home.startFamily

@@ -1,0 +1,18 @@
+# texts
+trubbo
+Kto hrá?
+Tento telefón
+Hráš ty, pokojne aj s ľuďmi okolo
+S deťmi
+Odpovedáš ty, deti hádajú s tebou.
+Multiplayer
+Každý odpovedá na svojom telefóne.
+Ďalej
+# identifiers
+setup.root
+setup.who
+setup.who.this_phone
+setup.who.kids
+setup.who.multiplayer
+setup.steps
+setup.next

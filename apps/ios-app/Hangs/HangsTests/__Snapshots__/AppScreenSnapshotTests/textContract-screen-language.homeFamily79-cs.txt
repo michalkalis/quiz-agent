@@ -1,7 +1,4 @@
 # texts
-Kvíz
-S dětmi
-Režim
 Témata pro 7–9
 LEGO
 10 otázek
@@ -37,22 +34,13 @@ Téma
 LEGO
 Téma
 LEGO
-Audio hra
-Otázky zní nahlas, odpovídáš hlasem
-Písemná hra
-Bez zvuku: otázky čteš, odpověď napíšeš nebo vybereš
-Režim zvuku
-Audio game
-Režim zvuku
-Audio game
+Jak hraješ
+S dětmi · Hlasem
 trubbo
 Nastavení
 Odpovídáš ty, děti hádají s tebou.
 Start s dětmi
 # identifiers
-home.mode
-home.mode.quiz
-home.mode.family
 home.familyDeck
 home.familyDeck.previous
 home.familyDeck.next
@@ -69,9 +57,8 @@ home.topic.family-lego
 home.topic.family-minecraft
 home.topic.family-how-things-are-made
 home.topic.family-animal-superpowers
-home.silentMode
-home.soundMode.audio
-home.soundMode.text
+home.playStyle
+home.playStyle.summary
 home.settings
 home.family.adultAnswers
 home.startFamily

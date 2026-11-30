@@ -19,6 +19,10 @@
 //  opens Settings, and one grouped list under the deck (quiz language,
 //  difficulty, number of questions, Quick quiz) replaces the three pills and
 //  the loose toggle row.
+//  #253 (founder 2026-11-29/30): the start setup before Home asks who plays,
+//  the pace and the sound; Home keeps the deck, Language and Difficulty, and
+//  the card "How you play" under them opens the rest. The switch
+//  "Kvíz | S deťmi" moved into that card's sheet.
 //
 
 import SwiftUI
@@ -27,6 +31,10 @@ struct HomeView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
     @State private var showingCategoryPicker = false
+    @State private var showingPlayStyle = false
+    /// "With kids" picked in the sheet before any age: the age sheet follows
+    /// once the "How you play" sheet has closed.
+    @State private var asksFamilyBand = false
     @ObservedObject var viewModel: QuizViewModel
     /// #141: injected from ContentView so Home can list the account's custom
     /// packs — the app's one long-lived list model (#208.5). Nil (inspector
@@ -52,11 +60,6 @@ struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Hangs.Spacing.xl) {
-                // #236: only while the server lists topics for this build.
-                if viewModel.isFamilyModeAvailable {
-                    modePicker
-                }
-
                 // #232: the first launch's "quiz link from a friend?" row.
                 if let appConfig, let sharedQuiz {
                     HomeSharedQuizPasteRow(inbox: sharedQuiz, appConfig: appConfig)
@@ -137,6 +140,14 @@ struct HomeView: View {
         .sheet(isPresented: $viewModel.showingMicrophonePicker) {
             AudioDevicePickerView(viewModel: viewModel)
         }
+        .sheet(isPresented: $showingPlayStyle, onDismiss: playStyleSheetClosed) {
+            HomePlayStyleSheet(
+                withKids: withKidsBinding,
+                quickGame: Binding(get: { viewModel.settings.quickGame }, set: viewModel.setQuickGame),
+                silentMode: Binding(get: { viewModel.settings.silentMode }, set: viewModel.setSilentMode),
+                questionCount: Binding(get: { viewModel.settings.numberOfQuestions }, set: viewModel.setQuestionCount)
+            )
+        }
         .sheet(isPresented: $showingCategoryPicker) {
             HomeCategoryPicker(
                 categories: $viewModel.settings.categories,
@@ -195,24 +206,6 @@ struct HomeView: View {
             enabled: appConfig?.extraCategoriesEnabled == true,
             language: Language.selectable(viewModel.settings.language).id
         )
-    }
-
-    /// Canvas F1–F4: a compact segmented switch, leading. While the age sheet
-    /// of the first flip is up it already shows "S deťmi".
-    private var modePicker: some View {
-        Picker("Mode", selection: Binding(
-            get: { viewModel.isFamilyModeOn || viewModel.showingFamilyBandSheet },
-            set: { viewModel.setFamilyMode($0) }
-        )) {
-            Text("Quiz").tag(false)
-                .accessibilityIdentifier("home.mode.quiz")
-            Text("With kids").tag(true)
-                .accessibilityIdentifier("home.mode.family")
-        }
-        .pickerStyle(.segmented)
-        .fixedSize()
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityIdentifier("home.mode")
     }
 
     /// The pack whose start is running spins: the start request names it
@@ -282,6 +275,7 @@ struct HomeView: View {
                     // corner dips below the cards: the page dots' gap holds it.
                 }
                 quizSettingsList
+                playStyleCard
             }
         }
     }
@@ -304,82 +298,39 @@ struct HomeView: View {
                 .frame(height: Metrics.deckHeight)
             }
             quizSettingsList
+            playStyleCard
         }
     }
 
-    /// #252 (founder 2026-11-27): "Game mode" right under the language, a
-    /// choice of two explained in the menu. Quick = the #224.8 quick quiz.
-    private var gameModeMenu: some View {
-        Menu {
-            choiceButton(
-                "Quick game",
-                detail: "Only right or wrong, your score at the end",
-                isSelected: viewModel.settings.quickGame,
-                identifier: "home.gameMode.quick"
-            ) { viewModel.setQuickGame(true) }
-            choiceButton(
-                "With explanations",
-                detail: "Every answer with an explanation and its source",
-                isSelected: !viewModel.settings.quickGame,
-                identifier: "home.gameMode.explained"
-            ) { viewModel.setQuickGame(false) }
-        } label: {
-            HangsConfigRowLabel(
-                label: "Game mode",
-                value: viewModel.settings.quickGame
-                    ? String(localized: "Quick game", bundle: .interface, locale: .interface, comment: "Home game mode option: right or wrong only, no explanation")
-                    : String(localized: "With explanations", bundle: .interface, locale: .interface, comment: "Home game mode option: each answer shows its explanation and source")
-            )
-        }
-        .accessibilityIdentifier("home.quickGame")
+    /// #253: the card under the settings list and its sheet.
+    private var playStyleCard: some View {
+        HomePlayStyleCard(summary: viewModel.playStyleSummary, action: openPlayStyle)
     }
 
-    /// #252 (founder 2026-11-27): "Sound mode", the old "No sound" switch as a
-    /// choice of two. Also in the family list: a round with kids plays on the
-    /// same question screen.
-    private var silentModeRow: some View {
-        Menu {
-            choiceButton(
-                "Audio game",
-                detail: "Questions read aloud, you answer by voice",
-                isSelected: !viewModel.settings.silentMode,
-                identifier: "home.soundMode.audio"
-            ) { viewModel.setSilentMode(false) }
-            choiceButton(
-                "Text game",
-                detail: "No sound: read the questions, type or pick the answer",
-                isSelected: viewModel.settings.silentMode,
-                identifier: "home.soundMode.text"
-            ) { viewModel.setSilentMode(true) }
-        } label: {
-            HangsConfigRowLabel(
-                label: "Sound mode",
-                value: viewModel.settings.silentMode
-                    ? String(localized: "Text game", bundle: .interface, locale: .interface, comment: "Home sound mode option: no sound, the player reads and types or taps")
-                    : String(localized: "Audio game", bundle: .interface, locale: .interface, comment: "Home sound mode option: questions read aloud, answers by voice")
-            )
-        }
-        .accessibilityIdentifier("home.silentMode")
+    /// "Who's playing" in the sheet, only while family mode is offered.
+    private var withKidsBinding: Binding<Bool>? {
+        guard viewModel.isFamilyModeAvailable else { return nil }
+        return Binding(get: { viewModel.isFamilyModeOn }, set: chooseWithKids)
     }
 
-    /// A menu option with a short explanation under its title; the active one
-    /// carries the checkmark like every other Home picker.
-    private func choiceButton(
-        _ title: LocalizedStringKey,
-        detail: LocalizedStringKey,
-        isSelected: Bool,
-        identifier: String,
-        action: @escaping () -> Void
-    ) -> some View {
-        Button(action: action) {
-            if isSelected {
-                Label(title, systemImage: "checkmark")
-            } else {
-                Text(title)
-            }
-            Text(detail)
+    private func openPlayStyle() {
+        viewModel.playSettingsOpened()
+        showingPlayStyle = true
+    }
+
+    private func chooseWithKids(_ withKids: Bool) {
+        guard viewModel.needsFamilyBand(toPlayWithKids: withKids) else {
+            viewModel.setFamilyMode(withKids)
+            return
         }
-        .accessibilityIdentifier(identifier)
+        asksFamilyBand = true
+        showingPlayStyle = false
+    }
+
+    private func playStyleSheetClosed() {
+        guard asksFamilyBand else { return }
+        asksFamilyBand = false
+        viewModel.setFamilyMode(true)
     }
 
     private var settingsButton: some View {
@@ -494,20 +445,12 @@ struct HomeView: View {
                     bandMenu
                     hairline
                     topicMenu
-                    hairline
-                    silentModeRow
                 } else {
-                    gameModeMenu
-                    hairline
                     difficultyMenu
-                    hairline
                     if dynamicTypeSize.isAccessibilitySize {
-                        categoriesButton
                         hairline
+                        categoriesButton
                     }
-                    questionCountMenu
-                    hairline
-                    silentModeRow
                 }
             }
         }
@@ -564,29 +507,6 @@ struct HomeView: View {
             )
         }
         .accessibilityIdentifier("home-difficulty-menu")
-    }
-
-    private var questionCountMenu: some View {
-        Menu {
-            ForEach(QuizSettings.questionCountOptions, id: \.self) { count in
-                Button {
-                    viewModel.setQuestionCount(count)
-                } label: {
-                    if viewModel.settings.numberOfQuestions == count {
-                        Label(String(count), systemImage: "checkmark")
-                    } else {
-                        Text(verbatim: String(count))
-                    }
-                }
-                .accessibilityIdentifier("home.questionCount.\(count)")
-            }
-        } label: {
-            HangsConfigRowLabel(
-                label: "Number of questions",
-                value: String(viewModel.settings.numberOfQuestions)
-            )
-        }
-        .accessibilityIdentifier("home.questionCount")
     }
 
     /// #236: "Vek" replaces "Náročnosť" (canvas F3).

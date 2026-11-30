@@ -106,6 +106,13 @@ enum AnalyticsEvent: Equatable {
     /// #242: a quiz started with a free rotating extra category selected.
     case extraCategoryQuizStarted(category: String)
     case roomSettingsChanged(setting: RoomSettingKind, value: String, surface: RoomSettingsSurface)
+    /// #253: the start setup came up before Home; `trigger` = first / away / new_day.
+    case startSetupShown(trigger: StartSetupGate.Trigger)
+    /// #253: the start setup finished with the player's picks; `pace` and
+    /// `sound` are left out when the branch skipped them.
+    case startSetupCompleted(who: StartSetupFlow.Who, pace: StartSetupFlow.Pace?, sound: StartSetupFlow.Sound?)
+    /// #253: the Home "How you play" card opened its sheet.
+    case homePlaySettingsOpened
 
     var name: String {
         switch self {
@@ -150,6 +157,9 @@ enum AnalyticsEvent: Equatable {
         case .familyTopicSelected: "family_topic_selected"
         case .familyTopicEmpty: "family_topic_empty"
         case .extraCategoryQuizStarted: "extra_category_quiz_started"
+        case .startSetupShown: "start_setup_shown"
+        case .startSetupCompleted: "start_setup_completed"
+        case .homePlaySettingsOpened: "home_play_settings_opened"
         }
     }
 
@@ -226,7 +236,7 @@ enum AnalyticsEvent: Equatable {
             [("has_account", .bool(hasAccount))]
         case let .recapShared(kind):
             [("kind", .string(kind))]
-        case .togetherOpened, .playerNameChanged, .homeSettingsOpened, .voiceLimitNoticeShown:
+        case .togetherOpened, .playerNameChanged, .homeSettingsOpened, .voiceLimitNoticeShown, .homePlaySettingsOpened:
             []
         case let .homeRoundLengthChanged(questions):
             [("questions", .int(questions))]
@@ -264,6 +274,10 @@ enum AnalyticsEvent: Equatable {
             [("category", .string(category))]
         case let .roomSettingsChanged(setting, value, surface):
             [("setting", .string(setting.rawValue)), ("value", .string(value)), ("surface", .string(surface.rawValue))]
+        case let .startSetupShown(trigger):
+            [("trigger", .string(trigger.rawValue))]
+        case let .startSetupCompleted(who, pace, sound):
+            [("who", .string(who.rawValue)), ("pace", pace.map { .string($0.rawValue) }), ("sound", sound.map { .string($0.rawValue) })]
         }
         return pairs.reduce(into: [:]) { result, pair in
             if let value = pair.1 { result[pair.0] = value }

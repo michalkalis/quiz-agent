@@ -1,0 +1,15 @@
+# texts
+trubbo
+Голосом чи тихо?
+Голосом
+Слухаєш і відповідаєш уголос
+Тихо
+Читаєш і пишеш, без звуку
+Готово
+# identifiers
+setup.root
+setup.sound
+setup.sound.voice
+setup.sound.quiet
+setup.steps
+setup.next

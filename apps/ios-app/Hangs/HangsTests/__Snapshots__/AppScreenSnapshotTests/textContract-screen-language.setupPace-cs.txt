@@ -1,0 +1,15 @@
+# texts
+trubbo
+Rychle, nebo s vysvětlením?
+Rychle
+Otázka za otázkou, skóre na konci
+S vysvětlením
+Po každé otázce se dozvíš proč
+Dál
+# identifiers
+setup.root
+setup.pace
+setup.pace.fast
+setup.pace.explained
+setup.steps
+setup.next

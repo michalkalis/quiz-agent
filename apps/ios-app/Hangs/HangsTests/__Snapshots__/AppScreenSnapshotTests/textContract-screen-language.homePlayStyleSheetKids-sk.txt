@@ -1,0 +1,16 @@
+# texts
+Ako hráš
+Hotovo
+Kto hrá
+Tento telefón
+S deťmi
+Kto hrá
+Režim zvuku
+Hlasom
+Potichu
+Režim zvuku
+# identifiers
+home.playStyle.sheet
+home.playStyle.done
+home.playStyle.who
+home.playStyle.sound

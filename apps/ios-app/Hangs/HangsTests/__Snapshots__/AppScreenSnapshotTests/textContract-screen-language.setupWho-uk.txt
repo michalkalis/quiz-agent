@@ -1,0 +1,18 @@
+# texts
+trubbo
+Хто грає?
+Цей телефон
+Граєш ти, можна й з людьми поруч
+З дітьми
+Відповідаєш ти, а діти вгадують разом із тобою.
+Мультиплеєр
+Кожен відповідає на своєму телефоні.
+Далі
+# identifiers
+setup.root
+setup.who
+setup.who.this_phone
+setup.who.kids
+setup.who.multiplayer
+setup.steps
+setup.next

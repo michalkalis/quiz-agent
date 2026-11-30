@@ -1136,19 +1136,20 @@ Answer tap opens `question.textField` and the probe stays `askingQuestion`
 **Type:** XCUITest (`RSResultTests`). "No sound" (founder 2026-11-22).
 
 **Hypothesis:** with the Home "No sound" switch on, nothing reads, listens or
-counts down: the question opens with the typed field ready, the mic never
-opens by itself, and the typed answer reaches a result that offers nothing
-to hear.
+counts down: the question offers Type (the field and its keyboard wait for
+it, #253.1), the mic never opens by itself, and the typed answer reaches a
+result that offers nothing to hear.
 
 **Preconditions:** `--ui-test`; Home `home.silentMode` switched on.
 
-**Steps:** start a quiz; wait 5 s on the question; type "Paris" into
-`question.textField`, tap `question.textSubmit`.
+**Steps:** start a quiz; wait 5 s on the question; tap
+`question.textInputToggle`, type "Paris" into `question.textField`, tap
+`question.textSubmit`.
 
-**Asserts:** `question.textField` exists at once; `question.record` and
-`question.textInputToggle` do not; after 5 s the probe reads `askingQuestion`,
-no `question.stop`, no `listen-bar`; the result appears without
-`result.hearIt`. App alive.
+**Asserts:** `question.textInputToggle` exists at once; `question.textField`
+and `question.record` do not; after 5 s the probe reads `askingQuestion`,
+no `question.stop`, no `listen-bar`, still no field; Type opens the field;
+the result appears without `result.hearIt`. App alive.
 
 ---
 

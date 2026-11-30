@@ -117,9 +117,10 @@ final nonisolated class RSResultTests: XCTestCase {
     // MARK: RS-48 — A silent quiz is answered by typing, without a time limit
 
     // Founder 2026-11-22 ("No sound", since #252 "Text game"): with it chosen on Home, the question
-    // opens with the typed field ready and no Answer button, no countdown
-    // moves it on by itself, the typed answer reaches the result, and the
-    // result offers nothing to hear.
+    // offers Type and no Answer button, no countdown moves it on by itself,
+    // the typed answer reaches the result, and the result offers nothing to
+    // hear. #253.1: the field (and its keyboard) waits for Type; opened by
+    // itself it covered the question.
     @MainActor
     func testRS48SilentQuizIsTypedWithoutTimeLimit() async throws {
         let app = RSFlow.launch()
@@ -128,15 +129,18 @@ final nonisolated class RSResultTests: XCTestCase {
         home.choose("home.soundMode.text", in: home.soundModeMenu, scenario: "RS-48")
 
         let question = RSFlow.startQuiz(app)
-        XCTAssertTrue(question.textField.waitForExistence(timeout: 3), "RS-48: the typed field is not open at once")
+        XCTAssertTrue(question.textInputToggle.waitForExistence(timeout: 3), "RS-48: a silent question offers no Type")
+        XCTAssertFalse(question.textField.exists, "RS-48: the typed field opened by itself over the question")
         XCTAssertFalse(question.recordButton.exists, "RS-48: a silent question offers the mic")
-        XCTAssertFalse(question.textInputToggle.exists, "RS-48: Type is shown although the field is open")
         // Real time on purpose: a sound quiz shows its think countdown by now.
         try await Task.sleep(for: .seconds(5))
         question.waitForState("askingQuestion", timeout: 5)
         XCTAssertFalse(question.stopButton.exists, "RS-48: the mic opened by itself")
         XCTAssertFalse(app.descendants(matching: .any)["listen-bar"].exists, "RS-48: a countdown runs on a silent question")
 
+        XCTAssertFalse(question.textField.exists, "RS-48: the typed field opened by itself over the question")
+        question.textInputToggle.tap()
+        XCTAssertTrue(question.textField.waitForExistence(timeout: 3), "RS-48: Type did not open the typed field")
         question.textField.tap()
         question.textField.typeText("Paris")
         question.textSubmit.tap()

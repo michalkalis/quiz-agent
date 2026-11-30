@@ -259,9 +259,7 @@ async def test_start_setup_events_keep_only_the_picks():
         {"who": "this_phone", "pace": "fast", "sound": "quiet", "name": "x"},
     )
     assert completed == {"who": "this_phone", "pace": "fast", "sound": "quiet"}
-    opened = clean_properties(
-        CLIENT_EVENTS["home_play_settings_opened"], {"name": "x"}
-    )
+    opened = clean_properties(CLIENT_EVENTS["home_play_settings_opened"], {"name": "x"})
     assert opened == {}
 
 

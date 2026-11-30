@@ -166,9 +166,21 @@ extension QuizViewModel {
     /// holds the countdown where it stands and the mic stays shut until the
     /// question is over: send grades the typed answer, Skip moves on as
     /// usual, and the next question arms its own window (`transition`).
+    /// #253.1: in the quick game the clock keeps running while the player
+    /// types, and its end sends what is typed instead of opening the mic.
     func beginTypingAnswer() {
         guard quizState == .askingQuestion else { return }
-        quizTimersController.holdThinkingTimeForTyping()
+        if isQuickGame {
+            quizTimersController.typeAgainstDeadline()
+        } else {
+            quizTimersController.holdThinkingTimeForTyping()
+        }
+    }
+
+    /// #253.1 (founder 2026-11-29): the quick game has no pause. A pause
+    /// from elsewhere (a modal's hold, CarPlay) still keeps its way back.
+    var offersPause: Bool {
+        !isQuickGame || isPaused
     }
 
     /// The toolbar's single pause/resume control (and the spoken "pauza").
@@ -179,7 +191,7 @@ extension QuizViewModel {
         isHeldByModal = false
         if isPaused {
             exitPause()
-        } else {
+        } else if offersPause {
             enterPause()
         }
     }

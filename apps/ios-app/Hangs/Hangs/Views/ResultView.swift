@@ -101,7 +101,8 @@ struct ResultView: View {
             isPauseEnabled: autoAdvanceActive || viewModel.isPaused,
             onClose: confirmEndQuiz,
             onMute: viewModel.isSilentMode ? nil : { Task { await viewModel.toggleMute() } },
-            onPause: { viewModel.isPaused ? viewModel.resumeAutoAdvance() : viewModel.pauseQuiz() },
+            // #253.1: the quick game has no pause.
+            onPause: viewModel.offersPause ? { viewModel.isPaused ? viewModel.resumeAutoAdvance() : viewModel.pauseQuiz() } : nil,
             onSettings: { showQuizSettings = true },
             onFeedback: ratingEntry?.isEnabled == true ? ratingEntry?.openFeedback : nil,
             onRateQuestion: rateQuestionAction

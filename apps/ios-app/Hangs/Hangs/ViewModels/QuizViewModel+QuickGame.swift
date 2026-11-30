@@ -10,6 +10,15 @@
 //  state moves through the same `.skipping` → `.askingQuestion` transition the
 //  deferred-reveal flow already uses. Answered questions still show results.
 //
+//  #253.1 (founder 2026-11-29/30): the quick game has a hard deadline and no
+//  pause. By voice, the think window and the answer window are the time: an
+//  answer window that ends without an answer times the question out, with no
+//  "Think more." and no Again / Skip sheet. In a silent quiz the question has
+//  5 s (multiple choice) or 15 s (typed) from its first frame; a typed answer
+//  that is not sent yet goes out when the time runs out. A question whose
+//  time ran out is the same skip request, counted as a wrong answer, with the
+//  right answer in the note.
+//
 
 import Foundation
 
@@ -17,24 +26,35 @@ extension QuizViewModel {
     /// How long the "Skipped, correct: X" note stays on the next question.
     static let quickSkipNoteDuration: Duration = .seconds(4)
 
+    /// #253.1: a silent quick game's time for a multiple-choice question.
+    static let quickChoiceDeadline = 5
+    /// #253.1: a silent quick game's time for a typed answer.
+    static let quickTypedDeadline = 15
+
+    /// The quick game is on for this round. The daily challenge keeps its
+    /// result card (its crowd strip lives there); a family round (#236) keeps
+    /// it too, the explanation is the point there.
+    var isQuickGame: Bool {
+        settings.quickGame && activeDaily == nil && !isFamilySession
+    }
+
     /// Whether this evaluation is a skip the quick quiz answers with the note.
-    /// The daily challenge keeps its result card (its crowd strip lives there);
-    /// a family round (#236) keeps it too, the explanation is the point there.
     func quickGameSkips(_ evaluation: Evaluation) -> Bool {
-        settings.quickGame && activeDaily == nil && !isFamilySession && evaluation.result == .skipped
+        isQuickGame && evaluation.result == .skipped
     }
 
     /// #252 (founder 2026-11-27): "Quick game" shows only whether the answer
     /// was right; "With explanations" adds the explanation and its source. The
     /// daily challenge and a family round keep both, as for the skip above.
     var resultShowsExplanation: Bool {
-        !settings.quickGame || activeDaily != nil || isFamilySession
+        !isQuickGame
     }
 
-    func showQuickSkipNote(_ correctAnswer: String) {
+    func showQuickSkipNote(_ correctAnswer: String, timedOut: Bool = false) {
         let answer = correctAnswer.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !answer.isEmpty else { return }
         quickSkipNote = answer
+        quickNoteTimedOut = timedOut
         taskBag.add(Task { [weak self] in
             guard let self else { return }
             try? await clock.sleep(for: Self.quickSkipNoteDuration)
@@ -48,5 +68,67 @@ extension QuizViewModel {
         guard settings.quickGame != on else { return }
         settings.quickGame = on
         trackAnalytics(.quickGameChanged(enabled: on))
+    }
+
+    // MARK: - The deadline (#253.1)
+
+    /// A silent quiz's question window: only the quick game has one.
+    func startQuickSilentDeadline(resumingAt heldSeconds: Int = 0) {
+        guard isQuickGame, let question = currentQuestion else { return }
+        let seconds = question.isMultipleChoice ? Self.quickChoiceDeadline : Self.quickTypedDeadline
+        quizTimersController.startThinkingTimeCountdown(resumingAt: heldSeconds, quickDeadline: seconds)
+    }
+
+    /// The question screen's typed field changed.
+    func noteTypedDraft(_ text: String) {
+        guard let id = currentQuestion?.id else { return }
+        typedAnswerDraft = (id, text)
+    }
+
+    /// The window ran out in a quick game. Handed to a task of its own: the
+    /// skip cancels the window whose task calls this.
+    func quickDeadlinePassed() {
+        guard isQuickGame, quizState == .askingQuestion, let question = currentQuestion else { return }
+        let owner = currentAttempt
+        let draft = typedAnswerDraft?.questionId == question.id
+            ? typedAnswerDraft?.text.trimmingCharacters(in: .whitespacesAndNewlines) ?? "" : ""
+        taskBag.add(Task { [weak self] in
+            guard let self, attemptLedger.ownsQuestion(owner, "quickDeadline.handoff") else { return }
+            if !draft.isEmpty, !question.isMultipleChoice {
+                trackAnalytics(quickTimedOutEvent(draftSent: true))
+                await resubmitAnswer(String(draft.prefix(TextInputLimit.answer)))
+            } else {
+                await submitSkip(timedOut: true)
+            }
+        }, key: .quickDeadline)
+    }
+
+    /// Whether this response is the deadline's skip. One-shot.
+    func takeQuickTimeout(question: Question, evaluation: Evaluation) -> Bool {
+        defer { quickTimeoutQuestionId = nil }
+        return quickTimeoutQuestionId == question.id && evaluation.result == .skipped
+    }
+
+    func quickTimedOutEvent(draftSent: Bool) -> AnalyticsEvent {
+        .quickAnswerTimedOut(
+            mode: isSilentMode ? .silent : .voice,
+            kind: currentQuestion?.isMultipleChoice == true ? .mcq : .open,
+            draftSent: draftSent
+        )
+    }
+}
+
+extension Evaluation {
+    /// #253.1: a quick game's skip after its time ran out, as a wrong answer.
+    var timedOut: Evaluation {
+        Evaluation(
+            userAnswer: "",
+            result: .incorrect,
+            points: 0,
+            correctAnswer: correctAnswer,
+            questionId: questionId,
+            explanation: explanation,
+            headlineAnswer: headlineAnswer
+        )
     }
 }

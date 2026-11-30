@@ -142,6 +142,14 @@ final class QuizViewModel: ObservableObject {
     /// #224.8: the right answer of the question a quick quiz just skipped,
     /// shown briefly on the next one (`QuizViewModel+QuickGame`).
     @Published var quickSkipNote: String?
+    /// #253.1: the note is for a question whose time ran out ("Time's up").
+    @Published var quickNoteTimedOut = false
+    /// #253.1: the question a quick game's deadline skipped; its result
+    /// counts as a wrong answer (`QuizViewModel+QuickGame`).
+    var quickTimeoutQuestionId: String?
+    /// #253.1: what the player has typed on the open question, sent when a
+    /// quick game's time runs out (`noteTypedDraft`).
+    var typedAnswerDraft: (questionId: String, text: String)?
     /// #200: the custom pack the latest start asked for, nil for the shared
     /// library. Kept from the start request, not the created session, so a
     /// start that failed before its session existed still retries the same
@@ -425,7 +433,7 @@ final class QuizViewModel: ObservableObject {
     /// fill fraction. 0 means "no countdown is running" (fill hidden).
     var answerWindowTotal: Int {
         if quizState == .recording { return quizTimersController.recordingCountdownTotal }
-        if answerWindowRemaining > 0 { return settings.thinkingTime }
+        if answerWindowRemaining > 0 { return quizTimersController.deadlineWindowTotal ?? settings.thinkingTime }
         return 0
     }
 
@@ -1095,8 +1103,11 @@ final class QuizViewModel: ObservableObject {
                 // #208.7: a "next" said over the read skips at once; the read's
                 // tail must not start the think window on the way out.
                 guard self.quizState == .askingQuestion else { return }
-                // Silent mode: no time limit and no mic, the question waits.
-                guard !self.isSilentMode else { return }
+                // Silent mode: no mic; only a quick game's deadline (#253.1).
+                guard !self.isSilentMode else {
+                    self.startRecordingOrTimer()
+                    return
+                }
                 self.attemptLedger.latency.openWindow(questionId: self.currentQuestion?.id)
                 self.quizTimersController.startThinkingTimeCountdown(
                     readingPause: afterSilentRead ? self.silentReadingPause : .zero
@@ -1201,7 +1212,8 @@ final class QuizViewModel: ObservableObject {
             stopRecordingAndSubmit: { [weak self] reason in await self?.recordingCoordinator.stopRecordingAndSubmit(reason: reason) },
             confirmAnswer: { [weak self] owner in await self?.recordingCoordinator.confirmAnswer(trigger: .autoConfirm(owner)) },
             proceedToNextQuestion: { [weak self] in await self?.proceedToNextQuestion() },
-            announcePhase: { [weak self] cue in await self?.announcePhase(cue) }
+            announcePhase: { [weak self] cue in await self?.announcePhase(cue) },
+            deadlinePassed: { [weak self] in self?.quickDeadlinePassed() }
         )
     }
 
@@ -1271,7 +1283,9 @@ final class QuizViewModel: ObservableObject {
             takeNoAnswerOffer: { [persistenceStore] in
                 defer { persistenceStore.incrementNoAnswerOfferHeardCount() }
                 return PhasePrompt.noAnswerOffer(heardCount: persistenceStore.noAnswerOfferHeardCount)
-            }
+            },
+            isQuickGame: { [weak self] in self?.isQuickGame ?? false },
+            quickTimeOut: { [weak self] in await self?.submitSkip(timedOut: true) }
         )
     }
 
@@ -2273,8 +2287,9 @@ final class QuizViewModel: ObservableObject {
         await submitSkip()
     }
 
-    /// Skip the current question
-    func submitSkip() async {
+    /// Skip the current question. `timedOut` (#253.1): a quick game's time ran
+    /// out; the same request, counted as a wrong answer when it comes back.
+    func submitSkip(timedOut: Bool = false) async {
         // A skip is legal only while the question is open (.askingQuestion) or is
         // being voice-answered (.recording) — mirroring submitMCQAnswer. The MCQ
         // Skip button stays enabled through the 1-3 s evaluation, and
@@ -2309,7 +2324,8 @@ final class QuizViewModel: ObservableObject {
         // on (the state is the single-flight token, as in submitMCQAnswer).
         guard transition(to: .skipping) else { return }
         errorMessage = nil
-        trackAnalytics(.questionSkipped(quick: settings.quickGame))
+        quickTimeoutQuestionId = timedOut ? currentQuestion?.id : nil
+        trackAnalytics(timedOut ? quickTimedOutEvent(draftSent: false) : .questionSkipped(quick: settings.quickGame))
 
         // Stop any playing question audio immediately
         await audioDeviceState.stopAnyPlayingAudio()
@@ -2553,10 +2569,14 @@ final class QuizViewModel: ObservableObject {
     /// waits a silent reading pause first (`silentReadingPause`).
     func startRecordingOrTimer(resumingAt heldSeconds: Int = 0, afterSilentRead: Bool = false) {
         guard quizState == .askingQuestion, !isRerecording else { return }
-        // Silent mode (founder 2026-11-22): no time limit and no mic; the
-        // question waits for a typed or tapped answer or Skip. Before the
-        // voice allowance, which has nothing to say in a silent quiz.
-        guard !isSilentMode else { return }
+        // Silent mode (founder 2026-11-22): no mic; the question waits for a
+        // typed or tapped answer or Skip. #253.1: a quick game gives it a
+        // deadline. Before the voice allowance, which has nothing to say in a
+        // silent quiz.
+        guard !isSilentMode else {
+            startQuickSilentDeadline(resumingAt: heldSeconds)
+            return
+        }
         // Free tier split (2026-11-21): no think window and no mic when the
         // voice answers are used up; the question waits for a typed or tapped
         // answer.
@@ -2618,7 +2638,7 @@ final class QuizViewModel: ObservableObject {
         currentSession = response.session
 
         // CRITICAL: Validate evaluation exists before showing result
-        guard let evaluation = response.evaluation else {
+        guard var evaluation = response.evaluation else {
             Logger.quiz.error("❌ No evaluation in response, cannot show result")
             setError(
                 message: String(localized: "Could not evaluate your answer. Please try again.", bundle: .interface, locale: .interface, comment: "Shown when the server response contained no evaluation"),
@@ -2642,6 +2662,10 @@ final class QuizViewModel: ObservableObject {
             setError(message: String(localized: "No question to evaluate", bundle: .interface, locale: .interface, comment: "Inline error: result arrived but there is no current question to pair it with"), context: .general)
             return
         }
+
+        // #253.1: a quick game's deadline went out as a skip; it counts as wrong.
+        let timedOut = takeQuickTimeout(question: question, evaluation: evaluation)
+        if timedOut { evaluation = evaluation.timedOut }
 
         // #205: the crowd strip belongs to this question's result card.
         if let crowd = response.crowd {
@@ -2705,9 +2729,10 @@ final class QuizViewModel: ObservableObject {
         let resultOwner = currentAttempt
         // #224.8: a quick quiz's skip has no interstitial either: the same
         // immediate advance, plus a brief note of the right answer.
-        let quickSkip = quickGameSkips(evaluation)
+        // #253.1: so does a quick game's question whose time ran out.
+        let quickSkip = quickGameSkips(evaluation) || timedOut
         if answerRevealMode == .endOfSet || quickSkip {
-            if quickSkip { showQuickSkipNote(evaluation.correctAnswer) }
+            if quickSkip { showQuickSkipNote(evaluation.correctAnswer, timedOut: timedOut) }
             taskBag.add(Task { [weak self] in
                 guard let self, self.attemptLedger.ownsQuestion(resultOwner, "deferredAdvance") else { return }
                 await self.advanceToNextQuestionOrFinish()
@@ -3021,6 +3046,8 @@ final class QuizViewModel: ObservableObject {
         // the quiz is torn down (resetToHome / endQuiz / paywall reset).
         audioService.deactivateSession()
         quickSkipNote = nil
+        quickTimeoutQuestionId = nil
+        typedAnswerDraft = nil
         currentQuestion = nil
         currentSession = nil // also zeroes the derived score/questionsAnswered (T7)
         sessionCorrectCount = 0

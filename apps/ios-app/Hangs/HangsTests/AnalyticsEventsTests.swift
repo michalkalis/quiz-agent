@@ -66,6 +66,7 @@ private let backendClientEvents: [String: Set<String>] = [
     "voice_limit_notice_shown": [],
     "home_round_length_changed": ["questions"],
     "question_skipped": ["quick"],
+    "quick_answer_timed_out": ["mode", "kind", "draft_sent"],
     "pack_topic_checked": ["verdict"],
     "shared_quiz_pasted": ["outcome"],
     // #236 family mode (A1). Added to the server allowlist in its own backend PR.
@@ -127,6 +128,7 @@ private let everyEvent: [AnalyticsEvent] = [
     .voiceLimitNoticeShown,
     .homeRoundLengthChanged(questions: 8),
     .questionSkipped(quick: true),
+    .quickAnswerTimedOut(mode: .silent, kind: .open, draftSent: true),
     .packTopicChecked(verdict: "blocked"),
     .sharedQuizPasted(outcome: .notALink),
     .familyModeChanged(enabled: true),

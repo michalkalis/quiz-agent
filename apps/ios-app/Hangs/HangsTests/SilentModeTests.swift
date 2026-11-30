@@ -5,9 +5,10 @@
 //  "No sound" (founder 2026-11-22): a switch on Home for playing where the
 //  phone must stay quiet. With it on, nothing in the quiz makes a sound or
 //  listens: no read aloud, no microphone (no permission prompt either), no
-//  voice commands, no tones, no spoken result. A question has no time limit,
-//  the typed field is open at once, and the player leaves it by sending or
-//  skipping. Nothing in a silent quiz may use up a free voice answer.
+//  voice commands, no tones, no spoken result. A question has no time limit
+//  (#253.1: except in the quick game), Type opens the typed field (#253.1:
+//  the keyboard that opened by itself covered the question), and the player
+//  leaves it by sending or skipping. Nothing in a silent quiz may use up a free voice answer.
 //
 
 import Clocks
@@ -206,9 +207,10 @@ struct SilentModeTests {
 
     // MARK: - The screens
 
-    // WHY: typing is the way to answer, so the field is there from the start,
-    // with send and Skip; Answer (the mic), Type and the mute are not.
-    @Test("the open question shows the typed field and no voice controls")
+    // WHY: typing is the way to answer, so Type and Skip are there; Answer
+    // (the mic) and the mute are not. #253.1: the field (and its keyboard)
+    // waits for Type, it covered the question when it opened by itself.
+    @Test("the open question offers Type and Skip and no voice controls")
     func questionScreenIsTyped() async throws {
         let rig = makeRig()
         onQuestion(rig)
@@ -216,10 +218,10 @@ struct SilentModeTests {
         let view = QuestionView(viewModel: rig.vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            for id in ["question.textField", "question.textSubmit", "question.skip"] {
+            for id in ["question.textInputToggle", "question.skip"] {
                 #expect(throws: Never.self, "\(id) is missing") { try tree.find(viewWithAccessibilityIdentifier: id) }
             }
-            for id in ["question.record", "question.textInputToggle", "listen-bar", "question.replayGlyph"] {
+            for id in ["question.record", "question.textField", "listen-bar", "question.replayGlyph"] {
                 #expect(throws: (any Error).self, "\(id) is on a silent question") { try tree.find(viewWithAccessibilityIdentifier: id) }
             }
         }

@@ -61,6 +61,15 @@ final class QuizTimersController: ObservableObject {
     /// question (`endTypingHold`).
     @Published private(set) var isHeldForTyping = false
 
+    /// #253.1 (founder 2026-11-29): the quick game's typed answer runs against
+    /// the clock. Typing holds nothing; the window's end is the deadline
+    /// instead of the mic. Ends with the question (`endTypingHold`).
+    private(set) var isTypingAgainstDeadline = false
+
+    /// #253.1: the length of a quick-game deadline window (5 s or 15 s in a
+    /// silent quiz), the countdown's fill; nil = the think window's own length.
+    private(set) var deadlineWindowTotal: Int?
+
     /// The façade's shared task owner (decision 4 register/cancel handle).
     let taskBag: TaskBag
 
@@ -87,6 +96,10 @@ final class QuizTimersController: ObservableObject {
     /// #243.3: says the phase that starts ("Think." / "Answer."), returning
     /// when the line has played or at once when nothing is said.
     let announcePhase: @MainActor (PhaseCue) async -> Void
+    /// #253.1: a quick game's window ran out with no answer; the façade sends
+    /// the typed draft or times the question out. Called from the window's
+    /// own task, so the façade hands the work to a task of its own.
+    let deadlinePassed: @MainActor () -> Void
 
     /// #243.3: the two moments of the think window the quiz speaks.
     enum PhaseCue: Equatable {
@@ -107,7 +120,8 @@ final class QuizTimersController: ObservableObject {
         stopRecordingAndSubmit: @escaping @MainActor (RecordingStopReason) async -> Void,
         confirmAnswer: @escaping @MainActor (AttemptID) async -> Void,
         proceedToNextQuestion: @escaping @MainActor () async -> Void,
-        announcePhase: @escaping @MainActor (PhaseCue) async -> Void = { _ in }
+        announcePhase: @escaping @MainActor (PhaseCue) async -> Void = { _ in },
+        deadlinePassed: @escaping @MainActor () -> Void = {}
     ) {
         self.taskBag = taskBag
         self.clock = clock
@@ -122,6 +136,7 @@ final class QuizTimersController: ObservableObject {
         self.confirmAnswer = confirmAnswer
         self.proceedToNextQuestion = proceedToNextQuestion
         self.announcePhase = announcePhase
+        self.deadlinePassed = deadlinePassed
     }
 
     /// T7 unified reset model: clears this child's own scoped state; task
@@ -132,6 +147,8 @@ final class QuizTimersController: ObservableObject {
         thinkingTimeCountdown = 0
         heldThinkingSeconds = 0
         isHeldForTyping = false
+        isTypingAgainstDeadline = false
+        deadlineWindowTotal = nil
         recordingCountdown = 0
         recordingCountdownTotal = 0
         isPaused = false
@@ -145,7 +162,10 @@ final class QuizTimersController: ObservableObject {
     /// `readingPause` (#208): nothing read the question aloud, so the window
     /// stands still at full for this long before it drains. Same task and key
     /// as the countdown, so every cancel and pause hold covers it too.
-    func startThinkingTimeCountdown(resumingAt heldSeconds: Int = 0, readingPause: Duration = .zero) {
+    /// `quickDeadline` (#253.1): a silent quick game's window of that many
+    /// seconds from the question's first frame. No line, no reading pause,
+    /// and its end is the deadline (`deadlinePassed`), never the mic.
+    func startThinkingTimeCountdown(resumingAt heldSeconds: Int = 0, readingPause: Duration = .zero, quickDeadline: Int? = nil) {
         // #173: paused means paused. The re-arm guard `startAutoConfirmIfEnabled`
         // has always had, applied to the window the QUESTION screen runs on —
         // without it a question-TTS tail resolved by the pause's own
@@ -164,9 +184,10 @@ final class QuizTimersController: ObservableObject {
             return
         }
 
-        let thinkingSeconds = heldSeconds > 0 ? heldSeconds : settings().thinkingTime
+        let thinkingSeconds = heldSeconds > 0 ? heldSeconds : quickDeadline ?? settings().thinkingTime
 
         cancelThinkingTime()
+        deadlineWindowTotal = quickDeadline
         let owner = attemptLedger.current
         // #208: full and still from the first frame of the reading pause.
         if readingPause > .zero { thinkingTimeCountdown = max(thinkingSeconds, 0) }
@@ -203,15 +224,15 @@ final class QuizTimersController: ObservableObject {
                 if Task.isCancelled { return }
                 guard self.quizState() == .askingQuestion,
                       self.attemptLedger.ownsQuestion(owner, "thinkingTime.fire") else { return }
-                await self.announceAnswer(owner: owner)
+                await self.windowEnded(owner: owner, isDeadline: quickDeadline != nil)
                 return
             }
 
             self.thinkingTimeCountdown = thinkingSeconds
             // #243.3: a fresh window says so first and drains after the line,
             // so the player keeps every second it names. A window a pause or
-            // typing held resumes without a word.
-            if heldSeconds == 0 {
+            // typing held resumes without a word. A deadline says nothing.
+            if heldSeconds == 0, quickDeadline == nil {
                 await self.announcePhase(.thinkStart(seconds: thinkingSeconds))
                 guard !Task.isCancelled,
                       self.quizState() == .askingQuestion,
@@ -245,9 +266,20 @@ final class QuizTimersController: ObservableObject {
 
             guard self.quizState() == .askingQuestion,
                   self.attemptLedger.ownsQuestion(owner, "thinkingTime.fire") else { return }
-            await self.announceAnswer(owner: owner)
+            await self.windowEnded(owner: owner, isDeadline: quickDeadline != nil)
         }
         taskBag.add(task, key: .thinkingTime)
+    }
+
+    /// #253.1: the window ran out. A quick game's deadline, or a typed answer
+    /// in one, ends the question; otherwise "Answer." and the mic.
+    private func windowEnded(owner: AttemptID, isDeadline: Bool) async {
+        guard isDeadline || isTypingAgainstDeadline else {
+            await announceAnswer(owner: owner)
+            return
+        }
+        attemptLedger.record(.timer, "quickDeadline.fire")
+        deadlinePassed()
     }
 
     /// #243.3: "Answer." right before the mic opens on its own, then the mic
@@ -305,8 +337,14 @@ final class QuizTimersController: ObservableObject {
         cancelThinkingTime()
     }
 
+    /// #253.1: typing started in a quick game. The window keeps draining.
+    func typeAgainstDeadline() {
+        isTypingAgainstDeadline = true
+    }
+
     /// F3: the question the player typed for is over (sent, skipped, ended).
     func endTypingHold() {
+        isTypingAgainstDeadline = false
         guard isHeldForTyping else { return }
         isHeldForTyping = false
         heldThinkingSeconds = 0

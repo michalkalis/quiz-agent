@@ -18047,6 +18047,29 @@
         }
       }
     },
+    "Time's up, correct: %@" : {
+      "comment" : "Quick game: brief note on the next question after the time for a question ran out (it counts as wrong); placeholder is the right answer",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čas vypršal, správne: %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čas vypršel, správně: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Час вийшов, правильно: %@"
+          }
+        }
+      }
+    },
     "Together" : {
       "comment" : "Hra spolu (#212)",
       "localizations" : {

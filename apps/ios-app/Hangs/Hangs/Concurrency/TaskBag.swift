@@ -40,6 +40,7 @@ enum TaskKey: Hashable, Sendable {
     case inputLevel // #185 track F: the mic level the listen bar breathes with
     case quizEndPrompt // #188 G1/G3: the error / set-end line, then that screen's command window
     case quickSkipNote // #224.8: the "Skipped, correct: X" note leaves by itself
+    case quickDeadline // #253.1: a quick game's time ran out; the draft or the timeout goes out
     case explanationReadOut // #188 G4: "hear it" on the result reads the explanation
     case roundEndPaywall // #240.9: the paywall after a round the monthly limit ended
     case voiceLimitPrompt // 2026-11-21: the once-a-month "voice answers used up" line

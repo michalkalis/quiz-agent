@@ -107,12 +107,6 @@ final class RecordingCoordinator: ObservableObject {
         return line.text
     }
 
-    /// See `RecordingState.thinkMoreQuestionKey` (#243.4).
-    var thinkMoreQuestionKey: String? {
-        get { recordingState.thinkMoreQuestionKey }
-        set { recordingState.thinkMoreQuestionKey = newValue }
-    }
-
     /// See `RecordingState.recordingTrigger` (#240.9).
     var recordingTrigger: RecordingTrigger? {
         get { recordingState.recordingTrigger }

@@ -25,6 +25,9 @@
 //  understand. The sheet now says its choices ("Repeat the question, again, or
 //  next?") before it listens for them, and "repeat" leads back to the question.
 //
+//  #251 (founder 2026-11-30): "Think more." is gone. A silent window opens the
+//  sheet at once; its spoken offer already says how to go on.
+//
 //  #253.1 (founder 2026-11-29): the quick game has a hard deadline. A miss
 //  there is the end of its time: no "Think more.", no retry, no sheet; the
 //  question is skipped and counts as wrong (`timeOutQuickQuestion`).
@@ -85,42 +88,24 @@ extension RecordingCoordinator {
         let paused = isPaused()
         let retries = allowAutoRetry && !paused && emptyAnswerRetryQuestionKey != questionKey
         // #243.4: only the generic line can mean silence; an MCQ line means the
-        // server heard an answer naming no option.
-        let thinksAgain = retries && prompt == .didNotCatch && !heardSpeech
+        // server heard an answer naming no option. #251 (founder 2026-11-30):
+        // silence no longer goes back to thinking ("Think more."); it opens the
+        // sheet at once, whose spoken offer says what to say next.
+        let silent = prompt == .didNotCatch && !heardSpeech
+        let autoRetries = retries && !silent
         SentryLog.info("no answer captured", category: .audio, attributes: [
             "heardSpeech": heardSpeech,
-            "outcome": thinksAgain ? "thinkAgain" : retries ? "autoRetry" : "sheet",
+            "outcome": autoRetries ? "autoRetry" : "sheet",
             "attempt": attempt.description,
             "paused": paused,
         ])
 
-        if thinksAgain {
-            emptyAnswerRetryQuestionKey = questionKey
-            thinkAgainAfterSilence(owner: attempt)
-        } else if retries {
+        if autoRetries {
             emptyAnswerRetryQuestionKey = questionKey
             retryAfterEmptyAnswer(prompt: prompt, owner: attempt)
         } else {
             presentNoAnswerChoice()
         }
-    }
-
-    // MARK: - 1a. Silence: back to thinking (#243.4)
-
-    /// Back to the open question with a fresh think window that says "Think
-    /// more." (`takeThinkMore`). No line, no hint, and the mic stays shut until
-    /// that window runs out or the player asks for it.
-    private func thinkAgainAfterSilence(owner: AttemptID) {
-        cancelAutoConfirm()
-        cancelThinkingTime()
-        // A re-record earlier on this question latched it; the new window must
-        // not find itself blocked by it.
-        setIsRerecording(false)
-        guard transition(to: .askingQuestion) else { return }
-        thinkMoreQuestionKey = owner.questionId ?? ""
-        attemptLedger.record(.prompt, "emptyAnswer.thinkAgain")
-        refreshCommandWindow()
-        startThinkingTime()
     }
 
     // MARK: - 0. Quick game: the time is up (#253.1)
@@ -140,13 +125,6 @@ extension RecordingCoordinator {
             guard let self, attemptLedger.owns(owner, "emptyAnswer.quickTimeout") else { return }
             await quickTimeOut()
         }, key: .quickDeadline)
-    }
-
-    /// Whether the think window that starts now on `questionId` is the one
-    /// after a silence. One-shot: every phase cue consumes it.
-    func takeThinkMore(questionId: String?) -> Bool {
-        defer { thinkMoreQuestionKey = nil }
-        return thinkMoreQuestionKey != nil && thinkMoreQuestionKey == (questionId ?? "")
     }
 
     // MARK: - 1. Automatic retry

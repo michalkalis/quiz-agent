@@ -67,10 +67,6 @@ struct RecordingState {
     /// the SECOND miss must still find the budget used and open the sheet.
     var emptyAnswerRetryQuestionKey: String?
 
-    /// #243.4: the question whose next think window says "Think more."
-    /// instead of "Think." — set when an answer window heard nothing.
-    var thinkMoreQuestionKey: String?
-
     /// #243.4: the last app line spoken on a question (`questionId ?? ""`),
     /// taken by the next recording as its `recordingEchoLine`.
     var lastSpokenLine: (questionKey: String, text: String)?

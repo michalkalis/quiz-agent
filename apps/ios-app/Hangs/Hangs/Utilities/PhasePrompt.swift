@@ -20,11 +20,9 @@ enum PhasePrompt: Equatable, Sendable {
     /// The think window starts. `seconds` names the window in the longer
     /// line; `nil`, or a length without its own clip, says just "Think.".
     case think(seconds: Int?)
-    /// Back to thinking after an answer window heard nothing (#243.4).
-    case thinkMore
     /// The mic opens on its own for the answer.
     case answer
-    /// The second silence (#243.4): "I can't hear an answer. Say: repeat, and
+    /// A silent answer window (#243.4; the first one since #251): "I can't hear an answer. Say: repeat, and
     /// I'll read the question. Say: again, …" — the long line the first
     /// `longNoAnswerOfferPlays` times a player hears it, then `noAnswerOfferShort`.
     case noAnswerOffer
@@ -50,7 +48,6 @@ enum PhasePrompt: Equatable, Sendable {
         switch self {
         case let .think(seconds?) where Self.spokenThinkSeconds.contains(seconds): "think-\(seconds)"
         case .think: "think"
-        case .thinkMore: "think-more"
         case .answer: "answer"
         case .noAnswerOffer: "no-answer-offer"
         case .noAnswerOfferShort: "no-answer-offer-short"
@@ -83,7 +80,7 @@ enum PhasePrompt: Equatable, Sendable {
         case (.sayNext, .czech): "Řekni: další."
         case (.sayNext, .english): "Say: next."
         case (.sayNext, .ukrainian): "Скажи: пропусти."
-        case (.think, _), (.thinkMore, _): ""
+        case (.think, _): ""
         }
     }
 

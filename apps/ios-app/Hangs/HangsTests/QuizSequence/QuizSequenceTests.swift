@@ -110,8 +110,9 @@ struct QuizSequenceTests {
     /// question 1's answer into question 2's mic. Played against today's build,
     /// the same inputs must never skip question 1, and nothing lands on
     /// question 2. #243.4 (founder 2026-11-24, decision 2): the detector heard
-    /// nothing, so that miss now goes back to thinking on question 1 without a
-    /// spoken retry (it was the spoken retry before).
+    /// nothing, so that miss went back to thinking without a spoken retry;
+    /// #251 (founder 2026-11-30) sends it to the no-answer sheet on question 1
+    /// instead, which waits for the driver and never skips by itself.
     @Test("the car-test black box replays as a regression test")
     func carTestDumpReplays() async throws {
         let url = try #require(Bundle(for: QuizSequenceBundleToken.self)
@@ -132,8 +133,8 @@ struct QuizSequenceTests {
 
         #expect(outcome.violation == nil, "\(outcome.violation.map { "\($0.invariant): \($0.detail)" } ?? "")")
         #expect(!run.network.requests.contains { $0.input == "skip" }, "question 1 was skipped — the car-test bug")
-        #expect(run.recorder.entries.filter { $0.kind == .prompt && $0.name == "emptyAnswer.thinkAgain" }.count == 1,
-                "the unheard answer must send the driver back to thinking once\n\(run.recorder.dump())")
+        #expect(run.recorder.entries.contains { $0.kind == .prompt && $0.name == "phase" && ($0.detail ?? "").hasPrefix("no-answer-offer") },
+                "the unheard answer must open the no-answer sheet with its offer\n\(run.recorder.dump())")
         #expect(!run.recorder.entries.contains { $0.kind == .prompt && $0.name == "emptyAnswer.retry" },
                 "silence got the spoken retry")
         #expect(run.vm.currentQuestion?.id == "q_001", "question 1 is still the driver's")

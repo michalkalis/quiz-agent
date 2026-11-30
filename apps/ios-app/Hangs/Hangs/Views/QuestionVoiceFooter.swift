@@ -79,8 +79,9 @@ struct QuestionVoiceFooter: View {
                     .transition(.opacity)
             }
 
-            // Silent mode (founder 2026-11-22): the typed field is the only way
-            // to answer, so it is open from the start and there is no Answer.
+            // Silent mode (founder 2026-11-22): typing is the only way to
+            // answer, so there is no Answer. #253.1: Type opens the field; a
+            // keyboard that opened by itself covered the question.
             if showTextInput || viewModel.isSilentMode {
                 // TF build 90 (founder): typing is its own calm state. The field,
                 // send and Skip (F2) sit directly on the keyboard; only the
@@ -88,7 +89,12 @@ struct QuestionVoiceFooter: View {
                 if let stripPhase {
                     listenBar(stripPhase)
                 }
-                textInputRow
+                if showTextInput {
+                    textInputRow
+                } else {
+                    actionRow
+                        .padding(.horizontal, Self.gutter)
+                }
             } else {
                 // #122: light sweep strip, glows only during feedback.
                 GlowSweepLine(phase: viewModel.voiceFeedbackPhase)
@@ -147,7 +153,9 @@ struct QuestionVoiceFooter: View {
 
     private var actionRow: some View {
         HStack(spacing: Theme.Hangs.Spacing.xs) {
-            recordButton
+            if !viewModel.isSilentMode {
+                recordButton
+            }
             typeButton
             skipButton
         }

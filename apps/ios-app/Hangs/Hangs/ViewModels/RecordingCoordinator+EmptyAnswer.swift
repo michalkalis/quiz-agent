@@ -25,6 +25,10 @@
 //  understand. The sheet now says its choices ("Repeat the question, again, or
 //  next?") before it listens for them, and "repeat" leads back to the question.
 //
+//  #253.1 (founder 2026-11-29): the quick game has a hard deadline. A miss
+//  there is the end of its time: no "Think more.", no retry, no sheet; the
+//  question is skipped and counts as wrong (`timeOutQuickQuestion`).
+//
 //  Moved out of +Capture with the funnel it replaces (#171 Track B, which sent
 //  every miss straight to an auto-confirming empty sheet).
 //
@@ -67,6 +71,11 @@ extension RecordingCoordinator {
         speechDetectedDuringAutoRecord = false
         // No banner: the prompt / the sheet IS the message.
         setErrorMessage(nil)
+
+        if isQuickGame() {
+            timeOutQuickQuestion(owner: attempt, heardSpeech: heardSpeech)
+            return
+        }
 
         let questionKey = attempt.questionId ?? ""
         // #189 M3: a paused quiz never reopens the mic by itself. Pausing
@@ -112,6 +121,25 @@ extension RecordingCoordinator {
         attemptLedger.record(.prompt, "emptyAnswer.thinkAgain")
         refreshCommandWindow()
         startThinkingTime()
+    }
+
+    // MARK: - 0. Quick game: the time is up (#253.1)
+
+    /// Back to the question for a moment (the sheet's Skip takes the same
+    /// edge), then the skip that counts it wrong. Its own task: the skip ends
+    /// the recording state this was called from.
+    private func timeOutQuickQuestion(owner: AttemptID, heardSpeech: Bool) {
+        cancelAutoConfirm()
+        cancelThinkingTime()
+        setIsRerecording(false)
+        if quizState() != .askingQuestion {
+            guard transition(to: .askingQuestion) else { return }
+        }
+        attemptLedger.record(.prompt, "emptyAnswer.quickTimeout", heardSpeech ? "heard" : "silence")
+        taskBag.add(Task { [weak self] in
+            guard let self, attemptLedger.owns(owner, "emptyAnswer.quickTimeout") else { return }
+            await quickTimeOut()
+        }, key: .quickDeadline)
     }
 
     /// Whether the think window that starts now on `questionId` is the one

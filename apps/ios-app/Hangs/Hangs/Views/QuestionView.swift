@@ -118,7 +118,7 @@ struct QuestionView: View {
                     Color.clear.frame(height: 0)
                         .overlay(alignment: .top) {
                             if let note = viewModel.quickSkipNote {
-                                QuickSkipNote(correctAnswer: note)
+                                QuickSkipNote(correctAnswer: note, timedOut: viewModel.quickNoteTimedOut)
                                     .padding(.top, Theme.Hangs.Spacing.xs)
                                     .transition(.opacity.combined(with: .move(edge: .top)))
                             }
@@ -169,13 +169,10 @@ struct QuestionView: View {
             textAnswer = ""
             isTextFieldFocused = false
         }
-        // Silent mode (founder 2026-11-22): the open question's typed field
-        // takes the keyboard at once, first question included.
-        .task(id: viewModel.currentQuestion?.id) {
-            if viewModel.isSilentMode, viewModel.currentQuestion?.isMultipleChoice == false {
-                isTextFieldFocused = true
-            }
-        }
+        // #253.1: a quick game sends what is typed when its time runs out.
+        // The keyboard opens only from Type, silent quiz included (#253.1:
+        // it covered the question when it opened by itself).
+        .onChange(of: textAnswer) { _, text in viewModel.noteTypedDraft(text) }
         // The voice paths (confirm sheet, auto-confirm, an edited transcript) all
         // land the final text in `transcribedAnswer` before submitting, and it is
         // cleared on submit — so the last non-empty value IS what was sent.
@@ -200,7 +197,8 @@ struct QuestionView: View {
             isPauseEnabled: viewModel.canPauseQuiz || viewModel.isPaused,
             onClose: openEndQuizConfirmation,
             onMute: viewModel.isSilentMode ? nil : { Task { await viewModel.toggleMute() } },
-            onPause: { viewModel.togglePause() },
+            // #253.1: the quick game has no pause.
+            onPause: viewModel.offersPause ? { viewModel.togglePause() } : nil,
             onSettings: openQuizSettings,
             onFeedback: ratingEntry?.isEnabled == true ? ratingEntry?.openFeedback : nil,
             onRateQuestion: rateQuestionAction

@@ -342,6 +342,10 @@ final class RecordingCoordinator: ObservableObject {
     /// #243.4: the no-answer offer to play now — long the first times a player
     /// hears it, short after — counted as heard by this call.
     let takeNoAnswerOffer: @MainActor () -> PhasePrompt
+    /// #253.1: the quick game is on; its answer window is a hard deadline.
+    let isQuickGame: @MainActor () -> Bool
+    /// #253.1: the question's time ran out: skipped and counted wrong.
+    let quickTimeOut: @MainActor () async -> Void
 
     init(
         audioService: AudioServiceProtocol,
@@ -389,7 +393,9 @@ final class RecordingCoordinator: ObservableObject {
         isVoiceAllowanceSpent: @escaping @MainActor () -> Bool = { false },
         voiceAllowanceSpent: @escaping @MainActor (VoiceLimitError?) -> Void = { _ in },
         isSilentMode: @escaping @MainActor () -> Bool = { false },
-        takeNoAnswerOffer: @escaping @MainActor () -> PhasePrompt = { .noAnswerOffer }
+        takeNoAnswerOffer: @escaping @MainActor () -> PhasePrompt = { .noAnswerOffer },
+        isQuickGame: @escaping @MainActor () -> Bool = { false },
+        quickTimeOut: @escaping @MainActor () async -> Void = {}
     ) {
         self.audioService = audioService
         self.networkService = networkService
@@ -437,6 +443,8 @@ final class RecordingCoordinator: ObservableObject {
         self.voiceAllowanceSpent = voiceAllowanceSpent
         self.isSilentMode = isSilentMode
         self.takeNoAnswerOffer = takeNoAnswerOffer
+        self.isQuickGame = isQuickGame
+        self.quickTimeOut = quickTimeOut
     }
 
     // MARK: - Façade fan-out wrappers (keep the moved call sites byte-identical)

@@ -89,6 +89,9 @@ enum AnalyticsEvent: Equatable {
     case homeRoundLengthChanged(questions: Int)
     /// #224.8: a question was skipped (button or voice); `quick` = the quick quiz was on.
     case questionSkipped(quick: Bool)
+    /// #253.1: a quick game's time ran out on a question. `draftSent` = a
+    /// typed answer not sent yet went out; otherwise the question counts wrong.
+    case quickAnswerTimedOut(mode: QuickTimeoutMode, kind: ResultQuestionKind, draftSent: Bool)
     /// #233: the custom pack topic check before payment; `verdict` is
     /// ok / softened / blocked, or "error" when the check could not run.
     case packTopicChecked(verdict: String)
@@ -143,6 +146,7 @@ enum AnalyticsEvent: Equatable {
         case .voiceLimitNoticeShown: "voice_limit_notice_shown"
         case .homeRoundLengthChanged: "home_round_length_changed"
         case .questionSkipped: "question_skipped"
+        case .quickAnswerTimedOut: "quick_answer_timed_out"
         case .packTopicChecked: "pack_topic_checked"
         case .sharedQuizPasted: "shared_quiz_pasted"
         case .familyModeChanged: "family_mode_changed"
@@ -250,6 +254,8 @@ enum AnalyticsEvent: Equatable {
             [("enabled", .bool(enabled))]
         case let .questionSkipped(quick):
             [("quick", .bool(quick))]
+        case let .quickAnswerTimedOut(mode, kind, draftSent):
+            [("mode", .string(mode.rawValue)), ("kind", .string(kind.rawValue)), ("draft_sent", .bool(draftSent))]
         case let .packTopicChecked(verdict):
             [("verdict", .string(verdict))]
         case let .sharedQuizPasted(outcome):
@@ -310,6 +316,12 @@ enum CategoryPickerSource: String {
 enum ResultQuestionKind: String {
     case open
     case mcq
+}
+
+/// #253.1: how the quick game was played when its time ran out.
+enum QuickTimeoutMode: String {
+    case voice
+    case silent
 }
 
 enum ResultQuestionVerdict: String {

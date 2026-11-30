@@ -208,6 +208,9 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     "voice_limit_notice_shown": frozenset(),
     "home_round_length_changed": frozenset({"questions"}),
     "question_skipped": frozenset({"quick"}),
+    # #253.1: a quick game's time ran out on a question (mode = voice | silent,
+    # kind = open | mcq, draft_sent = a typed answer not sent yet went out).
+    "quick_answer_timed_out": frozenset({"mode", "kind", "draft_sent"}),
     # #204.9: one per recorded answer, for the automatic voice-settings test.
     "answer_captured": frozenset(
         {

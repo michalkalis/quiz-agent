@@ -41,7 +41,7 @@ extension View {
         isPauseEnabled: Bool,
         onClose: @escaping () -> Void,
         onMute: (() -> Void)?,
-        onPause: @escaping () -> Void,
+        onPause: (() -> Void)?,
         onSettings: @escaping () -> Void,
         onFeedback: (() -> Void)? = nil,
         onRateQuestion: (() -> Void)? = nil

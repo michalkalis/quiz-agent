@@ -22,8 +22,8 @@
 - [x] 251.2 — bod 4 (zoznam otázok v dennej výzve) — PR #1014, len pre kolo hrané na tomto telefóne
 - [x] 251.3 — bod 6 „Odmena: dnes ešte N otázok navyše“ — PR #1014 (snímky na iPhone 18 Pro hotové)
 - [ ] 251.5 — bod 5 animácia po Štart: vysunutie ako zmena obrazovky skúsené a vyhodené (lišta je v systémovej navigácii, ostala hore; zatvorenie sa nezasunulo). Founder 11-27: zatiaľ nič, neskôr natívne riešenie (okno cez celú obrazovku; presunúť okná, ktoré sa otvárajú počas kvízu)
-- [~] 251.4 — povely pri „Premýšľaj“: zobrazené od začiatku odpočtu (nečakajú na živý mikrofón, ten naskočí až po „Premýšľaj“ a rozbehu rozpoznávania), plán kvízy 1–3, potom 10., 20., 40.… (predbežne, potvrdenie na druhej stránke)
 - [x] 251.4 — povely pri „Premýšľaj“ podľa plánu (kvízy 1–3, 10, 20, 40…) — PR #1019
-- [~] 251.7 — „Premýšľaj ešte.“ preč: prvé ticho hneď otvorí ponuku (founder 11-30, mení rozhodnutie 11-24)
-- [ ] 251.8 — tipy hlasom (founder 11-30): pri potvrdení „Ak to nesedí, povedz: znova. Inak sa odpoveď o chvíľu potvrdí sama.“ v kvízoch 1, 2, 3, 10, 20, 40…, pri prvej hlasovej odpovedi (bez automatického potvrdenia len prvá veta); „Odpovedať môžeš aj skôr. Povedz: odpovedz.“ v kvízoch 4, 8, 15, 25, 35, 85, potom zdvojnásobenie, na 4. otázke ak hráč nechal dobehnúť čas na 3., inak na 5.; odpočet počas tipu stojí
+- [x] 251.7 — „Premýšľaj ešte.“ preč (PR #1026): prvé ticho hneď otvorí ponuku (founder 11-30, mení rozhodnutie 11-24)
+- [~] 251.8 — tipy hlasom (PR #1028) (founder 11-30): pri potvrdení „Ak to nesedí, povedz: znova. Inak sa odpoveď o chvíľu potvrdí sama.“ v kvízoch 1, 2, 3, 10, 20, 40…, pri prvej hlasovej odpovedi (bez automatického potvrdenia len prvá veta); „Odpovedať môžeš aj skôr. Povedz: odpovedz.“ v kvízoch 4, 8, 15, 25, 35, 85, potom zdvojnásobenie, na 4. otázke ak hráč nechal dobehnúť čas na 3., inak na 5.; odpočet počas tipu stojí
+- [~] 251.9 — povely berú aj blízke podoby (founder 11-30: „ak si užívatelia nezapamätajú presné znenie“): odpovedať/odpovedám, preskočiť, ďalšie, zopakovať, odznova, koniec… vo všetkých jazykoch; appka sama ďalej hovorí a ukazuje „odpovedz“ (PR #1028)
 - [ ] 251.6 (nahradené 251.8) — hlasový tip: text a chvíľa čakajú na druhú rozhodovaciu stránku (návrh: „Na koniec času čakať nemusíš…“, keď hráč prvýkrát nechá dobehnúť celý čas, inak na 5. otázke)

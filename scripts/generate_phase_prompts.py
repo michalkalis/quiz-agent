@@ -91,6 +91,26 @@ PHASE_PROMPTS: dict[str, dict[str, str]] = {
         "en": "Say: next.",
         "uk": "Скажи: пропусти.",
     },
+    # #251 (founder 2026-11-30): tips spread over the first quizzes. The
+    # command words are the ones on screen (VoiceCommandLexicon).
+    "tip-confirm": {
+        "sk": "Ak to nesedí, povedz: znova. Inak sa odpoveď o chvíľu potvrdí sama.",
+        "cs": "Jestli to nesedí, řekni: znovu. Jinak se odpověď za chvíli potvrdí sama.",
+        "en": "If that's not right, say: again. Otherwise your answer is confirmed in a moment.",
+        "uk": "Якщо це не так, скажи: ще раз. Інакше відповідь за мить підтвердиться сама.",
+    },
+    "tip-confirm-short": {
+        "sk": "Ak to nesedí, povedz: znova.",
+        "cs": "Jestli to nesedí, řekni: znovu.",
+        "en": "If that's not right, say: again.",
+        "uk": "Якщо це не так, скажи: ще раз.",
+    },
+    "tip-answer-early": {
+        "sk": "Odpovedať môžeš aj skôr. Povedz: odpovedz.",
+        "cs": "Odpovědět můžeš i dřív. Řekni: odpověz.",
+        "en": "You can answer sooner. Say: answer.",
+        "uk": "Відповісти можна й раніше. Скажи: відповідай.",
+    },
 }
 
 
@@ -111,6 +131,9 @@ VOICE_SETTINGS = {
     "no-answer-offer-short": CALM,
     "answer": SLOWER,
     "say-next": CALM,
+    "tip-confirm": CALM,
+    "tip-confirm-short": CALM,
+    "tip-answer-early": CALM,
 }
 
 

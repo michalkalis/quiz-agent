@@ -16,6 +16,7 @@
 //  spend the 5 s auto-confirm on the app talking, and open the mic to it.
 //  #185 5.2: and the countdown waits until the mic is actually live again
 //  (`armConfirmationCountdown`, RecordingCoordinator+SpokenAnswer).
+//  #251: a due confirmation tip plays after the read-back, before that tail.
 //
 
 import Foundation
@@ -80,6 +81,9 @@ extension RecordingCoordinator {
                 try Task.checkCancellation()
                 _ = try await audioService.playOpusAudio(audio)
                 completed = true
+                // #251: a teaching quiz's first read-back says what "again"
+                // does; the countdown below arms only after it.
+                await playConfirmTip()
             } catch is CancellationError {
                 // cancelAnswerReadBack cancels this task and restores the flags
                 // itself. #186 step 2 (found by the sequence harness): a playback

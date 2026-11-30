@@ -547,6 +547,9 @@ final class QuizViewModel: ObservableObject {
     /// at its start, for the think-phase hint schedule (`ThinkCommandHints`).
     var thinkHintQuizOrdinal = 1
 
+    /// #251: the spoken tips this quiz has given (`VoiceTips`).
+    var voiceTipProgress = VoiceTipProgress()
+
     /// Streak value immediately before the last recorded answer — captured because
     /// `quizStats.currentStreak` is already 0 by the time ResultView renders an
     /// incorrect answer (54.11).
@@ -1285,6 +1288,7 @@ final class QuizViewModel: ObservableObject {
                 return PhasePrompt.noAnswerOffer(heardCount: persistenceStore.noAnswerOfferHeardCount)
             },
             isQuickGame: { [weak self] in self?.isQuickGame ?? false },
+            playConfirmTip: { [weak self] in await self?.playConfirmTipIfDue() },
             quickTimeOut: { [weak self] in await self?.submitSkip(timedOut: true) }
         )
     }
@@ -1567,6 +1571,7 @@ final class QuizViewModel: ObservableObject {
             awaitingNextQuestion = response.awaitingQuestion
             trackQuizContext(entryPoint: entryPoint)
             thinkHintQuizOrdinal = quizStats.totalQuizzes + 1
+            voiceTipProgress = VoiceTipProgress()
             if pack == nil, daily == nil, shared == nil, activeFamily == nil { trackExtraCategoryStart() }
 
             // #182: a pack whose first question is not persisted yet — wait for

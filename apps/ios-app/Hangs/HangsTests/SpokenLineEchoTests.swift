@@ -67,7 +67,7 @@ struct SpokenLineEchoTests {
     /// WHY: the clips are generated from `scripts/generate_phase_prompts.py`;
     /// the echo guard reads the same lines from `PhasePrompt.text`. A line
     /// changed in one place only would stop the guard from recognising it.
-    @Test("PhasePrompt texts match the generator script", arguments: [PhasePrompt.answer, .noAnswerOffer, .noAnswerOfferShort])
+    @Test("PhasePrompt texts match the generator script", arguments: [PhasePrompt.answer, .noAnswerOffer, .noAnswerOfferShort, .confirmTip(autoConfirms: true), .confirmTip(autoConfirms: false), .answerEarlyTip])
     func textsMatchScript(_ prompt: PhasePrompt) throws {
         let script = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent() // HangsTests

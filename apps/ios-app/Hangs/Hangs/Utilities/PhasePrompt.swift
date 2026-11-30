@@ -39,6 +39,11 @@ enum PhasePrompt: Equatable, Sendable {
     }
     /// #243.8: the result waits for "next" and says so.
     case sayNext
+    /// #251: after the first answer read back in a teaching quiz. `autoConfirms`
+    /// adds that the answer confirms itself; without auto-confirm it would not.
+    case confirmTip(autoConfirms: Bool)
+    /// #251: answering does not have to wait for the think time to end.
+    case answerEarlyTip
 
     /// Think windows with a longer clip, the think-time presets (#243.8).
     static let spokenThinkSeconds: Set<Int> = [5, 10, 20, 30]
@@ -52,6 +57,9 @@ enum PhasePrompt: Equatable, Sendable {
         case .noAnswerOffer: "no-answer-offer"
         case .noAnswerOfferShort: "no-answer-offer-short"
         case .sayNext: "say-next"
+        case .confirmTip(autoConfirms: true): "tip-confirm"
+        case .confirmTip(autoConfirms: false): "tip-confirm-short"
+        case .answerEarlyTip: "tip-answer-early"
         }
     }
 
@@ -80,6 +88,18 @@ enum PhasePrompt: Equatable, Sendable {
         case (.sayNext, .czech): "Řekni: další."
         case (.sayNext, .english): "Say: next."
         case (.sayNext, .ukrainian): "Скажи: пропусти."
+        case (.confirmTip(true), .slovak): "Ak to nesedí, povedz: znova. Inak sa odpoveď o chvíľu potvrdí sama."
+        case (.confirmTip(true), .czech): "Jestli to nesedí, řekni: znovu. Jinak se odpověď za chvíli potvrdí sama."
+        case (.confirmTip(true), .english): "If that's not right, say: again. Otherwise your answer is confirmed in a moment."
+        case (.confirmTip(true), .ukrainian): "Якщо це не так, скажи: ще раз. Інакше відповідь за мить підтвердиться сама."
+        case (.confirmTip(false), .slovak): "Ak to nesedí, povedz: znova."
+        case (.confirmTip(false), .czech): "Jestli to nesedí, řekni: znovu."
+        case (.confirmTip(false), .english): "If that's not right, say: again."
+        case (.confirmTip(false), .ukrainian): "Якщо це не так, скажи: ще раз."
+        case (.answerEarlyTip, .slovak): "Odpovedať môžeš aj skôr. Povedz: odpovedz."
+        case (.answerEarlyTip, .czech): "Odpovědět můžeš i dřív. Řekni: odpověz."
+        case (.answerEarlyTip, .english): "You can answer sooner. Say: answer."
+        case (.answerEarlyTip, .ukrainian): "Відповісти можна й раніше. Скажи: відповідай."
         case (.think, _): ""
         }
     }

@@ -63,3 +63,4 @@ Ukrajinčina (beta): preložiť podľa pravidiel 21 až 26 v `copy-style.md`, pr
 ## Stav
 
 - 2026-11-30: rozhodnutia hotové; 253.1 (pevný čas v rýchlej hre, bez automatickej klávesnice) a 253.2 (úvodné nastavenie a karta „Ako hráš“) sa robia paralelne.
+- 2026-11-30: 253.1 (pevný čas v rýchlej hre, bez automatickej klávesnice) zlúčené v PR #1023, 253.2 (úvodné nastavenie a karta „Ako hráš“) v PR #1022; analytika nasadená na server. Otvorené pre foundera: či pevný čas platí aj pri čase na premýšľanie „bez limitu“, po minutí hlasových odpovedí a po „zopakuj“. Server zatiaľ ukladá vypršaný čas ako preskočenú otázku, appka ho ráta ako nesprávny.

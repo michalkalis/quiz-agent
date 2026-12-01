@@ -79,21 +79,27 @@ extension VoiceCommandLexicon {
             [
                 "answer", "next", "skip", "pass", "repeat", "again", "retry", "no", "wrong",
                 "one more time", "once more", "try again", "next question", "skip question", "repeat the question", "home",
+                "respond", "redo", "back", "exit",
             ]
         case .slovak:
             [
                 "odpovedz", "odpovedaj", "odpoveď", "ďalšia", "preskoč", "vynechaj", "zopakuj", "opakuj",
                 "znova", "znovu", "nie", "zle", "ešte raz", "zopakuj otázku", "ďalšia otázka", "domov", "ďalší",
+                "odpovedať", "odpovedám", "ďalšie", "preskočiť", "vynechať", "nasledujúca", "zopakovať", "opakovať",
+                "zopakujte", "odznova", "nanovo", "koniec",
             ]
         case .czech:
             [
                 "odpověz", "odpovídej", "odpověď", "další", "přeskoč", "vynech", "zopakuj", "opakuj",
                 "znovu", "znova", "ne", "špatně", "ještě jednou", "zopakuj otázku", "další otázka", "domů",
+                "odpovědět", "odpovídám", "přeskočit", "vynechat", "následující", "zopakovat", "opakovat",
+                "zopakujte", "odznova", "nanovo", "konec",
             ]
         case .ukrainian:
             [
                 "відповідай", "відповідь", "пропусти", "наступне", "повтори",
                 "ще раз", "знову", "ні", "неправильно", "повтори питання", "наступне питання", "додому", "наступна",
+                "відповісти", "відповідаю", "пропустити", "повторити", "повторіть", "заново", "кінець",
             ]
         }
     }

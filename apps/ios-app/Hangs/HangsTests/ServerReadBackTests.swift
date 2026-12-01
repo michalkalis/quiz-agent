@@ -83,7 +83,8 @@ struct ServerReadBackTests {
         #expect(audio.lastPlayedData == Self.serverAudio, "the server's audio is what gets spoken")
         #expect(network.synthesizedTexts.isEmpty, "no second synthesis round trip")
         await pumpUntil({ !vm.isPlayingAnswerReadBack }, "read-back never finished")
-        #expect(vm.autoConfirmCountdown == Config.autoConfirmDelaySecs, "auto-confirm still arms after it")
+        // #251: the confirm-tip check sits between the read-back and the arming.
+        await pumpUntil({ vm.autoConfirmCountdown == Config.autoConfirmDelaySecs }, "auto-confirm never armed after it")
     }
 
     @Test("a read-back of another text falls back to synthesizing the sheet's text")

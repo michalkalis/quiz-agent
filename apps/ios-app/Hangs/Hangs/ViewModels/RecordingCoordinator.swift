@@ -338,6 +338,9 @@ final class RecordingCoordinator: ObservableObject {
     let takeNoAnswerOffer: @MainActor () -> PhasePrompt
     /// #253.1: the quick game is on; its answer window is a hard deadline.
     let isQuickGame: @MainActor () -> Bool
+    /// #251: the confirmation tip, when this read-back is due one; returns
+    /// once it has played (at once when not).
+    let playConfirmTip: @MainActor () async -> Void
     /// #253.1: the question's time ran out: skipped and counted wrong.
     let quickTimeOut: @MainActor () async -> Void
 
@@ -389,6 +392,7 @@ final class RecordingCoordinator: ObservableObject {
         isSilentMode: @escaping @MainActor () -> Bool = { false },
         takeNoAnswerOffer: @escaping @MainActor () -> PhasePrompt = { .noAnswerOffer },
         isQuickGame: @escaping @MainActor () -> Bool = { false },
+        playConfirmTip: @escaping @MainActor () async -> Void = {},
         quickTimeOut: @escaping @MainActor () async -> Void = {}
     ) {
         self.audioService = audioService
@@ -438,6 +442,7 @@ final class RecordingCoordinator: ObservableObject {
         self.isSilentMode = isSilentMode
         self.takeNoAnswerOffer = takeNoAnswerOffer
         self.isQuickGame = isQuickGame
+        self.playConfirmTip = playConfirmTip
         self.quickTimeOut = quickTimeOut
     }
 

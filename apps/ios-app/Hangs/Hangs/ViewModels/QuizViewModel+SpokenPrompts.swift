@@ -278,10 +278,17 @@ extension QuizViewModel {
             guard !isPlayingQuestionTTS else { return }
             let long = questionScreenNumber <= Self.longThinkPromptQuestions
             await playPhasePrompt(.think(seconds: long ? seconds : nil))
+            // #251: the countdown drains after this call returns, so the tip
+            // takes none of the think time.
+            if seconds > 0, answerEarlyTipDue, !Task.isCancelled, quizState == .askingQuestion {
+                voiceTipProgress.answerEarlyTipPlayed = true
+                await playPhasePrompt(.answerEarlyTip)
+            }
             // App speech closes the command window; thinking listens again.
             guard !Task.isCancelled, quizState == .askingQuestion else { return }
             await voiceCommandCoordinator.syncCommandListenerWindow()
         case .answerStart:
+            voiceTipProgress.thinkRanOutOn = questionScreenNumber
             // The hands-free mic waits for a read in progress (#185); the line
             // waits with it, so it still comes right before the mic.
             guard await recordingCoordinator.resolveQuestionReadOut(for: .autoRecord) == .proceed,
@@ -289,6 +296,30 @@ extension QuizViewModel {
             else { return }
             await playPhasePrompt(.answer)
         }
+    }
+
+    /// #251: a tip names a command, so only where commands are heard.
+    private var voiceTipsHeard: Bool {
+        !isSilentMode && !isAudioMuted
+            && settings.voiceCommandsEnabled
+            && voiceCommandCoordinator.commandAvailability == .ready
+    }
+
+    /// #251: the answer-early tip belongs to this think window.
+    var answerEarlyTipDue: Bool {
+        voiceTipsHeard
+            && !voiceTipProgress.answerEarlyTipPlayed
+            && VoiceTips.isAnswerEarlyQuiz(thinkHintQuizOrdinal)
+            && VoiceTips.answerEarlyDue(questionNumber: questionScreenNumber, ranOutOn: voiceTipProgress.thinkRanOutOn)
+    }
+
+    /// #251: the confirmation tip after the first answer read back in a
+    /// teaching quiz. Without auto-confirm it leaves out the self-confirm part.
+    func playConfirmTipIfDue() async {
+        guard voiceTipsHeard, !voiceTipProgress.confirmTipPlayed,
+              VoiceTips.isConfirmTipQuiz(thinkHintQuizOrdinal) else { return }
+        voiceTipProgress.confirmTipPlayed = true
+        await playPhasePrompt(.confirmTip(autoConfirms: settings.autoConfirmEnabled))
     }
 
     /// The question read hands the listener to the think line when that line

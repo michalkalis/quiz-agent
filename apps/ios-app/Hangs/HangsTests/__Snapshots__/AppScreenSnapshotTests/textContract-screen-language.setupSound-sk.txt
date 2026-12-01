@@ -2,18 +2,21 @@
 trubbo
 Kto hrá?
 Späť
+setup-classic
 Klasická hra
 Jeden telefón pre teba aj pre celú partiu.
 V aute
 S partiou pri stole
 V aute
 S partiou pri stole
+setup-kids
 S deťmi
 Odpovedáš ty, deti hádajú s tebou.
 Doma na gauči
 V aute
 Doma na gauči
 V aute
+setup-multiplayer
 Multiplayer
 Každý odpovedá na svojom telefóne.
 V jednej izbe
@@ -22,12 +25,15 @@ V jednej izbe
 Aj na diaľku
 Ako si zahráš?
 Späť
+setup-timed
 Na čas
 Na odpoveď máš pár sekúnd, potom ide ďalšia otázka.
+setup-relaxed
 Na pohodu
 Po každej odpovedi sa dozvieš, prečo je to tak.
 Môžeš teraz hovoriť nahlas?
 Späť
+setup-voice
 Áno, hlasom
 Otázku počuješ a odpovieš nahlas.
 V aute
@@ -36,6 +42,7 @@ Na prechádzke
 V aute
 Pri varení
 Na prechádzke
+setup-quiet
 Nie, potichu
 Otázku si prečítaš a odpoveď vyberieš alebo napíšeš.
 V MHD

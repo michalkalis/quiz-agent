@@ -1,18 +1,21 @@
 # texts
 trubbo
 Who's playing?
+setup-classic
 Classic game
 One phone for you or the whole group.
 In the car
 With friends at the table
 In the car
 With friends at the table
+setup-kids
 With kids
 You answer, the kids guess along with you.
 On the couch at home
 In the car
 On the couch at home
 In the car
+setup-multiplayer
 Multiplayer
 Everyone answers on their own phone.
 In one room

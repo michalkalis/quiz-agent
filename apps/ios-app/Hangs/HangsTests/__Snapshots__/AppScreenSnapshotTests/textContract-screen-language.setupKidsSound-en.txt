@@ -2,18 +2,21 @@
 trubbo
 Who's playing?
 Back
+setup-classic
 Classic game
 One phone for you or the whole group.
 In the car
 With friends at the table
 In the car
 With friends at the table
+setup-kids
 With kids
 You answer, the kids guess along with you.
 On the couch at home
 In the car
 On the couch at home
 In the car
+setup-multiplayer
 Multiplayer
 Everyone answers on their own phone.
 In one room
@@ -22,6 +25,7 @@ In one room
 Even from afar
 Can you speak out loud right now?
 Back
+setup-voice
 Yes, by voice
 You hear the question and answer out loud.
 In the car
@@ -30,6 +34,7 @@ On a walk
 In the car
 While cooking
 On a walk
+setup-quiet
 No, quietly
 You read the question and pick or type the answer.
 On public transport

@@ -73,7 +73,7 @@ struct StartSetupView: View {
     private var whoStep: some View {
         step("Who's playing?", identifier: "setup.who") {
             ForEach(flow.whoOptions, id: \.self) { who in
-                StartSetupOptionRow(title: who.title, detail: who.detail, tags: who.tags, isSelected: flow.who == who) {
+                StartSetupOptionRow(title: who.title, detail: who.detail, tags: who.tags, image: who.image, isSelected: flow.who == who) {
                     move { $0.pick(who) }
                 }
                 .accessibilityIdentifier("setup.who.\(who.rawValue)")
@@ -87,12 +87,14 @@ struct StartSetupView: View {
             StartSetupOptionRow(
                 title: "Timed",
                 detail: "You get a few seconds to answer, then the next question comes.",
+                image: Image(.setupTimed),
                 isSelected: flow.pace == .fast
             ) { move { $0.pick(StartSetupFlow.Pace.fast) } }
                 .accessibilityIdentifier("setup.pace.fast")
             StartSetupOptionRow(
                 title: "Relaxed",
                 detail: "After each answer you find out why.",
+                image: Image(.setupRelaxed),
                 isSelected: flow.pace == .explained
             ) { move { $0.pick(StartSetupFlow.Pace.explained) } }
                 .accessibilityIdentifier("setup.pace.explained")
@@ -105,6 +107,7 @@ struct StartSetupView: View {
                 title: "Yes, by voice",
                 detail: "You hear the question and answer out loud.",
                 tags: [.inTheCar, .whileCooking, .onAWalk],
+                image: Image(.setupVoice),
                 isSelected: flow.sound == .voice
             ) { move { $0.pick(StartSetupFlow.Sound.voice) } }
                 .accessibilityIdentifier("setup.sound.voice")
@@ -112,6 +115,7 @@ struct StartSetupView: View {
                 title: "No, quietly",
                 detail: "You read the question and pick or type the answer.",
                 tags: [.onPublicTransport, .whenOthersSleep],
+                image: Image(.setupQuiet),
                 isSelected: flow.sound == .quiet
             ) { move { $0.pick(StartSetupFlow.Sound.quiet) } }
                 .accessibilityIdentifier("setup.sound.quiet")
@@ -194,6 +198,14 @@ private extension StartSetupFlow.Who {
         case .thisPhone: "One phone for you or the whole group."
         case .kids: "You answer, the kids guess along with you."
         case .multiplayer: "Everyone answers on their own phone."
+        }
+    }
+
+    var image: Image {
+        switch self {
+        case .thisPhone: Image(.setupClassic)
+        case .kids: Image(.setupKids)
+        case .multiplayer: Image(.setupMultiplayer)
         }
     }
 

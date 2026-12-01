@@ -1,18 +1,21 @@
 # texts
 trubbo
 Kdo hraje?
+setup-classic
 Klasická hra
 Jeden telefon pro tebe i pro celou partu.
 V autě
 S partou u stolu
 V autě
 S partou u stolu
+setup-kids
 S dětmi
 Odpovídáš ty, děti hádají s tebou.
 Doma na gauči
 V autě
 Doma na gauči
 V autě
+setup-multiplayer
 Multiplayer
 Každý odpovídá na svém telefonu.
 V jednom pokoji

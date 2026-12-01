@@ -62,6 +62,21 @@ def recent_descriptions(token: str) -> tuple[str, set[str]]:
     return page, {r.get("description", "").strip() for r in reels.get("data", [])}
 
 
+def read_reel(vid: str, token: str) -> dict:
+    """Status of a reel; {} while Facebook cannot load the new video yet.
+
+    Right after publishing, the Graph API sometimes answers "object does not
+    exist" (code 100) for a reel that is already live on the Page. Failing
+    there turned a published reel into a red run, so it counts as not ready.
+    """
+    try:
+        return call("GET", vid, token, fields="status,permalink_url")
+    except RuntimeError as e:
+        if '"code":100' not in str(e):
+            raise
+        return {}
+
+
 def publish_reel(post: dict, page: str, token: str) -> str:
     video = next(u for u in post["media_urls"] if u.endswith(".mp4"))
     vid = call("POST", f"{page}/video_reels", token, upload_phase="start")["video_id"]
@@ -88,13 +103,12 @@ def publish_reel(post: dict, page: str, token: str) -> str:
         description=post["caption"],
     )
     for _ in range(30):  # processing usually takes under a minute
-        status = call("GET", vid, token, fields="status")["status"]
+        info = read_reel(vid, token)
+        status = info.get("status", {})
         if status.get("video_status") == "error":
             raise RuntimeError(f"reel {vid}: {json.dumps(status)[:300]}")
         if status.get("publishing_phase", {}).get("status") == "complete":
-            return call("GET", vid, token, fields="permalink_url").get(
-                "permalink_url", vid
-            )
+            return info.get("permalink_url", vid)
         time.sleep(10)
     raise RuntimeError(f"reel {vid}: not published after 5 min")
 

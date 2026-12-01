@@ -25,22 +25,8 @@ Food & Drink
 Pop Culture
 8 питання
 Pop Culture
-English
-Slovenčina
-Čeština
-Мова
-English
-Мова
-English
-Easy
-Medium
-Hard
-Random
-Складність
-Random
-Складність
-Random
 Як граєш
+English · Випадкова складність
 Без поспіху · Тихо · 8 питання
 trubbo
 Налаштування
@@ -50,16 +36,8 @@ home.categories.chooseSeveral
 home.categoryDeck
 home.categoryDeck.previous
 home.categoryDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
 home.playStyle
+home.playStyle.quiz
 home.playStyle.summary
 home.settings
 home.startQuiz

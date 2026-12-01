@@ -5664,6 +5664,29 @@
         }
       }
     },
+    "Easy difficulty" : {
+      "comment" : "Home How you play card: difficulty in the summary",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lehká obtížnost"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ľahká náročnosť"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Легка складність"
+          }
+        }
+      }
+    },
     "EN fallback" : {
       "comment" : "Review badge (#176, TestFlight only): no translation exists, the English text is being served",
       "localizations" : {
@@ -5986,6 +6009,52 @@
         }
       }
     },
+    "Five questions, the same for everyone" : {
+      "comment" : "Home daily challenge row, not played yet",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pět otázek, stejné pro všechny"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päť otázok, rovnaké pre všetkých"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "П'ять питань, однакові для всіх"
+          }
+        }
+      }
+    },
+    "Hard difficulty" : {
+      "comment" : "Home How you play card: difficulty in the summary",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Těžká obtížnost"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťažká náročnosť"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Висока складність"
+          }
+        }
+      }
+    },
     "How do you want to play?" : {
       "comment" : "Start setup, step 2: timed or relaxed",
       "localizations" : {
@@ -6028,6 +6097,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В одній кімнаті"
+          }
+        }
+      }
+    },
+    "Medium difficulty" : {
+      "comment" : "Home How you play card: difficulty in the summary",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Střední obtížnost"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stredná náročnosť"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Середня складність"
           }
         }
       }
@@ -6212,6 +6304,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пауза для всіх"
+          }
+        }
+      }
+    },
+    "Play daily" : {
+      "comment" : "Home daily challenge row: the small play pill",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hrát"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hrať"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Грати"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play"
           }
         }
       }
@@ -6965,114 +7086,25 @@
         }
       }
     },
-    "Finish it and play %lld extra questions today." : {
+    "Random difficulty" : {
+      "comment" : "Home How you play card: difficulty in the summary",
       "localizations" : {
         "cs" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Dohraj a dnes hraješ %lld otázky navíc."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Dohraj a dnes hraješ %lld otázky navíc."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Dohraj a dnes hraješ %lld otázku navíc."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Dohraj a dnes hraješ %lld otázek navíc."
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Finish it and play %lld extra question today."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Finish it and play %lld extra questions today."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Náhodná obtížnost"
           }
         },
         "sk" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Dohraj a dnes hráš %lld otázky navyše."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Dohraj a dnes hráš %lld otázky navyše."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Dohraj a dnes hráš %lld otázku navyše."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Dohraj a dnes hráš %lld otázok navyše."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Náhodná náročnosť"
           }
         },
         "uk" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Заверши й сьогодні грай ще %lld питання."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Заверши й сьогодні грай ще %lld питань."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Заверши й сьогодні грай ще %lld питання."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Заверши й сьогодні грай ще %lld питання."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Випадкова складність"
           }
         }
       }
@@ -7165,146 +7197,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Чекай на «пропусти»"
-          }
-        }
-      }
-    },
-    "Reward: %lld extra questions left today." : {
-      "localizations" : {
-        "cs" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Odměna: dnes ještě %lld otázky navíc."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Odměna: dnes ještě %lld otázky navíc."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Odměna: dnes ještě %lld otázka navíc."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Odměna: dnes ještě %lld otázek navíc."
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Reward: %lld extra question left today."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Reward: %lld extra questions left today."
-                }
-              }
-            }
-          }
-        },
-        "sk" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Odmena: dnes ešte %lld otázky navyše."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Odmena: dnes ešte %lld otázky navyše."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Odmena: dnes ešte %lld otázka navyše."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Odmena: dnes ešte %lld otázok navyše."
-                }
-              }
-            }
-          }
-        },
-        "uk" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Нагорода: сьогодні ще %lld питання."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Нагорода: сьогодні ще %lld питань."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Нагорода: сьогодні ще %lld питання."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Нагорода: сьогодні ще %lld питання."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "Five questions. The same for everyone." : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pět otázek. Stejné pro všechny."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Five questions. The same for everyone."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Päť otázok. Rovnaké pre všetkých."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "П'ять питань. Однакові для всіх."
           }
         }
       }
@@ -12236,34 +12128,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Зіграти набір знову з початку?"
-          }
-        }
-      }
-    },
-    "Play today" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hraj dnešní výzvu"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Play today"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hraj dnešnú výzvu"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Зіграй сьогодні"
           }
         }
       }

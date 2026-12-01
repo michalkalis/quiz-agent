@@ -1,6 +1,21 @@
 # texts
 Jak hraješ
 Hotovo
+English
+Slovenčina
+Čeština
+Jazyk
+Slovenčina
+Jazyk
+Slovenčina
+Easy
+Medium
+Hard
+Random
+Obtížnost
+Random
+Obtížnost
+Random
 Kdo hraje
 Klasická hra
 S dětmi
@@ -22,6 +37,15 @@ Počet otázek
 # identifiers
 home.playStyle.sheet
 home.playStyle.done
+home-language-menu
+home.language.en
+home.language.sk
+home.language.cs
+home-difficulty-menu
+home.difficulty.easy
+home.difficulty.medium
+home.difficulty.hard
+home.difficulty.random
 home.playStyle.who
 home.playStyle.pace
 home.playStyle.sound

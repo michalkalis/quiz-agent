@@ -1,6 +1,21 @@
 # texts
 Як граєш
 Готово
+English
+Slovenčina
+Čeština
+Мова
+Slovenčina
+Мова
+Slovenčina
+Easy
+Medium
+Hard
+Random
+Складність
+Random
+Складність
+Random
 Хто грає
 Класична гра
 З дітьми
@@ -22,6 +37,15 @@
 # identifiers
 home.playStyle.sheet
 home.playStyle.done
+home-language-menu
+home.language.en
+home.language.sk
+home.language.cs
+home-difficulty-menu
+home.difficulty.easy
+home.difficulty.medium
+home.difficulty.hard
+home.difficulty.random
 home.playStyle.who
 home.playStyle.pace
 home.playStyle.sound

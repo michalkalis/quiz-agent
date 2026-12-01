@@ -6,13 +6,6 @@ Harry Potter
 Špióni a šifry
 10 питання
 Špióni a šifry
-English
-Slovenčina
-Čeština
-Мова
-Slovenčina
-Мова
-Slovenčina
 4–6
 7–9
 10–12
@@ -27,6 +20,7 @@ Harry Potter
 Тема
 Harry Potter
 Як граєш
+Slovenčina
 З дітьми · Голосом
 trubbo
 Налаштування
@@ -36,10 +30,6 @@ trubbo
 home.familyDeck
 home.familyDeck.previous
 home.familyDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
 home.band.menu
 home.band.kids_4_6
 home.band.kids_7_9
@@ -48,6 +38,7 @@ home.topic.menu
 home.topic.family-harry-potter
 home.topic.family-spies-and-codes
 home.playStyle
+home.playStyle.quiz
 home.playStyle.summary
 home.settings
 home.family.adultAnswers

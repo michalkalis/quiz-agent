@@ -25,22 +25,8 @@ Food & Drink
 Pop Culture
 8 otázek
 Pop Culture
-English
-Slovenčina
-Čeština
-Jazyk
-English
-Jazyk
-English
-Easy
-Medium
-Hard
-Random
-Obtížnost
-Random
-Obtížnost
-Random
 Jak hraješ
+English · Náhodná obtížnost
 V klidu · Hlasem · 8 otázek
 trubbo
 Nastavení
@@ -52,16 +38,8 @@ home.categories.chooseSeveral
 home.categoryDeck
 home.categoryDeck.previous
 home.categoryDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
 home.playStyle
+home.playStyle.quiz
 home.playStyle.summary
 home.settings
 home.startQuiz

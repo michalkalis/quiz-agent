@@ -50,6 +50,9 @@ extension AppScreen {
 
     private static func sheet(withKids: Bool) -> AnyView {
         AnyView(HomePlayStyleSheet(
+            language: "sk",
+            onChooseLanguage: { _ in },
+            difficulty: .constant("random"),
             withKids: .constant(withKids),
             quickGame: .constant(true),
             silentMode: .constant(false),

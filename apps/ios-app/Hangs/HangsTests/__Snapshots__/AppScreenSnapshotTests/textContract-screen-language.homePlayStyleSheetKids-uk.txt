@@ -1,6 +1,13 @@
 # texts
 Як граєш
 Готово
+English
+Slovenčina
+Čeština
+Мова
+Slovenčina
+Мова
+Slovenčina
 Хто грає
 Класична гра
 З дітьми
@@ -12,5 +19,9 @@
 # identifiers
 home.playStyle.sheet
 home.playStyle.done
+home-language-menu
+home.language.en
+home.language.sk
+home.language.cs
 home.playStyle.who
 home.playStyle.sound

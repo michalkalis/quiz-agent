@@ -3,7 +3,7 @@
 //  Hangs
 //
 //  #248.3: the one muted line on the daily round end that tells what playing
-//  earned today. The Home card keeps `DailyBonusLeftLine` ("You have N ...").
+//  earned today. Home no longer shows the left count (#253, 2026-12-01).
 //
 
 import SwiftUI

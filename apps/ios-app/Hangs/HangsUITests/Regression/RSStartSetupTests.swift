@@ -30,10 +30,11 @@ final nonisolated class RSStartSetupTests: XCTestCase {
 
         setup.answer("who.this_phone", scenario: "RS-49a")
         setup.answer("pace.fast", scenario: "RS-49a")
-        XCTAssertTrue(setup.option("sound.quiet").waitForExistence(timeout: 3), "RS-49a: a tap did not move on")
-        setup.swipeBack()
+        let quiet = setup.option("sound.quiet")
+        XCTAssertTrue(quiet.waitForExistence(timeout: 3), "RS-49a: a tap did not move on")
+        // A swipe during the slide is lost; swipe once the page has landed.
         let fast = setup.option("pace.fast")
-        XCTAssertTrue(fast.waitForExistence(timeout: 3), "RS-49a: a swipe did not go back")
+        XCTAssertTrue(setup.swipeBack(until: fast), "RS-49a: a swipe did not go back")
         XCTAssertTrue(fast.isSelected, "RS-49a: the earlier pick was lost going back")
         fast.tap()
         setup.answer("sound.quiet", scenario: "RS-49a")

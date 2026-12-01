@@ -43,6 +43,9 @@ STORE = {
     "sk": f"https://apps.apple.com/sk/app/trubbo/id{APP_STORE_ID}",
     "cs": f"https://apps.apple.com/cz/app/trubbo/id{APP_STORE_ID}",
 }
+# Cloudflare Web Analytics site token (#220): cookieless visit counter. Public (it sits in every page's source), not a secret.
+# While it is empty no script is emitted and the privacy policy keeps saying "no analytics". Setup: docs/setup/web-analytics.md
+CF_ANALYTICS_TOKEN = ""
 BETA = "https://testflight.apple.com/join/qvbqMh1k"
 FONT_FILES = ["calistoga-latin.woff2", "calistoga-latin-ext.woff2", "funnel-sans-latin.woff2", "funnel-sans-latin-ext.woff2", "rethink-sans-latin.woff2"]
 STATIC = [*FONT_FILES, "funnel-OFL.txt", "calistoga-OFL.txt", "rethink-sans-OFL.txt", "app-store-badge.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "mascot.svg", "mail-logo.png", "og.png", "og-play.png", "og-join.png", "robots.txt", "404.html", "CNAME", "clip-test.html", "googlee2ff1698bc168aef.html", ".well-known/apple-app-site-association"]
@@ -52,6 +55,27 @@ LINK_PAGES = ["play.html", "join.html"]
 KEY = re.compile(r"\{\{\s*([a-z0-9_.]+)\s*\}\}")
 DASH = re.compile(r"[–—]| - | -$|^- ")
 TAG = re.compile(r"<[^>]+>")
+
+
+# The one privacy sentence about visit counting; the legal texts carry the marker [[web-stats]] where it belongs.
+WEB_STATS_OFF = {
+    "en": "the website uses no cookies and no analytics",
+    "sk": "stránka nepoužíva cookies ani analytiku",
+    "cs": "web nepoužívá cookies ani analytiku",
+}
+WEB_STATS_ON = {
+    "en": "the website uses no cookies and counts visits with Cloudflare Web Analytics, which does not follow you across visits or sites",
+    "sk": "stránka nepoužíva cookies a návštevy počíta cez Cloudflare Web Analytics, ktorá vás nesleduje naprieč návštevami ani stránkami",
+    "cs": "web nepoužívá cookies a návštěvy počítá přes Cloudflare Web Analytics, který vás nesleduje napříč návštěvami ani weby",
+}
+
+
+def beacon() -> str:
+    """Cloudflare's cookieless visit counter, or nothing while CF_ANALYTICS_TOKEN is empty."""
+    if not CF_ANALYTICS_TOKEN:
+        return ""
+    data = json.dumps({"token": CF_ANALYTICS_TOKEN})
+    return f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{data}'></script>"
 
 
 def load(lang: str) -> dict:
@@ -115,6 +139,7 @@ def footer(lang: str) -> str:
     part = (SRC / "footer.html").read_text("utf-8").strip()
     label = html.escape(topics.load(SRC, lang)[0]["title.prefix"])  # #223: question pages
     hub = f'<a href="{topics.hub(lang)}">{label}</a>\n        '
+    part = part + beacon()  # the footer ends every page that uses it, just before </body>
     return part.replace("{{gen.home}}", LANGS[lang]).replace("{{gen.social}}", social).replace("{{gen.topics}}", hub)
 
 
@@ -190,7 +215,8 @@ def link_page(name: str) -> str:
     page = (SRC / name).read_text("utf-8")
     if page.count("{{gen.link_page_js}}") != 1:
         raise ValueError(f"{name}: needs exactly one {{{{gen.link_page_js}}}}")
-    return page.replace("{{gen.link_page_js}}", (SRC / "link-page.js").read_text("utf-8").strip())
+    page = page.replace("{{gen.link_page_js}}", (SRC / "link-page.js").read_text("utf-8").strip())
+    return page.replace("</body>", beacon() + "</body>", 1) if beacon() else page
 
 
 def strings_pass(page: str, lang: str, strings: dict, used: set) -> str:
@@ -210,6 +236,7 @@ def strings_pass(page: str, lang: str, strings: dict, used: set) -> str:
 def render_legal(template: str, page: str, lang: str, strings: dict) -> str:
     """A legal page (privacy, terms, support) in one language, from src/legal/<page>.<lang>.html."""
     body = (SRC / "legal" / f"{page}.{lang}.html").read_text("utf-8").strip()
+    body = body.replace("[[web-stats]]", (WEB_STATS_ON if CF_ANALYTICS_TOKEN else WEB_STATS_OFF)[lang])
     if KEY.search(body):
         raise ValueError(f"legal/{page}.{lang}.html: placeholders are not allowed in legal text")
     title = re.search(r"<h1>(.*?)</h1>", body)

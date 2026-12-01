@@ -161,6 +161,16 @@ header.top{display:flex;align-items:center;gap:12px;padding:20px 0}
 .tiers b{display:block;font-family:var(--display);font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-.01em}
 .tiers p{margin-top:8px;color:var(--ink2)}
 
+.faq{padding-top:64px}
+.faq h2{font-size:clamp(34px,4vw,44px);line-height:1.05;margin-bottom:28px}
+.faq .qa{border-top:1px solid var(--line)}
+.faq .qa:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:18px 0;font-family:var(--display);font-size:22px;line-height:1.25;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;color:var(--ink2)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 22px;color:var(--ink2);max-width:40em}
+
 .end{display:grid;gap:40px 56px;align-items:start;padding:72px 0;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
 .end .where span{font-size:15px;color:var(--ink2)}
 .end .where p{margin-top:6px;font-family:var(--display);font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-.01em}
@@ -254,6 +264,16 @@ footer address{font-style:normal;margin-top:12px}
       <div><b>{{price.sub}}</b><p>{{price.sub.d}}</p></div>
       <div><b>{{price.packs}}</b><p>{{price.packs.d}}</p></div>
     </div>
+  </section>
+
+  <section class="faq">
+    <h2 class="disp">{{faq.title}}</h2>
+    <details class="qa"><summary>{{faq.q1}}</summary><p>{{faq.a1}}</p></details>
+    <details class="qa"><summary>{{faq.q2}}</summary><p>{{faq.a2}}</p></details>
+    <details class="qa"><summary>{{faq.q3}}</summary><p>{{faq.a3}}</p></details>
+    <details class="qa"><summary>{{faq.q4}}</summary><p>{{faq.a4}}</p></details>
+    <details class="qa"><summary>{{faq.q5}}</summary><p>{{faq.a5}}</p></details>
+    <details class="qa"><summary>{{faq.q6}}</summary><p>{{faq.a6}}</p></details>
   </section>
 
   <section class="end">

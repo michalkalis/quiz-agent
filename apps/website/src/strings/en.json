@@ -53,5 +53,18 @@
   "footer.terms": "Terms",
   "footer.support": "Support",
   "nav.social": "Trubbo on social media",
-  "where.line": "Parties, evenings at the cabin, families with kids, road trips and anywhere else."
+  "where.line": "Parties, evenings at the cabin, families with kids, road trips and anywhere else.",
+  "faq.title": "Questions",
+  "faq.q1": "Who is Trubbo for?",
+  "faq.a1": "Anyone who likes quizzes: you alone, friends at home, the family, the people in the car. Trubbo reads every question aloud and you answer in your own words, so nobody has to tap or read.",
+  "faq.q2": "What does it cost?",
+  "faq.a2": "Free: 30 questions a month. Trubbo Plus is €4.99 a month for 1,000 questions a month. You can also buy a custom pack on a topic you choose, paid once.",
+  "faq.q3": "Which languages does it speak?",
+  "faq.a3": "English, Slovak and Czech. You pick the quiz language before you start, and you can switch any time.",
+  "faq.q4": "Is there an Android or iPad version?",
+  "faq.a4": "Trubbo is made for iPhone and needs iOS 26 or newer. There is no Android version.",
+  "faq.q5": "Does it need internet?",
+  "faq.a5": "Yes. Your spoken answer is checked on our server, so the phone needs Wi-Fi or mobile data.",
+  "faq.q6": "Can I play with others?",
+  "faq.a6": "Yes. In Together, one phone reads the questions and everyone answers on their own phone. Friends join on the same Wi-Fi, with a QR code or with a link. Everyone needs Trubbo installed."
 }

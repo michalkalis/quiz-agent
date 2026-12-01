@@ -1,5 +1,6 @@
 # texts
-daily challenge · Oct 15
+Daily challenge · done
+Days played: 3
 4/5
 Category
 Choose several
@@ -35,6 +36,7 @@ Settings
 Start
 # identifiers
 home.daily.open
+home.daily.daysPlayed
 home.daily.score
 home.categories.chooseSeveral
 home.categoryDeck

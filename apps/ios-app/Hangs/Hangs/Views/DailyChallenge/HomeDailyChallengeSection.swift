@@ -4,17 +4,16 @@
 //
 //  #205.4: the daily challenge at the top of Home, shown only while the
 //  server switch is on. #253 (founder 2026-12-01): one compact row so Home
-//  stays calm. Not played: the overline, one line and a small play pill.
-//  Played: the overline, the day's marks, the score and a chevron; the whole
-//  row opens the daily round end, which carries the reward, the crowd line
-//  and the days played. The state is fetched again every time Home appears.
+//  stays calm. Not played: the overline with the question count, the reward
+//  promise and a small play pill. Played: "done" (no date) with the days played
+//  beside it, the day's marks, the score and a chevron; the whole row opens
+//  the daily round end. The state is fetched again every time Home appears.
 //  A failed fetch shows the row to play (the start retries).
 //
 
 import SwiftUI
 
 struct HomeDailyChallengeSection: View {
-    @Environment(\.locale) private var locale
     @ObservedObject var appConfig: AppConfigStore
     @ObservedObject var viewModel: DailyChallengeViewModel
     /// The quiz language: the challenge is per language.
@@ -55,11 +54,15 @@ struct HomeDailyChallengeSection: View {
             HangsCard(padding: Metrics.cardPadding) {
                 HStack(spacing: Theme.Hangs.Spacing.sm) {
                     VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
-                        overline
-                        Text("Five questions, the same for everyone")
-                            .font(.hangsBody)
-                            .foregroundStyle(Theme.Hangs.Colors.ink)
-                            .fixedSize(horizontal: false, vertical: true)
+                        HangsSectionLabel(text: "daily challenge · \(viewModel.questionCount) questions")
+                        // Subscribers and an older server have no reward: the overline alone.
+                        if let bonus = viewModel.bonusPromise {
+                            Text("Finish it and play \(bonus) extra questions today.")
+                                .font(.hangsBody)
+                                .foregroundStyle(Theme.Hangs.Colors.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("home.daily.bonusPromise")
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     HangsPrimaryButton(
@@ -79,7 +82,18 @@ struct HomeDailyChallengeSection: View {
                 HangsCard(padding: Metrics.cardPadding) {
                     HStack(spacing: Theme.Hangs.Spacing.sm) {
                         VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
-                            overline
+                            // The days played share the overline's line, so the row stays low.
+                            HStack(alignment: .firstTextBaseline, spacing: Theme.Hangs.Spacing.sm) {
+                                overline
+                                if let days = viewModel.daysPlayed {
+                                    Spacer(minLength: 0)
+                                    Text("Days played: \(days)")
+                                        .font(.hangsCaption)
+                                        .foregroundStyle(Theme.Hangs.Colors.muted)
+                                        .lineLimit(1)
+                                        .accessibilityIdentifier("home.daily.daysPlayed")
+                                }
+                            }
                             HStack(spacing: Theme.Hangs.Spacing.sm) {
                                 DailyMarkTiles(
                                     marks: DailyShareText.paddedMarks(summary.marks, total: summary.total),
@@ -113,8 +127,9 @@ struct HomeDailyChallengeSection: View {
         }
     }
 
+    /// No date (founder 2026-12-01): the row is always today's.
     private var overline: some View {
-        HangsSectionLabel(text: "daily challenge · \(viewModel.day.label(languageCode: locale.language.languageCode?.identifier ?? "en"))")
+        HangsSectionLabel(text: "Daily challenge · done")
     }
 
     private func play() {

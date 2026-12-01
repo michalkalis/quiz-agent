@@ -1,6 +1,6 @@
 # texts
-denná výzva · Oct 15
-Päť otázok, rovnaké pre všetkých
+denná výzva · 5 otázok
+Dohraj ju a dnes máš 10 otázok navyše.
 Hrať
 Kategória
 Vyber viac
@@ -36,6 +36,7 @@ Nastavenia
 Štart
 # identifiers
 home.daily
+home.daily.bonusPromise
 home.daily.play
 home.categories.chooseSeveral
 home.categoryDeck

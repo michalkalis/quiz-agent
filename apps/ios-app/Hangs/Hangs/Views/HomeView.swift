@@ -307,8 +307,10 @@ struct HomeView: View {
     }
 
     /// #253: the card under the settings list and its sheet.
+    /// Founder 2026-12-01: the card sat too close under the deck.
     private var playStyleCard: some View {
         HomePlayStyleCard(quizLine: viewModel.playStyleQuizLine, summary: viewModel.playStyleSummary, action: openPlayStyle)
+            .padding(.top, Theme.Hangs.Spacing.md)
     }
 
     /// "Who's playing" in the sheet, only while family mode is offered.

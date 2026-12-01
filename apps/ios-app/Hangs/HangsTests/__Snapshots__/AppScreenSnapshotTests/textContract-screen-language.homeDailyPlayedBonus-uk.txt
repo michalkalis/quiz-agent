@@ -1,5 +1,6 @@
 # texts
-щоденний челендж · Oct 15
+Щоденний челендж · готово
+Зіграно днів: 3
 4/5
 Категорія
 Вибери кілька
@@ -35,6 +36,7 @@ trubbo
 Старт
 # identifiers
 home.daily.open
+home.daily.daysPlayed
 home.daily.score
 home.categories.chooseSeveral
 home.categoryDeck

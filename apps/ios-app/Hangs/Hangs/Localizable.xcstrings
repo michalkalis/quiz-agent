@@ -3896,29 +3896,6 @@
         }
       }
     },
-    "Can you speak out loud right now?" : {
-      "comment" : "Start setup, step 3: voice or quiet",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Můžeš teď mluvit nahlas?"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Môžeš teraz hovoriť nahlas?"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Можеш зараз говорити вголос?"
-          }
-        }
-      }
-    },
     "CAN'T REACH\nTHE STORE" : {
       "localizations" : {
         "cs" : {
@@ -5466,6 +5443,119 @@
         }
       }
     },
+    "daily challenge · %lld questions" : {
+      "comment" : "#253 Home daily challenge row overline, not played: the question count (founder 2026-12-01)",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "denní výzva · %lld otázky"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "denní výzva · %lld otázky"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "denní výzva · %lld otázka"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "denní výzva · %lld otázek"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "daily challenge · %lld question"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "daily challenge · %lld questions"
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "denná výzva · %lld otázky"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "denná výzva · %lld otázky"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "denná výzva · %lld otázka"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "denná výzva · %lld otázok"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "щоденний челендж · %lld питання"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "щоденний челендж · %lld питань"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "щоденний челендж · %lld питання"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "щоденний челендж · %lld питання"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "DEBUG" : {
       "localizations" : {
         "cs" : {
@@ -6183,25 +6273,115 @@
         }
       }
     },
-    "Five questions, the same for everyone" : {
-      "comment" : "Home daily challenge row, not played yet",
+    "Finish it and play %lld extra questions today." : {
+      "comment" : "#253 Home daily challenge row, not played: the reward promise; the number comes from the server (founder 2026-12-01)",
       "localizations" : {
         "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pět otázek, stejné pro všechny"
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dohraj ji a dnes máš %lld otázky navíc."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dohraj ji a dnes máš %lld otázky navíc."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dohraj ji a dnes máš %lld otázku navíc."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dohraj ji a dnes máš %lld otázek navíc."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Finish it and play %lld extra question today."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Finish it and play %lld extra questions today."
+                }
+              }
+            }
           }
         },
         "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Päť otázok, rovnaké pre všetkých"
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dohraj ju a dnes máš %lld otázky navyše."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dohraj ju a dnes máš %lld otázky navyše."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dohraj ju a dnes máš %lld otázku navyše."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dohraj ju a dnes máš %lld otázok navyše."
+                }
+              }
+            }
           }
         },
         "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "П'ять питань, однакові для всіх"
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Заверши його й сьогодні маєш ще %lld питання."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Заверши його й сьогодні маєш ще %lld питань."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Заверши його й сьогодні маєш ще %lld питання."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Заверши його й сьогодні маєш ще %lld питання."
+                }
+              }
+            }
           }
         }
       }
@@ -6346,29 +6526,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Без обмеження"
-          }
-        }
-      }
-    },
-    "No, quietly" : {
-      "comment" : "Start setup: quiet answer",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ne, potichu"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nie, potichu"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ні, тихо"
           }
         }
       }
@@ -13329,29 +13486,6 @@
         }
       }
     },
-    "Sound mode" : {
-      "comment" : "Home: row that picks audio game or text game",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Režim zvuku"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Režim zvuku"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Режим звуку"
-          }
-        }
-      }
-    },
     "How it works" : {
       "comment" : "Play together: label above the numbered steps",
       "localizations" : {
@@ -13490,29 +13624,6 @@
         }
       }
     },
-    "Yes, by voice" : {
-      "comment" : "Start setup: voice answer",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ano, hlasem"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Áno, hlasom"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Так, голосом"
-          }
-        }
-      }
-    },
     "You get a few seconds to answer, then the next question comes." : {
       "comment" : "Start setup: what Timed means",
       "localizations" : {
@@ -13532,52 +13643,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "На відповідь маєш кілька секунд, потім іде наступне питання."
-          }
-        }
-      }
-    },
-    "You hear the question and answer out loud." : {
-      "comment" : "Start setup: what Yes, by voice means",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otázku uslyšíš a odpovíš nahlas."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otázku počuješ a odpovieš nahlas."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Почуєш питання й відповіси вголос."
-          }
-        }
-      }
-    },
-    "You read the question and pick or type the answer." : {
-      "comment" : "Start setup: what No, quietly means",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otázku si přečteš a odpověď vybereš nebo napíšeš."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otázku si prečítaš a odpoveď vyberieš alebo napíšeš."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Прочитаєш питання й обереш або напишеш відповідь."
           }
         }
       }
@@ -21512,34 +21577,6 @@
         }
       }
     },
-    "daily challenge · %@" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "denní výzva · %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "daily challenge · %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "denná výzva · %@"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "щоденний челендж · %@"
-          }
-        }
-      }
-    },
     "developer" : {
       "localizations" : {
         "cs" : {
@@ -23768,52 +23805,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Мультиплеєр"
-          }
-        }
-      }
-    },
-    "By voice" : {
-      "comment" : "Sound mode: questions read aloud, answers by voice",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hlasem"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hlasom"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Голосом"
-          }
-        }
-      }
-    },
-    "Quietly" : {
-      "comment" : "Sound mode: no sound, the player reads and types",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Potichu"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Potichu"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Тихо"
           }
         }
       }

@@ -1,6 +1,6 @@
 # texts
-щоденний челендж · Oct 15
-П'ять питань, однакові для всіх
+щоденний челендж · 5 питання
+Заверши його й сьогодні маєш ще 10 питання.
 Грати
 Категорія
 Вибери кілька
@@ -36,6 +36,7 @@ trubbo
 Старт
 # identifiers
 home.daily
+home.daily.bonusPromise
 home.daily.play
 home.categories.chooseSeveral
 home.categoryDeck

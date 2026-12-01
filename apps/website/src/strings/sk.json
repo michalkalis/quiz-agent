@@ -53,5 +53,18 @@
   "footer.terms": "Podmienky používania",
   "footer.support": "Podpora",
   "nav.social": "Trubbo na sociálnych sieťach",
-  "where.line": "Párty, večery na chate, rodiny s deťmi, cesty autom a hocikde inde."
+  "where.line": "Párty, večery na chate, rodiny s deťmi, cesty autom a hocikde inde.",
+  "faq.title": "Otázky",
+  "faq.q1": "Pre koho je Trubbo?",
+  "faq.a1": "Pre každého, koho bavia kvízy: ty sám, kamaráti doma, rodina, ľudia v aute. Trubbo prečíta každú otázku nahlas a ty odpovieš vlastnými slovami, takže nikto nemusí ťukať ani čítať.",
+  "faq.q2": "Koľko to stojí?",
+  "faq.a2": "Zadarmo: 30 otázok mesačne. Trubbo Plus stojí 4,99 € mesačne a dá ti 1 000 otázok mesačne. Môžeš si kúpiť aj vlastný balík na tému, ktorú si vyberieš, platíš raz.",
+  "faq.q3": "V akých jazykoch hovorí?",
+  "faq.a3": "Po slovensky, česky a anglicky. Jazyk kvízu si vyberieš pred štartom a môžeš ho kedykoľvek zmeniť.",
+  "faq.q4": "Je aj verzia pre Android alebo iPad?",
+  "faq.a4": "Trubbo je určené pre iPhone a potrebuje iOS 26 alebo novší. Verzia pre Android nie je.",
+  "faq.q5": "Potrebuje internet?",
+  "faq.a5": "Áno. Tvoju hovorenú odpoveď vyhodnocuje náš server, takže telefón potrebuje Wi-Fi alebo mobilné dáta.",
+  "faq.q6": "Dá sa hrať s ostatnými?",
+  "faq.a6": "Áno. V hre spolu jeden mobil číta otázky a každý odpovedá na svojom. Kamaráti sa pripoja na tej istej Wi-Fi, cez QR kód alebo odkaz. Každý musí mať Trubbo nainštalované."
 }

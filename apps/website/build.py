@@ -46,6 +46,7 @@ STORE = {
 # Cloudflare Web Analytics site token (#220 — App Store marketing (ASO)): cookieless visit counter. Public (it sits in every page's source), not a secret.
 # While it is empty no script is emitted and the privacy policy keeps saying "no analytics". Setup: docs/setup/web-analytics.md
 CF_ANALYTICS_TOKEN = ""
+FAQ_COUNT = 6  # question/answer pairs per language in src/strings (faq.q1..faq.a6)
 BETA = "https://testflight.apple.com/join/qvbqMh1k"
 FONT_FILES = ["calistoga-latin.woff2", "calistoga-latin-ext.woff2", "funnel-sans-latin.woff2", "funnel-sans-latin-ext.woff2", "rethink-sans-latin.woff2"]
 STATIC = [*FONT_FILES, "funnel-OFL.txt", "calistoga-OFL.txt", "rethink-sans-OFL.txt", "app-store-badge.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "mascot.svg", "mail-logo.png", "og.png", "og-play.png", "og-join.png", "robots.txt", "404.html", "CNAME", "clip-test.html", "googlee2ff1698bc168aef.html", ".well-known/apple-app-site-association"]
@@ -168,7 +169,11 @@ def jsonld(lang: str, strings: dict) -> str:
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
            "installUrl": STORE[lang], "downloadUrl": STORE[lang],
            "publisher": {"@id": SITE + "/#org"}, "sameAs": accounts}
-    data = {"@context": "https://schema.org", "@graph": [org, site, app]}
+    faq = {"@type": "FAQPage", "@id": SITE + LANGS[lang] + "#faq", "inLanguage": lang,
+           "mainEntity": [{"@type": "Question", "name": strings[f"faq.q{i}"],
+                           "acceptedAnswer": {"@type": "Answer", "text": strings[f"faq.a{i}"]}}
+                          for i in range(1, FAQ_COUNT + 1)]}
+    data = {"@context": "https://schema.org", "@graph": [org, site, app, faq]}
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 

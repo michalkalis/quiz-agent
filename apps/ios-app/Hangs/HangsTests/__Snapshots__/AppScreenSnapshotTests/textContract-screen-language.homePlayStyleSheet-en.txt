@@ -24,10 +24,10 @@ Game mode
 Timed
 Relaxed
 Game mode
-Sound mode
-By voice
-Quietly
-Sound mode
+Audio mode
+On
+Off
+Audio mode
 Number of questions
 5
 8

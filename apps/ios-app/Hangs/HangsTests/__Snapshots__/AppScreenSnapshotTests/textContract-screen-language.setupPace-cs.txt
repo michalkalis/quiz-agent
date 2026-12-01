@@ -7,20 +7,14 @@ Klasická hra
 Jeden telefon pro tebe i pro celou partu.
 V autě
 S partou u stolu
-V autě
-S partou u stolu
 setup-kids
 S dětmi
-Odpovídáš ty, děti hádají s tebou.
-Doma na gauči
-V autě
+Lehčí otázky a témata, která baví děti.
 Doma na gauči
 V autě
 setup-multiplayer
 Multiplayer
 Každý odpovídá na svém telefonu.
-V jednom pokoji
-I na dálku
 V jednom pokoji
 I na dálku
 Jak si zahraješ?
@@ -31,22 +25,17 @@ Na odpověď máš pár sekund, pak jde další otázka.
 setup-relaxed
 V klidu
 Po každé odpovědi se dozvíš, proč to tak je.
-Můžeš teď mluvit nahlas?
+Audio režim
 Zpět
 setup-voice
-Ano, hlasem
-Otázku uslyšíš a odpovíš nahlas.
-V autě
-Při vaření
-Na procházce
+Zapnutý
+Appka čte otázky a odpovíš hlasem, bez rukou. Vybrat nebo napsat odpověď můžeš i tak.
 V autě
 Při vaření
 Na procházce
 setup-quiet
-Ne, potichu
-Otázku si přečteš a odpověď vybereš nebo napíšeš.
-V MHD
-Když ostatní spí
+Vypnutý
+Appka je potichu. Otázku si přečteš a odpověď vybereš nebo napíšeš.
 V MHD
 Když ostatní spí
 # identifiers

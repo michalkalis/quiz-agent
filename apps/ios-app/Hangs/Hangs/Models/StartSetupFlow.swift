@@ -6,16 +6,17 @@
 //  three questions, one per screen, nothing picked in advance, no way to
 //  close or skip it. A tap on an answer moves on by itself; a swipe goes back
 //  to an earlier question, and forward only as far as the questions already
-//  answered allow. "Who's playing?" decides how many of the other two are
-//  asked: together goes straight to the Together tab, kids skip the pace (a
-//  family round has no quick game).
+//  answered allow. "Who's playing?" decides how many of the others are
+//  asked: together goes straight to the Together tab (its host sets the
+//  rules in the lobby), kids add the kids' age and skip the pace (a family
+//  round has no quick game).
 //
 
 import Foundation
 
 struct StartSetupFlow: Equatable {
     enum Step: Equatable {
-        case who, pace, sound
+        case who, age, pace, sound
     }
 
     enum Who: String, CaseIterable {
@@ -34,15 +35,17 @@ struct StartSetupFlow: Equatable {
         case quiet
     }
 
-    /// The answers of a finished setup; pace and sound are nil when the
-    /// branch skipped them.
+    /// The answers of a finished setup; pace, sound and the kids' age are nil
+    /// when the branch skipped them.
     struct Picks: Equatable {
         let who: Who
         let pace: Pace?
         let sound: Sound?
+        var band: FamilyBand?
     }
 
     private(set) var who: Who?
+    private(set) var band: FamilyBand?
     private(set) var pace: Pace?
     private(set) var sound: Sound?
     private var askedStep: Step = .who
@@ -66,7 +69,7 @@ struct StartSetupFlow: Equatable {
         let first: [Step] = whoOptions.count < 2 ? [] : [.who]
         switch who {
         case .multiplayer: return first
-        case .kids: return first + [.sound]
+        case .kids: return first + [.age, .sound]
         case .thisPhone, nil: return first + [.pace, .sound]
         }
     }
@@ -83,6 +86,7 @@ struct StartSetupFlow: Equatable {
     func isAnswered(_ step: Step) -> Bool {
         switch step {
         case .who: who.map(whoOptions.contains) ?? false
+        case .age: band != nil
         case .pace: pace != nil
         case .sound: sound != nil
         }
@@ -92,6 +96,11 @@ struct StartSetupFlow: Equatable {
     /// it was the branch's last question.
     mutating func pick(_ who: Who) -> Picks? {
         self.who = who
+        return advance()
+    }
+
+    mutating func pick(_ band: FamilyBand) -> Picks? {
+        self.band = band
         return advance()
     }
 
@@ -138,7 +147,8 @@ struct StartSetupFlow: Equatable {
         if step == steps.last {
             let resolved = who ?? .thisPhone
             if resolved == .multiplayer { return Picks(who: .multiplayer, pace: nil, sound: nil) }
-            return Picks(who: resolved, pace: resolved == .kids ? nil : pace, sound: sound)
+            if resolved == .kids { return Picks(who: .kids, pace: nil, sound: sound, band: band) }
+            return Picks(who: resolved, pace: pace, sound: sound)
         }
         askedStep = steps[stepIndex + 1]
         return nil

@@ -3,6 +3,16 @@
     {
       "filename" : "setup-classic.pdf",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "setup-classic-dark.pdf",
+      "idiom" : "universal"
     }
   ],
   "info" : {

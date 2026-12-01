@@ -10,6 +10,7 @@ NAVY = (0x1E, 0x24, 0x60)
 FINAL = [("classic", "one", "#FF6B2C"), ("kids", "kids", "#E0A800"), ("multiplayer", "multi", "#7A5CFF"), ("timed", "fast", "#E8317F"),
          ("relaxed", "calm_drink", "#2C45F5"), ("voice", "voice", "#16B386"), ("quiet", "quiet", "#6B7280")]
 SHIFT = (2.5, 2.0)
+DARK_COLOUR = {"relaxed": "#7D93FF"}  # brighter on dark backgrounds, the app blue sinks into it
 
 
 def rgb(h):
@@ -28,13 +29,20 @@ def mult(a, b):
     return tuple(x * y / 255 for x, y in zip(a, b))
 
 
-def build(scene, colour, uid=""):
+PALE = (0xF4, 0xEF, 0xE8)
+
+
+def build(scene, colour, uid="", dark=False):
+    """dark=True: for dark backgrounds. Ink that lands on the background turns pale; ink on the colour shape stays as in light."""
     white = (255, 255, 255)
     acc = over(rgb(colour), white, .9)
     sec_white = over(NAVY, white, .88)
     sec_acc = over(mult(NAVY, acc), acc, .88)
     sec_sec = over(mult(NAVY, sec_acc), sec_acc, .88)
     line_white, line_acc, line_sec = NAVY, mult(NAVY, acc), mult(NAVY, sec_acc)
+    if dark:
+        acc = rgb(colour)
+        sec_white = line_white = PALE
     els = draw2.S[scene]
     clipA = "".join(f"<{k} {attrs(a)}/>" for k, r, a in els if r == "A")
     out, clips, fills = [], [f'<clipPath id="{uid}a">{clipA}</clipPath>'], []
@@ -66,11 +74,14 @@ def build(scene, colour, uid=""):
     return f'<svg viewBox="0 0 96 72" width="96" height="72" xmlns="http://www.w3.org/2000/svg"><defs>{"".join(clips)}</defs>{"".join(out)}</svg>'
 
 
-cells = ""
+cells = dcells = ""
 for name, scene, colour in FINAL:
     svg = build(scene, colour, name[:2])
     open(f"{OUT}/setup-{name}.svg", "w").write(svg)
     cells += f'<td style="background:#fff;border-radius:14px;padding:8px">{svg}</td>'
+    dsvg = build(scene, DARK_COLOUR.get(name, colour), name[:2] + "d", dark=True)
+    open(f"{OUT}/setup-{name}-dark.svg", "w").write(dsvg)
+    dcells += f'<td style="padding:8px">{dsvg}</td>'
 cells2 = cells.replace("background:#fff", "background:#F2F3F5")
 open(os.path.join(OUT, "preview.html"), "w").write(
-    f'<meta charset="utf-8"><body style="background:#1C1D23"><table cellspacing="8"><tr>{cells}</tr><tr>{cells2}</tr></table></body>')
+    f'<meta charset="utf-8"><body style="background:#1C1D23"><table cellspacing="8"><tr>{cells}</tr><tr>{cells2}</tr><tr>{dcells}</tr></table></body>')

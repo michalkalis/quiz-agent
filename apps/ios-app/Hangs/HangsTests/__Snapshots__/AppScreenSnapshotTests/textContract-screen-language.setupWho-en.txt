@@ -6,20 +6,14 @@ Classic game
 One phone for you or the whole group.
 In the car
 With friends at the table
-In the car
-With friends at the table
 setup-kids
 With kids
-You answer, the kids guess along with you.
-On the couch at home
-In the car
+Easier questions and topics kids enjoy.
 On the couch at home
 In the car
 setup-multiplayer
 Multiplayer
 Everyone answers on their own phone.
-In one room
-Even from afar
 In one room
 Even from afar
 # identifiers

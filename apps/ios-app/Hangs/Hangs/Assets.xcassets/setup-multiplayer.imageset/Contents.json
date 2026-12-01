@@ -3,6 +3,16 @@
     {
       "filename" : "setup-multiplayer.pdf",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "setup-multiplayer-dark.pdf",
+      "idiom" : "universal"
     }
   ],
   "info" : {

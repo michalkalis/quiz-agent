@@ -3,6 +3,16 @@
     {
       "filename" : "setup-kids.pdf",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "setup-kids-dark.pdf",
+      "idiom" : "universal"
     }
   ],
   "info" : {

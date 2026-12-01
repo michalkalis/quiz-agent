@@ -3,6 +3,16 @@
     {
       "filename" : "setup-relaxed.pdf",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "setup-relaxed-dark.pdf",
+      "idiom" : "universal"
     }
   ],
   "info" : {

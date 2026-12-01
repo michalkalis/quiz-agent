@@ -3,6 +3,16 @@
     {
       "filename" : "setup-quiet.pdf",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "setup-quiet-dark.pdf",
+      "idiom" : "universal"
     }
   ],
   "info" : {

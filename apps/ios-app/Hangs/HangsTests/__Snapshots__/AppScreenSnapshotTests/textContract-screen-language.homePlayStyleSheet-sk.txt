@@ -24,10 +24,10 @@ Herný režim
 Na čas
 Na pohodu
 Herný režim
-Režim zvuku
-Hlasom
-Potichu
-Režim zvuku
+Audio režim
+Zapnutý
+Vypnutý
+Audio režim
 Počet otázok
 5
 8

@@ -13,15 +13,41 @@
 import SwiftUI
 
 struct StartSetupOptionRow: View {
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    let title: LocalizedStringKey
-    let detail: LocalizedStringKey
+    let title: Text
+    let detail: Text
     var tags: [StartSetupTag] = []
     /// The illustration on the left; decorative.
     var image: Image?
     let isSelected: Bool
     let action: () -> Void
+
+    init(
+        title: Text,
+        detail: Text,
+        tags: [StartSetupTag] = [],
+        image: Image? = nil,
+        isSelected: Bool,
+        action: @escaping () -> Void
+    ) {
+        self.title = title
+        self.detail = detail
+        self.tags = tags
+        self.image = image
+        self.isSelected = isSelected
+        self.action = action
+    }
+
+    init(
+        title: LocalizedStringKey,
+        detail: LocalizedStringKey,
+        tags: [StartSetupTag] = [],
+        image: Image? = nil,
+        isSelected: Bool,
+        action: @escaping () -> Void
+    ) {
+        self.init(title: Text(title), detail: Text(detail), tags: tags, image: image, isSelected: isSelected, action: action)
+    }
 
     var body: some View {
         // a11y-id: call-site
@@ -32,10 +58,10 @@ struct StartSetupOptionRow: View {
                     illustration(image)
                 }
                 VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
-                    Text(title)
+                    title
                         .font(.hangsLabel)
                         .foregroundStyle(Theme.Hangs.Colors.ink)
-                    Text(detail)
+                    detail
                         .font(.hangsBody)
                         .foregroundStyle(Theme.Hangs.Colors.muted)
                     if !tags.isEmpty { tagRow }
@@ -63,30 +89,19 @@ struct StartSetupOptionRow: View {
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
 
-    /// The artwork is printed for a light surface: on the dark card it sits
-    /// on a light paper tile, like a sticker; on the light card it stands bare.
+    /// The artwork has its own dark-mode version in the asset catalog.
     private func illustration(_ image: Image) -> some View {
         image
             .resizable()
             .scaledToFit()
-            .padding(colorScheme == .dark ? Theme.Hangs.Spacing.xxs : 0)
             .frame(width: Metrics.imageWidth, height: Metrics.imageHeight)
-            .background {
-                if colorScheme == .dark {
-                    RoundedRectangle(cornerRadius: Metrics.tileCorner, style: .continuous)
-                        .fill(Theme.Hangs.Colors.ink)
-                }
-            }
             .accessibilityHidden(true)
     }
 
-    /// The tags in one row, stacked when a larger text size leaves no room.
+    /// The tags flow in a row and wrap to the next line (founder 2026-12-01).
     private var tagRow: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: Theme.Hangs.Spacing.xs) { tagViews }
-            VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) { tagViews }
-        }
-        .padding(.top, Theme.Hangs.Spacing.xxs)
+        FlowLayout(spacing: Theme.Hangs.Spacing.xs) { tagViews }
+            .padding(.top, Theme.Hangs.Spacing.xxs)
     }
 
     private var tagViews: some View {
@@ -123,7 +138,6 @@ struct StartSetupOptionRow: View {
         /// The illustration slot: the artwork's 4:3 (96x72) at about 80 %.
         static let imageWidth: CGFloat = 78
         static let imageHeight: CGFloat = 58
-        static let tileCorner: CGFloat = 12
         static let ringWidth: CGFloat = 2
         static let selectedBorder: CGFloat = 2
     }

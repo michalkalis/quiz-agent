@@ -3,6 +3,16 @@
     {
       "filename" : "setup-voice.pdf",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "setup-voice-dark.pdf",
+      "idiom" : "universal"
     }
   ],
   "info" : {

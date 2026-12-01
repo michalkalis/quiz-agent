@@ -3,6 +3,16 @@
     {
       "filename" : "setup-timed.pdf",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "setup-timed-dark.pdf",
+      "idiom" : "universal"
     }
   ],
   "info" : {

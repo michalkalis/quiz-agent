@@ -65,6 +65,7 @@ struct StartSetupView: View {
     private func page(_ step: StartSetupFlow.Step) -> some View {
         switch step {
         case .who: whoStep
+        case .age: ageStep
         case .pace: paceStep
         case .sound: soundStep
         }
@@ -77,6 +78,23 @@ struct StartSetupView: View {
                     move { $0.pick(who) }
                 }
                 .accessibilityIdentifier("setup.who.\(who.rawValue)")
+            }
+        }
+    }
+
+    /// With kids: the same age bands and storage as Home's Vek (founder
+    /// 2026-12-01). Working title until the founder's copy comes.
+    private var ageStep: some View {
+        step("How old are the kids?", identifier: "setup.age") {
+            ForEach(FamilyBand.allCases, id: \.self) { band in
+                StartSetupOptionRow(
+                    title: Text(verbatim: band.label),
+                    detail: Text(band.summary),
+                    isSelected: flow.band == band
+                ) { move { $0.pick(band) } }
+                    .accessibilityLabel(Text(band.spokenLabel))
+                    .accessibilityValue(Text(band.summary))
+                    .accessibilityIdentifier("setup.age.\(band.rawValue)")
             }
         }
     }
@@ -102,18 +120,18 @@ struct StartSetupView: View {
     }
 
     private var soundStep: some View {
-        step("Can you speak out loud right now?", identifier: "setup.sound") {
+        step("Audio mode", identifier: "setup.sound") {
             StartSetupOptionRow(
-                title: "Yes, by voice",
-                detail: "You hear the question and answer out loud.",
+                title: "Audio mode: on",
+                detail: "The app reads the questions and you answer by voice, hands free. You can still pick or type an answer.",
                 tags: [.inTheCar, .whileCooking, .onAWalk],
                 image: Image(.setupVoice),
                 isSelected: flow.sound == .voice
             ) { move { $0.pick(StartSetupFlow.Sound.voice) } }
                 .accessibilityIdentifier("setup.sound.voice")
             StartSetupOptionRow(
-                title: "No, quietly",
-                detail: "You read the question and pick or type the answer.",
+                title: "Audio mode: off",
+                detail: "The app stays silent. You read the question and pick or type the answer.",
                 tags: [.onPublicTransport, .whenOthersSleep],
                 image: Image(.setupQuiet),
                 isSelected: flow.sound == .quiet
@@ -196,7 +214,7 @@ private extension StartSetupFlow.Who {
     var detail: LocalizedStringKey {
         switch self {
         case .thisPhone: "One phone for you or the whole group."
-        case .kids: "You answer, the kids guess along with you."
+        case .kids: "Easier questions and topics kids enjoy."
         case .multiplayer: "Everyone answers on their own phone."
         }
     }

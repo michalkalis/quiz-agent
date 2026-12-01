@@ -15,7 +15,7 @@ import SwiftUI
 struct StartSetupOptionRow: View {
     let title: LocalizedStringKey
     let detail: LocalizedStringKey
-    var tags: [LocalizedStringKey] = []
+    var tags: [StartSetupTag] = []
     /// The illustration on the left; nil until the founder picks a style.
     var image: Image?
     let isSelected: Bool
@@ -74,8 +74,8 @@ struct StartSetupOptionRow: View {
     }
 
     private var tagViews: some View {
-        ForEach(tags.indices, id: \.self) { index in
-            Text(tags[index])
+        ForEach(tags, id: \.self) { tag in
+            Text(tag.title)
                 .font(.hangsCaption)
                 .foregroundStyle(Theme.Hangs.Colors.muted)
                 .lineLimit(1)

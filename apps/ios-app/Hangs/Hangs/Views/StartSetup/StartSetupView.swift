@@ -104,14 +104,14 @@ struct StartSetupView: View {
             StartSetupOptionRow(
                 title: "Yes, by voice",
                 detail: "You hear the question and answer out loud.",
-                tags: ["In the car", "While cooking", "On a walk"],
+                tags: [.inTheCar, .whileCooking, .onAWalk],
                 isSelected: flow.sound == .voice
             ) { move { $0.pick(StartSetupFlow.Sound.voice) } }
                 .accessibilityIdentifier("setup.sound.voice")
             StartSetupOptionRow(
                 title: "No, quietly",
                 detail: "You read the question and pick or type the answer.",
-                tags: ["On public transport", "When others are asleep"],
+                tags: [.onPublicTransport, .whenOthersSleep],
                 isSelected: flow.sound == .quiet
             ) { move { $0.pick(StartSetupFlow.Sound.quiet) } }
                 .accessibilityIdentifier("setup.sound.quiet")
@@ -198,11 +198,11 @@ private extension StartSetupFlow.Who {
     }
 
     /// When it fits (founder 2026-12-01).
-    var tags: [LocalizedStringKey] {
+    var tags: [StartSetupTag] {
         switch self {
-        case .thisPhone: ["In the car", "With friends at the table"]
-        case .kids: ["On the couch at home", "In the car"]
-        case .multiplayer: ["In one room", "Even from afar"]
+        case .thisPhone: [.inTheCar, .withFriendsAtTheTable]
+        case .kids: [.onTheCouch, .inTheCar]
+        case .multiplayer: [.inOneRoom, .fromAfar]
         }
     }
 }

@@ -1,0 +1,98 @@
+{
+ "keep": [
+  "adbe90ea-6520-4b98-bc22-28b26e2d82ab",
+  "585289e2-e16a-4250-bf7e-8fdfd35bc197",
+  "2a6fa525-386d-4b0a-b596-004607c07682",
+  "9f50650a-3625-4a96-8822-3408ab770fe0",
+  "0e2b1537-1588-4196-861f-5fe5d0c48cf2",
+  "373196f6-9473-4e7a-888d-a2c62a29a387",
+  "be409d15-25be-425a-8c20-28a6c9f10e17",
+  "7e6634b8-bcb9-4c05-967b-8732b3dfcb47",
+  "364f1521-520b-46e4-88bf-d2303f3deaed",
+  "9786f328-cf05-42aa-838b-756b9139de82",
+  "c126f29e-6092-48c5-9a70-cf85ef03f5f7",
+  "5ddef4ea-dda6-4bda-95f3-a7856fe3a1c9",
+  "98f07e8b-a6ca-4c01-acf7-b067f1605b5d",
+  "d4f293ab-e743-48be-adf3-6f6f71a8b095",
+  "5d241c8e-653e-4f4e-a085-3d7f38aee59b",
+  "8d160de4-9ea2-4450-b4a8-b419bfecc773",
+  "3aaa4db7-3d7d-4b99-92e8-cd4ab6cf0f1c",
+  "874658bf-ed7a-4f46-9847-f03fa501f16d",
+  "c5f7bedc-a0ee-4171-a8cb-27ba598a2c7f",
+  "0170c03f-56df-4d65-beb5-786909b8bd39",
+  "34df4ade-ed97-48d9-b8b2-2dd2f0ea5828",
+  "0953c2fa-cc31-4d92-a64f-004363164169",
+  "69c13781-9613-497f-b560-9f43358b4c60",
+  "8823b7fc-b8aa-4b41-b361-d7405d9809d2",
+  "50ed5901-a732-4d87-adec-c90acdf8fb94",
+  "6d1948ac-28bc-4b62-b3fb-ddff9b7f74b4",
+  "267cab1c-5bb4-4f85-beab-5a14a07a5ba9",
+  "3418d981-e5d5-437e-91b7-0b852c246fc4",
+  "e7999391-6fa9-4b1e-a965-f44dbafeba4d",
+  "872b1827-cdd8-4605-b993-675db0417d1b",
+  "4ed4f531-0359-46e2-9d59-99e0325c0a08",
+  "b19f2129-cac7-421c-8f3c-e667c924746f",
+  "54f072f0-5be8-4a48-affc-90f7e0b5d88d",
+  "f3577559-f3e7-49d4-a3e7-ab36bb4f4912",
+  "97077f42-ad3e-40b5-95ee-1bed2ee60f59",
+  "cac6a296-a766-4f0c-8992-92dadb91c752",
+  "42ab3a14-ab64-4a77-a935-3b1a6bfc8f86",
+  "e1af9010-fa9c-464e-9167-7d097f3ec2ea",
+  "ccf4a524-55f0-418c-aeef-30a786740b9e",
+  "464f14fe-7ff9-42c0-8706-b55379419853",
+  "5016c8d3-3d67-4134-8449-b02ee273321f"
+ ],
+ "other_category": [
+  "be409d15-25be-425a-8c20-28a6c9f10e17",
+  "364f1521-520b-46e4-88bf-d2303f3deaed",
+  "9786f328-cf05-42aa-838b-756b9139de82"
+ ],
+ "fix": [
+  {
+   "id": "0e2b1537-1588-4196-861f-5fe5d0c48cf2",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Libero_(volleyball)",
+   "why": "Wikipedia says 'Libero means \"free\" in Italian.'"
+  },
+  {
+   "id": "0e2b1537-1588-4196-861f-5fe5d0c48cf2",
+   "field": "source_excerpt",
+   "new": "Libero means \"free\" in Italian.",
+   "why": "verbatim from Wikipedia"
+  },
+  {
+   "id": "0170c03f-56df-4d65-beb5-786909b8bd39",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Table_tennis",
+   "why": "Wikipedia confirms ITTF changed from 21 to 11 points in September 2001; replaces weak sportcal link."
+  },
+  {
+   "id": "54f072f0-5be8-4a48-affc-90f7e0b5d88d",
+   "field": "question",
+   "new": "In the Red Bull Air Race, stunt planes raced low through gates made of tall pylons. What was special about those pylons, so a plane that clipped one didn't crash?",
+   "why": "Series ended in 2019; past tense (lead agent check)"
+  }
+ ],
+ "drop": [
+  {
+   "id": "67e817d7-bef6-4032-b4b5-8dd79e6ab937",
+   "reason": "dup_live",
+   "why": "Two live questions already cover the 1908 London marathon royal-box fact."
+  },
+  {
+   "id": "cc80209a-1c0e-4698-a48b-599b46541524",
+   "reason": "dup_live",
+   "why": "Live question already asks the 170 darts finish (same fact)."
+  },
+  {
+   "id": "19602c23-ccc7-4ff6-923f-b8f1d51ae223",
+   "reason": "may_change",
+   "why": "Napoli's number 10 retirement status was in flux in 2025 (sources disagree 2000 vs 2006; De Bruyne trained in it, then took 11)."
+  },
+  {
+   "id": "8d545092-a307-42ce-89b4-ea94914b229c",
+   "reason": "dup_set",
+   "why": "Same dumbbell/bell-ringing fact as 3418d981; its stem also gives away that question's answer."
+  }
+ ]
+}

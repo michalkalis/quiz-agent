@@ -1,7 +1,7 @@
 # texts
 denná výzva · Oct 15
-Päť otázok. Rovnaké pre všetkých.
-Hraj dnešnú výzvu
+Päť otázok, rovnaké pre všetkých
+Hrať
 Kategória
 Vyber viac
 All Categories
@@ -28,22 +28,8 @@ Food & Drink
 Pop Culture
 8 otázok
 Pop Culture
-English
-Slovenčina
-Čeština
-Jazyk
-Slovenčina
-Jazyk
-Slovenčina
-Easy
-Medium
-Hard
-Random
-Náročnosť
-Random
-Náročnosť
-Random
 Ako hráš
+Slovenčina · Náhodná náročnosť
 Na pohodu · Hlasom · 8 otázok
 trubbo
 Nastavenia
@@ -55,16 +41,8 @@ home.categories.chooseSeveral
 home.categoryDeck
 home.categoryDeck.previous
 home.categoryDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
 home.playStyle
+home.playStyle.quiz
 home.playStyle.summary
 home.settings
 home.startQuiz

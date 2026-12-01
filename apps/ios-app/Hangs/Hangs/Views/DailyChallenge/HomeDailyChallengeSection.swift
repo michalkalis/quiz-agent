@@ -2,12 +2,13 @@
 //  HomeDailyChallengeSection.swift
 //  Hangs
 //
-//  #205.4: the daily challenge card at the top of Home, shown only while the
-//  server switch is on. Not played yet: five empty tiles and the play pill.
-//  Played: the day's marks, the score and the server's live crowd line
-//  ("Lepšie skóre ako 2 z 3 hráčov."); a tap opens the daily round end. The state is
-//  fetched again every time Home appears, so the crowd line keeps up as
-//  others play. A failed fetch shows the card to play (the start retries).
+//  #205.4: the daily challenge at the top of Home, shown only while the
+//  server switch is on. #253 (founder 2026-12-01): one compact row so Home
+//  stays calm. Not played: the overline, one line and a small play pill.
+//  Played: the overline, the day's marks, the score and a chevron; the whole
+//  row opens the daily round end, which carries the reward, the crowd line
+//  and the days played. The state is fetched again every time Home appears.
+//  A failed fetch shows the row to play (the start retries).
 //
 
 import SwiftUI
@@ -26,7 +27,11 @@ struct HomeDailyChallengeSection: View {
     let onPlay: (DailyChallengeDay) -> Void
 
     private enum Metrics {
-        static let pillHeight: CGFloat = 48
+        /// The compact pill, a little under the 44 pt row it sits in.
+        static let pillHeight: CGFloat = 36
+        /// The marks as small tiles beside the score.
+        static let tileHeight: CGFloat = 24
+        static let tilesWidth: CGFloat = 148
         static let cardPadding = EdgeInsets(
             top: Theme.Hangs.Spacing.md,
             leading: Theme.Hangs.Spacing.md,
@@ -48,29 +53,21 @@ struct HomeDailyChallengeSection: View {
         switch viewModel.card {
         case .notPlayed:
             HangsCard(padding: Metrics.cardPadding) {
-                VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
-                    overline
-                    Text("Five questions. The same for everyone.")
-                        .font(.hangsHeading)
-                        .foregroundStyle(Theme.Hangs.Colors.ink)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.7)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if let offer = viewModel.bonusPromise {
-                        Text("Finish it and play \(offer) extra questions today.")
+                HStack(spacing: Theme.Hangs.Spacing.sm) {
+                    VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
+                        overline
+                        Text("Five questions, the same for everyone")
                             .font(.hangsBody)
-                            .foregroundStyle(Theme.Hangs.Colors.muted)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                            .accessibilityIdentifier("home.daily.bonusOffer")
+                            .foregroundStyle(Theme.Hangs.Colors.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    DailyMarkTiles(marks: Array(repeating: nil, count: viewModel.questionCount))
-                        .accessibilityHidden(true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     HangsPrimaryButton(
-                        title: "Play today",
-                        icon: "play.fill",
+                        title: "Play daily",
                         isLoading: isStarting,
                         height: Metrics.pillHeight,
+                        singleLineTitle: true,
+                        fillsWidth: false,
                         action: play
                     )
                     .disabled(isStartDisabled)
@@ -80,46 +77,31 @@ struct HomeDailyChallengeSection: View {
         case let .played(summary):
             Button(action: play) {
                 HangsCard(padding: Metrics.cardPadding) {
-                    VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
-                        HStack(alignment: .firstTextBaseline) {
+                    HStack(spacing: Theme.Hangs.Spacing.sm) {
+                        VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
                             overline
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            if isStarting {
-                                ProgressView().tint(Theme.Hangs.Colors.muted)
-                            } else {
-                                Image(systemName: "chevron.right")
-                                    .font(.hangsCaption.weight(.bold))
-                                    .foregroundStyle(Theme.Hangs.Colors.muted)
-                                    .accessibilityHidden(true)
+                            HStack(spacing: Theme.Hangs.Spacing.sm) {
+                                DailyMarkTiles(
+                                    marks: DailyShareText.paddedMarks(summary.marks, total: summary.total),
+                                    tileHeight: Metrics.tileHeight
+                                )
+                                .frame(maxWidth: Metrics.tilesWidth)
+                                Text(verbatim: "\(summary.score)/\(summary.total)")
+                                    .font(.hangsLabel)
+                                    .monospacedDigit()
+                                    .foregroundStyle(Theme.Hangs.Colors.ink)
+                                    .fixedSize()
+                                    .accessibilityIdentifier("home.daily.score")
                             }
                         }
-                        HStack(spacing: Theme.Hangs.Spacing.md) {
-                            DailyMarkTiles(marks: DailyShareText.paddedMarks(summary.marks, total: summary.total))
-                            Text(verbatim: "\(summary.score)/\(summary.total)")
-                                .font(.hangsHeading)
-                                .monospacedDigit()
-                                .foregroundStyle(Theme.Hangs.Colors.ink)
-                                .fixedSize()
-                                .accessibilityIdentifier("home.daily.score")
-                        }
-                        if let comparison = summary.comparison {
-                            Text(verbatim: comparison)
-                                .font(.hangsBody)
-                                .foregroundStyle(Theme.Hangs.Colors.muted)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .accessibilityIdentifier("home.daily.comparison")
-                        }
-                        if let left = viewModel.bonusLeft {
-                            DailyBonusLeftLine(left: left)
-                                .accessibilityIdentifier("home.daily.bonusLeft")
-                        }
-                        if let days = viewModel.daysPlayed {
-                            Text("Days played: \(days)")
-                                .font(.hangsCaption)
-                                .foregroundStyle(Theme.Hangs.Colors.muted)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.7)
-                                .accessibilityIdentifier("home.daily.daysPlayed")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        if isStarting {
+                            ProgressView().tint(Theme.Hangs.Colors.muted)
+                        } else {
+                            Image(systemName: "chevron.right")
+                                .font(.hangsCaption.weight(.semibold))
+                                .foregroundStyle(Theme.Hangs.Colors.mutedFaint)
+                                .accessibilityHidden(true)
                         }
                     }
                 }

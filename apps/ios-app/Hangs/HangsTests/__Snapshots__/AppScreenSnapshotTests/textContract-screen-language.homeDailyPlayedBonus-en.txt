@@ -1,9 +1,6 @@
 # texts
 daily challenge · Oct 15
 4/5
-Lepšie skóre ako 2 z 3 hráčov.
-Reward: 10 extra questions left today.
-Days played: 3
 Category
 Choose several
 All Categories
@@ -30,22 +27,8 @@ Food & Drink
 Pop Culture
 8 questions
 Pop Culture
-English
-Slovenčina
-Čeština
-Language
-Slovenčina
-Language
-Slovenčina
-Easy
-Medium
-Hard
-Random
-Difficulty
-Random
-Difficulty
-Random
 How you play
+Slovenčina · Random difficulty
 Relaxed · By voice · 8 questions
 trubbo
 Settings
@@ -53,23 +36,12 @@ Start
 # identifiers
 home.daily.open
 home.daily.score
-home.daily.comparison
-home.daily.bonusLeft
-home.daily.daysPlayed
 home.categories.chooseSeveral
 home.categoryDeck
 home.categoryDeck.previous
 home.categoryDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
 home.playStyle
+home.playStyle.quiz
 home.playStyle.summary
 home.settings
 home.startQuiz

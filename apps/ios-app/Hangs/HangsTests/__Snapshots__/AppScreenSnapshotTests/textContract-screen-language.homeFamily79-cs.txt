@@ -12,13 +12,6 @@ Ako sa čo vyrába
 Superschopnosti zvierat
 10 otázek
 Superschopnosti zvierat
-English
-Slovenčina
-Čeština
-Jazyk
-Slovenčina
-Jazyk
-Slovenčina
 4–6
 7–9
 10–12
@@ -35,6 +28,7 @@ LEGO
 Téma
 LEGO
 Jak hraješ
+Slovenčina
 S dětmi · Hlasem
 trubbo
 Nastavení
@@ -44,10 +38,6 @@ Start s dětmi
 home.familyDeck
 home.familyDeck.previous
 home.familyDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
 home.band.menu
 home.band.kids_4_6
 home.band.kids_7_9
@@ -58,6 +48,7 @@ home.topic.family-minecraft
 home.topic.family-how-things-are-made
 home.topic.family-animal-superpowers
 home.playStyle
+home.playStyle.quiz
 home.playStyle.summary
 home.settings
 home.family.adultAnswers

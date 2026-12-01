@@ -107,6 +107,13 @@ struct DailyRoundEndView: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("daily.comparison")
                     }
+                    // #253 (2026-12-01): moved here from the Home card.
+                    if let days = daily.daysPlayed {
+                        Text("Days played: \(days)")
+                            .font(.hangsCaption)
+                            .foregroundStyle(Theme.Hangs.Colors.muted)
+                            .accessibilityIdentifier("daily.daysPlayed")
+                    }
                     // #251: the round's questions with the right answer: what
                     // the player said when this phone just played it, else the
                     // server's list (reopened later, after a restart).

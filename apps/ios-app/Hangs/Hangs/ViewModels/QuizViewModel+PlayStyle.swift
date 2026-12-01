@@ -5,6 +5,7 @@
 //  #253 — how the player plays (founder 2026-11-29/30): who plays, the pace
 //  and the sound, set by the start setup before Home and changed later in
 //  the Home "How you play" card and its sheet, with the same words in both.
+//  Since 2026-12-01 the sheet also holds the language and the difficulty.
 //
 
 import Foundation
@@ -16,6 +17,18 @@ extension QuizViewModel {
         case pace(StartSetupFlow.Pace)
         case sound(StartSetupFlow.Sound)
         case questions(Int)
+        /// The quiz language's own name ("Slovenčina").
+        case language(String)
+        /// A difficulty id: easy, medium, hard, random.
+        case difficulty(String)
+    }
+
+    /// The card's first line: "Slovenčina · Random difficulty"; with kids the
+    /// age picks the questions, so the language only.
+    var playStyleQuizLine: [PlayStylePart] {
+        let language = PlayStylePart.language(Language.selectable(settings.language).nativeName)
+        if isFamilyModeOn { return [language] }
+        return [language, .difficulty(settings.difficulty)]
     }
 
     /// "Fast · By voice · 8 questions"; a round with kids is set by its topic,

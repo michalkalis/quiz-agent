@@ -1,7 +1,6 @@
 # texts
 щоденний челендж · Oct 15
 4/5
-Lepšie skóre ako 2 z 3 hráčov.
 Категорія
 Вибери кілька
 All Categories
@@ -28,22 +27,8 @@ Food & Drink
 Pop Culture
 8 питання
 Pop Culture
-English
-Slovenčina
-Čeština
-Мова
-Slovenčina
-Мова
-Slovenčina
-Easy
-Medium
-Hard
-Random
-Складність
-Random
-Складність
-Random
 Як граєш
+Slovenčina · Випадкова складність
 Без поспіху · Голосом · 8 питання
 trubbo
 Налаштування
@@ -51,21 +36,12 @@ trubbo
 # identifiers
 home.daily.open
 home.daily.score
-home.daily.comparison
 home.categories.chooseSeveral
 home.categoryDeck
 home.categoryDeck.previous
 home.categoryDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
 home.playStyle
+home.playStyle.quiz
 home.playStyle.summary
 home.settings
 home.startQuiz

@@ -29,8 +29,14 @@ struct StartSetupPage {
         row.tap()
     }
 
-    /// Swipes right: back to the previous question.
-    func swipeBack() {
-        root.swipeRight()
+    /// Swipes right, back to the previous question, until `target` is on
+    /// screen; a CI runner can still be finishing the slide in, which eats a
+    /// swipe, so it tries up to three times. Turn-bounded, no fixed sleeps.
+    func swipeBack(until target: XCUIElement) -> Bool {
+        for _ in 0 ..< 3 {
+            root.swipeRight()
+            if target.waitForExistence(timeout: 3), target.isHittable { return true }
+        }
+        return false
     }
 }

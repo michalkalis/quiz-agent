@@ -9,13 +9,6 @@ Fuj, ale pravda
 Tvoje telo
 6 питання
 Tvoje telo
-English
-Slovenčina
-Čeština
-Мова
-Slovenčina
-Мова
-Slovenčina
 4–6
 7–9
 10–12
@@ -31,6 +24,7 @@ Dinosaury
 Тема
 Dinosaury
 Як граєш
+Slovenčina
 З дітьми · Голосом
 trubbo
 Налаштування
@@ -40,10 +34,6 @@ trubbo
 home.familyDeck
 home.familyDeck.previous
 home.familyDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
 home.band.menu
 home.band.kids_4_6
 home.band.kids_7_9
@@ -53,6 +43,7 @@ home.topic.family-dinosaurs
 home.topic.family-gross-but-true
 home.topic.family-your-body
 home.playStyle
+home.playStyle.quiz
 home.playStyle.summary
 home.settings
 home.family.adultAnswers

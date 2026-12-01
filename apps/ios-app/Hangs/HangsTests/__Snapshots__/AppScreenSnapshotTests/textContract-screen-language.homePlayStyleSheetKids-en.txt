@@ -1,6 +1,13 @@
 # texts
 How you play
 Done
+English
+Slovenčina
+Čeština
+Language
+Slovenčina
+Language
+Slovenčina
 Who's playing
 Classic game
 With kids
@@ -12,5 +19,9 @@ Sound mode
 # identifiers
 home.playStyle.sheet
 home.playStyle.done
+home-language-menu
+home.language.en
+home.language.sk
+home.language.cs
 home.playStyle.who
 home.playStyle.sound

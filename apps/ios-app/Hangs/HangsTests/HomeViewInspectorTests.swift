@@ -65,8 +65,9 @@ struct HomeViewInspectorTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
 
-            // #253: game mode, sound mode and round length sit behind "How you play".
-            for id in ["home-language-menu", "home-difficulty-menu", "home.playStyle", "home.categories.chooseSeveral"] {
+            // #253: language, difficulty, game mode, sound mode and round
+            // length sit behind "How you play" (2026-12-01).
+            for id in ["home.playStyle", "home.categories.chooseSeveral"] {
                 #expect(throws: Never.self) {
                     try tree.find(viewWithAccessibilityIdentifier: id)
                 }

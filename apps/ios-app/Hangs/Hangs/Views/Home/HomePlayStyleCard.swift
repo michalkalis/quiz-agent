@@ -2,15 +2,17 @@
 //  HomePlayStyleCard.swift
 //  Hangs
 //
-//  #253 (founder 2026-11-29/30): the Home card "How you play" under the
-//  settings card, built like the lobby's "Game rules" row: its title, what
-//  is set ("Relaxed · By voice · 8 questions") and a chevron; a tap opens the
-//  sheet with the rest of the settings.
+//  #253 (founder 2026-11-29/30, 2026-12-01): the Home card "How you play",
+//  built like the lobby's "Game rules" row: its title, what is set in up to
+//  two lines ("Slovenčina · Random difficulty" / "Relaxed · By voice ·
+//  8 questions") and a chevron; a tap opens the sheet with the settings.
 //
 
 import SwiftUI
 
 struct HomePlayStyleCard: View {
+    /// The first line: language and difficulty; empty hides it.
+    var quizLine: [QuizViewModel.PlayStylePart] = []
     let summary: [QuizViewModel.PlayStylePart]
     let action: () -> Void
 
@@ -22,6 +24,12 @@ struct HomePlayStyleCard: View {
                         Text("How you play")
                             .font(.hangsLabel)
                             .foregroundStyle(Theme.Hangs.Colors.ink)
+                        if !quizLine.isEmpty {
+                            Self.summaryText(quizLine)
+                                .font(.hangsCaption)
+                                .foregroundStyle(Theme.Hangs.Colors.muted)
+                                .accessibilityIdentifier("home.playStyle.quiz")
+                        }
                         Self.summaryText(summary)
                             .font(.hangsCaption)
                             .foregroundStyle(Theme.Hangs.Colors.muted)
@@ -65,6 +73,11 @@ extension QuizViewModel.PlayStylePart {
         case .sound(.voice): Text("By voice")
         case .sound(.quiet): Text("Quietly")
         case let .questions(count): Text("\(count) questions")
+        case let .language(name): Text(verbatim: name)
+        case .difficulty("easy"): Text("Easy difficulty")
+        case .difficulty("medium"): Text("Medium difficulty")
+        case .difficulty("hard"): Text("Hard difficulty")
+        case .difficulty: Text("Random difficulty")
         }
     }
 }

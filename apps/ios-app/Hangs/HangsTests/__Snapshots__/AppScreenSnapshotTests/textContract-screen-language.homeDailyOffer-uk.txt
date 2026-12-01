@@ -1,8 +1,7 @@
 # texts
 щоденний челендж · Oct 15
-П'ять питань. Однакові для всіх.
-Заверши й сьогодні грай ще 10 питання.
-Зіграй сьогодні
+П'ять питань, однакові для всіх
+Грати
 Категорія
 Вибери кілька
 All Categories
@@ -29,44 +28,21 @@ Food & Drink
 Pop Culture
 8 питання
 Pop Culture
-English
-Slovenčina
-Čeština
-Мова
-Slovenčina
-Мова
-Slovenčina
-Easy
-Medium
-Hard
-Random
-Складність
-Random
-Складність
-Random
 Як граєш
+Slovenčina · Випадкова складність
 Без поспіху · Голосом · 8 питання
 trubbo
 Налаштування
 Старт
 # identifiers
 home.daily
-home.daily.bonusOffer
 home.daily.play
 home.categories.chooseSeveral
 home.categoryDeck
 home.categoryDeck.previous
 home.categoryDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
 home.playStyle
+home.playStyle.quiz
 home.playStyle.summary
 home.settings
 home.startQuiz

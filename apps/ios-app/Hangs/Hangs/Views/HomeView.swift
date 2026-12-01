@@ -22,7 +22,8 @@
 //  #253 (founder 2026-11-29/30): the start setup before Home asks who plays,
 //  the pace and the sound; Home keeps the deck, Language and Difficulty, and
 //  the card "How you play" under them opens the rest. The switch
-//  "Kvíz | S deťmi" moved into that card's sheet.
+//  "Kvíz | S deťmi" moved into that card's sheet. 2026-12-01: Language and
+//  Difficulty moved into that sheet too; with kids Vek and Téma stay here.
 //
 
 import SwiftUI
@@ -142,6 +143,9 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showingPlayStyle, onDismiss: playStyleSheetClosed) {
             HomePlayStyleSheet(
+                language: viewModel.settings.language,
+                onChooseLanguage: viewModel.chooseLanguage,
+                difficulty: $viewModel.settings.difficulty,
                 withKids: withKidsBinding,
                 quickGame: Binding(get: { viewModel.settings.quickGame }, set: viewModel.setQuickGame),
                 silentMode: Binding(get: { viewModel.settings.silentMode }, set: viewModel.setSilentMode),
@@ -304,7 +308,7 @@ struct HomeView: View {
 
     /// #253: the card under the settings list and its sheet.
     private var playStyleCard: some View {
-        HomePlayStyleCard(summary: viewModel.playStyleSummary, action: openPlayStyle)
+        HomePlayStyleCard(quizLine: viewModel.playStyleQuizLine, summary: viewModel.playStyleSummary, action: openPlayStyle)
     }
 
     /// "Who's playing" in the sheet, only while family mode is offered.
@@ -433,80 +437,29 @@ struct HomeView: View {
     // checkmark; categories are multi-select (the picker sheet toggles
     // membership, "All Categories" clears the selection).
 
-    /// One grouped list under the deck, as in the iPhone's Settings. The deck
-    /// and its "Choose several" hide at accessibility text sizes, so the
-    /// categories get a row there instead.
+    /// One grouped list under the deck, as in the iPhone's Settings. #253
+    /// (founder 2026-12-01): Language and Difficulty moved into "How you
+    /// play"; with kids the age and the topic stay here. The deck and its
+    /// "Choose several" hide at accessibility text sizes, so the categories
+    /// get a row there instead.
+    @ViewBuilder
     private var quizSettingsList: some View {
-        HangsCard {
-            VStack(spacing: 0) {
-                languageMenu
-                hairline
-                if viewModel.isFamilyModeOn {
+        if viewModel.isFamilyModeOn {
+            HangsCard {
+                VStack(spacing: 0) {
                     bandMenu
                     hairline
                     topicMenu
-                } else {
-                    difficultyMenu
-                    if dynamicTypeSize.isAccessibilitySize {
-                        hairline
-                        categoriesButton
-                    }
                 }
             }
+        } else if dynamicTypeSize.isAccessibilitySize {
+            HangsCard { categoriesButton }
         }
     }
 
     private var hairline: some View {
         HangsDivider()
             .padding(.leading, Theme.Hangs.Spacing.md)
-    }
-
-    private var languageMenu: some View {
-        Menu {
-            ForEach(Language.selectableLanguages) { language in
-                Button {
-                    viewModel.chooseLanguage(language.id)
-                } label: {
-                    if viewModel.settings.language == language.id {
-                        Label(language.nativeName, systemImage: "checkmark")
-                    } else {
-                        Text(language.nativeName)
-                    }
-                }
-                .accessibilityIdentifier("home.language.\(language.id)")
-            }
-        } label: {
-            // #252 (founder 2026-11-27): plain "Language" on Home; Settings
-            // keeps "Quiz language" beside the app language (#130).
-            HangsConfigRowLabel(
-                label: "Language",
-                value: Language.selectable(viewModel.settings.language).nativeName
-            )
-        }
-        .accessibilityIdentifier("home-language-menu")
-    }
-
-    private var difficultyMenu: some View {
-        Menu {
-            ForEach(Config.difficultyOptions, id: \.0) { id, display in
-                Button {
-                    viewModel.settings.difficulty = id
-                } label: {
-                    if viewModel.settings.difficulty == id {
-                        Label(display, systemImage: "checkmark")
-                    } else {
-                        Text(display)
-                    }
-                }
-                .accessibilityIdentifier("home.difficulty.\(id)")
-            }
-        } label: {
-            HangsConfigRowLabel(
-                label: "Difficulty",
-                value: viewModel.settings.difficultyDisplayName()
-            )
-        }
-        .accessibilityIdentifier("home-difficulty-menu")
     }
 
     /// #236: "Vek" replaces "Náročnosť" (canvas F3).

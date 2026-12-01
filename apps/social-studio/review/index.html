@@ -58,22 +58,26 @@ textarea { width: 100%; box-sizing: border-box; font: 14px var(--font); border: 
 </style>
 
 <header><div class="wrap">
-  <div><h1 id="title">Týždenná dávka</h1><div class="sub" id="range">Načítavam dávku…</div></div>
+  <div><h1 id="title">Týždenná dávka</h1><div class="sub" id="range">Načítavam dávku…</div><div class="sub" id="session"></div></div>
   <div class="tally" aria-live="polite"><span class="pill ok" id="n-ok">0 schválených</span><span class="pill bad" id="n-bad">0 zamietnutých</span><span class="pill" id="n-open">0 čaká</span></div>
 </div></header>
 
 <main class="wrap">
-  <p class="note">Ku každému príspevku daj Schváliť alebo Zamietnuť, prípadne pripíš, čo zmeniť. Schválené sa uverejnia v uvedený deň. Reels zo @trubboapp idú aj na YouTube Shorts.</p>
+  <p class="note" id="intro">Ku každému príspevku daj Schváliť alebo Zamietnuť, prípadne pripíš, čo zmeniť. Schválené sa uverejnia v uvedený deň. Každé video ide na Instagram, Facebook, YouTube Shorts aj TikTok toho účtu; karusely uverejňuješ ručne s hudbou na Instagrame.</p>
   <div id="offline" class="offline" hidden>Rozhodnutia sa teraz nedajú uložiť (chýba prihlásenie alebo prístup). Napíš mi ich do chatu.</div>
   <div id="posts"></div>
 </main>
 
 <script>
 const ACCOUNTS = {ig_en: 'Instagram EN · @trubboapp', ig_skcz: 'Instagram SK/CZ · @trubboapp.sk'};
-const FORMATS = {five: '1 otázka', abc: 'A, B alebo C', carousel: 'Kvíz na cestu (karusel)', round: 'Kolo otázok'};
+const FORMATS = {five: '1 otázka', abc: 'A, B alebo C', carousel: 'Karusel', round: 'Kolo otázok'};
+// Publishing slot per account (stage_week.py SLOTS), shown in Slovak time.
+const SLOT = {ig_en: {hh: 18, tz: 'Europe/London'}, ig_skcz: {hh: 18, tz: 'Europe/Bratislava'}};
+const REELS_TO = 'Instagram · Facebook · YouTube Shorts · TikTok';
 const LANGS = {en: 'angličtina', sk: 'slovenčina', cs: 'čeština'};
 const DAYS = {Mon: 'Pondelok', Tue: 'Utorok', Wed: 'Streda', Thu: 'Štvrtok', Fri: 'Piatok', Sat: 'Sobota', Sun: 'Nedeľa'};
-let batch = null, db = null;
+// batch.json = one week's manifest, or {session, weeks: [manifest, …]} for several weeks on one page.
+let weeks = [], session = '', title = '', intro = '', db = null;
 const decisions = {};
 
 const el = (tag, attrs = {}, ...kids) => {
@@ -84,8 +88,17 @@ const el = (tag, attrs = {}, ...kids) => {
 };
 const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('sk-SK', {day: 'numeric', month: 'numeric'});
 // A re-rendered week (version 2+) gets fresh decisions, so an old approval never carries over.
-const weekId = () => (batch.version > 1 ? `${batch.week}v${batch.version}` : batch.week);
-const docId = (key) => `${weekId()}_${key}`;
+const weekId = (b) => (b.version > 1 ? `${b.week}v${b.version}` : b.week);
+const docId = (p) => `${weekId(p.batch)}_${p.key}`;
+const allPosts = () => weeks.flatMap((b) => b.posts);
+// The local publishing time, shown in Slovak time (what the founder sees in Buffer and Studio).
+function slotTime(p) {
+  const s = SLOT[p.account], hh = p.time ? Number(p.time.slice(0, 2)) : s.hh;
+  const noon = new Date(p.date + 'T12:00:00Z');
+  const off = (tz) => { const d = new Date(noon.toLocaleString('en-US', {timeZone: tz})); return d.getHours() - 12; };
+  const h = hh - off(s.tz) + off('Europe/Bratislava');
+  return `${String(h).padStart(2, '0')}:${p.time ? p.time.slice(3) : '00'}`;
+}
 
 function media(p) {
   if (p.format === 'carousel') {
@@ -111,21 +124,24 @@ function questions(p) {
 }
 
 function card(p) {
-  const s = decisions[p.key] || {};
-  const art = el('article', {class: 'post', id: 'post-' + p.key, 'data-status': s.status || 'open'});
-  const voice = p.voice ? (p.voice === 'made this week' ? 'hlas: nový klip' : p.voice === 'existing app clip' ? 'hlas: klip z appky' : p.voice === 'app voice: questions + answers' ? 'hlas: otázky + odpovede' : p.voice === 'app voice: question + answer' ? 'hlas: otázka + odpoveď' : 'hlas: otázka + vysvetlenie') : '';
-  const meta = el('div', {class: 'meta'}, el('b', {text: `${DAYS[p.day]} ${fmtDate(p.date)}${p.time ? ' o ' + p.time : ''}`}),
-    el('span', {class: 'pill', text: FORMATS[p.format] + (p.size ? ` (${p.size})` : '')}), el('span', {text: LANGS[p.language]}), voice && el('span', {text: voice}));
+  const s = decisions[docId(p)] || {};
+  const art = el('article', {class: 'post', id: 'post-' + docId(p), 'data-status': s.status || 'open'});
+  const voice = p.voice ? (p.voice.startsWith('social voice') ? 'hlas: nový rýchlejší' : p.voice === 'made this week' ? 'hlas: nový klip' : p.voice === 'existing app clip' ? 'hlas: klip z appky' : p.voice === 'app voice: questions + answers' ? 'hlas: otázky + odpovede' : p.voice === 'app voice: question + answer' ? 'hlas: otázka + odpoveď' : 'hlas: otázka + vysvetlenie') : '';
+  const meta = el('div', {class: 'meta'}, el('b', {text: `${DAYS[p.day]} ${fmtDate(p.date)} o ${slotTime(p)}`}),
+    el('span', {class: 'pill', text: FORMATS[p.format] + (p.size ? ` (${p.size})` : '')}), el('span', {text: LANGS[p.language]}), voice && el('span', {text: voice}),
+    p.note && el('span', {class: 'pill', text: p.note}));
+  const where = p.format === 'carousel' ? 'Instagram (ručne, s hudbou)' : REELS_TO;
   const body = el('div', {class: 'body'}, meta,
-    el('div', {}, el('div', {class: 'label', text: 'Popis na Instagram'}), el('div', {class: 'caption', text: p.caption})));
+    el('div', {}, el('div', {class: 'label', text: 'Kde a kedy'}), el('div', {text: `${where} · ${DAYS[p.day]} ${fmtDate(p.date)} o ${slotTime(p)} (slovenský čas)`})),
+    el('div', {}, el('div', {class: 'label', text: p.format === 'carousel' ? 'Popis na Instagram' : 'Popis (Instagram, Facebook, TikTok, popis na YouTube)'}), el('div', {class: 'caption', text: p.caption})));
   if (p.youtube) body.append(el('div', {}, el('div', {class: 'label', text: 'Názov na YouTube Shorts'}), el('div', {class: 'caption', text: p.youtube.title})));
   body.append(questions(p));
   const ok = el('button', {class: 'approve', 'aria-pressed': String(s.status === 'approved'), type: 'button', text: 'Schváliť'});
   const no = el('button', {class: 'reject', 'aria-pressed': String(s.status === 'rejected'), type: 'button', text: 'Zamietnuť'});
-  const note = el('textarea', {id: 'note-' + p.key, rows: '1', placeholder: 'Poznámka, napr. čo zmeniť (nepovinné)'});
+  const note = el('textarea', {id: 'note-' + docId(p), rows: '1', placeholder: 'Poznámka, napr. čo zmeniť (nepovinné)'});
   note.value = s.note || '';
   const saved = el('span', {class: 'saved', text: s.at ? 'Uložené' : ''});
-  const now = () => (decisions[p.key] || {}).status;
+  const now = () => (decisions[docId(p)] || {}).status;
   ok.onclick = () => save(p, now() === 'approved' ? null : 'approved', note.value, saved);
   no.onclick = () => save(p, now() === 'rejected' ? null : 'rejected', note.value, saved);
   let t;
@@ -137,23 +153,23 @@ function card(p) {
 
 async function save(p, status, note, saved) {
   if (!db) { document.getElementById('offline').hidden = false; return; }
-  const rec = {week: weekId(), key: p.key, status, note: note.trim(), at: new Date().toISOString()};
-  decisions[p.key] = rec;
-  refresh(p.key);
+  const rec = {week: weekId(p.batch), key: p.key, status, note: note.trim(), at: new Date().toISOString()};
+  decisions[docId(p)] = rec;
+  refresh(p);
   saved.textContent = 'Ukladám…';
-  try { await db.collection('decisions').doc(docId(p.key)).set(rec); saved.textContent = 'Uložené'; }
+  try { await db.collection('decisions').doc(docId(p)).set(rec); saved.textContent = 'Uložené'; }
   catch (e) { saved.textContent = 'Neuložené: ' + (e.message || e.code); }
 }
 
-function refresh(key) {
-  const s = decisions[key] || {};
-  const art = document.getElementById('post-' + key);
+function refresh(p) {
+  const s = decisions[docId(p)] || {};
+  const art = document.getElementById('post-' + docId(p));
   if (art) {
     art.dataset.status = s.status || 'open';
     art.querySelector('.approve').setAttribute('aria-pressed', String(s.status === 'approved'));
     art.querySelector('.reject').setAttribute('aria-pressed', String(s.status === 'rejected'));
   }
-  const all = batch.posts.map((p) => (decisions[p.key] || {}).status);
+  const all = allPosts().map((q) => (decisions[docId(q)] || {}).status);
   const n = (v) => all.filter((x) => x === v).length;
   document.getElementById('n-ok').textContent = `${n('approved')} schválených`;
   document.getElementById('n-bad').textContent = `${n('rejected')} zamietnutých`;
@@ -161,35 +177,42 @@ function refresh(key) {
 }
 
 function render() {
-  const dates = batch.posts.map((p) => p.date).sort();
-  document.getElementById('title').textContent = `Týždenná dávka ${batch.week.replace(/^\d{4}-W/, '')}. týždeň`;
-  document.getElementById('range').textContent = `${fmtDate(dates[0])} až ${fmtDate(dates[dates.length - 1])} · ${batch.posts.length} príspevkov`;
+  const posts = allPosts(), dates = posts.map((p) => p.date).sort();
+  const nums = weeks.map((b) => b.week.replace(/^\d{4}-W/, ''));
+  if (intro) document.getElementById('intro').textContent = intro;
+  document.getElementById('title').textContent = title || (nums.length > 1 ? `Dávka ${nums.slice(0, -1).join('., ')}. a ${nums.at(-1)}. týždeň` : `Týždenná dávka ${nums[0]}. týždeň`);
+  document.getElementById('range').textContent = `${fmtDate(dates[0])} až ${fmtDate(dates[dates.length - 1])} · ${posts.length} príspevkov`;
+  document.getElementById('session').textContent = session ? `Session: ${session}` : '';
   const root = document.getElementById('posts');
   root.replaceChildren();
-  for (const [acc, name] of Object.entries(ACCOUNTS)) {
-    const posts = batch.posts.filter((p) => p.account === acc);
-    if (!posts.length) continue;
-    root.append(el('h2', {text: name}), ...posts.map(card));
+  for (const b of weeks) {
+    for (const [acc, name] of Object.entries(ACCOUNTS)) {
+      const ps = b.posts.filter((p) => p.account === acc);
+      if (!ps.length) continue;
+      root.append(el('h2', {text: weeks.length > 1 ? `${b.week.replace(/^\d{4}-W/, '')}. týždeň · ${name}` : name}), ...ps.map(card));
+    }
   }
-  batch.posts.forEach((p) => refresh(p.key));
+  posts.forEach(refresh);
 }
 
 (async () => {
   try {
-    batch = await (await fetch('batch.json')).json();
+    const data = await (await fetch('batch.json')).json();
+    weeks = data.weeks || [data];
+    ({session = '', title = '', intro = ''} = data);
     // Posts already on Instagram are not up for approval.
-    batch.posts = batch.posts.filter((p) => p.status !== 'published');
+    for (const b of weeks) b.posts = b.posts.filter((p) => p.status !== 'published').map((p) => ({...p, batch: b}));
   }
   catch { document.getElementById('range').textContent = 'Dávku sa nepodarilo načítať.'; return; }
   render();
   db = await window.claude?.use('db');
   if (!db) { document.getElementById('offline').hidden = false; return; }
-  db.collection('decisions').where('week', '==', weekId()).onSnapshot((snap) => {
-    for (const d of snap.docs) { const v = d.data(); if (v) decisions[v.key] = v; }
-    batch.posts.forEach((p) => {
-      refresh(p.key);
-      const note = document.getElementById('note-' + p.key);
-      if (note && document.activeElement !== note) note.value = (decisions[p.key] || {}).note || '';
+  for (const b of weeks) db.collection('decisions').where('week', '==', weekId(b)).onSnapshot((snap) => {
+    for (const d of snap.docs) { const v = d.data(); if (v) decisions[`${v.week}_${v.key}`] = v; }
+    b.posts.forEach((p) => {
+      refresh(p);
+      const note = document.getElementById('note-' + docId(p));
+      if (note && document.activeElement !== note) note.value = (decisions[docId(p)] || {}).note || '';
     });
   }, () => { document.getElementById('offline').hidden = false; });
 })();

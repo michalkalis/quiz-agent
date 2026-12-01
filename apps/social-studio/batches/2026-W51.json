@@ -1,0 +1,695 @@
+{
+ "week": "2026-W51",
+ "monday": "2026-12-14",
+ "created": "2026-12-01T20:17:16.168Z",
+ "posts": [
+  {
+   "key": "mon-ig_en",
+   "account": "ig_en",
+   "day": "Mon",
+   "format": "five",
+   "language": "en",
+   "date": "2026-12-14",
+   "files": [
+    "five-en-3481d009.mp4",
+    "five-en-3481d009.jpg"
+   ],
+   "caption": "Minecraft's green, hissing, exploding Creeper was born by accident, from a coding mistake while the game's creator was building a farm animal. Which animal?\n\nDid you know it before the reveal?\n\n#trivia #quiz #popculture #didyouknow",
+   "youtube": {
+    "title": "Minecraft's green, hissing, exploding Creeper was born by accident, from a coding mistake while…",
+    "description": "Minecraft's green, hissing, exploding Creeper was born by accident, from a coding mistake while the game's creator was building a farm animal. Which animal?\n\nDid you know it before the reveal?\n\n#trivia #quiz #popculture #didyouknow"
+   },
+   "voice": "social voice: question + answer",
+   "questions": [
+    {
+     "id": "3481d009-b085-4852-9542-df2ea27faa3d",
+     "category": "entertainment",
+     "question": "Minecraft's green, hissing, exploding Creeper was born by accident, from a coding mistake while the game's creator was building a farm animal. Which animal?",
+     "answer": "A pig",
+     "options": [],
+     "explanation": "The pig's height and length were swapped, creating a tall, thin creature on four little legs. Rather than delete it, the creator turned it into a monster.",
+     "source_url": "https://en.wikipedia.org/wiki/Creeper_(Minecraft)"
+    }
+   ]
+  },
+  {
+   "key": "mon-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Mon",
+   "format": "five",
+   "language": "sk",
+   "date": "2026-12-14",
+   "files": [
+    "five-sk-333f43d4.mp4",
+    "five-sk-333f43d4.jpg"
+   ],
+   "caption": "Rozprávka Tri oriešky pre Popolušku nechýba na Vianoce v žiadnej slovenskej obývačke. Ako sa volá sova, ktorá Popoluške pomáha a stráži jej oriešky?\n\nVieš to skôr, ako prezradíme odpoveď?\n\n#kvíz #kviz #popkultúra #vedomosti",
+   "youtube": {
+    "title": "Rozprávka Tri oriešky pre Popolušku nechýba na Vianoce v žiadnej slovenskej obývačke. Ako sa…",
+    "description": "Rozprávka Tri oriešky pre Popolušku nechýba na Vianoce v žiadnej slovenskej obývačke. Ako sa volá sova, ktorá Popoluške pomáha a stráži jej oriešky?\n\nVieš to skôr, ako prezradíme odpoveď?\n\n#kvíz #kviz #popkultúra #vedomosti"
+   },
+   "voice": "social voice: question + answer",
+   "questions": [
+    {
+     "id": "333f43d4-699c-4065-bdca-9a3f50ce32eb",
+     "category": "entertainment",
+     "question": "Rozprávka Tri oriešky pre Popolušku nechýba na Vianoce v žiadnej slovenskej obývačke. Ako sa volá sova, ktorá Popoluške pomáha a stráži jej oriešky?",
+     "answer": "Rozárka",
+     "options": [],
+     "explanation": "Sova Rozárka je Popoluškina verná spoločníčka v holubníku. Tam si dievča schováva oriešky, z ktorých vyčaruje šaty na ples.",
+     "source_url": "https://filmovamista.cz/345-Tri-orisky-pro-Popelku"
+    }
+   ]
+  },
+  {
+   "key": "tue-ig_en",
+   "account": "ig_en",
+   "day": "Tue",
+   "format": "carousel",
+   "language": "en",
+   "date": "2026-12-15",
+   "files": [
+    "carousel-en-p9-0-cover.jpg",
+    "carousel-en-p9-1-q.jpg",
+    "carousel-en-p9-2-a.jpg",
+    "carousel-en-p9-3-q.jpg",
+    "carousel-en-p9-4-a.jpg",
+    "carousel-en-p9-5-q.jpg",
+    "carousel-en-p9-6-a.jpg",
+    "carousel-en-p9-7-q.jpg",
+    "carousel-en-p9-8-a.jpg"
+   ],
+   "caption": "4 trivia questions. Can you get all 4?\n\nHow many did you get right?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#trivia #quiz #popculture #geography #didyouknow",
+   "youtube": null,
+   "voice": null,
+   "questions": [
+    {
+     "id": "12a0cb9b-8769-4712-b2a7-0f006f635f1d",
+     "category": "entertainment",
+     "question": "In Disney's The Lion King, the wise baboon mentor Rafiki has a name that is an ordinary Swahili word. What does it mean?",
+     "answer": "Friend",
+     "options": [],
+     "explanation": "'Rafiki' simply means friend in Swahili. The same language gave the film 'Hakuna Matata', which roughly means 'no worries'.",
+     "source_url": "https://en.wikipedia.org/wiki/Rafiki_(film)"
+    },
+    {
+     "id": "ea96c7dd-e530-49f2-aa12-e6ac149834cc",
+     "category": "entertainment",
+     "question": "Graffiti writers call their big, colourful wall paintings 'pieces'. The word is a shortened form of which longer word?",
+     "answer": "Masterpiece",
+     "options": [],
+     "explanation": "A quick scrawled signature is only a 'tag', but a full-colour work that took hours earned the title 'masterpiece', later clipped to 'piece'.",
+     "source_url": "https://en.wikipedia.org/wiki/Piece_(graffiti)"
+    },
+    {
+     "id": "9039dd73-12d6-4b94-b8e7-96126795d5ce",
+     "category": "extra-animation",
+     "question": "For his first two decades on screen, Mickey Mouse's squeaky voice came from a man whose name you already know. Who?",
+     "answer": "Walt Disney",
+     "options": [],
+     "explanation": "Walt Disney voiced Mickey himself from the late 1920s into the 1940s. He handed the role on only when his studio work got too heavy.",
+     "source_url": "https://en.wikipedia.org/wiki/Mickey_Mouse"
+    },
+    {
+     "id": "902b92e9-00ff-434d-9c1c-6480a5cef852",
+     "category": "geography-world",
+     "question": "Venice's grand palaces and churches stand on millions of what, driven deep into the mud of the lagoon?",
+     "answer": "Wooden piles",
+     "options": [],
+     "explanation": "Venice rests on a forest of wooden stakes, and many of them have stood for centuries. Sealed underwater in oxygen-poor mud, the wood is protected from the microbes that would otherwise rot it.",
+     "source_url": "https://www.britannica.com/technology/How-Was-Venice-Built-on-Water"
+    }
+   ]
+  },
+  {
+   "key": "tue-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Tue",
+   "format": "carousel",
+   "language": "cs",
+   "date": "2026-12-15",
+   "files": [
+    "carousel-cs-p5-0-cover.jpg",
+    "carousel-cs-p5-1-q.jpg",
+    "carousel-cs-p5-2-a.jpg",
+    "carousel-cs-p5-3-q.jpg",
+    "carousel-cs-p5-4-a.jpg",
+    "carousel-cs-p5-5-q.jpg",
+    "carousel-cs-p5-6-a.jpg",
+    "carousel-cs-p5-7-q.jpg",
+    "carousel-cs-p5-8-a.jpg"
+   ],
+   "caption": "4 kvízové otázky. Trefíš všechny?\n\nKolik máš správně?\n\n#kvíz #kviz #jídlo #historie #vědomosti",
+   "youtube": null,
+   "voice": null,
+   "questions": [
+    {
+     "id": "65d97f23-7e6e-4601-bff9-9f9f3a896b83",
+     "category": "food-everyday",
+     "question": "Utopence z hospody děláme ze stejného buřtu, jaký Češi jinak nejraději opékají na klacku u táboráku. O jaký buřt jde?",
+     "answer": "Špekáček",
+     "options": [],
+     "explanation": "Špekáček se podélně nařízne, naplní cibulí a naloží do octového nálevu. Jméno utopenec dostal proto, že v láku leží ponořený jako utonulý.",
+     "source_url": "https://www.rohlik.cz/1433074-vahala-utopenci"
+    },
+    {
+     "id": "a815396b-db19-4a8d-8ada-80009f0d4bec",
+     "category": "history",
+     "question": "Nadávka „hajzl“ pochází z rakouské a bavorské němčiny, kde slovo Häusl neoznačovalo člověka, ale malou stavbu. Jakou?",
+     "answer": "záchod",
+     "options": [],
+     "explanation": "Häusl znamená domeček, a tím se myslela kadibudka na dvoře. Teprve v češtině se ze záchodu stala nadávka pro člověka.",
+     "source_url": "https://wiki.neonvagabond.xyz/content/wiktionary_en_all_nopic_2024-05/A/hajzl"
+    },
+    {
+     "id": "cb671820-d1bc-4944-9d97-fb7ca114acd3",
+     "category": "geography-world",
+     "question": "České bankovky nejsou stejně velké. Čím vyšší hodnota, tím je bankovka delší. Komu má tento rozdíl hlavně pomoct?",
+     "answer": "Nevidomým a slabozrakým",
+     "options": [],
+     "explanation": "Délku bankovky lze změřit prsty, takže člověk, který nevidí, pozná její hodnotu i bez čtení. Pomáhají k tomu také hmatové značky vytištěné na papíře.",
+     "source_url": "https://www.cnb.cz/cs/bankovky-a-mince/bankovky/1000-kc"
+    },
+    {
+     "id": "a73c9cb3-f208-42ef-9d97-2b74de51d7b8",
+     "category": "extra-animation",
+     "question": "Král Miroslav chce poznat pyšnou princeznu zblízka, a tak se na její zámek dostane v přestrojení. Za koho se vydává?",
+     "answer": "Zahradník",
+     "options": [],
+     "explanation": "Jako zahradník se může starat o zpívající kvítko, po kterém Krasomila touží, a právě tak si ji nakonec získá.",
+     "source_url": "https://cs.wikipedia.org/wiki/Pyšná_princezna"
+    }
+   ]
+  },
+  {
+   "key": "wed-ig_en",
+   "account": "ig_en",
+   "day": "Wed",
+   "format": "round",
+   "language": "en",
+   "size": 3,
+   "date": "2026-12-16",
+   "files": [
+    "round-en-43981a32.mp4",
+    "round-en-43981a32.jpg"
+   ],
+   "caption": "Nine days to Christmas. Do you know what tinsel was first made from?\n\nHow many did you get right?\n\n#christmas #trivia #quiz #history",
+   "youtube": {
+    "title": "Nine days to Christmas. Do you know what tinsel was first made from?",
+    "description": "Nine days to Christmas. Do you know what tinsel was first made from?\n\nHow many did you get right?\n\n#christmas #trivia #quiz #history"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "43981a32-63b8-4760-9b59-710f5181eca3",
+     "category": "history",
+     "question": "Today tinsel is cheap and shiny plastic. But when it was first made in Germany about four hundred years ago, it was cut from thin strips of which precious metal?",
+     "answer": "Silver",
+     "options": [],
+     "explanation": "Real silver tarnished black in candlelight, which is one reason cheaper metals and eventually plastic took over.",
+     "source_url": "https://en.wikipedia.org/wiki/Tinsel"
+    },
+    {
+     "id": "6874e964-b5e9-440f-b3b1-b08a060df6ad",
+     "category": "history",
+     "question": "Christmas crackers were invented in Victorian London. Before the bang, the paper hats and the jokes were added, the idea began as a twist of paper wrapped around what?",
+     "answer": "A sweet",
+     "options": [],
+     "explanation": "London confectioner Tom Smith copied the French bonbon, a sugared almond in twisted paper. He later added a love note and then the bang, reportedly inspired by the crackle of a log fire.",
+     "source_url": "https://en.wikipedia.org/wiki/Tom_Smith_(confectioner)"
+    },
+    {
+     "id": "7344c130-c0aa-4322-b758-1849dcf629fa",
+     "category": "geography-world",
+     "question": "Icelandic children put a shoe on the windowsill before Christmas so the Yule Lads can leave sweets in it. Naughty children don't get coal. What do they find instead?",
+     "answer": "A rotten potato",
+     "options": [],
+     "explanation": "There are 13 mischievous Yule Lads, arriving one per night, and a rotten potato in the shoe is their verdict on bad behaviour.",
+     "source_url": "https://en.wikipedia.org/wiki/Icelandic_Christmas_folklore"
+    }
+   ],
+   "note": "#241 Christmas 2026"
+  },
+  {
+   "key": "wed-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Wed",
+   "format": "round",
+   "language": "sk",
+   "size": 3,
+   "date": "2026-12-16",
+   "files": [
+    "round-sk-271a7292.mp4",
+    "round-sk-271a7292.jpg"
+   ],
+   "caption": "Do Štedrého dňa zostáva osem dní. Vieš, po ktorom meste volajú v Rakúsku plnené rožky?\n\nKoľko máš správne?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#vianoce #kvíz #kviz #jedlo",
+   "youtube": {
+    "title": "Do Štedrého dňa zostáva osem dní. Vieš, po ktorom meste volajú v Rakúsku plnené rožky?",
+    "description": "Do Štedrého dňa zostáva osem dní. Vieš, po ktorom meste volajú v Rakúsku plnené rožky?\n\nKoľko máš správne?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#vianoce #kvíz #kviz #jedlo"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "271a7292-9329-4514-9c20-47cacfb8334b",
+     "category": "food-everyday",
+     "question": "Plnené rožky s orechovou alebo makovou plnkou sa v Rakúsku a v Maďarsku predávajú pod menom jedného slovenského mesta. Ktorého?",
+     "answer": "Bratislavy",
+     "options": [],
+     "explanation": "Vo Viedni ich volajú Pressburger Kipferl a v Budapešti pozsonyi kifli, teda podľa starých mien Bratislavy. Ich povesť siaha do čias Rakúsko-Uhorska.",
+     "source_url": "https://hunektar.sk/en/records/pozsonyi-kifli"
+    },
+    {
+     "id": "ddd0bf65-0fb0-4c41-ab4b-8bf242a730ac",
+     "category": "food-everyday",
+     "question": "Mnohé slovenské rodiny si kúpili kapra niekoľko dní pred Štedrým dňom a nechali ho plávať vo vani. Nešlo im pritom len o to, aby bol čerstvý. Čoho sa mal kapor v čistej vode zbaviť?",
+     "answer": "bahnitej pachute",
+     "options": [],
+     "explanation": "Kapor žije v rybníkoch a živí sa pri dne, preto jeho mäso často chutí po bahne. Niekoľko dní v čistej vode túto pachuť zjemní.",
+     "source_url": "https://zssambra.sk/blog/kapor-vo-vani-starostlivost/"
+    },
+    {
+     "id": "766076d3-6b5e-40c4-94eb-e5fd541ebb99",
+     "category": "history",
+     "question": "Ježiško, ktorý nosí darčeky, pôsobí ako veľmi katolícka tradícia. Podľa historikov ho však presadil reformátor, ktorému sa nepáčilo, že deti dostávajú darčeky od svätého Mikuláša. O koho ide?",
+     "answer": "Martin Luther",
+     "options": [],
+     "explanation": "Luther nechcel, aby sa deti obracali na svätcov, a tak darčeky presunul na Vianoce a dal ich do rúk malého Krista. Ironicky sa Ježiško neskôr udomácnil najmä v katolíckych krajoch, kým protestanti si často vrátili Mikuláša.",
+     "source_url": "https://www.uni-hamburg.de/en/newsroom/im-fokus/2025/1217-christkind.html"
+    }
+   ],
+   "note": "#241 Christmas 2026"
+  },
+  {
+   "key": "thu-ig_en",
+   "account": "ig_en",
+   "day": "Thu",
+   "format": "abc",
+   "language": "en",
+   "date": "2026-12-17",
+   "files": [
+    "abc-en-5188db92.mp4",
+    "abc-en-5188db92.jpg"
+   ],
+   "caption": "Which Pokémon was the very first one ever designed?\n\nWhich one is it? The answer comes at the end.\n\n#trivia #quiz #didyouknow",
+   "youtube": {
+    "title": "Which Pokémon was the very first one ever designed?",
+    "description": "Which Pokémon was the very first one ever designed?\n\nWhich one is it? The answer comes at the end.\n\n#trivia #quiz #didyouknow"
+   },
+   "voice": "social voice: question + answer",
+   "questions": [
+    {
+     "id": "5188db92-629f-4b70-9111-b92b3ed88820",
+     "category": "extra-animation",
+     "question": "Which Pokémon was the very first one ever designed?",
+     "answer": "Rhydon",
+     "options": [
+      "Bulbasaur",
+      "Pikachu",
+      "Rhydon"
+     ],
+     "explanation": "Rhydon, the drill-horned rock rhino, came first, even though Bulbasaur got the number 1 spot in the Pokédex. Pikachu only became the face of Pokémon later, thanks to the cartoon.",
+     "source_url": "https://en.wikipedia.org/wiki/Rhydon"
+    }
+   ]
+  },
+  {
+   "key": "thu-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Thu",
+   "format": "five",
+   "language": "cs",
+   "date": "2026-12-17",
+   "files": [
+    "five-cs-9109646c.mp4",
+    "five-cs-9109646c.jpg"
+   ],
+   "caption": "Na Štědrý večer se jablko krájí napříč, ne shora dolů jako obvykle. Proč právě napříč?\n\nVíš to dřív, než prozradíme odpověď?\n\n#kvíz #kviz #historie #vědomosti",
+   "youtube": {
+    "title": "Na Štědrý večer se jablko krájí napříč, ne shora dolů jako obvykle. Proč právě napříč?",
+    "description": "Na Štědrý večer se jablko krájí napříč, ne shora dolů jako obvykle. Proč právě napříč?\n\nVíš to dřív, než prozradíme odpověď?\n\n#kvíz #kviz #historie #vědomosti"
+   },
+   "voice": "social voice: question + answer",
+   "questions": [
+    {
+     "id": "9109646c-9a66-495e-bf8e-53606f0d3283",
+     "category": "history",
+     "question": "Na Štědrý večer se jablko krájí napříč, ne shora dolů jako obvykle. Proč právě napříč?",
+     "answer": "Aby byla vidět hvězdička",
+     "options": [],
+     "explanation": "Když jablko rozkrojíte napříč, jádřinec vytvoří pěticípou hvězdičku, a ta věští zdraví na celý rok. Křížek naopak věští nemoc.",
+     "source_url": "https://www.novinky.cz/clanek/vanoce-stedrovecerni-lidove-zvyky-k-nam-doputovaly-ze-stredoveku-40215029"
+    }
+   ]
+  },
+  {
+   "key": "fri-ig_en",
+   "account": "ig_en",
+   "day": "Fri",
+   "format": "round",
+   "language": "en",
+   "size": 5,
+   "date": "2026-12-18",
+   "files": [
+    "round-en-1264b939.mp4",
+    "round-en-1264b939.jpg"
+   ],
+   "caption": "Can you get 5 out of 5?\n\nHow many did you get right?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#trivia #quiz #geography #sports",
+   "youtube": {
+    "title": "Can you get 5 out of 5? Which country has the longest coastline of any nation on Earth?",
+    "description": "Can you get 5 out of 5?\n\nHow many did you get right?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#trivia #quiz #geography #sports"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "1264b939-b97d-4d92-a1ad-322e7be0c62e",
+     "category": "geography-world",
+     "question": "Which country has the longest coastline of any nation on Earth?",
+     "answer": "Canada",
+     "options": [],
+     "explanation": "Canada's coastline runs to roughly 200,000 kilometres, mostly because its Arctic archipelago is made up of thousands of islands with wildly indented shores.",
+     "source_url": "https://www.worldatlas.com/oceans/countries-with-the-longest-coastline.html"
+    },
+    {
+     "id": "57da0e17-7f87-432b-833c-b97f590e9557",
+     "category": "sports",
+     "question": "The 'ollie', the basic hop every snowboarder learns first, was invented in a different board sport. Which one?",
+     "answer": "Skateboarding",
+     "options": [],
+     "explanation": "A Florida skater, Alan 'Ollie' Gelfand, invented the move in the late 1970s and it was named after his nickname. Snowboarders borrowed it, along with much of their trick vocabulary.",
+     "source_url": "https://www.guinnessworldrecords.com/world-records/107042-first-skateboard-ollie"
+    },
+    {
+     "id": "0ec6c0d0-e6cf-433c-bb91-fa8b8de90031",
+     "category": "geography-world",
+     "question": "Which independent kingdom shares its entire land border with South Africa and no other country?",
+     "answer": "Lesotho",
+     "options": [],
+     "explanation": "Lesotho is one of only three countries in the world completely enclosed by a single neighbour, alongside Vatican City and San Marino inside Italy.",
+     "source_url": "https://en.wikipedia.org/wiki/Lesotho"
+    },
+    {
+     "id": "51420bbf-8c08-406f-b8d9-e98c1de729d3",
+     "category": "entertainment",
+     "question": "A new Resident Evil film reached cinemas in 2026, but in Japan, where the games are made, the series has never used that name. What is it called there?",
+     "answer": "Biohazard",
+     "options": [],
+     "explanation": "The games were renamed for the West because of trademark problems with the name Biohazard. Japan has kept the original title ever since.",
+     "source_url": "https://capcom.fandom.com/wiki/Resident_Evil_(series)"
+    },
+    {
+     "id": "404794a8-b94e-4467-af03-7bac84b544f8",
+     "category": "entertainment",
+     "question": "John Steinbeck's novel East of Eden, adapted as a Netflix miniseries starring Florence Pugh in 2026, follows two pairs of rival brothers across generations. Why did Steinbeck choose that title?",
+     "answer": "It references Cain's biblical exile",
+     "options": [],
+     "explanation": "The title comes from the Book of Genesis, where Cain, after killing his brother Abel, is banished to live 'in the land of Nod, on the east of Eden'. Steinbeck's novel retells the story through two generations of brothers, Charles and Adam, then Cal and Aron, whose initials echo Cain and Abel.",
+     "source_url": "https://www.goodreads.com/book/show/4406.East_of_Eden"
+    }
+   ]
+  },
+  {
+   "key": "fri-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Fri",
+   "format": "round",
+   "language": "sk",
+   "size": 5,
+   "date": "2026-12-18",
+   "files": [
+    "round-sk-9fb5941a.mp4",
+    "round-sk-9fb5941a.jpg"
+   ],
+   "caption": "Trafíš všetkých päť?\n\nKoľko máš správne?\n\n#kvíz #kviz #zemepis #veda",
+   "youtube": {
+    "title": "Trafíš všetkých päť? Ktoré slovenské mesto pre jeho neobvykle veľa kostolov a veží prezývajú…",
+    "description": "Trafíš všetkých päť?\n\nKoľko máš správne?\n\n#kvíz #kviz #zemepis #veda"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "9fb5941a-e4dc-4dcc-922f-e4b112dc8826",
+     "category": "geography-world",
+     "question": "Ktoré slovenské mesto pre jeho neobvykle veľa kostolov a veží prezývajú „malý Rím“?",
+     "answer": "Trnava",
+     "options": [],
+     "explanation": "Trnava mala v historickom centre toľko kostolov, že si vyslúžila prezývku slovenský Rím. Navyše tu celé stáročia sídlili ostrihomskí arcibiskupi, keď Turci obsadili Ostrihom.",
+     "source_url": "https://en.wikipedia.org/wiki/Trnava"
+    },
+    {
+     "id": "7f9638ee-3beb-490a-a931-0c8c9e3bce6f",
+     "category": "science-nature",
+     "question": "Nové pneumatiky majú po povrchu drobné gumené „chĺpky“. Prečo tam vlastne sú?",
+     "answer": "Unikal nimi vzduch z formy",
+     "options": [],
+     "explanation": "Pri výrobe sa guma lisuje do horúcej formy a vzduch z nej uniká drobnými otvormi, do ktorých guma zatečie a vytvorí chĺpky. Jazdu nijako neovplyvňujú a časom sa zodrú.",
+     "source_url": "https://www.jalopnik.com/1806094/new-tires-little-rubber-hairs-reason/"
+    },
+    {
+     "id": "9afeb55d-7513-4bbc-9441-cb5d6227ec44",
+     "category": "geography-world",
+     "question": "Bratislavský Dóm svätého Martina bol celé stáročia korunovačným chrámom. Čo je na samom vrchole jeho veže?",
+     "answer": "Kráľovská koruna",
+     "options": [],
+     "explanation": "Je tam pozlátená kópia uhorskej kráľovskej koruny na vankúši. Pripomína, že v tomto chráme korunovali uhorských kráľov a kráľovné vrátane Márie Terézie.",
+     "source_url": "https://www.turistika.cz/mista/bratislava-katedrala-sv-martina--1/detail"
+    },
+    {
+     "id": "d99e581d-801b-4e71-937e-444e31c97329",
+     "category": "entertainment",
+     "question": "Speváčka Adéla v novembri 2026 ohlásila, že ako vôbec prvá Slovenka v histórii vystúpi na slávnom hudobnom festivale, ktorý sa každú jar koná v Kalifornii. Na ktorom?",
+     "answer": "Coachella",
+     "options": [],
+     "explanation": "Na Coachelle v kalifornskej púšti sa počas dvoch aprílových víkendov striedajú najväčšie svetové hviezdy. Adéla sa k nim dostala len pár rokov po tom, čo vypadla z talentovej šou, ktorá dala vzniknúť skupine KATSEYE.",
+     "source_url": "https://tnlive.sk/zahranicne/clanok/1062370-historicky-moment-adela-ako-prva-slovenka-vystupi-na-jednom-z-najslavnejsich-festivalov-sveta"
+    },
+    {
+     "id": "7fd14308-3807-429e-911e-b68a9070e35e",
+     "category": "entertainment",
+     "question": "Prvé GTA naprogramovalo štúdio, ktoré predtým preslávila hra o roztomilých lemmingoch. V ktorej časti Spojeného kráľovstva sídlilo?",
+     "answer": "Škótsko",
+     "options": [],
+     "explanation": "Štúdio DMA Design sídlilo v škótskom Dundee a dnes ho poznáme ako Rockstar North. Najamerickejšiu hernú sériu sveta teda vymysleli Škóti.",
+     "source_url": "https://en.wikipedia.org/wiki/Rockstar_North"
+    }
+   ]
+  },
+  {
+   "key": "sat-ig_en",
+   "account": "ig_en",
+   "day": "Sat",
+   "format": "carousel",
+   "language": "en",
+   "date": "2026-12-19",
+   "files": [
+    "carousel-en-p10-0-cover.jpg",
+    "carousel-en-p10-1-q.jpg",
+    "carousel-en-p10-2-a.jpg",
+    "carousel-en-p10-3-q.jpg",
+    "carousel-en-p10-4-a.jpg",
+    "carousel-en-p10-5-q.jpg",
+    "carousel-en-p10-6-a.jpg",
+    "carousel-en-p10-7-q.jpg",
+    "carousel-en-p10-8-a.jpg"
+   ],
+   "caption": "4 trivia questions. Can you get all 4?\n\nHow many did you get right?\n\n#trivia #quiz #sports #science #didyouknow",
+   "youtube": null,
+   "voice": null,
+   "questions": [
+    {
+     "id": "e159eaf3-f943-47dd-8db3-2f3eb9656f45",
+     "category": "sports",
+     "question": "Which is the only country to have played at every men's football World Cup since the first one in 1930?",
+     "answer": "Brazil",
+     "options": [],
+     "explanation": "Brazil has never failed to qualify, while heavyweights like Germany, Italy and Argentina have all missed at least one tournament.",
+     "source_url": "https://copaamerica.com/en/news/ecuador-brazil-world-cup-qualifiers-all-results"
+    },
+    {
+     "id": "81ab065c-212e-4dfd-a335-491977f869dc",
+     "category": "science-nature",
+     "question": "Which chemical element was first detected in sunlight in 1868, nearly three decades before anyone found it on Earth?",
+     "answer": "Helium",
+     "options": [],
+     "explanation": "Astronomers spotted an unknown yellow line in the Sun's spectrum and named the element after Helios, the Greek sun god, 27 years before it was found on Earth in 1895.",
+     "source_url": "https://en.wikipedia.org/wiki/William_Ramsay"
+    },
+    {
+     "id": "f0f21f14-4afe-4b47-84d3-35feeac2d283",
+     "category": "history",
+     "question": "The Statue of Liberty is famously green, but it didn't start out that way. What colour was it when it was new?",
+     "answer": "Shiny copper brown",
+     "options": [],
+     "explanation": "Her skin is made of copper, so she began the colour of a new penny. Decades of weather turned her green, and that green layer now protects the metal underneath.",
+     "source_url": "https://www.snopes.com/fact-check/statue-liberty-different-color/"
+    },
+    {
+     "id": "4c5909b5-5999-4261-9680-942c51d84b64",
+     "category": "history",
+     "question": "The famous 'Peter Principle' says that people in a company keep getting promoted until they reach their level of what?",
+     "answer": "Incompetence",
+     "options": [],
+     "explanation": "You get promoted for being good at your current job, so the promotions stop only when you land in a job you're bad at. Then you stay there.",
+     "source_url": "https://en.wikipedia.org/wiki/Peter_principle"
+    }
+   ]
+  },
+  {
+   "key": "sat-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Sat",
+   "format": "carousel",
+   "language": "sk",
+   "date": "2026-12-19",
+   "files": [
+    "carousel-sk-p5-0-cover.jpg",
+    "carousel-sk-p5-1-q.jpg",
+    "carousel-sk-p5-2-a.jpg",
+    "carousel-sk-p5-3-q.jpg",
+    "carousel-sk-p5-4-a.jpg",
+    "carousel-sk-p5-5-q.jpg",
+    "carousel-sk-p5-6-a.jpg",
+    "carousel-sk-p5-7-q.jpg",
+    "carousel-sk-p5-8-a.jpg"
+   ],
+   "caption": "4 kvízové otázky. Trafíš všetky?\n\nKoľko máš správne?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#kvíz #kviz #popkultúra #jedlo #vedomosti",
+   "youtube": null,
+   "voice": null,
+   "questions": [
+    {
+     "id": "aa090ff9-9443-4260-8a8d-7c191893d751",
+     "category": "entertainment",
+     "question": "Meno zelenej obludy Shreka nie je vymyslené. Pochádza z jidiš a nemčiny, kde podobné slovo označuje istý pocit. Aký?",
+     "answer": "Strach",
+     "options": [],
+     "explanation": "Nemecké Schreck a jidiš shrek znamenajú zľaknutie či hrôzu. Pre obludu, ktorej sa všetci boja, je to ideálne meno.",
+     "source_url": "https://en.wikipedia.org/wiki/Talk:Shrek/Archive_1"
+    },
+    {
+     "id": "20f92ef9-546c-4a4a-b97a-363c5ae5dc8d",
+     "category": "entertainment",
+     "question": "Vo filmovom muzikáli Wicked: For Good z novembra 2025 hrá dobrú čarodejnicu Glindu známa popová speváčka. Ktorá?",
+     "answer": "Ariana Grande",
+     "options": [],
+     "explanation": "Ariana Grande si Glindu zopakovala z prvého dielu Wicked, zatiaľ čo Elphabu opäť stvárnila Cynthia Erivo.",
+     "source_url": "https://en.wikipedia.org/wiki/Wicked:_For_Good"
+    },
+    {
+     "id": "b9525676-ff87-4f58-bdb4-59f856401200",
+     "category": "food-everyday",
+     "question": "Slovenské slovo „čaj“ a anglické „tea“ znejú úplne inak, a predsa obe pochádzajú z toho istého jazyka. Z ktorého?",
+     "answer": "Z čínštiny",
+     "options": [],
+     "explanation": "Naše „čaj“ putovalo z čínskeho „ča“ po súši cez Perziu, Turecko a Rusko. Anglické „tea“ priviezli holandskí moreplavci z prímorskej provincie Fu-ťien, kde sa čaju hovorí „te“.",
+     "source_url": "https://en.wikipedia.org/wiki/Tea"
+    },
+    {
+     "id": "086a967e-a379-4b09-ab0a-8ce9faf989c3",
+     "category": "geography-world",
+     "question": "V Jasnej sa dá lanovkami prejsť zo severnej strany Nízkych Tatier až na južnú. Cez ktorý vrch vás vyvezú?",
+     "answer": "Chopok",
+     "options": [],
+     "explanation": "Lanovky vyvezú lyžiarov až pod vrchol Chopka vo výške vyše 2000 metrov. Odtiaľ sa dá zlyžovať na druhú stranu hôr, takže Jasná je najväčším lyžiarskym strediskom na Slovensku.",
+     "source_url": "https://www.jasna.sk/fileadmin/resort_upload/jasna/jasna_presskit_A4_2024__2_.pdf"
+    }
+   ]
+  },
+  {
+   "key": "sun-ig_en",
+   "account": "ig_en",
+   "day": "Sun",
+   "format": "round",
+   "language": "en",
+   "size": 3,
+   "date": "2026-12-20",
+   "files": [
+    "round-en-64b135a1.mp4",
+    "round-en-64b135a1.jpg"
+   ],
+   "caption": "Fourth Sunday of Advent. Do you know what shocked people about the first Christmas card?\n\nHow many did you get right?\n\n#christmas #advent #trivia #quiz",
+   "youtube": {
+    "title": "Fourth Sunday of Advent. Do you know what shocked people about the first Christmas card?",
+    "description": "Fourth Sunday of Advent. Do you know what shocked people about the first Christmas card?\n\nHow many did you get right?\n\n#christmas #advent #trivia #quiz"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "64b135a1-7c99-440f-a5c2-6acc44db3324",
+     "category": "history",
+     "question": "The first Christmas card sold in shops, in London in 1843, showed a family at a festive table, and it is said to have shocked some people. What was the little girl in the picture doing?",
+     "answer": "Drinking wine",
+     "options": [],
+     "explanation": "The card showed the whole family raising glasses, and a small child was having a sip of wine too. Temperance campaigners were not amused.",
+     "source_url": "https://en.wikipedia.org/wiki/Christmas_card"
+    },
+    {
+     "id": "2f8926e5-9e8c-4e1b-86f9-b3d5ca1cd0e2",
+     "category": "movies-music",
+     "question": "When Silent Night was first sung in a village church in Austria, the organ wasn't used. Instead, the young priest who wrote the words accompanied the singers himself. What instrument did he play?",
+     "answer": "Guitar",
+     "options": [],
+     "explanation": "Franz Gruber set Joseph Mohr's poem for two voices and guitar, an instrument many people at the time thought belonged in taverns rather than churches.",
+     "source_url": "https://www.stillenacht.at/en/history-of-the-song"
+    },
+    {
+     "id": "e5248b1e-1e68-4308-91ff-5c763ba28dc2",
+     "category": "food-everyday",
+     "question": "Eggnog once caused a real riot. Cadets at America's most famous army academy smuggled in whiskey for their Christmas eggnog, and the party went badly wrong. Which academy?",
+     "answer": "West Point",
+     "options": [],
+     "explanation": "Alcohol was banned, so cadets sneaked in several gallons of whiskey. By Christmas morning they were smashing windows, and around twenty cadets were court-martialled.",
+     "source_url": "https://en.wikipedia.org/wiki/Eggnog_Riot"
+    }
+   ],
+   "note": "#241 Christmas 2026"
+  },
+  {
+   "key": "sun-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Sun",
+   "format": "round",
+   "language": "cs",
+   "size": 3,
+   "date": "2026-12-20",
+   "files": [
+    "round-cs-111dbb44.mp4",
+    "round-cs-111dbb44.jpg"
+   ],
+   "caption": "Čtvrtá adventní neděle. Víš, co dělala hospodyně, aby vánočka pořádně vykynula?\n\nKolik máš správně?\n\n#vánoce #advent #kvíz #kviz",
+   "youtube": {
+    "title": "Čtvrtá adventní neděle. Víš, co dělala hospodyně, aby vánočka pořádně vykynula?",
+    "description": "Čtvrtá adventní neděle. Víš, co dělala hospodyně, aby vánočka pořádně vykynula?\n\nKolik máš správně?\n\n#vánoce #advent #kvíz #kviz"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "111dbb44-0fc3-4d06-902f-640a0d9e76cb",
+     "category": "history",
+     "question": "Podle staré pověry dělala hospodyně při pečení vánočky něco hodně nezvyklého, aby vánočka pořádně vykynula do výšky. Co dělala?",
+     "answer": "Vyskakovala",
+     "options": [],
+     "explanation": "Lidé věřili, že vánočka vyroste tak vysoko, jak vysoko hospodyně vyskočí. Podle jiné pověry věštila prasklá vánočka do rodiny neštěstí.",
+     "source_url": "https://www.novinky.cz/vanoce/490877-recept-na-tradicni-vanocku-nasich-babicek.html"
+    },
+    {
+     "id": "68dd0df0-4185-46df-b688-40146fa1dafe",
+     "category": "movies-music",
+     "question": "V koledě „Nesem vám noviny, poslouchejte“ koledníci určitě nenosí nic z trafiky. Co tu slovo „noviny“ ve skutečnosti znamená?",
+     "answer": "zprávu",
+     "options": [],
+     "explanation": "Ve staré češtině byla novina prostě novinka, tedy zpráva. Koledníci tak nesou radostnou zvěst, že se narodil Ježíšek.",
+     "source_url": "https://cs.wiktionary.org/wiki/novina"
+    },
+    {
+     "id": "1191380d-f9b1-459d-b7f7-300ea87a4917",
+     "category": "geography-world",
+     "question": "Vánoční ozdoby z Poniklé v Krkonoších zapsalo UNESCO mezi nehmotné kulturní dědictví. Nejsou to koule. Hvězdy a další tvary se skládají z drobných dílků navlečených na drátek. Co jsou ty dílky zač?",
+     "answer": "skleněné perličky",
+     "options": [],
+     "explanation": "Perličky se ručně foukají ze skleněných trubiček a zevnitř se stříbří a barví. Pak se rozlámou a navlékají na drátek do hvězd, vloček i celých figurek.",
+     "source_url": "https://ct24.ceskatelevize.cz/domaci/3242540-rucni-vyroba-sklenenych-vanocnich-ozdob-se-dostala-na-seznam-unesco"
+    }
+   ],
+   "note": "#241 Christmas 2026"
+  }
+ ]
+}

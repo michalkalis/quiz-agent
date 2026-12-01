@@ -1,4 +1,4 @@
-// npm run batch -- [--monday YYYY-MM-DD] [--seed] [--rerender] [--dry-run]
+// npm run batch -- [--monday YYYY-MM-DD] [--seed] [--rerender] [--dry-run] [--fixed slots.json]
 //
 // Weekly batch (#210 sub-task 210.4): picks approved questions for next week's
 // posts on both Instagram accounts (EN, SK/CZ), renders them with cli/render.ts,
@@ -15,6 +15,8 @@
 // manifest so one approval page shows them all.
 // --rerender: the week's unpublished posts keep their questions and are only
 // rendered (and captioned) again, as a new version for the approval page.
+// --fixed: hand-picked slots, e.g. a holiday round (#241 Christmas): a JSON list of
+// {day, account, ids, openLine?, firstLine?, tags?, note?}; the picker fills the rest.
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync} from 'node:fs';
@@ -27,7 +29,13 @@ import {APP_DIR, BATCH_DIR, CACHE_DIR, VOICE_LEDGER, runOnProd, voiceCharsLeft} 
 import {shapeQuestion, type QuestionInput} from './shape';
 
 const {values} = parseArgs({
-	options: {monday: {type: 'string'}, seed: {type: 'boolean', default: false}, rerender: {type: 'boolean', default: false}, 'dry-run': {type: 'boolean', default: false}},
+	options: {
+		monday: {type: 'string'},
+		seed: {type: 'boolean', default: false},
+		rerender: {type: 'boolean', default: false},
+		'dry-run': {type: 'boolean', default: false},
+		fixed: {type: 'string'},
+	},
 });
 const SEED = values.seed;
 
@@ -184,10 +192,14 @@ function seedPlan(): Slot[] {
 	});
 }
 
-type Pick = {slot: Slot; ids: string[]; makeVoice: boolean; voiceChars?: number};
+/** A hand-picked slot (--fixed): its questions, a round's own opening line, the caption's first line and extra hashtags. */
+type Fixed = {day: Day; account: Account; ids: string[]; openLine?: string; firstLine?: string; tags?: string[]; note?: string};
+const FIXED: Fixed[] = values.fixed ? JSON.parse(readFileSync(values.fixed, 'utf8')) : [];
+
+type Pick = {slot: Slot; ids: string[]; makeVoice: boolean; voiceChars?: number; fixed?: Fixed};
 
 function pick(cands: Candidate[]): Pick[] {
-	const taken = new Set(used);
+	const taken = new Set([...used, ...FIXED.flatMap((f) => f.ids)]);
 	const byScore = cands.filter((c) => REVIEW[c.id]?.verdict === 'keep').sort((x, y) => score(y) - score(x));
 	let voiceChars = voiceCharsAvailable();
 	const picks: Pick[] = [];
@@ -204,6 +216,16 @@ function pick(cands: Candidate[]): Pick[] {
 	const rank = (s: Slot) => ({abc: 0, round: 1, five: 2, carousel: 3})[s.format];
 	const order = (SEED ? seedPlan() : plan()).sort((x, y) => rank(x) - rank(y) || clips(x) - clips(y));
 	for (const slot of order) {
+		const fixed = FIXED.find((f) => f.day === slot.day && f.account === slot.account);
+		if (fixed) {
+			const rows = fixed.ids.map((id) => cands.find((c) => c.id === id));
+			if (rows.some((c) => !c || c.language !== slot.language)) throw new Error(`--fixed ${slot.day} ${slot.account}: every id must be an approved ${slot.language} question`);
+			const cost = rows.reduce((sum, c) => sum + voiceCost(c!) + ANSWER_NUMBER_CHARS, 0);
+			voiceChars -= cost;
+			count(slot.account, rows as Candidate[]);
+			picks.push({slot: slot.format === 'round' ? {...slot, size: fixed.ids.length} : slot, ids: fixed.ids, makeVoice: true, voiceChars: cost, fixed});
+			continue;
+		}
 		const fresh = byScore.filter((c) => !taken.has(c.id) && fitsAccount(c, slot));
 		// Under the entertainment share, entertainment goes first (still strongest first).
 		const p = picked[slot.account];
@@ -259,7 +281,16 @@ function pick(cands: Candidate[]): Pick[] {
 		// At most two reels of one category a week per account, so the colours vary.
 		const fits = (c: Candidate) => c.mcq === (slot.format === 'abc') && short(c) && (reelCategories[slot.account][c.category] ?? 0) < 2;
 		// An existing clip first, so the voice budget goes where there is none.
-		const c = pool.find((c) => fits(c) && voiceCost(c) <= voiceChars);
+		let c = pool.find((c) => fits(c) && voiceCost(c) <= voiceChars);
+		// No reviewed MCQ left in this language (SK/CZ, W47): a one-question reel keeps the slot.
+		if (!c && slot.format === 'abc') {
+			const five = (c: Candidate) => !c.mcq && c.chars <= capFor(c, REEL_MAX_CHARS) && (reelCategories[slot.account][c.category] ?? 0) < 2;
+			c = pool.find((c) => five(c) && voiceCost(c) <= voiceChars);
+			if (c) {
+				console.warn(`! ${slot.account} ${slot.day} abc ${slot.language}: no reviewed MCQ fits, a one-question reel instead`);
+				slot.format = 'five';
+			}
+		}
 		if (!c) {
 			console.warn(`! ${slot.account} ${slot.day} ${slot.format} ${slot.language}: no reviewed question fits (or the weekly voice budget is used up), slot skipped`);
 			continue;
@@ -321,7 +352,7 @@ function main() {
 	for (const m of [...earlier, ...(current ? [current] : [])]) for (const p of m.posts) if (p.format === 'carousel') carouselParts[p.language] = (carouselParts[p.language] ?? 0) + 1;
 	const posts = [];
 	let n = 0;
-	for (const {slot, ids, makeVoice} of picks) {
+	for (const {slot, ids, makeVoice, fixed} of picks) {
 		let files: string[];
 		let firstLine: string;
 		if (slot.format === 'carousel') {
@@ -332,27 +363,33 @@ function main() {
 		} else {
 			files =
 				slot.format === 'round'
-					? render(['--round', ids.join(','), '--out', outDir, '--make-voice'])
+					? render(['--round', ids.join(','), '--out', outDir, '--make-voice', ...(fixed?.openLine ? ['--open-line', fixed.openLine] : [])])
 					: render([ids[0], '--format', slot.format, '--out', outDir, ...(makeVoice ? ['--make-voice'] : [])]);
 			// A round's caption opens with its hook line; a one-question reel's with the question.
 			firstLine = slot.format === 'round' ? COPY[slot.language].roundHook(ids.length) : row(ids[0]).question;
 		}
+		firstLine = fixed?.firstLine ?? firstLine;
 		const rows = ids.map(row);
 		const questions = rows.map((r) => {
 			const q = shapeQuestion(r);
 			return {id: q.id, category: q.category, question: q.question, answer: q.answer, options: q.options, explanation: r.explanation ?? '', source_url: r.source_url ?? null};
 		});
-		const text = caption({language: slot.language, format: slot.format, firstLine, categories: questions.map((q) => q.category), nameApp: ++n % 3 === 0});
+		const text = caption({language: slot.language, format: slot.format, firstLine, categories: questions.map((q) => q.category), nameApp: ++n % 3 === 0, tags: fixed?.tags});
 		posts.push({
 			key: `${slot.day.toLowerCase()}${slot.n ?? ''}-${slot.account}`,
 			...slot,
 			date: dayDate(slot),
 			files,
 			caption: text,
-			// Shorts: the EN account's reels only (one YouTube channel, English).
-			youtube: slot.account === 'ig_en' && slot.format !== 'carousel' ? {title: youtubeTitle(slot.format === 'round' ? `${firstLine} ${questions[0].question}` : questions[0].question), description: text} : null,
+			// Shorts: every reel, on the account's own channel (Trubbo EN, Trubbo SK & CZ).
+			// A hand-picked slot's own first line already teases its question.
+			youtube:
+				slot.format !== 'carousel'
+					? {title: youtubeTitle(fixed?.firstLine ?? (slot.format === 'round' ? `${firstLine} ${questions[0].question}` : questions[0].question)), description: text}
+					: null,
 			voice: slot.format === 'carousel' ? null : slot.format === 'round' ? 'social voice: questions + answers' : 'social voice: question + answer',
 			questions,
+			...(fixed?.note ? {note: fixed.note} : {}),
 		});
 	}
 	mkdirSync(BATCH_DIR, {recursive: true});

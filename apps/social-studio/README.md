@@ -37,14 +37,16 @@ A question id is fetched **read-only** from prod: `scripts/fetch_question.py` is
 npm run batch -- --dry-run       # show next week's picks only
 npm run batch                    # pick, render into out/<week>/, write batches/<week>.json
 npm run batch -- --monday 2026-11-02
+npm run batch -- --monday 2026-12-07 --fixed xmas.json   # hand-picked slots (e.g. a Christmas round), the picker fills the rest
 EXTRA_VOICES=3 npm run batch -- --seed   # launch posts: 6 per account on the weekend before, added to that week's manifest
 ```
 
-- **Week per account** (content plan): Mon 5 Seconds · Tue Road Trip Round (4-question carousel, each answer on the next slide) · Wed A, B or C · Fri 5 Seconds, for Instagram EN and Instagram SK/CZ (one language per post, sk/cs alternating, flipped weekly). Thu "How it plays" is not built yet. EN reels also go to YouTube Shorts.
+- **Week per account** (`plan()` in `cli/batch.ts`): Mon one question · Tue carousel (4 questions, each answer on the next slide) · Wed round of 3 · Thu A, B or C (a one-question reel when no reviewed MCQ fits, as on SK/CZ) · Fri round of 5 · Sat carousel · Sun round of 3, for the EN and SK/CZ accounts (one language per post, sk/cs alternating, flipped weekly). Every reel goes to Instagram, Facebook, YouTube Shorts (the account's own channel, title in the manifest's `youtube`) and TikTok.
+- **Fixed slots** (`--fixed <file>`): a JSON list of `{day, account, ids, openLine?, firstLine?, tags?, note?}`; those slots keep the given questions (a round opens with `openLine`, the caption with `firstLine` and the extra hashtags), the picker fills the rest.
 - **Picks**: approved native rows (`--candidates` in `scripts/fetch_question.py`, read-only), founder/rater score first, then fresh pop culture; the EN account skips local questions, SK/CZ keeps sk/cz ones. Reels need a voice clip: existing ones are used first, the slots with the fewest clips (MCQ, cs) get the weekly voice budget.
 - **Never repeat**: `batches/*.json` are committed and are the posted log; a question in any earlier manifest is never picked again. `batches/voice-ledger.json` (committed) holds the 5-clips-per-7-days cap.
 - **Captions**: fixed per-language templates in `cli/captions.ts` (question first, prompt, app named every 3rd post, 3–5 hashtags), no model.
-- **Approval page**: `review/index.html`, published as the claude.ai artifact https://claude.ai/artifact/TmE5zjEF8kn1yKyFMpzzj5 (same URL every week) with `capabilities: {db: {}}` and files `batch.json` ← `batches/<week>.json`, `media/<file>` ← `out/<week>/<file>` (drop last week's media with `null`). The founder's decisions land in the artifact's `decisions` collection (doc `<week>_<key>`: status `approved` / `rejected` / null, note), read back with ArtifactData.
+- **Approval page**: `review/index.html`, published as the claude.ai artifact https://claude.ai/artifact/TmE5zjEF8kn1yKyFMpzzj5 (same URL every week) with `capabilities: {db: {}}` and files `batch.json` ← `batches/<week>.json` (or `{"session": …, "weeks": [<manifest>, …]}` for several weeks on one page), `media/<file>` ← `out/<week>/<file>` (drop last week's media with `null`). The founder's decisions land in the artifact's `decisions` collection (doc `<week>_<key>`: status `approved` / `rejected` / null, note), read back with ArtifactData.
 
 ## Publishing to Instagram (210.5)
 

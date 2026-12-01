@@ -14,24 +14,23 @@ struct StartSetupPage {
         app.descendants(matching: .any)["setup.root"]
     }
 
-    /// Next, or Done on the last question.
-    var nextButton: XCUIElement {
-        app.buttons["setup.next"]
-    }
-
     /// An answer: `who.this_phone` / `who.kids` / `who.multiplayer`,
     /// `pace.fast` / `pace.explained`, `sound.voice` / `sound.quiet`.
     func option(_ key: String) -> XCUIElement {
         app.buttons["setup.\(key)"]
     }
 
-    /// Picks the answer and moves on, checking Next was off until the pick.
+    /// Taps the answer; the setup moves on by itself (2026-12-01), so the
+    /// row must be gone afterwards unless the question comes back.
     func answer(_ key: String, scenario: String) {
         let row = option(key)
         XCTAssertTrue(row.waitForExistence(timeout: 5), "\(scenario): setup option \(key) missing")
-        XCTAssertFalse(nextButton.isEnabled, "\(scenario): Next was on before a pick")
+        XCTAssertFalse(row.isSelected, "\(scenario): \(key) was picked in advance")
         row.tap()
-        XCTAssertTrue(nextButton.isEnabled, "\(scenario): Next stayed off after picking \(key)")
-        nextButton.tap()
+    }
+
+    /// Swipes right: back to the previous question.
+    func swipeBack() {
+        root.swipeRight()
     }
 }

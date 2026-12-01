@@ -1,15 +1,60 @@
 # texts
 trubbo
-Fast or with explanations?
-Fast
-Question after question, score at the end
-With explanations
-After each question you learn why
-Next
+Who's playing?
+Back
+Classic game
+One phone for you or the whole group.
+In the car
+With friends at the table
+In the car
+With friends at the table
+With kids
+You answer, the kids guess along with you.
+On the couch at home
+In the car
+On the couch at home
+In the car
+Multiplayer
+Everyone answers on their own phone.
+In one room
+Even from afar
+In one room
+Even from afar
+How do you want to play?
+Back
+Timed
+You get a few seconds to answer, then the next question comes.
+Relaxed
+After each answer you find out why.
+Can you speak out loud right now?
+Back
+Yes, by voice
+You hear the question and answer out loud.
+In the car
+While cooking
+On a walk
+In the car
+While cooking
+On a walk
+No, quietly
+You read the question and pick or type the answer.
+On public transport
+When others are asleep
+On public transport
+When others are asleep
 # identifiers
 setup.root
+setup.who
+setup.back
+setup.who.this_phone
+setup.who.kids
+setup.who.multiplayer
 setup.pace
+setup.back
 setup.pace.fast
 setup.pace.explained
+setup.sound
+setup.back
+setup.sound.voice
+setup.sound.quiet
 setup.steps
-setup.next

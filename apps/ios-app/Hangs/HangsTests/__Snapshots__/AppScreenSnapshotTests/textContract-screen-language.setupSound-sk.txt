@@ -1,15 +1,60 @@
 # texts
 trubbo
-Hlasom, alebo potichu?
-Hlasom
-Počúvaš a odpovedáš nahlas
-Potichu
-Čítaš a píšeš, bez zvuku
-Hotovo
+Kto hrá?
+Späť
+Klasická hra
+Jeden telefón pre teba aj pre celú partiu.
+V aute
+S partiou pri stole
+V aute
+S partiou pri stole
+S deťmi
+Odpovedáš ty, deti hádajú s tebou.
+Doma na gauči
+V aute
+Doma na gauči
+V aute
+Multiplayer
+Každý odpovedá na svojom telefóne.
+V jednej izbe
+Aj na diaľku
+V jednej izbe
+Aj na diaľku
+Ako si zahráš?
+Späť
+Na čas
+Na odpoveď máš pár sekúnd, potom ide ďalšia otázka.
+Na pohodu
+Po každej odpovedi sa dozvieš, prečo je to tak.
+Môžeš teraz hovoriť nahlas?
+Späť
+Áno, hlasom
+Otázku počuješ a odpovieš nahlas.
+V aute
+Pri varení
+Na prechádzke
+V aute
+Pri varení
+Na prechádzke
+Nie, potichu
+Otázku si prečítaš a odpoveď vyberieš alebo napíšeš.
+V MHD
+Keď ostatní spia
+V MHD
+Keď ostatní spia
 # identifiers
 setup.root
+setup.who
+setup.back
+setup.who.this_phone
+setup.who.kids
+setup.who.multiplayer
+setup.pace
+setup.back
+setup.pace.fast
+setup.pace.explained
 setup.sound
+setup.back
 setup.sound.voice
 setup.sound.quiet
 setup.steps
-setup.next

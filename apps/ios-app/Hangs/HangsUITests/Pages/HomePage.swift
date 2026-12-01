@@ -22,8 +22,8 @@ struct HomePage {
 
     /// #253: one choice of the "How you play" sheet, by its segmented picker
     /// (`home.playStyle.who` / `.pace` / `.sound` / `.questions`) and the
-    /// segment's place: who = This phone, With kids; pace = Fast, With
-    /// explanations; sound = By voice, Quietly.
+    /// segment's place: who = Classic game, With kids; pace = Timed,
+    /// Relaxed; sound = By voice, Quietly.
     func playStyleSegment(_ picker: String, _ index: Int) -> XCUIElement {
         app.segmentedControls["home.playStyle.\(picker)"].buttons.element(boundBy: index)
     }

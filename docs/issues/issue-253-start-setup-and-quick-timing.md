@@ -25,6 +25,16 @@ Menej nastavení na Úvode. Hráč si pri každom novom hraní prejde krátke na
 | Písomná hra | Klávesnica sa sama neotvorí; písanie otvorí existujúce tlačidlo „Napíš“. |
 | Hlas | Nastavenie je len písané. |
 
+## Rozhodnutia 2026-12-01 (po teste v TF)
+
+Texty boli nejasné, nadpisy opakovali názvy volieb, nedalo sa vrátiť a samý text bol únavný. Tabuľka textov nižšie platí len pre 11-30.
+
+- **Ovládanie:** tri obrazovky ostávajú; ťuk na voľbu ju vyberie a sám posunie ďalej (na poslednej dokončí), tlačidlo Ďalej/Hotovo zmizne. Potiahnutie späť = cesta späť (predchádzajúca voľba ostáva označená), dopredu len po už zodpovedaný krok. Bodky ostávajú, nič predvyplnené, bez zavretia. Reduce Motion bez posunu; VoiceOver má akciu „Späť“.
+- **Texty (sk schválené):** Kto hrá? · „Klasická hra“ / Jeden telefón pre teba aj pre celú partiu. · S deťmi · Multiplayer. „Ako si zahráš?“ · „Na čas“ / Na odpoveď máš pár sekúnd, potom ide ďalšia otázka. · „Na pohodu“ / Po každej odpovedi sa dozvieš, prečo je to tak. „Môžeš teraz hovoriť nahlas?“ · „Áno, hlasom“ / Otázku počuješ a odpovieš nahlas. · „Nie, potichu“ / Otázku si prečítaš a odpoveď vyberieš alebo napíšeš.
+- **Štítky „kedy sa hodí“** len v krokoch 1 a 3 (v kroku 2 pôsobili násilne): Klasická hra „V aute“, „S partiou pri stole“; S deťmi „Doma na gauči“, „V aute“; Multiplayer „V jednej izbe“, „Aj na diaľku“; Áno, hlasom „V aute“, „Pri varení“, „Na prechádzke“; Nie, potichu „V MHD“, „Keď ostatní spia“.
+- **Obrázky:** každá voľba dostane neskôr ilustráciu vľavo (štýl sa vyberá, nie systémové ikony); riadok na ňu má miesto, zatiaľ žiadna.
+- **Úvod:** panel a karta „Ako hráš“ používajú rovnaké názvy (Klasická hra / S deťmi, Na čas / Na pohodu, Hlasom / Potichu). Denná výzva na Úvode ako jeden kompaktný riadok; Jazyk a Náročnosť sa presúvajú do panela „Ako hráš“ (druhý PR).
+
 ## Texty (sk · cs · en, po dvoch nezávislých kontrolách podľa `docs/design/copy-style.md`)
 
 | Kde | sk | cs | en |

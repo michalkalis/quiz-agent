@@ -15,11 +15,12 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         continueAfterFailure = false
     }
 
-    // MARK: RS-49a — This phone → Fast → Quietly → Home plays it
+    // MARK: RS-49a — Classic game → Timed → swipe back → Timed → Quietly → Home
 
     // Regression guarded: the setup must stand before Home with nothing
-    // picked, let nobody past a question without an answer, and hand its
-    // picks to Home, whose "How you play" card then names them.
+    // picked, move on by itself after each tap, let a swipe go back with the
+    // earlier pick kept, and hand its picks to Home, whose "How you play"
+    // card then names them.
     @MainActor
     func testRS49aSetupPicksReachHome() {
         let app = RSFlow.launch(["--ui-test-start-setup", "--app-config-multiplayer"])
@@ -29,6 +30,12 @@ final nonisolated class RSStartSetupTests: XCTestCase {
 
         setup.answer("who.this_phone", scenario: "RS-49a")
         setup.answer("pace.fast", scenario: "RS-49a")
+        XCTAssertTrue(setup.option("sound.quiet").waitForExistence(timeout: 3), "RS-49a: a tap did not move on")
+        setup.swipeBack()
+        let fast = setup.option("pace.fast")
+        XCTAssertTrue(fast.waitForExistence(timeout: 3), "RS-49a: a swipe did not go back")
+        XCTAssertTrue(fast.isSelected, "RS-49a: the earlier pick was lost going back")
+        fast.tap()
         setup.answer("sound.quiet", scenario: "RS-49a")
 
         let home = HomePage(app: app)
@@ -36,7 +43,7 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         // The card reads as one button: its title and the summary under it.
         let card = home.playStyleCard
         XCTAssertTrue(card.waitForExistence(timeout: 3), "RS-49a: no How you play card")
-        XCTAssertTrue(card.label.contains("Fast · Quietly"), "RS-49a: Home does not play the picks: \(card.label)")
+        XCTAssertTrue(card.label.contains("Timed · Quietly"), "RS-49a: Home does not play the picks: \(card.label)")
         RSFlow.assertAlive(app, "RS-49a")
     }
 

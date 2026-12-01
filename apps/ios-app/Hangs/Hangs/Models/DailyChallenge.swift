@@ -92,10 +92,30 @@ nonisolated struct DailySummary: Codable, Sendable, Equatable {
     /// The rank line, only in the top half (used by the share text).
     let rank: String?
     let bestHit: DailyBestHit?
+    /// #251: the day's questions with answers and explanations, sent once the
+    /// player has finished; nil from an older server.
+    var questions: [DailyQuestionReview]? = nil
 
     enum CodingKeys: String, CodingKey {
-        case score, total, marks, players, comparison, rank
+        case score, total, marks, players, comparison, rank, questions
         case bestHit = "best_hit"
+    }
+}
+
+/// #251: one question of a finished challenge, to re-read later.
+nonisolated struct DailyQuestionReview: Codable, Sendable, Equatable {
+    let questionId: String
+    let question: String
+    let answer: String
+    let explanation: String?
+    let sourceUrl: String?
+    /// Knew it, missed it, or nil (never answered).
+    let knew: Bool?
+
+    enum CodingKeys: String, CodingKey {
+        case question, answer, explanation, knew
+        case questionId = "question_id"
+        case sourceUrl = "source_url"
     }
 }
 

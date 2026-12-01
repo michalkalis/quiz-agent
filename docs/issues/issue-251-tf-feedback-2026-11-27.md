@@ -20,6 +20,7 @@
 
 - [x] 251.1 — body 1 + 3 (časovanie hlasu a odpočtu na výsledku) — PR #1014
 - [x] 251.2 — bod 4 (zoznam otázok v dennej výzve) — PR #1014, len pre kolo hrané na tomto telefóne
+- [x] 251.10 — denná výzva otvorená neskôr (aj po reštarte) ukazuje otázky, odpovede a vysvetlenia zo servera (founder TF 12-01; PR #1031 server + iOS PR)
 - [x] 251.3 — bod 6 „Odmena: dnes ešte N otázok navyše“ — PR #1014 (snímky na iPhone 18 Pro hotové)
 - [ ] 251.5 — bod 5 animácia po Štart: vysunutie ako zmena obrazovky skúsené a vyhodené (lišta je v systémovej navigácii, ostala hore; zatvorenie sa nezasunulo). Founder 11-27: zatiaľ nič, neskôr natívne riešenie (okno cez celú obrazovku; presunúť okná, ktoré sa otvárajú počas kvízu)
 - [x] 251.4 — povely pri „Premýšľaj“ podľa plánu (kvízy 1–3, 10, 20, 40…) — PR #1019

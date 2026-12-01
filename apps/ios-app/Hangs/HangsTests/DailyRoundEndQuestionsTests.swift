@@ -83,4 +83,111 @@ struct DailyRoundEndQuestionsTests {
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "daily.questions") }
         }
     }
+
+    // MARK: - Reopened later (#251, founder TF 2026-12-01: questions and explanations still missing)
+
+    private static let reviews = [
+        DailyQuestionReview(questionId: "daily_q1", question: "Hlavné mesto Kanady?", answer: "Ottawa",
+                            explanation: "Ottawa je hlavné mesto od roku 1857.", sourceUrl: nil, knew: true),
+        DailyQuestionReview(questionId: "daily_q2", question: "Najdlhšia rieka Afriky?", answer: "Níl",
+                            explanation: nil, sourceUrl: nil, knew: false),
+    ]
+
+    private func playedState(questions: [DailyQuestionReview]?) -> DailyChallengeState {
+        let base = DailyChallengeFixtures.playedState(date: day.isoDate, language: "sk", marks: [true, false])
+        let summary = base.summary!
+        return DailyChallengeState(
+            date: base.date, language: base.language, status: .played, total: base.total,
+            summary: DailySummary(score: summary.score, total: summary.total, marks: summary.marks,
+                                  players: summary.players, comparison: summary.comparison,
+                                  rank: summary.rank, bestHit: summary.bestHit, questions: questions)
+        )
+    }
+
+    private var inProgress: DailyChallengeState {
+        DailyChallengeState(date: day.isoDate, language: "sk", status: .inProgress, total: 5, summary: nil)
+    }
+
+    /// A finished challenge opened from Home: no round in memory (restart, later in the day).
+    private func reopened(daily: DailyChallengeViewModel) -> DailyRoundEndView {
+        let vm = Fixtures.makeViewModel(clock: AnyClock(TestClock()))
+        vm.activeDaily = DailyRound(day: day, language: "sk", state: daily.state)
+        vm.quizState = .finished
+        vm.taskBag.cancelAll()
+        #expect(vm.recapEntries.isEmpty)
+        return DailyRoundEndView(viewModel: vm, daily: daily)
+    }
+
+    /// WHY: the daily set is the same five questions for everyone; players come
+    /// back to the screen later in the day and expect to re-read what was asked
+    /// and the right answer, without this phone's round in memory.
+    @Test("reopened later, the list comes from the server's played state")
+    func reopenedShowsServerList() async throws {
+        let daily = DailyChallengeViewModel(network: MockNetworkService(), day: day, state: playedState(questions: Self.reviews))
+        let view = reopened(daily: daily)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "daily.questions") }
+            let shown = tree.findAll(ViewType.Text.self).compactMap { try? $0.string() }
+            for text in ["Hlavné mesto Kanady?", "Ottawa", "Najdlhšia rieka Afriky?", "Níl"] {
+                #expect(shown.contains(text), "\(text) missing from \(shown)")
+            }
+        }
+    }
+
+    /// WHY: the list rides on the state fetch. While it hangs the player still
+    /// sees the score and can leave; once it answers the list appears.
+    @Test("a held state fetch keeps score and exit, then the list arrives")
+    func heldFetchThenList() async throws {
+        let network = MockNetworkService()
+        network.stubbedDailyState = playedState(questions: Self.reviews)
+        let hold = network.hold(.fetchDailyChallenge)
+        let daily = DailyChallengeViewModel(network: network, day: day, state: inProgress)
+        let load = Task { await daily.loadIfMissing(day: day, language: "sk") }
+        let view = reopened(daily: daily)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "daily.score") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "daily.close") }
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "daily.questions") }
+        }
+        hold.release()
+        await load.value
+        #expect(daily.state?.summary?.questions == Self.reviews)
+        let after = reopened(daily: daily)
+        try await ViewHosting.host(after) {
+            #expect(throws: Never.self) { try after.inspect().find(viewWithAccessibilityIdentifier: "daily.questions") }
+        }
+    }
+
+    /// WHY: a failed fetch (or an older server without the list) must not
+    /// strand the player: score and exit stay, and no empty card shows.
+    @Test("a failed state fetch keeps score and exit, no empty list")
+    func failedFetchKeepsExit() async throws {
+        let network = MockNetworkService()
+        network.setNetworkCondition(.offline, for: [.fetchDailyChallenge])
+        let daily = DailyChallengeViewModel(network: network, day: day, state: inProgress)
+        await daily.loadIfMissing(day: day, language: "sk")
+        #expect(daily.loadFailed)
+        let view = reopened(daily: daily)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "daily.score") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "daily.home") }
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "daily.questions") }
+        }
+    }
+
+    /// WHY: live builds meet both servers: the new list and an older one without it.
+    @Test("summary decodes with and without questions")
+    func decodesQuestions() throws {
+        let old = try JSONDecoder().decode(
+            DailySummary.self, from: Data(#"{"score":1,"total":5,"marks":[true],"players":1}"#.utf8)
+        )
+        #expect(old.questions == nil)
+        let json = #"{"score":1,"total":5,"marks":[true],"players":1,"questions":[{"question_id":"q","question":"Q?","answer":"A","explanation":"E","source_url":"https://x.org","knew":true}]}"#
+        let new = try JSONDecoder().decode(DailySummary.self, from: Data(json.utf8))
+        #expect(new.questions?.first?.sourceUrl == "https://x.org")
+        #expect(new.questions?.first?.knew == true)
+    }
 }

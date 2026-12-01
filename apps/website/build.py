@@ -43,7 +43,7 @@ STORE = {
     "sk": f"https://apps.apple.com/sk/app/trubbo/id{APP_STORE_ID}",
     "cs": f"https://apps.apple.com/cz/app/trubbo/id{APP_STORE_ID}",
 }
-# Cloudflare Web Analytics site token (#220): cookieless visit counter. Public (it sits in every page's source), not a secret.
+# Cloudflare Web Analytics site token (#220 — App Store marketing (ASO)): cookieless visit counter. Public (it sits in every page's source), not a secret.
 # While it is empty no script is emitted and the privacy policy keeps saying "no analytics". Setup: docs/setup/web-analytics.md
 CF_ANALYTICS_TOKEN = ""
 BETA = "https://testflight.apple.com/join/qvbqMh1k"
@@ -76,6 +76,18 @@ def beacon() -> str:
         return ""
     data = json.dumps({"token": CF_ANALYTICS_TOKEN})
     return f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{data}'></script>"
+
+
+def with_beacon_csp(page: str) -> str:
+    """Let the page's Content-Security-Policy meta tag allow the beacon (its script host and its reporting endpoint)."""
+    if not CF_ANALYTICS_TOKEN:
+        return page
+    script, connect = "https://static.cloudflareinsights.com", "https://cloudflareinsights.com"
+    if "script-src 'unsafe-inline'" in page:
+        page = page.replace("script-src 'unsafe-inline'", f"script-src 'unsafe-inline' {script}", 1)
+    else:
+        page = page.replace("style-src 'unsafe-inline';", f"style-src 'unsafe-inline'; script-src {script};", 1)
+    return page.replace("base-uri 'none'", f"connect-src {connect}; base-uri 'none'", 1)
 
 
 def load(lang: str) -> dict:
@@ -255,7 +267,7 @@ def render_legal(template: str, page: str, lang: str, strings: dict) -> str:
         "gen.body": body,
     }
     out = KEY.sub(lambda m: generated.get(m.group(1), m.group(0)), template)
-    return strings_pass(out, lang, strings, set())
+    return with_beacon_csp(strings_pass(out, lang, strings, set()))
 
 
 def write_topics(strings: dict, live: dict | None = None, only_fresh: bool = False) -> None:
@@ -270,7 +282,7 @@ def write_topics(strings: dict, live: dict | None = None, only_fresh: bool = Fal
         page = topics.render(shell, p, base, KEY)
         target = OUT / p["path"].strip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(strings_pass(page, lang, strings[lang], set()), "utf-8")
+        target.write_text(with_beacon_csp(strings_pass(page, lang, strings[lang], set())), "utf-8")
 
 
 def render(template: str, lang: str, strings: dict) -> str:
@@ -304,7 +316,7 @@ def render(template: str, lang: str, strings: dict) -> str:
     unused = set(strings) - used - {"suggest.text", "suggest.go"}
     if unused:
         raise KeyError(f"{lang}: unused strings {sorted(unused)}")
-    return page
+    return with_beacon_csp(page)
 
 
 def main() -> int:

@@ -21,6 +21,7 @@ Menej nastavení na Úvode. Hráč si pri každom novom hraní prejde krátke na
 | Úvod | Ostáva Kategória, Jazyk, Náročnosť. Pod nimi samostatná karta „Ako hráš“ (vzor „Pravidlá hry“ v Hre spolu), ťuk otvorí panel so zvyškom. |
 | Rýchla hra hlasom | Čas vyprší → otázka nesprávna, krátko správna odpoveď, ďalšia otázka. Žiadne „Premýšľaj ešte“ ani ponuka po tichu. Bez pauzy. Pri hre s vysvetlením pauza ostáva. |
 | Rýchla hra potichu | Výber z možností 5 s, písanie 15 s, od zobrazenia otázky. Bez pauzy. |
+| Denná výzva (12-01) | Pri „Rýchlo“ ide ako rýchla hra (odpočet, sama ďalej, bez pauzy), hlasom aj potichu; pri „S vysvetlením“ ostáva ako doteraz. „S deťmi“ rýchla nie je. |
 | Písomná hra | Klávesnica sa sama neotvorí; písanie otvorí existujúce tlačidlo „Napíš“. |
 | Hlas | Nastavenie je len písané. |
 

@@ -36,6 +36,8 @@ def _q(i, type_="text"):
         category=f"c{i}",
         difficulty="medium",
         language="en",
+        explanation=f"Because {i}.",
+        source_url=f"https://example.org/{i}",
     )
 
 
@@ -268,3 +270,31 @@ async def test_signing_in_mid_challenge_keeps_recording_the_live_session(
     await svc.finish(session)
     state = await svc.state("user-2", "en", DAY)
     assert state.status == "played" and state.summary.score == 5
+
+
+async def test_review_list_is_in_the_play_language_with_explanations(db_sessionmaker):
+    """#251: a Slovak player re-reads the questions in Slovak, with the
+    explanation that came with that translation, not the English one."""
+    retriever = FakeRetriever()
+
+    async def translations(ids, language, statuses=("approved",)):
+        return {
+            q: {
+                "question": f"Otazka {q}?",
+                "correct_answer": f"Odpoved {q}",
+                "explanation": f"Lebo {q}.",
+            }
+            for q in ids
+        }
+
+    retriever.get_translations = translations
+    svc = DailyChallengeService(db_sessionmaker, retriever)
+    ids = await _play_all(svc, "anon-sk", ["correct"] * 5, language="sk")
+    review = (await svc.state("anon-sk", "sk", DAY)).summary.questions
+    assert [r.question_id for r in review] == ids
+    first = review[0]
+    assert first.question == f"Otazka {ids[0]}?"
+    assert first.answer == f"Odpoved {ids[0]}"
+    assert first.explanation == f"Lebo {ids[0]}."
+    assert first.source_url.startswith("https://example.org/")
+    assert first.knew is True

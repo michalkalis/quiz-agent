@@ -41,7 +41,13 @@ from .rules import (
     is_spoken,
     knew,
 )
-from .schemas import CrowdStrip, DailyBestHit, DailyChallengeState, DailySummary
+from .schemas import (
+    CrowdStrip,
+    DailyBestHit,
+    DailyChallengeState,
+    DailyQuestionReview,
+    DailySummary,
+)
 from .selection import SET_SIZE, pick_daily_set
 
 logger = logging.getLogger(__name__)
@@ -362,7 +368,40 @@ class DailyChallengeService:
             )
             if crowded
             else None,
+            questions=await self._review(play.language, set_ids, answers),
         )
+
+    async def _review(
+        self, language: str, set_ids: List[str], answers: Dict[str, Optional[bool]]
+    ) -> List[DailyQuestionReview]:
+        """#251 the day's questions to re-read after finishing. Only called from
+        ``_summary``, which exists only for a finished play, so nothing leaks to
+        a player who has not played. A question gone from the store is skipped."""
+        translations = (
+            await self._retriever.get_translations(set_ids, language)
+            if language != "en"
+            else {}
+        )
+        review = []
+        for qid in set_ids:
+            question = await self._retriever.get(qid)
+            if question is None:
+                continue
+            text, answer = await self._display(question, language)
+            record = translations.get(qid) if question.language != language else None
+            review.append(
+                DailyQuestionReview(
+                    question_id=qid,
+                    question=text,
+                    answer=answer,
+                    explanation=(record or {}).get("explanation")
+                    if record is not None
+                    else question.explanation,
+                    source_url=question.source_url,
+                    knew=answers.get(qid),
+                )
+            )
+        return review
 
     async def _best_hit(
         self, play: DailyChallengePlay, known_ids: List[str], exclude: List[str]

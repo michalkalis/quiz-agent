@@ -31,11 +31,12 @@ extension QuizViewModel {
     /// #253.1: a silent quick game's time for a typed answer.
     static let quickTypedDeadline = 15
 
-    /// The quick game is on for this round. The daily challenge keeps its
-    /// result card (its crowd strip lives there); a family round (#236) keeps
-    /// it too, the explanation is the point there.
+    /// The quick game is on for this round. A family round (#236) keeps its
+    /// result card, the explanation is the point there. The daily challenge
+    /// follows the player's pace (founder 2026-12-01): its skips lose the
+    /// result card and crowd strip, its round end stays whole.
     var isQuickGame: Bool {
-        settings.quickGame && activeDaily == nil && !isFamilySession
+        settings.quickGame && !isFamilySession
     }
 
     /// Whether this evaluation is a skip the quick quiz answers with the note.
@@ -44,8 +45,8 @@ extension QuizViewModel {
     }
 
     /// #252 (founder 2026-11-27): "Quick game" shows only whether the answer
-    /// was right; "With explanations" adds the explanation and its source. The
-    /// daily challenge and a family round keep both, as for the skip above.
+    /// was right; "With explanations" adds the explanation and its source. A
+    /// family round keeps both, as for the skip above.
     var resultShowsExplanation: Bool {
         !isQuickGame
     }

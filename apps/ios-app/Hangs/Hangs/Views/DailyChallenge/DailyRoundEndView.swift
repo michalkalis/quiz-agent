@@ -30,6 +30,14 @@ struct DailyRoundEndView: View {
     private let round: DailyRound
     private let playerName: String
 
+    /// #251: this phone's round when it has one (it knows what was said),
+    /// otherwise the day's questions the server sends once played.
+    private var questionEntries: [RecapEntry] {
+        guard viewModel.recapEntries.isEmpty else { return viewModel.recapEntries }
+        let reviews = daily.state?.status == .played ? daily.state?.summary?.questions ?? [] : []
+        return reviews.enumerated().map { RecapEntry(number: $0.offset + 1, review: $0.element) }
+    }
+
     private enum Metrics {
         /// The score figure, as on the regular round end.
         static let figure: CGFloat = 64
@@ -99,13 +107,13 @@ struct DailyRoundEndView: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("daily.comparison")
                     }
-                    // #251: the round's questions with what the player said and
-                    // the right answer (this phone's round only: a challenge
-                    // played elsewhere has no list here).
-                    if !viewModel.recapEntries.isEmpty {
+                    // #251: the round's questions with the right answer: what
+                    // the player said when this phone just played it, else the
+                    // server's list (reopened later, after a restart).
+                    if !questionEntries.isEmpty {
                         HangsSectionLabel(text: "Questions")
                             .padding(.top, Theme.Hangs.Spacing.xs)
-                        RecapAnswerList(viewModel: viewModel)
+                        RecapAnswerList(viewModel: viewModel, entries: questionEntries)
                             .accessibilityIdentifier("daily.questions")
                     }
                     // The invite card is gone (#248.3): the top-bar Share icon

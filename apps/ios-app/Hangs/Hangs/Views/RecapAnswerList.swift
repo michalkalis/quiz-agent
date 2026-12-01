@@ -12,12 +12,15 @@ import SwiftUI
 
 struct RecapAnswerList: View {
     @ObservedObject var viewModel: QuizViewModel
+    /// #251: rows to show instead of the round's own (the daily challenge
+    /// reopened later lists the server's questions).
+    var entries: [RecapEntry]?
     @State private var expandedEntryId: Int?
     @State private var sourceSheet: RecapSource?
 
     var body: some View {
         VStack(spacing: 0) {
-            ForEach(Array(viewModel.recapEntries.enumerated()), id: \.element.id) { index, entry in
+            ForEach(Array((entries ?? viewModel.recapEntries).enumerated()), id: \.element.id) { index, entry in
                 if index > 0 {
                     Rectangle()
                         .fill(Theme.Hangs.Colors.hairline)

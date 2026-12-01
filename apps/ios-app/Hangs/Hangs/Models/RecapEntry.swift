@@ -58,6 +58,27 @@ struct RecapEntry: Identifiable, Equatable, Sendable {
     }
 }
 
+extension RecapEntry {
+    /// #251: a daily challenge question from the server, when this phone has no
+    /// answers of its own (reopened later, after a restart, or another phone).
+    /// The server keeps no answer text, so there is no "you said".
+    init(number: Int, review: DailyQuestionReview) {
+        id = number
+        questionText = review.question
+        category = ""
+        result = switch review.knew {
+        case true?: .correct
+        case false?: .incorrect
+        case nil: .skipped
+        }
+        userAnswerDisplay = nil
+        correctAnswerDisplay = review.answer
+        explanation = review.explanation?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
+        sourceUrl = review.sourceUrl
+        difficulty = ""
+    }
+}
+
 private extension String {
     var nilIfEmpty: String? { isEmpty ? nil : self }
 }

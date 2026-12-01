@@ -12,10 +12,10 @@ Slovenčina
 Класична гра
 З дітьми
 Хто грає
-Режим звуку
-Голосом
-Тихо
-Режим звуку
+Аудіорежим
+Увімкнений
+Вимкнений
+Аудіорежим
 # identifiers
 home.playStyle.sheet
 home.playStyle.done

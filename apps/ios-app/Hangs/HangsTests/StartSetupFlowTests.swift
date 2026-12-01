@@ -112,19 +112,23 @@ struct StartSetupFlowTests {
         #expect(flow.pick(StartSetupFlow.Who.multiplayer) == StartSetupFlow.Picks(who: .multiplayer, pace: nil, sound: nil))
     }
 
-    // WHY: a round with kids always explains its answers; the quick game does
-    // not apply to it, so the pace is not asked, also when the player goes
-    // back and changes to kids after answering the pace.
-    @Test("With kids: the pace is skipped, the sound is asked")
-    func kidsSkipPace() {
+    // WHY: the kids' questions are picked by age (founder 2026-12-01), so
+    // "With kids" asks it right away; a round with kids always explains its
+    // answers, so the pace is not asked, also when the player goes back and
+    // changes to kids after answering the pace.
+    @Test("With kids: the age next, the pace skipped, the sound asked")
+    func kidsAskAgeSkipPace() {
         var flow = flow()
         #expect(flow.pick(StartSetupFlow.Who.kids) == nil)
+        #expect(flow.step == .age)
+        #expect(flow.steps == [.who, .age, .sound])
+        #expect(flow.pick(FamilyBand.kids7to9) == nil)
         #expect(flow.step == .sound)
-        #expect(flow.steps == [.who, .sound])
         flow.goBack()
-        #expect(flow.step == .who)
-        #expect(flow.pick(StartSetupFlow.Who.kids) == nil)
-        #expect(flow.pick(StartSetupFlow.Sound.quiet) == StartSetupFlow.Picks(who: .kids, pace: nil, sound: .quiet))
+        #expect(flow.step == .age)
+        #expect(flow.band == .kids7to9, "going back keeps the age")
+        #expect(flow.pick(FamilyBand.kids4to6) == nil)
+        #expect(flow.pick(StartSetupFlow.Sound.quiet) == StartSetupFlow.Picks(who: .kids, pace: nil, sound: .quiet, band: .kids4to6))
 
         var changed = self.flow()
         _ = changed.pick(StartSetupFlow.Who.thisPhone)
@@ -132,8 +136,9 @@ struct StartSetupFlowTests {
         changed.goBack()
         changed.goBack()
         _ = changed.pick(StartSetupFlow.Who.kids)
-        #expect(changed.step == .sound)
-        #expect(changed.pick(StartSetupFlow.Sound.voice) == StartSetupFlow.Picks(who: .kids, pace: nil, sound: .voice))
+        #expect(changed.step == .age)
+        _ = changed.pick(FamilyBand.kids10to12)
+        #expect(changed.pick(StartSetupFlow.Sound.voice) == StartSetupFlow.Picks(who: .kids, pace: nil, sound: .voice, band: .kids10to12))
     }
 
     // WHY: without family mode and the game together there is one answer to
@@ -188,15 +193,17 @@ struct StartSetupFlowTests {
         #expect(!vm.settings.silentMode)
     }
 
-    // WHY: "With kids" must open Home in the family version; the first time,
-    // Home asks the age before it can.
-    @Test("with kids: Home in family mode, the age asked the first time")
+    // WHY: "With kids" must open Home in the family version with the age the
+    // setup asked, stored where Home's Vek keeps it, so Home asks nothing more.
+    @Test("with kids: Home in family mode with the setup's age")
     func kidsTurnFamilyOn() async {
         let store = MockPersistenceStore()
         let vm = makeViewModel(store: store)
         await vm.refreshFamilyTopics(enabled: true, language: "sk")
-        vm.applyStartSetup(.init(who: .kids, pace: nil, sound: .voice))
-        #expect(vm.showingFamilyBandSheet, "no age yet: Home must ask for it")
+        vm.applyStartSetup(.init(who: .kids, pace: nil, sound: .voice, band: .kids10to12))
+        #expect(vm.isFamilyModeOn)
+        #expect(vm.familySettings.band == .kids10to12)
+        #expect(!vm.showingFamilyBandSheet, "the setup already asked the age")
 
         store.familySettings = FamilySettings(isOn: false, band: .kids7to9)
         let known = makeViewModel(store: store)
@@ -271,11 +278,11 @@ struct StartSetupFlowTests {
     @Test("Home summary reads as one line in the screen's language")
     func homeSummaryText() throws {
         let text = HomePlayStyleCard.summaryText([.pace(.explained), .sound(.voice), .questions(8)])
-        #expect(try text.inspect().text().string(locale: Locale(identifier: "sk")) == "Na pohodu · Hlasom · 8 otázok")
-        #expect(try text.inspect().text().string(locale: Locale(identifier: "en")) == "Relaxed · By voice · 8 questions")
+        #expect(try text.inspect().text().string(locale: Locale(identifier: "sk")) == "Na pohodu · Audio zapnuté · 8 otázok")
+        #expect(try text.inspect().text().string(locale: Locale(identifier: "en")) == "Relaxed · Audio on · 8 questions")
         let timed = HomePlayStyleCard.summaryText([.pace(.fast), .sound(.quiet), .questions(8)])
-        #expect(try timed.inspect().text().string(locale: Locale(identifier: "cs")) == "Na čas · Potichu · 8 otázek")
+        #expect(try timed.inspect().text().string(locale: Locale(identifier: "cs")) == "Na čas · Audio vypnuté · 8 otázek")
         let kids = HomePlayStyleCard.summaryText([.kids, .sound(.quiet)])
-        #expect(try kids.inspect().text().string(locale: Locale(identifier: "cs")) == "S dětmi · Potichu")
+        #expect(try kids.inspect().text().string(locale: Locale(identifier: "cs")) == "S dětmi · Audio vypnuté")
     }
 }

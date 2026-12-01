@@ -4,8 +4,8 @@
 //
 //  #253: one answer of a start setup question, a title and the line under it
 //  that says what it means, and on some questions small tags for when it
-//  fits (founder 2026-12-01). Room for a picture on the left (style still
-//  open), none shipped yet. Drawn like the rows of the age sheet
+//  fits (founder 2026-12-01), and the option's illustration on the left
+//  (two-colour print, docs/design/illustrations/start-setup/). Drawn like the rows of the age sheet
 //  (`FamilyBandSheet`): a card with a check ring, the picked one outlined in
 //  ink with the ring filled.
 //
@@ -13,30 +13,55 @@
 import SwiftUI
 
 struct StartSetupOptionRow: View {
-    let title: LocalizedStringKey
-    let detail: LocalizedStringKey
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    let title: Text
+    let detail: Text
     var tags: [StartSetupTag] = []
-    /// The illustration on the left; nil until the founder picks a style.
+    /// The illustration on the left; decorative.
     var image: Image?
     let isSelected: Bool
     let action: () -> Void
+
+    init(
+        title: Text,
+        detail: Text,
+        tags: [StartSetupTag] = [],
+        image: Image? = nil,
+        isSelected: Bool,
+        action: @escaping () -> Void
+    ) {
+        self.title = title
+        self.detail = detail
+        self.tags = tags
+        self.image = image
+        self.isSelected = isSelected
+        self.action = action
+    }
+
+    init(
+        title: LocalizedStringKey,
+        detail: LocalizedStringKey,
+        tags: [StartSetupTag] = [],
+        image: Image? = nil,
+        isSelected: Bool,
+        action: @escaping () -> Void
+    ) {
+        self.init(title: Text(title), detail: Text(detail), tags: tags, image: image, isSelected: isSelected, action: action)
+    }
 
     var body: some View {
         // a11y-id: call-site
         Button(action: action) {
             HStack(spacing: Theme.Hangs.Spacing.md) {
-                if let image {
-                    image
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: Metrics.image, height: Metrics.image)
-                        .accessibilityHidden(true)
+                // At accessibility text sizes the words need the width.
+                if let image, !dynamicTypeSize.isAccessibilitySize {
+                    illustration(image)
                 }
                 VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
-                    Text(title)
+                    title
                         .font(.hangsLabel)
                         .foregroundStyle(Theme.Hangs.Colors.ink)
-                    Text(detail)
+                    detail
                         .font(.hangsBody)
                         .foregroundStyle(Theme.Hangs.Colors.muted)
                     if !tags.isEmpty { tagRow }
@@ -64,13 +89,19 @@ struct StartSetupOptionRow: View {
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
 
-    /// The tags in one row, stacked when a larger text size leaves no room.
+    /// The artwork has its own dark-mode version in the asset catalog.
+    private func illustration(_ image: Image) -> some View {
+        image
+            .resizable()
+            .scaledToFit()
+            .frame(width: Metrics.imageWidth, height: Metrics.imageHeight)
+            .accessibilityHidden(true)
+    }
+
+    /// The tags flow in a row and wrap to the next line (founder 2026-12-01).
     private var tagRow: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: Theme.Hangs.Spacing.xs) { tagViews }
-            VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) { tagViews }
-        }
-        .padding(.top, Theme.Hangs.Spacing.xxs)
+        FlowLayout(spacing: Theme.Hangs.Spacing.xs) { tagViews }
+            .padding(.top, Theme.Hangs.Spacing.xxs)
     }
 
     private var tagViews: some View {
@@ -104,8 +135,9 @@ struct StartSetupOptionRow: View {
         /// The age sheet's row height, check ring and outline.
         static let rowHeight: CGFloat = 80
         static let check: CGFloat = 24
-        /// The illustration slot, about the row's text height.
-        static let image: CGFloat = 48
+        /// The illustration slot: the artwork's 4:3 (96x72) at about 80 %.
+        static let imageWidth: CGFloat = 78
+        static let imageHeight: CGFloat = 58
         static let ringWidth: CGFloat = 2
         static let selectedBorder: CGFloat = 2
     }

@@ -15,7 +15,7 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         continueAfterFailure = false
     }
 
-    // MARK: RS-49a — Classic game → Timed → swipe back → Timed → Quietly → Home
+    // MARK: RS-49a — Classic game → Timed → swipe back → Timed → Audio off → Home
 
     // Regression guarded: the setup must stand before Home with nothing
     // picked, move on by itself after each tap, let a swipe go back with the
@@ -44,7 +44,7 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         // The card reads as one button: its title and the summary under it.
         let card = home.playStyleCard
         XCTAssertTrue(card.waitForExistence(timeout: 3), "RS-49a: no How you play card")
-        XCTAssertTrue(card.label.contains("Timed · Quietly"), "RS-49a: Home does not play the picks: \(card.label)")
+        XCTAssertTrue(card.label.contains("Timed · Audio off"), "RS-49a: Home does not play the picks: \(card.label)")
         RSFlow.assertAlive(app, "RS-49a")
     }
 
@@ -61,5 +61,30 @@ final nonisolated class RSStartSetupTests: XCTestCase {
 
         XCTAssertTrue(app.buttons["room.host"].waitForExistence(timeout: 10), "RS-49b: Together did not open after Multiplayer")
         RSFlow.assertAlive(app, "RS-49b")
+    }
+
+    // MARK: RS-49c — With kids → age → swipe back → sound → Home with kids
+
+    // Regression guarded: "With kids" asks the kids' age as its own step
+    // (founder 2026-12-01), a swipe goes back to it with the age kept, and
+    // Home opens in the family version without asking the age again.
+    @MainActor
+    func testRS49cKidsAskTheAge() {
+        let app = RSFlow.launch(["--ui-test-start-setup", "--app-config-family"])
+        let setup = StartSetupPage(app: app)
+        XCTAssertTrue(setup.root.waitForExistence(timeout: 10), "RS-49c: no start setup at launch")
+        setup.answer("who.kids", scenario: "RS-49c")
+        setup.answer("age.kids_7_9", scenario: "RS-49c")
+        XCTAssertTrue(setup.option("sound.voice").waitForExistence(timeout: 3), "RS-49c: the age did not move on")
+        let age = setup.option("age.kids_7_9")
+        XCTAssertTrue(setup.swipeBack(until: age), "RS-49c: a swipe did not go back to the age")
+        XCTAssertTrue(age.isSelected, "RS-49c: the age was lost going back")
+        age.tap()
+        setup.answer("sound.quiet", scenario: "RS-49c")
+
+        let home = HomePage(app: app)
+        XCTAssertTrue(home.startFamilyButton.waitForExistence(timeout: 10), "RS-49c: Home is not in the family version")
+        XCTAssertFalse(home.familyBand("kids_7_9").exists, "RS-49c: Home asked the age again")
+        RSFlow.assertAlive(app, "RS-49c")
     }
 }

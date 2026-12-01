@@ -4,8 +4,8 @@
 //
 //  #253 — the start setup before Home: "Who's playing?" with all three
 //  answers and nothing picked, the pace swiped back to with "Timed" still
-//  picked (the selected row), the sound as the last question, the sound after
-//  "With kids" (two steps), and the Home "How you play" sheet, solo and with
+//  picked (the selected row), the sound as the last question, the kids' age
+//  after "With kids" and the sound after it (three steps), and the Home "How you play" sheet, solo and with
 //  kids.
 //
 
@@ -29,9 +29,14 @@ extension AppScreen {
                 _ = flow.pick(StartSetupFlow.Who.thisPhone)
                 _ = flow.pick(StartSetupFlow.Pace.explained)
             }
+        case .setupKidsAge:
+            Self.setup { flow in
+                _ = flow.pick(StartSetupFlow.Who.kids)
+            }
         case .setupKidsSound:
             Self.setup { flow in
                 _ = flow.pick(StartSetupFlow.Who.kids)
+                _ = flow.pick(FamilyBand.kids7to9)
             }
         case .homePlayStyleSheet:
             Self.sheet(withKids: false)

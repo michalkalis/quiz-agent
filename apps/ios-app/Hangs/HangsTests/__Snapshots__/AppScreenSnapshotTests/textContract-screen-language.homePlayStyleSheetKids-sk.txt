@@ -12,10 +12,10 @@ Kto hrá
 Klasická hra
 S deťmi
 Kto hrá
-Režim zvuku
-Hlasom
-Potichu
-Režim zvuku
+Audio režim
+Zapnutý
+Vypnutý
+Audio režim
 # identifiers
 home.playStyle.sheet
 home.playStyle.done

@@ -54,7 +54,8 @@ extension QuizViewModel {
         guard picks.who != .multiplayer else { return }
         if let pace = picks.pace { settings.quickGame = pace == .fast }
         if let sound = picks.sound { settings.silentMode = sound == .quiet }
-        // The first time with kids asks for the age on Home.
+        // The setup asked the kids' age: the same storage as Home's Vek.
+        if let band = picks.band { selectFamilyBand(band) }
         setFamilyMode(picks.who == .kids)
         refreshCommandWindow()
     }

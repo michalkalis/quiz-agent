@@ -12,10 +12,10 @@ Who's playing
 Classic game
 With kids
 Who's playing
-Sound mode
-By voice
-Quietly
-Sound mode
+Audio mode
+On
+Off
+Audio mode
 # identifiers
 home.playStyle.sheet
 home.playStyle.done

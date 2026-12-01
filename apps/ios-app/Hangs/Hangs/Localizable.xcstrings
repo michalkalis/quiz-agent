@@ -3103,6 +3103,151 @@
         }
       }
     },
+    "Audio mode" : {
+      "comment" : "#253 start setup step 3 title and the How you play sheet row (founder 2026-12-01)",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio režim"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio mode"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio režim"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аудіорежим"
+          }
+        }
+      }
+    },
+    "Audio mode: off" : {
+      "comment" : "#253 Audio mode switched off (setup option and sheet segment); agrees with režim",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vypnutý"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vypnutý"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вимкнений"
+          }
+        }
+      }
+    },
+    "Audio mode: on" : {
+      "comment" : "#253 Audio mode switched on (setup option and sheet segment); agrees with režim",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapnutý"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapnutý"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увімкнений"
+          }
+        }
+      }
+    },
+    "Audio off" : {
+      "comment" : "#253 Home How you play card summary: audio mode off",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio vypnuté"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio off"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio vypnuté"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аудіо вимкнено"
+          }
+        }
+      }
+    },
+    "Audio on" : {
+      "comment" : "#253 Home How you play card summary: audio mode on",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio zapnuté"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio on"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio zapnuté"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аудіо увімкнено"
+          }
+        }
+      }
+    },
     "Audio route" : {
       "localizations" : {
         "cs" : {
@@ -5664,6 +5809,35 @@
         }
       }
     },
+    "Easier questions and topics kids enjoy." : {
+      "comment" : "#253 start setup: what With kids means (founder 2026-12-01)",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lehčí otázky a témata, která baví děti."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Easier questions and topics kids enjoy."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ľahšie otázky a témy, ktoré bavia deti."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Легші питання й теми, які цікаві дітям."
+          }
+        }
+      }
+    },
     "Easy difficulty" : {
       "comment" : "Home How you play card: difficulty in the summary",
       "localizations" : {
@@ -6074,6 +6248,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Як гратимеш?"
+          }
+        }
+      }
+    },
+    "How old are the kids?" : {
+      "comment" : "#253 start setup: the step after With kids, the kids' age (working title, founder 2026-12-01)",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolik je dětem let?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How old are the kids?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koľko rokov majú deti?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скільки років дітям?"
           }
         }
       }
@@ -7151,6 +7354,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Одразу після вердикту"
+          }
+        }
+      }
+    },
+    "The app reads the questions and you answer by voice, hands free. You can still pick or type an answer." : {
+      "comment" : "#253 start setup: what Audio mode on means (tap and type stay available)",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appka čte otázky a odpovíš hlasem, bez rukou. Vybrat nebo napsat odpověď můžeš i tak."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app reads the questions and you answer by voice, hands free. You can still pick or type an answer."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appka číta otázky a odpovieš hlasom, bez rúk. Vybrať alebo napísať odpoveď môžeš aj tak."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Застосунок читає питання, а ти відповідаєш голосом, без рук. Обрати чи написати відповідь можна й так."
+          }
+        }
+      }
+    },
+    "The app stays silent. You read the question and pick or type the answer." : {
+      "comment" : "#253 start setup: what Audio mode off means",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appka je potichu. Otázku si přečteš a odpověď vybereš nebo napíšeš."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app stays silent. You read the question and pick or type the answer."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appka je ticho. Otázku si prečítaš a odpoveď vyberieš alebo napíšeš."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Застосунок мовчить. Прочитаєш питання й обереш або напишеш відповідь."
           }
         }
       }

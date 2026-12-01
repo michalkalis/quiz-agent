@@ -30,9 +30,10 @@ Menej nastavení na Úvode. Hráč si pri každom novom hraní prejde krátke na
 Texty boli nejasné, nadpisy opakovali názvy volieb, nedalo sa vrátiť a samý text bol únavný. Tabuľka textov nižšie platí len pre 11-30.
 
 - **Ovládanie:** tri obrazovky ostávajú; ťuk na voľbu ju vyberie a sám posunie ďalej (na poslednej dokončí), tlačidlo Ďalej/Hotovo zmizne. Potiahnutie späť = cesta späť (predchádzajúca voľba ostáva označená), dopredu len po už zodpovedaný krok. Bodky ostávajú, nič predvyplnené, bez zavretia. Reduce Motion bez posunu; VoiceOver má akciu „Späť“.
-- **Texty (sk schválené):** Kto hrá? · „Klasická hra“ / Jeden telefón pre teba aj pre celú partiu. · S deťmi · Multiplayer. „Ako si zahráš?“ · „Na čas“ / Na odpoveď máš pár sekúnd, potom ide ďalšia otázka. · „Na pohodu“ / Po každej odpovedi sa dozvieš, prečo je to tak. „Môžeš teraz hovoriť nahlas?“ · „Áno, hlasom“ / Otázku počuješ a odpovieš nahlas. · „Nie, potichu“ / Otázku si prečítaš a odpoveď vyberieš alebo napíšeš.
+- **Texty (sk schválené):** Kto hrá? · „Klasická hra“ / Jeden telefón pre teba aj pre celú partiu. · S deťmi · Multiplayer. „Ako si zahráš?“ · „Na čas“ / Na odpoveď máš pár sekúnd, potom ide ďalšia otázka. · „Na pohodu“ / Po každej odpovedi sa dozvieš, prečo je to tak. „Audio režim“ · „Zapnutý“ / Appka číta otázky a odpovieš hlasom, bez rúk. Vybrať alebo napísať odpoveď môžeš aj tak. · „Vypnutý“ / Appka je ticho. Otázku si prečítaš a odpoveď vyberieš alebo napíšeš. (12-01; pri zapnutom sa dá ťukať aj písať, overené v kóde.) S deťmi / Ľahšie otázky a témy, ktoré bavia deti. Panel „Audio režim“ Zapnutý/Vypnutý, karta „Audio zapnuté/vypnuté“.
 - **Štítky „kedy sa hodí“** len v krokoch 1 a 3 (v kroku 2 pôsobili násilne): Klasická hra „V aute“, „S partiou pri stole“; S deťmi „Doma na gauči“, „V aute“; Multiplayer „V jednej izbe“, „Aj na diaľku“; Áno, hlasom „V aute“, „Pri varení“, „Na prechádzke“; Nie, potichu „V MHD“, „Keď ostatní spia“.
 - **Obrázky:** každá voľba dostane neskôr ilustráciu vľavo (štýl sa vyberá, nie systémové ikony); riadok na ňu má miesto, zatiaľ žiadna.
+- **Štýl ilustrácií (12-01):** dvojfarebná tlač, každá voľba vlastnou farbou appky + tmavomodrý dotlač; Apple systémové ikony a emoji sady founder zamietol. Zdroje v `docs/design/illustrations/start-setup/`; v tmavom režime vlastné tmavé verzie (bez dlaždice, 12-01). Štítky tečú v riadku a zalomia sa (12-01).
 - **Úvod:** panel a karta „Ako hráš“ používajú rovnaké názvy (Klasická hra / S deťmi, Na čas / Na pohodu, Hlasom / Potichu). Denná výzva na Úvode ako jeden kompaktný riadok; Jazyk a Náročnosť sa presúvajú do panela „Ako hráš“ (druhý PR).
 
 ## Texty (sk · cs · en, po dvoch nezávislých kontrolách podľa `docs/design/copy-style.md`)
@@ -58,7 +59,8 @@ Ukrajinčina (beta): preložiť podľa pravidiel 21 až 26 v `copy-style.md`, pr
 
 - **Krok 1:** „S deťmi“ len keď je rodinný režim dostupný, „Multiplayer“ len keď je Hra spolu zapnutá; inak menej volieb (ak ostane jediná voľba, krok sa vynechá).
 - **Multiplayer:** kroky 2 a 3 sa preskočia, otvorí sa karta Spolu (pravidlá nastaví hostiteľ ako doteraz).
-- **S deťmi:** krok 2 sa preskočí (rýchla hra pre rodinné kolá neplatí), krok 3 sa spýta; Úvod v rodinnom režime.
+- **S deťmi:** hneď po ňom krok „Koľko rokov majú deti?“ (pracovný názov; vekové skupiny a uloženie ako Vek na Úvode, 12-01), krok 2 sa preskočí (rýchla hra pre rodinné kolá neplatí), krok 3 sa spýta; Úvod v rodinnom režime s vybraným vekom.
+- **Multiplayer:** Hra spolu tempo ani zvuk z nastavenia neberie (pravidlá dáva hostiteľ v lobby), preto nastavenie hneď končí a otvorí kartu Hra spolu.
 - **Prepínač „Kvíz | S deťmi“ z Úvodu zmizne**; „Kto hrá“ (Tento telefón / S deťmi) je aj v paneli „Ako hráš“, aby sa dalo prepnúť bez čakania.
 - **Panel „Ako hráš“:** Kto hrá, Herný režim (Rýchlo / S vysvetlením), Režim zvuku (Hlasom / Potichu), Počet otázok. Rovnaké slová ako v nastavení.
 - **Bez nastavenia:** otvorenie odkazu na kvíz od kamaráta, CarPlay, prvé spustenie (najprv existujúci úvod s mikrofónom, potom nastavenie).

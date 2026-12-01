@@ -53,9 +53,9 @@ struct HomePlayStyleSheet: View {
                         Text("Relaxed").tag(false)
                     }
                 }
-                choice("Sound mode", selection: $silentMode, identifier: "home.playStyle.sound") {
-                    Text("By voice").tag(false)
-                    Text("Quietly").tag(true)
+                choice("Audio mode", selection: $silentMode, identifier: "home.playStyle.sound") {
+                    Text("Audio mode: on").tag(false)
+                    Text("Audio mode: off").tag(true)
                 }
                 if !playsWithKids {
                     choice("Number of questions", selection: $questionCount, identifier: "home.playStyle.questions") {

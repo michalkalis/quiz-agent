@@ -2,38 +2,40 @@
 trubbo
 Who's playing?
 Back
+setup-classic
 Classic game
 One phone for you or the whole group.
 In the car
 With friends at the table
-In the car
-With friends at the table
+setup-kids
 With kids
-You answer, the kids guess along with you.
+Easier questions and topics kids enjoy.
 On the couch at home
 In the car
-On the couch at home
-In the car
+setup-multiplayer
 Multiplayer
 Everyone answers on their own phone.
 In one room
 Even from afar
-In one room
-Even from afar
-Can you speak out loud right now?
+How old are the kids?
 Back
-Yes, by voice
-You hear the question and answer out loud.
+4–6
+Yes, no or one of two
+7–9
+Short questions, answer by voice
+10–12
+Longer questions, answer by voice
+Audio mode
+Back
+setup-voice
+On
+The app reads the questions and you answer by voice, hands free. You can still pick or type an answer.
 In the car
 While cooking
 On a walk
-In the car
-While cooking
-On a walk
-No, quietly
-You read the question and pick or type the answer.
-On public transport
-When others are asleep
+setup-quiet
+Off
+The app stays silent. You read the question and pick or type the answer.
 On public transport
 When others are asleep
 # identifiers
@@ -43,6 +45,11 @@ setup.back
 setup.who.this_phone
 setup.who.kids
 setup.who.multiplayer
+setup.age
+setup.back
+setup.age.kids_4_6
+setup.age.kids_7_9
+setup.age.kids_10_12
 setup.sound
 setup.back
 setup.sound.voice

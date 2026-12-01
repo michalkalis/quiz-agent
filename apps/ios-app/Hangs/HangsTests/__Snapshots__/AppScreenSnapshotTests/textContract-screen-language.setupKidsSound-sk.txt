@@ -2,38 +2,40 @@
 trubbo
 Kto hrá?
 Späť
+setup-classic
 Klasická hra
 Jeden telefón pre teba aj pre celú partiu.
 V aute
 S partiou pri stole
-V aute
-S partiou pri stole
+setup-kids
 S deťmi
-Odpovedáš ty, deti hádajú s tebou.
+Ľahšie otázky a témy, ktoré bavia deti.
 Doma na gauči
 V aute
-Doma na gauči
-V aute
+setup-multiplayer
 Multiplayer
 Každý odpovedá na svojom telefóne.
 V jednej izbe
 Aj na diaľku
-V jednej izbe
-Aj na diaľku
-Môžeš teraz hovoriť nahlas?
+Koľko rokov majú deti?
 Späť
-Áno, hlasom
-Otázku počuješ a odpovieš nahlas.
+4–6
+Áno, nie alebo jedna z dvoch
+7–9
+Krátke otázky, odpoveď hlasom
+10–12
+Dlhšie otázky, odpoveď hlasom
+Audio režim
+Späť
+setup-voice
+Zapnutý
+Appka číta otázky a odpovieš hlasom, bez rúk. Vybrať alebo napísať odpoveď môžeš aj tak.
 V aute
 Pri varení
 Na prechádzke
-V aute
-Pri varení
-Na prechádzke
-Nie, potichu
-Otázku si prečítaš a odpoveď vyberieš alebo napíšeš.
-V MHD
-Keď ostatní spia
+setup-quiet
+Vypnutý
+Appka je ticho. Otázku si prečítaš a odpoveď vyberieš alebo napíšeš.
 V MHD
 Keď ostatní spia
 # identifiers
@@ -43,6 +45,11 @@ setup.back
 setup.who.this_phone
 setup.who.kids
 setup.who.multiplayer
+setup.age
+setup.back
+setup.age.kids_4_6
+setup.age.kids_7_9
+setup.age.kids_10_12
 setup.sound
 setup.back
 setup.sound.voice

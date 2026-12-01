@@ -2,11 +2,13 @@
 //  StartSetupFlow.swift
 //  Hangs
 //
-//  #253 — the start setup before playing (founder 2026-11-29/30): three
-//  questions, one per screen, nothing picked in advance, Next only after a
-//  pick, no way to close or skip it. "Who's playing?" decides how many of the
-//  other two are asked: together goes straight to the Together tab, kids skip
-//  the pace (a family round has no quick game).
+//  #253 — the start setup before playing (founder 2026-11-29/30, 2026-12-01):
+//  three questions, one per screen, nothing picked in advance, no way to
+//  close or skip it. A tap on an answer moves on by itself; a swipe goes back
+//  to an earlier question, and forward only as far as the questions already
+//  answered allow. "Who's playing?" decides how many of the other two are
+//  asked: together goes straight to the Together tab, kids skip the pace (a
+//  family round has no quick game).
 //
 
 import Foundation
@@ -71,8 +73,14 @@ struct StartSetupFlow: Equatable {
 
     var stepIndex: Int { steps.firstIndex(of: step) ?? 0 }
 
-    /// Next / Done is enabled once the question on screen has an answer.
-    var canContinue: Bool {
+    /// A swipe back has an earlier question to show.
+    var canGoBack: Bool { stepIndex > 0 }
+
+    /// A swipe forward is only for a question the player already reached:
+    /// the one on screen is answered and the branch has one after it.
+    var canGoForward: Bool { stepIndex + 1 < reachableSteps.count }
+
+    func isAnswered(_ step: Step) -> Bool {
         switch step {
         case .who: who.map(whoOptions.contains) ?? false
         case .pace: pace != nil
@@ -80,40 +88,59 @@ struct StartSetupFlow: Equatable {
         }
     }
 
-    /// The button reads Done on the last question of the branch.
-    var isLastStep: Bool { step == steps.last }
-
-    mutating func pick(_ who: Who) {
+    /// A tap on an answer: picks it and moves on, or returns the answers when
+    /// it was the branch's last question.
+    mutating func pick(_ who: Who) -> Picks? {
         self.who = who
+        return advance()
     }
 
-    mutating func pick(_ pace: Pace) {
+    mutating func pick(_ pace: Pace) -> Picks? {
         self.pace = pace
+        if who == nil { who = .thisPhone }
+        return advance()
     }
 
-    mutating func pick(_ sound: Sound) {
+    mutating func pick(_ sound: Sound) -> Picks? {
         self.sound = sound
+        return advance()
     }
 
-    /// Next or Done: moves to the branch's next question, or returns the
-    /// answers when this was the last one.
-    mutating func advance() -> Picks? {
-        guard canContinue else { return nil }
-        switch step {
-        case .who:
-            switch who {
-            case .multiplayer: return Picks(who: .multiplayer, pace: nil, sound: nil)
-            case .kids: askedStep = .sound
-            case .thisPhone, nil: askedStep = .pace
-            }
-            return nil
-        case .pace:
-            if who == nil { who = .thisPhone }
-            askedStep = .sound
-            return nil
-        case .sound:
+    /// The pages a swipe can reach: every question up to the first one
+    /// without an answer, the one on screen at least.
+    var reachableSteps: [Step] {
+        var reachable: [Step] = []
+        for step in steps {
+            reachable.append(step)
+            if !isAnswered(step) { break }
+        }
+        return reachable.count > stepIndex ? reachable : Array(steps.prefix(stepIndex + 1))
+    }
+
+    /// A swipe landed on a page; only a reachable one counts.
+    mutating func show(_ step: Step) {
+        guard reachableSteps.contains(step) else { return }
+        askedStep = step
+    }
+
+    mutating func goBack() {
+        guard canGoBack else { return }
+        askedStep = steps[stepIndex - 1]
+    }
+
+    mutating func goForward() {
+        guard canGoForward else { return }
+        askedStep = steps[stepIndex + 1]
+    }
+
+    private mutating func advance() -> Picks? {
+        guard isAnswered(step) else { return nil }
+        if step == steps.last {
             let resolved = who ?? .thisPhone
+            if resolved == .multiplayer { return Picks(who: .multiplayer, pace: nil, sound: nil) }
             return Picks(who: resolved, pace: resolved == .kids ? nil : pace, sound: sound)
         }
+        askedStep = steps[stepIndex + 1]
+        return nil
     }
 }

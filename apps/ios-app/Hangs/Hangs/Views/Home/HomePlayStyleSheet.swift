@@ -26,14 +26,14 @@ struct HomePlayStyleSheet: View {
                 header
                 if let withKids {
                     choice("Who's playing", selection: withKids, identifier: "home.playStyle.who") {
-                        Text("This phone").tag(false)
+                        Text("Classic game").tag(false)
                         Text("With kids").tag(true)
                     }
                 }
                 if withKids?.wrappedValue != true {
                     choice("Game mode", selection: $quickGame, identifier: "home.playStyle.pace") {
-                        Text("Fast").tag(true)
-                        Text("With explanations").tag(false)
+                        Text("Timed").tag(true)
+                        Text("Relaxed").tag(false)
                     }
                 }
                 choice("Sound mode", selection: $silentMode, identifier: "home.playStyle.sound") {

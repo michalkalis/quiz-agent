@@ -1,13 +1,24 @@
 # texts
 trubbo
 Kto hrá?
-Tento telefón
-Hráš ty, pokojne aj s ľuďmi okolo
+Klasická hra
+Jeden telefón pre teba aj pre celú partiu.
+V aute
+S partiou pri stole
+V aute
+S partiou pri stole
 S deťmi
 Odpovedáš ty, deti hádajú s tebou.
+Doma na gauči
+V aute
+Doma na gauči
+V aute
 Multiplayer
 Každý odpovedá na svojom telefóne.
-Ďalej
+V jednej izbe
+Aj na diaľku
+V jednej izbe
+Aj na diaľku
 # identifiers
 setup.root
 setup.who
@@ -15,4 +26,3 @@ setup.who.this_phone
 setup.who.kids
 setup.who.multiplayer
 setup.steps
-setup.next

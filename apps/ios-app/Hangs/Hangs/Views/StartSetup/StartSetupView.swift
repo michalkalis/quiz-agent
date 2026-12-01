@@ -2,11 +2,12 @@
 //  StartSetupView.swift
 //  Hangs
 //
-//  #253 — the start setup before Home (founder 2026-11-29/30, texts after two
-//  copy reviews in docs/issues/issue-253-start-setup-and-quick-timing.md):
-//  one question per screen, nothing picked in advance, Next only after a
-//  pick, no close and no skip. Calm like the onboarding: the brand row, the
-//  question, its answers, the step dots and one button.
+//  #253 — the start setup before Home (founder 2026-11-29/30, reworked
+//  2026-12-01, see docs/issues/issue-253-start-setup-and-quick-timing.md):
+//  one question per screen, nothing picked in advance, no close and no skip.
+//  A tap on an answer slides to the next question (the last one finishes);
+//  a swipe goes back, and forward only to a question already reached.
+//  VoiceOver goes back through the question's "Back" action.
 //
 
 import SwiftUI
@@ -35,27 +36,34 @@ struct StartSetupView: View {
     var body: some View {
         VStack(spacing: 0) {
             HangsBrandRow()
-            ScrollView {
-                question
-                    .padding(.horizontal, Theme.Hangs.Spacing.md)
-                    .padding(.vertical, Theme.Hangs.Spacing.lg)
+            // The pager holds only the reachable questions, so a swipe can go
+            // back to any of them and never past one without an answer.
+            TabView(selection: Binding(get: { flow.step }, set: show)) {
+                ForEach(flow.reachableSteps, id: \.self) { step in
+                    ScrollView {
+                        page(step)
+                            .padding(.horizontal, Theme.Hangs.Spacing.md)
+                            .padding(.vertical, Theme.Hangs.Spacing.lg)
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                    .scrollIndicators(.hidden)
+                    .tag(step)
+                }
             }
-            .scrollBounceBehavior(.basedOnSize)
-            .scrollIndicators(.hidden)
-            bottomControls
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            pageDots
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.Hangs.Colors.bg.ignoresSafeArea())
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: flow.step)
         .onChange(of: whoOptions) { _, options in flow.whoOptions = options }
-        // A container of its own, so the id does not cover the button's.
+        // A container of its own, so the id does not cover the rows' ids.
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("setup.root")
     }
 
     @ViewBuilder
-    private var question: some View {
-        switch flow.step {
+    private func page(_ step: StartSetupFlow.Step) -> some View {
+        switch step {
         case .who: whoStep
         case .pace: paceStep
         case .sound: soundStep
@@ -65,44 +73,47 @@ struct StartSetupView: View {
     private var whoStep: some View {
         step("Who's playing?", identifier: "setup.who") {
             ForEach(flow.whoOptions, id: \.self) { who in
-                StartSetupOptionRow(title: who.title, detail: who.detail, isSelected: flow.who == who) {
-                    flow.pick(who)
+                StartSetupOptionRow(title: who.title, detail: who.detail, tags: who.tags, isSelected: flow.who == who) {
+                    move { $0.pick(who) }
                 }
                 .accessibilityIdentifier("setup.who.\(who.rawValue)")
             }
         }
     }
 
+    /// No tags here: the founder found them forced on this question.
     private var paceStep: some View {
-        step("Fast or with explanations?", identifier: "setup.pace") {
+        step("How do you want to play?", identifier: "setup.pace") {
             StartSetupOptionRow(
-                title: "Fast",
-                detail: "Question after question, score at the end",
+                title: "Timed",
+                detail: "You get a few seconds to answer, then the next question comes.",
                 isSelected: flow.pace == .fast
-            ) { flow.pick(StartSetupFlow.Pace.fast) }
+            ) { move { $0.pick(StartSetupFlow.Pace.fast) } }
                 .accessibilityIdentifier("setup.pace.fast")
             StartSetupOptionRow(
-                title: "With explanations",
-                detail: "After each question you learn why",
+                title: "Relaxed",
+                detail: "After each answer you find out why.",
                 isSelected: flow.pace == .explained
-            ) { flow.pick(StartSetupFlow.Pace.explained) }
+            ) { move { $0.pick(StartSetupFlow.Pace.explained) } }
                 .accessibilityIdentifier("setup.pace.explained")
         }
     }
 
     private var soundStep: some View {
-        step("By voice or quietly?", identifier: "setup.sound") {
+        step("Can you speak out loud right now?", identifier: "setup.sound") {
             StartSetupOptionRow(
-                title: "By voice",
-                detail: "You listen and answer out loud",
+                title: "Yes, by voice",
+                detail: "You hear the question and answer out loud.",
+                tags: ["In the car", "While cooking", "On a walk"],
                 isSelected: flow.sound == .voice
-            ) { flow.pick(StartSetupFlow.Sound.voice) }
+            ) { move { $0.pick(StartSetupFlow.Sound.voice) } }
                 .accessibilityIdentifier("setup.sound.voice")
             StartSetupOptionRow(
-                title: "Quietly",
-                detail: "You read and type, no sound",
+                title: "No, quietly",
+                detail: "You read the question and pick or type the answer.",
+                tags: ["On public transport", "When others are asleep"],
                 isSelected: flow.sound == .quiet
-            ) { flow.pick(StartSetupFlow.Sound.quiet) }
+            ) { move { $0.pick(StartSetupFlow.Sound.quiet) } }
                 .accessibilityIdentifier("setup.sound.quiet")
         }
     }
@@ -119,6 +130,12 @@ struct StartSetupView: View {
                 .hangsHeadlineFit()
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityActions {
+                    if flow.canGoBack {
+                        Button("Back", action: goBack)
+                            .accessibilityIdentifier("setup.back")
+                    }
+                }
                 .padding(.bottom, Theme.Hangs.Spacing.xs)
             options()
         }
@@ -126,36 +143,47 @@ struct StartSetupView: View {
         .accessibilityIdentifier(identifier)
     }
 
-    private var bottomControls: some View {
-        VStack(spacing: Theme.Hangs.Spacing.sm) {
-            if flow.steps.count > 1 {
-                HangsPageIndicator(
-                    pageCount: flow.steps.count,
-                    currentPage: flow.stepIndex,
-                    activeColor: Theme.Hangs.Colors.ink,
-                    inactiveColor: Theme.Hangs.Colors.track
-                )
-                .accessibilityIdentifier("setup.steps")
-            }
-            HangsPrimaryButton(title: flow.isLastStep ? "Done" : "Next") {
-                advance()
-            }
-            .disabled(!flow.canContinue)
-            .accessibilityIdentifier("setup.next")
+    @ViewBuilder
+    private var pageDots: some View {
+        if flow.steps.count > 1 {
+            HangsPageIndicator(
+                pageCount: flow.steps.count,
+                currentPage: flow.stepIndex,
+                activeColor: Theme.Hangs.Colors.ink,
+                inactiveColor: Theme.Hangs.Colors.track
+            )
+            .accessibilityIdentifier("setup.steps")
+            .padding(.vertical, Theme.Hangs.Spacing.md)
         }
-        .padding(.horizontal, Theme.Hangs.Spacing.md)
-        .padding(.bottom, Theme.Hangs.Spacing.sm)
     }
 
-    private func advance() {
-        if let picks = flow.advance() { onFinish(picks) }
+    /// The pager slides to a new page; with Reduce Motion it just changes.
+    private var stepAnimation: Animation? {
+        reduceMotion ? nil : .easeInOut(duration: 0.3)
+    }
+
+    /// A tap on an answer: the flow picks it and slides on, or finishes.
+    private func move(_ change: (inout StartSetupFlow) -> StartSetupFlow.Picks?) {
+        var next = flow
+        let picks = change(&next)
+        withAnimation(stepAnimation) { flow = next }
+        if let picks { onFinish(picks) }
+    }
+
+    private func show(_ step: StartSetupFlow.Step) {
+        flow.show(step)
+    }
+
+    /// VoiceOver's way back (the swipe is the pager's own).
+    private func goBack() {
+        withAnimation(stepAnimation) { flow.goBack() }
     }
 }
 
 private extension StartSetupFlow.Who {
     var title: LocalizedStringKey {
         switch self {
-        case .thisPhone: "This phone"
+        case .thisPhone: "Classic game"
         case .kids: "With kids"
         case .multiplayer: "Multiplayer"
         }
@@ -163,9 +191,18 @@ private extension StartSetupFlow.Who {
 
     var detail: LocalizedStringKey {
         switch self {
-        case .thisPhone: "You play, with people around if you like"
+        case .thisPhone: "One phone for you or the whole group."
         case .kids: "You answer, the kids guess along with you."
         case .multiplayer: "Everyone answers on their own phone."
+        }
+    }
+
+    /// When it fits (founder 2026-12-01).
+    var tags: [LocalizedStringKey] {
+        switch self {
+        case .thisPhone: ["In the car", "With friends at the table"]
+        case .kids: ["On the couch at home", "In the car"]
+        case .multiplayer: ["In one room", "Even from afar"]
         }
     }
 }

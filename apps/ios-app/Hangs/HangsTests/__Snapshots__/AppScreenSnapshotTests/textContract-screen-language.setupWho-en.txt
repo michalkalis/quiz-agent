@@ -1,13 +1,24 @@
 # texts
 trubbo
 Who's playing?
-This phone
-You play, with people around if you like
+Classic game
+One phone for you or the whole group.
+In the car
+With friends at the table
+In the car
+With friends at the table
 With kids
 You answer, the kids guess along with you.
+On the couch at home
+In the car
+On the couch at home
+In the car
 Multiplayer
 Everyone answers on their own phone.
-Next
+In one room
+Even from afar
+In one room
+Even from afar
 # identifiers
 setup.root
 setup.who
@@ -15,4 +26,3 @@ setup.who.this_phone
 setup.who.kids
 setup.who.multiplayer
 setup.steps
-setup.next

@@ -1,15 +1,60 @@
 # texts
 trubbo
-Rychle, nebo s vysvětlením?
-Rychle
-Otázka za otázkou, skóre na konci
-S vysvětlením
-Po každé otázce se dozvíš proč
-Dál
+Kdo hraje?
+Zpět
+Klasická hra
+Jeden telefon pro tebe i pro celou partu.
+V autě
+S partou u stolu
+V autě
+S partou u stolu
+S dětmi
+Odpovídáš ty, děti hádají s tebou.
+Doma na gauči
+V autě
+Doma na gauči
+V autě
+Multiplayer
+Každý odpovídá na svém telefonu.
+V jednom pokoji
+I na dálku
+V jednom pokoji
+I na dálku
+Jak si zahraješ?
+Zpět
+Na čas
+Na odpověď máš pár sekund, pak jde další otázka.
+V klidu
+Po každé odpovědi se dozvíš, proč to tak je.
+Můžeš teď mluvit nahlas?
+Zpět
+Ano, hlasem
+Otázku uslyšíš a odpovíš nahlas.
+V autě
+Při vaření
+Na procházce
+V autě
+Při vaření
+Na procházce
+Ne, potichu
+Otázku si přečteš a odpověď vybereš nebo napíšeš.
+V MHD
+Když ostatní spí
+V MHD
+Když ostatní spí
 # identifiers
 setup.root
+setup.who
+setup.back
+setup.who.this_phone
+setup.who.kids
+setup.who.multiplayer
 setup.pace
+setup.back
 setup.pace.fast
 setup.pace.explained
+setup.sound
+setup.back
+setup.sound.voice
+setup.sound.quiet
 setup.steps
-setup.next

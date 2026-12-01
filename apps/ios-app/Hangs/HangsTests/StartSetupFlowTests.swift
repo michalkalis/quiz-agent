@@ -3,8 +3,8 @@
 //  HangsTests
 //
 //  #253 — the steps of the start setup and what they set (founder
-//  2026-11-29/30). Nothing is picked in advance and the button stays off
-//  until the player picks, so every setting on Home is one the player chose;
+//  2026-11-29/30, 2026-12-01). Nothing is picked in advance and a tap moves
+//  on, so every setting on Home is one the player chose; a swipe goes back;
 //  "Multiplayer" goes straight to the Together tab (the host sets the rules
 //  there) and "With kids" skips the pace, which a family round does not have.
 //
@@ -42,30 +42,66 @@ struct StartSetupFlowTests {
 
     // MARK: - Steps
 
-    // WHY: the founder's rule is that nothing is preselected; Next before a
-    // pick would carry a default the player never chose.
-    @Test("each step: Next stays off until a pick")
-    func buttonNeedsPick() {
+    // WHY: the founder's rule (2026-12-01) is that a tap on an answer moves
+    // on by itself and nothing is preselected; every question must start
+    // empty and the last tap must hand back exactly what was tapped.
+    @Test("a tap picks and moves on; the last tap finishes")
+    func tapAdvances() {
         var flow = flow()
         #expect(flow.step == .who)
-        #expect(!flow.canContinue)
-        #expect(flow.advance() == nil)
-        #expect(flow.step == .who, "Next without a pick moved on")
-
-        flow.pick(StartSetupFlow.Who.thisPhone)
-        #expect(flow.canContinue)
-        #expect(flow.advance() == nil)
+        #expect(!flow.isAnswered(.who))
+        #expect(flow.pick(StartSetupFlow.Who.thisPhone) == nil)
         #expect(flow.step == .pace)
-        #expect(!flow.canContinue)
-
-        flow.pick(StartSetupFlow.Pace.fast)
-        _ = flow.advance()
+        #expect(!flow.isAnswered(.pace), "the pace came preselected")
+        #expect(flow.pick(StartSetupFlow.Pace.fast) == nil)
         #expect(flow.step == .sound)
-        #expect(!flow.canContinue)
-        #expect(flow.isLastStep)
+        #expect(!flow.isAnswered(.sound), "the sound came preselected")
+        #expect(flow.pick(StartSetupFlow.Sound.voice) == StartSetupFlow.Picks(who: .thisPhone, pace: .fast, sound: .voice))
+    }
 
-        flow.pick(StartSetupFlow.Sound.voice)
-        #expect(flow.advance() == StartSetupFlow.Picks(who: .thisPhone, pace: .fast, sound: .voice))
+    // WHY: swiping back is the player's only way back (no back button); the
+    // earlier pick must still show, and a tap on another answer replaces it.
+    @Test("swipe back keeps the pick; a new tap replaces it and moves on")
+    func swipeBackKeepsPick() {
+        var flow = flow()
+        _ = flow.pick(StartSetupFlow.Who.thisPhone)
+        _ = flow.pick(StartSetupFlow.Pace.fast)
+        flow.goBack()
+        #expect(flow.step == .pace)
+        #expect(flow.pace == .fast, "going back lost the pick")
+        #expect(flow.stepIndex == 1)
+        #expect(flow.pick(StartSetupFlow.Pace.explained) == nil)
+        #expect(flow.step == .sound)
+        #expect(flow.pick(StartSetupFlow.Sound.quiet) == StartSetupFlow.Picks(who: .thisPhone, pace: .explained, sound: .quiet))
+    }
+
+    // WHY: swiping forward past an unanswered question would let the player
+    // finish with a setting nobody chose.
+    @Test("swipe forward: only to a question already reached, never past an unanswered one")
+    func cannotSwipePastUnanswered() {
+        var flow = flow()
+        #expect(!flow.canGoForward)
+        flow.goForward()
+        #expect(flow.step == .who, "swiped past an unanswered question")
+        #expect(!flow.canGoBack)
+        flow.goBack()
+        #expect(flow.step == .who)
+
+        _ = flow.pick(StartSetupFlow.Who.thisPhone)
+        flow.goBack()
+        #expect(flow.step == .who)
+        flow.goForward()
+        #expect(flow.step == .pace, "an answered question must let the player swipe on")
+        #expect(!flow.canGoForward, "the pace is unanswered: the sound is not reachable yet")
+        flow.goForward()
+        #expect(flow.step == .pace)
+
+        // The pager holds only these pages, so a swipe cannot land past them.
+        #expect(flow.reachableSteps == [.who, .pace])
+        flow.show(.sound)
+        #expect(flow.step == .pace, "a swipe landed on an unanswered question's successor")
+        flow.show(.who)
+        #expect(flow.step == .who)
     }
 
     // WHY: a game together has its own rules, set by the host in the lobby;
@@ -73,23 +109,31 @@ struct StartSetupFlowTests {
     @Test("Multiplayer: finishes at once")
     func multiplayerSkipsTheRest() {
         var flow = flow()
-        flow.pick(StartSetupFlow.Who.multiplayer)
-        #expect(flow.isLastStep, "the button must read Done")
-        #expect(flow.steps == [.who])
-        #expect(flow.advance() == StartSetupFlow.Picks(who: .multiplayer, pace: nil, sound: nil))
+        #expect(flow.pick(StartSetupFlow.Who.multiplayer) == StartSetupFlow.Picks(who: .multiplayer, pace: nil, sound: nil))
     }
 
     // WHY: a round with kids always explains its answers; the quick game does
-    // not apply to it, so the pace is not asked.
+    // not apply to it, so the pace is not asked, also when the player goes
+    // back and changes to kids after answering the pace.
     @Test("With kids: the pace is skipped, the sound is asked")
     func kidsSkipPace() {
         var flow = flow()
-        flow.pick(StartSetupFlow.Who.kids)
-        _ = flow.advance()
+        #expect(flow.pick(StartSetupFlow.Who.kids) == nil)
         #expect(flow.step == .sound)
         #expect(flow.steps == [.who, .sound])
-        flow.pick(StartSetupFlow.Sound.quiet)
-        #expect(flow.advance() == StartSetupFlow.Picks(who: .kids, pace: nil, sound: .quiet))
+        flow.goBack()
+        #expect(flow.step == .who)
+        #expect(flow.pick(StartSetupFlow.Who.kids) == nil)
+        #expect(flow.pick(StartSetupFlow.Sound.quiet) == StartSetupFlow.Picks(who: .kids, pace: nil, sound: .quiet))
+
+        var changed = self.flow()
+        _ = changed.pick(StartSetupFlow.Who.thisPhone)
+        _ = changed.pick(StartSetupFlow.Pace.fast)
+        changed.goBack()
+        changed.goBack()
+        _ = changed.pick(StartSetupFlow.Who.kids)
+        #expect(changed.step == .sound)
+        #expect(changed.pick(StartSetupFlow.Sound.voice) == StartSetupFlow.Picks(who: .kids, pace: nil, sound: .voice))
     }
 
     // WHY: without family mode and the game together there is one answer to
@@ -99,10 +143,9 @@ struct StartSetupFlowTests {
         var flow = flow([.thisPhone])
         #expect(flow.step == .pace)
         #expect(flow.steps == [.pace, .sound])
-        flow.pick(StartSetupFlow.Pace.explained)
-        _ = flow.advance()
-        flow.pick(StartSetupFlow.Sound.voice)
-        #expect(flow.advance() == StartSetupFlow.Picks(who: .thisPhone, pace: .explained, sound: .voice))
+        #expect(!flow.canGoBack)
+        _ = flow.pick(StartSetupFlow.Pace.explained)
+        #expect(flow.pick(StartSetupFlow.Sound.voice) == StartSetupFlow.Picks(who: .thisPhone, pace: .explained, sound: .voice))
     }
 
     // WHY: the family topics load after the setup is up; a late "With kids"
@@ -187,9 +230,9 @@ struct StartSetupFlowTests {
 
     // MARK: - The screen
 
-    // WHY: the visible rule, nothing preselected and no way past a question
-    // without answering it, must hold on the real screen too.
-    @Test("the screen: no option selected and Next disabled at first")
+    // WHY: the visible rule, nothing preselected, no Next button (a tap
+    // moves on) and no way to close, must hold on the real screen too.
+    @Test("the screen: no option selected, no Next and no close")
     func screenStartsEmpty() async throws {
         let view = StartSetupView(whoOptions: Self.all) { _ in }
         try await ViewHosting.host(view) {
@@ -198,8 +241,7 @@ struct StartSetupFlowTests {
             for who in Self.all {
                 #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "setup.who.\(who.rawValue)") }
             }
-            let next = try tree.find(viewWithAccessibilityIdentifier: "setup.next")
-            #expect(next.isDisabled())
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "setup.next") }
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "setup.close") }
         }
     }
@@ -228,9 +270,11 @@ struct StartSetupFlowTests {
 
     @Test("Home summary reads as one line in the screen's language")
     func homeSummaryText() throws {
-        let text = HomePlayStyleCard.summaryText([.pace(.fast), .sound(.voice), .questions(8)])
-        #expect(try text.inspect().text().string(locale: Locale(identifier: "sk")) == "Rýchlo · Hlasom · 8 otázok")
-        #expect(try text.inspect().text().string(locale: Locale(identifier: "en")) == "Fast · By voice · 8 questions")
+        let text = HomePlayStyleCard.summaryText([.pace(.explained), .sound(.voice), .questions(8)])
+        #expect(try text.inspect().text().string(locale: Locale(identifier: "sk")) == "Na pohodu · Hlasom · 8 otázok")
+        #expect(try text.inspect().text().string(locale: Locale(identifier: "en")) == "Relaxed · By voice · 8 questions")
+        let timed = HomePlayStyleCard.summaryText([.pace(.fast), .sound(.quiet), .questions(8)])
+        #expect(try timed.inspect().text().string(locale: Locale(identifier: "cs")) == "Na čas · Potichu · 8 otázek")
         let kids = HomePlayStyleCard.summaryText([.kids, .sound(.quiet)])
         #expect(try kids.inspect().text().string(locale: Locale(identifier: "cs")) == "S dětmi · Potichu")
     }

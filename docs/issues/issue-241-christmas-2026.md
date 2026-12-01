@@ -27,5 +27,5 @@ Malý sezónny krok, operatívne, bez nových funkcií v appke (founder 2026-11-
   - 29. 11. (1. adventná nedeľa): sk 74d5f281, 12339e3d, 03ac60b8; en 2bd67f18, 20a0f4e4, 63372a84.
   - 5. 12. večer (Mikuláš v Česku): cs 4065c0bb, 159187d4, b8eb51f5. 6. 12. (St Nicholas Day): en 3164feae, 1665056c, a07de814.
   - Hlas: nový hlas pre sociálne siete (#210, PR #892), vlastný vianočný úvod cez `--open-line` (PR #904). Founderovi znie český hlas divne, výmena českého hlasu je samostatná úloha.
-- [ ] 241.5 1. 12.: nastaviť zvýhodnenie do 27. 12. pre otázky z tejto sady (id v `ids.txt`).
+- [x] 241.5 1. 12.: nastaviť zvýhodnenie do 27. 12. pre otázky z tejto sady (id v `ids.txt`). Hotové 2026-12-01 so súhlasom foundera: 73 otázok, koniec 28. 12. 00:00 UTC (celý 27. 12. v SK a CZ); pôvodné hodnoty (všetky prázdne) v `docs/testing/runs/stock-topup-2026-12-01/christmas-boost-backup-2026-12-01.txt`.
 - [ ] 241.6 27. 12.: nastaviť zvýhodnenie do 6. 1. pre novoročné otázky (Silvester, Nový rok, Traja králi, kalendár; 32 otázok sk/cs/en nahraných 2026-11-19 so štítkom `new-year-2026`, id v `docs/testing/runs/seasonal-2026-11-19/ids.txt`). Rovnaký príkaz ako pri 241.5.

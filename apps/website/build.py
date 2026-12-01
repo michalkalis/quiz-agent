@@ -263,7 +263,7 @@ def render(template: str, lang: str, strings: dict) -> str:
         "gen.suggest": json.dumps(suggest, ensure_ascii=False).replace("</", "<\\/"),
         "gen.fonts": FONTS,
         "gen.mascot": mascot(),
-        "gen.store": STORE[lang],
+        "gen.store": html.escape(topics.store(lang, STORE[lang], "home")),
         "gen.store.id": APP_STORE_ID,
         "gen.beta": BETA,
         "gen.fresh": topics.fresh_link(SRC, lang),

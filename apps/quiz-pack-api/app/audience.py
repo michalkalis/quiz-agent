@@ -61,17 +61,24 @@ LABELS: dict[str, str] = {"kids_4_6": "4-6", "kids_7_9": "7-9", "kids_10_12": "1
 # Vocabulary and question shape per band. Kept next to the limits because the
 # section quotes them.
 _SHAPE: dict[str, str] = {
+    # 4-6 shape (founder 2026-12-02): two-option questions only got too
+    # narrow; normal multiple choice and short open questions join the mix.
+    # A child who is not understood is answered for by the parent, by voice
+    # or by typing, through the ordinary game screens.
     "kids_4_6": (
-        "Preschoolers. A parent may read the question and tap the answer for "
-        "them. EVERY question is one of two shapes, nothing else:\n"
-        "- a yes/no question: `type` = \"text_multichoice\" with exactly two "
-        "options, \"Yes\" and \"No\" written in the pack's language (never "
-        "\"True\"/\"False\");\n"
-        "- pick one of two: `type` = \"text_multichoice\" with exactly two "
-        "short options.\n"
+        "Preschoolers. A parent may read the question and answer or tap for "
+        "the child. Mix three shapes, about a third of the batch each:\n"
+        "- two options: a yes/no question (`type` = \"text_multichoice\" with "
+        "exactly two options, \"Yes\" and \"No\" written in the pack's "
+        "language, never \"True\"/\"False\") or a pick of two short options;\n"
+        "- multiple choice: `type` = \"text_multichoice\" with three or four "
+        "short options;\n"
+        "- a short open question: `type` = \"text\", answered with one or two "
+        "words a preschooler says on their own (an animal, a colour, a body "
+        "part, a small number).\n"
         "This overrides the batch composition and the option counts in the "
-        "multiple-choice section below: here every question is a two-option "
-        "MCQ. Things a small child sees every day: animals, colours, food, "
+        "multiple-choice section below. Things a small child sees every day: "
+        "animals, colours, food, "
         "home, toys, the body, weather, simple shapes and sizes. Words a "
         "four-year-old uses; one short sentence.\n"
         # Founder on the pilot, 2026-11-18: "too obvious", "written too
@@ -81,10 +88,10 @@ _SHAPE: dict[str, str] = {
         "this age already knows for sure (\"Does it hurt when your hair is "
         "cut?\", \"Can your tummy rumble when you are hungry?\"): there is "
         "nothing to think about. When the fact itself is known to the child, "
-        "ask about the surprising reason instead, as a pick of two (\"Why "
+        "ask about the surprising reason instead, as a pick of two or three (\"Why "
         "does a haircut not hurt? Hair cannot feel / The scissors are "
         "gentle\"), or find a fact a child would honestly have to guess. "
-        "Both options must be plausible to a small child.\n"
+        "Every option must be plausible to a small child.\n"
         "Plain words, not baby talk: write the way a kind adult talks to a "
         "child, with the ordinary word for a thing. No pet names or "
         "diminutives for body parts and everyday things in the pack's "

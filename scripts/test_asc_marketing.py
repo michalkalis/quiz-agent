@@ -323,6 +323,8 @@ class StuckPages(unittest.TestCase):
         self.assertIn("submission rs-pages: READY_FOR_REVIEW, submitted not yet; items only: 3 appCustomProductPageVersion", text)
         self.assertIn("holds app version v13", text)
         self.assertIn("appCustomProductPageVersion v-p-Play by voice: item item-Play by voice READY_FOR_REVIEW", text)
+        # The link is what goes under the videos, so the status has to show it (or say there is none yet).
+        self.assertIn("link Play by voice: ", text)
 
 
 class ApiErrors(unittest.TestCase):

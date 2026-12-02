@@ -14,6 +14,7 @@ Dashboard of all `issue-NN-*.md` files. Updated by hand whenever a `**Triage:**`
 
 | # | Title | Triage | TODO | Notes |
 |---|---|---|---|---|
+| 255 | [Hráči môžu nahlásiť problém s otázkou](issue-255-question-report-for-players.md) | enhancement · ready-for-agent | `[ ]` #255 | 2026-12-02: plán podľa rozhodnutí foundera (len menu „…“, 8 dôvodov zo skutočných hlásení vrátane zdroja, poďakovanie animáciou); bod za neuznanú odpoveď až po náhľade; 2 otázky pre foundera |
 | 254 | [Vzhľad, ktorý nepôsobí ako z AI: pravidlá a dotiahnutie webu, promo a appky](issue-254-design-not-ai-looking.md) | enhancement · in-progress | `[~]` #254 | 2026-12-02: founder schválil riešiť všetkých 15 návrhov, každú zmenu chce vidieť vopred; prvá dávka zlúčená, tretia rozhodnutá a v práci |
 | 253 | [Úvodné nastavenie pred hraním a čas v rýchlej hre](issue-253-start-setup-and-quick-timing.md) | enhancement · in-progress | `[~]` #253 | 2026-11-30: rozhodnutia foundera hotové (3 kroky, karta „Ako hráš“, rýchla hra s pevným časom bez pauzy); 253.1 (pevný čas v rýchlej hre) a 253.2 (úvodné nastavenie) zlúčené 11-30, čaká na test v TF |
 | 252 | [Ukrajinčina a nastavenia na Úvode](issue-252-uk-feedback-home-labels.md) | enhancement · in-progress | `[~]` #252 | 2026-11-28: pripomienky zlúčené v main (ďalšia verzia po 1.3), štítok pri nastaveniach čaká na rozhodnutie foundera |

@@ -147,3 +147,5 @@ def step_marketing_status(up: ModuleType, app_id: str, newest: int = 10) -> None
     pages, event = marketing_items(up, app_id, load(up.FL))
     for label, _, _, item_id, state in [*pages, event]:
         print(f"  {label} ({item_id}): {state}")
+    for p in up.all_pages(f"/apps/{app_id}/appCustomProductPages", limit=200):
+        print(f"  link {p['attributes'].get('name')}: {p['attributes'].get('url') or 'none yet'}")

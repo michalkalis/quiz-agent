@@ -66,5 +66,6 @@
   "faq.q5": "Potrebuje internet?",
   "faq.a5": "Áno. Tvoju hovorenú odpoveď vyhodnocuje náš server, takže telefón potrebuje Wi-Fi alebo mobilné dáta.",
   "faq.q6": "Dá sa hrať s ostatnými?",
-  "faq.a6": "Áno. V hre spolu jeden mobil číta otázky a každý odpovedá na svojom. Kamaráti sa pripoja na tej istej Wi-Fi, cez QR kód alebo odkaz. Každý musí mať Trubbo nainštalované."
+  "faq.a6": "Áno. V hre spolu jeden mobil číta otázky a každý odpovedá na svojom. Kamaráti sa pripoja na tej istej Wi-Fi, cez QR kód alebo odkaz. Každý musí mať Trubbo nainštalované.",
+  "footer.made": "Ako vznikajú otázky"
 }

@@ -1,7 +1,7 @@
 # #255 — Hráči môžu nahlásiť problém s otázkou
 
 **Triage:** enhancement · ready-for-agent
-**Status:** 2026-12-02: plán podľa rozhodnutí foundera; dve otázky pre foundera nižšie. Nič nepostavené.
+**Status:** 2026-12-02: plán podľa rozhodnutí foundera, otázky zodpovedané v ten istý deň (8 dôvodov schválených, stiahnutie po 3 hláseniach, pevné sady sa nemenia, čas v rýchlej hre stojí). Nič nepostavené.
 **Zdroj:** founder 2026-12-02 (session s rozhodnutiami k hláseniu otázok).
 **Nadväzuje:** #155 (hodnotenie otázky v appke pre testerov), #109 (hlasová spätná väzba v bete), #209 (App Store verzia bez testerských prvkov), #238 (brány kvality otázok), #235 (testy mimo bezproblémového priebehu).
 
@@ -17,6 +17,13 @@ Hráč v App Store verzii nahlási zlú otázku dvoma ťuknutiami, aj keď šof�
 - **Čo:** dôvody na ťuknutie + nepovinný text, napísaný alebo nadiktovaný. Dôvody zo skutočných problémov, ktoré founder hodnotil a hlásil („pokojne aj viac“), vrátane problému so zdrojom.
 - **Po odoslaní:** krátke poďakovanie ako animácia, ktorá sama zmizne (nie obrazovka na zatvorenie).
 - **Bod za neuznanú odpoveď** „dáva zmysel“: samostatný druhý krok, vlastný náhľad a jeho súhlas, len hra sám (255.5).
+
+## Rozhodnutia foundera k plánu (2026-12-02, druhé kolo)
+
+- **Dôvody:** všetkých osem schválených, ako sú navrhnuté.
+- **3 rôzni hráči nahlásia tú istú otázku:** otázka sa stiahne z hry a founder dostane správu. Hlavne musí ostať trvalý záznam, ku ktorému sa dá vrátiť, aj keď mail zapadne; mail je len druhý signál.
+- **Pravidlo: stiahnutie nemení sadu, ktorá je už pevná.** Denná výzva si na ten deň nechá svoje otázky, kvíz zdieľaný s kamarátom mu dá tie isté otázky a rozohraná hra si nechá svoje. Stiahnutie platí len pri losovaní nových sád a nových otázok.
+- **Rýchla hra:** čas stojí, kým je hárok hlásenia otvorený (hárok zakryje otázku).
 
 ## Dôvody (zo skutočných hodnotení a hlásení)
 
@@ -46,6 +53,9 @@ Vynechané, lebo ich posúdi len founder: „nudná / nezaujímavá“ (~30 pozn
 - **Analytika:** serverová udalosť `question_reported` (kódy dôvodov, obrazovka, druh hry, `has_text`, `answered`; nikdy text) a v appke `question_report_opened` (obrazovka), aby bolo vidno otvorené vs. odoslané. Zápis do `taxonomy.py` a `docs/product/analytics-events.md`. Overiť, či súkromnostný štítok App Store už pokrýva text od hráča (ponúka ho aj „Send feedback“ v Nastaveniach).
 - **Hlasom, bez písania:** stačí ťuknúť dôvod a „Pošli“; text sa dá nadiktovať tým istým diktovaním ako v hodnotení (#155). Nový hlasový povel nie (štyri povely ostávajú).
 - **Hra spolu a S deťmi:** hlási ten, kto drží telefón s menu; na diaľku každý hráč zo svojho telefónu (či hosť menu „…“ má, overí 255.2 v kóde). V hre spolu hlásenie nikdy nezastaví ani nezmení hru ostatným (pauza patrí len hostiteľovi). V režime „S deťmi“ ovláda rodič, žiadne špeciálne UI; druh hry sa uloží, aby hlásenia na detské otázky boli vidno.
+- **Stiahnutie z hry (255.4):** pri 3. rôznom účte sa zapíše riadok do novej tabuľky `question_pulls` (otázka, kedy, počty dôvodov, stav `pulled` / `returned` / `retired`). Nie je to zmena `review_status`, tú by čítali aj pevné sady. Vynechanie čítajú len cesty, ktoré losujú: bežné ťahanie ďalšej otázky (`_build_metadata_filters`), kandidáti dennej výzvy (`daily_candidates`), nové kolá S deťmi. Na stránke „Hlásenia“ je hore zoznam „Stiahnuté, čaká na tvoje rozhodnutie“ s akciami **Vrátiť** (stav `returned`, otázka sa znova losuje) a **Vyradiť** (existujúce zamietnutie v kontrole otázky; to sa už riadi dnešnými pravidlami, zdieľaný kvíz zamietnutú otázku vynechá).
+- **Trvalý záznam viditeľný bez prístupu k produkcii:** každé stiahnutie pošle `repository_dispatch` do súkromného repa `michalkalis/trubbo-triage` cez existujúci most (`apps/quiz-agent/app/triage/dispatch.py`, #218 — automatizácia pádov a spätnej väzby), kde z neho workflow urobí issue so štítkom `question-pulled`. Agent ho prečíta cez `gh issue list` bez produkcie; po rozhodnutí na stránke sa issue zavrie. Zdrojom pravdy ostáva tabuľka `question_pulls` a stránka. Mail ide navyše (existujúce odosielanie monitora).
+- **Pevné sady v kóde (overené 2026-12-02):** denná výzva je uložená ako zoznam id v `DailyChallengeSet.question_ids` (JSONB na jazyk a deň, vylosovaný pri prvom hráčovi) a hrá sa cez `session.fixed_question_ids` a `_store.get(id)` bez filtra stavu, teda stiahnutie ju samo nezmení. Zdieľaný kvíz je uložený ako `SharedQuiz.question_ids`, ale `_next_fixed_question` každú otázku znova overí cez `shared_question()` filtrami relácie (`question_retriever.py:432-475`); keby stiahnutie menilo stav otázky, kamarát by ju nedostal. Preto oddelená tabuľka, ktorú `shared_question()` ani `_next_fixed_question` nečítajú. Bežná hra si otázky ťahá po jednej: už zobrazená otázka ostáva, ďalšia vylosovaná stiahnutá byť nemôže. Kolá S deťmi s pevným zoznamom (`family/rounds.py`) sa správajú ako denná výzva.
 - **Testerské nástroje:** nová položka je vo všetkých buildoch, hore v menu. „Send feedback“ a „Rate question“ ostávajú pod ňou, len pre testerov (`BuildChannel.debugSurfacesEnabled()`), App Store verzia ich naďalej nemá (#209).
 
 ## Kroky
@@ -53,12 +63,12 @@ Vynechané, lebo ich posúdi len founder: „nudná / nezaujímavá“ (~30 pozn
 | Krok | Čo | Náhľad |
 |---|---|---|
 | 255.1 | Server: tabuľka `question_reports` (migrácia), endpoint, limity, väzba na kvíz a odpoveď, `question_reported`, testy (cudzí kvíz, otázka mimo kvízu, limity, prepísanie) | nie |
-| 255.2 | Appka: položka v menu na otázke aj výsledku, hárok s 8 dôvodmi + text/diktovanie, poďakovanie ako animácia (Reduce Motion: len prelínanie), odkladanie pri výpadku, `question_report_opened`, texty sk/cs/en/uk, testy podľa #235 | **náhľad foundrovi pred zlúčením** (`/decide` so snímkami) |
+| 255.2 | Appka: položka v menu na otázke aj výsledku, hárok s 8 dôvodmi + text/diktovanie, poďakovanie ako animácia (Reduce Motion: len prelínanie), odkladanie pri výpadku, čas rýchlej hry stojí pri otvorenom hárku, `question_report_opened`, texty sk/cs/en/uk, testy podľa #235 | **náhľad foundrovi pred zlúčením** (`/decide` so snímkami) |
 | 255.3 | Stránka „Hlásenia“ vo webe quiz-pack-api s počtami a odkazom na kontrolu otázky | **náhľad foundrovi pred zlúčením** |
-| 255.4 | Čo sa stane pri viac hláseniach na jednu otázku (podľa odpovede na otázku 1) | **náhľad foundrovi pred zlúčením** (ukážka mailu) |
+| 255.4 | Stiahnutie po 3 rôznych hráčoch: `question_pulls`, vynechanie len pri losovaní, zoznam „Stiahnuté, čaká na tvoje rozhodnutie“ s Vrátiť / Vyradiť, issue v trubbo-triage, mail. Testy: stiahnutá otázka sa ďalej objaví v už vylosovanej dennej výzve aj v existujúcom zdieľanom kvíze (rovnaké poradie), ale nie v novom losovaní bežnej hry ani v dennej sade ďalšieho dňa; Vrátiť ju znova pustí do losovania | **náhľad foundrovi pred zlúčením** (stránka + ukážka issue a mailu) |
 | 255.5 | Bod za neuznanú odpoveď: pri dôvode „Moju odpoveď to neuznalo“ si hráč môže pripísať bod. Len hra sám; nie denná výzva (rebríček v #239, partia v dennej výzve), nie hra spolu. Riziko: hráč si „uzná“ hocičo; návrh: najviac 1× za kvíz, bod označený ako uznaný hráčom, hlásenie má prednosť na stránke. Prepočet cez existujúce opätovné vyhodnotenie (`is_regrade`) | **najprv náhľad a súhlas foundera, až potom stavba** |
 
-Poradie: server (255.1) → appka (255.2) → stránka „Hlásenia“ (255.3, môže ísť súbežne s appkou), potom viac hlásení na otázku (255.4); bod za neuznanú odpoveď (255.5) až po súhlase.
+Poradie: server (255.1) → appka (255.2) → stránka „Hlásenia“ (255.3, môže ísť súbežne s appkou), potom stiahnutie po 3 hráčoch (255.4); bod za neuznanú odpoveď (255.5) až po súhlase.
 
 ## Mimo rozsahu
 
@@ -69,5 +79,4 @@ Poradie: server (255.1) → appka (255.2) → stránka „Hlásenia“ (255.3, m
 
 ## Otázky pre foundera
 
-1. **Viac hlásení na jednu otázku:** stačí ti mail, keď otázku nahlásia 3 rôzni hráči, alebo ju má appka pri 3 hláseniach rovno stiahnuť z hry do tvojej kontroly? Návrh: stiahnuť + mail (pri chybe v otázke ju zatiaľ uvidia ďalší hráči).
-2. **Rýchla hra:** má čas bežať aj počas hlásenia (hlásenie patrí otázke, pri ktorej si menu otvoril; ak čas vyprší, otázka je neodpovedaná), alebo sa hra na ten čas zastaví? Návrh: zastaví sa, kým je hárok otvorený (hárok zakryje otázku, takže sa nedá získať čas na premýšľanie nad ňou).
+Žiadne otvorené. Bod za neuznanú odpoveď (255.5) príde ako samostatný náhľad.

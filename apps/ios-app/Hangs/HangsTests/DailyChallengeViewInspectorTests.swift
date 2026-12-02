@@ -258,9 +258,10 @@ struct HomeDailyChallengeSectionInspectorTests {
         }
     }
 
-    // WHY (#253, founder 2026-12-01): Home stays calm; the not-played row is
-    // the overline, one line and the play pill, nothing more.
-    @Test("not played: one line and the play pill; no reward promise on Home")
+    // WHY (#253, founder 2026-12-01): the reward is the reason to play today,
+    // so the not-played row promises it with the server's number; without an
+    // offer (subscribers, reward off) the row says nothing it cannot keep.
+    @Test("not played: the reward promise from the server and the play pill")
     func notPlayedCard() async throws {
         let network = MockNetworkService()
         network.stubbedDailyState = DailyChallengeState(date: "2026-10-15", language: "sk", status: .notPlayed, total: 5, summary: nil, bonusOffer: 10)
@@ -269,15 +270,25 @@ struct HomeDailyChallengeSectionInspectorTests {
         let view = await section(store(enabled: true), withOffer)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "Five questions, the same for everyone") }
+            #expect(throws: Never.self) { try tree.find(text: "Finish it and play 10 extra questions today.") }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.play") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.bonusOffer") }
+        }
+
+        let quiet = MockNetworkService()
+        quiet.stubbedDailyState = DailyChallengeState(date: "2026-10-15", language: "sk", status: .notPlayed, total: 5, summary: nil)
+        let noOffer = DailyChallengeViewModel(network: quiet, now: { Date(timeIntervalSince1970: 1_792_058_400) })
+        await noOffer.refreshToday(language: "sk")
+        let plain = await section(store(enabled: true), noOffer)
+        try await ViewHosting.host(plain) {
+            let tree = try plain.inspect()
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.bonusPromise") }
         }
     }
 
-    // WHY (#253, 2026-12-01): the reward, the crowd line and the days played
-    // live on the daily round end; the Home row only says how it went.
-    @Test("played: no reward, crowd or days lines on Home")
+    // WHY (#253, 2026-12-01): the reward and the crowd line live on the daily
+    // round end; the Home row says how it went and, on the overline's line so
+    // it stays low, the days played (founder 2026-12-01).
+    @Test("played: days played on the overline line; no reward or crowd lines")
     func playedRowIsCompact() async throws {
         let base = DailyChallengeFixtures.playedState(date: "2026-10-15", language: "sk", marks: DailyChallengeFixtures.goodMarks)
         let state = DailyChallengeState(
@@ -290,7 +301,8 @@ struct HomeDailyChallengeSectionInspectorTests {
         let view = await section(store(enabled: true), model)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            for gone in ["home.daily.bonusLeft", "home.daily.daysPlayed", "home.daily.comparison"] {
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.daysPlayed") }
+            for gone in ["home.daily.bonusLeft", "home.daily.comparison"] {
                 #expect(throws: (any Error).self, "\(gone) is still on Home") { try tree.find(viewWithAccessibilityIdentifier: gone) }
             }
         }

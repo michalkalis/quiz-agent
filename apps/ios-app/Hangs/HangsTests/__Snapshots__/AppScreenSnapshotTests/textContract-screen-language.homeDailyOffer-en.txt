@@ -1,6 +1,6 @@
 # texts
-daily challenge · Oct 15
-Five questions, the same for everyone
+daily challenge · 5 questions
+Finish it and play 10 extra questions today.
 Play
 Category
 Choose several
@@ -36,6 +36,7 @@ Settings
 Start
 # identifiers
 home.daily
+home.daily.bonusPromise
 home.daily.play
 home.categories.chooseSeveral
 home.categoryDeck

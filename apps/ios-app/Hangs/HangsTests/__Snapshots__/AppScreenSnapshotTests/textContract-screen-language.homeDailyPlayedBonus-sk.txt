@@ -1,5 +1,6 @@
 # texts
-denná výzva · Oct 15
+Denná výzva · hotovo
+Odohrané dni: 3
 4/5
 Kategória
 Vyber viac
@@ -35,6 +36,7 @@ Nastavenia
 Štart
 # identifiers
 home.daily.open
+home.daily.daysPlayed
 home.daily.score
 home.categories.chooseSeveral
 home.categoryDeck

@@ -12,7 +12,7 @@ Sources of truth (all in apps/ios-app/Hangs/fastlane/):
   store_marketing.json, app_event/   custom product pages + In-App Event (asc_marketing.py, #220 — App Store listing)
 
 Dry run by default (prints what would change). `--apply` writes. Steps are opt-in:
-  python scripts/asc_store_upload.py --steps listing,review,testflight,iap-create,iap-price,iap,iap-mirror,iap-review,screenshots,version,age-rating,beta-group,groups-setup,promote,phased-release,custom-pages,event,marketing-review [--build 66 [--submit-beta-review]] --apply
+  python scripts/asc_store_upload.py --steps listing,review,testflight,iap-create,iap-price,iap,iap-mirror,iap-review,screenshots,version,age-rating,beta-group,groups-setup,promote,phased-release,custom-pages,event,marketing-review,custom-pages-review [--build 66 [--submit-beta-review]] --apply
 Runs in CI with the ASC_API_* secrets (see .github/workflows/asc-store-upload.yml).
 
 Target app (#234 — Trubbo Beta): ASC_AUDIT_BUNDLE_ID, default the live app com.missinghue.hangs. For
@@ -62,6 +62,31 @@ def txt(path: Path) -> str | None:
     return path.read_text().strip() if path.exists() else None
 
 
+class ApiError(SystemExit):
+    """A refused write; exits like before unless a step catches it (asc_marketing does for the event)."""
+
+
+def api_errors(text: str) -> list[str]:
+    """Every error of an App Store Connect error response, associated errors included, in full:
+    the missing attribute of a 409 is only named in the associated error's detail or source."""
+    try:
+        errors = json.loads(text).get("errors") or []
+    except (ValueError, AttributeError):
+        return [text]
+
+    def line(e: dict, indent: str) -> str:
+        src = e.get("source") or {}
+        where = src.get("pointer") or src.get("parameter")
+        return f"{indent}{e.get('status', '')} {e.get('code')}: {e.get('title')} {e.get('detail')}" + (f" [{where}]" if where else "")
+
+    out = []
+    for e in errors:
+        out.append(line(e, ""))
+        for entity, assoc in ((e.get("meta") or {}).get("associatedErrors") or {}).items():
+            out += [line(a, f"  {entity}: ") for a in assoc]
+    return out or [text]
+
+
 def send(method: str, path: str, body: dict | None = None) -> dict:
     data = (body or {}).get("data")
     shown = data.get("attributes", {}) if isinstance(data, dict) else data  # relationship linkage is a list
@@ -71,8 +96,10 @@ def send(method: str, path: str, body: dict | None = None) -> dict:
     url = path if path.startswith("http") else f"{BASE}{path}"
     r = requests.request(method, url, headers={**HEADERS, "Content-Type": "application/json"}, json=body, timeout=60)
     if r.status_code >= 300:
-        print(f"  !! {r.status_code} {r.text[:600]}")
-        raise SystemExit(1)
+        print(f"  !! {r.status_code} {method} {path}")
+        for msg in api_errors(r.text):
+            print(f"  !!   {msg}")
+        raise ApiError(1)
     return r.json() if r.text else {}
 
 
@@ -636,6 +663,8 @@ def main() -> int:
         marketing.step_event(sys.modules[__name__], app_id)
     if "marketing-review" in steps:  # after the two above: submits what they prepared
         marketing.step_marketing_review(sys.modules[__name__], app_id)
+    if "custom-pages-review" in steps:
+        marketing.step_custom_pages_review(sys.modules[__name__], app_id)
     return 0
 
 

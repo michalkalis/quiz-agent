@@ -82,6 +82,8 @@ def check(content: dict, fl: Path, locales: list[str]) -> list[str]:
                     out.append(f"{p['name']} {lg}: {name} missing or not {SHOT_SIZE[0]}x{SHOT_SIZE[1]}")
     ev = content["event"]
     out += text_problems("event reference name", ev["reference_name"], LIMITS["reference_name"])
+    if not (ev.get("deep_link") or "").startswith("https://"):
+        out.append("event deep_link: App Store Connect requires one before review (a universal link)")
     for key, allowed in (("badge", BADGES), ("purpose", PURPOSES), ("priority", PRIORITIES), ("purchase_requirement", PURCHASE)):
         if ev[key] not in allowed:
             out.append(f"event {key}: {ev[key]} not one of {sorted(allowed)}")

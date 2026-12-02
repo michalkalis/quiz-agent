@@ -45,7 +45,7 @@ STORE = {
 }
 # Cloudflare Web Analytics site token (#220 — App Store marketing (ASO)): cookieless visit counter. Public (it sits in every page's source), not a secret.
 # While it is empty no script is emitted and the privacy policy keeps saying "no analytics". Setup: docs/setup/web-analytics.md
-CF_ANALYTICS_TOKEN = ""
+CF_ANALYTICS_TOKEN = "329a3f70f8ae476d8e4bc5646eb80e1e"
 FAQ_COUNT = 6  # question/answer pairs per language in src/strings (faq.q1..faq.a6)
 BETA = "https://testflight.apple.com/join/qvbqMh1k"
 FONT_FILES = ["calistoga-latin.woff2", "calistoga-latin-ext.woff2", "funnel-sans-latin.woff2", "funnel-sans-latin-ext.woff2", "rethink-sans-latin.woff2"]

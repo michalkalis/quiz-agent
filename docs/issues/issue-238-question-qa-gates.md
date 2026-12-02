@@ -1,6 +1,6 @@
 # Issue #238 — Brány kvality otázok: celá otázka proti zdroju, jazyk pred schválením, prekontrolovanie fondu
 
-**Triage:** enhancement · ready-for-agent (naplánované po vydaní 1.3, nič nepostavené)
+**Triage:** enhancement · in progress (kroky 1–2 hotové 2026-12-02)
 
 **Review:** /design-soundness 2026-10-25 — 1. kolo UNSOUND 0,55 (hash pri hraní, sťahovanie zdroja, rozklad na tvrdenia bez prior art) → opravené → 2. kolo SOUND 0,8.
 
@@ -16,6 +16,14 @@
 **Created:** 2026-10-25 · Súvisí: #210 (kontrola obsahu pre Instagram našla 18 chýb), #166 (fact-check provider), #211 (kontrola prirodzenosti sk/cs), #177 (strojové schválenie, gates-v1)
 
 **Podklad:** `docs/research/question-qa-root-cause-2026-10-25.md` (vetva `feat/210-reel-redo`) — 18 potvrdených chýb, príčiny s odkazmi do kódu, rozsah v prod.
+
+## Postup
+
+- [x] 1. Regresný set (PR #1082): 18 chýb + 32 `hold` + 2 kontroly falošných poplachov v `tests/fixtures/qa_gates_238/regression_cases.json`; nepostavené brány = strict xfail s krokom plánu.
+- [x] 2. F2 + F3 zdroj: `verification/source_fetch.py` (MediaWiki extrakt s `revid`, trafilatura, inak `unavailable` s dôvodom; Playwright nie je závislosť, záloha sa nerobí), `excerpt_check.py`, `source_quality.py` + `source_hosts.json` (verzovaný zoznam). Zatiaľ nezapojené do importu. Regresný set: 4/18 chýb chytené (zdroj), 46 prípadov čaká na kroky 3–5.
+  - Vzorka 52 zdrojov: 10 nestiahnuteľných (19 %: 403 ×3, 404 ×2, PDF ×2, JS ×1, spojenie ×1, timeout ×1). Výňatok nájdený len v 17/42 stiahnutých: väčšina `source_excerpt` je parafráza, aj u oboch kontrol → krok 3 nesmie brať nezhodu výňatku ako tvrdý pád bez evalu.
+- [ ] 3. F1 fact-check celej otázky + latka 0,9
+- [ ] 4. F4 jazyková brána · [ ] 5. F5 + F6 · [ ] 6–10 deploy, prekontrolovanie, opravy
 
 ## Cieľ a definícia hotového
 

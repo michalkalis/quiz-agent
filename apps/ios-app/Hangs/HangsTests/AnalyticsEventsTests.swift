@@ -77,6 +77,8 @@ private let backendClientEvents: [String: Set<String>] = [
     "extra_category_quiz_started": ["category"],
     "start_setup_shown": ["trigger"],
     "start_setup_completed": ["who", "pace", "sound"],
+    // #253 skip (2026-12-02). Added to the server allowlist in its own backend PR.
+    "start_setup_skipped": ["step"],
     "home_play_settings_opened": [],
 ]
 
@@ -138,6 +140,7 @@ private let everyEvent: [AnalyticsEvent] = [
     .extraCategoryQuizStarted(category: "extra-techno"),
     .startSetupShown(trigger: .newDay),
     .startSetupCompleted(who: .thisPhone, pace: .fast, sound: .quiet),
+    .startSetupSkipped(step: .pace),
     .homePlaySettingsOpened,
 ]
 

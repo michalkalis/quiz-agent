@@ -4,7 +4,9 @@
 //
 //  #253 — the start setup before Home (founder 2026-11-29/30, reworked
 //  2026-12-01, see docs/issues/issue-253-start-setup-and-quick-timing.md):
-//  one question per screen, nothing picked in advance, no close and no skip.
+//  one question per screen, nothing picked in advance. "Skip" in the top
+//  bar (founder 2026-12-02) leaves it on any question, with the settings as
+//  they were.
 //  A tap on an answer slides to the next question (the last one finishes);
 //  a swipe goes back, and forward only to a question already reached.
 //  VoiceOver goes back through the question's "Back" action.
@@ -19,23 +21,34 @@ struct StartSetupView: View {
     /// The answers "Who's playing?" offers now; they can change while the
     /// setup is up (the family topics and the server switches load late).
     let whoOptions: [StartSetupFlow.Who]
+    let onSkip: (StartSetupFlow.Step) -> Void
     let onFinish: (StartSetupFlow.Picks) -> Void
 
     init(
         whoOptions: [StartSetupFlow.Who],
         flow: StartSetupFlow = StartSetupFlow(),
+        onSkip: @escaping (StartSetupFlow.Step) -> Void,
         onFinish: @escaping (StartSetupFlow.Picks) -> Void
     ) {
         var initial = flow
         initial.whoOptions = whoOptions
         _flow = State(initialValue: initial)
         self.whoOptions = whoOptions
+        self.onSkip = onSkip
         self.onFinish = onFinish
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            HangsBrandRow()
+            // The setup has no navigation bar; its top bar is the brand row,
+            // so "Skip" is a plain system text action at its trailing end.
+            HangsBrandRow {
+                Button("Skip", action: skip)
+                    .foregroundStyle(Theme.Hangs.Colors.ink)
+                    .frame(minHeight: 44)
+                    .contentShape(.rect)
+                    .accessibilityIdentifier("setup.skip")
+            }
             // The pager holds only the reachable questions, so a swipe can go
             // back to any of them and never past one without an answer.
             TabView(selection: Binding(get: { flow.step }, set: show)) {
@@ -196,6 +209,10 @@ struct StartSetupView: View {
         flow.show(step)
     }
 
+    private func skip() {
+        onSkip(flow.step)
+    }
+
     /// VoiceOver's way back (the swipe is the pager's own).
     private func goBack() {
         withAnimation(stepAnimation) { flow.goBack() }
@@ -239,6 +256,6 @@ private extension StartSetupFlow.Who {
 
 #if DEBUG
     #Preview {
-        StartSetupView(whoOptions: StartSetupFlow.Who.allCases) { _ in }
+        StartSetupView(whoOptions: StartSetupFlow.Who.allCases, onSkip: { _ in }) { _ in }
     }
 #endif

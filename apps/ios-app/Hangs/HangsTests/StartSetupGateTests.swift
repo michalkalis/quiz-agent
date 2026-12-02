@@ -91,6 +91,44 @@ struct StartSetupGateTests {
         #expect(rig.analytics.events.last == .startSetupCompleted(who: .thisPhone, pace: .fast, sound: .quiet))
     }
 
+    // MARK: - Skip
+
+    // WHY: the founder (2026-12-02) does not want the setup to annoy anyone:
+    // "Skip" must close it for good on this time of playing, exactly like
+    // finishing, and record which question the player gave up on, so the
+    // data shows whether a step drives people away.
+    @Test("skip on any question: hides it, counts as done, names the question", arguments: [
+        StartSetupFlow.Step.who, .age, .pace, .sound,
+    ])
+    func skipRecords(step: StartSetupFlow.Step) {
+        let rig = Rig()
+        rig.gate.windowBecameActive(.init())
+        #expect(rig.gate.isPresented)
+        rig.gate.skip(on: step)
+
+        #expect(!rig.gate.isPresented)
+        #expect(rig.store.startSetupCompletedAt == Rig.noon)
+        #expect(rig.analytics.events.last == .startSetupSkipped(step: step))
+        #expect(!rig.analytics.events.contains { if case .startSetupCompleted = $0 { true } else { false } },
+                "a skip is not a finish: the picks metric must not count it")
+    }
+
+    // WHY: a skipped setup that came back on the next short return would be
+    // the very nag the skip exists to stop; it returns on the same rule as a
+    // finished one (two hours away or a new day), no sooner.
+    @Test("after a skip: a short return asks nothing, a new day asks again")
+    func skipThenReturn() {
+        let rig = Rig()
+        rig.gate.windowBecameActive(.init())
+        rig.gate.skip(on: .who)
+
+        rig.returnAfter(.seconds(30 * 60))
+        #expect(!rig.gate.isPresented)
+
+        rig.returnAfter(.seconds(24 * 3600))
+        #expect(rig.gate.isPresented)
+    }
+
     // MARK: - Two hours away
 
     // WHY: the founder's line is two hours away from the app; one minute less

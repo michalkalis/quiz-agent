@@ -100,6 +100,15 @@ final class StartSetupGate: ObservableObject {
         analytics.track(.startSetupCompleted(who: picks.who, pace: picks.pace, sound: picks.sound), sessionId: nil)
     }
 
+    /// "Skip" (founder 2026-12-02): the setup closes and counts as done, so
+    /// it returns on the same rule as after finishing it; the settings stay
+    /// as they were, which on a fresh install are the app's defaults.
+    func skip(on step: StartSetupFlow.Step) {
+        isPresented = false
+        store.setStartSetupCompletedAt(now())
+        analytics.track(.startSetupSkipped(step: step), sessionId: nil)
+    }
+
     private func present(_ context: Context, backgroundAt: Date?) {
         guard isEnabled, !isPresented, !context.isOnboardingShown, !context.opensLink,
               !context.isCarPlayActive, context.isAtRest,

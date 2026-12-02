@@ -87,4 +87,30 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         XCTAssertFalse(home.familyBand("kids_7_9").exists, "RS-49c: Home asked the age again")
         RSFlow.assertAlive(app, "RS-49c")
     }
+
+    // MARK: RS-49d — Classic game → Skip on the pace → Home with the defaults
+
+    // Regression guarded: the founder (2026-12-02) wants the setup skippable
+    // so it never annoys. "Skip" works after an answer too, lands on Home,
+    // and the answer given before it does not change how the app plays: Home
+    // keeps the app's own settings (Relaxed, audio on).
+    @MainActor
+    func testRS49dSkipLandsOnHomeWithDefaults() {
+        let app = RSFlow.launch(["--ui-test-start-setup", "--app-config-multiplayer"])
+        let setup = StartSetupPage(app: app)
+        XCTAssertTrue(setup.root.waitForExistence(timeout: 10), "RS-49d: no start setup at launch")
+        XCTAssertTrue(setup.skip.waitForExistence(timeout: 3), "RS-49d: no Skip on the first question")
+        setup.answer("who.this_phone", scenario: "RS-49d")
+        XCTAssertTrue(setup.option("pace.fast").waitForExistence(timeout: 3), "RS-49d: a tap did not move on")
+        XCTAssertTrue(setup.skip.isHittable, "RS-49d: no Skip on the second question")
+        setup.skip.tap()
+
+        let home = HomePage(app: app)
+        home.assertVisible(timeout: 5)
+        XCTAssertFalse(setup.root.exists, "RS-49d: the setup stayed after Skip")
+        let card = home.playStyleCard
+        XCTAssertTrue(card.waitForExistence(timeout: 3), "RS-49d: no How you play card")
+        XCTAssertTrue(card.label.contains("Relaxed · Audio on"), "RS-49d: Skip changed the settings: \(card.label)")
+        RSFlow.assertAlive(app, "RS-49d")
+    }
 }

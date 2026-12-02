@@ -14,6 +14,11 @@ struct StartSetupPage {
         app.descendants(matching: .any)["setup.root"]
     }
 
+    /// "Skip" in the top bar, on every question (2026-12-02).
+    var skip: XCUIElement {
+        app.buttons["setup.skip"]
+    }
+
     /// An answer: `who.this_phone` / `who.kids` / `who.multiplayer`,
     /// `age.kids_4_6` / `age.kids_7_9` / `age.kids_10_12`,
     /// `pace.fast` / `pace.explained`, `sound.voice` / `sound.quiet`.

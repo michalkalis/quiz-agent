@@ -114,6 +114,7 @@ struct ContentView: View {
     private var startSetupScreen: some View {
         StartSetupView(
             whoOptions: viewModel.startSetupWhoOptions(multiplayerEnabled: appConfig.multiplayerEnabled),
+            onSkip: skipStartSetup,
             onFinish: finishStartSetup
         )
         // Home is not on screen yet, so the setup asks for the family topics
@@ -157,6 +158,14 @@ struct ContentView: View {
         viewModel.applyStartSetup(picks)
         opensTogetherTab = picks.who == .multiplayer
         startSetup.complete(picks)
+    }
+
+    /// "Skip" lands where finishing lands, on Home, with the settings as
+    /// they were.
+    private func skipStartSetup(on step: StartSetupFlow.Step) {
+        navModel.clearAll()
+        opensTogetherTab = false
+        startSetup.skip(on: step)
     }
 
     /// #82 item 5: replay presents as a cover over the existing navigation

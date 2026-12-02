@@ -241,7 +241,7 @@ struct StartSetupFlowTests {
     // moves on) and no way to close, must hold on the real screen too.
     @Test("the screen: no option selected, no Next and no close")
     func screenStartsEmpty() async throws {
-        let view = StartSetupView(whoOptions: Self.all) { _ in }
+        let view = StartSetupView(whoOptions: Self.all, onSkip: { _ in }) { _ in }
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(text: "Who's playing?") }

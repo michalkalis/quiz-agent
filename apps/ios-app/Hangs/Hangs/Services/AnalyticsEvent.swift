@@ -114,6 +114,9 @@ enum AnalyticsEvent: Equatable {
     /// #253: the start setup finished with the player's picks; `pace` and
     /// `sound` are left out when the branch skipped them.
     case startSetupCompleted(who: StartSetupFlow.Who, pace: StartSetupFlow.Pace?, sound: StartSetupFlow.Sound?)
+    /// #253: "Skip" left the start setup; `step` = the question on screen
+    /// (who / age / pace / sound). The settings stay as they were.
+    case startSetupSkipped(step: StartSetupFlow.Step)
     /// #253: the Home "How you play" card opened its sheet.
     case homePlaySettingsOpened
 
@@ -163,6 +166,7 @@ enum AnalyticsEvent: Equatable {
         case .extraCategoryQuizStarted: "extra_category_quiz_started"
         case .startSetupShown: "start_setup_shown"
         case .startSetupCompleted: "start_setup_completed"
+        case .startSetupSkipped: "start_setup_skipped"
         case .homePlaySettingsOpened: "home_play_settings_opened"
         }
     }
@@ -284,6 +288,8 @@ enum AnalyticsEvent: Equatable {
             [("trigger", .string(trigger.rawValue))]
         case let .startSetupCompleted(who, pace, sound):
             [("who", .string(who.rawValue)), ("pace", pace.map { .string($0.rawValue) }), ("sound", sound.map { .string($0.rawValue) })]
+        case let .startSetupSkipped(step):
+            [("step", .string(step.rawValue))]
         }
         return pairs.reduce(into: [:]) { result, pair in
             if let value = pair.1 { result[pair.0] = value }

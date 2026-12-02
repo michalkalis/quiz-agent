@@ -3,8 +3,8 @@
 //  Hangs
 //
 //  #253 — the start setup before playing (founder 2026-11-29/30, 2026-12-01):
-//  three questions, one per screen, nothing picked in advance, no way to
-//  close or skip it. A tap on an answer moves on by itself; a swipe goes back
+//  three questions, one per screen, nothing picked in advance. Since
+//  2026-12-02 "Skip" in the top bar leaves it on any question. A tap on an answer moves on by itself; a swipe goes back
 //  to an earlier question, and forward only as far as the questions already
 //  answered allow. "Who's playing?" decides how many of the others are
 //  asked: together goes straight to the Together tab (its host sets the
@@ -15,7 +15,8 @@
 import Foundation
 
 struct StartSetupFlow: Equatable {
-    enum Step: Equatable {
+    /// The raw value names the step in `start_setup_skipped`.
+    enum Step: String {
         case who, age, pace, sound
     }
 

@@ -85,7 +85,8 @@ Kandidáti na štart (nie finál, doplní 220.2):
   Čo: PR so zmenou `fastlane/metadata/*/{name,subtitle,keywords}.txt` → po zlúčení `asc-store-upload` steps=listing dry run → apply → znova dry run, na najbližšej editovateľnej verzii (ideálne verzia pre #217). Review, ktoré beží, nerušiť.
   Hotové: druhý dry run bez PATCH, živé ASC = repo.
 
-- [ ] **220.6 Nástroj pre CPP, eventy a PPO** · agent
+- [~] **220.6 Nástroj pre CPP, eventy a PPO** · agent
+  2026-12-02: kroky `custom-pages`, `event`, `marketing-review` v `scripts/asc_marketing.py` (obsah `fastlane/store_marketing.json`, obrázky `fastlane/app_event/`, testy `scripts/test_asc_marketing.py`); PPO zatiaľ nie. Podanie: vlastná submission bez verzie appky (Apple dovolí jednu takú popri verzii).
   Čo: nový skript `scripts/asc_marketing.py` (pôvodný má už 417 riadkov) s krokmi `cpp`, `events`, `experiment`, vstupy v `apps/ios-app/Hangs/fastlane/marketing/` (texty per lokalizácia, médiá, kľúčové slová na stránku), napojený na `asc-store-upload.yml`; podanie na review cez review submissions. Dry run ako pri listingu.
   Prečo: agent nahráva sám po schválení, bez klikania v ASC.
   Hotové: dry run vypíše plán zmien pre testovaciu CPP aj event; testy na skladanie požiadaviek.

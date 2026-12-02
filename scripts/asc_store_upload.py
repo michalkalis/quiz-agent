@@ -8,10 +8,11 @@ Sources of truth (all in apps/ios-app/Hangs/fastlane/):
   metadata/age_rating.json           age rating questionnaire answers (ageRatingDeclarations attributes)
   Hangs.xcodeproj MARKETING_VERSION  the App Store version string
   store_copy.json                    TestFlight Test Information, What to Test, IAP texts, consumables to create
-  screenshots/<locale>/NN-*.jpg      6.9" iPhone screenshots (1320x2868)
+  screenshots/<locale>/NN-*.jpg      6.9" iPhone screenshots (1320x2868); the .png ones are for custom product pages only
+  store_marketing.json, app_event/   custom product pages + In-App Event (asc_marketing.py, #220 — App Store listing)
 
 Dry run by default (prints what would change). `--apply` writes. Steps are opt-in:
-  python scripts/asc_store_upload.py --steps listing,review,testflight,iap-create,iap-price,iap,iap-mirror,iap-review,screenshots,version,age-rating,beta-group,groups-setup,promote,phased-release [--build 66 [--submit-beta-review]] --apply
+  python scripts/asc_store_upload.py --steps listing,review,testflight,iap-create,iap-price,iap,iap-mirror,iap-review,screenshots,version,age-rating,beta-group,groups-setup,promote,phased-release,custom-pages,event,marketing-review [--build 66 [--submit-beta-review]] --apply
 Runs in CI with the ASC_API_* secrets (see .github/workflows/asc-store-upload.yml).
 
 Target app (#234 — Trubbo Beta): ASC_AUDIT_BUNDLE_ID, default the live app com.missinghue.hangs. For
@@ -33,6 +34,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import asc_iap_mirror as mirror
+import asc_marketing as marketing
 import requests
 from asc_audit import (
     BASE,
@@ -354,7 +356,7 @@ def step_screenshots(app_id: str) -> None:
     print("screenshots")
     ver = editable_version(app_id)
     locs = {l["attributes"]["locale"]: l for l in get(f"/appStoreVersions/{ver['id']}/appStoreVersionLocalizations").get("data", [])}
-    for loc in LOCALES:
+    for loc in LOCALES:  # .jpg only: the .png shots belong to custom product pages (store_marketing.json)
         files = sorted((FL / "screenshots" / loc).glob("*.jpg")) or sorted((FL / "screenshots" / loc.split("-")[0]).glob("*.jpg"))
         if not files or loc not in locs:
             print(f"  skip {loc}: {'no files' if not files else 'no version localization yet (run listing first)'}")
@@ -628,6 +630,12 @@ def main() -> int:
         step_promote(app_id, copy, args.build, args.group)
     if "phased-release" in steps:
         step_phased_release(app_id)
+    if "custom-pages" in steps:
+        marketing.step_custom_pages(sys.modules[__name__], app_id)
+    if "event" in steps:
+        marketing.step_event(sys.modules[__name__], app_id)
+    if "marketing-review" in steps:  # after the two above: submits what they prepared
+        marketing.step_marketing_review(sys.modules[__name__], app_id)
     return 0
 
 

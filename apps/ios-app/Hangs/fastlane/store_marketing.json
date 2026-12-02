@@ -1,0 +1,67 @@
+{
+  "_doc": "Custom product pages and the In-App Event (#220 — App Store listing; founder approved 2026-12-01). Pushed by scripts/asc_marketing.py (steps custom-pages, event, marketing-review of asc_store_upload.py). Texts per language (en serves en-US and en-GB); screenshots are file names in screenshots/<language>/, in store order.",
+  "custom_pages": [
+    {
+      "name": "Play by voice",
+      "deep_link": null,
+      "screenshots": ["01-listening.jpg", "03-result.jpg", "02-confirm.jpg", "04-mcq.jpg", "06-pack.jpg"],
+      "promotional_text": {
+        "en": "Trubbo reads each question aloud and you answer in your own words. Every question is checked against sources, and you hear why the answer is right.",
+        "sk": "Trubbo prečíta každú otázku nahlas a ty odpovieš vlastnými slovami. Každú otázku overíme podľa zdrojov a hneď si vypočuješ, prečo je odpoveď správna.",
+        "cs": "Trubbo přečte každou otázku nahlas a ty odpovíš vlastními slovy. Každou otázku ověříme podle zdrojů a hned si vyslechneš, proč je odpověď správná."
+      }
+    },
+    {
+      "name": "Play together",
+      "deep_link": null,
+      "screenshots": ["07-together.png", "08-ranking.png", "01-listening.jpg", "03-result.jpg", "06-pack.jpg"],
+      "promotional_text": {
+        "en": "One phone reads the questions aloud, everyone answers on their own phone. Others join on the same Wi-Fi, with a QR code or a link. Ranking at the end.",
+        "sk": "Jeden mobil číta otázky nahlas, odpovedá každý na svojom. Ostatní sa pripoja na tej istej Wi-Fi, cez QR kód alebo odkaz. Na konci poradie.",
+        "cs": "Jeden mobil čte otázky nahlas, odpovídá každý na svém. Ostatní se připojí na stejné Wi-Fi, přes QR kód nebo odkaz. Na konci pořadí."
+      }
+    },
+    {
+      "name": "Daily challenge",
+      "deep_link": null,
+      "screenshots": ["09-daily.png", "10-dailyresult.png", "01-listening.jpg", "03-result.jpg", "04-mcq.jpg"],
+      "promotional_text": {
+        "en": "A new quiz every day, the same questions for every player in your language. Finish it for extra questions that last until midnight.",
+        "sk": "Každý deň nový kvíz, rovnaké otázky pre všetkých hráčov v tvojom jazyku. Keď ho dohráš, dostaneš otázky navyše, ktoré platia do polnoci.",
+        "cs": "Každý den nový kvíz, stejné otázky pro všechny hráče ve tvém jazyce. Když ho dohraješ, dostaneš otázky navíc, které platí do půlnoci."
+      }
+    }
+  ],
+  "event": {
+    "_deep_link": "No link opens the daily challenge yet (the app's universal links are /join and /play only, task 220.7 — deep links for pages and events). Without one, Open starts the app on Home, where the daily challenge row is.",
+    "reference_name": "Daily challenge December 2026",
+    "badge": "CHALLENGE",
+    "deep_link": null,
+    "purchase_requirement": "NO_COST_ASSOCIATED",
+    "purpose": "APPROPRIATE_FOR_ALL_USERS",
+    "priority": "NORMAL",
+    "_schedule": "Times in Bratislava/Prague time. publish_start 'earliest' = 14 days before the start (Apple's maximum), or the moment of the upload when that is already past. Territories: every one where the app is available.",
+    "event_start": "2026-12-15T00:00:00+01:00",
+    "event_end": "2027-01-14T23:59:00+01:00",
+    "publish_start": "earliest",
+    "card_image": "app_event/card.png",
+    "details_image": "app_event/details.png",
+    "texts": {
+      "en": {
+        "name": "Daily challenge",
+        "short": "A new quiz every day, for all players",
+        "long": "Same questions for everyone each day. Finish them and get extra questions until midnight."
+      },
+      "sk": {
+        "name": "Denná výzva",
+        "short": "Každý deň nový kvíz pre všetkých hráčov",
+        "long": "Každý deň tie isté otázky pre všetkých. Keď ich dohráš, dostaneš otázky navyše do polnoci."
+      },
+      "cs": {
+        "name": "Denní výzva",
+        "short": "Každý den nový kvíz pro všechny hráče",
+        "long": "Každý den stejné otázky pro všechny. Když je dohraješ, dostaneš otázky navíc do půlnoci."
+      }
+    }
+  }
+}

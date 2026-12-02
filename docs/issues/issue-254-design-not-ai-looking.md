@@ -1,7 +1,7 @@
 # #254 — Vzhľad, ktorý nepôsobí ako z AI: pravidlá a dotiahnutie webu, promo a appky
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-02 prvá dávka rozhodnutá a zlúčená (pravidlá platia, vedľajšie stránky, modrá zdieľaná karta, plná farba vo videu, písmo nechať, farby kategórií podľa appky); tretia dávka ukážok (web o vzniku otázok, rámik telefónu, kresby vo videách, titulky, kresby v appke) čaká na foundera; founder schválil riešiť všetkých 15 návrhov z rešerše; každú zmenu a návrh chce vidieť a schváliť pred zlúčením.
+**Status:** 2026-12-02 prvá dávka rozhodnutá a zlúčená (pravidlá platia, vedľajšie stránky, modrá zdieľaná karta, plná farba vo videu, písmo nechať, farby kategórií podľa appky); tretia dávka rozhodnutá (samostatná stránka o vzniku otázok, rámik telefónu ostáva, kresba na úvodnej karte videa, štýl titulkov zapísaný, štyri kresby v appke); founder schválil riešiť všetkých 15 návrhov z rešerše; každú zmenu a návrh chce vidieť a schváliť pred zlúčením.
 **Zdroj:** [rešerš](../research/design-bez-ai-vzhladu-2026-12-02.md) (PR #1058), founder 2026-12-02: „za mňa môžeš asi každý návrh riešiť, všetky zmeny/návrhy chcem pozrieť a schváliť“.
 
 ## Cieľ
@@ -23,16 +23,16 @@ Web, promo a appka majú jeden rukopis a nič z toho nepôsobí ako vygenerovan�
 | 254.3 | Nástroje: frontend-design pre prácu na webe; kontrola pohľadom ako povinný krok pri zmene vzhľadu (do pravidiel) | |
 | 254.4 | Web: stránky hry, pozvánky a 404 v rovnakom vzhľade ako hlavná stránka | hotové 2026-12-02 (PR #1064): nový vzhľad, na webe |
 | 254.5 | Web: časť „ako to funguje“ s ilustráciami situácií namiesto mriežky krokov | hotové 2026-12-02 (PR #1063): founder vybral farebné karty s obrázkami, všetky štyri kresby schválené, „pozor na padding zhora“ (upravené) |
-| 254.6 | Web: sekcia alebo článok o tom, ako vznikajú otázky a ilustrácie | ukážka (sekcia alebo samostatná stránka) čaká na foundera od 2026-12-02 |
+| 254.6 | Web: sekcia alebo článok o tom, ako vznikajú otázky a ilustrácie | rozhodnuté 2026-12-02: samostatná stránka len o otázkach (bez časti o kresbách), odkaz v pätičke; krok o schvaľovaní prepísať (do App Store idú len otázky, ktoré prešli všetkými kontrolami; founder hodnotí časť otázok kvôli zlepšovaniu postupu); spätná väzba k otázkam aj vo verzii z App Store sa navrhuje zvlášť |
 | 254.7 | Písmo nadpisov: web Calistoga, appka a videá Rethink Sans; nechať alebo zjednotiť (rozhodnutie foundera) | rozhodnuté 2026-12-02: nechať rozdiel |
 | 254.8 | Promo: ukážkové video appky bez žiariacich kruhov, plochá farba kategórie | hotové 2026-12-02 (PR #1065, farby kategórií podľa appky PR #1066): plná farba kategórie („aj svetlý odtieň je ok“); telefón bez tieňa, bublina hráča biela |
-| 254.9 | Promo: ilustrácie z novej sady do videí a karuselov | ukážka (úvodná karta videa, obálka karuselu) čaká na foundera od 2026-12-02 |
-| 254.10 | Promo: vlastný štýl titulkov zapísaný v pravidlách | návrh pravidla čaká na foundera od 2026-12-02 |
+| 254.9 | Promo: ilustrácie z novej sady do videí a karuselov | rozhodnuté 2026-12-02: kresba len na úvodnej karte videa, vycentrovať podľa vizuálnej váhy (viac doprava); v karuseli ostáva Trubbo |
+| 254.10 | Promo: vlastný štýl titulkov zapísaný v pravidlách | rozhodnuté 2026-12-02: dnešný štýl zapísaný ako pravidlo 34 |
 | 254.11 | Promo: snímky v App Store ako príbeh cez celú sadu (pri najbližšej aktualizácii) | |
-| 254.12 | Promo: rámik telefónu vo videách, nechať alebo obmedziť (rozhodnutie foundera) | tri varianty čakajú na foundera od 2026-12-02 |
+| 254.12 | Promo: rámik telefónu vo videách, nechať alebo obmedziť (rozhodnutie foundera) | rozhodnuté 2026-12-02: rámik ostáva celý čas ako dnes |
 | 254.13 | Appka: zdieľaná karta bez farebného prechodu | hotové 2026-12-02 (PR #1067): plochá modrá v appke aj na serveri; v appke od ďalšieho buildu |
 | 254.14 | Appka: čitateľnosť pri posuvníku priehľadnosti iOS 27 (len kontrola, oprava ak treba) | |
-| 254.15 | Appka: ilustrácie v rovnakom štýle na miestach, kde sú len texty (prázdne stavy, koniec kvízu) | ukážka štyroch prázdnych stavov čaká na foundera od 2026-12-02 |
+| 254.15 | Appka: ilustrácie v rovnakom štýle na miestach, kde sú len texty (prázdne stavy, koniec kvízu) | schválené 2026-12-02: všetky štyri kresby (žiadne balíčky, prihlásenie, balíčky sa nenačítali, kvíz ešte nikto nedokončil) |
 
 ## Poradie
 

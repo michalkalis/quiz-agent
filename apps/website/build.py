@@ -234,12 +234,20 @@ def fill_link_css(page: str) -> str:
     return page.replace("{{gen.link_css}}", css.strip())
 
 
-def link_page(name: str) -> str:
-    """play.html or join.html with the shared copy-then-App-Store script (src/link-page.js) inlined."""
+def link_page(name: str, campaign: str) -> str:
+    """play.html or join.html with the shared copy-then-App-Store script (src/link-page.js) inlined.
+
+    Each language's App Store button gets the campaign token (ct=web_<lang>_<campaign>), so App Store Connect
+    counts installs from friends' quiz links and game invites like the question pages."""
     page = fill_link_css((SRC / name).read_text("utf-8"))
     if page.count("{{gen.link_page_js}}") != 1:
         raise ValueError(f"{name}: needs exactly one {{{{gen.link_page_js}}}}")
     page = page.replace("{{gen.link_page_js}}", (SRC / "link-page.js").read_text("utf-8").strip())
+    for lang, url in STORE.items():
+        plain = f'href="{url}"'
+        if page.count(plain) != 1:
+            raise ValueError(f"{name}: needs exactly one App Store link for {lang}")
+        page = page.replace(plain, f'href="{html.escape(topics.store(lang, url, campaign))}"')
     return page.replace("</body>", beacon() + "</body>", 1) if beacon() else page
 
 
@@ -367,12 +375,12 @@ def main() -> int:
         (OUT / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(SRC / name, OUT / name)
     for name in LINK_PAGES:
-        (OUT / name).write_text(link_page(name), "utf-8")
+        (OUT / name).write_text(link_page(name, Path(name).stem), "utf-8")
     (OUT / "404.html").write_text(fill_link_css((SRC / "404.html").read_text("utf-8")), "utf-8")
     # #234: Trubbo Beta invites on /beta/join (its own universal link path, see the AASA); without the app the
     # link lands on the same page as /join.
     (OUT / "beta").mkdir(exist_ok=True)
-    (OUT / "beta" / "join.html").write_text(link_page("join.html"), "utf-8")
+    (OUT / "beta" / "join.html").write_text(link_page("join.html", "beta_join"), "utf-8")
     # "Hear the question" recordings, one per language (src/audio/question-<lang>.mp3); the page falls back to
     # the browser's voice while one is missing.
     if (SRC / "audio").is_dir():

@@ -15,10 +15,11 @@ lands it registers its gate in `BUILT_GATES` and the cases flip to real passes
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 import pytest
+from app.verification.source_quality import classify_source
 
 CASES = json.loads(
     (Path(__file__).parents[1] / "fixtures/qa_gates_238/regression_cases.json").read_text()
@@ -34,8 +35,17 @@ PLAN_STEP = {
     "approval_hash": "step 5 (F5 approval tied to exact text)",
 }
 
+def _source_quality(question: dict) -> list[str]:
+    q = classify_source(question["source_url"])
+    return [f"source is a banned kind: {q.kind}"] if q.banned else []
+
+
 # gate -> function(question row) -> list of findings. Filled as steps land.
-BUILT_GATES: dict[str, Callable[[dict], list[str]]] = {}
+# The excerpt gate needs the fetched page, so it is covered by
+# test_source_fetch.py / test_excerpt_check.py, not by this offline set.
+BUILT_GATES: dict[str, Callable[[dict], list[str]]] = {
+    "source_quality": _source_quality,
+}
 
 
 def _findings(question: dict) -> list[str]:

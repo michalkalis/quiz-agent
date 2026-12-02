@@ -42,6 +42,9 @@ dependencies = [
     # Backend arch review 2026-07-18 — DSN-gated crash reporting for the API
     # process (main.py) and the arq worker (worker.on_startup).
     "sentry-sdk[fastapi]>=2.0.0",
+    # #238 — question QA gates: main-text extraction of non-Wikipedia sources
+    # (app/verification/source_fetch.py).
+    "trafilatura>=2.0.0",
 ]
 
 [project.optional-dependencies]

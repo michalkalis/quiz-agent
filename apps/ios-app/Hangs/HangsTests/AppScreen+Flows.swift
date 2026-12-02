@@ -34,6 +34,10 @@ extension AppScreen {
             await makePacks()
         case .myPacksLoadFailed:
             await makePacksLoadFailed()
+        case .myPacksEmpty:
+            await makePacksEmpty()
+        case .myPacksSignIn:
+            await makePacksSignIn()
         case .dailyEndGood, .dailyEndWeak, .homeDaily, .homeDailyPlayed, .homeDailyOffer, .homeDailyPlayedBonus:
             await makeDaily()
         case .roomLobbyHost, .roomLobbyGuest, .roomQuestion, .roomQuestionHost, .roomReveal, .roomRevealTyped, .roomRevealPaused, .roomFinal, .roomFinalExpanded, .roomRules, .roomRulesLobby, .roomLobbyHostFull,

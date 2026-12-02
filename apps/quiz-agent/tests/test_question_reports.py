@@ -33,6 +33,7 @@ from app.analytics.recorder import AnalyticsRecorder, drain_pending
 from app.api import deps
 from app.api.routes import question_reports as routes
 from app.auth.account_service import erase_anonymous
+from app.auth.data_export import export_trail
 from app.auth.tokens import TokenService
 from app.db.base import utcnow
 from app.db.models import AnalyticsEvent, QuestionReport
@@ -401,6 +402,66 @@ async def test_database_blip_is_a_retryable_503(client, manager):
     with patch.object(manager, "get_session", AsyncMock(side_effect=blip)):
         resp = await client.post(_url(session.session_id), json=BODY, headers=_bearer())
     assert resp.status_code == 503
+
+
+async def _expire(manager: SessionManager, session) -> None:
+    session.expires_at = utcnow() - timedelta(minutes=1)
+    await manager.update_session(session)
+    assert await manager.get_session(session.session_id) is None
+
+
+async def test_report_after_the_quiz_expired_is_kept_and_checked(
+    client, manager, db_sessionmaker
+):
+    """A report made offline is sent when the phone is back online, often
+    after the 30-minute session ended. It must not be lost, and it is still
+    checked against the ended quiz's record (owner, question, answer)."""
+    session = await _quiz(manager)
+    await _expire(manager, session)
+    resp = await client.post(_url(session.session_id), json=BODY, headers=_bearer())
+    assert resp.status_code == 200, resp.text
+    [row] = await _rows(db_sessionmaker)
+    assert row.late is True
+    assert (row.player_answer, row.verdict, row.game_kind) == (
+        "Diamant",
+        "incorrect",
+        "solo",
+    )
+
+    outside = await client.post(
+        _url(session.session_id, "q-never-served"), json=BODY, headers=_bearer()
+    )
+    assert outside.status_code == 404
+
+
+async def test_late_report_on_someone_elses_ended_quiz_is_refused(
+    client, manager, db_sessionmaker
+):
+    """Ending does not loosen ownership: a stranger still gets the #144 404."""
+    session = await _quiz(manager, owner=OTHER)
+    await _expire(manager, session)
+    resp = await client.post(_url(session.session_id), json=BODY, headers=_bearer())
+    assert resp.status_code == 404
+    assert await _rows(db_sessionmaker) == []
+
+
+async def test_unknown_session_is_refused(client, db_sessionmaker):
+    """Ended sessions stay on record, so an id with no record at all was
+    never a quiz: nothing to check the report against."""
+    resp = await client.post(_url("no-such-session"), json=BODY, headers=_bearer())
+    assert resp.status_code == 404
+    assert await _rows(db_sessionmaker) == []
+
+
+async def test_reports_are_in_the_players_data_export(client, manager, db_sessionmaker):
+    """GDPR Art. 15/20: the player's own words and answer are their data."""
+    session = await _quiz(manager)
+    await client.post(_url(session.session_id), json=BODY, headers=_bearer())
+    async with db_sessionmaker() as db:
+        trail = await export_trail(db, [PLAYER])
+    [report] = trail["question_reports"]
+    assert report["text"] == "Diamant je uhlík"
+    assert report["player_answer"] == "Diamant"
 
 
 async def test_erasing_the_player_deletes_their_reports(

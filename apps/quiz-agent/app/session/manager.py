@@ -214,6 +214,14 @@ class SessionManager:
         session._store_version = stored.version
         return session
 
+    async def get_ended_session(self, session_id: str) -> Optional[QuizSession]:
+        """Read-only copy of a session that has ended (expired or deleted), or
+        None when no such session was ever stored. Never for playing on."""
+        data_json = await self._store.get_record(session_id)
+        if data_json is None:
+            return None
+        return QuizSession.model_validate_json(data_json)
+
     async def update_session(self, session: QuizSession) -> bool:
         """Write ``session`` back if nobody else wrote since it was read.
 

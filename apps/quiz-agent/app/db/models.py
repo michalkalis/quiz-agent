@@ -877,6 +877,11 @@ class QuestionReport(Base):
     text: Mapped[str | None] = mapped_column(Text, nullable=True)
     player_answer: Mapped[str | None] = mapped_column(Text, nullable=True)
     verdict: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Sent after the quiz had ended (the app queues reports made offline);
+    # still checked against the ended quiz's stored record.
+    late: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False, server_default="false"
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )

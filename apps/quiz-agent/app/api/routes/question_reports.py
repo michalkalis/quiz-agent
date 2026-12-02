@@ -4,7 +4,9 @@
 ``question_reports`` per account and question: a later report from the same
 account replaces the earlier one, so the founder's counts are counts of people.
 The question must have been served in that quiz, and the player's answer and
-verdict are read from the server's own record of it, never from the app.
+verdict are read from the server's own record of it, never from the app. A
+report that arrives after the quiz expired (queued offline) is checked against
+the ended quiz's stored record the same way and kept, marked ``late``.
 
 The app sends reports from a queue in the background and retries them, so the
 answer is small and the same on every retry: resending an unchanged report is
@@ -152,9 +154,15 @@ async def report_question(
         raise HTTPException(status_code=503, detail="Report storage unavailable")
     try:
         session = await session_manager.get_session(session_id)
+        late = False
+        if session is None:
+            # A report queued offline can arrive after the quiz has expired.
+            # Ended sessions stay on record, so it is checked the same way.
+            session = await session_manager.get_ended_session(session_id)
+            late = session is not None
         require_session_ownership(session, subject, session_id=session_id)  # #144
         return await _store_report(
-            request, session, question_id, body, sessionmaker, analytics, subject
+            request, session, question_id, body, sessionmaker, analytics, subject, late
         )
     except TRANSIENT_INFRA_ERRORS as exc:
         logger.warning("Transient error on question report (%s): %s", session_id, exc)
@@ -171,6 +179,7 @@ async def _store_report(
     sessionmaker,
     analytics: AnalyticsRecorder,
     subject: AuthSubject,
+    late: bool,
 ) -> QuestionReportResponse:
     session_id = session.session_id
     if not _was_served(session, question_id):
@@ -253,6 +262,7 @@ async def _store_report(
             text=text,
             player_answer=player_answer,
             verdict=verdict,
+            late=late,
             updated_at=now,
         )
         # The unique (account, question) pair settles a race between two

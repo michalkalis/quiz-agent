@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 from ..analytics.recorder import AnalyticsRecorder
+from ..analytics.session_kind import game_kind, session_build_channel
 from ..client_capabilities import ANSWER_CODES, has_capability
 from ..daily_challenge.schemas import CrowdStrip
 from ..evaluation.evaluator import UNMATCHED, AnswerEvaluator
@@ -417,6 +418,8 @@ class QuizFlowService:
                 ),
                 "is_pack": bool(session.pack_id),
                 "age_band": session.age_band,
+                "game_kind": game_kind(session),
+                "build_channel": session_build_channel(session),
             },
         )
 

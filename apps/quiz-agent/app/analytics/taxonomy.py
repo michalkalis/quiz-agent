@@ -10,11 +10,18 @@ data type.
 
 from __future__ import annotations
 
+# 2026-12-02: keys on both quiz funnel events. game_kind = solo | together |
+# kids | daily | pack | shared (the question reports' words); build_channel =
+# testflight | app_store from the session (``analytics/session_kind.py``):
+# only those two, since the server cannot tell a debug build from TestFlight.
+QUIZ_ROUND_PROPERTIES = frozenset({"game_kind", "build_channel"})
+
 # Emitted by this API, where the truth lives.
 SERVER_EVENTS: dict[str, frozenset[str]] = {
     # #236 family round: age_band = the round's content setting (never a
     # property of the player); repeats = it replays questions played before.
-    "quiz_started": frozenset(
+    "quiz_started": QUIZ_ROUND_PROPERTIES
+    | frozenset(
         {
             "category",
             "language",
@@ -48,9 +55,8 @@ SERVER_EVENTS: dict[str, frozenset[str]] = {
             "age_band",
         }
     ),
-    "quiz_completed": frozenset(
-        {"reason", "questions_asked", "score", "is_pack", "age_band"}
-    ),
+    "quiz_completed": QUIZ_ROUND_PROPERTIES
+    | frozenset({"reason", "questions_asked", "score", "is_pack", "age_band"}),
     "quota_hit": frozenset({"stage", "questions_used", "questions_limit", "plan"}),
     # 2026-11-21: a voice answer met the spent free voice allowance; enforced =
     # it was refused (false: a build the refusal is not switched on for).
@@ -114,7 +120,9 @@ CLIENT_COMMON_PROPERTIES = frozenset({"build_channel"})
 # Posted by the app — only what the server cannot observe itself. Each event
 # also allows CLIENT_COMMON_PROPERTIES (merged into CLIENT_EVENTS below).
 _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
-    "app_opened": frozenset({"launch"}),
+    # 2026-12-02: language = the quiz language (sk | cs | en | uk), so
+    # activation and return can be split by market.
+    "app_opened": frozenset({"launch", "language"}),
     "onboarding_finished": frozenset({"outcome", "step"}),
     "quiz_context": frozenset(
         {

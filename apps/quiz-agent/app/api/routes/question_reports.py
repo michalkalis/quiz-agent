@@ -38,6 +38,7 @@ from ..deps import (
 from ..session_auth import require_session_ownership
 from ..submit_errors import TRANSIENT_INFRA_ERRORS
 from ...analytics.recorder import AnalyticsRecorder
+from ...analytics.session_kind import game_kind, session_build_channel
 from ...auth.identity import AuthSubject
 from ...db.base import utcnow
 from ...db.models import QuestionReport
@@ -81,20 +82,6 @@ class QuestionReportRequest(BaseModel):
 
 class QuestionReportResponse(BaseModel):
     id: str = Field(..., description="The report; the same id on every retry")
-
-
-def _game_kind(session: QuizSession) -> str:
-    if session.room_game is not None or session.is_multiplayer():
-        return "together"
-    if session.daily_challenge_date:
-        return "daily"
-    if session.age_band:
-        return "kids"
-    if session.pack_id:
-        return "pack"
-    if session.shared_quiz_id:
-        return "shared"
-    return "solo"
 
 
 def _was_served(session: QuizSession, question_id: str) -> bool:
@@ -195,7 +182,7 @@ async def _store_report(
     reasons = list(dict.fromkeys(body.reasons))
     text = (body.text or "").strip() or None
     player_answer, verdict = _answer_and_verdict(session, question_id, subject_id)
-    channel = "testflight" if session.build_channel == "testflight" else "app_store"
+    channel = session_build_channel(session)
     app_version = (request.headers.get("X-App-Version") or "")[
         :APP_VERSION_MAX_CHARS
     ] or None
@@ -257,7 +244,7 @@ async def _store_report(
             app_version=app_version,
             build_channel=channel,
             screen=body.screen,
-            game_kind=_game_kind(session),
+            game_kind=game_kind(session),
             reasons=reasons,
             text=text,
             player_answer=player_answer,

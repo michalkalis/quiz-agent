@@ -36,10 +36,10 @@ Web, promo a appka majú jeden rukopis a nič z toho nepôsobí ako vygenerovan�
 
 ## Poradie
 
-1. 254.1 a 254.2 (základ, bez zmeny vzhľadu).
-2. Prvá dávka ukážok na schválenie: 254.4, 254.5, 254.8, 254.13 a rozhodnutia 254.7, 254.12.
-3. Po schválení kód po jednom PR; potom 254.6, 254.9, 254.10, 254.15.
-4. 254.11 pri najbližšej aktualizácii App Store, 254.14 pri najbližšom prechode appkou na iOS 27.
+1. 254.1 (vizuálne pravidlá), 254.2 (audit) a 254.3 (nástroje a kontrola pohľadom): základ, bez zmeny vzhľadu.
+2. Prvá dávka ukážok na schválenie: 254.4 (stránky hry, pozvánky a 404), 254.8 (ukážkové video bez žiary), 254.13 (zdieľaná karta bez prechodu) a rozhodnutie 254.7 (písmo nadpisov); potom 254.5 (ilustrácie v časti „ako to funguje“) a 254.12 (rámik telefónu).
+3. Po schválení kód po jednom PR; potom 254.6 (ako vznikajú otázky a ilustrácie), 254.9 (ilustrácie vo videách), 254.10 (štýl titulkov), 254.15 (ilustrácie v appke).
+4. 254.11 (snímky v App Store ako príbeh) pri najbližšej aktualizácii App Store, 254.14 (čitateľnosť pri posuvníku priehľadnosti) pri najbližšom prechode appkou na iOS 27.
 
 ## Mimo rozsahu
 

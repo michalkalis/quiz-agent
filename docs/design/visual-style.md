@@ -14,7 +14,7 @@ The visual twin of `copy-style.md`. Read it before any work that changes how the
 
 ## Colour
 
-6. **Flat colour only.** No gradients, no glows, no blurred colour blobs.
+6. **Flat colour is the default.** Category cards, buttons and page backgrounds are solid fills.
 7. **Ink is the action.** The main button is ink (near black), inverted in dark. Colour is for content: categories, the chosen option, status.
 8. **One colour per category, flat fill.** Cobalt, mandarin, mint, rose, yellow, violet, lime; text on it is ink or white by contrast, never a tint.
 9. **Status colours are reserved.** Green = listening for commands, pink = open mic for an answer, amber = warning. Red is for failures, not for a wrong answer.
@@ -26,7 +26,7 @@ The visual twin of `copy-style.md`. Read it before any work that changes how the
 12. **App:** content (questions, answers, scores) in Rethink Sans; controls in the system font so they follow Dynamic Type. Ukrainian content in Manrope.
 13. **Website:** headings in Calistoga, body in Funnel Sans, the wordmark in Rethink Sans ExtraBold.
 14. **Promo:** Rethink Sans.
-15. **Never a default font.** No system font stack, Inter, Roboto or Arial on a public page or picture.
+15. **Never a default font** (proposed; the game, invite and 404 pages do not follow it yet, see step 254.4 — stránky hry, pozvánky a 404). No system font stack, Inter, Roboto or Arial on a public page or picture.
 16. **Display text stays on one line** and scales down instead of wrapping. No "…" in buttons. (2026-07-12)
 17. **Sentence case.** No all-caps headlines; small uppercase labels only where the app already uses them.
 
@@ -44,18 +44,18 @@ The visual twin of `copy-style.md`. Read it before any work that changes how the
 
 ## Motion
 
-24. **Motion only where it carries meaning** (listening, countdown, card change, a word being spoken). No looping decoration, no scroll effects, no bounce. Everything stops under reduced motion. (2026-10-08)
+24. **Motion only where it carries meaning** (listening, countdown, card change, a word being spoken). No looping decoration. Everything stops under reduced motion. (2026-10-08)
 
 ## Proposed: never (the tell-tale signs of generated design)
 
 Each is a finding in review. Source: research `docs/research/design-bez-ai-vzhladu-2026-12-02.md`.
 
-25. Colour gradients on backgrounds or text; glowing accents.
-26. Glass or blur on content surfaces.
+25. Colour gradients on backgrounds or text; glowing accents; blurred colour blobs. (Still present on the share card and in the app demo video until steps 254.13 — zdieľaná karta and 254.8 — ukážkové video land.)
+26. Glass or blur on content surfaces on the website and in promo (the app already follows principle 3).
 27. A grid of identical cards made of icon, heading and text. Show steps with pictures or with the real screen.
 28. A badge or small label above the headline as decoration.
 29. Cards inside cards.
-30. Pulsing dots, auto-scrolling strips, elastic easing.
+30. Pulsing dots, auto-scrolling strips, scroll effects, strong elastic easing.
 31. Fake hand-made texture (paper, grain or scan filters) with nothing real behind it.
 32. Phone frames around every screen; use a frame only when the picture must read as "this is the app".
 

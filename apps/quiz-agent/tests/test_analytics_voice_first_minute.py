@@ -79,11 +79,23 @@ async def test_build_channel_is_kept_on_every_app_event():
         assert cleaned == {"build_channel": "testflight"}, name
 
 
-async def test_build_channel_is_app_only():
-    # Server events have no build: the channel comes from the app's own build.
+async def test_build_channel_is_on_server_events_only_where_the_session_knows_it():
+    # A server event has no build of its own. Only the quiz funnel events carry
+    # a channel, taken from the session the app opened with the exact
+    # X-Build-Channel header (2026-12-02); any other server event would have to
+    # guess, so it stays without one.
+    from app.analytics.session_kind import session_build_channel
     from app.analytics.taxonomy import SERVER_EVENTS
+    from quiz_shared.models.session import QuizSession
 
-    assert all("build_channel" not in keys for keys in SERVER_EVENTS.values())
+    with_channel = {n for n, keys in SERVER_EVENTS.items() if "build_channel" in keys}
+    assert with_channel == {"quiz_started", "quiz_completed"}
+    # Never "debug" and never a raw header value: testflight or app_store only.
+    for stored in (None, "testflight", "debug", "TestFlight"):
+        session = QuizSession(session_id="s", build_channel=stored)
+        assert session_build_channel(session) == (
+            "testflight" if stored == "testflight" else "app_store"
+        )
 
 
 async def test_new_capture_failure_reasons_pass_like_every_reason():

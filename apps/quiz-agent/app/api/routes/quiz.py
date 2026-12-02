@@ -26,6 +26,7 @@ from ..deps import (
 )
 from ..session_auth import require_session_ownership
 from ..submit_errors import phase_guard_error, retry_answer_error, submit_http_error
+from ...analytics.session_kind import game_kind, session_build_channel
 from ...auth.identity import AuthSubject
 from ...review_badge import apply_review_badge
 from ...serializers import (
@@ -291,6 +292,8 @@ async def start_quiz(
                     "max_questions": session.max_questions,
                     "age_band": session.age_band,
                     "repeats": repeats,
+                    "game_kind": game_kind(session),
+                    "build_channel": session_build_channel(session),
                 },
             )
             if session.room_game is not None:

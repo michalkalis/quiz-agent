@@ -842,3 +842,49 @@ class DailyCrewRemoval(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )
+
+
+class QuestionReport(Base):
+    """A player's report of a problem with one question (#255 — question report).
+
+    One row per account and question: a later report from the same account
+    replaces the earlier one, so counts per question are counts of people.
+    ``player_answer`` and ``verdict`` come from the server's own record of the
+    quiz, never from the app. ``build_channel`` (testflight | app_store) keeps
+    tester reports apart from store players.
+    """
+
+    __tablename__ = "question_reports"
+    __table_args__ = (
+        UniqueConstraint(
+            "subject_id", "question_id", name="uq_question_reports_subject_question"
+        ),
+        Index("ix_question_reports_question", "question_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    subject_id: Mapped[str] = mapped_column(Text, nullable=False)
+    question_id: Mapped[str] = mapped_column(Text, nullable=False)
+    session_id: Mapped[str] = mapped_column(Text, nullable=False)
+    language: Mapped[str] = mapped_column(Text, nullable=False)
+    app_version: Mapped[str | None] = mapped_column(Text, nullable=True)
+    build_channel: Mapped[str] = mapped_column(Text, nullable=False)
+    screen: Mapped[str] = mapped_column(Text, nullable=False)
+    game_kind: Mapped[str] = mapped_column(Text, nullable=False)
+    reasons: Mapped[list] = mapped_column(JSONB, nullable=False)
+    text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    player_answer: Mapped[str | None] = mapped_column(Text, nullable=True)
+    verdict: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Sent after the quiz had ended (the app queues reports made offline);
+    # still checked against the ended quiz's stored record.
+    late: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False, server_default="false"
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )

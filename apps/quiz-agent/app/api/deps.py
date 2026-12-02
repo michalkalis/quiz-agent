@@ -694,6 +694,20 @@ class AccountSharedQuizResultRecord(BaseModel):
     finished_at: Optional[datetime]
 
 
+class AccountQuestionReportRecord(BaseModel):
+    """A problem the person reported with a question (#255)."""
+
+    question_id: str
+    session_id: str
+    reasons: List[str]
+    text: Optional[str] = Field(description="What they wrote or said")
+    screen: str
+    player_answer: Optional[str] = Field(description="Their answer, as recorded")
+    verdict: Optional[str]
+    created_at: datetime
+    updated_at: datetime
+
+
 class AccountExportResponse(BaseModel):
     """GDPR Art. 20 data export for a Sign in with Apple account (issue #61, 61.5)
     or an anonymous identity (``apple_sub`` null; #193 — beta hardening).
@@ -739,6 +753,10 @@ class AccountExportResponse(BaseModel):
     shared_quiz_results: List[AccountSharedQuizResultRecord] = Field(
         default_factory=list,
         description="Own results on quizzes friends sent, oldest first",
+    )
+    question_reports: List[AccountQuestionReportRecord] = Field(
+        default_factory=list,
+        description="Problems reported with questions (#255), oldest first",
     )
 
 

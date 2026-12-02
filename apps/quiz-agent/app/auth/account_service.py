@@ -32,6 +32,7 @@ from ..db.models import (
     DailyUsage,
     Feedback,
     PlayerRecap,
+    QuestionReport,
     RefreshToken,
     SharedQuiz,
     SharedQuizResult,
@@ -279,6 +280,10 @@ async def _erase_personal_trail(session: AsyncSession, subject_ids: list[str]) -
             DailyCrewRemoval.subject_id.in_(subject_ids)
             | DailyCrewRemoval.removed_subject_id.in_(subject_ids)
         )
+    )
+    # #255: question reports carry the player's own words and answer.
+    await session.execute(
+        delete(QuestionReport).where(QuestionReport.subject_id.in_(subject_ids))
     )
     for subject_id in subject_ids:
         await _unlink_pack_orders(session, subject_id)

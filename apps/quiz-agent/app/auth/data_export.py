@@ -25,6 +25,7 @@ from ..db.models import (
     DailyChallengePlay,
     Feedback,
     PlayerRecap,
+    QuestionReport,
     SharedQuiz,
     SharedQuizResult,
     VoiceSample,
@@ -41,7 +42,39 @@ async def export_trail(session: AsyncSession, subject_ids: list[str]) -> dict:
         "player_recaps": await _player_recaps(session, subject_ids),
         "shared_quizzes": await _shared_quizzes(session, subject_ids),
         "shared_quiz_results": await _shared_quiz_results(session, subject_ids),
+        "question_reports": await _question_reports(session, subject_ids),
     }
+
+
+async def _question_reports(
+    session: AsyncSession, subject_ids: list[str]
+) -> list[dict]:
+    """#255 problems the person reported, with their own words and answer."""
+    rows = (
+        (
+            await session.execute(
+                select(QuestionReport)
+                .where(QuestionReport.subject_id.in_(subject_ids))
+                .order_by(QuestionReport.created_at)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    return [
+        {
+            "question_id": r.question_id,
+            "session_id": r.session_id,
+            "reasons": r.reasons,
+            "text": r.text,
+            "screen": r.screen,
+            "player_answer": r.player_answer,
+            "verdict": r.verdict,
+            "created_at": r.created_at,
+            "updated_at": r.updated_at,
+        }
+        for r in rows
+    ]
 
 
 async def _shared_quizzes(session: AsyncSession, subject_ids: list[str]) -> list[dict]:

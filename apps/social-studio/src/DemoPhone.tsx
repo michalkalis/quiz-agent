@@ -75,8 +75,9 @@ export const DemoPhone: React.FC<{src: string; rec: {w: number; h: number}; box:
 				width: box.outerW,
 				height: box.outerH,
 				borderRadius: box.radius + BEZEL,
+				// No drop shadow: on the flat category colour the mask line (PHONE_MASK) would cut it into a faint rectangle edge.
 				background: '#16171B',
-				boxShadow: '0 0 0 2px #2D2F36, 0 46px 90px rgba(17,18,22,.30), 0 10px 26px rgba(17,18,22,.20)',
+				boxShadow: '0 0 0 2px #2D2F36',
 			}}
 		>
 			<div style={{position: 'absolute', left: BEZEL, top: BEZEL, width: box.screenW, height: box.screenH, borderRadius: box.radius, overflow: 'hidden', background: '#000'}}>

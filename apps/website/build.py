@@ -49,7 +49,7 @@ CF_ANALYTICS_TOKEN = "329a3f70f8ae476d8e4bc5646eb80e1e"
 FAQ_COUNT = 6  # question/answer pairs per language in src/strings (faq.q1..faq.a6)
 BETA = "https://testflight.apple.com/join/qvbqMh1k"
 FONT_FILES = ["calistoga-latin.woff2", "calistoga-latin-ext.woff2", "funnel-sans-latin.woff2", "funnel-sans-latin-ext.woff2", "rethink-sans-latin.woff2"]
-STATIC = [*FONT_FILES, "funnel-OFL.txt", "calistoga-OFL.txt", "rethink-sans-OFL.txt", "app-store-badge.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "mascot.svg", "mail-logo.png", "og.png", "og-play.png", "og-join.png", "robots.txt", "404.html", "CNAME", "clip-test.html", "googlee2ff1698bc168aef.html", ".well-known/apple-app-site-association",
+STATIC = [*FONT_FILES, "funnel-OFL.txt", "calistoga-OFL.txt", "rethink-sans-OFL.txt", "app-store-badge.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "mascot.svg", "mail-logo.png", "og.png", "og-play.png", "og-join.png", "robots.txt", "CNAME", "clip-test.html", "googlee2ff1698bc168aef.html", ".well-known/apple-app-site-association",
           *[f"steps/step{n}-card.svg" for n in ("1-read", "2-answer", "3-meaning", "4-explain")]]
 
 # Pages a shared link lands on without the app (#232 quiz, #212 game invite), with src/link-page.js inlined.
@@ -228,9 +228,15 @@ Publisher: missinghue s.r.o., Prague. Contact: hi@trubbo.app
 """
 
 
+def fill_link_css(page: str) -> str:
+    """Shared look of play, join and 404 (src/link-page.css, fonts inlined) into the page's <style>."""
+    css = (SRC / "link-page.css").read_text("utf-8").replace("{{gen.fonts}}", FONTS)
+    return page.replace("{{gen.link_css}}", css.strip())
+
+
 def link_page(name: str) -> str:
     """play.html or join.html with the shared copy-then-App-Store script (src/link-page.js) inlined."""
-    page = (SRC / name).read_text("utf-8")
+    page = fill_link_css((SRC / name).read_text("utf-8"))
     if page.count("{{gen.link_page_js}}") != 1:
         raise ValueError(f"{name}: needs exactly one {{{{gen.link_page_js}}}}")
     page = page.replace("{{gen.link_page_js}}", (SRC / "link-page.js").read_text("utf-8").strip())
@@ -362,6 +368,7 @@ def main() -> int:
         shutil.copy2(SRC / name, OUT / name)
     for name in LINK_PAGES:
         (OUT / name).write_text(link_page(name), "utf-8")
+    (OUT / "404.html").write_text(fill_link_css((SRC / "404.html").read_text("utf-8")), "utf-8")
     # #234: Trubbo Beta invites on /beta/join (its own universal link path, see the AASA); without the app the
     # link lands on the same page as /join.
     (OUT / "beta").mkdir(exist_ok=True)

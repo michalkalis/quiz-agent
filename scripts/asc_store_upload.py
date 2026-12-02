@@ -12,7 +12,7 @@ Sources of truth (all in apps/ios-app/Hangs/fastlane/):
   store_marketing.json, app_event/   custom product pages + In-App Event (asc_marketing.py, #220 — App Store listing)
 
 Dry run by default (prints what would change). `--apply` writes. Steps are opt-in:
-  python scripts/asc_store_upload.py --steps listing,review,testflight,iap-create,iap-price,iap,iap-mirror,iap-review,screenshots,version,age-rating,beta-group,groups-setup,promote,phased-release,custom-pages,event,marketing-review,custom-pages-review [--build 66 [--submit-beta-review]] --apply
+  python scripts/asc_store_upload.py --steps listing,review,testflight,iap-create,iap-price,iap,iap-mirror,iap-review,screenshots,version,age-rating,beta-group,groups-setup,promote,phased-release,custom-pages,event,marketing-review,custom-pages-review,marketing-status [--build 66 [--submit-beta-review]] --apply
 Runs in CI with the ASC_API_* secrets (see .github/workflows/asc-store-upload.yml).
 
 Target app (#234 — Trubbo Beta): ASC_AUDIT_BUNDLE_ID, default the live app com.missinghue.hangs. For
@@ -35,6 +35,7 @@ from pathlib import Path
 
 import asc_iap_mirror as mirror
 import asc_marketing as marketing
+import asc_marketing_review as marketing_review
 import requests
 from asc_audit import (
     BASE,
@@ -662,9 +663,11 @@ def main() -> int:
     if "event" in steps:
         marketing.step_event(sys.modules[__name__], app_id)
     if "marketing-review" in steps:  # after the two above: submits what they prepared
-        marketing.step_marketing_review(sys.modules[__name__], app_id)
+        marketing_review.step_marketing_review(sys.modules[__name__], app_id)
     if "custom-pages-review" in steps:
-        marketing.step_custom_pages_review(sys.modules[__name__], app_id)
+        marketing_review.step_custom_pages_review(sys.modules[__name__], app_id)
+    if "marketing-status" in steps:  # read only
+        marketing_review.step_marketing_status(sys.modules[__name__], app_id)
     return 0
 
 

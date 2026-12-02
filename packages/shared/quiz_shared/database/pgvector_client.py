@@ -644,9 +644,8 @@ class PgvectorQuestionStore:
             query_embedding = await self._embed(question_text)
         distance = questions_table.c.embedding.cosine_distance(query_embedding)
         async with self._session_factory() as session:
-            stmt = (
-                select(questions_table, distance.label("distance"))
-                .where(questions_table.c.embedding.is_not(None))
+            stmt = select(questions_table, distance.label("distance")).where(
+                questions_table.c.embedding.is_not(None)
             )
             if live_only:
                 stmt = stmt.where(text(_LIVE_CORPUS_SQL))

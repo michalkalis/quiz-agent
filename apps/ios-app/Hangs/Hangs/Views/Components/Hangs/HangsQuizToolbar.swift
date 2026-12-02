@@ -43,6 +43,7 @@ extension View {
         onMute: (() -> Void)?,
         onPause: (() -> Void)?,
         onSettings: @escaping () -> Void,
+        onReportQuestion: (() -> Void)? = nil,
         onFeedback: (() -> Void)? = nil,
         onRateQuestion: (() -> Void)? = nil
     ) -> some View {
@@ -75,6 +76,7 @@ extension View {
             ToolbarItem(placement: .topBarTrailing) {
                 QuizOverflowMenu(
                     onSettings: onSettings,
+                    onReportQuestion: onReportQuestion,
                     onFeedback: onFeedback,
                     onRateQuestion: onRateQuestion
                 )
@@ -193,13 +195,24 @@ struct QuizPauseToolbarButton: View {
 /// The ⋯ menu: everything that is NOT a mid-question control. Feedback and
 /// Rate question keep their TestFlight/Debug gating — nil closure = no row,
 /// which is exactly what an App Store build passes.
+/// #255 (founder 2026-12-02): "Report a problem" is the top row in every
+/// build, the one way a player reports a question (no new buttons on the
+/// question or result screen); nil = no quiz to report from.
 struct QuizOverflowMenu: View {
     let onSettings: () -> Void
+    var onReportQuestion: (() -> Void)?
     var onFeedback: (() -> Void)?
     var onRateQuestion: (() -> Void)?
 
     var body: some View {
         Menu {
+            if let onReportQuestion {
+                Button(action: onReportQuestion) {
+                    Label("Report a problem", systemImage: "flag")
+                }
+                .accessibilityIdentifier("report.entry")
+            }
+
             Button(action: onSettings) {
                 Label("Settings", systemImage: "gearshape")
             }

@@ -233,6 +233,9 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     "voice_limit_notice_shown": frozenset(),
     "home_round_length_changed": frozenset({"questions"}),
     "question_skipped": frozenset({"quick"}),
+    # #255: the question report sheet opened from the quiz ⋯ menu (screen =
+    # question | result); a sent report is the server's question_reported.
+    "question_report_opened": frozenset({"screen"}),
     # #253.1: a quick game's time ran out on a question (mode = voice | silent,
     # kind = open | mcq, draft_sent = a typed answer not sent yet went out).
     "quick_answer_timed_out": frozenset({"mode", "kind", "draft_sent"}),

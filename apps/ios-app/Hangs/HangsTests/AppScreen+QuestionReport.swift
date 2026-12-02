@@ -1,0 +1,61 @@
+//
+//  AppScreen+QuestionReport.swift
+//  HangsTests
+//
+//  #255 (players can report a problem with a question): the report sheet
+//  empty, the sheet with two reasons ticked and a note, and the thank-you
+//  that appears over the question after Send.
+//
+
+import Clocks
+import Foundation
+@testable import Hangs
+import SwiftUI
+
+extension AppScreen {
+    func makeQuestionReport() -> AnyView {
+        switch self {
+        case .questionReportSheet: AnyView(QuestionReportSheet(viewModel: Self.reportModel()))
+        case .questionReportSheetFilled:
+            AnyView(QuestionReportSheet(viewModel: Self.reportModel(
+                reasons: [.wrongFact, .source],
+                text: "V zdroji je iný rok, 1989."
+            )))
+        case .questionReportThanks: Self.reportThanks()
+        default: preconditionFailure("\(self) is not a question report screen")
+        }
+    }
+
+    private static func reportModel(reasons: [QuestionReportReason] = [], text: String = "") -> QuestionReportViewModel {
+        let model = QuestionReportViewModel(
+            sessionId: "s1",
+            questionId: "q1",
+            questionText: "V ktorom roku padol Berlínsky múr?",
+            screen: .question,
+            networkService: nil,
+            onSend: { _ in }
+        )
+        reasons.forEach(model.toggle)
+        model.text = text
+        return model
+    }
+
+    /// The question screen as the player sees it right after Send: the
+    /// sheet is gone and the thank-you sits at the top (the app hosts it
+    /// over the whole window, `ContentView`).
+    private static func reportThanks() -> AnyView {
+        let vm = Fixtures.makeViewModel(clock: AnyClock(TestClock()))
+        vm.settings.silentMode = true
+        vm.currentSession = Fixtures.makeActiveSession()
+        vm.currentQuestion = Question.previewMCQ
+        vm.quizState = .askingQuestion
+        return AnyView(
+            NavigationStack {
+                QuestionView(viewModel: vm, debugSurfaces: false)
+            }
+            .overlay(alignment: .top) {
+                QuestionReportNoticeView(notice: .thanks)
+            }
+        )
+    }
+}

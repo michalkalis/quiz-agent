@@ -94,6 +94,10 @@ struct ContentView: View {
             }
         }
         .animation(reduceMotion ? nil : .easeInOut, value: startSetup.isPresented)
+        // #255: the thank-you after a question report, over whatever screen is up.
+        .overlay(alignment: .top) {
+            QuestionReportNoticeHost(outbox: appState.questionReportOutbox)
+        }
         .onChange(of: scenePhase, initial: true) { _, phase in windowPhaseChanged(phase) }
         // #232: a friend's link opens over the first launch's onboarding once
         // the AI disclosure on its first page was accepted (#240 audit finding 23).
@@ -144,7 +148,10 @@ struct ContentView: View {
 
     private func windowPhaseChanged(_ phase: ScenePhase) {
         switch phase {
-        case .active: startSetup.windowBecameActive(startSetupContext)
+        case .active:
+            startSetup.windowBecameActive(startSetupContext)
+            // #255: reports a previous run or a dead network left on the phone.
+            appState.questionReportOutbox.flush()
         case .background: startSetup.windowEnteredBackground()
         default: break
         }
@@ -188,6 +195,11 @@ struct ContentView: View {
         var entry = appState.makeQuestionRatingEntry(for: viewModel)
         entry.openFeedback = { presentFeedback() }
         return entry
+    }
+
+    /// #255: "Report a problem" in the ⋯ menu, every build.
+    private var reportEntry: QuestionReportEntry {
+        appState.makeQuestionReportEntry(for: viewModel)
     }
 
     /// #109: capture the CURRENT screen, then present the feedback sheet.
@@ -346,9 +358,9 @@ struct ContentView: View {
                                 onOpenSettings: openSettingsFromHome
                             )
                         case .question:
-                            QuestionView(viewModel: viewModel, ratingEntry: ratingEntry)
+                            QuestionView(viewModel: viewModel, ratingEntry: ratingEntry, reportEntry: reportEntry)
                         case .result:
-                            ResultView(viewModel: viewModel, ratingEntry: ratingEntry)
+                            ResultView(viewModel: viewModel, ratingEntry: ratingEntry, reportEntry: reportEntry)
                         case .setRecap:
                             SetRecapView(viewModel: viewModel)
                         case .completion:

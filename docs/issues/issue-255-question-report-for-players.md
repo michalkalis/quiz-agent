@@ -1,7 +1,7 @@
 # #255 — Hráči môžu nahlásiť problém s otázkou
 
 **Triage:** enhancement · ready-for-agent
-**Status:** 2026-12-02: plán podľa rozhodnutí foundera, otázky zodpovedané v ten istý deň (8 dôvodov schválených, stiahnutie po 3 hláseniach, pevné sady sa nemenia, čas v rýchlej hre stojí). Nič nepostavené.
+**Status:** 2026-12-02: plán podľa rozhodnutí foundera, otázky zodpovedané v ten istý deň (8 dôvodov schválených, stiahnutie po 3 hláseniach, pevné sady sa nemenia, čas v rýchlej hre stojí). 255.1 (server) v PR `feat/255-question-reports-server`: tabuľka `question_reports`, `POST /api/v1/sessions/{id}/questions/{question_id}/report`, limity, `question_reported`; nenasadené. Riadok `question_reported` v `docs/product/analytics-events.md` a hlásenia v exporte údajov (`/auth/me/export`) ešte chýbajú. 255.2–255.5 nezačaté.
 **Zdroj:** founder 2026-12-02 (session s rozhodnutiami k hláseniu otázok).
 **Nadväzuje:** #155 (hodnotenie otázky v appke pre testerov), #109 (hlasová spätná väzba v bete), #209 (App Store verzia bez testerských prvkov), #238 (brány kvality otázok), #235 (testy mimo bezproblémového priebehu).
 

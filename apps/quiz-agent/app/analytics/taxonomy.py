@@ -85,6 +85,23 @@ SERVER_EVENTS: dict[str, frozenset[str]] = {
     # people in it besides the player); removed = one person taken out.
     "daily_crew_viewed": frozenset({"members"}),
     "daily_crew_member_removed": frozenset(),
+    # #255: a player reported a problem with a question. reasons = the reason
+    # keys joined by commas; screen = question | result; game_kind = solo |
+    # together | kids | daily | pack | shared; has_text = they wrote or said
+    # something (never the text); answered = the server has their answer;
+    # replaced = it replaced their earlier report of the same question.
+    "question_reported": frozenset(
+        {
+            "question_id",
+            "reasons",
+            "screen",
+            "game_kind",
+            "has_text",
+            "answered",
+            "language",
+            "replaced",
+        }
+    ),
     "store_event": frozenset(
         {"type", "product_id", "environment", "store", "period_type"}
     ),

@@ -6,7 +6,11 @@
   "result",
   "mcq",
   "home",
-  "pack"
+  "pack",
+  "together",
+  "ranking",
+  "daily",
+  "dailyresult"
  ],
  "captions": {
   "en": {
@@ -15,7 +19,11 @@
    "result": "Every answer *explained*",
    "mcq": "Multiple choice? *Say the answer or its number*",
    "home": "Choose *categories and difficulty*",
-   "pack": "A pack on *any topic you like*"
+   "pack": "A pack on *any topic you like*",
+   "together": "Play together, *each on your own phone*",
+   "ranking": "At the end, *the ranking*",
+   "daily": "A new quiz *every day*",
+   "dailyresult": "See how *other players* did"
   },
   "sk": {
    "listening": "Kvíz, ktorý hráš *hlasom*",
@@ -23,7 +31,11 @@
    "result": "Ku každej odpovedi *vysvetlenie*",
    "mcq": "Otázka s možnosťami? *Povedz odpoveď alebo číslo*",
    "home": "Vyber si *kategórie a náročnosť*",
-   "pack": "Balík otázok *na akúkoľvek tému*"
+   "pack": "Balík otázok *na akúkoľvek tému*",
+   "together": "Hra spolu, *každý na svojom telefóne*",
+   "ranking": "Na konci *poradie hráčov*",
+   "daily": "Nový kvíz *každý deň*",
+   "dailyresult": "Pozri, ako dopadli *ostatní hráči*"
   },
   "cs": {
    "listening": "Kvíz, který hraješ *hlasem*",
@@ -31,7 +43,11 @@
    "result": "Ke každé odpovědi *vysvětlení*",
    "mcq": "Otázka s možnostmi? *Řekni odpověď nebo číslo*",
    "home": "Vyber si *kategorie a obtížnost*",
-   "pack": "Balíček otázek *na jakékoli téma*"
+   "pack": "Balíček otázek *na jakékoli téma*",
+   "together": "Hra spolu, *každý na svém telefonu*",
+   "ranking": "Na konci *pořadí hráčů*",
+   "daily": "Nový kvíz *každý den*",
+   "dailyresult": "Podívej se, jak dopadli *ostatní hráči*"
   }
  },
  "photos": {

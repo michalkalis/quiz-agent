@@ -82,7 +82,7 @@ async def test_pack_api_health_url_configurable_with_fly_default(monkeypatch):
         monkeypatch.setenv("PACK_API_HEALTH_URL", "http://pack-web:8003/health")
         await pw.check_pack_api(c, _NoBook())
     assert seen == [
-        "https://quiz-pack-api.fly.dev/health",
+        "https://pack.trubbo.app/health",
         "http://pack-web:8003/health",
     ]
 

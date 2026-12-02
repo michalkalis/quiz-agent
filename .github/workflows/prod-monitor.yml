@@ -36,14 +36,14 @@ jobs:
       - name: quiz-agent-api is up
         run: |
           curl -fsS --retry 3 --retry-all-errors --retry-delay 15 --max-time 20 \
-            https://quiz-agent-api.fly.dev/api/v1/health -o /dev/null
+            https://api.trubbo.app/api/v1/health -o /dev/null
           echo "quiz-agent-api healthy"
 
       - name: quiz-pack-api is up (cold start allowed)
         if: always()
         run: |
           curl -fsS --retry 2 --retry-all-errors --retry-delay 15 --max-time 60 \
-            https://quiz-pack-api.fly.dev/health -o /dev/null
+            https://pack.trubbo.app/health -o /dev/null
           echo "quiz-pack-api healthy"
 
       # Stuck = no sign of life for 30 min (the worker sweep itself acts at
@@ -57,7 +57,7 @@ jobs:
         run: |
           curl -fsS --retry 2 --retry-all-errors --retry-delay 15 --max-time 60 \
             -H "X-Admin-Key: ${ADMIN_KEY}" \
-            "https://quiz-pack-api.fly.dev/api/v1/admin/orders/attention?stuck_minutes=30&refund_lookback_minutes=120" \
+            "https://pack.trubbo.app/api/v1/admin/orders/attention?stuck_minutes=30&refund_lookback_minutes=120" \
             -o attention.json
           python3 - <<'EOF'
           import json, sys
@@ -89,7 +89,7 @@ jobs:
           for attempt in 1 2 3 4; do
             curl -fsS --retry 2 --retry-all-errors --retry-delay 15 --max-time 60 \
               -H "X-Admin-Key: ${ADMIN_KEY}" \
-              https://quiz-pack-api.fly.dev/api/v1/admin/worker/heartbeat -o heartbeat.json
+              https://pack.trubbo.app/api/v1/admin/worker/heartbeat -o heartbeat.json
             if python3 - <<'EOF'
           import json, sys
           b = json.load(open("heartbeat.json"))

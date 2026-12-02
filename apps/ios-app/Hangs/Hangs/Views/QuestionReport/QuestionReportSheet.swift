@@ -61,7 +61,6 @@ struct QuestionReportSheet: View {
                 }
             }
         }
-        .tint(Theme.Hangs.Colors.ink)
         .presentationDetents([.large])
         .onDisappear {
             // Every way out (swipe, Cancel, Send) releases the shared mic.

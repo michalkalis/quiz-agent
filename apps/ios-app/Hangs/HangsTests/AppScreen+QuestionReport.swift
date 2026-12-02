@@ -33,6 +33,8 @@ extension AppScreen {
             questionText: "V ktorom roku padol Berlínsky múr?",
             screen: .question,
             networkService: nil,
+            // Shows the Dictate button as on a phone with a microphone.
+            voice: FeedbackVoiceServices(audioService: MockAudioService(), isQuizRecording: { false }, languageCode: "sk"),
             onSend: { _ in }
         )
         reasons.forEach(model.toggle)

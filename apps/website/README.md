@@ -17,6 +17,7 @@ The main call to action is the App Store listing (id 6762482437, local storefron
 | `src/strings/en.json`, `sk.json`, `cs.json` | All visible text, one file per language, same keys. |
 | `src/legal.html`, `src/legal/<page>.<lang>.html` | Legal page shell and the legal texts (privacy, terms, support), one file per page and language. Written as plain HTML; the `<h1>` becomes the page title. Built to `public/<page>.html`, which GitHub Pages serves at `/<page>`. |
 | `src/rethink-sans-*` | Rethink Sans, the app's font. Not used by the site; kept here because the website is the brand source for `apps/social-studio` (`sync-brand.mjs`) and `scripts/brand/mascot_assets.py`. |
+| `src/article.html`, `src/articles/how-made.<lang>.json`, `src/made/` | How the questions and pictures are made (#254), at `/how-questions-are-made`, `/sk/ako-vznikaju-otazky`, `/cs/jak-vznikaji-otazky`; linked from the footer. Its texts have their own key set, checked like the strings. |
 | `src/play.html`, `src/join.html`, `src/link-page.js` | Pages a shared quiz link (`/play?s=…`) and a game invite (`/join?t=…`, also `/beta/join`) open without the app. `build.py` inlines `link-page.js` (visitor's language first; the App Store button copies the link first). Chat link previews use `og-play.png` / `og-join.png`, drawn by `scripts/brand/share_previews.py`. |
 | `src/*.png`, `src/*.woff2`, `src/favicon.svg`, `src/robots.txt` | Static files copied as is. |
 | `build.py` | Generator (Python stdlib only). |

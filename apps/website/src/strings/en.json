@@ -66,5 +66,6 @@
   "faq.q5": "Does it need internet?",
   "faq.a5": "Yes. Your spoken answer is checked on our server, so the phone needs Wi-Fi or mobile data.",
   "faq.q6": "Can I play with others?",
-  "faq.a6": "Yes. In Together, one phone reads the questions and everyone answers on their own phone. Friends join on the same Wi-Fi, with a QR code or with a link. Everyone needs Trubbo installed."
+  "faq.a6": "Yes. In Together, one phone reads the questions and everyone answers on their own phone. Friends join on the same Wi-Fi, with a QR code or with a link. Everyone needs Trubbo installed.",
+  "footer.made": "How questions are made"
 }

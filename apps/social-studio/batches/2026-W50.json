@@ -36,7 +36,8 @@
    "media_urls": [
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/five-en-c70689aa.mp4",
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/five-en-c70689aa.jpg"
-   ]
+   ],
+   "tiktok_buffer": "6b107894c2c213081ee60c27"
   },
   {
    "key": "mon-ig_skcz",
@@ -71,7 +72,8 @@
    "media_urls": [
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/five-cs-637e8559.mp4",
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/five-cs-637e8559.jpg"
-   ]
+   ],
+   "tiktok_buffer": "6b107895365cb24e847cc37d"
   },
   {
    "key": "tue-ig_en",
@@ -271,7 +273,8 @@
    "media_urls": [
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/round-en-baa6e241.mp4",
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/round-en-baa6e241.jpg"
-   ]
+   ],
+   "tiktok_buffer": "6b1078966562679aa6b9975e"
   },
   {
    "key": "wed-ig_skcz",
@@ -325,7 +328,8 @@
    "media_urls": [
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/round-cs-d85c3cf1.mp4",
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/round-cs-d85c3cf1.jpg"
-   ]
+   ],
+   "tiktok_buffer": "6b107897365cb24e847cc3fc"
   },
   {
    "key": "thu-ig_en",
@@ -364,7 +368,8 @@
    "media_urls": [
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/abc-en-5bca93ec.mp4",
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/abc-en-5bca93ec.jpg"
-   ]
+   ],
+   "tiktok_buffer": "6b107898365cb24e847cc432"
   },
   {
    "key": "thu-ig_skcz",
@@ -402,7 +407,8 @@
    "media_urls": [
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/abc-sk-934996e6.mp4",
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/abc-sk-934996e6.jpg"
-   ]
+   ],
+   "tiktok_buffer": "6b1078997a68fe41cb4b9b35"
   },
   {
    "key": "fri-ig_en",
@@ -474,7 +480,8 @@
    "media_urls": [
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/round-en-e73fdb39.mp4",
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/round-en-e73fdb39.jpg"
-   ]
+   ],
+   "tiktok_buffer": "6b10789a7a68fe41cb4b9bde"
   },
   {
    "key": "fri-ig_skcz",
@@ -546,7 +553,8 @@
    "media_urls": [
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/round-cs-95034bb0.mp4",
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/round-cs-95034bb0.jpg"
-   ]
+   ],
+   "tiktok_buffer": "6b10789bf46e1fda813b1116"
   },
   {
    "key": "sat-ig_en",
@@ -747,7 +755,8 @@
    "media_urls": [
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/round-en-45daf916.mp4",
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/round-en-45daf916.jpg"
-   ]
+   ],
+   "tiktok_buffer": "6b10789c365cb24e847cc73f"
   },
   {
    "key": "sun-ig_skcz",
@@ -802,7 +811,8 @@
    "media_urls": [
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/round-sk-2a4b6b86.mp4",
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W50/round-sk-2a4b6b86.jpg"
-   ]
+   ],
+   "tiktok_buffer": "6b10789d21515ee4d33f079a"
   }
  ]
 }

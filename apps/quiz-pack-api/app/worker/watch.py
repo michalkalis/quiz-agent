@@ -93,7 +93,7 @@ class WorkerWatch:
         token = os.getenv("OPS_PING_TOKEN")
         if not token:
             return
-        base = os.getenv("QUIZ_AGENT_URL", "https://quiz-agent-api.fly.dev")
+        base = os.getenv("QUIZ_AGENT_URL", "https://api.trubbo.app")
         try:
             r = await client.post(
                 f"{base}/api/v1/ops/worker-ping",

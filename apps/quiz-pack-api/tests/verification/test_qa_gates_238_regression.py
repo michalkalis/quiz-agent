@@ -19,11 +19,16 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+from app.generation.language_gate import FAIL, combine
 from app.verification.source_quality import classify_source
 
-CASES = json.loads(
-    (Path(__file__).parents[1] / "fixtures/qa_gates_238/regression_cases.json").read_text()
-)
+FIXTURES = Path(__file__).parents[1] / "fixtures/qa_gates_238"
+CASES = json.loads((FIXTURES / "regression_cases.json").read_text())
+# The language gate's model findings, recorded by the live step-4 eval
+# (scripts/eval_language_gate_238.py --record, configured NATURALNESS model via
+# the subscription route). Replayed here so the set stays offline; a row
+# without a recording counts as "model gave no verdict".
+MODEL_FINDINGS = json.loads((FIXTURES / "language_model_findings.json").read_text())
 
 # gate -> plan step (docs/issues/issue-238-question-qa-gates.md, "Poradie krokov")
 PLAN_STEP = {
@@ -35,9 +40,15 @@ PLAN_STEP = {
     "approval_hash": "step 5 (F5 approval tied to exact text)",
 }
 
+
 def _source_quality(question: dict) -> list[str]:
     q = classify_source(question["source_url"])
     return [f"source is a banned kind: {q.kind}"] if q.banned else []
+
+
+def _language(question: dict) -> list[str]:
+    verdict = combine(question, MODEL_FINDINGS.get(question["id"][:8]))
+    return verdict.findings if verdict.status == FAIL else []
 
 
 # gate -> function(question row) -> list of findings. Filled as steps land.
@@ -45,6 +56,7 @@ def _source_quality(question: dict) -> list[str]:
 # test_source_fetch.py / test_excerpt_check.py, not by this offline set.
 BUILT_GATES: dict[str, Callable[[dict], list[str]]] = {
     "source_quality": _source_quality,
+    "language": _language,
 }
 
 
@@ -57,18 +69,35 @@ def _param(case: dict):
     marks = []
     if case["kind"] != "control" and not built:
         steps = sorted({PLAN_STEP[g] for g in case["gates"]})
-        marks.append(pytest.mark.xfail(strict=True, reason="gate not built yet: " + "; ".join(steps)))
+        marks.append(
+            pytest.mark.xfail(
+                strict=True, reason="gate not built yet: " + "; ".join(steps)
+            )
+        )
+    elif built == ["language"] and case["question"]["language"] not in ("sk", "cs"):
+        # F4 is the sk/cs gate; English wording has no gate in the plan yet.
+        marks.append(pytest.mark.xfail(strict=True, reason="F4 covers sk/cs only"))
     return pytest.param(case, id=f"{case['kind']}-{case['case']}", marks=marks)
 
 
 def test_regression_set_shape():
     """The set is the whole evidence base: 18 defects, 32 holds, 2 controls, all tagged."""
     kinds = [c["kind"] for c in CASES]
-    assert (kinds.count("defect"), kinds.count("hold"), kinds.count("control")) == (18, 32, 2)
+    assert (kinds.count("defect"), kinds.count("hold"), kinds.count("control")) == (
+        18,
+        32,
+        2,
+    )
     for c in CASES:
         if c["kind"] == "control":
             continue
-        assert c["root_causes"] and set(c["root_causes"]) <= {"P1", "P2", "P3", "P4", "P5"}
+        assert c["root_causes"] and set(c["root_causes"]) <= {
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+        }
         assert c["fixes"] and set(c["fixes"]) <= {f"F{i}" for i in range(1, 7)}
         assert c["gates"] and set(c["gates"]) <= set(PLAN_STEP)
         assert c["question"]["question"] and c["question"]["id"].startswith(c["case"])

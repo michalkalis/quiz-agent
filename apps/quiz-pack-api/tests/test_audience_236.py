@@ -173,6 +173,23 @@ def test_band_and_difficulty_are_separate_axes(gen) -> None:
     assert "Yes" in hard_small and "exactly two" in hard_small
 
 
+def test_youngest_band_mixes_two_option_multichoice_and_short_open(gen) -> None:
+    # Founder 2026-12-02: 4-6 no longer gets ONLY yes/no and pick-of-two;
+    # normal 3-4 option MCQ and short open questions join, a third each.
+    # The parent answers for a child the app does not understand.
+    small, *_ = _build(gen, "kids_4_6")
+    assert "about a third of the batch each" in small
+    assert "three or four" in small and '`type` = "text"' in small
+    assert "EVERY question is one of two shapes" not in small
+    assert "a pick of two short options" in small  # two-option stays in
+    # Open answers stay a word or two: the cap did not loosen.
+    assert audience.LIMITS["kids_4_6"].answer_words == 2
+    # Older bands keep their own wording, untouched by the 4-6 mix.
+    for band in ("kids_7_9", "kids_10_12"):
+        older, *_ = _build(gen, band)
+        assert "about a third of the batch each" not in older
+
+
 @pytest.mark.asyncio
 async def test_generate_questions_scopes_the_band_to_its_call(gen) -> None:
     # The band rides a ContextVar like the order brief: it must not leak into

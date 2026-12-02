@@ -1,7 +1,7 @@
 # #254 — Vzhľad, ktorý nepôsobí ako z AI: pravidlá a dotiahnutie webu, promo a appky
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-02 prvá dávka rozhodnutá (pravidlá platia, vedľajšie stránky, modrá zdieľaná karta, plná farba vo videu, písmo nechať, farby kategórií podľa appky); founder schválil riešiť všetkých 15 návrhov z rešerše; každú zmenu a návrh chce vidieť a schváliť pred zlúčením.
+**Status:** 2026-12-02 prvá dávka rozhodnutá a zlúčená (pravidlá platia, vedľajšie stránky, modrá zdieľaná karta, plná farba vo videu, písmo nechať, farby kategórií podľa appky); tretia dávka ukážok (web o vzniku otázok, rámik telefónu, kresby vo videách, titulky, kresby v appke) čaká na foundera; founder schválil riešiť všetkých 15 návrhov z rešerše; každú zmenu a návrh chce vidieť a schváliť pred zlúčením.
 **Zdroj:** [rešerš](../research/design-bez-ai-vzhladu-2026-12-02.md) (PR #1058), founder 2026-12-02: „za mňa môžeš asi každý návrh riešiť, všetky zmeny/návrhy chcem pozrieť a schváliť“.
 
 ## Cieľ
@@ -19,20 +19,20 @@ Web, promo a appka majú jeden rukopis a nič z toho nepôsobí ako vygenerovan�
 | Krok | Čo | Stav |
 |---|---|---|
 | 254.1 | Vizuálne pravidlá Trubbo: jeden súbor `docs/design/visual-style.md` vedľa pravidiel pre texty; zapisuje len to, čo je už rozhodnuté, plus zoznam zakázaných znakov s dôvodom | schválené 2026-12-02: „áno, celé“, zoznam „nikdy“ nebrať striktne (v pravidlách ako predvolené, nie zákaz) |
-| 254.2 | Audit webu a appky proti pravidlám a katalógu znakov (Impeccable, kontrola pohľadom); výstup len potvrdené nálezy | |
+| 254.2 | Audit webu a appky proti pravidlám a katalógu znakov (Impeccable, kontrola pohľadom); výstup len potvrdené nálezy | web hotový 2026-12-02: žiadny znak z katalógu, jediný nález biely text na fialovej s kontrastom 4,4:1 (neopravené); appka ešte nie |
 | 254.3 | Nástroje: frontend-design pre prácu na webe; kontrola pohľadom ako povinný krok pri zmene vzhľadu (do pravidiel) | |
-| 254.4 | Web: stránky hry, pozvánky a 404 v rovnakom vzhľade ako hlavná stránka | schválené 2026-12-02: nový vzhľad |
+| 254.4 | Web: stránky hry, pozvánky a 404 v rovnakom vzhľade ako hlavná stránka | hotové 2026-12-02 (PR #1064): nový vzhľad, na webe |
 | 254.5 | Web: časť „ako to funguje“ s ilustráciami situácií namiesto mriežky krokov | hotové 2026-12-02 (PR #1063): founder vybral farebné karty s obrázkami, všetky štyri kresby schválené, „pozor na padding zhora“ (upravené) |
-| 254.6 | Web: sekcia alebo článok o tom, ako vznikajú otázky a ilustrácie | |
+| 254.6 | Web: sekcia alebo článok o tom, ako vznikajú otázky a ilustrácie | ukážka (sekcia alebo samostatná stránka) čaká na foundera od 2026-12-02 |
 | 254.7 | Písmo nadpisov: web Calistoga, appka a videá Rethink Sans; nechať alebo zjednotiť (rozhodnutie foundera) | rozhodnuté 2026-12-02: nechať rozdiel |
-| 254.8 | Promo: ukážkové video appky bez žiariacich kruhov, plochá farba kategórie | schválené 2026-12-02: plná farba kategórie („aj svetlý odtieň je ok“); zároveň farby kategórií vo videách zjednotiť podľa appky |
-| 254.9 | Promo: ilustrácie z novej sady do videí a karuselov | |
-| 254.10 | Promo: vlastný štýl titulkov zapísaný v pravidlách | |
+| 254.8 | Promo: ukážkové video appky bez žiariacich kruhov, plochá farba kategórie | hotové 2026-12-02 (PR #1065, farby kategórií podľa appky PR #1066): plná farba kategórie („aj svetlý odtieň je ok“); telefón bez tieňa, bublina hráča biela |
+| 254.9 | Promo: ilustrácie z novej sady do videí a karuselov | ukážka (úvodná karta videa, obálka karuselu) čaká na foundera od 2026-12-02 |
+| 254.10 | Promo: vlastný štýl titulkov zapísaný v pravidlách | návrh pravidla čaká na foundera od 2026-12-02 |
 | 254.11 | Promo: snímky v App Store ako príbeh cez celú sadu (pri najbližšej aktualizácii) | |
-| 254.12 | Promo: rámik telefónu vo videách, nechať alebo obmedziť (rozhodnutie foundera) | |
-| 254.13 | Appka: zdieľaná karta bez farebného prechodu | schválené 2026-12-02: plochá modrá |
+| 254.12 | Promo: rámik telefónu vo videách, nechať alebo obmedziť (rozhodnutie foundera) | tri varianty čakajú na foundera od 2026-12-02 |
+| 254.13 | Appka: zdieľaná karta bez farebného prechodu | hotové 2026-12-02 (PR #1067): plochá modrá v appke aj na serveri; v appke od ďalšieho buildu |
 | 254.14 | Appka: čitateľnosť pri posuvníku priehľadnosti iOS 27 (len kontrola, oprava ak treba) | |
-| 254.15 | Appka: ilustrácie v rovnakom štýle na miestach, kde sú len texty (prázdne stavy, koniec kvízu) | |
+| 254.15 | Appka: ilustrácie v rovnakom štýle na miestach, kde sú len texty (prázdne stavy, koniec kvízu) | ukážka štyroch prázdnych stavov čaká na foundera od 2026-12-02 |
 
 ## Poradie
 

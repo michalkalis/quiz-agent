@@ -1,0 +1,65 @@
+name: Security scan
+
+# #240 — quality program from the subscription, part 240.5 (security pass):
+# free CI checks for leaked secrets and Python libraries with known
+# vulnerabilities. Separate from "Backend CI gate" so a newly published CVE
+# shows up as a red check without blocking unrelated PRs through the gate.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secret leak scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan new commits with gitleaks
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          # Only the commits this PR/push adds: history before the scan existed
+          # is not re-litigated on every run.
+          range="$HEAD"
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
+            range="$BASE..$HEAD"
+          fi
+          v=8.28.0
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v$v/gitleaks_${v}_linux_x64.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --verbose --no-banner \
+            --config=infra/ci/gitleaks.toml --log-opts="$range" .
+
+  python-deps:
+    name: Vulnerable Python libraries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Audit the deployed dependency sets
+        run: |
+          # Exactly what the Dockerfiles install (uv export --no-dev per app).
+          for pkg in quiz-agent quiz-pack-api; do
+            uv export --locked --no-dev --package "$pkg" --no-emit-workspace --no-hashes \
+              -o "$RUNNER_TEMP/$pkg.txt"
+          done
+          # Ignored advisories carry their reason in infra/ci/pip-audit-ignore.txt.
+          ignores=$(grep -vE '^\s*(#|$)' infra/ci/pip-audit-ignore.txt | awk '{print "--ignore-vuln " $1}')
+          for pkg in quiz-agent quiz-pack-api; do
+            echo "::group::$pkg"
+            uvx pip-audit --no-deps --disable-pip \
+              -r "$RUNNER_TEMP/$pkg.txt" $ignores
+            echo "::endgroup::"
+          done

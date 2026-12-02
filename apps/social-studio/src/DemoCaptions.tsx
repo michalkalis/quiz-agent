@@ -120,7 +120,7 @@ export const SaidText: React.FC<{words: string[]; at: number[]; frames: number; 
 			<div style={{fontSize: size, fontWeight: 800, lineHeight: 1.06, textAlign: 'center', letterSpacing: -1, maxWidth: INNER_W, textWrap: 'balance'}}>
 				{words.map((w, i) => {
 					const p = interpolate(frame, [at[i] ?? 0, (at[i] ?? 0) + fps * (karaoke ? 0.12 : 0.18)], [0, 1], ease);
-					const style: React.CSSProperties = karaoke ? {opacity: 0.5 + 0.5 * p} : {opacity: p, transform: `translateY(${(1 - p) * 10}px)`};
+					const style: React.CSSProperties = karaoke ? {opacity: 0.7 + 0.3 * p} : {opacity: p, transform: `translateY(${(1 - p) * 10}px)`};
 					return (
 						<span key={i} style={{display: 'inline-block', marginRight: i < words.length - 1 ? '0.24em' : 0, ...style}}>
 							{w}

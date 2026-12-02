@@ -1,0 +1,5 @@
+# texts
+Zatím žádné balíčky
+Vytvoř balíček a zobrazí se tu.
+# identifiers
+myPacks.empty

@@ -45,6 +45,8 @@ enum AppScreen: String, CaseIterable {
     case paywallPack, paywallAllowanceSpent, paywallOffline
     case homeCredits, homeSubscriber, homeGrace, homeExpired, homePacks, homeCategories
     case myPacks, myPacksLoadFailed
+    /// #254.15: My packs with no packs yet and signed out, each with its house drawing.
+    case myPacksEmpty, myPacksSignIn
     case dailyEndGood, dailyEndWeak, homeDaily, homeDailyPlayed
     /// #205.8: the card promising the extra questions, and after finishing with them left.
     case homeDailyOffer, homeDailyPlayedBonus

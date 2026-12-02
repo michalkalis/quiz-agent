@@ -41,7 +41,7 @@ The visual twin of `copy-style.md`. Read it before any work that changes how the
 21. **Own drawings only.** Two-colour print look: one accent shape plus navy overprint, slightly off register, rounded forms, round line ends. Recipe and sources in `docs/design/illustrations/start-setup/`. (2026-12-01)
 22. **No Apple system icons as pictures, no emoji, no emoji sets, no stock or generated images.** System icons stay only for standard controls in the app. (2026-12-01)
 23. **The mascot** is the one from `apps/website/src/mascot.svg`; it blinks and glances, nothing more. It stays on carousel covers; house drawings do not replace it (founder, 2026-12-02).
-23a. **Centre drawings by visual weight, not by their box.** A drawing with a heavy shape on one side and thin lines on the other sits off balance when its box is centred; shift it toward the light side (founder, 2026-12-02).
+    - **23a. Centre drawings by visual weight, not by their box.** A drawing with a heavy shape on one side and thin lines on the other sits off balance when its box is centred; shift it toward the light side (founder, 2026-12-02).
 
 ## Motion
 

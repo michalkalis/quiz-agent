@@ -56,11 +56,11 @@ const oneAtATime = (layers: Layer[]): Layer[] => {
 };
 
 const CaptionLayer: React.FC<{c: Layer; tint: ReturnType<typeof tintFor>; titleSize: number; stepSize: number; saidSize: number}> = ({c, tint, titleSize, stepSize, saidSize}) => {
-	if (c.kind === 'voice') return <KineticText text={c.text} frames={c.frames} />;
-	if (c.kind === 'said') return <SaidText words={c.words?.map((w) => w.w) ?? c.text.split(/\s+/)} at={c.wordFrames} frames={c.frames} size={saidSize} karaoke={c.karaoke} />;
-	if (c.kind === 'step') return <StepText text={c.text} frames={c.frames} size={stepSize} />;
-	if (c.kind === 'title') return <TitleWord text={c.text} frames={c.frames} size={titleSize} />;
-	if (c.kind === 'player') return <PlayerBubble text={c.text} frames={c.frames} tint={tint} />;
+	if (c.kind === 'voice') return <KineticText text={c.text} frames={c.frames} color={tint.onBg} />;
+	if (c.kind === 'said') return <SaidText words={c.words?.map((w) => w.w) ?? c.text.split(/\s+/)} at={c.wordFrames} frames={c.frames} size={saidSize} karaoke={c.karaoke} color={tint.onBg} />;
+	if (c.kind === 'step') return <StepText text={c.text} frames={c.frames} size={stepSize} color={tint.onBg} />;
+	if (c.kind === 'title') return <TitleWord text={c.text} frames={c.frames} size={titleSize} color={tint.onBg} />;
+	if (c.kind === 'player') return <PlayerBubble text={c.text} frames={c.frames} />;
 	return <LabelChip text={c.text} frames={c.frames} tint={tint} />;
 };
 
@@ -102,8 +102,7 @@ export const AppDemo: React.FC<AppDemoProps> = (props) => {
 	const hookFrames = props.hook ? Math.min(Math.round(props.hook.seconds * fps), firstVoice, tl.frames) : 0;
 
 	return (
-		<AbsoluteFill style={{fontFamily: FONT, color: INK, background: '#F3F4F8'}}>
-			<AbsoluteFill style={{background: `radial-gradient(1300px 1000px at 50% 34%, ${tint.bg}38, transparent 72%), radial-gradient(1100px 800px at 50% 100%, ${tint.deep}20, transparent 70%)`}} />
+		<AbsoluteFill style={{fontFamily: FONT, color: INK, background: tint.bg}}>
 			{intro > 0 && props.intro ? (
 				<Sequence durationInFrames={intro} layout="none">
 					<IntroCards cards={props.intro} category={props.category} />
@@ -118,7 +117,7 @@ export const AppDemo: React.FC<AppDemoProps> = (props) => {
 				</AbsoluteFill>
 				{hookFrames > 0 && props.hook ? (
 					<Sequence durationInFrames={hookFrames} layout="none">
-						<HookText text={props.hook.text} frames={hookFrames} />
+						<HookText text={props.hook.text} frames={hookFrames} color={tint.onBg} />
 					</Sequence>
 				) : null}
 				{captions.map((c, i) => (

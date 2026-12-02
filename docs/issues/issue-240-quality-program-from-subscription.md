@@ -167,6 +167,20 @@ Rozhodnutia agenta, ktoré má founder posúdiť v bete, sú v každom PR v čas
 - Pozvánka do partie sa po opätovnom otvorení konca dennej výzvy z domova neukáže (treba zmenu servera).
 - Nestabilný UI test `testRS07EditThenReRecordDiscardsWithoutSubmitting` (raz zlyhal na časovaní pri preťažených strojoch).
 
+### Noc 2026-12-02 — bezpečnosť, prístupnosť, nasadenie
+
+**240.5 — bezpečnostný prechod (PR #1089, zlúčené):** potvrdené nálezy s dôkazom:
+- stredná · knižnice so známymi zraniteľnosťami v nasadenej sade (pip-audit): pillow 12.3 (42), pyasn1 0.6.4 (4), certifi, opentelemetry-api → aktualizované; ecdsa a python-jose nemajú opravu a sú na nepoužitej ceste (zdôvodnené v `infra/ci/pip-audit-ignore.txt`).
+- stredná · CI nekontrolovalo úniky tajomstiev ani zraniteľné knižnice → nový workflow Security scan (gitleaks + pip-audit).
+- nízka · verejné repo: v `docs/handoffs/archive/handoff-2026-05-07-1544.md` je heslo starej Fly Postgres databázy (Fly zrušené, adresa len vo vnútornej sieti Fly). Neopravené: treba len potvrdiť, že sa heslo nikde inde nepoužíva.
+- Prechod trás oboch serverov (overenie každej trasy, admin kľúče, webhooky, IP pre limity za Caddy, miestnosti, objednávky): bez ďalších nálezov.
+
+**240.3 — stráže prístupnosti (PR #1091):** audit prístupnosti Xcode na Domove, otázke, Profile a v Nastaveniach; dnešné počty sú strop, nový problém zhodí PR. Ostáva z plánu: malý telefón, pseudojazyk, popisky pre čítačku. **Návrh pre foundera** (mení vzhľad/hlas, preto nezmenené): kontrast 12 miest (napr. „Create your own pack“, „Preparing“, „Think“), text nerastie s veľkosťou písma na ~65 miestach (Profil, Nastavenia), malé ciele ťuknutia (pauza a priebeh pri otázke), 4 prvky v Nastaveniach bez popisu, orezaný text 4×.
+
+**240.9 G — nasadenie odolné voči výpadku spojenia (PR #1090, otvorené zámerne):** nasadenie beží na serveri samostatne, SSH len sleduje log. Po zlúčení ručne: `install -m 755 infra/hetzner/deploy-ssh.sh ~/trubbo/bin/` a jedno sledované nasadenie.
+
+240.6 — robot-hráč pre hlas: vynechané (nie v rozsahu noci).
+
 **Čo skúsiť v bete na telefóne:**
 1. Čerstvá inštalácia, prvý kvíz: po otázke „Teraz hovor“, tón, odpočet 15 s; pri mlčaní pokojná veta bez výčitky; ťuknutie na mikrofón alebo povel funguje.
 2. Mikrofón vypnutý v Nastaveniach iOS: hláška „Mikrofón je pre Trubbo vypnutý“ a tlačidlo do Nastavení.

@@ -50,7 +50,7 @@ The visual twin of `copy-style.md`. Read it before any work that changes how the
 
 Not strict (founder, 2026-12-02): avoid these unless one clearly serves the content, and say why in the PR. Review mentions them in its summary, not as blocking findings. Source: research `docs/research/design-bez-ai-vzhladu-2026-12-02.md`.
 
-25. Colour gradients on backgrounds or text; glowing accents; blurred colour blobs. (Still present on the share card and in the app demo video until steps 254.13 — zdieľaná karta and 254.8 — ukážkové video land.)
+25. Colour gradients on backgrounds or text; glowing accents; blurred colour blobs.
 26. Glass or blur on content surfaces on the website and in promo (the app already follows principle 3).
 27. A grid of identical cards made of icon, heading and text. Show steps with pictures or with the real screen.
 28. A badge or small label above the headline as decoration.

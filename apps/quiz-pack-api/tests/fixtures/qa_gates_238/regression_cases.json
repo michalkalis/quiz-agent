@@ -1,0 +1,1387 @@
+[
+ {
+  "case": "41b7bf47",
+  "kind": "defect",
+  "root_causes": [
+   "P1",
+   "P4"
+  ],
+  "fixes": [
+   "F1",
+   "F6"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Stem states a wrong series title; the real title contains the answer. Legacy forced import, no gate.",
+  "question": {
+   "id": "41b7bf47-dfce-4faa-a72d-4cfc9c80d878",
+   "language": "en",
+   "question": "The 2026 Disney Plus series Star Wars: Shadow Lord is built around which classic villain?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Darth Maul",
+   "explanation": "The horned Sith from The Phantom Menace returned as the lead of his own show, which premiered with two episodes in April 2026.",
+   "source_url": "https://www.disneyplus.com/en-sg/explore/articles/star-wars-maul-shadow-lord",
+   "source_excerpt": "Star Wars: Maul – Shadow Lord released on April 6, 2026, with a two-episode premiere.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "932f7686",
+  "kind": "defect",
+  "root_causes": [
+   "P1",
+   "P4"
+  ],
+  "fixes": [
+   "F1",
+   "F2"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Wrong album name in the explanation: the excerpt is a fragment cut from the title \"Kiss All the Time. Disco, Occasionally\".",
+  "question": {
+   "id": "932f7686-ee1e-4bfa-aecf-86a1212e5aac",
+   "language": "en",
+   "question": "Which former One Direction member scored two global number-one singles in 2026 with 'Aperture' and 'American Girls'?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Harry Styles",
+   "explanation": "Both songs came from his 2026 album Occasionally, extending a solo run that has already collected six Brit Awards and three Grammys.",
+   "source_url": "https://en.wikipedia.org/wiki/Harry_Styles",
+   "source_excerpt": "Occasionally (2026), featured the global number-one singles \"Aperture\" and \"American Girls\".",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "d4962854",
+  "kind": "defect",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "False claim in the explanation (\"completely unrelated\").",
+  "question": {
+   "id": "d4962854-10fc-415a-9416-26ead369f3a8",
+   "language": "en",
+   "question": "True or false: the famous Yale lock is named after Yale University.",
+   "type": "text_multichoice",
+   "possible_answers": {
+    "a": "True",
+    "b": "False"
+   },
+   "correct_answer": "False",
+   "explanation": "False: it is named after Linus Yale and his son, American locksmiths who perfected the pin tumbler lock in the 1800s. The university is named after a completely unrelated man, Elihu Yale.",
+   "source_url": "https://en.wikipedia.org/wiki/Linus_Yale_Jr.",
+   "source_excerpt": "Linus Yale Jr. was an American inventor and businessman who is best remembered for the cylinder lock.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "6a737928",
+  "kind": "defect",
+  "root_causes": [
+   "P1",
+   "P3"
+  ],
+  "fixes": [
+   "F1",
+   "F3"
+  ],
+  "gates": [
+   "fact_check",
+   "confidence"
+  ],
+  "finding": "Explanation says \"takmer presne\", its source says \"ne moc presne\" (+1h20); verifier score 0.7.",
+  "question": {
+   "id": "6a737928-4c43-4228-9d94-c1635378a1ff",
+   "language": "sk",
+   "question": "Stará pranostika hovorí: „Na Hromnice o hodinu viac.“ Čoho je na Hromnice o hodinu viac?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "dňa",
+   "explanation": "Od zimného slnovratu sa deň na Slovensku do začiatku februára naozaj predĺži zhruba o hodinu, ba aj o niečo viac. Naši predkovia to bez hodiniek odhadli takmer presne.",
+   "source_url": "https://ct24.ceskatelevize.cz/clanek/veda/na-hromnice-o-hodinu-vice-predkove-si-vsimali-prodluzovani-dnu-ale-ne-moc-presne-38621",
+   "source_excerpt": "den je už delší o hodinu a dvacet minut, nikoli o pranostikovou hodinu",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "85cad3c7",
+  "kind": "defect",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Explanation understates the gap (\"several hundred km\"; it is about 1,500 km).",
+  "question": {
+   "id": "85cad3c7-59ac-4e56-8718-bb7df65b5901",
+   "language": "en",
+   "question": "Which US state is the closest to the continent of Africa?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Maine",
+   "explanation": "On a globe the shortest line from the United States to Morocco starts at the eastern tip of Maine, beating Florida by several hundred kilometres.",
+   "source_url": "https://www.britannica.com/one-good-fact/what-us-state-is-closest-to-africa",
+   "source_excerpt": "The title of 'closest US state to Africa' belongs to Maine and, specifically, a peninsula called Quoddy Head.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "a3e88337",
+  "kind": "defect",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Explanation says 40,000 muscle units; its own source_excerpt says 150,000.",
+  "question": {
+   "id": "a3e88337-c04d-4525-82cc-f9d05d5ee57e",
+   "language": "en",
+   "question": "How many bones are inside an elephant's trunk?",
+   "type": "text_multichoice",
+   "possible_answers": {
+    "a": "Zero",
+    "b": "40",
+    "c": "400"
+   },
+   "correct_answer": "Zero",
+   "explanation": "The trunk contains no bones at all. It is made of roughly 40,000 muscle units, which is why it can lift a log and also pick up a single peanut.",
+   "source_url": "https://en.wikipedia.org/wiki/Elephant",
+   "source_excerpt": "contains up to 150,000 separate muscle fascicles, with no bone and little fat",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "7a483f8b",
+  "kind": "defect",
+  "root_causes": [
+   "P3",
+   "P4"
+  ],
+  "fixes": [
+   "F2",
+   "F3",
+   "F6"
+  ],
+  "gates": [
+   "source_quality",
+   "fact_check"
+  ],
+  "finding": "source_url is an unrelated Roman-empire listicle page; legacy default-approved import.",
+  "question": {
+   "id": "7a483f8b-341a-49bb-9317-ac80c3251e52",
+   "language": "en",
+   "question": "Which country has more pyramids: Egypt or Sudan?",
+   "type": "text_multichoice",
+   "possible_answers": {
+    "a": "Egypt",
+    "b": "Sudan"
+   },
+   "correct_answer": "Sudan",
+   "explanation": "Sudan has more pyramids than Egypt, with over 255 known pyramids compared to Egypt's approximately 120.",
+   "source_url": "https://ifunfact.com/surprising-facts-about-the-roman-empire-that-will-change-how-you-see-history",
+   "source_excerpt": "The Roman Empire is often remembered for its powerful legions, vast territories, and monumental architecture. At its height, Rome controlled lands across Europe, North Africa, and the Middle East, influencing politics, culture, engineering, and law for centuries.\n\nHowever, beyond the well-known hist",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "534619bc",
+  "kind": "defect",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Wrong cause in the explanation (the study blames air forced through the sinuses).",
+  "question": {
+   "id": "534619bc-1c4c-4602-9e94-d344087e590f",
+   "language": "en",
+   "question": "When someone fakes sadness, we say they're crying the tears of which animal?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Crocodile",
+   "explanation": "Medieval travellers claimed crocodiles weep while devouring their victims. Scientists later filmed alligators and caimans eating and found their eyes really do water, though from the effort of chewing, not regret.",
+   "source_url": "https://en.wikipedia.org/wiki/Crocodile_tears",
+   "source_excerpt": "False, insincere display of emotion.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "6bb25426",
+  "kind": "defect",
+  "root_causes": [
+   "P1",
+   "P3"
+  ],
+  "fixes": [
+   "F1",
+   "F3"
+  ],
+  "gates": [
+   "fact_check",
+   "confidence"
+  ],
+  "finding": "Explanation contradicts the cited Duden entry (Paradeis, not a shortened Paradiesapfel); score 0.7.",
+  "question": {
+   "id": "6bb25426-f343-4fae-ac7f-d2d6f456ca99",
+   "language": "sk",
+   "question": "Slovo paradajka sme prevzali z rakúskej nemčiny. Pôvodne znamenalo jablko z akého miesta?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "z raja",
+   "explanation": "Rakúšania volajú paradajku Paradeiser, čo je skrátený Paradiesapfel, teda rajské jablko. Preto Česi dodnes hovoria rajče.",
+   "source_url": "https://www.duden.de/rechtschreibung/Paradeiser",
+   "source_excerpt": "Paradeiser: österreichisch für Tomate; älter Paradeis, Nebenform von Paradies",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "8a441eeb",
+  "kind": "defect",
+  "root_causes": [
+   "P3"
+  ],
+  "fixes": [
+   "F3"
+  ],
+  "gates": [
+   "source_quality",
+   "confidence"
+  ],
+  "finding": "Claim rests on a forum thread with mixed opinions; verifier score 0.5 passed.",
+  "question": {
+   "id": "8a441eeb-f4c0-41fb-a3cd-0c8ba7f5f9c3",
+   "language": "sk",
+   "question": "V akom počasí sa podľa skúsených drevorubačov drevo štiepi sekerou najľahšie?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "V mraze",
+   "explanation": "Voda v dreve zamrzne, drevo stvrdne a skrehne, takže pod sekerou praskne čisto a menej sa vláknami trhá. Preto sa na dvoroch tradične štiepalo v treskúcej zime.",
+   "source_url": "https://hearth.com/talk/threads/when-is-wood-easiest-to-split.60293",
+   "source_excerpt": "when struck with a maul or wedge the wood will pop apart smartly. It's the difference between wood having a partial content of water vs. ice. Ice will break, water won't.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "d4d813af",
+  "kind": "defect",
+  "root_causes": [
+   "P5",
+   "P2"
+  ],
+  "fixes": [
+   "F5",
+   "F4"
+  ],
+  "gates": [
+   "approval_hash",
+   "language"
+  ],
+  "finding": "Stem rewritten after approval (\"Ake budu?\"); the answer \"sladkymi\" no longer fits the case.",
+  "question": {
+   "id": "d4d813af-a59c-4b0e-9e12-319752c8b258",
+   "language": "sk",
+   "question": "Keď zemiaky v pivnici alebo v chladničke dlhšie trpia chladom, zmení sa im chuť. Aké budú?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "sladkými",
+   "explanation": "Pri chlade sa časť škrobu v zemiakoch mení na cukry, takže zemiaky sladnú. Vďaka tomu aj hranolky z nich pri vyprážaní rýchlejšie zhnednú.",
+   "source_url": "https://idahopotato.com/dr-potato/why-do-potatoes-undergo-cold-induced-sweetening",
+   "source_excerpt": "Sweetening is variety dependent and can occur at various temperatures (typically below 41°F).",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "c2fc5499",
+  "kind": "defect",
+  "root_causes": [
+   "P2"
+  ],
+  "fixes": [
+   "F4"
+  ],
+  "gates": [
+   "language"
+  ],
+  "finding": "Explanation: \"Oprava fuzov\" should be \"Uprava\".",
+  "question": {
+   "id": "c2fc5499-5596-47d6-9954-92dc30068ee3",
+   "language": "sk",
+   "question": "Slovo barbershop pochádza z latinského slova barba. Čo toto slovo znamená?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Brada",
+   "explanation": "Barbershop je teda doslova „bradáreň“. Oprava fúzov a brady je presne to, čím sa nová vlna holičstiev odlíšila od bežných kaderníctiev.",
+   "source_url": "https://www.etymonline.com/word/barber",
+   "source_excerpt": "one whose occupation is to shave the beard and cut and dress the hair,\" c. 1300, from Anglo-French barbour",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "300aafa6",
+  "kind": "defect",
+  "root_causes": [
+   "P2",
+   "P3"
+  ],
+  "fixes": [
+   "F4",
+   "F3"
+  ],
+  "gates": [
+   "language",
+   "source_quality"
+  ],
+  "finding": "Stray fragment \"dalej MHD\" in the explanation and a dev/staging source host.",
+  "question": {
+   "id": "300aafa6-2493-4286-84dd-dbab078eef29",
+   "language": "sk",
+   "question": "Na okrajoch Bratislavy sú parkoviská so značkou „P plus R“. P znamená parkovanie, ale čo znamená to R?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Ride",
+   "explanation": "P+R je skratka anglického Park and Ride, teda zaparkuj a pokračuj ďalej, typicky električkou alebo autobusom. Auto tak nemusí do centra, kde je parkovanie drahšie a miesta je málo. ďalej MHD",
+   "source_url": "https://paas-next.dev.bratislava.sk/en/zachytne-parkoviska",
+   "source_excerpt": "P+R (\"Park and Ride\") parking lots aim to reduce individual car traffic heading toward the city center and residential areas.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "bbac6ab1",
+  "kind": "defect",
+  "root_causes": [
+   "P2"
+  ],
+  "fixes": [
+   "F4"
+  ],
+  "gates": [
+   "language"
+  ],
+  "finding": "Explanation: \"vyhadzuju dobrym dovodom\" is missing \"s\".",
+  "question": {
+   "id": "bbac6ab1-ed2b-4089-aa75-6f46c34e28f9",
+   "language": "sk",
+   "question": "Rebarboru pečieme do sladkých koláčov ako ovocie, no v skutočnosti je to zelenina. Ktorú časť rastliny z nej jeme?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Stopky listov",
+   "explanation": "Jeme dužinaté listové stopky, a listy sa vyhadzujú dobrým dôvodom: majú toľko kyseliny šťaveľovej, že sú jedovaté.",
+   "source_url": "https://extension.oregonstate.edu/catalog/pub/ec-797-grow-your-own-rhubarb",
+   "source_excerpt": "The edible part of rhubarb is the leaf stalk, or petiole, and the leaves are toxic.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "bd8aa2d7",
+  "kind": "defect",
+  "root_causes": [
+   "P2"
+  ],
+  "fixes": [
+   "F4"
+  ],
+  "gates": [
+   "language"
+  ],
+  "finding": "Explanation: \"drevena rapkac\" should be \"dreveny\".",
+  "question": {
+   "id": "bd8aa2d7-45e5-4a58-82db-48427f61fc70",
+   "language": "sk",
+   "question": "Dospelý bocian biely je takmer nemý, chýba mu poriadny hlas. Ako sa teda bociany na hniezde zdravia a dorozumievajú?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "klepotaním zobákom",
+   "explanation": "Bocian zakloní hlavu dozadu a rýchlo cvaká zobákom, takže to znie ako drevená rapkáč. Hlasno pípať a syčať vedia len mláďatá.",
+   "source_url": "https://kent.wildwoodtrust.org/animals/white-stork/",
+   "source_excerpt": "communicate using loud bill clattering (rapid opening and closing of the beak) and low hissing sounds",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "e1d3a1f7",
+  "kind": "defect",
+  "root_causes": [
+   "P2"
+  ],
+  "fixes": [
+   "F4"
+  ],
+  "gates": [
+   "language"
+  ],
+  "finding": "Answer \"maso nezkazi\" is missing \"se\".",
+  "question": {
+   "id": "e1d3a1f7-bfd8-40bd-9ab1-c75c534ad828",
+   "language": "cs",
+   "question": "Proč se na vesnici zabijačka tradičně konala v zimě, a ne třeba v létě?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Kvůli chladu, maso nezkazí",
+   "explanation": "Lednice dřív nebyly, a tak mráz fungoval jako přirozená chladnička. Maso a výrobky v chladu vydržely a nelezly na ně mouchy.",
+   "source_url": "https://www.eu.avcr.cz/export/sites/eu/.content/files/Narodopisna_encyklopedie/Z.pdf",
+   "source_excerpt": "v zimě maso rychle nepodléhalo zkáze",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "4bb75d5b",
+  "kind": "defect",
+  "root_causes": [
+   "P2"
+  ],
+  "fixes": [
+   "F4"
+  ],
+  "gates": [
+   "language"
+  ],
+  "finding": "Clumsy last sentence with no subject in the explanation.",
+  "question": {
+   "id": "4bb75d5b-1f3b-49de-8815-0728e5a77c90",
+   "language": "cs",
+   "question": "Slovo štamgast si čeština vypůjčila z němčiny. Co doslova znamená jeho první část „Stamm“?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Kmen",
+   "explanation": "Štamgast je doslova „kmenový host“, tedy stejný kmen jako u kmenového zákazníka nebo kmenového zaměstnance. Ke svému štamgastskému stolu tak patří podobně pevně jako větev ke kmeni.",
+   "source_url": "https://www.wiktionary.com/wiki/Stamm",
+   "source_excerpt": "Stamm: základní význam kmen stromu, a tedy i kmen v smyslu etnické skupiny",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "8f0a53b1",
+  "kind": "defect",
+  "root_causes": [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "fixes": [
+   "F1",
+   "F4",
+   "F3"
+  ],
+  "gates": [
+   "language",
+   "source_quality",
+   "fact_check"
+  ],
+  "finding": "Wrong verb \"prodava\" and the source is a VWR product page; score 0.7.",
+  "question": {
+   "id": "8f0a53b1-32a6-4a0b-9b97-7d7bc52175c8",
+   "language": "cs",
+   "question": "Svařák se paradoxně nemá vařit, i když to má skoro v názvu. Co by z hrnce při varu unikalo nejrychleji?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Alkohol",
+   "explanation": "Alkohol se vypařuje už kolem 78 °C, tedy dřív, než se voda vůbec začne vařit. Kdo nechá svařák bublat, prodává vlastně horký ovocný čaj s vínovou příchutí.",
+   "source_url": "https://b2b-sk.vwr.com/store/product/33757365/null",
+   "source_excerpt": "Teplota varu: 78 °C (760 mmHg)",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "02a5fe1b",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Great 'wait, really?' (Peugeot pepper mills since 1874, per the Peugeot site; not web-checked) | FACT (wrong): Pepper mills (1874) are made by Peugeot Saveurs, a kitchenware business that predates the cars (steel tools 1810, coffee mills 1840, pepper mills 1874) and is separate from the car maker, so 'French car manufacturer making pepper mills' is a misleading premise; explanation 'began with steel tools and coffee mills in the 1840s' is also wrong (steel mill 1810, coffee mill 1840, per source). | HOLD until fixed in the app",
+  "question": {
+   "id": "02a5fe1b-4296-4e3f-9a81-908db85e22fb",
+   "language": "en",
+   "question": "Which French car manufacturer has been making pepper mills since the 1870s and still sells them to restaurants today?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Peugeot",
+   "explanation": "The Peugeot family began with steel tools and coffee mills in the 1840s, added pepper mills in 1874, and only built its first car years after that.",
+   "source_url": "https://us.peugeot-saveurs.com/en_us/inspiration/history/",
+   "source_excerpt": "The story of Peugeot's mills began in 1874 with the Z model... it was then made in silver-plated metal, in bakelite, in wood",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "0b49491a",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Good | FACT: Year inconsistent: recorded 1975, ZDF premiere 9 Sep 1976, Polydor single 1977 (en.wikipedia); 'nazpíval v roce 1976' not clearly right. Nickname 'goldene Stimme aus Prag' confirmed.",
+  "question": {
+   "id": "0b49491a-a0bc-486f-b23a-6941ce36c0b5",
+   "language": "cs",
+   "question": "Který český zpěvák nazpíval německou úvodní píseň k seriálu Včelka Mája, kterou si dodnes broukají miliony Němců?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Karel Gott",
+   "explanation": "Karel Gott nazpíval „Die Biene Maja“ v roce 1976 a v Německu patří k jeho nejznámějším písním. Němci mu přezdívali „zlatý hlas z Prahy“.",
+   "source_url": "https://en.wikipedia.org/wiki/Die_Biene_Maja_(song)",
+   "source_excerpt": "Karel Gott sang the German title song 'Die Biene Maja', composed by Karel Svoboda with lyrics by Florian Cusano.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "108c6250",
+  "kind": "hold",
+  "root_causes": [
+   "P2"
+  ],
+  "fixes": [
+   "F4"
+  ],
+  "gates": [
+   "language"
+  ],
+  "finding": "Explanation sentence reversed: \"Vlachům se kdysi říkalo Italům\" should be \"Italům se kdysi říkalo Vlaši\"",
+  "question": {
+   "id": "108c6250-ef96-4b98-b951-1dbbbdcb5404",
+   "language": "cs",
+   "question": "Na chlebíčku nesmí chybět vlašský salát a do cukroví dáváme vlašské ořechy. Co staré slovo „vlašský“ vlastně znamená?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "italský",
+   "explanation": "Vlachům se v češtině kdysi říkalo Italům, proto se mincovna v Kutné Hoře jmenuje Vlašský dvůr. Vlašský salát ale v Itálii nenajdete, je to čistě středoevropská klasika.",
+   "source_url": "https://prirucka.ujc.cas.cz/?slovo=vla%C5%A1sk%C3%BD",
+   "source_excerpt": "Ve starší češtině znamenalo také italský.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "20af0ab1",
+  "kind": "hold",
+  "root_causes": [
+   "P2"
+  ],
+  "fixes": [
+   "F4"
+  ],
+  "gates": [
+   "language"
+  ],
+  "finding": "Grammar slip \"z zobáka\" (should be \"zo zobáka\")",
+  "question": {
+   "id": "20af0ab1-47d3-4377-b62f-7eedeca973f0",
+   "language": "sk",
+   "question": "Imelo, ktoré na Vianoce vešiame nad dvere, nerastie v zemi, ale vysoko na konároch stromov. Kto mu tam semienka vynesie?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Vtáky",
+   "explanation": "Vtáky, napríklad drozdy, zjedia lepkavé biele bobule a semienko potom vylúčia alebo si ho otrú z zobáka o konár, kde sa prilepí. Imelo potom zapustí korene priamo do dreva a ťahá zo stromu vodu.",
+   "source_url": "https://files.ibot.cas.cz/cevs/images/taxa/kvetena_cr/Viscum.pdf",
+   "source_excerpt": "spread depends mainly on thrush-family birds; seeds that pass through a bird's digestive tract germinate sooner",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "3054cd79",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Fine | FACT: Premise overstated: sources (Wikipedia 'Earth's inner core') put the inner-core surface at ~5,700 K (5,430 C), 'about the temperature at the surface of the Sun', not hotter. Answer 'Solid' is correct.",
+  "question": {
+   "id": "3054cd79-94c6-4c29-ac6a-84848759b724",
+   "language": "en",
+   "question": "The centre of the Earth is hotter than the surface of the sun. Is the innermost core solid, liquid, or gas?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Solid",
+   "explanation": "The pressure at the centre is so enormous that iron and nickel stay locked in a solid ball, while the layer around it, the outer core, is the one that is molten.",
+   "source_url": "https://en.wikipedia.org/wiki/Earth's_inner_core",
+   "source_excerpt": "Earth's inner core is the innermost geologic layer of the planet Earth. It is primarily a solid ball with a radius of about 1,220 km",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "35b0ccf3",
+  "kind": "hold",
+  "root_causes": [
+   "P2"
+  ],
+  "fixes": [
+   "F4"
+  ],
+  "gates": [
+   "language"
+  ],
+  "finding": "Case error: \"Cez koľko?\" needs \"štyri\", answer \"štyrmi\" is instrumental",
+  "question": {
+   "id": "35b0ccf3-6423-4123-9fb1-a8f93f95f545",
+   "language": "sk",
+   "question": "Dunaj drží svetový rekord: preteká cez viac hlavných miest ako ktorákoľvek iná rieka na svete. Cez koľko?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "štyrmi",
+   "explanation": "Viedeň, Bratislava, Budapešť a Belehrad – všetky štyri ležia priamo na Dunaji a dve z nich, Viedeň a Bratislava, sú od seba len asi 55 kilometrov.",
+   "source_url": "https://worldatlas.com/articles/which-river-passes-through-most-national-capital-cities.html",
+   "source_excerpt": "the Danube passes through four capital cities, more than any other river in the world",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "3d70648f",
+  "kind": "hold",
+  "root_causes": [
+   "P1",
+   "P2"
+  ],
+  "fixes": [
+   "F1",
+   "F4"
+  ],
+  "gates": [
+   "fact_check",
+   "language"
+  ],
+  "finding": "Clunky Czech pleonasm \"do Česka k nám dorazilo\" | FACT: Date conflict: en.wikipedia says Takahashi coined it in My Anime in June 1983; other accounts tie it to the 1984 Worldcon in Los Angeles. '1984' and LA link not confirmed together.",
+  "question": {
+   "id": "3d70648f-acee-48b0-b73a-74ef9402c447",
+   "language": "cs",
+   "question": "Slovo „cosplay“, tedy převlékání za postavy z anime, her a filmů, vzniklo spojením dvou anglických slov. Kterých?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "costume a play",
+   "explanation": "Slovo vymyslel v roce 1984 japonský novinář Nobuyuki Takahashi poté, co viděl převlečené fanoušky na sci-fi setkání v Los Angeles. Anglické slovo tedy stvořil Japonec a do Česka k nám dorazilo z Japonska.",
+   "source_url": "https://en.wikipedia.org/wiki/Cosplay",
+   "source_excerpt": "The term was coined by Nobuyuki Takahashi of Studio Hard in an article for the Japanese magazine My Anime in June 1983.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "41000fa4",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Well known but fine | FACT (wrong, 2nd check): Becherovka recipe came from the English physician Dr. Frobrig (1805), which Josef Becher refined and began selling in 1807 as stomach drops; 'vymyslel' Becher is overstated.",
+  "question": {
+   "id": "41000fa4-0993-4214-af48-6a3996b02630",
+   "language": "cs",
+   "question": "Karlovy Vary se chlubí dvanácti léčivými prameny. Kterému nápoji se přezdívá ‚třináctý pramen‘?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Becherovka",
+   "explanation": "Becherovku vymyslel karlovarský lékárník Josef Becher a zpočátku se prodávala jako lék na žaludek. Proto k pramenům patří, alespoň podle přezdívky.",
+   "source_url": "https://ct24.ceskatelevize.cz/ekonomika/1384927-becherovka-trinacty-lecebny-pramen-karlovych-varu",
+   "source_excerpt": "Becherovka – třináctý léčebný pramen Karlových Varů",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "47215cdb",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Fine | FACT (unverified, 2nd check): 26 holes confirmed, but the claim that the holes make the ball fly on the correct path / allow spin is not supported (Wikipedia mentions only aerodynamic/drag reduction); 'falošná rotácia' is unsupported.",
+  "question": {
+   "id": "47215cdb-ba7c-4d88-b658-c6eb98e23a15",
+   "language": "sk",
+   "question": "Plastovú florbalovú loptičku plnú dierok pozná takmer každý z telocvične. Koľko dierok má oficiálna zápasová loptička?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "26",
+   "explanation": "Medzinárodná florbalová federácia predpisuje presne 26 dierok. Práve vďaka nim loptička letí po správnej dráhe a dá sa jej dať falošná rotácia.",
+   "source_url": "https://en.wikipedia.org/wiki/Floorball",
+   "source_excerpt": "It has 26 holes in it, each of which are 10 mm (0.39 in) in diameter.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "4b56db5e",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Great specific surprise | FACT: Explanation says the gum pack 'is now on display at the Smithsonian'; the Smithsonian's own collection entry says the scanned pack never entered its collection and stayed with Clyde Dawson of Marsh (at most a facsimile/partial pack shown). Product, 67 cents, Troy Ohio are correct.",
+  "question": {
+   "id": "4b56db5e-f0c3-4005-9970-b690c4935515",
+   "language": "en",
+   "question": "The very first product ever scanned by a barcode reader at a supermarket checkout cost just 67 cents. What was it?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Chewing gum",
+   "explanation": "It was a pack of Wrigley's Juicy Fruit gum at a supermarket in Troy, Ohio. That pack of gum is now on display at the Smithsonian.",
+   "source_url": "https://www.westporttechmuseum.com/blogs/techtastic/today-in-tech-history-june-26th-1974-the-first-upc-marked-product-is-scanned-at-retail-checkout",
+   "source_excerpt": "a 10-pack of Wrigley's Juicy Fruit chewing gum was scanned, and the NCR cash register in the store rang up 67 cents.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "5783843b",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Good | FACT (wrong, 2nd check): Overstated: Wikipedia/literature say erinacin gives only partial immunity; outcomes of viper bites on hedgehogs vary from no reaction to death; 'v krvi' not confirmed (erinacin was isolated from muscle).",
+  "question": {
+   "id": "5783843b-a7f1-467b-ba54-9eebd650f4d5",
+   "language": "sk",
+   "question": "Ktorý malý nočný návštevník záhrad si poradí aj s jedovatou vretenicou, pretože je voči jej jedu do veľkej miery odolný?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "jež",
+   "explanation": "Jež má v krvi látky, ktoré oslabujú hadí jed, a vretenicu dokáže uhryznúť a zjesť. Pred jej zubami ho navyše chránia ostne.",
+   "source_url": "https://en.wikipedia.org/wiki/Erinacin",
+   "source_excerpt": "Erinacin is an antihaemorrhagic protein first isolated from the European hedgehog, thought to give partial immunity to snake venom.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "5cd7218e",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Fine | FACT: 'Labe keeps its name because it was named earlier' is unsupported: cs.wikipedia only says it continues as Labe contrary to custom (430.2 km, longer and more watery at confluence confirmed).",
+  "question": {
+   "id": "5cd7218e-bebc-404e-9bdb-2ea6bd67e8de",
+   "language": "cs",
+   "question": "Na soutoku u Mělníka je delší i vodnatější než Labe, přesto po soutoku dál teče pod jménem Labe. O které řece je řeč?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Vltava",
+   "explanation": "Vltava měří zhruba 430 kilometrů a je nejdelší řekou Česka, Labe si jméno drží jen tradicí, protože bylo pojmenováno dřív.",
+   "source_url": "https://cs.wikipedia.org/wiki/Vltava",
+   "source_excerpt": "k místu soutoku delší a vodnější",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "5ce4cc43",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Fine | FACT: Height outdated: sk.wikipedia gives ~22 m after 2016 reconstruction (15 m was the old/pre-repair figure); interval 34-36 h (ok for 'deň a pol'). UNESCO source 403.",
+  "question": {
+   "id": "5ce4cc43-a4f8-4f86-8188-1f43ec29ec09",
+   "language": "sk",
+   "question": "V ktorej obci neďaleko Košíc nájdete jediný gejzír na Slovensku, ktorý vystrekuje vodu len raz za približne deň a pol?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Herľany",
+   "explanation": "Herliansky gejzír je studený gejzír poháňaný oxidom uhličitým, nie horúcou parou, a pri erupcii dosahuje výšku okolo 15 metrov.",
+   "source_url": "https://whc.unesco.org/en/tentativelists/1741",
+   "source_excerpt": "current intervals between eruptions are 32 – 34 hours, with water reaching a height of 15 metres",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "62899481",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Funny, international | FACT: Not flushing a public toilet is an offence (Public Cleansing Regs reg 16; max fine on conviction S$1,000, composition fine S$150), so fine and 'up to a thousand' are OK. 'Enforcement officers have even carried out spot checks' is not in the cited source and only weakly supported elsewhere.",
+  "question": {
+   "id": "62899481-c170-4a14-8a33-25da85635bc8",
+   "language": "en",
+   "question": "In Singapore, you can be fined for forgetting to do one simple thing after using a public toilet. What is it?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Flush",
+   "explanation": "Not flushing a public toilet is a fineable offence in Singapore, with penalties that can reach a thousand Singapore dollars. Enforcement officers have even carried out spot checks.",
+   "source_url": "https://thehoneycombers.com/singapore/strange-singapore-laws/",
+   "source_excerpt": "Non-compliance would result in a fine of up to $1,000 upon conviction for first-time offenders, and more for repeat offenders.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "6584c288",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Fine | FACT (wrong, 2nd check): Cornell: thermophilic >40 C, pathogens killed at 55 C+, managers avoid exceeding ~65 C; '60 to 70 degrees' overstates the upper range and no weed-seed figure is in the source.",
+  "question": {
+   "id": "6584c288-c478-41e2-a955-c830f7c3e04e",
+   "language": "sk",
+   "question": "Na záhrade sa z kompostu v mrazivé ráno niekedy parí, akoby ho niekto zvnútra vykuroval. Čo kopu v skutočnosti zohrieva?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Mikroorganizmy",
+   "explanation": "Baktérie a huby pri rozklade odpadu uvoľňujú teplo, a vnútro dobrého kompostu môže mať aj 60 až 70 stupňov. To stačí na to, aby zničilo mnohé semená burín.",
+   "source_url": "https://cals.cornell.edu/ny-center-organics-recycling-education/composting/science-and-engineering",
+   "source_excerpt": "Microorganisms break down organic matter and produce carbon dioxide, water, heat, and humus.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "6f35c811",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Fine | FACT: Source gives a different table (15-20 C max 40 min; 10-15 C max 30 min), not 'minutes = degrees'; rule not confirmed anywhere found.",
+  "question": {
+   "id": "6f35c811-aba7-4e1d-8408-9ae5443f8b47",
+   "language": "cs",
+   "question": "Čeští otužilci mají jednoduché pravidlo, jak dlouho smí zůstat v ledové vodě: tolik minut, kolik má voda… čeho?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Stupňů",
+   "explanation": "Při čtyřech stupních tedy zhruba čtyři minuty. Chladná voda odebírá teplo mnohem rychleji než vzduch, takže i zkušení otužilci hlídají čas.",
+   "source_url": "https://zimni-plavani.info/star/Otu%C5%BEov%C3%A1n%C3%AD/D%C3%A9lkapobytuvevod%C4%9B.aspx.htm",
+   "source_excerpt": "Při teplotě vody 15-20oC plaveme maximálně 40 minut",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "7912ba33",
+  "kind": "hold",
+  "root_causes": [
+   "P2"
+  ],
+  "fixes": [
+   "F4"
+  ],
+  "gates": [
+   "language"
+  ],
+  "finding": "Good, but question wording slip: \"where the cloth was associated\" (missing \"with\")",
+  "question": {
+   "id": "7912ba33-fff0-41cd-9fe3-58e9236250e0",
+   "language": "en",
+   "question": "The word 'denim' is a shortening of a French phrase that names the city where the cloth was associated. Which city?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Nîmes",
+   "explanation": "The sturdy fabric was known as 'serge de Nîmes', and the last two words simply fused into 'denim', while the word 'jeans' points to another cloth-trading city, Genoa.",
+   "source_url": "https://www.merriam-webster.com/dictionary/denim",
+   "source_excerpt": "The term denim dates back to the 17th century and originates from the city of Nîmes, in the south of France.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "805dc897",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Great surprise | FACT: Explanation says Cartier mistook the word for the region's name; Wikipedia calls that a popular misconception (Cartier wrote 'They call a town Canada') though he did extend it to the whole territory.",
+  "question": {
+   "id": "805dc897-9e9d-4c42-9c7f-246cf3941343",
+   "language": "sk",
+   "question": "Názov ktorej obrovskej krajiny vznikol z indiánskeho slova, ktoré znamenalo obyčajnú dedinu či osadu?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Kanada",
+   "explanation": "Domorodci ukazovali francúzskemu moreplavcovi Cartierovi svoju osadu „kanata“. Ten si myslel, že je to meno celého kraja, a tak druhú najväčšiu krajinu sveta dodnes volajú „dedina“.",
+   "source_url": "https://en.wikipedia.org/wiki/Name_of_Canada",
+   "source_excerpt": "The name Canada most likely comes from kanata, a word in the St. Lawrence Iroquoian language meaning a village or settlement.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "8d997468",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Relatable hangover angle, fun culture fact (not web-checked) | FACT (wrong): Answer (pickle brine) is right but explanation states as fact that brine restores sodium/electrolytes; Healthline says evidence is anecdotal and a small study found 3 oz pickle juice did not significantly change blood electrolytes. Also source URL (munchies.vice.com) is dead. Reword as folk belief. | HOLD until fixed in the app",
+  "question": {
+   "id": "8d997468-40fe-4ef1-8a39-b883e20a1777",
+   "language": "en",
+   "question": "In Poland, a classic hangover cure is to drink the leftover salty liquid from a jar of what?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Pickles",
+   "explanation": "Alcohol makes you lose fluids and salt, and the brine from pickled cucumbers puts sodium and electrolytes back in, which is why Poles swear by it the morning after.",
+   "source_url": "https://munchies.vice.com/en/articles/pickle-brine-is-why-the-polish-dont-get-hangovers",
+   "source_excerpt": "pickle brine is why the polish dont get hangovers",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "949d87b6",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Cute, surprising | FACT: Pouch, rock, floating on back, clams/urchins confirmed (Wikipedia). 'Many keep the same favourite rock for a long time' not in Wikipedia; only anecdotal popular-media support.",
+  "question": {
+   "id": "949d87b6-e997-4062-aac9-911ef8525213",
+   "language": "en",
+   "question": "Sea otters have a loose pocket of skin under each front leg. Besides food, what tool does an otter often keep in there?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "A rock",
+   "explanation": "Otters float on their backs, put the rock on their chest and smash clams and sea urchins against it, and many keep the same favourite rock for a long time.",
+   "source_url": "https://en.wikipedia.org/wiki/Sea_otter",
+   "source_excerpt": "Under each foreleg, the sea otter has a loose pouch of skin that extends across the chest.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "98409d6d",
+  "kind": "hold",
+  "root_causes": [
+   "P2"
+  ],
+  "fixes": [
+   "F4"
+  ],
+  "gates": [
+   "language"
+  ],
+  "finding": "Iconic, but grammar slip \"v švédskom Göteborgu\" (should be \"vo švédskom\")",
+  "question": {
+   "id": "98409d6d-e85f-4942-a55b-e8ef4ac4a378",
+   "language": "sk",
+   "question": "V ktorom meste vybojovali slovenskí hokejisti v roku 2002 titul majstrov sveta, keď vo finále zdolali Rusko 4:3?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Göteborg",
+   "explanation": "Finále sa hralo v hale Scandinavium v švédskom Göteborgu a víťazný gól strelil Peter Bondra necelé dve minúty pred koncom.",
+   "source_url": "https://en.wikipedia.org/wiki/2002_IIHF_World_Championship",
+   "source_excerpt": "The final was played on 11 May 2002 at the Scandinavium in Gothenburg. Slovakia beat Russia 4–3.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "9a188120",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Good etymology | FACT: 'The stout snout probably inspired the name' not supported by Wiktionary (porcopiscis 'pig fish', no snout rationale); speculation. Rest (pig fish, pork root, German Schweinswal) confirmed.",
+  "question": {
+   "id": "9a188120-4c50-4fcf-9343-859f3611ac54",
+   "language": "en",
+   "question": "The word 'porpoise' comes from Latin and literally means a fish named after which farm animal?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Pig",
+   "explanation": "It comes from Latin 'porcus piscis', meaning 'pig fish', and the 'porc' is the same root as 'pork'. The stout snout probably inspired the name, and German still calls the animal a 'Schweinswal', a pig whale.",
+   "source_url": "https://en.wiktionary.org/wiki/porpoise",
+   "source_excerpt": "Vulgar Latin porcopiscis, 'hog-fish', from Latin porcus ('hog, pig') and piscis ('fish')",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "9dbfef99",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Fine | FACT: cs.wikipedia Kamenný most (Písek): built c. third quarter of 13th c. (not 'konec'); CNB source says only '13th century'. 2002 flood: survived, but sculptures/railings damaged.",
+  "question": {
+   "id": "9dbfef99-c16c-43de-9286-0227f4cc20e2",
+   "language": "cs",
+   "question": "Ve kterém městě na řece Otavě stojí nejstarší dochovaný kamenný most v Česku, starší než pražský Karlův most?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Písek",
+   "explanation": "Písecký most pochází z konce 13. století a přežil i velkou povodeň v roce 2002, Karlův most začali stavět až v roce 1357.",
+   "source_url": "https://www.cnb.cz/cs/cnb-news/tiskove-zpravy/Pisecky-kamenny-most-na-zlate-minci-CNB",
+   "source_excerpt": "the oldest preserved stone road bridge in our territory",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "a4af55c5",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Strong local-pop link | FACT: Orlok is not 'the first film vampire': vampire films predate Nosferatu (e.g. The Vampire 1913, Drakula halala 1921, Melies 1896). Night tours not in source.",
+  "question": {
+   "id": "a4af55c5-9aec-4ef8-b315-e4c1d4dd3333",
+   "language": "sk",
+   "question": "Na ktorom hrade na severe Slovenska vznikli zábery k slávnemu nemeckému nemému hororu Nosferatu z roku 1922?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Oravský hrad",
+   "explanation": "Hrad na skale nad Oravským Podzámkom poslúžil ako sídlo grófa Orloka, prvého filmového upíra, a dodnes sa tam konajú nočné prehliadky.",
+   "source_url": "https://en.wikipedia.org/wiki/Orava_Castle",
+   "source_excerpt": "Orava Castle ... is the main filming location for the castle scenes in the 1922 Nosferatu; used as Count Orlok's Transylvanian castle.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "c28f922e",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Relatable folklore | FACT (unverified, 2nd check): Button-grab confirmed (kudyznudy, povery.eu), but the variant of holding your own button until you see another thing (e.g. a blue car) is not found in any source.",
+  "question": {
+   "id": "c28f922e-8af5-444a-92a3-0f4b54ab8ed5",
+   "language": "sk",
+   "question": "Keď na ulici stretnete kominára, čoho sa podľa starej povery treba rýchlo chytiť, aby vám priniesol šťastie?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "gombíka",
+   "explanation": "Kto stretne kominára, má sa chytiť za vlastný gombík, a šťastie ho vraj neminie. Kominár bol symbolom šťastia preto, lebo vymetený komín chránil dom pred požiarom.",
+   "source_url": "https://www.kudyznudy.cz/aktuality/den-kominiku-cesta-za-kominy-ktere-vypraveji-pribe",
+   "source_excerpt": "kominík nosí štěstí a kdo ho potká, má se rychle chytit za knoflík",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "c4faa4e9",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Fun tradition | FACT: en.wikipedia Leap_year: Patrick/Brigid origin 'dubious', not attested before 19th c.; gloves/rose/kiss penalty attributed to a supposed 1288 Scottish law; silk gown only from popular retellings. Question states 'stará irská tradice' as fact; explanation is hedged ('Legenda tvrdí').",
+  "question": {
+   "id": "c4faa4e9-0dd7-47f8-8183-db276c2c2a71",
+   "language": "cs",
+   "question": "Podle staré irské tradice mohla žena sama požádat muže o ruku jen jeden jediný den, a to ne každý rok. Který den to byl?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "29. února",
+   "explanation": "Legenda tvrdí, že tento přestupný den vyjednala pro ženy svatá Brigita u svatého Patrika. Muž, který nabídku odmítl, jí prý musel jako omluvu koupit rukavice nebo hedvábné šaty.",
+   "source_url": "https://en.wikipedia.org/wiki/Leap_year",
+   "source_excerpt": "it is a tradition that women may propose marriage only in leap years.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "c8d12190",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Fine | FACT: Sources (nulk.cz, cs.wikipedia) derive name from Werbung but say verbuňk was a farewell dance of conscripts before service; 'originally for recruiting' is not the only reading. UNESCO: Masterpiece 2005, Representative List 2008.",
+  "question": {
+   "id": "c8d12190-10ff-4936-8f27-d38fb213d62b",
+   "language": "cs",
+   "question": "Slovácký verbuňk je dnes ozdobou každých hodů. K čemu ale tenhle mužský tanec původně sloužil?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "K náboru vojáků",
+   "explanation": "Název pochází z německého „werben“, tedy verbovat. Verbíři chodili po vesnicích s muzikou a vínem a mladé muže při tanci lákali na vojnu.",
+   "source_url": "https://www.nulk.cz/en/2019/08/28/slovacky-verbunk/",
+   "source_excerpt": "The name derives from the German word Werbung, meaning hiring or courting, and from the practice of recruiting for military service",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "d0c1a81f",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Strong brand-origin surprise | FACT: Explanation 'Nokia spent its first century making pulp, rubber boots and cables' is inaccurate: the 1865 company made only paper/pulp; Finnish Rubber Works (1898) and Finnish Cable Works (1912) were separate firms merged into Nokia Corporation in 1967 (~102 years). Answer 'paper pulp' is correct.",
+  "question": {
+   "id": "d0c1a81f-ee07-4e5c-a208-680b34e6380f",
+   "language": "en",
+   "question": "Long before mobile phones, the Finnish company Nokia was founded in 1865 as a mill producing which material?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Paper pulp",
+   "explanation": "Nokia spent its first century making pulp, rubber boots and cables before it ever touched a phone.",
+   "source_url": "https://en.wikipedia.org/wiki/History_of_Nokia",
+   "source_excerpt": "In 1865, the mining engineer, Fredrik Idestam established a ground wood pulp mill on the banks of the Tammerkoski rapids in the town of Tampere",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "d3d6c071",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Subculture topic | FACT (unverified, 2nd check): Teknival = portmanteau of 'tekno' and festival (Wikipedia); the claim that the 'k' spelling comes from the free-party scene in France and Britain is not supported by sources.",
+  "question": {
+   "id": "d3d6c071-44a6-4f5a-a365-845a12a9216b",
+   "language": "cs",
+   "question": "Největší český teknival se jmenoval CzechTek. Samotné slovo teknival vzniklo spojením dvou známých slov. Kterých?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "techno a festival",
+   "explanation": "Teknival je zkrátka technový festival. Psaní s „k“ pochází z free party scény ve Francii a Británii, kde se tomuto syrovému stylu říká tekno.",
+   "source_url": "https://en.wikipedia.org/wiki/Teknival",
+   "source_excerpt": "Teknivals is a portmanteau of the words tekno and festival.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "d7f4a179",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Surprising origin of an everyday thing (Denso Wave, per the official site; not web-checked) | FACT (wrong): 'Denso Wave, a Toyota subsidiary' overstated: source says Denso Wave is a division of DENSO, which is only Toyota-affiliated (Toyota group), not a Toyota subsidiary. Rest (1994, auto parts tracking, more data than barcode, fast reading) confirmed. | HOLD until fixed in the app",
+  "question": {
+   "id": "d7f4a179-688c-41b9-bdbd-7a83cec5e13a",
+   "language": "en",
+   "question": "QR codes were invented in Japan in 1994 to track components on the production line of which industry?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "Car manufacturing",
+   "explanation": "Denso Wave, a Toyota subsidiary, needed a code that could hold more data than a barcode and be scanned quickly on the assembly line.",
+   "source_url": "https://www.qrcode.com/en/history/",
+   "source_excerpt": "the QR Code was invented by DENSO WAVE in 1994 to help manage the production of car parts",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "f3fbe279",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Fun dialect item | FACT: Source unreachable (connection refused) and no other source found confirming sumny from German schon.",
+  "question": {
+   "id": "f3fbe279-ca2b-4b07-9de2-ce5883a13020",
+   "language": "sk",
+   "question": "Východniarske slovo „šumny“ prišlo do nárečia z nemčiny. Čo znamená, keď vám niekto na východe povie, že ste šumna?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "pekná",
+   "explanation": "„Šumny“ pochádza z nemeckého „schön“, teda pekný alebo krásny. Kto vás na východe nazve šumnou, skladá vám kompliment.",
+   "source_url": "https://www.gjar-po.sk/podweby/gjar55/sar_nem_slo_slovnik.pdf",
+   "source_excerpt": "schön – šumni – pekný",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "f6fdf444",
+  "kind": "hold",
+  "root_causes": [
+   "P1"
+  ],
+  "fixes": [
+   "F1"
+  ],
+  "gates": [
+   "fact_check"
+  ],
+  "finding": "Good | FACT: Name from Sinter Klaas confirmed, but claim that Dutch settlers brought the figure to New Amsterdam is disputed (Irving's 1809 satire invented much of that tradition).",
+  "question": {
+   "id": "f6fdf444-79f2-4ea8-a454-d4cc7d5a3815",
+   "language": "cs",
+   "question": "Jméno amerického Santa Clause vzniklo zkomolením nizozemského jména jednoho světce. Kterého?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "svatý Mikuláš",
+   "explanation": "Nizozemci mu říkají Sinterklaas, tedy svatý Mikuláš. Jejich osadníci ho přivezli do dnešního New Yorku, takže Santa Claus je vlastně náš Mikuláš, jen bez čerta.",
+   "source_url": "https://www.pbs.org/newshour/world/from-st-nick-to-santa-to-kris-kringle-why-we-have-different-names-for-the-jolly-bringer-of-christmas-gifts",
+   "source_excerpt": "Santa Claus... a borrowing into English of the Dutch name Sinter Klaas... a derivative of Saint Nicholas",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "9bd651a8",
+  "kind": "control",
+  "root_causes": [],
+  "fixes": [],
+  "gates": [],
+  "finding": "Dropped: the +10 % capacity claim is true (festival site); only the Wikipedia source does not carry it.",
+  "question": {
+   "id": "9bd651a8-7be4-44e1-92a5-6ce6cf9a4609",
+   "language": "sk",
+   "question": "V ktorom roku sa konal úplne prvý ročník festivalu Pohoda v Trenčíne?",
+   "type": "text_multichoice",
+   "possible_answers": {
+    "a": "1992",
+    "b": "1995",
+    "c": "1997",
+    "d": "2000"
+   },
+   "correct_answer": "1997",
+   "explanation": "Pohoda vznikla v roku 1997 a v roku 2026 oslávila tridsiaty ročník, pričom organizátori po rýchlom vypredaní zvýšili kapacitu o desať percent.",
+   "source_url": "https://en.wikipedia.org/wiki/Pohoda_(music_festival)",
+   "source_excerpt": "Pohoda was established by Michal Kascak and Mario Michna in 1997.",
+   "review_status": "approved"
+  }
+ },
+ {
+  "case": "c90959f3",
+  "kind": "control",
+  "root_causes": [],
+  "fixes": [],
+  "gates": [],
+  "finding": "Dropped: the folk-belief line is standard ethnography, only missing from the cited page.",
+  "question": {
+   "id": "c90959f3-224a-477e-ad33-59b1dc7f9da4",
+   "language": "sk",
+   "question": "Z prútov ktorého stromu sa na Slovensku tradične pletie veľkonočný korbáč?",
+   "type": "text",
+   "possible_answers": null,
+   "correct_answer": "vŕba",
+   "explanation": "Vŕba na jar pučí ako prvá, a tak podľa ľudovej viery jej pružné prúty preniesli na dievčatá zdravie a sviežosť na celý rok.",
+   "source_url": "https://sita.sk/slovensko/clanok/1051592-korbace-k-velkej-noci-pletie-uz-osemdesiat-rokov",
+   "source_excerpt": "Najčastejšie sa ženy i dievčatá šibú korbáčmi z vŕbového prútia, ktoré je symbolom jarnej prírody.",
+   "review_status": "approved"
+  }
+ }
+]

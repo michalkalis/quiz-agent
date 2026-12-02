@@ -127,12 +127,12 @@ header.top{display:flex;align-items:center;gap:12px;padding:20px 0}
 .how{padding-top:72px}
 .how h2,.price h2{font-size:clamp(34px,4vw,44px);line-height:1.05;margin-bottom:28px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
-.steps li{border-radius:26px;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;color:#111214}
+.steps li{border-radius:26px;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:var(--soft)}
+.steps picture{display:flex;margin:-10px 0 -8px -10px}
+.steps img{width:144px;height:108px}
 .steps h3{font-family:var(--display);font-weight:500;font-size:26px;line-height:1.12;letter-spacing:-.01em}
-.steps p{font-size:16px}
+.steps p{font-size:16px;margin-top:auto}
 @media (min-width:720px){.steps li{min-height:240px}}
-.k-blue{background:var(--blue)}.k-yellow{background:var(--yellow)}.k-green{background:var(--green)}.k-purple{background:var(--purple)}
-.steps .k-blue,.steps .k-purple{color:#fff}
 .ends{display:grid;gap:0 56px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
 .ends div{border-top:1px solid var(--line);padding:24px 0}
 .ends span{font-size:15px;color:var(--ink2)}
@@ -244,10 +244,10 @@ footer address{font-style:normal;margin-top:12px}
   <section class="how">
     <h2 class="disp">{{how.title}}</h2>
     <ol class="steps">
-      <li class="k-blue"><h3>{{s1.title}}</h3><p>{{s1.body}}</p></li>
-      <li class="k-yellow"><h3>{{s2.title}}</h3><p>{{s2.body}}</p></li>
-      <li class="k-green"><h3>{{s3.title}}</h3><p>{{s3.body}}</p></li>
-      <li class="k-purple"><h3>{{s4.title}}</h3><p>{{s4.body}}</p></li>
+      <li><picture><source srcset="/steps/step1-read-dark.svg" media="(prefers-color-scheme: dark)"><img src="/steps/step1-read.svg" width="144" height="108" alt=""></picture><h3>{{s1.title}}</h3><p>{{s1.body}}</p></li>
+      <li><picture><source srcset="/steps/step2-answer-dark.svg" media="(prefers-color-scheme: dark)"><img src="/steps/step2-answer.svg" width="144" height="108" alt=""></picture><h3>{{s2.title}}</h3><p>{{s2.body}}</p></li>
+      <li><picture><source srcset="/steps/step3-meaning-dark.svg" media="(prefers-color-scheme: dark)"><img src="/steps/step3-meaning.svg" width="144" height="108" alt=""></picture><h3>{{s3.title}}</h3><p>{{s3.body}}</p></li>
+      <li><picture><source srcset="/steps/step4-explain-dark.svg" media="(prefers-color-scheme: dark)"><img src="/steps/step4-explain.svg" width="144" height="108" alt=""></picture><h3>{{s4.title}}</h3><p>{{s4.body}}</p></li>
     </ol>
     <div class="ends">
       <div><span>{{s0.n}}</span><h3>{{s0.title}}</h3><p>{{s0.body}}</p></div>

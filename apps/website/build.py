@@ -49,7 +49,8 @@ CF_ANALYTICS_TOKEN = "329a3f70f8ae476d8e4bc5646eb80e1e"
 FAQ_COUNT = 6  # question/answer pairs per language in src/strings (faq.q1..faq.a6)
 BETA = "https://testflight.apple.com/join/qvbqMh1k"
 FONT_FILES = ["calistoga-latin.woff2", "calistoga-latin-ext.woff2", "funnel-sans-latin.woff2", "funnel-sans-latin-ext.woff2", "rethink-sans-latin.woff2"]
-STATIC = [*FONT_FILES, "funnel-OFL.txt", "calistoga-OFL.txt", "rethink-sans-OFL.txt", "app-store-badge.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "mascot.svg", "mail-logo.png", "og.png", "og-play.png", "og-join.png", "robots.txt", "404.html", "CNAME", "clip-test.html", "googlee2ff1698bc168aef.html", ".well-known/apple-app-site-association"]
+STATIC = [*FONT_FILES, "funnel-OFL.txt", "calistoga-OFL.txt", "rethink-sans-OFL.txt", "app-store-badge.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "mascot.svg", "mail-logo.png", "og.png", "og-play.png", "og-join.png", "robots.txt", "404.html", "CNAME", "clip-test.html", "googlee2ff1698bc168aef.html", ".well-known/apple-app-site-association",
+          *[f"steps/step{n}{v}.svg" for n in ("1-read", "2-answer", "3-meaning", "4-explain") for v in ("", "-dark")]]
 
 # Pages a shared link lands on without the app (#232 quiz, #212 game invite), with src/link-page.js inlined.
 LINK_PAGES = ["play.html", "join.html"]

@@ -1,6 +1,6 @@
 # Trubbo visual style
 
-**Status: DRAFT, waiting for founder approval (#254 — design that does not look AI generated, 2026-12-02).** Until approved, rules 1 to 24 describe what is already decided and built; rules 25 to 33 and the open points at the end are proposals.
+**Status: DRAFT, waiting for founder approval (#254 — design that does not look AI generated, 2026-12-02).** Until approved, rules 1 to 24 describe what is already decided and built, except rule 15, which is a proposal; rules 25 to 33 and the open points at the end are proposals too.
 
 The visual twin of `copy-style.md`. Read it before any work that changes how the website (`apps/website`), promo (`apps/social-studio`, App Store pictures) or the app looks. It records decisions; it does not replace the tokens. Tokens live in code: `Theme.swift` (app), `template.html` (website), `theme.ts` (promo).
 

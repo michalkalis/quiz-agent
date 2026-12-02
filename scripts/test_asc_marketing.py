@@ -7,6 +7,8 @@ for review): Apple allows one app-version submission plus one items-only submiss
 Run: python3 -m unittest scripts/test_asc_marketing.py   (needs `requests`, nothing else)
 """
 
+import contextlib
+import io
 import json
 import re
 import sys
@@ -25,6 +27,7 @@ sys.modules.setdefault("asc_audit", fake_audit)
 
 import asc_marketing as m
 import asc_marketing_content as c
+import asc_marketing_review as r
 import asc_store_upload as up
 
 CONTENT = c.load(up.FL)
@@ -208,6 +211,8 @@ def review_routes(asc, subs, page_state="PREPARE_FOR_SUBMISSION"):
         install_page(asc, page, state=page_state)
     asc.routes["/apps/app/appEvents"] = {"data": [{"id": "e1", "attributes": {"referenceName": CONTENT["event"]["reference_name"], "eventState": "DRAFT"}}]}
     asc.routes["/reviewSubmissions"] = {"data": subs}
+    asc.routes["/reviewSubmissions/rs-13/items"] = {"data": [
+        {"id": "item-v13", "attributes": {"state": "READY_FOR_REVIEW"}, "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": "v13"}}}}]}
 
 
 VERSION_SUB = {"id": "rs-13", "attributes": {"state": "WAITING_FOR_REVIEW"},
@@ -218,7 +223,7 @@ class MarketingReview(unittest.TestCase):
     def test_items_go_into_their_own_submission_while_the_app_version_waits(self):
         with FakeASC() as asc:
             review_routes(asc, [VERSION_SUB])
-            m.step_marketing_review(up, "app")
+            r.step_marketing_review(up, "app")
         self.assertEqual(len(asc.posts("/reviewSubmissions")), 1)
         items = asc.posts("/reviewSubmissionItems")
         self.assertEqual(len(items), len(CONTENT["custom_pages"]) + 1)
@@ -230,7 +235,7 @@ class MarketingReview(unittest.TestCase):
         with FakeASC() as asc:
             review_routes(asc, [VERSION_SUB, busy])
             with self.assertRaises(SystemExit):
-                m.step_marketing_review(up, "app")
+                r.step_marketing_review(up, "app")
         self.assertEqual(asc.writes, [])
 
     def test_rerun_after_a_refused_event_reuses_the_open_draft_and_adds_only_the_event(self):
@@ -241,7 +246,7 @@ class MarketingReview(unittest.TestCase):
             asc.routes["/reviewSubmissions/rs-draft/items"] = {"data": [
                 {"id": f"item-{p['name']}", "relationships": {"appCustomProductPageVersion": {"data": {"id": f"v-p-{p['name']}"}}}}
                 for p in CONTENT["custom_pages"]]}
-            m.step_marketing_review(up, "app")
+            r.step_marketing_review(up, "app")
         self.assertEqual(asc.posts("/reviewSubmissions"), [])
         items = asc.posts("/reviewSubmissionItems")
         self.assertEqual([list(i["data"]["relationships"]) for i in items], [["reviewSubmission", "appEvent"]])
@@ -252,7 +257,7 @@ class MarketingReview(unittest.TestCase):
         with FakeASC(refuse) as asc:
             review_routes(asc, [VERSION_SUB])
             with self.assertRaises(SystemExit) as stop:
-                m.step_marketing_review(up, "app")
+                r.step_marketing_review(up, "app")
         self.assertIn("custom-pages-review", str(stop.exception.code))
         self.assertFalse(any(meth == "PATCH" for meth, _, _ in asc.writes))
 
@@ -261,12 +266,63 @@ class MarketingReview(unittest.TestCase):
         with FakeASC() as asc:
             review_routes(asc, [VERSION_SUB, draft])
             asc.routes["/reviewSubmissions/rs-draft/items"] = {"data": [{"id": "item-event", "relationships": {"appEvent": {"data": {"id": "e1"}}}}]}
-            m.step_custom_pages_review(up, "app")
+            r.step_custom_pages_review(up, "app")
         self.assertIn(("DELETE", "/reviewSubmissionItems/item-event", None), asc.writes)
         items = asc.posts("/reviewSubmissionItems")
         self.assertEqual(len(items), len(CONTENT["custom_pages"]))
         self.assertTrue(all("appCustomProductPageVersion" in i["data"]["relationships"] for i in items))
         self.assertEqual(asc.writes[-1][0:2], ("PATCH", "/reviewSubmissions/rs-draft"))
+
+
+def pages_draft(asc, rs_id="rs-pages"):
+    """The submission the failed run of 2026-12-02 left: three pages, not submitted. Apple links it to the
+    platform's latest version through appStoreVersionForReview although it holds no version."""
+    asc.routes[f"/reviewSubmissions/{rs_id}/items"] = {"data": [
+        {"id": f"item-{p['name']}", "attributes": {"state": "READY_FOR_REVIEW"},
+         "relationships": {"appStoreVersion": {"data": None}, "appCustomProductPageVersion": {"data": {"type": "appCustomProductPageVersions", "id": f"v-p-{p['name']}"}}}}
+        for p in CONTENT["custom_pages"]]}
+    return {"id": rs_id, "attributes": {"state": "READY_FOR_REVIEW"},
+            "relationships": {"appStoreVersionForReview": {"data": {"type": "appStoreVersions", "id": "v13"}}}}
+
+
+EVENT_IN_REVIEW = {"id": "rs-event", "attributes": {"state": "WAITING_FOR_REVIEW"}, "relationships": {}}
+
+
+class StuckPages(unittest.TestCase):
+    def test_open_pages_submission_counts_as_items_only_and_is_submitted(self):
+        with FakeASC() as asc:
+            review_routes(asc, [pages_draft(asc)], page_state="READY_FOR_REVIEW")
+            r.step_custom_pages_review(up, "app")
+        self.assertEqual(asc.writes[-1][0:2], ("PATCH", "/reviewSubmissions/rs-pages"))
+        self.assertEqual(asc.posts("/reviewSubmissions") + asc.posts("/reviewSubmissionItems"), [])
+
+    def test_refused_while_the_event_is_in_review_exits_with_a_plain_message(self):
+        refuse = lambda method, path, body: method == "PATCH"
+        with FakeASC(refuse) as asc:
+            review_routes(asc, [pages_draft(asc), EVENT_IN_REVIEW], page_state="READY_FOR_REVIEW")
+            asc.routes["/apps/app/appEvents"]["data"][0]["attributes"]["eventState"] = "WAITING_FOR_REVIEW"
+            asc.routes["/reviewSubmissions/rs-event/items"] = {"data": [
+                {"id": "item-e1", "attributes": {"state": "READY_FOR_REVIEW"}, "relationships": {"appEvent": {"data": {"type": "appEvents", "id": "e1"}}}}]}
+            with self.assertRaises(SystemExit) as stop:
+                r.step_custom_pages_review(up, "app")
+        self.assertIn("rs-event", str(stop.exception.code))
+        self.assertEqual([w[0:2] for w in asc.writes], [("PATCH", "/reviewSubmissions/rs-pages")])
+
+    def test_unreadable_items_are_never_taken_for_an_items_only_submission(self):
+        with FakeASC() as asc:
+            asc.routes["/reviewSubmissions/rs-x/items"] = {"_error": 500}
+            self.assertTrue(r.classify(up, {"id": "rs-x"})[0])
+
+    def test_status_is_read_only_and_names_each_item(self):
+        out = io.StringIO()
+        with FakeASC() as asc, contextlib.redirect_stdout(out):
+            review_routes(asc, [VERSION_SUB, pages_draft(asc)], page_state="READY_FOR_REVIEW")
+            r.step_marketing_status(up, "app")
+        self.assertEqual(asc.writes, [])
+        text = out.getvalue()
+        self.assertIn("submission rs-pages: READY_FOR_REVIEW, submitted not yet; items only: 3 appCustomProductPageVersion", text)
+        self.assertIn("holds app version v13", text)
+        self.assertIn("appCustomProductPageVersion v-p-Play by voice: item item-Play by voice READY_FOR_REVIEW", text)
 
 
 class ApiErrors(unittest.TestCase):

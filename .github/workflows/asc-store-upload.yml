@@ -11,7 +11,7 @@ on:
         options: [com.missinghue.hangs, com.missinghue.hangs.beta]
         default: com.missinghue.hangs
       steps:
-        description: "Comma list: listing,review,testflight,iap-create,iap-price,iap,iap-mirror,iap-review,screenshots,version,age-rating,beta-group,groups-setup,promote,phased-release,custom-pages,event,marketing-review,custom-pages-review (custom product pages + In-App Event from store_marketing.json; marketing-review submits both without an app version, custom-pages-review the pages alone) — or app-review alone (needs build) to submit the version to App Review. Beta app: testflight,iap-mirror,iap,iap-review,iap-price,groups-setup,promote only"
+        description: "Comma list: listing,review,testflight,iap-create,iap-price,iap,iap-mirror,iap-review,screenshots,version,age-rating,beta-group,groups-setup,promote,phased-release,custom-pages,event,marketing-review,custom-pages-review,marketing-status (custom product pages + In-App Event from store_marketing.json; marketing-review submits both without an app version, custom-pages-review the pages alone, marketing-status only reads) — or app-review alone (needs build) to submit the version to App Review. Beta app: testflight,iap-mirror,iap,iap-review,iap-price,groups-setup,promote only"
         default: listing,review,testflight,iap
       build:
         description: "Build number that gets What to Test (optional)"

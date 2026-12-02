@@ -8,13 +8,7 @@ screenshots/<language>/, event images in app_event/. Dry run unless --apply, lik
                     differs gets a new version (its URL stays).
   event             the In-App Event by reference name: badge, purpose, purchase requirement, schedule for
                     every territory where the app is available, texts per locale, card and details image.
-  marketing-review  the page versions and the event that are ready go to App Review in their own submission,
-                    never into the one holding an app version. Apple allows, per platform, one submission with
-                    an app version plus one with items only under review at the same time:
-                    https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/overview-of-submitting-for-review
-                    so pages and event share one submission. Idempotent: reuses an open draft, skips items
-                    already in it.
-  custom-pages-review  the same for the pages alone (takes the event out of the open draft if it is there).
+  marketing-review, custom-pages-review, marketing-status: see asc_marketing_review.py.
 
 Helpers come from asc_store_upload, passed in as `up` (that module is usually `__main__`, see asc_iap_mirror).
 """
@@ -32,8 +26,6 @@ DISPLAY = "APP_IPHONE_67"  # the 6.9" iPhone set (1320x2868), as in the listing'
 PAGE_EDITABLE = {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "REJECTED"}
 PAGE_IN_REVIEW = {"WAITING_FOR_REVIEW", "IN_REVIEW"}
 EVENT_EDITABLE = {"DRAFT", "READY_FOR_REVIEW", "REJECTED"}
-SUBMITTABLE = {"PREPARE_FOR_SUBMISSION", "REJECTED", "DRAFT"}  # READY_FOR_REVIEW = already in a draft submission
-BUSY = {"WAITING_FOR_REVIEW", "IN_REVIEW", "UNRESOLVED_ISSUES"}
 
 
 def checked(up: ModuleType) -> dict:
@@ -254,83 +246,3 @@ def step_event(up: ModuleType, app_id: str, now: datetime | None = None) -> None
     ids = {loc["attributes"]["locale"]: loc["id"] for loc in locs}
     for loc in up.LOCALES:
         sync_event_images(up, ev, ids.get(loc, f"<new {loc}>"))
-
-
-# --- review -------------------------------------------------------------------------------------------------
-
-def has_app_version(up: ModuleType, sub: dict) -> bool:
-    if (sub.get("relationships", {}).get("appStoreVersionForReview") or {}).get("data"):
-        return True
-    items = up.get(f"/reviewSubmissions/{sub['id']}/items", include="appStoreVersion").get("data", [])
-    return any((i.get("relationships", {}).get("appStoreVersion") or {}).get("data") for i in items)
-
-
-ITEM_RELS = ("appCustomProductPageVersion", "appEvent")
-
-
-def attached(up: ModuleType, rs_id: str) -> dict[str, str]:
-    """{page version or event id: review submission item id} of a draft submission."""
-    items = up.get(f"/reviewSubmissions/{rs_id}/items", include=",".join(ITEM_RELS), limit=200).get("data", [])
-    return {d["id"]: i["id"] for i in items for rel in ITEM_RELS if (d := (i.get("relationships", {}).get(rel) or {}).get("data"))}
-
-
-def submit_items(up: ModuleType, app_id: str, with_event: bool) -> None:
-    """Idempotent: reuses the open (unsubmitted) submission without an app version, skips items already in it,
-    adds what is ready, then submits. A rerun after a failed run picks up where it stopped."""
-    content = load(up.FL)
-    pages = {p["attributes"]["name"]: p for p in up.all_pages(f"/apps/{app_id}/appCustomProductPages", limit=200)}
-    wanted = []  # (label, relationship, type, id, state)
-    for page in content["custom_pages"]:
-        ver = latest_page_version(up, pages[page["name"]]["id"]) if page["name"] in pages else None
-        state = ver["attributes"]["state"] if ver else "missing (run custom-pages first)"
-        wanted.append((f"page {page['name']}", "appCustomProductPageVersion", "appCustomProductPageVersions", ver and ver["id"], state))
-    event = next((e for e in up.all_pages(f"/apps/{app_id}/appEvents", limit=200)
-                  if e["attributes"].get("referenceName") == content["event"]["reference_name"]), None)
-    ev_state = event["attributes"].get("eventState") if event else "missing (run event first)"
-    ev_item = (f"event {content['event']['reference_name']}", "appEvent", "appEvents", event and event["id"], ev_state)
-    wanted += [ev_item] if with_event else []
-    subs = up.get("/reviewSubmissions", include="appStoreVersionForReview", **{"filter[app]": app_id, "filter[platform]": "IOS",
-                  "filter[state]": ",".join(sorted(BUSY | {"READY_FOR_REVIEW"}))}).get("data", [])
-    items_only = [s for s in subs if not has_app_version(up, s)]
-    for s in subs:
-        print(f"  submission {s['id']}: {s['attributes']['state']}{'' if s in items_only else ' (app version, not touched)'}")
-    if busy := [s for s in items_only if s["attributes"]["state"] in BUSY]:
-        raise SystemExit(f"  !! a submission without an app version is already {busy[0]['attributes']['state']}; "
-                         "Apple takes one such per platform at a time, submit again once it is done")
-    draft = next((s for s in items_only if s["attributes"]["state"] == "READY_FOR_REVIEW"), None)
-    have = attached(up, draft["id"]) if draft else {}
-    if not with_event and event and event["id"] in have:  # pages only: the event leaves the draft, it stays a draft itself
-        up.send("DELETE", f"/reviewSubmissionItems/{have.pop(event['id'])}")
-    todo = []
-    for label, rel, kind, item_id, state in wanted:
-        if item_id in have:
-            print(f"  {label}: {state}, already in submission {draft['id']}")
-        elif state in SUBMITTABLE:
-            print(f"  {label}: {state}, adding")
-            todo.append((label, rel, kind, item_id))
-        else:
-            print(f"  {label}: {state}, not added")
-    if not todo and not have:
-        print("  nothing to submit")
-        return
-    rs_id = draft["id"] if draft else (up.send("POST", "/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
-                                       "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}}).get("data") or {}).get("id", "<new>")
-    for label, rel, kind, item_id in todo:
-        try:
-            up.send("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
-                "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": rs_id}}, rel: {"data": {"type": kind, "id": item_id}}}}})
-        except up.ApiError:
-            hint = " Fix it (errors above) and rerun marketing-review, or run custom-pages-review to send the pages alone." if rel == "appEvent" else ""
-            raise SystemExit(f"  !! Apple refused {label}; submission {rs_id} stays open and unsubmitted.{hint}") from None
-    up.send("PATCH", f"/reviewSubmissions/{rs_id}", {"data": {"type": "reviewSubmissions", "id": rs_id, "attributes": {"submitted": True}}})
-
-
-def step_marketing_review(up: ModuleType, app_id: str) -> None:
-    print("marketing-review")
-    submit_items(up, app_id, with_event=True)
-
-
-def step_custom_pages_review(up: ModuleType, app_id: str) -> None:
-    """The pages without the event, so a refused event does not hold them back."""
-    print("custom-pages-review")
-    submit_items(up, app_id, with_event=False)

@@ -80,10 +80,6 @@ article p+p{margin-top:12px}
 .ss{margin-top:10px;font-size:16px}
 .sl{margin-top:14px;font-size:15px;font-weight:600}
 .sl a{color:#111214}
-.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 0;padding:20px;border-radius:28px;background:var(--soft)}
-.pics img{display:block;width:100%;height:auto}
-@media (max-width:519px){.pics{grid-template-columns:repeat(2,1fr);padding:16px}}
-.pics-note{margin-top:10px;font-size:15px;color:var(--ink2)}
 
 .cta{margin:56px 0 0;max-width:720px;border-radius:28px;background:var(--blue);color:#fff;padding:28px 24px;display:grid;gap:20px}
 .cta h2{font-size:clamp(26px,4vw,34px);line-height:1.1}
@@ -134,15 +130,6 @@ footer address{font-style:normal;margin-top:12px}
       <h2 class="disp">{{art.err.title}}</h2>
       <p>{{art.err.body_html}}</p>
 
-      <h2 class="disp">{{art.pics.title}}</h2>
-      <p>{{art.pics.body}}</p>
-      <div class="pics">
-        <picture><source srcset="/made/setup-classic-dark.svg" media="(prefers-color-scheme: dark)"><img src="/made/setup-classic.svg" width="96" height="72" alt=""></picture>
-        <picture><source srcset="/made/setup-kids-dark.svg" media="(prefers-color-scheme: dark)"><img src="/made/setup-kids.svg" width="96" height="72" alt=""></picture>
-        <picture><source srcset="/made/setup-multiplayer-dark.svg" media="(prefers-color-scheme: dark)"><img src="/made/setup-multiplayer.svg" width="96" height="72" alt=""></picture>
-        <picture><source srcset="/made/setup-voice-dark.svg" media="(prefers-color-scheme: dark)"><img src="/made/setup-voice.svg" width="96" height="72" alt=""></picture>
-      </div>
-      <p class="pics-note">{{art.pics.note}}</p>
     </article>
 
     <section class="cta">

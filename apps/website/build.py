@@ -50,9 +50,8 @@ FAQ_COUNT = 6  # question/answer pairs per language in src/strings (faq.q1..faq.
 BETA = "https://testflight.apple.com/join/qvbqMh1k"
 FONT_FILES = ["calistoga-latin.woff2", "calistoga-latin-ext.woff2", "funnel-sans-latin.woff2", "funnel-sans-latin-ext.woff2", "rethink-sans-latin.woff2"]
 STATIC = [*FONT_FILES, "funnel-OFL.txt", "calistoga-OFL.txt", "rethink-sans-OFL.txt", "app-store-badge.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "mascot.svg", "mail-logo.png", "og.png", "og-play.png", "og-join.png", "robots.txt", "CNAME", "clip-test.html", "googlee2ff1698bc168aef.html", ".well-known/apple-app-site-association",
-          *[f"steps/step{n}-card.svg" for n in ("1-read", "2-answer", "3-meaning", "4-explain")],
-          *[f"made/setup-{n}{d}.svg" for n in ("classic", "kids", "multiplayer", "voice") for d in ("", "-dark")]]
-# #254: how the questions and pictures are made, one article per language (src/article.html + src/articles/how-made.<lang>.json).
+          *[f"steps/step{n}-card.svg" for n in ("1-read", "2-answer", "3-meaning", "4-explain")]]
+# #254: how the questions are made, one article per language (src/article.html + src/articles/how-made.<lang>.json).
 ARTICLE = {"en": "how-questions-are-made", "sk": "ako-vznikaju-otazky", "cs": "jak-vznikaji-otazky"}
 
 # Pages a shared link lands on without the app (#232 quiz, #212 game invite), with src/link-page.js inlined.

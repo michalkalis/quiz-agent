@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jak vznikají otázky a obrázky v Trubbu</title>
-<meta name="description" content="Otázky pro Trubbo pomáhá psát AI. Každá má zdroj a projde kontrolami, než se dostane do appky. Obrázky jsou vlastní kresby ve dvou barvách.">
+<title>Jak vznikají otázky v Trubbu</title>
+<meta name="description" content="Otázky pro Trubbo pomáhá psát AI. Každá má zdroj a projde kontrolami, než se dostane do appky.">
 <link rel="canonical" href="https://trubbo.app/cs/jak-vznikaji-otazky">
 <link rel="alternate" hreflang="en" href="https://trubbo.app/how-questions-are-made">
 <link rel="alternate" hreflang="sk" href="https://trubbo.app/sk/ako-vznikaju-otazky">
@@ -17,8 +17,8 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1014">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Trubbo">
-<meta property="og:title" content="Jak vznikají otázky a obrázky v Trubbu">
-<meta property="og:description" content="Otázky pro Trubbo pomáhá psát AI. Každá má zdroj a projde kontrolami, než se dostane do appky. Obrázky jsou vlastní kresby ve dvou barvách.">
+<meta property="og:title" content="Jak vznikají otázky v Trubbu">
+<meta property="og:description" content="Otázky pro Trubbo pomáhá psát AI. Každá má zdroj a projde kontrolami, než se dostane do appky.">
 <meta property="og:url" content="https://trubbo.app/cs/jak-vznikaji-otazky">
 <meta property="og:image" content="https://trubbo.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -86,10 +86,6 @@ article p+p{margin-top:12px}
 .ss{margin-top:10px;font-size:16px}
 .sl{margin-top:14px;font-size:15px;font-weight:600}
 .sl a{color:#111214}
-.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 0;padding:20px;border-radius:28px;background:var(--soft)}
-.pics img{display:block;width:100%;height:auto}
-@media (max-width:519px){.pics{grid-template-columns:repeat(2,1fr);padding:16px}}
-.pics-note{margin-top:10px;font-size:15px;color:var(--ink2)}
 
 .cta{margin:56px 0 0;max-width:720px;border-radius:28px;background:var(--blue);color:#fff;padding:28px 24px;display:grid;gap:20px}
 .cta h2{font-size:clamp(26px,4vw,34px);line-height:1.1}
@@ -114,8 +110,8 @@ footer address{font-style:normal;margin-top:12px}
   </header>
   <main>
     <article>
-      <h1 class="disp">Jak vznikají otázky a obrázky v Trubbu</h1>
-      <p class="lead">Otázky nám pomáhá psát AI. Tady je, čím každá projde, než ji v appce uslyšíš, a odkud jsou obrázky.</p>
+      <h1 class="disp">Jak vznikají otázky v Trubbu</h1>
+      <p class="lead">Otázky nám pomáhá psát AI. Tady je, čím každá projde, než ji v appce uslyšíš.</p>
 
       <h2 class="disp">Cesta jedné otázky</h2>
       <p>Každá otázka v Trubbu má odpověď, krátké vysvětlení a odkaz na zdroj. Takhle vzniká:</p>
@@ -123,7 +119,7 @@ footer address{font-style:normal;margin-top:12px}
         <li><h3>AI navrhne otázku.</h3><p>Návrhy píše jazykový model Claude podle našich pravidel, třeba bez neznámých jmen a s krátkým vysvětlením ke každé odpovědi. Nové české a slovenské otázky píše rovnou česky a slovensky.</p></li>
         <li><h3>Odpověď se ověří podle zdroje.</h3><p>Odpověď se zkontroluje na webu a k otázce se uloží odkaz na zdroj. Zdroj vidíš i ty v přehledu otázek na konci kvízu.</p></li>
         <li><h3>Slabé otázky vypadnou.</h3><p>Další AI modely otázku ohodnotí. Ty s nízkým hodnocením zahodíme nebo přepíšeme.</p></li>
-        <li><h3>Do App Store jdou jen schválené.</h3><p>Nové otázky nejdřív hrají testeři v betě a zakladatel Trubba je hodnotí. Dokud otázku neschválí člověk nebo ji bez výhrad nepustí všechny automatické kontroly, ve verzi z App Store ji neuvidíš.</p></li>
+        <li><h3>Do App Store jdou jen ověřené.</h3><p>Ve verzi z App Store jsou jen otázky, které prošly všemi kontrolami. Nové otázky nejdřív hrají testeři v betě. Zakladatel Trubba část otázek sám hodnotí a podle toho zlepšuje, jak otázky vznikají.</p></li>
       </ol>
 
       <figure class="specimen">
@@ -140,15 +136,6 @@ footer address{font-style:normal;margin-top:12px}
       <h2 class="disp">Když najdeš chybu</h2>
       <p>AI i kontroly se můžou splést. Když je podle tebe odpověď špatně nebo otázka nedává smysl, napiš nám na <a href="mailto:hi@trubbo.app">hi@trubbo.app</a>. Otázku opravíme nebo vyřadíme.</p>
 
-      <h2 class="disp">Obrázky</h2>
-      <p>Každý obrázek je poskládaný z pár jednoduchých tvarů zapsaných v kódu: barevná plocha a tmavomodrá linka, mírně posunutá, jako když se při tisku dvě barvy trochu minou. Styl vybral zakladatel Trubba z několika návrhů a každý obrázek schvaluje. Generátor obrázků ani fotobanku nepoužíváme.</p>
-      <div class="pics">
-        <picture><source srcset="/made/setup-classic-dark.svg" media="(prefers-color-scheme: dark)"><img src="/made/setup-classic.svg" width="96" height="72" alt=""></picture>
-        <picture><source srcset="/made/setup-kids-dark.svg" media="(prefers-color-scheme: dark)"><img src="/made/setup-kids.svg" width="96" height="72" alt=""></picture>
-        <picture><source srcset="/made/setup-multiplayer-dark.svg" media="(prefers-color-scheme: dark)"><img src="/made/setup-multiplayer.svg" width="96" height="72" alt=""></picture>
-        <picture><source srcset="/made/setup-voice-dark.svg" media="(prefers-color-scheme: dark)"><img src="/made/setup-voice.svg" width="96" height="72" alt=""></picture>
-      </div>
-      <p class="pics-note">Obrázky z úvodního nastavení v appce: jeden hráč, s dětmi, hra spolu a odpovědi hlasem.</p>
     </article>
 
     <section class="cta">

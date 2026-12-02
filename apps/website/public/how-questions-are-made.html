@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Trubbo questions and pictures are made</title>
-<meta name="description" content="AI helps write the questions in Trubbo. Each one has a source and passes several checks before it reaches the app. The pictures are our own two-colour drawings.">
+<title>How Trubbo quiz questions are made</title>
+<meta name="description" content="AI helps write the questions in Trubbo. Each one has a source and passes several checks before it reaches the app.">
 <link rel="canonical" href="https://trubbo.app/how-questions-are-made">
 <link rel="alternate" hreflang="en" href="https://trubbo.app/how-questions-are-made">
 <link rel="alternate" hreflang="sk" href="https://trubbo.app/sk/ako-vznikaju-otazky">
@@ -17,8 +17,8 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1014">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Trubbo">
-<meta property="og:title" content="How Trubbo questions and pictures are made">
-<meta property="og:description" content="AI helps write the questions in Trubbo. Each one has a source and passes several checks before it reaches the app. The pictures are our own two-colour drawings.">
+<meta property="og:title" content="How Trubbo quiz questions are made">
+<meta property="og:description" content="AI helps write the questions in Trubbo. Each one has a source and passes several checks before it reaches the app.">
 <meta property="og:url" content="https://trubbo.app/how-questions-are-made">
 <meta property="og:image" content="https://trubbo.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -86,10 +86,6 @@ article p+p{margin-top:12px}
 .ss{margin-top:10px;font-size:16px}
 .sl{margin-top:14px;font-size:15px;font-weight:600}
 .sl a{color:#111214}
-.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 0;padding:20px;border-radius:28px;background:var(--soft)}
-.pics img{display:block;width:100%;height:auto}
-@media (max-width:519px){.pics{grid-template-columns:repeat(2,1fr);padding:16px}}
-.pics-note{margin-top:10px;font-size:15px;color:var(--ink2)}
 
 .cta{margin:56px 0 0;max-width:720px;border-radius:28px;background:var(--blue);color:#fff;padding:28px 24px;display:grid;gap:20px}
 .cta h2{font-size:clamp(26px,4vw,34px);line-height:1.1}
@@ -114,8 +110,8 @@ footer address{font-style:normal;margin-top:12px}
   </header>
   <main>
     <article>
-      <h1 class="disp">How the questions and pictures are made</h1>
-      <p class="lead">AI helps us write the questions. Here is what each one goes through before you hear it in the app, and where the pictures come from.</p>
+      <h1 class="disp">How the questions in Trubbo are made</h1>
+      <p class="lead">AI helps us write the questions. Here is what each one goes through before you hear it in the app.</p>
 
       <h2 class="disp">The path of one question</h2>
       <p>Every question in Trubbo has an answer, a short explanation and a link to a source. This is how it is made:</p>
@@ -123,7 +119,7 @@ footer address{font-style:normal;margin-top:12px}
         <li><h3>AI drafts the question.</h3><p>The Claude language model writes drafts to our rules, for example no obscure names and a short explanation for every answer. New Slovak and Czech questions are written directly in Slovak and Czech.</p></li>
         <li><h3>The answer is checked against a source.</h3><p>The answer is checked on the web and a link to the source is saved with the question. You see it too when you go through the questions at the end of a quiz.</p></li>
         <li><h3>Weak questions drop out.</h3><p>Other AI models score every question. Those with low scores are thrown out or rewritten.</p></li>
-        <li><h3>Only approved questions reach the App Store.</h3><p>New questions are played first by beta testers, and the founder of Trubbo rates them. Until a person approves a question or every automated check passes it without a finding, you won&#x27;t see it in the App Store version.</p></li>
+        <li><h3>Only checked questions reach the App Store.</h3><p>The App Store version has only questions that passed every check. New questions are played first by beta testers. The founder of Trubbo rates some of the questions himself and uses that to improve how questions are made.</p></li>
       </ol>
 
       <figure class="specimen">
@@ -140,15 +136,6 @@ footer address{font-style:normal;margin-top:12px}
       <h2 class="disp">If you find a mistake</h2>
       <p>AI and the checks can get things wrong. If you think an answer is wrong or a question makes no sense, write to <a href="mailto:hi@trubbo.app">hi@trubbo.app</a>. We fix the question or take it out.</p>
 
-      <h2 class="disp">The pictures</h2>
-      <p>Each picture is built from a few simple shapes written in code: one colour shape and a navy line, slightly shifted, like two print colours that don&#x27;t quite line up. The founder of Trubbo picked the style from several drafts and approves every picture. We use no image generator and no stock photos.</p>
-      <div class="pics">
-        <picture><source srcset="/made/setup-classic-dark.svg" media="(prefers-color-scheme: dark)"><img src="/made/setup-classic.svg" width="96" height="72" alt=""></picture>
-        <picture><source srcset="/made/setup-kids-dark.svg" media="(prefers-color-scheme: dark)"><img src="/made/setup-kids.svg" width="96" height="72" alt=""></picture>
-        <picture><source srcset="/made/setup-multiplayer-dark.svg" media="(prefers-color-scheme: dark)"><img src="/made/setup-multiplayer.svg" width="96" height="72" alt=""></picture>
-        <picture><source srcset="/made/setup-voice-dark.svg" media="(prefers-color-scheme: dark)"><img src="/made/setup-voice.svg" width="96" height="72" alt=""></picture>
-      </div>
-      <p class="pics-note">Pictures from the start setup in the app: one player, with kids, playing together and answering by voice.</p>
     </article>
 
     <section class="cta">

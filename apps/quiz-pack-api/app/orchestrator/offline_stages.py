@@ -142,6 +142,7 @@ def build_dedup_stage(
         answer_counter=store if strictness.answer_cap else None,  # type: ignore[arg-type]
         qa_embedding=feature_flags.dedup_qa_embedding(),
         grayzone_judge=build_grayzone_judge(),
+        corpus_scope=True,  # #229 — vector search and duplicate check audit, fix 4
     )
 
 

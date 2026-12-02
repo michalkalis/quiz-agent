@@ -37,7 +37,7 @@ nonisolated enum FamilyBand: String, Codable, CaseIterable, Sendable {
     /// One line under the band in the age sheet (canvas F1).
     var summary: LocalizedStringResource {
         switch self {
-        case .kids4to6: LocalizedStringResource("Yes, no or one of two", comment: "#236 family mode age sheet: what 4–6 questions look like")
+        case .kids4to6: LocalizedStringResource("Simple questions, a parent can help", comment: "#236 family mode age sheet: what 4–6 questions look like")
         case .kids7to9: LocalizedStringResource("Short questions, answer by voice", comment: "#236 family mode age sheet: what 7–9 questions look like")
         case .kids10to12: LocalizedStringResource("Longer questions, answer by voice", comment: "#236 family mode age sheet: what 10–12 questions look like")
         }

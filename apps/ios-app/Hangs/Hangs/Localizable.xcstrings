@@ -17641,25 +17641,25 @@
         }
       }
     },
-    "Yes, no or one of two" : {
+    "Simple questions, a parent can help" : {
       "comment" : "#236 family mode „S deťmi“ age sheet: what 4–6 questions look like",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ano, ne nebo jedna ze dvou"
+            "value" : "Jednoduché otázky, rodič pomůže"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Áno, nie alebo jedna z dvoch"
+            "value" : "Jednoduché otázky, rodič pomôže"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Так, ні або одне з двох"
+            "value" : "Прості запитання, батьки допоможуть"
           }
         }
       }

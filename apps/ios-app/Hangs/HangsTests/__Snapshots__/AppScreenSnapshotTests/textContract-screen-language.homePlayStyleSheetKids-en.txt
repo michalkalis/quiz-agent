@@ -12,6 +12,10 @@ Who's playing
 Classic game
 With kids
 Who's playing
+Game mode
+Timed
+Relaxed
+Game mode
 Audio mode
 On
 Off
@@ -24,4 +28,5 @@ home.language.en
 home.language.sk
 home.language.cs
 home.playStyle.who
+home.playStyle.pace
 home.playStyle.sound

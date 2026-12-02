@@ -1176,6 +1176,13 @@ disabled before each pick and enabled after; (a) Home appears and
 `home.playStyle` reads "Fast · Quietly"; (b) `room.host` on the Together
 tab. App alive.
 
+**(c) With kids** (`testRS49cKidsAskTheAge`, `--app-config-family`):
+`setup.who.kids`, `setup.age.kids_7_9`, then the pace step (founder
+2026-12-02: kids can play Timed too, with longer limits per age); swipe back
+to the age (kept selected), tap it, `setup.pace.fast`, `setup.sound.quiet`.
+Asserts: the age moves on to `setup.pace.fast`; Home opens in the family
+version (`home.startFamily`) without asking the age again. App alive.
+
 ---
 
 ## Adding a scenario

@@ -22,7 +22,7 @@ WIDTH, HEIGHT = 1200, 630
 _ASSETS = Path(__file__).parent / "assets"
 
 # The app's palette (Theme.swift Palette).
-COBALT, VIOLET = (44, 69, 245), (122, 92, 255)
+COBALT = (44, 69, 245)
 MINT, MANDARIN, YELLOW, INK, WHITE = (
     (63, 224, 174),
     (255, 107, 44),
@@ -140,12 +140,8 @@ def _font(weight: str, size: int, language: str = "en") -> ImageFont.FreeTypeFon
 
 
 def _background() -> Image.Image:
-    mask = Image.linear_gradient("L").rotate(90).resize((WIDTH, HEIGHT))
-    img = Image.composite(
-        Image.new("RGB", (WIDTH, HEIGHT), COBALT),
-        Image.new("RGB", (WIDTH, HEIGHT), VIOLET),
-        mask,
-    )
+    # One flat colour, no gradient (#254: design that does not look AI generated).
+    img = Image.new("RGB", (WIDTH, HEIGHT), COBALT)
     # Tilted cards on the right, as on the app's other share images.
     for x, y, color, angle in [(800, 300, MINT, -8), (930, 120, MANDARIN, 12)]:
         layer = Image.new("RGBA", (330, 440), color + (255,))

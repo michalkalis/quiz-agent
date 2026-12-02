@@ -205,3 +205,15 @@ async def test_a_long_or_odd_token_gets_a_generic_page_not_a_422():
     resp = await _get("/play?s=" + "a" * 200)
     assert resp.status_code == 200
     assert "Daily challenge in Trubbo" == _tags(resp.text)["og:title"]
+
+
+async def test_card_background_is_one_flat_colour_not_a_gradient():
+    # #254: a violet-to-blue gradient reads as AI-generated design; the card is
+    # flat cobalt like the rest of the brand. Points left of, above and between
+    # the tilted cards would differ if a gradient came back.
+    from app.shared_quiz.card import COBALT
+
+    png = render(CardData("sk", 4, 5, (True,) * 4 + (False,), 11, 26, "Jana"))
+    img = Image.open(io.BytesIO(png)).convert("RGB")
+    for xy in [(0, 0), (1199, 0), (0, 629), (600, 2), (300, 627), (790, 5)]:
+        assert img.getpixel(xy) == COBALT, xy

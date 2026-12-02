@@ -36,11 +36,7 @@ struct DailyShareCardView: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            LinearGradient(
-                colors: [Theme.Hangs.ShareCard.gradientStart, Theme.Hangs.ShareCard.gradientEnd],
-                startPoint: .leading,
-                endPoint: .trailing
-            )
+            Theme.Hangs.ShareCard.background
             decoration
             VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: "TRUBBO")

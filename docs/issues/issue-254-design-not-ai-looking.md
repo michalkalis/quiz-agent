@@ -22,7 +22,7 @@ Web, promo a appka majú jeden rukopis a nič z toho nepôsobí ako vygenerovan�
 | 254.2 | Audit webu a appky proti pravidlám a katalógu znakov (Impeccable, kontrola pohľadom); výstup len potvrdené nálezy | |
 | 254.3 | Nástroje: frontend-design pre prácu na webe; kontrola pohľadom ako povinný krok pri zmene vzhľadu (do pravidiel) | |
 | 254.4 | Web: stránky hry, pozvánky a 404 v rovnakom vzhľade ako hlavná stránka | |
-| 254.5 | Web: časť „ako to funguje“ s ilustráciami situácií namiesto mriežky krokov | |
+| 254.5 | Web: časť „ako to funguje“ s ilustráciami situácií namiesto mriežky krokov | hotové 2026-12-02 (PR #1063): founder vybral farebné karty s obrázkami, všetky štyri kresby schválené, „pozor na padding zhora“ (upravené) |
 | 254.6 | Web: sekcia alebo článok o tom, ako vznikajú otázky a ilustrácie | |
 | 254.7 | Písmo nadpisov: web Calistoga, appka a videá Rethink Sans; nechať alebo zjednotiť (rozhodnutie foundera) | |
 | 254.8 | Promo: ukážkové video appky bez žiariacich kruhov, plochá farba kategórie | |

@@ -133,7 +133,7 @@ async def _finish(**session_fields) -> dict:
         translation_service=None,
         analytics=spy,
     )
-    session = (await SessionManager().create_session(max_questions=1, user_id="u1"))
+    session = await SessionManager().create_session(max_questions=1, user_id="u1")
     session.phase = SessionPhase.ASKING
     session.current_question_id = "q1"
     session.asked_question_ids = ["q1"]

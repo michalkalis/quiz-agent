@@ -1,0 +1,234 @@
+"""Why these checks matter (#220 — App Store listing): custom product pages and the In-App Event go out
+to the public App Store, and the script that pushes them may only run as a GitHub workflow with the API
+key, so a mistake shows up late: Apple refuses an over-long text or a 32-day event only on upload or in
+review, and an idempotency bug would re-upload screenshots or reopen an approved page on every run.
+The review step must never add marketing items to the submission holding an app version (1.3 waits
+for review): Apple allows one app-version submission plus one items-only submission per platform.
+Run: python3 -m unittest scripts/test_asc_marketing.py   (needs `requests`, nothing else)
+"""
+
+import sys
+import types
+import unittest
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+# asc_audit signs a token from the ASC_API_* secrets at import; the tests never talk to Apple.
+fake_audit = types.ModuleType("asc_audit")
+fake_audit.BASE, fake_audit.BUNDLE_ID, fake_audit.HEADERS, fake_audit.VERSIONS = "https://asc.test/v1", "com.missinghue.hangs", {}, {}
+for name in ("exact_bundle", "get", "latest_version", "prices_with_points", "version_localizations"):
+    setattr(fake_audit, name, lambda *a, **k: {})
+sys.modules.setdefault("asc_audit", fake_audit)
+
+import asc_marketing as m
+import asc_marketing_content as c
+import asc_store_upload as up
+
+CONTENT = c.load(up.FL)
+NOW = datetime(2026, 12, 2, 10, 30, tzinfo=UTC)
+
+
+class FakeASC:
+    """GET answers by path; every write is recorded. Dry run (up.APPLY False), like the workflow's default."""
+
+    def __init__(self):
+        self.routes, self.writes = {}, []
+
+    def get(self, path, **params):
+        return self.routes.get(path, {"data": []})
+
+    def send(self, method, path, body=None):
+        self.writes.append((method, path, body))
+        return {}
+
+    def __enter__(self):
+        self._saved = up.get, up.send, up.APPLY
+        up.get, up.send, up.APPLY = self.get, self.send, False
+        return self
+
+    def __exit__(self, *exc):
+        up.get, up.send, up.APPLY = self._saved
+
+    def posts(self, path):
+        return [b for meth, p, b in self.writes if meth == "POST" and p == path]
+
+
+def install_page(asc, page, state="APPROVED", promo=None, order=None):
+    """A page in ASC whose version matches the repo (or not, via promo/order)."""
+    pid = f"p-{page['name']}"
+    asc.routes["/apps/app/appCustomProductPages"] = {"data": asc.routes.get("/apps/app/appCustomProductPages", {"data": []})["data"]
+                                                      + [{"id": pid, "attributes": {"name": page["name"]}}]}
+    asc.routes[f"/appCustomProductPages/{pid}/appCustomProductPageVersions"] = {"data": [{"id": f"v-{pid}", "attributes": {"version": "1", "state": state}}]}
+    locs = []
+    for loc in up.LOCALES:
+        lid = f"l-{pid}-{loc}"
+        locs.append({"id": lid, "attributes": {"locale": loc, "promotionalText": promo or page["promotional_text"][c.lang(loc)]}})
+        shots = m.wanted_shots(up, page, loc)
+        shots = [shots[i] for i in order] if order else shots
+        asc.routes[f"/appCustomProductPageLocalizations/{lid}/appScreenshotSets"] = {
+            "data": [{"id": f"s-{lid}", "relationships": {"appScreenshots": {"data": [{"id": f"x-{lid}-{n}"} for n, _ in shots]}}}],
+            "included": [{"type": "appScreenshots", "id": f"x-{lid}-{n}", "attributes": {"fileName": n, "sourceFileChecksum": c}} for n, c in shots]}
+    asc.routes[f"/appCustomProductPageVersions/v-{pid}/appCustomProductPageLocalizations"] = {"data": locs}
+
+
+class CommittedContent(unittest.TestCase):
+    def test_committed_pages_and_event_pass_apple_limits_and_text_rules(self):
+        self.assertEqual(c.check(CONTENT, up.FL, up.LOCALES), [])
+
+    def test_over_limit_dash_and_price_are_caught(self):
+        self.assertTrue(c.text_problems("x", "a" * 31, 30))
+        self.assertTrue(c.text_problems("x", "Quiz – daily", 50))
+        self.assertTrue(c.text_problems("x", "Plus for 4,99 €", 50))
+        self.assertEqual(c.text_problems("x", "Join on the same Wi-Fi", 50), [])  # a hyphen inside a word is fine
+
+    def test_event_longer_than_31_days_or_published_too_early_is_refused(self):
+        bad = {**CONTENT, "event": {**CONTENT["event"], "event_end": "2027-01-16T00:00:00+01:00",
+                                    "publish_start": "2026-11-30T00:00:00+01:00"}}
+        problems = " ".join(c.check(bad, up.FL, up.LOCALES))
+        self.assertIn("31 days", problems)
+        self.assertIn("14 days", problems)
+
+    def test_wrong_image_size_is_refused(self):
+        bad = {**CONTENT, "event": {**CONTENT["event"], "card_image": "app_event/details.png"}}
+        self.assertTrue(any("card_image" in p for p in c.check(bad, up.FL, up.LOCALES)))
+
+    def test_earliest_publish_is_14_days_ahead_or_the_next_hour_when_that_is_past(self):
+        ev = CONTENT["event"]
+        start = c.when(ev["event_start"])
+        self.assertEqual(c.publish_start(ev, start - timedelta(days=20)), start - timedelta(days=14))
+        self.assertEqual(c.publish_start(ev, NOW), datetime(2026, 12, 2, 11, 0, tzinfo=UTC))
+
+
+class CustomPages(unittest.TestCase):
+    def test_new_pages_get_every_locale_text_and_screenshots_in_committed_order(self):
+        with FakeASC() as asc:
+            m.step_custom_pages(up, "app")
+        created = asc.posts("/appCustomProductPages")
+        self.assertEqual([b["data"]["attributes"]["name"] for b in created], [p["name"] for p in CONTENT["custom_pages"]])
+        texts = {i["attributes"]["locale"]: i["attributes"]["promotionalText"] for i in created[1]["included"] if "locale" in i.get("attributes", {})}
+        self.assertEqual(texts["en-GB"], CONTENT["custom_pages"][1]["promotional_text"]["en"])
+        self.assertEqual(texts["sk"], CONTENT["custom_pages"][1]["promotional_text"]["sk"])
+        names = [b["data"]["attributes"]["fileName"] for b in asc.posts("/appScreenshots")]
+        per_page = [n for p in CONTENT["custom_pages"] for _ in up.LOCALES for n in p["screenshots"]]
+        self.assertEqual(names, per_page)
+        self.assertTrue(all(b["data"]["attributes"]["screenshotDisplayType"] == "APP_IPHONE_67" for b in asc.posts("/appScreenshotSets")))
+
+    def test_approved_page_matching_the_repo_is_left_alone(self):
+        with FakeASC() as asc:
+            for page in CONTENT["custom_pages"]:
+                install_page(asc, page)
+            m.step_custom_pages(up, "app")
+        self.assertEqual(asc.writes, [])
+
+    def test_changed_approved_page_opens_a_new_version_instead_of_editing_the_live_one(self):
+        with FakeASC() as asc:
+            for page in CONTENT["custom_pages"]:
+                install_page(asc, page, promo="old text" if page is CONTENT["custom_pages"][0] else None)
+            m.step_custom_pages(up, "app")
+        self.assertEqual(len(asc.posts("/appCustomProductPageVersions")), 1)
+        self.assertEqual(asc.writes[0][1], "/appCustomProductPageVersions")
+        self.assertEqual(asc.posts("/appScreenshots"), [])  # same screenshots: nothing re-uploaded
+
+    def test_reordered_screenshots_replace_the_set(self):
+        with FakeASC() as asc:
+            page = CONTENT["custom_pages"][0]
+            install_page(asc, page, state="PREPARE_FOR_SUBMISSION", order=[1, 0, 2, 3, 4])
+            for other in CONTENT["custom_pages"][1:]:
+                install_page(asc, other)
+            m.step_custom_pages(up, "app")
+        deletes = [p for meth, p, _ in asc.writes if meth == "DELETE"]
+        self.assertEqual(len(deletes), 5 * len(up.LOCALES))
+        self.assertEqual(len(asc.posts("/appScreenshots")), 5 * len(up.LOCALES))
+
+    def test_page_in_review_is_not_touched(self):
+        with FakeASC() as asc:
+            for page in CONTENT["custom_pages"]:
+                install_page(asc, page, state="WAITING_FOR_REVIEW", promo="old text")
+            m.step_custom_pages(up, "app")
+        self.assertEqual(asc.writes, [])
+
+
+def event_routes(asc, existing=None):
+    asc.routes["/apps/app"] = {"data": {"attributes": {"primaryLocale": "en-US"}}}
+    asc.routes["/apps/app/appAvailabilityV2"] = {"data": {"id": "av"}}
+    asc.routes[f"{up.V2}/appAvailabilities/av/territoryAvailabilities"] = {"data": [
+        {"attributes": {"available": t != "CHN"}, "relationships": {"territory": {"data": {"id": t}}}} for t in ("SVK", "CZE", "USA", "CHN")]}
+    if existing:
+        asc.routes["/apps/app/appEvents"] = {"data": [existing]}
+
+
+class Event(unittest.TestCase):
+    def test_new_event_is_a_free_challenge_in_every_available_territory(self):
+        with FakeASC() as asc:
+            event_routes(asc)
+            m.step_event(up, "app", now=NOW)
+        attrs = asc.posts("/appEvents")[0]["data"]["attributes"]
+        self.assertEqual((attrs["badge"], attrs["purchaseRequirement"], attrs["purpose"]), ("CHALLENGE", "NO_COST_ASSOCIATED", "APPROPRIATE_FOR_ALL_USERS"))
+        sched = attrs["territorySchedules"][0]
+        self.assertEqual(sched["territories"], ["CZE", "SVK", "USA"])  # China is not sold, so no event there
+        self.assertLessEqual(c.when(sched["eventEnd"]) - c.when(sched["eventStart"]), timedelta(days=31))
+        self.assertEqual(sched["publishStart"], "2026-12-02T11:00:00Z")
+        self.assertEqual(len(asc.posts("/appEventLocalizations")), len(up.LOCALES))
+        kinds = [b["data"]["attributes"]["appEventAssetType"] for b in asc.posts("/appEventScreenshots")]
+        self.assertEqual(kinds, ["EVENT_CARD", "EVENT_DETAILS_PAGE"] * len(up.LOCALES))
+
+    def test_rerun_keeps_an_earlier_publish_start_and_writes_nothing(self):
+        with FakeASC() as asc:
+            event_routes(asc)
+            want = m.event_attrs(up, "app", CONTENT["event"], NOW)
+            want["territorySchedules"][0]["publishStart"] = "2026-12-01T09:00:00Z"
+            event_routes(asc, {"id": "e1", "attributes": {**want, "eventState": "DRAFT"}})
+            locs = []
+            for loc in up.LOCALES:
+                t = CONTENT["event"]["texts"][c.lang(loc)]
+                locs.append({"id": f"el-{loc}", "attributes": {"locale": loc, "name": t["name"], "shortDescription": t["short"], "longDescription": t["long"]}})
+                asc.routes[f"/appEventLocalizations/el-{loc}/appEventScreenshots"] = {"data": [
+                    {"id": f"i-{loc}-{k}", "attributes": {"appEventAssetType": kind, "fileName": f"{p.stem}-{c.md5(p)[:8]}{p.suffix}",
+                                                          "assetDeliveryState": {"state": "COMPLETE"}}}
+                    for k, kind in (("card_image", "EVENT_CARD"), ("details_image", "EVENT_DETAILS_PAGE")) for p in [up.FL / CONTENT["event"][k]]]}
+            asc.routes["/appEvents/e1/localizations"] = {"data": locs}
+            m.step_event(up, "app", now=NOW)
+        self.assertEqual(asc.writes, [])
+
+    def test_event_in_review_is_not_edited(self):
+        with FakeASC() as asc:
+            event_routes(asc, {"id": "e1", "attributes": {"referenceName": CONTENT["event"]["reference_name"], "badge": "PREMIERE",
+                                                          "eventState": "WAITING_FOR_REVIEW"}})
+            m.step_event(up, "app", now=NOW)
+        self.assertEqual(asc.writes, [])
+
+
+def review_routes(asc, subs):
+    for page in CONTENT["custom_pages"]:
+        install_page(asc, page, state="PREPARE_FOR_SUBMISSION")
+    asc.routes["/apps/app/appEvents"] = {"data": [{"id": "e1", "attributes": {"referenceName": CONTENT["event"]["reference_name"], "eventState": "DRAFT"}}]}
+    asc.routes["/reviewSubmissions"] = {"data": subs}
+
+
+VERSION_SUB = {"id": "rs-13", "attributes": {"state": "WAITING_FOR_REVIEW"},
+               "relationships": {"appStoreVersionForReview": {"data": {"type": "appStoreVersions", "id": "v13"}}}}
+
+
+class MarketingReview(unittest.TestCase):
+    def test_items_go_into_their_own_submission_while_the_app_version_waits(self):
+        with FakeASC() as asc:
+            review_routes(asc, [VERSION_SUB])
+            m.step_marketing_review(up, "app")
+        self.assertEqual(len(asc.posts("/reviewSubmissions")), 1)
+        items = asc.posts("/reviewSubmissionItems")
+        self.assertEqual(len(items), len(CONTENT["custom_pages"]) + 1)
+        self.assertTrue(all(i["data"]["relationships"]["reviewSubmission"]["data"]["id"] != "rs-13" for i in items))
+        self.assertEqual(asc.writes[-1][0:2], ("PATCH", "/reviewSubmissions/<new>"))
+
+    def test_second_items_only_submission_in_review_is_refused_before_any_write(self):
+        busy = {"id": "rs-items", "attributes": {"state": "IN_REVIEW"}, "relationships": {}}
+        with FakeASC() as asc:
+            review_routes(asc, [VERSION_SUB, busy])
+            with self.assertRaises(SystemExit):
+                m.step_marketing_review(up, "app")
+        self.assertEqual(asc.writes, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

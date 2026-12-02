@@ -1,7 +1,7 @@
 # #229 — Kontrola vyhľadávania otázok a duplicít (embeddingy)
 
 **Triage:** enhancement · ready-for-agent
-**Status:** založené 2026-11-05; nezačaté
+**Status:** hotové 2026-12-02 — zistenia: [vector-search-dedup-audit-2026-12-02](../research/vector-search-dedup-audit-2026-12-02.md); opravy ako samostatné úlohy čakajú na foundra
 **Založené:** 2026-11-05 (founder)
 **Súvisí:** #228 — vlastný balík vždy plný (doplnenie z knižnice stojí na podobnosti), #170 — coverage-driven dedup, ivfflat zrušený (PR #540), sudca rovnakého faktu zapnutý (PR #542), čistenie korpusu (PR #552)
 
@@ -22,6 +22,6 @@ Founder: „rag/embedding databáza otázok a teda kontrola duplicít a celkovo 
 - Výstup: krátky prehľad v chate (plus artefakt, ak treba niečo posúdiť), nie dlhý report.
 
 ## Úlohy
-- [ ] 229.1 mapa (1) + nastavenie (2)
-- [ ] 229.2 meranie dedup na vzorke (3, 4)
-- [ ] 229.3 návrh prahu pre #228 (5) + zoznam opráv → founder
+- [x] 229.1 mapa (1) + nastavenie (2)
+- [x] 229.2 meranie dedup na vzorke (3, 4)
+- [x] 229.3 návrh prahu pre #228 (5) + zoznam opráv → founder

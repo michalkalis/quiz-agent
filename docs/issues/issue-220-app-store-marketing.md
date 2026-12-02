@@ -87,6 +87,7 @@ Kandidáti na štart (nie finál, doplní 220.2):
 
 - [~] **220.6 Nástroj pre CPP, eventy a PPO** · agent
   2026-12-02: kroky `custom-pages`, `event`, `marketing-review` v `scripts/asc_marketing.py` (obsah `fastlane/store_marketing.json`, obrázky `fastlane/app_event/`, testy `scripts/test_asc_marketing.py`); PPO zatiaľ nie. Podanie: vlastná submission bez verzie appky (Apple dovolí jednu takú popri verzii).
+  2026-12-02 (2): event bez deep linku Apple odmietol (409 ATTRIBUTE.REQUIRED); event dostal `https://trubbo.app/play?s=daily` (appka ho ignoruje, ostane na Home), chyby API sa vypisujú celé, `marketing-review` pokračuje v otvorenej submission, nový krok `custom-pages-review` pošle len stránky.
   Čo: nový skript `scripts/asc_marketing.py` (pôvodný má už 417 riadkov) s krokmi `cpp`, `events`, `experiment`, vstupy v `apps/ios-app/Hangs/fastlane/marketing/` (texty per lokalizácia, médiá, kľúčové slová na stránku), napojený na `asc-store-upload.yml`; podanie na review cez review submissions. Dry run ako pri listingu.
   Prečo: agent nahráva sám po schválení, bez klikania v ASC.
   Hotové: dry run vypíše plán zmien pre testovaciu CPP aj event; testy na skladanie požiadaviek.

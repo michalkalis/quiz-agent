@@ -7,6 +7,8 @@ for review): Apple allows one app-version submission plus one items-only submiss
 Run: python3 -m unittest scripts/test_asc_marketing.py   (needs `requests`, nothing else)
 """
 
+import json
+import re
 import sys
 import types
 import unittest
@@ -32,14 +34,16 @@ NOW = datetime(2026, 12, 2, 10, 30, tzinfo=UTC)
 class FakeASC:
     """GET answers by path; every write is recorded. Dry run (up.APPLY False), like the workflow's default."""
 
-    def __init__(self):
-        self.routes, self.writes = {}, []
+    def __init__(self, refuse=lambda method, path, body: False):
+        self.routes, self.writes, self.refuse = {}, [], refuse
 
     def get(self, path, **params):
         return self.routes.get(path, {"data": []})
 
     def send(self, method, path, body=None):
         self.writes.append((method, path, body))
+        if self.refuse(method, path, body):
+            raise up.ApiError(1)
         return {}
 
     def __enter__(self):
@@ -199,9 +203,9 @@ class Event(unittest.TestCase):
         self.assertEqual(asc.writes, [])
 
 
-def review_routes(asc, subs):
+def review_routes(asc, subs, page_state="PREPARE_FOR_SUBMISSION"):
     for page in CONTENT["custom_pages"]:
-        install_page(asc, page, state="PREPARE_FOR_SUBMISSION")
+        install_page(asc, page, state=page_state)
     asc.routes["/apps/app/appEvents"] = {"data": [{"id": "e1", "attributes": {"referenceName": CONTENT["event"]["reference_name"], "eventState": "DRAFT"}}]}
     asc.routes["/reviewSubmissions"] = {"data": subs}
 
@@ -228,6 +232,82 @@ class MarketingReview(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 m.step_marketing_review(up, "app")
         self.assertEqual(asc.writes, [])
+
+    def test_rerun_after_a_refused_event_reuses_the_open_draft_and_adds_only_the_event(self):
+        # Run 46863365997: the draft got the three pages, then Apple refused the event; nothing was submitted.
+        draft = {"id": "rs-draft", "attributes": {"state": "READY_FOR_REVIEW"}, "relationships": {}}
+        with FakeASC() as asc:
+            review_routes(asc, [VERSION_SUB, draft], page_state="READY_FOR_REVIEW")
+            asc.routes["/reviewSubmissions/rs-draft/items"] = {"data": [
+                {"id": f"item-{p['name']}", "relationships": {"appCustomProductPageVersion": {"data": {"id": f"v-p-{p['name']}"}}}}
+                for p in CONTENT["custom_pages"]]}
+            m.step_marketing_review(up, "app")
+        self.assertEqual(asc.posts("/reviewSubmissions"), [])
+        items = asc.posts("/reviewSubmissionItems")
+        self.assertEqual([list(i["data"]["relationships"]) for i in items], [["reviewSubmission", "appEvent"]])
+        self.assertEqual(asc.writes[-1][0:2], ("PATCH", "/reviewSubmissions/rs-draft"))
+
+    def test_refused_event_says_so_and_leaves_the_submission_unsubmitted(self):
+        refuse = lambda method, path, body: path == "/reviewSubmissionItems" and "appEvent" in body["data"]["relationships"]
+        with FakeASC(refuse) as asc:
+            review_routes(asc, [VERSION_SUB])
+            with self.assertRaises(SystemExit) as stop:
+                m.step_marketing_review(up, "app")
+        self.assertIn("custom-pages-review", str(stop.exception.code))
+        self.assertFalse(any(meth == "PATCH" for meth, _, _ in asc.writes))
+
+    def test_pages_review_takes_the_event_out_of_the_draft_and_submits_the_pages(self):
+        draft = {"id": "rs-draft", "attributes": {"state": "READY_FOR_REVIEW"}, "relationships": {}}
+        with FakeASC() as asc:
+            review_routes(asc, [VERSION_SUB, draft])
+            asc.routes["/reviewSubmissions/rs-draft/items"] = {"data": [{"id": "item-event", "relationships": {"appEvent": {"data": {"id": "e1"}}}}]}
+            m.step_custom_pages_review(up, "app")
+        self.assertIn(("DELETE", "/reviewSubmissionItems/item-event", None), asc.writes)
+        items = asc.posts("/reviewSubmissionItems")
+        self.assertEqual(len(items), len(CONTENT["custom_pages"]))
+        self.assertTrue(all("appCustomProductPageVersion" in i["data"]["relationships"] for i in items))
+        self.assertEqual(asc.writes[-1][0:2], ("PATCH", "/reviewSubmissions/rs-draft"))
+
+
+class ApiErrors(unittest.TestCase):
+    def test_associated_error_names_the_missing_attribute(self):
+        # The shape of the 409 Apple returned in run 46863365997; the old 600-character cut hid the attribute.
+        body = json.dumps({"errors": [{"status": "409", "code": "STATE_ERROR.ENTITY_STATE_INVALID", "title": "appEvent is not in a valid state.",
+                                       "detail": "x" * 700, "meta": {"associatedErrors": {"/v1/appEvents/6841913884": [
+                                           {"code": "ENTITY_ERROR.ATTRIBUTE.REQUIRED", "title": "The provided entity is missing a required attribute",
+                                            "detail": "You must provide a value for the attribute 'deepLink' with this request",
+                                            "source": {"pointer": "/data/attributes/deepLink"}}]}}}]})
+        lines = up.api_errors(body)
+        self.assertEqual(len(lines), 2)
+        self.assertIn("/v1/appEvents/6841913884", lines[1])
+        self.assertIn("/data/attributes/deepLink", lines[1])
+        self.assertIn("x" * 700, lines[0])  # nothing cut
+
+    def test_non_json_error_is_shown_as_is(self):
+        self.assertEqual(up.api_errors("Bad Gateway"), ["Bad Gateway"])
+
+
+class EventDeepLink(unittest.TestCase):
+    """Apple asks for an event deep link before review. No link opens the daily challenge yet, so the event
+    uses the shared quiz link with a value the app (1.3) does not take as a quiz token: the app opens on Home."""
+
+    def test_event_deep_link_opens_the_live_app(self):
+        url = CONTENT["event"]["deep_link"]
+        aasa = json.loads((up.FL.parents[2] / "website/src/.well-known/apple-app-site-association").read_text())
+        live = next(d for d in aasa["applinks"]["details"] if "KAGWHPZZFQ.com.missinghue.hangs" in d["appIDs"])
+        path, _, query = url.removeprefix("https://trubbo.app").partition("?")
+        params = dict(kv.split("=", 1) for kv in query.split("&") if kv)
+        self.assertTrue(any(c["/"] == path and all(params.get(k) for k in c.get("?", {})) for c in live["components"]))
+
+    def test_event_deep_link_is_no_quiz_or_room_token(self):
+        # SharedQuizLink.isToken: 8 to 64 of A-Z a-z 0-9 _ -. A token would start a quiz that does not exist.
+        token = CONTENT["event"]["deep_link"].partition("s=")[2]
+        self.assertIsNone(re.fullmatch(r"[A-Za-z0-9_-]{8,64}", token))
+        self.assertNotIn("/join", CONTENT["event"]["deep_link"])
+
+    def test_missing_deep_link_is_refused_before_upload(self):
+        bad = {**CONTENT, "event": {**CONTENT["event"], "deep_link": None}}
+        self.assertTrue(any("deep_link" in p for p in c.check(bad, up.FL, up.LOCALES)))
 
 
 if __name__ == "__main__":

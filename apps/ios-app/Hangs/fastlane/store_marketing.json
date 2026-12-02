@@ -33,10 +33,10 @@
     }
   ],
   "event": {
-    "_deep_link": "No link opens the daily challenge yet (the app's universal links are /join and /play only, task 220.7 — deep links for pages and events). Without one, Open starts the app on Home, where the daily challenge row is.",
+    "_deep_link": "App Store Connect refuses an event without a deep link at review (409 ATTRIBUTE.REQUIRED, run 46863365997). No link opens the daily challenge yet (task 220.7 — deep links for pages and events), so this is the shared quiz universal link with a value that is no quiz token (8 to 64 characters): it opens the app, which ignores it and stays on Home, where the daily challenge row is. Without the app, trubbo.app/play shows the App Store button.",
     "reference_name": "Daily challenge December 2026",
     "badge": "CHALLENGE",
-    "deep_link": null,
+    "deep_link": "https://trubbo.app/play?s=daily",
     "purchase_requirement": "NO_COST_ASSOCIATED",
     "purpose": "APPROPRIATE_FOR_ALL_USERS",
     "priority": "NORMAL",

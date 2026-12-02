@@ -3,8 +3,10 @@
 //  Hangs
 //
 //  #253 — the start setup before playing (founder 2026-11-29/30, 2026-12-01):
-//  three questions, one per screen, nothing picked in advance. Since
-//  2026-12-02 "Skip" in the top bar leaves it on any question. A tap on an answer moves on by itself; a swipe goes back
+//  three questions, one per screen. 2026-12-02: "Skip" in the top bar
+//  leaves it on any question, a button at the bottom moves on (swiping alone
+//  is not enough), and a returning player finds the last answers picked;
+//  the first time nothing is picked. A tap on an answer moves on by itself; a swipe goes back
 //  to an earlier question, and forward only as far as the questions already
 //  answered allow. "Who's playing?" decides how many of the others are
 //  asked: together goes straight to the Together tab (its host sets the
@@ -50,6 +52,27 @@ struct StartSetupFlow: Equatable {
     private(set) var pace: Pace?
     private(set) var sound: Sound?
     private var askedStep: Step = .who
+
+    init() {}
+
+    /// A returning player: every question starts on the answer that plays now.
+    init(preselected: Picks) {
+        who = preselected.who
+        band = preselected.band
+        pace = preselected.pace
+        sound = preselected.sound
+    }
+
+    /// The answers as the branch of `who` reports them: Multiplayer carries
+    /// none of the others, kids carry the age and the sound, otherwise the
+    /// pace and the sound.
+    static func picks(who: Who, pace: Pace?, sound: Sound?, band: FamilyBand?) -> Picks {
+        switch who {
+        case .multiplayer: Picks(who: .multiplayer, pace: nil, sound: nil)
+        case .kids: Picks(who: .kids, pace: nil, sound: sound, band: band)
+        case .thisPhone: Picks(who: .thisPhone, pace: pace, sound: sound)
+        }
+    }
 
     /// The options of "Who's playing?", read live: the family topics and the
     /// server switches can arrive after the setup is on screen.
@@ -116,6 +139,23 @@ struct StartSetupFlow: Equatable {
         return advance()
     }
 
+    /// The bottom button: on once the question on screen has an answer.
+    var canGoNext: Bool { isAnswered(step) }
+
+    /// The question on screen is the branch's last: the button finishes.
+    var isLastStep: Bool { step == steps.last }
+
+    /// The bottom button: the same as a tap on the picked answer.
+    mutating func next() -> Picks? {
+        advance()
+    }
+
+    /// The sound changed without moving on: a refused microphone turns
+    /// "Audio mode: on" into off, and the player finishes with the button.
+    mutating func select(_ sound: Sound) {
+        self.sound = sound
+    }
+
     /// The pages a swipe can reach: every question up to the first one
     /// without an answer, the one on screen at least.
     var reachableSteps: [Step] {
@@ -146,10 +186,7 @@ struct StartSetupFlow: Equatable {
     private mutating func advance() -> Picks? {
         guard isAnswered(step) else { return nil }
         if step == steps.last {
-            let resolved = who ?? .thisPhone
-            if resolved == .multiplayer { return Picks(who: .multiplayer, pace: nil, sound: nil) }
-            if resolved == .kids { return Picks(who: .kids, pace: nil, sound: sound, band: band) }
-            return Picks(who: resolved, pace: pace, sound: sound)
+            return Self.picks(who: who ?? .thisPhone, pace: pace, sound: sound, band: band)
         }
         askedStep = steps[stepIndex + 1]
         return nil

@@ -6,14 +6,14 @@
 
 ## Cieľ
 
-Menej nastavení na Úvode. Hráč si pri každom novom hraní prejde krátke nastavenie, ktoré sa nedá preskočiť, a tak sa dozvie, aké možnosti appka má. Rýchla hra má naozaj pevný čas a nedá sa pauznúť. V písomnej hre klávesnica nezakryje otázku.
+Menej nastavení na Úvode. Hráč si na začiatku hrania prejde krátke nastavenie (od 12-02 sa dá preskočiť a pri prvom spustení nahrádza úvod), a tak sa dozvie, aké možnosti appka má. Rýchla hra má naozaj pevný čas a nedá sa pauznúť. V písomnej hre klávesnica nezakryje otázku.
 
 ## Rozhodnutia foundera (11-29 / 11-30)
 
 | Téma | Rozhodnutie |
 |---|---|
-| Tvar | Tri kroky, každý na vlastnej obrazovke, nič predvyplnené, nedá sa preskočiť ani zavrieť. Tlačidlo sa zapne až po výbere. |
-| Kedy | Po ≥ 2 h mimo appky (od prechodu do pozadia) alebo pri prvom otvorení v nový kalendárny deň, alebo keď sa ešte nikdy neukázalo. Dve hodiny hrania v kuse: len na začiatku. |
+| Tvar | Tri kroky, každý na vlastnej obrazovke, nič predvyplnené. ~~Nedá sa preskočiť ani zavrieť.~~ Od 12-02 „Preskočiť“ a tlačidlo dole, pozri nižšie. |
+| Kedy | ~~Po ≥ 2 h mimo appky alebo~~ pri prvom otvorení v nový kalendárny deň (12-02: pravidlo 2 h zrušené), alebo keď sa ešte nikdy neukázalo. |
 | Krok 1 | „Kto hrá?“ · „Tento telefón“ / „S deťmi“ / „Multiplayer“. Founder: otázka môže byť časom iná, zatiaľ nemá nápad. |
 | Názov hry spolu | V appke ostáva „Hra spolu“ a karta „Spolu“; „Multiplayer“ je len voľba v kroku 1. |
 | Krok 2 | „Rýchlo, alebo s vysvetlením?“ (variant M1). „Len správne alebo nesprávne“ NIKDY (znie ako pravda/nepravda). |
@@ -35,6 +35,18 @@ Texty boli nejasné, nadpisy opakovali názvy volieb, nedalo sa vrátiť a samý
 - **Obrázky:** každá voľba dostane neskôr ilustráciu vľavo (štýl sa vyberá, nie systémové ikony); riadok na ňu má miesto, zatiaľ žiadna.
 - **Štýl ilustrácií (12-01):** dvojfarebná tlač, každá voľba vlastnou farbou appky + tmavomodrý dotlač; Apple systémové ikony a emoji sady founder zamietol. Zdroje v `docs/design/illustrations/start-setup/`; v tmavom režime vlastné tmavé verzie (bez dlaždice, 12-01). Štítky tečú v riadku a zalomia sa (12-01).
 - **Úvod:** panel a karta „Ako hráš“ používajú rovnaké názvy (Klasická hra / S deťmi, Na čas / Na pohodu, Hlasom / Potichu). Denná výzva na Úvode ako jeden kompaktný riadok; Jazyk a Náročnosť sa presúvajú do panela „Ako hráš“ (druhý PR).
+
+## Rozhodnutia 2026-12-02 (founder: „musí sa dať preskočiť, inak to bude otravovať“)
+
+- **Preskočiť** vpravo hore na každom kroku (obyčajný systémový text v riadku s logom; obrazovka nemá navigačný panel). Nastavenia ostanú, aké boli (na novej inštalácii predvolené: Klasická hra, Na pohodu, Audio zapnuté), dnes sa už neukáže.
+- **Tlačidlo dole** na každom kroku: „Ďalej“, na poslednom „Hotovo“; nestačí len potiahnutie. Pri prvom spustení vypnuté, kým nie je výber.
+- **Prvé spustenie = nastavenie** namiesto dvoch strán úvodu (mikrofón, hlasové povely). Mikrofón sa pýta až pri „Audio režim: zapnutý“ (text o mikrofóne nad tlačidlom, potom systémová otázka); odmietnutý → audio vypnuté na mieste, text s odkazom do Nastavení, „Hotovo“. Kto preskočí alebo zvolí vypnuté, mikrofón sa pýta na začiatku prvého hlasového kvízu (existujúce správanie). Rozpoznávanie reči až pri zapnutí povelov v lište počúvania („Zapnúť“).
+- **Upozornenie na AI služby** (App Review 5.1.2(i), #209) je na prvom kroku prvého spustenia nad tlačidlom s odkazom na Zásady; odchod z kroku (výber, Ďalej, Preskočiť) je súhlas a zapíše sa ako doteraz. Odkaz od kamaráta čaká na súhlas. Plné znenie ostáva v Nastaveniach.
+- **Vracajúci sa hráč:** posledné voľby predvybrané, najviac raz denne pri prvom otvorení. Nikdy hneď po prvom spustení.
+- **Spätný krok:** dve preskočenia za sebou → systémová otázka „Už nezobrazovať?“ (Áno / Teraz nie). Dvakrát za sebou rovnaké voľby ako predtým → prestane sa ukazovať samo. Prepínač „Pýtať sa na začiatku každého dňa“ v paneli „Ako hráš“ ho vráti aj vypne.
+- **Aktualizácia:** kto nastavenie už dokončil, nedostane ho znova; kto mal len starý úvod, dostane ho raz ako vracajúci sa (bez upozornenia na AI, súhlas už dal).
+- **„Zobraz úvod znova“** v Nastaveniach ukáže nastavenie.
+- **Analytika:** `start_setup_shown` (first / update / new_day / manual), `start_setup_step_viewed`, `start_setup_skipped`, `start_setup_completed` (+ `changed`), `start_setup_auto_show_changed`, `mic_permission_asked`; serverový zoznam aj `docs/product/analytics-events.md`.
 
 ## Texty (sk · cs · en, po dvoch nezávislých kontrolách podľa `docs/design/copy-style.md`)
 
@@ -63,7 +75,7 @@ Ukrajinčina (beta): preložiť podľa pravidiel 21 až 26 v `copy-style.md`, pr
 - **Multiplayer:** Hra spolu tempo ani zvuk z nastavenia neberie (pravidlá dáva hostiteľ v lobby), preto nastavenie hneď končí a otvorí kartu Hra spolu.
 - **Prepínač „Kvíz | S deťmi“ z Úvodu zmizne**; „Kto hrá“ (Tento telefón / S deťmi) je aj v paneli „Ako hráš“, aby sa dalo prepnúť bez čakania.
 - **Panel „Ako hráš“:** Kto hrá, Herný režim (Rýchlo / S vysvetlením), Režim zvuku (Hlasom / Potichu), Počet otázok. Rovnaké slová ako v nastavení.
-- **Bez nastavenia:** otvorenie odkazu na kvíz od kamaráta, CarPlay, prvé spustenie (najprv existujúci úvod s mikrofónom, potom nastavenie).
+- **Bez nastavenia:** otvorenie odkazu na kvíz od kamaráta, pozvánka, CarPlay, bežiaci kvíz. Prvé spustenie je od 12-02 samo nastavením.
 - **Analytika** (founder 10-29): zobrazenie a dokončenie nastavenia s voľbami, otvorenie panela, vypršaný čas v rýchlej hre.
 
 ## Kroky
@@ -77,3 +89,4 @@ Ukrajinčina (beta): preložiť podľa pravidiel 21 až 26 v `copy-style.md`, pr
 
 - 2026-11-30: rozhodnutia hotové; 253.1 (pevný čas v rýchlej hre, bez automatickej klávesnice) a 253.2 (úvodné nastavenie a karta „Ako hráš“) sa robia paralelne.
 - 2026-11-30: 253.1 (pevný čas v rýchlej hre, bez automatickej klávesnice) zlúčené v PR #1023, 253.2 (úvodné nastavenie a karta „Ako hráš“) v PR #1022; analytika nasadená na server. Otvorené pre foundera: či pevný čas platí aj pri čase na premýšľanie „bez limitu“, po minutí hlasových odpovedí a po „zopakuj“. Server zatiaľ ukladá vypršaný čas ako preskočenú otázku, appka ho ráta ako nesprávny.
+- 2026-12-02: náhľad „Preskočiť“, tlačidla dole, nastavenia namiesto úvodu a spätného kroku vo vetve `feat/253-start-setup-skip`, obrázky v `docs/artifacts/254-previews/start-setup-v2/`; čaká na schválenie foundera.

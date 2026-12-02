@@ -17,7 +17,7 @@ extension AppScreen {
     func makeStartSetup() async -> AnyView {
         switch self {
         case .setupWho:
-            AnyView(StartSetupView(whoOptions: StartSetupFlow.Who.allCases, onSkip: { _ in }) { _ in })
+            AnyView(StartSetupView(whoOptions: StartSetupFlow.Who.allCases, isFirstLaunch: true, actions: .inert))
         case .setupPace:
             Self.setup { flow in
                 _ = flow.pick(StartSetupFlow.Who.thisPhone)
@@ -50,7 +50,7 @@ extension AppScreen {
         var flow = StartSetupFlow()
         flow.whoOptions = StartSetupFlow.Who.allCases
         steps(&flow)
-        return AnyView(StartSetupView(whoOptions: StartSetupFlow.Who.allCases, flow: flow, onSkip: { _ in }) { _ in })
+        return AnyView(StartSetupView(whoOptions: StartSetupFlow.Who.allCases, flow: flow, actions: .inert))
     }
 
     private static func sheet(withKids: Bool) -> AnyView {

@@ -23852,6 +23852,75 @@
           }
         }
       }
+    },
+    "Don't show this again?" : {
+      "comment" : "Start setup: native question after the second skip in a row.",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Už nezobrazovať?"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Už nezobrazovat?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Більше не показувати?"
+          }
+        }
+      }
+    },
+    "You can turn it back on under How you play." : {
+      "comment" : "Start setup: message under \"Don't show this again?\"; How you play = the Home card and sheet.",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znova to zapneš v časti Ako hráš."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znovu to zapneš v části Jak hraješ."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Знову ввімкнеш у розділі «Як граєш»."
+          }
+        }
+      }
+    },
+    "Ask at the start of each day" : {
+      "comment" : "Home How you play sheet: switch for the start setup coming on the first open of a day.",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pýtať sa na začiatku každého dňa"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ptát se na začátku každého dne"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Питати на початку кожного дня"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

@@ -57,6 +57,8 @@ struct HomeView: View {
     /// Pushes Settings from the gear. Nil in inspector tests and previews,
     /// where the gear does nothing.
     var onOpenSettings: (() -> Void)?
+    /// #253: the start setup, for the "How you play" sheet's switch.
+    var startSetup: StartSetupGate?
 
     var body: some View {
         ScrollView {
@@ -149,7 +151,8 @@ struct HomeView: View {
                 withKids: withKidsBinding,
                 quickGame: Binding(get: { viewModel.settings.quickGame }, set: viewModel.setQuickGame),
                 silentMode: Binding(get: { viewModel.settings.silentMode }, set: viewModel.setSilentMode),
-                questionCount: Binding(get: { viewModel.settings.numberOfQuestions }, set: viewModel.setQuestionCount)
+                questionCount: Binding(get: { viewModel.settings.numberOfQuestions }, set: viewModel.setQuestionCount),
+                startSetup: startSetup
             )
         }
         .sheet(isPresented: $showingCategoryPicker) {

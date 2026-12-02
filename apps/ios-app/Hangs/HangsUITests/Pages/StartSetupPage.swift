@@ -19,6 +19,11 @@ struct StartSetupPage {
         app.buttons["setup.skip"]
     }
 
+    /// The bottom button: "Next", on the last question "Done" (2026-12-02).
+    var next: XCUIElement {
+        app.buttons["setup.next"]
+    }
+
     /// An answer: `who.this_phone` / `who.kids` / `who.multiplayer`,
     /// `age.kids_4_6` / `age.kids_7_9` / `age.kids_10_12`,
     /// `pace.fast` / `pace.explained`, `sound.voice` / `sound.quiet`.

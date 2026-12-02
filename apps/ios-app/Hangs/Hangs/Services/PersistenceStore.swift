@@ -134,11 +134,10 @@ protocol PersistenceStoreProtocol: Sendable {
 
     func setStartSetupCompletedAt(_ date: Date)
 
-    /// When the phone window last went to the background, kept across
-    /// launches; read and cleared on the next return.
-    var lastBackgroundAt: Date? { get }
+    /// Whether it still comes by itself, and the streaks that decide it.
+    var startSetupMemory: StartSetupMemory { get }
 
-    func setLastBackgroundAt(_ date: Date?)
+    func setStartSetupMemory(_ memory: StartSetupMemory)
 }
 
 /// Unified UserDefaults-based persistence storage.
@@ -168,7 +167,7 @@ final class PersistenceStore: PersistenceStoreProtocol {
     private let voiceLimitNoticeKey = "voice_limit_notice_month"
     private let noAnswerOfferCountKey = "no_answer_offer_heard_count"
     private let startSetupCompletedKey = "start_setup_completed_at"
-    private let lastBackgroundKey = "last_background_at"
+    private let startSetupMemoryKey = "start_setup_memory"
 
     /// How many library question ids the history keeps (#200, founder
     /// 2026-10-12). Only an exclusion list: older ids may come back, which is
@@ -469,11 +468,15 @@ final class PersistenceStore: PersistenceStoreProtocol {
         userDefaults.set(date, forKey: startSetupCompletedKey)
     }
 
-    var lastBackgroundAt: Date? {
-        userDefaults.object(forKey: lastBackgroundKey) as? Date
+    var startSetupMemory: StartSetupMemory {
+        guard let data = userDefaults.data(forKey: startSetupMemoryKey),
+              let memory = try? JSONDecoder().decode(StartSetupMemory.self, from: data)
+        else { return StartSetupMemory() }
+        return memory
     }
 
-    func setLastBackgroundAt(_ date: Date?) {
-        userDefaults.set(date, forKey: lastBackgroundKey)
+    func setStartSetupMemory(_ memory: StartSetupMemory) {
+        // A struct of plain values always encodes.
+        userDefaults.set(try? JSONEncoder().encode(memory), forKey: startSetupMemoryKey)
     }
 }

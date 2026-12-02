@@ -6,9 +6,9 @@
 //
 //  Why these tests matter:
 //  - The "Replay intro" row is the Settings entry point for re-running onboarding
-//    (founder decision 2026-06-11). It must call startOnboarding() which resets
-//    the VM to the first (microphone) page WITHOUT clearing hasCompletedOnboarding — clearing
-//    the flag would silently re-trigger first-launch onboarding on the next cold launch.
+//    (founder decision 2026-06-11); since #253 the intro is the start setup. It
+//    must not clear hasCompletedOnboarding — clearing the flag would silently
+//    re-trigger the first launch on the next cold launch.
 //  - The structural test (ViewInspector) ensures the row label stays present and
 //    wasn't accidentally removed during future refactors.
 //
@@ -46,25 +46,21 @@ struct SettingsViewOnboardingTests {
 
     // MARK: - Wiring contract: closure must not clear hasCompletedOnboarding
 
-    @Test("startOnboarding resets VM to the microphone page without clearing hasCompletedOnboarding")
+    // #253: the intro is the start setup. A replay shows it as a returning
+    // player sees it (answers preselected, no disclosure) and must not reset
+    // the first-launch state, or the next cold launch would start over.
+    @Test("replay shows the setup as manual, never as a first launch")
     func replayDoesNotClearFlag() {
         let store = MockPersistenceStore()
         store.hasCompletedOnboarding = true
-        let vm = OnboardingViewModel(
-            audioService: MockAudioService(),
-            persistenceStore: store,
-            enableCommands: {}
-        )
+        let gate = StartSetupGate(store: store, analytics: MockAnalyticsClient(), audio: MockAudioService())
 
-        // This is what the Settings replay row calls via the onReplayOnboarding closure.
-        vm.startOnboarding()
+        gate.showAgain()
 
-        #expect(vm.page == .microphone, "Replay must restart at the first page")
-        #expect(!vm.isComplete, "Replay must mark the flow as not yet complete")
-        #expect(
-            store.hasCompletedOnboarding,
-            "startOnboarding() must not clear hasCompletedOnboarding — clearing it re-triggers first-launch onboarding on cold relaunch"
-        )
+        #expect(gate.isPresented, "Replay must show the setup")
+        #expect(gate.trigger == .manual)
+        #expect(!gate.isFirstLaunch, "Replay is not the first launch: no disclosure, answers preselected")
+        #expect(store.hasCompletedOnboarding, "Replay must not clear hasCompletedOnboarding")
     }
 
     @Test("onReplayOnboarding closure fires when provided")

@@ -33,7 +33,6 @@ import ViewInspector
 @MainActor
 enum AppScreen: String, CaseIterable {
     case settings
-    case onboardingPermission, onboardingCommands, onboardingDenied
     case completion, completionUpsell
     case setRecap
     case confirmTranscribing, confirmTranscript

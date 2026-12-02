@@ -22,8 +22,8 @@ export type DemoCaptionKind = 'voice' | 'player' | 'label' | 'title' | 'step' | 
 export type DemoWord = {w: string; t: number};
 export type DemoCaption = {from: number; to: number; text: string; kind: DemoCaptionKind; words?: DemoWord[]; karaoke?: boolean};
 
-/** A quick full-screen line before the recording (`intro`): `words[].t` and `audioAt` are seconds from the card's start. */
-export type DemoIntroCard = {seconds: number; words: DemoWord[]; audio?: string; audioAt?: number};
+/** A quick full-screen line before the recording (`intro`): `words[].t` and `audioAt` are seconds from the card's start; `drawing` = a house drawing (staticFile path) above the line (#254, 254.9). */
+export type DemoIntroCard = {seconds: number; words: DemoWord[]; audio?: string; audioAt?: number; drawing?: string};
 
 export type AppDemoProps = {
 	language: Language;

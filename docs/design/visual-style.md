@@ -1,6 +1,6 @@
 # Trubbo visual style
 
-**Status: approved by the founder on 2026-12-02 (#254 — design that does not look AI generated).** Rules 1 to 24 and 33 are binding. Rules 25 to 32 are defaults, not bans: the founder asked not to take that list strictly.
+**Status: approved by the founder on 2026-12-02 (#254 — design that does not look AI generated).** Rules 1 to 24, 33 and 34 are binding. Rules 25 to 32 are defaults, not bans: the founder asked not to take that list strictly.
 
 The visual twin of `copy-style.md`. Read it before any work that changes how the website (`apps/website`), promo (`apps/social-studio`, App Store pictures) or the app looks. It records decisions; it does not replace the tokens. Tokens live in code: `Theme.swift` (app), `template.html` (website), `theme.ts` (promo).
 
@@ -40,11 +40,16 @@ The visual twin of `copy-style.md`. Read it before any work that changes how the
 
 21. **Own drawings only.** Two-colour print look: one accent shape plus navy overprint, slightly off register, rounded forms, round line ends. Recipe and sources in `docs/design/illustrations/start-setup/`. (2026-12-01)
 22. **No Apple system icons as pictures, no emoji, no emoji sets, no stock or generated images.** System icons stay only for standard controls in the app. (2026-12-01)
-23. **The mascot** is the one from `apps/website/src/mascot.svg`; it blinks and glances, nothing more.
+23. **The mascot** is the one from `apps/website/src/mascot.svg`; it blinks and glances, nothing more. It stays on carousel covers; house drawings do not replace it (founder, 2026-12-02).
+23a. **Centre drawings by visual weight, not by their box.** A drawing with a heavy shape on one side and thin lines on the other sits off balance when its box is centred; shift it toward the light side (founder, 2026-12-02).
 
 ## Motion
 
 24. **Motion only where it carries meaning** (listening, countdown, card change, a word being spoken). No looping decoration. Everything stops under reduced motion. (2026-10-08)
+
+## Captions in promo videos
+
+34. **One caption style** (founder, 2026-12-02). What Trubbo or the narrator says sits as large, bold Rethink Sans in one band above the screen, centred, at most three lines, straight on the flat category colour with no box behind it. Its colour is the category's text colour: white on cobalt, rose and violet, ink on mandarin, mint, yellow and lime. Words appear as they are spoken; in the karaoke form the whole line is there from the start, faint, and each word turns solid when spoken. One spoken line on screen at a time. What the player says is a white pill bubble with ink text near the bottom of the frame. No emoji, icons, outlines or gradients in captions; solid caption text meets 4.5:1 on every category colour, faint karaoke words at least 3:1.
 
 ## Avoid by default (the tell-tale signs of generated design)
 
@@ -57,7 +62,7 @@ Not strict (founder, 2026-12-02): avoid these unless one clearly serves the cont
 29. Cards inside cards.
 30. Pulsing dots, auto-scrolling strips, scroll effects, strong elastic easing.
 31. Fake hand-made texture (paper, grain or scan filters) with nothing real behind it.
-32. Phone frames around every screen; use a frame only when the picture must read as "this is the app".
+32. Phone frames around every screen; use a frame only when the picture must read as "this is the app". Promo videos of the app keep the phone frame throughout (founder, 2026-12-02).
 
 ## How a visual change is checked
 

@@ -10,7 +10,7 @@ Session: nočná kontrola #229 (agent, 2026-12-02). Plán: [issue-229](../issues
 
 1. **Kontrola duplicít chytá takmer doslovné kópie, ale nechytá tú istú vec povedanú inak.** V schválenom korpuse je odhadom **~25 dvojíc v tom istom jazyku**, ktoré sa pýtajú na ten istý fakt alebo jedna prezrádza odpoveď druhej, a **~15–18 % natívnych sk/cs otázok má anglické „dvojča“** s tým istým faktom. Slovenský alebo český hráč môže dostať obe.
 2. **Zbytočne zahodených rôznych otázok je málo,** ale presne sa to overiť nedá: logy nezapisujú, s ktorou otázkou sa kandidát zrazil.
-3. **Pokrytie je výborné:** všetky živé otázky korpusu majú embedding, zastaraný po prepise textu je **1 z 3 367**. Chroma už nie je (vyradená v #41), takže nemá čo byť nesynchronizované.
+3. **Pokrytie je výborné:** všetky živé otázky korpusu majú embedding, zastaraný po prepise textu je **1 z 3 367**. Chroma už nie je (vyradená v #41 — vyradenie ChromaDB), takže nemá čo byť nesynchronizované.
 4. **Mimo duplicít sa vektorová databáza využíva slabo a v hre trochu zle:** výber otázok v hre radí podľa podobnosti s pevnou vetou („moderately challenging question“), takže každý nový hráč začína z tých istých 50 otázok a niektoré kategórie sú nadreprezentované.
 5. **Pre #228 (vlastný balík vždy plný):** podobnosť zadania hráča s otázkou sama „fakt vysokú zhodu“ nezaručí. Návrh nižšie.
 
@@ -18,23 +18,23 @@ Session: nočná kontrola #229 (agent, 2026-12-02). Plán: [issue-229](../issues
 
 **Kde sa embeddingy vytvárajú:** pri uložení novej otázky (generovanie, import). Model `text-embedding-3-small` (1 536 čísel), cez OpenRouter. Ukladajú sa dva:
 - `embedding` = len text otázky, v jazyku otázky (sk otázka po slovensky).
-- `embedding_qa` = otázka + odpoveď (z #170). Pokrytie 99,4 % živých riadkov (chýba 19 čakajúcich en).
+- `embedding_qa` = otázka + odpoveď (z #170 — kontrola duplicít a riadenie pokrytia tém). Pokrytie 99,4 % živých riadkov (chýba 19 čakajúcich en).
 - Riadky vlastných balíkov embedding často nemajú (30 z 56 sk, 30 z 30 cs) — zámerne, hra ich nehľadá podľa podobnosti.
 
 **Kde sa čítajú:**
 
 | Miesto | Čo robí | Prah | Stav v produkcii |
 |---|---|---|---|
-| Generovanie korpusu: kontrola voči korpusu | zahodí kandidáta, ak je otázka podobná uloženej | 0,85 (od #36, ručne) | zapnuté |
-| Generovanie: otázka+odpoveď voči korpusu | to isté nad `embedding_qa` | 0,90 (#170) | **vypnuté** (`DEDUP_QA_EMBEDDING`) |
-| Generovanie: sudca „ten istý fakt?“ | pre najbližšiu zhodu 0,70–0,85 sa spýta modelu | 0,70 (#170, z dávky 2026-08-07) | **predvolene vypnutý**, v návodoch na generovanie sa nezapína |
+| Generovanie korpusu: kontrola voči korpusu | zahodí kandidáta, ak je otázka podobná uloženej | 0,85 (od #36 — quiz-pack-api fáza 2, ručne) | zapnuté |
+| Generovanie: otázka+odpoveď voči korpusu | to isté nad `embedding_qa` | 0,90 (#170 — kontrola duplicít) | **vypnuté** (`DEDUP_QA_EMBEDDING`) |
+| Generovanie: sudca „ten istý fakt?“ | pre najbližšiu zhodu 0,70–0,85 sa spýta modelu | 0,70 (#170 — kontrola duplicít, z dávky 2026-08-07) | **predvolene vypnutý**, v návodoch na generovanie sa nezapína |
 | Vlastné balíky: v rámci balíka | podobnosť medzi otázkami balíka + sudca na 2 najbližšie | 0,85 | zapnuté (`PACK_SUBTHEMES=1`, sudca predvolene zapnutý) |
 | Hra: výber ďalšej otázky | zoradí kandidátov podľa podobnosti s vetou z nastavení, vezme 50, potom vyberie najodlišnejšiu od posledných 3 | — | zapnuté |
 | Denná výzva, balíky, zdieľaný kvíz | náhodný výber, embeddingy sa nepoužívajú | — | — |
 
 **Jazyky:** kontrola voči korpusu porovnáva naprieč všetkými jazykmi aj stavmi (aj archivované, zamietnuté a riadky zákazníckych balíkov). Lenže embedding rovnakého faktu v slovenčine a angličtine má podobnosť len ~0,4–0,75, takže naprieč en↔sk/cs prakticky nič nechytí. Naopak sk↔cs (blízke jazyky) má 0,80–0,94.
 
-**Index a rýchlosť:** po zrušení ivfflat (PR #540) žiadny vektorový index, každé hľadanie prejde celú tabuľku. Meranie na produkcii: celá tabuľka (5 054 riadkov) **55 ms**, výber otázky v hre **14 ms**. Čas rastie s počtom riadkov: pri ~50 000 by to bolo okolo pol sekundy. Do ~20 000 riadkov netreba nič robiť.
+**Index a rýchlosť:** po zrušení ivfflat (PR #540 — zrušenie ivfflat indexu) žiadny vektorový index, každé hľadanie prejde celú tabuľku. Meranie na produkcii: celá tabuľka (5 054 riadkov) **55 ms**, výber otázky v hre **14 ms**. Čas rastie s počtom riadkov: pri ~50 000 by to bolo okolo pol sekundy. Do ~20 000 riadkov netreba nič robiť.
 
 ## 2. Chytá kontrola duplicity naozaj duplicity? (229.2)
 
@@ -76,7 +76,7 @@ Logy nezapisujú, s ktorou uloženou otázkou sa zahodený kandidát zrazil, tak
 
 - Chýbajúce embeddingy: **0** v živom korpuse; `embedding_qa` chýba 19 čakajúcim en otázkam.
 - Zastarané po prepise textu: **1 z 3 367** (cs otázka o kominárovi, podobnosť uloženého a nového 0,87). Pri `embedding_qa` 2 mierne odchýlky.
-- Postgres vs Chroma: Chroma je vyradená (#41), v produkcii nie je, nemá sa s čím rozísť. Lokálny priečinok `chroma_data/` je už len mŕtvy pozostatok.
+- Postgres vs Chroma: Chroma je vyradená (#41 — vyradenie ChromaDB), v produkcii nie je, nemá sa s čím rozísť. Lokálny priečinok `chroma_data/` je už len mŕtvy pozostatok.
 
 ## 3. Používame vektorovú databázu dobre? (mimo duplicít)
 
@@ -90,7 +90,7 @@ Logy nezapisujú, s ktorou uloženou otázkou sa zahodený kandidát zrazil, tak
 
 Každý nový hráč začína z tých istých 50 otázok a postupuje korpusom v rovnakom poradí. Výber „najodlišnejšej od posledných 3“ je dobrý nápad, ale naprieč jazykmi nefunguje (preložená en a natívna sk otázka na ten istý fakt sú si „vzdialené“).
 
-**Nevyužité príležitosti:** pokrytie tém (kde je korpus tenký) sa robí cez kategórie a podtémy, nie cez embeddingy; doplnenie vlastného balíka z knižnice (#228) ešte neexistuje; hotové balíky (#225) sa skladajú bez podobnosti.
+**Nevyužité príležitosti:** pokrytie tém (kde je korpus tenký) sa robí cez kategórie a podtémy, nie cez embeddingy; doplnenie vlastného balíka z knižnice (#228) ešte neexistuje; hotové balíky (#225 — opätovné použitie vlastných balíkov) sa skladajú bez podobnosti.
 
 ## 4. Prah pre #228 — doplnenie vlastného balíka z knižnice (229.3)
 

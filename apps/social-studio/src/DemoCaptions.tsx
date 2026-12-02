@@ -25,7 +25,7 @@ const fitBand = (text: string, sizes: number[]): number => {
 
 const fadeOut = (frame: number, frames: number, fps: number) => interpolate(frame, [frames - fps * 0.25, frames], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-const bandStyle = (): React.CSSProperties => ({
+const bandStyle = (color: string): React.CSSProperties => ({
 	position: 'absolute',
 	top: TOP_BAND.top,
 	height: BAND_H,
@@ -35,11 +35,11 @@ const bandStyle = (): React.CSSProperties => ({
 	justifyContent: 'center',
 	alignItems: 'center',
 	fontFamily: FONT,
-	color: INK,
+	color,
 });
 
 /** Large bold text under/over the phone's top edge, one word at a time evenly across `frames`. */
-export const KineticText: React.FC<{text: string; frames: number}> = ({text, frames}) => {
+export const KineticText: React.FC<{text: string; frames: number; color: string}> = ({text, frames, color}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const words = text.split(/\s+/).filter(Boolean);
@@ -47,7 +47,7 @@ export const KineticText: React.FC<{text: string; frames: number}> = ({text, fra
 	// Every word is in well before the line fades: the reveal ends ~0.6 s before the line does.
 	const per = Math.max(1, frames - fps * 0.6) / words.length;
 	return (
-		<div style={{...bandStyle(), opacity: fadeOut(frame, frames, fps)}}>
+		<div style={{...bandStyle(color), opacity: fadeOut(frame, frames, fps)}}>
 				<div style={{fontSize: size, fontWeight: 800, lineHeight: LINE, textAlign: 'center', letterSpacing: -1, width: 'fit-content', maxWidth: INNER_W, textWrap: 'balance'}}>
 					{words.map((w, i) => {
 						const p = spring({frame: frame - i * per, fps, config: {damping: 20, stiffness: 120}, durationInFrames: Math.round(fps * 0.4)});
@@ -63,13 +63,13 @@ export const KineticText: React.FC<{text: string; frames: number}> = ({text, fra
 };
 
 /** The title over the first seconds: fades in as one block, no word pacing. */
-export const HookText: React.FC<{text: string; frames: number}> = ({text, frames}) => {
+export const HookText: React.FC<{text: string; frames: number; color: string}> = ({text, frames, color}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const size = fitBand(text, [88, 80, 72, 66, 60]);
 	const p = spring({frame, fps, config: {damping: 22, stiffness: 100}});
 	return (
-		<div style={{...bandStyle(), opacity: Math.min(p, fadeOut(frame, frames, fps)), transform: `translateY(${(1 - p) * 16}px)`}}>
+		<div style={{...bandStyle(color), opacity: Math.min(p, fadeOut(frame, frames, fps)), transform: `translateY(${(1 - p) * 16}px)`}}>
 				<div style={{fontSize: size, fontWeight: 800, lineHeight: LINE, textAlign: 'center', letterSpacing: -1, maxWidth: INNER_W, textWrap: 'balance'}}>{text}</div>
 		</div>
 	);
@@ -87,12 +87,12 @@ export const fitSteps = (texts: string[]): number => {
 };
 
 /** What happens on screen right now, in a few words: in as one block (quick rise), out with a fade. */
-export const StepText: React.FC<{text: string; frames: number; size: number}> = ({text, frames, size}) => {
+export const StepText: React.FC<{text: string; frames: number; size: number; color: string}> = ({text, frames, size, color}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const p = spring({frame, fps, config: {damping: 20, stiffness: 150}});
 	return (
-		<div style={{...bandStyle(), height: STEP_H, opacity: Math.min(1, p * 1.4) * fadeOut(frame, frames, fps), transform: `translateY(${(1 - p) * 26}px)`}}>
+		<div style={{...bandStyle(color), height: STEP_H, opacity: Math.min(1, p * 1.4) * fadeOut(frame, frames, fps), transform: `translateY(${(1 - p) * 26}px)`}}>
 			<div style={{fontSize: size, fontWeight: 800, lineHeight: STEP_LINE, textAlign: 'center', letterSpacing: -1.5, maxWidth: INNER_W, textWrap: 'balance'}}>{text}</div>
 		</div>
 	);
@@ -110,17 +110,17 @@ export const fitSaid = (texts: string[]): number => {
  * Default: each word fades and rises in on its own start. `karaoke`: the whole line shows faint from
  * the start and each word turns solid ink when spoken. Layout is fixed from the start, so lines never reflow.
  */
-export const SaidText: React.FC<{words: string[]; at: number[]; frames: number; size: number; karaoke?: boolean}> = ({words, at, frames, size, karaoke}) => {
+export const SaidText: React.FC<{words: string[]; at: number[]; frames: number; size: number; karaoke?: boolean; color: string}> = ({words, at, frames, size, karaoke, color}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const ease = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)} as const;
 	const blockIn = karaoke ? interpolate(frame, [0, fps * 0.2], [0, 1], ease) : 1;
 	return (
-		<div style={{...bandStyle(), opacity: blockIn * fadeOut(frame, frames, fps)}}>
+		<div style={{...bandStyle(color), opacity: blockIn * fadeOut(frame, frames, fps)}}>
 			<div style={{fontSize: size, fontWeight: 800, lineHeight: 1.06, textAlign: 'center', letterSpacing: -1, maxWidth: INNER_W, textWrap: 'balance'}}>
 				{words.map((w, i) => {
 					const p = interpolate(frame, [at[i] ?? 0, (at[i] ?? 0) + fps * (karaoke ? 0.12 : 0.18)], [0, 1], ease);
-					const style: React.CSSProperties = karaoke ? {opacity: 0.35 + 0.65 * p} : {opacity: p, transform: `translateY(${(1 - p) * 10}px)`};
+					const style: React.CSSProperties = karaoke ? {opacity: 0.5 + 0.5 * p} : {opacity: p, transform: `translateY(${(1 - p) * 10}px)`};
 					return (
 						<span key={i} style={{display: 'inline-block', marginRight: i < words.length - 1 ? '0.24em' : 0, ...style}}>
 							{w}
@@ -142,12 +142,12 @@ export const fitTitle = (texts: string[]): number => {
 };
 
 /** A single big word that pops in (slight overshoot) and fades out; shares the band with the voice captions. */
-export const TitleWord: React.FC<{text: string; frames: number; size: number}> = ({text, frames, size}) => {
+export const TitleWord: React.FC<{text: string; frames: number; size: number; color: string}> = ({text, frames, size, color}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const p = spring({frame, fps, config: {damping: 11, stiffness: 160}});
 	return (
-		<div style={{...bandStyle(), opacity: Math.min(1, p * 1.5) * fadeOut(frame, frames, fps)}}>
+		<div style={{...bandStyle(color), opacity: Math.min(1, p * 1.5) * fadeOut(frame, frames, fps)}}>
 				<TitleText text={text} size={size} scale={0.6 + 0.4 * p} />
 		</div>
 	);
@@ -157,8 +157,8 @@ export const TitleText: React.FC<{text: string; size: number; scale?: number}> =
 	<div style={{fontSize: size, fontWeight: 800, lineHeight: TITLE_LINE, letterSpacing: -3, whiteSpace: 'nowrap', textAlign: 'center', transform: `scale(${scale})`}}>{text}</div>
 );
 
-/** What the player says: a speech bubble at the bottom of the safe area that pops in, tail pointing up at it. */
-export const PlayerBubble: React.FC<{text: string; frames: number; tint: Tint}> = ({text, frames, tint}) => {
+/** What the player says: a white speech bubble (the stage is the flat category colour) at the bottom of the safe area that pops in, tail pointing up at it. */
+export const PlayerBubble: React.FC<{text: string; frames: number}> = ({text, frames}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const pad = 44;
@@ -178,7 +178,7 @@ export const PlayerBubble: React.FC<{text: string; frames: number; tint: Tint}> 
 						marginLeft: -14,
 						width: 28,
 						height: 28,
-						background: tint.bg,
+						background: SURF,
 						borderRadius: 4,
 						transform: 'rotate(45deg)',
 					}}
@@ -188,8 +188,8 @@ export const PlayerBubble: React.FC<{text: string; frames: number; tint: Tint}> 
 						position: 'relative',
 						padding: `16px ${pad}px`,
 						borderRadius: 60,
-						background: tint.bg,
-						color: tint.onBg,
+						background: SURF,
+						color: INK,
 						fontSize: size,
 						fontWeight: 700,
 						whiteSpace: 'nowrap',

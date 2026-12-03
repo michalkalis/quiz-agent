@@ -95,6 +95,8 @@ enum AnalyticsEvent: Equatable {
     /// #233: the custom pack topic check before payment; `verdict` is
     /// ok / softened / blocked, or "error" when the check could not run.
     case packTopicChecked(verdict: String)
+    /// #256.6a: the host opened the custom-pack order from the together picker.
+    case packOrderOpened(source: PackOrderSource)
     /// #232: the first-launch "quiz link from a friend?" Paste button was used.
     case sharedQuizPasted(outcome: SharedQuizPasteOutcome)
     /// #236: the Home switch "Kvíz | S deťmi" changed the mode.
@@ -155,6 +157,7 @@ enum AnalyticsEvent: Equatable {
         case .questionSkipped: "question_skipped"
         case .quickAnswerTimedOut: "quick_answer_timed_out"
         case .packTopicChecked: "pack_topic_checked"
+        case .packOrderOpened: "pack_order_opened"
         case .sharedQuizPasted: "shared_quiz_pasted"
         case .familyModeChanged: "family_mode_changed"
         case .familyBandSelected: "family_band_selected"
@@ -268,6 +271,8 @@ enum AnalyticsEvent: Equatable {
             [("mode", .string(mode.rawValue)), ("kind", .string(kind.rawValue)), ("draft_sent", .bool(draftSent))]
         case let .packTopicChecked(verdict):
             [("verdict", .string(verdict))]
+        case let .packOrderOpened(source):
+            [("source", .string(source.rawValue))]
         case let .sharedQuizPasted(outcome):
             [("outcome", .string(outcome.rawValue))]
         case let .familyModeChanged(enabled):
@@ -447,6 +452,11 @@ enum QuizLeaveReason: String {
     case endWithResults = "end_with_results"
     /// Go Home from the error screen of a round.
     case errorScreen = "error_screen"
+}
+
+/// #256.6a: the screen that opened the custom-pack order.
+enum PackOrderSource: String {
+    case roomContent = "room_content"
 }
 
 enum PaywallSource: String {

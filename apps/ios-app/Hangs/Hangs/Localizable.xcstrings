@@ -5240,6 +5240,52 @@
         }
       }
     },
+    "Custom topic for this group" : {
+      "comment" : "#256.6a: first row of \"My packs\" in the together picker; opens the custom-pack order",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vlastní téma pro tuhle partu"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vlastná téma pre túto partiu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Власна тема для цієї компанії"
+          }
+        }
+      }
+    },
+    "A quiz made to order, every question checked" : {
+      "comment" : "#256.6a: subtitle of the custom-topic row in the together picker",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kvíz na míru, každou otázku ověříme"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kvíz na mieru, každú otázku overíme"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вікторина на замовлення, кожне питання перевіряємо"
+          }
+        }
+      }
+    },
     "Custom" : {
       "localizations" : {
         "cs" : {

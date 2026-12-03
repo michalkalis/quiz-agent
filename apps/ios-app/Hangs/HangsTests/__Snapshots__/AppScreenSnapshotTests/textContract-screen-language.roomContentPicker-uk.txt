@@ -12,6 +12,8 @@ Sports
 Food & Drink
 Pop Culture
 Мої набори
+Власна тема для цієї компанії
+Вікторина на замовлення, кожне питання перевіряємо
 Famous bridges of the world and the engineers who built them
 history
 Готово 5 з 30
@@ -27,5 +29,6 @@ home.category.movies-music
 home.category.sports
 home.category.food-everyday
 home.category.entertainment
+room.content.createPack
 room.content.pack.11111111-1111-1111-1111-111111111111
 room.content.pack.99999999-9999-9999-9999-999999999999

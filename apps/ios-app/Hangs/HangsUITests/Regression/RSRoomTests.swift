@@ -2,7 +2,7 @@
 //  RSRoomTests.swift
 //  HangsUITests
 //
-//  RS-28..RS-29, RS-32 — a game together (#212.3, rules #213.8) on the scripted mock room: two
+//  RS-28..RS-29, RS-32, RS-50 — a game together (#212.3, rules #213.8) on the scripted mock room: two
 //  questions (A–D, then typed), one other player. The server switch is
 //  seeded by `--app-config-multiplayer`; a guest's host is driven over the
 //  test listener. RS-41..RS-42 (#235.5): the host loses the network mid-game,
@@ -219,6 +219,37 @@ final nonisolated class RSRoomTests: XCTestCase {
         XCTAssertFalse(room.revealAnswer.exists, "RS-42: the stale reveal of question 1 is still on screen")
         XCTAssertFalse(room.waitingForHost.exists, "RS-42: the guest still waits for a host who moved on")
         RSFlow.assertAlive(app, "RS-42")
+    }
+
+    // MARK: RS-50 — The host orders a custom pack from "What we play"
+
+    // Regression guarded (#256.6a): a custom topic for the group is ordered
+    // without leaving the game. The row opens the order form over the picker;
+    // closing it lands back on the picker, not on Home or outside the game.
+    @MainActor
+    func testRS50HostOrdersACustomPackFromThePicker() {
+        let app = RSFlow.launch(["--app-config-multiplayer", "--app-config-shared-quiz"])
+        let room = RoomPage(app: app)
+
+        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-50: Together tab missing")
+        room.togetherButton.tap()
+        XCTAssertTrue(room.hostButton.waitForExistence(timeout: 5), "RS-50: Host a game missing")
+        room.hostButton.tap()
+        if room.nameField.waitForExistence(timeout: 3) {
+            room.nameField.tap()
+            room.nameField.typeText("Michal")
+            room.nameSave.tap()
+        }
+        XCTAssertTrue(room.contentRow.waitForExistence(timeout: 10), "RS-50: What we play row missing in the host lobby")
+        room.contentRow.tap()
+        XCTAssertTrue(room.createPackRow.waitForExistence(timeout: 5), "RS-50: Custom topic row missing in the picker")
+        room.createPackRow.tap()
+        XCTAssertTrue(room.orderPrompt.waitForExistence(timeout: 5), "RS-50: the order form did not open over the picker")
+        room.orderClose.tap()
+        XCTAssertTrue(room.createPackRow.waitForExistence(timeout: 5), "RS-50: closing the order form did not land back on the picker")
+        room.contentCancel.tap()
+        XCTAssertTrue(room.startButton.waitForExistence(timeout: 5), "RS-50: the lobby is gone after the picker closed")
+        RSFlow.assertAlive(app, "RS-50")
     }
 
     /// Together tab → Host → name if asked → per-question reveal → Start.

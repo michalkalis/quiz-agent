@@ -63,7 +63,7 @@ def report(kind: str, subtype: str, version: str, day: dt.date) -> list[dict] | 
     if r.status_code == 404:
         return None
     if not r.ok:  # Apple answers 500 for days it has not finished; one bad day must not sink the snapshot
-        SKIPPED.append(f"{kind} {day}: HTTP {r.status_code}")
+        SKIPPED.append(f"{kind} {day}: HTTP {r.status_code} {r.text[:160]}")
         return None
     return list(csv.DictReader(io.StringIO(gzip.decompress(r.content).decode()), delimiter="\t"))
 

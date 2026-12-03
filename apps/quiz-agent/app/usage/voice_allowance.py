@@ -17,6 +17,8 @@ Who it binds: an account with neither Trubbo Plus nor pack credits (both are
 paying players), in a session that draws on the question quota (not a pack,
 daily challenge or shared quiz). Everyone else is counted, never refused. A
 family round (#236) is never refused mid-round, like the question quota.
+On the voice-only model (#256 task 256.5b, ``usage.voice_only``) Trubbo Plus
+has a voice limit too (``plus_monthly_voice_answers``), always enforced.
 
 Refusal: 429 ``{"code": "voice_limit_reached", ...}`` before any STT is paid
 for. A build that declares the ``voice-allowance`` capability gets it as soon
@@ -43,7 +45,7 @@ from .. import app_switches
 from ..client_capabilities import VOICE_ALLOWANCE, has_capability
 from ..config import get_settings
 from ..db.models import DailyUsage, UsageCounter
-from .entitlement import account_credit_balance, account_is_entitled
+from . import voice_only as voice_only_model
 
 OLD_BUILDS_SWITCH = "voice_limit_old_builds"
 
@@ -67,13 +69,20 @@ async def voice_answers_since(
     return int(used)
 
 
-async def voice_is_limited(
-    session: AsyncSession, subject_id: str, now: datetime
-) -> bool:
-    """True for a free player: no Trubbo Plus and no pack credits left."""
-    if await account_is_entitled(session, subject_id, now=now):
-        return False
-    return await account_credit_balance(session, subject_id) <= 0
+def voice_limit_for(
+    entitled: bool, credit_balance: int, limits: dict[str, int], *, voice_only: bool
+) -> int | None:
+    """The monthly voice limit (None = not limited). Today: only a free player
+    without pack credits. On the voice-only model (#256 task 256.5b) Plus is
+    limited too (``plus_monthly_voice_answers``)."""
+    if entitled:
+        return limits["plus_monthly_voice_answers"] if voice_only else None
+    if credit_balance > 0:
+        # TODO(#256 task 256.5b, next slice): on the voice-only model a voice
+        # answer past the monthly limit spends one pack credit; until then a
+        # positive balance keeps voice unlimited, as today.
+        return None
+    return limits["free_monthly_voice_answers"]
 
 
 async def already_charged(session: AsyncSession, subject_id: str, key: str) -> bool:
@@ -153,11 +162,17 @@ async def gate_voice_answer(
     ):
         return None
     key = answer_key(session.session_id, question_id)
-    check = await tracker.check_voice_answer(session.user_id, key)
+    # #256 task 256.5b: a build on the voice-only model has a voice limit on
+    # Plus too, and is always refused at it (it explains the refusal).
+    voice_only = await voice_only_model.applies(tracker, session)
+    check = await tracker.check_voice_answer(
+        session.user_id, key, voice_only=voice_only
+    )
     if check.allowed:
         return key
     enforced = not session.age_band and (
-        has_capability(session, VOICE_ALLOWANCE)
+        voice_only
+        or has_capability(session, VOICE_ALLOWANCE)
         or await app_switches.is_on(
             get_settings(), switch_sessionmaker, OLD_BUILDS_SWITCH
         )

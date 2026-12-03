@@ -38,6 +38,7 @@ from ...serializers import (
 from ...session.manager import SessionManager
 from ...retrieval.question_retriever import QuestionRetriever
 from ...rating.feedback import FeedbackService
+from ...usage import voice_only as voice_only_model
 from ...usage.tracker import UsageTracker
 from ...usage.ai_grading_cap import bind_ai_grading
 from ...usage.caps import UsageCaps, answer_attempts
@@ -93,8 +94,15 @@ async def start_quiz(
 
             # Check usage limit (freemium). #95: custom-pack sessions are paid,
             # curated content — they bypass the free monthly quota entirely, and so
-            # does the daily challenge (#205).
-            if usage_tracker and session.user_id and not session.is_quota_exempt:
+            # does the daily challenge (#205). #256 task 256.5b: a build on the
+            # voice-only model has no question limit.
+            voice_only = await voice_only_model.applies(usage_tracker, session)
+            if (
+                usage_tracker
+                and session.user_id
+                and not session.is_quota_exempt
+                and not voice_only
+            ):
                 allowed, remaining, resets_at = await usage_tracker.check_limit(
                     session.user_id
                 )
@@ -270,7 +278,10 @@ async def start_quiz(
             session.asked_question_ids.append(question.id)
 
             if usage_tracker and session.user_id and not session.is_quota_exempt:
-                await usage_tracker.record_question(session.user_id)
+                if voice_only:
+                    await usage_tracker.count_question(session.user_id)
+                else:
+                    await usage_tracker.record_question(session.user_id)
             if asked_history:
                 await asked_history.record(session, question.id)
 

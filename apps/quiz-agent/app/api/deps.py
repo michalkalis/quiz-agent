@@ -407,6 +407,23 @@ class UsageResponse(BaseModel):
         default=None,
         description="Voice answers left this month, or null when not limited",
     )
+    # #256 task 256.5b: present only for a build on the voice-only model (no
+    # question limit, a monthly voice limit on every plan); absent otherwise.
+    voice_only: bool | None = Field(
+        default=None,
+        description="True when this build is on the voice-only limit; absent otherwise",
+    )
+    monthly_voice_limit: int | None = Field(
+        default=None,
+        description="Voice-only model: monthly voice answers (free or Plus); null = not limited",
+    )
+    monthly_voice_used: int | None = Field(
+        default=None, description="Voice-only model: voice answers this month"
+    )
+    monthly_voice_remaining: int | None = Field(
+        default=None,
+        description="Voice-only model: voice answers left this month; null = not limited",
+    )
 
 
 class QuestionAvailabilityRequest(BaseModel):

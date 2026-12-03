@@ -22,6 +22,7 @@ from ..deps import (
     require_auth_or_grace,
 )
 from ...retrieval.question_retriever import QuestionRetriever
+from ...usage import voice_only as voice_only_model
 from ...usage.tracker import UsageTracker
 from ...usage.caps import STT_TOKENS, DailyCapExceeded, UsageCaps
 from ...config import get_settings
@@ -145,7 +146,11 @@ async def get_elevenlabs_token(
 # Usage / Freemium
 
 
-@router.get("/usage/me", response_model=UsageResponse)
+# Unset = absent: the voice-only fields (#256 task 256.5b) ride only on
+# requests on that model; every other field is always set.
+@router.get(
+    "/usage/me", response_model=UsageResponse, response_model_exclude_unset=True
+)
 async def get_usage(
     subject: AuthSubject = Depends(require_auth_or_grace),
     usage_tracker: UsageTracker = Depends(get_usage_tracker),
@@ -162,7 +167,10 @@ async def get_usage(
         raise HTTPException(status_code=503, detail="Usage tracking unavailable")
     if not subject.subject_id:
         raise HTTPException(status_code=401, detail="Authentication required")
-    return await usage_tracker.get_usage(subject.subject_id)
+    return await usage_tracker.get_usage(
+        subject.subject_id,
+        voice_only=await voice_only_model.applies(usage_tracker),
+    )
 
 
 # Corpus availability (pre-flight)
@@ -240,7 +248,12 @@ async def get_question_availability(
     # the count because ``record_question`` spends the monthly allowance first,
     # then credits.
     # Custom packs never reach this probe (the client skips it for ``pack_id``).
-    if usage_tracker is not None and subject.subject_id:
+    # #256 task 256.5b: no question limit on the voice-only model.
+    if (
+        usage_tracker is not None
+        and subject.subject_id
+        and not await voice_only_model.applies(usage_tracker)
+    ):
         usage = await usage_tracker.get_usage(subject.subject_id)
         if usage["questions_limit"] is not None:
             # A refund clawback can leave the balance negative; the quota gate

@@ -43,13 +43,13 @@ CATALOG: tuple[ExtraCategory, ...] = (
         "extra-harry-potter",
         {"sk": "Harry Potter", "cs": "Harry Potter", "en": "Harry Potter"},
         starts=date(2026, 11, 22),
-        until=date(2026, 12, 22),
+        until=date(2027, 1, 31),
     ),
     ExtraCategory(
         "extra-superheroes",
         {"sk": "Superhrdinovia", "cs": "Superhrdinové", "en": "Superheroes"},
         starts=date(2026, 11, 22),
-        until=date(2026, 12, 22),
+        until=date(2027, 1, 31),
     ),
     ExtraCategory(
         "extra-techno",
@@ -58,9 +58,9 @@ CATALOG: tuple[ExtraCategory, ...] = (
             "cs": "Techno a klubová scéna",
             "en": "Techno & Club Culture",
         },
-        # Joins at the first monthly swap (founder: three at a time).
+        # Joins at the first swap (founder 2026-12-02: more categories at a time is fine).
         starts=date(2026, 12, 23),
-        until=date(2027, 1, 22),
+        until=date(2027, 1, 31),
     ),
     ExtraCategory(
         "extra-animation",
@@ -71,6 +71,33 @@ CATALOG: tuple[ExtraCategory, ...] = (
         },
         starts=date(2026, 11, 22),
         until=date(2026, 12, 22),
+    ),
+    # Second wave (founder 2026-12-02, picked from trend data: films in cinemas
+    # in December 2026, the GTA VI launch). Shown as soon as the content is live.
+    ExtraCategory(
+        "extra-video-games",
+        {"sk": "Videohry", "cs": "Videohry", "en": "Video Games"},
+        starts=date(2026, 12, 3),
+        until=date(2027, 1, 31),
+    ),
+    ExtraCategory(
+        "extra-hunger-games",
+        {"sk": "Hunger Games", "cs": "Hunger Games", "en": "Hunger Games"},
+        starts=date(2026, 12, 3),
+        until=date(2027, 1, 31),
+    ),
+    ExtraCategory(
+        "extra-dune",
+        {"sk": "Duna", "cs": "Duna", "en": "Dune"},
+        starts=date(2026, 12, 3),
+        until=date(2027, 1, 31),
+    ),
+    # Christmas special, sk and cs only (no English name hides it there).
+    ExtraCategory(
+        "extra-fairy-tales",
+        {"sk": "Filmové rozprávky", "cs": "Filmové pohádky"},
+        starts=date(2026, 12, 3),
+        until=date(2027, 1, 6),
     ),
 )
 KEYS = tuple(c.key for c in CATALOG)

@@ -1,5 +1,6 @@
 # texts
 trubbo
+Пропустити
 Хто грає?
 setup-classic
 Класична гра
@@ -16,10 +17,17 @@ setup-multiplayer
 Кожен відповідає на своєму телефоні.
 В одній кімнаті
 Навіть на відстані
+Твої відповіді й теми наборів обробляють сторонні сервіси ШІ. Продовжуючи, ти з цим погоджуєшся.
+Політика конфіденційності
+Далі
 # identifiers
 setup.root
+setup.skip
 setup.who
 setup.who.this_phone
 setup.who.kids
 setup.who.multiplayer
+setup.aiDisclosure
+setup.privacyPolicy
 setup.steps
+setup.next

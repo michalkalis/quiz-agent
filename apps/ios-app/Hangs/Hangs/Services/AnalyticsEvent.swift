@@ -15,7 +15,6 @@ import Foundation
 
 enum AnalyticsEvent: Equatable {
     case appOpened(launch: AppLaunchKind)
-    case onboardingFinished(outcome: OnboardingOutcome, step: String)
     /// `timezone` is the IANA identifier: `occurred_at` is UTC, so the local
     /// time of day a player plays at needs it (#213.1).
     /// `silentMode` (founder 2026-11-22): the quiz ran without any sound.
@@ -113,14 +112,24 @@ enum AnalyticsEvent: Equatable {
     case startSetupShown(trigger: StartSetupGate.Trigger)
     /// #253: the start setup finished with the player's picks; `pace` and
     /// `sound` are left out when the branch skipped them.
-    case startSetupCompleted(who: StartSetupFlow.Who, pace: StartSetupFlow.Pace?, sound: StartSetupFlow.Sound?)
+    /// `changed` = an answer differs from the preselected one; left out on
+    /// the first launch, where nothing is preselected.
+    case startSetupCompleted(who: StartSetupFlow.Who, pace: StartSetupFlow.Pace?, sound: StartSetupFlow.Sound?, changed: Bool?)
+    /// #253: "Skip" left the start setup; `step` = the question on screen
+    /// (who / age / pace / sound). The settings stay as they were.
+    case startSetupSkipped(step: StartSetupFlow.Step)
+    /// #253: a question of the start setup came on screen.
+    case startSetupStepViewed(step: StartSetupFlow.Step)
+    /// #253: the setup stopped or started coming by itself.
+    case startSetupAutoShowChanged(enabled: Bool, source: StartSetupAutoShowSource)
+    /// #253: the microphone was asked for outside the first launch.
+    case micPermissionAsked(source: MicPermissionSource, granted: Bool)
     /// #253: the Home "How you play" card opened its sheet.
     case homePlaySettingsOpened
 
     var name: String {
         switch self {
         case .appOpened: "app_opened"
-        case .onboardingFinished: "onboarding_finished"
         case .quizContext: "quiz_context"
         case .quizAbandoned: "quiz_abandoned"
         case .answerSubmitted: "answer_submitted"
@@ -163,6 +172,10 @@ enum AnalyticsEvent: Equatable {
         case .extraCategoryQuizStarted: "extra_category_quiz_started"
         case .startSetupShown: "start_setup_shown"
         case .startSetupCompleted: "start_setup_completed"
+        case .startSetupSkipped: "start_setup_skipped"
+        case .startSetupStepViewed: "start_setup_step_viewed"
+        case .startSetupAutoShowChanged: "start_setup_auto_show_changed"
+        case .micPermissionAsked: "mic_permission_asked"
         case .homePlaySettingsOpened: "home_play_settings_opened"
         }
     }
@@ -172,8 +185,6 @@ enum AnalyticsEvent: Equatable {
         let pairs: [(String, AnalyticsValue?)] = switch self {
         case let .appOpened(launch):
             [("launch", .string(launch.rawValue))]
-        case let .onboardingFinished(outcome, step):
-            [("outcome", .string(outcome.rawValue)), ("step", .string(step))]
         case let .quizContext(audioRoute, voiceCommandsEnabled, entryPoint, timezone, quickGame, silentMode):
             [
                 ("audio_route", .string(audioRoute.rawValue)),
@@ -282,8 +293,19 @@ enum AnalyticsEvent: Equatable {
             [("setting", .string(setting.rawValue)), ("value", .string(value)), ("surface", .string(surface.rawValue))]
         case let .startSetupShown(trigger):
             [("trigger", .string(trigger.rawValue))]
-        case let .startSetupCompleted(who, pace, sound):
-            [("who", .string(who.rawValue)), ("pace", pace.map { .string($0.rawValue) }), ("sound", sound.map { .string($0.rawValue) })]
+        case let .startSetupCompleted(who, pace, sound, changed):
+            [
+                ("who", .string(who.rawValue)),
+                ("pace", pace.map { .string($0.rawValue) }),
+                ("sound", sound.map { .string($0.rawValue) }),
+                ("changed", changed.map { .bool($0) }),
+            ]
+        case let .startSetupSkipped(step), let .startSetupStepViewed(step):
+            [("step", .string(step.rawValue))]
+        case let .startSetupAutoShowChanged(enabled, source):
+            [("enabled", .bool(enabled)), ("source", .string(source.rawValue))]
+        case let .micPermissionAsked(source, granted):
+            [("source", .string(source.rawValue)), ("granted", .bool(granted))]
         }
         return pairs.reduce(into: [:]) { result, pair in
             if let value = pair.1 { result[pair.0] = value }
@@ -349,24 +371,25 @@ enum AppLaunchKind: String {
     case foreground
 }
 
-/// #237: the onboarding is Microphone → Voice commands. `mic_granted` and
-/// `skipped` belong to the older three-page flow (builds before #237).
-enum OnboardingOutcome: String {
-    /// The mic was refused; the player left from the denied page.
-    case micDenied = "mic_denied"
-    /// "Maybe later" on the microphone page — the mic stays undecided.
-    case micLater = "mic_later"
-    /// Mic allowed, then "Turn on commands" (whatever iOS answered — see
-    /// `voice_commands_turned_on`).
-    case commandsOn = "commands_on"
-    /// Mic allowed, then "Not now" on the commands page.
-    case commandsLater = "commands_later"
+/// #237: where the player turned voice commands on. `onboarding` belongs
+/// to builds before #253 made the start setup the first launch.
+enum VoiceCommandsSource: String {
+    case listenBar = "listen_bar"
 }
 
-/// #237: where the player turned voice commands on.
-enum VoiceCommandsSource: String {
-    case onboarding
-    case listenBar = "listen_bar"
+/// #253: where the microphone was asked for, now that the first launch
+/// does not ask (founder 2026-12-02).
+enum MicPermissionSource: String {
+    /// "Audio mode: on" in the start setup.
+    case setup
+    /// The first voice quiz, when the setup was skipped or answered "off".
+    case quizStart = "quiz_start"
+}
+
+/// #253: what turned the start setup's coming by itself on or off.
+enum StartSetupAutoShowSource: String {
+    case neverAgain = "never_again"
+    case sameChoices = "same_choices"
 }
 
 /// #237: what iOS answered the speech-recognition request.

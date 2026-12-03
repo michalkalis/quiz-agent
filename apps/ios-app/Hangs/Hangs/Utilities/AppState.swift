@@ -83,6 +83,7 @@ final class AppState: ObservableObject {
     private(set) lazy var startSetup = StartSetupGate(
         store: persistenceStore,
         analytics: analytics,
+        audio: audioService,
         isEnabled: Self.startSetupEnabled
     )
 

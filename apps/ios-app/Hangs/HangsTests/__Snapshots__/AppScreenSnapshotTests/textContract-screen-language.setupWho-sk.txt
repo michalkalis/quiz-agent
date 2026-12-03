@@ -1,5 +1,6 @@
 # texts
 trubbo
+Preskočiť
 Kto hrá?
 setup-classic
 Klasická hra
@@ -16,10 +17,17 @@ Multiplayer
 Každý odpovedá na svojom telefóne.
 V jednej izbe
 Aj na diaľku
+Tvoje odpovede a témy balíkov spracúvajú externé AI služby. Pokračovaním s tým súhlasíš.
+Zásady ochrany súkromia
+Ďalej
 # identifiers
 setup.root
+setup.skip
 setup.who
 setup.who.this_phone
 setup.who.kids
 setup.who.multiplayer
+setup.aiDisclosure
+setup.privacyPolicy
 setup.steps
+setup.next

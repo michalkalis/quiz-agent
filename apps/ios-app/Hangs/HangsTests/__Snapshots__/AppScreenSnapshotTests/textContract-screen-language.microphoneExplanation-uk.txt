@@ -1,0 +1,8 @@
+# texts
+Мікрофон
+Trubbo потрібен доступ до мікрофона, щоб чути твої голосові відповіді. Відповіді можеш і писати.
+Дозволь мікрофон
+# identifiers
+micExplanation.root
+micExplanation.note
+micExplanation.allow

@@ -3,39 +3,75 @@
 //  Hangs
 //
 //  #253 — the start setup before Home (founder 2026-11-29/30, reworked
-//  2026-12-01, see docs/issues/issue-253-start-setup-and-quick-timing.md):
-//  one question per screen, nothing picked in advance, no close and no skip.
-//  A tap on an answer slides to the next question (the last one finishes);
-//  a swipe goes back, and forward only to a question already reached.
+//  2026-12-01 and 2026-12-02, see docs/issues/issue-253-start-setup-and-quick-timing.md):
+//  one question per screen. "Skip" at the top right leaves it on any
+//  question with the settings as they were; the button at the bottom moves
+//  on ("Next", on the last question "Done"), as does a tap on an answer.
+//  The first launch starts with nothing picked and carries the AI services
+//  disclosure; a returning player finds the answers that play now picked.
+//  "Audio mode: on" with the microphone never asked for shows the app's
+//  explanation first; only "Allow Microphone" under it raises iOS's prompt
+//  (founder 2026-12-03).
+//  A swipe goes back, and forward only to a question already reached.
 //  VoiceOver goes back through the question's "Back" action.
 //
 
 import SwiftUI
 
 struct StartSetupView: View {
+    /// What the setup hands back to its host.
+    struct Actions {
+        var skip: (StartSetupFlow.Step) -> Void
+        var finish: (StartSetupFlow.Picks) -> Void
+        var stepViewed: (StartSetupFlow.Step) -> Void
+        /// The first launch's first question was left: the disclosure on it is accepted.
+        var disclosureAccepted: () -> Void
+        var requestMicrophone: () async -> Bool
+
+        /// Does nothing: previews and snapshots.
+        static let inert = Actions(skip: { _ in }, finish: { _ in }, stepViewed: { _ in }, disclosureAccepted: {}) { true }
+    }
+
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var flow: StartSetupFlow
+    @State private var microphone: StartSetupMicrophone
 
     /// The answers "Who's playing?" offers now; they can change while the
     /// setup is up (the family topics and the server switches load late).
     let whoOptions: [StartSetupFlow.Who]
-    let onFinish: (StartSetupFlow.Picks) -> Void
+    /// The first launch: the setup is the onboarding.
+    let isFirstLaunch: Bool
+    let actions: Actions
 
     init(
         whoOptions: [StartSetupFlow.Who],
         flow: StartSetupFlow = StartSetupFlow(),
-        onFinish: @escaping (StartSetupFlow.Picks) -> Void
+        isFirstLaunch: Bool = false,
+        asksMicrophone: Bool = false,
+        microphoneRefused: Bool = false,
+        actions: Actions
     ) {
         var initial = flow
         initial.whoOptions = whoOptions
         _flow = State(initialValue: initial)
+        _microphone = State(initialValue: StartSetupMicrophone(neverAsked: asksMicrophone, refused: microphoneRefused))
         self.whoOptions = whoOptions
-        self.onFinish = onFinish
+        self.isFirstLaunch = isFirstLaunch
+        self.actions = actions
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            HangsBrandRow()
+            // The setup has no navigation bar; its top bar is the brand row,
+            // so "Skip" is a plain system text action at its trailing end.
+            HangsBrandRow {
+                Button("Skip", action: skip)
+                    .foregroundStyle(Theme.Hangs.Colors.ink)
+                    .frame(minHeight: 44)
+                    .contentShape(.rect)
+                    .disabled(microphone.phase == .asking)
+                    .accessibilityIdentifier("setup.skip")
+            }
             // The pager holds only the reachable questions, so a swipe can go
             // back to any of them and never past one without an answer.
             TabView(selection: Binding(get: { flow.step }, set: show)) {
@@ -51,14 +87,31 @@ struct StartSetupView: View {
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            pageDots
+            StartSetupBottomBar(
+                note: note,
+                pageCount: flow.steps.count,
+                currentPage: flow.stepIndex,
+                isLastStep: flow.isLastStep,
+                asksMicrophone: microphone.buttonAsks(flow.sound),
+                canGoNext: flow.canGoNext,
+                isAskingMicrophone: microphone.phase == .asking,
+                onNext: goNext
+            )
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.Hangs.Colors.bg.ignoresSafeArea())
         .onChange(of: whoOptions) { _, options in flow.whoOptions = options }
+        .onChange(of: flow.step, initial: true) { old, new in stepChanged(from: old, to: new) }
         // A container of its own, so the id does not cover the rows' ids.
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("setup.root")
+    }
+
+    private var note: StartSetupBottomBar.Note? {
+        if isFirstLaunch, flow.stepIndex == 0 { return .aiDisclosure }
+        guard flow.step == .sound else { return nil }
+        if microphone.phase == .refused { return .microphoneOff }
+        return microphone.explains(flow.sound) ? .microphone : nil
     }
 
     @ViewBuilder
@@ -127,7 +180,7 @@ struct StartSetupView: View {
                 tags: [.inTheCar, .whileCooking, .onAWalk],
                 image: Image(.setupVoice),
                 isSelected: flow.sound == .voice
-            ) { move { $0.pick(StartSetupFlow.Sound.voice) } }
+            ) { pick(.voice) }
                 .accessibilityIdentifier("setup.sound.voice")
             StartSetupOptionRow(
                 title: "Audio mode: off",
@@ -135,7 +188,7 @@ struct StartSetupView: View {
                 tags: [.onPublicTransport, .whenOthersSleep],
                 image: Image(.setupQuiet),
                 isSelected: flow.sound == .quiet
-            ) { move { $0.pick(StartSetupFlow.Sound.quiet) } }
+            ) { pick(.quiet) }
                 .accessibilityIdentifier("setup.sound.quiet")
         }
     }
@@ -165,20 +218,6 @@ struct StartSetupView: View {
         .accessibilityIdentifier(identifier)
     }
 
-    @ViewBuilder
-    private var pageDots: some View {
-        if flow.steps.count > 1 {
-            HangsPageIndicator(
-                pageCount: flow.steps.count,
-                currentPage: flow.stepIndex,
-                activeColor: Theme.Hangs.Colors.ink,
-                inactiveColor: Theme.Hangs.Colors.track
-            )
-            .accessibilityIdentifier("setup.steps")
-            .padding(.vertical, Theme.Hangs.Spacing.md)
-        }
-    }
-
     /// The pager slides to a new page; with Reduce Motion it just changes.
     private var stepAnimation: Animation? {
         reduceMotion ? nil : .easeInOut(duration: 0.3)
@@ -189,11 +228,51 @@ struct StartSetupView: View {
         var next = flow
         let picks = change(&next)
         withAnimation(stepAnimation) { flow = next }
-        if let picks { onFinish(picks) }
+        if let picks { actions.finish(picks) }
+    }
+
+    /// "Audio mode: on" with the microphone never asked for stays on the
+    /// question with the explanation; the button under it asks.
+    private func pick(_ sound: StartSetupFlow.Sound) {
+        if microphone.tapMovesOn(sound) {
+            move { $0.pick(sound) }
+        } else {
+            flow.select(sound)
+        }
+    }
+
+    private func goNext() {
+        if flow.step == .sound, microphone.buttonAsks(flow.sound) {
+            Task { await askMicrophone() }
+        } else {
+            move { $0.next() }
+        }
+    }
+
+    /// Allowed: the setup finishes with audio on. Refused: audio off, the
+    /// way to Settings, and "Done" finishes; the quiz can be played by typing.
+    private func askMicrophone() async {
+        microphone.startAsking()
+        let granted = await actions.requestMicrophone()
+        microphone.answered(granted: granted)
+        if granted {
+            move { $0.next() }
+        } else {
+            withAnimation(stepAnimation) { flow.select(.quiet) }
+        }
+    }
+
+    private func stepChanged(from old: StartSetupFlow.Step, to new: StartSetupFlow.Step) {
+        actions.stepViewed(new)
+        if isFirstLaunch, old != new, old == flow.steps.first { actions.disclosureAccepted() }
     }
 
     private func show(_ step: StartSetupFlow.Step) {
         flow.show(step)
+    }
+
+    private func skip() {
+        actions.skip(flow.step)
     }
 
     /// VoiceOver's way back (the swipe is the pager's own).
@@ -202,43 +281,8 @@ struct StartSetupView: View {
     }
 }
 
-private extension StartSetupFlow.Who {
-    var title: LocalizedStringKey {
-        switch self {
-        case .thisPhone: "Classic game"
-        case .kids: "With kids"
-        case .multiplayer: "Multiplayer"
-        }
-    }
-
-    var detail: LocalizedStringKey {
-        switch self {
-        case .thisPhone: "One phone for you or the whole group."
-        case .kids: "Easier questions and topics kids enjoy."
-        case .multiplayer: "Everyone answers on their own phone."
-        }
-    }
-
-    var image: Image {
-        switch self {
-        case .thisPhone: Image(.setupClassic)
-        case .kids: Image(.setupKids)
-        case .multiplayer: Image(.setupMultiplayer)
-        }
-    }
-
-    /// When it fits (founder 2026-12-01).
-    var tags: [StartSetupTag] {
-        switch self {
-        case .thisPhone: [.inTheCar, .withFriendsAtTheTable]
-        case .kids: [.onTheCouch, .inTheCar]
-        case .multiplayer: [.inOneRoom, .fromAfar]
-        }
-    }
-}
-
 #if DEBUG
     #Preview {
-        StartSetupView(whoOptions: StartSetupFlow.Who.allCases) { _ in }
+        StartSetupView(whoOptions: StartSetupFlow.Who.allCases, isFirstLaunch: true, actions: .inert)
     }
 #endif

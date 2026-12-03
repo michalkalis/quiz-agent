@@ -163,10 +163,10 @@ final class MockPersistenceStore: PersistenceStoreProtocol {
         startSetupCompletedAt = date
     }
 
-    var lastBackgroundAt: Date?
+    var startSetupMemory = StartSetupMemory()
 
-    func setLastBackgroundAt(_ date: Date?) {
-        lastBackgroundAt = date
+    func setStartSetupMemory(_ memory: StartSetupMemory) {
+        startSetupMemory = memory
     }
 }
 #endif

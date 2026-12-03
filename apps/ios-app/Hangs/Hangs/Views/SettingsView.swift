@@ -28,8 +28,8 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
 
     /// Called when the user taps "Replay intro". Caller is responsible for
-    /// presenting the onboarding flow; this view only fires the callback.
-    /// Wired to `OnboardingViewModel.startOnboarding()` — must not clear
+    /// presenting the intro; this view only fires the callback. Since #253 the
+    /// intro is the start setup (`StartSetupGate.showAgain()`) — must not clear
     /// `hasCompletedOnboarding` (52.5 founder decision, tested in 52.9 suite).
     var onReplayOnboarding: (() -> Void)? = nil
 

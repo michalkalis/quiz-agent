@@ -288,11 +288,22 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     "extra_category_quiz_started": frozenset({"category"}),
     # action = other_topic | home, on the end-of-round screen of a band round.
     "family_round_end_action": frozenset({"action"}),
-    # #253: the start setup before Home. trigger = first | away | new_day;
-    # who = this_phone | kids | multiplayer, pace = fast | explained, sound =
-    # voice | quiet (pace and sound left out when the branch skipped them).
+    # #253: the start setup before Home. trigger = first | update | new_day |
+    # manual (away on builds before 2026-12-02); who = this_phone | kids |
+    # multiplayer, pace = fast | explained, sound = voice | quiet (pace and
+    # sound left out when the branch skipped them); changed = an answer
+    # differs from the preselected one (left out on the first launch).
     "start_setup_shown": frozenset({"trigger"}),
-    "start_setup_completed": frozenset({"who", "pace", "sound"}),
+    "start_setup_completed": frozenset({"who", "pace", "sound", "changed"}),
+    # step = who | age | pace | sound.
+    "start_setup_skipped": frozenset({"step"}),
+    "start_setup_step_viewed": frozenset({"step"}),
+    # source = never_again | same_choices (home_switch was a preview-only
+    # Home switch, removed before release, founder 2026-12-03).
+    "start_setup_auto_show_changed": frozenset({"enabled", "source"}),
+    # #253: the microphone asked for when needed, not on the first launch.
+    # source = setup | quiz_start.
+    "mic_permission_asked": frozenset({"source", "granted"}),
     # #253: the Home "How you play" card opened its sheet.
     "home_play_settings_opened": frozenset(),
     "voice_experiment_guard": frozenset(

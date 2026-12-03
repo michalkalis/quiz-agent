@@ -16,9 +16,6 @@ extension AppScreen {
     func makeFlow() async -> AnyView {
         switch self {
         case .settings: Self.settings()
-        case .onboardingPermission: await Self.onboarding(micAnswer: nil)
-        case .onboardingCommands: await Self.onboarding(micAnswer: true)
-        case .onboardingDenied: await Self.onboarding(micAnswer: false)
         case .signInIdle: Self.signIn(.idle)
         case .signInSigningIn: Self.signIn(.signingIn)
         case .signInFailed: Self.signIn(.failed)
@@ -54,7 +51,8 @@ extension AppScreen {
             await makeFamily()
         case .homeSilent, .questionSilent, .questionSilentMCQ:
             makeSilent()
-        case .setupWho, .setupPace, .setupSound, .setupKidsAge, .setupKidsSound, .homePlayStyleSheet, .homePlayStyleSheetKids:
+        case .setupWho, .setupPace, .setupSound, .setupKidsAge, .setupKidsSound, .homePlayStyleSheet, .homePlayStyleSheetKids,
+             .setupReturning, .setupMicNote, .setupMicOff, .microphoneExplanation:
             await makeStartSetup()
         default: preconditionFailure("\(self) is built in AppScreen+Quiz")
         }
@@ -75,18 +73,6 @@ extension AppScreen {
             .environmentObject(appState)
             .environmentObject(NavigationModel())
         )
-    }
-
-    // MARK: Onboarding
-
-    /// #237: the microphone page (`micAnswer` nil), or the page the mic
-    /// answer leads to — commands when allowed, the denied page when not.
-    private static func onboarding(micAnswer: Bool?) async -> AnyView {
-        let audio = MockAudioService()
-        audio.micPermissionResult = micAnswer ?? true
-        let vm = OnboardingViewModel(audioService: audio, persistenceStore: MockPersistenceStore(), enableCommands: {})
-        if micAnswer != nil { await vm.requestMicPermission() }
-        return AnyView(OnboardingView(viewModel: vm))
     }
 
     // MARK: Contextual sign-in

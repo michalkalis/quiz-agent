@@ -100,18 +100,20 @@ Dôsledok: zastavenie hry spolu s ponukou (prvá stránka) odpadá. Hra spolu sa
 
 Výnimky ostávajú (vlastné balíky, zdieľaný kvíz, denná výzva, rodinné kolá bez prerušenia). Odmena z dennej výzvy sa mení z „otázok navyše dnes“ na „hlasové odpovede navyše dnes“ (predpoklad, potvrdiť s founderom).
 
-#### Postup
+#### Postup (po nezávislej kontrole návrhu 2026-12-03)
 
-Všetko nové správanie servera je za jedným prepínačom `voice_only_limit` (predvolene vypnutý), aby sa dalo zapnúť naraz a vrátiť bez nasadenia.
+Prvý návrh (jeden prepínač pre všetkých a hlasové čísla v starých poliach „otázky“ pre staršie buildy) kontrola zamietla: stav hráča sa pýta mimo hry, kde server nevie, aký build sa pýta; vydaná 1.3 si mikrofón zamyká sama podľa hlasových polí, takže by majiteľ kreditov nemohol kredit minúť hlasom; a verzia 1.2 by ostala úplne bez limitu. Preto jednoduchšie:
 
-- **256.5a Server: model len na hlas.** Pri zapnutom prepínači: kontrola a spotreba celkového limitu sa preskočí (hra sám, hra spolu, zisťovanie dostupnosti); hlasový strop platí aj pre Plus (nový prepínač `plus_monthly_voice_answers`, predvolene 1 000); hlasová odpoveď nad mesačný počet minie jeden kredit (rovnaký kľúč ako dnes, takže opakované odoslanie neminie dvakrát); denný bonus sa pripočíta k dnešnému hlasovému počtu. Stav pre appku: nové nepovinné polia v hlasových jednotkách (zostatok vrátane kreditov a bonusu).
-- **Staršie buildy (1.3 a testovacie do b96)** nové polia nepoznajú. Dostanú v starých poliach „otázky“ hlasové čísla (limit 100, zostatok podľa hlasu), takže Úvod ukáže zmysluplný počet namiesto „100 000“. Odmietnutie pre celkový limit už nepríde, hlasové odmietnutie poznajú. Rozlíšenie cez schopnosť klienta, ako pri hlasovom strope.
-- **256.5b Server: hra spolu.** Otázky hry spolu sa nerátajú a hra pre limit nekončí. Hlasová odpoveď hostiteľa prejde hlasovým stropom; pri vyčerpaní hostiteľ odpovedá písaním alebo ťuknutím. Pred zapnutím overiť, ako sa vydaná 1.3 v miestnosti správa pri hlasovom odmietnutí; ak zle, platí to len pre buildy s novou schopnosťou.
-- **256.5c Appka (ďalšia verzia).** Úvod, Nastavenia, ponuka Plus, balík 100, koniec kola, denná výzva a texty hry spolu hovoria o hlasových odpovediach; riadok s hlasom vidí aj Plus. Návrh textov a obrazoviek pôjde founderovi na stránku pred stavbou.
-- **256.5d Zapnutie.** `free_monthly_voice_answers=100` a `voice_only_limit=true` naraz, po nasadení 256.5a a 256.5b; overenie na vydanej 1.3 a na testovacej verzii. Meranie: udalosť o celkovom limite utíchne, hlasová ostáva.
+**Starší build ostáva na dnešných pravidlách, nový model dostane až nová verzia appky.** Žiadne prekladanie čísel.
+
+- **256.5a Hneď, len prepínačmi (pre vydané verzie):** `free_monthly_voice_answers` 30 → 100 a `free_monthly_questions` 150 → 500 (návrh; potvrdiť s founderom). Vydaná 1.3 potom ukazuje „ešte N z 500 otázok zadarmo“ a „Hlasom: ešte N z 100“, čo je pravdivé a blízko rozhodnutiu. Hra spolu sa pri 500 otázkach hostiteľa prakticky nezastaví.
+- **256.5b Server: model len na hlas pre nové buildy.** Nový model sa vyberá pri každej požiadavke podľa verzie appky v hlavičke, ktorú appka posiela vždy (aj pri otázke na stav hráča), a je za prepínačom `voice_only_limit`. Pre nový build: kontrola celkového limitu sa preskočí (hra sám, hra spolu, dostupnosť), ale podané otázky sa ďalej počítajú (dáta a čistý návrat späť); hlasový strop platí aj pre Plus (`plus_monthly_voice_answers`, predvolene 1 000); hlasová odpoveď nad mesačný počet minie jeden kredit, pričom záznam o minutí je v knihe kreditov jedinečný na odpoveď (opakované odoslanie ani po dennom čistení počítadiel neminie druhý); denný bonus sa pripočíta k dnešnému hlasovému počtu. Stav pre appku v nových nepovinných poliach v hlasových jednotkách (zostatok vrátane kreditov a bonusu).
+- **256.5c Server: hra spolu pre nové buildy.** Keď je hostiteľ na novom builde: otázky sa mu nerátajú a hra pre limit nekončí; hlasová odpoveď prejde hlasovým stropom len vtedy, keď odpovedá sám hostiteľ (odpoveď hosťa hostiteľa nikdy nezaťaží). Vydaná 1.3 hlasové odmietnutie v miestnosti zvláda prepnutím na písanie.
+- **256.5d Appka (ďalšia verzia).** Úvod, Nastavenia, ponuka Plus, balík 100, koniec kola, denná výzva a texty hry spolu hovoria o hlasových odpovediach; riadok s hlasom vidí aj Plus. Návrh textov a obrazoviek pôjde founderovi na stránku pred stavbou.
+- **256.5e Zapnutie.** `voice_only_limit` po nasadení servera, ešte pred vydaním novej verzie (nikoho sa netýka, kým nemá nový build). Návrat späť = vypnúť tento jeden prepínač; minuté kredity sa nevracajú (odpovede boli doručené).
 - **Cena balíka 100:** 1,99 € cez krok cien v App Store Connect (PR #1101), nezávisle od zvyšku.
 
-Riziká: hráč so staršou verziou číta „otázky“, hoci ide o hlas (dočasne, do novej verzie); kto má kredity, mal doteraz hlas bez limitu a po zmene ich míňa po jednom (kredity však už nemíňa na otázky bez hlasu); knižnica je konečná a bez celkového limitu sa minie skôr (pravidlo o primeranom používaní ostáva).
+Riziká: hráči na staršej verzii majú do aktualizácie celkový limit (500) a hru spolu z limitu hostiteľa; majiteľ kreditov má na staršej verzii hlas bez limitu ako dnes a na novej míňa kredit po jednej hlasovej odpovedi (kredity však už nemíňa na otázky bez hlasu); knižnica je konečná a s vyšším limitom sa minie skôr (pravidlo o primeranom používaní ostáva).
 
 ### 256.6 Vlastný balík pre partiu
 

@@ -1,6 +1,6 @@
 # #256 — Odlíšenie od AI asistentov: hra spolu, viditeľné overenie, pamäť otázok
 
-**Triage:** enhancement · ready-for-agent (256.1–256.3); 256.4–256.6 čakajú na foundera
+**Triage:** enhancement · ready-for-agent
 **Founder:** 2026-12-03 (session quiz-agent-eb, dve stránky /decide)
 **Súvisí:** [#212 — Hra spolu](issue-212-multiplayer-same-room.md) · [#217 — Verejné vydanie v App Store](issue-217-app-store-launch.md) · [#229 — audit vyhľadávania a duplicít](issue-229-vector-search-dedup-audit.md) · [#238 — kontroly kvality otázok](issue-238-question-qa-gates.md) · [#182 — hranie balíka po dávkach](issue-182-incremental-pack-play.md) · rešerš [ai-assistants-quiz-competition-2026-11-07](../research/ai-assistants-quiz-competition-2026-11-07.md)
 
@@ -16,8 +16,8 @@ Obava foundera: prečo platiť za Trubbo, keď kvíz na ľubovoľnú tému sprav
 
 | Téma | Rozhodnutie |
 |---|---|
-| Hra spolu vo verejnej verzii | Áno. Kedy presne (hneď prepínačom alebo až so zastavením hry) čaká na druhú stránku. |
-| Zarábanie na hre spolu | Žiadny nový nákup. Otázky z limitu hostiteľa (M1 z #212 platí). Keď dôjdu, hra sa zastaví a ponúkne nákup, neskončí. Veľkosť partie, doplnky len pre Plus, „večer pre partiu“: až keď budú čísla. |
+| Hra spolu vo verejnej verzii | Áno, hneď ako je 1.3 vonku. |
+| Zarábanie na hre spolu | Žiadny nový nákup. Otázky z limitu hostiteľa (M1 z #212 platí). Zastavenie hry s ponukou odpadlo druhým rozhodnutím (256.5). Veľkosť partie, doplnky len pre Plus, „večer pre partiu“: až keď budú čísla. |
 | Nákupy | „Už teraz ich je možno príliš veľa, takže určite nič nepridávať.“ |
 | Zdôrazniť | Overenie viditeľné v hre + jedno tvrdenie o overovaní všade. App Store vedený hrou spolu „možno až časom“. Séria na sociálne siete o chybách AI: nie. |
 | Vlastný balík | Ostáva. Ponúknuť „pre partiu“ pri zakladaní hry spolu, umiestnenie čaká na druhú stránku. |
@@ -62,20 +62,35 @@ Server si pre každého hráča pamätá otázky, ktoré mu podal, a pri výbere
 - Obrazovka hotového balíka ukáže jednu vetu s číslami, až keď je balík celý. Bez čísel (staršie objednávky) sa veta neukáže.
 - Hotovo, keď: test na počty pri bežnom a pri neúplnom behu; textová snímka obrazovky.
 
-### 256.4 Zapnúť hru spolu vo verejnej verzii — čaká na foundera (kedy)
+### 256.4 Zapnúť hru spolu vo verejnej verzii
 
-Pred prepnutím overiť v App Store Connect, že 1.3 je schválená a vonku. Potom prepínač podľa `docs/setup/app-switches.md` a kontrola na verejnej verzii.
+Founder 12-03: hneď, ako je 1.3 vonku. Audit App Store Connect z 2026-12-03 09:24: 1.3 je `READY_FOR_SALE`. Ostáva prepnúť `multiplayer_enabled_app_store` podľa `docs/setup/app-switches.md` a overiť cez `/app-config`.
 
-### 256.5 Limit bez nehlasových otázok a zastavenie hry spolu s ponukou — čaká na foundera
+### 256.5 Limit len na hlas
 
-Otvorené na druhej stránke: čo sa ráta pri hre sám, čo hostiteľovi v hre spolu, koľko zadarmo, balík 100 otázok. Zastavenie hry s ponukou je nová práca na serveri aj v appke (nový stav hry, pokračovanie po nákupe, čo vidia hostia) a dostane vlastný návrh obrazovky.
+Rozhodnutia foundera 12-03 (druhá stránka):
 
-### 256.6 Vlastný balík pre partiu — čaká na foundera (umiestnenie)
+| Téma | Rozhodnutie |
+|---|---|
+| Hra sám | Bez hlasu neobmedzene, limit len na hlasové odpovede. „Na začiatku všetko neobmedzene“ možno časom. |
+| Zadarmo | 100 hlasových odpovedí mesačne. |
+| Plus, balík 100 | Pridávajú hlasové odpovede (Plus 1 000 mesačne, balík 100). |
+| Hra spolu | Rátajú sa len hlasové odpovede hostiteľa: „bolo by fajn podporovať hru spolu“. Otázky hry spolu sa nerátajú nikomu. |
+| Balík 100 otázok | Cena 1,99 € (z 2,99 €). |
 
-Tri návrhy vstupu na druhej stránke. Treba dorobiť: objednávka priamo zo zakladania hry spolu a štart hry spolu po prvej dávke otázok (dnes len hotový balík).
+Dôsledok: zastavenie hry spolu s ponukou (prvá stránka) odpadá. Hra spolu sa pre limit nezastaví; hostiteľ bez hlasových odpovedí odpovedá ťuknutím alebo písaním ako pri hre sám.
+
+Postup určí rešerš (čo ide prepínačmi pre vydanú 1.3, čo potrebuje zmenu servera a čo novú verziu appky kvôli textom „otázky“ → „hlasové odpovede“).
+
+### 256.6 Vlastný balík pre partiu
+
+Founder 12-03: riadok „Vlastná téma pre túto partiu“ ako prvý v Mojich balíkoch v „Čo hráme“ (variant A). Otvorí dnešnú objednávku balíka.
+
+- 256.6a Riadok a objednávka zo zakladania hry spolu; po objednaní sa balík v zozname objaví a po dokončení sa dá vybrať (dnešné správanie).
+- 256.6b Štart hry spolu po prvej dávke otázok (dnes len hotový balík): server aj appka.
 
 ## Mimo rozsahu
 
-- Nové platené položky, obmedzenie veľkosti partie, doplnky len pre Plus.
+- Nové platené položky, obmedzenie veľkosti partie, doplnky len pre Plus, zastavenie hry spolu s ponukou.
 - App Store obrázky vedené hrou spolu (možno neskôr).
 - Nález z #229, že každý nový hráč začína tými istými 50 otázkami: patrí do #229.

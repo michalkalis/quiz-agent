@@ -190,6 +190,7 @@ struct ResultView: View {
                 )
                 ResultMetaRow(
                     sourceDomain: sourceDomain,
+                    sourceVerified: (viewModel.resultQuestion ?? viewModel.currentQuestion)?.factChecked == true,
                     crowd: isRecap ? nil : viewModel.resultCrowd,
                     reviewBadge: reviewBadge,
                     reviewNote: reviewNote,

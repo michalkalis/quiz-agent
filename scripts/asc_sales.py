@@ -23,6 +23,7 @@ BASE = "https://api.appstoreconnect.apple.com/v1"
 BUNDLE_ID = os.environ.get("ASC_AUDIT_BUNDLE_ID", "com.missinghue.hangs")
 DAYS = int(os.environ.get("ASC_SALES_DAYS", "30"))
 VENDOR = os.environ.get("ASC_VENDOR_NUMBER", "").strip()
+SKIPPED: list[str] = []
 
 # Apple product type identifiers (Sales and Trends reference)
 UPDATES = {"7", "7F", "7T", "F7"}
@@ -49,7 +50,7 @@ def get(path: str, **params) -> dict:
 
 
 def report(kind: str, subtype: str, version: str, day: dt.date) -> list[dict] | None:
-    """One daily report as rows, or None when Apple has none for that day (404) or refuses."""
+    """One daily report as rows, or None when Apple has none for that day (404) or fails on it (noted in SKIPPED)."""
     params = {
         "filter[frequency]": "DAILY",
         "filter[reportType]": kind,
@@ -61,8 +62,9 @@ def report(kind: str, subtype: str, version: str, day: dt.date) -> list[dict] | 
     r = requests.get(BASE + "/salesReports", headers={**HEADERS, "Accept": "application/a-gzip"}, params=params, timeout=60)
     if r.status_code == 404:
         return None
-    if not r.ok:
-        raise SystemExit(f"salesReports {kind} {day}: HTTP {r.status_code} {r.text[:300]}")
+    if not r.ok:  # Apple answers 500 for days it has not finished; one bad day must not sink the snapshot
+        SKIPPED.append(f"{kind} {day}: HTTP {r.status_code}")
+        return None
     return list(csv.DictReader(io.StringIO(gzip.decompress(r.content).decode()), delimiter="\t"))
 
 
@@ -121,6 +123,9 @@ def main() -> int:
             if p := num(row.get("Developer Proceeds")) * units:
                 proceeds[row.get("Currency of Proceeds", "?")] += p
         days[day.isoformat()] = {**{k: int(v) for k, v in totals.items()}, "proceeds": {k: round(v, 2) for k, v in proceeds.items()}}
+    if not days:
+        print("no sales report for any day:", SKIPPED[:5])
+        return 1
     out["daily"] = days
     out["countries"] = {c: {k: int(v) for k, v in t.items()} for c, t in sorted(countries.items(), key=lambda kv: -kv[1]["downloads"])}
 
@@ -139,6 +144,7 @@ def main() -> int:
         out["subscriptions"] = {"date": day.isoformat(), **{k: int(v) for k, v in subs.items() if v}}
         break
 
+    out["skipped"] = SKIPPED
     print("=== ASC SALES REPORT ===")
     print(json.dumps(out, indent=1, ensure_ascii=False))
     return 0

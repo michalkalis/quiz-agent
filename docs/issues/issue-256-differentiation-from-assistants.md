@@ -80,7 +80,38 @@ Rozhodnutia foundera 12-03 (druhá stránka):
 
 Dôsledok: zastavenie hry spolu s ponukou (prvá stránka) odpadá. Hra spolu sa pre limit nezastaví; hostiteľ bez hlasových odpovedí odpovedá ťuknutím alebo písaním ako pri hre sám.
 
-Postup určí rešerš (čo ide prepínačmi pre vydanú 1.3, čo potrebuje zmenu servera a čo novú verziu appky kvôli textom „otázky“ → „hlasové odpovede“).
+#### Ako to funguje dnes (overené v kóde 2026-12-03)
+
+- Celkový limit otázok: jeden bod spotreby pri podaní otázky (hra sám aj hra spolu, v hre spolu platí hostiteľ). Poradie: denný bonus z dennej výzvy → mesačný počet → kredity z balíka 100 → odmietnutie.
+- Hlasový strop platí len pre hráčov zadarmo bez kreditov. Plus a ktokoľvek s aspoň jedným kreditom má hlas bez obmedzenia. Počíta sa len použiteľný prepis, raz na otázku.
+- Mimo oboch limitov: vlastné balíky, zdieľaný kvíz, denná výzva; rodinné kolá sa rátajú, ale nikdy neprerušia.
+- Hlasové odpovede v hre spolu hlasovým stropom neprechádzajú vôbec.
+- Vydaná 1.3 pri vyčerpanom hlase nechá hrať ďalej písaním alebo ťuknutím a raz mesačne to oznámi s odkazom na Plus. Čísla na Úvode, v Nastaveniach a na ponuke Plus sú v „otázkach“ a berú sa zo servera; „1 000 otázok mesačne“ je v appke napevno.
+- Prepínače nevedia vyjadriť „bez limitu“ (minimum 1, maximum 100 000).
+
+#### Cieľový model
+
+| | Bez hlasu | Hlasové odpovede mesačne |
+|---|---|---|
+| Zadarmo | neobmedzene | 100 |
+| Plus | neobmedzene | 1 000 |
+| Balík 100 | — | +100, nevypršia, míňajú sa až po mesačnom počte |
+| Hra spolu | neobmedzene pre všetkých | hostiteľovi sa rátajú jeho hlasové odpovede, hosťom nič |
+
+Výnimky ostávajú (vlastné balíky, zdieľaný kvíz, denná výzva, rodinné kolá bez prerušenia). Odmena z dennej výzvy sa mení z „otázok navyše dnes“ na „hlasové odpovede navyše dnes“ (predpoklad, potvrdiť s founderom).
+
+#### Postup
+
+Všetko nové správanie servera je za jedným prepínačom `voice_only_limit` (predvolene vypnutý), aby sa dalo zapnúť naraz a vrátiť bez nasadenia.
+
+- **256.5a Server: model len na hlas.** Pri zapnutom prepínači: kontrola a spotreba celkového limitu sa preskočí (hra sám, hra spolu, zisťovanie dostupnosti); hlasový strop platí aj pre Plus (nový prepínač `plus_monthly_voice_answers`, predvolene 1 000); hlasová odpoveď nad mesačný počet minie jeden kredit (rovnaký kľúč ako dnes, takže opakované odoslanie neminie dvakrát); denný bonus sa pripočíta k dnešnému hlasovému počtu. Stav pre appku: nové nepovinné polia v hlasových jednotkách (zostatok vrátane kreditov a bonusu).
+- **Staršie buildy (1.3 a testovacie do b96)** nové polia nepoznajú. Dostanú v starých poliach „otázky“ hlasové čísla (limit 100, zostatok podľa hlasu), takže Úvod ukáže zmysluplný počet namiesto „100 000“. Odmietnutie pre celkový limit už nepríde, hlasové odmietnutie poznajú. Rozlíšenie cez schopnosť klienta, ako pri hlasovom strope.
+- **256.5b Server: hra spolu.** Otázky hry spolu sa nerátajú a hra pre limit nekončí. Hlasová odpoveď hostiteľa prejde hlasovým stropom; pri vyčerpaní hostiteľ odpovedá písaním alebo ťuknutím. Pred zapnutím overiť, ako sa vydaná 1.3 v miestnosti správa pri hlasovom odmietnutí; ak zle, platí to len pre buildy s novou schopnosťou.
+- **256.5c Appka (ďalšia verzia).** Úvod, Nastavenia, ponuka Plus, balík 100, koniec kola, denná výzva a texty hry spolu hovoria o hlasových odpovediach; riadok s hlasom vidí aj Plus. Návrh textov a obrazoviek pôjde founderovi na stránku pred stavbou.
+- **256.5d Zapnutie.** `free_monthly_voice_answers=100` a `voice_only_limit=true` naraz, po nasadení 256.5a a 256.5b; overenie na vydanej 1.3 a na testovacej verzii. Meranie: udalosť o celkovom limite utíchne, hlasová ostáva.
+- **Cena balíka 100:** 1,99 € cez krok cien v App Store Connect (PR #1101), nezávisle od zvyšku.
+
+Riziká: hráč so staršou verziou číta „otázky“, hoci ide o hlas (dočasne, do novej verzie); kto má kredity, mal doteraz hlas bez limitu a po zmene ich míňa po jednom (kredity však už nemíňa na otázky bez hlasu); knižnica je konečná a bez celkového limitu sa minie skôr (pravidlo o primeranom používaní ostáva).
 
 ### 256.6 Vlastný balík pre partiu
 

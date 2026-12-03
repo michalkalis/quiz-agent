@@ -59,6 +59,7 @@ Every app event also carries `build_channel` (app_store / testflight / debug, fr
 | `recap_shared` | the share sheet opens on the recap's last slide (#213.5) or, from #216.3, on the Profile's recap card; whether the player then posts it is not known | `kind` |
 | `together_opened` | the Together tab comes on screen (#216.2); with `room_created` / `room_joined` it shows how many who look at the tab go on to play | — |
 | `pack_topic_checked` | the topic check before a custom pack order answered (#233); one per check sent to the server | `verdict` (ok / softened / blocked / error; error = the check failed and the order went on) |
+| `pack_order_opened` | the custom pack order form opened (#256 — differentiation from AI assistants) | `source` (room_content = the row in the together-game picker) |
 | `family_mode_changed` | the "Kvíz / S deťmi" switch on Home was flipped (#236) | `enabled` (true / false) |
 | `family_band_selected` | an age band was chosen in the "S deťmi" mode (#236); the band is a content setting, never a person's age | `band` (kids_4_6 / kids_7_9 / kids_10_12), `first_time` (the sheet on the first flip) |
 | `family_topic_selected` | a topic card was chosen in the "S deťmi" mode (#236) | `band`, `topic` (family-* key) |

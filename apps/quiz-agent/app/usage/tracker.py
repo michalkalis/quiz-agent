@@ -52,6 +52,8 @@ FREE_MONTHLY_LIMIT = int(os.getenv("FREE_MONTHLY_LIMIT", "150"))
 FREE_MONTHLY_VOICE_LIMIT = int(os.getenv("FREE_MONTHLY_VOICE_LIMIT", "30"))
 # #199: Trubbo Plus (the monthly subscription) is a fixed allowance, not unlimited.
 SUBSCRIBER_MONTHLY_LIMIT = int(os.getenv("SUBSCRIBER_MONTHLY_LIMIT", "1000"))
+# #256 task 256.5b: Plus voice answers a month on the voice-only model.
+PLUS_MONTHLY_VOICE_LIMIT = int(os.getenv("PLUS_MONTHLY_VOICE_LIMIT", "1000"))
 
 
 def _utcnow() -> datetime:
@@ -94,6 +96,7 @@ class UsageTracker:
         now: Callable[[], datetime] | None = None,
         subscriber_monthly_limit: int | None = None,
         voice_monthly_limit: int | None = None,
+        plus_voice_monthly_limit: int | None = None,
     ) -> None:
         self._sessionmaker = sessionmaker
         # A limit left at None is live: the admin switch of the same name, else
@@ -103,6 +106,7 @@ class UsageTracker:
             "free_monthly_questions": monthly_limit,
             "plus_monthly_questions": subscriber_monthly_limit,
             "free_monthly_voice_answers": voice_monthly_limit,
+            "plus_monthly_voice_answers": plus_voice_monthly_limit,
         }
         # #180 track C: the ONE time source for the quota gate. Each public call
         # reads it once and threads that instant through the month window, the
@@ -112,11 +116,16 @@ class UsageTracker:
         # ``None`` resolves to the module's ``_utcnow`` at call time.
         self._injected_now = now
 
+    @property
+    def sessionmaker(self) -> async_sessionmaker[AsyncSession]:
+        """The usage DB, which also holds the app switches (``voice_only``)."""
+        return self._sessionmaker
+
     def _now(self) -> datetime:
         return self._injected_now() if self._injected_now else _utcnow()
 
     async def _limits(self) -> dict[str, int]:
-        """The three monthly allowances in force now (cached, fail open to env)."""
+        """The monthly allowances in force now (cached, fail open to env)."""
         fixed = self._fixed_limits
         live: dict[str, Any] = {}
         if any(v is None for v in fixed.values()):
@@ -303,19 +312,51 @@ class UsageTracker:
             await session.commit()
             return count
 
-    async def check_voice_answer(self, subject_id: str, key: str) -> VoiceCheck:
+    async def count_question(self, subject_id: str) -> None:
+        """Count one served question on the voice-only model (#256 task 256.5b)
+        — MUTATING. Only the monthly count grows: no limit applies, so the
+        daily-challenge bonus and pack credits are never spent here (unlike
+        :meth:`record_question`, which spends the bonus first and debits a
+        credit past the limit)."""
+        now = self._now()
+        async with self._sessionmaker() as session:
+            await session.execute(
+                pg_insert(DailyUsage)
+                .values(
+                    subject_id=subject_id,
+                    usage_date=_today(now),
+                    questions_count=1,
+                    is_premium=False,
+                )
+                .on_conflict_do_update(
+                    index_elements=["subject_id", "usage_date"],
+                    set_={"questions_count": DailyUsage.questions_count + 1},
+                )
+            )
+            await session.commit()
+
+    async def check_voice_answer(
+        self, subject_id: str, key: str, voice_only: bool = False
+    ) -> VoiceCheck:
         """May ``subject_id`` answer by voice — NON-MUTATING (``voice_allowance``).
-        A free player past the voice limit is still allowed the answer it was
-        already charged for (``key``), so a retry is never refused."""
+        A player past the voice limit is still allowed the answer it was
+        already charged for (``key``), so a retry is never refused.
+        ``voice_only``: the request is on the voice-only model, where Plus has
+        a voice limit too (``voice_allowance.voice_limit_for``)."""
         now = self._now()
         limits = await self._limits()
         async with self._sessionmaker() as session:
             used = await voice_allowance.voice_answers_since(
                 session, subject_id, _month_start(now)
             )
-            if not await voice_allowance.voice_is_limited(session, subject_id, now):
+            limit = voice_allowance.voice_limit_for(
+                await account_is_entitled(session, subject_id, now=now),
+                await account_credit_balance(session, subject_id),
+                limits,
+                voice_only=voice_only,
+            )
+            if limit is None:
                 return VoiceCheck(True, used, None, _next_reset(now))
-            limit = limits["free_monthly_voice_answers"]
             allowed = used < limit or await voice_allowance.already_charged(
                 session, subject_id, key
             )
@@ -412,7 +453,7 @@ class UsageTracker:
             )
         )
 
-    async def get_usage(self, subject_id: str) -> dict:
+    async def get_usage(self, subject_id: str, voice_only: bool = False) -> dict:
         """Usage stats for a subject (used by the /usage endpoint).
 
         Additive per issue #93: adds ``subscription_status`` (raw stored status
@@ -422,7 +463,10 @@ class UsageTracker:
         ``"plus"`` for it, else ``"free"`` (the 429 / analytics sites read it).
         Only the legacy ``is_premium`` flag on a NON-entitled account still
         reports unlimited (``None``), as before. 2026-11-21 adds the free voice
-        allowance: ``voice_answers_used`` / ``_limit`` / ``_remaining``."""
+        allowance: ``voice_answers_used`` / ``_limit`` / ``_remaining``.
+        #256 task 256.5b: ``voice_only`` (a request on the voice-only model)
+        adds ``voice_only`` and ``monthly_voice_*``; every older field keeps
+        today's value, and the new keys are absent otherwise."""
         now = self._now()
         limits = await self._limits()
         async with self._sessionmaker() as session:
@@ -449,6 +493,18 @@ class UsageTracker:
                 None if voice_limit is None else max(0, voice_limit - voice_used)
             ),
         }
+        if voice_only:
+            monthly = voice_allowance.voice_limit_for(
+                entitled, credit_balance, limits, voice_only=True
+            )
+            voice |= {
+                "voice_only": True,
+                "monthly_voice_limit": monthly,
+                "monthly_voice_used": voice_used,
+                "monthly_voice_remaining": (
+                    None if monthly is None else max(0, monthly - voice_used)
+                ),
+            }
         if premium and not entitled:
             return {
                 "user_id": subject_id,

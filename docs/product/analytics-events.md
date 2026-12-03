@@ -27,7 +27,7 @@
 | `shared_quiz_finished` | a session started from a shared link finishes and records a result (#232); once per session, under the player (or host of a game together) | `kind`, `players` (results recorded), `questions_asked` |
 | `daily_crew_viewed` | the week's crew table loads at the end of the daily challenge (#239) | `members` (people besides the player; 0 = no crew yet) |
 | `daily_crew_member_removed` | the player takes one person out of their daily crew (#239) | none |
-| `question_reported` | a player reports a problem with a question (#255 — question report); a new or changed report, never a resent copy | `question_id`, `reasons` (reason keys joined by commas), `screen` (question / result), `game_kind` (solo / together / kids / daily / pack / shared), `has_text`, `answered`, `language`, `replaced` (it replaced their earlier report of that question). Never the text |
+| `question_reported` | a player reports a problem with a question (#255 — question report); a new or changed report, never a resent copy | `question_id`, `reasons` (reason keys joined by commas; empty when the player only flagged the question), `screen` (question / result), `game_kind` (solo / together / kids / daily / pack / shared), `has_text`, `answered`, `language`, `replaced` (it replaced their earlier report of that question). Never the text |
 | `store_event` | every RevenueCat webhook (purchase, renewal, cancellation, expiration, refund …) | `type`, `product_id`, `environment`, `store`, `period_type` |
 
 `game_kind` and `build_channel` on `quiz_started` / `quiz_completed` (2026-12-02; rows before have neither):

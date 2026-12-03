@@ -67,8 +67,12 @@ APP_VERSION_MAX_CHARS = 32
 
 
 class QuestionReportRequest(BaseModel):
+    # Empty is allowed (founder, 2026-12-03): a report with no reason is a
+    # plain flag on the question.
     reasons: list[ReportReason] = Field(
-        ..., min_length=1, max_length=8, description="One or more reason keys"
+        default_factory=list,
+        max_length=8,
+        description="Reason keys; empty means the question was only flagged",
     )
     text: Optional[str] = Field(
         None,

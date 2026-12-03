@@ -133,6 +133,17 @@ class GenerationOrder(Base, UUIDPrimaryKeyMixin):
         nullable=True,
     )
 
+    # #256.3: how many of this order's questions the web fact-check let
+    # through and how many it dropped, summed over every batch, top-up round
+    # and retry. NULL = order from before the counts (or a reused pack with
+    # no counts to copy); the app then shows nothing.
+    factcheck_passed_count: Mapped[Optional[int]] = mapped_column(
+        Integer, nullable=True
+    )
+    factcheck_dropped_count: Mapped[Optional[int]] = mapped_column(
+        Integer, nullable=True
+    )
+
     __table_args__ = (
         CheckConstraint(
             "status IN ('pending','in_progress','delivered','failed','refunded')",

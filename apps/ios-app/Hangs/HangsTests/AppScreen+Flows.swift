@@ -149,7 +149,20 @@ extension AppScreen {
         case .orderPreparing, .orderStillPreparing: .mockPending
         case .orderReadyGenerating: .mockGenerating
         case .orderFailed: .mockFailed
+        case .orderReady:
+            // #256.3: a finished pack whose source check dropped some questions.
+            .mockDelivered.withFactCheck(passed: 23, dropped: 7)
         default: .mockDelivered
         }
+    }
+}
+
+extension OrderSnapshot {
+    /// #256.3: the same order with the server's fact-check counts.
+    func withFactCheck(passed: Int?, dropped: Int?) -> OrderSnapshot {
+        var copy = self
+        copy.factcheckPassedCount = passed
+        copy.factcheckDroppedCount = dropped
+        return copy
     }
 }

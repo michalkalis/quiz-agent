@@ -78,11 +78,11 @@ struct HomePlanCard: View {
         // jumps when /usage resolves (HomeView's loading card mirrors it).
         HangsCard(padding: HomePlanCardMetrics.padding) {
             VStack(alignment: .leading, spacing: HomePlanCardMetrics.rowGap) {
-                switch state {
-                case .subscriber, .subscriberWithCredits, .grace:
-                    subscriberBody
-                case .free, .freeWithCredits, .expired:
-                    freeFamilyBody
+                // #256: grace keeps its payment notice, the one thing to fix.
+                if state != .grace, let allowance = usage.voiceOnlyAllowance {
+                    voiceBody(remaining: allowance.remaining, limit: allowance.limit)
+                } else {
+                    questionBody
                 }
             }
             // Full height, like Home's setting pills: squeezed by the Home
@@ -91,6 +91,40 @@ struct HomePlanCard: View {
             .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityIdentifier("home.freePlanCard")
+    }
+
+    @ViewBuilder private var questionBody: some View {
+        switch state {
+        case .subscriber, .subscriberWithCredits, .grace:
+            subscriberBody
+        case .free, .freeWithCredits, .expired:
+            freeFamilyBody
+        }
+    }
+
+    // MARK: - #256 voice-only limit
+
+    private func voiceBody(remaining: Int, limit: Int) -> some View {
+        HomePlanVoiceBody(
+            remaining: remaining,
+            limit: limit,
+            isPlus: state.isManageSurface,
+            hasCredits: usage.creditBalance > 0,
+            reset: HomeView.resetCountdown(usage)
+                ?? String(localized: "resets soon", bundle: .interface, locale: .interface, comment: "Home plan card: free questions reset in under an hour")
+        ) {
+            if state.isManageSurface {
+                statusPill
+            } else if state == .expired {
+                planPill(text: "ended", color: Theme.Hangs.Colors.muted, icon: nil)
+            }
+        } link: {
+            if state.isManageSurface {
+                subscriberLink
+            } else {
+                freeLink
+            }
+        }
     }
 
     // MARK: - Family A: free / free+credits / expired

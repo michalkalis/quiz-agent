@@ -390,7 +390,6 @@ enum MicPermissionSource: String {
 enum StartSetupAutoShowSource: String {
     case neverAgain = "never_again"
     case sameChoices = "same_choices"
-    case homeSwitch = "home_switch"
 }
 
 /// #237: what iOS answered the speech-recognition request.

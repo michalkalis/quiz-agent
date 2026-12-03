@@ -182,7 +182,7 @@ struct StartSetupGateTests {
 
         rig.gate.answerNeverAgain(true)
         #expect(!rig.gate.isPresented)
-        #expect(!rig.gate.autoShows)
+        #expect(!rig.store.startSetupMemory.autoShows)
         #expect(rig.autoShowChanges == [.startSetupAutoShowChanged(enabled: false, source: .neverAgain)])
         rig.nextDay()
         #expect(!rig.gate.isPresented)
@@ -197,7 +197,7 @@ struct StartSetupGateTests {
         rig.gate.skip(on: .who)
         rig.gate.answerNeverAgain(false)
         #expect(!rig.gate.isPresented)
-        #expect(rig.gate.autoShows)
+        #expect(rig.store.startSetupMemory.autoShows)
         #expect(rig.store.startSetupMemory.skipsInARow == 0)
 
         rig.nextDay()
@@ -232,36 +232,13 @@ struct StartSetupGateTests {
         #expect(rig.store.startSetupMemory.unchangedInARow == 0, "a change starts the count again")
         rig.nextDay()
         rig.gate.complete(other, preselected: other)
-        #expect(rig.gate.autoShows)
+        #expect(rig.store.startSetupMemory.autoShows)
         rig.nextDay()
         rig.gate.complete(other, preselected: other)
-        #expect(!rig.gate.autoShows)
+        #expect(!rig.store.startSetupMemory.autoShows)
         #expect(rig.autoShowChanges == [.startSetupAutoShowChanged(enabled: false, source: .sameChoices)])
         rig.nextDay()
         #expect(!rig.gate.isPresented)
-    }
-
-    // MARK: - The Home switch
-
-    // WHY: "never show again" may only come back through the switch, and the
-    // switch must bring it back on the next new day with fresh counts.
-    @Test("the switch: off stops it, on brings it back the next day")
-    func homeSwitch() {
-        let rig = Rig(completedAt: Rig.noon, memory: .init(autoShows: false, skipsInARow: 1, unchangedInARow: 2))
-        rig.nextDay()
-        #expect(!rig.gate.isPresented)
-
-        rig.gate.setAutoShows(true, source: .homeSwitch)
-        #expect(rig.gate.autoShows)
-        #expect(rig.store.startSetupMemory == StartSetupMemory())
-        rig.nextDay()
-        #expect(rig.gate.isPresented)
-
-        rig.gate.setAutoShows(false, source: .homeSwitch)
-        #expect(rig.autoShowChanges == [
-            .startSetupAutoShowChanged(enabled: true, source: .homeSwitch),
-            .startSetupAutoShowChanged(enabled: false, source: .homeSwitch),
-        ])
     }
 
     // MARK: - The microphone, asked lazily

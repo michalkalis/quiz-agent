@@ -11,8 +11,9 @@
 //    answers picked, never over a friend's quiz link, a game invite, a
 //    running quiz or the car screen.
 //  - Back-off: two skips in a row ask "Don't show this again?"; the same
-//    answers twice in a row stop it by itself. The Home "How you play"
-//    switch turns it back on.
+//    answers twice in a row stop it by itself. Nothing turns it back on
+//    (founder 2026-12-03: no extra setting); how you play stays editable in
+//    the Home "How you play" sheet.
 //  - An install that finished the old onboarding but never saw the setup
 //    gets it once in the returning form (`update`), never the first launch.
 //
@@ -47,9 +48,6 @@ final class StartSetupGate: ObservableObject {
     @Published private(set) var trigger: Trigger?
     /// The second skip in a row waits for "Don't show this again?".
     @Published private(set) var asksNeverAgain = false
-    /// Whether the setup still comes by itself (the Home switch).
-    @Published private(set) var autoShows: Bool
-
     private let store: PersistenceStoreProtocol
     private let analytics: AnalyticsClient
     private let audio: AudioServiceProtocol
@@ -77,7 +75,6 @@ final class StartSetupGate: ObservableObject {
         self.now = now
         self.calendar = calendar
         self.isEnabled = isEnabled
-        autoShows = store.startSetupMemory.autoShows
     }
 
     /// The first launch's setup: nothing preselected, the disclosure shown.
@@ -164,7 +161,6 @@ final class StartSetupGate: ObservableObject {
             sessionId: nil
         )
         if knowsTheModes {
-            autoShows = false
             analytics.track(.startSetupAutoShowChanged(enabled: false, source: .sameChoices), sessionId: nil)
         }
         close()
@@ -192,22 +188,19 @@ final class StartSetupGate: ObservableObject {
         var memory = store.startSetupMemory
         memory.skipsInARow = 0
         store.setStartSetupMemory(memory)
-        if neverAgain { setAutoShows(false, source: .neverAgain) }
+        if neverAgain { stopAutoShows() }
         close()
     }
 
-    /// The Home "How you play" switch, or the setup's own back-off.
-    func setAutoShows(_ on: Bool, source: StartSetupAutoShowSource) {
+    /// "Don't show this again?" answered yes. There is no way back by hand
+    /// (founder 2026-12-03: no extra setting); the player changes how they
+    /// play in the Home "How you play" sheet.
+    private func stopAutoShows() {
         var memory = store.startSetupMemory
-        guard memory.autoShows != on else { return }
-        memory.autoShows = on
-        if on {
-            memory.skipsInARow = 0
-            memory.unchangedInARow = 0
-        }
+        guard memory.autoShows else { return }
+        memory.autoShows = false
         store.setStartSetupMemory(memory)
-        autoShows = on
-        analytics.track(.startSetupAutoShowChanged(enabled: on, source: source), sessionId: nil)
+        analytics.track(.startSetupAutoShowChanged(enabled: false, source: .neverAgain), sessionId: nil)
     }
 
     /// Finished or skipped: done for today; the first launch also ends the

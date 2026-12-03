@@ -1,5 +1,6 @@
 # texts
 trubbo
+Preskočiť
 Kto hrá?
 Späť
 setup-classic
@@ -38,8 +39,10 @@ Vypnutý
 Appka je ticho. Otázku si prečítaš a odpoveď vyberieš alebo napíšeš.
 V MHD
 Keď ostatní spia
+Ďalej
 # identifiers
 setup.root
+setup.skip
 setup.who
 setup.back
 setup.who.this_phone
@@ -54,3 +57,4 @@ setup.back
 setup.sound.voice
 setup.sound.quiet
 setup.steps
+setup.next

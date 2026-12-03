@@ -1,0 +1,8 @@
+# texts
+Mikrofón
+Trubbo potrebuje prístup k mikrofónu, aby počul tvoje hlasové odpovede. Odpovede môžeš aj písať.
+Povoľ mikrofón
+# identifiers
+micExplanation.root
+micExplanation.note
+micExplanation.allow

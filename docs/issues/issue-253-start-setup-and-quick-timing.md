@@ -1,6 +1,6 @@
 # #253 — Úvodné nastavenie pred hraním, jednoduchší Úvod, čas v rýchlej hre
 
-**Triage:** enhancement · in-progress
+**Triage:** enhancement · in-progress (náhľad schválený 2026-12-03, čaká na PR)
 **Zdroj:** founder 2026-11-29 po teste buildu s #252 (Herný režim, Režim zvuku na Úvode); rozhodnutia na dvoch stránkach `/decide` (session quiz-agent-15), odpovede 2026-11-29/30.
 **Nadväzuje:** #252 (Ukrajinčina a nastavenia na Úvode), #224.8 (rýchly kvíz), #243 (hlasová navigácia).
 
@@ -43,10 +43,16 @@ Texty boli nejasné, nadpisy opakovali názvy volieb, nedalo sa vrátiť a samý
 - **Prvé spustenie = nastavenie** namiesto dvoch strán úvodu (mikrofón, hlasové povely). Mikrofón sa pýta až pri „Audio režim: zapnutý“ (text o mikrofóne nad tlačidlom, potom systémová otázka); odmietnutý → audio vypnuté na mieste, text s odkazom do Nastavení, „Hotovo“. Kto preskočí alebo zvolí vypnuté, mikrofón sa pýta na začiatku prvého hlasového kvízu (existujúce správanie). Rozpoznávanie reči až pri zapnutí povelov v lište počúvania („Zapnúť“).
 - **Upozornenie na AI služby** (App Review 5.1.2(i), #209) je na prvom kroku prvého spustenia nad tlačidlom s odkazom na Zásady; odchod z kroku (výber, Ďalej, Preskočiť) je súhlas a zapíše sa ako doteraz. Odkaz od kamaráta čaká na súhlas. Plné znenie ostáva v Nastaveniach.
 - **Vracajúci sa hráč:** posledné voľby predvybrané, najviac raz denne pri prvom otvorení. Nikdy hneď po prvom spustení.
-- **Spätný krok:** dve preskočenia za sebou → systémová otázka „Už nezobrazovať?“ (Áno / Teraz nie). Dvakrát za sebou rovnaké voľby ako predtým → prestane sa ukazovať samo. Prepínač „Pýtať sa na začiatku každého dňa“ v paneli „Ako hráš“ ho vráti aj vypne.
+- **Spätný krok:** dve preskočenia za sebou → systémová otázka „Už nezobrazovať?“ (Áno / Teraz nie). Dvakrát za sebou rovnaké voľby ako predtým → prestane sa ukazovať samo. ~~Prepínač „Pýtať sa na začiatku každého dňa“ v paneli „Ako hráš“~~ zrušený 12-03, pozri nižšie.
 - **Aktualizácia:** kto nastavenie už dokončil, nedostane ho znova; kto mal len starý úvod, dostane ho raz ako vracajúci sa (bez upozornenia na AI, súhlas už dal).
 - **„Zobraz úvod znova“** v Nastaveniach ukáže nastavenie.
-- **Analytika:** `start_setup_shown` (first / update / new_day / manual), `start_setup_step_viewed`, `start_setup_skipped`, `start_setup_completed` (+ `changed`), `start_setup_auto_show_changed`, `mic_permission_asked`; serverový zoznam aj `docs/product/analytics-events.md`.
+- **Analytika:** `start_setup_shown` (first / update / new_day / manual), `start_setup_step_viewed`, `start_setup_skipped`, `start_setup_completed` (+ `changed`), `start_setup_auto_show_changed`, `mic_permission_asked`; serverový zoznam aj `docs/product/analytics-events.md`. `onboarding_finished` sa už neposiela (len staršie buildy); prvé spustenie meria `start_setup_shown` s `trigger=first` a jeho koniec `start_setup_completed` alebo `start_setup_skipped`.
+
+## Rozhodnutia 2026-12-03 (founder schválil náhľad: prvé spustenie, návrat + „už nezobrazovať“, samo prestane po dvoch rovnakých voľbách)
+
+- **Žiadny prepínač** „Pýtať sa na začiatku každého dňa“ („netreba zahlcovať užívateľa ďalším nastavením“). Ostáva len automatika: nový deň, otázka po dvoch preskočeniach, koniec po dvoch rovnakých voľbách. Uložený príznak a migrácia ostávajú; `start_setup_auto_show_changed` už len never_again / same_choices.
+- **Text pod „Už nezobrazovať?“:** sk „Spôsob hry zmeníš kedykoľvek v časti Ako hráš.“ · cs „Způsob hry změníš kdykoli v části Jak hraješ.“ · en „You can change how you play anytime under How you play.“ · uk „Спосіб гри зміниш будь-коли в розділі «Як граєш».“
+- **Mikrofón vždy najprv cez naše vysvetlenie:** v nastavení ťuk na „Audio režim: zapnutý“ ostane na kroku, ukáže text o mikrofóne a tlačidlo dole sa zmení na „Povoľ mikrofón“; až ono vyvolá systémovú otázku. Kto nastavenie preskočil alebo zvolil vypnuté, pri prvom hlasovom kvíze dostane panel „Mikrofón“ s tým istým textom a „Povoľ mikrofón“, až potom sa pýta systém. Odmietnutie ako doteraz.
 
 ## Texty (sk · cs · en, po dvoch nezávislých kontrolách podľa `docs/design/copy-style.md`)
 
@@ -90,3 +96,4 @@ Ukrajinčina (beta): preložiť podľa pravidiel 21 až 26 v `copy-style.md`, pr
 - 2026-11-30: rozhodnutia hotové; 253.1 (pevný čas v rýchlej hre, bez automatickej klávesnice) a 253.2 (úvodné nastavenie a karta „Ako hráš“) sa robia paralelne.
 - 2026-11-30: 253.1 (pevný čas v rýchlej hre, bez automatickej klávesnice) zlúčené v PR #1023, 253.2 (úvodné nastavenie a karta „Ako hráš“) v PR #1022; analytika nasadená na server. Otvorené pre foundera: či pevný čas platí aj pri čase na premýšľanie „bez limitu“, po minutí hlasových odpovedí a po „zopakuj“. Server zatiaľ ukladá vypršaný čas ako preskočenú otázku, appka ho ráta ako nesprávny.
 - 2026-12-02: náhľad „Preskočiť“, tlačidla dole, nastavenia namiesto úvodu a spätného kroku vo vetve `feat/253-start-setup-skip`, obrázky v `docs/artifacts/254-previews/start-setup-v2/`; čaká na schválenie foundera.
+- 2026-12-03: founder náhľad schválil; zapracované rozhodnutia 12-03 (bez prepínača, nový text otázky, mikrofón až po našom vysvetlení), vetva prebázovaná na `main`, snímky a RS-49a–h aktualizované. Ďalej: push a PR. Text otázky „Už nezobrazovať?“ môže ešte dostať inú formuláciu.

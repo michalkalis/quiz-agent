@@ -114,12 +114,12 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         RSFlow.assertAlive(app, "RS-49d")
     }
 
-    // MARK: RS-49e — First launch: the setup is the onboarding, mic asked at "Audio mode: on"
+    // MARK: RS-49e — First launch: the setup is the onboarding, mic asked after the explanation
 
-    // Regression guarded (founder 2026-12-02): a new player sees the setup
+    // Regression guarded (founder 2026-12-02/03): a new player sees the setup
     // first (never a second onboarding after it), the AI services disclosure
-    // on its first question, "Next" at the bottom, and the microphone is
-    // asked only when "Audio mode: on" is picked.
+    // on its first question, "Next" at the bottom; "Audio mode: on" shows the
+    // microphone explanation and stays, and only "Allow Microphone" asks.
     @MainActor
     func testRS49eFirstLaunchIsTheSetup() {
         let app = RSFlow.launch(["--ui-test-start-setup", "--ui-test-first-run", "--app-config-multiplayer"])
@@ -130,8 +130,11 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         setup.option("who.this_phone").tap()
         XCTAssertTrue(setup.option("pace.explained").waitForExistence(timeout: 3), "RS-49e: a tap did not move on")
         setup.option("pace.explained").tap()
-        XCTAssertTrue(app.staticTexts["setup.micNote"].waitForExistence(timeout: 3), "RS-49e: no microphone note before asking")
+        XCTAssertTrue(setup.option("sound.voice").waitForExistence(timeout: 3), "RS-49e: no sound question")
         setup.option("sound.voice").tap()
+        XCTAssertTrue(app.staticTexts["setup.micNote"].waitForExistence(timeout: 3), "RS-49e: no microphone explanation before asking")
+        XCTAssertTrue(setup.root.exists, "RS-49e: the tap on Audio on went past the explanation")
+        setup.next.tap()
 
         let home = HomePage(app: app)
         home.assertVisible(timeout: 5)
@@ -154,6 +157,8 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         setup.option("pace.fast").tap()
         XCTAssertTrue(setup.option("sound.voice").waitForExistence(timeout: 3), "RS-49f: no sound question")
         setup.option("sound.voice").tap()
+        XCTAssertTrue(app.staticTexts["setup.micNote"].waitForExistence(timeout: 3), "RS-49f: no microphone explanation before asking")
+        setup.next.tap()
         XCTAssertTrue(app.staticTexts["setup.micOff"].waitForExistence(timeout: 3), "RS-49f: no note after the refusal")
         XCTAssertTrue(app.buttons["setup.openSettings"].exists, "RS-49f: no way to Settings")
         XCTAssertTrue(setup.option("sound.quiet").isSelected, "RS-49f: audio did not switch off")
@@ -165,12 +170,13 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         RSFlow.assertAlive(app, "RS-49f")
     }
 
-    // MARK: RS-49g — Second skip in a row: "Don't show this again?" → Yes → the Home switch is off
+    // MARK: RS-49g — Second skip in a row: "Don't show this again?" → Yes → Home
 
-    // Regression guarded: the back-off asks natively, "Yes" ends it, and the
-    // Home "How you play" switch is the way back.
+    // Regression guarded: the back-off asks natively and "Yes" lands on Home
+    // (founder 2026-12-03: no switch to bring it back; how you play stays
+    // editable in the Home sheet).
     @MainActor
-    func testRS49gNeverAgainTurnsTheSwitchOff() {
+    func testRS49gNeverAgainLandsOnHome() {
         let app = RSFlow.launch(["--ui-test-start-setup", "--ui-test-start-setup-skipped-once"])
         let setup = StartSetupPage(app: app)
         XCTAssertTrue(setup.root.waitForExistence(timeout: 10), "RS-49g: no setup at launch")
@@ -184,13 +190,32 @@ final nonisolated class RSStartSetupTests: XCTestCase {
 
         let home = HomePage(app: app)
         home.assertVisible(timeout: 5)
-        home.openPlayStyle(scenario: "RS-49g")
-        let toggle = app.switches["home.playStyle.startSetup"].firstMatch
-        if !toggle.isHittable { app.swipeUp() }
-        XCTAssertTrue(toggle.waitForExistence(timeout: 3), "RS-49g: no start setup switch")
-        XCTAssertEqual(toggle.value as? String, "0", "RS-49g: the switch is still on after Yes")
-        Self.capture(app, "home-switch")
+        XCTAssertFalse(setup.root.exists, "RS-49g: the setup stayed after Yes")
         RSFlow.assertAlive(app, "RS-49g")
+    }
+
+    // MARK: RS-49h — Skipped on the first launch: the first voice quiz explains the mic before iOS asks
+
+    // Regression guarded (founder 2026-12-03): a player who skipped the setup
+    // never meets iOS's microphone prompt cold; the app's explanation comes
+    // first and "Allow Microphone" lets the quiz go on.
+    @MainActor
+    func testRS49hSkippedSetupExplainsMicAtFirstQuiz() {
+        let app = RSFlow.launch(["--ui-test-start-setup", "--ui-test-first-run"])
+        let setup = StartSetupPage(app: app)
+        XCTAssertTrue(setup.root.waitForExistence(timeout: 10), "RS-49h: no setup on the first launch")
+        setup.skip.tap()
+
+        let home = HomePage(app: app)
+        home.assertVisible(timeout: 5)
+        home.tapStartQuiz()
+        let allow = app.buttons["micExplanation.allow"]
+        XCTAssertTrue(allow.waitForExistence(timeout: 10), "RS-49h: no microphone explanation before the first voice quiz")
+        XCTAssertTrue(app.staticTexts["micExplanation.note"].exists, "RS-49h: the explanation has no text")
+        allow.tap()
+
+        QuestionPage(app: app).waitForQuestion(timeout: 15)
+        RSFlow.assertAlive(app, "RS-49h")
     }
 
     /// Preview pictures for the founder, only when a folder is given.

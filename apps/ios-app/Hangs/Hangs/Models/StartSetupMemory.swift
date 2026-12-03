@@ -11,8 +11,8 @@
 import Foundation
 
 nonisolated struct StartSetupMemory: Codable, Equatable, Sendable {
-    /// Off after "Don't show this again", after the same answers twice in a
-    /// row, or by the Home "How you play" switch, which also turns it back on.
+    /// Off after "Don't show this again" or after the same answers twice in
+    /// a row; nothing turns it back on (founder 2026-12-03).
     var autoShows = true
     var skipsInARow = 0
     /// Finishes in a row that kept every preselected answer.

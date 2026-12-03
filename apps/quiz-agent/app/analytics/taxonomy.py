@@ -298,7 +298,8 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     # step = who | age | pace | sound.
     "start_setup_skipped": frozenset({"step"}),
     "start_setup_step_viewed": frozenset({"step"}),
-    # source = never_again | same_choices | home_switch.
+    # source = never_again | same_choices (home_switch was a preview-only
+    # Home switch, removed before release, founder 2026-12-03).
     "start_setup_auto_show_changed": frozenset({"enabled", "source"}),
     # #253: the microphone asked for when needed, not on the first launch.
     # source = setup | quiz_start.

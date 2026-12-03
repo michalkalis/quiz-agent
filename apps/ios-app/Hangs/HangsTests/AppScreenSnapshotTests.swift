@@ -3,7 +3,7 @@
 //  HangsTests
 //
 //  #194 phase A2: pixel + text-contract coverage for the screens the hero suite
-//  does not freeze — Settings, Onboarding (all three pages), Completion (with and
+//  does not freeze — Settings, the start setup (#253, the onboarding since), Completion (with and
 //  without the upsell card), the set recap, the answer confirmation sheet, the
 //  order-pack flow, the contextual sign-in sheet and the error screen. The
 //  redesign (#194, "Sklo nad kartami") restyles every one of them; a baseline
@@ -67,6 +67,11 @@ enum AppScreen: String, CaseIterable {
     /// #253: the start setup's three questions (and the sound after "With
     /// kids", one dot fewer), and the Home "How you play" sheet.
     case setupWho, setupPace, setupSound, setupKidsAge, setupKidsSound, homePlayStyleSheet, homePlayStyleSheetKids
+    /// #253 (2026-12-02/03): a returning player's first question with the
+    /// last answers picked, "Audio mode: on" picked with the microphone
+    /// explanation and "Allow Microphone" before iOS asks, the refused
+    /// microphone, and the explanation before a voice quiz's first question.
+    case setupReturning, setupMicNote, setupMicOff, microphoneExplanation
 
     /// Settings is a long scroll view; a device-height frame would freeze only its
     /// first screenful, so it renders on a tall canvas instead — tall enough for

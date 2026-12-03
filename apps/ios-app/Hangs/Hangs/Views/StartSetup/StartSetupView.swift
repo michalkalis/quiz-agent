@@ -9,7 +9,9 @@
 //  on ("Next", on the last question "Done"), as does a tap on an answer.
 //  The first launch starts with nothing picked and carries the AI services
 //  disclosure; a returning player finds the answers that play now picked.
-//  "Audio mode: on" asks for the microphone right there when it never was.
+//  "Audio mode: on" with the microphone never asked for shows the app's
+//  explanation first; only "Allow Microphone" under it raises iOS's prompt
+//  (founder 2026-12-03).
 //  A swipe goes back, and forward only to a question already reached.
 //  VoiceOver goes back through the question's "Back" action.
 //
@@ -30,21 +32,15 @@ struct StartSetupView: View {
         static let inert = Actions(skip: { _ in }, finish: { _ in }, stepViewed: { _ in }, disclosureAccepted: {}) { true }
     }
 
-    private enum Microphone {
-        case notAsked, asking, refused
-    }
-
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var flow: StartSetupFlow
-    @State private var microphone: Microphone
+    @State private var microphone: StartSetupMicrophone
 
     /// The answers "Who's playing?" offers now; they can change while the
     /// setup is up (the family topics and the server switches load late).
     let whoOptions: [StartSetupFlow.Who]
     /// The first launch: the setup is the onboarding.
     let isFirstLaunch: Bool
-    /// The microphone was never asked for.
-    let asksMicrophone: Bool
     let actions: Actions
 
     init(
@@ -58,10 +54,9 @@ struct StartSetupView: View {
         var initial = flow
         initial.whoOptions = whoOptions
         _flow = State(initialValue: initial)
-        _microphone = State(initialValue: microphoneRefused ? .refused : .notAsked)
+        _microphone = State(initialValue: StartSetupMicrophone(neverAsked: asksMicrophone, refused: microphoneRefused))
         self.whoOptions = whoOptions
         self.isFirstLaunch = isFirstLaunch
-        self.asksMicrophone = asksMicrophone
         self.actions = actions
     }
 
@@ -74,7 +69,7 @@ struct StartSetupView: View {
                     .foregroundStyle(Theme.Hangs.Colors.ink)
                     .frame(minHeight: 44)
                     .contentShape(.rect)
-                    .disabled(microphone == .asking)
+                    .disabled(microphone.phase == .asking)
                     .accessibilityIdentifier("setup.skip")
             }
             // The pager holds only the reachable questions, so a swipe can go
@@ -97,8 +92,9 @@ struct StartSetupView: View {
                 pageCount: flow.steps.count,
                 currentPage: flow.stepIndex,
                 isLastStep: flow.isLastStep,
+                asksMicrophone: microphone.buttonAsks(flow.sound),
                 canGoNext: flow.canGoNext,
-                isAskingMicrophone: microphone == .asking,
+                isAskingMicrophone: microphone.phase == .asking,
                 onNext: goNext
             )
         }
@@ -114,8 +110,8 @@ struct StartSetupView: View {
     private var note: StartSetupBottomBar.Note? {
         if isFirstLaunch, flow.stepIndex == 0 { return .aiDisclosure }
         guard flow.step == .sound else { return nil }
-        if microphone == .refused { return .microphoneOff }
-        return asksMicrophone ? .microphone : nil
+        if microphone.phase == .refused { return .microphoneOff }
+        return microphone.explains(flow.sound) ? .microphone : nil
     }
 
     @ViewBuilder
@@ -235,22 +231,18 @@ struct StartSetupView: View {
         if let picks { actions.finish(picks) }
     }
 
-    /// "Audio mode: on" with the microphone never asked for asks right here.
-    private var asksBeforeVoice: Bool {
-        asksMicrophone && microphone == .notAsked && flow.sound == .voice
-    }
-
+    /// "Audio mode: on" with the microphone never asked for stays on the
+    /// question with the explanation; the button under it asks.
     private func pick(_ sound: StartSetupFlow.Sound) {
-        flow.select(sound)
-        if asksBeforeVoice {
-            Task { await askMicrophone() }
-        } else {
+        if microphone.tapMovesOn(sound) {
             move { $0.pick(sound) }
+        } else {
+            flow.select(sound)
         }
     }
 
     private func goNext() {
-        if flow.step == .sound, asksBeforeVoice {
+        if flow.step == .sound, microphone.buttonAsks(flow.sound) {
             Task { await askMicrophone() }
         } else {
             move { $0.next() }
@@ -260,13 +252,13 @@ struct StartSetupView: View {
     /// Allowed: the setup finishes with audio on. Refused: audio off, the
     /// way to Settings, and "Done" finishes; the quiz can be played by typing.
     private func askMicrophone() async {
-        microphone = .asking
-        if await actions.requestMicrophone() {
-            microphone = .notAsked
+        microphone.startAsking()
+        let granted = await actions.requestMicrophone()
+        microphone.answered(granted: granted)
+        if granted {
             move { $0.next() }
         } else {
             withAnimation(stepAnimation) { flow.select(.quiet) }
-            microphone = .refused
         }
     }
 

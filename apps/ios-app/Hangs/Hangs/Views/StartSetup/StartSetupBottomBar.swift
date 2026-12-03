@@ -16,8 +16,8 @@ struct StartSetupBottomBar: View {
         /// wants the AI services named before first use; moving on is the
         /// consent, as on the old microphone page.
         case aiDisclosure
-        /// "Audio mode" with the microphone never asked for: the old
-        /// microphone page's text, before iOS asks.
+        /// "Audio mode: on" picked with the microphone never asked for: the
+        /// old microphone page's text, before iOS asks (founder 2026-12-03).
         case microphone
         /// The microphone was refused: audio off, and the way to Settings.
         case microphoneOff
@@ -29,6 +29,8 @@ struct StartSetupBottomBar: View {
     let pageCount: Int
     let currentPage: Int
     let isLastStep: Bool
+    /// The button raises iOS's microphone prompt under the explanation.
+    let asksMicrophone: Bool
     let canGoNext: Bool
     let isAskingMicrophone: Bool
     let onNext: () -> Void
@@ -47,12 +49,17 @@ struct StartSetupBottomBar: View {
                 )
                 .accessibilityIdentifier("setup.steps")
             }
-            HangsPrimaryButton(title: isLastStep ? "Done" : "Next", isLoading: isAskingMicrophone, action: onNext)
+            HangsPrimaryButton(title: buttonTitle, isLoading: isAskingMicrophone, action: onNext)
                 .disabled(!canGoNext)
                 .accessibilityIdentifier("setup.next")
         }
         .padding(.horizontal, Theme.Hangs.Spacing.md)
         .padding(.bottom, Theme.Hangs.Spacing.sm)
+    }
+
+    private var buttonTitle: LocalizedStringKey {
+        if asksMicrophone { return "Allow Microphone" }
+        return isLastStep ? "Done" : "Next"
     }
 
     @ViewBuilder

@@ -111,7 +111,7 @@ struct ContentView: View {
             Button("Not now", role: .cancel) { answerNeverAgain(false) }
                 .accessibilityIdentifier("setup.neverAgain.notNow")
         } message: {
-            Text("You can turn it back on under How you play.")
+            Text("You can change how you play anytime under How you play.")
         }
         // Home is not on screen yet, so the setup asks for the family topics
         // itself: "With kids" is offered only while there are some.
@@ -366,8 +366,7 @@ struct ContentView: View {
                                 dailyChallenge: dailyChallenge,
                                 sharedQuiz: sharedQuiz,
                                 onCreatePack: presentOrderFlow,
-                                onOpenSettings: openSettingsFromHome,
-                                startSetup: startSetup
+                                onOpenSettings: openSettingsFromHome
                             )
                         case .question:
                             QuestionView(viewModel: viewModel, ratingEntry: ratingEntry)
@@ -448,6 +447,11 @@ struct ContentView: View {
         // screen wakes for the narration and sleeps once it stops.
         .onChange(of: viewModel.isNarratingRecap) { _, isNarratingRecap in
             screenAwakeWriter.apply(state: viewModel.quizState, isNarratingRecap: isNarratingRecap)
+        }
+        // #253: the app's explanation before iOS asks for the microphone at
+        // a quiz start; a swipe away counts as read, iOS asks next.
+        .sheet(isPresented: $viewModel.showsMicrophoneExplanation, onDismiss: viewModel.acknowledgeMicrophoneExplanation) {
+            MicrophoneExplanationSheet(onAllow: viewModel.acknowledgeMicrophoneExplanation)
         }
         .sheet(isPresented: $viewModel.showPaywall, onDismiss: { offerPendingSignInPrompt() }) {
             PaywallView(

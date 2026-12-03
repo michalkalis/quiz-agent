@@ -83,8 +83,8 @@ Every app event also carries `build_channel` (app_store / testflight / debug, fr
 | `start_setup_completed` | the start setup finished (#253) | `who` (this_phone / kids / multiplayer), `pace` (fast / explained; absent for kids and multiplayer), `sound` (voice / quiet; absent for multiplayer), `changed` (an answer differs from the preselected one; absent on the first launch) |
 | `start_setup_skipped` | "Skip" left the start setup (#253, 2026-12-02) | `step` (who / age / pace / sound) |
 | `start_setup_step_viewed` | a question of the start setup came on screen (#253) | `step` |
-| `start_setup_auto_show_changed` | the setup stopped or started coming by itself (#253) | `enabled`, `source` (never_again = "Don't show this again?" yes / same_choices = the same answers twice in a row / home_switch) |
-| `mic_permission_asked` | the microphone was asked for when needed (#253: no longer on the first launch) | `source` (setup = "Audio mode: on" / quiz_start = the first voice quiz), `granted` |
+| `start_setup_auto_show_changed` | the setup stopped coming by itself (#253; there is no setting to turn it back on, founder 2026-12-03) | `enabled` (always false), `source` (never_again = "Don't show this again?" yes / same_choices = the same answers twice in a row) |
+| `mic_permission_asked` | iOS asked for the microphone when needed (#253: no longer on the first launch; always after the app's own explanation, founder 2026-12-03) | `source` (setup = "Audio mode: on" / quiz_start = the first voice quiz), `granted` |
 | `home_play_settings_opened` | the Home "How you play" card opened its sheet (#253) | none |
 | `question_skipped` | a question skipped by button or voice, the skip request accepted for sending (#224.8) | `quick` (the quick quiz was on) |
 | `quick_answer_timed_out` | the quick game's time ran out on a question (#253.1): by voice the think and answer windows ended without an answer, silent 5 s (multiple choice) / 15 s (typed) from the question; the question counts as wrong unless a typed answer went out | `mode` (voice / silent), `kind` (open / mcq), `draft_sent` (a typed answer not sent yet was sent at the deadline) |

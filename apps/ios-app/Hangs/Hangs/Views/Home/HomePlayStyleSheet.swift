@@ -8,7 +8,6 @@
 //  family mode is offered), game mode, sound mode and the number of
 //  questions, with the start setup's words. A round with kids is set by its
 //  age and topic, so it keeps the language, who plays and the sound only.
-//  2026-12-02: last, the switch for the start setup coming by itself.
 //
 
 import SwiftUI
@@ -25,8 +24,6 @@ struct HomePlayStyleSheet: View {
     @Binding var quickGame: Bool
     @Binding var silentMode: Bool
     @Binding var questionCount: Int
-    /// Nil hides the switch (previews, snapshots without a gate).
-    var startSetup: StartSetupGate?
 
     private var playsWithKids: Bool { withKids?.wrappedValue == true }
 
@@ -66,9 +63,6 @@ struct HomePlayStyleSheet: View {
                             Text(verbatim: String(count)).tag(count)
                         }
                     }
-                }
-                if let startSetup {
-                    HomeStartSetupSwitch(gate: startSetup)
                 }
             }
             .padding(Theme.Hangs.Spacing.md)

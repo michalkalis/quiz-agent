@@ -1,5 +1,6 @@
 # texts
 trubbo
+Skip
 Who's playing?
 Back
 setup-classic
@@ -25,8 +26,10 @@ Simple questions, a parent can help
 Short questions, answer by voice
 10–12
 Longer questions, answer by voice
+Next
 # identifiers
 setup.root
+setup.skip
 setup.who
 setup.back
 setup.who.this_phone
@@ -38,3 +41,4 @@ setup.age.kids_4_6
 setup.age.kids_7_9
 setup.age.kids_10_12
 setup.steps
+setup.next

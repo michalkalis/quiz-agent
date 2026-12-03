@@ -350,22 +350,29 @@ class UsageTracker:
                 session, subject_id, _month_start(now)
             )
             balance = await account_credit_balance(session, subject_id)
+            entitled = await account_is_entitled(session, subject_id, now=now)
             limit = voice_allowance.voice_limit_for(
-                await account_is_entitled(session, subject_id, now=now),
-                balance,
-                limits,
-                voice_only=voice_only,
+                entitled, balance, limits, voice_only=voice_only
             )
             if limit is None:
                 return VoiceCheck(True, used, None, _next_reset(now))
             allowed = (
                 used < limit
                 or await voice_allowance.already_charged(session, subject_id, key)
-                # Voice-only model: past the allowance a pack credit pays for
-                # the answer; one already paid for stays allowed on a retry.
+                # Voice-only model: past the allowance the daily-challenge
+                # bonus, then a pack credit pays for the answer; one already
+                # paid for stays allowed on a retry.
                 or (
                     voice_only
-                    and (balance > 0 or await voice_allowance.credit_paid(session, key))
+                    and (
+                        balance > 0
+                        or await voice_allowance.credit_paid(session, key)
+                        or await voice_allowance.bonus_paid(session, subject_id, key)
+                        or (
+                            not entitled
+                            and await self._bonus_left(session, subject_id, now) > 0
+                        )
+                    )
                 )
             )
         return VoiceCheck(allowed, used, limit, _next_reset(now))
@@ -409,30 +416,39 @@ class UsageTracker:
         now: datetime,
         limits: dict[str, int],
     ) -> bool:
-        """Count ``key`` and, past the allowance, debit one credit for it — on
-        the caller's session, no commit. Under the account's debit lock, so two
-        answers cannot both read the last allowance slot or the last credit.
+        """Count ``key`` and, past the allowance, spend one daily-challenge
+        bonus answer for it, else debit one credit — on the caller's session,
+        no commit. Under the account's debit lock, so two answers cannot both
+        read the last allowance slot, bonus answer or credit.
 
-        Idempotent per answer: the ledger row carries ``key`` (unique), which
-        outlives the daily purge of the ``usage_counters`` marker, so a retry
-        or re-submit never debits a second credit. A credit spent elsewhere
+        Idempotent per answer: the ledger row carries ``key`` (unique), and a
+        bonus spend leaves a ``voice_allowance.bonus_paid`` marker; both
+        outlive the daily purge of the ``usage_counters`` charge marker, so a
+        retry or re-submit never pays a second time. A credit spent elsewhere
         between the gate and here leaves the answer counted but free (the
         guarded debit inserts nothing): never a negative balance."""
         await self._lock_account(session, subject_id)
-        if await voice_allowance.credit_paid(session, key):
+        if await voice_allowance.credit_paid(
+            session, key
+        ) or await voice_allowance.bonus_paid(session, subject_id, key):
             return False
         if not await voice_allowance.charge(session, subject_id, key, _today(now)):
             return False
         used = await voice_allowance.voice_answers_since(
             session, subject_id, _month_start(now)
         )
-        limit = voice_allowance.voice_limit_for(
-            await account_is_entitled(session, subject_id, now=now),
-            0,
-            limits,
-            voice_only=True,
-        )
-        if used > limit:  # ``used`` includes this answer
+        entitled = await account_is_entitled(session, subject_id, now=now)
+        limit = voice_allowance.voice_limit_for(entitled, 0, limits, voice_only=True)
+        if used <= limit:  # ``used`` includes this answer
+            return True
+        # #256 task 256.5b: today's daily-challenge reward is extra voice
+        # answers on this model, spent before credits (Plus gets no bonus, as
+        # on the old model).
+        if not entitled and await self._spend_bonus(session, subject_id, now):
+            await voice_allowance.mark_bonus_paid(
+                session, subject_id, key, _next_reset(now).date()
+            )
+        else:
             await self._debit_one_credit(session, subject_id, voice_answer_key=key)
         return True
 
@@ -558,6 +574,11 @@ class UsageTracker:
             voice_used = await voice_allowance.voice_answers_since(
                 session, subject_id, _month_start(now)
             )
+            bonus = (
+                await self._bonus_left(session, subject_id, now)
+                if voice_only and not entitled
+                else 0
+            )
         resets_at = _next_reset(now)
         plan = "plus" if entitled else "free"
         # The same rule as the gate: only a free player without pack credits
@@ -582,8 +603,10 @@ class UsageTracker:
                 "voice_only": True,
                 "monthly_voice_limit": monthly,
                 "monthly_voice_used": voice_used,
-                # Each pack credit buys one more voice answer past the limit.
+                # Today's daily-challenge bonus and each pack credit buy one
+                # more voice answer past the limit.
                 "monthly_voice_remaining": max(0, monthly - voice_used)
+                + bonus
                 + max(0, credit_balance),
             }
         if premium and not entitled:

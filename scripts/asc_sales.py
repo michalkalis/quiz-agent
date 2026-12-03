@@ -133,6 +133,8 @@ def main() -> int:
     out["daily"] = days
     out["countries"] = {c: {k: int(v) for k, v in t.items()} for c, t in sorted(countries.items(), key=lambda kv: -kv[1]["downloads"])}
 
+    # Until an account has had a subscriber, Apple refuses subscription reports with "Invalid vendor number".
+    out["subscriptions"] = "no subscription report from Apple (see skipped)"
     for back in range(1, 6):  # the newest subscription snapshot Apple has published
         day = today - dt.timedelta(days=back)
         rows = report("SUBSCRIPTION", "SUMMARY", "1_4", day)

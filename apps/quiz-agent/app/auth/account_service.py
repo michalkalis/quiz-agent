@@ -25,6 +25,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db.models import (
+    AskedQuestion,
     AnalyticsEvent,
     AnonymousIdentity,
     DailyChallengePlay,
@@ -284,6 +285,10 @@ async def _erase_personal_trail(session: AsyncSession, subject_ids: list[str]) -
     # #255: question reports carry the player's own words and answer.
     await session.execute(
         delete(QuestionReport).where(QuestionReport.subject_id.in_(subject_ids))
+    )
+    # #256: which questions they were served is personal data too.
+    await session.execute(
+        delete(AskedQuestion).where(AskedQuestion.subject_id.in_(subject_ids))
     )
     for subject_id in subject_ids:
         await _unlink_pack_orders(session, subject_id)

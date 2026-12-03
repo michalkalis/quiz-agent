@@ -29,6 +29,7 @@ from ..auth.identity import AuthSubject, require_bearer_or_grace
 from ..auth.refresh import RefreshTokenStore
 from ..auth.tokens import TokenService
 from ..daily_challenge.schemas import CrowdStrip
+from ..asked_history import AskedHistory
 from ..quiz.flow import FlowResult, QuizFlowService
 from ..rating.feedback import FeedbackService
 from ..retrieval.question_retriever import QuestionRetriever
@@ -788,6 +789,12 @@ def get_tts_service(request: Request) -> TTSService:
 def get_usage_tracker(request: Request) -> Optional[UsageTracker]:
     # None when DATABASE_URL is unset (usage persistence disabled); callers guard.
     return getattr(request.app.state, "usage_tracker", None)
+
+
+def get_asked_history(request: Request) -> Optional[AskedHistory]:
+    # None without a database (#256); callers guard.
+    state = getattr(getattr(request, "app", None), "state", None)
+    return getattr(state, "asked_history", None)
 
 
 def get_usage_caps(request: Request) -> UsageCaps:

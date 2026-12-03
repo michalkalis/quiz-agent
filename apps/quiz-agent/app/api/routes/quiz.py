@@ -17,6 +17,7 @@ from ..deps import (
     get_feedback_service,
     get_quiz_flow,
     get_analytics,
+    get_asked_history,
     get_translation_service,
     get_tts_service,
     require_auth_or_grace,
@@ -47,6 +48,7 @@ from ...tts.service import TTSService
 from ...quiz.flow import QuizFlowService, prefetch_question_audio
 from ...quiz.resubmission import reanswers_finished_session
 from ...tts.spoken_text import spoken_question_text
+from ...asked_history import merge_into_client_list
 from ...rate_limit import limiter
 from ...rooms.rounds import open_round
 from quiz_shared.models.phase import SessionPhase
@@ -74,6 +76,7 @@ async def start_quiz(
     # Resolved here rather than as a Depends param: several tests call this
     # route function directly and pass only the params they care about.
     analytics = get_analytics(request)
+    asked_history = get_asked_history(request)
     # Serialized like the submit routes: two overlapping /start calls would
     # both see IDLE and the later write would replace the question the
     # first client is showing. The second now waits and gets the normal
@@ -121,7 +124,11 @@ async def start_quiz(
                         },
                     )
 
-            client_excluded_ids = body.excluded_question_ids or []
+            # #256: the phone's list plus what the server remembers serving to
+            # this player (and, in a game together, to every guest).
+            client_excluded_ids = await merge_into_client_list(
+                asked_history, session, body.excluded_question_ids or []
+            )
             logger.debug("Client excluded %d questions", len(client_excluded_ids))
             # Persist on the session so every subsequent question (voice.py's
             # get_next_question has no client history of its own) keeps excluding
@@ -262,6 +269,8 @@ async def start_quiz(
 
             if usage_tracker and session.user_id and not session.is_quota_exempt:
                 await usage_tracker.record_question(session.user_id)
+            if asked_history:
+                await asked_history.record(session, question.id)
 
             (
                 translated_question_dict,

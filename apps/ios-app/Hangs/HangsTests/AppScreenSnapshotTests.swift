@@ -68,6 +68,9 @@ enum AppScreen: String, CaseIterable {
     /// #253: the start setup's three questions (and the sound after "With
     /// kids", one dot fewer), and the Home "How you play" sheet.
     case setupWho, setupPace, setupSound, setupKidsAge, setupKidsPace, setupKidsSound, homePlayStyleSheet, homePlayStyleSheetKids
+    /// #255: the question report sheet empty and with two reasons and a
+    /// note, and the thank-you over the question after Send.
+    case questionReportSheet, questionReportSheetFilled, questionReportThanks
 
     /// Settings is a long scroll view; a device-height frame would freeze only its
     /// first screenful, so it renders on a tall canvas instead — tall enough for

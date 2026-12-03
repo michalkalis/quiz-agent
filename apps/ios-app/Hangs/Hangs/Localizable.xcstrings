@@ -6892,6 +6892,52 @@
         }
       }
     },
+    "I'll send the report when you're online." : {
+      "comment" : "#255: brief note after a question report could not be sent yet (no network or server trouble); it is kept on the phone",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlášení pošlu, až budeš online."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlásenie pošlem, keď budeš online."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надішлю повідомлення, коли будеш онлайн."
+          }
+        }
+      }
+    },
+    "I've had this question before" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tahle otázka už byla"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Táto otázka už bola"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це питання вже було"
+          }
+        }
+      }
+    },
     "In one room" : {
       "comment" : "Start setup tag: when it fits",
       "localizations" : {
@@ -6915,6 +6961,29 @@
         }
       }
     },
+    "Language or translation mistake" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chyba v jazyce nebo překladu"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chyba v jazyku alebo preklade"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Помилка в мові чи перекладі"
+          }
+        }
+      }
+    },
     "Medium difficulty" : {
       "comment" : "Home How you play card: difficulty in the summary",
       "localizations" : {
@@ -6934,6 +7003,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Середня складність"
+          }
+        }
+      }
+    },
+    "More than one answer fits" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Víc odpovědí je správně"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viac odpovedí je správnych"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підходить кілька відповідей"
+          }
+        }
+      }
+    },
+    "My answer should have counted" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moji odpověď to neuznalo"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moju odpoveď to neuznalo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мою відповідь не зарахувало"
           }
         }
       }
@@ -7877,6 +7992,29 @@
         }
       }
     },
+    "Problem with the source" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problém se zdrojem"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problém so zdrojom"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проблема з джерелом"
+          }
+        }
+      }
+    },
     "Random difficulty" : {
       "comment" : "Home How you play card: difficulty in the summary",
       "localizations" : {
@@ -7923,6 +8061,29 @@
         }
       }
     },
+    "Report question" : {
+      "comment" : "#255: quiz ⋯ menu row (every build) and the title of the question report sheet",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahlas otázku"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahlás otázku"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поскаржся"
+          }
+        }
+      }
+    },
     "Right after the verdict" : {
       "comment" : "Auto-advance setting: the next question follows a short moment after the spoken verdict",
       "localizations" : {
@@ -7942,6 +8103,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Одразу після вердикту"
+          }
+        }
+      }
+    },
+    "Send" : {
+      "comment" : "#255 question report sheet: sends the report and closes the sheet",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pošli"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pošli"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надішли"
+          }
+        }
+      }
+    },
+    "Thanks, we'll take a look." : {
+      "comment" : "#255: brief thank-you that fades out after a question report was sent",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Díky, podíváme se na to."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vďaka, pozrieme sa na to."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дякуємо, ми це переглянемо."
+          }
+        }
+      }
+    },
+    "That's enough reports for today. Try again tomorrow." : {
+      "comment" : "#255: brief note when the account reached the daily limit of question reports; this report was not kept",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na dnešek je hlášení dost. Zkus to zítra."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na dnes je hlásení dosť. Skús to zajtra."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На сьогодні повідомлень досить. Спробуй завтра."
+          }
+        }
+      }
+    },
+    "The answer or a fact is wrong" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpověď nebo fakt nesedí"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpoveď alebo fakt nesedí"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відповідь або факт неправильні"
           }
         }
       }
@@ -8004,6 +8257,52 @@
         }
       }
     },
+    "The question gives the answer away" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otázka prozrazuje odpověď"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otázka prezrádza odpoveď"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Питання підказує відповідь"
+          }
+        }
+      }
+    },
+    "The question is unclear" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otázka je nejasná"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otázka je nejasná"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Питання незрозуміле"
+          }
+        }
+      }
+    },
     "Timed" : {
       "comment" : "Game mode: a few seconds per answer, no explanations",
       "localizations" : {
@@ -8023,6 +8322,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "На час"
+          }
+        }
+      }
+    },
+    "Too many reports at once. I'll send this one later." : {
+      "comment" : "#255: brief note when the account sent too many question reports within a minute; this one is kept and sent later",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Příliš mnoho hlášení najednou. Tohle pošlu později."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Priveľa hlásení naraz. Toto pošlem neskôr."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Забагато повідомлень одразу. Це надішлю пізніше."
+          }
+        }
+      }
+    },
+    "Type or say what's wrong (optional)" : {
+      "comment" : "#255 question report sheet: placeholder of the optional note, typed or dictated",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napiš nebo řekni, co nesedí (nepovinné)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napíš alebo povedz, čo nesedí (nepovinné)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напиши або скажи, що не так (необов'язково)"
           }
         }
       }

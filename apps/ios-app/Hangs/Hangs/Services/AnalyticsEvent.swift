@@ -89,6 +89,9 @@ enum AnalyticsEvent: Equatable {
     case homeRoundLengthChanged(questions: Int)
     /// #224.8: a question was skipped (button or voice); `quick` = the quick quiz was on.
     case questionSkipped(quick: Bool)
+    /// #255: the report sheet opened from the ⋯ menu (sent reports are the
+    /// server's `question_reported`).
+    case questionReportOpened(screen: QuestionReportScreen)
     /// #253.1: a quick game's time ran out on a question. `draftSent` = a
     /// typed answer not sent yet went out; otherwise the question counts wrong.
     case quickAnswerTimedOut(mode: QuickTimeoutMode, kind: ResultQuestionKind, draftSent: Bool)
@@ -155,6 +158,7 @@ enum AnalyticsEvent: Equatable {
         case .voiceLimitNoticeShown: "voice_limit_notice_shown"
         case .homeRoundLengthChanged: "home_round_length_changed"
         case .questionSkipped: "question_skipped"
+        case .questionReportOpened: "question_report_opened"
         case .quickAnswerTimedOut: "quick_answer_timed_out"
         case .packTopicChecked: "pack_topic_checked"
         case .packOrderOpened: "pack_order_opened"
@@ -267,6 +271,8 @@ enum AnalyticsEvent: Equatable {
             [("enabled", .bool(enabled))]
         case let .questionSkipped(quick):
             [("quick", .bool(quick))]
+        case let .questionReportOpened(screen):
+            [("screen", .string(screen.rawValue))]
         case let .quickAnswerTimedOut(mode, kind, draftSent):
             [("mode", .string(mode.rawValue)), ("kind", .string(kind.rawValue)), ("draft_sent", .bool(draftSent))]
         case let .packTopicChecked(verdict):

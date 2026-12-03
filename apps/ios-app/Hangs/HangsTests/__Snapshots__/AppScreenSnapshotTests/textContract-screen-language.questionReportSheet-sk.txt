@@ -1,0 +1,28 @@
+# texts
+Odpoveď alebo fakt nesedí
+Problém so zdrojom
+Moju odpoveď to neuznalo
+Otázka je nejasná
+Viac odpovedí je správnych
+Otázka prezrádza odpoveď
+Chyba v jazyku alebo preklade
+Táto otázka už bola
+V ktorom roku padol Berlínsky múr?
+Napíš alebo povedz, čo nesedí (nepovinné)
+Diktuj
+Zruš
+Pošli
+# identifiers
+report.reason.wrong_fact
+report.reason.source
+report.reason.answer_rejected
+report.reason.unclear
+report.reason.many_answers
+report.reason.gives_away
+report.reason.language
+report.reason.repeated
+report.question
+report.text
+report.mic
+report.cancel
+report.send

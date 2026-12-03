@@ -20,7 +20,8 @@ family round (#236) is never refused mid-round, like the question quota.
 On the voice-only model (#256 task 256.5b, ``usage.voice_only``) Trubbo Plus
 has a voice limit too (``plus_monthly_voice_answers``), always enforced, and
 pack credits no longer lift the limit: past it each voice answer spends one
-credit (keyed on the same answer key in ``credit_ledger``) until none are left.
+answer of today's daily-challenge bonus (free players), else one credit (keyed
+on the same answer key in ``credit_ledger``) until none are left.
 
 Refusal: 429 ``{"code": "voice_limit_reached", ...}`` before any STT is paid
 for. A build that declares the ``voice-allowance`` capability gets it as soon
@@ -103,6 +104,34 @@ async def credit_paid(session: AsyncSession, key: str) -> bool:
             select(CreditLedger.id).where(CreditLedger.voice_answer_key == key).limit(1)
         )
     ).first() is not None
+
+
+def _bonus_metric(key: str) -> str:
+    return f"voice_bonus:{key}"
+
+
+async def bonus_paid(session: AsyncSession, subject_id: str, key: str) -> bool:
+    """A daily-challenge bonus answer was already spent on this voice answer
+    (voice-only model, #256 task 256.5b)."""
+    return await already_charged(session, subject_id, _bonus_metric(key))
+
+
+async def mark_bonus_paid(
+    session: AsyncSession, subject_id: str, key: str, keep_until: date
+) -> None:
+    """Remember that the bonus paid for ``key`` — no commit. Dated
+    ``keep_until`` (the next monthly reset), not today, so the daily purge of
+    older ``usage_counters`` rows keeps it while a retry can still arrive."""
+    await session.execute(
+        pg_insert(UsageCounter)
+        .values(
+            subject_id=subject_id,
+            usage_date=keep_until,
+            metric=_bonus_metric(key),
+            amount=1,
+        )
+        .on_conflict_do_nothing()
+    )
 
 
 async def already_charged(session: AsyncSession, subject_id: str, key: str) -> bool:

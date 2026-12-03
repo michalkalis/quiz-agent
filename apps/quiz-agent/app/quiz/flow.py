@@ -169,12 +169,15 @@ class QuizFlowService:
         analytics: Optional[AnalyticsRecorder] = None,
         daily_challenge: Any = None,
         shared_quiz: Any = None,
+        asked_history: Any = None,
     ):
         self.analytics = analytics or AnalyticsRecorder()
         # #205 DailyChallengeService; None without a database.
         self.daily_challenge = daily_challenge
         # #232 SharedQuizService (records shared-quiz results); None without DB.
         self.shared_quiz = shared_quiz
+        # #256 AskedHistory (server memory of served questions); None without a database.
+        self.asked_history = asked_history
         self.session_manager = session_manager
         self.input_parser = input_parser
         self.question_retriever = question_retriever
@@ -531,6 +534,8 @@ class QuizFlowService:
             and not session.is_quota_exempt
         ):
             await self.usage_tracker.record_question(session.user_id)
+        if stored is not False and self.asked_history:
+            await self.asked_history.record(session, next_question.id)
 
         result.next_question_dict = translated_q_dict
 

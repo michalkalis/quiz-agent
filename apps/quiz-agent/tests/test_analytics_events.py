@@ -262,12 +262,16 @@ async def test_start_setup_events_keep_only_the_picks():
     opened = clean_properties(CLIENT_EVENTS["home_play_settings_opened"], {"name": "x"})
     assert opened == {}
     # 2026-12-02: skips, back-off and the lazy microphone ask.
-    assert clean_properties(CLIENT_EVENTS["start_setup_skipped"], {"step": "pace", "name": "x"}) == {"step": "pace"}
     assert clean_properties(
-        CLIENT_EVENTS["start_setup_auto_show_changed"], {"enabled": False, "source": "never_again", "name": "x"}
+        CLIENT_EVENTS["start_setup_skipped"], {"step": "pace", "name": "x"}
+    ) == {"step": "pace"}
+    assert clean_properties(
+        CLIENT_EVENTS["start_setup_auto_show_changed"],
+        {"enabled": False, "source": "never_again", "name": "x"},
     ) == {"enabled": False, "source": "never_again"}
     assert clean_properties(
-        CLIENT_EVENTS["mic_permission_asked"], {"source": "setup", "granted": True, "name": "x"}
+        CLIENT_EVENTS["mic_permission_asked"],
+        {"source": "setup", "granted": True, "name": "x"},
     ) == {"source": "setup", "granted": True}
 
 

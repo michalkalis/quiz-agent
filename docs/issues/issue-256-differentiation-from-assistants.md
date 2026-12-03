@@ -122,6 +122,21 @@ Founder 12-03: riadok „Vlastná téma pre túto partiu“ ako prvý v Mojich b
 - 256.6a Riadok a objednávka zo zakladania hry spolu; po objednaní sa balík v zozname objaví a po dokončení sa dá vybrať (dnešné správanie).
 - 256.6b Štart hry spolu po prvej dávke otázok (dnes len hotový balík): server aj appka.
 
+## Postup (2026-12-03)
+
+| Úloha | Stav |
+|---|---|
+| 256.1 Pamäť odohraných otázok na serveri | hotovo, nasadené (PR #1102) |
+| 256.2 „Overené · zdroj“ na výsledku | zlúčené (PR #1105); server treba nasadiť, appka v ďalšej verzii |
+| 256.3 Počty overených a vyradených pri vlastnom balíku | hotovo, pack-api nasadené (PR #1104); appka v ďalšej verzii |
+| Balík 100 otázok za 1,99 € | hotovo v App Store Connect aj v appke (PR #1101) |
+| 256.5a Dočasné čísla pre vydanú verziu | čaká na foundera (stránka „Limit len na hlas: čo hráč uvidí“); prepínače spúšťa founder |
+| 256.5b, 256.5c Server: limit len na hlas, hra spolu | hotovo, nasadené, vypnuté (PR #1103, #1106, #1107) |
+| 256.5d Appka: texty a obrazovky | čaká na odpovede foundera z tej istej stránky |
+| 256.5e Zapnutie | po vydaní novej verzie: `voice_only_limit` + `voice_only_min_build` |
+| 256.6a Riadok „Vlastná téma pre túto partiu“ | v kontrole (PR #1109); nová udalosť merania `pack_order_opened` čaká na povolenie zmeny servera |
+| 256.6b Štart hry spolu po prvej dávke | nezačaté |
+
 ## Mimo rozsahu
 
 - Nové platené položky, obmedzenie veľkosti partie, doplnky len pre Plus, zastavenie hry spolu s ponukou.

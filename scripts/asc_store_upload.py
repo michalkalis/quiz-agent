@@ -448,10 +448,10 @@ def step_age_rating(app_id: str) -> None:
 
 
 def step_phased_release(app_id: str) -> None:
-    """Release the MARKETING_VERSION over Apple's 7-day phased rollout (#207 task 207.3).
+    """Release the MARKETING_VERSION to everyone at once (founder, 2026-12-03; replaces #207 task 207.3).
 
-    A phased release can be attached until the version goes live; it starts INACTIVE and
-    Apple activates it on release, so a bad build reaches ~1 % of auto-updaters first.
+    No phased rollout is ever attached. A rollout that is still running (ACTIVE or PAUSED)
+    is completed, so every App Store user gets the version immediately.
     """
     print("phased-release")
     v = marketing_version()
@@ -463,13 +463,16 @@ def step_phased_release(app_id: str) -> None:
     cur = get(f"/appStoreVersions/{ver['id']}/appStoreVersionPhasedRelease")
     if "_error" in cur:
         raise SystemExit(f"  !! {cur}")
-    if cur.get("data"):
-        a = cur["data"]["attributes"]
-        print(f"  phased release: {a.get('phasedReleaseState')} day {a.get('currentDayNumber')}")
+    if not cur.get("data"):
+        print("  no phased release: goes to everyone on release")
         return
-    send("POST", "/appStoreVersionPhasedReleases", {"data": {
-        "type": "appStoreVersionPhasedReleases", "attributes": {"phasedReleaseState": "INACTIVE"},
-        "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
+    a = cur["data"]["attributes"]
+    print(f"  phased release: {a.get('phasedReleaseState')} day {a.get('currentDayNumber')}")
+    if a.get("phasedReleaseState") == "INACTIVE":  # not live yet: drop it so the release goes to everyone
+        send("DELETE", f"/appStoreVersionPhasedReleases/{cur['data']['id']}", None)
+    elif a.get("phasedReleaseState") in ("ACTIVE", "PAUSED"):
+        send("PATCH", f"/appStoreVersionPhasedReleases/{cur['data']['id']}", {"data": {
+            "type": "appStoreVersionPhasedReleases", "id": cur["data"]["id"], "attributes": {"phasedReleaseState": "COMPLETE"}}})
 
 
 PUBLIC_GROUP = "Public beta"

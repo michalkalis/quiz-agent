@@ -7,7 +7,8 @@
 //  difficulty (moved here from Home, same menus), who's playing (only while
 //  family mode is offered), game mode, sound mode and the number of
 //  questions, with the start setup's words. A round with kids is set by its
-//  age and topic, so it keeps the language, who plays and the sound only.
+//  age and topic, so it keeps the language, who plays, the game mode
+//  (founder 2026-12-02: kids can play timed too) and the sound.
 //
 
 import SwiftUI
@@ -47,11 +48,9 @@ struct HomePlayStyleSheet: View {
                         Text("With kids").tag(true)
                     }
                 }
-                if !playsWithKids {
-                    choice("Game mode", selection: $quickGame, identifier: "home.playStyle.pace") {
-                        Text("Timed").tag(true)
-                        Text("Relaxed").tag(false)
-                    }
+                choice("Game mode", selection: $quickGame, identifier: "home.playStyle.pace") {
+                    Text("Timed").tag(true)
+                    Text("Relaxed").tag(false)
                 }
                 choice("Audio mode", selection: $silentMode, identifier: "home.playStyle.sound") {
                     Text("Audio mode: on").tag(false)

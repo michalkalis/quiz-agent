@@ -7630,25 +7630,25 @@
         }
       }
     },
-    "Report a problem" : {
+    "Report question" : {
       "comment" : "#255: quiz ⋯ menu row (every build) and the title of the question report sheet",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nahlas problém s otázkou"
+            "value" : "Nahlas otázku"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nahlás problém s otázkou"
+            "value" : "Nahlás otázku"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Повідом про проблему з питанням"
+            "value" : "Повідом про питання"
           }
         }
       }

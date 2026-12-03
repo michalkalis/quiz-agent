@@ -195,7 +195,7 @@ struct QuizPauseToolbarButton: View {
 /// The ⋯ menu: everything that is NOT a mid-question control. Feedback and
 /// Rate question keep their TestFlight/Debug gating — nil closure = no row,
 /// which is exactly what an App Store build passes.
-/// #255 (founder 2026-12-02): "Report a problem" is the top row in every
+/// #255 (founder 2026-12-02): "Report question" is the top row in every
 /// build, the one way a player reports a question (no new buttons on the
 /// question or result screen); nil = no quiz to report from.
 struct QuizOverflowMenu: View {
@@ -208,7 +208,7 @@ struct QuizOverflowMenu: View {
         Menu {
             if let onReportQuestion {
                 Button(action: onReportQuestion) {
-                    Label("Report a problem", systemImage: "flag")
+                    Label("Report question", systemImage: "flag")
                 }
                 .accessibilityIdentifier("report.entry")
             }

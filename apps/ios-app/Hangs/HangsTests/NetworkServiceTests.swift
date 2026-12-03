@@ -794,6 +794,29 @@ extension NetworkServiceTests {
         #expect(json["text"] == nil, "no note = no text field")
     }
 
+    /// WHY: founder decision 2026-12-03: a report with no reason just flags
+    /// the question. The server's `reasons` field is required (PR #1097
+    /// allows it empty), so the body must carry `"reasons": []`, never drop it.
+    @Test("a bare flag posts an empty reasons list")
+    func reportQuestionEmptyReasons() async throws {
+        let service = makeService()
+        let captured = OSAllocatedUnfairLock<URLRequest?>(initialState: nil)
+        StubURLProtocol.handler = { req in
+            captured.withLock { $0 = req }
+            return (.make(status: 200), Data(#"{"id":"r-2"}"#.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        _ = try await service.reportQuestion(PendingQuestionReport(
+            sessionId: "s1", questionId: "q9", reasons: [], text: nil, screen: .question
+        ))
+
+        let request = try #require(captured.withLock { $0 })
+        let body = try #require(readBody(from: request))
+        let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
+        #expect(json["reasons"] as? [String] == [])
+    }
+
     /// WHY: the two report limits lead to different things on the phone
     /// (daily: drop and say so; minute: keep for later), so the app must
     /// tell them apart by the server's code.

@@ -197,7 +197,7 @@ struct ContentView: View {
         return entry
     }
 
-    /// #255: "Report a problem" in the ⋯ menu, every build.
+    /// #255: "Report question" in the ⋯ menu, every build.
     private var reportEntry: QuestionReportEntry {
         appState.makeQuestionReportEntry(for: viewModel)
     }

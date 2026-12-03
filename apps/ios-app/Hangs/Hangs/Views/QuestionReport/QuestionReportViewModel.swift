@@ -65,13 +65,11 @@ final class QuestionReportViewModel: ObservableObject, Identifiable {
         selectedReasons.contains(reason)
     }
 
-    /// A reason is what makes a report countable; the text is optional.
-    var canSend: Bool { !selectedReasons.isEmpty }
-
-    /// The report as the server takes it: reasons in the sheet's order, the
-    /// text trimmed and capped at the server's 500 code points.
-    var report: PendingQuestionReport? {
-        guard canSend else { return nil }
+    /// The report as the server takes it (founder 2026-12-03: reasons and
+    /// text are both optional, a bare report just flags the question):
+    /// reasons in the sheet's order, empty when none is ticked, the text trimmed and capped at the server's 500
+    /// code points.
+    var report: PendingQuestionReport {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(scalars: PendingQuestionReport.textLimit)
         return PendingQuestionReport(
             sessionId: sessionId,
@@ -86,7 +84,6 @@ final class QuestionReportViewModel: ObservableObject, Identifiable {
     /// so its words land in the report, then the outbox takes over.
     func send() async {
         await dictation.stop()
-        guard let report else { return }
         onSend(report)
     }
 

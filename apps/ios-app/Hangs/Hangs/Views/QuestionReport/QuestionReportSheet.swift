@@ -3,8 +3,9 @@
 //  Hangs
 //
 //  #255 (founder 2026-12-02): a player reports a problem with a question from
-//  the quiz ⋯ menu. A stock sheet: the eight reasons as a multi-select list
-//  (tap = checkmark), an optional note typed or dictated, Send in the bar.
+//  the quiz ⋯ menu. A stock sheet: the eight reasons as an optional
+//  multi-select list (tap = checkmark), an optional note typed or dictated,
+//  Send in the bar, on from the start (founder 2026-12-03: a bare flag counts).
 //  Send closes the sheet at once; the outbox sends in the background and the
 //  thank-you appears over the quiz (`QuestionReportNoticeView`).
 //
@@ -47,7 +48,7 @@ struct QuestionReportSheet: View {
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
             .background(Theme.Hangs.Colors.bg.ignoresSafeArea())
-            .navigationTitle("Report a problem")
+            .navigationTitle("Report question")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -56,7 +57,6 @@ struct QuestionReportSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Send", action: send)
-                        .disabled(!viewModel.canSend)
                         .accessibilityIdentifier("report.send")
                 }
             }

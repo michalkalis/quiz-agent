@@ -18,7 +18,7 @@ struct QuestionView: View {
     @ObservedObject var viewModel: QuizViewModel
     /// #155 TestFlight-only rating affordance; nil (the default) = no chip.
     var ratingEntry: QuestionRatingEntry?
-    /// #255: the ⋯ menu's "Report a problem" in every build; nil = no row.
+    /// #255: the ⋯ menu's "Report question" in every build; nil = no row.
     var reportEntry: QuestionReportEntry?
     /// #176: whether TestFlight/Debug-only surfaces may render — here the
     /// provenance + review-badge row under the question. Injected as a plain

@@ -57,7 +57,7 @@ def eval_set() -> list[dict]:
     return rows
 
 
-async def _run(tag: str, cap_usd: float, limit: int | None) -> None:
+async def _run(tag: str, cap_usd: float, limit: int | None, headroom: float) -> None:
     from app.verification import whole_question_check as wq
     from app.verification.fact_verifier import FactVerifier
     from app.verification.source_fetch import fetch_source
@@ -70,12 +70,13 @@ async def _run(tag: str, cap_usd: float, limit: int | None) -> None:
     verifier = FactVerifier()
     print(f"model={verifier._model} already spent ${spent:.2f} on {len(done)} rows", flush=True)
     sem = asyncio.Semaphore(6)
-    todo = [r for r in eval_set() if r["id"] not in done][:limit]
+    order = {"clean": 0, "control": 0, "defect": 1, "hold": 2}  # false-alarm rate first
+    todo = sorted((r for r in eval_set() if r["id"] not in done), key=lambda r: order[r["kind"]])[:limit]
 
     async def one(row: dict) -> dict | None:
         nonlocal spent
         async with sem:
-            if spent >= cap_usd - 0.5:  # headroom for in-flight calls
+            if spent >= cap_usd - headroom:  # headroom for in-flight calls
                 return None
             src = await fetch_source(row["q"].get("source_url") or "")
             res = await wq.check_whole_question(row["q"], src, verifier, bar=0.0)
@@ -159,6 +160,7 @@ def main() -> None:
     ap.add_argument("cmd", choices=["run", "report", "export"])
     ap.add_argument("--tag", default="v1")
     ap.add_argument("--cap-usd", type=float, default=8.0)
+    ap.add_argument("--headroom", type=float, default=0.5)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--env-file")
     a = ap.parse_args()
@@ -168,7 +170,7 @@ def main() -> None:
         load_dotenv(a.env_file, override=True)
     os.environ["LLM_GATEWAY"] = "direct"  # #238 eval: direct provider only, never a gateway
     if a.cmd == "run":
-        asyncio.run(_run(a.tag, a.cap_usd, a.limit))
+        asyncio.run(_run(a.tag, a.cap_usd, a.limit, a.headroom))
     elif a.cmd == "export":
         export(a.tag)
     else:

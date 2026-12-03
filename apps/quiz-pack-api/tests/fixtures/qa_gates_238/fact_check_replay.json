@@ -968,62 +968,69 @@
     "claims": [
      {
       "field": "question",
-      "claim": "U soutoku u Mělníka je Vltava delší než Labe.",
-      "kind": "checkable",
-      "status": "supported",
-      "citation": "„Ačkoliv je Vltava k místu soutoku delší…\""
-     },
-     {
-      "field": "question",
-      "claim": "U soutoku u Mělníka je Vltava vodnatější (má větší průtok) než Labe.",
+      "claim": "Na soutoku u Mělníka je Vltava delší než Labe (k místu soutoku).",
       "kind": "checkable",
       "status": "supported",
       "citation": "„Ačkoliv je Vltava k místu soutoku delší a vodnější…\""
      },
      {
       "field": "question",
-      "claim": "Po soutoku u Mělníka nese tok dál jméno Labe.",
+      "claim": "Na soutoku u Mělníka má Vltava větší průtok (je vodnatější) než Labe.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "„nese tok dále oproti zvyklostem jméno Labe.\""
+      "citation": "„Ačkoliv je Vltava k místu soutoku delší a vodnější…\""
+     },
+     {
+      "field": "question",
+      "claim": "Po soutoku u Mělníka pokračuje tok pod jménem Labe.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„…nese tok dále oproti zvyklostem jméno Labe.\""
+     },
+     {
+      "field": "question",
+      "claim": "Soutok Vltavy a Labe je u Mělníka.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„…ústi zleva do Labe v Mělníku.\""
      },
      {
       "field": "answer",
-      "claim": "Správná odpověď: Vltava.",
+      "claim": "Správná odpověď uvedená v zadání (Vltava) je správná.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "„u Mělníka … se vlévá do Labe.\""
+      "citation": "„Vltava … ústí zleva do Labe v Mělníku.\""
      },
      {
       "field": "explanation",
       "claim": "Vltava měří zhruba 430 kilometrů.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "„s délkou 430,2 km\""
+      "citation": "„Vltava … s délkou 430,2 km\""
      },
      {
       "field": "explanation",
-      "claim": "Vltava je nejdelší řekou Česka.",
+      "claim": "Vltava je nejdelší řekou na území Česka.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "„nejdelší řekou na území Česka.\""
+      "citation": "„…nejdelší řekou na území Česka.\""
      },
      {
       "field": "explanation",
-      "claim": "Labe si jméno drží jen tradicí (tj. název přetrvává bez jiného důvodu).",
+      "claim": "Labe si drží jméno proto, že bylo pojmenováno dřív (tj. jeho hydronym je starší než jméno Vltavy).",
       "kind": "checkable",
+      "status": "supported",
+      "citation": "„Slované se s hydronymem Labe seznámili nejdříve během 6. století.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Formulace, že „Labe si jméno drží jen tradicí\" (tj. výhradně z historické tradice), je interpretační (framing).",
+      "kind": "framing",
       "status": "unsupported",
       "citation": ""
-     },
-     {
-      "field": "explanation",
-      "claim": "Důvodem je, že Labe bylo pojmenováno dřív než Vltava (tj. jeho hydronym je starší).",
-      "kind": "checkable",
-      "status": "supported",
-      "citation": "\"First attested in Latin as Albis\" (Elbe) — Vltava is attested later (Fuldal annals 872)."
      }
     ],
-    "confidence": 0.78,
+    "confidence": 0.95,
     "answer_correct": true,
     "explanation_vs_excerpt": "consistent",
     "replacement_source_url": null
@@ -1035,48 +1042,55 @@
     "claims": [
      {
       "field": "question",
-      "claim": "Jež je malý, nočný návštevník záhrad.",
+      "claim": "Jež je malý nočný návštevník záhrad.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "“You can make your garden more hedgehog-friendly...”"
+      "citation": "“European hedgehogs are nocturnal”"
      },
      {
       "field": "question",
-      "claim": "Jež je voči jedu vretenice do veľkej miery odolný.",
+      "claim": "Jež je do veľkej miery odolný voči jedu vretenice (má čiastočnú imunitu / odolnosť voči hadiemu jedu).",
       "kind": "checkable",
-      "status": "contradicted",
-      "citation": "“thought to convey (partial) immunity to snake venom.”"
+      "status": "supported",
+      "citation": "“plasma contains factor(s) which neutralize the hemorrhagic activity of European viper (Vipera berus) venom.”"
      },
      {
       "field": "answer",
-      "claim": "Správna odpoveď: jež (hedgehog).",
+      "claim": "Správna odpoveď: jež.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "“Hedgehogs... feed on... snakes.”"
+      "citation": "“Erinacin ... from the European hedgehog ... thought to convey (partial) immunity to snake venom.”"
      },
      {
       "field": "explanation",
-      "claim": "Jež má v krvi látky, ktoré oslabujú hadí jed (plazmatické faktory neutralizujú hemorrhagickú aktivitu jedu Vipera berus).",
+      "claim": "Jež má v krvi (plazme) látky, ktoré oslabujú alebo neutralizujú hadí jed (antihemorrhagické faktory).",
       "kind": "checkable",
       "status": "supported",
       "citation": "“Hedgehog (Erinaceus europaeus) plasma contains factor(s) which neutralize the hemorrhagic activity of European viper (Vipera berus) venom.”"
      },
      {
       "field": "explanation",
-      "claim": "Jež dokáže vretenicu uhryznúť a zjesť (hedgehogy konzumujú hady, najmä mláďatá).",
+      "claim": "Jež dokáže zjesť vretenicu (existujú pozorovania ježa konzumujúceho vretenicu).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "“They feed on... snakes.”"
+      "citation": "“observed and photographed a Western European hedgehog eating a dead snake.”"
      },
      {
       "field": "explanation",
-      "claim": "Ostne (zrolovanie do guľky) ho chránia pred hadími zubami.",
+      "claim": "Jež dokáže uhryznúť vretenicu (t. j. zahryznúť do hada).",
+      "kind": "checkable",
+      "status": "unsupported",
+      "citation": "Observation cited shows the viper was found lifeless and “these wounds could be due to predation or, more likely, to a previous accident.”"
+     },
+     {
+      "field": "explanation",
+      "claim": "Ostne (pichľavý chvost/chrbtová srsť) ježa ho chránia pred hadími zubami a inými predátormi (obranný val/spiny pri zvieraní do klbka).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "“A hedgehog that feels threatened can roll into a tight spiny ball.”"
+      "citation": "“To protect themselves, hedgehogs have the ability to curl into a defensive ball that exposes only erected spines.”"
      }
     ],
-    "confidence": 0.88,
+    "confidence": 0.7,
     "answer_correct": true,
     "explanation_vs_excerpt": "consistent",
     "replacement_source_url": null
@@ -1091,28 +1105,49 @@
       "claim": "The very first product ever scanned by a barcode reader at a supermarket checkout cost 67 cents.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"That item was a 10-pack of Wrigley's Juicy Fruit gum that cost 67 cents.\""
-     },
-     {
-      "field": "question",
-      "claim": "The first UPC-marked item was scanned at Marsh supermarket in Troy, Ohio at 8:01 A.M. on June 26, 1974.",
-      "kind": "checkable",
-      "status": "supported",
-      "citation": "\"Forty years ago, on June 26, 1974...Sharon Buchanan was the first cashier to scan a GS1 barcode at a Marsh Supermarket in Troy, Ohio.\""
+      "citation": "\"the NCR cash register in the store rang up 67 cents.\""
      },
      {
       "field": "answer",
-      "claim": "The first scanned item was a 10‑pack of Wrigley's Juicy Fruit chewing gum (i.e. chewing gum).",
+      "claim": "The first product scanned was chewing gum.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"That item was a 10-pack of Wrigley's Juicy Fruit gum\""
+      "citation": "\"a 10-pack of Wrigley's Juicy Fruit chewing gum was scanned\""
      },
      {
       "field": "explanation",
-      "claim": "\"That pack of gum is now on display at the Smithsonian.\" (as stated in the explanation)",
+      "claim": "It was a pack of Wrigley's Juicy Fruit gum.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"a 10-pack of Wrigley's Juicy Fruit chewing gum was scanned\""
+     },
+     {
+      "field": "explanation",
+      "claim": "It was at a supermarket in Troy, Ohio.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"scanned at retail checkout at Marsh supermarket in Troy, Ohio.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "That pack of gum is now on display at the Smithsonian.",
       "kind": "checkable",
       "status": "contradicted",
-      "citation": "\"A part of the gum packet went on display at the Smithsonian Museum of American History in Washington, D.C.\""
+      "citation": "\"A part of the gum packet went on display at the Smithsonian Museum of American History\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The gum scanned was a 10-pack.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"At 8:01 A.M., a 10-pack of Wrigley's Juicy Fruit chewing gum was scanned\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The first UPC-marked item was scanned on June 26, 1974 at 8:01 A.M.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"On June 26th, 1974... At 8:01 A.M., a 10-pack... was scanned\""
      }
     ],
     "confidence": 0.0,
@@ -1126,49 +1161,56 @@
    "data": {
     "claims": [
      {
-      "field": "question",
-      "claim": "The geyser is located in a village near Košice.",
-      "kind": "checkable",
-      "status": "supported",
-      "citation": "Obec Herľany leží ... 27 km severovýchodne od metropoly ... mesta Košice."
-     },
-     {
-      "field": "question",
-      "claim": "It is the only geyser in Slovakia.",
-      "kind": "checkable",
-      "status": "supported",
-      "citation": "Je to jediný gejzír na Slovensku."
-     },
-     {
-      "field": "question",
-      "claim": "It erupts only about once every approximately a day and a half.",
-      "kind": "checkable",
-      "status": "supported",
-      "citation": "The current eruption intervals are between 32 - 34 hours."
-     },
-     {
       "field": "answer",
-      "claim": "The correct answer given is Herľany (the geyser is in the village Herľany).",
+      "claim": "The correct answer is Herľany (the geyser is located in the village of Herľany).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "Herľany geyser ... is a geyser located in the village of Herľany in Slovakia."
+      "citation": "\"The site is situated near the village of Herl'any in the middle part of the Kosická basin\""
+     },
+     {
+      "field": "question",
+      "claim": "Herľany is a village/municipality.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The village is known for the Herľany geyser, the only full-scale geyser in Slovakia\""
+     },
+     {
+      "field": "question",
+      "claim": "Herliansky (Herľany) geyser is the only geyser in Slovakia.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"the only full-scale geyser in Slovakia\""
+     },
+     {
+      "field": "question",
+      "claim": "The geyser erupts only about once every day and a half (current intervals about 32–34 hours).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The current eruption intervals are between 32 - 34 hours\""
      },
      {
       "field": "explanation",
-      "claim": "Herliansky gejzír is a cold geyser driven by carbon dioxide, not hot steam.",
+      "claim": "Herliansky geyser is a cold (low-temperature) geyser, not a hot (steam-driven) geyser.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "The carbon oxide acts as a main energy source causing fluctuating water eruptions."
+      "citation": "\"different from typical geysers ... and its low temperature thermal water\""
      },
      {
       "field": "explanation",
-      "claim": "During eruption it reaches a height of around 15 metres.",
+      "claim": "The geyser is driven by carbon oxide (carbon dioxide) as the main energy source.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "with the water reaching a height of 15 meters."
+      "citation": "\"The carbon oxide acts as a main energy source causing fluctuating water eruptions\""
+     },
+     {
+      "field": "explanation",
+      "claim": "During eruption the water reaches about 15 metres in height.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"with the water reaching a height of 15 meters\""
      }
     ],
-    "confidence": 0.93,
+    "confidence": 0.95,
     "answer_correct": true,
     "explanation_vs_excerpt": "consistent",
     "replacement_source_url": null
@@ -1180,48 +1222,41 @@
     "claims": [
      {
       "field": "question",
-      "claim": "In Singapore you can be fined for failing to do a simple thing after using a public toilet (i.e. failing to flush).",
+      "claim": "In Singapore you can be fined for failing to flush a public (publicly accessible) toilet after using it.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "“Any person who has urinated or defecated in any sanitary convenience with a flushing system to which the public has access shall flush the sanitary convenience immediately after using it.”"
+      "citation": "\"shall flush the sanitary convenience immediately after using it.\""
      },
      {
       "field": "answer",
-      "claim": "The required action is to flush the toilet (Flush).",
+      "claim": "Correct answer: Flush (i.e., the thing you must do is flush the toilet).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "Regulation text requires a user of a public flushing sanitary convenience to flush it immediately after use."
+      "citation": "\"shall flush the sanitary convenience immediately after using it.\""
      },
      {
       "field": "explanation",
-      "claim": "Not flushing a public toilet is a fineable offence in Singapore.",
+      "claim": "Not flushing a public toilet is a fineable offence in Singapore, with penalties that can reach S$1,000.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "Regulation requires flushing after use; failing to comply is an offence under the Public Cleansing Regulations."
+      "citation": "\"for a first offence, to a fine not exceeding $1,000\""
      },
      {
       "field": "explanation",
-      "claim": "Penalties for this offence can reach (up to) S$1,000 for a first conviction.",
+      "claim": "Enforcement officers have carried out spot checks to enforce flushing (i.e., spot checks have been used to check compliance).",
       "kind": "checkable",
-      "status": "supported",
-      "citation": "“Offenders are liable to a maximum fine of $1,000 for the first conviction.”"
+      "status": "unsupported",
+      "citation": ""
      },
      {
       "field": "explanation",
-      "claim": "Enforcement officers have carried out spot checks of public restrooms to enforce cleanliness/related regulations.",
+      "claim": "The legal requirement appears in regulation 16 of the Environmental Public Health (Public Cleansing) Regulations (requirement to flush after urinating/defecating in public sanitary conveniences).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "“Enforcement officers do conduct spot checks of public restrooms, and this is not an idle threat.”"
-     },
-     {
-      "field": "explanation",
-      "claim": "The question's explanation matches the stored source excerpt that said a first-time conviction can carry a fine up to S$1,000 and higher penalties for repeat offenders.",
-      "kind": "checkable",
-      "status": "supported",
-      "citation": "“liable on conviction to a fine not exceeding $1,000 and, in the case of a second or subsequent conviction, to a fine not exceeding $2,000.”"
+      "citation": "\"16. Any person who has urinated or defecated... shall flush the sanitary convenience\""
      }
     ],
-    "confidence": 0.95,
+    "confidence": 0.7,
     "answer_correct": true,
     "explanation_vs_excerpt": "consistent",
     "replacement_source_url": null
@@ -1233,64 +1268,43 @@
     "claims": [
      {
       "field": "question",
-      "claim": "Sea otters have a loose pocket of skin under each front leg.",
+      "claim": "Sea otters have a loose pouch of skin under each foreleg that extends across the chest.",
       "kind": "checkable",
       "status": "supported",
       "citation": "\"Under each foreleg, the sea otter has a loose pouch of skin that extends across the chest.\""
      },
      {
-      "field": "question",
-      "claim": "Besides food, an otter often keeps a tool in that pouch.",
-      "kind": "checkable",
-      "status": "contradicted",
-      "citation": "\"In this pouch (preferentially the left one), the animal stores collected food to bring to the surface, and sometimes a rock...\""
-     },
-     {
       "field": "answer",
-      "claim": "The tool kept in the pouch is a rock.",
+      "claim": "Besides food, an otter sometimes stores a rock in that pouch (i.e., the correct answer 'a rock' is accurate).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"...and sometimes a rock that is used to break open shellfish and clams.\""
+      "citation": "\"In this pouch (preferentially the left one), the animal stores collected food... and sometimes a rock that is used to break open shellfish and clams.\""
      },
      {
       "field": "explanation",
-      "claim": "Otters float on their backs.",
+      "claim": "Sea otters eat while floating on their backs at the surface.",
       "kind": "checkable",
       "status": "supported",
       "citation": "\"At the surface, the sea otter eats while floating on its back...\""
      },
      {
       "field": "explanation",
-      "claim": "They put the rock on their chest.",
-      "kind": "checkable",
-      "status": "unsupported",
-      "citation": ""
-     },
-     {
-      "field": "explanation",
-      "claim": "They smash clams against the rock.",
+      "claim": "They put a rock on their chest (use it as an anvil/hammer) and pound/smash hard-shelled prey such as clams and (in some populations) sea urchins against it.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"...sometimes a rock that is used to break open shellfish and clams.\""
+      "citation": "\"pounding food using a stone as a hammer or anvil on the chest while floating at the surface\""
      },
      {
       "field": "explanation",
-      "claim": "They smash sea urchins against the rock.",
+      "claim": "Many sea otters keep the same favourite rock for a long time (i.e., individuals routinely retain a personal 'favorite' rock across long periods).",
       "kind": "checkable",
       "status": "unsupported",
-      "citation": ""
-     },
-     {
-      "field": "explanation",
-      "claim": "Many keep the same favourite rock for a long time.",
-      "kind": "checkable",
-      "status": "unsupported",
-      "citation": ""
+      "citation": "\"There are no data at present on the selection or rate of re-use of stone tools among sea otters.\""
      }
     ],
-    "confidence": 0.15,
+    "confidence": 0.8,
     "answer_correct": true,
-    "explanation_vs_excerpt": "contradicts",
+    "explanation_vs_excerpt": "consistent",
     "replacement_source_url": null
    }
   },
@@ -1300,41 +1314,41 @@
     "claims": [
      {
       "field": "question",
-      "claim": "Na záhrade sa z kompostu v mrazivé ráno niekedy parí, akoby ho niekto zvnútra vykuroval.",
+      "claim": "Kompost môže v mrazivé ráno vydávať paru, ak má vnútorné teplo (vyzerá, akoby ho niekto zvnútra vykuroval).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "Opening a compost pile on a chilly morning allows steam to escape."
+      "citation": "Compost piles often steam in cold weather."
      },
      {
       "field": "answer",
-      "claim": "Kopu v skutočnosti zohrievajú mikroorganizmy (microorganisms).",
+      "claim": "Mikroorganizmy (microorganisms) sú to, čo skutočne zohrieva kompostnú kopu.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "As organisms decompose waste, they generate heat."
+      "citation": "Bacteria are responsible for most of the decomposition and heat generation in compost."
      },
      {
       "field": "explanation",
-      "claim": "Baktérie a huby pri rozklade odpadu uvoľňujú teplo.",
+      "claim": "Baktérie a huby pri rozklade organického odpadu uvoľňujú teplo (pri aerobnom rozklade mikroorganizmy produkujú teplo).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "The composting process occurs through the work of microorganisms, mainly bacteria and fungi."
+      "citation": "Bacteria are responsible for most of the decomposition and heat generation in compost."
      },
      {
       "field": "explanation",
-      "claim": "Vnútro dobrého kompostu môže mať aj 60 až 70 stupňov (°C).",
+      "claim": "Vnútro dobre spravovaného (aktívneho) kompostu môže dosiahnuť teploty okolo 60–70 °C.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "Temperatures in the range of 50–70°C generally work well."
+      "citation": "commercial or municipal scale compost systems may ... reach temperatures of 60-70°C."
      },
      {
       "field": "explanation",
-      "claim": "Taká teplota stačí na to, aby zničilo mnohé semená burín.",
+      "claim": "Teploty v tejto triede (≈55–70 °C pri dostatočnej dobe vystavenia) stačia zničiť mnohé semená burín (aspoň pre mnohé druhy; účinok závisí od druhu a doby vystavenia).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "An effective temperature target for destroying weed seeds is 60°C (140°F)."
+      "citation": "This stage also is important for destroying thermosensitive pathogens, fly larvae, and weed seeds."
      }
     ],
-    "confidence": 0.95,
+    "confidence": 0.92,
     "answer_correct": true,
     "explanation_vs_excerpt": "consistent",
     "replacement_source_url": null
@@ -1346,62 +1360,55 @@
     "claims": [
      {
       "field": "question",
-      "claim": "The name of the country originated from an indigenous word (kanata) meaning 'village' or 'settlement'.",
+      "claim": "Názov jednej obrovskej krajiny pochádza z indiánskeho slova, ktoré znamenalo 'dedina' alebo 'osada'.",
       "kind": "checkable",
       "status": "supported",
       "citation": "\"origin is now accepted as coming from the Laurentian language word kanata, meaning 'village' or 'settlement'.\""
      },
      {
-      "field": "question",
-      "claim": "The country described is a very large country (the second-largest country in the world by area).",
-      "kind": "checkable",
-      "status": "supported",
-      "citation": "\"making it the second-largest country by total area\""
-     },
-     {
-      "field": "options",
-      "claim": "No answer options were provided (open answer).",
-      "kind": "checkable",
-      "status": "supported",
-      "citation": ""
-     },
-     {
       "field": "answer",
-      "claim": "The correct answer given is Canada.",
+      "claim": "Touto krajinou je Kanada (Canada).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"By the mid-1500s, European books and maps began referring to this region as Canada.\""
+      "citation": "\"Cartier transcribed the Saint-Lawrence Iroquoian word (pronounced [kanata]) as 'Canada' ... and was the first European to use the word to refer not only to the village ...\""
      },
      {
       "field": "explanation",
-      "claim": "In 1535 indigenous inhabitants used the word 'kanata' to direct French explorer Jacques Cartier to the village of Stadacona.",
+      "claim": "Domorodí obyvatelia v roku 1535 ukázali francúzskemu moreplavcovi Jacquesovi Cartierovi osadu a použili slovo 'kanata' pri usmernení k tejto osade.",
       "kind": "checkable",
       "status": "supported",
       "citation": "\"In 1535, indigenous inhabitants of the present-day Quebec City region used the word to direct French explorer Jacques Cartier to the village of Stadacona.\""
      },
      {
       "field": "explanation",
-      "claim": "Jacques Cartier thought 'kanata' was the name of the whole country (i.e., he misunderstood it as the country's name).",
+      "claim": "Cartier si myslel, že 'kanata' je meno celého územia/krajiny (t. j. nesprávne pochopil, že ide o vlastné meno celej oblasti).",
       "kind": "checkable",
       "status": "contradicted",
       "citation": "\"A widespread perception ... is that Cartier misunderstood ... This is not supported by Cartier's own writings ... Cartier fully understands the actual meaning of the word ('They call a town Canada').\""
      },
      {
       "field": "explanation",
-      "claim": "Today the country's name effectively means 'village' (i.e., the country's name derives from a word meaning 'village').",
+      "claim": "Slovo 'kanata' (Laurentian / St. Lawrence Iroquoian) znamená 'dedina' alebo 'osada'.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"The name Canada is now generally accepted as originating from the St. Lawrence Iroquoian word kanata, meaning 'village' or 'settlement'.\""
+      "citation": "\"the St. Lawrence Iroquoian word kanata ([kana:taʔ]), meaning 'village' or 'settlement'.\""
      },
      {
       "field": "explanation",
-      "claim": "The referenced French explorer was Jacques Cartier.",
+      "claim": "Kanada je druhá najväčšia krajina sveta podľa celkovej rozlohy.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"...used the word to direct French explorer Jacques Cartier...\""
+      "citation": "\"2 | Canada | 9,984,670 (3,855,100)\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Jacques Cartier bol francúzsky moreplavec / prieskumník.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"used the word to direct French explorer Jacques Cartier\""
      }
     ],
-    "confidence": 0.15,
+    "confidence": 0.0,
     "answer_correct": true,
     "explanation_vs_excerpt": "contradicts",
     "replacement_source_url": null
@@ -1413,51 +1420,44 @@
     "claims": [
      {
       "field": "question",
-      "claim": "Čeští otužilci mají jednoduché pravidlo: ve studené/ledové vodě smíš zůstat tolik minut, kolik má voda stupňů (Celsius).",
+      "claim": "Among Czech cold-water swimmers there is a simple orientation rule for how long to stay in icy water: 'as many minutes as the water has degrees' (one minute per degree).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "„Kolik stupňů nad nulou má voda, tolik minut v ní buď.“"
+      "citation": "Používá se orientační pravidlo jedna minuta na jeden stupeň Celsia jako horní hranice pro zkušené otužilce."
      },
      {
       "field": "answer",
-      "claim": "Správné vyplnění doplňovačky je „Stupňů“ (tj. počet minut = počet stupňů Celsia).",
+      "claim": "The missing word in the question is 'stupňů' (degrees).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "Pravidlo „co stupeň, to minuta“/„minuta na stupeň\" je uváděné jako orientační pravidlo otužilců."
+      "citation": "Orientační pravidlo jedna minuta na jeden stupeň Celsia (minuta na stupeň)."
      },
      {
       "field": "explanation",
-      "claim": "Při čtyřech stupních tedy zhruba čtyři minuty (1 minuta na 1 stupeň).",
+      "claim": "By that rule, at four degrees one would stay roughly four minutes in the water.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "„Používá se orientační pravidlo jedna minuta na jeden stupeň Celsia jako horní hranice pro zkušené otužilce.\""
+      "citation": "Používa sa orientačné pravidlo jedna minúta na jeden stupeň... pri vode s teplotou osem stupňov tedy zhruba osm minut, při čtyřech stupních čtyři."
      },
      {
       "field": "explanation",
-      "claim": "Chladná voda odebírá teplo mnohem rychleji než vzduch.",
+      "claim": "Cold water removes heat from the body much faster than cold air (water conducts heat away far more quickly).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"Water conducts heat away from the body approximately 25 times faster than air.\""
+      "citation": "Water conducts heat away from the body 25 times faster than air."
      },
      {
       "field": "explanation",
-      "claim": "I zkušení otužilci hlídají čas (tj. neplavou libovolně dlouho).",
+      "claim": "Therefore even experienced cold-water swimmers monitor/limit their time in the water.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"Zkušení otužilci dobu kterou mají plavat většinou znají\" (doporučené limity v textu)."
-     },
-     {
-      "field": "stored_source_excerpt",
-      "claim": "Cited source gives numeric limits (např. při teplotě vody 15–20°C max. 40 minut; pod 10°C max. 10 minut; do 4°C max. 5 minut pro určité skupiny).",
-      "kind": "checkable",
-      "status": "supported",
-      "citation": "\"Při teplotě vody 15-20oC plaveme maximálně 40 minut... při teplotě vody pod 10oC více jak 10 minut a při teplotě vody do 4oC více jak 5 minut.\""
+      "citation": "Otužilci se často řídí pravidlem „minuta na stupeň\", ale i to je jen orientační a platí pro zkušené."
      }
     ],
     "confidence": 0.92,
     "answer_correct": true,
-    "explanation_vs_excerpt": "consistent",
-    "replacement_source_url": "https://www.otuzilcifm.cz/odpovedi-na-otazky-kolem-otuzovani/"
+    "explanation_vs_excerpt": "contradicts",
+    "replacement_source_url": null
    }
   },
   "8d997468-40fe-4ef1-8a39-b883e20a1777": {
@@ -1466,44 +1466,44 @@
     "claims": [
      {
       "field": "question",
-      "claim": "In Poland, a classic hangover cure is to drink the leftover salty liquid from a jar of pickles.",
+      "claim": "In Poland, a classic hangover cure is to drink the leftover salty liquid (pickle brine) from a jar of pickles.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"Poles favour downing a glass of brine from sour pickles to ease the morning doldrums.\""
+      "citation": "“Pickle brine, a well-known hangover cure in Poland.”"
      },
      {
       "field": "answer",
-      "claim": "The correct answer is: Pickles.",
+      "claim": "The correct answer is Pickles (the brine comes from pickled cucumbers/pickles).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"A slug of 'juice' from a jar of pickles or sauerkraut is a popular remedy in Poland.\""
+      "citation": "“Pickle brine...it’s a well-known hangover tonic back in my native Poland.”"
      },
      {
       "field": "explanation",
-      "claim": "Alcohol makes you lose fluids and salt.",
+      "claim": "Alcohol makes you lose fluids and salt (alcohol is a diuretic and can cause dehydration and electrolyte loss).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"Alcohol suppresses the release of vasopressin... alcohol increases urination and excess loss of fluids.\""
+      "citation": "“Dehydration and Electrolyte Imbalance… Alcohol causes the body to increase urinary output (i.e., it is a diuretic).”"
      },
      {
       "field": "explanation",
-      "claim": "The brine from pickled cucumbers puts sodium and electrolytes back in.",
+      "claim": "Pickle brine contains sodium and other electrolytes, so drinking it can replace sodium/electrolytes lost after drinking.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"Pickle juice contains electrolytes in the form of a lot of sodium, as well as potassium and magnesium.\""
+      "citation": "“Since it’s high in sodium, pickle juice should be consumed in moderation.”"
      },
      {
       "field": "explanation",
-      "claim": "This is why Poles swear by it the morning after (i.e., Poles traditionally drink pickle brine for hangovers).",
+      "claim": "Poles commonly use/drink pickle brine as a folk/traditional hangover remedy (i.e., Poles 'swear by it' the morning after).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"the juice from the jar of cucumbers in brine, which is a proven remedy for hangover.\""
+      "citation": "“Pickle brine, a well-known hangover cure in Poland.”"
      }
     ],
-    "confidence": 0.95,
+    "confidence": 0.9,
     "answer_correct": true,
     "explanation_vs_excerpt": "consistent",
-    "replacement_source_url": "https://www.gov.pl/attachment/efa208ac-42ae-43e3-a804-11993173bba4#page=41"
+    "replacement_source_url": "https://www.vice.com/en/article/pickle-brine-is-why-the-polish-dont-get-hangovers"
    }
   },
   "9a188120-4c50-4fcf-9343-859f3611ac54": {
@@ -1512,64 +1512,64 @@
     "claims": [
      {
       "field": "question",
-      "claim": "The word 'porpoise' comes from Latin.",
+      "claim": "The English word 'porpoise' ultimately comes from Vulgar/Latin roots (Vulgar Latin *porcopiscis from Latin porcus + piscis).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"from Vulgar Latin *porcopiscis ... taken from Latin porcus ('hog, pig') + piscis ('fish').\""
+      "citation": "\"from Vulgar Latin *porcopiscis (…), taken from Latin porcus ('hog, pig') + piscis ('fish').\""
      },
      {
       "field": "question",
-      "claim": "'Porpoise' literally means 'hog-fish' (pig-fish).",
+      "claim": "The literal meaning is 'hog-fish' / 'pig-fish' (i.e., a fish named after a hog/pig).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"*porcopiscis (\"porpoise\", literally \"hog-fish\")\""
+      "citation": "\"literally 'hog-fish'\""
      },
      {
       "field": "answer",
-      "claim": "The farm animal named is a pig.",
+      "claim": "The farm animal indicated by the literal meaning is the pig (hog).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"porcus ('hog, pig')\""
+      "citation": "\"taken from Latin porcus ('hog, pig')\""
      },
      {
       "field": "explanation",
-      "claim": "It comes from Latin 'porcus piscis'.",
+      "claim": "The etymological elements are Latin porcus and piscis (porcus = pig, piscis = fish).",
       "kind": "checkable",
-      "status": "contradicted",
-      "citation": "Wiktionary gives Vulgar Latin *porcopiscis, from Latin porcus + piscis (not the exact phrase 'porcus piscis')."
+      "status": "supported",
+      "citation": "\"taken from Latin porcus ('hog, pig') + piscis ('fish')\""
      },
      {
       "field": "explanation",
-      "claim": "The compound means 'pig fish'.",
+      "claim": "The citation 'porcus piscis' (i.e. 'pig fish') is an accurate description of the compound sense.",
       "kind": "checkable",
       "status": "supported",
       "citation": "\"literally 'hog-fish'\""
      },
      {
       "field": "explanation",
-      "claim": "The element 'porc' is the same root as English 'pork'.",
+      "claim": "The element 'porc/porcus' is the same root that gives English 'pork' (via Old French porc from Latin porcus).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "\"pork... from Old French porc ... from Latin porcus ('pig').\""
+      "citation": "\"pork... from Old French porc... from Latin porcus 'pig'\""
      },
      {
       "field": "explanation",
-      "claim": "The stout snout probably inspired the name.",
+      "claim": "Etymologists say the name likely refers to a fancied resemblance of the porpoise's snout to a pig's snout (the snout probably inspired the name).",
       "kind": "checkable",
-      "status": "unsupported",
-      "citation": ""
+      "status": "supported",
+      "citation": "\"the notion behind the name likely is a fancied resemblance of the snout to that of a pig.\""
      },
      {
       "field": "explanation",
-      "claim": "German still calls the animal 'Schweinswal' (literally 'pig-whale').",
+      "claim": "Modern German still uses Schweinswal as a common name for the porpoise (literally 'pig/porcine whale').",
       "kind": "checkable",
       "status": "supported",
       "citation": "\"German: ... Schweinswal (de)\""
      }
     ],
-    "confidence": 0.0,
+    "confidence": 0.95,
     "answer_correct": true,
-    "explanation_vs_excerpt": "contradicts",
+    "explanation_vs_excerpt": "consistent",
     "replacement_source_url": null
    }
   },
@@ -1625,48 +1625,48 @@
     "claims": [
      {
       "field": "question",
-      "claim": "Písek je město ležící na řece Otavě (tj. most v otázce stojí v městě Písek na řece Otavě).",
+      "claim": "Nejstarší dochovaný kamenný most v Česku stojí v městě ležícím na řece Otavě.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "„Písecký kamenný most přes řeku Otavu byl postaven…“"
-     },
-     {
-      "field": "question",
-      "claim": "Kamenný most v Písku je nejstarší dochovaný kamenný silniční most na území Česka.",
-      "kind": "checkable",
-      "status": "supported",
-      "citation": "„Jedná se o nejstarší dochovaný kamenný silniční most na našem území.“"
+      "citation": "„Písecký most přes řeku Otavu ... Jedná se o nejstarší dochovaný kamenný silniční most na našem území.“"
      },
      {
       "field": "answer",
-      "claim": "Správná odpověď v zadání je ‚Písek‘ (most v Písku).",
+      "claim": "Správná odpověď uvedená v kvízu: Písek.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "„The Písek Stone Bridge ... is the oldest preserved early Gothic bridge in the Czech Republic.“"
+      "citation": "„Písecký kamenný most ... Jedná se o nejstarší dochovaný kamenný silniční most na našem území.“"
      },
      {
       "field": "explanation",
-      "claim": "Písecký most pochází z 13. století (uváděno jako druhá polovina / třetí čtvrtina 13. století; v zadání ‚konec 13. století‘ je v souladu jako středověké datum).",
+      "claim": "Písecký most pochází z (konce) 13. století.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "„It was probably built in the 3rd quarter of the 13th century.“"
+      "citation": "„Vznik 3. čtvrt. 13. stol.“"
      },
      {
       "field": "explanation",
-      "claim": "Písecký most přežil velkou povodeň v srpnu 2002 (voda dosáhla až cca 2 m nad vozovku, most vydržel).",
+      "claim": "Písecký most přežil velkou povodeň v roce 2002.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "„Během povodní v srpnu 2002 dosáhla hladina vody až dvou metrů nad vozovkou, ale … most vydržel.“"
+      "citation": "„historický Kamenný most v Písku ‚přežil‘ ... extrémní povodeň v srpnu 2002“"
      },
      {
       "field": "explanation",
-      "claim": "Karlův most v Praze byl započat položení základního kamene v roce 1357 (9. července 1357 je tradiční datum).",
+      "claim": "Karlův most (v Praze) byl zahájen v roce 1357.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "„The foundation stone was laid ... on the 9th July 1357 at 5:31 a.m.“"
+      "citation": "“The foundation stone was laid down ... on the 9th July 1357.”"
+     },
+     {
+      "field": "question",
+      "claim": "Tvrzení v otázce, že most v Písku je „starší než pražský Karlův most“, je pravdivé (Písek — 13. stol. vs. Karlův most zahájen 1357).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„Vznik 3. čtvrt. 13. stol.“; „foundation stone ... 9th July 1357.“"
      }
     ],
-    "confidence": 0.95,
+    "confidence": 0.98,
     "answer_correct": true,
     "explanation_vs_excerpt": "consistent",
     "replacement_source_url": null
@@ -2038,48 +2038,48 @@
     "claims": [
      {
       "field": "question",
-      "claim": "The very first edition of the Pohoda festival in Trenčín took place in 1997.",
+      "claim": "Prvý ročník festivalu Pohoda v Trenčíne sa konal v roku 1997.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "“first organized in 1997 in Trenčín.”"
+      "citation": "\"Pohoda is an open-air summer music festival in Slovakia, first organized in 1997 in Trenčín.\""
      },
      {
       "field": "options",
-      "claim": "Of the provided options (1992; 1995; 1997; 2000), only 1997 is the correct year for the first Pohoda in Trenčín.",
+      "claim": "Žiadna z ostatných možností (1992, 1995, 2000) nie je rokom prvého ročníka Pohody.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "“first organized in 1997 in Trenčín.”"
+      "citation": "\"The first festival organized on 29 June 1997 was called 'Kráľovská Pohoda'.\""
      },
      {
       "field": "answer",
-      "claim": "The listed correct answer '1997' is correct.",
+      "claim": "Správna odpoveď (1997) je správna — prvý ročník bol v roku 1997.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "“first organized in 1997 in Trenčín.”"
+      "citation": "\"Pohoda is an open-air summer music festival in Slovakia, first organized in 1997 in Trenčín.\""
      },
      {
       "field": "explanation",
-      "claim": "Pohoda was established in 1997.",
+      "claim": "Pohoda vznikla v roku 1997.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "“first organized in 1997 in Trenčín.”"
+      "citation": "\"Pohoda was established by Michal Kascak and Mario Michna in 1997.\""
      },
      {
       "field": "explanation",
-      "claim": "Pohoda celebrated its 30th edition in 2026.",
+      "claim": "V roku 2026 Pohoda oslávila (jubilejný) 30. ročník.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "“Together, we will celebrate the 30th edition of Pohoda” / “the 30th anniversary edition”"
+      "citation": "\"the 30th edition of the Pohoda festival, which will take place 9–11 July 2026\""
      },
      {
       "field": "explanation",
-      "claim": "After a rapid sellout the organisers increased the festival capacity by ten percent.",
+      "claim": "Organizátori po rýchlom vypredaní navýšili kapacitu festivalu o 10 % (z 30 000 na 33 000).",
       "kind": "checkable",
       "status": "supported",
-      "citation": "“30‑tisíc lístkov na Pohodu je vypredaných, kapacitu navyšujeme o 10 %”"
+      "citation": "\"we have managed to increase the festival capacity by 10%\" / \"All 33,000 festival passes have been sold\""
      }
     ],
-    "confidence": 0.98,
+    "confidence": 0.95,
     "answer_correct": true,
     "explanation_vs_excerpt": "consistent",
     "replacement_source_url": null
@@ -2211,44 +2211,37 @@
     "claims": [
      {
       "field": "question",
-      "claim": "Na Slovensku sa veľkonočný korbáč tradične pletie z prútov vŕby.",
+      "claim": "Na Slovensku sa veľkonočný korbáč tradične pletie z vŕbového prútia.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "Prútiky na korbáče sú z košikárskej vŕby."
+      "citation": "\"Prútiky na korbáče sú z košikárskej vŕby.\""
      },
      {
       "field": "answer",
-      "claim": "Správna odpoveď: vŕba (willow).",
+      "claim": "Správna odpoveď 'vŕba' — korbáče sa bežne pletú zo vŕbového prútia.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "Prútiky na korbáče sú z košikárskej vŕby."
-     },
-     {
-      "field": "options",
-      "claim": "Otázka je otvorená (bez ponúknutých možností).",
-      "kind": "checkable",
-      "status": "supported",
-      "citation": ""
+      "citation": "\"Veľkonočné korbáče ... najčastejšie vŕbových prútov.\""
      },
      {
       "field": "explanation",
-      "claim": "Vŕba na jar pučí (zakvitá) medzi prvými stromami.",
+      "claim": "Vŕba (najmä rakytová) kvitne/pučí skoro na jar, medzi prvými vŕbami.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "Vŕba je jeden z prvých stromov, ktoré zakvitnú."
+      "citation": "\"Vŕba rakytová kvitne skoro na jar ako prvá z našich vŕb.\""
      },
      {
       "field": "explanation",
-      "claim": "Podľa ľudovej viery sa šibačkou prostredníctvom mladého vŕbového prútika odovzdávala sila, zdravie a sviežosť (preniesla sa na dievčatá).",
+      "claim": "Podľa ľudovej viery mali pružné vŕbové prúty preniesť na dievčatá (pri šibačke) zdravie a sviežosť na celý rok.",
       "kind": "checkable",
       "status": "supported",
-      "citation": "Šibačkou sa symbolicky prostredníctvom mladého prútika odovzdávala sila, zdravie a sviežosť."
+      "citation": "\"prostredníctvom mladého prútika odovzdávala sila, zdravie a sviežosť.\""
      }
     ],
     "confidence": 0.95,
     "answer_correct": true,
     "explanation_vs_excerpt": "consistent",
-    "replacement_source_url": "https://www.ludovakultura.sk/polozka-encyklopedie/velkonocny-korbac/"
+    "replacement_source_url": null
    }
   }
  }

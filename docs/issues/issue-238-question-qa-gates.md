@@ -22,7 +22,7 @@
 - [x] 1. Regresný set (PR #1082): 18 chýb + 32 `hold` + 2 kontroly falošných poplachov v `tests/fixtures/qa_gates_238/regression_cases.json`; nepostavené brány = strict xfail s krokom plánu.
 - [x] 2. F2 + F3 zdroj: `verification/source_fetch.py` (MediaWiki extrakt s `revid`, trafilatura, inak `unavailable` s dôvodom; Playwright nie je závislosť, záloha sa nerobí), `excerpt_check.py`, `source_quality.py` + `source_hosts.json` (verzovaný zoznam). Zatiaľ nezapojené do importu. Regresný set: 4/18 chýb chytené (zdroj), 46 prípadov čaká na kroky 3–5.
   - Vzorka 52 zdrojov: 10 nestiahnuteľných (19 %: 403 ×3, 404 ×2, PDF ×2, JS ×1, spojenie ×1, timeout ×1). Výňatok nájdený len v 17/42 stiahnutých: väčšina `source_excerpt` je parafráza, aj u oboch kontrol → krok 3 nesmie brať nezhodu výňatku ako tvrdý pád bez evalu.
-- [~] 3. F1 fact-check celej otázky + latka 0,9 — kód hotový (`verification/whole_question_check.py`, prompt `prompts/whole_question_factcheck.md`, eval `scripts/qa_gates_238_eval.py`), **eval nedokončený: OpenAI kredit sa minul** počas promptu v2. v1: 9/12 faktických+zdrojových chýb, falošné poplachy 35 %; v2 (čiastočne): 11/12, poplachy nezmerané. 6 z 18 chýb je len jazykových (krok 4/5). Útrata 3,04 $. Čísla: `docs/testing/runs/qa-gates-238-eval-2026-12-02/README.md`. Ďalej: dobiť kredit → dokončiť v2 → ak poplachy > 10 % po 2. iterácii, porovnanie modelov pre foundera.
+- [~] 3. F1 fact-check celej otázky + latka 0,9 — kód hotový (`verification/whole_question_check.py`, prompt `prompts/whole_question_factcheck.md`, eval `scripts/qa_gates_238_eval.py`). Eval v2 dokončený 2026-12-03: 11/12 faktických+zdrojových chýb, **falošné poplachy 9 z 40 čistých (22,5 %) — brána 10 % NIE JE splnená**, PR zostáva otvorený. Útrata celého kroku 4,92 $. Čísla: `docs/testing/runs/qa-gates-238-eval-2026-12-02/README.md`. Ďalej: porovnanie modelov pre foundera (v rámci cap 2 $).
 - [ ] 4. F4 jazyková brána · [ ] 5. F5 + F6 · [ ] 6–10 deploy, prekontrolovanie, opravy
 
 ## Cieľ a definícia hotového
@@ -149,6 +149,7 @@ Každý krok = vlastné PR podľa `.claude/rules/shared.md`. Nič v prod pred s�
 
 ## Rozhodnutia foundera
 
+- 2026-12-03: fact-check runs on OpenAI; founder caps further spend at 2 USD (replaces the 50 USD stage-1 budget); the dry run on 557 questions (17–24 USD) is therefore NOT approved.
 - 2026-11-18: Max API kredit (do 11-06) vypršal: etapa 1 (~50 $) je skutočná útrata, pred behom treba founderov súhlas (útrata nad ~3–4 $ sa schvaľuje vopred). Zaradené po vydaní 1.3.
 - 2026-10-26: plán schválený, celý odhad (110–200 $) „mega náklad“ → etapa 1 do 50 $, ďalej postupne.
 - 2026-10-26: neprešlé otázky najprv ako prehľad, zápis až po súhlase.

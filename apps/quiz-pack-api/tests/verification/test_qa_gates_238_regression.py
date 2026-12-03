@@ -46,7 +46,7 @@ REPLAY = json.loads(
 )["cases"]
 # Pinned by name so a changed replay cannot silently move a case either way.
 STEP3_MISSED_CASES = {
-    "6bb25426", "5ce4cc43", "62899481", "6584c288", "6f35c811",
+    "6bb25426", "5ce4cc43", "5cd7218e", "6584c288", "9a188120",
     "8d997468", "9dbfef99", "c28f922e", "f6fdf444",
 }
 STEP3_MISSED = "step 3 (F1) eval: the approved model missed it, see docs/testing/runs/qa-gates-238-eval-2026-12-02"

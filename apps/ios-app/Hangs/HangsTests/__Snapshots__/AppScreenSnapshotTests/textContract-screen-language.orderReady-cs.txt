@@ -1,8 +1,10 @@
 # texts
 30
 Tvůj balíček je hotový
+Ověřili jsme 30 otázek podle zdrojů a 7 jsme vyřadili.
 Spusť kvíz
 Zavři
 # identifiers
+orderPack.factCheck
 orderProgress.startQuiz
 orderPack.closeButton

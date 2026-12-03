@@ -8,9 +8,8 @@ phone follows the game through ``GET /rooms/{id}/state``.
 
 from __future__ import annotations
 
-from typing import Annotated, Literal, Optional
-
 import logging
+from typing import Annotated, Literal, Optional
 
 from fastapi import (
     APIRouter,
@@ -32,6 +31,7 @@ from ...quiz.errors import InvalidSubmission
 from ...rate_limit import limiter
 from ...rooms import rounds
 from ...rooms.service import RoomError, RoomService
+from ...usage import voice_only as voice_only_model
 from ...usage.caps import (
     STT_SECONDS,
     DailyCapExceeded,
@@ -39,9 +39,11 @@ from ...usage.caps import (
     answer_attempts,
     recording_seconds,
 )
+from ...usage.voice_allowance import Charge, gate_voice_answer
 from ...voice.transcriber import VoiceTranscriber
 from ..deps import (
     get_analytics,
+    get_auth_sessionmaker,
     get_question_retriever,
     get_rooms,
     get_session_manager,
@@ -222,10 +224,12 @@ async def answer_by_voice(
 
     try:
         settings = get_settings()
-        # No gate_voice_answer here, on purpose: in a game together only the
-        # host pays per question (founder rule), so a player's spoken answer
-        # never counts against their free monthly voice allowance. The solo
-        # daily abuse caps below still apply per account.
+        # A guest's spoken answer never counts against anyone's voice
+        # allowance (founder rule): the gate charges the session owner, so a
+        # guest never reaches it. Today's rules: nobody is gated. #256 task
+        # 256.5c: a host on the voice-only model pays for their own voice
+        # answers exactly like solo (``_host_voice_charge``). The solo daily
+        # abuse caps below still apply per account.
         try:
             # #207.13: the solo daily caps, before transcription is paid for.
             await usage_caps.consume(
@@ -243,6 +247,9 @@ async def answer_by_voice(
         except DailyCapExceeded as exc:
             rejected("daily_cap")
             raise exc.http_error() from exc
+        voice_charge = await _host_voice_charge(
+            request, service, room_id, subject_id, question_id, rejected
+        )
         question = await question_retriever.get(question_id)
         try:
             # The solo recogniser call: same model, size cap and language hint,
@@ -273,6 +280,10 @@ async def answer_by_voice(
                     "message": "No clear speech detected. Please try again.",
                 },
             )
+        if voice_charge:
+            await service.play.flow.usage_tracker.record_voice_answer(
+                subject_id, voice_charge.key, voice_only=voice_charge.voice_only
+            )
     except BaseException:
         await service.play.release_voice(room_id, subject_id, question_id)
         raise
@@ -293,6 +304,37 @@ async def answer_by_voice(
             raise_http(e)
         raise
     return await state_reply(service, room_id, subject_id, since=None)
+
+
+async def _host_voice_charge(
+    request: Request,
+    service: RoomService,
+    room_id: str,
+    subject_id: str,
+    question_id: str,
+    rejected,
+) -> Charge | None:
+    """#256 task 256.5c: the voice allowance gate, only for the host's own
+    answer on the voice-only model (this request's build header; a guest's
+    header never decides anything). Otherwise None: today's rules, ungated."""
+    flow = service.play.flow
+    if not await voice_only_model.applies(flow.usage_tracker):
+        return None
+    try:
+        session, you = await service.state(room_id, subject_id)
+    except RoomError as e:
+        raise_http(e)
+    if not you.is_host or session.user_id != subject_id:
+        return None
+    return await gate_voice_answer(
+        flow,
+        session,
+        question_id,
+        False,
+        get_auth_sessionmaker(request),
+        on_refused=lambda: rejected("voice_limit"),
+        room_host=True,
+    )
 
 
 @router.post("/rooms/{room_id}/away", status_code=204)

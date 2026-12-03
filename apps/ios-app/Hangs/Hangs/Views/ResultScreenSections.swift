@@ -96,6 +96,8 @@ struct ResultVerdictLabel: View {
 /// challenge) how the others did sit on their own line above it.
 struct ResultMetaRow: View {
     let sourceDomain: String?
+    /// #256.2: the question has a stored fact-check record.
+    var sourceVerified: Bool = false
     /// #205: how the other players did, daily challenge only.
     var crowd: CrowdStrip? = nil
     var reviewBadge: String? = nil
@@ -106,6 +108,12 @@ struct ResultMetaRow: View {
     /// Opens the question sheet; nil hides the control (recap: the question is on the card).
     var onShowQuestion: (() -> Void)? = nil
     let onOpenSource: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var stacksLinkBelowChip: Bool {
+        sourceVerified && onShowQuestion != nil && dynamicTypeSize.isAccessibilitySize
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
@@ -121,14 +129,21 @@ struct ResultMetaRow: View {
                     }
                 }
             }
-            HStack(spacing: Theme.Hangs.Spacing.xs) {
+            // The longer "Verified · source" caption would squeeze the chip to a
+            // single letter at accessibility sizes, so there it takes its own line.
+            let layout = stacksLinkBelowChip
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs))
+                : AnyLayout(HStackLayout(spacing: Theme.Hangs.Spacing.xs))
+            layout {
                 if let onShowQuestion {
                     ResultCardChip(title: "Show question", systemImage: "doc.text", action: onShowQuestion)
                         .accessibilityIdentifier("result.showQuestion")
                 }
-                Spacer(minLength: Theme.Hangs.Spacing.xs)
+                if !stacksLinkBelowChip {
+                    Spacer(minLength: Theme.Hangs.Spacing.xs)
+                }
                 if let sourceDomain {
-                    HangsSourceLink(domain: sourceDomain, color: tint, action: onOpenSource)
+                    HangsSourceLink(domain: sourceDomain, isVerified: sourceVerified, color: tint, action: onOpenSource)
                         .accessibilityIdentifier("result.source")
                 }
             }

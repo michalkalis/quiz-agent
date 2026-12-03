@@ -279,7 +279,7 @@ async def transcribe_and_submit(
 
                 # The free voice allowance, also before transcription is paid
                 # for; charged only once the transcript is usable (below).
-                voice_charge_key = await gate_voice_answer(
+                voice_charge = await gate_voice_answer(
                     quiz_flow,
                     session,
                     question_id or session.current_question_id,
@@ -368,9 +368,11 @@ async def transcribe_and_submit(
                         "no_speech",
                         "No clear speech detected. Please speak clearly and try again.",
                     )
-                if voice_charge_key:
+                if voice_charge:
                     await quiz_flow.usage_tracker.record_voice_answer(
-                        session.user_id, voice_charge_key
+                        session.user_id,
+                        voice_charge.key,
+                        voice_only=voice_charge.voice_only,
                     )
 
                 if rejected and get_settings().stt_retry_avoid_rejected:

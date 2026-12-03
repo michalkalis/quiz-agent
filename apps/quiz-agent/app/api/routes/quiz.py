@@ -17,6 +17,7 @@ from ..deps import (
     get_feedback_service,
     get_quiz_flow,
     get_analytics,
+    get_asked_history,
     get_translation_service,
     get_tts_service,
     require_auth_or_grace,
@@ -37,6 +38,7 @@ from ...serializers import (
 from ...session.manager import SessionManager
 from ...retrieval.question_retriever import QuestionRetriever
 from ...rating.feedback import FeedbackService
+from ...usage import voice_only as voice_only_model
 from ...usage.tracker import UsageTracker
 from ...usage.ai_grading_cap import bind_ai_grading
 from ...usage.caps import UsageCaps, answer_attempts
@@ -47,6 +49,7 @@ from ...tts.service import TTSService
 from ...quiz.flow import QuizFlowService, prefetch_question_audio
 from ...quiz.resubmission import reanswers_finished_session
 from ...tts.spoken_text import spoken_question_text
+from ...asked_history import server_exclusions
 from ...rate_limit import limiter
 from ...rooms.rounds import open_round
 from quiz_shared.models.phase import SessionPhase
@@ -74,6 +77,7 @@ async def start_quiz(
     # Resolved here rather than as a Depends param: several tests call this
     # route function directly and pass only the params they care about.
     analytics = get_analytics(request)
+    asked_history = get_asked_history(request)
     # Serialized like the submit routes: two overlapping /start calls would
     # both see IDLE and the later write would replace the question the
     # first client is showing. The second now waits and gets the normal
@@ -90,8 +94,19 @@ async def start_quiz(
 
             # Check usage limit (freemium). #95: custom-pack sessions are paid,
             # curated content — they bypass the free monthly quota entirely, and so
-            # does the daily challenge (#205).
-            if usage_tracker and session.user_id and not session.is_quota_exempt:
+            # does the daily challenge (#205). #256 task 256.5b: a build on the
+            # voice-only model has no question limit. #256 task 256.5c: nor
+            # does a game together whose host is on it (only the session
+            # owner, the host, starts a room: checked above).
+            voice_only = await voice_only_model.applies(
+                usage_tracker, session, room_host=True
+            )
+            if (
+                usage_tracker
+                and session.user_id
+                and not session.is_quota_exempt
+                and not voice_only
+            ):
                 allowed, remaining, resets_at = await usage_tracker.check_limit(
                     session.user_id
                 )
@@ -122,6 +137,12 @@ async def start_quiz(
                     )
 
             client_excluded_ids = body.excluded_question_ids or []
+            # #256: what the server remembers serving to this player (and, in a
+            # game together, every guest) is a soft preference on top of the
+            # phone's list: the retriever drops it when it would leave nothing.
+            session.server_excluded_ids = await server_exclusions(
+                asked_history, session
+            )
             logger.debug("Client excluded %d questions", len(client_excluded_ids))
             # Persist on the session so every subsequent question (voice.py's
             # get_next_question has no client history of its own) keeps excluding
@@ -261,7 +282,12 @@ async def start_quiz(
             session.asked_question_ids.append(question.id)
 
             if usage_tracker and session.user_id and not session.is_quota_exempt:
-                await usage_tracker.record_question(session.user_id)
+                if voice_only:
+                    await usage_tracker.count_question(session.user_id)
+                else:
+                    await usage_tracker.record_question(session.user_id)
+            if asked_history:
+                await asked_history.record(session, question.id)
 
             (
                 translated_question_dict,

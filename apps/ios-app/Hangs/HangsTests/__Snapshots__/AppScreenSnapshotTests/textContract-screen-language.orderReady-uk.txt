@@ -1,8 +1,10 @@
 # texts
 30
 Твій набір готовий
+Ми перевірили 30 питань за джерелами і 7 відкинули.
 Почни вікторину
 Закрий
 # identifiers
+orderPack.factCheck
 orderProgress.startQuiz
 orderPack.closeButton

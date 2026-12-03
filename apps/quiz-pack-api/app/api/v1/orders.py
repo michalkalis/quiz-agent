@@ -221,6 +221,11 @@ class OrderSnapshotResponse(BaseModel):
     # already-playable pack (pack_id set, status still in_progress);
     # `complete` / `failed` once it stops. None without a pack.
     pack_generation_status: Optional[str] = None
+    # #256.3: questions the web fact-check let through / dropped, summed over
+    # the whole order (batches, top-ups, retries). None = no counts (older
+    # order), so a client shows nothing. Additive, like the fields above.
+    factcheck_passed_count: Optional[int] = None
+    factcheck_dropped_count: Optional[int] = None
     # Measured spend (#95 decision 5). Admin key only (#217 task 217.3):
     # everyone else gets None / 0, see `_order_snapshot`.
     llm_cost_usd: Optional[Decimal]
@@ -729,6 +734,8 @@ def _order_snapshot(
         pack_id=order.pack_id,
         actual_count=actual_count,
         pack_generation_status=pack_generation_status,
+        factcheck_passed_count=order.factcheck_passed_count,
+        factcheck_dropped_count=order.factcheck_dropped_count,
         llm_cost_usd=order.llm_cost_usd if show_costs else None,
         search_cost_cents=order.search_cost_cents if show_costs else 0,
         refund_eligible=order.refund_eligible,

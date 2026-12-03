@@ -15,6 +15,7 @@ struct RoomFlowView: View {
     @State private var showingRules = false
     /// #232 (5A): the host's packs for "What we play".
     var packs: MyPacksViewModel?
+    var createPack: MyPacksCreatePack?
     let onShowPlans: () -> Void
     let onClose: () -> Void
 
@@ -111,7 +112,7 @@ struct RoomFlowView: View {
             RoomStartView(viewModel: viewModel)
         case .lobby:
             if viewModel.isHost {
-                RoomLobbyHostView(viewModel: viewModel, packs: packs)
+                RoomLobbyHostView(viewModel: viewModel, packs: packs, createPack: createPack)
             } else {
                 RoomLobbyGuestView(viewModel: viewModel)
             }

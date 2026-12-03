@@ -14,7 +14,7 @@ Hráč v App Store verzii nahlási zlú otázku dvoma ťuknutiami, aj keď šof�
 ## Rozhodnutia foundera (2026-12-02)
 
 - **Kde:** len v menu „…“ hore na obrazovke otázky (to isté menu je aj na výsledku). Žiadne nové tlačidlá na otázke ani výsledku. Dôvod: v rýchlej hre sa odpoveď hneď neukáže, hlásenie musí ísť priamo z otázky.
-- **Čo:** dôvody na ťuknutie + nepovinný text, napísaný alebo nadiktovaný. Dôvody zo skutočných problémov, ktoré founder hodnotil a hlásil („pokojne aj viac“), vrátane problému so zdrojom.
+- **Čo:** dôvody na ťuknutie + nepovinný text, napísaný alebo nadiktovaný. Od 2026-12-03 nie je dôvod povinný: hlásenie bez dôvodu je obyčajné označenie otázky. Dôvody zo skutočných problémov, ktoré founder hodnotil a hlásil („pokojne aj viac“), vrátane problému so zdrojom.
 - **Po odoslaní:** krátke poďakovanie ako animácia, ktorá sama zmizne (nie obrazovka na zatvorenie).
 - **Bod za neuznanú odpoveď** „dáva zmysel“: samostatný druhý krok, vlastný náhľad a jeho súhlas, len hra sám (255.5).
 

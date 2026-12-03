@@ -239,6 +239,16 @@ class QuizSession(BaseModel):
             "question in the session — not just the first"
         ),
     )
+    server_excluded_ids: List[str] = Field(
+        default_factory=list,
+        description=(
+            "#256: what the server remembers serving to this game's players. A "
+            "soft preference, applied while unseen questions remain; when it "
+            "would leave none the retriever falls back to the phone's list "
+            "alone (so the app's 'reset history' still works). Internal, never "
+            "sent to the client."
+        ),
+    )
     skipped_question_numbers: List[int] = Field(
         default_factory=list, description="Question numbers that were skipped"
     )

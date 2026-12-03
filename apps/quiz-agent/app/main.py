@@ -90,6 +90,7 @@ from .api import rest, admin
 from .api.routes import share_card as share_card_routes
 from .api.routes import shared_quiz as shared_quiz_routes
 from .api.routes import webhooks
+from .asked_history import AskedHistory
 from .quiz.flow import QuizFlowService
 from .analytics.recorder import AnalyticsRecorder, AppVersionMiddleware, drain_pending
 from .daily_challenge.crew import DailyCrewService
@@ -237,6 +238,7 @@ async def lifespan(app: FastAPI):
 
             auth_sessionmaker = get_sessionmaker()
             usage_tracker = UsageTracker(auth_sessionmaker)
+            asked_history = AskedHistory(auth_sessionmaker)
             # App Attest challenges need only the DB (no JWT secret), so the
             # endpoint is live wherever usage persistence is. The verification
             # gate that *uses* these challenges is flag-controlled (#60.12).
@@ -312,6 +314,7 @@ async def lifespan(app: FastAPI):
                 )
         else:
             usage_tracker = None
+            asked_history = None
             logger.warning(
                 "DATABASE_URL not set — usage limits disabled (no daily_usage "
                 "persistence). Production must set DATABASE_URL (#60)."
@@ -359,6 +362,7 @@ async def lifespan(app: FastAPI):
     app.state.translation_service = translation_service
     app.state.question_store = question_store
     app.state.usage_tracker = usage_tracker
+    app.state.asked_history = asked_history
     # #207.13: per-user daily cost caps; disabled without a database.
     app.state.usage_caps = UsageCaps(auth_sessionmaker)
     # #207.13: service-wide ElevenLabs daily budget -> OpenAI voice.
@@ -430,6 +434,7 @@ async def lifespan(app: FastAPI):
         analytics=analytics,
         daily_challenge=daily_challenge,
         shared_quiz=shared_quiz,
+        asked_history=asked_history,
     )
     if rooms is not None:
         from .rooms.play import RoomPlay

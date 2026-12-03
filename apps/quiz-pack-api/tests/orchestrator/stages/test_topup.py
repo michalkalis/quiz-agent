@@ -397,6 +397,7 @@ class _FakePersistStage:
         self.batches: list[list[Question]] = []
         self.locked_seen: list[int] = []
         self.finalized: str | None = None
+        self.factcheck_recorded = 0
         self.pack = SimpleNamespace(id=uuid.uuid4())
 
     async def load_existing(self, ctx: OrderContext):
@@ -410,6 +411,10 @@ class _FakePersistStage:
         self.batches.append(list(new_questions))
         self.locked_seen.append(ctx.locked_count)
         return self.pack
+
+    async def record_factcheck(self, ctx: OrderContext) -> None:
+        # #256.3: called for a round that persisted no batch.
+        self.factcheck_recorded += 1
 
     async def finalize(self, ctx: OrderContext, status: str):
         self.finalized = status

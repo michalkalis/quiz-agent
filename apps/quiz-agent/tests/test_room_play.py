@@ -113,7 +113,7 @@ class Usage:
     async def check_voice_answer(self, user_id, key, voice_only=False):
         return VoiceCheck(True, 0, None, datetime.now(timezone.utc))
 
-    async def record_voice_answer(self, user_id, key):
+    async def record_voice_answer(self, user_id, key, voice_only=False):
         return True
 
     async def get_usage(self, user_id):

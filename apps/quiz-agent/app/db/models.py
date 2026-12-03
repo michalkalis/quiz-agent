@@ -299,6 +299,13 @@ class CreditLedger(Base):
             unique=True,
             postgresql_where="kind = 'clawback'",
         ),
+        # #256 task 256.5b: one voice answer debits at most one credit.
+        Index(
+            "ix_credit_ledger_voice_answer_key",
+            "voice_answer_key",
+            unique=True,
+            postgresql_where="voice_answer_key IS NOT NULL",
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -313,6 +320,9 @@ class CreditLedger(Base):
     # #101: store environment for RC-origin rows (PRODUCTION|SANDBOX); NULL on
     # pre-#101 rows and on non-RC kinds (e.g. consume) — audit column only.
     environment: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # #256 task 256.5b: the voice answer a ``consume`` row paid for (the
+    # ``voice_allowance.answer_key``); NULL on every other row.
+    voice_answer_key: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )

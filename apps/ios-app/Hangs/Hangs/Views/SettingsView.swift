@@ -624,7 +624,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
                 // EU AI Act Art. 50 transparency: users must be told they are
                 // interacting with AI-generated content.
-                Text("Questions and answer evaluation are AI-generated and may contain inaccuracies.")
+                Text("Questions are created and answers evaluated with the help of AI. Questions are checked against sources, but a mistake can still slip through now and then.")
                     .accessibilityIdentifier("settings.aiDisclosure")
 
                 // #209 (guideline 5.1.2(i)): the onboarding AI services disclosure,

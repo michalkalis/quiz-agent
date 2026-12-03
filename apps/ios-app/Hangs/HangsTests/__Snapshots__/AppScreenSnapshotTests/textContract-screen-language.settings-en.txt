@@ -109,7 +109,7 @@ Terms of Use
 
 Terms of Use
 
-Questions and answer evaluation are AI-generated and may contain inaccuracies.
+Questions are created and answers evaluated with the help of AI. Questions are checked against sources, but a mistake can still slip through now and then.
 Your spoken answers and the topics you type for packs are processed by AI services from OpenAI, Anthropic, ElevenLabs, Amazon and OpenRouter.
 feedback
 Send feedback

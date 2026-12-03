@@ -13254,24 +13254,24 @@
         }
       }
     },
-    "Questions and answer evaluation are AI-generated and may contain inaccuracies." : {
+    "Questions are created and answers evaluated with the help of AI. Questions are checked against sources, but a mistake can still slip through now and then." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otázky a vyhodnocení odpovědí generuje umělá inteligence a mohou obsahovat nepřesnosti."
+            "value" : "Otázky vznikají a odpovědi vyhodnocuje umělá inteligence. Otázky ověřujeme podle zdrojů, přesto se výjimečně může objevit chyba."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otázky a vyhodnotenie odpovedí generuje umelá inteligencia a môžu obsahovať nepresnosti."
+            "value" : "Otázky vznikajú a odpovede vyhodnocuje umelá inteligencia. Otázky overujeme podľa zdrojov, aj tak sa výnimočne môže objaviť chyba."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Питання й оцінку відповідей створює штучний інтелект, тож можливі неточності."
+            "value" : "Питання створює, а відповіді оцінює штучний інтелект. Питання ми перевіряємо за джерелами, але зрідка помилка все ж може трапитися."
           }
         }
       }
@@ -16580,6 +16580,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Джерело: %@"
+          }
+        }
+      }
+    },
+    "Verified source: %@" : {
+      "comment" : "Accessibility label for the source link of a fact-checked question, naming the site",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřený zdroj: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overený zdroj: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірене джерело: %@"
           }
         }
       }
@@ -22963,6 +22986,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "джерело"
+          }
+        }
+      }
+    },
+    "Verified · source" : {
+      "comment" : "Result card link: the question passed the fact-check (#256.2); one line, replaces 'source'",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřeno · zdroj"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overené · zdroj"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірено · джерело"
           }
         }
       }

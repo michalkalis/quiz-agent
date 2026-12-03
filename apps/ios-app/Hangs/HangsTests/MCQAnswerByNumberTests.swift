@@ -116,6 +116,17 @@ struct MCQAnswerWireContractTests {
         #expect(question.optionLabels == letterLabels)
         #expect(Question.preview.optionLabels == nil)
     }
+
+    /// #256.2: the wire key is `fact_checked`; a question without it must decode
+    /// as not verified (never as true), since the server omits it by design.
+    @Test("fact_checked decodes when sent and is nil when absent")
+    func factCheckedDecode() throws {
+        let base = #""id":"q1","question":"?","type":"text","difficulty":"easy","topic":"t","category":"adults""#
+        let sent = try JSONDecoder().decode(Question.self, from: Data("{\(base),\"fact_checked\":true}".utf8))
+        let absent = try JSONDecoder().decode(Question.self, from: Data("{\(base)}".utf8))
+        #expect(sent.factChecked == true)
+        #expect(absent.factChecked == nil)
+    }
 }
 
 // MARK: - Labels on screen

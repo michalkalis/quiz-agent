@@ -14,6 +14,7 @@ Dashboard of all `issue-NN-*.md` files. Updated by hand whenever a `**Triage:**`
 
 | # | Title | Triage | TODO | Notes |
 |---|---|---|---|---|
+| 256 | [Odlíšenie od AI asistentov: hra spolu, viditeľné overenie, pamäť otázok](issue-256-differentiation-from-assistants.md) | enhancement · ready-for-agent | `[~]` #256 | 2026-12-03: rozhodnutia foundera po prieskume konkurencie asistentov; 256.1–256.3 v práci, 256.4–256.6 čakajú na foundera |
 | 255 | [Hráči môžu nahlásiť problém s otázkou](issue-255-question-report-for-players.md) | enhancement · ready-for-agent | `[ ]` #255 | 2026-12-02: plán podľa rozhodnutí foundera (len menu „…“, 8 dôvodov zo skutočných hlásení vrátane zdroja, poďakovanie animáciou); 12-02 founder schválil 8 dôvodov, stiahnutie po 3 hráčoch bez zmeny pevných sád (denná výzva, zdieľaný kvíz); bod za neuznanú odpoveď až po náhľade |
 | 254 | [Vzhľad, ktorý nepôsobí ako z AI: pravidlá a dotiahnutie webu, promo a appky](issue-254-design-not-ai-looking.md) | enhancement · in-progress | `[~]` #254 | 2026-12-02: founder schválil riešiť všetkých 15 návrhov, každú zmenu chce vidieť vopred; prvá dávka zlúčená, tretia rozhodnutá a v práci |
 | 253 | [Úvodné nastavenie pred hraním a čas v rýchlej hre](issue-253-start-setup-and-quick-timing.md) | enhancement · in-progress | `[~]` #253 | 2026-11-30: rozhodnutia foundera hotové (3 kroky, karta „Ako hráš“, rýchla hra s pevným časom bez pauzy); 253.1 (pevný čas v rýchlej hre) a 253.2 (úvodné nastavenie) zlúčené 11-30, čaká na test v TF |

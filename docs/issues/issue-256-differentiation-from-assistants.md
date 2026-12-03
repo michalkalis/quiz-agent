@@ -1,0 +1,81 @@
+# #256 — Odlíšenie od AI asistentov: hra spolu, viditeľné overenie, pamäť otázok
+
+**Triage:** enhancement · ready-for-agent (256.1–256.3); 256.4–256.6 čakajú na foundera
+**Founder:** 2026-12-03 (session quiz-agent-eb, dve stránky /decide)
+**Súvisí:** [#212 — Hra spolu](issue-212-multiplayer-same-room.md) · [#217 — Verejné vydanie v App Store](issue-217-app-store-launch.md) · [#229 — audit vyhľadávania a duplicít](issue-229-vector-search-dedup-audit.md) · [#238 — kontroly kvality otázok](issue-238-question-qa-gates.md) · [#182 — hranie balíka po dávkach](issue-182-incremental-pack-play.md) · rešerš [ai-assistants-quiz-competition-2026-11-07](../research/ai-assistants-quiz-competition-2026-11-07.md)
+
+## Prečo
+
+Obava foundera: prečo platiť za Trubbo, keď kvíz na ľubovoľnú tému spraví ChatGPT, Claude alebo Gemini hlasom, dnes už aj v CarPlay. Prieskum 2026-12-03 (tri vetvy: náš produkt, schopnosti asistentov, trh):
+
+- Samotné „hlasom v aute“ nás neodlišuje. Platené sólo „viac otázok“ je najľahšie nahraditeľné.
+- Asistenti nemajú: spoločnú hlasovú hru so skóre, hru bez zadávania, spoločný denný rituál, otázky so zdrojom, pamäť odohraných otázok.
+- Dôkazy sú slabé na obe strany; vlastné čísla o platení a návratnosti nemáme.
+
+## Rozhodnutia foundera (2026-12-03)
+
+| Téma | Rozhodnutie |
+|---|---|
+| Hra spolu vo verejnej verzii | Áno. Kedy presne (hneď prepínačom alebo až so zastavením hry) čaká na druhú stránku. |
+| Zarábanie na hre spolu | Žiadny nový nákup. Otázky z limitu hostiteľa (M1 z #212 platí). Keď dôjdu, hra sa zastaví a ponúkne nákup, neskončí. Veľkosť partie, doplnky len pre Plus, „večer pre partiu“: až keď budú čísla. |
+| Nákupy | „Už teraz ich je možno príliš veľa, takže určite nič nepridávať.“ |
+| Zdôrazniť | Overenie viditeľné v hre + jedno tvrdenie o overovaní všade. App Store vedený hrou spolu „možno až časom“. Séria na sociálne siete o chybách AI: nie. |
+| Vlastný balík | Ostáva. Ponúknuť „pre partiu“ pri zakladaní hry spolu, umiestnenie čaká na druhú stránku. |
+| Pamäť otázok | Na serveri, aby sa neopakovali ani po výmene telefónu. |
+| Limit | Nehlasové otázky sa nemajú rátať, hrať neobmedzene; grant ElevenLabs („EL“) dovoľuje hráčov na začiatku dotovať. Presné nastavenie čaká na druhú stránku. |
+| Test ochoty platiť s piatimi ľuďmi | Teraz nie. |
+
+## Stav dnes (overené 2026-12-03)
+
+- Hra spolu je vo verejnej verzii skrytá prepínačom `multiplayer_enabled_app_store` (predvolene vypnutý). Všetky buildy 1.3 vrátane `ios/1.3-b95-store` skrývanie obsahujú, zapnutie nepotrebuje novú verziu appky.
+- Limit: zadarmo 150 otázok mesačne, z toho najviac 30 hlasových odpovedí; Plus 1 000. Mimo limitu: denná výzva, vlastné balíky, zdieľaný kvíz. V hre spolu sa ráta len hostiteľ.
+- Keď hostiteľovi dôjde limit, hra spolu skončí (`finished_reason=usage_limit`), bez pauzy a bez ponuky; hostia nevidia dôvod. Ani hra sám po nákupe nepokračuje v tej istej hre.
+- Odohrané otázky si pamätá telefón (posledných 5 000, posiela ich pri štarte). Hostiteľ v hre spolu posiela svoje, hostia nič. Na serveri nie je trvalý záznam okrem analytických udalostí.
+- Na karte výsledku je odkaz „zdroj“; nič nehovorí „overené“. Verejná verzia dostáva z knižnice len schválené otázky; otázky vlastného balíka ostávajú `pending_review` a prešli kontrolou faktov pri výrobe balíka.
+- Tvrdenie o overovaní je na webe a v App Store už zjednotené („každú otázku pred hrou overíme podľa zdrojov“ + „výnimočne sa môže objaviť chyba“). Appka má len vetu v Nastaveniach „…môžu obsahovať nepresnosti“.
+- Počty overených a vyradených otázok na objednávku balíka sa neukladajú v podobe, ktorú by appka vedela zobraziť.
+- Vlastný balík v hre spolu: len hotový balík hostiteľa, za prepínačom `shared_quiz_enabled`. Objednať nový pri zakladaní hry sa nedá.
+
+## Úlohy
+
+### 256.1 Pamäť odohraných otázok na serveri (backend)
+
+Server si pre každého hráča pamätá otázky, ktoré mu podal, a pri výbere ďalších ich vynechá spolu so zoznamom z telefónu.
+
+- Nová tabuľka (hráč, otázka, kedy), jeden riadok na dvojicu; zápis v mieste, kde sa otázka podáva hráčovi (hra sám aj hra spolu, v hre spolu pre hostiteľa aj každého hosťa). Otázky vlastných balíkov a dennej výzvy sa nezapisujú (hrajú sa zámerne opakovane alebo sú pre všetkých rovnaké).
+- Pri štarte hry a pri zisťovaní dostupnosti sa história hráča zlúči so zoznamom z telefónu; v hre spolu aj história hostí. Strop ako v telefóne (posledných 5 000 na hráča).
+- Pri prihlásení cez Apple sa história anonymného hráča presunie na účet rovnakou cestou ako ostatné údaje.
+- Správanie pri vyčerpanej knižnici ostáva dnešné.
+- Hotovo, keď: test, ktorý bez zmeny padá — hráč dostane v druhej hre bez zoznamu z telefónu otázku z prvej hry; po zmene nie. Rovnaký test pre hosťa v hre spolu a pre presun pri prihlásení. Výber otázok sa merateľne nespomalí (jeden dopyt na štart).
+- Bez zmeny appky; API sa nemení.
+
+### 256.2 „Overené“ na karte výsledku (backend + appka)
+
+- Server posiela pri otázke nové nepovinné pole, či otázka prešla kontrolou faktov. Pravdivo: len keď o tom existuje záznam (schválenie cez kontroly so zdrojom, resp. kontrola faktov pri výrobe balíka). Otázka bez záznamu pole nemá.
+- Appka pri takej otázke ukáže „Overené · zdroj“ namiesto „zdroj“ (sk/cs/en/uk), inak ostáva „zdroj“.
+- Veta v Nastaveniach sa zjednotí s App Store: otázky overujeme podľa zdrojov, výnimočne sa môže objaviť chyba.
+- Hotovo, keď: test na serveri, že neoverená otázka pole nedostane; textové snímky výsledku v troch jazykoch; kontrola textov prejde.
+
+### 256.3 „Overili sme N, vyradili M“ pri vlastnom balíku (quiz-pack-api + appka)
+
+- Výroba balíka ukladá na objednávku počet otázok, ktoré prešli kontrolou faktov, a počet vyradených; stav objednávky ich posiela appke.
+- Obrazovka hotového balíka ukáže jednu vetu s číslami, až keď je balík celý. Bez čísel (staršie objednávky) sa veta neukáže.
+- Hotovo, keď: test na počty pri bežnom a pri neúplnom behu; textová snímka obrazovky.
+
+### 256.4 Zapnúť hru spolu vo verejnej verzii — čaká na foundera (kedy)
+
+Pred prepnutím overiť v App Store Connect, že 1.3 je schválená a vonku. Potom prepínač podľa `docs/setup/app-switches.md` a kontrola na verejnej verzii.
+
+### 256.5 Limit bez nehlasových otázok a zastavenie hry spolu s ponukou — čaká na foundera
+
+Otvorené na druhej stránke: čo sa ráta pri hre sám, čo hostiteľovi v hre spolu, koľko zadarmo, balík 100 otázok. Zastavenie hry s ponukou je nová práca na serveri aj v appke (nový stav hry, pokračovanie po nákupe, čo vidia hostia) a dostane vlastný návrh obrazovky.
+
+### 256.6 Vlastný balík pre partiu — čaká na foundera (umiestnenie)
+
+Tri návrhy vstupu na druhej stránke. Treba dorobiť: objednávka priamo zo zakladania hry spolu a štart hry spolu po prvej dávke otázok (dnes len hotový balík).
+
+## Mimo rozsahu
+
+- Nové platené položky, obmedzenie veľkosti partie, doplnky len pre Plus.
+- App Store obrázky vedené hrou spolu (možno neskôr).
+- Nález z #229, že každý nový hráč začína tými istými 50 otázkami: patrí do #229.

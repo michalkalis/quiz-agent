@@ -26,7 +26,7 @@ from ...usage.tracker import UsageTracker
 from ...usage.caps import STT_TOKENS, DailyCapExceeded, UsageCaps
 from ...config import get_settings
 from ...extra_categories import check_extra_request, exhausted_error, only_extra
-from ...asked_history import merge_into_client_list
+from ...asked_history import server_exclusions
 from ...rate_limit import limiter
 from quiz_shared.models.session import QuizSession
 
@@ -215,14 +215,13 @@ async def get_question_availability(
         probe.build_channel = "testflight"
 
     # #256: the server's own memory of this player joins the phone's list.
-    excluded = await merge_into_client_list(
-        get_asked_history(request),
-        probe,
-        body.excluded_question_ids or [],
-        subject_ids=[subject.subject_id],
+    probe.server_excluded_ids = await server_exclusions(
+        get_asked_history(request), probe, subject_ids=[subject.subject_id]
     )
     available = await question_retriever.count_available(
-        probe, client_excluded_ids=excluded
+        probe,
+        client_excluded_ids=body.excluded_question_ids,
+        requested_count=body.requested_count,
     )
     # #242: an extra-only request that has nothing unplayed left gets the
     # coded end instead of the shorter-set / history-reset offer (the player

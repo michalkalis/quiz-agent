@@ -69,6 +69,7 @@ class Library:
             set(session.asked_question_ids)
             | set(client_excluded_ids or [])
             | set(session.client_excluded_ids)
+            | set(session.server_excluded_ids)
         )
         return next((q for q in self.questions if q.id not in skip), None)
 

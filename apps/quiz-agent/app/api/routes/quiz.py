@@ -48,7 +48,7 @@ from ...tts.service import TTSService
 from ...quiz.flow import QuizFlowService, prefetch_question_audio
 from ...quiz.resubmission import reanswers_finished_session
 from ...tts.spoken_text import spoken_question_text
-from ...asked_history import merge_into_client_list
+from ...asked_history import server_exclusions
 from ...rate_limit import limiter
 from ...rooms.rounds import open_round
 from quiz_shared.models.phase import SessionPhase
@@ -124,10 +124,12 @@ async def start_quiz(
                         },
                     )
 
-            # #256: the phone's list plus what the server remembers serving to
-            # this player (and, in a game together, to every guest).
-            client_excluded_ids = await merge_into_client_list(
-                asked_history, session, body.excluded_question_ids or []
+            client_excluded_ids = body.excluded_question_ids or []
+            # #256: what the server remembers serving to this player (and, in a
+            # game together, every guest) is a soft preference on top of the
+            # phone's list: the retriever drops it when it would leave nothing.
+            session.server_excluded_ids = await server_exclusions(
+                asked_history, session
             )
             logger.debug("Client excluded %d questions", len(client_excluded_ids))
             # Persist on the session so every subsequent question (voice.py's

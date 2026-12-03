@@ -115,16 +115,15 @@ class AskedHistory:
             return []
 
 
-async def merge_into_client_list(
+async def server_exclusions(
     history: Optional[AskedHistory],
     session: QuizSession,
-    client_ids: list[str],
     *,
     subject_ids: Optional[Iterable[str]] = None,
 ) -> list[str]:
-    """``client_ids`` plus the server history of the session's players (or of
-    ``subject_ids``), client order first, no duplicates."""
+    """What the server remembers for the session's players (or ``subject_ids``),
+    to be set on ``session.server_excluded_ids``. Empty for sessions that are
+    replayed on purpose (packs, daily, shared)."""
     if history is None or session.is_quota_exempt:
-        return client_ids
-    server = await history.excluded_for(subject_ids or served_subject_ids(session))
-    return list(dict.fromkeys([*client_ids, *server]))
+        return []
+    return await history.excluded_for(subject_ids or served_subject_ids(session))

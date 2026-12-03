@@ -169,10 +169,14 @@ async def gate_voice_answer(
     is_resubmission: bool,
     switch_sessionmaker: Any,
     on_refused: Callable[[], None],
+    *,
+    room_host: bool = False,
 ) -> Optional[Charge]:
     """Before transcription: refuse a voice answer past the allowance, or
     return what to charge once the transcript is usable (None = nothing to
-    charge: a re-submit, or a session the question quota does not bind)."""
+    charge: a re-submit, or a session the question quota does not bind).
+    ``room_host`` (#256 task 256.5c): the caller checked that the answer is
+    the host's own in a game together (``voice_only.applies``)."""
     tracker = quiz_flow.usage_tracker
     if (
         is_resubmission
@@ -184,7 +188,7 @@ async def gate_voice_answer(
     key = answer_key(session.session_id, question_id)
     # #256 task 256.5b: a build on the voice-only model has a voice limit on
     # Plus too, and is always refused at it (it explains the refusal).
-    voice_only = await voice_only_model.applies(tracker, session)
+    voice_only = await voice_only_model.applies(tracker, session, room_host=room_host)
     check = await tracker.check_voice_answer(
         session.user_id, key, voice_only=voice_only
     )

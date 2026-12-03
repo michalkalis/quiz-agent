@@ -22,6 +22,7 @@ from ..quiz.errors import JudgeUnavailable
 from ..quiz.flow import FlowResult, QuizFlowService
 from ..serializers import session_translation, translated_question_view
 from ..session.manager import SessionManager
+from ..usage import voice_only as voice_only_model
 from . import rounds
 from .service import RoomError, member
 from .store import RoomStore
@@ -252,12 +253,19 @@ class RoomPlay:
 
     async def _advance(self, session: QuizSession) -> None:
         """Same order as the solo flow after an answer: question count, the
-        host's monthly limit (M1: only the host's), then the next question."""
+        host's monthly limit (M1: only the host's), then the next question.
+        #256 task 256.5c: a host on the voice-only model has no question
+        limit (only the host moves on, so the request header is the host's)."""
         flow = self.flow
         if len(session.asked_question_ids) >= session.max_questions:
             return await self._finish(session, "max_questions")
         tracker = flow.usage_tracker
-        if tracker and session.user_id and not session.is_quota_exempt:
+        if (
+            tracker
+            and session.user_id
+            and not session.is_quota_exempt
+            and not await voice_only_model.applies(tracker, session, room_host=True)
+        ):
             allowed, _, _ = await tracker.check_limit(session.user_id)
             if not allowed:
                 usage = await tracker.get_usage(session.user_id)

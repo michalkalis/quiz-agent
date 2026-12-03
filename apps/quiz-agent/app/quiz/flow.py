@@ -538,7 +538,11 @@ class QuizFlowService:
         ):
             # #256 task 256.5b: on the voice-only model a question is only
             # counted, never paid with the daily bonus or a pack credit.
-            if await voice_only_model.applies(self.usage_tracker, session):
+            # 256.5c: a room advances only on the host's request (/start,
+            # /rooms/{id}/next), so the header here is the host's.
+            if await voice_only_model.applies(
+                self.usage_tracker, session, room_host=True
+            ):
                 await self.usage_tracker.count_question(session.user_id)
             else:
                 await self.usage_tracker.record_question(session.user_id)

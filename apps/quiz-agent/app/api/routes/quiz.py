@@ -95,8 +95,12 @@ async def start_quiz(
             # Check usage limit (freemium). #95: custom-pack sessions are paid,
             # curated content — they bypass the free monthly quota entirely, and so
             # does the daily challenge (#205). #256 task 256.5b: a build on the
-            # voice-only model has no question limit.
-            voice_only = await voice_only_model.applies(usage_tracker, session)
+            # voice-only model has no question limit. #256 task 256.5c: nor
+            # does a game together whose host is on it (only the session
+            # owner, the host, starts a room: checked above).
+            voice_only = await voice_only_model.applies(
+                usage_tracker, session, room_host=True
+            )
             if (
                 usage_tracker
                 and session.user_id

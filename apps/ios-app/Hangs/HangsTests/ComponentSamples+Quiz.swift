@@ -203,7 +203,20 @@ nonisolated extension ComponentSample {
             ComponentSample("planCard.freeVoice") { HomePlanCard(usage: usage(status: "none", voiceRemaining: 12)) },
             ComponentSample("planCard.freeVoiceSpent") { HomePlanCard(usage: usage(status: "none", voiceRemaining: 0)) },
             ComponentSample("voiceLimitNotice.default") { VoiceLimitNotice(onPlus: {}) },
+            // #256 voice-only limit: voice answers instead of questions.
+            ComponentSample("planCard.voiceOnlyFree") { HomePlanCard(usage: voiceOnly(usage(status: "none"), remaining: 87, limit: 100)) },
+            ComponentSample("planCard.voiceOnlyPlus") { HomePlanCard(usage: voiceOnly(usage(status: "active", premium: true), remaining: 870, limit: 1000)) },
+            ComponentSample("planCard.voiceOnlySpent") { HomePlanCard(usage: voiceOnly(usage(status: "none"), remaining: 0, limit: 100)) },
         ]
+    }
+
+    private static func voiceOnly(_ base: UsageInfo, remaining: Int, limit: Int) -> UsageInfo {
+        var usage = base
+        usage.voiceOnly = true
+        usage.monthlyVoiceLimit = limit
+        usage.monthlyVoiceUsed = limit - remaining
+        usage.monthlyVoiceRemaining = remaining
+        return usage
     }
 
     private static func usage(status: String, premium: Bool = false, credits: Int = 0, voiceRemaining: Int? = nil) -> UsageInfo {

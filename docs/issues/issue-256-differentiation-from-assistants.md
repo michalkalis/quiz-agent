@@ -27,14 +27,14 @@ Obava foundera: prečo platiť za Trubbo, keď kvíz na ľubovoľnú tému sprav
 
 ## Stav dnes (overené 2026-12-03)
 
-- Hra spolu je vo verejnej verzii skrytá prepínačom `multiplayer_enabled_app_store` (predvolene vypnutý). Všetky buildy 1.3 vrátane `ios/1.3-b95-store` skrývanie obsahujú, zapnutie nepotrebuje novú verziu appky.
+- Hra spolu je vo verejnej verzii 1.3 zapnutá (prepínač `multiplayer_enabled_app_store` je na produkcii zapnutý, overené cez `/app-config`).
 - Limit: zadarmo 150 otázok mesačne, z toho najviac 30 hlasových odpovedí; Plus 1 000. Mimo limitu: denná výzva, vlastné balíky, zdieľaný kvíz. V hre spolu sa ráta len hostiteľ.
 - Keď hostiteľovi dôjde limit, hra spolu skončí (`finished_reason=usage_limit`), bez pauzy a bez ponuky; hostia nevidia dôvod. Ani hra sám po nákupe nepokračuje v tej istej hre.
 - Odohrané otázky si pamätá telefón (posledných 5 000, posiela ich pri štarte). Hostiteľ v hre spolu posiela svoje, hostia nič. Na serveri nie je trvalý záznam okrem analytických udalostí.
 - Na karte výsledku je odkaz „zdroj“; nič nehovorí „overené“. Verejná verzia dostáva z knižnice len schválené otázky; otázky vlastného balíka ostávajú `pending_review` a prešli kontrolou faktov pri výrobe balíka.
 - Tvrdenie o overovaní je na webe a v App Store už zjednotené („každú otázku pred hrou overíme podľa zdrojov“ + „výnimočne sa môže objaviť chyba“). Appka má len vetu v Nastaveniach „…môžu obsahovať nepresnosti“.
 - Počty overených a vyradených otázok na objednávku balíka sa neukladajú v podobe, ktorú by appka vedela zobraziť.
-- Vlastný balík v hre spolu: len hotový balík hostiteľa, za prepínačom `shared_quiz_enabled`. Objednať nový pri zakladaní hry sa nedá.
+- Vlastný balík v hre spolu: len hotový balík hostiteľa, za prepínačom `shared_quiz_enabled` (na produkcii zapnutý). Objednať nový pri zakladaní hry sa nedá.
 
 ## Úlohy
 
@@ -62,9 +62,9 @@ Server si pre každého hráča pamätá otázky, ktoré mu podal, a pri výbere
 - Obrazovka hotového balíka ukáže jednu vetu s číslami, až keď je balík celý. Bez čísel (staršie objednávky) sa veta neukáže.
 - Hotovo, keď: test na počty pri bežnom a pri neúplnom behu; textová snímka obrazovky.
 
-### 256.4 Zapnúť hru spolu vo verejnej verzii
+### 256.4 Hra spolu vo verejnej verzii — hotovo, bez zásahu
 
-Founder 12-03: hneď, ako je 1.3 vonku. Audit App Store Connect z 2026-12-03 09:24: 1.3 je `READY_FOR_SALE`. Ostáva prepnúť `multiplayer_enabled_app_store` podľa `docs/setup/app-switches.md` a overiť cez `/app-config`.
+Overené 2026-12-03 na produkcii (`/app-config`): `multiplayer_enabled_app_store` je už zapnutý, rovnako `shared_quiz_enabled` (vlastný balík v hre spolu) a `orders_enabled`. 1.3 je podľa auditu App Store Connect z 2026-12-03 `READY_FOR_SALE`. Hra spolu je teda vo verejnej 1.3 viditeľná; staršie poznámky (#217) o skrytí už neplatia.
 
 ### 256.5 Limit len na hlas
 

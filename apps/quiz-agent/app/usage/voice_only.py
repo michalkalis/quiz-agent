@@ -10,7 +10,10 @@ switch ``voice_only_min_build``, and only while ``voice_only_limit`` is on.
 A missing or unreadable header means today's rules.
 
 Sessions outside the question quota today keep their rules too: custom packs,
-shared quiz, daily challenge, family rounds and rooms (rooms are task 256.5c).
+shared quiz, daily challenge and family rounds. A game together (task 256.5c)
+is on the model only for a request the caller knows is the host's
+(``room_host``): the host advances the game and answers like a solo player;
+a guest never pays, so a guest's request is never on the model.
 """
 
 from __future__ import annotations
@@ -34,11 +37,16 @@ def build_number(app_version: str | None) -> int | None:
     return int(match.group(1)) if match else None
 
 
-async def applies(tracker: Any, session: Any = None) -> bool:
+async def applies(
+    tracker: Any, session: Any = None, *, room_host: bool = False
+) -> bool:
     """True when this request is on the voice-only model. ``session`` = the
-    quiz session the request plays (None for account-level reads)."""
+    quiz session the request plays (None for account-level reads).
+    ``room_host``: the caller checked that this request is the host's."""
     if session is not None and (
-        session.is_quota_exempt or session.age_band or session.room_game is not None
+        session.is_quota_exempt
+        or session.age_band
+        or (session.room_game is not None and not room_host)
     ):
         return False
     # Header first: an old build or a test without the header never reads

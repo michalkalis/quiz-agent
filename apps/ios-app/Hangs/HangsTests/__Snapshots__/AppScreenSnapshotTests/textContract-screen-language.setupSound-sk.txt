@@ -1,6 +1,6 @@
 # texts
 trubbo
-Preskočiť
+Preskoč
 Kto hrá?
 Späť
 setup-classic

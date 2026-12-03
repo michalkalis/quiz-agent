@@ -1,6 +1,6 @@
 # texts
 trubbo
-Přeskočit
+Přeskoč
 Kdo hraje?
 setup-classic
 Klasická hra

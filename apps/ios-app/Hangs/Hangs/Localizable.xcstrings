@@ -16277,24 +16277,24 @@
       }
     },
     "Skip" : {
-      "comment" : "Top bar action that leaves the start setup before Home; infinitive, not the imperative of the question skip.",
+      "comment" : "Top bar action that leaves the start setup before Home, and the question skip; informal imperative like every button (copy rules 3 and 22).",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přeskočit"
+            "value" : "Přeskoč"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preskočiť"
+            "value" : "Preskoč"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пропустити"
+            "value" : "Пропусти"
           }
         }
       }

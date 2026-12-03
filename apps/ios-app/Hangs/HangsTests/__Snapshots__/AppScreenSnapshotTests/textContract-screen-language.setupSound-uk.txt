@@ -1,6 +1,6 @@
 # texts
 trubbo
-Пропустити
+Пропусти
 Хто грає?
 Назад
 setup-classic

@@ -234,7 +234,9 @@ async def test_host_with_credits_spends_one_per_voice_answer_and_none_on_a_retry
     r = await _speak(room, who=HOST, qid="q_open2")
     assert r.status_code == 503, r.text
     assert await _credits(room.db) == 1
-    assert (await _speak(room, who=HOST, qid="q_open2")).status_code == 200  # the same answer
+    assert (
+        await _speak(room, who=HOST, qid="q_open2")
+    ).status_code == 200  # the same answer
     assert await _credits(room.db) == 1
     assert await _sum(room.db, DailyUsage.voice_answers) == VOICE_LIMIT + 2
 

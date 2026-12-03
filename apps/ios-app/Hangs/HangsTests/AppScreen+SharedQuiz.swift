@@ -45,17 +45,28 @@ extension AppScreen {
             playedCount: { _ in 0 }
         )
         await packs.refresh()
+        // Own defaults: the room's category choice must not come from whatever
+        // other tests saved to the shared store (the picker once rendered "Sports").
+        let defaults = UserDefaults(suiteName: "room-content-picker-snapshot")!
+        defaults.removePersistentDomain(forName: "room-content-picker-snapshot")
         let room = RoomViewModel(
             rooms: MockRoomService(),
             network: MockNetworkService(),
             audio: MockAudioService(),
             solo: .default,
             deviceId: "device",
+            settingsStore: MultiplayerSettingsStore(defaults: defaults),
             clock: AnyClock(TestClock()),
             packsEnabled: { true }
         )
+        // #256.6a: the "Custom topic for this group" row (orders on, packs on).
+        let createPack = await MyPacksCreatePack(
+            orderViewModel: OrderPackViewModel(service: MockPackOrderService()),
+            appConfig: sharedQuizConfig(),
+            defaultLanguage: "en"
+        )
         return AnyView(
-            RoomContentSheet(viewModel: room, packs: packs)
+            RoomContentSheet(viewModel: room, packs: packs, createPack: createPack)
                 .background(Theme.Hangs.Colors.bgSheet)
         )
     }

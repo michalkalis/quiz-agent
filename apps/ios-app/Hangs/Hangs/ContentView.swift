@@ -448,6 +448,7 @@ struct ContentView: View {
                 storeManager: appState.storeManager,
                 limitError: viewModel.quotaLimitError,
                 plusMonthlyQuestions: appState.appConfig.plusMonthlyQuestions,
+                voiceOnly: viewModel.usesVoiceOnlyLimit,
                 onDismiss: { viewModel.showPaywall = false }
             )
         }
@@ -488,7 +489,7 @@ struct ContentView: View {
         // #217.4: question credit never flips `isPurchased`; its purchase
         // outcome is the signal.
         .onReceive(appState.storeManager.$purchaseState.removeDuplicates()) { state in
-            guard let purchase = SignInPromptPurchase.credit(after: state) else { return }
+            guard let purchase = SignInPromptPurchase.credit(after: state, voiceOnly: viewModel.usesVoiceOnlyLimit) else { return }
             signInPromptPurchaseCompleted(purchase)
         }
         // #111: the sole teardown path — entering `.startingQuiz` (from

@@ -1695,6 +1695,9 @@ final class QuizViewModel: ObservableObject {
                 Logger.quiz.info("🎯 Quota exhausted before start — deferring to the 429 paywall path")
                 return nil
             }
+            // #256: the voice-only limit has no question quota; a "questions
+            // left this month" alert would name a limit the player does not have.
+            if reason == .quota, usesVoiceOnlyLimit { return nil }
             Logger.quiz.info("🎯 \(reason == .quota ? "Quota" : "Corpus", privacy: .public) short: \(availability.available, privacy: .public) questions for \(requestedCount, privacy: .public) requested")
             return QuestionShortfall(
                 available: availability.available,

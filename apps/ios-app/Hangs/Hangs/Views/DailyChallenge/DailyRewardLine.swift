@@ -10,11 +10,19 @@ import SwiftUI
 
 struct DailyRewardLine: View {
     let left: Int
+    /// #256 voice-only limit: the reward is extra voice answers today.
+    var voiceOnly = false
 
     var body: some View {
-        Text("As a reward you get \(left) extra questions today.")
+        line
             .font(.hangsBody)
             .foregroundStyle(Theme.Hangs.Colors.muted)
             .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var line: Text {
+        voiceOnly
+            ? Text("As a reward you get \(left) extra voice answers today.")
+            : Text("As a reward you get \(left) extra questions today.")
     }
 }

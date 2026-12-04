@@ -210,6 +210,8 @@ final nonisolated class RSPaywallTests: XCTestCase {
 
         question.voiceLimitMoreVoice.tap()
         paywall.waitForPaywall(timeout: 15)
+        // 256.5d: the offer on the voice-only limit says tapping and typing stay unlimited.
+        XCTAssertTrue(app.descendants(matching: .any)["paywall.unlimitedLine"].waitForExistence(timeout: 5), "RS-51: the offer still speaks in questions")
         paywall.tapClose()
         XCTAssertTrue(question.voiceLimitNotice.waitForExistence(timeout: 5), "RS-51: closing the offer left the question")
 

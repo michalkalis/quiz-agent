@@ -70,15 +70,15 @@ struct HomePlanVoiceBody<Pill: View, Link: View>: View {
 
     /// "Resets in 3 days · tapping and typing are unlimited". The remaining
     /// count already holds the pack credits, so with credits the line says
-    /// that they never expire instead, as the question card does. The reset
+    /// that the pack's voice answers never expire instead, as the question card does. The reset
     /// phrase is shared with the question card, where it follows other text,
     /// so it starts lowercase; this line opens with it.
     static func meta(reset: String, hasCredits: Bool) -> String {
         let line = hasCredits
             ? String(
-                localized: "\(reset) · credits never expire",
+                localized: "\(reset) · pack answers never expire",
                 bundle: .interface, locale: .interface,
-                comment: "Home plan card meta when a free user also holds pack credits: reset countdown plus that credits don't expire"
+                comment: "Plan card on the voice-only limit when the player holds Voice pack answers: reset countdown plus that the pack's voice answers don't expire"
             )
             : String(
                 localized: "\(reset) · tapping and typing are unlimited",

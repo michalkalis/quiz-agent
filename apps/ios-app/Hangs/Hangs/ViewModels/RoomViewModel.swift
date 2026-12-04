@@ -47,6 +47,12 @@ final class RoomViewModel: ObservableObject, Identifiable {
     @Published private(set) var hasEnded = false
     /// The host's monthly questions ran out (start or mid-game).
     @Published var quotaReached = false
+    /// The question limit message is due: never on the voice-only limit
+    /// (#256), which has no question limit for a game together.
+    var showsQuotaReached: Bool {
+        quotaReached && !usesVoiceOnlyLimit()
+    }
+
     @Published private(set) var playerName: String
     /// The answer in flight (option key or typed text), so the tapped tile
     /// spins and nothing else takes a tap.
@@ -115,6 +121,10 @@ final class RoomViewModel: ObservableObject, Identifiable {
     let packsEnabled: () -> Bool
     /// #249.1: the served extra categories (the solo list), offered when their switch is on.
     let extraCategories: @MainActor () -> [ExtraCategory]
+    /// #256: this phone's `/usage` says `voice_only`. A game together then
+    /// never ends on a question limit, and the start screen says how voice
+    /// answers count.
+    let usesVoiceOnlyLimit: @MainActor () -> Bool
     private let calls: CallStatusProviding
     private let isOffCellular: () async -> Bool
     /// #235 F5: a leave the server did not get is kept and sent again later.
@@ -167,7 +177,8 @@ final class RoomViewModel: ObservableObject, Identifiable {
         packsEnabled: @escaping () -> Bool = { false },
         extraCategories: @escaping @MainActor () -> [ExtraCategory] = { [] },
         pendingLeaves: PendingRoomLeaveStore = PendingRoomLeaveStore(),
-        silence: SilenceDetectionServiceProtocol? = nil
+        silence: SilenceDetectionServiceProtocol? = nil,
+        usesVoiceOnlyLimit: @escaping @MainActor () -> Bool = { false }
     ) {
         self.silence = silence
         self.rooms = rooms
@@ -187,6 +198,7 @@ final class RoomViewModel: ObservableObject, Identifiable {
         self.isOffCellular = isOffCellular
         self.packsEnabled = packsEnabled
         self.extraCategories = extraCategories
+        self.usesVoiceOnlyLimit = usesVoiceOnlyLimit
         self.pendingLeaves = pendingLeaves
         playerName = names.playerName(accountName: accountName, languageCode: languageCode)
     }

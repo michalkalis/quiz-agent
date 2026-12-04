@@ -35,6 +35,10 @@ struct PaywallView: View {
     /// The Trubbo Plus allowance the server enforces (`/app-config`), so the
     /// copy never promises a different number than the player gets.
     let plusMonthlyQuestions: Int
+    /// #256 voice-only limit (`/usage` `voice_only`): only spoken answers are
+    /// counted, so the offer speaks in voice answers. False keeps the
+    /// question wording of builds on the old limit.
+    let voiceOnly: Bool
     let onDismiss: () -> Void
 
     @State private var selectedPlan: PaywallPlan
@@ -43,12 +47,14 @@ struct PaywallView: View {
         storeManager: StoreManager,
         limitError: QuotaLimitError?,
         plusMonthlyQuestions: Int = AppConfigStore.defaultPlusMonthlyQuestions,
+        voiceOnly: Bool = false,
         onDismiss: @escaping () -> Void,
         initialPlan: PaywallPlan = .monthly
     ) {
         self.storeManager = storeManager
         self.limitError = limitError
         self.plusMonthlyQuestions = plusMonthlyQuestions
+        self.voiceOnly = voiceOnly
         self.onDismiss = onDismiss
         _selectedPlan = State(initialValue: initialPlan)
     }
@@ -173,9 +179,11 @@ struct PaywallView: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("paywall.success.headline")
 
-                Text(productID == StoreProduct.packId
-                    ? "100 questions were added to your account."
-                    : "Trubbo Plus is now active.")
+                Text(productID != StoreProduct.packId
+                    ? "Trubbo Plus is now active."
+                    : voiceOnly
+                    ? "We added 100 voice answers for you."
+                    : "100 questions were added to your account.")
                     .font(.hangsBodyLG)
                     .foregroundStyle(Theme.Hangs.Colors.muted)
                     .multilineTextAlignment(.center)
@@ -247,7 +255,21 @@ struct PaywallView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("paywall.subtitle")
+
+            if showsUnlimitedLine {
+                Text("Tapping and typing are unlimited for everyone.")
+                    .font(.hangsBodyLG)
+                    .foregroundStyle(Theme.Hangs.Colors.muted)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("paywall.unlimitedLine")
+            }
         }
+    }
+
+    /// #256: the voice-only offer says what stays free for every plan.
+    var showsUnlimitedLine: Bool {
+        voiceOnly && limitError == nil
     }
 
     // Proactive entry (#93 subscription IAP): limitError nil means the user
@@ -260,6 +282,11 @@ struct PaywallView: View {
             }
             return String(localized: "You've used all \(limit.questionsLimit) free questions this month.", bundle: .interface, locale: .interface, comment: "Paywall subtitle when the monthly free-question limit is known")
         }
+        // #256: on the voice-only limit no question quota exists, so there is
+        // no 429 behind this paywall; it names the Plus voice answers.
+        if voiceOnly {
+            return String(localized: "\(AppConfigStore.plusMonthlyVoiceAnswers) voice answers a month", bundle: .interface, locale: .interface, comment: "Paywall subtitle on the voice-only limit: the Trubbo Plus monthly voice answers")
+        }
         return String(localized: "\(plusMonthlyQuestions) questions a month", bundle: .interface, locale: .interface, comment: "Paywall subtitle when opened proactively from Home/Settings (quota not hit): the Trubbo Plus allowance")
     }
 
@@ -268,6 +295,11 @@ struct PaywallView: View {
     /// ("1 000 otázok"), where a key would print the number bare ("1000").
     static func planLine(questions: Int, price: String) -> LocalizedStringResource {
         LocalizedStringResource("\(questions) questions a month for \(price)", comment: "Paywall plan card line: the Trubbo Plus allowance and its monthly price")
+    }
+
+    /// #256: the plan card line on the voice-only limit.
+    static func planLine(voiceAnswers: Int, price: String) -> LocalizedStringResource {
+        LocalizedStringResource("\(voiceAnswers) voice answers a month for \(price)", comment: "Paywall plan card line on the voice-only limit: the Trubbo Plus monthly voice answers and its monthly price")
     }
 
     // MARK: - Plan picker
@@ -293,7 +325,9 @@ struct PaywallView: View {
             if subscriptionOffered, let monthly = storeManager.offerings?.monthly {
                 planCard(
                     title: "Trubbo Plus",
-                    price: Self.planLine(questions: plusMonthlyQuestions, price: monthly.displayPrice),
+                    price: voiceOnly
+                        ? Self.planLine(voiceAnswers: AppConfigStore.plusMonthlyVoiceAnswers, price: monthly.displayPrice)
+                        : Self.planLine(questions: plusMonthlyQuestions, price: monthly.displayPrice),
                     plan: .monthly,
                     isSelected: effectivePlan == .monthly
                 ) {
@@ -304,7 +338,7 @@ struct PaywallView: View {
 
             if let pack = storeManager.offerings?.pack {
                 if subscriptionOffered {
-                    Text("or buy questions without subscribing")
+                    Text(voiceOnly ? "or buy voice answers without subscribing" : "or buy questions without subscribing")
                         .font(.hangsCaption)
                         .foregroundStyle(Theme.Hangs.Colors.muted)
                         .multilineTextAlignment(.center)
@@ -413,7 +447,7 @@ struct PaywallView: View {
                         .accessibilityHidden(true)
                 }
                 VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs / 2) {
-                    Text("100 Question Pack")
+                    Text(voiceOnly ? "Voice pack 100" : "100 Question Pack")
                         .font(.hangsLabel)
                         .fixedSize(horizontal: false, vertical: true)
                     Text("One-time purchase · never expires")
@@ -478,6 +512,8 @@ struct PaywallView: View {
             switch effectivePlan {
             case .monthly:
                 purchaseCTA(title: "Get Trubbo Plus for \(product.displayPrice) / month", product: product)
+            case .pack where voiceOnly:
+                purchaseCTA(title: "Buy Voice pack 100 for \(product.displayPrice)", product: product)
             case .pack:
                 purchaseCTA(title: "Buy 100 Question Pack — \(product.displayPrice)", product: product)
             }

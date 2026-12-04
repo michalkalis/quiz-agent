@@ -136,14 +136,14 @@ struct VoiceOnlyPlanCardTests {
 
     // WHY: the remaining count already holds the pack credits, so "140/100"
     // would read wrong; the count stands alone and the small line says
-    // credits never expire instead.
-    @Test("with pack credits the count stands alone and the small line says credits never expire")
+    // the pack's voice answers never expire instead (#256: voice answers, not credits).
+    @Test("with pack credits the count stands alone and the small line says the pack answers never expire")
     func creditsCard() throws {
         let usage = voiceOnlyUsage(credits: 40, voiceRemaining: 140)
         let card = HomePlanCard(usage: usage)
         let reset = try #require(HomeView.resetCountdown(usage))
         #expect(String(HomePlanVoiceBody<EmptyView, EmptyView>.title(remaining: 140, limit: 100, hasCredits: true).characters) == "140 voice answers")
-        #expect(try text("home.planVoiceMeta", in: card) == "R\(reset.dropFirst()) · credits never expire")
+        #expect(try text("home.planVoiceMeta", in: card) == "R\(reset.dropFirst()) · pack answers never expire")
         #expect(!has("home.planLegend", in: card))
     }
 

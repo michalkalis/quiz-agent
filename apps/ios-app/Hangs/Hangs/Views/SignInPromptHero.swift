@@ -38,20 +38,17 @@ struct SignInPromptHero: View {
                     .minimumScaleFactor(0.7)
             }
         case let .credit(questionCount):
-            VStack(spacing: Theme.Hangs.Spacing.xxs / 2) {
-                Text(verbatim: "+\(questionCount)")
-                    .font(Metrics.countFont)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+            countTile(questionCount) {
                 Text("questions")
-                    .font(.hangsCaption.weight(.semibold))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
             }
-            .padding(Theme.Hangs.Spacing.xs)
-            .foregroundStyle(cobalt.text)
-            .frame(width: height, height: height)
-            .background(cobalt.fill)
+        case let .voiceCredit(voiceAnswers):
+            // #256: two words, so the unit may take two lines in the square.
+            countTile(voiceAnswers) {
+                Text("voice answers")
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+            }
         case let .customPack(name, questionCount, colorKey):
             card(style: Theme.Hangs.Category.style(forPack: colorKey), width: wideWidth) {
                 Spacer(minLength: 0)
@@ -63,6 +60,23 @@ struct SignInPromptHero: View {
                     .font(.hangsCaption)
             }
         }
+    }
+
+    /// "+100" over its unit on a cobalt square (bought pack credit).
+    private func countTile(_ count: Int, @ViewBuilder unit: () -> some View) -> some View {
+        VStack(spacing: Theme.Hangs.Spacing.xxs / 2) {
+            Text(verbatim: "+\(count)")
+                .font(Metrics.countFont)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            unit()
+                .font(.hangsCaption.weight(.semibold))
+                .minimumScaleFactor(0.7)
+        }
+        .padding(Theme.Hangs.Spacing.xs)
+        .foregroundStyle(cobalt.text)
+        .frame(width: height, height: height)
+        .background(cobalt.fill)
     }
 
     private var cobalt: Theme.Hangs.Category.Style {

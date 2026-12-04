@@ -164,3 +164,25 @@ async def test_custom_pack_keeps_the_old_unbalanced_path():
     r = QuestionRetriever(store, rng=random.Random(0))
     await r.get_next_question(_session(pack_id="11111111-1111-1111-1111-111111111111"))
     assert store.calls[0]["balanced"] is False
+
+
+async def test_empty_difficulty_falls_back_to_a_balanced_draw_not_fixed_sentence_order():
+    """When the chosen difficulty is exhausted the fallback must stay varied:
+    no query text, balanced draw, and no same-filter step (it could only
+    return what the draw rejected)."""
+    pool = _pool()
+
+    class _OnlyHard(_DrawStore):
+        async def search(self, query_text=None, filters=None, **kw):
+            if (filters or {}).get("difficulty") == "medium":
+                self.calls.append({"query_text": query_text, "balanced": True})
+                return []
+            return await super().search(query_text, filters, **kw)
+
+    store = _OnlyHard(pool)
+    r = QuestionRetriever(store, rng=random.Random(0))
+    q = await r.get_next_question(_session())
+    assert q is not None
+    assert all(c["query_text"] is None and c["balanced"] for c in store.calls)
+    # primary (empty) + one fallback draw; the old same-filter step is skipped
+    assert len(store.calls) == 2

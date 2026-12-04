@@ -1,16 +1,17 @@
 """A slow embeddings API must not hold the next question (#235).
 
-Why this matters to a player: each next-question lookup embeds its query text
-to rank candidates by similarity. With the shared client's 30 s timeout and 2
-retries, a slow (not down) embeddings API kept the player waiting 90 s or more
-for the next question, long after the app had given up. The lookup now makes
-one attempt of at most ``QUERY_EMBED_TIMEOUT_S`` and then picks the question
-without ranking, through the store's unranked sample under the same filters.
+Why this matters to a player: a similarity lookup embeds its query text, and
+with the shared client's 30 s timeout and 2 retries a slow (not down)
+embeddings API kept the player waiting 90 s or more. Since #229 fix 3 the
+general pool never embeds a query on the next-question path: the primary pick
+and its fallbacks are random draws with an equal share per category. These
+tests pin that a slow API cannot delay the pick, and that the bound on a single
+short attempt (``QUERY_EMBED_TIMEOUT_S``) still holds for any caller that does
+embed a query. The unranked-sample safety net stays for that case; its filter
+guarantees are proven in real SQL in ``tests/db/test_unranked_pick_filters.py``.
 
 The limit is shrunk to milliseconds and the slow API simply never answers, so
-the tests prove the bound without sleeping for it. The filter guarantees of the
-unranked pick are proven in real SQL in
-``tests/db/test_unranked_pick_filters.py``.
+the tests prove the bound without sleeping for it.
 """
 
 from __future__ import annotations
@@ -178,10 +179,10 @@ async def test_fast_embeddings_keep_the_ranked_pick(api, caplog):
     assert "without similarity ranking" not in caplog.text
 
 
-async def test_unranked_pick_relaxes_only_difficulty_and_skips_unembedded_rows(api):
-    """Same last resort as the ranked chain (drop difficulty, keep the rest);
-    a row without a stored embedding is one a ranked search could not return,
-    and the diversity pick would embed it on the spot."""
+async def test_exhausted_difficulty_relaxes_without_waiting_for_embeddings(api):
+    """Same last resort as before (drop difficulty, keep the rest), now as a
+    balanced draw: a slow embeddings API is never waited for, and a row without
+    a stored embedding stays out (the diversity pick would embed it)."""
     api("slow")
     store = _Store(
         [
@@ -189,7 +190,6 @@ async def test_unranked_pick_relaxes_only_difficulty_and_skips_unembedded_rows(a
             _question("other-difficulty", difficulty="hard"),
         ]
     )
-    store.sample = _sample_by_difficulty(store, available="hard")
     session = QuizSession(session_id="s", language="en", current_difficulty="easy")
 
     question = await asyncio.wait_for(
@@ -197,8 +197,8 @@ async def test_unranked_pick_relaxes_only_difficulty_and_skips_unembedded_rows(a
     )
 
     assert question is not None and question.id == "other-difficulty"
-    assert [f.get("difficulty") for f in store.samples] == ["easy", None]
-    assert all(f["review_status"] == "approved" for f in store.samples)
+    assert all(q is None for q in store.searches)  # never a query text to embed
+    assert store.samples == []
 
 
 def _sample_by_difficulty(store: _Store, available: str):

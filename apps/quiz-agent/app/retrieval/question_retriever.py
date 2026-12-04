@@ -400,6 +400,7 @@ class QuestionRetriever:
                     n_candidates,
                     all_excluded_ids,
                     filters,
+                    category_balanced=not session.pack_id,
                 )
                 # Filter out expired questions from fallback results too
                 candidates = [c for c in candidates if not c.is_expired()]
@@ -785,6 +786,7 @@ class QuestionRetriever:
         n_candidates: int,
         excluded_ids: List[str],
         filters: dict,
+        category_balanced: bool = False,
     ) -> List[Question]:
         """Fallback retrieval strategies when primary semantic search fails.
 
@@ -812,17 +814,25 @@ class QuestionRetriever:
         if session.pack_id:
             return []
 
-        # Fallback 1: Simpler semantic query, same constraints
-        logger.debug("Fallback 1 - Simpler semantic query")
+        # #229 fix 3: after a balanced primary draw, fallback 1 (same filters)
+        # could only return what the draw rejected, and the other steps must not
+        # fall back to the fixed-sentence order, so they draw balanced as well.
         simple_query = "quiz question"
-        candidates = await self._store.search(
-            query_text=simple_query,
-            filters=dict(filters),
-            n_results=n_candidates,
-            excluded_ids=excluded_ids,
+        balanced = (
+            {"category_balanced": True, "rng": self._rng} if category_balanced else {}
         )
-        if candidates:
-            return candidates
+
+        # Fallback 1: Simpler semantic query, same constraints
+        if not category_balanced:
+            logger.debug("Fallback 1 - Simpler semantic query")
+            candidates = await self._store.search(
+                query_text=simple_query,
+                filters=dict(filters),
+                n_results=n_candidates,
+                excluded_ids=excluded_ids,
+            )
+            if candidates:
+                return candidates
 
         # Fallback 2: Try other difficulty levels with semantic search
         logger.debug("Fallback 2 - Other difficulties with semantic search")
@@ -832,10 +842,11 @@ class QuestionRetriever:
 
         for fallback_difficulty in difficulty_fallback:
             candidates = await self._store.search(
-                query_text=simple_query,
+                query_text=None if category_balanced else simple_query,
                 filters={**filters, "difficulty": fallback_difficulty},
                 n_results=n_candidates,
                 excluded_ids=excluded_ids,
+                **balanced,
             )
             if candidates:
                 logger.debug(
@@ -848,10 +859,11 @@ class QuestionRetriever:
         # Fallback 3: Drop the difficulty constraint, keep everything else
         logger.debug("Fallback 3 - Minimal constraints")
         candidates = await self._store.search(
-            query_text="question",
+            query_text=None if category_balanced else "question",
             filters={k: v for k, v in filters.items() if k != "difficulty"},
             n_results=n_candidates,
             excluded_ids=excluded_ids,
+            **balanced,
         )
 
         return candidates

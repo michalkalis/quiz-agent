@@ -643,15 +643,15 @@ class PgvectorQuestionStore:
         has and the remainder is spread over the others.
         """
         t = questions_table
-        stmt = select(t.c.id, t.c.category).where(
+        eligible = [
             t.c.embedding.is_not(None),
             or_(t.c.expires_at.is_(None), t.c.expires_at > func.now()),
-        )
-        for clause in _build_where(filters):
-            stmt = stmt.where(clause)
+            *_build_where(filters),
+        ]
         excluded_uuids = [u for u in (_coerce_uuid(x) for x in excluded_ids) if u]
         if excluded_uuids:
-            stmt = stmt.where(~t.c.id.in_(excluded_uuids))
+            eligible.append(~t.c.id.in_(excluded_uuids))
+        stmt = select(t.c.id, t.c.category).where(*eligible)
         async with self._session_factory() as session:
             rows = (await session.execute(stmt)).all()
             by_category: Dict[Any, List[Any]] = {}
@@ -660,7 +660,11 @@ class PgvectorQuestionStore:
             chosen = _even_share_draw(by_category, n_results, rng)
             if not chosen:
                 return []
-            result = await session.execute(select(t).where(t.c.id.in_(chosen)))
+            # Eligibility is applied again: a row rejected or expired between the
+            # two queries must not be served.
+            result = await session.execute(
+                select(t).where(t.c.id.in_(chosen), *eligible)
+            )
             found = [_row_to_question(row) for row in result.mappings().all()]
         rng.shuffle(found)
         return found

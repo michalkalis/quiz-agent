@@ -1206,28 +1206,6 @@ shows again after the close; `room.start` shows after Cancel. App alive.
 
 ---
 
-## RS-52: The game waits for a pack still being made, then goes on
-
-**Type:** XCUITest (`RSRoomTests`). #256.6b (a game together on a custom pack
-still being made).
-
-**Hypothesis:** a game together that catches up with its pack waits instead of
-ending, the host can still leave, and the host's phone fetches the next
-question by itself once the pack stored it.
-
-**Preconditions:** `--ui-test --app-config-multiplayer --ui-test-room-pack-making`
-(the mock room has no question after question 1 until `/room/packReady`).
-
-**Steps:** host a game (per-question reveal), answer `mcq.option.b`,
-`room.next`, wait for `room.awaitingQuestion`, POST `/room/packReady` over the
-test listener.
-
-**Asserts:** `room.awaitingQuestion` shows after Next, `room.final.winner` does
-not, `room.close` is hittable; `room.answer.type` (question 2) shows within
-15 s of `/room/packReady` and the waiting slot is gone. App alive.
-
----
-
 ## Adding a scenario
 
 1. Pick the next free `RS-NN`.
@@ -1275,3 +1253,24 @@ offer, and closing the offer lands on the same question. The mic never opens.
 Answer opens `question.textField` and the probe stays `askingQuestion` (no
 mic); the typed answer reaches the result. App alive.
 
+---
+
+## RS-52: The game waits for a pack still being made, then goes on
+
+**Type:** XCUITest (`RSRoomTests`). #256.6b (a game together on a custom pack
+still being made).
+
+**Hypothesis:** a game together that catches up with its pack waits instead of
+ending, the host can still leave, and the host's phone fetches the next
+question by itself once the pack stored it.
+
+**Preconditions:** `--ui-test --app-config-multiplayer --ui-test-room-pack-making`
+(the mock room has no question after question 1 until `/room/packReady`).
+
+**Steps:** host a game (per-question reveal), answer `mcq.option.b`,
+`room.next`, wait for `room.awaitingQuestion`, POST `/room/packReady` over the
+test listener.
+
+**Asserts:** `room.awaitingQuestion` shows after Next, `room.final.winner` does
+not, `room.close` is hittable; `room.answer.type` (question 2) shows within
+15 s of `/room/packReady` and the waiting slot is gone. App alive.

@@ -252,7 +252,7 @@ final nonisolated class RSRoomTests: XCTestCase {
         RSFlow.assertAlive(app, "RS-50")
     }
 
-    // MARK: RS-51 — The game waits for a pack still being made, then goes on
+    // MARK: RS-52 — The game waits for a pack still being made, then goes on
 
     // Regression guarded (#256.6b): a game together on a custom pack still
     // being made can catch up with it. The room then waits: the host sees the
@@ -260,24 +260,24 @@ final nonisolated class RSRoomTests: XCTestCase {
     // leave, and the host's phone picks up the next question by itself once
     // the pack stored it, without anyone tapping.
     @MainActor
-    func testRS51GameWaitsForAPackStillBeingMade() async throws {
+    func testRS52GameWaitsForAPackStillBeingMade() async throws {
         let app = RSFlow.launch(["--app-config-multiplayer", "--ui-test-room-pack-making"])
         let room = RoomPage(app: app)
         let client = UITestClient()
-        hostAGame(room, "RS-51")
-        XCTAssertTrue(room.option("b").waitForExistence(timeout: 10), "RS-51: question 1 missing")
+        hostAGame(room, "RS-52")
+        XCTAssertTrue(room.option("b").waitForExistence(timeout: 10), "RS-52: question 1 missing")
         room.option("b").tap()
-        XCTAssertTrue(room.nextButton.waitForExistence(timeout: 10), "RS-51: reveal of question 1 missing")
+        XCTAssertTrue(room.nextButton.waitForExistence(timeout: 10), "RS-52: reveal of question 1 missing")
         room.nextButton.tap()
 
-        XCTAssertTrue(room.awaitingQuestion.waitForExistence(timeout: 10), "RS-51: no waiting slot once the game caught up with the pack")
-        XCTAssertFalse(room.winner.exists, "RS-51: the game ended instead of waiting")
-        XCTAssertTrue(room.closeButton.isHittable, "RS-51: the host cannot leave while the game waits")
+        XCTAssertTrue(room.awaitingQuestion.waitForExistence(timeout: 10), "RS-52: no waiting slot once the game caught up with the pack")
+        XCTAssertFalse(room.winner.exists, "RS-52: the game ended instead of waiting")
+        XCTAssertTrue(room.closeButton.isHittable, "RS-52: the host cannot leave while the game waits")
 
         try await client.roomPackReady()
-        XCTAssertTrue(room.typeButton.waitForExistence(timeout: 15), "RS-51: question 2 did not come by itself after the pack caught up")
-        XCTAssertFalse(room.awaitingQuestion.exists, "RS-51: the waiting slot stayed over question 2")
-        RSFlow.assertAlive(app, "RS-51")
+        XCTAssertTrue(room.typeButton.waitForExistence(timeout: 15), "RS-52: question 2 did not come by itself after the pack caught up")
+        XCTAssertFalse(room.awaitingQuestion.exists, "RS-52: the waiting slot stayed over question 2")
+        RSFlow.assertAlive(app, "RS-52")
     }
 
     /// Together tab → Host → name if asked → per-question reveal → Start.

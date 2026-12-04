@@ -122,6 +122,8 @@ struct RoomFlowView: View {
             RoomRevealView(viewModel: viewModel, holdsResults: false)
         case .roundWait:
             RoomRevealView(viewModel: viewModel, holdsResults: true)
+        case .awaitingQuestion:
+            RoomAwaitingQuestionView(viewModel: viewModel)
         case .finished:
             RoomFinalView(viewModel: viewModel, onShowPlans: showPlans, onClose: close)
         case .ended:
@@ -145,7 +147,7 @@ struct RoomFlowView: View {
     /// #213.8: the host changes the rules mid-game (under ⋯ since #249.4).
     private var isPlaying: Bool {
         switch viewModel.screen {
-        case .question, .reveal, .roundWait: true
+        case .question, .reveal, .roundWait, .awaitingQuestion: true
         default: false
         }
     }

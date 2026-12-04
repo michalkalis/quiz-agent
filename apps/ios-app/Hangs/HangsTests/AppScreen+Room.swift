@@ -21,7 +21,7 @@ extension AppScreen {
         // The reveal and final screens show the per-question reveal; the
         // lobbies and the rules sheet show the defaults.
         let settings = [.roomReveal, .roomRevealTyped, .roomRevealPaused, .roomRevealCancelled, .roomFinal, .roomFinalExpanded, .roomFinalGuest].contains(self) ? MultiplayerSettings(revealMode: .question) : MultiplayerSettings()
-        let model = Self.roomModel(rooms, guestName: [.roomLobbyGuest, .roomQuestion, .roomRevealPaused, .roomQuestionReading, .roomQuestionGrading, .roomFinalGuest, .roomQuestionPaused, .roomQuestionTyped, .roomQuestionRecording].contains(self) ? "Peťo" : nil, settings: settings)
+        let model = Self.roomModel(rooms, guestName: [.roomLobbyGuest, .roomQuestion, .roomRevealPaused, .roomQuestionReading, .roomQuestionGrading, .roomFinalGuest, .roomQuestionPaused, .roomQuestionTyped, .roomQuestionRecording, .roomAwaitingQuestion].contains(self) ? "Peťo" : nil, settings: settings)
         switch self {
         case .roomLobbyHost:
             await model.beginHosting()
@@ -118,6 +118,15 @@ extension AppScreen {
             await model.startGame()
             await model.readTask?.value
             await model.submitOption(key: "b")
+        case .roomAwaitingQuestion:
+            // #256.6b: question 1 revealed, the pack has nothing after it yet.
+            rooms.awaitsAfterQuestion = 1
+            await model.join(.token(MockRoomService.token))
+            rooms.hostStarts()
+            await model.refresh()
+            await model.submitOption(key: "b")
+            rooms.hostMovesOn()
+            await model.refresh()
         case .roomRulesLobby:
             // #224: opened from the lobby's rules row, the reveal is editable.
             await model.beginHosting()

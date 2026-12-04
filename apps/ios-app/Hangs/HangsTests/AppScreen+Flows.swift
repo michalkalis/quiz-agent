@@ -43,7 +43,7 @@ extension AppScreen {
             await makeDaily()
         case .roomLobbyHost, .roomLobbyGuest, .roomQuestion, .roomQuestionHost, .roomReveal, .roomRevealTyped, .roomRevealPaused, .roomFinal, .roomFinalExpanded, .roomRules, .roomRulesLobby, .roomLobbyHostFull,
              .roomQuestionReading, .roomQuestionGrading, .roomRevealCancelled, .roomFinalGuest, .roomRankingShareImage,
-             .roomQuestionPaused, .roomQuestionPausedHost, .roomQuestionTyped, .roomQuestionTypedHost, .roomQuestionRecording:
+             .roomQuestionPaused, .roomQuestionPausedHost, .roomQuestionTyped, .roomQuestionTypedHost, .roomQuestionRecording, .roomAwaitingQuestion:
             await makeRoom()
         case .recapShareImage:
             makeRecapShareImage()

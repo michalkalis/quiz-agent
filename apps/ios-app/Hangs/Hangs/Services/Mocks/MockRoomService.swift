@@ -72,6 +72,15 @@
             RoomState.Award(kind: "only_one", participantId: MockRoomService.youId, questionNumber: 2, count: 1),
         ]
 
+        /// #256.6b: the pack is still being made and has no question after this
+        /// number yet: the game waits (`awaiting_question`) until `packCatchesUp()`.
+        var awaitsAfterQuestion: Int?
+        /// #256.6b: generation ended with nothing left: the waiting game finishes.
+        var packEnded = false
+        /// #256.6b: every `nextQuestion` the app sent (also those the network then failed).
+        private(set) var nextRequests = 0
+        private var awaiting = false
+
         private var role: RoomViewModel.Role?
         private var players: [RoomState.Player] = []
         private var status: RoomState.Status = .lobby
@@ -279,8 +288,9 @@
         func nextQuestion(roomId _: String) async throws -> RoomState {
             // Like URLSession: a cancelled task's request never arrives.
             try Task.checkCancellation()
+            nextRequests += 1
             try await conditions.simulateNetwork(.nextQuestion)
-            guard phase == .revealed else { throw NetworkError.serverError(statusCode: 409, message: "Players are still answering") }
+            guard phase == .revealed || awaiting else { throw NetworkError.serverError(statusCode: 409, message: "Players are still answering") }
             advance()
             return state(full: true)
         }
@@ -312,7 +322,7 @@
         func hostMovesOn() {
             guard phase == .revealed else { return }
             advance()
-            if status == .playing { phase = .answering }
+            if status == .playing, !awaiting { phase = .answering }
             bump()
         }
 
@@ -322,7 +332,36 @@
             setHolding(paused)
         }
 
+        /// #256.6b: the pack's next question is stored.
+        func packCatchesUp() {
+            awaitsAfterQuestion = nil
+        }
+
+        /// #256.6b: a guest's host phone asks again after the pack caught up.
+        func hostResumes() {
+            guard awaiting else { return }
+            advance()
+            if status == .playing { phase = .answering }
+            bump()
+        }
+
         private func advance() {
+            if awaiting, packEnded {
+                awaiting = false
+                status = .finished
+                finishedReason = "no_more_questions"
+                bump()
+                return
+            }
+            if let after = awaitsAfterQuestion, index + 1 >= after, index + 1 < script.count {
+                // A retry that still finds nothing writes nothing (no new version).
+                if !awaiting {
+                    awaiting = true
+                    bump()
+                }
+                return
+            }
+            awaiting = false
             if index + 1 >= script.count {
                 status = .finished
                 finishedReason = "max_questions"
@@ -349,6 +388,7 @@
             closed = []
             finishedReason = nil
             holding = false
+            awaiting = false
             players = players.map { .init(participantId: $0.participantId, displayName: $0.displayName, color: $0.color, isHost: $0.isHost, score: 0) }
             bump()
         }
@@ -418,15 +458,16 @@
                 revealMode: revealMode,
                 thinkingSeconds: thinkingSeconds,
                 readsAloud: readsAloud,
-                question: index >= 0 ? script[index].question : nil,
-                round: index >= 0 ? currentRound(revealed: phase == .revealed) : nil,
+                question: index >= 0 && !awaiting ? script[index].question : nil,
+                round: index >= 0 && !awaiting ? currentRound(revealed: phase == .revealed) : nil,
                 finishedReason: finishedReason,
                 ranking: finished ? ranked.enumerated().map { i, p in
                     RoomState.Rank(participantId: p.participantId, rank: i + 1, score: p.score, correctCount: Int(p.score))
                 } : nil,
                 rounds: finished ? closed : nil,
                 away: finished && role == .host ? [RoomState.Away(participantId: Self.otherId, questions: 1)] : nil,
-                awards: finished ? awards : nil
+                awards: finished ? awards : nil,
+                awaitingQuestion: awaiting ? true : nil
             )
         }
 

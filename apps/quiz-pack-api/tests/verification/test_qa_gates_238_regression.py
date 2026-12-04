@@ -19,6 +19,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+from app.corpus.text_edit import approval_fingerprint
 from app.generation.language_gate import FAIL, combine
 from app.verification import whole_question_check as wq
 from app.verification.source_fetch import FetchedSource
@@ -81,6 +82,23 @@ def _source_quality(question: dict) -> list[str]:
     return [f"source is a banned kind: {q.kind}"] if q.banned else []
 
 
+# F5: the visible text a case was approved with, where it differs from what
+# reached players. d4d813af: the stem as checked on 2026-10-23, before the
+# founder-pairs rewrite (docs/testing/runs/naturalness-backfill-2026-10-23/verdicts.json).
+APPROVAL_SNAPSHOTS = json.loads((FIXTURES / "approval_snapshots.json").read_text())
+
+
+def _approval_hash(question: dict) -> list[str]:
+    """The text served must be the text approved. The database demotes on the
+    edit itself (tests/db/test_approval_bound_to_text.py); offline, the
+    fingerprint of the approved text is compared with the served one."""
+    approved = {**question, **APPROVAL_SNAPSHOTS.get(question["id"], {})}
+    gate = question.get("reviewed_by")
+    if approval_fingerprint(gate, approved) == approval_fingerprint(gate, question):
+        return []
+    return ["text changed after approval: back to pending_review until re-checked"]
+
+
 def _language(question: dict) -> list[str]:
     verdict = combine(question, MODEL_FINDINGS.get(question["id"][:8]))
     return verdict.findings if verdict.status == FAIL else []
@@ -94,6 +112,7 @@ BUILT_GATES: dict[str, Callable[[dict], list[str]]] = {
     "fact_check": _fact_check,
     "confidence": _confidence,
     "language": _language,
+    "approval_hash": _approval_hash,
 }
 
 
@@ -148,3 +167,14 @@ def test_known_bad_question_is_caught(case):
 def test_false_alarm_control_is_not_flagged(case):
     """Dropped findings were true facts: flagging them would demote good questions."""
     assert not _findings(case["question"]), case["finding"]
+
+
+@pytest.mark.parametrize(
+    "case",
+    [c for c in CASES if "approval_hash" in c["gates"]],
+    ids=lambda c: c["case"],
+)
+def test_edited_after_approval_is_caught_by_f5_alone(case):
+    """An approved question edited afterwards must not keep playing unchecked,
+    even when no other gate happens to notice that the new wording is wrong."""
+    assert _approval_hash(case["question"]), case["finding"]

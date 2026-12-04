@@ -166,7 +166,7 @@ class AsyncAnswerFinder(Protocol):
         language: str,
         answer_key: str,
         limit: int = 5,
-        translated_into: str | None = None,
+        servable_to_non_english: bool = False,
     ) -> list[Question]: ...
 
 
@@ -717,8 +717,9 @@ class DedupStage:
         self, question: Question, embedding: list[float] | None
     ) -> tuple[Question, float] | None:
         """#229 fix 2 — English twins of a native sk/cs candidate that the
-        candidate's players also hear (English rows with a live translation
-        into the candidate's language): English rows with the same normalized answer, then the nearest English neighbours at
+        candidate's players also hear (English corpus rows the game serves to
+        sk/cs: not language-dependent, no stored translation needed): rows
+        with the same normalized answer, then the nearest English neighbours at
         similarity >= 0.50, at most 5 judge calls in total. sk and cs are never
         compared with each other (their players never meet). Store trouble or
         a judge outage keeps the candidate."""
@@ -737,15 +738,15 @@ class DedupStage:
                     CROSS_LANGUAGE_SOURCE,
                     answer_key,
                     limit=JUDGE_CALLS_PER_CANDIDATE,
-                    translated_into=language,
+                    servable_to_non_english=True,
                 ):
                     candidates[m.id] = (m, 0.0, "cross_language_same_answer")
             kwargs: dict[str, Any] = {
                 "language": CROSS_LANGUAGE_SOURCE,
                 "live_only": True,
-                # Only English rows this player can be served (a live
-                # translation into the candidate's language).
-                "translated_into": language,
+                # Only English rows a sk/cs player can be served (not
+                # language-dependent; translated at serve time).
+                "servable_to_non_english": True,
             }
             if embedding is not None:
                 kwargs["query_embedding"] = embedding

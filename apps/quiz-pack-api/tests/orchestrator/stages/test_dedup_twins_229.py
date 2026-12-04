@@ -29,14 +29,23 @@ class _Sink:
     async def finish_step(self, step: str, event_id: int, info: Any = None) -> None:
         return None
 
-    async def publish(self, event_id: int, step: str, progress: int, info: Any = None) -> None:
+    async def publish(
+        self, event_id: int, step: str, progress: int, info: Any = None
+    ) -> None:
         return None
 
 
-def _q(idx: str, text: str, answer: str, lang: str = "en", status: str = "approved") -> Question:
+def _q(
+    idx: str, text: str, answer: str, lang: str = "en", status: str = "approved"
+) -> Question:
     return Question(
-        id=idx, question=text, correct_answer=answer, topic="t",
-        category="culture", difficulty="medium", language=lang,
+        id=idx,
+        question=text,
+        correct_answer=answer,
+        topic="t",
+        category="culture",
+        difficulty="medium",
+        language=lang,
         review_status=status,
     )
 
@@ -45,27 +54,39 @@ class _Store:
     """Language-aware stand-in for the corpus store; archived rows are
     filtered the way ``live_only`` does in SQL."""
 
-    def __init__(self, rows: list[tuple[Question, float]], untranslated=()) -> None:
+    def __init__(self, rows: list[tuple[Question, float]]) -> None:
         self.rows = rows
-        # ids of English rows with NO live translation into the candidate's language
-        self.untranslated = set(untranslated)
 
-    def _ok(self, q, translated_into):
-        return translated_into is None or q.id not in self.untranslated
+    @staticmethod
+    def _ok(q, servable_to_non_english):
+        return not servable_to_non_english or not q.language_dependent
 
-    async def find_duplicates(self, question_text, threshold=0.85, language=None,
-                              live_only=False, query_embedding=None, translated_into=None):
+    async def find_duplicates(
+        self,
+        question_text,
+        threshold=0.85,
+        language=None,
+        live_only=False,
+        query_embedding=None,
+        servable_to_non_english=False,
+    ):
         return [
-            (q, s) for q, s in self.rows
-            if s >= threshold and self._ok(q, translated_into)
+            (q, s)
+            for q, s in self.rows
+            if s >= threshold
+            and self._ok(q, servable_to_non_english)
             and (language is None or (q.language or "en") == language)
             and (not live_only or q.review_status in ("approved", "pending_review"))
         ]
 
-    async def find_by_answer_key(self, language, answer_key, limit=5, translated_into=None):
+    async def find_by_answer_key(
+        self, language, answer_key, limit=5, servable_to_non_english=False
+    ):
         return [
-            q for q, _ in self.rows
-            if self._ok(q, translated_into) and (q.language or "en") == language
+            q
+            for q, _ in self.rows
+            if self._ok(q, servable_to_non_english)
+            and (q.language or "en") == language
             and q.review_status in ("approved", "pending_review")
             and str(q.correct_answer).lower() == answer_key
         ][:limit]
@@ -86,10 +107,16 @@ async def _run(store, candidate, client, tmp: Path, cross=True):
     gold = tmp / "g.json"
     gold.write_text("[]")
     judge = GrayZoneJudge(model="m", client=client)
-    stage = DedupStage(store, gold_standard_path=gold, grayzone_judge=judge,
-                       corpus_scope=True, cross_language=cross)
-    ctx = OrderContext(order_id=uuid.uuid4(), prompt="p",
-                       language=candidate.language, target_count=1)
+    stage = DedupStage(
+        store,
+        gold_standard_path=gold,
+        grayzone_judge=judge,
+        corpus_scope=True,
+        cross_language=cross,
+    )
+    ctx = OrderContext(
+        order_id=uuid.uuid4(), prompt="p", language=candidate.language, target_count=1
+    )
     ctx.questions = [candidate]
     result = await stage.run(ctx, _Sink())  # type: ignore[arg-type]
     return stage, ctx, result
@@ -100,7 +127,9 @@ async def test_gray_zone_same_language_pair_dropped_by_judge(tmp_path, caplog):
     stored = _q("old", "Which planet has most moons?", "Saturn")
     cand = _q("new", "Which planet is orbited by most moons?", "Saturn")
     with caplog.at_level(logging.INFO):
-        _, ctx, result = await _run(_Store([(stored, 0.78)]), cand, _Client("YES"), tmp_path)
+        _, ctx, result = await _run(
+            _Store([(stored, 0.78)]), cand, _Client("YES"), tmp_path
+        )
     assert ctx.questions == []
     assert result.info["drop_reasons"]["grayzone_judge"] == 1
     # The drop log names the matched id, the similarity and the rule.
@@ -114,7 +143,9 @@ async def test_sk_candidate_with_english_twin_is_dropped(tmp_path, caplog):
     cand = _q("sk1", "Čie laso núti ľudí hovoriť pravdu?", "Wonder Woman", lang="sk")
     with caplog.at_level(logging.INFO):
         # 0.55 is far below the 0.70 gray zone: only the twin rule sees it.
-        _, ctx, result = await _run(_Store([(twin, 0.55)]), cand, _Client("YES"), tmp_path)
+        _, ctx, result = await _run(
+            _Store([(twin, 0.55)]), cand, _Client("YES"), tmp_path
+        )
     assert ctx.questions == []
     assert result.info["drop_reasons"]["cross_language_judge"] == 1
     assert "corpus id=en1" in caplog.text
@@ -144,7 +175,9 @@ async def test_judge_failure_keeps_candidate_and_logs_loudly(tmp_path, caplog):
     stored = _q("old", "Which planet has most moons?", "Saturn")
     cand = _q("new", "Which planet is orbited by most moons?", "Saturn")
     with caplog.at_level(logging.ERROR):
-        _, ctx, _ = await _run(_Store([(stored, 0.78)]), cand, _Client(fail=True), tmp_path)
+        _, ctx, _ = await _run(
+            _Store([(stored, 0.78)]), cand, _Client(fail=True), tmp_path
+        )
     assert [q.id for q in ctx.questions] == ["new"]
     assert "judge unavailable" in caplog.text
 
@@ -154,7 +187,9 @@ async def test_judge_failure_on_twin_check_keeps_candidate(tmp_path, caplog):
     twin = _q("en1", "Lasso question", "Wonder Woman")
     cand = _q("sk1", "Laso otázka", "Wonder Woman", lang="sk")
     with caplog.at_level(logging.ERROR):
-        _, ctx, _ = await _run(_Store([(twin, 0.6)]), cand, _Client(fail=True), tmp_path)
+        _, ctx, _ = await _run(
+            _Store([(twin, 0.6)]), cand, _Client(fail=True), tmp_path
+        )
     assert [q.id for q in ctx.questions] == ["sk1"]
     assert "judge unavailable" in caplog.text
 
@@ -173,7 +208,9 @@ async def test_archived_question_does_not_block(tmp_path):
 async def test_at_most_five_judge_calls_per_candidate(tmp_path):
     rows = [(_q(f"en{i}", f"Q{i}", f"A{i}"), 0.80 - i * 0.01) for i in range(8)]
     client = _Client("NO")
-    _, ctx, _ = await _run(_Store(rows), _q("new", "Something", "Other"), client, tmp_path)
+    _, ctx, _ = await _run(
+        _Store(rows), _q("new", "Something", "Other"), client, tmp_path
+    )
     assert len(client.prompts) == 5
     assert [q.id for q in ctx.questions] == ["new"]
 
@@ -189,13 +226,26 @@ async def test_cross_language_off_does_not_look_at_english(tmp_path):
 
 
 @pytest.mark.asyncio
-async def test_english_twin_without_translation_is_not_compared(tmp_path):
-    """A sk player never hears an English question that has no sk translation,
-    so dropping a native sk question for it would lose a good question."""
+async def test_untranslated_but_servable_english_twin_is_compared(tmp_path):
+    """The game machine-translates non-language-dependent English rows at serve
+    time, so a sk player hears this one with no stored translation: it must
+    count as a twin, or the same fact reaches the player twice."""
     twin = _q("en1", "Whose lasso forces people to tell the truth?", "Wonder Woman")
     cand = _q("sk1", "Čie laso núti ľudí hovoriť pravdu?", "Wonder Woman", lang="sk")
     client = _Client("YES")
-    store = _Store([(twin, 0.7)], untranslated={"en1"})
-    _, ctx, _ = await _run(store, cand, client, tmp_path)
+    _, ctx, _ = await _run(_Store([(twin, 0.7)]), cand, client, tmp_path)
+    assert ctx.questions == []
+    assert len(client.prompts) >= 1
+
+
+@pytest.mark.asyncio
+async def test_language_dependent_english_row_is_not_compared(tmp_path):
+    """A language-dependent English row (wordplay) is never served to sk/cs, so
+    the player never meets it next to the native question."""
+    twin = _q("en1", "Whose lasso forces people to tell the truth?", "Wonder Woman")
+    twin.language_dependent = True
+    cand = _q("sk1", "Čie laso núti ľudí hovoriť pravdu?", "Wonder Woman", lang="sk")
+    client = _Client("YES")
+    _, ctx, _ = await _run(_Store([(twin, 0.7)]), cand, client, tmp_path)
     assert [q.id for q in ctx.questions] == ["sk1"]
     assert client.prompts == []

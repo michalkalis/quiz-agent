@@ -26,43 +26,43 @@ Už v poriadku: modely Claude 5.5, min. iOS 26, Swift 6 so striktnou súbežnos�
 
 ## Úlohy
 
-### 221.1 — Odstrániť nepoužívanú knižnicu Google, zdvihnúť spodné hranice (PR #659)
+### 221.1 — Odstrániť nepoužívanú knižnicu Google, zdvihnúť spodné hranice (hotové, PR #659)
 - Čo: vyhodiť `google-generativeai` z quiz-pack-api; spodné hranice v pyproject zdvihnúť na uzamknuté hlavné verzie (všetky 4 pyproject).
 - Prečo: menší obraz, žiadny zastaraný balík; deklarované verzie zodpovedajú testovaným.
 - Hotové: `uv lock` bez neho, testy oboch služieb zelené, Dockerfile zoznam 1:1 s pyproject (pamäť „Dockerfile drift“).
 
-### 221.2 — Aktualizovať serverové knižnice
-- Čo: FastAPI, uvicorn, pydantic, sentry-sdk, openai, anthropic, httpx cez `uv lock --upgrade-package`.
+### 221.2 — Aktualizovať serverové knižnice (stav 2026-12-04: PR „chore(backend): #221 — tech modernization: server libraries“)
+- Čo: FastAPI, uvicorn, pydantic, sentry-sdk, anthropic, httpx cez `uv lock --upgrade-package` (openai ostáva <3 → 221.9). Hotové: fastapi 0.143.2→0.165.1, anthropic 1.15→2.17, httpx 0.28.1→0.29.0, pydantic 2.14.1→2.14.4, uvicorn 0.54→0.55, starlette 1.8→1.10. sentry-sdk 2.72→2.77 a drží `<3`: verzia 3 zrušila `sentry_logs_level` a `ignore_logger_for_sentry_logs`, na ktorých stojí ochrana súkromia hráča (migrácia = samostatná úloha).
 - Hotové: testy zelené, OpenAPI kompatibilita (oasdiff gate) zelená, nasadené, `/health` OK.
 
-### 221.3 — Python 3.11 → 3.13
+### 221.3 — Python 3.11 → 3.13 (nezačaté)
 - Čo: nový digest-pinned obraz `python:3.13-slim-trixie` v oboch Dockerfiloch, `requires-python`, CI. 3.14 až keď budú mať wheely všetky závislosti (overiť pydantic-core, chromadb).
 - Prečo: rýchlejší server na hlavnej ceste kvízu, dlhšia podpora.
 - Hotové: CI zelené, nasadené, latencia `/health` a odpovede nehoršia ako pred zmenou (porovnať v Sentry).
 
-### 221.4 — Sentry v appke 8 → 9
+### 221.4 — Sentry v appke 8 → 9 (hotové, PR #662)
 - Čo: prečítať oficiálny migračný návod, aktualizovať SPM, prispôsobiť nastavenie. Zachovať `beforeSend` cenzor reči hráča a zbierku spätnej väzby (shake-to-report). Zapnúť MetricKit diagnostiku a prílohy pri zamrznutí, ak sú v 9 nové.
 - Prečo: lepšie hlásenia pádov a zamrznutí; predpoklad pre #218.
 - Hotové: build + cielené testy zelené; testovací crash z Debug buildu dorazí do Sentry so zachovaným cenzorom. (PR #662; 9.32.0, MetricKit/hang prílohy sú len experimental → nezapnuté)
 
-### 221.5 — RevenueCat menšia aktualizácia
+### 221.5 — RevenueCat menšia aktualizácia (hotové, PR #662)
 - Hotové: build zelený, nákupné testy (StoreKit config) zelené (PR #662; 5.100.0). Ide spolu s 221.4 v jednom iOS PR, ak migrácia Sentry nie je veľká.
 
-### 221.6 — iOS CI na stabilný Xcode
+### 221.6 — iOS CI na stabilný Xcode (nezačaté)
 - Čo: keď GitHub vydá GA obraz s Xcode 27.x, prepnúť `runs-on` a `xcode-select`; inak skontrolovať, či `macos-26` obraz už nemá Xcode 27.1.
 - Hotové: iOS CI beh kratší a zelený 3× za sebou.
 
-### 221.7 — Prechod na `@Observable` (vo vlnách)
+### 221.7 — Prechod na `@Observable` (vo vlnách) (nezačaté)
 - Čo: ViewModely z `ObservableObject` na Observation, po skupinách (kvíz, domov, profil, balíky), každá vlna samostatný PR. Nie zmiešané napoly v jednej obrazovke.
 - Prečo: menej zbytočných prekreslení počas kvízu, menej kódu.
 - Hotové: cielené testy ViewModelov zelené, snapshoty bez zmeny, regresné RS scenáre pre dotknuté obrazovky prejdú.
 - Pozn.: najnižšia priorita; robiť až po 221.1–221.6.
 
-### 221.8 — Redis 7.4 → 8
+### 221.8 — Redis 7.4 → 8 (nezačaté)
 - Čo: overiť kompatibilitu `arq`/`redis` klienta, prepnúť obraz v `infra/quiz-pack-redis`.
 - Hotové: fronta objednávok balíkov beží, testovacia objednávka prejde.
 
-### 221.9 — openai SDK 3.x
+### 221.9 — openai SDK 3.x (nezačaté)
 - Čo: dnes je `openai<3` a `langchain-openai<1.5`, lebo 3.x prešlo na httpx2 a testovacie mocky (respx) ho nezachytia. Prepísať mocky, potom zdvihnúť obe hranice v lockstepe (shared + obe appky).
 - Hotové: integračné testy quiz-pack-api zachytia všetky HTTP volania (žiadne skutočné volanie API v teste), obrazy nasadené a zdravé.
 

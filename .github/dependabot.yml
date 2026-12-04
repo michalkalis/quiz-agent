@@ -84,7 +84,7 @@ updates:
         patterns: ["*"]
 
   # Backend base images (pinned by digest in both Dockerfiles). Majors only by
-  # hand: a Python minor bump (3.11 -> 3.12) is a runtime change, not hygiene.
+  # hand: a Python minor bump (3.13 -> 3.14) is a runtime change, not hygiene.
   - package-ecosystem: docker
     directories:
       - /apps/quiz-agent

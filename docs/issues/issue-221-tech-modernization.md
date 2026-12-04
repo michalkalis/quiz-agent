@@ -35,10 +35,11 @@ Už v poriadku: modely Claude 5.5, min. iOS 26, Swift 6 so striktnou súbežnos�
 - Čo: FastAPI, uvicorn, pydantic, sentry-sdk, anthropic, httpx cez `uv lock --upgrade-package` (openai ostáva <3 → task 221.9, openai SDK 3.x). Hotové: fastapi 0.143.2→0.165.1, anthropic 1.15→2.17, httpx 0.28.1→0.29.0, pydantic 2.14.1→2.14.4, uvicorn 0.54→0.55, starlette 1.8→1.10. sentry-sdk 2.72→2.77 a drží `<3`: verzia 3 zrušila `sentry_logs_level` a `ignore_logger_for_sentry_logs`, na ktorých stojí ochrana súkromia hráča (migrácia = samostatná úloha).
 - Hotové: testy zelené, OpenAPI kompatibilita (oasdiff gate) zelená, nasadené, `/health` OK.
 
-### 221.3 — Python 3.11 → 3.13 (nezačaté)
+### 221.3 — Python 3.11 → 3.13 (rozpracované, PR čaká na review a nasadenie)
 - Čo: nový digest-pinned obraz `python:3.13-slim-trixie` v oboch Dockerfiloch, `requires-python`, CI. 3.14 až keď budú mať wheely všetky závislosti (overiť pydantic-core, chromadb).
 - Prečo: rýchlejší server na hlavnej ceste kvízu, dlhšia podpora.
 - Hotové: CI zelené, nasadené, latencia `/health` a odpovede nehoršia ako pred zmenou (porovnať v Sentry).
+- Stav: obraz `python:3.13-slim-trixie` (digest-pin), `requires-python >=3.13`, CI aj iOS CI na 3.13, uv.lock prepočítaný (len zlúčenie vetiev, žiadne zvýšenie verzií, odpadol `async-timeout`). Wheely cp313 aarch64 majú všetky závislosti okrem `docopt` a `pyattest` (čisté sdist, zostavia sa v obraze bez problémov). Oba obrazy sa zostavia pre arm64; testy quiz-agent 2412, quiz-pack-api 2523, shared 17 zelené na 3.13. Základ latencie pred zmenou: api `/health` medián 84 ms, najhoršie 182 ms; pack `/health` medián 81 ms, najhoršie 175 ms.
 
 ### 221.4 — Sentry v appke 8 → 9 (hotové, PR #662)
 - Čo: prečítať oficiálny migračný návod, aktualizovať SPM, prispôsobiť nastavenie. Zachovať `beforeSend` cenzor reči hráča a zbierku spätnej väzby (shake-to-report). Zapnúť MetricKit diagnostiku a prílohy pri zamrznutí, ak sú v 9 nové.

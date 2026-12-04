@@ -3,7 +3,7 @@ name = "quiz-system"
 version = "0.2.0"
 description = "Quiz system with question generator and AI-powered quiz agent"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 license = {text = "MIT"}
 
 [tool.uv.workspace]

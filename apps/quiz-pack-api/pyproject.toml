@@ -2,7 +2,7 @@
 name = "quiz-pack-api"
 version = "0.1.0"
 description = "On-demand quiz pack generation API: orders, JWS verify, ARQ worker (issue #33)"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = [
     "quiz-shared",
     "fastapi>=0.143.0",

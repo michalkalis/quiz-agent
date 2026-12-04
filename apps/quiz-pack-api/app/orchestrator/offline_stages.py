@@ -143,6 +143,9 @@ def build_dedup_stage(
         qa_embedding=feature_flags.dedup_qa_embedding(),
         grayzone_judge=build_grayzone_judge(),
         corpus_scope=True,  # #229 — vector search and duplicate check audit, fix 4
+        # #229 fix 2; needs the judge, so off when the judge is off.
+        cross_language=feature_flags.dedup_cross_language()
+        and feature_flags.dedup_grayzone_judge(),
     )
 
 

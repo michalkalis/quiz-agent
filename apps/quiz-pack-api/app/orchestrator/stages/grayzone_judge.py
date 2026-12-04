@@ -36,8 +36,8 @@ logger = logging.getLogger(__name__)
 # above it is already a plain cosine drop and never reaches the judge.
 GRAYZONE_LOW = 0.70
 # Per-run budget (D7). A 30-question batch rarely has more than a handful of
-# gray-zone pairs; 20 bounds a pathological corpus without starving a normal run.
-DEFAULT_MAX_CALLS = 20
+# gray-zone pairs; 100 (#229: up to 5 calls per candidate, plus cross-language twins) bounds a pathological corpus without starving a normal run.
+DEFAULT_MAX_CALLS = 100
 
 _PROMPT = """You are checking a trivia question bank for duplicated facts.
 

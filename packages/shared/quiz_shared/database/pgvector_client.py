@@ -695,6 +695,28 @@ class PgvectorQuestionStore:
             )
             return int(result.scalar_one())
 
+    async def find_by_answer_key(
+        self, language: str, answer_key: str, limit: int = 5
+    ) -> List[Question]:
+        """#229 fix 2 — live corpus rows of one language whose normalized answer
+        equals ``answer_key`` (the cross-language twin candidates of a native
+        sk/cs question). Same scope and raw-SQL reasoning as
+        ``count_answer_key``; corpus CLI runs only."""
+        stmt = (
+            select(questions_table)
+            .where(text(_LIVE_CORPUS_SQL))
+            .where(
+                text(
+                    "COALESCE(language, 'en') = :language "
+                    "AND answer_key = :answer_key"
+                ).bindparams(language=language, answer_key=answer_key)
+            )
+            .limit(limit)
+        )
+        async with self._session_factory() as session:
+            result = await session.execute(stmt)
+            return [_row_to_question(row) for row in result.mappings().all()]
+
     async def find_duplicates_qa(
         self,
         question_text: str,

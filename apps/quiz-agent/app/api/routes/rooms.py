@@ -111,6 +111,13 @@ class RoomStateResponse(GameView):
     )
 
 
+PARTIAL_PACK_MIN_BUILD = "room_partial_pack_min_build"
+
+
+def _int_or_none(value) -> Optional[int]:
+    return int(value) if value else None
+
+
 def subject_or_401(subject: AuthSubject) -> str:
     if not (subject.authenticated and subject.subject_id):
         raise HTTPException(status_code=401, detail="Sign-in required")
@@ -161,6 +168,10 @@ async def create_room(
     subject_id = subject_or_401(subject)
     service = service_or_404(rooms)
     keys = _keys(request, body.net_tickets, subject_id, service)
+    switches = app_switches.effective(
+        get_settings(),
+        await app_switches.cached_overrides(get_auth_sessionmaker(request)),
+    )
     try:
         room, _ = await service.create(
             body.session_id,
@@ -173,10 +184,10 @@ async def create_room(
                 reads_aloud=body.reads_aloud,
             ),
             # #232.2: a finished custom pack plays together behind this switch.
-            allow_pack=await app_switches.is_on(
-                get_settings(), get_auth_sessionmaker(request), "shared_quiz_enabled"
-            ),
+            allow_pack=bool(switches["shared_quiz_enabled"]),
             room_id=body.room_id,
+            # #256 task 256.6b: and one still being made, for new builds only.
+            partial_pack_min_build=_int_or_none(switches[PARTIAL_PACK_MIN_BUILD]),
         )
     except RoomError as e:
         raise_http(e)

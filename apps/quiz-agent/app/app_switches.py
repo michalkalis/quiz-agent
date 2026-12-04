@@ -66,7 +66,13 @@ BOOL_KEYS = (
 # #205: lowest app build number that sees the daily challenge before it is on
 # for everyone (see ``daily_challenge.gate``); null = no beta preview.
 # #256 task 256.5b: lowest build on the voice-only limit (``usage.voice_only``).
-BUILD_KEYS = ("daily_challenge_beta_min_build", "voice_only_min_build")
+# #256 task 256.6b: lowest build that plays a pack still being made together
+# (``rooms.service``); null = only a finished pack, as before.
+BUILD_KEYS = (
+    "daily_challenge_beta_min_build",
+    "voice_only_min_build",
+    "room_partial_pack_min_build",
+)
 # #236: App Store countries (StoreKit ``Storefront.countryCode``, ISO 3166-1
 # alpha-3 such as "USA") where the app hides family mode; stored comma-joined.
 LIST_KEYS = ("family_mode_hidden_storefronts",)
@@ -189,6 +195,7 @@ def env_values(settings: Settings) -> dict[str, Any]:
         # ``voice_only_min_build``; off (and no build) until switched on.
         "voice_only_limit": False,
         "voice_only_min_build": None,
+        "room_partial_pack_min_build": None,
         "maintenance_sk": None,
         "maintenance_cs": None,
         "maintenance_en": None,

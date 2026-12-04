@@ -31,6 +31,7 @@ def open_round(session: QuizSession, payload: Dict[str, Any]) -> None:
     game = session.room_game
     if game is None:
         return
+    game.awaiting_question = False  # #256 task 256.6b: the wait is over
     game.rounds.append(
         RoomRound(
             question_id=session.current_question_id,

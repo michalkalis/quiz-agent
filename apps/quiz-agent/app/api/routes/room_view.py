@@ -106,6 +106,12 @@ class GameView(BaseModel):
     awards: Optional[List[AwardOut]] = Field(
         None, description="Once finished, with 2+ players (#240.9)"
     )
+    awaiting_question: Optional[bool] = Field(
+        None,
+        description="#256: true while the game waits for the custom pack's "
+        "next question (no current question; the host repeats "
+        "POST /rooms/{id}/next); absent otherwise",
+    )
 
 
 def round_out(session: QuizSession, rnd, you, at: datetime) -> RoundOut:
@@ -149,6 +155,7 @@ def game_view(session: QuizSession, you) -> GameView:
         question=rnd.question if rnd else None,
         round=round_out(session, rnd, you, at) if rnd else None,
         finished_reason=game.finished_reason,
+        awaiting_question=True if game.awaiting_question else None,
     )
     if game.finished_reason:
         view.ranking = [

@@ -99,6 +99,13 @@ CATALOG: tuple[ExtraCategory, ...] = (
         starts=date(2026, 12, 3),
         until=date(2027, 1, 6),
     ),
+    # Christmas and Advent customs and traditions (founder 2026-12-04), through Epiphany.
+    ExtraCategory(
+        "extra-christmas",
+        {"sk": "Vianočné zvyky", "cs": "Vánoční zvyky", "en": "Christmas Traditions"},
+        starts=date(2026, 12, 4),
+        until=date(2027, 1, 6),
+    ),
 )
 KEYS = tuple(c.key for c in CATALOG)
 

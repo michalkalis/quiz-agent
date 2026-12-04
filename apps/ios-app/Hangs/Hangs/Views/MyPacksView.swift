@@ -189,6 +189,8 @@ struct MyPacksView: View {
 
     private enum Metrics {
         static let barHeight: CGFloat = 6
+        static let drawingWidth: CGFloat = 128
+        static let drawingHeight: CGFloat = 96
     }
 
     /// #200: the sign-in prompt is for a signed-out user only. Any other
@@ -198,14 +200,14 @@ struct MyPacksView: View {
     private var emptyState: some View {
         if viewModel.needsSignIn {
             emptyMessage(
-                icon: "person.crop.circle.badge.questionmark",
+                drawing: "state-packs-signin",
                 title: "Sign in to see your packs",
                 detail: "Your ordered packs appear here once you're signed in."
             )
             .accessibilityIdentifier("myPacks.signIn")
         } else if viewModel.loadFailed {
             VStack(spacing: Theme.Hangs.Spacing.md) {
-                emptyMessage(icon: "exclamationmark.triangle", title: "Couldn't load your packs", detail: nil)
+                emptyMessage(drawing: "state-packs-offline", title: "Couldn't load your packs", detail: nil)
                 HangsSecondaryButton(title: "Retry", icon: "arrow.clockwise", height: 48) {
                     Task { await viewModel.retryLoad() }
                 }
@@ -213,16 +215,19 @@ struct MyPacksView: View {
             }
             .accessibilityIdentifier("myPacks.loadFailed")
         } else {
-            emptyMessage(icon: "tray", title: "No packs yet", detail: "Create a pack to see it here.")
+            emptyMessage(drawing: "state-packs-empty", title: "No packs yet", detail: "Create a pack to see it here.")
                 .accessibilityIdentifier("myPacks.empty")
         }
     }
 
-    private func emptyMessage(icon: String, title: LocalizedStringKey, detail: LocalizedStringKey?) -> some View {
+    /// #254.15: each state carries its house drawing (docs/design/illustrations/app-states/)
+    /// at 4/3 of its 96x72 canvas; the asset has its own dark-mode version.
+    private func emptyMessage(drawing: String, title: LocalizedStringKey, detail: LocalizedStringKey?) -> some View {
         VStack(spacing: Theme.Hangs.Spacing.sm) {
-            Image(systemName: icon)
-                .font(.hangsTitle)
-                .foregroundStyle(Theme.Hangs.Colors.muted)
+            Image(decorative: drawing)
+                .resizable()
+                .scaledToFit()
+                .frame(width: Metrics.drawingWidth, height: Metrics.drawingHeight)
                 .accessibilityHidden(true)
             Text(title)
                 .font(.hangsLabel)

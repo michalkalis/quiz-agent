@@ -34,6 +34,10 @@ extension AppScreen {
             await makePacks()
         case .myPacksLoadFailed:
             await makePacksLoadFailed()
+        case .myPacksEmpty:
+            await makePacksEmpty()
+        case .myPacksSignIn:
+            await makePacksSignIn()
         case .dailyEndGood, .dailyEndWeak, .homeDaily, .homeDailyPlayed, .homeDailyOffer, .homeDailyPlayedBonus:
             await makeDaily()
         case .roomLobbyHost, .roomLobbyGuest, .roomQuestion, .roomQuestionHost, .roomReveal, .roomRevealTyped, .roomRevealPaused, .roomFinal, .roomFinalExpanded, .roomRules, .roomRulesLobby, .roomLobbyHostFull,
@@ -50,8 +54,10 @@ extension AppScreen {
             await makeFamily()
         case .homeSilent, .questionSilent, .questionSilentMCQ:
             makeSilent()
-        case .setupWho, .setupPace, .setupSound, .setupKidsAge, .setupKidsSound, .homePlayStyleSheet, .homePlayStyleSheetKids:
+        case .setupWho, .setupPace, .setupSound, .setupKidsAge, .setupKidsPace, .setupKidsSound, .homePlayStyleSheet, .homePlayStyleSheetKids:
             await makeStartSetup()
+        case .questionReportSheet, .questionReportSheetFilled, .questionReportThanks:
+            makeQuestionReport()
         default: preconditionFailure("\(self) is built in AppScreen+Quiz")
         }
     }
@@ -145,7 +151,20 @@ extension AppScreen {
         case .orderPreparing, .orderStillPreparing: .mockPending
         case .orderReadyGenerating: .mockGenerating
         case .orderFailed: .mockFailed
+        case .orderReady:
+            // #256.3: a finished pack whose source check dropped some questions.
+            .mockDelivered.withFactCheck(passed: 23, dropped: 7)
         default: .mockDelivered
         }
+    }
+}
+
+extension OrderSnapshot {
+    /// #256.3: the same order with the server's fact-check counts.
+    func withFactCheck(passed: Int?, dropped: Int?) -> OrderSnapshot {
+        var copy = self
+        copy.factcheckPassedCount = passed
+        copy.factcheckDroppedCount = dropped
+        return copy
     }
 }

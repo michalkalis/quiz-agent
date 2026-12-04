@@ -1,8 +1,10 @@
 # texts
 30
 Tvoj balík je hotový
+Overili sme 30 otázok podľa zdrojov a 7 sme vyradili.
 Spusti kvíz
 Zavri
 # identifiers
+orderPack.factCheck
 orderProgress.startQuiz
 orderPack.closeButton

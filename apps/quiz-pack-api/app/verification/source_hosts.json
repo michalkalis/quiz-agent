@@ -1,0 +1,24 @@
+{
+  "version": "2026-12-02.1",
+  "about": "#238 — question QA gates, F3 source quality. Reviewable list: edit by PR and bump `version`. Hosts match the domain and its subdomains. Unknown hosts are classified later (plan step 3) and added here.",
+  "banned": {
+    "forum": {
+      "hosts": ["reddit.com", "quora.com", "stackexchange.com", "answers.yahoo.com", "4chan.org", "modrykonik.sk", "emimino.cz", "modrykonik.cz"],
+      "path_patterns": ["/forum", "/forums/", "/talk/threads/", "/threads/", "/discussion/", "/viewtopic", "/showthread", "/community/t/"]
+    },
+    "product_page": {
+      "hosts": ["amazon.com", "amazon.de", "ebay.com", "aliexpress.com", "alza.sk", "alza.cz", "heureka.sk", "heureka.cz"],
+      "path_patterns": ["/store/product/", "/product/", "/products/", "/shop/", "/cart"]
+    },
+    "dev_host": {
+      "host_labels": ["dev", "staging", "stage", "test", "localhost", "preview", "local"]
+    },
+    "listicle": {
+      "hosts": ["ifunfact.com", "listverse.com", "buzzfeed.com", "ranker.com", "boredpanda.com", "thefactsite.com", "factretriever.com", "factslides.com", "knowinsiders.com"]
+    }
+  },
+  "preferred": {
+    "hosts": ["wikipedia.org", "wiktionary.org", "wikidata.org", "britannica.com", "unesco.org", "who.int", "europa.eu", "nasa.gov", "nationalgeographic.com", "smithsonianmag.com", "si.edu", "merriam-webster.com", "etymonline.com", "duden.de", "bbc.co.uk", "bbc.com", "reuters.com", "apnews.com", "ceskatelevize.cz", "rtvs.sk", "stvr.sk", "sme.sk", "denikn.cz", "dennikn.sk", "irozhlas.cz", "ujc.cas.cz", "juls.savba.sk", "slovnik.juls.savba.sk", "cas.cz", "sav.sk", "statistics.sk", "czso.cz"],
+    "suffixes": [".gov", ".edu", ".gov.sk", ".gov.cz", ".ac.uk", ".int"]
+  }
+}

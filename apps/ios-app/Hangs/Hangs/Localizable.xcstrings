@@ -1671,6 +1671,119 @@
         }
       }
     },
+    "%lld voice answers" : {
+      "comment" : "Plan card on the voice-only limit: voice answers left this month (pack credits included)",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld voice answer"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld voice answers"
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hlasová odpoveď"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hlasové odpovede"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hlasových odpovedí"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hlasových odpovedí"
+                }
+              }
+            }
+          }
+        },
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hlasová odpověď"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hlasové odpovědi"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hlasových odpovědí"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hlasových odpovědí"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld голосова відповідь"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld голосові відповіді"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld голосових відповідей"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld голосової відповіді"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld%% correct" : {
       "comment" : "Profile stat card (#213.4): share of correct answers",
       "localizations" : {
@@ -5240,6 +5353,52 @@
         }
       }
     },
+    "Custom topic for this group" : {
+      "comment" : "#256.6a: first row of \"My packs\" in the together picker; opens the custom-pack order",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vlastní téma pro tuhle partu"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vlastná téma pre túto partiu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Власна тема для цієї компанії"
+          }
+        }
+      }
+    },
+    "A quiz made to order, every question checked" : {
+      "comment" : "#256.6a: subtitle of the custom-topic row in the together picker",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kvíz na míru, každou otázku ověříme"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kvíz na mieru, každú otázku overíme"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вікторина на замовлення, кожне питання перевіряємо"
+          }
+        }
+      }
+    },
     "Custom" : {
       "localizations" : {
         "cs" : {
@@ -5439,6 +5598,278 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Чеська"
+          }
+        }
+      }
+    },
+    "Free · %lld voice answers" : {
+      "comment" : "Settings subscription row value on the voice-only limit: free plan with voice answers left this month (pack credits included)",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Free · %lld voice answer"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Free · %lld voice answers"
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zadarmo · %lld hlasová odpoveď"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zadarmo · %lld hlasové odpovede"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zadarmo · %lld hlasových odpovedí"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zadarmo · %lld hlasových odpovedí"
+                }
+              }
+            }
+          }
+        },
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zdarma · %lld hlasová odpověď"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zdarma · %lld hlasové odpovědi"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zdarma · %lld hlasových odpovědí"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zdarma · %lld hlasových odpovědí"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Безплатно · %lld голосова відповідь"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Безплатно · %lld голосові відповіді"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Безплатно · %lld голосових відповідей"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Безплатно · %lld голосової відповіді"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Tapping and typing are unlimited." : {
+      "comment" : "Plan card on the voice-only limit: answers given by tapping or typing are not counted",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klepnutím a písaním hráš bez limitu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klepnutím a psaním hraješ bez limitu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Натискаючи й пишучи, граєш без обмежень."
+          }
+        }
+      }
+    },
+    "Trubbo Plus · %lld voice answers" : {
+      "comment" : "Settings subscription row value on the voice-only limit: Trubbo Plus with voice answers left this month",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld voice answer"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld voice answers"
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld hlasová odpoveď"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld hlasové odpovede"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld hlasových odpovedí"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld hlasových odpovedí"
+                }
+              }
+            }
+          }
+        },
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld hlasová odpověď"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld hlasové odpovědi"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld hlasových odpovědí"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld hlasových odpovědí"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld голосова відповідь"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld голосові відповіді"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld голосових відповідей"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Trubbo Plus · %lld голосової відповіді"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Voice answers for this month are used up" : {
+      "comment" : "Plan card on the voice-only limit: no voice answers left this month",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasové odpovede na tento mesiac sa minuli"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasové odpovědi na tento měsíc došly"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосові відповіді на цей місяць закінчилися"
           }
         }
       }
@@ -6461,6 +6892,52 @@
         }
       }
     },
+    "I'll send the report when you're online." : {
+      "comment" : "#255: brief note after a question report could not be sent yet (no network or server trouble); it is kept on the phone",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlášení pošlu, až budeš online."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlásenie pošlem, keď budeš online."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надішлю повідомлення, коли будеш онлайн."
+          }
+        }
+      }
+    },
+    "I've had this question before" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tahle otázka už byla"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Táto otázka už bola"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це питання вже було"
+          }
+        }
+      }
+    },
     "In one room" : {
       "comment" : "Start setup tag: when it fits",
       "localizations" : {
@@ -6484,6 +6961,29 @@
         }
       }
     },
+    "Language or translation mistake" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chyba v jazyce nebo překladu"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chyba v jazyku alebo preklade"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Помилка в мові чи перекладі"
+          }
+        }
+      }
+    },
     "Medium difficulty" : {
       "comment" : "Home How you play card: difficulty in the summary",
       "localizations" : {
@@ -6503,6 +7003,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Середня складність"
+          }
+        }
+      }
+    },
+    "More than one answer fits" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Víc odpovědí je správně"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viac odpovedí je správnych"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підходить кілька відповідей"
+          }
+        }
+      }
+    },
+    "My answer should have counted" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moji odpověď to neuznalo"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moju odpoveď to neuznalo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мою відповідь не зарахувало"
           }
         }
       }
@@ -7446,6 +7992,29 @@
         }
       }
     },
+    "Problem with the source" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problém se zdrojem"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problém so zdrojom"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проблема з джерелом"
+          }
+        }
+      }
+    },
     "Random difficulty" : {
       "comment" : "Home How you play card: difficulty in the summary",
       "localizations" : {
@@ -7492,6 +8061,29 @@
         }
       }
     },
+    "Report question" : {
+      "comment" : "#255: quiz ⋯ menu row (every build) and the title of the question report sheet",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahlas otázku"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahlás otázku"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поскаржся"
+          }
+        }
+      }
+    },
     "Right after the verdict" : {
       "comment" : "Auto-advance setting: the next question follows a short moment after the spoken verdict",
       "localizations" : {
@@ -7511,6 +8103,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Одразу після вердикту"
+          }
+        }
+      }
+    },
+    "Send" : {
+      "comment" : "#255 question report sheet: sends the report and closes the sheet",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pošli"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pošli"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надішли"
+          }
+        }
+      }
+    },
+    "Thanks, we'll take a look." : {
+      "comment" : "#255: brief thank-you that fades out after a question report was sent",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Díky, podíváme se na to."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vďaka, pozrieme sa na to."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дякуємо, ми це переглянемо."
+          }
+        }
+      }
+    },
+    "That's enough reports for today. Try again tomorrow." : {
+      "comment" : "#255: brief note when the account reached the daily limit of question reports; this report was not kept",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na dnešek je hlášení dost. Zkus to zítra."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na dnes je hlásení dosť. Skús to zajtra."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На сьогодні повідомлень досить. Спробуй завтра."
+          }
+        }
+      }
+    },
+    "The answer or a fact is wrong" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpověď nebo fakt nesedí"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpoveď alebo fakt nesedí"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відповідь або факт неправильні"
           }
         }
       }
@@ -7573,6 +8257,52 @@
         }
       }
     },
+    "The question gives the answer away" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otázka prozrazuje odpověď"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otázka prezrádza odpoveď"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Питання підказує відповідь"
+          }
+        }
+      }
+    },
+    "The question is unclear" : {
+      "comment" : "#255 question report sheet: reason the player can tick",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otázka je nejasná"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otázka je nejasná"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Питання незрозуміле"
+          }
+        }
+      }
+    },
     "Timed" : {
       "comment" : "Game mode: a few seconds per answer, no explanations",
       "localizations" : {
@@ -7592,6 +8322,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "На час"
+          }
+        }
+      }
+    },
+    "Too many reports at once. I'll send this one later." : {
+      "comment" : "#255: brief note when the account sent too many question reports within a minute; this one is kept and sent later",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Příliš mnoho hlášení najednou. Tohle pošlu později."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Priveľa hlásení naraz. Toto pošlem neskôr."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Забагато повідомлень одразу. Це надішлю пізніше."
+          }
+        }
+      }
+    },
+    "Type or say what's wrong (optional)" : {
+      "comment" : "#255 question report sheet: placeholder of the optional note, typed or dictated",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napiš nebo řekni, co nesedí (nepovinné)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napíš alebo povedz, čo nesedí (nepovinné)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напиши або скажи, що не так (необов'язково)"
           }
         }
       }
@@ -13254,24 +14030,24 @@
         }
       }
     },
-    "Questions and answer evaluation are AI-generated and may contain inaccuracies." : {
+    "Questions are created and answers evaluated with the help of AI. Questions are checked against sources, but a mistake can still slip through now and then." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otázky a vyhodnocení odpovědí generuje umělá inteligence a mohou obsahovat nepřesnosti."
+            "value" : "Otázky vznikají a odpovědi vyhodnocuje umělá inteligence. Otázky ověřujeme podle zdrojů, přesto se výjimečně může objevit chyba."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otázky a vyhodnotenie odpovedí generuje umelá inteligencia a môžu obsahovať nepresnosti."
+            "value" : "Otázky vznikajú a odpovede vyhodnocuje umelá inteligencia. Otázky overujeme podľa zdrojov, aj tak sa výnimočne môže objaviť chyba."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Питання й оцінку відповідей створює штучний інтелект, тож можливі неточності."
+            "value" : "Питання створює, а відповіді оцінює штучний інтелект. Питання ми перевіряємо за джерелами, але зрідка помилка все ж може трапитися."
           }
         }
       }
@@ -16584,6 +17360,29 @@
         }
       }
     },
+    "Verified source: %@" : {
+      "comment" : "Accessibility label for the source link of a fact-checked question, naming the site",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřený zdroj: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overený zdroj: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірене джерело: %@"
+          }
+        }
+      }
+    },
     "Spanish" : {
       "comment" : "Language name (exonym)",
       "localizations" : {
@@ -17842,6 +18641,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "нове"
+          }
+        }
+      }
+    },
+    "of %@ · %@" : {
+      "comment" : "Plan card on the voice-only limit, Trubbo Plus: the monthly voice-answer limit (about 1,000) and the reset countdown",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "of %1$@ · %2$@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "z %1$@ · %2$@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "z %1$@ · %2$@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "з %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "of %lld · %@" : {
+      "comment" : "Plan card on the voice-only limit, free plan: the monthly voice-answer limit (about 100) and the reset countdown",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "of %1$lld · %2$@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zo %1$lld · %2$@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ze %1$lld · %2$@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "з %1$lld · %2$@"
           }
         }
       }
@@ -20935,6 +21792,312 @@
         }
       }
     },
+    "We checked %lld questions against sources and dropped %lld." : {
+      "comment" : "Quiet line on a finished custom pack: how many questions the source check covered and how many it dropped (real numbers from the server).",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřili jsme %#@checked@ podle zdrojů a %2$lld jsme vyřadili."
+          },
+          "substitutions" : {
+            "checked" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázku"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázky"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázky"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázek"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We checked %#@checked@ against sources and dropped %2$lld."
+          },
+          "substitutions" : {
+            "checked" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld question"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld questions"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overili sme %#@checked@ podľa zdrojov a %2$lld sme vyradili."
+          },
+          "substitutions" : {
+            "checked" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázku"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázky"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázky"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázok"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ми перевірили %#@checked@ за джерелами і %2$lld відкинули."
+          },
+          "substitutions" : {
+            "checked" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld питання"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld питання"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld питань"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld питань"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "We checked %lld questions against sources." : {
+      "comment" : "Quiet line on a finished custom pack: how many questions the source check covered and how many it dropped (real numbers from the server). Variant when nothing was dropped.",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřili jsme %#@checked@ podle zdrojů."
+          },
+          "substitutions" : {
+            "checked" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázku"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázky"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázky"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázek"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We checked %#@checked@ against sources."
+          },
+          "substitutions" : {
+            "checked" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld question"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld questions"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overili sme %#@checked@ podľa zdrojov."
+          },
+          "substitutions" : {
+            "checked" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázku"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázky"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázky"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld otázok"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ми перевірили %#@checked@ за джерелами."
+          },
+          "substitutions" : {
+            "checked" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld питання"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld питання"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld питань"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%lld питань"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Your pack is ready" : {
       "localizations" : {
         "cs" : {
@@ -22657,6 +23820,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "джерело"
+          }
+        }
+      }
+    },
+    "Verified · source" : {
+      "comment" : "Result card link: the question passed the fact-check (#256.2); one line, replaces 'source'",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřeno · zdroj"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overené · zdroj"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірено · джерело"
           }
         }
       }

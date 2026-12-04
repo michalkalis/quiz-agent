@@ -31,6 +31,8 @@ struct ResultView: View {
     @ObservedObject var viewModel: QuizViewModel
     /// #155 TestFlight-only rating affordance; nil (the default) = no chip.
     var ratingEntry: QuestionRatingEntry?
+    /// #255: the ⋯ menu's "Report question" in every build; nil = no row.
+    var reportEntry: QuestionReportEntry?
     /// #176: whether TestFlight/Debug-only surfaces may render — here the review
     /// badge (and its note) in the meta row. Plain injected Bool so a test can
     /// force either build channel.
@@ -50,6 +52,7 @@ struct ResultView: View {
     @State private var showQuestionSheet = false
     /// The ⋯ menu's "Rate question" row (TestFlight/Debug), as on the question screen.
     @State private var ratingPresentation: QuestionRatingPresentation?
+    @State private var reportPresentation: QuestionReportPresentation?
 
     var body: some View {
         ZStack {
@@ -104,6 +107,7 @@ struct ResultView: View {
             // #253.1: the quick game has no pause.
             onPause: viewModel.offersPause ? { viewModel.isPaused ? viewModel.resumeAutoAdvance() : viewModel.pauseQuiz() } : nil,
             onSettings: { showQuizSettings = true },
+            onReportQuestion: reportQuestionAction,
             onFeedback: ratingEntry?.isEnabled == true ? ratingEntry?.openFeedback : nil,
             onRateQuestion: rateQuestionAction
         )
@@ -111,6 +115,11 @@ struct ResultView: View {
         // floating chips were what the counter collided with.
         .sheet(item: $ratingPresentation) { presentation in
             QuestionRatingSheet(viewModel: presentation.viewModel)
+        }
+        // #255: the report sheet holds the question (and a quick game's clock)
+        // until it closes, by Send, Cancel or a swipe.
+        .sheet(item: $reportPresentation, onDismiss: viewModel.questionReportClosed) { presentation in
+            QuestionReportSheet(viewModel: presentation.viewModel)
         }
         .sheet(isPresented: $showQuizSettings) {
             SettingsView(viewModel: viewModel)
@@ -190,6 +199,7 @@ struct ResultView: View {
                 )
                 ResultMetaRow(
                     sourceDomain: sourceDomain,
+                    sourceVerified: (viewModel.resultQuestion ?? viewModel.currentQuestion)?.factChecked == true,
                     crowd: isRecap ? nil : viewModel.resultCrowd,
                     reviewBadge: reviewBadge,
                     reviewNote: reviewNote,
@@ -216,6 +226,19 @@ struct ResultView: View {
         let correctKey = question.optionKey(matching: evaluation.correctAnswer)
         let chosenKey = evaluation.wasSkipped ? nil : question.optionKey(matching: evaluation.userAnswer)
         return MCQOptionPicker.Reveal(correctKey: correctKey, chosenKey: chosenKey)
+    }
+
+    /// #255: every build; the question this result is about.
+    private var reportQuestionAction: (() -> Void)? {
+        guard let reportEntry, viewModel.currentSession != nil,
+              let questionId = (viewModel.resultQuestion ?? viewModel.currentQuestion)?.id
+        else { return nil }
+        let questionText = questionStem
+        return {
+            guard let model = reportEntry.makeViewModel(questionId, questionText, .result) else { return }
+            viewModel.questionReportOpened(screen: .result)
+            reportPresentation = QuestionReportPresentation(viewModel: model)
+        }
     }
 
     private var rateQuestionAction: (() -> Void)? {

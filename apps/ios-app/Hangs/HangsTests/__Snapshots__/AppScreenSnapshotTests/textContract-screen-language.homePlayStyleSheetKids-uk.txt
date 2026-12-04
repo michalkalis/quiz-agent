@@ -12,6 +12,10 @@ Slovenčina
 Класична гра
 З дітьми
 Хто грає
+Режим гри
+На час
+Без поспіху
+Режим гри
 Аудіорежим
 Увімкнений
 Вимкнений
@@ -24,4 +28,5 @@ home.language.en
 home.language.sk
 home.language.cs
 home.playStyle.who
+home.playStyle.pace
 home.playStyle.sound

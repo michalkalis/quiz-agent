@@ -248,10 +248,25 @@ async def test_missing_auth_is_refused(client, manager):
 
 
 @pytest.mark.parametrize(
+    "body", [{"reasons": [], "screen": "question"}, {"screen": "result"}]
+)
+async def test_a_report_without_a_reason_is_a_plain_flag(
+    client, manager, db_sessionmaker, body
+):
+    """Founder, 2026-12-03: sending must not require a reason. A bare flag
+    still counts as one player reporting the question."""
+    session = await _quiz(manager)
+    resp = await client.post(_url(session.session_id), json=body, headers=_bearer())
+    assert resp.status_code == 200
+    (row,) = await _rows(db_sessionmaker)
+    assert row.reasons == []
+    assert row.screen == body["screen"]
+
+
+@pytest.mark.parametrize(
     "body",
     [
         {"reasons": ["boring"], "screen": "question"},  # not one of the eight
-        {"reasons": [], "screen": "question"},
         {"reasons": ["unclear"], "screen": "elsewhere"},
         {"reasons": ["unclear"], "screen": "question", "text": "x" * 501},
     ],

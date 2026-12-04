@@ -105,6 +105,10 @@ protocol NetworkServiceProtocol: Sendable {
     /// #239: `DELETE /daily-challenge/crew/{member_id}` — both stop seeing
     /// each other in the table.
     func removeDailyCrewMember(memberId: String) async throws
+    /// #255: `POST /sessions/{id}/questions/{question_id}/report`. Returns the
+    /// report id (the same one for an unchanged resend). 404 = not this
+    /// player's quiz or not a question of it; 429 = `reportLimit`.
+    func reportQuestion(_ report: PendingQuestionReport) async throws -> String
 }
 
 /// #232/#239: test doubles that never share answer like the server with the switch off.
@@ -138,6 +142,11 @@ extension NetworkServiceProtocol {
 
     func removeDailyCrewMember(memberId _: String) async throws {
         throw NetworkError.serverError(statusCode: 404, message: "Daily challenge is off")
+    }
+
+    /// #255: like a server without the report endpoint.
+    func reportQuestion(_: PendingQuestionReport) async throws -> String {
+        throw NetworkError.serverError(statusCode: 404, message: "Not Found")
     }
 }
 
@@ -282,6 +291,12 @@ actor NetworkService: NetworkServiceProtocol {
             }
             if let limitError = try? JSONDecoder().decode(QuotaLimitErrorWrapper.self, from: data) {
                 throw NetworkError.quotaLimitReached(limitError.detail)
+            }
+            // #255: the per-account report limits (a minute, a day).
+            if let coded = try? JSONDecoder().decode(AnswerRetryWrapper.self, from: data),
+               coded.detail.code.hasPrefix("report_limit_")
+            {
+                throw NetworkError.reportLimit(daily: coded.detail.code == "report_limit_daily")
             }
             throw NetworkError.serverError(statusCode: 429, message: "Rate limited")
         }
@@ -1181,6 +1196,9 @@ enum NetworkError: LocalizedError {
     /// question of the extra category. Not a failure — a calm message, never
     /// the reset-history offer.
     case extraCategoryExhausted
+    /// #255: too many question reports from this account, in the last minute
+    /// or today (`report_limit_minute` / `report_limit_daily`).
+    case reportLimit(daily: Bool)
 
     var isExtraCategoryAnswer: Bool {
         switch self {
@@ -1222,6 +1240,8 @@ enum NetworkError: LocalizedError {
             return ExtraCategoryNotice.invalid
         case .extraCategoryExhausted:
             return ExtraCategoryNotice.exhausted
+        case let .reportLimit(daily):
+            return daily ? QuestionReportNotice.limitDaily.message : QuestionReportNotice.limitMinute.message
         }
     }
 }

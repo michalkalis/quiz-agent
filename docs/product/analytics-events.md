@@ -10,9 +10,9 @@
 
 | Event | When | Properties |
 |---|---|---|
-| `quiz_started` | first question served (`routes/quiz.py` start_quiz) | `category`, `language`, `difficulty`, `mode`, `is_pack`, `max_questions`; family round (#236 — family mode „S deťmi“): `age_band` (kids_4_6 / kids_7_9 / kids_10_12, a content setting, never a property of the player), `repeats` (the round replays questions played before) |
+| `quiz_started` | first question served (`routes/quiz.py` start_quiz) | `category`, `language`, `difficulty`, `mode`, `is_pack`, `max_questions`; family round (#236 — family mode „S deťmi“): `age_band` (kids_4_6 / kids_7_9 / kids_10_12, a content setting, never a property of the player), `repeats` (the round replays questions played before); from 2026-12-02 `game_kind` and `build_channel` (see below) |
 | `answer_evaluated` | grade of a question: first grade (`quiz/flow.py` process_answer) and again on every re-grade of an edited answer (`quiz/resubmission.py`, `is_regrade` = true; consumers keep the latest row per `session_id` + `question_id`) | `question_id`, `result` (correct / incorrect / partially_correct / skipped …), `category`, `question_type`, `difficulty`, `route` (voice / text), `is_regrade`, `question_index`; voice route stage durations in ms (#208.3): `stt_ms`, `parse_ms`, `judge_ms`, `feedback_tts_ms` (only when feedback audio was synthesized); `age_band` in a family round (#236) |
-| `quiz_completed` | session → finished | `reason` (max_questions / usage_limit / no_more_questions), `questions_asked`, `score`, `is_pack`; `age_band` in a family round (#236) |
+| `quiz_completed` | session → finished | `reason` (max_questions / usage_limit / no_more_questions), `questions_asked`, `score`, `is_pack`; `age_band` in a family round (#236); from 2026-12-02 `game_kind` and `build_channel` (see below) |
 | `quota_hit` | the monthly limit (free 150 or Trubbo Plus 1,000) blocks a start or the next question | `stage` (start / mid_quiz), `questions_used`, `questions_limit`, `plan` (plus / free) |
 | `voice_quota_hit` | a voice answer meets the spent free voice allowance (2026-11-21: 30 of the free 150 questions a month may be answered by voice; free plan without pack credits only), before it is transcribed | `voice_answers_used`, `voice_answers_limit`, `enforced` (true = refused with 429 `voice_limit_reached`; false = a build without the `voice-allowance` capability while the `voice_limit_old_builds` switch is off, so it was counted and let through) |
 | `transcription_failed` | server turns a voice answer away (the player is asked to say it again or gets an error) | `reason` (#240; rows written before it say no_speech whatever happened): empty_transcript (nothing recognised) / too_short (shorter than 2 characters, 1 for an MCQ option) / no_speech_prob / low_confidence / hallucination (a known filler such as "thank you") / no_answer (speech, but no answer in it) / stt_error (the recogniser failed) / daily_cap (a per-account daily cap refused it before transcription) / voice_limit (the free voice allowance is spent, refused before transcription, from 2026-11-21); `transcript_chars` (length of the recognised text, never the text; absent for stt_error, daily_cap and voice_limit), `question_id`; `multiplayer` = true + `room_id` for a spoken answer in a game together (#249.5) |
@@ -27,8 +27,12 @@
 | `shared_quiz_finished` | a session started from a shared link finishes and records a result (#232); once per session, under the player (or host of a game together) | `kind`, `players` (results recorded), `questions_asked` |
 | `daily_crew_viewed` | the week's crew table loads at the end of the daily challenge (#239) | `members` (people besides the player; 0 = no crew yet) |
 | `daily_crew_member_removed` | the player takes one person out of their daily crew (#239) | none |
-| `question_reported` | a player reports a problem with a question (#255 — question report); a new or changed report, never a resent copy | `question_id`, `reasons` (reason keys joined by commas), `screen` (question / result), `game_kind` (solo / together / kids / daily / pack / shared), `has_text`, `answered`, `language`, `replaced` (it replaced their earlier report of that question). Never the text |
+| `question_reported` | a player reports a problem with a question (#255 — question report); a new or changed report, never a resent copy | `question_id`, `reasons` (reason keys joined by commas; empty when the player only flagged the question), `screen` (question / result), `game_kind` (solo / together / kids / daily / pack / shared), `has_text`, `answered`, `language`, `replaced` (it replaced their earlier report of that question). Never the text |
 | `store_event` | every RevenueCat webhook (purchase, renewal, cancellation, expiration, refund …) | `type`, `product_id`, `environment`, `store`, `period_type` |
+
+`game_kind` and `build_channel` on `quiz_started` / `quiz_completed` (2026-12-02; rows before have neither):
+- `game_kind` = together / daily / kids / pack / shared / solo, the first that fits in that order (the same words as `question_reported`, one helper: `app/analytics/session_kind.py`). A shared daily is daily, a pack shared by a friend is pack.
+- `build_channel` = testflight / app_store, from the session: testflight only when the app opened it with the exact `X-Build-Channel: testflight` header (TestFlight installs and debug builds), app_store otherwise, the App Store variant included. The server cannot tell debug from TestFlight, so it never says debug; to drop debug runs, join the session's `quiz_context` row, whose app-side `build_channel` can. No other server event carries a channel: it would have to guess.
 
 ## App events (posted to `POST /api/v1/analytics/events` — only what the server cannot see)
 
@@ -36,7 +40,7 @@ Every app event also carries `build_channel` (app_store / testflight / debug, fr
 
 | Event | When | Properties |
 |---|---|---|
-| `app_opened` | app launch / return to foreground | `launch` (cold / foreground) |
+| `app_opened` | app launch / return to foreground | `launch` (cold / foreground), `language` (quiz language: sk / cs / en / uk; allowed from 2026-12-02, sent by app builds after that) |
 | `onboarding_finished` | onboarding completed or skipped (replay from Settings emits again) | `outcome` (from #237, Microphone → Voice commands: commands_on / commands_later / mic_denied / mic_later; mic_granted / skipped on older builds), `step` |
 | `quiz_context` | right after a quiz starts | `audio_route` (carplay / bluetooth / speaker / headphones / …), `voice_commands_enabled`, `entry_point`, `timezone` (IANA id, e.g. Europe/Bratislava; local time of day from UTC `occurred_at`), `quick_game` (the Home quick-game switch was on, #224.8; absent on older builds), `silent_mode` (the quiz ran without sound: the Home "No sound" switch, 2026-11-22; absent on older builds) |
 | `quiz_abandoned` | quiz ended by the player before finishing | `questions_answered`, `phase`; from #240.9 `reason` (end_quiz = ✕ then End quiz / end_with_results = ✕ then End & See Results / error_screen = Go Home from a round's error screen) and `question` (1-based question on screen) |
@@ -55,6 +59,7 @@ Every app event also carries `build_channel` (app_store / testflight / debug, fr
 | `recap_shared` | the share sheet opens on the recap's last slide (#213.5) or, from #216.3, on the Profile's recap card; whether the player then posts it is not known | `kind` |
 | `together_opened` | the Together tab comes on screen (#216.2); with `room_created` / `room_joined` it shows how many who look at the tab go on to play | — |
 | `pack_topic_checked` | the topic check before a custom pack order answered (#233); one per check sent to the server | `verdict` (ok / softened / blocked / error; error = the check failed and the order went on) |
+| `pack_order_opened` | the custom pack order form opened (#256 — differentiation from AI assistants) | `source` (room_content = the row in the together-game picker) |
 | `family_mode_changed` | the "Kvíz / S deťmi" switch on Home was flipped (#236) | `enabled` (true / false) |
 | `family_band_selected` | an age band was chosen in the "S deťmi" mode (#236); the band is a content setting, never a person's age | `band` (kids_4_6 / kids_7_9 / kids_10_12), `first_time` (the sheet on the first flip) |
 | `family_topic_selected` | a topic card was chosen in the "S deťmi" mode (#236) | `band`, `topic` (family-* key) |
@@ -79,6 +84,7 @@ Every app event also carries `build_channel` (app_store / testflight / debug, fr
 | `start_setup_completed` | the start setup finished (#253) | `who` (this_phone / kids / multiplayer), `pace` (fast / explained; absent for kids and multiplayer), `sound` (voice / quiet; absent for multiplayer) |
 | `home_play_settings_opened` | the Home "How you play" card opened its sheet (#253) | none |
 | `question_skipped` | a question skipped by button or voice, the skip request accepted for sending (#224.8) | `quick` (the quick quiz was on) |
+| `question_report_opened` | the report sheet opened from the quiz ⋯ menu (#255 — question report); compare with the server's `question_reported` for opened vs sent | `screen` (question / result) |
 | `quick_answer_timed_out` | the quick game's time ran out on a question (#253.1): by voice the think and answer windows ended without an answer, silent 5 s (multiple choice) / 15 s (typed) from the question; the question counts as wrong unless a typed answer went out | `mode` (voice / silent), `kind` (open / mcq), `draft_sent` (a typed answer not sent yet was sent at the deadline) |
 | `answer_captured` | every recorded voice answer (#204.9 voice-settings test) | `question_id`, `is_retry`; test: `auto_test`, `src_neural_vad` / `src_aec` / `src_front_mic` (auto = set by the server's coin, manual = the player's switch), effective `neural_vad` / `aec` / `front_mic`, `exp_gen_neural_vad` / `exp_gen_aec` / `exp_gen_front_mic` (test generation, auto only); route: `route_group` (bt_car / other), `output_route`, `input_route`; capture: `stop_reason` (vad / noSpeechWindow / cap / manual), `detector`, `heard_speech`, `speech_ms`, `end_delay_ms`, `duration_ms`; mic: `voice_processing`, `ec_enabled`, `aec_applicable`, `front_mic_applicable`, `mic_data_source`, `mic_polar_pattern`; `rejected_count` (transcripts already rejected for this question); from #240.9: `trigger` (auto = the app opened the mic after the think time / tap / voice_command / retry = after a server rejection / rerecord / barge_in), `mic_open_delay_ms` (from the question becoming answerable, its read-out over, to the mic opening; pauses cut out; absent when unknown), `peak_db` (loudest level the detector measured, dBFS), `mic_permission` (granted / denied / undetermined) |
 | `voice_experiment_guard` | the app switched echo cancellation off mid-round because the sound left the car (#204.9) | `flag` (aec), `reason` (output_route_changed), `from_route`, `to_route`, `exp_gen` |
@@ -99,6 +105,9 @@ Every app event also carries `build_channel` (app_store / testflight / debug, fr
 | Voice first-try capture | per (session_id, question_id) with a voice attempt: first try succeeded = no `voice_capture_failed` / `transcription_failed` for that pair AND its `answer_submitted` voice row has is_retry = false. (A server-rejected upload also logs `answer_submitted`, so never use that event alone as the success count.) |
 | Skip rate | `answer_evaluated` result = skipped ÷ all |
 | DAU / retention | distinct `subject_id` per day on `app_opened` (D1/D7/D30 cohorts by first `app_opened`) |
+| Modes played and finished | `quiz_started` / `quiz_completed` by `game_kind` (SQL below); rows before 2026-12-02 have no `game_kind` |
+| Store players only | `quiz_started` / `quiz_completed` with `build_channel` = app_store (SQL below) |
+| Activation and return per market | `app_opened` by `language` (SQL below); builds that do not send it yet show as NULL |
 | Paywall conversion | `purchase_result` outcome = success ÷ `paywall_viewed`, by `source` |
 | Quota pressure | `quota_hit` per subject per month; share followed by `paywall_viewed` / purchase |
 | Usage context | `quiz_context.audio_route` mix (car vs. home vs. party) |
@@ -133,6 +142,61 @@ WITH cap AS (
 SELECT arm_on, count(*) AS n, count(*) FILTER (WHERE bad) AS bad,
        round(avg(bad::int), 3) AS bad_rate
 FROM arm GROUP BY arm_on;
+```
+
+Which modes people start and finish (daily challenge reach and completion included), store players only, last 30 days:
+
+```sql
+SELECT s.properties->>'game_kind' AS game_kind,
+       count(*) AS started,
+       count(c.session_id) AS finished,
+       round(count(c.session_id)::numeric / count(*), 3) AS finish_rate
+FROM analytics_events s
+LEFT JOIN analytics_events c
+  ON c.name = 'quiz_completed' AND c.session_id = s.session_id
+ AND c.properties->>'reason' <> 'usage_limit'
+WHERE s.name = 'quiz_started'
+  AND s.properties ? 'game_kind'
+  AND s.properties->>'build_channel' = 'app_store'
+  AND s.occurred_at > now() - interval '30 days'
+GROUP BY 1 ORDER BY started DESC;
+```
+
+The store funnel without testers: completion rate per day, App Store sessions only:
+
+```sql
+SELECT date_trunc('day', s.occurred_at) AS day,
+       count(*) AS started,
+       count(c.session_id) AS finished
+FROM analytics_events s
+LEFT JOIN analytics_events c
+  ON c.name = 'quiz_completed' AND c.session_id = s.session_id
+WHERE s.name = 'quiz_started'
+  AND s.properties->>'build_channel' = 'app_store'
+GROUP BY 1 ORDER BY 1;
+```
+
+Activation and D1 return per market: players by the language of their first `app_opened`, and how many started a quiz and came back the next day:
+
+```sql
+WITH first_open AS (
+  SELECT DISTINCT ON (subject_id) subject_id, occurred_at,
+         properties->>'language' AS language
+  FROM analytics_events
+  WHERE name = 'app_opened' AND properties ? 'language'
+  ORDER BY subject_id, occurred_at
+)
+SELECT f.language,
+       count(*) AS players,
+       count(*) FILTER (WHERE EXISTS (
+         SELECT 1 FROM analytics_events q
+         WHERE q.name = 'quiz_started' AND q.subject_id = f.subject_id)) AS started_a_quiz,
+       count(*) FILTER (WHERE EXISTS (
+         SELECT 1 FROM analytics_events o
+         WHERE o.name = 'app_opened' AND o.subject_id = f.subject_id
+           AND o.occurred_at::date = f.occurred_at::date + 1)) AS back_on_day_1
+FROM first_open f
+GROUP BY 1 ORDER BY players DESC;
 ```
 
 Always filter `app_version` / `environment` when sandbox or TestFlight noise matters.

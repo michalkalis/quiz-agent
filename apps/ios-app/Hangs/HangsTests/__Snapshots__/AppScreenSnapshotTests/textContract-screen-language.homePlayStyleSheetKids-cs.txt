@@ -12,6 +12,10 @@ Kdo hraje
 Klasická hra
 S dětmi
 Kdo hraje
+Herní režim
+Na čas
+V klidu
+Herní režim
 Audio režim
 Zapnutý
 Vypnutý
@@ -24,4 +28,5 @@ home.language.en
 home.language.sk
 home.language.cs
 home.playStyle.who
+home.playStyle.pace
 home.playStyle.sound

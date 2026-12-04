@@ -28,7 +28,7 @@ from dataclasses import dataclass
 
 import uuid
 
-from sqlalchemy import func, insert, literal, select, update
+from sqlalchemy import Text, func, literal, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -52,6 +52,8 @@ FREE_MONTHLY_LIMIT = int(os.getenv("FREE_MONTHLY_LIMIT", "150"))
 FREE_MONTHLY_VOICE_LIMIT = int(os.getenv("FREE_MONTHLY_VOICE_LIMIT", "30"))
 # #199: Trubbo Plus (the monthly subscription) is a fixed allowance, not unlimited.
 SUBSCRIBER_MONTHLY_LIMIT = int(os.getenv("SUBSCRIBER_MONTHLY_LIMIT", "1000"))
+# #256 task 256.5b: Plus voice answers a month on the voice-only model.
+PLUS_MONTHLY_VOICE_LIMIT = int(os.getenv("PLUS_MONTHLY_VOICE_LIMIT", "1000"))
 
 
 def _utcnow() -> datetime:
@@ -94,6 +96,7 @@ class UsageTracker:
         now: Callable[[], datetime] | None = None,
         subscriber_monthly_limit: int | None = None,
         voice_monthly_limit: int | None = None,
+        plus_voice_monthly_limit: int | None = None,
     ) -> None:
         self._sessionmaker = sessionmaker
         # A limit left at None is live: the admin switch of the same name, else
@@ -103,6 +106,7 @@ class UsageTracker:
             "free_monthly_questions": monthly_limit,
             "plus_monthly_questions": subscriber_monthly_limit,
             "free_monthly_voice_answers": voice_monthly_limit,
+            "plus_monthly_voice_answers": plus_voice_monthly_limit,
         }
         # #180 track C: the ONE time source for the quota gate. Each public call
         # reads it once and threads that instant through the month window, the
@@ -112,11 +116,16 @@ class UsageTracker:
         # ``None`` resolves to the module's ``_utcnow`` at call time.
         self._injected_now = now
 
+    @property
+    def sessionmaker(self) -> async_sessionmaker[AsyncSession]:
+        """The usage DB, which also holds the app switches (``voice_only``)."""
+        return self._sessionmaker
+
     def _now(self) -> datetime:
         return self._injected_now() if self._injected_now else _utcnow()
 
     async def _limits(self) -> dict[str, int]:
-        """The three monthly allowances in force now (cached, fail open to env)."""
+        """The monthly allowances in force now (cached, fail open to env)."""
         fixed = self._fixed_limits
         live: dict[str, Any] = {}
         if any(v is None for v in fixed.values()):
@@ -303,41 +312,145 @@ class UsageTracker:
             await session.commit()
             return count
 
-    async def check_voice_answer(self, subject_id: str, key: str) -> VoiceCheck:
+    async def count_question(self, subject_id: str) -> None:
+        """Count one served question on the voice-only model (#256 task 256.5b)
+        — MUTATING. Only the monthly count grows: no limit applies, so the
+        daily-challenge bonus and pack credits are never spent here (unlike
+        :meth:`record_question`, which spends the bonus first and debits a
+        credit past the limit)."""
+        now = self._now()
+        async with self._sessionmaker() as session:
+            await session.execute(
+                pg_insert(DailyUsage)
+                .values(
+                    subject_id=subject_id,
+                    usage_date=_today(now),
+                    questions_count=1,
+                    is_premium=False,
+                )
+                .on_conflict_do_update(
+                    index_elements=["subject_id", "usage_date"],
+                    set_={"questions_count": DailyUsage.questions_count + 1},
+                )
+            )
+            await session.commit()
+
+    async def check_voice_answer(
+        self, subject_id: str, key: str, voice_only: bool = False
+    ) -> VoiceCheck:
         """May ``subject_id`` answer by voice — NON-MUTATING (``voice_allowance``).
-        A free player past the voice limit is still allowed the answer it was
-        already charged for (``key``), so a retry is never refused."""
+        A player past the voice limit is still allowed the answer it was
+        already charged for (``key``), so a retry is never refused.
+        ``voice_only``: the request is on the voice-only model, where Plus has
+        a voice limit too (``voice_allowance.voice_limit_for``)."""
         now = self._now()
         limits = await self._limits()
         async with self._sessionmaker() as session:
             used = await voice_allowance.voice_answers_since(
                 session, subject_id, _month_start(now)
             )
-            if not await voice_allowance.voice_is_limited(session, subject_id, now):
+            balance = await account_credit_balance(session, subject_id)
+            entitled = await account_is_entitled(session, subject_id, now=now)
+            limit = voice_allowance.voice_limit_for(
+                entitled, balance, limits, voice_only=voice_only
+            )
+            if limit is None:
                 return VoiceCheck(True, used, None, _next_reset(now))
-            limit = limits["free_monthly_voice_answers"]
-            allowed = used < limit or await voice_allowance.already_charged(
-                session, subject_id, key
+            allowed = (
+                used < limit
+                or await voice_allowance.already_charged(session, subject_id, key)
+                # Voice-only model: past the allowance the daily-challenge
+                # bonus, then a pack credit pays for the answer; one already
+                # paid for stays allowed on a retry.
+                or (
+                    voice_only
+                    and (
+                        balance > 0
+                        or await voice_allowance.credit_paid(session, key)
+                        or await voice_allowance.bonus_paid(session, subject_id, key)
+                        or (
+                            not entitled
+                            and await self._bonus_left(session, subject_id, now) > 0
+                        )
+                    )
+                )
             )
         return VoiceCheck(allowed, used, limit, _next_reset(now))
 
-    async def record_voice_answer(self, subject_id: str, key: str) -> bool:
+    async def record_voice_answer(
+        self, subject_id: str, key: str, voice_only: bool = False
+    ) -> bool:
         """Count one transcribed voice answer, once per ``key`` (MUTATING).
-        Counted for every plan, so a lapsing subscription meets a true count."""
+        Counted for every plan, so a lapsing subscription meets a true count.
+        ``voice_only`` (#256 task 256.5b): past the monthly voice allowance
+        the answer also debits one pack credit (:meth:`_charge_voice_only`)."""
         now = self._now()
         try:
+            limits = await self._limits() if voice_only else None
             async with self._sessionmaker() as session:
-                charged = await voice_allowance.charge(
-                    session, subject_id, key, _today(now)
-                )
+                if limits is not None:
+                    charged = await self._charge_voice_only(
+                        session, subject_id, key, now, limits
+                    )
+                else:
+                    charged = await voice_allowance.charge(
+                        session, subject_id, key, _today(now)
+                    )
                 await session.commit()
             return charged
         except Exception as exc:  # noqa: BLE001
             # Fail open, like the daily caps: the answer is already transcribed
             # and the player is waiting for its verdict; a counter that cannot
             # be written must not turn it into an error (it costs one count).
+            # Marker, count and credit debit are ONE transaction, so a failed
+            # write leaves none of them: the answer is free (acceptable), never
+            # debited without being counted, and its retry debits at most once.
             logger.warning("Voice answer not counted: %s", type(exc).__name__)
             return False
+
+    async def _charge_voice_only(
+        self,
+        session: AsyncSession,
+        subject_id: str,
+        key: str,
+        now: datetime,
+        limits: dict[str, int],
+    ) -> bool:
+        """Count ``key`` and, past the allowance, spend one daily-challenge
+        bonus answer for it, else debit one credit — on the caller's session,
+        no commit. Under the account's debit lock, so two answers cannot both
+        read the last allowance slot, bonus answer or credit.
+
+        Idempotent per answer: the ledger row carries ``key`` (unique), and a
+        bonus spend leaves a ``voice_allowance.bonus_paid`` marker; both
+        outlive the daily purge of the ``usage_counters`` charge marker, so a
+        retry or re-submit never pays a second time. A credit spent elsewhere
+        between the gate and here leaves the answer counted but free (the
+        guarded debit inserts nothing): never a negative balance."""
+        await self._lock_account(session, subject_id)
+        if await voice_allowance.credit_paid(
+            session, key
+        ) or await voice_allowance.bonus_paid(session, subject_id, key):
+            return False
+        if not await voice_allowance.charge(session, subject_id, key, _today(now)):
+            return False
+        used = await voice_allowance.voice_answers_since(
+            session, subject_id, _month_start(now)
+        )
+        entitled = await account_is_entitled(session, subject_id, now=now)
+        limit = voice_allowance.voice_limit_for(entitled, 0, limits, voice_only=True)
+        if used <= limit:  # ``used`` includes this answer
+            return True
+        # #256 task 256.5b: today's daily-challenge reward is extra voice
+        # answers on this model, spent before credits (Plus gets no bonus, as
+        # on the old model).
+        if not entitled and await self._spend_bonus(session, subject_id, now):
+            await voice_allowance.mark_bonus_paid(
+                session, subject_id, key, _next_reset(now).date()
+            )
+        else:
+            await self._debit_one_credit(session, subject_id, voice_answer_key=key)
+        return True
 
     async def tts_chars_today(self, subject_id: str) -> int:
         """Characters this subject has had billed to the TTS primary today (UTC)."""
@@ -370,7 +483,19 @@ class UsageTracker:
             )
             await session.commit()
 
-    async def _debit_one_credit(self, session: AsyncSession, subject_id: str) -> None:
+    @staticmethod
+    async def _lock_account(session: AsyncSession, subject_id: str) -> None:
+        """The per-account credit-debit lock, held to the caller's COMMIT."""
+        await session.execute(
+            select(func.pg_advisory_xact_lock(func.hashtext(subject_id)))
+        )
+
+    async def _debit_one_credit(
+        self,
+        session: AsyncSession,
+        subject_id: str,
+        voice_answer_key: str | None = None,
+    ) -> None:
         """Serialized guarded credit debit on the CALLER's session — no commit.
 
         The WHERE guard alone is NOT atomic under READ COMMITTED: two concurrent
@@ -388,10 +513,12 @@ class UsageTracker:
         transaction boundary (see ``test_no_double_spend_concurrent``). The lock
         + guarded insert are Postgres-only, same as the ``pg_insert`` upserts in
         :meth:`record_question` — the usage engine is always Postgres.
+
+        ``voice_answer_key`` (#256 task 256.5b): the voice answer this credit
+        pays for; its unique index + ON CONFLICT DO NOTHING make a second
+        debit for the same answer a no-op.
         """
-        await session.execute(
-            select(func.pg_advisory_xact_lock(func.hashtext(subject_id)))
-        )
+        await self._lock_account(session, subject_id)
         balance_guard = (
             select(func.coalesce(func.sum(CreditLedger.delta), 0))
             .where(CreditLedger.account_id == subject_id)
@@ -402,17 +529,28 @@ class UsageTracker:
             literal(subject_id),
             literal(-1),
             literal("consume"),
-            literal("question"),
+            literal("voice_answer" if voice_answer_key else "question"),
+            literal(voice_answer_key, Text),
             func.now(),
         ).where(balance_guard > 0)
         await session.execute(
-            insert(CreditLedger).from_select(
-                ["id", "account_id", "delta", "kind", "reason", "created_at"],
+            pg_insert(CreditLedger)
+            .from_select(
+                [
+                    "id",
+                    "account_id",
+                    "delta",
+                    "kind",
+                    "reason",
+                    "voice_answer_key",
+                    "created_at",
+                ],
                 debit,
             )
+            .on_conflict_do_nothing()
         )
 
-    async def get_usage(self, subject_id: str) -> dict:
+    async def get_usage(self, subject_id: str, voice_only: bool = False) -> dict:
         """Usage stats for a subject (used by the /usage endpoint).
 
         Additive per issue #93: adds ``subscription_status`` (raw stored status
@@ -422,7 +560,10 @@ class UsageTracker:
         ``"plus"`` for it, else ``"free"`` (the 429 / analytics sites read it).
         Only the legacy ``is_premium`` flag on a NON-entitled account still
         reports unlimited (``None``), as before. 2026-11-21 adds the free voice
-        allowance: ``voice_answers_used`` / ``_limit`` / ``_remaining``."""
+        allowance: ``voice_answers_used`` / ``_limit`` / ``_remaining``.
+        #256 task 256.5b: ``voice_only`` (a request on the voice-only model)
+        adds ``voice_only`` and ``monthly_voice_*``; every older field keeps
+        today's value, and the new keys are absent otherwise."""
         now = self._now()
         limits = await self._limits()
         async with self._sessionmaker() as session:
@@ -432,6 +573,11 @@ class UsageTracker:
             subscription_status = await account_subscription_status(session, subject_id)
             voice_used = await voice_allowance.voice_answers_since(
                 session, subject_id, _month_start(now)
+            )
+            bonus = (
+                await self._bonus_left(session, subject_id, now)
+                if voice_only and not entitled
+                else 0
             )
         resets_at = _next_reset(now)
         plan = "plus" if entitled else "free"
@@ -449,6 +595,20 @@ class UsageTracker:
                 None if voice_limit is None else max(0, voice_limit - voice_used)
             ),
         }
+        if voice_only:
+            monthly = voice_allowance.voice_limit_for(
+                entitled, credit_balance, limits, voice_only=True
+            )
+            voice |= {
+                "voice_only": True,
+                "monthly_voice_limit": monthly,
+                "monthly_voice_used": voice_used,
+                # Today's daily-challenge bonus and each pack credit buy one
+                # more voice answer past the limit.
+                "monthly_voice_remaining": max(0, monthly - voice_used)
+                + bonus
+                + max(0, credit_balance),
+            }
         if premium and not entitled:
             return {
                 "user_id": subject_id,

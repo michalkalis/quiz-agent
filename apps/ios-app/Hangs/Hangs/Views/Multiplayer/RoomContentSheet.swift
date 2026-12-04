@@ -21,10 +21,18 @@ struct RoomContentSheet: View {
     @ObservedObject var packs: MyPacksViewModel
     @State private var picked: RoomContent
     @State private var pickedCategories: [String]
+    @State private var showingOrderFlow = false
+    /// #256.6a: what the "Custom topic for this group" row needs; nil (previews,
+    /// tests of the list alone) leaves the picker as it was.
+    private let createPack: MyPacksCreatePack?
 
-    init(viewModel: RoomViewModel, packs: MyPacksViewModel) {
+    /// `orderFlowOpen` starts the sheet with the order flow already up: tests
+    /// cannot read a tap's @State change out of a hosted view.
+    init(viewModel: RoomViewModel, packs: MyPacksViewModel, createPack: MyPacksCreatePack? = nil, orderFlowOpen: Bool = false) {
+        _showingOrderFlow = State(initialValue: orderFlowOpen)
         self.viewModel = viewModel
         self.packs = packs
+        self.createPack = createPack
         _picked = State(initialValue: viewModel.content)
         _pickedCategories = State(initialValue: viewModel.offeredCategories)
     }
@@ -49,12 +57,13 @@ struct RoomContentSheet: View {
                 VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.md) {
                     HangsSectionLabel(text: "Categories")
                     CategoryListView(categories: categoriesBinding, extras: viewModel.extraCategories(), showsSelection: picked == .categories)
-                    if !packRows.isEmpty {
+                    if canOrderPack || !packRows.isEmpty {
                         HangsSectionLabel(text: "My packs")
                         HangsCard {
                             VStack(spacing: 0) {
+                                if canOrderPack { createPackRow }
                                 ForEach(packRows) { order in
-                                    if order.id != packRows.first?.id { HangsDivider() }
+                                    if canOrderPack || order.id != packRows.first?.id { HangsDivider() }
                                     packOption(order)
                                 }
                             }
@@ -71,6 +80,67 @@ struct RoomContentSheet: View {
         .padding(Theme.Hangs.Spacing.md)
         .presentationDetents([.large])
         .task { if viewModel.packsEnabled() { await packs.refresh() } }
+        // The order keeps running behind the sheet; closing it shows the new
+        // order in the list ("N of M ready", not selectable until complete).
+        .sheet(isPresented: $showingOrderFlow, onDismiss: orderFlowDismissed) {
+            if let createPack {
+                OrderPackFlowView(
+                    viewModel: createPack.orderViewModel,
+                    // Playing a pack solo from inside a game together makes no
+                    // sense: "Start quiz" just returns to the picker.
+                    onPlayPack: { _ in showingOrderFlow = false },
+                    onClose: { showingOrderFlow = false }
+                )
+            }
+        }
+    }
+
+    /// Ordering is on for this player (the Home create-pack row's condition)
+    /// and packs are on for rooms.
+    private var canOrderPack: Bool {
+        guard let createPack else { return false }
+        return viewModel.packsEnabled() && createPack.appConfig.ordersEnabled
+    }
+
+    /// An action, not a choice: no radio or checkmark, a plus and a chevron.
+    private var createPackRow: some View {
+        Button {
+            viewModel.analytics.track(.packOrderOpened(source: .roomContent))
+            createPack?.orderViewModel.prepareForPresentation(defaultLanguage: createPack?.defaultLanguage ?? "")
+            showingOrderFlow = true
+        } label: {
+            HStack(spacing: Theme.Hangs.Spacing.sm) {
+                Image(systemName: "plus")
+                    .font(.hangsLabel)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
+                    Text("Custom topic for this group")
+                        .font(.hangsLabel)
+                        .foregroundStyle(Theme.Hangs.Colors.blue)
+                        .lineLimit(2)
+                    Text("A quiz made to order, every question checked")
+                        .font(.hangsCaption)
+                        .foregroundStyle(Theme.Hangs.Colors.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "chevron.right")
+                    .font(.hangsCaption.weight(.semibold))
+                    .foregroundStyle(Theme.Hangs.Colors.mutedFaint)
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(Theme.Hangs.Colors.blue)
+            .padding(.horizontal, Theme.Hangs.Spacing.md)
+            .padding(.vertical, Theme.Hangs.Spacing.xs)
+            .frame(minHeight: Metrics.rowHeight)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("room.content.createPack")
+    }
+
+    private func orderFlowDismissed() {
+        Task { await packs.refresh() }
     }
 
     /// A tap on a category picks the categories over a pack (mutually exclusive).

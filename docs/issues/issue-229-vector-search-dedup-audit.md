@@ -25,3 +25,4 @@ Founder: „rag/embedding databáza otázok a teda kontrola duplicít a celkovo 
 - [x] 229.1 mapa (1) + nastavenie (2)
 - [x] 229.2 meranie dedup na vzorke (3, 4)
 - [x] 229.3 návrh prahu pre #228 (5) + zoznam opráv → founder
+- [~] 229 oprava 3 — výber v hre: náhodný výber kandidátov s rovnakým podielom kategórií (bez pevnej vety), embeddingy len na „odlišná od posledných 3“, rovnaká kategória dvakrát po sebe sa vynecháva; len všeobecný fond (balíky, denná výzva, hra spolu bez zmeny); PR fix/229-varied-start

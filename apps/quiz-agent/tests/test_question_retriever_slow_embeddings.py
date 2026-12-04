@@ -69,12 +69,24 @@ class _Store:
         ]
 
     async def search(
-        self, query_text=None, filters=None, n_results=10, excluded_ids=None
+        self,
+        query_text=None,
+        filters=None,
+        n_results=10,
+        excluded_ids=None,
+        category_balanced=False,
+        rng=None,
     ):
         self.searches.append(query_text)
         if query_text:
             await self._embedder(query_text)
-        return self._match(filters or {}, excluded_ids)[:n_results]
+        rows = self._match(filters or {}, excluded_ids)
+        if category_balanced:  # like the real store: embedded rows only
+            rows = [q for q in rows if q.embedding is not None]
+        difficulty = (filters or {}).get("difficulty")
+        if difficulty:
+            rows = [q for q in rows if q.difficulty == difficulty]
+        return rows[:n_results]
 
     async def sample(self, filters=None, n_results=100, excluded_ids=None):
         self.samples.append(dict(filters or {}))
@@ -134,23 +146,21 @@ async def test_failed_embedding_is_not_retried_on_the_hot_path(api):
     assert len(failing.calls) == 1
 
 
-async def test_slow_embeddings_still_serve_the_next_question_in_time(api, caplog):
+async def test_slow_embeddings_do_not_touch_the_primary_pick(api, caplog):
+    """#229 fix 3: the primary pick has no query to embed, so a slow embeddings
+    API cannot delay it at all (it only matters on the fallback steps)."""
     api("slow")
     store = _Store([_question("q1"), _question("q2")])
     session = QuizSession(session_id="s", language="en", asked_question_ids=["q1"])
 
-    with caplog.at_level(logging.WARNING, logger="app.retrieval.question_retriever"):
-        question = await asyncio.wait_for(
-            QuestionRetriever(question_store=store).get_next_question(session),
-            GUARD_S,
-        )
+    question = await asyncio.wait_for(
+        QuestionRetriever(question_store=store).get_next_question(session),
+        GUARD_S,
+    )
 
     assert question is not None and question.id == "q2"  # never a repeat
-    # One bounded wait per lookup: the ranked fallback chain is skipped, it
-    # would only wait for the same slow API again.
-    assert len(store.searches) == 1
-    assert store.samples, "the unranked pick must come from the store's sample"
-    assert "without similarity ranking" in caplog.text
+    assert store.searches == [None]  # one search, no query text to embed
+    assert store.samples == []
 
 
 async def test_fast_embeddings_keep_the_ranked_pick(api, caplog):
@@ -174,7 +184,10 @@ async def test_unranked_pick_relaxes_only_difficulty_and_skips_unembedded_rows(a
     and the diversity pick would embed it on the spot."""
     api("slow")
     store = _Store(
-        [_question("no-vector", embedding=None), _question("other-difficulty")]
+        [
+            _question("no-vector", embedding=None, difficulty="hard"),
+            _question("other-difficulty", difficulty="hard"),
+        ]
     )
     store.sample = _sample_by_difficulty(store, available="hard")
     session = QuizSession(session_id="s", language="en", current_difficulty="easy")

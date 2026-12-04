@@ -11,7 +11,7 @@ import asyncio
 import logging
 from collections import OrderedDict
 from datetime import datetime, timezone
-from typing import Callable, List, Optional, Sequence, TypeVar
+from typing import Any, Callable, List, Optional, Sequence, TypeVar
 import random
 
 logger = logging.getLogger(__name__)
@@ -106,17 +106,25 @@ def pick_weight(q: Question, now: datetime) -> float:
     return BOOST_WEIGHT if until > now else 1.0
 
 
-def weighted_pick(items: Sequence[T], key: Callable[[T], Question] = lambda x: x) -> T:
+def weighted_pick(
+    items: Sequence[T],
+    key: Callable[[T], Question] = lambda x: x,
+    rng: Any = random,
+) -> T:
     """`random.choice`, but boosted questions weigh `BOOST_WEIGHT` (#195)."""
     now = datetime.now(timezone.utc)
     weights = [pick_weight(key(item), now) for item in items]
-    return random.choices(items, weights=weights, k=1)[0]
+    return rng.choices(items, weights=weights, k=1)[0]
 
 
 class QuestionRetriever:
     """Retrieves questions using proper RAG with semantic search."""
 
-    def __init__(self, question_store: Optional[PgvectorQuestionStore] = None):
+    def __init__(
+        self,
+        question_store: Optional[PgvectorQuestionStore] = None,
+        rng: Optional[random.Random] = None,
+    ):
         """Initialize question retriever.
 
         Args:
@@ -130,6 +138,9 @@ class QuestionRetriever:
         retrieval in the process behind one blocking embedding round trip.
         """
         self._store = question_store or self._build_default_store()
+        # #229 fix 3: the candidate draw and the picks are random; tests pass a
+        # seeded Random to make them reproducible.
+        self._rng = rng or random
 
     @staticmethod
     def _build_default_store() -> PgvectorQuestionStore:
@@ -373,6 +384,7 @@ class QuestionRetriever:
                 filters=filters,
                 n_candidates=n_candidates,
                 excluded_ids=all_excluded_ids,
+                category_balanced=not session.pack_id,
             )
 
             # Filter out expired questions
@@ -733,8 +745,14 @@ class QuestionRetriever:
         filters: dict,
         n_candidates: int,
         excluded_ids: List[str],
+        category_balanced: bool = False,
     ) -> List[Question]:
         """Retrieve candidates using semantic search as PRIMARY mechanism.
+
+        ``category_balanced`` (#229 fix 3, general pool only): no similarity to
+        a fixed sentence; a random draw with equal weight per category, so a
+        new player does not start from the same ~50 questions and the category
+        mix does not depend on the pool's skew.
 
         Args:
             semantic_query: Rich semantic query
@@ -746,11 +764,15 @@ class QuestionRetriever:
             List of candidate questions
         """
         # ALWAYS use semantic search (RAG-first approach)
+        extra = (
+            {"category_balanced": True, "rng": self._rng} if category_balanced else {}
+        )
         candidates = await self._store.search(
-            query_text=semantic_query,  # Always provide semantic query
+            query_text=None if category_balanced else semantic_query,
             filters=filters,
             n_results=n_candidates,
             excluded_ids=excluded_ids,
+            **extra,
         )
 
         logger.debug("Retrieved %d candidates via semantic search", len(candidates))
@@ -934,7 +956,7 @@ class QuestionRetriever:
 
         # If no questions asked yet, just pick randomly
         if not session.asked_question_ids:
-            return weighted_pick(candidates)
+            return weighted_pick(candidates, rng=self._rng)
 
         # Pack rows carry no embedding (see get_next_question), and embedding
         # every candidate on the fly would put one OpenAI call per pack
@@ -949,6 +971,11 @@ class QuestionRetriever:
             # If can't retrieve recent questions, fall back to topic-based diversity
             return self._select_diverse_by_topic(candidates, session)
 
+        # #229 fix 3: not the same category twice in a row, when another is on offer.
+        last_category = recent_questions[-1].category
+        other = [c for c in candidates if c.category != last_category]
+        candidates = other or candidates
+
         # Score each candidate by semantic diversity
         scored_candidates = []
         for candidate in candidates:
@@ -962,7 +989,7 @@ class QuestionRetriever:
 
         # Select from top 5 most diverse to maintain some randomness
         top_diverse = scored_candidates[:5]
-        selected, score = weighted_pick(top_diverse, key=lambda c: c[0])
+        selected, score = weighted_pick(top_diverse, key=lambda c: c[0], rng=self._rng)
 
         logger.debug("Selected question with diversity score %.3f", score)
         return selected
@@ -1058,7 +1085,7 @@ class QuestionRetriever:
             diverse_candidates = candidates
 
         # Randomly select from diverse candidates
-        return weighted_pick(diverse_candidates)
+        return weighted_pick(diverse_candidates, rng=self._rng)
 
     async def search_questions(
         self,

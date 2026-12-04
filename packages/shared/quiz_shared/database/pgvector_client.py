@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import inspect
 import logging
+import random
 import uuid
 from datetime import datetime, timezone
 from typing import (
@@ -239,6 +240,26 @@ def _build_where(filters: Dict[str, Any]) -> List[Any]:
         else:
             clauses.append(col == value)
     return clauses
+
+
+def _even_share_draw(by_category: Dict[Any, List[Any]], n: int, rng: Any) -> List[Any]:
+    """Pick up to ``n`` items, the same count per category (water-filling:
+    a small category gives everything, the rest is shared by the others)."""
+    pools = {c: list(ids) for c, ids in by_category.items() if ids}
+    for ids in pools.values():
+        rng.shuffle(ids)
+    chosen: List[Any] = []
+    open_cats = sorted(pools, key=str)
+    while open_cats and len(chosen) < n:
+        share, extra = divmod(n - len(chosen), len(open_cats))
+        order = list(open_cats)
+        rng.shuffle(order)  # who gets the leftover seats is random too
+        for i, cat in enumerate(order):
+            take = share + (1 if i < extra else 0)
+            chosen.extend(pools[cat][:take])
+            pools[cat] = pools[cat][take:]
+        open_cats = [c for c in open_cats if pools[c]]
+    return chosen
 
 
 class PgvectorQuestionStore:
@@ -549,12 +570,23 @@ class PgvectorQuestionStore:
         filters: Optional[Dict[str, Any]] = None,
         n_results: int = 10,
         excluded_ids: Optional[List[str]] = None,
+        category_balanced: bool = False,
+        rng: Optional[random.Random] = None,
     ) -> List[Question]:
         """Semantic search via pgvector cosine distance (`<=>`).
 
         Falls back to a plain SELECT (no ordering) when ``query_text`` is
         None, mirroring the ChromaDB store's behaviour.
+
+        ``category_balanced`` (#229 fix 3): ignore similarity and draw random
+        rows with an equal share per category instead (``rng`` makes the draw
+        reproducible). Rows still need a stored embedding and must be unexpired,
+        so the diversity pick that follows never embeds on the spot.
         """
+        if category_balanced:
+            return await self._category_balanced(
+                filters or {}, n_results, excluded_ids or [], rng or random
+            )
         fetch_count = n_results + (len(excluded_ids) if excluded_ids else 0)
         # Embed before opening the session so the (possibly remote) embedding
         # call never holds a pooled connection — and await it (#151) so
@@ -583,6 +615,43 @@ class PgvectorQuestionStore:
             return [_row_to_question(row) for row in result.mappings().all()][
                 :n_results
             ]
+
+    async def _category_balanced(
+        self,
+        filters: Dict[str, Any],
+        n_results: int,
+        excluded_ids: List[str],
+        rng: Any,
+    ) -> List[Question]:
+        """Random rows, the same number per category (#229 fix 3).
+
+        Query 1 reads only (id, category) of the eligible rows, so the draw is
+        made in Python with the injectable ``rng``; query 2 loads the chosen
+        rows in full. A category with fewer rows than its share gives all it
+        has and the remainder is spread over the others.
+        """
+        t = questions_table
+        stmt = select(t.c.id, t.c.category).where(
+            t.c.embedding.is_not(None),
+            or_(t.c.expires_at.is_(None), t.c.expires_at > func.now()),
+        )
+        for clause in _build_where(filters):
+            stmt = stmt.where(clause)
+        excluded_uuids = [u for u in (_coerce_uuid(x) for x in excluded_ids) if u]
+        if excluded_uuids:
+            stmt = stmt.where(~t.c.id.in_(excluded_uuids))
+        async with self._session_factory() as session:
+            rows = (await session.execute(stmt)).all()
+            by_category: Dict[Any, List[Any]] = {}
+            for qid, category in rows:
+                by_category.setdefault(category, []).append(qid)
+            chosen = _even_share_draw(by_category, n_results, rng)
+            if not chosen:
+                return []
+            result = await session.execute(select(t).where(t.c.id.in_(chosen)))
+            found = [_row_to_question(row) for row in result.mappings().all()]
+        rng.shuffle(found)
+        return found
 
     async def sample(
         self,

@@ -51,7 +51,8 @@ jobs:
     # A cold build (~11 min), unit tests (~6 min) and the RS XCUITest suite (~14 min, #180 track D) no longer fit in 30.
     # The xcode-27 preview image ran the whole job in 42–46 min, so 45 cut a green run off;
     # by 2026-11-15 green runs took 52–56 min and 60 cancelled one with no failing test.
-    timeout-minutes: 90
+    # By 2026-12-04 green runs took 79–88 min and 90 cancelled two with no failing test.
+    timeout-minutes: 120
 
     steps:
       - name: Checkout code

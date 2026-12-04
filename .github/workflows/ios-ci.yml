@@ -157,10 +157,10 @@ jobs:
       - name: Set up Python and virtualenv
         # ubuntu-24.04's system Python (3.12) is externally managed (PEP 668), so
         # `uv pip install --system` fails / resolves the wrong interpreter. Install
-        # 3.11 and put it in a project venv that the install + run steps both use.
+        # 3.13 and put it in a project venv that the install + run steps both use.
         run: |
-          uv python install 3.11
-          uv venv --python 3.11
+          uv python install 3.13
+          uv venv --python 3.13
 
       - name: Install backend dependencies
         run: |

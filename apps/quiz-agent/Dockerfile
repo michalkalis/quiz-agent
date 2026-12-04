@@ -8,7 +8,7 @@
 # (the old "Dockerfile drift" crash-loop). Base images are pinned by digest;
 # bump the digest deliberately (Dependabot proposes it monthly).
 
-FROM python:3.11.17-slim-trixie@sha256:e88e9763f943ec1834f992a4b51e0f24500486803e8bc534e5767af9ea65f6ce AS builder
+FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:0.12.24@sha256:3af4716e991d6956a41e573eab705d0ee08500cd829ed30293eb8472f372c65a /uv /bin/uv
 
@@ -30,7 +30,7 @@ COPY packages/shared packages/shared
 RUN uv pip install --system --no-deps --compile-bytecode ./packages/shared
 
 # Production stage
-FROM python:3.11.17-slim-trixie@sha256:e88e9763f943ec1834f992a4b51e0f24500486803e8bc534e5767af9ea65f6ce
+FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 # Install ffmpeg (required by pydub for audio processing)
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
@@ -39,7 +39,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -r
 # root only to hand the root-owned Fly volume (/data) to it, then drops to it.
 RUN useradd --system --uid 10001 --create-home --shell /usr/sbin/nologin app
 
-COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
+COPY --from=builder /usr/local/lib/python3.13/site-packages /usr/local/lib/python3.13/site-packages
 COPY --from=builder /usr/local/bin /usr/local/bin
 
 WORKDIR /app

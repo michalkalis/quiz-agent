@@ -33,7 +33,6 @@ Create Date: 2026-12-04
 
 import sqlalchemy as sa
 from alembic import op
-from sqlalchemy.dialects.postgresql import JSONB
 
 revision = "f238a5b1c2d3"
 down_revision = "d256a3c4e5f6"
@@ -174,16 +173,23 @@ def upgrade() -> None:
     # Fail fast instead of queueing every game read behind an ACCESS EXCLUSIVE
     # request that waits for a long transaction; the deploy can simply retry.
     op.execute("SET LOCAL lock_timeout = '5s'")
-    op.add_column("questions", sa.Column("approval_fingerprint", sa.String(64), nullable=True))
-    op.add_column("questions", sa.Column("approval_revoked", JSONB(), nullable=True))
-    op.add_column(
-        "question_translations",
-        sa.Column("approval_fingerprint", sa.String(64), nullable=True),
+    # Re-runnable: the DDL commits before the backfill, so a backfill failure
+    # leaves the schema in place with the revision unstamped; the retry must
+    # pass over what exists. The backfill only touches rows still NULL.
+    op.execute("ALTER TABLE questions ADD COLUMN IF NOT EXISTS approval_fingerprint VARCHAR(64)")
+    op.execute("ALTER TABLE questions ADD COLUMN IF NOT EXISTS approval_revoked JSONB")
+    op.execute(
+        "ALTER TABLE question_translations ADD COLUMN IF NOT EXISTS approval_fingerprint VARCHAR(64)"
     )
     op.execute(FINGERPRINT_FN)
     op.execute(QUESTIONS_FN)
     op.execute(TRANSLATIONS_FN)
+    op.execute("DROP TRIGGER IF EXISTS trg_questions_bind_approval_to_text ON questions")
     op.execute(QUESTIONS_TRIGGER)
+    op.execute(
+        "DROP TRIGGER IF EXISTS trg_question_translations_bind_approval_to_text "
+        "ON question_translations"
+    )
     op.execute(TRANSLATIONS_TRIGGER)
     # Commit the DDL (and its locks) before touching rows; each batch then
     # commits on its own and holds only the row locks of its 500 rows.

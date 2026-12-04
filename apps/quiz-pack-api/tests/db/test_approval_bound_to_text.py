@@ -265,3 +265,25 @@ async def test_backfill_demotes_nothing(engine) -> None:
         async with engine.begin() as conn:
             await conn.execute(text("DELETE FROM questions WHERE id IN (:a, :p)"),
                                {"a": approved, "p": pending})
+
+
+async def test_upgrade_is_rerunnable_from_half_applied_state(engine) -> None:
+    """WHY: the DDL commits before the backfill. If the backfill fails, the
+    schema is there but the revision is not stamped, and without re-runnable DDL
+    every later deploy dies on "column already exists". Simulate it: schema
+    present, revision unstamped, one approved row with its fingerprint lost."""
+    async with engine.begin() as conn:
+        qid = await _insert(conn, langs=("sk",))
+    try:
+        _alembic("stamp", "d256a3c4e5f6")  # schema stays, stamp goes back
+        _alembic("upgrade", REVISION)  # first re-run must not raise
+        _alembic("upgrade", REVISION)  # and a no-op rerun stays fine
+        async with engine.connect() as conn:
+            row = await _row(conn, qid)
+            assert row["review_status"] == "approved"
+            assert row["approval_fingerprint"] == approval_fingerprint(GATE, row)
+            assert await _translations(conn, qid) == {"sk": "approved"}
+    finally:
+        _alembic("upgrade", "head")
+        async with engine.begin() as conn:
+            await conn.execute(text("DELETE FROM questions WHERE id = :a"), {"a": qid})

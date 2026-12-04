@@ -1,0 +1,29 @@
+name: Deploy script test
+
+# #240 — quality program from the subscription: the Hetzner deploy script must
+# finish (or roll back) when the SSH connection drops mid-deploy.
+
+on:
+  pull_request:
+    paths:
+      - 'infra/hetzner/**'
+      - '.github/workflows/deploy-script-test.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'infra/hetzner/**'
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-ssh:
+    name: deploy-ssh.sh survives a dropped connection
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx pytest -q infra/hetzner/tests

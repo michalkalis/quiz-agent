@@ -90,7 +90,7 @@ enum SpokenPrompt: String, Sendable {
             }
         }
         return switch language {
-        case .slovak: "Hlasové odpovede zadarmo na tento mesiac sa minuli. Hraj ďalej písaním alebo klepnutím."
+        case .slovak: "Hlasové odpovede zadarmo na tento mesiac sa minuli. Hraj ďalej písaním alebo ťuknutím."
         case .czech: "Hlasové odpovědi zdarma na tento měsíc došly. Hraj dál psaním nebo klepnutím."
         case .ukrainian: "Безплатні голосові відповіді на цей місяць закінчилися. Грай далі й відповідай текстом або дотиком."
         case .english: "This month's free voice answers are used up. Keep playing by typing or tapping."
@@ -116,8 +116,10 @@ enum SpokenPrompt: String, Sendable {
     /// challenge the extra questions it earned today, then the offer naming
     /// the words the screen acts on. Every round end says it (score, recap,
     /// daily challenge). `bonusQuestions` is nil or 0 when nothing was earned.
+    /// `voiceOnly` (#256 voice-only limit): the reward is extra voice answers.
     static func setFinishedLine(
-        correct: Int, total: Int, bonusQuestions: Int? = nil, commands: [VoiceCommand], language: CommandLanguage
+        correct: Int, total: Int, bonusQuestions: Int? = nil, voiceOnly: Bool = false,
+        commands: [VoiceCommand], language: CommandLanguage
     ) -> String {
         let score = switch language {
         case .slovak: "Hotovo. Máš správne \(correct) z \(total) \(total == 1 ? "odpovede" : "odpovedí")."
@@ -125,7 +127,10 @@ enum SpokenPrompt: String, Sendable {
         case .ukrainian: "Готово. У тебе правильно \(correct) з \(total) \(total == 1 ? "відповіді" : "відповідей")."
         case .english: "Done. You got \(correct) out of \(total) right."
         }
-        let bonus = bonusQuestions.flatMap { $0 > 0 ? bonusSentence($0, language: language) : nil }
+        let bonus = bonusQuestions.flatMap { count -> String? in
+            guard count > 0 else { return nil }
+            return voiceOnly ? voiceBonusSentence(count, language: language) : bonusSentence(count, language: language)
+        }
         return [score, bonus, setEndQuestion(commands: commands, language: language)]
             .compactMap { $0 }.joined(separator: " ")
     }
@@ -163,6 +168,41 @@ enum SpokenPrompt: String, Sendable {
             return "У нагороду маєш сьогодні \(count) \(noun)."
         case .english:
             return "As a reward you get \(count) extra \(count == 1 ? "question" : "questions") today."
+        }
+    }
+
+    /// #256: "Za odmenu máš dnes 10 hlasových odpovedí navyše."
+    private static func voiceBonusSentence(_ count: Int, language: CommandLanguage) -> String {
+        switch language {
+        case .slovak:
+            let noun = switch count {
+            case 1: "hlasovú odpoveď"
+            case 2 ... 4: "hlasové odpovede"
+            default: "hlasových odpovedí"
+            }
+            return "Za odmenu máš dnes \(count) \(noun) navyše."
+        case .czech:
+            let noun = switch count {
+            case 1: "hlasovou odpověď"
+            case 2 ... 4: "hlasové odpovědi"
+            default: "hlasových odpovědí"
+            }
+            return "Za odměnu máš dnes \(count) \(noun) navíc."
+        case .ukrainian:
+            let lastTwo = count % 100
+            let last = count % 10
+            let noun = if (11 ... 14).contains(lastTwo) {
+                "додаткових голосових відповідей"
+            } else if last == 1 {
+                "додаткову голосову відповідь"
+            } else if (2 ... 4).contains(last) {
+                "додаткові голосові відповіді"
+            } else {
+                "додаткових голосових відповідей"
+            }
+            return "У нагороду маєш сьогодні \(count) \(noun)."
+        case .english:
+            return "As a reward you get \(count) extra \(count == 1 ? "voice answer" : "voice answers") today."
         }
     }
 

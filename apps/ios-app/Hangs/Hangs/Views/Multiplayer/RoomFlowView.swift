@@ -46,7 +46,7 @@ struct RoomFlowView: View {
         .alert(
             "No free questions left",
             isPresented: Binding(
-                get: { viewModel.quotaReached && viewModel.screen == .lobby },
+                get: { viewModel.showsQuotaReached && viewModel.screen == .lobby },
                 set: { if !$0 { viewModel.quotaReached = false } }
             )
         ) {

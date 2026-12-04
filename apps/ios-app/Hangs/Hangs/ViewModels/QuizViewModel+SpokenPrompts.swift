@@ -142,7 +142,8 @@ extension QuizViewModel {
             let bonus = isAudioMuted ? nil : await roundEndDailyBonus(daily)
             guard !Task.isCancelled, quizState == .finished else { return }
             await sayAtRoundEnd(SpokenPrompt.setFinishedLine(
-                correct: correct, total: total, bonusQuestions: bonus, commands: commands, language: language
+                correct: correct, total: total, bonusQuestions: bonus, voiceOnly: usesVoiceOnlyLimit,
+                commands: commands, language: language
             ))
             guard !Task.isCancelled, quizState == .finished else { return }
             if let quotaLimit { await showRoundEndPaywall(quotaLimit) }

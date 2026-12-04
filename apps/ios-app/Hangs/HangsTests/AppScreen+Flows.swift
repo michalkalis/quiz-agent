@@ -23,10 +23,11 @@ extension AppScreen {
         case .signInSigningIn: Self.signIn(.signingIn)
         case .signInFailed: Self.signIn(.failed)
         case .signInCredit: Self.signIn(.idle, purchase: .credit(questionCount: 100))
+        case .signInVoiceCredit: Self.signIn(.idle, purchase: .voiceCredit(voiceAnswers: 100))
         case .signInPack: Self.signIn(.idle, purchase: .customPack(name: "Harry Potter", questionCount: 30, colorKey: "order-1"))
         case .orderForm, .orderSummary, .orderPreparing, .orderReadyGenerating, .orderReady, .orderFailed, .orderStillPreparing:
             await makeOrder()
-        case .paywallPack, .paywallAllowanceSpent, .paywallOffline:
+        case .paywallPack, .paywallAllowanceSpent, .paywallOffline, .paywallVoiceOnly:
             await makePaywall()
         case .homeCredits, .homeSubscriber, .homeGrace, .homeExpired, .homePacks, .homeCategories:
             await makeHome()

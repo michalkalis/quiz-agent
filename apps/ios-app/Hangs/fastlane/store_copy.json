@@ -26,37 +26,45 @@
   "com.carquiz.unlimited.monthly": {
    "en-GB": [
     "Trubbo Plus",
-    "1,000 questions a month"
+    "1,000 voice answers a month"
    ],
    "en-US": [
     "Trubbo Plus",
-    "1,000 questions a month"
+    "1,000 voice answers a month"
    ],
    "sk": [
     "Trubbo Plus",
-    "1 000 otázok mesačne"
+    "1 000 hlasových odpovedí mesačne"
    ],
    "cs": [
     "Trubbo Plus",
-    "1 000 otázek měsíčně"
+    "1 000 hlasových odpovědí měsíčně"
+   ],
+   "uk": [
+    "Trubbo Plus",
+    "1 000 голосових відповідей на місяць"
    ]
   },
   "com.carquiz.pack.questions100": {
    "en-GB": [
-    "100 Question Pack",
-    "100 extra questions that never expire"
+    "Voice pack 100",
+    "100 voice answers that never expire"
    ],
    "en-US": [
-    "100 Question Pack",
-    "100 extra questions that never expire"
+    "Voice pack 100",
+    "100 voice answers that never expire"
    ],
    "sk": [
-    "Balík 100 otázok",
-    "100 otázok navyše, ktoré nikdy nevypršia"
+    "Hlasový balík 100",
+    "100 hlasových odpovedí, ktoré nikdy nevypršia"
    ],
    "cs": [
-    "Balíček 100 otázek",
-    "100 otázek navíc, které nikdy nevyprší"
+    "Hlasový balíček 100",
+    "100 hlasových odpovědí, které nikdy nevyprší"
+   ],
+   "uk": [
+    "Голосовий набір 100",
+    "100 голосових відповідей без терміну дії"
    ]
   },
   "pack_30": {

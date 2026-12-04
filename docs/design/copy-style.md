@@ -10,7 +10,7 @@ Source of truth for every text a player sees or hears: `Localizable.xcstrings`, 
 4. **Voice hints** quote the exact command words of that screen in the quiz language („Povedz „znova“ alebo novú odpoveď“); every quoted word must be a valid command, in all three languages at once.
 5. **No dashes as punctuation** (—, –, or a spaced -). Use a comma, period or colon. Hyphens inside words and number ranges are fine.
 6. **Counts use xcstrings plural variants** (sk/cs/uk one/few/many/other, en one/other). Never a single form such as „o %lld dní“ or "%lld questions".
-7. **Terms:** one quiz run is „kvíz“ (cs „kvíz“, en "quiz"), not „relácia“ / „hra“ / "session" / "game"; exception: login expiry „Relácia vypršala. Prihlás sa znova.“ Product name „Trubbo“, never the code name. One word per concept across screens; when two compete, the existing majority wins and the PR says so.
+7. **Terms:** one quiz run is „kvíz“ (cs „kvíz“, en "quiz"), not „relácia“ / „hra“ / "session" / "game"; exception: login expiry „Relácia vypršala. Prihlás sa znova.“ Product name „Trubbo“, never the code name. One word per concept across screens; when two compete, the existing majority wins and the PR says so. Tap in Slovak is always „ťuknúť“ („ťukni“, „ťuknutím“, „ťukne“), never „klepnúť“ (founder, 2026-12-04); Czech keeps „klepnout“.
 8. **Language integrity:** cs rows are real Czech, sk rows real Slovak, uk rows real Ukrainian, en natural English; all say the same thing.
 9. **Natural, short:** no literal calques from English; buttons fit on one line (about 16 characters), hint and pill lines about 45.
 10. **Spoken texts** (TTS) read naturally aloud: no symbols, abbreviations or quote marks the voice would pronounce.

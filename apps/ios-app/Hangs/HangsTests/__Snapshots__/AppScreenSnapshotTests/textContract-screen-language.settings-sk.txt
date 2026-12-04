@@ -2,7 +2,7 @@
 NASTAVENIA
 hlas
 Hlasové príkazy
-Ovládaj kvíz hlasom, bez klepania
+Ovládaj kvíz hlasom, bez ťukania
 
 Nápoveda príkazov
 Zobrazovať hlasové príkazy, ktoré môžeš povedať

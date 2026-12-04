@@ -1247,7 +1247,8 @@ offer, and closing the offer lands on the same question. The mic never opens.
 `question.textSubmit`.
 
 **Asserts:** the notice is on the first question and the state probe reads
-`askingQuestion` with no paywall; closing the paywall shows the notice again;
+`askingQuestion` with no paywall; the offer carries `paywall.unlimitedLine`
+(256.5d: it speaks in voice answers); closing the paywall shows the notice again;
 Answer opens `question.textField` and the probe stays `askingQuestion` (no
 mic); the typed answer reaches the result. App alive.
 

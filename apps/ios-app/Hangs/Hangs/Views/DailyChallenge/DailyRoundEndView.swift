@@ -97,7 +97,7 @@ struct DailyRoundEndView: View {
                     DailyMarkTiles(marks: content.marks, tileHeight: DailyMarkTiles.Metrics.roundEndTileHeight)
                         .accessibilityIdentifier("daily.tiles")
                     if let left = daily.bonusLeft {
-                        DailyRewardLine(left: left)
+                        DailyRewardLine(left: left, voiceOnly: viewModel.usesVoiceOnlyLimit)
                             .accessibilityIdentifier("daily.bonusLeft")
                     }
                     if let comparison = content.comparison {

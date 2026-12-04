@@ -456,7 +456,8 @@ final class AppState: ObservableObject {
             packsEnabled: { [appConfig] in appConfig.sharedQuizEnabled },
             extraCategories: { [quiz] in quiz.extraCatalog },
             pendingLeaves: pendingRoomLeaves,
-            silence: silenceDetectionService
+            silence: silenceDetectionService,
+            usesVoiceOnlyLimit: { [quiz] in quiz.usesVoiceOnlyLimit }
         )
     }
 

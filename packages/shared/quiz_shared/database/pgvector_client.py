@@ -728,8 +728,7 @@ class PgvectorQuestionStore:
             .where(text(_LIVE_CORPUS_SQL))
             .where(
                 text(
-                    "COALESCE(language, 'en') = :language "
-                    "AND answer_key = :answer_key"
+                    "COALESCE(language, 'en') = :language AND answer_key = :answer_key"
                 ).bindparams(language=language, answer_key=answer_key)
             )
             .limit(limit)

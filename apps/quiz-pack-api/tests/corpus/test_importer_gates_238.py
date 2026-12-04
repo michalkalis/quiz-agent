@@ -1,4 +1,4 @@
-"""Importer: gates-v2 is the single path to `approved` (#238 — question QA gates, F6).
+"""Importer: gates-v2 is the importer's only path to `approved` (#238 — question QA gates, F6).
 
 WHY: three of the 18 prod defects were imported with `--review-status
 approved`, which stamped every row approved without reading it. Founder
@@ -28,18 +28,27 @@ def captured(monkeypatch: pytest.MonkeyPatch) -> list[dict]:
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
     monkeypatch.setattr(lib, "OpenAI", lambda: object())
     monkeypatch.setattr(
-        lib, "_embed_batch", lambda client, texts: [[0.1] * lib.EMBEDDING_DIM for _ in texts]
+        lib,
+        "_embed_batch",
+        lambda client, texts: [[0.1] * lib.EMBEDDING_DIM for _ in texts],
     )
     rows: list[dict] = []
     real = lib._row_to_insert_dict
-    monkeypatch.setattr(lib, "_row_to_insert_dict", lambda row: rows.append(real(row)) or rows[-1])
+    monkeypatch.setattr(
+        lib, "_row_to_insert_dict", lambda row: rows.append(real(row)) or rows[-1]
+    )
     return rows
 
 
-async def _run(rows, status=lib.AUTO_REVIEW_STATUS, gates=None, engine=None, execute=True):
+async def _run(
+    rows, status=lib.AUTO_REVIEW_STATUS, gates=None, engine=None, execute=True
+):
     return await lib.import_questions(
-        lib.parse_questions(rows, status), database_url_or_engine=engine,
-        review_status=status, execute=execute, qa_gates=gates,
+        lib.parse_questions(rows, status),
+        database_url_or_engine=engine,
+        review_status=status,
+        execute=execute,
+        qa_gates=gates,
     )
 
 
@@ -49,7 +58,9 @@ async def test_forced_approved_cannot_bypass_a_failing_gate(
     """The old bypass, replayed: forced `approved` on a row the fact-check
     holds must land pending with the gate's reason, not approved."""
     gates = StubGates(hold={_id("q1"): "factcheck_fail"})
-    result = await _run([_clean("q1", reviewed_by="michal")], "approved", gates, fake_db)
+    result = await _run(
+        [_clean("q1", reviewed_by="michal")], "approved", gates, fake_db
+    )
 
     assert result.statuses[_id("q1")] == "pending_review"
     assert result.pending_reasons[_id("q1")] == "gates_v2=factcheck_fail"
@@ -102,7 +113,9 @@ async def test_each_gate_hold_lands_pending_with_its_reason(
     fake_db: _FakeEngine, captured: list[dict], reason: str
 ) -> None:
     gates = StubGates(hold={_id("bad"): reason})
-    result = await _run([_clean("bad", language="sk"), _clean("good")], gates=gates, engine=fake_db)
+    result = await _run(
+        [_clean("bad", language="sk"), _clean("good")], gates=gates, engine=fake_db
+    )
 
     assert result.statuses == {_id("bad"): "pending_review", _id("good"): "approved"}
     assert result.pending_reasons == {_id("bad"): f"gates_v2={reason}"}
@@ -126,6 +139,7 @@ async def test_rows_already_in_the_corpus_are_not_rechecked_or_written(
 ) -> None:
     """Existing approved questions are not touched (founder: the re-check of
     the pool is a separate, approved-budget step)."""
+
     async def _one_exists(session, ids):
         return {_id("old")}
 
@@ -145,7 +159,26 @@ async def test_dry_run_runs_no_gate_and_approves_nothing(fake_db: _FakeEngine) -
     assert result.pending_reasons == {_id("a"): lib.GATES_NOT_RUN}
 
 
-async def test_quarantine_status_runs_no_gate(fake_db: _FakeEngine, captured: list[dict]) -> None:
+async def test_quarantine_status_runs_no_gate(
+    fake_db: _FakeEngine, captured: list[dict]
+) -> None:
     gates = StubGates()
     result = await _run([_clean("a")], "pending_review", gates, fake_db)
     assert gates.seen == [] and result.statuses[_id("a")] == "pending_review"
+
+
+async def test_embedding_failure_means_no_paid_gate_call(
+    fake_db: _FakeEngine, captured: list[dict], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Paid fact-checks must not be spent on a run that then dies on the
+    embedding: everything that can fail cheaply runs before the gates."""
+
+    def boom(client, texts):
+        raise RuntimeError("embedding API down")
+
+    monkeypatch.setattr(lib, "_embed_batch", boom)
+    gates = StubGates()
+    with pytest.raises(RuntimeError, match="embedding API down"):
+        await _run([_clean("q1")], gates=gates, engine=fake_db)
+    assert gates.seen == []
+    assert captured == []

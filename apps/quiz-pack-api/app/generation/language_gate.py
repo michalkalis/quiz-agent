@@ -168,4 +168,7 @@ class LanguageGate:
         """Verdict per row; ``english[i]`` is the parent of a translated row."""
         found = await self.model_findings(rows)
         parents = english or [None] * len(rows)
-        return [combine(r, f, e) for r, f, e in zip(rows, found, parents)]
+        verdicts = [combine(r, f, e) for r, f, e in zip(rows, found, parents)]
+        for v in verdicts:
+            v.model = self.model  # the model that judged, not the role default
+        return verdicts

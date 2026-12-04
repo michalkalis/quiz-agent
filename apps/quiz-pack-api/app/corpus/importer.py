@@ -172,9 +172,12 @@ def _mark_candidates(
         tf_excess = tf_imbalance_excess_ids(questions)
     reasons: dict[str, int] = {}
     for q in questions:
-        reason = machine_approval_block_reason(
-            q, tf_excess, require_pipeline_evidence=not human_request
-        ) or GATES_NOT_RUN
+        reason = (
+            machine_approval_block_reason(
+                q, tf_excess, require_pipeline_evidence=not human_request
+            )
+            or GATES_NOT_RUN
+        )
         q.review_status = "pending_review"
         reasons[reason] = reasons.get(reason, 0) + 1
         if per_question is not None:
@@ -281,7 +284,7 @@ _MAX_QUERY_PARAMS = 32767
 
 def _batched(items: Sequence, size: int) -> Iterable[Sequence]:
     for i in range(0, len(items), size):
-        yield items[i:i + size]
+        yield items[i : i + size]
 
 
 def _embed_batch(client: OpenAI, texts: list[str]) -> list[list[float]]:
@@ -325,9 +328,11 @@ def _embed_questions(needs_embedding: list[Question], batch_size: int) -> None:
         vectors = _embed_batch(
             client,
             [q.question for q in batch]
-            + [qa_text(q.question, q.correct_answer, q.possible_answers) for q in batch],
+            + [
+                qa_text(q.question, q.correct_answer, q.possible_answers) for q in batch
+            ],
         )
-        q_vectors, qa_vectors = vectors[: len(batch)], vectors[len(batch):]
+        q_vectors, qa_vectors = vectors[: len(batch)], vectors[len(batch) :]
         for q, vec, qa_vec in zip(batch, q_vectors, qa_vectors):
             if q.embedding is None:
                 q.embedding = list(vec)
@@ -377,10 +382,12 @@ async def _run_gates(
     gates: QaGates | None,
     async_engine: AsyncEngine,
 ) -> None:
-    """#238 F6: the single path to ``approved``. Gates-v2 runs on the new
+    """#238 F6: the importer's path to ``approved``. Gates-v2 runs on the new
     candidates; a pass is approved and stamped with the time its own check
     finished, anything else stays ``pending_review`` with the gate's reason."""
-    candidates = [q for q in to_insert if result.pending_reasons.get(q.id) == GATES_NOT_RUN]
+    candidates = [
+        q for q in to_insert if result.pending_reasons.get(q.id) == GATES_NOT_RUN
+    ]
     if candidates:
         gates = gates or QaGates(FactCheckBudget(async_engine))
         outcomes = await gates.check(candidates)
@@ -488,15 +495,14 @@ async def import_questions(
                     apply_rewrite(q, "import") for q in to_insert
                 )
                 needs_embedding = [
-                    q for q in to_insert
+                    q
+                    for q in to_insert
                     if q.embedding is None or q.embedding_qa is None
                 ]
-        if review_status in _GATED_STATUSES:
-            _redecide_uk_rows(
-                prepared, to_insert, result, review_status == APPROVAL_REQUEST_STATUS
-            )
-            await _run_gates(to_insert, result, qa_gates, async_engine)
-
+        # #238 F6: everything that can fail without a paid gate call (embedding,
+        # local-scope label) runs first; the gates only add evidence in
+        # generation_metadata (the text that is embedded is the text that is
+        # stored), so the paid checks sit right before the insert.
         if needs_embedding:
             if not os.getenv("OPENAI_API_KEY"):
                 raise EmbeddingKeyMissing(
@@ -514,6 +520,12 @@ async def import_questions(
             if unlabelled:
                 labeller = local_scope_classifier or LocalScopeClassifier()
                 result.local_scope_labelled = await labeller.label(unlabelled)
+
+        if review_status in _GATED_STATUSES:
+            _redecide_uk_rows(
+                prepared, to_insert, result, review_status == APPROVAL_REQUEST_STATUS
+            )
+            await _run_gates(to_insert, result, qa_gates, async_engine)
 
         rows = [_row_to_insert_dict(question_to_row(q)) for q in to_insert]
         if rows:

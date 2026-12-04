@@ -92,7 +92,9 @@ def test_cli_default_review_status_is_auto(monkeypatch, tmp_path: Path) -> None:
         return 0
 
     monkeypatch.setattr(importer, "_run", _fake_run)
-    monkeypatch.setattr(sys, "argv", ["import_questions_json.py", "--json-path", str(path)])
+    monkeypatch.setattr(
+        sys, "argv", ["import_questions_json.py", "--json-path", str(path)]
+    )
 
     assert importer.main() == 0
     assert captured["review_status"] == AUTO_REVIEW_STATUS
@@ -121,7 +123,7 @@ def _clean_row(qid: str = "q_auto", **overrides) -> dict:
 
 
 def test_clean_english_row_is_only_a_candidate_before_gates_v2(tmp_path: Path) -> None:
-    """#238 F6 (single path to approved): a row the #177 predicate finds clean
+    """#238 F6 (importer path to approved): a row the #177 predicate finds clean
     still never reached a fact-check of its explanation or its source, so the
     parse/prepare step alone must not approve it. It waits, marked as a
     gates-v2 candidate, and carries no machine marker yet."""
@@ -176,8 +178,11 @@ def test_forced_approved_is_a_gated_request_not_a_stamp(tmp_path: Path) -> None:
     pending until gates-v2 passes, and the founder's rating is kept as the
     request, not as `reviewed_by` on an unchecked row."""
     row = _row("q_founder")  # hand-curated: no pipeline record at all
-    row.update(language="sk", source_url="https://sk.wikipedia.org/wiki/Slon",
-               reviewed_by="michal")
+    row.update(
+        language="sk",
+        source_url="https://sk.wikipedia.org/wiki/Slon",
+        reviewed_by="michal",
+    )
     stats: dict = {}
 
     (q,) = _load_questions([_write(tmp_path, [row])], "approved", stats)

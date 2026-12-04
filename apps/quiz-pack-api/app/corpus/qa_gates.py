@@ -38,7 +38,7 @@ from app.scoring.machine_approval import GATE_VERSION
 from app.verification import whole_question_check as wq
 from app.verification.fact_verifier import FactVerifier
 from app.verification.source_fetch import FetchedSource, fetch_source
-from app.verification.source_quality import classify_source
+from app.verification.source_quality import SourceQuality, classify_source
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +46,11 @@ logger = logging.getLogger(__name__)
 # Pinned here on purpose: neither `LLM_ROLE_FACTCHECK` nor a session gateway
 # may change what decides an approval. A change needs eval data + the founder.
 PINNED_FACTCHECK_MODEL = "gpt-5-mini"
+# The language gate's verdict decides approval too: the model the eval measured
+# (#238 step 4, session:claude-opus-5-5) is pinned; `LLM_ROLE_NATURALNESS` can
+# no longer swap it. The gateway stays free (session = no API cost).
+PINNED_LANGUAGE_MODEL = "claude-opus-5-5"
+LANGUAGE_BATCH = 10  # the eval validated batches of 10
 APPROVAL_CONFIDENCE_BAR = 0.9
 BUDGET_REACHED = "monthly budget reached"
 GATES_KEY = "gates_v2"
@@ -61,6 +66,23 @@ class PinnedFactVerifier(FactVerifier):
         # #238 root cause: session runs silently mapped the fact-check to
         # session:sonnet (5/7 recall vs 7/7). The gate never takes that route.
         return None
+
+
+class PinnedLanguageGate(LanguageGate):
+    """The evaluated model for the approval path; other users of the
+    naturalness role are untouched."""
+
+    def __init__(self) -> None:
+        super().__init__(PINNED_LANGUAGE_MODEL)
+
+
+def _quality(url: str) -> SourceQuality:
+    """`classify_source` that never raises: an unparsable URL (urlsplit raises
+    ValueError, e.g. `http://[::1`) has no usable host, so it counts as banned."""
+    try:
+        return classify_source(url)
+    except ValueError:
+        return SourceQuality("banned", "no_host")
 
 
 @dataclass
@@ -102,7 +124,7 @@ class QaGates:
         self._budget = budget
         self._fetch = fetch
         self._verifier = verifier or PinnedFactVerifier()
-        self._language_gate = language_gate or LanguageGate()
+        self._language_gate = language_gate or PinnedLanguageGate()
         self._clock = clock
         self.cost_cents = 0.0
         self.budget_reached = 0
@@ -115,9 +137,10 @@ class QaGates:
         decided: dict[str, datetime] = {}
 
         for q in questions:
-            quality = classify_source(q.source_url or "")
+            quality = _quality(q.source_url or "")
             records[q.id]["source_quality"] = {
-                "verdict": quality.verdict, "kind": quality.kind,
+                "verdict": quality.verdict,
+                "kind": quality.kind,
                 "list_version": quality.list_version,
             }
             if quality.banned:
@@ -125,15 +148,18 @@ class QaGates:
                 decided[q.id] = self._clock()
 
         lang_rows = [
-            q for q in questions
+            q
+            for q in questions
             if q.id not in failed and q.language in text_hygiene.LANGUAGES
         ]
         if lang_rows:
             verdicts = await self._language(lang_rows)
             for q, verdict in zip(lang_rows, verdicts):
                 records[q.id]["language"] = {
-                    "status": verdict.status, "findings": verdict.findings,
-                    "model": verdict.model, "version": verdict.version,
+                    "status": verdict.status,
+                    "findings": verdict.findings,
+                    "model": verdict.model,
+                    "version": verdict.version,
                 }
                 if not verdict.passed:
                     failed[q.id] = f"language_{verdict.status}"
@@ -155,15 +181,26 @@ class QaGates:
             checked_at = decided.get(q.id) or self._clock()
             record["checked_at"] = checked_at.isoformat()
             _store(q, record)
-            outcomes[q.id] = GateOutcome(reason is None, checked_at, record["reasons"], record)
+            outcomes[q.id] = GateOutcome(
+                reason is None, checked_at, record["reasons"], record
+            )
         return outcomes
 
     async def _language(self, rows: list[Question]):
-        try:
-            return await self._language_gate.check([_row(q) for q in rows])
-        except Exception:  # LanguageGate never raises; belt and braces
-            logger.exception("gates-v2: language gate failed")
-            return [LanguageVerdict(UNCHECKED) for _ in rows]
+        """Batches of 10 (as evaluated); a failed batch only leaves its own
+        rows `unchecked`."""
+        verdicts: list[LanguageVerdict] = []
+        for i in range(0, len(rows), LANGUAGE_BATCH):
+            chunk = rows[i : i + LANGUAGE_BATCH]
+            try:
+                got = await self._language_gate.check([_row(q) for q in chunk])
+                if len(got) != len(chunk):
+                    raise ValueError(f"{len(got)} verdicts for {len(chunk)} rows")
+            except Exception:  # LanguageGate never raises; belt and braces
+                logger.exception("gates-v2: language gate failed")
+                got = [LanguageVerdict(UNCHECKED) for _ in chunk]
+            verdicts += got
+        return verdicts
 
     async def _fact_check(self, q: Question, record: dict) -> str | None:
         """Fetch the source and fact-check the whole question within budget."""
@@ -171,7 +208,10 @@ class QaGates:
             reservation = await self._budget.reserve(q.id, PINNED_FACTCHECK_MODEL)
         except Exception:  # no counter, no paid call
             logger.exception("gates-v2: spend counter unavailable; fact-check skipped")
-            record["fact_check"] = {"verdict": wq.UNCHECKED, "hold_reasons": ["spend counter unavailable"]}
+            record["fact_check"] = {
+                "verdict": wq.UNCHECKED,
+                "hold_reasons": ["spend counter unavailable"],
+            }
             return "factcheck_unchecked:spend counter unavailable"
         if reservation is None:
             if not self.budget_reached:
@@ -182,7 +222,10 @@ class QaGates:
                     self._budget.cap_cents / 100,
                 )
             self.budget_reached += 1
-            record["fact_check"] = {"verdict": wq.UNCHECKED, "hold_reasons": [BUDGET_REACHED]}
+            record["fact_check"] = {
+                "verdict": wq.UNCHECKED,
+                "hold_reasons": [BUDGET_REACHED],
+            }
             return f"factcheck_unchecked:{BUDGET_REACHED}"
 
         cost = self._budget.estimate_cents  # kept if the check blows up
@@ -192,31 +235,48 @@ class QaGates:
                 _row(q), source, self._verifier, bar=APPROVAL_CONFIDENCE_BAR
             )
             cost = result.cost_cents
+            # OpenAI may have billed a call that failed, timed out or came back
+            # without usage (cost 0): never settle such a call to 0.
+            called = "fact-check model not configured" not in result.hold_reasons
+            if called and (result.verdict == wq.UNCHECKED or cost <= 0):
+                cost = max(cost, self._budget.estimate_cents)
         except Exception:  # never raises; a crash holds the row
             logger.exception("gates-v2: fact-check crashed for %s", q.id)
-            record["fact_check"] = {"verdict": wq.UNCHECKED, "hold_reasons": ["fact-check error"]}
+            record["fact_check"] = {
+                "verdict": wq.UNCHECKED,
+                "hold_reasons": ["fact-check error"],
+            }
             return "factcheck_unchecked:error"
         finally:
             self.cost_cents += cost
             try:
                 await self._budget.settle(reservation, cost)
             except Exception:  # the estimate stays counted
-                logger.exception("gates-v2: could not settle reservation %s", reservation)
+                logger.exception(
+                    "gates-v2: could not settle reservation %s", reservation
+                )
 
         record["source_fetch"] = {
-            "status": source.status, "reason": source.reason, "revid": source.revid,
-            "content_hash": source.content_hash, "fetched_at": source.fetched_at,
+            "status": source.status,
+            "reason": source.reason,
+            "revid": source.revid,
+            "content_hash": source.content_hash,
+            "fetched_at": source.fetched_at,
         }
         record["fact_check"] = {
-            "verdict": result.verdict, "model": PINNED_FACTCHECK_MODEL,
-            "confidence": result.confidence, "findings": result.findings,
-            "hold_reasons": result.hold_reasons, "excerpt_found": result.excerpt_found,
+            "verdict": result.verdict,
+            "model": PINNED_FACTCHECK_MODEL,
+            "confidence": result.confidence,
+            "findings": result.findings,
+            "hold_reasons": result.hold_reasons,
+            "excerpt_found": result.excerpt_found,
             "replacement_source_url": result.replacement_source_url,
-            "source_status": result.source_status, "cost_cents": result.cost_cents,
+            "source_status": result.source_status,
+            "cost_cents": result.cost_cents,
         }
         if result.verdict != wq.PASS:
             return f"factcheck_{result.verdict}"
         replacement = result.replacement_source_url
-        if replacement and classify_source(replacement).banned:
+        if replacement and _quality(replacement).banned:
             return "factcheck_hold:replacement_source_banned"
         return None

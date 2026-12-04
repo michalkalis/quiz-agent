@@ -1,4 +1,4 @@
-"""gates-v2 runner (#238 — question QA gates, F6: single path to approved).
+"""gates-v2 runner (#238 — question QA gates, F6: importer path to approved).
 
 WHY: `approved` serves to every player, App Store included. Prod shipped
 approved questions with false explanations, forum sources and broken Slovak
@@ -30,17 +30,31 @@ CLOCK = datetime(2026, 12, 4, 12, 0, tzinfo=UTC)
 
 
 def _q(qid: str = "q1", language: str = "en", source_url: str = WIKI, **kw) -> Question:
-    return Question.model_validate({
-        "id": qid, "question": "Which planet spins fastest?", "correct_answer": "Jupiter",
-        "explanation": "Jupiter turns once in under ten hours.", "topic": "Space",
-        "category": "science-nature", "difficulty": "medium", "language": language,
-        "source_url": source_url, **kw,
-    })
+    return Question.model_validate(
+        {
+            "id": qid,
+            "question": "Which planet spins fastest?",
+            "correct_answer": "Jupiter",
+            "explanation": "Jupiter turns once in under ten hours.",
+            "topic": "Space",
+            "category": "science-nature",
+            "difficulty": "medium",
+            "language": language,
+            "source_url": source_url,
+            **kw,
+        }
+    )
 
 
 def _reply(status: str = "supported", confidence: float = 0.95, **extra) -> str:
-    claims = [{"field": "explanation", "claim": "Jupiter turns in under 10 h",
-               "kind": "checkable", "status": status}]
+    claims = [
+        {
+            "field": "explanation",
+            "claim": "Jupiter turns in under 10 h",
+            "kind": "checkable",
+            "status": status,
+        }
+    ]
     return "verdict follows\n" + json.dumps(
         {"claims": claims, "answer_correct": True, "confidence": confidence, **extra}
     )
@@ -102,8 +116,11 @@ async def _dead_fetch(url: str) -> FetchedSource:
 
 def _gates(verifier=None, budget=None, language=None, fetch=_ok_fetch) -> gates.QaGates:
     return gates.QaGates(
-        budget or MemBudget(), fetch=fetch, verifier=verifier or ReplyVerifier(_reply()),
-        language_gate=language or FixedLanguage(), clock=lambda: CLOCK,
+        budget or MemBudget(),
+        fetch=fetch,
+        verifier=verifier or ReplyVerifier(_reply()),
+        language_gate=language or FixedLanguage(),
+        clock=lambda: CLOCK,
     )
 
 
@@ -124,7 +141,11 @@ async def test_clean_row_passes_and_keeps_its_evidence() -> None:
 async def test_banned_source_holds_without_any_paid_call() -> None:
     verifier = ReplyVerifier(_reply())
     budget = MemBudget()
-    out = (await _gates(verifier, budget).check([_q(source_url="https://www.reddit.com/r/x")]))["q1"]
+    out = (
+        await _gates(verifier, budget).check(
+            [_q(source_url="https://www.reddit.com/r/x")]
+        )
+    )["q1"]
     assert not out.passed and out.reasons[0].startswith("source_banned:")
     assert verifier.calls == 0 and budget.rows == {}
 
@@ -176,10 +197,14 @@ async def test_dead_source_passes_only_by_the_documented_rule() -> None:
     good = _reply(replacement_source_url="https://www.britannica.com/place/Jupiter")
     banned = _reply(replacement_source_url="https://www.reddit.com/r/space")
     q = _q()
-    assert (await _gates(ReplyVerifier(good), fetch=_dead_fetch).check([q]))["q1"].passed
+    assert (await _gates(ReplyVerifier(good), fetch=_dead_fetch).check([q]))[
+        "q1"
+    ].passed
     fc = q.generation_metadata.extra[gates.GATES_KEY]["fact_check"]
     assert fc["replacement_source_url"].startswith("https://www.britannica.com")
-    held = (await _gates(ReplyVerifier(_reply()), fetch=_dead_fetch).check([_q()]))["q1"]
+    held = (await _gates(ReplyVerifier(_reply()), fetch=_dead_fetch).check([_q()]))[
+        "q1"
+    ]
     assert held.reasons == ["factcheck_hold"]
     held = (await _gates(ReplyVerifier(banned), fetch=_dead_fetch).check([_q()]))["q1"]
     assert held.reasons == ["factcheck_hold:replacement_source_banned"]
@@ -222,14 +247,99 @@ async def test_crash_mid_check_keeps_the_estimate_counted() -> None:
     assert budget.rows == {1: budget.estimate_cents}
 
 
-def test_fact_check_model_is_pinned_and_never_takes_the_session_route(monkeypatch) -> None:
+@pytest.mark.parametrize("reply", [None, "no json at all"])
+async def test_failed_or_unreadable_call_is_settled_to_the_estimate_not_zero(
+    reply,
+) -> None:
+    """OpenAI may bill a call that timed out or came back without usage; the
+    cap must never under-count it as 0 (cost 0 is what the verifier returns)."""
+    budget = MemBudget()
+    gate = _gates(ReplyVerifier(reply, reply, cost=0.0), budget)
+    out = (await gate.check([_q()]))["q1"]
+    assert not out.passed
+    assert budget.rows == {1: budget.estimate_cents}
+    assert gate.cost_cents == budget.estimate_cents
+
+
+async def test_passing_call_with_missing_usage_is_still_counted_at_the_estimate() -> (
+    None
+):
+    budget = MemBudget()
+    out = (await _gates(ReplyVerifier(_reply(), cost=0.0), budget).check([_q()]))["q1"]
+    assert out.passed and budget.rows == {1: budget.estimate_cents}
+
+
+async def test_measured_cost_above_the_estimate_is_kept() -> None:
+    budget = MemBudget()
+    await _gates(ReplyVerifier(_reply(), cost=25.0), budget).check([_q()])
+    assert budget.rows == {1: 25.0}
+
+
+async def test_language_gate_runs_in_batches_of_ten_and_a_failed_batch_only_hits_its_rows() -> (
+    None
+):
+    """The eval validated batches of 10; one bad batch must not make all
+    sk/cs rows unchecked."""
+
+    class Flaky:
+        def __init__(self) -> None:
+            self.sizes: list[int] = []
+
+        async def check(self, rows):
+            self.sizes.append(len(rows))
+            if len(self.sizes) == 2:
+                raise RuntimeError("model down")
+            return [LanguageVerdict(PASS) for _ in rows]
+
+    flaky = Flaky()
+    qs = [_q(f"q{i}", language="sk") for i in range(23)]
+    outs = await _gates(ReplyVerifier(*[_reply()] * 13), language=flaky).check(qs)
+    assert flaky.sizes == [10, 10, 3]
+    held = {k for k, o in outs.items() if o.reasons == ["language_unchecked"]}
+    assert held == {f"q{i}" for i in range(10, 20)}
+    assert all(outs[f"q{i}"].passed for i in [*range(10), 20, 21, 22])
+
+
+@pytest.mark.parametrize("url", ["http://[::1", "https://[bad/page"])
+async def test_unparsable_source_url_holds_the_row_and_the_batch_continues(url) -> None:
+    """urlsplit raises ValueError on these; one bad URL must not abort the import."""
+    verifier = ReplyVerifier(_reply())
+    outs = await _gates(verifier).check([_q("bad", source_url=url), _q("good")])
+    assert outs["bad"].reasons == ["source_banned:no_host"]
+    assert outs["good"].passed and verifier.calls == 1
+
+
+async def test_unparsable_replacement_source_holds() -> None:
+    reply = _reply(replacement_source_url="http://[::1")
+    out = (await _gates(ReplyVerifier(reply), fetch=_dead_fetch).check([_q()]))["q1"]
+    assert not out.passed
+
+
+def test_language_gate_model_is_pinned_against_the_naturalness_role(
+    monkeypatch,
+) -> None:
+    """The verdict decides approval: LLM_ROLE_NATURALNESS must not swap the
+    evaluated model. The gateway (session = free) is not pinned."""
+    from quiz_shared.llm import factory
+
+    monkeypatch.setattr(factory, "NATURALNESS", "some-other-model")
+    gate = gates.PinnedLanguageGate()
+    assert gate.model == "claude-opus-5-5" == gates.PINNED_LANGUAGE_MODEL
+    assert gates.QaGates(MemBudget())._language_gate.model == "claude-opus-5-5"
+
+
+def test_fact_check_model_is_pinned_and_never_takes_the_session_route(
+    monkeypatch,
+) -> None:
     """#238 root cause: session runs mapped gpt-5-mini to session:sonnet
     (5/7 vs 7/7 recall). The gate's verifier ignores both the role override
     and the session gateway."""
     from quiz_shared.llm import factory
 
     monkeypatch.setattr(factory, "resolve_model", lambda m: "session:sonnet")
-    assert FactVerifier("gpt-5-mini")._session_model() == "session:sonnet"  # the old hole
+    assert (
+        FactVerifier("gpt-5-mini")._session_model() == "session:sonnet"
+    )  # the old hole
     pinned = gates.PinnedFactVerifier()
     assert pinned._model == "gpt-5-mini"
     assert pinned._session_model() is None
@@ -252,8 +362,11 @@ def _caught_offline(case: dict) -> bool:
 
 
 _CAUGHT = [
-    c for c in reg.CASES
-    if c["kind"] != "control" and c["case"] not in reg.STEP3_MISSED_CASES and _caught_offline(c)
+    c
+    for c in reg.CASES
+    if c["kind"] != "control"
+    and c["case"] not in reg.STEP3_MISSED_CASES
+    and _caught_offline(c)
 ]
 
 
@@ -280,7 +393,12 @@ async def test_caught_regression_case_never_reaches_approved(case: dict) -> None
     q = Question.model_validate(
         {"topic": "t", "category": "general", "difficulty": "medium", **raw}
     )
-    g = gates.QaGates(MemBudget(), fetch=fetch, verifier=ReplyVerifier(reply),
-                      language_gate=ReplayLanguage(), clock=lambda: CLOCK)
+    g = gates.QaGates(
+        MemBudget(),
+        fetch=fetch,
+        verifier=ReplyVerifier(reply),
+        language_gate=ReplayLanguage(),
+        clock=lambda: CLOCK,
+    )
     out = (await g.check([q]))[q.id]
     assert not out.passed, f"{case['case']}: {case['finding']}"

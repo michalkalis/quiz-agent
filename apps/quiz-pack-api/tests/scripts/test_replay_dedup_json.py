@@ -27,7 +27,7 @@ class _FakeStore:
         self.calls = 0
 
     async def find_duplicates(
-        self, question_text: str, threshold: float = 0.85
+        self, question_text: str, threshold: float = 0.85, **_: object
     ) -> list[tuple[Question, float]]:
         self.calls += 1
         return [(q, s) for q, s in self._canned.get(question_text, []) if s >= threshold]

@@ -194,8 +194,14 @@ class DedupStage:
         grayzone_judge: GrayZoneJudge | None = None,
         in_pack_cosine: bool = False,
         in_pack_judge: GrayZoneJudge | None = None,
+        corpus_scope: bool = False,
     ) -> None:
         self._store = question_store
+        # #229 — vector search and duplicate check audit, fix 4 (corpus runs
+        # only; customer orders keep the unscoped query): compare a candidate
+        # only with live rows of its own language, so a Czech candidate is
+        # never dropped for its Slovak twin.
+        self._corpus_scope = corpus_scope
         # Customer orders only (worker, `--customer-order`): see module doc.
         self._in_pack_judge = in_pack_judge
         if in_pack_judge is not None and not hasattr(question_store, "embed"):
@@ -246,6 +252,12 @@ class DedupStage:
 
     # Per-candidate thresholds (D6): resolved by the candidate's category at
     # check time; a category without a profile gets the constructor scalar.
+    def _scope(self, q: Question) -> dict[str, Any]:
+        """Extra ``find_duplicates`` arguments for the corpus scope (none off)."""
+        if not self._corpus_scope:
+            return {}
+        return {"language": q.language or "en", "live_only": True}
+
     def _cosine_for(self, q: Question) -> float:
         return self._strictness.cosine_for(q.category, self._cosine_threshold)
 
@@ -575,16 +587,25 @@ class DedupStage:
         """Question-only corpus check → (drop reason or None, nearest pair).
 
         Without a gray-zone judge this is exactly the legacy
-        ``_is_cosine_duplicate`` call. With one, the store is asked down to
+        ``_cosine_match`` call. With one, the store is asked down to
         ``GRAYZONE_LOW`` so the nearest below-threshold match is visible; only
         the single nearest gray-zone pair is judged (one call per candidate).
         ``embedding`` (in-pack check on) is handed to the store so the text is
         not embedded twice.
         """
         reuse = {"query_embedding": embedding} if embedding is not None else {}
+        reuse.update(self._scope(question))
         if self._grayzone_judge is None:
-            is_dup = await self._is_cosine_duplicate(question, threshold, reuse)
-            return ("cosine" if is_dup else None), None
+            match = await self._cosine_match(question, threshold, reuse)
+            if match is None:
+                return None, None
+            logger.info(
+                "DedupStage cosine dropped id=%s (%.3f vs corpus id=%s)",
+                question.id,
+                match[1],
+                match[0].id,
+            )
+            return "cosine", match
         try:
             matches = await self._store.find_duplicates(
                 question.question, threshold=GRAYZONE_LOW, **reuse
@@ -601,6 +622,12 @@ class DedupStage:
             return None, None
         nearest = others[0]
         if nearest[1] >= threshold:
+            logger.info(
+                "DedupStage cosine dropped id=%s (%.3f vs corpus id=%s)",
+                question.id,
+                nearest[1],
+                nearest[0].id,
+            )
             return "cosine", nearest
         if nearest[1] >= GRAYZONE_LOW:
             same = await self._grayzone_judge.same_fact(
@@ -616,12 +643,12 @@ class DedupStage:
                 return "grayzone_judge", nearest
         return None, nearest
 
-    async def _is_cosine_duplicate(
+    async def _cosine_match(
         self,
         question: Question,
         threshold: float | None = None,
         reuse: dict[str, Any] | None = None,
-    ) -> bool:
+    ) -> tuple[Question, float] | None:
         if threshold is None:
             threshold = self._cosine_threshold
         try:
@@ -631,14 +658,14 @@ class DedupStage:
         except Exception:
             # A failing store must not silently approve dups; surface via
             # info but do not drop the question on a store outage.
-            return False
+            return None
         # `find_duplicates` returns same-or-higher similarity matches, but
         # may include the question itself if it was already persisted. Skip
         # self-matches by id so a re-run is idempotent.
-        for match, _score in duplicates:
+        for match, score in duplicates:
             if match.id != question.id:
-                return True
-        return False
+                return match, score
+        return None
 
     async def _qa_match(self, question: Question) -> tuple[Question, float] | None:
         """#170 D2 — same fact, disjoint wording: the nearest non-self QA match
@@ -651,6 +678,9 @@ class DedupStage:
             question.correct_answer,
             question.possible_answers,
             threshold=self._qa_cosine_threshold,
+            **(
+                {"language": question.language or "en"} if self._corpus_scope else {}
+            ),
         )
         for match, score in duplicates:
             if match.id != question.id:

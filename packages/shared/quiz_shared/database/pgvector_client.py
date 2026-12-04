@@ -616,9 +616,20 @@ class PgvectorQuestionStore:
         question_text: str,
         threshold: float = 0.85,
         query_embedding: Optional[List[float]] = None,
+        language: Optional[str] = None,
+        live_only: bool = False,
     ) -> List[Tuple[Question, float]]:
         """Return stored questions whose cosine similarity to ``question_text``
         is ``>= threshold`` (a port of ``ChromaDBQuestionStore.find_duplicates``).
+
+        ``language`` / ``live_only`` (#229 — vector search and duplicate check
+        audit, fix 4) narrow the comparison *in SQL*, before the 10-nearest
+        limit, so near rows of another language cannot crowd out the real
+        same-language match: ``language`` keeps rows of that language only
+        (NULL counts as ``en``, like ``count_answer_key``); ``live_only`` keeps
+        the live corpus (``_LIVE_CORPUS_SQL``: no customer-pack rows, no
+        archived/rejected). Both default off — the hot path and customer
+        orders are byte-identical to before.
 
         Mirrors ``search``'s ``cosine_distance`` ordering but also selects the
         distance so the similarity (``1 - distance``) can be recovered for the
@@ -633,12 +644,18 @@ class PgvectorQuestionStore:
             query_embedding = await self._embed(question_text)
         distance = questions_table.c.embedding.cosine_distance(query_embedding)
         async with self._session_factory() as session:
-            stmt = (
-                select(questions_table, distance.label("distance"))
-                .where(questions_table.c.embedding.is_not(None))
-                .order_by(distance)
-                .limit(10)
+            stmt = select(questions_table, distance.label("distance")).where(
+                questions_table.c.embedding.is_not(None)
             )
+            if live_only:
+                stmt = stmt.where(text(_LIVE_CORPUS_SQL))
+            if language is not None:
+                stmt = stmt.where(
+                    text("COALESCE(language, 'en') = :dedup_language").bindparams(
+                        dedup_language=language
+                    )
+                )
+            stmt = stmt.order_by(distance).limit(10)
             result = await session.execute(stmt)
             rows = result.mappings().all()
 
@@ -684,6 +701,7 @@ class PgvectorQuestionStore:
         correct_answer: Any,
         possible_answers: Optional[Dict[str, str]] = None,
         threshold: float = DEFAULT_QA_COSINE_THRESHOLD,
+        language: Optional[str] = None,
     ) -> List[Tuple[Question, float]]:
         """#170 D2 — live corpus rows whose question+answer embedding is ``>=
         threshold`` cosine-similar to this candidate's ``qa_text``.
@@ -695,7 +713,9 @@ class PgvectorQuestionStore:
         need every pair, not just a yes/no. ``embedding_qa`` is deliberately
         not part of ``questions_table`` (see ``count_answer_key``), hence the
         free-standing typed column. Self-matches are not filtered here — the
-        stage excludes them by id, like the question-only branch.
+        stage excludes them by id, like the question-only branch. ``language``
+        (#229 — vector search and duplicate check audit, fix 4) keeps rows of
+        that language only (NULL counts as ``en``).
         """
         query_embedding = await self._embed(
             qa_text(question_text, correct_answer, possible_answers)
@@ -708,9 +728,14 @@ class PgvectorQuestionStore:
                 .where(qa_column.is_not(None))
                 .where(text(_LIVE_CORPUS_SQL))
                 .where(distance <= 1.0 - threshold)
-                .order_by(distance)
-                .limit(QA_DUPLICATES_LIMIT)
             )
+            if language is not None:
+                stmt = stmt.where(
+                    text("COALESCE(language, 'en') = :dedup_language").bindparams(
+                        dedup_language=language
+                    )
+                )
+            stmt = stmt.order_by(distance).limit(QA_DUPLICATES_LIMIT)
             result = await session.execute(stmt)
             rows = result.mappings().all()
         return [(_row_to_question(row), 1.0 - float(row["distance"])) for row in rows]

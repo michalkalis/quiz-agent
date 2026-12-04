@@ -1,8 +1,10 @@
 # texts
 30
 Your pack is ready
+We checked 30 questions against sources and dropped 7.
 Start quiz
 Close
 # identifiers
+orderPack.factCheck
 orderProgress.startQuiz
 orderPack.closeButton

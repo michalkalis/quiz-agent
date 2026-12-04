@@ -110,6 +110,8 @@ struct OrderPackReadyStep: View {
     /// Questions playable right now / questions ordered (#182 copy).
     var readyCount: Int = 0
     var targetCount: Int = 0
+    /// #256.3: nil while generating or for older orders; then no line is shown.
+    var factCheck: FactCheckSummary?
     let onPlayPack: (String) -> Void
     let onClose: () -> Void
 
@@ -143,6 +145,8 @@ struct OrderPackReadyStep: View {
                         .accessibilityIdentifier("orderPack.readyCount")
                     PackReadySegments(ready: readyCount, total: targetCount)
                         .padding(.top, Theme.Hangs.Spacing.xs)
+                } else if let factCheck {
+                    factCheckLine(factCheck)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -157,6 +161,23 @@ struct OrderPackReadyStep: View {
             HangsSecondaryButton(title: "Close", action: onClose)
                 .accessibilityIdentifier("orderPack.closeButton")
         }
+    }
+
+    /// #256.3: the one quiet line that shows what the custom pack paid for.
+    @ViewBuilder
+    private func factCheckLine(_ summary: FactCheckSummary) -> some View {
+        Group {
+            if summary.dropped > 0 {
+                Text("We checked \(summary.checked) questions against sources and dropped \(summary.dropped).")
+            } else {
+                Text("We checked \(summary.checked) questions against sources.")
+            }
+        }
+        .font(.hangsBodyLG)
+        .foregroundStyle(Theme.Hangs.Colors.muted)
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityIdentifier("orderPack.factCheck")
     }
 }
 

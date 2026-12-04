@@ -1018,3 +1018,40 @@ async def test_get_order_without_pack_reports_none_generation_status(
     data = resp.json()
     assert data["pack_generation_status"] is None
     assert data["actual_count"] is None
+
+
+@pytest.mark.asyncio
+async def test_get_order_serves_factcheck_counts_and_none_for_older_orders(
+    client: httpx.AsyncClient,
+    test_session: AsyncSession,
+) -> None:
+    """#256.3: the snapshot carries the whole-order fact-check counts the app
+    shows ("checked N, dropped M"); an order from before the counts serves None
+    so the app shows nothing rather than a made-up zero."""
+    counted = GenerationOrder(
+        transaction_id=f"tx-counts-{uuid.uuid4().hex}",
+        product_id="pack_20",
+        prompt="Solar system",
+        target_count=20,
+        language="en",
+        status="delivered",
+        factcheck_passed_count=20,
+        factcheck_dropped_count=7,
+    )
+    older = GenerationOrder(
+        transaction_id=f"tx-nocounts-{uuid.uuid4().hex}",
+        product_id="pack_20",
+        prompt="Solar system",
+        target_count=20,
+        language="en",
+        status="delivered",
+    )
+    test_session.add_all([counted, older])
+    await test_session.commit()
+
+    headers = {"X-Admin-Key": TEST_ADMIN_KEY}
+    data = (await client.get(f"/v1/orders/{counted.id}", headers=headers)).json()
+    assert (data["factcheck_passed_count"], data["factcheck_dropped_count"]) == (20, 7)
+    data = (await client.get(f"/v1/orders/{older.id}", headers=headers)).json()
+    assert data["factcheck_passed_count"] is None
+    assert data["factcheck_dropped_count"] is None

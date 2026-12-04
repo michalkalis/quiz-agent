@@ -79,6 +79,10 @@ Povel foundera = súhlas na zápis do App Store Connect pre ten krok. Príkazy (
 
 Trunk-based (`shared.md`): krátke vetvy → PR → nezávislý Claude review → squash merge do `main`. Nehotové funkcie za prepínačmi (`/app-config` alebo build konfigurácia), nie na dlhých vetvách. `release/1.0` je zmrazený archív starého dizajnu.
 
+**Hotfix procedure:** `git switch -c hotfix/<version> ios/<version>-b<build>`, fix via PR into `hotfix/<version>`, build with `gh workflow run ios-release.yml --ref hotfix/<version>`, then cherry-pick the squash commit onto `main` in the same task.
+
+**Old design (1.0)** is archived: tag `ios/1.0-final` + frozen branch `release/1.0`. No more builds or fixes from it.
+
 ## Prostredia
 
 | Prostredie | iOS | Backend | Na čo |

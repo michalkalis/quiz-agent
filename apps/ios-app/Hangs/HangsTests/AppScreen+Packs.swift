@@ -40,4 +40,18 @@ extension AppScreen {
         await vm.retryLoad()
         return AnyView(MyPacksView(viewModel: vm, onPlayPack: { _ in }))
     }
+
+    /// #254.15: a signed-in user with no orders sees "No packs yet" and its drawing.
+    func makePacksEmpty() async -> AnyView {
+        let vm = MyPacksViewModel(service: MockPackOrderService(listResult: .success([])))
+        await vm.refresh()
+        return AnyView(MyPacksView(viewModel: vm, onPlayPack: { _ in }))
+    }
+
+    /// #254.15: signed out (the pack API answers 401), the sign-in prompt and its drawing.
+    func makePacksSignIn() async -> AnyView {
+        let vm = MyPacksViewModel(service: MockPackOrderService(listFailure: .unauthorized))
+        await vm.refresh()
+        return AnyView(MyPacksView(viewModel: vm, onPlayPack: { _ in }))
+    }
 }

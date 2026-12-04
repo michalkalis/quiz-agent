@@ -109,7 +109,7 @@ Podmínky používání
 
 Podmínky používání
 
-Otázky a vyhodnocení odpovědí generuje umělá inteligence a mohou obsahovat nepřesnosti.
+Otázky vznikají a odpovědi vyhodnocuje umělá inteligence. Otázky ověřujeme podle zdrojů, přesto se výjimečně může objevit chyba.
 Tvoje mluvené odpovědi a témata, která napíšeš pro balíčky, zpracovávají AI služby od OpenAI, Anthropic, ElevenLabs, Amazon a OpenRouter.
 zpětná vazba
 Odešli zpětnou vazbu

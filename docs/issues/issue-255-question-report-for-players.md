@@ -1,7 +1,7 @@
 # #255 — Hráči môžu nahlásiť problém s otázkou
 
 **Triage:** enhancement · ready-for-agent
-**Status:** 2026-12-02: plán podľa rozhodnutí foundera, otázky zodpovedané v ten istý deň (8 dôvodov schválených, stiahnutie po 3 hláseniach, pevné sady sa nemenia, čas v rýchlej hre stojí). 255.1 (server) v PR `feat/255-question-reports-server`: tabuľka `question_reports`, `POST /api/v1/sessions/{id}/questions/{question_id}/report`, limity, `question_reported`; nenasadené. Hlásenie poslané po skončení kvízu (offline fronta) sa overí podľa uloženého záznamu kvízu a uloží s `late`. Hostia hry spolu zatiaľ hlásiť nemôžu (appka hosťa pozná len id miestnosti, nie id kvízu; treba trasu cez miestnosť, rieši 255.2). 255.2–255.5 nezačaté.
+**Status:** 2026-12-02: plán podľa rozhodnutí foundera, otázky zodpovedané v ten istý deň (8 dôvodov schválených, stiahnutie po 3 hláseniach, pevné sady sa nemenia, čas v rýchlej hre stojí). 255.1 (server) zlúčený v PR #1079 (server hlásení): tabuľka `question_reports`, `POST /api/v1/sessions/{id}/questions/{question_id}/report`, limity, `question_reported`; nenasadené. Hlásenie poslané po skončení kvízu (offline fronta) sa overí podľa uloženého záznamu kvízu a uloží s `late`. Hostia hry spolu zatiaľ hlásiť nemôžu (appka hosťa pozná len id miestnosti, nie id kvízu; treba trasu cez miestnosť, rieši 255.2). 255.2 (appka) postavená na vetve `feat/255-question-report-app`; founder náhľad schválil 2026-12-03 s dvoma zmenami: položka v menu sa volá „Nahlás otázku“ (aj nadpis hárku) a odoslať sa dá aj bez dôvodu (prázdny zoznam dôvodov = len označená otázka; server to prijme po PR #1097). Hosť hry spolu menu „…“ nemá; ďalší krok je hlásenie z hry spolu. 255.3–255.5 nezačaté.
 **Zdroj:** founder 2026-12-02 (session s rozhodnutiami k hláseniu otázok).
 **Nadväzuje:** #155 (hodnotenie otázky v appke pre testerov), #109 (hlasová spätná väzba v bete), #209 (App Store verzia bez testerských prvkov), #238 (brány kvality otázok), #235 (testy mimo bezproblémového priebehu).
 
@@ -14,7 +14,7 @@ Hráč v App Store verzii nahlási zlú otázku dvoma ťuknutiami, aj keď šof�
 ## Rozhodnutia foundera (2026-12-02)
 
 - **Kde:** len v menu „…“ hore na obrazovke otázky (to isté menu je aj na výsledku). Žiadne nové tlačidlá na otázke ani výsledku. Dôvod: v rýchlej hre sa odpoveď hneď neukáže, hlásenie musí ísť priamo z otázky.
-- **Čo:** dôvody na ťuknutie + nepovinný text, napísaný alebo nadiktovaný. Dôvody zo skutočných problémov, ktoré founder hodnotil a hlásil („pokojne aj viac“), vrátane problému so zdrojom.
+- **Čo:** dôvody na ťuknutie + nepovinný text, napísaný alebo nadiktovaný. Od 2026-12-03 nie je dôvod povinný: hlásenie bez dôvodu je obyčajné označenie otázky. Dôvody zo skutočných problémov, ktoré founder hodnotil a hlásil („pokojne aj viac“), vrátane problému so zdrojom.
 - **Po odoslaní:** krátke poďakovanie ako animácia, ktorá sama zmizne (nie obrazovka na zatvorenie).
 - **Bod za neuznanú odpoveď** „dáva zmysel“: samostatný druhý krok, vlastný náhľad a jeho súhlas, len hra sám (255.5).
 

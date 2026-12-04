@@ -25,6 +25,14 @@ Simple questions, a parent can help
 Short questions, answer by voice
 10–12
 Longer questions, answer by voice
+How do you want to play?
+Back
+setup-timed
+Timed
+You get a few seconds to answer, then the next question comes.
+setup-relaxed
+Relaxed
+After each answer you find out why.
 Audio mode
 Back
 setup-voice
@@ -50,6 +58,10 @@ setup.back
 setup.age.kids_4_6
 setup.age.kids_7_9
 setup.age.kids_10_12
+setup.pace
+setup.back
+setup.pace.fast
+setup.pace.explained
 setup.sound
 setup.back
 setup.sound.voice

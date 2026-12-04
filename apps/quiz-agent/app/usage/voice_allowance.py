@@ -17,6 +17,11 @@ Who it binds: an account with neither Trubbo Plus nor pack credits (both are
 paying players), in a session that draws on the question quota (not a pack,
 daily challenge or shared quiz). Everyone else is counted, never refused. A
 family round (#236) is never refused mid-round, like the question quota.
+On the voice-only model (#256 task 256.5b, ``usage.voice_only``) Trubbo Plus
+has a voice limit too (``plus_monthly_voice_answers``), always enforced, and
+pack credits no longer lift the limit: past it each voice answer spends one
+answer of today's daily-challenge bonus (free players), else one credit (keyed
+on the same answer key in ``credit_ledger``) until none are left.
 
 Refusal: 429 ``{"code": "voice_limit_reached", ...}`` before any STT is paid
 for. A build that declares the ``voice-allowance`` capability gets it as soon
@@ -31,6 +36,7 @@ does not say why voice stopped.
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Any, Optional
 
@@ -42,10 +48,18 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from .. import app_switches
 from ..client_capabilities import VOICE_ALLOWANCE, has_capability
 from ..config import get_settings
-from ..db.models import DailyUsage, UsageCounter
-from .entitlement import account_credit_balance, account_is_entitled
+from ..db.models import CreditLedger, DailyUsage, UsageCounter
+from . import voice_only as voice_only_model
 
 OLD_BUILDS_SWITCH = "voice_limit_old_builds"
+
+
+@dataclass(frozen=True)
+class Charge:
+    """What ``/voice/submit`` charges once the transcript is usable."""
+
+    key: str
+    voice_only: bool
 
 
 def answer_key(session_id: str, question_id: Optional[str]) -> str:
@@ -67,13 +81,57 @@ async def voice_answers_since(
     return int(used)
 
 
-async def voice_is_limited(
-    session: AsyncSession, subject_id: str, now: datetime
-) -> bool:
-    """True for a free player: no Trubbo Plus and no pack credits left."""
-    if await account_is_entitled(session, subject_id, now=now):
-        return False
-    return await account_credit_balance(session, subject_id) <= 0
+def voice_limit_for(
+    entitled: bool, credit_balance: int, limits: dict[str, int], *, voice_only: bool
+) -> int | None:
+    """The monthly voice limit (None = not limited). Today: only a free player
+    without pack credits. On the voice-only model (#256 task 256.5b) Plus is
+    limited too (``plus_monthly_voice_answers``), and pack credits do not lift
+    the limit: a voice answer past it spends one credit instead
+    (``UsageTracker.record_voice_answer``)."""
+    if entitled:
+        return limits["plus_monthly_voice_answers"] if voice_only else None
+    if credit_balance > 0 and not voice_only:
+        return None
+    return limits["free_monthly_voice_answers"]
+
+
+async def credit_paid(session: AsyncSession, key: str) -> bool:
+    """A pack credit was already debited for this voice answer (the ledger
+    row outlives the ``usage_counters`` marker, which is purged daily)."""
+    return (
+        await session.execute(
+            select(CreditLedger.id).where(CreditLedger.voice_answer_key == key).limit(1)
+        )
+    ).first() is not None
+
+
+def _bonus_metric(key: str) -> str:
+    return f"voice_bonus:{key}"
+
+
+async def bonus_paid(session: AsyncSession, subject_id: str, key: str) -> bool:
+    """A daily-challenge bonus answer was already spent on this voice answer
+    (voice-only model, #256 task 256.5b)."""
+    return await already_charged(session, subject_id, _bonus_metric(key))
+
+
+async def mark_bonus_paid(
+    session: AsyncSession, subject_id: str, key: str, keep_until: date
+) -> None:
+    """Remember that the bonus paid for ``key`` — no commit. Dated
+    ``keep_until`` (the next monthly reset), not today, so the daily purge of
+    older ``usage_counters`` rows keeps it while a retry can still arrive."""
+    await session.execute(
+        pg_insert(UsageCounter)
+        .values(
+            subject_id=subject_id,
+            usage_date=keep_until,
+            metric=_bonus_metric(key),
+            amount=1,
+        )
+        .on_conflict_do_nothing()
+    )
 
 
 async def already_charged(session: AsyncSession, subject_id: str, key: str) -> bool:
@@ -140,10 +198,14 @@ async def gate_voice_answer(
     is_resubmission: bool,
     switch_sessionmaker: Any,
     on_refused: Callable[[], None],
-) -> Optional[str]:
+    *,
+    room_host: bool = False,
+) -> Optional[Charge]:
     """Before transcription: refuse a voice answer past the allowance, or
-    return the key to charge once the transcript is usable (None = nothing
-    to charge: a re-submit, or a session the question quota does not bind)."""
+    return what to charge once the transcript is usable (None = nothing to
+    charge: a re-submit, or a session the question quota does not bind).
+    ``room_host`` (#256 task 256.5c): the caller checked that the answer is
+    the host's own in a game together (``voice_only.applies``)."""
     tracker = quiz_flow.usage_tracker
     if (
         is_resubmission
@@ -153,11 +215,17 @@ async def gate_voice_answer(
     ):
         return None
     key = answer_key(session.session_id, question_id)
-    check = await tracker.check_voice_answer(session.user_id, key)
+    # #256 task 256.5b: a build on the voice-only model has a voice limit on
+    # Plus too, and is always refused at it (it explains the refusal).
+    voice_only = await voice_only_model.applies(tracker, session, room_host=room_host)
+    check = await tracker.check_voice_answer(
+        session.user_id, key, voice_only=voice_only
+    )
     if check.allowed:
-        return key
+        return Charge(key, voice_only)
     enforced = not session.age_band and (
-        has_capability(session, VOICE_ALLOWANCE)
+        voice_only
+        or has_capability(session, VOICE_ALLOWANCE)
         or await app_switches.is_on(
             get_settings(), switch_sessionmaker, OLD_BUILDS_SWITCH
         )
@@ -173,6 +241,6 @@ async def gate_voice_answer(
         },
     )
     if not enforced:
-        return key
+        return Charge(key, voice_only)
     on_refused()
     raise limit_error(check.used, check.limit, check.resets_at)

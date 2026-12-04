@@ -128,15 +128,17 @@ struct QuickGameStartPathTests {
         vm.taskBag.cancelAll()
     }
 
-    /// WHY: a round with kids stays out of the quick game (#236).
-    @Test("a family session is never quick")
-    func familyStaysNotQuick() {
+    /// WHY: since founder 2026-12-02 a round with kids follows the pace
+    /// too: Timed is the quick game (no pause, longer limits per age, see
+    /// QuickGameKidsTests), Relaxed keeps the pause.
+    @Test("a family session follows the pace", arguments: [true, false])
+    func familyFollowsPace(quick: Bool) {
         let vm = Fixtures.makeViewModel()
-        vm.settings.quickGame = true
+        vm.settings.quickGame = quick
         var session = Fixtures.makeQuizSession()
         session.ageBand = "kids_7_9"
         vm.currentSession = session
-        #expect(!vm.isQuickGame)
-        #expect(vm.offersPause)
+        #expect(vm.isQuickGame == quick)
+        #expect(vm.offersPause == !quick)
     }
 }

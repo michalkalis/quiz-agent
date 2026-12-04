@@ -83,6 +83,9 @@ final class QuizTimersController: ObservableObject {
     // MARK: - Injected façade closures (decision 4 — scoped reads/writes, never a vm ref)
 
     let settings: @MainActor () -> QuizSettings
+    /// The think window's seconds: the preset, scaled for kids in a quick
+    /// game (#253). Defaults to the preset.
+    let thinkingTime: @MainActor () -> Int
     let quizState: @MainActor () -> QuizState
     let setIsAutoRecording: @MainActor (Bool) -> Void
     let showAnswerConfirmation: @MainActor () -> Bool
@@ -112,6 +115,7 @@ final class QuizTimersController: ObservableObject {
         clock: AnyClock<Duration>,
         attemptLedger: AttemptLedger,
         settings: @escaping @MainActor () -> QuizSettings,
+        thinkingTime: (@MainActor () -> Int)? = nil,
         quizState: @escaping @MainActor () -> QuizState,
         setIsAutoRecording: @escaping @MainActor (Bool) -> Void,
         showAnswerConfirmation: @escaping @MainActor () -> Bool,
@@ -127,6 +131,7 @@ final class QuizTimersController: ObservableObject {
         self.clock = clock
         self.attemptLedger = attemptLedger
         self.settings = settings
+        self.thinkingTime = thinkingTime ?? { settings().thinkingTime }
         self.quizState = quizState
         self.setIsAutoRecording = setIsAutoRecording
         self.showAnswerConfirmation = showAnswerConfirmation
@@ -179,12 +184,12 @@ final class QuizTimersController: ObservableObject {
         // after a pause) stands still at what it would have started from.
         if isHeldForTyping {
             // #243.8: a window without a limit holds nothing (never -1).
-            heldThinkingSeconds = max(heldSeconds > 0 ? heldSeconds : settings().thinkingTime, 0)
+            heldThinkingSeconds = max(heldSeconds > 0 ? heldSeconds : thinkingTime(), 0)
             thinkingTimeCountdown = 0
             return
         }
 
-        let thinkingSeconds = heldSeconds > 0 ? heldSeconds : quickDeadline ?? settings().thinkingTime
+        let thinkingSeconds = heldSeconds > 0 ? heldSeconds : quickDeadline ?? thinkingTime()
 
         cancelThinkingTime()
         deadlineWindowTotal = quickDeadline

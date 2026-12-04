@@ -60,6 +60,11 @@ import os
         var networkConditions: [MockNetworkCall: NetworkCondition] = [:]
         /// What a condition's delays sleep on: a `TestClock` in logic tests.
         var networkClock: AnyClock<Duration> = .continuous
+        /// #255: every question report that reached the "server", in order.
+        var reportQuestionCalls: [PendingQuestionReport] = []
+        /// #255: what the next report calls throw, consumed in order; once
+        /// empty a report is stored and answered with its id.
+        var reportQuestionErrors: [Error] = []
 
         // Capture properties for unit-test assertions (additive — no behaviour change)
         var capturedTextInputAudio: Bool?

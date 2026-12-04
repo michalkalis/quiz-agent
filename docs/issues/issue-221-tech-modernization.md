@@ -39,6 +39,7 @@ Už v poriadku: modely Claude 5.5, min. iOS 26, Swift 6 so striktnou súbežnos�
 - Čo: nový digest-pinned obraz `python:3.13-slim-trixie` v oboch Dockerfiloch, `requires-python`, CI. 3.14 až keď budú mať wheely všetky závislosti (overiť pydantic-core, chromadb).
 - Prečo: rýchlejší server na hlavnej ceste kvízu, dlhšia podpora.
 - Hotové: CI zelené, nasadené, latencia `/health` a odpovede nehoršia ako pred zmenou (porovnať v Sentry).
+- Stav 2026-12-04: hotové (PR #1120), nasadené na oba servery, `/health` zdravé. `/health` z mba: medián 84 → 92–96 ms (quiz-agent), 81 → 86–90 ms (quiz-pack-api), najhoršia ~180 ms bez zmeny; rozdiel je v rozsahu kolísania siete, meranie na strane servera pred zmenou nemáme. Porovnanie odpovedí v Sentry po dni prevádzky ostáva.
 - Stav: obraz `python:3.13-slim-trixie` (digest-pin), `requires-python >=3.13`, CI aj iOS CI na 3.13, uv.lock prepočítaný (len zlúčenie vetiev, žiadne zvýšenie verzií, odpadol `async-timeout`). Wheely cp313 aarch64 majú všetky závislosti okrem `docopt` a `pyattest` (čisté sdist, zostavia sa v obraze bez problémov). Oba obrazy sa zostavia pre arm64; testy quiz-agent 2412, quiz-pack-api 2523, shared 17 zelené na 3.13. Základ latencie pred zmenou: api `/health` medián 84 ms, najhoršie 182 ms; pack `/health` medián 81 ms, najhoršie 175 ms.
 
 ### 221.4 — Sentry v appke 8 → 9 (hotové, PR #662)

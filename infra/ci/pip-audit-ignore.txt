@@ -1,0 +1,12 @@
+# Advisories the Security scan workflow ignores. One id per line, then the reason.
+# Remove a line as soon as a fixed version exists and the lock is bumped.
+
+# ecdsa: Minerva timing attack when SIGNING with P-256. No fixed release. Pulled in
+# only by python-jose's ecdsa backend (via pyattest); we never sign with it.
+PYSEC-2026-1325  ecdsa, CVE-2024-23342, no fix; signing only, we never sign with ecdsa
+GHSA-wj6h-64fc-37mp  same advisory under its GHSA id
+
+# python-jose: HMAC initialised with an asymmetric key. No fixed release. Reached
+# only through pyattest's Google Play verifier; the app verifies Apple App Attest
+# with cryptography/cbor2 directly (app/auth/app_attest.py) and never calls jose.
+PYSEC-2026-4298  python-jose, no fix; Google Play verifier path is unused

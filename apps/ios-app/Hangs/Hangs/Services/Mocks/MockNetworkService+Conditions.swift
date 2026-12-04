@@ -23,7 +23,7 @@ import Foundation
         case extendSession, rateQuestion, flagQuestion, transcribeDictation, getUsage
         case syncEntitlements, postAnalyticsEvents, fetchDailyChallenge, startDailyChallenge
         case createSharedQuiz, startSharedQuiz, sharedQuizResults
-        case fetchDailyCrew, removeDailyCrewMember, extraCategories
+        case fetchDailyCrew, removeDailyCrewMember, extraCategories, reportQuestion
     }
 
     /// What a bad network does to a call, shaped as the real `NetworkService`

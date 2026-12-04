@@ -24,7 +24,8 @@ import ViewInspector
 @MainActor
 private func makeQuestion(
     explanation: String? = nil,
-    sourceUrl: String? = "https://www.nasa.gov/uranus"
+    sourceUrl: String? = "https://www.nasa.gov/uranus",
+    factChecked: Bool? = nil
 ) -> Question {
     Question(
         id: "q_test",
@@ -39,7 +40,8 @@ private func makeQuestion(
         mediaUrl: nil,
         imageSubtype: nil,
         explanation: explanation,
-        generatedBy: nil
+        generatedBy: nil,
+        factChecked: factChecked
     )
 }
 
@@ -374,6 +376,31 @@ struct ResultViewInspectorTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(text: "source") }
+        }
+    }
+
+    /// #256.2: the player is told "Verified" only for a question the server marked
+    /// fact-checked; any other question keeps the plain "source". A regression
+    /// that always (or never) shows it fails one of these two.
+    @Test("Source link reads 'Verified · source' only when the question is fact-checked")
+    func sourceLinkShowsVerifiedOnlyForFactChecked() async throws {
+        let evaluation = Evaluation(
+            userAnswer: "Uranus", result: .correct, points: 1.0,
+            correctAnswer: "Uranus", questionId: "q_test", explanation: nil
+        )
+        let checked = ResultView(viewModel: makeViewModel(
+            evaluation: evaluation, question: makeQuestion(factChecked: true)
+        ))
+        try await ViewHosting.host(checked) {
+            let tree = try checked.inspect()
+            #expect(throws: Never.self) { try tree.find(text: "Verified · source") }
+            #expect(throws: (any Error).self) { try tree.find(text: "source") }
+        }
+        let plain = ResultView(viewModel: makeViewModel(evaluation: evaluation))
+        try await ViewHosting.host(plain) {
+            let tree = try plain.inspect()
+            #expect(throws: Never.self) { try tree.find(text: "source") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Verified · source") }
         }
     }
 

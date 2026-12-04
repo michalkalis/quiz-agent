@@ -13,12 +13,14 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from sqlalchemy import select, text, update
+from sqlalchemy import case, delete, literal, select, text, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db.models import (
     AnonymousIdentity,
+    AskedQuestion,
     CreditLedger,
     DailyChallengePlay,
     DailyUsage,
@@ -154,6 +156,7 @@ async def merge_anonymous_identity(
 
     await _fold_subscription(session, anon_id, user_id)
     await _fold_daily_challenges(session, anon_id, user_id)
+    await fold_asked_history(session, anon_id, user_id)
 
     await session.execute(
         update(RefreshToken)
@@ -182,6 +185,37 @@ async def _fold_daily_challenges(
             DailyChallengePlay.challenge_date.not_in(account_dates),
         )
         .values(subject_id=user_id)
+    )
+
+
+async def fold_asked_history(session: AsyncSession, anon_id: str, user_id: str) -> None:
+    """#256: the anon's asked-question history moves to the account, so the
+    questions a player heard before signing in are still never repeated. A
+    question both already have keeps the newer ``asked_at``. Reads follow the
+    person across the account and its linked anon ids (``person_ids``), so a
+    device that signs out again keeps its history too."""
+    moved = select(
+        literal(user_id), AskedQuestion.question_id, AskedQuestion.asked_at
+    ).where(AskedQuestion.subject_id == anon_id)
+    stmt = pg_insert(AskedQuestion).from_select(
+        ["subject_id", "question_id", "asked_at"], moved
+    )
+    await session.execute(
+        stmt.on_conflict_do_update(
+            index_elements=["subject_id", "question_id"],
+            set_={
+                "asked_at": case(
+                    (
+                        stmt.excluded.asked_at > AskedQuestion.asked_at,
+                        stmt.excluded.asked_at,
+                    ),
+                    else_=AskedQuestion.asked_at,
+                )
+            },
+        )
+    )
+    await session.execute(
+        delete(AskedQuestion).where(AskedQuestion.subject_id == anon_id)
     )
 
 

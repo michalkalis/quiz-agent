@@ -764,6 +764,83 @@ struct NetworkServiceTests {
     }
 }
 
+// MARK: - #255 question report
+
+extension NetworkServiceTests {
+    /// WHY: the server takes exactly these fields; an unknown or missing one
+    /// is a 422, and a 422 drops the report on the phone.
+    @Test("reportQuestion posts reasons and screen to the question's path, returns the id")
+    func reportQuestionBody() async throws {
+        let service = makeService()
+        let captured = OSAllocatedUnfairLock<URLRequest?>(initialState: nil)
+        StubURLProtocol.handler = { req in
+            captured.withLock { $0 = req }
+            return (.make(status: 200), Data(#"{"id":"r-1"}"#.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        let id = try await service.reportQuestion(PendingQuestionReport(
+            sessionId: "s1", questionId: "q9", reasons: [.wrongFact, .repeated], text: nil, screen: .result
+        ))
+
+        #expect(id == "r-1")
+        let request = try #require(captured.withLock { $0 })
+        #expect(request.httpMethod == "POST")
+        #expect(request.url?.path.hasSuffix("/api/v1/sessions/s1/questions/q9/report") == true)
+        let body = try #require(readBody(from: request))
+        let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
+        #expect(json["reasons"] as? [String] == ["wrong_fact", "repeated"])
+        #expect(json["screen"] as? String == "result")
+        #expect(json["text"] == nil, "no note = no text field")
+    }
+
+    /// WHY: founder decision 2026-12-03: a report with no reason just flags
+    /// the question. The server's `reasons` field is required (PR #1097
+    /// allows it empty), so the body must carry `"reasons": []`, never drop it.
+    @Test("a bare flag posts an empty reasons list")
+    func reportQuestionEmptyReasons() async throws {
+        let service = makeService()
+        let captured = OSAllocatedUnfairLock<URLRequest?>(initialState: nil)
+        StubURLProtocol.handler = { req in
+            captured.withLock { $0 = req }
+            return (.make(status: 200), Data(#"{"id":"r-2"}"#.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        _ = try await service.reportQuestion(PendingQuestionReport(
+            sessionId: "s1", questionId: "q9", reasons: [], text: nil, screen: .question
+        ))
+
+        let request = try #require(captured.withLock { $0 })
+        let body = try #require(readBody(from: request))
+        let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
+        #expect(json["reasons"] as? [String] == [])
+    }
+
+    /// WHY: the two report limits lead to different things on the phone
+    /// (daily: drop and say so; minute: keep for later), so the app must
+    /// tell them apart by the server's code.
+    @Test("a report limit 429 becomes reportLimit with the right kind", arguments: [
+        ("report_limit_daily", true), ("report_limit_minute", false),
+    ])
+    func reportLimit(code: String, daily: Bool) async throws {
+        let service = makeService()
+        StubURLProtocol.handler = { _ in
+            (.make(status: 429), Data(#"{"detail":{"code":"\#(code)","message":"x"}}"#.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        await #expect {
+            _ = try await service.reportQuestion(PendingQuestionReport(
+                sessionId: "s1", questionId: "q1", reasons: [.unclear], text: "x", screen: .question
+            ))
+        } throws: { error in
+            guard case let NetworkError.reportLimit(isDaily) = error else { return false }
+            return isDaily == daily
+        }
+    }
+}
+
 // MARK: - StubAuthService
 
 /// Deterministic AuthService for NetworkService retry tests: hands out a fixed

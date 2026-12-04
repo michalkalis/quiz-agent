@@ -162,10 +162,10 @@ enum HeroScreen: String, CaseIterable {
             let vm = Self.quizViewModel()
             let evaluation = Evaluation(
                 userAnswer: "Paris", result: .correct, points: 1.0,
-                correctAnswer: "Paris", questionId: Question.preview.id,
-                explanation: Question.preview.explanation
+                correctAnswer: "Paris", questionId: Question.previewFactChecked.id,
+                explanation: Question.previewFactChecked.explanation
             )
-            vm.quizState = .showingResult(question: Question.preview, evaluation: evaluation)
+            vm.quizState = .showingResult(question: Question.previewFactChecked, evaluation: evaluation)
             return AnyView(ResultView(viewModel: vm, debugSurfaces: false))
 
         case .paywall:

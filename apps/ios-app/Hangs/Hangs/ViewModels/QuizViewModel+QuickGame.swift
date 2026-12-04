@@ -31,12 +31,49 @@ extension QuizViewModel {
     /// #253.1: a silent quick game's time for a typed answer.
     static let quickTypedDeadline = 15
 
-    /// The quick game is on for this round. A family round (#236) keeps its
-    /// result card, the explanation is the point there. The daily challenge
-    /// follows the player's pace (founder 2026-12-01): its skips lose the
-    /// result card and crowd strip, its round end stays whole.
+    /// The quick game is on for this round. A family round (#236) plays it
+    /// too since founder 2026-12-02, with more time (`quickTimeScale`). The
+    /// daily challenge follows the player's pace (founder 2026-12-01): its
+    /// skips lose the result card and crowd strip, its round end stays whole.
     var isQuickGame: Bool {
-        settings.quickGame && !isFamilySession
+        settings.quickGame
+    }
+
+    /// #253 (founder 2026-12-02): how many times the adult quick-game limits
+    /// a round with kids gets, the younger the more. The one place to change
+    /// them; nil = no kids, the adult limits.
+    static func quickTimeScale(for band: FamilyBand?) -> Double {
+        switch band {
+        case nil: 1
+        case .kids10to12: 1.5
+        case .kids7to9: 2
+        case .kids4to6: 3
+        }
+    }
+
+    /// The band of the family round in play.
+    var sessionFamilyBand: FamilyBand? {
+        currentSession?.ageBand.flatMap(FamilyBand.init(rawValue:))
+    }
+
+    /// An adult quick-game limit for this round, scaled up for kids and
+    /// rounded up to a whole second (5 s × 1.5 = 8 s). Outside the quick
+    /// game, and for "no limit" (-1) or 0, it is the value as given.
+    func quickSeconds(_ adultSeconds: Int) -> Int {
+        guard isQuickGame, adultSeconds > 0 else { return adultSeconds }
+        return Int((Double(adultSeconds) * Self.quickTimeScale(for: sessionFamilyBand)).rounded(.up))
+    }
+
+    /// The voice think window: the player's preset, scaled in a quick game with kids.
+    var thinkWindowSeconds: Int {
+        quickSeconds(settings.thinkingTime)
+    }
+
+    /// The voice "time to start speaking" window and the hidden dead-air
+    /// cap, scaled the same way.
+    func quickVoiceWindow(_ adultSeconds: TimeInterval) -> TimeInterval {
+        guard isQuickGame else { return adultSeconds }
+        return adultSeconds * Self.quickTimeScale(for: sessionFamilyBand)
     }
 
     /// Whether this evaluation is a skip the quick quiz answers with the note.
@@ -45,8 +82,7 @@ extension QuizViewModel {
     }
 
     /// #252 (founder 2026-11-27): "Quick game" shows only whether the answer
-    /// was right; "With explanations" adds the explanation and its source. A
-    /// family round keeps both, as for the skip above.
+    /// was right; "With explanations" adds the explanation and its source.
     var resultShowsExplanation: Bool {
         !isQuickGame
     }
@@ -76,7 +112,7 @@ extension QuizViewModel {
     /// A silent quiz's question window: only the quick game has one.
     func startQuickSilentDeadline(resumingAt heldSeconds: Int = 0) {
         guard isQuickGame, let question = currentQuestion else { return }
-        let seconds = question.isMultipleChoice ? Self.quickChoiceDeadline : Self.quickTypedDeadline
+        let seconds = quickSeconds(question.isMultipleChoice ? Self.quickChoiceDeadline : Self.quickTypedDeadline)
         quizTimersController.startThinkingTimeCountdown(resumingAt: heldSeconds, quickDeadline: seconds)
     }
 

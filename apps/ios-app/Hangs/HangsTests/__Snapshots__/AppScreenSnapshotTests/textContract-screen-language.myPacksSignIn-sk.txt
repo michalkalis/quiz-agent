@@ -1,0 +1,5 @@
+# texts
+Prihlás sa a uvidíš svoje balíky
+Objednané balíky sa tu zobrazia po prihlásení.
+# identifiers
+myPacks.signIn

@@ -594,6 +594,8 @@ async def test_last_answer_emits_graded_answer_and_completion():
         "questions_asked": 1,
         "score": 1.0,
         "is_pack": False,
+        "game_kind": "solo",
+        "build_channel": "app_store",
     }
 
 

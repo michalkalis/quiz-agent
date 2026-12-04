@@ -29,6 +29,7 @@ from ..auth.identity import AuthSubject, require_bearer_or_grace
 from ..auth.refresh import RefreshTokenStore
 from ..auth.tokens import TokenService
 from ..daily_challenge.schemas import CrowdStrip
+from ..asked_history import AskedHistory
 from ..quiz.flow import FlowResult, QuizFlowService
 from ..rating.feedback import FeedbackService
 from ..retrieval.question_retriever import QuestionRetriever
@@ -405,6 +406,23 @@ class UsageResponse(BaseModel):
     voice_answers_remaining: Optional[int] = Field(
         default=None,
         description="Voice answers left this month, or null when not limited",
+    )
+    # #256 task 256.5b: present only for a build on the voice-only model (no
+    # question limit, a monthly voice limit on every plan); absent otherwise.
+    voice_only: bool | None = Field(
+        default=None,
+        description="True when this build is on the voice-only limit; absent otherwise",
+    )
+    monthly_voice_limit: int | None = Field(
+        default=None,
+        description="Voice-only model: monthly voice answers (free or Plus); null = not limited",
+    )
+    monthly_voice_used: int | None = Field(
+        default=None, description="Voice-only model: voice answers this month"
+    )
+    monthly_voice_remaining: int | None = Field(
+        default=None,
+        description="Voice-only model: voice answers left this month; null = not limited",
     )
 
 
@@ -788,6 +806,12 @@ def get_tts_service(request: Request) -> TTSService:
 def get_usage_tracker(request: Request) -> Optional[UsageTracker]:
     # None when DATABASE_URL is unset (usage persistence disabled); callers guard.
     return getattr(request.app.state, "usage_tracker", None)
+
+
+def get_asked_history(request: Request) -> Optional[AskedHistory]:
+    # None without a database (#256); callers guard.
+    state = getattr(getattr(request, "app", None), "state", None)
+    return getattr(state, "asked_history", None)
 
 
 def get_usage_caps(request: Request) -> UsageCaps:

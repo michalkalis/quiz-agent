@@ -61,10 +61,12 @@ BOOL_KEYS = (
     "family_mode_enabled_app_store",
     "voice_limit_old_builds",
     "extra_categories_enabled",
+    "voice_only_limit",
 )
 # #205: lowest app build number that sees the daily challenge before it is on
 # for everyone (see ``daily_challenge.gate``); null = no beta preview.
-BUILD_KEYS = ("daily_challenge_beta_min_build",)
+# #256 task 256.5b: lowest build on the voice-only limit (``usage.voice_only``).
+BUILD_KEYS = ("daily_challenge_beta_min_build", "voice_only_min_build")
 # #236: App Store countries (StoreKit ``Storefront.countryCode``, ISO 3166-1
 # alpha-3 such as "USA") where the app hides family mode; stored comma-joined.
 LIST_KEYS = ("family_mode_hidden_storefronts",)
@@ -75,6 +77,7 @@ INT_KEYS = {
     "free_monthly_questions": 1,
     "free_monthly_voice_answers": 0,
     "plus_monthly_questions": 1,
+    "plus_monthly_voice_answers": 1,
 }
 INT_MAX = 100_000
 KEYS = (*VERSION_KEYS, *BOOL_KEYS, *NOTICE_KEYS, *BUILD_KEYS, *LIST_KEYS, *INT_KEYS)
@@ -146,6 +149,7 @@ def env_values(settings: Settings) -> dict[str, Any]:
     from .usage.tracker import (
         FREE_MONTHLY_LIMIT,
         FREE_MONTHLY_VOICE_LIMIT,
+        PLUS_MONTHLY_VOICE_LIMIT,
         SUBSCRIBER_MONTHLY_LIMIT,
     )
 
@@ -181,6 +185,10 @@ def env_values(settings: Settings) -> dict[str, Any]:
         # without the voice-allowance capability (``usage.voice_allowance``).
         "voice_limit_old_builds": False,
         "daily_challenge_beta_min_build": None,
+        # #256 task 256.5b: the voice-only limit for builds at or above
+        # ``voice_only_min_build``; off (and no build) until switched on.
+        "voice_only_limit": False,
+        "voice_only_min_build": None,
         "maintenance_sk": None,
         "maintenance_cs": None,
         "maintenance_en": None,
@@ -188,6 +196,7 @@ def env_values(settings: Settings) -> dict[str, Any]:
         "free_monthly_questions": FREE_MONTHLY_LIMIT,
         "free_monthly_voice_answers": FREE_MONTHLY_VOICE_LIMIT,
         "plus_monthly_questions": SUBSCRIBER_MONTHLY_LIMIT,
+        "plus_monthly_voice_answers": PLUS_MONTHLY_VOICE_LIMIT,
     }
 
 
@@ -205,6 +214,7 @@ def effective(settings: Settings, overrides: dict[str, str | None]) -> dict[str,
             "family_mode_enabled_app_store",
             "voice_limit_old_builds",
             "extra_categories_enabled",
+            "voice_only_limit",
         ):
             out[key] = raw == "true"
         elif key in LIST_KEYS:

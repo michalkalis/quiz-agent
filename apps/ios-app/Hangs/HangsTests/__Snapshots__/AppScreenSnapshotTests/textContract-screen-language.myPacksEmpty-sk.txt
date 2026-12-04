@@ -1,0 +1,5 @@
+# texts
+Zatiaľ žiadne balíky
+Vytvor balík a zobrazí sa tu.
+# identifiers
+myPacks.empty

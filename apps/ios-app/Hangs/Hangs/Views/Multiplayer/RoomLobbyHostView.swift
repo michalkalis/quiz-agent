@@ -16,6 +16,8 @@ struct RoomLobbyHostView: View {
     @State private var showingContent = false
     /// #232 (5A): the host's packs for "What we play"; nil hides the row.
     var packs: MyPacksViewModel?
+    /// #256.6a: lets the picker order a custom pack; nil hides that row.
+    var createPack: MyPacksCreatePack?
 
     var body: some View {
         VStack(spacing: Theme.Hangs.Spacing.md) {
@@ -185,7 +187,7 @@ struct RoomLobbyHostView: View {
             .accessibilityIdentifier("room.lobby.content")
         }
         .sheet(isPresented: $showingContent) {
-            RoomContentSheet(viewModel: viewModel, packs: packs)
+            RoomContentSheet(viewModel: viewModel, packs: packs, createPack: createPack)
         }
     }
 

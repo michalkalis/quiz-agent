@@ -30,6 +30,17 @@ final class AppState: ObservableObject {
     let analytics: AnalyticsClient
     /// Server-side switches: forced update, orders on/off, Home notice (#193 task 193.9).
     let appConfig = AppConfigStore()
+    /// #255: question reports waiting to be sent (the live NetworkService).
+    /// Lazy: built on first use, after `networkService` is set in either init.
+    private(set) lazy var questionReportOutbox: QuestionReportOutbox = {
+        #if DEBUG
+            if UITestSupport.isUITesting {
+                return QuestionReportOutbox(network: networkService, defaults: UITestSupport.roomSettingsDefaults)
+            }
+        #endif
+        return QuestionReportOutbox(network: networkService)
+    }()
+
     /// #212: the same-room multiplayer endpoints (the live NetworkService).
     let roomService: RoomServiceProtocol
     /// #212: a join link that arrived, held until Home opens the game.
@@ -303,6 +314,10 @@ final class AppState: ObservableObject {
         Task { [pendingRoomLeaves, roomService, networkService] in
             await pendingRoomLeaves.resend(rooms: roomService, network: networkService)
         }
+
+        // #255: reports left on the phone go out when the network comes back
+        // (the window's activation flushes them on every app open too).
+        questionReportOutbox.startWatchingNetwork()
 
         Logger.quiz.info("🚀 AppState initialized")
         Logger.quiz.info("📍 API Base URL: \(Config.apiBaseURL, privacy: .public)")

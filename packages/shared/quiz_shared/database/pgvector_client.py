@@ -93,6 +93,18 @@ QA_DUPLICATES_LIMIT = 50
 # and is deliberately left untouched (hot path, locked 4).
 _LIVE_CORPUS_SQL = "pack_id IS NULL AND review_status IN ('approved', 'pending_review')"
 
+
+def _translated_into_clause(language: str) -> Any:
+    """#229 fix 2 — rows that have a live (approved or pending) translation
+    into ``language``: what a player of that language can be served from the
+    English corpus."""
+    return text(
+        "EXISTS (SELECT 1 FROM question_translations qt "
+        "WHERE qt.question_id = questions.id AND qt.language = :tt_language "
+        "AND qt.status IN ('approved', 'pending'))"
+    ).bindparams(tt_language=language)
+
+
 # Every embedder use in this class happens inside an ``async def``, so an
 # embedder may be a coroutine function (the default since #151) or a plain
 # callable (test stubs, callers that already hold a sync embedder). ``_embed``
@@ -618,6 +630,7 @@ class PgvectorQuestionStore:
         query_embedding: Optional[List[float]] = None,
         language: Optional[str] = None,
         live_only: bool = False,
+        translated_into: Optional[str] = None,
     ) -> List[Tuple[Question, float]]:
         """Return stored questions whose cosine similarity to ``question_text``
         is ``>= threshold`` (a port of ``ChromaDBQuestionStore.find_duplicates``).
@@ -629,7 +642,9 @@ class PgvectorQuestionStore:
         (NULL counts as ``en``, like ``count_answer_key``); ``live_only`` keeps
         the live corpus (``_LIVE_CORPUS_SQL``: no customer-pack rows, no
         archived/rejected). Both default off — the hot path and customer
-        orders are byte-identical to before.
+        orders are byte-identical to before. ``translated_into`` (#229, fix 2)
+        keeps only rows with a live (approved/pending) translation into that
+        language: the English questions a sk/cs player can actually be served.
 
         Mirrors ``search``'s ``cosine_distance`` ordering but also selects the
         distance so the similarity (``1 - distance``) can be recovered for the
@@ -655,6 +670,8 @@ class PgvectorQuestionStore:
                         dedup_language=language
                     )
                 )
+            if translated_into is not None:
+                stmt = stmt.where(_translated_into_clause(translated_into))
             stmt = stmt.order_by(distance).limit(10)
             result = await session.execute(stmt)
             rows = result.mappings().all()
@@ -696,7 +713,11 @@ class PgvectorQuestionStore:
             return int(result.scalar_one())
 
     async def find_by_answer_key(
-        self, language: str, answer_key: str, limit: int = 5
+        self,
+        language: str,
+        answer_key: str,
+        limit: int = 5,
+        translated_into: Optional[str] = None,
     ) -> List[Question]:
         """#229 fix 2 — live corpus rows of one language whose normalized answer
         equals ``answer_key`` (the cross-language twin candidates of a native
@@ -713,6 +734,8 @@ class PgvectorQuestionStore:
             )
             .limit(limit)
         )
+        if translated_into is not None:
+            stmt = stmt.where(_translated_into_clause(translated_into))
         async with self._session_factory() as session:
             result = await session.execute(stmt)
             return [_row_to_question(row) for row in result.mappings().all()]

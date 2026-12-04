@@ -162,7 +162,11 @@ class AsyncAnswerFinder(Protocol):
     """#229 fix 2 — live corpus rows of one language with a normalized answer."""
 
     async def find_by_answer_key(
-        self, language: str, answer_key: str, limit: int = 5
+        self,
+        language: str,
+        answer_key: str,
+        limit: int = 5,
+        translated_into: str | None = None,
     ) -> list[Question]: ...
 
 
@@ -712,8 +716,9 @@ class DedupStage:
     async def _cross_language_verdict(
         self, question: Question, embedding: list[float] | None
     ) -> tuple[Question, float] | None:
-        """#229 fix 2 — English twins of a native sk/cs candidate: English rows
-        with the same normalized answer, then the nearest English neighbours at
+        """#229 fix 2 — English twins of a native sk/cs candidate that the
+        candidate's players also hear (English rows with a live translation
+        into the candidate's language): English rows with the same normalized answer, then the nearest English neighbours at
         similarity >= 0.50, at most 5 judge calls in total. sk and cs are never
         compared with each other (their players never meet). Store trouble or
         a judge outage keeps the candidate."""
@@ -729,12 +734,18 @@ class DedupStage:
             answer_key = _normalize_answer(question.correct_answer)
             if answer_key:
                 for m in await self._store.find_by_answer_key(  # type: ignore[attr-defined]
-                    CROSS_LANGUAGE_SOURCE, answer_key, limit=JUDGE_CALLS_PER_CANDIDATE
+                    CROSS_LANGUAGE_SOURCE,
+                    answer_key,
+                    limit=JUDGE_CALLS_PER_CANDIDATE,
+                    translated_into=language,
                 ):
                     candidates[m.id] = (m, 0.0, "cross_language_same_answer")
             kwargs: dict[str, Any] = {
                 "language": CROSS_LANGUAGE_SOURCE,
                 "live_only": True,
+                # Only English rows this player can be served (a live
+                # translation into the candidate's language).
+                "translated_into": language,
             }
             if embedding is not None:
                 kwargs["query_embedding"] = embedding

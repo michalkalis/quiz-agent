@@ -45,22 +45,27 @@ class _Store:
     """Language-aware stand-in for the corpus store; archived rows are
     filtered the way ``live_only`` does in SQL."""
 
-    def __init__(self, rows: list[tuple[Question, float]]) -> None:
+    def __init__(self, rows: list[tuple[Question, float]], untranslated=()) -> None:
         self.rows = rows
+        # ids of English rows with NO live translation into the candidate's language
+        self.untranslated = set(untranslated)
+
+    def _ok(self, q, translated_into):
+        return translated_into is None or q.id not in self.untranslated
 
     async def find_duplicates(self, question_text, threshold=0.85, language=None,
-                              live_only=False, query_embedding=None):
+                              live_only=False, query_embedding=None, translated_into=None):
         return [
             (q, s) for q, s in self.rows
-            if s >= threshold
+            if s >= threshold and self._ok(q, translated_into)
             and (language is None or (q.language or "en") == language)
             and (not live_only or q.review_status in ("approved", "pending_review"))
         ]
 
-    async def find_by_answer_key(self, language, answer_key, limit=5):
+    async def find_by_answer_key(self, language, answer_key, limit=5, translated_into=None):
         return [
             q for q, _ in self.rows
-            if (q.language or "en") == language
+            if self._ok(q, translated_into) and (q.language or "en") == language
             and q.review_status in ("approved", "pending_review")
             and str(q.correct_answer).lower() == answer_key
         ][:limit]
@@ -179,5 +184,18 @@ async def test_cross_language_off_does_not_look_at_english(tmp_path):
     cand = _q("sk1", "Laso otázka", "Wonder Woman", lang="sk")
     client = _Client("YES")
     _, ctx, _ = await _run(_Store([(twin, 0.6)]), cand, client, tmp_path, cross=False)
+    assert [q.id for q in ctx.questions] == ["sk1"]
+    assert client.prompts == []
+
+
+@pytest.mark.asyncio
+async def test_english_twin_without_translation_is_not_compared(tmp_path):
+    """A sk player never hears an English question that has no sk translation,
+    so dropping a native sk question for it would lose a good question."""
+    twin = _q("en1", "Whose lasso forces people to tell the truth?", "Wonder Woman")
+    cand = _q("sk1", "Čie laso núti ľudí hovoriť pravdu?", "Wonder Woman", lang="sk")
+    client = _Client("YES")
+    store = _Store([(twin, 0.7)], untranslated={"en1"})
+    _, ctx, _ = await _run(store, cand, client, tmp_path)
     assert [q.id for q in ctx.questions] == ["sk1"]
     assert client.prompts == []

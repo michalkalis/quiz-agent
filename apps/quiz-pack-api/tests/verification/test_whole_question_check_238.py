@@ -10,9 +10,11 @@ real defect that motivated it:
   source: claims the page simply does not mention);
 - an explanation that contradicts its own excerpt fails (elephant 40,000 vs 150,000);
 - below the confidence bar holds instead of passing (P3: "ok" at 0.7 passed);
-- an unavailable source is not a failure, and a model-proposed replacement
-  never approves itself;
-- a failed call holds (fail-closed), never passes.
+- an unavailable source with every claim supported at the bar passes with a
+  proposed source swap that still goes to the founder (the model never
+  approves its own evidence); without a replacement or below the bar it holds;
+- an unparsable reply is retried once, then "unchecked": a hold for the
+  caller, never a pass and never mistaken for "claims failed".
 """
 
 from __future__ import annotations
@@ -77,12 +79,20 @@ def test_below_confidence_bar_holds_not_passes():
     assert wq.apply_rules(_data([_claim()], conf=0.9), OK_SRC, bar=0.9).verdict == wq.PASS
 
 
-def test_unavailable_source_holds_with_replacement_for_founder():
+def test_dead_source_with_supported_claims_passes_with_swap_for_founder():
+    """A 404 page says nothing about the question: the web verified the claims,
+    so the question stays; only the replacement link needs the founder's eye."""
     res = wq.apply_rules(_data([_claim()], replacement="https://www.britannica.com/x"), GONE_SRC)
-    assert res.verdict == wq.HOLD  # never a self-approved pass
+    assert res.verdict == wq.PASS and not res.hold_reasons
     assert res.replacement_source_url == "https://www.britannica.com/x"
-    assert "founder" in res.hold_reasons[0]
-    assert "no verifiable source" in wq.apply_rules(_data([_claim()]), GONE_SRC).hold_reasons[0]
+    assert res.source_status == "unavailable:http_403"  # caller sees the swap is pending
+
+
+def test_dead_source_without_replacement_or_below_bar_still_holds():
+    res = wq.apply_rules(_data([_claim()]), GONE_SRC)
+    assert res.verdict == wq.HOLD and "no verifiable source" in res.hold_reasons[0]
+    low = wq.apply_rules(_data([_claim()], conf=0.8, replacement="https://x.org/a"), GONE_SRC, bar=0.9)
+    assert low.verdict == wq.HOLD and "below bar" in low.hold_reasons[0]
 
 
 def test_unavailable_source_with_false_claim_still_fails():
@@ -110,10 +120,37 @@ async def test_prompt_carries_every_player_field_and_source_text():
     assert res.verdict == wq.FAIL and res.cost_cents == 2.5 and res.excerpt_found is True
 
 
-@pytest.mark.parametrize("reply", [None, "no json here"])
-async def test_failed_call_holds_fail_closed(reply):
-    res = await wq.check_whole_question(QUESTION, OK_SRC, _FakeVerifier(reply))
-    assert res.verdict == wq.HOLD and not res.claims
+class _SeqVerifier(_FakeVerifier):
+    def __init__(self, replies):
+        super().__init__(None)
+        self.replies = list(replies)
+
+    async def _call(self, prompt, max_output_tokens=0):
+        self.prompts.append(prompt)
+        return self.replies.pop(0), 2.5
+
+
+async def test_unparsable_reply_is_retried_once_then_counted():
+    """A glitchy reply (no JSON) is not a verdict on the question: one retry
+    recovers it, and both calls are paid for."""
+    good = "ok\n" + json.dumps(_data([_claim()]))
+    v = _SeqVerifier(["no json here", good])
+    res = await wq.check_whole_question(QUESTION, OK_SRC, v)
+    assert res.verdict == wq.PASS and len(v.prompts) == 2 and res.cost_cents == 5.0
+
+
+async def test_still_unparsable_after_retry_is_unchecked_not_failed():
+    v = _SeqVerifier(["no json here", "still {broken"])
+    res = await wq.check_whole_question(QUESTION, OK_SRC, v)
+    assert res.verdict == wq.UNCHECKED != wq.FAIL
+    assert len(v.prompts) == 2 and not res.claims and not res.findings
+
+
+async def test_failed_call_is_unchecked_without_retry_spend():
+    """The SDK already retried a transport failure; a second paid call would not help."""
+    v = _SeqVerifier([None])
+    res = await wq.check_whole_question(QUESTION, OK_SRC, v)
+    assert res.verdict == wq.UNCHECKED and len(v.prompts) == 1
 
 
 def test_long_source_keeps_relevant_paragraphs():

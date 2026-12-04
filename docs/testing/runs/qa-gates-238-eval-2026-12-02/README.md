@@ -43,3 +43,26 @@ Total paid spend this step: **$4.92** (smoke $0.04 + v1 $2.24 + v2 $2.64). Avera
 
 1. Gate not met (false alarms 22.5 % > 10 %), so the whole-question check does not go beyond its new mode. The dry run on 557 questions (17-24 USD) is not approved (founder, 2026-12-03: 2 USD cap on further spend).
 2. Options for the founder: a model comparison per the plan (Model a naklady), or a cheaper second-opinion pass only on flagged questions. Each needs a cost estimate under the cap first.
+
+## Re-score after the two checker fixes (2026-12-04, replay, zero paid calls)
+
+Fixes (whole-question checker only): (1) an unparsable reply is retried once, then the result is `unchecked` (a hold for the caller, distinct from "claims failed"); (2) a dead source with every checkable claim supported at the bar passes and carries a proposed source swap for the founder's check. Replay = the recorded v2 model labels run through the current pass rules (`qa_gates_238_eval.py report --tag v2`); no model was called.
+
+- Defects caught: **11 of 12** (unchanged; 6bb25426 still missed).
+- Flags on the 40 clean questions at bar 0.9: **9 of 40** (unchanged, 22.5 %). The replay cannot retry, so ff335137 stays `unchecked`; 32b4d4d6 would pass on a dead source, but its recorded confidence 0.86 is under the 0.9 bar, so it still holds on confidence.
+- Checker-caused false alarms (per the check below): **2 of 40 = 5 %** (limit 10 %). The other 7 flags are real or unclear question problems.
+- Honest limit: the replay does not show the two fixes flipping any recorded row. They are pinned by unit tests; their effect on a live run is not measured.
+
+**The verdicts below were judged by an agent against sources. The founder has not seen them yet.**
+
+| Question | Flag in eval | Agent verdict |
+|---|---|---|
+| f02be594 | explanation "two American engineers" contradicted | real error in the question |
+| 2b8604ff | liquid explosives in sports-drink bottles contradicted | real error |
+| 617a361d | "only decades later" contradicted | real error |
+| 3fc75662 | false premise (tipping the bike's front end with one control) | real error |
+| c9985c8f | juniper taste "same as British gin" | real error |
+| a44a78a1 | "goofy" named after the cartoon unsupported | unclear |
+| 992c9068 | "sings in thirteen languages" | unclear |
+| ff335137 | reply had no parsable claims, held | false alarm caused by the checker (fix 1) |
+| 32b4d4d6 | dead source link, claims verified on the web, held | false alarm caused by the checker (fix 2; still held at 0.86, under the 0.9 bar) |

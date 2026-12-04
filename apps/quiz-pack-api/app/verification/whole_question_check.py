@@ -17,9 +17,13 @@ rules are applied here, in code, not by the model:
 An excerpt that is not literally on the page is NOT a finding by itself (most
 stored excerpts are paraphrases); it is passed to the model as context only.
 An unavailable source is not a failure: the model checks on the web and may
-propose a replacement page, which is marked for the founder's check (the
-model never approves its own evidence); with no replacement -> hold.
-Could not check (API error, no JSON) -> hold, fail-closed.
+propose a replacement page. With every claim supported at the bar the question
+passes and the proposal (`replacement_source_url`, `source_status`
+"unavailable:...") still goes to the founder's check (the model never approves
+its own evidence); with no replacement -> hold.
+Could not check (API error, or no claims JSON even after one retry) ->
+`unchecked`: the caller treats it as a hold (fail-closed), but it is never
+confused with "claims failed".
 """
 
 from __future__ import annotations
@@ -40,7 +44,7 @@ MAX_SOURCE_CHARS = 14_000  # ~3.5k tokens of evidence, cheap next to web search
 _MAX_OUTPUT_TOKENS = 12_000  # reasoning + a claims list; 4096 truncated replies
 PROMPT_FILE = Path(__file__).resolve().parents[2] / "prompts/whole_question_factcheck.md"
 
-PASS, FAIL, HOLD = "pass", "fail", "hold"
+PASS, FAIL, HOLD, UNCHECKED = "pass", "fail", "hold", "unchecked"
 
 
 @dataclass
@@ -56,7 +60,7 @@ class Claim:
 
 @dataclass
 class WholeQuestionResult:
-    verdict: str  # pass | fail | hold
+    verdict: str  # pass | fail | hold | unchecked (the caller treats it as a hold)
     findings: list[str] = field(default_factory=list)
     hold_reasons: list[str] = field(default_factory=list)
     claims: list[Claim] = field(default_factory=list)
@@ -170,11 +174,8 @@ def apply_rules(
     if not findings:
         if confidence < bar:
             holds.append(f"confidence {confidence:.2f} below bar {bar:.2f}")
-        if not source.ok:
-            holds.append(
-                f"source unavailable ({source.reason}); replacement {replacement} needs the founder's check"
-                if replacement else f"no verifiable source ({source.reason})"
-            )
+        if not source.ok and not replacement:
+            holds.append(f"no verifiable source ({source.reason})")
     verdict = FAIL if findings else HOLD if holds else PASS
     return WholeQuestionResult(
         verdict=verdict, findings=findings, hold_reasons=holds, claims=claims,
@@ -195,12 +196,17 @@ async def check_whole_question(
     if source.ok and question.get("source_excerpt"):
         excerpt_found = check_excerpt(question["source_excerpt"], source.text).found
     if not verifier._available():
-        return WholeQuestionResult(HOLD, hold_reasons=["fact-check model not configured"])
-    text, cost = await verifier._call(build_prompt(question, source), _MAX_OUTPUT_TOKENS)
+        return WholeQuestionResult(UNCHECKED, hold_reasons=["fact-check model not configured"])
+    prompt = build_prompt(question, source)
+    text, cost = await verifier._call(prompt, _MAX_OUTPUT_TOKENS)
     data = parse_reply(text) if text else None
+    if text and data is None:  # a glitchy reply is retried once; a failed call is not
+        text, retry_cost = await verifier._call(prompt, _MAX_OUTPUT_TOKENS)
+        cost += retry_cost
+        data = parse_reply(text) if text else None
     if data is None:
         reason = "fact-check call failed" if text is None else "reply had no claims JSON"
-        return WholeQuestionResult(HOLD, hold_reasons=[reason], cost_cents=cost,
+        return WholeQuestionResult(UNCHECKED, hold_reasons=[reason], cost_cents=cost,
                                    excerpt_found=excerpt_found)
     result = apply_rules(data, source, bar)
     result.cost_cents = cost

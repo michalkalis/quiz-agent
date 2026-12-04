@@ -97,14 +97,26 @@ async def _run(tag: str, cap_usd: float, limit: int | None, headroom: float) -> 
 
 
 def flagged(rec: dict, bar: float) -> bool:
-    """Caught by the step 2+3 gate at `bar` (source-replacement proposals excluded)."""
-    if rec["source_banned"] or rec["verdict"] == "fail":
+    """Caught by the step 2+3 gate at `bar`: the recorded model labels replayed
+    through the CURRENT pass rules (no API call). A pass with a proposed source
+    swap is not a flag (the swap goes to the founder separately)."""
+    from app.verification import whole_question_check as wq
+    from app.verification.source_fetch import FetchedSource
+
+    if rec["source_banned"]:
         return True
-    if rec["hold_reasons"] and not rec["claims"]:
-        return True  # could not check: fail-closed hold
-    if rec["confidence"] < bar:
-        return True
-    return not rec["source_status"].startswith("ok") and not rec["replacement_source_url"]
+    if not rec["claims"]:
+        return True  # could not check (unparsable / failed call): unchecked = hold
+    status, _, reason = rec["source_status"].partition(":")
+    data = {
+        "claims": [{k: c[k] for k in ("field", "claim", "kind", "status")} for c in rec["claims"]],
+        "confidence": rec["confidence"],
+        "answer_correct": "correct answer is wrong" not in rec["findings"],
+        "explanation_vs_excerpt": "contradicts"
+        if "explanation contradicts its own source_excerpt" in rec["findings"] else "consistent",
+        "replacement_source_url": rec["replacement_source_url"],
+    }
+    return wq.apply_rules(data, FetchedSource("", status, reason=reason), bar).verdict != wq.PASS
 
 
 def report(tag: str) -> None:

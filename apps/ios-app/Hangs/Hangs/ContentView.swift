@@ -565,6 +565,19 @@ struct ContentView: View {
         ) {
             Button("OK", role: .cancel) { viewModel.dismissExtraCategoryNotice() }
         }
+        // #256: once a month, before Plus voice answers spend Voice pack credits.
+        .alert(
+            Text("You've used all \(viewModel.plusMonthlyVoiceLimit) Trubbo Plus voice answers this month."),
+            isPresented: Binding(
+                get: { viewModel.showsPlusVoiceWarning },
+                set: { if !$0 { viewModel.dismissPlusVoiceWarning() } }
+            )
+        ) {
+            Button("Keep using voice", role: .cancel) { viewModel.continueByVoiceAfterPlusWarning() }
+            Button("Play without voice") { viewModel.playWithoutVoiceAfterPlusWarning() }
+        } message: {
+            Text("The next voice answers come from your Voice pack.")
+        }
         .onChange(of: appConfig.multiplayerHiddenByChannel) { _, _ in openPendingInvite() }
         // #174: the corpus ran out mid-quiz and a 10-question set ended after 3.
         // Mounted here, on the root, because `startNewQuiz` has 9 call sites

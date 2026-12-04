@@ -110,7 +110,7 @@ extension QuizViewModel {
         let questionId = currentQuestion?.id
         taskBag.add(Task { [weak self] in
             guard let self, !isAudioMuted,
-                  let audio = await promptAudio(SpokenPrompt.voiceLimitLine(language: promptLanguage)),
+                  let audio = await promptAudio(SpokenPrompt.voiceLimitLine(language: promptLanguage, voiceOnly: usesVoiceOnlyLimit)),
                   !Task.isCancelled, currentQuestion?.id == questionId
             else { return }
             await audioDeviceState.playAppSpeech(audio)

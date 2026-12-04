@@ -119,6 +119,12 @@ protocol PersistenceStoreProtocol: Sendable {
 
     func setVoiceLimitNoticeMonth(_ resetsAt: String)
 
+    /// #256: the `resets_at` of the month whose "Plus voice answers used up,
+    /// now the Voice pack" warning was shown (once a month).
+    var plusVoiceWarningMonth: String? { get }
+
+    func setPlusVoiceWarningMonth(_ resetsAt: String)
+
     // MARK: - No-answer offer (#243.4)
 
     /// How many times the player has heard the spoken no-answer offer, across
@@ -166,6 +172,7 @@ final class PersistenceStore: PersistenceStoreProtocol {
     private let languageFollowsPhoneKey = "quiz_language_follows_phone_231"
     private let extraCategoriesKey = "extra_categories"
     private let voiceLimitNoticeKey = "voice_limit_notice_month"
+    private let plusVoiceWarningKey = "plus_voice_warning_month"
     private let noAnswerOfferCountKey = "no_answer_offer_heard_count"
     private let startSetupCompletedKey = "start_setup_completed_at"
     private let lastBackgroundKey = "last_background_at"
@@ -447,6 +454,14 @@ final class PersistenceStore: PersistenceStoreProtocol {
 
     func setVoiceLimitNoticeMonth(_ resetsAt: String) {
         userDefaults.set(resetsAt, forKey: voiceLimitNoticeKey)
+    }
+
+    var plusVoiceWarningMonth: String? {
+        userDefaults.string(forKey: plusVoiceWarningKey)
+    }
+
+    func setPlusVoiceWarningMonth(_ resetsAt: String) {
+        userDefaults.set(resetsAt, forKey: plusVoiceWarningKey)
     }
 
     // MARK: - No-answer offer (#243.4)

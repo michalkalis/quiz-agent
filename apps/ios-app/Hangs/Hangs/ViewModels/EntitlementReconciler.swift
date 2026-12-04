@@ -50,6 +50,11 @@ final class EntitlementReconciler: ObservableObject {
     @Published var voiceRefusal: VoiceLimitError?
     /// The question that shows the once-a-month voice limit notice.
     @Published var voiceLimitNoticeQuestionId: String?
+    /// #256: the once-a-month "Plus voice answers used up, the next ones come
+    /// from your Voice pack" question is on screen.
+    @Published var showsPlusVoiceWarning = false
+    /// #256: the quiz (session id) the player chose to finish without voice.
+    @Published var voiceOffSessionId: String?
 
     private let networkService: NetworkServiceProtocol
 

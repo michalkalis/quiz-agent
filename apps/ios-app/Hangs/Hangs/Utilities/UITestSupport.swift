@@ -119,6 +119,20 @@
                 ))
             }
 
+            // #256 RS-51: the voice-only limit with no voice answers left, so
+            // the notice stands from the first question.
+            if CommandLine.arguments.contains("--ui-test-voice-only-spent") {
+                var usage = UsageInfo(
+                    userId: "mock-subject", isPremium: false, questionsUsed: 40, questionsLimit: 150,
+                    remaining: 110, resetsAt: "2099-01-01T00:00:00+00:00", subscriptionStatus: "none", creditBalance: 0
+                )
+                usage.voiceOnly = true
+                usage.monthlyVoiceLimit = 100
+                usage.monthlyVoiceUsed = 100
+                usage.monthlyVoiceRemaining = 0
+                network.stubbedUsage = usage
+            }
+
             // #123 Track B: seed the Home entitlement card's key visuals for the
             // screenshot-verify sweep. /usage is mocked, so stub the payload (or
             // stall it) instead of hitting a backend. Combine with `--ui-test`.

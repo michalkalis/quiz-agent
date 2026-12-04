@@ -32,7 +32,7 @@ Už v poriadku: modely Claude 5.5, min. iOS 26, Swift 6 so striktnou súbežnos�
 - Hotové: `uv lock` bez neho, testy oboch služieb zelené, Dockerfile zoznam 1:1 s pyproject (pamäť „Dockerfile drift“).
 
 ### 221.2 — Aktualizovať serverové knižnice (stav 2026-12-04: PR „chore(backend): #221 — tech modernization: server libraries“)
-- Čo: FastAPI, uvicorn, pydantic, sentry-sdk, anthropic, httpx cez `uv lock --upgrade-package` (openai ostáva <3 → 221.9). Hotové: fastapi 0.143.2→0.165.1, anthropic 1.15→2.17, httpx 0.28.1→0.29.0, pydantic 2.14.1→2.14.4, uvicorn 0.54→0.55, starlette 1.8→1.10. sentry-sdk 2.72→2.77 a drží `<3`: verzia 3 zrušila `sentry_logs_level` a `ignore_logger_for_sentry_logs`, na ktorých stojí ochrana súkromia hráča (migrácia = samostatná úloha).
+- Čo: FastAPI, uvicorn, pydantic, sentry-sdk, anthropic, httpx cez `uv lock --upgrade-package` (openai ostáva <3 → task 221.9, openai SDK 3.x). Hotové: fastapi 0.143.2→0.165.1, anthropic 1.15→2.17, httpx 0.28.1→0.29.0, pydantic 2.14.1→2.14.4, uvicorn 0.54→0.55, starlette 1.8→1.10. sentry-sdk 2.72→2.77 a drží `<3`: verzia 3 zrušila `sentry_logs_level` a `ignore_logger_for_sentry_logs`, na ktorých stojí ochrana súkromia hráča (migrácia = samostatná úloha).
 - Hotové: testy zelené, OpenAPI kompatibilita (oasdiff gate) zelená, nasadené, `/health` OK.
 
 ### 221.3 — Python 3.11 → 3.13 (nezačaté)

@@ -139,6 +139,11 @@ class _NoopQuestionStore:
     ) -> list[tuple[Question, float]]:
         return []
 
+    async def find_by_answer_key(
+        self, language: str, answer_key: str, limit: int = 5, **_: object
+    ) -> list[Question]:
+        return []
+
     async def embed(self, text: str) -> list[float]:
         """#203 203.9: `--customer-order` with PACK_SUBTHEMES runs the in-pack
         cosine check, which needs the question embedding even without a

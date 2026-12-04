@@ -457,6 +457,14 @@ def dedup_grayzone_judge() -> bool:
     return _default_on(os.getenv("DEDUP_GRAYZONE_JUDGE"))
 
 
+def dedup_cross_language() -> bool:
+    """#229 fix 2: a native sk/cs corpus candidate is also compared with the
+    English corpus (same normalized answer + nearest English neighbours) and
+    the same-fact judge decides. Only active while the gray-zone judge is on.
+    Default ON (founder 2026-12-04); ``DEDUP_CROSS_LANGUAGE=0`` turns it off."""
+    return _default_on(os.getenv("DEDUP_CROSS_LANGUAGE"))
+
+
 def grayzone_judge_max_calls() -> int | None:
     """#170 D7: per-run call budget for the gray-zone judge; `None` → module
     default (20). A non-integer value is a configuration error, not a silent

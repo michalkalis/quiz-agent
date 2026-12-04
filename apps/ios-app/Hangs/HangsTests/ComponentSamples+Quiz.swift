@@ -203,6 +203,7 @@ nonisolated extension ComponentSample {
             ComponentSample("planCard.freeVoice") { HomePlanCard(usage: usage(status: "none", voiceRemaining: 12)) },
             ComponentSample("planCard.freeVoiceSpent") { HomePlanCard(usage: usage(status: "none", voiceRemaining: 0)) },
             ComponentSample("voiceLimitNotice.default") { VoiceLimitNotice(onPlus: {}) },
+            ComponentSample("voiceLimitNotice.voiceOnly") { VoiceLimitNotice(voiceOnly: true, onPlus: {}) },
             // #256 voice-only limit: voice answers instead of questions.
             ComponentSample("planCard.voiceOnlyFree") { HomePlanCard(usage: voiceOnly(usage(status: "none"), remaining: 87, limit: 100)) },
             ComponentSample("planCard.voiceOnlyPlus") { HomePlanCard(usage: voiceOnly(usage(status: "active", premium: true), remaining: 870, limit: 1000)) },

@@ -79,8 +79,17 @@ enum SpokenPrompt: String, Sendable {
     /// Free tier split (founder 2026-11-21): the month's free voice answers
     /// are used up. Said once a month, the quiz goes on by typing and tapping.
     /// The on-screen twin is `VoiceLimitNotice` (app language).
-    static func voiceLimitLine(language: CommandLanguage) -> String {
-        switch language {
+    /// #256 voice-only limit: every plan has a voice limit, so no "free".
+    static func voiceLimitLine(language: CommandLanguage, voiceOnly: Bool = false) -> String {
+        if voiceOnly {
+            return switch language {
+            case .slovak: "Hlasové odpovede na tento mesiac sa minuli. Hraj ďalej ťuknutím alebo písaním."
+            case .czech: "Hlasové odpovědi na tento měsíc došly. Hraj dál klepnutím nebo psaním."
+            case .ukrainian: "Голосові відповіді на цей місяць закінчилися. Грай далі дотиком або текстом."
+            case .english: "Voice answers for this month are used up. Keep playing by tapping or typing."
+            }
+        }
+        return switch language {
         case .slovak: "Hlasové odpovede zadarmo na tento mesiac sa minuli. Hraj ďalej písaním alebo klepnutím."
         case .czech: "Hlasové odpovědi zdarma na tento měsíc došly. Hraj dál psaním nebo klepnutím."
         case .ukrainian: "Безплатні голосові відповіді на цей місяць закінчилися. Грай далі й відповідай текстом або дотиком."

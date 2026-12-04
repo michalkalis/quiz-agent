@@ -277,6 +277,11 @@ final class QuizViewModel: ObservableObject {
         set { entitlementReconciler.showPaywall = newValue }
     }
 
+    /// #256: the once-a-month Plus warning before Voice pack credits.
+    var showsPlusVoiceWarning: Bool {
+        entitlementReconciler.showsPlusVoiceWarning
+    }
+
     var quotaLimitError: QuotaLimitError? {
         get { entitlementReconciler.quotaLimitError }
         set { entitlementReconciler.quotaLimitError = newValue }
@@ -1286,7 +1291,7 @@ final class QuizViewModel: ObservableObject {
             stopQuestionReadOut: { [weak self] in await self?.stopQuestionReadOut() },
             trackAnalytics: { [weak self] in self?.trackAnalytics($0) },
             answerRecordingDecided: { [answerRecordingUploader] in answerRecordingUploader?.requestUpload() },
-            isVoiceAllowanceSpent: { [weak self] in self?.isVoiceAllowanceSpent ?? false },
+            isVoiceAllowanceSpent: { [weak self] in self?.isMicClosedForAnswers ?? false },
             voiceAllowanceSpent: { [weak self] in self?.noteVoiceAllowanceSpent($0) },
             isSilentMode: { [weak self] in self?.isSilentMode ?? false },
             takeNoAnswerOffer: { [persistenceStore] in
@@ -2591,10 +2596,13 @@ final class QuizViewModel: ObservableObject {
         // Free tier split (2026-11-21): no think window and no mic when the
         // voice answers are used up; the question waits for a typed or tapped
         // answer.
-        guard !isVoiceAllowanceSpent else {
+        // #256: or the player chose to finish this quiz without voice.
+        guard !isMicClosedForAnswers else {
             noteVoiceAllowanceSpent(nil)
             return
         }
+        // #256: Plus is about to spend Voice pack credits; ask first.
+        guard !presentPlusVoiceWarningIfDue() else { return }
         attemptLedger.latency.openWindow(questionId: currentQuestion?.id)
         quizTimersController.startThinkingTimeCountdown(
             resumingAt: heldSeconds,

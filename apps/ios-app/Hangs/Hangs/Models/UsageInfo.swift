@@ -88,9 +88,19 @@ nonisolated struct UsageInfo: Codable, Sendable, Equatable {
 
     /// This month's voice answers are used up: the player answers by typing
     /// or tapping until the reset. Never true when voice is not limited.
+    /// #256 voice-only limit: Plus has a voice limit too, so the voice-only
+    /// counter (pack credits included) decides when the server sends it.
     var isVoiceAllowanceSpent: Bool {
+        if let voiceOnlyAllowance { return voiceOnlyAllowance.remaining <= 0 }
         guard voiceAnswersLimit != nil, let voiceAnswersRemaining else { return false }
         return voiceAnswersRemaining <= 0
+    }
+
+    /// #256 voice-only limit: Trubbo Plus has used all its monthly voice
+    /// answers and the next ones spend Voice pack credits.
+    var isPlusVoiceOnCredits: Bool {
+        guard voiceOnly == true, isPlus, let monthlyVoiceLimit, let monthlyVoiceUsed else { return false }
+        return monthlyVoiceUsed >= monthlyVoiceLimit && creditBalance > 0
     }
 }
 

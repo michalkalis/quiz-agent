@@ -97,6 +97,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-48 | `RSResultTests.testRS48…` (+ unit `SilentModeTests`) | "Quietly" picked in the Home "How you play" sheet (`home.playStyle.sound`) |
 | RS-49 | `RSStartSetupTests.testRS49…` (+ unit `StartSetupGateTests`, `StartSetupFlowTests`) | `--ui-test-start-setup` (the setup is off in every other scenario) |
 | RS-50 | `RSRoomTests.testRS50…` | `--app-config-multiplayer --app-config-shared-quiz` (the picker's pack section needs both switches) |
+| RS-51 | `RSPaywallTests.testRS51…` (+ unit `VoiceOnlyLimitNoticeTests`) | `--ui-test-voice-only-spent` (/usage on the voice-only limit with 0 voice answers left) |
 | RS-start / correct / incorrect / long / mcq-long / mcq-long-options / paywall / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged |
 | (a11y) | `A11yIdentifierTests.testHomeMenuItemsAreLocatableByIdentifier` | #180 track E guard: SwiftUI Menu items still expose their identifier to XCUITest |
 
@@ -1225,4 +1226,28 @@ No simulator covers these (#235.5). Run them on a phone with a TestFlight build;
 2. Car Bluetooth: connect the car while a question is read, disconnect while recording. Expected: audio moves to the car and back, the quiz keeps its question and a way to answer.
 3. Phone call: take a call while a question is read, then another while recording. Expected: reading and recording stop; after the call the question is still there and can be answered.
 4. Siri / alarm: trigger Siri and let an alarm ring mid-question. Expected: the same as a call, no crash, no lost question.
+
+---
+
+## RS-51: Voice-only limit: the notice stands from the first question
+
+**Type:** XCUITest (`RSPaywallTests`). #256 voice-only limit (founder 2026-12-04, decision 1).
+
+**Hypothesis:** with `/usage` on the voice-only limit and no voice answers
+left, the quiz starts and goes on by tapping and typing; a narrow notice sits
+above the answers from the first question, its "More voice" button opens the
+offer, and closing the offer lands on the same question. The mic never opens.
+
+**Preconditions:** `--ui-test --ui-test-voice-only-spent` (`voice_only` true,
+100 of 100 voice answers used, no credits).
+
+**Steps:** start a quiz; wait for `question.voiceLimitNotice`; tap
+`question.voiceLimitMoreVoice`, wait for the paywall, tap its ✕; tap
+`question.record`; type "Paris" into `question.textField`, tap
+`question.textSubmit`.
+
+**Asserts:** the notice is on the first question and the state probe reads
+`askingQuestion` with no paywall; closing the paywall shows the notice again;
+Answer opens `question.textField` and the probe stays `askingQuestion` (no
+mic); the typed answer reaches the result. App alive.
 

@@ -5761,6 +5761,98 @@
         }
       }
     },
+    "Keep using voice" : {
+      "comment" : "#256: Plus warning button, keep answering by voice (the next voice answers spend Voice pack credits)",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokračuj hlasem"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokračuj hlasom"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продовжуй голосом"
+          }
+        }
+      }
+    },
+    "More voice" : {
+      "comment" : "#256: button under the voice limit notice; opens the offer (Trubbo Plus and the Voice pack)",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Víc hlasu"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viac hlasu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Більше голосу"
+          }
+        }
+      }
+    },
+    "Play without voice" : {
+      "comment" : "#256: Plus warning button, finish this quiz without voice so no Voice pack credit is spent",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hraj bez hlasu"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hraj bez hlasu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Грай без голосу"
+          }
+        }
+      }
+    },
+    "The next voice answers come from your Voice pack." : {
+      "comment" : "#256: Plus warning message under the title",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Další hlasové odpovědi se berou z tvého Hlasového balíčku."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ďalšie hlasové odpovede sa berú z tvojho Hlasového balíka."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наступні голосові відповіді списуються з твого Голосового набору."
+          }
+        }
+      }
+    },
     "Trubbo Plus · %lld voice answers" : {
       "comment" : "Settings subscription row value on the voice-only limit: Trubbo Plus with voice answers left this month",
       "localizations" : {
@@ -8391,6 +8483,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Напиши або скажи, що не так (необов'язково)"
+          }
+        }
+      }
+    },
+    "Voice answers for this month are used up. Keep playing by tapping or typing." : {
+      "comment" : "#256 voice-only limit: question screen notice above the answers while this month's voice answers are used up; the quiz goes on with tapped and typed answers. sk uses ťuknutím (founder rule).",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasové odpovědi na tento měsíc došly. Hraj dál klepnutím nebo psaním."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasové odpovede na tento mesiac sa minuli. Hraj ďalej ťuknutím alebo písaním."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосові відповіді на цей місяць закінчилися. Грай далі дотиком або текстом."
           }
         }
       }
@@ -18596,6 +18711,119 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цю вікторину вже зіграно."
+          }
+        }
+      }
+    },
+    "You've used all %lld Trubbo Plus voice answers this month." : {
+      "comment" : "#256: Plus warning title, once a month: all monthly Trubbo Plus voice answers are used (limit from the server, e.g. 1 000)",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tento měsíc máš za sebou %lld hlasovou odpověď z Trubbo Plus."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tento měsíc máš za sebou všechny %lld hlasové odpovědi z Trubbo Plus."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tento měsíc máš za sebou všech %lld hlasových odpovědí z Trubbo Plus."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tento měsíc máš za sebou všech %lld hlasových odpovědí z Trubbo Plus."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You've used your %lld Trubbo Plus voice answer this month."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You've used all %lld Trubbo Plus voice answers this month."
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tento mesiac máš za sebou %lld hlasovú odpoveď z Trubbo Plus."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tento mesiac máš za sebou všetky %lld hlasové odpovede z Trubbo Plus."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tento mesiac máš za sebou všetkých %lld hlasových odpovedí z Trubbo Plus."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tento mesiac máš za sebou všetkých %lld hlasových odpovedí z Trubbo Plus."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Цього місяця %lld голосову відповідь з Trubbo Plus уже використано."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Цього місяця всі %lld голосові відповіді з Trubbo Plus уже використано."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Цього місяця всі %lld голосових відповідей з Trubbo Plus уже використано."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Цього місяця всі %lld голосових відповідей з Trubbo Plus уже використано."
+                }
+              }
+            }
           }
         }
       }

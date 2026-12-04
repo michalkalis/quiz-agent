@@ -147,6 +147,12 @@ final class MockPersistenceStore: PersistenceStoreProtocol {
         voiceLimitNoticeMonth = resetsAt
     }
 
+    var plusVoiceWarningMonth: String?
+
+    func setPlusVoiceWarningMonth(_ resetsAt: String) {
+        plusVoiceWarningMonth = resetsAt
+    }
+
     // MARK: - No-answer offer (#243.4)
 
     var noAnswerOfferHeardCount: Int = 0

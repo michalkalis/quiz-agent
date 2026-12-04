@@ -574,7 +574,7 @@ struct QuestionView: View {
             // 2026-11-21: once a month, the voice answers are used up; the
             // options below stay tappable.
             if viewModel.showsVoiceLimitNotice {
-                VoiceLimitNotice(onPlus: viewModel.openPaywallFromVoiceLimitNotice)
+                VoiceLimitNotice(voiceOnly: viewModel.usesVoiceOnlyLimit, onPlus: viewModel.openPaywallFromVoiceLimitNotice)
                     .padding(.horizontal, Metrics.gutter)
                     .padding(.top, Metrics.blockGap)
                     .transition(.opacity)

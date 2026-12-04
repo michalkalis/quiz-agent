@@ -48,7 +48,12 @@ REVIEW_STATUSES = (
 # *transient* ORM object: the Python-side `default=list` has not run yet, so the
 # value would go over the wire as an explicit NULL against a NOT NULL column.
 # Omitting it lets the server default apply.
-PIPELINE_OWNED_COLUMNS = frozenset({"approved_languages"})
+#
+# #238 F5: the approval fingerprint and the revoke record are written only by
+# the database trigger (migration f238a5b1c2d3), never by a writer.
+PIPELINE_OWNED_COLUMNS = frozenset(
+    {"approved_languages", "approval_fingerprint", "approval_revoked"}
+)
 
 
 class QuestionRow(Base, UUIDPrimaryKeyMixin):
@@ -165,6 +170,14 @@ class QuestionRow(Base, UUIDPrimaryKeyMixin):
     # `Question` would let any ordinary question write clobber the serving gate.
     approved_languages: Mapped[List[str]] = mapped_column(
         ARRAY(Text), nullable=False, default=list, server_default=text("'{}'::text[]")
+    )
+    # #238 F5 — approval bound to the exact text. Trigger-owned (migration
+    # f238a5b1c2d3), outside the seam like `approved_languages`: the hash of the
+    # visible text the row was approved with (NULL unless approved), and why
+    # its last approval was revoked (`app/corpus/text_edit.py`).
+    approval_fingerprint: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    approval_revoked: Mapped[Optional[Dict[str, Any]]] = mapped_column(
+        JSONB, nullable=True
     )
 
     __table_args__ = (

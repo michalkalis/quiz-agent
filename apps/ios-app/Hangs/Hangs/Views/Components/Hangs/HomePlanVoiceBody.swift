@@ -4,9 +4,10 @@
 //
 //  #256 voice-only limit (founder 2026-12-03): on the voice-only model the
 //  plan card counts voice answers instead of questions, because tapped and
-//  typed answers have no limit. Same card shape for free and Trubbo Plus:
-//  the voice answers left, the monthly limit with the reset, and one line
-//  saying that tapping and typing stay unlimited.
+//  typed answers have no limit. Founder 2026-12-04: a compact card without
+//  the meter, two lines for free and Trubbo Plus alike: "87/100 voice
+//  answers" beside the link, then the reset and that tapping and typing stay
+//  unlimited in small type.
 //
 
 import SwiftUI
@@ -14,97 +15,107 @@ import SwiftUI
 struct HomePlanVoiceBody<Pill: View, Link: View>: View {
     let remaining: Int
     let limit: Int
-    let isPlus: Bool
     let hasCredits: Bool
     let reset: String
     @ViewBuilder let pill: Pill
     @ViewBuilder let link: Link
 
     var body: some View {
-        VStack(alignment: .leading, spacing: HomePlanCardMetrics.rowGap) {
-            HomePlanHeadLine {
-                title
-            } pill: {
-                pill
-            } link: {
-                link
+        VStack(alignment: .leading, spacing: HomePlanCardMetrics.compactLineGap) {
+            // Like `HomePlanHeadLine`, plus a step that drops the status pill
+            // before the count and the link leave their shared line.
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline, spacing: Theme.Hangs.Spacing.xs) {
+                    title
+                    pill
+                    Spacer(minLength: 0)
+                    link
+                }
+                HStack(alignment: .firstTextBaseline, spacing: Theme.Hangs.Spacing.xs) {
+                    title
+                    Spacer(minLength: 0)
+                    link
+                }
+                VStack(alignment: .leading, spacing: HomePlanCardMetrics.compactLineGap) {
+                    title
+                    HStack(alignment: .firstTextBaseline, spacing: Theme.Hangs.Spacing.xs) {
+                        pill
+                        Spacer(minLength: 0)
+                        link
+                    }
+                }
             }
-            HomePlanMeterRow(meter: HomePlanMeter(segments: [.init(color: meterColor, fraction: fraction)])) {
-                Text(meta)
-                    .font(.hangsCaption)
-                    .foregroundStyle(Theme.Hangs.Colors.muted)
-                    .accessibilityIdentifier("home.planVoiceMeta")
-            }
-            Text("Tapping and typing are unlimited.")
+            Text(Self.meta(reset: reset, hasCredits: hasCredits))
                 .font(.hangsCaption)
                 .foregroundStyle(Theme.Hangs.Colors.muted)
-                .accessibilityIdentifier("home.planVoiceUnlimited")
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("home.planVoiceMeta")
         }
     }
 
+    /// Wraps at large text instead of shrinking or cutting off.
     @ViewBuilder private var title: some View {
         if remaining > 0 {
-            Text(Self.title(remaining: remaining))
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
+            Text(Self.title(remaining: remaining, limit: limit, hasCredits: hasCredits))
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("home.planVoiceTitle")
         } else {
             Text("Voice answers for this month are used up")
                 .font(.hangsBodyLG)
                 .foregroundStyle(Theme.Hangs.Colors.ink)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("home.planVoiceTitle")
         }
     }
 
-    private var meterColor: Color {
-        isPlus ? Theme.Hangs.Colors.ink : Theme.Hangs.Colors.accentPrimary
-    }
-
-    private var fraction: Double {
-        guard limit > 0 else { return 0 }
-        return min(1, Double(remaining) / Double(limit))
-    }
-
-    /// "of 100 · resets in 3 days". The remaining count already holds the pack
-    /// credits, so with credits the limit would read wrong ("140 of 100"):
-    /// say instead that credits never expire, as the question card does.
-    private var meta: String {
-        if hasCredits {
-            return String(
+    /// "Resets in 3 days · tapping and typing are unlimited". The remaining
+    /// count already holds the pack credits, so with credits the line says
+    /// that they never expire instead, as the question card does. The reset
+    /// phrase is shared with the question card, where it follows other text,
+    /// so it starts lowercase; this line opens with it.
+    static func meta(reset: String, hasCredits: Bool) -> String {
+        let line = hasCredits
+            ? String(
                 localized: "\(reset) · credits never expire",
                 bundle: .interface, locale: .interface,
                 comment: "Home plan card meta when a free user also holds pack credits: reset countdown plus that credits don't expire"
             )
-        }
-        if isPlus {
-            // Grouped (1 000) and its own key: sk/cs read "z tisíc" here but
-            // "zo sto" / "ze sta" for the free limit below.
-            return String(
-                localized: "of \(limit.formatted(.number.locale(.interface))) · \(reset)",
+            : String(
+                localized: "\(reset) · tapping and typing are unlimited",
                 bundle: .interface, locale: .interface,
-                comment: "Plan card on the voice-only limit, Trubbo Plus: the monthly voice-answer limit (about 1,000) and the reset countdown"
+                comment: "Plan card on the voice-only limit, small second line: the reset countdown (\"resets in 3 days\") and that answers given by tapping or typing are not counted"
             )
-        }
-        return String(
-            localized: "of \(limit) · \(reset)",
-            bundle: .interface, locale: .interface,
-            comment: "Plan card on the voice-only limit, free plan: the monthly voice-answer limit (about 100) and the reset countdown"
-        )
+        return line.prefix(1).uppercased(with: .interface) + line.dropFirst()
     }
 
-    /// "87 voice answers" with the count in the card's title type and the
-    /// words in the caption type, the shape of the question counter.
-    static func title(remaining: Int) -> AttributedString {
-        var text = AttributedString(
-            localized: "\(remaining) voice answers",
-            bundle: .interface, locale: .interface,
-            comment: "Plan card on the voice-only limit: voice answers left this month (pack credits included)"
-        )
+    /// "87/100 voice answers" with the count emphasised. With pack credits the
+    /// remaining count can pass the limit ("140/100" would read wrong), so the
+    /// count stands alone: "140 voice answers".
+    static func title(remaining: Int, limit: Int, hasCredits: Bool) -> AttributedString {
+        let format = IntegerFormatStyle<Int>.number.locale(.interface)
+        var text: AttributedString
+        let count: String
+        if hasCredits {
+            text = AttributedString(
+                localized: "\(remaining) voice answers",
+                bundle: .interface, locale: .interface,
+                comment: "Plan card on the voice-only limit: voice answers left this month (pack credits included)"
+            )
+            count = remaining.formatted(format)
+        } else {
+            // The fraction governs the noun: sk/cs/uk take the genitive
+            // plural after any "N/M", so this is no plural variant.
+            count = "\(remaining.formatted(format))/\(limit.formatted(format))"
+            text = AttributedString(
+                localized: "\(count) voice answers",
+                bundle: .interface, locale: .interface,
+                comment: "Plan card on the voice-only limit: voice answers left this month out of the monthly limit, e.g. 87/100. After the fraction use the genitive plural in sk/cs/uk."
+            )
+        }
         text.font = .hangsBodyLG
         text.foregroundColor = Theme.Hangs.Colors.muted
-        // The interpolated count is grouped by the interface locale (1 000).
-        if let number = text.range(of: remaining.formatted(.number.locale(.interface))) ?? text.range(of: String(remaining)) {
-            text[number].font = .hangsTitle.monospacedDigit()
+        if let number = text.range(of: count) ?? text.range(of: String(remaining)) {
+            text[number].font = .hangsHeading.monospacedDigit()
             text[number].foregroundColor = Theme.Hangs.Colors.ink
         }
         return text

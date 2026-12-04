@@ -94,15 +94,17 @@ struct VoiceOnlyUsageDecodingTests {
 @Suite("Voice-only limit: plan card (#256)")
 @MainActor
 struct VoiceOnlyPlanCardTests {
-    @Test("free player sees voice answers left, the limit with the reset, and that tapping and typing are unlimited")
+    @Test("free player sees remaining/limit voice answers and one small line with the reset and that tapping and typing are unlimited")
     func freeCard() throws {
         let usage = voiceOnlyUsage()
         let card = HomePlanCard(usage: usage)
         let reset = try #require(HomeView.resetCountdown(usage))
-        #expect(String(HomePlanVoiceBody<EmptyView, EmptyView>.title(remaining: 87).characters) == "87 voice answers")
-        #expect(try text("home.planVoiceMeta", in: card) == "of 100 · \(reset)")
-        #expect(try text("home.planVoiceUnlimited", in: card) == "Tapping and typing are unlimited.")
+        #expect(String(HomePlanVoiceBody<EmptyView, EmptyView>.title(remaining: 87, limit: 100, hasCredits: false).characters) == "87/100 voice answers")
+        #expect(try text("home.planVoiceMeta", in: card) == "R\(reset.dropFirst()) · tapping and typing are unlimited")
         #expect(has("home.freePlanUpgrade", in: card), "the Plus link stays")
+        // WHY: founder 2026-12-04, two lines and no meter; the old third line
+        // is folded into the small line.
+        #expect(!has("home.planVoiceUnlimited", in: card))
         // WHY: no question counter and no old "By voice: N of 30" line next to
         // the new counter, or the card would show two limits.
         #expect(!has("home.planPrimary", in: card))
@@ -115,30 +117,33 @@ struct VoiceOnlyPlanCardTests {
         let usage = voiceOnlyUsage(premium: true, voiceRemaining: 870)
         let card = HomePlanCard(usage: usage)
         let reset = try #require(HomeView.resetCountdown(usage))
-        #expect(has("home.planVoiceTitle", in: card))
-        #expect(try text("home.planVoiceMeta", in: card) == "of \(1000.formatted()) · \(reset)")
-        #expect(has("home.planVoiceUnlimited", in: card))
+        #expect(String(HomePlanVoiceBody<EmptyView, EmptyView>.title(remaining: 870, limit: 1000, hasCredits: false).characters) == "870/\(1000.formatted()) voice answers")
+        #expect(try text("home.planVoiceMeta", in: card) == "R\(reset.dropFirst()) · tapping and typing are unlimited")
         #expect(try text("home.planStatusPill", in: card) == "active")
         #expect(has("home.planManageCTA", in: card))
         #expect(!has("home.planMeta", in: card), "no question allowance line")
     }
 
-    @Test("no voice answers left: the used-up line plus the unlimited sentence, no question states")
+    @Test("no voice answers left: the used-up line plus the small reset line, no question states")
     func spentCard() throws {
-        let card = HomePlanCard(usage: voiceOnlyUsage(voiceRemaining: 0))
+        let usage = voiceOnlyUsage(voiceRemaining: 0)
+        let card = HomePlanCard(usage: usage)
+        let reset = try #require(HomeView.resetCountdown(usage))
         #expect(try text("home.planVoiceTitle", in: card) == "Voice answers for this month are used up")
-        #expect(has("home.planVoiceUnlimited", in: card))
+        #expect(try text("home.planVoiceMeta", in: card) == "R\(reset.dropFirst()) · tapping and typing are unlimited")
         #expect(!has("home.planPrimary", in: card))
     }
 
-    // WHY: the remaining count already holds the pack credits, so "140 of 100"
-    // would read wrong; the card says credits never expire instead.
-    @Test("with pack credits the meta says credits never expire instead of the limit")
+    // WHY: the remaining count already holds the pack credits, so "140/100"
+    // would read wrong; the count stands alone and the small line says
+    // credits never expire instead.
+    @Test("with pack credits the count stands alone and the small line says credits never expire")
     func creditsCard() throws {
         let usage = voiceOnlyUsage(credits: 40, voiceRemaining: 140)
         let card = HomePlanCard(usage: usage)
         let reset = try #require(HomeView.resetCountdown(usage))
-        #expect(try text("home.planVoiceMeta", in: card) == "\(reset) · credits never expire")
+        #expect(String(HomePlanVoiceBody<EmptyView, EmptyView>.title(remaining: 140, limit: 100, hasCredits: true).characters) == "140 voice answers")
+        #expect(try text("home.planVoiceMeta", in: card) == "R\(reset.dropFirst()) · credits never expire")
         #expect(!has("home.planLegend", in: card))
     }
 
@@ -162,11 +167,11 @@ struct VoiceOnlyPlanCardTests {
         #expect(!has("home.planVoiceTitle", in: plus))
     }
 
-    @Test("the count is set in the title type, the words in the caption type")
+    @Test("the fraction is emphasised, the words stay in the body type")
     func titleStyling() throws {
-        let title = HomePlanVoiceBody<EmptyView, EmptyView>.title(remaining: 87)
-        let number = try #require(title.range(of: "87"))
-        #expect(title[number].font == .hangsTitle.monospacedDigit())
+        let title = HomePlanVoiceBody<EmptyView, EmptyView>.title(remaining: 87, limit: 100, hasCredits: false)
+        let number = try #require(title.range(of: "87/100"))
+        #expect(title[number].font == .hangsHeading.monospacedDigit())
         let words = try #require(title.range(of: "voice answers"))
         #expect(title[words].font == .hangsBodyLG)
     }

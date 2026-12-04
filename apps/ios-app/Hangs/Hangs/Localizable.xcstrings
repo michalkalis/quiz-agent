@@ -151,6 +151,29 @@
         }
       }
     },
+    "%@ voice answers" : {
+      "comment" : "Plan card on the voice-only limit: voice answers left this month out of the monthly limit, e.g. 87/100. After the fraction use the genitive plural in sk/cs/uk.",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hlasových odpovědí"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hlasových odpovedí"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ голосових відповідей"
+          }
+        }
+      }
+    },
     "%@ · credits never expire" : {
       "comment" : "Home plan card meta when a free user also holds pack credits: reset countdown plus that credits don't expire",
       "localizations" : {
@@ -225,6 +248,29 @@
         }
       },
       "comment" : "#232: overline on the round end of a friend's quiz; the category name first"
+    },
+    "%@ · tapping and typing are unlimited" : {
+      "comment" : "Plan card on the voice-only limit, small second line: the reset countdown (\"resets in 3 days\") and that answers given by tapping or typing are not counted",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · klepnutím a psaním hraješ bez limitu"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · ťuknutím a písaním hráš bez limitu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · натискаючи й пишучи, граєш без обмежень"
+          }
+        }
+      }
     },
     "%lld CORRECT" : {
       "comment" : "Recap hero chip: number of correct answers (#132 E)",
@@ -5711,29 +5757,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "Tapping and typing are unlimited." : {
-      "comment" : "Plan card on the voice-only limit: answers given by tapping or typing are not counted",
-      "localizations" : {
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klepnutím a písaním hráš bez limitu."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klepnutím a psaním hraješ bez limitu."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Натискаючи й пишучи, граєш без обмежень."
           }
         }
       }
@@ -18641,64 +18664,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "нове"
-          }
-        }
-      }
-    },
-    "of %@ · %@" : {
-      "comment" : "Plan card on the voice-only limit, Trubbo Plus: the monthly voice-answer limit (about 1,000) and the reset countdown",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "of %1$@ · %2$@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "z %1$@ · %2$@"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "z %1$@ · %2$@"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "з %1$@ · %2$@"
-          }
-        }
-      }
-    },
-    "of %lld · %@" : {
-      "comment" : "Plan card on the voice-only limit, free plan: the monthly voice-answer limit (about 100) and the reset countdown",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "of %1$lld · %2$@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "zo %1$lld · %2$@"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ze %1$lld · %2$@"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "з %1$lld · %2$@"
           }
         }
       }

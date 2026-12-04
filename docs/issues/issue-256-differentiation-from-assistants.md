@@ -122,20 +122,22 @@ Founder 12-03: riadok „Vlastná téma pre túto partiu“ ako prvý v Mojich b
 - 256.6a Riadok a objednávka zo zakladania hry spolu; po objednaní sa balík v zozname objaví a po dokončení sa dá vybrať (dnešné správanie).
 - 256.6b Štart hry spolu po prvej dávke otázok (dnes len hotový balík): server aj appka.
 
-## Postup (2026-12-03)
+## Postup (2026-12-05)
 
 | Úloha | Stav |
 |---|---|
 | 256.1 Pamäť odohraných otázok na serveri | hotovo, nasadené (PR #1102) |
-| 256.2 „Overené · zdroj“ na výsledku | zlúčené (PR #1105); server treba nasadiť, appka v ďalšej verzii |
+| 256.2 „Overené · zdroj“ na výsledku | hotovo, server nasadený (PR #1105); appka v ďalšej verzii |
 | 256.3 Počty overených a vyradených pri vlastnom balíku | hotovo, pack-api nasadené (PR #1104); appka v ďalšej verzii |
 | Balík 100 otázok za 1,99 € | hotovo v App Store Connect aj v appke (PR #1101) |
-| 256.5a Dočasné čísla pre vydanú verziu | čaká na foundera (stránka „Limit len na hlas: čo hráč uvidí“); prepínače spúšťa founder |
-| 256.5b, 256.5c Server: limit len na hlas, hra spolu | hotovo, nasadené, vypnuté (PR #1103, #1106, #1107) |
-| 256.5d Appka: texty a obrazovky | čaká na odpovede foundera z tej istej stránky |
-| 256.5e Zapnutie | po vydaní novej verzie: `voice_only_limit` + `voice_only_min_build` |
-| 256.6a Riadok „Vlastná téma pre túto partiu“ | v kontrole (PR #1109); nová udalosť merania `pack_order_opened` čaká na povolenie zmeny servera |
-| 256.6b Štart hry spolu po prvej dávke | server v kontrole (prepínač `room_partial_pack_min_build`, pole `awaiting_question`); appka nezačatá |
+| 256.5a Dočasné čísla pre vydanú verziu | zrušené: founder 12-04 „na produkcii vo verzii v App Store nič nemeniť“ |
+| 256.5b, 256.5c Server: limit len na hlas, hra spolu, denná odmena ako hlas | hotovo, nasadené, vypnuté (PR #1103, #1106, #1107, #1113) |
+| 256.5d Appka: texty a obrazovky | hotovo (PR #1114 karta na Profile, #1131 menšia karta „87/100“, #1135 oznam v hre „Viac hlasu“ + upozornenie pre Plus, #1137 ponuka, „Hlasový balík 100“, denná výzva, hra spolu, sk „ťuknúť“). Rozhodnutia foundera 12-04: počítadlo len na Profile, na Domove nič |
+| 256.5e Zapnutie | po vydaní novej verzie: `voice_only_limit` + `voice_only_min_build` (spúšťa founder alebo s jeho povolením); pri vydaní nahrať do App Store názov „Hlasový balík 100“ (texty sú v `store_copy.json`) |
+| 256.6a Riadok „Vlastná téma pre túto partiu“ | hotovo (PR #1109); udalosť `pack_order_opened` je na serveri povolená a nasadená |
+| 256.6b Štart hry spolu po prvej dávke | server hotový, nasadený, vypnutý (PR #1129, prepínač `room_partial_pack_min_build`, pole `awaiting_question`, pokračuje len telefón hostiteľa); appka v kontrole (PR #1133); zapnúť po vydaní novej verzie |
+
+Neoverené na zariadení ani proti produkcii so zapnutými prepínačmi: celý limit len na hlas, upozornenie pre Plus, hra spolu na balíku, ktorý sa ešte tvorí. Pred zapnutím prejsť v simulátore alebo na telefóne.
 
 ## Mimo rozsahu
 

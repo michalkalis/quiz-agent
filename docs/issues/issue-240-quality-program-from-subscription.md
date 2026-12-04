@@ -177,6 +177,8 @@ Rozhodnutia agenta, ktoré má founder posúdiť v bete, sú v každom PR v čas
 
 **240.3 — stráže prístupnosti (PR #1091):** audit prístupnosti Xcode na Domove, otázke, Profile a v Nastaveniach; dnešné počty sú strop, nový problém zhodí PR. Ostáva z plánu: malý telefón, pseudojazyk, popisky pre čítačku. **Návrh pre foundera** (mení vzhľad/hlas, preto nezmenené): kontrast 12 miest (napr. „Create your own pack“, „Preparing“, „Think“), text nerastie s veľkosťou písma na ~65 miestach (Profil, Nastavenia), malé ciele ťuknutia (pauza a priebeh pri otázke), 4 prvky v Nastaveniach bez popisu, orezaný text 4×.
 
+**240.3 — stav 2026-12-04 (founder: opraviť A a B):** A hotové: 4 výbery v Nastaveniach (jazyk, čas na premýšľanie, počet otázok, čakanie na ďalšiu otázku; aj „kedy ukázať odpovede“) čítačka prečíta ako jeden pomenovaný prvok s hodnotou; jazyk balíka na Domove sa už neoreže. B hotové: pauza (aj stlmenie) a priebeh otázky majú plochu 44 pt, vzhľad bez zmeny (pixelové snímky zhodné). Strop auditu znížený (otázka 0 malých cieľov, Nastavenia 0 bez popisu, Domov orezaný text 3 → 2). Ostáva: názov balíka na jeden riadok s „…“ (zalomenie mení vzhľad) a po jednom orezanom texte na Domove a v Nastaveniach, ktorý audit nevie priradiť k prvku. Kontrast (12 miest) a písmo, ktoré nerastie (~65 miest), ostávajú otvorené: founder neskôr, čoskoro.
+
 **240.9 G — nasadenie odolné voči výpadku spojenia (PR #1090, otvorené zámerne):** nasadenie beží na serveri samostatne, SSH len sleduje log. Po zlúčení ručne: `install -m 755 infra/hetzner/deploy-ssh.sh ~/trubbo/bin/` a jedno sledované nasadenie.
 
 240.6 — robot-hráč pre hlas: vynechané (nie v rozsahu noci).

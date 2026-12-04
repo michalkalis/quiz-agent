@@ -130,10 +130,18 @@ struct HangsSegmentedProgress: View {
             }
         }
         .animation(.easeInOut(duration: 0.25), value: current)
+        // #240.3: a 4 pt row is too thin to find with VoiceOver; its element
+        // is 44 pt tall, and the padding is taken back so nothing moves.
+        .padding(.vertical, Self.accessibilityInset)
+        .contentShape(.accessibility, .rect)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Question \(current) of \(total)"))
         .accessibilityIdentifier("question.progress")
+        .padding(.vertical, -Self.accessibilityInset)
     }
+
+    /// (44 pt HIG minimum − 4 pt segment) / 2.
+    private static let accessibilityInset: CGFloat = 20
 }
 
 #if DEBUG

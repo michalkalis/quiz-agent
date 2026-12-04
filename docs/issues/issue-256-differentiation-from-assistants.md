@@ -135,7 +135,7 @@ Founder 12-03: riadok „Vlastná téma pre túto partiu“ ako prvý v Mojich b
 | 256.5d Appka: texty a obrazovky | čaká na odpovede foundera z tej istej stránky |
 | 256.5e Zapnutie | po vydaní novej verzie: `voice_only_limit` + `voice_only_min_build` |
 | 256.6a Riadok „Vlastná téma pre túto partiu“ | v kontrole (PR #1109); nová udalosť merania `pack_order_opened` čaká na povolenie zmeny servera |
-| 256.6b Štart hry spolu po prvej dávke | nezačaté |
+| 256.6b Štart hry spolu po prvej dávke | server v kontrole (prepínač `room_partial_pack_min_build`, pole `awaiting_question`); appka nezačatá |
 
 ## Mimo rozsahu
 

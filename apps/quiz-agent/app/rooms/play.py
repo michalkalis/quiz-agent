@@ -233,16 +233,20 @@ class RoomPlay:
                 await self.sessions.update_session(session)
 
     async def next(self, room_id: str, subject_id: str) -> None:
-        """The host moves on: the next question for everyone, or the end."""
+        """The host moves on: the next question for everyone, or the end.
+        #256 task 256.6b: while the game waits for the pack's next question,
+        the same call tries again (the host's app repeats it); a repeat that
+        finds the question already served is refused like a double tap."""
         session_id = await self._session_id(room_id)
         async with self.sessions.session_lock(session_id):
             session, you = await self._load(session_id, subject_id)
             if not you.is_host:
                 raise RoomError(403, "Only the host can move on")
             rnd = session.room_game.current
-            if session.phase != SessionPhase.ASKING or rnd is None:
+            waiting = session.room_game.awaiting_question
+            if session.phase != SessionPhase.ASKING or (rnd is None and not waiting):
                 raise RoomError(409, "The game is not running")
-            if not rnd.closed:
+            if rnd is not None and not rnd.closed:
                 if not rounds.close_due(session, rounds.now()):
                     raise RoomError(409, "Players are still answering")
                 try:
@@ -283,15 +287,39 @@ class RoomPlay:
                 return await self._finish(session, "usage_limit")
         question = await flow.question_retriever.get_next_question(session)
         if question is None:
+            # #256 task 256.6b: only a room that accepted a pack still being
+            # made waits (every member's build knows the waiting state).
+            if (
+                session.room_game.pack_min_build is not None
+                and await flow.question_retriever.pack_is_generating(session.pack_id)
+            ):
+                return await self._park(session)
             return await self._finish(session, "no_more_questions")
-        # Charges the host, opens the next round (rounds.open_round) and warms
-        # the read-aloud audio, exactly as a solo next question.
+        # Charges the host, opens the next round (rounds.open_round, which
+        # also ends a wait) and warms the read-aloud audio, exactly as a solo
+        # next question.
         await flow._advance_to_question(
             session, question, FlowResult(), include_audio=True
         )
 
+    async def _park(self, session: QuizSession) -> None:
+        """#256 task 256.6b: the game caught up with the pack's generation.
+        No current question (as solo's ``_await_question``), so no answer,
+        pause or read-aloud can reach the previous one; stored once, so a
+        retry that still finds nothing writes nothing."""
+        game = session.room_game
+        if game.awaiting_question:
+            return
+        game.awaiting_question = True
+        session.current_question_id = None
+        session.current_question_text = None
+        session.current_question_translation = None
+        await self.sessions.update_session(session)
+
     async def _finish(self, session: QuizSession, reason: str) -> None:
         session.transition(to=SessionPhase.FINISHED, caller=f"rooms.next:{reason}")
+        # The final screen shows the last question again (game.current).
+        session.room_game.awaiting_question = False
         session.room_game.finished_reason = reason
         await self.sessions.update_session(session)
         self.flow._emit_completed(session, reason)

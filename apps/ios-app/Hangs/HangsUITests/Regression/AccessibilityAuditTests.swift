@@ -90,10 +90,14 @@ final nonisolated class AccessibilityAuditTests: XCTestCase {
     /// Issue counts when the guard was introduced (2026-12-02, iPhone 18 Pro,
     /// iOS 27.0, mock services). Fixing them changes what the player sees, so
     /// that is a founder decision; when one is fixed, lower its number.
+    /// 2026-12-04 (#240.3): Settings menus named, the pack language no longer
+    /// cut off, pause and progress at the 44 pt minimum. Left: the pack
+    /// title's one line with "…" (wrapping changes the look) and one clipped
+    /// text each on Home and Settings the audit names no element for.
     static let baseline: [String: [String: Int]] = [
-        "home": ["contrast": 6, "dynamicType": 11, "hitRegion": 1, "textClipped": 3],
+        "home": ["contrast": 6, "dynamicType": 11, "hitRegion": 1, "textClipped": 2],
         "profile": ["dynamicType": 22],
-        "question": ["contrast": 3, "dynamicType": 9, "hitRegion": 2],
-        "settings": ["contrast": 3, "description": 4, "dynamicType": 23, "textClipped": 1],
+        "question": ["contrast": 3, "dynamicType": 9],
+        "settings": ["contrast": 3, "dynamicType": 23, "textClipped": 1],
     ]
 }

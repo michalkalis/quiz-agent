@@ -152,6 +152,16 @@ struct QuizControlPill: View {
     }
 }
 
+private extension View {
+    /// #240.3: the pill draws each button in a 42×30 slot, under the HIG 44×44
+    /// minimum. The button itself is 44×44 and overflows its slot evenly, so
+    /// the icon stays where it was and the bar keeps its size; only the area
+    /// that answers a tap (and VoiceOver's frame) grows.
+    func quizControlHitArea() -> some View {
+        frame(minWidth: 44, minHeight: 44).contentShape(.rect)
+    }
+}
+
 /// Mute toggle — pink while muted so a silenced quiz is visible at a glance
 /// (the #173 finding 1a root cause: a mute carried over from a previous run).
 ///
@@ -165,6 +175,7 @@ struct QuizMuteToolbarButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: isMuted ? "speaker.slash.fill" : "speaker.wave.2")
+                .quizControlHitArea()
         }
         .tint(isMuted ? Theme.Hangs.Colors.action : Theme.Hangs.Colors.ink)
         .accessibilityLabel(isMuted ? Text("Unmute") : Text("Mute"))
@@ -185,6 +196,7 @@ struct QuizPauseToolbarButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: isPaused ? "play.fill" : "pause")
+                .quizControlHitArea()
         }
         .tint(isPaused ? Theme.Hangs.Colors.blue : Theme.Hangs.Colors.ink)
         .accessibilityLabel(isPaused ? Text("Continue") : Text("Pause"))

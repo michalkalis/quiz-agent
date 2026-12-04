@@ -99,10 +99,33 @@ class _FakeSession:
         return False
 
 
+class StubGates:
+    """gates-v2 stand-in (#238 F6): passes every row unless ``hold`` names it
+    (id -> reason); records what it was asked to check. No network, no cost."""
+
+    def __init__(self, *args, hold: dict[str, str] | None = None, **kwargs) -> None:
+        self.hold = hold or {}
+        self.seen: list[str] = []
+        self.cost_cents = 0.0
+        self.budget_reached = 0
+
+    async def check(self, questions):
+        from app.corpus.qa_gates import GateOutcome
+
+        out = {}
+        for i, q in enumerate(questions):
+            self.seen.append(q.id)
+            reason = self.hold.get(q.id)
+            at = datetime(2026, 12, 4, 10, 0, i, tzinfo=UTC)  # one instant per row
+            out[q.id] = GateOutcome(reason is None, at, [] if reason is None else [reason])
+        return out
+
+
 @pytest.fixture
 def fake_db(monkeypatch: pytest.MonkeyPatch) -> _FakeEngine:
     engine = _FakeEngine()
     monkeypatch.setattr(lib, "AsyncSession", _FakeSession)
+    monkeypatch.setattr(lib, "QaGates", StubGates)
 
     async def _none_existing(session, ids):
         return set()
@@ -134,11 +157,14 @@ async def test_cli_and_function_give_identical_review_statuses(
     )
 
     assert result.statuses == {qid: s for qid, (s, _) in cli_statuses.items()}
-    assert result.statuses[_id("q_sk")] == "approved"
-    assert result.statuses[_id("q_cs")] == "approved"
-    assert cli_statuses[_id("q_sk")][1] == GATE_VERSION
+    # #238 F6: a dry run runs no gate, so it approves nothing; the clean rows
+    # (en, sk, cs) are the gates-v2 candidates on both paths.
+    assert set(result.statuses.values()) == {"pending_review"}
+    candidates = {k for k, v in result.pending_reasons.items() if v == lib.GATES_NOT_RUN}
+    assert candidates == {_id("q_en"), _id("q_sk"), _id("q_cs")}
+    assert cli_statuses[_id("q_sk")][1] is None
     # Counts the CLI prints come from the same result.
-    assert result.approved == 3 and result.pending == 2
+    assert result.approved == 0 and result.pending == 5
     assert fake_db.statements == []  # dry run wrote nothing
 
 
@@ -326,7 +352,8 @@ async def test_cli_dry_run_output_shape_is_unchanged(
     assert "REJECTED unverified/held rows: 1" in out
     assert "Unique across files:       5" in out
     assert "Would insert:              5 (review_status='auto')" in out
-    assert f"machine-approved:        3 (reviewed_by={GATE_VERSION!r})" in out
+    assert f"machine-approved:        0 (reviewed_by={GATE_VERSION!r})" in out
+    assert "gates-v2 candidates:     3" in out
     assert "no_source_url" in out
     assert "Inserted:" not in out
     assert fake_db.statements == []

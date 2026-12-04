@@ -201,6 +201,11 @@ async def run_language(
         logger.exception("fresh import %s failed", lang)
         entry.update(status="failed", reason=f"import: {type(exc).__name__}: {exc}")
         return entry, spent
+    gates_cents = result.factcheck_cost_cents
+    if gates_cents:  # gates-v2 fact-checks are paid too: count them in the cap
+        spent += gates_cents
+        cost["factcheck_gates_usd"] = _usd(gates_cents)
+        cost["total_usd"] = _usd(spent)
     for reason in result.skipped.values():
         dropped[f"guard:{reason}"] = dropped.get(f"guard:{reason}", 0) + 1
     if result.already_present:

@@ -31,6 +31,12 @@ also need a passing naturalness verdict (whose uk flags ``off_policy`` and
 ``gives_away`` must both be ``False``), a source that is not Russian, and the
 tiered topic policy and wider Russian check of ``app.uk_policy`` over every
 text field. The en/sk/cs gates are the same as in v1.
+
+#238 F6 (question QA gates, 2026-12-04): from this change on, a row stamped
+``machine:gates-v2`` has also passed ``app.corpus.qa_gates`` (source quality,
+sk/cs language gate, whole-question fact-check at confidence >= 0.9). Rows
+stamped earlier with the same string (uk since #231) did not; their
+``generation_metadata.extra.gates_v2`` record is what tells them apart.
 """
 
 from __future__ import annotations
@@ -105,12 +111,22 @@ def tf_imbalance_excess_ids(questions: Iterable[Question]) -> set[str]:
 
 
 def machine_approval_block_reason(
-    q: Question, tf_excess: Collection[str] = ()
+    q: Question,
+    tf_excess: Collection[str] = (),
+    *,
+    require_pipeline_evidence: bool = True,
 ) -> str | None:
     """Why this row must NOT be machine-approved, or ``None`` when it is clean.
 
     The returned string is a short, greppable reason (it lands in the
-    importer's dry-run summary), not a sentence.
+    importer's dry-run summary), not a sentence. ``None`` makes the row a
+    candidate only: the importer still runs gates-v2 (``app.corpus.qa_gates``,
+    #238 F6) before anything becomes ``approved``.
+
+    ``require_pipeline_evidence=False`` is the human approval request
+    (``--review-status approved``, #238 F6): a hand-curated row has no
+    pipeline fact-check record, so those checks are skipped, while every
+    deterministic guard here and all of gates-v2 still apply.
     """
     if q.language not in MACHINE_APPROVABLE_LANGUAGES:
         # Native sk/cs corpus rows run the same pipeline gates as English
@@ -123,13 +139,28 @@ def machine_approval_block_reason(
         return "no_source_url"
 
     provenance = q.generation_metadata
-    if provenance is None:
+    if provenance is None and require_pipeline_evidence:
         return "no_provenance"
-    extra = provenance.extra or {}
+    extra = (provenance.extra if provenance else None) or {}
 
     if extra.get("held_for_review"):
         return "held_for_review"
 
+    if require_pipeline_evidence:
+        reason = _pipeline_evidence_reason(extra)
+        if reason is not None:
+            return reason
+
+    for key in _FLAG_KEYS:
+        flag = extra.get(key)
+        if flag:
+            return f"{key}={flag}"
+
+    return _recomputed_guard_reason(q, tf_excess)
+
+
+def _pipeline_evidence_reason(extra: dict) -> str | None:
+    """The pipeline's own fact-check record must prove a clean web check."""
     verified = extra.get("verified")
     if verified is not True:
         return f"verified={verified!r}"
@@ -143,13 +174,7 @@ def machine_approval_block_reason(
     tier = extra.get("factcheck_tier")
     if tier != _WEB_FACTCHECK_TIER:
         return f"factcheck_tier={tier!r}"
-
-    for key in _FLAG_KEYS:
-        flag = extra.get(key)
-        if flag:
-            return f"{key}={flag}"
-
-    return _recomputed_guard_reason(q, tf_excess)
+    return None
 
 
 def _recomputed_guard_reason(q: Question, tf_excess: Collection[str]) -> str | None:

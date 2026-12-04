@@ -57,6 +57,7 @@ class FakeDeps:
         self.calls: list[str] = []
         self.import_kwargs: list[dict] = []
         self.seed_cents, self.gen_cents, self.pending = seed_cents, gen_cents, pending
+        self.gates_cents = 0.0
 
     async def research_seeds(self, lang, today):
         self.calls.append(f"seeds:{lang}")
@@ -94,6 +95,7 @@ class FakeDeps:
             to_insert=len(questions),
             approved=approved,
             pending=self.pending,
+            factcheck_cost_cents=self.gates_cents,
             statuses={q.id: "approved" for q in questions},
         )
 
@@ -223,6 +225,19 @@ async def test_dry_run_writes_nothing_and_reports_the_questions(roles_ok):
     }
     assert not any("token" in key for key in entry["cost"])
     assert entry["page_check"]["page_ok"] == 1
+
+
+@pytest.mark.asyncio
+async def test_gates_v2_spend_counts_toward_the_cap_and_the_summary(roles_ok):
+    """Fact-checks in the importer are paid: --max-usd and the summary must
+    include them, or the cap under-reports the real spend."""
+    fake = FakeDeps(seed_cents=100.0, gen_cents=400.0)
+    fake.gates_cents = 120.0
+    summary = await fresh_topup.run(_args("--languages", "en"), fake.deps(), TODAY)
+    entry = summary["languages"]["en"]
+    assert entry["cost"]["factcheck_gates_usd"] == 1.2
+    assert entry["cost"]["total_usd"] == 6.2
+    assert summary["spent_usd"] == 6.2
 
 
 @pytest.mark.asyncio

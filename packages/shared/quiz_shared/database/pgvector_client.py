@@ -95,15 +95,12 @@ QA_DUPLICATES_LIMIT = 50
 _LIVE_CORPUS_SQL = "pack_id IS NULL AND review_status IN ('approved', 'pending_review')"
 
 
-def _translated_into_clause(language: str) -> Any:
-    """#229 fix 2 — rows that have a live (approved or pending) translation
-    into ``language``: what a player of that language can be served from the
-    English corpus."""
-    return text(
-        "EXISTS (SELECT 1 FROM question_translations qt "
-        "WHERE qt.question_id = questions.id AND qt.language = :tt_language "
-        "AND qt.status IN ('approved', 'pending'))"
-    ).bindparams(tt_language=language)
+# #229 fix 2 — what the retriever serves from the English corpus to a sk/cs
+# session: `_build_metadata_filters` keeps English/NULL-language rows minus
+# `language_dependent` ones (translated at serve time, a stored translation is
+# not required). Pack, archived and rejected rows are excluded by
+# `_LIVE_CORPUS_SQL`, which callers combine with this.
+_SERVABLE_TO_NON_ENGLISH_SQL = "language_dependent = false"
 
 
 # Every embedder use in this class happens inside an ``async def``, so an
@@ -703,7 +700,7 @@ class PgvectorQuestionStore:
         query_embedding: Optional[List[float]] = None,
         language: Optional[str] = None,
         live_only: bool = False,
-        translated_into: Optional[str] = None,
+        servable_to_non_english: bool = False,
     ) -> List[Tuple[Question, float]]:
         """Return stored questions whose cosine similarity to ``question_text``
         is ``>= threshold`` (a port of ``ChromaDBQuestionStore.find_duplicates``).
@@ -715,9 +712,10 @@ class PgvectorQuestionStore:
         (NULL counts as ``en``, like ``count_answer_key``); ``live_only`` keeps
         the live corpus (``_LIVE_CORPUS_SQL``: no customer-pack rows, no
         archived/rejected). Both default off — the hot path and customer
-        orders are byte-identical to before. ``translated_into`` (#229, fix 2)
-        keeps only rows with a live (approved/pending) translation into that
-        language: the English questions a sk/cs player can actually be served.
+        orders are byte-identical to before. ``servable_to_non_english`` (#229,
+        fix 2) keeps only rows that are not language-dependent: the English
+        questions the game can serve to a sk/cs player (the retriever
+        machine-translates them at serve time).
 
         Mirrors ``search``'s ``cosine_distance`` ordering but also selects the
         distance so the similarity (``1 - distance``) can be recovered for the
@@ -743,8 +741,8 @@ class PgvectorQuestionStore:
                         dedup_language=language
                     )
                 )
-            if translated_into is not None:
-                stmt = stmt.where(_translated_into_clause(translated_into))
+            if servable_to_non_english:
+                stmt = stmt.where(text(_SERVABLE_TO_NON_ENGLISH_SQL))
             stmt = stmt.order_by(distance).limit(10)
             result = await session.execute(stmt)
             rows = result.mappings().all()
@@ -790,7 +788,7 @@ class PgvectorQuestionStore:
         language: str,
         answer_key: str,
         limit: int = 5,
-        translated_into: Optional[str] = None,
+        servable_to_non_english: bool = False,
     ) -> List[Question]:
         """#229 fix 2 — live corpus rows of one language whose normalized answer
         equals ``answer_key`` (the cross-language twin candidates of a native
@@ -806,8 +804,8 @@ class PgvectorQuestionStore:
             )
             .limit(limit)
         )
-        if translated_into is not None:
-            stmt = stmt.where(_translated_into_clause(translated_into))
+        if servable_to_non_english:
+            stmt = stmt.where(text(_SERVABLE_TO_NON_ENGLISH_SQL))
         async with self._session_factory() as session:
             result = await session.execute(stmt)
             return [_row_to_question(row) for row in result.mappings().all()]

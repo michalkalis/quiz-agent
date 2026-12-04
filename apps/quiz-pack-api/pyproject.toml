@@ -15,7 +15,7 @@ dependencies = [
     # Bedrock generation channel (2026-07-30, founder decision — AWS credit).
     # The factory lazy-imports this only for "bedrock:" model ids.
     "langchain-aws>=1.0.0",
-    "anthropic>=1.0.0",
+    "anthropic>=2.0.0",
     # #196 — factory routes Claude chat ids to ChatAnthropic (lazy import).
     "langchain-anthropic>=1.5.4",
     "boto3>=1.34.0",
@@ -41,7 +41,9 @@ dependencies = [
     "pytest-asyncio>=0.23.0",
     # Backend arch review 2026-07-18 — DSN-gated crash reporting for the API
     # process (main.py) and the arq worker (worker.on_startup).
-    "sentry-sdk[fastapi]>=2.0.0",
+    # <3: sentry-sdk 3 dropped LoggingIntegration(sentry_logs_level) and
+    # ignore_logger_for_sentry_logs, which our privacy setup relies on (#221 — tech modernization).
+    "sentry-sdk[fastapi]>=2.0.0,<3",
     # #238 — question QA gates: main-text extraction of non-Wikipedia sources
     # (app/verification/source_fetch.py).
     "trafilatura>=2.0.0",

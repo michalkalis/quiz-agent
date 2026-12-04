@@ -1,0 +1,222 @@
+"""gates-v2 for new corpus questions (#238 — question QA gates, F6).
+
+A new question that already cleared the #177 machine predicate becomes
+`approved` only when every check below passes, in this order (cheap first, so
+a row that fails early never costs a paid call):
+
+1. Source quality (F3): the cited host is not a banned kind (forum, e-shop,
+   dev host, listicle). An unknown host is not a failure: classifying unknown
+   hosts is a later plan step, and the fact-check below must still find the
+   claims supported.
+2. Language (F4), sk/cs only: the language gate over every visible field plus
+   the deterministic text hygiene must say `pass`; `unchecked` holds.
+3. Source fetch (F2) + whole-question fact-check (F1) at confidence >= 0.9 on
+   the pinned model (`gpt-5-mini` + web, direct OpenAI; never the session
+   transport, never another model). An unavailable source passes only by the
+   documented step-3 rule: every claim supported at the bar and a replacement
+   source proposed (stored for the founder's check; a banned replacement holds).
+   The call runs only inside the monthly budget (`factcheck_budget`); over it
+   the verdict is `unchecked` with reason "monthly budget reached".
+
+Anything but `pass` keeps the row `pending_review`; the reasons and the
+evidence go into `generation_metadata.extra["gates_v2"]`. Never raises.
+"""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import Awaitable, Callable
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+
+from quiz_shared.models.question import GenerationProvenance, Question
+
+from app.corpus.factcheck_budget import FactCheckBudget
+from app.generation import text_hygiene
+from app.generation.language_gate import UNCHECKED, LanguageGate, LanguageVerdict
+from app.scoring.machine_approval import GATE_VERSION
+from app.verification import whole_question_check as wq
+from app.verification.fact_verifier import FactVerifier
+from app.verification.source_fetch import FetchedSource, fetch_source
+from app.verification.source_quality import classify_source
+
+logger = logging.getLogger(__name__)
+
+# The approved fact-check model (#166, 7/7 on the founder reference set).
+# Pinned here on purpose: neither `LLM_ROLE_FACTCHECK` nor a session gateway
+# may change what decides an approval. A change needs eval data + the founder.
+PINNED_FACTCHECK_MODEL = "gpt-5-mini"
+APPROVAL_CONFIDENCE_BAR = 0.9
+BUDGET_REACHED = "monthly budget reached"
+GATES_KEY = "gates_v2"
+
+
+class PinnedFactVerifier(FactVerifier):
+    """The approved model on its approved route (direct OpenAI Responses + web)."""
+
+    def __init__(self) -> None:
+        super().__init__(PINNED_FACTCHECK_MODEL)
+
+    def _session_model(self) -> None:
+        # #238 root cause: session runs silently mapped the fact-check to
+        # session:sonnet (5/7 recall vs 7/7). The gate never takes that route.
+        return None
+
+
+@dataclass
+class GateOutcome:
+    passed: bool
+    checked_at: datetime
+    reasons: list[str] = field(default_factory=list)
+    record: dict = field(default_factory=dict)
+
+    @property
+    def short_reason(self) -> str | None:
+        """Greppable block reason for the import summary, `None` when passed."""
+        return None if self.passed else f"gates_v2={self.reasons[0]}"
+
+
+def _row(q: Question) -> dict:
+    return q.model_dump(mode="json")
+
+
+def _store(q: Question, record: dict) -> None:
+    provenance = q.generation_metadata or GenerationProvenance()
+    extra = dict(provenance.extra)
+    extra[GATES_KEY] = record
+    q.generation_metadata = provenance.model_copy(update={"extra": extra})
+
+
+class QaGates:
+    """Runs gates-v2 over a batch of approval candidates."""
+
+    def __init__(
+        self,
+        budget: FactCheckBudget,
+        *,
+        fetch: Callable[[str], Awaitable[FetchedSource]] = fetch_source,
+        verifier: FactVerifier | None = None,
+        language_gate: LanguageGate | None = None,
+        clock: Callable[[], datetime] = lambda: datetime.now(UTC),
+    ) -> None:
+        self._budget = budget
+        self._fetch = fetch
+        self._verifier = verifier or PinnedFactVerifier()
+        self._language_gate = language_gate or LanguageGate()
+        self._clock = clock
+        self.cost_cents = 0.0
+        self.budget_reached = 0
+
+    async def check(self, questions: list[Question]) -> dict[str, GateOutcome]:
+        """Outcome per question id; also stored on each question."""
+        records = {q.id: {"version": GATE_VERSION} for q in questions}
+        failed: dict[str, str] = {}
+        # When each row's verdict was reached: the row's own `reviewed_at`.
+        decided: dict[str, datetime] = {}
+
+        for q in questions:
+            quality = classify_source(q.source_url or "")
+            records[q.id]["source_quality"] = {
+                "verdict": quality.verdict, "kind": quality.kind,
+                "list_version": quality.list_version,
+            }
+            if quality.banned:
+                failed[q.id] = f"source_banned:{quality.kind}"
+                decided[q.id] = self._clock()
+
+        lang_rows = [
+            q for q in questions
+            if q.id not in failed and q.language in text_hygiene.LANGUAGES
+        ]
+        if lang_rows:
+            verdicts = await self._language(lang_rows)
+            for q, verdict in zip(lang_rows, verdicts):
+                records[q.id]["language"] = {
+                    "status": verdict.status, "findings": verdict.findings,
+                    "model": verdict.model, "version": verdict.version,
+                }
+                if not verdict.passed:
+                    failed[q.id] = f"language_{verdict.status}"
+                    decided[q.id] = self._clock()
+
+        for q in questions:
+            if q.id not in failed:
+                reason = await self._fact_check(q, records[q.id])
+                decided[q.id] = self._clock()
+                if reason is not None:
+                    failed[q.id] = reason
+
+        outcomes: dict[str, GateOutcome] = {}
+        for q in questions:
+            record = records[q.id]
+            reason = failed.get(q.id)
+            record["verdict"] = "pass" if reason is None else "hold"
+            record["reasons"] = [] if reason is None else [reason]
+            checked_at = decided.get(q.id) or self._clock()
+            record["checked_at"] = checked_at.isoformat()
+            _store(q, record)
+            outcomes[q.id] = GateOutcome(reason is None, checked_at, record["reasons"], record)
+        return outcomes
+
+    async def _language(self, rows: list[Question]):
+        try:
+            return await self._language_gate.check([_row(q) for q in rows])
+        except Exception:  # LanguageGate never raises; belt and braces
+            logger.exception("gates-v2: language gate failed")
+            return [LanguageVerdict(UNCHECKED) for _ in rows]
+
+    async def _fact_check(self, q: Question, record: dict) -> str | None:
+        """Fetch the source and fact-check the whole question within budget."""
+        try:
+            reservation = await self._budget.reserve(q.id, PINNED_FACTCHECK_MODEL)
+        except Exception:  # no counter, no paid call
+            logger.exception("gates-v2: spend counter unavailable; fact-check skipped")
+            record["fact_check"] = {"verdict": wq.UNCHECKED, "hold_reasons": ["spend counter unavailable"]}
+            return "factcheck_unchecked:spend counter unavailable"
+        if reservation is None:
+            if not self.budget_reached:
+                logger.error(
+                    "gates-v2: MONTHLY FACT-CHECK BUDGET REACHED (cap %.2f USD). "
+                    "New questions stay pending_review unchecked until next month "
+                    "or a higher QA_FACTCHECK_MONTHLY_CAP_USD.",
+                    self._budget.cap_cents / 100,
+                )
+            self.budget_reached += 1
+            record["fact_check"] = {"verdict": wq.UNCHECKED, "hold_reasons": [BUDGET_REACHED]}
+            return f"factcheck_unchecked:{BUDGET_REACHED}"
+
+        cost = self._budget.estimate_cents  # kept if the check blows up
+        try:
+            source = await self._fetch(q.source_url or "")
+            result = await wq.check_whole_question(
+                _row(q), source, self._verifier, bar=APPROVAL_CONFIDENCE_BAR
+            )
+            cost = result.cost_cents
+        except Exception:  # never raises; a crash holds the row
+            logger.exception("gates-v2: fact-check crashed for %s", q.id)
+            record["fact_check"] = {"verdict": wq.UNCHECKED, "hold_reasons": ["fact-check error"]}
+            return "factcheck_unchecked:error"
+        finally:
+            self.cost_cents += cost
+            try:
+                await self._budget.settle(reservation, cost)
+            except Exception:  # the estimate stays counted
+                logger.exception("gates-v2: could not settle reservation %s", reservation)
+
+        record["source_fetch"] = {
+            "status": source.status, "reason": source.reason, "revid": source.revid,
+            "content_hash": source.content_hash, "fetched_at": source.fetched_at,
+        }
+        record["fact_check"] = {
+            "verdict": result.verdict, "model": PINNED_FACTCHECK_MODEL,
+            "confidence": result.confidence, "findings": result.findings,
+            "hold_reasons": result.hold_reasons, "excerpt_found": result.excerpt_found,
+            "replacement_source_url": result.replacement_source_url,
+            "source_status": result.source_status, "cost_cents": result.cost_cents,
+        }
+        if result.verdict != wq.PASS:
+            return f"factcheck_{result.verdict}"
+        replacement = result.replacement_source_url
+        if replacement and classify_source(replacement).banned:
+            return "factcheck_hold:replacement_source_banned"
+        return None

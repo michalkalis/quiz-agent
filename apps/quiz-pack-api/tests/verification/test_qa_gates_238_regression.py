@@ -20,6 +20,8 @@ from pathlib import Path
 
 import pytest
 from app.generation.language_gate import FAIL, combine
+from app.verification import whole_question_check as wq
+from app.verification.source_fetch import FetchedSource
 from app.verification.source_quality import classify_source
 
 FIXTURES = Path(__file__).parents[1] / "fixtures/qa_gates_238"
@@ -40,6 +42,39 @@ PLAN_STEP = {
     "approval_hash": "step 5 (F5 approval tied to exact text)",
 }
 
+# Step 3 runs a paid model, so the offline set replays the labels the approved
+# model gave in the eval (scripts/qa_gates_238_eval.py export) through the real
+# pass rules. A case the model missed has no catch to replay and stays an
+# expected-fail naming the eval, instead of being forced green.
+REPLAY = json.loads(
+    (Path(__file__).parents[1] / "fixtures/qa_gates_238/fact_check_replay.json").read_text()
+)["cases"]
+# Pinned by name so a changed replay cannot silently move a case either way.
+STEP3_MISSED_CASES = {
+    "6bb25426", "5ce4cc43", "5cd7218e", "6584c288", "9a188120",
+    "8d997468", "9dbfef99", "c28f922e", "f6fdf444",
+}
+STEP3_MISSED = "step 3 (F1) eval: the approved model missed it, see docs/testing/runs/qa-gates-238-eval-2026-12-02"
+
+
+def _replayed(question: dict, bar: float) -> wq.WholeQuestionResult | None:
+    rec = REPLAY.get(question["id"])
+    if rec is None:
+        return None
+    status, _, reason = rec["source_status"].partition(":")
+    src = FetchedSource(question["source_url"], status, reason=reason)
+    return wq.apply_rules(rec["data"], src, bar)
+
+
+def _fact_check(question: dict) -> list[str]:
+    res = _replayed(question, bar=0.0)
+    return res.findings if res else []
+
+
+def _confidence(question: dict) -> list[str]:
+    res = _replayed(question, bar=wq.CONFIDENCE_BAR)
+    return [r for r in res.hold_reasons if "below bar" in r] if res else []
+
 
 def _source_quality(question: dict) -> list[str]:
     q = classify_source(question["source_url"])
@@ -56,6 +91,8 @@ def _language(question: dict) -> list[str]:
 # test_source_fetch.py / test_excerpt_check.py, not by this offline set.
 BUILT_GATES: dict[str, Callable[[dict], list[str]]] = {
     "source_quality": _source_quality,
+    "fact_check": _fact_check,
+    "confidence": _confidence,
     "language": _language,
 }
 
@@ -69,11 +106,9 @@ def _param(case: dict):
     marks = []
     if case["kind"] != "control" and not built:
         steps = sorted({PLAN_STEP[g] for g in case["gates"]})
-        marks.append(
-            pytest.mark.xfail(
-                strict=True, reason="gate not built yet: " + "; ".join(steps)
-            )
-        )
+        marks.append(pytest.mark.xfail(strict=True, reason="gate not built yet: " + "; ".join(steps)))
+    elif case["case"] in STEP3_MISSED_CASES:
+        marks.append(pytest.mark.xfail(strict=True, reason=STEP3_MISSED))
     elif built == ["language"] and case["question"]["language"] not in ("sk", "cs"):
         # F4 is the sk/cs gate; English wording has no gate in the plan yet.
         marks.append(pytest.mark.xfail(strict=True, reason="F4 covers sk/cs only"))

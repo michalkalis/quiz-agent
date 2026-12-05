@@ -137,7 +137,11 @@ Founder 12-03: riadok „Vlastná téma pre túto partiu“ ako prvý v Mojich b
 | 256.6a Riadok „Vlastná téma pre túto partiu“ | hotovo (PR #1109); udalosť `pack_order_opened` je na serveri povolená a nasadená |
 | 256.6b Štart hry spolu po prvej dávke | server hotový, nasadený, vypnutý (PR #1129, prepínač `room_partial_pack_min_build`, pole `awaiting_question`, pokračuje len telefón hostiteľa); appka hotová (PR #1133); zapnúť po vydaní novej verzie prepínačom `room_partial_pack_min_build` |
 
-Neoverené na zariadení ani proti produkcii so zapnutými prepínačmi: celý limit len na hlas, upozornenie pre Plus, hra spolu na balíku, ktorý sa ešte tvorí. Pred zapnutím prejsť v simulátore alebo na telefóne.
+Preklikané 12-05 v simulátore proti miestnemu serveru so zapnutými prepínačmi (snímky `docs/artifacts/256-clickthrough/`): karta na Profile, oznam „Viac hlasu“ a ponuka, upozornenie pre Plus s oboma tlačidlami, denná výzva, hra spolu na balíku, ktorý sa tvorí (hosť cez volania na server), riadok „Vlastná téma pre túto partiu“, „Overené · zdroj“. Preklikanie našlo chybu: po dočítaní otázky appka preskakovala kontroly pred mikrofónom (Plus nedostal upozornenie, hráčovi zadarmo bežalo odpočítavanie); opravené v PR #1140.
+
+Neoverené (miestny server nemá rozpoznávanie reči): samotná hlasová odpoveď, míňanie dennej odmeny a balíka, hra spolu s dvoma skutočnými telefónmi. Overí founder v testovacej verzii.
+
+Pri zapnutí treba štyri nastavenia, nie tri: `voice_only_limit`, `voice_only_min_build`, `room_partial_pack_min_build` a `free_monthly_voice_answers` 30 → 100 (bez neho ostáva zadarmo 30 hlasových odpovedí; mení číslo aj vo verzii 1.3, preto až po vydaní novej verzie).
 
 Rozhodnutia foundera 12-05: pred zapnutím to prekliká agent v simulátore proti miestnemu serveru a founder v testovacej verzii z TestFlightu (build na jeho pokyn); prepínače na produkcii po vydaní zapne agent s founderovým povolením; štítok „aktívne“ na karte Plus ostáva skrytý.
 

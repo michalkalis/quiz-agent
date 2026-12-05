@@ -157,3 +157,4 @@ Každý krok = vlastné PR podľa `.claude/rules/shared.md`. Nič v prod pred s�
 - 2026-11-18: Max API kredit (do 11-06) vypršal: etapa 1 (~50 $) je skutočná útrata, pred behom treba founderov súhlas (útrata nad ~3–4 $ sa schvaľuje vopred). Zaradené po vydaní 1.3.
 - 2026-10-26: plán schválený, celý odhad (110–200 $) „mega náklad“ → etapa 1 do 50 $, ďalej postupne.
 - 2026-10-26: neprešlé otázky najprv ako prehľad, zápis až po súhlase.
+- **2026-12-05:** sedem otázok s nálezom: päť opravených podľa návrhu a znova schválených cez gates-v2; otázka o motokrose vyradená (founder: „moc špecifická otázka a nejasná odpoveď“); otázka o borovičke ostáva zadržaná (odpoveď opravená na „Borievky“, vysvetlenie „oveľa silnejšia“ kontrola faktov číta ako silu alkoholu, treba jasnejšiu vetu). Záznam: `docs/testing/runs/dedup-pairs-229-2026-12-04/applied-2026-12-05.json`.

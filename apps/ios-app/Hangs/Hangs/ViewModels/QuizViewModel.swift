@@ -1111,15 +1111,10 @@ final class QuizViewModel: ObservableObject {
                 // #208.7: a "next" said over the read skips at once; the read's
                 // tail must not start the think window on the way out.
                 guard self.quizState == .askingQuestion else { return }
-                // Silent mode: no mic; only a quick game's deadline (#253.1).
-                guard !self.isSilentMode else {
-                    self.startRecordingOrTimer()
-                    return
-                }
-                self.attemptLedger.latency.openWindow(questionId: self.currentQuestion?.id)
-                self.quizTimersController.startThinkingTimeCountdown(
-                    readingPause: afterSilentRead ? self.silentReadingPause : .zero
-                )
+                // #256: the same guards as every other start of the window
+                // (silent mode, voice used up, the Plus alert) and the latency
+                // window live in `startRecordingOrTimer`.
+                self.startRecordingOrTimer(afterSilentRead: afterSilentRead)
             },
             beginQuestionRead: { [weak self] in self?.voiceCommandCoordinator.beginQuestionRead() ?? false },
             endQuestionRead: { [weak self] in self?.voiceCommandCoordinator.endQuestionRead() },

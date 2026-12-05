@@ -330,4 +330,47 @@ struct VoiceOnlyLimitNoticeTests {
         await rig.vm.toggleRecording()
         #expect(rig.vm.quizState == .recording)
     }
+
+    // MARK: - The read's own tail (the closure AudioDeviceState calls)
+
+    // WHY: the tail of a question read (spoken or silent) used to arm the
+    // think window directly and skip both guards above, so a Plus player on
+    // credits never got the alert and a player without voice still saw a
+    // countdown towards a mic that cannot open. Driven through the closure
+    // handed to AudioDeviceState, not `startRecordingOrTimer`.
+    @Test("after a read, Plus on credits is warned and no think window starts")
+    func readTailWarnsPlusOnCredits() async {
+        let rig = await makeRig(usage: usage(plus: true, credits: 40, used: 1000))
+
+        rig.vm.audioDeviceState.startThinkingTimeCountdown(false)
+
+        #expect(rig.vm.showsPlusVoiceWarning, "credits must not be spent before the player was asked")
+        #expect(rig.vm.taskBag.contains(.thinkingTime) == false)
+        #expect(rig.vm.thinkingTimeCountdown == 0)
+    }
+
+    @Test("after a read, voice used up: no think window, the notice shows")
+    func readTailWithVoiceUsedUp() async {
+        let rig = await makeRig(usage: usage(used: 100))
+
+        rig.vm.audioDeviceState.startThinkingTimeCountdown(false)
+        rig.vm.audioDeviceState.startThinkingTimeCountdown(true)
+
+        #expect(rig.vm.showsVoiceLimitNotice)
+        #expect(rig.vm.taskBag.contains(.thinkingTime) == false, "no countdown towards a mic that cannot open")
+        #expect(rig.vm.thinkingTimeCountdown == 0)
+    }
+
+    @Test("after a read, the normal case still starts the think window; a silent read waits first")
+    func readTailNormalCase() async {
+        let rig = await makeRig(usage: usage(used: 10))
+
+        rig.vm.audioDeviceState.startThinkingTimeCountdown(false)
+        #expect(rig.vm.taskBag.contains(.thinkingTime))
+        #expect(rig.vm.thinkingTimeCountdown == 0, "a spoken read has no reading pause")
+
+        rig.vm.audioDeviceState.startThinkingTimeCountdown(true)
+        #expect(rig.vm.taskBag.contains(.thinkingTime))
+        #expect(rig.vm.thinkingTimeCountdown > 0, "a silent read starts full and still during the reading pause")
+    }
 }

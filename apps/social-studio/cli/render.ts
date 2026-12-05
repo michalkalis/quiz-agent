@@ -19,7 +19,7 @@ import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import {HOOK_SOLO_MS, LEAD_MS, atVoiceRate, eyeOpenAt, reelTimeline, roundTimeline} from '../src/timing';
 import type {CarouselSlideProps, ExplainTrack, Language, Opening, ReelProps, ReelQuestion, ReelStyle, RoundProps, TimedWord} from '../src/types';
 import {APP_DIR, CACHE_DIR, PUBLIC_AUDIO_DIR, VOICE_CHARS_PER_WEEK, VOICE_LEDGER, runOnProd, voiceCharsLeft} from './paths';
-import {explainParts, shapeQuestion, type QuestionInput} from './shape';
+import {explainParts, shapeQuestion, stemShare, type QuestionInput} from './shape';
 import {cutAnswerNumber} from './trim';
 import {hasClip, ownClip} from './voice';
 import {audioDurationMs, ensureWhisper, timeWords} from './whisper';
@@ -207,9 +207,9 @@ async function questionTrack(raw: QuestionInput, q: ReelQuestion): Promise<Quest
 	}
 	const file = path.join(PUBLIC_AUDIO_DIR, path.basename(audio));
 	await ensureWhisper();
-	// MCQ clips also read the options: the stem is only the first part of them.
+	// Clips of questions with options also read them, shown or not: the stem is only the first part.
 	const spoken = raw.spoken_text ?? [q.question, ...q.options].join(' ');
-	const share = q.options.length ? Math.min(1, raw.question.length / spoken.length) : 1;
+	const share = stemShare(raw);
 	// Plus the end of the clip, so the last option stops being marked when the voice stops.
 	const offsets = q.options.length ? [...optionStarts(spoken, raw.question.length, q.options), spoken.length] : [];
 	const {words, optionsAtMs, extraMs} = await timeWords(file, q.language, displayWords, share, {text: spoken, offsets});

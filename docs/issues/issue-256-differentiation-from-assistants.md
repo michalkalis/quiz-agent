@@ -135,9 +135,11 @@ Founder 12-03: riadok „Vlastná téma pre túto partiu“ ako prvý v Mojich b
 | 256.5d Appka: texty a obrazovky | hotovo (PR #1114 karta na Profile, #1131 menšia karta „87/100“, #1135 oznam v hre „Viac hlasu“ + upozornenie pre Plus, #1137 ponuka, „Hlasový balík 100“, denná výzva, hra spolu, sk „ťuknúť“). Rozhodnutia foundera 12-04: počítadlo len na Profile, na Domove nič |
 | 256.5e Zapnutie | po vydaní novej verzie: `voice_only_limit` + `voice_only_min_build` (spúšťa founder alebo s jeho povolením); pri vydaní nahrať do App Store názov „Hlasový balík 100“ (texty sú v `store_copy.json`) |
 | 256.6a Riadok „Vlastná téma pre túto partiu“ | hotovo (PR #1109); udalosť `pack_order_opened` je na serveri povolená a nasadená |
-| 256.6b Štart hry spolu po prvej dávke | server hotový, nasadený, vypnutý (PR #1129, prepínač `room_partial_pack_min_build`, pole `awaiting_question`, pokračuje len telefón hostiteľa); appka v kontrole (PR #1133); zapnúť po vydaní novej verzie |
+| 256.6b Štart hry spolu po prvej dávke | server hotový, nasadený, vypnutý (PR #1129, prepínač `room_partial_pack_min_build`, pole `awaiting_question`, pokračuje len telefón hostiteľa); appka hotová (PR #1133); zapnúť po vydaní novej verzie prepínačom `room_partial_pack_min_build` |
 
 Neoverené na zariadení ani proti produkcii so zapnutými prepínačmi: celý limit len na hlas, upozornenie pre Plus, hra spolu na balíku, ktorý sa ešte tvorí. Pred zapnutím prejsť v simulátore alebo na telefóne.
+
+Rozhodnutia foundera 12-05: pred zapnutím to prekliká agent v simulátore proti miestnemu serveru a founder v testovacej verzii z TestFlightu (build na jeho pokyn); prepínače na produkcii po vydaní zapne agent s founderovým povolením; štítok „aktívne“ na karte Plus ostáva skrytý.
 
 ## Mimo rozsahu
 

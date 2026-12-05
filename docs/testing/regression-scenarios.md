@@ -98,6 +98,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-49 | `RSStartSetupTests.testRS49…` (+ unit `StartSetupGateTests`, `StartSetupFlowTests`) | `--ui-test-start-setup` (the setup is off in every other scenario) |
 | RS-50 | `RSRoomTests.testRS50…` | `--app-config-multiplayer --app-config-shared-quiz` (the picker's pack section needs both switches) |
 | RS-51 | `RSPaywallTests.testRS51…` (+ unit `VoiceOnlyLimitNoticeTests`) | `--ui-test-voice-only-spent` (/usage on the voice-only limit with 0 voice answers left) |
+| RS-52 | `RSRoomTests.testRS52…` (+ unit `RoomPartialPackTests`) | `--ui-test-room-pack-making` (the mock room waits after question 1); the pack's next question arrives over the test listener (`/room/packReady`); the picker, the refusals, the guest's view and leaving while waiting are unit only |
 | RS-start / correct / incorrect / long / mcq-long / mcq-long-options / paywall / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged |
 | (a11y) | `A11yIdentifierTests.testHomeMenuItemsAreLocatableByIdentifier` | #180 track E guard: SwiftUI Menu items still expose their identifier to XCUITest |
 
@@ -1252,3 +1253,24 @@ offer, and closing the offer lands on the same question. The mic never opens.
 Answer opens `question.textField` and the probe stays `askingQuestion` (no
 mic); the typed answer reaches the result. App alive.
 
+---
+
+## RS-52: The game waits for a pack still being made, then goes on
+
+**Type:** XCUITest (`RSRoomTests`). #256.6b (a game together on a custom pack
+still being made).
+
+**Hypothesis:** a game together that catches up with its pack waits instead of
+ending, the host can still leave, and the host's phone fetches the next
+question by itself once the pack stored it.
+
+**Preconditions:** `--ui-test --app-config-multiplayer --ui-test-room-pack-making`
+(the mock room has no question after question 1 until `/room/packReady`).
+
+**Steps:** host a game (per-question reveal), answer `mcq.option.b`,
+`room.next`, wait for `room.awaitingQuestion`, POST `/room/packReady` over the
+test listener.
+
+**Asserts:** `room.awaitingQuestion` shows after Next, `room.final.winner` does
+not, `room.close` is hittable; `room.answer.type` (question 2) shows within
+15 s of `/room/packReady` and the waiting slot is gone. App alive.

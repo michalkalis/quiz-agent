@@ -27,6 +27,8 @@ final class RoomViewModel: ObservableObject, Identifiable {
         case reveal
         /// The question closed, results come at the end (`reveal_mode == round`).
         case roundWait
+        /// #256.6b: the game caught up with a custom pack still being made.
+        case awaitingQuestion
         case finished
         /// The game is gone: the host ended it or removed this player.
         case ended
@@ -150,6 +152,10 @@ final class RoomViewModel: ObservableObject, Identifiable {
     var questionAudioPath: String?
     var guestReadTask: Task<Void, Never>?
     var guestReadQuestionId: String?
+    /// #256.6b: the host's phone asks for the awaited question again (`RoomViewModel+Awaiting`).
+    var awaitingRetryTask: Task<Void, Never>?
+    /// The app is in the background: the host's retries rest until it is back.
+    var isInBackground = false
     private var draftWatcher: Task<Void, Never>?
     private var draftWatcherQuestionId: String?
 
@@ -213,6 +219,7 @@ final class RoomViewModel: ObservableObject, Identifiable {
         case .lobby: return .lobby
         case .finished: return .finished
         case .playing:
+            if state?.awaitingQuestion == true { return .awaitingQuestion }
             guard let round = state?.round, round.phase == .revealed else { return .question }
             return state?.revealMode == .round ? .roundWait : .reveal
         }
@@ -418,6 +425,8 @@ final class RoomViewModel: ObservableObject, Identifiable {
     /// is reported once per question; never during a phone call. No penalty,
     /// only the host sees it at the end.
     func appMovedToBackground() {
+        isInBackground = true
+        stopAwaitingRetry()
         guard let roomId = state?.roomId, let round,
               round.phase == .reading || round.phase == .answering,
               round.yourAnswer == nil, submittingAnswer == nil,
@@ -428,7 +437,9 @@ final class RoomViewModel: ObservableObject, Identifiable {
     }
 
     func appBecameActive() {
+        isInBackground = false
         guard pollTask != nil else { return }
+        if isHost, screen == .awaitingQuestion { startAwaitingRetry() }
         Task { await refresh() }
     }
 
@@ -467,6 +478,7 @@ final class RoomViewModel: ObservableObject, Identifiable {
         readTask?.cancel()
         guestReadTask?.cancel()
         advanceTask?.cancel()
+        stopAwaitingRetry()
         draftWatcher?.cancel()
         draftWatcherQuestionId = nil
         autoAdvanceLeft = nil

@@ -59,6 +59,8 @@ enum AppScreen: String, CaseIterable {
     case roomQuestionPaused, roomQuestionPausedHost
     /// #249.5: a typed-answer question with solo's Answer and Type (guest, host) and the open mic.
     case roomQuestionTyped, roomQuestionTypedHost, roomQuestionRecording
+    /// #256.6b: the game waits for the next question of a pack still being made (a guest's phone).
+    case roomAwaitingQuestion
     case profile, profileNewPlayer, profileLoadFailed, allStats
     case recapShareImage
     /// #232: share a quiz by link (1A send card, 4A ranking, 3 paste row, 5A picker).

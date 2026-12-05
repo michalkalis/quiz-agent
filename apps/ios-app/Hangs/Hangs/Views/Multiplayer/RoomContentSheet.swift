@@ -5,7 +5,8 @@
 //  #232 (founder 2026-11-14, variant 5A): "What we play" — categories, or one
 //  of the host's custom packs. #249.1: the categories are chosen right here as
 //  the same vertical list as solo (the room's own choice, never solo's). A pack still being made
-//  shows how far it is and cannot be picked yet.
+//  shows how far it is; #256.6b: it can be picked once its first questions are
+//  ready (the server may still refuse, and says why).
 //
 
 import SwiftUI
@@ -81,7 +82,7 @@ struct RoomContentSheet: View {
         .presentationDetents([.large])
         .task { if viewModel.packsEnabled() { await packs.refresh() } }
         // The order keeps running behind the sheet; closing it shows the new
-        // order in the list ("N of M ready", not selectable until complete).
+        // order in the list ("N of M ready", selectable from its first questions).
         .sheet(isPresented: $showingOrderFlow, onDismiss: orderFlowDismissed) {
             if let createPack {
                 OrderPackFlowView(
@@ -163,6 +164,9 @@ struct RoomContentSheet: View {
     @ViewBuilder private func packOption(_ order: OrderSnapshot) -> some View {
         if order.isFinishedPack, let packId = order.packId {
             option(.pack(id: packId, title: order.displayTitle), title: Text(verbatim: order.displayTitle), detail: nil)
+                .accessibilityIdentifier("room.content.pack.\(order.id)")
+        } else if order.isPlayable, order.readyCount >= 1, let packId = order.packId {
+            option(.pack(id: packId, title: order.displayTitle), title: Text(verbatim: order.displayTitle), detail: Text("\(order.readyCount) of \(order.targetCount) ready"))
                 .accessibilityIdentifier("room.content.pack.\(order.id)")
         } else {
             option(nil, title: Text(verbatim: order.displayTitle), detail: Text("\(order.readyCount) of \(order.targetCount) ready"))

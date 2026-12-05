@@ -6073,6 +6073,29 @@
         }
       }
     },
+    "Everyone needs the latest version of Trubbo to play a pack that is still being made." : {
+      "comment" : "Hra spolu: a player's app is too old for a custom pack still being made; everyone must update",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetci potrebujú najnovšiu verziu Trubbo, aby mohli hrať balík, ktorý ešte vzniká."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všichni potřebují nejnovější verzi Trubbo, aby mohli hrát balíček, který ještě vzniká."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усім потрібна найновіша версія Trubbo, щоб грати набір, який ще створюється."
+          }
+        }
+      }
+    },
     "Finish it and get %lld extra voice answers today." : {
       "comment" : "#256 voice-only limit: Home daily challenge row, not played: the reward promise in voice answers; the number comes from the server",
       "localizations" : {
@@ -6345,6 +6368,29 @@
         }
       }
     },
+    "Only a finished pack can be played together. Pick it again once all its questions are ready." : {
+      "comment" : "Hra spolu: the server refused a custom pack that is not finished (feature off or the host's app too old)",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spolu sa dá hrať len hotový balík. Vyber ho znova, keď budú všetky jeho otázky hotové."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Společně jde hrát jen hotový balíček. Vyber ho znovu, až budou všechny jeho otázky hotové."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разом можна грати лише готовий набір. Обери його знову, коли всі його питання будуть готові."
+          }
+        }
+      }
+    },
     "Only the host's own voice answers count toward the limit; guests play with no limit." : {
       "comment" : "Hra spolu start screen on the voice-only limit (#256): what counts toward the monthly voice limit in a game together",
       "localizations" : {
@@ -6387,6 +6433,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Грай без голосу"
+          }
+        }
+      }
+    },
+    "Questions are added as you play. The quiz goes on by itself for everyone once the next one is ready." : {
+      "comment" : "Hra spolu (#256.6b): the game waits for the next question of a custom pack still being made",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otázky pribúdajú počas hry. Kvíz pokračuje sám pre všetkých, keď bude ďalšia otázka hotová."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otázky přibývají během hry. Kvíz pokračuje sám pro všechny, jakmile bude další otázka hotová."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Питання додаються під час гри. Вікторина продовжиться сама для всіх, щойно наступне питання буде готове."
           }
         }
       }
@@ -6456,6 +6525,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Наступні голосові відповіді списуються з твого Голосового набору."
+          }
+        }
+      }
+    },
+    "The pack's first questions aren't ready yet. Try again in a moment." : {
+      "comment" : "Hra spolu: the custom pack being made has no stored question yet",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prvé otázky balíka ešte nie sú hotové. Skús to o chvíľu znova."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "První otázky balíčku ještě nejsou hotové. Zkus to za chvíli znovu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перші питання набору ще не готові. Спробуй ще раз за хвилинку."
           }
         }
       }

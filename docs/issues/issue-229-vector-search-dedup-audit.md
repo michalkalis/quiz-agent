@@ -34,5 +34,5 @@ Founder: „rag/embedding databáza otázok a teda kontrola duplicít a celkovo 
 ## Existujúce duplicity (founder 2026-12-05, rozhodovacia stránka „Opravy siedmich otázok a existujúce duplicity“)
 
 - [x] 20 duplicitných otázok v tom istom jazyku vyradených z hry (archivované: en 7, sk 10, cs 3).
-- [x] Anglické dvojčatá slovenských a českých otázok skryté sk/cs hráčom: 160 anglických otázok má `language_dependent = true` (hra ich potom sk/cs session nepodá, anglickým hráčom ostávajú). Príznak je tu použitý v širšom zmysle „nepodávať mimo angličtiny“, nie len pre slovné hračky.
+- [x] Anglické dvojčatá slovenských a českých otázok skryté sk/cs hráčom: 158 anglických otázok dostalo `language_dependent = true`, ďalšie 2 dvojčatá ho už mali (hra ich potom sk/cs session nepodá, anglickým hráčom ostávajú). Príznak je tu použitý v širšom zmysle „nepodávať mimo angličtiny“, nie len pre slovné hračky.
 - Zoznam id a návrat späť: `docs/testing/runs/dedup-pairs-229-2026-12-04/applied-2026-12-05.json`. Dvojice posudzoval jeden čitateľ (agent), nie founder.

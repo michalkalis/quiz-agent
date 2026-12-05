@@ -27,7 +27,7 @@
   "3fc75662-dd27-4059-a66b-10139a053536"
  ],
  "english_twins_hidden_from_sk_cs": {
-  "how": "language_dependent set to true (2 of 160 already were)",
+  "how": "language_dependent set to true",
   "ids": [
    "02215863-4c8d-46b7-af83-9b81f59f8b93",
    "075dde07-c5f8-4c1b-bbfd-1a6d075f0c16",
@@ -40,7 +40,6 @@
    "142bfc44-dd68-4d6e-8ccb-bb6e4e2d7246",
    "152e05cc-4d48-4125-ae77-e6a4879c4df6",
    "1b929fbe-7d63-44f1-a06c-62cd878731fc",
-   "1c0f0b46-902d-4655-b547-b2975118327a",
    "1d1dd945-0927-4733-a5e1-060a2ad9706c",
    "1d4f9499-d061-4581-af54-b369cde044c9",
    "1e162982-4224-417e-a8ae-9f5f10adbf24",
@@ -172,7 +171,6 @@
    "ded23285-39e9-4084-b428-4e487ef94c0c",
    "e11ecd21-03d0-4dd2-b914-51a86d28667d",
    "e298640c-69d7-4674-981c-7b8c5126668f",
-   "e2de48a3-af78-485b-bcca-c084a92803dd",
    "e2e0e2d1-52a6-4c88-959a-0b2b6a7930a6",
    "e32914ad-ae2d-4cb2-ae2b-99e4621b39cb",
    "e84528b3-42a1-45af-80ec-f7a5595de194",
@@ -189,7 +187,14 @@
    "faf12e21-d600-48ec-a631-2234261cb49d",
    "fd1e5e28-94c9-47a2-9d6e-b07acee2c372",
    "ffda794d-435c-4fc5-b7d2-96d3e58dc6cf"
-  ]
+  ],
+  "already_true_before": {
+   "ids": [
+    "1c0f0b46-902d-4655-b547-b2975118327a",
+    "e2de48a3-af78-485b-bcca-c084a92803dd"
+   ],
+   "evidence": "original import batch files in the repo mark exactly these two as language_dependent (152 of the 160 ids found there); production keeps no change history for this flag"
+  }
  },
  "text_fixes_reapproved_by_gates_v2": [
   "f02be594-795f-407b-a93a-895387472d23",
@@ -202,5 +207,5 @@
   "id": "c9985c8f-8b27-44dd-84a7-e3d2167a8470",
   "why": "fact-check reads 'oveľa silnejšia' as alcohol strength; needs clearer wording, founder to confirm"
  },
- "undo": "archived -> review_status='approved'; hidden -> language_dependent=false for the listed ids"
+ "undo": "archived -> review_status='approved'; hidden -> language_dependent=false for english_twins_hidden_from_sk_cs.ids only (the two in already_true_before stay true)"
 }

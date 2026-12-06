@@ -1,5 +1,6 @@
 # texts
 trubbo
+Skip
 Who's playing?
 setup-classic
 Classic game
@@ -16,10 +17,17 @@ Multiplayer
 Everyone answers on their own phone.
 In one room
 Even from afar
+Your answers and pack topics are processed by third-party AI services. By continuing, you agree.
+Privacy Policy
+Next
 # identifiers
 setup.root
+setup.skip
 setup.who
 setup.who.this_phone
 setup.who.kids
 setup.who.multiplayer
+setup.aiDisclosure
+setup.privacyPolicy
 setup.steps
+setup.next

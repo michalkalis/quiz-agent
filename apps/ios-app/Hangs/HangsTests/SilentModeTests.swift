@@ -125,7 +125,14 @@ struct SilentModeTests {
     func soundQuizStillSpeaks() async {
         let rig = makeRig(silent: false)
 
+        // #253: iOS asks only after the app's own explanation; the player
+        // reads it and taps "Allow Microphone".
+        let allow = Task {
+            await pumpUntil({ rig.vm.showsMicrophoneExplanation }, "no microphone explanation before the system prompt")
+            rig.vm.acknowledgeMicrophoneExplanation()
+        }
         await rig.vm.startNewQuiz()
+        await allow.value
 
         #expect(rig.audio.playOpusCallCount == 1)
         #expect(rig.audio.micPermissionRequestCount == 1)

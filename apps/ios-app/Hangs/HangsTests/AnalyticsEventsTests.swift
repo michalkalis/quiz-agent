@@ -23,6 +23,7 @@ import Testing
 /// rename or typo would lose data without an error anywhere. Change both together.
 private let backendClientEvents: [String: Set<String>] = [
     "app_opened": ["launch"],
+    // Sent by builds before #253 (the start setup replaced the onboarding).
     "onboarding_finished": ["outcome", "step"],
     "quiz_context": ["audio_route", "voice_commands_enabled", "entry_point", "timezone", "quick_game", "silent_mode"],
     // #240.9: reason + question, and `build_channel` on every event below.
@@ -79,14 +80,17 @@ private let backendClientEvents: [String: Set<String>] = [
     "family_topic_empty": ["band", "topic"],
     "extra_category_quiz_started": ["category"],
     "start_setup_shown": ["trigger"],
-    "start_setup_completed": ["who", "pace", "sound"],
+    "start_setup_completed": ["who", "pace", "sound", "changed"],
+    "start_setup_skipped": ["step"],
+    "start_setup_step_viewed": ["step"],
+    "start_setup_auto_show_changed": ["enabled", "source"],
+    "mic_permission_asked": ["source", "granted"],
     "home_play_settings_opened": [],
 ]
 
 /// One instance of every case, with every optional property present.
 private let everyEvent: [AnalyticsEvent] = [
     .appOpened(launch: .cold),
-    .onboardingFinished(outcome: .commandsOn, step: "commands"),
     .quizContext(audioRoute: .carplay, voiceCommandsEnabled: true, entryPoint: .home, timezone: "Europe/Bratislava", quickGame: true, silentMode: true),
     .quizAbandoned(questionsAnswered: 3, phase: "askingQuestion", reason: .endQuiz, question: 4),
     .answerSubmitted(inputMode: .voice, questionId: "q_001", isRetry: false, latencyMs: 1500),
@@ -142,7 +146,11 @@ private let everyEvent: [AnalyticsEvent] = [
     .familyTopicEmpty(band: .kids10to12, topic: "family-harry-potter"),
     .extraCategoryQuizStarted(category: "extra-techno"),
     .startSetupShown(trigger: .newDay),
-    .startSetupCompleted(who: .thisPhone, pace: .fast, sound: .quiet),
+    .startSetupCompleted(who: .thisPhone, pace: .fast, sound: .quiet, changed: true),
+    .startSetupSkipped(step: .pace),
+    .startSetupStepViewed(step: .who),
+    .startSetupAutoShowChanged(enabled: false, source: .neverAgain),
+    .micPermissionAsked(source: .setup, granted: false),
     .homePlaySettingsOpened,
 ]
 

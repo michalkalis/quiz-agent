@@ -95,7 +95,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-46 | `RSResultTests.testRS46…` | "Fast" picked in the Home "How you play" sheet (`home.playStyle.pace`), so the skip skips the result screen |
 | RS-47 | `RSPaywallTests.testRS47…` (+ unit `VoiceAllowanceTests`) | `--ui-test-voice-limit` (every voice upload throws the 429 `voice_limit_reached`) |
 | RS-48 | `RSResultTests.testRS48…` (+ unit `SilentModeTests`) | "Quietly" picked in the Home "How you play" sheet (`home.playStyle.sound`) |
-| RS-49 | `RSStartSetupTests.testRS49…` (+ unit `StartSetupGateTests`, `StartSetupFlowTests`) | `--ui-test-start-setup` (the setup is off in every other scenario) |
+| RS-49 | `RSStartSetupTests.testRS49…` (+ unit `StartSetupGateTests`, `StartSetupFlowTests`, `StartSetupMicrophoneTests`, `MicPermissionAtFirstQuestionTests`) | `--ui-test-start-setup` (the setup is off in every other scenario) |
 | RS-50 | `RSRoomTests.testRS50…` | `--app-config-multiplayer --app-config-shared-quiz` (the picker's pack section needs both switches) |
 | RS-51 | `RSPaywallTests.testRS51…` (+ unit `VoiceOnlyLimitNoticeTests`) | `--ui-test-voice-only-spent` (/usage on the voice-only limit with 0 voice answers left) |
 | RS-52 | `RSRoomTests.testRS52…` (+ unit `RoomPartialPackTests`) | `--ui-test-room-pack-making` (the mock room waits after question 1); the pack's next question arrives over the test listener (`/room/packReady`); the picker, the refusals, the guest's view and leaving while waiting are unit only |
@@ -1160,32 +1160,46 @@ the result appears without `result.hearIt`. App alive.
 
 ## RS-49: The start setup stands before Home and hands its picks to it
 
-**Type:** XCUITest (`RSStartSetupTests`). #253 (founder 2026-11-29/30).
+**Type:** XCUITest (`RSStartSetupTests`). #253 (founder 2026-11-29/30, 2026-12-02, 2026-12-03).
 
-**Hypothesis:** the setup comes before Home with nothing picked, Next stays
-off until a pick, "This phone" asks the pace and the sound and Home's "How
-you play" card then names them; "Multiplayer" ends it at once on the
-Together tab. The timing rules (2 h away, a new day, links, CarPlay) are
-unit tests (`StartSetupGateTests`).
+**Hypothesis:** the setup comes before Home (on the first launch instead of
+the old onboarding), a tap on an answer moves on, a swipe goes back with the
+earlier pick kept, "Skip" and "Next"/"Done" are on every question, and its
+picks reach Home's "How you play" card. iOS asks for the microphone only
+after the app's own explanation. The timing rules (new day, links, CarPlay,
+back-off after two skips, stop after the same answers twice) are unit tests
+(`StartSetupGateTests`, `StartSetupMicrophoneTests`,
+`MicPermissionAtFirstQuestionTests`).
 
-**Preconditions:** `--ui-test --ui-test-start-setup --app-config-multiplayer`
-(the mock store has never seen the setup, so it comes at launch).
+**Preconditions:** `--ui-test --ui-test-start-setup` (the setup is off in
+every other scenario); `--ui-test-first-run` = a fresh install with the
+microphone never asked; `--ui-test-mic-refused` = the microphone will be
+refused; `--ui-test-start-setup-skipped-once` = the last setup was skipped;
+`--app-config-multiplayer` where Multiplayer is offered.
 
-**Steps:** (a) `setup.who.this_phone`, `setup.next`, `setup.pace.fast`,
-`setup.next`, `setup.sound.quiet`, `setup.next`. (b) relaunch,
-`setup.who.multiplayer`, `setup.next`.
+**Steps and asserts:**
+- (a) Classic game → Timed → swipe back (Timed still picked) → Timed → Audio
+  off → Home; the card reads "Timed · Audio off".
+- (b) Multiplayer → the Together tab (`room.host`).
+- (c) With kids (`--app-config-family`) → age → pace (founder 2026-12-02:
+  kids can play Timed too, with longer limits per age) → swipe back to the
+  age (kept) → Timed → Audio off → Home in the family version
+  (`home.startFamily`), no second age question.
+- (d) Classic game → Skip on the pace → Home with the defaults.
+- (e) First launch: AI services disclosure on the first question, Next off
+  until an answer; "Audio mode: on" shows `setup.micNote` and stays, "Allow
+  Microphone" (`setup.next`) asks, Home reads "Relaxed · Audio on"; no old
+  onboarding afterwards.
+- (f) First launch, mic refused: "Audio mode: on" → explanation → "Allow
+  Microphone" → refused: `setup.micOff` and `setup.openSettings`, audio off
+  picked, Done → Home "Timed · Audio off".
+- (g) Second skip in a row: native "Don't show this again?" (message: how
+  you play can be changed under How you play) → Yes → Home, setup gone. No
+  switch brings it back (founder 2026-12-03).
+- (h) First launch skipped, then Start: `micExplanation.allow` and
+  `micExplanation.note` before iOS asks; Allow → the first question.
 
-**Asserts:** `setup.root` at launch and no `home.startQuiz`; `setup.next`
-disabled before each pick and enabled after; (a) Home appears and
-`home.playStyle` reads "Fast · Quietly"; (b) `room.host` on the Together
-tab. App alive.
-
-**(c) With kids** (`testRS49cKidsAskTheAge`, `--app-config-family`):
-`setup.who.kids`, `setup.age.kids_7_9`, then the pace step (founder
-2026-12-02: kids can play Timed too, with longer limits per age); swipe back
-to the age (kept selected), tap it, `setup.pace.fast`, `setup.sound.quiet`.
-Asserts: the age moves on to `setup.pace.fast`; Home opens in the family
-version (`home.startFamily`) without asking the age again. App alive.
+Every scenario asserts the app is alive.
 
 ---
 

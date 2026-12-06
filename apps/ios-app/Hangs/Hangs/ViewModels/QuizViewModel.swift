@@ -256,6 +256,10 @@ final class QuizViewModel: ObservableObject {
     @Published private(set) var questionShortfall: QuestionShortfall?
 
     @Published var errorMessage: String? // Inline errors shown in QuestionView (e.g., recording failures)
+    /// #253 (founder 2026-12-03): the app's own microphone explanation is on
+    /// screen at a quiz start; iOS asks only after it is acknowledged.
+    @Published var showsMicrophoneExplanation = false
+    var microphoneExplanationAcknowledged: CheckedContinuation<Void, Never>?
     /// Display model for the full-screen Error state, built by `setError` via
     /// `AppErrorModel.from` so ErrorView shows localised copy + the right CTA (54.15).
     @Published private(set) var activeErrorModel: AppErrorModel?
@@ -1495,8 +1499,14 @@ final class QuizViewModel: ObservableObject {
             // helper hops off the main actor even when it does nothing, which
             // shifted the RS timing for every quiz start.
             // Silent mode never opens the mic, so it never asks for it.
+            // #253: also the lazy ask for a player who skipped the setup or
+            // answered "Audio mode: off" there, after the app's own
+            // explanation (founder 2026-12-03).
             if audioService.microphonePermissionStatus == .undetermined, !isSilentMode {
-                _ = await audioService.requestMicrophonePermission()
+                await explainMicrophone()
+                try Task.checkCancellation()
+                let granted = await audioService.requestMicrophonePermission()
+                trackAnalytics(.micPermissionAsked(source: .quizStart, granted: granted))
             }
 
             // #204.9: this round's voice settings, before the session setup

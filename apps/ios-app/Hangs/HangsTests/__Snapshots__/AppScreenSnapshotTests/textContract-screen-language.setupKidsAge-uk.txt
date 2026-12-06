@@ -1,5 +1,6 @@
 # texts
 trubbo
+Пропусти
 Хто грає?
 Назад
 setup-classic
@@ -25,8 +26,10 @@ setup-multiplayer
 Короткі питання, відповідь голосом
 10–12
 Довші питання, відповідь голосом
+Далі
 # identifiers
 setup.root
+setup.skip
 setup.who
 setup.back
 setup.who.this_phone
@@ -38,3 +41,4 @@ setup.age.kids_4_6
 setup.age.kids_7_9
 setup.age.kids_10_12
 setup.steps
+setup.next

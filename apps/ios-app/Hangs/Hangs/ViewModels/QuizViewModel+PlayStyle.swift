@@ -49,6 +49,25 @@ extension QuizViewModel {
         return options
     }
 
+    /// What a returning player's setup opens with (founder 2026-12-02): how
+    /// the app plays now. Multiplayer only when it was the last answer and
+    /// is still offered; the settings cannot hold it.
+    func startSetupPreselection(lastWho: StartSetupFlow.Who?, options: [StartSetupFlow.Who]) -> StartSetupFlow.Picks {
+        let who: StartSetupFlow.Who = if lastWho == .multiplayer, options.contains(.multiplayer) {
+            .multiplayer
+        } else if isFamilyModeOn, options.contains(.kids) {
+            .kids
+        } else {
+            .thisPhone
+        }
+        return StartSetupFlow.picks(
+            who: who,
+            pace: settings.quickGame ? .fast : .explained,
+            sound: settings.silentMode ? .quiet : .voice,
+            band: familySettings.band
+        )
+    }
+
     /// The finished setup's picks become the Home settings. Together leaves
     /// them as they are: the host sets the game's rules in the lobby.
     func applyStartSetup(_ picks: StartSetupFlow.Picks) {

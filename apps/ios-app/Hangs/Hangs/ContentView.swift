@@ -11,7 +11,6 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject var appState: AppState
     @StateObject private var viewModel: QuizViewModel
-    @StateObject private var onboardingVM: OnboardingViewModel
     // #111: owns the pushed-stack path for the root NavigationStack, replacing
     // the old broadcast-notification + identity-reset teardown bridge.
     @StateObject private var navModel = NavigationModel()
@@ -21,8 +20,6 @@ struct ContentView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The phone window's own phase (the car screen keeps the app active).
     @Environment(\.scenePhase) private var scenePhase
-    @State private var showOnboarding: Bool
-    @State private var showOnboardingReplay = false
     // #58 §9 / #217.4: contextual sign-in sheet after every purchase (decision 10).
     @StateObject private var signInPrompt: SignInPromptCoordinator
     // #108C: keeps the screen awake for the duration of an active quiz.
@@ -51,17 +48,6 @@ struct ContentView: View {
         _sharedQuiz = ObservedObject(wrappedValue: appState.sharedQuizInbox)
         _startSetup = ObservedObject(wrappedValue: appState.startSetup)
         _dailyChallenge = StateObject(wrappedValue: DailyChallengeViewModel(network: appState.networkService))
-        _onboardingVM = StateObject(wrappedValue: OnboardingViewModel(
-            audioService: appState.audioService,
-            persistenceStore: appState.persistenceStore,
-            analytics: appState.analytics,
-            // #237: the coordinator raises the speech-recognition prompt, reports
-            // the answer and re-arms the listener once commands are ready.
-            enableCommands: { [weak quizViewModel] in
-                await quizViewModel?.enableVoiceCommands(source: .onboarding)
-            }
-        ))
-        _showOnboarding = State(initialValue: !appState.persistenceStore.hasCompletedOnboarding)
         var signInPromptAtLaunch: SignInPromptPurchase?
         #if DEBUG
             // `--ui-test-signin-prompt`: present the #58 §9 contextual sign-in
@@ -78,16 +64,9 @@ struct ContentView: View {
 
     var body: some View {
         Group {
-            if showOnboarding {
-                OnboardingView(viewModel: onboardingVM)
-                    .onChange(of: onboardingVM.isComplete) { _, complete in
-                        guard complete else { return }
-                        showOnboarding = false
-                        // A friend's link that waited for the AI disclosure.
-                        openPendingSharedQuiz()
-                        startSetup.onboardingFinished(startSetupContext)
-                    }
-            } else if startSetup.isPresented {
+            // #253 (founder 2026-12-02): the first launch's setup is the
+            // onboarding; the microphone is asked for when it is needed.
+            if startSetup.isPresented {
                 startSetupScreen
             } else {
                 mainContent
@@ -99,8 +78,8 @@ struct ContentView: View {
             QuestionReportNoticeHost(outbox: appState.questionReportOutbox)
         }
         .onChange(of: scenePhase, initial: true) { _, phase in windowPhaseChanged(phase) }
-        // #232: a friend's link opens over the first launch's onboarding once
-        // the AI disclosure on its first page was accepted (#240 audit finding 23).
+        // #232: a friend's link opens over the first launch's setup once the
+        // AI disclosure on its first question was accepted (#240 audit finding 23).
         .onReceive(sharedQuiz.$token) { token in
             // @Published delivers before the new value is stored.
             if token != nil { Task { openPendingSharedQuiz() } }
@@ -116,10 +95,28 @@ struct ContentView: View {
     // MARK: - Start setup (#253)
 
     private var startSetupScreen: some View {
-        StartSetupView(
-            whoOptions: viewModel.startSetupWhoOptions(multiplayerEnabled: appConfig.multiplayerEnabled),
-            onFinish: finishStartSetup
+        let options = viewModel.startSetupWhoOptions(multiplayerEnabled: appConfig.multiplayerEnabled)
+        return StartSetupView(
+            whoOptions: options,
+            flow: startSetup.isFirstLaunch ? StartSetupFlow() : StartSetupFlow(preselected: startSetupPreselection),
+            isFirstLaunch: startSetup.isFirstLaunch,
+            asksMicrophone: startSetup.asksMicrophone,
+            actions: StartSetupView.Actions(
+                skip: skipStartSetup,
+                finish: finishStartSetup,
+                stepViewed: startSetup.stepViewed,
+                disclosureAccepted: startSetupDisclosureAccepted,
+                requestMicrophone: startSetup.requestMicrophone
+            )
         )
+        .alert("Don't show this again?", isPresented: neverAgainBinding) {
+            Button("Yes") { answerNeverAgain(true) }
+                .accessibilityIdentifier("setup.neverAgain.yes")
+            Button("Not now", role: .cancel) { answerNeverAgain(false) }
+                .accessibilityIdentifier("setup.neverAgain.notNow")
+        } message: {
+            Text("You can change how you play anytime under How you play.")
+        }
         // Home is not on screen yet, so the setup asks for the family topics
         // itself: "With kids" is offered only while there are some.
         .task(id: startSetupFamilyRequest) {
@@ -139,7 +136,6 @@ struct ContentView: View {
     /// What decides whether the setup may come up now.
     private var startSetupContext: StartSetupGate.Context {
         StartSetupGate.Context(
-            isOnboardingShown: showOnboarding,
             opensLink: sharedQuiz.token != nil || appState.roomInvites.invite != nil,
             isCarPlayActive: viewModel.isCarPlaySceneForeground,
             isAtRest: isAtRestForSignInPrompt(quizState: viewModel.quizState) && viewModel.quizScreen == .home
@@ -160,20 +156,48 @@ struct ContentView: View {
     /// The setup comes before Home: it ends on Home (or Together), never on
     /// a screen left open before the break.
     private func finishStartSetup(_ picks: StartSetupFlow.Picks) {
+        let preselected = startSetup.isFirstLaunch ? nil : startSetupPreselection
         navModel.clearAll()
         viewModel.applyStartSetup(picks)
         opensTogetherTab = picks.who == .multiplayer
-        startSetup.complete(picks)
+        startSetup.complete(picks, preselected: preselected)
     }
 
-    /// #82 item 5: replay presents as a cover over the existing navigation
-    /// stack instead of swapping the whole tree — swapping tore down the
-    /// stack, so finishing the replay always dumped the user on Home rather
-    /// than back in Settings where they started it. First-launch onboarding
-    /// keeps the tree swap (there is no stack to preserve yet).
+    /// How the app plays now, before the setup's answers are applied.
+    private var startSetupPreselection: StartSetupFlow.Picks {
+        viewModel.startSetupPreselection(
+            lastWho: startSetup.lastWho,
+            options: viewModel.startSetupWhoOptions(multiplayerEnabled: appConfig.multiplayerEnabled)
+        )
+    }
+
+    /// The disclosure is accepted: a friend's link that waited for it opens.
+    private func startSetupDisclosureAccepted() {
+        startSetup.disclosureAccepted()
+        openPendingSharedQuiz()
+    }
+
+    private var neverAgainBinding: Binding<Bool> {
+        Binding(get: { startSetup.asksNeverAgain }, set: { _ in })
+    }
+
+    /// "Don't show this again?" answered: either way the setup closes on Home.
+    private func answerNeverAgain(_ neverAgain: Bool) {
+        startSetup.answerNeverAgain(neverAgain)
+    }
+
+    /// "Skip" lands where finishing lands, on Home, with the settings as
+    /// they were.
+    private func skipStartSetup(on step: StartSetupFlow.Step) {
+        navModel.clearAll()
+        opensTogetherTab = false
+        startSetup.skip(on: step)
+    }
+
+    /// "Replay intro" in Settings: the intro is the start setup since #253;
+    /// like every setup it ends on Home.
     private func replayOnboarding() {
-        onboardingVM.startOnboarding()
-        showOnboardingReplay = true
+        startSetup.showAgain()
     }
 
     /// Start a quiz that plays the delivered custom pack (#95). Moved here
@@ -305,9 +329,8 @@ struct ContentView: View {
     /// disclosed before first use (#209, #240 audit finding 23).
     private func openPendingSharedQuiz() {
         guard appConfig.sharedQuizEnabled, room == nil, viewModel.quizState == .idle,
-              SharedQuizInbox.mayOpen(isOnboardingShown: showOnboarding),
+              SharedQuizInbox.mayOpen(isOnboardingShown: startSetup.isFirstLaunch && startSetup.isPresented),
               let token = sharedQuiz.take() else { return }
-        showOnboarding = false
         startSetup.linkOpened()
         viewModel.beginSharedQuiz(token: token)
     }
@@ -437,11 +460,10 @@ struct ContentView: View {
         .onChange(of: viewModel.isNarratingRecap) { _, isNarratingRecap in
             screenAwakeWriter.apply(state: viewModel.quizState, isNarratingRecap: isNarratingRecap)
         }
-        .fullScreenCover(isPresented: $showOnboardingReplay) {
-            OnboardingView(viewModel: onboardingVM)
-                .onChange(of: onboardingVM.isComplete) { _, complete in
-                    if complete { showOnboardingReplay = false }
-                }
+        // #253: the app's explanation before iOS asks for the microphone at
+        // a quiz start; a swipe away counts as read, iOS asks next.
+        .sheet(isPresented: $viewModel.showsMicrophoneExplanation, onDismiss: viewModel.acknowledgeMicrophoneExplanation) {
+            MicrophoneExplanationSheet(onAllow: viewModel.acknowledgeMicrophoneExplanation)
         }
         .sheet(isPresented: $viewModel.showPaywall, onDismiss: { offerPendingSignInPrompt() }) {
             PaywallView(

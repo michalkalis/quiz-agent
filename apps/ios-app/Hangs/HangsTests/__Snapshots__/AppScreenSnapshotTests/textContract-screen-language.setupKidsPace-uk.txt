@@ -1,5 +1,6 @@
 # texts
 trubbo
+Пропусти
 Хто грає?
 Назад
 setup-classic
@@ -33,8 +34,10 @@ setup-timed
 setup-relaxed
 Без поспіху
 Після кожної відповіді дізнаєшся, чому це так.
+Далі
 # identifiers
 setup.root
+setup.skip
 setup.who
 setup.back
 setup.who.this_phone
@@ -50,3 +53,4 @@ setup.back
 setup.pace.fast
 setup.pace.explained
 setup.steps
+setup.next

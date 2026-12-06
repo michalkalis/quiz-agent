@@ -245,21 +245,91 @@ struct StartSetupFlowTests {
         #expect(vm.settings.quickGame)
     }
 
+    // MARK: - Next, preselection (2026-12-02)
+
+    // WHY: the founder does not want the setup to rely on swiping; "Next"
+    // must do what a tap on the picked answer does, and finish on the last.
+    @Test("Next: moves on with the picked answer, finishes on the last question")
+    func nextButton() {
+        var flow = StartSetupFlow(preselected: .init(who: .thisPhone, pace: .explained, sound: .voice))
+        flow.whoOptions = Self.all
+        #expect(flow.canGoNext)
+        #expect(flow.next() == nil)
+        #expect(flow.step == .pace)
+        #expect(flow.next() == nil)
+        #expect(flow.isLastStep)
+        #expect(flow.next() == .init(who: .thisPhone, pace: .explained, sound: .voice))
+
+        var empty = StartSetupFlow()
+        empty.whoOptions = Self.all
+        #expect(!empty.canGoNext, "nothing picked on the first launch: Next waits")
+        #expect(empty.next() == nil)
+        #expect(empty.step == .who)
+    }
+
+    // WHY: a refused microphone turns "Audio mode: on" into off in place;
+    // the player must see that and finish with "Done", not be moved on.
+    @Test("select: changes the sound without moving on")
+    func selectSound() {
+        var flow = StartSetupFlow(preselected: .init(who: .thisPhone, pace: .fast, sound: .voice))
+        flow.whoOptions = Self.all
+        _ = flow.next()
+        _ = flow.next()
+        flow.select(.quiet)
+        #expect(flow.step == .sound)
+        #expect(flow.next() == .init(who: .thisPhone, pace: .fast, sound: .quiet))
+    }
+
+    // WHY: the returning setup opens on how the app plays now, so keeping
+    // everything is one tap per question and "changed" in analytics means
+    // the player really changed something.
+    @Test("preselection: the Home settings; Multiplayer only when last picked and offered")
+    func preselection() {
+        let vm = makeViewModel()
+        vm.settings.quickGame = true
+        vm.settings.silentMode = true
+        #expect(vm.startSetupPreselection(lastWho: nil, options: Self.all)
+            == .init(who: .thisPhone, pace: .fast, sound: .quiet))
+        #expect(vm.startSetupPreselection(lastWho: .multiplayer, options: Self.all)
+            == .init(who: .multiplayer, pace: nil, sound: nil))
+        #expect(vm.startSetupPreselection(lastWho: .multiplayer, options: [.thisPhone])
+            == .init(who: .thisPhone, pace: .fast, sound: .quiet))
+    }
+
     // MARK: - The screen
 
-    // WHY: the visible rule, nothing preselected, no Next button (a tap
-    // moves on) and no way to close, must hold on the real screen too.
-    @Test("the screen: no option selected, no Next and no close")
+    // WHY (founder 2026-12-02): the first launch starts with nothing picked,
+    // but must never rely on swiping alone: "Next" sits at the bottom, off
+    // until an answer, "Skip" at the top, and the AI services disclosure is
+    // on the first question because it is the first thing the player sees.
+    @Test("first launch: nothing picked, Next off until an answer, Skip and the disclosure there")
     func screenStartsEmpty() async throws {
-        let view = StartSetupView(whoOptions: Self.all) { _ in }
+        let view = StartSetupView(whoOptions: Self.all, isFirstLaunch: true, actions: .inert)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(text: "Who's playing?") }
             for who in Self.all {
                 #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "setup.who.\(who.rawValue)") }
             }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "setup.next") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "setup.close") }
+            let next = try tree.find(viewWithAccessibilityIdentifier: "setup.next")
+            #expect(next.isDisabled(), "Next must wait for an answer on the first launch")
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "setup.skip") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "setup.aiDisclosure") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "setup.privacyPolicy") }
+        }
+    }
+
+    // WHY: a returning player keeps their answers with one tap of "Next";
+    // the disclosure belongs to the first launch only.
+    @Test("returning: answers preselected, Next on, no disclosure")
+    func returningScreenPreselected() async throws {
+        let preselected = StartSetupFlow.Picks(who: .thisPhone, pace: .fast, sound: .quiet)
+        let view = StartSetupView(whoOptions: Self.all, flow: StartSetupFlow(preselected: preselected), actions: .inert)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            let next = try tree.find(viewWithAccessibilityIdentifier: "setup.next")
+            #expect(!next.isDisabled(), "a preselected answer can be kept with Next")
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "setup.aiDisclosure") }
         }
     }
 

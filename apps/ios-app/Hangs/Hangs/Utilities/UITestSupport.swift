@@ -182,6 +182,20 @@
 
             let audio = MockAudioService()
             let persistence = MockPersistenceStore()
+            // #253: a fresh install (the setup is the onboarding, the mic never
+            // asked), and a mic that will be refused when asked.
+            if CommandLine.arguments.contains("--ui-test-first-run") {
+                persistence.hasCompletedOnboarding = false
+                audio.micPermissionStatus = .undetermined
+            }
+            if CommandLine.arguments.contains("--ui-test-mic-refused") {
+                audio.micPermissionResult = false
+            }
+            // #253: the setup was skipped last time, so one more skip asks
+            // "Don't show this again?".
+            if CommandLine.arguments.contains("--ui-test-start-setup-skipped-once") {
+                persistence.startSetupMemory.skipsInARow = 1
+            }
 
             // #125: these were two independent `if` blocks where `--ui-test-long`
             // overwrote `--ui-test-mcq`, so the shape that actually broke in the

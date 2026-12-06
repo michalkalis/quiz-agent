@@ -1,5 +1,6 @@
 # texts
 trubbo
+Skip
 Who's playing?
 Back
 setup-classic
@@ -46,8 +47,10 @@ Off
 The app stays silent. You read the question and pick or type the answer.
 On public transport
 When others are asleep
+Done
 # identifiers
 setup.root
+setup.skip
 setup.who
 setup.back
 setup.who.this_phone
@@ -67,3 +70,4 @@ setup.back
 setup.sound.voice
 setup.sound.quiet
 setup.steps
+setup.next

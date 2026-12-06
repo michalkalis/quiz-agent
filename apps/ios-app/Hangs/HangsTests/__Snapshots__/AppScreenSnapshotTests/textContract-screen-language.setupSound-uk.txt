@@ -1,5 +1,6 @@
 # texts
 trubbo
+Пропусти
 Хто грає?
 Назад
 setup-classic
@@ -38,8 +39,10 @@ setup-quiet
 Застосунок мовчить. Прочитаєш питання й обереш або напишеш відповідь.
 У транспорті
 Коли інші сплять
+Готово
 # identifiers
 setup.root
+setup.skip
 setup.who
 setup.back
 setup.who.this_phone
@@ -54,3 +57,4 @@ setup.back
 setup.sound.voice
 setup.sound.quiet
 setup.steps
+setup.next

@@ -1,6 +1,6 @@
 # #253 — Úvodné nastavenie pred hraním, jednoduchší Úvod, čas v rýchlej hre
 
-**Triage:** enhancement · in-progress (náhľad schválený 2026-12-03, čaká na PR)
+**Triage:** enhancement · in-progress (nový úvod zlúčený 2026-12-06 v PR #1111, čaká na test foundera v appke)
 **Zdroj:** founder 2026-11-29 po teste buildu s #252 (Herný režim, Režim zvuku na Úvode); rozhodnutia na dvoch stránkach `/decide` (session quiz-agent-15), odpovede 2026-11-29/30.
 **Nadväzuje:** #252 (Ukrajinčina a nastavenia na Úvode), #224.8 (rýchly kvíz), #243 (hlasová navigácia).
 
@@ -100,3 +100,4 @@ Ukrajinčina (beta): preložiť podľa pravidiel 21 až 26 v `copy-style.md`, pr
 - 2026-12-03: founder náhľad schválil; zapracované rozhodnutia 12-03 (bez prepínača, nový text otázky, mikrofón až po našom vysvetlení), vetva prebázovaná na `main`, snímky a RS-49a–h aktualizované. Ďalej: push a PR. Text otázky „Už nezobrazovať?“ môže ešte dostať inú formuláciu.
 - 2026-12-03: kontrola textov (pravidlá 3 a 22 v `copy-style.md`): „Preskoč“ / „Přeskoč“ / «Пропусти» v rozkazovacom spôsobe, nie neurčitok.
 - 2026-12-03: vetva zlúčená s `main` po PR #1062 (s deťmi aj „Na čas“): s deťmi Kto → vek → tempo → zvuk, s Preskoč, tlačidlom dole a mikrofónom po našom vysvetlení.
+- 2026-12-06: nový úvod (nastavenie namiesto onboardingu, „Preskoč“, tlačidlo dole, bez prepínača, mikrofón až po našom vysvetlení) zlúčený v PR #1111, server s novými udalosťami nasadený. Slabé miesta: hlasový štart v CarPlay čaká na vysvetlenie mikrofónu na telefóne; odsunutie vysvetlenia mikrofónu sa ráta ako prečítané.

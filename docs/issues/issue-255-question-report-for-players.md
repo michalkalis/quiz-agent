@@ -70,6 +70,10 @@ Vynechané, lebo ich posúdi len founder: „nudná / nezaujímavá“ (~30 pozn
 
 Poradie: server (255.1) → appka (255.2) → stránka „Hlásenia“ (255.3, môže ísť súbežne s appkou), potom stiahnutie po 3 hráčoch (255.4); bod za neuznanú odpoveď (255.5) až po súhlase.
 
+## Slabé miesta
+
+- Ukrajinský názov hárku („Познач питання“) je pri najväčšej veľkosti textu orezaný („Познач пи…“); pri predvolenej a svetlej sa zmestí. Prijaté 2026-12-06.
+
 ## Mimo rozsahu
 
 - Odpoveď hráčovi („otázku, ktorú si nahlásil, sme opravili“).

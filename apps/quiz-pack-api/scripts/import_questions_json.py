@@ -9,15 +9,20 @@ on the primary key. Same seam and runbook shape as
 ``migrate_pending_to_postgres.py``.
 
 Review status is decided **per row** by default (``--review-status auto``,
-#177): a shared-corpus row (en, sk or cs, see
-``app.scoring.machine_approval.MACHINE_APPROVABLE_LANGUAGES``) that cleared
-every machine gate with zero findings lands as ``approved`` (stamped
-``reviewed_by="machine:gates-v2"``) and serves to every client; anything with a
-finding — or any missing evidence, the predicate is fail-closed — lands as
-``pending_review`` (TestFlight-only serving). Founder decision 2026-09-10
-replaced the 2026-08-28 rule that only a human could produce ``approved``; see
-``app.scoring.machine_approval``. An explicit ``--review-status`` still forces
-EVERY row to that status (the human promotion / quarantine path).
+#177): a shared-corpus row (see
+``app.scoring.machine_approval.MACHINE_APPROVABLE_LANGUAGES``) that clears the
+machine predicate is a candidate, and with ``--execute`` it lands as
+``approved`` (``reviewed_by="machine:gates-v2"``) only if it also passes
+gates-v2 (#238 F6: source quality, sk/cs language gate, whole-question
+fact-check within the monthly budget, ``app.corpus.qa_gates``). Anything else
+lands as ``pending_review`` (TestFlight-only serving) with its reason.
+
+``--review-status approved`` is accepted for old run scripts but no longer
+forces anything: it is a human approval *request* that goes through the same
+gates (only the pipeline's own fact-check record is not required). The
+founder's rating stays on the row; it never sets ``approved`` by itself. Other
+explicit statuses (``pending_review``, ``rejected``, ...) still force every row
+(the quarantine path). A dry run never runs the gates, so it approves nothing.
 
 The core (guard, status decision, embedding, insert) lives in
 ``app.corpus.importer`` (#202); this file is the CLI wrapper.
@@ -52,7 +57,9 @@ from app.image_generation.env_loader import load_env  # noqa: E402
 load_env()
 
 from app.corpus.importer import (  # noqa: E402
+    APPROVAL_REQUEST_STATUS,
     AUTO_REVIEW_STATUS,
+    GATES_NOT_RUN,
     EmbeddingKeyMissing,
     ImportResult,
     import_questions,
@@ -83,8 +90,8 @@ def _print_plan(result: ImportResult, args: argparse.Namespace) -> None:
     print(f"Already present in PG:     {result.already_present}")
     print(f"Would insert:              {result.to_insert} "
           f"(review_status={args.review_status!r})")
-    if args.review_status == AUTO_REVIEW_STATUS:
-        # Only auto mode produces a split (and machine markers) — printing
+    if args.review_status in (AUTO_REVIEW_STATUS, APPROVAL_REQUEST_STATUS):
+        # Only the gated modes produce a split (and machine markers) — printing
         # it for a forced status would claim `reviewed_by=machine:…` on
         # rows that will be inserted with NULL.
         _print_review_status_split(result)
@@ -115,6 +122,14 @@ async def _run(args: argparse.Namespace) -> int:
         logger.error("%s", exc)
         return 2
     if execute:
+        if result.gates_checked:
+            print(f"gates-v2 checked:          {result.gates_checked} candidate(s), "
+                  f"approved {result.approved}, fact-check spend "
+                  f"${result.factcheck_cost_cents / 100:.2f}")
+            _print_review_status_split(result)
+        if result.budget_reached:
+            print(f"MONTHLY FACT-CHECK BUDGET REACHED: {result.budget_reached} "
+                  "candidate(s) left pending_review unchecked")
         print(f"Inserted: {result.inserted}")
     return 0
 
@@ -128,6 +143,10 @@ def _print_review_status_split(result: ImportResult) -> None:
     """
     print(f"  machine-approved:        {result.approved} (reviewed_by={GATE_VERSION!r})")
     print(f"  pending_review:          {result.pending}")
+    candidates = result.block_reasons.get(GATES_NOT_RUN, 0)
+    if candidates:
+        print(f"  gates-v2 candidates:     {candidates} (fact-check runs only with "
+              "--execute, inside the monthly budget)")
     top = sorted(result.block_reasons.items(), key=lambda kv: (-kv[1], kv[0]))[:5]
     for reason, count in top:
         print(f"    {count:>5}  {reason}")
@@ -146,9 +165,10 @@ def main() -> int:
     parser.add_argument("--review-status", default=AUTO_REVIEW_STATUS,
                         choices=(AUTO_REVIEW_STATUS, *REVIEW_STATUSES),
                         help="review_status for imported rows. Default 'auto' (#177): decided per "
-                             "row by the machine-approval predicate — clean en/sk/cs rows become "
-                             "'approved' (reviewed_by=machine:gates-v2), the rest "
-                             "'pending_review'. An explicit value forces every row.")
+                             "row; a clean row becomes 'approved' (reviewed_by=machine:gates-v2) "
+                             "only after passing gates-v2 on --execute (#238), the rest "
+                             "'pending_review'. 'approved' is a gated approval request, not a "
+                             "stamp. Any other value forces every row.")
     parser.add_argument("--batch-size", type=int, default=100,
                         help="OpenAI embedding batch size (default 100).")
     mode = parser.add_mutually_exclusive_group()

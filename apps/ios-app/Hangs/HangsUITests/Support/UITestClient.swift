@@ -56,6 +56,11 @@ struct UITestClient {
         try await post(path: "/room/next", text: nil)
     }
 
+    /// #256.6b: the pack still being made stores its next question.
+    func roomPackReady() async throws {
+        try await post(path: "/room/packReady", text: nil)
+    }
+
     /// #235.5: the network changes while the app runs. `profile` is a
     /// `--ui-test-network` profile or "clear" (the network is back); `calls`
     /// limits it to those mock calls, nil means every call and the game

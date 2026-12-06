@@ -1,0 +1,28 @@
+# texts
+Відповідь або факт неправильні
+Проблема з джерелом
+Мою відповідь не зарахувало
+Питання незрозуміле
+Підходить кілька відповідей
+Питання підказує відповідь
+Помилка в мові чи перекладі
+Це питання вже було
+V ktorom roku padol Berlínsky múr?
+Напиши або скажи, що не так (необов'язково)
+Диктуй
+Скасуй
+Надішли
+# identifiers
+report.reason.wrong_fact
+report.reason.source
+report.reason.answer_rejected
+report.reason.unclear
+report.reason.many_answers
+report.reason.gives_away
+report.reason.language
+report.reason.repeated
+report.question
+report.text
+report.mic
+report.cancel
+report.send

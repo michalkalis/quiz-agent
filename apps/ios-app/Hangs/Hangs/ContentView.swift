@@ -73,6 +73,10 @@ struct ContentView: View {
             }
         }
         .animation(reduceMotion ? nil : .easeInOut, value: startSetup.isPresented)
+        // #255: the thank-you after a question report, over whatever screen is up.
+        .overlay(alignment: .top) {
+            QuestionReportNoticeHost(outbox: appState.questionReportOutbox)
+        }
         .onChange(of: scenePhase, initial: true) { _, phase in windowPhaseChanged(phase) }
         // #232: a friend's link opens over the first launch's setup once the
         // AI disclosure on its first question was accepted (#240 audit finding 23).
@@ -140,7 +144,10 @@ struct ContentView: View {
 
     private func windowPhaseChanged(_ phase: ScenePhase) {
         switch phase {
-        case .active: startSetup.windowBecameActive(startSetupContext)
+        case .active:
+            startSetup.windowBecameActive(startSetupContext)
+            // #255: reports a previous run or a dead network left on the phone.
+            appState.questionReportOutbox.flush()
         case .background: startSetup.windowEnteredBackground()
         default: break
         }
@@ -212,6 +219,11 @@ struct ContentView: View {
         var entry = appState.makeQuestionRatingEntry(for: viewModel)
         entry.openFeedback = { presentFeedback() }
         return entry
+    }
+
+    /// #255: "Report question" in the ⋯ menu, every build.
+    private var reportEntry: QuestionReportEntry {
+        appState.makeQuestionReportEntry(for: viewModel)
     }
 
     /// #109: capture the CURRENT screen, then present the feedback sheet.
@@ -369,9 +381,9 @@ struct ContentView: View {
                                 onOpenSettings: openSettingsFromHome
                             )
                         case .question:
-                            QuestionView(viewModel: viewModel, ratingEntry: ratingEntry)
+                            QuestionView(viewModel: viewModel, ratingEntry: ratingEntry, reportEntry: reportEntry)
                         case .result:
-                            ResultView(viewModel: viewModel, ratingEntry: ratingEntry)
+                            ResultView(viewModel: viewModel, ratingEntry: ratingEntry, reportEntry: reportEntry)
                         case .setRecap:
                             SetRecapView(viewModel: viewModel)
                         case .completion:
@@ -458,6 +470,7 @@ struct ContentView: View {
                 storeManager: appState.storeManager,
                 limitError: viewModel.quotaLimitError,
                 plusMonthlyQuestions: appState.appConfig.plusMonthlyQuestions,
+                voiceOnly: viewModel.usesVoiceOnlyLimit,
                 onDismiss: { viewModel.showPaywall = false }
             )
         }
@@ -498,7 +511,7 @@ struct ContentView: View {
         // #217.4: question credit never flips `isPurchased`; its purchase
         // outcome is the signal.
         .onReceive(appState.storeManager.$purchaseState.removeDuplicates()) { state in
-            guard let purchase = SignInPromptPurchase.credit(after: state) else { return }
+            guard let purchase = SignInPromptPurchase.credit(after: state, voiceOnly: viewModel.usesVoiceOnlyLimit) else { return }
             signInPromptPurchaseCompleted(purchase)
         }
         // #111: the sole teardown path — entering `.startingQuiz` (from
@@ -574,6 +587,19 @@ struct ContentView: View {
             )
         ) {
             Button("OK", role: .cancel) { viewModel.dismissExtraCategoryNotice() }
+        }
+        // #256: once a month, before Plus voice answers spend Voice pack credits.
+        .alert(
+            Text("You've used all \(viewModel.plusMonthlyVoiceLimit) Trubbo Plus voice answers this month."),
+            isPresented: Binding(
+                get: { viewModel.showsPlusVoiceWarning },
+                set: { if !$0 { viewModel.dismissPlusVoiceWarning() } }
+            )
+        ) {
+            Button("Keep using voice", role: .cancel) { viewModel.continueByVoiceAfterPlusWarning() }
+            Button("Play without voice") { viewModel.playWithoutVoiceAfterPlusWarning() }
+        } message: {
+            Text("The next voice answers come from your Voice pack.")
         }
         .onChange(of: appConfig.multiplayerHiddenByChannel) { _, _ in openPendingInvite() }
         // #174: the corpus ran out mid-quiz and a 10-question set ended after 3.

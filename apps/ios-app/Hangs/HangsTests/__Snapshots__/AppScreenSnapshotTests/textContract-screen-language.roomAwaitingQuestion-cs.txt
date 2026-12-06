@@ -1,0 +1,12 @@
+# texts
+M
+Michal
+P
+Peťo
+Připravuji další otázku…
+Otázky přibývají během hry. Kvíz pokračuje sám pro všechny, jakmile bude další otázka hotová.
+# identifiers
+room.close
+question.mute
+room.question.players
+room.awaitingQuestion

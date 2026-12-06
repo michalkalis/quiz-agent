@@ -51,6 +51,8 @@ struct RoomPage {
     var contentCancel: XCUIElement { app.buttons["room.content.cancel"] }
     var orderPrompt: XCUIElement { app.descendants(matching: .any)["orderPack.prompt"] }
     var orderClose: XCUIElement { app.buttons["orderPack.close"] }
+    /// #256.6b: the game waits for the next question of a pack still being made.
+    var awaitingQuestion: XCUIElement { app.descendants(matching: .any)["room.awaitingQuestion"] }
     /// ✕ in the top bar: a guest leaves, a host ends the game.
     var closeButton: XCUIElement { app.buttons["room.close"] }
     /// #235.5: "Connection is slow…" after a few failed polls in a row.

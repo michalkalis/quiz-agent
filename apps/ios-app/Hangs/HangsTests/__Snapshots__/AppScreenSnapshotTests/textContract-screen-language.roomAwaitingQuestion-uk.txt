@@ -1,0 +1,12 @@
+# texts
+M
+Michal
+P
+Peťo
+Готую наступне питання…
+Питання додаються під час гри. Вікторина продовжиться сама для всіх, щойно наступне питання буде готове.
+# identifiers
+room.close
+question.mute
+room.question.players
+room.awaitingQuestion

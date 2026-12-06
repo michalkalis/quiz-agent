@@ -18,6 +18,8 @@ struct QuestionView: View {
     @ObservedObject var viewModel: QuizViewModel
     /// #155 TestFlight-only rating affordance; nil (the default) = no chip.
     var ratingEntry: QuestionRatingEntry?
+    /// #255: the ⋯ menu's "Report question" in every build; nil = no row.
+    var reportEntry: QuestionReportEntry?
     /// #176: whether TestFlight/Debug-only surfaces may render — here the
     /// provenance + review-badge row under the question. Injected as a plain
     /// Bool (the `QuestionRatingEntry.isEnabled` pattern) so a test can force
@@ -33,6 +35,7 @@ struct QuestionView: View {
     /// now that the floating chip is gone (it collided with the MCQ category —
     /// the founder's 2026-09-07 report).
     @State private var ratingPresentation: QuestionRatingPresentation?
+    @State private var reportPresentation: QuestionReportPresentation?
     /// #173 B1: the ListenBar the driver hid with the ✕. Per question on
     /// purpose — the next question arms its own bar (see `ListenBarDismissal`).
     @State private var listenBarDismissal = ListenBarDismissal()
@@ -200,6 +203,7 @@ struct QuestionView: View {
             // #253.1: the quick game has no pause.
             onPause: viewModel.offersPause ? { viewModel.togglePause() } : nil,
             onSettings: openQuizSettings,
+            onReportQuestion: reportQuestionAction,
             onFeedback: ratingEntry?.isEnabled == true ? ratingEntry?.openFeedback : nil,
             onRateQuestion: rateQuestionAction
         )
@@ -207,6 +211,11 @@ struct QuestionView: View {
         // never reads an answer or moves the quiz state machine.
         .sheet(item: $ratingPresentation) { presentation in
             QuestionRatingSheet(viewModel: presentation.viewModel)
+        }
+        // #255: the report sheet holds the question (and a quick game's clock)
+        // until it closes, by Send, Cancel or a swipe.
+        .sheet(item: $reportPresentation, onDismiss: viewModel.questionReportClosed) { presentation in
+            QuestionReportSheet(viewModel: presentation.viewModel)
         }
         // #173 C2: the sheet OUTLIVES the confirm tap — it stays up, showing the
         // evaluating state in its own primary button, until the result lands.
@@ -301,6 +310,18 @@ struct QuestionView: View {
             ratingPresentation = QuestionRatingPresentation(
                 viewModel: ratingEntry.makeViewModel(questionId, questionText)
             )
+        }
+    }
+
+    /// #255: every build, with a question of the player's own quiz on screen.
+    private var reportQuestionAction: (() -> Void)? {
+        guard let reportEntry, viewModel.currentSession != nil,
+              let question = viewModel.currentQuestion
+        else { return nil }
+        return {
+            guard let model = reportEntry.makeViewModel(question.id, question.question, .question) else { return }
+            viewModel.questionReportOpened(screen: .question)
+            reportPresentation = QuestionReportPresentation(viewModel: model)
         }
     }
 
@@ -553,7 +574,7 @@ struct QuestionView: View {
             // 2026-11-21: once a month, the voice answers are used up; the
             // options below stay tappable.
             if viewModel.showsVoiceLimitNotice {
-                VoiceLimitNotice(onPlus: viewModel.openPaywallFromVoiceLimitNotice)
+                VoiceLimitNotice(voiceOnly: viewModel.usesVoiceOnlyLimit, onPlus: viewModel.openPaywallFromVoiceLimitNotice)
                     .padding(.horizontal, Metrics.gutter)
                     .padding(.top, Metrics.blockGap)
                     .transition(.opacity)

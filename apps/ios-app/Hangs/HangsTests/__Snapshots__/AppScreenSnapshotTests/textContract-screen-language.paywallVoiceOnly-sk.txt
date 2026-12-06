@@ -1,0 +1,29 @@
+# texts
+Trubbo Plus
+1,000 voice answers a month
+Ťuknutím a písaním hrá každý bez limitu.
+Trubbo Plus
+1 000 hlasových odpovedí mesačne za €4.99
+alebo si dokúp hlasové odpovede bez predplatného
+Hlasový balík 100
+Jednorazový nákup · nikdy nevyprší
+€2.99
+Kúp Hlasový balík 100 za €2.99
+Obnov nákupy
+Obnovuje sa automaticky, kým ho nezrušíš. Zrušiť môžeš kedykoľvek v Nastaveniach.
+Zásady ochrany súkromia
+·
+Podmienky používania
+# identifiers
+paywall-close-x-button
+paywall.icon
+paywall.headline
+paywall.subtitle
+paywall.unlimitedLine
+paywall-plan-monthly
+paywall-plan-pack
+paywall-purchase-button
+paywall-restore-button
+paywall.legal
+paywall.privacyPolicy
+paywall.termsOfUse

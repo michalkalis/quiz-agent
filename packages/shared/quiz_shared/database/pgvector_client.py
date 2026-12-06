@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import inspect
 import logging
+import random
 import uuid
 from datetime import datetime, timezone
 from typing import (
@@ -92,6 +93,15 @@ QA_DUPLICATES_LIMIT = 50
 # playable corpus. The legacy question-only `find_duplicates` predates this
 # and is deliberately left untouched (hot path, locked 4).
 _LIVE_CORPUS_SQL = "pack_id IS NULL AND review_status IN ('approved', 'pending_review')"
+
+
+# #229 fix 2 — what the retriever serves from the English corpus to a sk/cs
+# session: `_build_metadata_filters` keeps English/NULL-language rows minus
+# `language_dependent` ones (translated at serve time, a stored translation is
+# not required). Pack, archived and rejected rows are excluded by
+# `_LIVE_CORPUS_SQL`, which callers combine with this.
+_SERVABLE_TO_NON_ENGLISH_SQL = "language_dependent = false"
+
 
 # Every embedder use in this class happens inside an ``async def``, so an
 # embedder may be a coroutine function (the default since #151) or a plain
@@ -239,6 +249,26 @@ def _build_where(filters: Dict[str, Any]) -> List[Any]:
         else:
             clauses.append(col == value)
     return clauses
+
+
+def _even_share_draw(by_category: Dict[Any, List[Any]], n: int, rng: Any) -> List[Any]:
+    """Pick up to ``n`` items, the same count per category (water-filling:
+    a small category gives everything, the rest is shared by the others)."""
+    pools = {c: list(ids) for c, ids in by_category.items() if ids}
+    for ids in pools.values():
+        rng.shuffle(ids)
+    chosen: List[Any] = []
+    open_cats = sorted(pools, key=str)
+    while open_cats and len(chosen) < n:
+        share, extra = divmod(n - len(chosen), len(open_cats))
+        order = list(open_cats)
+        rng.shuffle(order)  # who gets the leftover seats is random too
+        for i, cat in enumerate(order):
+            take = share + (1 if i < extra else 0)
+            chosen.extend(pools[cat][:take])
+            pools[cat] = pools[cat][take:]
+        open_cats = [c for c in open_cats if pools[c]]
+    return chosen
 
 
 class PgvectorQuestionStore:
@@ -549,12 +579,23 @@ class PgvectorQuestionStore:
         filters: Optional[Dict[str, Any]] = None,
         n_results: int = 10,
         excluded_ids: Optional[List[str]] = None,
+        category_balanced: bool = False,
+        rng: Optional[random.Random] = None,
     ) -> List[Question]:
         """Semantic search via pgvector cosine distance (`<=>`).
 
         Falls back to a plain SELECT (no ordering) when ``query_text`` is
         None, mirroring the ChromaDB store's behaviour.
+
+        ``category_balanced`` (#229 fix 3): ignore similarity and draw random
+        rows with an equal share per category instead (``rng`` makes the draw
+        reproducible). Rows still need a stored embedding and must be unexpired,
+        so the diversity pick that follows never embeds on the spot.
         """
+        if category_balanced:
+            return await self._category_balanced(
+                filters or {}, n_results, excluded_ids or [], rng or random
+            )
         fetch_count = n_results + (len(excluded_ids) if excluded_ids else 0)
         # Embed before opening the session so the (possibly remote) embedding
         # call never holds a pooled connection — and await it (#151) so
@@ -583,6 +624,47 @@ class PgvectorQuestionStore:
             return [_row_to_question(row) for row in result.mappings().all()][
                 :n_results
             ]
+
+    async def _category_balanced(
+        self,
+        filters: Dict[str, Any],
+        n_results: int,
+        excluded_ids: List[str],
+        rng: Any,
+    ) -> List[Question]:
+        """Random rows, the same number per category (#229 fix 3).
+
+        Query 1 reads only (id, category) of the eligible rows, so the draw is
+        made in Python with the injectable ``rng``; query 2 loads the chosen
+        rows in full. A category with fewer rows than its share gives all it
+        has and the remainder is spread over the others.
+        """
+        t = questions_table
+        eligible = [
+            t.c.embedding.is_not(None),
+            or_(t.c.expires_at.is_(None), t.c.expires_at > func.now()),
+            *_build_where(filters),
+        ]
+        excluded_uuids = [u for u in (_coerce_uuid(x) for x in excluded_ids) if u]
+        if excluded_uuids:
+            eligible.append(~t.c.id.in_(excluded_uuids))
+        stmt = select(t.c.id, t.c.category).where(*eligible)
+        async with self._session_factory() as session:
+            rows = (await session.execute(stmt)).all()
+            by_category: Dict[Any, List[Any]] = {}
+            for qid, category in rows:
+                by_category.setdefault(category, []).append(qid)
+            chosen = _even_share_draw(by_category, n_results, rng)
+            if not chosen:
+                return []
+            # Eligibility is applied again: a row rejected or expired between the
+            # two queries must not be served.
+            result = await session.execute(
+                select(t).where(t.c.id.in_(chosen), *eligible)
+            )
+            found = [_row_to_question(row) for row in result.mappings().all()]
+        rng.shuffle(found)
+        return found
 
     async def sample(
         self,
@@ -616,9 +698,24 @@ class PgvectorQuestionStore:
         question_text: str,
         threshold: float = 0.85,
         query_embedding: Optional[List[float]] = None,
+        language: Optional[str] = None,
+        live_only: bool = False,
+        servable_to_non_english: bool = False,
     ) -> List[Tuple[Question, float]]:
         """Return stored questions whose cosine similarity to ``question_text``
         is ``>= threshold`` (a port of ``ChromaDBQuestionStore.find_duplicates``).
+
+        ``language`` / ``live_only`` (#229 — vector search and duplicate check
+        audit, fix 4) narrow the comparison *in SQL*, before the 10-nearest
+        limit, so near rows of another language cannot crowd out the real
+        same-language match: ``language`` keeps rows of that language only
+        (NULL counts as ``en``, like ``count_answer_key``); ``live_only`` keeps
+        the live corpus (``_LIVE_CORPUS_SQL``: no customer-pack rows, no
+        archived/rejected). Both default off — the hot path and customer
+        orders are byte-identical to before. ``servable_to_non_english`` (#229,
+        fix 2) keeps only rows that are not language-dependent: the English
+        questions the game can serve to a sk/cs player (the retriever
+        machine-translates them at serve time).
 
         Mirrors ``search``'s ``cosine_distance`` ordering but also selects the
         distance so the similarity (``1 - distance``) can be recovered for the
@@ -633,12 +730,20 @@ class PgvectorQuestionStore:
             query_embedding = await self._embed(question_text)
         distance = questions_table.c.embedding.cosine_distance(query_embedding)
         async with self._session_factory() as session:
-            stmt = (
-                select(questions_table, distance.label("distance"))
-                .where(questions_table.c.embedding.is_not(None))
-                .order_by(distance)
-                .limit(10)
+            stmt = select(questions_table, distance.label("distance")).where(
+                questions_table.c.embedding.is_not(None)
             )
+            if live_only:
+                stmt = stmt.where(text(_LIVE_CORPUS_SQL))
+            if language is not None:
+                stmt = stmt.where(
+                    text("COALESCE(language, 'en') = :dedup_language").bindparams(
+                        dedup_language=language
+                    )
+                )
+            if servable_to_non_english:
+                stmt = stmt.where(text(_SERVABLE_TO_NON_ENGLISH_SQL))
+            stmt = stmt.order_by(distance).limit(10)
             result = await session.execute(stmt)
             rows = result.mappings().all()
 
@@ -678,12 +783,40 @@ class PgvectorQuestionStore:
             )
             return int(result.scalar_one())
 
+    async def find_by_answer_key(
+        self,
+        language: str,
+        answer_key: str,
+        limit: int = 5,
+        servable_to_non_english: bool = False,
+    ) -> List[Question]:
+        """#229 fix 2 — live corpus rows of one language whose normalized answer
+        equals ``answer_key`` (the cross-language twin candidates of a native
+        sk/cs question). Same scope and raw-SQL reasoning as
+        ``count_answer_key``; corpus CLI runs only."""
+        stmt = (
+            select(questions_table)
+            .where(text(_LIVE_CORPUS_SQL))
+            .where(
+                text(
+                    "COALESCE(language, 'en') = :language AND answer_key = :answer_key"
+                ).bindparams(language=language, answer_key=answer_key)
+            )
+            .limit(limit)
+        )
+        if servable_to_non_english:
+            stmt = stmt.where(text(_SERVABLE_TO_NON_ENGLISH_SQL))
+        async with self._session_factory() as session:
+            result = await session.execute(stmt)
+            return [_row_to_question(row) for row in result.mappings().all()]
+
     async def find_duplicates_qa(
         self,
         question_text: str,
         correct_answer: Any,
         possible_answers: Optional[Dict[str, str]] = None,
         threshold: float = DEFAULT_QA_COSINE_THRESHOLD,
+        language: Optional[str] = None,
     ) -> List[Tuple[Question, float]]:
         """#170 D2 — live corpus rows whose question+answer embedding is ``>=
         threshold`` cosine-similar to this candidate's ``qa_text``.
@@ -695,7 +828,9 @@ class PgvectorQuestionStore:
         need every pair, not just a yes/no. ``embedding_qa`` is deliberately
         not part of ``questions_table`` (see ``count_answer_key``), hence the
         free-standing typed column. Self-matches are not filtered here — the
-        stage excludes them by id, like the question-only branch.
+        stage excludes them by id, like the question-only branch. ``language``
+        (#229 — vector search and duplicate check audit, fix 4) keeps rows of
+        that language only (NULL counts as ``en``).
         """
         query_embedding = await self._embed(
             qa_text(question_text, correct_answer, possible_answers)
@@ -708,9 +843,14 @@ class PgvectorQuestionStore:
                 .where(qa_column.is_not(None))
                 .where(text(_LIVE_CORPUS_SQL))
                 .where(distance <= 1.0 - threshold)
-                .order_by(distance)
-                .limit(QA_DUPLICATES_LIMIT)
             )
+            if language is not None:
+                stmt = stmt.where(
+                    text("COALESCE(language, 'en') = :dedup_language").bindparams(
+                        dedup_language=language
+                    )
+                )
+            stmt = stmt.order_by(distance).limit(QA_DUPLICATES_LIMIT)
             result = await session.execute(stmt)
             rows = result.mappings().all()
         return [(_row_to_question(row), 1.0 - float(row["distance"])) for row in rows]

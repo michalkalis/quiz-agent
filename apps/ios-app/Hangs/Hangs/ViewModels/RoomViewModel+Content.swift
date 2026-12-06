@@ -72,7 +72,28 @@ extension RoomViewModel {
             content = previous
             settings = previousSettings
             settingsStore.save(previousChoices)
-            errorMessage = Self.genericMessage
+            errorMessage = Self.contentMessage(for: error)
         }
+    }
+
+    /// #256.6b: what the server says when the room cannot play a pack (yet);
+    /// anything else is the generic failure.
+    static func contentMessage(for error: Error) -> String {
+        guard case let NetworkError.serverError(_, detail) = error else { return genericMessage }
+        switch detail {
+        case "Only a finished pack can be played together":
+            return String(localized: "Only a finished pack can be played together. Pick it again once all its questions are ready.", bundle: .interface, locale: .interface, comment: "Hra spolu: the server refused a custom pack that is not finished (feature off or the host's app too old)")
+        case "The pack's first questions are not ready yet":
+            return String(localized: "The pack's first questions aren't ready yet. Try again in a moment.", bundle: .interface, locale: .interface, comment: "Hra spolu: the custom pack being made has no stored question yet")
+        case "Everyone needs the latest app to play a pack that is still being made":
+            return oldBuildMessage
+        default:
+            return genericMessage
+        }
+    }
+
+    /// #256.6b: someone in the room (or the player joining) has an older Trubbo.
+    static var oldBuildMessage: String {
+        String(localized: "Everyone needs the latest version of Trubbo to play a pack that is still being made.", bundle: .interface, locale: .interface, comment: "Hra spolu: a player's app is too old for a custom pack still being made; everyone must update")
     }
 }

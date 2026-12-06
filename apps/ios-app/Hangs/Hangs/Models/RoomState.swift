@@ -34,6 +34,9 @@ nonisolated struct RoomState: Decodable, Sendable, Equatable {
     /// #249.4: join reply only: the guest is on the host's network; nil when
     /// the server cannot tell (or an older server).
     var sameNetwork: Bool? = nil
+    /// #256.6b: the game caught up with a custom pack still being made and waits
+    /// for its next question (no question, no round). Absent otherwise.
+    var awaitingQuestion: Bool? = nil
 
     enum Status: String, Decodable, Sendable {
         case lobby, playing, finished
@@ -168,5 +171,6 @@ nonisolated struct RoomState: Decodable, Sendable, Equatable {
         case finishedReason = "finished_reason"
         case ranking, rounds, away, awards
         case sameNetwork = "same_network"
+        case awaitingQuestion = "awaiting_question"
     }
 }

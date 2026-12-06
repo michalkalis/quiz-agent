@@ -28,7 +28,7 @@ extension AppScreen {
         let store = StoreManager(purchaseService: purchases)
         await store.loadOfferings()
         return AnyView(PaywallView(
-            storeManager: store, limitError: limitError, onDismiss: {}, initialPlan: .pack
+            storeManager: store, limitError: limitError, voiceOnly: self == .paywallVoiceOnly, onDismiss: {}, initialPlan: .pack
         ))
     }
 

@@ -74,7 +74,7 @@ struct QuestionVoiceFooter: View {
             // 2026-11-21: once a month, the voice answers are used up. Shown in
             // both states, because Answer now opens the typed field.
             if viewModel.showsVoiceLimitNotice {
-                VoiceLimitNotice(onPlus: viewModel.openPaywallFromVoiceLimitNotice)
+                VoiceLimitNotice(voiceOnly: viewModel.usesVoiceOnlyLimit, onPlus: viewModel.openPaywallFromVoiceLimitNotice)
                     .padding(.horizontal, Self.gutter)
                     .transition(.opacity)
             }
@@ -193,7 +193,7 @@ struct QuestionVoiceFooter: View {
         ) {
             // 2026-11-21: with the voice answers used up, Answer opens the
             // typed field instead of a mic the server would refuse.
-            if viewModel.isVoiceAllowanceSpent {
+            if viewModel.isMicClosedForAnswers {
                 openTypedAnswer()
             } else {
                 Task { await viewModel.toggleRecording() }

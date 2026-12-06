@@ -18,6 +18,8 @@ extension RoomViewModel {
         switch error {
         case NetworkError.serverError(statusCode: 404, _):
             String(localized: "This game is no longer open.", bundle: .interface, locale: .interface, comment: "Hra spolu: joining failed, the game ended or the link is old")
+        case NetworkError.serverError(statusCode: 409, "Everyone needs the latest app to play a pack that is still being made"):
+            oldBuildMessage
         case NetworkError.serverError(statusCode: 409, _):
             String(localized: "This game is full or already over.", bundle: .interface, locale: .interface, comment: "Hra spolu: joining failed, 8 players or finished")
         default:
@@ -167,6 +169,12 @@ extension RoomViewModel {
     }
 
     func hostReact(to state: RoomState) {
+        // #256.6b: waiting for a pack still being made; only the host's phone asks again.
+        if state.status == .playing, state.awaitingQuestion == true {
+            startAwaitingRetry()
+            return
+        }
+        stopAwaitingRetry()
         guard state.status == .playing, let round = state.round else { return }
         // #249.4: a pause while reading stopped the clip; the resume reads it again.
         if round.phase == .reading, !round.isPaused, readQuestionId != round.questionId {

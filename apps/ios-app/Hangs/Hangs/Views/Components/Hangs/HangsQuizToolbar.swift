@@ -43,6 +43,7 @@ extension View {
         onMute: (() -> Void)?,
         onPause: (() -> Void)?,
         onSettings: @escaping () -> Void,
+        onReportQuestion: (() -> Void)? = nil,
         onFeedback: (() -> Void)? = nil,
         onRateQuestion: (() -> Void)? = nil
     ) -> some View {
@@ -75,6 +76,7 @@ extension View {
             ToolbarItem(placement: .topBarTrailing) {
                 QuizOverflowMenu(
                     onSettings: onSettings,
+                    onReportQuestion: onReportQuestion,
                     onFeedback: onFeedback,
                     onRateQuestion: onRateQuestion
                 )
@@ -150,6 +152,16 @@ struct QuizControlPill: View {
     }
 }
 
+private extension View {
+    /// #240.3: the pill draws each button in a 42×30 slot, under the HIG 44×44
+    /// minimum. The button itself is 44×44 and overflows its slot evenly, so
+    /// the icon stays where it was and the bar keeps its size; only the area
+    /// that answers a tap (and VoiceOver's frame) grows.
+    func quizControlHitArea() -> some View {
+        frame(minWidth: 44, minHeight: 44).contentShape(.rect)
+    }
+}
+
 /// Mute toggle — pink while muted so a silenced quiz is visible at a glance
 /// (the #173 finding 1a root cause: a mute carried over from a previous run).
 ///
@@ -163,6 +175,7 @@ struct QuizMuteToolbarButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: isMuted ? "speaker.slash.fill" : "speaker.wave.2")
+                .quizControlHitArea()
         }
         .tint(isMuted ? Theme.Hangs.Colors.action : Theme.Hangs.Colors.ink)
         .accessibilityLabel(isMuted ? Text("Unmute") : Text("Mute"))
@@ -183,6 +196,7 @@ struct QuizPauseToolbarButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: isPaused ? "play.fill" : "pause")
+                .quizControlHitArea()
         }
         .tint(isPaused ? Theme.Hangs.Colors.blue : Theme.Hangs.Colors.ink)
         .accessibilityLabel(isPaused ? Text("Continue") : Text("Pause"))
@@ -193,13 +207,24 @@ struct QuizPauseToolbarButton: View {
 /// The ⋯ menu: everything that is NOT a mid-question control. Feedback and
 /// Rate question keep their TestFlight/Debug gating — nil closure = no row,
 /// which is exactly what an App Store build passes.
+/// #255 (founder 2026-12-02): "Report question" is the top row in every
+/// build, the one way a player reports a question (no new buttons on the
+/// question or result screen); nil = no quiz to report from.
 struct QuizOverflowMenu: View {
     let onSettings: () -> Void
+    var onReportQuestion: (() -> Void)?
     var onFeedback: (() -> Void)?
     var onRateQuestion: (() -> Void)?
 
     var body: some View {
         Menu {
+            if let onReportQuestion {
+                Button(action: onReportQuestion) {
+                    Label("Report question", systemImage: "flag")
+                }
+                .accessibilityIdentifier("report.entry")
+            }
+
             Button(action: onSettings) {
                 Label("Settings", systemImage: "gearshape")
             }

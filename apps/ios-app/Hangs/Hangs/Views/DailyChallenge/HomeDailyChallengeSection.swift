@@ -22,6 +22,8 @@ struct HomeDailyChallengeSection: View {
     let isStarting: Bool
     /// Any start is in flight: the controls wait.
     let isStartDisabled: Bool
+    /// #256 voice-only limit: the reward is extra voice answers today.
+    var voiceOnly = false
     /// Play the day's challenge, or (played) open its result.
     let onPlay: (DailyChallengeDay) -> Void
 
@@ -37,6 +39,12 @@ struct HomeDailyChallengeSection: View {
             bottom: Theme.Hangs.Spacing.md,
             trailing: Theme.Hangs.Spacing.md
         )
+    }
+
+    private func bonusPromiseText(_ bonus: Int) -> Text {
+        voiceOnly
+            ? Text("Finish it and get \(bonus) extra voice answers today.")
+            : Text("Finish it and play \(bonus) extra questions today.")
     }
 
     var body: some View {
@@ -57,7 +65,7 @@ struct HomeDailyChallengeSection: View {
                         HangsSectionLabel(text: "daily challenge · \(viewModel.questionCount) questions")
                         // Subscribers and an older server have no reward: the overline alone.
                         if let bonus = viewModel.bonusPromise {
-                            Text("Finish it and play \(bonus) extra questions today.")
+                            bonusPromiseText(bonus)
                                 .font(.hangsBody)
                                 .foregroundStyle(Theme.Hangs.Colors.ink)
                                 .fixedSize(horizontal: false, vertical: true)

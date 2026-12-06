@@ -191,6 +191,39 @@ final nonisolated class RSPaywallTests: XCTestCase {
         RSFlow.assertAlive(app, "RS-47")
     }
 
+    // MARK: RS-51 — Voice-only limit: the notice stands from the first question
+
+    // Guarded (#256, founder 2026-12-04, decision 1): with no voice answers
+    // left on the voice-only limit the quiz still starts and goes on by
+    // tapping and typing; the notice sits above the answers from the first
+    // question, "More voice" opens the offer, and closing it lands on the
+    // same question.
+    @MainActor
+    func testRS51VoiceOnlySpentNoticeFromTheStart() {
+        let app = RSFlow.launch(["--ui-test-voice-only-spent"])
+        let question = RSFlow.startQuiz(app)
+
+        XCTAssertTrue(question.voiceLimitNotice.waitForExistence(timeout: 15), "RS-51: no notice on the first question")
+        XCTAssertEqual(question.stateValue, "askingQuestion", "RS-51: the quiz did not wait on the question")
+        let paywall = PaywallPage(app: app)
+        XCTAssertFalse(paywall.closeButton.exists, "RS-51: a paywall covered the question")
+
+        question.voiceLimitMoreVoice.tap()
+        paywall.waitForPaywall(timeout: 15)
+        // 256.5d: the offer on the voice-only limit says tapping and typing stay unlimited.
+        XCTAssertTrue(app.descendants(matching: .any)["paywall.unlimitedLine"].waitForExistence(timeout: 5), "RS-51: the offer still speaks in questions")
+        paywall.tapClose()
+        XCTAssertTrue(question.voiceLimitNotice.waitForExistence(timeout: 5), "RS-51: closing the offer left the question")
+
+        question.recordButton.tap()
+        XCTAssertTrue(question.textField.waitForExistence(timeout: 5), "RS-51: Answer did not open the typed field")
+        XCTAssertEqual(question.stateValue, "askingQuestion", "RS-51: Answer opened the mic with no voice left")
+        question.textField.typeText("Paris")
+        question.textSubmit.tap()
+        ResultPage(app: app).waitForResult(timeout: 15)
+        RSFlow.assertAlive(app, "RS-51")
+    }
+
     /// The paywall is still usable and nothing was unlocked: no success branch,
     /// the CTA can be tapped again, and after ✕ the free wall comes back on the
     /// next start.

@@ -98,7 +98,7 @@ extension RoomViewModel {
         } catch {
             guard !hasLeft else { return }
             Logger.network.error("Room play again failed: \(error, privacy: .public)")
-            errorMessage = Self.genericMessage
+            errorMessage = Self.contentMessage(for: error)
         }
     }
 

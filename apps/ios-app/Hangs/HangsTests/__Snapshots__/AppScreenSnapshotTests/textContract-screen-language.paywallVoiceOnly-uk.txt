@@ -1,0 +1,29 @@
+# texts
+Trubbo Plus
+1,000 voice answers a month
+Натискаючи й пишучи, кожен грає без обмежень.
+Trubbo Plus
+1 000 голосових відповідей на місяць за €4.99
+або докупи голосові відповіді без підписки
+Голосовий набір 100
+Разова покупка · без терміну дії
+€2.99
+Купи Голосовий набір 100 за €2.99
+Віднови покупки
+Підписка поновлюється автоматично, доки ти її не скасуєш. Скасувати можна будь-коли в Параметрах.
+Політика конфіденційності
+·
+Умови використання
+# identifiers
+paywall-close-x-button
+paywall.icon
+paywall.headline
+paywall.subtitle
+paywall.unlimitedLine
+paywall-plan-monthly
+paywall-plan-pack
+paywall-purchase-button
+paywall-restore-button
+paywall.legal
+paywall.privacyPolicy
+paywall.termsOfUse

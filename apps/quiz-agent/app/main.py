@@ -421,6 +421,7 @@ async def lifespan(app: FastAPI):
             NetTickets(settings.auth_jwt_secret),
             analytics,
             pack_status=question_retriever.pack_status,
+            pack_questions=question_retriever.pack_question_ids,
         )
     app.state.rooms = rooms
     app.state.quiz_flow = quiz_flow = QuizFlowService(

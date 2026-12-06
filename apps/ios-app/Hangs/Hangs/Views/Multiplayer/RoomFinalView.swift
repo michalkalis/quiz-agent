@@ -40,7 +40,7 @@ struct RoomFinalView: View {
                     if !viewModel.roundSummaries.isEmpty {
                         roundSummaries
                     }
-                    if viewModel.isHost, viewModel.quotaReached {
+                    if viewModel.isHost, viewModel.showsQuotaReached {
                         quotaNote
                     }
                 }

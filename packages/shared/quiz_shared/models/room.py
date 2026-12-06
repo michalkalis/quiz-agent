@@ -79,7 +79,18 @@ class RoomGame(BaseModel):
     version_base: int = 0
     # #240.9: this game is "play again" after a finished one in the same room.
     rematch: bool = False
+    # #256 task 256.6b: each member's app build (participant_id → build from
+    # X-App-Version, at create / join); missing = unknown build.
+    builds: Dict[str, int] = Field(default_factory=dict)
+    # #256 task 256.6b: set only when the room accepted a pack still being
+    # made: the lowest build every member must run (the switch at create).
+    pack_min_build: Optional[int] = None
+    # #256 task 256.6b: the game caught up with the pack's generation and
+    # waits for its next question; there is no current round meanwhile.
+    awaiting_question: bool = False
 
     @property
     def current(self) -> Optional[RoomRound]:
+        if self.awaiting_question:
+            return None
         return self.rounds[-1] if self.rounds else None

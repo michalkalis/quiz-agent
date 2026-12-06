@@ -119,6 +119,20 @@
                 ))
             }
 
+            // #256 RS-51: the voice-only limit with no voice answers left, so
+            // the notice stands from the first question.
+            if CommandLine.arguments.contains("--ui-test-voice-only-spent") {
+                var usage = UsageInfo(
+                    userId: "mock-subject", isPremium: false, questionsUsed: 40, questionsLimit: 150,
+                    remaining: 110, resetsAt: "2099-01-01T00:00:00+00:00", subscriptionStatus: "none", creditBalance: 0
+                )
+                usage.voiceOnly = true
+                usage.monthlyVoiceLimit = 100
+                usage.monthlyVoiceUsed = 100
+                usage.monthlyVoiceRemaining = 0
+                network.stubbedUsage = usage
+            }
+
             // #123 Track B: seed the Home entitlement card's key visuals for the
             // screenshot-verify sweep. /usage is mocked, so stub the payload (or
             // stall it) instead of hitting a backend. Combine with `--ui-test`.
@@ -287,6 +301,10 @@
             if CommandLine.arguments.contains("--ui-test-room-round") {
                 rooms.revealMode = .round
             }
+            // #256.6b: the pack is still being made; the game waits after question 1.
+            if CommandLine.arguments.contains("--ui-test-room-pack-making") {
+                rooms.awaitsAfterQuestion = 1
+            }
 
             mockNetwork = network
             mockSilence = silence
@@ -402,6 +420,8 @@
         /// - `hangs-test://shared/open?text=<token>` → a friend's quiz link opens (#232)
         /// - `hangs-test://room/start`, `hangs-test://room/next` → a guest's host
         ///   starts the scripted game / moves on (#212)
+        /// - `hangs-test://room/packReady` → the pack still being made stores its
+        ///   next question; the host's phone picks it up on its next ask (#256.6b)
         /// - `hangs-test://network/condition?text=<profile>&calls=<name,name>` →
         ///   the network changes while the app runs (#235.5); `text=clear`
         ///   brings it back (`changeNetworkCondition`)
@@ -452,6 +472,10 @@
             case ("room", "/next"):
                 guard let mockRooms else { return false }
                 mockRooms.hostMovesOn()
+                return true
+            case ("room", "/packReady"):
+                guard let mockRooms else { return false }
+                mockRooms.packCatchesUp()
                 return true
             case ("network", "/condition"):
                 let calls = queryItems.first(where: { $0.name == "calls" })?.value

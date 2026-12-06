@@ -45,6 +45,7 @@ sys.path.insert(0, _APP_DIR)
 
 from app import llm_usage  # noqa: E402
 from app.corpus.importer import _embed_questions  # noqa: E402
+from app.corpus.text_edit import write_question_text  # noqa: E402
 from app.db.engine import normalize_async_url  # noqa: E402
 from app.db.models import QuestionRow, row_to_question  # noqa: E402
 from app.generation.naturalness_check import (  # noqa: E402
@@ -98,22 +99,33 @@ async def load_ids(engine: AsyncEngine, ids: Sequence[str]) -> list[Question]:
 
 
 async def write_rewrites(engine: AsyncEngine, questions: Sequence[Question]) -> int:
-    """Persist question text, both vectors and provenance of swapped rows."""
+    """Persist question text, both vectors and provenance of swapped rows.
+
+    Through ``write_question_text`` (#238 F5): a rewritten approved row goes
+    back to ``pending_review`` until the gates have checked the new wording.
+    """
+    demoted = 0
     async with engine.begin() as conn:
         for q in questions:
-            await conn.execute(
-                update(QuestionRow)
-                .where(QuestionRow.id == q.id)
-                .values(
-                    question=q.question,
-                    embedding=q.embedding,
-                    embedding_model=q.embedding_model,
-                    embedding_dim=q.embedding_dim,
-                    embedding_qa=q.embedding_qa,
-                    embedding_qa_model=q.embedding_qa_model,
-                    provenance=q.generation_metadata.model_dump(mode="json"),
-                )
+            verdict = q.generation_metadata.extra["naturalness"]
+            result = await write_question_text(
+                conn,
+                q.id,
+                reason="naturalness rewrite applied after approval",
+                actor=f"check_naturalness:{verdict['applied_by']}",
+                text_fields={"question": q.question},
+                other_fields={
+                    "embedding": q.embedding,
+                    "embedding_model": q.embedding_model,
+                    "embedding_dim": q.embedding_dim,
+                    "embedding_qa": q.embedding_qa,
+                    "embedding_qa_model": q.embedding_qa_model,
+                    "provenance": q.generation_metadata.model_dump(mode="json"),
+                },
             )
+            demoted += result.demoted
+    if demoted:
+        print(f"{demoted} approved row(s) moved to pending_review for re-check")
     return len(questions)
 
 

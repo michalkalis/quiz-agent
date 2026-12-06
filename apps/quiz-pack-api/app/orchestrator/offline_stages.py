@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import uuid
 from pathlib import Path
 from types import SimpleNamespace
@@ -44,6 +45,8 @@ from app.orchestrator.stages.dedup import (
 )
 from app.orchestrator.stages.grayzone_judge import DEFAULT_MAX_CALLS, GrayZoneJudge
 from app.orchestrator.stages.strictness import Strictness, parse_strictness
+
+logger = logging.getLogger(__name__)
 
 # Steering footer appended to the order prompt by `--mcq-bias` (issue #42
 # task 42.19b). The order prompt never reaches the generation LLM (42.20
@@ -135,13 +138,23 @@ def build_dedup_stage(
     """Compose `DedupStage` from the #170 env flags — the one place the corpus
     CLI and this harness share, so a replay reproduces a run's switches."""
     strictness = strictness if strictness is not None else build_strictness()
+    judge = build_grayzone_judge()
+    cross_language = judge is not None and feature_flags.dedup_cross_language()
+    if cross_language and not hasattr(store, "find_by_answer_key"):
+        # Replay/test stores without the lookup: say so, don't crash the harness.
+        logger.warning(
+            "dedup: store has no find_by_answer_key — cross-language twin check off"
+        )
+        cross_language = False
     return DedupStage(
         store,
         gold_standard_path=gold_standard_path,
         strictness=strictness,
         answer_counter=store if strictness.answer_cap else None,  # type: ignore[arg-type]
         qa_embedding=feature_flags.dedup_qa_embedding(),
-        grayzone_judge=build_grayzone_judge(),
+        grayzone_judge=judge,
+        corpus_scope=True,  # #229 — vector search and duplicate check audit, fix 4
+        cross_language=cross_language,  # #229 fix 2; needs the judge
     )
 
 

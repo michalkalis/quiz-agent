@@ -162,6 +162,25 @@ struct QuotaPackScenarioTests {
         #expect(loop.store.isPurchased == false, "no purchase was needed for the shorter set")
     }
 
+    // WHY (#256): the voice-only limit has no question quota. Even if the
+    // server's availability still names the quota, the app must not tell the
+    // player "only 5 free questions left"; the quiz starts as asked.
+    @Test("(a) on the voice-only limit a quota shortfall shows no alert and the quiz starts")
+    func voiceOnlyLimitSkipsQuotaShortfall() async {
+        var usage = makeUsage(remaining: 5)
+        usage.voiceOnly = true
+        usage.monthlyVoiceLimit = 100
+        usage.monthlyVoiceUsed = 0
+        usage.monthlyVoiceRemaining = 100
+        let loop = await Loop(usage: usage)
+        loop.network.stubbedAvailability = QuestionAvailability(available: 5, requested: 10, sufficient: false, limitedBy: .quota)
+
+        await loop.vm.startNewQuiz(maxQuestions: 10)
+
+        #expect(loop.vm.questionShortfall == nil, "no 'free questions left' alert on the voice-only limit")
+        #expect(loop.network.createSessionCallCount == 1, "the quiz starts as asked")
+    }
+
     @Test("(a) zero free questions left is not a shorter set: no alert, the start runs into the paywall with the real reset time")
     func exhaustedQuotaGoesStraightToThePaywall() async {
         let loop = await Loop(usage: makeUsage(remaining: 0))

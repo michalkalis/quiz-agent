@@ -8,8 +8,8 @@
       "internalID" : "8B1F3C2A-91D4-4E6B-A2C7-5D0E9F41B3AA",
       "localizations" : [
         {
-          "description" : "100 extra questions, never expire",
-          "displayName" : "100 Question Pack",
+          "description" : "100 voice answers that never expire",
+          "displayName" : "Voice pack 100",
           "locale" : "en_US"
         }
       ],
@@ -69,7 +69,7 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "1,000 quiz questions a month",
+              "description" : "1,000 voice answers a month",
               "displayName" : "Trubbo Plus (Monthly)",
               "locale" : "en_US"
             }

@@ -159,13 +159,15 @@ class FactVerifier:
         key = "ANTHROPIC_API_KEY" if self._is_anthropic() else "OPENAI_API_KEY"
         return bool(os.getenv(key))
 
-    async def _call(self, prompt: str) -> tuple[Optional[str], float]:
+    async def _call(
+        self, prompt: str, max_output_tokens: int = _MAX_OUTPUT_TOKENS_OPENAI
+    ) -> tuple[Optional[str], float]:
         session_model = self._session_model()
         if session_model is not None:
             return await self._call_session(prompt, session_model)
         if self._is_anthropic():
             return await self._call_anthropic(prompt)
-        return await self._call_openai(prompt)
+        return await self._call_openai(prompt, max_output_tokens)
 
     async def _call_session(
         self, prompt: str, model: str
@@ -189,7 +191,9 @@ class FactVerifier:
             logger.exception("session fact-check call failed (%s)", model)
             return None, 0.0
 
-    async def _call_openai(self, prompt: str) -> tuple[Optional[str], float]:
+    async def _call_openai(
+        self, prompt: str, max_output_tokens: int = _MAX_OUTPUT_TOKENS_OPENAI
+    ) -> tuple[Optional[str], float]:
         """One Responses-API fact-check turn: ``(reply text, cost cents)``.
 
         Mirrors ``_call_anthropic``'s failure contract: a ``None`` text is
@@ -211,7 +215,7 @@ class FactVerifier:
                 model=self._model,
                 tools=[{"type": "web_search"}],
                 input=prompt,
-                max_output_tokens=_MAX_OUTPUT_TOKENS_OPENAI,
+                max_output_tokens=max_output_tokens,
             )
             cost_cents = self._record_usage_openai(response)
 

@@ -72,6 +72,11 @@ struct QuestionPage {
         app.buttons["question.voiceLimitPlus"]
     }
 
+    /// #256 voice-only limit: the notice's "More voice" button (the paywall).
+    var voiceLimitMoreVoice: XCUIElement {
+        app.buttons["question.voiceLimitMoreVoice"]
+    }
+
     /// Current value of the hidden state probe ("" when the probe is absent,
     /// e.g. on Home).
     var stateValue: String {

@@ -110,7 +110,7 @@ extension QuizViewModel {
         let questionId = currentQuestion?.id
         taskBag.add(Task { [weak self] in
             guard let self, !isAudioMuted,
-                  let audio = await promptAudio(SpokenPrompt.voiceLimitLine(language: promptLanguage)),
+                  let audio = await promptAudio(SpokenPrompt.voiceLimitLine(language: promptLanguage, voiceOnly: usesVoiceOnlyLimit)),
                   !Task.isCancelled, currentQuestion?.id == questionId
             else { return }
             await audioDeviceState.playAppSpeech(audio)
@@ -142,7 +142,8 @@ extension QuizViewModel {
             let bonus = isAudioMuted ? nil : await roundEndDailyBonus(daily)
             guard !Task.isCancelled, quizState == .finished else { return }
             await sayAtRoundEnd(SpokenPrompt.setFinishedLine(
-                correct: correct, total: total, bonusQuestions: bonus, commands: commands, language: language
+                correct: correct, total: total, bonusQuestions: bonus, voiceOnly: usesVoiceOnlyLimit,
+                commands: commands, language: language
             ))
             guard !Task.isCancelled, quizState == .finished else { return }
             if let quotaLimit { await showRoundEndPaywall(quotaLimit) }

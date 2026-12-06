@@ -76,10 +76,12 @@ struct HomePlanCard: View {
         // Home's "your plan" section label: the number line, then the meter
         // with its caption. Same structure in every state, so the card never
         // jumps when /usage resolves (HomeView's loading card mirrors it).
-        HangsCard(padding: HomePlanCardMetrics.padding) {
+        // #256: grace keeps its payment notice, the one thing to fix.
+        let voiceAllowance = state == .grace ? nil : usage.voiceOnlyAllowance
+        // The voice-only card is two short lines (founder 2026-12-04: smaller).
+        HangsCard(padding: voiceAllowance == nil ? HomePlanCardMetrics.padding : HomePlanCardMetrics.compactPadding) {
             VStack(alignment: .leading, spacing: HomePlanCardMetrics.rowGap) {
-                // #256: grace keeps its payment notice, the one thing to fix.
-                if state != .grace, let allowance = usage.voiceOnlyAllowance {
+                if let allowance = voiceAllowance {
                     voiceBody(remaining: allowance.remaining, limit: allowance.limit)
                 } else {
                     questionBody
@@ -108,7 +110,6 @@ struct HomePlanCard: View {
         HomePlanVoiceBody(
             remaining: remaining,
             limit: limit,
-            isPlus: state.isManageSurface,
             hasCredits: usage.creditBalance > 0,
             reset: HomeView.resetCountdown(usage)
                 ?? String(localized: "resets soon", bundle: .interface, locale: .interface, comment: "Home plan card: free questions reset in under an hour")
@@ -449,6 +450,9 @@ private struct HomePlanCompactLabelStyle: LabelStyle {
 
 enum HomePlanCardMetrics {
     static let padding = EdgeInsets(top: 12, leading: 16, bottom: 14, trailing: 16)
+    /// The voice-only card (#256): two lines, no meter.
+    static let compactPadding = EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16)
+    static let compactLineGap: CGFloat = 2
     static let rowGap: CGFloat = 6
     static let meterHeight: CGFloat = 6
     /// Below this the meter beside its caption stops reading as a meter.

@@ -1,0 +1,13 @@
+# texts
++100
+голосових відповідей
+Збережи голосові відповіді
+Голосові відповіді з набору поки що тільки на цьому телефоні. Увійди через Apple, і вони залишаться з тобою на новому телефоні чи після перевстановлення.
+Може, пізніше
+# identifiers
+signInPrompt.root
+signInPrompt.hero
+signInPrompt.title
+signInPrompt.subtitle
+signInPrompt.appleButton
+signInPrompt.later

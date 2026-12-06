@@ -37,6 +37,10 @@ final class AppConfigStore: ObservableObject {
 
     /// What the paywall names while no server has sent the Plus allowance.
     static let defaultPlusMonthlyQuestions = 1000
+    /// #256 voice-only limit: the Trubbo Plus voice answers a month the
+    /// paywall names. `/app-config` does not send this number; it is the
+    /// server's `PLUS_MONTHLY_VOICE_LIMIT` default.
+    static let plusMonthlyVoiceAnswers = 1000
 
     private let fetch: Fetch
     private let storefront: StorefrontLookup

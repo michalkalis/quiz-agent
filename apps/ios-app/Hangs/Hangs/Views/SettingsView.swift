@@ -254,15 +254,15 @@ struct SettingsView: View {
                         .accessibilityIdentifier("settings.language.\(language.id)")
                 }
             } label: {
-                HangsConfigRow(
+                // #240.3: the row look without a button of its own, so VoiceOver
+                // reads the menu as one named control (was a nameless button).
+                HangsConfigRowLabel(
                     // Founder 2026-10-30: one language for everything — the
                     // interface follows it too (`InterfaceLanguage`).
                     label: "Quiz language",
                     value: Language.selectable(viewModel.settings.language).nativeName,
-                    subtitle: "Questions, voice and the whole app",
-                    action: {}
+                    subtitle: "Questions, voice and the whole app"
                 )
-                .allowsHitTesting(false)
             }
             .accessibilityIdentifier("settings-language-menu")
         }
@@ -322,12 +322,10 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settings.answerReveal.\(mode.rawValue)")
                 }
             } label: {
-                HangsConfigRow(
+                HangsConfigRowLabel(
                     label: "When to show answers",
-                    value: viewModel.settings.answerRevealMode.displayName,
-                    action: {}
+                    value: viewModel.settings.answerRevealMode.displayName
                 )
-                .allowsHitTesting(false)
             }
             .accessibilityIdentifier("settings-answer-reveal-menu")
         }
@@ -349,14 +347,13 @@ struct SettingsView: View {
                     .accessibilityIdentifier("\(idPrefix).\(optionId(option))")
             }
         } label: {
-            // a11y-id: menu label, not tappable (allowsHitTesting false); the caller names the menu
-            HangsConfigRow(
+            // #240.3: the row look without a button of its own, so VoiceOver
+            // reads the menu as one named control (was a nameless button).
+            HangsConfigRowLabel(
                 label: label,
                 value: display(selection.wrappedValue),
-                subtitle: subtitle,
-                action: {}
+                subtitle: subtitle
             )
-            .allowsHitTesting(false)
         }
     }
 

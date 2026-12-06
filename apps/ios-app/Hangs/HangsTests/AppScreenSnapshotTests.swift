@@ -42,6 +42,8 @@ enum AppScreen: String, CaseIterable {
     case signInIdle, signInSigningIn, signInFailed, signInCredit, signInPack
     case errorRetry, errorGoHome, errorDismiss
     case paywallPack, paywallAllowanceSpent, paywallOffline
+    // #256: the offer and the sign-in prompt on the voice-only limit.
+    case paywallVoiceOnly, signInVoiceCredit
     case homeCredits, homeSubscriber, homeGrace, homeExpired, homePacks, homeCategories
     case myPacks, myPacksLoadFailed
     /// #254.15: My packs with no packs yet and signed out, each with its house drawing.
@@ -56,6 +58,8 @@ enum AppScreen: String, CaseIterable {
     case roomQuestionPaused, roomQuestionPausedHost
     /// #249.5: a typed-answer question with solo's Answer and Type (guest, host) and the open mic.
     case roomQuestionTyped, roomQuestionTypedHost, roomQuestionRecording
+    /// #256.6b: the game waits for the next question of a pack still being made (a guest's phone).
+    case roomAwaitingQuestion
     case profile, profileNewPlayer, profileLoadFailed, allStats
     case recapShareImage
     /// #232: share a quiz by link (1A send card, 4A ranking, 3 paste row, 5A picker).
@@ -72,6 +76,9 @@ enum AppScreen: String, CaseIterable {
     /// explanation and "Allow Microphone" before iOS asks, the refused
     /// microphone, and the explanation before a voice quiz's first question.
     case setupReturning, setupMicNote, setupMicOff, microphoneExplanation
+    /// #255: the question report sheet empty and with two reasons and a
+    /// note, and the thank-you over the question after Send.
+    case questionReportSheet, questionReportSheetFilled, questionReportThanks
 
     /// Settings is a long scroll view; a device-height frame would freeze only its
     /// first screenful, so it renders on a tall canvas instead — tall enough for

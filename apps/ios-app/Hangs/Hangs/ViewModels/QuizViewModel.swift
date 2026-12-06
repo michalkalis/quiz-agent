@@ -281,6 +281,11 @@ final class QuizViewModel: ObservableObject {
         set { entitlementReconciler.showPaywall = newValue }
     }
 
+    /// #256: the once-a-month Plus warning before Voice pack credits.
+    var showsPlusVoiceWarning: Bool {
+        entitlementReconciler.showsPlusVoiceWarning
+    }
+
     var quotaLimitError: QuotaLimitError? {
         get { entitlementReconciler.quotaLimitError }
         set { entitlementReconciler.quotaLimitError = newValue }
@@ -1110,15 +1115,10 @@ final class QuizViewModel: ObservableObject {
                 // #208.7: a "next" said over the read skips at once; the read's
                 // tail must not start the think window on the way out.
                 guard self.quizState == .askingQuestion else { return }
-                // Silent mode: no mic; only a quick game's deadline (#253.1).
-                guard !self.isSilentMode else {
-                    self.startRecordingOrTimer()
-                    return
-                }
-                self.attemptLedger.latency.openWindow(questionId: self.currentQuestion?.id)
-                self.quizTimersController.startThinkingTimeCountdown(
-                    readingPause: afterSilentRead ? self.silentReadingPause : .zero
-                )
+                // #256: the same guards as every other start of the window
+                // (silent mode, voice used up, the Plus alert) and the latency
+                // window live in `startRecordingOrTimer`.
+                self.startRecordingOrTimer(afterSilentRead: afterSilentRead)
             },
             beginQuestionRead: { [weak self] in self?.voiceCommandCoordinator.beginQuestionRead() ?? false },
             endQuestionRead: { [weak self] in self?.voiceCommandCoordinator.endQuestionRead() },
@@ -1290,7 +1290,7 @@ final class QuizViewModel: ObservableObject {
             stopQuestionReadOut: { [weak self] in await self?.stopQuestionReadOut() },
             trackAnalytics: { [weak self] in self?.trackAnalytics($0) },
             answerRecordingDecided: { [answerRecordingUploader] in answerRecordingUploader?.requestUpload() },
-            isVoiceAllowanceSpent: { [weak self] in self?.isVoiceAllowanceSpent ?? false },
+            isVoiceAllowanceSpent: { [weak self] in self?.isMicClosedForAnswers ?? false },
             voiceAllowanceSpent: { [weak self] in self?.noteVoiceAllowanceSpent($0) },
             isSilentMode: { [weak self] in self?.isSilentMode ?? false },
             takeNoAnswerOffer: { [persistenceStore] in
@@ -1700,6 +1700,9 @@ final class QuizViewModel: ObservableObject {
                 Logger.quiz.info("🎯 Quota exhausted before start — deferring to the 429 paywall path")
                 return nil
             }
+            // #256: the voice-only limit has no question quota; a "questions
+            // left this month" alert would name a limit the player does not have.
+            if reason == .quota, usesVoiceOnlyLimit { return nil }
             Logger.quiz.info("🎯 \(reason == .quota ? "Quota" : "Corpus", privacy: .public) short: \(availability.available, privacy: .public) questions for \(requestedCount, privacy: .public) requested")
             return QuestionShortfall(
                 available: availability.available,
@@ -2601,10 +2604,13 @@ final class QuizViewModel: ObservableObject {
         // Free tier split (2026-11-21): no think window and no mic when the
         // voice answers are used up; the question waits for a typed or tapped
         // answer.
-        guard !isVoiceAllowanceSpent else {
+        // #256: or the player chose to finish this quiz without voice.
+        guard !isMicClosedForAnswers else {
             noteVoiceAllowanceSpent(nil)
             return
         }
+        // #256: Plus is about to spend Voice pack credits; ask first.
+        guard !presentPlusVoiceWarningIfDue() else { return }
         attemptLedger.latency.openWindow(questionId: currentQuestion?.id)
         quizTimersController.startThinkingTimeCountdown(
             resumingAt: heldSeconds,

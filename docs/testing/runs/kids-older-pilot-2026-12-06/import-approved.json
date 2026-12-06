@@ -1,0 +1,477 @@
+[
+ {
+  "id": "059887a3-2de0-5b4f-aa4a-dae4ca1d9dc6",
+  "question": "Z ktorého zvieraťa omylom vznikol creeper?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Tvorca hry pri robení prasaťa pomiešal výšku a šírku. Vyšlo z toho zvláštne vzpriamené stvorenie, a tak si ho nechal ako príšerku.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Creeper",
+  "source_excerpt": "A mistake in creating the model for pigs lead to an upright body, which was then used for creepers.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-01",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Z prasaťa",
+   "b": "Z kravy",
+   "c": "Z ovce",
+   "d": "Zo sliepky"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "reviewed_by": "michal",
+  "reviewed_at": "2026-12-06T21:09:08.251815+00:00",
+  "review_notes": "Founder pilot 2026-12-06: 5/5"
+ },
+ {
+  "id": "c07baa61-71e2-5ee1-ae19-6d74a9a9b845",
+  "question": "Čo niekedy podáva železný golem osadníkom?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Železný golem je veľký strážca dediny, ale vie byť aj nežný. Občas v ruke drží červený vlčí mak a ponúka ho.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Iron_Golem",
+  "source_excerpt": "Iron golems can spawn poppies in their hands and offer them to villagers",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-02",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Vlčí mak",
+   "b": "Chlieb",
+   "c": "Smaragd",
+   "d": "Jablko"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "reviewed_by": "michal",
+  "reviewed_at": "2026-12-06T21:09:08.251815+00:00",
+  "review_notes": "Founder pilot 2026-12-06: 5/5"
+ },
+ {
+  "id": "cc88eaa6-c2ac-56d0-b810-9c0a89e3805f",
+  "question": "Kam ťa dovedie delfín, keď ho nakŕmiš surovou rybou?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Delfín sa za rybu odvďačí. Dopláva k najbližšiemu vraku lode alebo k podmorským ruinám a stačí plávať za ním.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Dolphin",
+  "source_excerpt": "When dolphins are fed raw fish, they swim to the nearest shipwreck or ocean ruins",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-03",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Do jaskyne",
+   "b": "K vraku lode",
+   "c": "K osadníkom",
+   "d": "Na púšť"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "reviewed_by": "michal",
+  "reviewed_at": "2026-12-06T21:09:08.251815+00:00",
+  "review_notes": "Founder pilot 2026-12-06: 5/5"
+ },
+ {
+  "id": "7872f755-d0bb-58a4-9b9b-250007842f46",
+  "question": "Z ktorej krajiny pochádzajú kocky LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "LEGO vzniklo v malom dánskom meste Billund. Firma tam má sídlo dodnes.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "The Lego Group began in the workshop of Ole Kirk Christiansen (1891–1958), a carpenter from Billund, Denmark",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-01",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Z Nemecka",
+   "b": "Zo Švédska",
+   "c": "Z Dánska",
+   "d": "Z Japonska"
+  },
+  "correct_answer": "c",
+  "alternative_answers": [],
+  "reviewed_by": "michal",
+  "reviewed_at": "2026-12-06T21:09:08.251815+00:00",
+  "review_notes": "Founder pilot 2026-12-06: 5/5"
+ },
+ {
+  "id": "5edbdb5d-3643-5583-8d17-e837c775f609",
+  "question": "Čo vyrába firma LEGO viac než ktorákoľvek iná firma na svete?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Sú to malé gumené pneumatiky na autíčka LEGO. Za rok ich vyrobí viac než hociktorá firma, ktorá robí pneumatiky na skutočné autá.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Tire",
+  "source_excerpt": "The Lego group produced over 318 million toy tires in 2011 and was recognized by Guinness World Records as having the highest annual production of tires by any manufacturer.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-02",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Pneumatiky",
+   "b": "Lopty",
+   "c": "Gombíky",
+   "d": "Ceruzky"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "reviewed_by": "michal",
+  "reviewed_at": "2026-12-06T21:09:08.251815+00:00",
+  "review_notes": "Founder pilot 2026-12-06: 5/5"
+ },
+ {
+  "id": "b39f4f5c-c31e-5e44-9e03-44ed3b662b7e",
+  "question": "Slovo LEGO vzniklo z dánskeho leg godt. Čo to znamená?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Leg godt po dánsky znamená hraj sa dobre. Zo začiatkov oboch slov vzniklo meno LEGO.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "his company came to be called \"Lego\", derived from the Danish phrase leg godt ... which means 'play well'.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-07",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Hraj sa dobre",
+  "alternative_answers": [
+   "Hrajte sa dobre",
+   "Dobre sa hraj",
+   "Hraj dobre",
+   "Hrať sa dobre",
+   "Dobrá hra"
+  ],
+  "reviewed_by": "michal",
+  "reviewed_at": "2026-12-06T21:09:08.251815+00:00",
+  "review_notes": "Founder pilot 2026-12-06: 5/5"
+ },
+ {
+  "id": "7bff9d17-12d9-54bb-be47-799474568ea4",
+  "question": "Akú farbu má Lloyd, legendárny nindža z LEGO Ninjago?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Lloyd je Zelený nindža a vedie celý tím. Každý nindža má svoju farbu, napríklad Kai je červený.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Ninjago",
+  "source_excerpt": "Lloyd Garmadon – The legendary Green Ninja, Elemental Master of Life ... Kai – The red ninja, Elemental Master of Fire",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zelenú",
+  "alternative_answers": [
+   "Zelená",
+   "Zelený"
+  ],
+  "reviewed_by": "michal",
+  "reviewed_at": "2026-12-06T21:09:08.251815+00:00",
+  "review_notes": "Founder pilot 2026-12-06: 5/5"
+ },
+ {
+  "id": "685f06dc-194e-5a34-a2b0-9923d014b209",
+  "question": "V metlobale má každý tím jedného stíhača. Ktorú loptu sa snaží chytiť?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Zlatá strela je malá a strašne rýchla. Len čo ju niektorý stíhač chytí, zápas sa hneď končí.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Metlobal",
+  "source_excerpt": "Len čo nejaký stíhač chytí zlatú strelu, ukončí zápas.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-01",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Zlatú strelu",
+   "b": "Prehadzovačku",
+   "c": "Dorážačku"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "reviewed_by": "michal",
+  "reviewed_at": "2026-12-06T21:09:08.251815+00:00",
+  "review_notes": "Founder pilot 2026-12-06: 5/5"
+ },
+ {
+  "id": "a15c3c06-9be0-5f30-a44e-bb8c20b30a86",
+  "question": "Čo na Rokforte rozhodne, do ktorej fakulty nový žiak patrí?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Zakladatelia školy klobúk očarovali, aby vedel hovoriť. Žiak si ho nasadí a klobúk nahlas povie, kam patrí.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Rokfort",
+  "source_excerpt": "Odvtedy až dodnes sa noví študenti triedia pomocou tohto triediaceho klobúka.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Riaditeľ",
+   "b": "Triediaci klobúk",
+   "c": "Skúška z kúziel",
+   "d": "Žreb"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "reviewed_by": "michal",
+  "reviewed_at": "2026-12-06T21:09:08.251815+00:00",
+  "review_notes": "Founder pilot 2026-12-06: 5/5"
+ },
+ {
+  "id": "393f96d4-c20f-58e2-bfce-73ebbb929c79",
+  "question": "Je na skutočnej londýnskej stanici King's Cross tabuľa s nástupišťom deväť a tri štvrte?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Je tam tabuľa a v stene je zapustený batožinový vozík, akoby práve prechádzal múrom. Fanúšikovia sa pri ňom fotia.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station",
+  "source_excerpt": "By 2003, a sign marking Platform 9 3/4 was put up at the station, with a trolley fixed to the wall added by the year 2005.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-10",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "reviewed_by": "michal",
+  "reviewed_at": "2026-12-06T21:09:08.251815+00:00",
+  "review_notes": "Founder pilot 2026-12-06: 5/5"
+ },
+ {
+  "id": "f891d317-7117-5a05-aec5-ab2610dd20cb",
+  "question": "Poštový holub nájde cestu domov aj z miesta, kde nikdy nebol. Čo mu podľa vedcov zrejme pomáha?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Holub zrejme vníma magnetické pole Zeme a riadi sa aj podľa slnka. Akoby mal v hlave kompas aj mapu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Homing_pigeon",
+  "source_excerpt": "A prominent theory is that the birds are able to detect a magnetic field to help them find their way home.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-07",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Svetlo Mesiaca",
+   "b": "Magnetické pole Zeme",
+   "c": "Zvonenie kostolov"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "reviewed_by": "michal",
+  "reviewed_at": "2026-12-06T21:09:08.251815+00:00",
+  "review_notes": "Founder pilot 2026-12-06: 5/5"
+ },
+ {
+  "id": "ff2f0101-5ad9-53c5-be90-560fe3bcb898",
+  "question": "V Morseovej abecede má písmeno E najkratší znak, jedinú bodku. Prečo práve E?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "V angličtine sa E vyskytuje najčastejšie, tak dostalo najkratší znak. Správy sa vďaka tomu posielali rýchlejšie.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Morse_code",
+  "source_excerpt": "the most common letter in English, E, has the shortest code – a single dit",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-09",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Je najčastejšie",
+   "b": "Je najkrajšie",
+   "c": "Je v abecede prvé",
+   "d": "Morse ho mal rád"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "reviewed_by": "michal",
+  "reviewed_at": "2026-12-06T21:09:08.251815+00:00",
+  "review_notes": "Founder pilot 2026-12-06: 5/5"
+ }
+]

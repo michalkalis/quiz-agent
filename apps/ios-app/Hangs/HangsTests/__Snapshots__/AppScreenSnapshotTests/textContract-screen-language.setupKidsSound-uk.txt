@@ -26,6 +26,14 @@ setup-multiplayer
 Короткі питання, відповідь голосом
 10–12
 Довші питання, відповідь голосом
+Як гратимеш?
+Назад
+setup-timed
+На час
+На відповідь маєш кілька секунд, потім іде наступне питання.
+setup-relaxed
+Без поспіху
+Після кожної відповіді дізнаєшся, чому це так.
 Аудіорежим
 Назад
 setup-voice
@@ -53,6 +61,10 @@ setup.back
 setup.age.kids_4_6
 setup.age.kids_7_9
 setup.age.kids_10_12
+setup.pace
+setup.back
+setup.pace.fast
+setup.pace.explained
 setup.sound
 setup.back
 setup.sound.voice

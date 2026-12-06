@@ -5,12 +5,13 @@
 //  #253 — the start setup before Home: "Who's playing?" with all three
 //  answers and nothing picked, the pace swiped back to with "Timed" still
 //  picked (the selected row), the sound as the last question, the kids' age
-//  after "With kids" and the sound after it (three steps), and the Home "How you play" sheet, solo and with
-//  kids. 2026-12-02: the first launch's question carries Skip, the AI
-//  services note and a disabled Next; a returning player's opens on the last
-//  answers; "Audio mode: on" with the microphone explanation and "Allow
-//  Microphone" (2026-12-03), and after the microphone was refused; the
-//  explanation before a voice quiz when the setup never asked.
+//  after "With kids", then the pace and the sound (four steps), and the Home
+//  "How you play" sheet, solo and with kids. 2026-12-02: the first launch's
+//  question carries Skip, the AI services note and a disabled Next; a
+//  returning player's opens on the last answers; "Audio mode: on" with the
+//  microphone explanation and "Allow Microphone" (2026-12-03), and after the
+//  microphone was refused; the explanation before a voice quiz when the
+//  setup never asked.
 //
 
 import Foundation
@@ -37,10 +38,16 @@ extension AppScreen {
             Self.setup { flow in
                 _ = flow.pick(StartSetupFlow.Who.kids)
             }
+        case .setupKidsPace:
+            Self.setup { flow in
+                _ = flow.pick(StartSetupFlow.Who.kids)
+                _ = flow.pick(FamilyBand.kids7to9)
+            }
         case .setupKidsSound:
             Self.setup { flow in
                 _ = flow.pick(StartSetupFlow.Who.kids)
                 _ = flow.pick(FamilyBand.kids7to9)
+                _ = flow.pick(StartSetupFlow.Pace.fast)
             }
         case .setupReturning:
             AnyView(StartSetupView(

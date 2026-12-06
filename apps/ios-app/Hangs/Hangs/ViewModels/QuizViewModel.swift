@@ -437,7 +437,7 @@ final class QuizViewModel: ObservableObject {
     /// fill fraction. 0 means "no countdown is running" (fill hidden).
     var answerWindowTotal: Int {
         if quizState == .recording { return quizTimersController.recordingCountdownTotal }
-        if answerWindowRemaining > 0 { return quizTimersController.deadlineWindowTotal ?? settings.thinkingTime }
+        if answerWindowRemaining > 0 { return quizTimersController.deadlineWindowTotal ?? thinkWindowSeconds }
         return 0
     }
 
@@ -1211,6 +1211,7 @@ final class QuizViewModel: ObservableObject {
             clock: clock,
             attemptLedger: attemptLedger,
             settings: { [weak self] in self?.settings ?? .default },
+            thinkingTime: { [weak self] in self?.thinkWindowSeconds ?? QuizSettings.default.thinkingTime },
             quizState: { [weak self] in self?.quizState ?? .idle },
             setIsAutoRecording: { [weak self] in self?.isAutoRecording = $0 },
             showAnswerConfirmation: { [weak self] in self?.recordingCoordinator.showAnswerConfirmation ?? false },
@@ -1270,10 +1271,15 @@ final class QuizViewModel: ObservableObject {
             cancelThinkingTime: { [weak self] in self?.quizTimersController.cancelThinkingTime() },
             startThinkingTime: { [weak self] in self?.startRecordingOrTimer() },
             startAutoStopRecordingTimer: { [weak self] duration, hardCap in
-                self?.quizTimersController.startAutoStopRecordingTimer(duration: duration, hardCap: hardCap)
+                guard let self else { return }
+                // #253: a quick game with kids gives them longer to start speaking.
+                quizTimersController.startAutoStopRecordingTimer(
+                    duration: quickVoiceWindow(duration), hardCap: quickVoiceWindow(hardCap)
+                )
             },
             armRecordingDeadAirCap: { [weak self] hardCap in
-                self?.quizTimersController.armRecordingDeadAirCap(hardCap)
+                guard let self else { return }
+                quizTimersController.armRecordingDeadAirCap(quickVoiceWindow(hardCap))
             },
             cancelAutoStopRecordingTimer: { [weak self] in self?.quizTimersController.cancelAutoStopRecordingTimer() },
             onSpeechStarted: { [weak self] in self?.quizTimersController.speechDetectedDuringRecording() },

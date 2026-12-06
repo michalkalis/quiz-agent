@@ -554,6 +554,12 @@ struct SettingsView: View {
             // a (possibly wrong) answer.
             return String(localized: "Loading…", bundle: .interface, locale: .interface, comment: "Settings subscription row value before usage has loaded")
         }
+        // #256: on the voice-only limit only voice answers are counted.
+        if let allowance = usage.voiceOnlyAllowance {
+            return usage.isPlus
+                ? String(localized: "Trubbo Plus · \(allowance.remaining) voice answers", bundle: .interface, locale: .interface, comment: "Settings subscription row value on the voice-only limit: Trubbo Plus with voice answers left this month")
+                : String(localized: "Free · \(allowance.remaining) voice answers", bundle: .interface, locale: .interface, comment: "Settings subscription row value on the voice-only limit: free plan with voice answers left this month (pack credits included)")
+        }
         if usage.isPlus {
             guard let remaining = usage.remaining, let limit = usage.questionsLimit else {
                 return "Trubbo Plus"
@@ -624,7 +630,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
                 // EU AI Act Art. 50 transparency: users must be told they are
                 // interacting with AI-generated content.
-                Text("Questions and answer evaluation are AI-generated and may contain inaccuracies.")
+                Text("Questions are created and answers evaluated with the help of AI. Questions are checked against sources, but a mistake can still slip through now and then.")
                     .accessibilityIdentifier("settings.aiDisclosure")
 
                 // #209 (guideline 5.1.2(i)): the onboarding AI services disclosure,

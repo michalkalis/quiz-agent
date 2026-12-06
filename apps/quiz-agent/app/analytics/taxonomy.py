@@ -202,6 +202,9 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     # #233: the topic check before a custom pack order answered
     # (verdict = ok | softened | blocked | error).
     "pack_topic_checked": frozenset({"verdict"}),
+    # #256: the custom pack order form opened (source = room_content, the
+    # "own topic for this group" row in the together-game picker).
+    "pack_order_opened": frozenset({"source"}),
     # #213.8: the host changed a rule of a game together (lobby or in game).
     "room_settings_changed": frozenset({"setting", "value", "surface"}),
     # #224.4: the host stayed on a reveal (paused) or let the game go on.

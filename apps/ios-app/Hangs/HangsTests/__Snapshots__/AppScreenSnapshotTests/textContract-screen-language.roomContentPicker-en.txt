@@ -12,6 +12,8 @@ Sports
 Food & Drink
 Pop Culture
 My packs
+Custom topic for this group
+A quiz made to order, every question checked
 Famous bridges of the world and the engineers who built them
 history
 5 of 30 ready
@@ -27,5 +29,6 @@ home.category.movies-music
 home.category.sports
 home.category.food-everyday
 home.category.entertainment
+room.content.createPack
 room.content.pack.11111111-1111-1111-1111-111111111111
 room.content.pack.99999999-9999-9999-9999-999999999999

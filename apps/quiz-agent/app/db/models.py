@@ -299,6 +299,13 @@ class CreditLedger(Base):
             unique=True,
             postgresql_where="kind = 'clawback'",
         ),
+        # #256 task 256.5b: one voice answer debits at most one credit.
+        Index(
+            "ix_credit_ledger_voice_answer_key",
+            "voice_answer_key",
+            unique=True,
+            postgresql_where="voice_answer_key IS NOT NULL",
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -313,6 +320,9 @@ class CreditLedger(Base):
     # #101: store environment for RC-origin rows (PRODUCTION|SANDBOX); NULL on
     # pre-#101 rows and on non-RC kinds (e.g. consume) — audit column only.
     environment: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # #256 task 256.5b: the voice answer a ``consume`` row paid for (the
+    # ``voice_allowance.answer_key``); NULL on every other row.
+    voice_answer_key: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )
@@ -886,5 +896,27 @@ class QuestionReport(Base):
         DateTime(timezone=True), default=utcnow, nullable=False
     )
     updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+
+
+class AskedQuestion(Base):
+    """A question the server served to a player (#256 — server remembers asked
+    questions): the player-side memory of "never repeats", so it survives a
+    reinstall or a new phone and covers guests in a game together.
+
+    One row per player and question; asking it again only refreshes
+    ``asked_at``. The newest rows are the ones that count (the phone's own
+    history keeps its last 5,000), hence the index by subject and time.
+    """
+
+    __tablename__ = "asked_questions"
+    __table_args__ = (
+        Index("ix_asked_questions_subject_asked", "subject_id", "asked_at"),
+    )
+
+    subject_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    question_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    asked_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )

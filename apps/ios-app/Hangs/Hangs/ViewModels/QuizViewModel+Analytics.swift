@@ -22,7 +22,7 @@ extension QuizViewModel {
             voiceCommandsEnabled: settings.voiceCommandsEnabled,
             entryPoint: entryPoint,
             timezone: TimeZone.current.identifier,
-            quickGame: settings.quickGame && !isFamilySession,
+            quickGame: isQuickGame,
             silentMode: isSilentMode
         ))
     }

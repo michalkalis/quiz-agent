@@ -528,6 +528,11 @@ struct ContentView: View {
             RoomFlowView(
                 viewModel: room,
                 packs: appState.myPacksViewModel,
+                createPack: MyPacksCreatePack(
+                    orderViewModel: appState.orderPackViewModel,
+                    appConfig: appState.appConfig,
+                    defaultLanguage: viewModel.settings.language
+                ),
                 onShowPlans: {
                     self.room = nil
                     viewModel.showPaywall = true

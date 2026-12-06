@@ -69,6 +69,8 @@ private let backendClientEvents: [String: Set<String>] = [
     "question_skipped": ["quick"],
     "quick_answer_timed_out": ["mode", "kind", "draft_sent"],
     "pack_topic_checked": ["verdict"],
+    // #256.6a: the server allowlist entry is the same one-line change in its own backend PR.
+    "pack_order_opened": ["source"],
     "shared_quiz_pasted": ["outcome"],
     // #236 family mode (A1). Added to the server allowlist in its own backend PR.
     "family_mode_changed": ["enabled"],
@@ -111,6 +113,7 @@ private let everyEvent: [AnalyticsEvent] = [
     )),
     .voiceCommandsTurnedOn(source: .listenBar, result: .granted),
     .paywallViewed(source: .quota),
+    .packOrderOpened(source: .roomContent),
     .purchaseResult(productId: "pack_30", kind: .customPack, outcome: .success, questionCount: 30),
     .restoreResult(outcome: .nothingToRestore),
     .signInPromptShown(kind: .customPack),

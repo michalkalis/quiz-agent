@@ -224,6 +224,13 @@ nonisolated struct OrderCreatedResponse: Decodable, Sendable {
 /// response. `status` is kept as a raw `String` and interpreted through
 /// computed helpers so an unrecognised server status never crashes the poll
 /// loop (defensive decode — issue #95 contract note).
+/// #256.3: "we checked N questions against sources and dropped M".
+nonisolated struct FactCheckSummary: Equatable, Sendable {
+    /// Every question that got a verdict: the ones kept plus the ones dropped.
+    let checked: Int
+    let dropped: Int
+}
+
 nonisolated struct OrderSnapshot: Decodable, Identifiable, Sendable, Equatable {
     let orderId: String
     /// Raw wire status: `pending|in_progress|delivered|failed|refunded` (or an
@@ -259,6 +266,11 @@ nonisolated struct OrderSnapshot: Decodable, Identifiable, Sendable, Equatable {
     /// order from a build before the choice: an adult pack). Kept raw like
     /// `status`, so an unknown future band never breaks a row.
     var audience: String? = nil
+    /// #256.3: questions the server's source check let through / dropped, summed
+    /// over the whole order. Nil for orders from before the counts; the app then
+    /// says nothing about the check.
+    var factcheckPassedCount: Int? = nil
+    var factcheckDroppedCount: Int? = nil
 
     var id: String { orderId }
 
@@ -293,6 +305,19 @@ nonisolated struct OrderSnapshot: Decodable, Identifiable, Sendable, Equatable {
         case packGenerationStatus = "pack_generation_status"
         case prompt
         case audience
+        case factcheckPassedCount = "factcheck_passed_count"
+        case factcheckDroppedCount = "factcheck_dropped_count"
+    }
+
+    /// #256.3: what the finished-pack screen says about the source check. Only a
+    /// complete pack with both numbers (and something actually checked) has it;
+    /// a pack still growing or an older order has none.
+    var factCheckSummary: FactCheckSummary? {
+        guard !isStillGenerating,
+              let passed = factcheckPassedCount, let dropped = factcheckDroppedCount,
+              passed >= 0, dropped >= 0, passed + dropped > 0
+        else { return nil }
+        return FactCheckSummary(checked: passed + dropped, dropped: dropped)
     }
 
     /// #198.4: the pack's colour key — its pack id once one exists, the order

@@ -44,6 +44,13 @@ struct RoomPage {
     var rulesDone: XCUIElement { app.buttons["room.rules.done"] }
     var guestRules: XCUIElement { app.descendants(matching: .any)["room.rules.guest"] }
     var rulesOpen: XCUIElement { app.buttons["room.rules.open"] }
+    /// #256.6a: the lobby's "What we play" row, the picker's "Custom topic for
+    /// this group" row, and the order sheet it opens (the Settings entry's ids).
+    var contentRow: XCUIElement { app.buttons["room.lobby.content"] }
+    var createPackRow: XCUIElement { app.buttons["room.content.createPack"] }
+    var contentCancel: XCUIElement { app.buttons["room.content.cancel"] }
+    var orderPrompt: XCUIElement { app.descendants(matching: .any)["orderPack.prompt"] }
+    var orderClose: XCUIElement { app.buttons["orderPack.close"] }
     /// ✕ in the top bar: a guest leaves, a host ends the game.
     var closeButton: XCUIElement { app.buttons["room.close"] }
     /// #235.5: "Connection is slow…" after a few failed polls in a row.

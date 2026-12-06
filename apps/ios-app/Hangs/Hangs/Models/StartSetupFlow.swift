@@ -10,8 +10,8 @@
 //  to an earlier question, and forward only as far as the questions already
 //  answered allow. "Who's playing?" decides how many of the others are
 //  asked: together goes straight to the Together tab (its host sets the
-//  rules in the lobby), kids add the kids' age and skip the pace (a family
-//  round has no quick game).
+//  rules in the lobby), kids add the kids' age before the pace (founder
+//  2026-12-02: a round with kids can be timed too, with more time).
 //
 
 import Foundation
@@ -39,7 +39,7 @@ struct StartSetupFlow: Equatable {
     }
 
     /// The answers of a finished setup; pace, sound and the kids' age are nil
-    /// when the branch skipped them.
+    /// when the branch skipped them (together skips all three, solo the age).
     struct Picks: Equatable {
         let who: Who
         let pace: Pace?
@@ -64,12 +64,12 @@ struct StartSetupFlow: Equatable {
     }
 
     /// The answers as the branch of `who` reports them: Multiplayer carries
-    /// none of the others, kids carry the age and the sound, otherwise the
-    /// pace and the sound.
+    /// none of the others, kids carry the age, the pace and the sound,
+    /// otherwise the pace and the sound.
     static func picks(who: Who, pace: Pace?, sound: Sound?, band: FamilyBand?) -> Picks {
         switch who {
         case .multiplayer: Picks(who: .multiplayer, pace: nil, sound: nil)
-        case .kids: Picks(who: .kids, pace: nil, sound: sound, band: band)
+        case .kids: Picks(who: .kids, pace: pace, sound: sound, band: band)
         case .thisPhone: Picks(who: .thisPhone, pace: pace, sound: sound)
         }
     }
@@ -93,7 +93,7 @@ struct StartSetupFlow: Equatable {
         let first: [Step] = whoOptions.count < 2 ? [] : [.who]
         switch who {
         case .multiplayer: return first
-        case .kids: return first + [.age, .sound]
+        case .kids: return first + [.age, .pace, .sound]
         case .thisPhone, nil: return first + [.pace, .sound]
         }
     }

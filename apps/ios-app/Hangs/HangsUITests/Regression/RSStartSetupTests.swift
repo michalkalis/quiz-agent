@@ -63,11 +63,12 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         RSFlow.assertAlive(app, "RS-49b")
     }
 
-    // MARK: RS-49c — With kids → age → swipe back → sound → Home with kids
+    // MARK: RS-49c — With kids → age → swipe back → pace → sound → Home with kids
 
     // Regression guarded: "With kids" asks the kids' age as its own step
     // (founder 2026-12-01), a swipe goes back to it with the age kept, and
-    // Home opens in the family version without asking the age again.
+    // Home opens in the family version without asking the age again. Since
+    // founder 2026-12-02 the pace follows the age (kids can play timed too).
     @MainActor
     func testRS49cKidsAskTheAge() {
         let app = RSFlow.launch(["--ui-test-start-setup", "--ui-test-first-run", "--app-config-family"])
@@ -75,11 +76,12 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         XCTAssertTrue(setup.root.waitForExistence(timeout: 10), "RS-49c: no start setup at launch")
         setup.answer("who.kids", scenario: "RS-49c")
         setup.answer("age.kids_7_9", scenario: "RS-49c")
-        XCTAssertTrue(setup.option("sound.voice").waitForExistence(timeout: 3), "RS-49c: the age did not move on")
+        XCTAssertTrue(setup.option("pace.fast").waitForExistence(timeout: 3), "RS-49c: the age did not move on to the pace")
         let age = setup.option("age.kids_7_9")
         XCTAssertTrue(setup.swipeBack(until: age), "RS-49c: a swipe did not go back to the age")
         XCTAssertTrue(age.isSelected, "RS-49c: the age was lost going back")
         age.tap()
+        setup.answer("pace.fast", scenario: "RS-49c")
         setup.answer("sound.quiet", scenario: "RS-49c")
 
         let home = HomePage(app: app)

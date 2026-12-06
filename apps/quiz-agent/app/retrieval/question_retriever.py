@@ -216,6 +216,30 @@ class QuestionRetriever:
         session: QuizSession,
         client_excluded_ids: Optional[List[str]] = None,
         extra_filters: Optional[dict] = None,
+        requested_count: int = 1,
+    ) -> int:
+        """Unseen questions left, with the server's memory (#256) as a soft
+        preference: when it leaves fewer than ``requested_count``, count again
+        by the phone's list alone and report the larger number (one extra
+        query, only then)."""
+        count = await self._count_available(
+            session, client_excluded_ids, extra_filters, True
+        )
+        if session.server_excluded_ids and count < requested_count:
+            count = max(
+                count,
+                await self._count_available(
+                    session, client_excluded_ids, extra_filters, False
+                ),
+            )
+        return count
+
+    async def _count_available(
+        self,
+        session: QuizSession,
+        client_excluded_ids: Optional[List[str]],
+        extra_filters: Optional[dict],
+        use_server: bool,
     ) -> int:
         """How many unseen questions this session could still be served.
 
@@ -249,6 +273,7 @@ class QuestionRetriever:
                 list(client_excluded_ids or [])
                 + session.asked_question_ids
                 + session.client_excluded_ids
+                + (session.server_excluded_ids if use_server else [])
                 + await self._structure_fix_pending(session)
             )
         )
@@ -263,6 +288,25 @@ class QuestionRetriever:
         session: QuizSession,
         n_candidates: int = 50,  # Fetch more for better semantic selection
         client_excluded_ids: Optional[List[str]] = None,
+    ) -> Optional[Question]:
+        """The server's memory of served questions (#256) is a soft
+        preference: if it leaves nothing to serve, select again by the phone's
+        list alone, exactly as before the server remembered anything."""
+        question = await self._next_question(
+            session, n_candidates, client_excluded_ids, True
+        )
+        if question is None and session.server_excluded_ids:
+            question = await self._next_question(
+                session, n_candidates, client_excluded_ids, False
+            )
+        return question
+
+    async def _next_question(
+        self,
+        session: QuizSession,
+        n_candidates: int,
+        client_excluded_ids: Optional[List[str]],
+        use_server: bool,
     ) -> Optional[Question]:
         """Get next question using RAG-first approach.
 
@@ -305,6 +349,8 @@ class QuestionRetriever:
         # Step 4: Merge session-scoped and client-side exclusions
         session_excluded = session.asked_question_ids
         client_excluded = list(client_excluded_ids or []) + session.client_excluded_ids
+        if use_server:
+            client_excluded += session.server_excluded_ids
         all_excluded_ids = list(
             set(
                 session_excluded

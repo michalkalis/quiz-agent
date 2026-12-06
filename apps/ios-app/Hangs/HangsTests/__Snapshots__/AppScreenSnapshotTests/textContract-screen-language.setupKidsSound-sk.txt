@@ -26,6 +26,14 @@ Jednoduché otázky, rodič pomôže
 Krátke otázky, odpoveď hlasom
 10–12
 Dlhšie otázky, odpoveď hlasom
+Ako si zahráš?
+Späť
+setup-timed
+Na čas
+Na odpoveď máš pár sekúnd, potom ide ďalšia otázka.
+setup-relaxed
+Na pohodu
+Po každej odpovedi sa dozvieš, prečo je to tak.
 Audio režim
 Späť
 setup-voice
@@ -53,6 +61,10 @@ setup.back
 setup.age.kids_4_6
 setup.age.kids_7_9
 setup.age.kids_10_12
+setup.pace
+setup.back
+setup.pace.fast
+setup.pace.explained
 setup.sound
 setup.back
 setup.sound.voice

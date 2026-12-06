@@ -32,11 +32,12 @@ extension QuizViewModel {
     }
 
     /// "Fast · By voice · 8 questions"; a round with kids is set by its topic,
-    /// so it names who plays and the sound only.
+    /// so it names who plays, the pace and the sound.
     var playStyleSummary: [PlayStylePart] {
         let sound = PlayStylePart.sound(settings.silentMode ? .quiet : .voice)
-        if isFamilyModeOn { return [.kids, sound] }
-        return [.pace(settings.quickGame ? .fast : .explained), sound, .questions(settings.numberOfQuestions)]
+        let pace = PlayStylePart.pace(settings.quickGame ? .fast : .explained)
+        if isFamilyModeOn { return [.kids, pace, sound] }
+        return [pace, sound, .questions(settings.numberOfQuestions)]
     }
 
     /// The answers of the setup's "Who's playing?": kids while the family

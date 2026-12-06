@@ -85,6 +85,12 @@ class OrderContext:
     # Ids the in-pack same-fact judge already let through. Never judged again,
     # so a later round cannot drop a question an earlier round accepted.
     same_fact_cleared: set[str] = field(default_factory=set)
+    # #256.3: web fact-check outcomes of this attempt not yet written to the
+    # order. VerificationStage adds to them on every call (the first pass and
+    # each top-up round); PersistStage moves them onto the order's running
+    # totals and zeroes them, so retries and resumes never double count.
+    factcheck_passed: int = 0
+    factcheck_dropped: int = 0
 
     def __post_init__(self) -> None:
         if self.pack_target is None:

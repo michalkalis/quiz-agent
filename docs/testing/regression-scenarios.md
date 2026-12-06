@@ -96,6 +96,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-47 | `RSPaywallTests.testRS47…` (+ unit `VoiceAllowanceTests`) | `--ui-test-voice-limit` (every voice upload throws the 429 `voice_limit_reached`) |
 | RS-48 | `RSResultTests.testRS48…` (+ unit `SilentModeTests`) | "Quietly" picked in the Home "How you play" sheet (`home.playStyle.sound`) |
 | RS-49 | `RSStartSetupTests.testRS49…` (+ unit `StartSetupGateTests`, `StartSetupFlowTests`, `StartSetupMicrophoneTests`, `MicPermissionAtFirstQuestionTests`) | `--ui-test-start-setup` (the setup is off in every other scenario) |
+| RS-50 | `RSRoomTests.testRS50…` | `--app-config-multiplayer --app-config-shared-quiz` (the picker's pack section needs both switches) |
 | RS-start / correct / incorrect / long / mcq-long / mcq-long-options / paywall / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged |
 | (a11y) | `A11yIdentifierTests.testHomeMenuItemsAreLocatableByIdentifier` | #180 track E guard: SwiftUI Menu items still expose their identifier to XCUITest |
 
@@ -1177,8 +1178,10 @@ refused; `--ui-test-start-setup-skipped-once` = the last setup was skipped;
 - (a) Classic game → Timed → swipe back (Timed still picked) → Timed → Audio
   off → Home; the card reads "Timed · Audio off".
 - (b) Multiplayer → the Together tab (`room.host`).
-- (c) With kids → age → swipe back (age kept) → Audio off → Home in the
-  family version, no second age question.
+- (c) With kids (`--app-config-family`) → age → pace (founder 2026-12-02:
+  kids can play Timed too, with longer limits per age) → swipe back to the
+  age (kept) → Timed → Audio off → Home in the family version
+  (`home.startFamily`), no second age question.
 - (d) Classic game → Skip on the pace → Home with the defaults.
 - (e) First launch: AI services disclosure on the first question, Next off
   until an answer; "Audio mode: on" shows `setup.micNote` and stays, "Allow
@@ -1194,6 +1197,24 @@ refused; `--ui-test-start-setup-skipped-once` = the last setup was skipped;
   `micExplanation.note` before iOS asks; Allow → the first question.
 
 Every scenario asserts the app is alive.
+
+---
+
+## RS-50: The host orders a custom pack from "What we play"
+
+**Type:** XCUITest (`RSRoomTests`). #256.6a (custom topic for a group).
+
+**Hypothesis:** the host can order a pack from the together picker without
+leaving the game; closing the order form returns to the picker.
+
+**Preconditions:** `--ui-test --app-config-multiplayer --app-config-shared-quiz`.
+
+**Steps:** Together tab (`tab.together`), `room.host`, name if asked,
+`room.lobby.content`, `room.content.createPack`, `orderPack.close`,
+`room.content.cancel`.
+
+**Asserts:** `orderPack.prompt` shows after the row; `room.content.createPack`
+shows again after the close; `room.start` shows after Cancel. App alive.
 
 ---
 

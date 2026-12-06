@@ -1,0 +1,756 @@
+[
+ {
+  "id": "685f06dc-194e-5a34-a2b0-9923d014b209",
+  "question": "V metlobale má každý tím jedného stíhača. Ktorú loptu sa snaží chytiť?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Zlatá strela je malá a strašne rýchla. Len čo ju niektorý stíhač chytí, zápas sa hneď končí.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Metlobal",
+  "source_excerpt": "Len čo nejaký stíhač chytí zlatú strelu, ukončí zápas.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-01",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Zlatú strelu",
+   "b": "Prehadzovačku",
+   "c": "Dorážačku"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "f8d272fb-32bf-5ee6-9ccb-ae5284127c23",
+  "question": "Aké zviera je v erbe fakulty Slizolin?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Slizolinčania majú v erbe hada a ich farby sú zelená a strieborná. Had má pôsobiť prefíkane a odhodlane.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Slizolin",
+  "source_excerpt": "V erbe sa nachádza had.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Had",
+  "alternative_answers": [
+   "Hada",
+   "Hady",
+   "Hadík"
+  ]
+ },
+ {
+  "id": "f22575fa-0180-5dea-b9a8-299801aa33f4",
+  "question": "Aké zviera je v erbe fakulty Bifľomor?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Jazvec je pokojný, ale húževnatý a svoju noru si ubráni. Farby Bifľomoru sú žltá a čierna.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Bifľomor",
+  "source_excerpt": "V erbe sa nachádza jazvec. Propagačné farby fakulty sú žltá a čierna.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Jazvec",
+  "alternative_answers": [
+   "Jazveca",
+   "Jazvece"
+  ]
+ },
+ {
+  "id": "a15c3c06-9be0-5f30-a44e-bb8c20b30a86",
+  "question": "Čo na Rokforte rozhodne, do ktorej fakulty nový žiak patrí?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Zakladatelia školy klobúk očarovali, aby vedel hovoriť. Žiak si ho nasadí a klobúk nahlas povie, kam patrí.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Rokfort",
+  "source_excerpt": "Odvtedy až dodnes sa noví študenti triedia pomocou tohto triediaceho klobúka.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Riaditeľ",
+   "b": "Triediaci klobúk",
+   "c": "Skúška z kúziel",
+   "d": "Žreb"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "d1f87d44-6d5c-5ad6-a5c4-6f816fe85cfb",
+  "question": "Koľko hráčov má jeden metlobalový tím vo vzduchu?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Traja triafači, dvaja odrážači, jeden strážca a jeden stíhač. Spolu sedem čarodejníkov na metlách.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Metlobal",
+  "source_excerpt": "Jedno družstvo má sedem hráčov: 3 triafačov, 2 odrážačov, 1 strážcu a 1 stíhača.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Sedem",
+  "alternative_answers": [
+   "7"
+  ]
+ },
+ {
+  "id": "0eaa4cdf-8179-5b89-aec4-287b4b3fe973",
+  "question": "Koho v knihách o Harrym volajú mukel?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Mukel nemá čarodejnícky pôvod ani čarovné schopnosti. Takí sú Harryho teta a strýko, ale aj väčšina ľudí na svete.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Mukel_(Harry_Potter)",
+  "source_excerpt": "pomenovanie človeka, ktorý nemá čarodejnícky pôvod a nemá vrodené čarodejné schopnosti",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-06",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Čarodejníka",
+   "b": "Človeka, ktorý nevie čarovať"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "2ea4063d-09e3-5234-b011-91b9237a8b00",
+  "question": "Kde dostala spisovateľka J. K. Rowlingová nápad na Harryho Pottera?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Vlak z Manchestru do Londýna meškal štyri hodiny. Počas dlhého čakania ju napadol chlapec, ktorý ide do školy čarodejníkov.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/J._K._Rowling",
+  "source_excerpt": "she was on a train delayed by four hours from Manchester to London",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-07",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Vo vlaku",
+   "b": "V lietadle",
+   "c": "Na pláži",
+   "d": "V kine"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "ffe8b2c1-5860-5f51-afad-17eb1bd7b274",
+  "question": "Aké zviera si Harry odnesie spolu s prútikom, keď nakupuje veci do školy?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "V čarodejníckom svete nosia listy a balíky sovy. Vlastná sova je pre žiaka poštár aj kamarát.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone",
+  "source_excerpt": "He buys a wand, an owl named Hedwig, and other school supplies.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Sova",
+  "alternative_answers": [
+   "Sovu",
+   "Snežná sova",
+   "Snežnú sovu",
+   "Sovička",
+   "Hedvigu",
+   "Hedviga"
+  ]
+ },
+ {
+  "id": "393f96d4-c20f-58e2-bfce-73ebbb929c79",
+  "question": "Je na skutočnej londýnskej stanici King's Cross tabuľa s nástupišťom deväť a tri štvrte?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Je tam tabuľa a v stene je zapustený batožinový vozík, akoby práve prechádzal múrom. Fanúšikovia sa pri ňom fotia.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station",
+  "source_excerpt": "By 2003, a sign marking Platform 9 3/4 was put up at the station, with a trolley fixed to the wall added by the year 2005.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-10",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "bc5fee6d-001a-555b-8782-f33374f732fb",
+  "question": "Aký čarovný plášť dostane Harry v prvej knihe na Vianoce?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Kto si ho prehodí cez seba, toho nikto nevidí. Harry ho dostal ako darček, na ktorom nebolo meno darcu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone",
+  "source_excerpt": "On Christmas, Harry receives an anonymous gift—his father's invisibility cloak.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-11",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Neviditeľný plášť",
+  "alternative_answers": [
+   "Plášť neviditeľnosti",
+   "Neviditeľný"
+  ]
+ },
+ {
+  "id": "5a8fa279-0bd4-509b-b450-3a7840ef5a09",
+  "question": "Koľko vydavateľov odmietlo prvú knihu o Harrym, kým ju niekto vydal?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Rukopis dostalo dvanásť vydavateľstiev a všetky povedali nie. Dnes patrí Harry medzi najčítanejšie knihy na svete.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/J._K._Rowling",
+  "source_excerpt": "Her manuscript was submitted to twelve publishers, all of which rejected it.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-12",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Dvaja",
+   "b": "Piati",
+   "c": "Dvanásti"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "6c52bccf-d8bc-5aa8-ac7b-3eb7fe7fe36d",
+  "question": "Ako sa volá abeceda, v ktorej má každé písmeno svoje bodky a čiarky?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Vymyslel ju Samuel Morse. Bodky a čiarky sa dajú pípať, ťukať aj blikať baterkou, takže správa prejde aj bez hlasu.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Morseova_abeceda",
+  "source_excerpt": "Autorom abecedy je Samuel Finley Breese Morse.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Morseova abeceda",
+  "alternative_answers": [
+   "Morzeovka",
+   "Morseovka",
+   "Morseho abeceda",
+   "Morse"
+  ]
+ },
+ {
+  "id": "fd1f8f38-a6c7-5962-8701-5225f619500b",
+  "question": "V jednej starej šifre sa abeceda otočí: A sa píše ako Z a B ako Y. Ako sa potom píše Z?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Prvé písmeno si vymení miesto s posledným, druhé s predposledným. Táto šifra sa volá atbaš a pôvodne sa ňou šifrovala hebrejčina.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Atbash",
+  "source_excerpt": "so that the first letter becomes the last letter, the second letter becomes the second to last letter, and so on",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "A",
+  "alternative_answers": [
+   "Á",
+   "Písmeno A"
+  ]
+ },
+ {
+  "id": "77238b9d-5a47-5cb0-b320-2c9fc6dafb55",
+  "question": "Napíšeš správu jedlou sódou rozmiešanou vo vode a necháš uschnúť. Čím papier natrieš, aby sa správa objavila?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Hroznová šťava je trochu kyslá a sóda zásaditá. Keď sa stretnú, šťava na písmenách zmení farbu a tajná správa vystúpi.",
+  "source": "generated",
+  "source_url": "https://kids.nationalgeographic.com/explorer-academy/article/invisible-ink",
+  "source_excerpt": "To reveal the message, use a sponge or brush to paint the paper with grape juice. The slight acidity of the juice reacts with the baking soda to reveal your message.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Hroznovou šťavou",
+   "b": "Čistou vodou",
+   "c": "Mliekom",
+   "d": "Olejom"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "fa9f5d47-a30e-5a86-b23c-6bbfe86ea771",
+  "question": "Leonardo da Vinci písal poznámky sprava doľava, obrátene. Čo ti pomôže ich ľahko prečítať?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Leonardo písal ľavou rukou, a tak mu písanie sprava doľava zrejme šlo ľahšie. V zrkadle sa jeho písmo otočí späť. Skús napísať svoje meno zrkadlovo.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+  "source_excerpt": "Most of Leonardo's writings are in mirror-image cursive. Since Leonardo wrote with his left hand, it was probably easier for him to write from right to left.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zrkadlo",
+  "alternative_answers": [
+   "Zrkadlom",
+   "Zrkadielko"
+  ]
+ },
+ {
+  "id": "f891d317-7117-5a05-aec5-ab2610dd20cb",
+  "question": "Poštový holub nájde cestu domov aj z miesta, kde nikdy nebol. Čo mu podľa vedcov zrejme pomáha?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Holub zrejme vníma magnetické pole Zeme a riadi sa aj podľa slnka. Akoby mal v hlave kompas aj mapu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Homing_pigeon",
+  "source_excerpt": "A prominent theory is that the birds are able to detect a magnetic field to help them find their way home.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-07",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Svetlo Mesiaca",
+   "b": "Magnetické pole Zeme",
+   "c": "Zvonenie kostolov"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "02dcd831-4a0a-56d2-8d5c-e3882d89e579",
+  "question": "Starí Gréci napísali správu na pásik omotaný okolo palice. Čo potrebuje ten, kto ju chce prečítať?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Odmotaný pásik je len zmes písmen. Až na palici rovnakej hrúbky sa písmená zoradia do správy. Skús to s pásikom papiera a ceruzkou.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Scytale",
+  "source_excerpt": "The recipient uses a rod of the same diameter on which the parchment is wrapped to read the message.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Rovnako hrubú palicu",
+  "alternative_answers": [
+   "Palicu",
+   "Paličku",
+   "Rovnakú palicu",
+   "Valec"
+  ]
+ },
+ {
+  "id": "ff2f0101-5ad9-53c5-be90-560fe3bcb898",
+  "question": "V Morseovej abecede má písmeno E najkratší znak, jedinú bodku. Prečo práve E?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "V angličtine sa E vyskytuje najčastejšie, tak dostalo najkratší znak. Správy sa vďaka tomu posielali rýchlejšie.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Morse_code",
+  "source_excerpt": "the most common letter in English, E, has the shortest code – a single dit",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-09",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Je najčastejšie",
+   "b": "Je najkrajšie",
+   "c": "Je v abecede prvé",
+   "d": "Morse ho mal rád"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "a97483b8-a238-50d4-b9f9-8cc82cc7a143",
+  "question": "Mohol slávny šifrovací stroj Enigma zašifrovať to isté písmeno zakaždým inak?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Pri každom stlačení klávesu sa v Enigme pootočili kolieska a zmenili spojenia. Preto bola taká ťažká na rozlúštenie.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Enigma_machine",
+  "source_excerpt": "The rotor mechanism changes the electrical connections between the keys and the lights with each keypress.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-10",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "ce7aba2c-2abb-5594-bcee-e216b5ab71ef",
+  "question": "Čo pôvodne znamenajú písmená SOS v tiesňovom volaní?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "SOS je jednoducho tri bodky, tri čiarky, tri bodky, ktoré sa ľahko vysielajú. Vety ako Zachráňte naše duše ľudia vymysleli až neskôr.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/SOS",
+  "source_excerpt": "was merely a distinctive Morse code sequence and was initially not an abbreviation",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-11",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Zachráňte naše duše",
+   "b": "Zachráňte našu loď",
+   "c": "Nič, je to len signál"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "c20a46e1-5b19-5d40-b1a4-c28e1cd7a5e3",
+  "question": "Rozlúšti šifru: každé písmeno posuň v anglickej abecede o jedno späť. Aké slovo je P, L, P?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "P o jedno späť je O a L o jedno späť je K. Tak funguje Caesarova šifra, len s posunom o jedno.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Caesar_cipher",
+  "source_excerpt": "each letter in the plaintext is replaced by a letter some fixed number of positions along the alphabet",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Oko",
+  "alternative_answers": [
+   "OKO"
+  ]
+ }
+]

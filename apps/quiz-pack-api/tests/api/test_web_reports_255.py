@@ -17,7 +17,7 @@ import pytest_asyncio
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.web.routes import group_reports
+from app.web.routes import group_reports, players_label
 from tests.api.conftest import TEST_ADMIN_KEY
 
 ADMIN = {"X-Admin-Key": TEST_ADMIN_KEY}
@@ -61,6 +61,37 @@ def test_two_reports_from_one_account_count_once() -> None:
     assert [(g["question_id"], g["count"]) for g in groups] == [("b", 2), ("a", 1)]
 
 
+def test_players_label_uses_slovak_plural_forms() -> None:
+    """Slovak has three forms; the founder reads this page, 5 hráči is wrong."""
+    assert [players_label(n) for n in (1, 2, 4, 5, 11)] == [
+        "hráč",
+        "hráči",
+        "hráči",
+        "hráčov",
+        "hráčov",
+    ]
+
+
+def test_verdict_and_reasons_use_exact_slovak_labels() -> None:
+    rows = [
+        _row(
+            "a",
+            "u1",
+            reasons=["wrong_fact", "language"],
+            answer="x",
+            verdict="incorrect",
+        ),
+        _row("a", "u2", reasons=["source"], answer="y", verdict="correct"),
+    ]
+    g = group_reports(rows, False)[0]
+    assert {k for k, _ in g["reason_list"]} == {
+        "Odpoveď alebo fakt nesedí",
+        "Chyba v jazyku alebo preklade",
+        "Problém so zdrojom",
+    }
+    assert {a["verdict"] for a in g["answers"]} == {"uznaná", "neuznaná"}
+
+
 def test_ties_are_broken_by_newest_report() -> None:
     rows = [_row("old", "u1", minutes=60), _row("new", "u2", minutes=1)]
     assert [g["question_id"] for g in group_reports(rows, False)] == ["new", "old"]
@@ -71,7 +102,7 @@ def test_no_reason_report_is_a_plain_flag_not_a_reason_chip() -> None:
         0
     ]
     assert g["flags_only"] == 1
-    assert dict(g["reason_list"]) == {"Jazyk": 1}
+    assert dict(g["reason_list"]) == {"Chyba v jazyku alebo preklade": 1}
 
 
 def test_tester_filter_removes_testflight_reports_from_counts() -> None:
@@ -154,8 +185,8 @@ async def test_page_lists_most_reported_first_with_details(
     assert resp.status_code == 200, resp.text
     html = resp.text
     assert html.index("/web/review/many") < html.index("/web/review/few")
-    assert "Nesprávny fakt × 2" in html
-    assert "Rok je zlý" in html and "1969" in html and "incorrect" in html
+    assert "Odpoveď alebo fakt nesedí × 2" in html
+    assert "Rok je zlý" in html and "1969" in html and "neuznaná" in html
 
 
 async def test_page_tester_toggle(

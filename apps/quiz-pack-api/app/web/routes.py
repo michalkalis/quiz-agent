@@ -271,15 +271,22 @@ _REPORTS_SQL = text(
 )
 
 REASON_LABELS = {
-    "wrong_fact": "Nesprávny fakt",
-    "source": "Zdroj",
+    "wrong_fact": "Odpoveď alebo fakt nesedí",
+    "source": "Problém so zdrojom",
     "answer_rejected": "Moju odpoveď to neuznalo",
-    "unclear": "Nejasná otázka",
-    "many_answers": "Viac správnych odpovedí",
-    "gives_away": "Prezrádza odpoveď",
-    "language": "Jazyk",
-    "repeated": "Opakuje sa",
+    "unclear": "Otázka je nejasná",
+    "many_answers": "Viac odpovedí je správnych",
+    "gives_away": "Otázka prezrádza odpoveď",
+    "language": "Chyba v jazyku alebo preklade",
+    "repeated": "Táto otázka už bola",
 }
+
+VERDICT_LABELS = {"correct": "uznaná", "incorrect": "neuznaná"}
+
+
+def players_label(n: int) -> str:
+    """Slovak plural: 1 hráč, 2-4 hráči, 5+ hráčov."""
+    return "hráč" if n == 1 else "hráči" if 2 <= n <= 4 else "hráčov"
 
 
 def group_reports(rows, hide_testers: bool) -> list[dict]:
@@ -314,13 +321,17 @@ def group_reports(rows, hide_testers: bool) -> list[dict]:
         if r["text"]:
             g["texts"].append({"text": r["text"], "tester": tester})
         if r["player_answer"] or r["verdict"]:
-            g["answers"].append({"answer": r["player_answer"], "verdict": r["verdict"]})
+            g["answers"].append({
+                "answer": r["player_answer"],
+                "verdict": VERDICT_LABELS.get(r["verdict"], r["verdict"]),
+            })
         if tester:
             g["testers"] += 1
         g["latest"] = max(g["latest"], r["created_at"])
     out = []
     for g in groups.values():
         g["count"] = len(g["accounts"])
+        g["players_label"] = players_label(g["count"])
         g["reason_list"] = sorted(
             ((REASON_LABELS.get(k, k), n) for k, n in g["reasons"].items()),
             key=lambda kv: (-kv[1], kv[0]),

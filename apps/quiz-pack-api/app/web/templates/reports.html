@@ -37,7 +37,7 @@
 <div class="card">
     <div class="report-meta">
         <span class="count" title="Počet rôznych hráčov">{{ g.count }}</span>
-        {{ "hráč" if g.count == 1 else "hráči" }} · {{ g.language }}
+        {{ g.players_label }} · {{ g.language }}
         · posledné {{ g.latest.strftime("%Y-%m-%d %H:%M") }}
         {% if g.testers %}<span class="badge tester">tester ×{{ g.testers }}</span>{% endif %}
     </div>

@@ -368,6 +368,7 @@ async def lifespan(app: FastAPI):
     # #207.13: service-wide ElevenLabs daily budget -> OpenAI voice.
     elevenlabs_budget = ElevenLabsBudget(auth_sessionmaker)
     tts_service.primary_budget = elevenlabs_budget
+    voice_transcriber.scribe_budget = elevenlabs_budget
     # #207.20: one synthesis per audio across machines (lease + shared R2).
     tts_service.leases = LeaseStore(shared_sm)
     app.state.elevenlabs_budget = elevenlabs_budget

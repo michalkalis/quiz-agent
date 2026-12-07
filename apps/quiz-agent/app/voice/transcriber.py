@@ -8,9 +8,12 @@ Scribe left the answer path (it was primary since #184; TTS stays ElevenLabs).
 
 import asyncio
 import logging
+import os
+import time
 from typing import Optional, BinaryIO
 from dataclasses import dataclass
 
+import httpx
 import openai
 
 from quiz_shared.llm import factory as llm_factory
@@ -53,6 +56,11 @@ TRANSIENT_ERRORS = (
     openai.InternalServerError,
 )
 TRANSIENT_RETRY_BACKOFF_S = 0.3
+
+# Founder decision 2026-12-07: ElevenLabs Scribe only as a fallback for an
+# empty transcript (config: stt_empty_fallback_*).
+SCRIBE_URL = "https://api.elevenlabs.io/v1/speech-to-text"
+SCRIBE_MODEL_ID = "scribe_v2"
 
 # #204.2: a sampled decoding is a different hypothesis of the same audio
 # (gpt-transcribe accepts `temperature`, checked against the API 2026-10-16).
@@ -211,6 +219,8 @@ class VoiceTranscriber:
         )
         self.model = model or get_settings().stt_model
         self.language = language
+        # Wired in main.py: the shared ElevenLabs daily credit budget (None = no gate).
+        self.scribe_budget = None
 
     async def transcribe(
         self,
@@ -293,6 +303,11 @@ class VoiceTranscriber:
         except Exception as e:
             raise RuntimeError(f"Transcription failed: {str(e)}")
 
+        if not result.text:
+            result = await self._scribe_fallback(
+                audio_file, filename, effective_language, result
+            )
+
         logger.info(
             # #193: length only — the player's words stay out of logs.
             "Transcribed provider=openai:%s chars=%d no_speech=%.3f logprob=%.3f",
@@ -302,6 +317,65 @@ class VoiceTranscriber:
             result.avg_logprob,
         )
         return result
+
+    async def _scribe_fallback(
+        self,
+        audio_file: BinaryIO,
+        filename: str,
+        language: Optional[str],
+        empty: TranscriptionResult,
+    ) -> TranscriptionResult:
+        """One ElevenLabs Scribe attempt on a clip the primary heard nothing in.
+
+        Never raises: any failure, timeout or empty answer returns ``empty``
+        untouched, so the caller behaves exactly as before. Logs one line with
+        the outcome and latency (never the text, #193).
+        """
+        settings = get_settings()
+        api_key = os.environ.get("ELEVENLABS_API_KEY")
+        if not settings.stt_empty_fallback_enabled or not api_key:
+            return empty
+        # Same credit pool as speech; non-blocking last verdict, like TTS.
+        budget = self.scribe_budget
+        if budget is not None and budget.exhausted_now():
+            return empty
+
+        started = time.monotonic()
+        outcome = "failed"
+        text = ""
+        try:
+            audio_file.seek(0)
+            data = {"model_id": SCRIBE_MODEL_ID}
+            if language:
+                data["language_code"] = language
+            async with httpx.AsyncClient() as client:
+                response = await client.post(
+                    SCRIBE_URL,
+                    headers={"xi-api-key": api_key},
+                    data=data,
+                    files={"file": (filename, audio_file.read())},
+                    timeout=settings.stt_empty_fallback_timeout_s,
+                )
+            if response.status_code == 200:
+                text = (response.json().get("text") or "").strip()
+                outcome = "recovered" if text else "empty"
+        except Exception as e:
+            logger.warning("Scribe fallback error: %s", type(e).__name__)
+        logger.info(
+            "stt_empty_fallback outcome=%s latency_ms=%d chars=%d",
+            outcome,
+            int((time.monotonic() - started) * 1000),
+            len(text),
+        )
+        if not text:
+            return empty
+        return TranscriptionResult(
+            text=text,
+            language=language or empty.language,
+            no_speech_prob=0.0,
+            avg_logprob=0.0,
+            duration=empty.duration,
+        )
 
     async def _transcribe_retrying(self, **kwargs) -> TranscriptionResult:
         """One OpenAI transcription, retried once on a transient failure (#208.1)."""

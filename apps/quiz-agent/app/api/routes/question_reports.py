@@ -32,10 +32,13 @@ from quiz_shared.models.session import QuizSession
 from ..deps import (
     get_analytics,
     get_auth_sessionmaker,
+    get_rooms,
     get_session_manager,
     require_auth_or_grace,
 )
+from .rooms import raise_http, service_or_404, subject_or_401
 from ..session_auth import require_session_ownership
+from ...rooms.service import RoomError, RoomService
 from ..submit_errors import TRANSIENT_INFRA_ERRORS
 from ...analytics.recorder import AnalyticsRecorder
 from ...analytics.session_kind import game_kind, session_build_channel
@@ -157,6 +160,43 @@ async def report_question(
         )
     except TRANSIENT_INFRA_ERRORS as exc:
         logger.warning("Transient error on question report (%s): %s", session_id, exc)
+        raise HTTPException(
+            status_code=503, detail="Temporary server issue, please retry"
+        )
+
+
+@router.post(
+    "/rooms/{room_id}/questions/{question_id}/report",
+    response_model=QuestionReportResponse,
+)
+@limiter.limit("30/minute")
+async def report_room_question(
+    request: Request,
+    room_id: str,
+    question_id: str,
+    body: QuestionReportRequest,
+    rooms: Optional[RoomService] = Depends(get_rooms),
+    sessionmaker=Depends(get_auth_sessionmaker),
+    analytics: AnalyticsRecorder = Depends(get_analytics),
+    subject: AuthSubject = Depends(require_auth_or_grace),
+):
+    """The same report as the session route, for a guest of a game together
+    (#255): the guest's app knows the room, not the host's quiz. Only a current
+    member may report; the room leads to the host's quiz, which then checks the
+    question was asked there and holds the member's own answer."""
+    subject_id, service = subject_or_401(subject), service_or_404(rooms)
+    if sessionmaker is None:
+        raise HTTPException(status_code=503, detail="Report storage unavailable")
+    try:
+        try:
+            session, _ = await service.state(room_id, subject_id)
+        except RoomError as e:
+            raise_http(e)
+        return await _store_report(
+            request, session, question_id, body, sessionmaker, analytics, subject, False
+        )
+    except TRANSIENT_INFRA_ERRORS as exc:
+        logger.warning("Transient error on room question report (%s): %s", room_id, exc)
         raise HTTPException(
             status_code=503, detail="Temporary server issue, please retry"
         )

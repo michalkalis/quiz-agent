@@ -35,6 +35,7 @@ from .voices import (
     OPENAI_DEFAULT_MODEL,
     OPENAI_DEFAULT_VOICE,
     TTS_FORMAT,
+    ELEVENLABS_NO_SPEED_MODELS,
     TTS_SPEED,
     SpeechStyle,
 )
@@ -153,7 +154,7 @@ class ElevenLabsTTSProvider:
         voice_settings = {}
         if is_cyrillic(text) and model == ELEVENLABS_CYRILLIC_STABILITY_MODEL:
             voice_settings["stability"] = ELEVENLABS_CYRILLIC_STABILITY
-        if style and style.speed:
+        if style and style.speed and model not in ELEVENLABS_NO_SPEED_MODELS:
             voice_settings["speed"] = style.speed
         if voice_settings:
             payload["voice_settings"] = voice_settings

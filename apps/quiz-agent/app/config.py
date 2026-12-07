@@ -184,20 +184,25 @@ class Settings(BaseSettings):
     # backup voice no native speaker has heard.
     tts_primary_timeout_cyrillic_s: float = 8.0
     openai_tts_model: str = "tts-1"
-    # Founder 2026-11-18, after listening to George on Flash v2.5: "v appke en
-    # 1,1x a sk/cz 1,07x". v4 Turbo ignores `speed`, hence the model per
-    # language; sk/cs also name their language so Flash does not guess it.
-    # Keys: `model` (ElevenLabs), `speed` (both providers), `language_code`
-    # (ElevenLabs), `voice` (ElevenLabs voice id; founder 2026-11-19: Josef, a
-    # native Czech voice, reads Czech instead of George). A styled language gets its own cache keys, so the old clips
-    # stay in R2: rollback is `TTS_LANGUAGE_STYLES={}` (JSON), which makes the
-    # old v4 Turbo clips play again. Unlisted languages (uk on v3) are untouched.
+    # Founder 2026-12-07: eleven_v4 beat eleven_flash_v2_5 for en, sk and cs in
+    # a blind listening test (docs/testing/runs/voice-blind-test-2026-12-04/).
+    # Before that: Flash with a speed (founder 2026-11-18: en 1.1x, sk/cs 1.07x).
+    # v4 has no speed setting, so the request omits `speed` for it (providers.py)
+    # and the test clips the founder heard had none; `speed` stays in the entry
+    # because the backup OpenAI voice still reads at it. sk/cs also name their
+    # language. Keys: `model` (ElevenLabs), `speed` (OpenAI backup; ElevenLabs
+    # only for models that take it), `language_code` (ElevenLabs), `voice`
+    # (ElevenLabs voice id; founder 2026-11-19: Josef, a native Czech voice,
+    # reads Czech instead of George). A styled language's cache key includes the
+    # model, so Flash clips stay in R2: rollback is `TTS_LANGUAGE_STYLES` (JSON)
+    # with the previous flash entries (en/sk 1.1/1.07 as before, cs with Josef).
+    # Unlisted languages (uk on v3) are untouched.
     tts_language_styles: dict[str, dict[str, Any]] = Field(
         default_factory=lambda: {
-            "en": {"model": "eleven_flash_v2_5", "speed": 1.1},
-            "sk": {"model": "eleven_flash_v2_5", "speed": 1.07, "language_code": "sk"},
+            "en": {"model": "eleven_v4", "speed": 1.1},
+            "sk": {"model": "eleven_v4", "speed": 1.07, "language_code": "sk"},
             "cs": {
-                "model": "eleven_flash_v2_5",
+                "model": "eleven_v4",
                 "speed": 1.07,
                 "language_code": "cs",
                 "voice": "RxVyXZsJK1kay0fTKgd2",  # Josef, tts/voices.py

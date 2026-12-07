@@ -124,11 +124,17 @@ final nonisolated class RSNetworkTests: XCTestCase {
     // server and walked to Together; the tab bar vanished and the app had to
     // be killed. The start must land on the question wherever the player went,
     // and ending that quiz must bring the tab bar back.
+    //
+    // The start answers after a fixed delay on the app's clock, while the test
+    // spends an unbounded time resolving the tab bar and tapping it (a loaded CI
+    // simulator needed more than 3 s). A short delay let the question arrive
+    // first and hide the tab bar before the tap ("No matches found for
+    // TabBar"), so the delay must outlast the slowest tap.
     @MainActor
     func testRS37SlowStartWithTabSwitchLandsOnTheQuestion() {
         let app = RSFlow.launch([
             "--app-config-multiplayer",
-            "--ui-test-network", "slow", "--ui-test-network-delay", "3",
+            "--ui-test-network", "slow", "--ui-test-network-delay", "15",
             "--ui-test-network-calls", "startQuiz",
         ])
         let home = HomePage(app: app)
@@ -141,7 +147,7 @@ final nonisolated class RSNetworkTests: XCTestCase {
         room.togetherButton.tap()
 
         let question = QuestionPage(app: app)
-        question.waitForQuestion(timeout: 15)
+        question.waitForQuestion(timeout: 30)
         question.waitForState("askingQuestion", timeout: 10)
 
         question.closeButton.tap()

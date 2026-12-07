@@ -21,6 +21,7 @@ import asyncio
 import json
 import os
 import sys
+import time
 from dataclasses import asdict
 from pathlib import Path
 
@@ -32,6 +33,7 @@ from quiz_shared.paths import load_dotenv_from_ancestors
 load_dotenv_from_ancestors(Path(__file__).resolve())
 
 RUN_DIR = ROOT.parents[1] / "docs/testing/runs/qa-gates-238-eval-2026-12-02"
+OUT_DIR = RUN_DIR  # results_<tag>.jsonl location; --out-dir overrides (sample stays in RUN_DIR)
 FIXTURE = ROOT / "tests/fixtures/qa_gates_238/regression_cases.json"
 STEP3_GATES = {"fact_check", "confidence", "source_quality"}
 BARS = (0.7, 0.8, 0.9)
@@ -57,19 +59,20 @@ def eval_set() -> list[dict]:
     return rows
 
 
-async def _run(tag: str, cap_usd: float, limit: int | None, headroom: float) -> None:
+async def _run(tag: str, cap_usd: float, limit: int | None, headroom: float,
+               model: str | None = None, conc: int = 6) -> None:
     from app.verification import whole_question_check as wq
     from app.verification.fact_verifier import FactVerifier
     from app.verification.source_fetch import fetch_source
     from app.verification.source_quality import classify_source
 
-    out = RUN_DIR / f"results_{tag}.jsonl"
+    out = OUT_DIR / f"results_{tag}.jsonl"
     # A failed call (no claims) is retried on rerun; report keeps the last row per id.
     done = {r["id"] for r in _rows(out) if r["claims"]} if out.exists() else set()
     spent = sum(json.loads(line)["cost_cents"] for line in out.open()) / 100 if out.exists() else 0.0
-    verifier = FactVerifier()
+    verifier = FactVerifier(model)  # None = the configured FACTCHECK model
     print(f"model={verifier._model} already spent ${spent:.2f} on {len(done)} rows", flush=True)
-    sem = asyncio.Semaphore(6)
+    sem = asyncio.Semaphore(conc)
     order = {"clean": 0, "control": 0, "defect": 1, "hold": 2}  # false-alarm rate first
     todo = sorted((r for r in eval_set() if r["id"] not in done), key=lambda r: order[r["kind"]])[:limit]
 
@@ -78,12 +81,15 @@ async def _run(tag: str, cap_usd: float, limit: int | None, headroom: float) -> 
         async with sem:
             if spent >= cap_usd - headroom:  # headroom for in-flight calls
                 return None
+            t0 = time.monotonic()
             src = await fetch_source(row["q"].get("source_url") or "")
             res = await wq.check_whole_question(row["q"], src, verifier, bar=0.0)
             spent += res.cost_cents / 100
+            wall_s = round(time.monotonic() - t0, 1)
         quality = classify_source(row["q"].get("source_url") or "")
         rec = {"id": row["id"], "kind": row["kind"], "case": row["case"], "gates": row["gates"],
-               "source_banned": quality.banned, "source_kind": quality.kind, **asdict(res)}
+               "source_banned": quality.banned, "source_kind": quality.kind, "model": verifier._model, "wall_s": wall_s,
+               **asdict(res)}
         with out.open("a") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         print(f"{row['kind']:7} {row['case']} {res.verdict:4} conf={res.confidence:.2f} "
@@ -120,7 +126,7 @@ def flagged(rec: dict, bar: float) -> bool:
 
 
 def report(tag: str) -> None:
-    recs = _rows(RUN_DIR / f"results_{tag}.jsonl")
+    recs = _rows(OUT_DIR / f"results_{tag}.jsonl")
     cost = sum(r["cost_cents"] for r in recs)
     print(f"rows={len(recs)} spend=${cost / 100:.2f} avg={cost / len(recs):.2f}c/q")
     for bar in BARS:
@@ -175,14 +181,24 @@ def main() -> None:
     ap.add_argument("--headroom", type=float, default=0.5)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--env-file")
+    ap.add_argument("--model", help="verifier model id override, e.g. session:opus (subscription, no API)")
+    ap.add_argument("--concurrency", type=int, default=6)
+    ap.add_argument("--out-dir", help="directory for results_<tag>.jsonl (default: the 2026-12-02 run dir)")
     a = ap.parse_args()
     if a.env_file:
         from dotenv import load_dotenv
 
         load_dotenv(a.env_file, override=True)
+    global OUT_DIR
+    if a.out_dir:
+        OUT_DIR = Path(a.out_dir).resolve()
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
+    if a.model and a.model.startswith("session:"):  # subscription run: no paid route can even be tried
+        for k in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "OPENROUTER_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
+            os.environ[k] = ""
     os.environ["LLM_GATEWAY"] = "direct"  # #238 eval: direct provider only, never a gateway
     if a.cmd == "run":
-        asyncio.run(_run(a.tag, a.cap_usd, a.limit, a.headroom))
+        asyncio.run(_run(a.tag, a.cap_usd, a.limit, a.headroom, a.model, a.concurrency))
     elif a.cmd == "export":
         export(a.tag)
     else:

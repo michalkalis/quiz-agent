@@ -6,7 +6,7 @@
   "art.s3.t": "Weak questions drop out.",
   "art.s3.b": "Other AI models score every question. Those with low scores are thrown out or rewritten.",
   "art.s4.t": "Only checked questions reach the App Store.",
-  "art.s4.b": "The App Store version has only questions that passed every check. The founder of Trubbo occasionally rates a small sample himself and uses that to improve how questions are made.",
+  "art.s4.b": "The App Store version has only questions that passed every check.",
   "art.real": "A real question from Trubbo",
   "art.answer": "Answer",
   "art.src": "Source",

@@ -1,6 +1,6 @@
 // The social videos' own voice (founder 2026-11-18): the app voice (George, for Czech Josef)
-// on ElevenLabs Flash v2.5, natively faster than the app (en 1.15, sk/cs 1.1;
-// an artificial speed-up sounded robotic). Same texts the app reads, made
+// on ElevenLabs Flash v2.5 at a calm pace (founder 2026-12-07: en 1.15 and
+// sk/cs 1.1 felt too fast, English most; an artificial speed-up sounded robotic). Same texts the app reads, made
 // here, cached locally by text + voice settings, never written to the app's R2.
 import {execFileSync, spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -14,8 +14,9 @@ import {CACHE_DIR} from './paths';
  * apps/quiz-agent/app/tts/voices.py. */
 export const VOICE_ID: Record<Language, string> = {en: 'JBFqnCBsd6RMkjVDRZzb', sk: 'JBFqnCBsd6RMkjVDRZzb', cs: 'RxVyXZsJK1kay0fTKgd2'};
 export const VOICE_MODEL = 'eleven_flash_v2_5'; // honours voice_settings.speed (v4 Turbo ignores it)
-/** Founder 2026-11-18: "na socials davaj anglictinu 1,15x, sk a cz 1,1x". */
-export const VOICE_SPEED: Record<Language, number> = {en: 1.15, sk: 1.1, cs: 1.1};
+/** Founder 2026-12-07: slower (en 1.15 read ~190-215 words a minute, sk/cs 1.1 ~150). George is brisk
+ * in English even at 1.0 (~165), so en goes a touch below: ~155, a calm narration pace. */
+export const VOICE_SPEED: Record<Language, number> = {en: 0.95, sk: 1.0, cs: 1.0};
 // The app's loudness step (apps/quiz-agent/app/tts/service.py boost_volume):
 // peak to -0.5 dBFS, then +3 dB more, so the reels sound as loud as the app.
 const TARGET_PEAK_DB = -0.5;

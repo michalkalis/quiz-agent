@@ -51,6 +51,8 @@ BETA = "https://testflight.apple.com/join/qvbqMh1k"
 FONT_FILES = ["calistoga-latin.woff2", "calistoga-latin-ext.woff2", "funnel-sans-latin.woff2", "funnel-sans-latin-ext.woff2", "rethink-sans-latin.woff2"]
 STATIC = [*FONT_FILES, "funnel-OFL.txt", "calistoga-OFL.txt", "rethink-sans-OFL.txt", "app-store-badge.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "mascot.svg", "mail-logo.png", "og.png", "og-play.png", "og-join.png", "robots.txt", "CNAME", "clip-test.html", "googlee2ff1698bc168aef.html", ".well-known/apple-app-site-association",
           *[f"steps/step{n}-card.svg" for n in ("1-read", "2-answer", "3-meaning", "4-explain")]]
+# #254: how the questions are made, one article per language (src/article.html + src/articles/how-made.<lang>.json).
+ARTICLE = {"en": "how-questions-are-made", "sk": "ako-vznikaju-otazky", "cs": "jak-vznikaji-otazky"}
 
 # Pages a shared link lands on without the app (#232 quiz, #212 game invite), with src/link-page.js inlined.
 LINK_PAGES = ["play.html", "join.html"]
@@ -154,6 +156,7 @@ def footer(lang: str) -> str:
     label = html.escape(topics.load(SRC, lang)[0]["title.prefix"])  # #223: question pages
     hub = f'<a href="{topics.hub(lang)}">{label}</a>\n        '
     part = part + beacon()  # the footer ends every page that uses it, just before </body>
+    part = part.replace("{{gen.made}}", LANGS[lang] + ARTICLE[lang])
     return part.replace("{{gen.home}}", LANGS[lang]).replace("{{gen.social}}", social).replace("{{gen.topics}}", hub)
 
 
@@ -185,6 +188,8 @@ def sitemap() -> str:
     for page in pages:
         links = "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE + p + page}"/>' for c, p in LANGS.items())
         urls += [f"<url><loc>{SITE + path + page}</loc>{links}</url>" for path in LANGS.values()]
+    links = "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE + p + ARTICLE[c]}"/>' for c, p in LANGS.items())
+    urls += [f"<url><loc>{SITE + path + ARTICLE[c]}</loc>{links}</url>" for c, path in LANGS.items()]
     for p in topics.pages(SRC, SITE, STORE):
         links = "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE + u}"/>' for c, u in p["alternates"].items())
         urls.append(f"<url><loc>{SITE + p['path']}</loc>{links}</url>")
@@ -290,6 +295,34 @@ def render_legal(template: str, page: str, lang: str, strings: dict) -> str:
     return with_beacon_csp(strings_pass(out, lang, strings, set()))
 
 
+def article_strings(lang: str) -> dict:
+    return json.loads((SRC / "articles" / f"how-made.{lang}.json").read_text("utf-8"))
+
+
+def render_article(lang: str, strings: dict) -> str:
+    """The how-it-is-made article (#254) in one language; its own texts plus the shared page strings."""
+    texts = article_strings(lang)
+    generated = {
+        "gen.lang": lang,
+        "gen.home": LANGS[lang],
+        "gen.canonical": SITE + LANGS[lang] + ARTICLE[lang],
+        "gen.alternates": "\n".join(f'<link rel="alternate" hreflang="{c}" href="{SITE + p + ARTICLE[c]}">' for c, p in LANGS.items()),
+        "gen.switcher": "".join(f'<a href="{p + ARTICLE[c]}" hreflang="{c}" lang="{c}"' + (' aria-current="page"' if c == lang else "")
+                                + f">{c.upper()}</a>" for c, p in LANGS.items()),
+        "gen.footer": footer(lang),
+        "gen.fonts": FONTS,
+        "gen.store": html.escape(topics.store(lang, STORE[lang], "made")),
+        "gen.store.id": APP_STORE_ID,
+    }
+    page = KEY.sub(lambda m: generated.get(m.group(1), m.group(0)), (SRC / "article.html").read_text("utf-8"))
+    used = set()
+    page = strings_pass(page, lang, {**strings, **texts}, used)
+    unused = set(texts) - used
+    if unused:
+        raise KeyError(f"articles/how-made.{lang}.json: unused strings {sorted(unused)}")
+    return with_beacon_csp(page)
+
+
 def write_topics(strings: dict, live: dict | None = None, only_fresh: bool = False) -> None:
     """Question topic pages, hubs and fresh pages (#223); `only_fresh` for the deploy-time refresh."""
     shell = (SRC / "topics.html").read_text("utf-8")
@@ -349,6 +382,8 @@ def main() -> int:
     base = set(strings["en"])
     errors = [e for lang in LANGS for e in lint(lang, strings[lang], base)]
     errors += topics.lint(SRC, DASH, TAG)
+    art_base = set(article_strings("en"))
+    errors += [e.replace(f"{lang}:", f"articles/how-made.{lang}:", 1) for lang in LANGS for e in lint(lang, article_strings(lang), art_base)]
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
@@ -368,6 +403,10 @@ def main() -> int:
             target.write_text(render_legal(legal, page, lang, strings[lang]), "utf-8")
             print(f"wrote {target.relative_to(ROOT)} ({target.stat().st_size:,} bytes)")
     write_topics(strings)
+    for lang, path in LANGS.items():
+        target = OUT / path.strip("/") / f"{ARTICLE[lang]}.html"
+        target.write_text(render_article(lang, strings[lang]), "utf-8")
+        print(f"wrote {target.relative_to(ROOT)} ({target.stat().st_size:,} bytes)")
     print("wrote question topic pages (en, sk, cs)")
     (OUT / "sitemap.xml").write_text(sitemap(), "utf-8")
     (OUT / "llms.txt").write_text(llms(strings), "utf-8")

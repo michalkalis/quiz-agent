@@ -312,6 +312,16 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     "mic_permission_asked": frozenset({"source", "granted"}),
     # #253: the Home "How you play" card opened its sheet.
     "home_play_settings_opened": frozenset(),
+    # Analytics audit batch 2 (2026-12-02): failures the player sees.
+    # context = start | submit | recording | general; kind = offline | timeout
+    # | server | session_lost | bad_response | other; question = 1-based.
+    "error_shown": frozenset({"context", "kind", "question"}),
+    # target = question | explanation | recap.
+    "read_aloud_failed": frozenset({"target"}),
+    # reason = gone | full | offline | other; via = nearby | qr | link.
+    "room_join_failed": frozenset({"reason", "via"}),
+    # source as paywall_viewed.
+    "paywall_products_missing": frozenset({"source"}),
     "voice_experiment_guard": frozenset(
         {"flag", "reason", "from_route", "to_route", "exp_gen"}
     ),

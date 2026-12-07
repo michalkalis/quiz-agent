@@ -251,6 +251,7 @@ extension QuizViewModel {
             readAloudFailure = nil
         } else if outcome.failed {
             readAloudFailure = target
+            trackAnalytics(.readAloudFailed(target: ReadAloudFailureTarget(target)))
         }
     }
 

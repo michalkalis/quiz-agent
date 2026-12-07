@@ -40,8 +40,11 @@ struct PaywallView: View {
     /// question wording of builds on the old limit.
     let voiceOnly: Bool
     let onDismiss: () -> Void
+    /// Analytics: the paywall is open and the store returned no products.
+    let onProductsMissing: () -> Void
 
     @State private var selectedPlan: PaywallPlan
+    @State private var reportedProductsMissing = false
 
     init(
         storeManager: StoreManager,
@@ -49,6 +52,7 @@ struct PaywallView: View {
         plusMonthlyQuestions: Int = AppConfigStore.defaultPlusMonthlyQuestions,
         voiceOnly: Bool = false,
         onDismiss: @escaping () -> Void,
+        onProductsMissing: @escaping () -> Void = {},
         initialPlan: PaywallPlan = .monthly
     ) {
         self.storeManager = storeManager
@@ -56,6 +60,7 @@ struct PaywallView: View {
         self.plusMonthlyQuestions = plusMonthlyQuestions
         self.voiceOnly = voiceOnly
         self.onDismiss = onDismiss
+        self.onProductsMissing = onProductsMissing
         _selectedPlan = State(initialValue: initialPlan)
     }
 
@@ -86,6 +91,12 @@ struct PaywallView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.Hangs.Colors.bg.ignoresSafeArea())
+        // Once per paywall shown, whenever the load settles with no products.
+        .task(id: isOffline) {
+            guard isOffline, !reportedProductsMissing else { return }
+            reportedProductsMissing = true
+            onProductsMissing()
+        }
     }
 
     private var closeButton: some View {

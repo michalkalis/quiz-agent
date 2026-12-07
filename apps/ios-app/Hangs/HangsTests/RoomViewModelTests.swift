@@ -430,6 +430,35 @@ struct RoomViewModelTests {
         #expect(!model.guestReadsAloud)
     }
 
+    /// WHY: lost guests were invisible in the together funnel; the reason says
+    /// whether old links, full rooms or the network are the leak, `via` which door.
+    @Test("a refused join is room_join_failed with the reason and the way in", arguments: [
+        (NetworkError.serverError(statusCode: 404, message: "gone"), RoomJoinFailure.gone),
+        (NetworkError.serverError(statusCode: 409, message: "full"), .full),
+        (NetworkError.serverError(statusCode: 409, message: "Everyone needs the latest app to play a pack that is still being made"), .other),
+        (NetworkError.serverError(statusCode: 500, message: "x"), .other),
+    ] as [(Error, RoomJoinFailure)])
+    func joinFailureIsTracked(error: Error, reason: RoomJoinFailure) async {
+        let analytics = MockAnalyticsClient()
+        rooms.joinError = error
+        let model = makeModel(analytics: analytics)
+        await model.join(.qr("t"))
+        defer { model.stopAll() }
+
+        #expect(analytics.events(named: "room_join_failed") == [.roomJoinFailed(reason: reason, via: "qr")])
+    }
+
+    @Test("a join that fails offline is room_join_failed reason offline")
+    func joinOfflineIsTracked() async {
+        let analytics = MockAnalyticsClient()
+        rooms.joinError = URLError(.notConnectedToInternet)
+        let model = makeModel(analytics: analytics)
+        await model.join(.token("t"))
+        defer { model.stopAll() }
+
+        #expect(analytics.events(named: "room_join_failed") == [.roomJoinFailed(reason: .offline, via: "link")])
+    }
+
     @Test("A game that is full or over says so, and the guest stays on the start screen")
     func joinRefused() async {
         rooms.joinError = NetworkError.serverError(statusCode: 409, message: "full")

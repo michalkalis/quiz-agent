@@ -3,8 +3,9 @@
 Founder car test 2026-09-23: the spoken answer "C" was not understood. The #184
 batch voice path uploads audio, so the iOS ``MCQTranscriptMatcher`` never ran,
 and the server compared the transcript to the option texts verbatim. Founder
-decision 2026-09-24: options are labelled 1–4 (letters A–D only when the options
-are themselves numbers), and the number, the letter, the ordinal and the option
+decision 2026-09-24 (letters part superseded 2026-12-07, see
+test_mcq_ordinal_labels): options are labelled 1–4 (read as ordinal words when
+the options are themselves numbers), and the number, the letter, the ordinal and the option
 text are all accepted, in sk / cs / en, declined or colloquial.
 
 Two failure directions matter and both are pinned here:
@@ -39,10 +40,11 @@ class TestLabelScheme:
         "options",
         [YEARS, COUNTS, {"a": "Four", "b": "Five"}, {"a": "3 minutes", "b": "Never"}],
     )
-    def test_numeric_options_switch_to_letters(self, options):
-        """Otherwise "tri" would mean both "option 3" and the answer "3"."""
-        assert label_scheme(options) == "letters"
-        assert option_labels(options)["a"] == "A"
+    def test_numeric_options_are_labelled_by_ordinal_words(self, options):
+        """Otherwise "tri" would mean both "option 3" and the answer "3". The
+        screen label stays "1" (builds in the field); the voice says "Prvá"."""
+        assert label_scheme(options) == "ordinals"
+        assert option_labels(options)["a"] == "1"
 
     def test_labels_follow_display_order_not_dict_order(self):
         """iOS and question TTS both sort options by key; position N is the N-th
@@ -60,9 +62,8 @@ class TestLabelScheme:
             "tri",
             "štyri",
         ]
-        assert label_keyterms(option_labels(YEARS), "cs")[2] == "céčko"
-        # English letters are never keyterms: a bare "C" is invented from noise.
-        assert label_keyterms(option_labels(YEARS), "en") == []
+        assert label_keyterms(option_labels(YEARS), "cs", ordinal=True)[2] == "třetí"
+        assert label_keyterms(option_labels(YEARS), "en", ordinal=True)[3] == "fourth"
 
 
 # Every form the founder named (and its declension / colloquial neighbours),

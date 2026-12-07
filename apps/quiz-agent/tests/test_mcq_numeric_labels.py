@@ -119,19 +119,22 @@ def test_spacecraft_options_are_numbered_and_dva_selects_slot_two():
         {"a": "1918", "b": "1945", "c": "1968", "d": "1989"},
     ],
 )
-def test_genuine_amounts_are_lettered_so_a_spoken_number_never_picks_a_slot(options):
+def test_genuine_amounts_use_ordinal_labels_so_a_spoken_number_never_picks_a_slot(
+    options,
+):
     """With "2 milióny" among the answers, "dva" must not silently grade slot
-    2 — in the letters scheme it is unmatched and the driver is asked again."""
-    assert label_scheme(options) == "letters"
+    2 — with ordinal labels it is unmatched and the driver is asked again."""
+    assert label_scheme(options) == "ordinals"
     assert match_option("dva", options) is None
-    assert match_option("béčko", options) == "b"
+    assert match_option("druhá", options) == "b"
+    assert match_option("béčko", options) == "b"  # old builds still show letters
 
 
-def test_one_numeric_answer_is_enough_to_letter_the_question():
+def test_one_numeric_answer_is_enough_to_use_ordinal_labels():
     """ "jeden" would otherwise mean both slot 1 ("Týždeň") and the answer
     "1 deň" in slot 3 — grading the slot would score a choice never made."""
     options = {"a": "Týždeň", "b": "Mesiac", "c": "1 deň", "d": "Rok"}
-    assert label_scheme(options) == "letters"
+    assert label_scheme(options) == "ordinals"
     assert match_option("jeden", options) is None
 
 
@@ -139,13 +142,13 @@ def test_one_numeric_answer_is_enough_to_letter_the_question():
     "options,first_label,spoken_first",
     [
         (SPACECRAFT, "1", "Jedna: Apollo 11"),
-        (AMOUNTS_SK, "A", "A: Približne 200 tisíc"),
+        (AMOUNTS_SK, "1", "Prvá: Približne 200 tisíc"),
     ],
 )
 def test_screen_audio_and_matcher_share_one_scheme(options, first_label, spoken_first):
     """The label the app draws (serializer), the label the audio reads
     (spoken text) and the slot the matcher resolves must come from one
-    decision — a screen saying "1" while the audio says "A" strands the driver."""
+    decision — a screen saying "1" while the audio says a letter strands the driver."""
     served = _with_option_labels({"possible_answers": dict(options)})
     assert served["option_labels"]["a"] == first_label
     session = SimpleNamespace(language="sk", client_capabilities=[OPTION_LABELS])

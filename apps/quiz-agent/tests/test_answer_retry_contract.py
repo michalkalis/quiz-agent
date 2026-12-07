@@ -460,12 +460,20 @@ def test_question_audio_reads_numbered_labels_in_the_counting_form(language, spo
     assert spoken_question_text(stem, _OPTIONS, session) == f"{stem} {spoken}"
 
 
-@pytest.mark.parametrize("language", ["sk", "cs", "en"])
-def test_letter_labels_stay_letters_when_the_options_are_numbers(language):
+@pytest.mark.parametrize(
+    "language,spoken",
+    [
+        ("sk", "Prvá: 1969. Druhá: 1970."),
+        ("cs", "První: 1969. Druhá: 1970."),
+        ("en", "First: 1969. Second: 1970."),
+    ],
+)
+def test_number_options_are_read_with_ordinal_words_not_letters(language, spoken):
+    """Founder 2026-12-07: the recogniser confused B/C/D, so letters are gone."""
     stem = "When did Apollo 11 land?"
     session = _session(["option-labels"])
     session.language = language
 
     assert spoken_question_text(stem, {"a": "1969", "b": "1970"}, session) == (
-        f"{stem} A: 1969. B: 1970."
+        f"{stem} {spoken}"
     )

@@ -7,10 +7,22 @@ exact-match check graded every such answer "incorrect" (founder car test
 2026-09-23: "C" was not understood). This module ports the iOS tiers and adds
 what the car test and the founder's labelling decision need.
 
-**Labels (founder decision 2026-09-24):** options are labelled ``1``–``4``;
-``A``–``D`` only when the options themselves are numbers, so "tri" can never
-mean both "option 3" and the answer "3". :func:`option_labels` derives that
-deterministically from the options (what counts as a number: ``numeric_option``).
+**Labels (founder decision 2026-12-07, supersedes the A–D part of 2026-09-24):**
+the screen always shows ``1``–``4`` (so builds that already ship keep working).
+What the VOICE says depends on the options, so a spoken word can never mean
+both "option 3" and the answer "3" (the recogniser confused B/C/D on founder
+recordings, which is why letters are gone):
+
+- options are plain numbers ("about 300", "1918") → the voice reads ORDINAL
+  words, "Prvá: asi 30. Druhá: asi 300." (scheme ``"ordinals"``);
+- options are ordinals ("druhý", "3rd") → numbers 1–4, and a spoken ordinal
+  that is not an option's own text stays unmatched, since it could name the
+  value or the position (scheme ``"ordinal_options"``);
+- everything else → counting numbers (scheme ``"numbers"``).
+
+:func:`label_scheme` derives that deterministically from the options (what
+counts as a number: ``numeric_option``). Letters ("B", "béčko") are still
+accepted as directives: builds without ``option-labels`` show key letters.
 
 **Matching order** (every tier must identify exactly ONE option, else it falls
 through; nothing found → ``None``, which the caller reports as *unmatched* —
@@ -34,17 +46,19 @@ from __future__ import annotations
 import re
 from typing import Mapping, Optional
 
+from .numeric_option import _ORDINAL_SUFFIXES as _SUFFIXES
 from .numeric_option import is_numeric_option
 from .voice_match import fold, similarity
 
 _LETTERS = "abcdefgh"
+_DIGITS_ORDINAL = re.compile(r"^(\d+)([a-z]+)$")
 _FUZZY_THRESHOLD = 0.85
 _LAST = -1  # sentinel position: "the last one"
 
 # ── Vocabulary (folded: lowercase, no diacritics) — sk / cs / en ─────────────
 # fmt: off
-# Cardinal number words. Positional labels in the numbers scheme; in the letters
-# scheme they can only name a numeric option's VALUE (bridged to digits).
+# Cardinal number words. Positional labels in the numbers schemes; in the
+# ordinals scheme they can only name a numeric option's VALUE (bridged to digits).
 _CARDINALS = {
     "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
     "seven": 7, "eight": 8, "nine": 9, "ten": 10,
@@ -103,6 +117,13 @@ _WEAK_LETTER_WORDS = {
 # «це» is also the everyday "this is" ("це Київ"), so it is the letter C only
 # as the last word of a lettered question's answer, after lead-in words alone.
 _UK_LETTER_C = "це"
+# Ordinal words the voice reads as labels when the options are numbers.
+_ORDINAL_LABEL_WORDS = {
+    "sk": ("prvá", "druhá", "tretia", "štvrtá"),
+    "cs": ("první", "druhá", "třetí", "čtvrtá"),
+    "en": ("first", "second", "third", "fourth"),
+    "uk": ("перша", "друга", "третя", "четверта"),
+}
 # English verbs that sound like letters: dropped when another label is said
 # ("it could be C", "let me see, B").
 _LETTER_LOOKALIKE_VERBS = frozenset({"be", "see"})
@@ -140,25 +161,35 @@ def _is_number_word(token: str) -> bool:
     return token in _CARDINALS
 
 
+def _is_ordinal_option(value: str) -> bool:
+    """The option IS an ordinal ("druhý", "tretia", "3rd"), not a name with one."""
+    tokens = fold(value).split()
+    return bool(tokens) and all(
+        _ordinal(t) is not None
+        or ((m := _DIGITS_ORDINAL.match(t)) is not None and m.group(2) in _SUFFIXES)
+        for t in tokens
+    )
+
+
 def label_scheme(options: Mapping[str, str]) -> str:
-    """``"numbers"`` (1–4) unless any option is itself a number → ``"letters"``.
+    """``"ordinal_options"`` / ``"ordinals"`` / ``"numbers"`` (see module doc).
 
     "Itself a number" is :func:`is_numeric_option` (#200): a year, count or
     amount ("1918", "2 milióny"), not a name with a digit in it ("Apollo 11").
-    One numeric option is enough: "jeden" must never be able to mean both
+    One such option is enough: "jeden" must never be able to mean both
     "option 1" and the answer "1 deň" sitting in another slot.
     """
-    if any(is_numeric_option(str(v)) for v in options.values()):
-        return "letters"
+    values = [str(v) for v in options.values()]
+    if any(_is_ordinal_option(v) for v in values):
+        return "ordinal_options"
+    if any(is_numeric_option(v) for v in values):
+        return "ordinals"
     return "numbers"
 
 
 def option_labels(options: Mapping[str, str]) -> dict[str, str]:
-    """Key → the label a client shows and speaks for it ("1".."4" / "A".."D")."""
-    keys = sorted_option_keys(options)
-    if label_scheme(options) == "letters":
-        return {k: _LETTERS[i].upper() for i, k in enumerate(keys)}
-    return {k: str(i + 1) for i, k in enumerate(keys)}
+    """Key → the label a client shows ("1".."4"); :func:`spoken_label` says it."""
+    return {k: str(i + 1) for i, k in enumerate(sorted_option_keys(options))}
 
 
 # Words a recogniser should expect for a label, per session language (#185 G
@@ -202,17 +233,35 @@ _LABEL_WORDS = {
 _SPOKEN_LETTERS = {"uk": {"A": "А", "B": "Бе", "C": "Це", "D": "Де"}}
 
 
-def label_keyterms(labels: Mapping[str, str], language: Optional[str]) -> list[str]:
-    words = _LABEL_WORDS.get((language or "").lower(), {})
-    return [words[label] for label in labels.values() if label in words]
-
-
-def spoken_label(label: str, language: Optional[str]) -> str:
-    """How question audio reads a label (founder 2026-09-24): numbers in the
-    counting form ("Jedna", "Dva", "Tri"/"Tři", "Štyri"/"Čtyři", "One"…),
-    letters as letters (uk: their Ukrainian names, "Бе", "Це"). A label with no
-    word in this language stays as is."""
+def label_keyterms(
+    labels: Mapping[str, str], language: Optional[str], ordinal: bool = False
+) -> list[str]:
+    """``ordinal``: the voice reads ordinal words (scheme ``"ordinals"``)."""
     lang = (language or "").lower()
+    words = _LABEL_WORDS.get(lang, {})
+    ordinals = _ORDINAL_LABEL_WORDS.get(lang) if ordinal else None
+    return [
+        ordinals[int(label) - 1] if ordinals else words[label]
+        for label in labels.values()
+        if label in words
+    ]
+
+
+def spoken_label(label: str, language: Optional[str], ordinal: bool = False) -> str:
+    """How question audio reads a label: numbers in the counting form ("Jedna",
+    "Dva", "Tri"/"Tři", "Štyri"/"Čtyři", "One"…), or with ``ordinal`` (options
+    that are numbers, founder 2026-12-07) as ordinal words ("Prvá", "Druhá",
+    "Tretia", "Štvrtá"; "First"…). Letters (key labels of builds without
+    ``option-labels``) as letters (uk: their Ukrainian names, "Бе", "Це"). A
+    label with no word in this language stays as is."""
+    lang = (language or "").lower()
+    if (
+        ordinal
+        and label.isdigit()
+        and 1 <= int(label) <= 4
+        and lang in _ORDINAL_LABEL_WORDS
+    ):
+        return _ORDINAL_LABEL_WORDS[lang][int(label) - 1].capitalize()
     if not label.isdigit():
         return _SPOKEN_LETTERS.get(lang, {}).get(label, label)
     word = _LABEL_WORDS.get(lang, {}).get(label)
@@ -353,7 +402,7 @@ def _is_directive(token: str) -> bool:
 
 def _directive_match(tokens: list[str], keys: list[str], scheme: str) -> Optional[str]:
     if (
-        scheme == "letters"
+        scheme == "ordinals"
         and tokens[-1:] == [_UK_LETTER_C]
         and all(t in _FILLERS for t in tokens[:-1])
     ):
@@ -380,10 +429,12 @@ def _directive_match(tokens: list[str], keys: list[str], scheme: str) -> Optiona
         number = _spoken_number(token)
         letter = _letter_noun(token)
         if ordinal is not None:
+            if scheme == "ordinal_options":
+                return None  # "druhá" may name the value or the slot: ask again
             key = _key_for_position(ordinal, keys)
         elif number is not None:
-            if scheme != "numbers":
-                return None  # in the letters scheme a number names a value, not a slot
+            if scheme == "ordinals":
+                return None  # a number names a value here, not a slot
             key = _key_for_position(number, keys)
         elif letter is not None:
             key = _key_for_letter(letter, keys)

@@ -38,7 +38,12 @@ from ...serializers import session_translation
 from ..submit_errors import phase_guard_error, retry_answer_error, submit_http_error
 from ...auth.identity import AuthSubject
 from ...client_capabilities import OPTION_LABELS, has_capability
-from ...evaluation.mcq_matcher import label_keyterms, match_option, option_labels
+from ...evaluation.mcq_matcher import (
+    label_keyterms,
+    label_scheme,
+    match_option,
+    option_labels,
+)
 from ...session.manager import SessionManager
 from ...voice.transcriber import VoiceTranscriber
 from ...retrieval.question_retriever import QuestionRetriever
@@ -111,11 +116,13 @@ def mcq_keyterms(current_question, session) -> list[str]:
         return []
     if has_capability(session, OPTION_LABELS):
         labels = option_labels(options)
+        ordinal = label_scheme(options) == "ordinals"
     else:
         # Builds before #185 show the key letters (A–D) whatever the options are.
         labels = {key: str(key).upper() for key in options}
+        ordinal = False
     return [str(v) for v in options.values() if v] + label_keyterms(
-        labels, session.language
+        labels, session.language, ordinal
     )
 
 

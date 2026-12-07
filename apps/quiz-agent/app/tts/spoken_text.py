@@ -9,7 +9,7 @@ the TTS cache key matches across them.
 from typing import Any, Dict, Optional
 
 from ..client_capabilities import OPTION_LABELS, has_capability
-from ..evaluation.mcq_matcher import option_labels, spoken_label
+from ..evaluation.mcq_matcher import label_scheme, option_labels, spoken_label
 
 
 def spoken_question_text(
@@ -21,8 +21,9 @@ def spoken_question_text(
 
     #185 G: a session that declared ``option-labels`` hears the served labels
     its client displays, numbers in the counting form of the session language
-    (sk "Jedna: … Dva: …", cs "… Tři: … Čtyři: …", en "One: … Two: …") and
-    letters as letters ("A: … B: …" when the options are numbers). Every other
+    (sk "Jedna: … Dva: …", cs "… Tři: … Čtyři: …", en "One: … Two: …"), or as
+    ordinal words when the options are numbers (sk "Prvá: asi 30. Druhá: …",
+    en "First: … Second: …"; founder 2026-12-07). Every other
     session hears the keys exactly as before, so its text (and TTS cache key)
     is unchanged.
     """
@@ -31,8 +32,9 @@ def spoken_question_text(
     labels: Dict[str, str] = {key: key for key in possible_answers}
     if has_capability(session, OPTION_LABELS):
         language = getattr(session, "language", None)
+        ordinal = label_scheme(possible_answers) == "ordinals"
         labels = {
-            key: spoken_label(label, language)
+            key: spoken_label(label, language, ordinal)
             for key, label in option_labels(possible_answers).items()
         }
     options = ". ".join(

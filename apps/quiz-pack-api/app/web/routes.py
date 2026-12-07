@@ -3,6 +3,8 @@
 import json
 from typing import Optional
 from fastapi import APIRouter, Depends, Request, Form
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 import os
@@ -10,6 +12,7 @@ from datetime import datetime
 
 from quiz_shared.models.question import Question
 from ..api.deps import require_admin
+from ..db.session import get_session
 from ..generation.storage import QuestionStorage
 
 # Setup templates
@@ -244,6 +247,130 @@ async def stats_page(request: Request):
     return templates.TemplateResponse(request, "stats.html", {
         "stats": stats,
         "active_page": "stats"
+    })
+
+
+# #255 — players report a problem with a question. The table belongs to
+# quiz-agent (migration 0026), so it is read with plain SQL like the other
+# shared tables (pack_reuse.py), never mapped here. Question text comes from
+# the player's language translation when there is one, else the base question.
+_REPORTS_SQL = text(
+    """
+    SELECT r.question_id, r.subject_id, r.language, r.build_channel, r.reasons,
+           r.text, r.player_answer, r.verdict, r.created_at,
+           COALESCE(
+               (SELECT t.question FROM question_translations t
+                 WHERE t.question_id = q.id AND t.language = r.language
+                 LIMIT 1),
+               q.question
+           ) AS question_text,
+           COALESCE(
+               (SELECT COALESCE(t.headline_answer, t.correct_answer)
+                  FROM question_translations t
+                 WHERE t.question_id = q.id AND t.language = r.language
+                 LIMIT 1),
+               q.headline_answer,
+               q.correct_answer #>> '{}'
+           ) AS correct_answer,
+           q.source_url
+      FROM question_reports r
+      LEFT JOIN questions q ON q.id::text = r.question_id
+     ORDER BY r.created_at DESC
+    """
+)
+
+REASON_LABELS = {
+    "wrong_fact": "Odpoveď alebo fakt nesedí",
+    "source": "Problém so zdrojom",
+    "answer_rejected": "Moju odpoveď to neuznalo",
+    "unclear": "Otázka je nejasná",
+    "many_answers": "Viac odpovedí je správnych",
+    "gives_away": "Otázka prezrádza odpoveď",
+    "language": "Chyba v jazyku alebo preklade",
+    "repeated": "Táto otázka už bola",
+}
+
+VERDICT_LABELS = {"correct": "uznaná", "incorrect": "neuznaná"}
+
+
+def players_label(n: int) -> str:
+    """Slovak plural: 1 hráč, 2-4 hráči, 5+ hráčov."""
+    return "hráč" if n == 1 else "hráči" if 2 <= n <= 4 else "hráčov"
+
+
+def safe_http_url(url) -> str | None:
+    """Only http(s) sources become links; anything else (javascript:, data:)
+    is dropped so a bad source value can never turn into a clickable script."""
+    url = (url or "").strip()
+    return url if url.lower().startswith(("http://", "https://")) else None
+
+
+def group_reports(rows, hide_testers: bool) -> list[dict]:
+    """One entry per question: distinct reporting accounts (desc), then newest.
+
+    Counting accounts (a set), not rows, keeps the number "people" even if one
+    account ever has several rows. Reports with no reason are plain flags.
+    """
+    groups: dict[str, dict] = {}
+    for r in rows:
+        tester = r["build_channel"] == "testflight"
+        if hide_testers and tester:
+            continue
+        g = groups.setdefault(r["question_id"], {
+            "question_id": r["question_id"],
+            "question_text": r["question_text"],
+            "correct_answer": r["correct_answer"],
+            "source_url": safe_http_url(r["source_url"]),
+            "language": r["language"],
+            "accounts": set(),
+            "reasons": {},
+            "flags_only": 0,
+            "texts": [],
+            "answers": [],
+            "testers": 0,
+            "latest": r["created_at"],
+        })
+        g["accounts"].add(r["subject_id"])
+        reasons = list(r["reasons"] or [])
+        if not reasons:
+            g["flags_only"] += 1
+        for reason in reasons:
+            g["reasons"][reason] = g["reasons"].get(reason, 0) + 1
+        if r["text"]:
+            g["texts"].append({"text": r["text"], "tester": tester})
+        if r["player_answer"] or r["verdict"]:
+            g["answers"].append({
+                "answer": r["player_answer"],
+                "verdict": VERDICT_LABELS.get(r["verdict"], r["verdict"]),
+            })
+        if tester:
+            g["testers"] += 1
+        g["latest"] = max(g["latest"], r["created_at"])
+    out = []
+    for g in groups.values():
+        g["count"] = len(g["accounts"])
+        g["players_label"] = players_label(g["count"])
+        g["reason_list"] = sorted(
+            ((REASON_LABELS.get(k, k), n) for k, n in g["reasons"].items()),
+            key=lambda kv: (-kv[1], kv[0]),
+        )
+        out.append(g)
+    out.sort(key=lambda g: (-g["count"], -g["latest"].timestamp()))
+    return out
+
+
+@router.get("/reports", response_class=HTMLResponse)
+async def reports_page(
+    request: Request,
+    session: AsyncSession = Depends(get_session),
+    hide_testers: bool = False,
+):
+    """Founder page: reported questions, most-reported first (#255)."""
+    rows = (await session.execute(_REPORTS_SQL)).mappings().all()
+    return templates.TemplateResponse(request, "reports.html", {
+        "groups": group_reports(rows, hide_testers),
+        "hide_testers": hide_testers,
+        "active_page": "reports",
     })
 
 

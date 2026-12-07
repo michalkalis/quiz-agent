@@ -44,7 +44,7 @@ enum AppScreen: String, CaseIterable {
     case paywallPack, paywallAllowanceSpent, paywallOffline
     // #256: the offer and the sign-in prompt on the voice-only limit.
     case paywallVoiceOnly, signInVoiceCredit
-    case homeCredits, homeSubscriber, homeGrace, homeExpired, homePacks, homeCategories
+    case homeCredits, homeSubscriber, homeGrace, homeExpired, homePacks, homePacksLongTitle, homeCategories
     case myPacks, myPacksLoadFailed
     /// #254.15: My packs with no packs yet and signed out, each with its house drawing.
     case myPacksEmpty, myPacksSignIn

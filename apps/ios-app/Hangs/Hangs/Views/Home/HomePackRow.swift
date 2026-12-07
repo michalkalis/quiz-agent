@@ -80,7 +80,7 @@ struct HomePackRow: View {
                 Text(verbatim: order.displayTitle)
                     .font(.hangsLabel)
                     .foregroundStyle(Theme.Hangs.Colors.ink)
-                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
                     .truncationMode(.tail)
                 detailLine
             }

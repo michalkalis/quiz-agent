@@ -20,6 +20,7 @@ extension AppScreen {
         case .homeGrace: Self.home(Self.usage(premium: true, status: "grace"))
         case .homeExpired: Self.home(Self.usage(remaining: 30, status: "expired"))
         case .homePacks: await Self.packs()
+        case .homePacksLongTitle: await Self.packs(longTitle: true)
         case .homeCategories: Self.categories()
         default: preconditionFailure("\(self) is not a Home screen")
         }
@@ -41,8 +42,13 @@ extension AppScreen {
 
     /// The section on its own: inside Home its list loads in `.task`, which a
     /// snapshot does not wait for.
-    private static func packs() async -> AnyView {
-        let orders: [OrderSnapshot] = [.mockDelivered, .mockGenerating, .mockPending]
+    private static func packs(longTitle: Bool = false) async -> AnyView {
+        var delivered = OrderSnapshot.mockDelivered
+        if longTitle {
+            // Founder 2026-12-07: a long title wraps to two lines, the card grows.
+            delivered.prompt = "Slovenské filmy a rozprávky deväťdesiatych rokov pre celú rodinu"
+        }
+        let orders: [OrderSnapshot] = [delivered, .mockGenerating, .mockPending]
         // #200: the pack is part played, so the delivered card shows "4 / 30".
         let vm = MyPacksViewModel(
             service: MockPackOrderService(listResult: .success(orders)),

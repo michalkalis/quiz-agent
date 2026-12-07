@@ -236,7 +236,7 @@ extension OrderSnapshot {
         ),
         actualCount: 30,
         packGenerationStatus: "complete",
-        // Long on purpose: the card title is one line and must truncate.
+        // Long on purpose: the card title wraps to two lines.
         prompt: "Famous bridges of the world and the engineers who built them"
     )
 

@@ -213,6 +213,14 @@ class Settings(BaseSettings):
     # (ElevenLabs Scribe left the answer path after the 2026-10-16 replay).
     # Set to "whisper-1" to roll back to the pre-#184 model.
     stt_model: str = "gpt-transcribe"
+    # Founder decision 2026-12-07: when the recogniser above returns an EMPTY
+    # transcript (even after the unprimed second decoding), the same audio goes
+    # once to ElevenLabs Scribe and its text is used if non-empty. Measured on
+    # 79 founder-labelled recordings: production heard nothing on 7, Scribe
+    # heard 5 of those right. As the main recogniser Scribe was worse (51/79 vs
+    # 61/79), so it is a fallback only. Any failure/timeout = today's behaviour.
+    stt_empty_fallback_enabled: bool = True
+    stt_empty_fallback_timeout_s: float = 4.0
     # #204.2: when a retry's transcript equals one the player already rejected,
     # re-recognise with another decoding (#208.1: no prompt, then sampled)
     # instead of grading the same wrong words again. Only acts when the client sends

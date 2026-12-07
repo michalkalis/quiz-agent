@@ -26,7 +26,7 @@ extension AppScreen {
             await makeOrder()
         case .paywallPack, .paywallAllowanceSpent, .paywallOffline, .paywallVoiceOnly:
             await makePaywall()
-        case .homeCredits, .homeSubscriber, .homeGrace, .homeExpired, .homePacks, .homeCategories:
+        case .homeCredits, .homeSubscriber, .homeGrace, .homeExpired, .homePacks, .homePacksLongTitle, .homeCategories:
             await makeHome()
         case .myPacks:
             await makePacks()

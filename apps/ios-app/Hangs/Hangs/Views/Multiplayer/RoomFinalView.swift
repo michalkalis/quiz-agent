@@ -121,7 +121,7 @@ struct RoomFinalView: View {
         let renderer = ImageRenderer(content: picture)
         renderer.scale = Metrics.shareScale
         guard let image = renderer.uiImage else { return }
-        ShareSheetPresenter.present([image])
+        ShareSheetPresenter.present([image], content: .ranking)
     }
 
     private func winnerCard(_ winner: RoomViewModel.RankRow) -> some View {

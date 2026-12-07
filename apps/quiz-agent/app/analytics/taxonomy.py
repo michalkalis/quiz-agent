@@ -322,6 +322,13 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     "room_join_failed": frozenset({"reason", "via"}),
     # source as paywall_viewed.
     "paywall_products_missing": frozenset({"source"}),
+    # content = quiz_link | ranking; completed = sent (not cancelled); channel =
+    # messages | whatsapp | mail | copy | other, only when completed.
+    "share_sheet_closed": frozenset({"content", "completed", "channel"}),
+    # setting = voice_commands | voice_hints | auto_confirm | thinking_seconds
+    # | auto_advance | reveal_mode | recording_sounds | language; value = the new
+    # bool, number or enum code, never text.
+    "setting_changed": frozenset({"setting", "value"}),
     "voice_experiment_guard": frozenset(
         {"flag", "reason", "from_route", "to_route", "exp_gen"}
     ),

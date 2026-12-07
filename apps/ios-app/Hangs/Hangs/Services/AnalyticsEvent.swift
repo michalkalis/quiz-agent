@@ -14,7 +14,8 @@ import AVFAudio
 import Foundation
 
 enum AnalyticsEvent: Equatable {
-    case appOpened(launch: AppLaunchKind)
+    /// `language` = the app's language (the quiz language; the interface follows it).
+    case appOpened(launch: AppLaunchKind, language: String? = nil)
     /// `timezone` is the IANA identifier: `occurred_at` is UTC, so the local
     /// time of day a player plays at needs it (#213.1).
     /// `silentMode` (founder 2026-11-22): the quiz ran without any sound.
@@ -140,6 +141,11 @@ enum AnalyticsEvent: Equatable {
     case roomJoinFailed(reason: RoomJoinFailure, via: String)
     /// The paywall was open but the store returned no products.
     case paywallProductsMissing(source: PaywallSource)
+    /// Batch 3 of the analytics audit: the system share sheet closed. `channel`
+    /// is the coarse bucket of the app picked; nil when nothing was sent.
+    case shareSheetClosed(content: ShareSheetContent, completed: Bool, channel: ShareChannel?)
+    /// A player changed a setting; `value` is a bool, a number or an enum code, never text.
+    case settingChanged(setting: String, value: AnalyticsValue)
 
     var name: String {
         switch self {
@@ -197,14 +203,16 @@ enum AnalyticsEvent: Equatable {
         case .readAloudFailed: "read_aloud_failed"
         case .roomJoinFailed: "room_join_failed"
         case .paywallProductsMissing: "paywall_products_missing"
+        case .shareSheetClosed: "share_sheet_closed"
+        case .settingChanged: "setting_changed"
         }
     }
 
     /// A nil value (an unknown question id) leaves its key out.
     var properties: [String: AnalyticsValue] {
         let pairs: [(String, AnalyticsValue?)] = switch self {
-        case let .appOpened(launch):
-            [("launch", .string(launch.rawValue))]
+        case let .appOpened(launch, language):
+            [("launch", .string(launch.rawValue)), ("language", language.map { .string($0) })]
         case let .quizContext(audioRoute, voiceCommandsEnabled, entryPoint, timezone, quickGame, silentMode):
             [
                 ("audio_route", .string(audioRoute.rawValue)),
@@ -338,6 +346,10 @@ enum AnalyticsEvent: Equatable {
             [("reason", .string(reason.rawValue)), ("via", .string(via))]
         case let .paywallProductsMissing(source):
             [("source", .string(source.rawValue))]
+        case let .shareSheetClosed(content, completed, channel):
+            [("content", .string(content.rawValue)), ("completed", .bool(completed)), ("channel", channel.map { .string($0.rawValue) })]
+        case let .settingChanged(setting, value):
+            [("setting", .string(setting)), ("value", value)]
         }
         return pairs.reduce(into: [:]) { result, pair in
             if let value = pair.1 { result[pair.0] = value }
@@ -649,6 +661,29 @@ enum RoomJoinFailure: String {
         case NetworkError.serverError(statusCode: 409, "Everyone needs the latest app to play a pack that is still being made"): .other
         case NetworkError.serverError(statusCode: 409, _): .full
         default: .other
+        }
+    }
+}
+
+/// What the share sheet carried (the data and diagnostics exports are not tracked).
+enum ShareSheetContent: String {
+    case quizLink = "quiz_link"
+    case ranking
+}
+
+/// The app a share went out through, in five fixed buckets. The raw activity
+/// type and the recipient are never sent.
+enum ShareChannel: String {
+    case messages, whatsapp, mail, copy, other
+
+    /// `activityType` is `UIActivity.ActivityType.rawValue`.
+    init(activityType: String?) {
+        switch activityType {
+        case "com.apple.UIKit.activity.Message": self = .messages
+        case "com.apple.UIKit.activity.Mail": self = .mail
+        case "com.apple.UIKit.activity.CopyToPasteboard": self = .copy
+        case let type? where type.lowercased().contains("whatsapp"): self = .whatsapp
+        default: self = .other
         }
     }
 }

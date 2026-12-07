@@ -68,7 +68,7 @@ final class SharedQuizShareModel: ObservableObject {
         token: String? = nil,
         displayName: String? = PlayerNameStore().playerName(accountName: KeychainTokenStore().load()?.accountName),
         previewTopic: @escaping (SharedQuizCreated) -> String? = { $0.title },
-        present: @escaping ([Any]) -> Void = { ShareSheetPresenter.present($0) }
+        present: @escaping ([Any]) -> Void = { ShareSheetPresenter.present($0, content: .quizLink) }
     ) {
         self.network = network
         self.source = source

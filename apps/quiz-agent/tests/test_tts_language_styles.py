@@ -27,6 +27,9 @@ from app.tts.voices import ELEVENLABS_VOICES, SpeechStyle
 GEORGE = ELEVENLABS_VOICES["george"]
 JOSEF = ELEVENLABS_VOICES["josef"]
 FLASH = "eleven_flash_v2_5"
+# Founder's blind test 2026-12-07 (docs/testing/runs/voice-blind-test-2026-12-04/):
+# v4 won sk, cs and en over Flash. The clips he heard had no speed.
+V4 = "eleven_v4"
 
 
 class FakeElevenLabs:
@@ -61,11 +64,11 @@ def _service(**kw) -> tuple[TTSService, FakeElevenLabs]:
 
 def test_default_config_is_the_founders_decision():
     styles = get_settings().tts_language_styles
-    assert styles["en"] == {"model": FLASH, "speed": 1.1}
-    assert styles["sk"] == {"model": FLASH, "speed": 1.07, "language_code": "sk"}
+    assert styles["en"] == {"model": V4, "speed": 1.1}
+    assert styles["sk"] == {"model": V4, "speed": 1.07, "language_code": "sk"}
     # Founder 2026-11-19: George reading Czech sounds foreign; Josef reads it.
     assert styles["cs"] == {
-        "model": FLASH,
+        "model": V4,
         "speed": 1.07,
         "language_code": "cs",
         "voice": JOSEF,
@@ -74,25 +77,31 @@ def test_default_config_is_the_founders_decision():
     assert "uk" not in styles
 
 
-def test_slovak_and_czech_requests_name_their_language_and_speed():
-    """Flash guesses the language from the text; a Slovak question full of
-    names can come out in another language without `language_code`."""
+def test_slovak_and_czech_requests_name_their_language_and_send_no_speed():
+    """The founder chose v4 by ear at its default settings, and v4 has no speed
+    setting: sending one would change what he approved. `language_code` stays
+    so a Slovak question full of names is not read in another language."""
     provider = ElevenLabsTTSProvider(model="eleven_v4_turbo")
     svc, _ = _service()
     for lang in ("sk", "cs"):
         payload = provider.payload_for("Aké je hlavné mesto?", svc.style_for(lang))
         assert payload == {
             "text": "Aké je hlavné mesto?",
-            "model_id": FLASH,
-            "voice_settings": {"speed": 1.07},
+            "model_id": V4,
             "language_code": lang,
         }
     en = provider.payload_for("What is the capital?", svc.style_for("en"))
     assert en == {
         "text": "What is the capital?",
-        "model_id": FLASH,
-        "voice_settings": {"speed": 1.1},
+        "model_id": V4,
     }
+
+
+def test_flash_rollback_still_sends_its_speed():
+    """Rollback to Flash via env must bring the 1.1x / 1.07x reading back."""
+    provider = ElevenLabsTTSProvider(model="eleven_v4_turbo")
+    payload = provider.payload_for("Q?", SpeechStyle(model=FLASH, speed=1.1))
+    assert payload["voice_settings"] == {"speed": 1.1}
 
 
 def test_ukrainian_request_is_unchanged():
@@ -122,6 +131,10 @@ def test_cache_key_changes_with_model_and_speed_but_not_for_unstyled_speech():
     base = svc._cache_voice(primary, GEORGE, svc.style_for("sk"))
     assert svc._cache_voice(primary, GEORGE, faster) != base
     assert svc._cache_voice(primary, GEORGE, other_model) != base
+    # Founder's v4 pick: old Flash clips must not be served as v4, and a
+    # rollback to Flash must replay them.
+    flash_same_speed = SpeechStyle(model=FLASH, speed=1.07, language_code="sk")
+    assert svc._cache_voice(primary, GEORGE, flash_same_speed) != base
 
 
 @pytest.mark.asyncio
@@ -209,7 +222,7 @@ def test_static_feedback_is_recorded_again_in_the_english_style():
     them at startup instead of serving the old reading from a warm cache."""
     svc, _ = _service()
     path = svc.cache._static_path("correct", 0).name
-    assert path == "feedback_elevenlabs-eleven_flash_v2_5-1.1_correct_0.opus"
+    assert path == "feedback_elevenlabs-eleven_v4-1.1_correct_0.opus"
 
 
 def test_read_only_tools_compute_the_apps_key():

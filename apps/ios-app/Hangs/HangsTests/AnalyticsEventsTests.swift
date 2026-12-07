@@ -22,7 +22,7 @@ import Testing
 /// server DROPS any event or property key not listed there, so a Swift-side
 /// rename or typo would lose data without an error anywhere. Change both together.
 private let backendClientEvents: [String: Set<String>] = [
-    "app_opened": ["launch"],
+    "app_opened": ["launch", "language"],
     // Sent by builds before #253 (the start setup replaced the onboarding).
     "onboarding_finished": ["outcome", "step"],
     "quiz_context": ["audio_route", "voice_commands_enabled", "entry_point", "timezone", "quick_game", "silent_mode"],
@@ -90,11 +90,13 @@ private let backendClientEvents: [String: Set<String>] = [
     "read_aloud_failed": ["target"],
     "room_join_failed": ["reason", "via"],
     "paywall_products_missing": ["source"],
+    "share_sheet_closed": ["content", "completed", "channel"],
+    "setting_changed": ["setting", "value"],
 ]
 
 /// One instance of every case, with every optional property present.
 private let everyEvent: [AnalyticsEvent] = [
-    .appOpened(launch: .cold),
+    .appOpened(launch: .cold, language: "sk"),
     .quizContext(audioRoute: .carplay, voiceCommandsEnabled: true, entryPoint: .home, timezone: "Europe/Bratislava", quickGame: true, silentMode: true),
     .quizAbandoned(questionsAnswered: 3, phase: "askingQuestion", reason: .endQuiz, question: 4),
     .answerSubmitted(inputMode: .voice, questionId: "q_001", isRetry: false, latencyMs: 1500),
@@ -160,6 +162,8 @@ private let everyEvent: [AnalyticsEvent] = [
     .readAloudFailed(target: .question),
     .roomJoinFailed(reason: .gone, via: "link"),
     .paywallProductsMissing(source: .settings),
+    .shareSheetClosed(content: .quizLink, completed: true, channel: .messages),
+    .settingChanged(setting: "thinking_seconds", value: .int(10)),
 ]
 
 @MainActor
@@ -517,6 +521,23 @@ struct AppLifecycleAnalyticsTests {
         #expect(analytics.events == [.appOpened(launch: .cold), .appOpened(launch: .foreground)])
         #expect(analytics.flushCount == 2, "queued events go out every time the app leaves")
     }
+
+    @Test("app_opened carries the app language so activation can be split by market")
+    func appOpenedCarriesLanguage() {
+        let analytics = MockAnalyticsClient()
+        let appState = AppState(
+            networkService: MockNetworkService(),
+            audioService: MockAudioService(),
+            persistenceStore: MockPersistenceStore(),
+            analytics: analytics
+        )
+        appState.sharedQuizViewModel().settings.language = "cs"
+
+        appState.trackScenePhase(.active)
+
+        #expect(analytics.events == [.appOpened(launch: .cold, language: "cs")])
+        #expect(analytics.events.first?.properties["language"] == .string("cs"))
+    }
 }
 
 @Suite("#51 analytics — live client batching")
@@ -688,5 +709,75 @@ struct AnswerLatencyTests {
         tracker.openWindow(questionId: "q1")
         await clock.advance(by: .milliseconds(1000))
         #expect(tracker.consumeLatencyMs(questionId: "q1", isRetry: false, voice: false) == 2000)
+    }
+}
+
+@Suite("analytics batch 3 — share sheet and settings")
+@MainActor
+struct ShareAndSettingsAnalyticsTests {
+    @Test("share_sheet_closed: a sent share names a coarse channel, never the raw activity type")
+    func sentShareIsBucketed() {
+        let analytics = MockAnalyticsClient()
+
+        ShareSheetPresenter.trackClosed(content: .quizLink, activityType: "net.whatsapp.WhatsApp.ShareExtension", completed: true, analytics: analytics)
+        ShareSheetPresenter.trackClosed(content: .ranking, activityType: "com.apple.UIKit.activity.Message", completed: true, analytics: analytics)
+        ShareSheetPresenter.trackClosed(content: .ranking, activityType: "com.some.PrivateApp.Share", completed: true, analytics: analytics)
+
+        #expect(analytics.events == [
+            .shareSheetClosed(content: .quizLink, completed: true, channel: .whatsapp),
+            .shareSheetClosed(content: .ranking, completed: true, channel: .messages),
+            .shareSheetClosed(content: .ranking, completed: true, channel: .other),
+        ])
+    }
+
+    @Test("share_sheet_closed: a cancelled sheet is completed false with no channel")
+    func cancelledShare() {
+        let analytics = MockAnalyticsClient()
+
+        ShareSheetPresenter.trackClosed(content: .quizLink, activityType: nil, completed: false, analytics: analytics)
+
+        #expect(analytics.events == [.shareSheetClosed(content: .quizLink, completed: false, channel: nil)])
+        #expect(analytics.events.first?.properties["channel"] == nil)
+    }
+
+    @Test("setting_changed: only the settings that differ are sent, with the new value")
+    func settingsDiff() {
+        let analytics = MockAnalyticsClient()
+        let (vm, _) = makeQuizViewModel(analytics: analytics)
+        let opened = vm.settings
+
+        vm.settings.voiceCommandsEnabled = !opened.voiceCommandsEnabled
+        vm.settings.thinkingTime = 20
+        vm.settings.answerRevealMode = .endOfSet
+        vm.settings.autoConfirmEnabled = opened.autoConfirmEnabled // unchanged
+        vm.trackSettingsChanges(since: opened)
+
+        #expect(analytics.events == [
+            .settingChanged(setting: "voice_commands", value: .bool(vm.settings.voiceCommandsEnabled)),
+            .settingChanged(setting: "thinking_seconds", value: .int(20)),
+            .settingChanged(setting: "reveal_mode", value: .string("end_of_set")),
+        ])
+    }
+
+    @Test("setting_changed: opening Settings and changing nothing sends nothing")
+    func noChangeNoEvent() {
+        let analytics = MockAnalyticsClient()
+        let (vm, _) = makeQuizViewModel(analytics: analytics)
+
+        vm.trackSettingsChanges(since: vm.settings)
+
+        #expect(analytics.events.isEmpty)
+    }
+
+    @Test("setting_changed: picking the quiz language sends its code once, and only when it differs")
+    func languageChange() {
+        let analytics = MockAnalyticsClient()
+        let (vm, _) = makeQuizViewModel(analytics: analytics)
+        vm.settings.language = "en"
+
+        vm.chooseLanguage("sk")
+        vm.chooseLanguage("sk")
+
+        #expect(analytics.events == [.settingChanged(setting: "language", value: .string("sk"))])
     }
 }

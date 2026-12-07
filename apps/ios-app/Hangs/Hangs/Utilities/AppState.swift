@@ -208,6 +208,7 @@ final class AppState: ObservableObject {
         uploader.requestUpload()
         let analytics = LiveAnalyticsClient(networkService: networkService)
         self.analytics = analytics
+        ShareSheetPresenter.analytics = analytics
         audioService = AudioService()
         let persistence = PersistenceStore()
         persistenceStore = persistence
@@ -395,7 +396,7 @@ final class AppState: ObservableObject {
         case .active:
             guard let launch = pendingAppOpen else { return }
             pendingAppOpen = nil
-            analytics.track(.appOpened(launch: launch))
+            analytics.track(.appOpened(launch: launch, language: quizViewModel?.settings.language))
         case .background:
             // A background phase before the first activation (launch order
             // varies) must not turn the cold open into a foreground one.

@@ -16,7 +16,9 @@ extension QuizViewModel {
     /// The player picks a quiz language (Home or Settings menu).
     func chooseLanguage(_ code: String) {
         persistenceStore.markLanguageChosen()
+        let changed = settings.language != code
         settings.language = code
+        if changed { trackAnalytics(.settingChanged(setting: "language", value: .string(code))) }
     }
 
     /// The server's language list arrived. Never mid-quiz: the screen would

@@ -36,6 +36,8 @@ struct SettingsView: View {
     // MARK: State
 
     @State private var showResetConfirmation = false
+    /// The settings as they were when the screen opened (`setting_changed`).
+    @State private var settingsOnOpen: QuizSettings?
     @State private var showDeleteConfirmation = false
     @StateObject private var account = AccountSettingsModel()
 
@@ -123,6 +125,11 @@ struct SettingsView: View {
         }
         .task {
             account.reloadTokens()
+        }
+        .onAppear { settingsOnOpen = viewModel.settings }
+        .onDisappear {
+            if let settingsOnOpen { viewModel.trackSettingsChanges(since: settingsOnOpen) }
+            settingsOnOpen = nil
         }
         .onReceive(NotificationCenter.default.publisher(for: .authSignedInSessionDropped)) { _ in
             // A signed-in session was dropped out-of-band (refresh 401) — reload so the
@@ -479,7 +486,7 @@ struct SettingsView: View {
         }
     }
 
-    private func signedInAccountGroup(tokens: AuthTokens) -> some View {
+    private func signedInAccountGroup(tokens _: AuthTokens) -> some View {
         groupSection(label: "account") {
             VStack(spacing: 0) {
                 HangsValueRow(label: "Signed in with", value: "Apple")

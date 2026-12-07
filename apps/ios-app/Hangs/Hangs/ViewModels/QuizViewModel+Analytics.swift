@@ -51,6 +51,27 @@ extension QuizViewModel {
         trackAnalytics(.paywallProductsMissing(source: paywallSource))
     }
 
+    /// Settings screen closed: one `setting_changed` per audited setting that
+    /// differs from `old` (the snapshot taken when it opened). Language is sent
+    /// by `chooseLanguage`; values are bool, number or enum code only.
+    func trackSettingsChanges(since old: QuizSettings) {
+        let new = settings
+        let pairs: [(String, AnalyticsValue, AnalyticsValue)] = [
+            ("voice_commands", .bool(old.voiceCommandsEnabled), .bool(new.voiceCommandsEnabled)),
+            ("voice_hints",
+             .bool(QuizSettings.voiceHintsVisible(override: old.voiceHintsEnabled)),
+             .bool(QuizSettings.voiceHintsVisible(override: new.voiceHintsEnabled))),
+            ("auto_confirm", .bool(old.autoConfirmEnabled), .bool(new.autoConfirmEnabled)),
+            ("thinking_seconds", .int(old.thinkingTime), .int(new.thinkingTime)),
+            ("auto_advance", .int(old.autoAdvanceDelay), .int(new.autoAdvanceDelay)),
+            ("reveal_mode", .string(old.answerRevealMode.rawValue), .string(new.answerRevealMode.rawValue)),
+            ("recording_sounds", .bool(old.recordingSoundsEnabled), .bool(new.recordingSoundsEnabled)),
+        ]
+        for (setting, before, after) in pairs where before != after {
+            trackAnalytics(.settingChanged(setting: setting, value: after))
+        }
+    }
+
     func trackAnswerSubmitted(_ inputMode: AnswerInputMode, questionId: String?) {
         let isRetry = attemptLedger.noteAnswerAttempt(questionId: questionId)
         let latencyMs = attemptLedger.latency.consumeLatencyMs(

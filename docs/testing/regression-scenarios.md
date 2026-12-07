@@ -1314,3 +1314,19 @@ gone and `report.notice` shows; a: same `question.text`; b: still on the result
 (`result.continue`), same `result.verdict`. c: no `report.notice`, same
 `question.text` and `question.counter`, probe `askingQuestion`/`recording`, no
 error banner. App alive.
+
+## RS-54: A player reports a question in a game together
+
+**Type:** XCUITest (`RSRoomTests`). #255 (players can report a problem with a
+question), reporting from a game together.
+
+**Hypothesis:** the game bar's ⋯ has "Report question"; the sheet opens over
+the live question, Send thanks the player and the game goes on untouched.
+
+**Preconditions:** `--ui-test --app-config-multiplayer` (scripted mock room).
+
+**Steps:** host a game, start, `room.moreMenu`, `report.entry`, `report.send`,
+then answer `room.option.b`.
+
+**Asserts:** sheet gone and `report.notice` shown after Send; the same question
+is still answerable; the reveal follows. App alive.

@@ -221,6 +221,25 @@ struct ContentView: View {
         return entry
     }
 
+    private func roomFlow(_ room: RoomViewModel) -> some View {
+        RoomFlowView(
+            viewModel: room,
+            packs: appState.myPacksViewModel,
+            createPack: MyPacksCreatePack(
+                orderViewModel: appState.orderPackViewModel,
+                appConfig: appState.appConfig,
+                defaultLanguage: viewModel.settings.language
+            ),
+            reportEntry: appState.makeQuestionReportEntry(for: room),
+            reportOutbox: appState.questionReportOutbox,
+            onShowPlans: {
+                self.room = nil
+                viewModel.showPaywall = true
+            },
+            onClose: { self.room = nil }
+        )
+    }
+
     /// #255: "Report question" in the ⋯ menu, every build.
     private var reportEntry: QuestionReportEntry {
         appState.makeQuestionReportEntry(for: viewModel)
@@ -538,22 +557,7 @@ struct ContentView: View {
         .sheet(item: $feedbackPresentation) { presentation in
             FeedbackView(viewModel: presentation.viewModel)
         }
-        .fullScreenCover(item: $room, onDismiss: roomClosed) { room in
-            RoomFlowView(
-                viewModel: room,
-                packs: appState.myPacksViewModel,
-                createPack: MyPacksCreatePack(
-                    orderViewModel: appState.orderPackViewModel,
-                    appConfig: appState.appConfig,
-                    defaultLanguage: viewModel.settings.language
-                ),
-                onShowPlans: {
-                    self.room = nil
-                    viewModel.showPaywall = true
-                },
-                onClose: { self.room = nil }
-            )
-        }
+        .fullScreenCover(item: $room, onDismiss: roomClosed, content: roomFlow)
         // #212: a join link opens the game once Home is on screen (never over
         // a solo quiz in progress).
         .onReceive(appState.roomInvites.$invite) { invite in

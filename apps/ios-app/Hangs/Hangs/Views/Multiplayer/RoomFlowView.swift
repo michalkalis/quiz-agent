@@ -13,9 +13,14 @@ struct RoomFlowView: View {
     @ObservedObject var viewModel: RoomViewModel
     @State private var confirmingLeave = false
     @State private var showingRules = false
+    @State private var reportPresentation: QuestionReportPresentation?
     /// #232 (5A): the host's packs for "What we play".
     var packs: MyPacksViewModel?
     var createPack: MyPacksCreatePack?
+    /// #255: the ⋯ menu's "Report question" for every player; nil = no row.
+    var reportEntry: QuestionReportEntry?
+    /// The thank-you must show over this full-screen cover, not behind it.
+    var reportOutbox: QuestionReportOutbox?
     let onShowPlans: () -> Void
     let onClose: () -> Void
 
@@ -26,6 +31,9 @@ struct RoomFlowView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .background(Theme.Hangs.Colors.bg.ignoresSafeArea())
+        .overlay(alignment: .top) {
+            if let reportOutbox { QuestionReportNoticeHost(outbox: reportOutbox) }
+        }
         .dynamicTypeSize(...QuizTypeSize.screenCap)
         .onChange(of: scenePhase) { _, phase in
             switch phase {
@@ -62,6 +70,10 @@ struct RoomFlowView: View {
         ) {
             Button(viewModel.isHost ? "End game" : "Leave", role: .destructive, action: close)
         }
+        // #255: no hold on the game, unlike solo: the room's clocks run on.
+        .sheet(item: $reportPresentation) { presentation in
+            QuestionReportSheet(viewModel: presentation.viewModel)
+        }
         .sheet(isPresented: $showingRules) {
             RoomRulesSheet(viewModel: viewModel)
         }
@@ -82,7 +94,7 @@ struct RoomFlowView: View {
                 .accessibilityIdentifier("room.close")
             Spacer()
             if isPlaying {
-                RoomGameControls(viewModel: viewModel, openRules: openRules)
+                RoomGameControls(viewModel: viewModel, openRules: openRules, onReportQuestion: reportQuestionAction)
             } else {
                 Text("Play together")
                     .font(.hangsOverline)
@@ -149,6 +161,17 @@ struct RoomFlowView: View {
         switch viewModel.screen {
         case .question, .reveal, .roundWait, .awaitingQuestion: true
         default: false
+        }
+    }
+
+    /// The question on screen (question or its reveal), reportable by host and guests.
+    private var reportQuestionAction: (() -> Void)? {
+        guard let reportEntry, let target = viewModel.reportTarget else { return nil }
+        let screen: QuestionReportScreen = viewModel.screen == .question ? .question : .result
+        return {
+            guard let model = reportEntry.makeViewModel(target.question.id, target.question.question, screen) else { return }
+            viewModel.questionReportOpened(screen: screen)
+            reportPresentation = QuestionReportPresentation(viewModel: model)
         }
     }
 

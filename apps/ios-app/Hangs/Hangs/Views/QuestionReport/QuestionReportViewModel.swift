@@ -24,6 +24,8 @@ final class QuestionReportViewModel: ObservableObject, Identifiable {
     let questionId: String
     let questionText: String?
     let screen: QuestionReportScreen
+    /// A game together: `sessionId` is the room id and the report goes to the room's route.
+    let inRoom: Bool
 
     let dictation: TextDictation
     private let voice: FeedbackVoiceServices?
@@ -35,6 +37,7 @@ final class QuestionReportViewModel: ObservableObject, Identifiable {
         questionId: String,
         questionText: String?,
         screen: QuestionReportScreen,
+        inRoom: Bool = false,
         networkService: NetworkServiceProtocol?,
         voice: FeedbackVoiceServices? = nil,
         onSend: @escaping (PendingQuestionReport) -> Void
@@ -43,6 +46,7 @@ final class QuestionReportViewModel: ObservableObject, Identifiable {
         self.questionId = questionId
         self.questionText = questionText
         self.screen = screen
+        self.inRoom = inRoom
         self.voice = voice
         self.onSend = onSend
         dictation = TextDictation(voice: voice, networkService: networkService)
@@ -76,7 +80,8 @@ final class QuestionReportViewModel: ObservableObject, Identifiable {
             questionId: questionId,
             reasons: QuestionReportReason.allCases.filter(selectedReasons.contains),
             text: trimmed.isEmpty ? nil : trimmed,
-            screen: screen
+            screen: screen,
+            inRoom: inRoom ? true : nil
         )
     }
 

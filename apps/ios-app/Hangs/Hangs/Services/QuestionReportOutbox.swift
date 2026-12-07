@@ -11,8 +11,9 @@
 //
 //  What the server says decides what happens to a report:
 //  - 200: sent, forgotten.
-//  - 404 (not this player's quiz, or the question was not in it) and 422:
-//    it can never be stored, so it is dropped.
+//  - 404 (not this player's quiz, or the question was not in it; for a game
+//    together also: the room has ended or the player is no longer in it)
+//    and 422: it can never be stored, so it is dropped.
 //  - 429 daily limit: dropped, and the player is told; minute limit (or the
 //    route's own rate limit): kept for the next app open, never retried in
 //    a loop.
@@ -161,6 +162,9 @@ final class QuestionReportOutbox: ObservableObject {
             show(daily ? .limitDaily : .limitMinute)
             return daily ? .dropped : .keepAndStop
         } catch let NetworkError.serverError(statusCode, _) where [404, 422].contains(statusCode) {
+            // Silence is right here: a retry can never succeed (a room report
+            // after the game ended, or from a player no longer in the room, is
+            // refused for good), and the player already got the thank-you.
             Logger.network.warning("⚠️ Question report refused (\(statusCode, privacy: .public)), dropped")
             return .dropped
         } catch let NetworkError.serverError(statusCode, _) where statusCode == 429 {

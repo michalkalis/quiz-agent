@@ -46,6 +46,10 @@ def _row(
         "verdict": verdict,
         "created_at": NOW - timedelta(minutes=minutes),
         "question_text": f"Otázka {question_id}",
+        "correct_answer": None,
+        "source_url": None,
+        "correct_answer": None,
+        "source_url": None,
     }
 
 
@@ -184,7 +188,7 @@ async def test_page_lists_most_reported_first_with_details(
     resp = await ratings_client.get("/web/reports", headers=ADMIN)
     assert resp.status_code == 200, resp.text
     html = resp.text
-    assert html.index("/web/review/many") < html.index("/web/review/few")
+    assert html.index("ID: many") < html.index("ID: few")
     assert "Odpoveď alebo fakt nesedí × 2" in html
     assert "Rok je zlý" in html and "1969" in html and "neuznaná" in html
 
@@ -196,9 +200,9 @@ async def test_page_tester_toggle(
         reports_table, question_id="tonly", subject="t1", channel="testflight"
     )
     shown = await ratings_client.get("/web/reports", headers=ADMIN)
-    assert "/web/review/tonly" in shown.text and "tester" in shown.text
+    assert "ID: tonly" in shown.text and "tester" in shown.text
     hidden = await ratings_client.get("/web/reports?hide_testers=true", headers=ADMIN)
-    assert "/web/review/tonly" not in hidden.text
+    assert "ID: tonly" not in hidden.text
     assert "Zatiaľ žiadne hlásenia" in hidden.text
 
 
@@ -212,3 +216,63 @@ async def test_page_empty_state(
 
 async def test_page_requires_admin_key(ratings_client: httpx.AsyncClient) -> None:
     assert (await ratings_client.get("/web/reports")).status_code == 401
+
+
+async def _insert_question(session: AsyncSession, answer: str, source_url) -> str:
+    qid = uuid.uuid4()
+    await session.execute(
+        text(
+            "INSERT INTO questions (id, question, correct_answer, topic, category,"
+            " difficulty, language, source_url) VALUES (:i, 'Otázka?',"
+            " CAST(:a AS jsonb), 't255x', 'c255x', 'medium', 'sk', :u)"
+        ),
+        {"i": qid, "a": json.dumps(answer), "u": source_url},
+    )
+    await session.commit()
+    return str(qid)
+
+
+async def _drop_questions(session: AsyncSession) -> None:
+    await session.execute(text("DELETE FROM questions WHERE topic = 't255x'"))
+    await session.commit()
+
+
+async def test_card_shows_answer_source_link_and_id_but_no_review_button(
+    ratings_client: httpx.AsyncClient, reports_table: AsyncSession
+) -> None:
+    """The review page cannot open live questions, so the card itself must
+    carry what the founder needs to judge a report: answer, source, id."""
+    qid = await _insert_question(
+        reports_table, "Canberra", "https://example.org/a?b=1&c=2"
+    )
+    await _insert(reports_table, question_id=qid, subject="u1")
+    html = (await ratings_client.get("/web/reports", headers=ADMIN)).text
+    await _drop_questions(reports_table)
+    assert "Správna odpoveď: <strong>Canberra</strong>" in html
+    assert 'href="https://example.org/a?b=1&amp;c=2"' in html
+    assert 'rel="noopener noreferrer"' in html and 'target="_blank"' in html
+    assert f"ID: {qid}" in html
+    assert "Otvoriť kontrolu otázky" not in html and "/web/review/" not in html
+
+
+async def test_non_http_source_is_not_a_link_and_text_is_escaped(
+    ratings_client: httpx.AsyncClient, reports_table: AsyncSession
+) -> None:
+    qid = await _insert_question(
+        reports_table, "<script>x</script>", "javascript:alert(1)"
+    )
+    await _insert(reports_table, question_id=qid, subject="u1", body="<b>hi</b>")
+    html = (await ratings_client.get("/web/reports", headers=ADMIN)).text
+    await _drop_questions(reports_table)
+    assert "javascript:" not in html and ">Zdroj<" not in html
+    assert "<script>x</script>" not in html and "&lt;script&gt;" in html
+    assert "<b>hi</b>" not in html
+
+
+async def test_missing_question_row_shows_just_the_id(
+    ratings_client: httpx.AsyncClient, reports_table: AsyncSession
+) -> None:
+    await _insert(reports_table, question_id="gone-1", subject="u1")
+    html = (await ratings_client.get("/web/reports", headers=ADMIN)).text
+    assert "ID: gone-1" in html
+    assert "Správna odpoveď" not in html and ">Zdroj<" not in html

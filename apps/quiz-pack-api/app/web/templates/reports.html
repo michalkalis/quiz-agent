@@ -12,6 +12,8 @@
 .report-list { list-style: none; margin: 8px 0; }
 .report-list li { padding: 6px 0; border-bottom: 1px solid #eee; }
 .report-list li:last-child { border-bottom: none; }
+.report-facts { margin: 10px 0 4px; }
+.qid { font-size: 11px; color: #95a5a6; user-select: all; }
 .muted { color: #7f8c8d; }
 {% endblock %}
 
@@ -66,7 +68,11 @@
     </ul>
     {% endif %}
 
-    <a class="btn" href="/web/review/{{ g.question_id }}">Otvoriť kontrolu otázky</a>
+    <div class="report-facts">
+        {% if g.correct_answer %}Správna odpoveď: <strong>{{ g.correct_answer }}</strong>{% endif %}
+        {% if g.source_url %}{% if g.correct_answer %} · {% endif %}<a href="{{ g.source_url }}" target="_blank" rel="noopener noreferrer">Zdroj</a>{% endif %}
+    </div>
+    <div class="qid">ID: {{ g.question_id }}</div>
 </div>
 {% endfor %}
 {% endblock %}

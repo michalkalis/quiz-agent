@@ -263,7 +263,16 @@ _REPORTS_SQL = text(
                  WHERE t.question_id = q.id AND t.language = r.language
                  LIMIT 1),
                q.question
-           ) AS question_text
+           ) AS question_text,
+           COALESCE(
+               (SELECT COALESCE(t.headline_answer, t.correct_answer)
+                  FROM question_translations t
+                 WHERE t.question_id = q.id AND t.language = r.language
+                 LIMIT 1),
+               q.headline_answer,
+               q.correct_answer #>> '{}'
+           ) AS correct_answer,
+           q.source_url
       FROM question_reports r
       LEFT JOIN questions q ON q.id::text = r.question_id
      ORDER BY r.created_at DESC
@@ -289,6 +298,13 @@ def players_label(n: int) -> str:
     return "hráč" if n == 1 else "hráči" if 2 <= n <= 4 else "hráčov"
 
 
+def safe_http_url(url) -> str | None:
+    """Only http(s) sources become links; anything else (javascript:, data:)
+    is dropped so a bad source value can never turn into a clickable script."""
+    url = (url or "").strip()
+    return url if url.lower().startswith(("http://", "https://")) else None
+
+
 def group_reports(rows, hide_testers: bool) -> list[dict]:
     """One entry per question: distinct reporting accounts (desc), then newest.
 
@@ -303,6 +319,8 @@ def group_reports(rows, hide_testers: bool) -> list[dict]:
         g = groups.setdefault(r["question_id"], {
             "question_id": r["question_id"],
             "question_text": r["question_text"],
+            "correct_answer": r["correct_answer"],
+            "source_url": safe_http_url(r["source_url"]),
             "language": r["language"],
             "accounts": set(),
             "reasons": {},

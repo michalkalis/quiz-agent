@@ -325,6 +325,7 @@ final class RoomViewModel: ObservableObject, Identifiable {
             startPolling()
         } catch {
             guard !hasLeft else { return }
+            analytics.track(.roomJoinFailed(reason: RoomJoinFailure(error), via: invite.via))
             role = nil
             self.invite = nil
             errorMessage = Self.joinMessage(for: error)

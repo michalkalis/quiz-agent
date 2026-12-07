@@ -471,7 +471,8 @@ struct ContentView: View {
                 limitError: viewModel.quotaLimitError,
                 plusMonthlyQuestions: appState.appConfig.plusMonthlyQuestions,
                 voiceOnly: viewModel.usesVoiceOnlyLimit,
-                onDismiss: { viewModel.showPaywall = false }
+                onDismiss: { viewModel.showPaywall = false },
+                onProductsMissing: viewModel.trackPaywallProductsMissing
             )
         }
         // #138 create-pack sheet, opened from Home or Settings. Presented here at

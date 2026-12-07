@@ -160,6 +160,7 @@ extension AudioDeviceState {
         } catch {
             Logger.audio.warning("⚠️ Question audio retry failed: \(error, privacy: .public)")
             Self.reportAudioFailure(error, kind: "question-retry")
+            questionReadFailed()
         }
         return false
     }

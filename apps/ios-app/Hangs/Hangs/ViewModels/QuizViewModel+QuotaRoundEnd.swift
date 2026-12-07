@@ -57,6 +57,6 @@ extension QuizViewModel {
         await announceQuotaReached(upgradeAvailable: limit.upgradeAvailable)
         guard !Task.isCancelled, quizState == .finished else { return }
         entitlementReconciler.presentQuotaPaywall(limit)
-        trackAnalytics(.paywallViewed(source: .quota))
+        trackPaywallViewed(.quota)
     }
 }

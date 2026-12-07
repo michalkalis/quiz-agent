@@ -246,6 +246,8 @@ final class QuizViewModel: ObservableObject {
     /// says so next to the button. Cleared by the next read that plays and
     /// by any screen change (`quizState`).
     @Published var readAloudFailure: ReadAloudTarget?
+    /// The screen that opened the paywall now showing (analytics only).
+    var paywallSource: PaywallSource?
     /// Test seam (#200): the recap reads itself aloud on appear. Auto-record,
     /// which used to gate that, is always on now — a test that freezes the
     /// recap screen turns this off instead. Production never assigns it.
@@ -1123,7 +1125,8 @@ final class QuizViewModel: ObservableObject {
             beginQuestionRead: { [weak self] in self?.voiceCommandCoordinator.beginQuestionRead() ?? false },
             endQuestionRead: { [weak self] in self?.voiceCommandCoordinator.endQuestionRead() },
             isListenerKeptThroughRead: { [weak self] in self?.voiceCommandCoordinator.listenerKeptThroughRead ?? false },
-            thinkLineFollowsRead: { [weak self] in self?.thinkLineFollowsRead ?? false }
+            thinkLineFollowsRead: { [weak self] in self?.thinkLineFollowsRead ?? false },
+            questionReadFailed: { [weak self] in self?.trackAnalytics(.readAloudFailed(target: .question)) }
         )
     }
 
@@ -1817,6 +1820,7 @@ final class QuizViewModel: ObservableObject {
             ?? error.map { AppErrorModel.from($0, context: context) }
             ?? AppErrorModel.from(context: context)
         guard transition(to: .error(message: message, context: context)) else { return }
+        trackAnalytics(.errorShown(context: ErrorShownContext(context), kind: ErrorShownKind(error), question: questionScreenNumber))
         announceError()
     }
 
@@ -1853,7 +1857,7 @@ final class QuizViewModel: ObservableObject {
                 )
             } else {
                 entitlementReconciler.presentQuotaPaywall(limitError)
-                trackAnalytics(.paywallViewed(source: .quota))
+                trackPaywallViewed(.quota)
                 transition(to: .idle)
             }
         } else {
@@ -1896,7 +1900,7 @@ final class QuizViewModel: ObservableObject {
     /// `source` is the screen that offered it (#51).
     func presentPaywall(source: PaywallSource) {
         entitlementReconciler.presentPaywall()
-        trackAnalytics(.paywallViewed(source: source))
+        trackPaywallViewed(source)
     }
 
     /// Fetch current usage info — see `EntitlementReconciler.refreshUsage`.

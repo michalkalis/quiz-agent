@@ -131,6 +131,15 @@ enum AnalyticsEvent: Equatable {
     case micPermissionAsked(source: MicPermissionSource, granted: Bool)
     /// #253: the Home "How you play" card opened its sheet.
     case homePlaySettingsOpened
+    /// Batch 2 of the analytics audit: an error screen came up in a round.
+    /// `question` = the 1-based question on screen.
+    case errorShown(context: ErrorShownContext, kind: ErrorShownKind, question: Int)
+    /// A read-aloud (question, explanation, recap) failed: the app went silent.
+    case readAloudFailed(target: ReadAloudFailureTarget)
+    /// A guest could not join a game together; `via` as `RoomInvite.via`.
+    case roomJoinFailed(reason: RoomJoinFailure, via: String)
+    /// The paywall was open but the store returned no products.
+    case paywallProductsMissing(source: PaywallSource)
 
     var name: String {
         switch self {
@@ -184,6 +193,10 @@ enum AnalyticsEvent: Equatable {
         case .startSetupAutoShowChanged: "start_setup_auto_show_changed"
         case .micPermissionAsked: "mic_permission_asked"
         case .homePlaySettingsOpened: "home_play_settings_opened"
+        case .errorShown: "error_shown"
+        case .readAloudFailed: "read_aloud_failed"
+        case .roomJoinFailed: "room_join_failed"
+        case .paywallProductsMissing: "paywall_products_missing"
         }
     }
 
@@ -317,6 +330,14 @@ enum AnalyticsEvent: Equatable {
             [("enabled", .bool(enabled)), ("source", .string(source.rawValue))]
         case let .micPermissionAsked(source, granted):
             [("source", .string(source.rawValue)), ("granted", .bool(granted))]
+        case let .errorShown(context, kind, question):
+            [("context", .string(context.rawValue)), ("kind", .string(kind.rawValue)), ("question", .int(question))]
+        case let .readAloudFailed(target):
+            [("target", .string(target.rawValue))]
+        case let .roomJoinFailed(reason, via):
+            [("reason", .string(reason.rawValue)), ("via", .string(via))]
+        case let .paywallProductsMissing(source):
+            [("source", .string(source.rawValue))]
         }
         return pairs.reduce(into: [:]) { result, pair in
             if let value = pair.1 { result[pair.0] = value }
@@ -555,4 +576,79 @@ enum RoomCloseReason: String {
 enum RoomSettingsSurface: String {
     case lobby
     case inGame = "in_game"
+}
+
+/// Which step of a round an error screen came from (`ErrorContext`, as the audit names it).
+enum ErrorShownContext: String {
+    case start, submit, recording, general
+
+    init(_ context: ErrorContext) {
+        self = switch context {
+        case .initialization: .start
+        case .submission: .submit
+        case .recording: .recording
+        case .general: .general
+        }
+    }
+}
+
+/// What kind of failure the error screen shows, bucketed like `AppErrorModel.from`.
+enum ErrorShownKind: String {
+    case offline
+    case timeout
+    case server
+    case sessionLost = "session_lost"
+    case badResponse = "bad_response"
+    case other
+
+    init(_ error: Error?) {
+        if let urlError = error as? URLError {
+            switch urlError.code {
+            case .notConnectedToInternet, .networkConnectionLost: self = .offline
+            case .timedOut: self = .timeout
+            default: self = .other
+            }
+        } else if let networkError = error as? NetworkError {
+            switch networkError {
+            case .sessionNotFound, .questionMismatch: self = .sessionLost
+            case let .serverError(statusCode, _) where statusCode >= 500 || statusCode == 429: self = .server
+            case .decodingError, .invalidResponse: self = .badResponse
+            default: self = .other
+            }
+        } else {
+            self = .other
+        }
+    }
+}
+
+/// Which read-aloud went silent.
+enum ReadAloudFailureTarget: String {
+    case question, explanation, recap
+
+    init(_ target: ReadAloudTarget) {
+        self = switch target {
+        case .explanation: .explanation
+        case .recapSummary, .recapEntry: .recap
+        }
+    }
+}
+
+/// Why a guest could not join a game together (the same buckets `joinMessage` words).
+enum RoomJoinFailure: String {
+    case gone, full, offline, other
+
+    init(_ error: Error) {
+        if let urlError = error as? URLError,
+           [.notConnectedToInternet, .networkConnectionLost, .timedOut].contains(urlError.code)
+        {
+            self = .offline
+            return
+        }
+        self = switch error {
+        case NetworkError.serverError(statusCode: 404, _): .gone
+        case NetworkError.serverError(statusCode: 409, "Everyone needs the latest app to play a pack that is still being made"): .other
+        case NetworkError.serverError(statusCode: 409, _): .full
+        default: .other
+        }
+    }
 }

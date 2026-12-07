@@ -38,6 +38,19 @@ extension QuizViewModel {
         )
     }
 
+    /// The paywall came on screen; the source is kept so a missing-products
+    /// event from the same paywall can name it.
+    func trackPaywallViewed(_ source: PaywallSource) {
+        paywallSource = source
+        trackAnalytics(.paywallViewed(source: source))
+    }
+
+    /// The open paywall has no products to sell (the store returned no offerings).
+    func trackPaywallProductsMissing() {
+        guard let paywallSource else { return }
+        trackAnalytics(.paywallProductsMissing(source: paywallSource))
+    }
+
     func trackAnswerSubmitted(_ inputMode: AnswerInputMode, questionId: String?) {
         let isRetry = attemptLedger.noteAnswerAttempt(questionId: questionId)
         let latencyMs = attemptLedger.latency.consumeLatencyMs(

@@ -144,6 +144,8 @@ final class AudioDeviceState: ObservableObject {
     /// a long pause before "Think." came from arming the listener only to
     /// tear it down again for the line).
     let thinkLineFollowsRead: @MainActor () -> Bool
+    /// The question read failed twice: the driver heard nothing (analytics).
+    let questionReadFailed: @MainActor () -> Void
 
     // MARK: - Initialization
 
@@ -178,7 +180,8 @@ final class AudioDeviceState: ObservableObject {
         beginQuestionRead: @escaping @MainActor () -> Bool = { false },
         endQuestionRead: @escaping @MainActor () -> Void = {},
         isListenerKeptThroughRead: @escaping @MainActor () -> Bool = { false },
-        thinkLineFollowsRead: @escaping @MainActor () -> Bool = { false }
+        thinkLineFollowsRead: @escaping @MainActor () -> Bool = { false },
+        questionReadFailed: @escaping @MainActor () -> Void = {}
     ) {
         self.audioService = audioService
         self.networkService = networkService
@@ -211,6 +214,7 @@ final class AudioDeviceState: ObservableObject {
         self.endQuestionRead = endQuestionRead
         self.isListenerKeptThroughRead = isListenerKeptThroughRead
         self.thinkLineFollowsRead = thinkLineFollowsRead
+        self.questionReadFailed = questionReadFailed
     }
 
     /// T7 unified reset model: clears this child's own scoped device-UI state.

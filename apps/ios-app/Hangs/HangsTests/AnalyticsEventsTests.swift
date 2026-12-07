@@ -86,6 +86,10 @@ private let backendClientEvents: [String: Set<String>] = [
     "start_setup_auto_show_changed": ["enabled", "source"],
     "mic_permission_asked": ["source", "granted"],
     "home_play_settings_opened": [],
+    "error_shown": ["context", "kind", "question"],
+    "read_aloud_failed": ["target"],
+    "room_join_failed": ["reason", "via"],
+    "paywall_products_missing": ["source"],
 ]
 
 /// One instance of every case, with every optional property present.
@@ -152,6 +156,10 @@ private let everyEvent: [AnalyticsEvent] = [
     .startSetupAutoShowChanged(enabled: false, source: .neverAgain),
     .micPermissionAsked(source: .setup, granted: false),
     .homePlaySettingsOpened,
+    .errorShown(context: .submit, kind: .offline, question: 3),
+    .readAloudFailed(target: .question),
+    .roomJoinFailed(reason: .gone, via: "link"),
+    .paywallProductsMissing(source: .settings),
 ]
 
 @MainActor

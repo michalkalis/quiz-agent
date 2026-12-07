@@ -60,7 +60,9 @@ TRANSIENT_RETRY_BACKOFF_S = 0.3
 # Founder decision 2026-12-07: ElevenLabs Scribe only as a fallback for an
 # empty transcript (config: stt_empty_fallback_*).
 SCRIBE_URL = "https://api.elevenlabs.io/v1/speech-to-text"
-SCRIBE_MODEL_ID = "scribe_v2"
+SCRIBE_MODEL_ID = (
+    "scribe_v3"  # the model measured on the 79 recordings (2026-12-04 replay)
+)
 
 # #204.2: a sampled decoding is a different hypothesis of the same audio
 # (gpt-transcribe accepts `temperature`, checked against the API 2026-10-16).
@@ -345,7 +347,7 @@ class VoiceTranscriber:
         text = ""
         try:
             audio_file.seek(0)
-            data = {"model_id": SCRIBE_MODEL_ID}
+            data = {"model_id": SCRIBE_MODEL_ID, "tag_audio_events": "false"}
             if language:
                 data["language_code"] = language
             async with httpx.AsyncClient() as client:

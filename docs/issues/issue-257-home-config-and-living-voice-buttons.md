@@ -36,7 +36,7 @@ Rozhodnutie z mojej strany (bežná vec vzhľadu): vedľajšie tlačidlo na biel
 
 - Hlas a hra na čas sa prepínajú v okne „Ako hráš“; na Úvode sú len ako sivý súhrn. Sú to dva nezávislé prepínače.
 - Povely rozpoznáva telefón sám a priebežne: appka už má stav „počuje / rozpoznáva slovo / rozpoznané / nerozumel“ a živú hlasitosť pri nahrávaní odpovede. **Neoverené:** či je živá hlasitosť dostupná aj počas počúvania povelov.
-- Na Úvode appka nepočúva. Slovo „štart“ bolo ako povel vyradené 2026-11-22 (dôvody: #122).
+- Na Úvode appka nepočúva. Slovo „štart“ bolo ako povel vyradené 2026-11-22 (dôvody: #122 — spätná väzba na hlasové povely a slovo „štart“).
 - Slovenčina beží na diktovacom rozpoznávaní, nie na rýchlejšom (to slovenčinu nevie).
 - Hlasitosť hlasu dnes v appke nie je vôbec.
 

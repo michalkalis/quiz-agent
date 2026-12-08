@@ -11,19 +11,38 @@ import Testing
 
 @Suite("LivingVoiceButton model")
 struct LivingVoiceButtonModelTests {
-    @Test("the fill follows recognition progress and never leaves 0…1")
-    func fillClamps() {
-        // A raw score from the recogniser may overshoot; a fill past the button edge would draw outside it.
-        #expect(LivingVoiceButtonState.recognizing(progress: 0.4).fillFraction == 0.4)
-        #expect(LivingVoiceButtonState.recognizing(progress: 1.7).fillFraction == 1)
-        #expect(LivingVoiceButtonState.recognizing(progress: -0.2).fillFraction == 0)
+    @Test("the spread target follows recognition progress and never leaves 0…1")
+    func spreadTargetClamps() {
+        // A raw score from the recogniser may overshoot; a spread past 1 would over-paint the button.
+        #expect(LivingVoiceButtonState.recognizing(progress: 0.4).spreadTarget == 0.4)
+        #expect(LivingVoiceButtonState.recognizing(progress: 1.7).spreadTarget == 1)
+        #expect(LivingVoiceButtonState.recognizing(progress: -0.2).spreadTarget == 0)
     }
 
-    @Test("only a recognising button is filled")
-    func fillOnlyWhileRecognizing() {
+    @Test("only a recognising button spreads")
+    func spreadOnlyWhileRecognizing() {
         for state in [LivingVoiceButtonState.idle, .listening, .recognized, .disabled] {
-            #expect(state.fillFraction == 0)
+            #expect(state.spreadTarget == 0)
         }
+    }
+
+    @Test("a jump in recognition progress is eased, never snapped")
+    func spreadEasesTowardsJumps() {
+        // Recognition arrives as jumps (partial words); a snap would look like a progress bar lying about speed.
+        var orb = OrbDynamics()
+        orb.step(at: 0, level: 0.5, listening: true, spreadTarget: 0)
+        orb.step(at: 0.033, level: 0.5, listening: true, spreadTarget: 0.75)
+        #expect(orb.spread > 0)
+        #expect(orb.spread < 0.3)
+        for i in 2 ... 40 {
+            orb.step(at: Double(i) * 0.033, level: 0.5, listening: true, spreadTarget: 0.75)
+        }
+        #expect(abs(orb.spread - 0.75) < 0.02)
+        // and it relaxes back when recognition ends
+        for i in 41 ... 100 {
+            orb.step(at: Double(i) * 0.033, level: 0.5, listening: true, spreadTarget: 0)
+        }
+        #expect(orb.spread < 0.02)
     }
 
     @Test("the orb lives only while the app listens for this command")

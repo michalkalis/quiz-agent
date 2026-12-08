@@ -17,15 +17,16 @@ enum LivingVoiceButtonState: Equatable {
     case idle
     /// The app listens for this command: orb alive, light runs along the word.
     case listening
-    /// The phone is recognising this very command; `progress` 0…1 fills the button.
+    /// The phone is recognising this very command; `progress` 0…1 spreads the orb over the button.
     case recognizing(progress: Double)
     /// The command was recognised: a short mint flash. The owner returns the
     /// state to `.listening` (or `.idle`) when the flash is over.
     case recognized
     case disabled
 
-    /// Share of the button filled with its hue, left to right.
-    var fillFraction: Double {
+    /// Target share of the button the orb has spread over (0 = resting orb, 1 = covers it).
+    /// Recognition progress arrives in jumps, so the drawn spread eases towards this.
+    var spreadTarget: Double {
         switch self {
         case let .recognizing(progress): min(1, max(0, progress))
         default: 0
@@ -42,7 +43,7 @@ enum LivingVoiceButtonState: Equatable {
     }
 
     /// The light along the word means "say me", so it stops once the phone has
-    /// started to recognise the word (the fill takes over).
+    /// started to recognise the word (the spreading orb takes over).
     var sweepsWord: Bool { self == .listening }
 
     var flashesRecognized: Bool { self == .recognized }
@@ -82,17 +83,23 @@ enum LivingVoiceButtonHue: Equatable {
 struct OrbDynamics: Equatable {
     private(set) var phase: Double = 0
     private(set) var energy: Double = 0
+    /// Eased recognition spread 0…1: follows the newest progress, never snaps.
+    private(set) var spread: Double = 0
     private var lastTime: TimeInterval?
 
     /// Level at rest while Reduce Motion is on: a fixed, calm orb.
     static let stillEnergy = 0.25
 
-    mutating func step(at time: TimeInterval, level: Double, listening: Bool) {
+    /// Spread follows progress at this rate (1/s): a jump closes ~90% in about 0.3 s.
+    static let spreadRate = 8.0
+
+    mutating func step(at time: TimeInterval, level: Double, listening: Bool, spreadTarget: Double = 0) {
         // A long gap (button was off screen) must not fling the orb: cap at 50 ms like a 20 fps frame.
         let dt = min(0.05, max(0, time - (lastTime ?? time)))
         lastTime = time
         let target = listening ? min(1, max(0, level)) : 0
         energy += (target - energy) * min(1, dt * 14)
         phase += dt * (1 + 2.4 * energy)
+        spread += (min(1, max(0, spreadTarget)) - spread) * (1 - exp(-dt * Self.spreadRate))
     }
 }

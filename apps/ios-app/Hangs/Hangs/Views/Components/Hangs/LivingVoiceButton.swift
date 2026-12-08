@@ -6,9 +6,10 @@
 //  docs/design/variants/issue-257-living-voice-buttons.html): a voice command
 //  that shows it is listening. A soft pastel orb lives UNDER the word, clipped
 //  inside the button; light runs along the word ("say me"); the orb follows the
-//  voice level; the button fills with its hue while the phone recognises its
-//  command and flashes mint once it is recognised. Nothing glows outside.
-//  Reduce Motion: everything stands still (still orb, no light, fill jumps).
+//  voice level; while the phone recognises its command the orb itself spreads
+//  over the whole button (no bar, no edge; eased, because recognition progress
+//  arrives in jumps) and flashes mint once it is recognised. Nothing glows outside.
+//  Reduce Motion: everything stands still (still orb, no light, spread jumps).
 //
 //  Not wired into the game or Home yet (#257.2, #257.3).
 //
@@ -41,7 +42,6 @@ struct LivingVoiceButton: View {
         Button(action: action) {
             ZStack {
                 Capsule().fill(bodyColor)
-                fillLayer
                 TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !state.animates(reduceMotion: reduceMotion))) { context in
                     let time = context.date.timeIntervalSinceReferenceDate
                     ZStack {
@@ -59,6 +59,10 @@ struct LivingVoiceButton: View {
         }
         .buttonStyle(.plain)
         .disabled(state == .disabled)
+        .onChange(of: state.showsOrb) { _, shows in
+            // A returning orb starts at rest, not at the spread the last recognition left behind.
+            if !shows { orb.dynamics = OrbDynamics() }
+        }
         .onChange(of: state.flashesRecognized) { _, flashing in
             guard flashing, !reduceMotion else { return }
             withAnimation(.easeOut(duration: 0.12)) { pop = 1.05 } completion: {
@@ -88,14 +92,6 @@ struct LivingVoiceButton: View {
 
     // MARK: Layers
 
-    /// Recognition fill, left to right. Scaled, not resized, so it is one cheap layer.
-    private var fillLayer: some View {
-        Rectangle()
-            .fill((hue.colors.first ?? .clear).opacity(bodyIsDark ? 0.55 : 0.4))
-            .scaleEffect(x: state.fillFraction, anchor: .leading)
-            .animation(reduceMotion ? nil : .linear(duration: 0.12), value: state.fillFraction)
-    }
-
     private func label(at time: TimeInterval) -> some View {
         Text(title)
             .font(.system(role == .primary ? .body : .subheadline, weight: .heavy))
@@ -121,19 +117,22 @@ struct LivingVoiceButton: View {
 
     private func orbCanvas(at time: TimeInterval) -> some View {
         let animating = state.animates(reduceMotion: reduceMotion)
-        if animating { orb.dynamics.step(at: time, level: level, listening: true) }
+        let target = state.spreadTarget
+        if animating { orb.dynamics.step(at: time, level: level, listening: true, spreadTarget: target) }
         let phase = animating ? orb.dynamics.phase : 0.8
         let energy = animating ? orb.dynamics.energy : OrbDynamics.stillEnergy
+        // Reduce Motion: no easing, the spread jumps to the newest value.
+        let p = animating ? orb.dynamics.spread : target
         let colors = hue.colors
         let baseAlpha = bodyIsDark ? 0.38 : 0.46
         return Canvas { context, size in
             for i in 0 ..< 5 {
                 let a = phase * (0.55 + 0.13 * Double(i)) + Double(i) * 2.1
-                let spread = 0.05 + 0.3 * energy
+                let spread = (0.05 + 0.3 * energy) * (1 - p) + p * 0.48
                 let center = CGPoint(x: size.width / 2 + cos(a) * size.width * spread,
                                      y: size.height / 2 + sin(a * 1.3) * size.height * 0.28)
-                let radius = size.height * (0.5 + 0.6 * energy)
-                let alpha = baseAlpha * (0.7 + 0.3 * energy)
+                let radius = size.height * (0.5 + 0.6 * energy) + p * size.width * 0.4
+                let alpha = baseAlpha * (0.7 + 0.3 * energy) + p * 0.1
                 let color = colors[i % colors.count]
                 let gradient = Gradient(stops: [
                     .init(color: color.opacity(alpha), location: 0),

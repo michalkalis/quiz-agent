@@ -54,6 +54,8 @@ struct LivingVoiceButton: View {
                 }
             }
             .frame(minHeight: height)
+            // The capsule body is greedy: without this a button in a flexible stack stretches to fill it.
+            .fixedSize(horizontal: false, vertical: true)
             .clipShape(Capsule())
             .contentShape(Capsule())
             .scaleEffect(pop)

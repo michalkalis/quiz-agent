@@ -42,37 +42,6 @@ struct QuestionScreenDeclutterTests {
 
     // MARK: - Which states the strip shows
 
-    /// WHY: the founder's rule, as a table. Reading is audible and the idle
-    /// command bar advertised words that are heard unreliably, so both are
-    /// gone; the countdown, the open mic and the wait for a verdict stay.
-    @Test("the strip keeps the countdown, the mic and the wait, and drops reading and the idle bar when nothing listens")
-    func stripStates() {
-        let strip = { (phase: QuestionListenPhase) in QuestionListenPhase.strip(phase, hasCommandsAccessory: false) }
-        #expect(strip(.readingQuestion) == nil)
-        #expect(strip(.thinking(remaining: 0, total: 0)) == nil)
-        // #243.6: a live command window keeps the strip in both.
-        let listening = { (phase: QuestionListenPhase) in
-            QuestionListenPhase.strip(phase, hasCommandsAccessory: false, commandsListening: true)
-        }
-        #expect(listening(.readingQuestion) == .readingQuestion)
-        #expect(listening(.thinking(remaining: 0, total: 0)) == .thinking(remaining: 0, total: 0))
-        #expect(strip(.thinking(remaining: 6, total: 10)) == .thinking(remaining: 6, total: 10))
-        #expect(strip(.listening(.open)) == .listening(.open))
-        #expect(strip(.evaluating) == .evaluating)
-        #expect(strip(.skipping) == .skipping)
-        #expect(QuestionListenPhase.strip(nil, hasCommandsAccessory: true) == nil)
-    }
-
-    /// WHY: "Turn on" exists nowhere else after onboarding, and "Settings" is
-    /// how a refused microphone gets fixed. Hiding the reading and idle bars
-    /// must not take that control with them.
-    @Test("the commands permission control survives as the plain bar")
-    func commandsControlSurvives() {
-        #expect(QuestionListenPhase.strip(.readingQuestion, hasCommandsAccessory: true) == .thinking(remaining: 0, total: 0))
-        #expect(QuestionListenPhase.strip(.thinking(remaining: 0, total: 0), hasCommandsAccessory: true)
-            == .thinking(remaining: 0, total: 0))
-    }
-
     @Test("while the question is read, no strip says so, on both question types",
           arguments: [Question.preview, Question.previewMCQ])
     func noReadingStrip(question: Question) async throws {
@@ -121,20 +90,6 @@ struct QuestionScreenDeclutterTests {
         vm.quizTimersController.cancelThinkingTime()
     }
 
-    /// WHY: a word on screen is a promise that it is heard. With the hints
-    /// switched off in Settings, the strip stays but names nothing.
-    @Test("the hints setting off keeps the strip but drops the words")
-    func hintsOffDropsWords() async throws {
-        let (vm, _, _) = makeVM()
-        vm.settings.thinkingTime = 0
-        vm.settings.voiceHintsEnabled = false
-        await vm.audioDeviceState.startSilenceDetectionListening()
-        #expect(vm.commandListenerHint != nil, "precondition: a command window is armed")
-
-        #expect(vm.questionStripPhase(vm.listenPhase(for: try #require(vm.currentQuestion))) != nil)
-        #expect(!vm.questionStripShowsWords)
-    }
-
     // MARK: - Pause (problem 2)
 
     /// WHY (TF build 90, "pause states are odd"): paused during the read, the
@@ -150,7 +105,7 @@ struct QuestionScreenDeclutterTests {
         await pumpUntil({ vm.isPaused }, "the read never started")
         audio.onPlaybackStarted = nil
 
-        #expect(vm.questionStripPhase(vm.listenPhase(for: question)) == nil)
+        #expect(vm.listenPhase(for: question) != .readingQuestion, "a paused read must not claim a read")
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()

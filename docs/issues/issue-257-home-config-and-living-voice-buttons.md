@@ -58,14 +58,15 @@ Rozhodnutie z mojej strany (bežná vec vzhľadu): vedľajšie tlačidlo na biel
 6. **257.6 Zrušenie úvodného nastavenia** z #253, nový hráč ide rovno na Úvod.
 7. **257.7 Vizuálne pravidlá:** výnimka pre hlasové tlačidlá z pravidiel o prechodoch farieb a pulzovaní, zápis do `docs/design/visual-style.md` a katalógu.
 8. **257.8 Multiplayer na Úvode:** tlačidlo vedľa Štartu, okno hry spolu, oznam o hre nablízku, spodná lišta s dvoma kartami, zánik karty „Spolu“. Odkazy a QR kódy na pridanie sa musia fungovať ďalej.
+9. **257.9 Multiplayer s deťmi** (founder 2026-12-08: hneď po novom Úvode, ako posledný krok). Server prestane hru spolu s deťmi odmietať; hostiteľ vyberie detskú tému a vek; čakáreň hostiteľa aj hostí ukáže tému a vek namiesto náročnosti a počtu otázok; dlhšie časy podľa veku; koniec hry bez poradia a bodov za rýchlosť, každý vidí, čo vedel (founder: páči sa mu to, ak to neprinesie veľa komplikácií; ide o jednu podobu záverečnej obrazovky navyše). Dovtedy je pri zapnutom „S deťmi“ tlačidlo Multiplayer skryté. Von až s dostatkom detských otázok.
 
-Poradie: 1, potom 2 a 3 (dajú sa robiť vedľa seba), potom 4, 5, 6, 8. Krok 7 spolu s krokom 1. Každý krok má vlastnú analytickú udalosť tam, kde pribúda správanie (zapnutie hlasu, odmietnuté povolenie, hlasový Štart).
+Poradie: 1, potom 2 a 3 (dajú sa robiť vedľa seba), potom 4, 5, 6, 8, 9. Krok 7 spolu s krokom 1. Každý krok má vlastnú analytickú udalosť tam, kde pribúda správanie (zapnutie hlasu, odmietnuté povolenie, hlasový Štart).
 
 Animácie sa dajú spraviť nástrojmi od Apple, bez cudzej knižnice (rešerš 2026-12-08 je v odpovedi session, odkazy na prvej stránke `/decide`).
 
 ## Čo treba ešte rozhodnúť s founderom
 
-- Hra spolu s deťmi: founder ju chce, o tom, či hneď s novým Úvodom alebo neskôr, rozhodne podľa rozsahu zmien (otázka je na stránke `/decide` z 2026-12-08). Rozsah: server dnes hru spolu s deťmi odmieta (malá zmena), appka potrebuje výber veku a témy pri zakladaní hry, čakáreň bez náročnosti a počtu otázok, dlhšie časy podľa veku a rozhodnutie o poradí a bodoch za rýchlosť. Dovtedy je pri zapnutom „S deťmi“ tlačidlo Multiplayer skryté.
+- Hra spolu s deťmi, spôsob výberu: founder zvažuje, že detské témy budú v multiplayeri len kategórie navyše a nič iné sa nezmení (2026-12-08). Návrh na potvrdenie pred krokom 257.9: témy ako kategórie navyše zoskupené podľa veku, a keď hostiteľ vyberie detskú tému, koniec hry je bez poradia.
 - Úvod pri veľkom písme: dnes má vlastné rozloženie.
 - Stavať sa začne, až keď to founder povie (12-08: „zatiaľ nie“).
 

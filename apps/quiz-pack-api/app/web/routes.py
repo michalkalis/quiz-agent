@@ -2,7 +2,7 @@
 
 import json
 from typing import Optional
-from fastapi import APIRouter, Depends, Request, Form
+from fastapi import APIRouter, Depends, HTTPException, Request, Form
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -359,6 +359,28 @@ def group_reports(rows, hide_testers: bool) -> list[dict]:
     return out
 
 
+# Pulled questions (#255, 255.4): written by quiz-agent after 3 different
+# reporters. Same SQL semantics as quiz-agent's set_pull_status; not imported.
+_PULLED_SQL = text(
+    "SELECT question_id, pulled_at FROM question_pulls WHERE status = 'pulled'"
+)
+_DECIDED_SQL = text(
+    """
+    SELECT p.question_id, p.status, p.decided_at,
+           (SELECT q.question FROM questions q WHERE q.id::text = p.question_id) AS question_text
+      FROM question_pulls p
+     WHERE p.status IN ('returned', 'retired') AND p.decided_at IS NOT NULL
+     ORDER BY p.decided_at DESC
+     LIMIT 20
+    """
+)
+_DECIDE_SQL = text(
+    "UPDATE question_pulls SET status = :status, decided_at = now()"
+    " WHERE question_id = :qid AND status = 'pulled'"
+)
+DECISION_LABELS = {"returned": "vrátená", "retired": "vyradená"}
+
+
 @router.get("/reports", response_class=HTMLResponse)
 async def reports_page(
     request: Request,
@@ -367,10 +389,54 @@ async def reports_page(
 ):
     """Founder page: reported questions, most-reported first (#255)."""
     rows = (await session.execute(_REPORTS_SQL)).mappings().all()
+    pulled_at = {
+        r["question_id"]: r["pulled_at"]
+        for r in (await session.execute(_PULLED_SQL)).mappings().all()
+    }
+    decided = [
+        {**r, "label": DECISION_LABELS.get(r["status"], r["status"])}
+        for r in (await session.execute(_DECIDED_SQL)).mappings().all()
+    ]
+    # A pulled question stays visible whatever the tester filter says: the
+    # founder has to decide it.
+    pulled = []
+    for g in group_reports(rows, False):
+        if g["question_id"] in pulled_at:
+            g["pulled_at"] = pulled_at.pop(g["question_id"])
+            pulled.append(g)
+    for qid, at in pulled_at.items():  # pulled, but no report row left to show
+        pulled.append({
+            "question_id": qid, "question_text": None, "correct_answer": None,
+            "source_url": None, "language": "?", "count": 0, "players_label": "hráčov",
+            "latest": at, "pulled_at": at, "testers": 0, "reason_list": [],
+            "flags_only": 0, "texts": [], "answers": [],
+        })
+    pulled_ids = {g["question_id"] for g in pulled}
+    groups = [
+        g for g in group_reports(rows, hide_testers) if g["question_id"] not in pulled_ids
+    ]
     return templates.TemplateResponse(request, "reports.html", {
-        "groups": group_reports(rows, hide_testers),
+        "groups": groups,
+        "pulled": pulled,
+        "decided": decided,
         "hide_testers": hide_testers,
         "active_page": "reports",
     })
+
+
+@router.post("/reports/pulls/{question_id}/{decision}")
+async def decide_pull(
+    question_id: str,
+    decision: str,
+    session: AsyncSession = Depends(get_session),
+):
+    """Founder's decision on a pulled question: return it to draws or retire
+    it. Only a row still `pulled` changes, so a second click is a no-op."""
+    status = {"return": "returned", "retire": "retired"}.get(decision)
+    if status is None:
+        raise HTTPException(status_code=404)
+    await session.execute(_DECIDE_SQL, {"status": status, "qid": question_id})
+    await session.commit()
+    return RedirectResponse(url="/web/reports", status_code=303)
 
 

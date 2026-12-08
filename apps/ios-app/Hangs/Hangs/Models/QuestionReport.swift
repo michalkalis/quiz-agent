@@ -40,11 +40,15 @@ nonisolated struct PendingQuestionReport: Codable, Equatable, Sendable {
     let reasons: [QuestionReportReason]
     let text: String?
     let screen: QuestionReportScreen
+    /// A guest or host in a game together reports to the room's route: then
+    /// `sessionId` holds the room id. Optional so reports saved by an older
+    /// build still decode (they are quiz reports).
+    var inRoom: Bool?
 
     /// The server caps the text at 500 code points (Python `str` length).
     static let textLimit = 500
 
     func isSameQuestion(as other: PendingQuestionReport) -> Bool {
-        sessionId == other.sessionId && questionId == other.questionId
+        sessionId == other.sessionId && questionId == other.questionId && inRoom == other.inRoom
     }
 }

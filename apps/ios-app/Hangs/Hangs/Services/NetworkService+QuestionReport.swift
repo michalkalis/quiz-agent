@@ -10,8 +10,10 @@ import Foundation
 
 extension NetworkService {
     func reportQuestion(_ report: PendingQuestionReport) async throws -> String {
+        // #255: a game together reports to the room's route (same body and answer).
+        let scope = report.inRoom == true ? "rooms" : "sessions"
         var request = URLRequest(url: baseURL.appendingPathComponent(
-            "/api/v1/sessions/\(report.sessionId)/questions/\(report.questionId)/report"
+            "/api/v1/\(scope)/\(report.sessionId)/questions/\(report.questionId)/report"
         ))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -19,7 +21,7 @@ extension NetworkService {
         // from holding the next ones back.
         request.timeoutInterval = 15
         request.httpBody = try JSONEncoder().encode(QuestionReportBody(report))
-        let data = try await performRequestData(request, endpointPath: "/api/v1/sessions/{id}/questions/{question_id}/report")
+        let data = try await performRequestData(request, endpointPath: "/api/v1/\(scope)/{id}/questions/{question_id}/report")
         return try JSONDecoder().decode(QuestionReportCreated.self, from: data).id
     }
 }

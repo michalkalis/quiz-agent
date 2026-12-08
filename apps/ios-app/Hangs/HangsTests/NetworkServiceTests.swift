@@ -794,6 +794,31 @@ extension NetworkServiceTests {
         #expect(json["text"] == nil, "no note = no text field")
     }
 
+    /// WHY: a guest's report must reach the room route (the quiz route would
+    /// 404 for a guest, who has no session); the body stays the same.
+    @Test("a room report posts to the room's route with the same body")
+    func reportQuestionInRoom() async throws {
+        let service = makeService()
+        let captured = OSAllocatedUnfairLock<URLRequest?>(initialState: nil)
+        StubURLProtocol.handler = { req in
+            captured.withLock { $0 = req }
+            return (.make(status: 200), Data(#"{"id":"r-2"}"#.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        let id = try await service.reportQuestion(PendingQuestionReport(
+            sessionId: "room7", questionId: "q9", reasons: [.unclear], text: nil, screen: .question, inRoom: true
+        ))
+
+        #expect(id == "r-2")
+        let request = try #require(captured.withLock { $0 })
+        #expect(request.url?.path.hasSuffix("/api/v1/rooms/room7/questions/q9/report") == true)
+        let body = try #require(readBody(from: request))
+        let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
+        #expect(json["reasons"] as? [String] == ["unclear"])
+        #expect(json["inRoom"] == nil && json["in_room"] == nil, "routing is not part of the body")
+    }
+
     /// WHY: founder decision 2026-12-03: a report with no reason just flags
     /// the question. The server's `reasons` field is required (PR #1097
     /// allows it empty), so the body must carry `"reasons": []`, never drop it.

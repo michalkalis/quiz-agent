@@ -44,6 +44,8 @@ struct RoomPage {
     var rulesDone: XCUIElement { app.buttons["room.rules.done"] }
     var guestRules: XCUIElement { app.descendants(matching: .any)["room.rules.guest"] }
     var rulesOpen: XCUIElement { app.buttons["room.rules.open"] }
+    /// #255: the ⋯ in the game bar (host and guests).
+    var moreMenu: XCUIElement { app.buttons["room.moreMenu"] }
     /// #256.6a: the lobby's "What we play" row, the picker's "Custom topic for
     /// this group" row, and the order sheet it opens (the Settings entry's ids).
     var contentRow: XCUIElement { app.buttons["room.lobby.content"] }

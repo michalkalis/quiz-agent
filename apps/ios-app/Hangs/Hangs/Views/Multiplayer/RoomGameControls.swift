@@ -10,12 +10,15 @@
 import SwiftUI
 
 /// Every player gets the speaker (reading questions aloud on this phone); the
-/// host also gets pause, which stops the answer time for everyone, and the ⋯
-/// with the game rules. A guest keeps the empty ⋯ slot, so the speaker
+/// host also gets pause, which stops the answer time for everyone. #255:
+/// everyone's ⋯ holds "Report question" (the host's also the game rules). A
+/// guest with no question on screen keeps the empty slot, so the speaker
 /// stays in the pill's place, not at the screen edge.
 struct RoomGameControls: View {
     @ObservedObject var viewModel: RoomViewModel
     let openRules: () -> Void
+    /// #255: nil = no question to report right now.
+    var onReportQuestion: (() -> Void)?
 
     var body: some View {
         HStack(spacing: Theme.Hangs.Spacing.xs) {
@@ -28,7 +31,7 @@ struct RoomGameControls: View {
                 buttonHeight: Metrics.side
             )
             .glassEffect(.regular.interactive(), in: Capsule())
-            if viewModel.isHost {
+            if viewModel.isHost || onReportQuestion != nil {
                 moreMenu
             } else {
                 Color.clear.frame(width: Metrics.side, height: Metrics.side)
@@ -58,13 +61,21 @@ struct RoomGameControls: View {
         return { [viewModel] in Task { await viewModel.togglePause() } }
     }
 
-    /// Solo's ⋯ holds Settings; the host's holds the game rules.
+    /// Solo's ⋯ holds Report and Settings; here Report and (host only) the game rules.
     private var moreMenu: some View {
         Menu {
-            Button(action: openRules) {
-                Label("Game rules", systemImage: "gearshape")
+            if let onReportQuestion {
+                Button(action: onReportQuestion) {
+                    Label("Report question", systemImage: "flag")
+                }
+                .accessibilityIdentifier("report.entry")
             }
-            .accessibilityIdentifier("room.rules.open")
+            if viewModel.isHost {
+                Button(action: openRules) {
+                    Label("Game rules", systemImage: "gearshape")
+                }
+                .accessibilityIdentifier("room.rules.open")
+            }
         } label: {
             HangsNavChipLabel(icon: "ellipsis")
         }

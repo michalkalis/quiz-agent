@@ -280,6 +280,35 @@ final nonisolated class RSRoomTests: XCTestCase {
         RSFlow.assertAlive(app, "RS-52")
     }
 
+    // MARK: RS-54 — A player reports a question in a game together
+
+    // Regression guarded (#255): the ⋯ menu of a game together has "Report
+    // question"; the sheet opens over the live question, Send thanks the
+    // player, and the game is not touched (no pause, same question, answers
+    // still go in).
+    @MainActor
+    func testRS54ReportFromAGameTogether() {
+        let app = RSFlow.launch(["--app-config-multiplayer"])
+        let room = RoomPage(app: app)
+        let report = QuestionReportPage(app: app)
+        hostAGame(room, "RS-54")
+
+        XCTAssertTrue(room.option("b").waitForExistence(timeout: 10), "RS-54: options missing on question 1")
+        XCTAssertTrue(room.moreMenu.waitForExistence(timeout: 5), "RS-54: room.moreMenu missing")
+        room.moreMenu.tap()
+        XCTAssertTrue(report.entry.waitForExistence(timeout: 3), "RS-54: the ⋯ menu has no Report question row")
+        report.entry.tap()
+        XCTAssertTrue(report.sendButton.waitForExistence(timeout: 5), "RS-54: the report sheet did not open")
+        report.sendButton.tap()
+        XCTAssertTrue(report.notice.waitForExistence(timeout: 2), "RS-54: no thank-you after Send")
+        report.waitForSheetToClose(scenario: "RS-54")
+
+        XCTAssertTrue(room.option("b").isHittable, "RS-54: the question changed under the report")
+        room.option("b").tap()
+        XCTAssertTrue(room.revealAnswer.waitForExistence(timeout: 10), "RS-54: the game did not go on after the report")
+        RSFlow.assertAlive(app, "RS-54")
+    }
+
     /// Together tab → Host → name if asked → per-question reveal → Start.
     @MainActor
     private func hostAGame(_ room: RoomPage, _ scenario: String) {

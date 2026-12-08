@@ -23,6 +23,33 @@ struct QuestionReportPresentation: Identifiable {
 
 @MainActor
 extension AppState {
+    /// The same sheet for a game together: the report goes to the room's
+    /// route, and opening it never touches the game. Dictation is blocked
+    /// while the player's own voice answer is being recorded.
+    func makeQuestionReportEntry(for room: RoomViewModel) -> QuestionReportEntry {
+        let outbox = questionReportOutbox
+        let networkService = self.networkService
+        let audioService = self.audioService
+        return QuestionReportEntry { [weak room] questionId, questionText, screen in
+            guard let room, let roomId = room.reportTarget?.roomId else { return nil }
+            let voice = FeedbackVoiceServices(
+                audioService: audioService,
+                isQuizRecording: { [weak room] in room?.voicePhase != .idle },
+                languageCode: room.solo.language
+            )
+            return QuestionReportViewModel(
+                sessionId: roomId,
+                questionId: questionId,
+                questionText: questionText,
+                screen: screen,
+                inRoom: true,
+                networkService: networkService,
+                voice: voice,
+                onSend: { outbox.send($0) }
+            )
+        }
+    }
+
     /// The report sheet for the live quiz: dictation on the SAME audio
     /// services the answers use, Send into the app's one outbox. Only the
     /// quiz's own session can be reported; without one there is no row.

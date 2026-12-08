@@ -92,10 +92,6 @@ Loading…
 про застосунок
 Версія
 Версія
-Покажи вступ знову
-
-Покажи вступ знову
-
 Скинь історію питань
 0
 Скинь історію питань
@@ -155,7 +151,6 @@ packs.adminKeyField
 packs.saveAdminKey
 packs.createPack
 packs.myPacks
-settings.replayOnboarding
 settings.resetHistory
 settings.privacyPolicy
 settings.termsOfUse

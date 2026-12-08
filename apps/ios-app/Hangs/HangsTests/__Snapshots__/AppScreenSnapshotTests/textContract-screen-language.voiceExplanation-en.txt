@@ -1,0 +1,11 @@
+# texts
+setup-voice
+Play by voice
+Trubbo needs the microphone to hear your answers and speech recognition to understand commands.
+Continue
+Not now
+# identifiers
+voiceExplanation.root
+voiceExplanation.note
+voiceExplanation.continue
+voiceExplanation.notNow

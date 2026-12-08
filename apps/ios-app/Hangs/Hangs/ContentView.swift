@@ -32,21 +32,18 @@ struct ContentView: View {
     @State private var room: RoomViewModel?
     /// #257.8: Home's Multiplayer button, nearby notice and sheet.
     @StateObject private var togetherEntry: TogetherEntry
+    /// #257.6: the player has gone past the AI services note on Home (`HomeAIDisclosure`).
+    @State private var aiConsentGiven = AIProcessingConsent.hasConsented()
     /// Shows Multiplayer on Home while the server switch is on.
     @ObservedObject private var appConfig: AppConfigStore
     /// #232: a friend's quiz link waiting to start.
     @ObservedObject private var sharedQuiz: SharedQuizInbox
-    /// #253: the start setup before Home.
-    @ObservedObject private var startSetup: StartSetupGate
-    /// #253: "Multiplayer" in the setup opens the Multiplayer sheet once Home is back.
-    @State private var opensTogetherSheet = false
 
     init(appState: AppState) {
         let quizViewModel = appState.sharedQuizViewModel()
         _viewModel = StateObject(wrappedValue: quizViewModel)
         _appConfig = ObservedObject(wrappedValue: appState.appConfig)
         _sharedQuiz = ObservedObject(wrappedValue: appState.sharedQuizInbox)
-        _startSetup = ObservedObject(wrappedValue: appState.startSetup)
         _togetherEntry = StateObject(wrappedValue: TogetherEntry { appState.makeRoomViewModel(for: quizViewModel) })
         _dailyChallenge = StateObject(wrappedValue: DailyChallengeViewModel(network: appState.networkService))
         var signInPromptAtLaunch: SignInPromptPurchase?
@@ -64,23 +61,20 @@ struct ContentView: View {
     }
 
     var body: some View {
-        Group {
-            // #253 (founder 2026-12-02): the first launch's setup is the
-            // onboarding; the microphone is asked for when it is needed.
-            if startSetup.isPresented {
-                startSetupScreen
-            } else {
-                mainContent
-            }
+        mainContent
+        .onChange(of: viewModel.quizState) { _, state in
+            if state == .startingQuiz { recordAIConsent() }
         }
-        .animation(reduceMotion ? nil : .easeInOut, value: startSetup.isPresented)
+        .onChange(of: room != nil) { _, inGame in
+            if inGame { recordAIConsent() }
+        }
+        // #257.6: no start setup before Home any more; a new player lands on Home.
         // #255: the thank-you after a question report, over whatever screen is up.
         .overlay(alignment: .top) {
             QuestionReportNoticeHost(outbox: appState.questionReportOutbox)
         }
         .onChange(of: scenePhase, initial: true) { _, phase in windowPhaseChanged(phase) }
-        // #232: a friend's link opens over the first launch's setup once the
-        // AI disclosure on its first question was accepted (#240 audit finding 23).
+        // #232: a friend's link starts its quiz once Home is up.
         .onReceive(sharedQuiz.$token) { token in
             // @Published delivers before the new value is stored.
             if token != nil { Task { openPendingSharedQuiz() } }
@@ -93,112 +87,17 @@ struct ContentView: View {
         }
     }
 
-    // MARK: - Start setup (#253)
-
-    private var startSetupScreen: some View {
-        let options = viewModel.startSetupWhoOptions(multiplayerEnabled: appConfig.multiplayerEnabled)
-        return StartSetupView(
-            whoOptions: options,
-            flow: startSetup.isFirstLaunch ? StartSetupFlow() : StartSetupFlow(preselected: startSetupPreselection),
-            isFirstLaunch: startSetup.isFirstLaunch,
-            asksMicrophone: startSetup.asksMicrophone,
-            actions: StartSetupView.Actions(
-                skip: skipStartSetup,
-                finish: finishStartSetup,
-                stepViewed: startSetup.stepViewed,
-                disclosureAccepted: startSetupDisclosureAccepted,
-                requestMicrophone: startSetup.requestMicrophone
-            )
-        )
-        .alert("Don't show this again?", isPresented: neverAgainBinding) {
-            Button("Yes") { answerNeverAgain(true) }
-                .accessibilityIdentifier("setup.neverAgain.yes")
-            Button("Not now", role: .cancel) { answerNeverAgain(false) }
-                .accessibilityIdentifier("setup.neverAgain.notNow")
-        } message: {
-            Text("You can change how you play anytime under How you play.")
-        }
-        // Home is not on screen yet, so the setup asks for the family topics
-        // itself: "With kids" is offered only while there are some.
-        .task(id: startSetupFamilyRequest) {
-            await viewModel.refreshFamilyTopics(enabled: startSetupFamilyRequest.enabled, language: startSetupFamilyRequest.language)
-        }
-    }
-
-    private struct FamilyTopicsRequest: Equatable {
-        let enabled: Bool
-        let language: String
-    }
-
-    private var startSetupFamilyRequest: FamilyTopicsRequest {
-        FamilyTopicsRequest(enabled: appConfig.familyModeEnabled, language: Language.selectable(viewModel.settings.language).id)
-    }
-
-    /// What decides whether the setup may come up now.
-    private var startSetupContext: StartSetupGate.Context {
-        StartSetupGate.Context(
-            opensLink: sharedQuiz.token != nil || appState.roomInvites.invite != nil,
-            isCarPlayActive: viewModel.isCarPlaySceneForeground,
-            isAtRest: isAtRestForSignInPrompt(quizState: viewModel.quizState) && viewModel.quizScreen == .home
-        )
+    /// Starting a quiz or joining a game is "continuing" under the note on Home:
+    /// the consent (#209).
+    private func recordAIConsent() {
+        guard !aiConsentGiven else { return }
+        AIProcessingConsent.record()
+        aiConsentGiven = true
     }
 
     private func windowPhaseChanged(_ phase: ScenePhase) {
-        switch phase {
-        case .active:
-            startSetup.windowBecameActive(startSetupContext)
-            // #255: reports a previous run or a dead network left on the phone.
-            appState.questionReportOutbox.flush()
-        case .background: startSetup.windowEnteredBackground()
-        default: break
-        }
-    }
-
-    /// The setup comes before Home: it ends on Home (or the Multiplayer sheet), never on
-    /// a screen left open before the break.
-    private func finishStartSetup(_ picks: StartSetupFlow.Picks) {
-        let preselected = startSetup.isFirstLaunch ? nil : startSetupPreselection
-        navModel.clearAll()
-        viewModel.applyStartSetup(picks)
-        opensTogetherSheet = picks.who == .multiplayer
-        startSetup.complete(picks, preselected: preselected)
-    }
-
-    /// How the app plays now, before the setup's answers are applied.
-    private var startSetupPreselection: StartSetupFlow.Picks {
-        viewModel.startSetupPreselection(
-            lastWho: startSetup.lastWho,
-            options: viewModel.startSetupWhoOptions(multiplayerEnabled: appConfig.multiplayerEnabled)
-        )
-    }
-
-    /// The disclosure is accepted: a friend's link that waited for it opens.
-    private func startSetupDisclosureAccepted() {
-        startSetup.disclosureAccepted()
-        openPendingSharedQuiz()
-    }
-
-    private var neverAgainBinding: Binding<Bool> {
-        Binding(get: { startSetup.asksNeverAgain }, set: { _ in })
-    }
-
-    /// "Don't show this again?" answered: either way the setup closes on Home.
-    private func answerNeverAgain(_ neverAgain: Bool) {
-        startSetup.answerNeverAgain(neverAgain)
-    }
-
-    /// "Skip" lands where finishing lands, on Home, with the settings as
-    /// they were.
-    private func skipStartSetup(on step: StartSetupFlow.Step) {
-        navModel.clearAll()
-        opensTogetherSheet = false
-        startSetup.skip(on: step)
-    }
-
-    /// "Replay intro" in Settings: the intro is the start setup since #253;
-    /// like every setup it ends on Home.
-    private func replayOnboarding() {
-        startSetup.showAgain()
+        // #255: reports a previous run or a dead network left on the phone.
+        if phase == .active { appState.questionReportOutbox.flush() }
     }
 
     /// Start a quiz that plays the delivered custom pack (#95). Moved here
@@ -288,14 +187,6 @@ struct ContentView: View {
         appConfig.multiplayerEnabled ? togetherEntry : nil
     }
 
-    /// #253: "Multiplayer" in the start setup opens the sheet once Home is back.
-    private func openTogetherAfterSetup() {
-        guard opensTogetherSheet else { return }
-        opensTogetherSheet = false
-        togetherEntry.syncSearch(offered: togetherSync.offered, homeShowing: false)
-        togetherEntry.openSheet(source: .button)
-    }
-
     private func togetherSheetDismissed() {
         if let game = togetherEntry.sheetDismissed(), room == nil { room = game }
     }
@@ -316,7 +207,7 @@ struct ContentView: View {
         TogetherSync(
             offered: TogetherEntry.isOffered(enabled: appConfig.multiplayerEnabled, kidsOn: viewModel.isFamilyModeOn),
             homeShowing: viewModel.quizScreen == .home && viewModel.quizState == .idle && navModel.isHomeOnTop
-                && room == nil && !startSetup.isPresented,
+                && room == nil,
             sheetUp: togetherEntry.isSheetUp,
             hasRoom: togetherEntry.room != nil
         )
@@ -362,7 +253,6 @@ struct ContentView: View {
         // launch, so it opens once the fetch turns the switch on.
         if appConfig.multiplayerHiddenByChannel { return }
         guard room == nil, viewModel.quizScreen == .home, let invite = appState.roomInvites.take() else { return }
-        startSetup.linkOpened()
         openRoom(invite: invite)
     }
 
@@ -374,9 +264,7 @@ struct ContentView: View {
     /// disclosed before first use (#209, #240 audit finding 23).
     private func openPendingSharedQuiz() {
         guard appConfig.sharedQuizEnabled, room == nil, viewModel.quizState == .idle,
-              SharedQuizInbox.mayOpen(isOnboardingShown: startSetup.isFirstLaunch && startSetup.isPresented),
               let token = sharedQuiz.take() else { return }
-        startSetup.linkOpened()
         viewModel.beginSharedQuiz(token: token)
     }
 
@@ -385,7 +273,7 @@ struct ContentView: View {
     private func routeDestination(_ route: AppRoute) -> some View {
         switch route {
         case .settings:
-            SettingsView(viewModel: viewModel, onReplayOnboarding: replayOnboarding)
+            SettingsView(viewModel: viewModel)
         case .myPacks:
             MyPacksView(
                 viewModel: appState.myPacksViewModel,
@@ -425,7 +313,8 @@ struct ContentView: View {
                                 sharedQuiz: sharedQuiz,
                                 onCreatePack: presentOrderFlow,
                                 together: homeTogether,
-                                onOpenSettings: openSettingsFromHome
+                                onOpenSettings: openSettingsFromHome,
+                                showsAIDisclosure: !aiConsentGiven
                             )
                         case .question:
                             QuestionView(viewModel: viewModel, ratingEntry: ratingEntry, reportEntry: reportEntry)
@@ -476,8 +365,11 @@ struct ContentView: View {
         // affect the answer, and the flag must never outlive this view
         // (onDisappear force-resets it).
         .onAppear {
+            // #257.6: a new player lands on Home; the old first-launch setup
+            // marked the onboarding done, now this does (the paste row's
+            // first-launch flag was claimed when `sharedQuizInbox` was built).
+            appState.persistenceStore.completeOnboarding()
             screenAwakeWriter.apply(state: viewModel.quizState, isNarratingRecap: viewModel.isNarratingRecap)
-            openTogetherAfterSetup()
         }
         .onDisappear {
             screenAwakeWriter.reset()

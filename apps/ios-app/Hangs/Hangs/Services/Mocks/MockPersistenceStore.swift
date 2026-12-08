@@ -161,20 +161,6 @@ final class MockPersistenceStore: PersistenceStoreProtocol {
         noAnswerOfferHeardCount += 1
     }
 
-    // MARK: - Start setup (#253)
-
-    var startSetupCompletedAt: Date?
-
-    func setStartSetupCompletedAt(_ date: Date) {
-        startSetupCompletedAt = date
-    }
-
-    var startSetupMemory = StartSetupMemory()
-
-    func setStartSetupMemory(_ memory: StartSetupMemory) {
-        startSetupMemory = memory
-    }
-
     var homeTilesTouched = false
 
     func markHomeTilesTouched() {

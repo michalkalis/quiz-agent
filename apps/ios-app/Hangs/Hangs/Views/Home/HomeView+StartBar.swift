@@ -22,6 +22,7 @@ extension HomeView {
                     .accessibilityIdentifier("home.family.adultAnswers")
             }
             HomeStartRow(together: offersTogether ? together : nil) { startQuizButton }
+            if showsAIDisclosure { HomeAIDisclosure() }
         }
         .animation(reduceMotion ? nil : .snappy(duration: 0.4), value: viewModel.isFamilyModeOn)
         .padding(.horizontal, Theme.Hangs.Spacing.md)

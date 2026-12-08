@@ -88,23 +88,6 @@ final class AppState: ObservableObject {
         analytics: analytics
     )
 
-    /// #253: when the start setup comes before Home. Off in UI tests unless a
-    /// scenario asks for it (`--ui-test-start-setup`), so every other RS run
-    /// lands on Home as before.
-    private(set) lazy var startSetup = StartSetupGate(
-        store: persistenceStore,
-        analytics: analytics,
-        audio: audioService,
-        isEnabled: Self.startSetupEnabled
-    )
-
-    private static var startSetupEnabled: Bool {
-        #if DEBUG
-            if UITestSupport.isUITesting { return CommandLine.arguments.contains("--ui-test-start-setup") }
-        #endif
-        return true
-    }
-
     /// #213.4: the Profile tab, long-lived like the packs list so its cards
     /// stay while a quiz runs and while they refresh.
     private(set) lazy var profileViewModel = ProfileViewModel(service: playerStatsService, analytics: analytics)

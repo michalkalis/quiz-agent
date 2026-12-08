@@ -1,7 +1,7 @@
 # #257 — Úvod ako nastavenie hry a živé hlasové tlačidlá
 
-**Triage:** enhancement · ready-for-human (vzhľad rozhodnutý 2026-12-08, founder ešte nepovedal, kedy sa má stavať)
-**Zdroj:** founder 2026-12-08, štyri stránky `/decide` v session quiz-agent-70 (odpovede z toho istého dňa).
+**Triage:** enhancement · ready-for-human (vzhľad aj Úvod s deťmi a hrou spolu rozhodnuté 2026-12-08, founder ešte nepovedal, kedy sa má stavať)
+**Zdroj:** founder 2026-12-08, šesť stránok `/decide` v session quiz-agent-70 (odpovede z toho istého dňa).
 **Nadväzuje:** #253 (Úvodné nastavenie pred hraním, jednoduchší Úvod: toto ho nahrádza), #122 (spätná väzba na hlasové povely a slovo „štart“), #243 (hlasová navigácia), #254 (vizuálne pravidlá).
 **Živá ukážka schválenej podoby:** [`docs/design/variants/issue-257-living-voice-buttons.html`](../design/variants/issue-257-living-voice-buttons.html) (otvor v prehliadači, reaguje na mikrofón).
 
@@ -17,7 +17,15 @@ Veľké zjednodušenie. Úvod je obrazovka, kde si hráč nastaví hru a spustí
 | Predvolené | „Hlasom“ vypnuté, „Na čas“ zapnuté. |
 | Dlaždice | Animácia, ktorá na ne upozorní. Každá zmena stavu má haptiku a animuje všetko, čo sa mení (aj Štart). |
 | Riadky | Kategória v jednom riadku, Náročnosť v jednom riadku. Hlasitosť sa vysunie pod Náročnosťou, keď je hlas zapnutý. |
-| Skryté nastavenia | Nevýrazné „Všetky nastavenia hry“ rozbalí: počet otázok, čas na otázku, jazyk, kedy ukázať odpovede, S deťmi. Otázky s obrázkami sa nezobrazujú (ešte ich nemáme). |
+| Na čas | Zapnutie zmení dlaždicu a rovnako animovane ako hlasitosť vysunie riadok s časovým limitom na otázku. |
+| Hlasitosť | Mení hlasitosť telefónu, nie len hlas appky. **Neoverené:** iOS ju dovolí meniť len cez vlastný posuvník od Apple, ktorého vzhľad sa dá upraviť len čiastočne; overiť pri stavbe. |
+| Pamätanie | Nastavenia z Úvodu ostávajú z minulého spustenia. Hráči, ktorí už hlas majú zapnutý, ho majú zapnutý ďalej. |
+| S deťmi | Prepínač na Úvode nad výberom kategórie, s obrázkom `setup-kids`. Nie je to dlaždica: je menej dôležitý než „Hlasom“ a „Na čas“. Po zapnutí sa kategória mení na tému a vek, náročnosť a počet otázok miznú (ako dnes). |
+| Multiplayer | Tlačidlo „Multiplayer“ vedľa Štartu (názov vybral founder). Otvorí okno hry spolu: založiť hru alebo sa pridať. |
+| Hra nablízku | Keď je nablízku hra, Úvod to ukáže. Pri viacerých hrách bez mien hostiteľov, len text v zmysle „Nablízku je viac hier“. |
+| Spodná lišta | Dve karty: Hraj a Profil. Karta „Spolu“ zaniká, hra spolu sa otvára z Úvodu. |
+| Tmavý vzhľad | Hlavné tlačidlo je svetlé, orb pod slovom ostáva. |
+| Skryté nastavenia | Nevýrazné „Všetky nastavenia hry“ rozbalí: počet otázok, jazyk, kedy ukázať odpovede. Otázky s obrázkami sa nezobrazujú (ešte ich nemáme). |
 | Úplné nastavenia | Ozubené koliesko vpravo hore ostáva (mikrofón, povely, zvuky, účet…). Okno „Ako hráš“ zaniká. |
 | Povolenia | Zapnutie „Hlasom“ najprv ukáže naše okno s vysvetlením (mikrofón, rozpoznávanie reči), až potom systémové otázky. |
 | Úvodné nastavenie (#253) | Zrušiť celé, nahradí ho nový Úvod. |
@@ -44,23 +52,22 @@ Rozhodnutie z mojej strany (bežná vec vzhľadu): vedľajšie tlačidlo na biel
 
 1. **257.1 Živé tlačidlo** ako spoločný prvok: orb pod slovom, svetlo po slove, plnenie, hlavné a vedľajšie, odtiene, stav „rozpoznané“. Pri obmedzenom pohybe stojí. Hotové, keď ho founder vidí v simulátore vo svetlom aj tmavom vzhľade vedľa živej ukážky.
 2. **257.2 Hra:** nový spodný rad, „Zopakuj“ pri otázke, pás preč, pásik „Vyhodnocujem“, ťuk na „Počúvam“ ukončí nahrávanie, zvýraznenie možnosti, hovorené pokyny a tón. Stavy, ktoré pás hovoril navyše (povely vypnuté, mikrofón zakázaný, „nerozumel som“), musia mať nové miesto.
-3. **257.3 Úvod:** dlaždice, riadky, hlasitosť, skrytá skupina, haptika a animácie, zánik okna „Ako hráš“.
+3. **257.3 Úvod:** dlaždice, riadky, časový limit, hlasitosť, prepínač „S deťmi“, skrytá skupina, haptika a animácie, zánik okna „Ako hráš“.
 4. **257.4 Povolenia** pri zapnutí „Hlasom“: naše okno, potom systém; čo keď hráč odmietne.
 5. **257.5 Hlasový Štart** na Úvode: počúva len pri zapnutom hlase a len kým je Úvod na obrazovke.
 6. **257.6 Zrušenie úvodného nastavenia** z #253, nový hráč ide rovno na Úvod.
 7. **257.7 Vizuálne pravidlá:** výnimka pre hlasové tlačidlá z pravidiel o prechodoch farieb a pulzovaní, zápis do `docs/design/visual-style.md` a katalógu.
+8. **257.8 Multiplayer na Úvode:** tlačidlo vedľa Štartu, okno hry spolu, oznam o hre nablízku, spodná lišta s dvoma kartami, zánik karty „Spolu“. Odkazy a QR kódy na pridanie sa musia fungovať ďalej.
 
-Poradie: 1, potom 2 a 3 (dajú sa robiť vedľa seba), potom 4, 5, 6. Krok 7 spolu s krokom 1. Každý krok má vlastnú analytickú udalosť tam, kde pribúda správanie (zapnutie hlasu, odmietnuté povolenie, hlasový Štart).
+Poradie: 1, potom 2 a 3 (dajú sa robiť vedľa seba), potom 4, 5, 6, 8. Krok 7 spolu s krokom 1. Každý krok má vlastnú analytickú udalosť tam, kde pribúda správanie (zapnutie hlasu, odmietnuté povolenie, hlasový Štart).
 
 Animácie sa dajú spraviť nástrojmi od Apple, bez cudzej knižnice (rešerš 2026-12-08 je v odpovedi session, odkazy na prvej stránke `/decide`).
 
-## Čo treba ešte rozhodnúť s founderom (neblokuje krok 1)
+## Čo treba ešte rozhodnúť s founderom
 
-- Čo viditeľne spraví dlaždica „Na čas“ okrem vlastnej animácie (founder 12-08: „pri rýchlom neviem teraz povedať“).
-- Hlasitosť: je to nová vec. Má meniť len hlas appky, alebo hlasitosť telefónu?
-- Hráči, ktorí už majú hlas zapnutý: nechať im ho, alebo aj im vypnúť podľa nového predvoleného stavu? (Návrh: nechať.)
-- Úvod pri hre s deťmi a pri veľkom písme: dnes majú vlastné rozloženie.
-- Tmavý vzhľad: hlavné tlačidlo je v ňom svetlé, orb treba ukázať aj tam.
+- Hra spolu s deťmi: founder ju chce, o tom, či hneď s novým Úvodom alebo neskôr, rozhodne podľa rozsahu zmien (otázka je na stránke `/decide` z 2026-12-08). Rozsah: server dnes hru spolu s deťmi odmieta (malá zmena), appka potrebuje výber veku a témy pri zakladaní hry, čakáreň bez náročnosti a počtu otázok, dlhšie časy podľa veku a rozhodnutie o poradí a bodoch za rýchlosť. Dovtedy je pri zapnutom „S deťmi“ tlačidlo Multiplayer skryté.
+- Úvod pri veľkom písme: dnes má vlastné rozloženie.
+- Stavať sa začne, až keď to founder povie (12-08: „zatiaľ nie“).
 
 ## Riziká pre hráčov
 

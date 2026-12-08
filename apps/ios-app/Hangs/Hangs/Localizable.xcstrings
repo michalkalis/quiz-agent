@@ -6579,6 +6579,28 @@
         }
       }
     },
+    "Play by voice" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hraj hlasem"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hraj hlasom"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Грай голосом"
+          }
+        }
+      }
+    },
     "Play without voice" : {
       "comment" : "#256: Plus warning button, finish this quiz without voice so no Voice pack credit is spent",
       "localizations" : {
@@ -6760,6 +6782,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Час на запитання"
+          }
+        }
+      }
+    },
+    "Trubbo needs the microphone to hear your answers and speech recognition to understand commands." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trubbo potřebuje mikrofon, aby slyšel tvoje odpovědi, a rozpoznávání řeči, aby rozuměl povelům."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trubbo potrebuje mikrofón, aby počul tvoje odpovede, a rozpoznávanie reči, aby rozumel povelom."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trubbo потребує мікрофон, щоб чути твої відповіді, і розпізнавання мовлення, щоб розуміти команди."
           }
         }
       }

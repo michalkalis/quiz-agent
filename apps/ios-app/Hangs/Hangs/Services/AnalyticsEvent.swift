@@ -129,6 +129,8 @@ enum AnalyticsEvent: Equatable {
     case startSetupAutoShowChanged(enabled: Bool, source: StartSetupAutoShowSource)
     /// #253: the microphone was asked for outside the first launch.
     case micPermissionAsked(source: MicPermissionSource, granted: Bool)
+    /// #257.4: the explanation before the permissions, when "Voice" is turned on at Home.
+    case homeVoiceExplanation(outcome: HomeVoiceExplanationOutcome)
     /// #253 / #257.3: the Home "All quiz settings" disclosure was opened.
     case homePlaySettingsOpened
     /// Batch 2 of the analytics audit: an error screen came up in a round.
@@ -196,6 +198,7 @@ enum AnalyticsEvent: Equatable {
         case .startSetupStepViewed: "start_setup_step_viewed"
         case .startSetupAutoShowChanged: "start_setup_auto_show_changed"
         case .micPermissionAsked: "mic_permission_asked"
+        case .homeVoiceExplanation: "home_voice_explanation"
         case .homePlaySettingsOpened: "home_play_settings_opened"
         case .errorShown: "error_shown"
         case .readAloudFailed: "read_aloud_failed"
@@ -334,6 +337,8 @@ enum AnalyticsEvent: Equatable {
             [("enabled", .bool(enabled)), ("source", .string(source.rawValue))]
         case let .micPermissionAsked(source, granted):
             [("source", .string(source.rawValue)), ("granted", .bool(granted))]
+        case let .homeVoiceExplanation(outcome):
+            [("outcome", .string(outcome.rawValue))]
         case let .errorShown(context, kind, question):
             [("context", .string(context.rawValue)), ("kind", .string(kind.rawValue)), ("question", .int(question))]
         case let .readAloudFailed(target):
@@ -409,6 +414,15 @@ enum AppLaunchKind: String {
 /// to builds before #253 made the start setup the first launch.
 enum VoiceCommandsSource: String {
     case listenBar = "listen_bar"
+    /// #257.4: turning "Voice" on at Home.
+    case homeVoice = "home_voice"
+}
+
+/// #257.4: what the player did with the explanation before the permissions.
+enum HomeVoiceExplanationOutcome: String {
+    case shown
+    case continued
+    case notNow = "not_now"
 }
 
 /// #253: where the microphone was asked for, now that the first launch
@@ -418,6 +432,8 @@ enum MicPermissionSource: String {
     case setup
     /// The first voice quiz, when the setup was skipped or answered "off".
     case quizStart = "quiz_start"
+    /// #257.4: turning "Voice" on at Home.
+    case homeVoice = "home_voice"
 }
 
 /// #253: what turned the start setup's coming by itself on or off.

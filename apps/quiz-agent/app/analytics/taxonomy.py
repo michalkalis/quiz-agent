@@ -310,6 +310,10 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     # #253: the microphone asked for when needed, not on the first launch.
     # source = setup | quiz_start.
     "mic_permission_asked": frozenset({"source", "granted"}),
+    # #257.4: the explanation before the permissions when "Voice" is turned on
+    # at Home; outcome = shown | continued | not_now. (mic_permission_asked and
+    # voice_commands_turned_on carry source = home_voice for the answers.)
+    "home_voice_explanation": frozenset({"outcome"}),
     # #253: the Home "How you play" card opened its sheet.
     "home_play_settings_opened": frozenset(),
     # Analytics audit batch 2 (2026-12-02): failures the player sees.

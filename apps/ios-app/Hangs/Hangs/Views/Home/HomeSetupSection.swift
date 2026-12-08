@@ -19,13 +19,18 @@ struct HomeSetupSection: View {
     @Binding var tilesTouched: Bool
     let openCategories: () -> Void
 
+    /// #257.4: the permission flow behind the Voice tile.
+    @ObservedObject var voicePermission: HomeVoicePermission
+
     @Environment(\.accessibilityReduceMotion) var reduceMotion
+    @Environment(\.openURL) var openURL
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State var showsAllSettings: Bool
 
     /// `startsExpanded`: "All quiz settings" opens with the screen (tests and previews).
     init(viewModel: QuizViewModel, tilesTouched: Binding<Bool>, openCategories: @escaping () -> Void, startsExpanded: Bool = false) {
         self.viewModel = viewModel
+        _voicePermission = ObservedObject(wrappedValue: viewModel.homeVoicePermission)
         _tilesTouched = tilesTouched
         self.openCategories = openCategories
         _showsAllSettings = State(initialValue: startsExpanded)
@@ -34,6 +39,7 @@ struct HomeSetupSection: View {
     var body: some View {
         VStack(spacing: Theme.Hangs.Spacing.sm) {
             tiles
+            voiceNotice
             HangsCard {
                 VStack(spacing: 0) {
                     if viewModel.isFamilyModeAvailable {
@@ -59,6 +65,16 @@ struct HomeSetupSection: View {
         .animation(motion, value: viewModel.homeShowsVolumeRow)
         .animation(motion, value: viewModel.homeShowsClassicRows)
         .animation(motion, value: showsAllSettings)
+        .animation(motion, value: voicePermission.notice)
+        .sheet(isPresented: Binding(
+            get: { voicePermission.isExplaining },
+            set: { if !$0 { voicePermission.declineExplanation() } }
+        )) {
+            VoiceExplanationSheet(
+                onContinue: voicePermission.confirmExplanation,
+                onNotNow: voicePermission.declineExplanation
+            )
+        }
     }
 
     // MARK: Animation
@@ -107,12 +123,6 @@ struct HomeSetupSection: View {
         if viewModel.homeTimedIsSilentShort { return "Short time per question" }
         guard let seconds = viewModel.homeTimeSeconds else { return "No countdown" }
         return "\(seconds) s per question"
-    }
-
-    private func toggleVoice() {
-        tilesTouched = true
-        viewModel.homeTileTouched()
-        change { viewModel.setHomeVoice(!viewModel.isHomeVoiceOn) }
     }
 
     private func toggleTimed() {

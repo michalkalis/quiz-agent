@@ -902,6 +902,9 @@ final class QuizViewModel: ObservableObject {
     /// `makeVoiceCommandCoordinator()` on first touch (the `init` re-publish sink).
     private(set) lazy var voiceCommandCoordinator: VoiceCommandCoordinator = makeVoiceCommandCoordinator()
 
+    /// #257.4: the Home Voice tile's permission flow (`makeHomeVoicePermission`).
+    private(set) lazy var homeVoicePermission: HomeVoicePermission = makeHomeVoicePermission()
+
     /// Timer slice owner (#113 T4): the countdown/pause state + every timer
     /// start/cancel. The façade owns the child, re-publishes its
     /// `objectWillChange`, and re-exposes the slice via the forwarding

@@ -59,6 +59,13 @@ extension QuizViewModel {
     /// round with kids is set by its age and topic.
     var homeShowsClassicRows: Bool { !isFamilyModeOn }
 
+    /// #257.4: asks for the microphone and speech recognition behind the Voice tile.
+    func makeHomeVoicePermission() -> HomeVoicePermission {
+        HomeVoicePermission(audio: audioService, speech: silenceDetectionService) { [weak self] in
+            self?.trackAnalytics($0)
+        }
+    }
+
     /// A tile was touched: the attention animation is spent for good.
     func homeTileTouched() {
         persistenceStore.markHomeTilesTouched()

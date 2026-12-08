@@ -39,7 +39,7 @@ nonisolated struct ComponentSample {
         self.make = { @MainActor in AnyView(make()) }
     }
 
-    static var all: [ComponentSample] { controls + quiz }
+    static var all: [ComponentSample] { controls + quiz + voiceButtons }
 
     /// Long Slovak copy — the language that wraps first.
     static let longSlovak = "Pokračovať bez odpovede a prejsť na ďalšiu otázku"

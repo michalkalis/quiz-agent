@@ -970,6 +970,15 @@ struct SettingsView: View {
                     )
                     .allowsHitTesting(false)
                 }
+                NavigationLink(value: AppRoute.voiceButtonGallery) {
+                    HangsConfigRow(
+                        label: "Voice buttons",
+                        value: "#257",
+                        valueColor: Theme.Hangs.Colors.muted,
+                        action: {}
+                    )
+                    .allowsHitTesting(false)
+                }
             }
         }
     #endif

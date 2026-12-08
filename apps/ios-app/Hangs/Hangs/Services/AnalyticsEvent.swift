@@ -113,20 +113,6 @@ enum AnalyticsEvent: Equatable {
     /// #242: a quiz started with a free rotating extra category selected.
     case extraCategoryQuizStarted(category: String)
     case roomSettingsChanged(setting: RoomSettingKind, value: String, surface: RoomSettingsSurface)
-    /// #253: the start setup came up before Home; `trigger` = first / away / new_day.
-    case startSetupShown(trigger: StartSetupGate.Trigger)
-    /// #253: the start setup finished with the player's picks; `pace` and
-    /// `sound` are left out when the branch skipped them.
-    /// `changed` = an answer differs from the preselected one; left out on
-    /// the first launch, where nothing is preselected.
-    case startSetupCompleted(who: StartSetupFlow.Who, pace: StartSetupFlow.Pace?, sound: StartSetupFlow.Sound?, changed: Bool?)
-    /// #253: "Skip" left the start setup; `step` = the question on screen
-    /// (who / age / pace / sound). The settings stay as they were.
-    case startSetupSkipped(step: StartSetupFlow.Step)
-    /// #253: a question of the start setup came on screen.
-    case startSetupStepViewed(step: StartSetupFlow.Step)
-    /// #253: the setup stopped or started coming by itself.
-    case startSetupAutoShowChanged(enabled: Bool, source: StartSetupAutoShowSource)
     /// #253: the microphone was asked for outside the first launch.
     case micPermissionAsked(source: MicPermissionSource, granted: Bool)
     /// #257.4: the explanation before the permissions, when "Voice" is turned on at Home.
@@ -192,11 +178,6 @@ enum AnalyticsEvent: Equatable {
         case .familyTopicSelected: "family_topic_selected"
         case .familyTopicEmpty: "family_topic_empty"
         case .extraCategoryQuizStarted: "extra_category_quiz_started"
-        case .startSetupShown: "start_setup_shown"
-        case .startSetupCompleted: "start_setup_completed"
-        case .startSetupSkipped: "start_setup_skipped"
-        case .startSetupStepViewed: "start_setup_step_viewed"
-        case .startSetupAutoShowChanged: "start_setup_auto_show_changed"
         case .micPermissionAsked: "mic_permission_asked"
         case .homeVoiceExplanation: "home_voice_explanation"
         case .homePlaySettingsOpened: "home_play_settings_opened"
@@ -322,19 +303,6 @@ enum AnalyticsEvent: Equatable {
             [("category", .string(category))]
         case let .roomSettingsChanged(setting, value, surface):
             [("setting", .string(setting.rawValue)), ("value", .string(value)), ("surface", .string(surface.rawValue))]
-        case let .startSetupShown(trigger):
-            [("trigger", .string(trigger.rawValue))]
-        case let .startSetupCompleted(who, pace, sound, changed):
-            [
-                ("who", .string(who.rawValue)),
-                ("pace", pace.map { .string($0.rawValue) }),
-                ("sound", sound.map { .string($0.rawValue) }),
-                ("changed", changed.map { .bool($0) }),
-            ]
-        case let .startSetupSkipped(step), let .startSetupStepViewed(step):
-            [("step", .string(step.rawValue))]
-        case let .startSetupAutoShowChanged(enabled, source):
-            [("enabled", .bool(enabled)), ("source", .string(source.rawValue))]
         case let .micPermissionAsked(source, granted):
             [("source", .string(source.rawValue)), ("granted", .bool(granted))]
         case let .homeVoiceExplanation(outcome):
@@ -428,18 +396,10 @@ enum HomeVoiceExplanationOutcome: String {
 /// #253: where the microphone was asked for, now that the first launch
 /// does not ask (founder 2026-12-02).
 enum MicPermissionSource: String {
-    /// "Audio mode: on" in the start setup.
-    case setup
     /// The first voice quiz, when the setup was skipped or answered "off".
     case quizStart = "quiz_start"
     /// #257.4: turning "Voice" on at Home.
     case homeVoice = "home_voice"
-}
-
-/// #253: what turned the start setup's coming by itself on or off.
-enum StartSetupAutoShowSource: String {
-    case neverAgain = "never_again"
-    case sameChoices = "same_choices"
 }
 
 /// #237: what iOS answered the speech-recognition request.

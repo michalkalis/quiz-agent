@@ -63,6 +63,9 @@ struct HomeView: View {
     /// Pushes Settings from the gear. Nil in inspector tests and previews,
     /// where the gear does nothing.
     var onOpenSettings: (() -> Void)?
+    /// #257.6: the AI services note under Start, until the player starts a quiz
+    /// (the consent). Off in inspector tests and previews.
+    var showsAIDisclosure = false
 
     var body: some View {
         ScrollView {

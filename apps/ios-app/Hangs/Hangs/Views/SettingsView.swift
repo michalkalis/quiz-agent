@@ -27,12 +27,6 @@ struct SettingsView: View {
     @EnvironmentObject private var navModel: NavigationModel
     @Environment(\.openURL) private var openURL
 
-    /// Called when the user taps "Replay intro". Caller is responsible for
-    /// presenting the intro; this view only fires the callback. Since #253 the
-    /// intro is the start setup (`StartSetupGate.showAgain()`) — must not clear
-    /// `hasCompletedOnboarding` (52.5 founder decision, tested in 52.9 suite).
-    var onReplayOnboarding: (() -> Void)? = nil
-
     // MARK: State
 
     @State private var showResetConfirmation = false
@@ -579,18 +573,6 @@ struct SettingsView: View {
     private var aboutGroup: some View {
         groupSection(label: "about") {
             HangsValueRow(label: "Version", value: appVersion)
-
-            hairline
-
-            HangsConfigRow(
-                label: "Replay intro",
-                value: "",
-                valueColor: Theme.Hangs.Colors.muted,
-                showsChevron: true
-            ) {
-                onReplayOnboarding?()
-            }
-            .accessibilityIdentifier("settings.replayOnboarding")
 
             hairline
 

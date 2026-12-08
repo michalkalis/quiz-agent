@@ -92,10 +92,6 @@ Create a pack
 about
 Version
 Version
-Replay intro
-
-Replay intro
-
 Reset question history
 0
 Reset question history
@@ -155,7 +151,6 @@ packs.adminKeyField
 packs.saveAdminKey
 packs.createPack
 packs.myPacks
-settings.replayOnboarding
 settings.resetHistory
 settings.privacyPolicy
 settings.termsOfUse

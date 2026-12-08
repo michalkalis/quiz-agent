@@ -1,21 +1,22 @@
 # texts
 1/10
 GEOGRAPHY
+Zopakuj otázku
 What is the capital of France?
 Odpovedz
-Napíš
+Ďalšia
 askingQuestion
 Nastavenia
 # identifiers
 question.progress
 question.counter
 question.category
-question.replayGlyph
+question.repeat
 question.replay
 question.text
 question.record
-question.textInputToggle
 question.skip
+question.textInputToggle
 question.state
 question.closeButton
 question.mute

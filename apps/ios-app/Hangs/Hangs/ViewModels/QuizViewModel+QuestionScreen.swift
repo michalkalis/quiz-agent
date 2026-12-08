@@ -110,6 +110,32 @@ extension QuizViewModel {
         return showsSpellingHint ? .spelling : nil
     }
 
+    /// #257.2: what the button for `command` shows. Armed = the command listener
+    /// is live and this phase routes the command (`QuestionListenPhase.commands`).
+    func voiceButtonState(
+        for command: VoiceCommand,
+        phase: QuestionListenPhase?,
+        isDisabled: Bool = false
+    ) -> LivingVoiceButtonState {
+        QuestionVoiceControls.buttonState(
+            for: command,
+            heard: commandHeard,
+            isArmed: commandListenerHint != nil && (phase?.commands.contains(command) ?? false),
+            isDisabled: isDisabled
+        )
+    }
+
+    /// #257.2: the one line the screen keeps near its buttons now that the
+    /// hint bar is gone (commands off, mic refused, "didn't catch that").
+    func questionVoiceNote(phase: QuestionListenPhase?) -> QuestionVoiceNote? {
+        QuestionVoiceNote.current(
+            accessory: phase.flatMap { commandsAccessory(for: $0) },
+            feedback: voiceFeedbackPhase,
+            answerNote: answerBarNote,
+            isRecording: quizState == .recording
+        )
+    }
+
     /// #179 D1: the one state model, asked the same way by both question types.
     func listenPhase(for question: Question) -> QuestionListenPhase? {
         QuestionListenPhase.current(

@@ -42,10 +42,11 @@ final nonisolated class RSMCQTests: XCTestCase {
 
         // The fixture's 1 s answer timer auto-starts recording; no Record tap here.
         question.waitForState("recording", timeout: 10)
-        let caption = question.answerListenBarLabel ?? ""
+        // #257.2: the hint bar ("say 1-4 or the answer") is gone; the pink
+        // Listening button is the sign that the mic is open.
         XCTAssertTrue(
-            caption.lowercased().contains("or the answer"),
-            "\(tag): listen bar reads '\(caption)' — must say the option TEXT is accepted (#171 I3)"
+            question.stopButton.waitForExistence(timeout: 5),
+            "\(tag): the Listening button (question.stop) is missing while the mic is open"
         )
 
         try await client.sendSpokenAnswer(transcript)

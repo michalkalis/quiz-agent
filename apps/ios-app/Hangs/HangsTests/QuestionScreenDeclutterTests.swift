@@ -113,8 +113,10 @@ struct QuestionScreenDeclutterTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar.commands") }
+            // #257.2: no bar; the buttons are lit instead, with or without a countdown.
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
+            let states = try tree.findAll(LivingVoiceButton.self).map { try $0.actualView().state }
+            #expect(states.contains(.listening), "a live command window must light a button: \(states)")
         }
         vm.quizTimersController.cancelThinkingTime()
     }
@@ -181,8 +183,9 @@ struct QuestionScreenDeclutterTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            let bar = try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            #expect(throws: Never.self) { try bar.find(text: "Or spell it: P, A, R, I, S") }
+            // #257.2: the tip is the calm line under the question now (the bar is gone).
+            let note = try tree.find(viewWithAccessibilityIdentifier: "question.voiceNote")
+            #expect(try note.text().string() == "Or spell it: P, A, R, I, S")
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "answer.spellingHint") }
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "question.retryHint") }
         }

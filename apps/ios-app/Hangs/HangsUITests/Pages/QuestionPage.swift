@@ -88,35 +88,13 @@ struct QuestionPage {
         app.buttons["mcq.option.\(key)"]
     }
 
-    /// The docked ANSWER ListenBar (#125 — replaced the old listening pill).
-    /// Queried across element types: the caption is a combined a11y element,
-    /// not a button.
-    ///
-    /// #132 Track B docked the think-phase countdown in the SAME `listen-bar`
-    /// element ("THINK — LISTENING IN N S"), so the identifier alone no longer
-    /// tells "the mic is live" from "the mic is about to go live". Match the
-    /// answer-mode caption instead — it is the only one that opens with
-    /// "Listening…" (command mode reads "LISTENING FOR COMMANDS" / "LISTENING").
-    ///
-    /// Case-INSENSITIVE since #171 Track I: the bar uppercases its caption with
-    /// `.textCase(.uppercase)`, a display modifier that never reaches the a11y
-    /// label, and the MCQ caption's source key is now mixed case ("Listening —
-    /// say A–D or the answer"). Matching the rendered casing made this page
-    /// object silently blind to the MCQ bar.
-    ///
-    /// #185 track F (F2): the answer bar now leads with its STATE —
-    /// "Listening…" until speech is heard, "Hearing you…" after — and the
-    /// instruction follows it. Both mean the mic is live for the answer.
-    /// TF build 90: on the retry after an empty answer it leads with "Didn't
-    /// catch that" instead, the mic open all the same.
+    /// The answer mic is live. #257.2: the hint bar is gone, so the one surface
+    /// that says it is the pink "Listening…" button, `question.stop` (tapping it
+    /// ends the recording). Kept under its old name: RS scenarios read it as
+    /// "the mic is live", not as a bar.
     var answerListenBarExists: Bool {
-        app.descendants(matching: .any).matching(Self.answerListenBarPredicate).count > 0
+        stopButton.exists
     }
-
-    private static let answerListenBarPredicate = NSPredicate(
-        format: "identifier == %@ AND (label BEGINSWITH[c] %@ OR label BEGINSWITH[c] %@ OR label BEGINSWITH[c] %@)",
-        "listen-bar", "listening…", "capturing…", "didn't catch that"
-    )
 
     /// Wait for the question screen to appear (question.text must exist).
     func waitForQuestion(timeout: TimeInterval = 10) {
@@ -151,12 +129,5 @@ struct QuestionPage {
         let expectation = XCTNSPredicateExpectation(predicate: predicate, object: stateLabel)
         let result = XCTWaiter.wait(for: [expectation], timeout: timeout)
         XCTAssertEqual(result, .completed, "QuestionPage: still in '\(state)' after \(timeout)s")
-    }
-
-    /// Label of the ANSWER ListenBar (nil while the bar is absent or in a
-    /// non-answer mode). Same case-insensitive match as `answerListenBarExists`.
-    var answerListenBarLabel: String? {
-        let bar = app.descendants(matching: .any).matching(Self.answerListenBarPredicate).firstMatch
-        return bar.exists ? bar.label : nil
     }
 }

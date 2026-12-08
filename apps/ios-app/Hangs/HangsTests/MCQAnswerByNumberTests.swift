@@ -242,7 +242,7 @@ struct MCQUnmatchedRetryTests {
         #expect(vm.emptyAnswerRetryHintPrompt == nil)
     }
 
-    @Test("voice: on an A–D question the line asks for the letter, on screen too")
+    @Test("voice: on an A–D question the spoken line asks for the letter and the screen says it was missed")
     func voiceUnmatchedOnLetterQuestion() async throws {
         let (vm, silence, network) = makeVM(labels: letterLabels)
         network.submitVoiceAnswerError = NetworkError.answerNotCaptured(code: .mcqUnmatched, heard: "dva")
@@ -255,11 +255,11 @@ struct MCQUnmatchedRetryTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // TF build 90: the open mic's bar says why it opened again and
-            // asks for the letter; there is no free line under the question.
-            let bar = try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            #expect(throws: Never.self) { try bar.find(text: "Didn't catch that") }
-            #expect(throws: Never.self) { try bar.find(text: "Say A–D or the answer") }
+            // #257.2: the bar is gone; the retry line is the one calm note near
+            // the buttons. ("Say A–D" is a plain hint and went with the bar: the
+            // spoken prompt already asked for the letter.)
+            let note = try tree.find(viewWithAccessibilityIdentifier: "question.voiceNote")
+            #expect(try note.text().string() == "Didn't catch that")
         }
     }
 

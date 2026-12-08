@@ -30,16 +30,16 @@ struct ContentView: View {
     @State private var feedbackPresentation: FeedbackPresentation?
     /// #212: the game together on screen, nil when none.
     @State private var room: RoomViewModel?
-    /// #216.2: the Together tab's room until the player hosts or joins.
-    @State private var togetherRoom: RoomViewModel?
-    /// Shows the Together tab while the server switch is on.
+    /// #257.8: Home's Multiplayer button, nearby notice and sheet.
+    @StateObject private var togetherEntry: TogetherEntry
+    /// Shows Multiplayer on Home while the server switch is on.
     @ObservedObject private var appConfig: AppConfigStore
     /// #232: a friend's quiz link waiting to start.
     @ObservedObject private var sharedQuiz: SharedQuizInbox
     /// #253: the start setup before Home.
     @ObservedObject private var startSetup: StartSetupGate
-    /// #253: "Multiplayer" in the setup opens the Together tab once the tabs are back.
-    @State private var opensTogetherTab = false
+    /// #253: "Multiplayer" in the setup opens the Multiplayer sheet once Home is back.
+    @State private var opensTogetherSheet = false
 
     init(appState: AppState) {
         let quizViewModel = appState.sharedQuizViewModel()
@@ -47,6 +47,7 @@ struct ContentView: View {
         _appConfig = ObservedObject(wrappedValue: appState.appConfig)
         _sharedQuiz = ObservedObject(wrappedValue: appState.sharedQuizInbox)
         _startSetup = ObservedObject(wrappedValue: appState.startSetup)
+        _togetherEntry = StateObject(wrappedValue: TogetherEntry { appState.makeRoomViewModel(for: quizViewModel) })
         _dailyChallenge = StateObject(wrappedValue: DailyChallengeViewModel(network: appState.networkService))
         var signInPromptAtLaunch: SignInPromptPurchase?
         #if DEBUG
@@ -153,13 +154,13 @@ struct ContentView: View {
         }
     }
 
-    /// The setup comes before Home: it ends on Home (or Together), never on
+    /// The setup comes before Home: it ends on Home (or the Multiplayer sheet), never on
     /// a screen left open before the break.
     private func finishStartSetup(_ picks: StartSetupFlow.Picks) {
         let preselected = startSetup.isFirstLaunch ? nil : startSetupPreselection
         navModel.clearAll()
         viewModel.applyStartSetup(picks)
-        opensTogetherTab = picks.who == .multiplayer
+        opensTogetherSheet = picks.who == .multiplayer
         startSetup.complete(picks, preselected: preselected)
     }
 
@@ -190,7 +191,7 @@ struct ContentView: View {
     /// they were.
     private func skipStartSetup(on step: StartSetupFlow.Step) {
         navModel.clearAll()
-        opensTogetherTab = false
+        opensTogetherSheet = false
         startSetup.skip(on: step)
     }
 
@@ -271,29 +272,54 @@ struct ContentView: View {
     private func openRoom(invite: RoomInvite?) {
         guard room == nil else { return }
         let game = appState.makeRoomViewModel(for: viewModel)
-        room = game
-        // A join link over the Together tab: its search stops under the game.
-        togetherRoom = nil
+        // A join link over the Multiplayer sheet: the sheet goes first.
+        presentGame(game)
         if let invite { Task { await game.join(invite) } }
     }
 
-    /// #216.2: the player hosted or joined on the Together tab; the game takes
-    /// the full screen and the tab starts over when it closes.
-    private func openTogetherGame(_ game: RoomViewModel) {
+    /// #257.8: the player hosted or joined in the Multiplayer sheet (or a link
+    /// opened a game); the game takes the full screen once the sheet is gone.
+    private func presentGame(_ game: RoomViewModel) {
         guard room == nil else { return }
-        room = game
-        togetherRoom = nil
+        room = togetherEntry.gameOpened(game)
     }
 
-    /// A fresh room each time the Together tab shows, so a game always uses
-    /// the solo settings of that moment.
-    private func freshTogetherRoom() {
-        togetherRoom = appState.makeRoomViewModel(for: viewModel)
+    private var homeTogether: TogetherEntry? {
+        appConfig.multiplayerEnabled ? togetherEntry : nil
+    }
+
+    /// #253: "Multiplayer" in the start setup opens the sheet once Home is back.
+    private func openTogetherAfterSetup() {
+        guard opensTogetherSheet else { return }
+        opensTogetherSheet = false
+        togetherEntry.syncSearch(offered: togetherSync.offered, homeShowing: false)
+        togetherEntry.openSheet(source: .button)
+    }
+
+    private func togetherSheetDismissed() {
+        if let game = togetherEntry.sheetDismissed(), room == nil { room = game }
     }
 
     private func roomClosed() {
-        if navModel.selectedTab == .together { freshTogetherRoom() }
         offerPendingSignInPrompt()
+    }
+
+    /// What decides whether Home searches for games nearby (and shows Multiplayer).
+    struct TogetherSync: Equatable {
+        let offered: Bool
+        let homeShowing: Bool
+        let sheetUp: Bool
+        let hasRoom: Bool
+    }
+
+    private var togetherSync: TogetherSync {
+        TogetherSync(
+            offered: TogetherEntry.isOffered(enabled: appConfig.multiplayerEnabled, kidsOn: viewModel.isFamilyModeOn),
+            homeShowing: viewModel.quizScreen == .home && viewModel.quizState == .idle && navModel.isHomeOnTop
+                && room == nil && !startSetup.isPresented,
+            sheetUp: togetherEntry.isSheetUp,
+            hasRoom: togetherEntry.room != nil
+        )
     }
 
     /// #217.4: the sign-in prompt never covers another screen; it shows once
@@ -381,11 +407,10 @@ struct ContentView: View {
         }
     }
 
-    @ViewBuilder
-    private var mainContent: some View {
-        // #213.4 (founder 2026-10-28, bar B): Play and Profile; #216.2 (founder
-        // 2026-10-30, variant B) Together between them. The quiz runs on Play
-        // and hides the tab bar, so it keeps the full screen.
+    private var tabs: some View {
+        // #213.4 (founder 2026-10-28, bar B): Play and Profile. #257.8 (founder
+        // 2026-12-08): the game together opens from Home, so no tab of its own.
+        // The quiz runs on Play and hides the tab bar, so it keeps the full screen.
         TabView(selection: $navModel.selectedTab) {
             Tab("Play", systemImage: "play.circle", value: AppTab.play) {
                 NavigationStack(path: $navModel.path) {
@@ -399,6 +424,7 @@ struct ContentView: View {
                                 dailyChallenge: dailyChallenge,
                                 sharedQuiz: sharedQuiz,
                                 onCreatePack: presentOrderFlow,
+                                together: homeTogether,
                                 onOpenSettings: openSettingsFromHome
                             )
                         case .question:
@@ -424,19 +450,6 @@ struct ContentView: View {
             }
             .accessibilityIdentifier("tab.play")
 
-            if appConfig.multiplayerEnabled {
-                Tab("Together", systemImage: "person.2", value: AppTab.together) {
-                    ZStack {
-                        Theme.Hangs.Colors.bg.ignoresSafeArea()
-                        if let togetherRoom {
-                            TogetherTabView(viewModel: togetherRoom, onGameOpened: openTogetherGame)
-                                .id(togetherRoom.id)
-                        }
-                    }
-                }
-                .accessibilityIdentifier("tab.together")
-            }
-
             Tab("Profile", systemImage: "person.crop.circle", value: AppTab.profile) {
                 NavigationStack(path: $navModel.profilePath) {
                     ProfileView(viewModel: appState.profileViewModel, isPlus: viewModel.usageInfo?.isPlus) {
@@ -452,22 +465,19 @@ struct ContentView: View {
         .tabBarMinimizeBehavior(.never)
         .onChange(of: navModel.selectedTab) { _, tab in
             if tab == .profile { appState.profileViewModel.tabOpened() }
-            if tab == .together, room == nil {
-                freshTogetherRoom()
-                togetherRoom?.tabOpened()
-            }
         }
+    }
+
+    @ViewBuilder
+    private var mainContent: some View {
+        tabs
         // #108C: keep the screen awake for the duration of an active quiz —
         // state and (#185 finding 7) recap narration all
         // affect the answer, and the flag must never outlive this view
         // (onDisappear force-resets it).
         .onAppear {
             screenAwakeWriter.apply(state: viewModel.quizState, isNarratingRecap: viewModel.isNarratingRecap)
-            // #253: after the setup, so the tab's own `onChange` builds its room.
-            if opensTogetherTab {
-                opensTogetherTab = false
-                navModel.selectedTab = .together
-            }
+            openTogetherAfterSetup()
         }
         .onDisappear {
             screenAwakeWriter.reset()
@@ -560,6 +570,12 @@ struct ContentView: View {
             FeedbackView(viewModel: presentation.viewModel)
         }
         .fullScreenCover(item: $room, onDismiss: roomClosed, content: roomFlow)
+        .modifier(TogetherSheetModifier(
+            entry: togetherEntry,
+            sync: togetherSync,
+            presentGame: presentGame,
+            sheetDismissed: togetherSheetDismissed
+        ))
         // #212: a join link opens the game once Home is on screen (never over
         // a solo quiz in progress).
         .onReceive(appState.roomInvites.$invite) { invite in

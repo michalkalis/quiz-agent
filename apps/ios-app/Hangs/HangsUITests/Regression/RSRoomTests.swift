@@ -28,7 +28,7 @@ final nonisolated class RSRoomTests: XCTestCase {
         let app = RSFlow.launch(["--app-config-multiplayer"])
         let room = RoomPage(app: app)
 
-        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-28: Together tab missing")
+        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-28: Multiplayer button missing")
         room.togetherButton.tap()
         XCTAssertTrue(room.hostButton.waitForExistence(timeout: 5), "RS-28: Host a game missing")
         room.hostButton.tap()
@@ -72,7 +72,7 @@ final nonisolated class RSRoomTests: XCTestCase {
         XCTAssertTrue(room.playAgainButton.exists, "RS-28: Play again missing for the host")
         XCTAssertTrue(room.shareButton.exists, "RS-28: share missing on the final ranking")
         room.doneButton.tap()
-        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 5), "RS-28: the tab bar did not come back")
+        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 5), "RS-28: Home did not come back")
         RSFlow.assertAlive(app, "RS-28")
     }
 
@@ -87,7 +87,7 @@ final nonisolated class RSRoomTests: XCTestCase {
         let app = RSFlow.launch(["--app-config-multiplayer"])
         let room = RoomPage(app: app)
 
-        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-32: Together tab missing")
+        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-32: Multiplayer button missing")
         room.togetherButton.tap()
         XCTAssertTrue(room.hostButton.waitForExistence(timeout: 5), "RS-32: Host a game missing")
         room.hostButton.tap()
@@ -116,7 +116,7 @@ final nonisolated class RSRoomTests: XCTestCase {
         app.terminate()
         let guestApp = RSFlow.launch(["--app-config-multiplayer"])
         let guest = RoomPage(app: guestApp)
-        XCTAssertTrue(guest.togetherButton.waitForExistence(timeout: 10), "RS-32: Together tab not ready for the guest")
+        XCTAssertTrue(guest.togetherButton.waitForExistence(timeout: 10), "RS-32: Multiplayer button not ready for the guest")
         try await UITestClient().openRoomLink(token: "mock-token")
         XCTAssertTrue(guest.renameCard.waitForExistence(timeout: 10), "RS-32: guest lobby missing after the link")
         XCTAssertTrue(guest.guestRules.waitForExistence(timeout: 5), "RS-32: the host's rules missing for the guest")
@@ -137,7 +137,7 @@ final nonisolated class RSRoomTests: XCTestCase {
         let room = RoomPage(app: app)
         let client = UITestClient()
 
-        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-29: Together tab not ready")
+        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-29: Multiplayer button not ready")
         try await client.openRoomLink(token: "mock-token")
         XCTAssertTrue(room.renameCard.waitForExistence(timeout: 10), "RS-29: guest lobby missing after the link")
 
@@ -187,7 +187,7 @@ final nonisolated class RSRoomTests: XCTestCase {
         let endGame = app.buttons["End game"]
         XCTAssertTrue(endGame.waitForExistence(timeout: 3), "RS-41: no End game confirmation")
         endGame.tap()
-        XCTAssertTrue(room.hostButton.waitForExistence(timeout: 5), "RS-41: not back on the Together tab after ending the game")
+        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 5), "RS-41: not back on Home after ending the game")
         RSFlow.assertAlive(app, "RS-41")
     }
 
@@ -202,7 +202,7 @@ final nonisolated class RSRoomTests: XCTestCase {
         let room = RoomPage(app: app)
         let client = UITestClient()
 
-        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-42: Together tab not ready")
+        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-42: Multiplayer button not ready")
         try await client.openRoomLink(token: "mock-token")
         XCTAssertTrue(room.renameCard.waitForExistence(timeout: 10), "RS-42: guest lobby missing after the link")
         try await client.roomHostStarts()
@@ -231,7 +231,7 @@ final nonisolated class RSRoomTests: XCTestCase {
         let app = RSFlow.launch(["--app-config-multiplayer", "--app-config-shared-quiz"])
         let room = RoomPage(app: app)
 
-        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-50: Together tab missing")
+        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-50: Multiplayer button missing")
         room.togetherButton.tap()
         XCTAssertTrue(room.hostButton.waitForExistence(timeout: 5), "RS-50: Host a game missing")
         room.hostButton.tap()
@@ -309,10 +309,28 @@ final nonisolated class RSRoomTests: XCTestCase {
         RSFlow.assertAlive(app, "RS-54")
     }
 
-    /// Together tab → Host → name if asked → per-question reveal → Start.
+    // MARK: RS-55 — Home says a game is nearby; the notice opens the Multiplayer sheet
+
+    // Regression guarded (#257.8): the "game nearby" line on Home is the only
+    // hint that a friend is hosting. It must show, open the sheet (never a
+    // dead end), and the sheet must close again to Home.
+    @MainActor
+    func testRS55NearbyNoticeOpensTheSheet() {
+        let app = RSFlow.launch(["--app-config-multiplayer", "--ui-test-room-nearby"])
+        let room = RoomPage(app: app)
+        let notice = app.buttons["home.nearbyNotice"]
+        XCTAssertTrue(notice.waitForExistence(timeout: 15), "RS-55: no nearby notice on Home")
+        notice.tap()
+        XCTAssertTrue(room.hostButton.waitForExistence(timeout: 5), "RS-55: the sheet did not open from the notice")
+        room.closeButton.tap()
+        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 5), "RS-55: Home did not come back after closing the sheet")
+        RSFlow.assertAlive(app, "RS-55")
+    }
+
+    /// Home → Multiplayer → Host → name if asked → per-question reveal → Start.
     @MainActor
     private func hostAGame(_ room: RoomPage, _ scenario: String) {
-        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "\(scenario): Together tab missing")
+        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "\(scenario): Multiplayer button missing")
         room.togetherButton.tap()
         XCTAssertTrue(room.hostButton.waitForExistence(timeout: 5), "\(scenario): Host a game missing")
         room.hostButton.tap()

@@ -762,7 +762,7 @@ present; card gone after dismiss. App alive.
 **Hypothesis:** The host's phone drives the game for everyone (read, open,
 next); a stalled step would leave every phone on one question.
 
-**Steps:** launch with `--app-config-multiplayer`; tap the Together tab (`tab.together`),
+**Steps:** launch with `--app-config-multiplayer`; tap Multiplayer on Home (`home.multiplayer`),
 `room.host`; give a name if asked; pick `room.rules.reveal` →
 `room.rules.reveal.question` (#240.9: now also the default);
 `room.start`; tap option B; `room.next`;
@@ -839,7 +839,7 @@ the Profile with Share ready (the picture rendered).
 the group defaults (not the host's solo choices), a change shows at once,
 and a guest sees the host's rules without any control to change them.
 
-**Steps:** launch with `--app-config-multiplayer`; tap the Together tab (`tab.together`),
+**Steps:** launch with `--app-config-multiplayer`; tap Multiplayer on Home (`home.multiplayer`),
 `room.host`; give a name if asked; tap `room.rules.time` →
 `room.rules.time.45`. Relaunch; POST `/room/join?text=mock-token` to the
 test listener.
@@ -935,16 +935,16 @@ type "Paris" and send; wait ≤40 s; POST `/network/condition?text=clear`; tap
 **Type:** XCUITest (`RSNetworkTests`). #235.5; the build-87 bug (PR #799).
 
 **Hypothesis:** a quiz started on a slow server lands on its question even
-when the player walked to the Together tab meanwhile, and ending that quiz
+when the player walked to the Profile tab meanwhile, and ending that quiz
 brings the tab bar back (on build 87 it vanished and the app had to be killed).
 
 **Steps:** launch with `--app-config-multiplayer --ui-test-network slow
 --ui-test-network-delay 3 --ui-test-network-calls startQuiz`; tap
-`home.startQuiz`; tap `tab.together` while `home.cancelStart` shows; wait for
+`home.startQuiz`; tap `tab.profile` while `home.cancelStart` shows; wait for
 the question; X → "End Quiz".
 
 **Asserts:** `question.text` present with the probe at `askingQuestion`;
-after ending, `tab.together` present and hittable. App alive.
+after ending, `tab.profile` present and hittable. App alive.
 
 ---
 
@@ -1010,7 +1010,7 @@ then `?text=clear`; tap option B; `room.close` → "End game".
 
 **Asserts:** `room.connection` appears while offline and `room.close` is
 hittable; `room.connection` gone after the network is back; the reveal
-(`room.reveal.count`) after the answer; back on the Together tab
+(`room.reveal.count`) after the answer; back on Home (`home.multiplayer`)
 (`room.host`) after ending. App alive.
 
 ---
@@ -1180,7 +1180,7 @@ refused; `--ui-test-start-setup-skipped-once` = the last setup was skipped;
 **Steps and asserts:**
 - (a) Classic game → Timed → swipe back (Timed still picked) → Timed → Audio
   off → Home; the card reads "Timed · Audio off".
-- (b) Multiplayer → the Together tab (`room.host`).
+- (b) Multiplayer → the Multiplayer sheet over Home (`room.host`).
 - (c) With kids (`--app-config-family`) → age → pace (founder 2026-12-02:
   kids can play Timed too, with longer limits per age) → swipe back to the
   age (kept) → Timed → Audio off → Home in the family version
@@ -1212,7 +1212,7 @@ leaving the game; closing the order form returns to the picker.
 
 **Preconditions:** `--ui-test --app-config-multiplayer --app-config-shared-quiz`.
 
-**Steps:** Together tab (`tab.together`), `room.host`, name if asked,
+**Steps:** Multiplayer on Home (`home.multiplayer`), `room.host`, name if asked,
 `room.lobby.content`, `room.content.createPack`, `orderPack.close`,
 `room.content.cancel`.
 
@@ -1330,3 +1330,9 @@ then answer `room.option.b`.
 
 **Asserts:** sheet gone and `report.notice` shown after Send; the same question
 is still answerable; the reveal follows. App alive.
+
+## RS-55: Home says a game is nearby; the notice opens the Multiplayer sheet
+
+**Steps:** launch with `--app-config-multiplayer --ui-test-room-nearby`; `home.nearbyNotice`
+appears; tap it; `room.host` shows in the sheet; tap `room.close`; `home.multiplayer`
+is back on Home. App alive. (#257.8)

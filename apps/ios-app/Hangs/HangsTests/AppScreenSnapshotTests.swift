@@ -68,6 +68,8 @@ enum AppScreen: String, CaseIterable {
     case homeFamily46, homeFamily79, homeFamily1012, familyBandSheet
     /// "No sound" (founder 2026-11-22): Home with the switch on, a silent question.
     case homeSilent, questionSilent, questionSilentMCQ
+    /// #257.8: Home with Multiplayer beside Start and the "a game is nearby" notice.
+    case homeMultiplayer
     /// #253: the start setup's three questions (and the sound after "With
     /// kids", one dot fewer), and the Home "How you play" sheet.
     case setupWho, setupPace, setupSound, setupKidsAge, setupKidsPace, setupKidsSound

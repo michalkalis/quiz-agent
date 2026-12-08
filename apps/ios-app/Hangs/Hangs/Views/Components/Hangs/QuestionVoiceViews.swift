@@ -46,7 +46,7 @@ struct QuestionVoiceNoteLine: View {
     var body: some View {
         HStack(spacing: Theme.Hangs.Spacing.xs) {
             text
-                .font(.hangsMono(12, weight: .medium))
+                .font(.hangsMono(QuestionVoiceMetrics.captionSize, weight: .medium))
                 .foregroundStyle(isWarning ? Theme.Hangs.Colors.warning : Theme.Hangs.Colors.muted)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
@@ -106,7 +106,7 @@ struct QuestionVoiceNoteLine: View {
                 if let icon { Image(systemName: icon).accessibilityHidden(true) }
                 Text(title)
             }
-            .font(.hangsBody(14, weight: .semibold))
+            .font(.hangsBody(QuestionVoiceMetrics.noticeSize, weight: .semibold))
             .foregroundStyle(Theme.Hangs.Colors.textOnAction)
             .lineLimit(1)
             .fixedSize()
@@ -144,10 +144,17 @@ struct QuestionCountdownLine: View {
 
     var body: some View {
         Text(verbatim: "\(seconds) s")
-            .font(.hangsMono(13, weight: .semibold).monospacedDigit())
+            .font(.hangsMono(QuestionVoiceMetrics.countdownSize, weight: .semibold).monospacedDigit())
             .foregroundStyle(Theme.Hangs.Colors.muted)
             .frame(maxWidth: .infinity)
             .accessibilityLabel(Text("\(seconds) seconds left"))
             .accessibilityIdentifier("question.countdown")
     }
+}
+
+/// Type sizes of the quiz voice captions, named so the design lint can see them.
+private enum QuestionVoiceMetrics {
+    static let captionSize: CGFloat = 12
+    static let noticeSize: CGFloat = 14
+    static let countdownSize: CGFloat = 13
 }

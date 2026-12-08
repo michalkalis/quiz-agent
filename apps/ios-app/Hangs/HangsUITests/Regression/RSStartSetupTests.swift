@@ -47,10 +47,10 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         RSFlow.assertAlive(app, "RS-49a")
     }
 
-    // MARK: RS-49b — Multiplayer → the Together tab
+    // MARK: RS-49b — Multiplayer → the Multiplayer sheet
 
     // Regression guarded: a game together has its own rules, so "Multiplayer"
-    // ends the setup at once and opens the Together tab, ready to host.
+    // ends the setup at once and opens the Multiplayer sheet over Home, ready to host.
     @MainActor
     func testRS49bMultiplayerOpensTogether() {
         let app = RSFlow.launch(["--ui-test-start-setup", "--ui-test-first-run", "--app-config-multiplayer"])
@@ -58,7 +58,7 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         XCTAssertTrue(setup.root.waitForExistence(timeout: 10), "RS-49b: no start setup at launch")
         setup.answer("who.multiplayer", scenario: "RS-49b")
 
-        XCTAssertTrue(app.buttons["room.host"].waitForExistence(timeout: 10), "RS-49b: Together did not open after Multiplayer")
+        XCTAssertTrue(app.buttons["room.host"].waitForExistence(timeout: 10), "RS-49b: the Multiplayer sheet did not open after the setup")
         RSFlow.assertAlive(app, "RS-49b")
     }
 

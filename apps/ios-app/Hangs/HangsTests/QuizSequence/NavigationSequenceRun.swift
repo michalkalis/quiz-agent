@@ -236,7 +236,6 @@ final class NavigationSequenceRun {
         switch navigation.selectedTab {
         case .play: vm.quizState == .idle || [.completion, .setRecap].contains(vm.quizScreen)
         case .profile: vm.quizState == .idle || vm.quizState == .startingQuiz
-        case .together: false
         }
     }
 

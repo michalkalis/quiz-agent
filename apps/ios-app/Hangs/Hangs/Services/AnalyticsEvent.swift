@@ -52,7 +52,8 @@ enum AnalyticsEvent: Equatable {
     case profileOpened(hasAccount: Bool)
     /// #213.5: the share sheet opened on the recap (#216.3: on its Profile card).
     case recapShared(kind: String)
-    /// #216.2: the Together tab came on screen.
+    /// #216.2: the Together tab came on screen. #257.8: now Home's Multiplayer sheet opened
+    /// (from the button or the nearby-game notice; the backend takes no property here).
     case togetherOpened
     /// #232: the player changed their name in the Profile.
     case playerNameChanged

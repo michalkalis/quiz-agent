@@ -138,13 +138,13 @@ final nonisolated class RSNetworkTests: XCTestCase {
             "--ui-test-network-calls", "startQuiz",
         ])
         let home = HomePage(app: app)
-        let room = RoomPage(app: app)
         home.assertVisible()
-        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-37: Together tab missing")
+        let profile = ProfilePage(app: app)
+        XCTAssertTrue(profile.profileTab.waitForExistence(timeout: 10), "RS-37: Profile tab missing")
 
         home.tapStartQuiz()
         XCTAssertTrue(home.cancelStartButton.waitForExistence(timeout: 3), "RS-37: the start was not in flight")
-        room.togetherButton.tap()
+        profile.profileTab.tap()
 
         let question = QuestionPage(app: app)
         question.waitForQuestion(timeout: 30)
@@ -156,8 +156,8 @@ final nonisolated class RSNetworkTests: XCTestCase {
         XCTAssertTrue(endQuiz.waitForExistence(timeout: 3), "RS-37: the end-quiz confirmation did not appear")
         endQuiz.tap()
 
-        XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 5), "RS-37: the tab bar did not come back after the quiz")
-        XCTAssertTrue(room.togetherButton.isHittable, "RS-37: the tab bar is there but cannot be tapped")
+        XCTAssertTrue(profile.profileTab.waitForExistence(timeout: 5), "RS-37: the tab bar did not come back after the quiz")
+        XCTAssertTrue(profile.profileTab.isHittable, "RS-37: the tab bar is there but cannot be tapped")
         RSFlow.assertAlive(app, "RS-37")
     }
 

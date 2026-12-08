@@ -51,7 +51,7 @@ struct SlowQuizStartTabTests {
         let start = Task { await pipeline.viewModel.startNewQuiz() }
         await pumpUntil({ hold.heldCount == 1 }, "the start never reached the server")
         #expect(pipeline.viewModel.quizState == .startingQuiz)
-        pipeline.navigation.selectedTab = .together
+        pipeline.navigation.selectedTab = .profile
         return (start, hold)
     }
 
@@ -64,7 +64,7 @@ struct SlowQuizStartTabTests {
         await start.value
 
         #expect(pipeline.viewModel.quizState == .askingQuestion)
-        #expect(pipeline.navigation.selectedTab == .play, "the question arrived behind the Together tab")
+        #expect(pipeline.navigation.selectedTab == .play, "the question arrived behind the Profile tab")
     }
 
     @Test("a slow start that fails shows its error screen on Play")
@@ -78,6 +78,6 @@ struct SlowQuizStartTabTests {
         await start.value
 
         #expect(pipeline.viewModel.quizState.label == "error")
-        #expect(pipeline.navigation.selectedTab == .play, "the error screen arrived behind the Together tab")
+        #expect(pipeline.navigation.selectedTab == .play, "the error screen arrived behind the Profile tab")
     }
 }

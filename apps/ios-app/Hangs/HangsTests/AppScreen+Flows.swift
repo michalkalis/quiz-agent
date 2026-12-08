@@ -52,6 +52,8 @@ extension AppScreen {
             await makeFamily()
         case .homeSilent, .questionSilent, .questionSilentMCQ:
             makeSilent()
+        case .homeMultiplayer:
+            await makeHomeMultiplayer()
         case .setupWho, .setupPace, .setupSound, .setupKidsAge, .setupKidsPace, .setupKidsSound,
              .setupReturning, .setupMicNote, .setupMicOff, .microphoneExplanation:
             await makeStartSetup()

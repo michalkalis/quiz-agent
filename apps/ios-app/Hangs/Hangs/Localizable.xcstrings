@@ -16427,6 +16427,29 @@
         }
       }
     },
+    "Repeat" : {
+      "comment" : "Short label of the repeat button at the top right of the question card (#257.2); VoiceOver still says Repeat question",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zopakuj"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zopakuj"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повтори"
+          }
+        }
+      }
+    },
     "Repeat question" : {
       "comment" : "No-answer sheet button (#243.4): closes the sheet and reads the question again, then a fresh think window",
       "localizations" : {

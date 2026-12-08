@@ -450,7 +450,8 @@ struct QuestionView: View {
     private func repeatButton(for question: Question) -> some View {
         let phase = viewModel.listenPhase(for: question)
         return LivingVoiceButton(
-            title: "Repeat question",
+            title: "Repeat",
+            accessibilityTitle: "Repeat question",
             role: .secondary,
             hue: .violet,
             state: viewModel.voiceButtonState(for: .repeatQuestion, phase: phase, isDisabled: !viewModel.canReplayAudio),

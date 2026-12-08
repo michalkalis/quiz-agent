@@ -18,6 +18,8 @@ import SwiftUI
 
 struct LivingVoiceButton: View {
     let title: LocalizedStringKey
+    /// VoiceOver's name when the printed word is a short form of it.
+    var accessibilityTitle: LocalizedStringKey?
     var role: LivingVoiceButtonRole = .primary
     var hue: LivingVoiceButtonHue = .green
     var state: LivingVoiceButtonState = .idle
@@ -74,7 +76,7 @@ struct LivingVoiceButton: View {
                 withAnimation(.spring(duration: 0.3, bounce: 0.3)) { pop = 1 }
             }
         }
-        .accessibilityLabel(Text(title))
+        .accessibilityLabel(Text(accessibilityTitle ?? title))
         // Same words the listening bar spoke for its countdown.
         .accessibilityValue(countdown.map { Text("\($0) seconds left") } ?? Text(verbatim: ""))
     }

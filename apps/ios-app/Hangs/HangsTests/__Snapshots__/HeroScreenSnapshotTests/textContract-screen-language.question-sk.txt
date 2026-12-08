@@ -1,7 +1,7 @@
 # texts
 1/10
 GEOGRAPHY
-Zopakuj otázku
+Zopakuj
 What is the capital of France?
 Odpovedz
 Ďalšia

@@ -626,7 +626,7 @@ struct QuestionReplayGlyphTests {
             let tree = try view.inspect()
             let repeatButton = try tree.find(viewWithAccessibilityIdentifier: "question.repeat")
             #expect(throws: Never.self, "the word, not a glyph: reading it teaches the command") {
-                _ = try repeatButton.find(text: "Repeat question")
+                _ = try repeatButton.find(text: "Repeat")
             }
         }
     }

@@ -107,16 +107,6 @@ extension QuizViewModel {
         showingFamilyBandSheet = false
     }
 
-    /// A tap on the deck's halves (or VoiceOver adjust): the band's next or
-    /// previous topic, one topic per round.
-    func stepFamilyTopic(_ direction: CategoryCycle.Direction) {
-        let topics = familyBandTopics
-        guard !topics.isEmpty, let current = familyTopic,
-              let index = topics.firstIndex(of: current) else { return }
-        let delta = direction == .next ? 1 : -1
-        selectFamilyTopic(topics[(index + delta + topics.count) % topics.count].key)
-    }
-
     /// A topic from the deck or the Téma menu; remembered for its band.
     func selectFamilyTopic(_ key: String) {
         guard let band = familySettings.band, key != familyTopic?.key else { return }

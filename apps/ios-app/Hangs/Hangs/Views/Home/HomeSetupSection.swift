@@ -104,6 +104,7 @@ struct HomeSetupSection: View {
     }
 
     private var timedStatus: LocalizedStringKey {
+        if viewModel.homeTimedIsSilentShort { return "Short time per question" }
         guard let seconds = viewModel.homeTimeSeconds else { return "No countdown" }
         return "\(seconds) s per question"
     }
@@ -157,7 +158,7 @@ struct HomeSetupSection: View {
             divider
             topicMenu
         } else {
-            HangsConfigRow(label: "Category", value: viewModel.settings.categoryDisplayName(extras: viewModel.extraCatalog)) {
+            HangsConfigRow(label: "Category", value: viewModel.settings.homeCategoryValue(extras: viewModel.extraCatalog)) {
                 viewModel.categoryPickerOpened(from: .pill)
                 openCategories()
             }

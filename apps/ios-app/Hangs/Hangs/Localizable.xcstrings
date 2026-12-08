@@ -15978,6 +15978,30 @@
       },
       "comment" : "#232: share this quiz as a link"
     },
+    "Short time per question" : {
+      "comment" : "Home Timed tile status while Voice is off: silent games use short fixed deadlines",
+      "extractionState" : "manual",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krátky čas na otázku"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krátký čas na otázku"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Короткий час на запитання"
+          }
+        }
+      }
+    },
     "Short questions, answer by voice" : {
       "comment" : "#236 family mode „S deťmi“ age sheet: what 7–9 questions look like",
       "localizations" : {

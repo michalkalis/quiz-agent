@@ -58,7 +58,6 @@ private let backendClientEvents: [String: Set<String>] = [
     // #240.9 game together endgame. Added to the server allowlist in its own backend PR.
     "room_closed": ["reason", "players", "questions"],
     "room_ranking_shared": ["role", "players"],
-    "home_category_stepped": ["direction", "input", "to"],
     "home_category_picker_opened": ["source"],
     "result_question_opened": ["kind", "verdict"],
     "quick_game_changed": ["enabled"],
@@ -133,7 +132,6 @@ private let everyEvent: [AnalyticsEvent] = [
     .roomGuestReadAloud(on: true, via: "link", sameNetwork: "false"),
     .roomClosed(reason: .finished, players: 3, questions: 10),
     .roomRankingShared(role: "host", players: 3),
-    .homeCategoryStepped(direction: .next, input: .tap, to: "history"),
     .homeCategoryPickerOpened(source: .deckButton),
     .resultQuestionOpened(kind: .mcq, verdict: .correct),
     .quickGameChanged(enabled: true),

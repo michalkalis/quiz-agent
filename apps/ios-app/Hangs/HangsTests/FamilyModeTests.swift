@@ -177,7 +177,7 @@ struct FamilyModeHomeStateTests {
         await vm.refreshFamilyTopics(enabled: true, language: "sk")
         vm.setFamilyMode(true)
         vm.selectFamilyBand(.kids7to9)
-        vm.stepFamilyTopic(.next)
+        vm.selectFamilyTopic("family-minecraft")
         vm.selectFamilyBand(.kids4to6)
         vm.selectFamilyTopic("family-your-body")
 
@@ -202,20 +202,6 @@ struct FamilyModeHomeStateTests {
         // An unreadable value never takes the solo settings with it.
         isolated.defaults.set(Data("garbage".utf8), forKey: "family_settings")
         #expect(isolated.makeStore().loadFamilySettings() == FamilySettings())
-    }
-
-    @Test("The deck steps one topic per tap and wraps, with analytics")
-    func deckSteps() async {
-        let analytics = MockAnalyticsClient()
-        let (vm, _) = makeFamilyViewModel(analytics: analytics)
-        await vm.refreshFamilyTopics(enabled: true, language: "sk")
-        vm.selectFamilyBand(.kids10to12)
-
-        vm.stepFamilyTopic(.next)
-        #expect(vm.familyTopic?.key == "family-spies-and-codes")
-        vm.stepFamilyTopic(.next)
-        #expect(vm.familyTopic?.key == "family-harry-potter")
-        #expect(analytics.events.last == .familyTopicSelected(band: .kids10to12, topic: "family-harry-potter"))
     }
 }
 

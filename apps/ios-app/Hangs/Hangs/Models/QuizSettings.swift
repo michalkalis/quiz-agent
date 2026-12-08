@@ -449,6 +449,20 @@ struct QuizSettings: Codable, Equatable, Sendable {
         }
     }
 
+    /// #257.3: Home's category row names what is selected: one or two names,
+    /// then "+N" for the rest ("General, Film +2"); empty = "All Categories".
+    func homeCategoryValue(extras: [ExtraCategory] = []) -> String {
+        guard categories.count > 1 else { return categoryDisplayName(extras: extras) }
+        let names = categories.prefix(2).map { id in
+            var single = self
+            single.categories = [id]
+            return single.categoryDisplayName(extras: extras)
+        }
+        let joined = names.joined(separator: ", ")
+        let rest = categories.count - names.count
+        return rest > 0 ? "\(joined) +\(rest)" : joined
+    }
+
     /// A saved extra with no remembered name reads as "All categories", never "Unknown" (#242).
     private var allCategoriesDisplayName: String {
         Config.categoryOptions.first { $0.id == nil }?.display ?? ""

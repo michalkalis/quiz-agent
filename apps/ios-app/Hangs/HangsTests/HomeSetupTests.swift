@@ -164,6 +164,7 @@ struct HomeSetupBehaviourTests {
         let vm = makeViewModel(store: store)
         await vm.refreshFamilyTopics(enabled: true, language: "sk")
         vm.settings.quickGame = true
+        vm.settings.silentMode = false
         // Home asks the server's switch for the topics, so it needs the family config on.
         let config = AppConfigStore(
             fetch: { RemoteAppConfig(minVersionAppStore: nil, minVersionTestflight: nil, ordersEnabled: true, notice: nil, familyModeEnabled: true) },
@@ -176,6 +177,63 @@ struct HomeSetupBehaviourTests {
         let found = try await ids(HomeView(viewModel: vm, appConfig: config))
         #expect(found.isSuperset(of: ["home.kids", "home.band.menu", "home.topic.menu", "home.time"]))
         #expect(found.isDisjoint(with: ["home-categories-menu", "home.difficulty"]))
+    }
+
+    // WHY: the founder saw no kids row on the default Home. The row must show
+    // whenever the family topics are listed (server flag on), with kids OFF
+    // too: it is the switch that turns kids on.
+    @Test("the With kids switch is on Home while kids is off, once the family topics are listed")
+    func kidsSwitchVisibleWhenOff() async throws {
+        let vm = makeViewModel()
+        #expect(!vm.isFamilyModeAvailable)
+        let hidden = try await ids(HomeSetupSection(viewModel: vm, tilesTouched: .constant(true), openCategories: {}))
+        #expect(!hidden.contains("home.kids"), "no family topics (flag off) = no switch")
+
+        await vm.refreshFamilyTopics(enabled: true, language: "sk")
+        #expect(!vm.isFamilyModeOn)
+        let shown = try await ids(HomeSetupSection(viewModel: vm, tilesTouched: .constant(true), openCategories: {}))
+        #expect(shown.contains("home.kids"), "the switch shows with kids off")
+        #expect(shown.contains("home-categories-menu") && shown.contains("home.difficulty"), "kids off = the classic rows")
+    }
+
+    // WHY: a silent timed game runs on its own fixed deadlines, so a seconds
+    // preset would promise something that does not apply.
+    @Test("Timed with Voice off hides the seconds row and the tile shows no number")
+    func silentTimedHasNoSeconds() async throws {
+        let vm = makeViewModel()
+        vm.settings.quickGame = true
+        vm.settings.silentMode = true
+        vm.settings.thinkingTime = 20
+        #expect(!vm.homeShowsTimeRow)
+        #expect(vm.homeTimeSeconds == nil)
+        #expect(vm.homeTimedIsSilentShort)
+        let silent = try await ids(HomeSetupSection(viewModel: vm, tilesTouched: .constant(true), openCategories: {}))
+        #expect(!silent.contains("home.time"))
+
+        vm.settings.silentMode = false
+        #expect(vm.homeShowsTimeRow)
+        #expect(vm.homeTimeSeconds == 20)
+        #expect(!vm.homeTimedIsSilentShort)
+        let voiced = try await ids(HomeSetupSection(viewModel: vm, tilesTouched: .constant(true), openCategories: {}))
+        #expect(voiced.contains("home.time"))
+
+        vm.settings.quickGame = false
+        #expect(!vm.homeTimedIsSilentShort && vm.homeTimeSeconds == nil)
+    }
+
+    // WHY: "3 selected" told nothing; the row names the picks.
+    @Test("the category row names the first two picks, then +N")
+    func categoryRowNames() {
+        var s = QuizSettings.default
+        s.categories = []
+        #expect(s.homeCategoryValue() == s.categoryDisplayName())
+        s.categories = ["history"]
+        #expect(s.homeCategoryValue() == s.categoryDisplayName())
+        func name(_ id: String) -> String { var t = s; t.categories = [id]; return t.categoryDisplayName() }
+        s.categories = ["history", "sports"]
+        #expect(s.homeCategoryValue() == "\(name("history")), \(name("sports"))")
+        s.categories = ["history", "sports", "geography-world", "entertainment"]
+        #expect(s.homeCategoryValue() == "\(name("history")), \(name("sports")) +2")
     }
 
     @Test("the With kids switch asks the age first when none is saved")

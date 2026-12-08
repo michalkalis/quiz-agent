@@ -364,6 +364,30 @@
         }
       }
     },
+    "%lld s per question" : {
+      "comment" : "Home Timed tile, on: status line; placeholder is the seconds",
+      "extractionState" : "manual",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s na otázku"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s na otázku"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld с на запитання"
+          }
+        }
+      }
+    },
     "%lld SKIPPED" : {
       "comment" : "Recap hero chip: number of skipped questions (#132 E)",
       "localizations" : {
@@ -2963,6 +2987,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Від 7 до 9 років"
+          }
+        }
+      }
+    },
+    "All game settings" : {
+      "comment" : "Home: low-key disclosure that opens question count, language and when to show answers",
+      "extractionState" : "manual",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetky nastavenia hry"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všechna nastavení hry"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усі налаштування гри"
           }
         }
       }
@@ -6345,6 +6393,30 @@
         }
       }
     },
+    "Listens for commands" : {
+      "comment" : "Home Voice tile, on: status line",
+      "extractionState" : "manual",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počúva povely"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslouchá povely"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слухає команди"
+          }
+        }
+      }
+    },
     "More voice" : {
       "comment" : "#256: button under the voice limit notice; opens the offer (Trubbo Plus and the Voice pack)",
       "localizations" : {
@@ -6364,6 +6436,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Більше голосу"
+          }
+        }
+      }
+    },
+    "No countdown" : {
+      "comment" : "Home Timed tile, off: status line",
+      "extractionState" : "manual",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez odpočtu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez odpočtu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без відліку"
           }
         }
       }
@@ -6552,6 +6648,30 @@
         }
       }
     },
+    "Time per question" : {
+      "comment" : "Home row: the countdown per question while Timed is on",
+      "extractionState" : "manual",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čas na otázku"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čas na otázku"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Час на запитання"
+          }
+        }
+      }
+    },
     "Trubbo Plus · %lld voice answers" : {
       "comment" : "Settings subscription row value on the voice-only limit: Trubbo Plus with voice answers left this month",
       "localizations" : {
@@ -6665,6 +6785,30 @@
         }
       }
     },
+    "Voice" : {
+      "comment" : "Home tile: the quiz speaks and listens for voice commands (title)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasom"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasem"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосом"
+          }
+        }
+      }
+    },
     "Voice answers for this month are used up" : {
       "comment" : "Plan card on the voice-only limit: no voice answers left this month",
       "localizations" : {
@@ -6711,6 +6855,30 @@
         }
       }
     },
+    "Volume" : {
+      "comment" : "Home row: the phone's volume while Voice is on",
+      "extractionState" : "manual",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasitosť"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasitost"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гучність"
+          }
+        }
+      }
+    },
     "We added 100 voice answers for you." : {
       "comment" : "#256 voice-only limit: paywall confirmation after buying the Voice pack",
       "localizations" : {
@@ -6730,6 +6898,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ми додали тобі 100 голосових відповідей."
+          }
+        }
+      }
+    },
+    "You play by tapping" : {
+      "comment" : "Home Voice tile, off: status line",
+      "extractionState" : "manual",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ovládaš ťuknutím"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ovládáš ťuknutím"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Керуєш дотиком"
           }
         }
       }

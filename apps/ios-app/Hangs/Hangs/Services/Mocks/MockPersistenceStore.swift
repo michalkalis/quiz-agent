@@ -174,5 +174,11 @@ final class MockPersistenceStore: PersistenceStoreProtocol {
     func setStartSetupMemory(_ memory: StartSetupMemory) {
         startSetupMemory = memory
     }
+
+    var homeTilesTouched = false
+
+    func markHomeTilesTouched() {
+        homeTilesTouched = true
+    }
 }
 #endif

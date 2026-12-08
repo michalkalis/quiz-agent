@@ -144,6 +144,14 @@ protocol PersistenceStoreProtocol: Sendable {
     var startSetupMemory: StartSetupMemory { get }
 
     func setStartSetupMemory(_ memory: StartSetupMemory)
+
+    // MARK: - Home tiles (#257.3)
+
+    /// Whether the player has touched a Home tile (Voice, Timed) yet; until
+    /// then the tiles draw attention to themselves.
+    var homeTilesTouched: Bool { get }
+
+    func markHomeTilesTouched()
 }
 
 /// Unified UserDefaults-based persistence storage.
@@ -175,6 +183,7 @@ final class PersistenceStore: PersistenceStoreProtocol {
     private let noAnswerOfferCountKey = "no_answer_offer_heard_count"
     private let startSetupCompletedKey = "start_setup_completed_at"
     private let startSetupMemoryKey = "start_setup_memory"
+    private let homeTilesTouchedKey = "home_tiles_touched_257"
 
     /// How many library question ids the history keeps (#200, founder
     /// 2026-10-12). Only an exclusion list: older ids may come back, which is
@@ -493,5 +502,13 @@ final class PersistenceStore: PersistenceStoreProtocol {
     func setStartSetupMemory(_ memory: StartSetupMemory) {
         // A struct of plain values always encodes.
         userDefaults.set(try? JSONEncoder().encode(memory), forKey: startSetupMemoryKey)
+    }
+
+    // MARK: - Home tiles (#257.3)
+
+    var homeTilesTouched: Bool { userDefaults.bool(forKey: homeTilesTouchedKey) }
+
+    func markHomeTilesTouched() {
+        userDefaults.set(true, forKey: homeTilesTouchedKey)
     }
 }

@@ -1,47 +1,42 @@
 # texts
+setup-voice
+Hlasem
+Poslouchá povely
+setup-timed
+Na čas
+Bez odpočtu
+Kategorie
+All Categories
+Kategorie
+All Categories
+Obtížnost
+Easy
+Medium
+Hard
+Random
+Obtížnost
+Obtížnost
+Easy
+Medium
+Hard
+Random
+Obtížnost
+Hlasitost
+Všechna nastavení hry
 denní výzva · 5 otázek
 Hrát
-Kategorie
-Vyber více
-All Categories
-8 otázek
-All Categories
-Science & Nature
-8 otázek
-Science & Nature
-History
-8 otázek
-History
-Geography
-8 otázek
-Geography
-Movies & Music
-8 otázek
-Movies & Music
-Sports
-8 otázek
-Sports
-Food & Drink
-8 otázek
-Food & Drink
-Pop Culture
-8 otázek
-Pop Culture
-Jak hraješ
-Slovenčina · Náhodná obtížnost
-V klidu · Audio zapnuté · 8 otázek
 trubbo
 Nastavení
 Start
 # identifiers
+home.tile.voice
+home.tile.timed
+home-categories-menu
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
 home.daily
 home.daily.play
-home.categories.chooseSeveral
-home.categoryDeck
-home.categoryDeck.previous
-home.categoryDeck.next
-home.playStyle
-home.playStyle.quiz
-home.playStyle.summary
 home.settings
 home.startQuiz

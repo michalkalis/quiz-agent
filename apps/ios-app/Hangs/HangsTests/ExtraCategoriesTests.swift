@@ -100,7 +100,6 @@ struct ExtraCategoriesHomeStateTests {
         let refresh = Task { await vm.refreshExtraCategories(enabled: true, language: "sk") }
         await pumpUntil { hold.heldCount == 1 }
         #expect(vm.extraCatalog.isEmpty)
-        #expect(HomeDeckCard.categories(extras: vm.extraCatalog).count == Config.categoryOptions.count)
         #expect(vm.quizState == .idle)
         hold.release()
         await refresh.value
@@ -141,7 +140,6 @@ struct ExtraCategoriesHomeStateTests {
         let refresh = Task { await vm.refreshExtraCategories(enabled: true, language: "sk") }
         await pumpUntil { hold.heldCount == 1 }
         #expect(vm.settings.categoryDisplayName(extras: vm.extraCatalog) == "Techno a klubová scéna")
-        #expect(HomeDeckCard.categories(extras: vm.extraCatalog).contains { $0.id == "extra-techno" })
         hold.release()
         await refresh.value
     }

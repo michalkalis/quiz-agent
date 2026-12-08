@@ -70,7 +70,7 @@ enum AppScreen: String, CaseIterable {
     case homeSilent, questionSilent, questionSilentMCQ
     /// #253: the start setup's three questions (and the sound after "With
     /// kids", one dot fewer), and the Home "How you play" sheet.
-    case setupWho, setupPace, setupSound, setupKidsAge, setupKidsPace, setupKidsSound, homePlayStyleSheet, homePlayStyleSheetKids
+    case setupWho, setupPace, setupSound, setupKidsAge, setupKidsPace, setupKidsSound
     /// #253 (2026-12-02/03): a returning player's first question with the
     /// last answers picked, "Audio mode: on" picked with the microphone
     /// explanation and "Allow Microphone" before iOS asks, the refused

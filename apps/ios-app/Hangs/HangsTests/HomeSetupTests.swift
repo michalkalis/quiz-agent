@@ -1,0 +1,239 @@
+//
+//  HomeSetupTests.swift
+//  HangsTests
+//
+//  #257.3 (founder 2026-12-08): Home is the game setup screen. Why these
+//  matter:
+//  - a new player starts without voice and with a countdown, but a player
+//    who already had settings must not lose their voice or their pace;
+//  - the tiles are the old "Audio mode" and "Game mode": the same settings,
+//    the same analytics, the same start request;
+//  - the rows follow the tiles (countdown, volume) and the kids switch
+//    (no difficulty or question count with kids), and everything the closed
+//    "How you play" sheet offered is still reachable.
+//
+
+import Clocks
+import Foundation
+@testable import Hangs
+import SwiftUI
+import Testing
+import ViewInspector
+
+@Suite("#257.3 Home setup: defaults and migration")
+@MainActor
+struct HomeSetupDefaultsTests {
+    // WHY: founder 2026-12-08: voice OFF and timed ON for new players.
+    @Test("a fresh install starts with Voice off and Timed on")
+    func freshInstall() {
+        let store = PersistenceStore(userDefaults: UserDefaults(suiteName: "home-setup-\(UUID().uuidString)")!, phoneLanguage: "en")
+        let settings = store.loadSettings()
+        #expect(settings.silentMode, "voice is off for a new player")
+        #expect(settings.quickGame, "the game is timed for a new player")
+    }
+
+    // WHY: a player who has voice on and plays relaxed must find the app as
+    // they left it; the new defaults are for fresh installs only.
+    @Test("a saved blob without the new keys keeps voice on and no countdown")
+    func savedSettingsKeepTheirBehaviour() throws {
+        var old = QuizSettings.default
+        old.silentMode = false
+        old.quickGame = false
+        var json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(old)) as? [String: Any])
+        json.removeValue(forKey: "silentMode")
+        json.removeValue(forKey: "quickGame")
+        let decoded = try JSONDecoder().decode(QuizSettings.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(!decoded.silentMode)
+        #expect(!decoded.quickGame)
+    }
+
+    @Test("what a returning player chose survives the next launch")
+    func choicesPersist() {
+        let defaults = UserDefaults(suiteName: "home-setup-\(UUID().uuidString)")!
+        let store = PersistenceStore(userDefaults: defaults, phoneLanguage: "en")
+        var chosen = store.loadSettings()
+        chosen.silentMode = false
+        chosen.quickGame = false
+        chosen.thinkingTime = 20
+        store.saveSettings(chosen)
+        let relaunched = PersistenceStore(userDefaults: defaults, phoneLanguage: "en").loadSettings()
+        #expect(!relaunched.silentMode)
+        #expect(!relaunched.quickGame)
+        #expect(relaunched.thinkingTime == 20)
+    }
+
+    @Test("the tiles' attention is spent once a tile is touched, for good")
+    func attentionSpent() {
+        let defaults = UserDefaults(suiteName: "home-setup-\(UUID().uuidString)")!
+        let store = PersistenceStore(userDefaults: defaults, phoneLanguage: "en")
+        #expect(!store.homeTilesTouched)
+        store.markHomeTilesTouched()
+        #expect(PersistenceStore(userDefaults: defaults, phoneLanguage: "en").homeTilesTouched)
+    }
+}
+
+@Suite("#257.3 Home setup: tiles and rows")
+@MainActor
+struct HomeSetupBehaviourTests {
+    private func makeViewModel(
+        store: MockPersistenceStore = MockPersistenceStore(),
+        analytics: MockAnalyticsClient = MockAnalyticsClient()
+    ) -> QuizViewModel {
+        QuizViewModel(
+            networkService: Fixtures.makeFullMockNetwork { $0.stubbedFamilyTopics = FamilyModeFixtures.topics },
+            audioService: MockAudioService(),
+            persistenceStore: store,
+            silenceDetectionService: MockSilenceDetectionService(),
+            clock: AnyClock(TestClock()),
+            analytics: analytics
+        )
+    }
+
+    private func ids(_ view: some View) async throws -> Set<String> {
+        var found: Set<String> = []
+        let all = ["home.tile.voice", "home.tile.timed", "home.kids", "home-categories-menu", "home.difficulty", "home.time",
+                   "home.volume", "home.band.menu", "home.topic.menu", "home.allSettings", "home.questions.menu",
+                   "home-language-menu", "home-answer-reveal-menu", "home.startQuiz"]
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            for id in all where (try? tree.find(viewWithAccessibilityIdentifier: id)) != nil { found.insert(id) }
+        }
+        return found
+    }
+
+    // WHY: turning Voice on must behave as the audio mode did: the same setting and the same event.
+    @Test("the Voice tile writes silent mode and reports it as before")
+    func voiceTile() {
+        let analytics = MockAnalyticsClient()
+        let vm = makeViewModel(analytics: analytics)
+        vm.settings.silentMode = true
+        vm.setHomeVoice(true)
+        #expect(!vm.settings.silentMode)
+        vm.setHomeVoice(false)
+        #expect(vm.settings.silentMode)
+        #expect(analytics.events == [.silentModeChanged(enabled: false), .silentModeChanged(enabled: true)])
+    }
+
+    @Test("the Timed tile writes the quick game; a saved \"No limit\" becomes the default countdown")
+    func timedTile() {
+        let analytics = MockAnalyticsClient()
+        let vm = makeViewModel(analytics: analytics)
+        vm.settings.quickGame = false
+        vm.settings.thinkingTime = QuizSettings.unlimitedThinkingTime
+        vm.setHomeTimed(true)
+        #expect(vm.settings.quickGame)
+        #expect(vm.settings.thinkingTime == QuizSettings.defaultThinkingTime, "a countdown cannot be 'no limit'")
+        #expect(vm.homeTimeSeconds == QuizSettings.defaultThinkingTime)
+        vm.setHomeTimed(false)
+        #expect(vm.homeTimeSeconds == nil)
+        #expect(analytics.events == [.quickGameChanged(enabled: true), .quickGameChanged(enabled: false)])
+    }
+
+    @Test("a countdown the player picked is kept when Timed is switched on")
+    func timedKeepsPickedSeconds() {
+        let vm = makeViewModel()
+        vm.settings.quickGame = false
+        vm.settings.thinkingTime = 20
+        vm.setHomeTimed(true)
+        #expect(vm.settings.thinkingTime == 20)
+        #expect(QuizViewModel.homeTimeOptions == [5, 10, 20, 30])
+    }
+
+    // WHY: the rows slide in only for the tile that needs them.
+    @Test("the countdown row follows Timed, the volume row follows Voice")
+    func rowsFollowTiles() async throws {
+        let vm = makeViewModel()
+        vm.settings.quickGame = false
+        vm.settings.silentMode = true
+        let off = try await ids(HomeView(viewModel: vm))
+        #expect(!off.contains("home.time") && !off.contains("home.volume"))
+        #expect(off.isSuperset(of: ["home.tile.voice", "home.tile.timed", "home-categories-menu", "home.difficulty"]))
+
+        vm.settings.quickGame = true
+        vm.settings.silentMode = false
+        let on = try await ids(HomeView(viewModel: vm))
+        #expect(on.contains("home.time") && on.contains("home.volume"))
+    }
+
+    // WHY: with kids the age and the topic set the round; a difficulty row
+    // there would set nothing, but the countdown still applies (founder 2026-12-02).
+    @Test("with kids: age and topic replace category and difficulty; the countdown stays")
+    func kidsRows() async throws {
+        let store = MockPersistenceStore()
+        store.familySettings = FamilySettings(isOn: true, band: .kids7to9)
+        let vm = makeViewModel(store: store)
+        await vm.refreshFamilyTopics(enabled: true, language: "sk")
+        vm.settings.quickGame = true
+        // Home asks the server's switch for the topics, so it needs the family config on.
+        let config = AppConfigStore(
+            fetch: { RemoteAppConfig(minVersionAppStore: nil, minVersionTestflight: nil, ordersEnabled: true, notice: nil, familyModeEnabled: true) },
+            defaults: UserDefaults(suiteName: "home-setup-\(UUID().uuidString)")!,
+            isAppStoreBuild: false,
+            sendsTestFlightChannel: true,
+            storefront: { nil }
+        )
+        await config.refresh()
+        let found = try await ids(HomeView(viewModel: vm, appConfig: config))
+        #expect(found.isSuperset(of: ["home.kids", "home.band.menu", "home.topic.menu", "home.time"]))
+        #expect(found.isDisjoint(with: ["home-categories-menu", "home.difficulty"]))
+    }
+
+    @Test("the With kids switch asks the age first when none is saved")
+    func kidsSwitchAsksAge() async {
+        let analytics = MockAnalyticsClient()
+        let vm = makeViewModel(analytics: analytics)
+        await vm.refreshFamilyTopics(enabled: true, language: "sk")
+        vm.setFamilyMode(true)
+        #expect(vm.showingFamilyBandSheet)
+        #expect(!vm.isFamilyModeOn)
+        vm.selectFamilyBand(.kids7to9)
+        #expect(vm.isFamilyModeOn)
+        #expect(analytics.events.contains(.familyModeChanged(enabled: true)))
+    }
+
+    // WHY: every control of the closed "How you play" sheet is still on Home.
+    @Test("All game settings holds question count, language and when to show answers")
+    func allGameSettings() async throws {
+        let vm = makeViewModel()
+        let closed = HomeSetupSection(viewModel: vm, tilesTouched: .constant(true), openCategories: {})
+        try await ViewHosting.host(closed) {
+            #expect(throws: (any Error).self) { try closed.inspect().find(viewWithAccessibilityIdentifier: "home-language-menu") }
+            #expect(throws: Never.self) { try closed.inspect().find(viewWithAccessibilityIdentifier: "home.allSettings") }
+        }
+        let view = HomeSetupSection(viewModel: vm, tilesTouched: .constant(true), openCategories: {}, startsExpanded: true)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            for id in ["home.questions.menu", "home-language-menu", "home-answer-reveal-menu"] {
+                #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: id) }
+            }
+            try tree.find(viewWithAccessibilityIdentifier: "home.language.en").button().tap()
+            #expect(vm.settings.language == "en")
+            try tree.find(viewWithAccessibilityIdentifier: "home.questions.15").button().tap()
+            #expect(vm.settings.numberOfQuestions == 15)
+            try tree.find(viewWithAccessibilityIdentifier: "home.answerReveal.end_of_set").button().tap()
+            #expect(vm.settings.answerRevealMode == .endOfSet)
+        }
+    }
+
+    @Test("the difficulty row changes the quiz settings")
+    func difficultyRow() async throws {
+        let vm = makeViewModel()
+        vm.settings.difficulty = "random"
+        let view = HomeView(viewModel: vm)
+        try await ViewHosting.host(view) {
+            let picker = try view.inspect().find(viewWithAccessibilityIdentifier: "home.difficulty").picker()
+            try picker.select(value: "hard")
+            #expect(vm.settings.difficulty == "hard")
+        }
+    }
+
+    // WHY: a tile touch ends the attention animation for good.
+    @Test("touching a tile writes the attention flag")
+    func tileTouch() {
+        let store = MockPersistenceStore()
+        let vm = makeViewModel(store: store)
+        #expect(!store.homeTilesTouched)
+        vm.homeTileTouched()
+        #expect(store.homeTilesTouched)
+    }
+}

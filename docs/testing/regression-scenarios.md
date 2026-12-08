@@ -92,9 +92,9 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-42 | `RSRoomTests.testRS42…` | Home button press; the host moves on over the test listener while the guest is away |
 | RS-43 | `RSSharedQuizTests.testRS43…` | slow `startSharedQuiz` so the waiting link's start is seen on Home |
 | RS-45 | `RSPaywallTests.testRS45…` (+ unit `SoloPaceAndRewardTests`) | `--ui-test-quota-mid-round` (the graded answer throws the 429 with a verdict); the timing of the paywall after the round end is unit only |
-| RS-46 | `RSResultTests.testRS46…` | "Fast" picked in the Home "How you play" sheet (`home.playStyle.pace`), so the skip skips the result screen |
+| RS-46 | `RSResultTests.testRS46…` | the Timed tile (`home.tile.timed`) switched on, so the skip skips the result screen |
 | RS-47 | `RSPaywallTests.testRS47…` (+ unit `VoiceAllowanceTests`) | `--ui-test-voice-limit` (every voice upload throws the 429 `voice_limit_reached`) |
-| RS-48 | `RSResultTests.testRS48…` (+ unit `SilentModeTests`) | "Quietly" picked in the Home "How you play" sheet (`home.playStyle.sound`) |
+| RS-48 | `RSResultTests.testRS48…` (+ unit `SilentModeTests`) | the Voice tile (`home.tile.voice`) switched off |
 | RS-49 | `RSStartSetupTests.testRS49…` (+ unit `StartSetupGateTests`, `StartSetupFlowTests`, `StartSetupMicrophoneTests`, `MicPermissionAtFirstQuestionTests`) | `--ui-test-start-setup` (the setup is off in every other scenario) |
 | RS-50 | `RSRoomTests.testRS50…` | `--app-config-multiplayer --app-config-shared-quiz` (the picker's pack section needs both switches) |
 | RS-51 | `RSPaywallTests.testRS51…` (+ unit `VoiceOnlyLimitNoticeTests`) | `--ui-test-voice-only-spent` (/usage on the voice-only limit with 0 voice answers left) |
@@ -1062,7 +1062,7 @@ questions), offers no "Send to a friend" (the server refuses to share a
 round with kids), and Play Again replays the family round.
 
 **Steps:** (a) launch with `--app-config-family --ui-test-family-repeats
---app-config-shared-quiz`; open `home.playStyle`, tap the "With kids" segment of `home.playStyle.who`,
+--app-config-shared-quiz`; tap the "With kids" switch (`home.kids`),
 `family.band.kids_4_6`, `home.startFamily`; tap `mcq.option.a` on each of
 6 questions, continuing from each result; tap `completion.playAgain`.
 (b) launch with `--app-config-family`, pick `family.band.kids_7_9`, skip 10
@@ -1102,7 +1102,7 @@ result screen, so the question screen stays up; the answer field the player
 opened must still close when the next question arrives (founder, TestFlight
 build 90: the field stayed open, Type greyed out).
 
-**Preconditions:** `--ui-test`; "Fast" picked in the Home "How you play" sheet (`home.playStyle.pace`).
+**Preconditions:** `--ui-test`; the Timed tile (`home.tile.timed`) switched on.
 
 **Steps:** start a quiz, tap `question.textInputToggle`, wait for
 `question.textField`, tap `question.skip`.
@@ -1145,7 +1145,7 @@ counts down: the question offers Type (the field and its keyboard wait for
 it, #253.1), the mic never opens by itself, and the typed answer reaches a
 result that offers nothing to hear.
 
-**Preconditions:** `--ui-test`; "Quietly" picked in the Home "How you play" sheet (`home.playStyle.sound`).
+**Preconditions:** `--ui-test`; the Voice tile (`home.tile.voice`) switched off.
 
 **Steps:** start a quiz; wait 5 s on the question; tap
 `question.textInputToggle`, type "Paris" into `question.textField`, tap
@@ -1165,7 +1165,7 @@ the result appears without `result.hearIt`. App alive.
 **Hypothesis:** the setup comes before Home (on the first launch instead of
 the old onboarding), a tap on an answer moves on, a swipe goes back with the
 earlier pick kept, "Skip" and "Next"/"Done" are on every question, and its
-picks reach Home's "How you play" card. iOS asks for the microphone only
+picks reach Home's Voice and Timed tiles. iOS asks for the microphone only
 after the app's own explanation. The timing rules (new day, links, CarPlay,
 back-off after two skips, stop after the same answers twice) are unit tests
 (`StartSetupGateTests`, `StartSetupMicrophoneTests`,
@@ -1194,7 +1194,7 @@ refused; `--ui-test-start-setup-skipped-once` = the last setup was skipped;
   Microphone" → refused: `setup.micOff` and `setup.openSettings`, audio off
   picked, Done → Home "Timed · Audio off".
 - (g) Second skip in a row: native "Don't show this again?" (message: how
-  you play can be changed under How you play) → Yes → Home, setup gone. No
+  you play can be changed with the Home tiles) → Yes → Home, setup gone. No
   switch brings it back (founder 2026-12-03).
 - (h) First launch skipped, then Start: `micExplanation.allow` and
   `micExplanation.note` before iOS asks; Allow → the first question.

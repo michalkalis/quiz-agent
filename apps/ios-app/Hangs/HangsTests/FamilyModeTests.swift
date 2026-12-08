@@ -355,8 +355,8 @@ struct FamilyModeHomeViewTests {
         return found
     }
 
-    // #253: who plays moved from a switch on Home into the "How you play" sheet.
-    @Test("Switch off: Home keeps categories and the How you play card")
+    // #257.3: who plays is the "With kids" switch on Home again, shown only while the mode is offered.
+    @Test("Switch off: Home keeps the category row, the tiles and no kids switch")
     func switchOffHomeUnchanged() async throws {
         let store = MockPersistenceStore()
         store.familySettings = FamilySettings(isOn: true, band: .kids4to6)
@@ -364,7 +364,8 @@ struct FamilyModeHomeViewTests {
         let found = try await ids(HomeView(viewModel: vm, appConfig: appConfig(on: false)))
 
         #expect(!found.contains("home.startFamily"))
-        #expect(found.isSuperset(of: ["home.categories.chooseSeveral", "home.playStyle", "home.startQuiz"]))
+        #expect(!found.contains("home.kids"))
+        #expect(found.isSuperset(of: ["home-categories-menu", "home.tile.voice", "home.tile.timed", "home.difficulty", "home.startQuiz"]))
     }
 
     @Test("Mode on: Vek and Téma rows, Štart s deťmi; difficulty and Choose several gone")
@@ -375,7 +376,7 @@ struct FamilyModeHomeViewTests {
         await vm.refreshFamilyTopics(enabled: true, language: "sk")
         let found = try await ids(HomeView(viewModel: vm, appConfig: appConfig(on: true)))
 
-        #expect(found.isSuperset(of: ["home.band.menu", "home.topic.menu", "home.playStyle", "home.startFamily", "home.family.adultAnswers"]))
-        #expect(found.isDisjoint(with: ["home-difficulty-menu", "home-language-menu", "home-categories-menu", "home.categories.chooseSeveral", "home.startQuiz"]))
+        #expect(found.isSuperset(of: ["home.band.menu", "home.topic.menu", "home.kids", "home.tile.voice", "home.startFamily", "home.family.adultAnswers"]))
+        #expect(found.isDisjoint(with: ["home.difficulty", "home-categories-menu", "home.startQuiz"]))
     }
 }

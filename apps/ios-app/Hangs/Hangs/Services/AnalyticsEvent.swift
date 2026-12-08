@@ -130,7 +130,7 @@ enum AnalyticsEvent: Equatable {
     case startSetupAutoShowChanged(enabled: Bool, source: StartSetupAutoShowSource)
     /// #253: the microphone was asked for outside the first launch.
     case micPermissionAsked(source: MicPermissionSource, granted: Bool)
-    /// #253: the Home "How you play" card opened its sheet.
+    /// #253 / #257.3: the Home "All game settings" disclosure was opened.
     case homePlaySettingsOpened
     /// Batch 2 of the analytics audit: an error screen came up in a round.
     /// `question` = the 1-based question on screen.

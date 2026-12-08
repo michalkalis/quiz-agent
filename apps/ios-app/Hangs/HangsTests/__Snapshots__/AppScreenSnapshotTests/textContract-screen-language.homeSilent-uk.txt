@@ -1,43 +1,36 @@
 # texts
+setup-voice
+Голосом
+Керуєш дотиком
+setup-timed
+На час
+Без відліку
 Категорія
-Вибери кілька
 All Categories
-8 питання
+Категорія
 All Categories
-Science & Nature
-8 питання
-Science & Nature
-History
-8 питання
-History
-Geography
-8 питання
-Geography
-Movies & Music
-8 питання
-Movies & Music
-Sports
-8 питання
-Sports
-Food & Drink
-8 питання
-Food & Drink
-Pop Culture
-8 питання
-Pop Culture
-Як граєш
-English · Випадкова складність
-Без поспіху · Аудіо вимкнено · 8 питання
+Складність
+Easy
+Medium
+Hard
+Random
+Складність
+Складність
+Easy
+Medium
+Hard
+Random
+Складність
+Усі налаштування гри
 trubbo
 Налаштування
 Старт
 # identifiers
-home.categories.chooseSeveral
-home.categoryDeck
-home.categoryDeck.previous
-home.categoryDeck.next
-home.playStyle
-home.playStyle.quiz
-home.playStyle.summary
+home.tile.voice
+home.tile.timed
+home-categories-menu
+home.difficulty
+home.difficulty
+home.allSettings
 home.settings
 home.startQuiz

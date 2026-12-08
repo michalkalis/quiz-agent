@@ -21,7 +21,7 @@ Medium
 Hard
 Random
 Difficulty
-All game settings
+All quiz settings
 trubbo
 Settings
 Start

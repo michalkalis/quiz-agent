@@ -23,7 +23,7 @@ struct HomeSetupSection: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State var showsAllSettings: Bool
 
-    /// `startsExpanded`: "All game settings" opens with the screen (tests and previews).
+    /// `startsExpanded`: "All quiz settings" opens with the screen (tests and previews).
     init(viewModel: QuizViewModel, tilesTouched: Binding<Bool>, openCategories: @escaping () -> Void, startsExpanded: Bool = false) {
         self.viewModel = viewModel
         _tilesTouched = tilesTouched
@@ -178,7 +178,7 @@ struct HomeSetupSection: View {
     private var timeRow: some View {
         segmentedRow(
             label: "Time per question",
-            selection: Binding(get: { viewModel.settings.thinkingTime }, set: { viewModel.settings.thinkingTime = $0 }),
+            selection: Binding(get: { viewModel.timedThinkingSeconds }, set: { viewModel.settings.thinkingTime = $0 }),
             options: QuizViewModel.homeTimeOptions.map { ($0, Self.secondsDisplay($0)) },
             identifier: "home.time"
         )

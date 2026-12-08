@@ -36,7 +36,15 @@ struct HomePage {
         app.descendants(matching: .any)["home.kids"]
     }
 
-    /// Opens "All game settings" (question count, language, when to show answers).
+    /// Flips the switch where the control itself sits (the trailing end of
+    /// the row): the row's centre is its label, and a tap there depends on
+    /// how the runtime hit-tests a Toggle row (red on CI, green locally).
+    func flipKidsSwitch() {
+        if !kidsSwitch.isHittable { app.swipeUp() }
+        kidsSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+    }
+
+    /// Opens "All quiz settings" (question count, language, when to show answers).
     func openAllSettings(scenario: String) {
         let toggle = app.buttons["home.allSettings"]
         if !toggle.isHittable { app.swipeUp() }

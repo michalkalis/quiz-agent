@@ -67,7 +67,7 @@ struct HomeViewInspectorTests {
 
             // #257.3: the tiles, the category row and difficulty are rows on
             // Home; round length, language and answer timing sit behind
-            // "All game settings".
+            // "All quiz settings".
             for id in ["home.tile.voice", "home.tile.timed", "home-categories-menu", "home.difficulty", "home.allSettings"] {
                 #expect(throws: Never.self) {
                     try tree.find(viewWithAccessibilityIdentifier: id)

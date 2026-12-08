@@ -21,7 +21,7 @@ Medium
 Hard
 Random
 Obtížnost
-Všechna nastavení hry
+Všechna nastavení kvízu
 trubbo
 Nastavení
 Start

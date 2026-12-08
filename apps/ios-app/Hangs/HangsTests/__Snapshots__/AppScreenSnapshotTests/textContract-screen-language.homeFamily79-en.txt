@@ -23,7 +23,7 @@ LEGO
 Topic
 LEGO
 Volume
-All game settings
+All quiz settings
 trubbo
 Settings
 You answer, the kids guess along with you.

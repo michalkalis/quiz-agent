@@ -24,19 +24,25 @@ extension QuizViewModel {
         setSilentMode(!on)
     }
 
-    /// "Timed" is the quick game. A saved "No limit" cannot stay with a
-    /// countdown on, so it becomes the default preset.
-    func setHomeTimed(_ on: Bool) {
-        setQuickGame(on)
-        if on, !Self.homeTimeOptions.contains(settings.thinkingTime) {
-            settings.thinkingTime = QuizSettings.defaultThinkingTime
-        }
+    /// The countdown a timed game runs with: the saved preset, or the default
+    /// one while the saved value is "No limit" (-1). A timed game has a
+    /// limit, but the saved "No limit" is left alone so it comes back when
+    /// Timed goes off. The one place the time row, the tile line and the
+    /// game's think window read it.
+    var timedThinkingSeconds: Int {
+        Self.homeTimeOptions.contains(settings.thinkingTime) ? settings.thinkingTime : QuizSettings.defaultThinkingTime
     }
 
-    /// The countdown in seconds while the game is timed with a limit and voice
-    /// is on, else nil. A silent game uses its own fixed deadlines.
+    /// "Timed" is the quick game. It writes nothing else: a saved "No limit"
+    /// stays, and `timedThinkingSeconds` stands in for it while Timed is on.
+    func setHomeTimed(_ on: Bool) {
+        setQuickGame(on)
+    }
+
+    /// The countdown in seconds while the game is timed and voice is on, else
+    /// nil. A silent game uses its own fixed deadlines.
     var homeTimeSeconds: Int? {
-        homeShowsTimeRow && settings.thinkingTime > 0 ? settings.thinkingTime : nil
+        homeShowsTimeRow ? timedThinkingSeconds : nil
     }
 
     /// Home shows the row only while the countdown is on and voice is on: a

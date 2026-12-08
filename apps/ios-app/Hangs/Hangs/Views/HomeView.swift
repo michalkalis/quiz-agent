@@ -26,7 +26,7 @@
 //  Difficulty moved into that sheet too; with kids Vek and Téma stay here.
 //  #257.3 (founder 2026-12-08, live design variant A): Home is the game setup
 //  screen. Two tiles (Voice, Timed), one card of rows (With kids, Category,
-//  Difficulty, Time per question, Volume), "All game settings" in place and
+//  Difficulty, Time per question, Volume), "All quiz settings" in place and
 //  Start as the living voice button. The card deck and the "How you play"
 //  card and sheet are gone.
 //

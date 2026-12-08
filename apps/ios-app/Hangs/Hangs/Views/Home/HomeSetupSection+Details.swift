@@ -4,7 +4,7 @@
 //
 //  #257.3: the rest of the Home setup rows. With kids the category row is the
 //  age and the topic (the menus the "Kvíz | S deťmi" Home had since #236);
-//  under the card the low-key "All game settings" opens in place with what the
+//  under the card the low-key "All quiz settings" opens in place with what the
 //  closed "How you play" sheet held: number of questions, language and when to
 //  show the answers.
 //
@@ -58,7 +58,7 @@ extension HomeSetupSection {
         .accessibilityIdentifier("home.topic.menu")
     }
 
-    // MARK: All game settings
+    // MARK: All quiz settings
 
     var allSettings: some View {
         VStack(spacing: Theme.Hangs.Spacing.sm) {
@@ -67,7 +67,7 @@ extension HomeSetupSection {
                 showsAllSettings.toggle()
             } label: {
                 HStack(spacing: Theme.Hangs.Spacing.xxs) {
-                    Text("All game settings")
+                    Text("All quiz settings")
                     Image(systemName: "chevron.down")
                         .rotationEffect(.degrees(showsAllSettings ? 180 : 0))
                 }

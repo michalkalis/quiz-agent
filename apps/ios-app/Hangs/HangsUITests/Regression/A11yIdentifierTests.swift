@@ -24,11 +24,11 @@ final nonisolated class A11yIdentifierTests: XCTestCase {
         let app = RSFlow.launch()
         let home = HomePage(app: app)
         home.assertVisible()
-        // #257.3: the language lives under "All game settings".
+        // #257.3: the language lives under "All quiz settings".
         home.openAllSettings(scenario: "A11y")
 
         let menu = app.descendants(matching: .any)["home-language-menu"]
-        XCTAssertTrue(menu.waitForExistence(timeout: 5), "home-language-menu missing in All game settings")
+        XCTAssertTrue(menu.waitForExistence(timeout: 5), "home-language-menu missing in All quiz settings")
         menu.tap()
 
         // English is always in the quiz-language catalogue, so its item is

@@ -50,7 +50,7 @@ extension QuizViewModel {
         refreshCommandWindow()
     }
 
-    /// The Home "All game settings" disclosure was opened (#257.3 replaced
+    /// The Home "All quiz settings" disclosure was opened (#257.3 replaced
     /// the "How you play" card; the event keeps its name).
     func playSettingsOpened() {
         trackAnalytics(.homePlaySettingsOpened)

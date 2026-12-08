@@ -22,7 +22,7 @@ Hard
 Random
 Difficulty
 Volume
-All game settings
+All quiz settings
 trubbo
 Settings
 Start

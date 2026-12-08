@@ -114,7 +114,7 @@ struct HomeSetupBehaviourTests {
         #expect(analytics.events == [.silentModeChanged(enabled: false), .silentModeChanged(enabled: true)])
     }
 
-    @Test("the Timed tile writes the quick game; a saved \"No limit\" becomes the default countdown")
+    @Test("the Timed tile writes the quick game and nothing else")
     func timedTile() {
         let analytics = MockAnalyticsClient()
         let vm = makeViewModel(analytics: analytics)
@@ -122,11 +122,54 @@ struct HomeSetupBehaviourTests {
         vm.settings.thinkingTime = QuizSettings.unlimitedThinkingTime
         vm.setHomeTimed(true)
         #expect(vm.settings.quickGame)
-        #expect(vm.settings.thinkingTime == QuizSettings.defaultThinkingTime, "a countdown cannot be 'no limit'")
         #expect(vm.homeTimeSeconds == QuizSettings.defaultThinkingTime)
         vm.setHomeTimed(false)
         #expect(vm.homeTimeSeconds == nil)
         #expect(analytics.events == [.quickGameChanged(enabled: true), .quickGameChanged(enabled: false)])
+    }
+
+    // WHY: a player who chose "No limit" for voice games loses it silently
+    // if a curious tap on Timed rewrites it, and then gets a 10 s auto-mic.
+    @Test("Timed on then off keeps a saved No limit")
+    func timedToggleKeepsNoLimit() {
+        let vm = makeViewModel()
+        vm.settings.quickGame = false
+        vm.settings.thinkingTime = QuizSettings.unlimitedThinkingTime
+        vm.setHomeTimed(true)
+        vm.setHomeTimed(false)
+        #expect(vm.settings.thinkingTime == QuizSettings.unlimitedThinkingTime)
+    }
+
+    // WHY: with Timed on, the time row must show a selected preset and the
+    // tile must name a number, never "No countdown", even when the saved
+    // value is No limit (old sheet, Settings > Thinking time).
+    @Test("Timed on with a saved No limit selects the default preset and the tile names it")
+    func timedWithNoLimitShowsDefault() async throws {
+        let vm = makeViewModel()
+        vm.settings.quickGame = true
+        vm.settings.silentMode = false
+        vm.settings.thinkingTime = QuizSettings.unlimitedThinkingTime
+        #expect(vm.timedThinkingSeconds == QuizSettings.defaultThinkingTime)
+        #expect(vm.homeTimeSeconds == QuizSettings.defaultThinkingTime)
+        #expect(QuizViewModel.homeTimeOptions.contains(vm.timedThinkingSeconds), "the row has a selected segment")
+        #expect(vm.settings.thinkingTime == QuizSettings.unlimitedThinkingTime, "the saved value is untouched")
+        let view = HomeView(viewModel: vm)
+        var sawNoCountdown = true
+        try await ViewHosting.host(view) {
+            sawNoCountdown = (try? view.inspect().find(text: "No countdown")) != nil
+        }
+        #expect(!sawNoCountdown, "the Timed tile never reads No countdown while Timed is on")
+    }
+
+    // WHY: a timed game must really run a countdown, not the saved No limit.
+    @Test("a timed game with a saved No limit thinks for the default preset; untimed keeps No limit")
+    func timedGameUsesDefaultPreset() {
+        let vm = makeViewModel()
+        vm.settings.thinkingTime = QuizSettings.unlimitedThinkingTime
+        vm.settings.quickGame = true
+        #expect(vm.thinkWindowSeconds == QuizSettings.defaultThinkingTime)
+        vm.settings.quickGame = false
+        #expect(vm.thinkWindowSeconds == QuizSettings.unlimitedThinkingTime)
     }
 
     @Test("a countdown the player picked is kept when Timed is switched on")
@@ -250,7 +293,7 @@ struct HomeSetupBehaviourTests {
     }
 
     // WHY: every control of the closed "How you play" sheet is still on Home.
-    @Test("All game settings holds question count, language and when to show answers")
+    @Test("All quiz settings holds question count, language and when to show answers")
     func allGameSettings() async throws {
         let vm = makeViewModel()
         let closed = HomeSetupSection(viewModel: vm, tilesTouched: .constant(true), openCategories: {})

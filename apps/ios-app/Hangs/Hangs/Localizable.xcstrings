@@ -2991,26 +2991,26 @@
         }
       }
     },
-    "All game settings" : {
+    "All quiz settings" : {
       "comment" : "Home: low-key disclosure that opens question count, language and when to show answers",
       "extractionState" : "manual",
       "localizations" : {
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Všetky nastavenia hry"
+            "value" : "Všetky nastavenia kvízu"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Všechna nastavení hry"
+            "value" : "Všechna nastavení kvízu"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Усі налаштування гри"
+            "value" : "Усі налаштування вікторини"
           }
         }
       }

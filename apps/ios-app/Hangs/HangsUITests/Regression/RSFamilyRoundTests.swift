@@ -91,7 +91,7 @@ final nonisolated class RSFamilyRoundTests: XCTestCase {
         // #257.3: who plays is the "With kids" switch above the category row;
         // the first flip asks for the age.
         XCTAssertTrue(home.kidsSwitch.waitForExistence(timeout: 10), "RS-44: no With kids switch on Home")
-        home.kidsSwitch.tap()
+        home.flipKidsSwitch()
         let bandButton = home.familyBand(band)
         XCTAssertTrue(bandButton.waitForExistence(timeout: 5), "RS-44: the first flip did not ask for the age")
         bandButton.tap()

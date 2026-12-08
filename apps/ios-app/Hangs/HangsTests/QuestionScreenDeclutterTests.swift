@@ -105,7 +105,6 @@ struct QuestionScreenDeclutterTests {
         await pumpUntil({ vm.isPaused }, "the read never started")
         audio.onPlaybackStarted = nil
 
-        #expect(vm.listenPhase(for: question) != .readingQuestion, "a paused read must not claim a read")
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()

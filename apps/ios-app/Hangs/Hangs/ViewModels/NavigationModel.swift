@@ -25,6 +25,8 @@ enum AppRoute: Hashable {
     case allStats
     #if DEBUG
         case debugLog
+        /// #257.1: every state of the living voice buttons, with an audio-level slider.
+        case voiceButtonGallery
     #endif
 }
 

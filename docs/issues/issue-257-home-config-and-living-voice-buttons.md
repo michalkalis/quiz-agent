@@ -50,13 +50,13 @@ Rozhodnutie z mojej strany (bežná vec vzhľadu): vedľajšie tlačidlo na biel
 
 ## Kroky (jeden krok = jeden PR)
 
-1. **257.1 Živé tlačidlo** ako spoločný prvok: orb pod slovom, svetlo po slove, plnenie, hlavné a vedľajšie, odtiene, stav „rozpoznané“. Pri obmedzenom pohybe stojí. Hotové, keď ho founder vidí v simulátore vo svetlom aj tmavom vzhľade vedľa živej ukážky.
+1. **257.1 Živé tlačidlo** (PR otvorená, čaká na pohľad foundera; zdroj `LivingVoiceButton`, ukážka Nastavenia → Developer → Voice buttons) ako spoločný prvok: orb pod slovom, svetlo po slove, plnenie, hlavné a vedľajšie, odtiene, stav „rozpoznané“. Pri obmedzenom pohybe stojí. Hotové, keď ho founder vidí v simulátore vo svetlom aj tmavom vzhľade vedľa živej ukážky.
 2. **257.2 Hra:** nový spodný rad, „Zopakuj“ pri otázke, pás preč, pásik „Vyhodnocujem“, ťuk na „Počúvam“ ukončí nahrávanie, zvýraznenie možnosti, hovorené pokyny a tón. Stavy, ktoré pás hovoril navyše (povely vypnuté, mikrofón zakázaný, „nerozumel som“), musia mať nové miesto.
 3. **257.3 Úvod:** dlaždice, riadky, časový limit, hlasitosť, prepínač „S deťmi“, skrytá skupina, haptika a animácie, zánik okna „Ako hráš“.
 4. **257.4 Povolenia** pri zapnutí „Hlasom“: naše okno, potom systém; čo keď hráč odmietne.
 5. **257.5 Hlasový Štart** na Úvode: počúva len pri zapnutom hlase a len kým je Úvod na obrazovke.
 6. **257.6 Zrušenie úvodného nastavenia** z #253, nový hráč ide rovno na Úvod.
-7. **257.7 Vizuálne pravidlá:** výnimka pre hlasové tlačidlá z pravidiel o prechodoch farieb a pulzovaní, zápis do `docs/design/visual-style.md` a katalógu.
+7. **257.7 Vizuálne pravidlá** (pravidlo 35 zapísané v `visual-style.md`, katalóg ostáva na `/design-sync`): výnimka pre hlasové tlačidlá z pravidiel o prechodoch farieb a pulzovaní, zápis do `docs/design/visual-style.md` a katalógu.
 8. **257.8 Multiplayer na Úvode:** tlačidlo vedľa Štartu, okno hry spolu, oznam o hre nablízku, spodná lišta s dvoma kartami, zánik karty „Spolu“. Odkazy a QR kódy na pridanie sa musia fungovať ďalej.
 9. **257.9 Multiplayer s deťmi** (founder 2026-12-08: hneď po novom Úvode, ako posledný krok). Server prestane hru spolu s deťmi odmietať; hostiteľ vyberie detskú tému a vek; čakáreň hostiteľa aj hostí ukáže tému a vek namiesto náročnosti a počtu otázok; dlhšie časy podľa veku; koniec hry bez poradia a bodov za rýchlosť, každý vidí, čo vedel (founder: páči sa mu to, ak to neprinesie veľa komplikácií; ide o jednu podobu záverečnej obrazovky navyše). Dovtedy je pri zapnutom „S deťmi“ tlačidlo Multiplayer skryté. Von až s dostatkom detských otázok.
 

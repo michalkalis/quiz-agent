@@ -42,6 +42,8 @@ SERVER_EVENTS: dict[str, frozenset[str]] = {
             "difficulty",
             "route",
             "is_regrade",
+            # #255.5: the player took the point for a rejected answer
+            "self_accepted",
             "question_index",
             # #208.3: voice route stage durations (ms)
             "stt_ms",

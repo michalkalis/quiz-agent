@@ -15,27 +15,11 @@
 .report-facts { margin: 10px 0 4px; }
 .qid { font-size: 11px; color: #95a5a6; user-select: all; }
 .muted { color: #7f8c8d; }
+.pull-actions { display: flex; gap: 10px; margin-top: 10px; }
 {% endblock %}
 
 {% block content %}
-<div class="filter-bar">
-    {% if hide_testers %}
-        <a class="btn btn-secondary" href="/web/reports">Ukázať aj hlásenia testerov</a>
-        <span class="muted">Hlásenia z TestFlightu sú skryté.</span>
-    {% else %}
-        <a class="btn btn-secondary" href="/web/reports?hide_testers=true">Skryť hlásenia testerov</a>
-        <span class="muted">Hlásenia testerov sú označené.</span>
-    {% endif %}
-</div>
-
-{% if not groups %}
-<div class="card empty-state">
-    <h2>Zatiaľ žiadne hlásenia</h2>
-    <p>Keď hráč nahlási problém s otázkou, objaví sa tu.</p>
-</div>
-{% endif %}
-
-{% for g in groups %}
+{% macro card(g, pull=false) %}
 <div class="card">
     <div class="report-meta">
         <span class="count" title="Počet rôznych hráčov">{{ g.count }}</span>
@@ -73,6 +57,52 @@
         {% if g.source_url %}{% if g.correct_answer %} · {% endif %}<a href="{{ g.source_url }}" target="_blank" rel="noopener noreferrer">Zdroj</a>{% endif %}
     </div>
     <div class="qid">ID: {{ g.question_id }}</div>
+    {% if pull %}
+    <div class="report-facts muted">Stiahnutá {{ g.pulled_at.strftime("%Y-%m-%d %H:%M") }}</div>
+    <div class="pull-actions">
+        <form method="post" action="/web/reports/pulls/{{ g.question_id | urlencode }}/return">
+            <button type="submit" class="btn btn-secondary">Vrátiť do hry</button>
+        </form>
+        <form method="post" action="/web/reports/pulls/{{ g.question_id | urlencode }}/retire" onsubmit="return confirm('Naozaj vyradiť túto otázku z hry?');">
+            <button type="submit" class="btn btn-secondary">Vyradiť</button>
+        </form>
+    </div>
+    {% endif %}
 </div>
-{% endfor %}
+{% endmacro %}
+
+<div class="filter-bar">
+    {% if hide_testers %}
+        <a class="btn btn-secondary" href="/web/reports">Ukázať aj hlásenia testerov</a>
+        <span class="muted">Hlásenia z TestFlightu sú skryté.</span>
+    {% else %}
+        <a class="btn btn-secondary" href="/web/reports?hide_testers=true">Skryť hlásenia testerov</a>
+        <span class="muted">Hlásenia testerov sú označené.</span>
+    {% endif %}
+</div>
+
+{% if pulled %}
+<h2>Stiahnuté, čaká na tvoje rozhodnutie</h2>
+{% for g in pulled %}{{ card(g, true) }}{% endfor %}
+{% endif %}
+
+{% if not groups and not pulled %}
+<div class="card empty-state">
+    <h2>Zatiaľ žiadne hlásenia</h2>
+    <p>Keď hráč nahlási problém s otázkou, objaví sa tu.</p>
+</div>
+{% endif %}
+
+{% for g in groups %}{{ card(g) }}{% endfor %}
+
+{% if decided %}
+<details class="card">
+    <summary>Rozhodnuté ({{ decided|length }})</summary>
+    <ul class="report-list">
+        {% for d in decided %}
+        <li>{{ d.decided_at.strftime("%Y-%m-%d") }} · {{ d.label }} · {{ d.question_text or "(otázka sa nenašla)" }} <span class="qid">{{ d.question_id }}</span></li>
+        {% endfor %}
+    </ul>
+</details>
+{% endif %}
 {% endblock %}

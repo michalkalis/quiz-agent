@@ -109,6 +109,10 @@ extension QuizViewModel {
             explanation: evaluation.explanation,
             headlineAnswer: evaluation.headlineAnswer
         )
+        // The offer only exists for the last graded answer, so that is the one
+        // recorded in the lifetime stats as wrong.
+        quizStats.correctLastAnswerToCorrect(streakBefore: streakBeforeLastAnswer)
+        persistenceStore.saveStats(quizStats)
         sessionCorrectCount += 1
         sessionIncorrectCount = max(0, sessionIncorrectCount - 1)
         if let recapNumber { markRecapEntryAccepted(number: recapNumber) }

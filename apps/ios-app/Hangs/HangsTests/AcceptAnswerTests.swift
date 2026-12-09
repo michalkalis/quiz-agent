@@ -64,6 +64,7 @@ struct AcceptAnswerTests {
         let network: MockNetworkService
         let analytics: MockAnalyticsClient
         let clock: TestClock<Duration>
+        let store: MockPersistenceStore
     }
 
     /// A solo quiz showing the wrong-answer result of `q_wrong`, through the
@@ -72,10 +73,11 @@ struct AcceptAnswerTests {
         let network = Fixtures.makeFullMockNetwork()
         let analytics = MockAnalyticsClient()
         let clock = TestClock()
+        let store = MockPersistenceStore()
         let vm = QuizViewModel(
             networkService: network,
             audioService: MockAudioService(),
-            persistenceStore: MockPersistenceStore(),
+            persistenceStore: store,
             silenceDetectionService: MockSilenceDetectionService(),
             clock: AnyClock(clock),
             analytics: analytics
@@ -83,6 +85,7 @@ struct AcceptAnswerTests {
         vm.settings.isMuted = true
         let session = Fixtures.makeQuizSession()
         vm.currentSession = session
+        vm.quizStats = QuizStats(currentStreak: 3, bestStreak: 3, totalCorrect: 5, totalAnswered: 8, totalQuizzes: 1)
         vm.currentQuestion = Fixtures.makeQuestion(id: "q_wrong")
         vm.quizState = .processing
         await vm.handleQuizResponse(QuizResponse(
@@ -92,7 +95,7 @@ struct AcceptAnswerTests {
             feedbackReceived: [], audio: nil
         ))
         network.acceptAnswerResult = AcceptAnswerResult(result: .correct, selfAccepted: true, score: 1, answeredCount: 1)
-        return Rig(vm: vm, network: network, analytics: analytics, clock: clock)
+        return Rig(vm: vm, network: network, analytics: analytics, clock: clock, store: store)
     }
 
     private func outcomes(_ rig: Rig) -> [AnswerAcceptOutcome] {
@@ -132,6 +135,41 @@ struct AcceptAnswerTests {
         #expect(try #require(rig.vm.recapEntries.first).isCorrect, "the summary counts it as right")
         #expect(rig.vm.visibleAcceptAnswerOffer == nil, "the pill goes away")
         #expect(outcomes(rig) == [.ok])
+        rig.vm.taskBag.cancelAll()
+    }
+
+    /// WHY: the founder's decision is that the accepted point counts everywhere
+    /// like a correct answer: the lifetime stats on the phone (streak, best
+    /// streak, accuracy) must read as if the answer had been right at once,
+    /// and survive a relaunch, so the value must be saved, not only held.
+    @Test("taking the point corrects the lifetime stats and saves them")
+    func successCorrectsStats() async {
+        let rig = await makeRig()
+        #expect(rig.store.stats.currentStreak == 0, "the wrong answer broke the streak of 3")
+        rig.vm.offerAcceptAnswer(for: report())
+
+        await rig.vm.acceptAnswer()?.value
+
+        let expected = QuizStats(currentStreak: 4, bestStreak: 4, totalCorrect: 6, totalAnswered: 9, totalQuizzes: 1)
+        #expect(rig.vm.quizStats == expected)
+        #expect(rig.store.stats == expected, "persisted, not only in memory")
+        rig.vm.taskBag.cancelAll()
+    }
+
+    /// WHY: a point that the server did not give must not leak into the
+    /// stats: failure and refusal leave them exactly as the wrong answer did.
+    @Test("a failed or refused call leaves the lifetime stats untouched")
+    func failureKeepsStats() async {
+        let rig = await makeRig()
+        let afterWrong = rig.store.stats
+        rig.network.acceptAnswerErrors = [URLError(.timedOut), NetworkError.serverError(statusCode: 409, message: "no")]
+        rig.vm.offerAcceptAnswer(for: report())
+
+        await rig.vm.acceptAnswer()?.value
+        await rig.vm.acceptAnswer()?.value
+
+        #expect(rig.vm.quizStats == afterWrong)
+        #expect(rig.store.stats == afterWrong)
         rig.vm.taskBag.cancelAll()
     }
 
@@ -226,5 +264,39 @@ struct AcceptAnswerTests {
             #expect(throws: (any Error).self) { try accepted.inspect().find(viewWithAccessibilityIdentifier: "result.acceptOffer.button") }
         }
         rig.vm.taskBag.cancelAll()
+    }
+}
+
+@Suite("#255.5 QuizStats correction for an accepted answer")
+struct AcceptAnswerStatsTests {
+    /// WHY: the founder wants the accepted point to count like a right answer
+    /// from the start; if the correction only added a point but left the streak
+    /// broken, the player's lifetime streak would silently disagree with the
+    /// server's score and with a player who answered right at once.
+    @Test("a wrong answer corrected to right equals recording it right in the first place")
+    func correctionEqualsRightFromTheStart() {
+        var corrected = QuizStats(currentStreak: 3, bestStreak: 3, totalCorrect: 5, totalAnswered: 8, totalQuizzes: 1)
+        var direct = corrected
+        direct.recordAnswer(isCorrect: true)
+
+        let before = corrected.currentStreak
+        corrected.recordAnswer(isCorrect: false)
+        corrected.correctLastAnswerToCorrect(streakBefore: before)
+
+        #expect(corrected == direct)
+        #expect(corrected.currentStreak == 4)
+        #expect(corrected.totalCorrect == 6, "one more right answer")
+        #expect(corrected.totalAnswered == 9, "the answer was already counted once; not twice")
+        #expect(corrected.bestStreak == 4, "the corrected streak passed the old best")
+    }
+
+    /// WHY: a correction must never lower an all-time record.
+    @Test("the best streak stays when the corrected streak does not exceed it")
+    func bestStreakKept() {
+        var stats = QuizStats(currentStreak: 1, bestStreak: 9, totalCorrect: 5, totalAnswered: 8, totalQuizzes: 1)
+        stats.recordAnswer(isCorrect: false)
+        stats.correctLastAnswerToCorrect(streakBefore: 1)
+        #expect(stats.currentStreak == 2)
+        #expect(stats.bestStreak == 9)
     }
 }

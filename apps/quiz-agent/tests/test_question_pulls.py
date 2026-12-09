@@ -6,8 +6,9 @@ What these tests guard, and why:
   account pulls the question. One account reporting twice is one person, and
   a fourth report must not write a second record or a second founder issue.
 * A question the founder returned was judged fine with the reports it had;
-  those same reports (even re-sent) must not pull it again. Only an account
-  that had not reported it before the return can.
+  those same reports (even re-sent) must not pull it again, and one new
+  complaint is not enough either: only three accounts that had not reported
+  it before the return pull it again (founder, 2026-12-09).
 * GitHub or the mail server failing must never fail the player's report: the
   pull is already stored, the issue and the mail are extra signals.
 * The triage repo is outside production: the payload carries the question and
@@ -131,7 +132,7 @@ async def test_third_different_account_pulls_once(
     assert sent["dispatch"].await_count == 1
 
 
-async def test_returned_question_needs_a_new_reporter_to_be_pulled_again(
+async def test_returned_question_needs_three_new_reporters_to_be_pulled_again(
     client, manager, db_sessionmaker
 ):
     for account in ("acc-a", "acc-b", "acc-c"):
@@ -142,10 +143,15 @@ async def test_returned_question_needs_a_new_reporter_to_be_pulled_again(
     await _report(client, manager, "acc-a", reasons=["language"])
     assert [p.status for p in await _pulls(db_sessionmaker)] == ["returned"]
 
-    await _report(client, manager, "acc-new")
+    # Two new players are still below the founder's three.
+    await _report(client, manager, "acc-new-1")
+    await _report(client, manager, "acc-new-2")
+    assert [p.status for p in await _pulls(db_sessionmaker)] == ["returned"]
+
+    await _report(client, manager, "acc-new-3")
     pulls = await _pulls(db_sessionmaker)
     assert [p.status for p in pulls] == ["returned", "pulled"]
-    assert pulls[1].reporter_count == 4
+    assert pulls[1].reporter_count == 6
 
 
 async def test_set_pull_status_decides_only_a_pulled_question(db_sessionmaker):

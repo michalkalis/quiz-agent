@@ -9,9 +9,10 @@ already drawn (a daily challenge, a shared quiz) keep it.
 
 The founder decides later: ``returned`` puts the question back into draws,
 ``retired`` keeps it out (``set_pull_status``). A returned question is not
-pulled again by the reports it was returned with: only once an account that
-had not reported it before the return reports it (a report keeps its first
-``created_at`` when the same account sends it again).
+pulled again by the reports it was returned with: only once
+``PULL_THRESHOLD`` accounts that had not reported it before the return report
+it (founder, 2026-12-09; a report keeps its first ``created_at`` when the
+same account sends it again).
 
 The durable record is the table. A ``repository_dispatch`` to the private
 triage repo (an issue the founder and agents can read without production
@@ -91,8 +92,9 @@ async def record_pull_if_due(
     if latest is not None:
         if latest.status != "returned":
             return None  # already pulled, or retired for good
-        if not any(r.created_at > latest.decided_at for r in reports):
-            return None  # only the reports it was returned with
+        new = sum(1 for r in reports if r.created_at > latest.decided_at)
+        if new < PULL_THRESHOLD:
+            return None  # fewer than three new reporters since the return
 
     counts: Counter[str] = Counter()
     for reasons, _ in reports:

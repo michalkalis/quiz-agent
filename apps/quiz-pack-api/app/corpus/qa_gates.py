@@ -17,6 +17,8 @@ a row that fails early never costs a paid call):
    source proposed (stored for the founder's check; a banned replacement holds).
    The call runs only inside the monthly budget (`factcheck_budget`); over it
    the verdict is `unchecked` with reason "monthly budget reached".
+   Opt-in for stock imports (founder 2026-12-09): Opus on the subscription
+   decides instead, the paid model checks a sample (`subscription_factcheck`).
 
 Anything but `pass` keeps the row `pending_review`; the reasons and the
 evidence go into `generation_metadata.extra["gates_v2"]`. Never raises.
@@ -120,6 +122,9 @@ class QaGates:
         verifier: FactVerifier | None = None,
         language_gate: LanguageGate | None = None,
         clock: Callable[[], datetime] = lambda: datetime.now(UTC),
+        subscription_factcheck: bool = False,
+        paid_sample: float = 0.0,
+        subscription_verifier: FactVerifier | None = None,
     ) -> None:
         self._budget = budget
         self._fetch = fetch
@@ -128,6 +133,19 @@ class QaGates:
         self._clock = clock
         self.cost_cents = 0.0
         self.budget_reached = 0
+        # Founder 2026-12-09 (stock imports only): Opus on the subscription
+        # approves, the paid model checks a `paid_sample` fraction of passes.
+        if not 0.0 <= paid_sample <= 1.0:
+            raise ValueError(f"paid_sample must be 0..1, got {paid_sample}")
+        self.spot_checks = dict.fromkeys(("run", "agreed", "disagreed", "skipped"), 0)
+        self._subscription = None
+        if subscription_factcheck:
+            # Imported here: that module builds on this one.
+            from app.corpus.subscription_factcheck import SubscriptionFactCheck
+
+            self._subscription = SubscriptionFactCheck(
+                self, paid_sample, subscription_verifier
+            )
 
     async def check(self, questions: list[Question]) -> dict[str, GateOutcome]:
         """Outcome per question id; also stored on each question."""
@@ -165,9 +183,12 @@ class QaGates:
                     failed[q.id] = f"language_{verdict.status}"
                     decided[q.id] = self._clock()
 
+        fact_check = (
+            self._subscription.check if self._subscription else self._fact_check
+        )
         for q in questions:
             if q.id not in failed:
-                reason = await self._fact_check(q, records[q.id])
+                reason = await fact_check(q, records[q.id])
                 decided[q.id] = self._clock()
                 if reason is not None:
                     failed[q.id] = reason

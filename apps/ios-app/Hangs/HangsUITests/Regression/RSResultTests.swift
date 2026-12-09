@@ -101,7 +101,7 @@ final nonisolated class RSResultTests: XCTestCase {
         let app = RSFlow.launch()
         let home = HomePage(app: app)
         home.assertVisible()
-        home.choosePlayStyle("pace", 0, scenario: "RS-46")
+        home.setTile("timed", on: true, scenario: "RS-46")
 
         let question = RSFlow.startQuiz(app)
         question.textInputToggle.tap()
@@ -126,7 +126,7 @@ final nonisolated class RSResultTests: XCTestCase {
         let app = RSFlow.launch()
         let home = HomePage(app: app)
         home.assertVisible()
-        home.choosePlayStyle("sound", 1, scenario: "RS-48")
+        home.setTile("voice", on: false, scenario: "RS-48")
 
         let question = RSFlow.startQuiz(app)
         XCTAssertTrue(question.textInputToggle.waitForExistence(timeout: 3), "RS-48: a silent question offers no Type")

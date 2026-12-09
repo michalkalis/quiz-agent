@@ -73,7 +73,7 @@ struct HomeViewStateContractTests {
             // categories are chosen before starting (TestFlight build 90: one
             // settings list under the deck, was three pills).
             // #253 (2026-12-01): language and difficulty behind "How you play".
-            for id in ["home.playStyle", "home.categories.chooseSeveral"] {
+            for id in ["home.tile.voice", "home.tile.timed", "home-categories-menu", "home.difficulty", "home.allSettings"] {
                 #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: id) }
             }
 
@@ -143,7 +143,7 @@ struct QuestionViewStateContractTests {
     /// because commands are not accepted mid-answer and a chip there would invite
     /// one that is never heard. #181: the transcript card is gone for good — the
     /// bar is the only recording surface.
-    @Test("Recording state renders the pink answer bar and Stop — no Record, no command words, no transcript card")
+    @Test("Recording state renders the pink Listening button — no Record, no bar, no transcript card")
     func recordingStateContract() async throws {
         let vm = makeVoiceViewModel(state: .recording)
         let view = QuestionView(viewModel: vm)
@@ -171,14 +171,11 @@ struct QuestionViewStateContractTests {
             #expect(throws: (any Error).self, "Record must not coexist with Stop") {
                 try tree.find(viewWithAccessibilityIdentifier: "question.record")
             }
-            // #179 D1 reverses #131 Track C's "the card won, drop the bar": the
-            // bar is the one state surface and it holds its slot in all four
-            // states. Only the words go while the answer mic is live.
-            #expect(throws: Never.self, "the bar must not vanish mid-answer") {
+            // #257.2 reverses #179 D1: the bar is gone. The pink "Listening…"
+            // button (question.stop, tap = end the recording) is the one
+            // recording surface, so nothing may claim a bar or command words.
+            #expect(throws: (any Error).self, "no hint bar any more") {
                 try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            }
-            #expect(throws: (any Error).self, "no command words while the answer mic is live") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar.commands")
             }
             #expect(vm.quizState == .recording)
         }

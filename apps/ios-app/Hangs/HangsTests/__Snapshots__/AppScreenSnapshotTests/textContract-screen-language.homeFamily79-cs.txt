@@ -1,17 +1,12 @@
 # texts
-Témata pro 7–9
-LEGO
-10 otázek
-LEGO
-Minecraft
-10 otázek
-Minecraft
-Ako sa čo vyrába
-10 otázek
-Ako sa čo vyrába
-Superschopnosti zvierat
-10 otázek
-Superschopnosti zvierat
+setup-voice
+Hlasem
+Poslouchá povely
+setup-timed
+Na čas
+Bez odpočtu
+setup-kids
+S dětmi
 4–6
 7–9
 10–12
@@ -27,17 +22,16 @@ Téma
 LEGO
 Téma
 LEGO
-Jak hraješ
-Slovenčina
-S dětmi · V klidu · Audio zapnuté
+Hlasitost
+Všechna nastavení kvízu
 trubbo
 Nastavení
 Odpovídáš ty, děti hádají s tebou.
 Start s dětmi
 # identifiers
-home.familyDeck
-home.familyDeck.previous
-home.familyDeck.next
+home.tile.voice
+home.tile.timed
+home.kids
 home.band.menu
 home.band.kids_4_6
 home.band.kids_7_9
@@ -47,9 +41,8 @@ home.topic.family-lego
 home.topic.family-minecraft
 home.topic.family-how-things-are-made
 home.topic.family-animal-superpowers
-home.playStyle
-home.playStyle.quiz
-home.playStyle.summary
+home.volume
+home.allSettings
 home.settings
 home.family.adultAnswers
 home.startFamily

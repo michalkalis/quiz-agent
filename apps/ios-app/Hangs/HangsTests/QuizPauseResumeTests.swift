@@ -243,12 +243,11 @@ struct QuizPauseResumeTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // The full bar shows the state word and a trailing "6 s"; the slim
-            // bar a short screen gets folds the seconds into its caption.
-            let fullBar = (try? tree.find(viewWithAccessibilityIdentifier: "listen-bar.seconds").text().string())
-                == "6 s"
-            let slimBar = (try? tree.find(text: "THINK. LISTENING IN 6 S")) != nil
-            #expect(fullBar || slimBar, "the bar lost the think state and its frozen 6 s")
+            // #257.2: the frozen 6 s sits in the Answer button (voice) or on the
+            // quiet countdown line (multiple choice has no Answer button).
+            let inButton = (try? tree.find(viewWithAccessibilityIdentifier: "question.record").find(text: "6 s")) != nil
+            let onLine = (try? tree.find(viewWithAccessibilityIdentifier: "question.countdown").text().string()) == "6 s"
+            #expect(inButton || onLine, "the screen lost the think state and its frozen 6 s")
             #expect(throws: (any Error).self, "the bar claims the app is reading while it is paused and silent") {
                 try tree.find(text: "Reading the question")
             }

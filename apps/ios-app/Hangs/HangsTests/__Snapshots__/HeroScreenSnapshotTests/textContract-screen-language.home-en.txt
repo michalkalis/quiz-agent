@@ -1,45 +1,40 @@
 # texts
+setup-voice
+Voice
+Listens for commands
+setup-timed
+Timed
+No countdown
 Category
-Choose several
 All Categories
-8 questions
+Category
 All Categories
-Science & Nature
-8 questions
-Science & Nature
-History
-8 questions
-History
-Geography
-8 questions
-Geography
-Movies & Music
-8 questions
-Movies & Music
-Sports
-8 questions
-Sports
-Food & Drink
-8 questions
-Food & Drink
-Pop Culture
-8 questions
-Pop Culture
-How you play
-English · Random difficulty
-Relaxed · Audio on · 8 questions
+Difficulty
+Easy
+Medium
+Hard
+Random
+Difficulty
+Difficulty
+Easy
+Medium
+Hard
+Random
+Difficulty
+Volume
+All quiz settings
 trubbo
 Settings
 Start
 # navigation title
 Play
 # identifiers
-home.categories.chooseSeveral
-home.categoryDeck
-home.categoryDeck.previous
-home.categoryDeck.next
-home.playStyle
-home.playStyle.quiz
-home.playStyle.summary
+home.tile.voice
+home.tile.timed
+home-categories-menu
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
 home.settings
 home.startQuiz

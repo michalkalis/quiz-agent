@@ -130,12 +130,6 @@ nonisolated extension ComponentSample {
                 ListenBar(mode: .command, feedback: .hearing, heard: CommandHeard(command: .again, certainty: 0.6),
                           commandHint: #"Say "again" or a new answer"#)
             },
-            ComponentSample("commandHeardLine.partial") {
-                CommandHeardLine(heard: CommandHeard(command: .repeatQuestion, certainty: 0.6))
-            },
-            ComponentSample("commandHeardLine.fired") {
-                CommandHeardLine(heard: .fired(.next), language: .slovak)
-            },
             ComponentSample("listenBar.commandProcessing") {
                 ListenBar(mode: .command, feedback: .recognizing, commandWords: ["skip", "repeat", "pause"])
             },

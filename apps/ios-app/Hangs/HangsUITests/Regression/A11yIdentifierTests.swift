@@ -24,11 +24,11 @@ final nonisolated class A11yIdentifierTests: XCTestCase {
         let app = RSFlow.launch()
         let home = HomePage(app: app)
         home.assertVisible()
-        // #253 (2026-12-01): the language lives in the "How you play" sheet.
-        home.openPlayStyle(scenario: "A11y")
+        // #257.3: the language lives under "All quiz settings".
+        home.openAllSettings(scenario: "A11y")
 
         let menu = app.descendants(matching: .any)["home-language-menu"]
-        XCTAssertTrue(menu.waitForExistence(timeout: 5), "home-language-menu missing in How you play")
+        XCTAssertTrue(menu.waitForExistence(timeout: 5), "home-language-menu missing in All quiz settings")
         menu.tap()
 
         // English is always in the quiz-language catalogue, so its item is
@@ -39,7 +39,6 @@ final nonisolated class A11yIdentifierTests: XCTestCase {
             "Menu item home.language.en not exposed — menu items lost their identifiers"
         )
         item.tap()
-        app.buttons["home.playStyle.done"].tap()
         home.assertVisible()
     }
 }

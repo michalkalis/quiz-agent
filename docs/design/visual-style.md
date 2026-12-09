@@ -1,6 +1,6 @@
 # Trubbo visual style
 
-**Status: approved by the founder on 2026-12-02 (#254 — design that does not look AI generated).** Rules 1 to 24, 33 and 34 are binding. Rules 25 to 32 are defaults, not bans: the founder asked not to take that list strictly.
+**Status: approved by the founder on 2026-12-02 (#254 — design that does not look AI generated).** Rules 1 to 24, 33, 34 and 35 are binding. Rules 25 to 32 are defaults, not bans: the founder asked not to take that list strictly.
 
 The visual twin of `copy-style.md`. Read it before any work that changes how the website (`apps/website`), promo (`apps/social-studio`, App Store pictures) or the app looks. It records decisions; it does not replace the tokens. Tokens live in code: `Theme.swift` (app), `template.html` (website), `theme.ts` (promo).
 
@@ -46,6 +46,10 @@ The visual twin of `copy-style.md`. Read it before any work that changes how the
 ## Motion
 
 24. **Motion only where it carries meaning** (listening, countdown, card change, a word being spoken). No looping decoration. Everything stops under reduced motion. (2026-10-08)
+
+## Voice buttons (exception to rules 6, 24, 25 and 30)
+
+35. **A voice button may blend colour and move with the voice** (founder, 2026-12-08, #257 — Home as game setup and living voice buttons). A button the app is listening for shows a soft pastel orb under its word, light running along the word, and a fill from left to right while the phone recognises its command; the orb follows the voice level. Limits: it all stays inside the button shape and nothing glows around it; the word stays readable (4.5:1 on the button body); each button has one subtle hue (answer green, next blue, repeat purple; pink stays for recording the answer); it moves only while the app listens, and stands still under reduced motion. The main button is ink in light mode and light in dark mode; the secondary is white with no outline, light grey on a white card. Nothing else gets this: no decorative blends, no pulsing elsewhere.
 
 ## Captions in promo videos
 

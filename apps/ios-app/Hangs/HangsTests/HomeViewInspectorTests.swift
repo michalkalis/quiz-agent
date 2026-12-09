@@ -65,9 +65,10 @@ struct HomeViewInspectorTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
 
-            // #253: language, difficulty, game mode, sound mode and round
-            // length sit behind "How you play" (2026-12-01).
-            for id in ["home.playStyle", "home.categories.chooseSeveral"] {
+            // #257.3: the tiles, the category row and difficulty are rows on
+            // Home; round length, language and answer timing sit behind
+            // "All quiz settings".
+            for id in ["home.tile.voice", "home.tile.timed", "home-categories-menu", "home.difficulty", "home.allSettings"] {
                 #expect(throws: Never.self) {
                     try tree.find(viewWithAccessibilityIdentifier: id)
                 }
@@ -149,18 +150,18 @@ struct HomeViewInspectorTests {
         #expect(opened == 1)
     }
 
-    /// WHY: at accessibility text sizes the deck and its "Choose several"
-    /// hide, so the categories must get their own row in the list, or there
-    /// is no way to pick one on Home.
-    @Test("at accessibility text sizes the categories get a row in the list")
-    func categoriesRowAtAccessibilitySizes() async throws {
+    /// WHY: the large-text layout stacks the two tiles; the player must
+    /// still reach both switches and the category row there.
+    @Test("at accessibility text sizes the tiles and the category row are still there")
+    func tilesAtAccessibilitySizes() async throws {
         let view = HomeView(viewModel: makeViewModel())
             .environment(\.dynamicTypeSize, .accessibility2)
 
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home-categories-menu") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "home.categories.chooseSeveral") }
+            for id in ["home.tile.voice", "home.tile.timed", "home-categories-menu", "home.startQuiz"] {
+                #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: id) }
+            }
         }
     }
 

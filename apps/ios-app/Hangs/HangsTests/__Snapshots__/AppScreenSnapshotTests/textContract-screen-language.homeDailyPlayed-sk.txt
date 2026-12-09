@@ -1,47 +1,42 @@
 # texts
+setup-voice
+Hlasom
+Počúva povely
+setup-timed
+Na čas
+Bez odpočtu
+Kategória
+All Categories
+Kategória
+All Categories
+Náročnosť
+Easy
+Medium
+Hard
+Random
+Náročnosť
+Náročnosť
+Easy
+Medium
+Hard
+Random
+Náročnosť
+Hlasitosť
+Všetky nastavenia kvízu
 Denná výzva · hotovo
 4/5
-Kategória
-Vyber viac
-All Categories
-8 otázok
-All Categories
-Science & Nature
-8 otázok
-Science & Nature
-History
-8 otázok
-History
-Geography
-8 otázok
-Geography
-Movies & Music
-8 otázok
-Movies & Music
-Sports
-8 otázok
-Sports
-Food & Drink
-8 otázok
-Food & Drink
-Pop Culture
-8 otázok
-Pop Culture
-Ako hráš
-Slovenčina · Náhodná náročnosť
-Na pohodu · Audio zapnuté · 8 otázok
 trubbo
 Nastavenia
 Štart
 # identifiers
+home.tile.voice
+home.tile.timed
+home-categories-menu
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
 home.daily.open
 home.daily.score
-home.categories.chooseSeveral
-home.categoryDeck
-home.categoryDeck.previous
-home.categoryDeck.next
-home.playStyle
-home.playStyle.quiz
-home.playStyle.summary
 home.settings
 home.startQuiz

@@ -204,6 +204,20 @@ extension Theme.Hangs {
         static let neutralSoft = ink.opacity(0.055)
     }
 
+    /// #257.1 (founder 2026-12-08): the soft colour blends under the word of a
+    /// voice button. Four colours per hue, drawn as blurred blobs inside the
+    /// button only. The flash colour is the mint of a recognised command.
+    enum VoiceOrb {
+        static let green = [Palette.liveFill, Palette.mint, Palette.liveFill, Palette.cobalt].map { Color(hex: $0) }
+        static let blue = [Palette.cobalt, "#5C7CFF", Palette.cobalt, Palette.mint].map { Color(hex: $0) }
+        static let violet = [Palette.violet, "#A08CFF", Palette.violet, Palette.cobalt].map { Color(hex: $0) }
+        /// Pink stays for recording the answer (visual-style rule 9).
+        static let pink = ["#F0236F", "#FF4F94", "#D4005F", "#C23CE0"].map { Color(hex: $0) }
+        static let recognized = Color(hex: Palette.mint)
+        /// Word on the mint flash: fixed ink in both modes, mint is light in both.
+        static let onRecognized = Color(hex: Palette.ink)
+    }
+
     /// #213.5: the recap story's slides (canvas "Lišta a Profil", section 3).
     /// Light values in both modes: the last slide is shared as an image and
     /// reads the same on anyone's phone.

@@ -3,43 +3,13 @@
 //  Hangs
 //
 //  #253 — how the player plays (founder 2026-11-29/30): who plays, the pace
-//  and the sound, set by the start setup before Home and changed later in
-//  the Home "How you play" card and its sheet, with the same words in both.
-//  Since 2026-12-01 the sheet also holds the language and the difficulty.
+//  and the sound, set by the start setup before Home and changed later on
+//  Home (#257.3: the Voice and Timed tiles, the With kids switch).
 //
 
 import Foundation
 
 extension QuizViewModel {
-    /// What the Home "How you play" card lists under its title.
-    enum PlayStylePart: Equatable {
-        case kids
-        case pace(StartSetupFlow.Pace)
-        case sound(StartSetupFlow.Sound)
-        case questions(Int)
-        /// The quiz language's own name ("Slovenčina").
-        case language(String)
-        /// A difficulty id: easy, medium, hard, random.
-        case difficulty(String)
-    }
-
-    /// The card's first line: "Slovenčina · Random difficulty"; with kids the
-    /// age picks the questions, so the language only.
-    var playStyleQuizLine: [PlayStylePart] {
-        let language = PlayStylePart.language(Language.selectable(settings.language).nativeName)
-        if isFamilyModeOn { return [language] }
-        return [language, .difficulty(settings.difficulty)]
-    }
-
-    /// "Fast · By voice · 8 questions"; a round with kids is set by its topic,
-    /// so it names who plays, the pace and the sound.
-    var playStyleSummary: [PlayStylePart] {
-        let sound = PlayStylePart.sound(settings.silentMode ? .quiet : .voice)
-        let pace = PlayStylePart.pace(settings.quickGame ? .fast : .explained)
-        if isFamilyModeOn { return [.kids, pace, sound] }
-        return [pace, sound, .questions(settings.numberOfQuestions)]
-    }
-
     /// The answers of the setup's "Who's playing?": kids while the family
     /// topics are listed, together while the Together tab is on.
     func startSetupWhoOptions(multiplayerEnabled: Bool) -> [StartSetupFlow.Who] {
@@ -80,14 +50,9 @@ extension QuizViewModel {
         refreshCommandWindow()
     }
 
-    /// The Home "How you play" card opened its sheet.
+    /// The Home "All quiz settings" disclosure was opened (#257.3 replaced
+    /// the "How you play" card; the event keeps its name).
     func playSettingsOpened() {
         trackAnalytics(.homePlaySettingsOpened)
-    }
-
-    /// "With kids" in the sheet for the first time needs the age sheet, which
-    /// can only come up once the "How you play" sheet has closed.
-    func needsFamilyBand(toPlayWithKids withKids: Bool) -> Bool {
-        withKids && familySettings.band == nil
     }
 }

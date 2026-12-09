@@ -1,11 +1,9 @@
 # texts
 1/10
 SCIENCE & NATURE
+Повтори
 Which statement about how the human body grows is correct?
-ПОДУМАЙ, СЛУХАЮ ЧЕРЕЗ 27 С
-“answer”
-“repeat”
-“next”
+27 s
 A
 Hair on the head grows roughly 1.25 centimetres every month, a little faster in summer
 B
@@ -15,17 +13,16 @@ Children grow measurably faster in spring than they do in any other season of th
 D
 Toenails grow about four times faster than fingernails, mostly while you are asleep
 askingQuestion
+Пропусти
 Налаштування
 # identifiers
 question.progress
 question.counter
 question.category
-question.replayGlyph
+question.repeat
 question.replay
 question.text
-listen-bar
-listen-bar.commands
-listen-bar.dismiss
+question.countdown
 mcq.option.a
 mcq.option.b
 mcq.option.c

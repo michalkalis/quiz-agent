@@ -82,23 +82,6 @@
 
 import SwiftUI
 
-/// #173 B1: which question's listening bar the driver has hidden with the ✕.
-/// A value rather than a bare flag, so "only for the current question" is a
-/// property of the type instead of a convention at the call site — and so the
-/// rule is assertable without driving SwiftUI `@State` through a hosted view.
-struct ListenBarDismissal: Equatable {
-    private var dismissedQuestionId: String?
-
-    init() {}
-
-    mutating func dismiss(questionId: String) { dismissedQuestionId = questionId }
-
-    /// Nothing carries across questions: a dismissal that outlived its question
-    /// would quietly remove the only surface naming the voice commands for the
-    /// rest of the quiz.
-    func isHidden(questionId: String) -> Bool { dismissedQuestionId == questionId }
-}
-
 struct ListenBar: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

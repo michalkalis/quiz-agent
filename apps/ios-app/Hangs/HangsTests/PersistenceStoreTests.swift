@@ -105,7 +105,11 @@ struct PersistenceStoreSessionTests {
 
         let loaded = store.loadSettings()
 
-        #expect(loaded == QuizSettings.default)
+        // Nothing saved means a new player: voice off and a countdown (#257 —
+        // Home as game setup), not the pre-#257 defaults a saved blob decodes to.
+        #expect(loaded == QuizSettings.firstLaunch(phoneLanguage: Bundle.main.preferredLocalizations.first))
+        #expect(loaded.silentMode)
+        #expect(loaded.quickGame)
     }
 
     @Test("loadSettings returns .default when saved data is corrupt JSON")
@@ -250,8 +254,8 @@ struct PersistenceStoreSessionTests {
 
         let loaded = store.loadSettings()
 
-        // No migration — should return .default regardless of legacy keys
-        #expect(loaded == QuizSettings.default)
+        // No migration: the new-player settings regardless of legacy keys
+        #expect(loaded == QuizSettings.firstLaunch(phoneLanguage: Bundle.main.preferredLocalizations.first))
     }
 }
 

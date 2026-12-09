@@ -170,7 +170,7 @@ struct EmptyAnswerRetryTests {
     /// WHY: muted means no spoken line — which is exactly when the driver needs
     /// the written one to know why the mic opened again. TF build 90: it is
     /// the open mic's own state line, not a free line under the question.
-    @Test("muted: the open mic's bar says why it opened again")
+    @Test("muted: the screen says why the mic opened again")
     func mutedRetryLineOnQuestionScreen() async throws {
         let (vm, silence, network, _) = makeVM(clock: TestClock())
         vm.settings.isMuted = true
@@ -183,9 +183,11 @@ struct EmptyAnswerRetryTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            let bar = try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            #expect(throws: Never.self) { try bar.find(text: "Didn't catch that") }
-            #expect(throws: Never.self) { try bar.find(text: "Say your answer") }
+            // #257.2: the bar is gone; its "didn't catch that" is the one calm line
+            // near the buttons, so a muted player still learns why the mic reopened.
+            let note = try tree.find(viewWithAccessibilityIdentifier: "question.voiceNote")
+            #expect(try note.text().string() == "Didn't catch that")
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
             #expect(throws: (any Error).self, "no free hint line under the question") {
                 try tree.find(viewWithAccessibilityIdentifier: "question.retryHint")
             }

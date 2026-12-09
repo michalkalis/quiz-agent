@@ -375,6 +375,8 @@ struct ContentView: View {
         #if DEBUG
             case .debugLog:
                 DebugLogView()
+            case .voiceButtonGallery:
+                LivingVoiceButtonGallery()
         #endif
         }
     }

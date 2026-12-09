@@ -29,6 +29,9 @@ extension VoiceCommandLexicon {
         case (.english, .repeatQuestion): return "repeat"
         case (.english, .again): return "again"
         case (.english, .home): return "home"
+        case (.english, .start), (.czech, .start): return "start"
+        case (.slovak, .start): return "štart"
+        case (.ukrainian, .start): return "старт"
         case (.slovak, .answer): return "odpovedz"
         case (.slovak, .next): return "ďalšia"
         case (.slovak, .repeatQuestion): return "zopakuj"
@@ -79,6 +82,10 @@ extension VoiceCommandLexicon {
         // #248 (founder 2026-11-25): the round end's two words.
         case (.english, .setEnd): return #"Say "next" or "home""#
         case (.english, .result): return #"Say "next""#
+        case (.english, .home): return #"Say "start""#
+        case (.slovak, .home): return "Povedz „štart“"
+        case (.czech, .home): return "Řekni „start“"
+        case (.ukrainian, .home): return "Скажи «старт»"
         case (.slovak, .question): return "Povedz „odpovedz“ alebo „ďalšia“"
         case (.slovak, .confirmation): return "Povedz „znova“"
         case (.slovak, .noAnswer): return "Povedz „zopakuj“, „znova“ alebo „ďalšia“"

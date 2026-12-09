@@ -35,7 +35,7 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(\.locale) private var locale
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) var reduceMotion
     @State private var showingCategoryPicker = false
     /// A tile was touched in this launch (the store remembers it for the next).
     @State private var touchedTileNow = false
@@ -57,9 +57,15 @@ struct HomeView: View {
     /// Opens the custom-pack order sheet. Nil in inspector tests and previews,
     /// which then render Home without the create card.
     var onCreatePack: (() -> Void)?
+    /// #257.8: opens the game together (Multiplayer button, nearby notice). Nil
+    /// leaves both out: switch off, "With kids" on, inspector tests, previews.
+    var together: TogetherEntry?
     /// Pushes Settings from the gear. Nil in inspector tests and previews,
     /// where the gear does nothing.
     var onOpenSettings: (() -> Void)?
+    /// #257.6: the AI services note under Start, until the player starts a quiz
+    /// (the consent). Off in inspector tests and previews.
+    var showsAIDisclosure = false
 
     var body: some View {
         ScrollView {
@@ -128,6 +134,14 @@ struct HomeView: View {
             viewModel.refreshAudioDevices()
             Task { await viewModel.refreshUsage() }
         }
+        // #257.5: a sheet of Home's own (categories, age, microphone; the voice
+        // explanation never overlaps, Voice is still off while it asks) stops the spoken "Start"; so does Home leaving the screen.
+        .onChange(of: homeSheetUp, initial: true) { _, up in
+            viewModel.homeVoiceScreen.homeSheetUp = up
+        }
+        .onChange(of: viewModel.isFamilyModeOn) { _, _ in viewModel.homeVoiceScreenChanged() }
+        .onChange(of: viewModel.familyRound == nil) { _, _ in viewModel.homeVoiceScreenChanged() }
+        .onDisappear { viewModel.homeVoiceScreen.homeSheetUp = false }
         .task(id: familyTopicsRequest) {
             await viewModel.refreshFamilyTopics(enabled: familyTopicsRequest.enabled, language: familyTopicsRequest.language)
         }
@@ -154,6 +168,10 @@ struct HomeView: View {
         }
     }
 
+    private var homeSheetUp: Bool {
+        viewModel.showingFamilyBandSheet || viewModel.showingMicrophonePicker || showingCategoryPicker
+    }
+
     /// The inline title that replaces the logo on scroll (#216.2). The bar
     /// draws it outside the view's locale, so a `Text` key came out in the
     /// phone's language ("Play" in a Slovak app, TestFlight build 90); it is
@@ -162,25 +180,6 @@ struct HomeView: View {
         var title = LocalizedStringResource("Play", comment: "Tab bar: the tab with the quiz (Home)")
         title.locale = locale
         return String(localized: title)
-    }
-
-    /// The Start button; Home has no voice commands (#224). #236: in the
-    /// family version the line that the adult answers sits above it.
-    private var bottomBar: some View {
-        VStack(spacing: Theme.Hangs.Spacing.xs) {
-            if viewModel.isFamilyModeOn {
-                Text("You answer, the kids guess along with you.")
-                    .font(.hangsCaption)
-                    .foregroundStyle(Theme.Hangs.Colors.muted)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("home.family.adultAnswers")
-            }
-            startQuizButton
-        }
-        .animation(reduceMotion ? nil : .snappy(duration: 0.4), value: viewModel.isFamilyModeOn)
-        .padding(.horizontal, Theme.Hangs.Spacing.md)
-        .padding(.vertical, Theme.Hangs.Spacing.sm)
     }
 
     // MARK: - Family mode (#236)
@@ -255,49 +254,6 @@ struct HomeView: View {
                 .labelStyle(.iconOnly)
         }
         .accessibilityIdentifier("home.settings")
-    }
-
-    // MARK: - Start Quiz / Cancel (quiz-start in-button loading)
-
-    // While `.startingQuiz` is in flight, the button flips to a still-tappable
-    // "Cancel" control (spinner + xmark) instead of `isLoading` (which both
-    // spins AND disables — Home now stays on screen during the start, per
-    // ContentView routing, so cancelling mid-start must remain reachable).
-    @ViewBuilder
-    private var startQuizButton: some View {
-        if viewModel.quizState == .startingQuiz {
-            HangsPrimaryButton(
-                title: "Cancel",
-                icon: "xmark",
-                showsSpinner: true
-            ) {
-                viewModel.cancelQuizStart()
-            }
-            .accessibilityIdentifier("home.cancelStart")
-        } else if viewModel.isFamilyModeOn {
-            // #236: the mode is remembered, so Start names it (founder 2026-11-18).
-            LivingVoiceButton(
-                title: "Start with kids",
-                state: viewModel.familyRound == nil ? .disabled : .idle
-            ) {
-                viewModel.beginFamilyStart()
-            }
-            .frame(height: Metrics.startHeight)
-            .accessibilityIdentifier("home.startFamily")
-        } else {
-            // #174 (founder 2026-09-09): "Start" — the title IS the voice command.
-            // #257.3: the living voice button; it only listens from #257.5 on.
-            LivingVoiceButton(title: "Start") {
-                viewModel.beginQuizStart()
-            }
-            .frame(height: Metrics.startHeight)
-            .accessibilityIdentifier("home.startQuiz")
-        }
-    }
-
-    private enum Metrics {
-        /// The living button's orb fills whatever height it is offered, so Start is given its own.
-        static let startHeight: CGFloat = 56
     }
 
     /// Fraction of the free quota still available (drives the track fill).

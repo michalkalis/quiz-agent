@@ -99,7 +99,7 @@ extension AppScreen {
         let vm = QuizViewModel(
             networkService: quizNetwork,
             audioService: MockAudioService(),
-            persistenceStore: MockPersistenceStore(),
+            persistenceStore: MockPersistenceStore.stillHome(),
             silenceDetectionService: MockSilenceDetectionService(),
             clock: AnyClock(TestClock())
         )

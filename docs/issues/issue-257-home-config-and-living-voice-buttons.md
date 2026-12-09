@@ -37,6 +37,9 @@ Veľké zjednodušenie. Úvod je obrazovka, kde si hráč nastaví hru a spustí
 | Hra: tlačidlá | „Ďalšia“ napísaná slovom. „Zopakuj“ vpravo hore pri otázke, nie dole. Písanie ako ikona. Odpočet premýšľania v tlačidle „Odpovedz“. |
 | Hra: odpoveď | Možnosť sa zvýrazňuje, ako ju appka rozpoznáva. Tlačidlo Stop zaniká; ťuknutie na „Počúvam“ nahrávanie ukončí (poistka do hluku). |
 | Hra: pokyny | Hovorí ich hlas: po dočítaní „premýšľaj“, po vypršaní času „odpovedaj“ a krátky tón. |
+| Tlačidlo: rozpoznávanie | Farba sa rozleje po celom tlačidle, bez postupujúcej hrany (founder 2026-12-08: mäkká hrana len ak je signál plynulý; rozpoznanie prichádza v skokoch, preto možnosť C). |
+| Texty | Nadpis v nastaveniach znie „Všetky nastavenia kvízu“ (pravidlo textov: kvíz, nie hra). |
+| Vydanie | Founder 2026-12-08: táto verzia ide čo najskôr do bety a potom do App Store. |
 
 Rozhodnutie z mojej strany (bežná vec vzhľadu): vedľajšie tlačidlo na bielej karte má svetlosivé telo, inak by na bielom zaniklo.
 
@@ -53,9 +56,9 @@ Rozhodnutie z mojej strany (bežná vec vzhľadu): vedľajšie tlačidlo na biel
 1. **257.1 Živé tlačidlo** (PR otvorená, čaká na pohľad foundera; zdroj `LivingVoiceButton`, ukážka Nastavenia → Developer → Voice buttons) ako spoločný prvok: orb pod slovom, svetlo po slove, plnenie, hlavné a vedľajšie, odtiene, stav „rozpoznané“. Pri obmedzenom pohybe stojí. Hotové, keď ho founder vidí v simulátore vo svetlom aj tmavom vzhľade vedľa živej ukážky.
 2. **257.2 Hra:** nový spodný rad, „Zopakuj“ pri otázke, pás preč, pásik „Vyhodnocujem“, ťuk na „Počúvam“ ukončí nahrávanie, zvýraznenie možnosti, hovorené pokyny a tón. Stavy, ktoré pás hovoril navyše (povely vypnuté, mikrofón zakázaný, „nerozumel som“), musia mať nové miesto. **Stav 2026-12-08:** hotové vo vetve `feat/257-quiz-voice-buttons` (na vetve 257.1): spodný rad, „Zopakuj“ na karte, pás zrušený (ostáva len v hre spolu), pásik „Vyhodnocujem“, ťuk na „Počúvam“, zvýraznenie možnosti sa nerobilo (zostáva pôvodné). Hovorené pokyny a tón už existujú (`PhasePrompt`), bez zmeny.
 3. **257.3 Úvod:** dlaždice, riadky, časový limit, hlasitosť, prepínač „S deťmi“, skrytá skupina, haptika a animácie, zánik okna „Ako hráš“.
-4. **257.4 Povolenia** pri zapnutí „Hlasom“: naše okno, potom systém; čo keď hráč odmietne.
-5. **257.5 Hlasový Štart** na Úvode: počúva len pri zapnutom hlase a len kým je Úvod na obrazovke.
-6. **257.6 Zrušenie úvodného nastavenia** z #253, nový hráč ide rovno na Úvod.
+4. **257.4 Povolenia** pri zapnutí „Hlasom“: naše okno, potom systém; čo keď hráč odmietne. **Hotové** (vetva `feat/257-voice-permissions-no-setup`): odmietnutie alebo „Teraz nie“ nechá hlas vypnutý s riadkom pod dlaždicami, odmietnuté systémom ponúkne Nastavenia.
+5. **257.5 Hlasový Štart** na Úvode: počúva len pri zapnutom hlase a len kým je Úvod na obrazovke. **Hotové** (vetva `feat/257-voice-start`): okno `.home` v povelovom poslucháči kvízu (slovo „štart“ / start / старт), Štart je živé tlačidlo (počúva, rozlievanie pri rozpoznávaní), udalosť `home_voice_start`; mikrofón sa pustí hneď pri začiatku štartu. Na skutočnom telefóne treba overiť rozpoznanie slova a pustenie mikrofónu.
+6. **257.6 Zrušenie úvodného nastavenia** z #253, nový hráč ide rovno na Úvod. **Hotové** (vetva `feat/257-voice-permissions-no-setup`): nastavenie, jeho brána, obrazovky, RS-49 a snímky sú preč; súhlas s AI službami presunutý ako poznámka pod Štartom na Úvode, `completeOnboarding` sa volá pri prvom zobrazení Úvodu, riadok „Replay intro“ v Nastaveniach zrušený.
 7. **257.7 Vizuálne pravidlá** (pravidlo 35 zapísané v `visual-style.md`, katalóg ostáva na `/design-sync`): výnimka pre hlasové tlačidlá z pravidiel o prechodoch farieb a pulzovaní, zápis do `docs/design/visual-style.md` a katalógu.
 8. **257.8 Multiplayer na Úvode:** tlačidlo vedľa Štartu, okno hry spolu, oznam o hre nablízku, spodná lišta s dvoma kartami, zánik karty „Spolu“. Odkazy a QR kódy na pridanie sa musia fungovať ďalej.
 9. **257.9 Multiplayer s deťmi** (founder 2026-12-08: hneď po novom Úvode, ako posledný krok). Server prestane hru spolu s deťmi odmietať; hostiteľ vyberie detskú tému a vek; čakáreň hostiteľa aj hostí ukáže tému a vek namiesto náročnosti a počtu otázok; dlhšie časy podľa veku; koniec hry bez poradia a bodov za rýchlosť, každý vidí, čo vedel (founder: páči sa mu to, ak to neprinesie veľa komplikácií; ide o jednu podobu záverečnej obrazovky navyše). Dovtedy je pri zapnutom „S deťmi“ tlačidlo Multiplayer skryté. Von až s dostatkom detských otázok.
@@ -68,6 +71,9 @@ Animácie sa dajú spraviť nástrojmi od Apple, bez cudzej knižnice (rešerš 
 
 - Hra spolu s deťmi, spôsob výberu: founder zvažuje, že detské témy budú v multiplayeri len kategórie navyše a nič iné sa nezmení (2026-12-08). Návrh na potvrdenie pred krokom 257.9: témy ako kategórie navyše zoskupené podľa veku, a keď hostiteľ vyberie detskú tému, koniec hry je bez poradia.
 - Úvod pri veľkom písme: dnes má vlastné rozloženie.
+- Súhlas so službami AI: po zrušení sprievodcu je len poznámka pod Štartom. Otázka na stránke `/decide` z 2026-12-09 (potvrdenie pri prvom Štarte, alebo nechať poznámku); do rozhodnutia ostáva poznámka.
+- Beta: čakať na multiplayer s deťmi, alebo vydať skôr (tá istá stránka).
+- Nedorobky po krokoch: živé tlačidlá v ovládaní hry spolu, zvýraznenie možnosti počas rozpoznávania, hlasitosť a hlasový Štart treba overiť na telefóne.
 - Stavať sa začne, až keď to founder povie (12-08: „zatiaľ nie“).
 
 ## Riziká pre hráčov

@@ -46,7 +46,7 @@ struct NavigationSequenceGenerator {
     mutating func pick(for run: NavigationSequenceRun, at time: Int) -> TimedNavigationInput {
         var options: [(NavigationInput, Double)] = [(.idle, 1)]
         if run.vm.quizScreen.showsTabBar {
-            for tab in [AppTab.play, .together, .profile] where tab != run.navigation.selectedTab {
+            for tab in [AppTab.play, .profile] where tab != run.navigation.selectedTab {
                 options.append((.tab(tab), 1.2))
             }
         }

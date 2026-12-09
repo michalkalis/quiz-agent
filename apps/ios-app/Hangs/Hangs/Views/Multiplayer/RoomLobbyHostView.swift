@@ -83,7 +83,7 @@ struct RoomLobbyHostView: View {
                         Text("Scan to join")
                             .font(.hangsHeading)
                             .foregroundStyle(Theme.Hangs.Colors.ink)
-                        Text("Players on the same Wi-Fi also find the game in Trubbo under Together.")
+                        Text("Players on the same Wi-Fi also find the game in Trubbo under Multiplayer.")
                             .font(.hangsCaption)
                             .foregroundStyle(Theme.Hangs.Colors.muted)
                             .fixedSize(horizontal: false, vertical: true)

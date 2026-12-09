@@ -1,6 +1,7 @@
 # #253 — Úvodné nastavenie pred hraním, jednoduchší Úvod, čas v rýchlej hre
 
 **Triage:** enhancement · in-progress (nový úvod zlúčený 2026-12-06 v PR #1111, čaká na test foundera v appke)
+**Stav 2026-12-08:** úvodné nastavenie pred hraním je zrušené v #257.6 (nový hráč ide rovno na Úvod); čas v rýchlej hre ostáva. Nižšie je história.
 **Zdroj:** founder 2026-11-29 po teste buildu s #252 (Herný režim, Režim zvuku na Úvode); rozhodnutia na dvoch stránkach `/decide` (session quiz-agent-15), odpovede 2026-11-29/30.
 **Nadväzuje:** #252 (Ukrajinčina a nastavenia na Úvode), #224.8 (rýchly kvíz), #243 (hlasová navigácia).
 

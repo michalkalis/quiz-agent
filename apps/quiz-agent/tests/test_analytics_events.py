@@ -275,6 +275,20 @@ async def test_start_setup_events_keep_only_the_picks():
     ) == {"source": "setup", "granted": True}
 
 
+async def test_home_voice_explanation_keeps_only_the_outcome():
+    # #257.4: how often the explanation before the permissions is read through
+    # or left with "Not now"; nothing about the player rides along.
+    assert clean_properties(
+        CLIENT_EVENTS["home_voice_explanation"], {"outcome": "not_now", "name": "x"}
+    ) == {"outcome": "not_now"}
+
+
+async def test_home_voice_start_carries_nothing():
+    # #257.5: only the count of quizzes started by the spoken word matters;
+    # nothing about the player rides along.
+    assert clean_properties(CLIENT_EVENTS["home_voice_start"], {"name": "x"}) == {}
+
+
 async def test_quick_game_events_keep_only_the_mode():
     # #224.8: compares skipping and finishing in the quick quiz with the
     # normal flow, and whether the switch gets used; nothing else rides along.

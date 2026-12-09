@@ -52,7 +52,8 @@ enum AnalyticsEvent: Equatable {
     case profileOpened(hasAccount: Bool)
     /// #213.5: the share sheet opened on the recap (#216.3: on its Profile card).
     case recapShared(kind: String)
-    /// #216.2: the Together tab came on screen.
+    /// #216.2: the Together tab came on screen. #257.8: now Home's Multiplayer sheet opened
+    /// (from the button or the nearby-game notice; the backend takes no property here).
     case togetherOpened
     /// #232: the player changed their name in the Profile.
     case playerNameChanged
@@ -112,24 +113,14 @@ enum AnalyticsEvent: Equatable {
     /// #242: a quiz started with a free rotating extra category selected.
     case extraCategoryQuizStarted(category: String)
     case roomSettingsChanged(setting: RoomSettingKind, value: String, surface: RoomSettingsSurface)
-    /// #253: the start setup came up before Home; `trigger` = first / away / new_day.
-    case startSetupShown(trigger: StartSetupGate.Trigger)
-    /// #253: the start setup finished with the player's picks; `pace` and
-    /// `sound` are left out when the branch skipped them.
-    /// `changed` = an answer differs from the preselected one; left out on
-    /// the first launch, where nothing is preselected.
-    case startSetupCompleted(who: StartSetupFlow.Who, pace: StartSetupFlow.Pace?, sound: StartSetupFlow.Sound?, changed: Bool?)
-    /// #253: "Skip" left the start setup; `step` = the question on screen
-    /// (who / age / pace / sound). The settings stay as they were.
-    case startSetupSkipped(step: StartSetupFlow.Step)
-    /// #253: a question of the start setup came on screen.
-    case startSetupStepViewed(step: StartSetupFlow.Step)
-    /// #253: the setup stopped or started coming by itself.
-    case startSetupAutoShowChanged(enabled: Bool, source: StartSetupAutoShowSource)
     /// #253: the microphone was asked for outside the first launch.
     case micPermissionAsked(source: MicPermissionSource, granted: Bool)
+    /// #257.4: the explanation before the permissions, when "Voice" is turned on at Home.
+    case homeVoiceExplanation(outcome: HomeVoiceExplanationOutcome)
     /// #253 / #257.3: the Home "All quiz settings" disclosure was opened.
     case homePlaySettingsOpened
+    /// #257.5: a quiz was started by saying "start" on Home.
+    case homeVoiceStart
     /// Batch 2 of the analytics audit: an error screen came up in a round.
     /// `question` = the 1-based question on screen.
     case errorShown(context: ErrorShownContext, kind: ErrorShownKind, question: Int)
@@ -189,13 +180,10 @@ enum AnalyticsEvent: Equatable {
         case .familyTopicSelected: "family_topic_selected"
         case .familyTopicEmpty: "family_topic_empty"
         case .extraCategoryQuizStarted: "extra_category_quiz_started"
-        case .startSetupShown: "start_setup_shown"
-        case .startSetupCompleted: "start_setup_completed"
-        case .startSetupSkipped: "start_setup_skipped"
-        case .startSetupStepViewed: "start_setup_step_viewed"
-        case .startSetupAutoShowChanged: "start_setup_auto_show_changed"
         case .micPermissionAsked: "mic_permission_asked"
+        case .homeVoiceExplanation: "home_voice_explanation"
         case .homePlaySettingsOpened: "home_play_settings_opened"
+        case .homeVoiceStart: "home_voice_start"
         case .errorShown: "error_shown"
         case .readAloudFailed: "read_aloud_failed"
         case .roomJoinFailed: "room_join_failed"
@@ -276,7 +264,7 @@ enum AnalyticsEvent: Equatable {
             [("has_account", .bool(hasAccount))]
         case let .recapShared(kind):
             [("kind", .string(kind))]
-        case .togetherOpened, .playerNameChanged, .homeSettingsOpened, .voiceLimitNoticeShown, .homePlaySettingsOpened:
+        case .togetherOpened, .playerNameChanged, .homeSettingsOpened, .voiceLimitNoticeShown, .homePlaySettingsOpened, .homeVoiceStart:
             []
         case let .homeRoundLengthChanged(questions):
             [("questions", .int(questions))]
@@ -318,21 +306,10 @@ enum AnalyticsEvent: Equatable {
             [("category", .string(category))]
         case let .roomSettingsChanged(setting, value, surface):
             [("setting", .string(setting.rawValue)), ("value", .string(value)), ("surface", .string(surface.rawValue))]
-        case let .startSetupShown(trigger):
-            [("trigger", .string(trigger.rawValue))]
-        case let .startSetupCompleted(who, pace, sound, changed):
-            [
-                ("who", .string(who.rawValue)),
-                ("pace", pace.map { .string($0.rawValue) }),
-                ("sound", sound.map { .string($0.rawValue) }),
-                ("changed", changed.map { .bool($0) }),
-            ]
-        case let .startSetupSkipped(step), let .startSetupStepViewed(step):
-            [("step", .string(step.rawValue))]
-        case let .startSetupAutoShowChanged(enabled, source):
-            [("enabled", .bool(enabled)), ("source", .string(source.rawValue))]
         case let .micPermissionAsked(source, granted):
             [("source", .string(source.rawValue)), ("granted", .bool(granted))]
+        case let .homeVoiceExplanation(outcome):
+            [("outcome", .string(outcome.rawValue))]
         case let .errorShown(context, kind, question):
             [("context", .string(context.rawValue)), ("kind", .string(kind.rawValue)), ("question", .int(question))]
         case let .readAloudFailed(target):
@@ -408,21 +385,24 @@ enum AppLaunchKind: String {
 /// to builds before #253 made the start setup the first launch.
 enum VoiceCommandsSource: String {
     case listenBar = "listen_bar"
+    /// #257.4: turning "Voice" on at Home.
+    case homeVoice = "home_voice"
+}
+
+/// #257.4: what the player did with the explanation before the permissions.
+enum HomeVoiceExplanationOutcome: String {
+    case shown
+    case continued
+    case notNow = "not_now"
 }
 
 /// #253: where the microphone was asked for, now that the first launch
 /// does not ask (founder 2026-12-02).
 enum MicPermissionSource: String {
-    /// "Audio mode: on" in the start setup.
-    case setup
     /// The first voice quiz, when the setup was skipped or answered "off".
     case quizStart = "quiz_start"
-}
-
-/// #253: what turned the start setup's coming by itself on or off.
-enum StartSetupAutoShowSource: String {
-    case neverAgain = "never_again"
-    case sameChoices = "same_choices"
+    /// #257.4: turning "Voice" on at Home.
+    case homeVoice = "home_voice"
 }
 
 /// #237: what iOS answered the speech-recognition request.

@@ -91,6 +91,8 @@ extension VoiceCommandCoordinator {
         guard mayCaptureAudio else { return nil }
 
         switch quizState() {
+        // #257.5: Home, between quizzes, only while the façade says it is armed.
+        case .idle: return isHomeStartArmed() ? .home : nil
         case .askingQuestion: return .question
         case .processing: return isNoAnswerSheet() ? .noAnswer : .confirmation
         case .showingResult: return resultNextCommandArmed() ? .result : nil
@@ -155,7 +157,7 @@ extension VoiceCommandCoordinator {
             // mixable session — external audio keeps playing while the app
             // waits for "next". In-quiz windows keep whatever session
             // startNewQuiz configured (ducking included).
-            if screen == .setEnd {
+            if screen == .setEnd || screen == .home {
                 configureQuietListeningSession()
                 // #208.5: a quiz engine still up here would keep `.voiceChat`
                 // (call volume) there; the restart below comes up without it.

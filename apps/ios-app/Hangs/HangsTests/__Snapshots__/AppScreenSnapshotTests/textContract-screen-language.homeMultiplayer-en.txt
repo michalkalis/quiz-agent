@@ -1,0 +1,44 @@
+# texts
+setup-voice
+Voice
+Listens for commands
+setup-timed
+Timed
+No countdown
+Category
+All Categories
+Category
+All Categories
+Difficulty
+Easy
+Medium
+Hard
+Random
+Difficulty
+Difficulty
+Easy
+Medium
+Hard
+Random
+Difficulty
+Volume
+All quiz settings
+trubbo
+Settings
+A game is nearby
+Join
+Start
+setup-multiplayer
+Multiplayer
+# identifiers
+home.tile.voice
+home.tile.timed
+home-categories-menu
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
+home.settings
+home.nearbyNotice
+home.startQuiz
+home.multiplayer

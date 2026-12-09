@@ -142,7 +142,7 @@ struct NavigationModelTests {
     func quizArrivingBehindAnotherTabReturnsToPlay(arrived: QuizState) {
         let nav = NavigationModel()
         nav.handleQuizStateChange(.startingQuiz)
-        nav.selectedTab = .together
+        nav.selectedTab = .profile
 
         nav.handleQuizStateChange(arrived)
 
@@ -155,11 +155,11 @@ struct NavigationModelTests {
     func cancelledStartKeepsTab() {
         let nav = NavigationModel()
         nav.handleQuizStateChange(.startingQuiz)
-        nav.selectedTab = .together
+        nav.selectedTab = .profile
 
         nav.handleQuizStateChange(.idle)
 
-        #expect(nav.selectedTab == .together)
+        #expect(nav.selectedTab == .profile)
     }
 
     // WHY (#213.4): the one-time recording consent question asks on Home; it

@@ -95,7 +95,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-46 | `RSResultTests.testRS46…` | the Timed tile (`home.tile.timed`) switched on, so the skip skips the result screen |
 | RS-47 | `RSPaywallTests.testRS47…` (+ unit `VoiceAllowanceTests`) | `--ui-test-voice-limit` (every voice upload throws the 429 `voice_limit_reached`) |
 | RS-48 | `RSResultTests.testRS48…` (+ unit `SilentModeTests`) | the Voice tile (`home.tile.voice`) switched off |
-| RS-49 | `RSStartSetupTests.testRS49…` (+ unit `StartSetupGateTests`, `StartSetupFlowTests`, `StartSetupMicrophoneTests`, `MicPermissionAtFirstQuestionTests`) | `--ui-test-start-setup` (the setup is off in every other scenario) |
+| RS-49 | `RSVoicePermissionTests.testRS49…` (+ unit `HomeVoicePermissionTests`, `MicPermissionAtFirstQuestionTests`) | `--ui-test-first-run` (fresh install, nothing asked), `--ui-test-mic-refused` |
 | RS-50 | `RSRoomTests.testRS50…` | `--app-config-multiplayer --app-config-shared-quiz` (the picker's pack section needs both switches) |
 | RS-51 | `RSPaywallTests.testRS51…` (+ unit `VoiceOnlyLimitNoticeTests`) | `--ui-test-voice-only-spent` (/usage on the voice-only limit with 0 voice answers left) |
 | RS-52 | `RSRoomTests.testRS52…` (+ unit `RoomPartialPackTests`) | `--ui-test-room-pack-making` (the mock room waits after question 1); the pack's next question arrives over the test listener (`/room/packReady`); the picker, the refusals, the guest's view and leaving while waiting are unit only |
@@ -762,7 +762,7 @@ present; card gone after dismiss. App alive.
 **Hypothesis:** The host's phone drives the game for everyone (read, open,
 next); a stalled step would leave every phone on one question.
 
-**Steps:** launch with `--app-config-multiplayer`; tap the Together tab (`tab.together`),
+**Steps:** launch with `--app-config-multiplayer`; tap Multiplayer on Home (`home.multiplayer`),
 `room.host`; give a name if asked; pick `room.rules.reveal` →
 `room.rules.reveal.question` (#240.9: now also the default);
 `room.start`; tap option B; `room.next`;
@@ -839,7 +839,7 @@ the Profile with Share ready (the picture rendered).
 the group defaults (not the host's solo choices), a change shows at once,
 and a guest sees the host's rules without any control to change them.
 
-**Steps:** launch with `--app-config-multiplayer`; tap the Together tab (`tab.together`),
+**Steps:** launch with `--app-config-multiplayer`; tap Multiplayer on Home (`home.multiplayer`),
 `room.host`; give a name if asked; tap `room.rules.time` →
 `room.rules.time.45`. Relaunch; POST `/room/join?text=mock-token` to the
 test listener.
@@ -935,16 +935,16 @@ type "Paris" and send; wait ≤40 s; POST `/network/condition?text=clear`; tap
 **Type:** XCUITest (`RSNetworkTests`). #235.5; the build-87 bug (PR #799).
 
 **Hypothesis:** a quiz started on a slow server lands on its question even
-when the player walked to the Together tab meanwhile, and ending that quiz
+when the player walked to the Profile tab meanwhile, and ending that quiz
 brings the tab bar back (on build 87 it vanished and the app had to be killed).
 
 **Steps:** launch with `--app-config-multiplayer --ui-test-network slow
 --ui-test-network-delay 3 --ui-test-network-calls startQuiz`; tap
-`home.startQuiz`; tap `tab.together` while `home.cancelStart` shows; wait for
+`home.startQuiz`; tap `tab.profile` while `home.cancelStart` shows; wait for
 the question; X → "End Quiz".
 
 **Asserts:** `question.text` present with the probe at `askingQuestion`;
-after ending, `tab.together` present and hittable. App alive.
+after ending, `tab.profile` present and hittable. App alive.
 
 ---
 
@@ -1010,7 +1010,7 @@ then `?text=clear`; tap option B; `room.close` → "End game".
 
 **Asserts:** `room.connection` appears while offline and `room.close` is
 hittable; `room.connection` gone after the network is back; the reveal
-(`room.reveal.count`) after the answer; back on the Together tab
+(`room.reveal.count`) after the answer; back on Home (`home.multiplayer`)
 (`room.host`) after ending. App alive.
 
 ---
@@ -1158,46 +1158,29 @@ the result appears without `result.hearIt`. App alive.
 
 ---
 
-## RS-49: The start setup stands before Home and hands its picks to it
+## RS-49: A new player lands on Home; Voice asks for permissions behind our own explanation
 
-**Type:** XCUITest (`RSStartSetupTests`). #253 (founder 2026-11-29/30, 2026-12-02, 2026-12-03).
+**Type:** XCUITest (`RSVoicePermissionTests`). #257.4 and #257.6 (founder 2026-12-08); replaced the start setup scenario of #253.
 
-**Hypothesis:** the setup comes before Home (on the first launch instead of
-the old onboarding), a tap on an answer moves on, a swipe goes back with the
-earlier pick kept, "Skip" and "Next"/"Done" are on every question, and its
-picks reach Home's Voice and Timed tiles. iOS asks for the microphone only
-after the app's own explanation. The timing rules (new day, links, CarPlay,
-back-off after two skips, stop after the same answers twice) are unit tests
-(`StartSetupGateTests`, `StartSetupMicrophoneTests`,
-`MicPermissionAtFirstQuestionTests`).
+**Hypothesis:** there is no start setup: a fresh install stands on Home at
+once (Voice off, Timed on) with the AI services note under Start. Turning
+Voice on while iOS has not been asked shows the app's own explanation first;
+"Not now" or a refusal leaves Voice off with a line under the tiles (and iOS
+Settings after a refusal); "Continue" turns Voice on. Players who already
+have Voice on are asked nothing. Every outcome is a unit test
+(`HomeVoicePermissionTests`); the quiz-start explanation is
+`MicPermissionAtFirstQuestionTests`.
 
-**Preconditions:** `--ui-test --ui-test-start-setup` (the setup is off in
-every other scenario); `--ui-test-first-run` = a fresh install with the
-microphone never asked; `--ui-test-mic-refused` = the microphone will be
-refused; `--ui-test-start-setup-skipped-once` = the last setup was skipped;
-`--app-config-multiplayer` where Multiplayer is offered.
+**Preconditions:** `--ui-test --ui-test-first-run` = a fresh install with the
+microphone and speech recognition never asked; `--ui-test-mic-refused` = iOS
+will refuse the microphone.
 
 **Steps and asserts:**
-- (a) Classic game → Timed → swipe back (Timed still picked) → Timed → Audio
-  off → Home; the card reads "Timed · Audio off".
-- (b) Multiplayer → the Together tab (`room.host`).
-- (c) With kids (`--app-config-family`) → age → pace (founder 2026-12-02:
-  kids can play Timed too, with longer limits per age) → swipe back to the
-  age (kept) → Timed → Audio off → Home in the family version
-  (`home.startFamily`), no second age question.
-- (d) Classic game → Skip on the pace → Home with the defaults.
-- (e) First launch: AI services disclosure on the first question, Next off
-  until an answer; "Audio mode: on" shows `setup.micNote` and stays, "Allow
-  Microphone" (`setup.next`) asks, Home reads "Relaxed · Audio on"; no old
-  onboarding afterwards.
-- (f) First launch, mic refused: "Audio mode: on" → explanation → "Allow
-  Microphone" → refused: `setup.micOff` and `setup.openSettings`, audio off
-  picked, Done → Home "Timed · Audio off".
-- (g) Second skip in a row: native "Don't show this again?" (message: how
-  you play can be changed with the Home tiles) → Yes → Home, setup gone. No
-  switch brings it back (founder 2026-12-03).
-- (h) First launch skipped, then Start: `micExplanation.allow` and
-  `micExplanation.note` before iOS asks; Allow → the first question.
+- (a) Launch: Home (`home.startQuiz`), `home.aiDisclosure` shown, Voice tile off.
+  Tap Voice: `voiceExplanation.root`; Not now: `home.voice.notice`, tile off,
+  no `home.voice.openSettings`. Tap Voice again, Continue: tile on, the line gone.
+- (b) With `--ui-test-mic-refused`: Voice → Continue: `home.voice.openSettings`
+  shown, tile off.
 
 Every scenario asserts the app is alive.
 
@@ -1212,7 +1195,7 @@ leaving the game; closing the order form returns to the picker.
 
 **Preconditions:** `--ui-test --app-config-multiplayer --app-config-shared-quiz`.
 
-**Steps:** Together tab (`tab.together`), `room.host`, name if asked,
+**Steps:** Multiplayer on Home (`home.multiplayer`), `room.host`, name if asked,
 `room.lobby.content`, `room.content.createPack`, `orderPack.close`,
 `room.content.cancel`.
 
@@ -1330,3 +1313,9 @@ then answer `room.option.b`.
 
 **Asserts:** sheet gone and `report.notice` shown after Send; the same question
 is still answerable; the reveal follows. App alive.
+
+## RS-55: Home says a game is nearby; the notice opens the Multiplayer sheet
+
+**Steps:** launch with `--app-config-multiplayer --ui-test-room-nearby`; `home.nearbyNotice`
+appears; tap it; `room.host` shows in the sheet; tap `room.close`; `home.multiplayer`
+is back on Home. App alive. (#257.8)

@@ -133,18 +133,6 @@ protocol PersistenceStoreProtocol: Sendable {
 
     func incrementNoAnswerOfferHeardCount()
 
-    // MARK: - Start setup (#253)
-
-    /// When the player last finished the start setup; nil = never.
-    var startSetupCompletedAt: Date? { get }
-
-    func setStartSetupCompletedAt(_ date: Date)
-
-    /// Whether it still comes by itself, and the streaks that decide it.
-    var startSetupMemory: StartSetupMemory { get }
-
-    func setStartSetupMemory(_ memory: StartSetupMemory)
-
     // MARK: - Home tiles (#257.3)
 
     /// Whether the player has touched a Home tile (Voice, Timed) yet; until
@@ -181,8 +169,6 @@ final class PersistenceStore: PersistenceStoreProtocol {
     private let voiceLimitNoticeKey = "voice_limit_notice_month"
     private let plusVoiceWarningKey = "plus_voice_warning_month"
     private let noAnswerOfferCountKey = "no_answer_offer_heard_count"
-    private let startSetupCompletedKey = "start_setup_completed_at"
-    private let startSetupMemoryKey = "start_setup_memory"
     private let homeTilesTouchedKey = "home_tiles_touched_257"
 
     /// How many library question ids the history keeps (#200, founder
@@ -480,28 +466,6 @@ final class PersistenceStore: PersistenceStoreProtocol {
 
     func incrementNoAnswerOfferHeardCount() {
         userDefaults.set(noAnswerOfferHeardCount + 1, forKey: noAnswerOfferCountKey)
-    }
-
-    // MARK: - Start setup (#253)
-
-    var startSetupCompletedAt: Date? {
-        userDefaults.object(forKey: startSetupCompletedKey) as? Date
-    }
-
-    func setStartSetupCompletedAt(_ date: Date) {
-        userDefaults.set(date, forKey: startSetupCompletedKey)
-    }
-
-    var startSetupMemory: StartSetupMemory {
-        guard let data = userDefaults.data(forKey: startSetupMemoryKey),
-              let memory = try? JSONDecoder().decode(StartSetupMemory.self, from: data)
-        else { return StartSetupMemory() }
-        return memory
-    }
-
-    func setStartSetupMemory(_ memory: StartSetupMemory) {
-        // A struct of plain values always encodes.
-        userDefaults.set(try? JSONEncoder().encode(memory), forKey: startSetupMemoryKey)
     }
 
     // MARK: - Home tiles (#257.3)

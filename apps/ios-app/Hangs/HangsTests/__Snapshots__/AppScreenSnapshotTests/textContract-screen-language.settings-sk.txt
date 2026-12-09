@@ -92,10 +92,6 @@ Vytvor balík
 o aplikácii
 Verzia
 Verzia
-Zobraz úvod znova
-
-Zobraz úvod znova
-
 Vynuluj históriu otázok
 0
 Vynuluj históriu otázok
@@ -155,7 +151,6 @@ packs.adminKeyField
 packs.saveAdminKey
 packs.createPack
 packs.myPacks
-settings.replayOnboarding
 settings.resetHistory
 settings.privacyPolicy
 settings.termsOfUse

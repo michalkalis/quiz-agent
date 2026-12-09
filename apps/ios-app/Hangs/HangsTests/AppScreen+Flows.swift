@@ -52,9 +52,10 @@ extension AppScreen {
             await makeFamily()
         case .homeSilent, .questionSilent, .questionSilentMCQ:
             makeSilent()
-        case .setupWho, .setupPace, .setupSound, .setupKidsAge, .setupKidsPace, .setupKidsSound,
-             .setupReturning, .setupMicNote, .setupMicOff, .microphoneExplanation:
-            await makeStartSetup()
+        case .homeMultiplayer:
+            await makeHomeMultiplayer()
+        case .microphoneExplanation, .voiceExplanation:
+            makeMicrophoneExplanation()
         case .questionReportSheet, .questionReportSheetFilled, .questionReportThanks:
             makeQuestionReport()
         default: preconditionFailure("\(self) is built in AppScreen+Quiz")

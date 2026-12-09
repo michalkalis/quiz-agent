@@ -182,19 +182,16 @@
 
             let audio = MockAudioService()
             let persistence = MockPersistenceStore()
-            // #253: a fresh install (the setup is the onboarding, the mic never
-            // asked), and a mic that will be refused when asked.
+            // #257.4: a fresh install (nothing is asked yet, so turning Voice on
+            // on Home shows the explanation), and a microphone that will be
+            // refused when asked.
             if CommandLine.arguments.contains("--ui-test-first-run") {
                 persistence.hasCompletedOnboarding = false
+                UserDefaults.standard.removeObject(forKey: AIProcessingConsent.consentedAtKey)
                 audio.micPermissionStatus = .undetermined
             }
             if CommandLine.arguments.contains("--ui-test-mic-refused") {
                 audio.micPermissionResult = false
-            }
-            // #253: the setup was skipped last time, so one more skip asks
-            // "Don't show this again?".
-            if CommandLine.arguments.contains("--ui-test-start-setup-skipped-once") {
-                persistence.startSetupMemory.skipsInARow = 1
             }
 
             // #125: these were two independent `if` blocks where `--ui-test-long`
@@ -263,6 +260,11 @@
                 // No ticking pills: thinking / auto-advance countdowns never
                 // start — the scenes are seeded statically in AppState.
             }
+            // #257.4: a new player starts without voice (the real first launch's settings).
+            if CommandLine.arguments.contains("--ui-test-first-run") {
+                seededSettings.silentMode = true
+                seededSettings.quickGame = true
+            }
             persistence.savedSettings = seededSettings
             // #200 RS-24: the Home pack (the mock's delivered one) already played
             // through on this phone, so its play control asks before starting over.
@@ -286,6 +288,10 @@
             let silence = MockSilenceDetectionService()
             if !CommandLine.arguments.contains("--ui-test-commands-ready") {
                 silence.commandAvailability = .unavailable(reason: "UI-test mock")
+            }
+            // #257.4: a fresh install has not been asked for speech recognition either.
+            if CommandLine.arguments.contains("--ui-test-first-run") {
+                silence.commandAvailability = .permissionNeeded
             }
 
             // #212: a scripted room. The host's start goes through the mock

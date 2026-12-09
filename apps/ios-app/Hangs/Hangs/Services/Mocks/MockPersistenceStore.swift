@@ -161,24 +161,20 @@ final class MockPersistenceStore: PersistenceStoreProtocol {
         noAnswerOfferHeardCount += 1
     }
 
-    // MARK: - Start setup (#253)
-
-    var startSetupCompletedAt: Date?
-
-    func setStartSetupCompletedAt(_ date: Date) {
-        startSetupCompletedAt = date
-    }
-
-    var startSetupMemory = StartSetupMemory()
-
-    func setStartSetupMemory(_ memory: StartSetupMemory) {
-        startSetupMemory = memory
-    }
-
     var homeTilesTouched = false
 
     func markHomeTilesTouched() {
         homeTilesTouched = true
+    }
+}
+
+extension MockPersistenceStore {
+    /// A store whose Home tiles were already touched: the tiles' attention
+    /// breath never stops, so a pixel snapshot of Home would catch it mid-way.
+    static func stillHome() -> MockPersistenceStore {
+        let store = MockPersistenceStore()
+        store.homeTilesTouched = true
+        return store
     }
 }
 #endif

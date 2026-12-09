@@ -1,0 +1,44 @@
+# texts
+setup-voice
+Hlasem
+Poslouchá povely
+setup-timed
+Na čas
+Bez odpočtu
+Kategorie
+All Categories
+Kategorie
+All Categories
+Obtížnost
+Easy
+Medium
+Hard
+Random
+Obtížnost
+Obtížnost
+Easy
+Medium
+Hard
+Random
+Obtížnost
+Hlasitost
+Všechna nastavení kvízu
+trubbo
+Nastavení
+Poblíž je hra
+Přidej se
+Start
+setup-multiplayer
+Multiplayer
+# identifiers
+home.tile.voice
+home.tile.timed
+home-categories-menu
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
+home.settings
+home.nearbyNotice
+home.startQuiz
+home.multiplayer

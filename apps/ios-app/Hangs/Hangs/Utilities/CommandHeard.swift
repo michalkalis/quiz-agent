@@ -23,7 +23,7 @@ struct CommandHeard: Equatable, Sendable {
     var hasFired: Bool { certainty >= 1 }
 
     /// The screens that show it. Turning one on or off is this one line.
-    static let screens: Set<VoiceCommandScreen> = [.question, .confirmation, .noAnswer, .setEnd]
+    static let screens: Set<VoiceCommandScreen> = [.question, .confirmation, .noAnswer, .setEnd, .home]
 
     /// The similarity at which words first count as resembling a command.
     /// Unmatched field speech scores about 0.50 (build 33), so this sits just

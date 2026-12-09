@@ -27,7 +27,7 @@ extension AppScreen {
     private static func familyHome(_ band: FamilyBand) async -> AnyView {
         let network = MockNetworkService()
         network.stubbedFamilyTopics = FamilyModeFixtures.topics
-        let store = MockPersistenceStore()
+        let store = MockPersistenceStore.stillHome()
         store.familySettings = FamilySettings(isOn: true, band: band)
         let vm = QuizViewModel(
             networkService: network,

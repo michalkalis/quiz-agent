@@ -106,9 +106,9 @@ struct RoomContentSheetCreatePackTests {
     @Test("the order flow is the picker's own sheet")
     func orderFlowIsASheet() async throws {
         let closed = await makeFixture()
-        #expect(throws: (any Error).self) { try closed.sheet.inspect().vStack().sheet() }
+        #expect(throws: (any Error).self) { try closed.sheet.inspect().find(ViewType.VStack.self).sheet() }
         let open = await makeFixture(orderFlowOpen: true)
-        _ = try open.sheet.inspect().vStack().sheet().find(OrderPackFlowView.self)
+        _ = try open.sheet.inspect().find(ViewType.VStack.self).sheet().find(OrderPackFlowView.self)
     }
 
     /// WHY: the order made in the sheet must show up as "N of M ready" when the
@@ -118,7 +118,7 @@ struct RoomContentSheetCreatePackTests {
         let f = await makeFixture(orderFlowOpen: true)
         let before = f.service.listOrdersCallCount
         try await ViewHosting.host(f.sheet) {
-            try f.sheet.inspect().vStack().sheet().dismiss()
+            try f.sheet.inspect().find(ViewType.VStack.self).sheet().dismiss()
             await pumpUntil { f.service.listOrdersCallCount > before }
         }
         #expect(f.service.listOrdersCallCount > before)

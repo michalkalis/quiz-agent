@@ -288,7 +288,9 @@ final nonisolated class RSRoomTests: XCTestCase {
     // still go in).
     @MainActor
     func testRS54ReportFromAGameTogether() {
-        let app = RSFlow.launch(["--app-config-multiplayer"])
+        // A long answer window: the 20 s default runs on the wall clock and the
+        // mock never reveals at time-out, so a slow runner ended on "Time's up".
+        let app = RSFlow.launch(["--app-config-multiplayer", "--ui-test-room-long-answer"])
         let room = RoomPage(app: app)
         let report = QuestionReportPage(app: app)
         hostAGame(room, "RS-54")

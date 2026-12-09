@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8">
+<title>#255.5 Bod za neuznanú odpoveď (náhľad)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;600;700;800&display=swap');
+:root{--page:#E8EAEE;--ink:#111216;--slate:#4C505C;--ok:#0A6B4C;--miss:#D4243B;--line:#E3E5EA}
+*{box-sizing:border-box}body{margin:0;background:#cfd2d8;font:15px -apple-system,system-ui,sans-serif;color:var(--ink);padding:24px}
+h1{font:700 22px 'Rethink Sans',sans-serif;margin:0 0 4px}h2{font:600 16px 'Rethink Sans';margin:28px 0 10px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}.cap{width:402px;font-size:13px;color:var(--slate);margin-top:8px}
+.phone{width:402px;height:874px;background:var(--page);border-radius:44px;overflow:hidden;position:relative;border:1px solid #b9bcc4}
+.status{height:50px;display:flex;justify-content:space-between;padding:16px 32px 0;font-weight:600;font-size:15px}
+.bar{display:flex;gap:6px;align-items:center;padding:6px 18px}.bar i{flex:1;height:4px;border-radius:2px;background:#C9CCD3}.bar i.d{background:var(--ink)}.bar b{font-size:14px;margin-left:8px}
+.tool{display:flex;justify-content:flex-end;gap:10px;padding:4px 16px 8px}.tool span{width:36px;height:36px;border-radius:18px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:700}
+.rcard{margin:0 16px;background:#fff;border-radius:28px;padding:18px 20px;height:630px;position:relative;border:1px solid var(--line)}
+.verdict{font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center}
+.big{font:800 40px/1.05 'Rethink Sans';margin:12px 0 4px}
+.lab{font:600 12px 'Rethink Sans';letter-spacing:.08em;color:var(--slate);text-transform:uppercase;margin-top:16px}
+.ans{font:700 22px 'Rethink Sans';margin-top:4px}.why{margin-top:6px;font-size:17px;line-height:1.35}
+.hr{height:1px;background:var(--line);margin:16px 0 0}
+.mark{display:inline-flex;gap:6px;align-items:center;font:600 13px -apple-system,system-ui;color:var(--slate);border:1px solid #C9CCD3;border-radius:14px;padding:4px 10px;margin-top:8px}
+.foot{position:absolute;left:20px;right:20px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:var(--slate)}
+.chip{background:#EEF0F3;border-radius:16px;padding:7px 14px;color:var(--ink)}
+.primary{position:absolute;left:16px;right:16px;bottom:18px;height:56px;border-radius:28px;background:#1F2024;color:#fff;display:grid;place-items:center;font-weight:600;font-size:17px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.25)}
+.sheet{position:absolute;left:0;right:0;top:58px;bottom:0;background:var(--page);border-radius:34px 34px 0 0;padding:14px 16px}
+.nav{display:flex;justify-content:space-between;align-items:center;font-size:17px;padding:6px 2px 14px}.nav b{font-weight:600}
+.q{font-size:15px;color:var(--slate);margin:10px 16px 8px}
+.list{background:#fff;border-radius:24px;overflow:hidden}
+.li{display:flex;justify-content:space-between;align-items:center;padding:0 16px;height:52px;border-top:1px solid var(--line);font-size:16px}.li:first-child{border-top:0}
+.ck{width:22px;height:22px;border-radius:11px;border:1.5px solid var(--slate)}.ck.on{background:var(--ink);border-color:var(--ink);color:#fff;font-size:13px;display:grid;place-items:center}
+.sw{width:51px;height:31px;border-radius:16px;background:#34C759;position:relative}.sw:after{content:'';position:absolute;right:2px;top:2px;width:27px;height:27px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.note{font-size:13px;color:var(--slate);margin:8px 16px 0;line-height:1.35}
+.new{outline:2px dashed #2C45F5;outline-offset:3px;border-radius:24px}
+.pill{position:absolute;left:24px;right:24px;bottom:92px;background:#1F2024;color:#fff;border-radius:26px;padding:14px 18px;font-size:15px}
+.pill .btn{margin-top:12px;background:#fff;color:var(--ink);border-radius:20px;height:40px;display:grid;place-items:center;font-weight:600}
+.pill .sub{margin-top:6px;font-size:13px;color:#C9CCD3}
+.sum{padding:0 16px;font-family:'Rethink Sans',sans-serif}.x{font-size:22px;padding:4px 6px 10px}
+.score{font:800 46px 'Rethink Sans'}.score small{font-size:20px;color:var(--slate);font-weight:700}
+.boxes{display:flex;gap:6px;margin:14px 0}.boxes span{width:32px;height:32px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px}.boxes span.n{background:#fff;color:var(--slate);border:1px solid #B9BCC4}.boxes span.u{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.ql{background:#fff;border-radius:24px;overflow:hidden}.qi{display:flex;gap:14px;padding:11px 16px;border-top:1px solid var(--line)}.qi:first-child{border:0}
+.qi .s{width:18px;font-weight:700;padding-top:12px}.qi small{color:var(--slate);font-size:13px}.qi div b{display:block;font-size:17px;margin-top:2px}
+</style></head><body>
+<h1>#255.5 Bod za neuznanú odpoveď · náhľad</h1>
+<div style="color:var(--slate);max-width:860px">Len hra sám. Hráč v hlásení zaškrtne „Moju odpoveď to neuznalo“ a môže si pripísať bod, najviac raz za kvíz. Modrá prerušovaná čiara = nový prvok, v appke nebude.</div>
+
+<h2>1. Ponuka bodu: dva varianty</h2>
+<div class="row">
+<div><div class="phone" id="mock-a-sheet-switch"><div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="dim"></div>
+ <div class="sheet"><div class="nav"><span>Zruš</span><b>Nahlás otázku</b><b>Pošli</b></div>
+ <div class="q">Ako sa volá najvyšší vrch Slovenska?</div>
+ <div class="list">
+  <div class="li">Odpoveď alebo fakt nesedí<span class="ck"></span></div>
+  <div class="li">Problém so zdrojom<span class="ck"></span></div>
+  <div class="li">Moju odpoveď to neuznalo<span class="ck on">✓</span></div>
+  <div class="li">Otázka je nejasná<span class="ck"></span></div>
+  <div class="li">Viac odpovedí je správnych<span class="ck"></span></div>
+  <div class="li">Otázka prezrádza odpoveď<span class="ck"></span></div>
+  <div class="li">Chyba v jazyku alebo preklade<span class="ck"></span></div>
+  <div class="li">Táto otázka už bola<span class="ck"></span></div>
+ </div>
+ <div style="margin-top:16px" class="new"><div class="list"><div class="li">Pripíš mi za ňu bod<span class="sw"></span></div></div>
+ <div class="note">Bod si môžeš pripísať raz za kvíz. Pri otázke uvidíš „Uznané tebou“.</div></div>
+ </div></div><div class="cap"><b>Variant A.</b> Prepínač sa objaví len pri dôvode „Moju odpoveď to neuznalo“, predvolene zapnutý. Bod ide spolu s hlásením po ťuknutí na Pošli.</div></div>
+
+<div><div class="phone" id="mock-b-thanks-button"><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="bar"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><b>4/10</b></div>
+ <div class="tool"><span>⋯</span><span>✕</span></div>
+ <div class="rcard"><div class="verdict" style="color:var(--miss)">✕ Nesprávne</div>
+  <div class="big" style="color:var(--miss);text-decoration:line-through">Gerlach</div>
+  <div class="lab">Správna odpoveď</div><div class="ans">Gerlachovský štít</div>
+  <div class="hr"></div><div class="lab">Prečo</div><div class="why">Gerlachovský štít vo Vysokých Tatrách má 2 655 metrov.</div>
+  <div class="foot"><span class="chip">▤ Zobraz otázku</span><span>Overené · zdroj ›</span></div></div>
+ <div class="pill new"><div>Vďaka, pozrieme sa na to.</div><div class="sub">Myslíš, že tvoja odpoveď bola správna?</div><div class="btn">Pripíš mi bod</div></div>
+ <div class="primary">Ďalej →</div></div><div class="cap"><b>Variant B.</b> Hárok sa nemení. Po odoslaní hlásenia s týmto dôvodom ostane poďakovanie dlhšie a nesie jedno tlačidlo. Ak ho hráč neťukne, poďakovanie zmizne ako dnes.</div></div>
+</div>
+
+<h2>2. Po pripísaní bodu</h2>
+<div class="row">
+<div><div class="phone" id="mock-result-accepted"><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="bar"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><b>4/10</b></div>
+ <div class="tool"><span>⋯</span><span>✕</span></div>
+ <div class="rcard"><div class="verdict" style="color:var(--ok)">✓ Správne</div>
+  <div class="big" style="color:var(--ok)">Gerlach</div>
+  <div class="mark new">✓ Uznané tebou</div>
+  <div class="lab">Správna odpoveď</div><div class="ans">Gerlachovský štít</div>
+  <div class="hr"></div><div class="lab">Prečo</div><div class="why">Gerlachovský štít vo Vysokých Tatrách má 2 655 metrov.</div>
+  <div class="foot"><span class="chip">▤ Zobraz otázku</span><span>Overené · zdroj ›</span></div></div>
+ <div class="primary">Ďalej →</div></div><div class="cap">Odpoveď prejde na zelenú bez preškrtnutia a počíta sa ako správna. Pod ňou tichá značka „Uznané tebou“ (sivý obrys, nie zelená plocha); správna odpoveď ostáva viditeľná.</div></div>
+
+<div><div class="phone" id="mock-summary-accepted"><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="sum"><div class="x">✕</div><div class="lab" style="margin:0">Zemepis</div>
+ <div class="score">8 <small>z 10</small></div>
+ <div style="color:var(--slate);font-size:15px">Správne 8 · Nesprávne 2 · Preskočené 0</div>
+ <div class="boxes"><span>✓</span><span>✓</span><span>✓</span><span class="u new" style="border-radius:7px">✓</span><span>✓</span><span class="n">✕</span><span>✓</span><span>✓</span><span class="n">✕</span><span>✓</span></div>
+ <div class="lab">Otázky</div>
+ <div class="ql" style="margin-top:8px">
+  <div class="qi"><span class="s" style="color:var(--ok)">✓</span><div><small>Ktorá rieka tečie cez Košice?</small><b>Hornád</b></div></div>
+  <div class="qi"><span class="s" style="color:var(--ok)">✓</span><div><small>Hlavné mesto Slovinska?</small><b>Ľubľana</b></div></div>
+  <div class="qi"><span class="s" style="color:var(--ok)">✓</span><div><small>Najdlhšia rieka Európy?</small><b>Volga</b></div></div>
+  <div class="qi"><span class="s" style="color:var(--ok)">✓</span><div><small>Ako sa volá najvyšší vrch Slovenska?</small><b>Gerlach</b><span class="mark new" style="margin-top:6px">✓ Uznané tebou</span></div></div>
+  <div class="qi"><span class="s" style="color:var(--ok)">✓</span><div><small>Koľko štátov má USA?</small><b>50</b></div></div>
+ </div></div>
+ <div class="primary" style="bottom:62px">Ďalší kvíz →</div><div style="position:absolute;bottom:22px;width:100%;text-align:center;font-weight:600">⌂ Úvod</div></div>
+ <div class="cap">V súhrne je štvorček tej otázky biely s čiernym obrysom (nie plný) a v zozname nesie tú istú značku. Skóre ju počíta ako správnu.</div></div>
+</div>
+
+<h2>3. Limit raz za kvíz je minutý</h2>
+<div class="row">
+<div><div class="phone" id="mock-a-limit-used"><div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="dim"></div>
+ <div class="sheet"><div class="nav"><span>Zruš</span><b>Nahlás otázku</b><b>Pošli</b></div>
+ <div class="q">Koľko kostí má dospelý človek?</div>
+ <div class="list">
+  <div class="li">Odpoveď alebo fakt nesedí<span class="ck"></span></div>
+  <div class="li">Problém so zdrojom<span class="ck"></span></div>
+  <div class="li">Moju odpoveď to neuznalo<span class="ck on">✓</span></div>
+  <div class="li">Otázka je nejasná<span class="ck"></span></div>
+  <div class="li">Viac odpovedí je správnych<span class="ck"></span></div>
+  <div class="li">Otázka prezrádza odpoveď<span class="ck"></span></div>
+  <div class="li">Chyba v jazyku alebo preklade<span class="ck"></span></div>
+  <div class="li">Táto otázka už bola<span class="ck"></span></div>
+ </div>
+ <div class="note new" style="margin-top:16px;padding:6px 4px">Bod si v tomto kvíze už pripísaný máš. Hlásenie aj tak pošli, pozrieme sa na to.</div>
+ </div></div><div class="cap"><b>Variant A, limit minutý.</b> Namiesto prepínača jedna sivá veta. Hlásenie ide normálne.</div></div>
+
+<div><div class="phone" id="mock-b-limit-used"><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="bar"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><b>7/10</b></div>
+ <div class="tool"><span>⋯</span><span>✕</span></div>
+ <div class="rcard"><div class="verdict" style="color:var(--miss)">✕ Nesprávne</div>
+  <div class="big" style="color:var(--miss);text-decoration:line-through">208</div>
+  <div class="lab">Správna odpoveď</div><div class="ans">206</div>
+  <div class="hr"></div><div class="lab">Prečo</div><div class="why">Novorodenec ich má okolo 300, časť z nich počas rastu zrastie.</div>
+  <div class="foot"><span class="chip">▤ Zobraz otázku</span><span>Overené · zdroj ›</span></div></div>
+ <div class="pill new"><div>Vďaka, pozrieme sa na to.</div><div class="sub">Bod si v tomto kvíze už pripísaný máš.</div></div>
+ <div class="primary">Ďalej →</div></div><div class="cap"><b>Variant B, limit minutý.</b> Poďakovanie bez tlačidla, s jednou vetou prečo.</div></div>
+</div>
+<p style="color:var(--slate);max-width:860px;margin-top:28px">Denná výzva a hra spolu: ponuka sa vôbec neukáže, hlásenie funguje ako dnes.</p>
+</body></html>

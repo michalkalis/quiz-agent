@@ -26397,6 +26397,126 @@
           }
         }
       }
+    },
+    "Topics for kids" : {
+      "comment" : "Hra spolu (#257.9): the row in What we play and the title of the kids topics screen",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Témata pro děti"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Topics for kids"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Témy pre deti"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Теми для дітей"
+          }
+        }
+      }
+    },
+    "A kids topic is played on its own, with more time to answer and no ranking at the end." : {
+      "comment" : "Hra spolu (#257.9): note under the kids topics",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dětské téma se hraje samostatně, s delším časem na odpověď a bez pořadí na konci."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kids topic is played on its own, with more time to answer and no ranking at the end."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detská téma sa hrá samostatne, s dlhším časom na odpoveď a bez poradia na konci."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дитяча тема грається окремо, з довшим часом на відповідь і без рейтингу наприкінці."
+          }
+        }
+      }
+    },
+    "no ranking" : {
+      "comment" : "Hra spolu: part of the rules of a kids game (it ends without a ranking)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bez pořadí"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no ranking"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bez poradia"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "без рейтингу"
+          }
+        }
+      }
+    },
+    "Finished" : {
+      "comment" : "Hra spolu (#257.9): small label on the end card of a kids game",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dohráno"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finished"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dohrané"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зіграно"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

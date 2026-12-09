@@ -6,8 +6,8 @@
 //  matter:
 //  - the Together tab is gone, so every way into a game (the button, the
 //    nearby notice, a join link, the start setup) must still reach one;
-//  - Multiplayer leaves with the server switch and with "With kids" (kids
-//    multiplayer is a later step), so a kid never lands in an adult game;
+//  - Multiplayer leaves only with the server switch; "With kids" keeps it
+//    (#257.9: a kids game together exists now);
 //  - the notice never names a host and the sheet never shows an empty
 //    "Looking for games…" right after the notice promised one.
 //
@@ -42,11 +42,10 @@ struct TogetherEntryTests {
 
     // MARK: Visibility
 
-    @Test("Multiplayer is offered only with the server switch on and With kids off")
+    @Test("Multiplayer is offered exactly while the server switch is on")
     func offered() {
-        #expect(TogetherEntry.isOffered(enabled: true, kidsOn: false))
-        #expect(!TogetherEntry.isOffered(enabled: false, kidsOn: false))
-        #expect(!TogetherEntry.isOffered(enabled: true, kidsOn: true))
+        #expect(TogetherEntry.isOffered(enabled: true))
+        #expect(!TogetherEntry.isOffered(enabled: false))
     }
 
     @Test("the notice says one game or several, and nothing for none")
@@ -105,11 +104,11 @@ struct TogetherEntryTests {
         #expect(home.ids.contains("home.startQuiz"))
     }
 
-    @Test("With kids on, Multiplayer and the notice are hidden even with a game nearby")
-    func kidsHideIt() async throws {
+    @Test("With kids on, Multiplayer and the notice stay: a kids game together exists (#257.9)")
+    func kidsKeepIt() async throws {
         let home = try await homeIDs(together: makeEntry(), kids: true, nearbyRooms: 1)
         #expect(home.ids.contains("home.startFamily"))
-        #expect(home.ids.isDisjoint(with: ["home.multiplayer", "home.nearbyNotice"]))
+        #expect(home.ids.isSuperset(of: ["home.multiplayer", "home.nearbyNotice"]))
     }
 
     @Test("one game nearby: a notice without any host name")

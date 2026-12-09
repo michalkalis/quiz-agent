@@ -62,6 +62,9 @@
         private(set) var moves: [String?] = []
         /// #240.9: the other player answers only on `othersAnswer()`.
         var othersAnswerLater = false
+        /// #257.9: the room plays a kids topic: the state carries it, and the
+        /// final lists players in join order with no ranks or awards.
+        var kidsGame: (ageBand: String, topic: RoomState.Topic)?
         /// #240.9: once everyone answered the question stays in grading until `finishGrading()`.
         var holdGrading = false
         /// #240.9: question numbers the judge could not grade (cancelled for everyone).
@@ -444,7 +447,7 @@
                 )
             }
             let finished = status == .finished
-            let ranked = players.sorted { $0.score > $1.score }
+            let ranked = kidsGame == nil ? players.sorted { $0.score > $1.score } : players
             return RoomState(
                 roomId: Self.roomId,
                 version: version,
@@ -462,12 +465,15 @@
                 round: index >= 0 && !awaiting ? currentRound(revealed: phase == .revealed) : nil,
                 finishedReason: finishedReason,
                 ranking: finished ? ranked.enumerated().map { i, p in
-                    RoomState.Rank(participantId: p.participantId, rank: i + 1, score: p.score, correctCount: Int(p.score))
+                    RoomState.Rank(participantId: p.participantId, rank: kidsGame == nil ? i + 1 : 0, score: p.score, correctCount: Int(p.score))
                 } : nil,
                 rounds: finished ? closed : nil,
                 away: finished && role == .host ? [RoomState.Away(participantId: Self.otherId, questions: 1)] : nil,
-                awards: finished ? awards : nil,
-                awaitingQuestion: awaiting ? true : nil
+                awards: finished && kidsGame == nil ? awards : nil,
+                awaitingQuestion: awaiting ? true : nil,
+                ageBand: kidsGame?.ageBand,
+                topic: kidsGame?.topic,
+                ranked: kidsGame == nil ? nil : false
             )
         }
 

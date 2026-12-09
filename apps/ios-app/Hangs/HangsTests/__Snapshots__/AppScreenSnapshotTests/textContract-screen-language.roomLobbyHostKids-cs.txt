@@ -1,0 +1,29 @@
+# texts
+Naskenuj a přidej se
+Hráči na stejné Wi-Fi najdou hru i v Trubbu pod tlačítkem Multiplayer.
+Pošli odkaz
+Přidej se k mé hře v Trubbu
+Odkaz funguje i pro kamarády v jiném městě.
+Hráči
+2
+M
+Michal
+ty · hostitel
+J
+Jana
+Co hrajeme
+Dinosaury · 4–6
+Pravidla hry
+6 otázek · After each question · 45 s · no ranking
+Začni hru
+# identifiers
+room.qr
+room.share
+room.player.p_you
+room.player.p_other
+room.player.remove.p_other
+room.lobby.content
+room.lobby.content.summary
+room.lobby.rules
+room.lobby.summary
+room.start

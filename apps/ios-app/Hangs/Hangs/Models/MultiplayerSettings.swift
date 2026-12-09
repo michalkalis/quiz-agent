@@ -66,3 +66,10 @@ extension MultiplayerSettings {
         String(localized: "\(seconds) s", bundle: .interface, locale: .interface, comment: "Hra spolu (#212)")
     }
 }
+
+extension MultiplayerSettings {
+    /// #257.9: the answer time a kids topic starts with: more time for 4–6.
+    static func kidsAnswerSeconds(for band: FamilyBand) -> Int {
+        band == .kids4to6 ? 45 : 30
+    }
+}

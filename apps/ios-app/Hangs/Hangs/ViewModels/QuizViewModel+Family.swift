@@ -55,6 +55,12 @@ extension QuizViewModel {
         return FamilyRound(band: band, topic: topic.key, roundSize: topic.roundSize)
     }
 
+    /// #257.9: a game together starts with Home's age and topic while "With kids" is on.
+    var kidsContentFromHome: RoomContent? {
+        guard isFamilyModeOn, let band = familySettings.band, let topic = familyTopic else { return nil }
+        return .kids(band: band, topic: topic)
+    }
+
     /// The session in play is a family round (also after a restore: the
     /// server echoes the band on the session).
     var isFamilySession: Bool { currentSession?.ageBand != nil }

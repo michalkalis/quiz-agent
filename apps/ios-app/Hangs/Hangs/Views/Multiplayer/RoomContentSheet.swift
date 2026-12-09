@@ -23,14 +23,16 @@ struct RoomContentSheet: View {
     @State private var picked: RoomContent
     @State private var pickedCategories: [String]
     @State private var showingOrderFlow = false
+    @State private var showingKids: Bool
     /// #256.6a: what the "Custom topic for this group" row needs; nil (previews,
     /// tests of the list alone) leaves the picker as it was.
     private let createPack: MyPacksCreatePack?
 
     /// `orderFlowOpen` starts the sheet with the order flow already up: tests
     /// cannot read a tap's @State change out of a hosted view.
-    init(viewModel: RoomViewModel, packs: MyPacksViewModel, createPack: MyPacksCreatePack? = nil, orderFlowOpen: Bool = false) {
+    init(viewModel: RoomViewModel, packs: MyPacksViewModel, createPack: MyPacksCreatePack? = nil, orderFlowOpen: Bool = false, kidsOpen: Bool = false) {
         _showingOrderFlow = State(initialValue: orderFlowOpen)
+        _showingKids = State(initialValue: kidsOpen)
         self.viewModel = viewModel
         self.packs = packs
         self.createPack = createPack
@@ -39,6 +41,18 @@ struct RoomContentSheet: View {
     }
 
     var body: some View {
+        // #257.9: the kids topics take the sheet's place, with their own Back.
+        Group {
+            if showingKids {
+                RoomKidsPicker(viewModel: viewModel, picked: $picked) { showingKids = false }
+            } else {
+                sheetContent
+            }
+        }
+        .presentationDetents([.large])
+    }
+
+    private var sheetContent: some View {
         VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.md) {
             HStack {
                 Button("Cancel") { dismiss() }
@@ -58,6 +72,7 @@ struct RoomContentSheet: View {
                 VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.md) {
                     HangsSectionLabel(text: "Categories")
                     CategoryListView(categories: categoriesBinding, extras: viewModel.extraCategories(), showsSelection: picked == .categories)
+                    if !viewModel.kidsBands.isEmpty { kidsRow }
                     if canOrderPack || !packRows.isEmpty {
                         HangsSectionLabel(text: "My packs")
                         HangsCard {
@@ -79,7 +94,6 @@ struct RoomContentSheet: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .padding(Theme.Hangs.Spacing.md)
-        .presentationDetents([.large])
         .task { if viewModel.packsEnabled() { await packs.refresh() } }
         // The order keeps running behind the sheet; closing it shows the new
         // order in the list ("N of M ready", selectable from its first questions).
@@ -93,6 +107,42 @@ struct RoomContentSheet: View {
                     onClose: { showingOrderFlow = false }
                 )
             }
+        }
+    }
+
+    /// #257.9: one row, for the rare kids game; it opens the kids topics.
+    private var kidsRow: some View {
+        HangsCard {
+            Button {
+                showingKids = true
+            } label: {
+                HStack(spacing: Theme.Hangs.Spacing.sm) {
+                    VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
+                        Text("Topics for kids")
+                            .font(.hangsLabel)
+                            .foregroundStyle(Theme.Hangs.Colors.ink)
+                        if let kids = picked.kids {
+                            Text(verbatim: RoomViewModel.kidsLine(topic: kids.topic.name, band: kids.band))
+                                .font(.hangsCaption)
+                                .foregroundStyle(Theme.Hangs.Colors.muted)
+                                .lineLimit(1)
+                                .accessibilityIdentifier("room.content.kids.summary")
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Image(systemName: "chevron.right")
+                        .font(.hangsCaption.weight(.semibold))
+                        .foregroundStyle(Theme.Hangs.Colors.mutedFaint)
+                        .accessibilityHidden(true)
+                }
+                .padding(.horizontal, Theme.Hangs.Spacing.md)
+                .padding(.vertical, Theme.Hangs.Spacing.xs)
+                .frame(minHeight: Metrics.rowHeight)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(picked.kids != nil ? .isSelected : [])
+            .accessibilityIdentifier("room.content.kids")
         }
     }
 

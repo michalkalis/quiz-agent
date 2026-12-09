@@ -27,12 +27,18 @@ struct RoomFinalView: View {
         VStack(spacing: Theme.Hangs.Spacing.md) {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.md) {
-                    if let winner = viewModel.rankRows.first {
-                        winnerCard(winner)
-                    }
-                    ranking
-                    if !viewModel.awardRows.isEmpty {
-                        awards
+                    if viewModel.isRanked {
+                        if let winner = viewModel.rankRows.first {
+                            winnerCard(winner)
+                        }
+                        ranking
+                        if !viewModel.awardRows.isEmpty {
+                            awards
+                        }
+                    } else {
+                        // #257.9: a kids game ends without a winner, ranks or awards.
+                        kidsHero
+                        kidsPlayers
                     }
                     if viewModel.isHost, !viewModel.awayRows.isEmpty {
                         awayNote
@@ -63,7 +69,7 @@ struct RoomFinalView: View {
                 .disabled(viewModel.isWorking)
                 .accessibilityIdentifier("room.playAgain")
                 HStack(spacing: Theme.Hangs.Spacing.xs) {
-                    shareButton
+                    if viewModel.isRanked { shareButton }
                     HangsSecondaryButton(title: "Done", singleLineTitle: true, action: onClose)
                         .accessibilityIdentifier("room.done")
                 }
@@ -77,7 +83,7 @@ struct RoomFinalView: View {
                         .multilineTextAlignment(.center)
                         .accessibilityIdentifier("room.final.waitingForHost")
                 }
-                shareButton
+                if viewModel.isRanked { shareButton }
                 HangsPrimaryButton(title: "Done", action: onClose)
                     .accessibilityIdentifier("room.done")
             }

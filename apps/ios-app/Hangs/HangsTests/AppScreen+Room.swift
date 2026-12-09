@@ -20,11 +20,19 @@ extension AppScreen {
         let rooms = MockRoomService()
         // The reveal and final screens show the per-question reveal; the
         // lobbies and the rules sheet show the defaults.
-        let settings = [.roomReveal, .roomRevealTyped, .roomRevealPaused, .roomRevealCancelled, .roomFinal, .roomFinalExpanded, .roomFinalGuest].contains(self) ? MultiplayerSettings(revealMode: .question) : MultiplayerSettings()
-        let model = Self.roomModel(rooms, guestName: [.roomLobbyGuest, .roomQuestion, .roomRevealPaused, .roomQuestionReading, .roomQuestionGrading, .roomFinalGuest, .roomQuestionPaused, .roomQuestionTyped, .roomQuestionRecording, .roomAwaitingQuestion].contains(self) ? "Peťo" : nil, settings: settings)
+        let settings = [.roomReveal, .roomRevealTyped, .roomRevealPaused, .roomRevealCancelled, .roomFinal, .roomFinalExpanded, .roomFinalGuest, .roomFinalKids].contains(self) ? MultiplayerSettings(revealMode: .question) : MultiplayerSettings()
+        let isKids = self == .roomLobbyHostKids || self == .roomFinalKids
+        if isKids { rooms.kidsGame = ("kids_4_6", RoomState.Topic(key: "family-dinosaurs", name: "Dinosaury")) }
+        let model = Self.roomModel(rooms, kids: isKids, guestName: [.roomLobbyGuest, .roomQuestion, .roomRevealPaused, .roomQuestionReading, .roomQuestionGrading, .roomFinalGuest, .roomQuestionPaused, .roomQuestionTyped, .roomQuestionRecording, .roomAwaitingQuestion].contains(self) ? "Peťo" : nil, settings: settings)
         switch self {
         case .roomLobbyHost:
             await model.beginHosting()
+        case .roomLobbyHostKids:
+            // #257.9: "What we play" shows the kids topic and the rules say no ranking.
+            await model.beginHosting()
+            model.stopAll()
+            let packs = MyPacksViewModel(service: MockPackOrderService(listResult: .success([])), playedCount: { _ in 0 })
+            return AnyView(RoomLobbyHostView(viewModel: model, packs: packs).background(Theme.Hangs.Colors.bg))
         case .roomLobbyHostFull:
             // #224: four players and the start button on one screen, no scrolling.
             rooms.extraGuests = ["Peťo", "Zuzka"]
@@ -138,7 +146,7 @@ extension AppScreen {
             await model.readTask?.value
             model.stopAll()
             return AnyView(RoomRulesSheet(viewModel: model).background(Theme.Hangs.Colors.bg))
-        case .roomFinal, .roomFinalExpanded, .roomRankingShareImage:
+        case .roomFinal, .roomFinalExpanded, .roomRankingShareImage, .roomFinalKids:
             await model.beginHosting()
             await model.startGame()
             await model.readTask?.value
@@ -164,7 +172,7 @@ extension AppScreen {
         return AnyView(RoomFlowView(viewModel: model, onShowPlans: {}, onClose: {}))
     }
 
-    private static func roomModel(_ rooms: MockRoomService, guestName: String?, settings: MultiplayerSettings) -> RoomViewModel {
+    private static func roomModel(_ rooms: MockRoomService, kids: Bool = false, guestName: String?, settings: MultiplayerSettings) -> RoomViewModel {
         let network = MockNetworkService()
         network.mockSession = QuizResponse.previewStartQuiz.session
         network.mockResponse = .previewStartQuiz
@@ -176,7 +184,9 @@ extension AppScreen {
         return RoomViewModel(
             rooms: rooms, network: network, audio: MockAudioService(), solo: .default, deviceId: "snapshot",
             accountName: guestName == nil ? "Michal" : nil, names: names, settingsStore: store, calls: StillCalls(),
-            clock: AnyClock(TestClock()), languageCode: "en", isOffCellular: { true }
+            clock: AnyClock(TestClock()), languageCode: "en", isOffCellular: { true },
+            kidsCatalog: { FamilyModeFixtures.topics.topicsByBand },
+            homeKids: { kids ? .kids(band: .kids4to6, topic: FamilyTopic(key: "family-dinosaurs", name: "Dinosaury", roundSize: 6)) : nil }
         )
     }
 }

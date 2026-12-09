@@ -40,11 +40,11 @@ extension AppScreen {
             await makeDaily()
         case .roomLobbyHost, .roomLobbyGuest, .roomQuestion, .roomQuestionHost, .roomReveal, .roomRevealTyped, .roomRevealPaused, .roomFinal, .roomFinalExpanded, .roomRules, .roomRulesLobby, .roomLobbyHostFull,
              .roomQuestionReading, .roomQuestionGrading, .roomRevealCancelled, .roomFinalGuest, .roomRankingShareImage,
-             .roomQuestionPaused, .roomQuestionPausedHost, .roomQuestionTyped, .roomQuestionTypedHost, .roomQuestionRecording, .roomAwaitingQuestion:
+             .roomQuestionPaused, .roomQuestionPausedHost, .roomQuestionTyped, .roomQuestionTypedHost, .roomQuestionRecording, .roomAwaitingQuestion, .roomLobbyHostKids, .roomFinalKids:
             await makeRoom()
         case .recapShareImage:
             makeRecapShareImage()
-        case .sharedQuizRanking, .homeSharedPaste, .roomContentPicker:
+        case .sharedQuizRanking, .homeSharedPaste, .roomContentPicker, .roomKidsPicker:
             await makeSharedQuiz()
         case .profile, .profileNewPlayer, .profileLoadFailed, .allStats:
             await makeProfile()

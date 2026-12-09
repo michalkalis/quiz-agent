@@ -39,9 +39,17 @@ struct HomePage {
     /// Flips the switch where the control itself sits (the trailing end of
     /// the row): the row's centre is its label, and a tap there depends on
     /// how the runtime hit-tests a Toggle row (red on CI, green locally).
-    func flipKidsSwitch() {
-        if !kidsSwitch.isHittable { app.swipeUp() }
-        kidsSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+    /// `expecting` is what the flip must bring up (the age sheet's first band).
+    /// A tap that lands while Home is still settling on a slow runner is
+    /// lost without a trace (the switch just stays off), so the flip is
+    /// repeated once when the expected element does not show.
+    func flipKidsSwitch(expecting: XCUIElement? = nil) {
+        for attempt in 1 ... 2 {
+            if !kidsSwitch.isHittable { app.swipeUp() }
+            kidsSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+            guard let expecting, attempt == 1 else { return }
+            if expecting.waitForExistence(timeout: 5) { return }
+        }
     }
 
     /// Opens "All quiz settings" (question count, language, when to show answers).

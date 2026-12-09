@@ -37,6 +37,9 @@ Veľké zjednodušenie. Úvod je obrazovka, kde si hráč nastaví hru a spustí
 | Hra: tlačidlá | „Ďalšia“ napísaná slovom. „Zopakuj“ vpravo hore pri otázke, nie dole. Písanie ako ikona. Odpočet premýšľania v tlačidle „Odpovedz“. |
 | Hra: odpoveď | Možnosť sa zvýrazňuje, ako ju appka rozpoznáva. Tlačidlo Stop zaniká; ťuknutie na „Počúvam“ nahrávanie ukončí (poistka do hluku). |
 | Hra: pokyny | Hovorí ich hlas: po dočítaní „premýšľaj“, po vypršaní času „odpovedaj“ a krátky tón. |
+| Tlačidlo: rozpoznávanie | Farba sa rozleje po celom tlačidle, bez postupujúcej hrany (founder 2026-12-08: mäkká hrana len ak je signál plynulý; rozpoznanie prichádza v skokoch, preto možnosť C). |
+| Texty | Nadpis v nastaveniach znie „Všetky nastavenia kvízu“ (pravidlo textov: kvíz, nie hra). |
+| Vydanie | Founder 2026-12-08: táto verzia ide čo najskôr do bety a potom do App Store. |
 
 Rozhodnutie z mojej strany (bežná vec vzhľadu): vedľajšie tlačidlo na bielej karte má svetlosivé telo, inak by na bielom zaniklo.
 
@@ -68,6 +71,9 @@ Animácie sa dajú spraviť nástrojmi od Apple, bez cudzej knižnice (rešerš 
 
 - Hra spolu s deťmi, spôsob výberu: founder zvažuje, že detské témy budú v multiplayeri len kategórie navyše a nič iné sa nezmení (2026-12-08). Návrh na potvrdenie pred krokom 257.9: témy ako kategórie navyše zoskupené podľa veku, a keď hostiteľ vyberie detskú tému, koniec hry je bez poradia.
 - Úvod pri veľkom písme: dnes má vlastné rozloženie.
+- Súhlas so službami AI: po zrušení sprievodcu je len poznámka pod Štartom. Otázka na stránke `/decide` z 2026-12-09 (potvrdenie pri prvom Štarte, alebo nechať poznámku); do rozhodnutia ostáva poznámka.
+- Beta: čakať na multiplayer s deťmi, alebo vydať skôr (tá istá stránka).
+- Nedorobky po krokoch: živé tlačidlá v ovládaní hry spolu, zvýraznenie možnosti počas rozpoznávania, hlasitosť a hlasový Štart treba overiť na telefóne.
 - Stavať sa začne, až keď to founder povie (12-08: „zatiaľ nie“).
 
 ## Riziká pre hráčov

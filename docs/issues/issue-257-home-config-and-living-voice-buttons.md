@@ -1,6 +1,6 @@
 # #257 — Úvod ako nastavenie hry a živé hlasové tlačidlá
 
-**Triage:** enhancement · ready-for-human (vzhľad aj Úvod s deťmi a hrou spolu rozhodnuté 2026-12-08, founder ešte nepovedal, kedy sa má stavať)
+**Triage:** enhancement · built 2026-12-09 (všetkých deväť krokov zlúčených, server nasadený; čaká na betu a skúšku na telefóne)
 **Zdroj:** founder 2026-12-08, šesť stránok `/decide` v session quiz-agent-70 (odpovede z toho istého dňa).
 **Nadväzuje:** #253 (Úvodné nastavenie pred hraním, jednoduchší Úvod: toto ho nahrádza), #122 (spätná väzba na hlasové povely a slovo „štart“), #243 (hlasová navigácia), #254 (vizuálne pravidlá).
 **Živá ukážka schválenej podoby:** [`docs/design/variants/issue-257-living-voice-buttons.html`](../design/variants/issue-257-living-voice-buttons.html) (otvor v prehliadači, reaguje na mikrofón).
@@ -69,12 +69,12 @@ Animácie sa dajú spraviť nástrojmi od Apple, bez cudzej knižnice (rešerš 
 
 ## Čo treba ešte rozhodnúť s founderom
 
-- Hra spolu s deťmi, spôsob výberu: founder zvažuje, že detské témy budú v multiplayeri len kategórie navyše a nič iné sa nezmení (2026-12-08). Návrh na potvrdenie pred krokom 257.9: témy ako kategórie navyše zoskupené podľa veku, a keď hostiteľ vyberie detskú tému, koniec hry je bez poradia.
+- Hra spolu s deťmi: rozhodnuté 2026-12-09 a postavené (krok 257.9): jeden riadok „Témy pre deti“ vo výbere, témy na ďalšej obrazovke; koniec bez poradia, každý vidí, koľko kto vedel; čas sa predĺži sám (45 s pre 4–6, 30 s starší), hostiteľ ho môže zmeniť; stará verzia appky sa do detskej hry nepridá a vidí výzvu na aktualizáciu.
 - Úvod pri veľkom písme: dnes má vlastné rozloženie.
-- Súhlas so službami AI: po zrušení sprievodcu je len poznámka pod Štartom. Otázka na stránke `/decide` z 2026-12-09 (potvrdenie pri prvom Štarte, alebo nechať poznámku); do rozhodnutia ostáva poznámka.
-- Beta: čakať na multiplayer s deťmi, alebo vydať skôr (tá istá stránka).
+- Súhlas so službami AI: rozhodnuté 2026-12-09, ostáva poznámka pod Štartom.
+- Beta: rozhodnuté 2026-12-09, až so všetkým vrátane multiplayeru s deťmi; súčasní hráči nesmú mať horšiu skúsenosť. Vynútená aktualizácia sa zapne najskôr po vydaní novej verzie v App Store.
 - Nedorobky po krokoch: živé tlačidlá v ovládaní hry spolu, zvýraznenie možnosti počas rozpoznávania, hlasitosť a hlasový Štart treba overiť na telefóne.
-- Stavať sa začne, až keď to founder povie (12-08: „zatiaľ nie“).
+- **Stav 2026-12-09:** všetkých deväť krokov je zlúčených v hlavnej vetve a server je nasadený. Ostáva overiť na telefóne: hlasový Štart, hlasitosť, odovzdanie mikrofónu. Beta na pokyn foundera; číslo buildu musí byť aspoň 97 (prepínač `room_kids_min_build`).
 
 ## Riziká pre hráčov
 

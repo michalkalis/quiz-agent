@@ -81,6 +81,28 @@ done
 migrate_svcs=("${build_svcs[@]}")
 up_svcs=("${build_svcs[@]}")
 
+# Outage-safe (#240 — quality program from the subscription, part 240.9 G): the
+# deploy itself runs detached from the SSH session (own session, no terminal),
+# so a dropped connection mid-swap cannot leave a service stopped with no
+# rollback. The SSH side only follows the log and returns the deploy's exit
+# code; if the connection drops, the deploy (and its rollback) still finish and
+# `status` shows the result.
+if [ -z "${TRUBBO_DEPLOY_DETACHED:-}" ]; then
+  logdir="${TRUBBO_DEPLOY_LOG_DIR:-/home/trubbo/trubbo/deploy-logs}"
+  mkdir -p "$logdir"
+  run="$logdir/$(date -u +%Y%m%dT%H%M%SZ)-${sha:0:8}"
+  TRUBBO_DEPLOY_DETACHED="$run" SSH_ORIGINAL_COMMAND="$cmd" \
+    setsid bash "$0" </dev/null >"$run.log" 2>&1 &
+  child=$!
+  log "running detached (pid $child), log $run.log"
+  tail -n +1 -f --pid="$child" "$run.log" || true
+  wait "$child" 2>/dev/null || true
+  [ -f "$run.rc" ] || die "deploy ended without an exit code; see $run.log"
+  exit "$(cat "$run.rc")"
+fi
+trap 'echo $? > "$TRUBBO_DEPLOY_DETACHED.rc"' EXIT
+trap '' HUP
+
 exec 9>"$LOCK"
 flock -w 600 9 || die "another deploy holds the lock"
 

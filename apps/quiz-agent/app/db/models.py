@@ -920,3 +920,41 @@ class AskedQuestion(Base):
     asked_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )
+
+
+class QuestionPull(Base):
+    """A question pulled from new draws after 3 different accounts reported it
+    (#255 — question report, step 255.4).
+
+    A separate record, not a ``review_status`` change: fixed sets (a daily
+    challenge already drawn, a shared quiz) re-read questions by status and
+    must keep theirs. Only the drawing paths exclude ``pulled`` and ``retired``
+    rows (``exclude_pulled`` in the retriever). ``returned`` = the founder put
+    the question back; it stays as history, and a later pull is a new row.
+    ``reason_counts`` and ``reporter_count`` are the reports as they stood at
+    the pull. At most one ``pulled`` / ``retired`` row per question.
+    """
+
+    __tablename__ = "question_pulls"
+    __table_args__ = (
+        Index(
+            "uq_question_pulls_active",
+            "question_id",
+            unique=True,
+            postgresql_where="status <> 'returned'",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    question_id: Mapped[str] = mapped_column(Text, nullable=False)
+    pulled_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+    reason_counts: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    reporter_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(Text, nullable=False)
+    decided_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )

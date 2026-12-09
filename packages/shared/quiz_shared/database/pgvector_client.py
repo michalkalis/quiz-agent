@@ -50,11 +50,14 @@ from sqlalchemy import (
     Table,
     Text,
     and_,
+    cast,
     column,
     delete,
+    exists,
     func,
     or_,
     select,
+    table,
     text,
 )
 from sqlalchemy import text as sa_text
@@ -173,6 +176,14 @@ questions_table = Table(
 )
 
 
+# #255 255.4 — questions pulled from new draws after player reports. The table
+# belongs to quiz-agent's alembic (same database); this lightweight handle is
+# deliberately NOT on `_metadata`, so no other app's create_all makes it.
+NOT_PULLED_KEY = "$not_pulled"
+PULL_EXCLUDING_STATUSES = ("pulled", "retired")
+_question_pulls = table("question_pulls", column("question_id"), column("status"))
+
+
 # Filter operators allowed via the QuestionStore.search filters dict.
 # ChromaDB-style ``{"$in": [...]}`` keeps `QuestionRetriever` filter
 # construction working unchanged at the seam.
@@ -186,6 +197,19 @@ def _build_where(filters: Dict[str, Any]) -> List[Any]:
             # the flat per-column dict cannot express. Each branch is a
             # filter dict of its own, ANDed internally.
             clauses.append(or_(*(and_(*_build_where(branch)) for branch in value)))
+            continue
+        if key == NOT_PULLED_KEY:
+            # #255 255.4: leave out questions pulled after player reports. Only
+            # the retriever's drawing paths send this key; fixed sets (daily
+            # challenge, shared quiz) never do, so they keep their questions.
+            if value:
+                clauses.append(
+                    ~exists().where(
+                        _question_pulls.c.question_id
+                        == cast(questions_table.c.id, Text),
+                        _question_pulls.c.status.in_(PULL_EXCLUDING_STATUSES),
+                    )
+                )
             continue
         col = questions_table.c.get(key)
         if col is None:

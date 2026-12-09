@@ -22,7 +22,7 @@ import uuid
 from datetime import timedelta, timezone
 from typing import Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -45,6 +45,7 @@ from ...analytics.session_kind import game_kind, session_build_channel
 from ...auth.identity import AuthSubject
 from ...db.base import utcnow
 from ...db.models import QuestionReport
+from ...question_pulls import notify_pull, record_pull_if_due
 from ...rate_limit import limiter
 from ...session.manager import SessionManager
 
@@ -138,6 +139,7 @@ async def report_question(
     session_id: str,
     question_id: str,
     body: QuestionReportRequest,
+    background: BackgroundTasks,
     session_manager: SessionManager = Depends(get_session_manager),
     sessionmaker=Depends(get_auth_sessionmaker),
     analytics: AnalyticsRecorder = Depends(get_analytics),
@@ -156,7 +158,15 @@ async def report_question(
             late = session is not None
         require_session_ownership(session, subject, session_id=session_id)  # #144
         return await _store_report(
-            request, session, question_id, body, sessionmaker, analytics, subject, late
+            request,
+            session,
+            question_id,
+            body,
+            sessionmaker,
+            analytics,
+            subject,
+            late,
+            background,
         )
     except TRANSIENT_INFRA_ERRORS as exc:
         logger.warning("Transient error on question report (%s): %s", session_id, exc)
@@ -175,6 +185,7 @@ async def report_room_question(
     room_id: str,
     question_id: str,
     body: QuestionReportRequest,
+    background: BackgroundTasks,
     rooms: Optional[RoomService] = Depends(get_rooms),
     sessionmaker=Depends(get_auth_sessionmaker),
     analytics: AnalyticsRecorder = Depends(get_analytics),
@@ -193,7 +204,15 @@ async def report_room_question(
         except RoomError as e:
             raise_http(e)
         return await _store_report(
-            request, session, question_id, body, sessionmaker, analytics, subject, False
+            request,
+            session,
+            question_id,
+            body,
+            sessionmaker,
+            analytics,
+            subject,
+            False,
+            background,
         )
     except TRANSIENT_INFRA_ERRORS as exc:
         logger.warning("Transient error on room question report (%s): %s", room_id, exc)
@@ -211,6 +230,7 @@ async def _store_report(
     analytics: AnalyticsRecorder,
     subject: AuthSubject,
     late: bool,
+    background: BackgroundTasks,
 ) -> QuestionReportResponse:
     session_id = session.session_id
     if not _was_served(session, question_id):
@@ -313,7 +333,20 @@ async def _store_report(
             .returning(QuestionReport.id)
         )
         report_id = (await db.execute(stmt)).scalar_one()
+        # 255.4: the third different account pulls the question from new
+        # draws, in the same transaction as the report that made it three.
+        pull = await record_pull_if_due(db, question_id, now)
         await db.commit()
+
+    if pull is not None:
+        # After the response: GitHub or the mail server being slow or down
+        # must never fail or delay the player's report (the pull is stored).
+        background.add_task(
+            notify_pull,
+            pull,
+            getattr(request.app.state, "question_store", None),
+            sessionmaker,
+        )
 
     analytics.emit(
         "question_reported",

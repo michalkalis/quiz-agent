@@ -71,15 +71,17 @@ SERVER_EVENTS: dict[str, frozenset[str]] = {
     ),
     # #212.5: game together. Under the host (created, finished) or the
     # guest (joined; via = nearby | qr | link).
-    "room_created": frozenset({"room_id"}),
+    "room_created": frozenset({"room_id", "age_band"}),
     "room_joined": frozenset({"room_id", "via"}),
-    "room_finished": frozenset({"room_id", "reason", "players", "questions_asked"}),
+    "room_finished": frozenset(
+        {"room_id", "reason", "players", "questions_asked", "age_band"}
+    ),
     # #232.2: the host's finished custom pack became a game together.
     "room_with_pack": frozenset({"room_id"}),
     # #240.9: the first question of a game together was served (players incl.
     # the host; rematch = "play again" with the same people), and the host
     # started such a "play again" after a finished game.
-    "room_started": frozenset({"room_id", "players", "rematch"}),
+    "room_started": frozenset({"room_id", "players", "rematch", "age_band"}),
     "room_rematch": frozenset({"room_id", "players"}),
     # #232: share a quiz by link. kind = round | daily | pack; opened under the
     # player who starts it (source app) or anonymously from the website's play

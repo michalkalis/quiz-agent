@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 from quiz_shared.models.session import QuizSession
 
+from ...family.topics import TOPIC_NAMES
 from ...rooms import rounds
 from ...rooms.awards import awards
 
@@ -49,7 +50,11 @@ class RoundOut(BaseModel):
 
 class RankOut(BaseModel):
     participant_id: str
-    rank: int
+    rank: int = Field(
+        description="1-based place by score. 0 in an unranked game (kids "
+        "topic, `ranked` false): nobody is ahead, and the rows follow the "
+        "order the players joined"
+    )
     score: float
     correct_count: int
 
@@ -79,8 +84,27 @@ class AwardOut(BaseModel):
     )
 
 
+class TopicOut(BaseModel):
+    """#257: the kids topic of the game, named in the session's language."""
+
+    key: str = Field(description="Topic key, e.g. family-dinosaurs")
+    name: str
+
+
 class GameView(BaseModel):
     """The game part of the room state (all optional: lobby has none)."""
+
+    age_band: Optional[str] = Field(
+        None, description="#257: kids_4_6 | kids_7_9 | kids_10_12; absent otherwise"
+    )
+    topic: Optional[TopicOut] = Field(
+        None, description="#257: the kids topic; absent for an ordinary game"
+    )
+    ranked: Optional[bool] = Field(
+        None,
+        description="#257: false for a kids game (no winner, no order by "
+        "score, no awards); true otherwise",
+    )
 
     reveal_mode: Optional[str] = Field(None, description="question | round")
     thinking_seconds: Optional[int] = Field(
@@ -156,19 +180,34 @@ def game_view(session: QuizSession, you) -> GameView:
         round=round_out(session, rnd, you, at) if rnd else None,
         finished_reason=game.finished_reason,
         awaiting_question=True if game.awaiting_question else None,
+        ranked=not game.age_band,
     )
+    if game.age_band:
+        view.age_band = game.age_band
+        if game.topic:
+            names = TOPIC_NAMES.get(game.topic, {})
+            view.topic = TopicOut(
+                key=game.topic,
+                name=names.get(session.language) or names.get("en") or game.topic,
+            )
     if game.finished_reason:
+        # #257: a kids game has no order by score: everyone in join order.
+        players = (
+            list(session.participants) if game.age_band else rounds.ranking(session)
+        )
         view.ranking = [
             RankOut(
                 participant_id=p.participant_id,
-                rank=i + 1,
+                rank=0 if game.age_band else i + 1,
                 score=p.score,
                 correct_count=p.correct_count,
             )
-            for i, p in enumerate(rounds.ranking(session))
+            for i, p in enumerate(players)
         ]
         view.rounds = [round_out(session, r, you, at) for r in game.rounds]
-        view.awards = [AwardOut(**a.__dict__) for a in awards(session)] or None
+        view.awards = (
+            None if game.age_band else [AwardOut(**a.__dict__) for a in awards(session)]
+        ) or None
         if you.is_host:
             counts: Dict[str, int] = {}
             for r in game.rounds:

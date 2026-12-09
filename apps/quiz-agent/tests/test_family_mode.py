@@ -208,7 +208,6 @@ async def test_server_sets_round_size_difficulty_images_and_topic(monkeypatch):
         ({"categories": [TOPIC, "family-your-body"]}, "family_topic_invalid"),
         ({"categories": ["science"]}, "family_topic_invalid"),
         ({}, "family_topic_invalid"),
-        ({"categories": [TOPIC], "mode": "multiplayer"}, "family_mode_conflict"),
         ({"categories": [TOPIC], "pack_id": "p"}, "family_mode_conflict"),
     ],
 )

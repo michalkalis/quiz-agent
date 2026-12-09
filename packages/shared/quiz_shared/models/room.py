@@ -84,7 +84,14 @@ class RoomGame(BaseModel):
     builds: Dict[str, int] = Field(default_factory=dict)
     # #256 task 256.6b: set only when the room accepted a pack still being
     # made: the lowest build every member must run (the switch at create).
+    # #257: a kids topic sets it too (the room_kids_min_build switch): the
+    # room's required build, so one mechanism refuses old builds for both.
     pack_min_build: Optional[int] = None
+    # #257: a game together on a kids topic (one band, one topic key): it is
+    # unranked (no winner, no order by score, no awards). None = ordinary
+    # game; stored rooms without the fields load as ordinary.
+    age_band: Optional[str] = None
+    topic: Optional[str] = None
     # #256 task 256.6b: the game caught up with the pack's generation and
     # waits for its next question; there is no current round meanwhile.
     awaiting_question: bool = False

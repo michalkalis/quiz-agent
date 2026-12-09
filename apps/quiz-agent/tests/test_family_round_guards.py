@@ -81,16 +81,20 @@ async def test_ordinary_round_still_shares(client, app):  # noqa: F811
 # --- game together -----------------------------------------------------------
 
 
-async def test_round_with_kids_cannot_become_a_room():
+async def test_round_with_kids_becomes_a_room_only_when_family_mode_is_on():
+    """#257: a kids topic plays together, but never behind the family switch."""
     service, sessions, events = _room_service()
     session = await _host(sessions, age_band=BAND)
-    assert session.is_solo_only
+    assert not session.is_solo_only
     with pytest.raises(RoomError) as e:
         await _create(service, session, allow_pack=False)
-    assert e.value.status == 422
-    assert "kids" in e.value.detail
+    assert e.value.status == 403
     assert (await sessions.get_session(session.session_id)).room_code is None
     assert events.names == []
+    room, played = await service.create(
+        session.session_id, "host", "Mia", {}, family_on=True
+    )
+    assert played.room_code == room.room_id and played.room_game.age_band == BAND
 
 
 async def test_ordinary_round_still_becomes_a_room():

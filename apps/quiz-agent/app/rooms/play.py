@@ -333,6 +333,7 @@ class RoomPlay:
                 "reason": reason,
                 "players": len(session.participants),
                 "questions_asked": len(session.asked_question_ids),
+                **({"age_band": session.age_band} if session.age_band else {}),
             },
         )
 

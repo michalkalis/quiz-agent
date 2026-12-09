@@ -316,6 +316,8 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     "home_voice_explanation": frozenset({"outcome"}),
     # #253: the Home "How you play" card opened its sheet.
     "home_play_settings_opened": frozenset(),
+    # #257.5: a quiz started by saying "start" on Home.
+    "home_voice_start": frozenset(),
     # Analytics audit batch 2 (2026-12-02): failures the player sees.
     # context = start | submit | recording | general; kind = offline | timeout
     # | server | session_lost | bad_response | other; question = 1-based.

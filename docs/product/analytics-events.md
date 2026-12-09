@@ -88,6 +88,7 @@ Every app event also carries `build_channel` (app_store / testflight / debug, fr
 | `mic_permission_asked` | iOS asked for the microphone when needed (#253: no longer on the first launch; always after the app's own explanation, founder 2026-12-03) | `source` (setup = "Audio mode: on", older builds / quiz_start = the first voice quiz / home_voice = "Voice" turned on at Home, #257.4), `granted` |
 | `home_voice_explanation` | #257.4: the app's own explanation before the microphone / speech-recognition prompts, when "Voice" is turned on at Home | `outcome` (shown / continued / not_now; a swiped-away sheet counts as not_now) |
 | `home_play_settings_opened` | the Home "How you play" card opened its sheet (#253) | none |
+| `home_voice_start` | #257.5: a quiz started by saying "start" on Home (a tap does not send it) | none |
 | `error_shown` | an error screen came up in a round (analytics audit 2026-12-02); with `quiz_abandoned` reason = error_screen it turns an abandon into a cause | `context` (start / submit / recording / general), `kind` (offline / timeout / server / session_lost / bad_response / other), `question` (1-based) |
 | `read_aloud_failed` | a read-aloud went silent: the question audio failed after its retry, or an explanation / recap could not be fetched | `target` (question / explanation / recap) |
 | `room_join_failed` | a guest could not join a game together | `reason` (gone = 404 / full = 409 full or over / offline / other), `via` (nearby / qr / link) |

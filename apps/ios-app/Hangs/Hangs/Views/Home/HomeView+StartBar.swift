@@ -57,17 +57,17 @@ extension HomeView {
             // #236: the mode is remembered, so Start names it (founder 2026-11-18).
             LivingVoiceButton(
                 title: "Start with kids",
-                state: viewModel.familyRound == nil ? .disabled : .idle
+                state: viewModel.familyRound == nil ? .disabled : viewModel.homeStartLivingState
             ) {
-                viewModel.beginFamilyStart()
+                viewModel.startFromHome()
             }
             .frame(height: Metrics.startHeight)
             .accessibilityIdentifier("home.startFamily")
         } else {
             // #174 (founder 2026-09-09): "Start" — the title IS the voice command.
-            // #257.3: the living voice button; it only listens from #257.5 on.
-            LivingVoiceButton(title: "Start") {
-                viewModel.beginQuizStart()
+            // #257.5: it lives while Home listens for the word, else a plain button.
+            LivingVoiceButton(title: "Start", state: viewModel.homeStartLivingState) {
+                viewModel.startFromHome()
             }
             .frame(height: Metrics.startHeight)
             .accessibilityIdentifier("home.startQuiz")

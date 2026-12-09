@@ -49,7 +49,7 @@ extension VoiceCommandLexicon {
     static func takesQuestionWord(_ command: VoiceCommand) -> Bool {
         switch command {
         case .repeatQuestion, .next: true
-        case .answer, .again, .home: false
+        case .answer, .again, .home, .start: false
         }
     }
 
@@ -79,27 +79,27 @@ extension VoiceCommandLexicon {
             [
                 "answer", "next", "skip", "pass", "repeat", "again", "retry", "no", "wrong",
                 "one more time", "once more", "try again", "next question", "skip question", "repeat the question", "home",
-                "respond", "redo", "back", "exit",
+                "respond", "redo", "back", "exit", "start",
             ]
         case .slovak:
             [
                 "odpovedz", "odpovedaj", "odpoveď", "ďalšia", "preskoč", "vynechaj", "zopakuj", "opakuj",
                 "znova", "znovu", "nie", "zle", "ešte raz", "zopakuj otázku", "ďalšia otázka", "domov", "ďalší",
                 "odpovedať", "odpovedám", "ďalšie", "preskočiť", "vynechať", "nasledujúca", "zopakovať", "opakovať",
-                "zopakujte", "odznova", "nanovo", "koniec",
+                "zopakujte", "odznova", "nanovo", "koniec", "štart",
             ]
         case .czech:
             [
                 "odpověz", "odpovídej", "odpověď", "další", "přeskoč", "vynech", "zopakuj", "opakuj",
                 "znovu", "znova", "ne", "špatně", "ještě jednou", "zopakuj otázku", "další otázka", "domů",
                 "odpovědět", "odpovídám", "přeskočit", "vynechat", "následující", "zopakovat", "opakovat",
-                "zopakujte", "odznova", "nanovo", "konec",
+                "zopakujte", "odznova", "nanovo", "konec", "start",
             ]
         case .ukrainian:
             [
                 "відповідай", "відповідь", "пропусти", "наступне", "повтори",
                 "ще раз", "знову", "ні", "неправильно", "повтори питання", "наступне питання", "додому", "наступна",
-                "відповісти", "відповідаю", "пропустити", "повторити", "повторіть", "заново", "кінець",
+                "відповісти", "відповідаю", "пропустити", "повторити", "повторіть", "заново", "кінець", "старт",
             ]
         }
     }

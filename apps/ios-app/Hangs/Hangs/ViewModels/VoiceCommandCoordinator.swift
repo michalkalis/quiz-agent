@@ -314,6 +314,10 @@ final class VoiceCommandCoordinator: ObservableObject {
     /// Car test 2026-10-30: the answer the open sheet read back aloud, for the
     /// sheet's echo guard (`echoGuardText`).
     let answerReadBack: @MainActor () -> String?
+    /// #257.5: Home may listen for "start" right now: Voice on, permissions
+    /// already granted, Home on screen with nothing over it. Decided by the
+    /// façade; the window below only adds the quiz-state gate.
+    let isHomeStartArmed: @MainActor () -> Bool
 
     /// #237: the player turned commands on and the live listener (started
     /// without a transcriber) must be rebuilt once they are ready. Written
@@ -361,7 +365,8 @@ final class VoiceCommandCoordinator: ObservableObject {
         trackAnalytics: @escaping @MainActor (AnalyticsEvent) -> Void = { _ in },
         isReadingQuestionAloud: @escaping @MainActor () -> Bool = { false },
         textBeingRead: @escaping @MainActor () -> String? = { nil },
-        answerReadBack: @escaping @MainActor () -> String? = { nil }
+        answerReadBack: @escaping @MainActor () -> String? = { nil },
+        isHomeStartArmed: @escaping @MainActor () -> Bool = { false }
     ) {
         self.silenceDetectionService = silenceDetectionService
         self.taskBag = taskBag
@@ -397,6 +402,7 @@ final class VoiceCommandCoordinator: ObservableObject {
         self.isReadingQuestionAloud = isReadingQuestionAloud
         self.textBeingRead = textBeingRead
         self.answerReadBack = answerReadBack
+        self.isHomeStartArmed = isHomeStartArmed
 
         // Seed + observe recognizer availability (see `commandAvailability`).
         // Seeding catches whatever the service resolved before this object

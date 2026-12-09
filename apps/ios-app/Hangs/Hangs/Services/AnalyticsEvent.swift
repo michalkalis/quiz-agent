@@ -119,6 +119,8 @@ enum AnalyticsEvent: Equatable {
     case homeVoiceExplanation(outcome: HomeVoiceExplanationOutcome)
     /// #253 / #257.3: the Home "All quiz settings" disclosure was opened.
     case homePlaySettingsOpened
+    /// #257.5: a quiz was started by saying "start" on Home.
+    case homeVoiceStart
     /// Batch 2 of the analytics audit: an error screen came up in a round.
     /// `question` = the 1-based question on screen.
     case errorShown(context: ErrorShownContext, kind: ErrorShownKind, question: Int)
@@ -181,6 +183,7 @@ enum AnalyticsEvent: Equatable {
         case .micPermissionAsked: "mic_permission_asked"
         case .homeVoiceExplanation: "home_voice_explanation"
         case .homePlaySettingsOpened: "home_play_settings_opened"
+        case .homeVoiceStart: "home_voice_start"
         case .errorShown: "error_shown"
         case .readAloudFailed: "read_aloud_failed"
         case .roomJoinFailed: "room_join_failed"
@@ -261,7 +264,7 @@ enum AnalyticsEvent: Equatable {
             [("has_account", .bool(hasAccount))]
         case let .recapShared(kind):
             [("kind", .string(kind))]
-        case .togetherOpened, .playerNameChanged, .homeSettingsOpened, .voiceLimitNoticeShown, .homePlaySettingsOpened:
+        case .togetherOpened, .playerNameChanged, .homeSettingsOpened, .voiceLimitNoticeShown, .homePlaySettingsOpened, .homeVoiceStart:
             []
         case let .homeRoundLengthChanged(questions):
             [("questions", .int(questions))]

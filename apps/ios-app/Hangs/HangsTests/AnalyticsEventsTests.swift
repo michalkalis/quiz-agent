@@ -67,6 +67,7 @@ private let backendClientEvents: [String: Set<String>] = [
     "home_round_length_changed": ["questions"],
     "question_skipped": ["quick"],
     "question_report_opened": ["screen"],
+    "answer_accept_tapped": ["outcome"],
     "quick_answer_timed_out": ["mode", "kind", "draft_sent"],
     "pack_topic_checked": ["verdict"],
     // #256.6a: the server allowlist entry is the same one-line change in its own backend PR.
@@ -143,6 +144,7 @@ private let everyEvent: [AnalyticsEvent] = [
     .homeRoundLengthChanged(questions: 8),
     .questionSkipped(quick: true),
     .questionReportOpened(screen: .result),
+    .answerAcceptTapped(outcome: .ok),
     .quickAnswerTimedOut(mode: .silent, kind: .open, draftSent: true),
     .packTopicChecked(verdict: "blocked"),
     .sharedQuizPasted(outcome: .notALink),

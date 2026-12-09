@@ -18,7 +18,7 @@ struct RecapEntry: Identifiable, Equatable, Sendable {
     let id: Int
     let questionText: String
     let category: String
-    let result: Evaluation.EvaluationResult
+    private(set) var result: Evaluation.EvaluationResult
     /// What the driver answered, nil on a skip (nothing was said, #131 D).
     let userAnswerDisplay: String?
     /// The revealed answer: the short `headlineAnswer` gist when the evaluator
@@ -81,4 +81,14 @@ extension RecapEntry {
 
 private extension String {
     var nilIfEmpty: String? { isEmpty ? nil : self }
+}
+
+extension RecapEntry {
+    /// #255 step 255.5: the player took the point; the summary shows the
+    /// question as an ordinary right one (no mark).
+    func acceptedByPlayer() -> RecapEntry {
+        var entry = self
+        entry.result = .correct
+        return entry
+    }
 }

@@ -2876,6 +2876,29 @@
         }
       }
     },
+    "Accepted by you" : {
+      "comment" : "#255 step 255.5: small mark under the answer on the result when the player took the point",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uznáno tebou"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uznané tebou"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "За твоїм словом"
+          }
+        }
+      }
+    },
     "Adults" : {
       "comment" : "Pack order: audience option, the questions are written for adults (the default)",
       "localizations" : {
@@ -5578,6 +5601,29 @@
         }
       }
     },
+    "Couldn't add the point. Try again." : {
+      "comment" : "#255 step 255.5: failure line when taking the point failed; the button stays for a retry",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bod se nepodařilo připsat. Zkus to znovu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bod sa nepodarilo pripísať. Skús to znova."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося зарахувати бал. Спробуй ще раз."
+          }
+        }
+      }
+    },
     "Couldn't connect. Try again." : {
       "comment" : "Paywall: restore could not reach the server that knows question packs",
       "localizations" : {
@@ -6416,6 +6462,29 @@
         }
       }
     },
+    "Give me the point" : {
+      "comment" : "#255 step 255.5: button that takes the point for an answer that was not accepted",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připiš mi bod"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pripíš mi bod"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зарахуй мені бал"
+          }
+        }
+      }
+    },
     "Keep using voice" : {
       "comment" : "#256: Plus warning button, keep answering by voice (the next voice answers spend Voice pack credits)",
       "localizations" : {
@@ -6758,6 +6827,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перші питання набору ще не готові. Спробуй ще раз за хвилинку."
+          }
+        }
+      }
+    },
+    "Think your answer was right?" : {
+      "comment" : "#255 step 255.5: second line of the thank-you after a report saying the answer should have counted",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Myslíš, že tvoje odpověď byla správná?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Myslíš, že tvoja odpoveď bola správna?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вважаєш, що твоя відповідь була правильна?"
           }
         }
       }

@@ -109,6 +109,9 @@ protocol NetworkServiceProtocol: Sendable {
     /// report id (the same one for an unchanged resend). 404 = not this
     /// player's quiz or not a question of it; 429 = `reportLimit`.
     func reportQuestion(_ report: PendingQuestionReport) async throws -> String
+    /// #255 step 255.5: `POST /sessions/{id}/questions/{question_id}/accept-answer`,
+    /// no body. 409 = the point cannot be given; 404 = not this player's quiz.
+    func acceptAnswer(sessionId: String, questionId: String) async throws -> AcceptAnswerResult
 }
 
 /// #232/#239: test doubles that never share answer like the server with the switch off.
@@ -146,6 +149,11 @@ extension NetworkServiceProtocol {
 
     /// #255: like a server without the report endpoint.
     func reportQuestion(_: PendingQuestionReport) async throws -> String {
+        throw NetworkError.serverError(statusCode: 404, message: "Not Found")
+    }
+
+    /// #255 step 255.5: like a server without the accept-answer endpoint.
+    func acceptAnswer(sessionId _: String, questionId _: String) async throws -> AcceptAnswerResult {
         throw NetworkError.serverError(statusCode: 404, message: "Not Found")
     }
 }

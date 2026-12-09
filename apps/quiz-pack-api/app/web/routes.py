@@ -305,7 +305,14 @@ def safe_http_url(url) -> str | None:
     return url if url.lower().startswith(("http://", "https://")) else None
 
 
-def group_reports(rows, hide_testers: bool) -> list[dict]:
+# (#255, 255.5) accounts that gave themself the point for an answer the app did
+# not accept; account_id is the same value as question_reports.subject_id.
+_ACCEPTED_SQL = text("SELECT DISTINCT account_id, question_id FROM answer_acceptances")
+
+
+def group_reports(
+    rows, hide_testers: bool, accepted: set[tuple[str, str]] = frozenset()
+) -> list[dict]:
     """One entry per question: distinct reporting accounts (desc), then newest.
 
     Counting accounts (a set), not rows, keeps the number "people" even if one
@@ -328,6 +335,7 @@ def group_reports(rows, hide_testers: bool) -> list[dict]:
             "texts": [],
             "answers": [],
             "testers": 0,
+            "bare_took_point": 0,
             "latest": r["created_at"],
         })
         g["accounts"].add(r["subject_id"])
@@ -336,12 +344,20 @@ def group_reports(rows, hide_testers: bool) -> list[dict]:
             g["flags_only"] += 1
         for reason in reasons:
             g["reasons"][reason] = g["reasons"].get(reason, 0) + 1
+        took = (r["subject_id"], r["question_id"]) in accepted
+        if took and not r["text"] and not (r["player_answer"] or r["verdict"]):
+            g["bare_took_point"] += 1  # no line of its own to carry the badge
         if r["text"]:
-            g["texts"].append({"text": r["text"], "tester": tester})
+            g["texts"].append({
+                "text": r["text"],
+                "tester": tester,
+                "took_point": took,
+            })
         if r["player_answer"] or r["verdict"]:
             g["answers"].append({
                 "answer": r["player_answer"],
                 "verdict": VERDICT_LABELS.get(r["verdict"], r["verdict"]),
+                "took_point": took,
             })
         if tester:
             g["testers"] += 1
@@ -353,6 +369,9 @@ def group_reports(rows, hide_testers: bool) -> list[dict]:
         g["reason_list"] = sorted(
             ((REASON_LABELS.get(k, k), n) for k, n in g["reasons"].items()),
             key=lambda kv: (-kv[1], kv[0]),
+        )
+        g["took_point"] = any(
+            (a, g["question_id"]) in accepted for a in g["accounts"]
         )
         out.append(g)
     out.sort(key=lambda g: (-g["count"], -g["latest"].timestamp()))
@@ -389,6 +408,10 @@ async def reports_page(
 ):
     """Founder page: reported questions, most-reported first (#255)."""
     rows = (await session.execute(_REPORTS_SQL)).mappings().all()
+    accepted = {
+        (r["account_id"], r["question_id"])
+        for r in (await session.execute(_ACCEPTED_SQL)).mappings().all()
+    }
     pulled_at = {
         r["question_id"]: r["pulled_at"]
         for r in (await session.execute(_PULLED_SQL)).mappings().all()
@@ -400,7 +423,7 @@ async def reports_page(
     # A pulled question stays visible whatever the tester filter says: the
     # founder has to decide it.
     pulled = []
-    for g in group_reports(rows, False):
+    for g in group_reports(rows, False, accepted):
         if g["question_id"] in pulled_at:
             g["pulled_at"] = pulled_at.pop(g["question_id"])
             pulled.append(g)
@@ -413,8 +436,11 @@ async def reports_page(
         })
     pulled_ids = {g["question_id"] for g in pulled}
     groups = [
-        g for g in group_reports(rows, hide_testers) if g["question_id"] not in pulled_ids
+        g
+        for g in group_reports(rows, hide_testers, accepted)
+        if g["question_id"] not in pulled_ids
     ]
+    groups.sort(key=lambda g: not g["took_point"])  # stable: old order kept in each group
     return templates.TemplateResponse(request, "reports.html", {
         "groups": groups,
         "pulled": pulled,

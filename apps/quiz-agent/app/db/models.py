@@ -900,6 +900,35 @@ class QuestionReport(Base):
     )
 
 
+class AnswerAcceptance(Base):
+    """A player took the point for an answer the evaluator did not accept
+    (#255 — question report, step 255.5).
+
+    One row per quiz and question (the unique pair makes a repeated tap a
+    no-op). The point itself counts like a correct answer in the quiz score and
+    the long-term statistics; this row only keeps, for the founder's reports
+    page, that it was accepted by the player and what they had answered.
+    """
+
+    __tablename__ = "answer_acceptances"
+    __table_args__ = (
+        UniqueConstraint(
+            "session_id", "question_id", name="uq_answer_acceptances_session_question"
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    account_id: Mapped[str] = mapped_column(Text, nullable=False)
+    question_id: Mapped[str] = mapped_column(Text, nullable=False)
+    session_id: Mapped[str] = mapped_column(Text, nullable=False)
+    submitted_text: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+
+
 class AskedQuestion(Base):
     """A question the server served to a player (#256 — server remembers asked
     questions): the player-side memory of "never repeats", so it survives a

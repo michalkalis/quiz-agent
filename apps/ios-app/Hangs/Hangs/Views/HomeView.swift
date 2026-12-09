@@ -134,6 +134,14 @@ struct HomeView: View {
             viewModel.refreshAudioDevices()
             Task { await viewModel.refreshUsage() }
         }
+        // #257.5: a sheet of Home's own (categories, age, microphone; the voice
+        // explanation never overlaps, Voice is still off while it asks) stops the spoken "Start"; so does Home leaving the screen.
+        .onChange(of: homeSheetUp, initial: true) { _, up in
+            viewModel.homeVoiceScreen.homeSheetUp = up
+        }
+        .onChange(of: viewModel.isFamilyModeOn) { _, _ in viewModel.homeVoiceScreenChanged() }
+        .onChange(of: viewModel.familyRound == nil) { _, _ in viewModel.homeVoiceScreenChanged() }
+        .onDisappear { viewModel.homeVoiceScreen.homeSheetUp = false }
         .task(id: familyTopicsRequest) {
             await viewModel.refreshFamilyTopics(enabled: familyTopicsRequest.enabled, language: familyTopicsRequest.language)
         }
@@ -158,6 +166,10 @@ struct HomeView: View {
                 extras: viewModel.extraCatalog
             )
         }
+    }
+
+    private var homeSheetUp: Bool {
+        viewModel.showingFamilyBandSheet || viewModel.showingMicrophonePicker || showingCategoryPicker
     }
 
     /// The inline title that replaces the logo on scroll (#216.2). The bar

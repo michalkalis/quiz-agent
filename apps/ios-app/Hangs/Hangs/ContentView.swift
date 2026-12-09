@@ -213,6 +213,17 @@ struct ContentView: View {
         )
     }
 
+    /// #257.5: Home is the visible screen, so the spoken "Start" may listen:
+    /// the Play tab with nothing pushed and no sheet or cover from here over it.
+    /// Home's own sheets are reported by HomeView; a start in flight or a quiz
+    /// is the quiz state, which the view model reads itself.
+    private var homeOnScreenForVoice: Bool {
+        viewModel.quizScreen == .home && navModel.isHomeOnTop && room == nil
+            && !togetherEntry.isSheetUp && !viewModel.showPaywall && !navModel.orderFlowPresented
+            && !viewModel.showsMicrophoneExplanation && signInPrompt.presented == nil
+            && feedbackPresentation == nil && viewModel.sharedQuizComparison == nil
+    }
+
     /// #217.4: the sign-in prompt never covers another screen; it shows once
     /// no paywall, order flow, game together or quiz is up. `quizState` is
     /// passed by the state observer, which runs before the new value is stored.
@@ -474,6 +485,9 @@ struct ContentView: View {
             // @Published delivers before the new value is stored: take it on
             // the next main-actor turn.
             if invite != nil { Task { openPendingInvite() } }
+        }
+        .onChange(of: homeOnScreenForVoice, initial: true) { _, onScreen in
+            viewModel.homeVoiceScreen.homeOnScreen = onScreen
         }
         .onChange(of: viewModel.quizScreen) { _, _ in
             openPendingInvite()

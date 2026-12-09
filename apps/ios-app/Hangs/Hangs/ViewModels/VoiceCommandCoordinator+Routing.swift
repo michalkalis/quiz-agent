@@ -295,7 +295,8 @@ extension VoiceCommandCoordinator {
         }
         // 77.10 + founder 2026-11-22: one quiet tick (and the haptic) within
         // the same main-actor turn as the match.
-        emitEarcon(.commandAck)
+        // #257.5: Home never makes a sound or a buzz for "start".
+        if currentCommandScreen != .home { emitEarcon(.commandAck) }
         noteMatchedForFeedback() // #122: visual twin of the ack earcon
         onCommandRecognized?(command)
         routeCommand(command)
@@ -359,6 +360,10 @@ extension VoiceCommandCoordinator {
         // #243 decision 5: the round end — Home, like its Home button.
         case (.setEnd, .home):
             goHome()
+
+        // #257.5: Home — "start" starts the quiz like a tap on Start.
+        case (.home, .start):
+            Task { [weak self] in await self?.startNewQuiz() }
 
         default:
             // Command not valid on this screen — inert. Logged so a matched

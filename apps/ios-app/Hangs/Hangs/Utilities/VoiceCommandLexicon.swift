@@ -66,6 +66,9 @@ enum VoiceCommand: String, Sendable, CaseIterable, Equatable {
     /// #243 decision 5: leave the round end for Home, like its Home button.
     /// The round end only (`commands(on:)`); retired everywhere else 2026-11-22.
     case home
+    /// #257.5 (founder 2026-12-09): Home only, while Voice is on — the Start
+    /// button's word, which starts the quiz like a tap on it.
+    case start
 }
 
 /// The screen a command is heard on. Command routing is screen-scoped so an
@@ -85,13 +88,17 @@ enum VoiceCommandScreen: Sendable, Equatable {
     case setEnd
     /// #243.8: a result set to wait for "next", once its verdict has ended.
     case result
+    /// #257.5: Home, while the Voice tile is on and nothing covers it. The only
+    /// window outside a quiz; it hears "start" and nothing else.
+    case home
 }
 
 enum VoiceCommandLexicon {
     /// Commands that may be spoken on a given screen. Anything else on that
-    /// screen resolves to `nil` (screen scoping). Home and the result
-    /// screen have no command window at all (#224: the buttons are enough),
-    /// except a result set to wait for "next" (#243.8).
+    /// screen resolves to `nil` (screen scoping). The result
+    /// screen has no command window at all (#224: the buttons are enough),
+    /// except a result set to wait for "next" (#243.8); Home listens for
+    /// "start" only (#257.5).
     /// Language-independent — the grammar's SHAPE is fixed, only its words vary.
     static func commands(on screen: VoiceCommandScreen) -> [VoiceCommand] {
         switch screen {
@@ -107,6 +114,7 @@ enum VoiceCommandLexicon {
         // in this order.
         case .setEnd: [.next, .home]
         case .result: [.next]
+        case .home: [.start]
         }
     }
 
@@ -137,6 +145,11 @@ enum VoiceCommandLexicon {
         case (.english, .again): return ["again", "retry", "no", "wrong", "onemoretime", "oncemore", "tryagain", "playagain", "redo"]
         // #243 decision 5: the round end only.
         case (.english, .home): return ["home", "back", "exit"]
+        // #257.5: Home's Start. Slovak "štart" folds to "start", so the
+        // diacritic-free spelling a recognizer may write is the same entry;
+        // Czech "start" is spelt the same. Cyrillic is never folded.
+        case (.english, .start), (.slovak, .start), (.czech, .start): return ["start"]
+        case (.ukrainian, .start): return ["старт"]
         // „odpovedz“ (the button), „odpovedaj“, „odpoveď“. #251 (founder
         // 2026-11-30): players do not remember the exact word, so the close
         // forms count too („odpovedať“, „odpovedám“), in every command.

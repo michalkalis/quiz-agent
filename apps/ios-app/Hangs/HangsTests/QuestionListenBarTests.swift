@@ -285,7 +285,7 @@ struct QuestionViewListenBarPresenceTests {
     /// Finding 1 / screenshot 3: while the answer was graded the bar disappeared
     /// (MCQ hid it on `isProcessing`, the open question footer on its command
     /// window), and the greyed-out screen read as frozen.
-    @Test("the bar is on screen while the answer is evaluated, on both question types",
+    @Test("the progress line is on screen while the answer is evaluated, on both question types",
           arguments: [Question.previewMCQ, Question.preview])
     func barIsPresentWhileEvaluating(question: Question) async throws {
         let vm = await makeArmedViewModel(question: question)
@@ -294,8 +294,11 @@ struct QuestionViewListenBarPresenceTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
-            #expect(throws: Never.self) { try tree.find(text: "Processing…") }
+            // #257.2: the hint bar is gone; the low progress line replaced "Processing…".
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.processingIndicator") }
+            #expect(throws: (any Error).self, "the bar strip no longer exists") {
+                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
+            }
         }
     }
 
@@ -303,7 +306,7 @@ struct QuestionViewListenBarPresenceTests {
     /// and the bottom action row stays on ONE line. Structural, so it fails if
     /// the chip row ever pushes the footer into wrapping: all three controls must
     /// live in the SAME HStack, and the bar must not be inside it.
-    @Test("the open question's Start · Type · Skip row stays one row with the bar on screen")
+    @Test("the open question's Answer · Next · Type row stays one row with the think time on screen")
     func openQuestionFooterStaysOneRow() async throws {
         let vm = await makeArmedViewModel(question: .preview)
         vm.thinkingTimeCountdown = 8
@@ -311,9 +314,10 @@ struct QuestionViewListenBarPresenceTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self, "precondition: the countdown bar is on screen") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            }
+            // #257.2: the think time counts down inside the Answer button.
+            #expect(try tree.find(viewWithAccessibilityIdentifier: "question.record")
+                .find(ViewType.Button.self).accessibilityValue().string() == "8 seconds left",
+                "precondition: the countdown is on screen")
 
             let row = try tree.find(ViewType.HStack.self, where: { stack in
                 (try? stack.find(viewWithAccessibilityIdentifier: "question.record")) != nil
@@ -321,15 +325,13 @@ struct QuestionViewListenBarPresenceTests {
             })
             #expect((try? row.find(viewWithAccessibilityIdentifier: "question.textInputToggle")) != nil,
                     "Type must share the row, not drop to a second line")
-            #expect((try? row.find(viewWithAccessibilityIdentifier: "listen-bar")) == nil,
-                    "the bar belongs above the row, never inside it")
         }
     }
 
     /// The MCQ side of the same condition: the skip chip stays pinned with a
     /// taller bar on screen. #188 G9: it is the stack's last row now (an inset
     /// let the options scroll under it), always outside the options' scroll.
-    @Test("the MCQ skip chip stays pinned with the bar on screen")
+    @Test("the MCQ Next button stays pinned with the think time on screen")
     func mcqFooterStaysPinned() async throws {
         let vm = await makeArmedViewModel(question: .previewMCQLongOptions)
         vm.thinkingTimeCountdown = 8
@@ -337,8 +339,8 @@ struct QuestionViewListenBarPresenceTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self, "precondition: the countdown bar is on screen") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
+            #expect(throws: Never.self, "precondition: the think time is on screen") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.countdown")
             }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.skip") }
             let options = try tree.find(viewWithAccessibilityIdentifier: "mcq.option.a")

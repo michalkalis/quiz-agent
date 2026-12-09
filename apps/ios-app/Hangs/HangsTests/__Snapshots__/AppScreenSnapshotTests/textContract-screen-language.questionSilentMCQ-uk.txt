@@ -11,6 +11,7 @@ Saturn
 4
 Neptune
 askingQuestion
+Пропусти
 Налаштування
 # identifiers
 question.progress

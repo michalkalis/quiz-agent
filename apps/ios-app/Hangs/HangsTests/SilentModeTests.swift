@@ -228,7 +228,7 @@ struct SilentModeTests {
             for id in ["question.textInputToggle", "question.skip"] {
                 #expect(throws: Never.self, "\(id) is missing") { try tree.find(viewWithAccessibilityIdentifier: id) }
             }
-            for id in ["question.record", "question.textField", "listen-bar", "question.replayGlyph"] {
+            for id in ["question.record", "question.textField", "listen-bar", "question.repeat"] {
                 #expect(throws: (any Error).self, "\(id) is on a silent question") { try tree.find(viewWithAccessibilityIdentifier: id) }
             }
         }

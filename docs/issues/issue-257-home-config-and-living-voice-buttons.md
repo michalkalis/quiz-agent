@@ -51,7 +51,7 @@ Rozhodnutie z mojej strany (bežná vec vzhľadu): vedľajšie tlačidlo na biel
 ## Kroky (jeden krok = jeden PR)
 
 1. **257.1 Živé tlačidlo** (PR otvorená, čaká na pohľad foundera; zdroj `LivingVoiceButton`, ukážka Nastavenia → Developer → Voice buttons) ako spoločný prvok: orb pod slovom, svetlo po slove, plnenie, hlavné a vedľajšie, odtiene, stav „rozpoznané“. Pri obmedzenom pohybe stojí. Hotové, keď ho founder vidí v simulátore vo svetlom aj tmavom vzhľade vedľa živej ukážky.
-2. **257.2 Hra:** nový spodný rad, „Zopakuj“ pri otázke, pás preč, pásik „Vyhodnocujem“, ťuk na „Počúvam“ ukončí nahrávanie, zvýraznenie možnosti, hovorené pokyny a tón. Stavy, ktoré pás hovoril navyše (povely vypnuté, mikrofón zakázaný, „nerozumel som“), musia mať nové miesto.
+2. **257.2 Hra:** nový spodný rad, „Zopakuj“ pri otázke, pás preč, pásik „Vyhodnocujem“, ťuk na „Počúvam“ ukončí nahrávanie, zvýraznenie možnosti, hovorené pokyny a tón. Stavy, ktoré pás hovoril navyše (povely vypnuté, mikrofón zakázaný, „nerozumel som“), musia mať nové miesto. **Stav 2026-12-08:** hotové vo vetve `feat/257-quiz-voice-buttons` (na vetve 257.1): spodný rad, „Zopakuj“ na karte, pás zrušený (ostáva len v hre spolu), pásik „Vyhodnocujem“, ťuk na „Počúvam“, zvýraznenie možnosti sa nerobilo (zostáva pôvodné). Hovorené pokyny a tón už existujú (`PhasePrompt`), bez zmeny.
 3. **257.3 Úvod:** dlaždice, riadky, časový limit, hlasitosť, prepínač „S deťmi“, skrytá skupina, haptika a animácie, zánik okna „Ako hráš“.
 4. **257.4 Povolenia** pri zapnutí „Hlasom“: naše okno, potom systém; čo keď hráč odmietne.
 5. **257.5 Hlasový Štart** na Úvode: počúva len pri zapnutom hlase a len kým je Úvod na obrazovke.

@@ -2,7 +2,7 @@
 //  ComponentSamples+Quiz.swift
 //  HangsTests
 //
-//  #188 track C: quiz chrome, voice bars, verdicts and Home cards — see
+//  #188 track C: quiz chrome, voice bars and Home cards — see
 //  ComponentSnapshotTests.
 //
 
@@ -11,11 +11,10 @@ import Foundation
 import SwiftUI
 
 nonisolated extension ComponentSample {
-    static var quiz: [ComponentSample] { chrome + voice + verdicts + home }
+    static var quiz: [ComponentSample] { chrome + voice + home }
 
     private static var chrome: [ComponentSample] {
         [
-            ComponentSample("brandRow.default") { HangsBrandRow() },
             // #198: the logo-less row of the screens past Home.
             ComponentSample("topBar.close") {
                 HangsTopBar { HangsNavChip(icon: "xmark", label: "Close") {} }
@@ -28,7 +27,6 @@ nonisolated extension ComponentSample {
                 HangsQuizProgressHeader(category: "Geography", current: 3, total: 10, isRecording: true)
             },
             ComponentSample("progressBar.default") { HangsProgressBar(progress: 0.3) },
-            ComponentSample("pageIndicator.default") { HangsPageIndicator(pageCount: 4, currentPage: 1) },
             ComponentSample("questionPrompt.default") { HangsQuestionPrompt(text: "What is the capital of France?") },
             ComponentSample("questionPrompt.longText") {
                 HangsQuestionPrompt(text: "Ktorý európsky štát má najdlhšie pobrežie, ak nerátame zámorské územia a ostrovy?")
@@ -175,16 +173,6 @@ nonisolated extension ComponentSample {
         ]
     }
 
-    private static var verdicts: [ComponentSample] {
-        [
-            ComponentSample("resultBanner.correct") { HangsResultBanner(kind: .correct) },
-            ComponentSample("resultBanner.incorrect") { HangsResultBanner(kind: .incorrect) },
-            ComponentSample("inlineBadge.correct") { HangsInlineBadge(kind: .correct) },
-            ComponentSample("inlineBadge.incorrect") { HangsInlineBadge(kind: .incorrect) },
-        ]
-    }
-
-    /// Reset 12½ days out, like the hero Home screen, so the countdown copy is stable.
     private static var home: [ComponentSample] {
         [
             ComponentSample("planCard.free") { HomePlanCard(usage: usage(status: "none")) },

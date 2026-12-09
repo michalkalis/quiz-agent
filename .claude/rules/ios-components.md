@@ -18,8 +18,10 @@ images the design catalog is built from). Tokens: `Utilities/Theme.swift` only.
 | `HangsSecondaryButton` | A secondary full-width action under the primary (settings, maybe later), or the equal-width twin beside it (answer sheet: Again next to Confirm, #208.6). |
 | `HangsGhostButton` | Low-emphasis text action (restore purchases, "not now"). |
 | `QuestionSkipButton` | Skipping the current question; has its own skipping/disabled states. |
-| `HangsNavChip` | Square icon chip in a top bar (close, back). |
+| `HangsNavChip`, `HangsNavChipLabel` | Square icon chip in a top bar (close, back); the label alone, for a chip that is a `Menu` or `NavigationLink`. |
 | `HangsSourceLink` | Tappable source domain under an answer. |
+| `LivingVoiceButton` | The voice button: a pill whose coloured orb moves with the mic level. States: idle, listening, recognizing (fills toward the command's threshold), recognized, disabled. `role:` primary (the answer, Start) or secondary (Next, Repeat); `hue:` its tint (green, blue, violet, pink); `onCard: true` on a white card. Used on Home (Start) and the question screen. Snapshots are frozen with `forceStill`; the moving orb has no snapshot. |
+| `ListeningAnswerButton` | The pink "Listening…" answer button while the mic is open; tap ends the recording. A `LivingVoiceButton` following the real input level (animated; no snapshot). |
 | `QuizControlPill` | Quiz-screen mute + pause pair (toolbar glass); pause alone in a silent quiz (`onMute: nil`). |
 | `.quizToolbar(…)` | The one quiz top bar (✕, mute + pause, ⋯) on the question AND result screens. Quiz screens also cap Dynamic Type at `QuizTypeSize.screenCap`. |
 | `QuizOverflowMenu` | Quiz "…" menu (settings, feedback, rate question). |
@@ -36,25 +38,26 @@ images the design catalog is built from). Tokens: `Utilities/Theme.swift` only.
 | `HangsToggleRow` | Settings on/off row. |
 | `HangsValueRow` | Read-only label + mono value (build info, stats). |
 | `HangsDivider` | Hairline between rows. |
-| `HangsBrandRow` | Brand row (logo `TrubboMark` + "trubbo" wordmark) at the top of Home and Onboarding only (#198). |
+| `HangsBrandMark`, `TrubboMark` | The brand mark: mascot head + "trubbo" wordmark (top of Home, recap and ranking share images); `TrubboMark` is the head alone. |
 | `HangsTopBar` | Logo-less top row for every other screen (end of round, paywall): its controls on the trailing side at the brand row's height (#198). |
-| `HangsPageIndicator` | Page dots under a horizontal pager (onboarding). |
 
 ## Quiz
 
 | Component | Use for |
 |---|---|
-| `HangsQuizProgressHeader`, `HangsProgressBar` | Quiz top chrome under `.quizToolbar`: category + counter + segmented progress (recording tint); the thin bar is its long-set fallback. |
+| `HangsQuizProgressHeader`, `HangsSegmentedProgress`, `HangsProgressBar` | Quiz top chrome under `.quizToolbar`: category + counter + segmented progress (one segment per question, recording tint); the thin bar is its long-set fallback and the Profile stat tiles' bar. |
 | `HangsQuestionPrompt` | The question text with its accent bar; scales down, never wraps off screen. |
 | `HangsDeckCard` | #194: the opaque category-colour card a question sits on (category chip + optional accessory); glass stays on the controls around it. `isCalm: true` (#224) = neutral surface with a category dot and name: the solo result. |
-| `HangsAnswerSticker` | #194: the answer on its own plate inside a result card, so it reads first on any category colour. |
+| `HangsCategoryChip` | White capsule with the category name in capitals, on a deck card's header; shrinks at large text. |
 | `MCQOptionPicker` | Multiple-choice answers (picks `AnswerOption` rows or `AnswerTile` grid by option count/length); `reveal:` = the options read-only with the correct and chosen one marked (result question sheet). Don't use `AnswerOption`/`AnswerTile` directly. |
 | `AnswerOption`, `AnswerTile` | One answer row / grid tile inside `MCQOptionPicker` (default, selected, correct, incorrect, loading). Building blocks only, never placed on a screen directly. |
-| `QuestionListenBar` | Voice bar on the question screen: the screen's one home of state, countdown and "Processing…". TF build 90: shown only for the think countdown, the open mic and an answer in flight (`QuestionListenPhase.strip`), never with command words, in a reserved slot; the open mic carries the retry and spelling hints (`answerNote`). |
-| `ListenBar` | Voice bar elsewhere: Home slim command bar, answer confirmation read-back, result footer. `heard:` shows "what the app hears" (the command the words resemble, with a fill toward its threshold). |
+| `QuestionListenBar` | Voice bar of the multiplayer room's answer controls only: state, countdown and "Processing…" in a reserved slot (`QuestionListenPhase.strip`). The solo quiz screen no longer has a voice bar (#257.2): it uses `LivingVoiceButton`, `QuestionVoiceNoteLine`, `QuestionCountdownLine` and `QuestionProgressLine` instead. |
+| `ListenBar` | Voice bar on the answer confirmation read-back and the round-end screens (round complete, daily round end); also what `QuestionListenBar` draws. `heard:` shows "what the app hears" (the command the words resemble, with a fill toward its threshold). Home no longer has a command bar. |
+| `QuestionVoiceNoteLine` | One quiet line under the solo question card for what the player must know when voice does not work (commands off, mic or speech refused, "didn't catch that", spelling), with a Turn on / Open Settings control where one fixes it. |
+| `QuestionCountdownLine` | The answer time as a quiet "12 s" where there is no Answer button to carry it (typing, silent quiz, multiple choice). |
+| `QuestionProgressLine` | Thin indeterminate line under the question card while an answer is evaluated or skipped (animated; no snapshot). |
 | `AnswerSpellingHint` | "You can also spell your answer" tip after a rejected transcript (#208.6), on the answer sheet only. |
 | `VoiceLimitNotice` | Once-a-month "free voice answers used up" line with a quiet Plus link (2026-11-21 free tier split). |
-| `HangsResultBanner`, `HangsInlineBadge` | Correct/incorrect verdict: banner on the result, small badge inline. |
 | `ReviewBadge`, `QuestionProvenanceRow` | TestFlight-only review/translation badge and the question's provenance row. |
 | `AmbientGlowWash`, `GlowSweepLine` | Voice feedback glow (animated; no snapshot). |
 
@@ -62,13 +65,20 @@ images the design catalog is built from). Tokens: `Utilities/Theme.swift` only.
 
 | Component | Use for |
 |---|---|
-| `HomePlanCard` | The plan/quota card (free, credits, subscriber, grace, expired). |
+| `HomePlanCard` | The plan/quota card (free, credits, subscriber, grace, expired); shown in Profile, no longer on Home. |
 | `PlanVoiceAnswersLine` | Voice answers left this month, inside the free plan card (Profile only). |
-| `HomePacksSection` | The user's question packs on Home (owns `MyPacksViewModel`). |
+| `HomePacksSection`, `HomePackRow`, `HomeCreatePackRow` | The user's question packs on Home (owns `MyPacksViewModel`): a pack row with play and menu, and the "create a pack" row under them. |
+| `HomeSetupTile` | Home game-setup tile (#257.3): a switch with a picture, title and one status line (Voice, Timed). On = ink ring, colour picture and check; off = greyed. Breathes until first touched. |
+| `HomeStartRow` | Bottom row of Home: Start (wider) beside Multiplayer, with the nearby-game notice above; stacks at large text. |
+| `HomeMultiplayerButton` | Quieter white pill beside Start that opens the game together (#257.8). |
+| `HomeNearbyNotice` | One-line "A game is nearby" notice with a Join pill above the Home buttons; never shows the host's name. |
+| `ExtraCategoryBadge` | "NEW" label (plus "until <date>") of a free rotating category, on the deck card and the Home picker tile. |
+| `HomeAIDisclosure` | The AI services note and Privacy Policy link under Start until the player's first quiz or joined game records the consent. |
 
 ## Unused — don't build on these
 
-No call sites outside previews (2026-09-30): `HangsStatBox`, `HangsStatChip`,
-`HangsVerdictCard`, `HangsAnswerRow`, `HangsAnswerComparisonCard`,
-`HangsStatusBar`, `HangsRecordingBar`, `HangsFooterBar`, `HangsTerminalLabel`,
-`HangsSessionDot`. Candidates for removal; not in the catalog.
+No call sites outside previews and their own file (re-audited 2026-12-09): `HangsStatBox`,
+`HangsStatChip`, `HangsVerdictCard`, `HangsAnswerRow`, `HangsAnswerComparisonCard`,
+`HangsInlineBadge`, `HangsResultBanner`, `HangsAnswerSticker`, `HangsBrandRow`,
+`HangsPageIndicator`, `HangsStatusBar`, `HangsRecordingBar`, `HangsFooterBar`,
+`HangsTerminalLabel`, `HangsSessionDot`. Candidates for removal; not in the catalog.

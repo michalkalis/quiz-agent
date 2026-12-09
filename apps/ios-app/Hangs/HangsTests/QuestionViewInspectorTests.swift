@@ -652,50 +652,53 @@ struct QuestionViewReplayProcessingInspectorTests {
         }
     }
 
-    /// A skip in flight has to be visible somewhere now that the overlay is gone:
-    /// in the control that started it.
-    @Test("skipping spins in the skip control on the voice body")
+    /// A skip in flight has to be visible somewhere. #257.2: the Next button is a
+    /// word (no room for a spinner), so the low progress line under the card
+    /// shows it, and Next stays on screen so the row keeps its shape.
+    @Test("skipping shows the progress line on the voice body, Next stays in the row")
     func skippingSpinsInVoiceSkipControl() async throws {
         let vm = makeVoiceViewModel()
         vm.quizState = .skipping
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            let skip = try tree.find(viewWithAccessibilityIdentifier: "question.skip")
-            #expect(throws: Never.self) {
-                try skip.find(viewWithAccessibilityIdentifier: "question.processingIndicator")
+            #expect(throws: Never.self, "a skip in flight must be visible") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.processingIndicator")
+            }
+            #expect(throws: Never.self, "Next stays in the row") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.skip")
             }
         }
     }
 
     /// Review on #174: with the footer mounted during a skip, the Record CTA must
     /// not read as tappable — a tap there is a silent no-op while `.skipping`.
-    @Test("skipping disables the record CTA next to the spinning skip control")
+    @Test("skipping disables the record CTA while the progress line shows")
     func skippingDisablesRecordButton() async throws {
         let vm = makeVoiceViewModel()
         vm.quizState = .skipping
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
+            // The identifier sits on the living button; its Button carries the disabled state.
             let record = try view.inspect().find(viewWithAccessibilityIdentifier: "question.record")
+                .find(ViewType.Button.self)
             #expect(try record.isDisabled(), "record CTA must be disabled while a skip is in flight")
         }
     }
 
-    /// Same contract on the MCQ side — one evaluating state, not two. The chip
-    /// stays put instead of vanishing, and it keeps its label while spinning so
-    /// the capsule cannot change width under the driver's thumb.
-    @Test("skipping spins in the MCQ skip control and keeps its label")
+    /// Same contract on the MCQ side — one evaluating state, not two. Next stays
+    /// put instead of vanishing, with its label, so VoiceOver still names it.
+    @Test("skipping shows the progress line on MCQ and keeps the Next button labelled")
     func skippingSpinsInMCQSkipChip() async throws {
         let vm = makeMCQEvaluatingViewModel(state: .skipping)
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            let skip = try tree.find(viewWithAccessibilityIdentifier: "question.skip")
             #expect(throws: Never.self) {
-                try skip.find(viewWithAccessibilityIdentifier: "question.processingIndicator")
+                try tree.find(viewWithAccessibilityIdentifier: "question.processingIndicator")
             }
-            // #224: icon only; the word lives in the accessibility label.
-            #expect(try skip.accessibilityLabel().string() == "Next")
+            let skip = try tree.find(viewWithAccessibilityIdentifier: "question.skip")
+            #expect(try skip.find(ViewType.Button.self).accessibilityLabel().string() == "Next")
         }
     }
 

@@ -2,7 +2,7 @@
 1/10
 GEOGRAPHY
 What is the capital of France?
-Type
+Next
 askingQuestion
 Settings
 # identifiers
@@ -11,8 +11,8 @@ question.counter
 question.category
 question.replay
 question.text
-question.textInputToggle
 question.skip
+question.textInputToggle
 question.state
 question.closeButton
 question.pause

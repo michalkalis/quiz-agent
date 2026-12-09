@@ -31,4 +31,34 @@ nonisolated extension ComponentSample {
             }
         }
     }
+
+    /// Every tint while listening, one still frame each: green, blue, violet, and the pink of the open mic.
+    static var voiceTints: [ComponentSample] {
+        [
+            ComponentSample("voiceButton.tints") {
+                VStack(spacing: 10) {
+                    LivingVoiceButton(title: "Answer", role: .primary, hue: .green, state: .listening, level: 0.6, forceStill: true) {}
+                    LivingVoiceButton(title: "Next", role: .primary, hue: .blue, state: .listening, level: 0.6, forceStill: true) {}
+                    LivingVoiceButton(title: "Repeat", role: .primary, hue: .violet, state: .listening, level: 0.6, forceStill: true) {}
+                    LivingVoiceButton(title: "Listening…", role: .primary, hue: .pink, state: .listening, level: 0.6, forceStill: true) {}
+                }
+            },
+        ]
+    }
+
+    /// The quiet lines of the solo question screen (#257.2). `QuestionProgressLine` is an
+    /// indeterminate ProgressView and `ListeningAnswerButton` follows the live mic: no frame
+    /// of them is the same twice, so they have a guide row and no snapshot.
+    static var voiceLines: [ComponentSample] {
+        let notes: [(String, QuestionVoiceNote)] = [
+            ("commandsOff", .commandsOff), ("speechOff", .speechOff), ("micOff", .micOff),
+            ("didNotCatch", .didNotCatch), ("spelling", .spelling),
+        ]
+        return notes.map { name, note in
+            ComponentSample("voiceNoteLine.\(name)") { QuestionVoiceNoteLine(note: note, onTurnOn: {}, onOpenSettings: {}) }
+        } + [
+            ComponentSample("countdownLine.default") { QuestionCountdownLine(seconds: 27) },
+            ComponentSample("countdownLine.lastSeconds") { QuestionCountdownLine(seconds: 3) },
+        ]
+    }
 }

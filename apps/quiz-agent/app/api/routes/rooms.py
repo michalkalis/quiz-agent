@@ -16,6 +16,7 @@ from ... import app_switches
 from ...auth.identity import AuthSubject
 from ...config import get_settings
 from ...rate_limit import fly_client_ip, limiter
+from ...family.rounds import build_channel, family_mode_on
 from ...rooms.network import collect_keys, network_key
 from quiz_shared.models.room import RoomGame
 from quiz_shared.utils.user_text import clean_user_text
@@ -112,10 +113,12 @@ class RoomStateResponse(GameView):
 
 
 PARTIAL_PACK_MIN_BUILD = "room_partial_pack_min_build"
+KIDS_MIN_BUILD = "room_kids_min_build"
 
 
 def _int_or_none(value) -> Optional[int]:
-    return int(value) if value else None
+    """A build switch: a number, or None for unset / 0 (no build check)."""
+    return int(value) or None if value else None
 
 
 def subject_or_401(subject: AuthSubject) -> str:
@@ -188,6 +191,14 @@ async def create_room(
             room_id=body.room_id,
             # #256 task 256.6b: and one still being made, for new builds only.
             partial_pack_min_build=_int_or_none(switches[PARTIAL_PACK_MIN_BUILD]),
+            # #257: a kids topic plays together when family mode is on for the
+            # caller (as solo), for builds at or above the switch.
+            family_on=await family_mode_on(
+                get_settings(),
+                get_auth_sessionmaker(request),
+                build_channel(request.headers),
+            ),
+            kids_min_build=_int_or_none(switches[KIDS_MIN_BUILD]),
         )
     except RoomError as e:
         raise_http(e)

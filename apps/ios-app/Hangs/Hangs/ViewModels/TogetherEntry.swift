@@ -26,9 +26,9 @@ final class TogetherEntry: ObservableObject {
     }
 
     /// Whether Home offers Multiplayer at all: the server switch (which already
-    /// carries the App Store hiding) and not while "With kids" is on (#257.9).
-    static func isOffered(enabled: Bool, kidsOn: Bool) -> Bool {
-        enabled && !kidsOn
+    /// carries the App Store hiding). #257.9: "With kids" no longer hides it.
+    static func isOffered(enabled: Bool) -> Bool {
+        enabled
     }
 
     /// Searches for games nearby on Home only: the search is a server call that

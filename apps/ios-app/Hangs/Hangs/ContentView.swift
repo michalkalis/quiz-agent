@@ -205,7 +205,7 @@ struct ContentView: View {
 
     private var togetherSync: TogetherSync {
         TogetherSync(
-            offered: TogetherEntry.isOffered(enabled: appConfig.multiplayerEnabled, kidsOn: viewModel.isFamilyModeOn),
+            offered: TogetherEntry.isOffered(enabled: appConfig.multiplayerEnabled),
             homeShowing: viewModel.quizScreen == .home && viewModel.quizState == .idle && navModel.isHomeOnTop
                 && room == nil,
             sheetUp: togetherEntry.isSheetUp,

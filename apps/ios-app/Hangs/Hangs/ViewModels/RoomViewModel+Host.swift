@@ -78,16 +78,18 @@ extension RoomViewModel {
     /// A fresh session with the room's content, made a room. #240.9: with
     /// `moving`, the host's room moves onto it with everyone in it.
     func createRoom(hostName name: String, moving roomId: String? = nil) async throws -> RoomCreated {
+        // #257.9: a kids topic is its own round; the server fixes its size.
+        let kids = content.kids
         let session = try await network.createSession(
-            maxQuestions: solo.numberOfQuestions,
+            maxQuestions: kids?.topic.roundSize ?? solo.numberOfQuestions,
             difficulty: solo.difficulty,
             language: Language.selectable(solo.language).id,
-            categories: offeredCategories,
+            categories: kids.map { [$0.topic.key] } ?? offeredCategories,
             userId: deviceId,
             includeImages: MultiplayerSettings.includeImageQuestions,
             skipLocalQuestions: !solo.includeLocalQuestions,
             packId: content.packId,
-            ageBand: nil
+            ageBand: kids?.band.rawValue
         )
         return try await rooms.createRoom(
             sessionId: session.id,

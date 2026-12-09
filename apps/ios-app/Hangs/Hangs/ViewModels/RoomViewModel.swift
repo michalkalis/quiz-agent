@@ -106,6 +106,9 @@ final class RoomViewModel: ObservableObject, Identifiable {
     @Published var isSavingSettings = false
     /// #232 (5A): what the room plays; the host changes it in the lobby.
     @Published var content: RoomContent = .categories
+    /// #257.9: the host's answer time (and what the store held) from before a
+    /// kids topic set its own, put back when the room leaves kids content.
+    var timeBeforeKids: (seconds: Int, stored: Int?)?
 
     let settingsStore: MultiplayerSettingsStore
     let analytics: AnalyticsClient
@@ -123,6 +126,8 @@ final class RoomViewModel: ObservableObject, Identifiable {
     let packsEnabled: () -> Bool
     /// #249.1: the served extra categories (the solo list), offered when their switch is on.
     let extraCategories: @MainActor () -> [ExtraCategory]
+    /// #257.9: the kids topics on offer per age band (empty = no "Topics for kids" row).
+    let kidsCatalog: @MainActor () -> [FamilyBand: [FamilyTopic]]
     /// #256: this phone's `/usage` says `voice_only`. A game together then
     /// never ends on a question limit, and the start screen says how voice
     /// answers count.
@@ -182,6 +187,8 @@ final class RoomViewModel: ObservableObject, Identifiable {
         isOffCellular: @escaping () async -> Bool = LocalNetworkCheck.isOffCellular,
         packsEnabled: @escaping () -> Bool = { false },
         extraCategories: @escaping @MainActor () -> [ExtraCategory] = { [] },
+        kidsCatalog: @escaping @MainActor () -> [FamilyBand: [FamilyTopic]] = { [:] },
+        homeKids: @MainActor () -> RoomContent? = { nil },
         pendingLeaves: PendingRoomLeaveStore = PendingRoomLeaveStore(),
         silence: SilenceDetectionServiceProtocol? = nil,
         usesVoiceOnlyLimit: @escaping @MainActor () -> Bool = { false }
@@ -204,9 +211,16 @@ final class RoomViewModel: ObservableObject, Identifiable {
         self.isOffCellular = isOffCellular
         self.packsEnabled = packsEnabled
         self.extraCategories = extraCategories
+        self.kidsCatalog = kidsCatalog
         self.usesVoiceOnlyLimit = usesVoiceOnlyLimit
         self.pendingLeaves = pendingLeaves
         playerName = names.playerName(accountName: accountName, languageCode: languageCode)
+        // #257.9: "With kids" on at Home pre-fills the game with its age and topic.
+        if let kids = homeKids(), case let .kids(band, _) = kids {
+            content = kids
+            timeBeforeKids = (settings.thinkingSeconds, settingsStore.loadChoices().thinkingSeconds)
+            settings.thinkingSeconds = MultiplayerSettings.kidsAnswerSeconds(for: band)
+        }
     }
 
     // MARK: - What the screen shows

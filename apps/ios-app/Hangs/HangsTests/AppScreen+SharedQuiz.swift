@@ -19,6 +19,7 @@ extension AppScreen {
         case .sharedQuizRanking: Self.ranking()
         case .homeSharedPaste: await Self.pasteRow()
         case .roomContentPicker: await Self.contentPicker()
+        case .roomKidsPicker: await Self.contentPicker(kids: true)
         default: preconditionFailure("\(self) is not a shared quiz screen")
         }
     }
@@ -39,7 +40,7 @@ extension AppScreen {
         return await screen(HomeSharedQuizPasteRow(inbox: inbox, appConfig: sharedQuizConfig()))
     }
 
-    private static func contentPicker() async -> AnyView {
+    private static func contentPicker(kids: Bool = false) async -> AnyView {
         let packs = MyPacksViewModel(
             service: MockPackOrderService(listResult: .success([.mockDelivered, .mockGenerating])),
             playedCount: { _ in 0 }
@@ -57,7 +58,9 @@ extension AppScreen {
             deviceId: "device",
             settingsStore: MultiplayerSettingsStore(defaults: defaults),
             clock: AnyClock(TestClock()),
-            packsEnabled: { true }
+            packsEnabled: { true },
+            kidsCatalog: { kids ? FamilyModeFixtures.topics.topicsByBand : [:] },
+            homeKids: { kids ? .kids(band: .kids4to6, topic: FamilyModeFixtures.topics.topicsByBand[.kids4to6]?.first ?? FamilyTopic(key: "family-dinosaurs", name: "Dinosaury", roundSize: 6)) : nil }
         )
         // #256.6a: the "Custom topic for this group" row (orders on, packs on).
         let createPack = await MyPacksCreatePack(
@@ -66,7 +69,7 @@ extension AppScreen {
             defaultLanguage: "en"
         )
         return AnyView(
-            RoomContentSheet(viewModel: room, packs: packs, createPack: createPack)
+            RoomContentSheet(viewModel: room, packs: packs, createPack: createPack, kidsOpen: kids)
                 .background(Theme.Hangs.Colors.bgSheet)
         )
     }

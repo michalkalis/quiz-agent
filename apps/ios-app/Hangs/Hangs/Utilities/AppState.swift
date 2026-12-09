@@ -440,6 +440,10 @@ final class AppState: ObservableObject {
             analytics: analytics,
             packsEnabled: { [appConfig] in appConfig.sharedQuizEnabled },
             extraCategories: { [quiz] in quiz.extraCatalog },
+            kidsCatalog: { [quiz] in
+                Dictionary(uniqueKeysWithValues: quiz.familyBands.map { ($0, quiz.familyTopics(for: $0)) })
+            },
+            homeKids: { quiz.kidsContentFromHome },
             pendingLeaves: pendingRoomLeaves,
             silence: silenceDetectionService,
             usesVoiceOnlyLimit: { [quiz] in quiz.usesVoiceOnlyLimit }

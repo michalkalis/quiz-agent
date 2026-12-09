@@ -12,13 +12,21 @@ struct RoomGuestRulesCard: View {
     let revealMode: RoomState.RevealMode?
     let thinkingSeconds: Int?
     let readsAloud: Bool?
+    /// #257.9: a kids game names its topic and age, and says it has no ranking.
+    var kidsTopic: String?
+    var ageBand: FamilyBand?
+    var isRanked = true
 
     var body: some View {
-        if revealMode != nil || thinkingSeconds != nil || readsAloud == true {
+        if revealMode != nil || thinkingSeconds != nil || readsAloud == true || kidsLine != nil {
             VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
                 HangsSectionLabel(text: "Rules from the host")
                 HangsCard {
                     VStack(spacing: 0) {
+                        if let kidsLine {
+                            row("Topics for kids", value: kidsLine, id: "kids")
+                            HangsDivider()
+                        }
                         if let revealMode {
                             row("When to show answers", value: revealMode.displayName, id: "reveal")
                         }
@@ -36,6 +44,13 @@ struct RoomGuestRulesCard: View {
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("room.rules.guest")
         }
+    }
+
+    /// "Animals · 4–6 · no ranking".
+    private var kidsLine: String? {
+        guard let kidsTopic, let ageBand else { return nil }
+        let line = RoomViewModel.kidsLine(topic: kidsTopic, band: ageBand)
+        return isRanked ? line : "\(line) · \(RoomViewModel.noRankingText)"
     }
 
     private var hostPhone: String {

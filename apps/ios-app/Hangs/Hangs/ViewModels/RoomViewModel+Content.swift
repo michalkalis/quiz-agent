@@ -32,6 +32,45 @@ extension RoomViewModel {
         return shown.categoryDisplayName(extras: extraCategories())
     }
 
+    /// #257.9: the bands with a kids topic to play, in catalog order; empty hides the row.
+    var kidsBands: [FamilyBand] {
+        let catalog = kidsCatalog()
+        return FamilyBand.allCases.filter { !(catalog[$0] ?? []).isEmpty }
+    }
+
+    func kidsTopics(for band: FamilyBand) -> [FamilyTopic] {
+        kidsCatalog()[band] ?? []
+    }
+
+    /// "Animals · 4–6": the lobby row's and the guest card's kids line.
+    static func kidsLine(topic: String, band: FamilyBand) -> String {
+        "\(topic) · \(band.label)"
+    }
+
+    /// The rules part of a kids game: it ends without a ranking.
+    static var noRankingText: String {
+        String(localized: "no ranking", bundle: .interface, locale: .interface, comment: "Hra spolu: part of the rules of a kids game (it ends without a ranking)")
+    }
+
+    /// A kids game plays on its own, with more time and no ranking: the
+    /// answer time follows the band, and the host's own comes back on leaving.
+    private func applyKidsTime(from old: RoomContent, to new: RoomContent) {
+        if let kids = new.kids {
+            if old.kids == nil {
+                timeBeforeKids = (settings.thinkingSeconds, settingsStore.loadChoices().thinkingSeconds)
+            }
+            settings.thinkingSeconds = MultiplayerSettings.kidsAnswerSeconds(for: kids.band)
+        } else if let before = timeBeforeKids {
+            settings.thinkingSeconds = before.seconds
+            var choices = settingsStore.loadChoices()
+            if choices.thinkingSeconds != before.stored {
+                choices.thinkingSeconds = before.stored
+                settingsStore.save(choices)
+            }
+            timeBeforeKids = nil
+        }
+    }
+
     /// Moves the lobby to a session with `newContent` (and, for categories,
     /// the host's `categories`); on failure the room and the choice stay.
     /// The room's categories are kept apart from solo's (#212, #249.1).
@@ -42,7 +81,9 @@ extension RoomViewModel {
         let previous = content
         let previousSettings = settings
         let previousChoices = settingsStore.loadChoices()
+        let previousTimeMemory = timeBeforeKids
         content = newContent
+        applyKidsTime(from: previous, to: newContent)
         if changesCategories {
             settings.categories = target
             var choices = previousChoices
@@ -70,6 +111,7 @@ extension RoomViewModel {
             guard !hasLeft else { return }
             Logger.network.error("Room content change failed: \(error, privacy: .public)")
             content = previous
+            timeBeforeKids = previousTimeMemory
             settings = previousSettings
             settingsStore.save(previousChoices)
             errorMessage = Self.contentMessage(for: error)

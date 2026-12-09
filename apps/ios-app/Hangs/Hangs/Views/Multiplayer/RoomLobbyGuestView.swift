@@ -21,7 +21,10 @@ struct RoomLobbyGuestView: View {
                     RoomGuestRulesCard(
                         revealMode: viewModel.state?.revealMode,
                         thinkingSeconds: viewModel.state?.thinkingSeconds,
-                        readsAloud: viewModel.state?.readsAloud
+                        readsAloud: viewModel.state?.readsAloud,
+                        kidsTopic: viewModel.state?.topic?.name,
+                        ageBand: viewModel.state?.ageBand.flatMap(FamilyBand.init(rawValue:)),
+                        isRanked: viewModel.state?.isRanked ?? true
                     )
                 }
             }

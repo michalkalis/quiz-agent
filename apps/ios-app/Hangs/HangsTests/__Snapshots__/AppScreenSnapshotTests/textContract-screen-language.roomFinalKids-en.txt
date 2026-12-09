@@ -1,0 +1,33 @@
+# texts
+Play together
+Finished
+Dinosaury
+4–6
+M
+Michal (you)
+2 of 2 correct
+J
+Jana
+1 of 2 correct
+Jana: left Trubbo during 1 question
+Only you see this.
+Questions
+1
+Which planet has the most known moons?
+Saturn
+2
+What is the capital of Australia?
+Canberra
+Play again
+Done
+# identifiers
+room.close
+room.final.kids
+room.final.kids.topic
+room.final.kids.player.p_you
+room.final.kids.player.p_other
+room.final.away
+room.final.round.1
+room.final.round.2
+room.playAgain
+room.done

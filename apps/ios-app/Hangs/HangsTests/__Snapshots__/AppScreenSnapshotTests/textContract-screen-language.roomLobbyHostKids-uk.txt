@@ -1,0 +1,29 @@
+# texts
+Відскануй і приєднуйся
+Гравці в тій самій мережі Wi-Fi знайдуть гру і в Trubbo під кнопкою «Мультиплеєр».
+Надішли посилання
+Приєднуйся до моєї гри в Trubbo
+Посилання працює і для друзів в іншому місті.
+Гравці
+2
+M
+Michal
+ти · ведучий
+J
+Jana
+У що граємо
+Dinosaury · 4–6
+Правила гри
+6 питання · After each question · 45 s · no ranking
+Почни гру
+# identifiers
+room.qr
+room.share
+room.player.p_you
+room.player.p_other
+room.player.remove.p_other
+room.lobby.content
+room.lobby.content.summary
+room.lobby.rules
+room.lobby.summary
+room.start

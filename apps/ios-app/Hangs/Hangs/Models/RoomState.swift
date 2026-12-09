@@ -37,6 +37,18 @@ nonisolated struct RoomState: Decodable, Sendable, Equatable {
     /// #256.6b: the game caught up with a custom pack still being made and waits
     /// for its next question (no question, no round). Absent otherwise.
     var awaitingQuestion: Bool? = nil
+    /// #257.9: a kids game (lobby, question, final): the band, the topic and
+    /// whether the end is a ranking. Absent from an older server: ranked, no topic.
+    var ageBand: String? = nil
+    var topic: Topic? = nil
+    var ranked: Bool? = nil
+
+    var isRanked: Bool { ranked != false }
+
+    struct Topic: Decodable, Sendable, Equatable {
+        let key: String
+        let name: String
+    }
 
     enum Status: String, Decodable, Sendable {
         case lobby, playing, finished
@@ -172,5 +184,7 @@ nonisolated struct RoomState: Decodable, Sendable, Equatable {
         case ranking, rounds, away, awards
         case sameNetwork = "same_network"
         case awaitingQuestion = "awaiting_question"
+        case ageBand = "age_band"
+        case topic, ranked
     }
 }

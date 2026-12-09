@@ -13,9 +13,16 @@ import Foundation
 nonisolated enum RoomContent: Equatable, Sendable {
     case categories
     case pack(id: String, title: String)
+    /// #257.9: one kids topic of an age band, played on its own (no ranking).
+    case kids(band: FamilyBand, topic: FamilyTopic)
 
     var packId: String? {
         if case let .pack(id, _) = self { return id }
+        return nil
+    }
+
+    var kids: (band: FamilyBand, topic: FamilyTopic)? {
+        if case let .kids(band, topic) = self { return (band, topic) }
         return nil
     }
 }

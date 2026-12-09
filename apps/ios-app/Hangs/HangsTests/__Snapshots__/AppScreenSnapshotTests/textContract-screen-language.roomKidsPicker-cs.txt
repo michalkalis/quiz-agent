@@ -1,0 +1,20 @@
+# texts
+Zpět
+Témata pro děti
+Zpět
+4–6
+7–9
+10–12
+Dinosaury
+Fuj, ale pravda
+Tvoje telo
+Dětské téma se hraje samostatně, s delším časem na odpověď a bez pořadí na konci.
+# identifiers
+room.kids.back
+room.kids.band.kids_4_6
+room.kids.band.kids_7_9
+room.kids.band.kids_10_12
+room.kids.topic.family-dinosaurs
+room.kids.topic.family-gross-but-true
+room.kids.topic.family-your-body
+room.kids.note

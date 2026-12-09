@@ -29,10 +29,9 @@ extension HomeView {
         .padding(.vertical, Theme.Hangs.Spacing.sm)
     }
 
-    /// #257.8: Multiplayer and the nearby notice leave with "With kids" (#257.9)
-    /// and while a start is in flight.
+    /// #257.8: Multiplayer and the nearby notice leave while a start is in flight.
     var offersTogether: Bool {
-        TogetherEntry.isOffered(enabled: together != nil, kidsOn: viewModel.isFamilyModeOn)
+        TogetherEntry.isOffered(enabled: together != nil)
             && viewModel.quizState != .startingQuiz
     }
 

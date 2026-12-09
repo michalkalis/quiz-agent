@@ -1,7 +1,8 @@
-Denní výzva: každý den nový kvíz. Když ho dohraješ, dostaneš otázky navíc, které platí do půlnoci.
-Pošli kvíz kamarádovi. Zahraje si stejné otázky a výsledky porovnáte.
-Hra spolu: hlasem může odpovídat každý a další kvíz spustíte ve stejné místnosti.
-Výsledek ukáže nejdřív tvou odpověď, potom správnou, a vysvětlení přečte nahlas.
-Režim Bez zvuku: tichý kvíz, odpovědi píšeš.
-Češtinu teď čte rodilý český hlas.
-Nové kategorie zdarma, které pravidelně obměňujeme, a spousta drobných oprav.
+Nový Úvod: jak budeš hrát, nastavíš přímo na něm. Zapni nebo vypni hlas a vyber si, jestli hraješ na čas.
+Řekni „Start“ a kvíz se spustí.
+Tlačítka v kvízu ukazují, co Trubbo slyší. Plní se, když rozpoznává tvůj povel.
+Multiplayer je na Úvodu hned vedle Startu.
+Nesedí ti otázka? Nahlas ji na dvě klepnutí. Pokud byla tvoje odpověď správná a Trubbo ji neuznal, bod si můžeš připsat.
+Výsledek ukáže „Ověřeno“ i se zdrojem.
+Vlastní balíček objednáš přímo ze hry v multiplayeru a hrát můžeš, zatímco se ještě tvoří.
+A spousta drobných oprav.

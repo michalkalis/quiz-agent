@@ -238,6 +238,19 @@ final class QuizViewModel: ObservableObject {
     /// start and in `resetState`.
     @Published private(set) var recapEntries: [RecapEntry] = []
 
+    /// #255 step 255.5: the player took the point for recap question `number`.
+    func markRecapEntryAccepted(number: Int) {
+        guard let index = recapEntries.firstIndex(where: { $0.id == number }) else { return }
+        recapEntries[index] = recapEntries[index].acceptedByPlayer()
+    }
+
+    /// #255 step 255.5: where the "Give me the point" offer stands, for the
+    /// question whose result shows; see `QuizViewModel+AcceptAnswer`.
+    @Published var acceptAnswerOffer: AcceptAnswerOfferState = .none
+    /// Questions whose point the player took, with the verdict as it now
+    /// stands: the result screen reads these instead of the graded one.
+    @Published var acceptedEvaluations: [String: Evaluation] = [:]
+
     /// #132 Track E: whether the full recap summary narration is playing —
     /// drives the recap CTA's play/stop swap. Row-level "hear it" playback
     /// does not set this (it replaces the summary via the shared task key).
@@ -627,7 +640,9 @@ final class QuizViewModel: ObservableObject {
 
     /// The evaluation being displayed on the result screen
     var resultEvaluation: Evaluation? {
-        if case let .showingResult(_, evaluation) = quizState { return evaluation }
+        if case let .showingResult(question, evaluation) = quizState {
+            return acceptedEvaluations[question.id] ?? evaluation
+        }
         return nil
     }
 
@@ -1572,6 +1587,7 @@ final class QuizViewModel: ObservableObject {
             sessionCorrectCount = 0
             sessionIncorrectCount = 0
             recapEntries = []
+            clearAcceptedAnswers()
 
             // Start quiz and get first question with exclusion list
             let response = try await withTransientStartRetry {
@@ -3084,6 +3100,7 @@ final class QuizViewModel: ObservableObject {
         sessionCorrectCount = 0
         sessionIncorrectCount = 0
         recapEntries = []
+        clearAcceptedAnswers()
         activeDaily = nil
         activeShare = nil
         activeFamily = nil

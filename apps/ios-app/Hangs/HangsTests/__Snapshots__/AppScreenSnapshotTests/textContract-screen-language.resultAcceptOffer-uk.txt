@@ -1,0 +1,33 @@
+# texts
+0/10
+Неправильно
+Gerlach
+Правильна відповідь
+Gerlachovský štít
+чому
+Paris has been the capital of France since the 10th century.
+Покажи питання
+джерело
+Дякуємо, ми це переглянемо.
+Вважаєш, що твоя відповідь була правильна?
+Зарахуй мені бал
+Далі
+Налаштування
+# identifiers
+question.progress
+question.counter
+result.verdict
+result.said
+result.answer
+result.explanation
+result.metaRow
+result.showQuestion
+result.source
+result.acceptOffer
+result.acceptOffer.thanks
+result.acceptOffer.button
+result.continue
+question.closeButton
+question.pause
+question.moreMenu
+question.settingsButton

@@ -55,7 +55,7 @@ extension AppScreen {
         case .setupWho, .setupPace, .setupSound, .setupKidsAge, .setupKidsPace, .setupKidsSound,
              .setupReturning, .setupMicNote, .setupMicOff, .microphoneExplanation:
             await makeStartSetup()
-        case .questionReportSheet, .questionReportSheetFilled, .questionReportThanks:
+        case .questionReportSheet, .questionReportSheetFilled, .questionReportThanks, .resultAcceptOffer, .resultAccepted:
             makeQuestionReport()
         default: preconditionFailure("\(self) is built in AppScreen+Quiz")
         }

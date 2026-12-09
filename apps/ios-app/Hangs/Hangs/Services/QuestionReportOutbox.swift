@@ -90,8 +90,10 @@ final class QuestionReportOutbox: ObservableObject {
     }
 
     /// The sheet's Send: keep the report, thank the player, send it.
+    /// `showsThanks: false` = the result screen shows its own thank-you with
+    /// the point button (#255 step 255.5); other notes still come from here.
     @discardableResult
-    func send(_ report: PendingQuestionReport) -> Task<Void, Never> {
+    func send(_ report: PendingQuestionReport, showsThanks: Bool = true) -> Task<Void, Never> {
         pending.removeAll { $0.isSameQuestion(as: report) }
         pending.append(report)
         if pending.count > Self.capacity {
@@ -99,7 +101,7 @@ final class QuestionReportOutbox: ObservableObject {
             pending.removeFirst(pending.count - Self.capacity)
         }
         save()
-        show(.thanks)
+        if showsThanks { show(.thanks) }
         return flush(reportingFailures: true)
     }
 

@@ -79,6 +79,9 @@ enum AppScreen: String, CaseIterable {
     /// #255: the question report sheet empty and with two reasons and a
     /// note, and the thank-you over the question after Send.
     case questionReportSheet, questionReportSheetFilled, questionReportThanks
+    /// #255.5: the wrong-answer result with the thank-you and "Give me the
+    /// point", and the same result after the player took the point.
+    case resultAcceptOffer, resultAccepted
 
     /// Settings is a long scroll view; a device-height frame would freeze only its
     /// first screenful, so it renders on a tall canvas instead — tall enough for

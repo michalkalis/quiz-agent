@@ -100,6 +100,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-51 | `RSPaywallTests.testRS51…` (+ unit `VoiceOnlyLimitNoticeTests`) | `--ui-test-voice-only-spent` (/usage on the voice-only limit with 0 voice answers left) |
 | RS-52 | `RSRoomTests.testRS52…` (+ unit `RoomPartialPackTests`) | `--ui-test-room-pack-making` (the mock room waits after question 1); the pack's next question arrives over the test listener (`/room/packReady`); the picker, the refusals, the guest's view and leaving while waiting are unit only |
 | RS-53 | `RSQuestionReportTests.testRS53a/b/c…` (+ unit `QuestionReportViewModelTests`, `QuestionReportOutboxTests`) | b holds `downloadAudio` (as RS-16) so the result's auto-advance cannot beat the menu tap |
+| RS-55 | (frozen scenario, no XCUITest yet; unit `AcceptAnswerTests`) | `--ui-test` with the mock `acceptAnswer` answering the point; wrong answer, report with "My answer should have counted", "Give me the point" |
 | RS-start / correct / incorrect / long / mcq-long / mcq-long-options / paywall / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged |
 | (a11y) | `A11yIdentifierTests.testHomeMenuItemsAreLocatableByIdentifier` | #180 track E guard: SwiftUI Menu items still expose their identifier to XCUITest |
 
@@ -1330,3 +1331,26 @@ then answer `room.option.b`.
 
 **Asserts:** sheet gone and `report.notice` shown after Send; the same question
 is still answerable; the reveal follows. App alive.
+
+## RS-55: A player takes the point for an answer that was not accepted
+
+**Type:** manual / `/regression` (unit coverage: `AcceptAnswerTests`). #255
+(players can report a problem with a question), step 255.5.
+
+**Hypothesis:** after a report with the reason "My answer should have
+counted", the thank-you on the result carries "Give me the point"; taking it
+turns the result right and the summary counts it.
+
+**Preconditions:** `--ui-test`, a solo quiz (not the daily challenge), the
+mock accept-answer endpoint answering the point.
+
+**Steps:** answer a question wrong; `⋯`, `report.entry`, tick "My answer should
+have counted", `report.send`; tap `result.acceptOffer.button`; Next to the
+end of the round.
+
+**Asserts:** after Send `result.acceptOffer` (not the fading `report.notice`)
+stays and Next (`result.continue`) is still visible; after the tap the verdict
+reads "Correct", `result.acceptedChip` shows and the offer is gone; the final
+summary lists the question as right with no mark and the score has the point.
+Failure (network): the offer stays with a failure line and the button works
+again.

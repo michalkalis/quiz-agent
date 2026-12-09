@@ -22,6 +22,8 @@ extension AppScreen {
                 text: "V zdroji je iný rok, 1989."
             )))
         case .questionReportThanks: Self.reportThanks()
+        case .resultAcceptOffer: Self.acceptResult(accepted: false)
+        case .resultAccepted: Self.acceptResult(accepted: true)
         default: preconditionFailure("\(self) is not a question report screen")
         }
     }
@@ -59,5 +61,28 @@ extension AppScreen {
                 QuestionReportNoticeView(notice: .thanks)
             }
         )
+    }
+
+    /// #255.5: the wrong-answer result right after Send of a report that said
+    /// the answer should have counted; `accepted` = after the player took the point.
+    private static func acceptResult(accepted: Bool) -> AnyView {
+        let vm = Fixtures.makeViewModel(clock: AnyClock(TestClock()))
+        vm.settings.silentMode = true
+        vm.currentSession = Fixtures.makeActiveSession(language: "sk")
+        let question = Question.preview
+        let evaluation = Evaluation(
+            userAnswer: "Gerlach", result: .incorrect, points: 0.0,
+            correctAnswer: "Gerlachovský štít", questionId: question.id, explanation: question.explanation
+        )
+        vm.quizState = .showingResult(question: question, evaluation: evaluation)
+        if accepted {
+            vm.acceptedEvaluations[question.id] = Evaluation(
+                userAnswer: "Gerlach", result: .correct, points: 1.0,
+                correctAnswer: "Gerlachovský štít", questionId: question.id, explanation: question.explanation
+            )
+        } else {
+            vm.acceptAnswerOffer = .offered(questionId: question.id)
+        }
+        return AnyView(ResultView(viewModel: vm, debugSurfaces: false))
     }
 }

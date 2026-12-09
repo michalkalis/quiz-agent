@@ -66,7 +66,13 @@ extension AppState {
                 screen: screen,
                 networkService: networkService,
                 voice: voice,
-                onSend: { outbox.send($0) }
+                onSend: { [weak quizViewModel] report in
+                    // #255 step 255.5: the thank-you then lives on the result
+                    // screen and carries the "Give me the point" button.
+                    let offersPoint = quizViewModel?.acceptAnswerApplies(to: report) == true
+                    if offersPoint { quizViewModel?.offerAcceptAnswer(for: report) }
+                    outbox.send(report, showsThanks: !offersPoint)
+                }
             )
         }
     }

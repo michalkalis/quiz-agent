@@ -241,6 +241,9 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     # #255: the question report sheet opened from the quiz ⋯ menu (screen =
     # question | result); a sent report is the server's question_reported.
     "question_report_opened": frozenset({"screen"}),
+    # #255 step 255.5: "Give me the point" tapped after a report that said the
+    # answer should have counted (outcome = ok | failed | refused).
+    "answer_accept_tapped": frozenset({"outcome"}),
     # #253.1: a quick game's time ran out on a question (mode = voice | silent,
     # kind = open | mcq, draft_sent = a typed answer not sent yet went out).
     "quick_answer_timed_out": frozenset({"mode", "kind", "draft_sent"}),

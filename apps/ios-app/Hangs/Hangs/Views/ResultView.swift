@@ -81,6 +81,11 @@ struct ResultView: View {
                     .padding(.bottom, Theme.Hangs.Spacing.md)
                     .frame(maxHeight: .infinity)
 
+                // #255 step 255.5: in the column, so it never covers Next.
+                if let offer = viewModel.visibleAcceptAnswerOffer {
+                    AcceptAnswerPill(state: offer) { viewModel.acceptAnswer() }
+                }
+
                 ResultFooter(
                     autoAdvanceActive: autoAdvanceActive,
                     countdownRemaining: viewModel.isAwaitingSpokenVerdict
@@ -311,7 +316,9 @@ struct ResultView: View {
         switch verdict {
         // #250: an option key reads as the card's "C — text", like the answer.
         case .incorrect, .neutral: return .missed(mcqLabelled(said))
-        case .correct: return heardDiffers(said) ? .heard(mcqLabelled(said)) : nil
+        case .correct:
+            if viewModel.resultIsSelfAccepted { return .accepted(mcqLabelled(said)) }
+            return heardDiffers(said) ? .heard(mcqLabelled(said)) : nil
         case .skipped: return nil
         }
     }

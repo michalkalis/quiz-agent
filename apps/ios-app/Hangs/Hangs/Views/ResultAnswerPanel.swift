@@ -22,6 +22,9 @@ struct ResultAnswerPanel: View {
         /// Accepted, but worded differently ("solo" for "soľ"). Unstruck: the
         /// answer counted.
         case heard(String)
+        /// #255 step 255.5: the player took the point for it: right, with a
+        /// small mark, and the correct answer still named below.
+        case accepted(String)
     }
 
     /// "Correct answer", or "the question" (recap).
@@ -87,8 +90,12 @@ struct ResultAnswerPanel: View {
     /// correct answer (or the stem) as the headline.
     @ViewBuilder private var answerBlock: some View {
         switch (isRecap, saidLine) {
-        case let (false, .missed(said)?):
-            yours(said, line: .missed(said))
+        case let (false, line?) where line.showsCorrectAnswerBelow:
+            yours(line.text, line: line)
+            if case .accepted = line {
+                AcceptedByYouChip()
+                    .padding(.top, Metrics.labelGap)
+            }
             VStack(alignment: .leading, spacing: Metrics.labelGap) {
                 HangsSectionLabel(text: answerLabel)
                 Text(answerText)
@@ -152,7 +159,7 @@ struct ResultAnswerPanel: View {
                 switch line {
                 case let .missed(answer):
                     Text(verbatim: answer).strikethrough(pattern: .solid)
-                case let .heard(answer):
+                case let .heard(answer), let .accepted(answer):
                     Text(verbatim: answer)
                 }
             }
@@ -208,8 +215,22 @@ struct ResultAnswerPanel: View {
 extension ResultAnswerPanel.SaidLine {
     var identifier: String {
         switch self {
-        case .missed: "result.said"
+        case .missed, .accepted: "result.said"
         case .heard: "result.heard"
+        }
+    }
+
+    var text: String {
+        switch self {
+        case let .missed(text), let .heard(text), let .accepted(text): text
+        }
+    }
+
+    /// A miss and a taken point both keep the question's own answer in its own block.
+    var showsCorrectAnswerBelow: Bool {
+        switch self {
+        case .missed, .accepted: true
+        case .heard: false
         }
     }
 }

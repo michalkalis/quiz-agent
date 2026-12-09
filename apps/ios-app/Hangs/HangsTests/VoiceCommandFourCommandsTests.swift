@@ -21,10 +21,10 @@ struct VoiceCommandFourCommandsTests {
     /// needs; confirm, stop and pause are gone (silence confirms, the toolbar
     /// pauses). #243 decision 5 (founder 2026-11-24) brought "home" back for
     /// the round end's "Znova, alebo domov?" — there only, so it must never
-    /// creep onto another screen.
+    /// creep onto another screen. #257.5 added "start" (Home only, Voice on).
     @Test("four commands in the quiz, plus home at the round end only")
     func onlyFourCommands() {
-        #expect(Set(VoiceCommand.allCases) == [.next, .repeatQuestion, .answer, .again, .home])
+        #expect(Set(VoiceCommand.allCases) == [.next, .repeatQuestion, .answer, .again, .home, .start])
         for screen: VoiceCommandScreen in [.question, .confirmation, .noAnswer, .error] {
             #expect(!VoiceCommandLexicon.commands(on: screen).contains(.home), "home must not act on \(screen)")
         }

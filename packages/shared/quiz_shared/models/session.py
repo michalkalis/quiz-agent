@@ -76,6 +76,14 @@ class LastEvaluation(BaseModel):
             "text) never touch this counter."
         ),
     )
+    self_accepted: bool = Field(
+        False,
+        description=(
+            "The player took the point for an answer the evaluator did not "
+            "accept (#255.5, accept-answer route). The stored verdict was then "
+            "turned into a correct one; this only records that it was by hand."
+        ),
+    )
     crowd: Optional[Dict[str, Any]] = Field(
         None,
         description=(

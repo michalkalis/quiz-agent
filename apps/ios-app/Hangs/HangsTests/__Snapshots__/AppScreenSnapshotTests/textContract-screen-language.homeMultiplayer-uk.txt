@@ -1,0 +1,44 @@
+# texts
+setup-voice
+Голосом
+Слухає команди
+setup-timed
+На час
+Без відліку
+Категорія
+All Categories
+Категорія
+All Categories
+Складність
+Easy
+Medium
+Hard
+Random
+Складність
+Складність
+Easy
+Medium
+Hard
+Random
+Складність
+Гучність
+Усі налаштування вікторини
+trubbo
+Налаштування
+Поруч є гра
+Приєднуйся
+Старт
+setup-multiplayer
+Мультиплеєр
+# identifiers
+home.tile.voice
+home.tile.timed
+home-categories-menu
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
+home.settings
+home.nearbyNotice
+home.startQuiz
+home.multiplayer

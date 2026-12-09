@@ -2,21 +2,37 @@
 //  RoomStartView.swift
 //  Hangs
 //
-//  #212: the first screen after "Together": how it works, games nearby, or host one.
+//  #212: the first screen of a game together: how it works, games nearby, or host one.
+//  #257.8: it is Home's Multiplayer sheet (was the Together tab).
 //
 
 import SwiftUI
 
 struct RoomStartView: View {
     @ObservedObject var viewModel: RoomViewModel
+    /// The sheet's close button; nil (tests) leaves it out.
+    var onClose: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.md) {
-            HangsHeroBlock(
-                title: "Play together",
-                subtitle: "Everyone answers on their own phone.",
-                titleFont: .hangsTitle
-            )
+            HStack(alignment: .top) {
+                HangsHeroBlock(
+                    title: "Play together",
+                    subtitle: "Everyone answers on their own phone.",
+                    titleFont: .hangsTitle
+                )
+                if let onClose {
+                    Button(action: onClose) {
+                        Image(systemName: "xmark.circle.fill")
+                            .font(.title2)
+                            .symbolRenderingMode(.hierarchical)
+                            .foregroundStyle(Theme.Hangs.Colors.muted)
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .accessibilityLabel(Text("Close"))
+                    .accessibilityIdentifier("room.close")
+                }
+            }
             howItWorks
             nearbyContent
             Spacer(minLength: 0)
@@ -47,7 +63,7 @@ struct RoomStartView: View {
             HangsCard {
                 VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
                     step(1, "Everyone connects to the same Wi-Fi.")
-                    step(2, "Everyone opens Trubbo on their phone and taps Together.")
+                    step(2, "Everyone opens Trubbo on their phone and taps Multiplayer.")
                     step(3, "One player taps Host a game. The others tap Join below, or scan the QR code on the host's phone.")
                     step(4, "The host starts the game and moves it on after each question.")
                     // #256: on the voice-only limit a game together costs

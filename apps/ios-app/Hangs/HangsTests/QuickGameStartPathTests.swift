@@ -23,8 +23,8 @@ struct QuickGameStartPathTests {
     private static let day = DailyChallengeDay(year: 2026, month: 12, day: 1)
 
     private func start(
-        pace: StartSetupFlow.Pace = .fast,
-        sound: StartSetupFlow.Sound,
+        timed: Bool = true,
+        quiet: Bool,
         question: Question,
         daily: Bool = false
     ) async -> (QuizViewModel, MockNetworkService, TestClock<Duration>) {
@@ -55,7 +55,8 @@ struct QuickGameStartPathTests {
         )
         vm.recordingCoordinator.speechStartWindow = 60
         vm.recordingCoordinator.deadAirCap = 60
-        vm.applyStartSetup(StartSetupFlow.Picks(who: .thisPhone, pace: pace, sound: sound))
+        vm.settings.quickGame = timed
+        vm.settings.silentMode = quiet
         await vm.startNewQuiz(daily: daily ? Self.day : nil)
         if daily { #expect(vm.activeDaily != nil, "not a daily round") }
         return (vm, network, clock)
@@ -67,7 +68,7 @@ struct QuickGameStartPathTests {
     @Test("quick and quiet: the countdown runs and there is no pause", arguments: [true, false], [false, true])
     func quickQuiet(mcq: Bool, daily: Bool) async {
         let question = mcq ? Question.previewMCQ : Fixtures.makeQuestion(id: "q_001")
-        let (vm, _, _) = await start(sound: .quiet, question: question, daily: daily)
+        let (vm, _, _) = await start(quiet: true, question: question, daily: daily)
         #expect(vm.quizState == .askingQuestion)
         let seconds = mcq ? QuizViewModel.quickChoiceDeadline : QuizViewModel.quickTypedDeadline
         await pumpUntil({ vm.answerWindowTotal == seconds }, "no quick countdown on the question")
@@ -81,7 +82,7 @@ struct QuickGameStartPathTests {
     /// game offers no pause, the daily challenge included.
     @Test("quick by voice: the think window runs and there is no pause", arguments: [false, true])
     func quickVoice(daily: Bool) async {
-        let (vm, _, _) = await start(sound: .voice, question: Fixtures.makeQuestion(id: "q_001"), daily: daily)
+        let (vm, _, _) = await start(quiet: false, question: Fixtures.makeQuestion(id: "q_001"), daily: daily)
         await pumpUntil({ vm.thinkingTimeCountdown > 0 || vm.isAnswerCaptureActive }, "no think window after the read")
         #expect(vm.isQuickGame)
         #expect(!vm.offersPause, "a pause in the quick game")
@@ -94,7 +95,7 @@ struct QuickGameStartPathTests {
     @Test("daily, quick and quiet: a question whose time ran out is a miss on the round's marks")
     func dailyTimeoutIsAMiss() async {
         let question = Question.previewMCQ
-        let (vm, network, clock) = await start(sound: .quiet, question: question, daily: true)
+        let (vm, network, clock) = await start(quiet: true, question: question, daily: true)
         network.mockResponse = QuizResponse(
             success: true,
             message: "",
@@ -120,7 +121,7 @@ struct QuickGameStartPathTests {
     /// deadline on a quiet question, and the pause stays.
     @Test("daily with explanations: no deadline, the pause stays")
     func dailyExplained() async {
-        let (vm, _, clock) = await start(pace: .explained, sound: .quiet, question: Question.previewMCQ, daily: true)
+        let (vm, _, clock) = await start(timed: false, quiet: true, question: Question.previewMCQ, daily: true)
         await clock.advance(by: .seconds(60))
         #expect(vm.answerWindowTotal == 0)
         #expect(vm.quizState == .askingQuestion)

@@ -92,10 +92,6 @@ Vytvoř balíček
 o aplikaci
 Verze
 Verze
-Zobraz úvod znovu
-
-Zobraz úvod znovu
-
 Vynuluj historii otázek
 0
 Vynuluj historii otázek
@@ -155,7 +151,6 @@ packs.adminKeyField
 packs.saveAdminKey
 packs.createPack
 packs.myPacks
-settings.replayOnboarding
 settings.resetHistory
 settings.privacyPolicy
 settings.termsOfUse

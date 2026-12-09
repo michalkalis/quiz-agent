@@ -54,6 +54,10 @@ extension VoiceCommand {
         // while a four-letter one ("home", "domu") must be exact: "come",
         // "hole" are conversation. No wait for the final, like "again".
         case .home: CommandSensitivity(finalFloor: 0.8, volatileFloor: 0.85, waitsForFinal: false, falseFireCost: 1)
+        // #257.5, Home only: "start" is a common word and a false fire spends a
+        // question of the quota (Cancel is there, but the player did not ask).
+        // Near exact like "home", without waiting for the final: it must be instant.
+        case .start: CommandSensitivity(finalFloor: 0.8, volatileFloor: 0.85, waitsForFinal: false, falseFireCost: 2)
         }
     }
 }

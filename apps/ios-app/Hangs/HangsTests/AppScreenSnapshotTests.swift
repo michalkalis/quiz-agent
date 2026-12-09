@@ -68,14 +68,11 @@ enum AppScreen: String, CaseIterable {
     case homeFamily46, homeFamily79, homeFamily1012, familyBandSheet
     /// "No sound" (founder 2026-11-22): Home with the switch on, a silent question.
     case homeSilent, questionSilent, questionSilentMCQ
-    /// #253: the start setup's three questions (and the sound after "With
-    /// kids", one dot fewer), and the Home "How you play" sheet.
-    case setupWho, setupPace, setupSound, setupKidsAge, setupKidsPace, setupKidsSound
-    /// #253 (2026-12-02/03): a returning player's first question with the
-    /// last answers picked, "Audio mode: on" picked with the microphone
-    /// explanation and "Allow Microphone" before iOS asks, the refused
-    /// microphone, and the explanation before a voice quiz's first question.
-    case setupReturning, setupMicNote, setupMicOff, microphoneExplanation
+    /// #257.8: Home with Multiplayer beside Start and the "a game is nearby" notice.
+    case homeMultiplayer
+    /// #253 (2026-12-03): the explanation before a voice quiz's first question,
+    /// and #257.4 the one before the permissions when Voice is turned on at Home.
+    case microphoneExplanation, voiceExplanation
     /// #255: the question report sheet empty and with two reasons and a
     /// note, and the thank-you over the question after Send.
     case questionReportSheet, questionReportSheetFilled, questionReportThanks

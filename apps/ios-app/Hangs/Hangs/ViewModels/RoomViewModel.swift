@@ -268,7 +268,7 @@ final class RoomViewModel: ObservableObject, Identifiable {
 
     // MARK: - Guest
 
-    /// #216.2: the Together tab came on screen; each visit gets a fresh room.
+    /// #216.2: the Together screen came up; each visit gets a fresh room. #257.8: it is Home's Multiplayer sheet now.
     func tabOpened() {
         analytics.track(.togetherOpened)
         // #235 F5: a leave an earlier game could not send goes out now.
@@ -284,6 +284,13 @@ final class RoomViewModel: ObservableObject, Identifiable {
                 do { try await self.clock.sleep(for: Self.nearbyInterval) } catch { return }
             }
         }
+    }
+
+    /// #257.8: a fresh room for the Multiplayer sheet takes over what Home's
+    /// notice already found, so the list never flashes "Looking for games…".
+    func inheritNearby(from other: RoomViewModel) {
+        nearby = other.nearby
+        nearbyStatus = other.nearbyStatus
     }
 
     func stopNearbySearch() {

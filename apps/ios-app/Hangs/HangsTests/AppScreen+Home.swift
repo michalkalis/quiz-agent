@@ -26,13 +26,35 @@ extension AppScreen {
         }
     }
 
+    /// #257.8: Multiplayer beside Start, one game nearby above it.
+    func makeHomeMultiplayer() async -> AnyView {
+        let rooms = MockRoomService()
+        rooms.nearby = [NearbyRoom(roomId: "r1", hostName: "Host", hostColor: nil, playerCount: 1)]
+        let vm = QuizViewModel(
+            networkService: MockNetworkService(),
+            audioService: MockAudioService(),
+            persistenceStore: MockPersistenceStore.stillHome(),
+            silenceDetectionService: MockSilenceDetectionService(),
+            clock: AnyClock(TestClock())
+        )
+        let entry = TogetherEntry {
+            RoomViewModel(
+                rooms: rooms, network: MockNetworkService(), audio: MockAudioService(), solo: .default,
+                deviceId: "snapshot", clock: AnyClock(TestClock()), isOffCellular: { true }
+            )
+        }
+        entry.syncSearch(offered: true, homeShowing: false)
+        await entry.room?.searchNearby()
+        return AnyView(HomeView(viewModel: vm, together: entry))
+    }
+
     private static func home(_ usage: UsageInfo) -> AnyView {
         let network = MockNetworkService()
         network.stubbedUsage = usage
         let vm = QuizViewModel(
             networkService: network,
             audioService: MockAudioService(),
-            persistenceStore: MockPersistenceStore(),
+            persistenceStore: MockPersistenceStore.stillHome(),
             silenceDetectionService: MockSilenceDetectionService(),
             clock: AnyClock(TestClock())
         )

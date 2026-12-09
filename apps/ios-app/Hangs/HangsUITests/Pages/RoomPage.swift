@@ -11,8 +11,8 @@ import XCTest
 struct RoomPage {
     let app: XCUIApplication
 
-    /// #216.2: the Together tab (it replaced the Together button on Home).
-    var togetherButton: XCUIElement { app.tabBars.buttons["tab.together"] }
+    /// #257.8: Home's Multiplayer button beside Start (the Together tab is gone).
+    var togetherButton: XCUIElement { app.buttons["home.multiplayer"] }
     var hostButton: XCUIElement { app.buttons["room.host"] }
     var nameField: XCUIElement { app.textFields["room.name.field"] }
     var nameSave: XCUIElement { app.buttons["room.name.save"] }

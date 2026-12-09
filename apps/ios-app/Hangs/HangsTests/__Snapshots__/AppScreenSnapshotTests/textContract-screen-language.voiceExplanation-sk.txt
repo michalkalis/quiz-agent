@@ -1,0 +1,11 @@
+# texts
+setup-voice
+Hraj hlasom
+Trubbo potrebuje mikrofón, aby počul tvoje odpovede, a rozpoznávanie reči, aby rozumel povelom.
+Pokračuj
+Teraz nie
+# identifiers
+voiceExplanation.root
+voiceExplanation.note
+voiceExplanation.continue
+voiceExplanation.notNow

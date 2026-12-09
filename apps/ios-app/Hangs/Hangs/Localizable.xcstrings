@@ -383,7 +383,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld с на запитання"
+            "value" : "%lld с на питання"
           }
         }
       }
@@ -2758,6 +2758,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "До твого акаунта додано 100 питань."
+          }
+        }
+      }
+    },
+    "A game is nearby" : {
+      "comment" : "Home: calm notice above Start when one game together is on this Wi-Fi (#257.8)",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nablízku je hra"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poblíž je hra"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поруч є гра"
           }
         }
       }
@@ -6190,6 +6213,29 @@
         }
       }
     },
+    "Everyone opens Trubbo on their phone and taps Multiplayer." : {
+      "comment" : "Play together step 2; Multiplayer is the button next to Start on Home",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Každý si v telefonu otevře Trubbo a klepne na Multiplayer."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Každý si v telefóne otvorí Trubbo a ťukne na Multiplayer."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кожен відкриває Trubbo на своєму телефоні й торкається «Мультиплеєр»."
+          }
+        }
+      }
+    },
     "Finish it and get %lld extra voice answers today." : {
       "comment" : "#256 voice-only limit: Home daily challenge row, not played: the reward promise in voice answers; the number comes from the server",
       "localizations" : {
@@ -6486,6 +6532,29 @@
         }
       }
     },
+    "More games are nearby" : {
+      "comment" : "Home: calm notice when several games together are on this Wi-Fi; no host names (#257.8)",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nablízku je viac hier"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poblíž je víc her"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поруч є кілька ігор"
+          }
+        }
+      }
+    },
     "More voice" : {
       "comment" : "#256: button under the voice limit notice; opens the offer (Trubbo Plus and the Voice pack)",
       "localizations" : {
@@ -6579,6 +6648,28 @@
         }
       }
     },
+    "Play by voice" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hraj hlasem"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hraj hlasom"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Грай голосом"
+          }
+        }
+      }
+    },
     "Play without voice" : {
       "comment" : "#256: Plus warning button, finish this quiz without voice so no Voice pack credit is spent",
       "localizations" : {
@@ -6598,6 +6689,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Грай без голосу"
+          }
+        }
+      }
+    },
+    "Players on the same Wi-Fi also find the game in Trubbo under Multiplayer." : {
+      "comment" : "Hra spolu (#212)",
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hráči na tej istej Wi-Fi nájdu hru aj v Trubbe pod tlačidlom Multiplayer."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hráči na stejné Wi-Fi najdou hru i v Trubbu pod tlačítkem Multiplayer."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гравці в тій самій мережі Wi-Fi знайдуть гру і в Trubbo під кнопкою «Мультиплеєр»."
           }
         }
       }
@@ -6759,7 +6873,29 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Час на запитання"
+            "value" : "Час на питання"
+          }
+        }
+      }
+    },
+    "Trubbo needs the microphone to hear your answers and speech recognition to understand commands." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trubbo potřebuje mikrofon, aby slyšel tvoje odpovědi, a rozpoznávání řeči, aby rozuměl povelům."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trubbo potrebuje mikrofón, aby počul tvoje odpovede, a rozpoznávanie reči, aby rozumel povelom."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trubbo потребує мікрофона, щоб чути твої відповіді, і розпізнавання мовлення, щоб розуміти команди."
           }
         }
       }
@@ -7007,7 +7143,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ovládáš ťuknutím"
+            "value" : "Ovládáš klepnutím"
           }
         },
         "uk" : {
@@ -14653,29 +14789,6 @@
         }
       }
     },
-    "Players on the same Wi-Fi also find the game in Trubbo under Together." : {
-      "comment" : "Hra spolu (#212)",
-      "localizations" : {
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hráči na tej istej Wi-Fi nájdu hru aj v Trubbe pod tlačidlom Spolu."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hráči na stejné Wi-Fi najdou hru i v Trubbu pod tlačítkem Spolu."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Гравці в тій самій мережі Wi-Fi знайдуть гру і в Trubbo під кнопкою «Разом»."
-          }
-        }
-      }
-    },
     "Polish" : {
       "comment" : "Language name (exonym)",
       "localizations" : {
@@ -15498,29 +15611,6 @@
         }
       }
     },
-    "Everyone opens Trubbo on their phone and taps Together." : {
-      "comment" : "Play together step 2; Together is the tab name",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Každý si v telefonu otevře Trubbo a klepne na Spolu."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Každý si v telefóne otvorí Trubbo a ťukne na Spolu."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Кожен відкриває Trubbo на своєму телефоні й торкається «Разом»."
-          }
-        }
-      }
-    },
     "One player taps Host a game. The others tap Join below, or scan the QR code on the host's phone." : {
       "comment" : "Play together step 3; Host a game and Join are button names",
       "localizations" : {
@@ -16089,7 +16179,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Короткий час на запитання"
+            "value" : "Короткий час на питання"
           }
         }
       }
@@ -20863,29 +20953,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Час вийшов, правильно: %@"
-          }
-        }
-      }
-    },
-    "Together" : {
-      "comment" : "Hra spolu (#212)",
-      "localizations" : {
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spolu"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spolu"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разом"
           }
         }
       }

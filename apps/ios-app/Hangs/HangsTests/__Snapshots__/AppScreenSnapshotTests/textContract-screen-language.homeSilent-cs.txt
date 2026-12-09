@@ -1,7 +1,7 @@
 # texts
 setup-voice
 Hlasem
-Ovládáš ťuknutím
+Ovládáš klepnutím
 setup-timed
 Na čas
 Bez odpočtu

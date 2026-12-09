@@ -383,7 +383,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld с на запитання"
+            "value" : "%lld с на питання"
           }
         }
       }
@@ -6781,7 +6781,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Час на запитання"
+            "value" : "Час на питання"
           }
         }
       }
@@ -7051,7 +7051,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ovládáš ťuknutím"
+            "value" : "Ovládáš klepnutím"
           }
         },
         "uk" : {
@@ -16087,7 +16087,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Короткий час на запитання"
+            "value" : "Короткий час на питання"
           }
         }
       }

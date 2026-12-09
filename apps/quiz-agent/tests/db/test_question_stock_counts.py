@@ -24,6 +24,7 @@ import pytest
 import pytest_asyncio
 from app.config import Settings
 from app.db.engine import build_engine, normalize_async_url
+from app.db.models import QuestionPull
 from app.monitoring.question_stock import fetch_question_stock
 from app.retrieval.question_retriever import QuestionRetriever
 from quiz_shared.database.pgvector_client import (
@@ -85,6 +86,8 @@ async def store():
         async with engine.begin() as db_conn:
             await db_conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
             await db_conn.run_sync(questions_table.metadata.create_all)
+            # The drawing paths leave out pulled questions (#255 255.4).
+            await db_conn.run_sync(QuestionPull.__table__.create)
         factory = async_sessionmaker(
             engine, class_=AsyncSession, expire_on_commit=False
         )

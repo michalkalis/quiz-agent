@@ -19,7 +19,10 @@ logger = logging.getLogger(__name__)
 from quiz_shared.languages import NATIVE_ONLY_LANGUAGES
 from quiz_shared.models.question import EXTRA_CATEGORY_PREFIX, Question
 from quiz_shared.models.session import QuizSession
-from quiz_shared.database.pgvector_client import PgvectorQuestionStore
+from quiz_shared.database.pgvector_client import (
+    NOT_PULLED_KEY,
+    PgvectorQuestionStore,
+)
 from quiz_shared.utils.embeddings import generate_embedding_async, calculate_similarity
 
 from ..config import get_settings
@@ -269,7 +272,9 @@ class QuestionRetriever:
         would make the count disagree with what the serve path delivers, so a
         clash raises instead of silently winning.
         """
-        filters = self._build_metadata_filters(session.current_difficulty, session)
+        filters = self._build_metadata_filters(
+            session.current_difficulty, session, exclude_pulled=True
+        )
         filters.pop("difficulty", None)
         if extra_filters:
             clash = sorted(set(extra_filters) & set(filters))
@@ -355,7 +360,11 @@ class QuestionRetriever:
         question_difficulty = self._determine_difficulty(session)
 
         # Step 3: Build metadata filters (as CONSTRAINTS, not primary selection)
-        filters = self._build_metadata_filters(question_difficulty, session)
+        # The fallback strategies reuse this dict, so they leave pulled
+        # questions out too (#255 255.4).
+        filters = self._build_metadata_filters(
+            question_difficulty, session, exclude_pulled=True
+        )
 
         # Step 4: Merge session-scoped and client-side exclusions
         session_excluded = session.asked_question_ids
@@ -568,7 +577,7 @@ class QuestionRetriever:
         serve-time translation would word the question differently per player.
         """
         session = QuizSession(session_id="daily-challenge", language=language)
-        filters = self._build_metadata_filters("random", session)
+        filters = self._build_metadata_filters("random", session, exclude_pulled=True)
         filters.pop("difficulty")
         fix_pending = await self._structure_fix_pending(session)
         rows = await self._store.sample(
@@ -601,7 +610,7 @@ class QuestionRetriever:
         difficulty, and the session's language ONLY. Band questions are never
         translated at play time: the child checks (word and number limits,
         the kids judge) ran on the text in the language it was written in."""
-        filters = self._build_metadata_filters("random", session)
+        filters = self._build_metadata_filters("random", session, exclude_pulled=True)
         filters.pop("difficulty")
         filters.pop("$or", None)
         filters.pop("language_dependent", None)
@@ -651,12 +660,19 @@ class QuestionRetriever:
         """Image type is served only when the session opted in (#68, default off)."""
         return ["image"] if session.include_images else []
 
-    def _build_metadata_filters(self, difficulty: str, session: QuizSession) -> dict:
+    def _build_metadata_filters(
+        self, difficulty: str, session: QuizSession, exclude_pulled: bool = False
+    ) -> dict:
         """Build metadata filters as CONSTRAINTS (not primary selection).
 
         Args:
             difficulty: Difficulty level
             session: Current quiz session
+            exclude_pulled: leave out questions pulled after player reports
+                (#255 255.4). Only paths that DRAW new questions pass True;
+                ``shared_question`` (a shared quiz's fixed list) must not, or
+                a friend would lose a question the sender played. A pack
+                session ignores it: the pack is the set the player paid for.
 
         Returns:
             Metadata filters dict
@@ -737,6 +753,9 @@ class QuestionRetriever:
             # the availability count stay on the permanent corpus. NULL
             # categories still pass.
             filters["category"] = {"$not_prefix_or_null": EXTRA_CATEGORY_PREFIX}
+
+        if exclude_pulled:
+            filters[NOT_PULLED_KEY] = True
 
         return filters
 

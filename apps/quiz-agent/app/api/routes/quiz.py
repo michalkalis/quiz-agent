@@ -332,6 +332,7 @@ async def start_quiz(
                         "room_id": session.room_code,
                         "players": len(session.participants),
                         "rematch": session.room_game.rematch,
+                        **({"age_band": session.age_band} if session.age_band else {}),
                     },
                 )
 

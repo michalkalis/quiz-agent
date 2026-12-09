@@ -68,10 +68,12 @@ BOOL_KEYS = (
 # #256 task 256.5b: lowest build on the voice-only limit (``usage.voice_only``).
 # #256 task 256.6b: lowest build that plays a pack still being made together
 # (``rooms.service``); null = only a finished pack, as before.
+# #257: lowest build that plays a kids topic together (default 97).
 BUILD_KEYS = (
     "daily_challenge_beta_min_build",
     "voice_only_min_build",
     "room_partial_pack_min_build",
+    "room_kids_min_build",
 )
 # #236: App Store countries (StoreKit ``Storefront.countryCode``, ISO 3166-1
 # alpha-3 such as "USA") where the app hides family mode; stored comma-joined.
@@ -196,6 +198,10 @@ def env_values(settings: Settings) -> dict[str, Any]:
         "voice_only_limit": False,
         "voice_only_min_build": None,
         "room_partial_pack_min_build": None,
+        # #257: lowest build that plays a kids topic together; older builds
+        # cannot show an unranked game. 97 = first build after the newest one
+        # in the field (96); 0 = no build check.
+        "room_kids_min_build": 97,
         "maintenance_sk": None,
         "maintenance_cs": None,
         "maintenance_en": None,

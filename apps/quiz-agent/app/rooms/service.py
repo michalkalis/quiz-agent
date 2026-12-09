@@ -65,6 +65,10 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def _band_property(session: QuizSession) -> dict:
+    return {"age_band": session.age_band} if session.age_band else {}
+
+
 def _host(session: QuizSession) -> Participant | None:
     return next((p for p in session.participants if p.is_host), None)
 
@@ -113,6 +117,8 @@ class RoomService:
         allow_pack: bool = False,
         room_id: str | None = None,
         partial_pack_min_build: int | None = None,
+        family_on: bool = False,
+        kids_min_build: int | None = None,
     ) -> tuple[Room, QuizSession]:
         """Make the host's idle session a room. Calling it again for the same
         session returns the same room (a retried request must not fork it).
@@ -127,7 +133,12 @@ class RoomService:
         know the waiting state (``RoomPlay._park``).
 
         #240.9: with ``room_id`` (the host's room) the room moves to this
-        session instead of a new room being made (see ``_move``)."""
+        session instead of a new room being made (see ``_move``).
+
+        #257: a round with kids (``age_band``) plays together when family mode
+        is on for the caller (``family_on``). The room is then unranked and
+        needs ``kids_min_build`` (the switch) from the host and every member:
+        older builds cannot show an unranked game."""
         async with self.sessions.session_lock(session_id):
             session = await self.sessions.get_session(session_id)
             if session is None or session.user_id != subject_id:
@@ -137,15 +148,16 @@ class RoomService:
                 if room is not None:
                     return room, session
             if session.is_solo_only:
-                raise RoomError(
-                    422,
-                    "A round with kids is solo only"
-                    if session.age_band
-                    else "The daily challenge is solo only",
-                )
+                raise RoomError(422, "The daily challenge is solo only")
+            if session.age_band and not family_on:
+                raise RoomError(403, "Family mode is not available")
             build = build_number(app_version_var.get())
             pack_min_build = None
-            if session.pack_id:
+            if session.age_band:
+                pack_min_build = kids_min_build or None
+                if pack_min_build is not None and (build or 0) < pack_min_build:
+                    raise RoomError(409, OLD_BUILD)
+            elif session.pack_id:
                 pack_min_build = await self._pack_min_build(
                     session, allow_pack, partial_pack_min_build, build
                 )
@@ -154,6 +166,8 @@ class RoomService:
             now = _now()
             game = game or RoomGame()
             game.pack_min_build = pack_min_build
+            game.age_band = session.age_band
+            game.topic = session.category if session.age_band else None
             if room_id:
                 room = await self._move(room_id, session, subject_id, game, now)
             else:
@@ -192,7 +206,13 @@ class RoomService:
             await self.sessions.update_session(session)
             # A moved room was counted when it was made (#240.9).
             if not room_id:
-                self._emit("room_created", subject_id, session_id, room.room_id)
+                self._emit(
+                    "room_created",
+                    subject_id,
+                    session_id,
+                    room.room_id,
+                    **_band_property(session),
+                )
             if session.pack_id:
                 self._emit("room_with_pack", subject_id, session_id, room.room_id)
             return room, session
@@ -224,6 +244,7 @@ class RoomService:
                 raise RoomError(409, "The game is still running")
             # #256 task 256.6b: every guest moving into a pack still being
             # made must run a build that knows the waiting state.
+            # #257: the same for a kids topic (an unranked game).
             if game.pack_min_build is not None and any(
                 not p.is_host
                 and old.room_game.builds.get(p.participant_id, 0) < game.pack_min_build
@@ -353,10 +374,14 @@ class RoomService:
             build = build_number(app_version_var.get())
             game = session.room_game
             # #256 task 256.6b: an older build cannot show the waiting state.
+            # #257: a kids room refuses an older build whatever the content.
             if (
                 game.pack_min_build is not None
                 and (build or 0) < game.pack_min_build
-                and await self.pack_status(session.pack_id) == "generating"
+                and (
+                    game.age_band
+                    or await self.pack_status(session.pack_id) == "generating"
+                )
             ):
                 raise RoomError(409, OLD_BUILD)
             guest = Participant(

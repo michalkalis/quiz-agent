@@ -11,6 +11,7 @@ Saturn
 4
 Neptune
 askingQuestion
+Další
 Nastavení
 # identifiers
 question.progress

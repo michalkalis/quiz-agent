@@ -170,6 +170,9 @@ struct HangsCategoryChip: View {
             .font(.hangsOverline)
             .tracking(0.6)
             .lineLimit(1)
+            // The Repeat button shares the header row (#257.2): at large text the
+            // name shrinks to fit instead of being cut ("may be clipped" audit).
+            .minimumScaleFactor(0.6)
             .foregroundStyle(Theme.Hangs.Category.chipText)
             .padding(.horizontal, Theme.Hangs.Spacing.sm)
             .frame(minHeight: DeckCardMetrics.chipHeight)

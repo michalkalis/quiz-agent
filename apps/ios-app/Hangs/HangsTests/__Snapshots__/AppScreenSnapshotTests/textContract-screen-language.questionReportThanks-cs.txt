@@ -11,6 +11,7 @@ Saturn
 4
 Neptune
 askingQuestion
+Další
 Nastavení
 Díky, podíváme se na to.
 # identifiers

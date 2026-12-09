@@ -212,7 +212,7 @@ extension Theme.Hangs {
         static let blue = [Palette.cobalt, "#5C7CFF", Palette.cobalt, Palette.mint].map { Color(hex: $0) }
         static let violet = [Palette.violet, "#A08CFF", Palette.violet, Palette.cobalt].map { Color(hex: $0) }
         /// Pink stays for recording the answer (visual-style rule 9).
-        static let pink = [Palette.rose, "#FF7AAE", "#B8235F", Palette.violet].map { Color(hex: $0) }
+        static let pink = ["#F0236F", "#FF4F94", "#D4005F", "#C23CE0"].map { Color(hex: $0) }
         static let recognized = Color(hex: Palette.mint)
         /// Word on the mint flash: fixed ink in both modes, mint is light in both.
         static let onRecognized = Color(hex: Palette.ink)

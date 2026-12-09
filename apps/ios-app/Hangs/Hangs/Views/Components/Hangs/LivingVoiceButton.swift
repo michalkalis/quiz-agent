@@ -11,13 +11,15 @@
 //  arrives in jumps) and flashes mint once it is recognised. Nothing glows outside.
 //  Reduce Motion: everything stands still (still orb, no light, spread jumps).
 //
-//  Not wired into the game or Home yet (#257.2, #257.3).
+//  Wired into the quiz screen in #257.2; Home follows in #257.3.
 //
 
 import SwiftUI
 
 struct LivingVoiceButton: View {
     let title: LocalizedStringKey
+    /// VoiceOver's name when the printed word is a short form of it.
+    var accessibilityTitle: LocalizedStringKey?
     var role: LivingVoiceButtonRole = .primary
     var hue: LivingVoiceButtonHue = .green
     var state: LivingVoiceButtonState = .idle
@@ -26,6 +28,9 @@ struct LivingVoiceButton: View {
     /// Secondary on a white card gets a light grey body, or it vanishes on the card.
     var onCard: Bool = false
     var height: CGFloat = 56
+    /// #257.2: seconds left, drawn small UNDER the word (never over it), so the
+    /// think window counts down inside the button that opens the mic.
+    var countdown: Int?
     /// Stand still even when the system allows motion: the pixel snapshots need a fixed orb.
     var forceStill = false
     let action: () -> Void
@@ -51,6 +56,8 @@ struct LivingVoiceButton: View {
                 }
             }
             .frame(minHeight: height)
+            // The capsule body is greedy: without this a button in a flexible stack stretches to fill it.
+            .fixedSize(horizontal: false, vertical: true)
             .clipShape(Capsule())
             .contentShape(Capsule())
             .scaleEffect(pop)
@@ -69,7 +76,9 @@ struct LivingVoiceButton: View {
                 withAnimation(.spring(duration: 0.3, bounce: 0.3)) { pop = 1 }
             }
         }
-        .accessibilityLabel(Text(title))
+        .accessibilityLabel(Text(accessibilityTitle ?? title))
+        // Same words the listening bar spoke for its countdown.
+        .accessibilityValue(countdown.map { Text("\($0) seconds left") } ?? Text(verbatim: ""))
     }
 
     // MARK: Colours
@@ -93,12 +102,20 @@ struct LivingVoiceButton: View {
     // MARK: Layers
 
     private func label(at time: TimeInterval) -> some View {
-        Text(title)
-            .font(.system(role == .primary ? .body : .subheadline, weight: .heavy))
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
-            .padding(.horizontal, role == .primary ? 28 : 20)
-            .foregroundStyle(wordStyle(at: time))
+        VStack(spacing: 0) {
+            Text(title)
+                .font(.system(role == .primary ? .body : .subheadline, weight: .heavy))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .foregroundStyle(wordStyle(at: time))
+            if let countdown {
+                Text(verbatim: "\(countdown) s")
+                    .font(.system(.caption2, design: .rounded, weight: .semibold).monospacedDigit())
+                    .foregroundStyle(textColor.opacity(0.74))
+                    .accessibilityHidden(true)
+            }
+        }
+        .padding(.horizontal, role == .primary ? 28 : 20)
     }
 
     /// Solid word, or (while listening) a dimmed word with one bright band running over it.

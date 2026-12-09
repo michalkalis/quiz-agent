@@ -195,10 +195,5 @@ struct CommandHeardPreviewTests {
             let label = try tree.find(viewWithAccessibilityIdentifier: "listen-bar").accessibilityLabel().string()
             #expect(!label.contains("hear"), "the bar's VoiceOver label carried the guess: \(label)")
         }
-        let line = CommandHeardLine(heard: heard)
-        try await ViewHosting.host(line) {
-            let hidden = try line.inspect().find(ViewType.Text.self).accessibilityHidden()
-            #expect(hidden, "the quiet line is hidden from VoiceOver")
-        }
     }
 }

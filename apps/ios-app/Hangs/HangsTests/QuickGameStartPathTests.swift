@@ -72,7 +72,7 @@ struct QuickGameStartPathTests {
         let seconds = mcq ? QuizViewModel.quickChoiceDeadline : QuizViewModel.quickTypedDeadline
         await pumpUntil({ vm.answerWindowTotal == seconds }, "no quick countdown on the question")
         #expect(vm.answerWindowRemaining == seconds)
-        #expect(vm.questionStripPhase(vm.listenPhase(for: question)) != nil, "the countdown has no strip to show in")
+        #expect(vm.listenPhase(for: question)?.countdown?.total == seconds, "the countdown has nowhere to show")
         #expect(!vm.offersPause, "a pause in the quick game")
         vm.taskBag.cancelAll()
     }

@@ -182,3 +182,47 @@ async def test_embedding_failure_means_no_paid_gate_call(
         await _run([_clean("q1")], gates=gates, engine=fake_db)
     assert gates.seen == []
     assert captured == []
+
+
+async def test_subscription_options_reach_the_default_gates_and_the_summary(
+    fake_db: _FakeEngine, captured: list[dict], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Founder 2026-12-09: `--factcheck subscription` must actually switch the
+    approver of a stock import; options lost on the way would silently run the
+    paid gate on every row. The spot-check counts reach the printed summary."""
+    built: list[StubGates] = []
+
+    def factory(*args, **kwargs):
+        built.append(StubGates(*args, **kwargs))
+        built[-1].spot_checks = {"run": 1, "agreed": 1, "disagreed": 0, "skipped": 0}
+        return built[-1]
+
+    monkeypatch.setattr(lib, "QaGates", factory)
+    options = {"subscription_factcheck": True, "paid_sample": 0.1}
+    result = await lib.import_questions(
+        lib.parse_questions([_clean("a")], lib.AUTO_REVIEW_STATUS),
+        database_url_or_engine=fake_db,
+        execute=True,
+        gate_options=options,
+    )
+    assert built[0].options == options
+    assert result.spot_checks["agreed"] == 1 and result.approved == 1
+
+
+def test_cli_subscription_mode_refuses_without_a_subscription_login(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """With API-key auth `claude -p` would bill the API: the free approver
+    would silently cost money. The script must not start at all."""
+    import scripts.import_questions_json as cli
+
+    def no_subscription() -> None:
+        raise RuntimeError("API-key auth refused")
+
+    monkeypatch.setattr(cli, "ensure_subscription_login", no_subscription)
+    monkeypatch.setattr(cli, "_run", lambda args: pytest.fail("must not start"))
+    argv = ["x", "--json-path", "b.json", "--factcheck", "subscription"]
+    monkeypatch.setattr("sys.argv", argv)
+    with pytest.raises(SystemExit) as exc:
+        cli.main()
+    assert exc.value.code == 2

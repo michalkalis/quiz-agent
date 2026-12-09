@@ -167,4 +167,14 @@ final class MockPersistenceStore: PersistenceStoreProtocol {
         homeTilesTouched = true
     }
 }
+
+extension MockPersistenceStore {
+    /// A store whose Home tiles were already touched: the tiles' attention
+    /// breath never stops, so a pixel snapshot of Home would catch it mid-way.
+    static func stillHome() -> MockPersistenceStore {
+        let store = MockPersistenceStore()
+        store.homeTilesTouched = true
+        return store
+    }
+}
 #endif

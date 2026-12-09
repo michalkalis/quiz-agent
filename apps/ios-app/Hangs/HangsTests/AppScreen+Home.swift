@@ -33,7 +33,7 @@ extension AppScreen {
         let vm = QuizViewModel(
             networkService: MockNetworkService(),
             audioService: MockAudioService(),
-            persistenceStore: MockPersistenceStore(),
+            persistenceStore: MockPersistenceStore.stillHome(),
             silenceDetectionService: MockSilenceDetectionService(),
             clock: AnyClock(TestClock())
         )
@@ -54,7 +54,7 @@ extension AppScreen {
         let vm = QuizViewModel(
             networkService: network,
             audioService: MockAudioService(),
-            persistenceStore: MockPersistenceStore(),
+            persistenceStore: MockPersistenceStore.stillHome(),
             silenceDetectionService: MockSilenceDetectionService(),
             clock: AnyClock(TestClock())
         )

@@ -73,7 +73,7 @@ struct HomeViewStateContractTests {
             // categories are chosen before starting (TestFlight build 90: one
             // settings list under the deck, was three pills).
             // #253 (2026-12-01): language and difficulty behind "How you play".
-            for id in ["home.playStyle", "home.categories.chooseSeveral"] {
+            for id in ["home.tile.voice", "home.tile.timed", "home-categories-menu", "home.difficulty", "home.allSettings"] {
                 #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: id) }
             }
 

@@ -277,16 +277,15 @@ struct SilentModeTests {
     }
 
     // WHY: the player must see before Start that a quiet game is on. #253:
-    // the Home card "How you play" names the sound mode in play, with the
-    // start setup's words.
-    @Test("Home's How you play card names the sound mode in play", arguments: [false, true])
+    // the Home Voice tile shows the sound mode in play (#257.3).
+    @Test("Home's Voice tile shows the sound mode in play", arguments: [false, true])
     func homeRow(silent: Bool) async throws {
         let rig = makeRig(silent: silent)
-        #expect(rig.vm.playStyleSummary.contains(.sound(silent ? .quiet : .voice)))
+        #expect(rig.vm.isHomeVoiceOn == !silent)
         let view = HomeView(viewModel: rig.vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.playStyle") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.tile.voice") }
         }
     }
 

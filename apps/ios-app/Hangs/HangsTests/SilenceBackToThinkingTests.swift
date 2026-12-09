@@ -43,6 +43,11 @@ struct SilenceBackToThinkingTests {
         vm.currentQuestion = Fixtures.makeQuestion(id: "q_001")
         vm.quizState = .askingQuestion
         vm.settings.thinkingTime = 10
+        // A real, empty store starts a new player without voice and on a
+        // countdown (#257 — Home as game setup); these tests are about an
+        // untimed quiz played by voice.
+        vm.settings.silentMode = false
+        vm.settings.quickGame = false
         vm.recordingCoordinator.speechStartWindow = 60
         vm.recordingCoordinator.deadAirCap = 60
         return (vm, silence, network, audio)

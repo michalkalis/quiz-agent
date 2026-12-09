@@ -41,10 +41,9 @@ final nonisolated class RSStartSetupTests: XCTestCase {
 
         let home = HomePage(app: app)
         home.assertVisible(timeout: 5)
-        // The card reads as one button: its title and the summary under it.
-        let card = home.playStyleCard
-        XCTAssertTrue(card.waitForExistence(timeout: 3), "RS-49a: no How you play card")
-        XCTAssertTrue(card.label.contains("Timed · Audio off"), "RS-49a: Home does not play the picks: \(card.label)")
+        // The tiles show the picks: Timed on, Voice off.
+        XCTAssertTrue(home.tile("timed").waitForExistence(timeout: 3), "RS-49a: no Timed tile")
+        XCTAssertTrue(home.tileIsOn("timed") && !home.tileIsOn("voice"), "RS-49a: Home does not play the picks")
         RSFlow.assertAlive(app, "RS-49a")
     }
 
@@ -110,9 +109,8 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         let home = HomePage(app: app)
         home.assertVisible(timeout: 5)
         XCTAssertFalse(setup.root.exists, "RS-49d: the setup stayed after Skip")
-        let card = home.playStyleCard
-        XCTAssertTrue(card.waitForExistence(timeout: 3), "RS-49d: no How you play card")
-        XCTAssertTrue(card.label.contains("Relaxed · Audio on"), "RS-49d: Skip changed the settings: \(card.label)")
+        XCTAssertTrue(home.tile("timed").waitForExistence(timeout: 3), "RS-49d: no Timed tile")
+        XCTAssertTrue(!home.tileIsOn("timed") && home.tileIsOn("voice"), "RS-49d: Skip changed the settings")
         RSFlow.assertAlive(app, "RS-49d")
     }
 
@@ -141,8 +139,8 @@ final nonisolated class RSStartSetupTests: XCTestCase {
         let home = HomePage(app: app)
         home.assertVisible(timeout: 5)
         XCTAssertFalse(app.descendants(matching: .any)["onboarding.permission"].exists, "RS-49e: the old onboarding followed the setup")
-        XCTAssertTrue(home.playStyleCard.waitForExistence(timeout: 3), "RS-49e: no How you play card")
-        XCTAssertTrue(home.playStyleCard.label.contains("Relaxed · Audio on"), "RS-49e: picks lost: \(home.playStyleCard.label)")
+        XCTAssertTrue(home.tile("timed").waitForExistence(timeout: 3), "RS-49e: no Timed tile")
+        XCTAssertTrue(!home.tileIsOn("timed") && home.tileIsOn("voice"), "RS-49e: picks lost")
         RSFlow.assertAlive(app, "RS-49e")
     }
 
@@ -168,7 +166,8 @@ final nonisolated class RSStartSetupTests: XCTestCase {
 
         let home = HomePage(app: app)
         home.assertVisible(timeout: 5)
-        XCTAssertTrue(home.playStyleCard.label.contains("Timed · Audio off"), "RS-49f: \(home.playStyleCard.label)")
+        XCTAssertTrue(home.tile("timed").waitForExistence(timeout: 3), "RS-49f: no Timed tile")
+        XCTAssertTrue(home.tileIsOn("timed") && !home.tileIsOn("voice"), "RS-49f: the refused mic did not leave voice off")
         RSFlow.assertAlive(app, "RS-49f")
     }
 

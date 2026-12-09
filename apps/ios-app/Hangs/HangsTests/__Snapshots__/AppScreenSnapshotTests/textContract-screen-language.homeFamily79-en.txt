@@ -1,17 +1,12 @@
 # texts
-Topics for 7–9
-LEGO
-10 questions
-LEGO
-Minecraft
-10 questions
-Minecraft
-Ako sa čo vyrába
-10 questions
-Ako sa čo vyrába
-Superschopnosti zvierat
-10 questions
-Superschopnosti zvierat
+setup-voice
+Voice
+Listens for commands
+setup-timed
+Timed
+No countdown
+setup-kids
+With kids
 4–6
 7–9
 10–12
@@ -27,17 +22,16 @@ Topic
 LEGO
 Topic
 LEGO
-How you play
-Slovenčina
-With kids · Relaxed · Audio on
+Volume
+All quiz settings
 trubbo
 Settings
 You answer, the kids guess along with you.
 Start with kids
 # identifiers
-home.familyDeck
-home.familyDeck.previous
-home.familyDeck.next
+home.tile.voice
+home.tile.timed
+home.kids
 home.band.menu
 home.band.kids_4_6
 home.band.kids_7_9
@@ -47,9 +41,8 @@ home.topic.family-lego
 home.topic.family-minecraft
 home.topic.family-how-things-are-made
 home.topic.family-animal-superpowers
-home.playStyle
-home.playStyle.quiz
-home.playStyle.summary
+home.volume
+home.allSettings
 home.settings
 home.family.adultAnswers
 home.startFamily

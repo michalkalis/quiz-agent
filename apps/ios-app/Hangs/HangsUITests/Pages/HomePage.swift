@@ -14,34 +14,50 @@ struct HomePage {
         app.buttons["home.startQuiz"]
     }
 
-    /// #253: the card "How you play" under the settings list; it opens the
-    /// sheet with who plays, game mode, sound mode and the round length.
-    var playStyleCard: XCUIElement {
-        app.buttons["home.playStyle"]
+    /// #257.3: a Home tile ("voice", "timed"). A switch with a picture; its
+    /// value reads "On" or "Off" (the UI tests pin English).
+    func tile(_ name: String) -> XCUIElement {
+        app.descendants(matching: .any)["home.tile.\(name)"]
     }
 
-    /// #253: one choice of the "How you play" sheet, by its segmented picker
-    /// (`home.playStyle.who` / `.pace` / `.sound` / `.questions`) and the
-    /// segment's place: who = Classic game, With kids; pace = Timed,
-    /// Relaxed; sound = Audio on, Audio off.
-    func playStyleSegment(_ picker: String, _ index: Int) -> XCUIElement {
-        app.segmentedControls["home.playStyle.\(picker)"].buttons.element(boundBy: index)
+    func tileIsOn(_ name: String) -> Bool {
+        (tile(name).value as? String) == "On"
     }
 
-    /// Opens "How you play", taps one segment and closes the sheet again.
-    func choosePlayStyle(_ picker: String, _ index: Int, scenario: String) {
-        openPlayStyle(scenario: scenario)
-        let segment = playStyleSegment(picker, index)
-        XCTAssertTrue(segment.waitForExistence(timeout: 3), "\(scenario): \(picker) segment \(index) missing")
-        segment.tap()
-        app.buttons["home.playStyle.done"].tap()
-        XCTAssertTrue(startQuizButton.waitForExistence(timeout: 3), "\(scenario): Home did not come back")
+    /// Taps a tile only when it is not already in the wanted state, then checks it.
+    func setTile(_ name: String, on: Bool, scenario: String) {
+        XCTAssertTrue(tile(name).waitForExistence(timeout: 5), "\(scenario): home.tile.\(name) missing")
+        if tileIsOn(name) != on { tile(name).tap() }
+        XCTAssertEqual(tileIsOn(name), on, "\(scenario): the \(name) tile did not turn \(on ? "on" : "off")")
     }
 
-    func openPlayStyle(scenario: String) {
-        if !playStyleCard.isHittable { app.swipeUp() }
-        XCTAssertTrue(playStyleCard.waitForExistence(timeout: 3), "\(scenario): home.playStyle missing")
-        playStyleCard.tap()
+    /// #257.3: the quiet "With kids" switch above the category row.
+    var kidsSwitch: XCUIElement {
+        app.descendants(matching: .any)["home.kids"]
+    }
+
+    /// Flips the switch where the control itself sits (the trailing end of
+    /// the row): the row's centre is its label, and a tap there depends on
+    /// how the runtime hit-tests a Toggle row (red on CI, green locally).
+    /// `expecting` is what the flip must bring up (the age sheet's first band).
+    /// A tap that lands while Home is still settling on a slow runner is
+    /// lost without a trace (the switch just stays off), so the flip is
+    /// repeated once when the expected element does not show.
+    func flipKidsSwitch(expecting: XCUIElement? = nil) {
+        for attempt in 1 ... 2 {
+            if !kidsSwitch.isHittable { app.swipeUp() }
+            kidsSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+            guard let expecting, attempt == 1 else { return }
+            if expecting.waitForExistence(timeout: 5) { return }
+        }
+    }
+
+    /// Opens "All quiz settings" (question count, language, when to show answers).
+    func openAllSettings(scenario: String) {
+        let toggle = app.buttons["home.allSettings"]
+        if !toggle.isHittable { app.swipeUp() }
+        XCTAssertTrue(toggle.waitForExistence(timeout: 3), "\(scenario): home.allSettings missing")
+        toggle.tap()
     }
 
     /// TestFlight build 90 (Home A1): the gear at the top opens Settings.
@@ -84,18 +100,13 @@ struct HomePage {
         app.buttons["home.startFamily"]
     }
 
-    /// #236 / #253: "With kids" in the "How you play" sheet (second segment).
-    var familyModeSegment: XCUIElement {
-        playStyleSegment("who", 1)
-    }
-
     /// #236: an age band in the first-flip sheet ("kids_4_6").
     func familyBand(_ band: String) -> XCUIElement {
         app.buttons["family.band.\(band)"]
     }
 
-    /// The "Create your own pack" row closes the packs card, below the deck
-    /// and the pills (Home order since 2026-10-13), so on a phone it starts
+    /// The "Create your own pack" row closes the packs card, below the setup
+    /// rows (Home order since #257.3), so on a phone it starts
     /// off screen: scroll Home until it is there.
     func revealCreatePack(maxSwipes: Int = 3) -> XCUIElement {
         let row = createPackButton

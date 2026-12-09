@@ -52,7 +52,7 @@ extension AppScreen {
             await makeFamily()
         case .homeSilent, .questionSilent, .questionSilentMCQ:
             makeSilent()
-        case .setupWho, .setupPace, .setupSound, .setupKidsAge, .setupKidsPace, .setupKidsSound, .homePlayStyleSheet, .homePlayStyleSheetKids,
+        case .setupWho, .setupPace, .setupSound, .setupKidsAge, .setupKidsPace, .setupKidsSound,
              .setupReturning, .setupMicNote, .setupMicOff, .microphoneExplanation:
             await makeStartSetup()
         case .questionReportSheet, .questionReportSheetFilled, .questionReportThanks:

@@ -76,6 +76,12 @@ final nonisolated class RSMCQTests: XCTestCase {
     @MainActor
     func testRS10MCQTapAnswerSubmitsDirectly() async throws {
         let app = RSFlow.launch(["--ui-test-mcq"])
+        // A new player starts on Timed (#257); a countdown that runs out on a
+        // slow runner before the tap would skip past the result this scenario
+        // waits for. The tap path is the same untimed or timed, so pin untimed.
+        let home = HomePage(app: app)
+        home.assertVisible()
+        home.setTile("timed", on: false, scenario: "RS-10")
         let question = RSFlow.startMCQQuiz(app)
 
         XCTAssertTrue(question.option("b").waitForExistence(timeout: 3), "RS-10: mcq.option.b missing")

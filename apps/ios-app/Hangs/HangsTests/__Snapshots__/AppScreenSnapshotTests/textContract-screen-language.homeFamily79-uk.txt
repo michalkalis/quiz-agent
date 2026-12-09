@@ -1,17 +1,12 @@
 # texts
-Теми для 7–9
-LEGO
-10 питання
-LEGO
-Minecraft
-10 питання
-Minecraft
-Ako sa čo vyrába
-10 питання
-Ako sa čo vyrába
-Superschopnosti zvierat
-10 питання
-Superschopnosti zvierat
+setup-voice
+Голосом
+Слухає команди
+setup-timed
+На час
+Без відліку
+setup-kids
+З дітьми
 4–6
 7–9
 10–12
@@ -27,17 +22,16 @@ Superschopnosti zvierat
 LEGO
 Тема
 LEGO
-Як граєш
-Slovenčina
-З дітьми · Без поспіху · Аудіо увімкнено
+Гучність
+Усі налаштування вікторини
 trubbo
 Налаштування
 Відповідаєш ти, а діти вгадують разом із тобою.
 Старт із дітьми
 # identifiers
-home.familyDeck
-home.familyDeck.previous
-home.familyDeck.next
+home.tile.voice
+home.tile.timed
+home.kids
 home.band.menu
 home.band.kids_4_6
 home.band.kids_7_9
@@ -47,9 +41,8 @@ home.topic.family-lego
 home.topic.family-minecraft
 home.topic.family-how-things-are-made
 home.topic.family-animal-superpowers
-home.playStyle
-home.playStyle.quiz
-home.playStyle.summary
+home.volume
+home.allSettings
 home.settings
 home.family.adultAnswers
 home.startFamily

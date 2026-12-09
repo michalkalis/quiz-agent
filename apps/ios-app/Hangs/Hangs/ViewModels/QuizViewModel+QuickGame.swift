@@ -66,7 +66,7 @@ extension QuizViewModel {
 
     /// The voice think window: the player's preset, scaled in a quick game with kids.
     var thinkWindowSeconds: Int {
-        quickSeconds(settings.thinkingTime)
+        quickSeconds(isQuickGame ? timedThinkingSeconds : settings.thinkingTime)
     }
 
     /// The voice "time to start speaking" window and the hidden dead-air

@@ -215,6 +215,11 @@ struct QuizSettings: Codable, Equatable, Sendable {
     /// it is offered. Otherwise a Slovak phone would open an English app.
     static func firstLaunch(phoneLanguage: String?) -> QuizSettings {
         var settings = QuizSettings.default
+        // #257.3 (founder 2026-12-08): a new player starts without voice and
+        // with a countdown. Only here: a saved blob keeps what its player had
+        // (the decoder's defaults are the pre-#257 ones: voice on, no countdown).
+        settings.silentMode = true
+        settings.quickGame = true
         if let phoneLanguage {
             settings.language = Language.selectable(phoneLanguage).id
         }
@@ -442,6 +447,20 @@ struct QuizSettings: Codable, Equatable, Sendable {
         default:
             return String(localized: "\(categories.count) selected", bundle: .interface, locale: .interface, comment: "Home category picker value when several categories are selected; placeholder is the count")
         }
+    }
+
+    /// #257.3: Home's category row names what is selected: one or two names,
+    /// then "+N" for the rest ("General, Film +2"); empty = "All Categories".
+    func homeCategoryValue(extras: [ExtraCategory] = []) -> String {
+        guard categories.count > 1 else { return categoryDisplayName(extras: extras) }
+        let names = categories.prefix(2).map { id in
+            var single = self
+            single.categories = [id]
+            return single.categoryDisplayName(extras: extras)
+        }
+        let joined = names.joined(separator: ", ")
+        let rest = categories.count - names.count
+        return rest > 0 ? "\(joined) +\(rest)" : joined
     }
 
     /// A saved extra with no remembered name reads as "All categories", never "Unknown" (#242).

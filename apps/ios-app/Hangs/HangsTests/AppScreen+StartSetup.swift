@@ -67,12 +67,8 @@ extension AppScreen {
                 _ = flow.pick(StartSetupFlow.Pace.fast)
                 flow.select(.quiet)
             }
-        case .homePlayStyleSheet:
-            Self.sheet(withKids: false)
         case .microphoneExplanation:
             AnyView(MicrophoneExplanationSheet {})
-        case .homePlayStyleSheetKids:
-            Self.sheet(withKids: true)
         default: preconditionFailure("\(self) is not a start setup screen")
         }
     }
@@ -91,18 +87,6 @@ extension AppScreen {
             asksMicrophone: asksMicrophone,
             microphoneRefused: microphoneRefused,
             actions: .inert
-        ))
-    }
-
-    private static func sheet(withKids: Bool) -> AnyView {
-        AnyView(HomePlayStyleSheet(
-            language: "sk",
-            onChooseLanguage: { _ in },
-            difficulty: .constant("random"),
-            withKids: .constant(withKids),
-            quickGame: .constant(true),
-            silentMode: .constant(false),
-            questionCount: .constant(8)
         ))
     }
 }

@@ -69,8 +69,6 @@ enum AnalyticsEvent: Equatable {
     case roomClosed(reason: RoomCloseReason, players: Int, questions: Int)
     /// #240.9: the share sheet opened on the final ranking; `role` is host or guest.
     case roomRankingShared(role: String, players: Int)
-    /// #224.6: a step on the Home category deck; `to` is the category id or "all".
-    case homeCategoryStepped(direction: CategoryCycle.Direction, input: CategoryStepInput, to: String)
     /// #224.6: the multi-category picker opened, from the deck's button or the pill.
     case homeCategoryPickerOpened(source: CategoryPickerSource)
     /// TF build 90 (C1): the result's "Show question" sheet opened.
@@ -130,7 +128,7 @@ enum AnalyticsEvent: Equatable {
     case startSetupAutoShowChanged(enabled: Bool, source: StartSetupAutoShowSource)
     /// #253: the microphone was asked for outside the first launch.
     case micPermissionAsked(source: MicPermissionSource, granted: Bool)
-    /// #253: the Home "How you play" card opened its sheet.
+    /// #253 / #257.3: the Home "All quiz settings" disclosure was opened.
     case homePlaySettingsOpened
     /// Batch 2 of the analytics audit: an error screen came up in a round.
     /// `question` = the 1-based question on screen.
@@ -173,7 +171,6 @@ enum AnalyticsEvent: Equatable {
         case .roomGuestReadAloud: "room_guest_read_aloud"
         case .roomClosed: "room_closed"
         case .roomRankingShared: "room_ranking_shared"
-        case .homeCategoryStepped: "home_category_stepped"
         case .homeCategoryPickerOpened: "home_category_picker_opened"
         case .resultQuestionOpened: "result_question_opened"
         case .quickGameChanged: "quick_game_changed"
@@ -291,8 +288,6 @@ enum AnalyticsEvent: Equatable {
             [("reason", .string(reason.rawValue)), ("players", .int(players)), ("questions", .int(questions))]
         case let .roomRankingShared(role, players):
             [("role", .string(role)), ("players", .int(players))]
-        case let .homeCategoryStepped(direction, input, to):
-            [("direction", .string(direction.rawValue)), ("input", .string(input.rawValue)), ("to", .string(to))]
         case let .homeCategoryPickerOpened(source):
             [("source", .string(source.rawValue))]
         case let .resultQuestionOpened(kind, verdict):
@@ -379,12 +374,6 @@ nonisolated enum AnalyticsValue: Encodable, Equatable, Sendable {
 enum SharedQuizPasteOutcome: String {
     case opened
     case notALink = "not_a_link"
-}
-
-/// How a Home category deck step was made.
-enum CategoryStepInput: String {
-    case tap
-    case voiceover
 }
 
 /// Where the multi-category picker was opened from on Home.

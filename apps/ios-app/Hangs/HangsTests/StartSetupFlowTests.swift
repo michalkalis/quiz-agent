@@ -333,37 +333,26 @@ struct StartSetupFlowTests {
         }
     }
 
-    // MARK: - Home summary
+    // MARK: - Home tiles
 
-    // WHY: the card shows what will be played before Start, with the setup's
-    // words, so the player can check it without opening anything.
-    @Test("Home summary: pace, sound and the number of questions; kids: who, pace and sound")
-    func homeSummary() async {
+    // WHY: the Voice and Timed tiles are how the player checks the round
+    // before Start, so they must read the settings the setup wrote.
+    @Test("Home tiles read the setup's pace and sound; kids keep both")
+    func homeTiles() async {
         let store = MockPersistenceStore()
         let vm = makeViewModel(store: store)
         vm.settings.quickGame = true
-        vm.settings.numberOfQuestions = 8
-        #expect(vm.playStyleSummary == [.pace(.fast), .sound(.voice), .questions(8)])
+        vm.settings.silentMode = false
+        #expect(vm.isHomeVoiceOn && vm.homeShowsTimeRow && vm.homeShowsClassicRows)
         vm.settings.quickGame = false
         vm.settings.silentMode = true
-        #expect(vm.playStyleSummary == [.pace(.explained), .sound(.quiet), .questions(8)])
+        #expect(!vm.isHomeVoiceOn && !vm.homeShowsTimeRow)
 
         store.familySettings = FamilySettings(isOn: true, band: .kids7to9)
         let family = makeViewModel(store: store)
         await family.refreshFamilyTopics(enabled: true, language: "sk")
         family.settings.silentMode = false
         family.settings.quickGame = true
-        #expect(family.playStyleSummary == [.kids, .pace(.fast), .sound(.voice)])
-    }
-
-    @Test("Home summary reads as one line in the screen's language")
-    func homeSummaryText() throws {
-        let text = HomePlayStyleCard.summaryText([.pace(.explained), .sound(.voice), .questions(8)])
-        #expect(try text.inspect().text().string(locale: Locale(identifier: "sk")) == "Na pohodu · Audio zapnuté · 8 otázok")
-        #expect(try text.inspect().text().string(locale: Locale(identifier: "en")) == "Relaxed · Audio on · 8 questions")
-        let timed = HomePlayStyleCard.summaryText([.pace(.fast), .sound(.quiet), .questions(8)])
-        #expect(try timed.inspect().text().string(locale: Locale(identifier: "cs")) == "Na čas · Audio vypnuté · 8 otázek")
-        let kids = HomePlayStyleCard.summaryText([.kids, .pace(.fast), .sound(.quiet)])
-        #expect(try kids.inspect().text().string(locale: Locale(identifier: "cs")) == "S dětmi · Na čas · Audio vypnuté")
+        #expect(family.isHomeVoiceOn && family.homeShowsTimeRow && !family.homeShowsClassicRows)
     }
 }

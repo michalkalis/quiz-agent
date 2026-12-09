@@ -146,12 +146,22 @@ async def reports_table(test_session: AsyncSession):
             " decided_at timestamptz)"
         )
     )
+    await test_session.execute(
+        text(
+            "CREATE TABLE IF NOT EXISTS answer_acceptances ("
+            " id uuid PRIMARY KEY, account_id text NOT NULL, question_id text NOT NULL,"
+            " session_id text NOT NULL, submitted_text text NOT NULL,"
+            " created_at timestamptz NOT NULL)"
+        )
+    )
     await test_session.execute(text("DELETE FROM question_reports"))
     await test_session.execute(text("DELETE FROM question_pulls"))
+    await test_session.execute(text("DELETE FROM answer_acceptances"))
     await test_session.commit()
     yield test_session
     await test_session.execute(text("DELETE FROM question_reports"))
     await test_session.execute(text("DELETE FROM question_pulls"))
+    await test_session.execute(text("DELETE FROM answer_acceptances"))
     await test_session.commit()
 
 

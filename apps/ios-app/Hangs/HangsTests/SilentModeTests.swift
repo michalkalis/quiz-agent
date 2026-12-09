@@ -276,6 +276,16 @@ struct SilentModeTests {
         }
     }
 
+    // WHY: a timed game without voice has neither control; the bar must not
+    // draw an empty glass circle for them (4 of 4 new players in 1.4).
+    @Test("the control pill is drawn only when there is a mute or a pause")
+    func controlPillAbsentWithoutActions() {
+        #expect(!QuizControlPill.hasControls(onMute: nil, onPause: nil))
+        #expect(QuizControlPill.hasControls(onMute: {}, onPause: nil))
+        #expect(QuizControlPill.hasControls(onMute: nil, onPause: {}))
+        #expect(QuizControlPill.hasControls(onMute: {}, onPause: {}))
+    }
+
     // WHY: the player must see before Start that a quiet game is on. #253:
     // the Home Voice tile shows the sound mode in play (#257.3).
     @Test("Home's Voice tile shows the sound mode in play", arguments: [false, true])

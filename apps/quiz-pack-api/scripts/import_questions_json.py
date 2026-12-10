@@ -38,6 +38,11 @@ Usage
     python scripts/import_questions_json.py \\
         --json-path data/generation-2026-07-10/batch.json \\
         --database-url "$PROD_DATABASE_URL" --execute
+
+    # Stock import approved by Opus on the Claude subscription, gpt-5-mini
+    # spot-checks 10 % of the passes (founder 2026-12-09, #238)
+    python scripts/import_questions_json.py --json-path batch.json \\
+        --factcheck subscription --paid-sample 0.1 --execute
 """
 
 from __future__ import annotations
@@ -68,9 +73,13 @@ from app.corpus.importer import (  # noqa: E402
 )
 from app.db.models.question import REVIEW_STATUSES  # noqa: E402
 from app.scoring.machine_approval import GATE_VERSION  # noqa: E402
+from quiz_shared.llm.session_cli import ensure_subscription_login
 from quiz_shared.models.question import Question  # noqa: E402
 
 logger = logging.getLogger("import_questions_json")
+
+SUBSCRIPTION = "subscription"
+DEFAULT_PAID_SAMPLE = 0.1
 
 
 def _load_questions(
@@ -117,6 +126,7 @@ async def _run(args: argparse.Namespace) -> int:
             execute=execute,
             batch_size=args.batch_size,
             on_plan=lambda r: _print_plan(r, args),
+            gate_options=_gate_options(args),
         )
     except EmbeddingKeyMissing as exc:
         logger.error("%s", exc)
@@ -127,11 +137,51 @@ async def _run(args: argparse.Namespace) -> int:
                   f"approved {result.approved}, fact-check spend "
                   f"${result.factcheck_cost_cents / 100:.2f}")
             _print_review_status_split(result)
-        if result.budget_reached:
+        if args.factcheck == SUBSCRIPTION and result.gates_checked:
+            s = result.spot_checks
+            print(f"subscription fact-check:   checked {result.gates_checked}, approved "
+                  f"{result.approved}; spot checks run {s['run']} / agreed "
+                  f"{s['agreed']} / disagreed {s['disagreed']} / skipped "
+                  f"{s['skipped']}; paid spend ${result.factcheck_cost_cents / 100:.2f}")
+        elif result.budget_reached:
             print(f"MONTHLY FACT-CHECK BUDGET REACHED: {result.budget_reached} "
                   "candidate(s) left pending_review unchecked")
         print(f"Inserted: {result.inserted}")
     return 0
+
+
+def _gate_options(args: argparse.Namespace) -> dict | None:
+    if args.factcheck != SUBSCRIPTION:
+        return None
+    return {"subscription_factcheck": True, "paid_sample": args.paid_sample}
+
+
+def add_factcheck_args(parser: argparse.ArgumentParser) -> None:
+    """``--factcheck`` / ``--paid-sample``; shared with ``regate_unchecked_pending``."""
+    parser.add_argument("--factcheck", default="paid", choices=("paid", SUBSCRIPTION),
+                        help="Who approves gates-v2 candidates. 'paid' (default): "
+                             "gpt-5-mini + web inside the monthly cap. 'subscription' "
+                             "(stock imports, founder 2026-12-09): Opus on the Claude "
+                             "subscription approves, gpt-5-mini spot-checks a sample.")
+    parser.add_argument("--paid-sample", type=float,
+                        help="Share of Opus passes also checked by gpt-5-mini, 0..1 "
+                             f"(default {DEFAULT_PAID_SAMPLE}; only with "
+                             "--factcheck subscription).")
+
+
+def check_factcheck_args(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
+    """Validate the fact-check choice; exits through ``parser.error``."""
+    if args.factcheck == SUBSCRIPTION:
+        if args.paid_sample is None:
+            args.paid_sample = DEFAULT_PAID_SAMPLE
+        if not 0.0 <= args.paid_sample <= 1.0:
+            parser.error("--paid-sample must be between 0 and 1")
+        try:  # Opus must run on the subscription, never on billed API auth
+            ensure_subscription_login()
+        except RuntimeError as exc:
+            parser.error(str(exc))
+    elif args.paid_sample is not None:
+        parser.error("--paid-sample needs --factcheck subscription")
 
 
 def _print_review_status_split(result: ImportResult) -> None:
@@ -171,6 +221,7 @@ def main() -> int:
                              "stamp. Any other value forces every row.")
     parser.add_argument("--batch-size", type=int, default=100,
                         help="OpenAI embedding batch size (default 100).")
+    add_factcheck_args(parser)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true",
                       help="Print counts; perform no writes (default).")
@@ -178,6 +229,7 @@ def main() -> int:
     args = parser.parse_args()
     if not args.dry_run and not args.execute:
         args.dry_run = True
+    check_factcheck_args(parser, args)
     return asyncio.run(_run(args))
 
 

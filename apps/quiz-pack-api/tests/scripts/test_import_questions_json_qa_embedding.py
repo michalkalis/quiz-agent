@@ -104,6 +104,8 @@ async def test_import_embeds_question_and_qa_text_in_one_batch(
         batch_size=100,
         dry_run=False,
         execute=True,
+        factcheck="paid",
+        paid_sample=None,
     )
     engine = create_async_engine(normalize_async_url(url))
     try:

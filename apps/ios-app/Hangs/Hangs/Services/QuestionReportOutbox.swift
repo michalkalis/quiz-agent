@@ -77,12 +77,19 @@ final class QuestionReportOutbox: ObservableObject {
     private let network: NetworkServiceProtocol
     private let defaults: UserDefaults
     private let clock: AnyClock<Duration>
+    private let noticeDuration: Duration
     private var flushTask: Task<Void, Never>?
     private var noticeTask: Task<Void, Never>?
     private var pathMonitor: NWPathMonitor?
 
-    init(network: NetworkServiceProtocol, defaults: UserDefaults = .standard, clock: AnyClock<Duration> = .continuous) {
+    init(
+        network: NetworkServiceProtocol,
+        defaults: UserDefaults = .standard,
+        clock: AnyClock<Duration> = .continuous,
+        noticeDuration: Duration = QuestionReportNotice.duration
+    ) {
         self.network = network
+        self.noticeDuration = noticeDuration
         self.defaults = defaults
         self.clock = clock
         pending = defaults.data(forKey: Self.defaultsKey)
@@ -188,8 +195,8 @@ final class QuestionReportOutbox: ObservableObject {
     private func show(_ newNotice: QuestionReportNotice) {
         notice = newNotice
         noticeTask?.cancel()
-        noticeTask = Task { [weak self, clock] in
-            try? await clock.sleep(for: QuestionReportNotice.duration)
+        noticeTask = Task { [weak self, clock, noticeDuration] in
+            try? await clock.sleep(for: noticeDuration)
             guard !Task.isCancelled else { return }
             self?.notice = nil
         }

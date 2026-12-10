@@ -28,7 +28,7 @@ final nonisolated class RSQuestionReportTests: XCTestCase {
     // to send at once, and the quiz stays on the same question.
     @MainActor
     func testRS53aReportFromQuestionWithoutReason() async throws {
-        let app = RSFlow.launch()
+        let app = RSFlow.launch(["--ui-test-report-notice-stays"])
         let question = RSFlow.startQuiz(app)
         let questionText = question.questionText.label
         let report = QuestionReportPage(app: app)
@@ -55,7 +55,7 @@ final nonisolated class RSQuestionReportTests: XCTestCase {
     // while the report sheet holds the result.
     @MainActor
     func testRS53bReportFromResultWithoutReason() async throws {
-        let app = RSFlow.launch()
+        let app = RSFlow.launch(["--ui-test-report-notice-stays"])
         let question = RSFlow.startQuiz(app)
         let confirmation = try await RSFlow.recordAndCommit(
             app, question: question, transcript: "Paris", client: client, scenario: "RS-53b"

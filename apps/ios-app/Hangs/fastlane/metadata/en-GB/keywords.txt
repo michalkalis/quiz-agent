@@ -1,1 +1,1 @@
-kviz,general,knowledge,questions,answers,pub,party,family,kids,games,brain,facts,hands-free,qzvox
+kviz,general,knowledge,questions,answers,pub,party,family,kids,games,brain,facts,hands-free

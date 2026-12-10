@@ -1,6 +1,8 @@
-Daily challenge: a new quiz every day. Finish it and you get extra questions that last until midnight.
-Send a quiz to a friend. They play the same questions and you compare results.
-Play together: everyone can answer by voice, and the next quiz starts in the same room.
-The result shows your answer first, then the correct one, and reads the explanation aloud.
-No sound mode: a quiet quiz where you type your answers.
-New free categories that change regularly, plus lots of small fixes.
+New Home: choose how you play right there. Turn voice on or off and decide whether you play against the clock.
+With voice on, say "Start" and the quiz begins.
+The buttons in the quiz show what Trubbo hears. They fill up as it recognises your command.
+Multiplayer has moved to Home, next to Start.
+Something wrong with a question? Report it right from the quiz. If Trubbo did not accept your correct answer, say so in the report and take the point.
+The result now shows "Verified" with the source.
+Order your own pack straight from a multiplayer game and start playing while it is still being made.
+Plus lots of small fixes.

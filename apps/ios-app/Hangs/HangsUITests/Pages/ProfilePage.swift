@@ -12,13 +12,23 @@ import XCTest
 struct ProfilePage {
     let app: XCUIApplication
 
-    /// Tab bar buttons take the identifier set on each `Tab`.
+    /// Tab bar buttons take the identifier set on each `Tab`, but iOS attaches
+    /// it to the bar's button only on a later SwiftUI update: for the first
+    /// seconds after launch the button is on screen and tappable with just its
+    /// label (seen in CI run 48333629685 and locally). So the label counts too;
+    /// UI tests always run in English (`RSFlow.baseLaunchArguments`).
     var profileTab: XCUIElement {
-        app.tabBars.buttons["tab.profile"]
+        tabButton(identifier: "tab.profile", label: "Profile")
     }
 
     var playTab: XCUIElement {
-        app.tabBars.buttons["tab.play"]
+        tabButton(identifier: "tab.play", label: "Play")
+    }
+
+    private func tabButton(identifier: String, label: String) -> XCUIElement {
+        app.tabBars.buttons
+            .matching(NSPredicate(format: "identifier == %@ OR label == %@", identifier, label))
+            .firstMatch
     }
 
     var settingsButton: XCUIElement {

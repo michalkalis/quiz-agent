@@ -12,6 +12,8 @@ from __future__ import annotations
 import io
 from unittest.mock import AsyncMock
 
+import httpx
+import openai
 import pytest
 from app.voice import transcriber as transcriber_module
 from app.voice.transcriber import VoiceTranscriber
@@ -120,3 +122,63 @@ async def test_exhausted_elevenlabs_budget_skips_scribe(monkeypatch):
     t.scribe_budget = type("B", (), {"exhausted_now": lambda self: True})()
     assert (await _run(t)).text == ""
     post.assert_not_awaited()
+
+
+# 2026-12-10: OpenAI ran out of credit and every spoken answer 500'd.
+# A failing primary must reach Scribe once before the player sees an error.
+
+
+def _exhausted():
+    body = {"error": {"code": "credit_balance_exhausted", "type": "insufficient_quota"}}
+    return openai.RateLimitError(
+        "no credit",
+        response=httpx.Response(429, request=httpx.Request("POST", "https://x")),
+        body=body["error"],
+    )
+
+
+def _down():
+    return openai.APIConnectionError(request=httpx.Request("POST", "https://x"))
+
+
+def _failing(error, post, monkeypatch):
+    t = _transcriber("", post, monkeypatch)
+    create = AsyncMock(side_effect=error)
+    t.client.audio.transcriptions.create = create
+    return t, create
+
+
+async def test_exhausted_credit_goes_straight_to_scribe_without_retry(monkeypatch):
+    """Waiting 0.3 s cannot refill an account; the player's answer must still count."""
+    slept = AsyncMock()
+    monkeypatch.setattr(transcriber_module.asyncio, "sleep", slept)
+    post = _ok("Harper's Bazaar")
+    t, create = _failing(_exhausted(), post, monkeypatch)
+    result = await _run(t)
+    assert result.text == "Harper's Bazaar"
+    assert create.await_count == 1
+    slept.assert_not_awaited()
+
+
+async def test_openai_down_twice_is_rescued_by_scribe(monkeypatch):
+    post = _ok("Váh")
+    t, create = _failing(_down(), post, monkeypatch)
+    assert (await _run(t)).text == "Váh"
+    assert create.await_count == 2
+
+
+@pytest.mark.parametrize("why", ["disabled", "over_budget", "scribe_fails"])
+async def test_failed_primary_and_no_scribe_raises_the_openai_error(monkeypatch, why):
+    """No rescue means the same error path as before, carrying the OpenAI reason."""
+    post = _ok("rescued")
+    if why == "disabled":
+        monkeypatch.setenv("STT_EMPTY_FALLBACK_ENABLED", "false")
+    if why == "scribe_fails":
+        post = AsyncMock(side_effect=RuntimeError("boom"))
+    t, _ = _failing(_exhausted(), post, monkeypatch)
+    if why == "over_budget":
+        t.scribe_budget = type("B", (), {"exhausted_now": lambda self: True})()
+    with pytest.raises(RuntimeError, match="Transcription failed: .*no credit"):
+        await _run(t)
+    if why != "scribe_fails":
+        post.assert_not_awaited()

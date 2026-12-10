@@ -219,6 +219,8 @@ class Settings(BaseSettings):
     # 79 founder-labelled recordings: production heard nothing on 7, Scribe
     # heard 5 of those right. As the main recogniser Scribe was worse (51/79 vs
     # 61/79), so it is a fallback only. Any failure/timeout = today's behaviour.
+    # 2026-12-10: also used once when the OpenAI call itself fails or is refused
+    # (credit exhausted, outage); on a Scribe miss the original error is raised.
     stt_empty_fallback_enabled: bool = True
     stt_empty_fallback_timeout_s: float = 4.0
     # #204.2: when a retry's transcript equals one the player already rejected,

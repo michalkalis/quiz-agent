@@ -33,11 +33,15 @@ struct HomeDailyChallengeSection: View {
     /// (an implicit animation on the card alone would let them jump).
     @State private var shown: Shown?
 
-    private struct Shown: Equatable {
+    struct Shown: Equatable {
         var enabled: Bool
         var card: DailyChallengeViewModel.Card
         var bonus: Int?
         var daysPlayed: Int?
+
+        /// Nothing while the switch is off: the observer is gone with the
+        /// hidden card, so a kept disabled snapshot would never be replaced.
+        var retained: Shown? { enabled ? self : nil }
     }
 
     private var current: Shown {
@@ -81,7 +85,7 @@ struct HomeDailyChallengeSection: View {
             }
         }
         .onChange(of: current, initial: true) { _, new in
-            withAnimation(reduceMotion || self.shown == nil ? nil : .snappy(duration: 0.4)) { self.shown = new }
+            withAnimation(reduceMotion || self.shown == nil ? nil : .snappy(duration: 0.4)) { self.shown = new.retained }
         }
     }
 

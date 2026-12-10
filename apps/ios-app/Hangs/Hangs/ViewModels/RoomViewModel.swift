@@ -150,8 +150,6 @@ final class RoomViewModel: ObservableObject, Identifiable {
     private(set) var hasLeft = false
     private var pollTask: Task<Void, Never>?
     var nearbyTask: Task<Void, Never>?
-    /// Tells a finished search from the one that replaced it (`RoomViewModel+Nearby`).
-    var nearbyGeneration = 0
     var readTask: Task<Void, Never>?
     var advanceTask: Task<Void, Never>?
     var readQuestionId: String?

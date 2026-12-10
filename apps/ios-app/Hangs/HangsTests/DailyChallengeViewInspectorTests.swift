@@ -326,3 +326,14 @@ struct HomeDailyChallengeSectionInspectorTests {
         }
     }
 }
+
+@Suite("Home daily card: the switch off and on again")
+struct DailyCardSnapshotTests {
+    @Test("a disabled snapshot is not kept, so the card shows again when the switch comes back")
+    func cardComesBack() {
+        let off = HomeDailyChallengeSection.Shown(enabled: false, card: .notPlayed, bonus: nil, daysPlayed: nil)
+        let on = HomeDailyChallengeSection.Shown(enabled: true, card: .notPlayed, bonus: nil, daysPlayed: nil)
+        #expect(on.retained == on)
+        #expect(off.retained == nil)
+    }
+}

@@ -26,6 +26,7 @@ All quiz settings
 daily challenge · 5 questions
 Finish it and play 10 extra questions today.
 Play
+Profile
 trubbo
 Settings
 Start
@@ -40,5 +41,6 @@ home.allSettings
 home.daily
 home.daily.bonusPromise
 home.daily.play
+home.profile
 home.settings
 home.startQuiz

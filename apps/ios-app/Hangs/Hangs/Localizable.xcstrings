@@ -14182,7 +14182,7 @@
       }
     },
     "Play" : {
-      "comment" : "Tab bar: the tab with the quiz (Home)",
+      "comment" : "Play button of a pack row on Home",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -14995,7 +14995,7 @@
       }
     },
     "Profile" : {
-      "comment" : "Tab bar: the Profile tab",
+      "comment" : "Home: the Profile button, top left",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

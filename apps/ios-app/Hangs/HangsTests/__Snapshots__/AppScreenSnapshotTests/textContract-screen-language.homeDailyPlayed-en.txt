@@ -25,6 +25,7 @@ Volume
 All quiz settings
 Daily challenge · done
 4/5
+Profile
 trubbo
 Settings
 Start
@@ -38,5 +39,6 @@ home.volume
 home.allSettings
 home.daily.open
 home.daily.score
+home.profile
 home.settings
 home.startQuiz

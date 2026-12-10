@@ -22,6 +22,7 @@ Téma
 Harry Potter
 Hlasitosť
 Všetky nastavenia kvízu
+Profil
 trubbo
 Nastavenia
 Odpovedáš ty, deti hádajú s tebou.
@@ -39,6 +40,7 @@ home.topic.family-harry-potter
 home.topic.family-spies-and-codes
 home.volume
 home.allSettings
+home.profile
 home.settings
 home.family.adultAnswers
 home.startFamily

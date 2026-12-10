@@ -6,10 +6,9 @@
 //  the founder on 2026-10-13 (canvas "Home: poradie a plán", A + C + P1):
 //  the quiz (category deck and its three setting pills) and my packs under
 //  the same section label (#216.3: your plan moved to Profile); the slim
-//  command bar and Start stay pinned at the bottom. #216.2 (founder 2026-10-30, P2): the logo is the
-//  navigation bar's large title; on scroll the system swaps it for the
-//  inline title "Play" (a `.title` logo item showed at rest too, so none).
-//  Start is a bar over the content, which scrolls under it.
+//  command bar and Start stay pinned at the bottom. 2026-12-10: no tab bar;
+//  the Profile button sits top left, the logo in the middle, the gear top
+//  right. Start is a bar over the content, which scrolls under it.
 //  #236 (canvas „B · rozpracované“ F1–F4): the switch "Kvíz | S deťmi" on top
 //  turns Home into the family version while the server lists topics: the
 //  deck shows the age band's topics, Vek and Téma replace Náročnosť and
@@ -34,7 +33,6 @@
 import SwiftUI
 
 struct HomeView: View {
-    @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) var reduceMotion
     @State private var showingCategoryPicker = false
     /// A tile was touched in this launch (the store remembers it for the next).
@@ -63,6 +61,9 @@ struct HomeView: View {
     /// Pushes Settings from the gear. Nil in inspector tests and previews,
     /// where the gear does nothing.
     var onOpenSettings: (() -> Void)?
+    /// Pushes the Profile from the button at the top left. Nil in inspector
+    /// tests and previews, where the button does nothing.
+    var onOpenProfile: (() -> Void)?
     /// #257.6: the AI services note under Start, until the player starts a quiz
     /// (the consent). Off in inspector tests and previews.
     var showsAIDisclosure = false
@@ -121,14 +122,11 @@ struct HomeView: View {
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaBar(edge: .bottom) { bottomBar }
         .toolbar {
-            ToolbarItem(placement: .largeTitle) {
-                HangsBrandMark()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
+            ToolbarItem(placement: .topBarLeading) { profileButton }
+            ToolbarItem(placement: .principal) { HangsBrandMark() }
             ToolbarItem(placement: .topBarTrailing) { settingsButton }
         }
-        .navigationTitle(Self.navigationTitle(in: locale))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .background(Theme.Hangs.Colors.bg.ignoresSafeArea())
         .onAppear {
             viewModel.refreshAudioDevices()
@@ -170,16 +168,6 @@ struct HomeView: View {
 
     private var homeSheetUp: Bool {
         viewModel.showingFamilyBandSheet || viewModel.showingMicrophonePicker || showingCategoryPicker
-    }
-
-    /// The inline title that replaces the logo on scroll (#216.2). The bar
-    /// draws it outside the view's locale, so a `Text` key came out in the
-    /// phone's language ("Play" in a Slovak app, TestFlight build 90); it is
-    /// resolved in the screen's locale instead, like the tab label.
-    static func navigationTitle(in locale: Locale) -> String {
-        var title = LocalizedStringResource("Play", comment: "Tab bar: the tab with the quiz (Home)")
-        title.locale = locale
-        return String(localized: title)
     }
 
     // MARK: - Family mode (#236)
@@ -244,6 +232,16 @@ struct HomeView: View {
             get: { touchedTileNow || viewModel.persistenceStore.homeTilesTouched },
             set: { touchedTileNow = $0 }
         )
+    }
+
+    private var profileButton: some View {
+        Button {
+            onOpenProfile?()
+        } label: {
+            Label("Profile", systemImage: "person")
+                .labelStyle(.iconOnly)
+        }
+        .accessibilityIdentifier("home.profile")
     }
 
     private var settingsButton: some View {

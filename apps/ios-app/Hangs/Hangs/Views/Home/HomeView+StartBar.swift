@@ -26,7 +26,7 @@ extension HomeView {
         }
         .animation(reduceMotion ? nil : .snappy(duration: 0.4), value: viewModel.isFamilyModeOn)
         .padding(.horizontal, Theme.Hangs.Spacing.md)
-        .padding(.vertical, Theme.Hangs.Spacing.sm)
+        .padding(.bottom, Theme.Hangs.Spacing.xs)
     }
 
     /// #257.8: Multiplayer and the nearby notice leave while a start is in flight.

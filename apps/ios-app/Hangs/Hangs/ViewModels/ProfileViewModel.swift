@@ -107,13 +107,13 @@ final class ProfileViewModel: ObservableObject {
         recaps.first { $0.id == shownRecapID } ?? recaps.first
     }
 
-    /// The player switched to the Profile tab.
-    func tabOpened() {
+    /// The player opened the Profile from Home.
+    func opened() {
         reloadAccount()
         analytics.track(.profileOpened(hasAccount: account.isSignedIn))
     }
 
-    /// The Profile is on screen: the tab was opened or a pushed screen closed.
+    /// The Profile is on screen: it was opened or a pushed screen closed.
     func appeared() {
         reloadAccount()
         refresh()

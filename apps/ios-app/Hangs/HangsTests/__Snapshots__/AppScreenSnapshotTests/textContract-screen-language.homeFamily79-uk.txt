@@ -24,6 +24,7 @@ LEGO
 LEGO
 Гучність
 Усі налаштування вікторини
+Профіль
 trubbo
 Налаштування
 Відповідаєш ти, а діти вгадують разом із тобою.
@@ -43,6 +44,7 @@ home.topic.family-how-things-are-made
 home.topic.family-animal-superpowers
 home.volume
 home.allSettings
+home.profile
 home.settings
 home.family.adultAnswers
 home.startFamily

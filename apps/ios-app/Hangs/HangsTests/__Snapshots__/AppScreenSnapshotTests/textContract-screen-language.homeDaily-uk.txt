@@ -25,6 +25,7 @@ Random
 Усі налаштування вікторини
 щоденний челендж · 5 питання
 Грати
+Профіль
 trubbo
 Налаштування
 Старт
@@ -38,5 +39,6 @@ home.volume
 home.allSettings
 home.daily
 home.daily.play
+home.profile
 home.settings
 home.startQuiz

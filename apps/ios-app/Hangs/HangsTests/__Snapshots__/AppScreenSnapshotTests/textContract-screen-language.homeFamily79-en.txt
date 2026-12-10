@@ -24,6 +24,7 @@ Topic
 LEGO
 Volume
 All quiz settings
+Profile
 trubbo
 Settings
 You answer, the kids guess along with you.
@@ -43,6 +44,7 @@ home.topic.family-how-things-are-made
 home.topic.family-animal-superpowers
 home.volume
 home.allSettings
+home.profile
 home.settings
 home.family.adultAnswers
 home.startFamily

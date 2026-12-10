@@ -54,8 +54,7 @@ struct HangsPrimaryButton: View {
     /// word ("Po-tvr-ď").
     var singleLineTitle: Bool = false
     /// #224: `false` = hug the content and centre, with `contentInset` on each
-    /// side, for a main action that sits above the floating tab bar and should
-    /// not out-span it.
+    /// side, for a main action that should not out-span the screen.
     var fillsWidth: Bool = true
     var contentInset: CGFloat = Theme.Hangs.Spacing.md
     let action: () -> Void

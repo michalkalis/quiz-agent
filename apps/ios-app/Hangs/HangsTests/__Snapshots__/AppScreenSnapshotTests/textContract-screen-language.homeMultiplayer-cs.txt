@@ -23,6 +23,7 @@ Random
 Obtížnost
 Hlasitost
 Všechna nastavení kvízu
+Profil
 trubbo
 Nastavení
 Poblíž je hra
@@ -38,6 +39,7 @@ home.difficulty
 home.difficulty
 home.volume
 home.allSettings
+home.profile
 home.settings
 home.nearbyNotice
 home.startQuiz

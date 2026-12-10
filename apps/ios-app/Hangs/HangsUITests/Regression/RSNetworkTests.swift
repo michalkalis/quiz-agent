@@ -50,7 +50,7 @@ final nonisolated class RSNetworkTests: XCTestCase {
 
     // Regression guarded: usage and the entitlement sync answer late on a cold
     // or weak connection. Home must be usable the whole time (Start and the
-    // tab bar), the plan shows that it is loading, and it settles to the
+    // Profile button), the plan shows that it is loading, and it settles to the
     // player's real plan once the server answers. The calls are held, not
     // delayed: the runner's own launch waits would outlast a short delay.
     @MainActor
@@ -62,18 +62,18 @@ final nonisolated class RSNetworkTests: XCTestCase {
         let profile = ProfilePage(app: app)
         home.assertVisible()
         XCTAssertTrue(home.startQuizButton.isHittable, "RS-35: Start cannot be tapped while the launch calls hang")
-        XCTAssertTrue(profile.profileTab.isHittable, "RS-35: the tab bar cannot be used while the launch calls hang")
+        XCTAssertTrue(profile.profileButton.isHittable, "RS-35: the Profile button cannot be used while the launch calls hang")
 
-        profile.profileTab.tap()
+        profile.profileButton.tap()
         let loading = app.descendants(matching: .any)["home.freePlanLoading"]
         let manage = app.buttons["home.planManageButton"]
         XCTAssertTrue(loading.waitForExistence(timeout: 5), "RS-35: the plan does not show that it is loading")
-        profile.playTab.tap()
+        profile.backButton.tap()
         XCTAssertTrue(home.startQuizButton.waitForExistence(timeout: 3), "RS-35: Home did not come back while the calls hang")
         XCTAssertTrue(home.startQuizButton.isHittable, "RS-35: Start cannot be tapped while the launch calls hang")
 
         try await UITestClient().releaseNetwork()
-        profile.profileTab.tap()
+        profile.profileButton.tap()
         XCTAssertTrue(manage.waitForExistence(timeout: 10), "RS-35: the plan never settled to the subscriber's card")
         XCTAssertFalse(loading.exists, "RS-35: the loading placeholder stayed next to the loaded plan")
         XCTAssertFalse(app.buttons["home.freePlanRetryButton"].exists, "RS-35: a slow answer was shown as a failure")
@@ -118,20 +118,21 @@ final nonisolated class RSNetworkTests: XCTestCase {
         RSFlow.assertAlive(app, "RS-36")
     }
 
-    // MARK: RS-37 — A slow start finishes on the question after a tab switch
+    // MARK: RS-37 — A slow start finishes on the question after the Profile was opened
 
     // Regression guarded (build 87): the player started a quiz on a slow
     // server and walked to Together; the tab bar vanished and the app had to
-    // be killed. The start must land on the question wherever the player went,
-    // and ending that quiz must bring the tab bar back.
+    // be killed. The start must land on the question wherever the player went
+    // (now the Profile, pushed from Home), and ending that quiz must bring Home
+    // and its Profile button back.
     //
     // The start answers after a fixed delay on the app's clock, while the test
-    // spends an unbounded time resolving the tab bar and tapping it (a loaded CI
+    // spends an unbounded time resolving the button and tapping it (a loaded CI
     // simulator needed more than 3 s). A short delay let the question arrive
-    // first and hide the tab bar before the tap ("No matches found for
-    // TabBar"), so the delay must outlast the slowest tap.
+    // first and take Home away before the tap, so the delay must outlast the
+    // slowest tap.
     @MainActor
-    func testRS37SlowStartWithTabSwitchLandsOnTheQuestion() {
+    func testRS37SlowStartWithProfileOpenLandsOnTheQuestion() {
         let app = RSFlow.launch([
             "--app-config-multiplayer",
             "--ui-test-network", "slow", "--ui-test-network-delay", "15",
@@ -140,11 +141,11 @@ final nonisolated class RSNetworkTests: XCTestCase {
         let home = HomePage(app: app)
         home.assertVisible()
         let profile = ProfilePage(app: app)
-        XCTAssertTrue(profile.profileTab.waitForExistence(timeout: 10), "RS-37: Profile tab missing")
+        XCTAssertTrue(profile.profileButton.waitForExistence(timeout: 10), "RS-37: Profile button missing")
 
         home.tapStartQuiz()
         XCTAssertTrue(home.cancelStartButton.waitForExistence(timeout: 3), "RS-37: the start was not in flight")
-        profile.profileTab.tap()
+        profile.profileButton.tap()
 
         let question = QuestionPage(app: app)
         question.waitForQuestion(timeout: 30)
@@ -156,8 +157,8 @@ final nonisolated class RSNetworkTests: XCTestCase {
         XCTAssertTrue(endQuiz.waitForExistence(timeout: 3), "RS-37: the end-quiz confirmation did not appear")
         endQuiz.tap()
 
-        XCTAssertTrue(profile.profileTab.waitForExistence(timeout: 5), "RS-37: the tab bar did not come back after the quiz")
-        XCTAssertTrue(profile.profileTab.isHittable, "RS-37: the tab bar is there but cannot be tapped")
+        XCTAssertTrue(profile.profileButton.waitForExistence(timeout: 5), "RS-37: Home did not come back after the quiz")
+        XCTAssertTrue(profile.profileButton.isHittable, "RS-37: the Profile button is there but cannot be tapped")
         RSFlow.assertAlive(app, "RS-37")
     }
 
@@ -183,7 +184,7 @@ final nonisolated class RSNetworkTests: XCTestCase {
 
         error.homeButton.tap()
         home.assertVisible()
-        XCTAssertTrue(ProfilePage(app: app).profileTab.waitForExistence(timeout: 3), "RS-38: the tab bar is missing on Home after the error")
+        XCTAssertTrue(ProfilePage(app: app).profileButton.waitForExistence(timeout: 3), "RS-38: the Profile button is missing on Home after the error")
 
         try await UITestClient().setNetwork("clear")
         _ = RSFlow.startQuiz(app)

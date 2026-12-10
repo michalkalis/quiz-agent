@@ -26,6 +26,7 @@ Random
 щоденний челендж · 5 питання
 Заверши його й сьогодні маєш ще 10 питання.
 Грати
+Профіль
 trubbo
 Налаштування
 Старт
@@ -40,5 +41,6 @@ home.allSettings
 home.daily
 home.daily.bonusPromise
 home.daily.play
+home.profile
 home.settings
 home.startQuiz

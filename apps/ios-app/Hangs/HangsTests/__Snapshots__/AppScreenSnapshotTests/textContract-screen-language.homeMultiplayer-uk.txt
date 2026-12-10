@@ -23,6 +23,7 @@ Random
 Складність
 Гучність
 Усі налаштування вікторини
+Профіль
 trubbo
 Налаштування
 Поруч є гра
@@ -38,6 +39,7 @@ home.difficulty
 home.difficulty
 home.volume
 home.allSettings
+home.profile
 home.settings
 home.nearbyNotice
 home.startQuiz

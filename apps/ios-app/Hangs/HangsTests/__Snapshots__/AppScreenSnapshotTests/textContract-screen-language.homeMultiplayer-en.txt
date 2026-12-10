@@ -23,6 +23,7 @@ Random
 Difficulty
 Volume
 All quiz settings
+Profile
 trubbo
 Settings
 A game is nearby
@@ -38,6 +39,7 @@ home.difficulty
 home.difficulty
 home.volume
 home.allSettings
+home.profile
 home.settings
 home.nearbyNotice
 home.startQuiz

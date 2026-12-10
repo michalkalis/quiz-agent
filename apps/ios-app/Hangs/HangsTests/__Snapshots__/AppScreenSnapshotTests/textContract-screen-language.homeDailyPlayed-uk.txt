@@ -25,6 +25,7 @@ Random
 Усі налаштування вікторини
 Щоденний челендж · готово
 4/5
+Профіль
 trubbo
 Налаштування
 Старт
@@ -38,5 +39,6 @@ home.volume
 home.allSettings
 home.daily.open
 home.daily.score
+home.profile
 home.settings
 home.startQuiz

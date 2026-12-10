@@ -25,6 +25,7 @@ Hlasitosť
 Všetky nastavenia kvízu
 denná výzva · 5 otázok
 Hrať
+Profil
 trubbo
 Nastavenia
 Štart
@@ -38,5 +39,6 @@ home.volume
 home.allSettings
 home.daily
 home.daily.play
+home.profile
 home.settings
 home.startQuiz

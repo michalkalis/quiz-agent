@@ -172,6 +172,10 @@ extension NetworkService: RoomServiceProtocol {
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             request.httpBody = try JSONSerialization.data(withJSONObject: body)
         }
+        // The server allows kids topics in a beta room only for this header (as on the solo calls).
+        if BuildChannel.debugSurfacesEnabled() {
+            request.setValue("testflight", forHTTPHeaderField: "X-Build-Channel")
+        }
         return try await performRequestData(request, endpointPath: endpoint)
     }
 }

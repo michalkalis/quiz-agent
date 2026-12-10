@@ -24,7 +24,6 @@ import os
 import re
 import sys
 import time
-import unicodedata
 from pathlib import Path
 from statistics import median
 
@@ -32,16 +31,15 @@ R = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(R / "apps/quiz-agent"), str(R / "packages/shared")]
 os.environ.setdefault("STT_EMPTY_FALLBACK_ENABLED", "false")  # isolate engines
 
-from dotenv import load_dotenv  # noqa: E402
+from dotenv import load_dotenv
 
 load_dotenv(Path("/Users/agent/code/quiz-agent/.env"))
 load_dotenv(R / ".env")
 
-import httpx  # noqa: E402
-import websockets  # noqa: E402
-
-from app.evaluation.mcq_matcher import label_keyterms, option_labels  # noqa: E402
-from app.voice.transcriber import VoiceTranscriber, sanitize_keyterms  # noqa: E402
+import httpx
+import websockets
+from app.evaluation.mcq_matcher import label_keyterms, option_labels
+from app.voice.transcriber import VoiceTranscriber, sanitize_keyterms
 
 SCRIBE_URL = "https://api.elevenlabs.io/v1/speech-to-text"
 LIVE_URL = "wss://api.elevenlabs.io/v1/speech-to-text/realtime"
@@ -58,7 +56,7 @@ def norm(s):
 def load_clips(a):
     labels = {
         line.split("|", 1)[0]: line.split("|", 1)[1].strip()
-        for line in open(a.labels, encoding="utf-8")
+        for line in Path(a.labels).read_text(encoding="utf-8").splitlines()
         if "|" in line
     }
     clips = []
@@ -66,7 +64,8 @@ def load_clips(a):
         meta = json.loads((Path(a.meta).expanduser() / f"{wav.stem}.json").read_text())
         opts = meta.get("options") or None
         kt = (
-            [str(v) for v in opts.values()] + label_keyterms(option_labels(opts), meta["language"])
+            [str(v) for v in opts.values()]
+            + label_keyterms(option_labels(opts), meta["language"])
             if opts
             else []
         )
@@ -88,10 +87,16 @@ async def oa(c, tr, retry):
     wav = c["wav"].read_bytes()
     if retry:  # production path: question prompt, unprompted retry on empty
         r = await tr.transcribe_with_quiz_context(
-            io.BytesIO(wav), c["wav"].name, current_question=c["q"], language=c["lang"], keyterms=c["kt"] or None
+            io.BytesIO(wav),
+            c["wav"].name,
+            current_question=c["q"],
+            language=c["lang"],
+            keyterms=c["kt"] or None,
         )
     else:  # 12-04 harness: one primed call
-        r = await tr._transcribe_openai(io.BytesIO(wav), c["wav"].name, tr.quiz_prompt(c["q"]), c["lang"], c["kt"])
+        r = await tr._transcribe_openai(
+            io.BytesIO(wav), c["wav"].name, tr.quiz_prompt(c["q"]), c["lang"], c["kt"]
+        )
     return {"text": r.text}
 
 
@@ -103,7 +108,9 @@ async def scribe(c, http, model="scribe_v3", lang=True, kt=True, tuned=False):
     if kt and c["kt"]:
         data["keyterms"] = c["kt"]
     if tuned:  # verbatim off, greedy, raw PCM (docs: lower latency)
-        data.update({"no_verbatim": "true", "temperature": "0", "file_format": "pcm_s16le_16"})
+        data.update(
+            {"no_verbatim": "true", "temperature": "0", "file_format": "pcm_s16le_16"}
+        )
         wav = wav[44:]
     r = await http.post(
         SCRIBE_URL,
@@ -115,20 +122,42 @@ async def scribe(c, http, model="scribe_v3", lang=True, kt=True, tuned=False):
     if r.status_code != 200:
         return {"text": "", "error": f"{r.status_code} {r.text[:120]}"}
     j = r.json()
-    lps = [w["logprob"] for w in j.get("words") or [] if w.get("type") == "word" and w.get("logprob") is not None]
-    return {"text": (j.get("text") or "").strip(), "logprob": min(lps) if lps else None, "kt": bool(kt and c["kt"])}
+    lps = [
+        w["logprob"]
+        for w in j.get("words") or []
+        if w.get("type") == "word" and w.get("logprob") is not None
+    ]
+    return {
+        "text": (j.get("text") or "").strip(),
+        "logprob": min(lps) if lps else None,
+        "kt": bool(kt and c["kt"]),
+    }
 
 
 async def live(c, prompt):
     pcm = c["wav"].read_bytes()[44:]
-    q = {"model_id": "scribe_v3_live", "language_code": c["lang"], "audio_format": "pcm_16000", "commit_strategy": "manual"}
+    q = {
+        "model_id": "scribe_v3_live",
+        "language_code": c["lang"],
+        "audio_format": "pcm_16000",
+        "commit_strategy": "manual",
+    }
     url = LIVE_URL + "?" + "&".join(f"{k}={v}" for k, v in q.items())
-    url += "".join(f"&keyterms={httpx.URL('', params={'k': k}).query.decode()[2:]}" for k in c["kt"])
-    async with websockets.connect(url, additional_headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}) as ws:
+    url += "".join(
+        f"&keyterms={httpx.URL('', params={'k': k}).query.decode()[2:]}"
+        for k in c["kt"]
+    )
+    async with websockets.connect(
+        url, additional_headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}
+    ) as ws:
         step = 32000  # 1 s of audio per chunk
         for i in range(0, len(pcm), step):
-            m = {"message_type": "input_audio_chunk", "audio_base_64": base64.b64encode(pcm[i : i + step]).decode(),
-                 "commit": i + step >= len(pcm), "sample_rate": 16000}
+            m = {
+                "message_type": "input_audio_chunk",
+                "audio_base_64": base64.b64encode(pcm[i : i + step]).decode(),
+                "commit": i + step >= len(pcm),
+                "sample_rate": 16000,
+            }
             if i == 0 and prompt:
                 m["previous_text"] = prompt
             await ws.send(json.dumps(m))
@@ -137,7 +166,10 @@ async def live(c, prompt):
             m = json.loads(await asyncio.wait_for(ws.recv(), 30))
             mt = m.get("message_type")
             if mt == "committed_transcript":
-                return {"text": (m.get("text") or "").strip(), "commit_ms": int((time.monotonic() - t0) * 1000)}
+                return {
+                    "text": (m.get("text") or "").strip(),
+                    "commit_ms": int((time.monotonic() - t0) * 1000),
+                }
             if mt not in ("session_started", "partial_transcript", "warning"):
                 return {"text": "", "error": json.dumps(m)[:160]}
 
@@ -159,7 +191,9 @@ async def run(a):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     audio_min = sum(c["dur"] for c in clips) / 60
-    print(f"clips {len(clips)} labelled {sum(1 for c in clips if c['label'])} audio_min {audio_min:.1f}")
+    print(
+        f"clips {len(clips)} labelled {sum(1 for c in clips if c['label'])} audio_min {audio_min:.1f}"
+    )
     if not a.go:
         return
     tr = VoiceTranscriber()
@@ -168,18 +202,20 @@ async def run(a):
         for name in a.configs.split(","):
             fn = runner(name, tr, http)
 
-            async def one(c):
+            async def one(c, fn=fn):
                 async with sem:
                     t0 = time.monotonic()
                     try:
                         r = await fn(c)
-                    except Exception as e:  # recorded per clip, counted as empty
+                    except Exception as e:  # noqa: BLE001 — recorded per clip, counted as empty
                         r = {"text": "", "error": type(e).__name__}
                     r["ms"] = int((time.monotonic() - t0) * 1000)
                     return c["id"], r
 
             res = dict(await asyncio.gather(*(one(c) for c in clips)))
-            (out / f"{name}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+            (out / f"{name}.json").write_text(
+                json.dumps(res, ensure_ascii=False, indent=1)
+            )
             errs = sum(1 for r in res.values() if r.get("error"))
             print(name, "done, errors", errs)
 
@@ -199,7 +235,11 @@ def mcnemar(b, c):  # exact two-sided binomial on discordant pairs
 def score(a):
     out = Path(a.out)
     clips = [c for c in load_clips(a) if c["label"]]
-    res = {p.stem: json.loads(p.read_text()) for p in sorted(out.glob("*.json")) if p.stem != "score"}
+    res = {
+        p.stem: json.loads(p.read_text())
+        for p in sorted(out.glob("*.json"))
+        if p.stem != "score"
+    }
 
     def combo(first, second, use=lambda r: not r["text"]):
         d = {}
@@ -207,7 +247,11 @@ def score(a):
             r1 = res[first][c["id"]]
             if use(r1):
                 r2 = res[second][c["id"]]
-                d[c["id"]] = {"text": r2["text"], "ms": r1["ms"] + r2["ms"], "both": True}
+                d[c["id"]] = {
+                    "text": r2["text"],
+                    "ms": r1["ms"] + r2["ms"],
+                    "both": True,
+                }
             else:
                 d[c["id"]] = {**r1, "both": False}
         return d
@@ -218,9 +262,16 @@ def score(a):
     if "oa_prod" in res and best_el in res:
         res[f"{best_el}+oa_on_empty"] = combo(best_el, "oa_prod")
         res[f"{best_el}+oa_on_lowconf"] = combo(
-            best_el, "oa_prod", lambda r: not r["text"] or (r.get("logprob") is not None and r["logprob"] < a.lp)
+            best_el,
+            "oa_prod",
+            lambda r: (
+                not r["text"] or (r.get("logprob") is not None and r["logprob"] < a.lp)
+            ),
         )
-    ok = {n: {c["id"]: norm(r[c["id"]]["text"]) == norm(c["label"]) for c in clips} for n, r in res.items()}
+    ok = {
+        n: {c["id"]: norm(r[c["id"]]["text"]) == norm(c["label"]) for c in clips}
+        for n, r in res.items()
+    }
     rows = {}
     for n, r in res.items():
         ms = [r[c["id"]]["ms"] for c in clips]
@@ -228,13 +279,20 @@ def score(a):
         cost = 0.0
         for c in clips:
             x = r[c["id"]]
-            for part in (["oa", "el"] if x.get("both") else [n.split("_")[0].split("+")[0]]):
+            for part in (
+                ["oa", "el"] if x.get("both") else [n.split("_")[0].split("+")[0]]
+            ):
                 eng = "live" if "live" in n and part == "el" else part
-                cost += dur[c["id"]] * PRICE[eng] + (dur[c["id"]] * PRICE["kt"] if part == "el" and c["kt"] else 0)
+                cost += dur[c["id"]] * PRICE[eng] + (
+                    dur[c["id"]] * PRICE["kt"] if part == "el" and c["kt"] else 0
+                )
         rows[n] = {
             "correct": sum(ok[n].values()),
             "empty": sum(1 for c in clips if not r[c["id"]]["text"]),
-            "by_lang": {lg: f"{sum(ok[n][c['id']] for c in clips if c['lang'] == lg)}/{sum(1 for c in clips if c['lang'] == lg)}" for lg in ("sk", "cs", "en")},
+            "by_lang": {
+                lg: f"{sum(ok[n][c['id']] for c in clips if c['lang'] == lg)}/{sum(1 for c in clips if c['lang'] == lg)}"
+                for lg in ("sk", "cs", "en")
+            },
             "median_ms": median(ms),
             "p90_ms": p90(ms),
             "usd_per_1000": round(cost / len(clips) * 1000, 3),
@@ -242,7 +300,11 @@ def score(a):
         if "oa_prod" in ok and n != "oa_prod":
             b = sum(1 for i in ok[n] if ok[n][i] and not ok["oa_prod"][i])
             w = sum(1 for i in ok[n] if not ok[n][i] and ok["oa_prod"][i])
-            rows[n]["vs_oa_prod"] = {"wins": b, "losses": w, "mcnemar_p": round(mcnemar(b, w), 3)}
+            rows[n]["vs_oa_prod"] = {
+                "wins": b,
+                "losses": w,
+                "mcnemar_p": round(mcnemar(b, w), 3),
+            }
     (out / "score.json").write_text(json.dumps(rows, indent=1))
     for n, x in rows.items():
         print(n, json.dumps(x))
@@ -250,7 +312,20 @@ def score(a):
         x, y = a.diff.split(",")
         for c in clips:
             if ok[x][c["id"]] != ok[y][c["id"]]:
-                print(c["id"][:8], c["lang"], "| said:", c["label"], "|", x, ":", res[x][c["id"]]["text"], "|", y, ":", res[y][c["id"]]["text"])
+                print(
+                    c["id"][:8],
+                    c["lang"],
+                    "| said:",
+                    c["label"],
+                    "|",
+                    x,
+                    ":",
+                    res[x][c["id"]]["text"],
+                    "|",
+                    y,
+                    ":",
+                    res[y][c["id"]]["text"],
+                )
 
 
 if __name__ == "__main__":

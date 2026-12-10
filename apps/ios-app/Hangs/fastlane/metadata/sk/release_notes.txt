@@ -4,5 +4,5 @@ Tlačidlá v kvíze ukazujú, čo Trubbo počuje. Plnia sa, keď rozpoznáva tvo
 Multiplayer je na Úvode hneď vedľa Štartu.
 Nesedí ti otázka? Nahlás ju priamo z kvízu. Ak Trubbo neuznal tvoju správnu odpoveď, napíš to v hlásení a bod si pripíš.
 Výsledok ukáže „Overené“ aj so zdrojom.
-Vlastný balíček objednáš priamo z hry v multiplayeri a hrať môžeš, kým sa ešte tvorí.
+Vlastný balík objednáš priamo z hry v multiplayeri a hrať môžeš, kým sa ešte tvorí.
 A kopa drobných opráv.

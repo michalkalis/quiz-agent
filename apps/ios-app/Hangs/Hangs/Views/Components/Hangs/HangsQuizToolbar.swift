@@ -58,22 +58,24 @@ extension View {
             }
 
             // #179 D2: one joined pill, not a group the system spacing spreads
-            // into two unrelated buttons. No mute and no pause (a quick game
-            // without voice) leaves nothing to draw: the item would still get
-            // its glass capsule, empty.
-            if QuizControlPill.hasControls(onMute: onMute, onPause: onPause) {
-                ToolbarItem(placement: .topBarTrailing) {
-                    QuizControlPill(
-                        isMuted: isMuted,
-                        isPaused: isPaused,
-                        isPauseEnabled: isPauseEnabled,
-                        onMute: onMute,
-                        onPause: onPause
-                    )
-                }
+            // into two unrelated buttons. The item is always emitted (the
+            // screens' text contracts walk it); with no mute and no pause (a
+            // quick game without voice) only its glass capsule is hidden, so no
+            // empty circle is drawn.
+            ToolbarItem(placement: .topBarTrailing) {
+                QuizControlPill(
+                    isMuted: isMuted,
+                    isPaused: isPaused,
+                    isPauseEnabled: isPauseEnabled,
+                    onMute: onMute,
+                    onPause: onPause
+                )
+            }
+            .sharedBackgroundVisibility(QuizControlPill.backgroundVisibility(onMute: onMute, onPause: onPause))
 
-                // Separates the live controls from the menu, so the ⋯ never reads
-                // as a third mid-question button.
+            // Separates the live controls from the menu, so the ⋯ never reads
+            // as a third mid-question button.
+            if QuizControlPill.backgroundVisibility(onMute: onMute, onPause: onPause) == .automatic {
                 ToolbarSpacer(.fixed, placement: .topBarTrailing)
             }
 
@@ -128,9 +130,10 @@ struct QuizControlPill: View {
     /// toolbar, so it gives the buttons the bar's full height to hit.
     var buttonHeight: CGFloat = 30
 
-    /// False when both actions are nil: the pill would be an empty stack.
-    static func hasControls(onMute: (() -> Void)?, onPause: (() -> Void)?) -> Bool {
-        onMute != nil || onPause != nil
+    /// Hidden when both actions are nil: the pill is an empty stack and the
+    /// system would still draw a glass capsule around it.
+    static func backgroundVisibility(onMute: (() -> Void)?, onPause: (() -> Void)?) -> Visibility {
+        onMute != nil || onPause != nil ? .automatic : .hidden
     }
 
     var body: some View {

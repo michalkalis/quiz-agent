@@ -130,6 +130,9 @@ class ImportResult:
     gates_checked: int = 0
     factcheck_cost_cents: float = 0.0
     budget_reached: int = 0
+    # Subscription fact-check (founder 2026-12-09): paid spot checks
+    # run / agreed / disagreed / skipped (`QaGates.spot_checks`).
+    spot_checks: dict[str, int] = field(default_factory=dict)
 
 
 def _verification_block_reason(q: Question) -> str | None:
@@ -381,6 +384,7 @@ async def _run_gates(
     result: ImportResult,
     gates: QaGates | None,
     async_engine: AsyncEngine,
+    gate_options: dict | None = None,
 ) -> None:
     """#238 F6: the importer's path to ``approved``. Gates-v2 runs on the new
     candidates; a pass is approved and stamped with the time its own check
@@ -389,7 +393,7 @@ async def _run_gates(
         q for q in to_insert if result.pending_reasons.get(q.id) == GATES_NOT_RUN
     ]
     if candidates:
-        gates = gates or QaGates(FactCheckBudget(async_engine))
+        gates = gates or QaGates(FactCheckBudget(async_engine), **(gate_options or {}))
         outcomes = await gates.check(candidates)
         for q in candidates:
             outcome = outcomes.get(q.id)
@@ -402,6 +406,7 @@ async def _run_gates(
         result.gates_checked = len(candidates)
         result.factcheck_cost_cents = gates.cost_cents
         result.budget_reached = gates.budget_reached
+        result.spot_checks = dict(gates.spot_checks)
     result.statuses.update({q.id: q.review_status for q in to_insert})
     result.approved = sum(1 for q in to_insert if q.review_status == "approved")
     result.pending = len(to_insert) - result.approved
@@ -418,6 +423,7 @@ async def import_questions(
     local_scope_classifier: LocalScopeClassifier | None = None,
     naturalness_checker: NaturalnessChecker | None = None,
     qa_gates: QaGates | None = None,
+    gate_options: dict | None = None,
 ) -> ImportResult:
     """Guard, stamp, embed and insert ``questions``; return what happened.
 
@@ -430,7 +436,7 @@ async def import_questions(
     ``local_scope_classifier`` overrides the default #206 labeller (tests),
     ``naturalness_checker`` the #211 sk/cs check (tests), ``qa_gates`` the
     #238 gates-v2 runner (default: the real gates, spend counted in this
-    database).
+    database, built with ``gate_options``, e.g. ``subscription_factcheck``).
     """
     stats: dict = {}
     prepared = prepare_questions(questions, review_status, stats)
@@ -525,7 +531,7 @@ async def import_questions(
             _redecide_uk_rows(
                 prepared, to_insert, result, review_status == APPROVAL_REQUEST_STATUS
             )
-            await _run_gates(to_insert, result, qa_gates, async_engine)
+            await _run_gates(to_insert, result, qa_gates, async_engine, gate_options)
 
         rows = [_row_to_insert_dict(question_to_row(q)) for q in to_insert]
         if rows:

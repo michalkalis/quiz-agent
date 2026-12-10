@@ -105,9 +105,11 @@ class StubGates:
 
     def __init__(self, *args, hold: dict[str, str] | None = None, **kwargs) -> None:
         self.hold = hold or {}
+        self.options = kwargs
         self.seen: list[str] = []
         self.cost_cents = 0.0
         self.budget_reached = 0
+        self.spot_checks: dict[str, int] = {}
 
     async def check(self, questions):
         from app.corpus.qa_gates import GateOutcome
@@ -346,6 +348,8 @@ async def test_cli_dry_run_output_shape_is_unchanged(
         batch_size=100,
         dry_run=True,
         execute=False,
+        factcheck="paid",
+        paid_sample=None,
     )
     assert await cli._run(args) == 0
     out = capsys.readouterr().out

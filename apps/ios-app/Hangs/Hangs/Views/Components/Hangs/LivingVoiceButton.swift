@@ -110,12 +110,21 @@ struct LivingVoiceButton: View {
     // MARK: Layers
 
     private func label(at time: TimeInterval) -> some View {
-        Text(title)
-            .font(.system(role == .primary ? .body : .subheadline, weight: .heavy))
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
-            .foregroundStyle(wordStyle(at: time))
-            .padding(.horizontal, role == .primary ? 28 : 20)
+        // The quote marks are one localized format ("Spoken word: %@": en “…”, sk/cs „…“, uk «…»).
+        let word: Text = state.offersSpokenCommand ? Text("Spoken word: \(Text(title))") : Text(title)
+        return HStack(spacing: 6) {
+            if state.offersSpokenCommand {
+                // Decorative: VoiceOver reads the plain word (`accessibilityLabel`).
+                Image(systemName: "mic.fill")
+                    .accessibilityHidden(true)
+            }
+            word
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .font(.system(role == .primary ? .body : .subheadline, weight: .heavy))
+        .foregroundStyle(wordStyle(at: time))
+        .padding(.horizontal, role == .primary ? 28 : 20)
     }
 
     /// Solid word, or (while listening) a dimmed word with one bright band running over it.

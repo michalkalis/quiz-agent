@@ -28,6 +28,9 @@ struct AnswerConfirmationView: View {
     /// is armed, the short mint flash when "again" fires, plain when voice
     /// commands are off).
     var againState: LivingVoiceButtonState = .idle
+    /// The no-answer sheet's other two command buttons, the same way.
+    var repeatState: LivingVoiceButtonState = .idle
+    var nextState: LivingVoiceButtonState = .idle
     /// The one quiet line for what the bar said that no button can ("didn't catch that").
     var voiceNote: QuestionVoiceNote? = nil
     /// Pixel snapshots hold the listening orb still.
@@ -333,7 +336,16 @@ struct AnswerConfirmationView: View {
     private var noAnswerChoice: some View {
         VStack(spacing: Theme.Hangs.Spacing.xs) {
             if let onRepeatQuestion {
-                HangsGhostButton(title: "Repeat question", icon: "arrow.uturn.backward") {
+                LivingVoiceButton(
+                    title: "Repeat",
+                    accessibilityTitle: "Repeat question",
+                    role: .secondary,
+                    hue: .violet,
+                    state: isEvaluating ? .disabled : repeatState,
+                    level: QuestionVoiceControls.commandListeningLevel,
+                    onCard: true,
+                    forceStill: holdsOrbStill
+                ) {
                     editFocused = false
                     onRepeatQuestion()
                 }
@@ -343,7 +355,15 @@ struct AnswerConfirmationView: View {
             HStack(spacing: Theme.Hangs.Spacing.xs) {
                 againButton(role: .primary)
 
-                HangsSecondaryButton(title: "Next (skip question)", icon: "chevron.right.2", singleLineTitle: true) {
+                LivingVoiceButton(
+                    title: "Next (skip question)",
+                    role: .secondary,
+                    hue: .blue,
+                    state: nextState,
+                    level: QuestionVoiceControls.commandListeningLevel,
+                    onCard: true,
+                    forceStill: holdsOrbStill
+                ) {
                     editFocused = false
                     onConfirm()
                 }

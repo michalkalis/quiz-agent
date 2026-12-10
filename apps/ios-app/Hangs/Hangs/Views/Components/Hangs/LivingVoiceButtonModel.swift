@@ -40,6 +40,11 @@ enum LivingVoiceButtonState: Equatable {
 
     var flashesRecognized: Bool { self == .recognized }
 
+    /// #257 (founder 2026-12-10): the word can be spoken now, so the label says
+    /// so: a microphone before it and the word in quotation marks. Commands off
+    /// (`.idle`) or the button unusable (`.disabled`) = a plain button.
+    var offersSpokenCommand: Bool { self == .listening || self == .recognized }
+
     /// Frames are only produced while something moves: a plain button costs nothing.
     func animates(reduceMotion: Bool) -> Bool {
         !reduceMotion && showsOrb

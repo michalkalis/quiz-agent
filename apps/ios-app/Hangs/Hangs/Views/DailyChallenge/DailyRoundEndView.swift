@@ -183,25 +183,25 @@ struct DailyRoundEndView: View {
 
     private var footer: some View {
         VStack(spacing: Theme.Hangs.Spacing.sm) {
-            // The round end listens for "ďalší" / "domov", named here as on
-            // the regular round end.
-            if viewModel.commandListenerHint != nil {
-                ListenBar(
-                    mode: .command,
-                    feedback: viewModel.voiceFeedbackPhase,
-                    recognizingWord: viewModel.recognizingWord,
-                    heard: viewModel.commandHeard,
-                    commandHint: viewModel.voiceHintWords,
-                    language: viewModel.commandLanguage
-                )
-                .transition(.opacity)
-            }
+            // #257: "Next quiz" and "Home" are the living buttons; no listening bar.
             VStack(spacing: Theme.Hangs.Spacing.xs) {
-                HangsPrimaryButton(title: "Next quiz", trailingIcon: "arrow.right") {
+                LivingVoiceButton(
+                    title: "Next quiz",
+                    role: .primary,
+                    hue: .green,
+                    state: viewModel.endScreenButtonState(for: .next, on: .setEnd),
+                    level: QuestionVoiceControls.commandListeningLevel
+                ) {
                     viewModel.playAgainFromRoundEnd()
                 }
                 .accessibilityIdentifier("daily.nextQuiz")
-                HangsSecondaryButton(title: "Home", icon: "house.fill") {
+                LivingVoiceButton(
+                    title: "Home",
+                    role: .secondary,
+                    hue: .blue,
+                    state: viewModel.endScreenButtonState(for: .home, on: .setEnd),
+                    level: QuestionVoiceControls.commandListeningLevel
+                ) {
                     viewModel.resetToHome()
                 }
                 .accessibilityIdentifier("daily.home")

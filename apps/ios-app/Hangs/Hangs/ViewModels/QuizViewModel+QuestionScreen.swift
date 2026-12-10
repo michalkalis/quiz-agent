@@ -85,6 +85,37 @@ extension QuizViewModel {
         )
     }
 
+    /// The round came from a friend's link (switch on): its round end offers
+    /// "Send to a friend" where a played round offers "Next quiz".
+    var isFriendsRound: Bool { activeShare != nil && sharedQuizEnabled() }
+
+    /// #257 (founder 2026-12-10): is the button for `command` on `screen` right
+    /// now? A spoken command is live only while its button is. The lexicon
+    /// lists everything a screen can route; this names what the layout shows.
+    func offersCommand(_ command: VoiceCommand, on screen: VoiceCommandScreen) -> Bool {
+        switch (screen, command) {
+        // Multiple choice has no Answer button (the options are the answer),
+        // and a silent quiz has none either.
+        case (.question, .answer): !isSilentMode && currentQuestion?.isMultipleChoice != true
+        // A friend's round end has "Send to a friend" instead of "Next quiz".
+        case (.setEnd, .next): !isFriendsRound
+        // "Try Again" exists only for an error that can be retried.
+        case (.error, .again): activeErrorModel?.retryAction == .retryOperation
+        default: true
+        }
+    }
+
+    /// #257: the button for `command` on a round-end or error screen: lit while
+    /// that screen listens for it, the mint flash when it fired, plain when
+    /// commands are off or the layout has no such button.
+    func endScreenButtonState(for command: VoiceCommand, on screen: VoiceCommandScreen) -> LivingVoiceButtonState {
+        QuestionVoiceControls.buttonState(
+            for: command,
+            heard: commandHeard,
+            isArmed: commandListenerHint != nil && offersCommand(command, on: screen)
+        )
+    }
+
     /// #257.2: the one line the screen keeps near its buttons now that the
     /// hint bar is gone (commands off, mic refused, "didn't catch that").
     func questionVoiceNote(phase: QuestionListenPhase?) -> QuestionVoiceNote? {

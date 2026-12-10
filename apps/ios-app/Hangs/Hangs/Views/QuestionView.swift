@@ -231,6 +231,8 @@ struct QuestionView: View {
                 onCancelEditing: { viewModel.cancelEditingTranscript() },
                 onCancel: { viewModel.cancelProcessing() },
                 againState: viewModel.sheetAgainState,
+                repeatState: viewModel.sheetCommandState(for: .repeatQuestion),
+                nextState: viewModel.sheetCommandState(for: .next),
                 voiceNote: viewModel.sheetVoiceNote,
                 matchedOption: viewModel.matchedVoiceOptionLabel,
                 isPaused: viewModel.isPaused,

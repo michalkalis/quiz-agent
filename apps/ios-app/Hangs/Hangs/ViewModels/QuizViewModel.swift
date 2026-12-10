@@ -538,9 +538,12 @@ final class QuizViewModel: ObservableObject {
     /// #257: the confirmation sheet's "Again" button. Lit while the command window
     /// is live (`.listening`; the read-back gap before it is a plain button), mint
     /// for a moment once "again" fired, plain when commands are off.
-    var sheetAgainState: LivingVoiceButtonState {
+    var sheetAgainState: LivingVoiceButtonState { sheetCommandState(for: .again) }
+
+    /// #257: any command button on the confirmation / no-answer sheet.
+    func sheetCommandState(for command: VoiceCommand) -> LivingVoiceButtonState {
         QuestionVoiceControls.buttonState(
-            for: .again,
+            for: command,
             heard: commandHeard,
             isArmed: sheetListenerState == .listening
         )
@@ -1268,7 +1271,8 @@ final class QuizViewModel: ObservableObject {
                 guard let recording = self?.recordingCoordinator, recording.showAnswerConfirmation else { return nil }
                 return recording.readBackText
             },
-            isHomeStartArmed: { [weak self] in self?.isHomeStartArmed ?? false }
+            isHomeStartArmed: { [weak self] in self?.isHomeStartArmed ?? false },
+            isCommandOffered: { [weak self] in self?.offersCommand($1, on: $0) ?? true }
         )
     }
 

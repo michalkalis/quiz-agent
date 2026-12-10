@@ -30,13 +30,20 @@ Zapnuté len keď platí oboje:
 
 Rozhodnutie pri ~1000 párových odpovediach, z toho ≥ 300 sk a ≥ 300 en a ≥ 30 nezhodných. Prepnúť len ak horná hranica náskoku OpenAI < 2 body a podiel prázdnych prepisov Scribe nie je horší.
 
-## Otvorená otázka
+## Rozhodnutie
 
-- Founder: smieme 30 dní uchovávať rozpoznané texty odpovedí testerov? — čaká na odpoveď (dovtedy prepínač ostáva vypnutý).
+- Founder 2026-12-10: yes, testers' recognised answer texts may be kept 30 days. (Beta description in `store_copy.json` says so.)
 
 ## Postup
 
 | Krok | Čo | Stav |
 |---|---|---|
 | 258.1 | Tieň, tabuľka, prepínače, súkromie (tento PR) | v PR, vypnuté |
-| 258.2 | Vyhodnocovací skript | neurobené |
+| 258.2 | Vyhodnocovací skript (`scripts/stt_shadow_report.py`) | v PR |
+
+## Running it
+
+1. Zapnutie: na serveri `STT_SHADOW_ENABLED=true` + reštart, potom v appke `PUT /admin/app-switches` s `stt_shadow_enabled: true`. Vypnutie: stačí prepínač.
+2. Z `apps/quiz-agent/` s `DATABASE_URL` a kľúčmi vyhodnocovača: `python scripts/stt_shadow_report.py --fill-verdicts --dry-run` (spočíta, nezapisuje), potom bez `--dry-run` (`--limit N`); vypíše počet LLM volaní. Opakovateľné.
+3. Report: `python scripts/stt_shadow_report.py [--since 2026-12-10] [--json]` — len agregáty, nikdy texty; posledný riadok „Decision readiness".
+4. Kredity: ElevenLabs Starter = 30 000 kreditov = 30 h Scribe (batch), teda ~1000 kreditov/h, ~0,28 kreditu/s. Predpoklad 1 kredit/s v `stt_shadow.py` je približne 3,6x konzervatívny; strop 1500 = ~300 odpovedí po 5 s podľa jeho účtovania (v skutočnosti ~420 kreditov).

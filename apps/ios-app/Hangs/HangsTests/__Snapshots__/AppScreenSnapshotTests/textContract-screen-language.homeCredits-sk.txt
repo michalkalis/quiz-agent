@@ -23,6 +23,7 @@ Random
 Náročnosť
 Hlasitosť
 Všetky nastavenia kvízu
+Profil
 trubbo
 Nastavenia
 Štart
@@ -34,5 +35,6 @@ home.difficulty
 home.difficulty
 home.volume
 home.allSettings
+home.profile
 home.settings
 home.startQuiz

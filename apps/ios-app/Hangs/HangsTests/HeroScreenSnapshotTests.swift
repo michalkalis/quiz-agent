@@ -234,12 +234,6 @@ private func buildTextContract(of screen: HeroScreen, in language: HeroLanguage)
                 lines.append(value)
             }
         }
-        // The bar title is a modifier, not a Text in the tree (TestFlight
-        // build 90: Home's showed "Play" in a Slovak app).
-        if screen == .home {
-            lines.append("# navigation title")
-            lines.append(HomeView.navigationTitle(in: language.locale))
-        }
         lines.append("# identifiers")
         for node in tree.findAll(where: { (try? $0.accessibilityIdentifier()) != nil }) {
             if let id = try? node.accessibilityIdentifier() {

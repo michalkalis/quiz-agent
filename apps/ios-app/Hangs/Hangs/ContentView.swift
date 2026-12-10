@@ -162,10 +162,16 @@ struct ContentView: View {
         navModel.orderFlowPresented = true
     }
 
-    /// The gear on Home pushes Settings onto the Play tab's stack.
+    /// The gear on Home pushes Settings onto the root stack.
     private func openSettingsFromHome() {
         viewModel.settingsOpenedFromHome()
         navModel.path.append(.settings)
+    }
+
+    /// The Profile button on Home pushes the Profile the same way.
+    private func openProfileFromHome() {
+        appState.profileViewModel.opened()
+        navModel.path.append(.profile)
     }
 
     private func openRoom(invite: RoomInvite?) {
@@ -214,7 +220,7 @@ struct ContentView: View {
     }
 
     /// #257.5: Home is the visible screen, so the spoken "Start" may listen:
-    /// the Play tab with nothing pushed and no sheet or cover from here over it.
+    /// the root with nothing pushed and no sheet or cover from here over it.
     /// Home's own sheets are reported by HomeView; a start in flight or a quiz
     /// is the quiz state, which the view model reads itself.
     private var homeOnScreenForVoice: Bool {
@@ -279,12 +285,16 @@ struct ContentView: View {
         viewModel.beginSharedQuiz(token: token)
     }
 
-    /// The pushed screens, the same on both tabs' stacks.
+    /// The pushed screens of the root stack.
     @ViewBuilder
     private func routeDestination(_ route: AppRoute) -> some View {
         switch route {
         case .settings:
             SettingsView(viewModel: viewModel)
+        case .profile:
+            ProfileView(viewModel: appState.profileViewModel, isPlus: viewModel.usageInfo?.isPlus) {
+                PlanSection(viewModel: viewModel)
+            }
         case .myPacks:
             MyPacksView(
                 viewModel: appState.myPacksViewModel,
@@ -306,71 +316,49 @@ struct ContentView: View {
         }
     }
 
-    private var tabs: some View {
-        // #213.4 (founder 2026-10-28, bar B): Play and Profile. #257.8 (founder
-        // 2026-12-08): the game together opens from Home, so no tab of its own.
-        // The quiz runs on Play and hides the tab bar, so it keeps the full screen.
-        TabView(selection: $navModel.selectedTab) {
-            Tab("Play", systemImage: "play.circle", value: AppTab.play) {
-                NavigationStack(path: $navModel.path) {
-                    Group {
-                        switch viewModel.quizScreen {
-                        case .home:
-                            HomeView(
-                                viewModel: viewModel,
-                                myPacks: appState.myPacksViewModel,
-                                appConfig: appState.appConfig,
-                                dailyChallenge: dailyChallenge,
-                                sharedQuiz: sharedQuiz,
-                                onCreatePack: presentOrderFlow,
-                                together: homeTogether,
-                                onOpenSettings: openSettingsFromHome,
-                                showsAIDisclosure: !aiConsentGiven
-                            )
-                        case .question:
-                            QuestionView(viewModel: viewModel, ratingEntry: ratingEntry, reportEntry: reportEntry)
-                        case .result:
-                            ResultView(viewModel: viewModel, ratingEntry: ratingEntry, reportEntry: reportEntry)
-                        case .setRecap:
-                            SetRecapView(viewModel: viewModel)
-                        case .completion:
-                            CompletionView(viewModel: viewModel)
-                        case .dailyEnd:
-                            DailyRoundEndView(viewModel: viewModel)
-                        case let .error(model):
-                            ErrorView(viewModel: viewModel, model: model)
-                        }
-                    }
-                    .animation(reduceMotion ? nil : .easeInOut, value: viewModel.quizState)
-                    .toolbar(viewModel.quizScreen.showsTabBar ? .visible : .hidden, for: .tabBar)
-                    // #111: single route table for the root stack's push chain —
-                    // replaces the 4 imperative NavigationLink destinations.
-                    .navigationDestination(for: AppRoute.self, destination: routeDestination)
+    private var rootStack: some View {
+        // #213.4 had a tab bar (Play, Profile); founder 2026-12-10: no tab bar.
+        // Home is the root, the Profile is pushed from its top left.
+        NavigationStack(path: $navModel.path) {
+            Group {
+                switch viewModel.quizScreen {
+                case .home:
+                    HomeView(
+                        viewModel: viewModel,
+                        myPacks: appState.myPacksViewModel,
+                        appConfig: appState.appConfig,
+                        dailyChallenge: dailyChallenge,
+                        sharedQuiz: sharedQuiz,
+                        onCreatePack: presentOrderFlow,
+                        together: homeTogether,
+                        onOpenSettings: openSettingsFromHome,
+                        onOpenProfile: openProfileFromHome,
+                        showsAIDisclosure: !aiConsentGiven
+                    )
+                case .question:
+                    QuestionView(viewModel: viewModel, ratingEntry: ratingEntry, reportEntry: reportEntry)
+                case .result:
+                    ResultView(viewModel: viewModel, ratingEntry: ratingEntry, reportEntry: reportEntry)
+                case .setRecap:
+                    SetRecapView(viewModel: viewModel)
+                case .completion:
+                    CompletionView(viewModel: viewModel)
+                case .dailyEnd:
+                    DailyRoundEndView(viewModel: viewModel)
+                case let .error(model):
+                    ErrorView(viewModel: viewModel, model: model)
                 }
             }
-            .accessibilityIdentifier("tab.play")
-
-            Tab("Profile", systemImage: "person.crop.circle", value: AppTab.profile) {
-                NavigationStack(path: $navModel.profilePath) {
-                    ProfileView(viewModel: appState.profileViewModel, isPlus: viewModel.usageInfo?.isPlus) {
-                        PlanSection(viewModel: viewModel)
-                    }
-                    .navigationDestination(for: AppRoute.self, destination: routeDestination)
-                }
-            }
-            .accessibilityIdentifier("tab.profile")
-        }
-        // #216 (founder 2026-10-30) had the bar shrink to the Play button on scroll;
-        // #224 (founder 2026-11-02): it stays full. iOS has no "shrink a bit" mode.
-        .tabBarMinimizeBehavior(.never)
-        .onChange(of: navModel.selectedTab) { _, tab in
-            if tab == .profile { appState.profileViewModel.tabOpened() }
+            .animation(reduceMotion ? nil : .easeInOut, value: viewModel.quizState)
+            // #111: single route table for the root stack's push chain —
+            // replaces the 4 imperative NavigationLink destinations.
+            .navigationDestination(for: AppRoute.self, destination: routeDestination)
         }
     }
 
     @ViewBuilder
     private var mainContent: some View {
-        tabs
+        rootStack
         // #108C: keep the screen awake for the duration of an active quiz —
         // state and (#185 finding 7) recap narration all
         // affect the answer, and the flag must never outlive this view

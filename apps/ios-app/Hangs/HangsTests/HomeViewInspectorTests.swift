@@ -132,6 +132,20 @@ struct HomeViewInspectorTests {
         }
     }
 
+    /// The toolbar button with this identifier. Looked up by identifier, not
+    /// position, so adding or moving a toolbar item cannot break the tests.
+    private func toolbarButton(_ view: HomeView, id: String) throws -> InspectableView<ViewType.Button> {
+        let toolbar = try view.inspect().scrollView().toolbar()
+        // Out-of-range items throw and are skipped.
+        for index in 0..<6 {
+            if let button = try? toolbar.item(index).button(),
+               (try? button.accessibilityIdentifier()) == id {
+                return button
+            }
+        }
+        throw InspectionError.viewNotFound(parent: "Home toolbar: no button \(id)")
+    }
+
     /// WHY (TestFlight build 90): Home had no way into Settings, so changing
     /// e.g. the round length meant finding the Profile tab. The gear must be
     /// there and must open Settings.
@@ -141,11 +155,21 @@ struct HomeViewInspectorTests {
         let view = HomeView(viewModel: makeViewModel(), onOpenSettings: { opened += 1 })
 
         try await ViewHosting.host(view) {
-            // The gear is a navigation-bar item (after the logo): the tree
-            // search does not enter the toolbar, so the test opens it there.
-            let gear = try view.inspect().scrollView().toolbar().item(1).button()
-            #expect(try gear.accessibilityIdentifier() == "home.settings")
-            try gear.tap()
+            // Navigation-bar items are not reached by the tree search.
+            try toolbarButton(view, id: "home.settings").tap()
+        }
+        #expect(opened == 1)
+    }
+
+    /// WHY: Home has no tab bar any more; the Profile button at the top left
+    /// is the only way into Profile, so it must call the open-Profile handler.
+    @Test("Home's Profile button opens Profile")
+    func profileButtonOpensProfile() async throws {
+        var opened = 0
+        let view = HomeView(viewModel: makeViewModel(), onOpenProfile: { opened += 1 })
+
+        try await ViewHosting.host(view) {
+            try toolbarButton(view, id: "home.profile").tap()
         }
         #expect(opened == 1)
     }

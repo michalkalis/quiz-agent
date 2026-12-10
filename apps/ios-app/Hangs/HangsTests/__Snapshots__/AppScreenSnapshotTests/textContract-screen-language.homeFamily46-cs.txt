@@ -23,6 +23,7 @@ Téma
 Dinosaury
 Hlasitost
 Všechna nastavení kvízu
+Profil
 trubbo
 Nastavení
 Odpovídáš ty, děti hádají s tebou.
@@ -41,6 +42,7 @@ home.topic.family-gross-but-true
 home.topic.family-your-body
 home.volume
 home.allSettings
+home.profile
 home.settings
 home.family.adultAnswers
 home.startFamily

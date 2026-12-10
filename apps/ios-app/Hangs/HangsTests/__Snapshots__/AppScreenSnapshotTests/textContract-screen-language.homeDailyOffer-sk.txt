@@ -26,6 +26,7 @@ Všetky nastavenia kvízu
 denná výzva · 5 otázok
 Dohraj ju a dnes máš 10 otázok navyše.
 Hrať
+Profil
 trubbo
 Nastavenia
 Štart
@@ -40,5 +41,6 @@ home.allSettings
 home.daily
 home.daily.bonusPromise
 home.daily.play
+home.profile
 home.settings
 home.startQuiz

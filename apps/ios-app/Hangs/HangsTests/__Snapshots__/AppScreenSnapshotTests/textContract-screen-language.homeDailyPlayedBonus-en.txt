@@ -26,6 +26,7 @@ All quiz settings
 Daily challenge · done
 Days played: 3
 4/5
+Profile
 trubbo
 Settings
 Start
@@ -40,5 +41,6 @@ home.allSettings
 home.daily.open
 home.daily.daysPlayed
 home.daily.score
+home.profile
 home.settings
 home.startQuiz

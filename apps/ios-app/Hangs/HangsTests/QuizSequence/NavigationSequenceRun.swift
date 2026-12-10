@@ -3,16 +3,15 @@
 //  HangsTests
 //
 //  #235.3 (navigation as a rule: the player always has a way out) — one
-//  seeded sequence of tab taps, quiz starts, cancels, slow or failing server
+//  seeded sequence of Profile opens, quiz starts, cancels, slow or failing server
 //  answers, quiz ends and trips to the background, played against the REAL
 //  `QuizViewModel` and `NavigationModel`, wired the way ContentView wires them.
 //
-//  The rule, checked after every input and every move of the clock: either the
-//  tab bar is up, or the tab on screen is Play, whose quiz screens (question,
-//  result, recap, completion, daily end, error) each carry a close or home
-//  control. Build 87's bug broke it: a slow start finished while the player
-//  was on Together, the Play tab's question hid the tab bar, and Together was
-//  left with no way back (fixed in `NavigationModel.handleQuizStateChange`).
+//  The rule, checked after every input and every move of the clock: a quiz
+//  screen (question, result, recap, completion, daily end, error) is never
+//  hidden behind a pushed Profile. Build 87's bug broke its tab-bar ancestor:
+//  a slow start finished while the player was on another tab, and the quiz
+//  arrived out of sight (fixed in `NavigationModel.handleQuizStateChange`).
 //
 //  Sibling of `QuizSequenceRun` (same clock, audio double, settle and shrink);
 //  the network is the shared `MockNetworkService`, whose quiz-start calls wait
@@ -29,8 +28,9 @@ enum NavigationInput: Equatable, CustomStringConvertible {
     /// How the server answers the oldest held quiz-start call.
     enum Reply: String { case ok, offline, serverError }
 
-    case tab(AppTab)
-    /// Home's Start (Play), a pack's Play in My packs (Profile) or the round
+    /// Home's Profile button.
+    case openProfile
+    /// Home's Start, a pack's Play in My packs (Profile) or the round
     /// end's Play again.
     case start
     /// Home's Cancel while the start runs.
@@ -50,7 +50,7 @@ enum NavigationInput: Equatable, CustomStringConvertible {
 
     var description: String {
         switch self {
-        case let .tab(tab): "tap tab.\(tab)"
+        case .openProfile: "tap profile"
         case .start: "tap start"
         case .cancelStart: "tap cancelStart"
         case let .server(reply): "server quizStart.\(reply.rawValue)"
@@ -154,14 +154,13 @@ final class NavigationSequenceRun {
 
     // MARK: - The rule
 
-    /// The tab bar follows the Play tab's screen (`QuizScreen.showsTabBar`,
-    /// what ContentView reads) wherever the player is; with it hidden, only
-    /// Play shows a screen that has its own way out.
+    /// Only Home may stand with the Profile pushed over it; every quiz screen
+    /// is on the root, in sight.
     func check() {
-        guard violation == nil, !vm.quizScreen.showsTabBar, navigation.selectedTab != .play else { return }
+        guard violation == nil, vm.quizScreen != .home, navigation.path.contains(.profile) else { return }
         violation = .init(
             invariant: "no way out",
-            detail: "the quiz (\(vm.quizState.label)) hid the tab bar while \(navigation.selectedTab) is on screen",
+            detail: "the quiz (\(vm.quizState.label)) arrived behind the pushed Profile",
             atMs: nowMs
         )
     }
@@ -229,17 +228,18 @@ final class NavigationSequenceRun {
 
     // MARK: - What the player can reach right now
 
-    /// The Play tab's quiz screen (not Home) is the one on screen.
-    var isOnQuizScreen: Bool { navigation.selectedTab == .play && !vm.quizScreen.showsTabBar }
+    /// A quiz screen (not Home) is the one on screen.
+    var isOnQuizScreen: Bool { navigation.path.isEmpty && vm.quizScreen != .home }
 
     var canStart: Bool {
-        switch navigation.selectedTab {
-        case .play: vm.quizState == .idle || [.completion, .setRecap].contains(vm.quizScreen)
-        case .profile: vm.quizState == .idle || vm.quizState == .startingQuiz
+        if navigation.path.isEmpty {
+            vm.quizState == .idle || [.completion, .setRecap].contains(vm.quizScreen)
+        } else {
+            vm.quizState == .idle || vm.quizState == .startingQuiz
         }
     }
 
-    var canCancelStart: Bool { navigation.selectedTab == .play && vm.quizState == .startingQuiz }
+    var canCancelStart: Bool { navigation.path.isEmpty && vm.quizState == .startingQuiz }
 
     // MARK: - Inputs → the app
 
@@ -248,9 +248,9 @@ final class NavigationSequenceRun {
     private func perform(_ input: NavigationInput) -> Bool {
         let vm = vm
         switch input {
-        case let .tab(tab):
-            guard vm.quizScreen.showsTabBar, navigation.selectedTab != tab else { return false }
-            navigation.selectedTab = tab
+        case .openProfile:
+            guard vm.quizScreen == .home, navigation.path.isEmpty else { return false }
+            navigation.path = [.profile]
         case .start:
             guard canStart else { return false }
             if vm.quizState == .finished { vm.playAgain() } else { vm.beginQuizStart() }

@@ -23,6 +23,7 @@ Dinosaury
 Dinosaury
 Гучність
 Усі налаштування вікторини
+Профіль
 trubbo
 Налаштування
 Відповідаєш ти, а діти вгадують разом із тобою.
@@ -41,6 +42,7 @@ home.topic.family-gross-but-true
 home.topic.family-your-body
 home.volume
 home.allSettings
+home.profile
 home.settings
 home.family.adultAnswers
 home.startFamily

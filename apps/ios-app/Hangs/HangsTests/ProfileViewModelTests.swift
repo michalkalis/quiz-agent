@@ -190,12 +190,12 @@ struct ProfileViewModelTests {
         #expect(analytics.events == [.playerNameChanged])
     }
 
-    @Test("opening the tab is measured, split by signed in or not")
-    func tabOpenedIsTracked() {
+    @Test("opening the Profile is measured, split by signed in or not")
+    func openedIsTracked() {
         let analytics = MockAnalyticsClient()
         let model = ProfileViewModel(service: MockPlayerStatsService(), tokenStore: StubTokenStore(nil), analytics: analytics)
 
-        model.tabOpened()
+        model.opened()
 
         #expect(analytics.events == [.profileOpened(hasAccount: false)])
     }

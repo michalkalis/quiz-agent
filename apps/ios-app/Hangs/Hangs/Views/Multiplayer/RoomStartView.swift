@@ -63,7 +63,7 @@ struct RoomStartView: View {
             HangsCard {
                 VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
                     step(1, "Everyone connects to the same Wi-Fi.")
-                    step(2, "Everyone opens Trubbo on their phone and taps Multiplayer.")
+                    step(2, "Everyone opens Trubbo on their phone and taps Together.")
                     step(3, "One player taps Host a game. The others tap Join below, or scan the QR code on the host's phone.")
                     step(4, "The host starts the game and moves it on after each question.")
                     // #256: on the voice-only limit a game together costs

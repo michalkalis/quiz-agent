@@ -23,11 +23,10 @@ Random
 Obtížnost
 Hlasitost
 Všechna nastavení kvízu
+Profil
 trubbo
 Nastavení
 Start
-# navigation title
-Hraj
 # identifiers
 home.tile.voice
 home.tile.timed
@@ -36,5 +35,6 @@ home.difficulty
 home.difficulty
 home.volume
 home.allSettings
+home.profile
 home.settings
 home.startQuiz

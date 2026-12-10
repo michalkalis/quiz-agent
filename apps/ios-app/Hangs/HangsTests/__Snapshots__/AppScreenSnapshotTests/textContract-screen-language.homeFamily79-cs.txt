@@ -24,6 +24,7 @@ Téma
 LEGO
 Hlasitost
 Všechna nastavení kvízu
+Profil
 trubbo
 Nastavení
 Odpovídáš ty, děti hádají s tebou.
@@ -43,6 +44,7 @@ home.topic.family-how-things-are-made
 home.topic.family-animal-superpowers
 home.volume
 home.allSettings
+home.profile
 home.settings
 home.family.adultAnswers
 home.startFamily

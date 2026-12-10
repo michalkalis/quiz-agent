@@ -20,6 +20,8 @@ import SwiftUI
 /// note 2.
 enum AppRoute: Hashable {
     case settings
+    /// The Profile, pushed from the button at Home's top left.
+    case profile
     case myPacks
     /// #216.3: every stat card, behind the Profile's "All stats" row.
     case allStats
@@ -28,14 +30,6 @@ enum AppRoute: Hashable {
         /// #257.1: every state of the living voice buttons, with an audio-level slider.
         case voiceButtonGallery
     #endif
-}
-
-/// #213.4: the tabs of the root tab bar. The quiz runs on Play; the tab bar
-/// hides while it does. #257.8: a game together opens from Home's Multiplayer
-/// button (a sheet), no longer from a tab of its own.
-enum AppTab: Hashable {
-    case play
-    case profile
 }
 
 /// Owns the navigation surface for ContentView's root stack: the pushed
@@ -50,12 +44,6 @@ final class NavigationModel: ObservableObject {
     /// mounted.
     @Published var path: [AppRoute] = []
 
-    /// #213.4: the Profile tab's own pushed stack (Settings, My packs).
-    @Published var profilePath: [AppRoute] = []
-
-    /// #213.4: the tab on screen.
-    @Published var selectedTab: AppTab = .play
-
     /// The #138 create-pack modal. It lives here rather than in SettingsView's
     /// `@State` for the same reason the old OrderProgress flag did: quiz-start
     /// teardown has to be able to collapse it in the SAME step that empties the
@@ -63,19 +51,18 @@ final class NavigationModel: ObservableObject {
     /// covering the fresh QuestionView.
     @Published var orderFlowPresented = false
 
-    /// Resets the whole nav surface — both pushed paths + the order sheet —
+    /// Resets the whole nav surface — the pushed path + the order sheet —
     /// in one step, so no in-between state is ever observable. A quiz started
-    /// from the Profile (a pack in My packs, a spoken "start") plays on Play.
+    /// from a pushed screen (a pack in My packs, a spoken "start") plays on
+    /// the root.
     func clearAll() {
         path = []
-        profilePath = []
         orderFlowPresented = false
-        selectedTab = .play
     }
 
-    /// Home is on screen: the Play tab with nothing pushed.
+    /// Home is on screen: the root with nothing pushed.
     var isHomeOnTop: Bool {
-        selectedTab == .play && path.isEmpty
+        path.isEmpty
     }
 
     /// Reactive teardown seam: called from ContentView's
@@ -85,10 +72,10 @@ final class NavigationModel: ObservableObject {
     /// lands). QuizState's Equatable compares cases only (associated values
     /// ignored), so plain `==` already matches `.error(...)` correctly here.
     ///
-    /// The start itself stays on Home with the tab bar up, so the player can
-    /// walk to another tab while a slow server answers. Every state after it
-    /// shows a quiz screen that hides the tab bar, so the quiz (or its error
-    /// screen) must not arrive behind a tab the player cannot leave.
+    /// The start itself stays on Home, so the player can push the Profile while
+    /// a slow server answers. Every state after it is a quiz screen on the
+    /// root, so the quiz (or its error screen) must not arrive hidden behind the
+    /// Profile the player opened meanwhile.
     func handleQuizStateChange(_ new: QuizState) {
         switch new {
         case .startingQuiz:
@@ -96,7 +83,7 @@ final class NavigationModel: ObservableObject {
         case .idle:
             break
         default:
-            if selectedTab != .play { selectedTab = .play }
+            if path.contains(.profile) { path = [] }
         }
     }
 }

@@ -26,6 +26,7 @@ Všechna nastavení kvízu
 Denní výzva · hotovo
 Odehrané dny: 3
 4/5
+Profil
 trubbo
 Nastavení
 Start
@@ -40,5 +41,6 @@ home.allSettings
 home.daily.open
 home.daily.daysPlayed
 home.daily.score
+home.profile
 home.settings
 home.startQuiz

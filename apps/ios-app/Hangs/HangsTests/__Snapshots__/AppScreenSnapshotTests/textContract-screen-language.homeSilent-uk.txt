@@ -22,6 +22,7 @@ Hard
 Random
 Складність
 Усі налаштування вікторини
+Профіль
 trubbo
 Налаштування
 Старт
@@ -32,5 +33,6 @@ home-categories-menu
 home.difficulty
 home.difficulty
 home.allSettings
+home.profile
 home.settings
 home.startQuiz

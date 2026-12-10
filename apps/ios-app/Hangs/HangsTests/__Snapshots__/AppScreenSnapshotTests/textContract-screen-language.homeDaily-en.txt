@@ -25,6 +25,7 @@ Volume
 All quiz settings
 daily challenge · 5 questions
 Play
+Profile
 trubbo
 Settings
 Start
@@ -38,5 +39,6 @@ home.volume
 home.allSettings
 home.daily
 home.daily.play
+home.profile
 home.settings
 home.startQuiz

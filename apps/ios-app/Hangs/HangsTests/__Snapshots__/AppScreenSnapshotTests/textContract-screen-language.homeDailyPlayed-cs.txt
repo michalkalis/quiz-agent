@@ -25,6 +25,7 @@ Hlasitost
 Všechna nastavení kvízu
 Denní výzva · hotovo
 4/5
+Profil
 trubbo
 Nastavení
 Start
@@ -38,5 +39,6 @@ home.volume
 home.allSettings
 home.daily.open
 home.daily.score
+home.profile
 home.settings
 home.startQuiz

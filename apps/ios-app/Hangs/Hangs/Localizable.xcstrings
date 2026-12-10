@@ -6213,25 +6213,25 @@
         }
       }
     },
-    "Everyone opens Trubbo on their phone and taps Multiplayer." : {
+    "Everyone opens Trubbo on their phone and taps Together." : {
       "comment" : "Play together step 2; Multiplayer is the button next to Start on Home",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Každý si v telefonu otevře Trubbo a klepne na Multiplayer."
+            "value" : "Každý si v telefonu otevře Trubbo a klepne na Spolu."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Každý si v telefóne otvorí Trubbo a ťukne na Multiplayer."
+            "value" : "Každý si v telefóne otvorí Trubbo a ťukne na Spolu."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Кожен відкриває Trubbo на своєму телефоні й торкається «Мультиплеєр»."
+            "value" : "Кожен відкриває Trubbo на своєму телефоні й торкається «Разом»."
           }
         }
       }
@@ -6739,25 +6739,25 @@
         }
       }
     },
-    "Players on the same Wi-Fi also find the game in Trubbo under Multiplayer." : {
+    "Players on the same Wi-Fi also find the game in Trubbo under Together." : {
       "comment" : "Hra spolu (#212)",
       "localizations" : {
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hráči na tej istej Wi-Fi nájdu hru aj v Trubbe pod tlačidlom Multiplayer."
+            "value" : "Hráči na tej istej Wi-Fi nájdu hru aj v Trubbe pod tlačidlom Spolu."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hráči na stejné Wi-Fi najdou hru i v Trubbu pod tlačítkem Multiplayer."
+            "value" : "Hráči na stejné Wi-Fi najdou hru i v Trubbu pod tlačítkem Spolu."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Гравці в тій самій мережі Wi-Fi знайдуть гру і в Trubbo під кнопкою «Мультиплеєр»."
+            "value" : "Гравці в тій самій мережі Wi-Fi знайдуть гру і в Trubbo під кнопкою «Разом»."
           }
         }
       }
@@ -14251,7 +14251,7 @@
       }
     },
     "Play" : {
-      "comment" : "Tab bar: the tab with the quiz (Home)",
+      "comment" : "Play button of a pack row on Home",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -15064,7 +15064,7 @@
       }
     },
     "Profile" : {
-      "comment" : "Tab bar: the Profile tab",
+      "comment" : "Home: the Profile button, top left",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -26444,25 +26444,25 @@
         }
       }
     },
-    "Multiplayer" : {
+    "Together" : {
       "comment" : "Start setup: everyone plays on their own phone (the Together tab)",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Multiplayer"
+            "value" : "Spolu"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Multiplayer"
+            "value" : "Spolu"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Мультиплеєр"
+            "value" : "Разом"
           }
         }
       }

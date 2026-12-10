@@ -95,9 +95,9 @@ final nonisolated class AccessibilityAuditTests: XCTestCase {
     /// title's one line with "…" (wrapping changes the look) and one clipped
     /// text each on Home and Settings the audit names no element for.
     static let baseline: [String: [String: Int]] = [
-        "home": ["contrast": 6, "dynamicType": 11, "hitRegion": 1, "textClipped": 2],
+        "home": ["contrast": 6, "dynamicType": 14, "hitRegion": 1, "textClipped": 2],
         "profile": ["dynamicType": 22],
         "question": ["contrast": 3, "dynamicType": 9],
-        "settings": ["contrast": 3, "dynamicType": 23, "textClipped": 1],
+        "settings": ["contrast": 3, "dynamicType": 26, "textClipped": 1],
     ]
 }

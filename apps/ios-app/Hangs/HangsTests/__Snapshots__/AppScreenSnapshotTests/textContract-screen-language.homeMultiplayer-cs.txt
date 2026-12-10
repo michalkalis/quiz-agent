@@ -23,13 +23,14 @@ Random
 Obtížnost
 Hlasitost
 Všechna nastavení kvízu
+Profil
 trubbo
 Nastavení
 Poblíž je hra
 Přidej se
 Start
 setup-multiplayer
-Multiplayer
+Spolu
 # identifiers
 home.tile.voice
 home.tile.timed
@@ -38,6 +39,7 @@ home.difficulty
 home.difficulty
 home.volume
 home.allSettings
+home.profile
 home.settings
 home.nearbyNotice
 home.startQuiz

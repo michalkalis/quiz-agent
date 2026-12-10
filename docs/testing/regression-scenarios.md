@@ -84,7 +84,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-33 | `RSSharedQuizTests.testRS33a/b/c…` (+ unit `SharedQuizFlowTests`, `SharedQuizLinkTests`) | link delivered over the test listener; mocks answer for the server (`SharedQuizFixtures`); the friend's quiz is not played to its end (the round end is covered by unit tests and the `completionShare` / `sharedQuizRanking` snapshots) |
 | RS-35 | `RSNetworkTests.testRS35…` | `--ui-test-network-hold getUsage,syncEntitlements`, released over the test listener (a 3 s delay ran out during XCUITest's launch idle waits); app config is not on the mock network (it fails open) |
 | RS-36 | `RSNetworkTests.testRS36…` | typed answer; the network is switched off and back over the test listener (`/network/condition`); waits out the app's real 24 s `TransientRetry` window, the suite's slowest new scenario |
-| RS-37 | `RSNetworkTests.testRS37…` | build-87 tab-bar bug; slow `startQuiz` (3 s) |
+| RS-37 | `RSNetworkTests.testRS37…` | build-87 slow-start bug (was a tab bar); slow `startQuiz` (3 s) |
 | RS-38 | `RSNetworkTests.testRS38…` | `--ui-test-network server-error` on `startQuiz`, cleared over the test listener; found `error.root` stamped over `error.retry`/`error.home` (fixed in `ErrorView`) |
 | RS-39 | `RSPaywallTests.testRS39…` | `--ui-test-purchase-fail` (the purchase mock throws) |
 | RS-40 | `RSPaywallTests.testRS40…` | `--ui-test-purchase-cancel` (the purchase mock returns `.userCancelled`) |
@@ -793,26 +793,25 @@ present, `room.final.away` absent. App alive.
 
 ---
 
-## RS-30: Profile: plan, All stats, Settings under the gear; a quiz hides the tab bar
+## RS-30: Profile from Home: plan, All stats, Settings under the gear; no tab bar
 
-**Type:** XCUITest (`RSProfileTests`). #213.4 (tab bar and Profile), #216.3
+**Type:** XCUITest (`RSProfileTests`). #213.4 (Profile; its tab bar was removed 2026-12-10, the Profile opens from Home's top left), #216.3
 (plan moved to Profile, stat cards behind All stats).
 
 **Hypothesis:** Settings opens from the gear on Home (TestFlight build 90
 feedback: Home had no way in) and from the Profile's gear; the plan now lives on the Profile, the stat cards behind "All stats"
-(open and locked, without the retired ones); a quiz keeps the full screen with
-no tab bar to wander off to.
+(open and locked, without the retired ones); the app has no tab bar.
 
 **Steps:** launch (mock stats: a seasoned player); tap `home.settings`, then
-back; tap `tab.profile`; tap
-`profile.allStats`, then back; tap `profile.settings`; tap `tab.play`; start a
-quiz.
+back; tap `home.profile`; tap
+`profile.allStats`, then back; tap `profile.settings`; back twice to Home; start
+a quiz.
 
 **Asserts:** `settings.voiceCommands` after the Home gear, back on Home;
 `home.planLabel` absent on Home;
 `home.planLabel` on the Profile; `profile.myPacks` absent;
 `profile.card.totals` in All stats, `profile.card.hard_questions` absent;
-`settings.voiceCommands` after the gear; `tab.profile` not hittable on the
+`settings.voiceCommands` after the gear; no tab bar on Home, Settings or the
 question screen. App alive. RS-pack-nav-start now opens Settings the same way
 and so also covers a quiz started from the Profile landing on Play.
 
@@ -827,7 +826,7 @@ and so also covers a quiz started from the Profile landing on Play.
 the Profile with Share ready (the picture rendered).
 
 **Steps:** launch (mock: a seasoned player with an unseen October recap); tap
-`tab.profile`.
+`home.profile`.
 
 **Asserts:** `profile.recap` and `recap.share` present. App alive.
 
@@ -879,7 +878,7 @@ after Done. App alive.
 tests).
 
 **Hypothesis:** on a slow server the quiz start stays visibly in flight and
-cancellable on Home (the window in which a player can walk to another tab,
+cancellable on Home (the window in which a player can open the Profile,
 founder build 87), and the question still arrives once the server answers.
 
 **Steps:** launch with `--ui-test-network slow --ui-test-network-delay 4
@@ -898,15 +897,15 @@ reads `askingQuestion`, `home.cancelStart` gone. App alive.
 **Type:** XCUITest (`RSNetworkTests`). #235.5 (degraded conditions).
 
 **Hypothesis:** usage and the entitlement sync answering late (cold server,
-weak signal) must not block Home: Start and the tab bar work the whole time,
+weak signal) must not block Home: Start and the Profile button work the whole time,
 the plan says it is loading, then settles to the player's real plan.
 
 **Steps:** launch with `--ui-test-plan-subscriber --ui-test-network-hold
-getUsage,syncEntitlements` (both stay in flight); tap `tab.profile`, then
-`tab.play`; POST `/network/release`; tap `tab.profile`.
+getUsage,syncEntitlements` (both stay in flight); tap `home.profile`, then
+back; POST `/network/release`; tap `home.profile`.
 
-**Asserts:** while held: `home.startQuiz` and `tab.profile` hittable,
-`home.freePlanLoading` on the Profile, `home.startQuiz` hittable back on Play;
+**Asserts:** while held: `home.startQuiz` and `home.profile` hittable,
+`home.freePlanLoading` on the Profile, `home.startQuiz` hittable back on Home;
 after release `home.planManageButton`, loading gone, no
 `home.freePlanRetryButton`. App alive.
 
@@ -932,21 +931,21 @@ type "Paris" and send; wait ≤40 s; POST `/network/condition?text=clear`; tap
 
 ---
 
-## RS-37: A slow start finishes on the question after a tab switch
+## RS-37: A slow start finishes on the question after the Profile was opened
 
 **Type:** XCUITest (`RSNetworkTests`). #235.5; the build-87 bug (PR #799).
 
 **Hypothesis:** a quiz started on a slow server lands on its question even
-when the player walked to the Profile tab meanwhile, and ending that quiz
-brings the tab bar back (on build 87 it vanished and the app had to be killed).
+when the player opened the Profile meanwhile, and ending that quiz
+brings Home back (on build 87 the tab bar vanished and the app had to be killed).
 
 **Steps:** launch with `--app-config-multiplayer --ui-test-network slow
 --ui-test-network-delay 3 --ui-test-network-calls startQuiz`; tap
-`home.startQuiz`; tap `tab.profile` while `home.cancelStart` shows; wait for
+`home.startQuiz`; tap `home.profile` while `home.cancelStart` shows; wait for
 the question; X → "End Quiz".
 
 **Asserts:** `question.text` present with the probe at `askingQuestion`;
-after ending, `tab.profile` present and hittable. App alive.
+after ending, `home.profile` present and hittable. App alive.
 
 ---
 
@@ -963,7 +962,7 @@ screen's `error.root` identifier; `ErrorView` now keeps its children's ids.)
 POST `/network/condition?text=clear`; start a quiz.
 
 **Asserts:** `error.title`, `error.retry`, `error.home` present, no
-`question.text`; Home with `tab.profile` after `error.home`; the next start
+`question.text`; Home with `home.profile` after `error.home`; the next start
 reaches the question. App alive.
 
 ---

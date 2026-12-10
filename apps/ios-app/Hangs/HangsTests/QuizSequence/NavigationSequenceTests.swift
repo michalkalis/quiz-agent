@@ -3,12 +3,11 @@
 //  HangsTests
 //
 //  #235.3 (navigation as a rule: the player always has a way out) — seeded
-//  random sequences of what a player does around a quiz start (tab taps,
-//  start, cancel, a slow / offline / failing server, ending the quiz, going
-//  home, background) checked against one rule after every step: the tab bar
-//  is up, or the Play tab's quiz screen, with its own close, is on screen.
-//  The bug of build 87 (a slow start finishing behind the Together tab) broke
-//  that rule; nobody wrote the test that would have caught it. This suite
+//  random sequences of what a player does around a quiz start (opening the
+//  Profile, start, cancel, a slow / offline / failing server, ending the quiz,
+//  going home, background) checked against one rule after every step: a quiz
+//  screen is never hidden behind the pushed Profile. The bug of build 87 (a
+//  slow start finishing behind the Together tab) broke its tab-bar form; nobody wrote the test that would have caught it. This suite
 //  does not need anyone to think of the ordering.
 //
 //  Knobs (xcodebuild passes TEST_RUNNER_<NAME> to the runner as <NAME>):
@@ -45,11 +44,7 @@ struct NavigationSequenceGenerator {
 
     mutating func pick(for run: NavigationSequenceRun, at time: Int) -> TimedNavigationInput {
         var options: [(NavigationInput, Double)] = [(.idle, 1)]
-        if run.vm.quizScreen.showsTabBar {
-            for tab in [AppTab.play, .profile] where tab != run.navigation.selectedTab {
-                options.append((.tab(tab), 1.2))
-            }
-        }
+        if run.vm.quizScreen == .home, run.navigation.path.isEmpty { options.append((.openProfile, 1.2)) }
         if run.canStart { options.append((.start, 2)) }
         if run.canCancelStart { options.append((.cancelStart, 0.6)) }
         if run.gate.heldCount > 0 {
@@ -143,26 +138,26 @@ struct NavigationSequenceTests {
         return (0 ..< UInt64(count)).map { base + $0 }
     }
 
-    /// WHY: a screen with no tab bar and no close is a dead end the player
-    /// can only leave by killing the app — the founder met one on build 87.
-    /// Any ordering of taps, server answers and scene changes must keep a way
-    /// out; a seed that finds one prints its minimal sequence.
+    /// WHY: a quiz that plays out of sight behind another screen is a dead end
+    /// the player can only leave by killing the app — the founder met one on
+    /// build 87. Any ordering of taps, server answers and scene changes must
+    /// keep the quiz in sight; a seed that finds one prints its minimal sequence.
     @Test("hundreds of seeded sequences never leave the player without a way out")
     func seededSequencesKeepAWayOut() async {
         var states: Set<String> = []
-        var tabTaps = 0
+        var profileOpens = 0
         var failures = 0
         for seed in Self.seeds {
             let run = await NavigationSequenceHarness.generate(seed: seed, length: Self.length)
             states.formUnion(run.statesSeen)
-            tabTaps += NavigationSequenceHarness.steps(run).count(where: { $0.hasPrefix("tap tab.") })
+            profileOpens += NavigationSequenceHarness.steps(run).count(where: { $0 == "tap profile" })
             guard run.violation != nil else { continue }
             failures += 1
             let minimal = await NavigationSequenceHarness.shrink(run)
             Issue.record(Comment(rawValue: NavigationSequenceHarness.report(seed: seed, original: run, minimal: minimal)))
             if failures >= 3 { break }
         }
-        print("[NavigationSequence] \(Self.seeds.count) seeds × \(Self.length) inputs; states: \(states.sorted()); tab taps: \(tabTaps)")
+        print("[NavigationSequence] \(Self.seeds.count) seeds × \(Self.length) inputs; states: \(states.sorted()); Profile opens: \(profileOpens)")
         // A harness that never reached the screens the rule is about would pass
         // forever (skipped when a failure cut the batch short).
         for state in ["startingQuiz", "askingQuestion", "finished", "error"] where failures == 0 {
@@ -174,7 +169,7 @@ struct NavigationSequenceTests {
     /// routing (a start clears the navigation, nothing brings the player back
     /// to Play when the quiz arrives) and the sequences must find the dead
     /// end on their own and cut it down to the founder's three steps.
-    @Test("the build 87 routing is caught and shrunk to start, switch tab, start completes")
+    @Test("the build 87 routing is caught and shrunk to start, open Profile, start completes")
     func build87RoutingIsCaught() async throws {
         let plant: NavigationSequenceHarness.Configure = { run in
             run.route = { navigation, state in if state == .startingQuiz { navigation.clearAll() } }
@@ -192,6 +187,6 @@ struct NavigationSequenceTests {
         #expect(steps.count <= 4, "shrinking left \(steps)")
         #expect(steps.first == "tap start" && steps.last?.hasPrefix("server quizStart.") == true,
                 "not the start → walk away → arrival shape: \(steps)")
-        #expect(steps.contains { $0.hasPrefix("tap tab.") && $0 != "tap tab.play" }, "\(steps)")
+        #expect(steps.contains("tap profile"), "\(steps)")
     }
 }

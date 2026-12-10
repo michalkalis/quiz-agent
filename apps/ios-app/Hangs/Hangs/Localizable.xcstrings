@@ -6227,6 +6227,12 @@
             "state" : "translated",
             "value" : "Každý si v telefóne otvorí Trubbo a ťukne na Spolu."
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кожен відкриває Trubbo на своєму телефоні й торкається «Разом»."
+          }
         }
       }
     },
@@ -6700,6 +6706,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hráči na stejné Wi-Fi najdou hru i v Trubbu pod tlačítkem Spolu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гравці в тій самій мережі Wi-Fi знайдуть гру і в Trubbo під кнопкою «Разом»."
           }
         }
       }
@@ -26376,6 +26388,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spolu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разом"
           }
         }
       }

@@ -29,7 +29,7 @@ trubbo
 Приєднуйся
 Старт
 setup-multiplayer
-Мультиплеєр
+Together
 # identifiers
 home.tile.voice
 home.tile.timed

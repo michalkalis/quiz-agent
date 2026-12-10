@@ -29,7 +29,7 @@ Nablízku je hra
 Pridaj sa
 Štart
 setup-multiplayer
-Multiplayer
+Spolu
 # identifiers
 home.tile.voice
 home.tile.timed

@@ -29,7 +29,7 @@ A game is nearby
 Join
 Start
 setup-multiplayer
-Multiplayer
+Together
 # identifiers
 home.tile.voice
 home.tile.timed

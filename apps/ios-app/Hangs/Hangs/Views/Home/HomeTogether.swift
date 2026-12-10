@@ -55,7 +55,7 @@ struct HomeMultiplayerButton: View {
                     .scaledToFit()
                     .frame(height: 38)
                     .accessibilityHidden(true)
-                Text("Multiplayer")
+                Text("Together")
                     .font(.hangsLabel.weight(.heavy))
                     .foregroundStyle(Theme.Hangs.Colors.ink)
                     .lineLimit(1)

@@ -1,7 +1,7 @@
 # texts
 Гра разом
 Відскануй і приєднуйся
-Гравці в тій самій мережі Wi-Fi знайдуть гру і в Trubbo під кнопкою «Мультиплеєр».
+Players on the same Wi-Fi also find the game in Trubbo under Together.
 Надішли посилання
 Приєднуйся до моєї гри в Trubbo
 Посилання працює і для друзів в іншому місті.

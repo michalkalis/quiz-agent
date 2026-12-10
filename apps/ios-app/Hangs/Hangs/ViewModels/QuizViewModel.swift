@@ -535,10 +535,22 @@ final class QuizViewModel: ObservableObject {
     /// see `VoiceCommandCoordinator.sheetListenerState`.
     var sheetListenerState: SheetListenerState? { voiceCommandCoordinator.sheetListenerState }
 
-    /// #189: the sheet's hint words for `sheetListenerState`, hidden by the same
-    /// settings toggle as `voiceHintWords`.
-    var sheetHintWords: String? {
-        showsVoiceHints ? voiceCommandCoordinator.sheetHint : nil
+    /// #257: the confirmation sheet's "Again" button. Lit while the command window
+    /// is live (`.listening`; the read-back gap before it is a plain button), mint
+    /// for a moment once "again" fired, plain when commands are off.
+    var sheetAgainState: LivingVoiceButtonState {
+        QuestionVoiceControls.buttonState(
+            for: .again,
+            heard: commandHeard,
+            isArmed: sheetListenerState == .listening
+        )
+    }
+
+    /// #257: what the removed sheet bar said that no button can: "didn't catch that".
+    var sheetVoiceNote: QuestionVoiceNote? {
+        sheetListenerState == nil ? nil : QuestionVoiceNote.current(
+            accessory: nil, feedback: voiceFeedbackPhase, answerNote: nil, isRecording: false
+        )
     }
 
     /// #122 Variant C ambient-glow feedback phase — see

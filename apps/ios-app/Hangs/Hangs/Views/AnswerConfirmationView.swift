@@ -22,21 +22,16 @@ struct AnswerConfirmationView: View {
     var onEditingBegan: (() -> Void)? = nil
     var onCancelEditing: (() -> Void)? = nil
     var onCancel: (() -> Void)? = nil
-    /// #77/#96 P2: the "LISTENING FOR COMMANDS" bar (pen `s49sd`) is shown iff
-    /// non-nil. #189: `.readingBack` covers the read-back + engine-restart gap
-    /// right after the sheet opens, so the bar never vanishes; `.listening`
-    /// once the command window is actually armed. Supplied by the presenter.
-    var sheetListenerState: SheetListenerState? = nil
-    /// #174: the words to say under that bar, nil once the driver has outgrown
-    /// them (`QuizSettings.voiceHintsVisible`) — the bar stays, the words go.
-    var commandHint: String? = nil
-    /// #175: the command language (= quiz language) for the bar's caption.
-    var commandLanguage: CommandLanguage = .english
-    /// #122 Variant C: transient match/miss tint for the listening bar.
-    var commandFeedback: VoiceFeedbackPhase = .idle
-    var recognizingWord: String? = nil
-    /// "What the app hears" (founder 2026-11-22), in the listening bar.
-    var commandHeard: CommandHeard? = nil
+    /// #257 (founder 2026-12-10): "Again" is a living voice button; there is no
+    /// listening bar on this sheet. The button carries the listening state
+    /// (`QuestionVoiceControls.buttonState`: listening while the command window
+    /// is armed, the short mint flash when "again" fires, plain when voice
+    /// commands are off).
+    var againState: LivingVoiceButtonState = .idle
+    /// The one quiet line for what the bar said that no button can ("didn't catch that").
+    var voiceNote: QuestionVoiceNote? = nil
+    /// Pixel snapshots hold the listening orb still.
+    var holdsOrbStill = false
     /// #171 Track I: the MCQ option a spoken answer resolved to, pre-formatted
     /// as "A · Kocka". Shown above the transcript so the driver can check the
     /// match — the field itself holds the option VALUE, which is what gets
@@ -266,16 +261,8 @@ struct AnswerConfirmationView: View {
                     .padding(.top, Theme.Hangs.Spacing.sm)
             }
 
-            // #131 Track F: full ListenBar — confirmation is a quiz screen, and
-            // its three commands need the words on their own line. #189: it
-            // spans the sheet's whole lifetime now, `.readingBack` included.
-            if let sheetListenerState, !isEditing, !isEvaluating {
-                ListenBar(
-                    mode: sheetListenerState == .listening ? .command : .readingAnswerBack,
-                    feedback: commandFeedback, recognizingWord: recognizingWord, heard: commandHeard,
-                    commandHint: commandHint,
-                    shortCaption: true, language: commandLanguage
-                )
+            if let voiceNote, !isEditing, !isEvaluating {
+                QuestionVoiceNoteLine(note: voiceNote)
                     .padding(.top, Theme.Hangs.Spacing.sm)
                     .transition(.opacity)
             }
@@ -291,15 +278,9 @@ struct AnswerConfirmationView: View {
             } else {
                 HStack(spacing: Theme.Hangs.Spacing.xs) {
                     // #174: "Again" — the title IS the voice command (founder
-                    // 2026-09-09), so the action icon is a retry arrow.
-                    HangsSecondaryButton(title: "Again", icon: "arrow.counterclockwise", singleLineTitle: true) {
-                        editFocused = false
-                        onReRecord()
-                    }
-                    .accessibilityIdentifier("confirmation.reRecord")
-                    .disabled(isReRecordLocked || isEvaluating)
-                    // C2: 45 % is the mock's "this is not yours right now" tone.
-                    .opacity(isReRecordLocked || isEvaluating ? 0.45 : 1)
+                    // 2026-09-09). #257: it lives like the quiz screen's command
+                    // buttons; a secondary on the white sheet, violet like Repeat.
+                    againButton(role: .secondary)
 
                     // #108B: countdown lives inside the CTA (Waze-like drain + "Ns"
                     // chip, pen `R5JfD`) — replaces the old separate countdown bar.
@@ -360,11 +341,7 @@ struct AnswerConfirmationView: View {
             }
 
             HStack(spacing: Theme.Hangs.Spacing.xs) {
-                HangsPrimaryButton(title: "Again", icon: "arrow.counterclockwise", singleLineTitle: true) {
-                    editFocused = false
-                    onReRecord()
-                }
-                .accessibilityIdentifier("confirmation.reRecord")
+                againButton(role: .primary)
 
                 HangsSecondaryButton(title: "Next (skip question)", icon: "chevron.right.2", singleLineTitle: true) {
                     editFocused = false
@@ -373,6 +350,24 @@ struct AnswerConfirmationView: View {
                 .accessibilityIdentifier("confirmation.skip")
             }
         }
+    }
+
+    private func againButton(role: LivingVoiceButtonRole) -> some View {
+        let locked = isReRecordLocked || isEvaluating
+        return LivingVoiceButton(
+            title: "Again",
+            role: role,
+            hue: role == .primary ? .green : .violet,
+            state: locked ? .disabled : againState,
+            level: QuestionVoiceControls.commandListeningLevel,
+            onCard: true,
+            forceStill: holdsOrbStill
+        ) {
+            editFocused = false
+            onReRecord()
+        }
+        .accessibilityIdentifier("confirmation.reRecord")
+        .disabled(locked)
     }
 
     /// Re-record is locked only while the auto-confirm window has actually

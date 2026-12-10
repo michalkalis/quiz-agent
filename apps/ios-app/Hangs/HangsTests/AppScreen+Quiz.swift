@@ -156,7 +156,10 @@ extension AppScreen {
             autoConfirmTotal: 5,
             onConfirm: {},
             onReRecord: {},
-            onCancel: onCancel
+            onCancel: onCancel,
+            // #257: the sheet as it is while the command window is live, the orb held still.
+            againState: .listening,
+            holdsOrbStill: true
         ))
     }
 

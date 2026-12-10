@@ -177,6 +177,26 @@ struct ConfirmationSheetVoiceTests {
         #expect(vm.showAnswerConfirmation == false)
     }
 
+    /// WHY (#257): the Again button is the sheet's only listening signal. It is lit
+    /// while the window is live and flashes when the word fires.
+    @Test("#257: Again is lit while the sheet listens and flashes when 'again' fires")
+    func againButtonFollowsTheListener() async {
+        let (vm, silence, _) = makeVM(clock: TestClock())
+        await openSheet(vm, silence)
+        #expect(vm.sheetAgainState == .listening)
+        silence.simulateCommandTranscript("again")
+        await pumpUntil({ vm.sheetAgainState == .recognized }, "the fired command never showed on the button")
+        await pumpUntil({ vm.quizState == .recording }, "'again' did not re-record")
+    }
+
+    @Test("#257: commands off → Again is a plain button")
+    func againButtonPlainWhenCommandsOff() async {
+        let (vm, _, _) = makeVM(clock: TestClock())
+        vm.settings.voiceCommandsEnabled = false
+        vm.quizState = .processing
+        #expect(vm.sheetAgainState == .idle)
+    }
+
     /// WHY: silence still confirms — the countdown runs out and the answer is
     /// graded with no word from the player.
     @Test("#243.5: silence on the sheet auto-confirms")

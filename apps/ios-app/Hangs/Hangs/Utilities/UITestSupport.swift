@@ -311,6 +311,12 @@
             if CommandLine.arguments.contains("--ui-test-room-pack-making") {
                 rooms.awaitsAfterQuestion = 1
             }
+            // RS-54: the report detour (menu, sheet, thank-you) can outlast the
+            // 20 s answer window on a slow CI runner; the mock never reveals at
+            // time-out, so the question would sit on "Time's up" for good.
+            if CommandLine.arguments.contains("--ui-test-room-long-answer") {
+                rooms.answerWindowMs = 600_000
+            }
 
             mockNetwork = network
             mockSilence = silence

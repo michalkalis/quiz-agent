@@ -16,7 +16,10 @@ from pathlib import Path
 
 TESTS = Path("apps/ios-app/Hangs/HangsTests")
 SNAPSHOTS = TESTS / "__Snapshots__/ComponentSnapshotTests"
-COMPONENTS_SRC = Path("apps/ios-app/Hangs/Hangs/Views/Components")
+COMPONENTS_SRC = (
+    Path("apps/ios-app/Hangs/Hangs/Views/Components"),
+    Path("apps/ios-app/Hangs/Hangs/Views/Home"),
+)
 GUIDE = Path(".claude/rules/ios-components.md")
 VARIANTS = ("light", "dark", "dark-xl")
 
@@ -52,20 +55,27 @@ def read_guide(root: Path) -> dict[str, Component]:
     return comps
 
 
-def read_samples(root: Path) -> list[tuple[str, str, str]]:
-    """(sample prefix, state, component type) in file order."""
+def read_samples(root: Path) -> list[tuple[str, str, list[str]]]:
+    """(sample prefix, state, capitalised identifiers of its body in source order), in file order.
+
+    The sampled component is the first identifier the guide lists, so a sample
+    may lay out several buttons in a VStack and still belong to the button.
+    """
     out = []
     for path in sorted((root / TESTS).glob("ComponentSamples+*.swift")):
         text = path.read_text(encoding="utf-8")
-        for prefix, state, type_name in re.findall(r'ComponentSample\("(\w+)\.(\w+)"\)\s*\{\s*([A-Z]\w*)', text):
-            out.append((prefix, state, type_name))
+        parts = re.split(r'(?=ComponentSample\(")', text)
+        for part in parts:
+            m = re.match(r'ComponentSample\("(\w+)\.(\w+)"\)\s*\{', part)
+            if m:
+                out.append((m.group(1), m.group(2), re.findall(r"\b([A-Z]\w*)\b", part[m.end() :])))
     if not out:
         raise ValueError("no ComponentSample entries found")
     return out
 
 
 def read_params(root: Path, name: str) -> tuple[Path, list[str]]:
-    for path in sorted((root / COMPONENTS_SRC).rglob("*.swift")):
+    for path in sorted(p for d in COMPONENTS_SRC for p in (root / d).rglob("*.swift")):
         text = path.read_text(encoding="utf-8")
         m = re.search(rf"^struct {name}\b[^{{]*\{{", text, re.MULTILINE)
         if not m:
@@ -79,14 +89,15 @@ def read_params(root: Path, name: str) -> tuple[Path, list[str]]:
                 default = f" = {p.group(6).strip()}" if p.group(6) else ""
                 params.append(f"{(p.group(1) or '')}{p.group(3)}: {p.group(4).strip()}{default}")
         return path.relative_to(root), params
-    raise ValueError(f"source of component {name} not found under {COMPONENTS_SRC}")
+    raise ValueError(f"source of component {name} not found under {[str(d) for d in COMPONENTS_SRC]}")
 
 
 def collect(root: Path) -> list[Component]:
     comps = read_guide(root)
-    for prefix, state, type_name in read_samples(root):
-        if type_name not in comps:
-            raise ValueError(f"sample {prefix}.{state} renders {type_name}, which the component guide does not list")
+    for prefix, state, names in read_samples(root):
+        type_name = next((n for n in names if n in comps), None)
+        if type_name is None:
+            raise ValueError(f"sample {prefix}.{state} renders none of the components the guide lists (first name: {names[:1]})")
         c = comps[type_name]
         if c.sample_prefix and c.sample_prefix != prefix:
             raise ValueError(f"{type_name} sampled under two prefixes: {c.sample_prefix}, {prefix}")

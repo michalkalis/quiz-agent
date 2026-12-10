@@ -87,7 +87,6 @@ struct HomeView: View {
                             language: Language.selectable(viewModel.settings.language).id,
                             isStarting: viewModel.isStartingDailyChallenge,
                             isStartDisabled: viewModel.quizState == .startingQuiz,
-                            voiceOnly: viewModel.usesVoiceOnlyLimit,
                             onPlay: startDailyChallenge
                         )
                     }

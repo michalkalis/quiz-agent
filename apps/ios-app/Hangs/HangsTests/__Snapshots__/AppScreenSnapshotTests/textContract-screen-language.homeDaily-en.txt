@@ -6,6 +6,7 @@ setup-timed
 Timed
 No countdown
 Daily challenge
+5 questions
 Play
 Category
 All Categories
@@ -33,6 +34,7 @@ Start
 home.tile.voice
 home.tile.timed
 home.daily
+home.daily.questionCount
 home.daily.play
 home-categories-menu
 home.difficulty

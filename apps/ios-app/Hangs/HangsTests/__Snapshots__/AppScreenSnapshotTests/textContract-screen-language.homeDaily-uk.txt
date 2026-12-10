@@ -6,6 +6,7 @@ setup-timed
 На час
 Без відліку
 Щоденний челендж
+5 питання
 Грати
 Категорія
 All Categories
@@ -33,6 +34,7 @@ trubbo
 home.tile.voice
 home.tile.timed
 home.daily
+home.daily.questionCount
 home.daily.play
 home-categories-menu
 home.difficulty

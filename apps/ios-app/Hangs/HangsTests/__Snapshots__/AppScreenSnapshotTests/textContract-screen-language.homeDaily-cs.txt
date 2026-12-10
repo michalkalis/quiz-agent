@@ -6,6 +6,7 @@ setup-timed
 Na čas
 Bez odpočtu
 Denní výzva
+5 otázek
 Hrát
 Kategorie
 All Categories
@@ -33,6 +34,7 @@ Start
 home.tile.voice
 home.tile.timed
 home.daily
+home.daily.questionCount
 home.daily.play
 home-categories-menu
 home.difficulty

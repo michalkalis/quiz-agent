@@ -987,3 +987,51 @@ class QuestionPull(Base):
     decided_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+
+
+class SttShadowPair(Base):
+    """One beta answer recognised twice: by OpenAI (what the game used) and by
+    ElevenLabs Scribe in the background (``app/voice/stt_shadow.py``, founder
+    2026-12-10), to decide on real answers whether Scribe could replace OpenAI.
+
+    TestFlight players only. The two texts are nulled after
+    ``stt_shadow_text_retention_days``; verdicts and timings stay. Deleted with
+    the account, included in the data export. ``scribe_correct`` and
+    ``scribe_judge`` are filled later by the evaluation script.
+    """
+
+    __tablename__ = "stt_shadow_pairs"
+    __table_args__ = (
+        Index("ix_stt_shadow_pairs_created_at", "created_at"),
+        Index("ix_stt_shadow_pairs_user_id", "user_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+    session_id: Mapped[str] = mapped_column(Text, nullable=False)
+    user_id: Mapped[str] = mapped_column(Text, nullable=False)
+    question_id: Mapped[str | None] = mapped_column(Text, nullable=True)
+    language: Mapped[str | None] = mapped_column(Text, nullable=True)
+    app_version: Mapped[str | None] = mapped_column(Text, nullable=True)
+    build_channel: Mapped[str] = mapped_column(Text, nullable=False)
+    audio_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    voice_sample_id: Mapped[uuid.UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), nullable=True
+    )
+    openai_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    openai_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    openai_empty: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    openai_correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    scribe_model: Mapped[str] = mapped_column(Text, nullable=False)
+    scribe_source: Mapped[str] = mapped_column(Text, nullable=False)
+    scribe_status: Mapped[str] = mapped_column(Text, nullable=False)
+    scribe_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    scribe_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    scribe_language: Mapped[str | None] = mapped_column(Text, nullable=True)
+    scribe_empty: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    scribe_correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    scribe_judge: Mapped[str | None] = mapped_column(Text, nullable=True)

@@ -14,6 +14,7 @@ Dashboard of all `issue-NN-*.md` files. Updated by hand whenever a `**Triage:**`
 
 | # | Title | Triage | TODO | Notes |
 |---|---|---|---|---|
+| 258 | [Tieňové porovnanie rozpoznávania odpovedí OpenAI a ElevenLabs v bete](issue-258-stt-shadow-comparison.md) | enhancement · in-progress | `[~]` #258 | 2026-12-10: krok 1 (tieň, tabuľka, prepínače) v PR, vypnutý; krok 2 vyhodnocovací skript; otvorené: súhlas s 30 dňami textov |
 | 257 | [Úvod ako nastavenie hry a živé hlasové tlačidlá](issue-257-home-config-and-living-voice-buttons.md) | enhancement · built 2026-12-09, čaká na betu | `[x]` #257 | 2026-12-08: vzhľad rozhodnutý (orb pod slovom, Úvod z riadkov, pás v hre preč); čaká na pokyn foundera, kedy stavať |
 | 256 | [Odlíšenie od AI asistentov: hra spolu, viditeľné overenie, pamäť otázok](issue-256-differentiation-from-assistants.md) | enhancement · ready-for-agent | `[~]` #256 | 2026-12-03: rozhodnutia foundera po prieskume konkurencie asistentov; 256.1–256.3 a server pre limit len na hlas hotové; appka pre limit a balík pre partiu v práci (tabuľka Postup v pláne) |
 | 255 | [Hráči môžu nahlásiť problém s otázkou](issue-255-question-report-for-players.md) | enhancement · ready-for-agent | `[x]` #255 | 2026-12-02: plán podľa rozhodnutí foundera (len menu „…“, 8 dôvodov zo skutočných hlásení vrátane zdroja, poďakovanie animáciou); 12-02 founder schválil 8 dôvodov, stiahnutie po 3 hráčoch bez zmeny pevných sád (denná výzva, zdieľaný kvíz); bod za neuznanú odpoveď až po náhľade; 12-09 všetky kroky 255.1–255.5 zlúčené |

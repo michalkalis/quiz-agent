@@ -45,6 +45,7 @@ from ...evaluation.mcq_matcher import (
     option_labels,
 )
 from ...session.manager import SessionManager
+from ...voice import stt_shadow
 from ...voice.transcriber import VoiceTranscriber
 from ...retrieval.question_retriever import QuestionRetriever
 from ...quiz.errors import InvalidSubmission, QuestionUnavailable
@@ -490,6 +491,25 @@ async def transcribe_and_submit(
 
                 response = flow_to_response(flow_result, session)
                 read_back_task = flow_result.read_back_task
+
+                # Beta shadow comparison (2026-12-10): enqueue only, never waits
+                # for Scribe and never changes or fails this answer.
+                await stt_shadow.enqueue_answer(
+                    getattr(request.app.state, "stt_shadow", None),
+                    session,
+                    audio_file=audio.file,
+                    filename=audio.filename,
+                    question_id=question_id or current_question.id,
+                    app_version=request.headers.get("X-App-Version"),
+                    transcription=transcription_result,
+                    openai_ms=stage_ms.get("stt_ms"),
+                    openai_correct=(
+                        None
+                        if response.evaluation is None
+                        else response.evaluation.result == "correct"
+                    ),
+                    keyterms=mcq_keyterms(current_question, session),
+                )
 
             except HTTPException:
                 raise

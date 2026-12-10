@@ -27,6 +27,27 @@ extension RoomViewModel {
         }
     }
 
+    /// Why a room could not be created, in words the host can act on. Kids
+    /// games are refused by a server or a guest's build that cannot run them;
+    /// without a connection the host is told so rather than "went wrong".
+    static func hostMessage(for error: Error, kids: Bool) -> String {
+        switch error {
+        case let NetworkError.serverError(statusCode, detail) where statusCode == 403 && (detail == "Family mode is not available" || (kids && detail == "HTTP 403")):
+            // Session creation answers with a coded body the app cannot read ("HTTP 403"); room creation with the plain text.
+            return String(localized: "Games with kids aren't available in this version of Trubbo.", bundle: .interface, locale: .interface, comment: "Hra spolu: the host tried to create a kids game, but the server has family mode off for this build")
+        case NetworkError.serverError(statusCode: 409, "Everyone needs the latest app to play a pack that is still being made"):
+            return kids
+                ? String(localized: "This game needs the latest version of Trubbo. Update the app and try again.", bundle: .interface, locale: .interface, comment: "Hra spolu: creating a kids game failed because this app is too old for it")
+                : oldBuildMessage
+        case let NetworkError.serverError(_, detail) where detail == "Only a finished pack can be played together" || detail == "The pack's first questions are not ready yet":
+            return contentMessage(for: error)
+        case let urlError as URLError where [.notConnectedToInternet, .networkConnectionLost, .timedOut].contains(urlError.code):
+            return String(localized: "No connection. Check your internet and try again.", bundle: .interface, locale: .interface, comment: "Hra spolu: the host's room could not be created because the phone is offline or the server did not answer")
+        default:
+            return genericMessage
+        }
+    }
+
     /// In the round-reveal mode there is nothing to look at between questions.
     static let roundModePauseSeconds = 3
 
@@ -70,7 +91,7 @@ extension RoomViewModel {
             Logger.network.error("Room create failed: \(error, privacy: .public)")
             role = nil
             created = nil
-            errorMessage = Self.genericMessage
+            errorMessage = Self.hostMessage(for: error, kids: content.kids != nil)
             startNearbySearch()
         }
     }

@@ -6462,6 +6462,29 @@
         }
       }
     },
+    "Games with kids aren't available in this version of Trubbo." : {
+      "comment" : "Hra spolu: the host tried to create a kids game, but the server has family mode off for this build",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hra s dětmi není v této verzi Trubbo dostupná."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hra s deťmi nie je v tejto verzii Trubbo dostupná."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гра з дітьми недоступна в цій версії Trubbo."
+          }
+        }
+      }
+    },
     "Give me the point" : {
       "comment" : "#255 step 255.5: button that takes the point for an answer that was not accepted",
       "localizations" : {
@@ -6574,6 +6597,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Більше голосу"
+          }
+        }
+      }
+    },
+    "No connection. Check your internet and try again." : {
+      "comment" : "Hra spolu: the host's room could not be created because the phone is offline or the server did not answer",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez připojení. Zkontroluj internet a zkus to znovu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez pripojenia. Skontroluj internet a skús to znova."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає з'єднання. Перевір інтернет і спробуй ще раз."
           }
         }
       }
@@ -6850,6 +6896,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вважаєш, що твоя відповідь була правильна?"
+          }
+        }
+      }
+    },
+    "This game needs the latest version of Trubbo. Update the app and try again." : {
+      "comment" : "Hra spolu: creating a kids game failed because this app is too old for it",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tahle hra potřebuje nejnovější verzi Trubbo. Aktualizuj aplikaci a zkus to znovu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Táto hra potrebuje najnovšiu verziu Trubbo. Aktualizuj aplikáciu a skús to znova."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для цієї гри потрібна найновіша версія Trubbo. Онови застосунок і спробуй ще раз."
           }
         }
       }

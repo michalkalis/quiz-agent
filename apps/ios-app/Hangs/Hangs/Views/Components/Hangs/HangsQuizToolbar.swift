@@ -58,7 +58,10 @@ extension View {
             }
 
             // #179 D2: one joined pill, not a group the system spacing spreads
-            // into two unrelated buttons.
+            // into two unrelated buttons. The item is always emitted (the
+            // screens' text contracts walk it); with no mute and no pause (a
+            // quick game without voice) only its glass capsule is hidden, so no
+            // empty circle is drawn.
             ToolbarItem(placement: .topBarTrailing) {
                 QuizControlPill(
                     isMuted: isMuted,
@@ -68,10 +71,13 @@ extension View {
                     onPause: onPause
                 )
             }
+            .sharedBackgroundVisibility(QuizControlPill.backgroundVisibility(onMute: onMute, onPause: onPause))
 
             // Separates the live controls from the menu, so the ⋯ never reads
             // as a third mid-question button.
-            ToolbarSpacer(.fixed, placement: .topBarTrailing)
+            if QuizControlPill.backgroundVisibility(onMute: onMute, onPause: onPause) == .automatic {
+                ToolbarSpacer(.fixed, placement: .topBarTrailing)
+            }
 
             ToolbarItem(placement: .topBarTrailing) {
                 QuizOverflowMenu(
@@ -123,6 +129,12 @@ struct QuizControlPill: View {
     /// #249.4: a game together draws the pill in its own bar, not the native
     /// toolbar, so it gives the buttons the bar's full height to hit.
     var buttonHeight: CGFloat = 30
+
+    /// Hidden when both actions are nil: the pill is an empty stack and the
+    /// system would still draw a glass capsule around it.
+    static func backgroundVisibility(onMute: (() -> Void)?, onPause: (() -> Void)?) -> Visibility {
+        onMute != nil || onPause != nil ? .automatic : .hidden
+    }
 
     var body: some View {
         HStack(spacing: 0) {

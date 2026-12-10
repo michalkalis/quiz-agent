@@ -39,18 +39,15 @@ extension QuizViewModel {
         setQuickGame(on)
     }
 
-    /// The countdown in seconds while the game is timed and voice is on, else
-    /// nil. A silent game uses its own fixed deadlines.
+    /// The countdown in seconds while the game is timed, else nil. Voice on
+    /// or off: a silent timed game runs on the same chosen seconds.
     var homeTimeSeconds: Int? {
         homeShowsTimeRow ? timedThinkingSeconds : nil
     }
 
-    /// Home shows the row only while the countdown is on and voice is on: a
-    /// silent timed game has its own fixed deadlines, the preset does not apply.
-    var homeShowsTimeRow: Bool { settings.quickGame && isHomeVoiceOn }
-
-    /// Timed with voice off: the tile says the time is short, with no number.
-    var homeTimedIsSilentShort: Bool { settings.quickGame && !isHomeVoiceOn }
+    /// Home shows the time row whenever Timed is on (founder 2026-12-10),
+    /// also with Voice off.
+    var homeShowsTimeRow: Bool { settings.quickGame }
 
     /// Home shows the volume row only while voice is on.
     var homeShowsVolumeRow: Bool { isHomeVoiceOn }

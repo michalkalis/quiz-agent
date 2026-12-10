@@ -6,10 +6,11 @@
 //  docs/design/variants/issue-257-living-voice-buttons.html): a voice command
 //  that shows it is listening. A soft pastel orb lives UNDER the word, clipped
 //  inside the button; light runs along the word ("say me"); the orb follows the
-//  voice level; while the phone recognises its command the orb itself spreads
-//  over the whole button (no bar, no edge; eased, because recognition progress
-//  arrives in jumps) and flashes mint once it is recognised. Nothing glows outside.
-//  Reduce Motion: everything stands still (still orb, no light, spread jumps).
+//  voice level; once its command is recognised the button floods mint for a
+//  moment (founder 2026-12-10: no fill while the word is still being
+//  recognised). Nothing glows outside. The answer time is not on the button
+//  (it is the line on the question card). Reduce Motion: everything stands
+//  still (still orb, no light).
 //
 //  Wired into the quiz screen in #257.2; Home follows in #257.3.
 //
@@ -28,9 +29,6 @@ struct LivingVoiceButton: View {
     /// Secondary on a white card gets a light grey body, or it vanishes on the card.
     var onCard: Bool = false
     var height: CGFloat = 56
-    /// #257.2: seconds left, drawn small UNDER the word (never over it), so the
-    /// think window counts down inside the button that opens the mic.
-    var countdown: Int?
     /// Stand still even when the system allows motion: the pixel snapshots need a fixed orb.
     var forceStill = false
     let action: () -> Void
@@ -39,6 +37,11 @@ struct LivingVoiceButton: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var orb = OrbBox()
     @State private var pop: CGFloat = 1
+    /// The mint flood of a matched command is over (`flashDuration` passed).
+    @State private var floodOver = false
+
+    /// The command matched and the flood is still on.
+    private var flooding: Bool { state.flashesRecognized && !floodOver }
 
     private var reduceMotion: Bool { systemReduceMotion || forceStill }
 
@@ -62,13 +65,20 @@ struct LivingVoiceButton: View {
             .contentShape(Capsule())
             .scaleEffect(pop)
             .opacity(state == .disabled ? 0.4 : 1)
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: state.flashesRecognized)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.1), value: flooding)
         }
         .buttonStyle(.plain)
         .disabled(state == .disabled)
         .onChange(of: state.showsOrb) { _, shows in
-            // A returning orb starts at rest, not at the spread the last recognition left behind.
+            // A returning orb starts at rest, not where the last listening left it.
             if !shows { orb.dynamics = OrbDynamics() }
+        }
+        .task(id: state.flashesRecognized) {
+            floodOver = false
+            // Pixel snapshots hold the flood; the owner's hold is longer than the flash.
+            guard state.flashesRecognized, !forceStill else { return }
+            try? await Task.sleep(for: LivingVoiceButtonState.flashDuration)
+            floodOver = true
         }
         .onChange(of: state.flashesRecognized) { _, flashing in
             guard flashing, !reduceMotion else { return }
@@ -77,14 +87,12 @@ struct LivingVoiceButton: View {
             }
         }
         .accessibilityLabel(Text(accessibilityTitle ?? title))
-        // Same words the listening bar spoke for its countdown.
-        .accessibilityValue(countdown.map { Text("\($0) seconds left") } ?? Text(verbatim: ""))
     }
 
     // MARK: Colours
 
     private var bodyColor: Color {
-        if state.flashesRecognized { return Theme.Hangs.VoiceOrb.recognized }
+        if flooding { return Theme.Hangs.VoiceOrb.recognized }
         switch role {
         case .primary: return Theme.Hangs.Colors.action
         case .secondary: return onCard ? Theme.Hangs.Colors.bgInset : Theme.Hangs.Colors.bgCard
@@ -92,7 +100,7 @@ struct LivingVoiceButton: View {
     }
 
     private var textColor: Color {
-        if state.flashesRecognized { return Theme.Hangs.VoiceOrb.onRecognized }
+        if flooding { return Theme.Hangs.VoiceOrb.onRecognized }
         return role == .primary ? Theme.Hangs.Colors.textOnAction : Theme.Hangs.Colors.ink
     }
 
@@ -102,20 +110,12 @@ struct LivingVoiceButton: View {
     // MARK: Layers
 
     private func label(at time: TimeInterval) -> some View {
-        VStack(spacing: 0) {
-            Text(title)
-                .font(.system(role == .primary ? .body : .subheadline, weight: .heavy))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .foregroundStyle(wordStyle(at: time))
-            if let countdown {
-                Text(verbatim: "\(countdown) s")
-                    .font(.system(.caption2, design: .rounded, weight: .semibold).monospacedDigit())
-                    .foregroundStyle(textColor.opacity(0.74))
-                    .accessibilityHidden(true)
-            }
-        }
-        .padding(.horizontal, role == .primary ? 28 : 20)
+        Text(title)
+            .font(.system(role == .primary ? .body : .subheadline, weight: .heavy))
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .foregroundStyle(wordStyle(at: time))
+            .padding(.horizontal, role == .primary ? 28 : 20)
     }
 
     /// Solid word, or (while listening) a dimmed word with one bright band running over it.
@@ -134,22 +134,19 @@ struct LivingVoiceButton: View {
 
     private func orbCanvas(at time: TimeInterval) -> some View {
         let animating = state.animates(reduceMotion: reduceMotion)
-        let target = state.spreadTarget
-        if animating { orb.dynamics.step(at: time, level: level, listening: true, spreadTarget: target) }
+        if animating { orb.dynamics.step(at: time, level: level, listening: true) }
         let phase = animating ? orb.dynamics.phase : 0.8
         let energy = animating ? orb.dynamics.energy : OrbDynamics.stillEnergy
-        // Reduce Motion: no easing, the spread jumps to the newest value.
-        let p = animating ? orb.dynamics.spread : target
         let colors = hue.colors
         let baseAlpha = bodyIsDark ? 0.38 : 0.46
         return Canvas { context, size in
             for i in 0 ..< 5 {
                 let a = phase * (0.55 + 0.13 * Double(i)) + Double(i) * 2.1
-                let spread = (0.05 + 0.3 * energy) * (1 - p) + p * 0.48
+                let spread = 0.05 + 0.3 * energy
                 let center = CGPoint(x: size.width / 2 + cos(a) * size.width * spread,
                                      y: size.height / 2 + sin(a * 1.3) * size.height * 0.28)
-                let radius = size.height * (0.5 + 0.6 * energy) + p * size.width * 0.4
-                let alpha = baseAlpha * (0.7 + 0.3 * energy) + p * 0.1
+                let radius = size.height * (0.5 + 0.6 * energy)
+                let alpha = baseAlpha * (0.7 + 0.3 * energy)
                 let color = colors[i % colors.count]
                 let gradient = Gradient(stops: [
                     .init(color: color.opacity(alpha), location: 0),

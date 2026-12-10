@@ -17,11 +17,11 @@ import Testing
 @Suite("#253 quick game with kids: longer limits per age")
 @MainActor
 struct QuickGameKidsTests {
-    /// Every band with its silent limits: multiple choice, typed answer.
-    static let bands: [(FamilyBand, Int, Int)] = [
-        (.kids10to12, 8, 23),
-        (.kids7to9, 10, 30),
-        (.kids4to6, 15, 45),
+    /// Every band with its silent limit for the chosen 10 s (rig default).
+    static let bands: [(FamilyBand, Int)] = [
+        (.kids10to12, 15),
+        (.kids7to9, 20),
+        (.kids4to6, 30),
     ]
 
     private func makeRig(
@@ -53,18 +53,18 @@ struct QuickGameKidsTests {
         return (vm, network, clock)
     }
 
-    /// WHY: the founder's numbers, rounded up so a child never gets less
-    /// than the multiplier promises (5 s × 1.5 = 8 s, not 7).
-    @Test("the limits per band: pick 8 / 10 / 15 s, type 23 / 30 / 45 s; adults 5 / 15 s")
+    /// WHY: the chosen time times the band's factor, rounded up so a child
+    /// never gets less than the multiplier promises (5 s × 1.5 = 8 s, not 7).
+    @Test("the limits per band scale the chosen time: 1.5x, 2x, 3x; adults get it as chosen")
     func limitsPerBand() {
-        for (band, choice, typed) in Self.bands {
+        for (band, seconds) in Self.bands {
             let rig = makeRig(band: band, silent: true)
-            #expect(rig.vm.quickSeconds(QuizViewModel.quickChoiceDeadline) == choice, "\(band)")
-            #expect(rig.vm.quickSeconds(QuizViewModel.quickTypedDeadline) == typed, "\(band)")
+            #expect(rig.vm.quickSeconds(rig.vm.timedThinkingSeconds) == seconds, "\(band)")
         }
         let adults = makeRig(band: nil, silent: true)
-        #expect(adults.vm.quickSeconds(QuizViewModel.quickChoiceDeadline) == 5)
-        #expect(adults.vm.quickSeconds(QuizViewModel.quickTypedDeadline) == 15)
+        #expect(adults.vm.quickSeconds(adults.vm.timedThinkingSeconds) == 10)
+        #expect(adults.vm.quickSeconds(5) == 5)
+        #expect(makeRig(band: .kids10to12, silent: true).vm.quickSeconds(5) == 8, "rounded up, never down")
     }
 
     /// WHY: the change itself. Before it a family round ignored "Timed":
@@ -72,7 +72,7 @@ struct QuickGameKidsTests {
     /// shows the band's countdown and ends exactly at it, not at the adult 5 s.
     @Test("silent multiple choice: the band's countdown, and the question ends at it", arguments: [0, 1, 2])
     func silentChoiceDeadlinePerBand(index: Int) async {
-        let (band, seconds, _) = Self.bands[index]
+        let (band, seconds) = Self.bands[index]
         let rig = makeRig(band: band, silent: true, question: Question.previewMCQ)
         #expect(rig.vm.isQuickGame, "a family round on Timed is a quick game")
 

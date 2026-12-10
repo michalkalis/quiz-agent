@@ -12,7 +12,7 @@
 import SwiftUI
 
 nonisolated extension ComponentSample {
-    static var homeSetup: [ComponentSample] { tiles + homeButtons + chrome }
+    static var homeSetup: [ComponentSample] { tiles + timedSilent + homeButtons + chrome }
 
     /// A tile is half the screen wide on Home.
     private static let tileWidth: CGFloat = 170
@@ -34,6 +34,20 @@ nonisolated extension ComponentSample {
             ComponentSample("setupTile.timedOff") {
                 HomeSetupTile(imageName: "setup-timed", title: "Timed", status: "Take your time", isOn: false) {}
                     .frame(width: tileWidth)
+            },
+        ]
+    }
+
+    /// Founder 2026-12-10: Voice off + Timed on still shows the time row.
+    private static var timedSilent: [ComponentSample] {
+        [
+            ComponentSample("homeSetup.timedSilent") {
+                let vm = Fixtures.makeViewModel()
+                vm.settings.silentMode = true
+                vm.settings.quickGame = true
+                return HomeSetupSection(viewModel: vm, tilesTouched: .constant(true), openCategories: {})
+                    .padding(Theme.Hangs.Spacing.md)
+                    .frame(width: 390)
             },
         ]
     }

@@ -6,9 +6,10 @@
 //  pause. By voice, an answer window that ends without an answer times the
 //  question out: it counts as wrong, the right answer shows briefly and the
 //  next question comes, with no "Think more." and no Again / Skip sheet. A
-//  silent quick game gives 5 s for multiple choice and 15 s for a typed
-//  answer from the question's first frame, and a typed answer not sent yet
-//  goes out when the time runs out. (The keyboard that opened by itself is
+//  silent quick game gives the time the player chose on Home (founder
+//  2026-12-10; before: 5 s for multiple choice, 15 s for a typed answer) from
+//  the question's first frame, and a typed answer not sent yet goes out when
+//  the time runs out. (The keyboard that opened by itself is
 //  covered in SilentModeTests.)
 //
 
@@ -156,34 +157,40 @@ struct QuickGameDeadlineTests {
 
     // MARK: - Silent
 
-    /// WHY: 5 s for multiple choice, counted from the question's first frame
-    /// (no reading pause), with the countdown on screen.
-    @Test("silent: multiple choice has 5 s, then the question counts wrong")
+    /// The chosen time of the silent tests: neither the old 5 s / 15 s nor the voice think time.
+    private static let chosen = 20
+
+    /// WHY (founder 2026-12-10): a silent timed game runs on the seconds the
+    /// player chose on Home, counted from the question's first frame (no
+    /// reading pause), with the countdown on screen.
+    @Test("silent: multiple choice has the chosen time, then the question counts wrong")
     func silentChoiceDeadline() async {
         let rig = makeRig(silent: true, question: Question.previewMCQ)
+        rig.vm.settings.thinkingTime = Self.chosen
         rig.network.mockResponse = Self.response(.skipped)
 
         rig.vm.startRecordingOrTimer(afterSilentRead: true)
-        await pumpUntil({ rig.vm.answerWindowRemaining == 5 }, "no 5 s countdown on screen")
-        #expect(rig.vm.answerWindowTotal == 5, "the countdown's fill would drain against the voice think time")
+        await pumpUntil({ rig.vm.answerWindowRemaining == Self.chosen }, "no countdown of the chosen time on screen")
+        #expect(rig.vm.answerWindowTotal == Self.chosen, "the countdown's line would drain against another time")
 
-        await rig.clock.advance(by: .milliseconds(4999))
+        await rig.clock.advance(by: .milliseconds(Self.chosen * 1000 - 1))
         #expect(rig.network.submitTextInputCallCount == 0, "timed out early")
         await rig.clock.advance(by: .milliseconds(2))
 
         await expectTimedOut(rig, mode: .silent, kind: .mcq)
     }
 
-    /// WHY: 15 s for a typed answer, and an empty field is a timeout.
-    @Test("silent: a typed answer has 15 s; nothing typed counts wrong")
+    /// WHY: a typed answer gets the same chosen time, and an empty field is a timeout.
+    @Test("silent: a typed answer has the chosen time; nothing typed counts wrong")
     func silentTypedDeadlineEmpty() async {
         let rig = makeRig(silent: true)
+        rig.vm.settings.thinkingTime = Self.chosen
         rig.vm.startRecordingOrTimer(afterSilentRead: true)
-        await pumpUntil({ rig.vm.answerWindowRemaining == 15 }, "no 15 s countdown on screen")
-        #expect(rig.vm.answerWindowTotal == 15)
+        await pumpUntil({ rig.vm.answerWindowRemaining == Self.chosen }, "no countdown of the chosen time on screen")
+        #expect(rig.vm.answerWindowTotal == Self.chosen)
 
         rig.vm.beginTypingAnswer()
-        await rig.clock.advance(by: .milliseconds(14999))
+        await rig.clock.advance(by: .milliseconds(Self.chosen * 1000 - 1))
         #expect(rig.network.submitTextInputCallCount == 0, "timed out early, or typing held a clock that must run")
         await rig.clock.advance(by: .milliseconds(2))
 
@@ -192,15 +199,16 @@ struct QuickGameDeadlineTests {
 
     /// WHY: the player typed but did not send; what they typed is their
     /// answer (as the game together does, #249.3).
-    @Test("silent: what is typed but not sent goes out when the 15 s run out")
+    @Test("silent: what is typed but not sent goes out when the chosen time runs out")
     func silentTypedDeadlineSendsDraft() async {
         let rig = makeRig(silent: true)
+        rig.vm.settings.thinkingTime = Self.chosen
         rig.network.mockResponse = Self.response(.incorrect)
         rig.vm.startRecordingOrTimer(afterSilentRead: true)
         rig.vm.beginTypingAnswer()
         rig.vm.noteTypedDraft("  Pari ")
 
-        await rig.clock.advance(by: .seconds(15))
+        await rig.clock.advance(by: .seconds(Self.chosen))
 
         await pumpUntil({ rig.network.submitTextInputCallCount == 1 }, "the typed answer never went out")
         #expect(rig.network.capturedTextInputInput == "Pari")

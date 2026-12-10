@@ -3,7 +3,6 @@
 SCIENCE & NATURE
 Repeat
 Which statement about how the human body grows is correct?
-27 s
 A
 Hair on the head grows roughly 1.25 centimetres every month, a little faster in summer
 B
@@ -22,7 +21,6 @@ question.category
 question.repeat
 question.replay
 question.text
-question.countdown
 mcq.option.a
 mcq.option.b
 mcq.option.c

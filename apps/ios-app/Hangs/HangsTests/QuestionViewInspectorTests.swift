@@ -132,6 +132,7 @@ struct QuestionViewMCQOptionVisibilityTests {
         vm.currentSession = Fixtures.makeActiveSession()
         vm.currentQuestion = Question.previewMCQLong
         vm.quizState = .askingQuestion
+        vm.settings.quickGame = true // the answer-time line belongs to a timed game
         vm.settings.thinkingTime = 30
         vm.thinkingTimeCountdown = 12 // the think countdown is still running
         return (vm, network)
@@ -174,7 +175,7 @@ struct QuestionViewMCQOptionVisibilityTests {
             // The think state counts the running window down (12 s left in the
             // fixture's think window)…
             let line = try tree.find(viewWithAccessibilityIdentifier: "question.countdown")
-            #expect(try line.text().string() == "12 s")
+            #expect(try line.accessibilityLabel().string() == "12 seconds left")
             // …and never claims a live mic during the think phase.
             #expect(throws: (any Error).self) {
                 _ = try tree.find(text: "Listening…")
@@ -183,6 +184,7 @@ struct QuestionViewMCQOptionVisibilityTests {
 
         vm.quizState = .recording
         vm.thinkingTimeCountdown = 0
+        vm.recordingCountdown = 9
         let recording = QuestionView(viewModel: vm)
         try await ViewHosting.host(recording) {
             let tree = try recording.inspect()
@@ -190,9 +192,8 @@ struct QuestionViewMCQOptionVisibilityTests {
                 try tree.find(text: "Listening…")
             }
             #expect(throws: (any Error).self) { _ = try tree.find(text: "Think") }
-            #expect(throws: (any Error).self, "the line gives way to the button") {
-                _ = try tree.find(viewWithAccessibilityIdentifier: "question.countdown")
-            }
+            let recordingLine = try tree.find(viewWithAccessibilityIdentifier: "question.countdown")
+            #expect(try recordingLine.accessibilityLabel().string() == "9 seconds left", "the line stays on the card while the mic is open")
             // #173: the mute is a toolbar control now — the on-screen strip that
             // used to carry it is gone from both phases.
             #expect(throws: (any Error).self) {

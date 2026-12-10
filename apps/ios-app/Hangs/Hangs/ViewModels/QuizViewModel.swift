@@ -453,12 +453,34 @@ final class QuizViewModel: ObservableObject {
         return quizTimersController.shownThinkingSeconds
     }
 
-    /// The window `answerWindowRemaining` drains from — the Record/Stop button's
-    /// fill fraction. 0 means "no countdown is running" (fill hidden).
+    /// The window `answerWindowRemaining` drains from — the line on the question
+    /// card. 0 means "no countdown is running" (line hidden).
     var answerWindowTotal: Int {
         if quizState == .recording { return quizTimersController.recordingCountdownTotal }
         if answerWindowRemaining > 0 { return quizTimersController.deadlineWindowTotal ?? thinkWindowSeconds }
         return 0
+    }
+
+    /// The answer time stands still: the quiz is paused, or the player types
+    /// against a held window (a quick game's clock runs on while typing).
+    var isAnswerWindowFrozen: Bool {
+        quizState == .askingQuestion && (isPaused || quizTimersController.isHeldForTyping)
+    }
+
+    /// Founder 2026-12-10, "time belongs to the question": the line on the
+    /// bottom edge of the solo question card shows while an answer window runs.
+    /// Only a timed game has one: an untimed game shows no line even if an
+    /// internal window runs. The one switch for it, so every solo mode (voice, typing, silent,
+    /// multiple choice) shows the same thing.
+    var showsAnswerTimeLine: Bool {
+        isQuickGame && answerWindowRemaining > 0 && answerWindowTotal > 0
+    }
+
+    /// The card keeps the line's slot while a window is set, even before it
+    /// starts (the question is still read), so the question text does not
+    /// jump when the line appears.
+    var reservesAnswerTimeLine: Bool {
+        isQuickGame && (showsAnswerTimeLine || thinkWindowSeconds > 0)
     }
 
     /// #240: the pause is the modal's own (`holdQuestionForModal`: Settings,

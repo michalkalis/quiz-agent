@@ -82,3 +82,11 @@ Animácie sa dajú spraviť nástrojmi od Apple, bez cudzej knižnice (rešerš 
 - Bez pásu nesmie ostať hráč bez vysvetlenia, keď povely nejdú (vypnuté, zakázaný mikrofón, vyčerpaný limit hlasu).
 - V hluku sa môže stať, že appka ticho nespozná; poistkou je ťuknutie na „Počúvam“ a časový limit.
 - Zoznam miest, ktoré sa pri prestavbe nesmú rozbiť: [`docs/design/redesign-194-critical-spots.md`](../design/redesign-194-critical-spots.md).
+
+## Founder decisions 2026-12-10 after beta 97
+
+Po testovaní bety 1.4 (build 97) a výbere zo živých návrhov:
+
+1. **„Čas patrí otázke.“** Odpočet odpovede už nie je na tlačidle Odpovedz. Je to tenká čiara na spodnom okraji karty s otázkou, ktorá sa zmenšuje sprava doľava (plná na začiatku času na odpoveď, prázdna pri nule), v každej hre pre jedného (hlas, písanie, tichý kvíz, výber z možností). Tlačidlá ukazujú len hlas, bez čísla a bez výplne. Nahrádza „N s“ pod slovom na živom tlačidle aj tichý riadok `QuestionCountdownLine`. Bez času (bez bežiaceho okna) čiara nie je; pauza ju zastaví; Znížený pohyb: čiara sa stále skracuje, ale po sekundách. VoiceOver číta zostávajúce sekundy z čiary, sekundy sa neoznamujú. Multiplayer (`QuestionListenBar`) sa nemení.
+2. **Rozpoznanie povelu = len krátke potvrdenie pri zhode.** Postupné vypĺňanie smerom k prahu povelu (stav „recognizing“) je preč z tlačidiel v kvíze aj zo Štartu na Úvode. Pri zhode sa tlačidlo povelu na ≤ 250 ms zaleje mätovou a vráti sa (stav „recognized“). `ListenBar` s `heard:` na potvrdení a konci kola ostáva.
+3. **Riadok s časom vždy pri „Na čas“.** Zapnutie „Na čas“ na Úvode vždy vysunie riadok s nastavením času, aj pri vypnutom hlase; tichá hra na čas beží na zvolených sekundách (predtým pevných 5 s výber / 15 s písanie). Podnadpis dlaždice ukazuje „N s na otázku“ aj pri tichej hre; text „Short time per question“ sa už nepoužíva a je zo súboru textov odstránený.

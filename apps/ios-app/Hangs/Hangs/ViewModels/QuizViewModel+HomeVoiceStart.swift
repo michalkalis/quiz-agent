@@ -58,14 +58,12 @@ extension QuizViewModel {
         return started
     }
 
-    /// The living Start button's look: the orb while Home listens, spreading
-    /// as the word is recognised, then the mint flash.
+    /// The living Start button's look: the orb while Home listens, then the
+    /// short mint flash once the word matched.
     var homeStartLivingState: LivingVoiceButtonState {
         guard voiceCommandCoordinator.currentCommandScreen == .home,
               voiceCommandCoordinator.commandCapturePhase == .listening else { return .idle }
-        if let heard = commandHeard, heard.command == .start {
-            return heard.hasFired ? .recognized : .recognizing(progress: heard.certainty)
-        }
+        if let heard = commandHeard, heard.command == .start, heard.hasFired { return .recognized }
         return .listening
     }
 

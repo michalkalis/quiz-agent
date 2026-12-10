@@ -14,8 +14,9 @@
 //  pause. By voice, the think window and the answer window are the time: an
 //  answer window that ends without an answer times the question out, with no
 //  "Think more." and no Again / Skip sheet. In a silent quiz the question has
-//  5 s (multiple choice) or 15 s (typed) from its first frame; a typed answer
-//  that is not sent yet goes out when the time runs out. A question whose
+//  the chosen time (founder 2026-12-10; first 5 s multiple choice, 15 s typed)
+//  from its first frame; a typed answer that is not sent yet goes out when the
+//  time runs out. A question whose
 //  time ran out is the same skip request, counted as a wrong answer, with the
 //  right answer in the note.
 //
@@ -25,11 +26,6 @@ import Foundation
 extension QuizViewModel {
     /// How long the "Skipped, correct: X" note stays on the next question.
     static let quickSkipNoteDuration: Duration = .seconds(4)
-
-    /// #253.1: a silent quick game's time for a multiple-choice question.
-    static let quickChoiceDeadline = 5
-    /// #253.1: a silent quick game's time for a typed answer.
-    static let quickTypedDeadline = 15
 
     /// The quick game is on for this round. A family round (#236) plays it
     /// too since founder 2026-12-02, with more time (`quickTimeScale`). The
@@ -109,10 +105,11 @@ extension QuizViewModel {
 
     // MARK: - The deadline (#253.1)
 
-    /// A silent quiz's question window: only the quick game has one.
+    /// A silent quiz's question window: only the quick game has one, and it is
+    /// the time the player chose on Home (`timedThinkingSeconds`), scaled for kids.
     func startQuickSilentDeadline(resumingAt heldSeconds: Int = 0) {
-        guard isQuickGame, let question = currentQuestion else { return }
-        let seconds = quickSeconds(question.isMultipleChoice ? Self.quickChoiceDeadline : Self.quickTypedDeadline)
+        guard isQuickGame, currentQuestion != nil else { return }
+        let seconds = quickSeconds(timedThinkingSeconds)
         quizTimersController.startThinkingTimeCountdown(resumingAt: heldSeconds, quickDeadline: seconds)
     }
 

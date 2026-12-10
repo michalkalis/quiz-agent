@@ -244,22 +244,19 @@ struct HomeVoiceStartTests {
         }
     }
 
-    // WHY: while the word is being recognised the orb spreads over the button.
-    @Test("Words that resemble 'start' spread the orb; an unrelated sentence does not")
-    func spreads() async {
+    // WHY (founder 2026-12-10): no fill while the word is recognised; the
+    // button confirms once the word matched.
+    @Test("Words that resemble 'start' fill nothing; the matched word confirms")
+    func confirmsOnlyAtTheMatch() async {
         let rig = Rig()
         await rig.showHome()
         let coordinator = rig.vm.voiceCommandCoordinator
 
-        await coordinator.handleCommandTranscript(CommandTranscript(text: "what is the weather", isFinal: false))
-        #expect(rig.vm.homeStartLivingState == .listening)
-
         await coordinator.handleCommandTranscript(CommandTranscript(text: "star", isFinal: false))
-        if case let .recognizing(progress) = rig.vm.homeStartLivingState {
-            #expect(progress > 0 && progress < 1)
-        } else {
-            Issue.record("a near 'start' did not show the recognising state: \(rig.vm.homeStartLivingState)")
-        }
+        #expect(rig.vm.homeStartLivingState == .listening, "a near 'start' changed the button")
+
+        coordinator.showCommandFired(.start, on: .home)
+        #expect(rig.vm.homeStartLivingState == .recognized)
     }
 
     @Test("Said in a sentence it does not start the quiz")

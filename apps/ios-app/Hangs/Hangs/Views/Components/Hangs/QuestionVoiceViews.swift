@@ -4,8 +4,9 @@
 //
 //  #257.2: the small pieces the quiz screen draws now that the hint bar is
 //  gone: the pink "Listening…" button (tap = end the recording), the calm line
-//  for the states a player must know (`QuestionVoiceNote`), and the low
-//  progress line that replaced the bar's "Processing…".
+//  for the states a player must know (`QuestionVoiceNote`), the low progress
+//  line that replaced the bar's "Processing…", and the answer-time line on the
+//  question card.
 //
 
 import SwiftUI
@@ -16,7 +17,6 @@ import SwiftUI
 /// Observes the level itself, so only this button redraws at the meter's rate.
 struct ListeningAnswerButton: View {
     @ObservedObject var level: RecordingInputLevel
-    var countdown: Int?
     var height: CGFloat = 56
     let action: () -> Void
 
@@ -29,7 +29,6 @@ struct ListeningAnswerButton: View {
             state: .listening,
             level: level.level,
             height: height,
-            countdown: countdown,
             action: action
         )
     }
@@ -137,18 +136,75 @@ struct QuestionProgressLine: View {
     }
 }
 
-/// The answer time as a quiet number, where there is no Answer button to carry
-/// it: typing, a silent quiz, and multiple choice.
+/// Founder 2026-12-10, "time belongs to the question": the answer time as a thin
+/// line on the bottom edge of the question card. It is full when the window
+/// starts and drains right to left to empty at zero; the seconds stand beside
+/// it. Drawn in the card's own text colour, so it reads on every category card.
+/// The same line serves typing, a silent quiz and multiple choice.
 struct QuestionCountdownLine: View {
     let seconds: Int
+    let total: Int
+    /// Paused, or held for typing: the line stands still.
+    var isFrozen = false
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// False for the first frame of a window, so it is drawn full before it drains.
+    @State private var drains = false
+
+    /// What the line shows and how it moves, for the current second.
+    struct Model: Equatable {
+        let seconds: Int
+        let total: Int
+        var isFrozen = false
+        var reduceMotion = false
+
+        /// Share of the window left as the second begins: 1 = full, 0 = empty.
+        /// nil = no window (an untimed game), no line.
+        var restFraction: Double? {
+            guard total > 0 else { return nil }
+            return min(1, max(0, Double(seconds) / Double(total)))
+        }
+
+        /// Where the line is heading during this second: the next whole second
+        /// (so it keeps draining between the once-a-second ticks), or where it
+        /// stands when paused. Reduce Motion steps once a second instead.
+        var targetFraction: Double? {
+            guard let rest = restFraction else { return nil }
+            if isFrozen || reduceMotion { return rest }
+            return min(1, max(0, Double(seconds - 1) / Double(total)))
+        }
+
+        /// A linear second, so the drain is steady; none when it must stand or step.
+        var animation: Animation? {
+            isFrozen || reduceMotion ? nil : .linear(duration: 1)
+        }
+    }
+
+    private var model: Model {
+        Model(seconds: seconds, total: total, isFrozen: isFrozen, reduceMotion: reduceMotion)
+    }
 
     var body: some View {
-        Text(verbatim: "\(seconds) s")
-            .font(.hangsMono(QuestionVoiceMetrics.countdownSize, weight: .semibold).monospacedDigit())
-            .foregroundStyle(Theme.Hangs.Colors.muted)
-            .frame(maxWidth: .infinity)
-            .accessibilityLabel(Text("\(seconds) seconds left"))
-            .accessibilityIdentifier("question.countdown")
+        HStack(spacing: QuestionVoiceMetrics.lineGap) {
+            GeometryReader { geo in
+                let shown = drains ? model.targetFraction ?? 0 : model.restFraction ?? 0
+                ZStack(alignment: .leading) {
+                    Capsule().fill(.foreground.opacity(QuestionVoiceMetrics.trackOpacity))
+                    Capsule().fill(.foreground)
+                        .frame(width: geo.size.width * shown)
+                }
+                .animation(model.animation, value: shown)
+            }
+            .frame(height: QuestionVoiceMetrics.lineHeight)
+            Text(verbatim: "\(seconds) s")
+                .font(.system(.footnote, weight: .semibold).monospacedDigit())
+                .frame(minWidth: QuestionVoiceMetrics.secondsWidth, alignment: .trailing)
+        }
+        .onAppear { drains = true }
+        // Accessible equivalent of the line: the remaining seconds, read on focus, never announced each second.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(seconds) seconds left"))
+        .accessibilityIdentifier("question.countdown")
     }
 }
 
@@ -156,5 +212,9 @@ struct QuestionCountdownLine: View {
 private enum QuestionVoiceMetrics {
     static let captionSize: CGFloat = 12
     static let noticeSize: CGFloat = 14
-    static let countdownSize: CGFloat = 13
+    /// The answer-time line on the question card (approved mockup, 2026-12-10).
+    static let lineHeight: CGFloat = 5
+    static let lineGap: CGFloat = 10
+    static let secondsWidth: CGFloat = 30
+    static let trackOpacity = 0.22
 }

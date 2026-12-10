@@ -95,15 +95,22 @@ async def test_a_kids_room_is_refused_when_family_mode_is_off(game, monkeypatch)
     assert r.status_code == 403 and r.json()["detail"] == "Family mode is not available"
 
 
-async def test_a_kids_room_outside_the_app_store_needs_the_testflight_header(game, monkeypatch):  # noqa: F811
+async def test_a_kids_room_outside_the_app_store_needs_the_testflight_header(
+    game, monkeypatch
+):  # noqa: F811
     """Production has the App Store switch off: the beta app must say who it is.
 
     The fixture turns the App Store switch on, which hid that the room call
     never sent `X-Build-Channel` (every beta kids room got a 403).
     """
-    _switches(monkeypatch, family_mode_enabled=True, family_mode_enabled_app_store=False)
+    _switches(
+        monkeypatch, family_mode_enabled=True, family_mode_enabled_app_store=False
+    )
     refused = await _kids_room(game)
-    assert refused.status_code == 403 and refused.json()["detail"] == "Family mode is not available"
+    assert (
+        refused.status_code == 403
+        and refused.json()["detail"] == "Family mode is not available"
+    )
     allowed = await _kids_room(game, channel="testflight")
     assert allowed.status_code == 200, allowed.text
 

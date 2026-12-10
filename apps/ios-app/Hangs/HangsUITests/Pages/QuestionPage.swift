@@ -29,6 +29,12 @@ struct QuestionPage {
         app.buttons["question.skip"]
     }
 
+    /// The quick game's "Skipped, correct: X" note over the next question
+    /// (a button for VoiceOver, so queried across element types).
+    var quickSkipNote: XCUIElement {
+        app.descendants(matching: .any)["question.quickSkipNote"]
+    }
+
     /// Hidden state probe (DEBUG only). Returns the current QuizState case name.
     var stateLabel: XCUIElement {
         app.staticTexts["question.state"]

@@ -36,6 +36,11 @@
         var stateError: Error?
         var revealMode: RoomState.RevealMode = .question
         var thinkingSeconds = 30
+        /// What every poll reports as answer time left. The app counts it down
+        /// on the wall clock, but this mock never closes a round when it runs
+        /// out (the real server does, on the next request): a scenario that
+        /// spends long on the question must ask for a longer window.
+        var answerWindowMs = 20000
         var readsAloud = true
         /// #224: more guests already in the lobby (a full room fits one screen).
         var extraGuests: [String] = []
@@ -422,7 +427,7 @@
                 number: index + 1,
                 questionText: item.question.question,
                 phase: phase,
-                remainingMs: phase == .answering ? 20000 : (phase == .revealed ? 0 : nil),
+                remainingMs: phase == .answering ? answerWindowMs : (phase == .revealed ? 0 : nil),
                 answered: Array(roundAnswers.keys).sorted(),
                 yourAnswer: roundAnswers[Self.youId],
                 correctAnswer: revealed ? item.correctAnswer : nil,

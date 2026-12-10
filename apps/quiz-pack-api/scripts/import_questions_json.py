@@ -156,6 +156,34 @@ def _gate_options(args: argparse.Namespace) -> dict | None:
     return {"subscription_factcheck": True, "paid_sample": args.paid_sample}
 
 
+def add_factcheck_args(parser: argparse.ArgumentParser) -> None:
+    """``--factcheck`` / ``--paid-sample``; shared with ``regate_unchecked_pending``."""
+    parser.add_argument("--factcheck", default="paid", choices=("paid", SUBSCRIPTION),
+                        help="Who approves gates-v2 candidates. 'paid' (default): "
+                             "gpt-5-mini + web inside the monthly cap. 'subscription' "
+                             "(stock imports, founder 2026-12-09): Opus on the Claude "
+                             "subscription approves, gpt-5-mini spot-checks a sample.")
+    parser.add_argument("--paid-sample", type=float,
+                        help="Share of Opus passes also checked by gpt-5-mini, 0..1 "
+                             f"(default {DEFAULT_PAID_SAMPLE}; only with "
+                             "--factcheck subscription).")
+
+
+def check_factcheck_args(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
+    """Validate the fact-check choice; exits through ``parser.error``."""
+    if args.factcheck == SUBSCRIPTION:
+        if args.paid_sample is None:
+            args.paid_sample = DEFAULT_PAID_SAMPLE
+        if not 0.0 <= args.paid_sample <= 1.0:
+            parser.error("--paid-sample must be between 0 and 1")
+        try:  # Opus must run on the subscription, never on billed API auth
+            ensure_subscription_login()
+        except RuntimeError as exc:
+            parser.error(str(exc))
+    elif args.paid_sample is not None:
+        parser.error("--paid-sample needs --factcheck subscription")
+
+
 def _print_review_status_split(result: ImportResult) -> None:
     """Show the approved/pending split and the top reasons rows stayed pending.
 
@@ -193,15 +221,7 @@ def main() -> int:
                              "stamp. Any other value forces every row.")
     parser.add_argument("--batch-size", type=int, default=100,
                         help="OpenAI embedding batch size (default 100).")
-    parser.add_argument("--factcheck", default="paid", choices=("paid", SUBSCRIPTION),
-                        help="Who approves gates-v2 candidates. 'paid' (default): "
-                             "gpt-5-mini + web inside the monthly cap. 'subscription' "
-                             "(stock imports, founder 2026-12-09): Opus on the Claude "
-                             "subscription approves, gpt-5-mini spot-checks a sample.")
-    parser.add_argument("--paid-sample", type=float,
-                        help="Share of Opus passes also checked by gpt-5-mini, 0..1 "
-                             f"(default {DEFAULT_PAID_SAMPLE}; only with "
-                             "--factcheck subscription).")
+    add_factcheck_args(parser)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true",
                       help="Print counts; perform no writes (default).")
@@ -209,17 +229,7 @@ def main() -> int:
     args = parser.parse_args()
     if not args.dry_run and not args.execute:
         args.dry_run = True
-    if args.factcheck == SUBSCRIPTION:
-        if args.paid_sample is None:
-            args.paid_sample = DEFAULT_PAID_SAMPLE
-        if not 0.0 <= args.paid_sample <= 1.0:
-            parser.error("--paid-sample must be between 0 and 1")
-        try:  # Opus must run on the subscription, never on billed API auth
-            ensure_subscription_login()
-        except RuntimeError as exc:
-            parser.error(str(exc))
-    elif args.paid_sample is not None:
-        parser.error("--paid-sample needs --factcheck subscription")
+    check_factcheck_args(parser, args)
     return asyncio.run(_run(args))
 
 

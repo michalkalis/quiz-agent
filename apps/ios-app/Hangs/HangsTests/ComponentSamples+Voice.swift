@@ -12,23 +12,55 @@ import SwiftUI
 
 nonisolated extension ComponentSample {
     static var voiceButtons: [ComponentSample] {
-        let states: [(String, LivingVoiceButtonState)] = [
-            ("idle", .idle), ("listening", .listening), ("recognizing", .recognizing(progress: 0.5)),
-            ("recognized", .recognized), ("disabled", .disabled),
+        // Spelled out one by one: the design catalog reads the ids from the source text.
+        [
+            ComponentSample("voiceButton.idle") { voiceRows(.idle) }, // renders LivingVoiceButton
+            ComponentSample("voiceButton.listening") { voiceRows(.listening) }, // renders LivingVoiceButton
+            ComponentSample("voiceButton.recognizing") { voiceRows(.recognizing(progress: 0.5)) }, // renders LivingVoiceButton
+            ComponentSample("voiceButton.recognized") { voiceRows(.recognized) }, // renders LivingVoiceButton
+            ComponentSample("voiceButton.disabled") { voiceRows(.disabled) }, // renders LivingVoiceButton
         ]
-        return states.map { name, state in
-            ComponentSample("voiceButton.\(name)") {
-                VStack(spacing: 10) {
-                    HStack(spacing: 10) {
-                        LivingVoiceButton(title: "Answer", role: .primary, hue: .green, state: state, level: 0.6, forceStill: true) {}
-                        LivingVoiceButton(title: "Next", role: .secondary, hue: .blue, state: state, level: 0.6, forceStill: true) {}
-                        LivingVoiceButton(title: "Repeat", role: .secondary, hue: .violet, state: state, level: 0.6, forceStill: true) {}
-                    }
-                    HangsCard {
-                        LivingVoiceButton(title: "Next", role: .secondary, hue: .blue, state: state, level: 0.6, onCard: true, forceStill: true) {}
-                    }
-                }
+    }
+
+    private static func voiceRows(_ state: LivingVoiceButtonState) -> some View {
+        VStack(spacing: 10) {
+            HStack(spacing: 10) {
+                LivingVoiceButton(title: "Answer", role: .primary, hue: .green, state: state, level: 0.6, forceStill: true) {}
+                LivingVoiceButton(title: "Next", role: .secondary, hue: .blue, state: state, level: 0.6, forceStill: true) {}
+                LivingVoiceButton(title: "Repeat", role: .secondary, hue: .violet, state: state, level: 0.6, forceStill: true) {}
+            }
+            HangsCard {
+                LivingVoiceButton(title: "Next", role: .secondary, hue: .blue, state: state, level: 0.6, onCard: true, forceStill: true) {}
             }
         }
+    }
+
+    /// Every tint while listening, one still frame each: green, blue, violet, and the pink of the open mic.
+    static var voiceTints: [ComponentSample] {
+        [
+            ComponentSample("voiceButton.tints") {
+                VStack(spacing: 10) {
+                    LivingVoiceButton(title: "Answer", role: .primary, hue: .green, state: .listening, level: 0.6, forceStill: true) {}
+                    LivingVoiceButton(title: "Next", role: .primary, hue: .blue, state: .listening, level: 0.6, forceStill: true) {}
+                    LivingVoiceButton(title: "Repeat", role: .primary, hue: .violet, state: .listening, level: 0.6, forceStill: true) {}
+                    LivingVoiceButton(title: "Listening…", role: .primary, hue: .pink, state: .listening, level: 0.6, forceStill: true) {}
+                }
+            },
+        ]
+    }
+
+    /// The quiet lines of the solo question screen (#257.2). `QuestionProgressLine` is an
+    /// indeterminate ProgressView and `ListeningAnswerButton` follows the live mic: no frame
+    /// of them is the same twice, so they have a guide row and no snapshot.
+    static var voiceLines: [ComponentSample] {
+        [
+            ComponentSample("voiceNoteLine.commandsOff") { QuestionVoiceNoteLine(note: .commandsOff, onTurnOn: {}, onOpenSettings: {}) },
+            ComponentSample("voiceNoteLine.speechOff") { QuestionVoiceNoteLine(note: .speechOff, onTurnOn: {}, onOpenSettings: {}) },
+            ComponentSample("voiceNoteLine.micOff") { QuestionVoiceNoteLine(note: .micOff, onTurnOn: {}, onOpenSettings: {}) },
+            ComponentSample("voiceNoteLine.didNotCatch") { QuestionVoiceNoteLine(note: .didNotCatch, onTurnOn: {}, onOpenSettings: {}) },
+            ComponentSample("voiceNoteLine.spelling") { QuestionVoiceNoteLine(note: .spelling, onTurnOn: {}, onOpenSettings: {}) },
+            ComponentSample("countdownLine.default") { QuestionCountdownLine(seconds: 27) },
+            ComponentSample("countdownLine.lastSeconds") { QuestionCountdownLine(seconds: 3) },
+        ]
     }
 }

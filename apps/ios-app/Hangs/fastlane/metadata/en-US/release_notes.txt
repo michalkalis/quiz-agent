@@ -1,8 +1,4 @@
-New Home: choose how you play right there. Turn voice on or off and decide whether you play against the clock.
-With voice on, say "Start" and the quiz begins.
-The buttons in the quiz show what Trubbo hears. They fill up as it recognises your command.
-Multiplayer has moved to Home, next to Start.
-Something wrong with a question? Report it right from the quiz. If Trubbo did not accept your correct answer, say so in the report and take the point.
-The result now shows "Verified" with the source.
-Order your own pack straight from a multiplayer game and start playing while it is still being made.
-Plus lots of small fixes.
+Trubbo is simpler to play.
+New Home: choose how you play and tap Start. With voice on, just say "Start".
+Playing together is now on Home, next to Start.
+Something wrong with a question? Report it right from the quiz.

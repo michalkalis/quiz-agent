@@ -78,6 +78,21 @@
             } else {
                 network.mockTextInputResponse = QuizResponse.previewAnswerCorrect
             }
+            // RS-57: the question after an answer or skip is multiple choice, so
+            // the quick-game note can be seen over answer tiles.
+            if CommandLine.arguments.contains("--ui-test-mcq-after-answer"),
+               let answer = network.mockTextInputResponse
+            {
+                network.mockTextInputResponse = QuizResponse(
+                    success: answer.success,
+                    message: answer.message,
+                    session: answer.session,
+                    currentQuestion: Question.previewMCQ,
+                    evaluation: answer.evaluation,
+                    feedbackReceived: answer.feedbackReceived,
+                    audio: answer.audio
+                )
+            }
 
             SharedQuizFixtures.configure(network)
             FamilyModeFixtures.configure(network)

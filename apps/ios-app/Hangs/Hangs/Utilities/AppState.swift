@@ -35,7 +35,15 @@ final class AppState: ObservableObject {
     private(set) lazy var questionReportOutbox: QuestionReportOutbox = {
         #if DEBUG
             if UITestSupport.isUITesting {
-                return QuestionReportOutbox(network: networkService, defaults: UITestSupport.roomSettingsDefaults)
+                // The thank-you fades after 2.5 s on the wall clock; a busy CI runner
+                // can need longer than that just to look for it. Report scenarios
+                // keep it up for the whole test instead.
+                let noticeStays = CommandLine.arguments.contains("--ui-test-report-notice-stays")
+                return QuestionReportOutbox(
+                    network: networkService,
+                    defaults: UITestSupport.roomSettingsDefaults,
+                    noticeDuration: noticeStays ? .seconds(600) : QuestionReportNotice.duration
+                )
             }
         #endif
         return QuestionReportOutbox(network: networkService)

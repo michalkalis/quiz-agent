@@ -5,6 +5,8 @@ Listens for commands
 setup-timed
 Timed
 No countdown
+Daily challenge · done
+4/5
 Category
 All Categories
 Category
@@ -23,8 +25,6 @@ Random
 Difficulty
 Volume
 All quiz settings
-Daily challenge · done
-4/5
 Profile
 trubbo
 Settings
@@ -32,13 +32,13 @@ Start
 # identifiers
 home.tile.voice
 home.tile.timed
+home.daily.open
+home.daily.score
 home-categories-menu
 home.difficulty
 home.difficulty
 home.volume
 home.allSettings
-home.daily.open
-home.daily.score
 home.profile
 home.settings
 home.startQuiz

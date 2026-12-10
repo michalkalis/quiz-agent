@@ -87,9 +87,21 @@ struct HomeNearbyNotice: View {
     private struct Notice: View {
         @ObservedObject var room: RoomViewModel
         let open: () -> Void
+        @Environment(\.accessibilityReduceMotion) private var reduceMotion
+        /// What is drawn. It follows the search through `withAnimation`: the
+        /// notice comes and goes in the bar under the buttons, so only a change
+        /// made inside an animation moves Start and the scroll inset with it.
+        @State private var shownCount: Int?
 
         var body: some View {
-            if let line = HomeNearbyNotice.line(nearbyCount: room.nearby.count) {
+            Group { noticeBody }
+                .onChange(of: room.nearby.count, initial: true) { _, count in
+                    withAnimation(reduceMotion || shownCount == nil ? nil : .snappy(duration: 0.4)) { shownCount = count }
+                }
+        }
+
+        @ViewBuilder private var noticeBody: some View {
+            if let line = HomeNearbyNotice.line(nearbyCount: shownCount ?? room.nearby.count) {
                 Button(action: open) {
                     HStack(spacing: Theme.Hangs.Spacing.sm) {
                         Text(line)
@@ -114,7 +126,7 @@ struct HomeNearbyNotice: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("home.nearbyNotice")
-                .transition(.opacity)
+                .transition(reduceMotion ? .identity : .opacity)
             }
         }
     }

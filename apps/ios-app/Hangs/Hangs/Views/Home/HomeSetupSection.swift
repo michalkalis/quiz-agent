@@ -13,11 +13,13 @@
 
 import SwiftUI
 
-struct HomeSetupSection: View {
+struct HomeSetupSection<AboveCard: View>: View {
     @ObservedObject var viewModel: QuizViewModel
     /// The player has touched a tile once: the attention animation stays off.
     @Binding var tilesTouched: Bool
     let openCategories: () -> Void
+    /// What sits between the tiles and the settings card (the daily challenge).
+    private let aboveCard: AboveCard
 
     /// #257.4: the permission flow behind the Voice tile.
     @ObservedObject var voicePermission: HomeVoicePermission
@@ -28,7 +30,14 @@ struct HomeSetupSection: View {
     @State var showsAllSettings: Bool
 
     /// `startsExpanded`: "All quiz settings" opens with the screen (tests and previews).
-    init(viewModel: QuizViewModel, tilesTouched: Binding<Bool>, openCategories: @escaping () -> Void, startsExpanded: Bool = false) {
+    init(
+        viewModel: QuizViewModel,
+        tilesTouched: Binding<Bool>,
+        openCategories: @escaping () -> Void,
+        startsExpanded: Bool = false,
+        @ViewBuilder aboveCard: () -> AboveCard
+    ) {
+        self.aboveCard = aboveCard()
         self.viewModel = viewModel
         _voicePermission = ObservedObject(wrappedValue: viewModel.homeVoicePermission)
         _tilesTouched = tilesTouched
@@ -40,6 +49,7 @@ struct HomeSetupSection: View {
         VStack(spacing: Theme.Hangs.Spacing.sm) {
             tiles
             voiceNotice
+            aboveCard
             HangsCard {
                 VStack(spacing: 0) {
                     if viewModel.isFamilyModeAvailable {
@@ -241,5 +251,14 @@ struct HomeSetupSection: View {
 
     static func secondsDisplay(_ seconds: Int) -> String {
         String(localized: "\(seconds)s", bundle: .interface, locale: .interface, comment: "Seconds value in session settings, e.g. 10s")
+    }
+}
+
+extension HomeSetupSection where AboveCard == EmptyView {
+    init(viewModel: QuizViewModel, tilesTouched: Binding<Bool>, openCategories: @escaping () -> Void, startsExpanded: Bool = false) {
+        self.init(
+            viewModel: viewModel, tilesTouched: tilesTouched, openCategories: openCategories,
+            startsExpanded: startsExpanded, aboveCard: { EmptyView() }
+        )
     }
 }

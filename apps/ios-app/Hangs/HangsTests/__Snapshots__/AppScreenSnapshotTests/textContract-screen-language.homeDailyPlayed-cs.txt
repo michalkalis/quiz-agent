@@ -5,6 +5,8 @@ Poslouchá povely
 setup-timed
 Na čas
 Bez odpočtu
+Denní výzva · hotovo
+4/5
 Kategorie
 All Categories
 Kategorie
@@ -23,8 +25,6 @@ Random
 Obtížnost
 Hlasitost
 Všechna nastavení kvízu
-Denní výzva · hotovo
-4/5
 Profil
 trubbo
 Nastavení
@@ -32,13 +32,13 @@ Start
 # identifiers
 home.tile.voice
 home.tile.timed
+home.daily.open
+home.daily.score
 home-categories-menu
 home.difficulty
 home.difficulty
 home.volume
 home.allSettings
-home.daily.open
-home.daily.score
 home.profile
 home.settings
 home.startQuiz

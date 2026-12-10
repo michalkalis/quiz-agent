@@ -4,7 +4,7 @@
 //
 //  #205.4: the daily challenge at the top of Home, shown only while the
 //  server switch is on. #253 (founder 2026-12-01): one compact row so Home
-//  stays calm. Not played: the overline with the question count, the reward
+//  stays calm. Not played: the title, the reward
 //  promise and a small play pill. Played: "done" (no date) with the days played
 //  beside it, the day's marks, the score and a chevron; the whole row opens
 //  the daily round end. The state is fetched again every time Home appears.
@@ -27,6 +27,28 @@ struct HomeDailyChallengeSection: View {
     /// Play the day's challenge, or (played) open its result.
     let onPlay: (DailyChallengeDay) -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// What is drawn. It follows the model through `withAnimation`, so the card
+    /// appearing or growing after the fetch moves the rows around it smoothly
+    /// (an implicit animation on the card alone would let them jump).
+    @State private var shown: Shown?
+
+    private struct Shown: Equatable {
+        var enabled: Bool
+        var card: DailyChallengeViewModel.Card
+        var bonus: Int?
+        var daysPlayed: Int?
+    }
+
+    private var current: Shown {
+        Shown(
+            enabled: appConfig.config.dailyChallengeEnabled,
+            card: viewModel.card,
+            bonus: viewModel.bonusPromise,
+            daysPlayed: viewModel.daysPlayed
+        )
+    }
+
     private enum Metrics {
         /// The compact pill, a little under the 44 pt row it sits in.
         static let pillHeight: CGFloat = 36
@@ -48,26 +70,33 @@ struct HomeDailyChallengeSection: View {
     }
 
     var body: some View {
-        if appConfig.config.dailyChallengeEnabled {
-            content
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("home.daily")
-                .task(id: language) { await viewModel.refreshToday(language: language) }
+        let shown = shown ?? current
+        Group {
+            if shown.enabled {
+                content(shown)
+                    .transition(reduceMotion ? .identity : .opacity)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("home.daily")
+                    .task(id: language) { await viewModel.refreshToday(language: language) }
+            }
+        }
+        .onChange(of: current, initial: true) { _, new in
+            withAnimation(reduceMotion || self.shown == nil ? nil : .snappy(duration: 0.4)) { self.shown = new }
         }
     }
 
-    @ViewBuilder private var content: some View {
-        switch viewModel.card {
+    @ViewBuilder private func content(_ shown: Shown) -> some View {
+        switch shown.card {
         case .notPlayed:
             HangsCard(padding: Metrics.cardPadding) {
                 HStack(spacing: Theme.Hangs.Spacing.sm) {
                     VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
-                        HangsSectionLabel(text: "daily challenge · \(viewModel.questionCount) questions")
-                        // Subscribers and an older server have no reward: the overline alone.
-                        if let bonus = viewModel.bonusPromise {
+                        title("Daily challenge")
+                        // Subscribers and an older server have no reward: the title alone.
+                        if let bonus = shown.bonus {
                             bonusPromiseText(bonus)
-                                .font(.hangsBody)
-                                .foregroundStyle(Theme.Hangs.Colors.ink)
+                                .font(.hangsCaption)
+                                .foregroundStyle(Theme.Hangs.Colors.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .accessibilityIdentifier("home.daily.bonusPromise")
                         }
@@ -92,8 +121,8 @@ struct HomeDailyChallengeSection: View {
                         VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
                             // The days played share the overline's line, so the row stays low.
                             HStack(alignment: .firstTextBaseline, spacing: Theme.Hangs.Spacing.sm) {
-                                overline
-                                if let days = viewModel.daysPlayed {
+                                title("Daily challenge · done")
+                                if let days = shown.daysPlayed {
                                     Spacer(minLength: 0)
                                     Text("Days played: \(days)")
                                         .font(.hangsCaption)
@@ -135,9 +164,13 @@ struct HomeDailyChallengeSection: View {
         }
     }
 
-    /// No date (founder 2026-12-01): the row is always today's.
-    private var overline: some View {
-        HangsSectionLabel(text: "Daily challenge · done")
+    /// The card title, as on the Home tiles: heavy label in ink over a regular
+    /// muted caption. No date (founder 2026-12-01): the row is always today's.
+    private func title(_ key: LocalizedStringKey) -> some View {
+        Text(key)
+            .font(.hangsLabel.weight(.heavy))
+            .foregroundStyle(Theme.Hangs.Colors.ink)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func play() {

@@ -42,8 +42,8 @@ final class RoomViewModel: ObservableObject, Identifiable {
     @Published private(set) var state: RoomState?
     /// Host only: the room's id and the token in its QR code and link.
     @Published var created: RoomCreated?
-    @Published private(set) var nearby: [NearbyRoom] = []
-    @Published private(set) var nearbyStatus: NearbyStatus = .searching
+    @Published var nearby: [NearbyRoom] = []
+    @Published var nearbyStatus: NearbyStatus = .searching
     @Published var isWorking = false
     @Published var errorMessage: String?
     @Published private(set) var hasEnded = false
@@ -133,7 +133,7 @@ final class RoomViewModel: ObservableObject, Identifiable {
     /// answers count.
     let usesVoiceOnlyLimit: @MainActor () -> Bool
     private let calls: CallStatusProviding
-    private let isOffCellular: () async -> Bool
+    let isOffCellular: () async -> Bool
     /// #235 F5: a leave the server did not get is kept and sent again later.
     private let pendingLeaves: PendingRoomLeaveStore
 
@@ -149,7 +149,9 @@ final class RoomViewModel: ObservableObject, Identifiable {
     /// The player closed the game: a reply still on its way changes nothing (#235.2).
     private(set) var hasLeft = false
     private var pollTask: Task<Void, Never>?
-    private var nearbyTask: Task<Void, Never>?
+    var nearbyTask: Task<Void, Never>?
+    /// Tells a finished search from the one that replaced it (`RoomViewModel+Nearby`).
+    var nearbyGeneration = 0
     var readTask: Task<Void, Never>?
     var advanceTask: Task<Void, Never>?
     var readQuestionId: String?
@@ -165,7 +167,6 @@ final class RoomViewModel: ObservableObject, Identifiable {
     private var draftWatcherQuestionId: String?
 
     static let pollInterval: Duration = .seconds(1)
-    static let nearbyInterval: Duration = .seconds(3)
     /// Polls that may fail in a row before the screen says the connection is shaky.
     static let toleratedPollFailures = 3
 
@@ -289,41 +290,11 @@ final class RoomViewModel: ObservableObject, Identifiable {
         Task { [pendingLeaves, rooms, network] in await pendingLeaves.resend(rooms: rooms, network: network) }
     }
 
-    /// Keeps the "games on this Wi-Fi" list fresh while the start screen is up.
-    func startNearbySearch() {
-        nearbyTask?.cancel()
-        nearbyTask = Task { [weak self] in
-            while let self, !Task.isCancelled, self.screen == .start {
-                await self.searchNearby()
-                do { try await self.clock.sleep(for: Self.nearbyInterval) } catch { return }
-            }
-        }
-    }
-
     /// #257.8: a fresh room for the Multiplayer sheet takes over what Home's
     /// notice already found, so the list never flashes "Looking for games…".
     func inheritNearby(from other: RoomViewModel) {
         nearby = other.nearby
         nearbyStatus = other.nearbyStatus
-    }
-
-    func stopNearbySearch() {
-        nearbyTask?.cancel()
-        nearbyTask = nil
-    }
-
-    func searchNearby() async {
-        guard await isOffCellular() else {
-            nearbyStatus = .offWiFi
-            nearby = []
-            return
-        }
-        do {
-            nearby = try await rooms.nearbyRooms()
-            nearbyStatus = .found
-        } catch {
-            nearbyStatus = nearby.isEmpty ? .failed : .found
-        }
     }
 
     func join(_ invite: RoomInvite) async {

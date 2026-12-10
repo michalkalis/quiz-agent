@@ -213,7 +213,7 @@ struct ContentView: View {
         TogetherSync(
             offered: TogetherEntry.isOffered(enabled: appConfig.multiplayerEnabled),
             homeShowing: viewModel.quizScreen == .home && viewModel.quizState == .idle && navModel.isHomeOnTop
-                && room == nil,
+                && room == nil && scenePhase == .active,
             sheetUp: togetherEntry.isSheetUp,
             hasRoom: togetherEntry.room != nil
         )

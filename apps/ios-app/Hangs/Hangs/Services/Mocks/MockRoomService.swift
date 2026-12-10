@@ -28,6 +28,8 @@
         }
 
         var nearby: [NearbyRoom] = []
+        /// Every nearby search that reached the service.
+        private(set) var nearbyCalls = 0
         /// #249.4: what the join reply says about the host's network (nil = unknown).
         var sameNetwork: Bool?
         var createError: Error?
@@ -162,6 +164,7 @@
         }
 
         func nearbyRooms() async throws -> [NearbyRoom] {
+            nearbyCalls += 1
             try await conditions.simulateNetwork(.nearbyRooms)
             return nearby
         }

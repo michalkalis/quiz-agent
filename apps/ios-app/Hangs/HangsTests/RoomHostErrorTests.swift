@@ -65,6 +65,13 @@ struct RoomHostErrorTests {
         #expect(message == RoomViewModel.hostMessage(for: NetworkError.serverError(statusCode: 403, message: "Family mode is not available"), kids: true))
     }
 
+    // WHY: an unreadable refusal outside a kids game says nothing about kids.
+    @Test("an unreadable refusal of an ordinary game stays generic")
+    func unreadableRefusalWithoutKids() async {
+        let message = await hostFailing(with: NetworkError.serverError(statusCode: 403, message: "HTTP 403"), kids: false)
+        #expect(message == RoomViewModel.genericMessage)
+    }
+
     // WHY: for a kids game the host must be sent to update, not told about packs.
     @Test("an app too old for a kids game asks to update")
     func oldBuildKids() async {

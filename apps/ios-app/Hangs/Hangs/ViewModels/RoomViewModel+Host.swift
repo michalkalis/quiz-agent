@@ -32,7 +32,7 @@ extension RoomViewModel {
     /// without a connection the host is told so rather than "went wrong".
     static func hostMessage(for error: Error, kids: Bool) -> String {
         switch error {
-        case let NetworkError.serverError(statusCode, detail) where statusCode == 403 && (detail == "Family mode is not available" || detail == "HTTP 403"):
+        case let NetworkError.serverError(statusCode, detail) where statusCode == 403 && (detail == "Family mode is not available" || (kids && detail == "HTTP 403")):
             // Session creation answers with a coded body the app cannot read ("HTTP 403"); room creation with the plain text.
             return String(localized: "Games with kids aren't available in this version of Trubbo.", bundle: .interface, locale: .interface, comment: "Hra spolu: the host tried to create a kids game, but the server has family mode off for this build")
         case NetworkError.serverError(statusCode: 409, "Everyone needs the latest app to play a pack that is still being made"):

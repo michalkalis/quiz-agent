@@ -695,7 +695,9 @@ struct QuestionView: View {
         VStack(spacing: 0) {
             // #122: light sweep strip — always reserves its 4 pt so the chip
             // below never shifts; glows only during a feedback phase.
+            // Not drawn while the answer is recorded; the 4 pt stay (#257, 2026-12-10).
             GlowSweepLine(phase: viewModel.voiceFeedbackPhase)
+                .opacity(isRecording ? 0 : 1)
                 .padding(.horizontal, Metrics.gutter)
                 .padding(.top, Theme.Hangs.Spacing.xs)
 
@@ -721,7 +723,8 @@ struct QuestionView: View {
     /// the flexible part.
     private func mcqStatusLine(question: Question) -> some View {
         let phase = viewModel.listenPhase(for: question)
-        let note = viewModel.isSilentMode ? nil : viewModel.questionVoiceNote(phase: phase)
+        // Recording: the only strip is the answer-time line on the card (#257, 2026-12-10).
+        let note = (viewModel.isSilentMode || isRecording) ? nil : viewModel.questionVoiceNote(phase: phase)
         let busy = viewModel.quizState == .processing || viewModel.quizState == .skipping
         let showsLine = busy || note != nil
         return ZStack {
@@ -752,7 +755,7 @@ struct QuestionView: View {
 
     /// #257.2: the MCQ footer row. "Next" is a word button (the voice command that
     /// skips); while the answer mic is open the pink "Listening…" button joins it
-    /// (tap = end the recording), replacing the bar that said so. Next is disabled
+    /// (tap = end the recording) alone on the row, replacing the bar that said so and the command button. Next is disabled
     /// while an answer is evaluated; a skip in flight shows the progress line.
     private func mcqSkipChip(question: Question, compact: Bool) -> some View {
         // #194 R-MCQ: the lone row is as tall as the voice row's.
@@ -768,18 +771,21 @@ struct QuestionView: View {
                 }
                 .accessibilityIdentifier("question.stop")
             }
-            LivingVoiceButton(
-                title: "Next (skip question)",
-                role: .secondary,
-                hue: .blue,
-                state: viewModel.voiceButtonState(for: .next, phase: phase, isDisabled: viewModel.isQuestionScreenBusy),
-                level: QuestionVoiceControls.commandListeningLevel,
-                height: height
-            ) {
-                Task { await viewModel.skipQuestion() }
+            // The command button is not drawn while recording (#257, 2026-12-10).
+            if !isRecording {
+                LivingVoiceButton(
+                    title: "Next (skip question)",
+                    role: .secondary,
+                    hue: .blue,
+                    state: viewModel.voiceButtonState(for: .next, phase: phase, isDisabled: viewModel.isQuestionScreenBusy),
+                    level: QuestionVoiceControls.commandListeningLevel,
+                    height: height
+                ) {
+                    Task { await viewModel.skipQuestion() }
+                }
+                .accessibilityIdentifier("question.skip")
+                .fixedSize(horizontal: true, vertical: false)
             }
-            .accessibilityIdentifier("question.skip")
-            .fixedSize(horizontal: true, vertical: false)
         }
         .padding(.horizontal, Metrics.gutter)
     }

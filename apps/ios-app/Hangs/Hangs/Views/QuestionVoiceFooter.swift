@@ -96,7 +96,10 @@ struct QuestionVoiceFooter: View {
                 }
             } else {
                 // #122: light sweep strip, glows only during feedback.
+                // While the answer is recorded the strip is not drawn, but its 4 pt
+                // stay: the card and the buttons must not move (founder 2026-12-10).
                 GlowSweepLine(phase: viewModel.voiceFeedbackPhase)
+                    .opacity(isRecording ? 0 : 1)
                     .padding(.horizontal, Self.gutter)
 
                 statusLine
@@ -135,7 +138,8 @@ struct QuestionVoiceFooter: View {
     }
 
     private var note: QuestionVoiceNote? {
-        guard !viewModel.isSilentMode else { return nil }
+        // Recording: the only strip is the answer-time line on the card.
+        guard !viewModel.isSilentMode, !isRecording else { return nil }
         return viewModel.questionVoiceNote(phase: commandPhase)
     }
 
@@ -146,8 +150,13 @@ struct QuestionVoiceFooter: View {
             if !viewModel.isSilentMode {
                 recordButton
             }
-            nextButton
-            typeButton
+            // #257 (founder 2026-12-10): while the answer is recorded the
+            // recording surface owns the whole row, so it differs from command
+            // listening; the command buttons come back when recording ends.
+            if !isRecording {
+                nextButton
+                typeButton
+            }
         }
         // Answer and Next read as a pair, so both labels scale together: capped at
         // the size where "Odpovedz" still fits beside "Ďalšia" without shrinking.

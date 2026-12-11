@@ -3,37 +3,13 @@
 //  Hangs
 //
 //  #257.2: the small pieces the quiz screen draws now that the hint bar is
-//  gone: the pink "Listening…" button (tap = end the recording), the calm line
-//  for the states a player must know (`QuestionVoiceNote`), the low progress
+//  gone: the calm line for
+//  the states a player must know (`QuestionVoiceNote`), the low progress
 //  line that replaced the bar's "Processing…", and the answer-time line on the
-//  question card.
+//  question card. (The recording button is `ListeningAnswerButton`.)
 //
 
 import SwiftUI
-
-/// The answer button while the mic is open: the existing "Listening…" word in
-/// the pink answer-mic hue, its orb following the real input level. Tapping it
-/// ends the recording (it replaced the Stop button; a safety net in noise).
-/// Observes the level itself, so only this button redraws at the meter's rate.
-struct ListeningAnswerButton: View {
-    @ObservedObject var level: RecordingInputLevel
-    var height: CGFloat = 56
-    let action: () -> Void
-
-    var body: some View {
-        // a11y-id: call-site (the owner sets question.stop)
-        LivingVoiceButton(
-            title: "Listening…",
-            role: .primary,
-            hue: .pink,
-            state: .listening,
-            level: level.level,
-            height: height,
-            showsSpeakingCue: false,
-            action: action
-        )
-    }
-}
 
 /// One quiet line under the question card: what the player must know when voice
 /// commands do not work, with the control that fixes it where there is one.

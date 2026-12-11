@@ -14,6 +14,7 @@ Dashboard of all `issue-NN-*.md` files. Updated by hand whenever a `**Triage:**`
 
 | # | Title | Triage | TODO | Notes |
 |---|---|---|---|---|
+| 259 | [Krátke možnosti pri otázkach s výberom](issue-259-short-mcq-options.md) | enhancement · ready | `[ ]` #259 | 2026-12-11: 15 z 694 schválených otázok má možnosť nad 40 znakov; pravidlo pri generovaní a oprava existujúcich |
 | 258 | [Tieňové porovnanie rozpoznávania odpovedí OpenAI a ElevenLabs v bete](issue-258-stt-shadow-comparison.md) | enhancement · in-progress | `[~]` #258 | 2026-12-10: krok 1 (tieň, tabuľka, prepínače) v PR, vypnutý; krok 2 vyhodnocovací skript; otvorené: súhlas s 30 dňami textov |
 | 257 | [Úvod ako nastavenie hry a živé hlasové tlačidlá](issue-257-home-config-and-living-voice-buttons.md) | enhancement · built 2026-12-09, čaká na betu | `[x]` #257 | 2026-12-08: vzhľad rozhodnutý (orb pod slovom, Úvod z riadkov, pás v hre preč); čaká na pokyn foundera, kedy stavať |
 | 256 | [Odlíšenie od AI asistentov: hra spolu, viditeľné overenie, pamäť otázok](issue-256-differentiation-from-assistants.md) | enhancement · ready-for-agent | `[~]` #256 | 2026-12-03: rozhodnutia foundera po prieskume konkurencie asistentov; 256.1–256.3 a server pre limit len na hlas hotové; appka pre limit a balík pre partiu v práci (tabuľka Postup v pláne) |

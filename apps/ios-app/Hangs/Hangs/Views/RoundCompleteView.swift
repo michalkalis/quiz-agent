@@ -336,13 +336,10 @@ struct RoundCompleteView: View {
     // MARK: - Footer
 
     private var footer: some View {
-        VStack(spacing: Theme.Hangs.Spacing.sm) {
-            // #257: "Next quiz" and "Home" are the two words the round end
-            // listens for, so they are the living buttons; no listening bar.
-            VStack(spacing: Theme.Hangs.Spacing.xs) {
-                mainButton
-                homeButton
-            }
+        // #257: "Next quiz" and "Home" are the two words the round end
+        // listens for, so they are the living buttons, side by side.
+        RoundEndButtonRow(viewModel: viewModel, homeIdentifier: "\(route.idPrefix).home") {
+            mainButton
         }
         .padding(.horizontal, Theme.Hangs.Spacing.md)
         .padding(.bottom, Theme.Hangs.Spacing.md)
@@ -351,36 +348,11 @@ struct RoundCompleteView: View {
     /// #232 (4A): a friend's round is not played again; it is sent on.
     @ViewBuilder private var mainButton: some View {
         if isFriendsRound {
-            HangsPrimaryButton(title: "Send to a friend", icon: "square.and.arrow.up", isLoading: share.isCreating, action: sendToFriend)
+            HangsPrimaryButton(title: "Send to a friend", icon: "square.and.arrow.up", isLoading: share.isCreating, singleLineTitle: true, action: sendToFriend)
                 .accessibilityIdentifier("\(route.idPrefix).sendToFriend")
         } else {
-            playAgainButton
+            RoundEndNextButton(viewModel: viewModel) { viewModel.playAgain() }
+                .accessibilityIdentifier("\(route.idPrefix).playAgain")
         }
-    }
-
-    private var playAgainButton: some View {
-        LivingVoiceButton(
-            title: "Next quiz",
-            role: .primary,
-            hue: .green,
-            state: viewModel.endScreenButtonState(for: .next, on: .setEnd),
-            level: QuestionVoiceControls.commandListeningLevel
-        ) {
-            viewModel.playAgain()
-        }
-        .accessibilityIdentifier("\(route.idPrefix).playAgain")
-    }
-
-    private var homeButton: some View {
-        LivingVoiceButton(
-            title: "Home",
-            role: .secondary,
-            hue: .blue,
-            state: viewModel.endScreenButtonState(for: .home, on: .setEnd),
-            level: QuestionVoiceControls.commandListeningLevel
-        ) {
-            viewModel.resetToHome()
-        }
-        .accessibilityIdentifier("\(route.idPrefix).home")
     }
 }

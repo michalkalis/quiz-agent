@@ -182,30 +182,10 @@ struct DailyRoundEndView: View {
     // MARK: - Footer
 
     private var footer: some View {
-        VStack(spacing: Theme.Hangs.Spacing.sm) {
-            // #257: "Next quiz" and "Home" are the living buttons; no listening bar.
-            VStack(spacing: Theme.Hangs.Spacing.xs) {
-                LivingVoiceButton(
-                    title: "Next quiz",
-                    role: .primary,
-                    hue: .green,
-                    state: viewModel.endScreenButtonState(for: .next, on: .setEnd),
-                    level: QuestionVoiceControls.commandListeningLevel
-                ) {
-                    viewModel.playAgainFromRoundEnd()
-                }
+        // #257: "Next quiz" and "Home" are the living buttons, side by side; no listening bar.
+        RoundEndButtonRow(viewModel: viewModel, homeIdentifier: "daily.home") {
+            RoundEndNextButton(viewModel: viewModel) { viewModel.playAgainFromRoundEnd() }
                 .accessibilityIdentifier("daily.nextQuiz")
-                LivingVoiceButton(
-                    title: "Home",
-                    role: .secondary,
-                    hue: .blue,
-                    state: viewModel.endScreenButtonState(for: .home, on: .setEnd),
-                    level: QuestionVoiceControls.commandListeningLevel
-                ) {
-                    viewModel.resetToHome()
-                }
-                .accessibilityIdentifier("daily.home")
-            }
         }
         .padding(.horizontal, Theme.Hangs.Spacing.md)
         .padding(.bottom, Theme.Hangs.Spacing.md)

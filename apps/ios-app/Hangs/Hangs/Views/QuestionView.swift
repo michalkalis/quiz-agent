@@ -753,24 +753,25 @@ struct QuestionView: View {
         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
     }
 
-    /// #257.2: the MCQ footer row. "Next" is a word button (the voice command that
-    /// skips); while the answer mic is open the pink "Listening…" button joins it
-    /// (tap = end the recording) alone on the row, replacing the bar that said so and the command button. Next is disabled
+    /// #257.2: the MCQ footer row: "Answer" + "Next" word buttons (the voice
+    /// commands that open the mic and skip; no Answer in a silent quiz or while
+    /// the voice answers are used up); while the answer mic is open the pink
+    /// "Listening…" button (tap = end the recording) is alone on the row. Next is disabled
     /// while an answer is evaluated; a skip in flight shows the progress line.
     private func mcqSkipChip(question: Question, compact: Bool) -> some View {
-        // #194 R-MCQ: the lone row is as tall as the voice row's.
-        let height = compact ? QuestionSkipButton.chipHeight : QuestionSkipButton.compactRowHeight
+        // The same row height as the open question's voice row (`QuestionVoiceFooter`).
+        let height = compact ? QuestionSkipButton.compactRowHeight : QuestionSkipButton.rowHeight
         let phase = viewModel.listenPhase(for: question)
         return HStack(spacing: Theme.Hangs.Spacing.xs) {
-            if isRecording {
-                ListeningAnswerButton(
-                    level: viewModel.recordingInputLevel,
+            // Founder 2026-12-11: Answer + Next like the open question's row
+            // (no Type: the options are tapped). Recording: the bar alone.
+            if viewModel.offersCommand(.answer, on: .question) || isRecording {
+                QuestionAnswerButton(
+                    viewModel: viewModel,
+                    phase: phase,
                     height: height,
-                    hint: viewModel.questionVoiceNote(phase: phase)
-                ) {
-                    Task { await viewModel.toggleRecording() }
-                }
-                .accessibilityIdentifier("question.stop")
+                    hint: isRecording ? viewModel.questionVoiceNote(phase: phase) : nil
+                )
             }
             // The command button is not drawn while recording (#257, 2026-12-10).
             if !isRecording {

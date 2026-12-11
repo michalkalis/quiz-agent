@@ -94,9 +94,12 @@ extension QuizViewModel {
     /// lists everything a screen can route; this names what the layout shows.
     func offersCommand(_ command: VoiceCommand, on screen: VoiceCommandScreen) -> Bool {
         switch (screen, command) {
-        // Multiple choice has no Answer button (the options are the answer),
-        // and a silent quiz has none either.
-        case (.question, .answer): !isSilentMode && currentQuestion?.isMultipleChoice != true
+        // Answer is on screen on open and multiple-choice questions alike
+        // (founder 2026-12-11); a silent quiz has none, and on multiple choice
+        // none while the mic is closed (the open question's Answer opens the
+        // typed field then; the options are already tappable).
+        case (.question, .answer):
+            !isSilentMode && (currentQuestion?.isMultipleChoice != true || !isMicClosedForAnswers)
         // A friend's round end has "Send to a friend" instead of "Next quiz".
         case (.setEnd, .next): !isFriendsRound
         // "Try Again" exists only for an error that can be retried.

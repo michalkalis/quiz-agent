@@ -69,6 +69,46 @@ struct AnswerRecordingLookTests {
         }
     }
 
+    // WHY (founder 2026-12-11): a player on a multiple-choice question must be able to
+    // start a spoken answer at once, like on an open question; the word and the button
+    // exist together. A silent quiz has neither, and no keyboard button belongs here.
+    @Test("multiple choice with voice on shows Answer + Next and offers the 'answer' command")
+    func mcqShowsAnswer() async throws {
+        let vm = makeVM(.askingQuestion, question: Question.previewMCQ)
+        let view = QuestionView(viewModel: vm)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            #expect(has("question.record", in: tree))
+            #expect(has("question.skip", in: tree))
+            #expect(!has("question.textInputToggle", in: tree), "options are tapped: no Type button")
+            #expect(vm.offersCommand(.answer, on: .question))
+        }
+    }
+
+    @Test("a silent multiple-choice quiz shows neither Answer nor the command")
+    func silentMCQHasNoAnswer() async throws {
+        let vm = makeVM(.askingQuestion, question: Question.previewMCQ)
+        vm.settings.silentMode = true
+        let view = QuestionView(viewModel: vm)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            #expect(!has("question.record", in: tree))
+            #expect(has("question.skip", in: tree))
+            #expect(!vm.offersCommand(.answer, on: .question))
+        }
+    }
+
+    @Test("tapping Answer on multiple choice starts the recording")
+    func tappingAnswerOnMCQRecords() async throws {
+        let vm = makeVM(.askingQuestion, question: Question.previewMCQ)
+        let view = QuestionView(viewModel: vm)
+        try await ViewHosting.host(view) {
+            try view.inspect().find(viewWithAccessibilityIdentifier: "question.record").find(ViewType.Button.self).tap()
+            for _ in 0 ..< 50 where vm.quizState != .recording { await Task.yield() }
+            #expect(vm.quizState == .recording)
+        }
+    }
+
     // WHY: the answer time lives on the question card. A second strip between the card
     // and the buttons (the retry hint of a reopened mic, a progress line) read as a
     // second countdown and pushed the card when it appeared.

@@ -97,3 +97,8 @@ Po testovaní bety 1.4 (build 97) a výbere zo živých návrhov:
 
 Approved mockup "recording r1". While the answer is recorded: one full-width pink surface (stop glyph, "Listening…", live level bars) replaces the Answer button; Next/Type (and MCQ Next) are not drawn, so recording differs from command listening. Only one strip remains: the answer-time line inside the question card. Removed: the `GlowSweepLine` strip (slot kept, invisible) and the open-mic hint line (`QuestionVoiceNote` .answerDidNotCatch / .spelling, which appeared only at recording start and pushed the card). Not built: the mockup's sub-line "tap to end" (new text, no string approved). Room question screen untouched (own `QuestionListenBar`).
 
+
+## Decisions 2026-12-11: no-answer sheet and Answer on multiple choice
+
+1. **No-answer sheet:** the bottom row is Again (primary) + Next only. Repeat question moved up under the "Nothing heard" heading as a small secondary living voice button (the question card's corner Repeat: 32 pt, violet); its spoken command stays live.
+2. **Multiple choice gets Answer.** With voice on, the MCQ footer is Answer + Next like the open question's (shared `QuestionAnswerButton`, no Type: options are tapped). Tap or "answer" starts the recording as on an open question; `offersCommand(.answer)` is true on multiple choice again. Silent quiz: neither. Also neither while the mic is closed for answers (voice used up / off this quiz): there the open question's Answer opens the typed field, which multiple choice does not need. `mcqStatusLine` still shows no think time (the comment claiming so was stale; left as is).

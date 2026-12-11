@@ -42,12 +42,21 @@ private func mcqQuestion() -> Question {
 @Suite("#257 a command is live only while its button is shown")
 @MainActor
 struct CommandOfferedWhenButtonShownTests {
-    @Test("a multiple-choice question has no Answer button, so 'answer' is not live; Repeat and Next are")
-    func mcqHasNoAnswerCommand() {
+    @Test("a multiple-choice question shows Answer + Next since 2026-12-11, so 'answer' is live with Repeat and Next")
+    func mcqOffersAnswerCommand() {
         let vm = makeVM()
         vm.currentQuestion = mcqQuestion()
-        #expect(!vm.offersCommand(.answer, on: .question))
+        #expect(vm.offersCommand(.answer, on: .question))
         #expect(vm.offersCommand(.repeatQuestion, on: .question))
+        #expect(vm.offersCommand(.next, on: .question))
+    }
+
+    @Test("a silent multiple-choice quiz has no Answer button, so no 'answer' command either")
+    func silentMCQHasNoAnswerCommand() {
+        let vm = makeVM()
+        vm.currentQuestion = mcqQuestion()
+        vm.settings.silentMode = true
+        #expect(!vm.offersCommand(.answer, on: .question))
         #expect(vm.offersCommand(.next, on: .question))
     }
 
@@ -75,8 +84,8 @@ struct CommandOfferedWhenButtonShownTests {
         #expect(vm.offersCommand(.next, on: .setEnd))
     }
 
-    @Test("a spoken 'answer' on a multiple-choice question does nothing: no tick, no recording")
-    func spokenAnswerOnMCQIsIgnored() async {
+    @Test("a spoken 'answer' on a multiple-choice question opens the recording like on an open one")
+    func spokenAnswerOnMCQFires() async {
         await withMainSerialExecutor {
             let vm = makeVM()
             vm.currentQuestion = mcqQuestion()
@@ -87,8 +96,24 @@ struct CommandOfferedWhenButtonShownTests {
 
             await coordinator.handleCommandTranscript(CommandTranscript(text: "answer", isFinal: true))
 
+            #expect(recognized == [.answer], "the Answer button is on screen, so its word must work")
+        }
+    }
+
+    @Test("a silent multiple-choice quiz ignores the spoken 'answer': no button, no command")
+    func spokenAnswerOnSilentMCQIsIgnored() async {
+        await withMainSerialExecutor {
+            let vm = makeVM()
+            vm.currentQuestion = mcqQuestion()
+            vm.settings.silentMode = true
+            vm.quizState = .askingQuestion
+            let coordinator = vm.voiceCommandCoordinator
+            var recognized: [VoiceCommand] = []
+            coordinator.onCommandRecognized = { recognized.append($0) }
+
+            await coordinator.handleCommandTranscript(CommandTranscript(text: "answer", isFinal: true))
+
             #expect(recognized.isEmpty, "'answer' fired with no Answer button on screen")
-            #expect(vm.quizState == .askingQuestion)
         }
     }
 

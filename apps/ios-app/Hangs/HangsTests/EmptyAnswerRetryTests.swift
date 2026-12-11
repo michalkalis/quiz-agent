@@ -318,9 +318,10 @@ struct NoAnswerSheetViewTests {
     }
 
     /// WHY (#243.4, B2): the sheet had no way back to the question. "Repeat
-    /// question" sits above the Again / Next row, first as in the spoken offer,
-    /// and calls back so the question is read again.
-    @Test("the second-miss sheet also offers Repeat question, above Again / Next")
+    /// question" calls back so the question is read again. #257 (founder
+    /// 2026-12-11): it sits up under "Nothing heard", so the bottom row holds
+    /// only the two decisions, Again and Next, like every other sheet's pair.
+    @Test("the second-miss sheet offers Repeat question under the heading; the bottom row is Again + Next only")
     func offersRepeatQuestion() throws {
         var repeated = false
         let view = AnswerConfirmationView(
@@ -343,6 +344,13 @@ struct NoAnswerSheetViewTests {
             return ids.contains(id)
         }).compactMap { try? $0.accessibilityIdentifier() }
         #expect(order == ids)
+        let bottomRow = try tree.find(viewWithAccessibilityIdentifier: "confirmation.reRecord").parent()
+        #expect(throws: (any Error).self, "Repeat is not in the bottom row") {
+            try bottomRow.find(viewWithAccessibilityIdentifier: "confirmation.repeatQuestion")
+        }
+        #expect(throws: Never.self, "Next is in the bottom row") {
+            try bottomRow.find(viewWithAccessibilityIdentifier: "confirmation.skip")
+        }
         #expect(throws: (any Error).self, "only the no-answer sheet offers it") {
             try makeView(noAnswer: false).inspect().find(viewWithAccessibilityIdentifier: "confirmation.repeatQuestion")
         }

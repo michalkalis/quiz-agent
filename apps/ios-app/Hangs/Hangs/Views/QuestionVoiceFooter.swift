@@ -179,33 +179,15 @@ struct QuestionVoiceFooter: View {
     /// "Listening…" in the pink answer hue, its orb follows the real input level,
     /// and a tap ends the recording (it replaced the Stop button).
     @ViewBuilder private var recordButton: some View {
-        Group {
-            if isRecording {
-                ListeningAnswerButton(level: viewModel.recordingInputLevel, height: rowHeight, hint: recordingHint) {
-                    Task { await viewModel.toggleRecording() }
-                }
-                .accessibilityIdentifier("question.stop")
-            } else {
-                LivingVoiceButton(
-                    title: "Answer",
-                    role: .primary,
-                    hue: .green,
-                    state: viewModel.voiceButtonState(for: .answer, phase: commandPhase, isDisabled: isSkipping || isEvaluating),
-                    level: QuestionVoiceControls.commandListeningLevel,
-                    height: rowHeight
-                ) {
-                    // 2026-11-21: with the voice answers used up, Answer opens the
-                    // typed field instead of a mic the server would refuse.
-                    if viewModel.isMicClosedForAnswers {
-                        openTypedAnswer()
-                    } else {
-                        Task { await viewModel.toggleRecording() }
-                    }
-                }
-                .accessibilityIdentifier("question.record")
-            }
-        }
-        .frame(maxWidth: .infinity)
+        QuestionAnswerButton(
+            viewModel: viewModel,
+            phase: commandPhase,
+            height: rowHeight,
+            hint: recordingHint,
+            // 2026-11-21: with the voice answers used up, Answer opens the
+            // typed field instead of a mic the server would refuse.
+            onMicClosed: openTypedAnswer
+        )
     }
 
     /// #257.2: "Next" written as a word, the voice command that skips the question.
@@ -334,4 +316,50 @@ struct QuestionVoiceFooter: View {
     /// An answer is being graded with no confirmation sheet in front of this
     /// footer — the typed path, and (invisibly, behind the sheet) the voice one.
     private var isEvaluating: Bool { viewModel.quizState == .processing }
+}
+
+/// The Answer button of the question screen's footer, shared by the open-question
+/// footer and the multiple-choice one (#257, founder 2026-12-11): a living voice
+/// button whose word "Answer" opens the mic; while the mic is open the full-width
+/// pink "Listening…" bar, whose tap ends the recording.
+struct QuestionAnswerButton: View {
+    @ObservedObject var viewModel: QuizViewModel
+    let phase: QuestionListenPhase?
+    let height: CGFloat
+    /// The hint shown inside the recording bar (didn't catch / spelling).
+    var hint: QuestionVoiceNote?
+    /// Tap while the voice answers are used up; `nil` on multiple choice, where
+    /// the button is not offered then (see `QuizViewModel.offersCommand`).
+    var onMicClosed: (() -> Void)?
+
+    var body: some View {
+        Group {
+            if viewModel.quizState == .recording {
+                ListeningAnswerButton(level: viewModel.recordingInputLevel, height: height, hint: hint) {
+                    Task { await viewModel.toggleRecording() }
+                }
+                .accessibilityIdentifier("question.stop")
+            } else {
+                LivingVoiceButton(
+                    title: "Answer",
+                    role: .primary,
+                    hue: .green,
+                    state: viewModel.voiceButtonState(
+                        for: .answer, phase: phase,
+                        isDisabled: viewModel.quizState == .skipping || viewModel.quizState == .processing
+                    ),
+                    level: QuestionVoiceControls.commandListeningLevel,
+                    height: height
+                ) {
+                    if viewModel.isMicClosedForAnswers, let onMicClosed {
+                        onMicClosed()
+                    } else {
+                        Task { await viewModel.toggleRecording() }
+                    }
+                }
+                .accessibilityIdentifier("question.record")
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
 }

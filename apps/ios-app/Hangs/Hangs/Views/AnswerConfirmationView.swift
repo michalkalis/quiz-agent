@@ -130,6 +130,8 @@ struct AnswerConfirmationView: View {
         /// The neutral rule beside the answer.
         static let rule: CGFloat = 4
     }
+    /// The Repeat button's height: the one on the question card's corner.
+    private static let repeatHeight: CGFloat = 32
 
     var body: some View {
         ZStack {
@@ -237,14 +239,18 @@ struct AnswerConfirmationView: View {
                     // no words reads as a rendering bug, so name the state; the
                     // muted tone marks it as the app's report, not the driver's
                     // words. Confirm here submits "no answer".
-                    HangsQuestionPrompt(
-                        text: String(localized: "Nothing heard", bundle: .interface, locale: .interface, comment: "Answer confirmation sheet: shown in place of the transcript when the recording produced no text"),
-                        barColor: Theme.Hangs.Colors.track,
-                        textFont: .hangsDisplay(32, weight: .black),
-                        textColor: Theme.Hangs.Colors.muted,
-                        minimumScaleFactor: 0.6
-                    )
-                    .accessibilityIdentifier("confirmation.noAnswer")
+                    VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
+                        HangsQuestionPrompt(
+                            text: String(localized: "Nothing heard", bundle: .interface, locale: .interface, comment: "Answer confirmation sheet: shown in place of the transcript when the recording produced no text"),
+                            barColor: Theme.Hangs.Colors.track,
+                            textFont: .hangsDisplay(32, weight: .black),
+                            textColor: Theme.Hangs.Colors.muted,
+                            minimumScaleFactor: 0.6
+                        )
+                        .accessibilityIdentifier("confirmation.noAnswer")
+
+                        noAnswerRepeat
+                    }
                 } else {
                     HangsQuestionPrompt(
                         text: displayedAnswer,
@@ -330,45 +336,50 @@ struct AnswerConfirmationView: View {
     /// Again is the primary here — it is the likelier wish after "I didn't
     /// catch that" — and no countdown on either: this sheet never resolves
     /// itself. #208.6: the same row as the transcript's, Again on the left,
-    /// Skip in Confirm's place (an empty confirm IS the skip). #243.4: the
-    /// way back to the question is a quiet text action above that row, first
-    /// as in the spoken offer.
+    /// Skip in Confirm's place (an empty confirm IS the skip). #257 (founder
+    /// 2026-12-11): the row is Again + Next only; Repeat question moved up
+    /// under "Nothing heard" (`noAnswerRepeat`).
     private var noAnswerChoice: some View {
-        VStack(spacing: Theme.Hangs.Spacing.xs) {
-            if let onRepeatQuestion {
-                LivingVoiceButton(
-                    title: "Repeat",
-                    accessibilityTitle: "Repeat question",
-                    role: .secondary,
-                    hue: .violet,
-                    state: isEvaluating ? .disabled : repeatState,
-                    level: QuestionVoiceControls.commandListeningLevel,
-                    onCard: true,
-                    forceStill: holdsOrbStill
-                ) {
-                    editFocused = false
-                    onRepeatQuestion()
-                }
-                .accessibilityIdentifier("confirmation.repeatQuestion")
-            }
+        HStack(spacing: Theme.Hangs.Spacing.xs) {
+            againButton(role: .primary)
 
-            HStack(spacing: Theme.Hangs.Spacing.xs) {
-                againButton(role: .primary)
-
-                LivingVoiceButton(
-                    title: "Next (skip question)",
-                    role: .secondary,
-                    hue: .blue,
-                    state: nextState,
-                    level: QuestionVoiceControls.commandListeningLevel,
-                    onCard: true,
-                    forceStill: holdsOrbStill
-                ) {
-                    editFocused = false
-                    onConfirm()
-                }
-                .accessibilityIdentifier("confirmation.skip")
+            LivingVoiceButton(
+                title: "Next (skip question)",
+                role: .secondary,
+                hue: .blue,
+                state: nextState,
+                level: QuestionVoiceControls.commandListeningLevel,
+                onCard: true,
+                forceStill: holdsOrbStill
+            ) {
+                editFocused = false
+                onConfirm()
             }
+            .accessibilityIdentifier("confirmation.skip")
+        }
+    }
+
+    /// #257 (founder 2026-12-11): the small secondary Repeat of the question
+    /// card's corner (same size, hue, style), under the "Nothing heard" heading.
+    /// Its spoken command stays live.
+    @ViewBuilder private var noAnswerRepeat: some View {
+        if let onRepeatQuestion, showsNoAnswerChoice {
+            LivingVoiceButton(
+                title: "Repeat",
+                accessibilityTitle: "Repeat question",
+                role: .secondary,
+                hue: .violet,
+                state: isEvaluating ? .disabled : repeatState,
+                level: QuestionVoiceControls.commandListeningLevel,
+                onCard: true,
+                height: Self.repeatHeight,
+                forceStill: holdsOrbStill
+            ) {
+                editFocused = false
+                onRepeatQuestion()
+            }
+            .accessibilityIdentifier("confirmation.repeatQuestion")
+            .fixedSize(horizontal: true, vertical: false)
         }
     }
 

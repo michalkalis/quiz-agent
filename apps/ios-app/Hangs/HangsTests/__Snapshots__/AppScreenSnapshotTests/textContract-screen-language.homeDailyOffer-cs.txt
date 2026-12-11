@@ -6,7 +6,7 @@ setup-timed
 Na čas
 Bez odpočtu
 Denní výzva
-Dohraj ji a dnes máš 10 otázek navíc.
+5 otázek
 Hrát
 Kategorie
 All Categories
@@ -34,7 +34,7 @@ Start
 home.tile.voice
 home.tile.timed
 home.daily
-home.daily.bonusPromise
+home.daily.questionCount
 home.daily.play
 home-categories-menu
 home.difficulty

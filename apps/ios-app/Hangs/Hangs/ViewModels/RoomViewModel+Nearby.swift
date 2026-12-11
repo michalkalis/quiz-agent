@@ -18,8 +18,6 @@ extension RoomViewModel {
     /// One search at a time: asking again while it runs changes nothing.
     func startNearbySearch() {
         guard nearbyTask == nil else { return }
-        nearbyGeneration += 1
-        let generation = nearbyGeneration
         nearbyTask = Task { [weak self] in
             var wait = Self.nearbyInterval
             while let self, !Task.isCancelled, self.screen == .start {
@@ -27,7 +25,7 @@ extension RoomViewModel {
                 wait = succeeded ? Self.nearbyInterval : min(wait * 2, Self.nearbyMaxInterval)
                 do { try await self.clock.sleep(for: wait) } catch { break }
             }
-            if let self, self.nearbyGeneration == generation { self.nearbyTask = nil }
+            if let self, !Task.isCancelled { self.nearbyTask = nil }
         }
     }
 

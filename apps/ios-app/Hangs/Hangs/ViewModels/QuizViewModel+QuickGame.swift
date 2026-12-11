@@ -96,6 +96,14 @@ extension QuizViewModel {
         }, key: .quickSkipNote)
     }
 
+    /// A tap or swipe on the note: gone now, and its pending auto-clear is
+    /// cancelled so it cannot clear a newer note.
+    func dismissQuickNote() {
+        guard quickSkipNote != nil else { return }
+        taskBag.cancel(.quickSkipNote)
+        quickSkipNote = nil
+    }
+
     /// The Home "Game mode" menu.
     func setQuickGame(_ on: Bool) {
         guard settings.quickGame != on else { return }

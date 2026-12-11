@@ -62,6 +62,7 @@ BOOL_KEYS = (
     "voice_limit_old_builds",
     "extra_categories_enabled",
     "voice_only_limit",
+    "stt_shadow_enabled",
 )
 # #205: lowest app build number that sees the daily challenge before it is on
 # for everyone (see ``daily_challenge.gate``); null = no beta preview.
@@ -197,6 +198,9 @@ def env_values(settings: Settings) -> dict[str, Any]:
         # ``voice_only_min_build``; off (and no build) until switched on.
         "voice_only_limit": False,
         "voice_only_min_build": None,
+        # Beta shadow comparison of OpenAI and Scribe (2026-12-10); DB-only
+        # kill switch, off until switched on (env STT_SHADOW_ENABLED too).
+        "stt_shadow_enabled": False,
         "room_partial_pack_min_build": None,
         # #257: lowest build that plays a kids topic together; older builds
         # cannot show an unranked game. 97 = first build after the newest one
@@ -228,6 +232,7 @@ def effective(settings: Settings, overrides: dict[str, str | None]) -> dict[str,
             "voice_limit_old_builds",
             "extra_categories_enabled",
             "voice_only_limit",
+            "stt_shadow_enabled",
         ):
             out[key] = raw == "true"
         elif key in LIST_KEYS:

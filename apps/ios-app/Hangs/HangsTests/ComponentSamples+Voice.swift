@@ -42,7 +42,7 @@ nonisolated extension ComponentSample {
                     LivingVoiceButton(title: "Answer", role: .primary, hue: .green, state: .listening, level: 0.6, forceStill: true) {}
                     LivingVoiceButton(title: "Next", role: .primary, hue: .blue, state: .listening, level: 0.6, forceStill: true) {}
                     LivingVoiceButton(title: "Repeat", role: .primary, hue: .violet, state: .listening, level: 0.6, forceStill: true) {}
-                    LivingVoiceButton(title: "Listening…", role: .primary, hue: .pink, state: .listening, level: 0.6, forceStill: true) {}
+                    LivingVoiceButton(title: "Listening…", role: .primary, hue: .pink, state: .listening, level: 0.6, forceStill: true, showsSpeakingCue: false) {}
                 }
             },
         ]

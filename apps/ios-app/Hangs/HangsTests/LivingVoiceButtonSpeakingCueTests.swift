@@ -56,4 +56,18 @@ struct LivingVoiceButtonSpeakingCueTests {
             #expect(String(format: format, "Next") == quoted, "\(code)")
         }
     }
+
+    // WHY: "Listening…" is the app's status, tapped to end the recording, not a word
+    // to say; quoting it with a microphone would invite the player to speak it.
+    @Test("the Listening… status button never wears the speaking cue")
+    func listeningStatusIsNotQuoted() async throws {
+        let view = ListeningAnswerButton(level: RecordingInputLevel()) {}
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            let icons = tree.findAll(ViewType.Image.self).compactMap { try? $0.actualImage().name() }
+            let texts = tree.findAll(ViewType.Text.self).compactMap { try? $0.string() }
+            #expect(!icons.contains("mic.fill"), "\(icons)")
+            #expect(texts.contains("Listening…"), "\(texts)")
+        }
+    }
 }

@@ -1,0 +1,13 @@
+# texts
+TVOJE ODPOVĚĎ
+Nothing heard
+„Zopakuj“
+„Znovu“
+„Další“
+# identifiers
+confirmation.edit
+confirmation.noAnswer
+
+confirmation.repeatQuestion
+confirmation.reRecord
+confirmation.skip

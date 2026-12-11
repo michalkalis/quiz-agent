@@ -31,6 +31,8 @@ struct LivingVoiceButton: View {
     var height: CGFloat = 56
     /// Stand still even when the system allows motion: the pixel snapshots need a fixed orb.
     var forceStill = false
+    /// False for a status word that is not itself a command ("Listening…"): no microphone, no quotes.
+    var showsSpeakingCue = true
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
@@ -111,20 +113,22 @@ struct LivingVoiceButton: View {
 
     private func label(at time: TimeInterval) -> some View {
         // The quote marks are one localized format ("Spoken word: %@": en “…”, sk/cs „…“, uk «…»).
-        let word: Text = state.offersSpokenCommand ? Text("Spoken word: \(Text(title))") : Text(title)
+        let cue = showsSpeakingCue && state.offersSpokenCommand
+        let word: Text = cue ? Text("Spoken word: \(Text(title))") : Text(title)
         return HStack(spacing: 6) {
-            if state.offersSpokenCommand {
+            if cue {
                 // Decorative: VoiceOver reads the plain word (`accessibilityLabel`).
                 Image(systemName: "mic.fill")
                     .accessibilityHidden(true)
             }
             word
                 .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                // The mic and quotes cost width: shrink further and pad less before ever clipping.
+                .minimumScaleFactor(cue ? 0.5 : 0.7)
         }
         .font(.system(role == .primary ? .body : .subheadline, weight: .heavy))
         .foregroundStyle(wordStyle(at: time))
-        .padding(.horizontal, role == .primary ? 28 : 20)
+        .padding(.horizontal, cue ? 12 : (role == .primary ? 28 : 20))
     }
 
     /// Solid word, or (while listening) a dimmed word with one bright band running over it.

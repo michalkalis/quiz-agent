@@ -22,6 +22,7 @@ extension AppScreen {
         case .setRecap: await Self.setRecap()
         case .confirmTranscribing: Self.confirmation(isProcessing: true, transcript: "", onCancel: {})
         case .confirmTranscript: Self.confirmation(isProcessing: false, transcript: "Paris, I think. Or maybe Lyon.")
+        case .confirmNoAnswer: Self.noAnswerSheet()
         case .errorRetry: Self.error(.from(URLError(.notConnectedToInternet)))
         case .errorGoHome: Self.error(.from(NetworkError.sessionNotFound))
         case .errorDismiss: Self.error(.from(CancellationError()))
@@ -160,6 +161,24 @@ extension AppScreen {
             // #257: the sheet as it is while the command window is live, the orb held still.
             againState: .listening,
             holdsOrbStill: true
+        ))
+    }
+
+    private static func noAnswerSheet() -> AnyView {
+        AnyView(AnswerConfirmationView(
+            isProcessing: false,
+            transcribedAnswer: .constant(""),
+            autoConfirmCountdown: 0,
+            autoConfirmEnabled: false,
+            autoConfirmTotal: 5,
+            onConfirm: {},
+            onReRecord: {},
+            againState: .listening,
+            repeatState: .listening,
+            nextState: .listening,
+            holdsOrbStill: true,
+            noAnswerCaptured: true,
+            onRepeatQuestion: {}
         ))
     }
 

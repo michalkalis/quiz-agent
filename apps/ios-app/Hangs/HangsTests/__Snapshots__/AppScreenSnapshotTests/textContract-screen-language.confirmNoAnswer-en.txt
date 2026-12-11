@@ -1,0 +1,13 @@
+# texts
+YOU SAID
+Nothing heard
+“Repeat”
+“Again”
+“Next”
+# identifiers
+confirmation.edit
+confirmation.noAnswer
+
+confirmation.repeatQuestion
+confirmation.reRecord
+confirmation.skip

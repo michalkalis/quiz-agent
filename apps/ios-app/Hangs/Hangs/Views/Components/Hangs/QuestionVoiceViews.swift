@@ -29,6 +29,7 @@ struct ListeningAnswerButton: View {
             state: .listening,
             level: level.level,
             height: height,
+            showsSpeakingCue: false,
             action: action
         )
     }

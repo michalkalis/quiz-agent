@@ -219,8 +219,21 @@ class Settings(BaseSettings):
     # 79 founder-labelled recordings: production heard nothing on 7, Scribe
     # heard 5 of those right. As the main recogniser Scribe was worse (51/79 vs
     # 61/79), so it is a fallback only. Any failure/timeout = today's behaviour.
+    # 2026-12-10: also used once when the OpenAI call itself fails or is refused
+    # (credit exhausted, outage); on a Scribe miss the original error is raised.
     stt_empty_fallback_enabled: bool = True
     stt_empty_fallback_timeout_s: float = 4.0
+    # Beta shadow comparison (founder, 2026-12-10; app/voice/stt_shadow.py):
+    # TestFlight answers also go to Scribe in the background, pairs stored for
+    # the OpenAI-vs-ElevenLabs evaluation. On only with this AND the
+    # `stt_shadow_enabled` app switch. Never touches the game.
+    stt_shadow_enabled: bool = False
+    stt_shadow_model_id: str = "scribe_v3"
+    stt_shadow_keyterms: bool = False
+    stt_shadow_timeout_s: float = 8.0
+    stt_shadow_sample_rate: float = 1.0
+    stt_shadow_daily_credits: int = 1500
+    stt_shadow_text_retention_days: int = 30
     # #204.2: when a retry's transcript equals one the player already rejected,
     # re-recognise with another decoding (#208.1: no prompt, then sampled)
     # instead of grading the same wrong words again. Only acts when the client sends

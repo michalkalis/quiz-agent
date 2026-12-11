@@ -12,6 +12,7 @@ paths: ["apps/quiz-agent/**", "apps/quiz-pack-api/**", "packages/shared/**"]
 
 ### AI Integration
 - **Transcription:** OpenAI `gpt-transcribe` only (`stt_model`; #208 removed Scribe from the answer path; an EMPTY transcript gets one ElevenLabs Scribe retry, `stt_empty_fallback_enabled`) — `app/voice/`
+- **STT shadow (#258 — beta shadow comparison of OpenAI and Scribe):** TestFlight solo answers also go to Scribe in a background worker (`app/voice/stt_shadow.py`, table `stt_shadow_pairs`); on only with env `STT_SHADOW_ENABLED` AND app switch `stt_shadow_enabled`; never touches the answer. Verdicts + report: `apps/quiz-agent/scripts/stt_shadow_report.py` (`--fill-verdicts`; aggregates only).
 - **Evaluation:** `EVAL_MODEL`, default Claude Haiku 5.5 (`app/evaluation/evaluator.py`)
 - **TTS:** ElevenLabs primary, OpenAI TTS as live fallback — `app/tts/providers.py`
 - **RAG:** Postgres + pgvector for semantic question retrieval (voice-quiz read path cut over 2026-05-28, #36 task 2.20)

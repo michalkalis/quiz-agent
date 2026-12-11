@@ -369,6 +369,14 @@ async def lifespan(app: FastAPI):
     elevenlabs_budget = ElevenLabsBudget(auth_sessionmaker)
     tts_service.primary_budget = elevenlabs_budget
     voice_transcriber.scribe_budget = elevenlabs_budget
+    # Beta shadow comparison of OpenAI and Scribe (2026-12-10); the worker
+    # runs on every machine but idles unless env + app switch are on.
+    from .voice.stt_shadow import SttShadow
+
+    stt_shadow = SttShadow(auth_sessionmaker, elevenlabs_budget)
+    app.state.stt_shadow = stt_shadow
+    if auth_sessionmaker is not None:
+        stt_shadow.start()
     # #207.20: one synthesis per audio across machines (lease + shared R2).
     tts_service.leases = LeaseStore(shared_sm)
     app.state.elevenlabs_budget = elevenlabs_budget
@@ -507,6 +515,7 @@ async def lifespan(app: FastAPI):
     # Shutdown
     logger.info("Shutting down Quiz Agent API...")
     await session_manager.stop_cleanup()
+    await stt_shadow.stop()
     leader_task.cancel()
     await monitor_leader.resign()
     await drain_pending()

@@ -258,30 +258,24 @@ struct HomeDailyChallengeSectionInspectorTests {
         }
     }
 
-    // WHY (#253, founder 2026-12-01): the reward is the reason to play today,
-    // so the not-played row promises it with the server's number; without an
-    // offer (subscribers, reward off) the row says nothing it cannot keep.
-    @Test("not played: the reward promise from the server and the play pill")
-    func notPlayedCard() async throws {
+    // WHY (founder 2026-12-10): the question count is the card's ONLY subtitle
+    // under the title, so the row stays calm and says how long the round is.
+    // The reward promise is not on the row, with or without an offer.
+    @Test("not played: the question count as the only subtitle, and the play pill", arguments: [10, nil] as [Int?])
+    func notPlayedCard(offer: Int?) async throws {
         let network = MockNetworkService()
-        network.stubbedDailyState = DailyChallengeState(date: "2026-10-15", language: "sk", status: .notPlayed, total: 5, summary: nil, bonusOffer: 10)
-        let withOffer = DailyChallengeViewModel(network: network, now: { Date(timeIntervalSince1970: 1_792_058_400) })
-        await withOffer.refreshToday(language: "sk")
-        let view = await section(store(enabled: true), withOffer)
+        network.stubbedDailyState = DailyChallengeState(date: "2026-10-15", language: "sk", status: .notPlayed, total: 5, summary: nil, bonusOffer: offer)
+        let model = DailyChallengeViewModel(network: network, now: { Date(timeIntervalSince1970: 1_792_058_400) })
+        await model.refreshToday(language: "sk")
+        let view = await section(store(enabled: true), model)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "Finish it and play 10 extra questions today.") }
+            #expect(throws: Never.self) { try tree.find(text: "Daily challenge") }
+            #expect(try tree.find(viewWithAccessibilityIdentifier: "home.daily.questionCount").text().string() == "5 questions")
+            #expect(throws: (any Error).self, "the count is the only subtitle") {
+                try tree.find(viewWithAccessibilityIdentifier: "home.daily.bonusPromise")
+            }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.play") }
-        }
-
-        let quiet = MockNetworkService()
-        quiet.stubbedDailyState = DailyChallengeState(date: "2026-10-15", language: "sk", status: .notPlayed, total: 5, summary: nil)
-        let noOffer = DailyChallengeViewModel(network: quiet, now: { Date(timeIntervalSince1970: 1_792_058_400) })
-        await noOffer.refreshToday(language: "sk")
-        let plain = await section(store(enabled: true), noOffer)
-        try await ViewHosting.host(plain) {
-            let tree = try plain.inspect()
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.bonusPromise") }
         }
     }
 
@@ -324,5 +318,16 @@ struct HomeDailyChallengeSectionInspectorTests {
                 try tree.find(viewWithAccessibilityIdentifier: "home.daily.play")
             }
         }
+    }
+}
+
+@Suite("Home daily card: the switch off and on again")
+struct DailyCardSnapshotTests {
+    @Test("a disabled snapshot is not kept, so the card shows again when the switch comes back")
+    func cardComesBack() {
+        let off = HomeDailyChallengeSection.Shown(enabled: false, card: .notPlayed, daysPlayed: nil)
+        let on = HomeDailyChallengeSection.Shown(enabled: true, card: .notPlayed, daysPlayed: nil)
+        #expect(on.retained == on)
+        #expect(off.retained == nil)
     }
 }

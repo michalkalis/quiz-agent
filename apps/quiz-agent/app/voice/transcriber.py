@@ -13,7 +13,7 @@ import time
 from typing import Optional, BinaryIO
 from dataclasses import dataclass
 
-import httpx
+import httpx  # noqa: F401 -- tests patch transcriber.httpx.AsyncClient
 import openai
 
 from quiz_shared.llm import factory as llm_factory
@@ -23,6 +23,7 @@ from quiz_shared.utils.text_normalization import normalize_text
 from ..config import get_settings
 from ..monitoring.provider_alerts import report_openai_refusal
 from ..quiz.errors import InvalidSubmission
+from .scribe import SCRIBE_MODEL_ID, SCRIBE_URL, scribe_transcribe  # noqa: F401
 
 logger = logging.getLogger(__name__)
 
@@ -56,13 +57,23 @@ TRANSIENT_ERRORS = (
     openai.InternalServerError,
 )
 TRANSIENT_RETRY_BACKOFF_S = 0.3
+# A 429 that means "no credit left" is not a hiccup: waiting won't fix it.
+_CREDIT_EXHAUSTED_CODES = ("insufficient_quota", "credit_balance_exhausted")
 
-# Founder decision 2026-12-07: ElevenLabs Scribe only as a fallback for an
-# empty transcript (config: stt_empty_fallback_*).
-SCRIBE_URL = "https://api.elevenlabs.io/v1/speech-to-text"
-SCRIBE_MODEL_ID = (
-    "scribe_v3"  # the model measured on the 79 recordings (2026-12-04 replay)
-)
+
+def _is_credit_exhausted(exc: BaseException) -> bool:
+    body = getattr(exc, "body", None)
+    body = body if isinstance(body, dict) else {}
+    body = body.get("error") if isinstance(body.get("error"), dict) else body
+    code = str(getattr(exc, "code", None) or body.get("code") or "")
+    err_type = str(getattr(exc, "type", None) or body.get("type") or "")
+    return code in _CREDIT_EXHAUSTED_CODES or err_type in _CREDIT_EXHAUSTED_CODES
+
+
+# Founder decision 2026-12-07: ElevenLabs Scribe only as a fallback, never the
+# main recogniser: for an empty transcript, and (2026-12-10, after OpenAI ran
+# out of credit and every spoken answer 500'd) when OpenAI fails or refuses
+# after its retry (config: stt_empty_fallback_*, same switch and budget).
 
 # #204.2: a sampled decoding is a different hypothesis of the same audio
 # (gpt-transcribe accepts `temperature`, checked against the API 2026-10-16).
@@ -120,6 +131,9 @@ class TranscriptionResult:
     no_speech_prob: float
     avg_logprob: float
     duration: float
+    # "elevenlabs" when the Scribe fallback produced the text (the beta
+    # shadow comparison then stores it instead of calling Scribe again).
+    provider: str = "openai"
 
     def is_valid(self, min_chars: int = 2) -> bool:
         """Check if transcription passes quality thresholds.
@@ -303,7 +317,32 @@ class VoiceTranscriber:
                     keyterms=keyterms,
                 )
         except Exception as e:
-            raise RuntimeError(f"Transcription failed: {str(e)}")
+            # 2026-12-10: OpenAI refused (credit gone) or is down. One Scribe
+            # attempt before the player gets an error; same switch and budget
+            # as the empty-transcript fallback. Any miss raises the OpenAI error.
+            audio_file.seek(0)
+            rescued = await self._scribe_fallback(
+                audio_file,
+                filename,
+                effective_language,
+                TranscriptionResult(
+                    text="",
+                    language=effective_language or "",
+                    no_speech_prob=0.0,
+                    avg_logprob=0.0,
+                    duration=0.0,
+                ),
+            )
+            if not rescued.text:
+                raise RuntimeError(f"Transcription failed: {str(e)}")
+            logger.warning(
+                # #193: length only — the player's words stay out of logs.
+                "Transcribed provider=elevenlabs:%s chars=%d after primary failure reason=%s",
+                SCRIBE_MODEL_ID,
+                len(rescued.text),
+                type(e).__name__,
+            )
+            return rescued
 
         if not result.text:
             result = await self._scribe_fallback(
@@ -347,19 +386,16 @@ class VoiceTranscriber:
         text = ""
         try:
             audio_file.seek(0)
-            data = {"model_id": SCRIBE_MODEL_ID, "tag_audio_events": "false"}
-            if language:
-                data["language_code"] = language
-            async with httpx.AsyncClient() as client:
-                response = await client.post(
-                    SCRIBE_URL,
-                    headers={"xi-api-key": api_key},
-                    data=data,
-                    files={"file": (filename, audio_file.read())},
-                    timeout=settings.stt_empty_fallback_timeout_s,
-                )
-            if response.status_code == 200:
-                text = (response.json().get("text") or "").strip()
+            scribed = await scribe_transcribe(
+                audio_file.read(),
+                language,
+                None,
+                SCRIBE_MODEL_ID,
+                settings.stt_empty_fallback_timeout_s,
+                filename=filename,
+            )
+            if scribed is not None:
+                text = scribed.text
                 outcome = "recovered" if text else "empty"
         except Exception as e:
             logger.warning("Scribe fallback error: %s", type(e).__name__)
@@ -377,6 +413,7 @@ class VoiceTranscriber:
             no_speech_prob=0.0,
             avg_logprob=0.0,
             duration=empty.duration,
+            provider="elevenlabs",
         )
 
     async def _transcribe_retrying(self, **kwargs) -> TranscriptionResult:
@@ -384,6 +421,8 @@ class VoiceTranscriber:
         try:
             return await self._transcribe_openai(**kwargs)
         except TRANSIENT_ERRORS as e:
+            if _is_credit_exhausted(e):
+                raise  # no point waiting; transcribe() goes to the fallback
             logger.warning(
                 "Transcription transient failure, retrying once: %s", type(e).__name__
             )

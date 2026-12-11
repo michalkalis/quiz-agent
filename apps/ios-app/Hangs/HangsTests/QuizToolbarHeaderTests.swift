@@ -575,6 +575,7 @@ struct MCQListenBarPlacementTests {
     func dismissAffordanceIsOptIn() async throws {
         let vm = makeQuestionViewModel(question: Question.previewMCQ)
         vm.settings.thinkingTime = 30
+        vm.settings.quickGame = true  // the answer-time line shows only in a Timed game (founder 2026-12-10)
         vm.thinkingTimeCountdown = 12
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {

@@ -765,7 +765,8 @@ struct QuestionView: View {
             if isRecording {
                 ListeningAnswerButton(
                     level: viewModel.recordingInputLevel,
-                    height: height
+                    height: height,
+                    hint: viewModel.questionVoiceNote(phase: phase)
                 ) {
                     Task { await viewModel.toggleRecording() }
                 }

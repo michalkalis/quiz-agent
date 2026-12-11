@@ -86,6 +86,48 @@ struct AnswerRecordingLookTests {
         }
     }
 
+    // WHY (founder 2026-12-11): a "didn't catch that" while the mic is open must still reach
+    // the player, but a line above the buttons made the content jump: it lives in the bar.
+    @Test("voice question: a recording hint replaces 'Listening…' inside the bar, with no note line")
+    func hintInsideBar() async throws {
+        let vm = makeVM(.recording)
+        let view = QuestionView(viewModel: vm)
+        try await ViewHosting.host(view) {
+            let plain = try view.inspect().find(viewWithAccessibilityIdentifier: "question.stop.label")
+            #expect(try plain.text().string() == "Listening…", "no hint: the word stays")
+            vm.recordingCoordinator.emptyAnswerRetryHintQuestionKey = Question.preview.id
+            await Task.yield()
+            let tree = try view.inspect()
+            let label = try tree.find(viewWithAccessibilityIdentifier: "question.stop.label")
+            #expect(try label.text().string() == "Didn't catch that")
+            #expect(!has("question.voiceNote", in: tree), "the hint is not also a separate line")
+        }
+    }
+
+    @Test("multiple choice: a recording hint replaces 'Listening…' inside the bar, with no note line")
+    func mcqHintInsideBar() async throws {
+        let vm = makeVM(.recording, question: Question.previewMCQ)
+        vm.recordingCoordinator.emptyAnswerRetryHintQuestionKey = Question.previewMCQ.id
+        let view = QuestionView(viewModel: vm)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            let label = try tree.find(viewWithAccessibilityIdentifier: "question.stop.label")
+            #expect(try label.text().string() == "Didn't catch that")
+            #expect(!has("question.voiceNote", in: tree))
+        }
+    }
+
+    // WHY: swapping the word must not resize the bar (the card above would jump).
+    @Test("the bar is the same size with the hint as with the word")
+    func barSizeIgnoresHint() {
+        func size(_ hint: QuestionVoiceNote?) -> CGSize {
+            UIHostingController(rootView: ListeningAnswerButton(level: RecordingInputLevel(), forceStill: true, hint: hint) {})
+                .sizeThatFits(in: CGSize(width: 358, height: 2000))
+        }
+        #expect(size(.answerDidNotCatch) == size(nil))
+        #expect(size(.spelling) == size(nil))
+    }
+
     // WHY: the founder saw the card and the question jump when recording began.
     // The footer's height must be the same in both states, with and without a hint.
     @Test("the footer keeps its height when recording starts and ends")
@@ -96,6 +138,8 @@ struct AnswerRecordingLookTests {
         #expect(Self.footerHeight(vm) == asking, "recording must not change what sits above the buttons")
         vm.recordingCoordinator.emptyAnswerRetryHintQuestionKey = Question.preview.id
         #expect(Self.footerHeight(vm) == asking, "a retry hint must not add a line while recording")
+        vm.recordingCoordinator.emptyAnswerRetryHintQuestionKey = nil
+        #expect(Self.footerHeight(vm) == asking, "and the footer is the same without the hint")
         vm.quizState = .askingQuestion
         #expect(Self.footerHeight(vm) == asking, "and the height is the same after it ends")
     }

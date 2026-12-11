@@ -18,6 +18,9 @@ struct ListeningAnswerButton: View {
     var height: CGFloat = 56
     /// Stand still even when the system allows motion (pixel snapshots).
     var forceStill = false
+    /// A recording-time hint (didn't catch / spelling) shown in place of the word
+    /// "Listening…" (founder 2026-12-11). The bar keeps its size either way.
+    var hint: QuestionVoiceNote?
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
@@ -30,10 +33,12 @@ struct ListeningAnswerButton: View {
         Button(action: action) {
             HStack(spacing: Theme.Hangs.Spacing.sm) {
                 stopGlyph
-                Text("Listening…")
+                label
                     .font(.system(.body, weight: .heavy))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
+                    .layoutPriority(1)
+                    .accessibilityIdentifier("question.stop.label")
                 bars
             }
             .foregroundStyle(Color.white)
@@ -44,8 +49,16 @@ struct ListeningAnswerButton: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        // Still the button that ends the recording: its name is the status word.
-        .accessibilityLabel(Text("Listening…"))
+        // Still the button that ends the recording: its name is the status word (after the hint, if any).
+        .accessibilityLabel(accessibilityName)
+    }
+
+    private var label: Text { hint?.text ?? Text("Listening…") }
+
+    /// The hint is read first, then what the button is: "Didn't catch that. Listening…".
+    private var accessibilityName: Text {
+        guard let hint else { return Text("Listening…") }
+        return hint.text + Text(". ") + Text("Listening…")
     }
 
     /// A rounded square on a soft disc: the stop sign, decorative (the button is the control).
@@ -71,7 +84,8 @@ struct ListeningAnswerButton: View {
             }
         }
         .frame(height: Metrics.barsHeight)
-        .frame(maxWidth: .infinity)
+        // A long hint takes most of the bar; the level bars keep a floor of width.
+        .frame(minWidth: Metrics.barsMinWidth, maxWidth: .infinity)
         .accessibilityHidden(true)
     }
 
@@ -82,6 +96,7 @@ struct ListeningAnswerButton: View {
         static let barCount = 26
         static let barGap: CGFloat = 3
         static let barsHeight: CGFloat = 30
+        static let barsMinWidth: CGFloat = 60
     }
 }
 
@@ -120,7 +135,10 @@ enum LevelBars {
         (0 ..< count).map { floor + 0.3 * (0.55 + 0.45 * abs(sin(Double($0) * 1.9))) }
     }
 
-    static func draw(_ heights: [Double], in context: inout GraphicsContext, size: CGSize, gap: CGFloat) {
+    static func draw(_ heights: [Double], in context: inout GraphicsContext, size: CGSize, gap: CGFloat, minBarWidth: CGFloat = 3) {
+        // Narrow room (a long hint beside the bars): draw only the newest bars that fit.
+        let fit = max(1, Int((size.width + gap) / (minBarWidth + gap)))
+        let heights = Array(heights.suffix(fit))
         guard !heights.isEmpty else { return }
         let width = (size.width - gap * CGFloat(heights.count - 1)) / CGFloat(heights.count)
         for (i, value) in heights.enumerated() {

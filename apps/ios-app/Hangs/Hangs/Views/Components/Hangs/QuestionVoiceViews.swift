@@ -40,20 +40,7 @@ struct QuestionVoiceNoteLine: View {
         }
     }
 
-    private var text: Text {
-        switch note {
-        case .commandsOff: Text("Commands are off")
-        case .preparing: Text("Preparing commands…")
-        case .speechOff: Text("Speech recognition is off")
-        case .micOff: Text("Microphone is off for Trubbo")
-        case .didNotCatch, .answerDidNotCatch: Text("Didn't catch that")
-        case .spelling:
-            Text(
-                "Or spell it: P, A, R, I, S",
-                comment: "Under 'Listening…' after the player rejected a transcript: the answer can be spoken letter by letter. Short, it shares one line with the countdown. The example spells Paris as it is written in this language."
-            )
-        }
-    }
+    private var text: Text { note.text }
 
     @ViewBuilder private var control: some View {
         switch note.action {
@@ -194,4 +181,23 @@ private enum QuestionVoiceMetrics {
     static let lineGap: CGFloat = 10
     static let secondsWidth: CGFloat = 30
     static let trackOpacity = 0.22
+}
+
+extension QuestionVoiceNote {
+    /// The note's words, shared by the quiet line and the recording button, which
+    /// shows the recording-time hints in place of "Listening…".
+    var text: Text {
+        switch self {
+        case .commandsOff: Text("Commands are off")
+        case .preparing: Text("Preparing commands…")
+        case .speechOff: Text("Speech recognition is off")
+        case .micOff: Text("Microphone is off for Trubbo")
+        case .didNotCatch, .answerDidNotCatch: Text("Didn't catch that")
+        case .spelling:
+            Text(
+                "Or spell it: P, A, R, I, S",
+                comment: "Under 'Listening…' after the player rejected a transcript: the answer can be spoken letter by letter. Short, it shares one line with the countdown. The example spells Paris as it is written in this language."
+            )
+        }
+    }
 }

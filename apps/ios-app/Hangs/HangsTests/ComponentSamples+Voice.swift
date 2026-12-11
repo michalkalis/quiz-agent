@@ -50,6 +50,11 @@ nonisolated extension ComponentSample {
                 ListeningAnswerButton(level: RecordingInputLevel(), forceStill: true) {}
                     .padding(.horizontal, Theme.Hangs.Spacing.md)
             },
+            // 2026-12-11: a recording-time hint sits in the bar in place of "Listening…".
+            ComponentSample("listeningAnswerButton.recordingHint") {
+                ListeningAnswerButton(level: RecordingInputLevel(), forceStill: true, hint: .spelling) {}
+                    .padding(.horizontal, Theme.Hangs.Spacing.md)
+            },
         ]
     }
 

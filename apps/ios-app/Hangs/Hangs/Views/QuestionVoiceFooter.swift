@@ -137,6 +137,12 @@ struct QuestionVoiceFooter: View {
         )
     }
 
+    /// The hint of an open answer mic (didn't catch / spelling): shown inside the
+    /// recording button, never as a line (founder 2026-12-11).
+    private var recordingHint: QuestionVoiceNote? {
+        isRecording ? viewModel.questionVoiceNote(phase: commandPhase) : nil
+    }
+
     private var note: QuestionVoiceNote? {
         // Recording: the only strip is the answer-time line on the card.
         guard !viewModel.isSilentMode, !isRecording else { return nil }
@@ -175,7 +181,7 @@ struct QuestionVoiceFooter: View {
     @ViewBuilder private var recordButton: some View {
         Group {
             if isRecording {
-                ListeningAnswerButton(level: viewModel.recordingInputLevel, height: rowHeight) {
+                ListeningAnswerButton(level: viewModel.recordingInputLevel, height: rowHeight, hint: recordingHint) {
                     Task { await viewModel.toggleRecording() }
                 }
                 .accessibilityIdentifier("question.stop")

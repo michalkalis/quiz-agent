@@ -1,9 +1,9 @@
 # texts
 ТВОЯ ВІДПОВІДЬ
 Nothing heard
-«Повтори»
-«Ще раз»
-«Пропусти»
+Image('mic.fill') «Повтори»
+Image('mic.fill') «Ще раз»
+Image('mic.fill') «Пропусти»
 # identifiers
 confirmation.edit
 confirmation.noAnswer

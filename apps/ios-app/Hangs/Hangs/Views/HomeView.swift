@@ -76,25 +76,25 @@ struct HomeView: View {
                     AppNoticeBanner(store: appConfig)
                 }
 
-                HomeSetupSection(viewModel: viewModel, tilesTouched: tilesTouched, openCategories: { showingCategoryPicker = true })
+                HomeSetupSection(viewModel: viewModel, tilesTouched: tilesTouched, openCategories: { showingCategoryPicker = true }) {
+                    // #205.4: the daily challenge opens the page, right above the settings card
+                    // (founder 2026-12-10: it sat below the fold). #236: it is for adults, so
+                    // the family version leaves it out.
+                    if let appConfig, let dailyChallenge, !viewModel.isFamilyModeOn {
+                        HomeDailyChallengeSection(
+                            appConfig: appConfig,
+                            viewModel: dailyChallenge,
+                            language: Language.selectable(viewModel.settings.language).id,
+                            isStarting: viewModel.isStartingDailyChallenge,
+                            isStartDisabled: viewModel.quizState == .startingQuiz,
+                            onPlay: startDailyChallenge
+                        )
+                    }
+                }
 
                 // #232: the first launch's "quiz link from a friend?" row.
                 if let appConfig, let sharedQuiz {
                     HomeSharedQuizPasteRow(inbox: sharedQuiz, appConfig: appConfig)
-                }
-
-                // #205.4: the daily challenge opens the page.
-                // #236: it is for adults, so the family version leaves it out.
-                if let appConfig, let dailyChallenge, !viewModel.isFamilyModeOn {
-                    HomeDailyChallengeSection(
-                        appConfig: appConfig,
-                        viewModel: dailyChallenge,
-                        language: Language.selectable(viewModel.settings.language).id,
-                        isStarting: viewModel.isStartingDailyChallenge,
-                        isStartDisabled: viewModel.quizState == .startingQuiz,
-                        voiceOnly: viewModel.usesVoiceOnlyLimit,
-                        onPlay: startDailyChallenge
-                    )
                 }
 
                 // #141: pick-and-play entry for owned custom packs, plus

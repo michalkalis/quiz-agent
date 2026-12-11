@@ -316,6 +316,25 @@ struct HomeSetupBehaviourTests {
         }
     }
 
+    // WHY (founder 2026-12-10, TestFlight 1.4 build 97): the daily challenge sat
+    // below the fold and nobody saw it. It belongs between the tiles and the
+    // settings card whose first row is the category.
+    @Test("the slot above the card (the daily challenge) comes after the tiles and before the settings card")
+    func slotOrder() async throws {
+        let view = HomeSetupSection(viewModel: makeViewModel(), tilesTouched: .constant(true), openCategories: {}) {
+            Color.clear.accessibilityIdentifier("probe.aboveCard")
+        }
+        try await ViewHosting.host(view) {
+            // Document order of every identified view.
+            let order = try view.inspect().findAll(where: { (try? $0.accessibilityIdentifier()) != nil })
+                .compactMap { try? $0.accessibilityIdentifier() }
+            let tiles = try #require(order.firstIndex(of: "home.tile.timed"))
+            let probe = try #require(order.firstIndex(of: "probe.aboveCard"))
+            let card = try #require(order.firstIndex(of: "home-categories-menu"))
+            #expect(tiles < probe && probe < card)
+        }
+    }
+
     @Test("the difficulty row changes the quiz settings")
     func difficultyRow() async throws {
         let vm = makeViewModel()

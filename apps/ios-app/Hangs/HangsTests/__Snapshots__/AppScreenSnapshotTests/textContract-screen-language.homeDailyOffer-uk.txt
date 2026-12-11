@@ -5,6 +5,9 @@ setup-voice
 setup-timed
 На час
 Без відліку
+Щоденний челендж
+5 питання
+Грати
 Категорія
 All Categories
 Категорія
@@ -23,9 +26,6 @@ Random
 Складність
 Гучність
 Усі налаштування вікторини
-щоденний челендж · 5 питання
-Заверши його й сьогодні маєш ще 10 питання.
-Грати
 Профіль
 trubbo
 Налаштування
@@ -33,14 +33,14 @@ trubbo
 # identifiers
 home.tile.voice
 home.tile.timed
+home.daily
+home.daily.questionCount
+home.daily.play
 home-categories-menu
 home.difficulty
 home.difficulty
 home.volume
 home.allSettings
-home.daily
-home.daily.bonusPromise
-home.daily.play
 home.profile
 home.settings
 home.startQuiz

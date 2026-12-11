@@ -5,6 +5,9 @@ setup-voice
 setup-timed
 На час
 Без відліку
+Щоденний челендж · готово
+Зіграно днів: 3
+4/5
 Категорія
 All Categories
 Категорія
@@ -23,9 +26,6 @@ Random
 Складність
 Гучність
 Усі налаштування вікторини
-Щоденний челендж · готово
-Зіграно днів: 3
-4/5
 Профіль
 trubbo
 Налаштування
@@ -33,14 +33,14 @@ trubbo
 # identifiers
 home.tile.voice
 home.tile.timed
+home.daily.open
+home.daily.daysPlayed
+home.daily.score
 home-categories-menu
 home.difficulty
 home.difficulty
 home.volume
 home.allSettings
-home.daily.open
-home.daily.daysPlayed
-home.daily.score
 home.profile
 home.settings
 home.startQuiz

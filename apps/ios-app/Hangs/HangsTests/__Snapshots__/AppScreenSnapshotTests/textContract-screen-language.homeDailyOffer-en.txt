@@ -5,6 +5,9 @@ Listens for commands
 setup-timed
 Timed
 No countdown
+Daily challenge
+5 questions
+Play
 Category
 All Categories
 Category
@@ -23,9 +26,6 @@ Random
 Difficulty
 Volume
 All quiz settings
-daily challenge · 5 questions
-Finish it and play 10 extra questions today.
-Play
 Profile
 trubbo
 Settings
@@ -33,14 +33,14 @@ Start
 # identifiers
 home.tile.voice
 home.tile.timed
+home.daily
+home.daily.questionCount
+home.daily.play
 home-categories-menu
 home.difficulty
 home.difficulty
 home.volume
 home.allSettings
-home.daily
-home.daily.bonusPromise
-home.daily.play
 home.profile
 home.settings
 home.startQuiz

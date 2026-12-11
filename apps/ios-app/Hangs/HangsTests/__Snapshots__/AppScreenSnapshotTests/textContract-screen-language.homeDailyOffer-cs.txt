@@ -5,6 +5,9 @@ Poslouchá povely
 setup-timed
 Na čas
 Bez odpočtu
+Denní výzva
+5 otázek
+Hrát
 Kategorie
 All Categories
 Kategorie
@@ -23,9 +26,6 @@ Random
 Obtížnost
 Hlasitost
 Všechna nastavení kvízu
-denní výzva · 5 otázek
-Dohraj ji a dnes máš 10 otázek navíc.
-Hrát
 Profil
 trubbo
 Nastavení
@@ -33,14 +33,14 @@ Start
 # identifiers
 home.tile.voice
 home.tile.timed
+home.daily
+home.daily.questionCount
+home.daily.play
 home-categories-menu
 home.difficulty
 home.difficulty
 home.volume
 home.allSettings
-home.daily
-home.daily.bonusPromise
-home.daily.play
 home.profile
 home.settings
 home.startQuiz

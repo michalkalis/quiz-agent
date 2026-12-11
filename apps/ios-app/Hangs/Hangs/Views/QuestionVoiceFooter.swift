@@ -59,7 +59,7 @@ struct QuestionVoiceFooter: View {
 
     /// #194 canvas: the footer shares the screen's 16pt edge.
     private static let gutter = Theme.Hangs.Spacing.md
-    private static let pairTypeCap = DynamicTypeSize.xLarge
+    static let pairTypeCap = DynamicTypeSize.xLarge
     /// Glyph size of the send control.
     private static let glyphSize: CGFloat = 17
     /// Bg-Typed: the typed answer reads larger than body text.

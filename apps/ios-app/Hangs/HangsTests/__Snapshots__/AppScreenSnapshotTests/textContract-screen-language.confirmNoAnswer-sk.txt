@@ -1,9 +1,9 @@
 # texts
 TVOJA ODPOVEĎ
 Nothing heard
-„Zopakuj“
-„Znova“
-„Ďalšia“
+Image('mic.fill') „Zopakuj“
+Image('mic.fill') „Znova“
+Image('mic.fill') „Ďalšia“
 # identifiers
 confirmation.edit
 confirmation.noAnswer

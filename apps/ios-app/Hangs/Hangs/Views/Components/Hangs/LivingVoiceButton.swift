@@ -19,6 +19,9 @@ import SwiftUI
 
 struct LivingVoiceButton: View {
     let title: LocalizedStringKey
+    /// The word the player actually says, when it is shorter than the title ("Next" for
+    /// "Next quiz"): shown in quotes while the command is live; idle shows `title`.
+    var spokenTitle: LocalizedStringKey?
     /// VoiceOver's name when the printed word is a short form of it.
     var accessibilityTitle: LocalizedStringKey?
     var role: LivingVoiceButtonRole = .primary
@@ -114,21 +117,20 @@ struct LivingVoiceButton: View {
     private func label(at time: TimeInterval) -> some View {
         // The quote marks are one localized format ("Spoken word: %@": en “…”, sk/cs „…“, uk «…»).
         let cue = showsSpeakingCue && state.offersSpokenCommand
-        let word: Text = cue ? Text("Spoken word: \(Text(title))") : Text(title)
-        return HStack(spacing: 6) {
-            if cue {
-                // Decorative: VoiceOver reads the plain word (`accessibilityLabel`).
-                Image(systemName: "mic.fill")
-                    .accessibilityHidden(true)
-            }
-            word
-                .lineLimit(1)
-                // The mic and quotes cost width: shrink further and pad less before ever clipping.
-                .minimumScaleFactor(cue ? 0.5 : 0.7)
-        }
-        .font(.system(role == .primary ? .body : .subheadline, weight: .heavy))
-        .foregroundStyle(wordStyle(at: time))
-        .padding(.horizontal, cue ? 12 : (role == .primary ? 28 : 20))
+        // The microphone and the word are ONE text run (the icon is inline in it), so the
+        // light that runs along the word (`wordStyle`) crosses both as one label. As
+        // sibling views each would get its own gradient and the icon would sit flat.
+        // VoiceOver reads the plain title (`accessibilityLabel`), never the symbol.
+        let label: Text = cue
+            ? Text("\(Image(systemName: "mic.fill")) \(Text("Spoken word: \(Text(spokenTitle ?? title))"))")
+            : Text(title)
+        return label
+            .lineLimit(1)
+            // The mic and quotes cost width: shrink further and pad less before ever clipping.
+            .minimumScaleFactor(cue ? 0.5 : 0.7)
+            .font(.system(role == .primary ? .body : .subheadline, weight: .heavy))
+            .foregroundStyle(wordStyle(at: time))
+            .padding(.horizontal, cue ? 12 : (role == .primary ? 28 : 20))
     }
 
     /// Solid word, or (while listening) a dimmed word with one bright band running over it.

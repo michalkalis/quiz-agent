@@ -1,9 +1,9 @@
 # texts
 YOU SAID
 Nothing heard
-“Repeat”
-“Again”
-“Next”
+Image('mic.fill') “Repeat”
+Image('mic.fill') “Again”
+Image('mic.fill') “Next”
 # identifiers
 confirmation.edit
 confirmation.noAnswer

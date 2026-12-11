@@ -26684,6 +26684,36 @@
           }
         }
       }
+    },
+    "Next (the spoken word at the round end)" : {
+      "comment" : "The word the player says at the round end, shown in quotes on the Next quiz button while the command is live (#257): the button's own title is 'Next quiz', the spoken word is only 'next'. Must stay one of the round-end next words in VoiceCommandLexicon+Buttons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ďalší"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Další"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Далі"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

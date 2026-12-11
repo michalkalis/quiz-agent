@@ -16,13 +16,18 @@ import ViewInspector
 @MainActor
 @Suite("LivingVoiceButton speaking cue")
 struct LivingVoiceButtonSpeakingCueTests {
+    // The microphone is inline in the word's single Text run (so the living shimmer
+    // crosses both), so it shows up as an image attachment inside the Text, not as a
+    // separate Image view.
     private func inspect(_ state: LivingVoiceButtonState) async throws -> (icons: [String], texts: [String]) {
         let view = LivingVoiceButton(title: "Next", state: state, forceStill: true) {}
         var icons: [String] = []
         var texts: [String] = []
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            icons = tree.findAll(ViewType.Image.self).compactMap { try? $0.actualImage().name() }
+            icons = tree.findAll(ViewType.Text.self).flatMap { text in
+                (try? text.images().compactMap { try? $0.inspect().image().actualImage().name() }) ?? []
+            }
             texts = tree.findAll(ViewType.Text.self).compactMap { try? $0.string() }
         }
         return (icons, texts)
@@ -33,7 +38,7 @@ struct LivingVoiceButtonSpeakingCueTests {
         for state in [LivingVoiceButtonState.listening, .recognized] {
             let shown = try await inspect(state)
             #expect(shown.icons.contains("mic.fill"), "\(state): \(shown.icons)")
-            #expect(shown.texts.contains("“Next”"), "\(state): \(shown.texts)")
+            #expect(shown.texts.contains { $0.contains("“Next”") }, "\(state): \(shown.texts)")
         }
     }
 

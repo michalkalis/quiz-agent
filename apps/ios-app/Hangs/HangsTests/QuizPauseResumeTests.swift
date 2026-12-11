@@ -243,11 +243,13 @@ struct QuizPauseResumeTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // #257.2: the frozen 6 s sits in the Answer button (voice) or on the
-            // quiet countdown line (multiple choice has no Answer button).
-            let inButton = (try? tree.find(viewWithAccessibilityIdentifier: "question.record").find(text: "6 s")) != nil
-            let onLine = (try? tree.find(viewWithAccessibilityIdentifier: "question.countdown").text().string()) == "6 s"
-            #expect(inButton || onLine, "the screen lost the think state and its frozen 6 s")
+            // Founder 2026-12-10: only a Timed game shows seconds (the line on the card),
+            // and a Timed game has no pause. A paused game keeps the frozen 6 s in the
+            // model and draws no number, but never the reading caption.
+            #expect(vm.answerWindowRemaining == 6, "the screen lost the think state and its frozen 6 s")
+            #expect(throws: (any Error).self, "an untimed game shows no seconds line") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.countdown")
+            }
             #expect(throws: (any Error).self, "the bar claims the app is reading while it is paused and silent") {
                 try tree.find(text: "Reading the question")
             }

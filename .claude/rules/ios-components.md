@@ -69,6 +69,7 @@ images the design catalog is built from). Tokens: `Utilities/Theme.swift` only.
 | `PlanVoiceAnswersLine` | Voice answers left this month, inside the free plan card (Profile only). |
 | `HomePacksSection`, `HomePackRow`, `HomeCreatePackRow` | The user's question packs on Home (owns `MyPacksViewModel`): a pack row with play and menu, and the "create a pack" row under them. |
 | `HomeSetupTile` | Home game-setup tile (#257.3): a switch with a picture, title and one status line (Voice, Timed). On = ink ring, colour picture and check; off = greyed. Breathes until first touched. |
+| `HomeSetupSection` | The game-setup block on Home: the Voice and Timed tiles, the answer-time row under them (also with Voice off + Timed on) and the category row. |
 | `HomeStartRow` | Bottom row of Home: Start (wider) beside Multiplayer, with the nearby-game notice above; stacks at large text. |
 | `HomeMultiplayerButton` | Quieter white pill beside Start that opens the game together (#257.8). |
 | `HomeNearbyNotice` | One-line "A game is nearby" notice with a Join pill above the Home buttons; never shows the host's name. |

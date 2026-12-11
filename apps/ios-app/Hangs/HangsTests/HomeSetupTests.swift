@@ -239,29 +239,29 @@ struct HomeSetupBehaviourTests {
         #expect(shown.contains("home-categories-menu") && shown.contains("home.difficulty"), "kids off = the classic rows")
     }
 
-    // WHY: a silent timed game runs on its own fixed deadlines, so a seconds
-    // preset would promise something that does not apply.
-    @Test("Timed with Voice off hides the seconds row and the tile shows no number")
-    func silentTimedHasNoSeconds() async throws {
+    // WHY (founder 2026-12-10): Timed always offers its time, with Voice off
+    // too; the tile and the game then run on the chosen seconds.
+    @Test("Timed with Voice off still shows the seconds row, and the tile shows the number")
+    func silentTimedHasSeconds() async throws {
         let vm = makeViewModel()
         vm.settings.quickGame = true
         vm.settings.silentMode = true
         vm.settings.thinkingTime = 20
-        #expect(!vm.homeShowsTimeRow)
-        #expect(vm.homeTimeSeconds == nil)
-        #expect(vm.homeTimedIsSilentShort)
+        #expect(vm.homeShowsTimeRow)
+        #expect(vm.homeTimeSeconds == 20)
         let silent = try await ids(HomeSetupSection(viewModel: vm, tilesTouched: .constant(true), openCategories: {}))
-        #expect(!silent.contains("home.time"))
+        #expect(silent.contains("home.time"), "the time row is missing with Voice off")
 
         vm.settings.silentMode = false
         #expect(vm.homeShowsTimeRow)
         #expect(vm.homeTimeSeconds == 20)
-        #expect(!vm.homeTimedIsSilentShort)
         let voiced = try await ids(HomeSetupSection(viewModel: vm, tilesTouched: .constant(true), openCategories: {}))
         #expect(voiced.contains("home.time"))
 
         vm.settings.quickGame = false
-        #expect(!vm.homeTimedIsSilentShort && vm.homeTimeSeconds == nil)
+        #expect(!vm.homeShowsTimeRow && vm.homeTimeSeconds == nil)
+        let relaxed = try await ids(HomeSetupSection(viewModel: vm, tilesTouched: .constant(true), openCategories: {}))
+        #expect(!relaxed.contains("home.time"))
     }
 
     // WHY: "3 selected" told nothing; the row names the picks.

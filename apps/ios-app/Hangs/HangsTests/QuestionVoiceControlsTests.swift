@@ -15,13 +15,21 @@ import Testing
 struct QuestionVoiceControlsTests {
     // MARK: - Button state
 
-    @Test("only the command being recognised fills; the others keep listening")
-    func recognisingFillsOnlyItsOwnButton() {
-        let heard = CommandHeard(command: .next, certainty: 0.6)
-        // A fill on the wrong button would tell the player the wrong word is being heard.
-        #expect(QuestionVoiceControls.buttonState(for: .next, heard: heard, isArmed: true) == .recognizing(progress: 0.6))
-        #expect(QuestionVoiceControls.buttonState(for: .answer, heard: heard, isArmed: true) == .listening)
-        #expect(QuestionVoiceControls.buttonState(for: .repeatQuestion, heard: heard, isArmed: true) == .listening)
+    @Test("a word still being recognised changes no button: no intermediate fill")
+    func recognisingFillsNothing() {
+        // Founder 2026-12-10: only the match is shown. A half-heard word on any button would be the old progress fill.
+        for certainty in [0.1, 0.6, 0.99] {
+            let heard = CommandHeard(command: .next, certainty: certainty)
+            #expect(QuestionVoiceControls.buttonState(for: .next, heard: heard, isArmed: true) == .listening)
+            #expect(QuestionVoiceControls.buttonState(for: .answer, heard: heard, isArmed: true) == .listening)
+        }
+    }
+
+    @Test("only the matched command's own button confirms")
+    func matchConfirmsOnlyItsButton() {
+        #expect(QuestionVoiceControls.buttonState(for: .next, heard: .fired(.next), isArmed: true) == .recognized)
+        // The flash on the wrong button would tell the player the wrong word was heard.
+        #expect(QuestionVoiceControls.buttonState(for: .answer, heard: .fired(.next), isArmed: true) == .listening)
     }
 
     @Test("a fired command flashes recognised, then the button returns to listening")
@@ -38,8 +46,7 @@ struct QuestionVoiceControlsTests {
 
     @Test("a disabled button never lights, even while its word is recognised")
     func disabledWins() {
-        let heard = CommandHeard(command: .next, certainty: 0.5)
-        #expect(QuestionVoiceControls.buttonState(for: .next, heard: heard, isArmed: true, isDisabled: true) == .disabled)
+        #expect(QuestionVoiceControls.buttonState(for: .next, heard: .fired(.next), isArmed: true, isDisabled: true) == .disabled)
     }
 
     // MARK: - Notes that replace the bar's explanations

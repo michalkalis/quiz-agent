@@ -503,7 +503,10 @@ struct QuestionView: View {
                 repeatButton(for: question)
             }
         } content: {
-            content()
+            VStack(spacing: 0) {
+                content()
+                answerTimeLine
+            }
         }
         .hangsCardArrival(trigger: cardArrival)
         // #194 B3: a new question deals a new card. `.task` runs after the first
@@ -511,6 +514,23 @@ struct QuestionView: View {
         .task(id: question.id) {
             guard cardMotion, !reduceMotion else { return }
             cardArrival += 1
+        }
+    }
+
+    /// Founder 2026-12-10, "time belongs to the question": the answer time is a
+    /// thin line on the bottom edge of the card, in every solo mode. Its slot is
+    /// kept while a window is set so the text does not jump when it appears.
+    @ViewBuilder private var answerTimeLine: some View {
+        if viewModel.reservesAnswerTimeLine {
+            let total = viewModel.answerWindowTotal
+            QuestionCountdownLine(
+                seconds: viewModel.answerWindowRemaining,
+                total: total,
+                isFrozen: viewModel.isAnswerWindowFrozen
+            )
+            .id(total)
+            .opacity(viewModel.showsAnswerTimeLine ? 1 : 0)
+            .padding(.top, Theme.Hangs.Spacing.xs)
         }
     }
 
@@ -705,8 +725,7 @@ struct QuestionView: View {
         let phase = viewModel.listenPhase(for: question)
         let note = viewModel.isSilentMode ? nil : viewModel.questionVoiceNote(phase: phase)
         let busy = viewModel.quizState == .processing || viewModel.quizState == .skipping
-        let thinkSeconds: Int? = if case let .thinking(remaining, total) = phase, total > 0, remaining > 0 { remaining } else { nil }
-        let showsLine = busy || note != nil || thinkSeconds != nil
+        let showsLine = busy || note != nil
         return ZStack {
             if busy {
                 QuestionProgressLine(label: isSkipping ? "Skipping the question" : "Processing…")
@@ -714,8 +733,6 @@ struct QuestionView: View {
             } else if let note {
                 QuestionVoiceNoteLine(note: note, onTurnOn: turnOnCommands, onOpenSettings: openSystemSettings)
                     .transition(.opacity)
-            } else if let thinkSeconds {
-                QuestionCountdownLine(seconds: thinkSeconds)
             }
         }
         .frame(maxWidth: .infinity)
@@ -747,7 +764,6 @@ struct QuestionView: View {
             if isRecording {
                 ListeningAnswerButton(
                     level: viewModel.recordingInputLevel,
-                    countdown: viewModel.answerWindowRemaining > 0 ? viewModel.answerWindowRemaining : nil,
                     height: height
                 ) {
                     Task { await viewModel.toggleRecording() }

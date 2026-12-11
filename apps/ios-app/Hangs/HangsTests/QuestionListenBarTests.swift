@@ -309,15 +309,15 @@ struct QuestionViewListenBarPresenceTests {
     @Test("the open question's Answer · Next · Type row stays one row with the think time on screen")
     func openQuestionFooterStaysOneRow() async throws {
         let vm = await makeArmedViewModel(question: .preview)
+        vm.settings.quickGame = true
         vm.thinkingTimeCountdown = 8
 
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // #257.2: the think time counts down inside the Answer button.
-            #expect(try tree.find(viewWithAccessibilityIdentifier: "question.record")
-                .find(ViewType.Button.self).accessibilityValue().string() == "8 seconds left",
-                "precondition: the countdown is on screen")
+            // Founder 2026-12-10: the think time is the line on the card.
+            #expect((try? tree.find(viewWithAccessibilityIdentifier: "question.countdown")) != nil,
+                    "precondition: the countdown is on screen")
 
             let row = try tree.find(ViewType.HStack.self, where: { stack in
                 (try? stack.find(viewWithAccessibilityIdentifier: "question.record")) != nil
@@ -334,6 +334,7 @@ struct QuestionViewListenBarPresenceTests {
     @Test("the MCQ Next button stays pinned with the think time on screen")
     func mcqFooterStaysPinned() async throws {
         let vm = await makeArmedViewModel(question: .previewMCQLongOptions)
+        vm.settings.quickGame = true
         vm.thinkingTimeCountdown = 8
 
         let view = QuestionView(viewModel: vm)

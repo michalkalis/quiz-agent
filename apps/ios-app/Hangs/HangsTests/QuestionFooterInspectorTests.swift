@@ -30,6 +30,7 @@ struct QuestionFooterInspectorTests {
             silenceDetectionService: MockSilenceDetectionService()
         )
         vm.currentQuestion = Question.preview // .text → voice body
+        vm.settings.quickGame = true // the answer-time line belongs to a timed game
         vm.quizState = .askingQuestion
         return vm
     }
@@ -57,19 +58,21 @@ struct QuestionFooterInspectorTests {
         #expect(vm.answerWindowTotal > 0, "…and the button's fill must still have a window to drain")
     }
 
-    /// #257.2 (founder 2026-12-08) reverses #188 G11: the hint bar is gone, so the
-    /// ONE countdown lives inside the Answer button, under its word (never over
-    /// it), and keeps running in the pink "Listening…" button while recording.
-    @Test("the countdown lives in the Answer button, in the think window AND while recording")
-    func countdownLivesInTheAnswerButton() async throws {
+    /// Founder 2026-12-10, "time belongs to the question": the ONE countdown is a
+    /// line on the question card, in the think window AND while recording; the
+    /// voice buttons carry no time at all.
+    @Test("the countdown is a line on the question card, not text in a button")
+    func countdownLivesOnTheCard() async throws {
         let vm = makeVoiceViewModel()
         vm.settings.thinkingTime = 10
         vm.thinkingTimeCountdown = 7
         let thinking = QuestionView(viewModel: vm)
         try await ViewHosting.host(thinking) {
             let tree = try thinking.inspect()
+            let line = try #require(try? tree.find(viewWithAccessibilityIdentifier: "question.countdown"))
+            #expect(try line.accessibilityLabel().string() == "7 seconds left", "VoiceOver reads the remaining seconds on the line")
             let button = try #require(try? tree.find(viewWithAccessibilityIdentifier: "question.record"))
-            #expect(Self.shows("7 s", in: button), "the think window is counted inside the button")
+            #expect(!Self.shows("7 s", in: button), "the button must show voice only, no time")
             #expect(throws: (any Error).self, "no bar is left to count it a second time") {
                 try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
             }
@@ -82,7 +85,9 @@ struct QuestionFooterInspectorTests {
         try await ViewHosting.host(recording) {
             let tree = try recording.inspect()
             let button = try #require(try? tree.find(viewWithAccessibilityIdentifier: "question.stop"))
-            #expect(Self.shows("12 s", in: button), "the recording window never goes blank")
+            #expect(!Self.shows("12 s", in: button), "the listening button shows no time either")
+            let line = try #require(try? tree.find(viewWithAccessibilityIdentifier: "question.countdown"))
+            #expect(try line.accessibilityLabel().string() == "12 seconds left", "the recording window never goes blank")
         }
     }
 

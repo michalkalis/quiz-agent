@@ -4,8 +4,8 @@
 //
 //  #257.1: DEBUG-only gallery of the living voice buttons. Settings → Developer →
 //  Voice buttons. Every state of the four buttons, primary and secondary (on the
-//  page and on a card), with sliders standing in for the voice level and the
-//  recognition progress, and a light / dark switch. Texts are runtime strings
+//  page and on a card), with a slider standing in for the voice level and a
+//  light / dark switch. Texts are runtime strings
 //  on purpose: this screen adds nothing to the string catalogue.
 //
 
@@ -16,21 +16,17 @@
         private enum Scheme: String, CaseIterable { case system, light, dark }
 
         @State private var level = 0.5
-        @State private var progress = 0.5
         @State private var scheme = Scheme.system
         @State private var autoDemo = true
         @State private var demoStart = Date()
 
         /// What the simulated speech is doing right now (Auto demo).
-        private enum DemoPhase { case listening, recognizing(Double), recognized }
+        private enum DemoPhase { case listening, recognized }
 
-        /// ~8 s loop: listen 2 s, recognise in jumps 0.4 / 0.75 / 1 (jumpy on purpose, like partial words), flash 1 s, back.
+        /// ~8 s loop: listen, the command matches and the button flashes, back.
         private static func demoPhase(at t: Double) -> DemoPhase {
             switch t.truncatingRemainder(dividingBy: 8) {
-            case ..<2: .listening
-            case ..<3.2: .recognizing(0.4)
-            case ..<4.4: .recognizing(0.75)
-            case ..<5.6: .recognizing(1)
+            case ..<5.6: .listening
             case ..<6.6: .recognized
             default: .listening
             }
@@ -61,20 +57,12 @@
         private func content(at t: Double) -> some View {
             let demo = autoDemo ? Self.demoPhase(at: t) : nil
             let shownLevel = autoDemo ? Self.demoLevel(at: t) : level
-            let listening = LivingVoiceButtonState.listening
-            let recognizing: LivingVoiceButtonState
-            switch demo {
-            case let .recognizing(p): recognizing = .recognizing(progress: p)
-            case .recognized: recognizing = .recognized
-            case .listening: recognizing = .listening
-            case nil: recognizing = .recognizing(progress: progress)
-            }
+            let live: LivingVoiceButtonState = if case .recognized = demo { .recognized } else { .listening }
             return ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     controls
                     section("Idle", .idle, level: shownLevel)
-                    section("Listening", listening, level: shownLevel)
-                    section("Recognizing", recognizing, level: shownLevel)
+                    section("Listening", live, level: shownLevel)
                     section("Recognized", .recognized, level: shownLevel)
                     section("Disabled", .disabled, level: shownLevel)
                     cardSection(level: shownLevel)
@@ -93,7 +81,6 @@
                     .accessibilityIdentifier("voiceButtons.autoDemo")
                     .onChange(of: autoDemo) { _, on in if on { demoStart = Date() } }
                 slider("Audio level", $level).disabled(autoDemo)
-                slider("Recognition progress", $progress).disabled(autoDemo)
             }
             .padding(12)
             .background(Theme.Hangs.Colors.bgCard, in: RoundedRectangle(cornerRadius: 16))

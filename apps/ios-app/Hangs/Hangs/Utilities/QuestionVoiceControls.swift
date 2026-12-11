@@ -7,8 +7,8 @@
 //  here, as pure mappings that can be tested without drawing anything:
 //
 //   - what each command button shows (`buttonState`): lit while the app
-//     listens for that command, filling while the phone recognises it, mint
-//     once it fired;
+//     listens for that command, mint for a moment once it fired (no fill while
+//     the word is still being recognised, founder 2026-12-10);
 //   - what the player must still be told when commands do not work
 //     (`QuestionVoiceNote`): the states the bar spoke that no button can say.
 //
@@ -23,8 +23,8 @@ enum QuestionVoiceControls {
 
     /// The state of the button for `command`.
     /// - Parameters:
-    ///   - heard: the command the phone is recognising right now (`CommandHeard`);
-    ///     its certainty is the share of the word matched so far.
+    ///   - heard: the command the phone recognised or is recognising (`CommandHeard`);
+    ///     only a fired one changes the button.
     ///   - isArmed: the app listens for this command in this phase.
     static func buttonState(
         for command: VoiceCommand,
@@ -33,9 +33,7 @@ enum QuestionVoiceControls {
         isDisabled: Bool = false
     ) -> LivingVoiceButtonState {
         if isDisabled { return .disabled }
-        if let heard, heard.command == command {
-            return heard.hasFired ? .recognized : .recognizing(progress: heard.certainty)
-        }
+        if let heard, heard.command == command, heard.hasFired { return .recognized }
         return isArmed ? .listening : .idle
     }
 }

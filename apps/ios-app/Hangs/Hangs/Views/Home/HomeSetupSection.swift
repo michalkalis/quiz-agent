@@ -130,7 +130,6 @@ struct HomeSetupSection<AboveCard: View>: View {
     }
 
     private var timedStatus: LocalizedStringKey {
-        if viewModel.homeTimedIsSilentShort { return "Short time per question" }
         guard let seconds = viewModel.homeTimeSeconds else { return "No countdown" }
         return "\(seconds) s per question"
     }

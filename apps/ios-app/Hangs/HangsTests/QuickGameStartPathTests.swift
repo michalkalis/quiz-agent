@@ -63,14 +63,14 @@ struct QuickGameStartPathTests {
     }
 
     /// WHY: the founder's report. Quick + quiet, in an ordinary round and in
-    /// the daily challenge: the question shows its 5 s (pick) or 15 s (type)
-    /// countdown from its first frame, and no pause.
+    /// the daily challenge: the question shows the chosen time (10 s here) as
+    /// its countdown from its first frame, pick or type, and no pause.
     @Test("quick and quiet: the countdown runs and there is no pause", arguments: [true, false], [false, true])
     func quickQuiet(mcq: Bool, daily: Bool) async {
         let question = mcq ? Question.previewMCQ : Fixtures.makeQuestion(id: "q_001")
         let (vm, _, _) = await start(quiet: true, question: question, daily: daily)
         #expect(vm.quizState == .askingQuestion)
-        let seconds = mcq ? QuizViewModel.quickChoiceDeadline : QuizViewModel.quickTypedDeadline
+        let seconds = vm.timedThinkingSeconds
         await pumpUntil({ vm.answerWindowTotal == seconds }, "no quick countdown on the question")
         #expect(vm.answerWindowRemaining == seconds)
         #expect(vm.listenPhase(for: question)?.countdown?.total == seconds, "the countdown has nowhere to show")
@@ -108,8 +108,8 @@ struct QuickGameStartPathTests {
             feedbackReceived: [],
             audio: nil
         )
-        await pumpUntil({ vm.answerWindowRemaining == QuizViewModel.quickChoiceDeadline }, "no countdown")
-        await clock.advance(by: .seconds(QuizViewModel.quickChoiceDeadline))
+        await pumpUntil({ vm.answerWindowRemaining == vm.timedThinkingSeconds }, "no countdown")
+        await clock.advance(by: .seconds(vm.timedThinkingSeconds))
         await pumpUntil({ vm.quickSkipNote != nil }, "the time ran out without moving on")
         #expect(network.capturedTextInputInput == "skip", "the server records a skip, a miss on its marks")
         #expect(vm.localDailyMarks == [false], "the end screen's marks before the server summary")

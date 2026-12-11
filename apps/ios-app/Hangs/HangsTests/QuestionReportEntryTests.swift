@@ -125,12 +125,12 @@ struct QuestionReportEntryTests {
     /// WHY (founder 2026-12-02): in the quick game the time stops while the
     /// report sheet covers the question, although the quick game has no
     /// pause button; closing it gives back exactly the time that was left.
-    @Test("quick game: the 5 s clock stands while the report is open and goes on after")
+    @Test("quick game: the chosen 10 s clock stands while the report is open and goes on after")
     func quickGameClockStops() async {
         let rig = makeRig(quick: true, silent: true, question: Question.previewMCQ)
         rig.vm.startRecordingOrTimer(afterSilentRead: true)
-        await pumpUntil({ rig.vm.answerWindowRemaining == 5 }, "no 5 s countdown")
-        await rig.clock.advance(by: .seconds(2))
+        await pumpUntil({ rig.vm.answerWindowRemaining == 10 }, "no 10 s countdown (the seconds chosen on Home)")
+        await rig.clock.advance(by: .seconds(7))
 
         rig.vm.questionReportOpened(screen: .question)
         await rig.clock.advance(by: .seconds(60))

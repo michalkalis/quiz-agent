@@ -112,8 +112,8 @@ struct QuestionVoiceFooter: View {
 
     /// #257.2: the line between the card and the buttons. Not a bar: it holds
     /// only what a button cannot say (`QuestionVoiceNote`), the low progress
-    /// line while an answer is graded or a skip loads, or (where there is no
-    /// Answer button to carry it) the answer time.
+    /// line while an answer is graded or a skip loads. The answer time is not
+    /// here: it is the line on the question card.
     @ViewBuilder private var statusLine: some View {
         if isEvaluating || isSkipping {
             QuestionProgressLine(label: isSkipping ? "Skipping the question" : "Processing…")
@@ -121,8 +121,6 @@ struct QuestionVoiceFooter: View {
         } else if let note {
             QuestionVoiceNoteLine(note: note, onTurnOn: turnOnCommands, onOpenSettings: openSystemSettings)
                 .transition(.opacity)
-        } else if (showTextInput || viewModel.isSilentMode), viewModel.answerWindowRemaining > 0 {
-            QuestionCountdownLine(seconds: viewModel.answerWindowRemaining)
         }
     }
 
@@ -160,16 +158,15 @@ struct QuestionVoiceFooter: View {
     /// `.askingQuestion` and stops + submits from `.recording`. Auto-record still
     /// fires on its own via `startRecordingOrTimer()`.
     ///
-    /// #257.2 (founder 2026-12-08): a living voice button. The think window counts
-    /// down inside it, the word "Answer" is the voice command that opens the mic
+    /// #257.2 (founder 2026-12-08): a living voice button. The word "Answer" is
+    /// the voice command that opens the mic
     /// (it lights while the app listens for it); while the mic is open it reads
     /// "Listening…" in the pink answer hue, its orb follows the real input level,
     /// and a tap ends the recording (it replaced the Stop button).
     @ViewBuilder private var recordButton: some View {
-        let countdown = viewModel.answerWindowRemaining > 0 ? viewModel.answerWindowRemaining : nil
         Group {
             if isRecording {
-                ListeningAnswerButton(level: viewModel.recordingInputLevel, countdown: countdown, height: rowHeight) {
+                ListeningAnswerButton(level: viewModel.recordingInputLevel, height: rowHeight) {
                     Task { await viewModel.toggleRecording() }
                 }
                 .accessibilityIdentifier("question.stop")
@@ -180,8 +177,7 @@ struct QuestionVoiceFooter: View {
                     hue: .green,
                     state: viewModel.voiceButtonState(for: .answer, phase: commandPhase, isDisabled: isSkipping || isEvaluating),
                     level: QuestionVoiceControls.commandListeningLevel,
-                    height: rowHeight,
-                    countdown: viewModel.quizState == .askingQuestion ? countdown : nil
+                    height: rowHeight
                 ) {
                     // 2026-11-21: with the voice answers used up, Answer opens the
                     // typed field instead of a mic the server would refuse.

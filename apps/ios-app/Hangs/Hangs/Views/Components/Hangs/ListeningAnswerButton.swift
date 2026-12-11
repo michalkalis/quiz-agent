@@ -41,7 +41,7 @@ struct ListeningAnswerButton: View {
                     .accessibilityIdentifier("question.stop.label")
                 bars
             }
-            .foregroundStyle(Color.white)
+            .foregroundStyle(Theme.Hangs.Colors.textOnAccent)
             .padding(.horizontal, Theme.Hangs.Spacing.md)
             .frame(maxWidth: .infinity, minHeight: height)
             .fixedSize(horizontal: false, vertical: true)
@@ -64,11 +64,11 @@ struct ListeningAnswerButton: View {
     /// A rounded square on a soft disc: the stop sign, decorative (the button is the control).
     private var stopGlyph: some View {
         Circle()
-            .fill(Color.white.opacity(0.22))
+            .fill(Theme.Hangs.Colors.textOnAccent.opacity(0.22))
             .frame(width: Metrics.glyphDisc, height: Metrics.glyphDisc)
             .overlay(
                 RoundedRectangle(cornerRadius: Metrics.glyphCorner)
-                    .fill(Color.white)
+                    .fill(Theme.Hangs.Colors.textOnAccent)
                     .frame(width: Metrics.glyphSquare, height: Metrics.glyphSquare)
             )
             .accessibilityHidden(true)

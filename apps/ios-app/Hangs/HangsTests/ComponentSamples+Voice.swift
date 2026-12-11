@@ -58,20 +58,20 @@ nonisolated extension ComponentSample {
             ComponentSample("voiceNoteLine.micOff") { QuestionVoiceNoteLine(note: .micOff, onTurnOn: {}, onOpenSettings: {}) },
             ComponentSample("voiceNoteLine.didNotCatch") { QuestionVoiceNoteLine(note: .didNotCatch, onTurnOn: {}, onOpenSettings: {}) },
             ComponentSample("voiceNoteLine.spelling") { QuestionVoiceNoteLine(note: .spelling, onTurnOn: {}, onOpenSettings: {}) },
-            ComponentSample("countdownLine.full") { countdownCard(seconds: 10) },
-            ComponentSample("countdownLine.mid") { countdownCard(seconds: 5) },
-            ComponentSample("countdownLine.lastSeconds") { countdownCard(seconds: 1) },
+            ComponentSample("countdownLine.full") { countdownCard(QuestionCountdownLine(seconds: 10, total: 10, isFrozen: true)) },
+            ComponentSample("countdownLine.mid") { countdownCard(QuestionCountdownLine(seconds: 5, total: 10, isFrozen: true)) },
+            ComponentSample("countdownLine.lastSeconds") { countdownCard(QuestionCountdownLine(seconds: 1, total: 10, isFrozen: true)) },
         ]
     }
 
     /// The answer time as the line on the bottom edge of the question card (founder
     /// 2026-12-10), frozen as if paused so the pixels do not depend on the second.
-    @MainActor private static func countdownCard(seconds: Int) -> some View {
+    @MainActor private static func countdownCard(_ line: QuestionCountdownLine) -> some View {
         HangsDeckCard(style: Theme.Hangs.Category.style(for: "geography-world"), categoryName: "Zemepis") {
             VStack(spacing: 0) {
                 Text(verbatim: "Ktoré mesto leží naraz v Európe aj v Ázii?").font(.hangsTitle)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
-                QuestionCountdownLine(seconds: seconds, total: 10, isFrozen: true)
+                line
                     .padding(.top, Theme.Hangs.Spacing.xs)
             }
         }

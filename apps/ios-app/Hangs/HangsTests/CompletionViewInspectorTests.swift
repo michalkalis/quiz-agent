@@ -258,7 +258,7 @@ struct CompletionViewPlayAgainTests {
             let tree = try view.inspect()
             #expect(!vm.taskBag.contains(.quizStart))
 
-            try tree.find(viewWithAccessibilityIdentifier: "completion.playAgain").button().tap()
+            try tree.find(viewWithAccessibilityIdentifier: "completion.playAgain").find(ViewType.Button.self).tap()
             #expect(vm.taskBag.contains(.quizStart),
                     "an untracked Task { } here survives resetToHome()'s cancelAll and speaks TTS on Home")
 
@@ -306,7 +306,7 @@ struct CompletionViewRoundEndLayoutTests {
             #expect(!texts.contains("Play Again"))
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "completion.home") }
             // Same action as before: a tracked new round (see the V15 suite).
-            try tree.find(viewWithAccessibilityIdentifier: "completion.playAgain").button().tap()
+            try tree.find(viewWithAccessibilityIdentifier: "completion.playAgain").find(ViewType.Button.self).tap()
             #expect(vm.taskBag.contains(.quizStart))
             vm.taskBag.cancelAll()
         }

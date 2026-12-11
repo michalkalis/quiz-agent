@@ -131,7 +131,7 @@ extension QuizViewModel {
     /// the score the paywall follows (`showRoundEndPaywall`).
     func announceSetFinished(thenPaywall quotaLimit: QuotaLimitError? = nil) {
         roundEndLineStarted = true
-        let commands = spokenCommands(VoiceCommandLexicon.commands(on: .setEnd))
+        let commands = spokenCommands(VoiceCommandLexicon.commands(on: .setEnd).filter { offersCommand($0, on: .setEnd) })
         let correct = sessionCorrectCount
         let total = currentSession?.maxQuestions ?? settings.numberOfQuestions
         let language = promptLanguage

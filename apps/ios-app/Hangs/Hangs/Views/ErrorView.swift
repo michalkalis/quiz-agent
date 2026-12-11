@@ -113,7 +113,13 @@ struct ErrorView: View {
         VStack(spacing: Theme.Hangs.Spacing.xs) {
             switch model.retryAction {
             case .retryOperation:
-                HangsPrimaryButton(title: "Try Again", icon: "arrow.clockwise") {
+                LivingVoiceButton(
+                    title: "Try Again",
+                    role: .primary,
+                    hue: .green,
+                    state: viewModel.endScreenButtonState(for: .again, on: .error),
+                    level: QuestionVoiceControls.commandListeningLevel
+                ) {
                     viewModel.retryFromErrorScreen()
                 }
                 .accessibilityIdentifier("error.retry")

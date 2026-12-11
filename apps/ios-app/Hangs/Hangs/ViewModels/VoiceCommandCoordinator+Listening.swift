@@ -132,14 +132,6 @@ extension VoiceCommandCoordinator {
         return commandCapturePhase == .listening ? .listening : .readingBack
     }
 
-    /// The sheet's hint sentence for either `SheetListenerState` case — the
-    /// words are the same whether the listener has reported LIVE yet or not,
-    /// so the `.readingBack` pill can show them too instead of going blank.
-    var sheetHint: String? {
-        guard sheetListenerState != nil else { return nil }
-        return VoiceCommandLexicon.hint(on: isNoAnswerSheet() ? .noAnswer : .confirmation, language: commandLanguage)
-    }
-
     /// Arm or tear down the command/VAD listener to match the current window.
     /// Idempotent (the underlying choke points are).
     func syncCommandListenerWindow() async {

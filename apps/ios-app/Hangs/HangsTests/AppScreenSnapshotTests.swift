@@ -36,6 +36,8 @@ enum AppScreen: String, CaseIterable {
     case completion, completionUpsell
     case setRecap
     case confirmTranscribing, confirmTranscript
+    /// #257: the no-answer sheet with all three spoken words live (mic + quotes), the width case.
+    case confirmNoAnswer
     case orderForm, orderSummary, orderPreparing, orderReadyGenerating, orderReady, orderFailed
     /// #240: the wait for a custom pack ran out while the pack is still being made.
     case orderStillPreparing

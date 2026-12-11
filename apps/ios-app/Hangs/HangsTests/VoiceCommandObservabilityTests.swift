@@ -93,12 +93,12 @@ struct VoiceCommandObservabilityTests {
         let (vm, _, _) = makeVM()
         vm.quizState = .processing
         #expect(vm.sheetListenerState == .readingBack, "sheet is up, listener not armed yet")
-        #expect(vm.sheetHintWords != nil, "the hint words must not go blank during the gap")
+        #expect(vm.sheetAgainState == .idle, "Again stays a plain button during the read-back gap")
 
         await vm.audioDeviceState.startSilenceDetectionListening()
         #expect(vm.voiceCommandCoordinator.commandCapturePhase == .listening)
         #expect(vm.sheetListenerState == .listening)
-        #expect(vm.sheetHintWords == vm.voiceHintWords, "same words once actually listening")
+        #expect(vm.sheetAgainState == .listening, "Again carries the listening state once the window is live")
     }
 
     @Test("indicator stays hidden when the recognizer is unavailable (never lies)")

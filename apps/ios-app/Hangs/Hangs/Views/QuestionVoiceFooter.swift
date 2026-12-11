@@ -59,7 +59,7 @@ struct QuestionVoiceFooter: View {
 
     /// #194 canvas: the footer shares the screen's 16pt edge.
     private static let gutter = Theme.Hangs.Spacing.md
-    private static let pairTypeCap = DynamicTypeSize.xLarge
+    static let pairTypeCap = DynamicTypeSize.xLarge
     /// Glyph size of the send control.
     private static let glyphSize: CGFloat = 17
     /// Bg-Typed: the typed answer reads larger than body text.
@@ -96,7 +96,10 @@ struct QuestionVoiceFooter: View {
                 }
             } else {
                 // #122: light sweep strip, glows only during feedback.
+                // While the answer is recorded the strip is not drawn, but its 4 pt
+                // stay: the card and the buttons must not move (founder 2026-12-10).
                 GlowSweepLine(phase: viewModel.voiceFeedbackPhase)
+                    .opacity(isRecording ? 0 : 1)
                     .padding(.horizontal, Self.gutter)
 
                 statusLine
@@ -134,8 +137,15 @@ struct QuestionVoiceFooter: View {
         )
     }
 
+    /// The hint of an open answer mic (didn't catch / spelling): shown inside the
+    /// recording button, never as a line (founder 2026-12-11).
+    private var recordingHint: QuestionVoiceNote? {
+        isRecording ? viewModel.questionVoiceNote(phase: commandPhase) : nil
+    }
+
     private var note: QuestionVoiceNote? {
-        guard !viewModel.isSilentMode else { return nil }
+        // Recording: the only strip is the answer-time line on the card.
+        guard !viewModel.isSilentMode, !isRecording else { return nil }
         return viewModel.questionVoiceNote(phase: commandPhase)
     }
 
@@ -146,8 +156,13 @@ struct QuestionVoiceFooter: View {
             if !viewModel.isSilentMode {
                 recordButton
             }
-            nextButton
-            typeButton
+            // #257 (founder 2026-12-10): while the answer is recorded the
+            // recording surface owns the whole row, so it differs from command
+            // listening; the command buttons come back when recording ends.
+            if !isRecording {
+                nextButton
+                typeButton
+            }
         }
         // Answer and Next read as a pair, so both labels scale together: capped at
         // the size where "Odpovedz" still fits beside "Ďalšia" without shrinking.
@@ -164,33 +179,15 @@ struct QuestionVoiceFooter: View {
     /// "Listening…" in the pink answer hue, its orb follows the real input level,
     /// and a tap ends the recording (it replaced the Stop button).
     @ViewBuilder private var recordButton: some View {
-        Group {
-            if isRecording {
-                ListeningAnswerButton(level: viewModel.recordingInputLevel, height: rowHeight) {
-                    Task { await viewModel.toggleRecording() }
-                }
-                .accessibilityIdentifier("question.stop")
-            } else {
-                LivingVoiceButton(
-                    title: "Answer",
-                    role: .primary,
-                    hue: .green,
-                    state: viewModel.voiceButtonState(for: .answer, phase: commandPhase, isDisabled: isSkipping || isEvaluating),
-                    level: QuestionVoiceControls.commandListeningLevel,
-                    height: rowHeight
-                ) {
-                    // 2026-11-21: with the voice answers used up, Answer opens the
-                    // typed field instead of a mic the server would refuse.
-                    if viewModel.isMicClosedForAnswers {
-                        openTypedAnswer()
-                    } else {
-                        Task { await viewModel.toggleRecording() }
-                    }
-                }
-                .accessibilityIdentifier("question.record")
-            }
-        }
-        .frame(maxWidth: .infinity)
+        QuestionAnswerButton(
+            viewModel: viewModel,
+            phase: commandPhase,
+            height: rowHeight,
+            hint: recordingHint,
+            // 2026-11-21: with the voice answers used up, Answer opens the
+            // typed field instead of a mic the server would refuse.
+            onMicClosed: openTypedAnswer
+        )
     }
 
     /// #257.2: "Next" written as a word, the voice command that skips the question.
@@ -319,4 +316,50 @@ struct QuestionVoiceFooter: View {
     /// An answer is being graded with no confirmation sheet in front of this
     /// footer — the typed path, and (invisibly, behind the sheet) the voice one.
     private var isEvaluating: Bool { viewModel.quizState == .processing }
+}
+
+/// The Answer button of the question screen's footer, shared by the open-question
+/// footer and the multiple-choice one (#257, founder 2026-12-11): a living voice
+/// button whose word "Answer" opens the mic; while the mic is open the full-width
+/// pink "Listening…" bar, whose tap ends the recording.
+struct QuestionAnswerButton: View {
+    @ObservedObject var viewModel: QuizViewModel
+    let phase: QuestionListenPhase?
+    let height: CGFloat
+    /// The hint shown inside the recording bar (didn't catch / spelling).
+    var hint: QuestionVoiceNote?
+    /// Tap while the voice answers are used up; `nil` on multiple choice, where
+    /// the button is not offered then (see `QuizViewModel.offersCommand`).
+    var onMicClosed: (() -> Void)?
+
+    var body: some View {
+        Group {
+            if viewModel.quizState == .recording {
+                ListeningAnswerButton(level: viewModel.recordingInputLevel, height: height, hint: hint) {
+                    Task { await viewModel.toggleRecording() }
+                }
+                .accessibilityIdentifier("question.stop")
+            } else {
+                LivingVoiceButton(
+                    title: "Answer",
+                    role: .primary,
+                    hue: .green,
+                    state: viewModel.voiceButtonState(
+                        for: .answer, phase: phase,
+                        isDisabled: viewModel.quizState == .skipping || viewModel.quizState == .processing
+                    ),
+                    level: QuestionVoiceControls.commandListeningLevel,
+                    height: height
+                ) {
+                    if viewModel.isMicClosedForAnswers, let onMicClosed {
+                        onMicClosed()
+                    } else {
+                        Task { await viewModel.toggleRecording() }
+                    }
+                }
+                .accessibilityIdentifier("question.record")
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
 }

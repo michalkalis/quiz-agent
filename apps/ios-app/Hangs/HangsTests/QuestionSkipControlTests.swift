@@ -100,12 +100,15 @@ struct QuestionSkipControlTests {
         let view = QuestionView(viewModel: makeViewModel(question: Question.preview))
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            let row = try tree.find(ViewType.HStack.self, where: { stack in
-                (try? stack.find(viewWithAccessibilityIdentifier: "question.record")) != nil
-                    && (try? stack.find(viewWithAccessibilityIdentifier: "question.skip")) != nil
-            })
-            #expect(row.count == 3, "the action row must stay Answer · Next · Type on one line, got \(row.count)")
-
+            // One HStack holds all three controls (Answer's own view nests, so the
+            // child count of the stack is not a reliable measure).
+            #expect(throws: Never.self, "the action row must stay Answer · Next · Type on one line") {
+                _ = try tree.find(ViewType.HStack.self, where: { stack in
+                    ["question.record", "question.skip", "question.textInputToggle"].allSatisfy {
+                        (try? stack.find(viewWithAccessibilityIdentifier: $0)) != nil
+                    }
+                })
+            }
         }
     }
 

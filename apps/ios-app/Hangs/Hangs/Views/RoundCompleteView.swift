@@ -131,9 +131,7 @@ struct RoundCompleteView: View {
     // MARK: - Shared quiz (#232)
 
     /// The round came from a friend's link (switch on).
-    private var isFriendsRound: Bool {
-        viewModel.activeShare != nil && viewModel.sharedQuizEnabled()
-    }
+    private var isFriendsRound: Bool { viewModel.isFriendsRound }
 
     /// The comparison has a link to read: the friend's, or the sender's once sent.
     private var showsSharing: Bool {
@@ -338,25 +336,10 @@ struct RoundCompleteView: View {
     // MARK: - Footer
 
     private var footer: some View {
-        VStack(spacing: Theme.Hangs.Spacing.sm) {
-            // Founder round 4: the commands are shown wherever they work —
-            // here "ďalší" starts the next quiz and "domov" goes Home.
-            if viewModel.commandListenerHint != nil {
-                ListenBar(
-                    mode: .command,
-                    feedback: viewModel.voiceFeedbackPhase,
-                    recognizingWord: viewModel.recognizingWord,
-                    heard: viewModel.commandHeard,
-                    commandHint: viewModel.voiceHintWords,
-                    language: viewModel.commandLanguage
-                )
-                .transition(.opacity)
-            }
-
-            VStack(spacing: Theme.Hangs.Spacing.xs) {
-                mainButton
-                homeButton
-            }
+        // #257: "Next quiz" and "Home" are the two words the round end
+        // listens for, so they are the living buttons, side by side.
+        RoundEndButtonRow(viewModel: viewModel, homeIdentifier: "\(route.idPrefix).home") {
+            mainButton
         }
         .padding(.horizontal, Theme.Hangs.Spacing.md)
         .padding(.bottom, Theme.Hangs.Spacing.md)
@@ -365,24 +348,11 @@ struct RoundCompleteView: View {
     /// #232 (4A): a friend's round is not played again; it is sent on.
     @ViewBuilder private var mainButton: some View {
         if isFriendsRound {
-            HangsPrimaryButton(title: "Send to a friend", icon: "square.and.arrow.up", isLoading: share.isCreating, action: sendToFriend)
+            HangsPrimaryButton(title: "Send to a friend", icon: "square.and.arrow.up", isLoading: share.isCreating, singleLineTitle: true, action: sendToFriend)
                 .accessibilityIdentifier("\(route.idPrefix).sendToFriend")
         } else {
-            playAgainButton
+            RoundEndNextButton(viewModel: viewModel) { viewModel.playAgain() }
+                .accessibilityIdentifier("\(route.idPrefix).playAgain")
         }
-    }
-
-    private var playAgainButton: some View {
-        HangsPrimaryButton(title: "Next quiz", trailingIcon: "arrow.right") {
-            viewModel.playAgain()
-        }
-        .accessibilityIdentifier("\(route.idPrefix).playAgain")
-    }
-
-    private var homeButton: some View {
-        HangsSecondaryButton(title: "Home", icon: "house.fill") {
-            viewModel.resetToHome()
-        }
-        .accessibilityIdentifier("\(route.idPrefix).home")
     }
 }

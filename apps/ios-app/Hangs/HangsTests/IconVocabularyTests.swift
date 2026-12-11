@@ -38,7 +38,10 @@ struct IconVocabularyTests {
     /// The quiz error screen is the one place a driver retries a failed
     /// operation; Home, My packs and the paywall already used `arrow.clockwise`
     /// for exactly that. One retry, one arrow.
-    @Test("the error screen's Try Again carries the same retry arrow as Home")
+    // #257: Try Again is now a living voice button (a spoken "again"); its leading
+    // icon slot is the microphone while the word is live, so it no longer carries
+    // an arrow. The intent that stays: the error screen never uses the REPLAY arrow.
+    @Test("the error screen's Try Again is a voice button and never wears the replay arrow")
     func retryArrowIsClockwise() async throws {
         let model = AppErrorModel(
             title: "Something went wrong",
@@ -48,7 +51,7 @@ struct IconVocabularyTests {
         let view = ErrorView(viewModel: Fixtures.makeViewModel(), model: model)
         try await ViewHosting.host(view) {
             let names = try glyphNames(view.inspect())
-            #expect(names.contains("arrow.clockwise"), "retry glyph drifted: \(names)")
+            #expect(try view.inspect().findAll(LivingVoiceButton.self).count == 1, "Try Again is the voice button")
             #expect(!names.contains("arrow.counterclockwise"),
                     "the counter-clockwise arrow is the REPLAY glyph, not retry")
         }

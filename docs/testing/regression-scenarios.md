@@ -101,6 +101,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-52 | `RSRoomTests.testRS52…` (+ unit `RoomPartialPackTests`) | `--ui-test-room-pack-making` (the mock room waits after question 1); the pack's next question arrives over the test listener (`/room/packReady`); the picker, the refusals, the guest's view and leaving while waiting are unit only |
 | RS-53 | `RSQuestionReportTests.testRS53a/b/c…` (+ unit `QuestionReportViewModelTests`, `QuestionReportOutboxTests`) | b holds `downloadAudio` (as RS-16) so the result's auto-advance cannot beat the menu tap |
 | RS-56 | (frozen scenario, no XCUITest yet; unit `AcceptAnswerTests`) | `--ui-test` with the mock `acceptAnswer` answering the point; wrong answer, report with "My answer should have counted", "Give me the point" |
+| RS-57 | `RSQuickNoteTests.testRS57…` | the Voice tile off and the Timed tile on, so a skip shows the quick-game note (`question.quickSkipNote`); a tap and a short swipe dismiss it |
 | RS-start / correct / incorrect / long / mcq-long / mcq-long-options / paywall / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged |
 | (a11y) | `A11yIdentifierTests.testHomeMenuItemsAreLocatableByIdentifier` | #180 track E guard: SwiftUI Menu items still expose their identifier to XCUITest |
 

@@ -4,8 +4,8 @@
 //
 //  #205.4: the daily challenge at the top of Home, shown only while the
 //  server switch is on. #253 (founder 2026-12-01): one compact row so Home
-//  stays calm. Not played: the title, the reward
-//  promise and a small play pill. Played: "done" (no date) with the days played
+//  stays calm. Not played: the title, the question
+//  count as its only subtitle (founder 2026-12-10) and a small play pill. Played: "done" (no date) with the days played
 //  beside it, the day's marks, the score and a chevron; the whole row opens
 //  the daily round end. The state is fetched again every time Home appears.
 //  A failed fetch shows the row to play (the start retries).
@@ -22,8 +22,6 @@ struct HomeDailyChallengeSection: View {
     let isStarting: Bool
     /// Any start is in flight: the controls wait.
     let isStartDisabled: Bool
-    /// #256 voice-only limit: the reward is extra voice answers today.
-    var voiceOnly = false
     /// Play the day's challenge, or (played) open its result.
     let onPlay: (DailyChallengeDay) -> Void
 
@@ -33,18 +31,20 @@ struct HomeDailyChallengeSection: View {
     /// (an implicit animation on the card alone would let them jump).
     @State private var shown: Shown?
 
-    private struct Shown: Equatable {
+    struct Shown: Equatable {
         var enabled: Bool
         var card: DailyChallengeViewModel.Card
-        var bonus: Int?
         var daysPlayed: Int?
+
+        /// Nothing while the switch is off: the observer is gone with the
+        /// hidden card, so a kept disabled snapshot would never be replaced.
+        var retained: Shown? { enabled ? self : nil }
     }
 
     private var current: Shown {
         Shown(
             enabled: appConfig.config.dailyChallengeEnabled,
             card: viewModel.card,
-            bonus: viewModel.bonusPromise,
             daysPlayed: viewModel.daysPlayed
         )
     }
@@ -63,12 +63,6 @@ struct HomeDailyChallengeSection: View {
         )
     }
 
-    private func bonusPromiseText(_ bonus: Int) -> Text {
-        voiceOnly
-            ? Text("Finish it and get \(bonus) extra voice answers today.")
-            : Text("Finish it and play \(bonus) extra questions today.")
-    }
-
     var body: some View {
         let shown = shown ?? current
         Group {
@@ -81,7 +75,7 @@ struct HomeDailyChallengeSection: View {
             }
         }
         .onChange(of: current, initial: true) { _, new in
-            withAnimation(reduceMotion || self.shown == nil ? nil : .snappy(duration: 0.4)) { self.shown = new }
+            withAnimation(reduceMotion || self.shown == nil ? nil : .snappy(duration: 0.4)) { self.shown = new.retained }
         }
     }
 
@@ -92,14 +86,11 @@ struct HomeDailyChallengeSection: View {
                 HStack(spacing: Theme.Hangs.Spacing.sm) {
                     VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
                         title("Daily challenge")
-                        // Subscribers and an older server have no reward: the title alone.
-                        if let bonus = shown.bonus {
-                            bonusPromiseText(bonus)
-                                .font(.hangsCaption)
-                                .foregroundStyle(Theme.Hangs.Colors.muted)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .accessibilityIdentifier("home.daily.bonusPromise")
-                        }
+                        Text("\(viewModel.questionCount) questions")
+                            .font(.hangsCaption)
+                            .foregroundStyle(Theme.Hangs.Colors.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("home.daily.questionCount")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     HangsPrimaryButton(

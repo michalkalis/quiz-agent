@@ -96,7 +96,7 @@ struct HomeNearbyNotice: View {
         var body: some View {
             Group { noticeBody }
                 .onChange(of: room.nearby.count, initial: true) { _, count in
-                    withAnimation(reduceMotion || shownCount == nil ? nil : .snappy(duration: 0.4)) { shownCount = count }
+                    withAnimation(reduceMotion || shownCount == nil ? nil : .snappy(duration: 0.4)) { shownCount = HomeNearbyNotice.retainedCount(count) }
                 }
         }
 
@@ -129,6 +129,13 @@ struct HomeNearbyNotice: View {
                 .transition(reduceMotion ? .identity : .opacity)
             }
         }
+    }
+
+    /// What the notice keeps drawn: nothing once no game is nearby, so the
+    /// live count is read again when one turns up (the observer is gone while
+    /// the notice is hidden and could not refill it).
+    static func retainedCount(_ count: Int) -> Int? {
+        count == 0 ? nil : count
     }
 
     /// One game or several; no host names on Home. Nil when none is nearby.

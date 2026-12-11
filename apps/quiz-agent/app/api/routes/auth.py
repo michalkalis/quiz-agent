@@ -64,7 +64,11 @@ from ...auth.refresh import RefreshError, RefreshTokenStore
 from ...auth.tokens import TokenError, TokenService
 from ...config import get_settings
 from ...rate_limit import fly_client_ip, limiter
-from ...voice.sample_erasure import VoiceSampleErasureFailed, erase_voice_samples
+from ...voice.sample_erasure import (
+    VoiceSampleErasureFailed,
+    erase_stt_shadow_pairs,
+    erase_voice_samples,
+)
 from ...voice.sample_storage import VoiceSampleStorage, get_voice_sample_storage
 from ...usage.account_merge import (
     merge_anonymous_identity,
@@ -371,6 +375,7 @@ async def delete_account(
                 status_code=503,
                 detail="Could not delete your voice recordings, please try again",
             )
+        await erase_stt_shadow_pairs(session, erased_ids)
         # Sessions + ratings live in this same Postgres (#207.20): unlink them
         # inside this transaction, so the erasure commits all or nothing.
         session_manager = getattr(request.app.state, "session_manager", None)

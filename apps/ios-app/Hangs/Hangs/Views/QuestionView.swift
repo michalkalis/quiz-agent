@@ -82,6 +82,10 @@ struct QuestionView: View {
         static let questionTracking: CGFloat = -0.4
         /// #257.2: the Repeat button on the card is as tall as the category chip row.
         static let repeatHeight: CGFloat = 32
+        /// The quick-game note's offset under `topChrome`: the card's top inset
+        /// (16) plus the chip row (28, `HangsDeckCard`) plus a gap, so the note
+        /// sits just below the category chip.
+        static let quickNoteTop: CGFloat = 16 + 28 + Theme.Hangs.Spacing.lg
         /// Canvas type steps used on this screen: body 17, small label 15.
         static let bodySize: CGFloat = 17
         static let captionSize: CGFloat = 15
@@ -114,13 +118,18 @@ struct QuestionView: View {
                 VStack(spacing: 0) {
                     topChrome
                     // #224.8: over the question, not in its layout, so it never
-                    // moves the stem or the answers.
+                    // moves the stem or the answers. Founder 2026-12-10: below the
+                    // category chip on the card, so chip and progress stay visible.
                     Color.clear.frame(height: 0)
                         .overlay(alignment: .top) {
                             if let note = viewModel.quickSkipNote {
-                                QuickSkipNote(correctAnswer: note, timedOut: viewModel.quickNoteTimedOut)
-                                    .padding(.top, Theme.Hangs.Spacing.xs)
-                                    .transition(.opacity.combined(with: .move(edge: .top)))
+                                QuickSkipNote(
+                                    correctAnswer: note,
+                                    timedOut: viewModel.quickNoteTimedOut,
+                                    onDismiss: viewModel.dismissQuickNote
+                                )
+                                .padding(.top, Metrics.quickNoteTop)
+                                .transition(.opacity.combined(with: .move(edge: .top)))
                             }
                         }
                         .zIndex(1)

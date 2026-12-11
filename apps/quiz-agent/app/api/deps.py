@@ -726,6 +726,23 @@ class AccountQuestionReportRecord(BaseModel):
     updated_at: datetime
 
 
+class AccountAnswerRecognitionRecord(BaseModel):
+    """A beta answer as OpenAI and ElevenLabs heard it (2026-12-10 shadow
+    comparison); texts are kept 30 days, then null."""
+
+    id: uuid.UUID
+    created_at: datetime
+    session_id: str
+    question_id: Optional[str]
+    language: Optional[str]
+    openai_text: Optional[str]
+    openai_correct: Optional[bool]
+    scribe_model: str
+    scribe_status: str
+    scribe_text: Optional[str]
+    scribe_correct: Optional[bool]
+
+
 class AccountExportResponse(BaseModel):
     """GDPR Art. 20 data export for a Sign in with Apple account (issue #61, 61.5)
     or an anonymous identity (``apple_sub`` null; #193 — beta hardening).
@@ -775,6 +792,10 @@ class AccountExportResponse(BaseModel):
     question_reports: List[AccountQuestionReportRecord] = Field(
         default_factory=list,
         description="Problems reported with questions (#255), oldest first",
+    )
+    answer_recognition_pairs: List[AccountAnswerRecognitionRecord] = Field(
+        default_factory=list,
+        description="Beta answers recognised by two services, oldest first",
     )
 
 

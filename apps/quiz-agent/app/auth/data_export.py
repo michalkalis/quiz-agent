@@ -28,6 +28,7 @@ from ..db.models import (
     QuestionReport,
     SharedQuiz,
     SharedQuizResult,
+    SttShadowPair,
     VoiceSample,
 )
 
@@ -38,6 +39,7 @@ async def export_trail(session: AsyncSession, subject_ids: list[str]) -> dict:
         "analytics_events": await _analytics_events(session, subject_ids),
         "pack_orders": await _pack_orders(session, subject_ids),
         "voice_samples": await _voice_samples(session, subject_ids),
+        "answer_recognition_pairs": await _stt_shadow_pairs(session, subject_ids),
         "daily_challenges": await _daily_challenges(session, subject_ids),
         "player_recaps": await _player_recaps(session, subject_ids),
         "shared_quizzes": await _shared_quizzes(session, subject_ids),
@@ -234,6 +236,28 @@ async def _voice_samples(session: AsyncSession, subject_ids: list[str]) -> list[
         }
         for r in rows
     ]
+
+
+async def _stt_shadow_pairs(
+    session: AsyncSession, subject_ids: list[str]
+) -> list[dict]:
+    """Beta shadow comparison (2026-12-10): each spoken answer as OpenAI and
+    ElevenLabs heard it (texts kept 30 days), with verdicts and timings."""
+    rows = (
+        (
+            await session.execute(
+                select(SttShadowPair)
+                .where(SttShadowPair.user_id.in_(subject_ids))
+                .order_by(SttShadowPair.created_at)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    keep = ("id", "created_at", "session_id", "question_id", "language")
+    keep += ("openai_text", "openai_correct", "scribe_model", "scribe_status")
+    keep += ("scribe_text", "scribe_correct")
+    return [{k: getattr(r, k) for k in keep} for r in rows]
 
 
 async def _feedback(session: AsyncSession, subject_ids: list[str]) -> list[dict]:

@@ -134,33 +134,6 @@ struct VoiceOnlyPaywallTextTests {
 @MainActor
 @Suite("Voice-only texts: daily challenge reward (#256)")
 struct VoiceOnlyDailyRewardTests {
-    private func section(voiceOnly: Bool) async -> HomeDailyChallengeSection {
-        let config = AppConfigStore(fetch: {
-            RemoteAppConfig(minVersionAppStore: nil, minVersionTestflight: nil, ordersEnabled: true, notice: nil, dailyChallengeEnabled: true)
-        })
-        await config.refresh()
-        let network = MockNetworkService()
-        network.stubbedDailyState = DailyChallengeState(date: "2026-10-15", language: "sk", status: .notPlayed, total: 5, summary: nil, bonusOffer: 10)
-        let model = DailyChallengeViewModel(network: network, now: { Date(timeIntervalSince1970: 1_792_058_400) })
-        await model.refreshToday(language: "sk")
-        return HomeDailyChallengeSection(
-            appConfig: config, viewModel: model, language: "sk",
-            isStarting: false, isStartDisabled: false, voiceOnly: voiceOnly, onPlay: { _ in }
-        )
-    }
-
-    // WHY: on the voice-only limit the server adds the daily reward to today's
-    // voice answers; promising "questions" would promise nothing.
-    @Test("Home promise: voice answers on the voice-only limit, questions with the switch off", arguments: [true, false])
-    func homePromise(voiceOnly: Bool) async throws {
-        let view = await section(voiceOnly: voiceOnly)
-        try await ViewHosting.host(view) {
-            let all = try texts(view.inspect())
-            let expected = voiceOnly ? "Finish it and get 10 extra voice answers today." : "Finish it and play 10 extra questions today."
-            #expect(all.contains(expected), "\(all)")
-        }
-    }
-
     @Test("round end reward line: voice answers on the voice-only limit, questions with the switch off", arguments: [true, false])
     func rewardLine(voiceOnly: Bool) throws {
         let line = DailyRewardLine(left: 10, voiceOnly: voiceOnly)

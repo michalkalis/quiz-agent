@@ -56,6 +56,13 @@ struct TogetherEntryTests {
         #expect(HomeNearbyNotice.line(nearbyCount: 5) == "More games are nearby")
     }
 
+    @Test("the notice keeps no snapshot once no game is nearby, so a later game shows it again")
+    func noticeComesBack() {
+        #expect(HomeNearbyNotice.retainedCount(1) == 1)
+        #expect(HomeNearbyNotice.retainedCount(0) == nil)
+        #expect(HomeNearbyNotice.line(nearbyCount: HomeNearbyNotice.retainedCount(0) ?? 1) == "A game is nearby")
+    }
+
     private func homeIDs(together: TogetherEntry?, kids: Bool = false, nearbyRooms: Int = 0) async throws -> (ids: Set<String>, texts: [String]) {
         let store = MockPersistenceStore()
         store.familySettings = FamilySettings(isOn: kids, band: kids ? .kids7to9 : nil)

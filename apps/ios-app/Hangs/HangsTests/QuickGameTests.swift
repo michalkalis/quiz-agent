@@ -116,6 +116,38 @@ struct QuickGameTests {
         #expect(rig.vm.quickSkipNote == nil, "a note that stays would cover the next question")
     }
 
+    @Test("a tap or swipe on the note removes it at once, without waiting for the timer")
+    func dismissClearsTheNoteAtOnce() async {
+        let rig = Rig(quick: true)
+        rig.vm.showQuickSkipNote("1989")
+        #expect(rig.vm.quickSkipNote == "1989")
+        rig.vm.dismissQuickNote()
+        #expect(rig.vm.quickSkipNote == nil, "the player asked for it gone; it must not linger for 4 s")
+    }
+
+    @Test("the dismissed note's timer cannot clear the next note")
+    func dismissedTimerLeavesANewerNoteAlone() async {
+        let rig = Rig(quick: true)
+        rig.vm.showQuickSkipNote("1989")
+        await rig.clock.advance(by: .seconds(2))
+        rig.vm.dismissQuickNote()
+        rig.vm.showQuickSkipNote("2001")
+        // Past the FIRST note's deadline, before the second one's.
+        await rig.clock.advance(by: QuizViewModel.quickSkipNoteDuration - .seconds(2) + .milliseconds(1))
+        await Task.yield()
+        #expect(rig.vm.quickSkipNote == "2001", "an old timer ate the newer note before it could be read")
+        await rig.clock.advance(by: .seconds(2))
+        await Task.yield()
+        #expect(rig.vm.quickSkipNote == nil, "the newer note keeps its own auto-dismiss")
+    }
+
+    @Test("dismissing with no note on screen does nothing")
+    func dismissWithoutNoteIsANoOp() async {
+        let rig = Rig(quick: true)
+        rig.vm.dismissQuickNote()
+        #expect(rig.vm.quickSkipNote == nil)
+    }
+
     @Test("with the mode off a skip still lands on the result screen, as before")
     func defaultSkipKeepsTheResultScreen() async {
         let rig = Rig(quick: false)

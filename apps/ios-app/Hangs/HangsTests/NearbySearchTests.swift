@@ -133,4 +133,20 @@ struct NearbySearchTests {
         hold.release()
         room.stopNearbySearch()
     }
+
+    @Test("a search started after a stop is not cleared by the old one ending")
+    func restartAfterStop() async {
+        let room = makeRoom()
+        room.startNearbySearch()
+        await settle()
+        room.stopNearbySearch()
+        room.startNearbySearch()
+        await settle()
+        #expect(room.nearbyTask != nil)
+        let calls = rooms.nearbyCalls
+        room.startNearbySearch()
+        await settle()
+        #expect(rooms.nearbyCalls == calls)
+        room.stopNearbySearch()
+    }
 }

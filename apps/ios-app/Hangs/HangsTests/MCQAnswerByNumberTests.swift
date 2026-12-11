@@ -255,11 +255,14 @@ struct MCQUnmatchedRetryTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // #257.2: the bar is gone; the retry line is the one calm note near
-            // the buttons. ("Say A–D" is a plain hint and went with the bar: the
-            // spoken prompt already asked for the letter.)
-            let note = try tree.find(viewWithAccessibilityIdentifier: "question.voiceNote")
-            #expect(try note.text().string() == "Didn't catch that")
+            // #257 (2026-12-11): the retry hint sits inside the recording bar, not as a
+            // note line. ("Say A–D" is a plain hint and went with the bar: the spoken
+            // prompt already asked for the letter.)
+            let label = try tree.find(viewWithAccessibilityIdentifier: "question.stop.label")
+            #expect(try label.text().string() == "Didn't catch that")
+            #expect(throws: (any Error).self, "no separate note line while recording") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.voiceNote")
+            }
         }
     }
 

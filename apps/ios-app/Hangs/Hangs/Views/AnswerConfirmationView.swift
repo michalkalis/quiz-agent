@@ -353,7 +353,8 @@ struct AnswerConfirmationView: View {
     }
 
     private func againButton(role: LivingVoiceButtonRole) -> some View {
-        let locked = isReRecordLocked || isEvaluating
+        // The no-answer sheet never has a countdown (it reads 0), so the auto-confirm lock does not apply there.
+        let locked = (isReRecordLocked && !noAnswerCaptured) || isEvaluating
         return LivingVoiceButton(
             title: "Again",
             role: role,

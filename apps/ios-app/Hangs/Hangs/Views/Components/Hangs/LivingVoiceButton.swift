@@ -122,7 +122,7 @@ struct LivingVoiceButton: View {
         // sibling views each would get its own gradient and the icon would sit flat.
         // VoiceOver reads the plain title (`accessibilityLabel`), never the symbol.
         let label: Text = cue
-            ? Text(Image(systemName: "mic.fill")) + Text(verbatim: " ") + Text("Spoken word: \(Text(spokenTitle ?? title))")
+            ? Text("\(Image(systemName: "mic.fill")) \(Text("Spoken word: \(Text(spokenTitle ?? title))"))")
             : Text(title)
         return label
             .lineLimit(1)

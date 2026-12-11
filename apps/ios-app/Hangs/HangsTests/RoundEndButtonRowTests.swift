@@ -35,8 +35,8 @@ struct RoundEndButtonRowTests {
         try await ViewHosting.host(view) {
             let row = try view.inspect().hStack()
             #expect(row.count == 2, "one row, two buttons")
-            #expect((try? row.view(at: 0).find(viewWithAccessibilityIdentifier: "x.next")) != nil)
-            #expect((try? row.view(at: 1).find(viewWithAccessibilityIdentifier: "x.home")) != nil)
+            #expect(try row.view(RoundEndNextButton.self, 0).accessibilityIdentifier() == "x.next")
+            #expect(try row.view(LivingVoiceButton.self, 1).accessibilityIdentifier() == "x.home")
         }
     }
 
@@ -50,7 +50,8 @@ struct RoundEndButtonRowTests {
         try await ViewHosting.host(view) {
             let row = try view.inspect().hStack()
             #expect(row.count == 2)
-            #expect((try? row.view(at: 0).find(viewWithAccessibilityIdentifier: "x.send")) != nil)
+            #expect(try row.view(HangsPrimaryButton.self, 0).accessibilityIdentifier() == "x.send")
+            #expect(try row.view(LivingVoiceButton.self, 1).accessibilityIdentifier() == "x.home")
         }
     }
 

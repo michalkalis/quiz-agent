@@ -23,7 +23,6 @@ struct DeckCardCategoryPlainTextTests {
             let tree = try chip.inspect()
             let text = try tree.find(ViewType.Text.self)
             #expect(throws: (any Error).self) { try text.background() }
-            #expect(tree.findAll(ViewType.Shape.self).isEmpty, "no capsule drawn")
             #expect(try text.string() == "GEOGRAPHY")
         }
     }

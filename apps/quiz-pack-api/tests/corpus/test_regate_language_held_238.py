@@ -132,3 +132,20 @@ def test_is_language_held_needs_every_reason_to_be_a_language_one(db) -> None:
     only = row_to_question(_row("a", _record("language_fail", "language_fail:x", fact=None)))
     mixed = row_to_question(_row("b", _record("language_fail", "factcheck_fail", fact=None)))
     assert rl.is_language_held(only) and not rl.is_language_held(mixed)
+
+
+async def test_false_alarm_row_is_rechecked_unchanged_and_approved(db) -> None:
+    """A language hold an editor judged a false alarm needs no wording change:
+    the new verdict alone releases it, and its text must stay identical."""
+    row = _row("a", LANG, language="sk")
+    before = row.question
+    db["rows"] = [row]
+    result = await rl.regate_language_held(
+        ENGINE, [], no_change=[{"id": _id("a"), "reason": "fine"}],
+        execute=True, gates=StoringGates(),
+    )
+
+    q, fields, stmt = db["writes"][0]
+    assert fields == [] and q.question == before
+    assert (result.unchanged_checked, result.unchanged_approved) == (1, 1)
+    assert _values(stmt)["review_status"] == "approved"

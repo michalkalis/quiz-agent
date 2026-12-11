@@ -53,6 +53,9 @@ class LanguageRegateResult(RegateResult):
     rejected: list[tuple[str, str]] = field(default_factory=list)
     # question id -> fields the fixes change (what a dry run reports).
     changes: dict[str, list[str]] = field(default_factory=dict)
+    # Rows re-gated with their text unchanged (false alarms): checked / approved.
+    unchanged_checked: int = 0
+    unchanged_approved: int = 0
 
 
 def is_language_held(q: Question) -> bool:
@@ -96,13 +99,14 @@ async def _write_fixed(
             or approval_fingerprint(_READ_GATE, now._mapping) != read_fingerprint
         ):
             return False
-        await write_question_text(
-            conn,
-            new.id,
-            reason=FIX_REASON,
-            actor=FIX_ACTOR,
-            text_fields={name: getattr(new, name) for name in fields},
-        )
+        if fields:  # an unchanged row only gets its record (and approval)
+            await write_question_text(
+                conn,
+                new.id,
+                reason=FIX_REASON,
+                actor=FIX_ACTOR,
+                text_fields={name: getattr(new, name) for name in fields},
+            )
         fingerprint = approval_fingerprint(
             _READ_GATE, {n: getattr(new, n) for n in VISIBLE_FIELDS}
         )
@@ -115,15 +119,29 @@ async def regate_language_held(
     fixes: Sequence[Mapping],
     *,
     execute: bool,
+    no_change: Sequence[Mapping] = (),
     limit: int | None = None,
     gates: QaGates | None = None,
     gate_options: dict | None = None,
 ) -> LanguageRegateResult:
-    """Apply `fixes` (`{"id", "field", "new"}`) to language-held rows and gate them again."""
+    """Apply `fixes` (`{"id", "field", "new"}`) to language-held rows and gate them again.
+
+    `no_change` (`{"id", "reason"}`): language-held rows judged false alarms; they
+    are gated again with their text untouched.
+    """
     result = LanguageRegateResult()
     by_id: dict[str, list[Mapping]] = {}
     for fix in fixes:
         by_id.setdefault(str(fix["id"]), []).append(fix)
+    unchanged_ids: set[str] = set()
+    for item in no_change:
+        qid = str(item["id"])
+        if qid in by_id:  # a fix and "no change" for one row contradict: apply neither
+            result.rejected.append((qid, "fix_and_no_change"))
+            by_id.pop(qid)
+        else:
+            unchanged_ids.add(qid)
+            by_id[qid] = []
     rows = {str(r.id): r for r in await _load_rows(engine, list(by_id))} if by_id else {}
 
     picked: list[tuple[Question, list[str], str]] = []
@@ -131,10 +149,10 @@ async def regate_language_held(
         row = rows.get(qid)
         q = row_to_question(row) if row is not None else None
         if q is None:
-            result.rejected.extend((qid, "unknown_or_not_pending") for _ in row_fixes)
+            result.rejected.extend((qid, "unknown_or_not_pending") for _ in row_fixes or [0])
             continue
         if not is_language_held(q):
-            result.rejected.extend((qid, "not_language_held") for _ in row_fixes)
+            result.rejected.extend((qid, "not_language_held") for _ in row_fixes or [0])
             continue
         read = approval_fingerprint(_READ_GATE, {n: getattr(row, n) for n in VISIBLE_FIELDS})
         fields: list[str] = []
@@ -144,7 +162,7 @@ async def regate_language_held(
                 continue
             setattr(q, fix["field"], fix["new"])
             fields.append(fix["field"])
-        if fields:
+        if fields or qid in unchanged_ids:
             picked.append((q, fields, read))
     picked = picked[:limit] if limit is not None else picked
     result.selected = [q for q, _, _ in picked]
@@ -163,10 +181,13 @@ async def regate_language_held(
         await _run_gates(questions, run, gates, engine)
         result.checked += run.gates_checked
         for q, fields, read_fingerprint in chunk:
+            unchanged = q.id in unchanged_ids
+            result.unchanged_checked += unchanged
             if not await _write_fixed(engine, q, fields, read_fingerprint):
                 reason = CHANGED_SINCE_READ
             elif q.review_status == "approved":
                 result.approved += 1
+                result.unchanged_approved += unchanged
                 continue
             else:
                 reason = run.pending_reasons[q.id]

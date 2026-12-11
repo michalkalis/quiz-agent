@@ -8,9 +8,10 @@ again on the corrected text and approves a pass the way the importer does.
 Core: ``app.corpus.regate_language``.
 
 Fixes file (JSON; other top-level keys are ignored); `new` is the whole new
-value of the field::
+value of the field. Optional `no_change`: false alarms, re-gated unchanged::
 
-    {"fixes": [{"id": "<uuid>", "field": "question", "new": "..."}]}
+    {"fixes": [{"id": "<uuid>", "field": "question", "new": "..."}],
+     "no_change": [{"id": "<uuid>", "reason": "..."}]}
 
 Usage
 -----
@@ -54,12 +55,16 @@ from scripts.import_questions_json import (
 from sqlalchemy.ext.asyncio import create_async_engine
 
 
-def _read_fixes(path: str) -> list[dict]:
-    fixes = json.loads(Path(path).read_text())["fixes"]
+def _read_fixes(path: str) -> tuple[list[dict], list[dict]]:
+    data = json.loads(Path(path).read_text())
+    fixes, no_change = data.get("fixes", []), data.get("no_change", [])
     for fix in fixes:
         if not {"id", "field", "new"} <= set(fix):
             raise SystemExit(f"fix needs id, field and new: {fix}")
-    return fixes
+    for item in no_change:
+        if not {"id", "reason"} <= set(item):
+            raise SystemExit(f"no_change needs id and reason: {item}")
+    return fixes, no_change
 
 
 def _print_summary(result: LanguageRegateResult, args: argparse.Namespace, execute: bool) -> None:
@@ -68,7 +73,8 @@ def _print_summary(result: LanguageRegateResult, args: argparse.Namespace, execu
         print(f"  REJECTED {qid}: {why}")
     if not execute:
         for q in result.selected:
-            print(f"  {q.id}  {q.language}  fields: {', '.join(result.changes[q.id])}")
+            fields = ", ".join(result.changes[q.id]) or "(re-check, text unchanged)"
+            print(f"  {q.id}  {q.language}  fields: {fields}")
         print("Dry run: no gate call, no write. Re-run with --execute.")
         return
     print(f"gates-v2 checked:          {result.checked}, approved {result.approved} "
@@ -86,6 +92,8 @@ def _print_summary(result: LanguageRegateResult, args: argparse.Namespace, execu
     elif result.budget_reached:
         print(f"MONTHLY FACT-CHECK BUDGET REACHED: {result.budget_reached} "
               "row(s) left pending_review unchecked")
+    print(f"re-checked unchanged:      {result.unchanged_checked}, "
+          f"approved {result.unchanged_approved}")
     print(f"rejected fixes:            {len(result.rejected)}")
 
 
@@ -96,9 +104,11 @@ async def _run(args: argparse.Namespace) -> int:
     else:
         engine = default_engine
     try:
+        fixes, no_change = _read_fixes(args.fixes_file)
         result = await regate_language_held(
             engine,
-            _read_fixes(args.fixes_file),
+            fixes,
+            no_change=no_change,
             execute=execute,
             limit=args.limit,
             gate_options=_gate_options(args),

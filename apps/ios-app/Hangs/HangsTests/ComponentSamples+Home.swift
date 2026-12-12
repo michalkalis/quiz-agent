@@ -75,11 +75,13 @@ nonisolated extension ComponentSample {
             ComponentSample("brandMark.default") { HangsBrandMark() },
             ComponentSample("categoryChip.default") {
                 HangsCategoryChip(name: "Geography")
+                    .foregroundStyle(Theme.Hangs.Category.style(for: "geography-world").text)
                     .padding(Theme.Hangs.Spacing.sm)
                     .background(Theme.Hangs.Category.style(for: "geography-world").fill)
             },
             ComponentSample("categoryChip.longName") {
                 HangsCategoryChip(name: "Food and everyday life, cooking and kitchens")
+                    .foregroundStyle(Theme.Hangs.Category.style(for: "sports").text)
                     .padding(Theme.Hangs.Spacing.sm)
                     .background(Theme.Hangs.Category.style(for: "sports").fill)
             },

@@ -21,7 +21,8 @@ import ViewInspector
 @MainActor
 @Suite("Answer confirmation — elevated surface + one equal footer row (#174, #208.6)")
 struct AnswerConfirmationLayoutTests {
-    private func makeSheet(evaluating: String? = nil) -> AnswerConfirmationView {
+    private func makeSheet(evaluating: String? = nil, againState: LivingVoiceButtonState = .idle,
+                           voiceNote: QuestionVoiceNote? = nil) -> AnswerConfirmationView {
         AnswerConfirmationView(
             isProcessing: false,
             transcribedAnswer: .constant("Paris"),
@@ -32,6 +33,8 @@ struct AnswerConfirmationLayoutTests {
             autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
+            againState: againState,
+            voiceNote: voiceNote,
             evaluatingAnswer: evaluating
         )
     }
@@ -89,7 +92,7 @@ struct AnswerConfirmationLayoutTests {
     @Test("Again and Confirm are the same size of capsule")
     func againAndConfirmAreEqual() throws {
         let tree = try makeSheet().inspect()
-        let again = try tree.find(HangsSecondaryButton.self).actualView()
+        let again = try tree.find(LivingVoiceButton.self).actualView()
         let confirm = try tree.find(HangsPrimaryButton.self).actualView()
         #expect(again.height == confirm.height)
         #expect(throws: (any Error).self, "no ghost link left on the sheet") {
@@ -103,9 +106,45 @@ struct AnswerConfirmationLayoutTests {
     @Test("Re-record stays present and goes disabled while evaluating")
     func reRecordIsPresentButDisabledWhileEvaluating() throws {
         let idle = try makeSheet().inspect()
-        #expect(try idle.find(viewWithAccessibilityIdentifier: "confirmation.reRecord").isDisabled() == false)
+        #expect(try idle.find(LivingVoiceButton.self).actualView().state != .disabled)
 
         let evaluating = try makeSheet(evaluating: "Paris").inspect()
-        #expect(try evaluating.find(viewWithAccessibilityIdentifier: "confirmation.reRecord").isDisabled())
+        #expect(try evaluating.find(LivingVoiceButton.self).actualView().state == .disabled)
+    }
+
+    // MARK: - #257 Again is a living voice button (founder 2026-12-10)
+
+    /// WHY: the bar is gone, so the button is the only thing that says the app
+    /// listens for "again"; a plain button when commands are off keeps a lit one honest.
+    @Test("Again carries the listening state, plain when commands are off")
+    func againShowsTheListeningState() throws {
+        for state in [LivingVoiceButtonState.listening, .recognized, .idle] {
+            let again = try makeSheet(againState: state).inspect().find(LivingVoiceButton.self).actualView()
+            #expect(again.state == state)
+            #expect(again.role == .secondary && again.onCard, "secondary on the white sheet")
+        }
+    }
+
+    /// WHY: a spoken-command bar on the sheet is what the founder asked to remove.
+    @Test("no listening bar on the sheet")
+    func noListenBar() throws {
+        let tree = try makeSheet(againState: .listening).inspect()
+        #expect(throws: (any Error).self) { try tree.find(ListenBar.self) }
+    }
+
+    /// WHY: "didn't catch that" was the bar's one message no button carries.
+    @Test("the quiet note line shows only when there is a note")
+    func quietNote() throws {
+        #expect(throws: (any Error).self) {
+            try makeSheet().inspect().find(viewWithAccessibilityIdentifier: "question.voiceNote")
+        }
+        _ = try makeSheet(voiceNote: .didNotCatch).inspect().find(viewWithAccessibilityIdentifier: "question.voiceNote")
+    }
+
+    @Test("Again goes disabled while evaluating, whatever the command state")
+    func againDisabledWhileEvaluating() throws {
+        let again = try makeSheet(evaluating: "Paris", againState: .listening).inspect()
+            .find(LivingVoiceButton.self).actualView()
+        #expect(again.state == .disabled)
     }
 }

@@ -23,6 +23,7 @@ extension VoiceCommandCoordinator {
         // repeat / next route, and a command in its cooldown is suppressed.
         let commands = VoiceCommandLexicon.commands(on: screen).filter {
             (!listensThroughQuestionRead || Self.readingCommands.contains($0)) && !isCoolingDown($0)
+                && isCommandOffered(screen, $0)
         }
         let heard = VoiceCommandMatcher.resemblance(
             transcript: text, on: screen, among: commands, language: commandLanguage

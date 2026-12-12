@@ -42,15 +42,25 @@ nonisolated extension ComponentSample {
                     LivingVoiceButton(title: "Answer", role: .primary, hue: .green, state: .listening, level: 0.6, forceStill: true) {}
                     LivingVoiceButton(title: "Next", role: .primary, hue: .blue, state: .listening, level: 0.6, forceStill: true) {}
                     LivingVoiceButton(title: "Repeat", role: .primary, hue: .violet, state: .listening, level: 0.6, forceStill: true) {}
-                    LivingVoiceButton(title: "Listening…", role: .primary, hue: .pink, state: .listening, level: 0.6, forceStill: true) {}
+                    LivingVoiceButton(title: "Listening…", role: .primary, hue: .pink, state: .listening, level: 0.6, forceStill: true, showsSpeakingCue: false) {}
                 }
+            },
+            // #257 (2026-12-10): the answer recording that takes the whole button row; bars at rest (Reduce Motion look).
+            ComponentSample("listeningAnswerButton.recording") {
+                ListeningAnswerButton(level: RecordingInputLevel(), forceStill: true) {}
+                    .padding(.horizontal, Theme.Hangs.Spacing.md)
+            },
+            // 2026-12-11: a recording-time hint sits in the bar in place of "Listening…".
+            ComponentSample("listeningAnswerButton.recordingHint") {
+                ListeningAnswerButton(level: RecordingInputLevel(), forceStill: true, hint: .spelling) {}
+                    .padding(.horizontal, Theme.Hangs.Spacing.md)
             },
         ]
     }
 
     /// The quiet lines of the solo question screen (#257.2). `QuestionProgressLine` is an
-    /// indeterminate ProgressView and `ListeningAnswerButton` follows the live mic: no frame
-    /// of them is the same twice, so they have a guide row and no snapshot.
+    /// indeterminate ProgressView and its sibling `ListeningAnswerButton` is snapshotted only
+    /// still (`forceStill`); moving, no frame of either is the same twice.
     static var voiceLines: [ComponentSample] {
         [
             ComponentSample("voiceNoteLine.commandsOff") { QuestionVoiceNoteLine(note: .commandsOff, onTurnOn: {}, onOpenSettings: {}) },

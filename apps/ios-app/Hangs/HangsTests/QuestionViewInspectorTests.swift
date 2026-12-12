@@ -78,7 +78,7 @@ struct QuestionViewMCQInspectorTests {
         }
     }
 
-    @Test("MCQ shows the pink Listening button beside Next once recording starts (#257.2)")
+    @Test("MCQ shows the pink Listening button in place of Answer, with no Next, once recording starts (#257.2)")
     func mcqShowsListeningButton() async throws {
         let vm = makeMCQViewModel()
         vm.quizState = .recording
@@ -88,8 +88,9 @@ struct QuestionViewMCQInspectorTests {
             // The bar that used to say "Listening…" is gone; without this button an
             // MCQ player would have no sign that the mic is open nor a way to end it.
             let stop = try tree.find(viewWithAccessibilityIdentifier: "question.stop")
-            #expect(throws: Never.self) { try stop.find(text: "Listening…") }
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.skip") }
+            #expect(stop.findAll(ViewType.Text.self).compactMap { try? $0.string() }.contains("Listening…"))
+            // The command button is not drawn while recording (#257, 2026-12-10): recording never looks like command listening.
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "question.skip") }
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
         }
     }

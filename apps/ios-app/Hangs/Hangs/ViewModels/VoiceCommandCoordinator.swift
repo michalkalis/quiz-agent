@@ -318,6 +318,11 @@ final class VoiceCommandCoordinator: ObservableObject {
     /// already granted, Home on screen with nothing over it. Decided by the
     /// façade; the window below only adds the quiz-state gate.
     let isHomeStartArmed: @MainActor () -> Bool
+    /// #257 (founder 2026-12-10): a spoken command is live only while its button
+    /// is on screen. A screen's lexicon lists every command it can ever route;
+    /// this says which of them the current layout actually offers (no Answer
+    /// button on a multiple-choice question, no Next quiz on a friend's round).
+    let isCommandOffered: @MainActor (VoiceCommandScreen, VoiceCommand) -> Bool
 
     /// #237: the player turned commands on and the live listener (started
     /// without a transcriber) must be rebuilt once they are ready. Written
@@ -366,7 +371,8 @@ final class VoiceCommandCoordinator: ObservableObject {
         isReadingQuestionAloud: @escaping @MainActor () -> Bool = { false },
         textBeingRead: @escaping @MainActor () -> String? = { nil },
         answerReadBack: @escaping @MainActor () -> String? = { nil },
-        isHomeStartArmed: @escaping @MainActor () -> Bool = { false }
+        isHomeStartArmed: @escaping @MainActor () -> Bool = { false },
+        isCommandOffered: @escaping @MainActor (VoiceCommandScreen, VoiceCommand) -> Bool = { _, _ in true }
     ) {
         self.silenceDetectionService = silenceDetectionService
         self.taskBag = taskBag
@@ -403,6 +409,7 @@ final class VoiceCommandCoordinator: ObservableObject {
         self.textBeingRead = textBeingRead
         self.answerReadBack = answerReadBack
         self.isHomeStartArmed = isHomeStartArmed
+        self.isCommandOffered = isCommandOffered
 
         // Seed + observe recognizer availability (see `commandAvailability`).
         // Seeding catches whatever the service resolved before this object

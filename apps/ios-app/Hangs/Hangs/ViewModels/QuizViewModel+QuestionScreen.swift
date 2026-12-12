@@ -85,6 +85,40 @@ extension QuizViewModel {
         )
     }
 
+    /// The round came from a friend's link (switch on): its round end offers
+    /// "Send to a friend" where a played round offers "Next quiz".
+    var isFriendsRound: Bool { activeShare != nil && sharedQuizEnabled() }
+
+    /// #257 (founder 2026-12-10): is the button for `command` on `screen` right
+    /// now? A spoken command is live only while its button is. The lexicon
+    /// lists everything a screen can route; this names what the layout shows.
+    func offersCommand(_ command: VoiceCommand, on screen: VoiceCommandScreen) -> Bool {
+        switch (screen, command) {
+        // Answer is on screen on open and multiple-choice questions alike
+        // (founder 2026-12-11); a silent quiz has none, and on multiple choice
+        // none while the mic is closed (the open question's Answer opens the
+        // typed field then; the options are already tappable).
+        case (.question, .answer):
+            !isSilentMode && (currentQuestion?.isMultipleChoice != true || !isMicClosedForAnswers)
+        // A friend's round end has "Send to a friend" instead of "Next quiz".
+        case (.setEnd, .next): !isFriendsRound
+        // "Try Again" exists only for an error that can be retried.
+        case (.error, .again): activeErrorModel?.retryAction == .retryOperation
+        default: true
+        }
+    }
+
+    /// #257: the button for `command` on a round-end or error screen: lit while
+    /// that screen listens for it, the mint flash when it fired, plain when
+    /// commands are off or the layout has no such button.
+    func endScreenButtonState(for command: VoiceCommand, on screen: VoiceCommandScreen) -> LivingVoiceButtonState {
+        QuestionVoiceControls.buttonState(
+            for: command,
+            heard: commandHeard,
+            isArmed: commandListenerHint != nil && offersCommand(command, on: screen)
+        )
+    }
+
     /// #257.2: the one line the screen keeps near its buttons now that the
     /// hint bar is gone (commands off, mic refused, "didn't catch that").
     func questionVoiceNote(phase: QuestionListenPhase?) -> QuestionVoiceNote? {

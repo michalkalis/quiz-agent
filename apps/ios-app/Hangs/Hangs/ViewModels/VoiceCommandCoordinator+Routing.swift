@@ -172,6 +172,9 @@ extension VoiceCommandCoordinator {
             matched = nil
         }
 
+        // #257: a word whose button is not on this screen is not a command here.
+        if let command = matched, !isCommandOffered(screen, command) { matched = nil }
+
         guard let command = matched else {
             if transcript.isFinal, !commandFiredThisUtterance {
                 noteWindowUtteranceUnmatched()

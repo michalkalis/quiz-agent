@@ -1,0 +1,13 @@
+# texts
+ТВОЯ ВІДПОВІДЬ
+Nothing heard
+Image('mic.fill') «Повтори»
+Image('mic.fill') «Ще раз»
+Image('mic.fill') «Пропусти»
+# identifiers
+confirmation.edit
+confirmation.noAnswer
+
+confirmation.repeatQuestion
+confirmation.reRecord
+confirmation.skip

@@ -22,21 +22,19 @@ struct AnswerConfirmationView: View {
     var onEditingBegan: (() -> Void)? = nil
     var onCancelEditing: (() -> Void)? = nil
     var onCancel: (() -> Void)? = nil
-    /// #77/#96 P2: the "LISTENING FOR COMMANDS" bar (pen `s49sd`) is shown iff
-    /// non-nil. #189: `.readingBack` covers the read-back + engine-restart gap
-    /// right after the sheet opens, so the bar never vanishes; `.listening`
-    /// once the command window is actually armed. Supplied by the presenter.
-    var sheetListenerState: SheetListenerState? = nil
-    /// #174: the words to say under that bar, nil once the driver has outgrown
-    /// them (`QuizSettings.voiceHintsVisible`) — the bar stays, the words go.
-    var commandHint: String? = nil
-    /// #175: the command language (= quiz language) for the bar's caption.
-    var commandLanguage: CommandLanguage = .english
-    /// #122 Variant C: transient match/miss tint for the listening bar.
-    var commandFeedback: VoiceFeedbackPhase = .idle
-    var recognizingWord: String? = nil
-    /// "What the app hears" (founder 2026-11-22), in the listening bar.
-    var commandHeard: CommandHeard? = nil
+    /// #257 (founder 2026-12-10): "Again" is a living voice button; there is no
+    /// listening bar on this sheet. The button carries the listening state
+    /// (`QuestionVoiceControls.buttonState`: listening while the command window
+    /// is armed, the short mint flash when "again" fires, plain when voice
+    /// commands are off).
+    var againState: LivingVoiceButtonState = .idle
+    /// The no-answer sheet's other two command buttons, the same way.
+    var repeatState: LivingVoiceButtonState = .idle
+    var nextState: LivingVoiceButtonState = .idle
+    /// The one quiet line for what the bar said that no button can ("didn't catch that").
+    var voiceNote: QuestionVoiceNote? = nil
+    /// Pixel snapshots hold the listening orb still.
+    var holdsOrbStill = false
     /// #171 Track I: the MCQ option a spoken answer resolved to, pre-formatted
     /// as "A · Kocka". Shown above the transcript so the driver can check the
     /// match — the field itself holds the option VALUE, which is what gets
@@ -132,6 +130,8 @@ struct AnswerConfirmationView: View {
         /// The neutral rule beside the answer.
         static let rule: CGFloat = 4
     }
+    /// The Repeat button's height: the one on the question card's corner.
+    private static let repeatHeight: CGFloat = 32
 
     var body: some View {
         ZStack {
@@ -239,14 +239,18 @@ struct AnswerConfirmationView: View {
                     // no words reads as a rendering bug, so name the state; the
                     // muted tone marks it as the app's report, not the driver's
                     // words. Confirm here submits "no answer".
-                    HangsQuestionPrompt(
-                        text: String(localized: "Nothing heard", bundle: .interface, locale: .interface, comment: "Answer confirmation sheet: shown in place of the transcript when the recording produced no text"),
-                        barColor: Theme.Hangs.Colors.track,
-                        textFont: .hangsDisplay(32, weight: .black),
-                        textColor: Theme.Hangs.Colors.muted,
-                        minimumScaleFactor: 0.6
-                    )
-                    .accessibilityIdentifier("confirmation.noAnswer")
+                    VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
+                        HangsQuestionPrompt(
+                            text: String(localized: "Nothing heard", bundle: .interface, locale: .interface, comment: "Answer confirmation sheet: shown in place of the transcript when the recording produced no text"),
+                            barColor: Theme.Hangs.Colors.track,
+                            textFont: .hangsDisplay(32, weight: .black),
+                            textColor: Theme.Hangs.Colors.muted,
+                            minimumScaleFactor: 0.6
+                        )
+                        .accessibilityIdentifier("confirmation.noAnswer")
+
+                        noAnswerRepeat
+                    }
                 } else {
                     HangsQuestionPrompt(
                         text: displayedAnswer,
@@ -266,16 +270,8 @@ struct AnswerConfirmationView: View {
                     .padding(.top, Theme.Hangs.Spacing.sm)
             }
 
-            // #131 Track F: full ListenBar — confirmation is a quiz screen, and
-            // its three commands need the words on their own line. #189: it
-            // spans the sheet's whole lifetime now, `.readingBack` included.
-            if let sheetListenerState, !isEditing, !isEvaluating {
-                ListenBar(
-                    mode: sheetListenerState == .listening ? .command : .readingAnswerBack,
-                    feedback: commandFeedback, recognizingWord: recognizingWord, heard: commandHeard,
-                    commandHint: commandHint,
-                    shortCaption: true, language: commandLanguage
-                )
+            if let voiceNote, !isEditing, !isEvaluating {
+                QuestionVoiceNoteLine(note: voiceNote)
                     .padding(.top, Theme.Hangs.Spacing.sm)
                     .transition(.opacity)
             }
@@ -291,15 +287,9 @@ struct AnswerConfirmationView: View {
             } else {
                 HStack(spacing: Theme.Hangs.Spacing.xs) {
                     // #174: "Again" — the title IS the voice command (founder
-                    // 2026-09-09), so the action icon is a retry arrow.
-                    HangsSecondaryButton(title: "Again", icon: "arrow.counterclockwise", singleLineTitle: true) {
-                        editFocused = false
-                        onReRecord()
-                    }
-                    .accessibilityIdentifier("confirmation.reRecord")
-                    .disabled(isReRecordLocked || isEvaluating)
-                    // C2: 45 % is the mock's "this is not yours right now" tone.
-                    .opacity(isReRecordLocked || isEvaluating ? 0.45 : 1)
+                    // 2026-09-09). #257: it lives like the quiz screen's command
+                    // buttons; a secondary on the white sheet, violet like Repeat.
+                    againButton(role: .secondary)
 
                     // #108B: countdown lives inside the CTA (Waze-like drain + "Ns"
                     // chip, pen `R5JfD`) — replaces the old separate countdown bar.
@@ -346,33 +336,70 @@ struct AnswerConfirmationView: View {
     /// Again is the primary here — it is the likelier wish after "I didn't
     /// catch that" — and no countdown on either: this sheet never resolves
     /// itself. #208.6: the same row as the transcript's, Again on the left,
-    /// Skip in Confirm's place (an empty confirm IS the skip). #243.4: the
-    /// way back to the question is a quiet text action above that row, first
-    /// as in the spoken offer.
+    /// Skip in Confirm's place (an empty confirm IS the skip). #257 (founder
+    /// 2026-12-11): the row is Again + Next only; Repeat question moved up
+    /// under "Nothing heard" (`noAnswerRepeat`).
     private var noAnswerChoice: some View {
-        VStack(spacing: Theme.Hangs.Spacing.xs) {
-            if let onRepeatQuestion {
-                HangsGhostButton(title: "Repeat question", icon: "arrow.uturn.backward") {
-                    editFocused = false
-                    onRepeatQuestion()
-                }
-                .accessibilityIdentifier("confirmation.repeatQuestion")
-            }
+        HStack(spacing: Theme.Hangs.Spacing.xs) {
+            againButton(role: .primary)
 
-            HStack(spacing: Theme.Hangs.Spacing.xs) {
-                HangsPrimaryButton(title: "Again", icon: "arrow.counterclockwise", singleLineTitle: true) {
-                    editFocused = false
-                    onReRecord()
-                }
-                .accessibilityIdentifier("confirmation.reRecord")
-
-                HangsSecondaryButton(title: "Next (skip question)", icon: "chevron.right.2", singleLineTitle: true) {
-                    editFocused = false
-                    onConfirm()
-                }
-                .accessibilityIdentifier("confirmation.skip")
+            LivingVoiceButton(
+                title: "Next (skip question)",
+                role: .secondary,
+                hue: .blue,
+                state: nextState,
+                level: QuestionVoiceControls.commandListeningLevel,
+                onCard: true,
+                forceStill: holdsOrbStill
+            ) {
+                editFocused = false
+                onConfirm()
             }
+            .accessibilityIdentifier("confirmation.skip")
         }
+    }
+
+    /// #257 (founder 2026-12-11): the small secondary Repeat of the question
+    /// card's corner (same size, hue, style), under the "Nothing heard" heading.
+    /// Its spoken command stays live.
+    @ViewBuilder private var noAnswerRepeat: some View {
+        if let onRepeatQuestion, showsNoAnswerChoice {
+            LivingVoiceButton(
+                title: "Repeat",
+                accessibilityTitle: "Repeat question",
+                role: .secondary,
+                hue: .violet,
+                state: isEvaluating ? .disabled : repeatState,
+                level: QuestionVoiceControls.commandListeningLevel,
+                onCard: true,
+                height: Self.repeatHeight,
+                forceStill: holdsOrbStill
+            ) {
+                editFocused = false
+                onRepeatQuestion()
+            }
+            .accessibilityIdentifier("confirmation.repeatQuestion")
+            .fixedSize(horizontal: true, vertical: false)
+        }
+    }
+
+    private func againButton(role: LivingVoiceButtonRole) -> some View {
+        // The no-answer sheet never has a countdown (it reads 0), so the auto-confirm lock does not apply there.
+        let locked = (isReRecordLocked && !noAnswerCaptured) || isEvaluating
+        return LivingVoiceButton(
+            title: "Again",
+            role: role,
+            hue: role == .primary ? .green : .violet,
+            state: locked ? .disabled : againState,
+            level: QuestionVoiceControls.commandListeningLevel,
+            onCard: true,
+            forceStill: holdsOrbStill
+        ) {
+            editFocused = false
+            onReRecord()
+        }
+        .accessibilityIdentifier("confirmation.reRecord")
+        .disabled(locked)
     }
 
     /// Re-record is locked only while the auto-confirm window has actually

@@ -183,7 +183,7 @@ struct DailyRoundEndInspectorTests {
             let vm = view.viewModel
             #expect(vm.activeDaily != nil)
             #expect(!vm.taskBag.contains(.quizStart))
-            try tree.find(viewWithAccessibilityIdentifier: "daily.nextQuiz").button().tap()
+            try tree.find(viewWithAccessibilityIdentifier: "daily.nextQuiz").find(ViewType.Button.self).tap()
             #expect(vm.taskBag.contains(.quizStart), "Home must be able to cancel the start Next quiz spawned")
             vm.taskBag.cancelAll()
         }

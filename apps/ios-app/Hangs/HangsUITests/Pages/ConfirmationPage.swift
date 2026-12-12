@@ -38,6 +38,20 @@ struct ConfirmationPage {
         )
     }
 
+    /// Again, tapped from the edit field. The software keyboard can slide up
+    /// a moment after the typing is done and lift the sheet's buttons with
+    /// it: a tap aimed at where Again was then lands on the keyboard.
+    /// Re-record takes the edit field away, so tap until it is gone.
+    func reRecordFromEdit() {
+        for _ in 0 ..< 3 {
+            reRecordButton.tap()
+            let gone = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "exists == false"), object: answerField
+            )
+            if XCTWaiter.wait(for: [gone], timeout: 3) == .completed { return }
+        }
+    }
+
     func waitForDismissal(timeout: TimeInterval = 5, scenario: String) {
         let gone = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "exists == false"), object: confirmButton

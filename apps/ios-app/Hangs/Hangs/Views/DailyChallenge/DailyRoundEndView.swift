@@ -182,30 +182,10 @@ struct DailyRoundEndView: View {
     // MARK: - Footer
 
     private var footer: some View {
-        VStack(spacing: Theme.Hangs.Spacing.sm) {
-            // The round end listens for "ďalší" / "domov", named here as on
-            // the regular round end.
-            if viewModel.commandListenerHint != nil {
-                ListenBar(
-                    mode: .command,
-                    feedback: viewModel.voiceFeedbackPhase,
-                    recognizingWord: viewModel.recognizingWord,
-                    heard: viewModel.commandHeard,
-                    commandHint: viewModel.voiceHintWords,
-                    language: viewModel.commandLanguage
-                )
-                .transition(.opacity)
-            }
-            VStack(spacing: Theme.Hangs.Spacing.xs) {
-                HangsPrimaryButton(title: "Next quiz", trailingIcon: "arrow.right") {
-                    viewModel.playAgainFromRoundEnd()
-                }
+        // #257: "Next quiz" and "Home" are the living buttons, side by side; no listening bar.
+        RoundEndButtonRow(viewModel: viewModel, homeIdentifier: "daily.home") {
+            RoundEndNextButton(viewModel: viewModel) { viewModel.playAgainFromRoundEnd() }
                 .accessibilityIdentifier("daily.nextQuiz")
-                HangsSecondaryButton(title: "Home", icon: "house.fill") {
-                    viewModel.resetToHome()
-                }
-                .accessibilityIdentifier("daily.home")
-            }
         }
         .padding(.horizontal, Theme.Hangs.Spacing.md)
         .padding(.bottom, Theme.Hangs.Spacing.md)

@@ -137,9 +137,12 @@ struct QuestionScreenDeclutterTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // #257.2: the tip is the calm line under the question now (the bar is gone).
-            let note = try tree.find(viewWithAccessibilityIdentifier: "question.voiceNote")
-            #expect(try note.text().string() == "Or spell it: P, A, R, I, S")
+            // #257 (2026-12-11): the tip lives inside the recording bar, not as a note line.
+            let label = try tree.find(viewWithAccessibilityIdentifier: "question.stop.label")
+            #expect(try label.text().string() == "Or spell it: P, A, R, I, S")
+            #expect(throws: (any Error).self, "no separate note line while recording") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.voiceNote")
+            }
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "answer.spellingHint") }
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "question.retryHint") }
         }

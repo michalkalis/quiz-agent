@@ -68,7 +68,7 @@ final nonisolated class RSEditTests: XCTestCase {
         let rerecording = Task.detached {
             try await client.sendSpokenAnswer("Rome", whenMicOpensWithin: 180)
         }
-        confirmation.reRecordButton.tap()
+        confirmation.reRecordFromEdit()
         try await rerecording.value
 
         confirmation.waitForTranscript(timeout: 10, scenario: "RS-07")

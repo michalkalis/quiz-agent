@@ -111,6 +111,24 @@ struct QuickGameKidsTests {
         rig.vm.taskBag.cancelAll()
     }
 
+    /// WHY (#260): the answer limit after the first word grows with the band
+    /// like every other voice window, or a slow young speaker is cut off.
+    @Test("voice: the answer limit after the first word scales with the band", arguments: [0, 1, 2])
+    func answerLimitPerBand(index: Int) async {
+        let band = Self.bands[index].0
+        let limitMs = Int((Config.answerAfterSpeechLimit * QuizViewModel.quickTimeScale(for: band) * 1000).rounded())
+        let rig = makeRig(band: band, silent: false)
+        rig.vm.quizState = .recording
+        rig.vm.quizTimersController.startAutoStopRecordingTimer(duration: 60, hardCap: 60)
+        rig.vm.recordingCoordinator.onSpeechStarted()
+
+        await rig.clock.advance(by: .milliseconds(limitMs - 1))
+        #expect(rig.vm.quizState == .recording, "cut before \(limitMs) ms for \(band)")
+        await rig.clock.advance(by: .milliseconds(1))
+        await pumpUntil({ rig.vm.quizState != .recording }, "the limit never ended the answer for \(band)")
+        rig.vm.taskBag.cancelAll()
+    }
+
     /// WHY: the adult quick game has no pause (founder 2026-11-29); kids on
     /// Timed play the same game.
     @Test("a family round on Timed has no pause and no explanation")

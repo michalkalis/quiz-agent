@@ -466,17 +466,35 @@ final class QuizTimersController: ObservableObject {
     /// (`recordingCountdownTotal == 0` is the button's "no countdown" contract).
     /// The hidden cap keeps running — a spoken answer still needs a backstop if
     /// no VAD commit ever arrives. Idempotent: every partial transcript calls it.
-    func speechDetectedDuringRecording() {
+    /// #260: the answer may now run at most `answerLimit` past this first word.
+    func speechDetectedDuringRecording(answerLimit: TimeInterval = Config.answerAfterSpeechLimit) {
         guard recordingCountdownTotal > 0 else { return }
         taskBag.cancel(.autoStopRecording)
         recordingCountdown = 0
         recordingCountdownTotal = 0
+        armAnswerLimit(answerLimit)
+    }
+
+    /// #260: noise the detector keeps taking for the voice must not hold the
+    /// mic open until the cap — the answer is sent `limit` after its first word.
+    private func armAnswerLimit(_ limit: TimeInterval) {
+        let clock = clock
+        let owner = attemptLedger.current
+        let task = Task { [weak self] in
+            try? await clock.sleep(for: .milliseconds(Int((limit * 1000).rounded())))
+            guard !Task.isCancelled, let self, self.quizState() == .recording,
+                  self.attemptLedger.owns(owner, "answerLimit.expired") else { return }
+            self.attemptLedger.record(.timer, "answerLimit.expired")
+            await self.stopRecordingAndSubmit(.cap)
+        }
+        taskBag.add(task, key: .answerLimit)
     }
 
     /// Cancel the recording window — both the visible countdown and the cap.
     func cancelAutoStopRecordingTimer() {
         taskBag.cancel(.autoStopRecording)
         taskBag.cancel(.recordingHardCap)
+        taskBag.cancel(.answerLimit)
         recordingCountdown = 0
         recordingCountdownTotal = 0
     }

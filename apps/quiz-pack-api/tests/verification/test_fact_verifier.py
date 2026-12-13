@@ -546,3 +546,35 @@ async def test_non_http_source_yields_no_attribution(bad_url) -> None:
     result = await verifier.verify("Q?", "A")
 
     assert result.sources == []
+
+
+# --- 2026-12-12: retired model failed every order without a trace -------------
+
+
+@pytest.mark.asyncio
+async def test_openai_api_error_is_logged_not_swallowed(caplog) -> None:
+    """Why: OpenAI retired the fact-check model and answered 404 to every
+    call. Fail-closed held all 30 questions of a paid order, and nothing in
+    the logs said why. The hold stays; the reason must reach the log."""
+    verifier, _ = _openai_verifier([RuntimeError("model_not_found: deprecated")])
+
+    with caplog.at_level("ERROR", logger="app.verification.fact_verifier"):
+        result = await verifier.verify("Q?", "A")
+
+    assert result.held_for_review is True
+    assert "model_not_found" in caplog.text
+    assert verifier._model in caplog.text
+
+
+def test_fact_check_models_in_use_are_priced() -> None:
+    """Why: the per-order cost cap and the monthly fact-check budget count
+    cents from the price table. An unpriced model would cost 0 on paper and
+    spend past both limits unseen."""
+    from app import llm_usage
+    from app.corpus.qa_gates import PINNED_FACTCHECK_MODEL
+    from quiz_shared.llm import factory as llm_factory
+
+    for model in {llm_factory.FACTCHECK, PINNED_FACTCHECK_MODEL}:
+        if FactVerifier(model=model)._is_anthropic():
+            continue  # LLM_ROLE_FACTCHECK rollback path, priced elsewhere
+        assert llm_usage.cost_cents_for(model, 1_000_000, 1_000_000) > 0, model

@@ -169,7 +169,10 @@ VERIFY = "deepseek-v4-pro"
 # A ``claude*`` id routes FactVerifier back to the Anthropic path — rollback
 # is ``LLM_ROLE_FACTCHECK=claude-sonnet-5``. Both paths are direct-provider
 # carve-outs (no gateway serves either server-side search tool).
-FACTCHECK = _role("LLM_ROLE_FACTCHECK", "gpt-5-mini")
+# 2026-12-13: OpenAI retired gpt-5-mini (404 model_not_found from 12-12, every
+# custom pack order failed 0/30). Founder picked gpt-5.6-luna; 40q validation
+# in docs/testing/runs/d21b-round-2026-08-18/factcheck-eval-166.
+FACTCHECK = _role("LLM_ROLE_FACTCHECK", "gpt-5.6-luna")
 SCORE_OPENAI = "gpt-5.6-sol"
 # Second judge family. Google, not Anthropic: generation now runs on a Claude
 # model, and an Anthropic judge scoring Anthropic output is the documented
@@ -322,6 +325,7 @@ _SESSION_ALIAS_FOR_ID = {
     "claude-opus-5-5": "opus",
     "claude-sonnet-5": "sonnet",
     "gpt-5-mini": "sonnet",
+    "gpt-5.6-luna": "sonnet",  # FACTCHECK since 2026-12-13
     "deepseek-v4-flash": "haiku",
     # Frontier-class judges/critique/normalize (mostly OFF in prod defaults).
     "gpt-5.6-sol": "opus",

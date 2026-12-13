@@ -132,7 +132,7 @@ async def test_clean_row_passes_and_keeps_its_evidence() -> None:
     assert out.passed and out.checked_at == CLOCK
     record = q.generation_metadata.extra[gates.GATES_KEY]
     assert record["verdict"] == "pass" and record["version"] == "machine:gates-v2"
-    assert record["fact_check"]["model"] == "gpt-5-mini"
+    assert record["fact_check"]["model"] == "gpt-5.6-luna"
     assert record["source_quality"]["verdict"] == "preferred"
     # The reservation is settled to the measured cost, not left at the estimate.
     assert budget.rows == {1: 3.5} and g.cost_cents == 3.5
@@ -341,7 +341,7 @@ def test_fact_check_model_is_pinned_and_never_takes_the_session_route(
         FactVerifier("gpt-5-mini")._session_model() == "session:sonnet"
     )  # the old hole
     pinned = gates.PinnedFactVerifier()
-    assert pinned._model == "gpt-5-mini"
+    assert pinned._model == "gpt-5.6-luna"
     assert pinned._session_model() is None
 
 

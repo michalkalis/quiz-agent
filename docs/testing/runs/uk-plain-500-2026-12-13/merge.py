@@ -123,8 +123,9 @@ def merge() -> None:
         bad = checks(q)
         # a topic hold is a keyword hit for a human, not a drop: the editors judged
         # the topic under rule 5, and the importer holds these rows for review anyway
-        holds.update({id8: b for b in bad if b.startswith(uk_policy.HOLD_PREFIX)})
-        bad = [b for b in bad if not b.startswith(uk_policy.HOLD_PREFIX)]
+        if held := [b for b in bad if b.startswith(uk_policy.HOLD_PREFIX)]:
+            holds[id8] = held
+        bad = [b for b in bad if b not in held]
         assert not bad, (id8, bad)
         assert q["language"] == "uk", id8
         out.append(q)

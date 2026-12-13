@@ -105,5 +105,5 @@ def test_news_lists_only_recent_models(monkeypatch):
         return httpx.Response(200, json={"data": data})
 
     code, text = mw.run("news", _client(handler), now=now)
-    assert code == 0
+    assert code == 1  # the stub catalog lacks our models: news mode fails on that too
     assert "openai/new-one" in text and "openai/old-one" not in text

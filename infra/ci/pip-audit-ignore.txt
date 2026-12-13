@@ -10,3 +10,14 @@ GHSA-wj6h-64fc-37mp  same advisory under its GHSA id
 # only through pyattest's Google Play verifier; the app verifies Apple App Attest
 # with cryptography/cbor2 directly (app/auth/app_attest.py) and never calls jose.
 PYSEC-2026-4298  python-jose, no fix; Google Play verifier path is unused
+
+# orjson 3.13.0: four memory-safety advisories in dumps()/loads() (published
+# 2026-12), no fixed release yet (3.13.0 is the newest, checked 2026-12-13). Only
+# in quiz-pack-api, pulled in by langsmith and langgraph-sdk; our code never
+# imports orjson, LangSmith tracing is off in production (no LANGSMITH_*/
+# LANGCHAIN_* env) and the langgraph-sdk client is unused, so nothing calls it.
+# Re-check before ever switching LangSmith tracing on.
+PYSEC-2026-4403  orjson, CVE-2026-111182, no fix; unreachable (tracing off)
+PYSEC-2026-4404  orjson, CVE-2026-111186, no fix; unreachable (tracing off)
+PYSEC-2026-4405  orjson, CVE-2026-111189, no fix; unreachable (tracing off)
+PYSEC-2026-4406  orjson, CVE-2026-120506, no fix; unreachable (tracing off)

@@ -1,0 +1,51 @@
+# Model watch: do the AI models we use still exist, and what is new?
+#
+# Why: OpenAI retired gpt-5-mini on 2026-12-12 and every custom pack order
+# failed for a day before anyone noticed. Daily: every model found in the code
+# must still be listed by its provider; a missing one fails the run and GitHub
+# emails a failed scheduled run to the last editor of this cron (the founder),
+# same alert path as prod-monitor. Mondays: the summary also lists models each
+# provider published in the last 8 days (infra/ci/model_watch.py).
+# A provider without key or unreachable shows as "NOT CHECKED" in the summary
+# and does not fail the run. Logs are public: ids and states only.
+name: model-watch
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check (existence) or news (also list new models)"
+        default: check
+
+permissions: {}
+
+concurrency:
+  group: model-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Production role overrides, copied by hand: the truth is the env files
+      # in infra/hetzner (read at deploy). Update here when they change.
+      LLM_GATEWAY: openrouter
+      LLM_ROLE_GEN: claude-opus-5-5
+      LLM_ROLE_NORMALIZE: bedrock:zai.glm-5
+      LLM_ROLE_CRITIQUE: bedrock:deepseek.v3.2
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install httpx
+      - name: models in use still exist
+        env:
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+        run: |
+          mode=check
+          if [ "$(date +%u)" = "1" ] || [ "$INPUT_MODE" = "news" ]; then mode=news; fi
+          python3 infra/ci/model_watch.py "$mode"

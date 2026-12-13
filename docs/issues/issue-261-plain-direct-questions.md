@@ -20,6 +20,16 @@ Otázka je väčšinou jedna priama veta, ktorú hráč pochopí na jedno počut
 2. **Platí pre všetky NOVÉ otázky vo všetkých jazykoch** odteraz, týždenný beh aj predplatné.
 3. **Existujúce otázky prepísať všetky, od najdlhších.** Dlhé otázky vypadnú z App Store verzie, kým nie sú skrátené a znova skontrolované.
 4. **500 nových ukrajinských otázok** podľa nového pravidla.
+5. **Hranica dlhej otázky: teraz 30 slov, potom postupne prísnejšie** (cieľ: jedna veta do 18 slov alebo dve vety spolu do 22). Text otázky nad hranicou (slová = medzerami oddelené časti textu otázky, bez možností) vypadne z App Store verzie; skrátené otázky sa vracajú, keď prejdú kontrolami. Merané 2026-12-13 (schválené texty pre dospelých): en 1 852 → 1 314, sk 1 667 → 1 289, cs 1 653 → 1 328, uk 300 → 271; pod 30 otázok padne len uk jedlo (19 z 20).
+
+## Zadržanie dlhých otázok (rozhodnutie 5)
+
+Skript `apps/quiz-pack-api/scripts/hold_overlong_questions.py` (jadro `app/corpus/overlong_hold.py`), bez novej migrácie:
+- **Otázka** (en aj natívna sk/cs/uk): `approved → pending_review`, v `approval_revoked` záznam `overlong_hold` (dôvod „overlong, awaiting shortening“, kto, kedy, pôvodný odtlačok schválenia a predchádzajúci záznam). App Store ju nehrá, TestFlight áno (ako každú `pending_review`).
+- **Preklad sk/cs:** `approved → pending`, záznam vo `verification.overlong_hold`, jazyk vypadne z `approved_languages`. Nehrá ho App Store ani TestFlight; `translate_corpus verify` ho preskočí.
+- **Po textoch:** dlhý anglický originál sa zadrží sám, jeho krátke preklady ostanú schválené, ale App Store ich nedostane, kým originál nie je `approved` (hra číta stav originálu). Dlhý preklad krátkeho originálu sa zadrží sám; App Store sk/cs potom dostane originál cez preklad za behu, ako každú anglickú otázku bez uloženého prekladu.
+- Detské a rodinné otázky a balíky sa nikdy neberú. Opakované spustenie nič nezmení; pri prísnejšej hranici pribudnú len nové texty.
+- Postup: `--dry-run` (predvolené, len čítanie) → `--applied-by <kto> --execute`. Späť: `--release` (náhľad) → `--release --execute` vráti presne pôvodný stav, ale len texty nezmenené od zadržania; skrátený text sa vracia cez brány #238, nie cez `--release`.
 
 Prekvapenie ostáva vo výbere faktu a vo vysvetlení, nie v znení otázky: hodnotiaca rubrika už netrestá priamu otázku, trestá príbeh pred otázkou (krok 3).
 
@@ -33,11 +43,25 @@ Prekvapenie ostáva vo výbere faktu a vo vysvetlení, nie v znení otázky: hod
    - zapnuté pre všetky dospelé cesty a jazyky, týždenný beh ho má pripnuté (`fresh_pins`); `GEN_PLAIN_STEM=0` je vypínač;
    - detské zadanie a otvorená hádanková časť (asi 4 % dospelej objednávky, hádanka potrebuje úvod) ostávajú bez pravidla;
    - rubrika (`question_critique_v2.md`, `multi_model_scorer`): prekvapenie sa hodnotí podľa faktu a vysvetlenia, priama otázka nie je chyba, príbeh pred otázkou je výplň.
-4. [~] Dávka 500 ukrajinských otázok z predplatného, slabé kategórie prvé (geografia 19, jedlo 22, zábava 23), import cez kontrolné brány. **Pripravené na suchý beh, zatiaľ neimportované** (`docs/testing/runs/uk-plain-500-2026-12-13/`): ostalo 505 z 590 vyrobených, 30 % s výberom možností, medián 9 slov. Šesť redaktorov otvorilo zdroj pri 372 otázkach a našlo 55 vecných chýb, väčšinou vo vysvetlení. Otázok s krátkym kontextom je len 1 %, model ten tvar sám skoro nevolí. Import (`run_import.sh --execute`) spustí agent až na pokyn foundera.
-5. Nástroj na prepis všetkých existujúcich otázok (nové zadanie „skráť, fakt nemeň“, zápis cez bezpečnú cestu, kontrola faktov z predplatného s platenou vzorkou), po dávkach od najdlhších; dlhé otázky dovtedy vypadnú z App Store verzie (rozhodnutie 3), sledovať, aby schválených otázok neubudlo príliš; preklady sk/cs prepísať spolu s anglickým originálom.
+4. [~] Dávka 500 ukrajinských otázok z predplatného, slabé kategórie prvé (geografia 19, jedlo 22, zábava 23), import cez kontrolné brány. **Pripravené na suchý beh, zatiaľ neimportované** (`docs/testing/runs/uk-plain-500-2026-12-13/`): ostalo 505 z 590 vyrobených, 30 % s výberom možností, medián 9 slov. Šesť redaktorov otvorilo zdroj pri 372 otázkach a našlo 55 vecných chýb, väčšinou vo vysvetlení; druhé kolo piatich redaktorov overilo zdroj pri zvyšných 220 (27 ďalších chýb opravených), takže zdroj má overený každá ponechaná otázka. Otázok s krátkym kontextom je len 1 %, model ten tvar sám skoro nevolí. Import (`run_import.sh --execute`) spustí agent až na pokyn foundera.
+5. ✅ Zadržanie otázok nad 30 slov z App Store verzie, **zapísané v produkcii 2026-12-13**: 1 090 otázok (en 538, sk 283, cs 240, uk 29) → `pending_review` so záznamom `overlong_hold`, 180 prekladov (sk 95, cs 85) → `pending` s `verification.overlong_hold`.
+5b. **Nástroj na skrátenie existujúcich otázok** (`apps/quiz-pack-api/scripts/shorten_questions.py`, jadro `app/corpus/shorten*.py`, zadania `prompts/question_shorten.md` a `question_shorten_verify.md`). Pracovný zoznam (JSON) drží stav každého textu, každý krok sa dá zopakovať a pokračovať:
+   - `plan` (len čítanie): otázky en/sk/cs/uk a uložené preklady sk/cs, ktoré porušujú pravidlo; len pre dospelých, bez balíkov; zadržané prvé, potom najdlhšie.
+   - `rewrite` (predplatné, `session:opus`): skrátenie s rovnakým faktom, odpoveďou a jazykom, zaujímavosť do vysvetlenia; alebo `cannot_shorten` s dôvodom (ostáva zadržané pre človeka). Potom deterministické kontroly (pravidlo, odpoveď nezmenená a nie v otázke, písmo/jazyk, žiadne nové číslo ani meno) a nezávislá kontrola iným zadaním (ten istý fakt, jediná odpoveď, jednoznačné, prirodzené). `--retry-failed` dá zamietnutému textu ešte jeden pokus s dôvodom.
+   - `apply` (predvolene náhľad, `--execute`): brány gates-v2 bežia na novom texte (zdroj, jazyková brána sk/cs, kontrola faktov celej otázky; `--factcheck subscription --paid-sample 0.1` = rozhoduje Opus z predplatného, platený model náhodná vzorka v strope 10 USD). Zapíše sa len text, ktorý prešiel: cez `text_edit.write_question_text` a v tej istej transakcii `approved`, záznam `overlong_hold` sa zmaže (vráti sa predchádzajúci). Neprešlý text sa nezapíše: otázka ostáva zadržaná so starým textom (`--release` pre ňu stále funguje). Audit v `provenance.extra.shorten_261`.
+   - **Pilot 2026-12-13 bez zápisu** (`docs/testing/runs/shorten-pilot-2026-12-13/`): 70 najdlhších zadržaných (40 en, 20 sk, 10 cs) → 64 skrátených a overených, 2 `cannot_shorten` (možnosti čítané v texte otázky), 4 zamietnuté kontrolami. Medián slov 42 → 13, najdlhšia 22. Spotreba pod 1 % týždenného limitu.
+   - Celý plán: 3 616 otázok (en 1 480, sk 991, cs 965, uk 180) + 15 prekladov; 329 prekladov čaká na skrátený anglický originál.
+   - **Rozšírenie neskôr (nepostavené): preklady.** Skrátenie anglického textu zastará jeho schválené preklady sk/cs (trigger), App Store ich potom prekladá za behu. Ďalší krok v tom istom behu: preložiť nový anglický text, zapísať ako `pending` a pustiť bránu prekladov (`translation_runner.verify_rows`), čím sa vybavia aj položky `after_parent`. Miesto napojenia: `shorten_apply.apply_questions` po zápise schválenej otázky. Väčšina anglických otázok (~1 400 z ~1 680) uložený preklad nemá.
 6. Merať: dĺžka otázok pred a po, podiel zamietnutých kontrolou, hodnotenia otázok od hráčov.
 
 ## Riziká
 
 - Priama otázka môže byť nejednoznačná alebo príliš ľahká; pravidlo žiada najmenší nutný spresňujúci údaj.
 - Prepis mení text schválených otázok: každá musí znova prejsť kontrolou faktov.
+
+## Shortening apply: proven on a real database, search vectors (2026-12-13)
+
+- `tests/corpus/test_shorten_apply_db_261.py` runs apply against the local Postgres (real hold, real gates with canned verdicts, real trigger): pass, failed gate (old text stays held, `--release` works), text edited since plan, re-run no-op, translations, vectors, paid-cap summary.
+- Sk/cs translations of a shortened English parent: approved ones go `stale` (trigger) and leave `approved_languages`; held ones stay pending+held. The tool does not re-translate them (`AFTER_PARENT`, later step).
+- Search vectors: `embedding` (serve-time retrieval and recent-question diversity) and `embedding_qa` (import dedup) are not touched by the trigger, so apply embeds the new text again (text-embedding-3-small, importer's function, one batch per gate chunk, same transaction as the text; a failed call writes nothing, `embed_failed`, retried). Cost about $0.00000x per text, well under a cent for 3,600 texts; `backfill_embedding_qa.py` only fills NULLs, so it is no substitute for the `embedding` column. `--execute` needs `OPENAI_API_KEY`.
+- Paid cap reached: the paid spot check is skipped, the Opus verdict stands, and the apply summary prints `MONTHLY PAID FACT-CHECK CAP REACHED`. `--paid-sample 0.05` is accepted.

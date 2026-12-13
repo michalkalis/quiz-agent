@@ -14,6 +14,7 @@ Dashboard of all `issue-NN-*.md` files. Updated by hand whenever a `**Triage:**`
 
 | # | Title | Triage | TODO | Notes |
 |---|---|---|---|---|
+| 262 | [Samostatné testovanie hlasu z nahrávok bety](issue-262-voice-self-testing.md) | enhancement · in-progress | `[~]` #262 | 2026-12-13: krok 1 (ukončenie nahrávania na reálnych nahrávkach) v práci; otvorené: nahrávanie povelov v bete a text súhlasu |
 | 261 | [Priame, jednoduché otázky](issue-261-plain-direct-questions.md) | enhancement · in-progress | `[~]` #261 | 2026-12-13: režim priamej otázky za prepínačom a ukrajinská ukážka v práci; otvorené: štýl, prepis existujúcich, počet uk |
 | 260 | [Pripomienky testerov 2026-12-13: potvrdenie odpovede, koniec nahrávania, preklad](issue-260-tester-feedback-2026-12-13.md) | bug + enhancement · in-progress | `[~]` #260 | 2026-12-13: potvrdenie 1 s a koniec nahrávania v PR; otvorené: preklad na obrazovke, výsledok v hre na čas |
 | 259 | [Krátke možnosti pri otázkach s výberom](issue-259-short-mcq-options.md) | enhancement · ready | `[ ]` #259 | 2026-12-11: 15 z 694 schválených otázok má možnosť nad 40 znakov; pravidlo pri generovaní a oprava existujúcich |

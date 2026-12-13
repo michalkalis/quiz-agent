@@ -73,6 +73,10 @@ async def _pending_rows(
         )
         .select_from(tt.join(qt, qt.c.id == tt.c.question_id))
         .where(tt.c.language == language, tt.c.status == status)
+        # #261: a translation held as overlong is `pending` until it is
+        # shortened; the gate does not judge length, so it must not approve it
+        # back (`app.corpus.overlong_hold`).
+        .where(~tt.c.verification.has_key("overlong_hold"))
     )
     if only_answerability_flips:
         stmt = stmt.where(

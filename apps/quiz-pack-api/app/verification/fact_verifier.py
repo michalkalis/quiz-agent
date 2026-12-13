@@ -229,6 +229,9 @@ class FactVerifier:
             )
             return text or None, cost_cents
         except Exception:
+            # Fail-closed stays (None = held), but the reason must be visible:
+            # a retired model failed every order silently on 2026-12-12.
+            logger.exception("openai fact-check call failed (%s)", self._model)
             return None, cost_cents
 
     def _record_usage_openai(self, response) -> float:
@@ -308,6 +311,9 @@ class FactVerifier:
             )
             return text or None, cost_cents
         except Exception:
+            # Fail-closed stays (None = held), but the reason must be visible:
+            # a retired model failed every order silently on 2026-12-12.
+            logger.exception("anthropic fact-check call failed (%s)", self._model)
             return None, cost_cents
 
     def _record_usage(self, response) -> float:

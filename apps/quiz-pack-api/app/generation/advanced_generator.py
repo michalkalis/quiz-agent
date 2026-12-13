@@ -47,20 +47,23 @@ _ORDER_AUDIENCE: ContextVar[Optional[str]] = ContextVar("order_audience", defaul
 # #236 — prompt_version stamped on questions written with the kids template.
 KIDS_PROMPT_VERSION = "direct_kids_v1"
 
-# #261 (founder 2026-12-13, `GEN_PLAIN_STEM`): testers found the questions
-# overcomplicated — a story or fun fact in front of the actual question. One
-# block, appended LAST to every adult prompt (direct, fact-first, entertainment,
-# MCQ sub-batches) so it outranks the reveal/footholds/house-style wording
-# above it. The open puzzle slice and the kids prompt keep their own shape.
+# #261 (founder 2026-12-13, `GEN_PLAIN_STEM`, on by default): testers found the
+# questions overcomplicated — a story or fun fact in front of the actual
+# question. Style: "mostly direct, occasionally with a story". One block,
+# appended LAST to every adult prompt (direct, fact-first, entertainment, MCQ
+# sub-batches) so it outranks the reveal/footholds/house-style wording above
+# it. The open puzzle slice and the kids prompt keep their own shape.
 # Bump the version whenever the text changes; it is stamped on provenance.
-PLAIN_STEM_VERSION = "2026-12-13"
+PLAIN_STEM_VERSION = "2026-12-13b"
 _PLAIN_STEM_SECTION = """
 
 ## PLAIN QUESTION RULE (overrides everything above about how `question` is worded)
 
 Players find long questions tiring: a story or a fun fact in front of the actual question. The `question` field is now plain and direct:
-- ONE sentence that asks the thing directly. Aim for 15 words or fewer; 18 words is the hard limit. A question with two sentences or more than 18 words is thrown away.
-- No backstory, no date, no second fact, unless the question cannot be understood without it.
+- About four in five questions of this batch are ONE sentence that asks the thing directly. Aim for 15 words or fewer; 18 words is the hard limit.
+- At most one in five may be a short context + the question, for variety: at most two short sentences and 22 words in total. Use it only when the context is needed to make the question interesting or unambiguous; never a second fun fact, never a list of dates. In a batch of fewer than five, at most one.
+- Anything longer is thrown away: one sentence over 18 words, two sentences over 22 words, or three sentences. So are context questions beyond the one-in-five share.
+- In a direct question: no backstory, no date, no second fact, unless the question cannot be understood without it.
 - No reveal or riddle framing, no "what am I", no question that only makes sense after a story ("Which one?", "What is it?").
 - The interesting fact goes into `explanation` (1–2 spoken sentences, as before), never into the question.
 - The question still must not give the answer away, and exactly one answer must be correct. If the plain question would be ambiguous, add the smallest qualifier (a year, a country, "the original singer"), not a story.
@@ -964,7 +967,14 @@ class AdvancedQuestionGenerator:
                     q.question, q.correct_answer, q.possible_answers,
                     language=q.language,
                 )
-            if reason is None and feature_flags.gen_plain_stem():
+            # #261: only stems written under the plain-stem rule (kids keep
+            # their own shape).
+            if (
+                reason is None
+                and feature_flags.gen_plain_stem()
+                and q.generation_metadata is not None
+                and "plain_stem" in q.generation_metadata.extra
+            ):
                 reason = craft_guards.plain_stem_reason(q.question)
             if reason is not None:
                 filtered += 1

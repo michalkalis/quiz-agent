@@ -12,23 +12,29 @@
 
 ## Cieľ
 
-Otázka je jedna priama veta, ktorú hráč pochopí na jedno počutie. Zaujímavosť je vo vysvetlení po odpovedi.
+Otázka je väčšinou jedna priama veta, ktorú hráč pochopí na jedno počutie. Zaujímavosť je vo vysvetlení po odpovedi.
 
-## Otvorené u foundera (rozhodovacia stránka 2026-12-13)
+## Rozhodnutia foundera (2026-12-13)
 
-1. Štýl: jedna veta do asi 15 slov / krátky kontext a otázka do 20 slov / mix.
-2. Existujúce otázky: prepísať všetky od najdlhších / len nad 30 slov / len nové.
-3. Počet nových ukrajinských otázok: 100 / 300 / 500.
+1. **Štýl: „väčšinou priamo, občas s príbehom“.** Asi štyri z piatich otázok sú jedna priama veta (cieľ do 15 slov, strop 18). Asi jedna z piatich smie mať pre pestrosť krátky kontext a otázku: najviac dve krátke vety, spolu do 22 slov, kontext len ak bez neho otázka nie je zaujímavá alebo jednoznačná; nikdy druhá zaujímavosť ani zoznam rokov.
+2. **Platí pre všetky NOVÉ otázky vo všetkých jazykoch** odteraz, týždenný beh aj predplatné.
+3. **Existujúce otázky prepísať všetky, od najdlhších.** Dlhé otázky vypadnú z App Store verzie, kým nie sú skrátené a znova skontrolované.
+4. **500 nových ukrajinských otázok** podľa nového pravidla.
 
-Mení to doterajšiu kalibráciu kvality (odmena za prekvapenie, trest za klišé): prekvapenie ostáva vo výbere faktu a vo vysvetlení, nie v znení otázky. Rubriku hodnotenia upraviť až po rozhodnutí 1.
+Prekvapenie ostáva vo výbere faktu a vo vysvetlení, nie v znení otázky: hodnotiaca rubrika už netrestá priamu otázku, trestá príbeh pred otázkou (krok 3).
 
 ## Kroky
 
-1. **Režim priamej otázky za prepínačom, predvolene vypnutý** (PR `feat/261-plain-question-stems`): jedno pravidlo pre všetky cesty generovania, pevný strop dĺžky a jednej vety, test, že vypnutý prepínač nič nemení.
-2. **Ukážka: 30 ukrajinských otázok** z predplatného, bez importu (`docs/testing/runs/uk-plain-pilot-2026-12-13/`). Founder posúdi na ukážkach.
-3. Po rozhodnutí 1: doladiť pravidlo a hodnotiacu rubriku, zapnúť pre všetky jazyky a týždenný beh.
-4. Po rozhodnutí 3: dávka ukrajinských otázok z predplatného, slabé kategórie prvé (geografia 19, jedlo 22, zábava 23), import cez kontrolné brány.
-5. Po rozhodnutí 2: nástroj na prepis existujúcich otázok (nové zadanie „skráť, fakt nemeň“, zápis cez bezpečnú cestu, kontrola faktov z predplatného s platenou vzorkou), po dávkach od najdlhších, aby schválených otázok v App Store verzii nikdy výrazne neubudlo; preklady sk/cs prepísať spolu s anglickým originálom.
+1. ✅ **Režim priamej otázky za prepínačom** (PR #1214, `GEN_PLAIN_STEM`): jedno pravidlo pre všetky dospelé cesty generovania, pevný strop dĺžky, test, že vypnutý prepínač nič nemení.
+2. ✅ **Ukážka: 28 ukrajinských otázok** z predplatného, bez importu (`docs/testing/runs/uk-plain-pilot-2026-12-13/`): medián 9 slov, žiadna otázka s dvoma vetami.
+3. ✅ **Pravidlo podľa rozhodnutia 1, predvolene zapnuté** (PR `feat/261-plain-questions-default`):
+   - zadanie: mix štyri z piatich priamo, jedna z piatich s krátkym kontextom (verzia pravidla `2026-12-13b`);
+   - strážca: jedna veta do 18 slov alebo dve vety spolu do 22 slov, inak zahodiť; kontextové otázky najviac 30 % dávky (aspoň jedna), nadbytočné zahodí ScoringStage a doplnenie ich vygeneruje znova;
+   - zapnuté pre všetky dospelé cesty a jazyky, týždenný beh ho má pripnuté (`fresh_pins`); `GEN_PLAIN_STEM=0` je vypínač;
+   - detské zadanie a otvorená hádanková časť (asi 4 % dospelej objednávky, hádanka potrebuje úvod) ostávajú bez pravidla;
+   - rubrika (`question_critique_v2.md`, `multi_model_scorer`): prekvapenie sa hodnotí podľa faktu a vysvetlenia, priama otázka nie je chyba, príbeh pred otázkou je výplň.
+4. Dávka 500 ukrajinských otázok z predplatného, slabé kategórie prvé (geografia 19, jedlo 22, zábava 23), import cez kontrolné brány.
+5. Nástroj na prepis všetkých existujúcich otázok (nové zadanie „skráť, fakt nemeň“, zápis cez bezpečnú cestu, kontrola faktov z predplatného s platenou vzorkou), po dávkach od najdlhších; dlhé otázky dovtedy vypadnú z App Store verzie (rozhodnutie 3), sledovať, aby schválených otázok neubudlo príliš; preklady sk/cs prepísať spolu s anglickým originálom.
 6. Merať: dĺžka otázok pred a po, podiel zamietnutých kontrolou, hodnotenia otázok od hráčov.
 
 ## Riziká

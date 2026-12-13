@@ -378,14 +378,16 @@ def gen_house_style_v2() -> bool:
 
 
 def gen_plain_stem() -> bool:
-    """#261: plain, direct questions. Appends the plain-stem rule (one
-    sentence, ≤ 15 words, hard cap 18, no backstory; the interesting fact
-    goes to ``explanation``) to every adult generation prompt except the open
-    puzzle slice, and drops stems over the cap or with 2+ sentences
-    (``craft_guards.plain_stem_reason``). OFF until the founder approves the
-    pilot (``GEN_PLAIN_STEM=1``); off is byte-identical to before.
+    """#261: plain, direct questions. Appends the plain-stem rule (about four
+    in five questions one direct sentence, aim ≤ 15 words, cap 18; about one
+    in five a short context + the question, two sentences, cap 22; the
+    interesting fact goes to ``explanation``) to every adult generation
+    prompt except the open puzzle slice, and drops stems that break it
+    (``craft_guards.plain_stem_reason``) or push the context form past its
+    batch share. ON by default for all new questions (founder 2026-12-13);
+    ``GEN_PLAIN_STEM=0`` is the off-switch, byte-identical to before #261.
     """
-    return _truthy(os.getenv("GEN_PLAIN_STEM"))
+    return _default_on(os.getenv("GEN_PLAIN_STEM"))
 
 
 def best_of_n() -> bool:

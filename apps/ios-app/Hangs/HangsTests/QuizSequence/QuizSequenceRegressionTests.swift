@@ -133,6 +133,8 @@ struct QuizSequenceRegressionTests {
         // mic; auto-record is always on now, so a 30 s think window replays it.
         // #243.4: question 1 was skipped from the second-miss sheet; a silent
         // window then went back to thinking and was skipped by the Skip tap.
+        // #260: the answer goes out one second after the transcript (was 5 s), so
+        // the late command moved up with it.
         // #251: a silent window opens the Again/Skip sheet at once, so it is
         // skipped there again — the prelude only has to get question 2 on
         // screen. The mic tap moved 3 s later: the speech at 01:12.9 used to
@@ -147,7 +149,7 @@ struct QuizSequenceRegressionTests {
         00:01:12.919 speech vad.speechStarted attempt=q_002#7 state=recording
         00:01:14.234 speech vad.silenceAfterSpeech attempt=q_002#7 state=recording
         00:01:18.489 network voiceSubmit.transcript attempt=q_002#7 state=processing
-        00:01:23.585 command \(command) attempt=q_002#7 state=processing
+        00:01:19.550 command \(command) attempt=q_002#7 state=processing
         """
         let parsed = QuizSequenceDump.parse(dump)
         let outcome = await QuizSequenceHarness.replay(config: parsed.config, inputs: parsed.inputs)

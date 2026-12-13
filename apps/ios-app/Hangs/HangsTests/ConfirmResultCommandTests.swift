@@ -224,7 +224,7 @@ struct ConfirmationPauseTests {
         vm.transcribedAnswer = "Paris"
         vm.showAnswerConfirmation = true
         vm.settings.autoConfirmEnabled = true
-        vm.quizTimersController.startAutoConfirmIfEnabled(duration: 5)
+        vm.quizTimersController.startAutoConfirmIfEnabled()
         return vm
     }
 

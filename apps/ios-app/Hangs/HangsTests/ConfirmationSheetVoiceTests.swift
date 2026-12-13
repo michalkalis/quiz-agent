@@ -130,8 +130,8 @@ struct ConfirmationSheetVoiceTests {
 
     /// WHY (#243.5, founder 2026-11-24, reverses #185 5.1): the sheet listens
     /// for "again" only. Anything else said over it — a correction, a passenger,
-    /// the radio — changes nothing: no upload, the answer stands, and the
-    /// countdown that speech held resumes with a full window.
+    /// the radio — changes nothing: no upload, no new attempt, the answer stands
+    /// (#260: and is confirmed at once, the player has waited already).
     @Test("#243.5: a spoken non-command changes nothing on the sheet")
     func nonCommandChangesNothing() async {
         let clock = TestClock()
@@ -143,12 +143,11 @@ struct ConfirmationSheetVoiceTests {
         silence.simulateCommandTranscript("carling", isFinal: false)
         await pumpUntil({ vm.recordingCoordinator.countdownHold == .speech }, "speech did not hold the countdown")
         silence.simulateCommandTranscript("carling")
-        await pumpUntil({ vm.autoConfirmCountdown == Config.autoConfirmDelaySecs }, "the countdown stayed held")
+        await pumpUntil({ vm.quizState.isShowingResult }, "the old answer was never confirmed")
 
         #expect(network.submitVoiceAnswerCallCount == 0, "the speech was uploaded as a new answer")
-        #expect(vm.transcribedAnswer == "Paris")
+        #expect(vm.resultEvaluation?.userAnswer == "Paris")
         #expect(vm.currentAttempt == attempt, "a new answer attempt was opened")
-        #expect(vm.quizState == .processing && vm.showAnswerConfirmation)
     }
 
     /// WHY (founder 2026-11-22): "stop" and "confirm" are no commands any
@@ -160,11 +159,11 @@ struct ConfirmationSheetVoiceTests {
 
         silence.simulateAnswerAudio(Data(count: 16000))
         silence.simulateCommandTranscript(spoken)
-        await drain()
+        // #260: not "again", so the old answer goes out at once, unchanged.
+        await pumpUntil({ vm.quizState.isShowingResult }, "the old answer was never confirmed")
         #expect(network.submitVoiceAnswerCallCount == 0)
-        #expect(network.submitTextInputCallCount == 0, "'\(spoken)' confirmed the answer")
-        #expect(vm.transcribedAnswer == "Paris")
-        #expect(vm.quizState == .processing)
+        #expect(network.submitTextInputCallCount == 0, "'\(spoken)' was sent as a new answer")
+        #expect(vm.resultEvaluation?.userAnswer == "Paris")
     }
 
     /// WHY: "again" is the sheet's one word — it records the answer again.
@@ -209,23 +208,25 @@ struct ConfirmationSheetVoiceTests {
         #expect(vm.resultEvaluation?.userAnswer == "Paris")
     }
 
-    /// WHY: filler or a blip — a held countdown resumes with a full window.
-    @Test("speech that ends in nothing resumes the countdown")
-    func noiseResumes() async {
-        let (vm, silence, network) = makeVM(clock: TestClock())
+    /// WHY (#260): the player already waited, and what they said was not
+    /// "again" — the answer goes out at once, with no second full window.
+    @Test("speech that ends in nothing confirms immediately, without a fresh window")
+    func noiseConfirmsAtOnce() async {
+        let (vm, silence, _) = makeVM(clock: TestClock())
         await openSheet(vm, silence)
 
         silence.simulateCommandTranscript("carling", isFinal: false)
         await pumpUntil({ vm.recordingCoordinator.countdownHold == .speech })
         silence.simulateCommandTranscript("hmm")
-        await pumpUntil({ vm.autoConfirmCountdown == Config.autoConfirmDelaySecs }, "the countdown stayed held")
-        #expect(network.submitVoiceAnswerCallCount == 0)
-        #expect(vm.transcribedAnswer == "Paris")
+        // The test clock never advances: only an immediate confirm gets here.
+        await pumpUntil({ vm.quizState.isShowingResult }, "noise held the sheet instead of confirming")
+        #expect(vm.resultEvaluation?.userAnswer == "Paris")
     }
 
     /// WHY (founder 2026-11-22): with the confirm command gone, "ok" / "yeah"
-    /// said over the sheet are the driver's filler — the old answer stays.
-    @Test("'ok' / 'yeah' on the sheet are noise, the old answer stays", arguments: ["ok", "yeah"])
+    /// said over the sheet are the driver's filler — the old answer stays and
+    /// is confirmed (nothing re-records, no new answer is taken).
+    @Test("'ok' / 'yeah' on the sheet are noise, the old answer is confirmed", arguments: ["ok", "yeah"])
     func fillerIsNoise(_ spoken: String) async {
         let (vm, silence, network) = makeVM(clock: TestClock())
         await openSheet(vm, silence)
@@ -233,13 +234,14 @@ struct ConfirmationSheetVoiceTests {
         silence.simulateCommandTranscript("carling", isFinal: false)
         await pumpUntil({ vm.recordingCoordinator.countdownHold == .speech })
         silence.simulateCommandTranscript(spoken)
-        await pumpUntil({ vm.autoConfirmCountdown == Config.autoConfirmDelaySecs }, "the countdown stayed held")
+        await pumpUntil({ vm.quizState.isShowingResult }, "filler held the sheet")
         #expect(network.submitVoiceAnswerCallCount == 0)
-        #expect(vm.transcribedAnswer == "Paris")
+        #expect(vm.resultEvaluation?.userAnswer == "Paris")
     }
 
-    /// WHY: a recognizer that never finalizes must not freeze the sheet.
-    @Test("speech holds the countdown for a bounded time only")
+    /// WHY (#260): a recognizer that never finalizes must not freeze the sheet,
+    /// and the player must not wait more than two seconds on it.
+    @Test("speech holds the auto-confirm for 2 s at most, then confirms")
     func speechHoldIsBounded() async {
         let clock = TestClock()
         let (vm, silence, _) = makeVM(clock: clock)
@@ -247,11 +249,70 @@ struct ConfirmationSheetVoiceTests {
 
         silence.simulateCommandTranscript("carling", isFinal: false)
         await pumpUntil({ vm.recordingCoordinator.countdownHold == .speech })
-        await clock.advance(by: .seconds(RecordingCoordinator.speechHoldLimitSeconds - 1))
+        #expect(RecordingCoordinator.speechHoldLimitSeconds == 2)
+        await clock.advance(by: .milliseconds(1999))
         await drain()
         #expect(vm.autoConfirmCountdown == 0)
+        #expect(vm.quizState == .processing, "confirmed before the hold ran out")
+        await clock.advance(by: .milliseconds(1))
+        await pumpUntil({ vm.quizState.isShowingResult }, "the hold never ran out")
+    }
+
+    // MARK: - #260 one second, no countdown
+
+    /// WHY (#260): testers found the wait annoying — the window is one second,
+    /// counted from the live listener, and not a tick longer.
+    @Test("#260: the answer is confirmed one second after the listener is live")
+    func windowIsOneSecond() async {
+        let clock = TestClock()
+        let (vm, silence, _) = makeVM(clock: clock)
+        await openSheet(vm, silence)
+        #expect(Config.autoConfirmWindow == .seconds(1))
+        await clock.advance(by: .milliseconds(999))
+        await drain()
+        #expect(vm.quizState == .processing, "confirmed before the one-second window")
+        await clock.advance(by: .milliseconds(1))
+        await pumpUntil({ vm.quizState.isShowingResult }, "the one-second window never confirmed")
+    }
+
+    /// WHY (#260): a mic that is slow to come up must not make the player wait
+    /// on it — two seconds after the read-back, the answer goes out anyway
+    /// (then the one-second window: never later than 2 s + 1 s in total).
+    @Test("#260: a listener that never comes up delays the window by 2 s at most")
+    func deafListenerGraceIsTwoSeconds() async {
+        let clock = TestClock()
+        let (vm, silence, _) = makeVM(clock: clock)
+        let gate = Gate()
+        silence.onStartListeningSuspend = { await gate.wait() }
+        vm.quizState = .processing
+        vm.recordingCoordinator.pendingResponse = response(answer: "Paris")
+        vm.recordingCoordinator.presentVoiceTranscript("Paris")
+        await pumpUntil({ silence.startListeningCallCount >= 1 }, "the listener was never asked to start")
+        await clock.advance(by: .milliseconds(1999))
+        await drain()
+        #expect(vm.autoConfirmCountdown == 0, "the window started before the grace ran out")
+        await clock.advance(by: .milliseconds(1))
+        await pumpUntil({ vm.autoConfirmCountdown == Config.autoConfirmDelaySecs }, "the grace never started the window")
         await clock.advance(by: .seconds(1))
-        await pumpUntil({ vm.autoConfirmCountdown == Config.autoConfirmDelaySecs }, "the hold never ran out")
+        await pumpUntil({ vm.quizState.isShowingResult }, "the answer was never confirmed")
+        await gate.open()
+    }
+
+    /// WHY (#260): "auto-confirm answers" OFF means the player confirms; the new
+    /// one-second window must never confirm for them.
+    @Test("#260: auto-confirm OFF never confirms by itself")
+    func autoConfirmOffWaitsForPlayer() async {
+        let clock = TestClock()
+        let (vm, silence, _) = makeVM(clock: clock)
+        vm.settings.autoConfirmEnabled = false
+        vm.quizState = .processing
+        vm.recordingCoordinator.pendingResponse = response(answer: "Paris")
+        vm.recordingCoordinator.presentVoiceTranscript("Paris")
+        await pumpUntil({ silence.isListening }, "the sheet never listened")
+        await clock.advance(by: .seconds(30))
+        await drain()
+        #expect(vm.quizState == .processing)
+        #expect(vm.autoConfirmCountdown == 0)
     }
 
     /// WHY (#231 — Ukrainian as a fourth language, PR #862 review): «Правильно»
@@ -268,9 +329,9 @@ struct ConfirmationSheetVoiceTests {
 
         silence.simulateAnswerAudio(Data(count: 16000))
         silence.simulateCommandTranscript(spoken)
-        await drain()
-        #expect(vm.quizState == .processing, "'\(spoken)' re-recorded the answer")
-        #expect(vm.transcribedAnswer == "Київ")
+        // Not "again": the answer is NOT thrown away - it is confirmed as heard.
+        await pumpUntil({ vm.quizState.isShowingResult }, "'\(spoken)' re-recorded the answer")
+        #expect(vm.resultEvaluation?.userAnswer == "Київ")
         #expect(network.submitVoiceAnswerCallCount == 0)
     }
 

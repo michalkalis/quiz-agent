@@ -620,17 +620,17 @@ final class AppState: ObservableObject {
                 viewModel.settings.autoAdvanceDelay = 8
             }
             // `--ui-test-confirmation` (#171 Track D): land directly on the
-            // answer confirmation sheet with a pinned countdown, so the pause
+            // answer confirmation sheet with a pinned window, so the pause
             // pill / PAUSED badge can be driven without recording anything. The
             // countdown is a static value (no timer runs) — tapping Pause zeroes
-            // it, tapping Continue arms the REAL 5 s window.
+            // it, tapping Continue arms the REAL window.
             if CommandLine.arguments.contains("--ui-test-confirmation") {
                 viewModel.currentQuestion = Question.preview
                 viewModel.currentSession = QuizSession.preview(score: 2.0, answered: 2, correct: 2)
                 viewModel.quizState = .processing
                 viewModel.transcribedAnswer = "Bratislava"
                 viewModel.settings.autoConfirmEnabled = true
-                viewModel.autoConfirmCountdown = 5
+                viewModel.autoConfirmCountdown = Config.autoConfirmDelaySecs
                 viewModel.showAnswerConfirmation = true
             }
             // `--ui-test-result-nil-evaluation` (#127 req. 6/7): a genuinely nil

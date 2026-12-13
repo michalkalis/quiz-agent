@@ -544,12 +544,15 @@ final class QuizTimersController: ObservableObject {
 
     // MARK: - Auto-Confirm Timer
 
-    /// Start a ticking auto-confirm countdown if enabled.
+    /// Start the auto-confirm window if enabled (#260: one wait, nothing
+    /// ticks on screen). `autoConfirmCountdown` holds `Config.autoConfirmDelaySecs`
+    /// while the window runs and 0 once it has run out or is not running.
     /// Cancelled by rerecordAnswer() or cancelProcessing().
-    /// `duration` is injectable for tests; production callers use the default.
+    /// `window` is injectable for tests; `.zero` confirms at once (speech on
+    /// the sheet that was not "again").
     /// The countdown field itself is façade-resident (confirmation-semantic,
     /// T7 moves it into `ConfirmationState`) — written via the injected closure.
-    func startAutoConfirmIfEnabled(duration: Int = Config.autoConfirmDelaySecs) {
+    func startAutoConfirmIfEnabled(window: Duration = Config.autoConfirmWindow) {
         // #171 Track D: paused means paused. This is the re-arm guard, not just
         // a cosmetic one — every path that would restart the window while the
         // sheet is frozen (a foreground return, a late TTS tail) lands here.
@@ -561,22 +564,19 @@ final class QuizTimersController: ObservableObject {
             setAutoConfirmCountdown(0)
             return
         }
-        setAutoConfirmCountdown(duration)
+        setAutoConfirmCountdown(Config.autoConfirmDelaySecs)
         let clock = clock
         let owner = attemptLedger.current
         let task = Task { [weak self] in
-            for remaining in (0 ..< duration).reversed() {
-                try? await clock.sleep(for: .seconds(1))
-                guard let self, !Task.isCancelled else { return }
-                // A pause that races this tick: stop counting rather than let
-                // the loop reach zero and auto-confirm behind the frozen sheet.
-                guard !self.isPaused else {
-                    self.setAutoConfirmCountdown(0)
-                    return
-                }
-                self.setAutoConfirmCountdown(remaining)
-            }
+            if window > .zero { try? await clock.sleep(for: window) }
             guard let self, !Task.isCancelled else { return }
+            // A pause that races the wait: stop rather than auto-confirm
+            // behind the frozen sheet.
+            guard !self.isPaused else {
+                self.setAutoConfirmCountdown(0)
+                return
+            }
+            self.setAutoConfirmCountdown(0)
             guard self.showAnswerConfirmation() else { return }
             // Hand off to a fresh task: confirmAnswer() cancels the auto-confirm
             // task (this one), and the streaming-path submit inside it is

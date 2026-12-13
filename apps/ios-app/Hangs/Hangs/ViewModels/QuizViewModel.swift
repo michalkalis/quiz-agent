@@ -1341,7 +1341,7 @@ final class QuizViewModel: ObservableObject {
             armCommandWindow: { [weak self] in
                 await self?.voiceCommandCoordinator.armCommandWindowReportingLive() ?? false
             },
-            startAutoConfirmIfEnabled: { [weak self] in self?.quizTimersController.startAutoConfirmIfEnabled() },
+            startAutoConfirmIfEnabled: { [weak self] in self?.quizTimersController.startAutoConfirmIfEnabled(window: $0) },
             cancelAutoConfirm: { [weak self] in self?.quizTimersController.cancelAutoConfirm() },
             clearPause: { [weak self] in self?.isPaused = false },
             isPaused: { [weak self] in self?.isPaused ?? false },

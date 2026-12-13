@@ -97,7 +97,7 @@ struct QuizSettings: Codable, Equatable, Sendable {
     /// Preferred input device UID (nil = automatic selection)
     var preferredInputDeviceId: String?
 
-    /// Whether to auto-confirm transcribed answers after a 2s countdown
+    /// Whether to auto-confirm transcribed answers after a short wait (Config.autoConfirmWindow)
     /// When enabled, skips the confirmation modal — say "re-record" to cancel
     var autoConfirmEnabled: Bool
 

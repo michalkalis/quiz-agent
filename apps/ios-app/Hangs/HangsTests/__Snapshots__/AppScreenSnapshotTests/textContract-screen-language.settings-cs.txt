@@ -8,7 +8,7 @@ Nápověda příkazů
 Zobrazovat hlasové příkazy, které můžeš říct
 
 Automaticky potvrzovat odpovědi
-Odpověď se odešle sama po 5 sekundách, pokud ji nezměníš
+Odpověď se odešle sama po 1 sekundě, pokud ji nezměníš
 
 Mikrofon
 Automatic

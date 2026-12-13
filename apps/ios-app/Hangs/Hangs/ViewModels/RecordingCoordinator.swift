@@ -275,7 +275,7 @@ final class RecordingCoordinator: ObservableObject {
     /// #185 5.2: bring the command window up and report whether the listener
     /// is live — the auto-confirm countdown waits for it.
     let armCommandWindow: @MainActor () async -> Bool
-    let startAutoConfirmIfEnabled: @MainActor () -> Void
+    let startAutoConfirmIfEnabled: @MainActor (_ window: Duration) -> Void
     let cancelAutoConfirm: @MainActor () -> Void
     /// #171 Track D: drop the quiz-level pause. Leaving the sheet by ANY
     /// route resumes — confirming, re-recording and cancelling all move the
@@ -370,7 +370,7 @@ final class RecordingCoordinator: ObservableObject {
         emitEarcon: @escaping @MainActor (Earcon) -> Void,
         refreshCommandWindow: @escaping @MainActor () -> Void,
         armCommandWindow: @escaping @MainActor () async -> Bool,
-        startAutoConfirmIfEnabled: @escaping @MainActor () -> Void,
+        startAutoConfirmIfEnabled: @escaping @MainActor (_ window: Duration) -> Void,
         cancelAutoConfirm: @escaping @MainActor () -> Void,
         clearPause: @escaping @MainActor () -> Void,
         isPaused: @escaping @MainActor () -> Bool,

@@ -232,11 +232,17 @@ nonisolated enum Config {
     static let silentReadingPauseMin: TimeInterval = 3
     static let silentReadingPauseMax: TimeInterval = 15
 
-    /// Countdown duration for auto-confirm (also controls re-record window) in
-    /// seconds. #171 Track F (founder 2026-09-05): 10 s read as "the app froze"
-    /// on the TF round — the driver has already spoken and is waiting to hear
-    /// the result. 5 s is still long enough to say "again" or tap Re-record.
-    static let autoConfirmDelaySecs: Int = 5
+    /// How long the answer confirmation sheet waits after the read-back before
+    /// it sends the answer (#260, founder 2026-12-13: testers found the old 5 s
+    /// countdown annoying). Nothing counts down on screen; it is just the
+    /// moment to say "again" or tap Again.
+    static let autoConfirmWindow: Duration = .seconds(1)
+    /// The window starts once the command listener is live; if the listener is
+    /// not live this long after the read-back ended, the answer is sent anyway.
+    static let autoConfirmListenerGrace: Duration = .seconds(2)
+    /// `autoConfirmWindow` in whole seconds: the settings copy, and the value
+    /// `autoConfirmCountdown` holds while the window runs (0 = not running).
+    static let autoConfirmDelaySecs: Int = 1
 
     // MARK: - Dictation (feedback, rating, pack prompt)
 

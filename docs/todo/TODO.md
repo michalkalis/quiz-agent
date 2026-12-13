@@ -6,6 +6,8 @@ Hotové položky (do 2026-08-26) sú v [`docs/archive/todo/TODO-done-archive-202
 
 States: `[ ]` todo · `[~]` wip · `[x]` done. Numbers continue the `docs/issues/issue-NN-*.md` series — when an item needs a detailed plan, create `docs/issues/issue-NN-{slug}.md` and link it from the line.
 
+- [~] **#262 — Samostatné testovanie hlasu z nahrávok bety** (founder 2026-12-13) — agent prehráva reálne nahrávky z bety cez ukončenie nahrávania, povely a rozpoznanie odpovede bez človeka pri telefóne; krok 1 (ukončenie nahrávania na reálnych nahrávkach) v práci — [plán](../issues/issue-262-voice-self-testing.md)
+- [ ] **Nápad: preklad otázky na obrazovke** (founder 2026-12-13: zatiaľ neriešiť) — druhý menší text pod otázkou v inom jazyku, len vizuálne; odhad a možnosti v [#260](../issues/issue-260-tester-feedback-2026-12-13.md), časť 260.4
 - [~] **#261 — Priame, jednoduché otázky** (founder 2026-12-13) — väčšinou jedna priama veta, asi jedna z piatich s krátkym kontextom, zaujímavosť až vo vysvetlení; pravidlo predvolene zapnuté pre všetky nové otázky; ďalej 500 ukrajinských otázok a prepis existujúcich od najdlhších — [plán](../issues/issue-261-plain-direct-questions.md)
 - [~] **#260 — Pripomienky testerov 2026-12-13: potvrdenie odpovede, koniec nahrávania, preklad** (founder 2026-12-13) — potvrdenie čaká 1 s bez odpočtu a „znova“ je zhovievavejšie, nahrávanie sa ukončí aj pri hluku (oboje v PR); preklad otázky na obrazovke a výsledok v hre na čas čakajú na rozhodnutie — [plán](../issues/issue-260-tester-feedback-2026-12-13.md)
 - [ ] **#259 — Krátke možnosti pri otázkach s výberom** (founder 2026-12-11) — pravidlo ~40 znakov pri generovaní a kontrole, 15 existujúcich otázok nad limit prepísať — [plán](../issues/issue-259-short-mcq-options.md)

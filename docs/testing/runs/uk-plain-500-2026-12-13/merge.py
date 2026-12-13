@@ -104,8 +104,8 @@ def merge() -> None:
     for p in sorted(REV.glob("review-*.json")):
         r = json.loads(p.read_text())
         keep |= set(r["keep"])
-        for f in r.get("fix", []):
-            fixes[f["id"]] = f
+        for f in r.get("fix", []):  # later files (review-trim.json) add to earlier changes
+            fixes.setdefault(f["id"], {"changes": {}})["changes"].update(f.get("changes") or {})
         for d in r.get("drop", []):
             dropped[d["id"]] = "editor: " + d["why"]
         opened |= set(r.get("opened", []))
@@ -114,13 +114,17 @@ def merge() -> None:
         dropped[d["id"]] = f"duplicate ({d['kind']}): {d['why']}"
     decided = keep | set(fixes) | set(dropped)
     assert decided == set(by8), f"undecided {set(by8) - decided}, unknown {decided - set(by8)}"
-    out = []
+    out, holds = [], {}
     for id8, q in by8.items():
         if id8 in dropped:
             continue
         for field, new in (fixes.get(id8, {}).get("changes") or {}).items():
             q[field] = new
         bad = checks(q)
+        # a topic hold is a keyword hit for a human, not a drop: the editors judged
+        # the topic under rule 5, and the importer holds these rows for review anyway
+        holds.update({id8: b for b in bad if b.startswith(uk_policy.HOLD_PREFIX)})
+        bad = [b for b in bad if not b.startswith(uk_policy.HOLD_PREFIX)]
         assert not bad, (id8, bad)
         assert q["language"] == "uk", id8
         out.append(q)
@@ -129,7 +133,7 @@ def merge() -> None:
     mcq = sum(1 for q in out if q.get("possible_answers"))
     print(f"produced {len(rows)}; kept {len(out)} ({len(set(fixes) - set(dropped))} fixed); dropped {len(dropped)}")
     print(f"mcq {mcq} ({100 * mcq / len(out):.0f} %); sources opened by editors {len(opened)}; "
-          f"factual errors found {len(errors)}")
+          f"factual errors found {len(errors)}; topic-policy keyword holds kept {len(holds)}")
     print("categories", dict(Counter(q["category"] for q in out)))
     print("difficulty", dict(Counter(q["difficulty"] for q in out)))
     print("kept    ", stats([q["question"] for q in out]))

@@ -33,7 +33,7 @@ Prekvapenie ostáva vo výbere faktu a vo vysvetlení, nie v znení otázky: hod
    - zapnuté pre všetky dospelé cesty a jazyky, týždenný beh ho má pripnuté (`fresh_pins`); `GEN_PLAIN_STEM=0` je vypínač;
    - detské zadanie a otvorená hádanková časť (asi 4 % dospelej objednávky, hádanka potrebuje úvod) ostávajú bez pravidla;
    - rubrika (`question_critique_v2.md`, `multi_model_scorer`): prekvapenie sa hodnotí podľa faktu a vysvetlenia, priama otázka nie je chyba, príbeh pred otázkou je výplň.
-4. Dávka 500 ukrajinských otázok z predplatného, slabé kategórie prvé (geografia 19, jedlo 22, zábava 23), import cez kontrolné brány.
+4. [~] Dávka 500 ukrajinských otázok z predplatného, slabé kategórie prvé (geografia 19, jedlo 22, zábava 23), import cez kontrolné brány. **Pripravené na suchý beh, zatiaľ neimportované** (`docs/testing/runs/uk-plain-500-2026-12-13/`): ostalo 505 z 590 vyrobených, 30 % s výberom možností, medián 9 slov. Šesť redaktorov otvorilo zdroj pri 372 otázkach a našlo 55 vecných chýb, väčšinou vo vysvetlení. Otázok s krátkym kontextom je len 1 %, model ten tvar sám skoro nevolí. Import (`run_import.sh --execute`) spustí agent až na pokyn foundera.
 5. Nástroj na prepis všetkých existujúcich otázok (nové zadanie „skráť, fakt nemeň“, zápis cez bezpečnú cestu, kontrola faktov z predplatného s platenou vzorkou), po dávkach od najdlhších; dlhé otázky dovtedy vypadnú z App Store verzie (rozhodnutie 3), sledovať, aby schválených otázok neubudlo príliš; preklady sk/cs prepísať spolu s anglickým originálom.
 6. Merať: dĺžka otázok pred a po, podiel zamietnutých kontrolou, hodnotenia otázok od hráčov.
 

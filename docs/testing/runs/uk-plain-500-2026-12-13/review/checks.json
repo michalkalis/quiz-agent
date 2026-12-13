@@ -1,1 +1,101 @@
-{}
+{
+ "3a925f28": [
+  "long_option(41)"
+ ],
+ "14b79070": [
+  "long_option(46)",
+  "long_option(41)",
+  "long_option(43)"
+ ],
+ "321191fa": [
+  "topic_policy:hold(москвитин)"
+ ],
+ "98d13150": [
+  "topic_policy:hold(парламент)"
+ ],
+ "5802f9d2": [
+  "topic_policy:hold(президента)"
+ ],
+ "cf7fc0db": [
+  "topic_policy:hold(росія)"
+ ],
+ "362b66b1": [
+  "topic_policy:hold(президента)"
+ ],
+ "77d5f900": [
+  "topic_policy:hold(війни)"
+ ],
+ "9eeea5bd": [
+  "topic_policy:hold(війни)"
+ ],
+ "f17e8c3b": [
+  "topic_policy:hold(війн)"
+ ],
+ "5e9918d7": [
+  "topic_policy:hold(президентів)"
+ ],
+ "cb363c09": [
+  "topic_policy:hold(війні)"
+ ],
+ "b10c9b39": [
+  "topic_policy:hold(фронті)"
+ ],
+ "0cba9b02": [
+  "long_option(42)",
+  "long_option(44)",
+  "long_option(48)"
+ ],
+ "5f993843": [
+  "topic_policy:hold(бойове)"
+ ],
+ "d5af2aae": [
+  "long_option(46)"
+ ],
+ "12af2466": [
+  "long_option(46)",
+  "long_option(43)",
+  "long_option(43)",
+  "long_option(47)"
+ ],
+ "53b5cc5b": [
+  "topic_policy:hold(москві)"
+ ],
+ "3a67bc1d": [
+  "topic_policy:hold(санкції)"
+ ],
+ "acc8c0dc": [
+  "long_option(50)",
+  "long_option(45)",
+  "long_option(42)"
+ ],
+ "18d93bd0": [
+  "topic_policy:hold(майдан)"
+ ],
+ "19080c77": [
+  "topic_policy:hold(депутати)"
+ ],
+ "251371c5": [
+  "topic_policy:hold(верховна рада)"
+ ],
+ "39e60c87": [
+  "topic_policy:hold(бойову)"
+ ],
+ "f370a832": [
+  "topic_policy:hold(облогових)"
+ ],
+ "03a3a4cf": [
+  "topic_policy:hold(уряд)"
+ ],
+ "e6cc5b82": [
+  "long_option(41)"
+ ],
+ "7be53407": [
+  "topic_policy:hold(урядових)"
+ ],
+ "a6f5f8f9": [
+  "topic_policy:hold(фронт)"
+ ],
+ "d6a414fb": [
+  "topic_policy:hold(війні)"
+ ]
+}

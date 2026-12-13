@@ -133,13 +133,14 @@ extension QuizViewModel {
 
     /// #243.8 (founder 2026-11-24): the seconds the result counts down
     /// before it moves on, or nil when it waits for "next". "Right after the
-    /// verdict" is a short beat after a spoken verdict and a reading pause
-    /// without one; 8 / 15 s count from the verdict's end either way.
+    /// verdict" is no pause at all once the speech has ended (#260, founder
+    /// 2026-12-13) and a short reading pause when nothing is spoken; 8 / 15 s
+    /// count from the end of the speech either way.
     func resultPaceSeconds(afterSpokenVerdict spoken: Bool) -> Int? {
         let delay = settings.autoAdvanceDelay
         if delay > 0 { return delay }
         if delay == QuizSettings.rightAfterVerdictAutoAdvance {
-            return spoken ? Config.pauseAfterSpokenVerdict : Config.resultReadingPause
+            return spoken ? 0 : Config.resultReadingPause
         }
         return nil
     }

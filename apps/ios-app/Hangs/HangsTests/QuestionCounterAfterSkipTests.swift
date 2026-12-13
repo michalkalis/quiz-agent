@@ -26,7 +26,6 @@ import ViewInspector
 @MainActor
 @Suite("Question counter survives a skip (asked_count)")
 struct QuestionCounterAfterSkipTests {
-
     // MARK: - Helpers
 
     /// Session as the backend sends it: `answered` moves only on answers,
@@ -81,8 +80,8 @@ struct QuestionCounterAfterSkipTests {
 
     // MARK: - The bug
 
-    @Test("after a skip, the result keeps the skipped question's number and the next question is +1")
-    func skipKeepsNumberThenAdvancesByOne() async throws {
+    @Test("a skip lands straight on the next question, which is +1 (no result screen since #260)")
+    func skipAdvancesByOne() async throws {
         let viewModel = viewModelOnThirdQuestion()
         #expect(viewModel.askedQuestionNumber == 3, "on screen: question 3")
         viewModel.quizState = .skipping
@@ -93,36 +92,31 @@ struct QuestionCounterAfterSkipTests {
             next: Fixtures.makeQuestion(id: "q4"),
             session: session(asked: 4, answered: 2)
         ))
-        #expect(viewModel.quizState.isShowingResult)
+        await pumpUntilAdvanced({ viewModel.currentQuestion?.id == "q4" }, "the skip did not reach the next question")
+        #expect(!viewModel.quizState.isShowingResult)
         // The pre-fix value here was 2 (answered count): the counter went backwards.
-        #expect(viewModel.askedQuestionNumber == 3, "the skipped question's result is still question 3")
-        #expect(try await counterText(of: ResultView(viewModel: viewModel)) == "3/10")
-
-        await viewModel.proceedToNextQuestion()
-        #expect(viewModel.currentQuestion?.id == "q4")
         #expect(viewModel.askedQuestionNumber == 4, "the next question is 3 + 1")
         #expect(try await counterText(of: QuestionView(viewModel: viewModel)) == "4/10")
         // Score semantics untouched: a skip is still not an answer.
         #expect(viewModel.questionsAnswered == 2)
     }
 
-    @Test("skipping the last question shows 10/10 on its result, not 9/10")
-    func skipOfLastQuestionKeepsItsNumber() async throws {
+    @Test("an answered question's result still shows its own number, and the next one is +1")
+    func answerKeepsNumberThenAdvancesByOne() async throws {
         let viewModel = viewModelOnThirdQuestion()
-        viewModel.currentSession = session(asked: 10, answered: 9)
-        viewModel.currentQuestion = Fixtures.makeQuestion(id: "q10")
-        viewModel.quizState = .skipping
-
-        // Nothing is served after the last question, so asked stays 10.
-        await viewModel.handleQuizResponse(skipResponse(
-            skippedId: "q10",
-            next: nil,
-            session: session(asked: 10, answered: 9, phase: "finished")
+        viewModel.quizState = .processing
+        await viewModel.handleQuizResponse(QuizResponse(
+            success: true, message: "", session: session(asked: 4, answered: 3),
+            currentQuestion: Fixtures.makeQuestion(id: "q4"),
+            evaluation: Evaluation(userAnswer: "x", result: .incorrect, points: 0, correctAnswer: "y", questionId: "q3", explanation: nil),
+            feedbackReceived: [], audio: nil
         ))
-
         #expect(viewModel.quizState.isShowingResult)
-        #expect(viewModel.askedQuestionNumber == 10)
-        #expect(try await counterText(of: ResultView(viewModel: viewModel)) == "10/10")
+        #expect(viewModel.askedQuestionNumber == 3, "the result is still question 3")
+        #expect(try await counterText(of: ResultView(viewModel: viewModel)) == "3/10")
+        await viewModel.proceedToNextQuestion()
+        #expect(viewModel.askedQuestionNumber == 4)
+        viewModel.taskBag.cancelAll()
     }
 
     // MARK: - Deploy in any order

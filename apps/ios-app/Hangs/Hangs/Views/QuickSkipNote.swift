@@ -6,49 +6,41 @@
 //  a skip, "Skipped, correct: 1989". Brief and non-blocking: it floats over the
 //  question below the category chip and leaves by itself
 //  (`QuizViewModel.quickSkipNote`); a tap or a short swipe dismisses it at once
-//  (founder 2026-12-10). #253.1: "Time's up, correct: 1989" when
-//  the quick game's time ran out on the question.
+//  (founder 2026-12-10).
 //
 
 import SwiftUI
 
 struct QuickSkipNote: View {
     let correctAnswer: String
-    var timedOut = false
     var onDismiss: () -> Void = {}
 
     var body: some View {
-        Group {
-            if timedOut {
-                Text("Time's up, correct: \(correctAnswer)")
-            } else {
-                Text("Skipped, correct: \(correctAnswer)")
-            }
-        }
-        .font(.hangsLabel)
-        .foregroundStyle(Theme.Hangs.Colors.ink)
-        .lineLimit(2)
-        // The note floats in a zero-height overlay: without this it is proposed
-        // no height and a long answer is cut to one line.
-        .fixedSize(horizontal: false, vertical: true)
-        .multilineTextAlignment(.center)
-        .padding(.horizontal, Theme.Hangs.Spacing.md)
-        .padding(.vertical, Theme.Hangs.Spacing.xs)
-        .background(
-            // Two lines pinch a Capsule, so a rounded rectangle.
-            RoundedRectangle(cornerRadius: Theme.Hangs.Radius.cardInner, style: .continuous)
-                .fill(Theme.Hangs.Colors.bgCard)
-                .strokeBorder(Theme.Hangs.Colors.hairline)
-        )
-        .hangsShadow(Theme.Hangs.Shadow.raised)
-        .padding(.horizontal, Theme.Hangs.Spacing.md)
-        .contentShape(Rectangle())
-        .onTapGesture(perform: onDismiss)
-        .gesture(DragGesture(minimumDistance: 12).onEnded { _ in onDismiss() })
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction(named: "Dismiss", onDismiss)
-        .accessibilityIdentifier("question.quickSkipNote")
+        Text("Skipped, correct: \(correctAnswer)")
+            .font(.hangsLabel)
+            .foregroundStyle(Theme.Hangs.Colors.ink)
+            .lineLimit(2)
+            // The note floats in a zero-height overlay: without this it is proposed
+            // no height and a long answer is cut to one line.
+            .fixedSize(horizontal: false, vertical: true)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, Theme.Hangs.Spacing.md)
+            .padding(.vertical, Theme.Hangs.Spacing.xs)
+            .background(
+                // Two lines pinch a Capsule, so a rounded rectangle.
+                RoundedRectangle(cornerRadius: Theme.Hangs.Radius.cardInner, style: .continuous)
+                    .fill(Theme.Hangs.Colors.bgCard)
+                    .strokeBorder(Theme.Hangs.Colors.hairline)
+            )
+            .hangsShadow(Theme.Hangs.Shadow.raised)
+            .padding(.horizontal, Theme.Hangs.Spacing.md)
+            .contentShape(Rectangle())
+            .onTapGesture(perform: onDismiss)
+            .gesture(DragGesture(minimumDistance: 12).onEnded { _ in onDismiss() })
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction(named: "Dismiss", onDismiss)
+            .accessibilityIdentifier("question.quickSkipNote")
     }
 }
 

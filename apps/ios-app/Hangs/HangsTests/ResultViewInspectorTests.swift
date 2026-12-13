@@ -626,12 +626,11 @@ struct ResultViewInspectorTests {
         }
     }
 
-    /// #252 (founder 2026-11-27): the Home "Game mode" promises that a quick
-    /// game shows only right or wrong, and "With explanations" adds the
-    /// explanation and its source. If the quick result kept them, the two
-    /// modes would look the same and the menu would describe nothing real.
-    @Test("Quick game hides the explanation and the source; with explanations shows both", arguments: [false, true])
-    func quickGameShowsOnlyTheVerdict(quickGame: Bool) async throws {
+    /// #260 (founder 2026-12-13): reverses #252. The Timed game's result carries
+    /// the explanation and source like any other; they are what the player
+    /// gets for the question, whatever the pace.
+    @Test("The explanation and the source are shown with Timed on and off", arguments: [false, true])
+    func timedGameShowsExplanationToo(quickGame: Bool) async throws {
         let why = "Paris has been the capital since the 10th century."
         let evaluation = Evaluation(
             userAnswer: "Paris", result: .correct, points: 1.0,
@@ -645,8 +644,8 @@ struct ResultViewInspectorTests {
             let tree = try view.inspect()
             let explanation = try? tree.find(viewWithAccessibilityIdentifier: "result.explanation")
             let source = try? tree.find(viewWithAccessibilityIdentifier: "result.source")
-            #expect((explanation == nil) == quickGame)
-            #expect((source == nil) == quickGame)
+            #expect(explanation != nil, "the explanation is missing (quickGame: \(quickGame))")
+            #expect(source != nil, "the source is missing (quickGame: \(quickGame))")
             #expect(throws: Never.self, "the verdict stays in both modes") {
                 try tree.find(viewWithAccessibilityIdentifier: "result.verdict")
             }

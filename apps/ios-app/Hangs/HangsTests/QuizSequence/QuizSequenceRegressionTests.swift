@@ -99,14 +99,13 @@ struct QuizSequenceRegressionTests {
         16:02:11.000 tap mute attempt=q_001#1 state=askingQuestion
         16:02:12.000 tap skip attempt=q_001#1 state=askingQuestion
         16:02:12.900 network quizResponse attempt=q_001#2 state=skipping skipped
-        16:02:14.000 tap next attempt=q_001#2 state=showingResult
         16:02:19.300 prompt questionReadOut.end attempt=q_002#3 state=askingQuestion completed
         """
         let parsed = QuizSequenceDump.parse(dump)
         #expect(parsed.config.readOutEndsFromDump)
         #expect(parsed.inputs.map(\.input) == [
             .readOutEnd, .tap(.pause), .tap(.pause), .tap(.mute), .tap(.mute),
-            .tap(.skip), .network(.textEvaluated), .tap(.next), .readOutEnd,
+            .tap(.skip), .network(.textEvaluated), .readOutEnd,
         ])
 
         let outcome = await QuizSequenceHarness.replay(config: parsed.config, inputs: parsed.inputs)

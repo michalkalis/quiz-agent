@@ -142,8 +142,6 @@ final class QuizViewModel: ObservableObject {
     /// #224.8: the right answer of the question a quick quiz just skipped,
     /// shown briefly on the next one (`QuizViewModel+QuickGame`).
     @Published var quickSkipNote: String?
-    /// #253.1: the note is for a question whose time ran out ("Time's up").
-    @Published var quickNoteTimedOut = false
     /// #253.1: the question a quick game's deadline skipped; its result
     /// counts as a wrong answer (`QuizViewModel+QuickGame`).
     var quickTimeoutQuestionId: String?
@@ -2612,9 +2610,12 @@ final class QuizViewModel: ObservableObject {
         isPaused = false
 
         Task {
-            // #243.8: the pace after a verdict; a result that waits for
-            // "next" gets its command window back instead of a countdown.
-            guard let pace = resultPaceSeconds(afterSpokenVerdict: true) else {
+            // #243.8: the pace of a result the player held; a result that
+            // waits for "next" gets its command window back instead of a
+            // countdown. #260: the speech is over or stopped by the hold, so
+            // it is the reading pause, never an advance at the very moment
+            // the player resumed.
+            guard let pace = resultPaceSeconds(afterSpokenVerdict: false) else {
                 await armResultNextCommand()
                 return
             }
@@ -2838,12 +2839,15 @@ final class QuizViewModel: ObservableObject {
         // isProcessingResponse through the next question's TTS would drop a
         // fast tap-answer on that question.
         let resultOwner = currentAttempt
-        // #224.8: a quick quiz's skip has no interstitial either: the same
-        // immediate advance, plus a brief note of the right answer.
-        // #253.1: so does a quick game's question whose time ran out.
-        let quickSkip = quickGameSkips(evaluation) || timedOut
-        if answerRevealMode == .endOfSet || quickSkip {
-            if quickSkip { showQuickSkipNote(evaluation.correctAnswer, timedOut: timedOut) }
+        // #260 (founder 2026-12-13): an explicit skip has no interstitial in
+        // any mode: the same immediate advance, plus (quick game only, #224.8)
+        // a brief note of the right answer. A timed-out question was turned
+        // into a wrong answer above, so it shows its result like any answer.
+        // The daily challenge keeps its own rule (its skip shows the result
+        // with the crowd strip, RS-25) unless the player is in the quick game.
+        let explicitSkip = evaluation.result == .skipped && (activeDaily == nil || isQuickGame)
+        if answerRevealMode == .endOfSet || explicitSkip {
+            if explicitSkip, isQuickGame { showQuickSkipNote(evaluation.correctAnswer) }
             taskBag.add(Task { [weak self] in
                 guard let self, self.attemptLedger.ownsQuestion(resultOwner, "deferredAdvance") else { return }
                 await self.advanceToNextQuestionOrFinish()

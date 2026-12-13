@@ -290,8 +290,8 @@ struct ResultPacePresetTests {
     func rightAfterWithoutVerdict() async {
         let rig = makeRig(autoAdvance: QuizSettings.rightAfterVerdictAutoAdvance)
         await showResult(rig, audio: nil)
-        await pumpUntil({ rig.vm.autoAdvanceCountdown == Config.resultReadingPause }, "the reading pause never started")
-        await expectAdvance(rig, after: Config.resultReadingPause)
+        await pumpUntil({ rig.vm.autoAdvanceCountdown == 3 }, "the 3 s reading pause never started (#260, founder 2026-12-13)")
+        await expectAdvance(rig, after: 3)
     }
 
     /// WHY: the founder picked 8 s / 15 s to look at the result after the

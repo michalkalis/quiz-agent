@@ -4,8 +4,8 @@
 //
 //  #253.1 (founder 2026-11-29/30): the quick game has a hard deadline and no
 //  pause. By voice, an answer window that ends without an answer times the
-//  question out: it counts as wrong, the right answer shows briefly and the
-//  next question comes, with no "Think more." and no Again / Skip sheet. A
+//  question out: it counts as wrong and shows the normal result screen (#260,
+//  founder 2026-12-13), with no "Think more." and no Again / Skip sheet. A
 //  silent quick game gives the time the player chose on Home (founder
 //  2026-12-10; before: 5 s for multiple choice, 15 s for a typed answer) from
 //  the question's first frame, and a typed answer not sent yet goes out when
@@ -78,21 +78,25 @@ struct QuickGameDeadlineTests {
         )
     }
 
-    /// The time ran out: the skip went out, the question counts wrong and the
-    /// note names the right answer as a timeout. Before the advance's real-time
-    /// audio settle, so no wall-clock wait.
+    /// The time ran out (#260, founder 2026-12-13): the skip request went out,
+    /// the question counts wrong and the player sees the normal result screen
+    /// (correct answer, explanation, source) as for any answer, not a 4 s note
+    /// over the next question; the round then continues.
     private func expectTimedOut(_ rig: Rig, mode: QuickTimeoutMode, kind: ResultQuestionKind) async {
-        await pumpUntil({ rig.vm.quickSkipNote != nil }, "no note after the time ran out")
+        await pumpUntil({ rig.vm.quizState.isShowingResult }, "no result screen after the time ran out")
         #expect(rig.network.submitTextInputCallCount == 1)
         #expect(rig.network.capturedTextInputInput == "skip")
-        #expect(rig.vm.quickSkipNote == "1989")
-        #expect(rig.vm.quickNoteTimedOut, "the note says Skipped for a question the player never left")
+        #expect(rig.vm.quickSkipNote == nil, "the result screen replaces the note")
+        #expect(rig.vm.resultEvaluation?.isCorrect == false, "the result must read as a miss")
+        #expect(rig.vm.resultEvaluation?.wasSkipped == false, "it must not read as a skip the player chose")
+        #expect(rig.vm.resultEvaluation?.correctAnswer == "1989")
         #expect(rig.vm.sessionIncorrectCount == 1, "a question whose time ran out must count as wrong")
         #expect(rig.vm.recapEntries.last?.wasSkipped == false, "the end of the round would list it as skipped")
-        #expect(!rig.vm.quizState.isShowingResult, "the quick game shows no result screen for it")
         #expect(rig.analytics.events.contains(.quickAnswerTimedOut(mode: mode, kind: kind, draftSent: false)))
         #expect(!rig.analytics.events.contains(.questionSkipped(quick: true)), "the player did not skip")
         rig.vm.taskBag.cancelAll()
+        await rig.vm.proceedToNextQuestion()
+        #expect(rig.vm.quizState == .askingQuestion && rig.vm.currentQuestion?.id == "q_next", "the round must go on")
     }
 
     // MARK: - By voice

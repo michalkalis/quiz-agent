@@ -42,6 +42,23 @@ func pumpUntil(
     Issue.record(comment ?? "pumpUntil exhausted \(turns) scheduler turns", sourceLocation: sourceLocation)
 }
 
+/// Like `pumpUntil`, for a flow that crosses the advance's audio settle, which
+/// stays on wall time by design (#180 track A): polls in short real sleeps.
+@MainActor
+func pumpUntilAdvanced(
+    _ predicate: @MainActor () -> Bool,
+    _ comment: Comment? = nil,
+    sourceLocation: SourceLocation = #_sourceLocation
+) async {
+    let deadline = ContinuousClock.now.advanced(by: .seconds(20))
+    while ContinuousClock.now < deadline, !predicate() {
+        await Task.yield()
+        try? await Task.sleep(for: .milliseconds(5))
+    }
+    if predicate() { return }
+    Issue.record(comment ?? "the advance never finished", sourceLocation: sourceLocation)
+}
+
 /// #184: where a batch-path test used to assert `mockAudio.isRecording`, the
 /// observable is now the answer capture armed on the (mock) shared mic engine.
 extension QuizViewModel {

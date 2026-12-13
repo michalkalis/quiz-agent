@@ -218,4 +218,19 @@ struct QuizViewModelDailyChallengeTests {
         #expect(content.score == 1)
         #expect(content.comparison == nil, "no crowd line before the server's")
     }
+
+    /// WHY (#260 left the daily challenge on its own rules): the crowd strip
+    /// ("nobody else knew it") belongs to a skipped question's result card, so
+    /// a skip in the daily round still shows its result.
+    @Test("a skip in the daily challenge still shows its result card")
+    func dailySkipKeepsItsResult() async {
+        let (vm, _) = makeDailyViewModel()
+        vm.activeDaily = DailyRound(day: day, language: "sk")
+        vm.currentSession = Fixtures.makeQuizSession(maxQuestions: 5)
+        vm.currentQuestion = Fixtures.makeQuestion(id: "q_001")
+        vm.quizState = .processing
+        await vm.handleQuizResponse(answer(questionId: "q_001", result: .skipped, crowd: DailyChallengeFixtures.rare))
+        #expect(vm.quizState.isShowingResult)
+        vm.taskBag.cancelAll()
+    }
 }

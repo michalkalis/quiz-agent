@@ -67,15 +67,13 @@ final nonisolated class RSFamilyRoundTests: XCTestCase {
         startFamilyRound(app, home: home, band: "kids_7_9")
 
         let question = QuestionPage(app: app)
-        let result = ResultPage(app: app)
         for number in 1 ... 10 {
             question.waitForQuestion(timeout: 15)
             if number == 1 {
                 XCTAssertEqual(counter(app), "1/10", "RS-44b: a 7–9 round is not 10 questions")
             }
+            // #260: a skip goes straight to the next question, no result.
             question.skipButton.tap()
-            result.waitForResult(timeout: 15)
-            if result.continueButton.exists { result.continueButton.tap() }
         }
 
         let homeButton = app.buttons["completion.home"]

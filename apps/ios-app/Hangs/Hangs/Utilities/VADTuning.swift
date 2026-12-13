@@ -108,6 +108,22 @@ nonisolated enum VADTuning {
     static let noiseFloorFallSecs: TimeInterval = 0.1
     static let noiseFloorRiseSecs: TimeInterval = 2.0
 
+    /// #260 (tester feedback 2026-12-13): noise that rose after the
+    /// calibration kept speech "on" until the cap. During speech, a level that
+    /// stays within `steadyNoiseBandDb` for `steadyNoiseSecs`, at least
+    /// `steadyNoiseBelowPeakDb` under the utterance's loudest buffer, is noise:
+    /// speech ends there and the floor moves up to it.
+    /// Band: under the 4 dB release margin, so the re-anchored noise never
+    /// reads as "maybe speech"; a voice swings ~10 dB per syllable.
+    static let steadyNoiseBandDb: Float = 3
+    /// Longer than a held vowel inside a word, short enough that the answer
+    /// still ends ~1 s after the last word (the silence is dated from the
+    /// start of the steady stretch).
+    static let steadyNoiseSecs: TimeInterval = 0.3
+    /// A held vowel sits within a few dB of the utterance's peak; a steady
+    /// level this far under it is the noise, not the voice.
+    static let steadyNoiseBelowPeakDb: Float = 6
+
     /// Time the level may spend above the release margin without becoming
     /// speech before the detector admits "maybe someone is talking". Past it,
     /// the 5 s no-speech window may no longer end the recording (#185: an

@@ -1359,7 +1359,12 @@ final class QuizViewModel: ObservableObject {
                 quizTimersController.armRecordingDeadAirCap(quickVoiceWindow(hardCap))
             },
             cancelAutoStopRecordingTimer: { [weak self] in self?.quizTimersController.cancelAutoStopRecordingTimer() },
-            onSpeechStarted: { [weak self] in self?.quizTimersController.speechDetectedDuringRecording() },
+            onSpeechStarted: { [weak self] in
+                guard let self else { return }
+                quizTimersController.speechDetectedDuringRecording(
+                    answerLimit: quickVoiceWindow(Config.answerAfterSpeechLimit)
+                )
+            },
             stopSilenceDetectionListening: { [weak self] in self?.audioDeviceState.stopSilenceDetectionListening() },
             isMuted: { [weak self] in self?.isAudioMuted ?? false },
             setPlayingAnswerReadBack: { [weak self] in self?.isPlayingAnswerReadBack = $0 },

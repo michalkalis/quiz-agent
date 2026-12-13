@@ -516,10 +516,8 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
         // #185 track C: structured, queryable — where the sound went and why.
         AudioService.logRouteChange(change)
 
-        // #131 Track E: breadcrumb every route change (reason only, no PII) so
-        // it can be correlated against volume-change events from
-        // VolumeChangeMonitor — a Bluetooth/route flip is one of the
-        // candidate mechanisms for the founder's volume-drift report.
+        // #131 Track E: breadcrumb every route change (reason only, no PII)
+        // for Sentry correlation.
         let routeCrumb = Breadcrumb(level: .info, category: "audio.route_change")
         routeCrumb.message = "Audio route changed"
         routeCrumb.setData(["reason": String(describing: reason)])

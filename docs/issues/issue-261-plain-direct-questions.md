@@ -58,3 +58,10 @@ Prekvapenie ostáva vo výbere faktu a vo vysvetlení, nie v znení otázky: hod
 
 - Priama otázka môže byť nejednoznačná alebo príliš ľahká; pravidlo žiada najmenší nutný spresňujúci údaj.
 - Prepis mení text schválených otázok: každá musí znova prejsť kontrolou faktov.
+
+## Shortening apply: proven on a real database, search vectors (2026-12-13)
+
+- `tests/corpus/test_shorten_apply_db_261.py` runs apply against the local Postgres (real hold, real gates with canned verdicts, real trigger): pass, failed gate (old text stays held, `--release` works), text edited since plan, re-run no-op, translations, vectors, paid-cap summary.
+- Sk/cs translations of a shortened English parent: approved ones go `stale` (trigger) and leave `approved_languages`; held ones stay pending+held. The tool does not re-translate them (`AFTER_PARENT`, later step).
+- Search vectors: `embedding` (serve-time retrieval and recent-question diversity) and `embedding_qa` (import dedup) are not touched by the trigger, so apply embeds the new text again (text-embedding-3-small, importer's function, one batch per gate chunk, same transaction as the text; a failed call writes nothing, `embed_failed`, retried). Cost about $0.00000x per text, well under a cent for 3,600 texts; `backfill_embedding_qa.py` only fills NULLs, so it is no substitute for the `embedding` column. `--execute` needs `OPENAI_API_KEY`.
+- Paid cap reached: the paid spot check is skipped, the Opus verdict stands, and the apply summary prints `MONTHLY PAID FACT-CHECK CAP REACHED`. `--paid-sample 0.05` is accepted.

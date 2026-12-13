@@ -21,19 +21,32 @@ removed), then the #168 translation gate (`translation_runner.verify_rows`)
 decides on exactly those rows; a held translation that does not come back
 `approved` gets its hold record again.
 
+Search vectors: the row carries two embeddings of its text, `embedding` (question
+text: semantic retrieval and the "not too similar to the last questions" pick at
+serve time) and `embedding_qa` (question + answer: duplicate detection at import,
+`dedup_live_corpus`). Neither is touched by the text-edit trigger, so after a
+rewrite both would still describe the OLD long text. A passing text is therefore
+embedded again (text-embedding-3-small, the importer's own function, one batch
+call per gate chunk) and the vectors are written in the same transaction as the
+text. If that call fails the row is not written (`embed_failed`, retried on
+resume), so a row never plays with a vector of text it no longer has.
+
 Audit: `provenance.extra.shorten_261` / `verification.shorten_261` (old and new
 text, who, when, model, verification verdict).
 """
 
 from __future__ import annotations
 
+import asyncio
 import json
+import logging
 import uuid
 from collections import defaultdict
 from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
 
+from quiz_shared.utils.qa_text import qa_text
 from sqlalchemy import null, select, text, update
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
@@ -45,6 +58,8 @@ from app.corpus.qa_gates import GATES_KEY, LANGUAGE_BATCH, QaGates
 from app.corpus.text_edit import VISIBLE_FIELDS, write_question_text
 from app.db import QuestionRow, question_to_row, row_to_question
 
+logger = logging.getLogger(__name__)
+
 PENDING = "pending_review"
 AUDIT_KEY = "shorten_261"
 EDIT_REASON = "shortened under the plain-stem rule (#261)"
@@ -53,13 +68,16 @@ APPLIED = "approved"
 GATE_HOLD = "gate_hold"
 CHANGED = "changed_since_read"
 WOULD_GATE = "would_gate"  # dry run
+EMBED_FAILED = "embed_failed"  # new vectors could not be computed; nothing written
+EMBEDDING_MODEL = "text-embedding-3-small"
+Embedder = Callable[[list[str]], list[list[float]]]
 
 
 def needs_apply(item: dict[str, Any]) -> bool:
     """Not applied yet, a dry run only, or held because a check could not run
     (budget, error): a real gate verdict is never re-run by a resume."""
     state = item.get("apply")
-    return state in (None, WOULD_GATE) or (
+    return state in (None, WOULD_GATE, EMBED_FAILED) or (
         state == GATE_HOLD and "unchecked" in str(item.get("gate_reason"))
     )
 
@@ -67,6 +85,22 @@ def needs_apply(item: dict[str, Any]) -> bool:
 def select_for_apply(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Only verified rewrites; `cannot_shorten` and failed ones stay for a person."""
     return [i for i in items if i["state"] == sh.VERIFIED and needs_apply(i)]
+
+
+def openai_embedder() -> Embedder:
+    """The importer's own embedding call (paid key; ~$0.00000x per text)."""
+    from openai import OpenAI
+
+    from app.corpus.importer import _embed_batch
+
+    client = OpenAI()
+    return lambda texts: _embed_batch(client, texts)
+
+
+def _embedding_fields(row: QuestionRow) -> dict[str, Any]:
+    cols = ("embedding", "embedding_model", "embedding_dim",
+            "embedding_qa", "embedding_qa_model")
+    return {c: getattr(row, c) for c in cols} if row.embedding is not None else {}
 
 
 def audit_record(item: dict[str, Any], actor: str) -> dict[str, Any]:
@@ -121,6 +155,8 @@ async def _write_approved(
         restore = (now.approval_revoked or {}).get("previous_approval_revoked") if held \
             else now.approval_revoked
         row = question_to_row(q)
+        if (fresh := _embedding_fields(row)):
+            await conn.execute(update(QuestionRow).where(QuestionRow.id == row.id).values(**fresh))
         result = await conn.execute(
             update(QuestionRow)
             .where(QuestionRow.id == row.id, QuestionRow.review_status == PENDING)
@@ -138,6 +174,7 @@ async def apply_questions(
     execute: bool,
     gates: QaGates | None = None,
     gate_options: dict | None = None,
+    embed: Embedder | None = None,
     on_chunk: Callable[[], None] = lambda: None,
 ) -> dict[str, Any]:
     """Gate and write `items` (kind question, state verified); sets item["apply"]."""
@@ -172,11 +209,19 @@ async def apply_questions(
                            block_reasons={GATES_NOT_RUN: len(questions)})
         await _run_gates(questions, run, gates, engine)
         checked += run.gates_checked
+        vectors = await _fresh_vectors(chunk, embed)
         for it, q in chunk:
             it["gate_record"] = q.generation_metadata.extra.get(GATES_KEY)
             if q.review_status != "approved":
                 it.update(apply=GATE_HOLD, gate_reason=run.pending_reasons.get(q.id))
                 continue
+            if embed is not None:
+                if vectors is None:
+                    it["apply"] = EMBED_FAILED
+                    continue
+                _set_vectors(q, *vectors[q.id])
+            else:
+                q.embedding = q.embedding_qa = None  # nothing fresh: leave the old ones
             extra = dict(q.generation_metadata.extra)
             extra[AUDIT_KEY] = audit_record(it, actor)
             q.generation_metadata = q.generation_metadata.model_copy(update={"extra": extra})
@@ -184,6 +229,30 @@ async def apply_questions(
         on_chunk()
     return {"checked": checked, "cost_cents": gates.cost_cents,
             "spot_checks": dict(gates.spot_checks), "budget_reached": gates.budget_reached}
+
+
+async def _fresh_vectors(chunk: list, embed: Embedder | None):
+    """{question id: (question vector, question+answer vector)} for the rows that
+    passed their gates; None when the embedding call failed."""
+    passed = [q for _, q in chunk if q.review_status == "approved"]
+    if embed is None or not passed:
+        return {}
+    texts = [q.question for q in passed] + [
+        qa_text(q.question, q.correct_answer, q.possible_answers) for q in passed]
+    try:
+        out = await asyncio.to_thread(embed, texts)
+        if len(out) != len(texts):
+            raise ValueError(f"{len(out)} vectors for {len(texts)} texts")
+    except Exception:
+        logger.exception("shorten apply: embedding call failed; chunk not written")
+        return None
+    n = len(passed)
+    return {q.id: (out[i], out[n + i]) for i, q in enumerate(passed)}
+
+
+def _set_vectors(q: Any, vec: list[float], qa_vec: list[float]) -> None:
+    q.embedding, q.embedding_model, q.embedding_dim = list(vec), EMBEDDING_MODEL, len(vec)
+    q.embedding_qa, q.embedding_qa_model = list(qa_vec), EMBEDDING_MODEL
 
 
 _T_READ = text(

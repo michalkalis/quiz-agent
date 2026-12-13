@@ -25,6 +25,9 @@ Usage (from apps/quiz-pack-api/, prod through the SSH tunnel):
         --factcheck subscription --paid-sample 0.1 --applied-by NAME --execute [--limit 50]
     python scripts/shorten_questions.py report --worklist W.json --md pairs.md
 
+Search vectors: apply embeds each written text again (`embedding`, `embedding_qa`;
+text-embedding-3-small, needs OPENAI_API_KEY, well under a cent per 1000 texts).
+
 Extension point (not built): an English text that is shortened stales its
 stored sk/cs translations (trigger); a later step re-translates them from the
 new English text and gates them in the same pass (`AFTER_PARENT` items mark
@@ -147,11 +150,18 @@ async def cmd_apply(args: argparse.Namespace) -> int:
     path = Path(args.worklist)
     data = load_worklist(path)
     todo = sa.select_for_apply(data["items"])[: args.limit]
+    questions = [i for i in todo if i["kind"] == "question"]
+    embed = None
+    if args.execute and questions:
+        if not os.getenv("OPENAI_API_KEY"):  # fail loud before any text is written
+            print("OPENAI_API_KEY not set: the new texts need new search vectors")
+            return 2
+        embed = sa.openai_embedder()
     engine = _engine(args.database_url)
     try:
         stats = await sa.apply_questions(
-            engine, [i for i in todo if i["kind"] == "question"], actor=args.applied_by or "",
-            execute=args.execute, gate_options=_gate_options(args),
+            engine, questions, actor=args.applied_by or "",
+            execute=args.execute, gate_options=_gate_options(args), embed=embed,
             on_chunk=lambda: save_worklist(path, data))
         await sa.apply_translations(
             engine, [i for i in todo if i["kind"] == "translation"],
@@ -161,6 +171,14 @@ async def cmd_apply(args: argparse.Namespace) -> int:
         await engine.dispose()
     print(json.dumps(Counter(i.get("apply") for i in todo), indent=1))
     print(f"gates: {stats}")
+    if stats.get("budget_reached"):
+        if args.factcheck == "subscription":
+            print(f"MONTHLY PAID FACT-CHECK CAP REACHED: {stats['budget_reached']} paid spot "
+                  "check(s) skipped; those texts were decided by the subscription (Opus) "
+                  "verdict alone")
+        else:
+            print(f"MONTHLY PAID FACT-CHECK CAP REACHED: {stats['budget_reached']} text(s) "
+                  "left unchecked (held); re-run next month or use --factcheck subscription")
     if not args.execute:
         print("Dry run: no gate call, no write. Re-run with --execute.")
     return 0

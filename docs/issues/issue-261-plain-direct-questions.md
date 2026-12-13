@@ -20,6 +20,16 @@ Otázka je väčšinou jedna priama veta, ktorú hráč pochopí na jedno počut
 2. **Platí pre všetky NOVÉ otázky vo všetkých jazykoch** odteraz, týždenný beh aj predplatné.
 3. **Existujúce otázky prepísať všetky, od najdlhších.** Dlhé otázky vypadnú z App Store verzie, kým nie sú skrátené a znova skontrolované.
 4. **500 nových ukrajinských otázok** podľa nového pravidla.
+5. **Hranica dlhej otázky: teraz 30 slov, potom postupne prísnejšie** (cieľ: jedna veta do 18 slov alebo dve vety spolu do 22). Text otázky nad hranicou (slová = medzerami oddelené časti textu otázky, bez možností) vypadne z App Store verzie; skrátené otázky sa vracajú, keď prejdú kontrolami. Merané 2026-12-13 (schválené texty pre dospelých): en 1 852 → 1 314, sk 1 667 → 1 289, cs 1 653 → 1 328, uk 300 → 271; pod 30 otázok padne len uk jedlo (19 z 20).
+
+## Zadržanie dlhých otázok (rozhodnutie 5)
+
+Skript `apps/quiz-pack-api/scripts/hold_overlong_questions.py` (jadro `app/corpus/overlong_hold.py`), bez novej migrácie:
+- **Otázka** (en aj natívna sk/cs/uk): `approved → pending_review`, v `approval_revoked` záznam `overlong_hold` (dôvod „overlong, awaiting shortening“, kto, kedy, pôvodný odtlačok schválenia a predchádzajúci záznam). App Store ju nehrá, TestFlight áno (ako každú `pending_review`).
+- **Preklad sk/cs:** `approved → pending`, záznam vo `verification.overlong_hold`, jazyk vypadne z `approved_languages`. Nehrá ho App Store ani TestFlight; `translate_corpus verify` ho preskočí.
+- **Po textoch:** dlhý anglický originál sa zadrží sám, jeho krátke preklady ostanú schválené, ale App Store ich nedostane, kým originál nie je `approved` (hra číta stav originálu). Dlhý preklad krátkeho originálu sa zadrží sám; App Store sk/cs potom dostane originál cez preklad za behu, ako každú anglickú otázku bez uloženého prekladu.
+- Detské a rodinné otázky a balíky sa nikdy neberú. Opakované spustenie nič nezmení; pri prísnejšej hranici pribudnú len nové texty.
+- Postup: `--dry-run` (predvolené, len čítanie) → `--applied-by <kto> --execute`. Späť: `--release` (náhľad) → `--release --execute` vráti presne pôvodný stav, ale len texty nezmenené od zadržania; skrátený text sa vracia cez brány #238, nie cez `--release`.
 
 Prekvapenie ostáva vo výbere faktu a vo vysvetlení, nie v znení otázky: hodnotiaca rubrika už netrestá priamu otázku, trestá príbeh pred otázkou (krok 3).
 
@@ -34,7 +44,8 @@ Prekvapenie ostáva vo výbere faktu a vo vysvetlení, nie v znení otázky: hod
    - detské zadanie a otvorená hádanková časť (asi 4 % dospelej objednávky, hádanka potrebuje úvod) ostávajú bez pravidla;
    - rubrika (`question_critique_v2.md`, `multi_model_scorer`): prekvapenie sa hodnotí podľa faktu a vysvetlenia, priama otázka nie je chyba, príbeh pred otázkou je výplň.
 4. Dávka 500 ukrajinských otázok z predplatného, slabé kategórie prvé (geografia 19, jedlo 22, zábava 23), import cez kontrolné brány.
-5. Nástroj na prepis všetkých existujúcich otázok (nové zadanie „skráť, fakt nemeň“, zápis cez bezpečnú cestu, kontrola faktov z predplatného s platenou vzorkou), po dávkach od najdlhších; dlhé otázky dovtedy vypadnú z App Store verzie (rozhodnutie 3), sledovať, aby schválených otázok neubudlo príliš; preklady sk/cs prepísať spolu s anglickým originálom.
+5. Zadržanie otázok nad 30 slov z App Store verzie: skript hotový (vyššie), suchý beh 2026-12-13 sedí s meraním (zadržať en 538, sk 283 + 95 prekladov, cs 240 + 85 prekladov, uk 29); zápis v produkcii ešte nebol.
+5b. Nástroj na prepis všetkých existujúcich otázok (nové zadanie „skráť, fakt nemeň“, zápis cez bezpečnú cestu, kontrola faktov z predplatného s platenou vzorkou), po dávkach od najdlhších; dlhé otázky dovtedy vypadnú z App Store verzie (rozhodnutie 3), sledovať, aby schválených otázok neubudlo príliš; preklady sk/cs prepísať spolu s anglickým originálom.
 6. Merať: dĺžka otázok pred a po, podiel zamietnutých kontrolou, hodnotenia otázok od hráčov.
 
 ## Riziká

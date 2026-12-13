@@ -47,6 +47,29 @@ _ORDER_AUDIENCE: ContextVar[Optional[str]] = ContextVar("order_audience", defaul
 # #236 — prompt_version stamped on questions written with the kids template.
 KIDS_PROMPT_VERSION = "direct_kids_v1"
 
+# #261 (founder 2026-12-13, `GEN_PLAIN_STEM`): testers found the questions
+# overcomplicated — a story or fun fact in front of the actual question. One
+# block, appended LAST to every adult prompt (direct, fact-first, entertainment,
+# MCQ sub-batches) so it outranks the reveal/footholds/house-style wording
+# above it. The open puzzle slice and the kids prompt keep their own shape.
+# Bump the version whenever the text changes; it is stamped on provenance.
+PLAIN_STEM_VERSION = "2026-12-13"
+_PLAIN_STEM_SECTION = """
+
+## PLAIN QUESTION RULE (overrides everything above about how `question` is worded)
+
+Players find long questions tiring: a story or a fun fact in front of the actual question. The `question` field is now plain and direct:
+- ONE sentence that asks the thing directly. Aim for 15 words or fewer; 18 words is the hard limit. A question with two sentences or more than 18 words is thrown away.
+- No backstory, no date, no second fact, unless the question cannot be understood without it.
+- No reveal or riddle framing, no "what am I", no question that only makes sense after a story ("Which one?", "What is it?").
+- The interesting fact goes into `explanation` (1–2 spoken sentences, as before), never into the question.
+- The question still must not give the answer away, and exactly one answer must be correct. If the plain question would be ambiguous, add the smallest qualifier (a year, a country, "the original singer"), not a story.
+- This overrides the instructions above about reveals, surprise, footholds, creative shapes, setup sentences and the longer example questions. Surprise now comes from which fact you pick and from the explanation, not from the wording of the question. Everything else above still applies: topics, output language, answers, MCQ options and the response format.
+
+Not: "Stranger Things' fourth season sent Running Up That Hill, a 1985 song, back to the top of the world charts in 2022. Which British singer originally recorded it?"
+Instead: "Which singer recorded Running Up That Hill?" (Kate Bush), with the explanation: "Stranger Things brought the 1985 song back to the top of the world charts in 2022."
+"""
+
 try:
     from ..sourcing.models import Fact
 except ImportError:
@@ -941,6 +964,8 @@ class AdvancedQuestionGenerator:
                     q.question, q.correct_answer, q.possible_answers,
                     language=q.language,
                 )
+            if reason is None and feature_flags.gen_plain_stem():
+                reason = craft_guards.plain_stem_reason(q.question)
             if reason is not None:
                 filtered += 1
                 logger.warning(
@@ -1236,6 +1261,12 @@ class AdvancedQuestionGenerator:
             generation_model=self.generation_model,
             **extra_kwargs,
         ) + _ORDER_BRIEF.get()
+        if (
+            feature_flags.gen_plain_stem()
+            and not use_open
+            and prompt_builder is not self.kids_prompt_builder
+        ):
+            prompt += _PLAIN_STEM_SECTION
         return prompt, prompt_version, use_open, use_fact_first
 
     def _prompt_message_content(self, prompt: str):
@@ -1327,6 +1358,12 @@ class AdvancedQuestionGenerator:
                     "stage": "initial_generation",
                     "escape_hatch": feature_flags.v3_escape_hatch(),
                     "gen_craft_guards": feature_flags.gen_craft_guards(),
+                    **(
+                        {"plain_stem": PLAIN_STEM_VERSION}
+                        if feature_flags.gen_plain_stem()
+                        and prompt_version not in ("open", KIDS_PROMPT_VERSION)
+                        else {}
+                    ),
                     **(
                         {"why_interesting": why_interesting}
                         if why_interesting

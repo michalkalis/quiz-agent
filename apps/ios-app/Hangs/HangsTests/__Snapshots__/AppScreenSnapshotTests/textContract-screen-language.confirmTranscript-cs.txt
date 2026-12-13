@@ -3,7 +3,6 @@ TVOJE ODPOVĚĎ
 Paris, I think. Or maybe Lyon.
 Image('mic.fill') „Znovu“
 Potvrď
-4s
 # identifiers
 confirmation.edit
 confirmation.answer

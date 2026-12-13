@@ -114,9 +114,12 @@ enum VoiceCommandMatcher {
         // Filler only is never a command (#185: a lone "ešte" must not score as
         // a cut-off "ešte raz"), and only content words are scored.
         guard !commandWords.isEmpty else { return nil }
-        let command = commandWords.count > maxContentTokens
+        var command = commandWords.count > maxContentTokens
             ? agreeingCommand(commandWords, on: screen, isFinal: isFinal, language: language)
             : matchOneWord(Array(commandWords), on: screen, isFinal: isFinal, language: language)
+        if command == nil, questionWords.isEmpty, screen == .confirmation, tokens.count == 2 {
+            command = matchSplitWord(tokens, isFinal: isFinal, language: language)
+        }
         guard questionWords.isEmpty || command.map(VoiceCommandLexicon.takesQuestionWord) == true else { return nil }
         return command
     }
@@ -149,6 +152,23 @@ enum VoiceCommandMatcher {
         }
         return resolve(scores, isFinal: isFinal)
     }
+
+    /// #260: a recognizer that hears "znova" half-way often hands it over as two
+    /// words ("zno va", «ще ра»). On the confirmation sheet only, the two words
+    /// are read as one when together they clear `splitWordFloor`, so the driver
+    /// is not made to repeat a word the app already heard. Both halves must be
+    /// non-filler, and `splitWordFloor` keeps two ordinary words apart.
+    private static func matchSplitWord(
+        _ tokens: [String], isFinal: Bool, language: CommandLanguage
+    ) -> VoiceCommand? {
+        let joined = tokens.joined()
+        let score = bestScore([joined], command: .again, on: .confirmation, isFinal: isFinal, language: language)
+        return score >= splitWordFloor ? .again : nil
+    }
+
+    /// How close two joined words must be to an "again" word: one edit on a
+    /// five-letter word (0.8) is the loosest it takes.
+    static let splitWordFloor: Double = 0.8
 
     /// The best score any token earns against any of `command`'s variants.
     static func bestScore(

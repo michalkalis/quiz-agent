@@ -110,7 +110,7 @@ struct AnswerReadBackEchoTests {
 
     /// WHY (screenshot 4, founder 2026-11-22): "confirm" said over the
     /// read-back's tail arrived as "Capitalism. Confirm.". The spoken confirm
-    /// is gone and (#243.5) the rest is no answer: the old one stands.
+    /// is gone and (#243.5) the rest is no answer: the old one stands (#260: and goes out).
     @Test("'confirm' said over the read-back's tail changes nothing")
     func confirmOverEchoTailChangesNothing() async {
         let (vm, silence, network) = makeVM()
@@ -118,10 +118,10 @@ struct AnswerReadBackEchoTests {
 
         silence.simulateAnswerAudio(Data(count: 16000))
         silence.simulateCommandTranscript("Capitalism. Confirm.")
-        await drain()
-        #expect(network.submitVoiceAnswerCallCount == 0)
-        #expect(!vm.quizState.isShowingResult, "'confirm' still confirms the answer")
-        #expect(vm.transcribedAnswer == "Capitalism")
+        // #260: not "again", so the old answer is confirmed at once, as is.
+        await pumpUntil({ vm.quizState.isShowingResult }, "the old answer was never confirmed")
+        #expect(network.submitVoiceAnswerCallCount == 0, "the spoken tail was uploaded as a new answer")
+        #expect(vm.resultEvaluation?.userAnswer == "Capitalism")
     }
 
     /// WHY: the echo guard strips the read-back's words before matching, so

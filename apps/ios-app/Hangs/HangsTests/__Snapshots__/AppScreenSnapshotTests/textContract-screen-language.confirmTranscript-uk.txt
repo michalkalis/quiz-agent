@@ -3,7 +3,6 @@
 Paris, I think. Or maybe Lyon.
 Image('mic.fill') «Ще раз»
 Підтверди
-4s
 # identifiers
 confirmation.edit
 confirmation.answer

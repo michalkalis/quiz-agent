@@ -4,9 +4,9 @@
 //
 //  Modal sheet for confirming or re-recording a voice answer. Editorial
 //  Hangs styling: cream bg, pink mono caps label, pink vertical rule + big
-//  display typography for the transcript, and Hangs pill CTAs. The auto-
-//  confirm countdown drains inside the Confirm button itself (#108B),
-//  mirroring the auto-advance pattern on ResultView.
+//  display typography for the transcript, and Hangs pill CTAs. #260: the
+//  auto-confirm wait is one second and shows nothing (no draining fill, no
+//  seconds chip); Confirm is a plain primary button.
 //
 
 import SwiftUI
@@ -16,7 +16,6 @@ struct AnswerConfirmationView: View {
     @Binding var transcribedAnswer: String
     let autoConfirmCountdown: Int
     let autoConfirmEnabled: Bool
-    let autoConfirmTotal: Int
     let onConfirm: () -> Void
     let onReRecord: () -> Void
     var onEditingBegan: (() -> Void)? = nil
@@ -291,8 +290,6 @@ struct AnswerConfirmationView: View {
                     // buttons; a secondary on the white sheet, violet like Repeat.
                     againButton(role: .secondary)
 
-                    // #108B: countdown lives inside the CTA (Waze-like drain + "Ns"
-                    // chip, pen `R5JfD`) — replaces the old separate countdown bar.
                     HangsPrimaryButton(
                         // #173 C2: the evaluating state IS the button. #185 track F:
                         // "Processing…", the word the question screen's bar and
@@ -300,9 +297,6 @@ struct AnswerConfirmationView: View {
                         title: isEvaluating ? "Processing…" : "Confirm",
                         icon: isEvaluating ? nil : "checkmark",
                         isLoading: isEvaluating,
-                        countdownSecondsRemaining: autoConfirmEnabled && !isEditing && !isEvaluating && autoConfirmCountdown > 0
-                            ? autoConfirmCountdown : nil,
-                        countdownTotal: autoConfirmTotal,
                         singleLineTitle: true
                     ) {
                         editFocused = false
@@ -313,8 +307,6 @@ struct AnswerConfirmationView: View {
                     // empty recording with no way off the sheet but a re-record.
                     .accessibilityLabel(isEmptyAnswer
                         ? String(localized: "Confirm without an answer", bundle: .interface, locale: .interface, comment: "Accessibility label for the confirm button when the answer field is empty, which submits no answer")
-                        : autoConfirmEnabled && autoConfirmCountdown > 0 && !isEditing
-                        ? String(localized: "Confirm answer, auto-confirming in \(autoConfirmCountdown) seconds", bundle: .interface, locale: .interface, comment: "Accessibility label for the confirm button while auto-confirm counts down")
                         : String(localized: "Confirm answer", bundle: .interface, locale: .interface, comment: "Accessibility label for the confirm-answer button"))
                     .accessibilityIdentifier("confirmation.confirm")
                 }
@@ -403,7 +395,9 @@ struct AnswerConfirmationView: View {
     }
 
     /// Re-record is locked only while the auto-confirm window has actually
-    /// RUN OUT — the submit is firing, and a second recording would race it.
+    /// RUN OUT — the submit is firing, and a second recording would race it
+    /// (#260: during the one-second window and while it waits for the mic it
+    /// stays usable; `autoConfirmHeld` / a running window keep it unlocked).
     /// A countdown of 0 also means "paused" (#171 Track D cancels it), and
     /// there nothing is in flight: pause exists so the driver can take their
     /// time, and re-recording is one of the things they take it for. Locking
@@ -507,7 +501,6 @@ struct AnswerConfirmationView: View {
             transcribedAnswer: .constant("Z mumíí."),
             autoConfirmCountdown: 4,
             autoConfirmEnabled: true,
-            autoConfirmTotal: 5,
             onConfirm: {},
             onReRecord: {}
         )
@@ -519,7 +512,6 @@ struct AnswerConfirmationView: View {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 3,
             autoConfirmEnabled: true,
-            autoConfirmTotal: 5,
             onConfirm: {},
             onReRecord: {}
         )
@@ -531,7 +523,6 @@ struct AnswerConfirmationView: View {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: 5,
             onConfirm: {},
             onReRecord: {},
             noAnswerCaptured: true,
@@ -545,7 +536,6 @@ struct AnswerConfirmationView: View {
             transcribedAnswer: .constant("Kocka"),
             autoConfirmCountdown: 4,
             autoConfirmEnabled: true,
-            autoConfirmTotal: 5,
             onConfirm: {},
             onReRecord: {},
             matchedOption: "A · Kocka"
@@ -558,7 +548,6 @@ struct AnswerConfirmationView: View {
             transcribedAnswer: .constant("The capital of France is Paris and it has been so since the 10th century."),
             autoConfirmCountdown: 3,
             autoConfirmEnabled: true,
-            autoConfirmTotal: 5,
             onConfirm: {},
             onReRecord: {}
         )
@@ -570,7 +559,6 @@ struct AnswerConfirmationView: View {
             transcribedAnswer: .constant("Parish"),
             autoConfirmCountdown: 4,
             autoConfirmEnabled: true,
-            autoConfirmTotal: 5,
             onConfirm: {},
             onReRecord: {},
             showsSpellingHint: true
@@ -583,7 +571,6 @@ struct AnswerConfirmationView: View {
             transcribedAnswer: .constant("Z mumíí."),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: 5,
             onConfirm: {},
             onReRecord: {},
             isPaused: true
@@ -596,7 +583,6 @@ struct AnswerConfirmationView: View {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: 5,
             onConfirm: {},
             onReRecord: {},
             evaluatingAnswer: "A · Textured wallpaper"
@@ -609,7 +595,6 @@ struct AnswerConfirmationView: View {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: 5,
             onConfirm: {},
             onReRecord: {},
             onCancel: {}

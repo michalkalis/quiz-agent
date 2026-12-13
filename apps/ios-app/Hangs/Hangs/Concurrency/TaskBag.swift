@@ -38,6 +38,7 @@ enum TaskKey: Hashable, Sendable {
     case emptyAnswerRetry // #185 track B: "didn't catch that" prompt + the automatic re-record
     case confirmationCountdown // #185 5.2: the sheet's countdown waits for a live command listener
     case confirmationSpeechHold // #185 5.1: bound on how long speech may hold the countdown
+    case confirmationListenerGrace // #260: the auto-confirm never waits longer than this for a live listener
     case inputLevel // #185 track F: the mic level the listen bar breathes with
     case quizEndPrompt // #188 G1/G3: the error / set-end line, then that screen's command window
     case quickSkipNote // #224.8: the "Skipped, correct: X" note leaves by itself

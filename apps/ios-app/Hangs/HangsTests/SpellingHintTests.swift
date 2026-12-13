@@ -89,7 +89,6 @@ struct SpellingHintTests {
             transcribedAnswer: .constant("Parish"),
             autoConfirmCountdown: 4,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             evaluatingAnswer: evaluating,

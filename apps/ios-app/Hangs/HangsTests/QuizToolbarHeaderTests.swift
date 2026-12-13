@@ -331,7 +331,7 @@ struct QuizToolbarPauseTests {
         vm.settings.autoConfirmEnabled = true
         vm.transcribedAnswer = "Paris"
         vm.showAnswerConfirmation = true
-        vm.quizTimersController.startAutoConfirmIfEnabled(duration: 5)
+        vm.quizTimersController.startAutoConfirmIfEnabled()
 
         vm.togglePause()
         #expect(vm.isPaused)
@@ -397,7 +397,6 @@ struct AnswerConfirmationEvaluatingTests {
             // on Re-record and blur what this suite is measuring.
             autoConfirmCountdown: 4,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             evaluatingAnswer: evaluating
@@ -439,7 +438,6 @@ struct AnswerConfirmationEvaluatingTests {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             onCancel: {},
@@ -494,7 +492,6 @@ struct AnswerConfirmationEvaluatingTests {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             onCancel: {},
@@ -523,7 +520,6 @@ struct AnswerConfirmationEvaluatingTests {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             onCancel: {}

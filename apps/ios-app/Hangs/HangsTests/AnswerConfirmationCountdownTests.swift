@@ -2,12 +2,12 @@
 //  AnswerConfirmationCountdownTests.swift
 //  HangsTests
 //
-//  #108B (founder car test 2026-07-16, variant D): the auto-confirm countdown
-//  lives INSIDE the Confirm CTA — draining fill + mono "Ns" chip — replacing
-//  the separate "Auto-confirming in Ns" bar. Why it matters: while driving,
-//  the time left to intervene (re-record / edit) must be readable in the same
-//  glance as the button that will fire. Presence-level assertions only
-//  (Verification Altitude, #57).
+//  #260 (tester feedback 2026-12-13): the auto-confirm wait is one second and
+//  nothing counts down on the sheet — the draining fill and the "Ns" chip of
+//  #108B are gone, because a number ticking toward a one-second deadline is
+//  noise, not a chance to act. The Again button stays usable for the whole
+//  window and locks only when the submit is firing. Presence-level assertions
+//  only (Verification Altitude, #57).
 //
 
 @testable import Hangs
@@ -24,28 +24,34 @@ struct AnswerConfirmationCountdownTests {
             transcribedAnswer: .constant("Paris"),
             autoConfirmCountdown: countdown,
             autoConfirmEnabled: enabled,
-            // #171 Track F: the window is 5 s now — the chip must read the
-            // real budget, not a stale 10 s fill fraction.
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {}
         )
     }
 
-    @Test("Active auto-confirm shows the seconds chip in the Confirm CTA")
-    func activeCountdownShowsChip() throws {
-        let tree = try makeView(countdown: 4, enabled: true).inspect()
-        // Chip inside the CTA — the driver's glanceable remaining time
-        #expect(throws: Never.self) { try tree.find(text: "4s") }
-        // The old separate countdown row must be gone
-        #expect(throws: (any Error).self) { try tree.find(text: "Auto-confirming in 4s") }
+    /// WHY: testers found the wait annoying; a seconds chip or draining fill
+    /// would still announce "you are waiting". The Confirm CTA is plain at any
+    /// window state (its spoken label no longer names seconds either).
+    @Test("An armed auto-confirm window shows no countdown on the Confirm CTA")
+    func armedWindowShowsNoCountdown() throws {
+        let tree = try makeView(countdown: Config.autoConfirmDelaySecs, enabled: true).inspect()
+        #expect(throws: (any Error).self) { try tree.find(text: "1s") }
+        #expect(throws: Never.self) { try tree.find(text: "Confirm") }
     }
 
-    @Test("Disabled auto-confirm renders a plain Confirm CTA without a chip")
-    func disabledCountdownHidesChip() throws {
-        let tree = try makeView(countdown: 4, enabled: false).inspect()
-        #expect(throws: (any Error).self) { try tree.find(text: "4s") }
+    /// WHY: while the window is running the driver may still say or tap "Again";
+    /// locking the button then would defeat the point of waiting at all.
+    @Test("Again stays usable for the whole running window")
+    func reRecordUsableWhileWindowRuns() throws {
+        let tree = try makeView(countdown: Config.autoConfirmDelaySecs, enabled: true).inspect()
+        #expect(try tree.find(viewWithAccessibilityIdentifier: "confirmation.reRecord").isDisabled() == false)
+    }
+
+    @Test("Disabled auto-confirm renders a plain Confirm CTA")
+    func disabledAutoConfirmPlainCTA() throws {
+        let tree = try makeView(countdown: 0, enabled: false).inspect()
         #expect(throws: Never.self) { try tree.find(text: "Confirm") }
+        #expect(try tree.find(viewWithAccessibilityIdentifier: "confirmation.reRecord").isDisabled() == false)
     }
 
     /// WHY (#171 Track B): an empty field is now a legal answer — "no answer" —
@@ -57,9 +63,8 @@ struct AnswerConfirmationCountdownTests {
         let view = AnswerConfirmationView(
             isProcessing: false,
             transcribedAnswer: .constant(""),
-            autoConfirmCountdown: 4,
+            autoConfirmCountdown: Config.autoConfirmDelaySecs,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {}
         )
@@ -83,7 +88,6 @@ struct AnswerConfirmationCountdownTests {
             // so a paused sheet can never render a chip that is not ticking.
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             isPaused: true
@@ -113,7 +117,6 @@ struct AnswerConfirmationCountdownTests {
             transcribedAnswer: .constant("Paris"),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             isPaused: true
@@ -133,7 +136,6 @@ struct AnswerConfirmationCountdownTests {
             transcribedAnswer: .constant("Paris"),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             isPaused: false
@@ -142,39 +144,35 @@ struct AnswerConfirmationCountdownTests {
         #expect(try tree.find(viewWithAccessibilityIdentifier: "confirmation.reRecord").isDisabled() == true)
     }
 
-    /// WHY (#173 decision 4): a running sheet shows the live countdown and NO
-    /// paused badge. The Pause pill it used to carry is gone — pause became a
+    /// WHY (#173 decision 4): a running sheet shows NO paused badge. The Pause pill it used to carry is gone — pause became a
     /// toolbar control so it works from every quiz state, not just this one
     /// screen; the spoken "pauza" still routes there.
-    @Test("A running sheet counts down, shows no PAUSED badge and no pause pill")
+    @Test("A running sheet shows no PAUSED badge and no pause pill")
     func runningSheetHasNoPausePill() throws {
         let view = AnswerConfirmationView(
             isProcessing: false,
             transcribedAnswer: .constant("Paris"),
-            autoConfirmCountdown: 4,
+            autoConfirmCountdown: Config.autoConfirmDelaySecs,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             isPaused: false
         )
         let tree = try view.inspect()
         #expect(throws: (any Error).self) { try tree.find(text: "Pause") }
-        #expect(throws: Never.self) { try tree.find(text: "4s") }
         #expect(throws: (any Error).self) { try tree.find(text: "PAUSED") }
     }
 
     /// WHY (#171 Track I): an MCQ voice match grades the option VALUE, so the
     /// sheet must show which option that is — "A · Kocka" — or the driver
-    /// cannot tell a mishearing from a correct match in the 5 s they have.
+    /// cannot tell a mishearing from a correct match in the short time they have.
     @Test("An MCQ voice match renders the matched option line")
     func matchedOptionLineIsShown() throws {
         let view = AnswerConfirmationView(
             isProcessing: false,
             transcribedAnswer: .constant("Kocka"),
-            autoConfirmCountdown: 4,
+            autoConfirmCountdown: Config.autoConfirmDelaySecs,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             matchedOption: "A · Kocka"

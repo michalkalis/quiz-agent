@@ -30,7 +30,6 @@ struct AnswerConfirmationLayoutTests {
             // Re-record and blur what this suite measures.
             autoConfirmCountdown: 4,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             againState: againState,

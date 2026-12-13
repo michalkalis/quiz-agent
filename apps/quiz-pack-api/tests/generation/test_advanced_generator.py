@@ -299,7 +299,9 @@ async def test_order_brief_reaches_every_generation_prompt() -> None:
     )
     prompts = [call.args[0][0].content for call in fake_ainvoke.await_args_list]
     assert len(prompts) == 2
-    assert all(p.endswith(brief) for p in prompts)
+    # #261: the plain-question rule (on by default) is appended after the
+    # brief on the closed batch, so the brief is in every prompt, not last.
+    assert all(brief in p for p in prompts)
 
     fake_ainvoke.reset_mock()
     await gen.generate_questions(count=1, enable_best_of_n=False)

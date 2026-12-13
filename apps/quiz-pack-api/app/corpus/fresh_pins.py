@@ -36,6 +36,9 @@ ENV_PINS: dict[str, str] = {
     # #211: the native sk/cs house style v2 is a customer-pack switch too; the
     # weekly job keeps the prompt its blind round approved.
     "GEN_HOUSE_STYLE_V2": "0",
+    # #261 (founder 2026-12-13): every new question follows the plain-question
+    # rule, the weekly job included, whatever the worker's secret says.
+    "GEN_PLAIN_STEM": "1",
 }
 
 # #203 203.9: the house style has its own switch here, so the worker's

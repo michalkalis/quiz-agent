@@ -310,9 +310,14 @@ def long_explanation_reason(explanation: str | None) -> str | None:
     return None
 
 
-#: #261 (founder 2026-12-13): "the simpler the question, the better". Under
-#: ``GEN_PLAIN_STEM`` the prompt targets 15 words; this is the hard cap.
+#: #261 (founder 2026-12-13): "the simpler the question, the better", mostly
+#: direct, occasionally with a story. Under ``GEN_PLAIN_STEM`` a direct stem is
+#: one sentence (prompt aims for 15 words; this is the hard cap) and about one
+#: in five may be a short context sentence + the question (two sentences, cap
+#: below). The context form stays a minority of each batch (share below).
 PLAIN_STEM_MAX_WORDS = 18
+CONTEXT_STEM_MAX_WORDS = 22
+CONTEXT_STEM_MAX_SHARE = 0.3
 # A word holds at least one letter or digit, in any alphabet: a lone dash or
 # quote mark is not a word, "1985" and "Шевченко" are.
 _WORD_RE = re.compile(r"[^\W_]")
@@ -324,18 +329,38 @@ def stem_word_count(question: str | None) -> int:
 
 
 def plain_stem_reason(question: str | None) -> str | None:
-    """Reason string when a stem is not plain: 2+ sentences or over the cap.
+    """Reason string when a stem is not plain.
 
-    The story or fun fact in front of the question is what testers called
-    overcomplicated; it shows up as a second sentence or a long stem.
+    Accepted: one sentence of at most 18 words, or a short context sentence +
+    the question (two sentences, at most 22 words). The story or fun fact in
+    front of the question is what testers called overcomplicated; it shows up
+    as a third sentence or a long stem.
     """
     sentences = explanation_sentence_count(question)
-    if sentences > 1:
+    if sentences > 2:
         return f"long_stem({sentences}s)"
     words = stem_word_count(question)
-    if words > PLAIN_STEM_MAX_WORDS:
+    if sentences == 2 and words > CONTEXT_STEM_MAX_WORDS:
+        return f"long_stem(2s,{words}w)"
+    if sentences < 2 and words > PLAIN_STEM_MAX_WORDS:
         return f"long_stem({words}w)"
     return None
+
+
+def is_context_stem(question: str | None) -> bool:
+    """True for the "short context + question" form (two sentences)."""
+    return explanation_sentence_count(question) == 2
+
+
+def context_stem_excess(context_ids: list[str], batch_size: int) -> list[str]:
+    """Ids of context-form stems beyond the batch allowance, in batch order.
+
+    The founder wants about one in five questions with a short context; the
+    rest direct. A batch may hold at most 30 % of them (rounded down, at least
+    one), keeping the earliest; later ones are dropped and regenerated.
+    """
+    allowed = max(1, math.floor(CONTEXT_STEM_MAX_SHARE * batch_size))
+    return context_ids[allowed:]
 
 
 def long_answer_reason(

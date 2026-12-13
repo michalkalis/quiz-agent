@@ -1,19 +1,22 @@
-"""#261 — plain, direct questions behind ``GEN_PLAIN_STEM``.
+"""#261 — plain, direct questions (``GEN_PLAIN_STEM``, on by default).
 
 Why this test exists
 --------------------
 Testers found questions overcomplicated: a story or fun fact in front of the
 actual question (founder 2026-12-13, "the simpler the question, the better").
-The fix ships behind a switch, and the live corpus quality must not move while
-it is off (founder rule: question quality must not change without approval).
-So the tests pin both halves:
+The founder then chose the style "mostly direct, occasionally with a story"
+and made it the rule for every NEW question in every language. So the tests
+pin:
 
-- OFF: every prompt path renders exactly what it rendered before #261, and no
-  stem is dropped for its length.
-- ON: the rule block is the LAST section of the direct, fact-first,
-  entertainment and MCQ prompts (last so it outranks the reveal/footholds
-  wording above it), the open puzzle slice and kids prompt keep their own
-  shape, and the deterministic guard drops a story-first stem in any language.
+- DEFAULT (unset) = ON: the rule block is the LAST section of the direct,
+  fact-first, entertainment and MCQ prompts (last so it outranks the
+  reveal/footholds wording above it); the open puzzle slice and kids prompt
+  keep their own shape; the weekly job pins it on.
+- ``GEN_PLAIN_STEM=0`` is a real off-switch: every prompt path renders
+  exactly what it rendered before #261 and no stem is dropped for its length.
+- The guard: one sentence ≤ 18 words or a short context + question (two
+  sentences ≤ 22 words); a story-first stem is dropped in any language, and
+  the context form stays a minority of each batch.
 """
 
 from __future__ import annotations
@@ -23,6 +26,7 @@ import uuid
 from typing import Any
 
 import pytest
+from app.corpus import fresh_pins
 from app.generation import advanced_generator
 from app.generation.advanced_generator import (
     _PLAIN_STEM_SECTION,
@@ -91,28 +95,32 @@ def _build(gen: AdvancedQuestionGenerator, band: str | None = None, **kw: Any):
 
 
 @pytest.mark.parametrize("label,kw,version", _PATHS, ids=[p[0] for p in _PATHS])
-def test_flag_off_prompt_unchanged_and_flag_on_appends_rule_last(
+def test_default_on_appends_rule_last_and_off_switch_restores_baseline(
     gen, monkeypatch, label, kw, version
 ) -> None:
-    # Off must be today's prompt to the byte: the only difference the switch
-    # may make is the rule block appended at the very end.
+    # The founder made the plain rule the default for all new questions, so
+    # an unset env must already carry it. The off-switch must give the
+    # pre-#261 prompt to the byte: the only difference the switch may make is
+    # the rule block appended at the very end.
     monkeypatch.delenv("GEN_PLAIN_STEM", raising=False)
+    default, default_version, *_ = _build(gen, **kw)
+    monkeypatch.setenv("GEN_PLAIN_STEM", "0")
     off, off_version, *_ = _build(gen, **kw)
-    monkeypatch.setenv("GEN_PLAIN_STEM", "1")
-    on, on_version, *_ = _build(gen, **kw)
 
-    assert off_version == on_version == version
+    assert off_version == default_version == version
     assert "PLAIN QUESTION RULE" not in off
-    assert on == off + _PLAIN_STEM_SECTION
-    # It must tell the model to override the long-stem pressure above it.
-    assert "ONE sentence" in on and "18 words is the hard limit" in on
-    assert "overrides the instructions above about reveals" in on
+    assert default == off + _PLAIN_STEM_SECTION
+    # It must tell the model to override the long-stem pressure above it,
+    # and set the founder's mix: mostly direct, a few with a short context.
+    assert "ONE sentence" in default and "18 words is the hard limit" in default
+    assert "At most one in five" in default and "22 words" in default
+    assert "overrides the instructions above about reveals" in default
 
 
 def test_flag_on_leaves_open_puzzles_and_kids_alone(gen, monkeypatch) -> None:
     # Lateral puzzles need their setup and kids have their own word caps;
     # the plain rule is for adult factual questions only.
-    monkeypatch.setenv("GEN_PLAIN_STEM", "1")
+    monkeypatch.delenv("GEN_PLAIN_STEM", raising=False)
     kids, *_ = _build(gen, band="kids_7_9")
     assert "PLAIN QUESTION RULE" not in kids
     if gen.open_prompt_builder is not None:
@@ -131,19 +139,49 @@ _STORY_STEM = (
 _PLAIN_UK_12 = "Яка британська співачка записала пісню Running Up That Hill у 1985 році?"
 
 
+def _words(n: int, word: str = "slovo") -> str:
+    return " ".join([word] * n)
+
+
 def test_guard_rejects_story_and_long_stems_accepts_plain_ones() -> None:
-    # The live sk example testers complained about: story sentence + question.
-    assert craft_guards.plain_stem_reason(_STORY_STEM) == "long_stem(2s)"
+    # The live sk example testers complained about: a story sentence (date
+    # dump included) + the question, 27 words — past the context cap.
+    assert craft_guards.plain_stem_reason(_STORY_STEM) == "long_stem(2s,27w)"
     # One sentence but 19 words is still too long to land on one listen.
-    nineteen = " ".join(["слово"] * 18) + " питання?"
+    nineteen = _words(18, "слово") + " питання?"
     assert craft_guards.stem_word_count(nineteen) == 19
     assert craft_guards.plain_stem_reason(nineteen) == "long_stem(19w)"
-    eighteen = " ".join(["slovo"] * 17) + " otázka?"
-    assert craft_guards.plain_stem_reason(eighteen) is None
+    assert craft_guards.plain_stem_reason(_words(17) + " otázka?") is None
     # A 12-word plain Ukrainian question passes; dashes are not words.
     assert craft_guards.stem_word_count(_PLAIN_UK_12) == 12
     assert craft_guards.plain_stem_reason(_PLAIN_UK_12) is None
     assert craft_guards.stem_word_count("Хто — автор «Кобзаря»?") == 3
+
+
+def test_guard_allows_short_context_form_but_not_more() -> None:
+    # The founder's "occasionally with a story": a short context sentence +
+    # the question may run to 22 words; past that, or a third sentence, it is
+    # the long story-first stem testers complained about again.
+    # (A sentence goes on in lower case, so the second one starts capitalised.)
+    ok = _words(10) + ". Ktorá " + _words(10) + " otázka?"
+    assert craft_guards.stem_word_count(ok) == 22
+    assert craft_guards.plain_stem_reason(ok) is None
+    assert craft_guards.is_context_stem(ok)
+    too_long = _words(11) + ". Ktorá " + _words(10) + " otázka?"
+    assert craft_guards.plain_stem_reason(too_long) == "long_stem(2s,23w)"
+    three = "Krátko. Ešte jedna veta. Ktorá speváčka to naspievala?"
+    assert craft_guards.plain_stem_reason(three) == "long_stem(3s)"
+    assert not craft_guards.is_context_stem(_PLAIN_UK_12)
+
+
+def test_context_share_keeps_earliest_within_thirty_percent() -> None:
+    # About one in five may carry a context; the guard tolerates up to 30 %
+    # (at least one) so a single extra story does not cost a regeneration,
+    # but a batch drifting back to story-first questions is cut.
+    ids = [f"c{i}" for i in range(5)]
+    assert craft_guards.context_stem_excess(ids, 10) == ["c3", "c4"]
+    assert craft_guards.context_stem_excess(ids[:1], 2) == []
+    assert craft_guards.context_stem_excess(ids[:2], 3) == ["c1"]
 
 
 def _q(idx: int, text: str, plain: bool) -> Question:
@@ -179,29 +217,62 @@ async def _score(questions: list[Question]) -> tuple[list[str], dict]:
 
 
 @pytest.mark.asyncio
-async def test_scoring_drops_story_stem_only_when_flag_on(monkeypatch) -> None:
+async def test_scoring_drops_story_stem_by_default_not_when_off(monkeypatch) -> None:
     # The drop sends the slot back to the top-up round, which regenerates it.
     monkeypatch.delenv("CRAFT_GUARDS_ENFORCE", raising=False)
     plain = "Ktorá speváčka naspievala pieseň Running Up That Hill?"
     questions = [_q(0, _STORY_STEM, True), _q(1, plain, True), _q(2, _STORY_STEM, False)]
 
-    monkeypatch.delenv("GEN_PLAIN_STEM", raising=False)
+    monkeypatch.setenv("GEN_PLAIN_STEM", "0")
     kept, info = await _score([q.model_copy() for q in questions])
-    # Off: the live corpus behaviour, nothing dropped for its length.
+    # Off-switch: the pre-#261 behaviour, nothing dropped for its length.
     assert kept == ["q_0", "q_1", "q_2"] and info["craft_dropped"] == 0
 
-    monkeypatch.setenv("GEN_PLAIN_STEM", "1")
+    monkeypatch.delenv("GEN_PLAIN_STEM", raising=False)
     kept, info = await _score([q.model_copy() for q in questions])
-    # On: only a stem written under the rule is held to it (q_2 came from a
-    # prompt without the rule, e.g. the open puzzle slice).
+    # Default: only a stem written under the rule is held to it (q_2 came
+    # from a prompt without the rule, e.g. the open puzzle slice).
     assert kept == ["q_1", "q_2"] and info["craft_dropped"] == 1
 
 
-def test_prefilter_drops_long_stem_only_when_flag_on(monkeypatch) -> None:
-    candidates = [_q(0, _STORY_STEM, True), _q(1, _PLAIN_UK_12, True)]
+@pytest.mark.asyncio
+async def test_scoring_drops_context_stems_past_the_batch_share(monkeypatch) -> None:
+    # A batch drifting back to "context + question" for most items is the
+    # overcomplicated style again; past the share, later ones are dropped and
+    # regenerated. An unstamped (open/kids) question never counts.
+    monkeypatch.delenv("CRAFT_GUARDS_ENFORCE", raising=False)
+    monkeypatch.delenv("GEN_PLAIN_STEM", raising=False)
+    context = "Táto pieseň sa vrátila do rebríčkov. Kto ju naspieval?"
+    plain = "Ktorá speváčka naspievala pieseň Running Up That Hill?"
+    questions = [
+        _q(0, context, True),
+        _q(1, plain, True),
+        _q(2, context, True),
+        _q(3, plain, True),
+        _q(4, context, False),
+    ]
+    kept, info = await _score([q.model_copy() for q in questions])
+    # 4 plain-rule stems → one context allowed; the second (q_2) goes.
+    assert kept == ["q_0", "q_1", "q_3", "q_4"] and info["craft_dropped"] == 1
+
+
+def test_prefilter_drops_long_stem_by_default_not_when_off(monkeypatch) -> None:
+    # Kids/open candidates (unstamped) keep their own shape even with the
+    # rule on: only stems written under it are held to it.
+    candidates = [
+        _q(0, _STORY_STEM, True),
+        _q(1, _PLAIN_UK_12, True),
+        _q(2, _STORY_STEM, False),
+    ]
+    monkeypatch.setenv("GEN_PLAIN_STEM", "0")
+    viable, filtered = AdvancedQuestionGenerator._prefilter_craft_gates(candidates)
+    assert filtered == 0 and len(viable) == 3
     monkeypatch.delenv("GEN_PLAIN_STEM", raising=False)
     viable, filtered = AdvancedQuestionGenerator._prefilter_craft_gates(candidates)
-    assert filtered == 0 and len(viable) == 2
-    monkeypatch.setenv("GEN_PLAIN_STEM", "1")
-    viable, filtered = AdvancedQuestionGenerator._prefilter_craft_gates(candidates)
-    assert filtered == 1 and [q.id for q in viable] == ["q_1"]
+    assert filtered == 1 and [q.id for q in viable] == ["q_1", "q_2"]
+
+
+def test_weekly_job_pins_the_plain_rule_on() -> None:
+    # All new questions follow the rule, the weekly fresh job included; a
+    # worker secret GEN_PLAIN_STEM=0 must not reach it.
+    assert fresh_pins.ENV_PINS["GEN_PLAIN_STEM"] == "1"

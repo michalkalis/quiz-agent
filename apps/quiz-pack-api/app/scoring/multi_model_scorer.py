@@ -258,7 +258,9 @@ SCORING_DIMENSIONS: dict[str, dict[str, str]] = {
             "- 1-3 anchor: single-fact lookups with no reveal behind them — "
             '"Which element is named after the creator of the periodic '
             'table?" (Mendelevium). Naming a thing from its best-known '
-            "attribute surprises no one."
+            "attribute surprises no one.\n"
+            "Judge the fact behind the question, not how the stem is dressed "
+            "up: a short, direct stem loses nothing here."
         ),
     },
     "tellability": {
@@ -285,6 +287,9 @@ SCORING_DIMENSIONS: dict[str, dict[str, str]] = {
     "clever_framing": {
         "title": "Clever Framing",
         "rubric": (
+            "A short, direct one-sentence stem is the house style, not a "
+            "defect by itself; a story, list of dates or second fact in front "
+            "of the actual question is padding and caps this dimension at 5.\n"
             'Avoids boring "What is..." recall AND avoids these craft defects '
             "(each caps this dimension at 3):\n"
             "- Stem answer-leak: a word in the stem gives the answer away or "

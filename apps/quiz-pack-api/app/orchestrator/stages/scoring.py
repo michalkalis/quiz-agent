@@ -171,6 +171,13 @@ def _shadow_veto_reason(model_scores: list[dict]) -> str | None:
     return None
 
 
+def _plain_stem_written(q) -> bool:
+    """#261: the question came from a prompt carrying the plain-stem rule (the
+    open puzzle slice and the kids prompt keep their own shape)."""
+    meta = q.generation_metadata
+    return meta is not None and "plain_stem" in meta.extra
+
+
 class ScoringStage:
     """Scores via MultiModelScorer; drops questions below the quality gate.
 
@@ -278,6 +285,22 @@ class ScoringStage:
             if key is not None:
                 tf_items.append((q.id, key))
         tf_excess = set(craft_guards.tf_imbalance_excess(tf_items))
+        # #261: the "short context + question" form is the minority (founder:
+        # about one in five). Batch-level like the T/F balance: among stems
+        # written under the plain rule, context ones past the share are
+        # dropped and the top-up round regenerates the slot.
+        context_excess: set[str] = set()
+        if feature_flags.gen_plain_stem():
+            plain_stems = [q for q in ctx.questions if _plain_stem_written(q)]
+            context_ids = [
+                q.id
+                for q in plain_stems
+                if craft_guards.plain_stem_reason(q.question) is None
+                and craft_guards.is_context_stem(q.question)
+            ]
+            context_excess = set(
+                craft_guards.context_stem_excess(context_ids, len(plain_stems))
+            )
 
         casual_mode = feature_flags.casual_player_gate()
         casual_verdicts = await self._casual_verdicts(ctx.questions, ctx.audience)
@@ -343,10 +366,11 @@ class ScoringStage:
             if (
                 craft_reason is None
                 and feature_flags.gen_plain_stem()
-                and q.generation_metadata is not None
-                and "plain_stem" in q.generation_metadata.extra
+                and _plain_stem_written(q)
             ):
                 craft_reason = craft_guards.plain_stem_reason(q.question)
+            if craft_reason is None and q.id in context_excess:
+                craft_reason = "context_stem_excess"
             if craft_reason is None and q.id in tf_excess:
                 craft_reason = "tf_key_imbalance"
             if craft_reason is not None:

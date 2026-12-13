@@ -377,6 +377,17 @@ def gen_house_style_v2() -> bool:
     return _truthy(os.getenv("GEN_HOUSE_STYLE_V2"))
 
 
+def gen_plain_stem() -> bool:
+    """#261: plain, direct questions. Appends the plain-stem rule (one
+    sentence, ≤ 15 words, hard cap 18, no backstory; the interesting fact
+    goes to ``explanation``) to every adult generation prompt except the open
+    puzzle slice, and drops stems over the cap or with 2+ sentences
+    (``craft_guards.plain_stem_reason``). OFF until the founder approves the
+    pilot (``GEN_PLAIN_STEM=1``); off is byte-identical to before.
+    """
+    return _truthy(os.getenv("GEN_PLAIN_STEM"))
+
+
 def best_of_n() -> bool:
     """#166: best-of-N over-generation + critique + pairwise duels, now OFF
     by default (duels already ruled out in D21 #164; critique added no signal

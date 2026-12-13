@@ -310,6 +310,34 @@ def long_explanation_reason(explanation: str | None) -> str | None:
     return None
 
 
+#: #261 (founder 2026-12-13): "the simpler the question, the better". Under
+#: ``GEN_PLAIN_STEM`` the prompt targets 15 words; this is the hard cap.
+PLAIN_STEM_MAX_WORDS = 18
+# A word holds at least one letter or digit, in any alphabet: a lone dash or
+# quote mark is not a word, "1985" and "Шевченко" are.
+_WORD_RE = re.compile(r"[^\W_]")
+
+
+def stem_word_count(question: str | None) -> int:
+    """Spoken words in a stem, for any language (uk/sk/cs/en)."""
+    return sum(1 for w in (question or "").split() if _WORD_RE.search(w))
+
+
+def plain_stem_reason(question: str | None) -> str | None:
+    """Reason string when a stem is not plain: 2+ sentences or over the cap.
+
+    The story or fun fact in front of the question is what testers called
+    overcomplicated; it shows up as a second sentence or a long stem.
+    """
+    sentences = explanation_sentence_count(question)
+    if sentences > 1:
+        return f"long_stem({sentences}s)"
+    words = stem_word_count(question)
+    if words > PLAIN_STEM_MAX_WORDS:
+        return f"long_stem({words}w)"
+    return None
+
+
 def long_answer_reason(
     correct_answer: object, possible_answers: dict | None = None
 ) -> str | None:

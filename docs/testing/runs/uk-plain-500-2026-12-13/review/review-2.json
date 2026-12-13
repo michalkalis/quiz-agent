@@ -1,0 +1,93 @@
+{
+  "keep": ["11a8399b", "c46dfa09", "1ea4a82f", "321191fa", "4ebdb3eb", "0570c5f0", "894b74f1", "98d13150", "e6357c87", "450eb997", "83d5a710", "24492d51", "94a60110", "33c4d0a9", "a71adbc2", "081c5b5d", "7be41aaa", "5802f9d2", "ad43ffb3", "a746d759", "bf23477f", "ee5d4056", "2437f653", "48a3f39a", "84f2bbf9", "143b3a0b", "6a3d7390", "3b1bff4e", "e770ddcd", "df0d2e79", "faa9dceb", "dd996657", "76a154d7", "5136f9d1", "a637b055", "7151a311", "1e59d6c5", "3d46b0ed", "885a3702", "ae22f1bb", "01895dc6", "57dd2013", "0895b770", "d07aee09", "0194fe97", "e99eab36", "ce468bba", "d35afb50", "97f32623", "b6d5faae", "21511abe", "c039f2ca", "f2c5e9e6", "511d376e", "f908f12c", "7ba0c95a", "0ac3a64d", "0dcfa0c0", "83fde5f2", "3c6b7de3", "d50eb784", "78ad2103", "4966b095", "ff4390b9", "3a8ae500", "abfd8ffb", "6a573a0e", "46206c36", "cc613435", "c5ed7fdf", "328ff921", "dcbf8ada", "9fbe704a", "a8282d51"],
+  "fix": [
+    {"id": "46be4c97", "changes": {
+      "explanation": "Канівський заповідник з 1939 року належить Київському національному університету імені Тараса Шевченка: студенти-біологи й географи проходять практику просто на Канівських горах.",
+      "source_url": "https://uk.wikipedia.org/wiki/Канівський_природний_заповідник"},
+      "why": "Malformed source URL (backslashes); explanation trimmed of the grave mention."},
+    {"id": "d46bf78d", "changes": {
+      "correct_answer": "близько 130 гектарів",
+      "possible_answers": {"a": "близько 1,3 гектара", "b": "близько 13 гектарів", "c": "близько 130 гектарів", "d": "близько 1300 гектарів"},
+      "explanation": "Пирогів займає понад 130 гектарів. Там зібрано майже 300 хат, церков, вітряків та інших будівель, перевезених з усієї України."},
+      "why": "Source gives 133.5 ha and 277 buildings, not 150 ha and over 300."},
+    {"id": "9bce1803", "changes": {
+      "explanation": "Обсерваторію звели 1938 року на висоті понад 2000 метрів. Взимку будівлю так засипає снігом і обліплює памороззю, що вона справді нагадує величезну білу тварину.",
+      "source_url": "https://en.wikipedia.org/wiki/Pip_Ivan_(Chornohora)"},
+      "why": "Malformed source URL; 'built of white stone' not supported by any source."},
+    {"id": "0dcf0f80", "changes": {
+      "source_url": "https://uk.wikipedia.org/wiki/Драгобрат"},
+      "why": "Travel blog source replaced with Wikipedia (highest resort, snow until May confirmed)."},
+    {"id": "fbc3a116", "changes": {
+      "explanation": "У березні 1850 року Бальзак узяв шлюб із польською графинею Евеліною Ганською в бердичівському костелі Святої Варвари. До того він вісімнадцять років листувався з нею й добивався її руки."},
+      "why": "Explanation dropped the death line (unpleasant topic)."},
+    {"id": "6bf09a52", "changes": {
+      "question": "Засновник якого релігійного руху жив і проповідував у Меджибожі?",
+      "explanation": "Тут жив Баал Шем Тов, засновник хасидизму. У Меджибожі він приймав учнів, і саме звідси рух поширився єврейськими громадами Східної Європи."},
+      "why": "Removed the burial focus from question and explanation."},
+    {"id": "5840691e", "changes": {
+      "question": "Яка країна повністю лежить вище за 1000 метрів над рівнем моря?",
+      "explanation": "Навіть найнижча точка Лесото, де зливаються річки Оранжева і Макхаленг, лежить приблизно на висоті 1400 метрів. Це найвища «найнижча точка» серед усіх країн світу."},
+      "why": "Lowest point is 1400 m, not above 1400 m; question reframed to the sourced 'entirely above 1000 m'."},
+    {"id": "7b1c1810", "changes": {
+      "alternative_answers": ["Бітлз", "Бітли", "Beatles"]},
+      "why": "Duplicate alternative removed."},
+    {"id": "2c9fe453", "changes": {
+      "explanation": "Колись на мосту торгували м'ясники, але наприкінці XVI століття великий герцог Фердинандо I вигнав їх через сморід і віддав крамниці золотарям, які працюють там досі."},
+      "why": "Year 1593 not supported (it.wiki 1594, en.wiki 1565); made the date safe."},
+    {"id": "cf7fc0db", "changes": {
+      "explanation": "Французька Полінезія, Гваделупа, Реюньйон, Нова Каледонія та інші володіння дають Франції 12 часових поясів. Навіть США з усіма своїми островами мають на один менше."},
+      "why": "Removed Russia from the explanation (policy)."},
+    {"id": "30949a06", "changes": {
+      "source_url": "https://en.wikipedia.org/wiki/Coins_of_the_Swiss_franc"},
+      "why": "Malformed source domain (wikipedia.com)."},
+    {"id": "830dcc5c", "changes": {
+      "explanation": "Сонячні частинки збуджують атоми кисню на висоті понад сто кілометрів, і вони світяться зеленим. Ще вище той самий кисень дає рідкісне червоне сяйво, а синьо-фіолетові відтінки дає азот.",
+      "source_url": "https://en.wikipedia.org/wiki/Aurora"},
+      "why": "Malformed source domain; altitude range 100-250 km not in source, softened."},
+    {"id": "6fe99e53", "changes": {
+      "question": "На прапорі якої країни зображено храм Ангкор-Ват?"},
+      "why": "Original wording read as 'the flag decorates the temple'."},
+    {"id": "cb613ce3", "changes": {
+      "alternative_answers": ["піца Маргарита"]},
+      "why": "Alternative had a Latin letter and a duplicate."},
+    {"id": "da84d31a", "changes": {
+      "alternative_answers": ["Храм Святого Сімейства", "Святе Сімейство", "Sagrada Família"],
+      "explanation": "Гауді присвятив їй останні 43 роки життя. Будівництво, яке почали ще 1882 року, триває досі, тобто вже понад сто сорок років.",
+      "source_url": "https://en.wikipedia.org/wiki/Sagrada_Família"},
+      "why": "Construction began 1882, not 1883; mixed-script alternative removed; news source replaced."},
+    {"id": "e05edaa3", "changes": {
+      "alternative_answers": ["Матергорн", "Маттергорн", "Matterhorn"]},
+      "why": "Removed non-existent name 'Червен'."},
+    {"id": "d02dea8a", "changes": {
+      "explanation": "Мадагаскар дає близько 40 % світової натуральної ванілі, майже вдвічі більше за Індонезію на другому місці. Квіти цієї орхідеї там досі запилюють вручну, тому ваніль така дорога."},
+      "why": "Explanation said four fifths; source gives 42 % (2023)."},
+    {"id": "a3d24e98", "changes": {
+      "alternative_answers": ["у Китаї", "КНР"]},
+      "why": "Tibet / Tibetan Plateau are not countries (source is in Qinghai)."},
+    {"id": "ceefb896", "changes": {
+      "question": "Який фрукт до 1950-х років називали «китайським аґрусом»?",
+      "explanation": "Фрукт родом із Китаю, але продавати його світом почали новозеландці. 1959 року їхня фірма перейменувала його на «ківі», як жартома називають самих новозеландців, щоб він краще продавався в Америці."},
+      "why": "Wikipedia: named after the nickname for New Zealanders; the bird origin is listed as a myth."},
+    {"id": "208975ed", "changes": {
+      "explanation": "Ратушна аптека працює щонайменше з 1422 року. У її старому прейскуранті марципан значився як засіб від сердечного болю й для відновлення пам'яті, а купити його там можна й сьогодні.",
+      "source_url": "https://raeapteek.ee/en/our-story/"},
+      "why": "Wikipedia page does not support marzipan-as-medicine; pharmacy's own page does; unsupported Lübeck line removed."}
+  ],
+  "drop": [
+    {"id": "67f779ae", "why": "Near-duplicate of 894b74f1 (Sholem Aleichem, Pereiaslav); explanation refers to context not in the question."},
+    {"id": "bd139cfd", "why": "Near-duplicate of a71adbc2 (Danube's four capitals)."},
+    {"id": "1cc68ca8", "why": "Near-duplicate of df0d2e79 (Swiss franc), weaker two-option version."},
+    {"id": "a9071d1b", "why": "Near-duplicate of 6fe99e53 (Angkor Wat on Cambodia's flag)."},
+    {"id": "b8111af5", "why": "Near-duplicate of f908f12c (Everest in the Mariana Trench)."},
+    {"id": "19e3fed5", "why": "Near-duplicate of abfd8ffb (Pac-Man pizza)."}
+  ],
+  "opened": ["11a8399b", "46be4c97", "d46bf78d", "9bce1803", "0dcf0f80", "1ea4a82f", "4ebdb3eb", "fbc3a116", "6bf09a52", "5840691e", "98d13150", "a71adbc2", "bd139cfd", "2c9fe453", "7b1c1810", "a746d759", "ee5d4056", "48a3f39a", "143b3a0b", "cf7fc0db", "3b1bff4e", "30949a06", "e770ddcd", "dd996657", "da84d31a", "830dcc5c", "885a3702", "01895dc6", "d07aee09", "e99eab36", "d02dea8a", "ceefb896", "b6d5faae", "21511abe", "208975ed", "c039f2ca", "f2c5e9e6", "7ba0c95a", "0ac3a64d", "83fde5f2", "0dcfa0c0", "4966b095", "ff4390b9", "3a8ae500", "cc613435", "c5ed7fdf", "328ff921", "dcbf8ada", "9fbe704a", "a8282d51", "46206c36", "ce468bba", "1e59d6c5", "5802f9d2", "ad43ffb3", "7151a311", "abfd8ffb", "19e3fed5", "f908f12c", "b8111af5", "3d46b0ed", "97f32623", "6a3d7390", "bf23477f", "84f2bbf9", "78ad2103", "83d5a710", "081c5b5d"],
+  "factual_errors": [
+    {"id": "d46bf78d", "why": "Pyrohiv is 133.5 ha with 277 buildings, not ~150 ha and over 300."},
+    {"id": "5840691e", "why": "Lesotho's lowest point is 1400 m, not above 1400 m."},
+    {"id": "da84d31a", "why": "Sagrada Família construction began 1882, not 1883."},
+    {"id": "d02dea8a", "why": "Madagascar produces ~42 % of world vanilla, not four fifths."},
+    {"id": "ceefb896", "why": "Kiwifruit was named after the nickname for New Zealanders; bird origin is a myth per Wikipedia."},
+    {"id": "2c9fe453", "why": "Butchers' expulsion year 1593 not supported (sources give 1594 / 1565)."}
+  ]
+}

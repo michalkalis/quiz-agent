@@ -360,15 +360,56 @@ struct QuizViewModelAutoStopRecordingTests {
         viewModel.quizState = .recording
 
         // A visible window long enough that only the cap can end this — and the
-        // cap itself is the SHIPPED 15 s, driven rather than shrunk.
+        // cap itself is the SHIPPED 8 s, driven rather than shrunk. Speech
+        // starts late enough (#260) that its answer limit lies past the cap.
         viewModel.quizTimersController.startAutoStopRecordingTimer(duration: 60, hardCap: Config.autoRecordingDuration)
+        let speechAt = Config.autoRecordingDuration - Config.answerAfterSpeechLimit + 1
+        await clock.advance(by: .seconds(speechAt))
         viewModel.quizTimersController.speechDetectedDuringRecording()
 
-        await clock.advance(by: .seconds(Config.autoRecordingDuration - 1))
+        await clock.advance(by: .seconds(Config.autoRecordingDuration - 1 - speechAt))
         #expect(viewModel.quizState == .recording, "the cap must not end a recording early")
         await clock.advance(by: .seconds(1))
         await pumpUntil { viewModel.quizState != .recording }
         #expect(viewModel.quizState != .recording, "the cap must fire even with the countdown hidden")
+    }
+
+    /// #260 (tester feedback 2026-12-13): noise the detector takes for the
+    /// voice kept the mic open to the 8 s cap. Once the player has started
+    /// speaking, the answer is sent at most 5 s after the first word.
+    @Test("an answer is sent 5 s after its first word even when no silence is ever detected")
+    @MainActor
+    func answerLimitAfterFirstWord() async throws {
+        let clock = TestClock()
+        let (viewModel, _) = Fixtures.makeViewModelWithAudio(clock: AnyClock(clock))
+        viewModel.currentQuestion = Fixtures.makeQuestion()
+        viewModel.currentSession = Fixtures.makeActiveSession()
+        viewModel.quizState = .recording
+        viewModel.quizTimersController.startAutoStopRecordingTimer(duration: 60, hardCap: 60)
+        await clock.advance(by: .seconds(1))
+        viewModel.recordingCoordinator.onSpeechStarted()
+
+        let limitMs = Int(Config.answerAfterSpeechLimit * 1000)
+        await clock.advance(by: .milliseconds(limitMs - 1))
+        #expect(viewModel.quizState == .recording, "the answer was cut before its limit")
+        await clock.advance(by: .milliseconds(1))
+        await pumpUntil({ viewModel.quizState != .recording }, "the answer limit never ended the recording")
+        #expect(!viewModel.taskBag.contains(.answerLimit))
+    }
+
+    /// The limit belongs to THIS recording: a stopped or re-armed recording
+    /// must not be ended by an earlier answer's limit.
+    @Test("cancelling the recording window also cancels the answer limit")
+    @MainActor
+    func answerLimitCancelledWithWindow() {
+        let viewModel = Fixtures.makeViewModelForTimerTests()
+        viewModel.quizState = .recording
+        viewModel.quizTimersController.startAutoStopRecordingTimer()
+        viewModel.quizTimersController.speechDetectedDuringRecording()
+        #expect(viewModel.taskBag.contains(.answerLimit))
+
+        viewModel.quizTimersController.cancelAutoStopRecordingTimer()
+        #expect(!viewModel.taskBag.contains(.answerLimit))
     }
 
     /// CI regression (#173): the `deadAirCap` seam has to reach the HIDDEN cap,

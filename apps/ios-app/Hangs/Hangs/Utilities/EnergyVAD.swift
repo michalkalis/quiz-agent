@@ -124,8 +124,10 @@ nonisolated struct HighPassBiquad: Sendable {
 /// noise between words — down fast, up slowly, frozen during speech. Speech
 /// starts after the level held `onsetMarginDb` above the floor for
 /// `onsetHoldSecs` (a click or a bump is shorter) and ends when it falls below
-/// `releaseMarginDb`. Time is AUDIO time (buffer durations), so the same
-/// samples always give the same answer.
+/// `releaseMarginDb` — or (#260) when it has gone steady well below the
+/// utterance's peak: noise that rose after the calibration, which the frozen
+/// floor would otherwise keep calling speech until the cap. Time is AUDIO time
+/// (buffer durations), so the same samples always give the same answer.
 nonisolated struct EnergyVAD: Sendable {
     struct Tuning: Sendable, Equatable {
         var calibrationSecs = VADTuning.noiseCalibrationSecs
@@ -135,6 +137,9 @@ nonisolated struct EnergyVAD: Sendable {
         var absoluteSpeechFloorDbfs = VADTuning.absoluteSpeechFloorDbfs
         var floorFallSecs = VADTuning.noiseFloorFallSecs
         var floorRiseSecs = VADTuning.noiseFloorRiseSecs
+        var steadyBandDb = VADTuning.steadyNoiseBandDb
+        var steadySecs = VADTuning.steadyNoiseSecs
+        var steadyBelowPeakDb = VADTuning.steadyNoiseBelowPeakDb
     }
 
     let tuning: Tuning
@@ -147,10 +152,20 @@ nonisolated struct EnergyVAD: Sendable {
     /// Audio time above the release margin that did NOT become speech — the
     /// "maybe someone is talking" the no-speech window must respect.
     private(set) var ambiguousSecs: TimeInterval = 0
+    /// #260: when the last release came from the steady-noise rule, the audio
+    /// time the steady stretch had already lasted — the answer ended when it
+    /// began, not when the rule could tell. 0 after an ordinary release.
+    private(set) var steadyReleaseSecs: TimeInterval = 0
 
     private var calibrationLevels: [Float] = []
     private var calibrationSecs: TimeInterval = 0
     private var aboveOnsetSecs: TimeInterval = 0
+    /// #260: the current utterance's loudest buffer, and the run of buffers
+    /// since the level last left a `steadyBandDb` band.
+    private var utterancePeakDb: Float = -160
+    private var steadyMinDb: Float = 0
+    private var steadyMaxDb: Float = 0
+    private var steadyRunSecs: TimeInterval = 0
 
     init(tuning: Tuning = Tuning()) {
         self.tuning = tuning
@@ -169,7 +184,12 @@ nonisolated struct EnergyVAD: Sendable {
         let release = onset - (tuning.onsetMarginDb - tuning.releaseMarginDb)
 
         if isSpeech {
-            if sample.db < release { isSpeech = false }
+            if sample.db < release {
+                isSpeech = false
+                steadyReleaseSecs = 0
+            } else {
+                releaseOnSteadyNoise(sample)
+            }
             return isSpeech
         }
 
@@ -180,6 +200,8 @@ nonisolated struct EnergyVAD: Sendable {
             if aboveOnsetSecs + 1e-6 >= tuning.onsetHoldSecs {
                 isSpeech = true
                 aboveOnsetSecs = 0
+                utterancePeakDb = sample.db
+                steadyRunSecs = 0
             }
             return isSpeech
         }
@@ -196,6 +218,30 @@ nonisolated struct EnergyVAD: Sendable {
     mutating func clearSpeech() {
         isSpeech = false
         aboveOnsetSecs = 0
+    }
+
+    /// #260: a voice moves by syllables; noise that rose after the calibration
+    /// sits flat. Once the level has stayed inside a narrow band for
+    /// `steadySecs`, well below the loudest buffer of the utterance, the voice
+    /// is over: speech ends and the floor moves up to that noise.
+    private mutating func releaseOnSteadyNoise(_ sample: InputLevelSample) {
+        utterancePeakDb = max(utterancePeakDb, sample.db)
+        let low = min(steadyMinDb, sample.db)
+        let high = max(steadyMaxDb, sample.db)
+        if steadyRunSecs > 0, high - low <= tuning.steadyBandDb {
+            steadyMinDb = low
+            steadyMaxDb = high
+            steadyRunSecs += sample.duration
+        } else {
+            steadyMinDb = sample.db
+            steadyMaxDb = sample.db
+            steadyRunSecs = sample.duration
+        }
+        guard steadyRunSecs + 1e-6 >= tuning.steadySecs,
+              utterancePeakDb - steadyMaxDb >= tuning.steadyBelowPeakDb else { return }
+        isSpeech = false
+        noiseFloorDb = steadyMinDb
+        steadyReleaseSecs = steadyRunSecs
     }
 
     private mutating func calibrate(with sample: InputLevelSample) {

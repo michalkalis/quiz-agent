@@ -202,6 +202,12 @@ nonisolated enum Config {
     /// empty transcript → confirmation sheet with an empty field (#171 B).
     static let speechStartWindow: TimeInterval = 5.0
 
+    /// #260 (tester feedback 2026-12-13): the longest an answer may run past
+    /// the first word before it is stopped and sent. A real answer is ≤ 3 s of
+    /// speech (`answer_captured` 2026-10..12: median 1.1 s); this bounds a
+    /// detector that keeps hearing noise as speech well before the cap.
+    static let answerAfterSpeechLimit: TimeInterval = 5.0
+
     /// #240.9 (founder 2026-11-18): the result moves on a short moment after
     /// the spoken verdict ends, instead of a fixed 8 s from the moment the
     /// result appears. #243.8: this is the "right after the verdict" preset.

@@ -1,0 +1,20 @@
+{
+ "note": "#261 plain-stem pilot (founder 2026-12-13): 15 themes x 2 native uk questions on the Claude subscription with GEN_PLAIN_STEM=1. Weighted to the thinnest uk categories (geography, food, entertainment), one theme each for film and music, sport, science, history. mcq marks the themes run with --mcq-bias (about 1 in 4 questions multiple choice). No war since 2014, no politics, no Russia.",
+ "themes": [
+  {"theme": "Ukrainian mountains, lakes and rivers: Hoverla, Synevyr, Svitiaz, the Dnister, the Tysa and the Carpathians"},
+  {"theme": "Ukrainian cities and what each is known for: Lviv, Odesa, Kamianets-Podilskyi, Uzhhorod, Chernivtsi, Poltava"},
+  {"theme": "World geography every adult has heard of: capitals, great rivers, deserts, islands and the tallest mountains", "mcq": true},
+  {"theme": "Europe's countries and landmarks: neighbours, seas, famous mountains, lakes and straits"},
+  {"theme": "Ukrainian cuisine: borshch, varenyky, holubtsi, deruny, banosh, kutia and what goes into them"},
+  {"theme": "Ukrainian bread, sweets and drinks: paska, korovai, Kyiv cake, uzvar, Lviv coffee and chocolate"},
+  {"theme": "Famous national dishes of the world and where they come from: paella, goulash, sushi, croissant, pizza, hummus", "mcq": true},
+  {"theme": "Where familiar foods come from: spices, fruit, vegetables, coffee, tea and chocolate"},
+  {"theme": "Ukrainian music stars and bands: Okean Elzy, Ruslana, Verka Serduchka, DakhaBrakha, Go_A, Kvitka Cisyk"},
+  {"theme": "Games and toys the whole world knows: chess, Monopoly, Tetris, LEGO, the Rubik's cube, Super Mario", "mcq": true},
+  {"theme": "Animated films loved worldwide: Disney, Pixar, Studio Ghibli, Shrek and classic Ukrainian cartoons like Kozaky"},
+  {"theme": "Famous world hits and who recorded them: classic songs from the 1960s to the 2000s"},
+  {"theme": "Ukrainian sport legends: Serhii Bubka, Andrii Shevchenko, Vasyl Lomachenko, Oleksandr Usyk, Yaroslava Mahuchikh, Lilia Podkopayeva"},
+  {"theme": "Space and the human body: planets, the Moon, the Sun, the heart, bones and the senses", "mcq": true},
+  {"theme": "Ukrainian history makers and landmarks: Saint Sophia Cathedral, the Golden Gate of Kyiv, Khortytsia and the Cossacks, Ihor Sikorsky"}
+ ]
+}

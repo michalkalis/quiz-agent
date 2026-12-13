@@ -18,6 +18,7 @@ enum TaskKey: Hashable, Sendable {
     case voiceSubmission
     case autoStopRecording
     case recordingHardCap // #173: hidden dead-air cap under the visible window
+    case answerLimit // #260: an answer ends this long after its first word
     case silenceDetection
     case autoConfirm
     case thinkingTime

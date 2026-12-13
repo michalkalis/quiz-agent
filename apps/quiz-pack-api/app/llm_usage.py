@@ -114,6 +114,9 @@ _PRICE_TABLE_USD_PER_1M: dict[str, dict[str, float]] = {
     # pricing 2026-08-26). Token cost only: the web_search tool's $10/1k-calls
     # fee is per call, not per token — FactVerifier adds it separately.
     "gpt-5-mini": {"input": 0.25, "output": 2.00},
+    # FACTCHECK since 2026-12-13 (gpt-5-mini retired). List price after the
+    # 2026-07-30 cut, checked 2026-12-13.
+    "gpt-5.6-luna": {"input": 0.20, "output": 1.20},
 }
 _PRICE_KEYS_BY_LENGTH_DESC = sorted(_PRICE_TABLE_USD_PER_1M, key=len, reverse=True)
 

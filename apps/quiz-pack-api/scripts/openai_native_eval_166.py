@@ -61,6 +61,9 @@ def subset40() -> list[str]:
 _PRICES = {
     "gpt-5-mini": (0.25, 0.025, 2.00),
     "gpt-5.4-mini": (0.75, 0.075, 4.50),
+    # gpt-5-mini was retired by OpenAI (404 model_not_found, 2026-12-12).
+    # List price after the 2026-07-30 cut, checked 2026-12-13.
+    "gpt-5.6-luna": (0.20, 0.02, 1.20),
 }
 _SEARCH_USD_PER_1K = 10.0
 

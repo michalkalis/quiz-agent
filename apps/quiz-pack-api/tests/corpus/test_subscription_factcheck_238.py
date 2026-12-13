@@ -99,7 +99,7 @@ async def test_sampled_paid_disagreement_holds_with_its_own_reason(paid_reply) -
     record = _record(q)
     assert record["fact_check"]["verdict"] == "pass"  # Opus's own verdict is kept
     spot = record["spot_check"]
-    assert spot["model"] == "gpt-5-mini" and spot["verdict"] in ("fail", "hold")
+    assert spot["model"] == "gpt-5.6-luna" and spot["verdict"] in ("fail", "hold")
     assert spot["cost_cents"] == 4.0 and budget.rows == {1: 4.0}
     assert g.spot_checks == {"run": 1, "agreed": 0, "disagreed": 1, "skipped": 0}
 
@@ -180,7 +180,7 @@ async def test_default_mode_uses_only_the_paid_gate() -> None:
     q = _q()
     assert (await g.check([q]))["q1"].passed
     assert opus.calls == 0 and paid.calls == 1
-    assert _record(q)["fact_check"]["model"] == "gpt-5-mini"
+    assert _record(q)["fact_check"]["model"] == "gpt-5.6-luna"
     assert "spot_check" not in _record(q)
 
 

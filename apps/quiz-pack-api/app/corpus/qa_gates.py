@@ -47,7 +47,8 @@ logger = logging.getLogger(__name__)
 # The approved fact-check model (#166, 7/7 on the founder reference set).
 # Pinned here on purpose: neither `LLM_ROLE_FACTCHECK` nor a session gateway
 # may change what decides an approval. A change needs eval data + the founder.
-PINNED_FACTCHECK_MODEL = "gpt-5-mini"
+# 2026-12-13: gpt-5-mini was retired by OpenAI; founder picked gpt-5.6-luna.
+PINNED_FACTCHECK_MODEL = "gpt-5.6-luna"
 # The language gate's verdict decides approval too: the model the eval measured
 # (#238 step 4, session:claude-opus-5-5) is pinned; `LLM_ROLE_NATURALNESS` can
 # no longer swap it. The gateway stays free (session = no API cost).

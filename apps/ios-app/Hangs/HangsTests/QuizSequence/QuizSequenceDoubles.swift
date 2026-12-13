@@ -21,8 +21,8 @@ import os
 
 /// Parks async calls until something resolves them. Lock-based: the
 /// cancellation handler runs outside the main actor.
-nonisolated final class ParkedCalls<Value: Sendable>: Sendable {
-    nonisolated private enum Slot {
+final nonisolated class ParkedCalls<Value: Sendable>: Sendable {
+    private nonisolated enum Slot {
         case registered
         case resolved(Result<Value, Error>)
         case parked(CheckedContinuation<Value, Error>)
@@ -314,6 +314,7 @@ final class SequenceNetwork: NetworkServiceProtocol {
         calls += 1
         return Data("tts:\(text)".utf8)
     }
+
     func submitFeedback(message _: String, metadataJSON _: String?, appVersion _: String?, screenshotPNG _: Data?, audioWAV _: Data?, logsText _: String?) async throws {}
     func endSession(sessionId _: String) async throws {}
     func extendSession(sessionId _: String, minutes _: Int) async throws {}
@@ -518,7 +519,7 @@ final class SequenceAudio: AudioServiceProtocol {
     }
 
     func setupAudioSession(mode _: AudioMode) throws {}
-    func setupQuietListeningSession() throws {}
+    func setupQuietListeningSession() async throws {}
     func setupPlaybackOnlySession() throws {}
     func ensureRecordingSession() throws {}
     func restoreSessionAfterVoiceProcessing() {}

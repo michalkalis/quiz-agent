@@ -104,6 +104,7 @@ extension AudioService {
     /// processing is off on A2DP), so the car path costs two property reads.
     func restoreSessionAfterVoiceProcessing() {
         guard !isStreamingEngineActive else { return }
+        sessionQueue.waitForPendingSwitches() // CARQUIZ-X: after a quiet switch in flight
         // #204.4 / #204.5: the same no-engine choke point follows a route
         // change (car connected or gone) for the mic-capture switches. A no-op
         // with both switches off.

@@ -141,8 +141,19 @@ import os
         /// the command window on Home applies the mixable, non-ducking session.
         var setupQuietListeningSessionCallCount = 0
 
-        func setupQuietListeningSession() throws {
+        /// Holds the quiet switch in flight until the test calls `releaseQuietSwitch()`.
+        var holdsQuietSwitch = false
+        private var heldQuietSwitch: CheckedContinuation<Void, Never>?
+
+        func setupQuietListeningSession() async throws {
             setupQuietListeningSessionCallCount += 1
+            guard holdsQuietSwitch else { return }
+            await withCheckedContinuation { heldQuietSwitch = $0 }
+        }
+
+        func releaseQuietSwitch() {
+            heldQuietSwitch?.resume()
+            heldQuietSwitch = nil
         }
 
         var setupPlaybackOnlySessionCallCount = 0

@@ -270,8 +270,9 @@ final class VoiceCommandCoordinator: ObservableObject {
     /// before the Home command window arms, so listening on Home never ducks
     /// or pauses external audio. #188 G3: the set-end screen listens the same
     /// way. In-quiz windows never call this — the quiz session set by
-    /// `startNewQuiz` must stay as-is.
-    let configureQuietListeningSession: @MainActor () -> Void
+    /// `startNewQuiz` must stay as-is. Async (CARQUIZ-X): the switch runs off
+    /// the main thread and the listener starts only after it.
+    let configureQuietListeningSession: @MainActor () async -> Void
     /// The façade's single earcon funnel (suppresses cues during question TTS).
     let emitEarcon: @MainActor (Earcon) -> Void
     // routeCommand fan-out targets — quiz flow / recording / timers stay
@@ -349,7 +350,7 @@ final class VoiceCommandCoordinator: ObservableObject {
         isQuizPaused: @escaping @MainActor () -> Bool,
         startSilenceDetectionListening: @escaping @MainActor () async -> Void,
         stopSilenceDetectionListening: @escaping @MainActor () -> Void,
-        configureQuietListeningSession: @escaping @MainActor () -> Void,
+        configureQuietListeningSession: @escaping @MainActor () async -> Void,
         emitEarcon: @escaping @MainActor (Earcon) -> Void,
         startNewQuiz: @escaping @MainActor () async -> Void,
         startRecording: @escaping @MainActor () async -> Void,

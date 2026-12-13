@@ -39,6 +39,7 @@ DIRECT_OPENAI = {
     "stt_model",
     "openai_tts_model",
     "OPENAI_DEFAULT_MODEL",
+    "FALLBACK_MODEL",
     "EMBED",
 }
 MODEL_ID = re.compile(r"^[a-z][\w.:/-]*[-\d][\w.:/-]*$")
@@ -140,7 +141,12 @@ def route(model: dict, remap: dict[str, str], gateway: str) -> tuple[str, str]:
         and mid.startswith(("gpt", "text-emb"))
     ):
         return "openai", mid
-    if gateway != "openrouter" and mid.startswith("claude"):
+    # Production sends Claude ids to Anthropic whenever its key is set (anthropic_route).
+    if (
+        mid.startswith("claude")
+        and os.getenv("ANTHROPIC_API_KEY", "").strip()
+        and gateway != "session"
+    ):
         return "anthropic", mid
     return "openrouter", remap.get(mid, mid)
 

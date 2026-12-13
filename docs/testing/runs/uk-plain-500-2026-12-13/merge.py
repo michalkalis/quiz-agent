@@ -101,6 +101,7 @@ def merge() -> None:
     rows = json.loads((REV / "all-new.json").read_text())
     by8 = {q["id"][:8]: q for q in rows}
     keep, fixes, dropped, opened, errors = set(), {}, {}, set(), {}
+    opened_by, verify_errors = {}, {}  # review-verify-*.json: the source-check pass over every unchecked row
     for p in sorted(REV.glob("review-*.json")):
         r = json.loads(p.read_text())
         keep |= set(r["keep"])
@@ -109,7 +110,11 @@ def merge() -> None:
         for d in r.get("drop", []):
             dropped[d["id"]] = "editor: " + d["why"]
         opened |= set(r.get("opened", []))
+        for id8 in r.get("opened", []):  # last pass that opened the source wins
+            opened_by[id8] = p.stem
         errors.update({e["id"]: e["why"] for e in r.get("factual_errors", [])})
+        if p.stem.startswith("review-verify"):
+            verify_errors.update({e["id"]: e["why"] for e in r.get("factual_errors", [])})
     for d in json.loads((REV / "dups.json").read_text()):
         dropped[d["id"]] = f"duplicate ({d['kind']}): {d['why']}"
     decided = keep | set(fixes) | set(dropped)
@@ -131,6 +136,12 @@ def merge() -> None:
         out.append(q)
     (RUN / "merged-uk.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     (RUN / "dropped.json").write_text(json.dumps(dropped, ensure_ascii=False, indent=1))
+    # per kept row: was its source opened, and by which review pass (kept out of the import file)
+    check = {q["id"][:8]: {"source_opened": q["id"][:8] in opened_by, "by": opened_by.get(q["id"][:8])} for q in out}
+    (REV / "source-check.json").write_text(json.dumps(check, ensure_ascii=False, indent=1))
+    unchecked = [k for k, v in check.items() if not v["source_opened"]]
+    print(f"kept rows with source opened {len(out) - len(unchecked)}/{len(out)}; unchecked {unchecked}")
+    print(f"source-check pass: factual errors {len(verify_errors)}")
     mcq = sum(1 for q in out if q.get("possible_answers"))
     print(f"produced {len(rows)}; kept {len(out)} ({len(set(fixes) - set(dropped))} fixed); dropped {len(dropped)}")
     print(f"mcq {mcq} ({100 * mcq / len(out):.0f} %); sources opened by editors {len(opened)}; "

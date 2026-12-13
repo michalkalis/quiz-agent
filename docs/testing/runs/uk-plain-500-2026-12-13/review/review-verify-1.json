@@ -1,0 +1,240 @@
+{
+ "keep": [
+  "5fc47609",
+  "6479002f",
+  "ad6a996f",
+  "b018dbc3",
+  "5581b1db",
+  "7229c8c0",
+  "6554d408",
+  "b0d9e512",
+  "bd672b02",
+  "d6468237",
+  "71cb4627",
+  "58572d4b",
+  "338fbb04",
+  "ef291579",
+  "94c9f6da",
+  "0bcd6596",
+  "552707c6",
+  "8815ab67",
+  "8bb1b561",
+  "9122f06d",
+  "0f5f14d8",
+  "af0a18f0",
+  "e2dab8d8",
+  "ec3c58cd",
+  "0c92b2e6",
+  "a4d6af0e",
+  "200059fb",
+  "9936e441",
+  "b78ea030",
+  "00ecffc8",
+  "c57df725",
+  "fa491fdd"
+ ],
+ "fix": [
+  {
+   "id": "ca4d5001",
+   "changes": {
+    "source_url": "https://uk.wikipedia.org/wiki/Деруни"
+   },
+   "why": "UNIAN recipe does not support the «дерти» etymology; uk.wikipedia does"
+  },
+  {
+   "id": "58fc8583",
+   "changes": {
+    "source_url": "https://uk.wikipedia.org/wiki/Чорниця_звичайна",
+    "explanation": "Чорниця росте в хвойних і мішаних лісах, а в Україні її найбільше на Поліссі та в Карпатах. Тому влітку Рівненщина й Житомирщина славляться збором чорниць."
+   },
+   "why": "source 403; acidic sandy soils/pine claim unsupported, replaced with uk.wikipedia habitat"
+  },
+  {
+   "id": "945525e1",
+   "changes": {
+    "explanation": "1822 року сюди переселилися винороби з кантону Во на чолі з Луї Тарданом. Вони принесли свої винарські традиції, на яких Шабо стоїть і сьогодні."
+   },
+   "why": "'brought their vines' not supported by source"
+  },
+  {
+   "id": "481b296e",
+   "changes": {
+    "possible_answers": {
+     "a": "Пасту з авокадо",
+     "b": "Хрін",
+     "c": "Зелений чилі",
+     "d": "Імбир"
+    }
+   },
+   "why": "distractor 'Гірчицю' is partly correct: the substitute is horseradish plus mustard"
+  },
+  {
+   "id": "08245db6",
+   "changes": {
+    "explanation": "Porcini італійською означає «свинячі»: кажуть, молоді товстенькі гриби схожі на поросят. Тож дорогі «порчині» в ризото — це наш звичайний білий гриб."
+   },
+   "why": "porcini means 'porcine', not 'piglets'"
+  },
+  {
+   "id": "bb0c0035",
+   "changes": {
+    "explanation": "Варенуху довго томили в печі в закритому горщику. Котляревський так смачно перелічує страви й напої, що «Енеїда» стала першокласним джерелом про український побут XVIII століття."
+   },
+   "why": "'encyclopedia of everyday life' label unsupported; uk.wikipedia calls it a first-class source on everyday life"
+  },
+  {
+   "id": "1235b9f5",
+   "changes": {
+    "explanation": "Пивоварню в Краківському передмісті Львова заснували ченці-єзуїти, і саме від 1715 року «Львівське» відлічує свою історію. Австрійці прийшли до Львова лише 1772 року, тобто через понад пів століття."
+   },
+   "why": "source places the Jesuit brewery in the Krakow suburb, not Klepariv"
+  },
+  {
+   "id": "f9f36316",
+   "changes": {
+    "explanation": "Яйце кладуть смажене або пашот, а в Нормандії такий бутерброд іноді називають «крок-а-шеваль»."
+   },
+   "why": "'egg looks like a lady's hat' etymology not supported by en/fr Wikipedia"
+  },
+  {
+   "id": "d7ce1cd8",
+   "changes": {
+    "source_url": "https://www.psu.edu/news/research/story/milk-best-drink-reduce-burn-chili-peppers",
+    "explanation": "Пекучість дає капсаїцин, який погано розчиняється у воді, тож вода лише розносить його по роту. У дослідженні Університету штату Пенсильванія знежирене молоко впоралося майже так само, як цілісне, тож допомагає радше молочний білок, ніж жир."
+   },
+   "why": "old URL redirects; study says protein 'may be more relevant', softened"
+  },
+  {
+   "id": "3a925f28",
+   "changes": {
+    "explanation": "Колір кави з молоком нагадував коричневі ряси ченців-капуцинів. Мавп-капуцинів, до речі, теж назвали на честь цих ченців, бо їхнє забарвлення нагадувало чернече вбрання."
+   },
+   "why": "monkeys were named for their colouring, not hood-like hair"
+  },
+  {
+   "id": "bab456c2",
+   "changes": {
+    "explanation": "Французькою «religieuse» означає «черниця». Цю хрустку, як крекер, скоринку майже завжди виймають і з'їдають."
+   },
+   "why": "'considered the tastiest part' unsupported; source says it is almost always lifted out and eaten"
+  },
+  {
+   "id": "6fa14550",
+   "changes": {
+    "explanation": "Назва означає «подих воку». Цей присмак дає дуже розпечена олія, а продукти на сильному вогні миттєво карамелізуються."
+   },
+   "why": "'flame over 1000 degrees, oil droplets ignite' not supported; source names hot oil aromas and caramelization"
+  }
+ ],
+ "drop": [],
+ "opened": [
+  "5fc47609",
+  "6479002f",
+  "ad6a996f",
+  "b018dbc3",
+  "5581b1db",
+  "7229c8c0",
+  "6554d408",
+  "b0d9e512",
+  "bd672b02",
+  "ca4d5001",
+  "d6468237",
+  "58fc8583",
+  "945525e1",
+  "71cb4627",
+  "58572d4b",
+  "481b296e",
+  "08245db6",
+  "338fbb04",
+  "bb0c0035",
+  "ef291579",
+  "1235b9f5",
+  "94c9f6da",
+  "0bcd6596",
+  "552707c6",
+  "f9f36316",
+  "8815ab67",
+  "8bb1b561",
+  "d7ce1cd8",
+  "9122f06d",
+  "0f5f14d8",
+  "af0a18f0",
+  "e2dab8d8",
+  "ec3c58cd",
+  "0c92b2e6",
+  "a4d6af0e",
+  "200059fb",
+  "9936e441",
+  "3a925f28",
+  "b78ea030",
+  "00ecffc8",
+  "c57df725",
+  "fa491fdd",
+  "bab456c2",
+  "6fa14550"
+ ],
+ "factual_errors": [
+  {
+   "id": "481b296e",
+   "why": "distractor mustard is also part of fake wasabi"
+  },
+  {
+   "id": "08245db6",
+   "why": "porcini translated as 'piglets'; it means 'porcine'"
+  },
+  {
+   "id": "1235b9f5",
+   "why": "brewery placed in Klepariv; source says Krakow suburb"
+  },
+  {
+   "id": "3a925f28",
+   "why": "capuchin monkeys named for colouring, not hood-like head hair"
+  },
+  {
+   "id": "6fa14550",
+   "why": "wok hei attributed to >1000° flame and igniting oil droplets; unsupported"
+  }
+ ],
+ "notes": [
+  {
+   "id": "ca4d5001",
+   "why": "replaced UNIAN recipe page with uk.wikipedia Деруни"
+  },
+  {
+   "id": "58fc8583",
+   "why": "life.pravda.com.ua returned 403; replaced with uk.wikipedia Чорниця звичайна"
+  },
+  {
+   "id": "bb0c0035",
+   "why": "oven/closed pot detail confirmed on uk.wikipedia Варенуха; Eneida claim on uk.wikipedia Енеїда"
+  },
+  {
+   "id": "d7ce1cd8",
+   "why": "news.psu.edu redirects to psu.edu/news; URL updated"
+  },
+  {
+   "id": "0f5f14d8",
+   "why": "PubMed blocked; same abstract read via Europe PMC (2000% increase confirmed)"
+  },
+  {
+   "id": "3a925f28",
+   "why": "monkey etymology checked on en.wikipedia Capuchin monkey"
+  },
+  {
+   "id": "00ecffc8",
+   "why": "whisk details confirmed on en.wikipedia Japanese tea utensils (single bamboo piece, 80-120 tines)"
+  },
+  {
+   "id": "552707c6",
+   "why": "Basilico Genovese PDO (2005) confirmed on en.wikipedia Genovese basil"
+  },
+  {
+   "id": "9122f06d",
+   "why": "naan details confirmed on en.wikipedia Naan (up to 480 °C, within minutes)"
+  },
+  {
+   "id": "bd672b02",
+   "why": "Vylkove spring fishing of Danube herring confirmed via Ukrainian news search"
+  }
+ ]
+}

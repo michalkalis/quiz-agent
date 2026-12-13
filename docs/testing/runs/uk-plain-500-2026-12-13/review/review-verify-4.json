@@ -1,0 +1,49 @@
+{
+  "keep": ["755fd75b", "bb6f0e8e", "d0cab787", "a525a69f", "9d15be75", "a95f7535", "ddadd754", "f73da639", "49bb6168", "acc8c0dc", "ceb2fc63", "b2198518", "e1862fa2", "7e7a934f", "50dd0b63", "79651370", "ec8deddf", "048b22ae", "3326bd4a", "41531cb8", "a3bad709", "419be5c9", "f6c59a25", "19080c77", "251371c5"],
+  "fix": [
+    {"id": "28b7987f", "changes": {"source_url": "https://en.wikipedia.org/wiki/Owl"}, "why": "old source does not mention the neck blood vessels; Wikipedia Owl supports tubular fixed eyes, 270 degrees and the arteries"},
+    {"id": "a075ea0b", "changes": {"explanation": "Якщо бджола в танці рухається прямо вгору, це означає «летіть просто на сонце», а відхилення від вертикалі показує кут від нього. Тривалість виляння повідомляє відстань, а Карл фон Фріш, один із перших, хто розшифрував цей танець, став нобелівським лауреатом."}, "why": "source does not say the Nobel was for this discovery alone; softened attribution"},
+    {"id": "5c2c68a8", "changes": {"question": "Що в кота, за поширеною думкою, слугує «лінійкою», щоб перевірити, чи пролізе він у щілину?", "correct_answer": "Вуса", "alternative_answers": ["вусами", "вібриси", "вібрисами"], "explanation": "Кажуть, що котячі вуса приблизно такі ж широкі, як тіло, хоча дослідники в цьому не певні. Зате до кореня кожної вусини підходять сотні нервових клітин, тож кіт відчуває навіть легкий дотик.", "source_url": "https://en.wikipedia.org/wiki/Whiskers"}, "why": "whiskers-as-gap-gauge is a popular belief, not established fact; old source 403"},
+    {"id": "fc15699f", "changes": {"possible_answers": {"a": "Насіння", "b": "Листя", "c": "Запаху", "d": "Яскравого кольору"}, "explanation": "Раффлезія — паразит: у неї немає ні листя, ні стебла, ні справжнього коріння, вона живе всередині ліани й назовні показує лише квітку, що буває понад метр завширшки. А ще ця квітка смердить гнилим м'ясом, щоб приваблювати мух-запилювачів."}, "why": "distractor 'Пелюсток' arguably also correct (only petal-like tepals); flower can exceed 1 m, not 'up to'"},
+    {"id": "b04d6bf2", "changes": {"source_url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"}, "why": "old source does not give the five planned flights; Wikipedia confirms 1.8 kg, five planned, 72 flown"},
+    {"id": "341e64d0", "changes": {"explanation": "Кратер Чикшулуб завширшки близько 180 кілометрів, і майже весь він схований під землею та морським дном. Назву йому дало маленьке мексиканське містечко Чикшулуб, що стоїть неподалік."}, "why": "crater is named after Chicxulub Pueblo, which is near, not directly above, the centre"},
+    {"id": "770d3f58", "changes": {"explanation": "Перша миша з лабораторії Дугласа Енгельбарта була дерев'яною коробочкою з двома металевими коліщатками. Світ побачив мишу 1968 року на знаменитій презентації, яку назвали «матір'ю всіх демонстрацій»."}, "why": "the 1968 demo mouse had three buttons, not one"},
+    {"id": "cde8308b", "changes": {"explanation": "До розшифрування геному більшість учених чекала близько 100 тисяч генів, а знайшли лише приблизно 20 тисяч.", "source_url": "https://www.genome.gov/12513430/2004-release-ihgsc-describes-finished-human-sequence"}, "why": "GENCODE page supports neither the 100k expectation nor the rice claim; NHGRI page supports 100k and ~20k; rice detail removed"},
+    {"id": "46a52920", "changes": {"source_url": "https://en.wikipedia.org/wiki/Computer_bug"}, "why": "si.edu returns 403; Wikipedia confirms the logbook is at the Smithsonian NMAH in Washington"},
+    {"id": "dff63443", "changes": {"source_url": "https://en.wikipedia.org/wiki/Red_Bull_Cliff_Diving_World_Series"}, "why": "Red Bull page empty; Wikipedia confirms 27 m, ~85 km/h, feet-first"},
+    {"id": "044179fc", "changes": {"explanation": "Кожен промах коштує дорогоцінних секунд, тож навіть два промахи можуть відібрати медаль. А в індивідуальній гонці кола немає: за промах просто додають хвилину до часу."}, "why": "half-minute per loop not supported by source"},
+    {"id": "963c6155", "changes": {"source_url": "https://en.wikipedia.org/wiki/Masters_Tournament"}, "why": "CBS page returns 406; Wikipedia confirms defending champion presents and Nicklaus 1966 put it on himself"},
+    {"id": "943c7795", "changes": {"explanation": "Посередині сітка має висоту рівно три фути, тобто 91,4 сантиметра, а біля стійок — 1,07 метра. Тому через середину сітки м'яч перебити найлегше.", "source_url": "https://en.wikipedia.org/wiki/Tennis_court"}, "why": "ITF glossary page empty after redirect; claim about players' habits unsupported, reduced to the geometric point"},
+    {"id": "33d8da32", "changes": {"explanation": "У центрі кожної медалі є шестикутник зі справжнього заліза Ейфелевої вежі. Тож кожен призер повіз додому частинку Парижа.", "source_url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table"}, "why": "NPR timed out; 'removed during renovations' not confirmed by any opened source, removed"},
+    {"id": "5a0dd766", "changes": {"explanation": "Кінь по черзі ритмічно піднімає діагональні пари ніг і майже не просувається вперед. Це елемент найвищого рівня, який виконують у програмі Гран-прі."}, "why": "'one of the hardest elements' not supported; source supports Grand Prix level"},
+    {"id": "e514c67e", "changes": {"explanation": "У Китаї ще за династії Тан жорстку свинячу щетину кріпили до бамбукової чи кістяної ручки. Нейлон замінив її лише 1938 року.", "source_url": "https://en.wikipedia.org/wiki/Toothbrush"}, "why": "LOC page 403; Wikipedia supports Tang-dynasty hog bristles and nylon 1938"},
+    {"id": "e7732ae2", "changes": {"explanation": "Це кіпу: на шнурах в'язали вузлики, і місце вузла означало одиниці, десятки чи сотні. Так найбільша імперія доколумбової Америки рахувала людей, податки й працю без жодної літери."}, "why": "llamas and harvest not supported by source; replaced with tax and labour, which it supports"},
+    {"id": "18d93bd0", "changes": {"explanation": "Біля Святої Софії об'єдналися УНР і ЗУНР. Відтоді 22 січня святкують День Соборності, а 1990 року на його честь люди утворили живий ланцюг від Києва до Івано-Франківська.", "source_url": "https://uk.wikipedia.org/wiki/Акт_Злуки"}, "why": "suspilne 403; the 1990 chain ran Kyiv to Ivano-Frankivsk via Lviv"},
+    {"id": "72679283", "changes": {"question": "Який давній візерунок, відомий також із грецьких ваз, вирізьблено на Мізинському браслеті?", "explanation": "Браслет вирізали з бивня мамонта близько 19 тисяч років тому. Це один із найдавніших меандрів у світі, задовго до грецьких ваз."}, "why": "bracelet carries both meander and zigzag (two answers); museum dates it 18–19 thousand years"}
+  ],
+  "drop": [],
+  "opened": ["28b7987f", "a075ea0b", "755fd75b", "5c2c68a8", "fc15699f", "b04d6bf2", "bb6f0e8e", "341e64d0", "d0cab787", "a525a69f", "9d15be75", "770d3f58", "a95f7535", "cde8308b", "46a52920", "dff63443", "ddadd754", "044179fc", "963c6155", "943c7795", "33d8da32", "5a0dd766", "f73da639", "49bb6168", "acc8c0dc", "ceb2fc63", "b2198518", "e1862fa2", "7e7a934f", "50dd0b63", "79651370", "ec8deddf", "048b22ae", "3326bd4a", "e514c67e", "e7732ae2", "41531cb8", "a3bad709", "419be5c9", "f6c59a25", "18d93bd0", "19080c77", "251371c5", "72679283"],
+  "factual_errors": [
+    {"id": "5c2c68a8", "why": "whiskers-as-width-gauge stated as fact; it is a popular, unproven belief"},
+    {"id": "fc15699f", "why": "flower 'up to a metre' understated (over 100 cm); 'Пелюсток' distractor arguably also correct"},
+    {"id": "341e64d0", "why": "name-giving town Chicxulub Pueblo is not directly above the crater centre"},
+    {"id": "770d3f58", "why": "the 1968 demo mouse had three buttons, not one"},
+    {"id": "72679283", "why": "age ~20k vs museum 18–19k years; zigzag also correct for the old question"}
+  ],
+  "notes": [
+    {"id": "28b7987f", "why": "replacement en.wikipedia Owl (old page lacks blood-vessel claim)"},
+    {"id": "5c2c68a8", "why": "livescience 403; replacement en.wikipedia Whiskers"},
+    {"id": "b04d6bf2", "why": "replacement en.wikipedia Ingenuity (five planned flights)"},
+    {"id": "cde8308b", "why": "replacement genome.gov NHGRI 2004 release"},
+    {"id": "46a52920", "why": "si.edu 403; replacement en.wikipedia Computer bug"},
+    {"id": "dff63443", "why": "Red Bull page empty; replacement en.wikipedia Red Bull Cliff Diving World Series"},
+    {"id": "963c6155", "why": "CBS 406; replacement en.wikipedia Masters Tournament"},
+    {"id": "943c7795", "why": "ITF glossary empty; replacement en.wikipedia Tennis court"},
+    {"id": "33d8da32", "why": "NPR timed out; replacement en.wikipedia 2024 Summer Olympics medal table"},
+    {"id": "e514c67e", "why": "LOC 403; replacement en.wikipedia Toothbrush"},
+    {"id": "18d93bd0", "why": "suspilne 403; replacement uk.wikipedia Акт Злуки"},
+    {"id": "a3bad709", "why": "photo claim confirmed in en.wikipedia Buzz Aldrin (source kept)"},
+    {"id": "e1862fa2", "why": "bread detail confirmed at museum.wa.gov.au Pompeii exhibit (source kept)"},
+    {"id": "19080c77", "why": "'конституційна ніч' confirmed at ukrinform.ua (source kept)"}
+  ]
+}

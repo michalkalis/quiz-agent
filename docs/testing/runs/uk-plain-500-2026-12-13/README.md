@@ -10,7 +10,8 @@ Dry run of #261 (plain, direct questions) at full batch size. The result is `mer
 - Review: six fresh-context Opus editors, one per 50 themes (`review/slice-N.txt` → `review/review-N.json`), following `review/editor-brief.md`. After slice 1, the source rule was tightened: open the source for at least half of the rows and for every row in doubt, and check the explanation against the source as well.
 - `review/dups.json`: one duplicate pass of every row the editors did not drop, against the 410 uk questions already generated (`review/known.txt`: batches 2026-11-18 and 2026-11-19 plus the pilot) and within the batch.
 - `review/review-trim.json`: a fresh Opus editor picked the 22 weakest multiple-choice rows (guessable, plain recall, awkward to read aloud), which brought multiple choice down to 30 %. Two over-long options were shortened by hand to the 40-character cap.
-- `merge.py prep` / `merge.py merge` → `merged-uk.json`, `dropped.json` (id8 → reason). Rows that hit a topic-policy keyword are kept ("hold" tier, see "Known weak spots"); every other mechanical check must pass.
+- Source-check pass (`review/verify-brief.md`, `review/verify-slice-N.txt` → `review/review-verify-N.json`): five more fresh-context Opus editors opened the source for every kept row not yet checked and checked the question, answers, options and every claim in the explanation against it. See "Source-check pass" below.
+- `merge.py prep` / `merge.py merge` → `merged-uk.json`, `dropped.json` (id8 → reason), `review/source-check.json` (per kept row: `source_opened` and which review pass opened it). Rows that hit a topic-policy keyword are kept ("hold" tier, see "Known weak spots"); every other mechanical check must pass.
 
 ## Counts
 
@@ -20,7 +21,7 @@ Dry run of #261 (plain, direct questions) at full batch size. The result is `mer
 | Dropped by editors | 31: 23 near-duplicates within a slice, 8 policy (death, burial, violence, a theft, an execution) |
 | Dropped as duplicates | 32: 25 repeat a known uk question, 7 repeat another new row |
 | Dropped to trim multiple choice | 22 |
-| Fixed | 185 of the kept rows (wording, sources, alternatives, explanations, facts) |
+| Fixed | 249 of the kept rows (wording, sources, alternatives, explanations, facts): 185 in the first review, 64 more in the source-check pass |
 | **Kept** | **505** |
 
 Per slice (editors):
@@ -36,6 +37,22 @@ Per slice (editors):
 | **Total** | **590** | 358 | 201 | 31 | **372** | **55** |
 
 The editors opened sources for 372 of 590 rows (63 %) and found 55 factual errors (15 % of the rows they checked). Every error was fixed or the row was dropped. Most errors sat in the explanation, not in the question or answer: numbers, dates and shares slightly off, and popular myths or anecdotes stated as fact.
+
+## Source-check pass
+
+After the first review, 178 kept rows had never had their source opened. Slice 1 also ran before the rule to check the explanation against the source, so its 42 kept rows with an opened source were checked again. That makes 220 rows, in five slices of 44, each read by a fresh-context Opus editor (at most three at a time). Every editor opened the source for all 44 of its rows. Where the source did not support a fact, the editor found a better one (Wikipedia first, no Russian sources) and opened it.
+
+| | |
+|---|---|
+| Rows checked | 220 (all sources opened) |
+| Kept as they were | 145 |
+| Fixed | 75 (28 with a replaced source) |
+| Dropped | 0 |
+| Factual errors | 27 (12 %): 21 only in the explanation, 6 in the question, an accepted answer or an option |
+
+Examples: two accepted answers for jackfruit named breadfruit, a different fruit (removed). A wasabi multiple-choice distractor, mustard, was partly correct (replaced). Blackbeard's lit fuses were under his hat, not in his beard (question fixed). The 1968 demo mouse had three buttons, not one (explanation fixed).
+
+**Result: all 505 kept rows (100 %) have had their source opened and checked by an editor** (`review/source-check.json`). Across both passes, 82 factual errors were found and fixed.
 
 ## Kept rows
 
@@ -57,16 +74,16 @@ The editors opened sources for 372 of 590 rows (63 %) and found 55 factual error
 
 ## Subscription use
 
-Weekly limit (all models): 21 % at the start of the run, 31 % when generation ended, 32 % after the review and merge. Other sessions on this machine counted toward it in the same period.
+Weekly limit (all models): 21 % at the start of the run, 31 % when generation ended, 32 % after the review and merge, 33 % → 34 % across the source-check pass. Other sessions on this machine counted toward it in the same period.
 
 ## Known weak spots
 
-- 178 kept rows (35 %) were never source-checked by an editor. Going by the checked rows, roughly 1 in 7 of those may still carry a wrong detail, mostly in the explanation. The importer's fact-check is the next filter.
+- Every kept row has been checked against its source once. A single editor can still miss a detail: the second look at the 42 slice-1 rows that had already been checked still found 7 errors, 5 of them in explanations, which the first slice-1 editor was not yet asked to check. The importer's fact-check is the next filter.
 - 20 kept rows hit a topic-policy keyword ("hold" tier: "президент", historical "війна", "фронт" in a weather sense, "Верховна Рада" in the 1991 referendum…). The editors judged each topic as fine. The importer still holds them as `pending_review` (TestFlight only) because `machine_approval._uk_reason` recomputes the policy check.
 - Duplicate calls: two "known" duplicates are judgement calls and were dropped (storks wintering in Africa, the feather-grass seed). The multiple-choice trim also caught 3 near-duplicates that the duplicate pass missed, so a few more topic overlaps may remain.
 - Plain recall: some plain questions are now pure recall ("Якої національності детектив Еркюль Пуаро?"). The interesting part moved into the explanation, as #261 intended.
-- Ukrainian Writing and Language Day moved from 9 November to 27 October in 2023. The one row that had the old date was fixed. Older uk batches were not checked for it.
-- No native Ukrainian speaker has read the rows. Naturalness rests on the generation-time check plus the six editors.
+- Ukrainian Writing and Language Day moved from 9 November to 27 October in 2023. The one row that had the old date was fixed. No other row in this batch states the old date. The merged files of earlier runs (`../*/merged-*.json`, all languages) have no row that gives this day the old date.
+- No native Ukrainian speaker has read the rows. Naturalness rests on the generation-time check plus the eleven editors (six in the first review, five in the source-check pass).
 
 ## Import
 

@@ -18,7 +18,8 @@ final nonisolated class RSDailyChallengeTests: XCTestCase {
     // MARK: RS-25 — Home card → five questions → daily round end → played card
 
     // Regression guarded: the daily challenge must play through the ordinary
-    // quiz screens, show the crowd strip on the result card, end on its own
+    // quiz screens, show the crowd strip on an answered question's result card
+    // (a skipped one shows no result, #260), end on its own
     // round end (Share icon, Next quiz + Home, never Play Again) and, back Home, the card
     // must show the day as played instead of offering it again.
     @MainActor
@@ -35,15 +36,19 @@ final nonisolated class RSDailyChallengeTests: XCTestCase {
         let crowd = app.descendants(matching: .any)["result.crowd"]
         for number in 1 ... 5 {
             question.waitForQuestion(timeout: 15)
-            question.skipButton.tap()
-            result.waitForResult(timeout: 15)
-            // The script: skipping question 3 is "Nikto iný to nevedel.",
-            // question 4 is the day's first answer; 1, 2 and 5 carry no strip.
-            if number == 3 || number == 4 {
-                XCTAssertTrue(crowd.waitForExistence(timeout: 5), "RS-25: question \(number) result has no crowd strip")
-            } else {
-                XCTAssertFalse(crowd.exists, "RS-25: question \(number) result shows a crowd strip it was not sent")
+            if number == 2 || number == 3 {
+                // #260: a skip goes straight on, no result card, no strip.
+                question.skipButton.tap()
+                XCTAssertFalse(crowd.exists, "RS-25: question \(number) skip showed a crowd strip")
+                continue
             }
+            question.textInputToggle.tap()
+            question.textField.tap()
+            question.textField.typeText("odpoved")
+            question.textSubmit.tap()
+            result.waitForResult(timeout: 15)
+            // The script: every answered question carries a strip.
+            XCTAssertTrue(crowd.waitForExistence(timeout: 5), "RS-25: question \(number) result has no crowd strip")
             if result.continueButton.exists { result.continueButton.tap() }
         }
 

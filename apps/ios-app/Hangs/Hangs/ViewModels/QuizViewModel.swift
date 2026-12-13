@@ -2843,9 +2843,9 @@ final class QuizViewModel: ObservableObject {
         // any mode: the same immediate advance, plus (quick game only, #224.8)
         // a brief note of the right answer. A timed-out question was turned
         // into a wrong answer above, so it shows its result like any answer.
-        // The daily challenge keeps its own rule (its skip shows the result
-        // with the crowd strip, RS-25) unless the player is in the quick game.
-        let explicitSkip = evaluation.result == .skipped && (activeDaily == nil || isQuickGame)
+        // The daily challenge is no exception (founder 2026-12-13): its skip
+        // goes straight on too; the crowd strip stays on answered questions.
+        let explicitSkip = evaluation.result == .skipped
         if answerRevealMode == .endOfSet || explicitSkip {
             if explicitSkip, isQuickGame { showQuickSkipNote(evaluation.correctAnswer) }
             taskBag.add(Task { [weak self] in

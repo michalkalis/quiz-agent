@@ -31,7 +31,7 @@ Hra spolu má vlastné nastavenia a dlaždice sa na ňu nevzťahujú.
 - Keď appka hovorí (Hlasom zap., čítanie nevypnuté), ďalšia otázka ide hneď po konci hovoreného verdiktu (a pri Na čas vyp. aj vysvetlenia), bez pauzy. Keď sa nič nehovorí, výsledok ostane 3 s (bolo 5) a posunie sa sám; ťuknutie na Ďalej ide skôr, dotyk výsledok drží ako doteraz.
 - Čas vyprší bez odpovede (Hlasom zap. aj vyp.): normálny výsledok ako pri zlej odpovedi (správna odpoveď, vysvetlenie, zdroj; riadok „tvoja odpoveď“ sa vynechá), namiesto 4 s poznámky. Počíta sa ako nesprávna.
 - Preskočenie tlačidlom, hlasovým povelom alebo na hárku bez odpovede nikdy neukáže výsledok, v žiadnom režime; počíta sa ako doteraz (skóre, štatistika, prehľad). 4 s poznámka so správnou odpoveďou ostáva len pri Na čas zap.
-- Denná výzva si drží vlastné pravidlá: preskočenie v nej ešte ukáže výsledok s pruhom davu (RS-25), kým hráč nehrá Na čas. „Ukáž odpovede na konci“ ostáva bez výsledku po každej otázke; v ňom už po vypršaní času nepribudne poznámka so správnou odpoveďou.
+- Denná výzva nemá výnimku (rozhodnutie foundera 2026-12-13): preskočenie v nej ide rovno na ďalšiu otázku bez výsledku, ako inde; preskočená otázka ostáva v zozname na konci a počíta sa ako nesprávna. Pruh davu („Nikto iný to nevedel.“) sa ukazuje len na výsledku zodpovedanej otázky (RS-25). „Ukáž odpovede na konci“ ostáva bez výsledku po každej otázke; v ňom už po vypršaní času nepribudne poznámka so správnou odpoveďou.
 - Texty: nová ani zmenená žiadna; zrušený nepoužívaný reťazec „Čas vypršal, správne: …“.
 
 ### 260.2 Potvrdenie odpovede: 1 s, bez odpočtu, zhovievavejšie „znova“

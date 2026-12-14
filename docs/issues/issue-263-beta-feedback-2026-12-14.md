@@ -71,7 +71,10 @@ Hotovo v PR `fix/263-instant-recording-after-prompt`: mikrofón beží (bez ukla
 Zistiť, prečo poslucháč povelov potrebuje hlasnejšiu reč než nahrávanie odpovede (úroveň vstupu, prahy rozpoznávača, chýbajúce zosilnenie) a vyrovnať to.
 
 ## Stav
-- 2026-12-14: na serveri nasadené a overené: zosilnenie hlasu opravené (príčina: po prechode na Python 3.13 chýbala knižnica, zosilnenie od 12-04 potichu zlyhávalo), 626 tichých nahrávok v úložisku zosilnených (zálohy pod `tts-backup-2026-12-14/`), ukrajinčina sa hlasovej službe posiela s jazykom (uk nahrávky sa nahovoria nanovo).
-- Hovor na displeji auta: founder mal zapnutý testovací prepínač (všetkých 92 odpovedí z jazdy s vynúteným potláčaním ozveny); vypol ho.
-- V PR: 263.1 obrazovka kvízu, 263.2 tri sekundy na „znova“, 263.4c povely rovnakým hlasom (čaká na vypočutie founderom). Kontrolu appky blokujú dva testy nahlásenia otázky, ktoré padajú na hlavnej vetve.
-- Ďalej: 263.5 odozva pri povele, 263.9, 263.10, 263.7, 263.8.
+- 2026-12-14, server (nasadené a overené): zosilnenie hlasu opravené (po prechode na Python 3.13 chýbala knižnica, zosilnenie od 12-04 potichu zlyhávalo), 626 tichých nahrávok v úložisku zosilnených (zálohy pod `tts-backup-2026-12-14/`), ukrajinčina sa hlasovej službe posiela s jazykom a uk nahrávky sa nahovoria nanovo. Že ruština už nezaznie, potvrdí až hra po ukrajinsky.
+- Hovor na displeji auta: founder mal zapnutý testovací prepínač (všetkých 92 odpovedí z jazdy s vynúteným potláčaním ozveny); vypol ho. Dáta z tejto jazdy o hlasitosti povelov a tichých odpovediach sú tým skreslené.
+- 2026-12-14, appka (zlúčené, čaká na betu a skúšku v aute): 263.2 tri sekundy na „znova“; 263.9 nahrávanie hneď po „odpovedaj“ (len trasy bez potláčania ozveny, teda auto; reproduktor telefónu po skúške hlasitosti); 263.5 odozva pri povele (guľa podľa hlasu, signály asi 5 a 8 LU pod hlasom, bzučanie asi 10 LU pod hlasom).
+- V PR: 263.1 obrazovka kvízu (koliesko spracovania, riadok s modelom len v Debug, bez textu „Nebolo ti rozumieť“).
+- Odložené founderom: 263.4c povely rovnakým hlasom.
+- Ďalej: 263.10 povely potichu (najprv jazda s vypnutým prepínačom), 263.7 tiché odpovede zo zadnej sedačky (prehrať nahrávky z jazdy, neistý prepis ukázať na potvrdenie), 263.8 povely už počas čítania (overiť na nahrávkach cestu bez režimu hovoru).
+- Skúška v aute má potvrdiť: žiadny hovor na displeji, začiatok odpovede sa nestráca (`prompt_to_capture_ms` v `answer_captured`), signály a bzučanie počuť, guľu nerozhýbe hluk motora.

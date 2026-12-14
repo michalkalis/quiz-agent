@@ -215,14 +215,14 @@ enum EarconTone {
     /// so 0.165 puts it about 4.5 LU under speech. `EarconLoudnessTests` guard
     /// the gap against real question audio.
     static let peak: Double = 0.165
-    /// The command tick's peak. 2026-12-14: the same audible gap as the mic
-    /// tone (about 4.5 LU under speech) instead of 6 dB below it. Its 40 ms is
-    /// shorter, so the ear sums less loudness; the value below is measured.
-    static let tickPeak: Double = 0.21
-    /// The "not understood" buzz: about 6 LU under the command tick, so it
+    /// The command tick's peak. 2026-12-14: audible, but still perceptibly
+    /// quieter than the mic tone (the "go" cue): about 2.5 LU under it, from
+    /// its 40 ms length as much as the peak. Measured, see `EarconLoudnessTests`.
+    static let tickPeak: Double = 0.155
+    /// The "not understood" buzz: about 5 LU under the command tick, so it
     /// never competes with an acknowledgement (founder 2026-12-14: faint,
     /// short, does not disturb). Measured, see `EarconLoudnessTests`.
-    static let buzzPeak: Double = 0.14
+    static let buzzPeak: Double = 0.117
 
     static func peak(for earcon: Earcon) -> Double {
         switch earcon {

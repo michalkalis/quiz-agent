@@ -70,6 +70,13 @@ struct HomePage {
         app.buttons["home.cancelStart"]
     }
 
+    /// Cancel has a valid hit point: on a slow runner the button exists a moment before
+    /// its frame settles ("activation point invalid"), so wait on state, not a sleep.
+    func cancelStartBecomesHittable(timeout: TimeInterval = 3) -> Bool {
+        let hittable = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == true"), object: cancelStartButton)
+        return XCTWaiter.wait(for: [hittable], timeout: timeout) == .completed
+    }
+
     /// "Create your own pack" — opens the same order sheet as Settings.
     var createPackButton: XCUIElement {
         app.buttons["home.createPack"]

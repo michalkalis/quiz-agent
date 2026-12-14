@@ -2,18 +2,19 @@
 //  TimedExplanationsAtEndTests.swift
 //  HangsTests
 //
-//  #257 (founder 2026-12-10, beta 97): a Timed game does not explain each
-//  question as it goes; the explanations wait on the final screen, where every
-//  question of the round is a row that opens to its explanation and source.
-//  The Relaxed (untimed) game keeps its per-question explanation.
+//  #257 (founder 2026-12-10, beta 97): the final screen's rows carry each
+//  question's explanation and source. #260 (founder 2026-12-13): the result
+//  after each question shows them too, in every mode; only the reading aloud
+//  is for Voice on and Timed off.
 //
 
 import Clocks
 import Foundation
 @testable import Hangs
 import Testing
+import ViewInspector
 
-@Suite("#257 Timed game: explanations at the end, not after each question")
+@Suite("#257/#260 explanations on every result and on the final screen")
 @MainActor
 struct TimedExplanationsAtEndTests {
     private func makeRig(quick: Bool) -> (vm: QuizViewModel, network: MockNetworkService) {
@@ -49,18 +50,35 @@ struct TimedExplanationsAtEndTests {
         )
     }
 
-    /// WHY: the per-question result must not carry the explanation, its source or
-    /// any spoken explanation in a Timed game, and must be unchanged when untimed.
-    @Test("per-question result: no explanation or source, nothing spoken, only when timed", arguments: [true, false])
-    func resultExplainsOnlyWhenUntimed(timed: Bool) async {
+    /// WHY (#260, founder 2026-12-13): the explanation and its source are on every
+    /// result, whatever the Voice and Timed tiles say; only the reading aloud
+    /// depends on them (Voice on and Timed off).
+    @Test("per-question result: explanation and source always shown, read aloud only with Voice on and Timed off",
+          arguments: [(true, true), (true, false), (false, true), (false, false)])
+    func resultExplainsInEveryMode(voice: Bool, timed: Bool) async throws {
         let rig = makeRig(quick: timed)
+        rig.vm.settings.silentMode = !voice
         rig.network.mockResponse = response(.incorrect)
         await rig.vm.resubmitAnswer("Lyon")
         await pumpUntil({ rig.vm.quizState.isShowingResult }, "no result after the answer")
-        #expect(rig.vm.resultShowsExplanation == !timed)
-        #expect(rig.vm.readsExplanationOnResult == !timed)
-        if timed {
-            #expect(rig.network.synthesizedTexts.isEmpty, "a Timed game spoke something after the answer")
+        #expect(rig.vm.readsExplanationOnResult == (voice && !timed))
+        if !(voice && !timed) {
+            #expect(rig.network.synthesizedTexts.isEmpty, "the explanation was spoken outside Voice on + Timed off")
+        }
+        let view = ResultView(viewModel: rig.vm)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            #expect(throws: Never.self, "the explanation is missing from the result") {
+                try tree.find(viewWithAccessibilityIdentifier: "result.explanation")
+            }
+            #expect(throws: Never.self, "the source is missing from the result") {
+                try tree.find(viewWithAccessibilityIdentifier: "result.source")
+            }
+            if timed {
+                #expect(throws: (any Error).self, "Timed must not gain a control on the result") {
+                    try tree.find(viewWithAccessibilityIdentifier: "result.hearIt")
+                }
+            }
         }
         rig.vm.taskBag.cancelAll()
     }

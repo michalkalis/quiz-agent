@@ -131,17 +131,16 @@ struct QuickGameKidsTests {
 
     /// WHY: the adult quick game has no pause (founder 2026-11-29); kids on
     /// Timed play the same game.
-    @Test("a family round on Timed has no pause and no explanation")
+    @Test("a family round on Timed has no pause")
     func familyQuickHasNoPause() {
         let rig = makeRig(band: .kids7to9, silent: false)
         rig.vm.togglePause()
         #expect(!rig.vm.isPaused)
         #expect(!rig.vm.offersPause)
-        #expect(!rig.vm.resultShowsExplanation)
     }
 
     /// WHY: "Relaxed" with kids must stay exactly as before: no deadline,
-    /// the pause offered, the explanation shown, the think window unscaled.
+    /// the pause offered, the think window unscaled.
     @Test("a family round on Relaxed is unchanged")
     func familyRelaxedUnchanged() async {
         let silent = makeRig(band: .kids4to6, quick: false, silent: true, question: Question.previewMCQ)
@@ -153,7 +152,6 @@ struct QuickGameKidsTests {
 
         let voice = makeRig(band: .kids4to6, quick: false, silent: false)
         #expect(voice.vm.offersPause)
-        #expect(voice.vm.resultShowsExplanation)
         #expect(voice.vm.thinkWindowSeconds == 10, "Relaxed keeps the player's own think time")
         #expect(voice.vm.quickVoiceWindow(5) == 5)
     }

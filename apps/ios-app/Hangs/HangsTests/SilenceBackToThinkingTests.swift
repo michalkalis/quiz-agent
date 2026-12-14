@@ -304,11 +304,11 @@ struct SilenceBackToThinkingTests {
         #expect(network.capturedTextInputInput == "skip")
     }
 
-    /// WHY (decision 2): "next" while thinking means "I don't know" — the
-    /// player must still learn the answer, so the skip lands on a result that
-    /// shows it.
-    @Test("'next' while thinking reveals the correct answer")
-    func nextWhileThinkingRevealsAnswer() async throws {
+    /// WHY (decision 2, changed by #260, founder 2026-12-13): "next" while
+    /// thinking is a skip the player chose, so it goes straight to the next
+    /// question; no result screen holds them back.
+    @Test("'next' while thinking skips straight to the next question")
+    func nextWhileThinkingSkipsToNextQuestion() async throws {
         let (vm, _, network, _) = makeVM(clock: TestClock())
         network.mockTextInputResponse = QuizResponse(
             success: true,
@@ -329,12 +329,8 @@ struct SilenceBackToThinkingTests {
 
         await vm.voiceCommandCoordinator.handleCommandTranscript(CommandTranscript(text: "next", isFinal: true))
 
-        await pumpUntil({ vm.quizState.isShowingResult }, "'next' never reached a result")
+        await pumpUntilAdvanced({ vm.currentQuestion?.id == "q_002" }, "'next' never reached the next question")
         #expect(network.capturedTextInputInput == "skip")
-        #expect(vm.resultEvaluation?.result == .skipped)
-        let view = ResultView(viewModel: vm)
-        try await ViewHosting.host(view) {
-            #expect(throws: Never.self, "the skipped result hides the answer") { try view.inspect().find(text: "Uranus") }
-        }
+        #expect(!vm.quizState.isShowingResult, "a skip the player chose must not show a result")
     }
 }

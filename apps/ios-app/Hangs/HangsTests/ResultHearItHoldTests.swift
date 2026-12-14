@@ -84,7 +84,7 @@ struct ResultHearItHoldTests {
         rig.vm.readExplanationAloud("Four is two plus two.")
         rig.audio.holdsPlaybackUntilStopped = false
         await rig.audio.stopPlayback() // the verdict ends
-        await advance(clock, by: .seconds(Config.pauseAfterSpokenVerdict + 10))
+        await advance(clock, by: .seconds(10))
 
         #expect(rig.vm.quizState.isShowingResult, "the result moved on while its explanation was read")
         #expect(rig.vm.currentQuestion?.id == "q_001")

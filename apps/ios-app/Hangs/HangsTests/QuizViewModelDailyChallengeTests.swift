@@ -218,4 +218,32 @@ struct QuizViewModelDailyChallengeTests {
         #expect(content.score == 1)
         #expect(content.comparison == nil, "no crowd line before the server's")
     }
+
+    /// WHY (#260, founder 2026-12-13): a skip goes straight to the next
+    /// question in every mode, the daily challenge included; the skipped
+    /// question still counts as a miss in the round.
+    @Test("a skip in the daily challenge shows no result card and goes on")
+    func dailySkipShowsNoResult() async {
+        let (vm, _) = makeDailyViewModel()
+        vm.activeDaily = DailyRound(day: day, language: "sk")
+        vm.currentSession = Fixtures.makeQuizSession(maxQuestions: 5)
+        vm.currentQuestion = Fixtures.makeQuestion(id: "q_001")
+        vm.quizState = .processing
+        await vm.handleQuizResponse(answer(questionId: "q_001", result: .skipped, crowd: DailyChallengeFixtures.rare))
+        #expect(!vm.quizState.isShowingResult)
+        vm.taskBag.cancelAll()
+    }
+
+    /// WHY: the crowd strip lives on the result card of an answered question.
+    @Test("an answered daily question still shows its result card")
+    func dailyAnswerKeepsItsResult() async {
+        let (vm, _) = makeDailyViewModel()
+        vm.activeDaily = DailyRound(day: day, language: "sk")
+        vm.currentSession = Fixtures.makeQuizSession(maxQuestions: 5)
+        vm.currentQuestion = Fixtures.makeQuestion(id: "q_001")
+        vm.quizState = .processing
+        await vm.handleQuizResponse(answer(questionId: "q_001", result: .correct, crowd: DailyChallengeFixtures.rare))
+        #expect(vm.quizState.isShowingResult)
+        vm.taskBag.cancelAll()
+    }
 }

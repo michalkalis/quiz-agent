@@ -208,14 +208,11 @@ nonisolated enum Config {
     /// detector that keeps hearing noise as speech well before the cap.
     static let answerAfterSpeechLimit: TimeInterval = 5.0
 
-    /// #240.9 (founder 2026-11-18): the result moves on a short moment after
-    /// the spoken verdict ends, instead of a fixed 8 s from the moment the
-    /// result appears. #243.8: this is the "right after the verdict" preset.
-    static let pauseAfterSpokenVerdict = 3
-
-    /// #243.8: "right after the verdict" with no spoken verdict (read aloud
-    /// off, no audio): the time to read the result off the screen.
-    static let resultReadingPause = 5
+    /// #243.8: "right after the verdict" with nothing spoken (Voice off, read
+    /// aloud off, no audio): the time to read the result off the screen.
+    /// #260 (founder 2026-12-13): 3 s, was 5. When the app does speak, the
+    /// result moves on the moment the speech ends (no pause after it).
+    static let resultReadingPause = 3
 
     /// #240.9: the longest the result waits for its spoken verdict (a slow
     /// download included) before the countdown starts anyway, so the result

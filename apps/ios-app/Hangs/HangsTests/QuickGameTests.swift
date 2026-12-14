@@ -148,12 +148,32 @@ struct QuickGameTests {
         #expect(rig.vm.quickSkipNote == nil)
     }
 
-    @Test("with the mode off a skip still lands on the result screen, as before")
-    func defaultSkipKeepsTheResultScreen() async {
-        let rig = Rig(quick: false)
+    /// WHY (#260, founder 2026-12-13): the player chose to leave the question,
+    /// so no result screen interrupts the next one in ANY mode; the request
+    /// still goes out (quota, stats, recap row) and only Timed keeps the note.
+    @Test("an explicit skip never shows a result screen, in Voice on/off and Timed on/off",
+          arguments: [(true, true), (true, false), (false, true), (false, false)])
+    func explicitSkipNeverShowsAResult(voice: Bool, timed: Bool) async {
+        let rig = Rig(quick: timed)
+        rig.vm.settings.silentMode = !voice
         await rig.vm.skipQuestion()
-        #expect(rig.vm.quizState.isShowingResult)
-        #expect(rig.vm.quickSkipNote == nil)
+        await rig.waitUntil { rig.vm.quizState == .askingQuestion && rig.vm.currentQuestion?.id == "q_next" }
+        #expect(rig.vm.currentQuestion?.id == "q_next")
+        #expect(!rig.states.seen.contains { $0.isShowingResult }, "the player skipped; a result would hold them back")
+        #expect(rig.network.submitTextInputCallCount == 1, "the skip must still be counted by the server")
+        #expect(rig.vm.recapEntries.last?.wasSkipped == true, "the recap must still list it as skipped")
+        #expect(rig.vm.quickSkipNote == (timed ? "1989" : nil), "only Timed shows the small note")
+    }
+
+    /// WHY: the Skip voice command and the no-answer sheet reach the same
+    /// `submitSkip`, so they must be as result-free as the button.
+    @Test("a skip through submitSkip (voice command, no-answer sheet) shows no result either", arguments: [false, true])
+    func submitSkipShowsNoResult(timed: Bool) async {
+        let rig = Rig(quick: timed)
+        await rig.vm.submitSkip()
+        await rig.waitUntil { rig.vm.quizState == .askingQuestion && rig.vm.currentQuestion?.id == "q_next" }
+        #expect(rig.vm.currentQuestion?.id == "q_next")
+        #expect(!rig.states.seen.contains { $0.isShowingResult })
     }
 
     @Test("an answered question still shows its result in the quick quiz")

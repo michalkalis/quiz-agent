@@ -75,7 +75,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-20 | `RSPaywallTests.testRS20…` | Restore with nothing → `paywall.nothingToRestore` |
 | RS-21 | `RSPaywallTests.testRS21…` | purchase → success branch, no `paywall.purchaseError` |
 | RS-24 | `RSPackTests.testRS24…` (+ unit `PackProgressTests`) | alert buttons matched by label (system alert) |
-| RS-25 | `RSDailyChallengeTests.testRS25…` (+ unit `QuizViewModelDailyChallengeTests`) | scripted mock challenge (`DailyChallengeFixtures`), questions skipped |
+| RS-25 | `RSDailyChallengeTests.testRS25…` (+ unit `QuizViewModelDailyChallengeTests`) | scripted mock challenge (`DailyChallengeFixtures`), questions 2 and 3 skipped (no result), the others typed |
 | RS-26 | `RSAppConfigTests.testRS26…` (+ unit `AppConfigStoreTests`) | DEBUG seed, no backend |
 | RS-27 | `RSAppConfigTests.testRS27…` (+ unit `AppConfigStoreTests`) | DEBUG seed; the store link itself is not opened |
 | RS-28 | `RSRoomTests.testRS28…` (+ unit `RoomViewModelTests`) | scripted mock room (`MockRoomService`), DEBUG seed |
@@ -715,15 +715,16 @@ App alive.
 **Type:** XCUITest (`RSDailyChallengeTests`). #205 (daily challenge: player vs the crowd).
 
 **Hypothesis:** The daily challenge plays through the ordinary quiz screens,
-shows the crowd strip only on the answers the server sent one for, ends on
+shows the crowd strip on answered questions (a skipped one goes straight on, #260), ends on
 its own round end (Share icon, Next quiz + Home, never Play Again), and back on Home the day
 shows as played instead of being offered again.
 
 **Steps:** launch with `--ui-test-daily-home` (server switch on, a scripted
-five-question challenge on the mocks); tap `home.daily.play`; skip each of
-the five questions and continue from each result; tap `daily.home`.
+five-question challenge on the mocks); tap `home.daily.play`; type an
+answer on questions 1, 4 and 5 and continue from each result; skip 2 and 3
+(no result screen); tap `daily.home`.
 
-**Asserts:** `result.crowd` present on results 3 and 4, absent on 1, 2 and 5;
+**Asserts:** `result.crowd` present on the results of 1, 4 and 5, none after the skips;
 `daily.end`, `daily.tiles`, `daily.share` and `daily.nextQuiz` present, `completion.playAgain`
 absent; back Home `home.daily.open` present and `home.daily.play` gone. App
 alive.

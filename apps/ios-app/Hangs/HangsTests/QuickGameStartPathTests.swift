@@ -110,7 +110,7 @@ struct QuickGameStartPathTests {
         )
         await pumpUntil({ vm.answerWindowRemaining == vm.timedThinkingSeconds }, "no countdown")
         await clock.advance(by: .seconds(vm.timedThinkingSeconds))
-        await pumpUntil({ vm.quickSkipNote != nil }, "the time ran out without moving on")
+        await pumpUntil({ vm.quizState.isShowingResult }, "the time ran out without a result (#260)")
         #expect(network.capturedTextInputInput == "skip", "the server records a skip, a miss on its marks")
         #expect(vm.localDailyMarks == [false], "the end screen's marks before the server summary")
         #expect(vm.activeDaily != nil, "the round lost its daily end")

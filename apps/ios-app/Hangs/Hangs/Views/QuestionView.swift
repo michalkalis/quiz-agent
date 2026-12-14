@@ -125,7 +125,6 @@ struct QuestionView: View {
                             if let note = viewModel.quickSkipNote {
                                 QuickSkipNote(
                                     correctAnswer: note,
-                                    timedOut: viewModel.quickNoteTimedOut,
                                     onDismiss: viewModel.dismissQuickNote
                                 )
                                 .padding(.top, Metrics.quickNoteTop)

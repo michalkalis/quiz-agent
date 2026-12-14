@@ -3,12 +3,13 @@
 //  Hangs
 //
 //  #224.8 — "Quick quiz" (canvas D2 + D4). With the setting on, a skipped
-//  question lands straight on the next one: no result screen, no explanation,
-//  just a short note of the right answer. The skip request itself is the
-//  unchanged one (quota, stats and the recap row are written in
-//  `handleQuizResponse`); only what the player sees after it differs, and the
-//  state moves through the same `.skipping` → `.askingQuestion` transition the
-//  deferred-reveal flow already uses. Answered questions still show results.
+//  question lands straight on the next one with a short note of the right
+//  answer. #260 (founder 2026-12-13): every explicit skip now lands straight
+//  on the next question in every mode; only the quick game keeps the note.
+//  The skip request itself is the unchanged one (quota, stats and the recap
+//  row are written in `handleQuizResponse`); only what the player sees after
+//  it differs, and the state moves through the same `.skipping` →
+//  `.askingQuestion` transition the deferred-reveal flow already uses.
 //
 //  #253.1 (founder 2026-11-29/30): the quick game has a hard deadline and no
 //  pause. By voice, the think window and the answer window are the time: an
@@ -16,9 +17,9 @@
 //  "Think more." and no Again / Skip sheet. In a silent quiz the question has
 //  the chosen time (founder 2026-12-10; first 5 s multiple choice, 15 s typed)
 //  from its first frame; a typed answer that is not sent yet goes out when the
-//  time runs out. A question whose
-//  time ran out is the same skip request, counted as a wrong answer, with the
-//  right answer in the note.
+//  time runs out. A question whose time ran out is the same skip request,
+//  counted as a wrong answer; #260 (founder 2026-12-13): it shows the normal
+//  result screen, as an answered question does.
 //
 
 import Foundation
@@ -72,22 +73,10 @@ extension QuizViewModel {
         return adultSeconds * Self.quickTimeScale(for: sessionFamilyBand)
     }
 
-    /// Whether this evaluation is a skip the quick quiz answers with the note.
-    func quickGameSkips(_ evaluation: Evaluation) -> Bool {
-        isQuickGame && evaluation.result == .skipped
-    }
-
-    /// #252 (founder 2026-11-27): "Quick game" shows only whether the answer
-    /// was right; "With explanations" adds the explanation and its source.
-    var resultShowsExplanation: Bool {
-        !isQuickGame
-    }
-
-    func showQuickSkipNote(_ correctAnswer: String, timedOut: Bool = false) {
+    func showQuickSkipNote(_ correctAnswer: String) {
         let answer = correctAnswer.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !answer.isEmpty else { return }
         quickSkipNote = answer
-        quickNoteTimedOut = timedOut
         taskBag.add(Task { [weak self] in
             guard let self else { return }
             try? await clock.sleep(for: Self.quickSkipNoteDuration)

@@ -12,15 +12,27 @@ Dlaždica „Hlasom“ = hra nie je tichá. Dlaždica „Na čas“ = rýchla hr
 | Otázka | číta sa | číta sa | len text | len text |
 | Čas | bez odpočtu, mikrofón po čase na premýšľanie (10 s) | čiara času (5/10/20/30 s) | bez limitu | čiara času |
 | Potvrdenie odpovede | po hlasovej odpovedi | po hlasovej odpovedi | nie | nie |
-| Výsledok | s vysvetlením a zdrojom, vysvetlenie nahlas | bez vysvetlenia, len verdikt nahlas | s vysvetlením, ticho | bez vysvetlenia, ticho |
-| Ďalšia otázka | 3 s po dočítaní | 3 s po verdikte | 5 s | 5 s |
+| Výsledok | s vysvetlením a zdrojom, vysvetlenie nahlas | s vysvetlením a zdrojom, nahlas len verdikt | s vysvetlením a zdrojom, ticho | s vysvetlením a zdrojom, ticho |
+| Ďalšia otázka | hneď po dočítaní vysvetlenia | hneď po verdikte | 3 s | 3 s |
+| Čas vyprší | – | výsledok ako pri zlej odpovedi | – | výsledok ako pri zlej odpovedi |
+| Tlačidlo Preskočiť | rovno ďalšia otázka | rovno ďalšia otázka + 4 s poznámka so správnou odpoveďou | rovno ďalšia otázka | rovno ďalšia otázka + 4 s poznámka |
+
+(Stav po #260.5; nastavenie „Automatický posun“: predvolené „Hneď po verdikte“ znamená správanie z tabuľky, 8 s a 15 s sa počítajú od konca hovoreného, „čakať na ďalšiu“ ostáva.)
 
 Hra spolu má vlastné nastavenia a dlaždice sa na ňu nevzťahujú.
 
 ## Časti
 
-### 260.1 Vysvetlenie v hre na čas — bez zmeny
-Rýchla hra vysvetlenie neukazuje ani nečíta (`resultShowsExplanation`, `readsExplanationOnResult`). Testeri mali build pred #257 — Úvod ako nastavenie hry. Otvorené u foundera: nechať bez vysvetlenia, alebo jedna krátka veta.
+### 260.1 Vysvetlenie v hre na čas — rozhodnuté v 260.5
+(Pôvodne: rýchla hra vysvetlenie neukazuje ani nečíta (`resultShowsExplanation`, `readsExplanationOnResult`). Testeri mali build pred #257 — Úvod ako nastavenie hry. Rozhodnutie foundera 2026-12-13: ukazuje sa vždy, číta sa len pri Hlasom zap. a Na čas vyp.)
+
+### 260.5 Výsledok a preskočenie (PR `feat/260-result-flow`, rozhodnutia foundera 2026-12-13, len hra sama)
+- Vysvetlenie a zdroj sú na výsledku v každom režime vrátane Na čas. Nahlas sa vysvetlenie číta len pri Hlasom zap. a Na čas vyp.; v Na čas pribudla len viditeľnosť, nie nový ovládací prvok (tlačidlo „Vypočuť“ tam ostáva skryté).
+- Keď appka hovorí (Hlasom zap., čítanie nevypnuté), ďalšia otázka ide hneď po konci hovoreného verdiktu (a pri Na čas vyp. aj vysvetlenia), bez pauzy. Keď sa nič nehovorí, výsledok ostane 3 s (bolo 5) a posunie sa sám; ťuknutie na Ďalej ide skôr, dotyk výsledok drží ako doteraz.
+- Čas vyprší bez odpovede (Hlasom zap. aj vyp.): normálny výsledok ako pri zlej odpovedi (správna odpoveď, vysvetlenie, zdroj; riadok „tvoja odpoveď“ sa vynechá), namiesto 4 s poznámky. Počíta sa ako nesprávna.
+- Preskočenie tlačidlom, hlasovým povelom alebo na hárku bez odpovede nikdy neukáže výsledok, v žiadnom režime; počíta sa ako doteraz (skóre, štatistika, prehľad). 4 s poznámka so správnou odpoveďou ostáva len pri Na čas zap.
+- Denná výzva nemá výnimku (rozhodnutie foundera 2026-12-13): preskočenie v nej ide rovno na ďalšiu otázku bez výsledku, ako inde; preskočená otázka ostáva v zozname na konci a počíta sa ako nesprávna. Pruh davu („Nikto iný to nevedel.“) sa ukazuje len na výsledku zodpovedanej otázky (RS-25). „Ukáž odpovede na konci“ ostáva bez výsledku po každej otázke; v ňom už po vypršaní času nepribudne poznámka so správnou odpoveďou.
+- Texty: nová ani zmenená žiadna; zrušený nepoužívaný reťazec „Čas vypršal, správne: …“.
 
 ### 260.2 Potvrdenie odpovede: 1 s, bez odpočtu, zhovievavejšie „znova“
 Rozhodnutie foundera: po prečítaní odpovede čakať najviac 1 s, odpočet v tlačidle nezobrazovať, „znova“ rozpoznať aj pri nepresnom znení; vo všetkých režimoch.

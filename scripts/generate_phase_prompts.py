@@ -11,20 +11,43 @@ The texts live in `PHASE_PROMPTS` below and MUST match
 `apps/ios-app/Hangs/Hangs/Utilities/PhasePrompt.swift` (a unit test there
 checks that every case has a bundled file per language).
 
-One short line still reads back unsure (sk "Odpovedaj." as Polish in
-Whisper's language guess) and waits for the founder's ear on device (#243.3).
+#263.4c (beta 2026-12-14): the first set was made with its own model and
+per-prompt voice settings, so it sounded like another voice and level than
+the question. Now every prompt is synthesized exactly like question audio:
+the language's `TTS_LANGUAGE_STYLES` style (model, voice, language code) and
+the backend's `boost_volume`, NO per-prompt overrides (none are needed: no
+prompt is pronounced differently from how its text reads).
 
-Usage (repo root; reads the ElevenLabs key from the root .env like the app):
-    cd apps/quiz-agent && uv run --no-sync python ../../scripts/generate_phase_prompts.py
+Loudness: each language's reference is the mean integrated loudness (LUFS,
+ffmpeg ebur128) of REF_COUNT question clips made by the same path. Single words
+differ in peak-to-loudness ratio, so each prompt gets one plain gain (ffmpeg
+`volume`, no limiter or compressor) to land on that reference, and is measured
+again. Gains that would clip are reported, never hidden. A table is printed.
+
+Every clip is requested ONCE (raw provider audio is kept in the work dir, so
+re-running the loudness step costs nothing). Each clip is transcribed once with
+the language given, as a check only (never kept or retried on a miss); a
+mismatch or a duration far from the old clip is listed as suspicious.
+
+Usage (repo root; ElevenLabs/OpenAI keys come from the root .env like the app,
+or from the main checkout's .env when run in a worktree). Python 3.13 with
+audioop-lts (pydub), ffmpeg on PATH:
+    cd apps/quiz-agent && uv run --no-sync python ../../scripts/generate_phase_prompts.py --force
     ... --only sk          # one language
     ... --key answer       # one prompt
-    ... --force            # regenerate files that already exist
+    ... --force            # overwrite bundled files that already exist
+    ... --refresh          # request fresh raw takes (paid; default reuses --work)
+    ... --work DIR         # keep raw takes here (default $TMPDIR/phase-prompt-work)
 """
 
 import argparse
 import asyncio
+import io
+import json
 import os
 import re
+import statistics
+import subprocess
 import sys
 import unicodedata
 from pathlib import Path
@@ -113,122 +136,249 @@ PHASE_PROMPTS: dict[str, dict[str, str]] = {
     },
 }
 
-
-MAX_TAKES = 8
-
-# Founder 2026-11-24 picked these by ear: the think lines calmer and steadier
-# (B), the answer line a little slower (C). Flash, language code as in the app.
-# Ukrainian keeps the app's v3 settings (no native ear yet).
-CALM = {"speed": 1.0, "stability": 0.85, "similarity_boost": 0.75}
-SLOWER = {"speed": 0.95, "stability": 0.6, "similarity_boost": 0.8}
-VOICE_SETTINGS = {
-    "think": CALM,
-    "think-5": CALM,
-    "think-10": CALM,
-    "think-20": CALM,
-    "think-30": CALM,
-    "no-answer-offer": CALM,
-    "no-answer-offer-short": CALM,
-    "answer": SLOWER,
-    "say-next": CALM,
-    "tip-confirm": CALM,
-    "tip-confirm-short": CALM,
-    "tip-answer-early": CALM,
-}
+REF_COUNT = 5
 
 
 def _words(text: str) -> str:
     return re.sub(r"[^\w]+", " ", unicodedata.normalize("NFC", text.lower())).strip()
 
 
+TOLERANCE_LU = 1.5  # task limit: each prompt within this of the question reference
+OLD_DURATION_OUTLIER = 0.40  # new clip length vs the old one: flag beyond +-40 %
+
+# Reference "questions": the first REF_COUNT website sample questions per
+# language (apps/website/src/topics/questions.<lang>.json). Ukrainian has no
+# sample file, so these are written here. Reference only, never shipped.
+UK_REFERENCE_QUESTIONS = [
+    "Яка річка протікає через Київ?",
+    "Який хімічний елемент має символ Au?",
+    "У якому місті розташований Хрещатик?",
+    "Скільки хвилин триває футбольний матч без додаткового часу?",
+    "Хто написав поему «Кобзар»?",
+]
+
+
+def _load_env() -> None:
+    """Root .env like the app; in a worktree fall back to the main checkout's."""
+    from dotenv import load_dotenv
+
+    load_dotenv(REPO_ROOT / ".env")
+    common = subprocess.run(
+        ["git", "rev-parse", "--git-common-dir"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    ).stdout.strip()
+    if common:
+        load_dotenv((REPO_ROOT / common).resolve().parent / ".env")
+
+
+def reference_questions(language: str) -> list[str]:
+    if language == "uk":
+        return UK_REFERENCE_QUESTIONS[:REF_COUNT]
+    data = json.loads(
+        (REPO_ROOT / f"apps/website/src/topics/questions.{language}.json").read_text()
+    )
+    texts: list[str] = []
+    for topic in data.values():  # one per topic: variety, short enough to read
+        if topic and len(topic[0]["q"]) < 200:
+            texts.append(topic[0]["q"])
+    return texts[:REF_COUNT]
+
+
+def measure(audio: bytes) -> tuple[float, float]:
+    """(integrated LUFS, sample peak dBFS) of an mp3, by ffmpeg ebur128."""
+    out = subprocess.run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-nostats",
+            "-i",
+            "pipe:0",
+            "-af",
+            "ebur128=peak=sample",
+            "-f",
+            "null",
+            "-",
+        ],
+        input=audio,
+        capture_output=True,
+        check=True,
+    ).stderr.decode()
+    summary = out[out.rindex("Summary:") :]
+    lufs = float(re.search(r"I:\s+(-?[\d.]+|-inf)\s+LUFS", summary).group(1))
+    peak = float(re.search(r"Peak:\s+(-?[\d.]+|-inf)\s+dBFS", summary).group(1))
+    return lufs, peak
+
+
+def duration(audio: bytes) -> float:
+    from pydub import AudioSegment
+
+    return len(AudioSegment.from_file(io.BytesIO(audio), format="mp3")) / 1000
+
+
+def apply_gain(audio: bytes, gain_db: float) -> bytes:
+    """One plain gain, no limiter or compressor, same 64k mp3 as the backend."""
+    return subprocess.run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-i",
+            "pipe:0",
+            "-af",
+            f"volume={gain_db:.2f}dB",
+            "-b:a",
+            "64k",
+            "-f",
+            "mp3",
+            "pipe:1",
+        ],
+        input=audio,
+        capture_output=True,
+        check=True,
+    ).stdout
+
+
+class Voice:
+    """Question-audio synthesis: the backend's own path, one request per clip."""
+
+    def __init__(self, work: Path):
+        from app.tts.service import TTSService, boost_volume
+
+        self.service = TTSService(cache_dir=str(work / "tts-cache"))
+        self.boost = boost_volume
+        self.requests = 0
+
+    async def raw(self, text: str, language: str, path: Path, force: bool) -> bytes:
+        if path.exists() and not force:
+            return path.read_bytes()
+        style = self.service.style_for(language)
+        provider = self.service.provider  # the primary only, never the failover
+        audio = await provider.synthesize(
+            text, self.service._primary_voice(style), style
+        )
+        self.requests += 1
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(audio)
+        return audio
+
+    def boosted(self, raw: bytes) -> bytes:
+        """The backend's `boost_volume`; proves it ran (it fails open on error)."""
+        out = self.boost(raw)
+        if out == raw:
+            raise RuntimeError(
+                "boost_volume returned its input: Python 3.13 without audioop-lts?"
+            )
+        return out
+
+
 async def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", help="one language (sk, cs, en, uk)")
     parser.add_argument("--key", help="one prompt key (e.g. no-answer-offer)")
-    parser.add_argument("--force", action="store_true")
     parser.add_argument(
-        "--keep-unverified",
+        "--force",
         action="store_true",
-        help="keep the last take when none reads back exactly (only after a human listened)",
+        help="overwrite bundled files that already exist",
+    )
+    parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help="request the raw takes again (paid); default reuses --work",
+    )
+    parser.add_argument(
+        "--work", default=os.environ.get("TMPDIR", "/tmp") + "/phase-prompt-work"
     )
     args = parser.parse_args()
+    work = Path(args.work)
 
-    from dotenv import load_dotenv
-
-    load_dotenv(REPO_ROOT / ".env")
+    _load_env()
     sys.path.insert(0, str(REPO_ROOT / "apps/quiz-agent"))
-    from app.tts.service import TTSService
     from quiz_shared.llm import factory
 
     stt = factory.openai_client(direct=True)
-
-    service = TTSService(
-        cache_dir=os.environ.get("TMPDIR", "/tmp") + "/phase-prompt-cache"
-    )
-    if service.provider.name != "elevenlabs":
-        print(f"✗ primary TTS is {service.provider.name}, not ElevenLabs")
+    voice = Voice(work)
+    if voice.service.provider.name != "elevenlabs":
+        print(f"x primary TTS is {voice.service.provider.name}, not ElevenLabs")
         return 1
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    failures = 0
-    for key, texts in PHASE_PROMPTS.items():
-        for language, text in texts.items():
-            if args.only and language != args.only:
-                continue
+
+    rows, suspicious = [], []
+    for language in ("sk", "cs", "en", "uk"):
+        if args.only and language != args.only:
+            continue
+        refs = []
+        for i, text in enumerate(reference_questions(language)):
+            raw = await voice.raw(
+                text, language, work / "ref" / f"{language}-{i}.raw.mp3", args.refresh
+            )
+            boosted = voice.boosted(raw)
+            (work / "ref" / f"{language}-{i}.mp3").write_bytes(boosted)
+            refs.append(measure(boosted)[0])
+        reference = statistics.mean(refs)
+        print(
+            f"{language}: question reference {reference:.1f} LUFS "
+            f"(clips {', '.join(f'{r:.1f}' for r in refs)})"
+        )
+
+        for key, texts in PHASE_PROMPTS.items():
             if args.key and key != args.key:
                 continue
+            text = texts[language]
             path = OUTPUT_DIR / f"{key}.{language}.mp3"
-            if path.exists() and not args.force:
+            old = path.read_bytes() if path.exists() else None
+            if old is not None and not args.force:
                 continue
-            # The primary only, never the failover: the backup voice must not
-            # ship in the bundle. A bare word can come out in the wrong
-            # language (memory: TTS sk/cs pronunciation), so each take is
-            # transcribed with the language given and the first that reads
-            # back exactly is kept. Never checked by playing it out loud.
-            style = service.style_for(language)
-            settings = VOICE_SETTINGS.get(key) if language != "uk" else None
-            base_payload = service.provider.payload_for
+            try:
+                raw = await voice.raw(
+                    text, language, work / "raw" / f"{key}.{language}.mp3", args.refresh
+                )
+            except Exception as error:  # noqa: BLE001 - report every miss, then fail
+                print(f"x {path.name}: {error}")
+                return 1
+            boosted = voice.boosted(raw)
+            before, _ = measure(boosted)
+            gain = reference - before
+            final = apply_gain(boosted, gain)
+            after, after_peak = measure(final)
+            heard = stt.audio.transcriptions.create(
+                model="gpt-4o-transcribe", file=("take.mp3", final), language=language
+            ).text
+            new_len, old_len = duration(final), (duration(old) if old else None)
+            notes = []
+            if _words(heard) != _words(text):
+                notes.append(f"heard {heard!r}")
+            if old_len and abs(new_len / old_len - 1) > OLD_DURATION_OUTLIER:
+                notes.append(f"length {new_len:.1f}s vs old {old_len:.1f}s")
+            if abs(after - reference) > TOLERANCE_LU:
+                notes.append(f"{after - reference:+.1f} LU off")
+            if notes:
+                suspicious.append(f"{path.name}: " + "; ".join(notes))
+            if old is not None:
+                old_dir = work / "old"
+                old_dir.mkdir(parents=True, exist_ok=True)
+                (old_dir / path.name).write_bytes(old)
+            path.write_bytes(final)
+            old_lufs = measure(old)[0] if old else float("nan")
+            rows.append(
+                (language, key, old_lufs, before, gain, after, after_peak, new_len)
+            )
 
-            def payload_for(text, style=None, settings=settings, base=base_payload):
-                payload = base(text, style)
-                if settings:
-                    payload["voice_settings"] = dict(settings)
-                return payload
-
-            service.provider.payload_for = payload_for
-            kept = None
-            audio = None
-            for take in range(MAX_TAKES):
-                try:
-                    audio = await service._synthesize_with(
-                        service.provider,
-                        text,
-                        service._primary_voice(style),
-                        False,
-                        style=style,
-                    )
-                except Exception as error:  # noqa: BLE001 — report every miss, then fail
-                    print(f"✗ {path.name}: {error}")
-                    break
-                heard = stt.audio.transcriptions.create(
-                    model="gpt-4o-transcribe",
-                    file=("take.mp3", audio),
-                    language=language,
-                ).text
-                print(f"  {path.name} take {take + 1}: heard {heard!r}")
-                if _words(heard) == _words(text):
-                    kept = audio
-                    break
-            service.provider.payload_for = base_payload
-            if kept is None and args.keep_unverified and audio is not None:
-                print(f"! {path.name}: kept the last take unverified")
-                kept = audio
-            if kept is None:
-                print(f"✗ {path.name}: no take read back as {text!r}")
-                failures += 1
-                continue
-            path.write_bytes(kept)
-            print(f"✓ {path.name} ({len(kept)} bytes)")
-    return 1 if failures else 0
+    print(
+        f"\n{'lang':4} {'prompt':22} {'old':>6} {'raw+boost':>9} {'gain':>6} {'final':>6} {'peak':>6} {'sec':>5}  (LUFS)"
+    )
+    for language, key, old_l, before, gain, after, peak, seconds in rows:
+        print(
+            f"{language:4} {key:22} {old_l:6.1f} {before:9.1f} {gain:+6.1f} {after:6.1f} {peak:6.1f} {seconds:5.1f}"
+        )
+    print(f"\nElevenLabs requests: {voice.requests}; clips written: {len(rows)}")
+    print("Suspicious:" if suspicious else "Suspicious: none")
+    for line in suspicious:
+        print("  " + line)
+    return 0
 
 
 if __name__ == "__main__":

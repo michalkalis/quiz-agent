@@ -73,8 +73,9 @@ def test_default_config_is_the_founders_decision():
         "language_code": "cs",
         "voice": JOSEF,
     }
-    # Ukrainian keeps the v3 reading a native speaker chose (#231).
-    assert "uk" not in styles
+    # Ukrainian keeps the v3 reading a native speaker chose (#231) and only
+    # names its language.
+    assert styles["uk"] == {"language_code": "uk"}
 
 
 def test_slovak_and_czech_requests_name_their_language_and_send_no_speed():
@@ -104,15 +105,43 @@ def test_flash_rollback_still_sends_its_speed():
     assert payload["voice_settings"] == {"speed": 1.1}
 
 
-def test_ukrainian_request_is_unchanged():
+def test_ukrainian_is_always_requested_as_ukrainian_never_guessed_as_russian():
+    """Beta 2026-12-14: v3 guessed the language of a short Cyrillic answer (a
+    name, one word) and read it back in Russian. Every Ukrainian request must
+    carry `language_code: uk`; model and stability stay what a native speaker
+    chose (#231), nothing else changes."""
     provider = ElevenLabsTTSProvider(model="eleven_v4_turbo")
     svc, _ = _service()
-    assert svc.style_for("uk") is None
-    assert provider.payload_for("Яка столиця?", svc.style_for("uk")) == {
-        "text": "Яка столиця?",
-        "model_id": "eleven_v3",
-        "voice_settings": {"stability": 1.0},
-    }
+    for text in ("Яка столиця?", "Київ", "Так"):
+        assert provider.payload_for(text, svc.style_for("uk")) == {
+            "text": text,
+            "model_id": "eleven_v3",
+            "voice_settings": {"stability": 1.0},
+            "language_code": "uk",
+        }
+
+
+@pytest.mark.asyncio
+async def test_ukrainian_session_speech_reaches_the_provider_with_uk_style():
+    svc, primary = _service()
+    await svc.synthesize("Київ", language="uk")
+    assert primary.calls[0][2].language_code == "uk"
+    assert primary.calls[0][2].model is None  # model/voice not changed
+    assert primary.calls[0][1] == GEORGE
+
+
+def test_ukrainian_language_hint_keeps_cached_clips_valid():
+    """The hint does not change how a clip sounds, so the cache key (Cyrillic
+    and Latin text) stays what it was and nothing is paid for twice."""
+    provider = ElevenLabsTTSProvider(model="eleven_v4_turbo")
+    svc, primary = _service()
+    uk = svc.style_for("uk")
+    old = json.dumps(
+        {"model_id": "eleven_v3", "voice_settings": {"stability": 1.0}},
+        sort_keys=True,
+    )
+    assert provider.cache_variant("Київ", uk) == old
+    assert svc._cache_voice(primary, GEORGE, uk, "Boeing") == GEORGE
 
 
 def test_cache_key_changes_with_model_and_speed_but_not_for_unstyled_speech():

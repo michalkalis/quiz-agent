@@ -18,18 +18,10 @@ nonisolated extension ComponentSample {
             ComponentSample("voiceButton.listening") { voiceRows(.listening) }, // renders LivingVoiceButton
             ComponentSample("voiceButton.recognized") { voiceRows(.recognized) }, // renders LivingVoiceButton
             ComponentSample("voiceButton.disabled") { voiceRows(.disabled) }, // renders LivingVoiceButton
-            ComponentSample("voiceButton.busy") { busyRow }, // renders LivingVoiceButton
+            // No `voiceButton.busy` sample: its system spinner frame is not reproducible across
+            // machines (the CI runner drew it differently). The busy state is asserted in
+            // AnswerRecordingLookTests (spinner in the button, same size as idle).
         ]
-    }
-
-    /// #263: Answer while the app grades the answer (spinner, no word) beside a normal Next.
-    private static var busyRow: some View {
-        HStack(spacing: 8) {
-            LivingVoiceButton(title: "Answer", role: .primary, hue: .green, state: .disabled, forceStill: true, busyLabel: "Processing…") {}
-            LivingVoiceButton(title: "Next (skip question)", role: .secondary, hue: .blue, state: .disabled, forceStill: true) {}
-                .fixedSize(horizontal: true, vertical: false)
-        }
-        .padding(16)
     }
 
     private static func voiceRows(_ state: LivingVoiceButtonState) -> some View {

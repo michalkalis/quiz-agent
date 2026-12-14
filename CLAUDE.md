@@ -34,6 +34,8 @@ Stack-specific commands (iOS build / test / schemes, Fly.io deploy) live in the 
 
 **Founder decisions go on a decision page, not in chat (founder, 2026-11-21).** When a session needs the founder's product/UX judgment, has any question about the product or a change to it, has variants or screenshots to show, or has two or more questions, run `/decide` (the skill holds the how). The chat reply is then ≤ 3 lines. Not for everything: one quick question with no visual, UX or product weight stays an in-session prompt, and a session with nothing to decide or look at ends with the normal short reply.
 
+**Every page for the founder is commentable (founder, 2026-12-14).** Both templates (`md2report.py`, `decision_page.py`) let the founder comment on any block, on any selected text, and in a field right under the summary; the comments come back in the pasted block as `Komentáre:` lines, each quoting what it refers to. So: open every page with a short summary, build pages only through the two templates (a hand-written page loses commenting; extend `scripts/page_comments.py` if a block type is missing), and treat each comment as an instruction: act on it or answer it, never re-ask.
+
 **Length caps (fail loud, don't silently exceed):**
 - Issue plans `docs/issues/issue-NN-*.md` — ≤ ~300 lines; link research/artifacts instead of inlining them.
 - Handoffs — ≤ ~80 lines.

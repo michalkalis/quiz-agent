@@ -8,8 +8,9 @@
 Usage:
     uv run scripts/decision_page.py spec.json [--session NAME] [--out FILE] [--no-open]
 
-The founder reads the page, clicks options, presses "Skopírovať odpovede" and
-pastes the block back into the session. The agent writes ONLY the spec; layout,
+The founder reads the page, clicks options, comments on any block or selected
+text (scripts/page_comments.py), presses "Skopírovať odpovede" and pastes the
+block back into the session. The agent writes ONLY the spec; layout,
 styling and the copy-back logic come from this template (see /decide).
 
 Spec (every text field accepts markdown; only `title` and `questions` are required):
@@ -60,6 +61,7 @@ import unicodedata
 from pathlib import Path
 
 import markdown
+from page_comments import COMMENTS_CSS, COMMENTS_JS
 
 CSS = """
 :root{color-scheme:dark;--bg:#12141a;--panel:#1a1d26;--border:#2a2e3b;--fg:#d6dae3;
@@ -154,17 +156,29 @@ function answers() {
     if (note) lines.push('   poznámka: ' + note);
   });
   if (st.overall) lines.push('Celkovo: ' + st.overall);
+  const cm = PageComments.lines();
+  if (cm.length) lines.push('Komentáre:', ...cm);
   return lines.join('\\n');
 }
 function refresh() {
   const st = state();
   localStorage.setItem(KEY, JSON.stringify(st));
   const n = S.questions.filter(q => st['q:' + q.id] || st['n:' + q.id]).length;
-  document.getElementById('progress').textContent = 'Zodpovedané ' + n + ' z ' + S.questions.length;
+  const cm = PageComments.lines().length;
+  document.getElementById('progress').textContent = 'Zodpovedané ' + n + ' z ' + S.questions.length +
+    (cm ? ' · komentáre: ' + cm : '');
   document.getElementById('out').value = answers();
 }
 form.addEventListener('input', refresh);
-refresh();
+PageComments.init({
+  key: KEY + ':cm',
+  blocks: '.box li, section.sec > h2, section.sec summary, section.sec .body p, section.sec .body li, ' +
+    'section.sec .body pre, section.sec tbody tr, .q .ctx p, .opt',
+  inside: '.box li, .opt',
+  pinned: {label: 'Súhrn', placeholder: 'Tvoje vyjadrenie k súhrnu (voliteľné)',
+    place: box => document.querySelector('.summary').after(box)},
+  onChange: refresh,
+});
 document.getElementById('copy').addEventListener('click', async e => {
   const out = document.getElementById('out');
   out.style.display = 'block';
@@ -186,7 +200,7 @@ zoom.addEventListener('click', () => { zoom.style.display = 'none'; });
 PAGE = """<!doctype html>
 <html lang="sk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{session} · {title}</title><style>{css}</style>{head}</head>
+<title>{session} · {title}</title><style>{css}{comments_css}</style>{head}</head>
 <body><main>
 <span class="session">Session: {session}</span>
 <h1>{title}</h1>
@@ -204,6 +218,7 @@ PAGE = """<!doctype html>
 <button id="copy" type="button">Skopírovať odpovede</button></div></div>
 <div id="zoom"><img alt=""></div>
 <script type="application/json" id="spec">{data}</script>
+<script>{comments_js}</script>
 <script>{js}</script>
 </body></html>
 """
@@ -270,7 +285,7 @@ def question(index: int, q: dict, base: Path) -> str:
         letter = chr(65 + i)
         rec = '<span class="rec">odporúčam</span>' if opt.get("recommended") else ""
         opts.append(
-            f'<label class="opt"><input type="{kind}" name="q:{html.escape(q["id"])}" value="{letter}">'
+            f'<label class="opt" data-cm-label="{index}{letter}: {html.escape(opt["title"])}"><input type="{kind}" name="q:{html.escape(q["id"])}" value="{letter}">'
             f'<span class="head"><span class="letter">{letter}</span>'
             f'<span class="t">{html.escape(opt["title"])}</span>{rec}</span>'
             f'<div class="d">{md(opt.get("desc", ""))}</div>{media(opt, base)}</label>'
@@ -338,6 +353,8 @@ def main() -> None:
         session=html.escape(session),
         title=html.escape(spec["title"]),
         css=CSS,
+        comments_css=COMMENTS_CSS,
+        comments_js=COMMENTS_JS,
         head=spec.get("head", ""),
         sections="\n".join(section(sec) for sec in spec.get("sections", [])),
         summary=md(spec.get("summary", "")),

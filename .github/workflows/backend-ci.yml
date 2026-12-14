@@ -108,6 +108,10 @@ jobs:
           DATABASE_URL: postgresql://quiz:quiz@localhost:5432/quiz_pack_test
         run: alembic upgrade head
 
+      # #263: tests/test_tts_boost_volume.py runs real pydub, which shells out to ffmpeg.
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+
       - name: Run backend tests
         env:
           # Tests mock OpenAI; the placeholder covers runs without repo secrets

@@ -14,6 +14,10 @@ dependencies = [
     "requests>=2.31.0",
     "rich>=13.0.0",
     "pydub>=0.25.0",
+    # pydub imports the stdlib `audioop`, removed in Python 3.13; without this
+    # backport boost_volume silently returned unboosted audio (#263 — beta
+    # feedback 2026-12-14).
+    "audioop-lts>=0.2.1",
     "httpx>=0.27.0",
     "slowapi>=0.1.9",
     # <3: sentry-sdk 3 dropped LoggingIntegration(sentry_logs_level) and

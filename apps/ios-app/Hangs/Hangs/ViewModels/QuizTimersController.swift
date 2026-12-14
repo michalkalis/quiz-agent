@@ -99,6 +99,9 @@ final class QuizTimersController: ObservableObject {
     /// #243.3: says the phase that starts ("Think." / "Answer."), returning
     /// when the line has played or at once when nothing is said.
     let announcePhase: @MainActor (PhaseCue) async -> Void
+    /// #263.9: the "Answer." line held the mic engine for a recording that
+    /// is not starting after all.
+    let releasePromptMic: @MainActor () -> Void
     /// #253.1: a quick game's window ran out with no answer; the façade sends
     /// the typed draft or times the question out. Called from the window's
     /// own task, so the façade hands the work to a task of its own.
@@ -125,6 +128,7 @@ final class QuizTimersController: ObservableObject {
         confirmAnswer: @escaping @MainActor (AttemptID) async -> Void,
         proceedToNextQuestion: @escaping @MainActor () async -> Void,
         announcePhase: @escaping @MainActor (PhaseCue) async -> Void = { _ in },
+        releasePromptMic: @escaping @MainActor () -> Void = {},
         deadlinePassed: @escaping @MainActor () -> Void = {}
     ) {
         self.taskBag = taskBag
@@ -141,6 +145,7 @@ final class QuizTimersController: ObservableObject {
         self.confirmAnswer = confirmAnswer
         self.proceedToNextQuestion = proceedToNextQuestion
         self.announcePhase = announcePhase
+        self.releasePromptMic = releasePromptMic
         self.deadlinePassed = deadlinePassed
     }
 
@@ -296,7 +301,11 @@ final class QuizTimersController: ObservableObject {
         isAnnouncingAnswer = false
         guard !Task.isCancelled,
               quizState() == .askingQuestion,
-              attemptLedger.ownsQuestion(owner, "thinkingTime.fire") else { return }
+              attemptLedger.ownsQuestion(owner, "thinkingTime.fire")
+        else {
+            releasePromptMic() // #263.9: the engine held under the line
+            return
+        }
         attemptLedger.record(.timer, "thinkingTime.fire")
         setIsAutoRecording(true)
         await startRecording()

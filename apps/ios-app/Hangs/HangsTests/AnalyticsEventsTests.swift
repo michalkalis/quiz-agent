@@ -38,6 +38,7 @@ private let backendClientEvents: [String: Set<String>] = [
         "speech_ms", "end_delay_ms", "duration_ms", "voice_processing", "ec_enabled", "aec_applicable",
         "front_mic_applicable", "mic_data_source", "mic_polar_pattern", "rejected_count",
         "trigger", "mic_open_delay_ms", "peak_db", "mic_permission",
+        "mic_warm", "prompt_to_capture_ms", // #263.9
     ],
     "voice_experiment_guard": ["flag", "reason", "from_route", "to_route", "exp_gen"],
     "voice_command": ["command", "phase", "language", "path", "speech_end_ms"],
@@ -112,7 +113,8 @@ private let everyEvent: [AnalyticsEvent] = [
         detector: "energy", heardSpeech: true, speechMs: 800, endDelayMs: 600, durationMs: 2000,
         voiceProcessing: false, ecEnabled: false, aecApplicable: true, frontMicApplicable: false,
         micDataSource: "none", micPolarPattern: "none", rejectedCount: 0,
-        trigger: "auto", micOpenDelayMs: 600, peakDb: -24, micPermission: "granted"
+        trigger: "auto", micOpenDelayMs: 600, peakDb: -24, micPermission: "granted",
+        micWarm: true, promptToCaptureMs: 350
     )),
     .voiceExperimentGuard(flag: .aec, fromRoute: "CarAudio", toRoute: "Speaker", expGen: 1),
     .voiceCommand(command: .next, phase: "question", language: "sk", path: "final", speechEndMs: 420),

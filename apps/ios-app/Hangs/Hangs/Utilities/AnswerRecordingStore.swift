@@ -54,6 +54,9 @@ nonisolated enum AnswerRecordingStore {
         /// last speech end — lets the replay tell a late start from a late stop.
         var firstSpeechMs: Int?
         var lastSpeechEndMs: Int?
+        /// #263.9: as `answer_captured.mic_warm` / `prompt_to_capture_ms`.
+        var micWarm: Bool?
+        var promptToCaptureMs: Int?
     }
 
     /// #197: what the app decided for one recording. `decision` is the

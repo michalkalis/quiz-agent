@@ -1298,6 +1298,7 @@ final class QuizViewModel: ObservableObject {
             confirmAnswer: { [weak self] owner in await self?.recordingCoordinator.confirmAnswer(trigger: .autoConfirm(owner)) },
             proceedToNextQuestion: { [weak self] in await self?.proceedToNextQuestion() },
             announcePhase: { [weak self] cue in await self?.announcePhase(cue) },
+            releasePromptMic: { [weak self] in self?.recordingCoordinator.releaseUnusedPromptHold() },
             deadlinePassed: { [weak self] in self?.quickDeadlinePassed() }
         )
     }
@@ -1366,6 +1367,7 @@ final class QuizViewModel: ObservableObject {
                 )
             },
             stopSilenceDetectionListening: { [weak self] in self?.audioDeviceState.stopSilenceDetectionListening() },
+            closeCommandWindowKeepingEngine: { [weak self] in self?.audioDeviceState.closeCommandWindowKeepingEngine() },
             isMuted: { [weak self] in self?.isAudioMuted ?? false },
             setPlayingAnswerReadBack: { [weak self] in self?.isPlayingAnswerReadBack = $0 },
             isPlayingQuestionTTS: { [weak self] in self?.isPlayingQuestionTTS ?? false },

@@ -25,6 +25,8 @@ import os
 struct AnswerDetectionSession {
     let minSpeechDuration: TimeInterval
     let startedAt: AnyClock<Duration>.Instant
+    /// #263.9: audio at the start kept but not judged (the go-tone).
+    var ignoredLeadSecs: TimeInterval = 0
     var speechDetectorResults = 0
     var energyHeardSpeech = false
     /// #204: the neural detector's verdicts, and whether it stopped scoring
@@ -56,6 +58,17 @@ extension SilenceDetectionService {
         // #208.7: during a read with the listener kept up the level is the
         // app's own voice — metered for the ring, never fed to the detector.
         if speechEdgesSuspended, answerSession == nil {
+            inputLevelChannel.yield(InputLevel(db: sample.db, noiseFloorDb: energyVAD.noiseFloorDb))
+            return
+        }
+        // #263.9: the go-tone at the start of the answer is kept, not judged.
+        // A floor still calibrating takes it (the lower quartile ignores a
+        // 140 ms tone); a measured one is left alone.
+        if var session = answerSession, session.audioSecs + 1e-6 < session.ignoredLeadSecs,
+           energyVAD.noiseFloorDb != nil {
+            session.levelBuffers += 1
+            session.audioSecs += sample.duration
+            answerSession = session
             inputLevelChannel.yield(InputLevel(db: sample.db, noiseFloorDb: energyVAD.noiseFloorDb))
             return
         }
@@ -254,9 +267,14 @@ extension SilenceDetectionService {
 
     // MARK: - Answer detection session
 
-    func beginAnswerDetection(minSpeechDuration: TimeInterval) {
+    func beginAnswerDetection(minSpeechDuration: TimeInterval, carriesNoiseFloor: Bool, ignoredLeadSecs: TimeInterval) {
+        let floor = carriesNoiseFloor ? energyVAD.noiseFloorDb : nil
         resetSpeechDetection()
-        answerSession = AnswerDetectionSession(minSpeechDuration: minSpeechDuration, startedAt: clock.now)
+        // #263.9: speech state is never carried (H3), the cabin's floor may be.
+        if let floor { energyVAD = EnergyVAD(noiseFloorDb: floor) }
+        answerSession = AnswerDetectionSession(
+            minSpeechDuration: minSpeechDuration, startedAt: clock.now, ignoredLeadSecs: ignoredLeadSecs
+        )
     }
 
     func endAnswerDetection() -> AnswerDetectionReport {

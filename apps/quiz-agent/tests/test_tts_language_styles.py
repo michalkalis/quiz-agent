@@ -73,8 +73,9 @@ def test_default_config_is_the_founders_decision():
         "language_code": "cs",
         "voice": JOSEF,
     }
-    # Ukrainian keeps the v3 reading a native speaker chose (#231).
-    assert "uk" not in styles
+    # Ukrainian keeps the v3 reading a native speaker chose (#231) and only
+    # names its language.
+    assert styles["uk"] == {"language_code": "uk"}
 
 
 def test_slovak_and_czech_requests_name_their_language_and_send_no_speed():
@@ -104,15 +105,56 @@ def test_flash_rollback_still_sends_its_speed():
     assert payload["voice_settings"] == {"speed": 1.1}
 
 
-def test_ukrainian_request_is_unchanged():
+def test_ukrainian_is_always_requested_as_ukrainian_never_guessed_as_russian():
+    """Beta 2026-12-14: v3 guessed the language of a short Cyrillic answer (a
+    name, one word) and read it back in Russian. Every Ukrainian request must
+    carry `language_code: uk`; model and stability stay what a native speaker
+    chose (#231), nothing else changes."""
     provider = ElevenLabsTTSProvider(model="eleven_v4_turbo")
     svc, _ = _service()
-    assert svc.style_for("uk") is None
-    assert provider.payload_for("Яка столиця?", svc.style_for("uk")) == {
-        "text": "Яка столиця?",
-        "model_id": "eleven_v3",
-        "voice_settings": {"stability": 1.0},
-    }
+    for text in ("Яка столиця?", "Київ", "Так"):
+        assert provider.payload_for(text, svc.style_for("uk")) == {
+            "text": text,
+            "model_id": "eleven_v3",
+            "voice_settings": {"stability": 1.0},
+            "language_code": "uk",
+        }
+
+
+@pytest.mark.asyncio
+async def test_ukrainian_session_speech_reaches_the_provider_with_uk_style():
+    svc, primary = _service()
+    await svc.synthesize("Київ", language="uk")
+    assert primary.calls[0][2].language_code == "uk"
+    assert primary.calls[0][2].model is None  # model/voice not changed
+    assert primary.calls[0][1] == GEORGE
+
+
+@pytest.mark.asyncio
+async def test_ukrainian_clip_cached_before_the_hint_is_not_served_after_it():
+    """A uk clip recorded before `language_code` may be a Russian reading (or
+    too quiet); serving it would defeat the fix, so uk is re-recorded under a
+    new key. The old clip stays in the cache. en/sk/cs keys are byte-for-byte
+    what they were."""
+    svc, primary = _service()
+    old_variant = json.dumps(
+        {"model_id": "eleven_v3", "voice_settings": {"stability": 1.0}},
+        sort_keys=True,
+    )
+    svc.cache.set("Київ", f"{GEORGE}|{old_variant}", b"old-russian-clip")
+    assert await svc.synthesize("Київ", language="uk") == b"new-clip"
+    assert svc.cache.get("Київ", f"{GEORGE}|{old_variant}") is not None
+
+    # Unchanged keys for the other languages (pre-change formula, literal).
+    assert svc._cache_voice(primary, GEORGE, svc.style_for("en"), "Q?") == (
+        f"{GEORGE}:{V4}:1.1"
+    )
+    assert svc._cache_voice(primary, GEORGE, svc.style_for("sk"), "Q?") == (
+        f"{GEORGE}:{V4}:1.07"
+    )
+    assert svc._cache_voice(primary, JOSEF, svc.style_for("cs"), "Q?") == (
+        f"{JOSEF}:{V4}:1.07"
+    )
 
 
 def test_cache_key_changes_with_model_and_speed_but_not_for_unstyled_speech():
@@ -121,9 +163,10 @@ def test_cache_key_changes_with_model_and_speed_but_not_for_unstyled_speech():
 
     sk = svc.remote_key_for("Otázka?", "sk")
     assert sk != legacy  # a faster reading must not replay the old clip
-    # Unstyled speech (uk, unknown language) keeps the key every clip had, so
-    # nothing already recorded is paid for again.
-    assert svc.remote_key_for("Otázka?", "uk") == legacy
+    # Unstyled speech (unknown language) keeps the key every clip had, so
+    # nothing already recorded is paid for again. uk now has a style (language
+    # hint) and is re-recorded under new keys on purpose.
+    assert svc.remote_key_for("Otázka?", "uk") != legacy
     assert svc.remote_key_for("Otázka?", None) == legacy
 
     faster = SpeechStyle(model=FLASH, speed=1.2)

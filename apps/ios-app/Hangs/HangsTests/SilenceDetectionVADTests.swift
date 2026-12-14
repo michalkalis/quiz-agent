@@ -24,7 +24,9 @@ private final class EventBox {
 private func record(_ service: SilenceDetectionService) -> EventBox {
     let box = EventBox()
     let stream = service.makeSilenceEventStream()
-    Task { for await event in stream { box.events.append(event) } }
+    Task { for await event in stream {
+        box.events.append(event)
+    } }
     return box
 }
 
@@ -97,7 +99,7 @@ struct SilenceDetectionVADTests {
         let box = record(service)
         await feed(service, clock, db: noiseDb, seconds: 0.3)
         await feed(service, clock, db: voiceDb, seconds: 0.2) // someone talks during the window
-        await pumpUntil({ box.starts == 1 })
+        await pumpUntil { box.starts == 1 }
 
         service.beginAnswerDetection(minSpeechDuration: VADTuning.minSpeechDurationSecs)
         #expect(service.noSpeechWindowVerdict == .noAudio, "no buffer measured in this recording yet")
@@ -120,7 +122,7 @@ struct SilenceDetectionVADTests {
             await feed(service, clock, db: voiceDb, seconds: 0.16) // speech from the 3rd buffer: 120 ms
             await feed(service, clock, db: noiseDb, seconds: 1.0)
 
-            await pumpUntil({ box.starts == 1 })
+            await pumpUntil { box.starts == 1 }
             if expectedStops == 1 { await pumpUntil({ box.stops == 1 }, "MCQ syllable dropped as a blip") }
             #expect(box.stops == expectedStops, "bar \(bar) s")
         }
@@ -180,7 +182,7 @@ struct SilenceDetectionVADTests {
         #expect(report.speechHeardBy == "energy")
         #expect(report.speechDetectorResults == 2)
         #expect(report.levelBuffers == 40)
-        #expect(abs(try #require(report.noiseFloorDb) - noiseDb) < 0.5)
+        #expect(try abs(#require(report.noiseFloorDb) - noiseDb) < 0.5)
         #expect(report.peakDb == voiceDb)
         #expect(report.speechMs == 460, "23 of the 25 voice buffers are past the 60 ms onset hold")
         #expect(report.minSpeechMs == 250)

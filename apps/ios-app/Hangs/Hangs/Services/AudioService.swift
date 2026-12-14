@@ -63,7 +63,9 @@ protocol AudioServiceProtocol: AnyObject, Sendable {
     var currentOutputDeviceName: String { get }
 
     func setupAudioSession(mode: AudioMode) throws
-    func setupQuietListeningSession() throws
+    /// Suspends (never blocks the main thread) until the switch is done, so a
+    /// caller can start its listener after it (Sentry CARQUIZ-X).
+    func setupQuietListeningSession() async throws
     /// #230.2: a guest's phone only plays the question. No microphone, mixable,
     /// so it never interrupts a call or music that is already running.
     func setupPlaybackOnlySession() throws
@@ -127,8 +129,15 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     /// this service react — no live audio session, no real phone call (#180 track G).
     private let notificationCenter: NotificationCenter
 
-    init(notificationCenter: NotificationCenter = .default) {
+    /// Where session switches run, in order, off the main thread (CARQUIZ-X).
+    let sessionQueue: AudioSessionQueue
+
+    init(
+        notificationCenter: NotificationCenter = .default,
+        sessionSwitcher: any AudioSessionSwitching = SystemAudioSessionSwitcher()
+    ) {
         self.notificationCenter = notificationCenter
+        sessionQueue = AudioSessionQueue(switcher: sessionSwitcher)
         super.init()
     }
 
@@ -197,6 +206,12 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     /// Internal setter: the #204.4 route reconcile (AudioService+MicCapture)
     /// moves it between `.spokenAudio` and `.default`.
     var appliedSessionConfiguration: SessionConfiguration?
+
+    /// Whether the session is active as far as this service knows: set by the
+    /// quiet switch, cleared by a deactivation or an interruption. With
+    /// `appliedSessionConfiguration` it tells a quiet switch that changes
+    /// nothing apart from one that must run (CARQUIZ-X).
+    private(set) var isSessionActive = false
 
     /// #204.4 / #204.5: what the mic-capture reconcile applied (see
     /// AudioService+MicCapture).
@@ -314,7 +329,14 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
         let options: AVAudioSession.CategoryOptions
     }
 
+    nonisolated static let quietListeningConfiguration = SessionConfiguration(
+        category: .playAndRecord,
+        mode: .default,
+        options: quietListeningCategoryOptions
+    )
+
     func setupAudioSession(mode: AudioMode) throws {
+        sessionQueue.waitForPendingSwitches() // never overtaken by a quiet switch in flight
         let session = AVAudioSession.sharedInstance()
 
         // Store current mode
@@ -361,28 +383,35 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     /// is ducked or interrupted. The full quiz session (with ducking) is
     /// applied only by the `startNewQuiz` path via `setupAudioSession(mode:)`;
     /// that one stops other audio (#243.1).
-    func setupQuietListeningSession() throws {
-        let session = AVAudioSession.sharedInstance()
-        let configuration = SessionConfiguration(
-            category: .playAndRecord,
-            mode: .default,
-            options: Self.quietListeningCategoryOptions
-        )
+    ///
+    /// CARQUIZ-X: `setCategory` / `setActive` wait on the system audio daemon
+    /// (seconds when it is busy), so they run on `sessionQueue`, off the main
+    /// thread. A call while this session is already active does no session
+    /// work at all; it only waits for a switch still in flight.
+    func setupQuietListeningSession() async throws {
+        let configuration = Self.quietListeningConfiguration
+        guard appliedSessionConfiguration != configuration || !isSessionActive else {
+            await sessionQueue.pendingSwitchesFinished()
+            return
+        }
         resetMicCapture() // #204.4 / #204.5 are quiz-only
-        try session.setCategory(
-            configuration.category,
-            mode: configuration.mode,
-            options: configuration.options
-        )
+        // Recorded at request time, in main-actor order, so a setup requested
+        // after this one always overwrites it, never the other way round.
         appliedSessionConfiguration = configuration
-        try session.setActive(true)
-
+        isSessionActive = true
         registerSessionObservers()
+        do {
+            try await sessionQueue.apply(configuration)
+        } catch {
+            isSessionActive = false // the next call tries again
+            throw error
+        }
 
         Logger.audio.info("🎤 Audio session configured for quiet Home listening (mixable, no ducking)")
     }
 
     func setupPlaybackOnlySession() throws {
+        sessionQueue.waitForPendingSwitches()
         let session = AVAudioSession.sharedInstance()
         let configuration = SessionConfiguration(category: .playback, mode: .default, options: [.mixWithOthers])
         resetMicCapture()
@@ -395,9 +424,16 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
 
     /// Leaves any recording-capable session (the quiz's, with its ducking) as
     /// it is; otherwise applies the quiet Home session, so music keeps playing.
+    /// Still synchronous (text dictation), but ordered on `sessionQueue`.
     func ensureRecordingSession() throws {
+        sessionQueue.waitForPendingSwitches()
         guard AVAudioSession.sharedInstance().category != .playAndRecord else { return }
-        try setupQuietListeningSession()
+        let configuration = Self.quietListeningConfiguration
+        resetMicCapture()
+        try sessionQueue.applyNow(configuration)
+        appliedSessionConfiguration = configuration
+        isSessionActive = true
+        registerSessionObservers()
     }
 
     /// Observe route changes (Bluetooth connect/disconnect) and session
@@ -438,6 +474,8 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     /// (Spotify, podcasts) can resume at full volume after the quiz ends.
     /// Safe to call when already inactive — failures are logged, never thrown.
     func deactivateSession() {
+        sessionQueue.waitForPendingSwitches()
+        isSessionActive = false
         let session = AVAudioSession.sharedInstance()
         do {
             try session.setActive(false, options: [.notifyOthersOnDeactivation])
@@ -468,6 +506,7 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     /// and the 5 s stall timer fires `AudioError.playbackFailed` — TTS never
     /// speaks.
     private func activateSessionForPlayback() throws {
+        sessionQueue.waitForPendingSwitches()
         try AVAudioSession.sharedInstance().setActive(true)
     }
 
@@ -488,6 +527,7 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
         }
 
         // Deactivate current session
+        sessionQueue.waitForPendingSwitches()
         try AVAudioSession.sharedInstance().setActive(false)
 
         // Reconfigure with new mode
@@ -621,6 +661,7 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
         Task { @MainActor in
             switch phase {
             case .began:
+                self.isSessionActive = false // iOS deactivated it
                 // Interruption started - stop any active operations to prevent corruption.
                 // #67 Part A: route to the correct teardown. The streaming PCM path holds an
                 // AVAudioEngine that the batch stopRecording() never stops — misrouting it
@@ -651,6 +692,7 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
                 // tap on the same question runs against a session iOS deactivated and
                 // fails with "Recording failed" until a TTS replay reactivates it (#100.3).
                 if shouldResume {
+                    self.sessionQueue.waitForPendingSwitches()
                     do {
                         try AVAudioSession.sharedInstance().setActive(true)
                         Logger.audio.info("✅ Audio session interruption ended, reactivated (.shouldResume)")

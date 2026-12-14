@@ -150,7 +150,10 @@ extension VoiceCommandCoordinator {
             // waits for "next". In-quiz windows keep whatever session
             // startNewQuiz configured (ducking included).
             if screen == .setEnd || screen == .home {
-                configureQuietListeningSession()
+                await configureQuietListeningSession()
+                // CARQUIZ-X: the switch suspends; if the window moved on
+                // meanwhile, arm the window that is current now.
+                guard currentCommandScreen == screen else { return await syncCommandListenerWindow() }
                 // #208.5: a quiz engine still up here would keep `.voiceChat`
                 // (call volume) there; the restart below comes up without it.
                 if silenceDetectionService.voiceProcessingStatus?.armed == true {

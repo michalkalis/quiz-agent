@@ -1226,11 +1226,13 @@ final class QuizViewModel: ObservableObject {
             startSilenceDetectionListening: { [weak self] in await self?.audioDeviceState.startSilenceDetectionListening() },
             stopSilenceDetectionListening: { [weak self] in self?.audioDeviceState.stopSilenceDetectionListening() },
             configureQuietListeningSession: { [weak self] in
+                // #208.5: the quiet session runs without voice processing. Set
+                // before the switch suspends, so a quiz started meanwhile
+                // (which allows it again) is not overridden (CARQUIZ-X).
+                self?.silenceDetectionService.voiceProcessingAllowed = false
                 // Failure is non-fatal: the listener still arms; worst case the
                 // session keeps its previous category (logged in AudioService).
-                try? self?.audioService.setupQuietListeningSession()
-                // #208.5: the quiet session runs without voice processing.
-                self?.silenceDetectionService.voiceProcessingAllowed = false
+                try? await self?.audioService.setupQuietListeningSession()
             },
             emitEarcon: { [weak self] in self?.emitEarcon($0) },
             // #257.5: the spoken "start" on Home takes the Start button's path.

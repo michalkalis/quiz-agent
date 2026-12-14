@@ -121,7 +121,7 @@ struct AnswerRecordingLookTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(!has("question.voiceNote", in: tree), "no note line between the card and the buttons")
-            #expect(tree.findAll(QuestionProgressLine.self).isEmpty)
+            #expect(!has("question.processingIndicator", in: tree), "no spinner while the mic is open")
             #expect(tree.findAll(QuestionCountdownLine.self).count == 1)
         }
     }
@@ -182,6 +182,75 @@ struct AnswerRecordingLookTests {
         #expect(Self.footerHeight(vm) == asking, "and the footer is the same without the hint")
         vm.quizState = .askingQuestion
         #expect(Self.footerHeight(vm) == asking, "and the height is the same after it ends")
+    }
+
+    // MARK: - #263 loading sign and "didn't catch" (founder 2026-12-14)
+
+    // WHY: the grey 3 pt line was not recognised as loading ("I don't know what is
+    // happening"). The Answer button carries a spinner instead, and the button keeps
+    // its size so the card and the row do not jump when work starts or ends.
+    @Test("processing and skipping put a spinner in the Answer button and keep the footer height",
+          arguments: [QuizState.processing, .skipping])
+    func spinnerInAnswerButton(state: QuizState) async throws {
+        let vm = makeVM(.askingQuestion)
+        let idle = Self.footerHeight(vm)
+        vm.quizState = state // the held call: the state stays until the test moves it on
+        let view = QuestionView(viewModel: vm)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            let answer = try tree.find(viewWithAccessibilityIdentifier: "question.record")
+            #expect(throws: Never.self, "the spinner is in the Answer button, not a line beside it") {
+                _ = try answer.find(viewWithAccessibilityIdentifier: "question.processingIndicator")
+            }
+            let button = try answer.find(LivingVoiceButton.self).actualView()
+            #expect(button.state == .disabled && button.busyLabel != nil, "Answer is locked and shows the busy look")
+        }
+        #expect(Self.footerHeight(vm) == idle, "the spinner must not change the footer height")
+        vm.quizState = .askingQuestion
+        #expect(Self.footerHeight(vm) == idle, "nor when it goes away")
+    }
+
+    // WHY: the spinner replaces the word in the same button; if the word left the
+    // layout the button would resize and move its neighbours.
+    @Test("a busy living button keeps the size of the idle one")
+    func busyButtonKeepsSize() {
+        func size(_ busy: LocalizedStringKey?) -> CGSize {
+            UIHostingController(rootView: HStack {
+                LivingVoiceButton(title: "Answer", state: busy == nil ? .idle : .disabled, forceStill: true, busyLabel: busy) {}
+                LivingVoiceButton(title: "Next (skip question)", role: .secondary, forceStill: true) {}
+                    .fixedSize(horizontal: true, vertical: false)
+            })
+            .sizeThatFits(in: CGSize(width: 358, height: 2000))
+        }
+        #expect(size("Processing…") == size(nil))
+    }
+
+    // WHY: a silent quiz has no Answer button; without a fallback the player would
+    // see no sign of work at all.
+    @Test("a silent quiz shows the spinner in Next instead")
+    func silentSpinnerInNext() async throws {
+        let vm = makeVM(.processing)
+        vm.settings.silentMode = true
+        let view = QuestionView(viewModel: vm)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            #expect(!has("question.record", in: tree))
+            let next = try tree.find(viewWithAccessibilityIdentifier: "question.skip")
+            #expect(throws: Never.self) { _ = try next.find(viewWithAccessibilityIdentifier: "question.processingIndicator") }
+        }
+    }
+
+    // WHY: the transient "Didn't catch that" line flashed too briefly to read and moved
+    // the question card; the amber glow alone tells a missed command now.
+    @Test("an unmatched spoken command adds no note line and does not change the footer height")
+    func unmatchedCommandAddsNoLine() async {
+        let vm = makeVM(.askingQuestion)
+        let before = Self.footerHeight(vm)
+        await vm.voiceCommandCoordinator.handleCommandTranscript(
+            CommandTranscript(text: "completely unrelated words", isFinal: true))
+        #expect(vm.voiceFeedbackPhase == .unmatched, "the amber glow still fires for the miss")
+        #expect(vm.questionVoiceNote(phase: nil) == nil)
+        #expect(Self.footerHeight(vm) == before, "the card above must not move")
     }
 
     private static func footerHeight(_ vm: QuizViewModel) -> CGFloat {

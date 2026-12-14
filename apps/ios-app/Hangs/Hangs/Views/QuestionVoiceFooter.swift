@@ -110,18 +110,14 @@ struct QuestionVoiceFooter: View {
             }
         }
         .animation(.easeInOut(duration: 0.25), value: note)
-        .animation(.easeInOut(duration: 0.25), value: isEvaluating || isSkipping)
-    }
+            }
 
     /// #257.2: the line between the card and the buttons. Not a bar: it holds
-    /// only what a button cannot say (`QuestionVoiceNote`), the low progress
-    /// line while an answer is graded or a skip loads. The answer time is not
-    /// here: it is the line on the question card.
+    /// only what a button cannot say (`QuestionVoiceNote`). The answer time is not
+    /// here: it is the line on the question card. Grading and skipping show a
+    /// spinner in the Answer button (#263), not here.
     @ViewBuilder private var statusLine: some View {
-        if isEvaluating || isSkipping {
-            QuestionProgressLine(label: isSkipping ? "Skipping the question" : "Processing…")
-                .transition(.opacity)
-        } else if let note {
+        if let note {
             QuestionVoiceNoteLine(note: note, onTurnOn: turnOnCommands, onOpenSettings: openSystemSettings)
                 .transition(.opacity)
         }
@@ -199,7 +195,9 @@ struct QuestionVoiceFooter: View {
                 hue: .blue,
                 state: viewModel.voiceButtonState(for: .next, phase: commandPhase, isDisabled: isRecording || isProcessing),
                 level: level,
-                height: rowHeight
+                height: rowHeight,
+                // #263: a silent quiz has no Answer button to carry the spinner.
+                busyLabel: viewModel.offersCommand(.answer, on: .question) ? nil : viewModel.quizState.busyLabel
             ) {
                 Task { await viewModel.skipQuestion() }
             }
@@ -314,10 +312,6 @@ struct QuestionVoiceFooter: View {
     }
 
     private var isSkipping: Bool { viewModel.quizState == .skipping }
-
-    /// An answer is being graded with no confirmation sheet in front of this
-    /// footer — the typed path, and (invisibly, behind the sheet) the voice one.
-    private var isEvaluating: Bool { viewModel.quizState == .processing }
 }
 
 /// The Answer button of the question screen's footer, shared by the open-question
@@ -352,7 +346,9 @@ struct QuestionAnswerButton: View {
                             isDisabled: viewModel.quizState == .skipping || viewModel.quizState == .processing
                         ),
                         level: level,
-                        height: height
+                        height: height,
+                        // #263: while the answer is graded or a skip loads, the spinner is here.
+                        busyLabel: viewModel.quizState.busyLabel
                     ) {
                         if viewModel.isMicClosedForAnswers, let onMicClosed {
                             onMicClosed()

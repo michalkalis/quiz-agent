@@ -47,7 +47,7 @@ struct MCQOptionsUnderStemLayoutTests {
             vm.settings.thinkingTime = 30
             vm.thinkingTimeCountdown = 27
         }
-        let view = QuestionView(viewModel: vm, debugSurfaces: false)
+        let view = QuestionView(viewModel: vm, showsProvenance: false)
             .environment(\.hangsCardMotion, false)
             .environment(\.colorScheme, .dark)
             .dynamicTypeSize(.large)

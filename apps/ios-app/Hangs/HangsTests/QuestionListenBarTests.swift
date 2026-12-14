@@ -285,7 +285,7 @@ struct QuestionViewListenBarPresenceTests {
     /// Finding 1 / screenshot 3: while the answer was graded the bar disappeared
     /// (MCQ hid it on `isProcessing`, the open question footer on its command
     /// window), and the greyed-out screen read as frozen.
-    @Test("the progress line is on screen while the answer is evaluated, on both question types",
+    @Test("the spinner is on screen while the answer is evaluated, on both question types",
           arguments: [Question.previewMCQ, Question.preview])
     func barIsPresentWhileEvaluating(question: Question) async throws {
         let vm = await makeArmedViewModel(question: question)
@@ -294,7 +294,7 @@ struct QuestionViewListenBarPresenceTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // #257.2: the hint bar is gone; the low progress line replaced "Processing…".
+            // #257.2: the hint bar is gone; the Answer button's spinner replaced "Processing…".
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.processingIndicator") }
             #expect(throws: (any Error).self, "the bar strip no longer exists") {
                 try tree.find(viewWithAccessibilityIdentifier: "listen-bar")

@@ -9,9 +9,10 @@
 //  — or from a machine-*rejected* one. The badge says which, in one word, in
 //  the row that already names the generating model.
 //
-//  TestFlight/Debug only: the backend omits the fields entirely for an App Store
-//  session AND the row is gated on `BuildChannel.debugSurfacesEnabled()`, so the
-//  App Store build shows nothing new even if a payload ever carried them.
+//  Debug builds only (#263: no longer TestFlight): the backend omits the fields
+//  entirely for an App Store session AND the row is gated on
+//  `BuildChannel.provenanceRowEnabled()`, so the App Store build shows nothing
+//  new even if a payload ever carried them.
 //
 
 import SwiftUI

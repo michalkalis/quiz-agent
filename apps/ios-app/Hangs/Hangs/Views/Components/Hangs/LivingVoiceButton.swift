@@ -36,6 +36,11 @@ struct LivingVoiceButton: View {
     var forceStill = false
     /// False for a status word that is not itself a command ("Listening…"): no microphone, no quotes.
     var showsSpeakingCue = true
+    /// #263 (founder 2026-12-14): the app is working on this button's behalf (an
+    /// answer is graded, a skip loads). A spinner takes the word's place, the
+    /// word stays in the layout unseen so the button keeps its size, and a tap
+    /// does nothing. Not `.disabled`: that would grey the very spinner out. The text is for VoiceOver only; nil = not busy.
+    var busyLabel: LocalizedStringKey?
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
@@ -52,7 +57,7 @@ struct LivingVoiceButton: View {
 
     var body: some View {
         // a11y-id: call-site
-        Button(action: action) {
+        Button(action: { if busyLabel == nil { action() } }) {
             ZStack {
                 Capsule().fill(bodyColor)
                 TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !state.animates(reduceMotion: reduceMotion))) { context in
@@ -60,6 +65,19 @@ struct LivingVoiceButton: View {
                     ZStack {
                         if state.showsOrb { orbCanvas(at: time) }
                         label(at: time)
+                            .opacity(busyLabel == nil ? 1 : 0)
+                            .accessibilityHidden(busyLabel != nil)
+                        if let busyLabel {
+                            // About 1.5x the label's cap height, in the label's own colour:
+                            // a driver must see it at a glance (founder 2026-12-14).
+                            ProgressView()
+                                .controlSize(.large)
+                                .scaleEffect(0.8)
+                                .tint(textColor)
+                                .foregroundStyle(textColor)
+                                .accessibilityLabel(Text(busyLabel))
+                                .accessibilityIdentifier("question.processingIndicator")
+                        }
                     }
                 }
             }
@@ -69,11 +87,12 @@ struct LivingVoiceButton: View {
             .clipShape(Capsule())
             .contentShape(Capsule())
             .scaleEffect(pop)
-            .opacity(state == .disabled ? 0.4 : 1)
+            .opacity(state == .disabled && busyLabel == nil ? 0.4 : 1)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.1), value: flooding)
         }
         .buttonStyle(.plain)
-        .disabled(state == .disabled)
+        .disabled(state == .disabled && busyLabel == nil)
+        .allowsHitTesting(busyLabel == nil)
         .onChange(of: state.showsOrb) { _, shows in
             // A returning orb starts at rest, not where the last listening left it.
             if !shows { orb.dynamics = OrbDynamics() }
@@ -91,7 +110,7 @@ struct LivingVoiceButton: View {
                 withAnimation(.spring(duration: 0.3, bounce: 0.3)) { pop = 1 }
             }
         }
-        .accessibilityLabel(Text(accessibilityTitle ?? title))
+        .accessibilityLabel(Text(busyLabel ?? accessibilityTitle ?? title))
     }
 
     // MARK: Colours

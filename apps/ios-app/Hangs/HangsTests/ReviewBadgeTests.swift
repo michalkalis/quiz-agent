@@ -147,9 +147,9 @@ private func makeFlaggedQuestion() -> Question {
 @Suite("Review badge row gating (#176)")
 @MainActor
 struct ReviewBadgeGatingTests {
-    @Test("the question screen shows model · language · badge on a TestFlight build")
+    @Test("the question screen shows model · language · badge on a development build")
     func questionRowPresentWhenEnabled() async throws {
-        let view = QuestionView(viewModel: makeAskingViewModel(question: makeFlaggedQuestion()), debugSurfaces: true)
+        let view = QuestionView(viewModel: makeAskingViewModel(question: makeFlaggedQuestion()), showsProvenance: true)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) {
@@ -170,7 +170,7 @@ struct ReviewBadgeGatingTests {
     /// gated now that it is permanent.
     @Test("an App Store build renders no provenance row at all")
     func questionRowAbsentWhenDisabled() async throws {
-        let view = QuestionView(viewModel: makeAskingViewModel(question: makeFlaggedQuestion()), debugSurfaces: false)
+        let view = QuestionView(viewModel: makeAskingViewModel(question: makeFlaggedQuestion()), showsProvenance: false)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: (any Error).self, "no review badge row in the App Store build") {
@@ -180,6 +180,23 @@ struct ReviewBadgeGatingTests {
                 try tree.find(text: "session:opus")
             }
         }
+    }
+
+    /// Founder 2026-12-14 (#263): testers saw the model line as clutter on the quiz
+    /// screen. Only a development build shows it; TestFlight and the App Store do
+    /// not. The rating entry is another tester surface and must stay on TestFlight.
+    @Test("TestFlight shows no provenance row, Debug does, and the rating entry stays on TestFlight")
+    func provenanceRowIsDebugOnly() {
+        let sandbox = URL(fileURLWithPath: "/private/var/containers/Bundle/Application/X/sandboxReceipt")
+        #expect(BuildChannel.provenanceRowEnabled(receiptURL: sandbox, isDebugBuild: false, isAppStoreBuild: false) == false,
+                "a TestFlight build must not show the model line")
+        #expect(BuildChannel.provenanceRowEnabled(receiptURL: nil, isDebugBuild: true, isAppStoreBuild: false),
+                "a development build keeps it")
+        #expect(BuildChannel.provenanceRowEnabled(receiptURL: nil, isDebugBuild: true, isAppStoreBuild: true) == false,
+                "the App Store variant never shows it")
+        // Everything else behind the same gate is untouched.
+        #expect(BuildChannel.debugSurfacesEnabled(receiptURL: sandbox, isDebugBuild: false, isAppStoreBuild: false),
+                "TestFlight keeps rating, feedback and the result badge")
     }
 
     @Test("the result meta row repeats the badge and its note on a TestFlight build")
@@ -219,7 +236,7 @@ struct ReviewBadgeGatingTests {
             reviewBadge: "approved",
             translationLanguage: "en"
         )
-        let view = QuestionView(viewModel: makeAskingViewModel(question: approved), debugSurfaces: true)
+        let view = QuestionView(viewModel: makeAskingViewModel(question: approved), showsProvenance: true)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) {

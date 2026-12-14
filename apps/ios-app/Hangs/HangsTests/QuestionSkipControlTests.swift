@@ -74,10 +74,10 @@ struct QuestionSkipControlTests {
         }
     }
 
-    /// #174 reworked by #257.2: a skip in flight shows the low progress line
+    /// #174 reworked by #257.2: a skip in flight shows the Answer button spinner
     /// (the word button has no room for a spinner), on both screens, and the
     /// word stays so the button keeps its width.
-    @Test("a skip in flight shows the progress line on both screens, the word intact",
+    @Test("a skip in flight shows the spinner on both screens, the word intact",
           arguments: [Question.previewMCQ, Question.preview])
     func skippingSpinsInTheCapsule(question: Question) async throws {
         let view = QuestionView(viewModel: makeViewModel(question: question, state: .skipping))

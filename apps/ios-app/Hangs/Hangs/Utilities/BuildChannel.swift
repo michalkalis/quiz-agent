@@ -71,6 +71,19 @@ nonisolated enum BuildChannel {
         return isDebugBuild || isTestFlight(receiptURL: receiptURL, isAppStoreBuild: false)
     }
 
+    /// #263 (founder 2026-12-14): the model · language · review-badge line under
+    /// the question is for development builds only. TestFlight keeps the other
+    /// tester surfaces (`debugSurfacesEnabled`) but not this one.
+    static func provenanceRowEnabled(
+        receiptURL: URL? = Bundle.main.appStoreReceiptURL,
+        isDebugBuild: Bool = BuildChannel.isDebugBuild,
+        isAppStoreBuild: Bool = BuildChannel.isAppStoreBuild
+    ) -> Bool {
+        isDebugBuild && debugSurfacesEnabled(
+            receiptURL: receiptURL, isDebugBuild: isDebugBuild, isAppStoreBuild: isAppStoreBuild
+        )
+    }
+
     /// #240.9: the channel every analytics event carries (`build_channel`).
     /// The App Store variant wins, as everywhere in this file; then a
     /// development build; then the receipt.

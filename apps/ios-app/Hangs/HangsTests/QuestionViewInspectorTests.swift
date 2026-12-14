@@ -600,16 +600,16 @@ struct QuestionViewReplayProcessingInspectorTests {
 
     /// 59.6 (RS-15): the typed-answer path stays on QuestionView while the answer
     /// is evaluated (it bypasses the voice confirmation sheet that owns the other
-    /// evaluating state). #257.2: the low progress line is what keeps the screen
+    /// evaluating state). #257.2: the Answer button's spinner is what keeps the screen
     /// from looking idle between submit and result.
-    @Test("evaluating shows the low progress line and locks Answer (RS-15)")
+    @Test("evaluating shows the spinner and locks Answer (RS-15)")
     func evaluatingShowsProgressLine() async throws {
         let vm = makeVoiceViewModel()
         vm.quizState = .processing
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // #257.2: no bar and no words on screen, only a quiet progress line
+            // #257.2: no bar and no words on screen, only a spinner in the Answer button
             // (VoiceOver still hears "Processing…"), so the screen never looks idle.
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.processingIndicator") }
             #expect(throws: (any Error).self, "no bar with text") { try tree.find(text: "Processing…") }
@@ -655,9 +655,9 @@ struct QuestionViewReplayProcessingInspectorTests {
     }
 
     /// A skip in flight has to be visible somewhere. #257.2: the Next button is a
-    /// word (no room for a spinner), so the low progress line under the card
+    /// word (no room for a spinner), so the spinner in the Answer button
     /// shows it, and Next stays on screen so the row keeps its shape.
-    @Test("skipping shows the progress line on the voice body, Next stays in the row")
+    @Test("skipping shows the spinner on the voice body, Next stays in the row")
     func skippingSpinsInVoiceSkipControl() async throws {
         let vm = makeVoiceViewModel()
         vm.quizState = .skipping
@@ -675,16 +675,17 @@ struct QuestionViewReplayProcessingInspectorTests {
 
     /// Review on #174: with the footer mounted during a skip, the Record CTA must
     /// not read as tappable — a tap there is a silent no-op while `.skipping`.
-    @Test("skipping disables the record CTA while the progress line shows")
+    @Test("skipping locks the record CTA (spinner, no action) while the skip loads")
     func skippingDisablesRecordButton() async throws {
         let vm = makeVoiceViewModel()
         vm.quizState = .skipping
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
-            // The identifier sits on the living button; its Button carries the disabled state.
+            // #263: a busy button is not `.disabled` (that would grey its spinner out); it
+            // takes no hit and its action is guarded, so it is locked all the same.
             let record = try view.inspect().find(viewWithAccessibilityIdentifier: "question.record")
-                .find(ViewType.Button.self)
-            #expect(try record.isDisabled(), "record CTA must be disabled while a skip is in flight")
+                .find(LivingVoiceButton.self).actualView()
+            #expect(record.state == .disabled && record.busyLabel != nil, "record CTA must be locked while a skip is in flight")
         }
     }
 

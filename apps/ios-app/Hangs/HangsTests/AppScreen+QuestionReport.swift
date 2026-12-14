@@ -55,7 +55,7 @@ extension AppScreen {
         vm.quizState = .askingQuestion
         return AnyView(
             NavigationStack {
-                QuestionView(viewModel: vm, debugSurfaces: false)
+                QuestionView(viewModel: vm, showsProvenance: false)
             }
             .overlay(alignment: .top) {
                 QuestionReportNoticeView(notice: .thanks)

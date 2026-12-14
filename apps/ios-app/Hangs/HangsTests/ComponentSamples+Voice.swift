@@ -18,6 +18,9 @@ nonisolated extension ComponentSample {
             ComponentSample("voiceButton.listening") { voiceRows(.listening) }, // renders LivingVoiceButton
             ComponentSample("voiceButton.recognized") { voiceRows(.recognized) }, // renders LivingVoiceButton
             ComponentSample("voiceButton.disabled") { voiceRows(.disabled) }, // renders LivingVoiceButton
+            // No `voiceButton.busy` sample: its system spinner frame is not reproducible across
+            // machines (the CI runner drew it differently). The busy state is asserted in
+            // AnswerRecordingLookTests (spinner in the button, same size as idle).
         ]
     }
 
@@ -58,7 +61,7 @@ nonisolated extension ComponentSample {
         ]
     }
 
-    /// The quiet lines of the solo question screen (#257.2). `QuestionProgressLine` is an
+    /// The quiet lines of the solo question screen (#257.2). The busy Answer button's spinner is an
     /// indeterminate ProgressView and its sibling `ListeningAnswerButton` is snapshotted only
     /// still (`forceStill`); moving, no frame of either is the same twice.
     static var voiceLines: [ComponentSample] {

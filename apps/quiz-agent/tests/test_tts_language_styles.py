@@ -130,18 +130,31 @@ async def test_ukrainian_session_speech_reaches_the_provider_with_uk_style():
     assert primary.calls[0][1] == GEORGE
 
 
-def test_ukrainian_language_hint_keeps_cached_clips_valid():
-    """The hint does not change how a clip sounds, so the cache key (Cyrillic
-    and Latin text) stays what it was and nothing is paid for twice."""
-    provider = ElevenLabsTTSProvider(model="eleven_v4_turbo")
+@pytest.mark.asyncio
+async def test_ukrainian_clip_cached_before_the_hint_is_not_served_after_it():
+    """A uk clip recorded before `language_code` may be a Russian reading (or
+    too quiet); serving it would defeat the fix, so uk is re-recorded under a
+    new key. The old clip stays in the cache. en/sk/cs keys are byte-for-byte
+    what they were."""
     svc, primary = _service()
-    uk = svc.style_for("uk")
-    old = json.dumps(
+    old_variant = json.dumps(
         {"model_id": "eleven_v3", "voice_settings": {"stability": 1.0}},
         sort_keys=True,
     )
-    assert provider.cache_variant("Київ", uk) == old
-    assert svc._cache_voice(primary, GEORGE, uk, "Boeing") == GEORGE
+    svc.cache.set("Київ", f"{GEORGE}|{old_variant}", b"old-russian-clip")
+    assert await svc.synthesize("Київ", language="uk") == b"new-clip"
+    assert svc.cache.get("Київ", f"{GEORGE}|{old_variant}") is not None
+
+    # Unchanged keys for the other languages (pre-change formula, literal).
+    assert svc._cache_voice(primary, GEORGE, svc.style_for("en"), "Q?") == (
+        f"{GEORGE}:{V4}:1.1"
+    )
+    assert svc._cache_voice(primary, GEORGE, svc.style_for("sk"), "Q?") == (
+        f"{GEORGE}:{V4}:1.07"
+    )
+    assert svc._cache_voice(primary, JOSEF, svc.style_for("cs"), "Q?") == (
+        f"{JOSEF}:{V4}:1.07"
+    )
 
 
 def test_cache_key_changes_with_model_and_speed_but_not_for_unstyled_speech():
@@ -150,9 +163,10 @@ def test_cache_key_changes_with_model_and_speed_but_not_for_unstyled_speech():
 
     sk = svc.remote_key_for("Otázka?", "sk")
     assert sk != legacy  # a faster reading must not replay the old clip
-    # Unstyled speech (uk, unknown language) keeps the key every clip had, so
-    # nothing already recorded is paid for again.
-    assert svc.remote_key_for("Otázka?", "uk") == legacy
+    # Unstyled speech (unknown language) keeps the key every clip had, so
+    # nothing already recorded is paid for again. uk now has a style (language
+    # hint) and is re-recorded under new keys on purpose.
+    assert svc.remote_key_for("Otázka?", "uk") != legacy
     assert svc.remote_key_for("Otázka?", None) == legacy
 
     faster = SpeechStyle(model=FLASH, speed=1.2)

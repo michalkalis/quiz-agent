@@ -95,9 +95,7 @@ def cache_voice(voice: str, model: Optional[str], style: Optional[SpeechStyle]) 
     key every clip had before styles), else voice + model + speed, so a faster
     or other-model reading never replays the old clip and the old clip stays
     in R2 for a rollback."""
-    # A style that only names the language (uk) reads exactly as before, so
-    # it keeps the key every clip already has.
-    if style is None or (style.speed is None and style.model is None):
+    if style is None:
         return voice
     return f"{voice}:{model}:{style.speed or 1.0:g}"
 

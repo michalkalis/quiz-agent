@@ -170,14 +170,7 @@ class ElevenLabsTTSProvider:
         old ones (#231). None for Latin text keeps its cache keys unchanged."""
         if not is_cyrillic(text):
             return None
-        # `language_code` only pins the language (Ukrainian must never be guessed
-        # as Russian); it does not change the voice's sound, so already cached
-        # clips keep their key.
-        sent = {
-            k: v
-            for k, v in self.payload_for(text, style).items()
-            if k not in ("text", "language_code")
-        }
+        sent = {k: v for k, v in self.payload_for(text, style).items() if k != "text"}
         return json.dumps(sent, sort_keys=True)
 
     async def synthesize(

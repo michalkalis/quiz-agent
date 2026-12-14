@@ -60,6 +60,7 @@ Cez #262 — Samostatné testovanie hlasu z nahrávok bety: prehrať nahrávky z
 - Povely počas čítania: preskúmať cestu bez režimu hovoru na nahrávkach (263.8).
 - Neistý prepis: ukázať, čo appka počula, a nechať potvrdiť; ak nerozumela vôbec nič, spýtať sa ešte raz (263.7).
 - Hlasové povely treba hovoriť oveľa hlasnejšie než odpovede. Nový krok 263.10.
+- Nové nahovorenie povelov rovnakým hlasom (263.4c): **odložené**, founder 2026-12-14: „nechaj ako je“, vypočutie 48 nahrávok teraz nie je priorita. Nahrávky sú pripravené v rozpracovanom PR `fix/263-phase-prompts-same-voice`.
 
 ### 263.9 Nahrávanie hneď po „odpovedaj“
 Zmerať oneskorenie medzi koncom povelu a živým mikrofónom z dát z jazdy, potom ho odstrániť (mikrofón pripraviť už počas povelu). Signál zahrať až pri živom mikrofóne a nesmie zdržať začiatok nahrávania.

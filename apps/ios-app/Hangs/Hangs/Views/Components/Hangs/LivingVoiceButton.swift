@@ -68,8 +68,13 @@ struct LivingVoiceButton: View {
                             .opacity(busyLabel == nil ? 1 : 0)
                             .accessibilityHidden(busyLabel != nil)
                         if let busyLabel {
+                            // About 1.5x the label's cap height, in the label's own colour:
+                            // a driver must see it at a glance (founder 2026-12-14).
                             ProgressView()
+                                .controlSize(.large)
+                                .scaleEffect(0.8)
                                 .tint(textColor)
+                                .foregroundStyle(textColor)
                                 .accessibilityLabel(Text(busyLabel))
                                 .accessibilityIdentifier("question.processingIndicator")
                         }

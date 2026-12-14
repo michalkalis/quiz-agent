@@ -14,7 +14,7 @@
 //  the signals must be clearly audible, a little quieter than the voice. The
 //  gap moved from about 12 LU to about 5 LU for the mic-live tone; the command
 //  tick stays perceptibly quieter (2-3 LU under the mic tone); the new "not
-//  understood" buzz sits about 5 LU under the tick.
+//  understood" buzz sits 2-3 LU under the tick (2026-12-14: 5 LU was not heard in the car).
 //
 //  Fixtures: one question clip per voice from production (en and sk George,
 //  cs Josef), the backend's mastered MP3s unchanged (`Resources/speech_*.mp3`).
@@ -69,10 +69,10 @@ struct EarconLoudnessTests {
     /// WHY (founder 2026-12-14): the buzz says "heard you, no command" and
     /// must not disturb: clearly softer than the acknowledgement (about 6 LU),
     /// yet not so soft that road noise hides it.
-    @Test("The not-understood buzz is about 5 LU under the command tick and still audible")
+    @Test("The not-understood buzz is 2-3 LU under the command tick and still audible")
     func buzzSitsUnderTick() throws {
         let gap = toneLoudness(.commandAck) - toneLoudness(.notUnderstood)
-        #expect((3.5 ... 6.5).contains(gap), "buzz is \(gap) LU under the tick")
+        #expect((2.0 ... 3.5).contains(gap), "buzz is \(gap) LU under the tick")
         for fixture in Self.speechFixtures {
             #expect(toneLoudness(.notUnderstood) > (try speechLoudness(fixture)) - 15, "the buzz would vanish under road noise")
         }

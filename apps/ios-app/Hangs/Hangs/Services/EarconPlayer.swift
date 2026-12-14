@@ -219,10 +219,10 @@ enum EarconTone {
     /// quieter than the mic tone (the "go" cue): about 2.5 LU under it, from
     /// its 40 ms length as much as the peak. Measured, see `EarconLoudnessTests`.
     static let tickPeak: Double = 0.155
-    /// The "not understood" buzz: about 5 LU under the command tick, so it
+    /// The "not understood" buzz: 2-3 LU under the command tick (a quieter one, 5 LU, was not heard in the car), so it
     /// never competes with an acknowledgement (founder 2026-12-14: faint,
     /// short, does not disturb). Measured, see `EarconLoudnessTests`.
-    static let buzzPeak: Double = 0.117
+    static let buzzPeak: Double = 0.15
 
     static func peak(for earcon: Earcon) -> Double {
         switch earcon {

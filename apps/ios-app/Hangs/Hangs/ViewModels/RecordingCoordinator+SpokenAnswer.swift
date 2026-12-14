@@ -15,7 +15,7 @@
 //   (5.3, "stop" holds the countdown, went with the stop command on
 //   2026-11-22: "again" is the sheet's one word now.)
 //
-//  #260 (founder 2026-12-13, tester feedback): the wait is ONE second with no
+//  #260 (founder 2026-12-13, tester feedback): the wait is short (3 s since #263) with no
 //  countdown on screen. It starts once the listener is live, but never later
 //  than `Config.autoConfirmListenerGrace` after the read-back ended. Speech
 //  still holds it while it lasts (at most `speechHoldLimitSeconds`), so a slow
@@ -29,7 +29,7 @@ import os
 extension RecordingCoordinator {
     /// How long speech may hold the auto-confirm without the recognizer ending
     /// the utterance — a recognizer that never finalizes must not freeze the sheet.
-    static let speechHoldLimitSeconds = 2
+    static let speechHoldLimitSeconds = 3
 
     /// The sheet shows an answer the driver can still act on by voice: not the
     /// no-answer choice, not being typed, graded or re-transcribed.

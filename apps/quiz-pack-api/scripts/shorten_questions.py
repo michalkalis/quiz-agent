@@ -20,7 +20,8 @@ Usage (from apps/quiz-pack-api/, prod through the SSH tunnel):
 
     python scripts/shorten_questions.py plan --database-url URL --out W.json \\
         [--languages en,sk] [--kinds question] [--held-only] [--quota en=40,sk=20]
-    python scripts/shorten_questions.py rewrite --worklist W.json [--limit 100]
+    python scripts/shorten_questions.py rewrite --worklist W.json [--limit 100] \\
+        [--languages sk,cs] [--retry-failed] [--redo-verified]
     python scripts/shorten_questions.py apply --worklist W.json --database-url URL \\
         --factcheck subscription --paid-sample 0.1 --applied-by NAME --execute [--limit 50]
     python scripts/shorten_questions.py report --worklist W.json --md pairs.md
@@ -121,7 +122,9 @@ async def cmd_rewrite(args: argparse.Namespace) -> int:
         ensure_subscription_login()  # fail loud instead of billing an API
     path = Path(args.worklist)
     data = load_worklist(path)
-    todo = [i for i in data["items"] if sh.wants_rewrite(i, args.retry_failed)][: args.limit]
+    langs = args.languages.split(",") if args.languages else None
+    todo = [i for i in data["items"] if (langs is None or i["lang"] in langs)
+            and sh.wants_rewrite(i, args.retry_failed, args.redo_verified)][: args.limit]
     batches = [todo[s : s + args.batch_size] for s in range(0, len(todo), args.batch_size)]
     shortener = Shortener(args.model)
     sem, lock = asyncio.Semaphore(args.concurrency), asyncio.Lock()
@@ -149,7 +152,9 @@ async def cmd_apply(args: argparse.Namespace) -> int:
         return 2
     path = Path(args.worklist)
     data = load_worklist(path)
-    todo = sa.select_for_apply(data["items"])[: args.limit]
+    langs = args.languages.split(",") if args.languages else None
+    todo = [i for i in sa.select_for_apply(data["items"])
+            if langs is None or i["lang"] in langs][: args.limit]
     questions = [i for i in todo if i["kind"] == "question"]
     embed = None
     if args.execute and questions:
@@ -238,11 +243,16 @@ def main() -> int:
     s.add_argument("--model", default=DEFAULT_MODEL)
     s.add_argument("--retry-failed", action="store_true",
                    help="Also retry post-check/verification failures once, with the reason.")
+    s.add_argument("--redo-verified", action="store_true",
+                   help="Rewrite again verified texts not written yet, and texts the sk/cs "
+                        "language gate held (with its findings), e.g. after a prompt fix.")
+    s.add_argument("--languages", help="Comma list: only these languages this run.")
     ap = sub.add_parser("apply")
     ap.add_argument("--worklist", required=True)
     ap.add_argument("--database-url", required=True)
     ap.add_argument("--limit", type=int, default=None, help="At most this many texts this run.")
     ap.add_argument("--applied-by")
+    ap.add_argument("--languages", help="Comma list: only these languages this run.")
     add_factcheck_args(ap)
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="Default: no gate call, no write.")

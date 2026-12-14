@@ -27,7 +27,7 @@ from app.corpus.overlong_hold import HOLD_KEY, HOLD_KIND, word_count
 from app.corpus.text_edit import VISIBLE_FIELDS, approval_fingerprint
 from app.scoring import craft_guards as cg
 
-PROMPT_VERSION = "shorten-2026-12-13b"
+PROMPT_VERSION = "shorten-2026-12-13c"
 # Work-item states (the work list carries one per item).
 PLANNED = "planned"
 AFTER_PARENT = "after_parent"  # re-translate from the shortened English parent
@@ -39,11 +39,32 @@ ERROR = "error"  # unusable model reply; the next run retries it
 REWRITABLE = (PLANNED, ERROR)
 RETRYABLE = (POSTCHECK_FAILED, VERIFY_FAILED)  # one more try with the rejection reason
 MAX_ATTEMPTS = 2
+# The sk/cs language gate's hold reason (gates-v2, `apply` writes it to the item).
+LANGUAGE_HOLD = "gates_v2=language_fail"
 
 
-def wants_rewrite(item: Mapping[str, Any], retry_failed: bool = False) -> bool:
-    """Resumable: only texts not finished yet (a failed one only on request)."""
+def redo_wanted(item: Mapping[str, Any]) -> bool:
+    """A verified rewrite made under an older prompt that is not written yet
+    (never applied, or only dry-run), or that the language gate held: nothing
+    of it is in the database, so it may be rewritten again. Never an applied
+    text, never a real fact-check verdict, and never twice under one prompt
+    version (a redo is one fresh try, not a loop on the subscription)."""
+    if item["state"] != VERIFIED:
+        return False
+    if (item.get("rewrite_meta") or {}).get("prompt_version") == PROMPT_VERSION:
+        return False
+    return item.get("apply") in (None, "would_gate") or str(
+        item.get("gate_reason") or "").startswith(LANGUAGE_HOLD)
+
+
+def wants_rewrite(
+    item: Mapping[str, Any], retry_failed: bool = False, redo_verified: bool = False
+) -> bool:
+    """Resumable: only texts not finished yet (a failed one only on request,
+    a verified unwritten one only on `redo_verified`)."""
     if item["state"] in REWRITABLE:
+        return True
+    if redo_verified and redo_wanted(item):
         return True
     return (retry_failed and item["state"] in RETRYABLE
             and item.get("attempts", 1) < MAX_ATTEMPTS)

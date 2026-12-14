@@ -422,7 +422,7 @@ async def test_paid_cap_reached_keeps_the_subscription_verdict_and_says_so(
     try:
         rc = await cli.cmd_apply(Namespace(
             execute=True, applied_by="tester", worklist=str(wl), limit=None, database_url="x",
-            factcheck="subscription", paid_sample=0.05))
+            factcheck="subscription", paid_sample=0.05, languages=None))
         applied = cli.load_worklist(wl)["items"][0]["apply"]  # the saved work list
     finally:
         wl.unlink(missing_ok=True)

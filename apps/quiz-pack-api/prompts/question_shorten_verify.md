@@ -5,8 +5,8 @@ Answer each check with true or false:
 - `same_single_answer`: the given correct answer is still right, and it is the only right answer (the alternative answers are accepted spellings of it). For an MCQ: exactly one option fits.
 - `unambiguous`: a player who hears it once knows exactly what is asked; nothing needed to answer was lost.
 - `no_giveaway`: the shortened question does not give the answer away.
-- `no_new_fact`: the new question and the new explanation add no fact, number, name or date that the original question, explanation or source excerpt does not contain.
-- `natural`: it reads as natural, correct {languages} that a native speaker would say (grammar, case endings, word order), not as a translation.
+- `no_new_fact`: the new question and the new explanation add no fact, number, name or date that the original question, explanation or source excerpt does not contain, and every fact they keep or move says exactly what the original said (a comparison the same way round, the same numbers, no qualifier dropped that made it true).
+- `natural`: the shortened question and the new explanation read as natural, correct {languages} that a native speaker would say (grammar, case endings, word order), not as a translation; the correct answer, in the form given, fits the question grammatically.
 
 `verdict` is "pass" only when every check is true, otherwise "fail" with a one-line `reason` in English naming the failed check.
 

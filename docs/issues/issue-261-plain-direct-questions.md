@@ -65,3 +65,24 @@ Prekvapenie ostáva vo výbere faktu a vo vysvetlení, nie v znení otázky: hod
 - Sk/cs translations of a shortened English parent: approved ones go `stale` (trigger) and leave `approved_languages`; held ones stay pending+held. The tool does not re-translate them (`AFTER_PARENT`, later step).
 - Search vectors: `embedding` (serve-time retrieval and recent-question diversity) and `embedding_qa` (import dedup) are not touched by the trigger, so apply embeds the new text again (text-embedding-3-small, importer's function, one batch per gate chunk, same transaction as the text; a failed call writes nothing, `embed_failed`, retried). Cost about $0.00000x per text, well under a cent for 3,600 texts; `backfill_embedding_qa.py` only fills NULLs, so it is no substitute for the `embedding` column. `--execute` needs `OPENAI_API_KEY`.
 - Paid cap reached: the paid spot check is skipped, the Opus verdict stands, and the apply summary prints `MONTHLY PAID FACT-CHECK CAP REACHED`. `--paid-sample 0.05` is accepted.
+
+## Skrátenie zadržaných otázok v produkcii (2026-12-13/14)
+
+Všetkých 1 090 zadržaných otázok (nad 30 slov) prešlo skrátením a bránami gates-v2, zapísané v produkcii (`--applied-by claude-session-2026-12-13`, `--factcheck subscription --paid-sample 0.05`).
+
+| jazyk | zadržané | späť v App Store | ostáva zadržané: fakty pod 0,90 / fakty zlyhali / jazyková brána / iné | nedá sa skrátiť | prepis neprešiel kontrolou |
+|---|---|---|---|---|---|
+| en | 538 | 392 | 92 / 33 / – / 1 (zakázaný zdroj) | 5 | 15 |
+| sk | 283 | 168 | 36 / 14 / 21 / – | 3 | 41 |
+| cs | 240 | 139 | 32 / 16 / 18 / – | 0 | 35 |
+| uk | 29 | 19 | 6 / 2 / – / – | 0 | 2 |
+
+- **Schválené texty pre dospelých v App Store verzii** (rovnaké počítanie ako tabuľka zadržania): en 1 706 (pred zadržaním 1 852, po ňom 1 314), sk 1 451 (1 667 / 1 289), cs 1 459 (1 653 / 1 328), uk 290 (300 / 271). Sk a cs majú o 6 a 8 textov menej, než by dalo sčítanie: preklady skrátených anglických otázok zastarali (trigger) a App Store ich prekladá za behu.
+- **Kontrola po zápise (len čítanie):** 718 riadkov so záznamom tejto session, všetky `approved` s novým textom, žiadny nad 22 slov; 372 neprešlých ostáva `pending_review` + `overlong_hold` so starým textom; žiadna schválená otázka pre dospelých nad 30 slov. Smoke `api.trubbo.app` OK.
+- **Oprava zadania pre sk/cs** (verzia `shorten-2026-12-13c`): skrátený text písať, ako hovorí rodený hovorca (žiadne kalky, české tvary v slovenčine a naopak), otázka gramaticky sedí na pevnú odpoveď, opraviť aj jazyk vysvetlenia; kontrola „natural“ posudzuje aj vysvetlenie a tvar odpovede. `rewrite --redo-verified` prepísal ešte nezapísané a jazykovou bránou zadržané texty. Jazyková brána potom pustila asi 90 % sk/cs textov.
+- **Platená kontrola faktov:** mesačný strop 10 USD bol na december vyčerpaný, takže všetkých 22 náhodných platených kontrol sa preskočilo a rozhodol verdikt Opus z predplatného. Spotreba predplatného za záverečnú časť: týždenný limit 33 % → 37 %.
+- Niekoľko volaní kontroly faktov (Opus cez `claude -p`) narazilo na limit 8 krokov (`error_max_turns`, chyba v logu); takýto text sa nezapísal (`factcheck_unchecked`) a ďalší beh ho skontroloval znova.
+- **Kandidáti na vyradenie** (pôvodný text tiež neprejde kontrolou, nič sa nevrátilo cez `--release`): svadobná torta (vysvetlenie o prvom výročí bez dôkazu, zdroj 403) a chladiace potrubia Hooverovej priehrady (aj originál len 0,85).
+- 92 anglických otázok drží len dôvera pod 0,90 (45 z nich presne 0,88) bez konkrétnej chyby; či je latka 0,90 pre skrátené texty primeraná, rozhodne founder.
+
+**Ostáva:** asi 2 500 otázok medzi novým pravidlom a 30 slovami je v App Store stále v dlhom tvare. Ďalší krok: `plan` bez `--held-only`, rovnaký postup (rewrite → retry → apply po 100), v týždenných dávkach podľa limitu predplatného.

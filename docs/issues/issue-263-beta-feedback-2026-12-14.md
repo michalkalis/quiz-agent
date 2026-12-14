@@ -1,0 +1,55 @@
+# #263 — Pripomienky z bety 2026-12-14: hlas, povely a obrazovka kvízu v aute
+
+**Triage:** bug + enhancement · in-progress
+**Zdroj:** founder 2026-12-14, jazda autom s najnovším beta buildom (hra po ukrajinsky aj po slovensky). Súvisí: #260 — Pripomienky testerov 2026-12-13, #262 — Samostatné testovanie hlasu z nahrávok bety, #257 — Úvod ako nastavenie hry a živé hlasové tlačidlá.
+
+## Pripomienky a príčiny (z kódu, 2026-12-14)
+
+| # | Pripomienka | Príčina | Istota | Krok |
+|---|---|---|---|---|
+| 1 | Ukrajinská odpoveď sa na potvrdení číta po rusky | Pre `uk` server neposiela hlasovej službe jazyk; model ho pri krátkej cyrilike háda | pravdepodobné | 263.3 |
+| 2 | Niektoré otázky s možnosťami veľmi potichu (uk) | Hlasitosť sa vyrovnáva podľa špičky, nie podľa vnímanej hlasitosti; uk sa nikdy nemerala | pravdepodobné | 263.4 |
+| 3 | Iný hlas a hlasitosť pri „premýšľaj“, „odpovedaj“ | Nahrávky povelov sú z 11-24 až 12-01 (starší model), otázky sk/cs/en číta od 12-07 novší model; nie je to zámer | pravdepodobné | 263.4 |
+| 4 | Skáče hlasitosť, na displeji auta blikol hovor | Potláčanie ozveny pri zapnutí mikrofónu prepne telefón do režimu hovoru; druhý kandidát je automatický pokus, ktorý počas kvízu mení nastavenie zvuku | odhad, treba dáta zo zariadenia | 263.6 |
+| 5 | Na „znova“ nie je čas; povely už počas čítania | Okno skrátené z 5 s na 1 s (#260.2); počas čítania sa nepočúva vôbec | potvrdené | 263.2, 263.8 |
+| 6 | Pri hovorení povelu žiadna odozva, po dopovedaní ticho | Guľa má pri počúvaní povelov stálu úroveň (nie mikrofón); plnenie tlačidla odstránené 12-10 (PR #1205); potvrdzovací tón je tichý a hrá len po rozpoznaní | potvrdené | 263.5 |
+| 7 | Oranžový text nad tlačidlami, posúva kartu | „Nebolo ti rozumieť“ po nerozpoznanom povele, bliká a mení výšku | potvrdené | 263.1 |
+| 8 | Riadok s modelom a prekladom, sivý pásik | Riadok je zapnutý pre všetky beta buildy; pásik je ukazovateľ spracovania | potvrdené / pravdepodobné | 263.1 |
+| 9 | Po odpovedi žiadny ukazovateľ spracovania | Je ním len ten 3-bodový sivý pásik | potvrdené | 263.1 |
+| 10 | Chýba signál po „odpovedaj“ | Tón sa spúšťa vždy, ale je o 12 LU tichší než reč, trvá 140 ms a hrá skôr, než auto obnoví prehrávanie | pravdepodobné | 263.4 |
+| 11 | Odpoveď zo zadnej sedačky = „bez odpovede“ | Tichý hlas neprejde prahom detektora (7 dB nad hlukom); server neistý prepis zahodí; v hre na čas je to hneď zlá odpoveď | pravdepodobné, nemerané | 263.7 |
+
+## Kroky
+
+### 263.1 Obrazovka kvízu (PR `fix/263-quiz-screen-beta-feedback`)
+Riadok s modelom len v Debug buildoch (hodnotenie otázky v bete ostáva). Namiesto sivého pásika viditeľný ukazovateľ bez textu v hlavnom tlačidle, bez zmeny výšky. Text „Nebolo ti rozumieť“ preč, nerozpoznaný povel ukáže len jantárová žiara.
+
+### 263.2 Potvrdenie odpovede: 3 s (PR `fix/263-confirm-window-3s`)
+Okno 1 s → 3 s pri živom poslucháčovi, najneskôr 4 s po dočítaní, reč drží 3 s. Ostatné z #260.2 ostáva (bez odpočtu, zhovievavé „znova“).
+
+### 263.3 Ukrajinčina vždy po ukrajinsky (PR `fix/uk-tts-forced-language`, server)
+Pri `uk` poslať hlasovej službe jazyk výslovne. Model, hlas ani nastavenia hlasu sa nemenia. Ak ruský zostane aj text na obrazovke, príčina je v prepise reči, nie v čítaní: overiť na nahrávkach z jazdy.
+
+### 263.4 Jedna hlasitosť a jeden hlas
+- Server: vyrovnávať podľa vnímanej hlasitosti (LUFS) namiesto špičky; rozhodnúť, čo s nahrávkami v cache (prepočítať bez novej syntézy, ak sa dá).
+- Nahrávky povelov (`PhasePrompts`) vyrobiť znova tým istým modelom a hlasom, akým sa čítajú otázky v danom jazyku, a na rovnakú hlasitosť. Malá útrata ElevenLabs (desiatky krátkych nahrávok).
+- Tón „mikrofón je otvorený“: hlasnejší a dlhší, zahrať až keď mikrofón naozaj beží. Mení rozhodnutie z 11-21 (tiché tóny): potvrdiť s founderom.
+- Zmerať ukrajinčinu rovnako ako en/sk/cs.
+
+### 263.5 Odozva pri hlasovom povele
+- Guľa sa hýbe podľa skutočnej úrovne mikrofónu aj pri počúvaní povelov (poslucháč dnes úroveň nehlási).
+- Tlačidlo sa zvýrazňuje, kým sa povel rozpoznáva (údaj `CommandHeard.inProgress` sa stále počíta). Vracia to, čo PR #1205 z 12-10 odstránil: founder to 12-14 žiada znova.
+- Po dopovedaní zreteľný signál, aj keď povel nebol rozpoznaný (dnes tón len po zhode, potichu).
+- Skúšobná obrazovka na povely v diagnostike bety: len ak nebude stačiť bežná beta.
+
+### 263.6 Hovor na displeji auta a skákanie hlasitosti
+Najprv dáta: záznamy z jazdy foundera (trasa zvuku, zapnutie potláčania ozveny, zásahy automatického pokusu). Až potom oprava. Kandidáti: nezapínať potláčanie ozveny, keď je pripojené auto; automatický pokus nemeniť nastavenie zvuku počas kvízu v aute.
+
+### 263.7 Tiché odpovede (zadná sedačka)
+Cez #262 — Samostatné testovanie hlasu z nahrávok bety: prehrať nahrávky z tejto jazdy a zmerať, kde sa odpoveď stratila (detektor, alebo odmietnutie na serveri). Kandidáti: neistý prepis ukázať na potvrdení namiesto zahodenia; jeden automatický pokus navyše aj vtedy, keď detektor nič nezachytil, ale nahrávka nie je ticho.
+
+### 263.8 Povely už počas čítania (čaká na rozhodnutie)
+„Znova“ počas čítania odpovede a „odpovedz“ počas čítania otázky. Spoľahlivo to ide len s potláčaním ozveny, a to je v aute cez Bluetooth práve príčina režimu hovoru (bod 4). Bez neho appka počuje vlastný hlas z reproduktorov auta. Možnosť na preskúmanie: počúvať bez potláčania ozveny a čítaný text z prepisu odfiltrovať; treba vyskúšať na nahrávkach.
+
+## Stav
+- 2026-12-14: 263.1, 263.2, 263.3 v práci (PR). Ostatné čakajú na dáta alebo rozhodnutie foundera.

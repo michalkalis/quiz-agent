@@ -46,6 +46,13 @@ nonisolated struct AnswerCapturedReport: Equatable, Sendable {
     var peakDb: Int?
     /// #240.9: granted / denied / undetermined when the recording stopped.
     var micPermission: String?
+    /// #263.9: whether the mic engine was already running when the
+    /// recording started keeping audio (no engine start in between).
+    var micWarm: Bool?
+    /// #263.9: ms from the end of the spoken line right before the mic
+    /// ("Answer.", the retry line) to the first kept buffer; nil when no
+    /// line preceded it (a tap, a command).
+    var promptToCaptureMs: Int?
 
     /// How long the recording ran on after the last word: the cost of a
     /// detector that waits too long.
@@ -78,6 +85,8 @@ nonisolated struct AnswerCapturedReport: Equatable, Sendable {
             ("mic_open_delay_ms", micOpenDelayMs.map { .int($0) }),
             ("peak_db", peakDb.map { .int($0) }),
             ("mic_permission", micPermission.map { .string($0) }),
+            ("mic_warm", micWarm.map { .bool($0) }),
+            ("prompt_to_capture_ms", promptToCaptureMs.map { .int($0) }),
         ]
         for flag in VoiceExperimentFlag.allCases {
             guard let value = flags[flag] else { continue }

@@ -52,6 +52,11 @@ struct RecordingState {
     /// Read by `answer_captured` and by the length of the recording window.
     var recordingTrigger: RecordingTrigger?
     var micOpenDelayMs: Int?
+    /// #263.9: whether the engine was already running when the recording
+    /// started keeping audio, and ms from the end of the spoken prompt before
+    /// it ("Answer.", the retry line) to that moment; nil without a prompt.
+    var micWarm: Bool?
+    var promptToCaptureMs: Int?
 
     // Question-scoped — must SURVIVE pair exits (only full `reset()` clears
     // it): the audio URL is replayed from .showingResult.
@@ -86,6 +91,8 @@ struct RecordingState {
         emptyAnswerRetryHintQuestionKey = nil
         recordingTrigger = nil
         micOpenDelayMs = nil
+        micWarm = nil
+        promptToCaptureMs = nil
     }
 
     /// Drop the whole subset atomically (full teardown, T7 unified reset model).

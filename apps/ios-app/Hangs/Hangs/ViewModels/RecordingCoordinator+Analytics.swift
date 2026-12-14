@@ -65,7 +65,9 @@ extension RecordingCoordinator {
             trigger: recordingTrigger?.analyticsValue,
             micOpenDelayMs: micOpenDelayMs,
             peakDb: detection.peakDb.map { Int($0.rounded()) },
-            micPermission: audioService.microphonePermissionStatus.analyticsValue
+            micPermission: audioService.microphonePermissionStatus.analyticsValue,
+            micWarm: micWarm,
+            promptToCaptureMs: promptToCaptureMs
         )
         trackAnalytics(.answerCaptured(report))
     }

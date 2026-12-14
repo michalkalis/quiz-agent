@@ -140,14 +140,17 @@ extension RecordingCoordinator {
         let speaks = !isMuted()
         if speaks {
             // App TTS: no live input under it (#119/#149) and the command
-            // window stays closed while it plays. The recording re-arms the mic.
-            stopSilenceDetectionListening()
+            // window stays closed while it plays. #263.9: the engine may run
+            // under it, held (nothing kept or transcribed); otherwise the
+            // recording re-arms the mic.
+            if !holdMicForPrompt() { stopSilenceDetectionListening() }
             isSpeakingRetryPrompt = true
             setPlayingAnswerReadBack(true)
         }
 
         guard transition(to: .askingQuestion) else {
             finishRetryPrompt()
+            releaseUnusedPromptHold()
             return
         }
         // After the transition: leaving the recording/processing pair resets the
@@ -160,17 +163,24 @@ extension RecordingCoordinator {
         if speaks { noteSpokenLine(text) }
         let task = Task { [weak self] in
             guard let self else { return }
-            if speaks { await self.speakRetryPrompt(text) }
+            if speaks {
+                await self.speakRetryPrompt(text)
+                self.notePromptEnded()
+            }
             self.finishRetryPrompt()
             guard !Task.isCancelled,
                   self.quizState() == .askingQuestion,
                   self.attemptLedger.owns(owner, "emptyAnswer.retry")
-            else { return }
+            else {
+                self.releaseUnusedPromptHold()
+                return
+            }
             // #189 M3: paused while the prompt played — the mic stays shut.
             // P9: drop the re-record latch too, or resuming finds this
             // question's own window (`startRecordingOrTimer`) blocked by it and
             // the question sits with no countdown and no mic.
             guard !self.isPaused() else {
+                self.releaseUnusedPromptHold()
                 self.setIsRerecording(false)
                 self.attemptLedger.record(.prompt, "emptyAnswer.retryHeldByPause")
                 return

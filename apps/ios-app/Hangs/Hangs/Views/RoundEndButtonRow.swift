@@ -19,17 +19,19 @@ struct RoundEndButtonRow<Main: View>: View {
         HStack(spacing: Theme.Hangs.Spacing.xs) {
             main()
                 .frame(maxWidth: .infinity)
-            LivingVoiceButton(
-                title: "Home",
-                role: .secondary,
-                hue: .blue,
-                state: viewModel.endScreenButtonState(for: .home, on: .setEnd),
-                level: QuestionVoiceControls.commandListeningLevel
-            ) {
-                viewModel.resetToHome()
+            CommandOrbLevel(meter: viewModel.commandInputLevel) { level in
+                LivingVoiceButton(
+                    title: "Home",
+                    role: .secondary,
+                    hue: .blue,
+                    state: viewModel.endScreenButtonState(for: .home, on: .setEnd),
+                    level: level
+                ) {
+                    viewModel.resetToHome()
+                }
+                .accessibilityIdentifier(homeIdentifier)
+                .fixedSize(horizontal: true, vertical: false)
             }
-            .accessibilityIdentifier(homeIdentifier)
-            .fixedSize(horizontal: true, vertical: false)
         }
         // The pair scales together and stops at the size where both words still fit on one line.
         .dynamicTypeSize(...QuestionVoiceFooter.pairTypeCap)
@@ -43,14 +45,16 @@ struct RoundEndNextButton: View {
     let action: () -> Void
 
     var body: some View {
-        LivingVoiceButton(
-            title: "Next quiz",
-            spokenTitle: "Next (the spoken word at the round end)",
-            role: .primary,
-            hue: .green,
-            state: viewModel.endScreenButtonState(for: .next, on: .setEnd),
-            level: QuestionVoiceControls.commandListeningLevel,
-            action: action
-        )
+        CommandOrbLevel(meter: viewModel.commandInputLevel) { level in
+            LivingVoiceButton(
+                title: "Next quiz",
+                spokenTitle: "Next (the spoken word at the round end)",
+                role: .primary,
+                hue: .green,
+                state: viewModel.endScreenButtonState(for: .next, on: .setEnd),
+                level: level,
+                action: action
+            )
+        }
     }
 }

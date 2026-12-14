@@ -54,22 +54,27 @@ extension HomeView {
             .accessibilityIdentifier("home.cancelStart")
         } else if viewModel.isFamilyModeOn {
             // #236: the mode is remembered, so Start names it (founder 2026-11-18).
-            LivingVoiceButton(
-                title: "Start with kids",
-                state: viewModel.familyRound == nil ? .disabled : viewModel.homeStartLivingState
-            ) {
-                viewModel.startFromHome()
+            CommandOrbLevel(meter: viewModel.commandInputLevel, rest: 0) { level in
+                LivingVoiceButton(
+                    title: "Start with kids",
+                    state: viewModel.familyRound == nil ? .disabled : viewModel.homeStartLivingState,
+                    level: level
+                ) {
+                    viewModel.startFromHome()
+                }
+                .frame(height: Metrics.startHeight)
+                .accessibilityIdentifier("home.startFamily")
             }
-            .frame(height: Metrics.startHeight)
-            .accessibilityIdentifier("home.startFamily")
         } else {
             // #174 (founder 2026-09-09): "Start" — the title IS the voice command.
             // #257.5: it lives while Home listens for the word, else a plain button.
-            LivingVoiceButton(title: "Start", state: viewModel.homeStartLivingState) {
-                viewModel.startFromHome()
+            CommandOrbLevel(meter: viewModel.commandInputLevel, rest: 0) { level in
+                LivingVoiceButton(title: "Start", state: viewModel.homeStartLivingState, level: level) {
+                    viewModel.startFromHome()
+                }
+                .frame(height: Metrics.startHeight)
+                .accessibilityIdentifier("home.startQuiz")
             }
-            .frame(height: Metrics.startHeight)
-            .accessibilityIdentifier("home.startQuiz")
         }
     }
 

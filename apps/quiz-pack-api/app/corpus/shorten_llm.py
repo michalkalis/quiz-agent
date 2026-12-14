@@ -88,6 +88,31 @@ def build_prompt(path: Path, payloads: Sequence[dict], **fields: str) -> str:
     return prompt.replace("{items}", json.dumps(list(payloads), ensure_ascii=False, indent=1))
 
 
+def structure_rule() -> str:
+    """The sk/cs/uk question-structure rule the translator already follows
+    (one source: `translate.QUESTION_STRUCTURE_RULE`), so a shortened native
+    question is held to the same rule as a translated one."""
+    from scripts.translation_runner.translate import QUESTION_STRUCTURE_RULE
+
+    return QUESTION_STRUCTURE_RULE.format(language="Slovak, Czech or Ukrainian")
+
+
+def _previous_attempt(item: Mapping[str, Any]) -> dict[str, Any] | None:
+    """What the last version was rejected for: the editor's reason, or the
+    native proofreader's findings when the language gate held it at apply."""
+    new = item.get("rewrite")
+    if not new:
+        return None
+    if item["state"] in sh.RETRYABLE:
+        return {"question": new["question"], "rejected_because": item.get("reason")}
+    if str(item.get("gate_reason") or "").startswith(sh.LANGUAGE_HOLD):
+        language = (item.get("gate_record") or {}).get("language") or {}
+        return {"question": new["question"], "explanation": new["explanation"],
+                "rejected_because": "native proofreader: "
+                + "; ".join(language.get("findings") or ["language"])}
+    return None
+
+
 def parse_items(reply: str) -> dict[int, dict]:
     """`{"items": [...]}` -> index -> item; raises on anything else."""
     cleaned = reply.strip()
@@ -116,15 +141,18 @@ class Shortener:
         stamp = {"model": self.model, "prompt_version": sh.PROMPT_VERSION,
                  "at": datetime.now(UTC).isoformat()}
         for it in items:
-            if it["state"] in sh.RETRYABLE and it.get("rewrite"):
-                it["previous_attempt"] = {"question": it["rewrite"]["question"],
-                                          "rejected_because": it.get("reason")}
-            for stale in ("rewrite", "verify", "reason"):
+            if it["state"] == sh.VERIFIED:  # a redo: an older retry's reason is moot
+                it.pop("previous_attempt", None)
+            if (previous := _previous_attempt(it)) is not None:
+                it["previous_attempt"] = previous
+            # A redo drops the old apply outcome too: the new text gets its own gates.
+            for stale in ("rewrite", "verify", "reason", "apply", "gate_record", "gate_reason"):
                 it.pop(stale, None)
             it["attempts"] = it.get("attempts", 0) + 1
         try:
             replies = await self._ask(build_prompt(
-                REWRITE_PROMPT, [_rewrite_payload(i, it) for i, it in enumerate(items, 1)]))
+                REWRITE_PROMPT, [_rewrite_payload(i, it) for i, it in enumerate(items, 1)],
+                structure_rule=structure_rule()))
         except Exception as exc:  # noqa: BLE001 — call boundary: retried next run
             logger.warning("shorten: rewrite batch failed: %s", exc)
             for it in items:

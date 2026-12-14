@@ -10,15 +10,22 @@ WHAT MUST NOT CHANGE:
 - The SAME language as the item (`language`), written the way a native speaker would say it. Never translate from English; for a translation item the English text is only a reference for meaning.
 - The same question type: an MCQ stays a question its options answer; a true/false item stays a statement or question that is true or false.
 - Never add a fact, number, name or date that is not in the original question, the explanation or the source excerpt.
+- A fact you keep or move says exactly what the original says: a comparison stays the same way round (who is warmer, who came first), numbers stay the same, and a qualifier that makes it true stays ("two of the three band members", "is said to", "probably").
 
 THE EXPLANATION:
 - Any interesting fact you drop from the question moves into `explanation`, unless the explanation already says it.
-- The explanation stays at most 2 spoken sentences, in the item's language. If nothing moves, return the explanation unchanged, character for character.
+- The explanation stays at most 2 spoken sentences, in the item's language. If nothing moves and its language is correct, return the explanation unchanged, character for character.
+
+SLOVAK, CZECH AND UKRAINIAN ITEMS (`language` sk, cs or uk). A native proofreader then checks every field read aloud (question, answer, options, explanation) and holds the item for any real error:
+{structure_rule}
+- Write it the way native speakers actually say it, not as a translation from English: no calques of English phrases or English word order, no Czech words or forms in a Slovak text or the reverse.
+- The answer is fixed, so ask so that `correct_answer`, in exactly the form given, is the grammatically fitting reply (its case must fit the question: for the answer "bazalka" ask "Která bylinka…?", not "Do lístků jaké bylinky…?").
+- If the explanation has a grammar error, a wrong case or ending, an unnatural or calqued wording, fix that wording even when no fact moves into it. Wording only: the same facts, nothing added or dropped.
 
 OPTIONS READ OUT IN THE QUESTION (`type` "text_multichoice", or "a) … b) …" in the text):
 Keep the options word for word at the end of the question and shorten only the part before them. If the whole text still cannot meet the rule, return `cannot_shorten` with reason "options read out in the question".
 
-A RETRY (`previous_attempt` present): that version was rejected for `rejected_because`. Fix exactly that problem; often the short context form with the one clue that makes the question unambiguous is the answer. If it cannot be fixed within the rule, return `cannot_shorten`.
+A RETRY (`previous_attempt` present): that version was rejected for `rejected_because` (from the independent editor or the native proofreader). Fix exactly that problem; often the short context form with the one clue that makes the question unambiguous is the answer. If it cannot be fixed within the rule, return `cannot_shorten`.
 
 WHEN IT CANNOT BE DONE:
 Return `cannot_shorten` with a short reason (in English) when every short version would be ambiguous (more than one right answer), trivial, or would give the answer away; or when the question only makes sense after its story (for example "What was wrong with the plane?"). Do not force a bad question; a person decides about these.

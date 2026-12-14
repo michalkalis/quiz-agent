@@ -4,9 +4,9 @@
 //
 //  #257.2: the small pieces the quiz screen draws now that the hint bar is
 //  gone: the calm line for
-//  the states a player must know (`QuestionVoiceNote`), the low progress
-//  line that replaced the bar's "Processing…", and the answer-time line on the
-//  question card. (The recording button is `ListeningAnswerButton`.)
+//  the states a player must know (`QuestionVoiceNote`) and the answer-time line
+//  on the question card. (#263: the grey progress line is gone; the Answer
+//  button shows a spinner while the app works.) (The recording button is `ListeningAnswerButton`.)
 //
 
 import SwiftUI
@@ -80,23 +80,6 @@ struct QuestionVoiceNoteLine: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-    }
-}
-
-/// "Evaluating" as a low, quiet progress line: no bar, no words on screen.
-/// VoiceOver still hears what is happening.
-struct QuestionProgressLine: View {
-    /// What the app is doing, for VoiceOver only: "Processing…" or "Skipping the question".
-    let label: LocalizedStringKey
-
-    var body: some View {
-        ProgressView()
-            .progressViewStyle(.linear)
-            .tint(Theme.Hangs.Colors.muted)
-            .frame(height: 3)
-            .padding(.vertical, Theme.Hangs.Spacing.xxs)
-            .accessibilityLabel(Text(label))
-            .accessibilityIdentifier("question.processingIndicator")
     }
 }
 

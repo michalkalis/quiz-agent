@@ -53,6 +53,6 @@ extension AppScreen {
         vm.currentSession = Fixtures.makeActiveSession()
         vm.currentQuestion = question
         vm.quizState = .askingQuestion
-        return AnyView(QuestionView(viewModel: vm, debugSurfaces: false))
+        return AnyView(QuestionView(viewModel: vm, showsProvenance: false))
     }
 }

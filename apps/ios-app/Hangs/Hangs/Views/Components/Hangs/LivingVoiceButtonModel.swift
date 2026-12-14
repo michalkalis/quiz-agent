@@ -94,3 +94,16 @@ struct OrbDynamics: Equatable {
         phase += dt * (1 + 2.4 * energy)
     }
 }
+
+extension QuizState {
+    /// #263 (founder 2026-12-14): what a button says to VoiceOver while the app
+    /// works on the player's behalf, in place of its word; nil = not busy. The
+    /// screen shows a spinner there, with no text.
+    var busyLabel: LocalizedStringKey? {
+        switch self {
+        case .processing: "Processing…"
+        case .skipping: "Skipping the question"
+        default: nil
+        }
+    }
+}

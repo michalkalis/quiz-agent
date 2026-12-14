@@ -127,7 +127,7 @@ enum HeroScreen: String, CaseIterable {
             // #208: the frozen screen is the question being READ, which the bar
             // now only claims while a read really plays.
             vm.isPlayingQuestionTTS = true
-            return AnyView(QuestionView(viewModel: vm, debugSurfaces: false))
+            return AnyView(QuestionView(viewModel: vm, showsProvenance: false))
 
         case .questionMCQ:
             let vm = Self.quizViewModel()
@@ -135,7 +135,7 @@ enum HeroScreen: String, CaseIterable {
             vm.quizState = .askingQuestion
             vm.settings.thinkingTime = 30
             vm.thinkingTimeCountdown = 27
-            return AnyView(QuestionView(viewModel: vm, debugSurfaces: false))
+            return AnyView(QuestionView(viewModel: vm, showsProvenance: false))
 
         case .resultMissed:
             let vm = Self.quizViewModel()

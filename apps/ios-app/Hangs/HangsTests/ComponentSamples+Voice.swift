@@ -18,7 +18,18 @@ nonisolated extension ComponentSample {
             ComponentSample("voiceButton.listening") { voiceRows(.listening) }, // renders LivingVoiceButton
             ComponentSample("voiceButton.recognized") { voiceRows(.recognized) }, // renders LivingVoiceButton
             ComponentSample("voiceButton.disabled") { voiceRows(.disabled) }, // renders LivingVoiceButton
+            ComponentSample("voiceButton.busy") { busyRow }, // renders LivingVoiceButton
         ]
+    }
+
+    /// #263: Answer while the app grades the answer (spinner, no word) beside a normal Next.
+    private static var busyRow: some View {
+        HStack(spacing: 8) {
+            LivingVoiceButton(title: "Answer", role: .primary, hue: .green, state: .disabled, forceStill: true, busyLabel: "Processing…") {}
+            LivingVoiceButton(title: "Next (skip question)", role: .secondary, hue: .blue, state: .disabled, forceStill: true) {}
+                .fixedSize(horizontal: true, vertical: false)
+        }
+        .padding(16)
     }
 
     private static func voiceRows(_ state: LivingVoiceButtonState) -> some View {
@@ -58,7 +69,7 @@ nonisolated extension ComponentSample {
         ]
     }
 
-    /// The quiet lines of the solo question screen (#257.2). `QuestionProgressLine` is an
+    /// The quiet lines of the solo question screen (#257.2). The busy Answer button's spinner is an
     /// indeterminate ProgressView and its sibling `ListeningAnswerButton` is snapshotted only
     /// still (`forceStill`); moving, no frame of either is the same twice.
     static var voiceLines: [ComponentSample] {

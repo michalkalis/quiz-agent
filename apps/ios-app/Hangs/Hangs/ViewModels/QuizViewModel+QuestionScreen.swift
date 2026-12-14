@@ -120,11 +120,16 @@ extension QuizViewModel {
     }
 
     /// #257.2: the one line the screen keeps near its buttons now that the
-    /// hint bar is gone (commands off, mic refused, "didn't catch that").
+    /// hint bar is gone (commands off, mic refused, spelling hint).
+    ///
+    /// #263 (founder 2026-12-14): a spoken command that matched nothing is NOT a
+    /// line here any more. It flashed too briefly to read and moved the question
+    /// card; the amber glow (`voiceFeedbackPhase == .unmatched`) still tells it.
+    /// The confirmation sheet keeps its own note (`sheetVoiceNote`).
     func questionVoiceNote(phase: QuestionListenPhase?) -> QuestionVoiceNote? {
         QuestionVoiceNote.current(
             accessory: phase.flatMap { commandsAccessory(for: $0) },
-            feedback: voiceFeedbackPhase,
+            feedback: .idle,
             answerNote: answerBarNote,
             isRecording: quizState == .recording
         )

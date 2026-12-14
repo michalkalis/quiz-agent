@@ -20,11 +20,12 @@ struct QuestionView: View {
     var ratingEntry: QuestionRatingEntry?
     /// #255: the ⋯ menu's "Report question" in every build; nil = no row.
     var reportEntry: QuestionReportEntry?
-    /// #176: whether TestFlight/Debug-only surfaces may render — here the
-    /// provenance + review-badge row under the question. Injected as a plain
-    /// Bool (the `QuestionRatingEntry.isEnabled` pattern) so a test can force
-    /// both an App Store and a TestFlight build without faking a receipt.
-    var debugSurfaces: Bool = BuildChannel.debugSurfacesEnabled()
+    /// #176: whether the provenance row (model · language · review badge) under
+    /// the question renders. #263 (founder 2026-12-14): Debug builds only, no
+    /// longer TestFlight. Injected as a plain Bool (the
+    /// `QuestionRatingEntry.isEnabled` pattern) so a test can force either state
+    /// without faking a receipt.
+    var showsProvenance: Bool = BuildChannel.provenanceRowEnabled()
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.hangsCardMotion) private var cardMotion
@@ -581,7 +582,7 @@ struct QuestionView: View {
             // #176: model · language · review badge, TF/Debug only, under the card.
             QuestionProvenanceRow(
                 question: question,
-                isEnabled: debugSurfaces,
+                isEnabled: showsProvenance,
                 horizontalPadding: Metrics.gutter
             )
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { provenanceHeight = $0 }
@@ -723,13 +724,9 @@ struct QuestionView: View {
         let phase = viewModel.listenPhase(for: question)
         // Recording: the only strip is the answer-time line on the card (#257, 2026-12-10).
         let note = (viewModel.isSilentMode || isRecording) ? nil : viewModel.questionVoiceNote(phase: phase)
-        let busy = viewModel.quizState == .processing || viewModel.quizState == .skipping
-        let showsLine = busy || note != nil
+        let showsLine = note != nil
         return ZStack {
-            if busy {
-                QuestionProgressLine(label: isSkipping ? "Skipping the question" : "Processing…")
-                    .transition(.opacity)
-            } else if let note {
+            if let note {
                 QuestionVoiceNoteLine(note: note, onTurnOn: turnOnCommands, onOpenSettings: openSystemSettings)
                     .transition(.opacity)
             }
@@ -779,7 +776,9 @@ struct QuestionView: View {
                     hue: .blue,
                     state: viewModel.voiceButtonState(for: .next, phase: phase, isDisabled: viewModel.isQuestionScreenBusy),
                     level: QuestionVoiceControls.commandListeningLevel,
-                    height: height
+                    height: height,
+                    // #263: with no Answer button on the row, Next carries the spinner.
+                    busyLabel: viewModel.offersCommand(.answer, on: .question) ? nil : viewModel.quizState.busyLabel
                 ) {
                     Task { await viewModel.skipQuestion() }
                 }
@@ -958,7 +957,7 @@ struct QuestionView: View {
             // card, not on it: its dev colours are not made for a category fill.
             QuestionProvenanceRow(
                 question: question,
-                isEnabled: debugSurfaces,
+                isEnabled: showsProvenance,
                 horizontalPadding: Metrics.gutter
             )
 

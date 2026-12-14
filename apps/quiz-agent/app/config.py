@@ -196,7 +196,9 @@ class Settings(BaseSettings):
     # reads Czech instead of George). A styled language's cache key includes the
     # model, so Flash clips stay in R2: rollback is `TTS_LANGUAGE_STYLES` (JSON)
     # with the previous flash entries (en/sk 1.1/1.07 as before, cs with Josef).
-    # Unlisted languages (uk on v3) are untouched.
+    # Ukrainian only names its language (#231 follow-up, beta 2026-12-14): v3
+    # guesses the language of a short Cyrillic text and read answers in Russian.
+    # Model, voice and settings stay as they were (v3, stability 1.0).
     tts_language_styles: dict[str, dict[str, Any]] = Field(
         default_factory=lambda: {
             "en": {"model": "eleven_v4", "speed": 1.1},
@@ -207,6 +209,7 @@ class Settings(BaseSettings):
                 "language_code": "cs",
                 "voice": "RxVyXZsJK1kay0fTKgd2",  # Josef, tts/voices.py
             },
+            "uk": {"language_code": "uk"},
         }
     )
     # Answer transcription (#208.1): OpenAI is the only answer recogniser

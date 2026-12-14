@@ -25,6 +25,8 @@ struct CommandWindowStats {
     var firstTranscriptMs: Int?
     /// An utterance has results but no final yet.
     var utteranceInProgress = false
+    /// #263.5: the "not understood" buzz played in this window (one per window).
+    var unmatchedBuzzed = false
 }
 
 extension VoiceCommandCoordinator {

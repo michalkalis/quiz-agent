@@ -342,7 +342,8 @@ struct NoAnswerSheetViewTests {
             return ids.contains(id)
         }).compactMap { try? $0.accessibilityIdentifier() }
         #expect(order == ids)
-        let bottomRow = try tree.find(viewWithAccessibilityIdentifier: "confirmation.reRecord").parent()
+        // #263.5: the button sits inside the orb-level wrapper, so the row is the nearest enclosing stack.
+        let bottomRow = try tree.find(viewWithAccessibilityIdentifier: "confirmation.reRecord").find(ViewType.HStack.self, relation: .parent)
         #expect(throws: (any Error).self, "Repeat is not in the bottom row") {
             try bottomRow.find(viewWithAccessibilityIdentifier: "confirmation.repeatQuestion")
         }

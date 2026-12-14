@@ -242,6 +242,7 @@ struct QuestionView: View {
                 repeatState: viewModel.sheetCommandState(for: .repeatQuestion),
                 nextState: viewModel.sheetCommandState(for: .next),
                 voiceNote: viewModel.sheetVoiceNote,
+                commandLevel: viewModel.commandInputLevel,
                 matchedOption: viewModel.matchedVoiceOptionLabel,
                 isPaused: viewModel.isPaused,
                 evaluatingAnswer: viewModel.isEvaluatingAnswer ? submittedAnswer : nil,
@@ -455,21 +456,23 @@ struct QuestionView: View {
     /// reads, so the twin stays hidden from it.
     private func repeatButton(for question: Question) -> some View {
         let phase = viewModel.listenPhase(for: question)
-        return LivingVoiceButton(
-            title: "Repeat",
-            accessibilityTitle: "Repeat question",
-            role: .secondary,
-            hue: .violet,
-            state: viewModel.voiceButtonState(for: .repeatQuestion, phase: phase, isDisabled: !viewModel.canReplayAudio),
-            level: QuestionVoiceControls.commandListeningLevel,
-            onCard: true,
-            height: Metrics.repeatHeight
-        ) {
-            Task { await viewModel.replayQuestionAudio() }
+        return CommandOrbLevel(meter: viewModel.commandInputLevel) { level in
+            LivingVoiceButton(
+                title: "Repeat",
+                accessibilityTitle: "Repeat question",
+                role: .secondary,
+                hue: .violet,
+                state: viewModel.voiceButtonState(for: .repeatQuestion, phase: phase, isDisabled: !viewModel.canReplayAudio),
+                level: level,
+                onCard: true,
+                height: Metrics.repeatHeight
+            ) {
+                Task { await viewModel.replayQuestionAudio() }
+            }
+            .accessibilityIdentifier("question.repeat")
+            .fixedSize(horizontal: true, vertical: false)
+            .accessibilityHidden(true)
         }
-        .accessibilityIdentifier("question.repeat")
-        .fixedSize(horizontal: true, vertical: false)
-        .accessibilityHidden(true)
     }
 
     // MARK: - Question card (#194 "Sklo nad kartami")
@@ -770,20 +773,22 @@ struct QuestionView: View {
             }
             // The command button is not drawn while recording (#257, 2026-12-10).
             if !isRecording {
-                LivingVoiceButton(
-                    title: "Next (skip question)",
-                    role: .secondary,
-                    hue: .blue,
-                    state: viewModel.voiceButtonState(for: .next, phase: phase, isDisabled: viewModel.isQuestionScreenBusy),
-                    level: QuestionVoiceControls.commandListeningLevel,
-                    height: height,
-                    // #263: with no Answer button on the row, Next carries the spinner.
-                    busyLabel: viewModel.offersCommand(.answer, on: .question) ? nil : viewModel.quizState.busyLabel
-                ) {
-                    Task { await viewModel.skipQuestion() }
+                CommandOrbLevel(meter: viewModel.commandInputLevel) { level in
+                    LivingVoiceButton(
+                        title: "Next (skip question)",
+                        role: .secondary,
+                        hue: .blue,
+                        state: viewModel.voiceButtonState(for: .next, phase: phase, isDisabled: viewModel.isQuestionScreenBusy),
+                        level: level,
+                        height: height,
+                        // #263: with no Answer button on the row, Next carries the spinner.
+                        busyLabel: viewModel.offersCommand(.answer, on: .question) ? nil : viewModel.quizState.busyLabel
+                    ) {
+                        Task { await viewModel.skipQuestion() }
+                    }
+                    .accessibilityIdentifier("question.skip")
+                    .fixedSize(horizontal: true, vertical: false)
                 }
-                .accessibilityIdentifier("question.skip")
-                .fixedSize(horizontal: true, vertical: false)
             }
         }
         .padding(.horizontal, Metrics.gutter)

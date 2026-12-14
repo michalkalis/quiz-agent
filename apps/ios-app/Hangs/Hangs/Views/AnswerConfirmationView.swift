@@ -32,6 +32,8 @@ struct AnswerConfirmationView: View {
     var nextState: LivingVoiceButtonState = .idle
     /// The one quiet line for what the bar said that no button can ("didn't catch that").
     var voiceNote: QuestionVoiceNote? = nil
+    /// #263.5: the command listener's mic level, which the listening orbs follow.
+    var commandLevel: RecordingInputLevel? = nil
     /// Pixel snapshots hold the listening orb still.
     var holdsOrbStill = false
     /// #171 Track I: the MCQ option a spoken answer resolved to, pre-formatted
@@ -335,19 +337,21 @@ struct AnswerConfirmationView: View {
         HStack(spacing: Theme.Hangs.Spacing.xs) {
             againButton(role: .primary)
 
-            LivingVoiceButton(
-                title: "Next (skip question)",
-                role: .secondary,
-                hue: .blue,
-                state: nextState,
-                level: QuestionVoiceControls.commandListeningLevel,
-                onCard: true,
-                forceStill: holdsOrbStill
-            ) {
-                editFocused = false
-                onConfirm()
+            CommandOrbLevel(meter: commandLevel) { level in
+                LivingVoiceButton(
+                    title: "Next (skip question)",
+                    role: .secondary,
+                    hue: .blue,
+                    state: nextState,
+                    level: level,
+                    onCard: true,
+                    forceStill: holdsOrbStill
+                ) {
+                    editFocused = false
+                    onConfirm()
+                }
+                .accessibilityIdentifier("confirmation.skip")
             }
-            .accessibilityIdentifier("confirmation.skip")
         }
     }
 
@@ -356,42 +360,46 @@ struct AnswerConfirmationView: View {
     /// Its spoken command stays live.
     @ViewBuilder private var noAnswerRepeat: some View {
         if let onRepeatQuestion, showsNoAnswerChoice {
-            LivingVoiceButton(
-                title: "Repeat",
-                accessibilityTitle: "Repeat question",
-                role: .secondary,
-                hue: .violet,
-                state: isEvaluating ? .disabled : repeatState,
-                level: QuestionVoiceControls.commandListeningLevel,
-                onCard: true,
-                height: Self.repeatHeight,
-                forceStill: holdsOrbStill
-            ) {
-                editFocused = false
-                onRepeatQuestion()
+            CommandOrbLevel(meter: commandLevel) { level in
+                LivingVoiceButton(
+                    title: "Repeat",
+                    accessibilityTitle: "Repeat question",
+                    role: .secondary,
+                    hue: .violet,
+                    state: isEvaluating ? .disabled : repeatState,
+                    level: level,
+                    onCard: true,
+                    height: Self.repeatHeight,
+                    forceStill: holdsOrbStill
+                ) {
+                    editFocused = false
+                    onRepeatQuestion()
+                }
+                .accessibilityIdentifier("confirmation.repeatQuestion")
+                .fixedSize(horizontal: true, vertical: false)
             }
-            .accessibilityIdentifier("confirmation.repeatQuestion")
-            .fixedSize(horizontal: true, vertical: false)
         }
     }
 
     private func againButton(role: LivingVoiceButtonRole) -> some View {
         // The no-answer sheet never has a countdown (it reads 0), so the auto-confirm lock does not apply there.
         let locked = (isReRecordLocked && !noAnswerCaptured) || isEvaluating
-        return LivingVoiceButton(
-            title: "Again",
-            role: role,
-            hue: role == .primary ? .green : .violet,
-            state: locked ? .disabled : againState,
-            level: QuestionVoiceControls.commandListeningLevel,
-            onCard: true,
-            forceStill: holdsOrbStill
-        ) {
-            editFocused = false
-            onReRecord()
+        return CommandOrbLevel(meter: commandLevel) { level in
+            LivingVoiceButton(
+                title: "Again",
+                role: role,
+                hue: role == .primary ? .green : .violet,
+                state: locked ? .disabled : againState,
+                level: level,
+                onCard: true,
+                forceStill: holdsOrbStill
+            ) {
+                editFocused = false
+                onReRecord()
+            }
+            .accessibilityIdentifier("confirmation.reRecord")
+            .disabled(locked)
         }
-        .accessibilityIdentifier("confirmation.reRecord")
-        .disabled(locked)
     }
 
     /// Re-record is locked only while the auto-confirm window has actually

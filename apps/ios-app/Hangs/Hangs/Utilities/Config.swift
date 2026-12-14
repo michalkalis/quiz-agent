@@ -237,15 +237,16 @@ nonisolated enum Config {
 
     /// How long the answer confirmation sheet waits after the read-back before
     /// it sends the answer (#260, founder 2026-12-13: testers found the old 5 s
-    /// countdown annoying). Nothing counts down on screen; it is just the
+    /// countdown annoying; #263, 2026-12-14: one second left no time to say
+    /// "again", so 3 s). Nothing counts down on screen; it is just the
     /// moment to say "again" or tap Again.
-    static let autoConfirmWindow: Duration = .seconds(1)
+    static let autoConfirmWindow: Duration = .seconds(3)
     /// The window starts once the command listener is live; if the listener is
     /// not live this long after the read-back ended, the answer is sent anyway.
-    static let autoConfirmListenerGrace: Duration = .seconds(2)
+    static let autoConfirmListenerGrace: Duration = .seconds(4)
     /// `autoConfirmWindow` in whole seconds: the settings copy, and the value
     /// `autoConfirmCountdown` holds while the window runs (0 = not running).
-    static let autoConfirmDelaySecs: Int = 1
+    static let autoConfirmDelaySecs: Int = 3
 
     // MARK: - Dictation (feedback, rating, pack prompt)
 

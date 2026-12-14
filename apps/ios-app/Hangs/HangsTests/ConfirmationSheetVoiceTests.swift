@@ -240,8 +240,8 @@ struct ConfirmationSheetVoiceTests {
     }
 
     /// WHY (#260): a recognizer that never finalizes must not freeze the sheet,
-    /// and the player must not wait more than two seconds on it.
-    @Test("speech holds the auto-confirm for 2 s at most, then confirms")
+    /// and the player must not wait more than three seconds on it.
+    @Test("speech holds the auto-confirm for 3 s at most, then confirms")
     func speechHoldIsBounded() async {
         let clock = TestClock()
         let (vm, silence, _) = makeVM(clock: clock)
@@ -249,8 +249,8 @@ struct ConfirmationSheetVoiceTests {
 
         silence.simulateCommandTranscript("carling", isFinal: false)
         await pumpUntil({ vm.recordingCoordinator.countdownHold == .speech })
-        #expect(RecordingCoordinator.speechHoldLimitSeconds == 2)
-        await clock.advance(by: .milliseconds(1999))
+        #expect(RecordingCoordinator.speechHoldLimitSeconds == 3)
+        await clock.advance(by: .milliseconds(2999))
         await drain()
         #expect(vm.autoConfirmCountdown == 0)
         #expect(vm.quizState == .processing, "confirmed before the hold ran out")
@@ -258,28 +258,44 @@ struct ConfirmationSheetVoiceTests {
         await pumpUntil({ vm.quizState.isShowingResult }, "the hold never ran out")
     }
 
-    // MARK: - #260 one second, no countdown
+    // MARK: - #260/#263 three seconds, no countdown
 
-    /// WHY (#260): testers found the wait annoying — the window is one second,
-    /// counted from the live listener, and not a tick longer.
-    @Test("#260: the answer is confirmed one second after the listener is live")
-    func windowIsOneSecond() async {
+    /// WHY (#263, car test after #260): one second left no time to say "again".
+    /// The window is three seconds from the live listener, and not a tick longer.
+    @Test("#263: the answer is confirmed three seconds after the listener is live")
+    func windowIsThreeSeconds() async {
         let clock = TestClock()
         let (vm, silence, _) = makeVM(clock: clock)
         await openSheet(vm, silence)
-        #expect(Config.autoConfirmWindow == .seconds(1))
-        await clock.advance(by: .milliseconds(999))
+        #expect(Config.autoConfirmWindow == .seconds(3))
+        await clock.advance(by: .milliseconds(2999))
         await drain()
-        #expect(vm.quizState == .processing, "confirmed before the one-second window")
+        #expect(vm.quizState == .processing, "confirmed before the three-second window")
         await clock.advance(by: .milliseconds(1))
-        await pumpUntil({ vm.quizState.isShowingResult }, "the one-second window never confirmed")
+        await pumpUntil({ vm.quizState.isShowingResult }, "the three-second window never confirmed")
+    }
+
+    /// WHY (#263): the point of the longer window — a slowly spoken "znova"
+    /// 2.5 s after the listener went live still re-records instead of the
+    /// answer having been sent already (it was, with the one-second window).
+    @Test("#263: 'again' spoken 2.5 s after the listener went live still re-records")
+    func slowAgainStillLands() async {
+        let clock = TestClock()
+        let (vm, silence, network) = makeVM(clock: clock)
+        await openSheet(vm, silence)
+        await clock.advance(by: .milliseconds(2500))
+        await drain()
+        #expect(vm.quizState == .processing, "the answer was sent before the player could say again")
+        silence.simulateCommandTranscript("again")
+        await pumpUntil({ vm.quizState == .recording }, "a late 'again' did not re-record")
+        #expect(network.submitVoiceAnswerCallCount == 0)
     }
 
     /// WHY (#260): a mic that is slow to come up must not make the player wait
-    /// on it — two seconds after the read-back, the answer goes out anyway
-    /// (then the one-second window: never later than 2 s + 1 s in total).
-    @Test("#260: a listener that never comes up delays the window by 2 s at most")
-    func deafListenerGraceIsTwoSeconds() async {
+    /// on it — four seconds after the read-back the window starts anyway
+    /// (then the three-second window: never later than 4 s + 3 s in total).
+    @Test("#260: a listener that never comes up delays the window by 4 s at most")
+    func deafListenerGraceIsFourSeconds() async {
         let clock = TestClock()
         let (vm, silence, _) = makeVM(clock: clock)
         let gate = Gate()
@@ -288,18 +304,18 @@ struct ConfirmationSheetVoiceTests {
         vm.recordingCoordinator.pendingResponse = response(answer: "Paris")
         vm.recordingCoordinator.presentVoiceTranscript("Paris")
         await pumpUntil({ silence.startListeningCallCount >= 1 }, "the listener was never asked to start")
-        await clock.advance(by: .milliseconds(1999))
+        await clock.advance(by: .milliseconds(3999))
         await drain()
         #expect(vm.autoConfirmCountdown == 0, "the window started before the grace ran out")
         await clock.advance(by: .milliseconds(1))
         await pumpUntil({ vm.autoConfirmCountdown == Config.autoConfirmDelaySecs }, "the grace never started the window")
-        await clock.advance(by: .seconds(1))
+        await clock.advance(by: .seconds(3))
         await pumpUntil({ vm.quizState.isShowingResult }, "the answer was never confirmed")
         await gate.open()
     }
 
-    /// WHY (#260): "auto-confirm answers" OFF means the player confirms; the new
-    /// one-second window must never confirm for them.
+    /// WHY (#260): "auto-confirm answers" OFF means the player confirms; the
+    /// window must never confirm for them.
     @Test("#260: auto-confirm OFF never confirms by itself")
     func autoConfirmOffWaitsForPlayer() async {
         let clock = TestClock()

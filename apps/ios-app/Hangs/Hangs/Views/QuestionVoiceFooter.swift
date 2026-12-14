@@ -188,20 +188,22 @@ struct QuestionVoiceFooter: View {
 
     /// #257.2: "Next" written as a word, the voice command that skips the question.
     private var nextButton: some View {
-        LivingVoiceButton(
-            title: "Next (skip question)",
-            role: .secondary,
-            hue: .blue,
-            state: viewModel.voiceButtonState(for: .next, phase: commandPhase, isDisabled: isRecording || isProcessing),
-            level: QuestionVoiceControls.commandListeningLevel,
-            height: rowHeight,
-            // #263: a silent quiz has no Answer button to carry the spinner.
-            busyLabel: viewModel.offersCommand(.answer, on: .question) ? nil : viewModel.quizState.busyLabel
-        ) {
-            Task { await viewModel.skipQuestion() }
+        CommandOrbLevel(meter: viewModel.commandInputLevel) { level in
+            LivingVoiceButton(
+                title: "Next (skip question)",
+                role: .secondary,
+                hue: .blue,
+                state: viewModel.voiceButtonState(for: .next, phase: commandPhase, isDisabled: isRecording || isProcessing),
+                level: level,
+                height: rowHeight,
+                // #263: a silent quiz has no Answer button to carry the spinner.
+                busyLabel: viewModel.offersCommand(.answer, on: .question) ? nil : viewModel.quizState.busyLabel
+            ) {
+                Task { await viewModel.skipQuestion() }
+            }
+            .accessibilityIdentifier("question.skip")
+            .fixedSize(horizontal: true, vertical: false)
         }
-        .accessibilityIdentifier("question.skip")
-        .fixedSize(horizontal: true, vertical: false)
     }
 
     /// Typed-answer fallback (#54 task 54.18). #257.2: an icon button now (the
@@ -334,26 +336,28 @@ struct QuestionAnswerButton: View {
                 }
                 .accessibilityIdentifier("question.stop")
             } else {
-                LivingVoiceButton(
-                    title: "Answer",
-                    role: .primary,
-                    hue: .green,
-                    state: viewModel.voiceButtonState(
-                        for: .answer, phase: phase,
-                        isDisabled: viewModel.quizState == .skipping || viewModel.quizState == .processing
-                    ),
-                    level: QuestionVoiceControls.commandListeningLevel,
-                    height: height,
-                    // #263: while the answer is graded or a skip loads, the spinner is here.
-                    busyLabel: viewModel.quizState.busyLabel
-                ) {
-                    if viewModel.isMicClosedForAnswers, let onMicClosed {
-                        onMicClosed()
-                    } else {
-                        Task { await viewModel.toggleRecording() }
+                CommandOrbLevel(meter: viewModel.commandInputLevel) { level in
+                    LivingVoiceButton(
+                        title: "Answer",
+                        role: .primary,
+                        hue: .green,
+                        state: viewModel.voiceButtonState(
+                            for: .answer, phase: phase,
+                            isDisabled: viewModel.quizState == .skipping || viewModel.quizState == .processing
+                        ),
+                        level: level,
+                        height: height,
+                        // #263: while the answer is graded or a skip loads, the spinner is here.
+                        busyLabel: viewModel.quizState.busyLabel
+                    ) {
+                        if viewModel.isMicClosedForAnswers, let onMicClosed {
+                            onMicClosed()
+                        } else {
+                            Task { await viewModel.toggleRecording() }
+                        }
                     }
+                    .accessibilityIdentifier("question.record")
                 }
-                .accessibilityIdentifier("question.record")
             }
         }
         .frame(maxWidth: .infinity)

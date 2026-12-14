@@ -2,9 +2,9 @@
 //  AnswerConfirmationCountdownTests.swift
 //  HangsTests
 //
-//  #260 (tester feedback 2026-12-13): the auto-confirm wait is one second and
+//  #260 (tester feedback 2026-12-13): the auto-confirm wait is short (3 s since #263) and
 //  nothing counts down on the sheet — the draining fill and the "Ns" chip of
-//  #108B are gone, because a number ticking toward a one-second deadline is
+//  #108B are gone, because a number ticking toward a three-second deadline is
 //  noise, not a chance to act. The Again button stays usable for the whole
 //  window and locks only when the submit is firing. Presence-level assertions
 //  only (Verification Altitude, #57).

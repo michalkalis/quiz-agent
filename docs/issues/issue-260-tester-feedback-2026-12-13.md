@@ -37,6 +37,7 @@ Hra spolu má vlastné nastavenia a dlaždice sa na ňu nevzťahujú.
 ### 260.2 Potvrdenie odpovede: 1 s, bez odpočtu, zhovievavejšie „znova“
 Rozhodnutie foundera: po prečítaní odpovede čakať najviac 1 s, odpočet v tlačidle nezobrazovať, „znova“ rozpoznať aj pri nepresnom znení; vo všetkých režimoch.
 - Dnes: 5 s až po nábehu poslucháča povelov (rozpočet 4 s), reč na hárku drží odpočet až 10 s a potom beží nové celé okno.
+- 2026-12-14: okno uvoľnené na 3 s (issue #263 — beta feedback 2026-12-14).
 - Krok a (PR `fix/260-confirm-wait-1s`): okno 1 s od konca čítania a živého poslucháča, najneskôr 2 s po konci čítania; reč drží najviac 2 s, potom potvrdenie; tlačidlo bez odpočtu; nižšie prahy a predpony pre „znova“ len na tomto hárku, s testom proti falošnému spusteniu na krátkych odpovediach.
 - Krok b (po a): počúvať „znova“ už počas čítania odpovede a byť zhovievavejší pri hlasnej reči. Len keď beží potlačenie ozveny (nie cez Bluetooth v aute, CarPlay, AirPlay), text čítanej odpovede sa z prepisu odstráni.
 

@@ -51,5 +51,24 @@ Cez #262 — Samostatné testovanie hlasu z nahrávok bety: prehrať nahrávky z
 ### 263.8 Povely už počas čítania (čaká na rozhodnutie)
 „Znova“ počas čítania odpovede a „odpovedz“ počas čítania otázky. Spoľahlivo to ide len s potláčaním ozveny, a to je v aute cez Bluetooth práve príčina režimu hovoru (bod 4). Bez neho appka počuje vlastný hlas z reproduktorov auta. Možnosť na preskúmanie: počúvať bez potláčania ozveny a čítaný text z prepisu odfiltrovať; treba vyskúšať na nahrávkach.
 
+## Rozhodnutia foundera 2026-12-14 (rozhodovacia stránka)
+- Testovací prepínač „Voice processing on car audio“ ostáva; founder ho vypol. Odstrániť až po ďalšom teste bez problémov.
+- Tlačidlo sa počas povelu **neplní** (odstránenie z 12-10 platí). Guľa v tlačidle má reagovať na hlas pri každom povele, aj nerozpoznanom.
+- Zvukové signály zreteľné, o trochu tichšie než hlas appky.
+- Nerozpoznaný povel: slabý krátky „bzzz“ tón, ktorý neruší, a jemná žiara.
+- Po „odpovedaj“ (a signáli) musí appka nahrávať **hneď**. V aute sa viackrát stratil začiatok odpovede, lebo nahrávanie nabehlo až po chvíli. Nový krok 263.9.
+- Povely počas čítania: preskúmať cestu bez režimu hovoru na nahrávkach (263.8).
+- Neistý prepis: ukázať, čo appka počula, a nechať potvrdiť; ak nerozumela vôbec nič, spýtať sa ešte raz (263.7).
+- Hlasové povely treba hovoriť oveľa hlasnejšie než odpovede. Nový krok 263.10.
+
+### 263.9 Nahrávanie hneď po „odpovedaj“
+Zmerať oneskorenie medzi koncom povelu a živým mikrofónom z dát z jazdy, potom ho odstrániť (mikrofón pripraviť už počas povelu). Signál zahrať až pri živom mikrofóne a nesmie zdržať začiatok nahrávania.
+
+### 263.10 Povely potichu
+Zistiť, prečo poslucháč povelov potrebuje hlasnejšiu reč než nahrávanie odpovede (úroveň vstupu, prahy rozpoznávača, chýbajúce zosilnenie) a vyrovnať to.
+
 ## Stav
-- 2026-12-14: 263.1, 263.2, 263.3 v práci (PR). Ostatné čakajú na dáta alebo rozhodnutie foundera.
+- 2026-12-14: na serveri nasadené a overené: zosilnenie hlasu opravené (príčina: po prechode na Python 3.13 chýbala knižnica, zosilnenie od 12-04 potichu zlyhávalo), 626 tichých nahrávok v úložisku zosilnených (zálohy pod `tts-backup-2026-12-14/`), ukrajinčina sa hlasovej službe posiela s jazykom (uk nahrávky sa nahovoria nanovo).
+- Hovor na displeji auta: founder mal zapnutý testovací prepínač (všetkých 92 odpovedí z jazdy s vynúteným potláčaním ozveny); vypol ho.
+- V PR: 263.1 obrazovka kvízu, 263.2 tri sekundy na „znova“, 263.4c povely rovnakým hlasom (čaká na vypočutie founderom). Kontrolu appky blokujú dva testy nahlásenia otázky, ktoré padajú na hlavnej vetve.
+- Ďalej: 263.5 odozva pri povele, 263.9, 263.10, 263.7, 263.8.

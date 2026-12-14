@@ -14,12 +14,19 @@
 //
 
 import Foundation
+import SwiftUI
 
 enum QuestionVoiceControls {
-    /// The command listener reports no audio level (the level meter is fed by
-    /// the answer recording only), so a listening button breathes at this
-    /// gentle, constant level: alive, never claiming a voice it did not hear.
+    /// The resting level of a listening button's orb: alive, never claiming a
+    /// voice it did not hear. #263.5 (founder 2026-12-14): the orb follows the
+    /// listener's live mic level (`QuizViewModel.commandInputLevel`) and sits
+    /// here whenever it hears nothing or no level is available.
     static let commandListeningLevel = 0.2
+
+    /// The level an orb is drawn at: the measured one, never below `rest`.
+    static func orbLevel(measured: Double, rest: Double = commandListeningLevel) -> Double {
+        max(rest, min(measured, 1))
+    }
 
     /// The state of the button for `command`.
     /// - Parameters:
@@ -100,6 +107,33 @@ enum QuestionVoiceNote: Equatable {
         case .speechOff, .micOff: .openSettings
         case .preparing: .spinner
         case .didNotCatch, .answerDidNotCatch, .spelling: nil
+        }
+    }
+}
+
+/// #263.5: hands `content` the level a listening voice button's orb is drawn at.
+/// Only this small view observes the meter, so a 20 Hz level never redraws the
+/// screen around it. Without a meter (previews, snapshots) the orb rests.
+struct CommandOrbLevel<Content: View>: View {
+    var meter: RecordingInputLevel?
+    var rest = QuestionVoiceControls.commandListeningLevel
+    @ViewBuilder var content: (Double) -> Content
+
+    var body: some View {
+        if let meter {
+            Metered(meter: meter, rest: rest, content: content)
+        } else {
+            content(rest)
+        }
+    }
+
+    private struct Metered: View {
+        @ObservedObject var meter: RecordingInputLevel
+        let rest: Double
+        let content: (Double) -> Content
+
+        var body: some View {
+            content(QuestionVoiceControls.orbLevel(measured: meter.level, rest: rest))
         }
     }
 }

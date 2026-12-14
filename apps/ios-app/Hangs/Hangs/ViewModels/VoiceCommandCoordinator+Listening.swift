@@ -239,6 +239,24 @@ extension VoiceCommandCoordinator {
         }
         taskBag.add(task, key: .commandListener)
         startCommandSpeechConsumer()
+        startCommandLevelFeed()
+    }
+
+    /// #263.5 (founder 2026-12-14, car test: "while I speak a command nothing
+    /// reacts"): the orb of every listening voice button follows the listener's
+    /// own mic level, smoothed like the recording button's. While the app
+    /// speaks, or an answer is recorded (that surface has its own meter), the
+    /// level is the app's own voice or not this listener's: held at rest.
+    private func startCommandLevelFeed() {
+        let levels = silenceDetectionService.makeInputLevelStream()
+        let meter = inputLevel
+        let task = Task { [weak self] in
+            for await level in levels {
+                guard let self, !Task.isCancelled else { break }
+                meter.ingest(self.isPlayingTTS() || self.isRecordingActive ? 0 : Double(level.normalized))
+            }
+        }
+        taskBag.add(task, key: .commandInputLevel)
     }
 
     /// #122 follow-up (TF 2026-10-07, founder: no feedback that the app heard a
@@ -261,6 +279,8 @@ extension VoiceCommandCoordinator {
     func stopCommandConsumer() {
         taskBag.cancel(.commandListener)
         taskBag.cancel(.commandSpeechEvents)
+        taskBag.cancel(.commandInputLevel)
+        inputLevel.reset()
         flushUtteranceLog(screen: currentCommandScreen, outcome: "listenerStopped") // #208.7
         closeCommandWindowReport()
         // #208.7: a listener kept up through a read is gone — nothing may

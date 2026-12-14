@@ -50,6 +50,9 @@ enum Earcon: String, CaseIterable, Sendable, Equatable {
     case speechStart // #185 track F: the driver's answer was first heard
     case gotIt // STOP: recording ended / auto-submitted
     case commandAck // a spoken command was recognized
+    /// #263.5 (founder 2026-12-14): a command was attempted and matched nothing.
+    case notUnderstood
+
 
     /// #188 G6 (founder 2026-10-06: earcons in the car were "really annoying and
     /// frequent"): the single policy for which cues make a sound. The mic-live
@@ -57,7 +60,7 @@ enum Earcon: String, CaseIterable, Sendable, Equatable {
     /// tick ("I heard that word") earn one; the recording-state cues stay
     /// haptic-only. Never a tone for a state, only for an event the player
     /// caused or must act on.
-    var hasTone: Bool { self == .micLive || self == .commandAck }
+    var hasTone: Bool { self == .micLive || self == .commandAck || self == .notUnderstood }
 }
 
 /// The haptic that accompanies a cue (#185 track F: every cue has one). Pure so
@@ -76,6 +79,7 @@ enum EarconHaptic: Equatable {
         case .speechStart: return .soft(intensity: 0.4)
         case .gotIt: return .soft(intensity: 0.6)
         case .commandAck: return .light
+        case .notUnderstood: return .soft(intensity: 0.5)
         }
     }
 }
@@ -172,7 +176,7 @@ final class SystemEarconPlayer: EarconPlaying {
 
     /// Fallback only (see `play`) — the pre-#184 system sounds.
     private static func soundID(for earcon: Earcon) -> SystemSoundID {
-        earcon == .commandAck ? 1104 : 1113 // keyboard tock / begin_record.caf
+        earcon == .micLive ? 1113 : 1104 // keyboard tock / begin_record.caf
     }
 }
 
@@ -196,26 +200,36 @@ enum EarconTone {
     struct Segment: Sendable, Equatable {
         let frequency: Double?
         let duration: TimeInterval
+        /// Harmonics summed with the fundamental (1/k weights): 1 is a pure sine,
+        /// more make the rasp of a buzz that a small speaker can still carry.
+        var partials = 1
     }
 
     static let sampleRate: Double = 44100
-    /// Peak amplitude. The cue rides the same session and volume as the TTS,
-    /// which the driver already set to be heard over the road. TestFlight
-    /// build 90 (founder 2026-11-21: the tone was louder than the questions):
-    /// at quarter scale it measured -17.4 LUFS while sounding, as loud as the
-    /// mastered speech (-16 to -17 LUFS integrated in en, sk and cs). 0.07
-    /// (-23 dBFS) puts it at about -28.4 LUFS, some 12 LU under the voice:
-    /// a quiet cue that still clears road noise, with the haptic beside it.
-    ///  guards the gap against real question audio.
-    static let peak: Double = 0.07
-    /// The command tick's peak: half the mic tone's (-6 dB), so the cue that
-    /// confirms a word the player just said stays under the one that asks them
-    /// to speak. Its 40 ms also reads quieter than the 140 ms mic tone: the ear
-    /// sums loudness over about 200 ms.
-    static let tickPeak: Double = peak / 2
+    /// Peak amplitude of the mic-live tone. The cue rides the same session and
+    /// volume as the TTS. History: build 90 (founder 2026-11-21: louder than
+    /// the questions) took it from 0.25 (-17.4 LUFS, as loud as the mastered
+    /// speech at -16 to -17) to 0.07, some 12 LU under the voice. Founder
+    /// 2026-12-14 (car test: "I don't know whether the app is processing"):
+    /// the signals must be clearly audible, a little quieter than the voice,
+    /// so 0.165 puts it about 4.5 LU under speech. `EarconLoudnessTests` guard
+    /// the gap against real question audio.
+    static let peak: Double = 0.165
+    /// The command tick's peak. 2026-12-14: the same audible gap as the mic
+    /// tone (about 4.5 LU under speech) instead of 6 dB below it. Its 40 ms is
+    /// shorter, so the ear sums less loudness; the value below is measured.
+    static let tickPeak: Double = 0.21
+    /// The "not understood" buzz: about 6 LU under the command tick, so it
+    /// never competes with an acknowledgement (founder 2026-12-14: faint,
+    /// short, does not disturb). Measured, see `EarconLoudnessTests`.
+    static let buzzPeak: Double = 0.14
 
     static func peak(for earcon: Earcon) -> Double {
-        earcon == .commandAck ? tickPeak : peak
+        switch earcon {
+        case .commandAck: tickPeak
+        case .notUnderstood: buzzPeak
+        default: peak
+        }
     }
     /// Raised-cosine fade at each end of every TONE segment. Without it the
     /// waveform starts mid-air and the discontinuity is audible as a click —
@@ -232,6 +246,10 @@ enum EarconTone {
         // soft swell, a "tock" rather than a beep, under the speech band's
         // brightest part (the ear and the K-weighting both favour 2–4 kHz).
         case .commandAck: [Segment(frequency: 1000, duration: 0.040)]
+        // #263.5: "heard you, but that was no command" — a faint low buzz, soft
+        // at both ends (the 20 ms fades), far from the bright ack tick. The
+        // overtones keep it audible on a phone speaker that drops 165 Hz alone.
+        case .notUnderstood: [Segment(frequency: 165, duration: 0.120, partials: 4)]
         case .speechStart, .gotIt: []
         }
     }
@@ -258,7 +276,9 @@ enum EarconTone {
             }
             let fadeSamples = min(Int((fadeDuration * sampleRate).rounded()), count / 2)
             for index in 0 ..< count {
-                let value = sin(2 * .pi * frequency * Double(index) / sampleRate)
+                let value = (1 ... segment.partials).reduce(0.0) { sum, k in
+                    sum + sin(2 * .pi * frequency * Double(k) * Double(index) / sampleRate) / Double(k)
+                } / (1 ... segment.partials).reduce(0.0) { $0 + 1 / Double($1) }
                 var ramp = 1.0
                 if fadeSamples > 0 {
                     if index < fadeSamples {

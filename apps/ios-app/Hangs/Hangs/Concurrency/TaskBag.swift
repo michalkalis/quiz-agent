@@ -26,6 +26,7 @@ enum TaskKey: Hashable, Sendable {
     case commandListener
     case volatileSettle
     case voiceFeedbackGlow
+    case commandInputLevel // #263.5: the mic level the command buttons' orbs follow
     case commandSpeechEvents // #122 follow-up: VAD speechStarted feed for the "hearing" state
     case voiceProcessingCue // #208.7: speech paused → "processing" after a short hold, and its ceiling
     case questionReplay

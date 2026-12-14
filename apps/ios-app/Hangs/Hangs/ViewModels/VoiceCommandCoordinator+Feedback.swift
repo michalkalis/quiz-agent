@@ -69,6 +69,20 @@ extension VoiceCommandCoordinator {
         recognizingCommand = nil
         voiceFeedbackPhase = .unmatched
         scheduleGlowClear(after: unmatchedGlowDisplay)
+        noteUnmatchedBuzz()
+    }
+
+    /// #263.5 (founder 2026-12-14: "after I finish a command nothing happens"):
+    /// the faint buzz that says "heard you, that was no command", on exactly
+    /// the trigger of the amber glow above (a content-bearing final, throttled,
+    /// not over the app's read), so cabin chatter the glow ignores stays silent
+    /// too. On top: at most one buzz per listening window, never on Home (no
+    /// sound there, #257.5), never while the app speaks.
+    private func noteUnmatchedBuzz() {
+        guard currentCommandScreen != .home, !isPlayingTTS() else { return }
+        guard commandWindowStats?.unmatchedBuzzed != true else { return }
+        commandWindowStats?.unmatchedBuzzed = true
+        emitEarcon(.notUnderstood)
     }
 
     /// #208.7: one speech edge from the VAD (`SpeechActivityEvent`).

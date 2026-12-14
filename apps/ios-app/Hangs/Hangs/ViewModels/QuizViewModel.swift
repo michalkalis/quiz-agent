@@ -376,6 +376,8 @@ final class QuizViewModel: ObservableObject {
     /// #185 track F: the live mic level the listen bar breathes with. Observed
     /// by the bar's glow alone (see `RecordingInputLevel`).
     var recordingInputLevel: RecordingInputLevel { recordingCoordinator.inputLevel }
+    /// #263.5: the command listener's mic level, for the listening buttons' orbs.
+    var commandInputLevel: RecordingInputLevel { voiceCommandCoordinator.inputLevel }
 
     /// The line `showsEmptyAnswerRetryHint` puts on screen (#185 track G), or
     /// nil while there is none.

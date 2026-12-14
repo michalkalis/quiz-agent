@@ -68,6 +68,10 @@ final class VoiceCommandCoordinator: ObservableObject {
     /// progress resemble, until it fires or the utterance ends. Written only
     /// through VoiceCommandCoordinator+Heard.swift.
     @Published var commandHeard: CommandHeard?
+    /// #263.5: the live mic level (0…1, smoothed) the listening voice buttons'
+    /// orbs follow; 0 whenever the listener is down. Not `@Published` here: the
+    /// buttons observe the meter itself, so the quiz screen does not redraw.
+    let inputLevel = RecordingInputLevel()
 
     // MARK: - Glow Feedback State (#122 — policy lives in +Feedback)
 

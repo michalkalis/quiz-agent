@@ -152,7 +152,7 @@ struct EarconTests {
 
             for cue in Earcon.allCases { vm.emitEarcon(cue) }
 
-            #expect(earcon.played == [.micLive, .commandAck], "only mic-live and the tick may play a tone, got \(earcon.played)")
+            #expect(earcon.played == [.micLive, .commandAck, .notUnderstood], "only mic-live, the tick and the buzz may play a tone, got \(earcon.played)")
             #expect(earcon.hapticsOnly == [.speechStart, .gotIt])
         }
     }
@@ -161,8 +161,8 @@ struct EarconTests {
     /// a tone explicitly, and every cue (tone or not) must still be felt.
     @Test("every cue keeps a haptic; exactly mic-live and the command tick have a tone")
     func toneRuleAndHaptics() {
-        #expect(Earcon.allCases == [.micLive, .speechStart, .gotIt, .commandAck])
-        #expect(Earcon.allCases.filter(\.hasTone) == [.micLive, .commandAck])
+        #expect(Earcon.allCases == [.micLive, .speechStart, .gotIt, .commandAck, .notUnderstood])
+        #expect(Earcon.allCases.filter(\.hasTone) == [.micLive, .commandAck, .notUnderstood])
     }
 
     /// #68: the Settings toggle must actually silence the one remaining tone —

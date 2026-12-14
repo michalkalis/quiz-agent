@@ -28,7 +28,7 @@ struct ConfirmationAgainLenientTests {
         ("ще ра", .ukrainian), ("зно ву", .ukrainian), ("знов", .ukrainian),
     ]
 
-    /// WHY: the player has one second; a command the app half-heard must not
+    /// WHY: the player has only a few seconds; a command the app half-heard must not
     /// cost them a second try, in a final or a still-growing hypothesis.
     @Test("a half-heard \"again\" fires on the sheet", arguments: nearMisses)
     func nearMissFires(_ text: String, _ language: CommandLanguage) {

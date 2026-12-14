@@ -33,6 +33,10 @@ extension VoiceFirstMinuteTests {
         let rig = makeRig(clock: clock)
         rig.vm.settings.voiceCommandsEnabled = commands
         rig.silence.nextStartArmsVoiceProcessing = !carRoute
+        // The policy's decision on this route, as the real engine reports it.
+        rig.silence.voiceProcessingOnStart = carRoute
+            ? VoiceProcessingStatus(mode: .offOutput, armed: false, outputPort: "BluetoothA2DPOutput")
+            : VoiceProcessingStatus(mode: .on, armed: true, outputPort: "Speaker")
         rig.audio.prepareForRecordingGate = { try? await clock.sleep(for: Self.routeGuard) }
         rig.vm.startRecordingOrTimer()
         await pumpUntil({ rig.vm.thinkingTimeCountdown == 10 }, "the think window never started")
@@ -56,14 +60,15 @@ extension VoiceFirstMinuteTests {
         return report
     }
 
-    /// WHY: the founder's drive. With the think window's engine kept up under
-    /// the line, the answer is kept the moment the guard ends. On the old
+    /// WHY: the founder's drive (car, no voice processing). With the think
+    /// window's engine kept up under the line, the answer is kept the moment
+    /// the guard ends. On the old
     /// order (engine torn down for the line, cold start after the guard) the
     /// gap was guard + start: 750 ms here, and this test fails.
     @Test("after 'Answer.' the think window's engine records once the route guard has passed, the go-tone with it")
     func keptEngineRecordsAfterGuardOnly() async throws {
         let clock = TestClock()
-        let (rig, starts) = await rigAtAnswerLine(clock)
+        let (rig, starts) = await rigAtAnswerLine(clock, carRoute: true)
         await pumpUntil({ rig.audio.prepareForRecordingCallCount == 1 }, "the mic never began opening after the line")
         #expect(rig.silence.isListening && rig.silence.isHeldForPrompt, "the engine came down for the line, or ran unheld under it")
 
@@ -82,6 +87,32 @@ extension VoiceFirstMinuteTests {
         #expect(report.trigger == "auto")
         #expect(report.micWarm == true)
         #expect(report.promptToCaptureMs == 350, "line end → kept audio must be the route guard alone")
+        rig.vm.taskBag.cancelAll()
+    }
+
+    /// WHY (founder, drive 2026-12-14: the app's voice jumped in loudness): a
+    /// voice-processing engine holds the session in `.voiceChat`, and a line
+    /// played under it sounds at another loudness than the lines around it.
+    /// On such a route the think window's engine comes down for "Answer."
+    /// and the answer cold-starts after it, exactly as before #263.9.
+    @Test("speaker route: 'Answer.' never plays while a voice-processing engine runs; the old order stays")
+    func voiceProcessingEngineNeverUnderLine() async throws {
+        let clock = TestClock()
+        let (rig, starts) = await rigAtAnswerLine(clock, holdLine: true)
+        #expect(starts > 0, "precondition: the think window's engine was up")
+        await pumpUntil({ rig.audio.isPlaying }, "the answer line never played")
+        #expect(!rig.silence.isListening && rig.silence.voiceProcessingStatus == nil, "the line plays under a voice-processing engine")
+        #expect(!rig.silence.isHeldForPrompt)
+
+        rig.audio.finishHeldClip()
+        await pumpUntil({ rig.audio.prepareForRecordingCallCount == 1 }, "the mic never began opening after the line")
+        await clock.advance(by: Self.routeGuard)
+        await pumpUntil({ rig.silence.startListeningCallCount == starts + 1 }, "the answer never started its engine")
+        await clock.advance(by: Self.coldStart)
+        await pumpUntil({ rig.silence.isAnswerCaptureActive }, "nothing kept after the engine started")
+        let report = try await answerCaptured(rig, clock)
+        #expect(report.micWarm == false)
+        #expect(report.promptToCaptureMs == 750, "the old order: guard, then the engine start")
         rig.vm.taskBag.cancelAll()
     }
 

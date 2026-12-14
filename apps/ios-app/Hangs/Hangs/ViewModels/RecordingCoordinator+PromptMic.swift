@@ -9,17 +9,22 @@
 //  analyzer, format settle, voice processing, a 50 ms beat, then the 0.3 s
 //  noise calibration that swallowed a word said straight away.
 //
-//  Now the engine runs, held, under the line that runs into the answer
-//  ("Answer.", the retry line), so after the line only the route-tail guard
-//  (`AudioService.recordingSettle`) stands between its end and kept audio:
-//  • `kept` — the command window's engine was up: it stays up. Nothing is
-//    armed or switched mid-line (voice processing, if on, was already on).
-//  • `startedUnderPrompt` — nothing was up and a start arms no voice
-//    processing (car A2DP, CarPlay, wired): the engine starts under the line.
-//  • `cold` — nothing was up and a start WOULD arm voice processing (iPhone
-//    speaker, hands-free call): arming switches the session to `.voiceChat`,
-//    which would change the line's volume mid-sentence, so that route keeps
-//    the old order and starts the engine after the line.
+//  Now, on a route without voice processing, the engine runs, held, under
+//  the line that runs into the answer ("Answer.", the retry line), so after
+//  the line only the route-tail guard (`AudioService.recordingSettle`) stands
+//  between its end and kept audio:
+//  • `kept` — the command window's engine was up without voice processing
+//    (car A2DP, CarPlay, AirPlay, wired): it stays up.
+//  • `startedUnderPrompt` — nothing was up on such a route: the engine starts
+//    under the line.
+//  • `cold` — every route where voice processing is or would be armed
+//    (iPhone speaker/receiver, hands-free call, the diagnostics force switch),
+//    and an engine still starting: exactly the old order — listener torn
+//    down for the line, session restored, cold start after it. A
+//    voice-processing engine holds the session in `.voiceChat`, and the line
+//    under it would play at another loudness than the lines around it
+//    (founder, drive 2026-12-14: the app's voice jumping in loudness).
+//    Follow-up for this route after a device test of the loudness.
 //  Held means the tap feeds the command transcriber nothing, no speech edge
 //  is raised and no buffer is kept (`holdCaptureForPrompt`): the app never
 //  transcribes or uploads its own voice (#119/#149).
@@ -44,14 +49,18 @@ extension RecordingCoordinator {
         promptEndedAt = nil
         let service = silenceDetectionService
         let warmth: PromptMicWarmth
+        let liveArmsVoiceProcessing = service.voiceProcessingStatus.map {
+            $0.armed || $0.mode.armsVoiceProcessing
+        } ?? false
+        let voiceProcessingRoute = liveArmsVoiceProcessing || service.nextStartArmsVoiceProcessing
         // A start still in flight is not kept: the window's own start
         // re-validates after it and would tear the engine down under the line.
-        if service.isListening, !service.isStartingListening {
+        if voiceProcessingRoute || service.isStartingListening {
+            warmth = .cold
+        } else if service.isListening {
             closeCommandWindowKeepingEngine()
             warmth = .kept
-        } else if !service.isListening, !service.isStartingListening,
-                  !service.nextStartArmsVoiceProcessing, mayOpenMicForAnswer
-        {
+        } else if mayOpenMicForAnswer {
             stopSilenceDetectionListening() // restores the session before the line, as before
             warmth = .startedUnderPrompt
         } else {

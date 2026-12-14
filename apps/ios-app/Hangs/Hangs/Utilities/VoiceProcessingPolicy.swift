@@ -165,6 +165,12 @@ nonisolated enum VoiceProcessingPolicy {
         outputPortName(AVAudioSession.sharedInstance().currentRoute)
     }
 
+    /// How long the route takes to sound what the app plays (s) — the go-tone's
+    /// delay before the mic hears it (#263.9).
+    static func currentOutputLatency() -> TimeInterval {
+        AVAudioSession.sharedInstance().outputLatency
+    }
+
     static func outputPortName(_ route: AVAudioSessionRouteDescription) -> String {
         route.outputs.first?.portType.rawValue ?? "none"
     }

@@ -64,6 +64,8 @@ Cez #262 — Samostatné testovanie hlasu z nahrávok bety: prehrať nahrávky z
 
 ### 263.9 Nahrávanie hneď po „odpovedaj“
 Zmerať oneskorenie medzi koncom povelu a živým mikrofónom z dát z jazdy, potom ho odstrániť (mikrofón pripraviť už počas povelu). Signál zahrať až pri živom mikrofóne a nesmie zdržať začiatok nahrávania.
+Hotovo v PR `fix/263-instant-recording-after-prompt`: mikrofón beží (bez ukladania a bez prepisu) už počas „Answer.“, odpoveď sa ukladá hneď po ochrannej pauze trasy (dozvuk z reproduktorov), tón zaznie až vtedy. Hladina hluku sa berie spred výzvy, takže slovo povedané hneď sa nestratí v kalibrácii; tón sa nepočíta ako reč. Len na trasách bez potláčania ozveny (auto A2DP, CarPlay, AirPlay, kábel). Meranie: `answer_captured.mic_warm`, `prompt_to_capture_ms`. Overiť v aute.
+- Reproduktor telefónu, slúchadlo, handsfree hovor a vynútené potláčanie ozveny: ostáva starý postup (mikrofón dole počas „Answer.“, studený štart po ňom), lebo výzva pod motorom s potláčaním ozveny by mala inú hlasitosť. Zrýchlenie pre túto trasu je ďalší krok až po teste hlasitosti na zariadení.
 
 ### 263.10 Povely potichu
 Zistiť, prečo poslucháč povelov potrebuje hlasnejšiu reč než nahrávanie odpovede (úroveň vstupu, prahy rozpoznávača, chýbajúce zosilnenie) a vyrovnať to.

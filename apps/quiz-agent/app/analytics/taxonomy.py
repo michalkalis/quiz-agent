@@ -288,6 +288,11 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
             "mic_open_delay_ms",
             "peak_db",
             "mic_permission",
+            # #263.9: mic_warm = the mic engine already ran when the answer
+            # started being kept; prompt_to_capture_ms = end of the spoken
+            # "Answer." / retry line → first kept buffer (absent without one).
+            "mic_warm",
+            "prompt_to_capture_ms",
         }
     ),
     # #236: the "S deťmi" mode on Home. band = the content setting

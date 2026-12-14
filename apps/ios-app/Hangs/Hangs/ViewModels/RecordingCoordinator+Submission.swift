@@ -133,7 +133,9 @@ extension RecordingCoordinator {
                     questionText: question?.question,
                     options: question?.possibleAnswers,
                     firstSpeechMs: detection.firstSpeechMs,
-                    lastSpeechEndMs: detection.lastSpeechEndMs
+                    lastSpeechEndMs: detection.lastSpeechEndMs,
+                    micWarm: micWarm,
+                    promptToCaptureMs: promptToCaptureMs
                 )
             )
             await submitVoiceAnswer(audioData: upload.wav, fileName: "answer.wav", owner: attempt)

@@ -119,6 +119,18 @@ final class RecordingCoordinator: ObservableObject {
         set { recordingState.micOpenDelayMs = newValue }
     }
 
+    /// See `RecordingState.micWarm` (#263.9).
+    var micWarm: Bool? {
+        get { recordingState.micWarm }
+        set { recordingState.micWarm = newValue }
+    }
+
+    /// See `RecordingState.promptToCaptureMs` (#263.9).
+    var promptToCaptureMs: Int? {
+        get { recordingState.promptToCaptureMs }
+        set { recordingState.promptToCaptureMs = newValue }
+    }
+
     /// See `RecordingState.rejectedTranscripts` (#204.2).
     var rejectedTranscripts: RejectedTranscripts {
         get { recordingState.rejectedTranscripts }
@@ -244,6 +256,12 @@ final class RecordingCoordinator: ObservableObject {
     /// processing, no VAD — the dead-air cap ends it — but the mic button works.
     var usesLegacyRecorder = false
 
+    /// #263.9 (+PromptMic): the engine held under the prompt that runs into
+    /// the answer, until the recording opens its sink or the hold is released;
+    /// and when that prompt ended, on the injected clock.
+    var promptMicHold: PromptMicWarmth?
+    var promptEndedAt: AnyClock<Duration>.Instant?
+
     /// #185 track A: why the 5 s no-speech window did NOT end this recording
     /// (the detector could not vouch for the silence), or `nil`. Telemetry
     /// only — logged with the recording's stop.
@@ -311,6 +329,9 @@ final class RecordingCoordinator: ObservableObject {
     /// start speaking" countdown (the hidden dead-air cap keeps running).
     let onSpeechStarted: @MainActor () -> Void
     let stopSilenceDetectionListening: @MainActor () -> Void
+    /// #263.9: close the command window but leave the engine up (a prompt
+    /// that runs straight into the answer).
+    let closeCommandWindowKeepingEngine: @MainActor () -> Void
     /// #184 track D: the answer read-back is app TTS — while it plays the
     /// command window must stay closed (`isPlayingAnyTTS`) and mute must win.
     let isMuted: @MainActor () -> Bool
@@ -381,6 +402,7 @@ final class RecordingCoordinator: ObservableObject {
         cancelAutoStopRecordingTimer: @escaping @MainActor () -> Void,
         onSpeechStarted: @escaping @MainActor () -> Void,
         stopSilenceDetectionListening: @escaping @MainActor () -> Void,
+        closeCommandWindowKeepingEngine: @escaping @MainActor () -> Void = {},
         isMuted: @escaping @MainActor () -> Bool = { false },
         setPlayingAnswerReadBack: @escaping @MainActor (Bool) -> Void = { _ in },
         isPlayingQuestionTTS: @escaping @MainActor () -> Bool = { false },
@@ -431,6 +453,7 @@ final class RecordingCoordinator: ObservableObject {
         self.cancelAutoStopRecordingTimer = cancelAutoStopRecordingTimer
         self.onSpeechStarted = onSpeechStarted
         self.stopSilenceDetectionListening = stopSilenceDetectionListening
+        self.closeCommandWindowKeepingEngine = closeCommandWindowKeepingEngine
         self.isMuted = isMuted
         self.setPlayingAnswerReadBack = setPlayingAnswerReadBack
         self.isPlayingQuestionTTS = isPlayingQuestionTTS

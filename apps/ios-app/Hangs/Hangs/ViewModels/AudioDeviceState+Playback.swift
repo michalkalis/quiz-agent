@@ -291,9 +291,12 @@ extension AudioDeviceState {
     /// #188 G1–G4: play an app-composed line (error, score, quota, explanation)
     /// with the command window CLOSED, like the result feedback. Never re-arms:
     /// what listens next depends on the screen, so the caller decides.
-    func playAppSpeech(_ audio: Data) async {
+    /// `keepsEngine` (#263.9): the line right before the answer mic — the
+    /// caller already closed the command window and held the engine for it
+    /// (`RecordingCoordinator.holdMicForPrompt`), so the engine stays up.
+    func playAppSpeech(_ audio: Data, keepsEngine: Bool = false) async {
         setPlayingFeedbackTTS(true)
-        stopSilenceDetectionListening()
+        if !keepsEngine { stopSilenceDetectionListening() }
         defer { setPlayingFeedbackTTS(false) }
         do {
             _ = try await audioService.playOpusAudio(audio)

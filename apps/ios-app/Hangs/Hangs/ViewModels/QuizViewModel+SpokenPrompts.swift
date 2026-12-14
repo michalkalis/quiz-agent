@@ -296,7 +296,11 @@ extension QuizViewModel {
             guard await recordingCoordinator.resolveQuestionReadOut(for: .autoRecord) == .proceed,
                   !Task.isCancelled, quizState == .askingQuestion
             else { return }
-            await playPhasePrompt(.answer)
+            // #263.9: the mic engine runs, held, under the line, so the
+            // answer is kept from the moment the line's tail has passed.
+            let keepsEngine = recordingCoordinator.holdMicForPrompt()
+            await playPhasePrompt(.answer, keepsEngine: keepsEngine)
+            recordingCoordinator.notePromptEnded()
         }
     }
 
@@ -348,14 +352,14 @@ extension QuizViewModel {
         await voiceCommandCoordinator.syncCommandListenerWindow()
     }
 
-    func playPhasePrompt(_ prompt: PhasePrompt) async {
+    func playPhasePrompt(_ prompt: PhasePrompt, keepsEngine: Bool = false) async {
         guard let audio = prompt.audio(language: promptLanguage) else {
             Logger.audio.warning("🔈 Phase prompt \(prompt.resourceName, privacy: .public) missing from the bundle")
             return
         }
         attemptLedger.record(.prompt, "phase", prompt.resourceName)
         recordingCoordinator.noteSpokenLine(prompt.text(language: promptLanguage)) // #243.4 echo guard
-        await audioDeviceState.playAppSpeech(audio)
+        await audioDeviceState.playAppSpeech(audio, keepsEngine: keepsEngine)
     }
 
     // MARK: - Fetch

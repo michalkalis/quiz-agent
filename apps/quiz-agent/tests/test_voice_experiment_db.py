@@ -46,6 +46,8 @@ CONTRACT_ANSWER_CAPTURED = {
     "mic_data_source", "mic_polar_pattern", "rejected_count",
     # #240.9: who opened the mic, how soon, how loud, mic permission.
     "trigger", "mic_open_delay_ms", "peak_db", "mic_permission",
+    # #263.9: was the mic engine already running; end of "Answer." → kept audio.
+    "mic_warm", "prompt_to_capture_ms",
 }  # fmt: skip
 START = datetime.now(timezone.utc) - timedelta(days=7)
 

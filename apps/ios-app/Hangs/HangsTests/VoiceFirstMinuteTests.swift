@@ -19,15 +19,16 @@ import Testing
 @Suite("#240.9 voice answer: think time, measurement, audit fixes")
 @MainActor
 struct VoiceFirstMinuteTests {
-    private struct Rig {
+    struct Rig {
         let vm: QuizViewModel
+        let audio: MockAudioService
         let silence: MockSilenceDetectionService
         let network: MockNetworkService
         let analytics: MockAnalyticsClient
         let earcon: MockEarconPlayer
     }
 
-    private func makeRig(clock: TestClock<Duration>, question: Question = Fixtures.makeQuestion(id: "q_001")) -> Rig {
+    func makeRig(clock: TestClock<Duration>, question: Question = Fixtures.makeQuestion(id: "q_001")) -> Rig {
         let audio = MockAudioService()
         audio.playbackDurationNs = 0
         audio.micPermissionStatus = .granted
@@ -47,7 +48,7 @@ struct VoiceFirstMinuteTests {
         vm.currentSession = Fixtures.makeActiveSession()
         vm.currentQuestion = question
         vm.quizState = .askingQuestion
-        return Rig(vm: vm, silence: silence, network: network, analytics: analytics, earcon: earcon)
+        return Rig(vm: vm, audio: audio, silence: silence, network: network, analytics: analytics, earcon: earcon)
     }
 
     // MARK: - The think time comes before the mic

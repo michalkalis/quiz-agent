@@ -167,8 +167,11 @@ nonisolated struct EnergyVAD: Sendable {
     private var steadyMaxDb: Float = 0
     private var steadyRunSecs: TimeInterval = 0
 
-    init(tuning: Tuning = Tuning()) {
+    /// `noiseFloorDb` (#263.9): a floor already measured on this engine before
+    /// the recording opened, so speech from the first buffer on can start.
+    init(tuning: Tuning = Tuning(), noiseFloorDb: Float? = nil) {
         self.tuning = tuning
+        self.noiseFloorDb = noiseFloorDb
     }
 
     /// Feed one buffer's level; returns whether speech is active after it.

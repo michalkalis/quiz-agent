@@ -226,7 +226,7 @@ extension SilenceDetectionService {
         installInputTap(
             on: inputNode, format: inputFormat, analyzerFormat: analyzerFormat,
             continuation: continuation, levels: levels, answerSink: answerAudioSink,
-            neuralVAD: neuralVAD
+            analyzerHold: analyzerInputHeld, neuralVAD: neuralVAD
         )
 
         // NOTE: SpeechDetector delivers results on its own queue; route back to
@@ -470,6 +470,7 @@ extension SilenceDetectionService {
         drainAnalyzer()
         neuralVADActive = false
         speechEdgesSuspended = false // #208.7: a suspension never outlives its engine
+        analyzerInputHeld.withLock { $0 = false } // #263.9: nor does a prompt hold
         resetSpeechDetection()
 
         Logger.voice.info("🔇 SilenceDetection: listening stopped")

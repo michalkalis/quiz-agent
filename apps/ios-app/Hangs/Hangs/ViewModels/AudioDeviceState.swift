@@ -356,6 +356,15 @@ final class AudioDeviceState: ObservableObject {
         routeRestartedThisWindow = false
     }
 
+    /// #263.9: the command window closes for a prompt that runs straight into
+    /// the answer (no barge-in, no command consumer), but the engine stays up,
+    /// held by the caller, so the answer needs no engine start after the line.
+    func closeCommandWindowKeepingEngine() {
+        attemptLedger.record(.route, "listener.heldForPrompt")
+        taskBag.cancel(.bargeIn)
+        stopCommandConsumer()
+    }
+
     // MARK: - Audio Device Management
 
     /// Toggle audio mode between Call Mode and Media Mode

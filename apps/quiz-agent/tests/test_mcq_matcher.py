@@ -170,3 +170,54 @@ def test_negation_word_inside_an_option_is_not_a_negation():
 def test_no_options_never_match():
     assert match_option("C", None) is None
     assert match_option("C", {}) is None
+
+
+# #263 — beta feedback 2026-12-14, step 263.7: a drive answer "Теніс. Теніс."
+# was refused for the option "У тенісі" (preposition + inflected form + repeat).
+# A wrong match is worse than a re-ask, so the negatives are pinned too.
+class TestWordFormsAndPrepositions:
+    SPORTS = {"a": "У тенісі", "b": "У футболі", "c": "У хокеї", "d": "У гольфі"}
+
+    @pytest.mark.parametrize(
+        "spoken", ["Теніс. Теніс.", "Теніс", "у тенісі", "в тенісі", "Тенісі"]
+    )
+    def test_uk_inflected_preposition_option(self, spoken):
+        assert match_option(spoken, self.SPORTS) == "a"
+
+    def test_sk_locative(self):
+        opts = {
+            "a": "V Bratislave",
+            "b": "V Košiciach",
+            "c": "V Nitre",
+            "d": "V Žiline",
+        }
+        assert match_option("Bratislava", opts) == "a"
+        assert match_option("Bratislava. Bratislava.", opts) == "a"
+
+    def test_cs_locative(self):
+        opts = {"a": "v Praze", "b": "v Brně", "c": "v Plzni", "d": "v Olomouci"}
+        assert match_option("Praha", opts) == "a"
+
+    def test_voicing_slip_unique_option(self):
+        opts = {"a": "Гоку", "b": "Вегета", "c": "Наруто", "d": "Лаффі"}
+        assert match_option("Хоку", opts) == "a"
+
+    def test_voicing_slip_ambiguous_is_refused(self):
+        opts = {"a": "Хоку", "b": "Коку", "c": "Наруто", "d": "Лаффі"}
+        assert match_option("Гоку", opts) is None  # two twins: never guess
+
+    def test_voicing_slip_needs_four_letters(self):
+        assert (
+            match_option("Кот", {"a": "Гот", "b": "Лис", "c": "Пес", "d": "Кіт"})
+            is None
+        )
+
+    def test_two_options_sharing_a_stem_stay_unmatched(self):
+        opts = {"a": "У тенісі", "b": "Теніс", "c": "У хокеї", "d": "У гольфі"}
+        assert match_option("Теніс", opts) == "b"  # exact text wins
+        opts = {"a": "У тенісі", "b": "З тенісом", "c": "У хокеї", "d": "У гольфі"}
+        assert match_option("Теніс", opts) is None
+
+    def test_number_word_still_refused_for_numeric_options(self):
+        opts = {"a": "10", "b": "20", "c": "30", "d": "40"}
+        assert match_option("Один", opts) is None

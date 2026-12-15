@@ -371,22 +371,53 @@ def _inflected(token: str, value: str) -> bool:
     )
 
 
+# Leading prepositions ("У тенісі", "v Praze", "na Slovensku") are not part of the
+# answer: the player says the bare word or the whole phrase. Only the tolerant
+# tier strips them, and only from the FRONT of a multi-word text.
+_PREPOSITIONS = frozenset(
+    "у в на з із зі до від по за при про v vo na z zo s so k ku do od po pri".split()
+)
+# Voiced/unvoiced pairs a recogniser swaps on a word's first letter ("Хоку" for
+# "Гоку"); the rest of the word must then be identical.
+_VOICING_PAIRS = frozenset(
+    {("г", "х"), ("к", "г"), ("д", "т"), ("б", "п"), ("з", "с"), ("в", "ф"),
+     ("ж", "ш"), ("g", "k"), ("d", "t"), ("b", "p"), ("z", "s"), ("v", "f")}
+)  # fmt: skip
+
+
+def _drop_leading_preposition(words: list[str]) -> list[str]:
+    return words[1:] if len(words) > 1 and words[0] in _PREPOSITIONS else words
+
+
+def _voicing_slip(token: str, value: str) -> bool:
+    """Same word but the first letter swapped for its voiced/unvoiced twin."""
+    if len(token) < 4 or len(token) != len(value) or token[1:] != value[1:]:
+        return False
+    return (token[0], value[0]) in _VOICING_PAIRS or (
+        value[0],
+        token[0],
+    ) in _VOICING_PAIRS
+
+
 def _tolerant_match(
     spoken: str, tokens: list[str], options: Mapping[str, str]
 ) -> Optional[str]:
+    # "Теніс. Теніс." is one answer said twice; a leading "в" is no content.
+    tokens = _drop_leading_preposition(list(dict.fromkeys(tokens)))
+    spoken = " ".join(tokens)
     found: set[str] = set()
     for key, raw in options.items():
-        value = fold(str(raw))
+        words = _drop_leading_preposition(fold(str(raw)).split())
+        value = " ".join(words)
         if len(value) < 4:
             continue
-        words = value.split()
         if len(words) > 1:
             if similarity(spoken, value) >= _FUZZY_THRESHOLD or all(
                 any(t == w if len(w) < 4 else _inflected(t, w) for t in tokens)
                 for w in words
             ):
                 found.add(key)
-        elif any(_inflected(t, value) for t in tokens):
+        elif any(_inflected(t, value) or _voicing_slip(t, value) for t in tokens):
             found.add(key)
     return _unique(found)
 

@@ -69,7 +69,10 @@ nonisolated enum HeroLanguage: String, CaseIterable {
             await withCheckedContinuation { FaceWindow.waiters.append($0) }
         }
         FaceWindow.isOpen = true
-        InterfaceLanguage.set(self == .uk ? rawValue : nil)
+        // "en" for sk/cs/en, never nil: nil is the host simulator's language, and a
+        // run on a Slovak simulator would build every code-made string in Slovak
+        // (#264.3). The baselines were recorded in English, so English it stays.
+        InterfaceLanguage.set(self == .uk ? rawValue : "en")
     }
 
     @MainActor
@@ -249,6 +252,9 @@ private func buildTextContract(of screen: HeroScreen, in language: HeroLanguage)
 struct HeroScreenSnapshotTests {
     @Test("text contract", arguments: HeroScreen.allCases, HeroLanguage.allCases)
     func textContract(screen: HeroScreen, language: HeroLanguage) async throws {
+        // Code-made text speaks English whatever the simulator speaks (#264.3).
+        await HeroLanguage.en.enterInterfaceFace()
+        defer { HeroLanguage.leaveInterfaceFace() }
         let contract = try await buildTextContract(of: screen, in: language)
         assertSnapshot(of: contract, as: .lines, named: "\(screen.rawValue)-\(language.rawValue)")
     }

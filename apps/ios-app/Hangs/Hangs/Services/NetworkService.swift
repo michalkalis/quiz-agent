@@ -855,6 +855,12 @@ actor NetworkService: NetworkServiceProtocol {
     /// consented mode is on; a 403 or another permanent 4xx makes the uploader
     /// drop that recording.
     func uploadVoiceSample(stamp: String, wav: Data, sidecarJSON: Data) async throws {
+        try await uploadVoiceSample(stamp: stamp, wav: wav, sidecarJSON: sidecarJSON, kind: nil)
+    }
+
+    /// `kind` (#263.8): `readout` for a read-out clip; `nil` sends no field,
+    /// which the server takes as an answer, exactly as before.
+    func uploadVoiceSample(stamp: String, wav: Data, sidecarJSON: Data, kind: String?) async throws {
         let endpoint = baseURL.appendingPathComponent("/api/v1/voice-samples")
         let boundary = UUID().uuidString
         var request = URLRequest(url: endpoint)
@@ -871,6 +877,7 @@ actor NetworkService: NetworkServiceProtocol {
         appendField("consent", Data("true".utf8))
         appendField("stamp", Data(stamp.utf8))
         appendField("sidecar", sidecarJSON)
+        if let kind { appendField("kind", Data(kind.utf8)) }
         body.append(Data("--\(boundary)\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"\(stamp).wav\"\r\n".utf8))
         body.append(Data("Content-Type: audio/wav\r\n\r\n".utf8))
         body.append(wav)

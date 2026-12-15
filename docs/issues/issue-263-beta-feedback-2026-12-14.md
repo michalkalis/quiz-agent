@@ -50,6 +50,8 @@ Cez #262 — Samostatné testovanie hlasu z nahrávok bety: prehrať nahrávky z
 
 ### 263.8 Povely už počas čítania (čaká na rozhodnutie)
 „Znova“ počas čítania odpovede a „odpovedz“ počas čítania otázky. Spoľahlivo to ide len s potláčaním ozveny, a to je v aute cez Bluetooth práve príčina režimu hovoru (bod 4). Bez neho appka počuje vlastný hlas z reproduktorov auta. Možnosť na preskúmanie: počúvať bez potláčania ozveny a čítaný text z prepisu odfiltrovať; treba vyskúšať na nahrávkach.
+- Výskum: [2026-12-15-voice-commands-during-playback](../research/2026-12-15-voice-commands-during-playback.md) (poradie: filter textu a úrovne na surovom mikrofóne, potom softvérové potláčanie ozveny s našou rečou ako referenciou, tlačidlá na volante ako doplnok).
+- Krok 1, nahrávky (PR `feat/263-readout-recording-diagnostic`): prepínač v diagnostike bety „Record during read-out“ (predvolene vypnutý). Na trasách bez potláčania ozveny drží mikrofón počas čítania otázky, verdiktu a vysvetlenia, ukladá surový zvuk (natívna frekvencia, max 60 s) s tým, čo hralo a kedy, a posiela ho ako `voice_samples` druhu `readout` (R2 `voice-samples/readout/…`, zoznam `?kind=readout`). Nič nerozpoznáva. Ďalej: jazda podľa scenára z výskumu, potom meranie offline.
 
 ## Rozhodnutia foundera 2026-12-14 (rozhodovacia stránka)
 - Testovací prepínač „Voice processing on car audio“ ostáva; founder ho vypol. Odstrániť až po ďalšom teste bez problémov.

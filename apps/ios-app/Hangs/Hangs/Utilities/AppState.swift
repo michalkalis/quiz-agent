@@ -57,6 +57,7 @@ final class AppState: ObservableObject {
     let playerStatsService: PlayerStatsServiceProtocol
     /// #197: car answer recordings → backend (production only; nil in UI tests).
     private var answerRecordingUploader: AnswerRecordingUploader?
+    private var readoutRecordingUploader: AnswerRecordingUploader?
 
     /// The interface language's locale, set on the app root (founder
     /// 2026-10-30: the whole app speaks the quiz language).
@@ -197,6 +198,14 @@ final class AppState: ObservableObject {
         let uploader = AnswerRecordingUploader(transport: networkService)
         answerRecordingUploader = uploader
         uploader.requestUpload()
+        // #263.8: read-out clips (diagnostic) a previous run could not send.
+        let readoutUploader = AnswerRecordingUploader(
+            transport: ReadoutSampleTransport(network: networkService),
+            directory: ReadoutRecordingStore.directory(),
+            isEnabled: { VoicePipelineFlags.recordDuringReadout }
+        )
+        readoutRecordingUploader = readoutUploader
+        readoutUploader.requestUpload()
         let analytics = LiveAnalyticsClient(networkService: networkService)
         self.analytics = analytics
         ShareSheetPresenter.analytics = analytics
@@ -484,6 +493,7 @@ final class AppState: ObservableObject {
             isLocallyEntitled: { storeManager.isPurchased },
             analytics: analytics,
             answerRecordingUploader: answerRecordingUploader,
+            readoutRecordingUploader: readoutRecordingUploader,
             voiceExperimentConfig: { [appConfig] in appConfig.voiceExperiment },
             sharedQuizEnabled: { [appConfig] in appConfig.sharedQuizEnabled }
         )

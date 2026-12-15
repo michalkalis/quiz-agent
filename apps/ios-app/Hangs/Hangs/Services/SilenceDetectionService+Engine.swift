@@ -226,7 +226,7 @@ extension SilenceDetectionService {
         installInputTap(
             on: inputNode, format: inputFormat, analyzerFormat: analyzerFormat,
             continuation: continuation, levels: levels, answerSink: answerAudioSink,
-            analyzerHold: analyzerInputHeld, neuralVAD: neuralVAD
+            readoutSink: readoutAudioSink, analyzerHold: analyzerInputHeld, neuralVAD: neuralVAD
         )
 
         // NOTE: SpeechDetector delivers results on its own queue; route back to

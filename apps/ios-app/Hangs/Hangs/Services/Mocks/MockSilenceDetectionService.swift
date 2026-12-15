@@ -107,6 +107,21 @@ final class MockSilenceDetectionService: SilenceDetectionServiceProtocol {
     func simulateAnswerAudio(_ pcm16: Data) {
         answerAudioSink?(pcm16)
     }
+
+    /// #263.8: the read-out tee, and how often anyone touched it.
+    private(set) var readoutAudioSink: (@Sendable (ReadoutAudioChunk) -> Void)?
+    private(set) var readoutSinkSetCount = 0
+    var isReadoutCaptureActive: Bool { readoutAudioSink != nil }
+
+    func setReadoutAudioSink(_ sink: (@Sendable (ReadoutAudioChunk) -> Void)?) {
+        readoutAudioSink = sink
+        if sink != nil { readoutSinkSetCount += 1 }
+    }
+
+    /// Push raw mic audio into the read-out tee as the real tap would.
+    func simulateReadoutAudio(_ chunk: ReadoutAudioChunk) {
+        readoutAudioSink?(chunk)
+    }
     var startListeningCallCount = 0
     var stopListeningCallCount = 0
 

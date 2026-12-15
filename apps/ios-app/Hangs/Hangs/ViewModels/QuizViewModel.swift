@@ -944,6 +944,8 @@ final class QuizViewModel: ObservableObject {
 
     /// #197: sends saved car recordings to the backend; kicked, never awaited.
     let answerRecordingUploader: AnswerRecordingUploading?
+    /// #263.8: sends the read-out diagnostic's clips (`ReadoutRecorder`).
+    let readoutRecordingUploader: AnswerRecordingUploading?
 
     private var cancellables = Set<AnyCancellable>()
 
@@ -1048,6 +1050,7 @@ final class QuizViewModel: ObservableObject {
         flightRecorder: QuizFlightRecorder = .shared,
         analytics: AnalyticsClient = NoopAnalyticsClient(),
         answerRecordingUploader: AnswerRecordingUploading? = nil,
+        readoutRecordingUploader: AnswerRecordingUploading? = nil,
         voiceExperimentConfig: @escaping @MainActor () -> VoiceExperimentConfig? = { nil },
         voiceExperiment: VoiceExperimentStore = .shared,
         sharedQuizEnabled: @escaping @MainActor () -> Bool = { false }
@@ -1058,6 +1061,7 @@ final class QuizViewModel: ObservableObject {
         self.voiceExperimentConfig = voiceExperimentConfig
         self.voiceExperiment = voiceExperiment
         self.answerRecordingUploader = answerRecordingUploader
+        self.readoutRecordingUploader = readoutRecordingUploader
         self.audioService = audioService
         self.persistenceStore = persistenceStore
         self.silenceDetectionService = silenceDetectionService
@@ -1147,7 +1151,7 @@ final class QuizViewModel: ObservableObject {
     /// breaks the ownership cycle (façade → child → closure → façade). Each
     /// closure is the minimal scoped read/write of decision 4 — never a vm ref.
     private func makeAudioDeviceState() -> AudioDeviceState {
-        AudioDeviceState(
+        let state = AudioDeviceState(
             audioService: audioService,
             networkService: networkService,
             silenceDetectionService: silenceDetectionService,
@@ -1199,6 +1203,23 @@ final class QuizViewModel: ObservableObject {
             thinkLineFollowsRead: { [weak self] in self?.thinkLineFollowsRead ?? false },
             questionReadFailed: { [weak self] in self?.trackAnalytics(.readAloudFailed(target: .question)) }
         )
+        state.readoutRecorder = ReadoutRecorder(
+            isEnabled: { [weak self] in
+                guard let self else { return false }
+                return VoicePipelineFlags.recordDuringReadout && isAppForeground && !isSilentMode
+            },
+            uploader: readoutRecordingUploader,
+            context: { [weak self] in
+                ReadoutContext(
+                    language: self?.currentSession?.language ?? self?.settings.language ?? "",
+                    sessionId: self?.currentSession?.id,
+                    questionId: self?.currentQuestion?.id,
+                    questionText: self?.currentQuestion?.question,
+                    options: self?.currentQuestion?.possibleAnswers
+                )
+            }
+        )
+        return state
     }
 
     /// #113 T3: builds the voice-command child. Every closure captures the

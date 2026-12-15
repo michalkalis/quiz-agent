@@ -44,9 +44,12 @@ extension AudioDeviceState {
         let generation = questionReadOutGeneration
         let keptListener = beginQuestionRead()
         setPlayingQuestionTTS(true)
-        if !keptListener { stopSilenceDetectionListening() }
+        if !keptListener {
+            takeListenerDownForSpeech(recording: ReadoutClip(role: .question, url: urlString, text: nil))
+        }
 
         let heard = await playQuestionTTSWithRetry(from: urlString, generation: generation)
+        endReadout()
         // #186 step 2: when the read-out ended — the one timing a field dump
         // needs to replay what the driver heard (and what cut it short).
         attemptLedger.record(.prompt, "questionReadOut.end", heard ? "completed" : "cut")
@@ -174,6 +177,7 @@ extension AudioDeviceState {
     private func playQuestionClip(from urlString: String, generation: Int) async throws {
         let audioData = try await networkService.downloadAudio(from: urlString)
         guard heldQuestionReadOut != generation, isAskingQuestion(), !isMuted() else { throw CancellationError() }
+        noteReadoutPlayback(audioData)
         _ = try await audioService.playOpusAudio(audioData)
     }
 
@@ -261,9 +265,10 @@ extension AudioDeviceState {
     /// `rearmListener: false` leaves the command window closed after it: the
     /// caller plays more app speech straight after and re-arms itself (#251).
     func playFeedbackAudio(from urlString: String, rearmListener: Bool = true) async -> TimeInterval {
-        await withCommandWindowClosed(rearm: rearmListener) {
+        await withCommandWindowClosed(rearm: rearmListener, recording: ReadoutClip(role: .result, url: urlString)) {
             do {
                 let audioData = try await networkService.downloadAudio(from: urlString)
+                noteReadoutPlayback(audioData)
                 let duration = try await audioService.playOpusAudio(audioData)
                 return duration
             } catch {
@@ -277,8 +282,9 @@ extension AudioDeviceState {
     /// Play feedback audio from base64 string, returning the playback duration
     /// (`rearmListener` as in `playFeedbackAudio(from:rearmListener:)`).
     func playFeedbackAudioBase64(_ base64: String, rearmListener: Bool = true) async -> TimeInterval {
-        await withCommandWindowClosed(rearm: rearmListener) {
+        await withCommandWindowClosed(rearm: rearmListener, recording: ReadoutClip(role: .result)) {
             do {
+                noteReadoutPlayback(Data(base64Encoded: base64))
                 let duration = try await audioService.playOpusAudioFromBase64(base64)
                 return duration
             } catch {
@@ -294,15 +300,19 @@ extension AudioDeviceState {
     /// `keepsEngine` (#263.9): the line right before the answer mic — the
     /// caller already closed the command window and held the engine for it
     /// (`RecordingCoordinator.holdMicForPrompt`), so the engine stays up.
-    func playAppSpeech(_ audio: Data, keepsEngine: Bool = false) async {
+    /// `readout` (#263.8): the clip the read-out diagnostic may record (the
+    /// explanation); `nil` for every other line.
+    func playAppSpeech(_ audio: Data, keepsEngine: Bool = false, readout: ReadoutClip? = nil) async {
         setPlayingFeedbackTTS(true)
-        if !keepsEngine { stopSilenceDetectionListening() }
+        if !keepsEngine { takeListenerDownForSpeech(recording: readout) }
         defer { setPlayingFeedbackTTS(false) }
+        noteReadoutPlayback(audio)
         do {
             _ = try await audioService.playOpusAudio(audio)
         } catch {
             Logger.audio.warning("⚠️ Failed to play app speech: \(error, privacy: .public)")
         }
+        endReadout()
     }
 
     /// Run feedback playback with the command window CLOSED (#119 root cause
@@ -317,11 +327,16 @@ extension AudioDeviceState {
     /// zbytočne dlhá"): `rearm: false` when the explanation follows the
     /// verdict. Starting the recognizer only to tear it down for the next clip
     /// put its whole start-up between the two lines.
-    private func withCommandWindowClosed(rearm: Bool, _ play: () async -> TimeInterval) async -> TimeInterval {
+    private func withCommandWindowClosed(
+        rearm: Bool,
+        recording clip: ReadoutClip,
+        _ play: () async -> TimeInterval
+    ) async -> TimeInterval {
         setPlayingFeedbackTTS(true)
-        stopSilenceDetectionListening()
+        takeListenerDownForSpeech(recording: clip) // #263.8: the result's read-out diagnostic
 
         let duration = await play()
+        endReadout()
 
         setPlayingFeedbackTTS(false)
         guard rearm else { return duration }

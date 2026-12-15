@@ -35,7 +35,9 @@ final nonisolated class RSDailyChallengeTests: XCTestCase {
         let result = ResultPage(app: app)
         let crowd = app.descendants(matching: .any)["result.crowd"]
         for number in 1 ... 5 {
-            question.waitForQuestion(timeout: 15)
+            // Wait for this question's own number: right after a skip or a
+            // result the outgoing question can still be on screen (#264.2).
+            question.waitForCounter("\(number)/5", scenario: "RS-25")
             if number == 2 || number == 3 {
                 // #260: a skip goes straight on, no result card, no strip.
                 question.skipAndWaitForNext(scenario: "RS-25")
@@ -49,7 +51,10 @@ final nonisolated class RSDailyChallengeTests: XCTestCase {
             result.waitForResult(timeout: 15)
             // The script: every answered question carries a strip.
             XCTAssertTrue(crowd.waitForExistence(timeout: 5), "RS-25: question \(number) result has no crowd strip")
-            if result.continueButton.exists { result.continueButton.waitAndTap() }
+            // The result moves on by itself (UI tests seed an 8 s auto-advance).
+            // A tap on Next races that countdown on a slow runner (the button
+            // is gone between the hittable check and the tap), so let it run.
+            result.waitForDismissal(timeout: 20, scenario: "RS-25")
         }
 
         let end = DailyRoundEndPage(app: app)

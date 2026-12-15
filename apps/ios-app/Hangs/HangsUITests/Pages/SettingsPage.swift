@@ -40,9 +40,7 @@ struct SettingsPage {
             createPackButton.waitForExistence(timeout: timeout),
             "SettingsPage: packs.createPack button not found"
         )
-        // The row sits below the fold of Settings: not hittable until scrolled to,
-        // and XCUITest's own tap scrolls it into view, so no hittable wait here.
-        createPackButton.tap()
+        createPackButton.waitAndTap()
         XCTAssertTrue(
             promptField.waitForExistence(timeout: timeout),
             "SettingsPage: orderPack.prompt not found after opening Create Pack"
@@ -98,9 +96,7 @@ struct SettingsPage {
             submitButton.isEnabled,
             "SettingsPage: orderPack.submit is disabled — the prompt did not validate"
         )
-        // Plain tap: with the keyboard up the button can report not-hittable
-        // while XCUITest's own tap still reaches it (as it did before #264.2).
-        submitButton.tap()
+        submitButton.waitAndTap()
 
         XCTAssertTrue(
             payButton.waitForExistence(timeout: timeout),

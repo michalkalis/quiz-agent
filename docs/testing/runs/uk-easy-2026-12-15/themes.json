@@ -1,0 +1,61 @@
+{
+ "sports": {
+  "uk": [
+   "The most famous Ukrainian athletes and their sports (Shevchenko, the Klitschko brothers, Usyk, Bubka, Svitolina, Mahuchikh): only the facts nearly everyone knows",
+   "Basic rules and numbers of popular sports: players in a team, how points are scored, length of a match, equipment",
+   "The Olympic Games basics: rings, how often, summer and winter sports, medals, famous host cities",
+   "Football everyone knows: World Cup and Euro basics, famous clubs and world stars, Dynamo Kyiv and Shakhtar",
+   "World sports legends known to everyone (Messi, Ronaldo, Bolt, Jordan, Serena Williams, Schumacher) and what sport or record made them famous"
+  ]
+ },
+ "movies-music": {
+  "uk": [
+   "World film classics everyone has seen: Titanic, Home Alone, The Lion King, Shrek, Star Wars, Harry Potter: main heroes, actors, famous songs",
+   "Famous Ukrainian singers and bands and their best-known hits (Okean Elzy, Ruslana, Jamala, Kalush Orchestra, Tina Karol, Skryabin, Kvitka Cisyk) and Eurovision wins",
+   "World pop and rock stars and their signature songs known to everyone (The Beatles, Queen, Michael Jackson, ABBA, Madonna, Elvis)",
+   "Musical instruments and music basics: how many strings, which family, famous composers and their best-known pieces",
+   "Beloved cartoons and family films: Disney and Pixar heroes, Ukrainian classics like the Cossacks cartoons and Captain Vrungel only where widely known in Ukraine"
+  ]
+ },
+ "entertainment": {
+  "uk": [
+   "Board games, card games and toys everyone knows: chess, checkers, Monopoly, dominoes, Rubik's Cube, LEGO: basic rules and facts",
+   "Famous book heroes and fairy tales known since childhood: Kotyhoroshko, Kolobok, Ivasyk-Telesyk, Pinocchio, Sherlock Holmes, Alice, Little Prince",
+   "Popular TV shows and series the whole world watched: Friends, Game of Thrones basics without spoilers, The Simpsons, talent and quiz shows",
+   "Social networks, internet and gadgets everyone uses: who made them, logos, what the names mean",
+   "Comics and superheroes at the level everyone knows: Superman, Batman, Spider-Man: alter egos, cities, powers"
+  ]
+ },
+ "food-everyday": {
+  "uk": [
+   "Ukrainian kitchen everyone knows: borshch, varenyky, salo, holubtsi, syrnyky, uzvar, paska: main ingredients and customs",
+   "World dishes and where they come from: pizza, sushi, croissant, paella, hamburger, khachapuri, kebab",
+   "Fruit, vegetables, spices and drinks: what grows where, what it is made from (chocolate, coffee, tea, cheese, raisins)",
+   "Everyday life facts: units, calendar, clock, money and coins of Ukraine, traffic signs and lights, household things"
+  ]
+ },
+ "science-nature": {
+  "uk": [
+   "Animals everyone knows: record holders (biggest, fastest, tallest), what they eat, where they live, animal babies",
+   "The human body basics: organs, senses, bones, teeth, blood: facts from school that most adults remember",
+   "Space for everyone: the planets of the Solar System, the Sun and the Moon, first people in space and on the Moon, Leonid Kadeniuk",
+   "Simple school science: states of water, basic chemical symbols (H2O, O2, gold), famous scientists and their one best-known discovery",
+   "Plants, weather and nature of Ukraine: common trees, flowers and symbols (kalyna, sunflower, stork), seasons, natural phenomena"
+  ]
+ },
+ "history": {
+  "uk": [
+   "Ukrainian history at the level every schoolchild remembers: Kyivan Rus and its princes, the Cossacks and the Sich, Khmelnytsky, Shevchenko and Franko as figures, 1991 independence",
+   "World history highlights everyone knows: pyramids and pharaohs, ancient Greece and Rome, Columbus, first flight, first man on the Moon",
+   "Famous inventions and inventors: telephone, light bulb, printing press, car, airplane, internet",
+   "Symbols and famous landmarks of Ukraine: flag, tryzub, anthem, hryvnia banknote faces, Saint Sophia, Kyiv Pechersk Lavra, Khreshchatyk"
+  ]
+ },
+ "geography-world": {
+  "uk": [
+   "Ukraine's geography everyone knows: biggest cities, the Dnipro, the Carpathians and Hoverla, the Black Sea, neighbours, regions' famous sights",
+   "World capitals, the largest countries and the continents: only the famous ones",
+   "World record places and wonders: highest mountain, longest rivers, largest ocean and desert, Eiffel Tower, Statue of Liberty, Great Wall, Colosseum"
+  ]
+ }
+}

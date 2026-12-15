@@ -335,9 +335,41 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
         options: quietListeningCategoryOptions
     )
 
+    /// Whether the quiz start must deactivate the live session before applying
+    /// the quiz configuration (#263, founder car test TF 98: Spotify kept
+    /// playing when a quiz started).
+    ///
+    /// iOS interrupts other apps' audio only at the moment a non-mixable
+    /// session ACTIVATES. Starting from Home, the session is already active
+    /// under the quiet mixable options (#136), so changing the options and
+    /// calling `setActive(true)` again activated nothing and the music played
+    /// on (#243.1 never took effect on that path). A session left mixable must
+    /// go inactive first; one that is already non-mixable has interrupted
+    /// others already. Pure for the same simulator-testability reason as
+    /// `categoryOptions(for:)`.
+    nonisolated static func quizStartMustReactivate(liveOptions: AVAudioSession.CategoryOptions) -> Bool {
+        !liveOptions.isDisjoint(with: [.mixWithOthers, .duckOthers])
+    }
+
     func setupAudioSession(mode: AudioMode) throws {
         sessionQueue.waitForPendingSwitches() // never overtaken by a quiet switch in flight
         let session = AVAudioSession.sharedInstance()
+
+        // #263: without notifying others, so the player's music is not told to
+        // resume a moment before the quiz session stops it. The callers stop
+        // the command listener's engine first (#171), so no I/O is cut here.
+        if Self.quizStartMustReactivate(liveOptions: session.categoryOptions) {
+            let otherAudioPlaying = session.isOtherAudioPlaying
+            do {
+                try session.setActive(false)
+            } catch {
+                Logger.audio.warning("⚠️ Quiet session deactivation before the quiz failed: \(error.localizedDescription, privacy: .public)")
+            }
+            SentryLog.info("quiz start reactivated the session to stop other audio", category: .audio, attributes: [
+                "otherAudioPlaying": otherAudioPlaying,
+                "outputPort": VoiceProcessingPolicy.currentOutputPort(),
+            ])
+        }
 
         // Store current mode
         currentAudioMode = mode

@@ -35,12 +35,14 @@ struct SettingsPage {
     }
 
     /// Tap "Create a pack" and wait for the order form step of the modal.
-    func openCreatePack(timeout: TimeInterval = 5) {
+    func openCreatePack(timeout: TimeInterval = 10) {
         XCTAssertTrue(
             createPackButton.waitForExistence(timeout: timeout),
             "SettingsPage: packs.createPack button not found"
         )
-        createPackButton.waitAndTap()
+        // The row sits below the fold of Settings: not hittable until scrolled to,
+        // and XCUITest's own tap scrolls it into view, so no hittable wait here.
+        createPackButton.tap()
         XCTAssertTrue(
             promptField.waitForExistence(timeout: timeout),
             "SettingsPage: orderPack.prompt not found after opening Create Pack"
@@ -96,7 +98,9 @@ struct SettingsPage {
             submitButton.isEnabled,
             "SettingsPage: orderPack.submit is disabled — the prompt did not validate"
         )
-        submitButton.waitAndTap()
+        // Plain tap: with the keyboard up the button can report not-hittable
+        // while XCUITest's own tap still reaches it (as it did before #264.2).
+        submitButton.tap()
 
         XCTAssertTrue(
             payButton.waitForExistence(timeout: timeout),

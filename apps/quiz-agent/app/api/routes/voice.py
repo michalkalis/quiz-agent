@@ -465,9 +465,14 @@ async def transcribe_and_submit(
                     next_question_task=next_question_task,
                     stage_ms=stage_ms,
                     read_back=synthesize_read_back if read_back else None,
+                    heard_is_answer=True,
                 )
 
-                # Voice-specific: require an answer intent
+                # 263.7 (founder 2026-12-15): heard words are graded like any other
+                # answer, so this is unreachable for a non-empty transcript (empty
+                # ones end as "no_speech" above). Kept as a guard: the "no_answer"
+                # code and its ``heard`` field stay in the contract for builds
+                # that still handle them.
                 if flow_result.evaluation is None:
                     logger.warning(
                         "No answer intent detected in transcription (chars=%d)",

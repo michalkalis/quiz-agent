@@ -224,13 +224,17 @@ async def test_one_question_cannot_be_resubmitted_forever(
     c = await client_for(h)
     submit = h.text if route == "text" else h.voice
 
+    # 263.7 (founder 2026-12-15): voice words the parser finds unclear are graded,
+    # not rejected, so a voice attempt that is turned away is an empty transcript.
+    unheard = "hmm what" if route == "text" else ""
     for _ in range(2):
-        assert (await submit(c, "hmm what")).status_code == 400  # unheard, uncharged
+        assert (await submit(c, unheard)).status_code == 400  # unheard, uncharged
     resp = await submit(c, "curling")
 
     _assert_plain_429(resp)
     assert resp.json()["detail"]["cap"] == "answer_attempts"
-    assert h.parser.parse.await_count == 2  # only the first two reached the paid parser
+    if route == "text":
+        assert h.parser.parse.await_count == 2  # only the first two reached the parser
 
 
 async def test_an_unknown_question_id_opens_no_counter(

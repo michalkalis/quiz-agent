@@ -209,6 +209,7 @@ class QuizFlowService:
         next_question_task: Optional["asyncio.Task[Optional[Question]]"] = None,
         stage_ms: Optional[Dict[str, int]] = None,
         read_back: Optional[Callable[[str], Awaitable[Optional[bytes]]]] = None,
+        heard_is_answer: bool = False,
     ) -> FlowResult:
         """Process a user's answer through the full quiz flow.
 
@@ -232,6 +233,9 @@ class QuizFlowService:
                 added, and all of them ride on ``answer_evaluated``.
             read_back: #208.3 — synthesizes the extracted answer for the
                 confirmation read-back; started before the judge runs.
+            heard_is_answer: 263.7 — the words came from the microphone: whatever
+                was heard is graded as the answer even when the parser finds no
+                answer in it (founder 2026-12-15). Only the voice route sets it.
 
         Returns:
             FlowResult with evaluation, next question, audio info, etc.
@@ -246,6 +250,7 @@ class QuizFlowService:
                 include_audio=include_audio,
                 result=FlowResult(),
                 route=route,
+                heard_is_answer=heard_is_answer,
             )
 
         result = FlowResult()
@@ -270,6 +275,7 @@ class QuizFlowService:
             result=result,
             stage_ms=stage_ms,
             read_back=read_back,
+            heard_is_answer=heard_is_answer,
         )
 
         # Ghost-question guard (#66): a non-answer intent (rating, explanation
@@ -305,6 +311,7 @@ class QuizFlowService:
                 "difficulty": current_question.difficulty,
                 "route": route,
                 "is_regrade": False,
+                "was_unclear": outcome.was_unclear,
                 "question_index": len(session.asked_question_ids),
                 "age_band": session.age_band,
                 **(stage_ms or {}),
@@ -586,6 +593,7 @@ class QuizFlowService:
         result: FlowResult,
         stage_ms: Optional[Dict[str, int]] = None,
         read_back: Optional[Callable[[str], Awaitable[Optional[bytes]]]] = None,
+        heard_is_answer: bool = False,
     ) -> IntentOutcome:
         """Parse ``answer_text`` and apply every intent it carries to session + result.
 
@@ -611,6 +619,25 @@ class QuizFlowService:
         timings["parse_ms"] = elapsed_ms(started)
 
         outcome = IntentOutcome()
+
+        # 263.7 (founder 2026-12-15): heard words are an answer like any other —
+        # the server does not judge whether they sound like one. Without an
+        # answer or a skip the parser found (unclear, rating only, a question),
+        # the whole transcript is the answer; rating intents still apply. The
+        # player confirms or re-says it on the app's own confirmation screen.
+        if (
+            heard_is_answer
+            and answer_text.strip()
+            and not any(i.get("intent_type") in ("answer", "skip") for i in intents)
+        ):
+            intents = [
+                *intents,
+                {
+                    "intent_type": "answer",
+                    "extracted_data": {"answer": answer_text.strip()},
+                },
+            ]
+            outcome.was_unclear = True
 
         # Process intents
         for intent in intents:

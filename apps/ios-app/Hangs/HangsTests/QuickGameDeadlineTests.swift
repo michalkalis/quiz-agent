@@ -82,7 +82,7 @@ struct QuickGameDeadlineTests {
     /// the question counts wrong and the player sees the normal result screen
     /// (correct answer, explanation, source) as for any answer, not a 4 s note
     /// over the next question; the round then continues.
-    private func expectTimedOut(_ rig: Rig, mode: QuickTimeoutMode, kind: ResultQuestionKind) async {
+    private func expectTimedOut(_ rig: Rig, mode: QuickTimeoutMode, kind: ResultQuestionKind, retried: Bool = false) async {
         await pumpUntil({ rig.vm.quizState.isShowingResult }, "no result screen after the time ran out")
         #expect(rig.network.submitTextInputCallCount == 1)
         #expect(rig.network.capturedTextInputInput == "skip")
@@ -92,7 +92,7 @@ struct QuickGameDeadlineTests {
         #expect(rig.vm.resultEvaluation?.correctAnswer == "1989")
         #expect(rig.vm.sessionIncorrectCount == 1, "a question whose time ran out must count as wrong")
         #expect(rig.vm.recapEntries.last?.wasSkipped == false, "the end of the round would list it as skipped")
-        #expect(rig.analytics.events.contains(.quickAnswerTimedOut(mode: mode, kind: kind, draftSent: false)))
+        #expect(rig.analytics.events.contains(.quickAnswerTimedOut(mode: mode, kind: kind, draftSent: false, retried: retried)))
         #expect(!rig.analytics.events.contains(.questionSkipped(quick: true)), "the player did not skip")
         rig.vm.taskBag.cancelAll()
         await rig.vm.proceedToNextQuestion()
@@ -101,21 +101,38 @@ struct QuickGameDeadlineTests {
 
     // MARK: - By voice
 
-    /// WHY: the founder's hard deadline. The answer window heard nothing: no
-    /// "Think more.", no new window, no sheet; the question is over.
-    @Test("voice: an answer window that heard nothing times the question out, no thinking again", arguments: [false, true])
+    /// WHY: the founder's hard deadline, with one chance to repeat. No "Think
+    /// more.", no think window again, no sheet. Until #263.7 — beta feedback
+    /// 2026-12-14 the FIRST miss timed the question out; the founder then
+    /// asked for the one "didn't catch that" re-ask in the quick game too,
+    /// also after silence. So the first miss reopens the mic and only the
+    /// second miss on the question is the end of its time, counted once.
+    @Test("voice: a miss gets one re-ask; the second miss times the question out, no thinking again", arguments: [false, true])
     func voiceSilenceTimesOut(heardSpeech: Bool) async throws {
         let rig = makeRig(silent: false)
         rig.network.submitVoiceAnswerError = NetworkError.serverError(statusCode: 400, message: "speech not understood")
+        let miss = {
+            if heardSpeech { rig.vm.recordingCoordinator.noteSpeechStarted() }
+            rig.silence.simulateAnswerAudio(Data(count: 16000))
+            await rig.vm.recordingCoordinator.stopRecordingAndSubmit()
+        }
 
         await rig.vm.toggleRecording()
-        if heardSpeech { rig.vm.recordingCoordinator.noteSpeechStarted() }
-        rig.silence.simulateAnswerAudio(Data(count: 16000))
-        await rig.vm.recordingCoordinator.stopRecordingAndSubmit()
+        await miss()
+        await pumpUntil({ rig.vm.quizState == .recording && rig.silence.isAnswerCaptureActive }, "the re-ask never reopened the mic")
+        #expect(rig.network.synthesizedTexts == [SpokenPrompt.didNotCatch.text(language: .english)])
+        #expect(rig.network.submitTextInputCallCount == 0, "the first miss timed the question out")
+        #expect(rig.vm.thinkingTimeCountdown == 0, "the think window ran again under the re-ask")
+        let code: AnswerMissCode = heardSpeech ? .notUnderstood : .silence
+        #expect(rig.analytics.events.contains(.answerRetry(quick: true, code: code, heardSpeech: heardSpeech, outcome: .retry)))
 
-        await expectTimedOut(rig, mode: .voice, kind: .open)
-        #expect(rig.network.synthesizedTexts.isEmpty, "the retry hint in a quick game")
+        await miss()
+        await expectTimedOut(rig, mode: .voice, kind: .open, retried: true)
+        #expect(rig.network.synthesizedTexts.count == 1, "a second re-ask in a quick game")
         #expect(rig.vm.showAnswerConfirmation == false, "the Again / Skip sheet in a quick game")
+        #expect(rig.analytics.events.contains(.answerRetry(quick: true, code: code, heardSpeech: heardSpeech, outcome: .timeout)))
+        #expect(rig.analytics.events.count(where: { if case .quickAnswerTimedOut = $0 { true } else { false } }) == 1,
+                "the time ran out more than once")
         #expect(rig.vm.attemptLedger.invariantViolations.isEmpty)
     }
 
@@ -155,7 +172,7 @@ struct QuickGameDeadlineTests {
         await pumpUntil({ rig.network.submitTextInputCallCount == 1 }, "the typed answer never went out")
         #expect(rig.network.capturedTextInputInput == "Pari")
         #expect(rig.silence.isAnswerCaptureActive == false, "the mic opened over the typed answer")
-        #expect(rig.analytics.events.contains(.quickAnswerTimedOut(mode: .voice, kind: .open, draftSent: true)))
+        #expect(rig.analytics.events.contains(.quickAnswerTimedOut(mode: .voice, kind: .open, draftSent: true, retried: false)))
         rig.vm.taskBag.cancelAll()
     }
 
@@ -216,7 +233,7 @@ struct QuickGameDeadlineTests {
 
         await pumpUntil({ rig.network.submitTextInputCallCount == 1 }, "the typed answer never went out")
         #expect(rig.network.capturedTextInputInput == "Pari")
-        #expect(rig.analytics.events.contains(.quickAnswerTimedOut(mode: .silent, kind: .open, draftSent: true)))
+        #expect(rig.analytics.events.contains(.quickAnswerTimedOut(mode: .silent, kind: .open, draftSent: true, retried: false)))
         rig.vm.taskBag.cancelAll()
     }
 

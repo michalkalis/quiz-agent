@@ -32,6 +32,11 @@
 //  there is the end of its time: no "Think more.", no retry, no sheet; the
 //  question is skipped and counts as wrong (`timeOutQuickQuestion`).
 //
+//  #263.7 — beta feedback 2026-12-14 (founder): "give the player a chance to
+//  repeat when the answer was not captured". The quick game now gets the same
+//  one re-ask first, silence included; the think window is over by then, so
+//  only the fresh answer window runs. The second miss times the question out.
+//
 //  Moved out of +Capture with the funnel it replaces (#171 Track B, which sent
 //  every miss straight to an auto-confirming empty sheet).
 //
@@ -75,12 +80,8 @@ extension RecordingCoordinator {
         // No banner: the prompt / the sheet IS the message.
         setErrorMessage(nil)
 
-        if isQuickGame() {
-            timeOutQuickQuestion(owner: attempt, heardSpeech: heardSpeech)
-            return
-        }
-
         let questionKey = attempt.questionId ?? ""
+        let quick = isQuickGame()
         // #189 M3: a paused quiz never reopens the mic by itself. Pausing
         // mid-recording submits what was said; when that comes back empty it
         // lands on Again / Skip (no countdown) — the automatic retry is the
@@ -92,18 +93,32 @@ extension RecordingCoordinator {
         // silence no longer goes back to thinking ("Think more."); it opens the
         // sheet at once, whose spoken offer says what to say next.
         let silent = prompt == .didNotCatch && !heardSpeech
-        let autoRetries = retries && !silent
+        // #263.7 — beta feedback 2026-12-14 (founder): a quick game has no
+        // sheet, so its one re-ask covers silence too; only the second miss
+        // on the question times it out. A typed answer (`allowAutoRetry:
+        // false`) still times out at once, as in a silent quick game.
+        let autoRetries = retries && (quick || !silent)
+        let outcome: AnswerMissOutcome = autoRetries ? .retry : quick ? .timeout : .sheet
         SentryLog.info("no answer captured", category: .audio, attributes: [
             "heardSpeech": heardSpeech,
-            "outcome": autoRetries ? "autoRetry" : "sheet",
+            "outcome": outcome.rawValue,
             "attempt": attempt.description,
             "paused": paused,
         ])
+        trackAnalytics(.answerRetry(
+            quick: quick,
+            code: silent ? .silence : prompt == .didNotCatch ? .notUnderstood : .mcqUnmatched,
+            heardSpeech: heardSpeech,
+            outcome: outcome
+        ))
 
-        if autoRetries {
+        switch outcome {
+        case .retry:
             emptyAnswerRetryQuestionKey = questionKey
             retryAfterEmptyAnswer(prompt: prompt, owner: attempt)
-        } else {
+        case .timeout:
+            timeOutQuickQuestion(owner: attempt, heardSpeech: heardSpeech)
+        case .sheet:
             presentNoAnswerChoice()
         }
     }

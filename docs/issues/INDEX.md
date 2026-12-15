@@ -14,6 +14,7 @@ Dashboard of all `issue-NN-*.md` files. Updated by hand whenever a `**Triage:**`
 
 | # | Title | Triage | TODO | Notes |
 |---|---|---|---|---|
+| 264 | [Kontrola iOS appky: kratšia a bez falošných pádov](issue-264-ios-check-faster-reliable.md) | enhancement · in-progress | `[~]` #264 | 2026-12-15: merania hotové, founder rozhodol; krok 1 (rozdelenie kontroly) v PR |
 | 263 | [Pripomienky z bety 2026-12-14: hlas, povely a obrazovka kvízu v aute](issue-263-beta-feedback-2026-12-14.md) | bug + enhancement · in-progress | `[~]` #263 | 2026-12-15: server opravený (hlasitosť, ukrajinčina, záchrana tichých odpovedí, počutý text je vždy odpoveď); v appke zlúčené 3 s na „znova“, nahrávanie hneď po „odpovedaj“, odozva pri povele, obrazovka kvízu, zopakovanie v hre na čas, testovacie nahrávanie počas čítania; oprava hudby pri štarte kvízu v PR; čaká na betu a skúšku v aute |
 | 262 | [Samostatné testovanie hlasu z nahrávok bety](issue-262-voice-self-testing.md) | enhancement · in-progress | `[~]` #262 | 2026-12-13: krok 1 (ukončenie nahrávania na reálnych nahrávkach) v práci; otvorené: nahrávanie povelov v bete a text súhlasu |
 | 261 | [Priame, jednoduché otázky](issue-261-plain-direct-questions.md) | enhancement · in-progress | `[~]` #261 | 2026-12-13: režim priamej otázky za prepínačom a ukrajinská ukážka v práci; otvorené: štýl, prepis existujúcich, počet uk |

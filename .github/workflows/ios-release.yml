@@ -26,6 +26,11 @@ on:
         type: boolean
         required: false
         default: false
+      skip_checks:
+        description: "Skip the full iOS check before the build. Only when the founder needs a build at once and the check is red for a reason that is not the app"
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   # Prevent parallel release runs stepping on each other (match cert locks, build number races).
@@ -36,8 +41,18 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:
+  # #264 (founder 2026-12-15): main is no longer checked after every merge, so
+  # the full iOS check runs here, on the commit that is about to be built.
+  checks:
+    name: Full iOS check
+    if: ${{ !inputs.skip_checks }}
+    uses: ./.github/workflows/ios-ci.yml
+
   testflight:
     name: Build and upload to TestFlight
+    needs: checks
+    # Runs when the check passed, or was skipped on purpose.
+    if: ${{ always() && (needs.checks.result == 'success' || needs.checks.result == 'skipped') }}
     # xcode-27: GitHub's Xcode 27 image (public preview, runner-images#14404).
     runs-on: xcode-27
     timeout-minutes: 45

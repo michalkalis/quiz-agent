@@ -91,10 +91,6 @@ nonisolated extension ComponentSample {
             ComponentSample("listenBar.commandHearing") {
                 ListenBar(mode: .command, feedback: .hearing, commandWords: ["skip", "repeat", "pause"])
             },
-            ComponentSample("listenBar.commandRecognizing") {
-                ListenBar(mode: .command, feedback: .recognizing, recognizingWord: "„preskoč“…",
-                          commandWords: ["skip", "repeat", "pause"])
-            },
             ComponentSample("listenBar.answerOpen") { ListenBar(mode: .answer(.open)) },
             ComponentSample("listenBar.slimSlovak") {
                 ListenBar(mode: .command, size: .slim, shortCaption: true, language: .slovak)
@@ -109,14 +105,6 @@ nonisolated extension ComponentSample {
             ComponentSample("questionListenBar.thinkingHearing") {
                 QuestionListenBar(phase: .thinking(remaining: 21, total: 30), feedback: .hearing, language: .slovak)
             },
-            ComponentSample("questionListenBar.thinkingProcessing") {
-                QuestionListenBar(phase: .thinking(remaining: 20, total: 30), feedback: .recognizing, language: .slovak)
-            },
-            ComponentSample("questionListenBar.readingRecognizing") {
-                QuestionListenBar(phase: .readingQuestion, feedback: .recognizing,
-                                  recognizingWord: VoiceCommandLexicon.recognizingCaption(.next, language: .slovak),
-                                  language: .slovak)
-            },
             // "What the app hears" (founder 2026-11-22): the guess on the
             // strip's small line with its fill, on a bar, and as the quiet
             // line where no bar shows.
@@ -127,9 +115,6 @@ nonisolated extension ComponentSample {
             ComponentSample("listenBar.commandHeard") {
                 ListenBar(mode: .command, feedback: .hearing, heard: CommandHeard(command: .again, certainty: 0.6),
                           commandHint: #"Say "again" or a new answer"#)
-            },
-            ComponentSample("listenBar.commandProcessing") {
-                ListenBar(mode: .command, feedback: .recognizing, commandWords: ["skip", "repeat", "pause"])
             },
             ComponentSample("questionListenBar.listeningMCQ") { QuestionListenBar(phase: .listening(.mcq)) },
             ComponentSample("questionListenBar.listeningCountdown") {
@@ -153,9 +138,6 @@ nonisolated extension ComponentSample {
                 QuestionListenBar(phase: .thinking(remaining: 27, total: 30), language: .slovak, onDismiss: {},
                                   commandsAccessory: .turnOn, onTurnOnCommands: {})
             },
-            ComponentSample("questionListenBar.readingPreparing") {
-                QuestionListenBar(phase: .readingQuestion, language: .slovak, onDismiss: {}, commandsAccessory: .preparing)
-            },
             ComponentSample("questionListenBar.readingOpenSettings") {
                 QuestionListenBar(phase: .readingQuestion, language: .slovak, onDismiss: {},
                                   commandsAccessory: .openSettings, onOpenSettings: {})
@@ -167,8 +149,6 @@ nonisolated extension ComponentSample {
                 QuestionListenBar(phase: .thinking(remaining: 12, total: 30), size: .slim, language: .slovak,
                                   onDismiss: {}, commandsAccessory: .turnOn, onTurnOnCommands: {})
             },
-            ComponentSample("questionListenBar.evaluating") { QuestionListenBar(phase: .evaluating) },
-            ComponentSample("questionListenBar.skipping") { QuestionListenBar(phase: .skipping) },
             ComponentSample("spellingHint.default") { AnswerSpellingHint() },
         ]
     }

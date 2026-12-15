@@ -33,12 +33,13 @@ extension AppScreen {
     }
 
     /// Only the spent subscriber has a 429 behind the paywall. Its reset is
-    /// 12½ days out, like Home's, so the countdown pill reads the same each run.
+    /// 12d 11h30m out: the pill floors to "12d 11h" and stays there for half an hour, so it
+    /// reads the same each run (exactly 12½ days flipped to "12d 11h" as soon as a moment passed, #264.3).
     private var limitError: QuotaLimitError? {
         guard self == .paywallAllowanceSpent else { return nil }
         return QuotaLimitError(
             error: "quota_limit_reached", questionsUsed: 1000, questionsLimit: 1000,
-            resetsAt: ISO8601DateFormatter().string(from: Date().addingTimeInterval(12 * 86400 + 12 * 3600)),
+            resetsAt: ISO8601DateFormatter().string(from: Date().addingTimeInterval(12 * 86400 + 11 * 3600 + 30 * 60)),
             upgradeAvailable: false
         )
     }

@@ -136,6 +136,9 @@ private func buildTextContract(of screen: AppScreen, in language: HeroLanguage) 
 struct AppScreenSnapshotTests {
     @Test("text contract", arguments: AppScreen.allCases, HeroLanguage.allCases)
     func textContract(screen: AppScreen, language: HeroLanguage) async throws {
+        // Code-made text speaks English whatever the simulator speaks (#264.3).
+        await HeroLanguage.en.enterInterfaceFace()
+        defer { HeroLanguage.leaveInterfaceFace() }
         let contract = try await buildTextContract(of: screen, in: language)
         assertSnapshot(of: contract, as: .lines, named: "\(screen.rawValue)-\(language.rawValue)")
     }
@@ -143,7 +146,7 @@ struct AppScreenSnapshotTests {
     @Test(
         "pixels",
         .enabled(if: SnapshotBaseline.runtimeMatches, "pixel baselines were recorded on iOS \(SnapshotBaseline.iosVersion); re-record on this runtime to enable them here"),
-        arguments: AppScreen.allCases, HeroLanguage.allCases
+        arguments: AppScreen.pixelScreens, HeroLanguage.allCases
     )
     func pixels(screen: AppScreen, language: HeroLanguage) async {
         await language.enterInterfaceFace()

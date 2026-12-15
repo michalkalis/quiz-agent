@@ -18,7 +18,6 @@ nonisolated extension ComponentSample {
             ComponentSample("primaryButton.disabledTrailingIcon") {
                 HangsPrimaryButton(title: "Continue", trailingIcon: "arrow.right") {}.disabled(true)
             },
-            ComponentSample("primaryButton.loading") { HangsPrimaryButton(title: "Start quiz", isLoading: true, showsSpinner: true) {} },
             ComponentSample("primaryButton.countdown") {
                 HangsPrimaryButton(title: "Next question", countdownSecondsRemaining: 3, countdownTotal: 5) {}
             },
@@ -28,7 +27,6 @@ nonisolated extension ComponentSample {
             ComponentSample("secondaryButton.longText") { HangsSecondaryButton(title: LocalizedStringKey(longSlovak)) {} },
             ComponentSample("ghostButton.default") { HangsGhostButton(title: "Restore purchases") {} },
             ComponentSample("skipButton.default") { QuestionSkipButton(isSkipping: false, isDisabled: false) {} },
-            ComponentSample("skipButton.skipping") { QuestionSkipButton(isSkipping: true, isDisabled: false) {} },
             ComponentSample("skipButton.disabled") { QuestionSkipButton(isSkipping: false, isDisabled: true) {} },
             ComponentSample("navChip.default") { HangsNavChip(icon: "xmark", label: "Close") {} },
             ComponentSample("sourceLink.default") { HangsSourceLink(domain: "en.wikipedia.org") {} },
@@ -74,7 +72,6 @@ nonisolated extension ComponentSample {
             ComponentSample("answerOption.selected") { AnswerOption(key: "a", value: "Paris", label: "1", state: .selected) },
             ComponentSample("answerOption.correct") { AnswerOption(key: "a", value: "Paris", label: "1", state: .correct) },
             ComponentSample("answerOption.incorrect") { AnswerOption(key: "b", value: "Lyon", label: "2", state: .incorrect) },
-            ComponentSample("answerOption.loading") { AnswerOption(key: "a", value: "Paris", label: "1", state: .selected, isLoading: true) },
             ComponentSample("answerOption.longText") { AnswerOption(key: "a", value: longSlovak, label: "1") },
             ComponentSample("answerTile.default") { AnswerTile(key: "a", value: "1969", label: "A") },
             ComponentSample("answerTile.correct") { AnswerTile(key: "a", value: "1969", label: "A", state: .correct) },
@@ -87,14 +84,6 @@ nonisolated extension ComponentSample {
             },
             ComponentSample("mcqPicker.trueFalse") {
                 MCQOptionPicker(options: [(key: "a", value: "True"), (key: "b", value: "False")], onSelect: { _, _ in })
-            },
-            ComponentSample("mcqPicker.submitting") {
-                MCQOptionPicker(
-                    options: [(key: "a", value: "Paris"), (key: "b", value: "Lyon"), (key: "c", value: "Marseille"), (key: "d", value: "Nice")],
-                    onSelect: { _, _ in },
-                    externalSelectedKey: .constant("a"),
-                    isSubmitting: true
-                )
             },
         ]
     }

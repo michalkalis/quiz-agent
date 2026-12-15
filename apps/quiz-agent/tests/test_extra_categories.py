@@ -306,3 +306,21 @@ async def test_availability_of_played_out_extra_category_is_the_coded_end(
         auth_sessionmaker=None,
     )
     assert (out.available, out.sufficient) == (4, False)
+
+
+def test_ukrainian_is_offered_only_categories_written_for_it():
+    """Ukrainian plays native questions only, so a category may carry a
+    Ukrainian name only where Ukrainian questions were written (2026-12-15);
+    the Czech and Slovak film fairy tales and the animation category have none."""
+    from app.extra_categories import CATALOG
+
+    named = {c.key for c in CATALOG if "uk" in c.names}
+    assert named == {
+        "extra-harry-potter",
+        "extra-superheroes",
+        "extra-techno",
+        "extra-video-games",
+        "extra-hunger-games",
+        "extra-dune",
+        "extra-christmas",
+    }

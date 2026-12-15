@@ -352,6 +352,28 @@ struct QuietListeningSessionOptionsTests {
         #expect(!options.contains(.allowBluetoothHFP))
     }
 
+    // #263 (founder car test, TF 98): Spotify kept playing when a quiz started
+    // from Home. iOS stops other audio only when a non-mixable session
+    // ACTIVATES, and the quiet Home session was already active, so the quiz
+    // start must take it down first. Dropping that step (or narrowing the
+    // check) brings the bug back while every option pin above stays green.
+    @Test("a quiz started over the live quiet Home session reactivates it, so the music stops")
+    func quizStartOverQuietSessionReactivates() {
+        #expect(AudioService.quizStartMustReactivate(liveOptions: AudioService.quietListeningCategoryOptions))
+        // The guest's playback-only session (room) and the old ducking set mix too.
+        #expect(AudioService.quizStartMustReactivate(liveOptions: [.mixWithOthers]))
+        #expect(AudioService.quizStartMustReactivate(liveOptions: [.duckOthers, .defaultToSpeaker]))
+    }
+
+    @Test("a quiz session that already stopped the music is not bounced again")
+    func quizStartOverQuizSessionKeepsItActive() {
+        // A second setup over the quiz's own session (mode switch, room host,
+        // next quiz before Home re-armed) would only cost a route flap.
+        for mode in AudioMode.supportedModes {
+            #expect(!AudioService.quizStartMustReactivate(liveOptions: AudioService.categoryOptions(for: mode)), "\(mode.id)")
+        }
+    }
+
     @Test("Home mixes, the quiz stops other audio — the Home vs. in-quiz contrast")
     func quizStopsAudioWhereHomeMixes() {
         for mode in AudioMode.supportedModes {

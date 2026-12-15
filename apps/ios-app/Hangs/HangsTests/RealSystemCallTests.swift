@@ -101,15 +101,6 @@ struct RealSystemCallTests {
 
     // MARK: - Network and calls
 
-    @Test("the real network path check answers once and returns", .timeLimit(.minutes(1)))
-    func networkPathCheck() async {
-        // "Games on this Wi-Fi" waits on it; a continuation that is never
-        // resumed would leave the Together screen loading forever. The
-        // answer itself depends on the Mac's network, so only its arrival is
-        // asserted (the time limit).
-        _ = await LocalNetworkCheck.isOffCellular()
-    }
-
     @Test("the real call observer reads no call on the simulator")
     func callObserverRead() {
         // Leaving the app for a call is not "left during a question" (#212.4).

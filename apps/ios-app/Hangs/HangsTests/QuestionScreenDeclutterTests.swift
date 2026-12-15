@@ -42,9 +42,9 @@ struct QuestionScreenDeclutterTests {
 
     // MARK: - Which states the strip shows
 
-    @Test("while the question is read, no strip says so, on both question types",
+    @Test("while the question is read, no line says so, on both question types",
           arguments: [Question.preview, Question.previewMCQ])
-    func noReadingStrip(question: Question) async throws {
+    func noReadingLine(question: Question) async throws {
         let (vm, _, _) = makeVM()
         vm.currentQuestion = question
         vm.isPlayingQuestionTTS = true
@@ -54,17 +54,16 @@ struct QuestionScreenDeclutterTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: (any Error).self) { try tree.find(text: "Reading the question") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
         }
     }
 
     /// WHY (#243.6, founder 2026-11-24, C4): after build 90 hid the strip the
     /// founder asked where it went: the app listened with nothing on screen
-    /// saying so. Whenever a command window is live, the strip is there and
-    /// names the words, on the countdown and without one.
-    @Test("a live command window shows the strip with its words, with or without a countdown",
+    /// saying so. Since #257.2 the voice buttons carry it: whenever a command
+    /// window is live a button is lit, on the countdown and without one.
+    @Test("a live command window lights a voice button, with or without a countdown",
           arguments: [10, 0])
-    func commandWordsWhileListening(thinkingTime: Int) async throws {
+    func liveCommandWindowLightsAButton(thinkingTime: Int) async throws {
         let clock = TestClock()
         let (vm, _, _) = makeVM(clock: clock)
         vm.settings.thinkingTime = thinkingTime
@@ -83,7 +82,6 @@ struct QuestionScreenDeclutterTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             // #257.2: no bar; the buttons are lit instead, with or without a countdown.
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
             let states = try tree.findAll(LivingVoiceButton.self).map { try $0.actualView().state }
             #expect(states.contains(.listening), "a live command window must light a button: \(states)")
         }
@@ -96,8 +94,8 @@ struct QuestionScreenDeclutterTests {
     /// bar said "Reading the question" while the app was silent and nothing
     /// listened. A paused read now leaves the plain screen: the toolbar's play
     /// control says it is paused, nothing claims otherwise.
-    @Test("a pause during the read leaves no strip claiming a read")
-    func pausedReadShowsNoStrip() async throws {
+    @Test("a pause during the read leaves no line claiming a read")
+    func pausedReadShowsNoReadingLine() async throws {
         let (vm, audio, _) = makeVM()
         let question = try #require(vm.currentQuestion)
         audio.onPlaybackStarted = { [weak vm] in vm?.togglePause() }
@@ -109,7 +107,6 @@ struct QuestionScreenDeclutterTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: (any Error).self) { try tree.find(text: "Reading the question") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
         }
         vm.togglePause()
         await readOut.value

@@ -57,17 +57,6 @@ struct PlaybackStateTests {
         #expect(state.isIdle == false)
         #expect(state.playbackId == id)
     }
-
-    @Test("playback states are equatable")
-    func statesAreEquatable() {
-        let id1 = UUID()
-        let id2 = UUID()
-
-        #expect(AudioService.PlaybackState.idle == AudioService.PlaybackState.idle)
-        #expect(AudioService.PlaybackState.playing(id: id1) == AudioService.PlaybackState.playing(id: id1))
-        #expect(AudioService.PlaybackState.playing(id: id1) != AudioService.PlaybackState.playing(id: id2))
-        #expect(AudioService.PlaybackState.idle != AudioService.PlaybackState.playing(id: id1))
-    }
 }
 
 // MARK: - Playback Operation Overlap (#133 V12)

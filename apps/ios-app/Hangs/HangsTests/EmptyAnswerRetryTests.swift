@@ -187,7 +187,6 @@ struct EmptyAnswerRetryTests {
             // so a muted player still learns why the mic reopened.
             let note = try tree.find(viewWithAccessibilityIdentifier: "question.stop.label")
             #expect(try note.text().string() == "Didn't catch that")
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
             #expect(throws: (any Error).self, "no free hint line under the question") {
                 try tree.find(viewWithAccessibilityIdentifier: "question.retryHint")
             }

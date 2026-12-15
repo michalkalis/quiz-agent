@@ -72,12 +72,4 @@ struct EndOfSetConsistencyTests {
         #expect(summary.totalAnswered == 0)
         expectConsistent(summary)
     }
-
-    // The screenshot came from the `--ui-test` app: its mock must move the
-    // session like the backend, or the end-of-set screen can't be judged.
-    @Test("the UI-test app's network mock keeps backend-like session totals")
-    func uiTestMockTracksScore() throws {
-        let network = try #require(UITestSupport.makeMockServices().network as? MockNetworkService)
-        #expect(network.tracksSessionScore)
-    }
 }

@@ -146,36 +146,6 @@ struct HangsProgressBar: View {
     }
 }
 
-// MARK: - Page indicator (onboarding dots)
-
-/// Horizontal dot row for onboarding page indication.
-/// Active page renders as a wider pill; inactive pages are narrow circles.
-/// Both colors and widths are token-bound and exposed for unit testing.
-struct HangsPageIndicator: View {
-    let pageCount: Int
-    let currentPage: Int
-    var activeColor: Color = Theme.Hangs.Colors.accentPrimary
-    var inactiveColor: Color = Theme.Hangs.Colors.hairline
-
-    func dotColor(at index: Int) -> Color {
-        index == currentPage ? activeColor : inactiveColor
-    }
-
-    func dotWidth(at index: Int) -> CGFloat {
-        index == currentPage ? 20 : 8
-    }
-
-    var body: some View {
-        HStack(spacing: Theme.Hangs.Spacing.xs) {
-            ForEach(0 ..< pageCount, id: \.self) { i in
-                Capsule()
-                    .fill(dotColor(at: i))
-                    .frame(width: dotWidth(at: i), height: 8)
-            }
-        }
-    }
-}
-
 // MARK: - Hairline divider (legacy API kept for older callsites)
 
 struct HangsDivider: View {
@@ -186,39 +156,6 @@ struct HangsDivider: View {
 }
 
 // MARK: - Back-compat shims (legacy signatures used by older files)
-
-/// Legacy `HangsStatusBar(leading:trailing:)` shim — renders the new brand row
-/// with the `leading` mono text shown when provided instead of `hangs.`, and
-/// `trailing` mono text on the right. New code should use `HangsBrandRow`.
-struct HangsStatusBar: View {
-    let leading: String
-    let trailing: String
-    var leadingColor: Color = Theme.Hangs.Colors.blue
-    var trailingDotColor: Color = Theme.Hangs.Colors.action
-    var backgroundColor: Color = Theme.Hangs.Colors.bg
-
-    var body: some View {
-        HStack {
-            Text(leading)
-                .font(.hangsMono(13, weight: .semibold))
-                .tracking(1.5)
-                .foregroundColor(leadingColor)
-            Spacer()
-            HStack(spacing: 6) {
-                Text(trailing)
-                    .font(.hangsMono(11, weight: .medium))
-                    .tracking(1.5)
-                    .foregroundColor(Theme.Hangs.Colors.muted)
-                Circle()
-                    .fill(trailingDotColor)
-                    .frame(width: 6, height: 6)
-            }
-        }
-        .padding(.horizontal, Theme.Hangs.Spacing.lg)
-        .padding(.vertical, 10)
-        .background(backgroundColor)
-    }
-}
 
 /// Legacy `HangsRecordingBar(liveLabel:timeLabel:)` shim — renders a pink rec
 /// indicator + timer. New code should use `HangsQuizProgressHeader(isRecording:)`.

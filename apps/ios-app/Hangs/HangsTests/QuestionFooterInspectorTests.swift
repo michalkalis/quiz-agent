@@ -73,9 +73,6 @@ struct QuestionFooterInspectorTests {
             #expect(try line.accessibilityLabel().string() == "7 seconds left", "VoiceOver reads the remaining seconds on the line")
             let button = try #require(try? tree.find(viewWithAccessibilityIdentifier: "question.record"))
             #expect(!Self.shows("7 s", in: button), "the button must show voice only, no time")
-            #expect(throws: (any Error).self, "no bar is left to count it a second time") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            }
         }
 
         vm.quizState = .recording
@@ -242,7 +239,6 @@ struct QuestionFooterInspectorTests {
             let tree = try view.inspect()
             // #257.2: no bar, no words to read: the buttons themselves show that
             // the app listens, and for which word.
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
             let states = try tree.findAll(LivingVoiceButton.self).map { try $0.actualView().state }
             #expect(states.count == 3, "Answer, Next and Repeat")
             // Repeat has no audio to replay in this fixture, so it stays dimmed; the

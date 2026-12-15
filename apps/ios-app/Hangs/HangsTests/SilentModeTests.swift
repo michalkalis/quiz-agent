@@ -228,14 +228,14 @@ struct SilentModeTests {
             for id in ["question.textInputToggle", "question.skip"] {
                 #expect(throws: Never.self, "\(id) is missing") { try tree.find(viewWithAccessibilityIdentifier: id) }
             }
-            for id in ["question.record", "question.textField", "listen-bar", "question.repeat"] {
+            for id in ["question.record", "question.textField", "question.repeat"] {
                 #expect(throws: (any Error).self, "\(id) is on a silent question") { try tree.find(viewWithAccessibilityIdentifier: id) }
             }
         }
     }
 
     // WHY: multiple choice is answered by a tap; no countdown bar or mic.
-    @Test("a silent multiple-choice question has its options and no listen bar")
+    @Test("a silent multiple-choice question is tapped, with Skip available")
     func mcqIsTapOnly() async throws {
         let rig = makeRig()
         onQuestion(rig, Question.previewMCQ)
@@ -244,7 +244,6 @@ struct SilentModeTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.skip") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
         }
     }
 

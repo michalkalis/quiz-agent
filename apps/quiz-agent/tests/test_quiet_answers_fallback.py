@@ -106,20 +106,23 @@ async def test_old_response_shape_still_valid():
     assert InputResponse.model_fields["answer_uncertain"].default is False
 
 
-async def test_no_answer_rejection_carries_what_was_heard(client_for):
+async def test_unmatched_rejection_carries_what_was_heard(client_for):
+    # 263.7 (founder 2026-12-15): "hmm what" is no longer rejected as "no_answer";
+    # on a multiple-choice question it matches no option, and that rejection
+    # carries ``heard`` for the app's confirmation screen.
     h = _Harness(_mcq(), capabilities=_CODES)
     c = await client_for(h)
     resp = await h.voice(c, "hmm what")
     detail = resp.json()["detail"]
-    assert detail["code"] == "no_answer"
+    assert detail["code"] == "mcq_unmatched"
     assert detail["heard"] == "hmm what"
 
 
-async def test_legacy_no_answer_stays_a_plain_string(client_for):
+async def test_legacy_unclear_words_are_graded_not_rejected(client_for):
     h = _Harness(_mcq())
     c = await client_for(h)
     resp = await h.voice(c, "hmm what")
-    assert isinstance(resp.json()["detail"], str)
+    assert resp.status_code == 200
 
 
 async def test_stt_fallback_survives_the_analytics_allowlist():

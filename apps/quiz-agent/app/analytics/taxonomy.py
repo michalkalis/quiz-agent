@@ -42,6 +42,8 @@ SERVER_EVENTS: dict[str, frozenset[str]] = {
             "difficulty",
             "route",
             "is_regrade",
+            # 263.7: the parser found no answer in the words; graded as one anyway
+            "was_unclear",
             # #255.5: the player took the point for a rejected answer
             "self_accepted",
             "question_index",

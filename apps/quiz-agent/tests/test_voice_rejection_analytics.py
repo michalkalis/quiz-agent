@@ -49,7 +49,6 @@ def _watched(h: _Harness) -> _Events:
         ("", "empty_transcript"),  # nothing recognised: silent or muted mic
         ("x", "too_short"),  # a fragment, not an answer
         ("Thank you.", "hallucination"),  # the recogniser's filler for silence
-        ("hmm what", "no_answer"),  # speech, but no answer in it
     ],
 )
 async def test_a_rejected_voice_answer_records_why_and_how_long(
@@ -98,10 +97,12 @@ async def test_a_daily_cap_refusal_is_recorded_as_such(
     events = _watched(h)
     c = await client_for(h)
 
-    assert (await h.voice(c, "hmm what")).status_code == 400
+    # 263.7: unclear words are graded now, so use an empty transcript for the
+    # first (rejected) attempt that counts toward the cap.
+    assert (await h.voice(c, "")).status_code == 400
     assert (await h.voice(c, "curling")).status_code == 429
 
-    assert [row["reason"] for row in events.rows] == ["no_answer", "daily_cap"]
+    assert [row["reason"] for row in events.rows] == ["empty_transcript", "daily_cap"]
     assert "transcript_chars" not in events.rows[1]  # nothing was transcribed
 
 

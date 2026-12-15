@@ -192,13 +192,30 @@ jobs:
           # No code coverage: nothing reads it (#264).
           # $TESTS and $RETRY are flag lists and must word-split.
           # shellcheck disable=SC2086
-          xcodebuild test \
-            -scheme Hangs-Local \
-            -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.0' \
-            -parallel-testing-enabled NO \
-            $TESTS $RETRY \
-            -resultBundlePath TestResults.xcresult \
-            2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | xcpretty
+          run_tests() {
+            rm -rf TestResults.xcresult
+            xcodebuild "$1" \
+              -scheme Hangs-Local \
+              -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.0' \
+              -parallel-testing-enabled NO \
+              $TESTS $RETRY \
+              -resultBundlePath TestResults.xcresult \
+              2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | xcpretty
+          }
+          # The hosted simulator sometimes never comes up for UI testing ("Timed
+          # out waiting for AX loaded notification", run 49561743788): no test
+          # runs at all. That is the machine, not the app, so the part is tried
+          # once more without rebuilding. A test that ran and failed is never
+          # covered by this.
+          if ! run_tests test; then
+            if grep -qE "failed to initialize for UI testing|Timed out waiting for AX loaded" "$RUNNER_TEMP/xcodebuild.log"; then
+              echo "::warning title=Simulator did not start::UI test runner failed to initialize; running the part once more"
+              xcrun simctl shutdown all || true
+              run_tests test-without-building
+            else
+              exit 1
+            fi
+          fi
 
       # A UI test that failed and then passed on a repeat leaves a warning on the
       # run; scripts/ios-unstable-ui-tests.sh lists them across recent runs.

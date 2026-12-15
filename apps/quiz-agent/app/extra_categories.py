@@ -41,13 +41,23 @@ class ExtraCategory:
 CATALOG: tuple[ExtraCategory, ...] = (
     ExtraCategory(
         "extra-harry-potter",
-        {"sk": "Harry Potter", "cs": "Harry Potter", "en": "Harry Potter"},
+        {
+            "sk": "Harry Potter",
+            "cs": "Harry Potter",
+            "en": "Harry Potter",
+            "uk": "Гаррі Поттер",
+        },
         starts=date(2026, 11, 22),
         until=date(2027, 1, 31),
     ),
     ExtraCategory(
         "extra-superheroes",
-        {"sk": "Superhrdinovia", "cs": "Superhrdinové", "en": "Superheroes"},
+        {
+            "sk": "Superhrdinovia",
+            "cs": "Superhrdinové",
+            "en": "Superheroes",
+            "uk": "Супергерої",
+        },
         starts=date(2026, 11, 22),
         until=date(2027, 1, 31),
     ),
@@ -57,6 +67,7 @@ CATALOG: tuple[ExtraCategory, ...] = (
             "sk": "Techno a klubová scéna",
             "cs": "Techno a klubová scéna",
             "en": "Techno & Club Culture",
+            "uk": "Техно та клубна сцена",
         },
         # Joins at the first swap (founder 2026-12-02: more categories at a time is fine).
         starts=date(2026, 12, 23),
@@ -76,19 +87,24 @@ CATALOG: tuple[ExtraCategory, ...] = (
     # in December 2026, the GTA VI launch). Shown as soon as the content is live.
     ExtraCategory(
         "extra-video-games",
-        {"sk": "Videohry", "cs": "Videohry", "en": "Video Games"},
+        {"sk": "Videohry", "cs": "Videohry", "en": "Video Games", "uk": "Відеоігри"},
         starts=date(2026, 12, 3),
         until=date(2027, 1, 31),
     ),
     ExtraCategory(
         "extra-hunger-games",
-        {"sk": "Hunger Games", "cs": "Hunger Games", "en": "Hunger Games"},
+        {
+            "sk": "Hunger Games",
+            "cs": "Hunger Games",
+            "en": "Hunger Games",
+            "uk": "Голодні ігри",
+        },
         starts=date(2026, 12, 3),
         until=date(2027, 1, 31),
     ),
     ExtraCategory(
         "extra-dune",
-        {"sk": "Duna", "cs": "Duna", "en": "Dune"},
+        {"sk": "Duna", "cs": "Duna", "en": "Dune", "uk": "Дюна"},
         starts=date(2026, 12, 3),
         until=date(2027, 1, 31),
     ),
@@ -102,7 +118,12 @@ CATALOG: tuple[ExtraCategory, ...] = (
     # Christmas and Advent customs and traditions (founder 2026-12-04), through Epiphany.
     ExtraCategory(
         "extra-christmas",
-        {"sk": "Vianočné zvyky", "cs": "Vánoční zvyky", "en": "Christmas Traditions"},
+        {
+            "sk": "Vianočné zvyky",
+            "cs": "Vánoční zvyky",
+            "en": "Christmas Traditions",
+            "uk": "Різдвяні звичаї",
+        },
         starts=date(2026, 12, 4),
         until=date(2027, 1, 6),
     ),

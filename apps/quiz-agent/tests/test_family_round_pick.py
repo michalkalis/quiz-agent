@@ -25,7 +25,8 @@ def test_every_catalog_topic_has_a_name_in_every_family_language():
         assert BAND_TOPICS[band], band
         for key in BAND_TOPICS[band]:
             assert key.startswith("family-")
-            assert set(TOPIC_NAMES[key]) == {"sk", "cs", "en"}
+            # Ukrainian joins topic by topic, as its questions are written.
+            assert set(TOPIC_NAMES[key]) - {"uk"} == {"sk", "cs", "en"}
 
 
 def test_unplayed_questions_come_first_in_random_order():

@@ -24,9 +24,14 @@ TOPIC_PREFIX = "family-"
 ROUND_SIZE: dict[str, int] = {"kids_4_6": 6, "kids_7_9": 10, "kids_10_12": 10}
 
 # key → name per quiz language. A language without a name hides the topic
-# there (Ukrainian has no family content yet, #231 — Ukrainian).
+# there (Ukrainian has content for six topics since 2026-12-15).
 TOPIC_NAMES: dict[str, dict[str, str]] = {
-    "family-dinosaurs": {"sk": "Dinosaury", "cs": "Dinosauři", "en": "Dinosaurs"},
+    "family-dinosaurs": {
+        "sk": "Dinosaury",
+        "cs": "Dinosauři",
+        "en": "Dinosaurs",
+        "uk": "Динозаври",
+    },
     "family-animal-superpowers": {
         "sk": "Superschopnosti zvierat",
         "cs": "Superschopnosti zvířat",
@@ -41,6 +46,7 @@ TOPIC_NAMES: dict[str, dict[str, str]] = {
         "sk": "Fuj, ale pravda",
         "cs": "Fuj, ale pravda",
         "en": "Gross but true",
+        "uk": "Фу, але правда",
     },
     "family-sounds-and-funny-words": {
         "sk": "Zvuky a smiešne slová",
@@ -48,8 +54,13 @@ TOPIC_NAMES: dict[str, dict[str, str]] = {
         "en": "Sounds and funny words",
     },
     "family-your-body": {"sk": "Tvoje telo", "cs": "Tvoje tělo", "en": "Your body"},
-    "family-lego": {"sk": "LEGO", "cs": "LEGO", "en": "LEGO"},
-    "family-minecraft": {"sk": "Minecraft", "cs": "Minecraft", "en": "Minecraft"},
+    "family-lego": {"sk": "LEGO", "cs": "LEGO", "en": "LEGO", "uk": "LEGO"},
+    "family-minecraft": {
+        "sk": "Minecraft",
+        "cs": "Minecraft",
+        "en": "Minecraft",
+        "uk": "Minecraft",
+    },
     "family-pokemon": {"sk": "Pokémon", "cs": "Pokémon", "en": "Pokémon"},
     "family-football": {"sk": "Futbal", "cs": "Fotbal", "en": "Football"},
     "family-records": {"sk": "Rekordy", "cs": "Rekordy", "en": "World records"},
@@ -62,12 +73,14 @@ TOPIC_NAMES: dict[str, dict[str, str]] = {
         "sk": "Harry Potter",
         "cs": "Harry Potter",
         "en": "Harry Potter",
+        "uk": "Гаррі Поттер",
     },
     "family-roblox": {"sk": "Roblox", "cs": "Roblox", "en": "Roblox"},
     "family-spies-and-codes": {
         "sk": "Špióni a šifry",
         "cs": "Špioni a šifry",
         "en": "Spies and codes",
+        "uk": "Шпигуни та шифри",
     },
     "family-could-it-work": {
         "sk": "Dalo by sa to?",

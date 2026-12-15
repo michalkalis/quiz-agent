@@ -43,7 +43,11 @@ def _primary_empty() -> VoiceTranscriber:
     t.client = type(
         "C",
         (),
-        {"audio": type("A", (), {"transcriptions": type("T", (), {"create": create})()})()},
+        {
+            "audio": type(
+                "A", (), {"transcriptions": type("T", (), {"create": create})()}
+            )()
+        },
     )()
     return t
 

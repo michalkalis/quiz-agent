@@ -261,9 +261,24 @@ protocol SilenceDetectionServiceProtocol: AnyObject, Sendable {
     /// One engine, one tap: the VAD and the recording see the SAME audio, and
     /// no second mic client (#64/#77 two-engine class) ever opens.
     func setAnswerAudioSink(_ sink: (@Sendable (Data) -> Void)?)
+
+    /// #263.8 (read-out diagnostic): tee the tap's RAW buffers (the input
+    /// node's native rate, before the analyzer conversion) into `sink`, on
+    /// the audio thread; `nil` stops it. Same engine, same tap: no second mic
+    /// client. Used only while the app reads aloud over a held engine.
+    func setReadoutAudioSink(_ sink: (@Sendable (ReadoutAudioChunk) -> Void)?)
 }
 
 extension SilenceDetectionServiceProtocol {
+    /// #263.9: voice processing is armed on the live engine, or an engine
+    /// started now would arm it. Arming switches the session to `.voiceChat`,
+    /// so no engine is ever held or started under app speech on such a route
+    /// (the "Answer." line, #263.8's read-out recording).
+    var voiceProcessingRouteNow: Bool {
+        let live = voiceProcessingStatus.map { $0.armed || $0.mode.armsVoiceProcessing } ?? false
+        return live || nextStartArmsVoiceProcessing
+    }
+
     /// A detection session that measures its own floor and judges every buffer.
     func beginAnswerDetection(minSpeechDuration: TimeInterval) {
         beginAnswerDetection(minSpeechDuration: minSpeechDuration, carriesNoiseFloor: false, ignoredLeadSecs: 0)
@@ -358,6 +373,13 @@ final class SilenceDetectionService: SilenceDetectionServiceProtocol {
 
     func setAnswerAudioSink(_ sink: (@Sendable (Data) -> Void)?) {
         answerAudioSink.withLock { $0 = sink }
+    }
+
+    /// #263.8: the read-out tee — see the protocol.
+    let readoutAudioSink = OSAllocatedUnfairLock<(@Sendable (ReadoutAudioChunk) -> Void)?>(initialState: nil)
+
+    func setReadoutAudioSink(_ sink: (@Sendable (ReadoutAudioChunk) -> Void)?) {
+        readoutAudioSink.withLock { $0 = sink }
     }
 
     /// #263.9: the tap's analyzer gate (`holdCaptureForPrompt`), lock-held

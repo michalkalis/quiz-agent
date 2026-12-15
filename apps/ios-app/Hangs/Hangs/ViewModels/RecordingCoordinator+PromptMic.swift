@@ -49,13 +49,9 @@ extension RecordingCoordinator {
         promptEndedAt = nil
         let service = silenceDetectionService
         let warmth: PromptMicWarmth
-        let liveArmsVoiceProcessing = service.voiceProcessingStatus.map {
-            $0.armed || $0.mode.armsVoiceProcessing
-        } ?? false
-        let voiceProcessingRoute = liveArmsVoiceProcessing || service.nextStartArmsVoiceProcessing
         // A start still in flight is not kept: the window's own start
         // re-validates after it and would tear the engine down under the line.
-        if voiceProcessingRoute || service.isStartingListening {
+        if service.voiceProcessingRouteNow || service.isStartingListening {
             warmth = .cold
         } else if service.isListening {
             closeCommandWindowKeepingEngine()

@@ -94,7 +94,7 @@ extension QuizViewModel {
         outcome.failed = failed
         for clip in clips {
             guard !Task.isCancelled, quizState.isShowingResult, !isAudioMuted else { break }
-            await audioDeviceState.playAppSpeech(clip)
+            await audioDeviceState.playAppSpeech(clip, readout: ReadoutClip(role: .explanation, text: text))
             outcome.played = true
         }
         // A fetch that failed shows the note and "hear it" to try again.

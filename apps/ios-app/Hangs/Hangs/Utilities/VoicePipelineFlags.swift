@@ -31,6 +31,7 @@ nonisolated enum VoicePipelineFlags {
         static let avoidRejectedTranscriptOnRetry = "voicePipeline.avoidRejectedTranscriptOnRetry"
         static let autoTesting = "voicePipeline.autoTesting"
         static let commandsDuringReading = "voicePipeline.commandsDuringReading"
+        static let recordDuringReadout = "voicePipeline.recordDuringReadout"
         static let aecBlockedGeneration = "voicePipeline.experiment.aecBlockedGeneration"
         static let echoCancelledInputCapable = "voicePipeline.experiment.echoCancelledInputCapable"
     }
@@ -133,6 +134,21 @@ nonisolated enum VoicePipelineFlags {
     static var commandsDuringReading: Bool {
         get { bool(Key.commandsDuringReading, default: false) }
         set { UserDefaults.standard.set(newValue, forKey: Key.commandsDuringReading) }
+    }
+
+    /// #263 — beta feedback 2026-12-14, step 263.8: keep the raw mic while
+    /// the app reads aloud (question, result, explanation) on a route without
+    /// voice processing, and send it with what was playing, so commands said
+    /// over the app's own voice can be tested offline on car recordings
+    /// (`ReadoutRecorder`). Nothing is recognised. OFF by default; never on in
+    /// an App Store build, even when a TestFlight install left it on.
+    static var recordDuringReadout: Bool {
+        get { recordDuringReadout(channelAllows: BuildChannel.debugSurfacesEnabled()) }
+        set { UserDefaults.standard.set(newValue, forKey: Key.recordDuringReadout) }
+    }
+
+    static func recordDuringReadout(channelAllows: Bool, in defaults: UserDefaults = .standard) -> Bool {
+        channelAllows && bool(Key.recordDuringReadout, default: false, in: defaults)
     }
 
     static func autoTesting(in defaults: UserDefaults) -> Bool {

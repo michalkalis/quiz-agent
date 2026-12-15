@@ -38,6 +38,7 @@ extension SilenceDetectionService {
         continuation: AsyncStream<AnalyzerInput>.Continuation,
         levels: AsyncStream<InputLevelSample>.Continuation,
         answerSink: OSAllocatedUnfairLock<(@Sendable (Data) -> Void)?>,
+        readoutSink: OSAllocatedUnfairLock<(@Sendable (ReadoutAudioChunk) -> Void)?>,
         analyzerHold: OSAllocatedUnfairLock<Bool>,
         neuralVAD: SileroVAD?
     ) {
@@ -56,7 +57,8 @@ extension SilenceDetectionService {
         } : nil
         let tapNeuralVAD = needsResampling && neuralResampler == nil ? nil : neuralVAD
 
-        inputNode.installTap(onBus: 0, bufferSize: 1024, format: format) { @Sendable buffer, _ in
+        inputNode.installTap(onBus: 0, bufferSize: 1024, format: format) { @Sendable buffer, when in
+            Self.teeRaw(buffer, at: when, into: readoutSink)
             if let tapConverter {
                 guard tapFormat.sampleRate > 0 else { return }
                 let frameCount = AVAudioFrameCount(
@@ -124,6 +126,25 @@ extension SilenceDetectionService {
     ) {
         guard !held.withLock({ $0 }) else { return }
         continuation.yield(AnalyzerInput(buffer: buffer))
+    }
+
+    /// #263.8: the read-out diagnostic keeps the mic as the hardware delivers
+    /// it (native rate, first channel), stamped with the buffer's host time so
+    /// the offline test can line it up with the clip the app played. Audio-
+    /// thread code: one lock read; the conversion runs only while a read-out
+    /// is being recorded.
+    nonisolated static func teeRaw(
+        _ buffer: AVAudioPCMBuffer,
+        at when: AVAudioTime,
+        into readoutSink: OSAllocatedUnfairLock<(@Sendable (ReadoutAudioChunk) -> Void)?>
+    ) {
+        guard let sink = readoutSink.withLock({ $0 }) else { return }
+        guard let bytes = PCM16.bytes(from: buffer) else { return }
+        sink(ReadoutAudioChunk(
+            pcm16: bytes,
+            sampleRate: buffer.format.sampleRate,
+            hostTimeSeconds: when.isHostTimeValid ? AVAudioTime.seconds(forHostTime: when.hostTime) : nil
+        ))
     }
 
     /// #184 track B: hand the analyzer-format buffer to the answer capture as

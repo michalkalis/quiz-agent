@@ -87,6 +87,10 @@ final class AudioDeviceState: ObservableObject {
     /// also ends a pause) can never silence a later read.
     var heldQuestionReadOut: Int?
 
+    /// #263.8: the read-out diagnostic (`AudioDeviceState+Readout`); `nil`
+    /// records nothing. The façade sets it; off by default even when set.
+    var readoutRecorder: ReadoutRecorder?
+
     // MARK: - Injected façade closures (decision 4 — scoped reads/writes, never a vm ref)
 
     let settings: @MainActor () -> QuizSettings

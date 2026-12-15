@@ -793,6 +793,20 @@ struct SettingsView: View {
 
             hairline
 
+            // #263.8: raw mic under the app's own voice, for the offline test
+            // of commands said while the app reads. Records only, never acts.
+            HangsToggleRow(
+                label: "Record during read-out",
+                subtitle: "Records the microphone while the app reads aloud over Bluetooth, CarPlay, AirPlay or wired audio, and sends it to the developer to test voice commands during reading",
+                isOn: Binding(
+                    get: { diagnostics.recordDuringReadout },
+                    set: diagnostics.setRecordDuringReadout
+                )
+            )
+            .accessibilityIdentifier("settings.recordDuringReadoutToggle")
+
+            hairline
+
             // #204.9: the app A/B tests the three switches below it marks
             // inactive (echo cancellation, front mic, neural detection).
             HangsToggleRow(

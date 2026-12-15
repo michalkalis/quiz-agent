@@ -16416,6 +16416,29 @@
         }
       }
     },
+    "Record during read-out" : {
+      "comment" : "Settings voice diagnostics switch (TestFlight only): record the mic while the app reads aloud",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahrávat během čtení"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahrávať počas čítania"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записувати під час читання"
+          }
+        }
+      }
+    },
     "Recording failed" : {
       "comment" : "Audio error: recording could not be completed\nError title: audio recording failed (no specific error)",
       "localizations" : {
@@ -16526,6 +16549,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Запис закороткий або порожній"
+          }
+        }
+      }
+    },
+    "Records the microphone while the app reads aloud over Bluetooth, CarPlay, AirPlay or wired audio, and sends it to the developer to test voice commands during reading" : {
+      "comment" : "Subtitle of the Record during read-out switch",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahrává mikrofon, zatímco aplikace čte nahlas přes Bluetooth, CarPlay, AirPlay nebo kabel, a posílá to vývojáři k otestování hlasových příkazů během čtení"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahráva mikrofón, kým aplikácia číta nahlas cez Bluetooth, CarPlay, AirPlay alebo kábel, a posiela to vývojárovi na otestovanie hlasových povelov počas čítania"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записує мікрофон, поки застосунок читає вголос через Bluetooth, CarPlay, AirPlay або кабель, і надсилає це розробнику, щоб перевірити голосові команди під час читання"
           }
         }
       }

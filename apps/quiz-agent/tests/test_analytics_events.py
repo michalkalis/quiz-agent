@@ -306,6 +306,33 @@ async def test_quick_game_events_keep_only_the_mode():
     assert ctx == {"quick_game": True}
 
 
+async def test_answer_retry_events_keep_the_miss_and_what_followed():
+    # #263.7 — beta feedback 2026-12-14: whether the quick game's one re-ask
+    # saves answers the app did not capture; a dropped key would leave the
+    # founder's decision unmeasurable. Nothing about the answer rides along.
+    retry = clean_properties(
+        CLIENT_EVENTS["answer_retry"],
+        {
+            "quick": True,
+            "code": "silence",
+            "heard_speech": False,
+            "outcome": "retry",
+            "transcript": "x",
+        },
+    )
+    assert retry == {
+        "quick": True,
+        "code": "silence",
+        "heard_speech": False,
+        "outcome": "retry",
+    }
+    timed_out = clean_properties(
+        CLIENT_EVENTS["quick_answer_timed_out"],
+        {"mode": "voice", "kind": "open", "draft_sent": False, "retried": True},
+    )
+    assert timed_out["retried"] is True
+
+
 async def test_silent_mode_events_keep_only_the_mode():
     # 2026-11-22: how many players turn sound off, and how many quizzes run
     # silent; a dropped key would leave both unanswerable.

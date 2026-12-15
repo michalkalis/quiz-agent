@@ -14,7 +14,8 @@
 //  #253.1 (founder 2026-11-29/30): the quick game has a hard deadline and no
 //  pause. By voice, the think window and the answer window are the time: an
 //  answer window that ends without an answer times the question out, with no
-//  "Think more." and no Again / Skip sheet. In a silent quiz the question has
+//  "Think more." and no Again / Skip sheet (#263.7: after the one "didn't
+//  catch that" re-ask, `RecordingCoordinator+EmptyAnswer`). In a silent quiz the question has
 //  the chosen time (founder 2026-12-10; first 5 s multiple choice, 15 s typed)
 //  from its first frame; a typed answer that is not sent yet goes out when the
 //  time runs out. A question whose time ran out is the same skip request,
@@ -144,7 +145,9 @@ extension QuizViewModel {
         .quickAnswerTimedOut(
             mode: isSilentMode ? .silent : .voice,
             kind: currentQuestion?.isMultipleChoice == true ? .mcq : .open,
-            draftSent: draftSent
+            draftSent: draftSent,
+            // #263.7: the question's one re-ask was already used.
+            retried: currentQuestion.map { recordingCoordinator.emptyAnswerRetryQuestionKey == $0.id } ?? false
         )
     }
 }

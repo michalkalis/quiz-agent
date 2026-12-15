@@ -96,7 +96,14 @@ enum AnalyticsEvent: Equatable {
     case answerAcceptTapped(outcome: AnswerAcceptOutcome)
     /// #253.1: a quick game's time ran out on a question. `draftSent` = a
     /// typed answer not sent yet went out; otherwise the question counts wrong.
-    case quickAnswerTimedOut(mode: QuickTimeoutMode, kind: ResultQuestionKind, draftSent: Bool)
+    /// #263.7 — beta feedback 2026-12-14: `retried` = the question had its one
+    /// re-ask ("didn't catch that") before the time ran out.
+    case quickAnswerTimedOut(mode: QuickTimeoutMode, kind: ResultQuestionKind, draftSent: Bool, retried: Bool)
+    /// #263.7: the app did not capture a spoken answer. `code` = what was
+    /// missed, `heardSpeech` = the voice detector heard the player, `outcome`
+    /// = what the app did (asked again, opened the no-answer sheet, or timed
+    /// the question out in a quick game).
+    case answerRetry(quick: Bool, code: AnswerMissCode, heardSpeech: Bool, outcome: AnswerMissOutcome)
     /// #233: the custom pack topic check before payment; `verdict` is
     /// ok / softened / blocked, or "error" when the check could not run.
     case packTopicChecked(verdict: String)
@@ -176,6 +183,7 @@ enum AnalyticsEvent: Equatable {
         case .questionReportOpened: "question_report_opened"
         case .answerAcceptTapped: "answer_accept_tapped"
         case .quickAnswerTimedOut: "quick_answer_timed_out"
+        case .answerRetry: "answer_retry"
         case .packTopicChecked: "pack_topic_checked"
         case .packOrderOpened: "pack_order_opened"
         case .sharedQuizPasted: "shared_quiz_pasted"
@@ -294,8 +302,16 @@ enum AnalyticsEvent: Equatable {
             [("screen", .string(screen.rawValue))]
         case let .answerAcceptTapped(outcome):
             [("outcome", .string(outcome.rawValue))]
-        case let .quickAnswerTimedOut(mode, kind, draftSent):
-            [("mode", .string(mode.rawValue)), ("kind", .string(kind.rawValue)), ("draft_sent", .bool(draftSent))]
+        case let .quickAnswerTimedOut(mode, kind, draftSent, retried):
+            [
+                ("mode", .string(mode.rawValue)), ("kind", .string(kind.rawValue)),
+                ("draft_sent", .bool(draftSent)), ("retried", .bool(retried)),
+            ]
+        case let .answerRetry(quick, code, heardSpeech, outcome):
+            [
+                ("quick", .bool(quick)), ("code", .string(code.rawValue)),
+                ("heard_speech", .bool(heardSpeech)), ("outcome", .string(outcome.rawValue)),
+            ]
         case let .packTopicChecked(verdict):
             [("verdict", .string(verdict))]
         case let .packOrderOpened(source):
@@ -382,6 +398,26 @@ enum ResultQuestionKind: String {
 enum QuickTimeoutMode: String {
     case voice
     case silent
+}
+
+/// #263.7: what kind of answer the app did not capture.
+enum AnswerMissCode: String {
+    /// Nothing was heard in the answer window.
+    case silence
+    /// The player was heard, but no answer came out of it.
+    case notUnderstood = "not_understood"
+    /// A multiple-choice answer that named no single option.
+    case mcqUnmatched = "mcq_unmatched"
+}
+
+/// #263.7: what the app did about an answer it did not capture.
+enum AnswerMissOutcome: String {
+    /// "Didn't catch that" and the mic opened again for the same question.
+    case retry
+    /// The no-answer sheet (Repeat / Again / Next).
+    case sheet
+    /// A quick game's question was over and counts wrong.
+    case timeout
 }
 
 enum ResultQuestionVerdict: String {

@@ -248,7 +248,12 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     "answer_accept_tapped": frozenset({"outcome"}),
     # #253.1: a quick game's time ran out on a question (mode = voice | silent,
     # kind = open | mcq, draft_sent = a typed answer not sent yet went out).
-    "quick_answer_timed_out": frozenset({"mode", "kind", "draft_sent"}),
+    # #263.7: retried = the question had its one "didn't catch that" re-ask.
+    "quick_answer_timed_out": frozenset({"mode", "kind", "draft_sent", "retried"}),
+    # #263.7 — beta feedback 2026-12-14: a spoken answer was not captured
+    # (code = silence | not_understood | mcq_unmatched, heard_speech = the
+    # voice detector heard the player, outcome = retry | sheet | timeout).
+    "answer_retry": frozenset({"quick", "code", "heard_speech", "outcome"}),
     # #204.9: one per recorded answer, for the automatic voice-settings test.
     "answer_captured": frozenset(
         {

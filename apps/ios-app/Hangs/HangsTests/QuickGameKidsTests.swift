@@ -125,7 +125,11 @@ struct QuickGameKidsTests {
         await rig.clock.advance(by: .milliseconds(limitMs - 1))
         #expect(rig.vm.quizState == .recording, "cut before \(limitMs) ms for \(band)")
         await rig.clock.advance(by: .milliseconds(1))
-        await pumpUntil({ rig.vm.quizState != .recording }, "the limit never ended the answer for \(band)")
+        // #263.7 — beta feedback 2026-12-14: an answer that ended with nothing
+        // captured now gets the quick game's one re-ask, so the mic may already
+        // be open again for the same question; either way this answer ended.
+        await pumpUntil({ rig.vm.quizState != .recording || rig.vm.recordingCoordinator.emptyAnswerRetryQuestionKey != nil },
+                        "the limit never ended the answer for \(band)")
         rig.vm.taskBag.cancelAll()
     }
 

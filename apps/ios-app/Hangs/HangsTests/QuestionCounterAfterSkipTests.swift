@@ -17,6 +17,7 @@
 //  still decode and keep the old counter.
 //
 
+import Clocks
 import Foundation
 @testable import Hangs
 import SwiftUI
@@ -63,6 +64,8 @@ struct QuestionCounterAfterSkipTests {
             persistenceStore: MockPersistenceStore(),
             silenceDetectionService: MockSilenceDetectionService()
         )
+        // #264: the audio hardware settle is not a quiz timer; collapse it so the advance needs no wall time.
+        viewModel.settleClock = AnyClock(ImmediateClock())
         viewModel.currentSession = session(asked: 3, answered: 2)
         viewModel.currentQuestion = Fixtures.makeQuestion(id: "q3")
         viewModel.quizState = .askingQuestion

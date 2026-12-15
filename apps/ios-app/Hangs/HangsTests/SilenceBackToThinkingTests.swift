@@ -39,6 +39,8 @@ struct SilenceBackToThinkingTests {
             silenceDetectionService: silence,
             clock: AnyClock(clock)
         )
+        // #264: the audio hardware settle is not a quiz timer; collapse it so the advance needs no wall time.
+        vm.settleClock = AnyClock(ImmediateClock())
         vm.currentSession = Fixtures.makeActiveSession()
         vm.currentQuestion = Fixtures.makeQuestion(id: "q_001")
         vm.quizState = .askingQuestion

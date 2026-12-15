@@ -50,13 +50,7 @@ func pumpUntilAdvanced(
     _ comment: Comment? = nil,
     sourceLocation: SourceLocation = #_sourceLocation
 ) async {
-    let deadline = ContinuousClock.now.advanced(by: .seconds(20))
-    while ContinuousClock.now < deadline, !predicate() {
-        await Task.yield()
-        try? await Task.sleep(for: .milliseconds(5))
-    }
-    if predicate() { return }
-    Issue.record(comment ?? "the advance never finished", sourceLocation: sourceLocation)
+    await pumpUntil(predicate, turns: 5000, comment ?? "the advance never finished", sourceLocation: sourceLocation)
 }
 
 /// #184: where a batch-path test used to assert `mockAudio.isRecording`, the

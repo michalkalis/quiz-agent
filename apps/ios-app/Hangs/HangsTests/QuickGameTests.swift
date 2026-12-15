@@ -52,14 +52,20 @@ private struct Rig {
 
     init(quick: Bool, result: Evaluation.EvaluationResult = .skipped) {
         network = Fixtures.makeFullMockNetwork()
+        let audio = MockAudioService()
+        audio.playbackDurationNs = 0
         vm = QuizViewModel(
             networkService: network,
-            audioService: MockAudioService(),
+            audioService: audio,
             persistenceStore: MockPersistenceStore(),
             silenceDetectionService: MockSilenceDetectionService(),
             clock: AnyClock(clock),
             analytics: analytics
         )
+        // The advance's audio settle is a hardware wait, not a quiz timer
+        // (#180 track A): collapse it, and the mock's playback, so the flow
+        // is reached in scheduler turns. The quiz clock above stays parked.
+        vm.settleClock = AnyClock(ImmediateClock())
         network.mockResponse = response(result)
         vm.settings.quickGame = quick
         vm.currentSession = Fixtures.makeQuizSession()
@@ -70,13 +76,11 @@ private struct Rig {
         states = log
     }
 
-    /// The advance sits behind a real audio settle (#180 track A keeps it on wall time).
+    /// The advance's audio settle is collapsed (`settleClock`), so the only
+    /// thing left to wait for is task scheduling: a turn-bounded pump. A flow
+    /// that never gets there still fails, via the caller's assertions.
     func waitUntil(_ predicate: @MainActor () -> Bool) async {
-        let deadline = ContinuousClock.now.advanced(by: .seconds(20))
-        while ContinuousClock.now < deadline, !predicate() {
-            await Task.yield()
-            try? await Task.sleep(for: .milliseconds(5))
-        }
+        await pumpUntil(predicate, turns: 5000)
     }
 }
 

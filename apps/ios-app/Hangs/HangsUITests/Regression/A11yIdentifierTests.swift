@@ -29,7 +29,7 @@ final nonisolated class A11yIdentifierTests: XCTestCase {
 
         let menu = app.descendants(matching: .any)["home-language-menu"]
         XCTAssertTrue(menu.waitForExistence(timeout: 5), "home-language-menu missing in All quiz settings")
-        menu.tap()
+        menu.waitAndTap()
 
         // English is always in the quiz-language catalogue, so its item is
         // the stable probe regardless of what the availability mock serves.
@@ -38,7 +38,7 @@ final nonisolated class A11yIdentifierTests: XCTestCase {
             item.waitForExistence(timeout: 5),
             "Menu item home.language.en not exposed — menu items lost their identifiers"
         )
-        item.tap()
+        item.waitAndTap()
         home.assertVisible()
     }
 }

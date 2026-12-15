@@ -42,7 +42,7 @@ final nonisolated class RSPaywallTests: XCTestCase {
     // Regression guarded: the quota wall must offer a way out — the monthly
     // plan, the pack, one purchase CTA and Restore — all addressable. A paywall
     // that renders but cannot sell (offline branch on a working StoreKit) is
-    // the #171/#174 TF-round class of bug.
+    // the #171/#174 TF-round class of bug. Closing it must land back on Home.
     @MainActor
     func testRS19FreeWallShowsPlansAndRestore() async throws {
         let (app, paywall) = reachPurchasablePaywall("RS-19")
@@ -52,6 +52,11 @@ final nonisolated class RSPaywallTests: XCTestCase {
         XCTAssertTrue(paywall.purchaseButton.isEnabled, "RS-19: purchase CTA disabled with products loaded")
         XCTAssertTrue(paywall.restoreButton.exists, "RS-19: paywall-restore-button missing")
         XCTAssertTrue(paywall.closeButton.exists, "RS-19: paywall-close-x-button missing — no way back to Home")
+
+        // dailyLimitReached → showPaywall → dismiss → back on Home (the former
+        // RS-paywall scenario, merged here: same launch flag and start).
+        paywall.tapClose()
+        HomePage(app: app).assertVisible(timeout: 10)
         RSFlow.assertAlive(app, "RS-19")
     }
 
@@ -64,7 +69,7 @@ final nonisolated class RSPaywallTests: XCTestCase {
     func testRS20RestoreWithNothingToRestoreIsHonest() async throws {
         let (app, paywall) = reachPurchasablePaywall("RS-20")
 
-        paywall.restoreButton.tap()
+        paywall.restoreButton.waitAndTap()
 
         let notice = app.descendants(matching: .any)["paywall.nothingToRestore"]
         XCTAssertTrue(notice.waitForExistence(timeout: 15), "RS-20: paywall.nothingToRestore never appeared after Restore")
@@ -84,7 +89,7 @@ final nonisolated class RSPaywallTests: XCTestCase {
     func testRS21PurchaseReachesSuccess() async throws {
         let (app, paywall) = reachPurchasablePaywall("RS-21")
 
-        paywall.purchaseButton.tap()
+        paywall.purchaseButton.waitAndTap()
         confirmStoreKitSheetIfShown(app)
 
         let success = app.descendants(matching: .any)["paywall.success.headline"]
@@ -104,7 +109,7 @@ final nonisolated class RSPaywallTests: XCTestCase {
     func testRS39FailedPurchaseSaysSoAndGrantsNothing() {
         let (app, paywall) = reachPurchasablePaywall("RS-39", ["--ui-test-purchase-fail"])
 
-        paywall.purchaseButton.tap()
+        paywall.purchaseButton.waitAndTap()
 
         let error = app.descendants(matching: .any)["paywall.purchaseError"]
         XCTAssertTrue(error.waitForExistence(timeout: 10), "RS-39: no paywall.purchaseError after a failed purchase")
@@ -120,7 +125,7 @@ final nonisolated class RSPaywallTests: XCTestCase {
     func testRS40CancelledPurchaseReturnsQuietly() {
         let (app, paywall) = reachPurchasablePaywall("RS-40", ["--ui-test-purchase-cancel"])
 
-        paywall.purchaseButton.tap()
+        paywall.purchaseButton.waitAndTap()
 
         let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: paywall.purchaseButton)
         XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 10), .completed, "RS-40: the purchase CTA never came back after the cancel")
@@ -177,16 +182,16 @@ final nonisolated class RSPaywallTests: XCTestCase {
         let paywall = PaywallPage(app: app)
         XCTAssertFalse(paywall.closeButton.exists, "RS-47: a paywall covered the question")
 
-        question.voiceLimitPlusLink.tap()
+        question.voiceLimitPlusLink.waitAndTap()
         paywall.waitForPaywall(timeout: 15)
         paywall.tapClose()
         XCTAssertTrue(question.recordButton.waitForExistence(timeout: 5), "RS-47: closing the paywall left the question")
 
-        question.recordButton.tap()
+        question.recordButton.waitAndTap()
         XCTAssertTrue(question.textField.waitForExistence(timeout: 5), "RS-47: Answer did not open the typed field")
         XCTAssertEqual(question.stateValue, "askingQuestion", "RS-47: Answer opened the refused mic")
         question.textField.typeText("Paris")
-        question.textSubmit.tap()
+        question.textSubmit.waitAndTap()
         ResultPage(app: app).waitForResult(timeout: 15)
         RSFlow.assertAlive(app, "RS-47")
     }
@@ -208,18 +213,18 @@ final nonisolated class RSPaywallTests: XCTestCase {
         let paywall = PaywallPage(app: app)
         XCTAssertFalse(paywall.closeButton.exists, "RS-51: a paywall covered the question")
 
-        question.voiceLimitMoreVoice.tap()
+        question.voiceLimitMoreVoice.waitAndTap()
         paywall.waitForPaywall(timeout: 15)
         // 256.5d: the offer on the voice-only limit says tapping and typing stay unlimited.
         XCTAssertTrue(app.descendants(matching: .any)["paywall.unlimitedLine"].waitForExistence(timeout: 5), "RS-51: the offer still speaks in questions")
         paywall.tapClose()
         XCTAssertTrue(question.voiceLimitNotice.waitForExistence(timeout: 5), "RS-51: closing the offer left the question")
 
-        question.recordButton.tap()
+        question.recordButton.waitAndTap()
         XCTAssertTrue(question.textField.waitForExistence(timeout: 5), "RS-51: Answer did not open the typed field")
         XCTAssertEqual(question.stateValue, "askingQuestion", "RS-51: Answer opened the mic with no voice left")
         question.textField.typeText("Paris")
-        question.textSubmit.tap()
+        question.textSubmit.waitAndTap()
         ResultPage(app: app).waitForResult(timeout: 15)
         RSFlow.assertAlive(app, "RS-51")
     }
@@ -244,12 +249,12 @@ final nonisolated class RSPaywallTests: XCTestCase {
     }
 
     /// Confirms the StoreKit Testing purchase sheet if one shows up within a
-    /// short window; returns quietly when the transaction completed without it.
+    /// window of up to 15 s; returns quietly when the transaction completed without it.
     @MainActor
     private func confirmStoreKitSheetIfShown(_ app: XCUIApplication) {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let labels = ["Subscribe", "Purchase", "Buy", "Confirm", "OK"]
-        let deadline = Date().addingTimeInterval(3)
+        let deadline = Date().addingTimeInterval(15)
         while Date() < deadline {
             if app.descendants(matching: .any)["paywall.activating.headline"].exists
                 || app.descendants(matching: .any)["paywall.success.headline"].exists
@@ -258,7 +263,7 @@ final nonisolated class RSPaywallTests: XCTestCase {
             }
             for host in [app, springboard] {
                 for label in labels where host.buttons[label].exists && host.buttons[label].isHittable {
-                    host.buttons[label].tap()
+                    host.buttons[label].waitAndTap()
                     return
                 }
             }

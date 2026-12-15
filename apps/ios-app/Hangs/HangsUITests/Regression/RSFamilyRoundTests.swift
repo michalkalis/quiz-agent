@@ -39,9 +39,9 @@ final nonisolated class RSFamilyRoundTests: XCTestCase {
                 XCTAssertEqual(counter(app), "1/6", "RS-44a: a 4–6 round is not 6 questions")
             }
             XCTAssertTrue(question.option("a").waitForExistence(timeout: 5), "RS-44a: question \(number) has no choices")
-            question.option("a").tap()
+            question.option("a").waitAndTap()
             result.waitForResult(timeout: 15)
-            if result.continueButton.exists { result.continueButton.tap() }
+            if result.continueButton.exists { result.continueButton.waitAndTap() }
         }
 
         let playAgain = app.buttons["completion.playAgain"]
@@ -49,7 +49,7 @@ final nonisolated class RSFamilyRoundTests: XCTestCase {
         XCTAssertTrue(app.buttons["completion.home"].exists, "RS-44a: the round end has no Home")
         XCTAssertFalse(app.buttons["completion.sendToFriend"].exists, "RS-44a: a round with kids offers a link the server refuses")
 
-        playAgain.tap()
+        playAgain.waitAndTap()
         question.waitForQuestion(timeout: 15)
         XCTAssertTrue(question.option("a").waitForExistence(timeout: 5), "RS-44a: Play Again started an adult round")
         XCTAssertEqual(counter(app), "1/6", "RS-44a: Play Again lost the band's round size")
@@ -73,12 +73,12 @@ final nonisolated class RSFamilyRoundTests: XCTestCase {
                 XCTAssertEqual(counter(app), "1/10", "RS-44b: a 7–9 round is not 10 questions")
             }
             // #260: a skip goes straight to the next question, no result.
-            question.skipButton.tap()
+            question.skipAndWaitForNext(scenario: "RS-44b")
         }
 
         let homeButton = app.buttons["completion.home"]
         XCTAssertTrue(homeButton.waitForExistence(timeout: 15), "RS-44b: the round did not end on the round end")
-        homeButton.tap()
+        homeButton.waitAndTap()
         XCTAssertTrue(home.startFamilyButton.waitForExistence(timeout: 10), "RS-44b: Home lost the family mode")
         RSFlow.assertAlive(app, "RS-44b")
     }
@@ -92,9 +92,9 @@ final nonisolated class RSFamilyRoundTests: XCTestCase {
         let bandButton = home.familyBand(band)
         home.flipKidsSwitch(expecting: bandButton)
         XCTAssertTrue(bandButton.waitForExistence(timeout: 5), "RS-44: the first flip did not ask for the age")
-        bandButton.tap()
+        bandButton.waitAndTap()
         XCTAssertTrue(home.startFamilyButton.waitForExistence(timeout: 5), "RS-44: no Štart s deťmi")
-        home.startFamilyButton.tap()
+        home.startFamilyButton.waitAndTap()
     }
 
     @MainActor

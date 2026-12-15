@@ -61,7 +61,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-06 | `RSEditTests.testRS06…` | mock grades canned; asserts the flow, not the grade |
 | RS-07 | `RSEditTests.testRS07…` | |
 | RS-08 | `RSEditTests.testRS08…` | |
-| RS-09 | `RSMCQTests.testRS09…` | 3 launches: exact, inflected (`Jupitera`), unmatched |
+| RS-09 | `RSMCQTests.testRS09…` | 2 launches: an option's text (`Jupiter`), a free answer |
 | RS-10 | `RSMCQTests.testRS10…` | `processing` is transient on the mock; asserts result + no sheet |
 | RS-11 | unit only (`QuizViewModelTTSSpyTests`) | the sim half has no observable beyond RS-start |
 | RS-12 | `RSResultTests.testRS12…` | countdown lives inside `question.record`; asserts its y stays put |
@@ -102,7 +102,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-53 | `RSQuestionReportTests.testRS53a/b/c…` (+ unit `QuestionReportViewModelTests`, `QuestionReportOutboxTests`) | b holds `downloadAudio` (as RS-16) so the result's auto-advance cannot beat the menu tap |
 | RS-56 | (frozen scenario, no XCUITest yet; unit `AcceptAnswerTests`) | `--ui-test` with the mock `acceptAnswer` answering the point; wrong answer, report with "My answer should have counted", "Give me the point" |
 | RS-57 | `RSQuickNoteTests.testRS57…` | the Voice tile off and the Timed tile on, so a skip shows the quick-game note (`question.quickSkipNote`); a tap and a short swipe dismiss it |
-| RS-start / correct / incorrect / long / mcq-long / mcq-long-options / paywall / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged |
+| RS-start / correct / incorrect / long / mcq-long / mcq-long-options / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged; the former `testRSPaywall` (free wall → close → Home) is now the closing step of RS-19 |
 | (a11y) | `A11yIdentifierTests.testHomeMenuItemsAreLocatableByIdentifier` | #180 track E guard: SwiftUI Menu items still expose their identifier to XCUITest |
 
 **Locators (#180 track E):** every query goes by `accessibilityIdentifier`;
@@ -626,7 +626,8 @@ throws the free-limit error).
 
 **Asserts:** `paywall-plan-monthly`, `paywall-plan-pack`, `paywall-restore-button`,
 `paywall-close-x-button` exist; purchase CTA enabled; the offline branch
-(`paywall-offline-retry-button`) is a FAIL. App alive.
+(`paywall-offline-retry-button`) is a FAIL. Then tap `paywall-close-x-button`:
+Home (`home.startQuiz`) is back. App alive.
 
 ---
 

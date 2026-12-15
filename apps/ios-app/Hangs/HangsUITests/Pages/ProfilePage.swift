@@ -53,12 +53,12 @@ struct ProfilePage {
     /// Open the Profile from Home and wait for its gear.
     func open(timeout: TimeInterval = 5) {
         XCTAssertTrue(profileButton.waitForExistence(timeout: timeout), "ProfilePage: home.profile not found")
-        profileButton.tap()
+        profileButton.waitAndTap()
         XCTAssertTrue(settingsButton.waitForExistence(timeout: timeout), "ProfilePage: profile.settings not found")
     }
 
     func openSettings(timeout: TimeInterval = 5) {
         open(timeout: timeout)
-        settingsButton.tap()
+        settingsButton.waitAndTap()
     }
 }

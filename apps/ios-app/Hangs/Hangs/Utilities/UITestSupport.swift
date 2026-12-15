@@ -14,12 +14,21 @@
     import Foundation
     import Network
     import os
+    import UIKit
 
     @MainActor
     enum UITestSupport {
         /// True iff the app was launched with `--ui-test` in `CommandLine.arguments`.
         static var isUITesting: Bool {
             CommandLine.arguments.contains("--ui-test")
+        }
+
+        /// #264.2: `--ui-test-no-animations` switches UIKit/SwiftUI animations off,
+        /// so a slow CI runner never taps a control that is still sliding in.
+        /// Without the argument nothing changes.
+        static func disableAnimationsIfRequested() {
+            guard isUITesting, CommandLine.arguments.contains("--ui-test-no-animations") else { return }
+            UIView.setAnimationsEnabled(false)
         }
 
         /// The live mocks registered by `makeMockServices()`. A spoken answer is

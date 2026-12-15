@@ -29,7 +29,7 @@ final nonisolated class RSDailyChallengeTests: XCTestCase {
         home.assertVisible()
 
         XCTAssertTrue(home.dailyPlayButton.waitForExistence(timeout: 10), "RS-25: no daily challenge card on Home")
-        home.dailyPlayButton.tap()
+        home.dailyPlayButton.waitAndTap()
 
         let question = QuestionPage(app: app)
         let result = ResultPage(app: app)
@@ -38,18 +38,18 @@ final nonisolated class RSDailyChallengeTests: XCTestCase {
             question.waitForQuestion(timeout: 15)
             if number == 2 || number == 3 {
                 // #260: a skip goes straight on, no result card, no strip.
-                question.skipButton.tap()
+                question.skipAndWaitForNext(scenario: "RS-25")
                 XCTAssertFalse(crowd.exists, "RS-25: question \(number) skip showed a crowd strip")
                 continue
             }
-            question.textInputToggle.tap()
-            question.textField.tap()
+            question.textInputToggle.waitAndTap()
+            question.textField.waitAndTap()
             question.textField.typeText("odpoved")
-            question.textSubmit.tap()
+            question.textSubmit.waitAndTap()
             result.waitForResult(timeout: 15)
             // The script: every answered question carries a strip.
             XCTAssertTrue(crowd.waitForExistence(timeout: 5), "RS-25: question \(number) result has no crowd strip")
-            if result.continueButton.exists { result.continueButton.tap() }
+            if result.continueButton.exists { result.continueButton.waitAndTap() }
         }
 
         let end = DailyRoundEndPage(app: app)
@@ -59,7 +59,7 @@ final nonisolated class RSDailyChallengeTests: XCTestCase {
         XCTAssertTrue(end.nextQuizButton.exists, "RS-25: the round end offers no next quiz")
         XCTAssertFalse(app.buttons["completion.playAgain"].exists, "RS-25: a second attempt is offered")
 
-        end.homeButton.tap()
+        end.homeButton.waitAndTap()
         XCTAssertTrue(home.dailyOpenButton.waitForExistence(timeout: 10), "RS-25: back Home the day is not shown as played")
         XCTAssertFalse(home.dailyPlayButton.exists, "RS-25: a played day is offered again")
         RSFlow.assertAlive(app, "RS-25")

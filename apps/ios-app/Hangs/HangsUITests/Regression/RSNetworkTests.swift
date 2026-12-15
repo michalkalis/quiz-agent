@@ -35,8 +35,8 @@ final nonisolated class RSNetworkTests: XCTestCase {
 
         home.tapStartQuiz()
 
-        XCTAssertTrue(home.cancelStartButton.waitForExistence(timeout: 3), "RS-34: no Cancel on Home while the start is in flight")
-        XCTAssertTrue(home.cancelStartBecomesHittable(), "RS-34: Cancel is shown but cannot be tapped")
+        XCTAssertTrue(home.cancelStartButton.waitForExistence(timeout: 10), "RS-34: no Cancel on Home while the start is in flight")
+        XCTAssertTrue(home.cancelStartButton.waitUntilHittable(), "RS-34: Cancel is shown but cannot be tapped")
         let question = QuestionPage(app: app)
         XCTAssertFalse(question.questionText.exists, "RS-34: the question showed before the slow server answered")
 
@@ -64,16 +64,16 @@ final nonisolated class RSNetworkTests: XCTestCase {
         XCTAssertTrue(home.startQuizButton.isHittable, "RS-35: Start cannot be tapped while the launch calls hang")
         XCTAssertTrue(profile.profileButton.isHittable, "RS-35: the Profile button cannot be used while the launch calls hang")
 
-        profile.profileButton.tap()
+        profile.profileButton.waitAndTap()
         let loading = app.descendants(matching: .any)["home.freePlanLoading"]
         let manage = app.buttons["home.planManageButton"]
         XCTAssertTrue(loading.waitForExistence(timeout: 5), "RS-35: the plan does not show that it is loading")
-        profile.backButton.tap()
-        XCTAssertTrue(home.startQuizButton.waitForExistence(timeout: 3), "RS-35: Home did not come back while the calls hang")
+        profile.backButton.waitAndTap()
+        XCTAssertTrue(home.startQuizButton.waitForExistence(timeout: 10), "RS-35: Home did not come back while the calls hang")
         XCTAssertTrue(home.startQuizButton.isHittable, "RS-35: Start cannot be tapped while the launch calls hang")
 
         try await UITestClient().releaseNetwork()
-        profile.profileButton.tap()
+        profile.profileButton.waitAndTap()
         XCTAssertTrue(manage.waitForExistence(timeout: 10), "RS-35: the plan never settled to the subscriber's card")
         XCTAssertFalse(loading.exists, "RS-35: the loading placeholder stayed next to the loaded plan")
         XCTAssertFalse(app.buttons["home.freePlanRetryButton"].exists, "RS-35: a slow answer was shown as a failure")
@@ -106,7 +106,7 @@ final nonisolated class RSNetworkTests: XCTestCase {
 
         // Try again returns to the same open question; the answer goes again.
         try await client.setNetwork("clear")
-        error.retryButton.tap()
+        error.retryButton.waitAndTap()
         question.waitForState("askingQuestion", timeout: 5)
         XCTAssertEqual(question.questionText.label, asked, "RS-36: Try again moved to another question")
         typeAnswer(question, "Paris", "RS-36")
@@ -144,18 +144,18 @@ final nonisolated class RSNetworkTests: XCTestCase {
         XCTAssertTrue(profile.profileButton.waitForExistence(timeout: 10), "RS-37: Profile button missing")
 
         home.tapStartQuiz()
-        XCTAssertTrue(home.cancelStartButton.waitForExistence(timeout: 3), "RS-37: the start was not in flight")
-        profile.profileButton.tap()
+        XCTAssertTrue(home.cancelStartButton.waitForExistence(timeout: 10), "RS-37: the start was not in flight")
+        profile.profileButton.waitAndTap()
 
         let question = QuestionPage(app: app)
         question.waitForQuestion(timeout: 30)
         question.waitForState("askingQuestion", timeout: 10)
 
-        question.closeButton.tap()
+        question.closeButton.waitAndTap()
         // a11y-id: system alert — UIAlertController drops identifiers; English is pinned by RSFlow.baseLaunchArguments
         let endQuiz = app.alerts.firstMatch.buttons["End Quiz"]
-        XCTAssertTrue(endQuiz.waitForExistence(timeout: 3), "RS-37: the end-quiz confirmation did not appear")
-        endQuiz.tap()
+        XCTAssertTrue(endQuiz.waitForExistence(timeout: 10), "RS-37: the end-quiz confirmation did not appear")
+        endQuiz.waitAndTap()
 
         XCTAssertTrue(profile.profileButton.waitForExistence(timeout: 5), "RS-37: Home did not come back after the quiz")
         XCTAssertTrue(profile.profileButton.isHittable, "RS-37: the Profile button is there but cannot be tapped")
@@ -182,9 +182,9 @@ final nonisolated class RSNetworkTests: XCTestCase {
         XCTAssertTrue(error.homeButton.exists, "RS-38: no way Home after a failed start")
         XCTAssertFalse(QuestionPage(app: app).questionText.exists, "RS-38: a question showed although the start failed")
 
-        error.homeButton.tap()
+        error.homeButton.waitAndTap()
         home.assertVisible()
-        XCTAssertTrue(ProfilePage(app: app).profileButton.waitForExistence(timeout: 3), "RS-38: the Profile button is missing on Home after the error")
+        XCTAssertTrue(ProfilePage(app: app).profileButton.waitForExistence(timeout: 10), "RS-38: the Profile button is missing on Home after the error")
 
         try await UITestClient().setNetwork("clear")
         _ = RSFlow.startQuiz(app)
@@ -193,10 +193,10 @@ final nonisolated class RSNetworkTests: XCTestCase {
 
     @MainActor
     private func typeAnswer(_ question: QuestionPage, _ text: String, _ scenario: String) {
-        question.textInputToggle.tap()
-        XCTAssertTrue(question.textField.waitForExistence(timeout: 3), "\(scenario): question.textField did not appear")
-        question.textField.tap()
+        question.textInputToggle.waitAndTap()
+        XCTAssertTrue(question.textField.waitForExistence(timeout: 10), "\(scenario): question.textField did not appear")
+        question.textField.waitAndTap()
         question.textField.typeText(text)
-        question.textSubmit.tap()
+        question.textSubmit.waitAndTap()
     }
 }

@@ -26,12 +26,22 @@ final nonisolated class RSResultTests: XCTestCase {
     @MainActor
     func testRS12CountdownDoesNotReflowPinnedControls() async throws {
         let app = RSFlow.launch()
+        // The answer countdown only runs in a timed game: switch it on so there
+        // is a countdown to tick (as RS-46 does).
+        let home = HomePage(app: app)
+        home.assertVisible()
+        home.setTile("timed", on: true, scenario: "RS-12")
         let question = RSFlow.startQuiz(app)
-        XCTAssertTrue(question.recordButton.waitForExistence(timeout: 5), "RS-12: question.record missing")
+        XCTAssertTrue(question.recordButton.waitForExistence(timeout: 10), "RS-12: question.record missing")
 
         let y0 = question.recordButton.frame.minY
-        // Real time on purpose: the countdown ticks once per second.
-        try await Task.sleep(for: .seconds(2))
+        // Wait for the countdown to actually tick (its label changes), not for a
+        // fixed time: on a slow runner two seconds may hold no tick at all.
+        let countdown = app.descendants(matching: .any)["question.countdown"]
+        XCTAssertTrue(countdown.waitForExistence(timeout: 10), "RS-12: question.countdown missing")
+        let secondsBefore = countdown.label
+        let ticked = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", secondsBefore), object: countdown)
+        XCTAssertEqual(XCTWaiter.wait(for: [ticked], timeout: 15), .completed, "RS-12: the countdown never ticked")
         let y1 = question.recordButton.frame.minY
 
         XCTAssertLessThan(abs(y1 - y0), 4, "RS-12: question.record moved from y=\(y0) to y=\(y1) while the countdown ran")
@@ -52,12 +62,12 @@ final nonisolated class RSResultTests: XCTestCase {
         let app = RSFlow.launch()
         let question = RSFlow.startQuiz(app)
 
-        XCTAssertTrue(question.closeButton.waitForExistence(timeout: 3), "RS-13: question.closeButton missing")
-        question.closeButton.tap()
+        XCTAssertTrue(question.closeButton.waitForExistence(timeout: 10), "RS-13: question.closeButton missing")
+        question.closeButton.waitAndTap()
         // a11y-id: system alert — UIAlertController drops identifiers; English is pinned by RSFlow.baseLaunchArguments
         let endQuiz = app.alerts.firstMatch.buttons["End Quiz"]
-        XCTAssertTrue(endQuiz.waitForExistence(timeout: 3), "RS-13: the end-quiz confirmation did not appear")
-        endQuiz.tap()
+        XCTAssertTrue(endQuiz.waitForExistence(timeout: 10), "RS-13: the end-quiz confirmation did not appear")
+        endQuiz.waitAndTap()
 
         // Reaching Home is the whole proof: an error would keep QuestionView
         // mounted behind its banner, and Home would never appear.
@@ -76,13 +86,13 @@ final nonisolated class RSResultTests: XCTestCase {
         let app = RSFlow.launch()
         let question = RSFlow.startQuiz(app)
 
-        XCTAssertTrue(question.textInputToggle.waitForExistence(timeout: 3), "RS-15: question.textInputToggle missing")
-        question.textInputToggle.tap()
-        XCTAssertTrue(question.textField.waitForExistence(timeout: 3), "RS-15: question.textField did not appear")
-        question.textField.tap()
+        XCTAssertTrue(question.textInputToggle.waitForExistence(timeout: 10), "RS-15: question.textInputToggle missing")
+        question.textInputToggle.waitAndTap()
+        XCTAssertTrue(question.textField.waitForExistence(timeout: 10), "RS-15: question.textField did not appear")
+        question.textField.waitAndTap()
         question.textField.typeText("Paris")
         XCTAssertTrue(question.textSubmit.isEnabled, "RS-15: question.textSubmit stayed disabled with text entered")
-        question.textSubmit.tap()
+        question.textSubmit.waitAndTap()
 
         let result = ResultPage(app: app)
         result.waitForResult(timeout: 8)
@@ -104,9 +114,9 @@ final nonisolated class RSResultTests: XCTestCase {
         home.setTile("timed", on: true, scenario: "RS-46")
 
         let question = RSFlow.startQuiz(app)
-        question.textInputToggle.tap()
-        XCTAssertTrue(question.textField.waitForExistence(timeout: 3), "RS-46: question.textField did not appear")
-        question.skipButton.tap()
+        question.textInputToggle.waitAndTap()
+        XCTAssertTrue(question.textField.waitForExistence(timeout: 10), "RS-46: question.textField did not appear")
+        question.skipButton.waitAndTap()
 
         let closed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: question.textField)
         XCTAssertEqual(XCTWaiter.wait(for: [closed], timeout: 10), .completed, "RS-46: the answer field stayed open on the next question")
@@ -129,7 +139,7 @@ final nonisolated class RSResultTests: XCTestCase {
         home.setTile("voice", on: false, scenario: "RS-48")
 
         let question = RSFlow.startQuiz(app)
-        XCTAssertTrue(question.textInputToggle.waitForExistence(timeout: 3), "RS-48: a silent question offers no Type")
+        XCTAssertTrue(question.textInputToggle.waitForExistence(timeout: 10), "RS-48: a silent question offers no Type")
         XCTAssertFalse(question.textField.exists, "RS-48: the typed field opened by itself over the question")
         XCTAssertFalse(question.recordButton.exists, "RS-48: a silent question offers the mic")
         // Real time on purpose: a sound quiz shows its think countdown by now.
@@ -139,11 +149,11 @@ final nonisolated class RSResultTests: XCTestCase {
         XCTAssertFalse(app.descendants(matching: .any)["listen-bar"].exists, "RS-48: a countdown runs on a silent question")
 
         XCTAssertFalse(question.textField.exists, "RS-48: the typed field opened by itself over the question")
-        question.textInputToggle.tap()
-        XCTAssertTrue(question.textField.waitForExistence(timeout: 3), "RS-48: Type did not open the typed field")
-        question.textField.tap()
+        question.textInputToggle.waitAndTap()
+        XCTAssertTrue(question.textField.waitForExistence(timeout: 10), "RS-48: Type did not open the typed field")
+        question.textField.waitAndTap()
         question.textField.typeText("Paris")
-        question.textSubmit.tap()
+        question.textSubmit.waitAndTap()
 
         let result = ResultPage(app: app)
         result.waitForResult(timeout: 8)
@@ -167,7 +177,7 @@ final nonisolated class RSResultTests: XCTestCase {
             app, question: question, transcript: "Paris", client: client, scenario: "RS-16"
         )
         try await client.holdNetwork(["downloadAudio"])
-        confirmation.confirmButton.tap()
+        confirmation.confirmButton.waitAndTap()
         let result = ResultPage(app: app)
         result.waitForResult(timeout: 15)
         let verdictBefore = result.verdict.label
@@ -175,10 +185,10 @@ final nonisolated class RSResultTests: XCTestCase {
         // #250: the explanation reads itself by default, so "hear it" is gone;
         // a tap on the explanation text is the replay.
         XCTAssertFalse(result.hearItButton.exists, "RS-16: 'hear it' beside an explanation that reads itself")
-        XCTAssertTrue(result.explanationReadButton.waitForExistence(timeout: 3), "RS-16: result.explanationRead missing")
-        result.explanationReadButton.tap()
+        XCTAssertTrue(result.explanationReadButton.waitForExistence(timeout: 10), "RS-16: result.explanationRead missing")
+        result.explanationReadButton.waitAndTap()
         let held = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "Continue"), object: result.pauseButton)
-        XCTAssertEqual(XCTWaiter.wait(for: [held], timeout: 3), .completed, "RS-16: reading the explanation did not hold the result")
+        XCTAssertEqual(XCTWaiter.wait(for: [held], timeout: 10), .completed, "RS-16: reading the explanation did not hold the result")
 
         try await client.releaseNetwork() // the verdict plays; a held result starts no countdown
         XCTAssertTrue(result.continueButton.exists, "RS-16: read-aloud left the result screen")
@@ -209,12 +219,14 @@ final nonisolated class RSResultTests: XCTestCase {
             "RS-17: the result counts down \(secondsLeft.map { "only \($0) s" } ?? "nothing"), the scenario needs the seeded 8 s"
         )
 
-        XCTAssertTrue(result.pauseButton.waitForExistence(timeout: 3), "RS-17: question.pause missing")
-        result.pauseButton.tap() // pause
-        try await Task.sleep(for: .seconds(1))
+        XCTAssertTrue(result.pauseButton.waitForExistence(timeout: 10), "RS-17: question.pause missing")
+        result.pauseButton.waitAndTap() // pause
+        // The pause button turns into Continue once the result is held (as in RS-16).
+        let held = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "Continue"), object: result.pauseButton)
+        XCTAssertEqual(XCTWaiter.wait(for: [held], timeout: 10), .completed, "RS-17: pause did not hold the result")
         XCTAssertTrue(result.continueButton.exists, "RS-17: pause left the result screen")
 
-        result.pauseButton.tap() // resume
+        result.pauseButton.waitAndTap() // resume
         XCTAssertTrue(result.continueButton.exists, "RS-17: resume skipped straight to the next question")
 
         result.waitForDismissal(timeout: 15, scenario: "RS-17 (countdown never resumed)")

@@ -54,7 +54,8 @@ struct QuestionReportPage {
         for attempt in 1 ... 2 {
             moreMenu.waitAndTap()
             XCTAssertTrue(entry.waitForExistence(timeout: 10), "\(scenario): the ⋯ menu has no Report question row")
-            XCTAssertTrue(entry.waitUntilHittable(), "\(scenario): the Report question row never became tappable")
+            let hittable = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == true"), object: entry)
+            XCTAssertEqual(XCTWaiter.wait(for: [hittable], timeout: 10), .completed, "\(scenario): the Report question row never became tappable")
             entry.waitAndTap()
             if sendButton.waitForExistence(timeout: 5) { return }
             if attempt == 1, entry.exists { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap() }

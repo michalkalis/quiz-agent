@@ -36,7 +36,7 @@ final nonisolated class RSNetworkTests: XCTestCase {
         home.tapStartQuiz()
 
         XCTAssertTrue(home.cancelStartButton.waitForExistence(timeout: 10), "RS-34: no Cancel on Home while the start is in flight")
-        XCTAssertTrue(home.cancelStartButton.waitUntilHittable(), "RS-34: Cancel is shown but cannot be tapped")
+        XCTAssertTrue(home.cancelStartBecomesHittable(), "RS-34: Cancel is shown but cannot be tapped")
         let question = QuestionPage(app: app)
         XCTAssertFalse(question.questionText.exists, "RS-34: the question showed before the slow server answered")
 

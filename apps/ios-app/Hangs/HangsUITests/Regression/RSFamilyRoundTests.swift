@@ -34,14 +34,16 @@ final nonisolated class RSFamilyRoundTests: XCTestCase {
         let question = QuestionPage(app: app)
         let result = ResultPage(app: app)
         for number in 1 ... 6 {
-            question.waitForQuestion(timeout: 15)
-            if number == 1 {
-                XCTAssertEqual(counter(app), "1/6", "RS-44a: a 4–6 round is not 6 questions")
-            }
+            // This question's own number: right after a result the outgoing
+            // question can still be on screen (#264.2). "1/6" also proves a
+            // 4–6 round is 6 questions.
+            question.waitForCounter("\(number)/6", scenario: "RS-44a")
             XCTAssertTrue(question.option("a").waitForExistence(timeout: 5), "RS-44a: question \(number) has no choices")
             question.option("a").waitAndTap()
             result.waitForResult(timeout: 15)
-            if result.continueButton.exists { result.continueButton.waitAndTap() }
+            // The result moves on by itself (the seeded 8 s); a Next tap races
+            // that countdown on a slow runner (see RS-25).
+            result.waitForDismissal(timeout: 20, scenario: "RS-44a")
         }
 
         let playAgain = app.buttons["completion.playAgain"]

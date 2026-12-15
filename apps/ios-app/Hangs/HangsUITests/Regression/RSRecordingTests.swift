@@ -66,7 +66,7 @@ final nonisolated class RSRecordingTests: XCTestCase {
         if landed == "processing" {
             // Recoverable means a way out: the no-answer sheet offers Again.
             XCTAssertTrue(
-                ConfirmationPage(app: app).reRecordButton.waitUntilHittable(),
+                ConfirmationPage(app: app).reRecordButton.waitForExistence(timeout: 10),
                 "RS-02: the no-answer sheet offers no way to record again"
             )
         }

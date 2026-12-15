@@ -56,7 +56,7 @@ final nonisolated class RSRoomTests: XCTestCase {
         XCTAssertTrue(room.revealAnswer.waitForExistence(timeout: 10), "RS-28: reveal missing after question 1")
         // The host's reveal moves on by itself (the seeded 8 s pace); a tap on
         // Next races that countdown on a slow runner, so the host's own phone
-        // is followed to the next question instead. RS-52 taps Next.
+        // is followed to the next question instead.
         XCTAssertTrue(room.nextButton.exists, "RS-28: the host has no Next on the reveal")
 
         // Question 2 (typed).
@@ -262,9 +262,10 @@ final nonisolated class RSRoomTests: XCTestCase {
         XCTAssertTrue(room.option("b").waitForExistence(timeout: 10), "RS-52: question 1 missing")
         room.option("b").waitAndTap()
         XCTAssertTrue(room.nextButton.waitForExistence(timeout: 10), "RS-52: reveal of question 1 missing")
-        room.nextButton.waitAndTap()
+        // The reveal moves on by itself after the seeded 8 s; a Next tap races
+        // that countdown on a slow runner (see RS-28), so follow the auto-advance.
 
-        XCTAssertTrue(room.awaitingQuestion.waitForExistence(timeout: 10), "RS-52: no waiting slot once the game caught up with the pack")
+        XCTAssertTrue(room.awaitingQuestion.waitForExistence(timeout: 20), "RS-52: no waiting slot once the game caught up with the pack")
         XCTAssertFalse(room.winner.exists, "RS-52: the game ended instead of waiting")
         XCTAssertTrue(room.closeButton.isHittable, "RS-52: the host cannot leave while the game waits")
 

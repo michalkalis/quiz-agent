@@ -53,7 +53,7 @@ final nonisolated class RSDailyChallengeTests: XCTestCase {
             XCTAssertTrue(crowd.waitForExistence(timeout: 5), "RS-25: question \(number) result has no crowd strip")
             // The result moves on by itself (UI tests seed an 8 s auto-advance).
             // A tap on Next races that countdown on a slow runner (the button
-            // is gone between the hittable check and the tap), so let it run.
+            // is gone by the time the tap lands), so let it run.
             result.waitForDismissal(timeout: 20, scenario: "RS-25")
         }
 

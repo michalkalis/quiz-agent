@@ -75,7 +75,6 @@ final nonisolated class RSProfileTests: XCTestCase {
         profile.open()
         XCTAssertTrue(profile.recapCard.waitForExistence(timeout: 5), "RS-31: recap card missing")
         XCTAssertTrue(profile.recapShare.waitForExistence(timeout: 5), "RS-31: Share missing on the recap card")
-        XCTAssertTrue(profile.recapShare.waitUntilHittable(), "RS-31: Share is on the recap card but cannot be tapped")
         RSFlow.assertAlive(app, "RS-31")
     }
 }

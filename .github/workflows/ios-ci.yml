@@ -214,6 +214,37 @@ jobs:
                 echo "::warning title=Unstable UI test::$t passed only on a repeat"
               done
 
+      # Founder 2026-12-15: snapshots keep blocking, but re-recording after an
+      # intended UI change is one step. When the part fails, the failing snapshots
+      # are rendered again on this runner (the baselines must come from the CI
+      # render) and uploaded: unpack the artifact over the repo root, look at the
+      # images, commit them with the UI change.
+      - name: Render new baselines for the failed snapshots
+        if: failure() && matrix.part == 'snapshots'
+        env:
+          TESTS: ${{ matrix.tests }}
+          TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
+        run: |
+          cd apps/ios-app/Hangs
+          # shellcheck disable=SC2086
+          xcodebuild test-without-building \
+            -scheme Hangs-Local \
+            -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.0' \
+            -parallel-testing-enabled NO \
+            $TESTS > "$RUNNER_TEMP/record.log" 2>&1 || true
+          cd "$GITHUB_WORKSPACE"
+          git status --porcelain -- apps/ios-app/Hangs/HangsTests/__Snapshots__ | cut -c4- > "$RUNNER_TEMP/changed.txt"
+          echo "$(wc -l < "$RUNNER_TEMP/changed.txt") snapshot files differ"
+          tar -czf "$RUNNER_TEMP/new-snapshots.tar.gz" -T "$RUNNER_TEMP/changed.txt"
+
+      - name: Upload new baselines
+        if: failure() && matrix.part == 'snapshots'
+        uses: actions/upload-artifact@v7
+        with:
+          name: new-snapshots
+          path: ${{ runner.temp }}/new-snapshots.tar.gz
+          retention-days: 7
+
       - name: Archive test results
         if: always()
         uses: actions/upload-artifact@v7

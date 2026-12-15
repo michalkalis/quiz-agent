@@ -203,13 +203,17 @@ jobs:
               2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | xcpretty
           }
           # The hosted simulator sometimes never comes up for UI testing ("Timed
-          # out waiting for AX loaded notification", run 49561743788): no test
-          # runs at all. That is the machine, not the app, so the part is tried
-          # once more without rebuilding. A test that ran and failed is never
-          # covered by this.
+          # out waiting for AX loaded notification", run 49561743788; a silent
+          # variant in run 49624802242): the build succeeds and not a single test
+          # starts. That is the machine, not the app, so the part is tried once
+          # more without rebuilding. A run in which any test started is never
+          # covered by this. xcpretty hides the reason, so the raw error lines
+          # are printed either way.
           if ! run_tests test; then
-            if grep -qE "failed to initialize for UI testing|Timed out waiting for AX loaded" "$RUNNER_TEMP/xcodebuild.log"; then
-              echo "::warning title=Simulator did not start::UI test runner failed to initialize; running the part once more"
+            grep -E "error:|encountered an error|Testing failed|Testing cancelled|\*\* TEST" "$RUNNER_TEMP/xcodebuild.log" | tail -30 || true
+            if ! grep -q "Test Case '" "$RUNNER_TEMP/xcodebuild.log" \
+              && ! grep -qE "\.swift:[0-9]+:[0-9]+: error" "$RUNNER_TEMP/xcodebuild.log"; then
+              echo "::warning title=Simulator did not start::no test started; running the part once more"
               xcrun simctl shutdown all || true
               run_tests test-without-building
             else

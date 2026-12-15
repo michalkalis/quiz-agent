@@ -37,6 +37,7 @@ enum PhasePrompt: Equatable, Sendable {
     static func noAnswerOffer(heardCount: Int) -> PhasePrompt {
         heardCount < longNoAnswerOfferPlays ? .noAnswerOffer : .noAnswerOfferShort
     }
+
     /// #243.8: the result waits for "next" and says so.
     case sayNext
     /// #251: after the first answer read back in a teaching quiz. `autoConfirms`
@@ -44,6 +45,9 @@ enum PhasePrompt: Equatable, Sendable {
     case confirmTip(autoConfirms: Bool)
     /// #251: answering does not have to wait for the think time to end.
     case answerEarlyTip
+    /// #263.8: before the first question of a quiz that records the read-out
+    /// on its own (`ReadoutAutoSchedule`).
+    case readoutRecordingNotice
 
     /// Think windows with a longer clip, the think-time presets (#243.8).
     static let spokenThinkSeconds: Set<Int> = [5, 10, 20, 30]
@@ -60,6 +64,7 @@ enum PhasePrompt: Equatable, Sendable {
         case .confirmTip(autoConfirms: true): "tip-confirm"
         case .confirmTip(autoConfirms: false): "tip-confirm-short"
         case .answerEarlyTip: "tip-answer-early"
+        case .readoutRecordingNotice: "readout-recording"
         }
     }
 
@@ -100,6 +105,10 @@ enum PhasePrompt: Equatable, Sendable {
         case (.answerEarlyTip, .czech): "Odpovědět můžeš i dřív. Řekni: odpověz."
         case (.answerEarlyTip, .english): "You can answer sooner. Say: answer."
         case (.answerEarlyTip, .ukrainian): "Відповісти можна й раніше. Скажи: відповідай."
+        case (.readoutRecordingNotice, .slovak): "V tomto kvíze nahrávam mikrofón aj počas čítania. Skús povedať povel, kým čítam."
+        case (.readoutRecordingNotice, .czech): "V tomhle kvízu nahrávám mikrofon i během čtení. Zkus říct povel, zatímco čtu."
+        case (.readoutRecordingNotice, .english): "In this quiz I also record the microphone while I read. Try saying a command while I'm reading."
+        case (.readoutRecordingNotice, .ukrainian): "У цьому квізі я записую мікрофон і під час читання. Спробуй сказати команду, поки я читаю."
         case (.think, _): ""
         }
     }

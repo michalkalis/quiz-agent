@@ -202,7 +202,7 @@ final class AppState: ObservableObject {
         let readoutUploader = AnswerRecordingUploader(
             transport: ReadoutSampleTransport(network: networkService),
             directory: ReadoutRecordingStore.directory(),
-            isEnabled: { VoicePipelineFlags.recordDuringReadout }
+            isEnabled: { VoicePipelineFlags.recordDuringReadout || ReadoutAutoSchedule().hasRecordedOnThisBuild() }
         )
         readoutRecordingUploader = readoutUploader
         readoutUploader.requestUpload()

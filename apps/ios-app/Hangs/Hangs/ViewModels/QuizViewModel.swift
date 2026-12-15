@@ -611,6 +611,11 @@ final class QuizViewModel: ObservableObject {
     /// #251: the spoken tips this quiz has given (`VoiceTips`).
     var voiceTipProgress = VoiceTipProgress()
 
+    /// #263.8: this quiz records the read-out without the manual switch,
+    /// decided at its start (`QuizViewModel+ReadoutAuto`).
+    @Published var recordsReadoutAutomatically = false
+    var readoutAutoSchedule = ReadoutAutoSchedule()
+
     /// Streak value immediately before the last recorded answer — captured because
     /// `quizStats.currentStreak` is already 0 by the time ResultView renders an
     /// incorrect answer (54.11).
@@ -1206,7 +1211,8 @@ final class QuizViewModel: ObservableObject {
         state.readoutRecorder = ReadoutRecorder(
             isEnabled: { [weak self] in
                 guard let self else { return false }
-                return VoicePipelineFlags.recordDuringReadout && isAppForeground && !isSilentMode
+                return (VoicePipelineFlags.recordDuringReadout || recordsReadoutAutomatically)
+                    && isAppForeground && !isSilentMode
             },
             uploader: readoutRecordingUploader,
             context: { [weak self] in
@@ -1696,6 +1702,7 @@ final class QuizViewModel: ObservableObject {
             trackQuizContext(entryPoint: entryPoint)
             thinkHintQuizOrdinal = quizStats.totalQuizzes + 1
             voiceTipProgress = VoiceTipProgress()
+            decideReadoutAutoRecording()
             if pack == nil, daily == nil, shared == nil, activeFamily == nil { trackExtraCategoryStart() }
 
             // #182: a pack whose first question is not persisted yet — wait for
@@ -1709,6 +1716,11 @@ final class QuizViewModel: ObservableObject {
 
             recordServedLibraryQuestion(response.currentQuestion)
             markPackQuestionShown(response.currentQuestion)
+
+            if recordsReadoutAutomatically {
+                await announceReadoutAutoRecording()
+                guard !Task.isCancelled, quizState == .askingQuestion else { return }
+            }
 
             // Play question audio if available
             // (silence detection starts inside playQuestionAudio, after TTS finishes,

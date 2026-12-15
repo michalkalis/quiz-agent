@@ -16439,6 +16439,29 @@
         }
       }
     },
+    "Recording" : {
+      "comment" : "#263.8 (TestFlight only): sign in the quiz bar while this quiz records the microphone during the read-out",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahrávám"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahrávam"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записую"
+          }
+        }
+      }
+    },
     "Recording failed" : {
       "comment" : "Audio error: recording could not be completed\nError title: audio recording failed (no specific error)",
       "localizations" : {

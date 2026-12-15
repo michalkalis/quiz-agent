@@ -111,6 +111,14 @@ PHASE_PROMPTS: dict[str, dict[str, str]] = {
         "en": "You can answer sooner. Say: answer.",
         "uk": "Відповісти можна й раніше. Скажи: відповідай.",
     },
+    # #263.8 (founder 2026-12-15): before the first question of a TestFlight
+    # quiz that records the microphone while the app reads.
+    "readout-recording": {
+        "sk": "V tomto kvíze nahrávam mikrofón aj počas čítania. Skús povedať povel, kým čítam.",
+        "cs": "V tomhle kvízu nahrávám mikrofon i během čtení. Zkus říct povel, zatímco čtu.",
+        "en": "In this quiz I also record the microphone while I read. Try saying a command while I'm reading.",
+        "uk": "У цьому квізі я записую мікрофон і під час читання. Спробуй сказати команду, поки я читаю.",
+    },
 }
 
 
@@ -134,6 +142,7 @@ VOICE_SETTINGS = {
     "tip-confirm": CALM,
     "tip-confirm-short": CALM,
     "tip-answer-early": CALM,
+    "readout-recording": CALM,
 }
 
 

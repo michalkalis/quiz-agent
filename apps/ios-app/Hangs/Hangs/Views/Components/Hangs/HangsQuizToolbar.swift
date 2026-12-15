@@ -45,7 +45,8 @@ extension View {
         onSettings: @escaping () -> Void,
         onReportQuestion: (() -> Void)? = nil,
         onFeedback: (() -> Void)? = nil,
-        onRateQuestion: (() -> Void)? = nil
+        onRateQuestion: (() -> Void)? = nil,
+        recordsReadout: Bool = false
     ) -> some View {
         toolbar {
             ToolbarItem(placement: .topBarLeading) {
@@ -55,6 +56,14 @@ extension View {
                 .tint(Theme.Hangs.Colors.ink)
                 .accessibilityLabel(Text("Close quiz"))
                 .accessibilityIdentifier("question.closeButton")
+            }
+
+            // #263.8 (TestFlight only): the bar's empty middle, so the screen
+            // under it does not move.
+            if recordsReadout {
+                ToolbarItem(placement: .principal) {
+                    QuizReadoutRecordingSign()
+                }
             }
 
             // #179 D2: one joined pill, not a group the system spacing spreads
@@ -103,6 +112,18 @@ enum QuizTypeSize {
     /// than body text; one step under the screen cap keeps the stem above the
     /// options instead of under the scroll cue (D11).
     static let questionCap: DynamicTypeSize = .accessibility1
+}
+
+/// #263.8: this quiz records the microphone while the app reads
+/// (`ReadoutAutoSchedule`), shown for the whole quiz.
+struct QuizReadoutRecordingSign: View {
+    var body: some View {
+        Label("Recording", systemImage: "record.circle")
+            .font(.hangsOverline)
+            .foregroundStyle(Theme.Hangs.Colors.listenStrong)
+            .lineLimit(1)
+            .accessibilityIdentifier("question.readoutRecordingSign")
+    }
 }
 
 /// #179 D2 (founder 2026-09-15, variant A): the two mid-question controls are

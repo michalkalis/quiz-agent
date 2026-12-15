@@ -71,6 +71,7 @@ private let backendClientEvents: [String: Set<String>] = [
     "answer_accept_tapped": ["outcome"],
     "quick_answer_timed_out": ["mode", "kind", "draft_sent", "retried"],
     "answer_retry": ["quick", "code", "heard_speech", "outcome"],
+    "readout_auto_recording": ["quiz"],
     "pack_topic_checked": ["verdict"],
     // #256.6a: the server allowlist entry is the same one-line change in its own backend PR.
     "pack_order_opened": ["source"],
@@ -150,6 +151,7 @@ private let everyEvent: [AnalyticsEvent] = [
     .answerAcceptTapped(outcome: .ok),
     .quickAnswerTimedOut(mode: .silent, kind: .open, draftSent: true, retried: false),
     .answerRetry(quick: true, code: .silence, heardSpeech: false, outcome: .retry),
+    .readoutAutoRecording(quiz: 3),
     .packTopicChecked(verdict: "blocked"),
     .sharedQuizPasted(outcome: .notALink),
     .familyModeChanged(enabled: true),

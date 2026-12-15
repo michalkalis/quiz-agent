@@ -39,7 +39,8 @@ struct PhasePromptTests {
     private static let allPrompts: [PhasePrompt] =
         PhasePrompt.spokenThinkSeconds.sorted().map { .think(seconds: $0) }
             + [.think(seconds: nil), .answer, .noAnswerOffer, .noAnswerOfferShort, .sayNext,
-               .confirmTip(autoConfirms: true), .confirmTip(autoConfirms: false), .answerEarlyTip]
+               .confirmTip(autoConfirms: true), .confirmTip(autoConfirms: false), .answerEarlyTip,
+               .readoutRecordingNotice]
 
     /// WHY: the lines must play at once and without signal, in the app voice.
     /// A clip missing for one language would leave that quiz silent exactly
@@ -252,7 +253,7 @@ extension MockAudioService {
     var nonPhasePlayCount: Int {
         let lines = Set(CommandLanguage.allCases.flatMap { language in
             [PhasePrompt.think(seconds: nil), .answer, .noAnswerOffer, .noAnswerOfferShort, .sayNext,
-             .confirmTip(autoConfirms: true), .confirmTip(autoConfirms: false), .answerEarlyTip]
+             .confirmTip(autoConfirms: true), .confirmTip(autoConfirms: false), .answerEarlyTip, .readoutRecordingNotice]
                 .map { $0.audio(language: language) }
                 + PhasePrompt.spokenThinkSeconds.map { PhasePrompt.think(seconds: $0).audio(language: language) }
         }.compactMap(\.self))

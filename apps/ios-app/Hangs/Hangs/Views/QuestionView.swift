@@ -211,7 +211,8 @@ struct QuestionView: View {
             onSettings: openQuizSettings,
             onReportQuestion: reportQuestionAction,
             onFeedback: ratingEntry?.isEnabled == true ? ratingEntry?.openFeedback : nil,
-            onRateQuestion: rateQuestionAction
+            onRateQuestion: rateQuestionAction,
+            recordsReadout: viewModel.recordsReadoutAutomatically
         )
         // #155 (TestFlight/Debug only): rate the question. Rating-only — it
         // never reads an answer or moves the quiz state machine.

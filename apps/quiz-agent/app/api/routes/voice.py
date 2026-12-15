@@ -237,7 +237,9 @@ async def transcribe_and_submit(
                 )
 
             def record_rejection(
-                reason: str, transcript_chars: Optional[int] = None
+                reason: str,
+                transcript_chars: Optional[int] = None,
+                stt_fallback: str = "none",
             ) -> None:
                 # #240: why a voice answer was turned away, and how long the
                 # transcript was — a count, never the player's words.
@@ -249,6 +251,7 @@ async def transcribe_and_submit(
                         "reason": reason,
                         "question_id": session.current_question_id,
                         "transcript_chars": transcript_chars,
+                        "stt_fallback": stt_fallback,
                     },
                 )
 
@@ -370,6 +373,7 @@ async def transcribe_and_submit(
                     record_rejection(
                         transcription_result.rejection_code(min_chars),
                         len(transcription_result.text.strip()),
+                        transcription_result.stt_fallback,
                     )
                     raise retry_answer_error(
                         session,
@@ -472,11 +476,16 @@ async def transcribe_and_submit(
                     user_text_log.info(
                         "No answer intent in transcription: %r", transcribed_text
                     )
-                    record_rejection("no_answer", len(transcribed_text.strip()))
+                    record_rejection(
+                        "no_answer",
+                        len(transcribed_text.strip()),
+                        transcription_result.stt_fallback,
+                    )
                     raise retry_answer_error(
                         session,
                         "no_answer",
                         "Could not understand your answer. Please speak clearly and try again.",
+                        heard=transcribed_text.strip(),
                     )
 
                 flow_result.feedback_received.insert(
@@ -490,6 +499,9 @@ async def transcribe_and_submit(
                     )
 
                 response = flow_to_response(flow_result, session)
+                response.answer_uncertain = (
+                    transcription_result.stt_fallback == "recovered"
+                )
                 read_back_task = flow_result.read_back_task
 
                 # Beta shadow comparison (2026-12-10): enqueue only, never waits

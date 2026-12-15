@@ -67,6 +67,7 @@ async def test_a_rejected_voice_answer_records_why_and_how_long(
             "reason": reason,
             "question_id": "q_mcq",
             "transcript_chars": len(transcript.strip()),
+            "stt_fallback": "none",
         }
     ]
 
@@ -82,7 +83,9 @@ async def test_a_recogniser_failure_is_not_counted_as_silence(client_for):
     resp = await h.voice(c, "")
 
     assert resp.status_code >= 500
-    assert events.rows == [{"reason": "stt_error", "question_id": "q_mcq"}]
+    assert events.rows == [
+        {"reason": "stt_error", "question_id": "q_mcq", "stt_fallback": "none"}
+    ]
 
 
 async def test_a_daily_cap_refusal_is_recorded_as_such(

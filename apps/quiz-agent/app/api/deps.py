@@ -263,6 +263,14 @@ class InputResponse(BaseModel):
             "POST /sessions/{id}/next-question"
         ),
     )
+    answer_uncertain: bool = Field(
+        default=False,
+        description=(
+            "#263 — beta feedback 2026-12-14: the accepted voice answer text came "
+            "from the ElevenLabs fallback (a quiet clip), so the app may ask the "
+            "player to confirm it"
+        ),
+    )
     crowd: Optional[CrowdStrip] = Field(
         default=None,
         description="#205: daily challenge only — the crowd strip for this answer",

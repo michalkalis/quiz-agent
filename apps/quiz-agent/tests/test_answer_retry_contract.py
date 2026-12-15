@@ -126,6 +126,7 @@ class _Transcriber:
 
     def __init__(self, text: str):
         self.text = text
+        self.stt_fallback = "none"
 
     def is_supported_format(self, filename) -> bool:
         return True
@@ -137,6 +138,7 @@ class _Transcriber:
             no_speech_prob=0.0,
             avg_logprob=-0.1,
             duration=1.0,
+            stt_fallback=self.stt_fallback,
         )
 
 

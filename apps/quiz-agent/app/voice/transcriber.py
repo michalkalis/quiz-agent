@@ -134,6 +134,9 @@ class TranscriptionResult:
     # "elevenlabs" when the Scribe fallback produced the text (the beta
     # shadow comparison then stores it instead of calling Scribe again).
     provider: str = "openai"
+    # #263 — beta feedback 2026-12-14: what the ElevenLabs fallback did.
+    # "none" = not tried, "recovered" = it produced this text, "empty" = tried, heard nothing.
+    stt_fallback: str = "none"
 
     def is_valid(self, min_chars: int = 2) -> bool:
         """Check if transcription passes quality thresholds.
@@ -332,6 +335,7 @@ class VoiceTranscriber:
                     avg_logprob=0.0,
                     duration=0.0,
                 ),
+                keyterms,
             )
             if not rescued.text:
                 raise RuntimeError(f"Transcription failed: {str(e)}")
@@ -346,7 +350,7 @@ class VoiceTranscriber:
 
         if not result.text:
             result = await self._scribe_fallback(
-                audio_file, filename, effective_language, result
+                audio_file, filename, effective_language, result, keyterms
             )
 
         logger.info(
@@ -365,12 +369,16 @@ class VoiceTranscriber:
         filename: str,
         language: Optional[str],
         empty: TranscriptionResult,
+        keyterms: Optional[list[str]] = None,
     ) -> TranscriptionResult:
         """One ElevenLabs Scribe attempt on a clip the primary heard nothing in.
 
         Never raises: any failure, timeout or empty answer returns ``empty``
         untouched, so the caller behaves exactly as before. Logs one line with
-        the outcome and latency (never the text, #193).
+        the outcome and latency (never the text, #193). ``keyterms`` (MCQ option
+        words; none for open questions) go to Scribe like the primary path's
+        (#263 — beta feedback 2026-12-14: a quiet correct answer was recovered
+        only with them).
         """
         settings = get_settings()
         api_key = os.environ.get("ELEVENLABS_API_KEY")
@@ -389,7 +397,7 @@ class VoiceTranscriber:
             scribed = await scribe_transcribe(
                 audio_file.read(),
                 language,
-                None,
+                sanitize_keyterms(keyterms) or None,
                 SCRIBE_MODEL_ID,
                 settings.stt_empty_fallback_timeout_s,
                 filename=filename,
@@ -400,12 +408,15 @@ class VoiceTranscriber:
         except Exception as e:
             logger.warning("Scribe fallback error: %s", type(e).__name__)
         logger.info(
-            "stt_empty_fallback outcome=%s latency_ms=%d chars=%d",
+            "stt_empty_fallback outcome=%s latency_ms=%d chars=%d keyterms=%d",
             outcome,
             int((time.monotonic() - started) * 1000),
             len(text),
+            len(sanitize_keyterms(keyterms)),
         )
         if not text:
+            if outcome == "empty":
+                empty.stt_fallback = "empty"
             return empty
         return TranscriptionResult(
             text=text,
@@ -414,6 +425,7 @@ class VoiceTranscriber:
             avg_logprob=0.0,
             duration=empty.duration,
             provider="elevenlabs",
+            stt_fallback="recovered",
         )
 
     async def _transcribe_retrying(self, **kwargs) -> TranscriptionResult:

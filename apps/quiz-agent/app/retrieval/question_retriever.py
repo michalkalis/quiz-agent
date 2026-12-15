@@ -29,6 +29,29 @@ from ..config import get_settings
 
 T = TypeVar("T")
 
+# Founder 2026-12-15: "mixed" should feel relaxed, with a hard question now and then.
+MIXED_DIFFICULTY_WEIGHTS = {"easy": 0.40, "medium": 0.45, "hard": 0.15}
+
+
+def _record_difficulty_fallback(
+    requested: Optional[str],
+    served: str,
+    step: str,
+    language: Optional[str],
+    category: Any,
+) -> None:
+    """One greppable warning when a question is served at a difficulty other
+    than the requested one (the player's result is unchanged)."""
+    logger.warning(
+        "difficulty_fallback requested=%s served=%s step=%s language=%s category=%s",
+        requested,
+        served,
+        step,
+        language,
+        category,
+    )
+
+
 # #195 — fresh-question boost: a candidate whose `boost_until` is still in the
 # future weighs this much in the final random pick (ordinary = 1). Applied ONLY
 # at the final pick over the pool that retrieval already produced — boosted
@@ -421,7 +444,7 @@ class QuestionRetriever:
                 e,
             )
             candidates = await self._unranked_candidates(
-                filters, n_candidates, all_excluded_ids
+                filters, n_candidates, all_excluded_ids, session.language
             )
 
         if not candidates:
@@ -492,7 +515,10 @@ class QuestionRetriever:
         """
         question_difficulty = session.current_difficulty
         if question_difficulty == "random":
-            question_difficulty = random.choice(["easy", "medium", "hard"])
+            question_difficulty = random.choices(
+                list(MIXED_DIFFICULTY_WEIGHTS),
+                weights=list(MIXED_DIFFICULTY_WEIGHTS.values()),
+            )[0]
             logger.debug("Selected random difficulty: %s", question_difficulty)
         return question_difficulty
 
@@ -873,6 +899,13 @@ class QuestionRetriever:
                     len(candidates),
                     fallback_difficulty,
                 )
+                _record_difficulty_fallback(
+                    question_difficulty,
+                    fallback_difficulty,
+                    "other_difficulty",
+                    session.language,
+                    filters.get("category"),
+                )
                 return candidates
 
         # Fallback 3: Drop the difficulty constraint, keep everything else
@@ -884,11 +917,23 @@ class QuestionRetriever:
             excluded_ids=excluded_ids,
             **balanced,
         )
+        if candidates:
+            _record_difficulty_fallback(
+                question_difficulty,
+                "any",
+                "difficulty_dropped",
+                session.language,
+                filters.get("category"),
+            )
 
         return candidates
 
     async def _unranked_candidates(
-        self, filters: dict, n_candidates: int, excluded_ids: List[str]
+        self,
+        filters: dict,
+        n_candidates: int,
+        excluded_ids: List[str],
+        language: Optional[str] = None,
     ) -> List[Question]:
         """Candidates without a query embedding (#235): the store's random
         sample (the daily challenge's draw) under the SAME filters and
@@ -907,6 +952,14 @@ class QuestionRetriever:
             )
             rows = [q for q in rows if q.embedding is not None and not q.is_expired()]
             if rows:
+                if "difficulty" in filters and "difficulty" not in constraints:
+                    _record_difficulty_fallback(
+                        filters["difficulty"],
+                        "any",
+                        "unranked_difficulty_dropped",
+                        language,
+                        filters.get("category"),
+                    )
                 return rows
         return []
 

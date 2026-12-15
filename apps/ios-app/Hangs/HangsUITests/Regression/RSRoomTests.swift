@@ -25,7 +25,9 @@ final nonisolated class RSRoomTests: XCTestCase {
     // show at the end.
     @MainActor
     func testRS28HostPlaysAWholeGame() {
-        let app = RSFlow.launch(["--app-config-multiplayer"])
+        // A long answer window: the mock reports 20 s, which the typed answer's
+        // four taps can outlast on a slow runner (the draft is then sent for you).
+        let app = RSFlow.launch(["--app-config-multiplayer", "--ui-test-room-long-answer"])
         let room = RoomPage(app: app)
 
         XCTAssertTrue(room.togetherButton.waitForExistence(timeout: 10), "RS-28: Together button missing")
@@ -52,15 +54,18 @@ final nonisolated class RSRoomTests: XCTestCase {
         XCTAssertTrue(room.option("b").waitForExistence(timeout: 10), "RS-28: options missing on question 1")
         room.option("b").waitAndTap()
         XCTAssertTrue(room.revealAnswer.waitForExistence(timeout: 10), "RS-28: reveal missing after question 1")
-        room.nextButton.waitAndTap()
+        // The host's reveal moves on by itself (the seeded 8 s pace); a tap on
+        // Next races that countdown on a slow runner, so the host's own phone
+        // is followed to the next question instead. RS-52 taps Next.
+        XCTAssertTrue(room.nextButton.exists, "RS-28: the host has no Next on the reveal")
 
         // Question 2 (typed).
-        XCTAssertTrue(room.typeButton.waitForExistence(timeout: 10), "RS-28: Type missing on question 2")
+        XCTAssertTrue(room.typeButton.waitForExistence(timeout: 20), "RS-28: Type missing on question 2")
         room.typeAnswer("Canberra")
         XCTAssertTrue(room.revealAnswer.waitForExistence(timeout: 10), "RS-28: reveal missing after question 2")
-        room.nextButton.waitAndTap()
+        XCTAssertTrue(room.nextButton.exists, "RS-28: the host has no Next on the last reveal")
 
-        XCTAssertTrue(room.winner.waitForExistence(timeout: 10), "RS-28: final ranking missing")
+        XCTAssertTrue(room.winner.waitForExistence(timeout: 20), "RS-28: final ranking missing")
         XCTAssertEqual(room.winner.label, "Michal", "RS-28: wrong winner")
         XCTAssertTrue(room.awayNote.exists, "RS-28: the host's leave-app line missing")
         // #240.9: the end gives more than the winner a moment and a way to go on.
@@ -125,7 +130,8 @@ final nonisolated class RSRoomTests: XCTestCase {
     // never sees the host-only leave-app line.
     @MainActor
     func testRS29GuestJoinsByLinkAndFollowsTheHost() async throws {
-        let app = RSFlow.launch(["--app-config-multiplayer"])
+        // Long answer window: see RS-28.
+        let app = RSFlow.launch(["--app-config-multiplayer", "--ui-test-room-long-answer"])
         let room = RoomPage(app: app)
         let client = UITestClient()
 

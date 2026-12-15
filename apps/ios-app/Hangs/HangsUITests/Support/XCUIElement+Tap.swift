@@ -29,7 +29,7 @@ extension XCUIElement {
         timeout: TimeInterval = 10, file: StaticString = #filePath, line: UInt = #line
     ) {
         let tappable = NSPredicate { object, _ in
-            guard let element = object as? XCUIElement, element.exists else { return false }
+            guard let element = object as? XCUIElement, element.exists, element.hasValidFrame else { return false }
             return element.isHittable || element.isOutsideVisibleArea
         }
         let expectation = XCTNSPredicateExpectation(predicate: tappable, object: self)
@@ -43,12 +43,19 @@ extension XCUIElement {
         tap()
     }
 
+    /// A frame of {inf, inf} (an element being laid out or leaving): asking
+    /// `isHittable` then fails the test ("Activation point invalid") instead
+    /// of returning false, so such an element is simply not tappable yet.
+    private var hasValidFrame: Bool {
+        let frame = frame
+        return !frame.isEmpty && frame.origin.x.isFinite && frame.origin.y.isFinite
+    }
+
     /// The element lies (partly) outside the app's window or under the
     /// keyboard: not hittable until a scroll brings it into view.
     private var isOutsideVisibleArea: Bool {
         let app = XCUIApplication()
         let frame = frame
-        guard !frame.isEmpty, frame.origin.x.isFinite, frame.origin.y.isFinite else { return false }
         if !app.windows.firstMatch.frame.contains(frame) { return true }
         let keyboard = app.keyboards.firstMatch
         return keyboard.exists && keyboard.frame.intersects(frame)

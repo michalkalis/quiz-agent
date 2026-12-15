@@ -1,0 +1,141 @@
+{
+ "keep": [
+  "1a1c6543-491b-4cec-ae6b-7edbf20f8ea9",
+  "dc751d11-960f-46b6-a17d-52cabe7476d3",
+  "92a3f72a-4f7b-4685-99f9-f337f006f723",
+  "aed3ed54-7714-402d-9f2c-c8171c5060ca",
+  "3b8018d5-82e8-420d-8aa3-0f93cf0908f5",
+  "be398cc9-4e02-4cba-9e4f-bd27b7dd1995",
+  "d1510aa8-788c-43e7-b526-6d1049638df8",
+  "6e36a02d-5aa6-4da7-a275-9e6d41856b69",
+  "36712fb4-1710-4612-9d19-64964699b7e9",
+  "9377fbac-9eac-4a05-b923-dd50c574d9ec",
+  "d69bdb0e-6280-48e7-ace5-c2c9bc942396",
+  "5b13b0e9-4e14-474f-8756-437004717ab6",
+  "516bb6b6-ae91-4151-b3ab-617e47f00ac9",
+  "f5e02c7f-4f1e-41be-971a-204a5bf46c88",
+  "1358df02-f99f-4ab7-8a93-6afd16383b87",
+  "64d4a64c-8f14-416a-b3b4-43551f340180",
+  "ff64aaf2-1751-4b43-9cf6-89cb73346d40",
+  "1df82146-0ecc-4147-ba72-6930e87de33f",
+  "62b55980-8ed0-40b0-a0ec-9b583d2c9ea2",
+  "06f8cc02-210d-46f2-94bf-fae0774e6ef0",
+  "f1e1540c-97a1-485a-ba25-993fe24b99b9",
+  "797aa777-6b61-4d6e-8e07-b1ba37566141",
+  "9f3527a3-898a-4f5d-ae6f-851e9bc7d0cc",
+  "186d44e9-b9fa-4981-918c-f92dd82de666",
+  "4744c959-02e2-4d09-ab96-b08fda4faa21",
+  "b346b189-14e0-41f6-976e-2ea14332ba8a",
+  "77da36b8-dd75-4131-aa2a-6038c8b35352",
+  "4c7ce2ae-fd21-4bc6-af45-7101073c066f",
+  "6b352cf3-62cc-4af3-8764-432658387202",
+  "35770feb-07f8-4cd5-8577-95b133193529",
+  "9bfeac72-358b-4d2c-9ed0-57b671bfdeae",
+  "78870c35-2c8f-43c8-8a33-0f7df61ebdad",
+  "f995044b-6058-475b-abb1-472bd5c088be",
+  "14c64709-2336-4dd7-ba04-150fada9c679",
+  "56df781a-b2a2-4066-b447-1a2a2b957636",
+  "130be52e-4e1d-4d8c-8399-f5fc2216e904",
+  "a3d4659a-d2e3-4c3d-9fc8-58429855a06b",
+  "7f2a7f4a-0ca5-4cb6-88f5-827b67b237fe",
+  "d37eacda-fa28-4678-b672-5f216e92e879",
+  "2872d4f4-9f02-4376-bfc7-bd3e9aa86001",
+  "8e73cca6-53b6-4349-8044-e7a24eb3afad",
+  "503271db-fc18-4eb5-ae80-55deae1ac830",
+  "0a8e433a-b628-48e9-9b9f-4a02e3a6ca49",
+  "22dffb71-0c64-4bc1-9f7a-be9636131f51",
+  "ee41dea7-db5f-4753-a3c6-dce727560ecb",
+  "bc320b48-f9cf-4e74-9dd2-5ec9b76799ff",
+  "e40e2484-966b-4281-aa04-e090850c6df7",
+  "2b1001b4-4561-450a-8c40-1c56a7a5dbcf",
+  "5f6642fa-2502-46da-91bf-a0a01313f3ab",
+  "ebacd397-f6ff-4b54-9039-681cd0d16da5",
+  "fafa3c4c-9c13-45a9-8030-c7b5dfb2c433",
+  "38024ee6-0c6f-4b59-93fc-b617956d2b12",
+  "b07fe8af-0c4e-498a-920d-966efc00ab5d",
+  "7be69cb3-d91c-4c2a-90ec-7e97927020c9",
+  "6828b54f-8482-4591-a756-b3a25af80d67",
+  "f50de271-2e52-4f67-bd08-c4a54baf74e1",
+  "cd226cd5-fa7b-405c-b5a9-65b0fb121ce7",
+  "90378602-9e7c-4410-8f4e-2d2950070660",
+  "21848ac9-9c5d-4781-b7ce-b9e522fc198e",
+  "c467ae33-cef1-4c0c-bf30-89a6cb4466b6",
+  "e379056c-a681-4fa8-988e-9d73ea150772",
+  "dd6210c5-4ec3-4943-8dfe-e61e4d889488",
+  "b2f01b8c-73b1-4dde-a942-dee4b6246de6",
+  "92d54ad6-4a90-471f-bdfb-d7c30d1e405b",
+  "65f0e04a-ceac-45ce-8b9a-a747838b99fa",
+  "298cd95f-3255-4a61-b377-f5d3ebe1aecf",
+  "e93edfa3-9624-4a1e-9811-ad23237644ae",
+  "19ce8962-d399-40bf-9a06-8a4a9dbbce4d",
+  "f71d098c-b9c2-48a4-ba3d-ec8683878ac5",
+  "a8ce6fed-22ba-42e1-ac6b-affc82fc94fb",
+  "d3bdd826-81da-4f6d-9789-460c037e4fee",
+  "dea7b4b3-f4ce-4cd1-ba64-4d76a24e2a84",
+  "b7ddbc03-8329-46a4-8d04-0dfe4c902d30",
+  "a013e6d6-a896-4a98-ae26-17f4d2c28f36",
+  "ef7b7c14-781a-4adc-af96-e11f092dcb31",
+  "1d805bf1-793c-4cfb-a213-90e03810b8aa"
+ ],
+ "drop": [
+  {
+   "id": "4a0417e6-51dd-4692-85f3-945261790e5f",
+   "why": "dup_live",
+   "note": "A live question already says the didukh stands for the spirits of ancestors",
+   "pass": 1
+  },
+  {
+   "id": "1ace0da9-0c69-498c-a229-25f0f10d9609",
+   "why": "dup_live",
+   "note": "A live question already has Death beheading Herod in the vertep",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "4744c959-02e2-4d09-ab96-b08fda4faa21",
+   "field": "alternative_answers",
+   "new": [
+    "Ебенезер Скрудж",
+    "Ебенізер Скрудж"
+   ],
+   "why": "Fact right. Standard Ukrainian spelling is «Ебенезер»; the alternative «Еб'єнізер» is odd, so add the usual form."
+  },
+  {
+   "id": "14c64709-2336-4dd7-ba04-150fada9c679",
+   "field": "source_url",
+   "new": "https://uk.wikipedia.org/wiki/Зірка_(різдвяний_атрибут)",
+   "why": "The fact is right: the Ukrainian Wikipedia article says the star-bearer was called a звіздар. The Google Doc is a weak source. The pole detail is not in the page, but the answer holds."
+  },
+  {
+   "id": "14c64709-2336-4dd7-ba04-150fada9c679",
+   "field": "source_excerpt",
+   "new": "Людину, що носила Зірку, називали звіздарем.",
+   "why": "The fact is right: the Ukrainian Wikipedia article says the star-bearer was called a звіздар. The Google Doc is a weak source. The pole detail is not in the page, but the answer holds."
+  },
+  {
+   "id": "a3d4659a-d2e3-4c3d-9fc8-58429855a06b",
+   "field": "explanation",
+   "new": "Пітер Вільговський мав українське коріння. Він почув у мелодії дзвони й 1936 року дописав англійські слова. Американці ж уперше почули «Щедрика» ще 1922 року в Карнегі-голі, у виконанні українського хору.",
+   "why": "Wilhousky 1936 is confirmed. The explanation says 'кілька років до того', but the Ukrainian chorus toured in 1919 and the US premiere at Carnegie Hall was in 1922, which is about 14–17 years earlier."
+  },
+  {
+   "id": "7be69cb3-d91c-4c2a-90ec-7e97927020c9",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Krasnoilsk",
+   "why": "Facts right (Krasnoilsk and Vashkivtsi are in Chernivtsi Oblast); source_url uses a non-standard host, replace with canonical Wikipedia URL."
+  },
+  {
+   "id": "c467ae33-cef1-4c0c-bf30-89a6cb4466b6",
+   "field": "explanation",
+   "new": "Юліанський календар запровадив Юлій Цезар. Православна церква України та Українська греко-католицька церква 2023 року перейшли на новоюліанський календар, а деякі громади досі святкують за старим стилем. За ним Різдво — 25 грудня, що в сучасному календарі припадає на 7 січня.",
+   "why": "Answer correct, but the explanation overgeneralizes: only the OCU and UGCC switched in 2023 (the UOC and some parishes still use Julian). Wikipedia: OCU approved the switch in 2023 and UGCC from September 2023."
+  },
+  {
+   "id": "1d805bf1-793c-4cfb-a213-90e03810b8aa",
+   "field": "explanation",
+   "new": "Француз Адольф Адан 1847 року поклав на музику вірш Пласида Каппо «Minuit, chrétiens». Шістьма роками раніше Париж уперше побачив його балет «Жізель», який і досі ставлять у театрах світу.",
+   "why": "Adam composed it in 1847, and the page confirms he was known for Giselle (premiered 1841, six years earlier). The claim that Giselle is staged in Kyiv is not backed by the source, so it is removed from the explanation."
+  }
+ ]
+}

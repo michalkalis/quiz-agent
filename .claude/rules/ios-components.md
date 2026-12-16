@@ -78,7 +78,7 @@ images the design catalog is built from). Tokens: `Utilities/Theme.swift` only.
 ## Unused — don't build on these
 
 No call sites outside previews and their own file (re-audited 2026-12-09): `HangsStatBox`,
-`HangsStatChip`, `HangsVerdictCard`, `HangsAnswerRow`, `HangsAnswerComparisonCard`,
+`HangsVerdictCard`, `HangsAnswerComparisonCard`,
 `HangsInlineBadge`, `HangsResultBanner`, `HangsAnswerSticker`, `HangsBrandRow`,
-`HangsPageIndicator`, `HangsStatusBar`, `HangsRecordingBar`, `HangsFooterBar`,
+`HangsRecordingBar`, `HangsFooterBar`,
 `HangsTerminalLabel`, `HangsSessionDot`. Candidates for removal; not in the catalog.

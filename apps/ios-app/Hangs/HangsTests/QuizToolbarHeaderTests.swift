@@ -578,7 +578,6 @@ struct MCQListenBarPlacementTests {
             let tree = try view.inspect()
             // #257.2: the bar (and with it its ✕) is gone from the quiz; the think
             // time is the quiet countdown line.
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar.dismiss") }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.countdown") }
         }
@@ -589,16 +588,6 @@ struct MCQListenBarPlacementTests {
                 _ = try plain.inspect().find(viewWithAccessibilityIdentifier: "listen-bar.dismiss")
             }
         }
-    }
-
-    /// #173 B1 "menšia výška": the bar sits between the stem and the options
-    /// now, so every point it takes is a point the options do not get. Home's
-    /// slim bar was never in anything's way and is untouched.
-    @Test("the quiz-size bar lost height; Home's slim bar is untouched")
-    func fullSizeBarIsShorter() {
-        #expect(ListenBar.height(size: .full, hasSubLine: true) == 48)
-        #expect(ListenBar.height(size: .full, hasSubLine: false) == 38)
-        #expect(ListenBar.height(size: .slim, hasSubLine: true) == 40)
     }
 }
 

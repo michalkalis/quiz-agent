@@ -49,65 +49,48 @@ struct MCQTranscriptMatcherTests {
         ("d", "5"),
     ]
 
-    // MARK: - Key letter
+    // MARK: - One utterance → one option, on the planets question
 
-    @Test("Spoken option letter resolves to that key")
-    func keyLetter() {
-        #expect(MCQTranscriptMatcher.match("a", options: options) == "a")
-        #expect(MCQTranscriptMatcher.match("B.", options: options) == "b")
-    }
-
-    // MARK: - Slovak letter-name / ordinal
-
-    @Test("Slovak letter-name resolves to its key (diacritics folded)")
-    func slovakLetterName() {
-        #expect(MCQTranscriptMatcher.match("béčko", options: options) == "b")
-        #expect(MCQTranscriptMatcher.match("becko", options: options) == "b")
-    }
-
-    @Test("Slovak ordinal resolves to option position")
-    func slovakOrdinal() {
-        #expect(MCQTranscriptMatcher.match("dva", options: options) == "b")
-        #expect(MCQTranscriptMatcher.match("štyri", options: options) == "d")
-    }
-
-    // MARK: - English ordinal
-
-    @Test("English ordinal / number resolves to option position")
-    func englishOrdinal() {
-        #expect(MCQTranscriptMatcher.match("two", options: options) == "b")
-        #expect(MCQTranscriptMatcher.match("third", options: options) == "c")
-    }
-
-    // MARK: - Value match
-
-    @Test("Spoken answer value resolves to its key")
-    func valueMatch() {
-        #expect(MCQTranscriptMatcher.match("Jupiter", options: options) == "b")
-        #expect(MCQTranscriptMatcher.match("the answer is Jupiter", options: options) == "b")
+    /// Every way a driver can name an option on a plain (non-counting) question:
+    /// the spoken form changes, the right option must not. Each case carries the
+    /// route it exercises, so a failure names the broken tier.
+    @Test("An utterance naming one option resolves to its key", arguments: [
+        ("a", "a", "key letter"),
+        ("B.", "b", "key letter with punctuation"),
+        ("béčko", "b", "Slovak letter-name"),
+        ("becko", "b", "Slovak letter-name, diacritics folded"),
+        ("dva", "b", "Slovak ordinal"),
+        ("štyri", "d", "Slovak ordinal"),
+        ("two", "b", "English number as position"),
+        ("third", "c", "English ordinal as position"),
+        ("Jupiter", "b", "answer value"),
+        ("the answer is Jupiter", "b", "answer value inside a sentence"),
+        // WHY: STT near-misses: one wrong character must not cost the point.
+        ("Jupitter", "b", "near-miss of the answer value"),
+        ("Neptun", "d", "near-miss of the answer value"),
+    ])
+    func utteranceResolvesToOption(transcript: String, key: String, route: String) {
+        #expect(MCQTranscriptMatcher.match(transcript, options: options) == key, "\(route): \"\(transcript)\"")
     }
 
     // MARK: - Value beats position (audit 2026-07-30 finding 1b)
 
-    /// The bug this precedence encodes: a matched key is submitted through the
-    /// MCQ *fast path*, which skips the confirmation modal — so if "four" is read
-    /// as "option 4" on a counting question, the driver silently loses the point
-    /// to an answer they never said. The spoken answer text must win.
-    @Test("Spoken number that is an answer TEXT resolves to that option, not that position")
-    func valueBeatsPosition() {
-        // "four" is the answer → key c; position 4 would be key d ("Five").
-        #expect(MCQTranscriptMatcher.match("four", options: countingOptions) == "c")
-        // Same collision in Slovak on an English-worded option set: "dva" has no
-        // answer text to match, so it may still index position 2.
-        #expect(MCQTranscriptMatcher.match("dva", options: countingOptions) == "b")
-    }
-
-    /// An utterance that is BOTH a value and a position: value wins (founder call,
-    /// 2026-07-30). "two" is the answer text of option a, and also position 2 (b).
-    @Test("Utterance that is both an answer value and a position resolves as the value")
-    func valueWinsOverPositionCollision() {
-        #expect(MCQTranscriptMatcher.match("two", options: countingOptions) == "a")
-        #expect(MCQTranscriptMatcher.match("I think two", options: countingOptions) == "a")
+    /// WHY: a matched key is submitted through the MCQ fast path, which skips the
+    /// confirmation modal. If "four" were read as "option 4" on a counting
+    /// question, the driver would silently lose the point to an answer they never
+    /// said. The spoken answer TEXT must win over the position, and the directive
+    /// tiers (letter, ordinal) must stay reachable below it. Value and position
+    /// disagree for every option here, so a positional read is always wrong.
+    @Test("On a counting question the answer text beats the position; directives still work", arguments: [
+        ("four", "c", "answer text, not position 4 (d)"),
+        ("two", "a", "answer text a, also position 2 (b): value wins"),
+        ("I think two", "a", "value wins inside a sentence"),
+        ("dva", "b", "no answer text to match, so it may index position 2; tolerance must not fuzz into Two/Three"),
+        ("céčko", "c", "letter-name directive, its text was never spoken"),
+        ("d", "d", "letter directive"),
+    ])
+    func countingQuestionValueBeatsPosition(transcript: String, key: String, why: String) {
+        #expect(MCQTranscriptMatcher.match(transcript, options: countingOptions) == key, "\(why): \"\(transcript)\"")
     }
 
     /// Digit-rendered options: STT may commit "4" rather than "four". The digit is
@@ -162,14 +145,6 @@ struct MCQTranscriptMatcherTests {
         #expect(MCQTranscriptMatcher.match("the fourth one", options: options) == nil)
     }
 
-    /// Letter-name answering likewise: "céčko" names an option whose text ("Four")
-    /// was never spoken, so the directive tier must still be reachable.
-    @Test("Letter directive still resolves on a counting question")
-    func letterFallbackOnCountingOptions() {
-        #expect(MCQTranscriptMatcher.match("céčko", options: countingOptions) == "c")
-        #expect(MCQTranscriptMatcher.match("d", options: countingOptions) == "d")
-    }
-
     // MARK: - Ambiguous → nil
 
     @Test("Conflicting Slovak ordinals are ambiguous → nil")
@@ -220,14 +195,6 @@ struct MCQTranscriptMatcherTests {
         #expect(MCQTranscriptMatcher.match("valcom", options: shapes) == "c")
     }
 
-    /// WHY: STT near-misses are the other half of the same problem — one
-    /// wrong character must not cost the point.
-    @Test("A near-miss transcription of the answer text still resolves")
-    func nearMissResolves() {
-        #expect(MCQTranscriptMatcher.match("Jupitter", options: options) == "b")
-        #expect(MCQTranscriptMatcher.match("Neptun", options: options) == "d")
-    }
-
     /// WHY: tolerance must never turn ambiguity into a guess. If a loose form
     /// fits two options, the driver gets the sheet with the raw transcript —
     /// the same contract the exact tier already had.
@@ -240,18 +207,6 @@ struct MCQTranscriptMatcherTests {
             ("d", "Valec"),
         ]
         #expect(MCQTranscriptMatcher.match("karola", options: similar) == nil)
-    }
-
-    /// WHY: the tolerant tier sits BELOW the exact value tier and ABOVE the
-    /// directive tier, and must not steal either. Short option texts are
-    /// excluded outright — at three characters a "near miss" is a different word.
-    @Test("Tolerance does not steal short answer texts from the directive tier")
-    func toleranceDoesNotStealDirectives() {
-        // "dva" must still index position 2 on Two/Three/Four/Five, not fuzz
-        // into "Two" or "Three".
-        #expect(MCQTranscriptMatcher.match("dva", options: countingOptions) == "b")
-        // A letter-name directive on the same set is likewise untouched.
-        #expect(MCQTranscriptMatcher.match("céčko", options: countingOptions) == "c")
     }
 
     @Test("Unrecognized utterance is no match → nil")

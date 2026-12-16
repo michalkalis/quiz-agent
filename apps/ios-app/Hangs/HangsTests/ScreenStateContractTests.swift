@@ -174,9 +174,6 @@ struct QuestionViewStateContractTests {
             // #257.2 reverses #179 D1: the bar is gone. The pink "Listening…"
             // button (question.stop, tap = end the recording) is the one
             // recording surface, so nothing may claim a bar or command words.
-            #expect(throws: (any Error).self, "no hint bar any more") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            }
             #expect(vm.quizState == .recording)
         }
     }

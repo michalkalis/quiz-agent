@@ -91,7 +91,6 @@ struct QuestionViewMCQInspectorTests {
             #expect(stop.findAll(ViewType.Text.self).compactMap { try? $0.string() }.contains("Listening…"))
             // The command button is not drawn while recording (#257, 2026-12-10): recording never looks like command listening.
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "question.skip") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
         }
     }
 
@@ -290,51 +289,22 @@ struct QuestionViewVoiceInspectorTests {
         return vm
     }
 
-    @Test("Voice body shows category in lowercase (design: f9csl)")
-    func voiceCategoryIsLowercase() async throws {
+    // WHY: the resting voice body is what a player sees first on every open
+    // question; each of these elements missing is a screen they cannot use (no
+    // question to read, no way to answer, no way to bail out).
+    @Test("Voice body shows its category chip, question text, Record and Skip", arguments: [
+        ("question.category", "category chip (a taxonomy id shown lowercase, design f9csl)"),
+        ("question.text", "question text (no left bar, Anton font)"),
+        ("question.record", "Record button in resting state (design f9csl)"),
+        ("question.skip", "Skip button"),
+    ])
+    func voiceBodyShowsElement(identifier: String, element: String) async throws {
         let vm = makeVoiceViewModel()
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // category is "geography-world" — a taxonomy id, so the chip shows
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "question.category")
-            }
-        }
-    }
-
-    @Test("Voice body shows question text (no left bar, Anton font)")
-    func voiceShowsQuestionText() async throws {
-        let vm = makeVoiceViewModel()
-        let view = QuestionView(viewModel: vm)
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "question.text")
-            }
-        }
-    }
-
-    @Test("Voice body shows Record button in resting state (design: f9csl)")
-    func voiceShowsRecordButton() async throws {
-        let vm = makeVoiceViewModel()
-        let view = QuestionView(viewModel: vm)
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "question.record")
-            }
-        }
-    }
-
-    @Test("Voice body shows Skip button")
-    func voiceShowsSkipButton() async throws {
-        let vm = makeVoiceViewModel()
-        let view = QuestionView(viewModel: vm)
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "question.skip")
+            #expect(throws: Never.self, "the voice body lost its \(element)") {
+                try tree.find(viewWithAccessibilityIdentifier: identifier)
             }
         }
     }
@@ -367,7 +337,6 @@ struct QuestionViewVoiceInspectorTests {
             let tree = try view.inspect()
             let states = try tree.findAll(LivingVoiceButton.self).map { try $0.actualView().state }
             #expect(states.contains(.listening), "an armed window must show on a button: \(states)")
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
         }
     }
 }
@@ -613,7 +582,6 @@ struct QuestionViewReplayProcessingInspectorTests {
             // (VoiceOver still hears "Processing…"), so the screen never looks idle.
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.processingIndicator") }
             #expect(throws: (any Error).self, "no bar with text") { try tree.find(text: "Processing…") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
             let states = try tree.findAll(LivingVoiceButton.self).map { try $0.actualView().state }
             #expect(states.contains(.disabled), "a second tap on Answer while grading must be impossible")
         }

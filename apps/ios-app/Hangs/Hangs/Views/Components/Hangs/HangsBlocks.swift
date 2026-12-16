@@ -204,41 +204,6 @@ struct HangsInlineBadge: View {
     }
 }
 
-// MARK: - Stat chip
-
-/// Compact inline stat: value + muted label in a hairline capsule.
-/// Used where full HangsStatBox is too large (e.g. quiz-complete row).
-struct HangsStatChip: View {
-    let label: LocalizedStringKey
-    let value: String
-    var labelColor: Color = Theme.Hangs.Colors.muted
-    var valueColor: Color = Theme.Hangs.Colors.ink
-    var icon: String? = nil
-
-    var body: some View {
-        HStack(spacing: 6) {
-            if let icon {
-                Image(systemName: icon)
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundColor(valueColor)
-            }
-            Text(value)
-                .font(.hangsMono(14, weight: .semibold))
-                .foregroundColor(valueColor)
-            Text(label)
-                .textCase(.uppercase)
-                .font(.hangsMono(10, weight: .medium))
-                .tracking(1)
-                .foregroundColor(labelColor)
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 5)
-        .background(
-            Capsule().fill(Theme.Hangs.Colors.hairline)
-        )
-    }
-}
-
 // MARK: - Legacy shims
 
 /// Legacy verdict card API — now wraps the new banner + delta text.
@@ -256,28 +221,6 @@ struct HangsVerdictCard: View {
                     .foregroundColor(isCorrect ? Theme.Hangs.Colors.greenCorrect : Theme.Hangs.Colors.action)
             }
         }
-    }
-}
-
-struct HangsAnswerRow: View {
-    let label: LocalizedStringKey
-    let value: String
-    var valueColor: Color = Theme.Hangs.Colors.ink
-
-    var body: some View {
-        HStack {
-            Text(label)
-                .font(.hangsMonoLabel)
-                .tracking(2)
-                .foregroundColor(Theme.Hangs.Colors.muted)
-            Spacer()
-            Text(value)
-                .font(.hangsBody(16, weight: .semibold))
-                .foregroundColor(valueColor)
-        }
-        .padding(.horizontal, Theme.Hangs.Spacing.md)
-        .padding(.vertical, Theme.Hangs.Spacing.sm)
-        .background(Theme.Hangs.Colors.bgCard)
     }
 }
 

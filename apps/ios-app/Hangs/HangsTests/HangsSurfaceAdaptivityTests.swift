@@ -85,15 +85,6 @@ struct HangsSurfaceAdaptivityTests {
         )
     }
 
-    @Test("HangsAnswerRow surface adapts to dark mode")
-    func answerRowSurfaceAdapts() throws {
-        // Empty label/value so the sampled center pixel is pure background.
-        try assertSurfaceAdapts(
-            HangsAnswerRow(label: "", value: "").frame(width: 200, height: 60),
-            "HangsAnswerRow"
-        )
-    }
-
     @Test("HangsSecondaryButton pill adapts to dark mode")
     func secondaryButtonSurfaceAdapts() throws {
         try assertSurfaceAdapts(

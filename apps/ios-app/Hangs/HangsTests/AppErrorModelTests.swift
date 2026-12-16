@@ -76,25 +76,13 @@ struct AppErrorModelTests {
 
     // MARK: - NetworkError (retryable)
 
-    @Test("server 500 → retryOperation")
-    func serverError500() {
-        let error = NetworkError.serverError(statusCode: 500, message: "Internal server error")
-        let model = AppErrorModel.from(error)
-
-        #expect(model.retryAction == .retryOperation)
-    }
-
-    @Test("server 503 → retryOperation")
-    func serverError503() {
-        let error = NetworkError.serverError(statusCode: 503, message: "Service unavailable")
-        let model = AppErrorModel.from(error)
-
-        #expect(model.retryAction == .retryOperation)
-    }
-
-    @Test("server 429 → retryOperation (rate limit, not daily quota)")
-    func serverError429() {
-        let error = NetworkError.serverError(statusCode: 429, message: "Rate limited")
+    // WHY: every server-side failure the player cannot fix keeps a way out: the
+    // retry button, never a dead end. 429 here is a rate limit, not the daily quota.
+    @Test("server 500 / 503 / 429 → retryOperation", arguments: [
+        (500, "Internal server error"), (503, "Service unavailable"), (429, "Rate limited"),
+    ])
+    func serverErrorRetries(statusCode: Int, message: String) {
+        let error = NetworkError.serverError(statusCode: statusCode, message: message)
         let model = AppErrorModel.from(error)
 
         #expect(model.retryAction == .retryOperation)

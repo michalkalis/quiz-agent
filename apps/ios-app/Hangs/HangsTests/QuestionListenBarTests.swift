@@ -282,12 +282,41 @@ struct QuestionViewListenBarPresenceTests {
         }
     }
 
+    /// #257.2 removed the bar from the solo question screen; it lives only in a
+    /// game together. This is the ONE place that states it for the three phases
+    /// that used to show it. The positive control (the same lookup finds the bar
+    /// in Room) makes sure a typo'd identifier cannot make the absence pass.
+    @Test("the solo question screen has no listen bar while thinking, recording or evaluating",
+          arguments: [QuizState.askingQuestion, .recording, .processing])
+    func soloScreenHasNoListenBar(state: QuizState) async throws {
+        let vm = await makeArmedViewModel(question: Question.preview)
+        vm.quizState = state
+        if state == .askingQuestion {
+            vm.settings.thinkingTime = 30
+            vm.thinkingTimeCountdown = 12
+        }
+        let view = QuestionView(viewModel: vm)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            #expect(throws: (any Error).self, "no bar on the solo screen in \(state)") {
+                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
+            }
+        }
+
+        let room = RoomListenBar(phase: .thinking(remaining: 12, total: 30), secondsLeft: nil, showsMicOff: false)
+        try await ViewHosting.host(room) {
+            #expect(throws: Never.self, "control: the same lookup must find the bar in Room") {
+                try room.inspect().find(viewWithAccessibilityIdentifier: "listen-bar")
+            }
+        }
+    }
+
     /// Finding 1 / screenshot 3: while the answer was graded the bar disappeared
     /// (MCQ hid it on `isProcessing`, the open question footer on its command
     /// window), and the greyed-out screen read as frozen.
     @Test("the spinner is on screen while the answer is evaluated, on both question types",
           arguments: [Question.previewMCQ, Question.preview])
-    func barIsPresentWhileEvaluating(question: Question) async throws {
+    func spinnerIsPresentWhileEvaluating(question: Question) async throws {
         let vm = await makeArmedViewModel(question: question)
         vm.quizState = .processing
 
@@ -296,9 +325,6 @@ struct QuestionViewListenBarPresenceTests {
             let tree = try view.inspect()
             // #257.2: the hint bar is gone; the Answer button's spinner replaced "Processing…".
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.processingIndicator") }
-            #expect(throws: (any Error).self, "the bar strip no longer exists") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            }
         }
     }
 

@@ -24,10 +24,12 @@ final nonisolated class RSNetworkTests: XCTestCase {
     // Regression guarded: on a slow server the start must stay visibly in
     // flight and cancellable on Home (the window in which the founder walked
     // to another tab on build 87), and the question must still arrive.
+    // The server holds the start for 8 s: with 4 s a slow runner spent the whole
+    // window on its own queries and Cancel was gone before it could be checked.
     @MainActor
     func testRS34SlowStartShowsCancelThenTheQuestion() {
         let app = RSFlow.launch([
-            "--ui-test-network", "slow", "--ui-test-network-delay", "4",
+            "--ui-test-network", "slow", "--ui-test-network-delay", "8",
             "--ui-test-network-calls", "startQuiz",
         ])
         let home = HomePage(app: app)
@@ -40,7 +42,7 @@ final nonisolated class RSNetworkTests: XCTestCase {
         let question = QuestionPage(app: app)
         XCTAssertFalse(question.questionText.exists, "RS-34: the question showed before the slow server answered")
 
-        question.waitForQuestion(timeout: 15)
+        question.waitForQuestion(timeout: 20)
         question.waitForState("askingQuestion", timeout: 10)
         XCTAssertFalse(home.cancelStartButton.exists, "RS-34: Cancel is still up over the question")
         RSFlow.assertAlive(app, "RS-34")

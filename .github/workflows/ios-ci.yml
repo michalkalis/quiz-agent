@@ -50,18 +50,29 @@ env:
 
 jobs:
   # #264 (founder 2026-12-15): one serial job took 88-90 min, so the suite runs as
-  # four parts side by side, each on its own runner. Every part builds for itself:
+  # parts side by side, each on its own runner. Every part builds for itself:
   # a shared build job would not shorten the wall time (the tests wait for the
   # build either way) and would add an artifact hand-over that can break.
+  #
+  # Founder 2026-12-16: the UI tests run on our own Mac (self-hosted runner
+  # "mba", label trubbo-ui), unit tests and snapshots stay on GitHub's runners.
+  # The hosted simulator is about four times slower than the Mac, and the UI
+  # tests kept racing it. Because this repository is public, workflows from
+  # outside contributors need the founder's approval before they run (repo
+  # setting "Require approval for all external contributors"); never relax it
+  # while a self-hosted runner is attached. If the Mac is down, set the
+  # repository variable IOS_UI_ON_GITHUB to "true" and the UI part runs on a
+  # GitHub runner again (slow, about 75 min).
   build-and-test:
     name: iOS ${{ matrix.name }}
     # xcode-27: GitHub's Xcode 27 image (public preview, runner-images#14404).
     # Switch to the GA macOS image once it ships Xcode 27.
-    runs-on: xcode-27
-    # Measured 2026-12-15 on one runner: setup 4, build 7, simulator start 7, then
-    # unit tests 19, snapshots 12, all UI tests 43 min. The slowest part should end
-    # near 45 min; runner speed varies by a factor of two, hence the headroom.
-    timeout-minutes: 75
+    runs-on: ${{ matrix.part == 'ui' && vars.IOS_UI_ON_GITHUB != 'true' && fromJSON('["self-hosted", "macOS", "trubbo-ui"]') || 'xcode-27' }}
+    # Measured 2026-12-15 on one hosted runner: setup 4, build 7, simulator start
+    # 7, then unit tests 19, snapshots 12, all UI tests 43 min; runner speed varies
+    # by a factor of two, hence the headroom. The UI part gets more for the case
+    # it runs whole on a hosted runner (on the Mac it takes about 25 min).
+    timeout-minutes: ${{ matrix.part == 'ui' && 120 || 75 }}
     strategy:
       # A red part must not hide the result of the others.
       fail-fast: false
@@ -82,32 +93,17 @@ jobs:
               -only-testing:HangsTests/HeroScreenSnapshotTests
               -only-testing:HangsTests/ComponentSnapshotTests
               -only-testing:HangsTests/DailyShareCardTests
-          # The UI tests are halved by measured time (about 20 min each). Part B
-          # is "everything not in A", so a new test class runs without touching
-          # this file.
-          - part: ui-a
-            name: UI tests A
-            tests: >-
-              -only-testing:HangsUITests/RSRoomTests
-              -only-testing:HangsUITests/RSPaywallTests
-              -only-testing:HangsUITests/RSResultTests
-              -only-testing:HangsUITests/RSNetworkTests
-              -only-testing:HangsUITests/RegressionTests
-          - part: ui-b
-            name: UI tests B
+          - part: ui
+            name: UI tests
             tests: >-
               -only-testing:HangsUITests
-              -skip-testing:HangsUITests/RSRoomTests
-              -skip-testing:HangsUITests/RSPaywallTests
-              -skip-testing:HangsUITests/RSResultTests
-              -skip-testing:HangsUITests/RSNetworkTests
-              -skip-testing:HangsUITests/RegressionTests
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
 
       - name: Cache SPM dependencies
+        if: runner.environment == 'github-hosted'
         uses: actions/cache@v6
         with:
           path: ~/Library/Caches/org.swift.swiftpm
@@ -115,6 +111,7 @@ jobs:
           restore-keys: spm-
 
       - name: Select Xcode version
+        if: runner.environment == 'github-hosted'
         run: sudo xcode-select -s /Applications/Xcode_27.0.app/Contents/Developer
 
       - name: Show build environment
@@ -169,10 +166,37 @@ jobs:
           # each costing a whole new run. A test that passes on a repeat is
           # reported as unstable in the next step; one that fails three times
           # fails the part. Unit and snapshot tests are never repeated.
-          RETRY: ${{ startsWith(matrix.part, 'ui-') && '-retry-tests-on-failure -test-iterations 3' || '' }}
+          RETRY: ${{ matrix.part == 'ui' && '-retry-tests-on-failure -test-iterations 3' || '' }}
+          # On our own Mac the UI tests use the second phone of the fixed simulator
+          # set, so they do not fight the agents' work on iPhone 18 Pro. The pixel
+          # snapshots (hosted only) stay on the device they were recorded on.
+          DEVICE: ${{ runner.environment == 'github-hosted' && 'iPhone 18 Pro' || 'iPhone 17e' }}
+          OWN_MAC: ${{ runner.environment != 'github-hosted' }}
         run: |
           set -o pipefail
           cd apps/ios-app/Hangs
+          EXTRA=""
+          if [ "$OWN_MAC" = "true" ]; then
+            # Founder rule: no sound out of the Mac speaker during simulator
+            # tests. Unmute afterwards only if it was unmuted before and no other
+            # test run (an agent's) is still going.
+            was_muted=$(osascript -e "output muted of (get volume settings)" || echo true)
+            osascript -e "set volume output muted true" || true
+            restore_sound() {
+              if [ "$was_muted" = "false" ] && ! pgrep -x xcodebuild > /dev/null; then
+                osascript -e "set volume output muted false" || true
+              fi
+            }
+            trap restore_sound EXIT
+            # Kept between runs so only changed files compile; half the cores so
+            # the Mac stays usable while a check builds.
+            # English pinned: the audit baselines and text checks must not depend
+            # on the language somebody set on the shared simulator.
+            EXTRA="-derivedDataPath $HOME/Library/Caches/trubbo-ci/DerivedData -jobs 4 -testLanguage en -testRegion US"
+          fi
+          pretty() {
+            if command -v xcpretty > /dev/null; then xcpretty; else grep -E "Test Case '|error:|\*\* " || true; fi
+          }
           # #115: no CODE_SIGNING_ALLOWED=NO here — a fully unsigned sim app has
           # no entitlements, so every Keychain call fails with -34018 and the
           # UI-test admin-key seed (RS-pack-nav-start, #111) breaks. Simulator
@@ -190,17 +214,17 @@ jobs:
           # recorded on (SnapshotBaseline.iosVersion); "latest" would pick a newer
           # beta runtime from the image and silently skip them.
           # No code coverage: nothing reads it (#264).
-          # $TESTS and $RETRY are flag lists and must word-split.
+          # $TESTS, $RETRY and $EXTRA are flag lists and must word-split.
           # shellcheck disable=SC2086
           run_tests() {
             rm -rf TestResults.xcresult
             xcodebuild "$1" \
               -scheme Hangs-Local \
-              -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.0' \
+              -destination "platform=iOS Simulator,name=$DEVICE,OS=27.0" \
               -parallel-testing-enabled NO \
-              $TESTS $RETRY \
+              $TESTS $RETRY $EXTRA \
               -resultBundlePath TestResults.xcresult \
-              2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | xcpretty
+              2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | pretty
           }
           # The hosted simulator sometimes never comes up for UI testing ("Timed
           # out waiting for AX loaded notification", run 49561743788; a silent
@@ -214,7 +238,8 @@ jobs:
             if ! grep -q "Test Case '" "$RUNNER_TEMP/xcodebuild.log" \
               && ! grep -qE "\.swift:[0-9]+:[0-9]+: error" "$RUNNER_TEMP/xcodebuild.log"; then
               echo "::warning title=Simulator did not start::no test started; running the part once more"
-              xcrun simctl shutdown all || true
+              # Never "all" on our own Mac: the agents' simulators run there too.
+              if [ "$OWN_MAC" = "true" ]; then xcrun simctl shutdown "$DEVICE" || true; else xcrun simctl shutdown all || true; fi
               run_tests test-without-building
             else
               exit 1
@@ -224,7 +249,7 @@ jobs:
       # A UI test that failed and then passed on a repeat leaves a warning on the
       # run; scripts/ios-unstable-ui-tests.sh lists them across recent runs.
       - name: Report unstable UI tests
-        if: always() && startsWith(matrix.part, 'ui-')
+        if: always() && matrix.part == 'ui'
         run: |
           log="$RUNNER_TEMP/xcodebuild.log"
           [ -f "$log" ] || exit 0

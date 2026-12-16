@@ -56,7 +56,21 @@ Merania novej kontroly na GitHube (10 behov, 15.–16. 12.):
 - Na prvý pokus prešli 3 behy z 10. Šesť behov zasiahol stroj (časť bez stroja, simulátor sa nespustil, pád uprostred), ostatné testy klikania citlivé na pomalý stroj (RS-57, RS-25, RS-28, RS-29, RS-41, RS-53c, RS-34; prvých päť opravených).
 - Náš Mac: jednotkové a obrázky 9 min, klikanie 22 min.
 
-Otvorené u foundera (stránka z 2026-12-16): kde má bežať klikanie (náš Mac alebo GitHub) a či repozitár skryť (skrytý repozitár na strojoch GitHubu by stál asi 4 000 USD mesačne pri 0,062 USD za macOS minútu a 16 behoch denne). 264.6 sa uzavrie po tomto rozhodnutí. Zostáva aj: RS-41 a RS-53c na pomalom stroji, urýchlenie kontroly CarPlay.
+## Rozhodnutie 2026-12-16: klikanie na našom Macu, repozitár verejný
+
+Founder: testy klikania bežia na našom Macu, jednotkové testy a obrázky na GitHube; Mac nemá byť kontrolami preťažený. Repozitár ostáva verejný s obmedzeniami. Skrytie len časti by znamenalo prepísať históriu a neskrylo by appku, preto sa nerobí.
+
+Zlúčené v PR #1263 (UI testy na našom Macu, RS-53 a RS-34 bez otázky na ťuknuteľnosť):
+
+- Stroj `mba` (`~/actions-runner`, služba po prihlásení, štítok `trubbo-ui`) spúšťa časť klikania ako jednu úlohu, vždy len jednu naraz. Zostavenie na 4 jadrách, uchované medzi behmi v `~/Library/Caches/trubbo-ci`.
+- Klikanie beží na iPhone 17e (iOS 27.0) v angličtine; iPhone 18 Pro ostáva agentom. Počas behu je Mac stlmený.
+- Verejný repozitár: nastavenie „schválenie pre všetkých externých prispievateľov“ je zapnuté a nesmie sa uvoľniť, kým je stroj pripojený. Zvyškové riziko: úloha beží pod účtom s prístupom ku kľúčom.
+- Mac vypnutý: premenná repozitára `IOS_UI_ON_GITHUB=true` vráti klikanie na GitHub (asi 75 min).
+- RS-53 a RS-34 čakajú, kým prvok stojí na mieste, a ťukajú do stredu; otázka na `isHittable` na pomalom simulátore sama zapíše pád.
+
+Prvý beh po zmene (PR #1263): klikanie na Macu 33 min bez opakovaní (prvé zostavenie od nuly), obrázky 33 min, jednotkové 72 min (simulátor GitHubu sa raz nespustil a časť sa zopakovala). Najpomalšia je teraz jednotková časť na GitHube.
+
+264.6 ostáva otvorené, kým nebudú tri behy po sebe zelené: zapísať ich časy sem. Zostáva aj: jednotková časť na GitHube (29–72 min), orezaný text na karte bezplatného plánu na iPhone 17e (kontrola prístupnosti ho toleruje, overiť v appke), urýchlenie kontroly CarPlay.
 
 ## Nestabilné testy klikania
 

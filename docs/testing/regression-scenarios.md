@@ -98,10 +98,10 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-49 | `RSVoicePermissionTests.testRS49…` (+ unit `HomeVoicePermissionTests`, `MicPermissionAtFirstQuestionTests`) | `--ui-test-first-run` (fresh install, nothing asked), `--ui-test-mic-refused` |
 | RS-50 | `RSRoomTests.testRS50…` | `--app-config-multiplayer --app-config-shared-quiz` (the picker's pack section needs both switches) |
 | RS-51 | `RSPaywallTests.testRS51…` (+ unit `VoiceOnlyLimitNoticeTests`) | `--ui-test-voice-only-spent` (/usage on the voice-only limit with 0 voice answers left) |
-| RS-52 | `RSRoomTests.testRS52…` (+ unit `RoomPartialPackTests`) | `--ui-test-room-pack-making` (the mock room waits after question 1); the pack's next question arrives over the test listener (`/room/packReady`); the picker, the refusals, the guest's view and leaving while waiting are unit only |
+| RS-52 | `RSRoomTests.testRS52…` (+ unit `RoomPartialPackTests`) | `--ui-test-room-pack-making` (the mock room waits after question 1), `--ui-test-room-long-reveal` (the reveal waits for the Next tap); the pack's next question arrives over the test listener (`/room/packReady`); the picker, the refusals, the guest's view and leaving while waiting are unit only |
 | RS-53 | `RSQuestionReportTests.testRS53a/b/c…` (+ unit `QuestionReportViewModelTests`, `QuestionReportOutboxTests`) | b holds `downloadAudio` (as RS-16) so the result's auto-advance cannot beat the menu tap |
 | RS-56 | (frozen scenario, no XCUITest yet; unit `AcceptAnswerTests`) | `--ui-test` with the mock `acceptAnswer` answering the point; wrong answer, report with "My answer should have counted", "Give me the point" |
-| RS-57 | `RSQuickNoteTests.testRS57…` | the Voice tile off and the Timed tile on, so a skip shows the quick-game note (`question.quickSkipNote`); a tap and a short swipe dismiss it |
+| RS-57 | `RSQuickNoteTests.testRS57…` | the Voice tile off and the Timed tile on, so a skip shows the quick-game note (`question.quickSkipNote`); `--ui-test-quick-note-stays` turns the 4 s auto-hide off (unit `QuickGameTests` covers it), so a tap and a short swipe alone dismiss it |
 | RS-start / correct / incorrect / long / mcq-long / mcq-long-options / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged; the former `testRSPaywall` (free wall → close → Home) is now the closing step of RS-19 |
 | (a11y) | `A11yIdentifierTests.testHomeMenuItemsAreLocatableByIdentifier` | #180 track E guard: SwiftUI Menu items still expose their identifier to XCUITest |
 
@@ -1265,8 +1265,9 @@ still being made).
 ending, the host can still leave, and the host's phone fetches the next
 question by itself once the pack stored it.
 
-**Preconditions:** `--ui-test --app-config-multiplayer --ui-test-room-pack-making`
-(the mock room has no question after question 1 until `/room/packReady`).
+**Preconditions:** `--ui-test --app-config-multiplayer --ui-test-room-pack-making
+--ui-test-room-long-reveal` (the mock room has no question after question 1
+until `/room/packReady`; the reveal waits for Next instead of moving on after 8 s).
 
 **Steps:** host a game (per-question reveal), answer `mcq.option.b`,
 `room.next`, wait for `room.awaitingQuestion`, POST `/room/packReady` over the

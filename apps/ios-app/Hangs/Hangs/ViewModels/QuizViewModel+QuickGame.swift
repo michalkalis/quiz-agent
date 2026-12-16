@@ -29,6 +29,18 @@ extension QuizViewModel {
     /// How long the "Skipped, correct: X" note stays on the next question.
     static let quickSkipNoteDuration: Duration = .seconds(4)
 
+    /// What `showQuickSkipNote` waits before the note leaves by itself.
+    private static var quickSkipNoteAutoHide: Duration {
+        #if DEBUG
+            // #264 RS-57: a slow CI runner can take longer than 4 s to land a
+            // tap, so the note stays and only the touch can dismiss it.
+            if UITestSupport.isUITesting, CommandLine.arguments.contains("--ui-test-quick-note-stays") {
+                return .seconds(600)
+            }
+        #endif
+        return quickSkipNoteDuration
+    }
+
     /// The quick game is on for this round. A family round (#236) plays it
     /// too since founder 2026-12-02, with more time (`quickTimeScale`). The
     /// daily challenge follows the player's pace (founder 2026-12-01): its
@@ -80,7 +92,7 @@ extension QuizViewModel {
         quickSkipNote = answer
         taskBag.add(Task { [weak self] in
             guard let self else { return }
-            try? await clock.sleep(for: Self.quickSkipNoteDuration)
+            try? await clock.sleep(for: Self.quickSkipNoteAutoHide)
             guard !Task.isCancelled else { return }
             quickSkipNote = nil
         }, key: .quickSkipNote)

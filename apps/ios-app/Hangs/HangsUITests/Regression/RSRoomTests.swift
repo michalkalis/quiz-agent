@@ -255,15 +255,16 @@ final nonisolated class RSRoomTests: XCTestCase {
     // the pack stored it, without anyone tapping.
     @MainActor
     func testRS52GameWaitsForAPackStillBeingMade() async throws {
-        let app = RSFlow.launch(["--app-config-multiplayer", "--ui-test-room-pack-making"])
+        let app = RSFlow.launch(["--app-config-multiplayer", "--ui-test-room-pack-making", "--ui-test-room-long-reveal"])
         let room = RoomPage(app: app)
         let client = UITestClient()
         hostAGame(room, "RS-52")
         XCTAssertTrue(room.option("b").waitForExistence(timeout: 10), "RS-52: question 1 missing")
         room.option("b").waitAndTap()
         XCTAssertTrue(room.nextButton.waitForExistence(timeout: 10), "RS-52: reveal of question 1 missing")
-        // The reveal moves on by itself after the seeded 8 s; a Next tap races
-        // that countdown on a slow runner (see RS-28), so follow the auto-advance.
+        // `--ui-test-room-long-reveal`: the reveal does not move on by itself,
+        // so only this tap can bring the game to the waiting slot.
+        room.nextButton.waitAndTap()
 
         XCTAssertTrue(room.awaitingQuestion.waitForExistence(timeout: 20), "RS-52: no waiting slot once the game caught up with the pack")
         XCTAssertFalse(room.winner.exists, "RS-52: the game ended instead of waiting")

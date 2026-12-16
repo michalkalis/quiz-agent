@@ -263,6 +263,11 @@
             // #243.8 made "right after the verdict" the default; the result
             // scenarios keep the 8 s pause they were written against.
             seededSettings.autoAdvanceDelay = 8
+            // #264 RS-52: a slow CI runner can take longer than 8 s to land a
+            // tap on the room's Next, so the reveal waits for the tap.
+            if CommandLine.arguments.contains("--ui-test-room-long-reveal") {
+                seededSettings.autoAdvanceDelay = 600
+            }
             // #190: store-screenshot mode — listing-quality content in the quiz
             // language, calm frames (no ticking pills), populated Home.
             if StoreScreenshotFixtures.isActive {

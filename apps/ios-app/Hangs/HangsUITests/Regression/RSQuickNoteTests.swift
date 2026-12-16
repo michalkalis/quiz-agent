@@ -17,15 +17,13 @@ final nonisolated class RSQuickNoteTests: XCTestCase {
 
     // Regression guarded (founder 2026-12-10): the note floats in a zero-height
     // overlay, so a tap on it could fall through. A real touch must land on the
-    // note and remove it. The test asserts only what the player sees: the note
-    // shows, then it is gone. It does not time the gesture against the 4 s
-    // auto-hide (a wall-clock bound fails on a slow runner), so the timer alone
-    // could also make a run pass (a dismissal by touch is not told apart from
-    // the timer here). A touch outside the note must
-    // still reach the answers underneath.
+    // note and remove it. `--ui-test-quick-note-stays` turns the 4 s auto-hide
+    // off (unit `QuickGameTests` covers it), so the note going away can only
+    // be the touch's doing. A touch outside the note must still reach the
+    // answers underneath.
     @MainActor
     func testRS57QuickNoteDismissedByTapAndSwipe() async throws {
-        let app = RSFlow.launch()
+        let app = RSFlow.launch(["--ui-test-quick-note-stays"])
         let home = HomePage(app: app)
         home.assertVisible()
         home.setTile("voice", on: false, scenario: "RS-57")

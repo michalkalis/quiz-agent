@@ -72,7 +72,10 @@ jobs:
     # 7, then unit tests 19, snapshots 12, all UI tests 43 min; runner speed varies
     # by a factor of two, hence the headroom. The UI part gets more for the case
     # it runs whole on a hosted runner (on the Mac it takes about 25 min).
-    timeout-minutes: ${{ matrix.part == 'ui' && 120 || 75 }}
+    # 120 for every part: release run 49916277062 lost its unit and snapshot
+    # parts to a 75 min limit on a slow hosted runner (one of them after the
+    # "simulator did not start" repeat), which cancelled a TestFlight build.
+    timeout-minutes: 120
     strategy:
       # A red part must not hide the result of the others.
       fail-fast: false

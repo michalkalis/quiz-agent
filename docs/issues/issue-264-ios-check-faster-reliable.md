@@ -26,12 +26,37 @@ Otvorené (founder 2026-12-15): či repozitár alebo jeho časť skryť. Súkrom
 
 ## Kroky
 
-- [ ] **264.1 Rozdelenie kontroly** — štyri časti naraz (jednotkové, obrázky, klikanie A, klikanie B), opakovanie padnutého testu klikania najviac dvakrát s upozornením „Unstable UI test“ pri behu, bez behu po zlúčení do `main`, plná kontrola pred buildom do TestFlightu, bez merania pokrytia (nikto ho nečíta).
-- [ ] **264.2 Testy klikania odolné** — spoločné „počkaj, kým sa dá ťuknúť, potom ťukni“, animácie vypnuté počas testov, preč pevné čakania a limity 2–3 s; RS-25 čaká na zmenu počítadla otázky, RS-57 overuje zmiznutie bez stopiek; sprísniť RS-02, RS-04, RS-31, RS-55; zlúčiť `testRSPaywall` do RS-19 a `testRSStart` zrušiť.
-- [ ] **264.3 Obrázky** — obrazovky a prvky s kolieskom načítania von z porovnania pixelov (textový popis ostáva), testy si nastavia jazyk samy, pri páde kontrola nahrá nové obrázky ako jeden balík.
-- [ ] **264.4 Upratanie jednotkových testov** — zoznam z auditu (rozhodnutie 5).
-- [ ] **264.5 Najpomalšie jednotkové testy** — 33 testov drží dve tretiny času; tie, čo čakajú na skutočné hodiny, na riadený čas.
-- [ ] **264.6 Overenie** — tri po sebe idúce zelené behy, zapísať časy sem.
+- [x] **264.1 Rozdelenie kontroly** — štyri časti naraz (jednotkové, obrázky, klikanie A, klikanie B), opakovanie padnutého testu klikania najviac dvakrát s upozornením „Unstable UI test“ pri behu, bez behu po zlúčení do `main`, plná kontrola pred buildom do TestFlightu, bez merania pokrytia (nikto ho nečíta).
+- [x] **264.2 Testy klikania odolné** — spoločné „počkaj, kým sa dá ťuknúť, potom ťukni“, animácie vypnuté počas testov, preč pevné čakania a limity 2–3 s; RS-25 čaká na zmenu počítadla otázky, RS-57 overuje zmiznutie bez stopiek; sprísniť RS-02, RS-04, RS-31, RS-55; zlúčiť `testRSPaywall` do RS-19 a `testRSStart` zrušiť.
+- [x] **264.3 Obrázky** — obrazovky a prvky s kolieskom načítania von z porovnania pixelov (textový popis ostáva), testy si nastavia jazyk samy, pri páde kontrola nahrá nové obrázky ako jeden balík.
+- [x] **264.4 Upratanie jednotkových testov** — zoznam z auditu (rozhodnutie 5).
+- [x] **264.5 Najpomalšie jednotkové testy** — 33 testov drží dve tretiny času; tie, čo čakajú na skutočné hodiny, na riadený čas.
+- [~] **264.6 Overenie** — tri po sebe idúce zelené behy, zapísať časy sem.
+
+## Stav po prvom dni (2026-12-16)
+
+Zlúčené: rozdelenie kontroly (PR #1251), opakovanie časti, v ktorej sa nespustil žiadny test (PR #1260), stabilné obrázky (PR #1257), odolnejšie testy klikania (PR #1254), upratanie jednotkových testov (PR #1252), riadený čas v pomalých jednotkových testoch (PR #1258).
+
+Odchýlky od plánu:
+
+- **264.2:** spoločné „počkaj, kým sa dá ťuknúť“ na strojoch GitHubu neobstálo (`isHittable` tam hlási nepravdu aj pri viditeľných prvkoch). Ťuknutie čaká len na existenciu prvku. Preteky s časovačmi appky riešia testovacie prepínače: `--ui-test-quick-note-stays` (RS-57), `--ui-test-room-long-reveal` (RS-52 ťuká na „Ďalej“), `--ui-test-room-long-answer` (RS-28, RS-29). RS-25, RS-28 a RS-44a nechajú výsledok posunúť sa sám.
+- **264.3:** na slovenskom simulátore zostáva 121 nezhôd obrázkov: appka formátuje čísla, množné čísla a zoznamy podľa krajiny telefónu (`Locale.current`), nie podľa jazyka appky. Kontrola beží v angličtine, lokálne treba `-testLanguage en -testRegion US`.
+- **264.5:** úspora len asi 4 s; čas jednotkovej časti je v počte testov a vykresľovaní, nie v čakaní.
+
+Merania novej kontroly na GitHube (10 behov, 15.–16. 12.):
+
+| Časť | Trvanie |
+|---|---|
+| Jednotkové | 29–49 min |
+| Obrázky | 19–35 min |
+| Klikanie A | 26–46 min |
+| Klikanie B | 29–49 min |
+
+- Od pridelenia strojov po výsledok najlepšie 50 min; pri viacerých zmenách naraz 2 h a viac. GitHub dáva najviac 5 macOS strojov naraz na účet, jedna zmena zaberie 4.
+- Na prvý pokus prešli 3 behy z 10. Šesť behov zasiahol stroj (časť bez stroja, simulátor sa nespustil, pád uprostred), ostatné testy klikania citlivé na pomalý stroj (RS-57, RS-25, RS-28, RS-29, RS-41, RS-53c, RS-34; prvých päť opravených).
+- Náš Mac: jednotkové a obrázky 9 min, klikanie 22 min.
+
+Otvorené u foundera (stránka z 2026-12-16): kde má bežať klikanie (náš Mac alebo GitHub) a či repozitár skryť (skrytý repozitár na strojoch GitHubu by stál asi 4 000 USD mesačne pri 0,062 USD za macOS minútu a 16 behoch denne). 264.6 sa uzavrie po tomto rozhodnutí. Zostáva aj: RS-41 a RS-53c na pomalom stroji, urýchlenie kontroly CarPlay.
 
 ## Nestabilné testy klikania
 

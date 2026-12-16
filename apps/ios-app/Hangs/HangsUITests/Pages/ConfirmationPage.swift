@@ -44,11 +44,11 @@ struct ConfirmationPage {
     /// Re-record takes the edit field away, so tap until it is gone.
     func reRecordFromEdit() {
         for _ in 0 ..< 3 {
-            reRecordButton.tap()
+            reRecordButton.waitAndTap()
             let gone = XCTNSPredicateExpectation(
                 predicate: NSPredicate(format: "exists == false"), object: answerField
             )
-            if XCTWaiter.wait(for: [gone], timeout: 3) == .completed { return }
+            if XCTWaiter.wait(for: [gone], timeout: 10) == .completed { return }
         }
     }
 
@@ -67,9 +67,9 @@ struct ConfirmationPage {
     /// cursor is placed at the end of the (single-line) text and the old
     /// characters are deleted before typing.
     func replaceAnswer(with text: String, scenario: String) {
-        editButton.tap()
+        editButton.waitAndTap()
         XCTAssertTrue(
-            answerField.waitForExistence(timeout: 3),
+            answerField.waitForExistence(timeout: 10),
             "\(scenario): confirmation.answerField did not appear after tapping edit"
         )
         answerField.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()

@@ -36,10 +36,10 @@ final nonisolated class RSQuestionReportTests: XCTestCase {
         report.open(scenario: "RS-53a")
         XCTAssertFalse(report.reason("wrong_fact").isSelected, "RS-53a: a reason was ticked before the player tapped one")
         XCTAssertTrue(report.sendButton.isEnabled, "RS-53a: Send is off with no reason ticked")
-        report.sendButton.tap()
+        report.sendButton.waitAndTap()
 
         // The thank-you shows at once and fades after 2.5 s: look for it first.
-        XCTAssertTrue(report.notice.waitForExistence(timeout: 2), "RS-53a: no thank-you after Send")
+        XCTAssertTrue(report.notice.waitForExistence(timeout: 10), "RS-53a: no thank-you after Send")
         report.waitForSheetToClose(scenario: "RS-53a")
         XCTAssertEqual(question.questionText.label, questionText, "RS-53a: reporting moved the quiz to another question")
         RSFlow.assertNoErrorBanner(question, "RS-53a")
@@ -61,7 +61,7 @@ final nonisolated class RSQuestionReportTests: XCTestCase {
             app, question: question, transcript: "Paris", client: client, scenario: "RS-53b"
         )
         try await client.holdNetwork(["downloadAudio"])
-        confirmation.confirmButton.tap()
+        confirmation.confirmButton.waitAndTap()
         let result = ResultPage(app: app)
         result.waitForResult(timeout: 15)
         let verdict = result.verdict.label
@@ -70,10 +70,10 @@ final nonisolated class RSQuestionReportTests: XCTestCase {
         report.open(scenario: "RS-53b")
         try await client.releaseNetwork()
         XCTAssertTrue(report.sendButton.isEnabled, "RS-53b: Send is off with no reason ticked")
-        report.sendButton.tap()
+        report.sendButton.waitAndTap()
 
         // The thank-you shows at once and fades after 2.5 s: look for it first.
-        XCTAssertTrue(report.notice.waitForExistence(timeout: 2), "RS-53b: no thank-you after Send")
+        XCTAssertTrue(report.notice.waitForExistence(timeout: 10), "RS-53b: no thank-you after Send")
         report.waitForSheetToClose(scenario: "RS-53b")
         XCTAssertTrue(result.continueButton.exists, "RS-53b: reporting left the result screen")
         XCTAssertEqual(result.verdict.label, verdict, "RS-53b: the verdict changed while the report was sent")
@@ -94,8 +94,8 @@ final nonisolated class RSQuestionReportTests: XCTestCase {
         let report = QuestionReportPage(app: app)
 
         report.open(scenario: "RS-53c")
-        report.reason("unclear").tap()
-        report.cancelButton.tap()
+        report.reason("unclear").waitAndTap()
+        report.cancelButton.waitAndTap()
 
         report.waitForSheetToClose(scenario: "RS-53c")
         XCTAssertFalse(report.notice.waitForExistence(timeout: 2), "RS-53c: a thank-you after Cancel — the report went out")

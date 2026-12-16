@@ -60,9 +60,16 @@ final nonisolated class RSRecordingTests: XCTestCase {
         // second lands on the no-answer sheet (`processing`) or an error.
         let landed = question.waitForState(in: ["processing", "error"], timeout: 45)
         XCTAssertTrue(
-            ["processing", "askingQuestion", "error"].contains(landed),
+            ["processing", "error"].contains(landed),
             "RS-02: auto-stop landed on '\(landed)', not a recoverable state"
         )
+        if landed == "processing" {
+            // Recoverable means a way out: the no-answer sheet offers Again.
+            XCTAssertTrue(
+                ConfirmationPage(app: app).reRecordButton.waitForExistence(timeout: 10),
+                "RS-02: the no-answer sheet offers no way to record again"
+            )
+        }
         if landed == "error" {
             let text = question.errorBanner.label
             XCTAssertFalse(text.isEmpty, "RS-02: error state with an empty banner")
@@ -105,13 +112,13 @@ final nonisolated class RSRecordingTests: XCTestCase {
         let app = RSFlow.launch()
         let question = RSFlow.startQuiz(app)
 
-        question.recordButton.tap()
+        question.recordButton.waitAndTap()
         // The button flips its identifier to question.stop the moment recording
         // starts; whichever face is up gets the second tap immediately.
         if question.stopButton.exists {
-            question.stopButton.tap()
+            question.stopButton.waitAndTap()
         } else if question.recordButton.exists {
-            question.recordButton.tap()
+            question.recordButton.waitAndTap()
         }
 
         let landed = question.waitForState(
@@ -139,13 +146,13 @@ final nonisolated class RSRecordingTests: XCTestCase {
         )
 
         if confirmation.cancelButton.exists {
-            confirmation.cancelButton.tap()
+            confirmation.cancelButton.waitAndTap()
         } else {
-            confirmation.reRecordButton.tap()
+            confirmation.reRecordButton.waitAndTap()
         }
 
         question.waitForState(in: ["askingQuestion", "recording"], timeout: 5)
-        confirmation.waitForDismissal(timeout: 3, scenario: "RS-05")
+        confirmation.waitForDismissal(timeout: 10, scenario: "RS-05")
         RSFlow.assertAlive(app, "RS-05")
     }
 }

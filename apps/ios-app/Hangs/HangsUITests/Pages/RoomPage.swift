@@ -87,10 +87,30 @@ struct RoomPage {
     }
 
     func typeAnswer(_ text: String) {
-        if !answerField.exists { typeButton.tap() }
+        if !answerField.exists { typeButton.waitAndTap() }
         XCTAssertTrue(answerField.waitForExistence(timeout: 5), "the typed field did not open")
-        answerField.tap()
+        answerField.waitAndTap()
         answerField.typeText(text)
-        sendButton.tap()
+        sendButton.waitAndTap()
+    }
+
+    /// No account in UI tests: after "Host a game" the host is asked for a name
+    /// once. Wait for either the name field or the lobby (10 s), so a slow
+    /// runner never skips the name step silently.
+    func enterHostNameIfAsked(scenario: String) {
+        let nameField = nameField
+        let lobbyRules = lobbyRules
+        let landed = XCTNSPredicateExpectation(
+            predicate: NSPredicate { _, _ in nameField.exists || lobbyRules.exists },
+            object: nil
+        )
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [landed], timeout: 10), .completed,
+            "\(scenario): neither the name field nor the host lobby showed after Host a game"
+        )
+        guard nameField.exists else { return }
+        nameField.waitAndTap()
+        nameField.typeText("Michal")
+        nameSave.waitAndTap()
     }
 }

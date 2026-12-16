@@ -35,7 +35,7 @@ final nonisolated class RSEditTests: XCTestCase {
         )
 
         confirmation.replaceAnswer(with: "Lyon", scenario: "RS-06")
-        confirmation.confirmButton.tap()
+        confirmation.confirmButton.waitAndTap()
 
         let result = ResultPage(app: app)
         // The result screen replaces QuestionView, so reaching it IS the
@@ -101,9 +101,9 @@ final nonisolated class RSEditTests: XCTestCase {
         )
 
         confirmation.replaceAnswer(with: "Berlin", scenario: "RS-08")
-        confirmation.editCancelButton.tap()
+        confirmation.editCancelButton.waitAndTap()
 
-        confirmation.waitForTranscript(timeout: 3, scenario: "RS-08")
+        confirmation.waitForTranscript(timeout: 10, scenario: "RS-08")
         let shown = confirmation.answer.label
         XCTAssertTrue(shown.contains("Paris"), "RS-08: transcript not restored, sheet reads '\(shown)'")
         XCTAssertFalse(shown.contains("Berlin"), "RS-08: the discarded edit survived, sheet reads '\(shown)'")

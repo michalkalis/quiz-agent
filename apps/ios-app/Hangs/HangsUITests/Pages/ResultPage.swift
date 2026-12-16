@@ -94,7 +94,7 @@ struct ResultPage {
         let predicate = NSPredicate(format: "label CONTAINS %@", substring)
         let match = app.staticTexts.matching(predicate).firstMatch
         XCTAssertTrue(
-            match.waitForExistence(timeout: 3),
+            match.waitForExistence(timeout: 10),
             "ResultPage: hero text does not contain '\(substring)'"
         )
     }

@@ -27,7 +27,7 @@ struct HomePage {
     /// Taps a tile only when it is not already in the wanted state, then checks it.
     func setTile(_ name: String, on: Bool, scenario: String) {
         XCTAssertTrue(tile(name).waitForExistence(timeout: 5), "\(scenario): home.tile.\(name) missing")
-        if tileIsOn(name) != on { tile(name).tap() }
+        if tileIsOn(name) != on { tile(name).waitAndTap() }
         XCTAssertEqual(tileIsOn(name), on, "\(scenario): the \(name) tile did not turn \(on ? "on" : "off")")
     }
 
@@ -56,8 +56,8 @@ struct HomePage {
     func openAllSettings(scenario: String) {
         let toggle = app.buttons["home.allSettings"]
         if !toggle.isHittable { app.swipeUp() }
-        XCTAssertTrue(toggle.waitForExistence(timeout: 3), "\(scenario): home.allSettings missing")
-        toggle.tap()
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10), "\(scenario): home.allSettings missing")
+        toggle.waitAndTap()
     }
 
     /// TestFlight build 90 (Home A1): the gear at the top opens Settings.
@@ -127,7 +127,7 @@ struct HomePage {
 
     /// Tap the Start Quiz button and return immediately (caller waits for destination).
     func tapStartQuiz() {
-        startQuizButton.tap()
+        startQuizButton.waitAndTap()
     }
 
     /// Assert the home screen is visible by checking the Start Quiz button exists.

@@ -36,14 +36,14 @@ final nonisolated class RSPackTests: XCTestCase {
             app.scrollViews.firstMatch.swipeUp()
             swipes += 1
         }
-        home.packPlayButton.tap()
+        home.packPlayButton.waitAndTap()
 
         let alert = app.alerts.firstMatch
         XCTAssertTrue(alert.waitForExistence(timeout: 5), "RS-24: no start-over question for a played-through pack")
         let question = QuestionPage(app: app)
         XCTAssertFalse(question.questionText.exists, "RS-24: the quiz started behind the alert")
 
-        alert.buttons["Start over"].tap() // a11y-id: system alert
+        alert.buttons["Start over"].waitAndTap() // a11y-id: system alert
         question.waitForQuestion(timeout: 15)
         RSFlow.assertAlive(app, "RS-24")
     }

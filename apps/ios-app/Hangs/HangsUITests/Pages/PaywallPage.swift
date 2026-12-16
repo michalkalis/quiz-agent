@@ -34,6 +34,6 @@ struct PaywallPage {
     }
 
     func tapClose() {
-        closeButton.tap()
+        closeButton.waitAndTap()
     }
 }

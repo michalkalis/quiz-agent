@@ -25,6 +25,7 @@ struct HangsApp: App {
         #if DEBUG
             UITestSupport.roomInvites = appState.roomInvites
             UITestSupport.sharedQuizInbox = appState.sharedQuizInbox
+            UITestSupport.disableAnimationsIfRequested()
         #endif
 
         // Skip Sentry on simulator — only real-device debug + release builds report.

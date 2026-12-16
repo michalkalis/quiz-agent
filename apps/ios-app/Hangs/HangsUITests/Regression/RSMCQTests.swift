@@ -62,7 +62,7 @@ final nonisolated class RSMCQTests: XCTestCase {
         XCTAssertEqual(question.stateValue, "processing", "\(tag): nothing may be graded before Confirm")
         XCTAssertTrue(question.option("b").exists, "\(tag): options disappeared while the sheet is up")
 
-        confirmation.confirmButton.tap()
+        confirmation.confirmButton.waitAndTap()
         ResultPage(app: app).waitForResult(timeout: 10)
         RSFlow.assertAlive(app, tag)
     }
@@ -84,8 +84,8 @@ final nonisolated class RSMCQTests: XCTestCase {
         home.setTile("timed", on: false, scenario: "RS-10")
         let question = RSFlow.startMCQQuiz(app)
 
-        XCTAssertTrue(question.option("b").waitForExistence(timeout: 3), "RS-10: mcq.option.b missing")
-        question.option("b").tap()
+        XCTAssertTrue(question.option("b").waitForExistence(timeout: 10), "RS-10: mcq.option.b missing")
+        question.option("b").waitAndTap()
 
         let result = ResultPage(app: app)
         result.waitForResult(timeout: 8)

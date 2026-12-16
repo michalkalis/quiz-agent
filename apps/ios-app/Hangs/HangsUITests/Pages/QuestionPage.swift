@@ -136,4 +136,31 @@ struct QuestionPage {
         let result = XCTWaiter.wait(for: [expectation], timeout: timeout)
         XCTAssertEqual(result, .completed, "QuestionPage: still in '\(state)' after \(timeout)s")
     }
+
+    /// Wait until the counter reads `label` ("2/5"): the round has reached
+    /// that question, not merely kept the previous one on screen.
+    func waitForCounter(_ label: String, timeout: TimeInterval = 20, scenario: String) {
+        let reached = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", label), object: counter)
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [reached], timeout: timeout), .completed,
+            "\(scenario): the counter reads '\(counter.exists ? counter.label : "-")', expected '\(label)'"
+        )
+    }
+
+    /// Skip, then wait until the round has moved on: the counter shows another
+    /// number, or is gone because the round ended. The old question's text is
+    /// still on screen right after a skip, so "the next question exists" would
+    /// let the next loop pass tap the outgoing question (#264.2).
+    func skipAndWaitForNext(timeout: TimeInterval = 15, scenario: String) {
+        XCTAssertTrue(counter.waitForExistence(timeout: timeout), "\(scenario): question.counter missing before the skip")
+        let before = counter.label
+        skipButton.waitAndTap()
+        let moved = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == false OR label != %@", before), object: counter
+        )
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [moved], timeout: timeout), .completed,
+            "\(scenario): the counter still reads '\(before)' after the skip"
+        )
+    }
 }

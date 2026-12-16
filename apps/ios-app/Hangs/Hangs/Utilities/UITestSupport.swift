@@ -14,12 +14,21 @@
     import Foundation
     import Network
     import os
+    import UIKit
 
     @MainActor
     enum UITestSupport {
         /// True iff the app was launched with `--ui-test` in `CommandLine.arguments`.
         static var isUITesting: Bool {
             CommandLine.arguments.contains("--ui-test")
+        }
+
+        /// #264.2: `--ui-test-no-animations` switches UIKit/SwiftUI animations off,
+        /// so a slow CI runner never taps a control that is still sliding in.
+        /// Without the argument nothing changes.
+        static func disableAnimationsIfRequested() {
+            guard isUITesting, CommandLine.arguments.contains("--ui-test-no-animations") else { return }
+            UIView.setAnimationsEnabled(false)
         }
 
         /// The live mocks registered by `makeMockServices()`. A spoken answer is
@@ -254,6 +263,11 @@
             // #243.8 made "right after the verdict" the default; the result
             // scenarios keep the 8 s pause they were written against.
             seededSettings.autoAdvanceDelay = 8
+            // #264 RS-52: a slow CI runner can take longer than 8 s to land a
+            // tap on the room's Next, so the reveal waits for the tap.
+            if CommandLine.arguments.contains("--ui-test-room-long-reveal") {
+                seededSettings.autoAdvanceDelay = 600
+            }
             // #190: store-screenshot mode — listing-quality content in the quiz
             // language, calm frames (no ticking pills), populated Home.
             if StoreScreenshotFixtures.isActive {

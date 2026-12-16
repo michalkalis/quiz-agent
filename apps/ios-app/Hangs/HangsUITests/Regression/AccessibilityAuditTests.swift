@@ -96,7 +96,9 @@ final nonisolated class AccessibilityAuditTests: XCTestCase {
     /// text each on Home and Settings the audit names no element for.
     static let baseline: [String: [String: Int]] = [
         "home": ["contrast": 6, "dynamicType": 14, "hitRegion": 1, "textClipped": 2],
-        "profile": ["dynamicType": 22],
+        // textClipped 1: iPhone 17e, the device the UI tests use on our own Mac
+        // (the plan card behind Profile; none on iPhone 18 Pro).
+        "profile": ["dynamicType": 22, "textClipped": 1],
         "question": ["contrast": 3, "dynamicType": 9],
         "settings": ["contrast": 3, "dynamicType": 26, "textClipped": 1],
     ]

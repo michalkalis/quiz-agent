@@ -42,23 +42,23 @@ struct QuestionReportPage {
 
     /// ⋯ → "Report question" → the sheet is up (its Send is there).
     ///
-    /// On a loaded runner (CI run 49196343538: RS-53a and RS-53c failed, the
-    /// same flows pass in ~25 s locally) the ⋯ menu pops open with an
-    /// animation: its row exists before it has a valid hit point ("activation
-    /// point invalid"), and a tap that lands while the menu is closing opens
-    /// nothing. So wait on state (the row is hittable), and if the sheet still
-    /// did not come up, reopen the menu once — the player's equivalent is
-    /// simply tapping ⋯ again.
+    /// On a loaded runner the ⋯ menu pops open with an animation: its row
+    /// exists before its frame settles, and a tap that lands while the menu is
+    /// still moving or already closing opens nothing. Asking whether the row
+    /// is hittable is no way to wait: that query itself fails the test while
+    /// the frame is unsettled (release run 49754047116, RS-53a and RS-53c). So
+    /// wait until the row stands still, tap its middle, and if the sheet did
+    /// not come up, close the menu and open it again — the player's equivalent
+    /// is simply tapping ⋯ again.
     func open(scenario: String) {
         XCTAssertTrue(moreMenu.waitForExistence(timeout: 5), "\(scenario): question.moreMenu missing")
-        for attempt in 1 ... 2 {
-            moreMenu.waitAndTap()
-            XCTAssertTrue(entry.waitForExistence(timeout: 10), "\(scenario): the ⋯ menu has no Report question row")
-            let hittable = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == true"), object: entry)
-            XCTAssertEqual(XCTWaiter.wait(for: [hittable], timeout: 10), .completed, "\(scenario): the Report question row never became tappable")
-            entry.waitAndTap()
-            if sendButton.waitForExistence(timeout: 5) { return }
-            if attempt == 1, entry.exists { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap() }
+        for _ in 1 ... 3 {
+            if !entry.exists { moreMenu.waitAndTap() }
+            if entry.waitForExistence(timeout: 10), entry.waitForSettledFrame() {
+                entry.tapAtCenter()
+                if sendButton.waitForExistence(timeout: 5) { return }
+            }
+            if entry.exists { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap() }
         }
         XCTFail("\(scenario): the report sheet did not open")
     }

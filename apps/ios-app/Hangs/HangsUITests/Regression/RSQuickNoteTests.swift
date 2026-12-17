@@ -10,7 +10,9 @@ import XCTest
 final nonisolated class RSQuickNoteTests: XCTestCase {
     override func setUp() {
         super.setUp()
-        continueAfterFailure = false
+        // true, not false: stopping at the first failure inside an `async` test
+        // crashes the test runner, and a crashed test is never repeated (#264).
+        continueAfterFailure = true
     }
 
     // MARK: RS-57 — A tap or a short swipe dismisses the quick-game note

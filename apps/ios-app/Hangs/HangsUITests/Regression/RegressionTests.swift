@@ -22,7 +22,9 @@ final nonisolated class RegressionTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        continueAfterFailure = false
+        // true, not false: stopping at the first failure inside an `async` test
+        // crashes the test runner, and a crashed test is never repeated (#264).
+        continueAfterFailure = true
         // Order-independence: a landscape orientation left on the simulator
         // persists across app launches. In landscape the OrderPack submit
         // button lays out below the 402pt-high window, so its tap lands on nothing and the order is never created

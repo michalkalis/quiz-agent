@@ -15,7 +15,9 @@ final nonisolated class RSResultTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        continueAfterFailure = false
+        // true, not false: stopping at the first failure inside an `async` test
+        // crashes the test runner, and a crashed test is never repeated (#264).
+        continueAfterFailure = true
     }
 
     // MARK: RS-12 — Countdown does not reflow the pinned controls

@@ -127,6 +127,43 @@ CATALOG: tuple[ExtraCategory, ...] = (
         starts=date(2026, 12, 4),
         until=date(2027, 1, 6),
     ),
+    # Third wave (founder 2026-12-17, picked from trend data: Google Year in Search
+    # 2026, cinema and streaming charts; docs/research/question-theme-trends-2026-12-17.md).
+    # Each shows in a language once it holds MIN_QUESTIONS playable questions there.
+    ExtraCategory(
+        "extra-winter-sports",
+        {
+            "sk": "Zimné športy",
+            "cs": "Zimní sporty",
+            "en": "Winter Sports",
+            "uk": "Зимові види спорту",
+        },
+        starts=date(2026, 12, 17),
+        until=date(2027, 2, 28),
+    ),
+    ExtraCategory(
+        "extra-myths",
+        {
+            "sk": "Grécke mýty",
+            "cs": "Řecké mýty",
+            "en": "Greek Myths",
+            "uk": "Грецькі міфи",
+        },
+        starts=date(2026, 12, 17),
+        until=date(2027, 2, 28),
+    ),
+    ExtraCategory(
+        "extra-pokemon",
+        {"sk": "Pokémon", "cs": "Pokémon", "en": "Pokémon", "uk": "Покемони"},
+        starts=date(2026, 12, 17),
+        until=date(2027, 2, 28),
+    ),
+    ExtraCategory(
+        "extra-football",
+        {"sk": "Futbal", "cs": "Fotbal", "en": "Football", "uk": "Футбол"},
+        starts=date(2026, 12, 17),
+        until=date(2027, 2, 28),
+    ),
 )
 KEYS = tuple(c.key for c in CATALOG)
 

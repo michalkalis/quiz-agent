@@ -19,7 +19,9 @@ final nonisolated class RSEditTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        continueAfterFailure = false
+        // true, not false: stopping at the first failure inside an `async` test
+        // crashes the test runner, and a crashed test is never repeated (#264).
+        continueAfterFailure = true
     }
 
     // MARK: RS-06 — Edit transcribed answer and confirm
@@ -35,7 +37,7 @@ final nonisolated class RSEditTests: XCTestCase {
         )
 
         confirmation.replaceAnswer(with: "Lyon", scenario: "RS-06")
-        confirmation.confirmButton.waitAndTap()
+        confirmation.confirmFromEdit()
 
         let result = ResultPage(app: app)
         // The result screen replaces QuestionView, so reaching it IS the
@@ -101,7 +103,7 @@ final nonisolated class RSEditTests: XCTestCase {
         )
 
         confirmation.replaceAnswer(with: "Berlin", scenario: "RS-08")
-        confirmation.editCancelButton.waitAndTap()
+        confirmation.cancelEdit()
 
         confirmation.waitForTranscript(timeout: 10, scenario: "RS-08")
         let shown = confirmation.answer.label

@@ -15,7 +15,9 @@ import XCTest
 final nonisolated class RSPaywallTests: XCTestCase {
     override func setUp() {
         super.setUp()
-        continueAfterFailure = false
+        // true, not false: stopping at the first failure inside an `async` test
+        // crashes the test runner, and a crashed test is never repeated (#264).
+        continueAfterFailure = true
     }
 
     /// Hit the free wall from Home and wait for the paywall's purchasable

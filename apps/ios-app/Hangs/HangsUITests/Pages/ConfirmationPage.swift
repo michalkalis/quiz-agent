@@ -38,19 +38,25 @@ struct ConfirmationPage {
         )
     }
 
-    /// Again, tapped from the edit field. The software keyboard can slide up
-    /// a moment after the typing is done and lift the sheet's buttons with
-    /// it: a tap aimed at where Again was then lands on the keyboard.
-    /// Re-record takes the edit field away, so tap until it is gone.
-    func reRecordFromEdit() {
+    /// A sheet button tapped from the edit field. The software keyboard can
+    /// slide up a moment after the typing is done and lift the sheet's
+    /// buttons with it: a tap aimed at where the button was then lands on the
+    /// keyboard and nothing happens (RS-06 and RS-08 on the CI Mac, runs
+    /// 50018834305 and 50036126742). Confirm, Again and cancel-edit all take
+    /// the edit field away, so tap until it is gone.
+    private func tapFromEdit(_ button: XCUIElement) {
         for _ in 0 ..< 3 {
-            reRecordButton.waitAndTap()
+            button.waitAndTap()
             let gone = XCTNSPredicateExpectation(
                 predicate: NSPredicate(format: "exists == false"), object: answerField
             )
             if XCTWaiter.wait(for: [gone], timeout: 10) == .completed { return }
         }
     }
+
+    func reRecordFromEdit() { tapFromEdit(reRecordButton) }
+    func confirmFromEdit() { tapFromEdit(confirmButton) }
+    func cancelEdit() { tapFromEdit(editCancelButton) }
 
     func waitForDismissal(timeout: TimeInterval = 5, scenario: String) {
         let gone = XCTNSPredicateExpectation(

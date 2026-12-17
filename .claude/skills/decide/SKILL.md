@@ -10,8 +10,8 @@ The founder cares about the product they test, not session output. When a sessio
 
 ## When
 
-- **Page:** any question about the product itself or a change to it (behavior, UX, scope), anything visual (screen variants, screenshots, copy in context), or two or more questions at once — even when it is a single question. Typically at the end of the session, or at a gate that blocks further work.
-- **No page:** one quick question with no visuals and no UX or product weight (a yes/no on process, an approval to spend, which of two runs first) → in-session question prompt. Nothing to decide and nothing to look at → the normal short chat reply. Implementation choices you can make yourself never go on a page (Rule #13).
+- **Page:** whenever the session needs anything from the founder: a decision, an answer, an approval, an action they must perform, or something to look at (screen variants, screenshots, copy in context). A single quick question too (founder, 2026-12-17: "vždy keď chceš niečo odo mňa, vytvor html"). A question written only in chat does not count; the founder watches for new browser tabs, not for the end of chat messages. Typically at the end of the session, or at a gate that blocks further work.
+- **No page:** nothing to decide and nothing to look at → the normal short chat reply. Implementation choices you can make yourself never go on a page (Rule #13).
 - **Local only** (founder, 2026-11-21): the page and its media live on this Mac; nothing is uploaded.
 
 ## Build

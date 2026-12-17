@@ -72,6 +72,18 @@ Prvý beh po zmene (PR #1263): klikanie na Macu 33 min bez opakovaní (prvé zos
 
 264.6 ostáva otvorené, kým nebudú tri behy po sebe zelené: zapísať ich časy sem. Zostáva aj: jednotková časť na GitHube (29–72 min), orezaný text na karte bezplatného plánu na iPhone 17e (kontrola prístupnosti ho toleruje, overiť v appke), urýchlenie kontroly CarPlay.
 
+## Rozhodnutie 2026-12-17: pred buildom do TestFlightu celá kontrola na našom Macu
+
+Founder: pri bežných zmenách ostávajú jednotkové testy a obrázky na GitHube; pred buildom do TestFlightu beží celá kontrola na našom Macu (vstup `own_mac`, release ho zapína sám; ručne: spustiť iOS CI s `own_mac=true`). Zlúčené v PR #1270 (celá kontrola pred buildom na našom Macu, padnutý test klikania sa naozaj opakuje).
+
+- Opakovanie padnutého testu klikania do tejto zmeny nefungovalo nikde: pád v `async` teste s `continueAfterFailure = false` zhodil testovací program a ten test po reštarte preskočil. Triedy s `async` testami preto po páde pokračujú. Nový `async` test klikania: vždy `continueAfterFailure = true`.
+- Ťuknutia z poľa úpravy odpovede (potvrdiť, zrušiť úpravu, znova) sa opakujú, kým pole nezmizne: klávesnica vie tlačidlá nadvihnúť (RS-06, RS-08).
+- Jednotkové testy nečítajú zoznam jazykov uložený v simulátore.
+
+Časy celej kontroly na Macu (časti idú po sebe): obrázky 5,5–16 min, jednotkové 8–18 min, klikanie 31–41 min; tretia skúška (beh 50050923125) zelená na prvý pokus, spolu 64 min. Tá istá zmena na GitHube: obrázky 30 min, jednotkové 103 min, a prvý pokus oboch častí GitHub zrušil, lebo nepridelil stroj.
+
+264.6 ostáva otvorené: tri bežné behy po sebe zelené a kratšie ešte neboli, brzdí ich jednotková časť na GitHube.
+
 ## Nestabilné testy klikania
 
 Test, ktorý prešiel až na opakovanie, zanechá pri behu upozornenie s názvom „Unstable UI test“. Prehľad za posledné behy: `scripts/ios-unstable-ui-tests.sh`. Prejsť raz týždenne a nestabilné opraviť.

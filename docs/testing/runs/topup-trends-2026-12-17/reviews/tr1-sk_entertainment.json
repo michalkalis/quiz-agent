@@ -1,0 +1,61 @@
+{
+ "keep": [
+  "2bbb354b-f4a8-4810-a4fb-e254e8ae888f",
+  "07600e94-0128-463f-886a-e672e19d8776",
+  "acef5408-b905-4f34-b706-0e65cfdc2aff",
+  "1a1ace64-631c-458e-a4c9-d424410205bd",
+  "c88e3798-49c1-437e-b5df-81c5a14d4c73",
+  "a48244a8-622d-4f9b-a324-70b8935afd4f",
+  "842935e6-cd03-42df-8ce2-8b872dfc6263",
+  "68c94da2-a2e1-4716-8f4a-31ffd7443b04",
+  "fa60e583-17e4-4477-a524-b6880db77628",
+  "513f8cae-a90f-48f1-8cb7-4ca0ae29a6c2",
+  "f07b6693-7261-4b4d-965d-52c848d6d100",
+  "5cd7758a-176d-479e-a34e-f0efccf14cc0",
+  "599b1226-c30b-495a-bc51-0769ce770854",
+  "905819c9-7bac-4b76-806b-c156cd1499d7",
+  "c25d3a8b-d16e-4578-87e1-187605c5aafc",
+  "7691bb0f-b01f-4081-93ad-0c9c76adc455",
+  "8224c47c-7b9f-4361-b4fd-d27d7fca6ed9"
+ ],
+ "drop": [
+  {
+   "id": "ef483cff-3921-4032-ab2b-d8104c5e5ded",
+   "why": "dup_set",
+   "note": "same fact as 599b1226 (shoe polish factory); that row is shorter and more direct",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "2bbb354b-f4a8-4810-a4fb-e254e8ae888f",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Dynamite_(BTS_song)",
+   "why": "Fakt správny (Dynamite, 1. miesto Hot 100 v 2020, prvá celá anglická pieseň BTS). Zdrojová URL má neštandardnú doménu www.wikipedia.org, treba en.wikipedia.org."
+  },
+  {
+   "id": "acef5408-b905-4f34-b706-0e65cfdc2aff",
+   "field": "explanation",
+   "new": "Je to ružové kladivko, ktorému fanúšikovia hovoria „bbyong bong“. Na koncertoch nim tisíce ľudí naraz mávajú do rytmu.",
+   "why": "Tvar kladiva správny. Detail o dvoch srdiečkách na konci je neoverený a prezývka sa bežne píše inak (Bbyong Bong / Hammer Bong); explanation zjednodušená, zdroj lepší Wikipedia."
+  },
+  {
+   "id": "acef5408-b905-4f34-b706-0e65cfdc2aff",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Blackpink",
+   "why": "Tvar kladiva správny. Detail o dvoch srdiečkách na konci je neoverený a prezývka sa bežne píše inak (Bbyong Bong / Hammer Bong); explanation zjednodušená, zdroj lepší Wikipedia."
+  },
+  {
+   "id": "fa60e583-17e4-4477-a524-b6880db77628",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Emma_(novel)",
+   "why": "Fakt správny (citát o Emme z Memoir of Jane Austen), ale zdrojová URL má zlú veľkosť písmen a je to stránka postavy; lepší je článok o románe."
+  },
+  {
+   "id": "599b1226-c30b-495a-bc51-0769ce770854",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Charles_Dickens",
+   "why": "Fakt je správny (Warren's Blacking, Dickens mal 12 rokov, etikety na hrnčekoch s krémom na topánky). Zdrojová URL má zlú doménu en.wikipedia.com, treba en.wikipedia.org."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "keep": [
+  "af37e0a4-f825-43f5-9e86-f91421e853a3",
+  "8a946238-6fdd-480d-bced-687ebf4e7c28",
+  "0f3444ab-e764-4cd5-a089-4aaf3f0c4f27",
+  "fbf33b36-4b55-4cb2-989c-c9c6a58dc5b0",
+  "48752079-6aea-4e62-917e-240c1d72355a",
+  "dd862cbf-07b1-4ddf-9e4f-b76a025a7105",
+  "92c8b029-3717-4800-aa52-c3fbbcb33ec1",
+  "c8c4dbaf-420c-400b-ad75-261e8b4ea8a3",
+  "c9772b4c-9f37-405c-ae86-8a4cb039b78a",
+  "009725d0-9ae2-40ed-8d54-d76d99918d35",
+  "82b92039-f5d4-4f4d-a88d-751dd50bc16c",
+  "5390f840-9a77-44bf-a38d-461ed8379b5e",
+  "ecb0a4ff-4106-416a-9129-8199740b23ad"
+ ],
+ "drop": [
+  {
+   "id": "867791fd-c28e-4e1c-833a-f3df723e76e3",
+   "why": "dup_live",
+   "note": "Already live: the Moon drifts about 4 cm a year (the fingernails question)",
+   "pass": 1
+  },
+  {
+   "id": "e7dba722-848d-400c-83e8-88c7407198ae",
+   "why": "dup_live",
+   "note": "Already live: the Moon spins once per orbit",
+   "pass": 1
+  },
+  {
+   "id": "7ac6f273-c077-4b90-b7c9-442e04444f2a",
+   "why": "dup_live",
+   "note": "Already live: helium seen in sunlight in 1868",
+   "pass": 1
+  },
+  {
+   "id": "70a26418-e4a8-4557-b0f0-90446a231ff6",
+   "why": "dup_live",
+   "note": "Already live: the Sun is about 400 times wider and farther away",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "dd862cbf-07b1-4ddf-9e4f-b76a025a7105",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Gene_Cernan",
+   "why": "The fact is correct (Cernan, Apollo 17). The source URL uses the non-standard host wikipedia.com, so use en.wikipedia.org."
+  }
+ ]
+}

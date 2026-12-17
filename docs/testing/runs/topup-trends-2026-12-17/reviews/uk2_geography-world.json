@@ -1,0 +1,96 @@
+{
+ "keep": [
+  "c0deda24-d847-4ad8-a8a0-ef0506512118",
+  "68163eb8-d939-4c4f-a033-32337a89099a",
+  "79b2b71c-2b59-4f2f-9f1d-0769388bc577",
+  "0cf9f654-db86-41e9-992f-523831efcc95",
+  "8a1da964-8a63-42c5-8974-1aea5874f848",
+  "526aec23-1744-464d-a208-8c49499ec4cf",
+  "529873d0-fe36-4984-aa55-20e473341e6d",
+  "4e8bc4f3-2947-4157-b97b-e5a7ea8ca930",
+  "271e8cfc-ddd5-4650-9c59-42e4dc1cf9be",
+  "a8a3186d-0b65-40ae-baad-c2ca3e2d093f",
+  "a239e068-ce3f-4340-b503-152227e6d000",
+  "945c7be5-036e-4ee1-96db-40ec3203dd6e",
+  "9fcc82b4-ffe4-4c04-82a7-c1f8cf7a14c0",
+  "59740f7f-6f92-40c9-9598-f2dd351a2680",
+  "58ecc5f5-eeb5-4aa2-8832-62bc817ea7e8",
+  "898f6213-d071-4655-9af8-ee992a8696a7"
+ ],
+ "drop": [
+  {
+   "id": "2212dbf1-9a94-44e4-8170-8bdcb5a1a9bf",
+   "why": "dup_live",
+   "note": "LIVE: Яка країна подарувала Сполученим Штатам Статую Свободи? Франція",
+   "pass": 1
+  },
+  {
+   "id": "956e8444-3c1e-4d58-b08d-886d2b6156be",
+   "why": "dup_live",
+   "note": "LIVE: У якому місті стоїть Колізей? Рим",
+   "pass": 1
+  },
+  {
+   "id": "0f932114-a41e-4db5-a3b0-631a88b2160f",
+   "why": "dup_live",
+   "note": "LIVE: Який океан найбільший на Землі? Тихий",
+   "pass": 1
+  },
+  {
+   "id": "1635c56e-c442-493d-8f2d-a49789c72472",
+   "why": "dup_live",
+   "note": "LIVE: Яка найвища гора України? Говерла",
+   "pass": 1
+  },
+  {
+   "id": "e8767cec-e724-45c8-8b81-2007cde04ef0",
+   "why": "violence",
+   "note": "the explanation dwells on the murder legend, which is also already live (Синь і Вир)",
+   "pass": 1
+  },
+  {
+   "id": "d2a21670-3b2c-4e2c-85fd-1dfad06a1681",
+   "why": "dup_live",
+   "note": "the LIVE Софіївка question states Uman: same fact pair",
+   "pass": 1
+  },
+  {
+   "id": "c13dc205-c850-473c-a33a-e3b73b646786",
+   "why": "dup_set",
+   "note": "Budapest group: keeping a8a3186d",
+   "pass": 1
+  },
+  {
+   "id": "b772c09f-cb49-45ba-9396-3a3b19def80b",
+   "why": "dup_set",
+   "note": "Budapest group: keeping a8a3186d",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "c0deda24-d847-4ad8-a8a0-ef0506512118",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Giza_pyramids",
+   "why": "Факт правильний: піраміди Гізи в агломерації Великого Каїра. Але домен source_url нестандартний (en.wikipedia.com), потрібен en.wikipedia.org."
+  },
+  {
+   "id": "529873d0-fe36-4984-aa55-20e473341e6d",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Tulip_mania",
+   "why": "Тюльпан як символ Нідерландів, тюльпанова лихоманка в XVII ст. правильні. Але source_url це лише заголовок блогу без підтвердження, потрібне надійніше джерело."
+  },
+  {
+   "id": "529873d0-fe36-4984-aa55-20e473341e6d",
+   "field": "source_excerpt",
+   "new": "Tulip mania was a period during the Dutch Golden Age when contract prices for some of the bulbs of the recently introduced and fashionable tulip reached extraordinarily high levels.",
+   "why": "Тюльпан як символ Нідерландів, тюльпанова лихоманка в XVII ст. правильні. Але source_url це лише заголовок блогу без підтвердження, потрібне надійніше джерело."
+  },
+  {
+   "id": "a239e068-ce3f-4340-b503-152227e6d000",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+   "why": "Факт правильний (піраміди на західному березі Нілу). Лише домен source_url потрібно виправити на en.wikipedia.org."
+  }
+ ]
+}

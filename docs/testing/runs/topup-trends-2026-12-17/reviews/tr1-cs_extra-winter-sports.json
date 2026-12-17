@@ -1,0 +1,318 @@
+{
+ "keep": [
+  "92e106b8-9878-43d7-bef6-c2f78c6ea290",
+  "e2e6ee4c-8093-49cf-ab4b-1a99cb5deab1",
+  "b422cb25-5db9-421b-aecc-04e54a290b46",
+  "cfaa9ab6-2567-427a-9ec7-e6f72570ae1e",
+  "c82b5c02-87f5-4ee0-a0e0-521d2f63a176",
+  "3485e515-d0c6-4718-b6a9-c991c5fa557b",
+  "80acc3a7-22cb-4b09-b505-836a034ae044",
+  "b5af2d22-ac15-456a-b48f-b5d7e9ecbd85",
+  "47f827b1-0a40-4fe8-870b-de9152f4e34b",
+  "16d4a39d-b706-4c21-b60b-9a294be2ecac",
+  "c1b5ac07-710c-411f-a9a1-20c7dbe8a543",
+  "e485ddc4-ee95-4b2b-864f-2478324ec995",
+  "217de02b-f841-4dbc-b876-1458d7083f69",
+  "c3fb42b6-ec1c-46b5-875d-5f15ef2077db",
+  "1aa713b1-f7af-466b-80c4-b42bbc709ee7",
+  "c075c57e-03a1-4bbd-95b1-17d771149e2f",
+  "84563072-4425-4d8b-a375-79ba425982fe",
+  "d9609f43-1aa9-4699-8a00-8316ece0a47c",
+  "baabea5a-dbf6-43a8-88fa-2efced159a31",
+  "d5161fbb-4d61-4ccd-a36e-fad354e67253",
+  "baa77631-6f2e-4720-925f-127ca8cc8a3f",
+  "b0dcc146-3d2d-43f8-a429-8b5f39539349",
+  "8d2084f3-1dd7-486d-ac3c-2980b1ddb3a5",
+  "ebc29b10-a8bf-4b95-bdfb-9d9b9ee2e0b9",
+  "d29ca994-5be1-4dde-aa5d-a7ac74f6ee62",
+  "9d8353cb-bd1a-429f-b9a5-241388e6ebc5",
+  "78207abb-9287-4927-981e-996ea28b63aa",
+  "1bd00364-59d9-4d12-b6b6-79075dffbaab",
+  "c0e59547-df1d-43a7-87dd-43523cf6a734",
+  "773e6d69-19c6-421e-b1d7-d516b1df036a",
+  "d9cc9db7-facf-4474-ab09-f7fd5a83d4ca",
+  "9a89c85f-9743-49ab-bdaf-341580ac8898",
+  "b537d5c2-5b68-4908-8f7b-48d202e5bb5a",
+  "5081dbb3-d8bc-485c-bf8a-1fe31a5358dd",
+  "1f1760e5-1b9c-440b-baad-6a93728f2267",
+  "9a250e8e-4570-4421-9f81-ddd7a279900b",
+  "ef28e332-09af-4b25-98cf-97d1880ea8fc",
+  "0fb54062-a5bc-46ba-b28b-fda5d66cbd0e",
+  "0477524e-fe11-44a6-944e-ee253045fd7f",
+  "c5978f56-8664-497d-866c-99d8ec653694",
+  "fb106fe8-e52c-426c-ab32-b47cbad8562f",
+  "9cb2f540-041f-4aee-a1ef-aa3e033e8e40",
+  "a3bae774-6e84-4cea-a4f9-de8fba13aabb",
+  "1e998a64-56df-48ca-9d67-f6efa1d11a15",
+  "9fb119a9-1d89-45a3-8332-57f05907432b",
+  "4f4a2c1e-61e9-49e0-a1be-3c2d9670b85d",
+  "5e8e8767-f609-4799-a045-d19b8f3214ab",
+  "d25f327e-f121-4f35-b40a-a95b05385145",
+  "f2d5f809-0868-4aef-8e6d-a1940f855837",
+  "1a1c09ec-b2b9-4d6f-b489-32f3f19d01c9",
+  "b06624bb-e7eb-4a77-8bd0-b1529b50e65b",
+  "23d92129-d03a-485d-9543-9649e3b75a91",
+  "2cd530a6-e41f-47af-b82a-ae8ef71b487c",
+  "03cf7fb3-b58a-42fc-b915-29c17ab21ba7",
+  "c7cc8dbc-95f6-4236-94b7-fc9fe1d420f8",
+  "9efbc819-2302-4ae5-ac77-cb1529698285",
+  "9f6ab3c7-c55c-497e-9cba-3ef9c21f9166",
+  "8600be38-d642-47b6-8f86-55220fcce1b5",
+  "7aa20b97-65a5-4460-bbb7-e17685a33c4e",
+  "db0cfd47-1ca8-4f00-a6d9-350925d4da8c",
+  "fd6b246e-9ca2-494c-bb93-0c89a60f1b3b",
+  "823def6a-21e9-4fa6-a90a-17f4696e4c69",
+  "1d591aa6-087d-4efd-a008-802310826f67",
+  "5442cba6-ad5a-4271-832e-d3a3ae74d02e",
+  "01372854-e041-4e60-bae2-4565da0924bf",
+  "8f717af5-9e24-4edd-abba-776112f7f391",
+  "c99e2b67-ede0-43c1-a2a3-c16db7bb3180",
+  "dbf51f01-20d4-4caa-923d-52ca3635f3ee",
+  "d18b0019-b4bb-4576-9c7c-85a21b23c63e",
+  "9bc2d863-7515-4d11-85d7-8011c90bc062",
+  "eb44fd14-09e6-425f-97b2-0d5bd70e2cf8",
+  "16ed5552-5ae0-4824-ad1e-a3c8ee6f9180",
+  "b7aca86e-922b-4c9d-8b3c-6c4948ec0f3c",
+  "f176d0a7-ea9c-464f-822e-a6dedf7d7949",
+  "844d2129-6022-43e9-a5e4-68dd77aff6d9",
+  "83ca25ba-e4b0-437f-ba86-ecdd55223092",
+  "e6002a31-458b-41ab-8ba9-02367dde8603"
+ ],
+ "drop": [
+  {
+   "id": "baa33f73-421f-40ff-940a-f90d078a3f98",
+   "why": "dup_live",
+   "note": "LIVE already asks about Jágr's number 68 and 1968",
+   "pass": 1
+  },
+  {
+   "id": "3d0e79e9-b61f-4055-8740-dea6a3b27172",
+   "why": "dup_live",
+   "note": "LIVE has the same 'Hašek na Hrad' question",
+   "pass": 1
+  },
+  {
+   "id": "980791d9-3a7a-44d5-984d-e16a357cfa3b",
+   "why": "dup_set",
+   "note": "same fact as cfaa9ab6; kept the open-answer version",
+   "pass": 1
+  },
+  {
+   "id": "ea26625a-d1ca-4213-b1b3-ecccff8430ee",
+   "why": "violence",
+   "note": "built on fatal avalanche incidents; answer also vague",
+   "pass": 1
+  },
+  {
+   "id": "8b9e2ca2-9358-4c8c-989d-dc481739c899",
+   "why": "dup_live",
+   "note": "LIVE has the first ski lift of 1908; Titanic is a disaster",
+   "pass": 1
+  },
+  {
+   "id": "0ca5cb40-8661-4a91-9a65-d2454402c376",
+   "why": "dup_set",
+   "note": "same as c7cc8dbc",
+   "pass": 1
+  },
+  {
+   "id": "09fd6b9f-57d9-4999-b3f9-b285e2769d20",
+   "why": "may_change",
+   "note": "Czech junior title count can grow (WJC 2027 under way)",
+   "pass": 1
+  },
+  {
+   "id": "b73a2731-9801-46c8-94ea-b81aeb1c48ee",
+   "why": "dup_live",
+   "note": "LIVE has the same Bedřichov question",
+   "pass": 1
+  },
+  {
+   "id": "0b54fddd-2c96-47d8-b4d0-0e54d527d82c",
+   "why": "dup_live",
+   "note": "LIVE has the same Petr Svoboda Nagano question",
+   "pass": 1
+  },
+  {
+   "id": "e57dde56-7056-4733-837a-62b47c0eb756",
+   "why": "dup_set",
+   "note": "same fact as 92e106b8",
+   "pass": 1
+  },
+  {
+   "id": "d4628dd9-32fa-461f-895a-5d096a79b30f",
+   "why": "dup_set",
+   "note": "same as c3fb42b6",
+   "pass": 1
+  },
+  {
+   "id": "8a4795f3-1fb3-4ae6-ba7e-150509405e98",
+   "why": "dup_set",
+   "note": "same as d5161fbb",
+   "pass": 1
+  },
+  {
+   "id": "83372841-f691-4f37-be72-2fd1140f94d1",
+   "why": "dup_live",
+   "note": "LIVE question already says Ledecká won gold in both sports in 2018",
+   "pass": 1
+  },
+  {
+   "id": "e2e70ff3-8c5c-4ba5-b19c-41bb808ab772",
+   "why": "dup_set",
+   "note": "same blueberry soup fact as c99e2b67",
+   "pass": 1
+  },
+  {
+   "id": "932e28d8-d3b6-42fb-a732-1593a04cc911",
+   "why": "dup_live",
+   "note": "LIVE klap skate question already describes the heel lifting",
+   "pass": 1
+  },
+  {
+   "id": "47043a0b-fbc2-471b-87ae-3f53a729384f",
+   "why": "dup_set",
+   "note": "same as 83ca25ba; this answer is long",
+   "pass": 1
+  },
+  {
+   "id": "dbcb3857-e36f-4011-8536-f9e0880a40f6",
+   "why": "verify_drop",
+   "note": "Fakt se může časem změnit, protože se o nové hale v Česku léta jedná. Zdroj je zpravodajský článek o plánech a výslovně netvrdí, že Sablíková neměla žádný krytý ovál. Otázka je navíc nepřirozeně formulovaná.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "b422cb25-5db9-421b-aecc-04e54a290b46",
+   "field": "explanation",
+   "new": "V roce 2006 vyhrála v Turíně závod na 30 km volně. V cíli se vyčerpaně zhroutila, a pak si vzala do náruče dvapůlletou dceru Lucii. Tenhle záběr si pamatuje celé Česko.",
+   "why": "Zdroj uvádí, že Lucii bylo v Turíně dva a půl roku, ne tři. Upravit v odůvodnění."
+  },
+  {
+   "id": "c3fb42b6-ec1c-46b5-875d-5f15ef2077db",
+   "field": "explanation",
+   "new": "Film z roku 1993 je volně inspirovaný skutečným jamajským bobovým týmem, který startoval na olympiádě v Calgary v roce 1988.",
+   "why": "Jamajka je správně. Vysvětlení prozrazuje konec filmu (dotlačení saní do cíle), proto ho zkrátit na fakta známá předem. Excerpt se k Jamajce nevztahuje."
+  },
+  {
+   "id": "c3fb42b6-ec1c-46b5-875d-5f15ef2077db",
+   "field": "source_excerpt",
+   "new": "Cool Runnings is a 1993 American sports comedy film ... loosely based on the true story of the Jamaican national bobsled team's debut at the 1988 Winter Olympics in Calgary.",
+   "why": "Jamajka je správně. Vysvětlení prozrazuje konec filmu (dotlačení saní do cíle), proto ho zkrátit na fakta známá předem. Excerpt se k Jamajce nevztahuje."
+  },
+  {
+   "id": "1aa713b1-f7af-466b-80c4-b42bbc709ee7",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Anaheim_Ducks",
+   "why": "Fakta sedí (Disney 1993, Stanley Cup 2007). Source_url má chybný tvar domény, oprava na en.wikipedia.org."
+  },
+  {
+   "id": "b0dcc146-3d2d-43f8-a429-8b5f39539349",
+   "field": "explanation",
+   "new": "Na zimních dostizích White Turf na zamrzlém St. Moritzském jezeře táhne lyžaře cválající kůň s jezdcem v sedle. Skijöring se tu jezdí už víc než sto let.",
+   "why": "Odpověď Kůň je správně, ale vysvětlení tvrdí, že na koni nikdo nesedí. Ve skijöringu ve St. Moritzu kůň jezdce má a lyžař se drží lana."
+  },
+  {
+   "id": "b537d5c2-5b68-4908-8f7b-48d202e5bb5a",
+   "field": "source_url",
+   "new": "https://cs.wikipedia.org/wiki/Čerťák",
+   "why": "Fact is correct (Čertova hora, last ski flying worlds in 2014), but the source_url and excerpt are a malformed paraphrase. Replace with the Czech Wikipedia page."
+  },
+  {
+   "id": "b537d5c2-5b68-4908-8f7b-48d202e5bb5a",
+   "field": "source_excerpt",
+   "new": "Čerťák je areál skokanských můstků v Harrachově na Čertově hoře.",
+   "why": "Fact is correct (Čertova hora, last ski flying worlds in 2014), but the source_url and excerpt are a malformed paraphrase. Replace with the Czech Wikipedia page."
+  },
+  {
+   "id": "9a250e8e-4570-4421-9f81-ddd7a279900b",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Icing_(ice_hockey)",
+   "why": "Rule is correct (no substitutions after icing), but the source URL is a 'test.' subdomain. Use a stable page."
+  },
+  {
+   "id": "ef28e332-09af-4b25-98cf-97d1880ea8fc",
+   "field": "correct_answer",
+   "new": "Stanleyův pohár",
+   "why": "Premisa (den s pohárem pro každého člena vítězného týmu) je podložená. Hráči ale dostávají Presentation Cup, ne originální pohár z roku 1892, ten je uložený v Síni slávy. Odpověď proto upravuji na „Stanleyův pohár“."
+  },
+  {
+   "id": "ef28e332-09af-4b25-98cf-97d1880ea8fc",
+   "field": "possible_answers",
+   "new": {
+    "a": "Puk z rozhodujícího zápasu",
+    "b": "Stanleyův pohár",
+    "c": "Hokejku vítězného střelce",
+    "d": "Kapitánské céčko z dresu"
+   },
+   "why": "Premisa (den s pohárem pro každého člena vítězného týmu) je podložená. Hráči ale dostávají Presentation Cup, ne originální pohár z roku 1892, ten je uložený v Síni slávy. Odpověď proto upravuji na „Stanleyův pohár“."
+  },
+  {
+   "id": "b06624bb-e7eb-4a77-8bd0-b1529b50e65b",
+   "field": "explanation",
+   "new": "Zamboni měl kluziště kousek od Los Angeles a ruční úprava ledu mu trvala hodiny, proto si postavil vlastní stroj. V Americe se rolbě dodnes říká prostě zamboni.",
+   "why": "Kalifornie (kluziště v Paramountu) sedí, ale Wikipedie uvádí uvedení stroje v roce 1947, ne 1949; rok z vysvětlení raději vypustit."
+  },
+  {
+   "id": "fd6b246e-9ca2-494c-bb93-0c89a60f1b3b",
+   "field": "explanation",
+   "new": "Japonec letěl z uměle vytvořeného svahu u Akureyri na severu Islandu. FIS skok mimo soutěž neuznala. Oficiální rekord drží od roku 2025 Domen Prevc s 254,5 metru.",
+   "why": "Skok 291 m byl 24. 4. 2024 na Hlíðarfjallu u Akureyri na Islandu a FIS ho neuznala. Vysvětlení je ale zastaralé: od 30. 3. 2025 je oficiální rekord 254,5 m Domena Prevce, ne 253,5 m Krafta."
+  },
+  {
+   "id": "f176d0a7-ea9c-464f-822e-a6dedf7d7949",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Luge",
+   "why": "Zdrojová stránka Guinness je 404. Wikipedia potvrzuje, že sáňkaři přesahují 140 km/h. Konkrétní rekord 154 km/h jsem neověřil, proto ho z vysvětlení vyřazuji."
+  },
+  {
+   "id": "f176d0a7-ea9c-464f-822e-a6dedf7d7949",
+   "field": "source_excerpt",
+   "new": "Racers can exceed 140 km/h (87 mph), making luge the fastest of the three sliding sports.",
+   "why": "Zdrojová stránka Guinness je 404. Wikipedia potvrzuje, že sáňkaři přesahují 140 km/h. Konkrétní rekord 154 km/h jsem neověřil, proto ho z vysvětlení vyřazuji."
+  },
+  {
+   "id": "f176d0a7-ea9c-464f-822e-a6dedf7d7949",
+   "field": "explanation",
+   "new": "Sáňkaři na olympijských drahách běžně překonávají 140 km/h. Jedou vleže na zádech, nohama napřed a bez jakékoli brzdy.",
+   "why": "Zdrojová stránka Guinness je 404. Wikipedia potvrzuje, že sáňkaři přesahují 140 km/h. Konkrétní rekord 154 km/h jsem neověřil, proto ho z vysvětlení vyřazuji."
+  },
+  {
+   "id": "844d2129-6022-43e9-a5e4-68dd77aff6d9",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/St._Moritz-Celerina_Olympic_Bobrun",
+   "why": "Dráha je opravdu každou zimu stavěná znovu a jde o nejstarší dráhu s přírodním ledem. Na stránce ale pracuje patnáct ledařů, ne desítky dělníků, a stavba trvá tři týdny. Oprava vysvětlení a zdroje."
+  },
+  {
+   "id": "844d2129-6022-43e9-a5e4-68dd77aff6d9",
+   "field": "explanation",
+   "new": "Dráha ze Svatého Mořice do Celeriny je nejstarší bobová dráha na světě a jediná s přírodním ledem. Každý podzim ji patnáct ledařů zhruba za tři týdny znovu vymodeluje ze sněhu a vody.",
+   "why": "Dráha je opravdu každou zimu stavěná znovu a jde o nejstarší dráhu s přírodním ledem. Na stránce ale pracuje patnáct ledařů, ne desítky dělníků, a stavba trvá tři týdny. Oprava vysvětlení a zdroje."
+  },
+  {
+   "id": "83ca25ba-e4b0-437f-ba86-ecdd55223092",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Curling",
+   "why": "Fakt je správný (Ailsa Craig, Kays, olympijský dodavatel od 2006). Zdroj je jen titulek článku, proto lepší zdroj Wikipedia."
+  },
+  {
+   "id": "83ca25ba-e4b0-437f-ba86-ecdd55223092",
+   "field": "source_excerpt",
+   "new": "Kays of Scotland has made curling stones from Ailsa Craig granite since 1851 and is the exclusive Olympic manufacturer since 2006.",
+   "why": "Fakt je správný (Ailsa Craig, Kays, olympijský dodavatel od 2006). Zdroj je jen titulek článku, proto lepší zdroj Wikipedia."
+  },
+  {
+   "id": "e6002a31-458b-41ab-8ba9-02367dde8603",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Curling",
+   "why": "Kámen 17,24 až 19,96 kg je správně a dvě koule (max. cca 7,26 kg každá, dohromady asi 14,5 kg) ho nepřeváží. Původní zdroj vrací 403, proto Wikipedia."
+  },
+  {
+   "id": "e6002a31-458b-41ab-8ba9-02367dde8603",
+   "field": "source_excerpt",
+   "new": "The World Curling Federation requires stones to weigh between 17.24 and 19.96 kg (38 to 44 lb).",
+   "why": "Kámen 17,24 až 19,96 kg je správně a dvě koule (max. cca 7,26 kg každá, dohromady asi 14,5 kg) ho nepřeváží. Původní zdroj vrací 403, proto Wikipedia."
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "keep": [
+  "443636fc-22e9-4424-a8c6-b2523610b529",
+  "83601cbd-37d7-4a5f-8e38-f391ffccca3e",
+  "11edb57f-a145-472c-bb51-0dd6c14ea973",
+  "d176214d-b4e9-437d-a00b-c268d8b3956b",
+  "a36c17aa-d84c-4836-ab8e-12ba8e442d5c",
+  "e464d7e1-c435-40c6-addf-d9fb67386de1",
+  "5a625016-99a2-42c0-b4ee-9f34496097c4",
+  "a564a81c-5b88-4371-926e-c4f37a350c1a",
+  "57750ab1-37f3-4856-ae56-df62eb4574f8",
+  "3a1c60b8-caef-441e-a7e1-160c400c22f2",
+  "67780f3c-5909-4fdf-8579-7d53793b29fc",
+  "6134ce45-f1fc-4735-86aa-1624b723a516",
+  "2d485db0-9c10-400b-ba97-77b6f6b3fee3",
+  "879ccee3-3ac7-4770-ad65-18ca76585ec7",
+  "4a55ff33-b483-4003-9094-22119c1edacb",
+  "2de21bcd-de57-44bd-a6f3-73b39ded2639",
+  "00d77aee-0155-405a-9c13-53dccfb1a1cc",
+  "4c5735b3-669b-481d-b8dc-94bb3e3043e8",
+  "0b0b435b-8e83-4b09-a81c-d003ac165cbd",
+  "ea93d639-d91e-4213-b3c0-45fd0181876b",
+  "a2bbe9fa-9443-423f-ab47-118f4832f2d4",
+  "da11568d-d563-4e6c-8506-a63a8d8271a4",
+  "40caeb6d-7fde-410c-a003-d4098b99203a",
+  "6ef828a2-7ccd-4e66-96fa-65aa271e2799",
+  "bc852dc6-41db-4d3b-960c-6658b582fef3",
+  "5fbfcd5b-38cb-48d1-9d6b-992b8a78e23d",
+  "342bc580-56c5-4d7c-b376-94e047e96bf1",
+  "78c15710-62cf-4811-9f4d-14dc363ff70f",
+  "fe99b579-d031-4793-bb4f-5602ac76c002",
+  "3f3fa652-987c-483a-966c-03aa72d3297a",
+  "ec713dae-5c6a-49a4-9a6e-868db5f54a60"
+ ],
+ "drop": [
+  {
+   "id": "ad0fa382-ab9d-457f-a72d-29948ae921b0",
+   "why": "dup_set",
+   "note": "Same fact as 83601cbd; kept the shorter one",
+   "pass": 1
+  },
+  {
+   "id": "f7f30414-606b-4650-89bd-d3b7941f3529",
+   "why": "dup_live",
+   "note": "LIVE already asks about Shakhtar as the last UEFA Cup winner",
+   "pass": 1
+  },
+  {
+   "id": "903a3d46-965b-4d45-b244-99ced0090fbf",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT asks what the La Masia building was (a farmhouse)",
+   "pass": 1
+  },
+  {
+   "id": "84723f9c-8668-432a-b698-3094b6ffe3eb",
+   "why": "dup_set",
+   "note": "The Telstar question is already in ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "6351bd87-4010-4385-9fb2-47414c6c5f54",
+   "why": "dup_set",
+   "note": "Handel and the anthem are already in ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "4da179c2-4044-4441-93d2-cf0459da4b4a",
+   "why": "tone",
+   "note": "'Бэдділ' uses the Russian letter э",
+   "pass": 1
+  },
+  {
+   "id": "51487650-e885-4d88-aafd-2d11e2d035ed",
+   "why": "tone",
+   "note": "'крапивник' is a Russianism (Ukrainian: волове очко); the answer 'пташку' is vague",
+   "pass": 1
+  },
+  {
+   "id": "65c15cb5-948f-4118-8f90-24e00a6291e7",
+   "why": "violence",
+   "note": "Dwells on biting opponents",
+   "pass": 1
+  },
+  {
+   "id": "d0110338-f741-438d-9300-94656a57bfce",
+   "why": "tone",
+   "note": "Ukrainians write Баджо (ALREADY_KEPT uses Баджо); 'досі практикує' may go out of date",
+   "pass": 1
+  },
+  {
+   "id": "d708db16-4afb-4e2b-b97f-5a0cf7458bd0",
+   "why": "violence",
+   "note": "Munich air disaster with deaths",
+   "pass": 1
+  },
+  {
+   "id": "a3a68cd9-95c9-4c8d-bd1a-30f5347228da",
+   "why": "dup_live",
+   "note": "LIVE already has the traffic light and the cards",
+   "pass": 1
+  },
+  {
+   "id": "bda62b15-8006-4071-8499-af7d58f273b3",
+   "why": "dup_live",
+   "note": "LIVE already asks about Dević's disallowed goal",
+   "pass": 1
+  },
+  {
+   "id": "48c861de-23a7-4506-8757-c07112a138fe",
+   "why": "dup_set",
+   "note": "Same fact as 57750ab1",
+   "pass": 1
+  },
+  {
+   "id": "a2d0aa95-622a-4ad7-b412-1e87d89ec7fc",
+   "why": "tone",
+   "note": "Second Lobanovskyi answer in the set; framed around the USSR team",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "d176214d-b4e9-437d-a00b-c268d8b3956b",
+   "field": "alternative_answers",
+   "new": [
+    "Моурінью",
+    "Жозе Моурінью"
+   ],
+   "why": "Факт вірний (Рома, Моурінью, 2022). В альтернативах є написання з латинськими літерами «Жозе Мourinho», яке треба прибрати."
+  }
+ ]
+}

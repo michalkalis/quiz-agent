@@ -1,0 +1,192 @@
+{
+ "keep": [
+  "8dde4b75-ad40-4324-b9e7-9c3148de8692",
+  "9f0d509d-be70-4fd2-abbb-2b2dd55ccf69",
+  "a9c3ef63-8bb5-40df-87be-c26567c34db6",
+  "7eabb972-be3a-41bd-bf7f-c56ad2017b82",
+  "ccee3287-14d4-46b3-98a5-7fb02ebfccf4",
+  "7b4a51de-17f7-4739-8e43-68aa19283533",
+  "fda66e35-1092-46d7-a93e-b23b92f639ad",
+  "3568d8bb-f227-4939-aa87-b78b6c0aa57e",
+  "b3d912b6-0982-470e-9d94-5ce68151bf50",
+  "a7b85938-fe83-4805-a11f-4aa3381db879",
+  "4178fa07-6962-4a80-8d9b-85178f3d6c90",
+  "8050893a-30f3-4736-a673-82ee33ff797c",
+  "50ae9712-6772-4e83-88c7-ba794e4acfef",
+  "08833200-c3a4-4399-aa92-549c5c8a9d8b",
+  "51bd5a4a-6bf7-4f12-a8f5-1a4f28a958bb",
+  "26fb4eac-81c0-497f-8d8e-93e50491dcd5",
+  "8ab66d94-ec73-4181-8b98-9f7fb49a1f63",
+  "4772eebb-be70-446a-9039-004bb5fd05ca",
+  "61787801-1dad-4337-a51e-097612a095f2",
+  "405a6c41-75c3-4f24-93f5-e6978e674c15",
+  "2aef1554-8498-41f2-b986-f805ab14f4db",
+  "2ca55eef-dc38-420b-b06a-9f765758ece2",
+  "b0e994aa-a2f5-47d9-94bd-6fca660bbfa7",
+  "7ec4cec6-2d89-4106-b825-f88e0477aa20",
+  "fed1ed06-5a30-4d02-ad12-870de970dd03",
+  "ef823aa7-b4b4-4a33-8adf-eb85dfcc0eed",
+  "017f0014-e353-4a33-96df-69c5e0bfe9ba",
+  "a2ee6cab-d248-4c9b-a98a-fc6bc55656e4",
+  "17b47673-4521-447a-83c3-91bacfb261eb",
+  "61f37f56-00e6-4542-a764-70ad1586dc11",
+  "111eeebf-64a9-45f8-b821-a093b4363280",
+  "e6ac17a9-7433-4a07-84c6-49a737298dbc",
+  "363a648e-6569-4a20-8662-bce4b231d2a2",
+  "95e6a1b9-974f-4703-af13-ed3f2423b83f",
+  "43206f7c-410d-49f3-ac5a-e36738cecbd5",
+  "5b5dfdf4-6a0b-4db4-a1ec-e0ee921b11bc",
+  "1000971b-ee3a-49fb-b208-121b9a8f142c",
+  "90d50e09-16e0-4dfa-960d-e59ea0ae1508",
+  "1ad6692b-49a4-41c8-8d62-847e7ede51ce",
+  "89e0d8be-7cf1-4755-a633-6cbcbbf55ef4",
+  "121dc17b-0703-4dc1-bee1-df28eed382cb",
+  "351495be-cbea-4c91-8cb5-65729fc46251",
+  "e74e5d08-ebb6-4888-84fe-2b8ed4b4af9c",
+  "31c3570f-0435-4206-9183-d9c3c3a99c7d",
+  "6aeb4e95-ad19-45ab-81aa-8ac66feeb1b1",
+  "94fb4b99-724e-47cf-a4cf-0d15b95431de",
+  "73c5858b-a91b-4868-8d92-9acace4512cd",
+  "ab4869bf-554c-4411-8967-4152c8acd1b8",
+  "fccab222-e4e5-477d-a7f0-6d7c5b10e6bf",
+  "78455597-d618-48a2-bbaa-80fd5ce10937",
+  "4d6598f4-6d8d-4876-94f2-fa344a9e8325",
+  "ca9e30d4-452b-4858-b7cf-5be08e478db6",
+  "f6d365b2-8e37-483b-b99f-42a4e3b5fa45",
+  "6d01b8ad-4293-41fd-b00f-2d99a36f1b5c",
+  "8a52dc9e-32fa-4371-a1dd-0e68613cb855",
+  "a74e3338-ce5e-4924-9aa0-9318813834f6",
+  "e81a81b0-1615-4130-bcc4-faa05f1b9734",
+  "49defca1-ed60-413b-a1a4-ce1516344fc4"
+ ],
+ "drop": [
+  {
+   "id": "68764def-a1ae-44db-b48d-67c7ce43e04d",
+   "why": "violence",
+   "note": "poaching/illegal trafficking focus",
+   "pass": 1
+  },
+  {
+   "id": "6a9a1878-928d-48e5-8781-77c38c0c5d72",
+   "why": "may_change",
+   "note": "current species count grows with new games",
+   "pass": 1
+  },
+  {
+   "id": "a10f5ad4-30da-41ba-a4ce-b50756b534b7",
+   "why": "violence",
+   "note": "answer is death",
+   "pass": 1
+  },
+  {
+   "id": "886f29f3-14d1-41c1-b7df-8362fd663428",
+   "why": "dup_set",
+   "note": "same as a74e3338 (Pocket Monsters)",
+   "pass": 1
+  },
+  {
+   "id": "3d7b3f4e-109b-4ec9-915d-352db8973795",
+   "why": "dup_live",
+   "note": "live: Tajiri insect collecting",
+   "pass": 1
+  },
+  {
+   "id": "91bfbf3e-5c5f-43cb-801b-53e115d2487d",
+   "why": "dup_set",
+   "note": "same as ef823aa7",
+   "pass": 1
+  },
+  {
+   "id": "93a3f161-e8ca-4f94-86f0-32e2a88e4016",
+   "why": "dup_live",
+   "note": "live: Tajiri insect collecting",
+   "pass": 1
+  },
+  {
+   "id": "3a709071-315d-4b75-ad89-99a27e7b2cc8",
+   "why": "fact_doubt",
+   "note": "explanation wrong: Pikachu refused to evolve, not Ash; also cliche",
+   "pass": 1
+  },
+  {
+   "id": "7ba65e6b-0188-47b3-9ab8-a0604d7888d1",
+   "why": "spoiler",
+   "note": "explanation reveals secret final boss Red",
+   "pass": 1
+  },
+  {
+   "id": "cd24bca7-0247-41db-bc9b-ba9ecc4eff12",
+   "why": "dup_set",
+   "note": "same as 89e0d8be",
+   "pass": 1
+  },
+  {
+   "id": "65a7caf5-67b5-4fdb-9de5-a26e8225ec37",
+   "why": "spoiler",
+   "note": "who wins the anime final",
+   "pass": 1
+  },
+  {
+   "id": "bd0aa56b-63b0-415d-933c-1c49de717587",
+   "why": "spoiler",
+   "note": "reveals Giovanni as gym leader (secret identity)",
+   "pass": 1
+  },
+  {
+   "id": "d7f58d3f-0f40-4777-9bee-31d85f605e08",
+   "why": "dup_set",
+   "note": "same Silph Co. Master Ball fact as 94fb4b99",
+   "pass": 1
+  },
+  {
+   "id": "3d29cb1c-79bf-46a3-b998-0e28fa82b3b0",
+   "why": "spoiler",
+   "note": "secret identity of Team Rocket boss",
+   "pass": 1
+  },
+  {
+   "id": "0152dad3-8492-49f6-bdf3-8634a77e4ee9",
+   "why": "spoiler",
+   "note": "reveals rival as Champion twist",
+   "pass": 1
+  },
+  {
+   "id": "3bdaf398-276a-40cb-b7c6-069020e8564a",
+   "why": "dup_live",
+   "note": "live: Ryan Reynolds voiced Detective Pikachu",
+   "pass": 1
+  },
+  {
+   "id": "42195f7a-aa67-48c0-9f56-875b54b46fef",
+   "why": "spoiler",
+   "note": "film climax/ending",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "a7b85938-fe83-4805-a11f-4aa3381db879",
+   "field": "explanation",
+   "new": "Свято Pikachu Outbreak у Йокогамі з 2014 року збирає натовпи: вулицями міста маршують і танцюють тисячі костюмованих Пікачу.",
+   "why": "Yokohama Pikachu Outbreak parade confirmed (6th edition in 2019, so started 2014), but the source does not support the claim about Pikachus sailing into the port; remove it."
+  },
+  {
+   "id": "26fb4eac-81c0-497f-8d8e-93e50491dcd5",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Yellow",
+   "why": "Факт вірний (Пікачу йде за гравцем у Yellow), але source_url на Bulbapedia ймовірно неіснуючий; потрібне надійне джерело."
+  },
+  {
+   "id": "26fb4eac-81c0-497f-8d8e-93e50491dcd5",
+   "field": "source_excerpt",
+   "new": "Pikachu follows the player character around",
+   "why": "Факт вірний (Пікачу йде за гравцем у Yellow), але source_url на Bulbapedia ймовірно неіснуючий; потрібне надійне джерело."
+  },
+  {
+   "id": "e74e5d08-ebb6-4888-84fe-2b8ed4b4af9c",
+   "field": "explanation",
+   "new": "Еш схопив її велосипед, рятуючись від зграї птахів, і велосипед зламався від удару блискавки Пікачу. Місті пішла слідом за Ешем, поки він не відшкодує збиток.",
+   "why": "Bike premise is right (destroyed in episode 2, Misty follows Ash until he pays). But the explanation says she got a new bike when their paths parted. Sources say her bike was repaired by Nurse Joy at the end, not replaced, so that claim is wrong and I removed it."
+  }
+ ]
+}

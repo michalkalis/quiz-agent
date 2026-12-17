@@ -1,0 +1,149 @@
+{
+ "keep": [
+  "47c74405-f3c8-4c56-b36d-89eb61f6887c",
+  "f1643b12-f167-4c3b-bc33-b8735a5e3304",
+  "070be924-fdab-4ce8-a6d5-1c4095b1ab71",
+  "3416de8b-3f89-4958-a3a5-4a0b387b29f3",
+  "c5ef5996-15fb-4452-8270-e51dde725936",
+  "10b90467-996a-450c-bbf9-96bb5e169356",
+  "7e704e06-6d8f-4f0c-9dbb-c66dc64e5b44",
+  "c4403eca-6c59-418e-a3fc-5e245e32e810",
+  "2f9a3573-e6cf-49a6-bc6a-ff32e0041037",
+  "e7084d8c-9258-4556-a86d-ff2b52c134ce",
+  "6fdb726d-02d9-4f17-a216-8e59c32ca5d9",
+  "a594a072-6f81-42d9-99b3-f34395f8fff9",
+  "229a890c-747a-473a-9bb0-94184c2b8d14",
+  "81204bce-8266-484e-aef7-d01cbbe81bca",
+  "5d1d2f6a-6284-4790-a877-58c6441ed4f8",
+  "6bcde103-7116-4f0a-afd7-3dfbc42129d0",
+  "f6b2a673-9a20-47f5-8671-12a6b534d659",
+  "a662b704-d920-42bc-b872-9df58dbc6901",
+  "0327dba3-e0ca-4712-a048-b35eee77110c",
+  "23afde73-274a-4860-bf11-3cc22d82831c",
+  "62d766a8-c6f8-4a55-802d-d92bc481722a",
+  "d9dfb156-2e3d-4136-9329-a7881f917fc4",
+  "d9ff2232-260e-4e6b-b148-043f8e609ad9",
+  "252353ce-7343-4535-b151-b6682317b7bf",
+  "489fe50b-f7e8-4b72-9d0d-a33bd53db272",
+  "a8ff5ef0-0916-47a7-a076-232c39a9b7fd",
+  "208b1d3e-cc31-4560-bfb0-aab27a4b9765",
+  "d7af4b73-8f8a-48a9-9fc6-3fc0c44d50c7",
+  "29966eba-e734-440a-8477-15bc5ea043be",
+  "10b6791d-2b2c-4aad-a77b-2772e152ebd4",
+  "d12788a4-3696-40f3-8cce-bb01500f7d22",
+  "fde4541c-6baa-497b-8992-560c7c71d002",
+  "615b89d7-1fd7-4eac-b3de-f33487037d5f",
+  "4d1aa9b4-885c-4ead-a2e5-b506358a7806",
+  "8be7a1d0-a63d-4bb1-9ef3-64c882404f36",
+  "8a51a0c8-b12c-4c6e-8a5a-b05045366730",
+  "e2b86a00-8ddc-4c7c-8cc4-79e3df0460c7",
+  "ce1e7c37-4605-41e7-b846-faf3d9f7a848",
+  "56600bd4-a715-44ea-919a-91ecd3757023"
+ ],
+ "drop": [
+  {
+   "id": "b4692af2-ba55-421e-a4e9-7ec8c4e2eaff",
+   "why": "dup_set",
+   "note": "Same Chiron pupils as f1643b12; explanation names Achilles",
+   "pass": 1
+  },
+  {
+   "id": "15585e85-f53b-45fb-be4b-71ea0a2f5905",
+   "why": "dup_set",
+   "note": "Identical to 62d766a8, which has the better alternative answers",
+   "pass": 1
+  },
+  {
+   "id": "21fc1918-8efe-4df4-8a45-e5e8d315456c",
+   "why": "dup_set",
+   "note": "Delphi = Apollo is already covered by the kept Pythia row; explanation repeats the Dodona oak from 6fdb726d",
+   "pass": 1
+  },
+  {
+   "id": "e12b061d-d5fc-4945-9e68-2da347558077",
+   "why": "dup_set",
+   "note": "Same Dodona oak fact as 6fdb726d",
+   "pass": 1
+  },
+  {
+   "id": "594d0a45-2b66-4293-bd8f-3540400931dd",
+   "why": "dup_set",
+   "note": "Kept row on Vergil and the Laocoon warning makes him a Trojan priest; same explanation",
+   "pass": 1
+  },
+  {
+   "id": "4439f953-8a2b-4310-ba20-22c78b96d34b",
+   "why": "dup_set",
+   "note": "Kept row already asks about Echo, who could only repeat words",
+   "pass": 1
+  },
+  {
+   "id": "d27ad83c-5063-4ea0-9a27-d620a2fc6284",
+   "why": "dup_set",
+   "note": "Kept row: Atlas holds the sky",
+   "pass": 1
+  },
+  {
+   "id": "1b83ad38-efa6-44bc-b586-64d61466b591",
+   "why": "dup_set",
+   "note": "Overlaps 489fe50b (helium named after Helios, the Sun)",
+   "pass": 1
+  },
+  {
+   "id": "db95ae87-a05f-489f-8fe0-6fc22fd983f1",
+   "why": "tone",
+   "note": "Prometheus stealing fire is a well-known cliché",
+   "pass": 1
+  },
+  {
+   "id": "e6009335-ce48-4200-932c-f5b5d75f6f2c",
+   "why": "dup_set",
+   "note": "Same answer as 0327dba3 (Nike), and the plainer of the two",
+   "pass": 1
+  },
+  {
+   "id": "63fd1c14-50a0-4ff1-9308-9bf3b20e350f",
+   "why": "dup_set",
+   "note": "Kept row: owl on the Greek 1 euro coin",
+   "pass": 1
+  },
+  {
+   "id": "245f347e-7eaf-4071-b75d-b7121ea4f217",
+   "why": "dup_set",
+   "note": "Kept row: Colchis is in Georgia",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "208b1d3e-cc31-4560-bfb0-aab27a4b9765",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Aegis",
+   "why": "Fakt platí; zdrojová URL má divnú doménu www.wikipedia.org, správna je en.wikipedia.org."
+  },
+  {
+   "id": "ce1e7c37-4605-41e7-b846-faf3d9f7a848",
+   "field": "explanation",
+   "new": "Hermova palica caduceus patrí poslom a obchodníkom, lekárstvo má Asklépiovu palicu len s jedným hadom. Zámenu rozšírilo začiatkom 20. storočia americké armádne zdravotnícke zbory, ktoré caduceus prijali v roku 1902.",
+   "why": "Answer Hermes is right. The explanation's '19. storočí' is wrong: the US Army Medical Corps adopted the caduceus in 1902 (20th century). The source_url also has a malformed host."
+  },
+  {
+   "id": "ce1e7c37-4605-41e7-b846-faf3d9f7a848",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Caduceus",
+   "why": "Answer Hermes is right. The explanation's '19. storočí' is wrong: the US Army Medical Corps adopted the caduceus in 1902 (20th century). The source_url also has a malformed host."
+  },
+  {
+   "id": "56600bd4-a715-44ea-919a-91ecd3757023",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Primum_non_nocere",
+   "why": "Correct: the exact phrase is not in the oath; the nearest wording is in Epidemics and the Latin phrase is much later. The Harvard URL redirects to another domain, so Wikipedia is the better source."
+  },
+  {
+   "id": "56600bd4-a715-44ea-919a-91ecd3757023",
+   "field": "source_excerpt",
+   "new": "Early versions of the oath include a promise to abstain from doing harm, but do not include the precise phrase.",
+   "why": "Correct: the exact phrase is not in the oath; the nearest wording is in Epidemics and the Latin phrase is much later. The Harvard URL redirects to another domain, so Wikipedia is the better source."
+  }
+ ]
+}

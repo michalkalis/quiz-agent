@@ -1,0 +1,42 @@
+{
+ "keep": [
+  "a4522729-b35f-4f6d-a414-1d636dfd1374",
+  "4fbf5659-db55-4137-9ff4-c15dc01caa84",
+  "47fb73f5-0a43-4ea0-a4f3-7c1d8fc9f343",
+  "9aa3733a-924e-48af-b384-0fae90272ffa",
+  "ec7400ed-fd0b-4bfd-9ee7-1a7d14132bcd",
+  "a6d37dfc-dda1-4536-9590-f04e506c8739",
+  "ea0700f5-be56-423f-bcdd-a180687a5175",
+  "3bc70154-cb17-4968-b115-d1de6c28851c",
+  "0287f07e-91ac-4cc8-b617-534a37022403",
+  "4038dd25-4748-489f-b068-f0662184f180",
+  "6d27df65-9b4a-468b-ac04-d923ea862eca",
+  "0ae5c9d0-1e6f-4ea1-977a-e70827d766bc",
+  "9c5c27df-7f19-4a9c-a708-a85a7738de2f",
+  "649e304c-fa9c-4933-9d0e-073a33a2417c",
+  "817436c2-c82f-425a-a409-ccf6be6edcfc",
+  "83560070-c2ab-4c77-a7ba-e15130bf1037"
+ ],
+ "drop": [
+  {
+   "id": "80717fa9-006a-4ecb-acad-0d39337adb37",
+   "why": "off_category",
+   "note": "Greek myth birth order, not science; Artemis programme is only mentioned in the explanation",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "83560070-c2ab-4c77-a7ba-e15130bf1037",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Starship_flight_test_5",
+   "why": "Fakt platí: booster byl zachycen rameny věže při letu 5 v říjnu 2024. Zdroj space.com vrací 403, proto jiný zdroj."
+  },
+  {
+   "id": "83560070-c2ab-4c77-a7ba-e15130bf1037",
+   "field": "source_excerpt",
+   "new": "The arms then closed around the booster before the engines shut down.",
+   "why": "Fakt platí: booster byl zachycen rameny věže při letu 5 v říjnu 2024. Zdroj space.com vrací 403, proto jiný zdroj."
+  }
+ ]
+}

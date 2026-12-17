@@ -1,0 +1,175 @@
+{
+ "keep": [
+  "3beeb87b-abaa-40f6-9efa-1e9f8ef83bc5",
+  "aa851153-1a2e-497d-9697-541fd92ed9e3",
+  "ed955ead-156a-4847-b011-fe7a2d1bba46",
+  "67138dc0-6d8a-4a0f-941e-97111b439863",
+  "7d762e18-9c4f-48ea-8bf1-9075afefb46e",
+  "d05687d7-2e52-4209-b3a4-59935f423bed",
+  "3853cf6b-671b-4a92-9c94-93de176ff974",
+  "6ab09adc-2297-44c0-a2ba-fcabc268750d",
+  "825d249f-caa7-4c08-bd16-04b11e670aae",
+  "efc66e34-a822-4d65-be9c-75697ad53342",
+  "c606c6a9-4454-4055-81ba-303f62623239",
+  "5737eaf6-6426-496e-b7ef-15b4f09e7bf8",
+  "2a942375-d605-416d-b83b-d8529a18d77e",
+  "9d58143a-4265-4499-859c-1e7319e8bd23",
+  "148bf292-663e-4832-b517-c57aa28eea84",
+  "89e9dee5-238a-47b3-a158-66d5a7af4440",
+  "1227d7e3-22cf-434f-aa93-380d286ac2b7",
+  "3edffb9e-e7bf-43f3-8342-58d7b5818de2",
+  "b13f1e4b-ce42-4904-9ee1-41994f8cc8fd",
+  "af76d501-5ae1-45b4-8d8c-d82377ccf8ab",
+  "2d98a329-b378-4cfa-af32-d0b5685c1e4e",
+  "6fa3abde-270a-4085-897d-5ff440d67d8d",
+  "ca41050a-6b2f-4e1a-ad11-ae3f7c059d30",
+  "54ece9a8-9bfe-4ca2-858c-a8ccc0710370",
+  "fd6cc67d-c8bb-4110-aa63-02a8700e0f3b",
+  "5b90f0b0-fe67-44d0-8f64-9344b90db968",
+  "e9fdc513-9cd2-4e2e-82f6-ec4c908e3d8b",
+  "9f65d1d1-682e-46eb-8643-528892a0b22d",
+  "5bf798cc-ec56-4194-9bf1-6e94cf195e2b",
+  "1fb3a041-0c52-4fd6-89cf-ca72258c4bad",
+  "9059477f-2a41-477b-a3c8-2c523dbad811",
+  "577e8675-cdce-4054-94ee-951cb832322d",
+  "e414ffe4-07ac-4646-99ae-5f3d27896ad5",
+  "6d9defb7-0658-4745-84cf-d68df3d73a1f",
+  "2078eae2-650e-454e-b0cb-fb9aeb75a609",
+  "9941f042-f558-483f-b286-d4a5c092698a",
+  "69bc02aa-0c9a-421d-8ff6-6cf2e32d8220",
+  "f33cc08c-04e7-4a4e-88ae-d27b63e22981",
+  "b80bfd59-6df6-4df0-af24-48aad28453f6",
+  "cd5147e4-496e-4616-8b23-ee5407234d7e",
+  "dfe5bf8c-5a07-45a0-a75e-40cfcf31baaa",
+  "38501867-9c8e-4b1a-86fe-1a7abd257e19",
+  "cfe0a83c-8d82-4f74-8700-5aee92cafb64",
+  "6af96b26-9316-445d-8ae9-43cc5a3642e1",
+  "78874251-f373-42e2-af01-6e2af4a03c56",
+  "f6c9b14f-4111-4d42-b0a0-1405d39cbaf4",
+  "e2de4700-9806-463b-a178-faf2ae86943d",
+  "c9097a04-9deb-4097-8930-b28d4492fd7f",
+  "ead9df7f-d2df-4198-a20f-d8a9ee3279f9",
+  "1813f650-9631-4825-b072-8af2b5658f38",
+  "9d357bf4-82b7-49e1-95d8-d948151448e6",
+  "f7c499e3-c2be-4760-8956-cab9f7030087",
+  "65b7590a-031e-40bd-bc32-b3a2e4ca0b94",
+  "8c571b31-f4bf-4ab5-a94e-2f823655311b",
+  "acacd4c4-b44e-4845-95d2-7627bb9b4c69",
+  "ee0e764c-3839-4129-b00d-1e15e84dabe4",
+  "9825eec3-b39a-49a6-a240-e84b8b369349",
+  "f6beb935-41c6-4f43-ba58-1d274ce056ae",
+  "0bf5b4a3-e888-4f83-bf1d-4735b2a5f4d3"
+ ],
+ "drop": [
+  {
+   "id": "78e353f5-4f87-4bba-9a81-09e6a0c9f722",
+   "why": "not_voice",
+   "note": "the answer is a long explanation phrase",
+   "pass": 1
+  },
+  {
+   "id": "86fbeb5c-09d7-40b0-a1c3-5cc9f1c2336b",
+   "why": "dup_live",
+   "note": "LIVE kutia question already names wheat as an ingredient",
+   "pass": 1
+  },
+  {
+   "id": "81da24a9-6557-4dff-9f4c-95397f4c4b66",
+   "why": "dup_set",
+   "note": "same gazpacho/tomato fact as c606c6a9",
+   "pass": 1
+  },
+  {
+   "id": "19342153-e71e-4e42-8bfa-82c9380d7bab",
+   "why": "dup_live",
+   "note": "LIVE: Lesya Ukrainka on the 200 hryvnia note",
+   "pass": 1
+  },
+  {
+   "id": "b3cf7e42-dd3c-474b-8121-5fafd439acd6",
+   "why": "dup_set",
+   "note": "same marigold origin as ca41050a; that one has the shorter answer",
+   "pass": 1
+  },
+  {
+   "id": "e88a0b50-873d-4ca5-b6da-f3ee82b3cb8d",
+   "why": "dup_live",
+   "note": "LIVE: sesame halva in the Middle East",
+   "pass": 1
+  },
+  {
+   "id": "3b8174e3-a72e-4ca5-9084-f4c6ea60022e",
+   "why": "tone",
+   "note": "grammar error in the explanation: 'Один склянки сік'",
+   "pass": 1
+  },
+  {
+   "id": "8af8492b-e686-4b03-8628-bbc3a663c894",
+   "why": "dup_live",
+   "note": "LIVE: pearl barley is made from barley",
+   "pass": 1
+  },
+  {
+   "id": "fe9eb043-f056-467f-b792-bf0111c2651e",
+   "why": "dup_live",
+   "note": "LIVE: wasabi is replaced with horseradish",
+   "pass": 1
+  },
+  {
+   "id": "3b558c3f-3c3e-407f-b36f-a49113c0c618",
+   "why": "dup_live",
+   "note": "LIVE: Hawaiian pizza comes from Canada",
+   "pass": 1
+  },
+  {
+   "id": "6cc08665-9137-41af-9a8d-6af40ae7ec8a",
+   "why": "not_voice",
+   "note": "the answer is a long phrase",
+   "pass": 1
+  },
+  {
+   "id": "285d7afc-ec7b-404b-bf59-b66f261f5368",
+   "why": "dup_live",
+   "note": "LIVE: the potato comes from South America",
+   "pass": 1
+  },
+  {
+   "id": "15c46ac9-e9f9-47fb-91b1-1a753e5e44b8",
+   "why": "verify_drop",
+   "note": "Неоднозначно: гасіння соди оцтом у ложці — поширена й прийнятна практика, джерело не порівнює два способи. Питання спірне.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "aa851153-1a2e-497d-9697-541fd92ed9e3",
+   "field": "correct_answer",
+   "new": "пероги",
+   "why": "Fact right (pierogi, pierogi ruskie), but «пєроґі» is an unusual spelling; the usual Ukrainian form is «пероги». «пироги» as an alternative is ambiguous (Ukrainian pies), so remove it."
+  },
+  {
+   "id": "aa851153-1a2e-497d-9697-541fd92ed9e3",
+   "field": "alternative_answers",
+   "new": [
+    "пєроґі",
+    "пероґі",
+    "пєроги",
+    "pierogi",
+    "пірогі"
+   ],
+   "why": "Fact right (pierogi, pierogi ruskie), but «пєроґі» is an unusual spelling; the usual Ukrainian form is «пероги». «пироги» as an alternative is ambiguous (Ukrainian pies), so remove it."
+  },
+  {
+   "id": "b13f1e4b-ce42-4904-9ee1-41994f8cc8fd",
+   "field": "explanation",
+   "new": "Защічні мішки хом'яка розтягуються аж до плечей, тож він може за раз перенести чимало зерна. Від назви цієї тварини німці навіть утворили дієслово hamstern, тобто запасатися про чорний день.",
+   "why": "Відповідь вірна, але твердження «майже свою вагу» перебільшене й непідтверджене."
+  },
+  {
+   "id": "ca41050a-6b2f-4e1a-ad11-ae3f7c059d30",
+   "field": "explanation",
+   "new": "Чорнобривці (тагетес) родом із Мексики й Центральної Америки, де ацтеки вирощували їх і для обрядів, і як ліки. До Європи їх привезли іспанці в XVI столітті, а в Мексиці їх і досі називають cempasúchil і прикрашають ними вівтарі на День мертвих.",
+   "why": "Відповідь Мексика вірна; в поясненні слово cempasúchil написане з кириличною «с»."
+  }
+ ]
+}

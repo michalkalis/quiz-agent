@@ -1,0 +1,43 @@
+{
+ "keep": [
+  "36337def-957a-4cc7-a4cf-ce854b2f204d",
+  "976c1ab5-2eca-4d42-8598-c8d64492ce0f",
+  "98cd67aa-ceef-4c8a-a942-eda5b74a1c30",
+  "fcd913d8-69dd-4c0e-aca6-9d3da9d837c1",
+  "3a307acd-cc37-4378-a9e2-0697d30ebed0",
+  "e22415ae-2332-4686-8542-6ba685485fa2",
+  "5c80546c-4469-4d41-9945-022a85c02a2c",
+  "deb8b874-19e7-4296-8677-2a7ad2bbfdea",
+  "d0b92c73-edde-490c-87a9-9349ced21de6",
+  "8bf0db5c-f7b5-4063-a0de-672a61b23ac8",
+  "7950c499-4667-4a4b-8ddc-e237195a7745",
+  "47cdf9be-c9a7-4cd9-9368-6e59b93a1c93",
+  "3b207576-5706-4dcc-ac0b-97395018906c",
+  "3a973277-b7bf-4686-9cdc-b1d0c7bb7ec3",
+  "76fc7349-d367-4479-8e8a-90353c7a6c37",
+  "62d645f1-c3b3-42fa-9654-36375c5277b7",
+  "36d24477-3bcc-45b7-be44-ceb2dc22e2b3",
+  "8e79e744-60cd-4323-a3e6-18613a66f2c7"
+ ],
+ "drop": [],
+ "fix": [
+  {
+   "id": "7950c499-4667-4a4b-8ddc-e237195a7745",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Lunar_distance",
+   "why": "The fact is correct (3.8 cm per year). The source URL uses a wrong domain (wikipedia.com), so it needs the .org domain."
+  },
+  {
+   "id": "36d24477-3bcc-45b7-be44-ceb2dc22e2b3",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Falcon_9",
+   "why": "The fact is right: Falcon 9 boosters land on drone ships at sea, and the booster record is now 37 flights, so 'over twenty' holds. The source_url uses the odd domain en.wikipedia.com, so it is replaced with the Falcon 9 article on en.wikipedia.org."
+  },
+  {
+   "id": "36d24477-3bcc-45b7-be44-ceb2dc22e2b3",
+   "field": "source_excerpt",
+   "new": "first successful drone ship landing was in April 2016",
+   "why": "The fact is right: Falcon 9 boosters land on drone ships at sea, and the booster record is now 37 flights, so 'over twenty' holds. The source_url uses the odd domain en.wikipedia.com, so it is replaced with the Falcon 9 article on en.wikipedia.org."
+  }
+ ]
+}

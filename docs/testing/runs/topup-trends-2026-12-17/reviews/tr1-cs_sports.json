@@ -1,0 +1,15 @@
+{
+ "keep": [
+  "c2a00400-ae0d-46c4-b1fb-8b77bd98e310",
+  "d61bbe3d-6cad-4e57-881f-4ddc03614b04"
+ ],
+ "drop": [
+  {
+   "id": "6071f25a-16dd-4bfb-9d9f-9b391a59e2c5",
+   "why": "dup_live",
+   "note": "Live row already covers her golds in snowboard PGS and super-G at PyeongChang; the answer is also a two-part list",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

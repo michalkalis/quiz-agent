@@ -1,0 +1,131 @@
+{
+ "keep": [
+  "00a8c867-c86d-49a9-842d-54e45a686ac4",
+  "84526a4a-ef9e-4f25-944c-1f80fd780e00",
+  "64723ad2-00c7-43be-84f7-1ce36ad81270",
+  "0b7bc1df-ad2f-40f6-a6ec-c490fd95a47b",
+  "86c10500-099f-4c3d-b454-93e67ff55abb",
+  "353c2477-6cbe-4f7c-af80-6f7993981cb5",
+  "aeb5c11c-b8e2-4575-a678-6d1e1c4c1866",
+  "29560fb4-3b8d-48e8-9518-bd40b7ee9084",
+  "808f12db-d8ab-4333-a09d-360d2759eea3",
+  "f50a4284-7759-4711-861a-bcbc937751a6",
+  "51312bc7-705e-489e-9326-90e4ccb21055",
+  "6f520cb8-e0d0-450f-a1c3-79ba81917985"
+ ],
+ "drop": [
+  {
+   "id": "6f3e576a-f1e7-4ec6-a546-4d8775ca5ac5",
+   "why": "dup_set",
+   "note": "Те саме, що 00a8c867. Пояснення про щавель повторює живе питання про зелений борщ",
+   "pass": 1
+  },
+  {
+   "id": "c451773a-9839-4dbb-b81a-76490fdf715a",
+   "why": "dup_live",
+   "note": "Живе питання про голубці й морозилку вже каже про капустяне листя і про ошпарювання окропом",
+   "pass": 1
+  },
+  {
+   "id": "a4315756-fbf2-4bc1-9dac-ae24faaa2def",
+   "why": "dup_live",
+   "note": "Живе: «Із чого варять узвар?»",
+   "pass": 1
+  },
+  {
+   "id": "6f96d577-672c-4ad5-9360-27a150480037",
+   "why": "dup_live",
+   "note": "Живе: «Із якої країни родом хачапурі?»",
+   "pass": 1
+  },
+  {
+   "id": "70857ade-0c10-4aee-8d5b-25139fa5571d",
+   "why": "dup_live",
+   "note": "Живе: «На чому росте ананас?»",
+   "pass": 1
+  },
+  {
+   "id": "61ed77f0-53b5-48ef-b16d-fa498d8ffc57",
+   "why": "dup_set",
+   "note": "Те саме, що вже залишене питання про шоколадку, яка розтанула біля радара",
+   "pass": 1
+  },
+  {
+   "id": "a62c8ab0-a19f-48b7-9710-1efe080545c9",
+   "why": "dup_live",
+   "note": "Живе питання про забуті яєчні білки вже дає відповідь (безе). Пояснення ще й повторює залишене питання про кеш'ю",
+   "pass": 1
+  },
+  {
+   "id": "0094a540-427c-47d5-986b-33dca716ba22",
+   "why": "dup_live",
+   "note": "Живе: те саме питання про знак «Стоп»",
+   "pass": 1
+  },
+  {
+   "id": "a79c676b-850c-4e5c-94c2-ca6a6379a930",
+   "why": "dup_live",
+   "note": "Живе: те саме питання про купюру 200 гривень",
+   "pass": 1
+  },
+  {
+   "id": "fa65646d-08ad-49cd-a5db-a418e4bb2000",
+   "why": "dup_live",
+   "note": "Живе питання про мак у куті вже називає пшеницю",
+   "pass": 1
+  },
+  {
+   "id": "f60d5b77-ec03-4c7f-8afd-f1800508ba6f",
+   "why": "tone",
+   "note": "Банальність, яку знає кожен",
+   "pass": 1
+  },
+  {
+   "id": "8c97b756-bd18-487b-94b4-0da3b9473cff",
+   "why": "dup_live",
+   "note": "Живе: «З якого фрукта роблять родзинки?»",
+   "pass": 1
+  },
+  {
+   "id": "db02ce0f-361c-4dc7-82ad-e003f6997feb",
+   "why": "dup_live",
+   "note": "Живе: «З яких бобів роблять шоколад?»",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "353c2477-6cbe-4f7c-af80-6f7993981cb5",
+   "field": "source_url",
+   "new": "https://uk.wikipedia.org/wiki/Друшляк",
+   "why": "The fact is right. The source is a shop page, and uk.wikipedia confirms the etymology (German Durchschlag via Polish) and use for pasta. I also removed the Russian-style 'дуршлаг' and the vague 'сито' from the alternatives."
+  },
+  {
+   "id": "353c2477-6cbe-4f7c-af80-6f7993981cb5",
+   "field": "source_excerpt",
+   "new": "при відварюванні чи промиванні макаронних виробів",
+   "why": "The fact is right. The source is a shop page, and uk.wikipedia confirms the etymology (German Durchschlag via Polish) and use for pasta. I also removed the Russian-style 'дуршлаг' and the vague 'сито' from the alternatives."
+  },
+  {
+   "id": "353c2477-6cbe-4f7c-af80-6f7993981cb5",
+   "field": "alternative_answers",
+   "new": [
+    "у друшляку",
+    "друшляк"
+   ],
+   "why": "The fact is right. The source is a shop page, and uk.wikipedia confirms the etymology (German Durchschlag via Polish) and use for pasta. I also removed the Russian-style 'дуршлаг' and the vague 'сито' from the alternatives."
+  },
+  {
+   "id": "aeb5c11c-b8e2-4575-a678-6d1e1c4c1866",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Makohin",
+   "why": "The fact is right (makohin is a pestle used in a makitra). The source is a Wikipedia mirror, so I replaced it with en.wikipedia."
+  },
+  {
+   "id": "aeb5c11c-b8e2-4575-a678-6d1e1c4c1866",
+   "field": "source_excerpt",
+   "new": "a wooden club-shaped pestle used to crush and grind poppy seeds, flax seeds, millet, salt etc. in a makitra",
+   "why": "The fact is right (makohin is a pestle used in a makitra). The source is a Wikipedia mirror, so I replaced it with en.wikipedia."
+  }
+ ]
+}

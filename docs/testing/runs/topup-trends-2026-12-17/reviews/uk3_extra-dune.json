@@ -1,0 +1,282 @@
+{
+ "keep": [
+  "74a8d336-a9c0-4779-bfc0-fe8b43896e3a",
+  "869e9e10-33a9-482b-aebc-8c479ef78d53",
+  "5a6166e3-d692-4b34-8f40-ddfe94a0c33b",
+  "ee08cd32-c7b9-40d6-aa36-b16277224646",
+  "2fa80c90-d429-47c0-af16-e90a82552ba9",
+  "1c0c5865-04c8-4612-a590-0f6e5ea91844",
+  "76fbed74-c707-4f0d-b8a9-148535b0f082",
+  "fe4a018c-084b-46e6-82d1-4b9583ea9d10",
+  "e46da062-2343-41d9-83aa-7ec414f8812c",
+  "5039556a-843b-457f-87f3-5cce3cf0a43c",
+  "7bdeac86-97fe-4d6e-99cf-3c967e2955a9",
+  "5cea2cec-e15e-4ecd-916b-c6a52991455d",
+  "16758b8a-17cc-4605-9484-dc0cce45654e",
+  "2f086a43-b8bf-4169-8a4d-43c8445b3c9c",
+  "96cf4cc5-cdfb-4013-9ee7-359f4cc1e50d",
+  "61b00be8-f4c1-46e9-ad59-0ef8cf5ba996",
+  "2b864aec-5252-4d44-b842-3fb2cc5fc024",
+  "fa88fbd4-7469-4571-9bf6-ed7df397a42e",
+  "a2162c74-b844-47e9-bf56-566174a156b8",
+  "5d6dca54-fcf1-4a1d-8bb7-44044c8d327d",
+  "c57eb4e7-888e-4e52-b7ee-e08138d22029",
+  "69b3f34f-b6f3-4f11-8804-ca0a2b486df3",
+  "9f8a1667-ebbd-454a-a2ca-21a2f80f45ec"
+ ],
+ "drop": [
+  {
+   "id": "7413a92d-2b86-437b-9edd-86a5a18825a7",
+   "why": "dup_live",
+   "note": "Chilton and its auto repair manuals are already live",
+   "pass": 1
+  },
+  {
+   "id": "ac486029-a718-4168-ac5b-297e245d7ac2",
+   "why": "dup_set",
+   "note": "Same fact as 74a8d336",
+   "pass": 1
+  },
+  {
+   "id": "73a07b31-e1a5-414f-bfa8-0f02f7a632d5",
+   "why": "dup_live",
+   "note": "Live already asks about the grass on the dunes; the answer is also a long phrase",
+   "pass": 1
+  },
+  {
+   "id": "69d659c9-6766-48f9-bf48-8bfd5a33e64a",
+   "why": "dup_live",
+   "note": "Sting is already live",
+   "pass": 1
+  },
+  {
+   "id": "dd1b06c9-9e0a-4922-8baa-aa2235d3c808",
+   "why": "tone",
+   "note": "The explanation says Dune came before Star Wars, which has the order backwards and reads as machine-written",
+   "pass": 1
+  },
+  {
+   "id": "d1768428-6d1f-4d9b-8b4b-75f6cbfaf67e",
+   "why": "dup_live",
+   "note": "Toto is already live",
+   "pass": 1
+  },
+  {
+   "id": "39f10129-c354-45ce-82d4-874481ca1344",
+   "why": "dup_live",
+   "note": "The 10,000 years fact is already live",
+   "pass": 1
+  },
+  {
+   "id": "ae393a8c-69d0-48cc-b1f2-c5c5b5e6d0df",
+   "why": "dup_live",
+   "note": "Norway is already live",
+   "pass": 1
+  },
+  {
+   "id": "5a567d29-2a71-4226-9d1d-ed97635a5ed8",
+   "why": "dup_live",
+   "note": "The dragonfly is already live",
+   "pass": 1
+  },
+  {
+   "id": "c02e6d5b-3657-4813-b3f8-587b154d5ced",
+   "why": "dup_live",
+   "note": "The infrared camera is already live",
+   "pass": 1
+  },
+  {
+   "id": "74afad41-48e0-4b9a-95be-ed48ef11e371",
+   "why": "dup_live",
+   "note": "Butler copying Skarsgård's voice is already live",
+   "pass": 1
+  },
+  {
+   "id": "b49926d4-4cb1-4f14-b02b-4d9296d17529",
+   "why": "dup_live",
+   "note": "Sweden is already live",
+   "pass": 1
+  },
+  {
+   "id": "5bae2b35-89f2-4fc4-92f4-24a98ee96b64",
+   "why": "dup_live",
+   "note": "Zendaya's screen time is already live",
+   "pass": 1
+  },
+  {
+   "id": "c2cffd1b-6c41-47c9-8d2a-a02d7547b913",
+   "why": "dup_live",
+   "note": "The bagpipe is already live",
+   "pass": 1
+  },
+  {
+   "id": "82f0117a-f7ea-401f-83b8-457609c17dfb",
+   "why": "dup_live",
+   "note": "Tenet is already live",
+   "pass": 1
+  },
+  {
+   "id": "640088db-312e-48c9-bb65-d49e4f081a18",
+   "why": "dup_live",
+   "note": "Canada is already live",
+   "pass": 1
+  },
+  {
+   "id": "508ad8f0-73a3-4bda-b66e-f0b6518049c3",
+   "why": "off_category",
+   "note": "About Blade Runner, not Dune; the title is also long to say",
+   "pass": 1
+  },
+  {
+   "id": "573e6e8a-e0a6-43a1-939f-d89788c9d031",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "52dcd0dc-a390-465a-a8a9-7e28c1671ddd",
+   "why": "dup_live",
+   "note": "Budapest is already live",
+   "pass": 1
+  },
+  {
+   "id": "196133fc-9330-4d59-bd45-0c72ec80a2c5",
+   "why": "dup_set",
+   "note": "Same fact as 74a8d336",
+   "pass": 1
+  },
+  {
+   "id": "bedc1f5b-00c4-4d35-be0e-4238a4a74173",
+   "why": "dup_live",
+   "note": "Chilton is already live",
+   "pass": 1
+  },
+  {
+   "id": "b4b2500b-47b9-4e3b-a3e1-ac7d6ea2ce1c",
+   "why": "dup_live",
+   "note": "Chilton is already live",
+   "pass": 1
+  },
+  {
+   "id": "3f91cca2-93f4-43ca-bf07-26136c1d6625",
+   "why": "tone",
+   "note": "The double negative in a true/false question is confusing by voice",
+   "pass": 1
+  },
+  {
+   "id": "c255964d-3829-4e61-85a7-8bed1105af03",
+   "why": "dup_live",
+   "note": "Live already asks that Brian is Frank Herbert's son",
+   "pass": 1
+  },
+  {
+   "id": "f49ad048-fcc7-42fe-aea9-a7e01f0f416f",
+   "why": "dup_live",
+   "note": "The grass is already live",
+   "pass": 1
+  },
+  {
+   "id": "74bc2953-c6da-4d41-87d5-f098f3234d99",
+   "why": "off_category",
+   "note": "About an actor in a 1962 film, not Dune",
+   "pass": 1
+  },
+  {
+   "id": "d160cb92-d574-45df-a9e6-b7c5f7f3787e",
+   "why": "off_category",
+   "note": "The question never mentions Dune",
+   "pass": 1
+  },
+  {
+   "id": "45069ca3-0eaa-422f-8d23-850e799f0f79",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "d592b113-c534-41b4-a0e8-dc0bc1be493d",
+   "why": "dup_live",
+   "note": "Same song and same answer as the live Iron Maiden row",
+   "pass": 1
+  },
+  {
+   "id": "2247e166-d855-4130-a998-2466600c3805",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "47e33c0a-2569-461e-aed4-66a8f0ae5ec2",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "28a7ba4d-a318-4d85-84d8-698ec5a304c2",
+   "why": "dup_live",
+   "note": "Anderson and Star Wars are already live",
+   "pass": 1
+  },
+  {
+   "id": "cca88f4f-254a-4836-af8d-7c536fd8384b",
+   "why": "dup_live",
+   "note": "Too close to the live row on the order of the books",
+   "pass": 1
+  },
+  {
+   "id": "57678d4e-bff8-4414-bc9a-e5a6e144fe9d",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "3740e696-4f79-4154-bbe0-9a003ca76405",
+   "why": "off_category",
+   "note": "About The Batman; the explanation also gets the order wrong (Batman was filmed before the Oscar)",
+   "pass": 1
+  },
+  {
+   "id": "4fef0d57-6f7c-4729-a9fc-86344a9d1216",
+   "why": "dup_live",
+   "note": "The whale is already live",
+   "pass": 1
+  },
+  {
+   "id": "41ddb7ae-4f0b-4dd3-ade8-1797d9c7c249",
+   "why": "dup_live",
+   "note": "The sand-coloured screens are already live",
+   "pass": 1
+  },
+  {
+   "id": "cf5ff28d-50ed-4cc8-8773-d4bb2e628867",
+   "why": "dup_live",
+   "note": "Norway is already live",
+   "pass": 1
+  },
+  {
+   "id": "6e933aa0-32e1-4054-bccb-a474bfdd4cde",
+   "why": "dup_live",
+   "note": "Infrared is already live",
+   "pass": 1
+  },
+  {
+   "id": "1bd7c7f1-3a36-4f47-9eb4-73a287d39a1a",
+   "why": "dup_live",
+   "note": "Vikings is already live",
+   "pass": 1
+  },
+  {
+   "id": "cd305eb4-5b6e-49d7-a10a-caf659c29aef",
+   "why": "off_category",
+   "note": "About The Sixth Sense, a film with a twist; dropped to be safe",
+   "pass": 1
+  },
+  {
+   "id": "60810f00-1bc9-4aa2-9b0a-7116f6102754",
+   "why": "dup_live",
+   "note": "Mark Strong is already live",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

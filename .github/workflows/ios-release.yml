@@ -47,6 +47,9 @@ jobs:
     name: Full iOS check
     if: ${{ !inputs.skip_checks }}
     uses: ./.github/workflows/ios-ci.yml
+    with:
+      # Founder 2026-12-17: the whole check before a build runs on our own Mac.
+      own_mac: true
 
   testflight:
     name: Build and upload to TestFlight

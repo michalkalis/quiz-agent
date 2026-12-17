@@ -35,8 +35,22 @@ on:
       - 'scripts/design_catalog/**'
       - '.github/workflows/ios-ci.yml'
   workflow_dispatch:
+    inputs:
+      own_mac:
+        description: 'Run every part on our own Mac (as before a TestFlight build)'
+        type: boolean
+        default: false
   # ios-release.yml calls this before it builds for TestFlight.
   workflow_call:
+    inputs:
+      # Founder 2026-12-17: before a TestFlight build the whole check runs on our
+      # own Mac. Hosted runners stopped the check of build 1.4 (99) four times
+      # (no runner, the time limit twice, lost connection) with no app failure.
+      # Builds are rare, so the Mac carries little extra load; pull requests keep
+      # unit tests and snapshots on GitHub.
+      own_mac:
+        type: boolean
+        default: false
 
 # Never run two checks of the same ref concurrently. github.workflow is the
 # caller's name under workflow_call, so a release check and a PR check of the
@@ -67,7 +81,7 @@ jobs:
     name: iOS ${{ matrix.name }}
     # xcode-27: GitHub's Xcode 27 image (public preview, runner-images#14404).
     # Switch to the GA macOS image once it ships Xcode 27.
-    runs-on: ${{ matrix.part == 'ui' && vars.IOS_UI_ON_GITHUB != 'true' && fromJSON('["self-hosted", "macOS", "trubbo-ui"]') || 'xcode-27' }}
+    runs-on: ${{ (inputs.own_mac || (matrix.part == 'ui' && vars.IOS_UI_ON_GITHUB != 'true')) && fromJSON('["self-hosted", "macOS", "trubbo-ui"]') || 'xcode-27' }}
     # Measured 2026-12-15 on one hosted runner: setup 4, build 7, simulator start
     # 7, then unit tests 19, snapshots 12, all UI tests 43 min; runner speed varies
     # by a factor of two, hence the headroom. The UI part gets more for the case
@@ -173,7 +187,10 @@ jobs:
           # On our own Mac the UI tests use the second phone of the fixed simulator
           # set, so they do not fight the agents' work on iPhone 18 Pro. The pixel
           # snapshots (hosted only) stay on the device they were recorded on.
-          DEVICE: ${{ runner.environment == 'github-hosted' && 'iPhone 18 Pro' || 'iPhone 17e' }}
+          # The snapshots always run on iPhone 18 Pro, the device their baselines
+          # were recorded on; on the Mac they hold the agents' lock for it.
+          DEVICE: ${{ (runner.environment == 'github-hosted' || matrix.part == 'snapshots') && 'iPhone 18 Pro' || 'iPhone 17e' }}
+          PART: ${{ matrix.part }}
           OWN_MAC: ${{ runner.environment != 'github-hosted' }}
         run: |
           set -o pipefail
@@ -185,12 +202,20 @@ jobs:
             # test run (an agent's) is still going.
             was_muted=$(osascript -e "output muted of (get volume settings)" || echo true)
             osascript -e "set volume output muted true" || true
-            restore_sound() {
+            sim_lock=""
+            clean_up() {
+              if [ -n "$sim_lock" ]; then rmdir "$sim_lock" || true; fi
               if [ "$was_muted" = "false" ] && ! pgrep -x xcodebuild > /dev/null; then
                 osascript -e "set volume output muted false" || true
               fi
             }
-            trap restore_sound EXIT
+            trap clean_up EXIT
+            # Pixel snapshots on the shared iPhone 18 Pro run one at a time: the
+            # agents take the same lock (never remove one this job does not hold).
+            if [ "$PART" = "snapshots" ]; then
+              until mkdir /tmp/trubbo-sim-18pro.lock 2> /dev/null; do sleep 20; done
+              sim_lock=/tmp/trubbo-sim-18pro.lock
+            fi
             # Kept between runs so only changed files compile; half the cores so
             # the Mac stays usable while a check builds.
             # English pinned: the audit baselines and text checks must not depend
@@ -269,7 +294,8 @@ jobs:
       # render) and uploaded: unpack the artifact over the repo root, look at the
       # images, commit them with the UI change.
       - name: Render new baselines for the failed snapshots
-        if: failure() && matrix.part == 'snapshots'
+        # Hosted only: the baselines come from the hosted render.
+        if: failure() && matrix.part == 'snapshots' && runner.environment == 'github-hosted'
         env:
           TESTS: ${{ matrix.tests }}
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
@@ -287,7 +313,7 @@ jobs:
           tar -czf "$RUNNER_TEMP/new-snapshots.tar.gz" -T "$RUNNER_TEMP/changed.txt"
 
       - name: Upload new baselines
-        if: failure() && matrix.part == 'snapshots'
+        if: failure() && matrix.part == 'snapshots' && runner.environment == 'github-hosted'
         uses: actions/upload-artifact@v7
         with:
           name: new-snapshots

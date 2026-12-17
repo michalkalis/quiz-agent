@@ -17,7 +17,7 @@ The founder cares about the product they test, not session output. When a sessio
 ## Build
 
 1. Write a JSON spec to the scratchpad. Format: docstring of `scripts/decision_page.py`.
-2. `uv run scripts/decision_page.py <spec.json>` — builds the page, puts the session name in the heading (read from the session file, never guessed) and opens it in the browser. Output: `docs/artifacts/decisions/<session>-<slug>.html` in the main checkout.
+2. `uv run scripts/decision_page.py <spec.json>` — builds the page, puts the short session label in the heading (the one the status line shows, e.g. `8a`; read from the session file, never guessed) and opens it in the browser. Output: `docs/artifacts/decisions/<session>-<slug>.html` in the main checkout.
 3. Chat reply: at most three lines — the outcome in one sentence, the absolute path to the page, and "paste the answers here". Do not repeat the page content in chat.
 4. Keep working on everything that does not depend on the answers.
 

@@ -1,0 +1,256 @@
+{
+ "keep": [
+  "2e70df53-805a-408d-a6b2-07b87f752017",
+  "30f656e9-91a1-451a-baa4-4a10ac70f715",
+  "0ed9ef9f-ef85-40fa-aabf-0def788da3ac",
+  "8f4d9e66-9b23-41f3-88c0-8ba3d5b2baa6",
+  "fd3e4365-7532-412b-bd64-e625501f4041",
+  "837ab9f8-25f5-4667-9035-5e16d74bee38",
+  "b9a501ef-b0ee-4b77-9e42-38b8d42a5490",
+  "af9a5b74-2bb8-4292-b985-94554321db3a",
+  "94d7fce5-ac92-4ca2-ae09-648aa9906530",
+  "94f42e24-a0af-4002-8460-8f37e6897313",
+  "6f318a43-0ff3-471c-a8f8-bed749b9ea5d",
+  "650158e0-722b-45da-b1bc-2417b34f5d12",
+  "fa7f841a-92ea-4bdb-b172-233b7013e29c",
+  "8cd0b649-18d9-49ac-bfef-d4fd2935d654",
+  "214ef62e-1156-4a1e-be61-2f4bb013f817",
+  "5e1672c6-67e7-48df-86e6-85884d2b4b10",
+  "6ccd7388-5e55-4a5b-9542-b935ea48e1f4",
+  "a678dc50-87df-485e-85b5-f2fd2ef2fdb4",
+  "f6d6f519-56e7-47c8-bfe3-31461b3ec69b",
+  "2228ce67-4fa0-4e50-841b-527739cc6f2a",
+  "06dbe8c8-12c8-4f6d-a75e-f807a516750e",
+  "361389c8-aa13-41fb-9293-373e22561719",
+  "c37321fa-fe68-445b-ae1b-ca06c7d3290c",
+  "24a46170-aa92-41ce-a665-9ae86fd780b2",
+  "7e9ec641-5420-4615-903b-654a6a502c2b",
+  "2d3046f3-55aa-45a3-8ad6-b7cac42e6b2d",
+  "7a1b868b-ec2b-41f8-9050-a16ac6ec45a1",
+  "54d82cda-c5a4-4921-9305-535c63e5d9f5",
+  "ca7e5a3c-09ba-4afc-8645-7a45b84e2cb0",
+  "5cf49884-1c92-4abe-9b6e-5caace87a320",
+  "b25ddb93-f84b-4276-b57a-96423c36c21e",
+  "3ac13cfa-a532-4987-afd2-4b4dbb26c6e4",
+  "f24c7646-a84b-4599-8f20-12b727c54e27",
+  "a7166d48-cf8f-438d-b3cd-cbe653825c4f"
+ ],
+ "drop": [
+  {
+   "id": "56237ad4-f144-483f-a1c6-a3633954c7e9",
+   "why": "dup_live",
+   "note": "LIVE: tinsel and the spider legend",
+   "pass": 1
+  },
+  {
+   "id": "12a922f3-e926-48e4-8098-127c54af6684",
+   "why": "dup_live",
+   "note": "LIVE: didukh grain for spring sowing",
+   "pass": 1
+  },
+  {
+   "id": "c663d1ed-4d81-445e-83c0-c74998571ca0",
+   "why": "tone",
+   "note": "Dull century question that repeats the spider legend already live; 7e9ec641 covers tinsel better",
+   "pass": 1
+  },
+  {
+   "id": "07f9733b-db5c-4a68-8280-717113a09752",
+   "why": "dup_set",
+   "note": "Same fact as 30f656e9",
+   "pass": 1
+  },
+  {
+   "id": "645954b5-a68b-4929-9223-44c28d2d00ac",
+   "why": "dup_live",
+   "note": "LIVE: Bari relics",
+   "pass": 1
+  },
+  {
+   "id": "3bbc920d-7e99-4086-8abb-e3ad62ec9499",
+   "why": "dup_live",
+   "note": "LIVE: spring St Nicholas in May",
+   "pass": 1
+  },
+  {
+   "id": "e0d3770b-5d57-4041-87b3-3e12d9826ceb",
+   "why": "dup_live",
+   "note": "LIVE: Yordan",
+   "pass": 1
+  },
+  {
+   "id": "bf73050a-20b5-49c7-b0ec-21512c3059a3",
+   "why": "dup_live",
+   "note": "LIVE: beet kvass",
+   "pass": 1
+  },
+  {
+   "id": "56fa3a99-b3aa-4aa0-9c38-22ccf585d8a7",
+   "why": "dup_set",
+   "note": "Same fact as af9a5b74",
+   "pass": 1
+  },
+  {
+   "id": "8b33916f-9b90-475a-a7d8-b8a2d47e7784",
+   "why": "dup_live",
+   "note": "LIVE: Chernivtsi oblast",
+   "pass": 1
+  },
+  {
+   "id": "3d460533-6501-4f6f-aa75-695c6b496fa6",
+   "why": "dup_live",
+   "note": "LIVE: Easter on the old calendar",
+   "pass": 1
+  },
+  {
+   "id": "bb4ee44d-4797-4333-a479-c03413f89e20",
+   "why": "dup_live",
+   "note": "LIVE: Revised Julian calendar",
+   "pass": 1
+  },
+  {
+   "id": "0beb8f31-74a8-4554-91c0-255a51ef4f7b",
+   "why": "dup_live",
+   "note": "LIVE: Vodokhreshche on 6 January",
+   "pass": 1
+  },
+  {
+   "id": "44f060ad-8bfe-4db1-aedb-1542571effdb",
+   "why": "dup_live",
+   "note": "LIVE: Stir-up Sunday",
+   "pass": 1
+  },
+  {
+   "id": "12c179d7-b8b7-4987-9b53-09f6e0d30a9b",
+   "why": "dup_live",
+   "note": "LIVE: pink third candle",
+   "pass": 1
+  },
+  {
+   "id": "f1e2a474-72d9-445c-9215-ba123fc81810",
+   "why": "dup_live",
+   "note": "LIVE: Lang's cookies",
+   "pass": 1
+  },
+  {
+   "id": "1efae2d0-b737-465f-ad62-1cfbc3d43ab6",
+   "why": "dup_live",
+   "note": "LIVE: cartwheel",
+   "pass": 1
+  },
+  {
+   "id": "105612a9-7354-40b6-bab3-1192423e031e",
+   "why": "dup_live",
+   "note": "LIVE: Mendelssohn",
+   "pass": 1
+  },
+  {
+   "id": "3b901fff-0eb5-4b30-b9ac-3786eeaaf117",
+   "why": "dup_live",
+   "note": "LIVE: King's College soloist",
+   "pass": 1
+  },
+  {
+   "id": "c74ec2ea-bd67-4973-992e-6436e7b4e20a",
+   "why": "dup_live",
+   "note": "LIVE: guitar for Silent Night",
+   "pass": 1
+  },
+  {
+   "id": "3ffa4414-4ee7-4126-98cb-4487741f068c",
+   "why": "dup_live",
+   "note": "LIVE: extra place set for dead ancestors",
+   "pass": 1
+  },
+  {
+   "id": "3b162fad-ad3d-4609-bb86-01d496bee866",
+   "why": "dup_live",
+   "note": "LIVE: Rockefeller tree sawn into lumber",
+   "pass": 1
+  },
+  {
+   "id": "9b476aa8-6b29-49d0-bd0e-b8eee8a4ed00",
+   "why": "dup_set",
+   "note": "Same fact as 7a1b868b",
+   "pass": 1
+  },
+  {
+   "id": "2c25df0c-1c8b-4cd9-9629-cd419dd3d7a1",
+   "why": "dup_live",
+   "note": "LIVE: Arctic Circle",
+   "pass": 1
+  },
+  {
+   "id": "b859f30c-f353-4522-a930-14a051ddf12d",
+   "why": "dup_live",
+   "note": "LIVE: Bari",
+   "pass": 1
+  },
+  {
+   "id": "3b1fbb8b-ed6e-4be7-a08f-8aef5d8c4313",
+   "why": "dup_live",
+   "note": "LIVE: Joulupukki = Christmas goat",
+   "pass": 1
+  },
+  {
+   "id": "1f4b9850-08cb-4800-9953-bb777107b29c",
+   "why": "dup_live",
+   "note": "LIVE: Caga tió",
+   "pass": 1
+  },
+  {
+   "id": "689945a8-642f-4b68-99df-2f68e5840996",
+   "why": "tone",
+   "note": "Song by Rolf Harris, a convicted sex offender; unpleasant link",
+   "pass": 1
+  },
+  {
+   "id": "f1c973d9-9773-43c5-aa98-62b50ecca22e",
+   "why": "dup_live",
+   "note": "LIVE: Cole card, child with wine",
+   "pass": 1
+  },
+  {
+   "id": "f9dbefe2-dec9-46f2-8124-4668edb87fba",
+   "why": "dup_set",
+   "note": "Same as 5e1672c6",
+   "pass": 1
+  },
+  {
+   "id": "0c480a68-69f9-47d6-ba49-608b1601ef1b",
+   "why": "not_verified",
+   "note": "missing from pass 2 output",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "0ed9ef9f-ef85-40fa-aabf-0def788da3ac",
+   "field": "explanation",
+   "new": "У колядці ясна зоря (звізда) засяяла над вертепом і освітила увесь світ. Тому колядники й досі ходять від хати до хати з саморобною звіздою на жердині.",
+   "why": "Зірка над вертепом у колядці підтверджена. Цитату в поясненні сторінка дослівно не підтвердила, тому її краще перефразувати."
+  },
+  {
+   "id": "06dbe8c8-12c8-4f6d-a75e-f807a516750e",
+   "field": "alternative_answers",
+   "new": [
+    "Морозе",
+    "Мороза",
+    "дід Мороз",
+    "холод"
+   ],
+   "why": "Звичай кликати Мороза на кутю підтверджено. В альтернативах «Морозa» з латинською літерою, треба виправити."
+  },
+  {
+   "id": "24a46170-aa92-41ce-a665-9ae86fd780b2",
+   "field": "possible_answers",
+   "new": {
+    "a": "Щедра кутя",
+    "b": "Голодна кутя",
+    "c": "Мала кутя",
+    "d": "Свята кутя"
+   },
+   "why": "Голодна кутя перед Водохрещем підтверджена. Варіант «Пісна кутя» теж можна захистити (кутя на Святвечір і Водохреща пісна), тож його варто замінити."
+  }
+ ]
+}

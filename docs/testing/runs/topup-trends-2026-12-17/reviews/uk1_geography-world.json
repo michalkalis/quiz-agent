@@ -1,0 +1,132 @@
+{
+ "keep": [
+  "8841aa61-e9b2-4447-918f-b4821fe61f15",
+  "9f8bb35b-c528-4201-8850-cde321a6f37e",
+  "d250d65d-9679-4247-8e31-1ca0937ce99b",
+  "4d6bd70c-c1b4-4382-bb4c-0ced33d2fb77",
+  "a6392a5e-a3a8-4766-8042-50e4357c7e15",
+  "9d51c4ce-cc8f-40c0-8e8a-d2a3e86d44f6",
+  "57962eae-5aa2-4b49-8e14-3a3a1e537480",
+  "318c0f82-f2d3-4353-b130-38b0b2344031",
+  "18a7e9a3-75fb-4159-9c69-22af4645badf",
+  "73b1466a-d3e6-4622-a552-0e2fce9b49f5",
+  "ae142220-2b96-4b98-b128-08c7b696b874",
+  "bdc4736c-0fd0-43b9-84bb-872b0717dc3c",
+  "ec9538f4-5625-4b05-a6e9-7221eeb31e22",
+  "2ca28f65-88ca-4f0d-8db0-a8e7d9c9123e",
+  "d245a6b8-cbda-4f05-bfb0-5a82b86d77ba",
+  "a5049945-e7b9-4c59-a86b-a332d39f1ade",
+  "91cef021-7b1b-4f49-b3e1-dca5d56bbee4",
+  "2b015b69-3bbb-402e-9004-6c3e175bf544",
+  "edad5af7-a67b-48ff-bbec-7cc4a484e4c3",
+  "da6c9dcc-4dbd-4af2-908e-4da40dce7077",
+  "24cede37-a12c-41cc-bac0-6a1c4b8f1552",
+  "4f652614-bc3b-42cf-ae54-d22666b5f0e5",
+  "ba656616-d40a-456e-b8c0-02739035f624",
+  "affdc280-a791-4e36-a3a8-4066a390a151",
+  "e533383c-31b0-4eef-b3ea-ef932500f6cb",
+  "df3bea81-fff2-4290-abb2-17f05088b4ae",
+  "85aa309b-c517-4384-9bfa-cbc3fa346834",
+  "29fb60d9-16ed-46ff-a380-3763a56b24bb"
+ ],
+ "drop": [
+  {
+   "id": "917af544-0baf-45c2-99de-a2261e0b74e2",
+   "why": "dup_live",
+   "note": "LIVE: фрукт, який називали «китайським аґрусом» = ківі",
+   "pass": 1
+  },
+  {
+   "id": "c478f36a-c0c3-42a8-afd9-438fc15e67da",
+   "why": "dup_live",
+   "note": "LIVE: каплиця з солі у шахті Величка",
+   "pass": 1
+  },
+  {
+   "id": "4ccde609-346e-48e6-b702-ca6ce1feb4aa",
+   "why": "tone",
+   "note": "Big Apple = cliché everyone knows",
+   "pass": 1
+  },
+  {
+   "id": "d508af05-7d8d-4daa-8bc1-48d1fd0524a1",
+   "why": "dup_live",
+   "note": "LIVE: стела біля Ділового = географічний центр Європи",
+   "pass": 1
+  },
+  {
+   "id": "4f41f043-ccf0-411f-983f-b90b750e4ab0",
+   "why": "may_change",
+   "note": "«досі не входить» — Kamianets can be inscribed later",
+   "pass": 1
+  },
+  {
+   "id": "f940ebfa-b43a-4eda-a7f4-064b48685f54",
+   "why": "dup_live",
+   "note": "LIVE: острів Хортиця в Запоріжжі",
+   "pass": 1
+  },
+  {
+   "id": "6380550a-adfc-4341-92dc-0c2c7b48bce6",
+   "why": "dup_live",
+   "note": "LIVE Synevyr legend question; same answer and the explanation repeats the legend (killing, and the names differ from LIVE)",
+   "pass": 1
+  },
+  {
+   "id": "4af40594-a2a3-4648-8424-25844db70f75",
+   "why": "dup_live",
+   "note": "LIVE: Потоцький назвав парк на честь дружини = Софіївка",
+   "pass": 1
+  },
+  {
+   "id": "29bad2e2-27dc-4743-80fb-246f6a70b58c",
+   "why": "dup_live",
+   "note": "LIVE: статуя Русалоньки в Копенгагені",
+   "pass": 1
+  },
+  {
+   "id": "c1490aed-342f-4645-b2bd-31736d954e87",
+   "why": "dup_live",
+   "note": "LIVE: зоряне небо над Ріо на прапорі Бразилії",
+   "pass": 1
+  },
+  {
+   "id": "ce86bb97-04df-4751-b8cd-344a67f31832",
+   "why": "dup_live",
+   "note": "LIVE: двобічний прапор Парагваю",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "ec9538f4-5625-4b05-a6e9-7221eeb31e22",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Ukraine",
+   "why": "Fact right (7 neighbours). Source URL is a non-standard wikipedia.com domain; use the standard Wikipedia page."
+  },
+  {
+   "id": "2b015b69-3bbb-402e-9004-6c3e175bf544",
+   "field": "explanation",
+   "new": "Сакури вздовж набережної й у парках Ужгорода масово розквітають навесні, а загалом у місті росте понад дві тисячі цих дерев. Ще одна візитівка міста — липова алея на набережній Незалежності завдовжки понад два кілометри.",
+   "why": "Uzhhorod and its sakura alley are supported. The explanation's claim that the linden alley is the longest in Europe is disputed (a local source calls it a myth). Replace it with a safe statement."
+  },
+  {
+   "id": "24cede37-a12c-41cc-bac0-6a1c4b8f1552",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Velyki_Sorochyntsi",
+   "why": "Gogol was born in Velyki Sorochyntsi in 1809. The source URL domain (wikipedia.com) is non-standard, so point to the proper article."
+  },
+  {
+   "id": "e533383c-31b0-4eef-b3ea-ef932500f6cb",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Lemur",
+   "why": "Факт правильний: дикі лемури природно живуть на Мадагаскарі, видів понад сотню. Джерело про мангустового лемура згадує ще й завезення на Коморські острови, тому краще загальна стаття про лемурів."
+  },
+  {
+   "id": "e533383c-31b0-4eef-b3ea-ef932500f6cb",
+   "field": "source_excerpt",
+   "new": "Lemurs are endemic to the island of Madagascar.",
+   "why": "Факт правильний: дикі лемури природно живуть на Мадагаскарі, видів понад сотню. Джерело про мангустового лемура згадує ще й завезення на Коморські острови, тому краще загальна стаття про лемурів."
+  }
+ ]
+}

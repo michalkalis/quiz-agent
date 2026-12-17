@@ -1,0 +1,77 @@
+{
+ "keep": [
+  "6f566bcb-8758-4bfa-b11d-7934f53ce4a8",
+  "bd7ae9c6-9d5c-4314-b261-535e21f5a33f",
+  "f3af5c29-0018-49ab-a485-960249c6a991",
+  "c0d0dffb-b110-4c4b-8e20-fb6ac54322c7",
+  "055ca2a4-a42c-4999-bcd7-c39810ea1625",
+  "9ccd0bfb-c619-4c60-a179-fb085c4f4e5b",
+  "09ab4258-0c43-4d2a-a96c-6e37005e4906",
+  "eb9c6d3c-b854-462c-9d1b-eb3a3c78a0f9",
+  "f7475bfb-9c4d-451f-b39b-4798809aaf52",
+  "5bcf1d2c-5e0e-4900-a323-300fe938c2b9",
+  "a85c53f7-a3e8-4845-9357-d6538e2b32ed",
+  "ffbbb161-bed9-49c6-ae80-ab97d853a728",
+  "1f9ec3b6-7d9a-4984-a564-5e14121642ab",
+  "0bff0e74-5ce7-4e75-bc02-c2ab0f870ea5",
+  "3a0d06f1-c8ae-4acb-b642-b2cd207cca69",
+  "1e9a01b8-5b79-4c76-966c-b05521ec7dbd",
+  "dd2dd9b8-ab09-4dd6-8a05-3be783c1d0a9",
+  "477632b5-ed59-4072-9a87-bef5aa0c1ee2",
+  "9f4b5cc6-1360-4dfd-b7fc-68c76f574a31",
+  "afcfcbc6-2155-4a90-ac4f-54c3e8a3630e",
+  "891d9d34-9b5f-4286-8a61-e83ab36d516f"
+ ],
+ "drop": [
+  {
+   "id": "5145c327-ded3-43f0-bc14-4ca1995b925a",
+   "why": "tone",
+   "note": "52 cards is a cliche everyone knows",
+   "pass": 1
+  },
+  {
+   "id": "f0b36206-dc09-4c7f-93e4-93d82316656a",
+   "why": "dup_live",
+   "note": "explanation repeats the live Polaroid shaking question; the question itself is too easy",
+   "pass": 1
+  },
+  {
+   "id": "8ed6f080-9902-4a45-b813-20a6b53da14a",
+   "why": "tone",
+   "note": "explanation has a broken transliteration with Latin letters mixed in (пхіot)",
+   "pass": 1
+  },
+  {
+   "id": "09b26234-6d22-42ff-8c2c-c026946df8f3",
+   "why": "hard_name",
+   "note": "spoken answer is an English song title, Goo Goo Muck / The Cramps",
+   "pass": 1
+  },
+  {
+   "id": "52801163-b307-4649-b448-8cf4c84603f6",
+   "why": "dup_live",
+   "note": "live already has the Jiménez-Bravo → Colombia question",
+   "pass": 1
+  },
+  {
+   "id": "fd9155ad-5b5d-40ba-88d4-7b0a9577aac5",
+   "why": "violence",
+   "note": "explanation about Sadako from Hiroshima in hospital suggests a child's death after the bombing",
+   "pass": 1
+  },
+  {
+   "id": "f9a580c6-f166-433b-99d5-de6e6c776ddc",
+   "why": "verify_drop",
+   "note": "Ambiguous. The French passport has had a dark navy cover since 2021, so France is also neither red nor burgundy. That gives two defensible answers. The source excerpt is also not a real quote from the page.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "f3af5c29-0018-49ab-a485-960249c6a991",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/S.T.A.L.K.E.R.",
+   "why": "The fact is right: the game is set in the Chernobyl Zone and GSC Game World is from Kyiv. The source_url uses the odd host wikipedia.com, so I replaced it with the canonical one."
+  }
+ ]
+}

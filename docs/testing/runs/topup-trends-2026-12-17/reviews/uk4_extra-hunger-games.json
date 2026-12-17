@@ -1,0 +1,76 @@
+{
+ "keep": [
+  "9ea3c9fb-0bdd-4250-85d1-be533f0f656e",
+  "575ab186-173b-48ee-8b18-77b09832b783",
+  "b1f1ef9c-d1b4-42cb-97ad-9e1d2d464a6d",
+  "1091586a-07ce-4869-b647-6091f121cf92",
+  "43867aad-0af1-40d8-bcb3-87bc8a62b700",
+  "6193b90a-2c41-4c64-89ff-68ea8dc66b12",
+  "b9f170a8-415f-44cb-967b-d2bcef42aacf",
+  "3a49e543-f4c4-4feb-a165-6e6ac58a88f5"
+ ],
+ "drop": [
+  {
+   "id": "12e2b164-52c3-4a8c-8f63-551b51573cfd",
+   "why": "dup_live",
+   "note": "LIVE: 48 tributes in Sunrise on the Reaping",
+   "pass": 1
+  },
+  {
+   "id": "c7ee6483-4eef-4444-b155-e1292f7fcc6b",
+   "why": "dup_live",
+   "note": "LIVE: green District 4 bread tinted with seaweed",
+   "pass": 1
+  },
+  {
+   "id": "f9fa8c3f-9cba-4337-bb7b-1a5e6c4563a0",
+   "why": "dup_live",
+   "note": "LIVE: drink at Capitol feast to vomit",
+   "pass": 1
+  },
+  {
+   "id": "054b0c07-3edb-4593-8785-1b21ddc5f74a",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: cake decorating taught Peeta camouflage",
+   "pass": 1
+  },
+  {
+   "id": "1fe0ad1b-1749-41e2-8f52-4c02f73fc10b",
+   "why": "dup_live",
+   "note": "LIVE: стрілолист",
+   "pass": 1
+  },
+  {
+   "id": "08a707b2-3abf-462a-af72-0ad0786b8386",
+   "why": "dup_live",
+   "note": "LIVE: Finnick offers sugar cube",
+   "pass": 1
+  },
+  {
+   "id": "9a53a539-5419-44c5-a0d1-7a3de31cd0cc",
+   "why": "dup_live",
+   "note": "LIVE: Natalie Dormer as Anne Boleyn",
+   "pass": 1
+  },
+  {
+   "id": "b69ae446-5cf5-41e8-8848-3655613f1083",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: Claflin missionary in Pirates of the Caribbean",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "575ab186-173b-48ee-8b18-77b09832b783",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/The_Ballad_of_Songbirds_and_Snakes",
+   "why": "Fact correct (published May 19, 2020; 2023 film). Source URL host was non-standard; use en.wikipedia.org."
+  },
+  {
+   "id": "6193b90a-2c41-4c64-89ff-68ea8dc66b12",
+   "field": "explanation",
+   "new": "Прим назвала кота на честь жовтої квітки жовтець, англійською buttercup, бо його шерсть такого ж кольору, як ця квітка.",
+   "why": "Book coat is muddy yellow (correct). Explanation claims the first-film cat was black-and-white, which is only supported by fan sources and not needed; remove the unverified film claim."
+  }
+ ]
+}

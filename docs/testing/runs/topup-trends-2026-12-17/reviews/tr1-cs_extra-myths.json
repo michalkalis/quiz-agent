@@ -1,0 +1,315 @@
+{
+ "keep": [
+  "fcfc2139-5937-4f5f-bc19-9fdef40034dc",
+  "b6d5f022-9dc6-465d-b4be-fb4a55529fdc",
+  "75e2f5b8-1310-4ff7-a4c0-109588fa428e",
+  "1dd3587e-2252-4a16-b058-e534930235c8",
+  "c254a7b8-960b-4208-b9dc-5a3adddebbf2",
+  "1b0eb864-86fa-4afc-a1c1-504a45486119",
+  "51745b42-b1ab-4630-80c0-6afaa05197a4",
+  "90c737e3-07f8-4012-8b54-fbc2100f9bc4",
+  "716dc1ec-eb97-4954-b824-e521d7fc2b97",
+  "cab0a541-ac3e-4935-b390-b9d52a4c110b",
+  "f09d8725-8fd6-44e7-8f8f-68200b5c6ab3",
+  "abe941c7-ba61-4fe6-ad17-45075467fd79",
+  "bb25c463-7f4a-4e80-afd0-9132bd5bda86",
+  "76041e51-a3fc-4c6b-b791-68170d77545b",
+  "fc6aeb9f-1dbe-452e-8db6-f9f733c58f9b",
+  "c36f927c-b218-4e52-afc0-f2e9caaf963a",
+  "bc6fdbca-88be-46b7-8455-0373635d1304",
+  "8cdba90d-2bc9-4048-a516-71adc01310f0",
+  "6e870d32-51bd-4563-8fe2-54f13a1d6d6f",
+  "709a759b-d1b2-4d78-9d29-32e1432e7334",
+  "b5a9c7e5-279c-4309-9588-efea5c3ba3fd",
+  "4a33d05e-bba6-4bd5-b3ba-40fd104d7580",
+  "90c088b2-afec-4d81-b97b-d757b2661082",
+  "dcfb2801-f769-4faa-9611-7b1ffbb2e9a4",
+  "eaeb1964-af55-448e-820f-77484c088bfc",
+  "add275bf-c0d7-422a-a35c-9dbe9ce98c38",
+  "ffea79e6-fce3-4a26-8cec-95c45391e8c2",
+  "f41fef9d-fa3c-405b-a46c-d090b8f7193b",
+  "9f4ef9f3-abeb-4d1d-9e97-4680e43abda4",
+  "155acd07-fee2-4ec0-bcec-959e8ad94abd",
+  "8a48238f-406a-404c-a50b-79ea290ca137",
+  "bffaa69e-1630-4178-ac71-8fa8b1ce3814",
+  "a0b1ee39-b240-4b13-8f1c-9f635a02db27",
+  "d8a02ff6-0464-447b-8753-f7e38c045d6f",
+  "329d30f9-164f-43ed-b2c6-8252d0958f3e",
+  "d00db90e-182a-4c0d-bb03-19fcc387f151",
+  "4329641c-c45c-44b5-bba1-9f93d58fb424",
+  "904b89ba-b53c-4db4-b733-1891dc7ac1b3",
+  "03a73155-405d-4d92-9289-aab846d4c371",
+  "6936eff4-7bf0-4804-a499-2e0bce726e0f",
+  "832d4125-5fd5-49fb-9878-8e08532d89bf",
+  "a7a0ee34-e798-4fd5-ab41-5984655d46ea",
+  "ea2a125c-7afc-4f8f-9e08-713b90cdf8c1",
+  "79824e49-bb10-440b-b140-1758bf84cbad",
+  "80bcb09e-2215-4885-9320-26e1877ac85e",
+  "77fa5cd5-44fe-425c-9b11-8ae373ab43b2",
+  "8ba575c6-cfa0-42ae-affd-97b48f4ab38e",
+  "bdf909b2-2815-4d65-b16a-d912dda049e4",
+  "4ecc9429-5d16-48ea-af77-9a285fadcc2b",
+  "cb2bd2f8-9698-4581-8046-5e1c6bffa14d",
+  "288db4aa-35ad-4b82-808f-bd685381b84a",
+  "19e220b0-57e7-4625-bb9e-659d7dc2dbe3",
+  "3cb9fda0-5372-454b-85fe-363ef9c5a108",
+  "b7faf6b2-27e0-4107-8983-e3ab09cb1f20",
+  "514e4260-e239-4f53-b8c3-f09fe02c485b",
+  "5ae32d29-522c-4952-857d-2fa896f0c5fe",
+  "a68202d9-3f41-4f66-8747-ceee3b3c4c4e",
+  "dabe7663-c471-4270-8c78-b9cc05042709",
+  "e1c9a72b-ece7-44bd-983b-457285b6d248",
+  "4c8b8814-38f5-466d-8fef-afe4d74089af",
+  "55473a66-41b3-40c2-8bef-cc18ac84f974",
+  "883f3326-39f1-41d9-841a-4ffa0f54cf5d",
+  "fa69154a-6992-4511-b5f2-b44fc0142f00",
+  "1531154f-f163-4e5a-91dc-ee3a14f26153",
+  "08ecdd09-0bb5-42fd-aafc-29b86bd62b91",
+  "6cac0903-dfc9-475b-b07a-c57c49326879",
+  "a8b45c07-0aed-42f0-8c1e-0d5a9ee0d296",
+  "bf031c9d-cfd9-4857-a837-fc95a20ccd10",
+  "88e2f5e7-f6d0-42eb-a809-0b709fc568c2",
+  "b84ca8b5-8a5e-4dd7-861a-4015fa25553e",
+  "fb704295-7938-4276-a177-2fb61c726753",
+  "da14069a-0e1f-4cfe-aaf3-a0e7b9283ff3",
+  "aea27c65-a26f-4911-a66d-33b304bbef14",
+  "d7fced61-5950-4f0e-932c-8496e34435f6",
+  "fda795a5-b944-4f22-9511-68b3fc5c2629",
+  "ae6cdb81-cc76-49ac-9d86-5070e6ff1203",
+  "f43d8b71-a9ba-4814-bef8-8808ca8de17b",
+  "5c3fa3b2-c5de-482a-b3f3-10dc9c9a57c5",
+  "fe31727e-2ff3-4398-8eb4-cfb818154124",
+  "dc7a56b4-3d36-4a24-b156-216afbf78657",
+  "37189395-faa9-4db8-ab9a-18ec22e532a3",
+  "78af3197-314c-40dd-9f12-4c556325464d"
+ ],
+ "drop": [
+  {
+   "id": "a952b890-e083-484d-a53b-5d059db62476",
+   "why": "dup_set",
+   "note": "same fact as 5c3fa3b2 (Uranus named after a Greek god); kept the open question",
+   "pass": 1
+  },
+  {
+   "id": "76188969-80ff-4a0f-9ef0-d9e170cca20b",
+   "why": "dup_set",
+   "note": "same fact as b5a9c7e5 (Athena's olive tree)",
+   "pass": 1
+  },
+  {
+   "id": "259abd72-61ed-4629-abfd-64be6dcc2d36",
+   "why": "dup_set",
+   "note": "same answer and fact as f41fef9d (Ithaca); kept the myth version",
+   "pass": 1
+  },
+  {
+   "id": "10e41b33-e7cc-4bd7-b979-9c31ad7278f4",
+   "why": "dup_set",
+   "note": "same thread story as a8b45c07; the thread itself is the well-worn cliché",
+   "pass": 1
+  },
+  {
+   "id": "8ee09bec-bc53-4fae-9185-aebf00c2c8ee",
+   "why": "dup_set",
+   "note": "same weaving fact as 4c8b8814, whose answer is clearer",
+   "pass": 1
+  },
+  {
+   "id": "829c68a9-63bc-4a72-acb5-088843a1b506",
+   "why": "dup_set",
+   "note": "same fact as 03a73155 (Athena born from Zeus's head)",
+   "pass": 1
+  },
+  {
+   "id": "166a55d7-826b-4d87-8e02-12796ba7023d",
+   "why": "dup_set",
+   "note": "same fact as f09d8725 (Phobos and Deimos); lead-in sentence and a two-part answer",
+   "pass": 1
+  },
+  {
+   "id": "bad1f733-f681-44f7-bcc0-77f063432e13",
+   "why": "dup_set",
+   "note": "same fact as 904b89ba (Aphrodite married Hephaestus)",
+   "pass": 1
+  },
+  {
+   "id": "d2bc0663-7b1a-4dd3-807b-378cf7ee03b5",
+   "why": "dup_set",
+   "note": "same fact as bdf909b2 (Eris threw the apple)",
+   "pass": 1
+  },
+  {
+   "id": "d9cdd5c2-77e8-4d75-847b-92ea1be32300",
+   "why": "hard_name",
+   "note": "answer is two hard river names, Alfeios and Péneios",
+   "pass": 1
+  },
+  {
+   "id": "eb6bc0c2-3c96-4d72-b166-a0dba4ec98b4",
+   "why": "dup_set",
+   "note": "same fact as 883f3326 (the word mentor)",
+   "pass": 1
+  },
+  {
+   "id": "3e742114-130d-4b21-8598-f0ca5e615f70",
+   "why": "dup_set",
+   "note": "same fact as 78af3197 (the Versace Medusa)",
+   "pass": 1
+  },
+  {
+   "id": "7455c12d-fd82-4fe7-87eb-59a181b9a9de",
+   "why": "fact_doubt",
+   "note": "explanation has the sails backwards: Theseus sailed with a black sail and forgot to change it to white",
+   "pass": 1
+  },
+  {
+   "id": "84707d31-d452-4520-ba4e-d791af92f7f5",
+   "why": "dup_set",
+   "note": "same fact as bf031c9d (labyrinth built for Minos)",
+   "pass": 1
+  },
+  {
+   "id": "a8fd740d-aa2f-4e7b-86cc-3c6a93bb3368",
+   "why": "dup_set",
+   "note": "overlaps with bf031c9d and 9f4ef9f3 (Minos's labyrinth on Crete)",
+   "pass": 1
+  },
+  {
+   "id": "9c6cf3a7-8bff-4e8e-8497-a751d992b755",
+   "why": "dup_live",
+   "note": "LIVE already has the question about young Zeus hidden in a cave on Crete",
+   "pass": 1
+  },
+  {
+   "id": "19ece706-29f4-42c9-8aed-b0c9d21f1e2b",
+   "why": "not_voice",
+   "note": "answer is a list of three animals",
+   "pass": 1
+  },
+  {
+   "id": "5b7e8e09-7189-4e8d-ae36-7716bfb5532e",
+   "why": "dup_set",
+   "note": "same fact as 6cac0903 (Pegasus's hoof and the Hippocrene spring)",
+   "pass": 1
+  },
+  {
+   "id": "e11b6e4b-63b2-40fe-af42-c6c3cf9f2113",
+   "why": "dup_set",
+   "note": "same fact as 6cac0903",
+   "pass": 1
+  },
+  {
+   "id": "8d299279-d881-4281-9250-0b92fd10174e",
+   "why": "dup_set",
+   "note": "same fact as abe941c7 (panic from Pan)",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "c36f927c-b218-4e52-afc0-f2e9caaf963a",
+   "field": "alternative_answers",
+   "new": [
+    "dvojité V",
+    "písmeno W"
+   ],
+   "why": "W is correct, but the alternative 'M' is the wrong shape for the question and should not be accepted as a correct answer."
+  },
+  {
+   "id": "6e870d32-51bd-4563-8fe2-54f13a1d6d6f",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Artemis_program",
+   "why": "The fact is right (Artemis program, named after Apollo's twin sister), but the NASA page cited does not support the naming and is a January 2024 release. Use the Wikipedia page for the program."
+  },
+  {
+   "id": "6e870d32-51bd-4563-8fe2-54f13a1d6d6f",
+   "field": "source_excerpt",
+   "new": "The program is named after Artemis, the twin sister of Apollo in Greek mythology.",
+   "why": "The fact is right (Artemis program, named after Apollo's twin sister), but the NASA page cited does not support the naming and is a January 2024 release. Use the Wikipedia page for the program."
+  },
+  {
+   "id": "709a759b-d1b2-4d78-9d29-32e1432e7334",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/AFC_Ajax",
+   "why": "11 lines is confirmed by Wikipedia (AFC Ajax). The Squawka page returned 403, so switch to Wikipedia as the source."
+  },
+  {
+   "id": "709a759b-d1b2-4d78-9d29-32e1432e7334",
+   "field": "source_excerpt",
+   "new": "still sports the portrait of Ajax, but drawn with just 11 lines, symbolizing the 11 players of a football team",
+   "why": "11 lines is confirmed by Wikipedia (AFC Ajax). The Squawka page returned 403, so switch to Wikipedia as the source."
+  },
+  {
+   "id": "ffea79e6-fce3-4a26-8cec-95c45391e8c2",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)",
+   "why": "The fact is supported: Wikipedia calls it the first feature film shot entirely with IMAX film cameras and mentions a lighter, quieter new camera. The source_excerpt is only a paraphrase and not a quote, so I replaced the source and excerpt."
+  },
+  {
+   "id": "ffea79e6-fce3-4a26-8cec-95c45391e8c2",
+   "field": "source_excerpt",
+   "new": "the first feature film shot entirely with IMAX film cameras",
+   "why": "The fact is supported: Wikipedia calls it the first feature film shot entirely with IMAX film cameras and mentions a lighter, quieter new camera. The source_excerpt is only a paraphrase and not a quote, so I replaced the source and excerpt."
+  },
+  {
+   "id": "155acd07-fee2-4ec0-bcec-959e8ad94abd",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Omphalos_of_Delphi",
+   "why": "The fact is right: Delphi and the omphalos. The source_url has a typo in the domain (wikipedia.com), so I corrected it to wikipedia.org."
+  },
+  {
+   "id": "6936eff4-7bf0-4804-a499-2e0bce726e0f",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Hermes",
+   "why": "Fakt sedí (Hermés, bůh obchodu a zlodějů). Zdrojová URL je neobvyklá doména wikipedia.com, nahradit kanonickou."
+  },
+  {
+   "id": "a7a0ee34-e798-4fd5-ab41-5984655d46ea",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Apollo_and_Daphne",
+   "why": "Olověný šíp odpuzující lásku (Ovidius, Apollón a Dafné) sedí. Zdrojová URL má chybný tvar domény, nahradit en.wikipedia.org."
+  },
+  {
+   "id": "79824e49-bb10-440b-b140-1758bf84cbad",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Achilles",
+   "why": "Fakt je správný (Thetis namočila Achilla do Styxu, držela za patu), ale zdroj je jen záznam odborné publikace o Statiově Achilleidě. Lepší zdroj je stránka o Achillovi."
+  },
+  {
+   "id": "79824e49-bb10-440b-b140-1758bf84cbad",
+   "field": "source_excerpt",
+   "new": "Thetis dipped Achilles in the river Styx, holding him by the heel",
+   "why": "Fakt je správný (Thetis namočila Achilla do Styxu, držela za patu), ale zdroj je jen záznam odborné publikace o Statiově Achilleidě. Lepší zdroj je stránka o Achillovi."
+  },
+  {
+   "id": "cb2bd2f8-9698-4581-8046-5e1c6bffa14d",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Kallisti",
+   "why": "Fakt platí (Kallisti = té nejkrásnější). Source_url má nestandardní doménu en.wikipedia.com, proto se nahrazuje kanonickou."
+  },
+  {
+   "id": "514e4260-e239-4f53-b8c3-f09fe02c485b",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Timeo_Danaos_et_dona_ferentes",
+   "why": "Citát z Aeneidy platí (Timeo Danaos et dona ferentes). Source_url je poškozená (Www.wikipedia.org bez jazyka), proto se nahrazuje kanonickou."
+  },
+  {
+   "id": "e1c9a72b-ece7-44bd-983b-457285b6d248",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Charybdis",
+   "why": "Skylla a Charybda se umisťují do Messinské úžiny. Source_url má nestandardní doménu a nepřesný název stránky, proto se nahrazuje kanonickou."
+  },
+  {
+   "id": "f43d8b71-a9ba-4814-bef8-8808ca8de17b",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Saturn_(mythology)",
+   "why": "Fakt je správně (Kronos = Saturn), ale source_url má chybnou doménu en.wikipedia.com a nesprávný titul stránky. Opravuji na en.wikipedia.org."
+  },
+  {
+   "id": "dc7a56b4-3d36-4a24-b156-216afbf78657",
+   "field": "explanation",
+   "new": "Po něm se jmenuje největší planeta Sluneční soustavy. Její čtyři velké měsíce, Io, Europa, Ganymed a Kallisto, nesou jména postav z Diových příběhů, takže mu jeho družina krouží kolem i na nebi.",
+   "why": "Jupiter je správně. V českém vysvětlení jsou však nezvyklé názvy měsíců (Ganymédés, Kallistó). Česky se používá Ganymed a Kallisto."
+  }
+ ]
+}

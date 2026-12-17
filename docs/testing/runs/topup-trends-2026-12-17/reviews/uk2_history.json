@@ -1,0 +1,90 @@
+{
+ "keep": [
+  "1b4d40e6-576c-4d28-b516-1bef5cfe60d5",
+  "fe9df798-62dd-4fc9-9559-91263497d671",
+  "8a85fb57-03ed-4727-875d-709c05844295",
+  "22dc1a08-e515-457a-aec0-45bde42d2c2e",
+  "f761aa98-a0ad-4ed8-ab96-3985e245e4e9",
+  "f1a7e5d6-a322-4319-8fe5-b807f337d400",
+  "b49c0669-f730-4920-b879-d4d51eff4bc6",
+  "5e860896-6272-4a61-a49f-3c3fe72eb6bf",
+  "01426483-c446-40ad-9309-13f7bdf4faf4",
+  "ef7e5bd0-ae41-4dc1-9e9c-5966363005d3"
+ ],
+ "drop": [
+  {
+   "id": "cbd7cff4-7355-49e2-a610-f4fdc81af1d9",
+   "why": "dup_live",
+   "note": "LIVE: Volodymyr minted his sign, the tryzub, on coins. That question gives away this answer.",
+   "pass": 1
+  },
+  {
+   "id": "a5b8b512-8e60-4303-8ecd-84c4d9aaa065",
+   "why": "dup_set",
+   "note": "Same fact as 8a85fb57, which has the better explanation.",
+   "pass": 1
+  },
+  {
+   "id": "3fb2308e-761c-44b7-9293-3b003039fc10",
+   "why": "dup_live",
+   "note": "LIVE: Columbus was looking for India.",
+   "pass": 1
+  },
+  {
+   "id": "e2a08c34-74e2-4371-9ddd-656a11138bbb",
+   "why": "dup_live",
+   "note": "LIVE: Yaroslav's nickname was 'the Wise'.",
+   "pass": 1
+  },
+  {
+   "id": "b7ba8e97-8f9b-40ee-a81a-3eaac8e8cd85",
+   "why": "dup_live",
+   "note": "LIVE: Edison, inventor of the light bulb.",
+   "pass": 1
+  },
+  {
+   "id": "837766b3-da2a-447e-a8ea-c426dc979d3d",
+   "why": "dup_live",
+   "note": "LIVE: Bell got the first telephone patent.",
+   "pass": 1
+  },
+  {
+   "id": "70176a30-3725-4814-b160-3f5619e0fa9e",
+   "why": "dup_live",
+   "note": "LIVE: the Wright brothers' first powered flight.",
+   "pass": 1
+  },
+  {
+   "id": "522e97cf-b45b-4390-8d8b-e2914806952f",
+   "why": "violence",
+   "note": "Centres on Cleopatra's suicide.",
+   "pass": 1
+  },
+  {
+   "id": "77bdfe78-2b60-407a-8544-d57011006268",
+   "why": "dup_set",
+   "note": "Same as the kept oseledets question.",
+   "pass": 1
+  },
+  {
+   "id": "cfbe796c-a6ff-473f-b1c9-8bc9a81d9a79",
+   "why": "dup_live",
+   "note": "LIVE: Lybid, sister of the founders.",
+   "pass": 1
+  },
+  {
+   "id": "e43b1662-644a-4a91-964b-9c956d6d7c24",
+   "why": "verify_drop",
+   "note": "Питання розмите. У печерах поховані й митрополити та князі-подвижники, тож варіант d теж захищений. Джерело називає 79 поховань, а пояснення — понад сто.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "f1a7e5d6-a322-4319-8fe5-b807f337d400",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+   "why": "Факт правильний (Ватерлоо, 1815). Посилання на джерело нестандартне, краще дати стабільну сторінку."
+  }
+ ]
+}

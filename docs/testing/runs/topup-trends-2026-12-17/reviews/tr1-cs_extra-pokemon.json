@@ -1,0 +1,266 @@
+{
+ "keep": [
+  "fe67a215-1f27-41bd-ad34-96bccf5f53de",
+  "021b1c26-df0d-4130-8756-51cab17db58a",
+  "51ac9993-fb30-48a9-8b36-0b0ad997153f",
+  "c4360f43-9c95-4b95-b94d-dd5a7da65925",
+  "5f2feb0a-f924-4115-8a1d-c539e45a7f65",
+  "34c408f3-ce32-4f48-a1d9-17d084fdcdb2",
+  "0e7c1624-0f2e-4ee9-8e65-b7df4fde3ef8",
+  "aff1ab2f-77da-420b-bf4a-9fa112df7267",
+  "464c0205-7c1d-48e1-987a-11e4f1697530",
+  "06b9ecbd-3472-4657-90ec-725b1774047e",
+  "5182e55b-f132-4876-b786-e329d039d65e",
+  "70ea16cb-1767-471c-93b7-70ea5d32bcfe",
+  "7dda3e10-b95a-466a-8640-3fa84d6665b0",
+  "15428831-4da0-40c2-a7fa-ed1e6ddbd511",
+  "209d7b6e-2b81-49a3-8cde-41bb09661298",
+  "095f7978-98fb-467a-bff9-c1b09d1bf4c5",
+  "234dfcd6-5859-45c6-8e9b-3efff8e84349",
+  "3fd83634-9091-4651-9c25-4ad2bf12f7d4",
+  "3a1f6678-2f32-4616-8c1f-3be82f7e375d",
+  "d5bf0368-bff6-432c-993e-4de81f141645",
+  "7ffd8177-7659-4162-a05c-bdbcb8efcb7b",
+  "d3a5ac98-9368-4802-9020-80180f00e55e",
+  "cf20c4f9-68b2-4bbf-996f-8eb0b551c94f",
+  "1a21516b-90dd-46b3-9b51-10da98220169",
+  "62edd8f3-b730-4ec8-bf6c-8cac26ab064d",
+  "54ec20c7-de79-4c47-9bd2-1ce1283cd386",
+  "22661982-4db6-4f0d-9d3d-93c55507ee93",
+  "658e2b8e-6f29-4c78-8fc0-cc2a2533e7a5",
+  "900e264b-25b4-47a3-9852-d645902c03b3",
+  "fc09c302-6c69-49e4-b325-988bf13b731d",
+  "a8dc1d75-637b-44a6-b7bb-2ac575b7f7ea",
+  "d90ffc94-493b-401c-abe2-c846a3f47d5d",
+  "c48b6562-d2ed-4dbc-b62c-207981869303",
+  "bc9f9039-fecb-421d-8843-5dbeecf42b4f",
+  "e3d323fa-7011-4900-aeb1-cb80ac79b378",
+  "231a0639-0452-4488-984e-75da9cde0c9d",
+  "94da33c7-9b7d-47f8-8769-e5915d54e9e4",
+  "deed1342-5e03-4a29-a1af-2b4f902b1332",
+  "0fe86d30-e8c5-4adc-8556-dc5d7ba498bf",
+  "820f997d-c471-4a62-9207-25502e70c5c8",
+  "27e6dcbb-77d8-418a-9254-b10534ed34f6",
+  "7257f81d-aaa3-4138-96d0-3cb5576a8d71",
+  "0873d783-b93e-4df8-afe9-9fb1a3b7ae52",
+  "5cf2e694-30ed-4949-9b4c-4e2af0eb4dd6",
+  "b35ba2fc-7378-437a-9067-900f80cd5198",
+  "58346c4d-1bfb-432e-9f19-b882628b1907",
+  "29052097-e2cb-48c0-8122-29093cdf0c23",
+  "ee163533-6949-4f11-8ef2-0ddeb81afb0a",
+  "aa99b571-727d-4dc6-b775-1e2ec55baba0",
+  "c668302e-de77-45bd-a75c-7ff1a89d2c35"
+ ],
+ "drop": [
+  {
+   "id": "30ff96a2-6a2a-4248-978e-8127f51306af",
+   "why": "tone",
+   "note": "The sentence has no verb ('…předlohou pro…'), so it reads as broken.",
+   "pass": 1
+  },
+  {
+   "id": "07176818-c652-43d6-9421-3090de0c925e",
+   "why": "dup_live",
+   "note": "Same fact as the live question about 151 Pokémon.",
+   "pass": 1
+  },
+  {
+   "id": "8dca241d-21d3-4aed-ad4e-a7eafbbff306",
+   "why": "may_change",
+   "note": "The highest-grossing franchise ranking can change.",
+   "pass": 1
+  },
+  {
+   "id": "88b8a026-c63f-49c1-9578-479c45b34b0f",
+   "why": "tone",
+   "note": "The sentence has no verb ('…ostrov předlohou…').",
+   "pass": 1
+  },
+  {
+   "id": "d4f090fe-fd5f-465e-8e60-5c1a7e5aa2be",
+   "why": "dup_set",
+   "note": "Same fact as 234dfcd6 (Haunter becomes Gengar by trade).",
+   "pass": 1
+  },
+  {
+   "id": "7a4a7e6c-a8e4-43de-88e2-79a12611a5be",
+   "why": "dup_live",
+   "note": "Same fact as the live question about Tajiri collecting insects.",
+   "pass": 1
+  },
+  {
+   "id": "82711aaf-fa94-44fe-8108-4a0cb6291206",
+   "why": "dup_live",
+   "note": "Same fact as the live question about Tajiri collecting insects.",
+   "pass": 1
+  },
+  {
+   "id": "0891a65f-3b73-4539-a5d5-88e84b966b93",
+   "why": "may_change",
+   "note": "New games may add more Eevee evolutions.",
+   "pass": 1
+  },
+  {
+   "id": "1cd7a5b6-2c3c-43ef-aa08-13cea830d7dd",
+   "why": "dup_live",
+   "note": "Same fact as the live question about Tajiri collecting insects.",
+   "pass": 1
+  },
+  {
+   "id": "6158a322-9883-40fb-8a74-210d47eb41a8",
+   "why": "dup_set",
+   "note": "Same fact as 34c408f3 (Pikachu is No. 25).",
+   "pass": 1
+  },
+  {
+   "id": "fc46f343-a30f-4670-8850-621e243d7a28",
+   "why": "dup_live",
+   "note": "The meaning of 'chu' is already live, twice.",
+   "pass": 1
+  },
+  {
+   "id": "27ab3d76-2e7b-42cf-bd5d-6dbbb802e831",
+   "why": "spoiler",
+   "note": "The explanation gives away the secret final battle with Red.",
+   "pass": 1
+  },
+  {
+   "id": "a26b9de2-413d-479d-8acf-d960ce66f00f",
+   "why": "dup_set",
+   "note": "Same fact as e3d323fa (Paldea is based on Spain/Iberia).",
+   "pass": 1
+  },
+  {
+   "id": "c275dae6-4041-4df2-b08c-47e134a6756d",
+   "why": "dup_set",
+   "note": "Same fact as e3d323fa (Paldea is based on Spain/Iberia).",
+   "pass": 1
+  },
+  {
+   "id": "aea245b1-3be4-49df-a883-73bfad2b6697",
+   "why": "spoiler",
+   "note": "Says who wins in the series.",
+   "pass": 1
+  },
+  {
+   "id": "acf2e470-ec3c-4f03-ba61-005ae22caa54",
+   "why": "spoiler",
+   "note": "The explanation reveals that Misty and Ash part ways.",
+   "pass": 1
+  },
+  {
+   "id": "d3bd46cc-3790-47dd-bcf9-3aac2b73bde4",
+   "why": "tone",
+   "note": "'Čím vnukem je' is wrong Czech.",
+   "pass": 1
+  },
+  {
+   "id": "48c2fb28-d432-4489-aabf-a8513554623e",
+   "why": "spoiler",
+   "note": "Reveals that the Team Rocket boss is the eighth gym leader.",
+   "pass": 1
+  },
+  {
+   "id": "9aa78f8f-011a-4054-bf3e-32085ffb19f7",
+   "why": "spoiler",
+   "note": "Reveals the rival as champion, a twist in the game.",
+   "pass": 1
+  },
+  {
+   "id": "b34c7898-8b63-416b-88e6-8ff4bb373447",
+   "why": "spoiler",
+   "note": "The explanation reveals Reynolds' twist role at the end of the film.",
+   "pass": 1
+  },
+  {
+   "id": "02e99baf-71fd-4249-b405-695c9156aed6",
+   "why": "spoiler",
+   "note": "Gives away the film's climax and ending.",
+   "pass": 1
+  },
+  {
+   "id": "cad6ddc9-3e02-470b-b774-50c6df8195a4",
+   "why": "dup_live",
+   "note": "Pikachu's coffee is already live.",
+   "pass": 1
+  },
+  {
+   "id": "c2ab9a90-2af8-47e9-922d-b4e2cbfc2981",
+   "why": "dup_set",
+   "note": "Same fact as c668302e (Arbok spelled backwards).",
+   "pass": 1
+  },
+  {
+   "id": "a0ecf966-8622-40f5-9349-a2f5f21d4b35",
+   "why": "dup_live",
+   "note": "The meaning of 'chu' is already live.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "5f2feb0a-f924-4115-8a1d-c539e45a7f65",
+   "field": "correct_answer",
+   "new": "Přibylo ho 128 kusů",
+   "why": "Zdroj říká, že počet šestého předmětu vzroste o 128. Formulace \"Znásobil se\" je nepřesná, protože počet se nenásobí, ale zvýší o 128."
+  },
+  {
+   "id": "5f2feb0a-f924-4115-8a1d-c539e45a7f65",
+   "field": "alternative_answers",
+   "new": [
+    "jeho počet vzrostl o 128",
+    "přibylo ho",
+    "zvýšil se počet",
+    "jeho počet vzrostl",
+    "zmnožil se",
+    "namnožil se",
+    "znásobil se"
+   ],
+   "why": "Zdroj říká, že počet šestého předmětu vzroste o 128. Formulace \"Znásobil se\" je nepřesná, protože počet se nenásobí, ale zvýší o 128."
+  },
+  {
+   "id": "0e7c1624-0f2e-4ee9-8e65-b7df4fde3ef8",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Jet",
+   "why": "Fakt je správný: ANA zahájila provoz Pokémon Jetů v roce 1998 jako první. Zdrojová URL má chybný zápis, takže ji nahrazuji správnou."
+  },
+  {
+   "id": "3a1f6678-2f32-4616-8c1f-3be82f7e375d",
+   "field": "source_url",
+   "new": "https://bulbapedia.bulbagarden.net/wiki/Kabuto_(Pok%C3%A9mon)",
+   "why": "The fact is right (Kabuto is based on a horseshoe crab, ostrorep in Czech). The source is a Bulbapedia user subpage, so I replaced it with the Kabuto article."
+  },
+  {
+   "id": "3a1f6678-2f32-4616-8c1f-3be82f7e375d",
+   "field": "source_excerpt",
+   "new": "Kabuto appears to be based on a horseshoe crab.",
+   "why": "The fact is right (Kabuto is based on a horseshoe crab, ostrorep in Czech). The source is a Bulbapedia user subpage, so I replaced it with the Kabuto article."
+  },
+  {
+   "id": "0873d783-b93e-4df8-afe9-9fb1a3b7ae52",
+   "field": "explanation",
+   "new": "Ve hrách Pokémon Gold a Silver se ninja Koga stal členem Elitní čtyřky. Jeho gym ve Fuchsia City převzala dcera Janine.",
+   "why": "Koga joined the Elite Four in Gen II and Janine took over the gym (confirmed). But the explanation wrongly says he replaced Agatha, who is not in the Gen II Elite Four. Source excerpt also was not from a fetched page."
+  },
+  {
+   "id": "0873d783-b93e-4df8-afe9-9fb1a3b7ae52",
+   "field": "source_excerpt",
+   "new": "Koga is a Gym Leader in Generation I and a member of the Elite Four in Generation II; his daughter Janine takes over the Fuchsia Gym.",
+   "why": "Koga joined the Elite Four in Gen II and Janine took over the gym (confirmed). But the explanation wrongly says he replaced Agatha, who is not in the Gen II Elite Four. Source excerpt also was not from a fetched page."
+  },
+  {
+   "id": "58346c4d-1bfb-432e-9f19-b882628b1907",
+   "field": "alternative_answers",
+   "new": [
+    "Pikaču"
+   ],
+   "why": "Fact right, but alternative_answers contains a duplicate entry."
+  },
+  {
+   "id": "aa99b571-727d-4dc6-b775-1e2ec55baba0",
+   "field": "explanation",
+   "new": "Charizard měl 120 HP a jeho útok Fire Spin dával 100 poškození, takže jedním zásahem vyřadil většinu soupeřů. Proto se stal vysněnou kartou dětí na školním dvoře.",
+   "why": "Charizard 4/102 Base Set má 120 HP a Fire Spin dává 100 poškození (Bulbapedia, přes vyhledávání, protože stránku se nepodařilo načíst). Tvrzení „víc než kterýkoli jiný útok v sadě“ jsem ze zdrojů nepotvrdil, proto ho z vysvětlení vyřazuji. Odpověď 120 je správná."
+  }
+ ]
+}

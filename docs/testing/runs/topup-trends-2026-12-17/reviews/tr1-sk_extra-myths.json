@@ -1,0 +1,282 @@
+{
+ "keep": [
+  "a3eddd3c-39f8-4cfa-8222-065ffaeabe66",
+  "d0839a39-9238-47c9-bef0-f42dbcf538fe",
+  "f8ae3377-9c6a-44de-b8f0-59bbeb5155f9",
+  "2dfa296a-d4cf-4b30-a0bb-d77a16ec7820",
+  "9180c6fe-2574-4740-9fa2-4c447048f16a",
+  "319c6e5a-64a2-48e4-81da-55e297c761ef",
+  "61fa3741-81f3-4ede-9e00-809c998307d9",
+  "7ffc18f0-459b-4a5d-938d-4540b7d5e241",
+  "c5ea1bbf-8d0b-4fbe-828f-db644b7c8ca3",
+  "bd1b0804-31f5-402e-930a-f8d78280498e",
+  "a5d7a4c5-6d53-4721-a138-1206a9f2fbea",
+  "636615b2-3f77-43aa-a046-fb95e739de09",
+  "3f943ae0-1e58-49b5-85e8-ce1baefd4825",
+  "ab317d70-73fa-480e-b80b-86b31ea66f53",
+  "f0435292-584e-493e-9889-a95c2aaab3ae",
+  "e13615c8-4f6e-497f-ac34-f284a94f3184",
+  "c0ca926f-d305-4183-96e2-dec0e3f0bdfd",
+  "e0b265a9-6713-4392-987a-e76e2982c6f7",
+  "1ad0faaa-1305-41a3-9c94-0bff3d3bc777",
+  "0d4bc510-fdbd-47dc-ae72-0a39cde5404f",
+  "6dea0043-3386-486c-ba69-f4209702b16f",
+  "bc8e64b6-dbe7-4693-83e0-c6681c356e24",
+  "d4022de0-c616-400c-8bee-f60630c2602e",
+  "21278793-f2ff-4eac-acaf-155241787c8b",
+  "7e54c6a7-39db-4293-8c00-35492324b737",
+  "90563a30-b8cf-4ca9-beb2-0c55bc0e2b57",
+  "10f7cc82-ee05-47b4-8cfa-51e78f0155d0",
+  "291c80b8-5a29-41f8-9b28-5075395d0402",
+  "48893702-a213-4e9a-95c1-4ec51bc907e4",
+  "2fca6138-afdc-43fa-8af7-bbce401bfe12",
+  "af9dc733-ee57-4cb3-b883-1af60ba7e328",
+  "ffc9d8e7-1f41-457b-8fab-f37aa355bf9a",
+  "888685f7-d8a4-4d4d-ac98-c2714bd0711c",
+  "87ef3cb5-da75-4a16-9037-c1bade886707",
+  "9a662cb7-1aa7-4c56-bed2-7369e224463b",
+  "c65b2b53-d5b5-49a3-bea6-5a5b8958a24c",
+  "e353cccf-d680-48c1-9b45-83f0ae2a726c",
+  "9e386a4d-bd7c-485b-a6e4-1b7dd1caaf8c",
+  "13a37a85-f314-4b37-972a-6e8af5f08fef",
+  "e3ae3031-20f5-4a07-acfc-cfe86a147742",
+  "d7c6556d-0aba-4ecc-bd2f-edc29ca7099e",
+  "87dc036c-0be8-4453-baa0-a92210ef16a0",
+  "51cbcff5-b905-4fc4-8ae1-bafada46e965",
+  "b123dc3c-b751-4bec-ab72-c7ba0930a5c2",
+  "66112e82-951a-4005-8e4b-188002f29422",
+  "596b1ff6-6f93-4f1b-8fca-c3d19914231a",
+  "b8b54e81-3350-4f84-81d5-49c533874c68",
+  "7f6ed1f9-ea1d-4154-97ba-9049ac1c1a39",
+  "7b5f3316-54b8-4db8-872e-2f3edb046179",
+  "cb9f267e-be5d-41dd-8c19-caaffc64dce5",
+  "e5786a4b-cd9b-41ed-801e-0846562b8c48",
+  "bcd73d4c-1a68-4aec-be45-d94f1d6c2bb0",
+  "462486a7-21ce-4e15-bd6e-73a2c38558e8",
+  "2cad97f7-7749-4762-94ca-989b066b41fb",
+  "db360ffa-d79a-4196-b831-1b22b4f5dbe9",
+  "7ea3efd0-6d5c-4131-8ac1-517d7f77221a",
+  "260c57a1-db3d-44d8-8e32-489d945ca011",
+  "7aed7495-2565-456c-9550-c833a4760243",
+  "e4f4fbea-0e20-4fe1-9201-8b2a57a2d24e",
+  "5f6b528e-0fd3-43b4-9793-6522a3d54536",
+  "edc19f65-d803-42f1-a9ae-75cd710d1bef",
+  "0366c553-c142-4478-a904-4d3698c7fb42",
+  "d03cf118-f288-4624-920e-e119b1efc66d",
+  "1ca66bba-a728-49a9-bc56-325df11d009a",
+  "34c3a3f8-068c-443f-b19b-1bbafd811d6d",
+  "bcfa610e-36fe-47b9-b345-9cc5d8998009",
+  "84014277-f510-459e-8817-92cb42151f2b",
+  "88db4569-1619-478a-ab01-40bbf7aaccaa",
+  "ce5b5e2a-2922-4eb2-885f-d56966f1aa4c",
+  "99e9e56a-5113-478a-ad6f-12d878ea24de",
+  "e350a1c5-6466-46ef-ad70-899d3d4c83c1",
+  "d7a00d40-77bc-4800-bd92-bb9e560f383a",
+  "412fcbde-e071-4edb-a895-627494c0b022",
+  "315da371-5c10-4971-a832-c0d2a60f9a96",
+  "437ecff5-e6cb-403e-8f99-d618a0a41551",
+  "747b8674-4115-43c8-a55e-c7c4eed532fc",
+  "59cf6ee2-d19c-4b6d-bb9a-c0c2332237fd",
+  "cc1daedc-188d-4f37-93ef-b5c4ffd48f08",
+  "10cfaa3d-bc4e-4ebe-9bf6-7cb25654e88f",
+  "caddf17a-501c-44b2-bda7-e0b86f430584",
+  "92df5306-435c-4dc2-a572-a9527019ba4b",
+  "f83b3a89-aaa9-4a61-8318-eaac77387d1b",
+  "0e53801e-222d-43b0-b439-008e8afc7ff7",
+  "16ef2a2d-5de8-4b88-87be-b82633be919c"
+ ],
+ "drop": [
+  {
+   "id": "571933fa-3468-47f6-9ef5-aa77ff29640b",
+   "why": "dup_set",
+   "note": "Versace Medusa; kept 92df5306",
+   "pass": 1
+  },
+  {
+   "id": "e30a0893-1969-4345-a65d-e2b420357768",
+   "why": "dup_set",
+   "note": "same Athens contest as 6dea0043; olive tree is the cliché part",
+   "pass": 1
+  },
+  {
+   "id": "155895a8-2a63-467c-9d49-56ad57b58c49",
+   "why": "dup_set",
+   "note": "Athens contest already covered by 6dea0043",
+   "pass": 1
+  },
+  {
+   "id": "14a8b7c2-0267-4b95-90e5-2e310c7199d8",
+   "why": "dup_set",
+   "note": "Athena's owl, same as c65b2b53 (explanation even repeats the euro coin)",
+   "pass": 1
+  },
+  {
+   "id": "aa468a25-6c48-4819-995f-640680ecca65",
+   "why": "dup_set",
+   "note": "same marriage as d7c6556d, just asked the other way round",
+   "pass": 1
+  },
+  {
+   "id": "7113683a-bc8e-42d8-8d18-7e1be2a0868b",
+   "why": "dup_set",
+   "note": "same as bcd73d4c; kept the open-answer version",
+   "pass": 1
+  },
+  {
+   "id": "f0755c65-afb5-42f9-a098-b77ba0589832",
+   "why": "dup_set",
+   "note": "Achilles dipped in the Styx, same story as 2cad97f7; the heel is the cliché",
+   "pass": 1
+  },
+  {
+   "id": "d8bf4fb0-2348-437b-ae12-4a8ca4b1b647",
+   "why": "dup_set",
+   "note": "Ajax club, overlaps 1ad0faaa; the answer is already in the club's name",
+   "pass": 1
+  },
+  {
+   "id": "52845e3f-19e4-4cbf-a5ab-dec02d8dd606",
+   "why": "dup_set",
+   "note": "Mask of Agamemnon, same as af9dc733",
+   "pass": 1
+  },
+  {
+   "id": "f70b3fa6-ee01-474d-875c-271132792df3",
+   "why": "dup_set",
+   "note": "Mentor and Telemachus, same fact as edc19f65",
+   "pass": 1
+  },
+  {
+   "id": "1623807e-ae4d-4e33-9174-9e7081c26927",
+   "why": "dup_set",
+   "note": "mentor, same as edc19f65",
+   "pass": 1
+  },
+  {
+   "id": "65a1a13d-279b-450f-8be5-cbbea5296528",
+   "why": "dup_set",
+   "note": "Penelope's shroud, same as d03cf118",
+   "pass": 1
+  },
+  {
+   "id": "c522dddd-9661-4320-8b07-1159199adec7",
+   "why": "dup_set",
+   "note": "Versace Medusa; kept 92df5306",
+   "pass": 1
+  },
+  {
+   "id": "16a6a59e-2c92-484c-9d0f-440886833c9c",
+   "why": "dup_set",
+   "note": "Cassiopeia W, same as c0ca926f",
+   "pass": 1
+  },
+  {
+   "id": "d5e330bf-57e2-4bd7-9bd6-d1b56804ea5c",
+   "why": "dup_set",
+   "note": "Ariadne's thread, same as ffc9d8e7",
+   "pass": 1
+  },
+  {
+   "id": "3c2594bf-d657-4acb-b589-e3927c324520",
+   "why": "dup_set",
+   "note": "Daedalus and Minos labyrinth, same as 34c3a3f8",
+   "pass": 1
+  },
+  {
+   "id": "dda95194-0b29-45a1-ba83-9d5d4b58e57d",
+   "why": "dup_set",
+   "note": "Echo and Narcissus, same as ab317d70",
+   "pass": 1
+  },
+  {
+   "id": "21c969fa-88af-4720-b606-312172ea0664",
+   "why": "dup_set",
+   "note": "Echo could only repeat words, covered by 319c6e5a",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "2dfa296a-d4cf-4b30-a0bb-d77a16ec7820",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Orpheus_and_Eurydice",
+   "why": "Fakt je správny (Orfeus okúzlil Kerbera). Zdrojová URL má nekanonický tvar hostiteľa, treba normálnu."
+  },
+  {
+   "id": "e13615c8-4f6e-497f-ac34-f284a94f3184",
+   "field": "explanation",
+   "new": "Subaru je japonský názov pre Plejády. V gréckych bájach je to sedem sestier, dcér titana Atlasa. V logu je šesť hviezd, ktoré symbolizujú zlúčenie piatich firiem do jednej spoločnosti.",
+   "why": "Fakt je správny, ale vysvetlenie šiestich hviezd je nepresné. Subaru uvádza zlúčenie piatich firiem do Fuji Heavy Industries."
+  },
+  {
+   "id": "51cbcff5-b905-4fc4-8ae1-bafada46e965",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Hermes",
+   "why": "Fakt je správny, ale zdrojová URL je nezvyčajná doména wikipedia.com; použiť en.wikipedia.org."
+  },
+  {
+   "id": "b123dc3c-b751-4bec-ab72-c7ba0930a5c2",
+   "field": "correct_answer",
+   "new": "Héfaistos",
+   "why": "Slovenský tvar je Héfaistos (s dĺžňom); alternatíva „Héfaistos kováč“ a „Hefaistus“ sú zbytočné."
+  },
+  {
+   "id": "b123dc3c-b751-4bec-ab72-c7ba0930a5c2",
+   "field": "alternative_answers",
+   "new": [
+    "Hefaistos",
+    "Hephaistos",
+    "Héfaistos"
+   ],
+   "why": "Slovenský tvar je Héfaistos (s dĺžňom); alternatíva „Héfaistos kováč“ a „Hefaistus“ sú zbytočné."
+  },
+  {
+   "id": "596b1ff6-6f93-4f1b-8fca-c3d19914231a",
+   "field": "alternative_answers",
+   "new": [
+    "granátové jablká",
+    "granátové zrniečka",
+    "zrnká granátového jablka",
+    "granátovník",
+    "granátové zrnká"
+   ],
+   "why": "Fakt správny; alternatívna odpoveď duplikuje správnu odpoveď, treba ju odstrániť."
+  },
+  {
+   "id": "7b5f3316-54b8-4db8-872e-2f3edb046179",
+   "field": "explanation",
+   "new": "Atlas sa po návrate nechcel znova ujať neba, tak ho Herakles lstivo poprosil, aby ho podržal len na chvíľu, kým si upraví vankúšik na pleciach. Potom s jablkami odišiel.",
+   "why": "Fakt je správny (Atlas prinesie jablká Hesperidiek). Vysvetlenie je však zle poskladané: Atlas sa nechcel vrátiť k nebu a Herakles ho prefíkane oklamal."
+  },
+  {
+   "id": "e5786a4b-cd9b-41ed-801e-0846562b8c48",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Eris_(mythology)",
+   "why": "Fakt je správny (Eris, svadba Pélea a Thetis). Zdrojová URL je chybná (Kalliste), treba článok o Eris."
+  },
+  {
+   "id": "260c57a1-db3d-44d8-8e32-489d945ca011",
+   "field": "question",
+   "new": "Ako sa volá škodlivý program, ktorý sa v počítači tvári ako užitočný?",
+   "why": "Trójsky kôň nie je vírus, ale samostatný typ škodlivého softvéru (zdroj ESET to tak uvádza). Slovo „vírus“ v otázke je nepresné."
+  },
+  {
+   "id": "99e9e56a-5113-478a-ad6f-12d878ea24de",
+   "field": "question",
+   "new": "Kto podľa Apollodora poradil Ariadne, aby dala Théseovi do labyrintu klbko nite?",
+   "why": "Podľa Apollodora poradil Ariadne s niťou Daidalos. Iné pramene (napr. Plutarchos) uvádzajú iný pôvod nápadu, preto treba uviesť zdroj. Excerpt tiež obsahuje poznámku „paraphrased from memory“, ktorá do citátu nepatrí."
+  },
+  {
+   "id": "99e9e56a-5113-478a-ad6f-12d878ea24de",
+   "field": "source_excerpt",
+   "new": "Ariadne ... at his suggestion she gave Theseus a thread when he went in (Apollodorus, Epitome 1.8)",
+   "why": "Podľa Apollodora poradil Ariadne s niťou Daidalos. Iné pramene (napr. Plutarchos) uvádzajú iný pôvod nápadu, preto treba uviesť zdroj. Excerpt tiež obsahuje poznámku „paraphrased from memory“, ktorá do citátu nepatrí."
+  },
+  {
+   "id": "0e53801e-222d-43b0-b439-008e8afc7ff7",
+   "field": "question",
+   "new": "Po ktorej obludě z gréckych mýtov je pomenované najväčšie súhvezdie na oblohe?",
+   "why": "Fakt platí (Hydra je najväčšie súhvezdie), ale v otázke je gramatická chyba „obludne“."
+  }
+ ]
+}

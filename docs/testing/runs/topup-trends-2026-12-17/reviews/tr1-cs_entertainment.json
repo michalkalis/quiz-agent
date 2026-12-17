@@ -1,0 +1,49 @@
+{
+ "keep": [
+  "ef685161-28bc-40a0-9e65-27d26cc6769d",
+  "45b70f99-b2df-4b8d-a1a9-e9af73f7fb2f",
+  "801c2fcb-4d94-49e8-aa2c-bca02286d683",
+  "f59f2f4d-009e-4144-91c6-503d5deaa81d",
+  "37f5c850-8780-42de-97ad-659efdecdc64",
+  "b62ca45e-fb8f-4eb3-9d29-5f738e237dc8",
+  "6191ec8c-2c91-4f8e-ba82-6766d0d47bf3",
+  "f34f33f4-e551-4eb5-b32d-02c1a9620d28",
+  "67ba924b-0e46-4d37-a352-0c28e7d0c3a5",
+  "c6ca76e2-fb53-4e02-9c6e-a13f7dada2fa",
+  "be4cf9a6-618a-4589-ad25-191c4db0c6c0",
+  "e6744f0d-5c6c-498d-9aea-86cf18bffeea",
+  "3b73eb64-0894-4cb0-91a9-730f77cb3eee",
+  "d0f23104-300c-419b-9280-e734fba15aa2",
+  "186739f8-c220-4fdf-b78f-af1fd350b6dc",
+  "dc11c12b-e3d4-47b7-9693-8d32b2425ab1",
+  "37c897bf-9bed-4d50-971c-ee721038b3f9",
+  "5cf416bf-1feb-4ba1-80fe-fc5d96534001"
+ ],
+ "drop": [],
+ "fix": [
+  {
+   "id": "37f5c850-8780-42de-97ad-659efdecdc64",
+   "field": "explanation",
+   "new": "Romantický Darcy se o řadu let později proměnil v Toma Wambsganse, podlézavého zetě ze seriálu Boj o moc, a dostal za něj cenu Emmy.",
+   "why": "Odpověď správná, ale „o dvacet let později“ je nepřesné: Boj o moc začal v roce 2018, tedy asi o 13 let po filmu z roku 2005."
+  },
+  {
+   "id": "186739f8-c220-4fdf-b78f-af1fd350b6dc",
+   "field": "explanation",
+   "new": "Hladoví chlapci losovali, kdo půjde požádat o přídavek, a los padl na Olivera. Jeho věta „Prosím, pane, chtěl bych ještě“ vyvolala takové pohoršení, jako by spáchal zločin.",
+   "why": "Gruel is correct, but the explanation says Oliver 'won' the lottery. Per Wikipedia he drew the short straw, so the lot fell on him."
+  },
+  {
+   "id": "5cf416bf-1feb-4ba1-80fe-fc5d96534001",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Little_Women",
+   "why": "Fact is right (Wikipedia: 'Alcott portrayed herself as Jo'), but the Mental Floss URL returns 404. Replace the source."
+  },
+  {
+   "id": "5cf416bf-1feb-4ba1-80fe-fc5d96534001",
+   "field": "source_excerpt",
+   "new": "Alcott portrayed herself as Jo.",
+   "why": "Fact is right (Wikipedia: 'Alcott portrayed herself as Jo'), but the Mental Floss URL returns 404. Replace the source."
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "keep": [
+  "cad09356-4b0b-4965-a979-f99e817997a0",
+  "623a686c-d400-4a44-bd3b-2e5a24a97f1c",
+  "868c8f21-6751-48f6-aeb6-f1ae750c85b4",
+  "ab258600-70d1-4d8a-b5b9-d2c599901b58",
+  "fb57d4e8-4ce2-4992-b448-0c4d9e54796e",
+  "66507957-2ce2-4095-9874-1c8cf0655bb2",
+  "1a5179d3-418b-4923-8a87-249e68486955",
+  "87873981-bf84-4bf6-a19c-2d51160c0f58",
+  "ac22ba98-7877-4a93-a17e-a1d0635aff30",
+  "308d9c4f-3f18-499b-93a2-1546193cace0",
+  "bd0a95f4-2335-4f28-8b10-28c12a517f09",
+  "cd414ba6-b9e1-45ec-bcba-b09d71616924",
+  "0739953b-0137-4a55-bded-958f2fce2d35",
+  "2b5ead3f-74ca-4781-8b42-784563fb1b00",
+  "f6dc2596-02dd-4bfd-a54a-54ab0f26343a",
+  "9c566ca0-3731-417a-812b-aadb5b69b1cf",
+  "fc684528-42e0-48be-9eaa-7bbba6a30b34",
+  "f673baae-61b9-4988-9b79-2ace051b4fa8",
+  "f19d016d-b28d-4c1e-a086-cbba8afb2146",
+  "defee124-ef38-46ed-9c8a-cb3882b0debc",
+  "7ed5255d-173d-46dc-bc0b-a851853a4203",
+  "e70e523f-8192-4198-b49a-8fad4eadee68"
+ ],
+ "drop": [
+  {
+   "id": "c6429f23-3a8b-4709-bc84-54a0bb22cf88",
+   "why": "dup_live",
+   "note": "Nickelodeon is already live",
+   "pass": 1
+  },
+  {
+   "id": "7947794c-8887-4433-a2e9-f92ed11302e9",
+   "why": "dup_live",
+   "note": "Panem / bread and circuses is already live",
+   "pass": 1
+  },
+  {
+   "id": "654674e1-bb9e-46d4-b6cc-b75c98ad4ae0",
+   "why": "dup_live",
+   "note": "Переспівниця is already live",
+   "pass": 1
+  },
+  {
+   "id": "6c808410-5f5a-49d5-bdc1-9c8ea24446a8",
+   "why": "dup_live",
+   "note": "Tenth Games is already live",
+   "pass": 1
+  },
+  {
+   "id": "d76ff280-80d1-4a39-8b44-977bc5ccfe62",
+   "why": "dup_live",
+   "note": "Lionsgate founded in Canada is already live",
+   "pass": 1
+  },
+  {
+   "id": "24b7cab2-b928-49d3-b567-e66e4aac851a",
+   "why": "dup_live",
+   "note": "Top-grossing film (Catching Fire) is already live",
+   "pass": 1
+  },
+  {
+   "id": "3aa8aabb-3919-4062-9528-4a7639b416d5",
+   "why": "dup_live",
+   "note": "Lawrence's natural hair colour is already live",
+   "pass": 1
+  },
+  {
+   "id": "b99ac9cf-a147-465f-b604-4732877c0673",
+   "why": "dup_live",
+   "note": "Georgian archery coach is already live",
+   "pass": 1
+  },
+  {
+   "id": "6d796eaf-f122-4ca8-b506-15a7018dddcd",
+   "why": "dup_live",
+   "note": "Kiefer is already live",
+   "pass": 1
+  },
+  {
+   "id": "e224e424-af6b-49e3-8ddf-93912c3716b8",
+   "why": "dup_live",
+   "note": "Hawaii arena is already live; the explanation also wrongly says Kauai",
+   "pass": 1
+  },
+  {
+   "id": "a9fb28d6-e88c-412e-ae19-92228440e233",
+   "why": "dup_live",
+   "note": "Same arena location as the live Hawaii question",
+   "pass": 1
+  },
+  {
+   "id": "58b0505f-c097-4f90-80ee-f8fb7fab086f",
+   "why": "not_voice",
+   "note": "Options are long phrases; live already has North Carolina",
+   "pass": 1
+  },
+  {
+   "id": "f9328dd4-1e34-473e-be97-ee98430eb0d4",
+   "why": "dup_live",
+   "note": "Viola Davis EGOT is already live",
+   "pass": 1
+  },
+  {
+   "id": "e4bb9444-f8b5-45ea-88b5-b20d8c171b66",
+   "why": "dup_live",
+   "note": "The Civil Wars is already live",
+   "pass": 1
+  },
+  {
+   "id": "861d7700-500a-462e-8261-4acb3496615c",
+   "why": "dup_live",
+   "note": "Panem / bread and circuses is already live",
+   "pass": 1
+  },
+  {
+   "id": "fc247a42-d49d-4d31-9ab8-aa84236ca6dc",
+   "why": "dup_live",
+   "note": "Theseus and the Minotaur is already live",
+   "pass": 1
+  },
+  {
+   "id": "a686a962-6470-4a38-a4c5-26700ca1cd35",
+   "why": "dup_live",
+   "note": "District 7 is already live",
+   "pass": 1
+  },
+  {
+   "id": "43f769fb-740b-465a-b35e-894d5ccef6a2",
+   "why": "dup_live",
+   "note": "Стрілолист is already live",
+   "pass": 1
+  },
+  {
+   "id": "01477f5b-b317-4caa-983e-acf4bf668de6",
+   "why": "dup_live",
+   "note": "Стрілолист is already live",
+   "pass": 1
+  },
+  {
+   "id": "a7ef096e-c52f-4727-b062-2a7c6edb88ad",
+   "why": "dup_live",
+   "note": "Стрілолист is already live",
+   "pass": 1
+  },
+  {
+   "id": "c1225927-3e87-4010-85da-949171f6ac85",
+   "why": "dup_live",
+   "note": "Jabberjays for spying is already live; the row also has no source",
+   "pass": 1
+  },
+  {
+   "id": "317828d7-5ca1-4e38-8fc7-3e3529e55966",
+   "why": "dup_live",
+   "note": "Collins in children's TV (Nickelodeon) is already live",
+   "pass": 1
+  },
+  {
+   "id": "3f92e946-c0a0-4dd2-a552-4e291401d592",
+   "why": "dup_set",
+   "note": "Covered by cd414ba6 (50th vs 10th Games)",
+   "pass": 1
+  },
+  {
+   "id": "7ade96b9-7e5e-49ae-99df-bd2e086081e2",
+   "why": "dup_live",
+   "note": "Francis Lawrence directing Sunrise is already live",
+   "pass": 1
+  },
+  {
+   "id": "8bb752ff-845a-4c10-b5a2-b48b28f71caf",
+   "why": "dup_live",
+   "note": "District 4 seaweed bread is already live",
+   "pass": 1
+  },
+  {
+   "id": "286c16ba-fa5e-4157-80e5-821678d138a3",
+   "why": "dup_live",
+   "note": "Lamb stew with prunes is already live",
+   "pass": 1
+  },
+  {
+   "id": "e14ed86e-585c-4bfe-b81e-0b50110018d4",
+   "why": "dup_live",
+   "note": "Train speed is already live",
+   "pass": 1
+  },
+  {
+   "id": "138fbd3d-dfb6-4d59-9f44-8bef270553c4",
+   "why": "dup_live",
+   "note": "Jeffrey Wright as Gordon is already live",
+   "pass": 1
+  },
+  {
+   "id": "991daaca-d007-4d21-919d-f1d576c9b2a0",
+   "why": "dup_live",
+   "note": "Hoffman as Capote is already live",
+   "pass": 1
+  },
+  {
+   "id": "675e4fd5-fe30-46fe-88ab-f2a90ecab1de",
+   "why": "dup_live",
+   "note": "Sugar cube is already live",
+   "pass": 1
+  },
+  {
+   "id": "14c38303-f350-4318-853e-9e31384c79d4",
+   "why": "dup_live",
+   "note": "Collins as co-writer of the screenplay is already live",
+   "pass": 1
+  },
+  {
+   "id": "11a43651-630a-4267-9700-dd32146bf1c3",
+   "why": "dup_live",
+   "note": "Hawaii arena is already live",
+   "pass": 1
+  },
+  {
+   "id": "25413a31-93e6-4998-9ebf-b23265e2d049",
+   "why": "dup_live",
+   "note": "CoverGirl is already live",
+   "pass": 1
+  },
+  {
+   "id": "21515b7e-c966-41d7-8a9c-504b82dba199",
+   "why": "dup_live",
+   "note": "Dragon Tattoo costumes is already live",
+   "pass": 1
+  },
+  {
+   "id": "d6e340fd-8f12-4701-abe4-c533fc16cc66",
+   "why": "dup_live",
+   "note": "Motiongate Dubai is already live",
+   "pass": 1
+  },
+  {
+   "id": "1ed0cb35-43f5-4543-b635-9d09efcb5b48",
+   "why": "dup_live",
+   "note": "The Starving Games is already live",
+   "pass": 1
+  },
+  {
+   "id": "aaa773b2-9bee-47f6-980c-aa078636218d",
+   "why": "dup_live",
+   "note": "New York exhibition is already live",
+   "pass": 1
+  },
+  {
+   "id": "e4c91a42-a6ee-4cc5-bcd9-6eec79e31546",
+   "why": "dup_live",
+   "note": "CoverGirl is already live",
+   "pass": 1
+  },
+  {
+   "id": "2066f423-81ab-4fc6-931f-074a9cd1d39d",
+   "why": "dup_live",
+   "note": "Barbie is already live",
+   "pass": 1
+  },
+  {
+   "id": "f18099ec-6ee2-41ca-a73e-177154fe58bc",
+   "why": "dup_live",
+   "note": "Katniss named after a plant is already live",
+   "pass": 1
+  },
+  {
+   "id": "3ba49903-b72b-485c-8b2d-1bbea37d8337",
+   "why": "dup_live",
+   "note": "Lenny Kravitz is already live",
+   "pass": 1
+  },
+  {
+   "id": "aa53c678-05a2-4c5c-8992-d7e415d73230",
+   "why": "dup_set",
+   "note": "Same as f6dc2596 (cake decorating)",
+   "pass": 1
+  },
+  {
+   "id": "2ff6d9b9-bcb5-4e66-acd1-bcd6959a14e1",
+   "why": "dup_live",
+   "note": "White rose is already live",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "1a5179d3-418b-4923-8a87-249e68486955",
+   "field": "question",
+   "new": "Біля якого міста стоїть житловий комплекс, що зіграв Капітолій у «Сойці-переспівниці. Частина 2»?",
+   "why": "Факт вірний (Abraxas, Нуазі-ле-Гран, передмістя Парижа), але офіційна українська назва частини: «Сойка-переспівниця»."
+  },
+  {
+   "id": "ac22ba98-7877-4a93-a17e-a1d0635aff30",
+   "field": "question",
+   "new": "Якого персонажа оригінальних фільмів «Голодних ігор» у юності грає Том Блайт?",
+   "why": "Оригінальних фільмів чотири, а не «перша трилогія»; Блайт грає юного Сноу."
+  },
+  {
+   "id": "308d9c4f-3f18-499b-93a2-1546193cace0",
+   "field": "question",
+   "new": "Хто у фільмі «Сойка-переспівниця. Частина 1» співає «The Hanging Tree»?",
+   "why": "Факт вірний; українська назва фільму — «Сойка-переспівниця», а не «пересмішниця»."
+  }
+ ]
+}

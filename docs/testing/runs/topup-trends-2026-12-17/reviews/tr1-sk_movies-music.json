@@ -1,0 +1,69 @@
+{
+ "keep": [
+  "88e0edca-0282-4aee-a116-e853b1053074",
+  "1d1c19e0-f28d-48eb-b8ad-57f172ca41bb",
+  "24e8fd4d-f2e9-49d5-a0ca-b4679e39a1d8",
+  "141676cc-49e3-4dcf-80b9-18cf8fb708a2",
+  "c0ff4529-a022-49e5-a7e9-507306b60172",
+  "90378027-5e1f-4c01-97cb-8d1540bbff49",
+  "6eae15a6-0e8d-41be-a93b-0339c5970c6f",
+  "c4baa482-3dea-4222-a641-74fafe60c204",
+  "e6cd387e-dc17-4531-8e83-c059e98b8c1b",
+  "c015c5dc-3fd4-4cef-8cd5-1353684f0ed0",
+  "c2cda76a-01cc-4a54-9f72-021a688d8a73",
+  "dc298792-d753-4ac6-876d-bb74509eb266",
+  "2a7c80af-3431-4faf-a53d-2d7dffe0b546",
+  "daa0f9d8-2fe8-4ea2-9ad4-59c7234a902c",
+  "3635949b-ae92-448c-a469-5746d8fd2554",
+  "dc5b1400-228a-487d-a407-a76b2d2738c4",
+  "bc69e64a-ddfc-4049-bc22-992a1788d6c0",
+  "65615a37-db89-43d1-b76e-6a64ebbfacb0",
+  "6051542f-1a6d-4db2-96fb-10d3d49bf3ad"
+ ],
+ "drop": [
+  {
+   "id": "1d3f0eab-baad-4ed8-95b1-508d63c0a986",
+   "why": "dup_set",
+   "note": "Same fact as 88e0edca (Jackson standing still in 1993)",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "88e0edca-0282-4aee-a116-e853b1053074",
+   "field": "explanation",
+   "new": "Vyskočil spod pódia a takmer dve minúty len nehybne stál, kým štadión šalel. Jeho vystúpenie potom pomohlo z polčasovej šou urobiť udalosť pre najväčšie hviezdy.",
+   "why": "Wikipedia: stood frozen almost two minutes; answer 'vyše minúty' holds, but explanation's 'minútu a pol' is imprecise."
+  },
+  {
+   "id": "dc298792-d753-4ac6-876d-bb74509eb266",
+   "field": "question",
+   "new": "Ktorý britský porotca sa preslávil tvrdými komentármi v americkej verzii súťaže SuperStar, teda v American Idol?",
+   "why": "Simon Cowell is right, but the American version of SuperStar is American Idol; the question wording is confusing."
+  },
+  {
+   "id": "2a7c80af-3431-4faf-a53d-2d7dffe0b546",
+   "field": "question",
+   "new": "Ktorý slovenský novinár napísal román, podľa ktorého natočili film Sviňa?",
+   "why": "Soltész je autor románu Sviňa (film Sviňa, 2020). V otázke chýba mäkčeň a v vysvetlení je chybný názov „Svinia“. Soltész žije, preto „bol“ nahradiť."
+  },
+  {
+   "id": "2a7c80af-3431-4faf-a53d-2d7dffe0b546",
+   "field": "explanation",
+   "new": "Soltész je investigatívny novinár a v románe Sviňa zúročil to, čo vedel o prepojení politiky, polície a podsvetia.",
+   "why": "Soltész je autor románu Sviňa (film Sviňa, 2020). V otázke chýba mäkčeň a v vysvetlení je chybný názov „Svinia“. Soltész žije, preto „bol“ nahradiť."
+  },
+  {
+   "id": "bc69e64a-ddfc-4049-bc22-992a1788d6c0",
+   "field": "explanation",
+   "new": "Album, nahrávku, pieseň roka aj cenu pre nového interpreta naraz získalo pred ňou len pár umelcov, napríklad Christopher Cross. Billie Eilish bola z nich najmladšia. Debut nahrala s bratom Finneasom doma v spálni.",
+   "why": "Answer correct (Eilish, 18, youngest to win Big 4). Wikipedia calls her the third musician to win all four, so the claim that only Cross did it before her is unsafe; soften the explanation."
+  },
+  {
+   "id": "65615a37-db89-43d1-b76e-6a64ebbfacb0",
+   "field": "explanation",
+   "new": "Beyoncé v roku 2023 prekonala rekord, ktorý desaťročia držal dirigent klasickej hudby Georg Solti s 31 sochami. Dnes ich má 35.",
+   "why": "Beyoncé holds the record (35 wins, Solti 31). Explanation's remark that she never won Album of the Year is outdated (she won it in 2025), so remove it."
+  }
+ ]
+}

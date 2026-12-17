@@ -1,0 +1,85 @@
+{
+ "keep": [
+  "88bb946c-5366-432d-8335-64395f791dbc",
+  "dbde0d5f-3cfa-4d8f-afda-a4ce13f0dbad",
+  "2d02289e-b84a-4c78-b866-ef216b175ca0",
+  "9975283c-4bf3-4c2b-95be-44e834fcf6b7",
+  "37f628b1-e83a-4d18-917b-6d53bee14f70",
+  "9a849723-dd59-40e8-9bf0-1c3c2b67d173",
+  "fff0857a-b934-4f3c-8ca1-93e356742a12",
+  "661aaf00-71f9-4f71-9137-47009c272996",
+  "d13f4b75-c2f5-4e60-b18d-94aac8d69820",
+  "1f115640-fc23-4587-bb2e-76fe5536cd18",
+  "67ec2130-1c71-4dfb-97a7-4c37efaffc62",
+  "b4136ec4-756a-4d0f-92ae-32ff37ecb5fb",
+  "9e022728-bd84-4085-8055-5a9007e046b1",
+  "bb6e9d6a-9413-4e7b-8cc0-c9bfe35fc380",
+  "110fa393-7e45-4050-b2f1-acbdc5d6a658",
+  "fffd2d97-005f-43a4-ab96-86033da6f74e",
+  "aba4781b-2ceb-40f5-b32a-ef74300a45ce",
+  "59d6ccd1-4ac1-46c4-b4fb-730b5688f3d8",
+  "e465c3e9-4a5e-4b42-b8c8-1265f2812812",
+  "23bbb69b-8129-4ebd-a36c-6c737b2a1251",
+  "fae38042-0370-48e5-b6ac-0faf599122d8",
+  "dfcafaf2-dcd2-44d5-9479-7f3bb4b38b2e",
+  "bad838fd-eff3-4015-b6d9-acf4aaba681a",
+  "00656314-af4a-4049-86af-a6b41e4324fa",
+  "a6b8a2a9-de0d-4086-ae52-98920f8ba1d9",
+  "fe688de1-3b91-4f6d-ac4c-59981ebd7616"
+ ],
+ "drop": [
+  {
+   "id": "632a62dd-6095-4c4b-bb1e-4f53592a0252",
+   "why": "may_change",
+   "note": "'найкасовіший в історії' is a current record",
+   "pass": 1
+  },
+  {
+   "id": "80022ba6-44e3-4dc2-9298-66c7bfc3a744",
+   "why": "dup_live",
+   "note": "LIVE: Inception and Édith Piaf",
+   "pass": 1
+  },
+  {
+   "id": "b17769dd-a700-4896-907f-798a783e728c",
+   "why": "dup_live",
+   "note": "LIVE: Teresa & Maria and Діва Марія",
+   "pass": 1
+  },
+  {
+   "id": "f1490668-a0b0-481a-9329-ee3398750120",
+   "why": "dup_live",
+   "note": "LIVE: Kotsiubynsky novella behind Shadows of Forgotten Ancestors",
+   "pass": 1
+  },
+  {
+   "id": "116ce1d3-56fd-49e2-9a5d-94628a4fc307",
+   "why": "dup_live",
+   "note": "LIVE: Mila Kunis voices Meg in Family Guy",
+   "pass": 1
+  },
+  {
+   "id": "c3705438-3717-48b1-a16e-8d04a3021848",
+   "why": "spoiler",
+   "note": "explanation reveals the frog DNA and sex change plot point",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "1f115640-fc23-4587-bb2e-76fe5536cd18",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Oleh_Skrypka",
+   "why": "The fact is right: Skrypka's signature instrument is the accordion (bayan in Ukrainian). The source_url uses a non-standard wikipedia.com domain, and 'Акордеон' is missing as an accepted answer. I checked en.wikipedia.org/wiki/Oleh_Skrypka. It lists accordion, and 'bayan' is not mentioned there."
+  },
+  {
+   "id": "1f115640-fc23-4587-bb2e-76fe5536cd18",
+   "field": "alternative_answers",
+   "new": [
+    "Акордеон",
+    "баян"
+   ],
+   "why": "The fact is right: Skrypka's signature instrument is the accordion (bayan in Ukrainian). The source_url uses a non-standard wikipedia.com domain, and 'Акордеон' is missing as an accepted answer. I checked en.wikipedia.org/wiki/Oleh_Skrypka. It lists accordion, and 'bayan' is not mentioned there."
+  }
+ ]
+}

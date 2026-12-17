@@ -1,0 +1,193 @@
+{
+ "keep": [
+  "064848ba-2b8d-473b-8b1d-61005e009052",
+  "58434cb2-1246-4290-9a7d-ce7e9f5e6899",
+  "401267d0-702e-436c-9b3e-6593978d044c",
+  "04bd8aeb-5c3f-4da1-b799-05bc99c628c6",
+  "a062a40d-4b39-4a42-9822-014d4150fc9b",
+  "70381f4b-b400-42ff-9af2-acd1f6ae09b9",
+  "a7d454bd-45f2-41e1-9cdb-c2e3f089f1ed",
+  "b705eb19-7eaa-4bff-afcc-eb3b50bcc805",
+  "43f17db0-305e-4d6d-ac14-b6b064f64ca8",
+  "f37defc6-bd56-4405-bc1c-7af1aa798968",
+  "84ac3ea8-5f28-48a7-96ad-91086e2bf3c8",
+  "4017d4a7-ae9e-44b1-a3f0-a33c08a01889",
+  "d759603e-a0ac-4fa2-8711-d82d22c2b44f",
+  "3b64a566-f819-4b05-ae42-0ecde4d18146",
+  "8b4c59be-4a5f-455a-81ea-f8118d060c62",
+  "df427784-d6a0-4182-9b32-164f546a118f",
+  "8fa121f6-31e0-4567-b057-dbbf9f710db7",
+  "0a02637a-95ee-4e13-b036-8830d1682ce7",
+  "09627955-dc19-416e-8f29-6b60059ee4fa",
+  "4caf3e70-6888-480a-8101-8caa2410062c",
+  "f2a7b2b9-75f8-423c-ad71-0ef5e40a96cc",
+  "b0b29d2e-8e9b-4c34-a082-fd9cb43c84ab",
+  "0a72651e-638d-4dcb-8a23-f8efd77754a0",
+  "f0ba9fe0-ca29-4166-b4b5-d68df2dd1e83",
+  "1d5d5080-8816-4ce6-8582-20fa3d1b6738",
+  "57cd8ee3-33f7-4d41-8b09-1bcc793e5845",
+  "586e8e83-40bc-4cfd-9536-490ad6a03ebc",
+  "f8122d05-aec1-4758-9238-fa69bdaf77f3",
+  "d64f48e4-90c1-4871-b2ce-6644a6ea67c9",
+  "e096081d-82cb-4452-bf7d-c13732ac6c90",
+  "5078f7e3-9b14-4466-a7a6-5ff567b9b1c1",
+  "b99074bf-9003-461f-ab07-380c363a7dbc",
+  "3c3e8e20-e68c-40c6-a66c-1f10d35e8b0e",
+  "b8b0adad-b2d2-4d1c-bed5-46d73ce98cde",
+  "31ad4f33-2df9-4cc4-b013-cbe33695b1a3"
+ ],
+ "drop": [
+  {
+   "id": "e8b46bff-dc00-4534-a344-8ef5b92b974b",
+   "why": "dup_live",
+   "note": "LIVE уже має питання «Біля якого вулкана розкопують Помпеї? Везувій»",
+   "pass": 1
+  },
+  {
+   "id": "216320a3-1c02-4ff9-8ef0-2a6b2759bc52",
+   "why": "dup_live",
+   "note": "LIVE-питання про погріб у Межирічі вже називає житла з кісток мамонтів",
+   "pass": 1
+  },
+  {
+   "id": "0fa488be-25ee-4529-a279-9f8a41fd88e2",
+   "why": "dup_live",
+   "note": "LIVE: «На чому Володимир карбував тризуб? На монетах»; джерело ще й з параметром lang=ru",
+   "pass": 1
+  },
+  {
+   "id": "6ff2bdb6-4a03-48d7-9db7-f0ba6b0423a9",
+   "why": "dup_live",
+   "note": "LIVE уже має питання про ольвійських бронзових дельфінів",
+   "pass": 1
+  },
+  {
+   "id": "edb74b64-b45b-48bb-8ec3-4e127a4a18bb",
+   "why": "dup_set",
+   "note": "Той самий факт, що в ce8c1bfa (Ярослав / Софія)",
+   "pass": 1
+  },
+  {
+   "id": "bcbcc5b3-b08b-4fec-8c12-3e6ec9f77b16",
+   "why": "dup_live",
+   "note": "LIVE-питання вже називає Генріха Першого чоловіком Анни",
+   "pass": 1
+  },
+  {
+   "id": "6b5b6c2d-ec6d-42ee-84d9-ae4f95ec3123",
+   "why": "dup_live",
+   "note": "LIVE: Львів названо на честь Лева",
+   "pass": 1
+  },
+  {
+   "id": "5a4de76f-7796-419a-b50a-48d744995dc7",
+   "why": "dup_live",
+   "note": "LIVE-питання про козацьке бароко Мазепи з тією самою відповіддю",
+   "pass": 1
+  },
+  {
+   "id": "ccf0577d-a4a6-48aa-8c64-743093571182",
+   "why": "dup_set",
+   "note": "Той самий факт, що в 04bd8aeb; ще й форма «Федоров»",
+   "pass": 1
+  },
+  {
+   "id": "3fc75f05-38a6-49c8-ac6e-1878cfc87257",
+   "why": "dup_live",
+   "note": "LIVE уже має Франка на 20 і Лесю Українку на 200 гривнях",
+   "pass": 1
+  },
+  {
+   "id": "ce8c1bfa-e971-4c75-85c7-2a8009f71523",
+   "why": "tone",
+   "note": "Заяложений факт; LIVE-питання про Чернігів уже каже «Софію Київську Ярослава Мудрого»",
+   "pass": 1
+  },
+  {
+   "id": "9f337de5-7efa-4430-95e3-443a9dbbce46",
+   "why": "dup_set",
+   "note": "Дублює f0ba9fe0; залишаємо f0ba9fe0",
+   "pass": 1
+  },
+  {
+   "id": "990845e7-132b-4e23-ba83-0fa09586300d",
+   "why": "dup_set",
+   "note": "Дублює d64f48e4",
+   "pass": 1
+  },
+  {
+   "id": "c3b34196-f28b-4cef-b0ea-7800bc07f0b3",
+   "why": "tone",
+   "note": "Заяложений факт, а пояснення смакує страти",
+   "pass": 1
+  },
+  {
+   "id": "367d4518-beca-4afc-9ad6-1ec7d00b58ea",
+   "why": "tone",
+   "note": "Радянська / російська космічна тема для uk; Лайка загинула",
+   "pass": 1
+  },
+  {
+   "id": "5727cbe7-5db1-45ab-997e-11ebf89b8edc",
+   "why": "dup_live",
+   "note": "LIVE: шатл Каденюка «Колумбія»",
+   "pass": 1
+  },
+  {
+   "id": "85b8e56f-5649-42c7-8b82-f23cda52c77d",
+   "why": "dup_live",
+   "note": "LIVE уже має відповідь «Трипільська» (печера Вертеба)",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "70381f4b-b400-42ff-9af2-acd1f6ae09b9",
+   "field": "explanation",
+   "new": "Карл XII, союзник козаків після Полтави, був гарантом цієї конституції, тому латинський оригінал досі лежить у Національному архіві Швеції в Стокгольмі.",
+   "why": "Відповідь (Швеція, Національний архів у Стокгольмі) підтверджена. Твердження в поясненні, що Карл XII «затвердив» конституцію, надто категоричне, тому я пом'якшив його."
+  },
+  {
+   "id": "8b4c59be-4a5f-455a-81ea-f8118d060c62",
+   "field": "explanation",
+   "new": "Белл хотів, щоб розмову починали моряцьким «Ahoy», але Едісон просував «Hello», і саме воно перемогло.",
+   "why": "Bell's 'ahoy' is supported. The claim that Ukrainian 'алло' comes from 'Hello' is not supported by the source and is debatable, so I removed it."
+  },
+  {
+   "id": "8fa121f6-31e0-4567-b057-dbbf9f710db7",
+   "field": "explanation",
+   "new": "Сьогодні це Хелм на сході Польщі, неподалік кордону з Україною. Данило надав місту права 1235 року, збудував там собор і переніс туди свою столицю.",
+   "why": "Chełm in Poland is correct, but Daniel did not found the city. It already existed, and he gave it a charter in 1235 and moved his capital there."
+  },
+  {
+   "id": "4caf3e70-6888-480a-8101-8caa2410062c",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Eneida",
+   "why": "The fact is correct: Kotliarevsky's Aeneid (1798) turns the Trojans into Zaporozhian Cossacks. The source_url has a wrong domain (.com), so I replaced it."
+  },
+  {
+   "id": "f2a7b2b9-75f8-423c-ad71-0ef5e40a96cc",
+   "field": "explanation",
+   "new": "На звороті двохсотгривневої купюри зображено В'їзну вежу Луцького замку, або замку Любарта. На лицьовому боці — Леся Українка, яка народилася на Волині, в Новограді-Волинському.",
+   "why": "The Lutsk Castle reverse and Lesya Ukrainka on the front are correct. She spent her childhood near Kovel (Kolodiazhne), not near Lutsk, so I fixed the explanation."
+  },
+  {
+   "id": "f8122d05-aec1-4758-9238-fa69bdaf77f3",
+   "field": "explanation",
+   "new": "Батько Олександра, цар Філіп II, запросив Аристотеля до Македонії. Кажуть, у походах учень тримав під подушкою «Іліаду» з помітками вчителя, а поруч кинджал.",
+   "why": "Факт вірний; в поясненні одруківка «поміткам»."
+  },
+  {
+   "id": "d64f48e4-90c1-4871-b2ce-6644a6ea67c9",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+   "why": "Відповідь вірна (Божа Премудрість); краще джерело — стаття про Айя-Софію."
+  },
+  {
+   "id": "31ad4f33-2df9-4cc4-b013-cbe33695b1a3",
+   "field": "explanation",
+   "new": "Перші китайські компаси, ложку з магнітного каменю на бронзовій пластині, тримали геоманти, щоб правильно поставити будинок чи могилу. Моряки почали брати компас у плавання лише через тисячу років, у часи династії Сун.",
+   "why": "Факт вірний (ворожіння, Хань); у поясненні «за тисячу років» неприродно."
+  }
+ ]
+}

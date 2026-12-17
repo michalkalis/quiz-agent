@@ -44,7 +44,8 @@ Spec (every text field accepts markdown; only `title` and `questions` are requir
       }]
     }
 
-Session name: --session, else ~/.claude/sessions/$CLAUDE_PID.json (never guessed).
+Session label: --session, else the short label from ~/.claude/sessions/$CLAUDE_PID.json,
+the same one the status line shows (e.g. 8a; never the wordy title, never guessed).
 Default output: <main checkout>/docs/artifacts/decisions/<session>-<slug>.html
 """
 
@@ -236,12 +237,17 @@ def slugify(text: str) -> str:
 def session_name(explicit: str | None) -> str:
     if explicit:
         return explicit
+    # The short label the status line shows ("8a"), never the wordy auto title:
+    # a derived name without the "quiz-agent-" prefix, else the session id's
+    # first two characters (same rule as ~/.claude/scripts/session-label.sh).
     pid = os.environ.get("CLAUDE_PID")
     path = Path.home() / ".claude" / "sessions" / f"{pid}.json"
     if pid and path.exists():
-        name = json.loads(path.read_text()).get("name")
-        if name:
-            return name
+        data = json.loads(path.read_text())
+        if data.get("nameSource") == "derived" and data.get("name"):
+            return data["name"].removeprefix("quiz-agent-")
+        if data.get("sessionId"):
+            return data["sessionId"][:2]
     sys.exit("Session name not found: pass --session NAME (never guess it).")
 
 

@@ -31,7 +31,7 @@ Report the real counts in the header. Never write "hundreds of reviews" without 
 7. **Tally**: `tally` → counts per code, sentiment split, requested themes, top quotes with links. It lists missing batches - re-run those. Spot-check ~20 coded items against the raw text; if more than 3 are wrong, tighten the codebook and recode.
 8. **Secondary layer** (parallel to 2-7) - one Sonnet subagent for what reviews can't tell: published prices, conversion data, developer post-mortems, platform rules. 30+ sources, URL per claim, unverified marked.
 9. **Report** → `docs/research/<slug>-<YYYY-MM-DD>.md`, at most ~200 lines:
-   - header: question, date, session name, corpus size by source, relevant, coded
+   - header: question, date, short session label (`~/.claude/scripts/session-label.sh`, e.g. `8a`), corpus size by source, relevant, coded
    - answer in 5 lines
    - findings ranked by count (`n=`, share, sentiment split), 1-2 linked quotes each
    - competitor price table

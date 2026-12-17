@@ -223,7 +223,7 @@ jobs:
             EXTRA="-derivedDataPath $HOME/Library/Caches/trubbo-ci/DerivedData -jobs 4 -testLanguage en -testRegion US"
           fi
           pretty() {
-            if command -v xcpretty > /dev/null; then xcpretty; else grep -E "Test Case '|error:|\*\* " || true; fi
+            if command -v xcpretty > /dev/null; then xcpretty; else grep -E "Test Case '|^✘|recorded an issue|error:|\*\* " || true; fi
           }
           # #115: no CODE_SIGNING_ALLOWED=NO here — a fully unsigned sim app has
           # no entitlements, so every Keychain call fails with -34018 and the
@@ -262,8 +262,9 @@ jobs:
           # covered by this. xcpretty hides the reason, so the raw error lines
           # are printed either way.
           if ! run_tests test; then
-            grep -E "error:|encountered an error|Testing failed|Testing cancelled|\*\* TEST" "$RUNNER_TEMP/xcodebuild.log" | tail -30 || true
-            if ! grep -q "Test Case '" "$RUNNER_TEMP/xcodebuild.log" \
+            grep -E "^✘|error:|encountered an error|Testing failed|Testing cancelled|\*\* TEST" "$RUNNER_TEMP/xcodebuild.log" | tail -30 || true
+            # "Test Case '" is an XCTest test, "◇ Test " a Swift Testing one.
+            if ! grep -qE "Test Case '|^◇ Test " "$RUNNER_TEMP/xcodebuild.log" \
               && ! grep -qE "\.swift:[0-9]+:[0-9]+: error" "$RUNNER_TEMP/xcodebuild.log"; then
               echo "::warning title=Simulator did not start::no test started; running the part once more"
               # Never "all" on our own Mac: the agents' simulators run there too.

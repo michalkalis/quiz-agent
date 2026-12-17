@@ -45,7 +45,17 @@ nonisolated struct ServableLanguages: Codable, Sendable, Equatable {
 /// isolation. No mutable state of its own — nothing left to protect.
 nonisolated final class LanguageAvailability: @unchecked Sendable {
     /// The process-wide instance the pickers read.
-    static let shared = LanguageAvailability()
+    ///
+    /// Under unit tests it reads an empty store of its own, never the phone's:
+    /// a simulator the app had already run on carried a cached server list
+    /// (with Ukrainian), and tests that expect the compiled fallback failed
+    /// there (PhoneLanguageFollowTests on our own Mac, 2026-12-17).
+    static let shared: LanguageAvailability = {
+        guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil,
+              let isolated = UserDefaults(suiteName: "LanguageAvailability.tests.\(UUID().uuidString)")
+        else { return LanguageAvailability() }
+        return LanguageAvailability(defaults: isolated)
+    }()
 
     /// Compiled fallback, used until the first successful fetch lands (fresh
     /// install, offline first launch). Must mirror the server defaults in

@@ -390,6 +390,20 @@ def gen_plain_stem() -> bool:
     return _default_on(os.getenv("GEN_PLAIN_STEM"))
 
 
+def gen_checked_claims() -> bool:
+    """#238: fewer wrong explanations. Appends the checked-claims rule to
+    every generation prompt (kids and open puzzle included): the explanation
+    and any context sentence carry only facts the writer is as sure of as of
+    the answer, no side details, no unsupported superlatives, no changing
+    figures, nothing added when writing in another language. Why: the
+    2026-12 subscription fact-check pulled 746 of 4,207 approved questions,
+    550 of them for a claim in the explanation while the answer was right.
+    OFF until the founder approves the comparison run (``GEN_CHECKED_CLAIMS=1``);
+    off is byte-identical to before.
+    """
+    return _truthy(os.getenv("GEN_CHECKED_CLAIMS"))
+
+
 def best_of_n() -> bool:
     """#166: best-of-N over-generation + critique + pairwise duels, now OFF
     by default (duels already ruled out in D21 #164; critique added no signal

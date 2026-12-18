@@ -73,6 +73,34 @@ Not: "Stranger Things' fourth season sent Running Up That Hill, a 1985 song, bac
 Instead: "Which singer recorded Running Up That Hill?" (Kate Bush), with the explanation: "Stranger Things brought the 1985 song back to the top of the world charts in 2022."
 """
 
+# #238 (`GEN_CHECKED_CLAIMS`, off until the founder approves the comparison
+# run): the 2026-12 subscription fact-check pulled 746 of 4,207 approved
+# questions; 550 for a claim in the explanation and 172 for a context claim in
+# the question, while the answer itself was almost always right. The writer
+# has no source in front of it, so the rule asks for restraint instead:
+# nothing beyond what it is as sure of as of the answer. Appended LAST to
+# every prompt (kids and open included), after the plain-question rule.
+# Bump the version whenever the text changes; it is stamped on provenance.
+CHECKED_CLAIMS_VERSION = "2026-12-18"
+_CHECKED_CLAIMS_SECTION = """
+
+## CHECKED CLAIMS RULE (overrides everything above about what `explanation` may say)
+
+After you write, a fact-checker reads every sentence against a source: the question, the options, the answer AND the explanation. In the last audit one question in six was pulled, and in three cases out of four the answer was right: the question died on a side detail in the explanation or in a context sentence. A plain explanation that is true beats a colourful one that is nearly true.
+- `explanation` says why the answer is the answer, with facts you are as sure of as of the answer itself. If that takes one sentence, write one sentence. Never add a second fun fact to fill the space.
+- Every detail is a claim that gets checked: a number, a year, a name, a title, a place, a cause ("because", "which is why"), a count or an order ("the second", "three times", "for 20 years"). Keep a detail only if you would stake the whole question on it. If you are reaching or half-remembering, leave it out; do not replace it with a vaguer guess.
+- No "first", "only", "oldest", "largest", "most", "never", "always", "still", "to this day" unless that is the well-documented fact the question is built on.
+- No figures that change or that you cannot date: view and sales counts, rankings, current records, prices, "currently", "recently", "this year".
+- No embellishment presented as fact: no invented scene, quote, motive, reaction or anecdote, no "legend has it".
+- Mind near-twins: works, people and places with similar names, original versus remake, a nomination versus a win, a founding versus an opening.
+- The same holds for a context sentence in `question` and for every MCQ option.
+- Writing in a language other than English: state exactly the facts you would state in English. Add nothing local you are not certain of: no local title, dubbing actor, local release or broadcast date, local record or local name of a thing.
+- Everything else above still applies; an explanation is still 1-2 spoken sentences and must not just repeat the answer.
+
+Not: "Giorgio Moroder won his second Oscar for the song, recorded in one afternoon, and it remains the best-selling film single ever."
+Instead: "Giorgio Moroder wrote the song for the film and won the Oscar for best original song with it."
+"""
+
 try:
     from ..sourcing.models import Fact
 except ImportError:
@@ -1277,6 +1305,8 @@ class AdvancedQuestionGenerator:
             and prompt_builder is not self.kids_prompt_builder
         ):
             prompt += _PLAIN_STEM_SECTION
+        if feature_flags.gen_checked_claims():
+            prompt += _CHECKED_CLAIMS_SECTION
         return prompt, prompt_version, use_open, use_fact_first
 
     def _prompt_message_content(self, prompt: str):
@@ -1372,6 +1402,11 @@ class AdvancedQuestionGenerator:
                         {"plain_stem": PLAIN_STEM_VERSION}
                         if feature_flags.gen_plain_stem()
                         and prompt_version not in ("open", KIDS_PROMPT_VERSION)
+                        else {}
+                    ),
+                    **(
+                        {"checked_claims": CHECKED_CLAIMS_VERSION}
+                        if feature_flags.gen_checked_claims()
                         else {}
                     ),
                     **(

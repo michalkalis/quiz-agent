@@ -125,7 +125,7 @@ header.top{display:flex;align-items:center;gap:12px;padding:20px 0}
 @keyframes look{0%,34%{transform:translateX(0)}40%,62%{transform:translateX(-4px)}68%,100%{transform:translateX(0)}}
 
 .how{padding-top:72px}
-.how h2,.price h2{font-size:clamp(34px,4vw,44px);line-height:1.05;margin-bottom:28px}
+.how h2,.shots h2,.price h2{font-size:clamp(34px,4vw,44px);line-height:1.05;margin-bottom:28px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
 .steps li{border-radius:26px;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;color:#111214}
 .steps img{width:144px;height:108px;margin:-2px 0 -6px -4px}
@@ -139,6 +139,14 @@ header.top{display:flex;align-items:center;gap:12px;padding:20px 0}
 .ends span{font-size:15px;color:var(--ink2)}
 .ends h3{font-size:22px;line-height:1.25;margin-top:4px}
 .ends p{margin-top:6px;color:var(--ink2)}
+
+/* the App Store pictures: a row on wide screens, a swipeable strip on phones (native scroll only) */
+.shots{padding-top:64px}
+.shots ul{list-style:none;margin:0 -20px;padding:0 20px 8px;display:grid;grid-auto-flow:column;grid-auto-columns:min(64vw,260px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;overscroll-behavior-x:contain}
+@media (min-width:720px){.shots ul{margin:0 -32px;padding:0 32px 8px;scroll-padding-inline:32px}}
+@media (min-width:960px){.shots ul{margin:0;padding:0;grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible}}
+.shots li{scroll-snap-align:start}
+.shots img{display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--line)}
 
 .qs{padding-top:64px}
 .qs h2{font-size:clamp(34px,4vw,44px);line-height:1.05}
@@ -256,6 +264,17 @@ footer address{font-style:normal;margin-top:12px}
     </div>
   </section>
 
+  <section class="shots">
+    <h2 class="disp">{{shots.title}}</h2>
+    <ul>
+      <li><img src="/screens/{{gen.lang}}/01-result.jpg" width="600" height="1303" loading="lazy" decoding="async" alt="{{shots.result}}"></li>
+      <li><img src="/screens/{{gen.lang}}/02-listening.jpg" width="600" height="1303" loading="lazy" decoding="async" alt="{{shots.listening}}"></li>
+      <li><img src="/screens/{{gen.lang}}/03-home.jpg" width="600" height="1303" loading="lazy" decoding="async" alt="{{shots.home}}"></li>
+      <li><img src="/screens/{{gen.lang}}/04-together.jpg" width="600" height="1303" loading="lazy" decoding="async" alt="{{shots.together}}"></li>
+      <li><img src="/screens/{{gen.lang}}/05-pack.jpg" width="600" height="1303" loading="lazy" decoding="async" alt="{{shots.pack}}"></li>
+    </ul>
+  </section>
+
   {{gen.qsection}}
 
   <section class="price">
@@ -275,6 +294,8 @@ footer address{font-style:normal;margin-top:12px}
     <details class="qa"><summary>{{faq.q4}}</summary><p>{{faq.a4}}</p></details>
     <details class="qa"><summary>{{faq.q5}}</summary><p>{{faq.a5}}</p></details>
     <details class="qa"><summary>{{faq.q6}}</summary><p>{{faq.a6}}</p></details>
+    <details class="qa"><summary>{{faq.q7}}</summary><p>{{faq.a7}}</p></details>
+    <details class="qa"><summary>{{faq.q8}}</summary><p>{{faq.a8}}</p></details>
   </section>
 
   <section class="end">

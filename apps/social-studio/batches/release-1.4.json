@@ -1,0 +1,118 @@
+{
+ "week": "release-1.4",
+ "monday": null,
+ "created": "2026-12-18",
+ "note": "Not a weekly manifest: the name does not match the publisher's *-W*.json glob, so scripts/publish_due.py never reads it. Posts have no publish_at and no media_urls. Rendered by: npm run render -- --release demo/release-1.4.json (out/release-1.4/).",
+ "posts": [
+  {
+   "key": "release-carousel-ig_en",
+   "account": "ig_en",
+   "day": null,
+   "format": "carousel",
+   "language": "en",
+   "date": null,
+   "files": [
+    "release-1.4-en-0-cover.jpg",
+    "release-1.4-en-1.jpg",
+    "release-1.4-en-2.jpg",
+    "release-1.4-en-3.jpg",
+    "release-1.4-en-4.jpg"
+   ],
+   "caption": "Trubbo just got simpler to play. Choose how you want to play on the home screen and tap Start. With voice on, say “start” and the quiz begins.\n\nPlaying together is right next to it, and everyone answers on their own phone. Every answer comes with a short explanation, and if something in a question looks wrong, you can report it right from the quiz.\n\nThe new version is on the App Store, link in bio.\n\n#trivia #quiz #iphone #appupdate",
+   "youtube": null,
+   "voice": null,
+   "questions": [],
+   "status": "hold",
+   "note": "#265 version 1.4 announcement. HOLD until 1.4 is live in the App Store: set date (and time) on release day, then stage (see the PR / issue-265 step 265.16)."
+  },
+  {
+   "key": "release-carousel-ig_skcz",
+   "account": "ig_skcz",
+   "day": null,
+   "format": "carousel",
+   "language": "sk",
+   "date": null,
+   "files": [
+    "release-1.4-sk-0-cover.jpg",
+    "release-1.4-sk-1.jpg",
+    "release-1.4-sk-2.jpg",
+    "release-1.4-sk-3.jpg",
+    "release-1.4-sk-4.jpg"
+   ],
+   "caption": "Trubbo sa teraz hrá jednoduchšie. Na úvodnej obrazovke si vyberieš, ako chceš hrať, a ťukneš na Štart. Ak hráš hlasom, stačí povedať „štart“.\n\nHra spolu je hneď vedľa a každý odpovedá na svojom telefóne. Ku každej odpovedi dostaneš krátke vysvetlenie, a keď ti v otázke niečo nesedí, nahlásiš ju priamo z kvízu.\n\nNová verzia je v App Store, odkaz v profile.\n\n#kvíz #kviz #iphone #novinka",
+   "youtube": null,
+   "voice": null,
+   "questions": [],
+   "status": "hold",
+   "note": "#265 version 1.4 announcement. HOLD until 1.4 is live in the App Store: set date (and time) on release day, then stage (see the PR / issue-265 step 265.16)."
+  },
+  {
+   "key": "release-reel-ig_en",
+   "account": "ig_en",
+   "day": null,
+   "format": "pinned",
+   "language": "en",
+   "date": null,
+   "files": [
+    "release-1.4-en-reel.mp4",
+    "release-1.4-en-reel.jpg"
+   ],
+   "caption": "Trubbo just got simpler to play. Choose how you want to play on the home screen and tap Start. Playing together is right next to it, and everyone answers on their own phone.\n\nThe new version is on the App Store, link in bio.\n\n#trivia #quiz #iphone #appupdate",
+   "youtube": {
+    "title": "Trubbo just got simpler to play",
+    "description": "Trubbo just got simpler to play. Choose how you want to play on the home screen and tap Start. Playing together is right next to it, and everyone answers on their own phone.\n\nThe new version is on the App Store, link in bio.\n\n#trivia #quiz #iphone #appupdate"
+   },
+   "voice": "none (silent Pinned reel from the App Store screenshots)",
+   "ai_generated": false,
+   "questions": [],
+   "status": "hold",
+   "note": "#265 version 1.4 announcement. HOLD until 1.4 is live in the App Store: set date (and time) on release day, then stage (see the PR / issue-265 step 265.16)."
+  },
+  {
+   "key": "release-reel-ig_skcz",
+   "account": "ig_skcz",
+   "day": null,
+   "format": "pinned",
+   "language": "cs",
+   "date": null,
+   "files": [
+    "release-1.4-cs-reel.mp4",
+    "release-1.4-cs-reel.jpg"
+   ],
+   "caption": "Trubbo se teď hraje snadněji. Na úvodní obrazovce si vybereš, jak chceš hrát, a klepneš na Start. Hra spolu je hned vedle a každý odpovídá na svém telefonu.\n\nNová verze je v App Store, odkaz v profilu.\n\n#kvíz #kviz #iphone #novinka",
+   "youtube": {
+    "title": "Trubbo se teď hraje snadněji",
+    "description": "Trubbo se teď hraje snadněji. Na úvodní obrazovce si vybereš, jak chceš hrát, a klepneš na Start. Hra spolu je hned vedle a každý odpovídá na svém telefonu.\n\nNová verze je v App Store, odkaz v profilu.\n\n#kvíz #kviz #iphone #novinka"
+   },
+   "voice": "none (silent Pinned reel from the App Store screenshots)",
+   "ai_generated": false,
+   "questions": [],
+   "status": "hold",
+   "note": "#265 version 1.4 announcement. HOLD until 1.4 is live in the App Store: set date (and time) on release day, then stage (see the PR / issue-265 step 265.16)."
+  }
+ ],
+ "alternates": {
+  "note": "SK/CZ posts one language each (carousel sk, reel cs). To swap, use these files and captions.",
+  "carousel_cs": {
+   "files": [
+    "release-1.4-cs-0-cover.jpg",
+    "release-1.4-cs-1.jpg",
+    "release-1.4-cs-2.jpg",
+    "release-1.4-cs-3.jpg",
+    "release-1.4-cs-4.jpg"
+   ],
+   "caption": "Trubbo se teď hraje snadněji. Na úvodní obrazovce si vybereš, jak chceš hrát, a klepneš na Start. Když hraješ hlasem, stačí říct „start“.\n\nHra spolu je hned vedle a každý odpovídá na svém telefonu. Ke každé odpovědi dostaneš krátké vysvětlení, a když ti v otázce něco nesedí, nahlásíš ji přímo z kvízu.\n\nNová verze je v App Store, odkaz v profilu.\n\n#kvíz #kviz #iphone #novinka"
+  },
+  "reel_sk": {
+   "files": [
+    "release-1.4-sk-reel.mp4",
+    "release-1.4-sk-reel.jpg"
+   ],
+   "caption": "Trubbo sa teraz hrá jednoduchšie. Na úvodnej obrazovke si vyberieš, ako chceš hrať, a ťukneš na Štart. Hra spolu je hneď vedľa a každý odpovedá na svojom telefóne.\n\nNová verzia je v App Store, odkaz v profile.\n\n#kvíz #kviz #iphone #novinka",
+   "youtube": {
+    "title": "Trubbo sa teraz hrá jednoduchšie",
+    "description": "Trubbo sa teraz hrá jednoduchšie. Na úvodnej obrazovke si vyberieš, ako chceš hrať, a ťukneš na Štart. Hra spolu je hneď vedľa a každý odpovedá na svojom telefóne.\n\nNová verzia je v App Store, odkaz v profile.\n\n#kvíz #kviz #iphone #novinka"
+   }
+  }
+ }
+}

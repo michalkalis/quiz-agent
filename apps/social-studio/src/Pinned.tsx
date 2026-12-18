@@ -11,7 +11,8 @@ import {SAFE} from './ReelParts';
 import {FONT, INK, SURF, tintFor} from './theme';
 import type {Language} from './types';
 
-export type PinnedProps = {language: Language; shots: string[]};
+/** `line`: the opening line instead of the launch line (e.g. a release reel, #265). */
+export type PinnedProps = {language: Language; shots: string[]; line?: string};
 
 export const PINNED_OPEN_S = 2.4;
 export const PINNED_SHOT_S = 2.2;
@@ -37,7 +38,7 @@ const Shot: React.FC<{src: string}> = ({src}) => {
 	);
 };
 
-export const Pinned: React.FC<PinnedProps> = ({language, shots}) => {
+export const Pinned: React.FC<PinnedProps> = ({language, shots, line}) => {
 	const {fps} = useVideoConfig();
 	const copy = COPY[language];
 	const open = Math.round(PINNED_OPEN_S * fps);
@@ -52,7 +53,7 @@ export const Pinned: React.FC<PinnedProps> = ({language, shots}) => {
 						<div style={{width: 340, height: 340, borderRadius: 170, background: SURF, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
 							<Monkey size={260} mood="happy" />
 						</div>
-						<div style={{fontSize: 96, fontWeight: 800, lineHeight: 1.08, textAlign: 'center', color: INK, letterSpacing: -1.5}}>{copy.live}</div>
+						<div style={{fontSize: 96, fontWeight: 800, lineHeight: 1.08, textAlign: 'center', color: INK, letterSpacing: -1.5}}>{line ?? copy.live}</div>
 					</AbsoluteFill>
 				</Fade>
 			</Sequence>

@@ -1,0 +1,42 @@
+{
+ "name": "release-1.4",
+ "note": "#265 version 1.4 announcement: carousel (cover + 4 slides) and a silent Pinned reel from the App Store screenshots. Render: npm run render -- --release demo/release-1.4.json. Windows are rows of the 1320x2868 store screenshots.",
+ "windows": {
+  "home-top": {"file": "03-home.jpg", "from": 688, "to": 1688, "scale": 0.88},
+  "home-start": {"file": "03-home.jpg", "from": 2390, "scale": 1.05},
+  "together": {"file": "04-together.jpg", "from": 985, "to": 2250, "scale": 0.696},
+  "result": {"file": "01-result.jpg", "from": 1040, "to": 2740, "scale": 0.52}
+ },
+ "languages": {
+  "sk": {
+   "cover": {"title": "Trubbo sa teraz hrá jednoduchšie.", "sub": "Nová verzia je v App Store.", "swipe": "Čo je nové"},
+   "slides": [
+    {"title": "Vyber si, ako hráš", "sub": "Hlas, odpočet, kategóriu aj náročnosť nastavíš hneď na úvodnej obrazovke.", "window": "home-top"},
+    {"title": "Potom ťukni na Štart", "sub": "Ak hráš hlasom, stačí povedať „štart“.", "window": "home-start"},
+    {"title": "Hra spolu je hneď vedľa Štartu", "sub": "Každý odpovedá na svojom telefóne, doma s kamarátmi aj na oslave.", "window": "together"},
+    {"title": "Ku každej odpovedi vysvetlenie", "sub": "Pri overených otázkach uvidíš aj zdroj.", "window": "result"}
+   ],
+   "video": {"line": "Trubbo sa teraz hrá jednoduchšie.", "shots": ["03-home.jpg", "04-together.jpg", "02-listening.jpg", "01-result.jpg"]}
+  },
+  "cs": {
+   "cover": {"title": "Trubbo se teď hraje snadněji.", "sub": "Nová verze je v App Store.", "swipe": "Co je nového"},
+   "slides": [
+    {"title": "Vyber si, jak hraješ", "sub": "Hlas, odpočet, kategorii i obtížnost nastavíš hned na úvodní obrazovce.", "window": "home-top"},
+    {"title": "Pak klepni na Start", "sub": "Když hraješ hlasem, stačí říct „start“.", "window": "home-start"},
+    {"title": "Hra spolu je hned vedle Startu", "sub": "Každý odpovídá na svém telefonu, doma s kamarády i na večírku.", "window": "together"},
+    {"title": "Ke každé odpovědi vysvětlení", "sub": "U ověřených otázek uvidíš i zdroj.", "window": "result"}
+   ],
+   "video": {"line": "Trubbo se teď hraje snadněji.", "shots": ["03-home.jpg", "04-together.jpg", "02-listening.jpg", "01-result.jpg"]}
+  },
+  "en": {
+   "cover": {"title": "Trubbo just got simpler to play.", "sub": "The new version is on the App Store.", "swipe": "What's new"},
+   "slides": [
+    {"title": "Choose how you play", "sub": "Set voice, timer, category and difficulty right on the home screen.", "window": "home-top"},
+    {"title": "Then tap Start", "sub": "With voice on, say “start” and the quiz begins.", "window": "home-start"},
+    {"title": "Together is right next to Start", "sub": "Everyone answers on their own phone, at home with friends or at a party.", "window": "together"},
+    {"title": "Every answer, explained", "sub": "Verified questions show their source.", "window": "result"}
+   ],
+   "video": {"line": "Trubbo just got simpler to play.", "shots": ["03-home.jpg", "04-together.jpg", "02-listening.jpg", "01-result.jpg"]}
+  }
+ }
+}

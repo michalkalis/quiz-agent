@@ -5,9 +5,11 @@ Trubbo ti prečíta otázku nahlas, odpovieš vlastnými slovami a hneď vieš, 
 • Ku každej odpovedi krátke vysvetlenie a odkaz na zdroj
 • Každú otázku pred hrou overíme podľa zdrojov
 • Vlastný balík na akúkoľvek tému, napríklad vesmír pre deti alebo hudba 90. rokov. Hrať môžeš takmer hneď
+• Hra spolu, každý na svojom telefóne
+• Každý deň nový kvíz, pre všetkých rovnaký
 • Po slovensky, česky aj anglicky. Odpovedať môžeš aj písaním
 
-Každý mesiac 30 otázok zadarmo. Trubbo Plus ti dá 1 000 otázok mesačne a jednorazový balík 100 otázok nikdy nevyprší. Predplatné sa obnovuje automaticky, kým ho nezrušíš v nastaveniach Apple účtu.
+Každý mesiac 150 otázok zadarmo, z toho 30 s odpoveďou hlasom. Trubbo Plus ti dá 1 000 otázok mesačne a jednorazový balík 100 otázok nikdy nevyprší. Predplatné sa obnovuje automaticky, kým ho nezrušíš v nastaveniach Apple účtu.
 
 Hráš v aute? Jazdi opatrne. Otázky vznikajú s pomocou umelej inteligencie a overujeme ich podľa zdrojov, aj tak sa výnimočne môže objaviť chyba. Svoje údaje môžeš kedykoľvek exportovať alebo vymazať v Nastaveniach.
 

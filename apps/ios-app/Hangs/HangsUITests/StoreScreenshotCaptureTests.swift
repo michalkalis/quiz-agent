@@ -82,7 +82,8 @@ final nonisolated class StoreScreenshotCaptureTests: XCTestCase {
         let settings = SettingsPage(app: app)
         XCTAssertTrue(app.descendants(matching: .any)["orderPack.prompt"].waitForExistence(timeout: 10))
         app.buttons["orderPack.difficulty.medium"].waitAndTap()
-        app.buttons["orderPack.audience.kids_7_9"].waitAndTap()
+        let audience = "kids_7_9"
+        app.buttons["orderPack.audience.\(audience)"].waitAndTap()
         app.buttons["orderPack.submit"].waitAndTap()
         XCTAssertTrue(app.buttons["orderPack.pay"].waitForExistence(timeout: 10))
         _ = settings

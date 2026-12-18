@@ -1,16 +1,11 @@
 {
- "_comment": "App Store screenshot captions (issue #190). Order = order in the store. *text* = accent words. Scene = raw capture name. photos = lifestyle background per scene for variant p (Pexels License, sources in docs/design/store-photos-sources.json).",
+ "_comment": "App Store screenshot captions (issue #190). Order = order in the store (1.4: five images, founder 2026-12-10). Captions of scenes not in the list stay for custom product pages and later sets. *text* = accent words. Scene = raw capture name. photos = lifestyle background per scene for variant p (Pexels License, sources in docs/design/store-photos-sources.json).",
  "scenes": [
-  "listening",
-  "confirm",
   "result",
-  "mcq",
+  "listening",
   "home",
-  "pack",
   "together",
-  "ranking",
-  "daily",
-  "dailyresult"
+  "pack"
  ],
  "captions": {
   "en": {

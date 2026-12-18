@@ -1,7 +1,7 @@
 # #265 — Verzia 1.4 do App Store: od textov po podanie na kontrolu
 
-**Triage:** enhancement · ready-for-agent (čaká na odpovede foundera, pozri Rozhodnutia)
-**Status:** 2026-12-18: plán hotový, nič sa ešte nenahralo ani nepodalo.
+**Triage:** enhancement · in-progress
+**Status:** 2026-12-18: founder rozhodol (nižšie), príprava beží; nič sa ešte nenahralo ani nepodalo.
 **Zdroj:** founder 2026-12-18: „najnovsiu verziu/build v tf beta dajme do app store. naplanuj cely proces, od marketingu po samotne zadanie na review (texty, upravy, screenshoty, web, atd. mysli na vsetko)“.
 
 ## Stav zistený 2026-12-18
@@ -20,15 +20,17 @@
 
 ## Rozhodnutia
 
-Otázky sú na rozhodovacej stránke (session 7b, 2026-12-18). Kým neprídu odpovede, plán počíta s odporúčanou voľbou:
+Founder 2026-12-18 (rozhodovacia stránka, session 7b):
 
-| Otázka | Predpoklad |
+| Otázka | Rozhodnutie |
 |---|---|
-| Kedy podať | Hneď po príprave (cieľ 19.–20. 12.), test v aute beží popri kontrole |
-| Sekcia pre deti v App Store | Ostáva vypnutá, príde samostatne |
-| Ukážkové video v obchode | Až pri ďalšej verzii |
-| Výzva na hodnotenie v appke | Až 1.5 (1.4 ostáva kódom zhodná s betou) |
-| Čím vydanie oznámiť | Sociálne siete, e-mail testerom, web |
+| Kedy podať | Hneď po príprave, cieľ 19.–20. 12. |
+| Sekcia pre deti v App Store | Zapnúť spolu s 1.4 |
+| Ukážkové video v obchode | Áno, už pre 1.4 |
+| Výzva na hodnotenie v appke | „zatial nie, mozno ta 1.5, uvidime“ |
+| Čím vydanie oznámiť | Príspevky a krátke video na sociálnych sieťach · web · nová udalosť v App Store (bez e-mailu testerom, bez článku) |
+
+Pokyn k podaniu (poznámka pri videu): „idealne aby si zadal build na review samostatne bez mojich rozhodnuti a co treba rozhodnut mnou, tak to spravim zajtra napriklad“. Čítam to tak (interpretácia agenta): podanie na kontrolu nečaká na foundera; ak video alebo sekcia pre deti potrebujú jeho rozhodnutie, nesmú podanie zdržať a idú za ním.
 
 Už rozhodnuté skôr, nepýtať sa znova: vydanie hneď všetkým, bez postupného (2026-12-03) · App Store len otázky po kontrole faktov (2026-12-04) · 4 až 5 obrázkov, prvý overené otázky s vysvetlením, potom hlas, rýchla hra, hra spolu, piaty vlastný balík; „Čo je nové“ tri až štyri riadky, pointa = jednoduchšie ovládanie (2026-12-10) · žiadne ceny na sociálnych sieťach, texty neutrálne a nie „na cestu“ · ukrajinčina v App Store skrytá.
 
@@ -61,7 +63,7 @@ Každý krok = jeden malý PR alebo jedna operácia. Kroky 1 až 5 idú súbežn
 
 ### 5. Právne a údaje v App Store Connect
 - 265.12 App Privacy porovnať s tým, čo 1.4 zbiera navyše (nahlásenia otázok, história otázok na serveri, hlasové odpovede); podľa toho upraviť štítky a zásady ochrany súkromia na webe (sk, cs, en).
-- 265.13 Vekové hodnotenie (teraz 12+) a vyhlásenia: bez zmeny, ak ostane sekcia pre deti vypnutá. Ak ju founder zapne, samostatné posúdenie pravidiel Applu pre obsah pre deti pred podaním.
+- 265.13 Sekcia pre deti sa zapína s 1.4: pred podaním posúdiť pravidlá Applu pre obsah pre deti (hlas detí, služby tretích strán, vekové hodnotenie 12+, texty v obchode) a overiť, čo zapnutie spraví hráčom na 1.3. Zapnúť pred podaním, aby ju kontrolóri videli.
 - 265.14 Čítacia kontrola pripravenosti v App Store Connect: zmluvy, dostupnosť v krajinách, kontakt pre kontrolórov, šifrovanie.
 
 ### 6. Web trubbo.app
@@ -72,11 +74,12 @@ Každý krok = jeden malý PR alebo jedna operácia. Kroky 1 až 5 idú súbežn
 1. Build pre App Store z `main` (plná kontrola na našom Macu, asi hodina), značka `ios/1.4-bNN-store`.
 2. Nahrať texty, poznámky, obrázky, vlastné stránky najprv nanečisto, potom naostro.
 3. Nainštalovať nahratý build cez TestFlight živej appky a prejsť krátky zoznam z kroku 265.2 na telefóne (founder alebo agent na mba).
-4. **Podanie na kontrolu až na výslovný pokyn foundera.** Vydanie po schválení: automaticky, hneď všetkým.
+4. Podanie na kontrolu: founder ho 2026-12-18 povolil bez ďalšieho čakania na neho (pozri Rozhodnutia). Vydanie po schválení: automaticky, hneď všetkým.
 5. Zamietnutie: oprava na `main`, nový build, odpoveď Applu, podať znova.
 
 ### 8. Oznámenie a dni po vydaní
-- 265.16 Pripraviť vopred, zverejniť až keď je 1.4 v obchode: príspevky a krátke video „čo je nové“ (sk, cs, en; týždenná dávka W52/W01), e-mail testerom (po slovensky), prípadne ďalšie kanály podľa rozhodnutia.
+- 265.16 Pripraviť vopred, zverejniť až keď je 1.4 v obchode: príspevky a krátke video „čo je nové“ (sk, cs, en; týždenná dávka W52/W01) a nová udalosť v App Store.
+- 265.19 Ukážkové video do obchodu pre 1.4 (len zábery z appky, 15 až 30 s, sk, cs, en); nesmie zdržať podanie.
 - 265.17 Žiadosť o vyzdvihnutie v App Store (220.10): Apple chce 2 až 3 týždne vopred, pre 1.4 neskoro; podať ju teraz pre 1.5.
 - 265.18 Hneď po vydaní: zdvihnúť verziu na 1.5 (inak ďalšie nahratie zlyhá), nasadiť web, spustiť príspevky. Prvých 7 dní denne: pády v Sentry, recenzie, nákupy, podiel hráčov na 1.4. Mail founderovi len pri dopade na hráčov.
 

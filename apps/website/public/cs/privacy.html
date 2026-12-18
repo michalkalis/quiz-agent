@@ -87,7 +87,7 @@ footer address{font-style:normal;margin-top:12px}
 
   <main class="doc">
 <h1>Zásady ochrany soukromí · Trubbo</h1>
-<p class="meta">Účinné od: 18. listopadu 2026</p>
+<p class="meta">Účinné od: 18. prosince 2026</p>
 
 <h2>Kdo jsme</h2>
 <p>Aplikaci Trubbo (hlasový vědomostní kvíz) provozuje společnost missinghue s.r.o., IČO 07288093, se sídlem Kotěrova 1588/2a, Dejvice, 160 00 Praha 6, Česká republika (dále „my“). Jsme správcem vašich osobních údajů. Kontakt: <a href="mailto:hello@missinghue.com">hello@missinghue.com</a>.</p>
@@ -96,7 +96,7 @@ footer address{font-style:normal;margin-top:12px}
 <ul>
 <li><strong>Účet a identifikátory:</strong> anonymní identifikátor a přihlašovací tokeny vytvořené při prvním spuštění a klíč k ověření zařízení od Apple (App Attest), který chrání bezplatnou verzi před zneužitím. Pokud se dobrovolně přihlásíte přes Apple, zpracováváme také stabilní identifikátor, který nám Apple přidělí; jméno ani e-mail od Apple nežádáme.</li>
 <li><strong>Hlas:</strong> nahrávky vašich mluvených odpovědí posíláme na náš server, kde je poskytovatel rozpoznávání řeči převede na text; neukládáme je (výjimka: testovací verze se souhlasem, viz níže). Hlasové povely, například „přeskoč“, se rozpoznávají přímo ve vašem zařízení a zařízení neopouštějí. Text odpovědi ukládáme jako součást historie kvízu. Když vám aplikace odpověď přečte, její text převede na řeč poskytovatel syntézy hlasu.</li>
-<li><strong>Herní aktivita:</strong> odpovědi, skóre, výsledky denní výzvy, počty využitých otázek (kvůli měsíčnímu limitu), hodnocení otázek.</li>
+<li><strong>Herní aktivita:</strong> odpovědi, skóre, výsledky denní výzvy, počty využitých otázek (kvůli měsíčnímu limitu), hodnocení otázek. Ukládáme také, které otázky z naší databáze jsme vám už položili a kdy, aby se neopakovaly ani po přeinstalování aplikace nebo na novém telefonu. Ve hře spolu to ukládáme každému hráči a po přihlášení přes Apple se tento seznam přesune k vašemu účtu. Smazáním vašich údajů se smaže i on.</li>
 <li><strong>Nákupy:</strong> stav předplatného a balíčků. Platby zpracovává výhradně Apple; k číslu vaší karty nemáme přístup.</li>
 <li><strong>Diagnostika:</strong> záznamy o pádech a chybách aplikace a technické logy (Sentry), abychom mohli opravovat problémy. Neobsahují text vašich odpovědí ani to, co jste řekli.</li>
 <li><strong>Statistiky používání:</strong> události v aplikaci (například spuštěný kvíz nebo zobrazená nabídka předplatného), které ukládáme ve vlastní databázi bez reklamních identifikátorů, abychom mohli aplikaci zlepšovat.</li>
@@ -105,6 +105,7 @@ footer address{font-style:normal;margin-top:12px}
 <li><strong>Hra spolu:</strong> když hru založíte nebo se do ní připojíte, ostatní hráči v ní vidí jméno, které zadáte, vaše body a po odhalení i vaše odpovědi. Hostitel na konci hry vidí, zda jste během otázky odešli z aplikace (příchozí hovor se nepočítá). Aby šla hra najít ve stejné wifi, server porovná veřejnou IP adresu sítě hosta se sítí hostitele (u IPv6 jen její síťovou část); síť hostitele ukládáme u hry a hra se v seznamu ukazuje jen 30 minut od založení. Smazáním údajů hostitele se smažou i jeho hry.</li>
 <li><strong>Vlastní balíčky:</strong> téma, které zadáte při objednávce balíčku.</li>
 <li><strong>Zpětná vazba:</strong> to, co nám pošlete přes formulář zpětné vazby: váš text, snímek aktuální obrazovky (před odesláním jej můžete odstranit), hlasová zpráva, pokud ji nahrajete, technické údaje (model zařízení, verze iOS a aplikace, jazyk, stav kvízu) a nedávný log aplikace, který může obsahovat rozpoznaný text vašich posledních odpovědí.</li>
+<li><strong>Nahlášení otázky:</strong> když během kvízu nahlásíte problém s otázkou, ukládáme důvody, které vyberete, poznámku, pokud ji napíšete nebo nadiktujete (nejvýše 500 znaků), vaši odpověď na tuto otázku a její vyhodnocení, otázku, kvíz a jazyk, verzi aplikace a to, zda jde o verzi z App Store, nebo testovací, a druh hry. Nahlášení je propojené s vaším anonymním identifikátorem nebo účtem. Smazáním vašich údajů se smaže i ono.</li>
 </ul>
 <p>Nezobrazujeme reklamu a nesledujeme vás napříč aplikacemi jiných společností.</p>
 
@@ -134,7 +135,7 @@ footer address{font-style:normal;margin-top:12px}
 <ul>
 <li><strong>Hetzner Online GmbH</strong> (Německo): provoz našich serverů a databáze, umístěných v EU (Německo).</li>
 <li><strong>Fly.io, Inc.</strong> (USA): přesměrování požadavků ze starších verzí aplikace na naše servery.</li>
-<li><strong>ElevenLabs</strong> (Eleven Labs Inc., USA): čtení otázek a odpovědí nahlas (syntéza hlasu).</li>
+<li><strong>ElevenLabs</strong> (Eleven Labs Inc., USA): čtení otázek a odpovědí nahlas (syntéza hlasu) a záložní převod mluvené odpovědi na text, když v ní OpenAI nic nerozpozná nebo není dostupné.</li>
 <li><strong>OpenAI</strong> (OpenAI Ireland Ltd, zpracování v USA): převod vašich mluvených odpovědí na text, záložní vyhodnocování odpovědí a záložní syntéza hlasu.</li>
 <li><strong>Anthropic</strong> (Anthropic Ireland, Limited, zpracování v USA): vyhodnocování mluvených a psaných odpovědí, generování balíčků z vašeho tématu.</li>
 <li><strong>Amazon Web Services</strong> (Amazon Web Services EMEA SARL, zpracování v USA): Amazon Bedrock, generování a kontrola balíčků z vašeho tématu.</li>
@@ -165,7 +166,8 @@ footer address{font-style:normal;margin-top:12px}
 <p>Podle GDPR máte právo na přístup k údajům, jejich opravu, výmaz, omezení zpracování, přenositelnost a právo vznést námitku. Uplatníte je e-mailem na <a href="mailto:hello@missinghue.com">hello@missinghue.com</a>. Máte také právo podat stížnost u Úřadu pro ochranu osobních údajů (uoou.gov.cz) nebo u dozorového úřadu v zemi svého bydliště.</p>
 
 <h2>Děti</h2>
-<p>Aplikace není určena dětem bez dohledu dospělé osoby; platí věková kategorizace uvedená v App Store.</p>
+<p>Aplikace není určena dětem a není v kategorii Děti v App Store; platí věková kategorizace uvedená v App Store.</p>
+<p>Sekce „S dětmi“ je kvíz pro rodinu, ve kterém hraje dospělý: vy hrajete a odpovídáte, děti hádají s vámi. Jméno ani věk dítěte nežádáme a dětské profily neexistují. Věková skupina, kterou vyberete (4 až 6, 7 až 9 nebo 10 až 12 let), určuje jen otázky; posílá se s kvízem a se statistikami používání jako nastavení daného kvízu. Pokud dítě promluví u telefonu, zatímco se nahrává vaše odpověď, jeho hlas bude v nahrávce a zpracuje se stejně jako každá jiná mluvená odpověď (viz Hlas výše).</p>
 
 <h2>Změny</h2>
 <p>Tyto zásady můžeme aktualizovat; nová verze bude vždy dostupná na této adrese s uvedeným datem účinnosti.</p>

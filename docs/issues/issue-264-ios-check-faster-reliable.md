@@ -65,7 +65,6 @@ Zlúčené v PR #1263 (UI testy na našom Macu, RS-53 a RS-34 bez otázky na ťu
 - Stroj `mba` (`~/actions-runner`, služba po prihlásení, štítok `trubbo-ui`) spúšťa časť klikania ako jednu úlohu, vždy len jednu naraz. Zostavenie na 4 jadrách, uchované medzi behmi v `~/Library/Caches/trubbo-ci`.
 - Klikanie beží na iPhone 17e (iOS 27.0) v angličtine; iPhone 18 Pro ostáva agentom. Počas behu je Mac stlmený.
 - Verejný repozitár: nastavenie „schválenie pre všetkých externých prispievateľov“ je zapnuté a nesmie sa uvoľniť, kým je stroj pripojený. Zvyškové riziko: úloha beží pod účtom s prístupom ku kľúčom.
-- Mac vypnutý: premenná repozitára `IOS_UI_ON_GITHUB=true` vráti klikanie na GitHub (asi 75 min).
 - RS-53 a RS-34 čakajú, kým prvok stojí na mieste, a ťukajú do stredu; otázka na `isHittable` na pomalom simulátore sama zapíše pád.
 
 Prvý beh po zmene (PR #1263): klikanie na Macu 33 min bez opakovaní (prvé zostavenie od nuly), obrázky 33 min, jednotkové 72 min (simulátor GitHubu sa raz nespustil a časť sa zopakovala). Najpomalšia je teraz jednotková časť na GitHube.
@@ -82,7 +81,15 @@ Founder: pri bežných zmenách ostávajú jednotkové testy a obrázky na GitHu
 
 Časy celej kontroly na Macu (časti idú po sebe): obrázky 5,5–16 min, jednotkové 8–18 min, klikanie 31–41 min; tretia skúška (beh 50050923125) zelená na prvý pokus, spolu 64 min. Tá istá zmena na GitHube: obrázky 30 min, jednotkové 103 min, a prvý pokus oboch častí GitHub zrušil, lebo nepridelil stroj.
 
-264.6 ostáva otvorené: tri bežné behy po sebe zelené a kratšie ešte neboli, brzdí ich jednotková časť na GitHube.
+## Rozhodnutie 2026-12-18: celá kontrola na našom Macu, rýchla kontrola pred malým buildom
+
+2026-12-17 GitHub pokazil všetky štyri bežné kontroly (nepridelený stroj, zaseknutý testovací program, jednotkové testy 103 min), klikanie na Macu bolo šesťkrát zelené. Founder: keď je Mac zapnutý, nech všetko beží na ňom; hlavný problém je dlhé čakanie na build do TestFlightu, s kontrolami to netreba preháňať; verzie do App Store musia mať všetko zelené.
+
+- Všetky tri časti bežia na `mba`, po jednej (asi 55–65 min). Mac vypnutý: premenná repozitára `IOS_CHECK_ON_GITHUB=true` vráti všetko na GitHub; po zapnutí ju zmazať. (Nahrádza `IOS_UI_ON_GITHUB` a vstup `own_mac`.)
+- Build do TestFlightu s malou zmenou: rýchla kontrola, len jednotkové testy (`quick_check`, asi 10–20 min); každá zmena už prešla celou kontrolou pri zlúčení. Väčšie zmeny: celá kontrola. App Store: vždy celá, vstupy na skrátenie sa ignorujú. Úroveň určí founder alebo agent podľa tabuľky v `/testflight`.
+- Nové obrázky po zámernej zmene vzhľadu sa vykreslia aj na Macu (sedia s GitHubom na pixel).
+
+264.6 ostáva otvorené, kým nebudú tri bežné behy po sebe zelené a kratšie: zapísať ich časy sem.
 
 ## Nestabilné testy klikania
 

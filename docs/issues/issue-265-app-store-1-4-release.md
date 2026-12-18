@@ -88,7 +88,7 @@ Každý krok = jeden malý PR alebo jedna operácia. Kroky 1 až 5 idú súbežn
 - **Vianoce:** schválenie sa môže posunúť za sviatky; vianočná kategória potom príde neskoro. Server ju vie ukázať aj hráčom na 1.3, ak to appka 1.3 podporuje (overiť v 265.4).
 - **Zmena nákupov a limitu hlasu** je najčastejší dôvod otázok od Applu; preto presné poznámky pre kontrolórov a obrázky nákupov.
 - **Nový Úvod bez dlhšieho testu v aute:** #263 čaká na test foundera. Ak test nájde vážnu chybu počas kontroly, build sa v podaní vymení (stiahnuť z kontroly, podať nový).
-- **Sekcia pre deti:** zapnutie v App Store mení posudzovanie Applom (obsah pre deti, hlas detí, služby tretích strán); preto odporúčam oddeliť.
+- **Sekcia pre deti:** founder ju zapína s 1.4. Prepínač nevie rozlíšiť verziu, takže po zapnutí ju uvidia aj hráči na 1.3 (funguje im). Pred zapnutím: zásady súkromia doplnené o hlas dieťaťa, texty v obchode bez tvrdenia „kvíz pre deti“, popis pre kontrolórov vysvetľuje, že hrá rodič. USA: právnik je voliteľný, riziko founder prijal 2026-11-18; poistka je skrytie sekcie podľa krajiny.
 
 ## Mimo rozsahu
 

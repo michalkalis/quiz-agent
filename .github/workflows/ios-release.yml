@@ -212,8 +212,19 @@ jobs:
           # .github/workflows/ios-ci.yml without workflows permission") because
           # the built commit carried a workflow change. The commit is already on
           # GitHub, so only the reference is created here.
-          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" > /dev/null
-          echo "Tagged $GITHUB_SHA as $TAG"
+          # Idempotent: a re-run, or a tag pushed by hand, is success when the tag
+          # already points at this commit; a tag on another commit is an error.
+          if gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" > /dev/null 2>&1; then
+            echo "Tagged $GITHUB_SHA as $TAG"
+          else
+            EXISTING=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$TAG" --jq .sha)
+            if [ "$EXISTING" = "$GITHUB_SHA" ]; then
+              echo "Tag $TAG already points at $GITHUB_SHA"
+            else
+              echo "::error::Tag $TAG exists on $EXISTING, not on $GITHUB_SHA"
+              exit 1
+            fi
+          fi
 
       - name: Cleanup — delete keychain
         if: always()

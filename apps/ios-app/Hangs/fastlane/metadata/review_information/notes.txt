@@ -2,7 +2,7 @@ Trubbo is a voice-first trivia quiz. No account or sign-in is required: an anony
 
 What changed in 1.4: there is no onboarding and no tab bar any more. The app opens on Home, which is now the game setup: choose how you play and tap Start. Profile is the icon at the top left, Settings the gear at the top right.
 
-How to test: on a fresh install Voice is off, so you can review the whole quiz without speaking. Tap Start, then type the answer (the field opens by itself) or tap an option on multiple-choice questions. To play by voice, turn on the Voice tile on Home and allow the microphone; the question is then read aloud and you answer out loud in your own words. AI evaluates the answer. During a voice quiz the keyboard icon next to Answer lets you type instead.
+How to test: on a fresh install Voice is off, so you can review the whole quiz without speaking. Tap Start, then tap the keyboard icon under the question to type the answer, or tap an option on multiple-choice questions. To play by voice, turn on the Voice tile on Home and allow the microphone; the question is then read aloud and you answer out loud in your own words. AI evaluates the answer. The keyboard icon stays available, so every answer can also be typed.
 
 Also on Home: Together (next to Start) hosts or joins a game where each player answers on their own phone, and the Daily challenge card opens the same five questions for everyone that day. Something wrong with a question: during a quiz or on the result screen open the ⋯ menu › Report question.
 

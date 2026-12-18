@@ -13,7 +13,7 @@
    "confirm": "Answer in *your own words*",
    "result": "Every answer *explained*",
    "mcq": "Multiple choice? *Say the answer or its number*",
-   "home": "Choose *categories and difficulty*",
+   "home": "Choose how you play *and tap Start*",
    "pack": "A pack on *any topic you like*",
    "together": "Play together, *each on your own phone*",
    "ranking": "At the end, *the ranking*",
@@ -25,7 +25,7 @@
    "confirm": "Odpovedaj *vlastnými slovami*",
    "result": "Ku každej odpovedi *vysvetlenie*",
    "mcq": "Otázka s možnosťami? *Povedz odpoveď alebo číslo*",
-   "home": "Vyber si *kategórie a náročnosť*",
+   "home": "Vyber si, ako hráš, *a ťukni na Štart*",
    "pack": "Balík otázok *na akúkoľvek tému*",
    "together": "Hra spolu, *každý na svojom telefóne*",
    "ranking": "Na konci *poradie hráčov*",
@@ -37,13 +37,16 @@
    "confirm": "Odpovídej *vlastními slovy*",
    "result": "Ke každé odpovědi *vysvětlení*",
    "mcq": "Otázka s možnostmi? *Řekni odpověď nebo číslo*",
-   "home": "Vyber si *kategorie a obtížnost*",
+   "home": "Vyber si, jak hraješ, *a ťukni na Start*",
    "pack": "Balíček otázek *na jakékoli téma*",
    "together": "Hra spolu, *každý na svém telefonu*",
    "ranking": "Na konci *pořadí hráčů*",
    "daily": "Nový kvíz *každý den*",
    "dailyresult": "Podívej se, jak dopadli *ostatní hráči*"
   }
+ },
+ "shot_width": {
+  "home": 990
  },
  "photos": {
   "listening": "party-1.jpg",

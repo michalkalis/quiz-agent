@@ -72,16 +72,37 @@ Stop and tell the user **before triggering the workflow** if any of these are tr
 
 Questions live in Postgres + pgvector; an empty count means the question store, not the app — check the server logs (`ssh trubbo-prod`, then `docker compose logs --since 30m quiz-agent` in `~/trubbo/repo/infra/hetzner`; `fly logs` shows only the forwarder) for the store's startup errors before triggering.
 
-### 3. Trigger the workflow
+### 3. Pick the check level (founder, 2026-12-18)
+
+The workflow checks the commit before it builds; the founder's main complaint is waiting for a build, so do not over-check. Every change already passed the whole check on its pull request. The check runs on our own Mac (`mba`).
+
+| Build | Check | Flag | Wait before the build starts |
+|---|---|---|---|
+| TestFlight, small change (a fix, a text, one screen; typical for a build asked from the phone) | quick: unit tests only | `-f quick_check=true` | about 10–20 min |
+| TestFlight, larger changes (a new feature, several merged changes, anything touching audio, purchases or the quiz flow) | whole | none | about 1 h |
+| App Store (`-f store=true`) | whole, always; all green | none (the workflow ignores `quick_check` and `skip_checks`) | about 1 h |
+
+The founder may say which level they want; otherwise decide yourself by the table and say in the reply which one ran. A bad TestFlight build can be replaced by the next one; an App Store build cannot.
+
+**The Mac must stay on while the check runs.** Check the runner first:
+
+```bash
+gh api repos/michalkalis/quiz-agent/actions/runners -q '.runners[] | [.name, .status, .busy] | @tsv'
+```
+
+- `online`: go on. For a whole check, tell the founder in the reply that the Mac has to stay on for about an hour; if they said they are about to turn it off, use the offline route.
+- `offline`, or the Mac is going off: `gh variable set IOS_CHECK_ON_GITHUB --body true`, trigger with `-f quick_check=true` (GitHub's runners are slow and unreliable; an App Store build still gets the whole check there), and `gh variable delete IOS_CHECK_ON_GITHUB` when the Mac is back. While the variable is set every pull request check runs on GitHub too.
+
+### 4. Trigger the workflow
 
 ```bash
 # Production build (prod APIs, sandbox purchases included):
 gh workflow run ios-release.yml --ref main -f environment=production -f notes="<short release notes>"
 ```
 
-Notes are optional. Keep them short — they show up in workflow run metadata, not in TestFlight itself.
+Add `-f quick_check=true` for the quick level (step 3). Notes are optional. Keep them short — they show up in workflow run metadata, not in TestFlight itself.
 
-### 4. Watch the run
+### 5. Watch the run
 
 ```bash
 # Get the run ID of the most recent release
@@ -96,7 +117,7 @@ gh run view <run-id> --json status,conclusion,jobs
 
 **Timing:** build + upload can take up to the job's 45-minute timeout (`ios-release.yml`). TestFlight then needs another ~5–10 min before the build is installable (Apple-side processing).
 
-### 5. Handle failures
+### 6. Handle failures
 
 If the run fails, get the logs:
 

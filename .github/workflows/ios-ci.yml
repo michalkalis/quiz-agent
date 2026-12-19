@@ -36,19 +36,18 @@ on:
       - '.github/workflows/ios-ci.yml'
   workflow_dispatch:
     inputs:
-      own_mac:
-        description: 'Run every part on our own Mac (as before a TestFlight build)'
+      quick:
+        description: 'Quick check: unit tests only (as before a TestFlight build with a small change)'
         type: boolean
         default: false
   # ios-release.yml calls this before it builds for TestFlight.
   workflow_call:
     inputs:
-      # Founder 2026-12-17: before a TestFlight build the whole check runs on our
-      # own Mac. Hosted runners stopped the check of build 1.4 (99) four times
-      # (no runner, the time limit twice, lost connection) with no app failure.
-      # Builds are rare, so the Mac carries little extra load; pull requests keep
-      # unit tests and snapshots on GitHub.
-      own_mac:
+      # Founder 2026-12-18: a TestFlight build with a small change does not wait
+      # for the whole check, only for the unit tests. Every change already
+      # passed the whole check on its pull request. App Store builds and builds
+      # with larger changes run it whole.
+      quick:
         type: boolean
         default: false
 
@@ -61,6 +60,18 @@ concurrency:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+  # xcodebuild test selection of each part.
+  TEST_FLAGS: >-
+    {"unit": "-only-testing:HangsTests
+    -skip-testing:HangsTests/AppScreenSnapshotTests
+    -skip-testing:HangsTests/HeroScreenSnapshotTests
+    -skip-testing:HangsTests/ComponentSnapshotTests
+    -skip-testing:HangsTests/DailyShareCardTests",
+    "snapshots": "-only-testing:HangsTests/AppScreenSnapshotTests
+    -only-testing:HangsTests/HeroScreenSnapshotTests
+    -only-testing:HangsTests/ComponentSnapshotTests
+    -only-testing:HangsTests/DailyShareCardTests",
+    "ui": "-only-testing:HangsUITests"}
 
 jobs:
   # #264 (founder 2026-12-15): one serial job took 88-90 min, so the suite runs as
@@ -68,20 +79,22 @@ jobs:
   # a shared build job would not shorten the wall time (the tests wait for the
   # build either way) and would add an artifact hand-over that can break.
   #
-  # Founder 2026-12-16: the UI tests run on our own Mac (self-hosted runner
-  # "mba", label trubbo-ui), unit tests and snapshots stay on GitHub's runners.
-  # The hosted simulator is about four times slower than the Mac, and the UI
-  # tests kept racing it. Because this repository is public, workflows from
-  # outside contributors need the founder's approval before they run (repo
-  # setting "Require approval for all external contributors"); never relax it
-  # while a self-hosted runner is attached. If the Mac is down, set the
-  # repository variable IOS_UI_ON_GITHUB to "true" and the UI part runs on a
-  # GitHub runner again (slow, about 75 min).
+  # Founder 2026-12-16 and 2026-12-18: the whole check runs on our own Mac
+  # (self-hosted runner "mba", label trubbo-ui), one part at a time. GitHub's
+  # Xcode 27 runners are a preview: on 2026-12-17 they broke every check (no
+  # runner assigned, test runner hung, unit tests 103 min against 8-18 on the
+  # Mac) with no app or test failure. Because this repository is public,
+  # workflows from outside contributors need the founder's approval before
+  # they run (repo setting "Require approval for all external contributors");
+  # never relax it while a self-hosted runner is attached. If the Mac is off,
+  # set the repository variable IOS_CHECK_ON_GITHUB to "true" and every part
+  # runs on a GitHub runner again (slow and unreliable), and delete the
+  # variable when the Mac is back.
   build-and-test:
-    name: iOS ${{ matrix.name }}
+    name: iOS ${{ matrix.part == 'unit' && 'unit tests' || matrix.part == 'snapshots' && 'screen snapshots' || 'UI tests' }}
     # xcode-27: GitHub's Xcode 27 image (public preview, runner-images#14404).
     # Switch to the GA macOS image once it ships Xcode 27.
-    runs-on: ${{ (inputs.own_mac || (matrix.part == 'ui' && vars.IOS_UI_ON_GITHUB != 'true')) && fromJSON('["self-hosted", "macOS", "trubbo-ui"]') || 'xcode-27' }}
+    runs-on: ${{ vars.IOS_CHECK_ON_GITHUB != 'true' && fromJSON('["self-hosted", "macOS", "trubbo-ui"]') || 'xcode-27' }}
     # Measured 2026-12-15 on one hosted runner: setup 4, build 7, simulator start
     # 7, then unit tests 19, snapshots 12, all UI tests 43 min; runner speed varies
     # by a factor of two, hence the headroom. The UI part gets more for the case
@@ -94,26 +107,7 @@ jobs:
       # A red part must not hide the result of the others.
       fail-fast: false
       matrix:
-        include:
-          - part: unit
-            name: unit tests
-            tests: >-
-              -only-testing:HangsTests
-              -skip-testing:HangsTests/AppScreenSnapshotTests
-              -skip-testing:HangsTests/HeroScreenSnapshotTests
-              -skip-testing:HangsTests/ComponentSnapshotTests
-              -skip-testing:HangsTests/DailyShareCardTests
-          - part: snapshots
-            name: screen snapshots
-            tests: >-
-              -only-testing:HangsTests/AppScreenSnapshotTests
-              -only-testing:HangsTests/HeroScreenSnapshotTests
-              -only-testing:HangsTests/ComponentSnapshotTests
-              -only-testing:HangsTests/DailyShareCardTests
-          - part: ui
-            name: UI tests
-            tests: >-
-              -only-testing:HangsUITests
+        part: ${{ fromJSON(inputs.quick && '["unit"]' || '["unit", "snapshots", "ui"]') }}
 
     steps:
       - name: Checkout code
@@ -177,16 +171,15 @@ jobs:
 
       - name: Build and test
         env:
-          TESTS: ${{ matrix.tests }}
+          TESTS: ${{ fromJSON(env.TEST_FLAGS)[matrix.part] }}
           # Founder 2026-12-15: a UI test that fails is repeated, at most twice.
           # 26 UI failures in 8 weeks passed on a second attempt with no change,
           # each costing a whole new run. A test that passes on a repeat is
           # reported as unstable in the next step; one that fails three times
           # fails the part. Unit and snapshot tests are never repeated.
           RETRY: ${{ matrix.part == 'ui' && '-retry-tests-on-failure -test-iterations 3' || '' }}
-          # On our own Mac the UI tests use the second phone of the fixed simulator
-          # set, so they do not fight the agents' work on iPhone 18 Pro. The pixel
-          # snapshots (hosted only) stay on the device they were recorded on.
+          # On our own Mac the unit and UI tests use the second phone of the fixed
+          # simulator set, so they do not fight the agents' work on iPhone 18 Pro.
           # The snapshots always run on iPhone 18 Pro, the device their baselines
           # were recorded on; on the Mac they hold the agents' lock for it.
           DEVICE: ${{ (runner.environment == 'github-hosted' || matrix.part == 'snapshots') && 'iPhone 18 Pro' || 'iPhone 17e' }}
@@ -292,29 +285,36 @@ jobs:
       # Founder 2026-12-15: snapshots keep blocking, but re-recording after an
       # intended UI change is one step. When the part fails, the failing snapshots
       # are rendered again on this runner (the baselines must come from the CI
-      # render) and uploaded: unpack the artifact over the repo root, look at the
+      # render; our Mac renders the same pixels as the hosted runner) and uploaded: unpack the artifact over the repo root, look at the
       # images, commit them with the UI change.
       - name: Render new baselines for the failed snapshots
-        # Hosted only: the baselines come from the hosted render.
-        if: failure() && matrix.part == 'snapshots' && runner.environment == 'github-hosted'
+        if: failure() && matrix.part == 'snapshots'
         env:
-          TESTS: ${{ matrix.tests }}
+          OWN_MAC: ${{ runner.environment != 'github-hosted' }}
+          TESTS: ${{ fromJSON(env.TEST_FLAGS)[matrix.part] }}
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
         run: |
           cd apps/ios-app/Hangs
+          EXTRA=""
+          if [ "$OWN_MAC" = "true" ]; then
+            # Same lock, build folder and language as the test step above.
+            until mkdir /tmp/trubbo-sim-18pro.lock 2> /dev/null; do sleep 20; done
+            trap 'rmdir /tmp/trubbo-sim-18pro.lock || true' EXIT
+            EXTRA="-derivedDataPath $HOME/Library/Caches/trubbo-ci/DerivedData -testLanguage en -testRegion US"
+          fi
           # shellcheck disable=SC2086
           xcodebuild test-without-building \
             -scheme Hangs-Local \
             -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.0' \
             -parallel-testing-enabled NO \
-            $TESTS > "$RUNNER_TEMP/record.log" 2>&1 || true
+            $TESTS $EXTRA > "$RUNNER_TEMP/record.log" 2>&1 || true
           cd "$GITHUB_WORKSPACE"
           git status --porcelain -- apps/ios-app/Hangs/HangsTests/__Snapshots__ | cut -c4- > "$RUNNER_TEMP/changed.txt"
           echo "$(wc -l < "$RUNNER_TEMP/changed.txt") snapshot files differ"
           tar -czf "$RUNNER_TEMP/new-snapshots.tar.gz" -T "$RUNNER_TEMP/changed.txt"
 
       - name: Upload new baselines
-        if: failure() && matrix.part == 'snapshots' && runner.environment == 'github-hosted'
+        if: failure() && matrix.part == 'snapshots'
         uses: actions/upload-artifact@v7
         with:
           name: new-snapshots

@@ -1,7 +1,15 @@
 # #265 — Verzia 1.4 do App Store: od textov po podanie na kontrolu
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-18: founder rozhodol (nižšie), príprava beží; nič sa ešte nenahralo ani nepodalo.
+**Status:** 2026-12-19: **verzia 1.4 (build 100, značka `ios/1.4-b100-store`) je podaná na kontrolu Applu**, vydanie automaticky všetkým po schválení. Nahraté: popis, „Čo je nové“, kľúčové slová (bez „deti / kids“, „rodina / family“ ostáva), poznámky pre kontrolórov, päť nových obrázkov na jazyk. Zásady ochrany súkromia na webe sú živé.
+
+**Ostáva:**
+- Sekcia pre deti: v App Store vypnutá, kým nebudú schválené detské otázky (dnes 24, len sk). Čaká na odpoveď foundera; pred zapnutím doplniť poznámky pre kontrolórov a pozrieť vekové hodnotenie.
+- Deň vydania: zlúčiť web (PR #1280 — web pre 1.4) a naplánovať príspevky (PR #1281 — príspevky a video k vydaniu 1.4) po ukázaní founderovi; hneď zdvihnúť verziu na 1.5; sedem dní sledovať pády, recenzie a nákupy; počas kontroly nezvyšovať minimálnu verziu.
+- Ukážkové video do obchodu sa do 1.4 nestihlo, ide s ďalšou verziou. Nová udalosť v App Store: nezačatá, obsah najprv ukázať founderovi.
+- Vlastné stránky produktu: obrázky rebríčka a denného kvízu sú ešte zo starého vzhľadu, prefotiť a podať znova.
+- Zistené popri tom: export údajov hráča neobsahuje históriu otázok; v návode k prepínačom chýbajú kľúče sekcie pre deti; `fastlane/metadata/README.md` je zastaraný; dátum účinnosti podmienok na webe; výzva na hodnotenie možno v 1.5 (founder: „zatial nie, mozno ta 1.5, uvidime“).
+- Celý variant pre App Store nebol prejdený v simulátore ani na telefóne (ostrý server simulátor neprijme); opiera sa o celú automatickú kontrolu a o betu s rovnakým kódom.
 **Zdroj:** founder 2026-12-18: „najnovsiu verziu/build v tf beta dajme do app store. naplanuj cely proces, od marketingu po samotne zadanie na review (texty, upravy, screenshoty, web, atd. mysli na vsetko)“.
 
 ## Stav zistený 2026-12-18

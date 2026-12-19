@@ -1,6 +1,6 @@
 # #264 — Kontrola iOS appky: kratšia a bez falošných pádov
 
-**Triage:** enhancement · in-progress
+**Triage:** enhancement · done
 **Status:** 2026-12-15: merania hotové, founder rozhodol (nižšie); krok 1 v PR.
 **Zdroj:** founder 2026-12-14/15: „treba skratit tu kontrolu, ale treba premysliet zmeny a upravy… tie co preklikavaju nejake flows su podla mna jedny z najdolezitejsich“.
 
@@ -31,7 +31,7 @@ Otvorené (founder 2026-12-15): či repozitár alebo jeho časť skryť. Súkrom
 - [x] **264.3 Obrázky** — obrazovky a prvky s kolieskom načítania von z porovnania pixelov (textový popis ostáva), testy si nastavia jazyk samy, pri páde kontrola nahrá nové obrázky ako jeden balík.
 - [x] **264.4 Upratanie jednotkových testov** — zoznam z auditu (rozhodnutie 5).
 - [x] **264.5 Najpomalšie jednotkové testy** — 33 testov drží dve tretiny času; tie, čo čakajú na skutočné hodiny, na riadený čas.
-- [~] **264.6 Overenie** — tri po sebe idúce zelené behy, zapísať časy sem.
+- [x] **264.6 Overenie** — tri po sebe idúce zelené behy: časy v časti „Overenie 2026-12-19“.
 
 ## Stav po prvom dni (2026-12-16)
 
@@ -89,7 +89,19 @@ Founder: pri bežných zmenách ostávajú jednotkové testy a obrázky na GitHu
 - Build do TestFlightu s malou zmenou: rýchla kontrola, len jednotkové testy (`quick_check`, asi 10–20 min); každá zmena už prešla celou kontrolou pri zlúčení. Väčšie zmeny: celá kontrola. App Store: vždy celá, vstupy na skrátenie sa ignorujú. Úroveň určí founder alebo agent podľa tabuľky v `/testflight`.
 - Nové obrázky po zámernej zmene vzhľadu sa vykreslia aj na Macu (sedia s GitHubom na pixel).
 
-264.6 ostáva otvorené, kým nebudú tri bežné behy po sebe zelené a kratšie: zapísať ich časy sem.
+## Overenie 2026-12-19 (264.6 hotové)
+
+Tri celé kontroly na Macu po sebe, všetky zelené na prvý pokus (pred úlohou 88–90 min a časté falošné pády):
+
+| Beh | Obrázky | Jednotkové | Klikanie | Spolu práce |
+|---|---|---|---|---|
+| 50050923125 | 15 | 8 | 40 | 64 min |
+| 50387979985 | 15 | 8 | 37 (2 testy prešli až na opakovanie) | 60 min |
+| 50416374920 | 15 | 18 | 41 | 74 min |
+
+Rýchla kontrola (len jednotkové testy): 18 min. Jeden jednotkový test čítal schránku Macu a čakal 35 min na povolenie; opravené.
+
+Čo ostáva vedieť: kontroly idú na Macu po jednej, takže pri viacerých zmenách naraz čakajú v rade (posledný beh čakal 39 min). Najdlhšia je časť klikania; ďalšie skrátenie by znamenalo druhý súbežný beh na Macu, teda väčšiu záťaž. Samotné zostavenie buildu do TestFlightu stále beží na GitHube. Drobnosti mimo tejto úlohy: orezaný text na karte bezplatného plánu na iPhone 17e (overiť v appke), urýchlenie kontroly CarPlay, týždenný prehľad nestabilných testov (RS-41 a RS-25 prešli až na opakovanie).
 
 ## Nestabilné testy klikania
 

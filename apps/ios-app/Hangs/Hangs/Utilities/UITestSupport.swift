@@ -332,6 +332,14 @@
             }
             if CommandLine.arguments.contains("--ui-test-room-full") {
                 rooms.extraGuests = ["Peťo", "Zuzka"]
+                #if DEBUG
+                    // Store screenshots: lobby names that read naturally in the app language.
+                    switch StoreScreenshotFixtures.isActive ? StoreScreenshotFixtures.quizLanguage : "" {
+                    case "en": (rooms.otherName, rooms.extraGuests) = ("Emma", ["Jack", "Mia"])
+                    case "cs": rooms.extraGuests = ["Petr", "Zuzka"]
+                    default: break
+                    }
+                #endif
             }
             if CommandLine.arguments.contains("--ui-test-room-round") {
                 rooms.revealMode = .round

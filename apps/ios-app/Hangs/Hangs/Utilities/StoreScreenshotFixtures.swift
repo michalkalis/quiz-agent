@@ -127,7 +127,8 @@
                 imageSubtype: nil,
                 explanation: c.openExplanation,
                 generatedBy: nil,
-                language: language
+                language: language,
+                factChecked: true
             )
         }
 

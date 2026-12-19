@@ -4,7 +4,7 @@
     {
       "name": "Play by voice",
       "deep_link": null,
-      "screenshots": ["01-listening.jpg", "03-result.jpg", "02-confirm.jpg", "04-mcq.jpg", "06-pack.jpg"],
+      "screenshots": ["02-listening.jpg", "01-result.jpg", "03-home.jpg", "04-together.jpg", "05-pack.jpg"],
       "promotional_text": {
         "en": "Trubbo reads each question aloud and you answer in your own words. Every question is checked against sources, and you hear why the answer is right.",
         "sk": "Trubbo prečíta každú otázku nahlas a ty odpovieš vlastnými slovami. Každú otázku overíme podľa zdrojov a hneď si vypočuješ, prečo je odpoveď správna.",
@@ -14,7 +14,7 @@
     {
       "name": "Play together",
       "deep_link": null,
-      "screenshots": ["07-together.png", "08-ranking.png", "01-listening.jpg", "03-result.jpg", "06-pack.jpg"],
+      "screenshots": ["04-together.jpg", "08-ranking.png", "02-listening.jpg", "01-result.jpg", "05-pack.jpg"],
       "promotional_text": {
         "en": "One phone reads the questions aloud, everyone answers on their own phone. Others join on the same Wi-Fi, with a QR code or a link. Ranking at the end.",
         "sk": "Jeden mobil číta otázky nahlas, odpovedá každý na svojom. Ostatní sa pripoja na tej istej Wi-Fi, cez QR kód alebo odkaz. Na konci poradie.",
@@ -24,7 +24,7 @@
     {
       "name": "Daily challenge",
       "deep_link": null,
-      "screenshots": ["09-daily.png", "10-dailyresult.png", "01-listening.jpg", "03-result.jpg", "04-mcq.jpg"],
+      "screenshots": ["09-daily.png", "10-dailyresult.png", "02-listening.jpg", "01-result.jpg", "03-home.jpg"],
       "promotional_text": {
         "en": "A new quiz every day, the same questions for every player in your language. Finish it for extra questions that last until midnight.",
         "sk": "Každý deň nový kvíz, rovnaké otázky pre všetkých hráčov v tvojom jazyku. Keď ho dohráš, dostaneš otázky navyše, ktoré platia do polnoci.",

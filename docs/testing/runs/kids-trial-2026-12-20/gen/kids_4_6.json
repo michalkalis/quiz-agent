@@ -1,0 +1,242 @@
+[
+ {
+  "pilot_id": "dino-01",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaury",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "two",
+  "question": "Keď dinosaurovi vypadol zub, narástol mu nový?",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Dinosaurom rástli nové zuby stále dokola, počas celého života.",
+  "source_url": "https://en.wikipedia.org/wiki/Dinosaur_tooth",
+  "source_excerpt": "Most significant differences are in how the teeth fit together and continually regrew, with some examples shedding old teeth and others reabsorbing old teeth as they would grind down under chewing throughout a dinosaurs life."
+ },
+ {
+  "pilot_id": "dino-02",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaury",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "two",
+  "question": "Sedeli niektoré dinosaury na vajciach v hniezde?",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Vedci našli dinosaura, ktorý sedel na hniezde s vajcami a ruky mal roztiahnuté okolo neho.",
+  "source_url": "https://en.wikipedia.org/wiki/Citipati",
+  "source_excerpt": "including individuals found in brooding positions over nests of eggs. ... adults brooded them by sitting over the nest and extending their arms around its perimeter."
+ },
+ {
+  "pilot_id": "dino-03",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaury",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Ktoré zviera je dinosaurus, ktorý žije aj dnes?",
+  "possible_answers": {
+   "a": "Mačka",
+   "b": "Sliepka",
+   "c": "Žaba"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "Vtáky, aj sliepka, sa vyvinuli z dinosaurov a sú to jediné dinosaury, ktoré žijú dodnes.",
+  "source_url": "https://en.wikipedia.org/wiki/Bird",
+  "source_excerpt": "Birds evolved from earlier theropods, and thus constitute the only known living dinosaurs."
+ },
+ {
+  "pilot_id": "dino-04",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaury",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Ktorému zvieraťu sa podobal brachiosaurus s dlhým krkom?",
+  "possible_answers": {
+   "a": "Krokodílovi",
+   "b": "Slonovi",
+   "c": "Žirafe"
+  },
+  "correct_answer": "c",
+  "alternative_answers": [],
+  "explanation": "Brachiosaurus mal dlhý krk ako žirafa a jedol rastliny vysoko nad zemou.",
+  "source_url": "https://en.wikipedia.org/wiki/Brachiosaurus",
+  "source_excerpt": "It is regarded as a high browser, possibly cropping or nipping vegetation as high as 9 meters (30 ft) off the ground. ... the resulting giraffe-like proportions"
+ },
+ {
+  "pilot_id": "dino-05",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaury",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Po koľkých nohách chodil tyranosaurus?",
+  "possible_answers": null,
+  "correct_answer": "Po dvoch",
+  "alternative_answers": [
+   "dvoch",
+   "na dvoch",
+   "dve",
+   "dve nohy",
+   "2"
+  ],
+  "explanation": "Tyranosaurus chodil len na dvoch silných zadných nohách.",
+  "source_url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+  "source_excerpt": "Tyrannosaurus was a bipedal carnivore with a massive skull balanced by a long, heavy tail. ... Relative to its large and powerful hind limbs, the forelimbs of Tyrannosaurus were short"
+ },
+ {
+  "pilot_id": "dino-06",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaury",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Koľko krídel mal malý dinosaurus mikroraptor?",
+  "possible_answers": null,
+  "correct_answer": "Štyri",
+  "alternative_answers": [
+   "4",
+   "štyri krídla"
+  ],
+  "explanation": "Mikroraptor mal dlhé perie na rukách aj na nohách, preto mal štyri krídla.",
+  "source_url": "https://en.wikipedia.org/wiki/Microraptor",
+  "source_excerpt": "is a genus of small, four-winged dromaeosaurid dinosaurs. ... Microraptor had long pennaceous feathers that formed aerodynamic surfaces on the arms and tail but also on the legs."
+ },
+ {
+  "pilot_id": "gross-01",
+  "category": "family-gross-but-true",
+  "topic": "Fuj, ale pravda",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "two",
+  "question": "Vyčistí si žirafa nos jazykom?",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Žirafa má dlhý jazyk, tak si ním z nosa vylíže aj sopeľ.",
+  "source_url": "https://www.nationalgeographic.com/animals/article/150822-animals-apes-science-noses-health-dogs",
+  "source_excerpt": "A giraffe licks snot out of its nose in South Africa. ... If there is anything to clean up, animals such as giraffes can just use their long tongues"
+ },
+ {
+  "pilot_id": "gross-02",
+  "category": "family-gross-but-true",
+  "topic": "Fuj, ale pravda",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "two",
+  "question": "Je biela časť vtáčieho kakania vlastne cikanie?",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Vtáčie cikanie je biela kaša, ktorá vyjde von spolu s kakaním.",
+  "source_url": "https://www.nhm.ac.uk/discover/do-birds-pee.html",
+  "source_excerpt": "This is excreted as a white, paste-like substance. ... birds also release their more solid faeces at the same time as their uric acid ‘pee’."
+ },
+ {
+  "pilot_id": "gross-03",
+  "category": "family-gross-but-true",
+  "topic": "Fuj, ale pravda",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Prečo sa prasa váľa v blate?",
+  "possible_answers": {
+   "a": "Je hladné",
+   "b": "Chladí sa",
+   "c": "Chce spať"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "Prasa sa skoro nepotí, tak sa v horúčave chladí v blate.",
+  "source_url": "https://en.wikipedia.org/wiki/Pig",
+  "source_excerpt": "Because of their relative lack of sweat glands, pigs often control their body temperature using behavioural thermoregulation. ... At higher temperatures, pigs lose heat by wallowing in mud or water via evaporative cooling"
+ },
+ {
+  "pilot_id": "gross-04",
+  "category": "family-gross-but-true",
+  "topic": "Fuj, ale pravda",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Z čoho je veľa prachu u vás doma?",
+  "possible_answers": {
+   "a": "Z cukru",
+   "b": "Z kože",
+   "c": "Z múky"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "V prachu doma je veľa drobných odumretých kúskov kože.",
+  "source_url": "https://en.wikipedia.org/wiki/Dust",
+  "source_excerpt": "Dust in homes, offices, and other built environments is composed of about 20–50% dead skin cells."
+ },
+ {
+  "pilot_id": "gross-05",
+  "category": "family-gross-but-true",
+  "topic": "Fuj, ale pravda",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Čo mačka niekedy vyvráti, lebo sa umýva jazykom?",
+  "possible_answers": null,
+  "correct_answer": "Chlpy",
+  "alternative_answers": [
+   "srsť",
+   "chlp",
+   "guľu chlpov",
+   "chumáč chlpov",
+   "chlpatú guľu"
+  ],
+  "explanation": "Pri olizovaní mačka prehltne chlpy a z brucha ich potom vyvráti ako guľu.",
+  "source_url": "https://en.wikipedia.org/wiki/Hairball",
+  "source_excerpt": "A hairball is a small collection of hair or fur formed in the stomach of animals, and uncommonly in humans, that is occasionally vomited up when it becomes too big. ... Cats are especially prone to hairball formation since they groom themselves by licking their fur, and thereby ingest it."
+ },
+ {
+  "pilot_id": "gross-06",
+  "category": "family-gross-but-true",
+  "topic": "Fuj, ale pravda",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Čím si mucha zmäkčí tvrdé jedlo, kým ho vysaje?",
+  "possible_answers": null,
+  "correct_answer": "Slinami",
+  "alternative_answers": [
+   "sliny",
+   "slina",
+   "slinou",
+   "pľuvancom"
+  ],
+  "explanation": "Mucha tvrdé jedlo najprv poslintá, aby zmäklo, a potom ho vysaje.",
+  "source_url": "https://en.wikipedia.org/wiki/Housefly",
+  "source_excerpt": "Solid foods are softened with saliva before being sucked up."
+ }
+]

@@ -576,6 +576,19 @@ def pack_same_fact_judge() -> bool:
     return _default_on(os.getenv("PACK_SAME_FACT_JUDGE"))
 
 
+def explanation_repair() -> bool:
+    """#238: when the whole-question fact-check of a new corpus question
+    fails only on claims in the explanation, the importer has the disputed
+    claims removed and runs the language gate and the fact-check again on the
+    new text; the question is approved only if they pass, otherwise it is
+    held with its original text as before (``corpus/explanation_repair.py``).
+    A fail in the question or the answer is never repaired. Founder
+    2026-12-20: on. ``EXPLANATION_REPAIR=0`` is the off-switch and is
+    behaviour-identical to before the step existed.
+    """
+    return _default_on(os.getenv("EXPLANATION_REPAIR"))
+
+
 def pack_language_fix() -> bool:
     """Custom packs: before each round is saved, the #211 naturalness check
     (with a pack note: names, punctuation, answer and explanation) fixes

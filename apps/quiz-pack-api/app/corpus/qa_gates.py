@@ -20,6 +20,11 @@ a row that fails early never costs a paid call):
    Opt-in for stock imports (founder 2026-12-09): Opus on the subscription
    decides instead, the paid model checks a sample (`subscription_factcheck`).
 
+A fact-check that fails only on claims in the explanation gets one repair
+(founder 2026-12-20, opt-in `repair_explanations`, the importer's default):
+the disputed claims are removed, then the language gate and the fact-check
+read the new text; it is kept only if they pass (`explanation_repair`).
+
 Anything but `pass` keeps the row `pending_review`; the reasons and the
 evidence go into `generation_metadata.extra["gates_v2"]`. Never raises.
 """
@@ -57,6 +62,7 @@ LANGUAGE_BATCH = 10  # the eval validated batches of 10
 APPROVAL_CONFIDENCE_BAR = 0.9
 BUDGET_REACHED = "monthly budget reached"
 GATES_KEY = "gates_v2"
+FACTCHECK_FAIL = f"factcheck_{wq.FAIL}"
 
 
 class PinnedFactVerifier(FactVerifier):
@@ -101,6 +107,15 @@ class GateOutcome:
         return None if self.passed else f"gates_v2={self.reasons[0]}"
 
 
+def _language_record(verdict: LanguageVerdict) -> dict:
+    return {
+        "status": verdict.status,
+        "findings": verdict.findings,
+        "model": verdict.model,
+        "version": verdict.version,
+    }
+
+
 def _row(q: Question) -> dict:
     return q.model_dump(mode="json")
 
@@ -126,6 +141,8 @@ class QaGates:
         subscription_factcheck: bool = False,
         paid_sample: float = 0.0,
         subscription_verifier: FactVerifier | None = None,
+        repair_explanations: bool = False,
+        repairer=None,  # explanation_repair.ExplanationRepairer
     ) -> None:
         self._budget = budget
         self._fetch = fetch
@@ -134,6 +151,17 @@ class QaGates:
         self._clock = clock
         self.cost_cents = 0.0
         self.budget_reached = 0
+        # Off unless the caller asks: a repair changes the row's text, so only
+        # a caller that saves the row afterwards (the importer) may turn it
+        # on. The re-gate scripts approve the exact text they read.
+        self._repairer = None
+        if repair_explanations:
+            # Imported here: that module builds on this one.
+            from app.corpus import explanation_repair
+
+            self._repairer = repairer or explanation_repair.ExplanationRepairer()
+            self._repair = explanation_repair.repair_and_recheck
+        self.repairs = dict.fromkeys(("tried", "repaired"), 0)
         # Founder 2026-12-09 (stock imports only): Opus on the subscription
         # approves, the paid model checks a `paid_sample` fraction of passes.
         if not 0.0 <= paid_sample <= 1.0:
@@ -174,12 +202,7 @@ class QaGates:
         if lang_rows:
             verdicts = await self._language(lang_rows)
             for q, verdict in zip(lang_rows, verdicts):
-                records[q.id]["language"] = {
-                    "status": verdict.status,
-                    "findings": verdict.findings,
-                    "model": verdict.model,
-                    "version": verdict.version,
-                }
+                records[q.id]["language"] = _language_record(verdict)
                 if not verdict.passed:
                     failed[q.id] = f"language_{verdict.status}"
                     decided[q.id] = self._clock()
@@ -190,6 +213,8 @@ class QaGates:
         for q in questions:
             if q.id not in failed:
                 reason = await fact_check(q, records[q.id])
+                if reason == FACTCHECK_FAIL and self._repairer is not None:
+                    reason = await self._repair(self, q, records[q.id], fact_check)
                 decided[q.id] = self._clock()
                 if reason is not None:
                     failed[q.id] = reason

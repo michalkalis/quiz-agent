@@ -110,6 +110,7 @@ class StubGates:
         self.cost_cents = 0.0
         self.budget_reached = 0
         self.spot_checks: dict[str, int] = {}
+        self.repairs: dict[str, int] = {}
 
     async def check(self, questions):
         from app.corpus.qa_gates import GateOutcome

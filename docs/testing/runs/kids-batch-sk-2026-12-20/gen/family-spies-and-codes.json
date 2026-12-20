@@ -1,0 +1,397 @@
+[
+ {
+  "pilot_id": "spy-b01",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Morseovku môžeš poslať aj úplne potichu, bez jediného zvuku. Čím pri tom blikáš?",
+  "possible_answers": null,
+  "correct_answer": "Lampou",
+  "alternative_answers": [
+   "Svetlom",
+   "Baterkou",
+   "Signálnou lampou",
+   "Blikajúcim svetlom",
+   "Zábleskami svetla"
+  ],
+  "explanation": "Signálna lampa posiela správy zábleskami svetla, zvyčajne v Morseovej abecede.",
+  "source_url": "https://en.wikipedia.org/wiki/Signal_lamp",
+  "source_excerpt": "is a visual signaling device for optical communication by flashes of a lamp, typically using Morse code."
+ },
+ {
+  "pilot_id": "spy-b02",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Koľkokrát dlhšie trvá v Morseovej abecede čiarka ako bodka?",
+  "possible_answers": null,
+  "correct_answer": "Trikrát",
+  "alternative_answers": [
+   "Tri razy",
+   "3-krát",
+   "Trikrát dlhšie",
+   "Tri"
+  ],
+  "explanation": "Čiarka trvá trikrát dlhšie ako bodka.",
+  "source_url": "https://en.wikipedia.org/wiki/Morse_code",
+  "source_excerpt": "The duration of a dah is three times the duration of a dit."
+ },
+ {
+  "pilot_id": "spy-b03",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Julius Caesar vo svojej šifre posúval každé písmeno v abecede o niekoľko miest. O koľko?",
+  "possible_answers": null,
+  "correct_answer": "O tri",
+  "alternative_answers": [
+   "Tri",
+   "O tri miesta",
+   "O 3"
+  ],
+  "explanation": "Caesar posúval písmená o tri miesta, takže z A sa stalo D.",
+  "source_url": "https://en.wikipedia.org/wiki/Caesar_cipher",
+  "source_excerpt": "used it with a shift of three (A becoming D when encrypting, and vice versa when decrypting)"
+ },
+ {
+  "pilot_id": "spy-b04",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "V šifre Atbaš sa anglická abeceda obráti: A sa zmení na Z, B na Y. Na čo sa zmení C?",
+  "possible_answers": null,
+  "correct_answer": "Na X",
+  "alternative_answers": [
+   "X",
+   "Na písmeno X"
+  ],
+  "explanation": "Prvé písmeno sa mení na posledné, druhé na predposledné a tak ďalej.",
+  "source_url": "https://en.wikipedia.org/wiki/Atbash",
+  "source_excerpt": "so that the first letter becomes the last letter, the second letter becomes the second to last letter, and so on."
+ },
+ {
+  "pilot_id": "spy-b05",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Šifra pigpen mení písmená na kúsky mriežky. Podľa ktorej detskej hry sa jej hovorí aj inak?",
+  "possible_answers": null,
+  "correct_answer": "Podľa piškvoriek",
+  "alternative_answers": [
+   "Piškvorky",
+   "Piškvorková šifra",
+   "Podľa piškvôrok"
+  ],
+  "explanation": "Volá sa aj piškvorková šifra a písmená v nej nahrádzajú kúsky mriežky.",
+  "source_url": "https://en.wikipedia.org/wiki/Pigpen_cipher",
+  "source_excerpt": "The pigpen cipher (alternatively referred to as the masonic cipher, Freemason's cipher, Rosicrucian cipher, Napoleon cipher, and tic-tac-toe cipher) is a geometric simple substitution cipher, which exchanges letters for symbols which are fragments of a grid."
+ },
+ {
+  "pilot_id": "spy-b06",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Ktorý slávny kameň pomohol vedcom rozlúštiť staroegyptské písmo?",
+  "possible_answers": null,
+  "correct_answer": "Rosettská doska",
+  "alternative_answers": [
+   "Rozetská doska",
+   "Rosettský kameň",
+   "Kameň z Rosetty",
+   "Rosetta"
+  ],
+  "explanation": "Je na nej ten istý text v troch verziách, a tak sa stala kľúčom k egyptskému písmu.",
+  "source_url": "https://en.wikipedia.org/wiki/Rosetta_Stone",
+  "source_excerpt": "The decree has only minor differences across the three versions, making the Rosetta Stone key to deciphering the Egyptian scripts."
+ },
+ {
+  "pilot_id": "spy-b07",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Tajnú správu sa dalo zmenšiť na fotku takú drobnú, že ju nikto nezbadal. Aká veľká bývala?",
+  "possible_answers": null,
+  "correct_answer": "Ako bodka",
+  "alternative_answers": [
+   "Ako bodka za vetou",
+   "Ako bodka nad i",
+   "Veľká ako bodka",
+   "Bodka"
+  ],
+  "explanation": "Takáto mikrobodka mala veľkosť a tvar bodky, napríklad bodky za vetou alebo nad písmenom i.",
+  "source_url": "https://en.wikipedia.org/wiki/Microdot",
+  "source_excerpt": "about the size and shape of a typographical dot, such as a period or the tittle of a lowercase i or j"
+ },
+ {
+  "pilot_id": "spy-b08",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Americká tajná služba CIA postavila robotickú rybu menom Charlie. Na čo ju vyrobili?",
+  "possible_answers": {
+   "a": "Na tajný odber vzoriek vody",
+   "b": "Na hľadanie potopených pokladov",
+   "c": "Na kŕmenie rýb v jazere",
+   "d": "Na fotenie žralokov"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Charlie mal naberať vzorky vody tak, aby si ho nikto nevšimol.",
+  "source_url": "https://www.cia.gov/legacy/museum/artifact/robot-fish-charlie/",
+  "source_excerpt": "Charlie was created to collect water samples without being detected."
+ },
+ {
+  "pilot_id": "spy-b09",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "CIA vyrobila fotoaparát taký malý a ľahký, že ho mohol nosiť vták. Ktorý vták?",
+  "possible_answers": null,
+  "correct_answer": "Holub",
+  "alternative_answers": [
+   "Poštový holub",
+   "Holubica"
+  ],
+  "explanation": "Fotoaparát holubovi pripevnili na hruď a potom ho vypustili.",
+  "source_url": "https://www.cia.gov/legacy/museum/artifact/pigeon-camera/",
+  "source_excerpt": "CIA’s Office of Research and Development developed a camera small and light enough to be carried by a pigeon. With the camera strapped to its breast, the bird would be released."
+ },
+ {
+  "pilot_id": "spy-b11",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "V staroveku napísali tajnú správu sluhovi na oholenú hlavu. Čo ju potom ukrylo?",
+  "possible_answers": null,
+  "correct_answer": "Vlasy",
+  "alternative_answers": [
+   "Dorastené vlasy",
+   "Nové vlasy",
+   "Jeho vlasy",
+   "Narastené vlasy"
+  ],
+  "explanation": "Sluhu poslali na cestu, až keď mu vlasy znova narástli.",
+  "source_url": "https://en.wikipedia.org/wiki/Steganography",
+  "source_excerpt": "Histiaeus sent a message to his vassal, Aristagoras, by shaving the head of his most trusted servant, \"marking\" the message onto his scalp, then sending him on his way once his hair had regrown."
+ },
+ {
+  "pilot_id": "spy-b12",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Americkí špióni ukryli v lese pri Moskve tajné zariadenie. Na čo sa podobalo?",
+  "possible_answers": {
+   "a": "Na mravenisko",
+   "b": "Na hríb",
+   "c": "Na peň",
+   "d": "Na kameň"
+  },
+  "correct_answer": "c",
+  "alternative_answers": [],
+  "explanation": "Zariadenie vyrobili tak, aby vyzeralo ako peň stromu.",
+  "source_url": "https://spymuseum.org/exhibition-experiences/about-the-collection/collection-highlights/tree-stump-listening-device",
+  "source_excerpt": "US intelligence designed the device to look like a tree stump and then planted it in a wooded area near Moscow."
+ },
+ {
+  "pilot_id": "spy-b13",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Keď na šifrovacom stroji Enigma stlačíš kláves, ako zistíš zašifrované písmeno?",
+  "possible_answers": null,
+  "correct_answer": "Rozsvieti sa svetielko",
+  "alternative_answers": [
+   "Svetielko",
+   "Rozsvieti sa žiarovka",
+   "Zasvieti lampka",
+   "Podľa svetielka",
+   "Rozsvieti sa písmeno"
+  ],
+  "explanation": "Nad klávesnicou bolo 26 svetielok a pri každom stlačení klávesu sa jedno rozsvietilo.",
+  "source_url": "https://en.wikipedia.org/wiki/Enigma_machine",
+  "source_excerpt": "In typical use, one person enters text on the Enigma's keyboard and another person writes down which of the 26 lights above the keyboard illuminated at each key press."
+ },
+ {
+  "pilot_id": "spy-b14",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Pri signalizácii zvanej semafor posielaš správy na diaľku pohybmi rúk. Čo pri tom držíš v rukách?",
+  "possible_answers": null,
+  "correct_answer": "Vlajky",
+  "alternative_answers": [
+   "Zástavky",
+   "Dve vlajky",
+   "Vlajočky",
+   "Zástavy"
+  ],
+  "explanation": "Semafor posiela správy na diaľku viditeľnými signálmi pomocou vlajok v rukách.",
+  "source_url": "https://en.wikipedia.org/wiki/Flag_semaphore",
+  "source_excerpt": "is a semaphore system conveying information at a distance by means of visual signals with hand-held flags"
+ },
+ {
+  "pilot_id": "spy-b15",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Aké krycie číslo má slávny filmový špión James Bond?",
+  "possible_answers": null,
+  "correct_answer": "007",
+  "alternative_answers": [
+   "Nula nula sedem",
+   "Dvojitá nula sedem",
+   "Agent 007"
+  ],
+  "explanation": "James Bond je vymyslený britský tajný agent s krycím číslom 007.",
+  "source_url": "https://en.wikipedia.org/wiki/James_Bond",
+  "source_excerpt": "also known by the code number 007 (pronounced \"double-oh-seven\")"
+ },
+ {
+  "pilot_id": "spy-b16",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "QR kód, ktorý dnes skenuješ mobilom, vymysleli v Japonsku pôvodne na označovanie čoho?",
+  "possible_answers": {
+   "a": "Poštových balíkov",
+   "b": "Vstupeniek do kina",
+   "c": "Súčiastok áut",
+   "d": "Kníh v knižnici"
+  },
+  "correct_answer": "c",
+  "alternative_answers": [],
+  "explanation": "Japonská firma Denso Wave ho vymyslela na označovanie súčiastok áut.",
+  "source_url": "https://en.wikipedia.org/wiki/QR_code",
+  "source_excerpt": "invented in 1994 by Masahiro Hara of the Japanese company Denso Wave for labelling automobile parts"
+ },
+ {
+  "pilot_id": "spy-b17",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Voynichov rukopis je stará záhadná kniha, ktorú nikto nevie prečítať. Čo je nakreslené na mnohých jej stranách?",
+  "possible_answers": null,
+  "correct_answer": "Rastliny",
+  "alternative_answers": [
+   "Kvety",
+   "Byliny",
+   "Rastliny a kvety"
+  ],
+  "explanation": "V jednej jeho časti je na každej strane jedna či dve rastliny a pár odsekov textu.",
+  "source_url": "https://en.wikipedia.org/wiki/Voynich_manuscript",
+  "source_excerpt": "Each page displays one or two plants and a few paragraphs of text, a format typical of European herbals of the time."
+ },
+ {
+  "pilot_id": "spy-b18",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "hard",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Na starej hlinenej tabuľke z Mezopotámie našli zašifrovaný recept. Na čo bol?",
+  "possible_answers": {
+   "a": "Na chlieb",
+   "b": "Na glazúru na keramiku",
+   "c": "Na liečivú masť",
+   "d": "Na farbu na vlasy"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "Remeselník si tak chránil recept na glazúru na keramiku, ktorý mal zrejme veľkú cenu.",
+  "source_url": "https://en.wikipedia.org/wiki/History_of_cryptography",
+  "source_excerpt": "Some clay tablets from Mesopotamia somewhat later are clearly meant to protect information—one dated near 1500 BC was found to encrypt a craftsman's recipe for pottery glaze, presumably commercially valuable."
+ },
+ {
+  "pilot_id": "spy-b19",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Náuka o šifrách sa volá kryptografia. Čo znamená grécke slovo „krypton“, z ktorého pochádza?",
+  "possible_answers": null,
+  "correct_answer": "Skrytý",
+  "alternative_answers": [
+   "Skryté",
+   "Ukrytý",
+   "Schovaný",
+   "Tajný",
+   "Skrytý alebo tajný"
+  ],
+  "explanation": "Kryptografia vznikla z gréckych slov „krypton“, teda skrytý, a „grapho“, teda písať.",
+  "source_url": "https://en.wikipedia.org/wiki/Cryptography",
+  "source_excerpt": "The etymology of the term goes back to the Greek language; it is formed by two constituents: \"crypton\" (hidden), and \"grapho\" (to write)."
+ },
+ {
+  "pilot_id": "spy-b20",
+  "category": "family-spies-and-codes",
+  "topic": "Špióni a šifry",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Americký diplomat dal svoje topánky do opravy. Čo mu do nich potajomky ukryla miestna tajná služba?",
+  "possible_answers": null,
+  "correct_answer": "Mikrofón a vysielačku",
+  "alternative_answers": [
+   "Mikrofón",
+   "Vysielačku",
+   "Odpočúvadlo",
+   "Štenicu",
+   "Vysielač"
+  ],
+  "explanation": "Tajná služba mu do topánok potajomky vložila mikrofón a vysielačku.",
+  "source_url": "https://spymuseum.org/exhibition-experiences/about-the-collection/collection-highlights/shoe-with-heel-transmitter",
+  "source_excerpt": "When an American diplomat in an East European country sent his shoes out for repair, the local counterintelligence service secretly outfitted them with a hidden microphone and transmitter."
+ }
+]

@@ -1,0 +1,377 @@
+[
+ {
+  "pilot_id": "mc-b01",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Ako sa volá zelený tvor, ktorý sa potichu prikradne a potom vybuchne?",
+  "possible_answers": null,
+  "correct_answer": "Creeper",
+  "alternative_answers": [
+   "kríper",
+   "creepera"
+  ],
+  "explanation": "Creeper sa potichu priblíži, zasyčí a vybuchne, ak ostaneš blízko neho.",
+  "source_url": "https://minecraft.wiki/w/Creeper",
+  "source_excerpt": "A creeper is a common hostile mob that quietly approaches a player, hisses, and explodes if the player remains near."
+ },
+ {
+  "pilot_id": "mc-b02",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Aký tmavý blok vznikne, keď voda zaleje stojacu lávu?",
+  "possible_answers": null,
+  "correct_answer": "Obsidián",
+  "alternative_answers": [
+   "obsidian"
+  ],
+  "explanation": "Obsidián vzniká, keď voda natečie na zdrojový blok lávy.",
+  "source_url": "https://minecraft.wiki/w/Obsidian",
+  "source_excerpt": "It is created when water flows over a lava source, or as part of structures."
+ },
+ {
+  "pilot_id": "mc-b03",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Kde žije v Minecrafte veľký lietajúci drak?",
+  "possible_answers": {
+   "a": "V Netheri",
+   "b": "V Ende",
+   "c": "V obyčajnom svete"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "Ender drak sa objavuje na hlavnom ostrove v Ende.",
+  "source_url": "https://minecraft.wiki/w/Ender_Dragon",
+  "source_excerpt": "The ender dragon is a flying hostile boss mob that spawns on the central island of the End"
+ },
+ {
+  "pilot_id": "mc-b04",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Aký krompáč potrebuješ aspoň, aby si vykopal diamantovú rudu?",
+  "possible_answers": {
+   "a": "Drevený",
+   "b": "Kamenný",
+   "c": "Železný",
+   "d": "Zlatý"
+  },
+  "correct_answer": "c",
+  "alternative_answers": [],
+  "explanation": "Diamantovú rudu vykopeš len železným alebo ešte lepším krompáčom.",
+  "source_url": "https://minecraft.wiki/w/Diamond_Ore",
+  "source_excerpt": "An iron pickaxe or better is required to mine this block"
+ },
+ {
+  "pilot_id": "mc-b05",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Koľko políčok má mriežka na výrobu vecí na pracovnom stole?",
+  "possible_answers": null,
+  "correct_answer": "Deväť",
+  "alternative_answers": [
+   "9",
+   "tri krát tri"
+  ],
+  "explanation": "Pracovný stôl otvorí mriežku tri krát tri, teda deväť políčok.",
+  "source_url": "https://minecraft.wiki/w/Crafting_Table",
+  "source_excerpt": "Pressing use on a crafting table opens the 3×3 crafting grid"
+ },
+ {
+  "pilot_id": "mc-b06",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Čo potrebuješ okrem paličky na výrobu fakle?",
+  "possible_answers": null,
+  "correct_answer": "Uhlie",
+  "alternative_answers": [
+   "drevené uhlie",
+   "uhlík"
+  ],
+  "explanation": "Uhlie sa v Minecrafte používa hlavne na výrobu fakieľ.",
+  "source_url": "https://minecraft.wiki/w/Coal",
+  "source_excerpt": "It is primarily used for crafting torches and campfires, in addition to being used as fuel."
+ },
+ {
+  "pilot_id": "mc-b07",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Čo musí ostrihaná ovca zjesť, aby jej znova narástla vlna?",
+  "possible_answers": null,
+  "correct_answer": "Trávu",
+  "alternative_answers": [
+   "tráva",
+   "trávu alebo papraď"
+  ],
+  "explanation": "Bez trávy ostrihanej ovci vlna znova nenarastie.",
+  "source_url": "https://minecraft.wiki/w/Sheep",
+  "source_excerpt": "Therefore, if no grass is available, a sheep cannot regrow its wool after being sheared."
+ },
+ {
+  "pilot_id": "mc-b08",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Čím Endermana nahneváš, aj keď mu nič neurobíš?",
+  "possible_answers": null,
+  "correct_answer": "Pohľadom do tváre",
+  "alternative_answers": [
+   "pozrieš sa mu do očí",
+   "pozrieš sa naňho",
+   "pohľadom",
+   "pozrieš sa mu do tváre"
+  ],
+  "explanation": "Enderman sa nahnevá na hráča, ktorý sa mu pozrie priamo do tváre.",
+  "source_url": "https://minecraft.wiki/w/Enderman",
+  "source_excerpt": "It becomes hostile to players that damage it or look directly at its face, using its arms to attack."
+ },
+ {
+  "pilot_id": "mc-b09",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Čo sa stane, keď hodíš ender perlu?",
+  "possible_answers": null,
+  "correct_answer": "Premiestniš sa tam, kam dopadne",
+  "alternative_answers": [
+   "teleportuješ sa",
+   "teleportuje ťa",
+   "prenesie ťa tam, kam dopadne"
+  ],
+  "explanation": "Ender perla ťa po hodení prenesie na miesto, kde dopadne.",
+  "source_url": "https://minecraft.wiki/w/Ender_Pearl",
+  "source_excerpt": "An ender pearl is an item that can be thrown to teleport to where it lands"
+ },
+ {
+  "pilot_id": "mc-b10",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Z akého kovu musíš mať brnenie, aby ťa piglini nechali na pokoji?",
+  "possible_answers": null,
+  "correct_answer": "Zo zlata",
+  "alternative_answers": [
+   "zlato",
+   "zlaté",
+   "zlaté brnenie"
+  ],
+  "explanation": "Piglini sú pokojní, ak má hráč na sebe aspoň jeden kus zlatého brnenia.",
+  "source_url": "https://minecraft.wiki/w/Piglin",
+  "source_excerpt": "Adult piglins are neutral if the player is wearing at least one piece of golden armor."
+ },
+ {
+  "pilot_id": "mc-b11",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Čo sa stane, keď si chceš ľahnúť do postele v Netheri?",
+  "possible_answers": null,
+  "correct_answer": "Posteľ vybuchne",
+  "alternative_answers": [
+   "vybuchne",
+   "výbuch"
+  ],
+  "explanation": "Keď sa pokúsiš spať v posteli v Netheri, posteľ vybuchne.",
+  "source_url": "https://minecraft.wiki/w/Bed",
+  "source_excerpt": "Attempting to sleep in a bed in the Nether, the End, and custom dimensions in which they are disabled causes it to explode"
+ },
+ {
+  "pilot_id": "mc-b12",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Čo ti niekedy ráno po zobudení prinesie skrotená mačka?",
+  "possible_answers": null,
+  "correct_answer": "Darček",
+  "alternative_answers": [
+   "dar",
+   "nejakú vec",
+   "prekvapenie"
+  ],
+  "explanation": "Skrotená mačka ti po nočnom spánku často dá darček.",
+  "source_url": "https://minecraft.wiki/w/Cat",
+  "source_excerpt": "There is a 70% chance for a tamed cat to give the player a gift after they wake up, but only if the player sleeps at night;"
+ },
+ {
+  "pilot_id": "mc-b13",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Akú sladkosť okrem bambusu si panda v Minecrafte rada zje?",
+  "possible_answers": null,
+  "correct_answer": "Tortu",
+  "alternative_answers": [
+   "torta",
+   "koláč"
+  ],
+  "explanation": "Dospelé pandy si hľadajú na jedenie bambus a tortu.",
+  "source_url": "https://minecraft.wiki/w/Panda",
+  "source_excerpt": "Adult pandas seek out bamboo and cake to eat."
+ },
+ {
+  "pilot_id": "mc-b14",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Čo urobí lama, keď ju niekto napadne?",
+  "possible_answers": null,
+  "correct_answer": "Napľuje naňho",
+  "alternative_answers": [
+   "pľuje",
+   "opľuje ho",
+   "napľuje"
+  ],
+  "explanation": "Keď lamu niekto napadne, bráni sa pľuvaním.",
+  "source_url": "https://minecraft.wiki/w/Llama",
+  "source_excerpt": "If attacked, it will retaliate using its spit."
+ },
+ {
+  "pilot_id": "mc-b15",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Z čoho vyrobíš v Minecrafte papier?",
+  "possible_answers": {
+   "a": "Z bambusu",
+   "b": "Z cukrovej trstiny",
+   "c": "Z lístia"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "Z cukrovej trstiny sa vyrába cukor aj papier.",
+  "source_url": "https://minecraft.wiki/w/Sugar_Cane",
+  "source_excerpt": "Sugar cane can be crafted into sugar and paper."
+ },
+ {
+  "pilot_id": "mc-b16",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Ktorá plodina sa v Minecrafte používa na výrobu chleba?",
+  "possible_answers": {
+   "a": "Pšenica",
+   "b": "Mrkva",
+   "c": "Zemiak"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Z pšenice sa dá vyrobiť chlieb.",
+  "source_url": "https://minecraft.wiki/w/Wheat",
+  "source_excerpt": "Wheat can be used to craft bread."
+ },
+ {
+  "pilot_id": "mc-b17",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Ktorý tvor sa v Netheri pokojne prechádza po láve?",
+  "possible_answers": {
+   "a": "Piglin",
+   "b": "Strider",
+   "c": "Ghast"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "Strider vie chodiť po láve a môžeš ho aj osedlať.",
+  "source_url": "https://minecraft.wiki/w/Strider",
+  "source_excerpt": "It can walk on lava and be saddled by the player, being directed via a warped fungus on a stick."
+ },
+ {
+  "pilot_id": "mc-b18",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Ako sa volá bradatá postavička v tyrkysovom tričku, za ktorú v Minecrafte často hráš?",
+  "possible_answers": null,
+  "correct_answer": "Steve",
+  "alternative_answers": [
+   "Stív",
+   "Stiv"
+  ],
+  "explanation": "Steva spoznáš podľa brady a tyrkysového trička.",
+  "source_url": "https://minecraft.wiki/w/Steve",
+  "source_excerpt": "Apart from the beard, Steve's signature features are a cyan shirt with noticeable cuffs, untucked on the left-hand side."
+ },
+ {
+  "pilot_id": "mc-b19",
+  "category": "family-minecraft",
+  "topic": "Minecraft",
+  "age_band": "kids_7_9",
+  "difficulty": "hard",
+  "type": "text",
+  "shape": "open",
+  "question": "Kam sa korytnačka v Minecrafte vždy vráti, keď ide naklásť vajíčka?",
+  "possible_answers": null,
+  "correct_answer": "Tam, kde sa objavila",
+  "alternative_answers": [
+   "domov",
+   "na svoju pláž",
+   "tam, kde sa vyliahla",
+   "tam, kde sa narodila",
+   "na miesto, kde sa objavila"
+  ],
+  "explanation": "Korytnačka sa vracia klásť vajíčka domov, na miesto, kde sa prvýkrát objavila.",
+  "source_url": "https://minecraft.wiki/w/Turtle",
+  "source_excerpt": "The turtle then travels back to its home position, which is where it first spawned."
+ }
+]

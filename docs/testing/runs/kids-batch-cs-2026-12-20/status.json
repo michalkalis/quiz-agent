@@ -1,0 +1,3371 @@
+[
+ {
+  "pilot_id": "dinosaurs-cs-01",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kteří dinosauři žijí na světě ještě dnes?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-02",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolik prstů měl tyranosaurus na své krátké ruce?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-03",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co měl stegosaurus na zádech?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-04",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co trčelo stegosaurovi z konce ocasu?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-05",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolik rohů měl triceratops na hlavě?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-06",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co měl triceratops vzadu na hlavě?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-07",
+  "category": "family-dinosaurs",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Čím trhal triceratops rostliny?",
+  "language": [
+   "explanation: unnatural “kterým rostliny dobře uchopil a utrhl”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-08",
+  "category": "family-dinosaurs",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Co měl ankylosaurus na konci ocasu?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.88
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-09",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kterému dnešnímu zvířeti se brachiosaurus tělem nejvíc podobal?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-10",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolik křídel měl dinosaurus Microraptor?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-11",
+  "category": "family-dinosaurs",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Jakou barvu peří měl Microraptor?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.88
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-12",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co lovil spinosaurus ve sladké vodě?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-13",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co měl edmontosaurus na hlavě, podobně jako kohout?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-14",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čím bylo pokryté tělo ankylosaura?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-15",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kde měl velociraptor velký zahnutý dráp?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-16",
+  "category": "family-dinosaurs",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Co nesl spinosaurus na hřbetě?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.85
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-17",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak velký byl ve skutečnosti velociraptor?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-18",
+  "category": "family-dinosaurs",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Obrovský stegosaurus měl malý mozek. Jako mozek kterého zvířete?",
+  "language": [
+   "explanation: unnatural “ne větší než pes”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-19",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Vejce maiasaury byla velká asi jako vejce kterého ptáka?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-20",
+  "category": "family-dinosaurs",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Čemu se tvarem podobaly zuby tyranosaura?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.88
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-21",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Proč měl tyranosaurus dlouhý těžký ocas?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-22",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čemu se podobal dlouhý ocas diplodoka?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-23",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Iguanodon měl na palci bodec. Kam ho vědci nejdřív omylem dali?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-24",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jací dinosauři byli největší zvířata, která kdy chodila po souši?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-25",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Tlama edmontosaura vypadala jako zobák kterého ptáka?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-26",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Našli vědci i zkamenělý trus dinosaurů?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-27",
+  "category": "family-dinosaurs",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Byla největší dinosauří vejce větší nebo menší než největší ptačí?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.85
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-28",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Měl edmontosaurus v tlamě víc zubů než ty nebo méně?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-29",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Měl brachiosaurus delší přední nohy nebo zadní?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-30",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Měl velociraptor peří nebo šupiny?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-31",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Hledala si mláďata maiasaury jídlo sama nebo je krmili rodiče?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.93
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-32",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Oviraptora našli u vajec. Kradl je nebo na nich seděl?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-33",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Byl létající ptakoještěr dinosaurus?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-34",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Našly se kosti dinosaurů jen na jednom světadílu nebo na všech?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-35",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "K čemu měl Parasaurolophus dlouhý hřeben na hlavě?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.92
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-t1-01",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak velký byl dinosaurus Compsognathus?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.93
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-t1-02",
+  "category": "family-dinosaurs",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Žvýkal diplodok listí, které jedl?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "dinosaurs-cs-t1-03",
+  "category": "family-dinosaurs",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Jakou lebku měl pachycefalosaurus nahoře na hlavě?",
+  "language": [
+   "question: unnatural “Jakou lebku měl pachycefalosaurus nahoře na hlavě?”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-01",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Válí se prasata v bahně, když je jim horko nebo zima?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-02",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co udělá lama, když se zlobí na jinou lamu?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-03",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kam odtékají slzy z oka?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-04",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolikrát žvýká kráva stejné jídlo?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.93
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-05",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čím hroch rozhazuje svůj trus do okolí?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-06",
+  "category": "family-gross-but-true",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Čím si ještěrka gekon čistí oči?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.85
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-07",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Které zvíře vůbec neumí zvracet?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-08",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Smrdí pot na nohou sám od sebe?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-09",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jedí králíci některé své vlastní bobky?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-10",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolikrát jde medvěd během zimního spánku na záchod?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.92
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-11",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak vypadají bobky vombata?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-12",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jakou barvu má tekutina, kterou se hroch chrání před sluncem?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-13",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co jí mládě koaly, aby si zvyklo na listy?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-14",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co vysune hvězdice z těla, když jí mušli?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-15",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Odkud stříká skunk smradlavou tekutinu?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-16",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co sova po jídle vyvrhne zobákem ven?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-17",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čím zahání jeden americký sup nepřátele od hnízda?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-18",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kam putuje většina hlenu z nosu?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-19",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co se dá vyrobit ze sloního trusu?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.92
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-20",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co vyjde z břicha ven, když si krkneš?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-21",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čím moucha ochutnává jídlo?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-22",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Z čeho dělají někteří brouci koule, které pak koulejí?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-23",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Z čeho je chuchvalec, který kočka občas vyzvrací?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-24",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kdy nám nejvíc smrdí z pusy?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-25",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kam leze lenochod, když potřebuje kakat?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-26",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čím si žába pomáhá polknout jídlo?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-27",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Odkud pouští beruška hořké kapky, když ji něco vyruší?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-28",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Po jaké zelenině můžeš čůrat růžově?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-29",
+  "category": "family-gross-but-true",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Kdo odnáší trus mláďat z ptačího hnízda?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.88
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-30",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co šnekovi pomáhá lézt i po stěně?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-31",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čím hýbeš, aby se ti ucho samo čistilo od mazu?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-32",
+  "category": "family-gross-but-true",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Co polykají někteří ptáci, aby si rozemleli tvrdé jídlo?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.88
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-33",
+  "category": "family-gross-but-true",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Na co si čůrají tuleni, aby se na slunci ochladili?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.8
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-34",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co udělá kočka se svým trusem?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "gross-but-true-cs-35",
+  "category": "family-gross-but-true",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co vysmrkáš z nosu i s prachem, který se v něm chytil?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-01",
+  "category": "family-harry-potter",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Čím se dá nejlépe porazit bubák, který se mění v to, čeho se nejvíc bojíš?",
+  "language": [
+   "question: grammar “se dá nejlépe porazit bubák”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-02",
+  "category": "family-harry-potter",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Co musí pán dát domácímu skřítkovi, aby byl skřítek volný?",
+  "language": [
+   "question: unnatural “aby byl skřítek volný”",
+   "explanation: unnatural “je skřítek volný”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-03",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co nejraději sbírá hrabák z Fantastických zvířat?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-04",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Který tvor dal jméno nejhorší známce v Bradavicích?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-05",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Do kterého stromu narazili Harry a Ron létajícím autem?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-06",
+  "category": "family-harry-potter",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Jakou barvu mají rarachové, které profesor Lockhart pustil ve třídě z klece?",
+  "language": [
+   "question: grammar “rarachové, které”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-07",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co najdeš v krabičce s čokoládovou žabkou kromě žabky?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-08",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co udělá hulák, když ho neotevřeš?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.93
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-09",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kam hodí kouzelník letaxový prášek, když chce cestovat letaxovou sítí?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-10",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co udělá Moudrý klobouk každý rok, než si ho nasadí prváci?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-11",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co ukáže zrcadlo z Erisedu tomu, kdo se do něj podívá?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-12",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak končí věta, která otevře Pobertův plánek: Slavnostně přísahám, že jsem připraven…?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-13",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolik pater má Záchranný kouzelnický autobus?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-15",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kdo spravuje kouzelnickou Gringottovu banku?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-16",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čím se dá uspat Hagridův trojhlavý pes Chloupek?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-17",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Na čem převáží Hagrid prváky přes jezero do Bradavic?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-18",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolik starších bratrů má Ron Weasley?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-19",
+  "category": "family-harry-potter",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Ronovi bratři mu kdysi proměnili oblíbenou hračku ve zvíře. Kterého zvířete se od té doby bojí?",
+  "language": [
+   "explanation: unnatural “a proto z nich má Ron strach”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-20",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jaké povolání mají Hermionini rodiče?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-21",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jaké zvíře je Hermionin patron?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-22",
+  "category": "family-harry-potter",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Jaký hmyz znamenalo staré české slovo brumbál?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.8
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-23",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co se stane s Brumbálovým fénixem Fawkesem chvíli poté, co shoří?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-24",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čím postříká vchod do mrzimorské společenské místnosti toho, kdo zaklepe heslo špatně?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-25",
+  "category": "family-harry-potter",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Na co se dívají zmijozelští z oken své společenské místnosti?",
+  "language": [
+   "explanation: grammar “ryby a jiní podvodní živočichové”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-26",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak končí heslo Bradavic: Nikdy nelechtej spícího…?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-27",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Které kouzlo otevře zamčený zámek?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-29",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "V jaké zvíře se umí proměnit profesorka McGonagallová?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.99
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-30",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak velká je zlatonka?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-31",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kým je Harry ve famfrpálovém týmu Nebelvíru?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-32",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "S jakými zvířaty umí Harry mluvit?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-33",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Po kom má J. K. Rowlingová ve jméně písmeno K?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-34",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kde objevili filmaři Daniela Radcliffa, pozdějšího Harryho Pottera?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.93
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-35",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolik let bylo Emmě Watsonové, když dostala roli Hermiony?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-t1-01",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolik hráčů hraje za jeden famfrpálový tým?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-t1-02",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jaké číslo má nástupiště, ze kterého odjíždí Bradavický expres?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-t1-03",
+  "category": "family-harry-potter",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Jaké zvíře má ve svém erbu kolej Mrzimor?",
+  "language": [
+   "explanation: unnatural “symbolizuje zázemí”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "harry-potter-cs-t1-04",
+  "category": "family-harry-potter",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jaké obrovské zvíře s chapadly žije v jezeře u Bradavic?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-01",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Ze které země pochází LEGO?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-02",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co česky znamenají dánská slova, ze kterých vzniklo jméno LEGO?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-03",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Z jakého materiálu vyráběl zakladatel firmy LEGO své první hračky?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-04",
+  "category": "family-lego",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_fail"
+  ],
+  "question": "Jaký je plast, než z něj stroj vyrobí kostičku LEGO?",
+  "language": [],
+  "fact_check": {
+   "verdict": "fail",
+   "findings": [
+    "options claim contradicted: No other option is also a correct answer (raw ABS before moulding is free-flowing granulate, arguably 'sypký jako písek')"
+   ],
+   "confidence": 0.5
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-05",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak dlouho chladne nová kostička LEGO ve formě?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-06",
+  "category": "family-lego",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Dá se dnešní kostička LEGO spojit s kostičkou, se kterou si hrál dědeček?",
+  "language": [
+   "explanation: unnatural “do sebe pořád zapadají s těmi dnešními”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-07",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak vysoká by musela být věž z kostiček LEGO, aby se ta nejspodnější rozmáčkla?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-08",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kde lidé celá léta nacházeli kostičky LEGO, které spadly z lodi do moře?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-09",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kam dopravili kosmonauti stavebnice LEGO, aby zkoumali, jak se chovají ve stavu beztíže?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.93
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-10",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "K jaké planetě doletěly ve vesmírné sondě tři minifigurky LEGO?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-11",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jaké písmeno připomíná ruka minifigurky?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-12",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jakou barvu obličeje mají klasické minifigurky LEGO?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-13",
+  "category": "family-lego",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Jaký obličej měly první minifigurky LEGO?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.88
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-14",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co má minifigurka navrchu hlavy, aby se na ni dala nacvaknout kostička?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-15",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak vysoká je obyčejná minifigurka LEGO?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-16",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Na kolik dílů bývá minifigurka rozložená v nové stavebnici?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.93
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-17",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co mají někteří LEGO piráti místo ruky?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-18",
+  "category": "family-lego",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Která postava z Harryho Pottera má v LEGO větší minifigurku než ostatní?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.88
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-19",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jaké nohy mají minifigurky dětí nebo mistra Yody?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-20",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolikrát je kostka Duplo delší než stejná obyčejná kostička LEGO?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-21",
+  "category": "family-lego",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Co dostanou děti v Legolandu, když projedou autoškolu s malými autíčky?",
+  "language": [
+   "question: unnatural “projedou autoškolu”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-22",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak se jmenuje část Legolandu se zmenšenými slavnými stavbami z celého světa?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-23",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Ve kterém dánském městě je nejstarší Legoland?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-24",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co nechal majitel firmy LEGO postavit v Billundu, aby mohl hračky snáz prodávat do světa?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-25",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Který živel ovládá Kai, červený nindža z LEGO Ninjago?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-26",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Který nindža z LEGO Ninjago je ve skutečnosti robot?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-27",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jakou barvu má legendární nindža Lloyd z LEGO Ninjago?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-28",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak se jmenuje starý moudrý učitel nindžů z LEGO Ninjago?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-29",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Koho si děti vybraly za padouchy, když se vymýšlelo LEGO Ninjago?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-30",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kdo je povoláním Emmet, hlavní hrdina filmu LEGO příběh?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-31",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co chtěl padouch ve filmu LEGO příběh udělat se vším ve světě LEGO?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-32",
+  "category": "family-lego",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Jak natočili film LEGO příběh?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.82
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-33",
+  "category": "family-lego",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Ve kterém městě se odehrávají stavebnice LEGO Friends?",
+  "language": [
+   "question: unnatural “Ve kterém městě se odehrávají stavebnice LEGO Friends?”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-34",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Díky jakým dílkům se stroje z LEGO Technic opravdu hýbou?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-35",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolik výstupků má kostička LEGO, které se říká dva krát čtyři?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-t1-01",
+  "category": "family-lego",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Kdo má v LEGO City spolu s policisty nejvíc stavebnic?",
+  "language": [
+   "explanation: unnatural “Hasiči a policie patří v LEGO City k hlavním stavebnicím”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-t1-02",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co má kostička LEGO zespodu, aby pevně držela na jiné kostičce?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "lego-cs-t1-03",
+  "category": "family-lego",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Ve kterém českém městě má firma LEGO svou továrnu?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-01",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Která příšera vznikla z chyby při tvorbě modelu prasete?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-02",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kterého zvířete se creeper bojí a utíká od něj?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-03",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co Endermana rozzlobí, i když mu nic neuděláš?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-04",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jaké jméno dáš zvířeti na jmenovce, aby chodilo vzhůru nohama?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-05",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co získáš, když ovci ostříháš nůžkami?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-06",
+  "category": "family-minecraft",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Co se může objevit, když hodíš vajíčko?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.75
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-07",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čím platíš vesničanům, když s nimi obchoduješ?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-08",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jaký krumpáč potřebuješ aspoň, aby ti z diamantové rudy padl diamant?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-09",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jaký blok vznikne, když tekoucí voda narazí na zdroj lávy?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-10",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolik políček má mřížka na pracovním stole?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-11",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co potřebuješ kromě sedla, abys mohl řídit prase?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-12",
+  "category": "family-minecraft",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Jakou barvu má nejvzácnější axolotl?",
+  "language": [
+   "explanation: unnatural “Modrý axolotl je vzácná barva”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-13",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co dáš navrch na dva bloky sněhu, aby ožil sněhulák?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-14",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jakou květinu podává železný golem vesničanům?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-15",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Které zvíře hledá čumákem v zemi prastará semínka?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-16",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co dělá allay, když poblíž hraje jukebox?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-17",
+  "category": "family-minecraft",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_fail"
+  ],
+  "question": "Co může upustit malá panda, když kýchne?",
+  "language": [],
+  "fact_check": {
+   "verdict": "fail",
+   "findings": [
+    "false premise in the question contradicted: The question's subject ('malá panda') clearly identifies the Minecraft baby panda (the context is identifiable to the player)",
+    "explanation claim contradicted: A 'malá panda' (Czech for red panda), stated with no Minecraft context, drops slime after sneezing"
+   ],
+   "confidence": 0.35
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-18",
+  "category": "family-minecraft",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Kam tě dovede delfín, když mu dáš rybu?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.85
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-19",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čím si ochočíš vlka?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-20",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co ti může dát ochočená kočka, když se ráno vzbudíš?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.93
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-21",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co dostaneš, když podojíš mooshroom do misky?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-22",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Ve kterém biomu se běžně neobjevují nepřátelské příšery?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-23",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolik hráčů se najednou vejde na velblouda?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-24",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak dlouho trvá v Minecraftu den i s nocí?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-25",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Který blok z pouště spadne dolů, když pod ním nic není?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-26",
+  "category": "family-minecraft",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Čím posypeš rostlinu, aby hned vyrostla?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.7
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-27",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co si dáš na místo brnění na hruď, abys mohl plachtit vzduchem?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-28",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Které zvíře z Netheru umí chodit po lávě?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-29",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co udělá pásovec, když kolem něj proběhne hráč?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-30",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co dělá měděný golem?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-31",
+  "category": "family-minecraft",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Jakou barvu má listí stromů v sakurovém háji?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.85
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-32",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolik měří v Minecraftu blok na výšku?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-33",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co se stane, když hodíš endovou perlu?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-34",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Která příšera umí lézt po zdech?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.93
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-35",
+  "category": "family-minecraft",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "language_fail"
+  ],
+  "question": "Na kolik kousků se dá sníst dort?",
+  "language": [
+   "question: unnatural “Na kolik kousků se dá sníst dort?”"
+  ],
+  "fact_check": {},
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-t1-01",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co se stane, když v Minecraftu v noci usneš v posteli?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-t1-02",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co můžeš ochočené lamě nasadit, aby ti nosila věci?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "minecraft-cs-t1-03",
+  "category": "family-minecraft",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co musíš v Minecraftu vypít, aby z tebe hned zmizely všechny efekty?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-01",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Které písmeno má v Morseově abecedě nejkratší znak, jedinou tečku?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-02",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Kolikrát déle trvá v Morseově abecedě čárka než tečka?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-03",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Morseovku můžeš ťukat nahlas. Čím ji ale potichu pošleš potmě kamarádovi do okna naproti?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-05",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Morseovku se děti učí podle slov jako sobota nebo ibis. Co v takovém slově ukazuje, kde je tečka a kde čárka?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-06",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "V tajném písmu posuneš každé písmeno o tři místa dál v abecedě. Na které písmeno se změní A?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-07",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Šifra, která posouvá písmena v abecedě, nese jméno slavného starověkého Římana. Kterého?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-08",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Proč je nápis vepředu na sanitce napsaný zrcadlově obráceně?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-09",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Dětská špionážní fixa s neviditelným inkoustem mívá dva hroty. K čemu slouží ten druhý?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-10",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Ital Giovanni Porta uměl napsat tajnou zprávu na bílek vejce natvrdo. Co přitom nemusel rozbít?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.92
+  },
+  "repair": {
+   "model": "claude-opus-5-5",
+   "status": "repaired",
+   "version": "2026-12-20",
+   "findings": [
+    "explanation claim contradicted: The ink was a tincture of saltpeter (ledek) and vinegar"
+   ],
+   "original": "Porta vymyslel, jak psát na bílek vejce natvrdo bez rozbití skořápky, a to tinkturou ledku a octa.",
+   "first_fact_check": {
+    "model": "session:opus",
+    "verdict": "fail",
+    "findings": [
+     "explanation claim contradicted: The ink was a tincture of saltpeter (ledek) and vinegar"
+    ],
+    "confidence": 0.15,
+    "cost_cents": 0.0,
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   }
+  }
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-11",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Ve starém Řecku vyryli zprávu do dřevěné destičky a pak ji něčím zalili, aby vypadala nepopsaná. Čím?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-12",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jakou barvu mají tečky, kterými některé tiskárny zapisují na papír své sériové číslo?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-13",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "U staré šifry skytalé se proužek pergamenu namotal na něco, než se na něj psalo. Na co?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-14",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "V šifře Atbaš se abeceda bez háčků a čárek obrátí, takže A se změní na Z. Na co se změní B?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-15",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Voynichův rukopis je záhadná kniha psaná neznámým písmem. Z kterého města byl alchymista, její první známý majitel?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-16",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "V jedné povídce o Sherlocku Holmesovi se tajné zprávy píšou tančícími figurkami. Co znamená figurka s vlaječkou?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-17",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jak se říká tajnému úkrytu, třeba dutině ve stromě, kam jeden špion schová zprávu a druhý si ji později vyzvedne?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-18",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jaké tajné heslo otevíralo jeskyni s poklady v pohádce o Ali Babovi?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-19",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jaké číslo má slavný filmový tajný agent James Bond?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.98
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-20",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "U knižní šifry nahradíš slova čísly stránek a řádků. Co musí mít odesílatel i příjemce úplně stejné?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-21",
+  "category": "family-spies-and-codes",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Na starých šifrovacích kotoučích se místo číslic jedna a dva používaly jednička a osmička. Proč?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.85
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-22",
+  "category": "family-spies-and-codes",
+  "status": "pending_review",
+  "reviewed_by": null,
+  "reasons": [
+   "factcheck_hold"
+  ],
+  "question": "Americká tajná služba CIA vyvinula malý špionážní fotoaparát na baterie, který nosili ptáci. Kteří?",
+  "language": [],
+  "fact_check": {
+   "verdict": "hold",
+   "findings": [],
+   "confidence": 0.85
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-23",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čtrnáctiletý roznašeč novin dostal minci, která se mu nezdála. Čím mu byla podezřelá?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-24",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Pirát Olivier Levasseur prý vyhodil papírek popsaný šifrou. Co na něm mělo být ukryté?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-25",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "V Polybiově čtverci jsou písmena srovnaná v tabulce. Čím se pak každé písmeno ve zprávě nahradí?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-26",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Špion dával vědět, že na tajné místo uložil zprávu, třeba značkou na zdi. Čím ji nakreslil?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-27",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co doopravdy znamená tísňový signál SOS?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-28",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Samuel Morse, po kterém se jmenuje Morseova abeceda, nebyl jen vynálezce. Čím ještě byl?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-29",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Který slavný malíř si psal osobní poznámky zrcadlovým písmem?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-30",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Čím se dá napsat tajná zpráva, která po zaschnutí na papíře není vidět?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-31",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Malý létající špionážní stroj americké tajné služby CIA vypadal jako hmyz. Jako který?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.96
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-32",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Co pomohlo lidem rozluštit staroegyptské hieroglyfy?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.97
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-33",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Jakou barvou inkoustu se podepisoval první šéf britské tajné služby?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-34",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Louis Braille vymyslel písmo z vystouplých bodů, které nevidomí čtou hmatem. Kolik mu tehdy bylo let?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ },
+ {
+  "pilot_id": "spies-and-codes-cs-35",
+  "category": "family-spies-and-codes",
+  "status": "approved",
+  "reviewed_by": "machine:gates-v2",
+  "reasons": [],
+  "question": "Který spisovatel dobrodružných románů proslavil šifrovací mřížku, papírovou kartu s okénky na tajné zprávy?",
+  "language": [],
+  "fact_check": {
+   "verdict": "pass",
+   "findings": [],
+   "confidence": 0.95
+  },
+  "repair": null
+ }
+]

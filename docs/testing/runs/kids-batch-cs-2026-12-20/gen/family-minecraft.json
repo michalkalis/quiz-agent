@@ -1,0 +1,707 @@
+[
+  {
+    "pilot_id": "minecraft-cs-01",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Která příšera vznikla z chyby při tvorbě modelu prasete?",
+    "possible_answers": null,
+    "correct_answer": "Creeper",
+    "alternative_answers": [
+      "creeper",
+      "krípr",
+      "kríper",
+      "creepr"
+    ],
+    "explanation": "Při tvorbě modelu prasete omylem vzniklo vzpřímené tělo a z něj se stal creeper.",
+    "source_url": "https://minecraft.wiki/w/Creeper",
+    "source_excerpt": "A mistake in creating the model for pigs lead to an upright body, which was then used for creepers."
+  },
+  {
+    "pilot_id": "minecraft-cs-02",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Kterého zvířete se creeper bojí a utíká od něj?",
+    "possible_answers": null,
+    "correct_answer": "Kočky",
+    "alternative_answers": [
+      "kočka",
+      "kočky",
+      "před kočkami",
+      "před ocelotem",
+      "ocelot"
+    ],
+    "explanation": "Creepeři utíkají před kočkami a oceloty.",
+    "source_url": "https://minecraft.wiki/w/Creeper",
+    "source_excerpt": "Creepers flee from ocelots and cats within a 6-block radius, with faster movement than when pursuing a player."
+  },
+  {
+    "pilot_id": "minecraft-cs-03",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Co Endermana rozzlobí, i když mu nic neuděláš?",
+    "possible_answers": null,
+    "correct_answer": "Pohled do očí",
+    "alternative_answers": [
+      "když se mu podíváš do očí",
+      "pohled do obličeje",
+      "když se na něj podíváš",
+      "dívat se na něj"
+    ],
+    "explanation": "Enderman se rozzlobí na hráče, který se mu podívá přímo do obličeje.",
+    "source_url": "https://minecraft.wiki/w/Enderman",
+    "source_excerpt": "It becomes hostile to players that damage it or look directly at its face, using its arms to attack."
+  },
+  {
+    "pilot_id": "minecraft-cs-04",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "hard",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Jaké jméno dáš zvířeti na jmenovce, aby chodilo vzhůru nohama?",
+    "possible_answers": {
+      "a": "Steve",
+      "b": "Dinnerbone",
+      "c": "Notch",
+      "d": "Alex"
+    },
+    "correct_answer": "b",
+    "alternative_answers": [],
+    "explanation": "Každý tvor, který dostane jméno Dinnerbone nebo Grumm, je otočený vzhůru nohama.",
+    "source_url": "https://minecraft.wiki/w/Name_Tag",
+    "source_excerpt": "Any mob that receives the name \"Dinnerbone\" or \"Grumm\" is rendered upside down."
+  },
+  {
+    "pilot_id": "minecraft-cs-05",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Co získáš, když ovci ostříháš nůžkami?",
+    "possible_answers": null,
+    "correct_answer": "Vlnu",
+    "alternative_answers": [
+      "vlna",
+      "bílou vlnu"
+    ],
+    "explanation": "Nůžkami z ovce získáš vlnu.",
+    "source_url": "https://minecraft.wiki/w/Sheep",
+    "source_excerpt": "Use Shears to obtain wool from a sheep."
+  },
+  {
+    "pilot_id": "minecraft-cs-06",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Co se může objevit, když hodíš vajíčko?",
+    "possible_answers": null,
+    "correct_answer": "Kuřátko",
+    "alternative_answers": [
+      "kuře",
+      "malé kuře",
+      "malá slepice",
+      "slepička",
+      "kuřata"
+    ],
+    "explanation": "Když hozené vajíčko dopadne, může se z něj objevit malé kuřátko.",
+    "source_url": "https://minecraft.wiki/w/Egg",
+    "source_excerpt": "can be thrown for a chance to spawn baby chickens on impact."
+  },
+  {
+    "pilot_id": "minecraft-cs-07",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Čím platíš vesničanům, když s nimi obchoduješ?",
+    "possible_answers": null,
+    "correct_answer": "Smaragdy",
+    "alternative_answers": [
+      "smaragd",
+      "smaragdem"
+    ],
+    "explanation": "Při obchodu s vesničany jsou smaragdy místo peněz.",
+    "source_url": "https://minecraft.wiki/w/Villager",
+    "source_excerpt": "a player can trade with them using emeralds as currency, with their prices affected by reputation."
+  },
+  {
+    "pilot_id": "minecraft-cs-08",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Jaký krumpáč potřebuješ aspoň, aby ti z diamantové rudy padl diamant?",
+    "possible_answers": {
+      "a": "Dřevěný",
+      "b": "Kamenný",
+      "c": "Železný"
+    },
+    "correct_answer": "c",
+    "alternative_answers": [],
+    "explanation": "Diamantovou rudu vytěžíš železným nebo lepším krumpáčem, s jiným nástrojem z ní nic nepadne.",
+    "source_url": "https://minecraft.wiki/w/Diamond",
+    "source_excerpt": "Diamond ore can be mined using an iron pickaxe or better. An ore drops a single diamond. If mined by any other tool, it drops nothing."
+  },
+  {
+    "pilot_id": "minecraft-cs-09",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Jaký blok vznikne, když tekoucí voda narazí na zdroj lávy?",
+    "possible_answers": null,
+    "correct_answer": "Obsidián",
+    "alternative_answers": [
+      "obsidian",
+      "obsidiánový blok"
+    ],
+    "explanation": "Tekoucí voda promění zdrojový blok lávy v obsidián.",
+    "source_url": "https://minecraft.wiki/w/Obsidian",
+    "source_excerpt": "Obsidian is formed when flowing water touches a lava source block"
+  },
+  {
+    "pilot_id": "minecraft-cs-10",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Kolik políček má mřížka na pracovním stole?",
+    "possible_answers": null,
+    "correct_answer": "Devět",
+    "alternative_answers": [
+      "9",
+      "devět políček"
+    ],
+    "explanation": "Pracovní stůl má mřížku tři krát tři, kdežto v inventáři je jen dva krát dva.",
+    "source_url": "https://minecraft.wiki/w/Crafting_Table",
+    "source_excerpt": "Pressing use on a crafting table opens the 3×3 crafting grid that allows the player to craft many more items than are available with the crafting grid in the inventory, which is only 2×2."
+  },
+  {
+    "pilot_id": "minecraft-cs-11",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Co potřebuješ kromě sedla, abys mohl řídit prase?",
+    "possible_answers": null,
+    "correct_answer": "Mrkev na prutu",
+    "alternative_answers": [
+      "mrkev na klacku",
+      "mrkev na tyči",
+      "prut s mrkví"
+    ],
+    "explanation": "Na praseti se dá jezdit, když má sedlo a ty držíš mrkev na prutu.",
+    "source_url": "https://minecraft.wiki/w/Pig",
+    "source_excerpt": "can be ridden using a saddle and a carrot on a stick."
+  },
+  {
+    "pilot_id": "minecraft-cs-12",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Jakou barvu má nejvzácnější axolotl?",
+    "possible_answers": {
+      "a": "Růžovou",
+      "b": "Žlutou",
+      "c": "Modrou",
+      "d": "Hnědou"
+    },
+    "correct_answer": "c",
+    "alternative_answers": [],
+    "explanation": "Modrý axolotl je vzácná barva, mládě ji dostane jen výjimečně.",
+    "source_url": "https://minecraft.wiki/w/Axolotl",
+    "source_excerpt": "The baby axolotl has a 1⁄1200 chance to be the rare blue variant; otherwise, it inherits the color of one parent at random."
+  },
+  {
+    "pilot_id": "minecraft-cs-13",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Co dáš navrch na dva bloky sněhu, aby ožil sněhulák?",
+    "possible_answers": null,
+    "correct_answer": "Dýni",
+    "alternative_answers": [
+      "vydlabanou dýni",
+      "dýně",
+      "svítící dýni"
+    ],
+    "explanation": "Sněhuláka postavíš ze dvou bloků sněhu nad sebou a navrch dáš vydlabanou dýni.",
+    "source_url": "https://minecraft.wiki/w/Snow_Golem",
+    "source_excerpt": "Snow golems are created by stacking two snow blocks vertically, and then placing a carved pumpkin or jack o'lantern on top of the stack."
+  },
+  {
+    "pilot_id": "minecraft-cs-14",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "hard",
+    "type": "text",
+    "shape": "open",
+    "question": "Jakou květinu podává železný golem vesničanům?",
+    "possible_answers": null,
+    "correct_answer": "Vlčí mák",
+    "alternative_answers": [
+      "mák",
+      "vlčí máky",
+      "máky"
+    ],
+    "explanation": "Železný golem si umí v ruce vytvořit vlčí mák a nabídnout ho vesničanům.",
+    "source_url": "https://minecraft.wiki/w/Iron_Golem",
+    "source_excerpt": "Iron golems can spawn poppies in their hands and offer them to villagers and copper golems."
+  },
+  {
+    "pilot_id": "minecraft-cs-15",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Které zvíře hledá čumákem v zemi prastará semínka?",
+    "possible_answers": null,
+    "correct_answer": "Sniffer",
+    "alternative_answers": [
+      "čmuchal",
+      "snifer"
+    ],
+    "explanation": "Sniffer čichá kolem sebe a prastará semínka hledá tak, že tiskne čumák k zemi.",
+    "source_url": "https://minecraft.wiki/w/Sniffer",
+    "source_excerpt": "They occasionally smell their surroundings and track ancient seeds by pressing their snout to the ground."
+  },
+  {
+    "pilot_id": "minecraft-cs-16",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Co dělá allay, když poblíž hraje jukebox?",
+    "possible_answers": null,
+    "correct_answer": "Tančí",
+    "alternative_answers": [
+      "tancuje",
+      "tanec",
+      "začne tančit"
+    ],
+    "explanation": "Allay tančí, když poblíž hraje jukebox, a přestane, když hudba skončí.",
+    "source_url": "https://minecraft.wiki/w/Allay",
+    "source_excerpt": "An allay performs a dance animation when there is a nearby jukebox playing. If the jukebox stops playing or if the allay gets too far away from the jukebox, it stops dancing."
+  },
+  {
+    "pilot_id": "minecraft-cs-17",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Co může upustit malá panda, když kýchne?",
+    "possible_answers": null,
+    "correct_answer": "Sliz",
+    "alternative_answers": [
+      "slizovou kouli",
+      "kuličku slizu",
+      "slimeball",
+      "kousek slizu"
+    ],
+    "explanation": "Malá panda po kýchnutí občas upustí kousek slizu.",
+    "source_url": "https://minecraft.wiki/w/Panda",
+    "source_excerpt": "Baby pandas have 1⁄700 chance to drop 1 slimeball after they sneeze."
+  },
+  {
+    "pilot_id": "minecraft-cs-18",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Kam tě dovede delfín, když mu dáš rybu?",
+    "possible_answers": null,
+    "correct_answer": "K pokladu",
+    "alternative_answers": [
+      "poklad",
+      "k vraku lodi",
+      "ke ztroskotané lodi"
+    ],
+    "explanation": "Nakrmený delfín tě dovede k pokladu.",
+    "source_url": "https://minecraft.wiki/w/Dolphin",
+    "source_excerpt": "Feed a dolphin fish to have it lead you to treasure"
+  },
+  {
+    "pilot_id": "minecraft-cs-19",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Čím si ochočíš vlka?",
+    "possible_answers": null,
+    "correct_answer": "Kostí",
+    "alternative_answers": [
+      "kost",
+      "kostmi",
+      "kosti"
+    ],
+    "explanation": "Vlka si ochočíš tak, že mu dáváš kosti.",
+    "source_url": "https://minecraft.wiki/w/Wolf",
+    "source_excerpt": "A wolf is a neutral mob that can be tamed using bones."
+  },
+  {
+    "pilot_id": "minecraft-cs-20",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Co ti může dát ochočená kočka, když se ráno vzbudíš?",
+    "possible_answers": null,
+    "correct_answer": "Dárek",
+    "alternative_answers": [
+      "nějaký dárek",
+      "dáreček"
+    ],
+    "explanation": "Když v noci spíš, ochočená kočka ti po probuzení často dá dárek.",
+    "source_url": "https://minecraft.wiki/w/Cat",
+    "source_excerpt": "There is a 70% chance for a tamed cat to give the player a gift after they wake up, but only if the player sleeps at night"
+  },
+  {
+    "pilot_id": "minecraft-cs-21",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Co dostaneš, když podojíš mooshroom do misky?",
+    "possible_answers": null,
+    "correct_answer": "Houbovou polévku",
+    "alternative_answers": [
+      "houbová polévka",
+      "polévku",
+      "houbový guláš"
+    ],
+    "explanation": "Houbovou krávu můžeš podojit miskou a získáš houbovou polévku.",
+    "source_url": "https://minecraft.wiki/w/Mooshroom",
+    "source_excerpt": "Mooshrooms can also be milked using bowls to get mushroom stew."
+  },
+  {
+    "pilot_id": "minecraft-cs-22",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Ve kterém biomu se běžně neobjevují nepřátelské příšery?",
+    "possible_answers": {
+      "a": "V poušti",
+      "b": "Na houbovišti",
+      "c": "V džungli",
+      "d": "V bažině"
+    },
+    "correct_answer": "b",
+    "alternative_answers": [],
+    "explanation": "Houboviště má zvláštní vlastnost: běžně se tam neobjevují žádné nepřátelské příšery.",
+    "source_url": "https://minecraft.wiki/w/Mushroom_Fields",
+    "source_excerpt": "They are the only place in the game where mycelium and mooshrooms are found, and have the special property that no hostile mobs normally spawn in them."
+  },
+  {
+    "pilot_id": "minecraft-cs-23",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Kolik hráčů se najednou vejde na velblouda?",
+    "possible_answers": null,
+    "correct_answer": "Dva",
+    "alternative_answers": [
+      "2",
+      "dva hráči",
+      "dvojice"
+    ],
+    "explanation": "Na osedlaném velbloudovi můžou jet najednou až dva hráči.",
+    "source_url": "https://minecraft.wiki/w/Camel",
+    "source_excerpt": "They can be saddled and ridden by up to two players at once."
+  },
+  {
+    "pilot_id": "minecraft-cs-24",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Jak dlouho trvá v Minecraftu den i s nocí?",
+    "possible_answers": {
+      "a": "Pět minut",
+      "b": "Dvacet minut",
+      "c": "Hodinu"
+    },
+    "correct_answer": "b",
+    "alternative_answers": [],
+    "explanation": "Den a noc se v Minecraftu vystřídají za dvacet minut.",
+    "source_url": "https://minecraft.wiki/w/Daylight_cycle",
+    "source_excerpt": "The daylight cycle is a 20-minute-long cycle in a world between two main light settings: day and night."
+  },
+  {
+    "pilot_id": "minecraft-cs-25",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Který blok z pouště spadne dolů, když pod ním nic není?",
+    "possible_answers": null,
+    "correct_answer": "Písek",
+    "alternative_answers": [
+      "písku",
+      "červený písek"
+    ],
+    "explanation": "Písek je blok, na který působí gravitace.",
+    "source_url": "https://minecraft.wiki/w/Sand",
+    "source_excerpt": "Sand is a gravity-affected block found abundantly in deserts and beaches, and less commonly in or near surface water."
+  },
+  {
+    "pilot_id": "minecraft-cs-26",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Čím posypeš rostlinu, aby hned vyrostla?",
+    "possible_answers": null,
+    "correct_answer": "Kostní moučkou",
+    "alternative_answers": [
+      "kostní moučka",
+      "moučkou z kostí",
+      "kostní moučku"
+    ],
+    "explanation": "Kostní moučka umí spoustu rostlin nechat okamžitě vyrůst.",
+    "source_url": "https://minecraft.wiki/w/Bone_Meal",
+    "source_excerpt": "Bone meal is an item that can cause many plants and plantlike blocks to instantly grow when used on them by hand or via a dispenser."
+  },
+  {
+    "pilot_id": "minecraft-cs-27",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Co si dáš na místo brnění na hruď, abys mohl plachtit vzduchem?",
+    "possible_answers": null,
+    "correct_answer": "Elytry",
+    "alternative_answers": [
+      "elytra",
+      "elytru",
+      "krovky",
+      "křídla"
+    ],
+    "explanation": "Elytry se nosí na místě brnění na hruď a ve vzduchu ti dovolí plachtit.",
+    "source_url": "https://minecraft.wiki/w/Elytra",
+    "source_excerpt": "While worn in the chest armor slot, they allow for gliding by pressing jump while in midair."
+  },
+  {
+    "pilot_id": "minecraft-cs-28",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Které zvíře z Netheru umí chodit po lávě?",
+    "possible_answers": null,
+    "correct_answer": "Strider",
+    "alternative_answers": [
+      "lávouch",
+      "straidr",
+      "strajdr"
+    ],
+    "explanation": "Strider je mírumilovný tvor z Netheru, který umí chodit po lávě.",
+    "source_url": "https://minecraft.wiki/w/Strider",
+    "source_excerpt": "A strider is a passive mob found in the Nether. It can walk on lava and be saddled by the player, being directed via a warped fungus on a stick."
+  },
+  {
+    "pilot_id": "minecraft-cs-29",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Co udělá pásovec, když kolem něj proběhne hráč?",
+    "possible_answers": {
+      "a": "Začne skákat",
+      "b": "Stočí se do klubíčka",
+      "c": "Zahrabe se do písku",
+      "d": "Uteče do vody"
+    },
+    "correct_answer": "b",
+    "alternative_answers": [],
+    "explanation": "Pásovec se stočí do klubíčka, když je blízko hráč, který běží.",
+    "source_url": "https://minecraft.wiki/w/Armadillo",
+    "source_excerpt": "It rolls up in response to being hurt or being near undead mobs or players that are sprinting or mounted."
+  },
+  {
+    "pilot_id": "minecraft-cs-30",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Co dělá měděný golem?",
+    "possible_answers": {
+      "a": "Hlídá vesnici",
+      "b": "Rovná věci do truhel",
+      "c": "Hází sněhové koule",
+      "d": "Zalévá květiny"
+    },
+    "correct_answer": "b",
+    "alternative_answers": [],
+    "explanation": "Měděný golem vybírá věci z měděné truhly a ukládá je do truhel poblíž.",
+    "source_url": "https://minecraft.wiki/w/Copper_Golem",
+    "source_excerpt": "A copper golem is a buildable passive mob that takes items out of copper chests, and attempts to store them in nearby wooden chests and trapped chests."
+  },
+  {
+    "pilot_id": "minecraft-cs-31",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Jakou barvu má listí stromů v sakurovém háji?",
+    "possible_answers": null,
+    "correct_answer": "Růžovou",
+    "alternative_answers": [
+      "růžová",
+      "růžové"
+    ],
+    "explanation": "Sakurové stromy poznáš podle růžového listí, ze kterého padají lístečky.",
+    "source_url": "https://minecraft.wiki/w/Cherry_Grove",
+    "source_excerpt": "The main environmental features of the cherry grove are cherry trees identified by their pink leaves. Their leaves drop many petal particles in the atmosphere."
+  },
+  {
+    "pilot_id": "minecraft-cs-32",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Kolik měří v Minecraftu blok na výšku?",
+    "possible_answers": {
+      "a": "Dva centimetry",
+      "b": "Jeden metr",
+      "c": "Pět metrů"
+    },
+    "correct_answer": "b",
+    "alternative_answers": [],
+    "explanation": "Většina plných bloků v Minecraftu je vysoká přesně jeden metr.",
+    "source_url": "https://minecraft.wiki/w/Block",
+    "source_excerpt": "Most solid blocks are 1 meter high"
+  },
+  {
+    "pilot_id": "minecraft-cs-33",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Co se stane, když hodíš endovou perlu?",
+    "possible_answers": null,
+    "correct_answer": "Přeneseš se, kam dopadne",
+    "alternative_answers": [
+      "teleportuješ se",
+      "přenese tě to tam",
+      "teleport",
+      "přemístíš se"
+    ],
+    "explanation": "Hozená endová perla tě přenese přesně tam, kde dopadne.",
+    "source_url": "https://minecraft.wiki/w/Ender_Pearl",
+    "source_excerpt": "An ender pearl is an item that can be thrown to teleport to where it lands"
+  },
+  {
+    "pilot_id": "minecraft-cs-34",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Která příšera umí lézt po zdech?",
+    "possible_answers": null,
+    "correct_answer": "Pavouk",
+    "alternative_answers": [
+      "pavouci",
+      "jeskynní pavouk"
+    ],
+    "explanation": "Pavouk umí šplhat po stěnách.",
+    "source_url": "https://minecraft.wiki/w/Spider",
+    "source_excerpt": "A spider is a neutral wall-climbing arthropod (arachnid)"
+  },
+  {
+    "pilot_id": "minecraft-cs-35",
+    "category": "family-minecraft",
+    "topic": "Minecraft",
+    "age_band": "kids_7_9",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Na kolik kousků se dá sníst dort?",
+    "possible_answers": {
+      "a": "Na tři",
+      "b": "Na sedm",
+      "c": "Na dvanáct"
+    },
+    "correct_answer": "b",
+    "alternative_answers": [],
+    "explanation": "Dort má sedm dílků a pokaždé sníš jeden z nich.",
+    "source_url": "https://minecraft.wiki/w/Cake",
+    "source_excerpt": "It can be eaten by placing and using it, with each use consuming one of its seven slices."
+  }
+]

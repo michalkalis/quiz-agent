@@ -60,7 +60,7 @@ class StoringGates(StubGates):
 def db(monkeypatch: pytest.MonkeyPatch):
     state = {"rows": [], "writes": [], "stale": set()}
 
-    async def load(engine, ids, tag, language):
+    async def load(engine, ids, tag, language, include_ungated=False):
         return state["rows"]
 
     async def write(engine, q, read_fingerprint):
@@ -94,6 +94,47 @@ async def test_only_rows_whose_fact_check_never_ran_are_selected(db) -> None:
     result = await regate.regate_unchecked_pending(ENGINE, execute=False, gates=gates)
 
     assert [q.id for q in result.selected] == [_id("budget"), _id("nocredit")]
+
+
+async def test_ungated_pending_rows_need_the_opt_in_flag(db) -> None:
+    """55 early-pilot rows have no gates record; today's behaviour (not selected)
+    must stay the default so nobody re-gates them by accident."""
+    db["rows"] = [_row("old", None)]
+    result = await regate.regate_unchecked_pending(ENGINE, execute=False, gates=StoringGates())
+    assert result.selected == []
+
+    result = await regate.regate_unchecked_pending(
+        ENGINE, execute=False, gates=StoringGates(), include_ungated=True
+    )
+    assert [q.id for q in result.selected] == [_id("old")]
+    assert result.ungated_selected == 1
+
+
+async def test_flag_never_takes_a_row_a_person_reviewed(db) -> None:
+    """A human decision (`reviewed_by` a person) must not be overwritten by a
+    machine gate; empty and `machine:*` stamps are fair game."""
+    human = _row("human", None)
+    human.reviewed_by = "michal"
+    machine = _row("machine", None)
+    machine.reviewed_by = "machine:gates-v2"
+    db["rows"] = [human, machine, _row("empty", None)]
+    result = await regate.regate_unchecked_pending(
+        ENGINE, execute=False, gates=StoringGates(), include_ungated=True
+    )
+    assert [q.id for q in result.selected] == [_id("machine"), _id("empty")]
+
+
+async def test_flag_keeps_rows_with_a_real_fact_check_verdict_out(db) -> None:
+    """A real pass/fail verdict is a finished check; the flag only widens to
+    rows without any record."""
+    db["rows"] = [
+        _row("fail", _record("factcheck_fail", fact="fail")),
+        _row("pass", _record("x", fact="pass")),
+    ]
+    result = await regate.regate_unchecked_pending(
+        ENGINE, execute=False, gates=StoringGates(), include_ungated=True
+    )
+    assert result.selected == []
 
 
 async def test_dry_run_writes_nothing_and_calls_no_gate(db) -> None:

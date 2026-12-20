@@ -23,13 +23,50 @@ import ViewInspector
 @Suite("#257.3 Home setup: defaults and migration")
 @MainActor
 struct HomeSetupDefaultsTests {
-    // WHY: founder 2026-12-08: voice OFF and timed ON for new players.
-    @Test("a fresh install starts with Voice off and Timed on")
+    // WHY: founder 2026-12-20: a new player starts with voice on, quick game.
+    @Test("a fresh install starts with Voice on and Timed on")
     func freshInstall() {
         let store = PersistenceStore(userDefaults: UserDefaults(suiteName: "home-setup-\(UUID().uuidString)")!, phoneLanguage: "en")
         let settings = store.loadSettings()
-        #expect(settings.silentMode, "voice is off for a new player")
+        #expect(!settings.silentMode, "voice is on for a new player")
         #expect(settings.quickGame, "the game is timed for a new player")
+    }
+
+    // WHY: the player has not saved anything yet, so a second launch must not
+    // turn the default into something else.
+    @Test("a fresh install that launches twice without a change still has voice on")
+    func freshInstallSecondLaunch() {
+        let defaults = UserDefaults(suiteName: "home-setup-\(UUID().uuidString)")!
+        _ = PersistenceStore(userDefaults: defaults, phoneLanguage: "en").loadSettings()
+        let second = PersistenceStore(userDefaults: defaults, phoneLanguage: "en").loadSettings()
+        #expect(!second.silentMode)
+        #expect(second.quickGame)
+    }
+
+    // WHY: a 1.4 player who never changed a setting has nothing saved but
+    // started without voice; the update must not switch the mic on for them.
+    @Test("a 1.4 install with nothing saved keeps voice off after the update")
+    func updatedInstallWithoutSavedSettings() {
+        let defaults = UserDefaults(suiteName: "home-setup-\(UUID().uuidString)")!
+        // What 1.4 left behind on its first launch: the language marker only.
+        defaults.set(true, forKey: "quiz_language_follows_phone_231")
+        let settings = PersistenceStore(userDefaults: defaults, phoneLanguage: "en").loadSettings()
+        #expect(settings.silentMode)
+        #expect(settings.quickGame)
+    }
+
+    // WHY: a player who saved voice off keeps it, whatever the new default.
+    @Test("saved settings with voice off are not turned on")
+    func savedVoiceOffStays() {
+        let defaults = UserDefaults(suiteName: "home-setup-\(UUID().uuidString)")!
+        let store = PersistenceStore(userDefaults: defaults, phoneLanguage: "en")
+        var chosen = store.loadSettings()
+        chosen.silentMode = true
+        chosen.quickGame = false
+        store.saveSettings(chosen)
+        let relaunched = PersistenceStore(userDefaults: defaults, phoneLanguage: "en").loadSettings()
+        #expect(relaunched.silentMode)
+        #expect(!relaunched.quickGame)
     }
 
     // WHY: a player who has voice on and plays relaxed must find the app as

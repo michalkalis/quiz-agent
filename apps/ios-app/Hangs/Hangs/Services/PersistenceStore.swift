@@ -170,6 +170,10 @@ final class PersistenceStore: PersistenceStoreProtocol {
     private let plusVoiceWarningKey = "plus_voice_warning_month"
     private let noAnswerOfferCountKey = "no_answer_offer_heard_count"
     private let homeTilesTouchedKey = "home_tiles_touched_257"
+    /// Decided once, at the first load with no saved settings: does this
+    /// player start with voice on? Fresh install yes; an install that already
+    /// ran 1.4 (marker above present) keeps the voice-off it started with.
+    private let firstLaunchVoiceOnKey = "first_launch_voice_on_2026_12_20"
 
     /// How many library question ids the history keeps (#200, founder
     /// 2026-10-12). Only an exclusion list: older ids may come back, which is
@@ -253,10 +257,13 @@ final class PersistenceStore: PersistenceStoreProtocol {
         // Try to load saved settings
         guard let data = userDefaults.data(forKey: settingsKey) else {
             Logger.persistence.debug("📦 PersistenceStore: No saved settings found, using default")
+            if userDefaults.object(forKey: firstLaunchVoiceOnKey) == nil {
+                userDefaults.set(userDefaults.object(forKey: languageFollowsPhoneKey) == nil, forKey: firstLaunchVoiceOnKey)
+            }
             if userDefaults.object(forKey: languageFollowsPhoneKey) == nil {
                 userDefaults.set(true, forKey: languageFollowsPhoneKey)
             }
-            return QuizSettings.firstLaunch(phoneLanguage: phoneLanguage)
+            return QuizSettings.firstLaunch(phoneLanguage: phoneLanguage, voiceOn: userDefaults.bool(forKey: firstLaunchVoiceOnKey))
         }
 
         do {

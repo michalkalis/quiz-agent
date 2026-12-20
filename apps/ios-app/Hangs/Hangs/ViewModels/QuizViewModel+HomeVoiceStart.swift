@@ -49,7 +49,8 @@ extension QuizViewModel {
     @discardableResult
     func startFromHome(byVoice: Bool = false) -> Task<Void, Never>? {
         guard quizState == .idle, !isStarting, homeStartTask == nil else { return nil }
-        guard let started = isFamilyModeOn ? beginFamilyStart() : beginQuizStart() else { return nil }
+        if isFamilyModeOn, familyRound == nil { return nil }
+        guard let started = startAfterVoiceCheck({ [self] in isFamilyModeOn ? beginFamilyStart() : beginQuizStart() }) else { return nil }
         if byVoice { trackAnalytics(.homeVoiceStart) }
         homeStartTask = Task { [weak self] in
             await started.value
@@ -70,5 +71,31 @@ extension QuizViewModel {
     /// Home asked the window to follow a change of what covers it.
     func homeVoiceScreenChanged() {
         voiceCommandCoordinator.refreshCommandWindow()
+    }
+}
+
+extension QuizViewModel {
+    /// Voice is on by default for a new player, so nobody tapped the Voice
+    /// tile and nothing was asked yet. True while voice is on and the
+    /// microphone or speech recognition still needs an answer from the player.
+    var homeVoiceNeedsPermission: Bool {
+        guard isHomeVoiceOn else { return false }
+        return audioService.microphonePermissionStatus != .granted
+            || silenceDetectionService.commandAvailability.awaitsPermission
+    }
+
+    /// Runs a game start. When voice is on but not yet allowed, it first asks
+    /// through the Voice tile's own flow (`HomeVoicePermission`); a refusal
+    /// (or "Not now") starts the game with voice off, quietly: no analytics
+    /// event for a switch the player did not make (the permission flow has
+    /// already tracked what they answered).
+    func startAfterVoiceCheck(_ begin: @escaping @MainActor () -> Task<Void, Never>?) -> Task<Void, Never>? {
+        guard homeVoiceNeedsPermission else { return begin() }
+        return Task { [weak self] in
+            guard let self else { return }
+            if await !homeVoicePermission.requestVoiceOn() { settings.silentMode = true }
+            guard !Task.isCancelled, quizState == .idle else { return }
+            await begin()?.value
+        }
     }
 }

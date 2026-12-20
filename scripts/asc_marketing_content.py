@@ -1,4 +1,4 @@
-"""Committed content of the custom product pages and the In-App Event, and Apple's limits for it
+"""Committed content of the custom product pages and the In-App Events, and Apple's limits for it
 (#220 — App Store listing). Pure: no App Store Connect access, so the tests and the workflow check it first.
 """
 
@@ -80,25 +80,40 @@ def check(content: dict, fl: Path, locales: list[str]) -> list[str]:
                 f = fl / "screenshots" / lg / name
                 if not f.exists() or image_size(f) != SHOT_SIZE:
                     out.append(f"{p['name']} {lg}: {name} missing or not {SHOT_SIZE[0]}x{SHOT_SIZE[1]}")
-    ev = content["event"]
-    out += text_problems("event reference name", ev["reference_name"], LIMITS["reference_name"])
+    events = content["events"]
+    if len({e["reference_name"] for e in events}) != len(events):
+        out.append("events: reference names unique (the steps find an event by it)")
+    for ev in events:
+        out += event_problems(ev, fl, langs)
+    return out
+
+
+def image_path(fl: Path, ev: dict, key: str, lg: str) -> Path:
+    """An event image; a path with {lang} has one file per language (the picture shows the app in it)."""
+    return fl / ev[key].format(lang=lg)
+
+
+def event_problems(ev: dict, fl: Path, langs: list[str]) -> list[str]:
+    out, ref = [], ev["reference_name"]
+    out += text_problems(f"event {ref} reference name", ev["reference_name"], LIMITS["reference_name"])
     if not (ev.get("deep_link") or "").startswith("https://"):
-        out.append("event deep_link: App Store Connect requires one before review (a universal link)")
+        out.append(f"event {ref} deep_link: App Store Connect requires one before review (a universal link)")
     for key, allowed in (("badge", BADGES), ("purpose", PURPOSES), ("priority", PRIORITIES), ("purchase_requirement", PURCHASE)):
         if ev[key] not in allowed:
-            out.append(f"event {key}: {ev[key]} not one of {sorted(allowed)}")
+            out.append(f"event {ref} {key}: {ev[key]} not one of {sorted(allowed)}")
     for lg in langs:
         t = ev["texts"].get(lg, {})
         for key in ("name", "short", "long"):
-            out += text_problems(f"event {lg} {key}", t.get(key, ""), LIMITS[key])
+            out += text_problems(f"event {ref} {lg} {key}", t.get(key, ""), LIMITS[key])
     length = when(ev["event_end"]) - when(ev["event_start"])
     if not MIN_EVENT <= length <= MAX_EVENT:
-        out.append(f"event lasts {length}, Apple allows 15 minutes to 31 days")
+        out.append(f"event {ref} lasts {length}, Apple allows 15 minutes to 31 days")
     if ev["publish_start"] != "earliest" and not timedelta(0) <= when(ev["event_start"]) - when(ev["publish_start"]) <= MAX_LEAD:
-        out.append("event publish_start must be 0 to 14 days before the start")
+        out.append(f"event {ref} publish_start must be 0 to 14 days before the start")
     for key, size in (("card_image", CARD_SIZE), ("details_image", DETAILS_SIZE)):
-        if not (fl / ev[key]).exists() or image_size(fl / ev[key]) != size:
-            out.append(f"event {key}: {ev[key]} missing or not {size[0]}x{size[1]}")
+        for path in sorted({image_path(fl, ev, key, lg) for lg in langs}):
+            if not path.exists() or image_size(path) != size:
+                out.append(f"event {ref} {key}: {path.relative_to(fl)} missing or not {size[0]}x{size[1]}")
     return out
 
 

@@ -1,5 +1,5 @@
 {
-  "_doc": "Custom product pages and the In-App Event (#220 — App Store listing; founder approved 2026-12-01). Pushed by scripts/asc_marketing.py (steps custom-pages, event, marketing-review of asc_store_upload.py). Texts per language (en serves en-US and en-GB); screenshots are file names in screenshots/<language>/, in store order.",
+  "_doc": "Custom product pages and the In-App Event (#220 — App Store listing; founder approved 2026-12-01). Pushed by scripts/asc_marketing.py (steps custom-pages, event, marketing-review of asc_store_upload.py). Events by reference name; an image path with {lang} has one file per language (en, sk, cs). Texts per language (en serves en-US and en-GB); screenshots are file names in screenshots/<language>/, in store order.",
   "custom_pages": [
     {
       "name": "Play by voice",
@@ -32,36 +32,69 @@
       }
     }
   ],
-  "event": {
-    "_deep_link": "App Store Connect refuses an event without a deep link at review (409 ATTRIBUTE.REQUIRED, run 46863365997). No link opens the daily challenge yet (task 220.7 — deep links for pages and events), so this is the shared quiz universal link with a value that is no quiz token (8 to 64 characters): it opens the app, which ignores it and stays on Home, where the daily challenge row is. Without the app, trubbo.app/play shows the App Store button.",
-    "reference_name": "Daily challenge December 2026",
-    "badge": "CHALLENGE",
-    "deep_link": "https://trubbo.app/play?s=daily",
-    "purchase_requirement": "NO_COST_ASSOCIATED",
-    "purpose": "APPROPRIATE_FOR_ALL_USERS",
-    "priority": "NORMAL",
-    "_schedule": "Times in Bratislava/Prague time. publish_start 'earliest' = 14 days before the start (Apple's maximum), or the moment of the upload when that is already past. Territories: every one where the app is available.",
-    "event_start": "2026-12-15T00:00:00+01:00",
-    "event_end": "2027-01-14T23:59:00+01:00",
-    "publish_start": "earliest",
-    "card_image": "app_event/card.png",
-    "details_image": "app_event/details.png",
-    "texts": {
-      "en": {
-        "name": "Daily challenge",
-        "short": "A new quiz every day, for all players",
-        "long": "Same questions for everyone each day. Finish them and get extra questions until midnight."
-      },
-      "sk": {
-        "name": "Denná výzva",
-        "short": "Každý deň nový kvíz pre všetkých hráčov",
-        "long": "Každý deň tie isté otázky pre všetkých. Keď ich dohráš, dostaneš otázky navyše do polnoci."
-      },
-      "cs": {
-        "name": "Denní výzva",
-        "short": "Každý den nový kvíz pro všechny hráče",
-        "long": "Každý den stejné otázky pro všechny. Když je dohraješ, dostaneš otázky navíc do půlnoci."
+  "events": [
+    {
+      "_deep_link": "App Store Connect refuses an event without a deep link at review (409 ATTRIBUTE.REQUIRED, run 46863365997). No link opens the daily challenge yet (task 220.7 — deep links for pages and events), so this is the shared quiz universal link with a value that is no quiz token (8 to 64 characters): it opens the app, which ignores it and stays on Home, where the daily challenge row is. Without the app, trubbo.app/play shows the App Store button.",
+      "reference_name": "Daily challenge December 2026",
+      "badge": "CHALLENGE",
+      "deep_link": "https://trubbo.app/play?s=daily",
+      "purchase_requirement": "NO_COST_ASSOCIATED",
+      "purpose": "APPROPRIATE_FOR_ALL_USERS",
+      "priority": "NORMAL",
+      "_schedule": "Times in Bratislava/Prague time. publish_start 'earliest' = 14 days before the start (Apple's maximum), or the moment of the upload when that is already past. Territories: every one where the app is available.",
+      "event_start": "2026-12-15T00:00:00+01:00",
+      "event_end": "2027-01-14T23:59:00+01:00",
+      "publish_start": "earliest",
+      "card_image": "app_event/card.png",
+      "details_image": "app_event/details.png",
+      "texts": {
+        "en": {
+          "name": "Daily challenge",
+          "short": "A new quiz every day, for all players",
+          "long": "Same questions for everyone each day. Finish them and get extra questions until midnight."
+        },
+        "sk": {
+          "name": "Denná výzva",
+          "short": "Každý deň nový kvíz pre všetkých hráčov",
+          "long": "Každý deň tie isté otázky pre všetkých. Keď ich dohráš, dostaneš otázky navyše do polnoci."
+        },
+        "cs": {
+          "name": "Denní výzva",
+          "short": "Každý den nový kvíz pro všechny hráče",
+          "long": "Každý den stejné otázky pro všechny. Když je dohraješ, dostaneš otázky navíc do půlnoci."
+        }
+      }
+    },
+    {
+      "_why": "Founder theme 2026-12-20: play together, each on their own phone (#265 — version 1.4 to the App Store). 1.4 put Together on Home next to Start. No link opens Together yet (task 220.7), so like the daily challenge this is the shared quiz link with a value that is no quiz token: the app opens on Home, where the Together button is.",
+      "reference_name": "Play together holidays 2026",
+      "badge": "SPECIAL_EVENT",
+      "deep_link": "https://trubbo.app/play?s=spolu",
+      "purchase_requirement": "NO_COST_ASSOCIATED",
+      "purpose": "APPROPRIATE_FOR_ALL_USERS",
+      "priority": "HIGH",
+      "event_start": "2026-12-23T00:00:00+01:00",
+      "event_end": "2027-01-06T23:59:00+01:00",
+      "publish_start": "earliest",
+      "card_image": "app_event/together/{lang}/card.png",
+      "details_image": "app_event/together/{lang}/details.png",
+      "texts": {
+        "en": {
+          "name": "Play Together for the Holidays",
+          "short": "One quiz, everyone plays on their own phone",
+          "long": "Tap Together and family or friends join with the QR code or a link. Same questions for everyone, ranking at the end."
+        },
+        "sk": {
+          "name": "Hra spolu na sviatky",
+          "short": "Jeden kvíz, každý hrá na svojom telefóne",
+          "long": "Ťukni na Spolu a rodina či kamaráti sa pridajú cez QR kód alebo odkaz. Všetci dostanú rovnaké otázky, na konci poradie."
+        },
+        "cs": {
+          "name": "Hra spolu o svátcích",
+          "short": "Jeden kvíz, každý hraje na svém telefonu",
+          "long": "Klepni na Spolu a rodina či kamarádi se připojí přes QR kód nebo odkaz. Všichni dostanou stejné otázky, na konci pořadí."
+        }
       }
     }
-  }
+  ]
 }

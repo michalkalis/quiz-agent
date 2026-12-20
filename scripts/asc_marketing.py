@@ -6,8 +6,10 @@ screenshots/<language>/, event images in app_event/. Dry run unless --apply, lik
   custom-pages      each page by name: promotional text per locale and the 6.9" iPhone screenshot set in the
                     committed order. A page waiting for or in review is left alone; an approved page that
                     differs gets a new version (its URL stays).
-  event             the In-App Event by reference name: badge, purpose, purchase requirement, schedule for
-                    every territory where the app is available, texts per locale, card and details image.
+  event             each In-App Event by reference name: badge, purpose, purchase requirement, schedule for
+                    every territory where the app is available, texts per locale, card and details image
+                    (one per language when the path has {lang}). An event in review is left alone,
+                    the others still sync.
   marketing-review, custom-pages-review, marketing-status: see asc_marketing_review.py.
 
 Helpers come from asc_store_upload, passed in as `up` (that module is usually `__main__`, see asc_iap_mirror).
@@ -20,7 +22,16 @@ from pathlib import Path
 from types import ModuleType
 
 import requests
-from asc_marketing_content import check, lang, load, md5, publish_start, stamp, when
+from asc_marketing_content import (
+    check,
+    image_path,
+    lang,
+    load,
+    md5,
+    publish_start,
+    stamp,
+    when,
+)
 
 DISPLAY = "APP_IPHONE_67"  # the 6.9" iPhone set (1320x2868), as in the listing's screenshots step
 PAGE_EDITABLE = {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "REJECTED"}
@@ -200,11 +211,11 @@ def event_diff(cur: dict, want: dict) -> dict:
     return diff
 
 
-def sync_event_images(up: ModuleType, ev: dict, loc_id: str) -> None:
+def sync_event_images(up: ModuleType, ev: dict, loc_id: str, locale: str) -> None:
     """Card and details image per localization; the file name carries the content hash, so a match means no upload."""
     have = up.get(f"/appEventLocalizations/{loc_id}/appEventScreenshots").get("data", []) if not loc_id.startswith("<") else []
     for key, kind in (("card_image", "EVENT_CARD"), ("details_image", "EVENT_DETAILS_PAGE")):
-        path = up.FL / ev[key]
+        path = image_path(up.FL, ev, key, lang(locale))
         name = f"{path.stem}-{md5(path)[:8]}{path.suffix}"
         cur = next((s for s in have if s["attributes"].get("appEventAssetType") == kind), None)
         if cur and cur["attributes"].get("fileName") == name and (cur["attributes"].get("assetDeliveryState") or {}).get("state") == "COMPLETE":
@@ -217,13 +228,18 @@ def sync_event_images(up: ModuleType, ev: dict, loc_id: str) -> None:
 
 def step_event(up: ModuleType, app_id: str, now: datetime | None = None) -> None:
     print("event")
-    ev = checked(up)["event"]
+    events = checked(up)["events"]
     now = now or datetime.now(UTC)
+    have = up.all_pages(f"/apps/{app_id}/appEvents", limit=200)
+    for ev in events:
+        sync_event(up, app_id, ev, next((e for e in have if e["attributes"].get("referenceName") == ev["reference_name"]), None), now)
+
+
+def sync_event(up: ModuleType, app_id: str, ev: dict, cur: dict | None, now: datetime) -> None:
     want = event_attrs(up, app_id, ev, now)
-    cur = next((e for e in up.all_pages(f"/apps/{app_id}/appEvents", limit=200) if e["attributes"].get("referenceName") == ev["reference_name"]), None)
     if not cur:
         if when(ev["event_start"]) <= now:
-            raise SystemExit(f"  !! the event start {ev['event_start']} is past; Apple takes future dates only")
+            raise SystemExit(f"  !! {ev['reference_name']}: the start {ev['event_start']} is past; Apple takes future dates only")
         res = up.send("POST", "/appEvents", {"data": {"type": "appEvents", "attributes": want,
                                                       "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})
         ev_id, locs = (res.get("data") or {}).get("id", "<new>"), []
@@ -245,4 +261,4 @@ def step_event(up: ModuleType, app_id: str, now: datetime | None = None) -> None
         locs = up.all_pages(f"/appEvents/{ev_id}/localizations", limit=50)
     ids = {loc["attributes"]["locale"]: loc["id"] for loc in locs}
     for loc in up.LOCALES:
-        sync_event_images(up, ev, ids.get(loc, f"<new {loc}>"))
+        sync_event_images(up, ev, ids.get(loc, f"<new {loc}>"), loc)

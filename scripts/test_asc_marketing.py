@@ -1,4 +1,4 @@
-"""Why these checks matter (#220 — App Store listing): custom product pages and the In-App Event go out
+"""Why these checks matter (#220 — App Store listing): custom product pages and the In-App Events go out
 to the public App Store, and the script that pushes them may only run as a GitHub workflow with the API
 key, so a mistake shows up late: Apple refuses an over-long text or a 32-day event only on upload or in
 review, and an idempotency bug would re-upload screenshots or reopen an approved page on every run.
@@ -31,6 +31,7 @@ import asc_marketing_review as r
 import asc_store_upload as up
 
 CONTENT = c.load(up.FL)
+DAILY, TOGETHER = CONTENT["events"]  # the daily challenge (live) and "Play together over the holidays" (#265)
 NOW = datetime(2026, 12, 2, 10, 30, tzinfo=UTC)
 
 
@@ -90,18 +91,29 @@ class CommittedContent(unittest.TestCase):
         self.assertEqual(c.text_problems("x", "Join on the same Wi-Fi", 50), [])  # a hyphen inside a word is fine
 
     def test_event_longer_than_31_days_or_published_too_early_is_refused(self):
-        bad = {**CONTENT, "event": {**CONTENT["event"], "event_end": "2027-01-16T00:00:00+01:00",
-                                    "publish_start": "2026-11-30T00:00:00+01:00"}}
+        bad = {**CONTENT, "events": [{**DAILY, "event_end": "2027-01-16T00:00:00+01:00", "publish_start": "2026-11-30T00:00:00+01:00"}]}
         problems = " ".join(c.check(bad, up.FL, up.LOCALES))
         self.assertIn("31 days", problems)
         self.assertIn("14 days", problems)
 
     def test_wrong_image_size_is_refused(self):
-        bad = {**CONTENT, "event": {**CONTENT["event"], "card_image": "app_event/details.png"}}
+        bad = {**CONTENT, "events": [{**DAILY, "card_image": "app_event/details.png"}]}
         self.assertTrue(any("card_image" in p for p in c.check(bad, up.FL, up.LOCALES)))
 
+    def test_a_language_without_its_event_image_is_refused(self):
+        # The holiday pictures show the app in the player's language; a missing one must fail before upload.
+        bad = {**CONTENT, "events": [{**TOGETHER, "details_image": "app_event/together/{lang}/card.png"}]}
+        problems = [p for p in c.check(bad, up.FL, up.LOCALES) if "details_image" in p]
+        self.assertEqual(len(problems), 3)  # en, sk, cs each named
+        self.assertTrue(any("together/sk/card.png" in p for p in problems))
+
+    def test_two_events_with_one_reference_name_are_refused(self):
+        # The steps find an event by its reference name: a duplicate would overwrite the other event.
+        bad = {**CONTENT, "events": [DAILY, {**TOGETHER, "reference_name": DAILY["reference_name"]}]}
+        self.assertTrue(any("unique" in p for p in c.check(bad, up.FL, up.LOCALES)))
+
     def test_earliest_publish_is_14_days_ahead_or_the_next_hour_when_that_is_past(self):
-        ev = CONTENT["event"]
+        ev = DAILY
         start = c.when(ev["event_start"])
         self.assertEqual(c.publish_start(ev, start - timedelta(days=20)), start - timedelta(days=14))
         self.assertEqual(c.publish_start(ev, NOW), datetime(2026, 12, 2, 11, 0, tzinfo=UTC))
@@ -162,54 +174,85 @@ def event_routes(asc, existing=None):
     asc.routes[f"{up.V2}/appAvailabilities/av/territoryAvailabilities"] = {"data": [
         {"attributes": {"available": t != "CHN"}, "relationships": {"territory": {"data": {"id": t}}}} for t in ("SVK", "CZE", "USA", "CHN")]}
     if existing:
-        asc.routes["/apps/app/appEvents"] = {"data": [existing]}
+        asc.routes["/apps/app/appEvents"] = {"data": existing}
+
+
+def install_event(asc, ev, eid, state="DRAFT"):
+    """An event in ASC that matches the repo: attributes, texts and the images of each locale's language.
+    Its publish start is earlier than 'earliest' would give now, as after the first run."""
+    want = m.event_attrs(up, "app", ev, NOW)
+    want["territorySchedules"][0]["publishStart"] = "2026-12-01T09:00:00Z"
+    locs = []
+    for loc in up.LOCALES:
+        t = ev["texts"][c.lang(loc)]
+        locs.append({"id": f"{eid}-{loc}", "attributes": {"locale": loc, "name": t["name"], "shortDescription": t["short"], "longDescription": t["long"]}})
+        asc.routes[f"/appEventLocalizations/{eid}-{loc}/appEventScreenshots"] = {"data": [
+            {"id": f"i-{eid}-{loc}-{k}", "attributes": {"appEventAssetType": kind, "fileName": f"{p.stem}-{c.md5(p)[:8]}{p.suffix}",
+                                                       "assetDeliveryState": {"state": "COMPLETE"}}}
+            for k, kind in (("card_image", "EVENT_CARD"), ("details_image", "EVENT_DETAILS_PAGE")) for p in [c.image_path(up.FL, ev, k, c.lang(loc))]]}
+    asc.routes[f"/appEvents/{eid}/localizations"] = {"data": locs}
+    return {"id": eid, "attributes": {**want, "eventState": state}}
+
+
+def uploaded_images(asc):
+    return [b["data"]["attributes"]["fileName"] for b in asc.posts("/appEventScreenshots")]
 
 
 class Event(unittest.TestCase):
-    def test_new_event_is_a_free_challenge_in_every_available_territory(self):
+    def test_new_events_are_free_in_every_available_territory(self):
         with FakeASC() as asc:
             event_routes(asc)
             m.step_event(up, "app", now=NOW)
-        attrs = asc.posts("/appEvents")[0]["data"]["attributes"]
-        self.assertEqual((attrs["badge"], attrs["purchaseRequirement"], attrs["purpose"]), ("CHALLENGE", "NO_COST_ASSOCIATED", "APPROPRIATE_FOR_ALL_USERS"))
-        sched = attrs["territorySchedules"][0]
-        self.assertEqual(sched["territories"], ["CZE", "SVK", "USA"])  # China is not sold, so no event there
-        self.assertLessEqual(c.when(sched["eventEnd"]) - c.when(sched["eventStart"]), timedelta(days=31))
-        self.assertEqual(sched["publishStart"], "2026-12-02T11:00:00Z")
-        self.assertEqual(len(asc.posts("/appEventLocalizations")), len(up.LOCALES))
+        created = [b["data"]["attributes"] for b in asc.posts("/appEvents")]
+        self.assertEqual([a["referenceName"] for a in created], [DAILY["reference_name"], TOGETHER["reference_name"]])
+        self.assertEqual([a["badge"] for a in created], ["CHALLENGE", "SPECIAL_EVENT"])
+        for attrs in created:
+            self.assertEqual((attrs["purchaseRequirement"], attrs["purpose"]), ("NO_COST_ASSOCIATED", "APPROPRIATE_FOR_ALL_USERS"))
+            sched = attrs["territorySchedules"][0]
+            self.assertEqual(sched["territories"], ["CZE", "SVK", "USA"])  # China is not sold, so no event there
+            self.assertLessEqual(c.when(sched["eventEnd"]) - c.when(sched["eventStart"]), timedelta(days=31))
+        self.assertEqual(created[0]["territorySchedules"][0]["publishStart"], "2026-12-02T11:00:00Z")
+        # The holiday event starts 2026-12-23: Apple shows it at most 14 days ahead, so no earlier than 12-09.
+        self.assertEqual(created[1]["territorySchedules"][0]["publishStart"], "2026-12-08T23:00:00Z")
+        self.assertEqual(len(asc.posts("/appEventLocalizations")), 2 * len(up.LOCALES))
         kinds = [b["data"]["attributes"]["appEventAssetType"] for b in asc.posts("/appEventScreenshots")]
-        self.assertEqual(kinds, ["EVENT_CARD", "EVENT_DETAILS_PAGE"] * len(up.LOCALES))
+        self.assertEqual(kinds, ["EVENT_CARD", "EVENT_DETAILS_PAGE"] * 2 * len(up.LOCALES))
+
+    def test_holiday_images_follow_the_locale_language(self):
+        # The pictures show the app's Together screens in sk, cs or en: a Slovak player must not see the English app.
+        with FakeASC() as asc:
+            event_routes(asc)
+            m.step_event(up, "app", now=NOW)
+        names = uploaded_images(asc)[2 * len(up.LOCALES):]  # after the daily challenge's
+        card = {loc: names[2 * i] for i, loc in enumerate(up.LOCALES)}
+        expect = {loc: f"card-{c.md5(up.FL / 'app_event/together' / c.lang(loc) / 'card.png')[:8]}.png" for loc in up.LOCALES}
+        self.assertEqual(card, expect)
+        self.assertEqual(card["en-GB"], card["en-US"])
+        self.assertEqual(len({card["en-GB"], card["sk"], card["cs"]}), 3)
 
     def test_rerun_keeps_an_earlier_publish_start_and_writes_nothing(self):
         with FakeASC() as asc:
             event_routes(asc)
-            want = m.event_attrs(up, "app", CONTENT["event"], NOW)
-            want["territorySchedules"][0]["publishStart"] = "2026-12-01T09:00:00Z"
-            event_routes(asc, {"id": "e1", "attributes": {**want, "eventState": "DRAFT"}})
-            locs = []
-            for loc in up.LOCALES:
-                t = CONTENT["event"]["texts"][c.lang(loc)]
-                locs.append({"id": f"el-{loc}", "attributes": {"locale": loc, "name": t["name"], "shortDescription": t["short"], "longDescription": t["long"]}})
-                asc.routes[f"/appEventLocalizations/el-{loc}/appEventScreenshots"] = {"data": [
-                    {"id": f"i-{loc}-{k}", "attributes": {"appEventAssetType": kind, "fileName": f"{p.stem}-{c.md5(p)[:8]}{p.suffix}",
-                                                          "assetDeliveryState": {"state": "COMPLETE"}}}
-                    for k, kind in (("card_image", "EVENT_CARD"), ("details_image", "EVENT_DETAILS_PAGE")) for p in [up.FL / CONTENT["event"][k]]]}
-            asc.routes["/appEvents/e1/localizations"] = {"data": locs}
+            event_routes(asc, [install_event(asc, DAILY, "e1"), install_event(asc, TOGETHER, "e2")])
             m.step_event(up, "app", now=NOW)
         self.assertEqual(asc.writes, [])
 
-    def test_event_in_review_is_not_edited(self):
+    def test_event_in_review_is_not_edited_and_does_not_hold_back_the_next(self):
         with FakeASC() as asc:
-            event_routes(asc, {"id": "e1", "attributes": {"referenceName": CONTENT["event"]["reference_name"], "badge": "PREMIERE",
-                                                          "eventState": "WAITING_FOR_REVIEW"}})
+            event_routes(asc)
+            daily = {"id": "e1", "attributes": {"referenceName": DAILY["reference_name"], "badge": "PREMIERE", "eventState": "WAITING_FOR_REVIEW"}}
+            together = install_event(asc, TOGETHER, "e2")
+            together["attributes"]["priority"] = "NORMAL"
+            event_routes(asc, [daily, together])
             m.step_event(up, "app", now=NOW)
-        self.assertEqual(asc.writes, [])
+        self.assertEqual(asc.writes, [("PATCH", "/appEvents/e2", {"data": {"type": "appEvents", "id": "e2", "attributes": {"priority": "HIGH"}}})])
 
 
 def review_routes(asc, subs, page_state="PREPARE_FOR_SUBMISSION"):
     for page in CONTENT["custom_pages"]:
         install_page(asc, page, state=page_state)
-    asc.routes["/apps/app/appEvents"] = {"data": [{"id": "e1", "attributes": {"referenceName": CONTENT["event"]["reference_name"], "eventState": "DRAFT"}}]}
+    asc.routes["/apps/app/appEvents"] = {"data": [{"id": f"e{i}", "attributes": {"referenceName": ev["reference_name"], "eventState": "DRAFT"}}
+                                                   for i, ev in enumerate(CONTENT["events"], 1)]}
     asc.routes["/reviewSubmissions"] = {"data": subs}
     asc.routes["/reviewSubmissions/rs-13/items"] = {"data": [
         {"id": "item-v13", "attributes": {"state": "READY_FOR_REVIEW"}, "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": "v13"}}}}]}
@@ -226,7 +269,7 @@ class MarketingReview(unittest.TestCase):
             r.step_marketing_review(up, "app")
         self.assertEqual(len(asc.posts("/reviewSubmissions")), 1)
         items = asc.posts("/reviewSubmissionItems")
-        self.assertEqual(len(items), len(CONTENT["custom_pages"]) + 1)
+        self.assertEqual(len(items), len(CONTENT["custom_pages"]) + len(CONTENT["events"]))
         self.assertTrue(all(i["data"]["relationships"]["reviewSubmission"]["data"]["id"] != "rs-13" for i in items))
         self.assertEqual(asc.writes[-1][0:2], ("PATCH", "/reviewSubmissions/<new>"))
 
@@ -238,7 +281,7 @@ class MarketingReview(unittest.TestCase):
                 r.step_marketing_review(up, "app")
         self.assertEqual(asc.writes, [])
 
-    def test_rerun_after_a_refused_event_reuses_the_open_draft_and_adds_only_the_event(self):
+    def test_rerun_after_a_refused_event_reuses_the_open_draft_and_adds_only_the_events(self):
         # Run 46863365997: the draft got the three pages, then Apple refused the event; nothing was submitted.
         draft = {"id": "rs-draft", "attributes": {"state": "READY_FOR_REVIEW"}, "relationships": {}}
         with FakeASC() as asc:
@@ -249,7 +292,7 @@ class MarketingReview(unittest.TestCase):
             r.step_marketing_review(up, "app")
         self.assertEqual(asc.posts("/reviewSubmissions"), [])
         items = asc.posts("/reviewSubmissionItems")
-        self.assertEqual([list(i["data"]["relationships"]) for i in items], [["reviewSubmission", "appEvent"]])
+        self.assertEqual([i["data"]["relationships"]["appEvent"]["data"]["id"] for i in items], ["e1", "e2"])
         self.assertEqual(asc.writes[-1][0:2], ("PATCH", "/reviewSubmissions/rs-draft"))
 
     def test_refused_event_says_so_and_leaves_the_submission_unsubmitted(self):
@@ -349,22 +392,24 @@ class EventDeepLink(unittest.TestCase):
     """Apple asks for an event deep link before review. No link opens the daily challenge yet, so the event
     uses the shared quiz link with a value the app (1.3) does not take as a quiz token: the app opens on Home."""
 
-    def test_event_deep_link_opens_the_live_app(self):
-        url = CONTENT["event"]["deep_link"]
+    def test_event_deep_links_open_the_live_app(self):
         aasa = json.loads((up.FL.parents[2] / "website/src/.well-known/apple-app-site-association").read_text())
         live = next(d for d in aasa["applinks"]["details"] if "KAGWHPZZFQ.com.missinghue.hangs" in d["appIDs"])
-        path, _, query = url.removeprefix("https://trubbo.app").partition("?")
-        params = dict(kv.split("=", 1) for kv in query.split("&") if kv)
-        self.assertTrue(any(c["/"] == path and all(params.get(k) for k in c.get("?", {})) for c in live["components"]))
+        for ev in CONTENT["events"]:
+            path, _, query = ev["deep_link"].removeprefix("https://trubbo.app").partition("?")
+            params = dict(kv.split("=", 1) for kv in query.split("&") if kv)
+            self.assertTrue(any(c["/"] == path and all(params.get(k) for k in c.get("?", {})) for c in live["components"]), ev["reference_name"])
 
-    def test_event_deep_link_is_no_quiz_or_room_token(self):
-        # SharedQuizLink.isToken: 8 to 64 of A-Z a-z 0-9 _ -. A token would start a quiz that does not exist.
-        token = CONTENT["event"]["deep_link"].partition("s=")[2]
-        self.assertIsNone(re.fullmatch(r"[A-Za-z0-9_-]{8,64}", token))
-        self.assertNotIn("/join", CONTENT["event"]["deep_link"])
+    def test_event_deep_links_are_no_quiz_or_room_token(self):
+        # SharedQuizLink.isToken: 8 to 64 of A-Z a-z 0-9 _ -. A token would start a quiz that does not exist
+        # ("together" would be one, so the holiday event uses "spolu").
+        for ev in CONTENT["events"]:
+            token = ev["deep_link"].partition("s=")[2]
+            self.assertIsNone(re.fullmatch(r"[A-Za-z0-9_-]{8,64}", token), ev["reference_name"])
+            self.assertNotIn("/join", ev["deep_link"])
 
     def test_missing_deep_link_is_refused_before_upload(self):
-        bad = {**CONTENT, "event": {**CONTENT["event"], "deep_link": None}}
+        bad = {**CONTENT, "events": [{**DAILY, "deep_link": None}]}
         self.assertTrue(any("deep_link" in p for p in c.check(bad, up.FL, up.LOCALES)))
 
 

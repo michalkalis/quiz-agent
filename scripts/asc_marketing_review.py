@@ -1,14 +1,14 @@
 """App Review for the custom product pages and the In-App Event (#220 — App Store listing).
 
 Steps of asc_store_upload.py:
-  marketing-review     the page versions and the event that are ready go to App Review in their own submission,
+  marketing-review     the page versions and the events that are ready go to App Review in their own submission,
                        never into one holding an app version. Apple allows, per platform, one submission with an
                        app version plus one with items only under review at the same time:
                        https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/overview-of-submitting-for-review
                        Idempotent: reuses the open (unsubmitted) items-only submission, skips items already in it.
-  custom-pages-review  the same for the pages alone (takes the event out of the open submission if it is there).
+  custom-pages-review  the same for the pages alone (takes the events out of the open submission if they are there).
   marketing-status     read only, also without --apply: the newest review submissions with their items, and the
-                       state of every page version and of the event.
+                       state of every page version and of each event.
 
 What a submission holds is read from its items. `appStoreVersionForReview` is no test: a submission without an
 app version is reviewed together with the platform's latest version (same help page), so it points at a
@@ -53,24 +53,27 @@ def classify(up: ModuleType, sub: dict) -> tuple[bool, list, str]:
 
 
 def marketing_items(up: ModuleType, app_id: str, content: dict) -> tuple[list, tuple]:
-    """([(label, relationship, type, id, state)] per page, the same for the event)."""
+    """([(label, relationship, type, id, state)] per page, the same per event)."""
     pages = {p["attributes"]["name"]: p for p in up.all_pages(f"/apps/{app_id}/appCustomProductPages", limit=200)}
     out = []
     for page in content["custom_pages"]:
         ver = latest_page_version(up, pages[page["name"]]["id"]) if page["name"] in pages else None
         state = ver["attributes"]["state"] if ver else "missing (run custom-pages first)"
         out.append((f"page {page['name']}", "appCustomProductPageVersion", "appCustomProductPageVersions", ver and ver["id"], state))
-    event = next((e for e in up.all_pages(f"/apps/{app_id}/appEvents", limit=200)
-                  if e["attributes"].get("referenceName") == content["event"]["reference_name"]), None)
-    state = event["attributes"].get("eventState") if event else "missing (run event first)"
-    return out, (f"event {content['event']['reference_name']}", "appEvent", "appEvents", event and event["id"], state)
+    have = {e["attributes"].get("referenceName"): e for e in up.all_pages(f"/apps/{app_id}/appEvents", limit=200)}
+    events = []
+    for ev in content["events"]:
+        event = have.get(ev["reference_name"])
+        state = event["attributes"].get("eventState") if event else "missing (run event first)"
+        events.append((f"event {ev['reference_name']}", "appEvent", "appEvents", event and event["id"], state))
+    return out, events
 
 
 def submit_items(up: ModuleType, app_id: str, with_event: bool) -> None:
     """Reuse the open items-only submission (skipping what is already in it), add what is ready, submit.
     A rerun after a failed run picks up where it stopped."""
-    pages, event = marketing_items(up, app_id, load(up.FL))
-    wanted = pages + ([event] if with_event else [])
+    pages, events = marketing_items(up, app_id, load(up.FL))
+    wanted = pages + (events if with_event else [])
     subs = up.get("/reviewSubmissions", **{"filter[app]": app_id, "filter[platform]": "IOS",
                   "filter[state]": ",".join(sorted(BUSY | {"READY_FOR_REVIEW"}))}).get("data", [])
     items_only = []
@@ -79,12 +82,13 @@ def submit_items(up: ModuleType, app_id: str, with_event: bool) -> None:
         print(f"  submission {s['id']}: {s['attributes']['state']}; {why}{', not touched' if has_version else ''}")
         items_only += [] if has_version else [(s, items)]
     busy = next((s for s, _ in items_only if s["attributes"]["state"] in BUSY), None)
-    ids = {w[3] for w in wanted} | {event[3]}
+    ids = {w[3] for w in wanted} | {e[3] for e in events}
     drafts = [(s, items) for s, items in items_only if s["attributes"]["state"] == "READY_FOR_REVIEW"]
     draft, items = next((d for d in drafts if any(x[1] in ids for x in d[1])), drafts[0] if drafts else (None, []))
     have = {rid: iid for _, rid, iid, st in items if st != "REMOVED"}
-    if not with_event and event[3] in have:  # pages only: the event leaves the open submission, it stays a draft itself
-        up.send("DELETE", f"/reviewSubmissionItems/{have.pop(event[3])}")
+    for event in [] if with_event else events:  # pages only: an event leaves the open submission, it stays a draft itself
+        if event[3] in have:
+            up.send("DELETE", f"/reviewSubmissionItems/{have.pop(event[3])}")
     todo = []
     for label, rel, kind, item_id, state in wanted:
         if item_id in have:
@@ -144,8 +148,8 @@ def step_marketing_status(up: ModuleType, app_id: str, newest: int = 10) -> None
               f"appStoreVersionForReview {version or 'none'}")
         for rel, rid, iid, state in items:
             print(f"    {rel} {rid}: item {iid} {state}")
-    pages, event = marketing_items(up, app_id, load(up.FL))
-    for label, _, _, item_id, state in [*pages, event]:
+    pages, events = marketing_items(up, app_id, load(up.FL))
+    for label, _, _, item_id, state in [*pages, *events]:
         print(f"  {label} ({item_id}): {state}")
     for p in up.all_pages(f"/apps/{app_id}/appCustomProductPages", limit=200):
         print(f"  link {p['attributes'].get('name')}: {p['attributes'].get('url') or 'none yet'}")

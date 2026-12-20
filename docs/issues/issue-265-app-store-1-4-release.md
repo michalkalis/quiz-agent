@@ -6,7 +6,7 @@
 **Ostáva:**
 - Sekcia pre deti: v App Store vypnutá, kým nebudú schválené detské otázky (dnes 24, len sk). Čaká na odpoveď foundera; pred zapnutím doplniť poznámky pre kontrolórov a pozrieť vekové hodnotenie.
 - Deň vydania: zlúčiť web (PR #1280 — web pre 1.4) a naplánovať príspevky (PR #1281 — príspevky a video k vydaniu 1.4) po ukázaní founderovi; hneď zdvihnúť verziu na 1.5; sedem dní sledovať pády, recenzie a nákupy; počas kontroly nezvyšovať minimálnu verziu.
-- Ukážkové video do obchodu sa do 1.4 nestihlo, ide s ďalšou verziou. Nová udalosť v App Store: nezačatá, obsah najprv ukázať founderovi.
+- Ukážkové video do obchodu sa do 1.4 nestihlo, ide s ďalšou verziou. Nová udalosť v App Store „Hra spolu na sviatky“ (téma od foundera 2026-12-20, 23. 12. až 6. 1.): texty sk/cs/en a obrázky z obrazoviek 1.4 pripravené vo vetve `feat/265-store-event-together`, nič nenahraté; po pohľade foundera kroky `event` a `marketing-review`.
 - Vlastné stránky produktu: obrázky rebríčka a denného kvízu sú ešte zo starého vzhľadu, prefotiť a podať znova.
 - Zistené popri tom: export údajov hráča neobsahuje históriu otázok; v návode k prepínačom chýbajú kľúče sekcie pre deti; `fastlane/metadata/README.md` je zastaraný; dátum účinnosti podmienok na webe; výzva na hodnotenie možno v 1.5 (founder: „zatial nie, mozno ta 1.5, uvidime“).
 - Celý variant pre App Store nebol prejdený v simulátore ani na telefóne (ostrý server simulátor neprijme); opiera sa o celú automatickú kontrolu a o betu s rovnakým kódom.

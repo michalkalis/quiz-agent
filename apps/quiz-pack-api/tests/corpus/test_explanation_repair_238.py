@@ -62,7 +62,9 @@ class FakeRepairer:
         return self._rewrite
 
 
-def _gates(verifier, repairer=None, language=None, budget=None, on=True) -> gates.QaGates:
+def _gates(
+    verifier, repairer=None, language=None, budget=None, on=True
+) -> gates.QaGates:
     return gates.QaGates(
         budget or MemBudget(),
         fetch=_ok_fetch,
@@ -129,7 +131,9 @@ async def test_a_fail_outside_the_explanation_is_never_repaired(reply: str) -> N
     assert "explanation_repair" not in _record(q)
 
 
-async def test_repair_that_fails_the_recheck_holds_the_row_with_its_original_text() -> None:
+async def test_repair_that_fails_the_recheck_holds_the_row_with_its_original_text() -> (
+    None
+):
     # One attempt only: no loop of rewrites until something slips through.
     verifier = ReplyVerifier(_fail("explanation"), _fail("explanation"))
     repairer = FakeRepairer()
@@ -183,7 +187,9 @@ async def test_repaired_slovak_text_must_pass_the_language_gate_again() -> None:
     assert not out.passed and q.explanation == ORIGINAL
     assert verifier.calls == 1  # no fact-check spent on text the language gate refused
     note = _record(q)["explanation_repair"]
-    assert note["status"] == "recheck_failed" and note["recheck_reason"] == "language_fail"
+    assert (
+        note["status"] == "recheck_failed" and note["recheck_reason"] == "language_fail"
+    )
 
 
 async def test_recheck_outside_the_monthly_budget_holds_instead_of_approving() -> None:
@@ -212,6 +218,47 @@ async def test_repair_is_off_unless_the_caller_asks_for_it() -> None:
 
     assert not out.passed and q.explanation == ORIGINAL
     assert verifier.calls == 1 and "explanation_repair" not in _record(q)
+
+
+async def test_ukrainian_rows_are_not_repaired() -> None:
+    # A Ukrainian explanation is read by the Ukrainian wording checks in the
+    # importer, before the gates. Nothing here can read a rewritten one, so
+    # it must not be approved through a repair.
+    verifier = ReplyVerifier(_fail("explanation"))
+    repairer = FakeRepairer()
+    g = _gates(verifier, repairer)
+    q = _q(language="uk", explanation=ORIGINAL)
+
+    out = (await g.check([q]))["q1"]
+
+    assert not out.passed and q.explanation == ORIGINAL
+    assert repairer.asked == [] and verifier.calls == 1
+
+
+async def test_repair_that_breaks_an_approval_guard_is_not_approved(
+    monkeypatch,
+) -> None:
+    # The approval guards read the explanation as well (a record claim whose
+    # year was the disputed part is left undated). They passed on the old
+    # text; the repaired text must pass them again before any paid re-check.
+    seen: list[str] = []
+
+    def guard(q, *args, **kwargs):
+        seen.append(q.explanation)
+        return "undated_record(fastest)"
+
+    monkeypatch.setattr(repair, "machine_approval_block_reason", guard)
+    verifier = ReplyVerifier(_fail("explanation"), _reply())
+    g = _gates(verifier, FakeRepairer())
+    q = _q(explanation=ORIGINAL)
+
+    out = (await g.check([q]))["q1"]
+
+    assert seen == [REPAIRED]
+    assert not out.passed and q.explanation == ORIGINAL
+    assert verifier.calls == 1
+    note = _record(q)["explanation_repair"]
+    assert note["recheck_reason"] == "undated_record(fastest)"
 
 
 # --- the rewrite itself -------------------------------------------------------

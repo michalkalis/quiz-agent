@@ -27,6 +27,7 @@ from quiz_shared.models.question import Question
 
 from app.corpus.qa_gates import FACTCHECK_FAIL, QaGates, _language_record, _row
 from app.generation import text_hygiene
+from app.scoring.machine_approval import machine_approval_block_reason
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +37,12 @@ REPAIR_MODEL = "claude-opus-5-5"
 REPAIR_VERSION = "2026-12-20"
 # How `whole_question_check.apply_rules` words a failed explanation claim.
 _EXPLANATION_FINDING = "explanation claim "
+
+# Languages whose every text check can run again on the repaired text here:
+# English (no language gate) and sk/cs (the language gate). Ukrainian rows get
+# their naturalness verdict and wording policy in the importer before the
+# gates, so a repaired Ukrainian explanation would be approved unread.
+_RECHECKABLE_LANGUAGES = {"en", *text_hygiene.LANGUAGES}
 
 _PROMPT = """You repair the explanation of a voice trivia question. A fact-checker confirmed the question and the correct answer, but could not confirm some claims in the explanation. The player hears the explanation read aloud after answering.
 
@@ -138,6 +145,8 @@ async def repair_and_recheck(
     findings = record.get("fact_check", {}).get("findings") or []
     if not explanation_only(findings):
         return FACTCHECK_FAIL
+    if q.language not in _RECHECKABLE_LANGUAGES:
+        return FACTCHECK_FAIL
     gates.repairs["tried"] += 1
     original = q.explanation
     note = {
@@ -158,8 +167,12 @@ async def repair_and_recheck(
     q.explanation = rewritten
     second: dict = {}
     try:
-        reason = None
-        if q.language in text_hygiene.LANGUAGES:
+        # The deterministic approval guards read the explanation too (e.g. a
+        # record claim left without its date once the year is removed). The
+        # pipeline evidence does not depend on the text and was checked
+        # before the row became a candidate.
+        reason = machine_approval_block_reason(q, require_pipeline_evidence=False)
+        if reason is None and q.language in text_hygiene.LANGUAGES:
             verdict = (await gates._language([q]))[0]
             second["language"] = _language_record(verdict)
             if not verdict.passed:

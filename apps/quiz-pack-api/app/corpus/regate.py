@@ -25,7 +25,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from quiz_shared.models.question import Question
-from sqlalchemy import func, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
 from app.corpus.factcheck_budget import FactCheckBudget
@@ -53,6 +53,8 @@ class RegateResult:
     spot_checks: dict[str, int] = field(default_factory=dict)
     factcheck_cost_cents: float = 0.0
     budget_reached: int = 0
+    # Rows in `selected` taken only because of `include_ungated`.
+    ungated_selected: int = 0
 
 
 def is_unchecked_pending(q: Question) -> bool:
@@ -72,14 +74,29 @@ def is_unchecked_pending(q: Question) -> bool:
     )
 
 
+def is_ungated_pending(q: Question) -> bool:
+    """Pending with no gates record at all (early pilots' forced `pending_review`),
+    not handled by a person: `reviewed_by` empty or `machine:*`."""
+    if q.review_status != PENDING:
+        return False
+    if q.generation_metadata is not None and GATES_KEY in q.generation_metadata.extra:
+        return False
+    return not q.reviewed_by or q.reviewed_by.startswith("machine:")
+
+
 async def _load_rows(
-    engine: AsyncEngine, ids: Sequence[str] | None, tag: str | None, language: str | None
+    engine: AsyncEngine,
+    ids: Sequence[str] | None,
+    tag: str | None,
+    language: str | None,
+    include_ungated: bool = False,
 ) -> list[QuestionRow]:
-    """SQL prefilter; `is_unchecked_pending` makes the final decision."""
+    """SQL prefilter; the `is_*_pending` checks make the final decision."""
     verdict = QuestionRow.provenance[("extra", GATES_KEY, "fact_check", "verdict")]
-    stmt = select(QuestionRow).where(
-        QuestionRow.review_status == PENDING, verdict.astext == wq.UNCHECKED
-    )
+    wanted = verdict.astext == wq.UNCHECKED
+    if include_ungated:
+        wanted = or_(wanted, verdict.astext.is_(None))
+    stmt = select(QuestionRow).where(QuestionRow.review_status == PENDING, wanted)
     if ids is not None:
         stmt = stmt.where(QuestionRow.id.in_([uuid.UUID(i) for i in ids]))
     if tag:
@@ -131,17 +148,23 @@ async def regate_unchecked_pending(
     limit: int | None = None,
     gates: QaGates | None = None,
     gate_options: dict | None = None,
+    include_ungated: bool = False,
 ) -> RegateResult:
     """Select, and with `execute` gate and write, the unchecked pending rows."""
     result = RegateResult()
     picked: list[tuple[Question, str]] = []
-    for row in await _load_rows(engine, ids, tag, language):
+    ungated: set[str] = set()
+    for row in await _load_rows(engine, ids, tag, language, include_ungated):
         q = row_to_question(row)
-        if is_unchecked_pending(q):
+        is_ungated = include_ungated and is_ungated_pending(q)
+        if is_unchecked_pending(q) or is_ungated:
+            if is_ungated:
+                ungated.add(q.id)
             read = {name: getattr(row, name) for name in VISIBLE_FIELDS}
             picked.append((q, approval_fingerprint(_READ_GATE, read)))
     picked = picked[:limit] if limit is not None else picked
     result.selected = [q for q, _ in picked]
+    result.ungated_selected = sum(q.id in ungated for q in result.selected)
     if not execute or not picked:
         return result
 

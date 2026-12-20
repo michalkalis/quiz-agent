@@ -17,6 +17,10 @@ Usage
     # Opus on the subscription approves, gpt-5-mini spot-checks 10 %
     python scripts/regate_unchecked_pending.py --database-url "$PROD_DATABASE_URL" \\
         --factcheck subscription --paid-sample 0.1 --execute
+
+    # Dry run that also takes rows without any gates record, limited to ids
+    python scripts/regate_unchecked_pending.py --database-url "$PROD_DATABASE_URL" \\
+        --include-ungated --ids-file ids.txt
 """
 
 from __future__ import annotations
@@ -55,9 +59,13 @@ def _read_ids(path: str | None) -> list[str] | None:
 
 def _print_summary(result: RegateResult, args: argparse.Namespace, execute: bool) -> None:
     print(f"Selected (pending, fact-check unchecked): {len(result.selected)}")
+    if args.include_ungated:
+        print(f"  of which selected because of --include-ungated "
+              f"(no gates record): {result.ungated_selected}")
     if not execute:
         for q in result.selected:
-            reasons = q.generation_metadata.extra["gates_v2"]["reasons"]
+            record = (q.generation_metadata.extra if q.generation_metadata else {}).get("gates_v2")
+            reasons = (record or {}).get("reasons") or ["no gates record"]
             print(f"  {q.id}  {q.language}  {reasons[0]}  {q.question[:70]}")
         print("Dry run: no gate call, no write. Re-run with --execute.")
         return
@@ -93,6 +101,7 @@ async def _run(args: argparse.Namespace) -> int:
             language=args.language,
             limit=args.limit,
             gate_options=_gate_options(args),
+            include_ungated=args.include_ungated,
         )
     finally:
         if args.database_url:
@@ -113,6 +122,9 @@ def main() -> int:
     parser.add_argument("--tag", help="Only rows carrying this tag.")
     parser.add_argument("--language", help="Only rows in this language (e.g. en, sk).")
     parser.add_argument("--limit", type=int, help="At most this many rows.")
+    parser.add_argument("--include-ungated", action="store_true",
+                        help="Also take pending rows with no gates record at all "
+                             "(never rows a person reviewed). Default off.")
     add_factcheck_args(parser)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true",

@@ -82,17 +82,17 @@
         "en": {
           "name": "Play Together for the Holidays",
           "short": "One quiz, everyone plays on their own phone",
-          "long": "Tap Together and family or friends join with the QR code or a link. Same questions for everyone, ranking at the end."
+          "long": "Tap Together and your game shows up for everyone on the same Wi-Fi. Same questions for all, ranking at the end."
         },
         "sk": {
           "name": "Hra spolu na sviatky",
           "short": "Jeden kvíz, každý hrá na svojom telefóne",
-          "long": "Ťukni na Spolu a rodina či kamaráti sa pridajú cez QR kód alebo odkaz. Všetci dostanú rovnaké otázky, na konci poradie."
+          "long": "Ťukni na Spolu a hra sa ostatným na tej istej Wi-Fi sama zobrazí. Všetci dostanú rovnaké otázky, na konci poradie."
         },
         "cs": {
           "name": "Hra spolu o svátcích",
           "short": "Jeden kvíz, každý hraje na svém telefonu",
-          "long": "Klepni na Spolu a rodina či kamarádi se připojí přes QR kód nebo odkaz. Všichni dostanou stejné otázky, na konci pořadí."
+          "long": "Klepni na Spolu a hra se ostatním na stejné Wi-Fi sama zobrazí. Všichni dostanou stejné otázky, na konci pořadí."
         }
       }
     }

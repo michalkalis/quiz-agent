@@ -73,8 +73,8 @@ Not: "Stranger Things' fourth season sent Running Up That Hill, a 1985 song, bac
 Instead: "Which singer recorded Running Up That Hill?" (Kate Bush), with the explanation: "Stranger Things brought the 1985 song back to the top of the world charts in 2022."
 """
 
-# #238 (`GEN_CHECKED_CLAIMS`, off until the founder approves the comparison
-# run): the 2026-12 subscription fact-check pulled 746 of 4,207 approved
+# #238 (`GEN_CHECKED_CLAIMS`, on by default since the founder approved the
+# comparison run on 2026-12-20): the 2026-12 subscription fact-check pulled 746 of 4,207 approved
 # questions; 550 for a claim in the explanation and 172 for a context claim in
 # the question, while the answer itself was almost always right. The writer
 # has no source in front of it, so the rule asks for restraint instead:

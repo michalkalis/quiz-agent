@@ -6,10 +6,9 @@ import logging
 from collections import Counter
 from pathlib import Path
 
-from quiz_shared.models.question import Question
-
 from app.corpus.qa_gates import QaGates
 from app.kids_check import length_violation
+from quiz_shared.models.question import Question
 
 RUN = Path(__file__).parent
 logging.basicConfig(level=logging.WARNING)

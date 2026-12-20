@@ -8,7 +8,7 @@ from pathlib import Path
 RUN = Path(__file__).parent
 REPO = RUN.parents[3]
 sys.path[:0] = [str(REPO / "apps/quiz-pack-api"), str(REPO / "packages/shared")]
-from quiz_shared.models.question import Question  # noqa: E402
+from quiz_shared.models.question import Question
 
 FLOW = "kids-trial-2026-12-20"
 out, bad = [], []

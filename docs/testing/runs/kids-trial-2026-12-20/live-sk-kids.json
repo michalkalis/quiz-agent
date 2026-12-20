@@ -1,0 +1,912 @@
+[
+ {
+  "id": "f22575fa-0180-5dea-b9a8-299801aa33f4",
+  "question": "Aké zviera je v erbe fakulty Bifľomor?",
+  "correct_answer": "Jazvec",
+  "possible_answers": null,
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "review_status": "approved"
+ },
+ {
+  "id": "0eaa4cdf-8179-5b89-aec4-287b4b3fe973",
+  "question": "Koho v knihách o Harrym volajú mukel?",
+  "correct_answer": "b",
+  "possible_answers": {
+   "a": "Čarodejníka",
+   "b": "Človeka, ktorý nevie čarovať"
+  },
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "review_status": "approved"
+ },
+ {
+  "id": "5a8fa279-0bd4-509b-b450-3a7840ef5a09",
+  "question": "Koľko vydavateľov odmietlo prvú knihu o Harrym, kým ju niekto vydal?",
+  "correct_answer": "c",
+  "possible_answers": {
+   "a": "Dvaja",
+   "b": "Piati",
+   "c": "Dvanásti"
+  },
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "review_status": "approved"
+ },
+ {
+  "id": "a15c3c06-9be0-5f30-a44e-bb8c20b30a86",
+  "question": "Čo na Rokforte rozhodne, do ktorej fakulty nový žiak patrí?",
+  "correct_answer": "b",
+  "possible_answers": {
+   "a": "Riaditeľ",
+   "b": "Triediaci klobúk",
+   "c": "Skúška z kúziel",
+   "d": "Žreb"
+  },
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "review_status": "approved"
+ },
+ {
+  "id": "bc5fee6d-001a-555b-8782-f33374f732fb",
+  "question": "Aký čarovný plášť dostane Harry v prvej knihe na Vianoce?",
+  "correct_answer": "Neviditeľný plášť",
+  "possible_answers": null,
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "review_status": "approved"
+ },
+ {
+  "id": "393f96d4-c20f-58e2-bfce-73ebbb929c79",
+  "question": "Je na skutočnej londýnskej stanici King's Cross tabuľa s nástupišťom deväť a tri štvrte?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "review_status": "approved"
+ },
+ {
+  "id": "f8d272fb-32bf-5ee6-9ccb-ae5284127c23",
+  "question": "Aké zviera je v erbe fakulty Slizolin?",
+  "correct_answer": "Had",
+  "possible_answers": null,
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "review_status": "approved"
+ },
+ {
+  "id": "ffe8b2c1-5860-5f51-afad-17eb1bd7b274",
+  "question": "Aké zviera si Harry odnesie spolu s prútikom, keď nakupuje veci do školy?",
+  "correct_answer": "Sova",
+  "possible_answers": null,
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "review_status": "approved"
+ },
+ {
+  "id": "2ea4063d-09e3-5234-b011-91b9237a8b00",
+  "question": "Kde dostala spisovateľka J. K. Rowlingová nápad na Harryho Pottera?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Vo vlaku",
+   "b": "V lietadle",
+   "c": "Na pláži",
+   "d": "V kine"
+  },
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "d1f87d44-6d5c-5ad6-a5c4-6f816fe85cfb",
+  "question": "Koľko hráčov má jeden metlobalový tím vo vzduchu?",
+  "correct_answer": "Sedem",
+  "possible_answers": null,
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "review_status": "approved"
+ },
+ {
+  "id": "685f06dc-194e-5a34-a2b0-9923d014b209",
+  "question": "V metlobale má každý tím jedného stíhača. Ktorú loptu sa snaží chytiť?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Zlatú strelu",
+   "b": "Prehadzovačku",
+   "c": "Dorážačku"
+  },
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "review_status": "approved"
+ },
+ {
+  "id": "f891d317-7117-5a05-aec5-ab2610dd20cb",
+  "question": "Poštový holub nájde cestu domov aj z miesta, kde nikdy nebol. Čo mu podľa vedcov zrejme pomáha?",
+  "correct_answer": "b",
+  "possible_answers": {
+   "a": "Svetlo Mesiaca",
+   "b": "Magnetické pole Zeme",
+   "c": "Zvonenie kostolov"
+  },
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "review_status": "approved"
+ },
+ {
+  "id": "6c52bccf-d8bc-5aa8-ac7b-3eb7fe7fe36d",
+  "question": "Ako sa volá abeceda, v ktorej má každé písmeno svoje bodky a čiarky?",
+  "correct_answer": "Morseova abeceda",
+  "possible_answers": null,
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "review_status": "approved"
+ },
+ {
+  "id": "77238b9d-5a47-5cb0-b320-2c9fc6dafb55",
+  "question": "Napíšeš správu jedlou sódou rozmiešanou vo vode a necháš uschnúť. Čím papier natrieš, aby sa správa objavila?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Hroznovou šťavou",
+   "b": "Čistou vodou",
+   "c": "Mliekom",
+   "d": "Olejom"
+  },
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "review_status": "approved"
+ },
+ {
+  "id": "02dcd831-4a0a-56d2-8d5c-e3882d89e579",
+  "question": "Starí Gréci napísali správu na pásik omotaný okolo palice. Čo potrebuje ten, kto ju chce prečítať?",
+  "correct_answer": "Rovnako hrubú palicu",
+  "possible_answers": null,
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "review_status": "approved"
+ },
+ {
+  "id": "ce7aba2c-2abb-5594-bcee-e216b5ab71ef",
+  "question": "Čo pôvodne znamenajú písmená SOS v tiesňovom volaní?",
+  "correct_answer": "c",
+  "possible_answers": {
+   "a": "Zachráňte naše duše",
+   "b": "Zachráňte našu loď",
+   "c": "Nič, je to len signál"
+  },
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "review_status": "approved"
+ },
+ {
+  "id": "ff2f0101-5ad9-53c5-be90-560fe3bcb898",
+  "question": "V Morseovej abecede má písmeno E najkratší znak, jedinú bodku. Prečo práve E?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Je najčastejšie",
+   "b": "Je najkrajšie",
+   "c": "Je v abecede prvé",
+   "d": "Morse ho mal rád"
+  },
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "review_status": "approved"
+ },
+ {
+  "id": "c20a46e1-5b19-5d40-b1a4-c28e1cd7a5e3",
+  "question": "Rozlúšti šifru: každé písmeno posuň v anglickej abecede o jedno späť. Aké slovo je P, L, P?",
+  "correct_answer": "Oko",
+  "possible_answers": null,
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "a97483b8-a238-50d4-b9f9-8cc82cc7a143",
+  "question": "Mohol slávny šifrovací stroj Enigma zašifrovať to isté písmeno zakaždým inak?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "review_status": "approved"
+ },
+ {
+  "id": "fa9f5d47-a30e-5a86-b23c-6bbfe86ea771",
+  "question": "Leonardo da Vinci písal poznámky sprava doľava, obrátene. Čo ti pomôže ich ľahko prečítať?",
+  "correct_answer": "Zrkadlo",
+  "possible_answers": null,
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "review_status": "approved"
+ },
+ {
+  "id": "7edb12a9-a848-59fb-be6f-fb1fa4b32371",
+  "question": "Mal stegosaurus mozog veľký ako slon alebo ako pes?",
+  "correct_answer": "b",
+  "possible_answers": {
+   "a": "Ako slon",
+   "b": "Ako pes"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "approved"
+ },
+ {
+  "id": "2ac22672-470f-5a21-96e7-e3115b655498",
+  "question": "Mali niektoré dinosaury perie ako vtáky?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "approved"
+ },
+ {
+  "id": "1835120e-4383-5057-a2bf-1b6960c30115",
+  "question": "Čo najradšej lovil spinosaurus s plachtou na chrbte?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Ryby",
+   "b": "Banány",
+   "c": "Vtáky",
+   "d": "Trávu"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "a465d402-7d32-5d5a-a23b-7d57b29e53b8",
+  "question": "Na čo zrejme slúžil parasaurolofovi dutý hrebeň na hlave?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Na trúbenie",
+   "b": "Na plávanie",
+   "c": "Na kopanie"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "39fd083e-d6c0-5059-bae3-f110a8980439",
+  "question": "Na ktorých kontinentoch sa našli kosti dinosaurov?",
+  "correct_answer": "c",
+  "possible_answers": {
+   "a": "Len Afrika",
+   "b": "Len Amerika",
+   "c": "Všade"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "b62bb844-2a2b-5d41-b5ab-930cc2f32fb0",
+  "question": "Ktorý dinosaurus mal najsilnejšie zahryznutie?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Tyranosaurus",
+   "b": "Stegosaurus",
+   "c": "Triceratops",
+   "d": "Velociraptor"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "2b1950b5-b6ca-53e0-abad-a6a204d6a904",
+  "question": "Z čoho sa liahli malé dinosaury?",
+  "correct_answer": "Z vajec",
+  "possible_answers": null,
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "approved"
+ },
+ {
+  "id": "bcef23c3-9437-58a1-93b3-2a970d2cd520",
+  "question": "Koľko rohov mal triceratops na hlave?",
+  "correct_answer": "Tri",
+  "possible_answers": null,
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "approved"
+ },
+ {
+  "id": "7d6008ec-c4b4-5b37-a5cf-31a265bb00a8",
+  "question": "Zobák parasaurolofa sa podobal zobáku ktorého vtáka?",
+  "correct_answer": "Kačica",
+  "possible_answers": null,
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "6c5d61c8-a959-559f-8503-08f09a1e351e",
+  "question": "Čo mal stegosaurus na chrbte v dvoch radoch?",
+  "correct_answer": "Platne",
+  "possible_answers": null,
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "approved"
+ },
+ {
+  "id": "fe70ada4-9a80-58f2-a774-1fa43cf566c8",
+  "question": "Čo mal triceratops na konci papule namiesto predných zubov?",
+  "correct_answer": "Zobák",
+  "possible_answers": null,
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "379f2dcb-8c98-56aa-8a97-904ce55f7a81",
+  "question": "Čo spadlo z vesmíru, keď veľké dinosaury vyhynuli?",
+  "correct_answer": "Asteroid",
+  "possible_answers": null,
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "12e0d839-82fb-567a-a74a-cbf762263037",
+  "question": "Čo mal ankylosaurus na konci chvosta?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Kyjak",
+   "b": "Pierko",
+   "c": "Vlajku"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "approved"
+ },
+ {
+  "id": "9a869210-a18d-5472-ae8a-519f59486bec",
+  "question": "Koľko prstov mal tyranosaurus na každej krátkej ruke?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Dva",
+   "b": "Päť",
+   "c": "Desať"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "approved"
+ },
+ {
+  "id": "e1e1df2b-8877-5628-8064-c6043a704518",
+  "question": "Čomu sa podobali veľké zuby tyranosaura?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Banánom",
+   "b": "Ceruzkám",
+   "c": "Lyžičkám"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "approved"
+ },
+ {
+  "id": "2e9990b7-ac95-563a-b3b9-840c434ced47",
+  "question": "Našli vedci aj skamenené dinosaurie kakanie?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "approved"
+ },
+ {
+  "id": "7c5b9e49-abbd-5b22-8030-9acdd6cb7914",
+  "question": "Prehĺtali niektoré dinosaury kamene?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "approved"
+ },
+ {
+  "id": "cea756f5-b3d7-5bfb-a7a1-049badccd880",
+  "question": "Bol velociraptor veľký ako auto alebo ako morka?",
+  "correct_answer": "b",
+  "possible_answers": {
+   "a": "Ako auto",
+   "b": "Ako morka"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "approved"
+ },
+ {
+  "id": "b15a586c-9897-565a-bedd-e51f1b86e80c",
+  "question": "Bol pterodaktyl, ktorý lietal, dinosaurus?",
+  "correct_answer": "b",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "review_status": "approved"
+ },
+ {
+  "id": "19d2da68-9561-59f4-bf18-dd3beed43756",
+  "question": "Čo chytá ušný maz, aby to nedošlo k bubienku?",
+  "correct_answer": "Prach",
+  "possible_answers": null,
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "547483ff-5a7a-5796-a248-681acdad2041",
+  "question": "Dýcha morská uhorka zadkom?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "11ef4807-6ec8-5059-8254-27cbc124871b",
+  "question": "Ochutná mucha jedlo nohami?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "approved"
+ },
+ {
+  "id": "fddbd688-1b73-5a5f-9cdc-393fad93d84a",
+  "question": "Môžeš kýchnuť s otvorenými očami?",
+  "correct_answer": "b",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "a50d3997-7b49-5a6a-b9b8-d1ea4672a434",
+  "question": "Smrdí pot na nohách sám alebo kvôli baktériám?",
+  "correct_answer": "b",
+  "possible_answers": {
+   "a": "Sám",
+   "b": "Baktérie"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "approved"
+ },
+ {
+  "id": "7a29237e-3f72-5e34-89c8-9468fc1edf49",
+  "question": "Zjedia králiky niekedy svoje vlastné bobky?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "approved"
+ },
+ {
+  "id": "ab7cbd58-062c-591b-9a67-7b31a94542d0",
+  "question": "Kakajú vombaty kocky?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "approved"
+ },
+ {
+  "id": "f37efd16-b0df-5b06-b916-95d8b0f52bd1",
+  "question": "Kaká lenivec trojprstý raz za týždeň alebo každý deň?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Raz týždenne",
+   "b": "Každý deň"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "approved"
+ },
+ {
+  "id": "ce063926-2243-5184-b55a-a413eb590d99",
+  "question": "Čo robí bocian, keď je mu horúco?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Pokaká nohy",
+   "b": "Zje ľad",
+   "c": "Vyzlečie perie"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "49112ec0-45e7-5f98-8328-fde8fb8750fb",
+  "question": "Čo robí hroch chvostom, keď kaká?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Točí ním",
+   "b": "Schová ho",
+   "c": "Nič"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "approved"
+ },
+ {
+  "id": "54aca24c-fe8a-521c-a64e-f9f0b29e2764",
+  "question": "Ktorá potravina ti spraví najviac prdov?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Fazuľa",
+   "b": "Jablko",
+   "c": "Ryža"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "approved"
+ },
+ {
+  "id": "1c2bb90f-5802-5d42-91ba-3316db86613e",
+  "question": "Na čo sa podobá smrad prdov?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Pokazené vajcia",
+   "b": "Ruže",
+   "c": "Čokoláda"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "d58d3383-f5de-57ae-8259-afed2c17c384",
+  "question": "Podľa čoho sa v noci riadi chrobák, keď kotúľa guľu z trusu?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Podľa hviezd",
+   "b": "Podľa vône",
+   "c": "Podľa hudby"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "approved"
+ },
+ {
+  "id": "a13314fb-2fd4-5c8b-8656-95a328068e65",
+  "question": "Akú farbu má „krvavý pot“ hrocha?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Červenú",
+   "b": "Modrú",
+   "c": "Zelenú"
+  },
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "approved"
+ },
+ {
+  "id": "f7943ad2-bcc8-5c3f-a0f6-8aacb8970dfa",
+  "question": "Ktoré zviera na lúke veľa grgá, keď trávi trávu?",
+  "correct_answer": "Krava",
+  "possible_answers": null,
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "approved"
+ },
+ {
+  "id": "180053f0-d130-5c43-a78a-430177a8388a",
+  "question": "Po akom pití sa ti chce najviac grgať?",
+  "correct_answer": "Bublinkové",
+  "possible_answers": null,
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "1608592f-9fbc-5ccf-b4ee-bced4a22aae7",
+  "question": "Kam ide väčšina hlienu z nosa, keď ho nevysmrkáš?",
+  "correct_answer": "Do brucha",
+  "possible_answers": null,
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "approved"
+ },
+ {
+  "id": "230716c9-c552-522f-a949-87ecbc5daf11",
+  "question": "Čo krava znova žuje, keď jej to príde späť do úst?",
+  "correct_answer": "Trávu",
+  "possible_answers": null,
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "review_status": "approved"
+ },
+ {
+  "id": "7872f755-d0bb-58a4-9b9b-250007842f46",
+  "question": "Z ktorej krajiny pochádzajú kocky LEGO?",
+  "correct_answer": "c",
+  "possible_answers": {
+   "a": "Z Nemecka",
+   "b": "Zo Švédska",
+   "c": "Z Dánska",
+   "d": "Z Japonska"
+  },
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "review_status": "approved"
+ },
+ {
+  "id": "35f000c7-481b-58e4-b5e7-8675fbc26bd4",
+  "question": "Z akej rastliny robí LEGO niektoré stromčeky a kríky?",
+  "correct_answer": "b",
+  "possible_answers": {
+   "a": "Zo zemiakov",
+   "b": "Z cukrovej trstiny",
+   "c": "Z bavlny",
+   "d": "Z bambusu"
+  },
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "review_status": "approved"
+ },
+ {
+  "id": "904edcce-e259-5d51-8c4b-bf07f573a0a4",
+  "question": "Z čoho boli úplne prvé hračky LEGO?",
+  "correct_answer": "d",
+  "possible_answers": {
+   "a": "Z plastu",
+   "b": "Z látky",
+   "c": "Z papiera",
+   "d": "Z dreva"
+  },
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "review_status": "approved"
+ },
+ {
+  "id": "8bbb7e93-eb9e-5df9-a584-89604fdb132e",
+  "question": "Dá sa šesť kociek LEGO s ôsmimi výstupkami spojiť viac ako miliónom spôsobov?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "review_status": "approved"
+ },
+ {
+  "id": "5aa674ae-5572-5a10-a134-3d2920e04e4a",
+  "question": "Akú farbu tváre a rúk mávajú klasické postavičky LEGO?",
+  "correct_answer": "Žltú",
+  "possible_answers": null,
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "review_status": "approved"
+ },
+ {
+  "id": "e8a978c2-eaf3-51d9-a8d6-6a7d449a1fa5",
+  "question": "Dá sa malá kocka LEGO nacvaknúť na veľkú kocku Duplo?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "5622683b-adc0-5bd7-901d-114c0883f64e",
+  "question": "Ako sa volá zábavný park plný stavieb z kociek LEGO?",
+  "correct_answer": "Legoland",
+  "possible_answers": null,
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "review_status": "approved"
+ },
+ {
+  "id": "4c8cc2e1-4316-5cc7-b4ac-9cea233116e1",
+  "question": "Pán, ktorý založil LEGO, najprv vyrábal veci z dreva. Aké mal remeslo?",
+  "correct_answer": "Stolár",
+  "possible_answers": null,
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "review_status": "approved"
+ },
+ {
+  "id": "7bff9d17-12d9-54bb-be47-799474568ea4",
+  "question": "Akú farbu má Lloyd, legendárny nindža z LEGO Ninjago?",
+  "correct_answer": "Zelenú",
+  "possible_answers": null,
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "review_status": "approved"
+ },
+ {
+  "id": "b39f4f5c-c31e-5e44-9e03-44ed3b662b7e",
+  "question": "Slovo LEGO vzniklo z dánskeho leg godt. Čo to znamená?",
+  "correct_answer": "Hraj sa dobre",
+  "possible_answers": null,
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "review_status": "approved"
+ },
+ {
+  "id": "5edbdb5d-3643-5583-8d17-e837c775f609",
+  "question": "Čo vyrába firma LEGO viac než ktorákoľvek iná firma na svete?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Pneumatiky",
+   "b": "Lopty",
+   "c": "Gombíky",
+   "d": "Ceruzky"
+  },
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "review_status": "approved"
+ },
+ {
+  "id": "cc88eaa6-c2ac-56d0-b810-9c0a89e3805f",
+  "question": "Kam ťa dovedie delfín, keď ho nakŕmiš surovou rybou?",
+  "correct_answer": "b",
+  "possible_answers": {
+   "a": "Do jaskyne",
+   "b": "K vraku lode",
+   "c": "K osadníkom",
+   "d": "Na púšť"
+  },
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "283219cb-e663-5677-a1eb-6d6770c07405",
+  "question": "Môže sa v Minecrafte z hodeného vajca vyliahnuť kuriatko?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "review_status": "approved"
+ },
+ {
+  "id": "c07baa61-71e2-5ee1-ae19-6d74a9a9b845",
+  "question": "Čo niekedy podáva železný golem osadníkom?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Vlčí mak",
+   "b": "Chlieb",
+   "c": "Smaragd",
+   "d": "Jablko"
+  },
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "review_status": "approved"
+ },
+ {
+  "id": "bbcbef72-269c-518d-95eb-f7ce17127615",
+  "question": "Koľko kociek hliny sa zmestí na jedno políčko v inventári?",
+  "correct_answer": "Šesťdesiatštyri",
+  "possible_answers": null,
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "review_status": "approved"
+ },
+ {
+  "id": "059887a3-2de0-5b4f-aa4a-dae4ca1d9dc6",
+  "question": "Z ktorého zvieraťa omylom vznikol creeper?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Z prasaťa",
+   "b": "Z kravy",
+   "c": "Z ovce",
+   "d": "Zo sliepky"
+  },
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "review_status": "approved"
+ },
+ {
+  "id": "897c8ffb-6162-5001-b03e-93c60bac350e",
+  "question": "Kto v skutočnosti vydáva plačlivé zvuky ghasta?",
+  "correct_answer": "c",
+  "possible_answers": {
+   "a": "Sova",
+   "b": "Pes",
+   "c": "Mačka",
+   "d": "Koza"
+  },
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "review_status": "approved"
+ },
+ {
+  "id": "8bd8f5ee-f3a3-5670-b7b3-b4037b620f02",
+  "question": "Žije axolotl aj naozaj, mimo Minecraftu?",
+  "correct_answer": "a",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "review_status": "approved"
+ },
+ {
+  "id": "aa2c4144-d9c0-5961-b987-1305e3db1e74",
+  "question": "Čo musíš držať v ruke, aby osedlané prasa išlo, kam chceš?",
+  "correct_answer": "Mrkvu na udici",
+  "possible_answers": null,
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "review_status": "approved"
+ },
+ {
+  "id": "39945aa8-b76f-56a4-98e6-f5d34f2d56b4",
+  "question": "Ktorého zvieraťa sa boja creepery a utekajú pred ním?",
+  "correct_answer": "Mačky",
+  "possible_answers": null,
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "review_status": "approved"
+ },
+ {
+  "id": "581dc565-4fb6-5cf5-9eca-3d5cb5191fe7",
+  "question": "Čo Endermanovi ubližuje, hoci väčšine tvorov v hre vôbec nevadí?",
+  "correct_answer": "Vode",
+  "possible_answers": null,
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "review_status": "pending_review"
+ },
+ {
+  "id": "a30af6c0-4b72-5e8d-9960-9024bdcc4545",
+  "question": "Koľko minút skutočného času trvá v Minecrafte jeden celý deň aj s nocou?",
+  "correct_answer": "Dvadsať",
+  "possible_answers": null,
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "review_status": "approved"
+ },
+ {
+  "id": "c4c669dd-ba34-5720-b151-a25fba9c2bc3",
+  "question": "Čo musíš položiť na dve kocky snehu, aby ožil snehuliak?",
+  "correct_answer": "Tekvicu",
+  "possible_answers": null,
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "review_status": "pending_review"
+ }
+]

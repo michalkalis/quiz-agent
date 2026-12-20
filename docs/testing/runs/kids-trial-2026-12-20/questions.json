@@ -1,0 +1,1347 @@
+[
+ {
+  "id": "68a76c62-98d5-591d-a58f-b853c7a99445",
+  "question": "Keď dinosaurovi vypadol zub, narástol mu nový?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Dinosaurom rástli nové zuby stále dokola, počas celého života.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Dinosaur_tooth",
+  "source_excerpt": "Most significant differences are in how the teeth fit together and continually regrew, with some examples shedding old teeth and others reabsorbing old teeth as they would grind down under chewing throughout a dinosaurs life.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "dino-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-01",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "812f7b8f-29fa-5284-bd9d-8bcb800136ab",
+  "question": "Sedeli niektoré dinosaury na vajciach v hniezde?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Vedci našli dinosaura, ktorý sedel na hniezde s vajcami a ruky mal roztiahnuté okolo neho.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Citipati",
+  "source_excerpt": "including individuals found in brooding positions over nests of eggs. ... adults brooded them by sitting over the nest and extending their arms around its perimeter.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "dino-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-02",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "ae4f4ddb-c05f-5b73-a94a-13a1a2bf1da1",
+  "question": "Ktoré zviera je dinosaurus, ktorý žije aj dnes?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Vtáky, aj sliepka, sa vyvinuli z dinosaurov a sú to jediné dinosaury, ktoré žijú dodnes.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Bird",
+  "source_excerpt": "Birds evolved from earlier theropods, and thus constitute the only known living dinosaurs.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "dino-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-03",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Mačka",
+   "b": "Sliepka",
+   "c": "Žaba"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "fc3f7894-a74f-51af-8aaf-81bbe05d02dd",
+  "question": "Ktorému zvieraťu sa podobal brachiosaurus s dlhým krkom?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Brachiosaurus mal dlhý krk ako žirafa a jedol rastliny vysoko nad zemou.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Brachiosaurus",
+  "source_excerpt": "It is regarded as a high browser, possibly cropping or nipping vegetation as high as 9 meters (30 ft) off the ground. ... the resulting giraffe-like proportions",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "dino-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Krokodílovi",
+   "b": "Slonovi",
+   "c": "Žirafe"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "e21e9e91-b75d-5b5b-8985-df00f10b7a18",
+  "question": "Po koľkých nohách chodil tyranosaurus?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Tyranosaurus chodil len na dvoch silných zadných nohách.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+  "source_excerpt": "Tyrannosaurus was a bipedal carnivore with a massive skull balanced by a long, heavy tail. ... Relative to its large and powerful hind limbs, the forelimbs of Tyrannosaurus were short",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "dino-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Po dvoch",
+  "alternative_answers": [
+   "dvoch",
+   "na dvoch",
+   "dve",
+   "dve nohy",
+   "2"
+  ]
+ },
+ {
+  "id": "05878bab-5098-5978-a229-67bf3259305e",
+  "question": "Koľko krídel mal malý dinosaurus mikroraptor?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Mikroraptor mal dlhé perie na rukách aj na nohách, preto mal štyri krídla.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Microraptor",
+  "source_excerpt": "is a genus of small, four-winged dromaeosaurid dinosaurs. ... Microraptor had long pennaceous feathers that formed aerodynamic surfaces on the arms and tail but also on the legs.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "dino-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-06",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Štyri",
+  "alternative_answers": [
+   "4",
+   "štyri krídla"
+  ]
+ },
+ {
+  "id": "1986baba-a4e8-533d-9d8c-eefd3716b119",
+  "question": "Vyčistí si žirafa nos jazykom?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Žirafa má dlhý jazyk, tak si ním z nosa vylíže aj sopeľ.",
+  "source": "generated",
+  "source_url": "https://www.nationalgeographic.com/animals/article/150822-animals-apes-science-noses-health-dogs",
+  "source_excerpt": "A giraffe licks snot out of its nose in South Africa. ... If there is anything to clean up, animals such as giraffes can just use their long tongues",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "gross-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-01",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "4f8ec893-c1c8-5525-8686-ea771a0ed5c0",
+  "question": "Je biela časť vtáčieho kakania vlastne cikanie?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Vtáčie cikanie je biela kaša, ktorá vyjde von spolu s kakaním.",
+  "source": "generated",
+  "source_url": "https://www.nhm.ac.uk/discover/do-birds-pee.html",
+  "source_excerpt": "This is excreted as a white, paste-like substance. ... birds also release their more solid faeces at the same time as their uric acid ‘pee’.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "gross-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-02",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "b3e7d912-432c-5b8f-affb-652798799c1a",
+  "question": "Prečo sa prasa váľa v blate?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Prasa sa skoro nepotí, tak sa v horúčave chladí v blate.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Pig",
+  "source_excerpt": "Because of their relative lack of sweat glands, pigs often control their body temperature using behavioural thermoregulation. ... At higher temperatures, pigs lose heat by wallowing in mud or water via evaporative cooling",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "gross-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-03",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Je hladné",
+   "b": "Chladí sa",
+   "c": "Chce spať"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "e895deb7-90d2-59b8-b079-6e902feb8a5b",
+  "question": "Z čoho je veľa prachu u vás doma?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "V prachu doma je veľa drobných odumretých kúskov kože.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Dust",
+  "source_excerpt": "Dust in homes, offices, and other built environments is composed of about 20–50% dead skin cells.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "gross-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Z cukru",
+   "b": "Z kože",
+   "c": "Z múky"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "2ba27db4-d935-5638-b554-9936ce90444a",
+  "question": "Čo mačka niekedy vyvráti, lebo sa umýva jazykom?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Pri olizovaní mačka prehltne chlpy a z brucha ich potom vyvráti ako guľu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Hairball",
+  "source_excerpt": "A hairball is a small collection of hair or fur formed in the stomach of animals, and uncommonly in humans, that is occasionally vomited up when it becomes too big. ... Cats are especially prone to hairball formation since they groom themselves by licking their fur, and thereby ingest it.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "gross-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Chlpy",
+  "alternative_answers": [
+   "srsť",
+   "chlp",
+   "guľu chlpov",
+   "chumáč chlpov",
+   "chlpatú guľu"
+  ]
+ },
+ {
+  "id": "caec95d6-2eb1-5c58-9d1f-f073db23ff65",
+  "question": "Čím si mucha zmäkčí tvrdé jedlo, kým ho vysaje?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Mucha tvrdé jedlo najprv poslintá, aby zmäklo, a potom ho vysaje.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Housefly",
+  "source_excerpt": "Solid foods are softened with saliva before being sucked up.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "gross-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-06",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Slinami",
+  "alternative_answers": [
+   "sliny",
+   "slina",
+   "slinou",
+   "pľuvancom"
+  ]
+ },
+ {
+  "id": "19f76366-58b5-5d58-819c-6c064fedebe1",
+  "question": "Čo má kocka LEGO zospodu, aby pevne držala na iných kockách?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Duté trubičky kocku zospodu podopierajú, a preto kocky do seba oveľa pevnejšie zapadnú.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/History_of_Lego",
+  "source_excerpt": "This changed in 1958 when hollow tubes were incorporated into the bricks' underside. This innovation provided robust base support, dramatically enhancing both the bricks' interlocking strength and their potential for diverse constructions.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "lego-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-01",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Magnety",
+   "b": "Lepidlo",
+   "c": "Trubičky",
+   "d": "Pružinky"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "f55862a5-b178-56bd-95a3-ed16f00e9bf1",
+  "question": "Plast na kocky LEGO v továrni zohrejú, kým nezmäkne. Na čo sa vtedy podobá?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Plast mäkký ako cesto vstreknú do foriem a asi za 15 sekúnd z neho vychladne kocka.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "The ABS plastic is heated to 232 °C (450 °F) until it reaches a dough-like consistency. It is then injected into the moulds using forces of between 25 and 150 tonnes and takes approximately 15 seconds to cool.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "lego-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-02",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Na vodu",
+   "b": "Na cesto",
+   "c": "Na piesok",
+   "d": "Na sklo"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "478a812e-27b7-5d0d-b7da-c32a24caaeb1",
+  "question": "Prečo majú postavičky LEGO namiesto dlaní malé štipce?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Vďaka štipcom v rukách udržia postavičky veľa rôznych nástrojov a náradia.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "The arms incorporated clips as \"hands\" which allowed figures to hold a wide range of different utensils and tools.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "lego-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Aby mohli držať veci",
+  "alternative_answers": [
+   "Aby niečo držali",
+   "Aby mohli niečo držať",
+   "Na držanie vecí",
+   "Aby držali náradie",
+   "Aby udržali nástroje",
+   "Aby chytili veci"
+  ]
+ },
+ {
+  "id": "34e4dbb9-2391-5973-90e9-046c7f99da3b",
+  "question": "Na čo sa podobá budova LEGO House v dánskom Billunde?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Architekti ju navrhli tak, aby vyzerala ako kopa bielych kociek LEGO postavených na sebe.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_House_(Billund)",
+  "source_excerpt": "Lego House was designed to resemble a pile of 21 white Lego bricks that have been built on top of each other.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "lego-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-04",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na kopu kociek LEGO",
+  "alternative_answers": [
+   "Na kocky LEGO",
+   "Na veľké kocky LEGO",
+   "Na kopu kociek",
+   "Na kocky",
+   "Na biele kocky LEGO",
+   "Na kôpku kociek",
+   "Na obrovské kocky LEGO"
+  ]
+ },
+ {
+  "id": "243dfd71-d586-5c02-802b-adc33081bd3d",
+  "question": "Čím je povolaním Emmet, hrdina filmu LEGO príbeh?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Emmet je úplne obyčajný stavebný robotník z mesta Bricksburg.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/The_Lego_Movie",
+  "source_excerpt": "Chris Pratt as Emmet Brickowski, an everyman and construction worker from Bricksburg who becomes the Special.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "lego-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Stavebným robotníkom",
+  "alternative_answers": [
+   "Stavebný robotník",
+   "Stavbár",
+   "Stavbárom",
+   "Robotník na stavbe",
+   "Robotníkom na stavbe",
+   "Robotníkom",
+   "Staviteľ",
+   "Staviteľom"
+  ]
+ },
+ {
+  "id": "5ee5afd4-8639-5529-915b-0b97a25d6fb1",
+  "question": "Čo ovláda červený nindža Kai z LEGO Ninjago?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Kai je červený nindža a majster živlu ohňa.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Ninjago",
+  "source_excerpt": "Kai – The red ninja, Elemental Master of Fire and older brother of Nya.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "lego-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-06",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Oheň",
+  "alternative_answers": [
+   "Ohne",
+   "Ohník",
+   "Živel ohňa",
+   "Ovláda oheň"
+  ]
+ },
+ {
+  "id": "c32ff4d2-1115-525f-a98a-b8dd2415517c",
+  "question": "Čím musíš v Minecrafte kŕmiť vlka, aby sa skrotil a bol tvoj?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Vlk, ktorého skrotíš kosťami, potom chráni svojho pána.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Wolf",
+  "source_excerpt": "A wolf is a neutral mob that can be tamed using bones. Tamed wolves defend their owners against attackers",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "mc-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-01",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Kosťami",
+  "alternative_answers": [
+   "Kosťou",
+   "Kosti",
+   "Kosť",
+   "Kostičkami",
+   "Kostami"
+  ]
+ },
+ {
+  "id": "39cc4670-371c-5078-922f-0109b4a5cd19",
+  "question": "Čo robia papagáje v Minecrafte, keď blízko nich hrá hudba z jukeboxu?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Papagáje pri hudbe z jukeboxu tancujú, dokonca aj keď sedia hráčovi na pleci.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Parrot",
+  "source_excerpt": "Parrots will dance near a jukebox if a music disc is inserted into it. Parrots even have the ability to dance while on a player's shoulder.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "mc-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-02",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Spievajú",
+   "b": "Tancujú",
+   "c": "Zaspia",
+   "d": "Odletia"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "aea9cc53-d9f7-5e20-8005-ff75c8a99ee5",
+  "question": "Čím platíš osadníkom, keď s nimi v Minecrafte obchoduješ?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Pri obchode s osadníkmi meníš smaragdy za veci a veci zase za smaragdy.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Trading",
+  "source_excerpt": "Trading is a gameplay mechanic that allows players to exchange emeralds for items, and vice versa, with villagers and wandering traders.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "mc-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Smaragdmi",
+  "alternative_answers": [
+   "Smaragdy",
+   "Smaragd",
+   "Smaragdom",
+   "Emeraldy",
+   "Emeraldmi",
+   "Emerald"
+  ]
+ },
+ {
+  "id": "fe5b0dc3-0c62-55e6-97e3-b567b1c21990",
+  "question": "Čo niekedy vypadne z malej pandy v Minecrafte, keď kýchne?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Keď malá panda kýchne, všetky dospelé pandy okolo nadskočia a zriedka z nej vypadne sliz.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Panda",
+  "source_excerpt": "Sneezing makes all adult pandas within 10 blocks jump and rarely drops a slimeball.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "mc-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-04",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Sliz",
+  "alternative_answers": [
+   "Slizová guľa",
+   "Slizová gulička",
+   "Slimeball",
+   "Slime ball",
+   "Sopeľ",
+   "Hlien"
+  ]
+ },
+ {
+  "id": "82bc2721-9adc-5177-9fd5-e00d5a57a3a3",
+  "question": "Čo dostaneš, keď hubovú kravu mooshroom podojíš do misky?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Vedrom z nej nadojíš mlieko, ale miskou dostaneš hubovú polievku.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Mooshroom",
+  "source_excerpt": "A mooshroom can be milked by using a bucket on it, yielding a milk bucket. Mooshrooms can also be milked using bowls to get mushroom stew.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "mc-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-05",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Mlieko",
+   "b": "Hubovú polievku",
+   "c": "Med",
+   "d": "Kakao"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "c9a38908-e3ed-5fbd-88ec-190beeb0a20d",
+  "question": "Čo sa v Minecrafte stane so zvieraťom, keď mu menovkou dáš meno Dinnerbone?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "hard",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Každý tvor s menom Dinnerbone alebo Grumm sa v hre zobrazí hore nohami.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Name_Tag",
+  "source_excerpt": "Any mob that receives the name \"Dinnerbone\" or \"Grumm\" is rendered upside down.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "mc-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-06",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Otočí sa hore nohami",
+  "alternative_answers": [
+   "Je hore nohami",
+   "Hore nohami",
+   "Bude hore nohami",
+   "Prevráti sa",
+   "Otočí sa naopak",
+   "Postaví sa na hlavu"
+  ]
+ },
+ {
+  "id": "4dd047e4-e4eb-5c69-a04e-dfc7b1ce9a28",
+  "question": "Aký tvar má jazva na Harryho čele?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "V knihách má Harry rozstrapatené čierne vlasy, zelené oči a na čele jazvu v tvare blesku.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_(character)",
+  "source_excerpt": "In the novels, Harry is described as having his father's perpetually untidy black hair, his mother's bright green eyes, and a lightning bolt-shaped scar on his forehead.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "hp-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "hp-01",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Blesk",
+  "alternative_answers": [
+   "blesku",
+   "tvar blesku",
+   "v tvare blesku",
+   "bleskový"
+  ]
+ },
+ {
+  "id": "23e15d78-6bf1-5aa5-bd18-803014cf3c07",
+  "question": "Akú farbu vlasov má Ron a celá jeho rodina Weasleyovcov?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Ryšavé vlasy sú poznávacím znamením všetkých Weasleyovcov a Ron ich má tiež.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Ron_Weasley",
+  "source_excerpt": "He has the trademark red hair of the Weasleys, and according to Rowling he has blue eyes.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "hp-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "hp-02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Ryšavú",
+  "alternative_answers": [
+   "ryšavé",
+   "červenú",
+   "červené",
+   "hrdzavú",
+   "oranžovú"
+  ]
+ },
+ {
+  "id": "c0fe4071-5da6-506c-a49b-46226e5f9249",
+  "question": "Podľa metlobalu vznikol skutočný šport, v ktorom ľudia behajú po zemi. Čo musí mať každý hráč medzi nohami?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Tento šport vznikol ako metlobal pre muklov a každý hráč v ňom drží medzi nohami palicu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Quadball",
+  "source_excerpt": "Each player must hold a stick between their legs.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "hp-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "hp-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Palicu",
+  "alternative_answers": [
+   "metlu",
+   "tyč",
+   "rúrku",
+   "násadu",
+   "palica",
+   "metla"
+  ]
+ },
+ {
+  "id": "bc840089-eff0-5a12-9361-dd7934909f6b",
+  "question": "Na niektorých schodiskách na Rokforte si treba dávať pozor na zradný schod. Čo taký schod urobí?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Rokfortské schodiská nie sú jednoduché, niektoré majú miznúce schody a iné vedú v piatok niekam inam.",
+  "source": "generated",
+  "source_url": "https://www.harrypotter.com/features/everything-a-first-year-should-know-about-hogwarts",
+  "source_excerpt": "There are wide ones, narrow ones, some with vanishing steps and others that lead somewhere different on a Friday.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "hp-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "hp-04",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zmizne",
+  "alternative_answers": [
+   "zmiznúť",
+   "stratí sa",
+   "zmizne pod nohami",
+   "zmizol"
+  ]
+ },
+ {
+  "id": "2b14d795-204d-53de-bfab-24ba3385ff0e",
+  "question": "Meno Dumbledore je staré nárečové anglické slovo. Čo znamená?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Rowlingová to meno vybrala, lebo Dumbledore miluje hudbu a predstavovala si, ako si pri chôdzi stále pobzukuje.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Albus_Dumbledore",
+  "source_excerpt": "The name \"Dumbledore\" is borrowed from a dialectal word for \"bumblebee\". Rowling chose the name because Dumbledore loves music, and she imagined him walking around and humming to himself frequently.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "hp-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "hp-05",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Mravec",
+   "b": "Čmeliak",
+   "c": "Ježko",
+   "d": "Lienka"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "fb2ca1a3-07ca-5b94-b2d3-8af1c0533487",
+  "question": "Rokfort má v erbe latinské heslo. Čo ti radí nikdy nerobiť spiacemu drakovi?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Heslo Draco dormiens nunquam titillandus, teda nikdy nešteklí spiaceho draka, vymyslela Rowlingová pre erb Rokfortu.",
+  "source": "generated",
+  "source_url": "https://www.open.edu/openlearn/history-the-arts/classical-studies/how-does-jk-rowling-use-latin-and-other-classical-languages-harry-potter",
+  "source_excerpt": "'Never tickle a sleeping dragon' is the translation of the motto that Rowling devised for the Hogwarts school crest",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "hp-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "hp-06",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Kŕmiť ho",
+   "b": "Česať ho",
+   "c": "Štekliť ho",
+   "d": "Hladkať ho"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "757b68ce-38f8-5e73-85e8-af6dfd1dffab",
+  "question": "Neviditeľným fixom napíšeš tajnú správu. Akým svetlom na ňu posvietiš, aby sa objavila?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Niektoré neviditeľné atramenty pod ultrafialovým svetlom jasne žiaria, a to v rôznych farbách.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Invisible_ink",
+  "source_excerpt": "Some commercially available invisible inks glow very brightly, in a variety of colors, under ultraviolet light.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "spy-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "spy-01",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Ultrafialovým",
+  "alternative_answers": [
+   "UV",
+   "UV svetlom",
+   "ultrafialovým svetlom",
+   "ultrafialové",
+   "UV lampou",
+   "UV baterkou"
+  ]
+ },
+ {
+  "id": "e290f726-567c-5593-9556-4bf86e73d75e",
+  "question": "Ako vyťukáš tiesňový signál SOS v Morseovej abecede?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Tri bodky sú v Morseovej abecede písmeno S a tri čiarky písmeno O, preto si ho ľudia pamätajú ako SOS.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/SOS",
+  "source_excerpt": "In International Morse Code, three dots form the letter \"S\" and three dashes make the letter \"O\", so \"S O S\" became a common way to remember the order of the dots and dashes.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "spy-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "spy-02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Tri bodky, tri čiarky, tri bodky",
+  "alternative_answers": [
+   "tri krátke, tri dlhé, tri krátke",
+   "bodka bodka bodka čiarka čiarka čiarka bodka bodka bodka",
+   "tri bodky tri čiarky tri bodky"
+  ]
+ },
+ {
+  "id": "af5f72d5-e132-574a-8a0f-285a9af17f03",
+  "question": "Šifra, v ktorej posunieš každé písmeno v abecede o pár miest, nesie meno slávneho Rimana. Ktorého?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Podľa rímskeho historika Suetonia posúval Caesar vo svojich správach každé písmeno o tri miesta.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Caesar_cipher",
+  "source_excerpt": "The Caesar cipher is named for Julius Caesar, who, according to the Roman historian Suetonius, used it with a shift of three",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "spy-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "spy-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Caesara",
+  "alternative_answers": [
+   "Caesar",
+   "Júlia Caesara",
+   "Július Caesar",
+   "Cézara",
+   "Cézar",
+   "Gaia Júlia Caesara"
+  ]
+ },
+ {
+  "id": "4c5dd15e-41fe-5cd2-8831-74e307e4087c",
+  "question": "Chlapec, ktorý roznášal noviny, dostal ako platbu podozrivo ľahkú mincu. Keď mu spadla, otvorila sa. Čo bolo vnútri?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Minca bola dutá a na mikrofilme vo vnútri bola zašifrovaná správa zapísaná číslami.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Hollow_Nickel_Case",
+  "source_excerpt": "When he dropped it on the ground, it popped open, revealing that it contained microfilm. The microfilm contained a series of numbers.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "spy-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "spy-04",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Mikrofilm s číslami",
+  "alternative_answers": [
+   "mikrofilm",
+   "film",
+   "čísla",
+   "tajná správa",
+   "zašifrovaná správa",
+   "šifra",
+   "maličký film"
+  ]
+ },
+ {
+  "id": "135e6b97-be28-52c9-abc4-977cb884e533",
+  "question": "Americká tajná služba CIA kedysi postavila maličkého lietajúceho špióna. Na aký hmyz vyzeral?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Lietadielko malo veľkosť vážky a bolo ručne namaľované, aby na ňu aj vyzeralo.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Insectothopter",
+  "source_excerpt": "The Insectothopter was the size of a dragonfly, and was hand-painted to look like one.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "spy-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "spy-05",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Na včelu",
+   "b": "Na muchu",
+   "c": "Na motýľa",
+   "d": "Na vážku"
+  },
+  "correct_answer": "d",
+  "alternative_answers": []
+ },
+ {
+  "id": "9f6754f0-6baa-549f-aac8-8108c3415e41",
+  "question": "Čím sa preslávil Samuel Morse, po ktorom sa volá Morseova abeceda, skôr než pomohol vynájsť telegraf?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Morse bol najprv uznávaný maliar portrétov a na telegrafe začal pracovať až v strednom veku.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Samuel_Morse",
+  "source_excerpt": "After establishing his reputation as a portrait painter, Morse, in his middle age, contributed to the invention of a single-wire telegraph system based on European telegraphs.",
+  "tags": [
+   "family",
+   "kids-trial-2026-12-20",
+   "spy-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-trial-2026-12-20",
+   "extra": {
+    "pilot_id": "spy-06",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Pečením chleba",
+   "b": "Maľovaním portrétov",
+   "c": "Liečením zvierat",
+   "d": "Stavaním lodí"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ }
+]

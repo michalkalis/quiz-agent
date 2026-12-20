@@ -1,0 +1,21 @@
+{
+ "keep": [
+  "d6c93ed6-643c-4dfe-b238-fa25dc24a3fa",
+  "2f9f4550-a705-44e6-9e0e-3afe3b1cc885"
+ ],
+ "drop": [
+  {
+   "id": "9ceb96ec-cbce-4cbb-b785-01c776fc9f94",
+   "why": "tone",
+   "note": "Zlaté prasiatko pozná každý Slovák, je to klišé bez prekvapenia",
+   "pass": 1
+  },
+  {
+   "id": "aa398d86-54aa-46fe-9221-259b31a69604",
+   "why": "dup_live",
+   "note": "LIVE už má otázku o papuči hodenej cez plece (ktorá časť mieri k dverám), je to ten istý zvyk",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

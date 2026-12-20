@@ -205,7 +205,8 @@ async def test_subscription_options_reach_the_default_gates_and_the_summary(
         execute=True,
         gate_options=options,
     )
-    assert built[0].options == options
+    # The importer adds its own default (explanation repair, on) next to them.
+    assert built[0].options == {"repair_explanations": True, **options}
     assert result.spot_checks["agreed"] == 1 and result.approved == 1
 
 
@@ -226,3 +227,43 @@ def test_cli_subscription_mode_refuses_without_a_subscription_login(
     with pytest.raises(SystemExit) as exc:
         cli.main()
     assert exc.value.code == 2
+
+
+async def test_importer_lets_the_gates_repair_and_saves_the_repaired_text(
+    fake_db: _FakeEngine, captured: list[dict], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Founder 2026-12-20: a disputed sentence in the explanation is repaired
+    instead of pulling the question. A repair changes the row's text, so it is
+    only worth anything if the importer (a) asks the gates for it by default,
+    (b) stops asking when the off-switch is set and (c) writes the text the
+    gates approved, not the one it read from the batch."""
+
+    class RepairingGates(StubGates):
+        async def check(self, questions):
+            for q in questions:
+                q.explanation = "Jupiter turns once in under ten hours."
+            self.repairs = {"tried": 1, "repaired": 1}
+            return await super().check(questions)
+
+    built: list[StubGates] = []
+    monkeypatch.setattr(
+        lib, "QaGates", lambda *a, **kw: built.append(RepairingGates(*a, **kw)) or built[-1]
+    )
+    row = _clean("a", explanation="Jupiter turns in under ten hours, the fastest ever.")
+    result = await lib.import_questions(
+        lib.parse_questions([row], lib.AUTO_REVIEW_STATUS),
+        database_url_or_engine=fake_db,
+        execute=True,
+    )
+    assert built[0].options == {"repair_explanations": True}
+    assert result.explanation_repairs == {"tried": 1, "repaired": 1}
+    assert captured[0]["review_status"] == "approved"
+    assert captured[0]["explanation"] == "Jupiter turns once in under ten hours."
+
+    monkeypatch.setenv("EXPLANATION_REPAIR", "0")
+    await lib.import_questions(
+        lib.parse_questions([_clean("b")], lib.AUTO_REVIEW_STATUS),
+        database_url_or_engine=fake_db,
+        execute=True,
+    )
+    assert built[1].options == {"repair_explanations": False}

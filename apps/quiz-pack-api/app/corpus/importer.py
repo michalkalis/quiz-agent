@@ -133,6 +133,9 @@ class ImportResult:
     # Subscription fact-check (founder 2026-12-09): paid spot checks
     # run / agreed / disagreed / skipped (`QaGates.spot_checks`).
     spot_checks: dict[str, int] = field(default_factory=dict)
+    # Explanation repair (founder 2026-12-20): explanation-only fact-check
+    # fails tried / repaired and approved (`QaGates.repairs`).
+    explanation_repairs: dict[str, int] = field(default_factory=dict)
 
 
 def _verification_block_reason(q: Question) -> str | None:
@@ -407,6 +410,7 @@ async def _run_gates(
         result.factcheck_cost_cents = gates.cost_cents
         result.budget_reached = gates.budget_reached
         result.spot_checks = dict(gates.spot_checks)
+        result.explanation_repairs = dict(gates.repairs)
     result.statuses.update({q.id: q.review_status for q in to_insert})
     result.approved = sum(1 for q in to_insert if q.review_status == "approved")
     result.pending = len(to_insert) - result.approved
@@ -531,7 +535,13 @@ async def import_questions(
             _redecide_uk_rows(
                 prepared, to_insert, result, review_status == APPROVAL_REQUEST_STATUS
             )
-            await _run_gates(to_insert, result, qa_gates, async_engine, gate_options)
+            # The importer saves the rows after the gates, so it may let them
+            # repair an explanation; the re-gate scripts never pass this.
+            options = {
+                "repair_explanations": feature_flags.explanation_repair(),
+                **(gate_options or {}),
+            }
+            await _run_gates(to_insert, result, qa_gates, async_engine, options)
 
         rows = [_row_to_insert_dict(question_to_row(q)) for q in to_insert]
         if rows:

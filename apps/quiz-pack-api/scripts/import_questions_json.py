@@ -137,6 +137,10 @@ async def _run(args: argparse.Namespace) -> int:
                   f"approved {result.approved}, fact-check spend "
                   f"${result.factcheck_cost_cents / 100:.2f}")
             _print_review_status_split(result)
+            repairs = result.explanation_repairs
+            if repairs.get("tried"):
+                print(f"explanation repair:        tried {repairs['tried']}, "
+                      f"repaired and approved {repairs['repaired']}")
         if args.factcheck == SUBSCRIPTION and result.gates_checked:
             s = result.spot_checks
             print(f"subscription fact-check:   checked {result.gates_checked}, approved "

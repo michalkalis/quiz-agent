@@ -105,10 +105,10 @@ struct PersistenceStoreSessionTests {
 
         let loaded = store.loadSettings()
 
-        // Nothing saved means a new player: voice off and a countdown (#257 —
+        // Nothing saved means a new player: voice on and a countdown (#257 —
         // Home as game setup), not the pre-#257 defaults a saved blob decodes to.
         #expect(loaded == QuizSettings.firstLaunch(phoneLanguage: Bundle.main.preferredLocalizations.first))
-        #expect(loaded.silentMode)
+        #expect(!loaded.silentMode)
         #expect(loaded.quickGame)
     }
 

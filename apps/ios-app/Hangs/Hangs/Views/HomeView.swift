@@ -203,7 +203,7 @@ struct HomeView: View {
     }
 
     private func startPack(_ pack: PackPlay) {
-        viewModel.beginQuizStart(pack: pack)
+        _ = viewModel.startAfterVoiceCheck { viewModel.beginQuizStart(pack: pack) }
     }
 
     /// #232: "Send to a friend" in a finished pack's menu, with the switch on.

@@ -289,7 +289,9 @@
                 // No ticking pills: thinking / auto-advance countdowns never
                 // start — the scenes are seeded statically in AppState.
             }
-            // #257.4: a new player starts without voice (the real first launch's settings).
+            // #257.4: voice is set OFF explicitly here: these tests turn the Voice
+            // tile on to exercise the permission flow (a real first launch has
+            // voice on since 2026-12-20, its first Start asks instead).
             if CommandLine.arguments.contains("--ui-test-first-run") {
                 seededSettings.silentMode = true
                 seededSettings.quickGame = true

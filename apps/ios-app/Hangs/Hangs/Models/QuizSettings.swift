@@ -213,12 +213,16 @@ struct QuizSettings: Codable, Equatable, Sendable {
     /// Nothing saved yet: the quiz — and with it the whole app (founder
     /// 2026-10-30, `InterfaceLanguage`) — starts in the phone's language when
     /// it is offered. Otherwise a Slovak phone would open an English app.
-    static func firstLaunch(phoneLanguage: String?) -> QuizSettings {
+    ///
+    /// `voiceOn` false is only for a 1.4 player who never saved anything: 1.4
+    /// started them without voice, and the update must not turn it on for them.
+    static func firstLaunch(phoneLanguage: String?, voiceOn: Bool = true) -> QuizSettings {
         var settings = QuizSettings.default
-        // #257.3 (founder 2026-12-08): a new player starts without voice and
-        // with a countdown. Only here: a saved blob keeps what its player had
-        // (the decoder's defaults are the pre-#257 ones: voice on, no countdown).
-        settings.silentMode = true
+        // #257.3 (founder 2026-12-08): a new player starts with a countdown.
+        // Voice on too since founder 2026-12-20 (was off in 1.4). Only here: a
+        // saved blob keeps what its player had (the decoder's defaults are the
+        // pre-#257 ones: voice on, no countdown).
+        settings.silentMode = !voiceOn
         settings.quickGame = true
         if let phoneLanguage {
             settings.language = Language.selectable(phoneLanguage).id

@@ -1,0 +1,73 @@
+{
+ "fixes": [
+  {
+   "id": "6d822a82-5cdd-4071-b632-83f6d5fb5e61",
+   "field": "explanation",
+   "new": "Boršč pochádza z Ukrajiny. UNESCO zapísalo ukrajinskú tradíciu jeho varenia do zoznamu nehmotného kultúrneho dedičstva."
+  },
+  {
+   "id": "d841ef75-0cbc-4b3a-8b96-7c4f6b98689f",
+   "field": "explanation",
+   "new": "Kolumbus do smrti veril, že sa dostal do Indie. Preto domorodcov nazval Indiánmi a karibské ostrovy sa dodnes volajú Západná India."
+  },
+  {
+   "id": "ff989ef2-4861-43a5-a689-8f2ee89b1faa",
+   "field": "explanation",
+   "new": "Krtko chcel nohavice s veľkými vreckami. Zvieratá mu pomohli so všetkým, od ľanu na poli až po hotové nohavice."
+  },
+  {
+   "id": "ff7849c7-9a42-4743-affc-d84f6b06829f",
+   "field": "explanation",
+   "new": "Výtvarník Iwao Takamoto si nechal od chovateľa vysvetliť, ako vyzerá ideálna doga, a potom nakreslil opak. Preto má Scooby krivé nohy, prehnutý chrbát a ustupujúcu bradu."
+  },
+  {
+   "id": "4a619afe-140e-49e2-9130-bc5547f0e4dc",
+   "field": "explanation",
+   "new": "Dumbledore priznal, že sa týmto fazuľkám od jednej zlej skúsenosti v mladosti vyhýba. Tentoraz mu vyšla príchuť ušného mazu. Ani najväčší čarodejník nemá pri týchto fazuľkách šťastie."
+  },
+  {
+   "id": "bec8a35f-b0f5-4ba2-b6bf-5196191c6357",
+   "field": "explanation",
+   "new": "Nemecké Grundbirne doslova znamená zemná hruška. Francúzi na to išli podobne, ich pomme de terre je zemné jablko."
+  },
+  {
+   "id": "05a1326d-ea01-4499-961c-87060a2b99f9",
+   "field": "explanation",
+   "new": "Sú to Rysy vo Vysokých Tatrách. Poliaci majú najvyšší bod krajiny (2 499 m) na hrebeni so Slovenskom a mnohí Slováci chodia na Rysy bez toho, aby to tušili."
+  },
+  {
+   "id": "3c413f24-a9ba-42ef-a606-0d9989aac682",
+   "field": "explanation",
+   "new": "Pravda, Mekyho mama pochádzala z Anglicka, takže doma počúval angličtinu odmalička. Aj preto neskôr nahrával piesne a albumy po anglicky."
+  },
+  {
+   "id": "f37503f3-a69f-441b-8460-84c2e8e48a27",
+   "field": "explanation",
+   "new": "Rohovka musí byť dokonale priehľadná, preto v nej nie sú cievy. Kyslík berie priamo zo vzduchu a zo sĺz, výživu z tekutiny vnútri oka."
+  },
+  {
+   "id": "73115346-f57f-49e3-9bfc-3adf7b0a05b6",
+   "field": "explanation",
+   "new": "Má ich rovnako veľa ako človek alebo myš. Každý jej krčný stavec však meria okolo 25 centimetrov."
+  },
+  {
+   "id": "519ecacb-b1d7-4905-b986-d85bfc397843",
+   "field": "explanation",
+   "new": "Logika by kázala 45, ale tenis počíta 15, 30, 40. Podľa jednej teórie sa pôvodných štyridsaťpäť časom skrátilo na štyridsať, lebo sa to ľahšie vyslovuje."
+  }
+ ],
+ "no_change": [
+  {
+   "id": "6a696eea-8932-4d12-a69d-66c942f8295c",
+   "reason": "short answer 'ovčie' agrees with 'mlieko' in the question; natural spoken answer"
+  },
+  {
+   "id": "3a1c95f1-c3fa-4182-ae06-2fe936c9edae",
+   "reason": "place name in the nominative is the natural short answer"
+  },
+  {
+   "id": "047c4147-2d4a-4641-a4bd-7ef95a7a8197",
+   "reason": "noun in the nominative is the natural short answer"
+  }
+ ]
+}

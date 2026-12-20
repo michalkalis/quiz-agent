@@ -69,3 +69,19 @@ Resume: rerun the same commands; finished files are skipped.
 - 13:16 round 3 done, new week at 10 %, generation closed. Approved after it: pokemon sk 66, cs 67 (now live in all four
   languages); uk hunger-games 61 (live), uk christmas 59 and uk dune 55 (still hidden, one and five rows short).
   uk shows 7 extra categories, sk and cs 11.
+
+## Fun of the questions (12-18 to 12-20)
+- Founder 12-18 after playing: the new questions were not fun (random facts, hard to answer). Found: plain one-sentence
+  form in 99 % of rows, about 15 % easy, narrow themes, "less obvious facts" rule in the top-up rounds. Founder: keep the
+  questions plain, the facts themselves are the problem, most questions should be easy (about 50 %).
+- Wave `fun1` (sk, 16 broad themes x 4, fact-choice rule in `themes-fun1.json`): 64 generated, 45 kept, 20 approved at
+  import. Held: 14 language gate (mostly wording of the explanation), 6 fact-check confidence under 0.90, 5 real errors.
+  Founder 12-20 on the 45: "otazky su fajnove". The rule is the confirmed pattern.
+- `regate_lang.sh` + `fixes-fun1-language.json`: wording fixes for the 14 language-held rows, 8 more approved (28 of 45).
+- December paid fact-check cap (12 USD) was reached on 12-18; paid spot checks are skipped until January.
+- `judge.py` (independent Opus fun check against the confirmed rule) over the 1,527 approved rows of the 12-17 waves:
+  good 654, ok 597, weak 276 (fans_only 121, record_trivia 81, too_hard 30, foreign_detail 23, obscure 19, dull 2).
+- `fun_hold.py --execute`: 173 weak rows moved to pending_review (approval_revoked kind `fun_hold`, ids in
+  `judge/held-ids.json`; undo by setting them back to approved). 103 weak rows stay approved because holding them would
+  take an extra category under 60 in that language. Category lists unchanged (uk 7, sk 11, cs 11, en 11).
+- Next: replace the remaining weak rows with questions made under the confirmed rule; build the rule into the generator.

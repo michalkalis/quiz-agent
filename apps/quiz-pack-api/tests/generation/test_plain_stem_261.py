@@ -101,7 +101,10 @@ def test_default_on_appends_rule_last_and_off_switch_restores_baseline(
     # The founder made the plain rule the default for all new questions, so
     # an unset env must already carry it. The off-switch must give the
     # pre-#261 prompt to the byte: the only difference the switch may make is
-    # the rule block appended at the very end.
+    # the rule block appended at the very end. The later checked-claims rule
+    # (#238, also on by default) is switched off here so that this test sees
+    # the plain rule alone; test_checked_claims_238 pins the order of the two.
+    monkeypatch.setenv("GEN_CHECKED_CLAIMS", "0")
     monkeypatch.delenv("GEN_PLAIN_STEM", raising=False)
     default, default_version, *_ = _build(gen, **kw)
     monkeypatch.setenv("GEN_PLAIN_STEM", "0")

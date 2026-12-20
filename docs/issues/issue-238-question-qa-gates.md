@@ -152,6 +152,8 @@ Každý krok = vlastné PR podľa `.claude/rules/shared.md`. Nič v prod pred s�
 
 ## Rozhodnutia foundera
 
+- **2026-12-20:** pravidlo overených tvrdení (`GEN_CHECKED_CLAIMS`: vo vysvetlení len to, čím si je generátor rovnako istý ako odpoveďou) zapnuté pre všetky nové otázky vo všetkých jazykoch; vypínač `GEN_CHECKED_CLAIMS=0`. Podklad: porovnanie na 50 témach, 13 z 99 stiahnutých po starom, 6 z 99 s pravidlom (`docs/testing/runs/checked-claims-238-2026-12-18/`). Účinok sa sleduje na bežných dávkach. Founder upozornil: kvalitu otázok z iného pohľadu rieši aj iná session, zmeny v generátore zlaďovať.
+- **2026-12-20:** chyba len vo vysvetlení už nemá stiahnuť celú otázku: spornú vetu vyhodiť alebo prepísať a skontrolovať znova; chyba v otázke alebo odpovedi stiahne otázku ako doteraz. Týka sa aj budúcej opravy 746 stiahnutých otázok.
 - 2026-12-04: F6 + brány pre nové otázky áno, ale len s mesačným stropom: „OpenAI ostáva, pracujme s tým, čo funguje. Mesačný limit 10 USD. Hráči zatiaľ nie sú, veľa nových otázok netreba.“ Platí len pre nové otázky; existujúci fond sa neprekontroluje (dry run 557 otázok ostáva neschválený).
 - 2026-12-03: fact-check runs on OpenAI; founder caps further spend at 2 USD (replaces the 50 USD stage-1 budget); the dry run on 557 questions (17–24 USD) is therefore NOT approved.
 - 2026-11-18: Max API kredit (do 11-06) vypršal: etapa 1 (~50 $) je skutočná útrata, pred behom treba founderov súhlas (útrata nad ~3–4 $ sa schvaľuje vopred). Zaradené po vydaní 1.3.

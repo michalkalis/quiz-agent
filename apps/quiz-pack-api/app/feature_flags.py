@@ -398,10 +398,11 @@ def gen_checked_claims() -> bool:
     figures, nothing added when writing in another language. Why: the
     2026-12 subscription fact-check pulled 746 of 4,207 approved questions,
     550 of them for a claim in the explanation while the answer was right.
-    OFF until the founder approves the comparison run (``GEN_CHECKED_CLAIMS=1``);
-    off is byte-identical to before.
+    ON by default for all new questions (founder 2026-12-20, after the
+    comparison run: 13 of 99 pulled without the rule, 6 of 99 with it);
+    ``GEN_CHECKED_CLAIMS=0`` is the off-switch, byte-identical to before.
     """
-    return _truthy(os.getenv("GEN_CHECKED_CLAIMS"))
+    return _default_on(os.getenv("GEN_CHECKED_CLAIMS"))
 
 
 def best_of_n() -> bool:

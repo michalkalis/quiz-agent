@@ -19,6 +19,7 @@ from app import audience, kids_check, topic_check
 from app.api.v1.orders import CreateOrderRequest, TopicCheckRequest
 from app.generation import advanced_generator
 from app.generation.advanced_generator import (
+    _CHECKED_CLAIMS_SECTION,
     _PLAIN_STEM_SECTION,
     KIDS_PROMPT_VERSION,
     AdvancedQuestionGenerator,
@@ -132,8 +133,9 @@ def test_adult_prompt_is_unchanged(gen, monkeypatch) -> None:
     )
     assert version == "direct_v1"
     # #261: adult prompts carry the plain-question rule (on by default) after
-    # the direct prompt; kids prompts never do.
-    assert plain == adults == direct + _PLAIN_STEM_SECTION
+    # the direct prompt; kids prompts never do. #238: the checked-claims rule
+    # (on by default) closes every prompt.
+    assert plain == adults == direct + _PLAIN_STEM_SECTION + _CHECKED_CLAIMS_SECTION
     assert "broad international adult audience" in plain
     assert "a non-native-English adult player" in plain
 

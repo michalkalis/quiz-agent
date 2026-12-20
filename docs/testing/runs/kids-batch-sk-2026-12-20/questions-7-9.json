@@ -1,0 +1,1290 @@
+[
+ {
+  "id": "4d73ea41-e981-5dd5-951e-281116b9867a",
+  "question": "Ako vyzerá plast, keď ho v továrni sypú do strojov na výrobu kociek LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Do strojov, ktoré vyrábajú kúsky LEGO, sa sypú drobné farebné zrnká plastu.",
+  "source": "generated",
+  "source_url": "https://www.lego.com/en-ch/service/help-topics/article/lego-bricks-in-the-making",
+  "source_excerpt": "Tiny colorful grains of plastic are poured into special molding machines that are shaped like the pieces you build with.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b01",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Ako drobné farebné zrnká",
+  "alternative_answers": [
+   "Zrnká",
+   "Ako zrnká",
+   "Farebné zrnká",
+   "Zrniečka",
+   "Granule"
+  ]
+ },
+ {
+  "id": "44aee10a-edfc-55d0-b824-5cd0c29455e7",
+  "question": "Ako dlho trvá, kým forma v továrni LEGO vychladne a hotový kúsok z nej vypadne?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Formy sa ochladia a hotové kúsky z nich vypadnú asi za 10 sekúnd.",
+  "source": "generated",
+  "source_url": "https://www.lego.com/en-ch/service/help-topics/article/lego-bricks-in-the-making",
+  "source_excerpt": "The molds are then cooled and the pieces are ejected, which only takes about 10 seconds.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b02",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Asi 10 sekúnd",
+   "b": "Asi hodinu",
+   "c": "Asi deň"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "675d7986-8260-5fd9-a261-03aec8ff4384",
+  "question": "Ktoré stroje v továrni LEGO pridávajú postavičkám tváre?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Tváre a iné obrázky na kúsky LEGO pridávajú obrovské tlačiarne.",
+  "source": "generated",
+  "source_url": "https://www.lego.com/en-ch/service/help-topics/article/lego-bricks-in-the-making",
+  "source_excerpt": "Giant printers add faces, symbols and other designs, while machines snap together minifigure legs",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Obrovské tlačiarne",
+  "alternative_answers": [
+   "Tlačiarne",
+   "Tlačiareň",
+   "Veľké tlačiarne"
+  ]
+ },
+ {
+  "id": "b666046a-77c6-5a87-b92e-eb1533d875b7",
+  "question": "Koľkokrát je kocka Duplo dlhšia, širšia aj vyššia než obyčajná kocka LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Kocky Duplo sú dvakrát dlhšie, širšie aj vyššie ako obyčajné kocky LEGO.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "whose lengths measure twice the width, height, and depth of standard Lego blocks",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b04",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Dvakrát",
+  "alternative_answers": [
+   "2-krát",
+   "Dva razy",
+   "Dvojnásobne"
+  ]
+ },
+ {
+  "id": "7003d11f-aee5-5d59-9abf-788f89cd05cb",
+  "question": "Čo privezie hosťom jedlo v reštaurácii v dánskom LEGO House?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Jedlo tam hosťom privážajú roboty po pohyblivom páse.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_House_(Billund)",
+  "source_excerpt": "The meals are then delivered by robots on a conveyor belt.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Roboty",
+  "alternative_answers": [
+   "Roboti",
+   "Robot",
+   "Robotíci"
+  ]
+ },
+ {
+  "id": "6461b34a-bfff-549c-8c4d-efd63d6778ad",
+  "question": "Čo je postavené z kociek LEGO uprostred budovy LEGO House?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Uprostred LEGO House stojí Strom tvorivosti, obrovský model z kociek LEGO.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_House_(Billund)",
+  "source_excerpt": "At more than 15 metres tall, the Tree of Creativity is a huge Lego model located in the centre of Lego House.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b06",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Obrovský strom",
+   "b": "Obrovský drak",
+   "c": "Obrovská raketa",
+   "d": "Obrovský hrad"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "346a94d3-d38b-5493-b375-8a87545b2a7c",
+  "question": "Čo najradšej stavia astronaut Benny vo filme LEGO príbeh?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Benny je majster staviteľ, ktorý je posadnutý stavaním vesmírnych lodí.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/The_Lego_Movie",
+  "source_excerpt": "Charlie Day as Benny, a \"1980-something space guy\" Master Builder who is obsessed with building spaceships.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b07",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Vesmírne lode",
+   "b": "Hrady",
+   "c": "Mosty",
+   "d": "Pirátske lode"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "4f4f7d4b-fd94-5c8e-b868-118efee33f95",
+  "question": "Čo je v skutočnosti tajomný Kragle z filmu LEGO príbeh?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Tajomný Kragle je obyčajná tuba lepidla Krazy Glue.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/The_Lego_Movie",
+  "source_excerpt": "the Kragle—a tube of Krazy Glue",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Tuba lepidla",
+  "alternative_answers": [
+   "Lepidlo",
+   "Superlepidlo",
+   "Tuba so superlepidlom"
+  ]
+ },
+ {
+  "id": "be941aa2-b8ac-5bef-9ca9-72fe627ddf75",
+  "question": "Unikitty z filmu LEGO príbeh je napoly mačka. A napoly čo?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Unikitty je kríženec jednorožca a mačky.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/The_Lego_Movie",
+  "source_excerpt": "Princess Unikitty, a unicorn-cat hybrid Master Builder",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b09",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Jednorožec",
+  "alternative_answers": [
+   "Napoly jednorožec",
+   "Jednorožca"
+  ]
+ },
+ {
+  "id": "40c32b4f-3700-53a9-bb70-baebfae657b1",
+  "question": "Koľko centimetrov meria bežná postavička LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Bežná postavička LEGO je vysoká 4 centimetre.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "The height of a typical minifigure is 4 centimetres (1.6 in).",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "4",
+  "alternative_answers": [
+   "Štyri",
+   "Asi 4",
+   "4 centimetre",
+   "Štyri centimetre"
+  ]
+ },
+ {
+  "id": "59a1e423-f57d-55f1-b993-8e91d28d7706",
+  "question": "Prvé postavičky LEGO mali oči ako dve čierne bodky. Čo ešte mali na tvári?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Prvé postavičky dostali jednoduchú tvár: dve čierne bodky ako oči a čierny úsmev.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "a simple facial expression, rendered as two solid black dots for eyes and a smile painted in solid black",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b11",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Úsmev",
+  "alternative_answers": [
+   "Čierny úsmev",
+   "Usmiate ústa"
+  ]
+ },
+ {
+  "id": "62180b9c-4061-597e-818b-1ac1dd011e8e",
+  "question": "Tri postavičky LEGO obiehajú vo vesmírnej sonde okolo obrovskej planéty. Okolo ktorej?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "hard",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Sonda Juno obieha okolo Jupitera a nesie na palube tri postavičky LEGO.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "NASA's Juno spacecraft which entered orbit around the planet Jupiter in 2016 carries three specially commissioned minifigures",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b12",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Okolo Jupitera",
+   "b": "Okolo Marsu",
+   "c": "Okolo Venuše",
+   "d": "Okolo Merkúra"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "53e0092e-d0a2-55b1-a960-4c4298decda5",
+  "question": "Ako sa volá mestečko, kde žijú kamarátky zo súprav LEGO Friends?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Súpravy LEGO Friends sa odohrávajú vo vymyslenom mestečku Heartlake City.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Friends",
+  "source_excerpt": "Lego Friends is set in the fictional town of Heartlake City, where sets depict scenes from the character's day-to-day lives.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b13"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b13",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Heartlake City",
+  "alternative_answers": [
+   "Heartlake"
+  ]
+ },
+ {
+  "id": "b650d57a-5ac8-50de-85f6-bcd573b95fa4",
+  "question": "Ako sa volá múdry učiteľ nindžov v LEGO Ninjago?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Majster Wu je múdry sensei, ktorý učí nindžov.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Ninjago",
+  "source_excerpt": "Master Wu – The Master of Creation, wise sensei of the Ninja",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b14",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Sensei Wu",
+  "alternative_answers": [
+   "Majster Wu",
+   "Master Wu",
+   "Wu"
+  ]
+ },
+ {
+  "id": "023ae78b-d7e3-56d1-ad28-71f371f14c45",
+  "question": "Čo môžu deti v Legolande získať, keď prejdú dopravnou školou?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "V dopravnej škole v Legolande si deti hrou získajú svoj prvý vodičský preukaz.",
+  "source": "generated",
+  "source_url": "https://www.legoland.dk/en/tickets-passes/extras/driver-s-license",
+  "source_excerpt": "Let the children play their way to their very first Driver's License at the Traffic School",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b15"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b15",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Vodičský preukaz",
+  "alternative_answers": [
+   "Vodičák",
+   "Preukaz",
+   "Prvý vodičský preukaz"
+  ]
+ },
+ {
+  "id": "87df3816-dbe0-59b6-a642-572eac41f727",
+  "question": "Ako sa volá časť Legolandu, kde je z kociek postavený celý svet v malom?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Miniland je srdce Legolandu, kde uvidíš celý svet v malom.",
+  "source": "generated",
+  "source_url": "https://legoland.dk/en/explore/the-park/areas/miniland",
+  "source_excerpt": "Miniland is the heart of LEGOLAND®. Here, you can experience the whole world in miniature",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b16",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Miniland",
+  "alternative_answers": []
+ },
+ {
+  "id": "3b0099e7-bb22-5d4a-a871-3051d81b4f8c",
+  "question": "V ktorom dánskom meste otvorili úplne prvý Legoland?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Prvý Legoland otvorili v Billunde, hneď pri sídle firmy LEGO.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Legoland",
+  "source_excerpt": "Legoland Billund, Lego's original park, opened in 1968 in Billund, Denmark, outside its headquarters.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "lego-b17"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-b17",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "V Billunde",
+  "alternative_answers": [
+   "Billund",
+   "Billunde"
+  ]
+ },
+ {
+  "id": "e13684ec-d990-56a2-96a0-e706254dabeb",
+  "question": "Ako sa volá zelený tvor, ktorý sa potichu prikradne a potom vybuchne?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Creeper sa potichu priblíži, zasyčí a vybuchne, ak ostaneš blízko neho.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Creeper",
+  "source_excerpt": "A creeper is a common hostile mob that quietly approaches a player, hisses, and explodes if the player remains near.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b01",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Creeper",
+  "alternative_answers": [
+   "kríper",
+   "creepera"
+  ]
+ },
+ {
+  "id": "d0b7692a-2493-5c01-a57b-05480f7b0d71",
+  "question": "Aký tmavý blok vznikne, keď voda zaleje stojacu lávu?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Obsidián vzniká, keď voda natečie na zdrojový blok lávy.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Obsidian",
+  "source_excerpt": "It is created when water flows over a lava source, or as part of structures.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Obsidián",
+  "alternative_answers": [
+   "obsidian"
+  ]
+ },
+ {
+  "id": "309f8cb0-0f27-5b68-967f-d0964a4b662e",
+  "question": "Kde žije v Minecrafte veľký lietajúci drak?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Ender drak sa objavuje na hlavnom ostrove v Ende.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Ender_Dragon",
+  "source_excerpt": "The ender dragon is a flying hostile boss mob that spawns on the central island of the End",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b03",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "V Netheri",
+   "b": "V Ende",
+   "c": "V obyčajnom svete"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "5c271c0f-2f74-556f-8f87-265e767193d1",
+  "question": "Aký krompáč potrebuješ aspoň, aby si vykopal diamantovú rudu?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Diamantovú rudu vykopeš len železným alebo ešte lepším krompáčom.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Diamond_Ore",
+  "source_excerpt": "An iron pickaxe or better is required to mine this block",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Drevený",
+   "b": "Kamenný",
+   "c": "Železný",
+   "d": "Zlatý"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "31a733b2-238e-5d48-b598-958568b601e3",
+  "question": "Koľko políčok má mriežka na výrobu vecí na pracovnom stole?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Pracovný stôl otvorí mriežku tri krát tri, teda deväť políčok.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Crafting_Table",
+  "source_excerpt": "Pressing use on a crafting table opens the 3×3 crafting grid",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Deväť",
+  "alternative_answers": [
+   "9",
+   "tri krát tri"
+  ]
+ },
+ {
+  "id": "7bfae4dc-ceb4-5dcc-9f22-2874226b2f89",
+  "question": "Čo potrebuješ okrem paličky na výrobu fakle?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Uhlie sa v Minecrafte používa hlavne na výrobu fakieľ.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Coal",
+  "source_excerpt": "It is primarily used for crafting torches and campfires, in addition to being used as fuel.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b06",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Uhlie",
+  "alternative_answers": [
+   "drevené uhlie",
+   "uhlík"
+  ]
+ },
+ {
+  "id": "4992f8a5-79be-5acd-8fff-efd7979d0a54",
+  "question": "Čo musí ostrihaná ovca zjesť, aby jej znova narástla vlna?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Bez trávy ostrihanej ovci vlna znova nenarastie.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Sheep",
+  "source_excerpt": "Therefore, if no grass is available, a sheep cannot regrow its wool after being sheared.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b07",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Trávu",
+  "alternative_answers": [
+   "tráva",
+   "trávu alebo papraď"
+  ]
+ },
+ {
+  "id": "fe1c4389-737b-546e-aca7-71553911068b",
+  "question": "Čím Endermana nahneváš, aj keď mu nič neurobíš?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Enderman sa nahnevá na hráča, ktorý sa mu pozrie priamo do tváre.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Enderman",
+  "source_excerpt": "It becomes hostile to players that damage it or look directly at its face, using its arms to attack.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Pohľadom do tváre",
+  "alternative_answers": [
+   "pozrieš sa mu do očí",
+   "pozrieš sa naňho",
+   "pohľadom",
+   "pozrieš sa mu do tváre"
+  ]
+ },
+ {
+  "id": "26faf007-e6cc-5015-a7b4-67b76567a49f",
+  "question": "Čo sa stane, keď hodíš ender perlu?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Ender perla ťa po hodení prenesie na miesto, kde dopadne.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Ender_Pearl",
+  "source_excerpt": "An ender pearl is an item that can be thrown to teleport to where it lands",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b09",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Premiestniš sa tam, kam dopadne",
+  "alternative_answers": [
+   "teleportuješ sa",
+   "teleportuje ťa",
+   "prenesie ťa tam, kam dopadne"
+  ]
+ },
+ {
+  "id": "f0361b1c-71f9-594e-907e-47ea82fa5c64",
+  "question": "Z akého kovu musíš mať brnenie, aby ťa piglini nechali na pokoji?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Piglini sú pokojní, ak má hráč na sebe aspoň jeden kus zlatého brnenia.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Piglin",
+  "source_excerpt": "Adult piglins are neutral if the player is wearing at least one piece of golden armor.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zo zlata",
+  "alternative_answers": [
+   "zlato",
+   "zlaté",
+   "zlaté brnenie"
+  ]
+ },
+ {
+  "id": "971b2383-0ea0-5f64-be61-65a693739f1c",
+  "question": "Čo sa stane, keď si chceš ľahnúť do postele v Netheri?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Keď sa pokúsiš spať v posteli v Netheri, posteľ vybuchne.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Bed",
+  "source_excerpt": "Attempting to sleep in a bed in the Nether, the End, and custom dimensions in which they are disabled causes it to explode",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b11",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Posteľ vybuchne",
+  "alternative_answers": [
+   "vybuchne",
+   "výbuch"
+  ]
+ },
+ {
+  "id": "0c2a7e71-6e3a-5546-94fc-af1965766785",
+  "question": "Čo ti niekedy ráno po zobudení prinesie skrotená mačka?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Skrotená mačka ti po nočnom spánku často dá darček.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Cat",
+  "source_excerpt": "There is a 70% chance for a tamed cat to give the player a gift after they wake up, but only if the player sleeps at night;",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Darček",
+  "alternative_answers": [
+   "dar",
+   "nejakú vec",
+   "prekvapenie"
+  ]
+ },
+ {
+  "id": "043f76ee-d9e1-56df-98e3-7d48c7c0f68c",
+  "question": "Akú sladkosť okrem bambusu si panda v Minecrafte rada zje?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Dospelé pandy si hľadajú na jedenie bambus a tortu.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Panda",
+  "source_excerpt": "Adult pandas seek out bamboo and cake to eat.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b13"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b13",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Tortu",
+  "alternative_answers": [
+   "torta",
+   "koláč"
+  ]
+ },
+ {
+  "id": "bfc95dfd-9068-589c-b6d9-5b382e64f364",
+  "question": "Čo urobí lama, keď ju niekto napadne?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Keď lamu niekto napadne, bráni sa pľuvaním.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Llama",
+  "source_excerpt": "If attacked, it will retaliate using its spit.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b14",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Napľuje naňho",
+  "alternative_answers": [
+   "pľuje",
+   "opľuje ho",
+   "napľuje"
+  ]
+ },
+ {
+  "id": "65afbb8f-be46-5b97-b4ab-df4b828fe5a6",
+  "question": "Z čoho vyrobíš v Minecrafte papier?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Z cukrovej trstiny sa vyrába cukor aj papier.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Sugar_Cane",
+  "source_excerpt": "Sugar cane can be crafted into sugar and paper.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b15"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b15",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Z bambusu",
+   "b": "Z cukrovej trstiny",
+   "c": "Z lístia"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "7fea67a8-3ec2-57ce-96ab-2c50cae270f8",
+  "question": "Ktorá plodina sa v Minecrafte používa na výrobu chleba?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Z pšenice sa dá vyrobiť chlieb.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Wheat",
+  "source_excerpt": "Wheat can be used to craft bread.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b16",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Pšenica",
+   "b": "Mrkva",
+   "c": "Zemiak"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "47226b95-4a0b-5bd2-bbd6-e57aaa05ea0d",
+  "question": "Ktorý tvor sa v Netheri pokojne prechádza po láve?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Strider vie chodiť po láve a môžeš ho aj osedlať.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Strider",
+  "source_excerpt": "It can walk on lava and be saddled by the player, being directed via a warped fungus on a stick.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b17"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b17",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Piglin",
+   "b": "Strider",
+   "c": "Ghast"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "b179d082-712d-5357-8fdf-67764c3677f1",
+  "question": "Ako sa volá bradatá postavička v tyrkysovom tričku, za ktorú v Minecrafte často hráš?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Steva spoznáš podľa brady a tyrkysového trička.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Steve",
+  "source_excerpt": "Apart from the beard, Steve's signature features are a cyan shirt with noticeable cuffs, untucked on the left-hand side.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b18"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b18",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Steve",
+  "alternative_answers": [
+   "Stív",
+   "Stiv"
+  ]
+ },
+ {
+  "id": "e1cf408c-411f-568a-b6f2-12ccf7937c16",
+  "question": "Kam sa korytnačka v Minecrafte vždy vráti, keď ide naklásť vajíčka?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "hard",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Korytnačka sa vracia klásť vajíčka domov, na miesto, kde sa prvýkrát objavila.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Turtle",
+  "source_excerpt": "The turtle then travels back to its home position, which is where it first spawned.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "mc-b19"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "mc-b19",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Tam, kde sa objavila",
+  "alternative_answers": [
+   "domov",
+   "na svoju pláž",
+   "tam, kde sa vyliahla",
+   "tam, kde sa narodila",
+   "na miesto, kde sa objavila"
+  ]
+ }
+]

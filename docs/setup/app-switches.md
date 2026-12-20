@@ -24,6 +24,10 @@ Bez zmeny cez endpoint platí hodnota z env / Fly secretu (`MIN_APP_VERSION_*`, 
 - Údržbu poznajú len buildy, ktoré ju už majú (od verzie po 1.1). Staršie (1.1) uvidia len oznam, preto pri údržbe zapni aj `notice_*`.
 - Údržba ide cez tento server. Keď server úplne spadne, appka, ktorá sa práve spúšťa, údržbu nezistí a ukáže bežnú chybu; zapni ju preto **pred** plánovaným odstavením.
 
+Bez kľúča na počítači: workflow `app-switches` (`gh workflow run app-switches.yml -f set='{"family_mode_enabled_app_store": true}' -f apply=true`; bez `apply` len ukáže stav a čo by poslal).
+
+Sekcia „S deťmi“: `family_mode_enabled` (beta), `family_mode_enabled_app_store` (hráči z App Store, nerozlišuje verziu appky), `family_mode_hidden_storefronts` (zoznam krajín obchodu, kde je skrytá).
+
 Admin kľúč je v GitHub secrete `QUIZ_AGENT_ADMIN_API_KEY` (na laptope v `.env` ako `ADMIN_API_KEY` alebo cez `fly secrets`, ak ho máš).
 
 ```bash

@@ -518,9 +518,7 @@ async def test_no_max_build_keeps_every_build_from_the_minimum_on(
     assert await voice_only.applies(tracker) is True
 
 
-async def test_own_free_voice_allowance_only_on_the_model(
-    misc_client, db_sessionmaker
-):
+async def test_own_free_voice_allowance_only_on_the_model(misc_client, db_sessionmaker):
     """Beta players get 100 free voice answers; a build-100 request on the same
     account is not on the model and keeps the general 30. The number reported
     equals the number the gate enforces."""
@@ -533,9 +531,7 @@ async def test_own_free_voice_allowance_only_on_the_model(
     await _seed(db_sessionmaker, questions=10, voice=40)
 
     beta = (
-        await misc_client.get(
-            "/api/v1/usage/me", headers={"X-App-Version": "1.5 (99)"}
-        )
+        await misc_client.get("/api/v1/usage/me", headers={"X-App-Version": "1.5 (99)"})
     ).json()
     store = (
         await misc_client.get(

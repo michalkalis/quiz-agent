@@ -4,9 +4,11 @@
 **Status:** 2026-12-20: **1.4 (build 100) je v App Store od 2026-12-19.** Web trubbo.app je na 1.4, verzia v kóde je 1.5. Sekcia „S deťmi“ je od 12-20 zapnutá aj hráčom z App Store (`family_mode_enabled_app_store`): sk, cs aj en majú aspoň 30 schválených otázok na každú zo šiestich tém (behy `docs/testing/runs/kids-*-2026-12-20/`). Prepínače sa menia cez workflow `app-switches`.
 
 **Ostáva:**
-- Čaká na foundera: príspevky a video na siete (PR #1281 — príspevky a video k vydaniu 1.4), nový limit len na hlas v bete (vysvetlené na stránke).
+- Čaká na foundera: schválenie prerobených príspevkov na siete.
 - Udalosť „Hra spolu na sviatky“ sa nerobí (founder 2026-12-21: „ani jedno neni dobre, radsej nedavat asi“); PR #1286 (udalosť do obchodu, návrh) zatvorený, Applu nič neodišlo.
-- **1.5 ide hneď do App Store (founder 2026-12-21: „Hneď do App Store, bez mojej skúšky“).** Obsah: nová inštalácia začína s hlasom a hrou na čas. Texty „Čo je nové“ a poznámky pre kontrolórov sú prepísané na 1.5 (hlas zapnutý po inštalácii, „S deťmi“ ako rodinné nastavenie, nie kategória pre deti).
+- **1.5 (build 101) je podaná na kontrolu Applu 2026-12-21** (founder: „Hneď do App Store, bez mojej skúšky“), vydá sa sama po schválení. Obsah: nová inštalácia začína s hlasom a hrou na čas. „Čo je nové“ a poznámky pre kontrolórov sú na 1.5 (hlas zapnutý po inštalácii, „S deťmi“ ako rodinné nastavenie).
+- **Limit len na hlas je od 2026-12-21 zapnutý iba pre betu** (buildy 97 až 99, 100 hlasových odpovedí zadarmo; prepínače `voice_only_limit`, `voice_only_min_build` 97, `voice_only_max_build` 99, `voice_only_free_voice_answers` 100). Buildy z App Store (100, 101) ostávajú na starých pravidlách. `room_partial_pack_min_build` ostal vypnutý (týkal by sa aj App Store). Nový beta build bude mať číslo nad 99: vtedy posunúť okno.
+- Príspevky na siete prerobené 12-21 (o čom Trubbo je, nie čo sa zmenilo), čakajú na schválenie foundera (PR #1281 — príspevky a video k vydaniu 1.4).
 - Sedem dní po vydaní sledovať pády, recenzie a nákupy; minimálnu verziu nezvyšovať.
 - Ukážkové video do obchodu ide s ďalšou verziou. Vlastné stránky produktu: obrázky rebríčka a denného kvízu prefotiť z nového vzhľadu.
 - Detské otázky: zadržané (sk 39, cs 36, en 16) čakajú na opravu znenia; slabšie schválené sú vypísané v behoch.

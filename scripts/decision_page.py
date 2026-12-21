@@ -36,7 +36,7 @@ Spec (every text field accepts markdown; only `title` and `questions` are requir
           "title": "Karta na domovskej obrazovke",
           "desc": "one line of consequence",
           "image": "path/to/screenshot.png",         # embedded into the page
-          "video": "path/to/clip.mp4",               # played from disk, not embedded
+          "video": "path/to/clip.mp4",               # copied next to the page (<page>-media/), not embedded
           "html": "<div>inline mockup</div>",        # rendered in an isolated frame
           "height": 420,                             # frame height for `html`
           "recommended": true
@@ -56,10 +56,12 @@ import json
 import mimetypes
 import os
 import re
+import shutil
 import subprocess
 import sys
 import unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 import markdown
 from page_comments import COMMENTS_CSS, COMMENTS_JS
@@ -262,7 +264,7 @@ def default_out_dir() -> Path:
     return Path(common).parent / "docs" / "artifacts" / "decisions"
 
 
-def media(opt: dict, base: Path) -> str:
+def media(opt: dict, base: Path, media_dir: Path) -> str:
     if opt.get("image"):
         path = (base / opt["image"]).resolve()
         if not path.exists():
@@ -274,7 +276,16 @@ def media(opt: dict, base: Path) -> str:
         path = (base / opt["video"]).resolve()
         if not path.exists():
             sys.exit(f"Video not found: {path}")
-        return f'<div class="media"><video controls muted preload="metadata" src="{path.as_uri()}"></video></div>'
+        # Safari lets a file:// page read only its own folder: a video elsewhere fails to load
+        # (MEDIA_ERR_SRC_NOT_SUPPORTED) while Chrome plays it, so the clip goes next to the page.
+        media_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, media_dir / path.name)
+        src = quote(f"{media_dir.name}/{path.name}")
+        mime = mimetypes.guess_type(path.name)[0] or "video/mp4"
+        return (
+            f'<div class="media"><video controls muted playsinline preload="metadata">'
+            f'<source src="{src}" type="{mime}"></video></div>'
+        )
     if opt.get("html"):
         doc = html.escape(opt["html"], quote=True)
         return (
@@ -284,7 +295,7 @@ def media(opt: dict, base: Path) -> str:
     return ""
 
 
-def question(index: int, q: dict, base: Path) -> str:
+def question(index: int, q: dict, base: Path, media_dir: Path) -> str:
     kind = "checkbox" if q.get("multi") else "radio"
     opts = []
     for i, opt in enumerate(q["options"]):
@@ -294,7 +305,7 @@ def question(index: int, q: dict, base: Path) -> str:
             f'<label class="opt" data-cm-label="{index}{letter}: {html.escape(opt["title"])}"><input type="{kind}" name="q:{html.escape(q["id"])}" value="{letter}">'
             f'<span class="head"><span class="letter">{letter}</span>'
             f'<span class="t">{html.escape(opt["title"])}</span>{rec}</span>'
-            f'<div class="d">{md(opt.get("desc", ""))}</div>{media(opt, base)}</label>'
+            f'<div class="d">{md(opt.get("desc", ""))}</div>{media(opt, base, media_dir)}</label>'
         )
     hint = (
         '<div class="hint">Môžeš vybrať viac možností.</div>' if q.get("multi") else ""
@@ -342,6 +353,7 @@ def main() -> None:
     slug = slugify(spec["title"])
     out = args.out or default_out_dir() / f"{session}-{slug}.html"
     base = args.spec.resolve().parent
+    media_dir = out.parent / f"{out.stem}-media"
     data = {
         "session": session,
         "slug": slug,
@@ -368,7 +380,7 @@ def main() -> None:
         + box("Ako to funguje", spec.get("how", []))
         + box("Na čo si dať pozor", spec.get("risks", [])),
         questions="\n".join(
-            question(i, q, base) for i, q in enumerate(spec["questions"], 1)
+            question(i, q, base, media_dir) for i, q in enumerate(spec["questions"], 1)
         ),
         data=json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
         js=JS,

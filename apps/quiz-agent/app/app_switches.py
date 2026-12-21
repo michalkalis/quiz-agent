@@ -73,6 +73,7 @@ BOOL_KEYS = (
 BUILD_KEYS = (
     "daily_challenge_beta_min_build",
     "voice_only_min_build",
+    "voice_only_max_build",
     "room_partial_pack_min_build",
     "room_kids_min_build",
 )
@@ -85,6 +86,9 @@ LIST_KEYS = ("family_mode_hidden_storefronts",)
 INT_KEYS = {
     "free_monthly_questions": 1,
     "free_monthly_voice_answers": 0,
+    # #256: the free voice allowance on the voice-only model only (null =
+    # ``free_monthly_voice_answers``); reset it to go back to null.
+    "voice_only_free_voice_answers": 0,
     "plus_monthly_questions": 1,
     "plus_monthly_voice_answers": 1,
 }
@@ -198,6 +202,10 @@ def env_values(settings: Settings) -> dict[str, Any]:
         # ``voice_only_min_build``; off (and no build) until switched on.
         "voice_only_limit": False,
         "voice_only_min_build": None,
+        # Highest build on that model (null = no upper bound): holds it to
+        # the TestFlight beta while App Store builds are numbered above it.
+        "voice_only_max_build": None,
+        "voice_only_free_voice_answers": None,
         # Beta shadow comparison of OpenAI and Scribe (2026-12-10); DB-only
         # kill switch, off until switched on (env STT_SHADOW_ENABLED too).
         "stt_shadow_enabled": False,

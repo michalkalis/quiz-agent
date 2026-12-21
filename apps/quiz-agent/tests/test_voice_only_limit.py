@@ -493,3 +493,70 @@ async def test_availability_probe_is_not_quota_bounded_on_a_new_build(
 
     assert old.json()["limited_by"] == "quota"
     assert (new.json()["available"], new.json()["limited_by"]) == (50, None)
+
+
+# ── (g) beta window: max build and own free voice allowance ─────────────────
+
+
+async def test_max_build_holds_the_model_to_the_beta_builds(db_sessionmaker, header):
+    """App Store builds (100, 101) are numbered above the beta (97-99): with
+    ``voice_only_max_build`` 99 they must stay on today's rules."""
+    await _switch_on(db_sessionmaker, min_build="97")
+    await app_switches.write(db_sessionmaker, {"voice_only_max_build": "99"}, [])
+    tracker = UsageTracker(db_sessionmaker)
+    for build, expected in [(97, True), (99, True), (100, False), (101, False)]:
+        header(f"1.5 ({build})")
+        assert await voice_only.applies(tracker) is expected, build
+
+
+async def test_no_max_build_keeps_every_build_from_the_minimum_on(
+    db_sessionmaker, header
+):
+    await _switch_on(db_sessionmaker, min_build="97")
+    tracker = UsageTracker(db_sessionmaker)
+    header("1.5 (500)")
+    assert await voice_only.applies(tracker) is True
+
+
+async def test_own_free_voice_allowance_only_on_the_model(
+    misc_client, db_sessionmaker
+):
+    """Beta players get 100 free voice answers; a build-100 request on the same
+    account is not on the model and keeps the general 30. The number reported
+    equals the number the gate enforces."""
+    await _switch_on(db_sessionmaker, min_build="97")
+    await app_switches.write(
+        db_sessionmaker,
+        {"voice_only_max_build": "99", "voice_only_free_voice_answers": 100},
+        [],
+    )
+    await _seed(db_sessionmaker, questions=10, voice=40)
+
+    beta = (
+        await misc_client.get(
+            "/api/v1/usage/me", headers={"X-App-Version": "1.5 (99)"}
+        )
+    ).json()
+    store = (
+        await misc_client.get(
+            "/api/v1/usage/me", headers={"X-App-Version": "1.5 (100)"}
+        )
+    ).json()
+    assert beta["monthly_voice_limit"] == 100
+    assert "monthly_voice_limit" not in store
+    assert store["voice_answers_limit"] == 30
+
+    tracker = UsageTracker(db_sessionmaker)
+    on_model = await tracker.check_voice_answer(_SUBJECT, "k1", voice_only=True)
+    off_model = await tracker.check_voice_answer(_SUBJECT, "k2", voice_only=False)
+    assert (on_model.allowed, on_model.limit) == (True, 100)
+    assert (off_model.allowed, off_model.limit) == (False, 30)
+
+
+def test_new_switches_are_accepted_and_validated():
+    assert app_switches.encode("voice_only_max_build", "99") == "99"
+    assert app_switches.encode("voice_only_free_voice_answers", 100) == "100"
+    with pytest.raises(ValueError):
+        app_switches.encode("voice_only_max_build", "beta")
+    with pytest.raises(ValueError):
+        app_switches.encode("voice_only_free_voice_answers", "100")

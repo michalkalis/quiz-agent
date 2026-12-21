@@ -4,7 +4,8 @@
 **Status:** 2026-12-20: **1.4 (build 100) je v App Store od 2026-12-19.** Web trubbo.app je na 1.4, verzia v kóde je 1.5. Sekcia „S deťmi“ je od 12-20 zapnutá aj hráčom z App Store (`family_mode_enabled_app_store`): sk, cs aj en majú aspoň 30 schválených otázok na každú zo šiestich tém (behy `docs/testing/runs/kids-*-2026-12-20/`). Prepínače sa menia cez workflow `app-switches`.
 
 **Ostáva:**
-- Čaká na foundera: príspevky a video na siete (PR #1281 — príspevky a video k vydaniu 1.4), nový limit len na hlas v bete (vysvetlené na stránke), rozloženie obrázkov udalosti „Hra spolu na sviatky“ (PR #1286 — udalosť do obchodu, návrh), kedy vydať 1.5.
+- Čaká na foundera: príspevky a video na siete (PR #1281 — príspevky a video k vydaniu 1.4), nový limit len na hlas v bete (vysvetlené na stránke).
+- Udalosť „Hra spolu na sviatky“ sa nerobí (founder 2026-12-21: „ani jedno neni dobre, radsej nedavat asi“); PR #1286 (udalosť do obchodu, návrh) zatvorený, Applu nič neodišlo.
 - **1.5 ide hneď do App Store (founder 2026-12-21: „Hneď do App Store, bez mojej skúšky“).** Obsah: nová inštalácia začína s hlasom a hrou na čas. Texty „Čo je nové“ a poznámky pre kontrolórov sú prepísané na 1.5 (hlas zapnutý po inštalácii, „S deťmi“ ako rodinné nastavenie, nie kategória pre deti).
 - Sedem dní po vydaní sledovať pády, recenzie a nákupy; minimálnu verziu nezvyšovať.
 - Ukážkové video do obchodu ide s ďalšou verziou. Vlastné stránky produktu: obrázky rebríčka a denného kvízu prefotiť z nového vzhľadu.

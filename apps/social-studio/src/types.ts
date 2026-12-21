@@ -60,8 +60,8 @@ export type ReelProps = {
 	hookIndex: number;
 };
 
-/** A window of an App Store screenshot (1320×2868 px, fastlane/screenshots): rows `from` to `to` (default: the bottom), drawn at `scale`, centred, on the slide's bottom edge. */
-export type SlideShot = {src: string; from: number; to?: number; scale: number};
+/** Bands of an App Store screenshot (1320×2868 px, fastlane/screenshots), in screenshot pixels: columns `left` to `right`, the `rows` bands stacked (a band with `pill` is clipped to that x range with round bottom ends), drawn at `scale`. */
+export type SlideShot = {src: string; scale: number; left?: number; right?: number; rows: {from: number; to: number; pill?: [number, number]}[]};
 
 export type CarouselSlideProps = {
 	/** `feature`: a release carousel slide, one line + the real screen below it (#265, version 1.4). */

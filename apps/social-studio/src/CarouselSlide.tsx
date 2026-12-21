@@ -12,7 +12,6 @@ import type {CarouselSlideProps, SlideShot} from './types';
 const PAD = 84;
 /** Store screenshot size and background (same as the Pinned reel), so the window's edges disappear into the slide. */
 const SHOT = {w: 1320, h: 2868, bg: '#E9EAEE'};
-const TOP_FADE = 'linear-gradient(to bottom, transparent 0, #000 72px)';
 
 /** Display text stays on one line and scales down (visual-style rule 16); wraps only below 56 px. */
 const titleSize = (title: string) => {
@@ -21,16 +20,25 @@ const titleSize = (title: string) => {
 	return 72;
 };
 
-/** The real screen, cut out of the App Store screenshot, bleeding off the slide's bottom edge. */
+/**
+ * The real screen, cut out of the App Store screenshot: only the screen's inside (`left`..`right`,
+ * whose background is the slide's own, so no edge shows) and only the bands in `rows`, stacked
+ * without gaps (an empty stretch of a card is left out). A band with `pill` is clipped to that
+ * x range with round bottom ends: the store screenshot cuts the bottom bar off mid-height.
+ */
 const ShotWindow: React.FC<{shot: SlideShot}> = ({shot}) => {
-	const height = ((shot.to ?? SHOT.h) - shot.from) * shot.scale;
+	const {scale: k, left = 0, right = SHOT.w} = shot;
 	return (
-		// The cut runs through the phone's body, a shade off the slide: fade its top edge in so no box line shows.
-		<div style={{position: 'relative', height, margin: `0 -${PAD}px -${PAD}px`, overflow: 'hidden', flexShrink: 0, maskImage: TOP_FADE, WebkitMaskImage: TOP_FADE}}>
-			<Img
-				src={staticFile(shot.src)}
-				style={{position: 'absolute', width: SHOT.w * shot.scale, left: (1080 - SHOT.w * shot.scale) / 2, top: -shot.from * shot.scale}}
-			/>
+		<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+			{shot.rows.map((band) => {
+				const height = (band.to - band.from) * k;
+				const clip = band.pill ? `inset(0 ${(right - band.pill[1]) * k}px 0 ${(band.pill[0] - left) * k}px round 0 0 ${height / 2}px ${height / 2}px)` : undefined;
+				return (
+					<div key={band.from} style={{position: 'relative', width: (right - left) * k, height, overflow: 'hidden', clipPath: clip}}>
+						<Img src={staticFile(shot.src)} style={{position: 'absolute', width: SHOT.w * k, left: -left * k, top: -band.from * k}} />
+					</div>
+				);
+			})}
 		</div>
 	);
 };
@@ -59,11 +67,12 @@ export const CarouselSlide: React.FC<CarouselSlideProps> = ({kind, language, que
 		return (
 			<AbsoluteFill style={{backgroundColor: SHOT.bg, fontFamily: FONT, color: INK, padding: PAD, display: 'flex', flexDirection: 'column'}}>
 				<Brand color={INK} />
-				<div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 20, paddingBottom: 40}}>
+				{/* The heading sits at the same height on every slide; the screen is centred in the space below. */}
+				<div style={{display: 'flex', flexDirection: 'column', gap: 20, marginTop: 56}}>
 					<div style={{fontSize: titleSize(title ?? ''), fontWeight: 800, lineHeight: 1.05, letterSpacing: -1.2}}>{title}</div>
 					{sub ? <div style={{fontSize: 40, fontWeight: 600, lineHeight: 1.25, color: INK2}}>{sub}</div> : null}
 				</div>
-				{shot ? <ShotWindow shot={shot} /> : null}
+				<div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingTop: 40}}>{shot ? <ShotWindow shot={shot} /> : null}</div>
 			</AbsoluteFill>
 		);
 	}

@@ -1,11 +1,11 @@
 {
  "name": "release-1.4",
- "note": "#265 version 1.4 announcement: what Trubbo is (founder 2026-12-21: not what changed). Carousel (cover + 4 slides) and a silent Pinned reel from the App Store screenshots. Render: npm run render -- --release demo/release-1.4.json. Windows are rows of the 1320x2868 store screenshots.",
+ "note": "#265 version 1.4 announcement: what Trubbo is (founder 2026-12-21: not what changed). Carousel (cover + 4 slides) and a silent Pinned reel from the App Store screenshots. Render: npm run render -- --release demo/release-1.4.json. Windows are bands of the 1320x2868 store screenshots (screen inside only, empty stretches of a card left out).",
  "windows": {
-  "listening": {"file": "02-listening.jpg", "from": 2150, "scale": 1.0},
-  "result": {"file": "01-result.jpg", "from": 990, "to": 1890, "scale": 1.0},
-  "together": {"file": "04-together.jpg", "from": 985, "to": 2250, "scale": 0.696},
-  "daily": {"file": "10-dailyresult.png", "from": 2330, "scale": 1.0}
+  "listening": {"file": "02-listening.jpg", "scale": 0.9, "left": 128, "right": 1192, "rows": [{"from": 1040, "to": 1200}, {"from": 2380, "to": 2740}, {"from": 2740, "to": 2867, "pill": [178, 1141]}]},
+  "result": {"file": "01-result.jpg", "scale": 0.9, "left": 128, "right": 1192, "rows": [{"from": 1040, "to": 1680}, {"from": 2560, "to": 2722}]},
+  "together": {"file": "04-together.jpg", "scale": 0.67, "left": 128, "right": 1192, "rows": [{"from": 990, "to": 2262}]},
+  "daily": {"file": "10-dailyresult.png", "scale": 0.9, "left": 128, "right": 1192, "rows": [{"from": 1040, "to": 1560}, {"from": 2520, "to": 2722}]}
  },
  "languages": {
   "sk": {

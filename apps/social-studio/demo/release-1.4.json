@@ -1,42 +1,42 @@
 {
  "name": "release-1.4",
- "note": "#265 version 1.4 announcement: carousel (cover + 4 slides) and a silent Pinned reel from the App Store screenshots. Render: npm run render -- --release demo/release-1.4.json. Windows are rows of the 1320x2868 store screenshots.",
+ "note": "#265 version 1.4 announcement: what Trubbo is (founder 2026-12-21: not what changed). Carousel (cover + 4 slides) and a silent Pinned reel from the App Store screenshots. Render: npm run render -- --release demo/release-1.4.json. Windows are rows of the 1320x2868 store screenshots.",
  "windows": {
-  "home-top": {"file": "03-home.jpg", "from": 688, "to": 1688, "scale": 0.88},
-  "home-start": {"file": "03-home.jpg", "from": 2390, "scale": 1.05},
+  "listening": {"file": "02-listening.jpg", "from": 2150, "scale": 1.0},
+  "result": {"file": "01-result.jpg", "from": 990, "to": 1890, "scale": 1.0},
   "together": {"file": "04-together.jpg", "from": 985, "to": 2250, "scale": 0.696},
-  "result": {"file": "01-result.jpg", "from": 1040, "to": 2740, "scale": 0.52}
+  "daily": {"file": "10-dailyresult.png", "from": 2330, "scale": 1.0}
  },
  "languages": {
   "sk": {
-   "cover": {"title": "Trubbo sa teraz hrá jednoduchšie.", "sub": "Nová verzia je v App Store.", "swipe": "Čo je nové"},
+   "cover": {"title": "Povedz odpoveď nahlas.", "sub": "Trubbo je kvíz, ktorý hráš hlasom.", "swipe": "Ako sa hrá"},
    "slides": [
-    {"title": "Vyber si, ako hráš", "sub": "Hlas, odpočet, kategóriu aj náročnosť nastavíš hneď na úvodnej obrazovke.", "window": "home-top"},
-    {"title": "Potom ťukni na Štart", "sub": "Ak hráš hlasom, stačí povedať „štart“.", "window": "home-start"},
-    {"title": "Hra spolu je hneď vedľa Štartu", "sub": "Každý odpovedá na svojom telefóne, doma s kamarátmi aj na oslave.", "window": "together"},
-    {"title": "Ku každej odpovedi vysvetlenie", "sub": "Pri overených otázkach uvidíš aj zdroj.", "window": "result"}
+    {"title": "Otázku ti prečíta", "sub": "Odpovieš po svojom a Trubbo pochopí, čo myslíš.", "window": "listening"},
+    {"title": "Hneď vieš, či máš pravdu", "sub": "Ku každej odpovedi krátke vysvetlenie a zdroj. Každú otázku pred hrou overíme podľa zdrojov.", "window": "result"},
+    {"title": "Hra spolu", "sub": "Každý odpovedá na svojom telefóne. Kto je na tej istej Wi‑Fi, nájde tvoju hru v Trubbe.", "window": "together"},
+    {"title": "Každý deň nový kvíz", "sub": "Pre všetkých rovnaký, takže vidíš, koľkí to vedeli.", "window": "daily"}
    ],
-   "video": {"line": "Trubbo sa teraz hrá jednoduchšie.", "shots": ["03-home.jpg", "04-together.jpg", "02-listening.jpg", "01-result.jpg"]}
+   "video": {"line": "Povedz odpoveď nahlas.", "shots": ["02-listening.jpg", "01-result.jpg", "04-together.jpg", "09-daily.png"]}
   },
   "cs": {
-   "cover": {"title": "Trubbo se teď hraje snadněji.", "sub": "Nová verze je v App Store.", "swipe": "Co je nového"},
+   "cover": {"title": "Řekni odpověď nahlas.", "sub": "Trubbo je kvíz, který hraješ hlasem.", "swipe": "Jak se hraje"},
    "slides": [
-    {"title": "Vyber si, jak hraješ", "sub": "Hlas, odpočet, kategorii i obtížnost nastavíš hned na úvodní obrazovce.", "window": "home-top"},
-    {"title": "Pak klepni na Start", "sub": "Když hraješ hlasem, stačí říct „start“.", "window": "home-start"},
-    {"title": "Hra spolu je hned vedle Startu", "sub": "Každý odpovídá na svém telefonu, doma s kamarády i na večírku.", "window": "together"},
-    {"title": "Ke každé odpovědi vysvětlení", "sub": "U ověřených otázek uvidíš i zdroj.", "window": "result"}
+    {"title": "Otázku ti přečte", "sub": "Odpovíš po svém a Trubbo pochopí, co myslíš.", "window": "listening"},
+    {"title": "Hned víš, jestli máš pravdu", "sub": "Ke každé odpovědi krátké vysvětlení a zdroj. Každou otázku před hrou ověříme podle zdrojů.", "window": "result"},
+    {"title": "Hra spolu", "sub": "Každý odpovídá na svém telefonu. Kdo je na stejné Wi‑Fi, najde tvou hru v Trubbu.", "window": "together"},
+    {"title": "Každý den nový kvíz", "sub": "Pro všechny stejný, takže vidíš, kolik lidí to vědělo.", "window": "daily"}
    ],
-   "video": {"line": "Trubbo se teď hraje snadněji.", "shots": ["03-home.jpg", "04-together.jpg", "02-listening.jpg", "01-result.jpg"]}
+   "video": {"line": "Řekni odpověď nahlas.", "shots": ["02-listening.jpg", "01-result.jpg", "04-together.jpg", "09-daily.png"]}
   },
   "en": {
-   "cover": {"title": "Trubbo just got simpler to play.", "sub": "The new version is on the App Store.", "swipe": "What's new"},
+   "cover": {"title": "Say the answer out loud.", "sub": "Trubbo is a quiz you play by voice.", "swipe": "How it works"},
    "slides": [
-    {"title": "Choose how you play", "sub": "Set voice, timer, category and difficulty right on the home screen.", "window": "home-top"},
-    {"title": "Then tap Start", "sub": "With voice on, say “start” and the quiz begins.", "window": "home-start"},
-    {"title": "Together is right next to Start", "sub": "Everyone answers on their own phone, at home with friends or at a party.", "window": "together"},
-    {"title": "Every answer, explained", "sub": "Verified questions show their source.", "window": "result"}
+    {"title": "Trubbo reads the question", "sub": "You answer in your own words and Trubbo gets what you mean.", "window": "listening"},
+    {"title": "Find out if you're right", "sub": "A short explanation and a source after every answer. Every question is checked against sources first.", "window": "result"},
+    {"title": "Play together", "sub": "Everyone answers on their own phone. Anyone on the same Wi‑Fi finds your game in Trubbo.", "window": "together"},
+    {"title": "A new quiz every day", "sub": "The same one for everyone, so you see how many got it right.", "window": "daily"}
    ],
-   "video": {"line": "Trubbo just got simpler to play.", "shots": ["03-home.jpg", "04-together.jpg", "02-listening.jpg", "01-result.jpg"]}
+   "video": {"line": "Say the answer out loud.", "shots": ["02-listening.jpg", "01-result.jpg", "04-together.jpg", "09-daily.png"]}
   }
  }
 }

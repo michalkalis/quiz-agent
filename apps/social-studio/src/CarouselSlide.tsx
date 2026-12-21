@@ -12,6 +12,7 @@ import type {CarouselSlideProps, SlideShot} from './types';
 const PAD = 84;
 /** Store screenshot size and background (same as the Pinned reel), so the window's edges disappear into the slide. */
 const SHOT = {w: 1320, h: 2868, bg: '#E9EAEE'};
+const TOP_FADE = 'linear-gradient(to bottom, transparent 0, #000 72px)';
 
 /** Display text stays on one line and scales down (visual-style rule 16); wraps only below 56 px. */
 const titleSize = (title: string) => {
@@ -24,7 +25,8 @@ const titleSize = (title: string) => {
 const ShotWindow: React.FC<{shot: SlideShot}> = ({shot}) => {
 	const height = ((shot.to ?? SHOT.h) - shot.from) * shot.scale;
 	return (
-		<div style={{position: 'relative', height, margin: `0 -${PAD}px -${PAD}px`, overflow: 'hidden', flexShrink: 0}}>
+		// The cut runs through the phone's body, a shade off the slide: fade its top edge in so no box line shows.
+		<div style={{position: 'relative', height, margin: `0 -${PAD}px -${PAD}px`, overflow: 'hidden', flexShrink: 0, maskImage: TOP_FADE, WebkitMaskImage: TOP_FADE}}>
 			<Img
 				src={staticFile(shot.src)}
 				style={{position: 'absolute', width: SHOT.w * shot.scale, left: (1080 - SHOT.w * shot.scale) / 2, top: -shot.from * shot.scale}}

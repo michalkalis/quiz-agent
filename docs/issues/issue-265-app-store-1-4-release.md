@@ -5,7 +5,7 @@
 
 **Ostáva:**
 - Čaká na foundera: príspevky a video na siete (PR #1281 — príspevky a video k vydaniu 1.4), nový limit len na hlas v bete (vysvetlené na stránke), rozloženie obrázkov udalosti „Hra spolu na sviatky“ (PR #1286 — udalosť do obchodu, návrh), kedy vydať 1.5.
-- 1.5 zatiaľ obsahuje: nová inštalácia začína s hlasom a hrou na čas (founder 12-20). Pred podaním 1.5: text „Čo je nové“, v poznámkach pre kontrolórov opraviť „Voice off on fresh install“ a doplniť sekciu „S deťmi“ (rodinné zaradenie, nie kategória pre deti).
+- **1.5 ide hneď do App Store (founder 2026-12-21: „Hneď do App Store, bez mojej skúšky“).** Obsah: nová inštalácia začína s hlasom a hrou na čas. Texty „Čo je nové“ a poznámky pre kontrolórov sú prepísané na 1.5 (hlas zapnutý po inštalácii, „S deťmi“ ako rodinné nastavenie, nie kategória pre deti).
 - Sedem dní po vydaní sledovať pády, recenzie a nákupy; minimálnu verziu nezvyšovať.
 - Ukážkové video do obchodu ide s ďalšou verziou. Vlastné stránky produktu: obrázky rebríčka a denného kvízu prefotiť z nového vzhľadu.
 - Detské otázky: zadržané (sk 39, cs 36, en 16) čakajú na opravu znenia; slabšie schválené sú vypísané v behoch.

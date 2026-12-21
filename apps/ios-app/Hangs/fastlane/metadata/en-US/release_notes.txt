@@ -1,4 +1,3 @@
-Trubbo is simpler to play.
-New Home: choose how you play and tap Start. With voice on, just say "Start".
-Playing together is now on Home, next to Start.
-Something wrong with a question? Report it right from the quiz.
+New for families: play With kids.
+Turn on With kids on Home, then pick an age and a topic. Easier questions, for example about dinosaurs or spies and codes. You answer, the kids guess along with you.
+On a fresh install, voice is now on from the start: you hear the questions and answer out loud. One tap on Home turns it off.

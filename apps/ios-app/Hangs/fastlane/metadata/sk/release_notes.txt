@@ -1,4 +1,3 @@
-Trubbo sa hrá jednoduchšie.
-Nový Úvod: vyber si, ako hráš, a ťukni na Štart. So zapnutým hlasom stačí povedať „Štart“.
-Hra spolu je na Úvode hneď vedľa Štartu.
-Nesedí ti otázka? Nahlás ju priamo z kvízu.
+Nové pre rodiny: hra S deťmi.
+Zapni na Úvode prepínač S deťmi, vyber vek a tému. Čakajú ľahšie otázky, napríklad o dinosauroch alebo o špiónoch a šifrách. Odpovedáš ty, deti hádajú s tebou.
+Po novej inštalácii je hlas hneď zapnutý: otázky počuješ a odpovedáš nahlas. Vypneš ho jedným ťuknutím na Úvode.

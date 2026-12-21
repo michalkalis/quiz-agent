@@ -132,7 +132,11 @@ class UsageTracker:
             live = app_switches.effective(
                 get_settings(), await app_switches.cached_overrides(self._sessionmaker)
             )
-        return {k: live[k] if v is None else v for k, v in fixed.items()}
+        out = {k: live[k] if v is None else v for k, v in fixed.items()}
+        # #256: free voice allowance of the voice-only model (None = same as
+        # the general one); read by ``voice_allowance.voice_limit_for``.
+        out["voice_only_free_voice_answers"] = live.get("voice_only_free_voice_answers")
+        return out
 
     @staticmethod
     def _limit_for(entitled: bool, limits: dict[str, int]) -> int:

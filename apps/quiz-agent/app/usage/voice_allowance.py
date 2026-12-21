@@ -93,6 +93,8 @@ def voice_limit_for(
         return limits["plus_monthly_voice_answers"] if voice_only else None
     if credit_balance > 0 and not voice_only:
         return None
+    if voice_only and limits.get("voice_only_free_voice_answers") is not None:
+        return limits["voice_only_free_voice_answers"]
     return limits["free_monthly_voice_answers"]
 
 

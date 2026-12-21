@@ -7,6 +7,8 @@ rules, so the model is chosen per request by the build number the app sends in
 ``X-App-Version`` ("1.3 (95)"), stored for every request by
 ``analytics.recorder.AppVersionMiddleware``: only builds at or above the
 switch ``voice_only_min_build``, and only while ``voice_only_limit`` is on.
+``voice_only_max_build``, when set, is the highest build on the model (the
+TestFlight beta, while the App Store builds are numbered above it).
 A missing or unreadable header means today's rules.
 
 Sessions outside the question quota today keep their rules too: custom packs,
@@ -27,6 +29,7 @@ from ..config import get_settings
 
 SWITCH = "voice_only_limit"
 MIN_BUILD = "voice_only_min_build"
+MAX_BUILD = "voice_only_max_build"
 
 _BUILD = re.compile(r"\((\d{1,9})\)\s*$")
 
@@ -58,4 +61,7 @@ async def applies(
         get_settings(), await app_switches.cached_overrides(tracker.sessionmaker)
     )
     min_build = switches[MIN_BUILD]
-    return bool(switches[SWITCH]) and min_build is not None and build >= int(min_build)
+    if not switches[SWITCH] or min_build is None or build < int(min_build):
+        return False
+    max_build = switches.get(MAX_BUILD)
+    return max_build is None or build <= int(max_build)

@@ -142,8 +142,14 @@ def cost_cents_for(model: str, input_tokens: int, output_tokens: int) -> float:
 
 
 def _price_for_model(model_id: str) -> dict[str, float] | None:
-    """Best-effort price lookup by substring match; `None` when unpriced."""
+    """Best-effort price lookup by substring match; `None` when unpriced.
+
+    A ``session:`` id runs on the Claude subscription and costs nothing per
+    call, whatever version it names.
+    """
     lowered = model_id.lower()
+    if lowered.startswith("session:"):
+        return None
     for key in _PRICE_KEYS_BY_LENGTH_DESC:
         if key in lowered:
             return _PRICE_TABLE_USD_PER_1M[key]

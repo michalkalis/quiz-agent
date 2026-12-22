@@ -8,6 +8,12 @@ import {Reel} from './Reel';
 import {Round} from './Round';
 import {HOOK_SOLO_MS, LEAD_MS, reelTimeline, roundTimeline} from './timing';
 import {loadBrandFonts} from './theme';
+import {HomeMoment, ResultMoment, RoundEndMoment} from './three/AppMoments';
+import {Koala3D, koalaFrames} from './three/Koala3D';
+import {Look} from './three/Look';
+import {Race3D, raceFrames} from './three/Race3D';
+import {Same3D, sameFrames} from './three/Same3D';
+import type {SceneProps} from './three/types';
 import type {CarouselSlideProps, ReelProps, RoundProps} from './types';
 
 loadBrandFonts();
@@ -108,6 +114,13 @@ const ABC: React.FC<ReelProps> = (p) => <Reel {...p} variant="abc" />;
 
 export const RemotionRoot: React.FC = () => (
 	<>
+		<Composition id="Koala3D" component={Koala3D} width={1080} height={1920} fps={FPS} durationInFrames={60} defaultProps={{language: 'en', clips: {}, sfx: {}} as SceneProps} calculateMetadata={({props}) => ({durationInFrames: props.clips.q ? koalaFrames(props) : 60})} />
+		<Composition id="Race3D" component={Race3D} width={1080} height={1920} fps={FPS} durationInFrames={60} defaultProps={{language: 'sk', clips: {}, sfx: {}} as SceneProps} calculateMetadata={({props}) => ({durationInFrames: props.clips.q ? raceFrames(props) : 60})} />
+		<Composition id="Same3D" component={Same3D} width={1080} height={1920} fps={FPS} durationInFrames={60} defaultProps={{language: 'sk', clips: {}, sfx: {}} as SceneProps} calculateMetadata={({props}) => ({durationInFrames: props.clips.rule ? sameFrames(props) : 60})} />
+		<Composition id="AppResult" component={ResultMoment} width={804} height={1748} fps={FPS} durationInFrames={236} />
+		<Composition id="AppRoundEnd" component={RoundEndMoment} width={804} height={1748} fps={FPS} durationInFrames={165} />
+		<Composition id="AppHome" component={HomeMoment} width={804} height={1748} fps={FPS} durationInFrames={176} />
+		<Composition id="Look3D" component={Look} width={1080} height={1080} fps={30} durationInFrames={3} />
 		<Composition
 			id="FiveSeconds"
 			component={FiveSeconds}

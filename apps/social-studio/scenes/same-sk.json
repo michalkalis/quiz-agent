@@ -1,0 +1,10 @@
+{
+  "scene": "Same3D", "language": "sk", "question": "",
+  "lines": [
+    {"id": "rule", "voice": "app", "text": "Povedz niečo nahlas. Ale nie to isté, čo ja!"},
+    {"id": "q0", "voice": "app", "text": "Ovocie!"}, {"id": "a0", "voice": "app", "text": "Banán."},
+    {"id": "q1", "voice": "app", "text": "Zviera!"}, {"id": "a1", "voice": "app", "text": "Opica."},
+    {"id": "q2", "voice": "app", "text": "Slovenské mesto!"}, {"id": "a2", "voice": "app", "text": "Bratislava."},
+    {"id": "ask", "voice": "app", "text": "Koľkokrát sme povedali to isté?"}
+  ]
+}

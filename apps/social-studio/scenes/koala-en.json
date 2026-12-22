@@ -1,0 +1,10 @@
+{
+  "scene": "Koala3D", "language": "en", "question": "2afd8615-478a-4849-bb71-e411679e221c",
+  "lines": [
+    {"id": "q", "voice": "app", "text": "Apart from apes and monkeys, which animal has fingerprints almost indistinguishable from ours?"},
+    {"id": "guess", "voice": "player", "text": "Umm... a raccoon?"},
+    {"id": "no", "voice": "app", "text": "No."},
+    {"id": "a", "voice": "app", "text": "The koala."},
+    {"id": "why", "voice": "app", "text": "Their prints are so close to ours, people joke they could confuse a crime scene."}
+  ]
+}

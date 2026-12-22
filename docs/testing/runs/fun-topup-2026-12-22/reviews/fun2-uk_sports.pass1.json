@@ -1,0 +1,53 @@
+{
+ "drop": [
+  {
+   "id": "37479495-6c0b-4c9d-ba43-7f2be4afbf66",
+   "why": "dup_live",
+   "note": "A LIVE question about Paul already names him as an octopus, so this answer is given away"
+  },
+  {
+   "id": "9ff73ec1-a317-4b54-aee8-2995a41391c1",
+   "why": "spoiler",
+   "note": "The source excerpt shows the ending: the queen hands over the cup, so it reveals who wins"
+  },
+  {
+   "id": "f9579e8f-299c-4613-895a-361c999e0970",
+   "why": "tone",
+   "note": "Durak is a game of Russian origin, the source uses the Russian name, and the alt 'Дурак' is Russian: risky for uk"
+  },
+  {
+   "id": "fab170ef-d8eb-42e5-9c01-aac96d3e903d",
+   "why": "dup_set",
+   "note": "Same fact as 909f2450, which is worded more cleanly"
+  }
+ ],
+ "keep": [
+  "52adf62e-232e-4f71-9500-69be7eba9e61",
+  "13d63070-18bb-4b74-9ea2-0a5c40de99ae",
+  "14cfabf1-118f-4baa-9a59-532c3db040c9",
+  "1db3fa1c-26ae-4680-bd71-931a5a009f92",
+  "11d22cf6-9e21-4ec4-92c3-70f4790b9d7f",
+  "e3b07ee9-dd50-42dc-a444-5f3df3dd661f",
+  "67c3c07c-4e63-41c8-9662-8179fe81be65",
+  "25030536-70ab-47b9-8d07-cac5a7691520",
+  "8695dccc-410e-4eed-9bbd-f5588685e0a9",
+  "f7c60ff4-7653-4b95-b061-61446d98feef",
+  "aae8f6ac-9e36-4bd9-9050-436395abead5",
+  "8f5a20d2-e6d3-4ce4-8659-97441be55d22",
+  "5c165efc-7a30-4e56-b729-25a029fa6a2d",
+  "81373440-4eb8-4fea-9fa5-df7b012c7559",
+  "3b962667-1b68-4c35-8e7b-bf80e31f9a76",
+  "752428c7-764c-429c-a675-85d822fedab8",
+  "6e26cc61-c626-409d-a17b-652a4b41736e",
+  "a4444a57-0172-4f85-8277-c155b956d8c9",
+  "a16808a1-15e2-4541-a258-08120a217a86",
+  "36a87d63-3cae-4a71-84f6-41c111aa4982",
+  "830780f2-fa53-4c3b-9bda-5c4765d201d4",
+  "40f5a4d5-9aa1-4a1b-8f91-ddcd8a066443",
+  "499df1a6-684b-4bba-adc7-28372b07d435",
+  "fd048780-63b0-4849-be87-10771e35e98d",
+  "909f2450-19d4-4257-b5a4-5e6626fa5d1c",
+  "5cfc4655-7365-43fc-abf8-e6ee1f8c4e74",
+  "d24a6450-762e-4f37-92d4-b9d7fc7b7166"
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "keep": [
+  "e4a1c365-00e3-4a23-86c2-d00d3a173734",
+  "d5a9b9ac-1c97-40bf-a4eb-eab354cf6417",
+  "1ce955a0-3f1b-4134-a868-bd545cddfac3",
+  "d7a71b43-bf38-4a08-b117-dd930d9c50bb",
+  "c308711b-d400-460d-bf65-6ec9000e8407",
+  "11c4a8ec-38c3-469d-a6cb-4065a304fd81",
+  "fbb599cd-6bf7-469d-8bea-68d81927696f",
+  "34aa09e1-4ed8-4a58-95cb-e3aeaece2475",
+  "eac31b40-c447-44d3-86ed-79abfba17c3a",
+  "fed3f839-09ea-4a84-8457-a87499c9759d",
+  "8a266b69-d653-47e7-a3cc-77bd0c9c8b74",
+  "9ce4e0f8-2e7f-4dc0-943d-cc55a7af8b0e",
+  "38771587-ca94-45ae-9d36-85d79cae6aba",
+  "113eb66f-6062-423c-83ba-6009fd248076",
+  "8e2a872b-45e5-4ad5-8f7a-8afb77e20f20",
+  "e1b39ee7-1237-4779-a749-639455baa8a3",
+  "84b32fca-6d50-46c9-8364-2ca400dbd001",
+  "426ed66b-32b8-4efc-9dda-b01296751623",
+  "d8501e24-aef7-4cac-b8fb-d62d9c62e7ab",
+  "f8974f1d-5a6d-4f1c-8051-d56637d7249c",
+  "a6e3186b-a16a-4f08-8333-21182878c0a4",
+  "fa939e42-46b1-4ce4-8c88-5186a6a9ad29",
+  "f6112f59-2948-420a-96be-bce884a6c209",
+  "b1392525-8ad8-480d-922c-17a5e4d0aeed",
+  "e1402c9a-967f-4b76-b2ce-e43ad223b94e",
+  "e31006b7-c1a5-4e7d-8652-f34800dec01e",
+  "8d1f3106-dd7c-4bb4-bacf-716adad14f82"
+ ],
+ "drop": [
+  {
+   "id": "3e47c501-a8d0-48e7-b962-ae101454b31b",
+   "why": "dup_set",
+   "note": "Same banana peel fact as 426ed66b, which has the better Ig Nobel explanation",
+   "pass": 1
+  },
+  {
+   "id": "54681d22-eebf-448c-a90f-d5154586607a",
+   "why": "dup_live",
+   "note": "A live question already covers the Christmas carp in the bathtub",
+   "pass": 1
+  },
+  {
+   "id": "bcbdf6a5-014e-42bf-b544-f083cdd3e7a5",
+   "why": "off_category",
+   "note": "Camel anatomy, not food or everyday things",
+   "pass": 1
+  },
+  {
+   "id": "1efca06b-7f68-440b-b435-26a5d00ae28f",
+   "why": "not_verified",
+   "note": "missing from pass 2 output",
+   "pass": 2
+  },
+  {
+   "id": "8155a124-6499-496c-ad27-0dd56231a0d1",
+   "why": "not_verified",
+   "note": "missing from pass 2 output",
+   "pass": 2
+  },
+  {
+   "id": "9e31eeed-f945-476c-ad9a-e7be7cb659af",
+   "why": "not_verified",
+   "note": "missing from pass 2 output",
+   "pass": 2
+  },
+  {
+   "id": "e71f9c56-75b3-4d44-8f32-b7e9e156175b",
+   "why": "verify_drop",
+   "note": "Slovenský názov „Skrotenie zlého muža“ sa nepodarilo overiť v žiadnom zdroji. Zdroj potvrdzuje len šliapanie hrozna, nie tanec do rytmu hudby, ktorý uvádza vysvetlenie. Film je z roku 1980 a nejde o spoiler.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "d8501e24-aef7-4cac-b8fb-d62d9c62e7ab",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Garlic",
+   "why": "Fact is right, but the Slovak source does not mention vampires; the English Wikipedia Garlic article does."
+  },
+  {
+   "id": "d8501e24-aef7-4cac-b8fb-d62d9c62e7ab",
+   "field": "source_excerpt",
+   "new": "Central European folk beliefs considered garlic a powerful ward against demons, werewolves, and vampires.",
+   "why": "Fact is right, but the Slovak source does not mention vampires; the English Wikipedia Garlic article does."
+  }
+ ]
+}

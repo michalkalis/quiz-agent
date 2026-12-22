@@ -1,0 +1,4 @@
+gen/
+live/
+verify/
+judge/input-*.json

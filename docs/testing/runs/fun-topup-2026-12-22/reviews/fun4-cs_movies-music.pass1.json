@@ -1,0 +1,72 @@
+{
+ "drop": [
+  {
+   "id": "12a79abc-9add-427c-a598-6f32f850e3e3",
+   "why": "dup_set",
+   "note": "same as f99791a2; the 'Hliníkárium' museum claim is uncertain"
+  },
+  {
+   "id": "2afb337e-3f7c-4687-9c67-26584726aed0",
+   "why": "tone",
+   "note": "the answer just repeats the question"
+  },
+  {
+   "id": "da90a94f-0101-45b7-b061-c0b880ee665d",
+   "why": "dup_set",
+   "note": "same as 3b8f50db"
+  },
+  {
+   "id": "f05b2f81-40d7-43ba-ab08-bd7b5f478b94",
+   "why": "dup_set",
+   "note": "same snowball fact as f0e2f195"
+  },
+  {
+   "id": "28764c20-9380-4d43-9e68-081755423ab3",
+   "why": "spoiler",
+   "note": "Fantomas escaping is the film's ending"
+  },
+  {
+   "id": "0af9d168-fca0-4ee4-9f12-88458d947912",
+   "why": "spoiler",
+   "note": "the question itself names the film's ending"
+  },
+  {
+   "id": "a48a28f2-658e-4497-b791-6c6e31ddba0a",
+   "why": "violence",
+   "note": "a knife and a mugging"
+  },
+  {
+   "id": "f5843316-a280-44b1-a1fd-739743f974a9",
+   "why": "dup_set",
+   "note": "same scene as c4640b56"
+  }
+ ],
+ "keep": [
+  "cd0a49ca-a0d3-4bfd-a320-828b3fb8abbb",
+  "f0c5045e-14d2-4023-a315-60bf7f57ce48",
+  "6d3094c7-f51c-45fe-a30c-c9fea3510449",
+  "c6856e87-be93-499f-8ba5-b559d71e1777",
+  "b63d3ae1-8139-424c-97fb-a2bb5285bd0b",
+  "9136ab3a-9e8f-413f-a8e6-32576515884d",
+  "7328bdfb-218d-4fae-a6e3-0204a7681813",
+  "10c37051-172e-4be7-a665-e748156c23fb",
+  "0c4cfc21-a47d-4700-9c8e-317789547932",
+  "b16643e8-2f05-42d2-ba8c-aa860619f50b",
+  "c4640b56-3693-418b-9d29-2dd69af6c473",
+  "3b8f50db-3a8e-4f29-a17c-d13663bef0e8",
+  "05a72cf1-c8b2-4854-9268-ad59e4eb305c",
+  "d137c952-9232-4ed2-a0c4-0ed0df4b5ef4",
+  "07958f08-1712-4aad-b349-4caf04531c1f",
+  "51005b64-b90c-417f-88ca-3df3cc5ac48e",
+  "17b6e089-dba8-47a6-8459-2e31b09cbb36",
+  "7c254f05-0fc2-4071-8a46-975f4429eea7",
+  "69c41840-5199-405b-ac0a-277f9f3b8e58",
+  "544929b7-a9d5-4805-a175-14cb0db880da",
+  "41409d62-49a1-4b69-ac1f-7ecf0388bbf1",
+  "404aa551-04f2-438c-8eee-deed919ffbab",
+  "429aec7b-7690-4fd5-8717-4e3b91d40967",
+  "7ffbc7e6-06fa-4935-bd79-c960610f613a",
+  "f0e2f195-36f5-45da-a7b6-03e2381798b1",
+  "f99791a2-350e-4288-91dc-50af5190c25b"
+ ]
+}

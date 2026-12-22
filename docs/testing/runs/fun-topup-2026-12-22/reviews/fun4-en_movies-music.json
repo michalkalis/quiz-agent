@@ -1,0 +1,102 @@
+{
+ "keep": [
+  "0fd42169-a60c-4baa-a427-2ed8f687d791",
+  "f9348a2c-c5ed-41c7-8b26-bbd7a85b2979",
+  "a39bb453-2343-4d41-92a4-ee85b5a8a9f3",
+  "dec50281-547c-4d80-89fb-464bbe6b551d",
+  "14abe9b8-07d8-4c3e-ba18-27ec796dc89c",
+  "58e5aab4-f988-46d0-88ca-7acbb6d09b16",
+  "a6da0d23-8742-4d30-8ac7-97011ffb0ff3",
+  "92bc62a2-fe25-4310-bfa2-f1e4a2eb92f8",
+  "d9503094-e1b1-4846-8820-de6e3833a453",
+  "ccd03590-51fa-4c08-a4cd-f9e5abddf31a",
+  "11ce1393-33f7-4f58-adee-f8319850cf39",
+  "94e0c3be-ecd1-45be-bd29-322614836bdb",
+  "909e74e4-7487-4a20-a15d-7878d8860210",
+  "eea679d5-5e33-45ce-9700-7af015c641a7",
+  "2b473d91-538f-4588-9605-8ecdf8ac6148",
+  "41762b1c-3442-457f-810e-dbc0c1483e7c",
+  "b9d54fe2-6b62-4710-9984-6f40fff293ee",
+  "9028d905-8245-4d5c-8e33-02c390ad3c8f",
+  "efd58b52-b676-4342-a186-c01cf78f9abf",
+  "4fdae814-2e4f-48f1-844e-a28b7e1b16fb",
+  "cfaf119b-675d-48c5-bbd7-47179713c77b",
+  "dcca01d0-75cb-4fd4-88bb-79c981f51aa8",
+  "ed2a87d5-eb46-4b16-a67d-0f2da7cee619",
+  "cfa8979a-4991-459c-8ef7-ce6857c0e756",
+  "34eb8fcc-ea47-4e5f-b8bc-cc610845e428",
+  "49c71638-9181-4b96-88ba-211ae8ad3565",
+  "cbf2317b-8724-4248-86df-8dd74064a8ad",
+  "6ad881a5-e916-4cd5-ba36-9f3f8dfd0af0"
+ ],
+ "drop": [
+  {
+   "id": "90288775-9a7d-4b63-a521-6a3acdf4d66b",
+   "why": "spoiler",
+   "note": "Switching from screams to laughter is how the film ends",
+   "pass": 1
+  },
+  {
+   "id": "0db2280d-73ea-4927-8033-381ea25e5e81",
+   "why": "tone",
+   "note": "Cliché that everyone knows",
+   "pass": 1
+  },
+  {
+   "id": "9639035b-6130-49ae-a80f-1b7f20d4f3f3",
+   "why": "dup_set",
+   "note": "Same fact as f9348a2c",
+   "pass": 1
+  },
+  {
+   "id": "f00e7a5f-6544-4ea2-8f2a-b84356fa4585",
+   "why": "violence",
+   "note": "Cruelty to an animal",
+   "pass": 1
+  },
+  {
+   "id": "0d44f6d4-fb34-4830-b27b-a03d6c7f7a30",
+   "why": "dup_set",
+   "note": "Same fact as a39bb453",
+   "pass": 1
+  },
+  {
+   "id": "27f286ff-73af-4141-b9a4-88177f1a8799",
+   "why": "spoiler",
+   "note": "Asks about the film's ending",
+   "pass": 1
+  },
+  {
+   "id": "b94e15e5-327d-4ade-b6e5-494a9ecf9651",
+   "why": "violence",
+   "note": "Built around a deadly weapon",
+   "pass": 1
+  },
+  {
+   "id": "7d2dbefa-a6fc-4fca-b910-2550fd422c37",
+   "why": "violence",
+   "note": "The answer is a shooting",
+   "pass": 1
+  },
+  {
+   "id": "44099b73-7847-4487-9ee2-199a7dee1997",
+   "why": "spoiler",
+   "note": "Implies Jack does not survive",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "2b473d91-538f-4588-9605-8ecdf8ac6148",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+   "why": "The facts are right: the film runs about 194 minutes and the sinking took 2h40m. The source page only covers the sinking, so the film's runtime needs its own source."
+  },
+  {
+   "id": "cbf2317b-8724-4248-86df-8dd74064a8ad",
+   "field": "source_excerpt",
+   "new": "pulled out impossibly large items, including a hat stand, gilt-edged mirror, glossy-leaved plant, and lighted floor lamp.",
+   "why": "The D23 page confirms the hat stand, mirror and lamp. Its wording differs from the stored source_excerpt, so the excerpt should be replaced with the page's actual text."
+  }
+ ]
+}

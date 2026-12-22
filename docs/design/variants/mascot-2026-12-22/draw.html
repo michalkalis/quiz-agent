@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf8><style>html,body{margin:0;background:transparent}svg{display:block}</style><div id=w></div><script>
+const S=[];
+// ---- geometric: only circles, halves and thick arcs
+S[0]=j=>{const F='#A8431F',D='#7E2F17',O='#F0813F',K='#FFE3BF',B='#2B120D';
+const arm=j?`<path d="M300 610C120 600 84 380 150 200" /><path d="M560 610C740 600 776 380 710 200"/>`:`<path d="M300 600C110 590 84 730 176 772"/><path d="M560 600C750 590 776 730 684 772"/>`;
+const hand=j?[[150,178],[710,178]]:[[186,776],[674,776]];
+const eye=x=>j?`<path d="M${x-40} 372a40 40 0 0 1 80 0" fill="none" stroke="${B}" stroke-width="20" stroke-linecap="round"/>`:`<circle cx="${x+(x<430?10:-10)}" cy="352" r="42" fill="${B}"/><circle cx="${x+(x<430?24:4)}" cy="336" r="13" fill="#fff"/>`;
+return`<g fill="none" stroke="${F}" stroke-width="66" stroke-linecap="round">${arm}</g>${hand.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="47" fill="${O}"/>`).join('')}
+<path d="M250 806V660a180 180 0 0 1 360 0V806Z" fill="${F}"/><path d="M430 480a180 180 0 0 1 180 180V806H430Z" fill="${D}" opacity=".45"/>
+<circle cx="430" cy="688" r="84" fill="${K}"/>
+<path d="M230 812a74 74 0 0 1 148 0Z" fill="${O}"/><path d="M482 812a74 74 0 0 1 148 0Z" fill="${O}"/>
+<circle cx="180" cy="372" r="72" fill="${F}"/><circle cx="180" cy="372" r="40" fill="${O}"/><circle cx="680" cy="372" r="72" fill="${D}"/><circle cx="680" cy="372" r="40" fill="${O}"/>
+<g fill="${F}"><path d="M246 236a96 96 0 0 1 -30-130a120 120 0 0 1 110 74Z"/><path d="M320 190a110 110 0 0 1 20-140a120 120 0 0 1 80 120Z"/><path d="M420 170a120 120 0 0 1 90-128a120 120 0 0 1 -4 136Z"/></g><path d="M510 190a120 120 0 0 1 128-84a120 120 0 0 1 -34 128Z" fill="${D}"/>
+<circle cx="430" cy="372" r="238" fill="${F}"/><path d="M430 134a238 238 0 0 1 0 476Z" fill="${D}" opacity=".45"/>
+<circle cx="338" cy="358" r="116" fill="${O}"/><circle cx="522" cy="358" r="116" fill="${O}"/><path d="M236 414h388a194 158 0 0 1-388 0Z" fill="${O}"/>
+<circle cx="344" cy="356" r="78" fill="${K}"/><circle cx="516" cy="356" r="78" fill="${K}"/>${eye(344)}${eye(516)}
+<path d="M290 474a140 78 0 0 1 280 0a140 82 0 0 1-280 0Z" fill="${K}"/><circle cx="404" cy="440" r="11" fill="${B}"/><circle cx="456" cy="440" r="11" fill="${B}"/>
+${j?`<path d="M356 474h148a74 66 0 0 1-148 0Z" fill="#7A1C1A"/><path d="M388 524a42 34 0 0 1 84 0a74 66 0 0 1-84 0Z" fill="#F07A6A"/>`:`<path d="M372 482a58 40 0 0 0 116 0" fill="none" stroke="${B}" stroke-width="15" stroke-linecap="round"/>`}`};
+// ---- 1930s rubber hose
+S[1]=j=>{const F='#8E3B1E',O='#E9A266',K='#FBEBD0',B='#1D0F0B',G='#FFFDF6';const line=`stroke="${B}" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"`;
+const hose=(d,w=44)=>`<path d="${d}" fill="none" stroke="${B}" stroke-width="${w+24}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${F}" stroke-width="${w}" stroke-linecap="round"/>`;
+const glove=(x,y,a,f=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${f} 1)" fill="${G}" ${line}><path d="M-34 14C-52-20-50-60-34-74C-20-86-6-74-8-56C-6-84 6-96 20-90C34-84 32-64 26-50C38-66 54-62 56-48C58-30 44 0 34 16Z"/><path d="M-34-2C-58-6-74-24-66-38C-58-50-40-40-32-26"/><rect x="-42" y="8" width="84" height="28" rx="14"/><path d="M-8-50l0 22M22-46l-4 20" stroke-width="8" fill="none"/></g>`;
+const shoe=(x,f)=>`<g transform="translate(${x} 770) scale(${f} 1)"><path d="M-46 34C-50-18-10-36 34-30C84-24 116 4 112 34Z" fill="${O}" ${line}/><path d="M-46 34H112" ${line}/></g>`;
+const pie=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${G}" ${line}/>`+(j?`<path d="M${x-26} ${y+18}q26-52 52 0" fill="none" ${line}/>`:`<path d="M${x+4} ${y+16}L${x+40} ${y-24}A34 52 0 1 0 ${x+37} ${y+42}Z" fill="${B}" transform="translate(-6 4)"/>`);
+const back=j?hose('M330 560C130 570 60 380 128 176')+hose('M530 560C730 570 800 380 732 176'):hose('M524 560C740 560 800 400 742 216');
+const front=j?'':hose('M336 560C170 560 150 690 306 700');
+return`<g ${j?'':'transform="rotate(-3 430 700)"'}>${hose('M380 690C372 740 352 742 340 772',46)}${hose('M480 690C488 740 510 742 522 772',46)}${shoe(338,-1)}${shoe(524,1)}${back}
+<path d="M430 480C520 480 560 580 552 660C546 726 490 742 430 742C370 742 314 726 308 660C300 580 340 480 430 480Z" fill="${F}" ${line}/><ellipse cx="430" cy="640" rx="74" ry="82" fill="${O}"/>${front}${j?glove(132,154,-10)+glove(728,154,10,-1):glove(738,192,12,-1)+glove(318,700,96)}
+<g transform="translate(430 520) rotate(${j?-5:4}) scale(.86) translate(-430 -520)"><circle cx="196" cy="350" r="60" fill="${F}" ${line}/><circle cx="196" cy="350" r="28" fill="${O}"/><circle cx="664" cy="350" r="60" fill="${F}" ${line}/><circle cx="664" cy="350" r="28" fill="${O}"/>
+<path d="M430 556C300 556 214 480 214 356C214 280 240 224 284 190C262 180 244 158 240 130C274 146 300 148 326 156C318 124 326 84 354 56C364 94 386 118 408 134C420 96 456 62 508 56C484 86 484 112 494 138C528 114 572 112 606 134C574 144 560 162 566 184C616 220 646 282 646 356C646 480 560 556 430 556Z" fill="${F}" ${line}/>
+<path d="M430 262C400 216 336 216 306 254C272 298 286 352 286 372C240 396 234 470 290 506C340 538 520 538 570 506C626 470 620 396 574 372C574 352 588 298 554 254C524 216 460 216 430 262Z" fill="${O}"/>
+${pie(376,322,46,72)}${pie(478,322,46,72)}
+<path d="M430 392C520 392 566 420 560 460C552 512 500 524 430 524C360 524 308 512 300 460C294 420 340 392 430 392Z" fill="${K}" ${line}/><path d="M398 404a32 20 0 0 1 64 0a32 22 0 0 1-64 0Z" fill="${B}"/><ellipse cx="418" cy="398" rx="8" ry="5" fill="#fff"/>
+${j?`<path d="M346 440Q430 470 514 440C512 500 470 520 430 520C390 520 348 500 346 440Z" fill="#6B1716" ${line}/><path d="M392 504c10-26 66-26 76 0c-20 14-56 14-76 0Z" fill="#E8705F"/>`:`<path d="M338 440C360 486 500 486 522 440M330 446l18-14M530 446l-18-14" fill="none" ${line}/>`}</g></g>`};
+// ---- cut paper with fringes
+S[2]=j=>{const F='#A4431F',D='#74290F',M='#BE5527',O='#EE9350',K='#FCE6C6',B='#2B120D';let sd=5;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+const cut=(d,c,x='')=>`<path d="${d}" fill="${c}" filter="url(#pp)" ${x}/>`;
+const fr=(cy,w,h,n,c,bend)=>{let d=`M${430-w} ${cy}`;const top=`Q430 ${cy-bend} ${430+w} ${cy}`;d+=top;for(let i=n;i>0;i--){const x1=430-w+2*w*(i-1)/n,xm=430-w+2*w*(i-.5)/n,k=1-Math.pow((xm-430)/w,2);d+=`L${(xm+(R()-.5)*10).toFixed(0)} ${(cy+h+k*bend*.55+(R()-.5)*16).toFixed(0)}L${x1.toFixed(0)} ${(cy+k*bend*.35+8).toFixed(0)}`}return d+'Z'};
+const poly=(cx,cy,rx,ry,n,s)=>{sd=s;return'M'+[...Array(n)].map((_,i)=>{const a=i/n*Math.PI*2,q=1+(R()-.5)*.07;return`${(cx+Math.cos(a)*rx*q).toFixed(0)} ${(cy+Math.sin(a)*ry*q).toFixed(0)}`}).join('L')+'Z'};
+const arms=j?cut('M300 540L190 440L150 220L212 206L252 396L360 480Z',F)+cut('M560 540L670 440L712 220L650 206L608 396L500 480Z',F)+cut('M146 236L122 176L146 122L166 168L182 112L198 166L226 130L222 196L206 232Z',O)+cut('M714 236L738 176L714 122L694 168L678 112L662 166L634 130L638 196L654 232Z',O):cut('M300 500L176 560L122 752L186 772L236 612L350 560Z',F)+cut('M560 500L684 560L738 752L674 772L624 612L510 560Z',F)+cut('M120 748L104 800L132 790L144 818L164 794L190 810L188 766Z',O)+cut('M740 748L756 800L728 790L716 818L696 794L670 810L672 766Z',O);
+sd=11;const body=cut('M352 500L508 500L576 640L586 740L540 766L320 766L274 740L284 640Z',D)+cut(fr(690,206,82,9,D,60),D)+cut(fr(626,190,84,8,F,70),F)+cut(fr(562,166,84,7,M,70),M)+cut(fr(500,136,82,6,F,60),F);
+const eye=x=>cut(poly(x,322,56,58,11,x),K)+(j?`<path d="M${x-28} 334L${x} 304L${x+28} 334" fill="none" stroke="${B}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`:cut(poly(x+(x<430?6:-6),324,29,31,9,x+3),B)+`<path d="${poly(x+(x<430?16:4),312,9,9,6,3)}" fill="#fff"/>`);
+return`${cut('M276 800L300 752L372 748L396 802Z',O)}${cut('M464 802L488 748L560 752L584 800Z',O)}${j?'':arms}${body}${j?arms:''}
+<g transform="rotate(${j?5:-3} 430 460)">${cut(poly(214,340,56,60,10,4),D)}${cut(poly(218,342,30,34,8,6),O)}${cut(poly(646,340,56,60,10,8),D)}${cut(poly(642,342,30,34,8,9),O)}
+${cut('M236 260L196 176L268 196L258 104L336 164L356 60L414 140L468 42L494 142L576 82L570 176L660 150L624 262Z',D)}${cut('M430 134L540 156L616 228L642 330L616 440L540 510L430 528L320 510L244 440L218 330L244 228L320 156Z',F)}${cut('M262 236L290 156L330 196L372 122L408 186L456 110L484 184L548 134L556 200L606 206L590 262L430 214Z',M)}
+${cut('M430 268L372 232L306 246L276 312L292 390L276 440L330 492L430 506L530 492L584 440L568 390L584 312L554 246L488 232Z',O)}${eye(362)}${eye(498)}${cut(poly(430,436,108,60,13,17),K)}
+<path d="M404 408l14 8M456 408l-14 8" stroke="${B}" stroke-width="13" stroke-linecap="round"/>${j?`<path d="M376 440L484 440L462 482L398 482Z" fill="#7A1C1A"/><path d="M404 482L416 464L446 464L456 482Z" fill="#F07A6A"/>`:`<path d="M382 446L408 466L452 466L478 446" fill="none" stroke="${B}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`}</g>`};
+window.show=(k,j)=>{w.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="860" height="860" viewBox="0 0 860 860"><defs><filter id="pp" x="-20%" y="-20%" width="140%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .34 0 0 0 -.13" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="t"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge><feDropShadow in="m" dx="3" dy="8" stdDeviation="6" flood-color="#2b0f05" flood-opacity=".42"/></filter></defs><ellipse cx="430" cy="812" rx="${k==2?250:k==1?190:230}" ry="16" fill="#2b120d" opacity="${k?.16:.12}"/>${S[k](j)}</svg>`};
+</script>

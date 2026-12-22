@@ -1,0 +1,26 @@
+// two drawn mascots, 700x700 viewBox, poses 0 calm, 1 joy, 2 thinking
+const ARMS=[["M250 455 C190 470 165 520 178 575","M450 455 C510 470 535 520 522 575"],["M250 455 C150 460 88 380 84 262","M450 455 C550 460 612 380 616 262"],["M250 455 C190 470 165 520 178 575","M450 455 C540 480 520 560 420 432"]];
+const HANDS=[[[178,585],[522,585]],[[84,244],[616,244]],[[178,585],[412,424]]];
+function sticker(p){const O='#F2701D',D='#C94F0C',C='#FFDDB8',K='#241512',t=[0,5,-8][p];
+ const eye=(x)=>p==1?`<path d="M${x-30} 262 Q${x} 216 ${x+30} 262" fill="none" stroke="${K}" stroke-width="13" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="246" rx="37" ry="42" fill="#fff"/><circle cx="${x+(p==2?11:3)}" cy="${p==2?232:250}" r="21" fill="${K}"/><circle cx="${x+(p==2?18:10)}" cy="${p==2?224:241}" r="6.5" fill="#fff"/>`;
+ const mouth=[`<path d="M306 334 Q350 374 394 334" fill="none" stroke="${K}" stroke-width="11" stroke-linecap="round"/>`,`<path d="M292 322 H408 Q404 394 350 394 Q296 394 292 322Z" fill="#7A1E1C" stroke="${K}" stroke-width="10" stroke-linejoin="round"/><path d="M314 376 Q350 344 386 376 Q372 392 350 392 Q328 392 314 376Z" fill="#FF7F74"/>`,`<path d="M328 352 Q352 340 376 350" fill="none" stroke="${K}" stroke-width="11" stroke-linecap="round"/>`][p];
+ const brow=p==2?`<path d="M262 186 Q290 172 316 186 M386 164 Q414 146 440 164" fill="none" stroke="${K}" stroke-width="11" stroke-linecap="round"/>`:'';
+ const a=i=>`<path d="${ARMS[p][i]}" fill="none" stroke="${O}" stroke-width="54" stroke-linecap="round"/>`,h=i=>`<circle cx="${HANDS[p][i][0]}" cy="${HANDS[p][i][1]}" r="34" fill="${C}"/>`;
+ return `<ellipse cx="300" cy="640" rx="54" ry="28" fill="${C}"/><ellipse cx="400" cy="640" rx="54" ry="28" fill="${C}"/><path d="M350 400 C450 400 482 500 474 580 C468 632 420 640 350 640 C280 640 232 632 226 580 C218 500 250 400 350 400Z" fill="${O}"/><path d="M350 452 C404 452 424 512 420 562 C416 606 388 616 350 616 C312 616 284 606 280 562 C276 512 296 452 350 452Z" fill="${C}"/>${a(0)}${h(0)}${p==2?'':a(1)+h(1)}
+ <g transform="rotate(${t} 350 400)"><circle cx="164" cy="262" r="50" fill="${O}"/><circle cx="164" cy="262" r="27" fill="${D}"/><circle cx="536" cy="262" r="50" fill="${O}"/><circle cx="536" cy="262" r="27" fill="${D}"/>
+ <path d="M350 92 C352 64 338 46 318 40 C344 34 362 44 368 58 C378 40 398 34 416 42 C396 50 390 70 392 96Z" fill="${O}" stroke="${O}" stroke-width="10" stroke-linejoin="round"/>
+ <path d="M350 84 C474 84 534 166 534 264 C534 372 454 430 350 430 C246 430 166 372 166 264 C166 166 226 84 350 84Z" fill="${O}"/>
+ <path d="M350 188 C372 142 470 142 474 230 C476 262 468 276 462 296 C458 372 412 404 350 404 C288 404 242 372 238 296 C232 276 224 262 226 230 C230 142 328 142 350 188Z" fill="${C}"/>
+ <circle cx="262" cy="316" r="23" fill="#FF9F80" opacity=".75"/><circle cx="438" cy="316" r="23" fill="#FF9F80" opacity=".75"/>${eye(288)}${eye(412)}${brow}<path d="M334 296 Q350 288 366 296 Q362 312 350 312 Q338 312 334 296Z" fill="${K}"/>${mouth}</g>${p==2?a(1)+h(1):''}`}
+function print(p){const O='#FF7A3D',N='#1E2A6B',P='#FFD9B0',t=[0,5,-8][p],s=`fill="none" stroke="${N}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"`;
+ const eye=x=>p==1?`<path d="M${x-24} 262 Q${x} 226 ${x+24} 262" ${s}/>`:`<ellipse cx="${x+(p==2?8:0)}" cy="${p==2?240:250}" rx="14" ry="19" fill="${N}"/>`;
+ const mouth=[`<path d="M308 338 Q350 372 392 338" ${s}/>`,`<path d="M298 326 H402 Q398 388 350 388 Q302 388 298 326Z" fill="${N}"/>`,`<path d="M328 350 H374" ${s}/>`][p];
+ const w=ARMS[p],hd=HANDS[p],fr=p==2;
+ const A=i=>`<path d="${w[i]}" fill="none" stroke="${O}" stroke-width="50" stroke-linecap="round" transform="translate(-9 7)"/>`;
+ const T=i=>`<g><path d="${w[i]}" fill="none" stroke="${N}" stroke-width="12" stroke-linecap="round"/><circle cx="${hd[i][0]}" cy="${hd[i][1]}" r="29" fill="${P}" stroke="${N}" stroke-width="12"/></g>`;
+ return `<g transform="translate(-9 7)"><path d="M350 400 C450 400 476 500 470 584 C466 632 420 640 350 640 C280 640 234 632 230 584 C224 500 250 400 350 400Z" fill="${O}"/></g>${A(0)}${fr?'':A(1)}<path d="M312 640 H258 M388 640 H442" ${s}/><path d="M238 560 C240 620 266 640 350 640 C434 640 460 620 462 560" ${s}/><path d="M318 520 Q350 540 382 520" ${s}/>${T(0)}${fr?'':T(1)}
+ <g transform="rotate(${t} 350 400)"><g transform="translate(-11 9)"><circle cx="168" cy="262" r="46" fill="${O}"/><circle cx="532" cy="262" r="46" fill="${O}"/><circle cx="350" cy="258" r="178" fill="${O}"/></g>
+ <path d="M350 192 C374 148 464 148 468 232 C470 262 462 276 458 296 C452 368 410 398 350 398 C290 398 248 368 242 296 C238 276 230 262 232 232 C236 148 326 148 350 192Z" fill="${P}"/>
+ <path d="M190 330 C214 396 276 436 350 436 C424 436 486 396 510 330 M190 186 C214 122 276 80 350 80 C424 80 486 122 510 186" ${s}/><path d="M176 218 A46 46 0 1 0 178 308 M524 218 A46 46 0 1 1 522 308" ${s}/><path d="M350 80 C348 50 366 34 392 36 M334 80 C326 60 312 54 296 58" ${s}/>
+ ${eye(292)}${eye(408)}<path d="M338 300 H362" ${s}/>${mouth}${fr?`<path d="M262 206 L304 200 M394 178 Q420 164 442 180" ${s}/>`:''}</g>${fr?A(1)+T(1):''}`}
+const svg=(k,p)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" width="700" height="700">${(k?print:sticker)(p)}</svg>`;

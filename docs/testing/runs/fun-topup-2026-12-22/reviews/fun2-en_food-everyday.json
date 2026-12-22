@@ -1,0 +1,54 @@
+{
+ "keep": [
+  "f531200a-62ad-46fe-b939-8041a7c7d109",
+  "7a8e9135-b771-49d1-8c42-6e641f5f490b",
+  "a08f1cbf-27bd-44e4-8ef4-0c1fcd29db25",
+  "f7bd7aa5-f367-47f5-84a6-06214bf797c3",
+  "e9230149-26c6-45e7-b3c7-3024f00dc86b",
+  "8dc36195-c8b6-4fe5-90ff-3974c2d94d49",
+  "70b26296-7a60-49e8-82ec-d85f168a4371",
+  "e4d68629-1f3c-4810-81a9-a0de1f75e196",
+  "78ebf20f-ef06-4dca-abed-c42db04af968",
+  "48701d28-e05e-4b60-9988-29f6edb27686",
+  "8bf6c3d1-e284-4d12-aba8-00e0d74d406a",
+  "c63e4131-83c7-4a37-8ab5-1f0ed58c81e3",
+  "643622a0-b952-44cc-99e6-83582c60c92c",
+  "ff3cbfe5-f0e5-4abf-9448-b993b8f7ecaf",
+  "ec90edbd-a4f9-4759-99c7-203b4032fe69",
+  "42ae9c7c-87c1-4e93-925d-0bb5e479920e",
+  "d52ab15a-5384-42dd-9443-6829647a94a4",
+  "d1b2342a-cf99-4dd4-82ac-a94b4391837e",
+  "62dbd4b7-d647-4fca-8c60-683a226c873f",
+  "1c88b660-1e7e-4f13-a89f-44b7e2035cb4",
+  "53c862ec-2538-4558-8f18-3e88212443e8",
+  "b0f9ee3e-ceb5-4777-99ae-2ba1b804960c",
+  "4ede8812-edbb-4075-aa7e-81a19d10e21b"
+ ],
+ "drop": [
+  {
+   "id": "8c16aca1-d522-4f29-abc7-1243e0e00e8f",
+   "why": "dup_set",
+   "note": "same wasabi/horseradish fact as d1b2342a; kept d1b2342a",
+   "pass": 1
+  },
+  {
+   "id": "ef12e715-fa01-444d-9744-0896b0aa59da",
+   "why": "dup_set",
+   "note": "same cranberry flooding fact as 1c88b660, which has the clearer one-word spoken answer",
+   "pass": 1
+  },
+  {
+   "id": "569c5e39-55b5-459b-936d-3fda87950d5b",
+   "why": "dup_set",
+   "note": "same vanilla/orchid fact as 4ede8812; this one has a clumsier lead-in",
+   "pass": 1
+  },
+  {
+   "id": "f8ae7798-800a-46b0-809d-89b9fd8c4edc",
+   "why": "dup_set",
+   "note": "same peanut answer as d52ab15a; the legume angle is more surprising",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

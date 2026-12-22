@@ -1,0 +1,44 @@
+{
+ "drop": [
+  {
+   "id": "adea7900-115b-417d-965a-a04503e0961d",
+   "why": "dup_set",
+   "note": "same Walkman fact as 426d973d"
+  },
+  {
+   "id": "57cc75a8-6490-445b-80e6-a68ebbaa289a",
+   "why": "dup_set",
+   "note": "same strongmen costume fact as 4cf98121; open question kept"
+  },
+  {
+   "id": "a61e14d8-7a30-480b-bebd-eea56cfbd597",
+   "why": "dup_set",
+   "note": "same 'costume does not let you fly' warning as b8ae2899; awkward wording"
+  }
+ ],
+ "keep": [
+  "e3f12402-b5fa-4755-abfd-693c72bfdcfe",
+  "a47672ee-24f7-4608-9d24-3782807a0c41",
+  "56e9e9fc-d86d-497d-a039-5b1672b98c32",
+  "270b4026-30a1-40a7-861f-cf60314f514c",
+  "b8ae2899-5b37-43bc-b420-1d9929bcf186",
+  "ef96567b-e033-4c0a-9831-a3b4d9a64a40",
+  "c8771749-aa05-499b-b26d-4fa1b0bd1139",
+  "c224b41b-ed5e-468e-809c-c3d0fe7edd5d",
+  "ee649e49-4c6a-46bd-be1a-40caed11434d",
+  "4cf98121-1159-45d9-9f6c-f1dc1cdc67e2",
+  "a111c8ae-4139-416e-99d8-03041ca4f655",
+  "426d973d-23be-40a3-9d50-4850d428d1be",
+  "a248c3c7-5951-4832-b1ac-dd7ebea8a0ab",
+  "e039da34-49b2-47f1-ac77-f41c5049c419",
+  "87bf1b25-ea36-4546-96b4-f2e4eaf4b2d9",
+  "138861e5-90f4-40f7-8d3f-dfb9382d2a97",
+  "e454bb6f-1224-4c0a-8624-eefa79d80eb6",
+  "87597a0f-bae9-43fb-a56d-ae42a2aef7ec",
+  "4399afa8-f5e4-443b-b6ac-51a7c31d2fbe",
+  "b844e9a2-d71a-4575-b9e8-b1064fbac002",
+  "605d1e0b-e792-41b2-90a7-0fbeaa5e931e",
+  "6a1ce47d-027a-45f9-89e1-a129f9524a71",
+  "9cd23f02-eba6-4169-8e15-550d64b947af"
+ ]
+}

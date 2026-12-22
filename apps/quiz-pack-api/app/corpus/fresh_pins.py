@@ -13,12 +13,14 @@ from __future__ import annotations
 import os
 
 OPUS = "claude-opus-5-5"
+# The question writer (founder 2026-12-22); every other Opus role stays on 5.5.
+GEN_OPUS = "claude-opus-5-6"
 SONNET = "claude-sonnet-5-5"
 
 ENV_PINS: dict[str, str] = {
     "LLM_GATEWAY": "direct",
-    "LLM_ROLE_GEN": OPUS,
-    "GENERATION_MODEL": OPUS,
+    "LLM_ROLE_GEN": GEN_OPUS,
+    "GENERATION_MODEL": GEN_OPUS,
     "GEN_ALT_SHARE": "0",
     "LLM_ROLE_CRITIQUE": OPUS,
     "CRITIQUE_MODEL": OPUS,

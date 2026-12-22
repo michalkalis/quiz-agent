@@ -137,7 +137,10 @@ def _role(env_name: str, default: str) -> str:
 # Logical role -> canonical (direct-provider) model id. Frontier-only for the
 # generation pipeline (founder policy 2026-07-30, generation-review fix run);
 # verified against the live OpenRouter catalog the same day.
-GEN = _role("LLM_ROLE_GEN", "claude-opus-5-5")
+# Founder 2026-12-22: new questions are written by Opus 5.6 (blind sk/en
+# comparison with Opus 5.5 on the same themes: same fact-check pass rate, same
+# fun rating, same price). Judges, checks, repair and translation stay on 5.5.
+GEN = _role("LLM_ROLE_GEN", "claude-opus-5-6")
 # Founder 2026-10-08: Opus 5.5 everywhere (blind test ≈ Fable 5.1 at ~40 % of
 # the cost per new question), but a share of generation keeps running on
 # Fable 5.1 so ratings can show over time which model is really better.
@@ -247,6 +250,7 @@ _REMAP_OPENROUTER = {
     # translation moves to Opus 5.5, ~20 % cheaper). Slugs verified live.
     "claude-fable-5-1": "anthropic/claude-fable-5.1",
     "claude-opus-5-5": "anthropic/claude-opus-5.5",
+    "claude-opus-5-6": "anthropic/claude-opus-5.6",
     # #196 track 196.4 offline helper roles (only reached without
     # ANTHROPIC_API_KEY; with it, Claude ids go to the Anthropic API).
     "claude-sonnet-5-5": "anthropic/claude-sonnet-5.5",
@@ -322,7 +326,10 @@ _SESSION_ALIAS_FOR_ID = {
     "claude-fable-5": "fable",
     "claude-fable-5-1": "fable",
     "claude-opus-5": "opus",
-    "claude-opus-5-5": "opus",
+    # Pinned ids, not the floating ``opus`` alias: on 2026-12-22 the alias had
+    # moved to Opus 5.6, so runs labelled 5.5 were written by 5.6.
+    "claude-opus-5-5": "claude-opus-5-5",
+    "claude-opus-5-6": "claude-opus-5-6",
     "claude-sonnet-5": "sonnet",
     "gpt-5-mini": "sonnet",
     "gpt-5.6-luna": "sonnet",  # FACTCHECK since 2026-12-13

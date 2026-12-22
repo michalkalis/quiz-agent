@@ -373,7 +373,7 @@ def test_stage_wiring_is_pinned_and_never_persists(monkeypatch, lang, answerer):
     stages = build_fresh_stages(lang, _NoDuplicates())
     assert not any(isinstance(s, PersistStage) for s in stages)
     gen = next(s for s in stages if isinstance(s, GenerationStage))
-    assert gen._generator.generation_model == "claude-opus-5-5"
+    assert gen._generator.generation_model == "claude-opus-5-6"
     assert gen._shape_classifier._model == answerer
     assert (
         next(s for s in stages if isinstance(s, AnswerabilityStage))._checker._model

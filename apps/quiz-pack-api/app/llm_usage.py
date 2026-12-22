@@ -99,6 +99,8 @@ _PRICE_TABLE_USD_PER_1M: dict[str, dict[str, float]] = {
     "claude-fable-5-1": {"input": 10.00, "output": 50.00},
     "claude-fable-5.1": {"input": 10.00, "output": 50.00},
     "claude-fable-5": {"input": 10.00, "output": 50.00},
+    "claude-opus-5-6": {"input": 4.00, "output": 20.00},
+    "claude-opus-5.6": {"input": 4.00, "output": 20.00},
     "claude-opus-5-5": {"input": 4.00, "output": 20.00},
     "claude-opus-5.5": {"input": 4.00, "output": 20.00},
     "claude-opus-5": {"input": 5.00, "output": 25.00},

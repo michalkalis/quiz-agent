@@ -87,7 +87,8 @@
    "media_urls": [
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-reel.mp4",
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-reel.jpg"
-   ]
+   ],
+   "tiktok_buffer": "6b2a2955b73269c5662ffdae"
   },
   {
    "key": "release-reel-ig_skcz",
@@ -114,7 +115,8 @@
    "media_urls": [
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-cs-reel.mp4",
     "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-cs-reel.jpg"
-   ]
+   ],
+   "tiktok_buffer": "6b2a295657f52dcb110bb273"
   }
  ],
  "alternates": {

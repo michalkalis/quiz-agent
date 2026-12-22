@@ -66,13 +66,18 @@ _SCENE = {
 # Founder 2026-12-18 / 12-20: new questions were random facts nobody enjoyed; this
 # choice-of-fact rule fixed it in the trial wave he approved. It stands in the seed
 # pick (``seed_research``) and in the brief, so a dull fact is not picked at all.
+# The last two sentences are his comments on single questions (2026-12-22).
 FUN_FACTS = (
     "The choice of fact decides whether the quiz is fun. The answer is either known "
     "to most of these players or can be worked out or guessed with a bit of thought, "
     "and hearing it feels good (a small surprise, a smile, 'of course!'). Never "
     "record-keeping trivia (exact dates, who was first, minor names, numbers nobody "
     "remembers), details only fans know, or facts that are dull even when known. "
-    "Fewer items are better than a weak one."
+    "Fewer items are better than a weak one. Popular TV, talent and reality shows "
+    "are fun, not niche: who won, who hosts and what happens in them is fine, which "
+    "season number or how much prize money is not. No fact that rests on slang, a "
+    "nickname or a saying many adults there have never heard, and no real crimes, "
+    "scandals or political affairs, not even through a film or documentary about them."
 )
 
 PLAYER = (

@@ -1,0 +1,62 @@
+{
+ "keep": [
+  "2793a3e3-2aca-4195-81c0-77b7aabf8527",
+  "683c75ce-f32f-4af6-964d-a3d769c64574",
+  "11c3c84c-fda3-4789-a70a-b3904a4be2af",
+  "e9c99240-cf9e-4296-bb10-b5f93bd57d91",
+  "62d7a889-4ba1-4d65-9d6e-9f795d29a08e",
+  "1aa95c5c-c872-40b6-9159-72b07e164420",
+  "b000348f-6356-4b63-af44-29dd314c49b2",
+  "5a004003-af52-473e-b28c-db1d53528fb3",
+  "5679d143-5d8c-43e3-b373-2e70d48b6b6f",
+  "a3eb45c9-94b5-4634-86d4-ea3d0228a04b",
+  "3df9ec46-a751-42f6-8bca-f35afdef0bb4",
+  "4d86eb2b-6cf5-464d-8801-1615e45e0019",
+  "ec471700-2f2d-4ce7-a4ab-85e4e19c3fe0",
+  "8c1f3864-9975-462b-a45e-e293592a9f13",
+  "308257bf-cd1d-445e-90d6-59f86d6f4e81",
+  "95ce7238-4869-4c56-8ad6-8a7287debacb",
+  "ccb133ee-394c-4a0f-b771-7f26abcd3618",
+  "8930508c-73fd-4842-b0f1-a13d90ed4693",
+  "51fc4d5a-7113-4422-b950-b76bf8787461",
+  "c0643297-34ea-46e2-abc3-f848968cf282",
+  "1240cf2f-2f5c-4f2a-8f32-4f3f3a82af23",
+  "7dec7f41-4b4c-43f6-a036-32e4de20ae8f",
+  "e2650329-f344-4388-be08-6b5fe0c9278f",
+  "1804cffb-0a99-4293-bcd9-4a762e89e0bd"
+ ],
+ "drop": [
+  {
+   "id": "31f8d422-8201-472a-9eab-9b3f8c70bdc0",
+   "why": "dup_set",
+   "note": "Stejný fakt jako 308257bf (lenochod slézá na záchod); 308257bf má jasnější odpověď jedním slovem",
+   "pass": 1
+  },
+  {
+   "id": "ba20f18f-6fc4-4cc1-acc4-afbe290fe74f",
+   "why": "dup_live",
+   "note": "LIVE už má otázku o včelím vrtivém tanci, který ukazuje, kde je potrava",
+   "pass": 1
+  },
+  {
+   "id": "3ec3d738-46be-43c9-8806-12cc3849232f",
+   "why": "dup_set",
+   "note": "Stejný fakt (hroch) jako 5679d143, ta má lepší možnosti (tuleň) i vysvětlení",
+   "pass": 1
+  },
+  {
+   "id": "67e16d4a-6646-45c6-91e6-cd35e1b2cd30",
+   "why": "dup_live",
+   "note": "LIVE už má otázku o včelím vrtivém tanci, který ukazuje, kde je potrava",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "8930508c-73fd-4842-b0f1-a13d90ed4693",
+   "field": "source_excerpt",
+   "new": "Seahorses ... male pregnancy: the female deposits eggs in the male's brood pouch, and the male gives birth to live young.",
+   "why": "Fakt platí: mláďata nosí a rodí sameček mořského koníka. Uvedený excerpt se ale týká jen tvaru hlavy, ne samečkova těhotenství, a proto ho opravuji. Změna se týká jen excerptu."
+  }
+ ]
+}

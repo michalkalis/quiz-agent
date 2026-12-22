@@ -1,0 +1,82 @@
+{
+ "keep": [
+  "16e10e26-7b6d-4068-a62c-f3a151b7af21",
+  "ef962f98-671e-42ad-8270-8aa195cc517c",
+  "4014ef3e-f801-4692-a8ac-967947a4e58d",
+  "bdf774c1-e519-4c12-9d6f-b230cbe92099",
+  "bc6c9f88-f343-4394-a363-22079425d86e",
+  "2022148c-8f63-489e-a0f0-4a28c1b2816e",
+  "1476ae2f-77ec-485c-9d3d-6933e5c8a2b8",
+  "525db378-a6cc-4d1b-b35b-b0d80171d87f",
+  "50952865-9d21-4168-be33-3b412f3d05f0",
+  "256d3dcf-73c6-4b08-8f4d-a544502f61de",
+  "48344912-d0f3-4c90-8e90-8b6883dd8d29",
+  "166af42e-1c49-4350-b0bb-15694fa7fb1a",
+  "20e0357f-7fd7-42e4-8159-01a7a3d0ff6e",
+  "0bc1a855-502a-4ad4-a55b-ac5faddb2e06",
+  "cd2a8a74-5f67-41de-9309-a354ad65a656",
+  "6f5e5052-674c-407e-b7db-cce8bb12b54d",
+  "12549fd7-6cdd-495b-b363-d613904f40bc",
+  "b500483b-0c11-4576-af11-5d1ac82b4064",
+  "c5bb9d5b-8ea0-4795-8c63-c5045d716e09",
+  "de314c44-fbc2-4aa1-8e0a-0946c4f156e9",
+  "ee7cfdca-34a6-4f30-8cb1-5c8c6e813e37",
+  "915a5843-3384-4e0b-bd80-0c43d7b10e9a",
+  "88b14705-e09d-4bbb-a69c-5079d8fdbed9",
+  "bc29ab91-a4ea-40eb-8656-3868cf6053de",
+  "6dafaada-3f4f-428b-90d6-d4b41de21028",
+  "a6002f3e-1ef9-419f-9e12-c2a8d42b8c50",
+  "cac28ca9-f7f7-4072-b0ea-a0183ddacf3b",
+  "1476cc0f-d5a7-4219-8fd2-30c001c6b8f8",
+  "9113adcd-f927-4dd3-9883-b8450ab14dd9",
+  "7fae0ff5-e758-410d-9275-a4c7a65a6dc4",
+  "79bcf9c7-5f98-4fe9-b3b1-1010bc736025",
+  "80cbfbc8-afaf-400f-a32e-eee621ee3e5b"
+ ],
+ "drop": [
+  {
+   "id": "4e5feb43-0980-4cd7-b049-24301e6f5358",
+   "why": "dup_set",
+   "note": "same sloth fact as 166af42e",
+   "pass": 1
+  },
+  {
+   "id": "006b0c97-e42e-4772-8f60-d9b72598359e",
+   "why": "off_category",
+   "note": "asks about a film plot, not science or nature",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "48344912-d0f3-4c90-8e90-8b6883dd8d29",
+   "field": "alternative_answers",
+   "new": [
+    "Smrekovec opadavý"
+   ],
+   "why": "Larch (smrekovec) is correct, but 'Červený smrek' is a name for Norway spruce (Picea abies), which keeps its needles, so it is a wrong alternative answer. Removed."
+  },
+  {
+   "id": "bc29ab91-a4ea-40eb-8656-3868cf6053de",
+   "field": "alternative_answers",
+   "new": [
+    "svätojánske mušky",
+    "svätojánskej muške",
+    "svetluška",
+    "svetlušky",
+    "svetluška svätojánska",
+    "svietivka",
+    "svietivka svätojánska",
+    "svätojánka",
+    "jánska muška"
+   ],
+   "why": "The fact is right. The Slovak Wikipedia article's main names are svietivka svätojánska and svetluška svätojánska. 'Svätojánska muška' is only a colloquial name, so the accepted answers need the official names and a better source."
+  },
+  {
+   "id": "bc29ab91-a4ea-40eb-8656-3868cf6053de",
+   "field": "source_url",
+   "new": "https://sk.wikipedia.org/wiki/Lampyris_noctiluca",
+   "why": "The fact is right. The Slovak Wikipedia article's main names are svietivka svätojánska and svetluška svätojánska. 'Svätojánska muška' is only a colloquial name, so the accepted answers need the official names and a better source."
+  }
+ ]
+}

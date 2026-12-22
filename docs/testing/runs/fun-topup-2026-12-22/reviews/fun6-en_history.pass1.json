@@ -1,0 +1,43 @@
+{
+ "drop": [
+  {
+   "id": "b9a2c696-a01d-41fb-be42-ec181ed8c37d",
+   "why": "dup_live",
+   "note": "A live question already says embalmers pulled the brain out through the nose"
+  },
+  {
+   "id": "7a81dcc1-ac59-455c-a28e-6b1efc7b4d8d",
+   "why": "off_category",
+   "note": "Asks about a detail in an animated film, not history"
+  },
+  {
+   "id": "25938987-0a3e-48af-9c1c-88ccc885e1c2",
+   "why": "off_category",
+   "note": "Trivia about how a comedy film was made, not history"
+  }
+ ],
+ "keep": [
+  "6de4af38-0039-453e-be90-e256219b36d4",
+  "971cbb77-3020-4e69-821f-924b7050653b",
+  "0fafea42-dda0-4a9a-a236-8e3acbda1ef5",
+  "59878799-cfc9-4234-a345-5414a7b39f07",
+  "d3556eef-627f-409f-bbd6-17c2c92db180",
+  "2175b4dc-9a7d-42c3-a1f7-984eb6f01dbf",
+  "4857d869-1869-4623-820e-f653476613bd",
+  "0ceec259-ce47-47d2-9afa-b76c62c3e244",
+  "288b3cd3-a93a-4d12-a7f9-4bce29a581cb",
+  "8cb72efb-c6de-45ee-ac5e-5ef657ae831d",
+  "1d08a23d-a407-4a2b-88c8-60d2509b855a",
+  "b85c4e41-69c8-4747-b235-d0a78ecf2edb",
+  "ded85961-f870-4a82-8b1f-994172cea3b8",
+  "8349ce49-83c7-4e80-a3a8-6fa8acd17c29",
+  "4bcd9081-1dcc-4f2c-b00a-3fcbf6613f86",
+  "41a8d28f-9272-492d-ac02-88e806d0fdc7",
+  "9644ad66-6b0f-43a1-8ff6-ec1f58b4440f",
+  "72d7680c-4a4b-43fa-bce5-e97922099cd7",
+  "b2e0f566-bab6-4d40-82e2-0f62dc32791e",
+  "79e86868-fc91-4049-a61e-69ed3f645032",
+  "364095b4-f08f-4c99-bb31-35ea9a19a187",
+  "6ba582d5-6617-4e6f-aebb-47737e961838"
+ ]
+}

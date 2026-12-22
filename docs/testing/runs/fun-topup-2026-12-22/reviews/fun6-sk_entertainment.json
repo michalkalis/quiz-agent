@@ -1,0 +1,31 @@
+{
+ "keep": [
+  "8c05b7be-1903-464a-8ca9-532633979b17",
+  "f047493d-a712-41da-adf2-f083eed8407b",
+  "9bfdea25-a44b-4b37-9dc5-5b73aae291d8",
+  "7fd6ade7-0766-48f6-99b4-1b909b7a1b81",
+  "8b6c9664-d212-4b7b-a6e9-2d454487ce88",
+  "e50b880f-bf32-4c92-8c17-325f8dd2e8b2",
+  "7a392cf2-02a0-4965-91c1-a694377479c9",
+  "8d22b034-95a4-4123-88f6-ddcf41d9164c",
+  "92915c71-369a-4932-a0a3-f4a9453f65d1",
+  "485a5288-118b-45ac-809a-52647ab9ffba",
+  "d9707ea7-ab80-43cb-9e83-0a96414e7a0e",
+  "90e67350-4f32-47b3-b64e-78188755794b",
+  "6e42cfdc-19f7-4725-a99f-1430a80941f3",
+  "57040048-9862-495e-aa0d-df4bc3500694",
+  "f9606635-390d-4d2d-82e4-456b25bef880",
+  "05c87ff8-3ec0-433b-a167-96a8c85e17e1",
+  "993d335f-960c-45e1-b944-6c6dab3aa19a",
+  "2eaa753f-2a0a-4cd3-8d69-b66a8e840fec"
+ ],
+ "drop": [
+  {
+   "id": "35e4669c-65a2-40db-a93d-dfb6d5a92811",
+   "why": "verify_drop",
+   "note": "cs.wikipedia says only that the golden buzzer sends the contestant straight to the final. It says nothing about golden confetti, and my search found no source for it. The explanation also says only 'postupuje priamo ďalej', which is vague. Because the key fact can't be verified, I'm dropping the row.",
+   "pass": 2
+  }
+ ],
+ "fix": []
+}

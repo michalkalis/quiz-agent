@@ -1,0 +1,48 @@
+{
+ "keep": [
+  "cf578d6b-0843-401d-bab6-0c5234ea0669",
+  "bd8dddf5-4b8e-4581-8973-2fe3ce828e39",
+  "274383f9-1705-499f-9a4e-f8b9d9129133",
+  "5480e1bc-0dce-4514-8a66-4403b1953f96",
+  "1c02747a-b7cb-432c-a4d9-13a487146997",
+  "f98c4086-a1ef-4cd8-a3af-727a5debd790",
+  "72cbe589-3a0d-4f8a-ba1b-9b427155dc6b",
+  "cb32461b-4b25-4518-8456-dcb0f9d66f65",
+  "798173af-eedd-4c0b-80b1-608bc90f2c29",
+  "b8a44903-dc85-4cc7-bc9a-499aa71c09fa",
+  "291362a7-f3cf-466e-a65d-985bed7b8789",
+  "aaa0d7d2-98b0-4d18-807f-a83fc3e30a32",
+  "c970a862-a2d9-49f0-86a6-139090c8b323",
+  "21c60d99-95f7-440e-9abb-1bf290885ac4",
+  "541ba05b-d607-49a3-8854-de70be241ada",
+  "7ea6b8c8-3b45-473c-b016-5ac1b4085fa3",
+  "96259be3-2841-46e1-8651-929cb6423e0a",
+  "18cc8911-5af7-4a61-83aa-6c77d8ade6bf",
+  "ddef83ce-0d73-46ae-a70a-159118b74641",
+  "429363bb-b071-44d8-be32-605c4efcd120",
+  "a4a11930-ee39-4a15-b39b-7be15aa586cd",
+  "be083cb5-9c2e-4c65-a530-b5715579e218",
+  "7cd200dc-879c-4950-9d89-ca1a64503068",
+  "d86df9dd-0fd8-4e8f-9bd8-96f063abfaed",
+  "0e5bdabc-27c6-4903-aa7f-4bf2832d8cb2",
+  "03e2108a-650b-4142-ba1e-0feec6b6ef42",
+  "aaedd8a2-2281-4412-8c1c-dd4c8687fc32",
+  "6fd89b4a-ef91-450f-a9cf-0ebf1e0e909c",
+  "3bf302b8-eb65-4b97-826e-97396503ac31",
+  "a92e707b-8e77-4b60-89d4-737e5e8dad0d",
+  "eafaf950-10b7-471e-9c8e-f7c4335edbba",
+  "70d78d01-87af-4aea-938f-8dc17ef0d445",
+  "7fba479b-1670-4000-979b-c33b88e1de77",
+  "54fd150e-d6c6-4619-a953-168a4b58fe54",
+  "7d740877-27d0-4730-9fe3-9f33ff12b388"
+ ],
+ "drop": [
+  {
+   "id": "a9bdaa3e-c277-4418-9ffd-343a11955357",
+   "why": "violence",
+   "note": "rests on a Sim drowning in a pool",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

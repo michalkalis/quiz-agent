@@ -1,0 +1,71 @@
+{
+ "keep": [
+  "cac72d15-deac-4de7-99dd-1a8a811d2f40",
+  "f9a66164-9318-4866-9b49-7fe54f91190e",
+  "c57b1ea7-9a59-45b6-b8d1-5c8868e3b713",
+  "0cbf8c1d-9de1-4615-8f67-b56d724260b0",
+  "8e83f8c4-2870-4b3f-846e-33cc1c661ff6",
+  "18bd10ba-7f10-47c3-85ca-eeee2d7b393e",
+  "b0a95006-e568-4727-85ae-d639a69a1d00",
+  "ba4bbfa5-7342-4668-b0a4-f259a3fabe9d",
+  "73ebedf0-0bac-4404-bc89-832193d6fac3",
+  "cc7d1ce8-cd66-467d-98c2-134abc2253ab",
+  "b722d3c6-b645-453d-abaf-d78f3e369bc3",
+  "2be05c79-0436-4084-875a-a35e35ed41b1",
+  "ec4a2ac4-0b39-43d7-b24d-cddf5ed1478f",
+  "f6ec5dd8-8356-4c36-8d03-d05b5f6e53c5",
+  "595c02aa-c3ac-4245-8b64-ae85fa0cdcff",
+  "fb6e3b4e-c38d-4b87-815b-f17c9ac79f47",
+  "ecb85f5c-3e8c-46ed-9008-17d8aa5ce245",
+  "591fcc7a-1903-4085-b889-c4b0c7bad992",
+  "ae19d4b9-0759-4058-b03f-9df47137d171",
+  "8befbdab-b56c-4316-b77b-900e523051a3",
+  "cd1dab3c-9eac-4da7-a688-3c1f594a4613",
+  "387afaa9-2a24-453e-abcd-e8e99128d981"
+ ],
+ "drop": [
+  {
+   "id": "47098738-c602-4c5c-92e6-f693f682fab8",
+   "why": "dup_set",
+   "note": "Same as 8befbdab; kept the one that says it is Krasomila's castle",
+   "pass": 1
+  },
+  {
+   "id": "307f355c-048b-4d3e-bbba-76fa3d72dde3",
+   "why": "dup_set",
+   "note": "Same fact as cd1dab3c (Olaf and summer); kept cd1dab3c, which reads more naturally",
+   "pass": 1
+  },
+  {
+   "id": "d2353e90-26dd-4786-8c67-47266831b866",
+   "why": "dup_set",
+   "note": "Same as 387afaa9; kept that one because it uses the Slovak dub name Oslík",
+   "pass": 1
+  },
+  {
+   "id": "91749768-fa9f-41c4-b429-d547361e8d0f",
+   "why": "violence",
+   "note": "Current politics: the answer is the current US president",
+   "pass": 1
+  },
+  {
+   "id": "4dd1b09b-ed06-479d-ad81-6fc87f52ab62",
+   "why": "verify_drop",
+   "note": "The source only says Old Shatterhand becomes a blood brother, not that they mixed blood. In the film this follows the fight and the amulet proof, which is a late plot outcome. The answer and explanation are not supported, and the question is ambiguous between the film and the novel.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "b0a95006-e568-4727-85ae-d639a69a1d00",
+   "field": "alternative_answers",
+   "new": [
+    "chlapi",
+    "páni",
+    "men",
+    "prší mužov"
+   ],
+   "why": "Fact right (It's Raining Men). Alternative list has a duplicate 'muži'; cleaned up."
+  }
+ ]
+}

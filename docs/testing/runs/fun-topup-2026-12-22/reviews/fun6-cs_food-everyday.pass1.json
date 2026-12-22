@@ -1,0 +1,36 @@
+{
+ "drop": [
+  {
+   "id": "dcba22cf-84bf-4480-b08e-59477d8013c0",
+   "why": "dup_live",
+   "note": "Live question already states the carp is kept in the bathtub; also a cliché"
+  },
+  {
+   "id": "c6d18ac8-860c-4f1e-9f6a-6729edbb4b8c",
+   "why": "off_category",
+   "note": "Asks an Inuit word meaning; no food/ice-cream link in the question"
+  }
+ ],
+ "keep": [
+  "6aa75e1c-d71c-4d97-a82a-7be4c4b52345",
+  "57ff9d55-ab68-411f-9195-2a8b59ff80ab",
+  "62f8229a-633c-4b24-bb0e-08e9b57ef658",
+  "805356a6-a51d-4254-8939-6a7795914239",
+  "13febc60-16cf-474b-bfda-7acf00ab2276",
+  "8316aba2-8efb-4bdd-82df-f7921735400c",
+  "fe24d079-a44d-4ea5-b74c-bb56e5d32c26",
+  "fe62fdd0-35d1-4e2d-a2aa-ab746cf2145b",
+  "c93e4730-0a20-4a9e-ba08-4fc88972c265",
+  "39d8f9ce-92a3-4b8f-88ff-c070cdb215ec",
+  "f61fe2a1-2c7b-4575-b535-01e2b883ba05",
+  "e3536a7e-1cbe-48a7-a8aa-0007fcbdaefc",
+  "6247f146-2a9c-4733-85e7-76adf9c01e02",
+  "872fbe9f-014e-46c1-978e-f41ebb43cb50",
+  "dda4d142-2016-4eb2-99c5-a8868dc9fd0c",
+  "adbc60fd-8bc0-4b51-a8d6-5bd3d1cfbfab",
+  "32f6a854-8856-4144-a5bf-c593dd490103",
+  "d588f4c3-7f3e-4a9a-9ce1-4ace25c4260a",
+  "b8059ecb-c647-4ca2-96c6-47d00c9f53e4",
+  "28fda846-7c8e-4a8d-a5a2-d5f52ac49a5f"
+ ]
+}

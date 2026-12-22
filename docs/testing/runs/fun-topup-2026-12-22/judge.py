@@ -13,6 +13,7 @@ rows = json.loads((RUN / "judge" / f"input-{lang}.json").read_text())
 out = RUN / "judge" / f"verdict-{lang}.json"
 done = json.loads(out.read_text()) if out.exists() else {}
 done.update({r["id"]: r["prev"] for r in rows if r.get("prev") and r["id"] not in done})  # judged on 12-18 with the same prompt
+out.write_text(json.dumps(done, ensure_ascii=False))  # also when nothing is left to judge
 rows = [r for r in rows if not r["category"].startswith(("extra-", "family-"))]
 rows = sorted([r for r in rows if r["id"] not in done], key=lambda r: r["category"])
 REASONS = ["obscure", "too_hard", "dull", "record_trivia", "foreign_detail", "fans_only"]

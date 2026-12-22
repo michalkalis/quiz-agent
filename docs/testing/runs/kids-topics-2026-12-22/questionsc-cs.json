@@ -1,0 +1,218 @@
+[
+ {
+  "id": "0bfe9c22-7719-5a43-9966-855643d2a271",
+  "question": "Co bylo legrační na úplně prvních postavičkách v Robloxu, když někam šly?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "První verze Robloxu byly hodně jednoduché a postavičky v nich ještě nebyly rozpohybované.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Roblox",
+  "source_excerpt": "These early versions of Roblox were extremely basic, with player avatars having not been animated yet",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-10",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Nehýbaly nohama",
+   "b": "Chodily jen pozadu",
+   "c": "Chodily po rukou"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "bea4613b-089e-5f37-9854-96ec2a7352a3",
+  "question": "Roblox se jednou spojil s restaurací a rozdával lidem opravdové jídlo. Která mexická dobrota zabalená v tortille to byla?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Burrita zadarmo dostávaly každý den tisíce lidí.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Roblox",
+  "source_excerpt": "to give $1 million of burritos away to the first 30,000 people every day",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-11",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Burrito",
+  "alternative_answers": [
+   "Burrita",
+   "Burito"
+  ]
+ },
+ {
+  "id": "fee9eec5-7e2f-5847-b8d6-91fc88d8f7ba",
+  "question": "Tvoje postavička v Robloxu sedí na židli. Co s ní musíš udělat, aby vstala, i když doma u večeře se to nedělá?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Jakmile hráč v Robloxu vyskočí, přestane sedět.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Seat.md",
+  "source_excerpt": "When a player jumps, they are removed from the seat.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Vyskočit",
+  "alternative_answers": [
+   "Skočit",
+   "Skok",
+   "Vyskočí",
+   "Poskočit"
+  ]
+ },
+ {
+  "id": "bc222778-9e55-51f6-a8ff-a0dee43d9de5",
+  "question": "Kouř a jiskry v Robloxu vypadají jako opravdové, ale je to jen chytrý trik. Z čeho jsou?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Roblox vypouští ploché obrázky, které dohromady vypadají jako oheň, kouř nebo jiskry.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/effects/particle-emitters.md",
+  "source_excerpt": "Particle emitters emit 2D images to simulate special effects like fire, smoke, and sparks.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-14",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Z plochých obrázků",
+   "b": "Z maličkých kostiček",
+   "c": "Z videí opravdového kouře"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "f66ea46c-7dfe-5e00-86ab-5859585d814d",
+  "question": "V Adopt Me! spojíš čtyři obyčejné mazlíčky v jednoho neonového a čtyři neonové v jednoho meganeonového. Kolik obyčejných potřebuješ na meganeonového?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Na každého ze čtyř neonových padnou čtyři obyčejní a čtyřikrát čtyři je šestnáct.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Adopt_Me!",
+  "source_excerpt": "four fully grown neon pets can be combined into a \"Mega-Neon\" pet.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-16",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Šestnáct",
+  "alternative_answers": [
+   "16",
+   "Šestnáct mazlíčků"
+  ]
+ },
+ {
+  "id": "c9156dbd-2436-5039-9904-3ef5d1843291",
+  "question": "Ve hře Steal a Brainrot kolem tebe projíždějí legrační postavičky na prodej, jako nákup u pokladny v supermarketu. Na čem jedou?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Pás vede prostředkem mapy a hráči si z něj můžou postavičky kupovat.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Steal_a_Brainrot",
+  "source_excerpt": "A conveyor belt bisects the map, offering players the opportunity to purchase Brainrots",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-19"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-19",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na pásu",
+  "alternative_answers": [
+   "Na běžícím pásu",
+   "Na pojízdném pásu",
+   "Na dopravníku",
+   "Pás"
+  ]
+ }
+]

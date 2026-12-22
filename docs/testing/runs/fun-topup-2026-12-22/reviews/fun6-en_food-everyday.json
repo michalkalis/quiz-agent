@@ -1,0 +1,40 @@
+{
+ "keep": [
+  "ea8eff32-67ad-477a-8b5c-db67a7b0fbe1",
+  "3e9bfb94-cf93-4c88-b6e7-8dc8ca5bf910",
+  "014744ce-61e6-44a1-8477-e64e62bff642",
+  "38f64e09-7aa9-4aed-9d61-b299b5c4a0fc",
+  "e2b18c57-6705-467b-9391-5a5c8a6e7032",
+  "ca0c7ea9-cf38-4c01-94f9-0aee656e8e79",
+  "ace93524-349f-4e91-ac4b-80803626904e",
+  "007f18c4-e92a-45fe-a101-ef3ebdbe3491",
+  "ea77f8ab-8930-4e87-bae2-7873cb20962a",
+  "e5960569-cab0-40e4-9578-99c6aad7a03a",
+  "03a68d9a-0196-4a94-a47a-742ef7f3cd1e",
+  "f5c3a582-3f27-4f51-9dad-526a489b19d3",
+  "59b47ab3-0074-4425-a29a-b43f2e8b72c6",
+  "5314366d-5de7-442b-ab37-a17f72725d68"
+ ],
+ "drop": [
+  {
+   "id": "dfbcff74-7e3f-4a34-bab3-e8670ff2366c",
+   "why": "dup_live",
+   "note": "LIVE has the true/false question saying the small jeans pocket was not made for coins (it was for a watch)",
+   "pass": 1
+  },
+  {
+   "id": "aa9c9190-50ed-4f26-9d90-677f236c3963",
+   "why": "dup_live",
+   "note": "LIVE already says Häagen-Dazs is made up and means nothing",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "59b47ab3-0074-4425-a29a-b43f2e8b72c6",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Christmas_pudding",
+   "why": "Fact is correct: brandy is warmed and set alight. The source_url is a wikipedia.org/wiki/Plum_duff link, which is not the best page. The Christmas pudding article confirms the quote, so I switched the source to it."
+  }
+ ]
+}

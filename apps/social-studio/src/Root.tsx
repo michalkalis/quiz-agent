@@ -10,6 +10,9 @@ import {HOOK_SOLO_MS, LEAD_MS, reelTimeline, roundTimeline} from './timing';
 import {loadBrandFonts} from './theme';
 import {HomeMoment, ResultMoment, RoundEndMoment} from './three/AppMoments';
 import {Koala3D, koalaFrames} from './three/Koala3D';
+import {HostRound} from './host/HostRound';
+import {HOST_PX, PlushSheet} from './host/PlushSheet';
+import {LIBRARY} from './host/poses';
 import {Look} from './three/Look';
 import {Race3D, raceFrames} from './three/Race3D';
 import {Same3D, sameFrames} from './three/Same3D';
@@ -120,6 +123,7 @@ export const RemotionRoot: React.FC = () => (
 		<Composition id="AppResult" component={ResultMoment} width={804} height={1748} fps={FPS} durationInFrames={236} />
 		<Composition id="AppRoundEnd" component={RoundEndMoment} width={804} height={1748} fps={FPS} durationInFrames={165} />
 		<Composition id="AppHome" component={HomeMoment} width={804} height={1748} fps={FPS} durationInFrames={176} />
+		<Composition id="PlushSheet" component={PlushSheet} width={HOST_PX} height={HOST_PX} fps={30} durationInFrames={LIBRARY.length} />
 		<Composition id="Look3D" component={Look} width={1080} height={1080} fps={30} durationInFrames={3} />
 		<Composition
 			id="FiveSeconds"
@@ -149,6 +153,16 @@ export const RemotionRoot: React.FC = () => (
 			fps={FPS}
 			durationInFrames={1500}
 			defaultProps={ROUND_SAMPLE}
+			calculateMetadata={roundMetadata}
+		/>
+		<Composition
+			id="HostRound"
+			component={HostRound}
+			width={1080}
+			height={1920}
+			fps={FPS}
+			durationInFrames={1500}
+			defaultProps={{...ROUND_SAMPLE, host: 'flat' as const}}
 			calculateMetadata={roundMetadata}
 		/>
 		<Composition

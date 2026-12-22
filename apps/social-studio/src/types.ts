@@ -88,7 +88,14 @@ export type RoundItem = {
 	/** The answer said by the app voice (path under public/), or null = shown only. */
 	answerAudio: string | null;
 	answerMs: number;
+	/** Voice level per video frame of both clips (only with `host`, moves the mouth). */
+	questionLevels?: number[];
+	answerLevels?: number[];
 };
+
+/** Which mascot hosts the video, big on screen: `flat` = the app's drawing, `plush` = the 3D plush one.
+ * The two versions differ only in the mascot (A/B test, founder 2026-12-22). */
+export type Host = 'flat' | 'plush';
 
 export type RoundProps = {
 	items: RoundItem[];
@@ -97,4 +104,6 @@ export type RoundProps = {
 	opening?: Opening;
 	/** Replaces the language's opening line ("3 trivia questions…"), e.g. for a holiday round. */
 	openLine?: string;
+	/** Set: the layout with a big host (src/host/HostRound.tsx); unset: the usual round. */
+	host?: Host;
 };

@@ -8,11 +8,11 @@ import path from 'node:path';
 import type {Language} from '../src/types';
 import type {SceneClip, SceneProps} from '../src/three/types';
 import {APP_DIR, CACHE_DIR, PUBLIC_AUDIO_DIR} from './paths';
+import {voiceLevels} from './levels';
 import {SFX, wav} from './sfx';
 import {ownClip, usableClip} from './voice';
 import {audioDurationMs, timeWords} from './whisper';
 
-const FPS = 30;
 /** The player in English scenes, same voice as in the app demo reel (founder approved 2026-11-06). */
 const PLAYER_VOICE = 'cgSgspJ2msm6clMCkdW9';
 type Line = {id: string; voice: 'app' | 'player'; text: string; show?: string};
@@ -33,16 +33,6 @@ async function eleven(url: string, body: object, file: string): Promise<string> 
 
 const sha = (x: unknown) => createHash('sha1').update(JSON.stringify(x)).digest('hex').slice(0, 16);
 
-/** Loudness per video frame, 0..1 of the clip's own loud level. */
-function levels(file: string): number[] {
-	const pcm = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-ac', '1', '-ar', '12000', '-f', 's16le', '-'], {maxBuffer: 1 << 26});
-	const s = new Int16Array(pcm.buffer, pcm.byteOffset, pcm.length >> 1);
-	const n = 12000 / FPS;
-	const rms = Array.from({length: Math.ceil(s.length / n)}, (_, i) => Math.sqrt(s.subarray(i * n, (i + 1) * n).reduce((a, v) => a + v * v, 0) / n));
-	const top = [...rms].sort((a, b) => a - b)[Math.floor(rms.length * 0.92)] || 1;
-	return rms.map((v) => Math.round(Math.min(1, v / top) * 100) / 100);
-}
-
 const file = process.argv[2];
 const script = JSON.parse(readFileSync(file, 'utf8')) as Script;
 const name = path.basename(file, '.json');
@@ -60,7 +50,7 @@ for (const l of script.lines) {
 	}
 	const show = (l.show ?? l.text).split(/\s+/);
 	const words = show.length > 2 ? (await timeWords(out, script.language, show)).words : show.map((text) => ({text, startMs: 0}));
-	clips[l.id] = {src: `audio/${path.basename(out)}`, ms: audioDurationMs(out), levels: levels(out), words};
+	clips[l.id] = {src: `audio/${path.basename(out)}`, ms: audioDurationMs(out), levels: voiceLevels(out), words};
 }
 const sfx: Record<string, string> = {};
 for (const [id, sound] of Object.entries(SFX)) {

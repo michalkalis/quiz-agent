@@ -18,10 +18,12 @@ export const AnswerReveal: React.FC<{
 	/** 0 → 1 as the explanation comes in, after the answer is said. */
 	why: number;
 	startFrame: number;
-}> = ({q, appear, why, startFrame}) => {
+	/** A big host is on screen: no small monkey, and a shorter card. */
+	hosted?: boolean;
+}> = ({q, appear, why, startFrame, hosted}) => {
 	const copy = COPY[q.language];
 	// Text column = reel width (920) − card padding (104).
-	const fit = fitWhy(q.explanation, {width: 920 - 104, maxLines: 9, size: 42, minSize: 32});
+	const fit = fitWhy(q.explanation, {width: 920 - 104, maxLines: hosted ? 6 : 9, size: hosted ? 38 : 42, minSize: hosted ? 30 : 32});
 	const label = q.correctIndex !== null ? ` ${q.labels[q.correctIndex]}` : '';
 	return (
 		<div style={{background: SURF, borderRadius: 44, padding: '44px 52px 48px', boxShadow: '0 22px 44px rgba(17,18,22,.18)', opacity: appear, transform: `scale(${0.94 + 0.06 * appear})`}}>
@@ -33,7 +35,7 @@ export const AnswerReveal: React.FC<{
 					</div>
 					<div style={{fontSize: 76, fontWeight: 800, lineHeight: 1.05, marginTop: 8, letterSpacing: -1}}>{q.answer}</div>
 				</div>
-				<Monkey size={130} mood="happy" delay={startFrame} />
+				{hosted ? null : <Monkey size={130} mood="happy" delay={startFrame} />}
 			</div>
 			{fit.text ? (
 				<div style={{fontSize: fit.size, lineHeight: 1.3, color: INK2, fontWeight: 500, marginTop: 28, opacity: why, transform: `translateY(${(1 - why) * 16}px)`}}>{fit.text}</div>

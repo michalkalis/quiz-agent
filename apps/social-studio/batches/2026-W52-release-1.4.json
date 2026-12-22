@@ -1,16 +1,16 @@
 {
- "week": "release-1.4",
+ "week": "2026-W52-release-1.4",
  "monday": null,
  "created": "2026-12-18",
- "note": "Not a weekly manifest: the name does not match the publisher's *-W*.json glob, so scripts/publish_due.py never reads it. Posts have no publish_at and no media_urls. Rendered by: npm run render -- --release demo/release-1.4.json (out/release-1.4/).",
+ "note": "Trubbo announcement after 1.4. Founder approved 2026-12-21; staged 2026-12-22 (reels publish automatically, carousels are posted by hand with music).",
  "posts": [
   {
    "key": "release-carousel-ig_en",
    "account": "ig_en",
-   "day": null,
+   "day": "Wed",
    "format": "carousel",
    "language": "en",
-   "date": null,
+   "date": "2026-12-23",
    "files": [
     "release-1.4-en-0-cover.jpg",
     "release-1.4-en-1.jpg",
@@ -22,16 +22,24 @@
    "youtube": null,
    "voice": null,
    "questions": [],
-   "status": "hold",
-   "note": "#265 Trubbo announcement after 1.4 (what Trubbo is, founder 2026-12-21). HOLD until the founder approves it: then set date (and time) and stage (see the PR / issue-265 step 265.16)."
+   "status": "manual",
+   "note": "#265 Trubbo announcement after 1.4 (what Trubbo is). Approved by the founder 2026-12-21.",
+   "publish_at": "2026-12-23T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-0-cover.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-1.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-2.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-3.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-4.jpg"
+   ]
   },
   {
    "key": "release-carousel-ig_skcz",
    "account": "ig_skcz",
-   "day": null,
+   "day": "Wed",
    "format": "carousel",
    "language": "sk",
-   "date": null,
+   "date": "2026-12-23",
    "files": [
     "release-1.4-sk-0-cover.jpg",
     "release-1.4-sk-1.jpg",
@@ -43,16 +51,24 @@
    "youtube": null,
    "voice": null,
    "questions": [],
-   "status": "hold",
-   "note": "#265 Trubbo announcement after 1.4 (what Trubbo is, founder 2026-12-21). HOLD until the founder approves it: then set date (and time) and stage (see the PR / issue-265 step 265.16)."
+   "status": "manual",
+   "note": "#265 Trubbo announcement after 1.4 (what Trubbo is). Approved by the founder 2026-12-21.",
+   "publish_at": "2026-12-23T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-sk-0-cover.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-sk-1.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-sk-2.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-sk-3.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-sk-4.jpg"
+   ]
   },
   {
    "key": "release-reel-ig_en",
    "account": "ig_en",
-   "day": null,
+   "day": "Tue",
    "format": "pinned",
    "language": "en",
-   "date": null,
+   "date": "2026-12-22",
    "files": [
     "release-1.4-en-reel.mp4",
     "release-1.4-en-reel.jpg"
@@ -65,16 +81,21 @@
    "voice": "none (silent Pinned reel from the App Store screenshots)",
    "ai_generated": false,
    "questions": [],
-   "status": "hold",
-   "note": "#265 Trubbo announcement after 1.4 (what Trubbo is, founder 2026-12-21). HOLD until the founder approves it: then set date (and time) and stage (see the PR / issue-265 step 265.16)."
+   "status": "approved",
+   "note": "#265 Trubbo announcement after 1.4 (what Trubbo is). Approved by the founder 2026-12-21.",
+   "publish_at": "2026-12-22T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-reel.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-reel.jpg"
+   ]
   },
   {
    "key": "release-reel-ig_skcz",
    "account": "ig_skcz",
-   "day": null,
+   "day": "Tue",
    "format": "pinned",
    "language": "cs",
-   "date": null,
+   "date": "2026-12-22",
    "files": [
     "release-1.4-cs-reel.mp4",
     "release-1.4-cs-reel.jpg"
@@ -87,8 +108,13 @@
    "voice": "none (silent Pinned reel from the App Store screenshots)",
    "ai_generated": false,
    "questions": [],
-   "status": "hold",
-   "note": "#265 Trubbo announcement after 1.4 (what Trubbo is, founder 2026-12-21). HOLD until the founder approves it: then set date (and time) and stage (see the PR / issue-265 step 265.16)."
+   "status": "approved",
+   "note": "#265 Trubbo announcement after 1.4 (what Trubbo is). Approved by the founder 2026-12-21.",
+   "publish_at": "2026-12-22T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-cs-reel.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-cs-reel.jpg"
+   ]
   }
  ],
  "alternates": {

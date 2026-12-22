@@ -25,13 +25,21 @@ Untranslated English rows also reach sk/cs players (translated while playing) an
   The other 48 are pending_review (beta only). Difficulty of the 557: easy 262, medium 250, hard 45.
 - uk extra categories superheroes 66, dune 62, christmas 61 are live; techno 66 shows from its window start 12-23.
 - Paid spend 0 apart from the embeddings (fractions of a cent). Weekly subscription usage 36 % -> 44%.
-- PR #1305: the fact rule is also in the weekly fresh-entertainment job (merged; needs a pack-api deploy to take effect).
+- PR #1305: the fact rule is also in the weekly fresh-entertainment job (merged; deployed 12-22).
 
 ## Notes
 - Writer model: the session gateway calls the alias `opus`, which resolved to claude-opus-5-6 when checked at 09:50, while
   provenance says claude-opus-5-5. Judge, pass 1 and the difficulty rating are pinned to claude-opus-5-5.
 - Session 8c returned repaired older questions the same morning (repair-pulled-238); those back by 09:55 are judged here too.
 
+## Weak older rows archived (founder, 2026-12-22, page 49)
+- Decision: out of the App Store version and the beta, kept archived so they can be re-rated or repaired later.
+- `fun_archive.py --execute`: 375 rows approved -> archived (en 150, sk 72, cs 52, uk 101), ids and reasons in
+  `judge/archived-ids.json`, `approval_revoked.kind = fun_archive`; `--undo` restores them. Smallest core category after: 79 (cs science).
+- From the founder's comments: reality shows are fun and not niche, so 3 listed rows stay (SuperStar winner, Farma, SuperStar jury);
+  the ski "pizza" question (sk, plus its cs twin) went out; a real case with a political background (Kuciak) is not a quiz topic.
+- The 173 rows held on 12-18 (`fun_hold`) are still pending_review (beta).
+
 ## Open
-- Founder decision (page `49-...`): hold the 376 weak core rows (`judge/weak-<lang>.json`)? Not touched so far.
-- Still few easy fun rows: cs sports 19, cs science 22, uk food/sports fine after this run, history in en 25.
+- Next run: tell the judge that reality shows are not fans-only; set the writer to claude-opus-5-6 in `run_n.sh` (PR #1310).
+- Still few easy fun rows: cs sports, cs science, en history.

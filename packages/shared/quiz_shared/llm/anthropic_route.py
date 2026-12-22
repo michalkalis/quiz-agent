@@ -35,6 +35,7 @@ _OPENROUTER_ORG_PREFIX = "anthropic/"
 _NO_FORCED_TOOL_CHOICE_PREFIXES = (
     "claude-fable-5-1",
     "claude-opus-5-5",
+    "claude-opus-5-6",
     "claude-sonnet-5-5",
     "claude-mythos-5-1",
 )

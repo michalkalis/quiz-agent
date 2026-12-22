@@ -33,7 +33,7 @@ jobs:
       # Production role overrides, copied by hand: the truth is the env files
       # in infra/hetzner (read at deploy). Update here when they change.
       LLM_GATEWAY: openrouter
-      LLM_ROLE_GEN: claude-opus-5-5
+      LLM_ROLE_GEN: claude-opus-5-6
       LLM_ROLE_NORMALIZE: bedrock:zai.glm-5
       LLM_ROLE_CRITIQUE: bedrock:deepseek.v3.2
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

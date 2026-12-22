@@ -99,15 +99,25 @@ def test_bedrock_claude_id_keeps_bedrock_route(monkeypatch):
     assert seen["m"] == "bedrock:us.anthropic.claude-opus-5-5"
 
 
-@pytest.mark.parametrize("model_id", ["session:opus", "claude-opus-5-5"])
-def test_session_gateway_and_ids_keep_session_route(monkeypatch, model_id):
+@pytest.mark.parametrize(
+    ("model_id", "session_id"),
+    [
+        ("session:opus", "session:opus"),
+        # A versioned Opus id must reach the subscription as that exact
+        # version: the floating ``opus`` alias moved to 5.6 (seen 2026-12-22)
+        # and questions labelled 5.5 were in fact written by 5.6.
+        ("claude-opus-5-5", "session:claude-opus-5-5"),
+        ("claude-opus-5-6", "session:claude-opus-5-6"),
+    ],
+)
+def test_session_gateway_and_ids_keep_session_route(monkeypatch, model_id, session_id):
     monkeypatch.setenv("LLM_GATEWAY", "session")
     seen = {}
     monkeypatch.setattr(factory, "_chat_session", lambda m, **kw: seen.setdefault("m", m))
 
     factory.chat_model(model_id)
 
-    assert seen["m"] == "session:opus"
+    assert seen["m"] == session_id
 
 
 class _Out(BaseModel):
@@ -165,6 +175,8 @@ def test_usage_of_a_real_anthropic_response_is_recorded_and_priced():
         ("claude-fable-5-1", (10.0, 50.0)),
         ("anthropic/claude-fable-5.1", (10.0, 50.0)),
         ("claude-opus-5-5", (4.0, 20.0)),
+        ("claude-opus-5-6", (4.0, 20.0)),
+        ("anthropic/claude-opus-5.6", (4.0, 20.0)),
         ("anthropic/claude-opus-5.5", (4.0, 20.0)),
         ("claude-opus-5", (5.0, 25.0)),
         ("claude-sonnet-5-5", (2.0, 10.0)),

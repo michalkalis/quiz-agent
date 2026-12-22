@@ -2,6 +2,7 @@
 //                    [--opening solo|fused|intro|plain] [--explain line|parts|captions] [--app-clips]
 // npm run render -- --carousel <id,id,id> [--part N] [--lang en|sk|cs] [--out DIR]
 // npm run render -- --round <id,id,id> [--lang en|sk|cs] [--out DIR] [--make-voice] [--opening solo|fused] [--open-line TEXT]   (easiest first)
+// npm run render -- --release demo/release-1.4.json [--lang en|sk|cs] [--out DIR]   (release carousel + silent Pinned reel from the store screenshots, #265)
 //
 // Fetches approved rows read-only from prod (or reads a JSON file), voices what
 // the app reads in the social voice (cli/voice.ts: George on Flash v2.5, faster
@@ -17,7 +18,8 @@ import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import {HOOK_SOLO_MS, LEAD_MS, atVoiceRate, eyeOpenAt, reelTimeline, roundTimeline} from '../src/timing';
-import type {CarouselSlideProps, ExplainTrack, Language, Opening, ReelProps, ReelQuestion, ReelStyle, RoundProps, TimedWord} from '../src/types';
+import type {PinnedProps} from '../src/Pinned';
+import type {CarouselSlideProps, ExplainTrack, Language, Opening, ReelProps, ReelQuestion, ReelStyle, RoundProps, SlideShot, TimedWord} from '../src/types';
 import {APP_DIR, CACHE_DIR, PUBLIC_AUDIO_DIR, VOICE_CHARS_PER_WEEK, VOICE_LEDGER, runOnProd, voiceCharsLeft} from './paths';
 import {explainParts, shapeQuestion, stemShare, type QuestionInput} from './shape';
 import {cutAnswerNumber} from './trim';
@@ -42,11 +44,13 @@ const {values, positionals} = parseArgs({
 		// A round's own opening line instead of the default (e.g. "3 Christmas questions…").
 		'open-line': {type: 'string'},
 		explain: {type: 'string', default: 'card'},
+		// A release announcement script (demo/release-*.json): carousel slides + a silent Pinned reel, no questions.
+		release: {type: 'string'},
 	},
 });
 /** Cover = the opening screen (monkey, label, line; founder 2026-10-27), the profile grid's thumbnail. */
 const SOLO_COVER_MS = 900;
-const OUT = path.resolve(values.out ?? path.join(APP_DIR, 'out'));
+const OUT = path.resolve(values.out ?? path.join(APP_DIR, 'out', values.release ? path.basename(values.release, '.json') : ''));
 const LANG = values.lang as Language | undefined;
 
 // A missing clip may be made through the app's own TTS path within the
@@ -247,9 +251,35 @@ const slug = (s: string) => s.slice(0, 8);
 async function main() {
 	mkdirSync(OUT, {recursive: true});
 	// Stage everything that goes into public/ before bundling (the bundle copies it).
-	const jobs: {composition: string; props: ReelProps | RoundProps | CarouselSlideProps; name: string; still?: boolean; coverMs?: number}[] = [];
+	const jobs: {composition: string; props: ReelProps | RoundProps | CarouselSlideProps | PinnedProps; name: string; still?: boolean; coverMs?: number}[] = [];
 
-	if (values.round) {
+	if (values.release) {
+		// Texts and screen windows per language; no prod call, no voice (the reel is silent like the pinned launch reel).
+		type Slide = {title: string; sub?: string; window: string};
+		type ReleaseCopy = {cover: {title: string; sub: string; swipe: string}; slides: Slide[]; video: {line: string; shots: string[]}};
+		const file = JSON.parse(readFileSync(path.resolve(values.release), 'utf8')) as {
+			name: string;
+			windows: Record<string, Omit<SlideShot, 'src'> & {file: string}>;
+			languages: Partial<Record<Language, ReleaseCopy>>;
+		};
+		for (const [language, copy] of Object.entries(file.languages) as [Language, ReleaseCopy][]) {
+			if (LANG && language !== LANG) continue;
+			const base = {language, part: 1, questions: [], index: 0};
+			const name = `${file.name}-${language}`;
+			// sk/cs typography: a one-letter preposition or conjunction never ends a line.
+			const glue = (t?: string) => t?.replace(/(^|\s)([svkzouaiSVKZOUAI])\s/g, '$1$2\u00a0');
+			jobs.push({composition: 'CarouselSlide', props: {...base, kind: 'cover', ...copy.cover, title: glue(copy.cover.title), sub: glue(copy.cover.sub)}, name: `${name}-0-cover`, still: true});
+			copy.slides.forEach((slide, i) => {
+				const {file: shotFile, ...window} = file.windows[slide.window];
+				const shot: SlideShot = {src: `store/${language}/${shotFile}`, ...window};
+				jobs.push({composition: 'CarouselSlide', props: {...base, kind: 'feature', title: glue(slide.title), sub: glue(slide.sub), shot}, name: `${name}-${i + 1}`, still: true});
+			});
+			// Cover = the opening line with the monkey (eyes open).
+			let coverMs = 1200;
+			while (eyeOpenAt(coverMs / 1000) < 1) coverMs -= 100;
+			jobs.push({composition: 'Pinned', props: {language, line: copy.video.line, shots: copy.video.shots.map((f) => `store/${language}/${f}`)}, name: `${name}-reel`, coverMs});
+		}
+	} else if (values.round) {
 		const ids = values.round.split(',').map((s) => s.trim());
 		// Every answer is read right after its question, then its explanation (founder 2026-10-29, 2026-11-16).
 		const raws = [];

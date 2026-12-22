@@ -88,7 +88,7 @@ Každý krok = jeden malý PR alebo jedna operácia. Kroky 1 až 5 idú súbežn
 5. Zamietnutie: oprava na `main`, nový build, odpoveď Applu, podať znova.
 
 ### 8. Oznámenie a dni po vydaní
-- 265.16 Pripraviť vopred, zverejniť až keď je 1.4 v obchode: príspevky a krátke video „čo je nové“ (sk, cs, en; týždenná dávka W52/W01) a nová udalosť v App Store.
+- 265.16 Pripraviť vopred, zverejniť až keď je 1.4 v obchode: príspevky a krátke video „čo je nové“ (sk, cs, en; týždenná dávka W52/W01) a nová udalosť v App Store. Príspevky a video pripravené (karusel 5 strán + tiché video 14 s, sk/cs/en; po pripomienkach 12-21 ukazujú, čo je Trubbo, nie čo sa zmenilo): `apps/social-studio/demo/release-1.4.json`, čakajú v `batches/release-1.4.json` (stav `hold`, publikovanie ich nevidí); postup v deň vydania je v PR.
 - 265.19 Ukážkové video do obchodu pre 1.4 (len zábery z appky, 15 až 30 s, sk, cs, en); nesmie zdržať podanie.
 - 265.17 Žiadosť o vyzdvihnutie v App Store (220.10): Apple chce 2 až 3 týždne vopred, pre 1.4 neskoro; podať ju teraz pre 1.5.
 - 265.18 Hneď po vydaní: zdvihnúť verziu na 1.5 (inak ďalšie nahratie zlyhá), nasadiť web, spustiť príspevky. Prvých 7 dní denne: pády v Sentry, recenzie, nákupy, podiel hráčov na 1.4. Mail founderovi len pri dopade na hráčov.

@@ -263,21 +263,20 @@ async def test_an_empty_pool_is_a_coded_409_and_the_session_stays_startable(
     assert (await manager.get_session(created.session_id)).phase == SessionPhase.IDLE
 
 
-def test_ukrainian_family_topics_are_the_ones_with_ukrainian_questions():
-    """A topic with a Ukrainian name but no Ukrainian questions would never
-    show (no whole round), a topic with questions but no name would be lost:
-    the names follow the content written 2026-12-15."""
-    from app.family.topics import BAND_TOPICS, TOPIC_NAMES, catalog_bands
+def test_ukrainian_families_see_every_topic_that_has_questions():
+    """Founder 2026-12-22: more topics in every language. A topic with questions
+    but no Ukrainian name would be lost silently, and a topic without a whole
+    round of questions must stay hidden."""
+    from app.family.topics import BAND_TOPICS, catalog_bands
 
-    named = {key for key, names in TOPIC_NAMES.items() if "uk" in names}
-    assert named == {
-        "family-dinosaurs",
-        "family-gross-but-true",
-        "family-lego",
-        "family-minecraft",
-        "family-harry-potter",
-        "family-spies-and-codes",
-    }
     counts = {(band, key): 10 for band, keys in BAND_TOPICS.items() for key in keys}
-    shown = {t["key"] for b in catalog_bands("uk", counts) for t in b["topics"]}
-    assert shown == named
+    shown = {
+        (b["band"], t["key"]) for b in catalog_bands("uk", counts) for t in b["topics"]
+    }
+    assert shown == set(counts)
+
+    counts[("kids_10_12", "family-space")] = 9
+    shown = {
+        (b["band"], t["key"]) for b in catalog_bands("uk", counts) for t in b["topics"]
+    }
+    assert ("kids_10_12", "family-space") not in shown

@@ -11,8 +11,9 @@ from __future__ import annotations
 from datetime import date
 
 from app.corpus.covered import COVERED_HEADER
-from app.corpus.fresh_brief import build_fresh_brief, freshness_window
+from app.corpus.fresh_brief import FUN_FACTS, build_fresh_brief, freshness_window
 from app.corpus.seed_filters import Seed
+from app.corpus.seed_research import build_pick_prompt
 
 SEED = Seed(
     subject="Zrádci",
@@ -70,3 +71,17 @@ def test_brief_limits_questions_per_subject():
     generator from writing four questions off one seed's subject."""
     brief = build_fresh_brief("en", date(2026, 10, 14), [SEED], COVERED)
     assert "At most 2 questions about the same person, band, film" in brief
+
+
+def test_dull_facts_are_ruled_out_in_the_seed_pick_and_in_the_brief():
+    """Founder 2026-12-18: the questions were random facts nobody enjoyed. The
+    seed pick decides which facts exist, the writer decides which angle is asked,
+    so the approved rule has to reach both, in every language."""
+    for lang in ("en", "sk", "cs", "uk"):
+        for prompt in (
+            build_fresh_brief(lang, date(2026, 12, 23), [SEED], COVERED),
+            build_pick_prompt(lang, date(2026, 12, 23), [], []),
+        ):
+            assert FUN_FACTS in prompt
+    assert "can be worked out or guessed" in FUN_FACTS
+    assert "record-keeping trivia" in FUN_FACTS

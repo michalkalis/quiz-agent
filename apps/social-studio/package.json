@@ -9,25 +9,31 @@
     "studio": "remotion studio src/index.ts",
     "render": "tsx cli/render.ts",
     "batch": "tsx cli/batch.ts",
+    "scene": "tsx cli/scene.ts",
+    "host": "tsx cli/host.ts",
     "coverage": "ssh trubbo-prod 'docker exec -i trubbo-quiz-agent-1 python - --coverage' < scripts/fetch_question.py",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test cli/*.test.ts"
   },
   "dependencies": {
+    "@react-three/fiber": "9.4.0",
     "@remotion/bundler": "4.0.537",
     "@remotion/captions": "4.0.537",
     "@remotion/cli": "4.0.537",
     "@remotion/install-whisper-cpp": "4.0.537",
     "@remotion/renderer": "4.0.537",
+    "@remotion/three": "4.0.537",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "remotion": "4.0.537"
+    "remotion": "4.0.537",
+    "three": "0.180.0"
   },
   "devDependencies": {
     "@remotion/player": "4.0.537",
     "@types/node": "24.9.1",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
+    "@types/three": "0.180.0",
     "tsx": "4.20.6",
     "typescript": "5.9.3"
   }

@@ -17,11 +17,13 @@ import path from 'node:path';
 import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
+import {HOST_COVER_MS, LIBRARY} from '../src/host/poses';
 import {HOOK_SOLO_MS, LEAD_MS, atVoiceRate, eyeOpenAt, reelTimeline, roundTimeline} from '../src/timing';
 import type {PinnedProps} from '../src/Pinned';
-import type {CarouselSlideProps, ExplainTrack, Language, Opening, ReelProps, ReelQuestion, ReelStyle, RoundProps, SlideShot, TimedWord} from '../src/types';
+import type {CarouselSlideProps, ExplainTrack, Host, Language, Opening, ReelProps, ReelQuestion, ReelStyle, RoundProps, SlideShot, TimedWord} from '../src/types';
 import {APP_DIR, CACHE_DIR, PUBLIC_AUDIO_DIR, VOICE_CHARS_PER_WEEK, VOICE_LEDGER, runOnProd, voiceCharsLeft} from './paths';
 import {explainParts, shapeQuestion, stemShare, type QuestionInput} from './shape';
+import {voiceLevels} from './levels';
 import {cutAnswerNumber} from './trim';
 import {hasClip, ownClip} from './voice';
 import {audioDurationMs, ensureWhisper, timeWords} from './whisper';
@@ -43,6 +45,8 @@ const {values, positionals} = parseArgs({
 		opening: {type: 'string', default: 'solo'},
 		// A round's own opening line instead of the default (e.g. "3 Christmas questions…").
 		'open-line': {type: 'string'},
+		// A round with a big mascot on screen: flat | plush | both (A/B test, founder 2026-12-22). One question is fine too.
+		host: {type: 'string'},
 		explain: {type: 'string', default: 'card'},
 		// A release announcement script (demo/release-*.json): carousel slides + a silent Pinned reel, no questions.
 		release: {type: 'string'},
@@ -291,7 +295,8 @@ async function main() {
 			if (!audio) console.warn(`! ${q.id}: no existing app clip, rendering without voice (--make-voice makes one)`);
 			const {audio: answerAudio, ms: answerMs} = roundAnswerTrack(raws[k].answer_audio_b64, q.id);
 			if (!answerAudio) console.warn(`! ${q.id}: no answer clip, the answer is only shown (--make-voice makes one)`);
-			items.push({q, audio, words, questionMs, answerAudio, answerMs});
+			const levels = (src: string | null) => (values.host && src ? voiceLevels(path.join(PUBLIC_AUDIO_DIR, path.basename(src))) : undefined);
+			items.push({q, audio, words, questionMs, answerAudio, answerMs, questionLevels: levels(audio), answerLevels: levels(answerAudio)});
 		}
 		if (!['fused', 'solo'].includes(values.opening)) throw new Error('--opening solo|fused');
 		const props: RoundProps = {items, hookIndex: 0, opening: values.opening as Opening, openLine: values['open-line']};
@@ -302,7 +307,13 @@ async function main() {
 		);
 		let coverMs = props.opening === 'solo' ? SOLO_COVER_MS : timeline.steps[0].cdStart - 200;
 		while (eyeOpenAt(coverMs / 1000) < 1) coverMs -= 100;
-		jobs.push({composition: 'Round', props, name: `round-${qs[0].language}-${slug(qs[0].id)}`, coverMs});
+		const name = `round-${qs[0].language}-${slug(qs[0].id)}`;
+		if (values.host) {
+			if (!['flat', 'plush', 'both'].includes(values.host)) throw new Error('--host flat|plush|both');
+			const hosts = (values.host === 'both' ? ['flat', 'plush'] : [values.host]) as Host[];
+			if (hosts.includes('plush') && !existsSync(path.join(APP_DIR, 'public', 'host', `${LIBRARY[LIBRARY.length - 1].name}.webp`))) throw new Error('run `npm run host` first');
+			for (const host of hosts) jobs.push({composition: 'HostRound', props: {...props, host}, name: `${name}-${host}`, coverMs: HOST_COVER_MS});
+		} else jobs.push({composition: 'Round', props, name, coverMs});
 		console.log(`  ${(timeline.totalMs / 1000).toFixed(1)} s, ${items.length} questions`);
 	} else if (values.carousel) {
 		const ids = values.carousel.split(',').map((s) => s.trim());

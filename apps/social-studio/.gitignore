@@ -13,3 +13,5 @@ src/brand/
 public/store/
 # house drawings copied from docs/design/illustrations by scripts/sync-brand.mjs
 public/illustrations/
+# pose library of the plush mascot, drawn by `npm run host`
+public/host/

@@ -1,0 +1,23 @@
+{
+  "scene": "Race3D",
+  "language": "sk",
+  "question": "0b15492e-4588-4a10-8c81-cfb0cb910197",
+  "lines": [
+    {
+      "id": "q",
+      "voice": "app",
+      "text": "Čo vie po údere profesionála letieť rýchlejšie: tenisová loptička, alebo bedmintonový košík?"
+    },
+    {
+      "id": "a",
+      "voice": "app",
+      "text": "Bedmintonový košík!"
+    },
+    {
+      "id": "why",
+      "voice": "app",
+      "text": "Rekordný smeč prekonal päťsto kilometrov za hodinu. Najrýchlejšie tenisové podania majú okolo dvestošesťdesiat.",
+      "show": "Rekordný smeč prekonal 500 kilometrov za hodinu. Najrýchlejšie tenisové podania majú okolo 260."
+    }
+  ]
+}

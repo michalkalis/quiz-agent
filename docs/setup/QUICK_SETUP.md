@@ -67,7 +67,7 @@ Expected: App connects to `http://localhost:8002`
 xcodebuild -scheme Hangs-Prod -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
 ```
 
-Expected: App connects to `https://quiz-agent-api.fly.dev`
+Expected: App connects to `https://api.trubbo.app`
 
 ## Verify Configuration
 
@@ -80,7 +80,7 @@ print("🔗 API URL: \(Config.apiBaseURL)")
 
 You should see:
 - **Hangs-Local**: Environment: Local, API URL: http://localhost:8002
-- **Hangs-Prod**: Environment: Production, API URL: https://quiz-agent-api.fly.dev
+- **Hangs-Prod**: Environment: Production, API URL: https://api.trubbo.app
 
 ## For CI/CD
 

@@ -93,8 +93,8 @@ Trunk-based (`shared.md`): krátke vetvy → PR → nezávislý Claude review �
 | Prostredie | iOS | Backend | Na čo |
 |---|---|---|---|
 | **Local** | schéma `Hangs-Local`, simulátor | `localhost:8002` / `:8003` | vývoj, testy |
-| **Staging** | iOS build sa nerobí | `*-staging.fly.dev` (`docs/setup/staging.md`) | skúška rizikových zmien backendu a migrácií |
-| **Prod** | TestFlight (Trubbo Beta) aj App Store (Trubbo) | `quiz-agent-api.fly.dev`, `quiz-pack-api.fly.dev` | všetci používatelia vrátane testerov |
+| **Staging** | iOS build sa nerobí | neexistuje (staging servery zrušené 2026-12-02) | – |
+| **Prod** | TestFlight (Trubbo Beta) aj App Store (Trubbo) | `api.trubbo.app`, `pack.trubbo.app` | všetci používatelia vrátane testerov |
 
 - Backend sa nasadzuje len z `main` a musí udržať funkčné všetky živé verzie appky (verzia v obchode + TestFlight buildy u testerov): žiadne lámajúce zmeny API.
 - **Founder dostane novú funkciu prvý (founder 2026-10-29).** Funkcia za serverovým prepínačom (`/app-config`, napr. `multiplayer_enabled`) sa zapne v prode spolu s prvým TestFlight buildom, ktorý ju obsahuje. Ten build ide automaticky len skupine Founder; testeri na starších buildoch kód funkcie nemajú, prepínač ich nezasiahne, a serverové zmeny musia ich buildy udržať funkčné (CI kontrola API). Blízki a beta funkciu dostanú až s buildom na povel foundera. Pozor: zapnutý prepínač platí aj pre App Store build z toho istého kódu, pred podaním verzie skontrolovať, ktoré prepínače sú zapnuté.

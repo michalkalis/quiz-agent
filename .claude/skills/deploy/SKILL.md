@@ -10,8 +10,6 @@ argument-hint: "[backend|pack-api|both]"
 
 Production runs on one Hetzner server (`trubbo-prod`, since 2026-11-06, #222 — moving the backend to Hetzner; [`infra/hetzner/README.md`](../../../infra/hetzner/README.md)). Every step below is keyed on the **target**.
 
-> **Never `fly deploy` the app configs** (`apps/quiz-agent/fly.toml`, `apps/quiz-pack-api/fly.toml`) and never `fly deploy --image` on `quiz-agent-api` / `quiz-pack-api`. Those Fly apps now run only the forwarder (`infra/fly-forwarder/`) that passes `*.fly.dev` traffic from build 1.1, Apple and RevenueCat to the server. A Fly deploy replaces it with the old app, which still talks to the old Fly database: purchases and progress land where prod no longer reads. `fly status` / `fly logs` on those apps show only the forwarder. The only exception is the **Back** path of [`docs/setup/hetzner-cutover.md`](../../../docs/setup/hetzner-cutover.md), a founder decision.
-
 ## Targets
 
 | Target (arg) | Workflow `apps` input | deploy-ssh services | Smoke |

@@ -35,7 +35,7 @@ Founder dá veľké zadanie projektu a číta len prehľad („čaká na teba“
   - [x] 266.10 osobné údaje a súkromné odkazy preč z aktuálnych súborov verejného repozitára (PR #1323)
   - [ ] 266.11 kontaktná adresa v odchádzajúcich požiadavkách servera: adresa produktu; potrebný krok foundera
 - [~] **Fáza 2: znalosti do repozitára**
-  - [~] 266.6 `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md` napísané (PR #1319), čakajú na odpovede foundera k piatim sporným miestam
+  - [x] 266.6 `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md` schválené founderom a zlúčené (PR #1319); odkazuje na ne `CLAUDE.md`
   - [~] 266.7 zručnosť „verify“ pre každú časť a prípravný skript pre cloud (PR #1320, v kontrole)
   - [x] 266.8 záloha pamäte agenta beží každý večer sama (`~/.claude/scripts/memory-backup.sh`, launchd `com.agent.memory-backup`)
 - [ ] **Fáza 3: projekt „Trubbo“** — inštrukcie pripravené v [`docs/setup/claude-project-instructions.md`](../setup/claude-project-instructions.md); server, web, otázky a dokumenty v cloude, iOS a generovanie z predplatného ako vlákno na Macu; najprv jedna malá skutočná úloha, potom jedna veľká. Čaká na 266.6 a 266.7.

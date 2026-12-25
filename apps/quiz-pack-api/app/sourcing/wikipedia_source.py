@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 # Wikimedia user-agent policy: product/version (contact) library/version.
 USER_AGENT = (
     "QuizAgentBot/1.0 "
-    "(https://github.com/michalkalis/quiz-agent; michal.kalis@gmail.com) "
+    "(https://github.com/michalkalis/quiz-agent; hi@trubbo.app) "
     f"httpx/{httpx.__version__}"
 )
 

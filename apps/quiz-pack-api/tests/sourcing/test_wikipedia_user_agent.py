@@ -77,7 +77,7 @@ async def test_every_wikimedia_request_sends_user_agent(
     # Wikimedia's policy wants a product string plus a way to reach us; a bare
     # library default (what httpx sends unasked) is what gets 403'd.
     assert "QuizAgentBot" in USER_AGENT
-    assert "michal.kalis@gmail.com" in USER_AGENT
+    assert "hi@trubbo.app" in USER_AGENT
     assert facts, "a 200 response with results must still yield facts"
 
 

@@ -123,7 +123,7 @@ def load_jsonl(path: Path, key: str = "qid") -> dict:
 
 _WIKI_API = "https://en.wikipedia.org/w/api.php"
 _HTTP_HEADERS = {
-    "User-Agent": "quiz-agent-factcheck-eval/1.0 (michal.kalis@gmail.com)"
+    "User-Agent": "quiz-agent-factcheck-eval/1.0 (hi@trubbo.app)"
 }
 
 

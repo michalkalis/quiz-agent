@@ -1,6 +1,7 @@
 # Issue 146: A paid pack order becomes unrecoverable once Settings is dismissed — retry proof lives only in view-scoped `@State`
 
-**Triage:** bug · agent-side DONE (iOS + backend), awaiting founder legs
+**Triage:** bug · done
+**Status:** 2026-12-25: v App Store od 1.1; skúška opakovania na telefóne bola nepovinná a nie je zapísaná. Predošlé označenie: bug · agent-side DONE (iOS + backend), awaiting founder legs
 **Priority:** serious
 **Reversibility:** a
 **Source:** architectural audit 2026-08-06

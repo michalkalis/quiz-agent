@@ -118,7 +118,7 @@ quiz-pack-api/
 
 ---
 
-## Phase 1 — local stack + cloud provisioning (issue #33)
+## Phase 1 — local stack (issue #33)
 
 ### Local stack
 
@@ -149,49 +149,9 @@ curl -fsS http://localhost:8003/health
 `.env` (gitignored) should contain `DATABASE_URL`, `TEST_DATABASE_URL`, and
 `REDIS_URL` — see the project-root `.env.example` for the canonical values.
 
-### Cloud provisioning (Task 1.1, completed 2026-05-07)
+### Production
 
-The Fly Postgres app `quiz-pack-db` is provisioned in region `cdg`, sized at
-**1 GB RAM** (the 256 MB tier OOMs `apt-get install`). It runs a custom image
-`registry.fly.io/quiz-pack-db:pgvector-0.8.2` that bakes the
-`postgresql-17-pgvector` apt package into `flyio/postgres-flex:17.2`. The
-default Fly Postgres image lacks pgvector, and runtime `apt install` doesn't
-persist across machine restarts (immutable container, overlay fs is wiped).
-
-The image Dockerfile + rebuild runbook lives at
-[`infra/quiz-pack-db/`](../../infra/quiz-pack-db/).
-
-`pgvector` v0.8.2 is created in the `quiz_pack` database on prod (matching the
-local DB name). The Fly secrets `DATABASE_URL` and `REDIS_URL` are set on the
-`quiz-pack-api` Fly app once it exists (Task 1.2 below).
-
-```bash
-# One-time: enable pgvector in the prod quiz_pack DB
-fly ssh console -a quiz-pack-db -C 'bash -lc "PGPASSWORD=$OPERATOR_PASSWORD createdb -h localhost -U postgres quiz_pack && psql -h localhost -U postgres -d quiz_pack -c \"CREATE EXTENSION vector;\""'
-```
-
-### Cloud provisioning — Upstash Redis (Task 1.1)
-
-Create a free-tier global Redis database in Upstash, region closest to `cdg`
-(e.g. `eu-west-1`). Copy the **TLS** connection string
-(`rediss://default:<token>@<host>:<port>`) — that's `$REDIS_URL`.
-
-### Cloud provisioning — Fly secrets (Task 1.2)
-
-> Historical (Fly era). Since 2026-11-06 prod runs on Hetzner and the Fly app `quiz-pack-api` is only the forwarder: do not run these commands.
-
-Run **after** `fly deploy -c apps/quiz-pack-api/fly.toml` has created the app:
-
-```bash
-fly secrets set \
-  DATABASE_URL='postgres://postgres:<password>@quiz-pack-db.flycast:5432/quiz_pack' \
-  REDIS_URL='rediss://default:<token>@<host>.upstash.io:6379' \
-  -a quiz-pack-api
-fly deploy -c apps/quiz-pack-api/fly.toml   # restart so app picks up secrets
-```
-
-Local dev keeps these in `.env` (gitignored), per memory
-`feedback_secrets_management`.
+One Hetzner server runs the API, the worker, Postgres 17 + pgvector and Redis: [`infra/hetzner/README.md`](../../infra/hetzner/README.md).
 
 ### Acceptance (Task 1.1)
 

@@ -100,7 +100,7 @@ V `~/.claude/skills/` je 28 zručností; mnohé sú **iba pre quiz-agent**. Pres
 
 Postup:
 ```bash
-cd /Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+cd /Users/<founder>/Documents/personal/ai-developer-course/code/quiz-agent
 mkdir -p .claude/skills
 for skill in generate-questions verify-questions score-questions regression testflight \
              check-crashes deploy triage to-prd write-prd catchup summarize todo \
@@ -194,7 +194,7 @@ Po každom tieri:
 - `.mcp.json` — project MCP servers
 - `~/.claude/skills/*/` — user skills (kandidáti na presun)
 - `.claude/hooks/*.sh` — session-start, user-prompt-submit hooks
-- `~/.claude/projects/-Users-michalkalis-Documents-personal-ai-developer-course-code-quiz-agent/memory/` — auto-memory
+- `~/.claude/projects/<project>/memory/` — auto-memory
 - `CLAUDE.md`, `.claude/rules/shared.md`
 
 ## Notes / open questions

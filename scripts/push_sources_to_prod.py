@@ -8,7 +8,7 @@ in chronological order so newer enriched data overrides older.
 Usage:
     ADMIN_API_KEY=xxx .venv/bin/python scripts/push_sources_to_prod.py \
         [data/verification/enriched_*.json] \
-        [--api-url https://quiz-agent-api.fly.dev]
+        [--api-url https://api.trubbo.app]
 """
 
 import argparse
@@ -43,7 +43,7 @@ def main() -> int:
         default=["data/verification/enriched_2026-04-20.json"],
         help="One or more enriched JSON files (globs OK)",
     )
-    parser.add_argument("--api-url", default="https://quiz-agent-api.fly.dev")
+    parser.add_argument("--api-url", default="https://api.trubbo.app")
     args = parser.parse_args()
 
     admin_key = os.environ.get("ADMIN_API_KEY")

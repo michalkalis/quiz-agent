@@ -96,3 +96,7 @@ Kvíz beží v jazyku kvízu z appky, nie v jazyku Siri.
 2. **Siri po slovensky a česky nevie. Čo s tým?** Odporúčam: frázy po anglicky, kvíz aj tak beží v jazyku kvízu z appky; v Nastaveniach jeden riadok „Siri a skratky“ s vetou, že Siri treba povedať po anglicky, a s ponukou dať si skratku na tlačidlo Action alebo do Spotlightu (tie fungujú v každom jazyku).
 3. **Čo ukazuje Live Activity?** Odporúčam: číslo otázky, skóre, zostávajúci čas a jedno slovo stavu (Počúvam, Vyhodnocujem, Správne / Nesprávne). Text otázky len na zamknutej obrazovke (max 2 riadky), v Dynamic Islande a na CarPlay nie. Bez tlačidiel (povely hlasom už existujú). Finálny vzhľad vyberieš z HTML variantov (219.2).
 4. **Kvíz na zamknutom telefóne úplne bez rúk (mikrofón na pozadí so systémovým indikátorom)?** Odporúčam: v1 nie, skratka otvorí appku (telefón sa odomkne tvárou); o fáze 2 rozhodneme po teste na tvojom telefóne (219.1).
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] **#219 — Live Activity** (founder 2026-11-01; **odložené 2026-11-04**, zatiaľ netreba) — číslo otázky, skóre, čas na zamknutej obrazovke, v Dynamic Islande a na CarPlay; najprv HTML varianty; Siri vynechaná — [plan](../issues/issue-219-siri-live-activity.md)

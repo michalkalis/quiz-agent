@@ -1,7 +1,7 @@
 # Issue #77 — Re-introduce voice commands for hands-free driving control
 
-**Triage:** enhancement · **ready-for-agent** (re-plan complete 2026-07-03; class `a`, both Phase-5 gates green — READY · SOUND 0.84)
-**Status:** re-plan **COMPLETE 2026-07-03** — the founder feedback of 2026-07-03 (⚠️ block below, kept as integrated history) is fully integrated; the sections below describe the native-English-command / button-START design. Phases 1–6 done; `issue-77-execution-prompts.md` has been **regenerated** (7 agent sessions + 1 `[HUMAN]` device gate). Ready for the Ralph loop from Session 1.
+**Triage:** enhancement · done
+**Status:** 2026-12-25: povely v App Store, skúška v aute sa odvtedy robila viackrát (#185, #243, #263); Pen sa už nepoužíva. Predošlé označenie: enhancement · **ready-for-agent** (re-plan complete 2026-07-03; class `a`, both Phase-5 gates green — READY · SOUND 0.84) · Staršie: re-plan **COMPLETE 2026-07-03** — the founder feedback of 2026-07-03 (⚠️ block below, kept as integrated history) is fully integrated; the sections below describe the native-English-command / button-START design. Phases 1–6 done; `issue-77-execution-prompts.md` has been **regenerated** (7 agent sessions + 1 `[HUMAN]` device gate). Ready for the Ralph loop from Session 1.
 
 ## ⚠️ Founder feedback 2026-07-03 — INTEGRATED (kept as history)
 

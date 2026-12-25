@@ -131,10 +131,10 @@ def test_sidecar_without_question_context_is_not_replayable():
 @pytest.mark.parametrize(
     "url,ok",
     [
-        ("https://quiz-agent-api.fly.dev", True),
+        ("https://api.trubbo.app", True),
         ("http://localhost:8002", True),
         ("http://127.0.0.1:8002", True),
-        ("http://quiz-agent-api.fly.dev", False),
+        ("http://api.trubbo.app", False),
         ("ftp://example.com", False),
     ],
 )

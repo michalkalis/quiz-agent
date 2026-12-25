@@ -1,6 +1,7 @@
 # #204 — Spoľahlivejšie rozpoznanie hlasovej odpovede
 
-**Triage:** enhancement · in-progress
+**Triage:** enhancement · done
+**Status:** 2026-12-25: kód v App Store, appka si nastavenia testuje sama; neurónová detekcia konca reči vyhrala a je zapnutá mimo auta (overené v `/app-config` 2026-12-25). Predošlé označenie: enhancement · in-progress
 **Založené:** 2026-10-14 (founder: „rozpoznávanie odpovedí nefunguje tak dobre ako Wispr Flow; jednoznačne nie hlasové príkazy“)
 **Rešerš:** [answer-recognition-vs-wispr-2026-10-14](../research/answer-recognition-vs-wispr-2026-10-14.md)
 **Súvisí:** #184 — batch STT + lokálna VAD, #185 — test v aute (VP len pri reproduktore/HFP), #197 — nahrávky z auta → replay

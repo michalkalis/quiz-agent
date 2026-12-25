@@ -1,6 +1,7 @@
 # #258 — Tieňové porovnanie rozpoznávania odpovedí OpenAI a ElevenLabs v bete
 
-**Triage:** enhancement · in-progress (krok 1 v PR, vypnuté; krok 2 = vyhodnocovací skript)
+**Triage:** enhancement · in-progress
+**Status:** 2026-12-25: hotové a tebou schválené (texty 30 dní). Treba zapnúť na serveri a pri asi 1 000 odpovediach vyhodnotiť. Predošlé označenie: enhancement · in-progress (krok 1 v PR, vypnuté; krok 2 = vyhodnocovací skript)
 **Zdroj:** founder 2026-12-10.
 **Nadväzuje:** #208 (Scribe preč z hlavnej cesty), náhradné rozpoznanie Scribe pri prázdnom prepise a pri výpadku OpenAI (2026-12-07 a 12-10), #207.13 (rozpočet ElevenLabs).
 
@@ -47,3 +48,7 @@ Rozhodnutie pri ~1000 párových odpovediach, z toho ≥ 300 sk a ≥ 300 en a �
 2. Z `apps/quiz-agent/` s `DATABASE_URL` a kľúčmi vyhodnocovača: `python scripts/stt_shadow_report.py --fill-verdicts --dry-run` (spočíta, nezapisuje), potom bez `--dry-run` (`--limit N`); vypíše počet LLM volaní. Opakovateľné.
 3. Report: `python scripts/stt_shadow_report.py [--since 2026-12-10] [--json]` — len agregáty, nikdy texty; posledný riadok „Decision readiness".
 4. Kredity: ElevenLabs Starter = 30 000 kreditov = 30 h Scribe (batch), teda ~1000 kreditov/h, ~0,28 kreditu/s. Predpoklad 1 kredit/s v `stt_shadow.py` je približne 3,6x konzervatívny; strop 1500 = ~300 odpovedí po 5 s podľa jeho účtovania (v skutočnosti ~420 kreditov).
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#258 — Tieňové porovnanie rozpoznávania odpovedí OpenAI a ElevenLabs v bete** (founder 2026-12-10) — beta odpovede idú na pozadí aj do ElevenLabs Scribe, dvojice sa ukladajú na vyhodnotenie; krok 1 v PR, vypnutý; čaká sa na súhlas foundera s 30-dňovým uchovaním textov — [plán](../issues/issue-258-stt-shadow-comparison.md)

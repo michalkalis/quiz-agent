@@ -110,7 +110,8 @@ class WorkerWatch:
                     "down",
                     f"quiz-agent-api did not answer {self.fails} minute checks in a row "
                     f"({type(exc).__name__}): the live quiz is down for players. "
-                    "Check: fly status -a quiz-agent-api; fly logs -a quiz-agent-api.",
+                    "Check on the server (ssh trubbo-prod, ~/trubbo/repo/infra/hetzner): "
+                    "docker compose ps quiz-agent; docker compose logs --since 10m quiz-agent.",
                 )
             return
         self.fails = 0

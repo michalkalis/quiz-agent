@@ -1,8 +1,8 @@
 # Issue 106: Question TTS sometimes doesn't play — first question suspected worst
 
-**Triage:** bug · needs-triage
+**Triage:** bug · done
 **Reversibility:** a
-**Status:** New — from founder car-test feedback 2026-07-16; investigated via /triage 2026-07-17
+**Status:** 2026-12-25: opravené s #104 a #171, prvá otázka sa odvtedy rieši len v #263. Predošlé označenie: bug · needs-triage · Staršie: New — from founder car-test feedback 2026-07-16; investigated via /triage 2026-07-17
 **Created:** 2026-07-17
 
 ## Symptom (founder car test, 2026-07-16)

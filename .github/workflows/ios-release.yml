@@ -56,11 +56,45 @@ jobs:
     with:
       quick: ${{ inputs.quick_check && !inputs.store }}
 
+  # #266 (founder 2026-12-25): strict checks guard App Store builds only. They
+  # run here, on the exact commit being built: Backend CI is path-filtered on
+  # main, so most commits have no result of their own to look up, and a security
+  # result goes stale as new advisories come out.
+  backend-checks:
+    name: Backend check (App Store only)
+    if: ${{ inputs.store }}
+    permissions:
+      contents: read
+      pull-requests: read # backend-ci.yml's change detection
+    uses: ./.github/workflows/backend-ci.yml
+
+  security-checks:
+    name: Security check (App Store only)
+    if: ${{ inputs.store }}
+    uses: ./.github/workflows/security-scan.yml
+
+  # The rule itself lives in the script and is tested in
+  # apps/quiz-pack-api/tests/test_release_gate.py.
+  gate:
+    name: Release gate
+    needs: [checks, backend-checks, security-checks]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: May this build be made?
+        env:
+          STORE: ${{ inputs.store }}
+          NEEDS: ${{ toJSON(needs) }}
+        run: python3 infra/ci/release_gate.py
+
   testflight:
     name: Build and upload to TestFlight
-    needs: checks
-    # Runs when the check passed, or was skipped on purpose.
-    if: ${{ always() && (needs.checks.result == 'success' || needs.checks.result == 'skipped') }}
+    needs: gate
+    # !cancelled() is needed: without it a check skipped on purpose (beta) would
+    # skip this job too.
+    if: ${{ !cancelled() && needs.gate.result == 'success' }}
     # xcode-27: GitHub's Xcode 27 image (public preview, runner-images#14404).
     runs-on: xcode-27
     timeout-minutes: 45

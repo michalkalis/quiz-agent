@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 # Top-up batch (2026-09-17): 7 rows dropped as prod/intra duplicates → one more batch of 10 to reach ≥ 40.
 set -u
-ROOT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+ROOT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent
 RUN=$ROOT/docs/testing/runs/corpus-session-2026-09-17
 API=$ROOT/apps/quiz-pack-api
 set -a; source $ROOT/.env; set +a

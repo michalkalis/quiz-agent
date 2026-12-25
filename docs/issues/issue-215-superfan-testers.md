@@ -1,7 +1,7 @@
 # #215 — Prví kvalitní testeri mimo rodiny
 
-**Triage:** enhancement · ready-for-agent
-**Status:** 2026-10-29 founder: prvá vlna len ~5 testerov (mix), každú správu vidí pred odoslaním, oslovovanie a prehľad vedie agent; zľava pre zakladajúcich až podľa toho, ako sa testeri zapoja. Po revízii textov: bez WhatsApp skupiny (founder píše s každým zvlášť), menej formálne, od organizátora pýtame 1–2 hráčov, testovanie na pár týždňov (ak sú obe strany spokojné, aj dlhodobo), 3 obrázky z appky v e-mailoch aj na FB. Texty neopisujú Trubbo ako „moderuje sám“, ale ako kvíz, ktorý sa hrá hlasom a netreba pri ňom ťukať ani čítať.
+**Triage:** enhancement · ready-for-human
+**Status:** 2026-12-25: schváľ alebo uprav texty na oslovenie organizátorov kvízov a vyber 1 až 2 skupiny na Facebooku. Predošlé označenie: enhancement · ready-for-agent · Staršie: 2026-10-29 founder: prvá vlna len ~5 testerov (mix), každú správu vidí pred odoslaním, oslovovanie a prehľad vedie agent; zľava pre zakladajúcich až podľa toho, ako sa testeri zapoja. Po revízii textov: bez WhatsApp skupiny (founder píše s každým zvlášť), menej formálne, od organizátora pýtame 1–2 hráčov, testovanie na pár týždňov (ak sú obe strany spokojné, aj dlhodobo), 3 obrázky z appky v e-mailoch aj na FB. Texty neopisujú Trubbo ako „moderuje sám“, ale ako kvíz, ktorý sa hrá hlasom a netreba pri ňom ťukať ani čítať.
 **Súvisí:** #210 — marketing na sociálnych sieťach · [research](../research/superfan-testers-2026-10-28.md) · tok buildov: [release-flow](../setup/release-flow.md)
 
 ## Cieľ
@@ -72,3 +72,7 @@ Organizátori nie sú bežní hráči: chcú ťažké a overené otázky. Preto 
 - Platení testeri alebo burzy testerov (BetaList, BetaFamily): ľudia odtiaľ sú väčšinou iní vývojári alebo zberatelia vecí zadarmo, kvalitu nikto neporovnával (rešerš Q5).
 - Verejný odkaz na Public betu na sociálnych sieťach: príde veľa ľudí, ale nevieme, kto sú.
 - Zmeny v appke kvôli testerom (napr. kód testera): pri 5 ľuďoch s e-mailovou pozvánkou netreba.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] **#215 — Prví kvalitní testeri mimo rodiny** (founder 2026-10-29) — ~5 ľudí, ktorí už kvízy hrajú s inými (hospodské kvízy, rodiny, partie), pozvaní e-mailom do Public bety; founder s nimi píše zvlášť cez WhatsApp; každú správu founder schváli pred odoslaním; 1–2 organizátori kvízov ako poradcovia k otázkam; o zľave pre zakladajúcich sa rozhodne po 3 týždňoch — [plan](../issues/issue-215-superfan-testers.md) · [research](../research/superfan-testers-2026-10-28.md)

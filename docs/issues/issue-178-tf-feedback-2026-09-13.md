@@ -1,6 +1,7 @@
 # #178 — TF feedback 2026-09-13 (slovenský kvíz, MCQ)
 
-**Triage:** ready-for-human · **Owner:** agent · **Nadväzuje na:** #174 — TF feedback 2026-09-08 (rozkazovacie tlačidlá, mic glyf, nápovedy)
+**Triage:** enhancement · done
+**Status:** 2026-12-25: v App Store od 1.1; limit kľúča ElevenLabs vyriešil grant z 2026-11-12. Predošlé označenie: ready-for-human · **Owner:** agent · **Nadväzuje na:** #174 — TF feedback 2026-09-08 (rozkazovacie tlačidlá, mic glyf, nápovedy)
 
 ## Nálezy foundera (2 screenshoty: 2026-09-12 21:13, 2026-09-13 08:52)
 

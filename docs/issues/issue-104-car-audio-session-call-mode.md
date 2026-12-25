@@ -1,8 +1,8 @@
 # Issue 104: Car audio never captures voice + Bluetooth "phone call" mode flaps on/off (HFP routing)
 
-**Triage:** bug · ready-for-agent
+**Triage:** bug · done
 **Reversibility:** a
-**Status:** From founder car-test feedback 2026-07-16; investigated via /triage 2026-07-17; product decision locked 2026-07-17 (two modes + Settings mic picker) → ready-for-agent
+**Status:** 2026-12-25: nahradené opravami po jazdách #185, #243 a #263. Predošlé označenie: bug · ready-for-agent · Staršie: From founder car-test feedback 2026-07-16; investigated via /triage 2026-07-17; product decision locked 2026-07-17 (two modes + Settings mic picker) → ready-for-agent
 **Created:** 2026-07-17
 
 ## Symptom (founder car test, 2026-07-16)

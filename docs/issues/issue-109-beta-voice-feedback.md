@@ -1,8 +1,8 @@
 # Issue 109: In-app beta feedback — voice-dictated, with screenshot + logs
 
-**Triage:** enhancement · ready-for-agent
+**Triage:** enhancement · done
 **Reversibility:** a (iOS UI + one additive backend route/table; no existing behavior changes except retargeting the shake gesture)
-**Status:** Founder request 2026-07-18 (pre-TestFlight-beta); researched (codebase recon + prior-art web pass) and product decisions locked in-session 2026-07-18 → ready-for-agent
+**Status:** 2026-12-25: spätná väzba z bety sa bežne používa, hlásenia idú do triáže (#218). Predošlé označenie: enhancement · ready-for-agent · Staršie: Founder request 2026-07-18 (pre-TestFlight-beta); researched (codebase recon + prior-art web pass) and product decisions locked in-session 2026-07-18 → ready-for-agent
 **Created:** 2026-07-18
 
 ## Goal

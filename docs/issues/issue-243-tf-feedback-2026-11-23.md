@@ -1,6 +1,7 @@
 # #243 — TF test 2026-11-22/23: hlasová navigácia, potvrdenie, výsledky
 
-**Triage:** enhancement · ready-for-agent (rozhodnuté 2026-11-24, viď nižšie)
+**Triage:** enhancement · done
+**Status:** 2026-12-25: všetkých 13 krokov zlúčených 2026-11-25, v App Store od 1.3. Predošlé označenie: enhancement · ready-for-agent (rozhodnuté 2026-11-24, viď nižšie)
 **Zdroj:** founder, TF build z 2026-11-22 (PR #929–#956), jazda v aute aj doma; nadväzuje na TODO riadok „TF test 2026-11-22: hlasom navádzať“ (zlúčený sem).
 **Súvisí:** [#208 — TF test hlasových povelov](issue-208-tf-voice-feedback-2026-10-16.md) · [#185 — test v aute](issue-185-car-test-2026-09-23.md) · rozhodnutia: žiadny moderovaný kvíz (11-21), povely len na telefóne a okamžite (11-22), minimum zvukov (10-06).
 
@@ -80,3 +81,7 @@ Implementácia, jeden PR na riadok (stav `[ ]` todo · `[x]` hotové):
 - [x] 243.13 Krížik na výsledku: rovnaké správanie ako na otázke (podrží odpočet)
 
 Stav 2026-11-24 (session quiz-agent-49): zlúčené kroky 243.1–243.3, 243.6, 243.7 a 243.9–243.13 (PR pri každom kroku v git histórii); v prod zapísaných 103 skrátených vysvetlení + oprava döner otázky (súhlas foundera). Zlúčené 2026-11-25 aj: 243.4 ticho pri odpovedi (ponuka po tichu dlhá → po 2 vypočutiach krátka, „Nepočujem odpoveď. Povedz: zopakuj…“; vlastný hlas appky sa z prepisu vyškrtne), 243.5 potvrdenie len „znova“, 243.8 predvoľby časov (+ „Povedz: ďalšia.“). TF build spustený 2026-11-25 na žiadosť foundera. Hlas ostáva George; pokyny jedno slovo, ElevenLabs nastavenie B (premýšľanie) / C (odpovedaj). 243.11: čísla OK, chybné boli mená/kódy s číslicami (opravené); Sentry záznamy z jazdy neprečítané (chýba povolenie na kľúč), jazda išla cez mikrofón telefónu.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#243 — TF test 2026-11-22/23: hlasová navigácia, potvrdenie, výsledky** (founder) — **rozhodnuté 2026-11-24:** „Premýšľaj.“ / „Odpovedaj.“ hlasom (prvé 2 otázky dlhšie), ticho → späť do premýšľania, potom ponuka; potvrdenie počúva len „znova“; vysvetlenia 1–2 vety + ťuk prečíta; koniec „Znova, alebo domov?“; premýšľanie 5/10/20/30 s/bez limitu; plus opravy (hudba sa zastaví, diagnostika skrytá, cesta späť k otázke, pásik povelov); všetkých 13 krokov hotových 2026-11-25, TF build na test foundera — [plan](../issues/issue-243-tf-feedback-2026-11-23.md) · [rešerš](../research/voice-navigation-patterns-2026-11-23.md)

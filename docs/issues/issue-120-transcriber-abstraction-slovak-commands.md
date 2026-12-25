@@ -1,6 +1,7 @@
 # #120 — Transcriber abstraction + Slovak voice commands
 
-**Triage:** implemented 2026-07-26 (agent work done, all suites green) · open = founder car legs + engine decision · class b · Fable 5, effort high
+**Triage:** enhancement · done
+**Status:** 2026-12-25: slovenské a české povely v App Store; výber enginu zrušený 2026-09-09 (PR #130). Predošlé označenie: implemented 2026-07-26 (agent work done, all suites green) · open = founder car legs + engine decision · class b · Fable 5, effort high
 **Depends on:** #119 — Voice-command recognition quality (landed `a12eba9`…`c64209c`, `4d98e11`)
 **Related:** #77 — Voice commands hands-free (locked "English-only commands" as decision P2 — **this issue reopens that decision, founder-approved 2026-07-26**)
 

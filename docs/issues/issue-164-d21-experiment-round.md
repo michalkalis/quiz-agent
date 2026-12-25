@@ -63,8 +63,8 @@ implicitné: všetky ramená sú surové). Persona c (auto) vyradená v D23.
 - [x] Generovanie 11 ramien — 88/88 otázok OK (usage: ~150k in / 42k out tokenov)
 - [x] Deploy quiz-pack-api (mobile web) — health 200
 - [x] Publikované 2026-08-15, batch `c1f109ec-9cc9-432c-88fd-d41e39292aec` (88 otázok, seed 20260815, bez dedupe — všetky otázky musia byť ohodnotené):
-      `https://quiz-pack-api.fly.dev/web/rate/c1f109ec-9cc9-432c-88fd-d41e39292aec?rater=michal` · druhý hodnotiteľ `?rater=rater2` (meno v URL = atribúcia; nemeniť uprostred hodnotenia)
-- [x] Ohodnotené 2026-08-18: michal 88/88, druhý rater hodnotil pod menom `svitlanka` (nie `rater2`) 88/88
+      `https://<host>/web/rate/<link-removed>` · druhý hodnotiteľ `?rater=rater2` (meno v URL = atribúcia; nemeniť uprostred hodnotenia)
+- [x] Ohodnotené 2026-08-18: michal 88/88, druhý rater hodnotil pod menom `tester_a` (nie `rater2`) 88/88
 - [x] Replay + korelácie hotové 2026-08-18 (fix: stale langchain import v replay skripte; correlate číta `blinded_qid`). Výsledky nižšie. Pôvodné príkazy:
       1. `uv run --no-sync python scripts/rating_page/export_ratings.py --base-url https://quiz-pack-api.fly.dev --admin-key $QUIZ_PACK_ADMIN_API_KEY --out ratings_export.jsonl`
       2. env zrkadliaci prod: `LLM_GATEWAY=openrouter LLM_ROLE_CRITIQUE=bedrock:deepseek.v3.2 VERIFY_MODEL=bedrock:deepseek.v3.2` + `JUDGE_MODELS` prečítať z prod secrets (`fly ssh console -a quiz-pack-api -C env`) — POZOR, bez toho sudcovský panel beží na code-default, nie prod paneli
@@ -76,7 +76,7 @@ implicitné: všetky ramená sú surové). Persona c (auto) vyradená v D23.
 
 **Interpretačný rámec (rozhodnutie zakladateľa):** rater „michal" = cieľová
 produktová metrika (zábavnosť/hrateľnosť v aute) — voči nej sa hodnotia ramená,
-prompty aj vrstvy. Rater „svitlanka" = editorský/faktický pohľad — nie škála
+prompty aj vrstvy. Rater „tester_a" = editorský/faktický pohľad — nie škála
 kvality, ale zdroj reálnych chýb, ktoré má chytať pipeline. Súhrnné „both"
 čísla z prvého behu correlate sú preto zavádzajúce a nižšie sa nepoužívajú.
 
@@ -97,7 +97,7 @@ Vrstvy vs. michal (Spearman): judges .24 · answerability .22 (pass 7.33 vs
 fail 6.05) · critique .19 · verify .11 · **duely .00**. Žiadna vrstva
 nepredikuje zábavnosť silno; duely sú na tejto osi mŕtve.
 
-### Os 2 — editorské nálezy (svitlanka) a či ich pipeline chytila
+### Os 2 — editorské nálezy (tester_a) a či ich pipeline chytila
 
 Reálne faktické/logické chyby + verdikt verify vrstvy z replaya:
 
@@ -112,7 +112,7 @@ Reálne faktické/logické chyby + verdikt verify vrstvy z replaya:
 | q68 | g-v6free | cena výroby penny — zastaraný údaj | ✅ likely_wrong |
 
 - Verify chytila **3 zo 7** tvrdých chýb. Jej verdikt pritom s editorskou osou
-  súhlasí (svitlanka mean: likely_wrong 3.0 vs verified 6.3) → verify je reálny,
+  súhlasí (tester_a mean: likely_wrong 3.0 vs verified 6.3) → verify je reálny,
   ale deravý detektor chýb; nízka korelácia s michalom je očakávaná (meria
   správnosť, nie zábavu). Chýbajú jej hlavne chyby vyžadujúce web-grounding
   (q27, q35, q46 sú z parametrickej pamäte direct módu).
@@ -161,7 +161,7 @@ critique/judges/verify. Prod prepnutie generovania až po potvrdení v D21b.
 Kolo D21 týmto uzavreté.
 
 Artefakty: `ratings_export.jsonl`, replay + correlate výstupy (aj per-rater
-`correlations_michal.json` / `correlations_svitlanka.json`)
+`correlations_michal.json` / `correlations_tester_a.json`)
 v `docs/testing/runs/d21-round-2026-08-15/`.
 
 ## Náklady (odhad, schválený)

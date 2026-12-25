@@ -1,6 +1,7 @@
 # #261 — Priame, jednoduché otázky
 
 **Triage:** enhancement · in-progress
+**Status:** 2026-12-25: pravidlo platí pre nové otázky a najdlhšie staré sú skrátené. Ďalej skrátiť po týždňoch asi 2 500 stredne dlhých otázok z predplatného.
 **Zdroj:** founder 2026-12-13 (pripomienky testerov): otázky sú písané komplikovane, pred otázkou býva príbeh alebo zaujímavosť. „Čím jednoduchšia otázka, tým lepšie.“ Nové ukrajinské otázky už v tomto štýle.
 
 ## Stav (merané 2026-12-13 na vzorkách z repozitára, nie na celej produkcii)
@@ -86,3 +87,7 @@ Všetkých 1 090 zadržaných otázok (nad 30 slov) prešlo skrátením a brána
 - 92 anglických otázok drží len dôvera pod 0,90 (45 z nich presne 0,88) bez konkrétnej chyby; či je latka 0,90 pre skrátené texty primeraná, rozhodne founder.
 
 **Ostáva:** asi 2 500 otázok medzi novým pravidlom a 30 slovami je v App Store stále v dlhom tvare. Ďalší krok: `plan` bez `--held-only`, rovnaký postup (rewrite → retry → apply po 100), v týždenných dávkach podľa limitu predplatného.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#261 — Priame, jednoduché otázky** (founder 2026-12-13) — väčšinou jedna priama veta, asi jedna z piatich s krátkym kontextom, zaujímavosť až vo vysvetlení; pravidlo predvolene zapnuté pre všetky nové otázky; ďalej 500 ukrajinských otázok a prepis existujúcich od najdlhších — [plán](../issues/issue-261-plain-direct-questions.md)

@@ -21,3 +21,10 @@ PYSEC-2026-4403  orjson, CVE-2026-111182, no fix; unreachable (tracing off)
 PYSEC-2026-4404  orjson, CVE-2026-111186, no fix; unreachable (tracing off)
 PYSEC-2026-4405  orjson, CVE-2026-111189, no fix; unreachable (tracing off)
 PYSEC-2026-4406  orjson, CVE-2026-120506, no fix; unreachable (tracing off)
+
+# pillow 13.0.0: ImageMath divide/modulo can crash the process (INT32_MIN / -1).
+# No fixed release yet (13.0.0 is the newest, checked 2026-12-25); the fix is
+# upstream in python-pillow/Pillow#10641. quiz-agent only draws the share card
+# from its own assets (app/shared_quiz/card.py) and never calls ImageMath.
+# Bump pillow and drop this line as soon as the next release is out.
+CVE-2026-137940  pillow, GHSA-rr9w-vmjp-9cg9, no fix release; ImageMath unused

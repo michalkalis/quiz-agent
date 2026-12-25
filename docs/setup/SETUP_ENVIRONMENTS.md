@@ -130,7 +130,7 @@ Still in the **Info** tab of the project settings:
 ### Test Production Environment:
 1. Select **Hangs-Prod** scheme
 2. Build and run (Cmd+R)
-3. The app should connect to `https://quiz-agent-api.fly.dev`
+3. The app should connect to `https://api.trubbo.app`
 4. Verify in console logs
 
 ## For CI/CD

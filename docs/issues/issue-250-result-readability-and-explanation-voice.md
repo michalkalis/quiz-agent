@@ -1,6 +1,7 @@
 # #250 — Výsledok otázky: prehľadnosť a vysvetlenie nahlas (TF 1.3 b93)
 
-**Triage:** enhancement · in-progress
+**Triage:** enhancement · done
+**Status:** 2026-12-25: vysvetlenie nahlas aj vzhľad A (founder 2026-11-26) vyšli v 1.3. Predošlé označenie: enhancement · in-progress
 **Founder:** 2026-11-26, test TF 1.3 (93)
 **Nadväzuje:** #248 — výsledok otázky a koniec kvízu (variant A), #243 — hlasová navigácia
 
@@ -32,3 +33,7 @@ Duolingo, Kahoot, Quizlet, Anki, HQ, rozbory na screensdesign.com: pri oboch odp
 
 - Bodka = testerský odznak „schválená otázka“ (len TestFlight/Debug).
 - Vysvetlenie: rovnaká syntéza reči cez server ako „vypočuj si“, sťahuje sa počas verdiktu; odpočet na ďalšiu otázku čaká na koniec čítania; výpadok → poznámka + „vypočuj si“, výsledok ide ďalej.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#250 — Výsledok otázky: prehľadnosť a vysvetlenie nahlas** (founder 2026-11-26, TF b93) — vysvetlenie sa číta samo po verdikte (rýchly kvíz nie), „vypočuj si“ len keď sa nečíta; vzhľad (tvoja vs. správna odpoveď) a testerská bodka čakajú na rozhodnutie foundera — [plán](../issues/issue-250-result-readability-and-explanation-voice.md)

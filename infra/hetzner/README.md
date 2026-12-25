@@ -16,9 +16,9 @@ Plan: [`docs/issues/issue-222-hetzner-migration.md`](../../docs/issues/issue-222
 
 - `~/trubbo/repo`: git checkout; the stack runs from `infra/hetzner/`.
 - `infra/hetzner/env/*.env` (mode 600, server only, never in git):
-  - `postgres.env`, `redis.env`, `forwarder.env`: generated once on the server.
-  - `quiz-agent.env`, `quiz-pack-api.env`: copied from the Fly apps by `pull-env.sh`.
-  - `wal.env`: R2 access for the WAL archive, from the Fly DB's `S3_ARCHIVE_CONFIG` by `pull-env.sh` (barman server name `trubbo-prod`).
+  - `postgres.env`, `redis.env`: passwords, generated once on the server.
+  - `quiz-agent.env`, `quiz-pack-api.env`: all app settings and secrets, including the alert e-mail settings (`ALERT_EMAIL_TO`, `ALERT_SMTP_PASSWORD`). Edit them on the server, then `docker compose up -d --force-recreate <service>`.
+  - `wal.env`: R2 access for the WAL archive (barman server name `trubbo-prod`).
   - `caddy.env`: `AGENT_HOSTS`, `PACK_HOSTS`, `FORWARDER_SECRET`.
 - Caddy refuses to start when `FORWARDER_SECRET` is empty (fails closed).
 
@@ -33,28 +33,34 @@ Plan: [`docs/issues/issue-222-hetzner-migration.md`](../../docs/issues/issue-222
 | Start the order worker | `docker compose --profile worker up -d pack-worker` (prod only: a copied DB would re-run real orders on paid keys) |
 | psql | `docker compose exec postgres psql -U postgres -d quiz_pack` |
 | Reload Caddy | `docker compose up -d --force-recreate caddy` (a checkout replaces the Caddyfile and the running container keeps seeing the old one, so `caddy reload` is not enough) |
-| Refresh secrets (from a laptop) | `infra/hetzner/pull-env.sh rehearsal\|prod`: cutover only. **Do not run since 2026-11-06**: it reads the Fly machines, which now run the forwarder, and would overwrite the server's app env files |
 | WAL archive status | `docker compose exec postgres psql -U postgres -c 'select * from pg_stat_archiver'` |
 | Base backup now | `SSH_ORIGINAL_COMMAND=basebackup ~/trubbo/bin/backup-ssh.sh` |
-| Copy the DB Fly ↔ Hetzner (laptop) | `infra/hetzner/db-copy.sh compare\|fly-to-hetzner\|hetzner-to-fly`: cutover and its Back path only. **Never `fly-to-hetzner` now**: it replaces the prod DB with the frozen 2026-11-06 Fly copy |
 | Social posts on time | cron `5 * * * * ~/trubbo/bin/social-publish-trigger.sh` starts the social-publish workflow hourly (GitHub's own schedule lags hours); token in `env/github-dispatch.env` |
-| Prod tunnel for mba tools (laptop) | `infra/hetzner/local-prod-env.sh hetzner` (`fly` only on the cutover's Back path: it points the tools at the old Fly DB) |
+| Prod tunnel for mba tools (on the Mac) | `infra/hetzner/local-prod-env.sh` writes the tunnel URLs with the server's passwords to the root `.env`; `session_worker_local.sh` opens the tunnel |
 
 ## Client IP
 
-The apps rate-limit per `Fly-Client-IP`. Caddy overwrites that header with the real peer address. It keeps an incoming value only when the request carries `X-Trubbo-Forwarder: $FORWARDER_SECRET`, which the Fly forwarder sends for old builds that still call `*.fly.dev`.
-Verified 2026-11-02: a spoofed header and a wrong secret are both overwritten; the right secret passes the forwarded IP.
+The apps rate-limit per the `Fly-Client-IP` header; the name is historical, Caddy sets it. Caddy overwrites whatever the client sends with the real peer address, so it cannot be spoofed.
+The one exception, a request with `X-Trubbo-Forwarder: $FORWARDER_SECRET`, served the old `*.fly.dev` forwarder. Nothing sends it since 2026-12-02; the rule in the `Caddyfile` and the secret can go in a later change (Caddy refuses to start without the secret until then).
+
+## Images
+
+Both apps build from their `Dockerfile` with the repo root as context.
+
+- Dependencies come from `uv.lock` (`uv export --locked --package <app>`, hashes verified), and CI installs the same lock. After changing a dependency in `pyproject.toml` run `uv lock` and commit `uv.lock`; an out-of-date lock fails CI and the image build.
+- quiz-pack-api's script-only dependencies (gradio, geopandas, cartopy, matplotlib, deepl) live in its `scripts` extra, which the image leaves out.
+- The apps run as the unprivileged user `app` (uid 10001). quiz-agent's `docker-entrypoint.sh` starts as root only to hand `/data` to it, then drops privileges.
+- quiz-agent keeps no state on disk: sessions, ratings, translations and alert state are in Postgres, TTS audio in the private R2 bucket `trubbo-tts-cache` (the local `./data/tts_cache` is only a cache). Any new store goes to Postgres or R2, never to the container's disk.
 
 ## Deploy
 
-`backend-deploy.yml` deploys to this server over SSH when the repo variable `BACKEND_HOST` is `hetzner` (unset = the Fly flow). After the tests it runs `ssh hetzner deploy <sha> <quiz-agent,pack>`; the deploy key is locked to [`deploy-ssh.sh`](deploy-ssh.sh) (forced command, `restrict`). The script takes a lock, refuses a sha that is not on `origin/main`, builds the touched images, runs `alembic upgrade head` before the swap, restarts the services (the worker only if it already runs), waits up to 120 s for health, and on failure rebuilds the previous sha without migrating (expand-only migrations; the older alembic would reject the newer revision) and exits non-zero. Containers stop with a 30 s grace period and Caddy holds requests (bodies up to 1 MB) for up to 30 s while one restarts, so a deploy is a pause, not a burst of errors. `ssh hetzner status` prints the live sha and `docker compose ps`. `ssh hetzner topup <langs> <count> <max_usd> <dry|write|cron>` runs the weekly fresh-question top-up (`fresh-topup.yml`) in a one-off 1 GB container, capped at $15. CI then smoke-tests `api.trubbo.app` and `pack.trubbo.app`.
+`backend-deploy.yml` deploys to this server over SSH. After the tests it runs `ssh hetzner deploy <sha> <quiz-agent,pack>`; the deploy key is locked to [`deploy-ssh.sh`](deploy-ssh.sh) (forced command, `restrict`). The script takes a lock, refuses a sha that is not on `origin/main`, builds the touched images, runs `alembic upgrade head` before the swap, restarts the services (the worker only if it already runs), waits up to 120 s for health, and on failure rebuilds the previous sha without migrating (expand-only migrations; the older alembic would reject the newer revision) and exits non-zero. Containers stop with a 30 s grace period and Caddy holds requests (bodies up to 1 MB) for up to 30 s while one restarts, so a deploy is a pause, not a burst of errors. `ssh hetzner status` prints the live sha and `docker compose ps`. `ssh hetzner topup <langs> <count> <max_usd> <dry|write|cron>` runs the weekly fresh-question top-up (`fresh-topup.yml`) in a one-off 1 GB container, capped at $15. CI then smoke-tests `api.trubbo.app` and `pack.trubbo.app`.
 
 Founder-set items (agents never create these):
 
 1. Generate a deploy key pair; put the public key on the server in `~trubbo/.ssh/authorized_keys` as one line: `command="/home/trubbo/trubbo/bin/deploy-ssh.sh",restrict ssh-ed25519 AAAA... trubbo-ci-deploy`.
 2. GitHub secret `HETZNER_DEPLOY_SSH_KEY` = the private key.
 3. GitHub variable `HETZNER_KNOWN_HOSTS` = output of `ssh-keyscan -t ed25519 2.31.163.95`.
-4. At cutover, GitHub variable `BACKEND_HOST` = `hetzner`. From then on CI no longer deploys app code to Fly.
 
 ## Rehearsal state (2026-11-02)
 

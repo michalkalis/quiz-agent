@@ -24,3 +24,7 @@ Spike na reálnom telefóne: spustiť kvíz → zamknúť displej / otvoriť Map
 
 - CarPlay iOS 26.4: https://macrumors.com/2026/02/18/ios-26-4-carplay-support
 - Mikrofón na pozadí: https://developer.apple.com/forums/thread/674632 · https://developer.apple.com/forums/thread/120038?page=4
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] **#191 — Hranie na pozadí (zamknutý displej, navigácia navrchu)** (founder 2026-10-07) — technicky možné: mikrofón musí bežať od štartu kvízu (na pozadí sa nedá zapnúť), vyriešiť prerušenia navigáciou, rozpoznávanie reči na pozadí neoverené; voliteľne Live Activity / CarPlay — **až po launchi**; prvý krok = spike na telefóne — [plan](../issues/issue-191-background-play.md)

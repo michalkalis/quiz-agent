@@ -90,3 +90,74 @@ hotové položky sú v `docs/archive/todo/TODO-done-archive-2026-08-26.md`.
   - [x] Image question — NOT a bug: defaults are off end-to-end; the Home-screen "Image questions" toggle is sticky per device and is most likely ON on founder's phone (left from #68 testing) — founder to check
   - Pen changes (Settings + 3 question frames) still gated on founder ⌘S save in Pencil; bonus: fixed pre-existing red `muteTogglesSetting` test (async race since 8a01675)
 
+---
+
+## Pôvodné riadky položiek bez vlastného issue súboru (revízia 2026-12-25)
+
+### Drobnosti v účtoch
+
+- [ ] **[HUMAN]** Delete the old Upstash Redis database — [detail](TODO-details.md) — čistý cleanup, keď je `quiz-pack-redis` pár dní stabilné
+
+### Koniec januára: hudobné kolo
+
+- [ ] **#246 — Hudobné kolo: hádanie pesničiek** (founder 2026-11-24: **zatiaľ nič, sledovať Honk!**) — páčia sa smery vlastné prerábky hitov (ako Bandle) a licencované ukážky (zistiť cenu Songclip / vydavateľstva); ukážky z Apple Music alebo Spotify NIE (pravidlá App Store 5.2.5 a Spotify to v hrách zakazujú); ďalší krok: zopakovať prieskum s tým istým plánom koncom januára 2027 a pozrieť, či Honk! udržal režim a ako ho hráči hodnotia — [rešerš](../research/song-clip-quiz-2026-11-22.md)
+
+### #245 — Siri veta pre každý režim
+
+- [ ] **#245 — Siri veta pre každý režim** (founder 2026-11-24, nápad z Honk!) — napr. „Hey Siri, denná výzva v Trubbo“ spustí hru bez dotyku; appka dnes Siri skratky nemá — [rešerš](../research/song-clip-quiz-2026-11-22.md)
+
+### #244 — Rýchle nápovedy
+
+- [ ] **#244 — Rýchle nápovedy** (founder 2026-11-24, nápad z Honk! „Clue Rush“) — hostiteľ dáva čoraz ľahšie nápovedy, kto uhádne skôr, dostane viac bodov — [rešerš](../research/song-clip-quiz-2026-11-22.md)
+
+### #247 — Živý kvíz s tebou na streame
+
+- [ ] **#247 — Živý kvíz s founderom na streame** (founder 2026-11-25, nápad) — founder občas moderuje verejný kvíz naživo (Twitch, YouTube, TikTok), diváci sa pripoja QR kódom a hrajú naraz; rešerš: ako zdroj inštalácií asi slabé (5 až 30 divákov), hodnota v klipoch na sociálne siete a komunite; chýba viac hráčov v miestnosti (dnes 8), hra bez appky cez web, obrazovka pre stream; lacný prvý krok: skúšobný stream cez existujúci nástroj — [rešerš](../research/live-hosted-stream-quiz-2026-11-25.md)
+
+### Nápady na denný návrat
+
+- [ ] **Odložené nápady z rešerše denného návratu** (founder 2026-11-22) — widget s novou otázkou každý deň („dobrý nápad“, treba premyslieť); odpovedanie ešte počas čítania otázky (až po zlepšení hlasových povelov); hlasová nápoveď („určite zapíš“, neskôr, teraz by komplikovala appku) — [rešerš](../research/daily-return-rewards-2026-11-22.md)
+
+### Rozohrané kolo na Úvode
+
+- [ ] **Rozohrané kolo na domove** (founder 2026-10-09, vynechané z #194 — redizajn 1.1) — nápad: uložiť nedohrané kolo a ponúknuť „pokračuj“ ako doplnok spodnej časti domova; nová funkcia (stav kvízu), nie len vzhľad.
+
+### Kresby priamo v otázkach
+
+- [ ] **Nápad na neskôr: kresby priamo v otázkach** (founder 2026-12-07, z #254 — Vzhľad, ktorý nepôsobí ako z AI) — malá vlastná kresba pri otázke alebo kategórii na obrazovke otázky, v štýle ilustrácií z 12-01; bez termínu, pred prácou náhľad na schválenie
+
+### iPad
+
+- [ ] **iPad podpora** (founder 2026-10-07: „zatiaľ len iPhone, iPad čoskoro“) — vrátiť iPad do device family, prejsť rozloženie na iPade, iPad screenshoty 13" v en/sk/cs
+
+### Skladací iPhone
+
+- [ ] **Skladací iPhone („iPhone Duo“) — appka má fungovať aj rozložená** (founder 2026-10-15, nízka priorita) — dnes appka len pre iPhone a len na výšku, na veľkom displeji by mala bežať v režime kompatibility (orámovaná); stačí, ak tak beží; neskôr overiť na simulátore/zariadení, keď bude k dispozícii, a prípadne doladiť rozloženie pre široký displej
+
+### Učiaca sa výroba otázok
+
+- [ ] Učiaca sa gen pipeline (founder wish 2026-08-03, budúci issue) — [detail](TODO-details.md) — potrebuje vlastný design round; zdroj dát = in-app ratingy + founder hodnotenia
+
+### Generovanie z kreditu Claude cloud sessions
+
+- [ ] **Generovanie otázok z kreditu Claude cloud sessions** (founder 2026-10-14) — štvrtý zdroj popri Max API kredite, predplatnom a bežnom API; na väčšie jednorazové dávky (doplnenie kategórií pod hranicou zásoby, nové jazyky, prepisy), nie na týždenný job #202 (weekly fresh entertainment job). Cloud nemá prístup k prod DB → výstup JSON, import z Macu. Najprv overiť: či je kredit (~$250) aktivovaný a dokedy platí, a či sa z neho strhne aj generovanie spustené vnútri cloud session; skúšobný beh ~10 otázok pri najbližšej väčšej dávke
+
+### Kvízové podcasty ako inšpirácia
+
+- [ ] Kvízové podcasty ako inšpirácia — **ZAPARKOVANÉ (founder 2026-09-03: využiť neskôr, generované otázky teraz nekaziť)** — [research](../research/podcast-quiz-extraction-2026-09-03.md) — 3 epizódy Kvíz, please! → 153 Q, 31/61 ohodnotených (priemer 8.1, batch 1d2085e8); banka 377 tém + formáty kôl (tipovačka, hádačka, blesk) v [runs/podcast-kvizplease-2026-09-03](../testing/runs/podcast-kvizplease-2026-09-03/); pri návrate: témy → topic pool, formáty → nové herné módy, národne špecifické Q → vzor pre SK/CS
+
+### Zdroje pri logických hádankách
+
+- [ ] Logical-puzzle reference URLs — doplniť source/reference link pre `pipeline=logical_puzzle` otázky (deferred z #46 D5; F8 dnes pustí puzzle so `source_url=null`)
+
+### Nestabilné testy appky RS-07 a RS-17
+
+- [ ] **Nestabilné scenáre v testoch appky** (2026-11-22) — RS-07 (úprava odpovede a nové nahratie) a RS-17 (pozastavený odpočet na výsledku) padajú náhodne aj na main; PR #944 prešiel až na tretí pokus
+
+### Drobné resty z #185 — test v aute
+
+- [ ] **Follow-upy z #185/#186 (2026-09-25):** UI test `testRSMCQLongReveal` spevniť (swipe pred zatvorením 5 s okna, CI časovanie); `SettingsView.swift` ~1100 riadkov → rozdeliť; zastarané komentáre o voice processing v `SilenceDetectionService+Engine.swift` a `+InputTap.swift`; n-best čipy D1 až keď bude zdroj alternatív
+
+### Zosúladiť dokumenty so skutočnosťou
+
+- [ ] Doc refresh — zosúladiť PRD/READMEs/backend rules so shipped realitou (auth existuje); **remove web-ui** z monorepo layoutu + CI (founder decision #11)

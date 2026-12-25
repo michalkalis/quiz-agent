@@ -14,13 +14,13 @@ Per row:
 - **Label (primary):** `michal_score` 1–10 — the product axis (fun/playability
   while driving). Scoring layers are judged by Spearman against this.
 - **Flags (editorial axis):** `flags.fact_error` / `logic_flaw` / `stale` /
-  `duplicate`, classified from svitlanka's comments
-  (`svitlanka_flags.json` in the run dir holds the classification rules).
+  `duplicate`, classified from tester_a's comments
+  (`tester_a_flags.json` in the run dir holds the classification rules).
   Detection layers (verify, critique red-flags) are judged by **recall/precision
   against the 10 error-flagged rows** — never by Spearman.
   `duplicate` rows (14) are a design artifact of the D21 round (arms shared
   facts, published without dedupe): exclude them from quality Spearman, use
-  them for dedupe tests. `svitlanka_score_raw` is provenance only, not a label.
+  them for dedupe tests. `tester_a_score_raw` is provenance only, not a label.
 - **Layers:** replayed verdicts of critique / duels / answerability / judges /
   verify for calibration baselines.
 

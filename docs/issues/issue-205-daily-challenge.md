@@ -1,6 +1,7 @@
 # Issue #205 — Denná výzva: hráč proti davu
 
-**Triage:** enhancement · ready-for-agent
+**Triage:** enhancement · done
+**Status:** 2026-12-25: zapnutá pre všetkých od 2026-11-22; liga s kamarátmi a „X % hráčov“ v bežných kolách sú v zozname Neskôr. Predošlé označenie: enhancement · ready-for-agent
 
 **Created:** 2026-10-15 · **Founder:** Michal · **Source:** [rešerš](../research/gamification-social-comparison-2026-10-15.md) + [návrh s náhľadmi](https://claude.ai/artifact/ChuQmJBB3H4pQhGBhEp4Dq) (mockupy 1–6; pravidlá nižšie majú prednosť pred artefaktom)
 

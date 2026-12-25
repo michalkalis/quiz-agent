@@ -1,6 +1,6 @@
 # Issue #238 — Brány kvality otázok: celá otázka proti zdroju, jazyk pred schválením, prekontrolovanie fondu
 
-**Triage:** enhancement · in progress (kroky 1–5 hotové, F6 v PR 2026-12-04)
+**Triage:** enhancement · in-progress
 
 **Review:** /design-soundness 2026-10-25 — 1. kolo UNSOUND 0,55 (hash pri hraní, sťahovanie zdroja, rozklad na tvrdenia bez prior art) → opravené → 2. kolo SOUND 0,8.
 
@@ -11,7 +11,7 @@
 - Kontrola témy zákazkového balíka pred platbou (#233 — kontrola témy, `topic_check.py`) a vek pri detskom balíku (#236 — rodinná sekcia, `kids_check.py`); #843 — zákazkové balíky nenechajú dve otázky na tom istom fakte.
 - Brány vedia po ukrajinsky (#231 — ukrajinčina, PR #824).
 
-**Status:** 2026-10-26 founder schválil plán s rozpočtom **do 50 $** na prvú etapu; potom spolu overíme a ďalšie skupiny otázok pôjdu postupne (po súhlase s nákladom; Max kredit vypršal 2026-11-06). Výsledky prekontrolovania najprv ako prehľad, stav otázok sa mení až po founderovom súhlase.
+**Status:** 2026-12-25: brány bežia, 300 stiahnutých otázok je späť v hre. Ostáva nový preklad 37 prekladov a jazyková oprava 89 slovenských a českých otázok. Predošlé označenie: enhancement · in progress (kroky 1–5 hotové, F6 v PR 2026-12-04) · Staršie: 2026-10-26 founder schválil plán s rozpočtom **do 50 $** na prvú etapu; potom spolu overíme a ďalšie skupiny otázok pôjdu postupne (po súhlase s nákladom; Max kredit vypršal 2026-11-06). Výsledky prekontrolovania najprv ako prehľad, stav otázok sa mení až po founderovom súhlase.
 
 **Created:** 2026-10-25 · Súvisí: #210 (kontrola obsahu pre Instagram našla 18 chýb), #166 (fact-check provider), #211 (kontrola prirodzenosti sk/cs), #177 (strojové schválenie, gates-v1)
 
@@ -163,3 +163,7 @@ Každý krok = vlastné PR podľa `.claude/rules/shared.md`. Nič v prod pred s�
 - 2026-10-26: plán schválený, celý odhad (110–200 $) „mega náklad“ → etapa 1 do 50 $, ďalej postupne.
 - 2026-10-26: neprešlé otázky najprv ako prehľad, zápis až po súhlase.
 - **2026-12-05:** sedem otázok s nálezom: päť opravených podľa návrhu a znova schválených cez gates-v2; otázka o motokrose vyradená (founder: „moc špecifická otázka a nejasná odpoveď“); otázka o borovičke ostáva zadržaná (odpoveď opravená na „Borievky“, vysvetlenie „oveľa silnejšia“ kontrola faktov číta ako silu alkoholu, treba jasnejšiu vetu). Záznam: `docs/testing/runs/dedup-pairs-229-2026-12-04/applied-2026-12-05.json`.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] **#238 — Brány kvality otázok** (schválené 2026-10-26; founder 2026-11-18: ďalšia úloha PO vydaní 1.3, etapa 1 do 50 $ so súhlasom) — fakty celej otázky proti zdroju, jazyk sk/cs pred schválením, prekontrolovanie schváleného fondu — **F1–F5 hotové (F5 v prode 2026-12-04, PR #1117 — schválenie viazané na presný text); F6 čaká na rozhodnutie foundera o prevádzkovej cene** · 2026-12-20: pravidlo overených tvrdení zapnuté pre nové otázky, kontrola pri chybe len vo vysvetlení vetu opraví a overí znova; 2026-12-22: zo 746 stiahnutých otázok 300 opravených a späť v hre, ostáva nový preklad 37 prekladov a jazyková oprava 89 sk/cs otázok — [plan](../issues/issue-238-question-qa-gates.md)

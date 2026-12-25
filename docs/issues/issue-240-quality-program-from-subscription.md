@@ -1,7 +1,7 @@
 # #240 — Kvalita appky z voľnej kapacity predplatného
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-11-19 ráno: všetky schválené zmeny z posudku (240.9) sú zlúčené, server nasadený, build 1.3 (90) v Trubbo Beta z `5e7278c0` (tag `ios/1.3-b90`); audit: 23 z 24 nálezov vyriešených (ostáva nasadenie pri výpadku spojenia); ďalej 240.3 — stráže vzhľadu a prístupnosti, 240.5 — bezpečnostný prechod, 240.6 — robot-hráč pre hlas, 240.7 — preverenie testov úmyselnými chybami
+**Status:** 2026-12-25: ostáva nasadenie odolné voči výpadku spojenia (PR #1090), robot hráč pre hlas, kontrola na malom telefóne a s dlhými textami. Kontrast a rast písma otvoríme s tebou neskôr. · Staršie: 2026-11-19 ráno: všetky schválené zmeny z posudku (240.9) sú zlúčené, server nasadený, build 1.3 (90) v Trubbo Beta z `5e7278c0` (tag `ios/1.3-b90`); audit: 23 z 24 nálezov vyriešených (ostáva nasadenie pri výpadku spojenia); ďalej 240.3 — stráže vzhľadu a prístupnosti, 240.5 — bezpečnostný prechod, 240.6 — robot-hráč pre hlas, 240.7 — preverenie testov úmyselnými chybami
 **Číslo:** do 2026-11-18 viedla táto úloha číslo 239 (zhoda s #239 — Partia v dennej výzve); PR #868, #871–#874 ju tak ešte volajú.
 **Founder:** 2026-11-18 „mám moc veľa kreditov voľných a nestíhame ich minúť… najlepšie niečo, čo by zvýšilo kvalitu appky… ale automatizovane“; „ElevenLabs ani kredity nechcem čerpať, ideálne len zo subscription. Prechody appkou ok, tj. dôkladné testovanie… možno aj UX review a podobne“
 
@@ -193,3 +193,7 @@ Rozhodnutia agenta, ktoré má founder posúdiť v bete, sú v každom PR v čas
 7. Zdieľanie: prehľad z profilu do Správ má odkaz; vloženie celej správy s odkazom spustí kvíz; odkaz na kvíz sa na telefóne s oboma appkami otvorí v bete; náhľad odkazu v chate.
 8. Denná výzva: čísla na konci stoja; ráno karta na domove ukáže nový deň.
 9. Objednávka balíka po ~3 minútach čakania: „Tvoj balík sa ešte pripravuje“.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#240 — Kvalita appky z voľnej kapacity predplatného** (founder 2026-11-18) — len z predplatného Claude: audit kódu kolo 2, dôkladné prechody appkou vo 4 jazykoch, stráže vzhľadu a prístupnosti, prechod použiteľnosti, bezpečnostný prechod, robot-hráč pre hlas (malé čerpanie ElevenLabs povolené), posudok zábavnosti a chuti zdieľať; audit: 23 z 24 nálezov vyriešených; všetky schválené zmeny z posudku (240.9) zlúčené 11-19, build do Trubbo Beta spustený; 12-02 v noci: bezpečnostný prechod hotový (PR #1089), stráž prístupnosti (PR #1091), nasadenie odolné voči výpadku spojenia čaká na zlúčenie a ručnú inštaláciu (PR #1090); ostáva: robot-hráč pre hlas, zvyšok stráží vzhľadu (malý telefón, pseudojazyk), návrhy prístupnosti pre foundera; výstup vždy len potvrdené nálezy — [plán](../issues/issue-240-quality-program-from-subscription.md)

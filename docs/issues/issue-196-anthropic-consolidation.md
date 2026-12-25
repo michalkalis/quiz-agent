@@ -1,6 +1,7 @@
 # #196 — AI volania čo najviac na priame Anthropic API (Max kredit)
 
-**Triage:** enhancement · ready (kľúč `ANTHROPIC_API_KEY` už je v root `.env` aj Fly secrets `quiz-pack-api`; chýba v `quiz-agent-api`)
+**Triage:** enhancement · ready-for-agent
+**Status:** 2026-12-25: živá hra beží na Haiku. Ostáva porovnať kontrolórov otázok a zrušiť OpenRouter, keď ho nič nepoužíva. Predošlé označenie: enhancement · ready (kľúč `ANTHROPIC_API_KEY` už je v root `.env` aj Fly secrets `quiz-pack-api`; chýba v `quiz-agent-api`)
 **Založené:** 2026-10-09 (founder: „presmerovanie čo najviac volaní na Anthropic API… aj OpenAI a Google volania, nech nie sú zbytočné ďalšie výdavky“)
 **Vetva:** `feat/196-anthropic-direct`
 
@@ -36,3 +37,7 @@ Smerovanie: `packages/shared/quiz_shared/llm/factory.py` — `LLM_GATEWAY=direct
 - [ ] **196.6 — upratanie:** OpenRouter kľúč/billing zrušiť, ak po 196.5 nič neostane; inak ponechať len pre zvyšné roly.
 
 Útrata: pred každým eval behom odhad + súhlas (pravidlo spend approval); porovnania idú z Max kreditu.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#196 — AI volania na priame Anthropic API (Max kredit)** (founder 2026-10-09) — všetko, čo vie Claude, priamo cez Anthropic (čerpá Max kredit); kontroly kvality len po porovnaní; embeddings/STT/TTS/obrázky ostávajú u OpenAI/ElevenLabs; 196.1 + 196.2 HOTOVÉ 2026-10-09 (PR #323, nasadené); open = founder overí čerpanie Max kreditu v Console, 196.3 eval hotový (PR #327) — 196.3 Haiku 5.5 na hot path NASADENÉ 2026-10-10 (PR #331); ďalej 196.4 offline roly; 196.7 korpus najprv z kreditu, potom predplatné (kód PR, open = founder Admin kľúč) — [plan](../issues/issue-196-anthropic-consolidation.md)

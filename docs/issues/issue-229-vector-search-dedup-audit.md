@@ -1,7 +1,7 @@
 # #229 — Kontrola vyhľadávania otázok a duplicít (embeddingy)
 
-**Triage:** enhancement · ready-for-agent
-**Status:** hotové 2026-12-02 — zistenia: [vector-search-dedup-audit-2026-12-02](../research/vector-search-dedup-audit-2026-12-02.md); opravy ako samostatné úlohy čakajú na foundra
+**Triage:** enhancement · done
+**Status:** 2026-12-25: nálezy 2026-12-02, opravy zlúčené a nasadené do 2026-12-05. Predošlé označenie: enhancement · ready-for-agent · Staršie: hotové 2026-12-02 — zistenia: [vector-search-dedup-audit-2026-12-02](../research/vector-search-dedup-audit-2026-12-02.md); opravy ako samostatné úlohy čakajú na foundra
 **Založené:** 2026-11-05 (founder)
 **Súvisí:** #228 — vlastný balík vždy plný (doplnenie z knižnice stojí na podobnosti), #170 — coverage-driven dedup, ivfflat zrušený (PR #540), sudca rovnakého faktu zapnutý (PR #542), čistenie korpusu (PR #552)
 
@@ -36,3 +36,7 @@ Founder: „rag/embedding databáza otázok a teda kontrola duplicít a celkovo 
 - [x] 20 duplicitných otázok v tom istom jazyku vyradených z hry (archivované: en 7, sk 10, cs 3).
 - [x] Anglické dvojčatá slovenských a českých otázok skryté sk/cs hráčom: 158 anglických otázok dostalo `language_dependent = true`, ďalšie 2 dvojčatá ho už mali (hra ich potom sk/cs session nepodá, anglickým hráčom ostávajú). Príznak je tu použitý v širšom zmysle „nepodávať mimo angličtiny“, nie len pre slovné hračky.
 - Zoznam id a návrat späť: `docs/testing/runs/dedup-pairs-229-2026-12-04/applied-2026-12-05.json`. Dvojice posudzoval jeden čitateľ (agent), nie founder.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [x] **#229 — Kontrola vyhľadávania otázok a duplicít** (founder 2026-11-05, hotové 2026-12-02) — ~25 duplicít v jazyku + 18 % sk/cs s en dvojčaťom uniká; výber v hre skreslený; prah pre #228 navrhnutý; 7 opráv čaká na foundra — [zistenia](../research/vector-search-dedup-audit-2026-12-02.md) · [plán](../issues/issue-229-vector-search-dedup-audit.md)

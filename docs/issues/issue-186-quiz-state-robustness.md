@@ -1,6 +1,7 @@
 # #186 — Stabilizácia stavov kvízovej obrazovky (vlastníctvo async výsledkov + náhodné testy sekvencií)
 
-**Triage:** enhancement · ready-for-agent (kroky 1 + 2 rozhodnuté 2026-09-24, robiť spolu s [#185 — test v aute 2026-09-23](issue-185-car-test-2026-09-23.md); kroky 3–4 neskôr)
+**Triage:** enhancement · ready-for-agent
+**Status:** 2026-12-25: kroky 1 a 2 v App Store, kroky 3 a 4 neskôr. Predošlé označenie: enhancement · ready-for-agent (kroky 1 + 2 rozhodnuté 2026-09-24, robiť spolu s [#185 — test v aute 2026-09-23](issue-185-car-test-2026-09-23.md); kroky 3–4 neskôr)
 
 ## Smer
 
@@ -25,3 +26,7 @@ Founder 2026-09-24: stavy na kvízovej a súvisiacich obrazovkách sa dlhodobo o
 ## Stav 2026-09-25
 
 Kroky 1 a 2 hotové: PR #194 (AttemptLedger, 34 async ciest, Sentry + QuizFlightRecorder) a PR #198 (harness: 350 sekvencií v CI, `TEST_RUNNER_QUIZ_SEQUENCE_COUNT` lokálne, replay záznamu z auta). Harness našiel a opravili sa: MCQ ťuk počas nahrávania, mute/pauza počas prečítania odpovede, auto-advance zrušil vlastný task (ďalšia otázka sa neprečítala), replay počas prvého čítania, povely po odoslaní odpovede, pád earcon prehrávača po uvoľnení (zdieľaný prehrávač). Kroky 3–4 neskôr.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#186 — Stabilizácia stavov kvízu** — **kroky 1 + 2 HOTOVÉ 2026-09-25:** AttemptLedger viaže každý async výsledok na otázku+pokus, zamietnuté prechody a zahodené výsledky do Sentry, QuizFlightRecorder (200 udalostí) pri Sentry a feedbacku (PR #194); seedované náhodné sekvencie proti QuizViewModel, 350 sekvencií v CI (~40 s), 3000 lokálne, prehranie záznamu z auta; našli a opravili 6 chýb (MCQ ťuk počas nahrávania, stlmenie počas prečítania, auto-advance neprečíta ďalšiu otázku, replay počas čítania, povely po odoslaní odpovede, pád earcon prehrávača) (PR #198); kroky 3–4 neskôr — [plan](../issues/issue-186-quiz-state-robustness.md) · [research](../research/quiz-state-robustness-2026-09-24.md)

@@ -1,6 +1,7 @@
 # #190 — External TestFlight beta + App Store listing readiness
 
-**Triage:** in-progress · **Founder ask (2026-10-07):** everything ready for external beta via TestFlight / App Store Connect: all metadata, languages (en/sk/cs), screenshots, everything else needed.
+**Triage:** enhancement · done
+**Status:** 2026-12-25: beta aj App Store naživo (1.1 od 2026-11-02). Predošlé označenie: in-progress · **Founder ask (2026-10-07):** everything ready for external beta via TestFlight / App Store Connect: all metadata, languages (en/sk/cs), screenshots, everything else needed.
 
 ## Live state (ASC readiness audit 2026-10-07, `asc-audit` workflow, script `asc_readiness_audit`)
 

@@ -5,7 +5,7 @@
 # Stops when >= $GOAL questions accumulated, after $MAX_BATCHES batches, 3 consecutive non-quota failures, or $MAX_HOURS.
 # finalize: near-dup merge across batches → all.json → import into prod as pending_review (founder approves in review UI).
 set -u
-ROOT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+ROOT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent
 RUN=$ROOT/docs/testing/runs/corpus-session-2026-09-09
 API=$ROOT/apps/quiz-pack-api
 BATCH=${BATCH:-15}; GOAL=${GOAL:-120}; MAX_BATCHES=${MAX_BATCHES:-16}; MAX_HOURS=${MAX_HOURS:-18}; QUOTA_SLEEP=${QUOTA_SLEEP:-900}

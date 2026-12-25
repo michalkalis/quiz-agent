@@ -53,10 +53,12 @@ _STATUS = text(
 )
 
 UNDO = (
-    "To restore point-in-time recovery once R2 works again: on the DB machine "
-    "(fly ssh console -a quiz-pack-db) run psql -p 5433 -U postgres -c "
+    "To restore point-in-time recovery once R2 works again: on the server "
+    "(ssh trubbo-prod, ~/trubbo/repo/infra/hetzner) run "
+    "docker compose exec postgres psql -U postgres -c "
     '"ALTER SYSTEM RESET archive_command" -c "SELECT pg_reload_conf()", '
-    "then take a fresh base backup: flexctl backup create. "
+    "then take a fresh base backup: "
+    "SSH_ORIGINAL_COMMAND=basebackup ~/trubbo/bin/backup-ssh.sh. "
     "Runbook: docs/setup/db-backup.md (PITR)."
 )
 
@@ -146,7 +148,7 @@ async def check_wal_archive(
                 f"pg_wal {_mb(st.wal_bytes)}. Until it recovers pg_wal grows "
                 f"~190 MB/h; at {_mb(WAL_HEAL_BYTES)} archiving is switched off "
                 "automatically to protect the disk. Check R2 status and the "
-                "token (fly ssh console -a quiz-pack-db, flexctl backup list).",
+                "token (env/wal.env on the server).",
                 mail=False,
             )
         else:

@@ -1,7 +1,7 @@
 # #100 — iOS driving-loop robustness (MVP-review blockers)
 
-**Triage:** bug · agent-side DONE 2026-07-16 · re-verified 2026-08-26
-**Status:** Planned 2026-07-16 from the pre-MVP review (7-agent parallel review + top-level first-hand verification of the load-bearing findings). **This is the real launch gate** — five defects in the core voice loop that can stall, dead-end, or crash the app mid-drive. All iOS-only, no backend/infra dependency, so this ships to TestFlight independently of #101/#102/#103.
+**Triage:** bug · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25. Predošlé označenie: bug · agent-side DONE 2026-07-16 · re-verified 2026-08-26 · Staršie: Planned 2026-07-16 from the pre-MVP review (7-agent parallel review + top-level first-hand verification of the load-bearing findings). **This is the real launch gate** — five defects in the core voice loop that can stall, dead-end, or crash the app mid-drive. All iOS-only, no backend/infra dependency, so this ships to TestFlight independently of #101/#102/#103.
 
 ## 1. Why
 

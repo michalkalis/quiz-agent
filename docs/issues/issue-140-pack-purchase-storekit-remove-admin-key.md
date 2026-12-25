@@ -1,8 +1,8 @@
 # Issue 140: Custom-pack purchase must run on real StoreKit payment — retire the admin-key path for users
 
-**Triage:** enhancement · agent-side DONE 2026-08-04 · awaiting founder leg (class c — payments; ASC product + price, sandbox e2e)
+**Triage:** enhancement · done
 **Reversibility:** c
-**Status:** Founder 2026-08-04: "ten admin kľúč už snáď netreba… nech to poriadne funguje aj pre bežných užívateľov" — test via sandbox purchases in the TF build. This is #95's deferred Session 4 (payments), now due.
+**Status:** 2026-12-25: v App Store; skúška nákupu na telefóne je v #217, krok 217.10. Predošlé označenie: enhancement · agent-side DONE 2026-08-04 · awaiting founder leg (class c — payments; ASC product + price, sandbox e2e) · Staršie: Founder 2026-08-04: "ten admin kľúč už snáď netreba… nech to poriadne funguje aj pre bežných užívateľov" — test via sandbox purchases in the TF build. This is #95's deferred Session 4 (payments), now due.
 **Created:** 2026-08-04
 
 ## Current state (confirmed 2026-08-04)

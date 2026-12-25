@@ -429,7 +429,7 @@
   const BOOT = JSON.parse(document.getElementById("boot").textContent);
   const QUESTIONS = BOOT.questions || [];
   const BATCH_ID = BOOT.batch_id;
-  const API = "/v1/ratings/batches/" + encodeURIComponent(BATCH_ID);
+  const API = "/v1/ratings/batches/" + encodeURIComponent(BOOT.link_token);
   const SAVE_DEBOUNCE_MS = 800;
 
   // --- rater identity -------------------------------------------------------
@@ -491,6 +491,9 @@
 
   // --- server sync ----------------------------------------------------------
 
+  // The round was closed or the link expired while this page stayed open.
+  const isClosed = (r) => r.status === 410 || r.status === 404;
+
   function push(qid) {
     if (!RATER) { setFlag(qid, "error", "Bez mena sa na server neukladá."); return; }
     const entry = state[qid];
@@ -507,6 +510,10 @@
         flags: entry.flags === undefined ? undefined : entry.flags,
       }),
     }).then((r) => {
+      if (isClosed(r)) {
+        setFlag(qid, "error", "Hodnotenie je už uzavreté — toto ostalo len v prehliadači. Vypýtaj si nový odkaz.");
+        return;
+      }
       if (!r.ok) throw new Error("HTTP " + r.status);
       delete unsaved[qid];
       setFlag(qid, "saved", "Uložené na server.");
@@ -699,7 +706,11 @@
   function hydrate() {
     if (!RATER) return;
     fetch(API + "?rater=" + encodeURIComponent(RATER), { headers: { Accept: "application/json" } })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+      .then((r) => {
+        if (r.ok) return r.json();
+        if (isClosed(r)) return Promise.reject(new Error("closed"));
+        return Promise.reject(new Error("HTTP " + r.status));
+      })
       .then((data) => {
         const saved = data.ratings || {};
         let n = 0;
@@ -721,7 +732,9 @@
         }
         refresh();
       })
-      .catch(() => toast("Server sa neozval — pracuješ z lokálnej kópie."));
+      .catch((e) => toast(e.message === "closed"
+        ? "Hodnotenie je už uzavreté. Vypýtaj si nový odkaz."
+        : "Server sa neozval — pracuješ z lokálnej kópie."));
   }
 
   // --- controls -------------------------------------------------------------

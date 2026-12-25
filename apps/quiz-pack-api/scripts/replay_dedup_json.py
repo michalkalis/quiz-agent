@@ -16,7 +16,7 @@ symmetry with `generate_pack.py` but the harness has no write path at all.
 in-batch duplicates, which is not the decision anyone wants to replay.
 
 One command (from apps/quiz-pack-api/, DATABASE_URL set — prod via
-``fly proxy 15432:5432 -a quiz-pack-db`` is read-only for this script)::
+``ssh -N -L 15432:127.0.0.1:5432 trubbo-prod``; read-only for this script)::
 
     DEDUP_STRICTNESS_PER_CATEGORY="entertainment=cosine:0.92,cap:6" \\
     DEDUP_GRAYZONE_JUDGE=0 uv run --no-sync python scripts/replay_dedup_json.py \\

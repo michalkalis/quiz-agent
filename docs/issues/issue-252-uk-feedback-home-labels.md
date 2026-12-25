@@ -1,6 +1,7 @@
 # Issue #252 — Ukrajinčina a nastavenia na Úvode: pripomienky 2026-11-27
 
-**Triage:** in progress · founder 2026-11-27 (ide do ďalšej verzie po 1.3, nie do hotfixu 1.3)
+**Triage:** enhancement · ready-for-human
+**Status:** 2026-12-25: ostáva rozhodnutie foundera, či ešte chce štítok pri dôležitých nastaveniach (Úvod sa odvtedy prerobil). Ostatné z tejto úlohy je v App Store. Predošlé označenie: in progress · founder 2026-11-27 (ide do ďalšej verzie po 1.3, nie do hotfixu 1.3)
 
 ## Pripomienky foundera
 
@@ -16,3 +17,7 @@
 
 - [x] 252.1 — body 1–6 (appka + server), zlúčené 2026-11-28 (PR #1018), server nasadený
 - [ ] 252.2 — bod 7 podľa výberu foundera
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#252 — Ukrajinčina a nastavenia na Úvode** (founder 2026-11-27, ďalšia verzia po 1.3) — UA „челендж“ a „Випадкова складність“, Úvod: Kategória, Jazyk, Herný režim pod jazykom (rýchla hra bez vysvetlenia), Režim zvuku ako výber, návod Hra spolu (zlúčené 2026-11-28, #1018); štítok pri dôležitých nastaveniach čaká na výber foundera — [plán](../issues/issue-252-uk-feedback-home-labels.md)

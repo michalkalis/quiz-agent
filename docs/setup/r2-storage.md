@@ -9,7 +9,7 @@ Od 2026-10-16 sú všetky súbory appky vo **firemnom** Cloudflare účte `hello
 
 Jeden token (Object Read & Write na oba buckety) je v root `.env` ako `R2_COMPANY_*` a skopírovaný do mien, ktoré čítá kód:
 
-- `quiz-agent-api` (Fly secrets): `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `VOICE_SAMPLES_R2_BUCKET=trubbo-voice-samples`.
+- quiz-agent (`env/quiz-agent.env` na serveri): `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `VOICE_SAMPLES_R2_BUCKET=trubbo-voice-samples`.
 - root `.env` pre skripty: `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET=quiz-images`, `R2_PUBLIC_URL` (základ verejných URL, ktoré sa ukladajú do `questions.media_url`); `VOICE_SAMPLES_R2_*` na ručné čítanie nahrávok.
 - `quiz-pack-api` R2 nepoužíva (obrázky generujú len lokálne skripty).
 
@@ -17,7 +17,7 @@ iOS nemá žiadnu R2 adresu natvrdo: URL obrázka príde v odpovedi API (`media_
 
 ## Presun z osobného účtu (2026-10-16)
 
-Predtým boli oba buckety v osobnom účte `michal.kalis@gmail.com` (account `a4575c47…`, verejná URL `pub-2f9ac644….r2.dev`).
+Predtým boli oba buckety v osobnom účte `<founder e-mail>` (account `a4575c47…`, verejná URL `pub-2f9ac644….r2.dev`).
 
 - Skopírované všetky objekty (`quiz-images` 45, `trubbo-voice-samples` všetky vrátane nahrávok pribudnutých počas prepnutia), overené počty, veľkosti a ETag (MD5).
 - `questions.media_url` + `reveal_url` v `questions.provenance` prepísané na novú verejnú URL v `quiz_pack` aj `quiz_pack_staging` (25 riadkov v každej, všetky `archived`). Záloha pôvodných hodnôt: tabuľka `r2_move_backup.questions_20261016` v oboch databázach; návrat = `update questions q set media_url = b.media_url, provenance = b.provenance from r2_move_backup.questions_20261016 b where b.id = q.id`.

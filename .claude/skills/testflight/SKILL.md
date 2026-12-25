@@ -28,10 +28,10 @@ Both can sit on one phone. The live app's TestFlight holds only App Store builds
 
 | `environment` input | Lane | Scheme/config | APIs | Home-screen name |
 |---|---|---|---|---|
-| `staging` | `beta` | `Hangs-Staging` / `Release-Staging` | `*-staging.fly.dev` | live bundle id, never built |
+| `staging` | `beta` | `Hangs-Staging` / `Release-Staging` | none (the staging servers were deleted 2026-12-02) | live bundle id, never built |
 | `production` (default) | `release` | `Hangs-Prod` / `Release-Prod` | prod | see the two apps above |
 
-Default to **production** — founder decision 2026-07-30 (staging deprecated until App Store launch; its backend is frozen at the 2026-07-31 deploy and its corpus is stale, so a staging build reproduces long-fixed bugs — see #174). Don't propose staging builds (founder 2026-10-08).
+Default to **production** — founder decision 2026-07-30 (staging deprecated until App Store launch; its backend no longer exists, so a staging build cannot load anything). Don't propose staging builds (founder 2026-10-08).
 
 **Purchases:** TestFlight always uses the StoreKit sandbox, and prod honours sandbox purchases (`RC_ALLOWED_ENVIRONMENT` = `PRODUCTION,SANDBOX`, `apps/quiz-agent/app/config.py`), so the money path is tested on the production build.
 
@@ -58,10 +58,10 @@ A TestFlight build is useless if the prod API is down or the question DB is empt
 
 ```bash
 # Public liveness — must return 200 with "healthy"
-curl -fsS https://quiz-agent-api.fly.dev/api/v1/health | python3 -m json.tool
+curl -fsS https://api.trubbo.app/api/v1/health | python3 -m json.tool
 
 # DB / runway — must return level != "critical" and total_approved > 0
-curl -fsS https://quiz-agent-api.fly.dev/api/v1/admin/health | python3 -m json.tool
+curl -fsS https://api.trubbo.app/api/v1/admin/health | python3 -m json.tool
 ```
 
 Stop and tell the user **before triggering the workflow** if any of these are true:
@@ -70,7 +70,7 @@ Stop and tell the user **before triggering the workflow** if any of these are tr
 - admin-health `total_approved == 0` (CRITICAL: No questions in database)
 - admin-health `runway_days < 7` (warn — questions will run out soon)
 
-Questions live in Postgres + pgvector; an empty count means the question store, not the app — check the server logs (`ssh trubbo-prod`, then `docker compose logs --since 30m quiz-agent` in `~/trubbo/repo/infra/hetzner`; `fly logs` shows only the forwarder) for the store's startup errors before triggering.
+Questions live in Postgres + pgvector; an empty count means the question store, not the app — check the server logs (`ssh trubbo-prod`, then `docker compose logs --since 30m quiz-agent` in `~/trubbo/repo/infra/hetzner`) for the store's startup errors before triggering.
 
 ### 3. Pick the check level (founder, 2026-12-18)
 

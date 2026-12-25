@@ -7,7 +7,7 @@ model: opus
 
 # /design-soundness
 
-The fresh-context second pair of eyes for important plans (escalation ladder in `.claude/rules/shared.md`). It asks one question: *"is the approach itself any good?"* A well-scoped plan can still propose a first-order hack, reinvent a solved problem, or wall off the roadmap — this review hunts for exactly that.
+The fresh-context second pair of eyes for important plans ("Delegation & models" in `.claude/rules/shared.md`). It asks one question: *"is the approach itself any good?"* A well-scoped plan can still propose a first-order hack, reinvent a solved problem, or wall off the roadmap — this review hunts for exactly that.
 
 **Read-only.** Never edit, fix, or commit — you only render a verdict.
 **Plan-only isolation.** Read the issue plan and the sources/files it cites; do **not** read the conversation that authored it. Independence from the author is the whole point.

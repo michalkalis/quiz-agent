@@ -1,6 +1,7 @@
 # #184 — Odpovede: prepis po nahratí + lokálna detekcia ticha + prečítanie odpovede (hluk v aute)
 
-**Triage:** bug · ready-for-human (kód všetkých trackov A–E hotový 2026-09-22, PR #182 MERGED, backend quiz-agent v117 v prode; open = TF build na požiadanie, test v aute + 30–50 vzoriek, `scripts/stt_compare.py`)
+**Triage:** bug · done
+**Status:** 2026-12-25: nahradené: prepis robí od 2026-10-16 len OpenAI (#208), porovnanie s ElevenLabs rieši #258. Predošlé označenie: bug · ready-for-human (kód všetkých trackov A–E hotový 2026-09-22, PR #182 MERGED, backend quiz-agent v117 v prode; open = TF build na požiadanie, test v aute + 30–50 vzoriek, `scripts/stt_compare.py`)
 
 ## Smer
 

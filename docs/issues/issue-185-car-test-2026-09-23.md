@@ -1,6 +1,7 @@
 # #185 — Test v aute 2026-09-23: mŕtva detekcia reči, confirm na ďalšej otázke, Bluetooth, povely, MCQ
 
-**Triage:** bug · ready-for-agent (diagnóza + founder rozhodnutia 2026-09-24; implementácia ďalšia session, s agentmi; spolu s [#186 — stabilizácia stavov kvízu](issue-186-quiz-state-robustness.md) kroky 1 a 2)
+**Triage:** bug · done
+**Status:** 2026-12-25: v App Store od 1.1; ďalšie jazdy riešia #204, #208 a #263. Predošlé označenie: bug · ready-for-agent (diagnóza + founder rozhodnutia 2026-09-24; implementácia ďalšia session, s agentmi; spolu s [#186 — stabilizácia stavov kvízu](issue-186-quiz-state-robustness.md) kroky 1 a 2)
 
 ## Smer
 

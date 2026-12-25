@@ -50,7 +50,7 @@ Scan recent code changes and the broader codebase for security vulnerabilities.
 
    ### Infrastructure
    - Dockerfile security (running as root, exposing unnecessary ports)
-   - Fly.io config issues
+   - Hetzner server config issues (`infra/hetzner/`: exposed ports, Caddy, forced SSH commands)
    - Overly permissive CORS settings
 
 3. **Also check these known hotspots:**

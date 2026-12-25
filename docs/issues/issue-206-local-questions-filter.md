@@ -1,6 +1,7 @@
 # Issue #206 — Voľba „bez lokálnych otázok“
 
-**Triage:** enhancement · in-progress (2026-10-22)
+**Triage:** enhancement · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25. Predošlé označenie: enhancement · in-progress (2026-10-22)
 
 **Created:** 2026-10-15 · **Founder:** Michal
 

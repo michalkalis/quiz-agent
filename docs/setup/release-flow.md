@@ -17,7 +17,7 @@ flowchart LR
 
 | Variant | Appka | Kto ho dostane | Tester nástroje | Ako vzniká |
 |---|---|---|---|---|
-| **TestFlight** | **Trubbo Beta** (`com.missinghue.hangs.beta`) | Founder a blízki (Svitlana) | áno (diagnostika hlasu, nahrávky odpovedí, hodnotenie otázok, neschválené otázky, štítky) | `gh workflow run ios-release.yml -f environment=production` |
+| **TestFlight** | **Trubbo Beta** (`com.missinghue.hangs.beta`) | Founder a blízki (tester A) | áno (diagnostika hlasu, nahrávky odpovedí, hodnotenie otázok, neschválené otázky, štítky) | `gh workflow run ios-release.yml -f environment=production` |
 | **App Store** | **Trubbo** (`com.missinghue.hangs`) | App Review a zákazníci (Founder ho vidí v TestFlighte na kontrolu pred podaním) | nie, vypnuté už pri stavbe | `gh workflow run ios-release.yml --ref main -f environment=production -f store=true` |
 
 **Dve appky vedľa seba (#234 — Trubbo Beta).** TestFlight build je samostatná appka „Trubbo Beta“ s oranžovým pásikom BETA na ikone, takže na telefóne môže byť vedľa verzie z App Store. Identifikátor, názov, ikonu a podmienku `BETA` určuje `Prod.xcconfig` podľa `APP_STORE_VARIANT`; fastlane z neho berie aj profil a appku v ASC. Číslo buildu je spoločné pre obe appky (najvyšší TestFlight build z oboch + 1), takže tag `ios/<verzia>-b<build>` je vždy jednoznačný. Odlišnosti bety:
@@ -30,6 +30,11 @@ flowchart LR
 Prečo dva: App Review inštaluje appku s rovnakým „sandbox“ dokladom ako TestFlight, takže kontrola za behu ich nerozlíši. Nástroje viditeľné recenzentovi = zamietnutie podľa pravidla 2.2 (#209). Nový tester nástroj sa vždy schová za `BuildChannel.debugSurfacesEnabled()`.
 
 TestFlight buildy len na požiadanie foundera (CLAUDE.md, pravidlo 8). Každý nahraný build dostane git tag `ios/<verzia>-b<build>`, App Store variant navyše `-store`.
+
+**Kontroly pred buildom (#266, founder 2026-12-25): prísne len pre App Store.** Rozhoduje úloha „Release gate“ v `ios-release.yml` (`infra/ci/release_gate.py`), kontroly bežia v tom istom behu, teda presne na stavanom commite.
+- **App Store build:** celá iOS kontrola + celá kontrola backendu (Backend CI gate) + bezpečnostná kontrola (uniknuté kľúče, zraniteľné knižnice). Čokoľvek červené, zrušené alebo vynechané build zastaví a chyba povie, čo a ako opraviť; `quick_check` ani `skip_checks` tu neplatia.
+- **Beta build:** len iOS kontrola, dá sa skrátiť (`quick_check`) alebo vynechať (`skip_checks`). Backend ani bezpečnosť ho nezdržia.
+- **Hotfix** z tagu staršieho ako táto zmena má starý `ios-release.yml`: najprv do vetvy preniesť tento commit, inak prísna kontrola nebeží.
 
 ## Skupiny testerov (TestFlight)
 
@@ -88,8 +93,8 @@ Trunk-based (`shared.md`): krátke vetvy → PR → nezávislý Claude review �
 | Prostredie | iOS | Backend | Na čo |
 |---|---|---|---|
 | **Local** | schéma `Hangs-Local`, simulátor | `localhost:8002` / `:8003` | vývoj, testy |
-| **Staging** | iOS build sa nerobí | `*-staging.fly.dev` (`docs/setup/staging.md`) | skúška rizikových zmien backendu a migrácií |
-| **Prod** | TestFlight (Trubbo Beta) aj App Store (Trubbo) | `quiz-agent-api.fly.dev`, `quiz-pack-api.fly.dev` | všetci používatelia vrátane testerov |
+| **Staging** | iOS build sa nerobí | neexistuje (staging servery zrušené 2026-12-02) | – |
+| **Prod** | TestFlight (Trubbo Beta) aj App Store (Trubbo) | `api.trubbo.app`, `pack.trubbo.app` | všetci používatelia vrátane testerov |
 
 - Backend sa nasadzuje len z `main` a musí udržať funkčné všetky živé verzie appky (verzia v obchode + TestFlight buildy u testerov): žiadne lámajúce zmeny API.
 - **Founder dostane novú funkciu prvý (founder 2026-10-29).** Funkcia za serverovým prepínačom (`/app-config`, napr. `multiplayer_enabled`) sa zapne v prode spolu s prvým TestFlight buildom, ktorý ju obsahuje. Ten build ide automaticky len skupine Founder; testeri na starších buildoch kód funkcie nemajú, prepínač ich nezasiahne, a serverové zmeny musia ich buildy udržať funkčné (CI kontrola API). Blízki a beta funkciu dostanú až s buildom na povel foundera. Pozor: zapnutý prepínač platí aj pre App Store build z toho istého kódu, pred podaním verzie skontrolovať, ktoré prepínače sú zapnuté.

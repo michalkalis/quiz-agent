@@ -1,5 +1,7 @@
 # quiz-pack-redis — self-hosted Redis on Fly
 
+> **Archived.** Every Fly.io app was shut down on 2026-12-02; production runs on Hetzner ([`infra/hetzner/README.md`](../../../infra/hetzner/README.md)). The files and commands below no longer exist.
+
 Replaces Upstash Redis (free tier hit its 500k requests/month quota on
 2026-07-17 — ARQ queue polling from prod + staging exhausted it; workers
 crash-looped and pack generation was down).

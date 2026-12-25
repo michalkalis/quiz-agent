@@ -61,7 +61,8 @@ VERSION_TABLE = "alembic_version_quiz_agent"
 _APP_ROOT = Path(__file__).resolve().parents[1]  # apps/quiz-agent (alembic.ini)
 
 _UPGRADE_CMD = (
-    "cd apps/quiz-agent && python -m alembic upgrade head (prod: via `fly ssh console`)"
+    "cd apps/quiz-agent && python -m alembic upgrade head "
+    "(prod: `docker compose run --rm quiz-agent alembic upgrade head` on the server)"
 )
 
 

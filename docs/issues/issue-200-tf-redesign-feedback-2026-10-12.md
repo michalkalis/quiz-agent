@@ -1,6 +1,7 @@
 # #200 — TF test redizajnu 1.1 (2026-10-12): 17 nálezov
 
-**Triage:** bug · ready-for-human (kód hotový v main 2026-10-12; overenie na zariadení)
+**Triage:** bug · done
+**Status:** 2026-12-25: všetky opravy v App Store od 1.1. Predošlé označenie: bug · ready-for-human (kód hotový v main 2026-10-12; overenie na zariadení)
 **Založené:** 2026-10-12 (founder testuje TF build redizajnu z `main`; beta `release/1.0` sa už neopravuje, redizajn ju nahrádza)
 
 ## Zistenia (recon origin/main 38c3d28a)

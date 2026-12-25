@@ -104,13 +104,14 @@ def test_worker_boot_waits_out_a_redis_restart() -> None:
     assert rs.conn_timeout >= 5
 
 
-def test_fly_always_restarts_the_worker() -> None:
-    # Second layer of 207.29: Fly's default (on-failure, 10 tries in 5 min)
-    # gives up on a crash loop. Whatever kills the worker, Fly brings it back.
-    import tomllib
+def test_server_restarts_a_crashed_worker_without_a_retry_limit() -> None:
+    # Second layer of 207.29: a retry limit (Compose's `on-failure:N`) gives up
+    # on a crash loop and paid orders have no generator. Whatever kills the
+    # worker, the server must bring it back.
     from pathlib import Path
 
-    app_dir = Path(__file__).resolve().parents[2]
-    for name in ("fly.toml", "fly.staging.toml"):
-        cfg = tomllib.loads((app_dir / name).read_text())
-        assert {"policy": "always", "processes": ["worker"]} in cfg["restart"], name
+    import yaml
+
+    compose = Path(__file__).resolve().parents[4] / "infra/hetzner/compose.yml"
+    worker = yaml.safe_load(compose.read_text())["services"]["pack-worker"]
+    assert worker["restart"] in ("unless-stopped", "always")

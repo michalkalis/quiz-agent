@@ -21,6 +21,7 @@ Destructive ops (force-push, reset --hard, amend, history rewrites) require a he
 
 - **Every uploaded build is tagged** `ios/<version>-b<build>` by `ios-release.yml` (`-staging` suffix for the staging lane). Store versions are found by tag, not by branch.
 - **Hotfix for a live store version** only when `main` already carries unreleased work that must not ship; otherwise fix on `main` and ship the next build. Procedure: `docs/setup/release-flow.md` (Git).
+- **Strict checks sit on the road to the App Store, not on every change (founder, 2026-12-25).** Pull requests and beta (TestFlight) builds stay light; an App Store build needs the full set of checks green for its exact commit (the "Release gate" job in `ios-release.yml`, rule in `infra/ci/release_gate.py`; `docs/setup/release-flow.md`). Do not add required checks to pull requests to make things "safer".
 - **Backend** deploys from `main` only and must keep every live app version working (store version + any TestFlight build still in testers' hands): no breaking API changes; the min-version switch in `/app-config` retires old builds.
 
 ### Commit Messages
@@ -79,42 +80,20 @@ Two bugs reached TestFlight build 87 because tests only met a server that answer
 
 The rule the tests guard: under every bad condition the player sees progress or a clear error with a way out — never endless waiting, a screen without navigation, silent nothing, or a double charge.
 
-## Model Routing (token economy)
+## Delegation & models (founder, 2026-12-25)
 
-Advisor/orchestrator pattern via native `Agent`/Workflow `model` only — no third-party plugins or hooks.
-Bulk work (reads, searches, mechanical edits, tests) → Sonnet/Haiku subagents. Frontier only at decision points: planning, architecture, security, verify-before-done, or after 2+ failed attempts. For multi-file work let frontier plan, cheap workers execute.
-Session driver: **Opus 5.5 at `high` effort** (founder, 2026-09-24; set in user `modelSettings`). Per-turn depth: `/effort` or `ultrathink` — changing effort keeps the prompt cache, switching models does not.
+Replaces the earlier model-routing, worker-size and escalation rules (#266 — agent workflow: move to Projects). The founder hands over big goals and does not read sessions step by step; how the work gets split is the agent's call.
 
-### Implementation workers (founder, 2026-12-03)
+- **Own the outcome.** Take the whole task. Decide yourself whether and how to delegate, which model and effort each part gets, and how many helpers run at once. There is no fixed worker size, model ladder or fan-out cap.
+- **Brief a helper like a coworker:** the goal, why it matters, what done means, the limits. Not a step-by-step procedure.
+- **Check a helper's evidence before relying on it.** Work that is costly to undo (architecture, data model, security) gets a look from fresh eyes that did not write it (`/design-soundness` for plans).
+- **The budget is the subscription limit, not a per-task token count.** Read it yourself (`claude -p "/usage"`); near 85–90 % of a limit, bring the work to a safe state and stop.
+- **User-facing text** (copy, translations, quiz questions) never goes to a small model. The question pipeline pins its own models; those change only with the founder's approval.
+- Build and test output goes to a file; read only the failing part.
 
-Measured 2026-11-17..12-03: Opus workers handed a whole feature were ~half of all tokens. A worker re-reads its entire context on every step, so cost grows with steps × context size.
+## Unattended routines (founder, 2026-12-25)
 
-- **Sonnet by default**, working from a written plan by the driver (files, done criteria, limits). An Opus worker only after a Sonnet worker failed on the same task, or for genuinely hard work (concurrency, audio pipeline, data model, security).
-- **One worker = one small task** (one issue step, one PR). Never a whole multi-step feature in one worker.
-- **Fresh worker instead of a long one.** Past ~150 steps or ~150k context the worker stops and returns a ≤ 20-line state (done, left, branch); a fresh worker continues from it.
-- **Bulk output stays out of context.** Build and test output goes to a file; read only the failing part.
-- **User-facing texts are Opus at minimum** (writing, translating, copy review, the PR copy check): Sonnet is not good enough there.
-
-### Escalation ladder (founder, 2026-09-24)
-
-Delegation is decided first (does this belong in a cheap subagent?), frontier tier second. **Opus 5.5 does all frontier work by default**: it matched Fable on published evals at well under half the price.
-
-Escalate in this order, never skipping a rung:
-1. Opus 5.5 at `high` (default).
-2. Same task at `xhigh`/`max` (`/effort`, or `ultrathink` for one turn).
-3. **Fable** (never the session default) only when: Opus has failed twice on the same problem even at rung 2; or deep multistep research / an hours-long unattended task that ends in a finished document; or the founder asks for it.
-
-Important plans (architecture, data model, anything costly to undo) get an **independent fresh-context review** (Opus subagent, `/design-soundness`) before implementation — a second pair of eyes buys more robustness than a pricier model.
-
-**Prompting differs by model:** Opus 5.5 wants **brakes** (what done means, explicit limits; no "think carefully"). Fable wants **goal + constraints + why**, not a procedure, and an explicit "finish the whole task".
-
-### Working with subagents
-
-- **Verification only from a different pair of eyes** (security review, plan review, adversarial checks) — never self-check boilerplate.
-- **Keep the fan-out narrow.** Roughly ≤ 3 concurrent subagents per step; go wider only deliberately (a `/regression` sweep, a broad audit).
-- **Delegate for context, not for prestige.** Spawn one when the work would dump bulk file contents into the main context (Rule #12) or genuinely runs in parallel; check its evidence before accepting it.
-- **Give subagents a tight output contract** — what to return and how long (findings only, `file:line` + one-line fix).
-- **Match model to job explicitly.** Every `Agent` call passes `model`; unstated inherits the driver.
+Scheduled upkeep may run without supervision: flaky tests, check duration, vulnerable libraries, dead code, stale rules and docs, branch cleanup. Every run ends in a pull request. A routine never changes how the app behaves for players, never touches production and never spends on paid APIs. Product work is not a routine.
 
 ## Config & Infrastructure
 

@@ -12,7 +12,7 @@ else what the app decided at the time (``appDecision`` in the sidecar). So an
 unlabeled run measures DRIFT from production; a labeled one measures accuracy.
 
 Sources (pick one):
-    --server https://quiz-agent-api.fly.dev   pulls GET /api/v1/voice-samples
+    --server https://api.trubbo.app           pulls GET /api/v1/voice-samples
                                               (needs ADMIN_API_KEY) into --cache
     --folder ~/Downloads/AnswerRecordings     an exported folder: <stamp>.wav +
                                               <stamp>.json [+ <stamp>.label.json
@@ -24,7 +24,7 @@ MCQ keyterms), ``sidecar`` (no STT call: reuse what prod heard — grader only),
 or a single provider from stt_compare.py (``scribe``, ``gpt-transcribe``…).
 
 Usage (repo root, backend env loaded from .env):
-    uv run --no-sync python scripts/voice_replay.py --server https://quiz-agent-api.fly.dev
+    uv run --no-sync python scripts/voice_replay.py --server https://api.trubbo.app
 Report → docs/testing/runs/voice-replay-<date>/report.md
 """
 

@@ -1,6 +1,7 @@
 # #179 — TF feedback 2026-09-14 (build 61, slovenský kvíz, MCQ + otvorené)
 
-**Triage:** bug · done (agent-side) · **Owner:** agent · **Nadväzuje na:** #178 — TF feedback 2026-09-13, #174 — TF feedback 2026-09-08, #173 — TF feedback 2026-09-07
+**Triage:** bug · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25. Predošlé označenie: bug · done (agent-side) · **Owner:** agent · **Nadväzuje na:** #178 — TF feedback 2026-09-13, #174 — TF feedback 2026-09-08, #173 — TF feedback 2026-09-07
 
 Founder testoval build 61 (2026-09-14 16:05–16:23, 15 screenshotov). Desať nálezov; rozdelené na **opravy bez feedbacku** (agent implementuje hneď) a **dizajn/produkt** (HTML varianty → founder pick → Pencil → kód).
 

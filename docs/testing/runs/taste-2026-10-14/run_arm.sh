@@ -5,7 +5,7 @@
 set -u
 ARM=$1; LANG_=$2; BRIEF=$3
 RUN=${0:A:h}; API=$RUN/../../../../apps/quiz-pack-api
-MAIN=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+MAIN=$HOME/Documents/personal/ai-developer-course/code/quiz-agent
 set -a; source $MAIN/.env; set +a
 export LLM_GATEWAY=${GATEWAY:-direct} LLM_ROLE_GEN=claude-opus-5-5 GENERATION_MODEL=claude-opus-5-5 GEN_ALT_SHARE=0 \
   LLM_ROLE_CRITIQUE=claude-opus-5-5 CRITIQUE_MODEL=claude-opus-5-5 LLM_ROLE_FACTCHECK=claude-sonnet-5-5 \

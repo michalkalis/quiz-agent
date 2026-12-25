@@ -1,8 +1,8 @@
 # Issue 139: Pack generation hangs silently → order force-failed with zero diagnostics
 
-**Triage:** bug · agent-side DONE, awaiting founder leg (OpenRouter top-up)
+**Triage:** bug · done
 **Reversibility:** a
-**Status:** Agent-side SHIPPED + deployed to prod 2026-08-04 (see Findings). All observability acceptance verified live. Delivery of the founder's order is blocked ONLY on OpenRouter credit: balance $0.71, one pack_30 attempt ≈ $4.23. After top-up: one manual `POST /v1/orders/7dbef479…/retry` remains (manual_retry_count 2/3). New: #142 — non-JSON provider response, filed from the first observable run.
+**Status:** 2026-12-25: balíky sa doručujú (5 doručených objednávok v 217.8), chyby sú viditeľné. Predošlé označenie: bug · agent-side DONE, awaiting founder leg (OpenRouter top-up) · Staršie: Agent-side SHIPPED + deployed to prod 2026-08-04 (see Findings). All observability acceptance verified live. Delivery of the founder's order is blocked ONLY on OpenRouter credit: balance $0.71, one pack_30 attempt ≈ $4.23. After top-up: one manual `POST /v1/orders/7dbef479…/retry` remains (manual_retry_count 2/3). New: #142 — non-JSON provider response, filed from the first observable run.
 **Created:** 2026-08-04
 
 ## What happened (founder's 2026-08-03 order, shows FAILED in app)

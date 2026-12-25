@@ -11006,7 +11006,7 @@
                       "id": "fhmL3",
                       "name": "email",
                       "fill": "$text-secondary",
-                      "content": "michal.kalis@gmail.com",
+                      "content": "player@example.com",
                       "fontFamily": "Inter",
                       "fontSize": 13,
                       "fontWeight": "normal"

@@ -10,6 +10,8 @@ on:
       - 'apps/quiz-pack-api/**'
       - 'packages/shared/**'
       - '.github/workflows/backend-ci.yml'
+      # Its App Store gate is tested in apps/quiz-pack-api/tests/test_release_gate.py.
+      - '.github/workflows/ios-release.yml'
       - 'data/examples/**'
       - 'uv.lock'
       - 'pyproject.toml'
@@ -21,7 +23,8 @@ on:
   # the gate passes when they were skipped.
   pull_request:
   # The deploy workflow (backend-deploy.yml) runs this whole suite first, so a
-  # change cannot reach staging or prod without passing it.
+  # change cannot reach staging or prod without passing it. ios-release.yml does
+  # the same before an App Store build.
   workflow_call:
   workflow_dispatch:
 
@@ -49,7 +52,7 @@ jobs:
             echo "backend=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename')
-          if printf '%s\n' "$files" | grep -qE '^(apps/quiz-agent/|apps/quiz-pack-api/|packages/shared/|data/examples/|infra/ci/|\.github/workflows/backend-ci\.yml$|uv\.lock$|pyproject\.toml$)'; then
+          if printf '%s\n' "$files" | grep -qE '^(apps/quiz-agent/|apps/quiz-pack-api/|packages/shared/|data/examples/|infra/ci/|\.github/workflows/(backend-ci|ios-release)\.yml$|uv\.lock$|pyproject\.toml$)'; then
             echo "backend=true" >> "$GITHUB_OUTPUT"
           else
             echo "backend=false" >> "$GITHUB_OUTPUT"

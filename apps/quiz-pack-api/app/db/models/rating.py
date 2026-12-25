@@ -60,6 +60,20 @@ class RatingBatch(Base, UUIDPrimaryKeyMixin):
     mapping: Mapped[dict[str, Any]] = mapped_column(
         JSONB, nullable=False, default=dict, server_default=text("'{}'::jsonb")
     )
+    # Rater link (#266). The batch id is an analysis key that ends up in exports
+    # and docs, so it grants nothing; the link carries its own secret and only
+    # the SHA-256 of it is stored. NULL (every batch from before #266) = no link.
+    link_token_hash: Mapped[Optional[str]] = mapped_column(
+        String(64), nullable=True, unique=True, index=True
+    )
+    link_expires_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    # Set when the round's ratings are taken for processing; from then on the
+    # link neither shows nor saves anything.
+    closed_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=text("now()")
     )

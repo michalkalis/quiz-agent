@@ -1,7 +1,7 @@
 # #232 — Zahraj si môj kvíz: zdieľanie kvízu odkazom
 
-**Triage:** enhancement · ready-for-agent
-**Status:** 2026-11-13: server (232.1, 232.2) nasadený za vypnutým vypínačom `shared_quiz_enabled` (PR #786); skúšobná stránka schránky trubbo.app/clip-test.html čaká na test foundera (232.0); ďalej návrhy obrazoviek + texty na výber, potom web a appka
+**Triage:** enhancement · done
+**Status:** 2026-12-25: zapnuté na serveri (`shared_quiz_enabled`), appka v App Store od 1.3; odmena za pozvanie neskôr, zmazanie skúšobnej stránky schránky je v zozname Neskôr. Predošlé označenie: enhancement · ready-for-agent · Staršie: 2026-11-13: server (232.1, 232.2) nasadený za vypnutým vypínačom `shared_quiz_enabled` (PR #786); skúšobná stránka schránky trubbo.app/clip-test.html čaká na test foundera (232.0); ďalej návrhy obrazoviek + texty na výber, potom web a appka
 **Founder:** 2026-11-09 „viac propagovať zdieľanie appky za nejaký benefit“; 2026-11-11 „pozvanie kamaráta musí fungovať bez kopírovania kódu“, vybral „zdieľať kvíz odkazom“; 2026-11-12 nápad „zahrám si kolo, pošlem odkaz na to isté kolo partii a porovnáme výsledky“ (zlúčený sem z TODO)
 **Návrh a prieskum:** https://claude.ai/artifact/FT91hmcTC6Xhczf7TpJnmQ · **Obrazovky:** https://claude.ai/artifact/LfEyYMaonNmGLr5Bcw7oeG (session quiz-agent-20)
 

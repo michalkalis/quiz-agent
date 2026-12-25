@@ -247,7 +247,7 @@ class Settings(BaseSettings):
     # car replays: a false accept awards a point for a wrong answer.
     answer_phonetic_match: bool = False
     # Provider credit balances (#193 — beta hardening). The daily background
-    # check is opt-in (on in fly.toml) so tests and local dev make no outbound
+    # check is opt-in (on in the server env) so tests and local dev make no outbound
     # calls; the admin endpoint works regardless. Thresholds: OpenRouter in USD
     # left, ElevenLabs in percent of the character quota left.
     provider_balance_check_enabled: bool = False
@@ -268,10 +268,10 @@ class Settings(BaseSettings):
     openai_monthly_budget_usd: float = 50.0
     fly_org: str = "personal"
     # #207 (207.8/207.9): infrastructure + latency watch (monitoring/
-    # ops_watch.py). Opt-in like the checks above (on in fly.toml).
+    # ops_watch.py). Opt-in like the checks above (on in the server env).
     ops_watch_enabled: bool = False
-    # Dedupe state for e-mailed alerts; on the /data volume in prod (fly.toml)
-    # so a deploy does not re-send ongoing problems. Empty = memory only.
+    # Dedupe state for e-mailed alerts is a Postgres row, so a deploy does not
+    # re-send ongoing problems.
     ops_watch_interval_s: float = 300.0
     # "fly" (Fly Prometheus, needs FLY_METRICS_TOKEN) or "local" (this host's
     # /proc/meminfo + statvfs; for the Hetzner VPS, #222).
@@ -287,7 +287,7 @@ class Settings(BaseSettings):
     # Question stock early warning (#199): the daily check counts playable
     # questions per (language × category) and fresh entertainment questions per
     # language, and raises a Sentry issue when one runs low so generation can
-    # start ahead of time. Opt-in like the balance check (on in fly.toml).
+    # start ahead of time. Opt-in like the balance check (on in the server env).
     question_stock_check_enabled: bool = False
     question_stock_initial_delay_s: float = 180.0
     question_stock_min_per_cell: int = 50
@@ -302,7 +302,7 @@ class Settings(BaseSettings):
     min_app_version_testflight: Optional[str] = None
     pack_orders_enabled: bool = True
     # #205 daily challenge: on in dev/tests, off in prod until the founder
-    # flips it (fly.toml [env] DAILY_CHALLENGE_ENABLED).
+    # flips it (server env DAILY_CHALLENGE_ENABLED).
     daily_challenge_enabled: bool = True
     # #205 205.8: extra questions for the rest of the local day after a player
     # finishes the daily challenge; spent before the monthly allowance. 0 = off.
@@ -312,7 +312,7 @@ class Settings(BaseSettings):
     daily_bonus_top_score: int = 4
     daily_bonus_top_score_extra: int = 5
     # #212 same-room multiplayer: on in dev/tests, off in prod until the
-    # founder flips it (fly.toml [env] MULTIPLAYER_ENABLED).
+    # founder flips it (server env MULTIPLAYER_ENABLED).
     multiplayer_enabled: bool = True
     # #212.2 room answer time on top of the host's thinking time: A to D gets
     # the voice speech-start window (5 s); a typed answer also gets the voice

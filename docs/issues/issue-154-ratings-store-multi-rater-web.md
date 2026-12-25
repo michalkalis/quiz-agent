@@ -5,6 +5,8 @@
 **Status:** Created from the gen-pipeline joint review 2026-08-09 (candidates 15 + shared backend of 14; decisions D20/D21/D24/D25/D29). Founder picks 2026-08-14 in-session: web hosted inside quiz-pack-api; in-app access = button → panel (that half is #155). **DONE + DEPLOYED prod 2026-08-14** — founder approved the migration gate in-session; migration `a7fa4d9d6751` applied migrate-before-deploy, both machines booted at head, live auth-boundary checks green. Residual: the page JS has not been exercised in a real browser — first real batch verifies.
 **Created:** 2026-08-14
 
+> **2026-12-25 (#266 — agent workflow: move to Projects):** the batch id is no longer the URL secret. A rater link carries its own secret (stored only as a hash), works 14 days by default, and stops when the round is closed. `publish_batch.py` writes links to `docs/artifacts/rating-links/` (gitignored) instead of printing them; `export_ratings.py` needs `--close-batch ID` or `--keep-open`; `links.py BATCH_ID` issues a new link and reopens the round. Batches from before this change have no link until `links.py` gives them one.
+
 Block 1 of the review's execution order: the rating infrastructure everything else (experiment round D21, judge calibration, frozen eval set P1) stands on.
 
 ## Context

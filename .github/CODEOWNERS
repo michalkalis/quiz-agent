@@ -12,7 +12,7 @@
 
 # Backend Python Services
 /apps/quiz-agent/ @michalkalis
-/apps/question-generator/ @michalkalis
+/apps/quiz-pack-api/ @michalkalis
 /packages/shared/ @michalkalis
 
 # iOS App
@@ -32,9 +32,3 @@
 /.claude/rules/ @michalkalis
 /README.md @michalkalis
 /apps/*/README.md @michalkalis
-
-# Deployment Configuration
-/fly.toml @michalkalis
-
-# Course Materials (optional - for learning materials)
-/course-examples/ @michalkalis

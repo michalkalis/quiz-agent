@@ -24,11 +24,11 @@ Why split: `quiz-agent` serves the live quiz hot path (must stay fast/cheap); `q
 | Start quiz-pack-api (:8003) | `cd apps/quiz-pack-api && uvicorn app.main:app --reload --port 8003` |
 | Lint/format | Python: `uvx ruff check` · Swift: `swiftformat` (both auto-run on Edit/Write via PostToolUse hook) |
 
-Stack-specific commands (iOS build / test / schemes, Fly.io deploy) live in the rules files below.
+Stack-specific commands (iOS build / test / schemes, backend deploy) live in the rules files below.
 
 ## Output
 
-**Token economy is a standing constraint (founder, 2026-07-05).** Default output = tight, scannable markdown reply: lead with the outcome, cut anything that doesn't change what the reader does next, no dev-logs, no restated context.
+**Short output is a standing constraint (founder, 2026-07-05; reworded 2026-12-25: the scarce thing is the founder's attention, not tokens).** Default output = tight, scannable markdown reply: lead with the outcome, cut anything that doesn't change what the reader does next, no dev-logs, no restated context.
 
 **HTML artifacts only on explicit request** (user asks for a report/dashboard/recap) or when the content is genuinely visual (status board, dependency diagram). Never hand-write the HTML shell: write the content as plain markdown, then wrap it via `uv run scripts/md2report.py <in.md> [out.html]` — dark theme, sticky TOC, tables, `<details>`, status badges (`<span class="badge ok|warn|bad|info">`) come from the template. Output lands in `docs/artifacts/<slug>.html` (gitignored); reply `open <path>`. **MD = persistent. HTML = throwaway.**
 

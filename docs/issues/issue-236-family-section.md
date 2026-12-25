@@ -1,7 +1,7 @@
 # #236 — Rodinná sekcia „S deťmi“
 
-**Triage:** enhancement · ready-for-agent
-**Status:** 2026-11-18: 236.1 hotové a naživo vrátane doladení z druhej skúšky (šírka tém PR #830, limit tém PR #837, jazyková oprava PR #836/#840, rovnaký fakt PR #843); 236.3 smer vybratý (B, režim na Úvode); ďalej izolácia otázok s pásmom na serveri, nižší vejár na Úvode, potom pilot obsahu a sekcia v appke
+**Triage:** enhancement · done
+**Status:** 2026-12-25: sekcia je zapnutá aj pre hráčov z App Store od 2026-12-20; oprava znenia zadržaných detských otázok ide v #265 (verzia 1.4). Predošlé označenie: enhancement · ready-for-agent · Staršie: 2026-11-18: 236.1 hotové a naživo vrátane doladení z druhej skúšky (šírka tém PR #830, limit tém PR #837, jazyková oprava PR #836/#840, rovnaký fakt PR #843); 236.3 smer vybratý (B, režim na Úvode); ďalej izolácia otázok s pásmom na serveri, nižší vejár na Úvode, potom pilot obsahu a sekcia v appke
 **Founder:** 2026-11-15 „do kvízu by sa veľmi hodila trochu viac separátna sekcia pre deti … ide skôr o to, aby rodičia mohli hrať s deťmi. Hlavne mať detské témy, možno deliť podľa veku.“
 
 ## Prečo
@@ -122,3 +122,7 @@ Otázky „na pokec“ (236.6), ak sa k nim founder vráti.
 - Rozpoznávanie detskej reči: https://the-learning-agency.com/guides-resources/closing-the-child-speech-recognition-gap-evidence-limitations-and-paths-forward/ · https://www.cise.ufl.edu/~esmaeili/assets/speech-paper.pdf
 - Vekové pásma u iných: https://weekend.com/post/trivia-questions-for-kids · https://quizado.com/blog/trivia-questions-for-kids
 - Interné: `docs/research/competitive-analysis-voice-driving-trivia-2026-06-27.md` (rodinný klin), `docs/issues/issue-162-kids-prompt-wiring.md`, `docs/issues/issue-170-question-dedup-coverage-steering.md` (vek ako samostatná os)
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#236 — Rodinná sekcia „S deťmi“** (founder 2026-11-15) — rodičia hrajú s deťmi: detské témy v troch pásmach (4–6, 7–9, 10–12) a otázky „na pokec“ bez správnej odpovede; do detskej kategórie App Store nejdeme, texty len „rodinné“; 236.1 hotové: server (PR #803), formulár appky (PR #806), kontroly očami dieťaťa (PR #807); 236.1 naživo vrátane doladení; 236.3 smer B vybratý 11-18 (režim na Úvode, nižší vejár, témy podľa pásma); server S1/S2 a appka A1 (Úvod, PR #879) zlúčené; A2 v PR: kolo ide cez dnešné obrazovky hry (founder 11-18); 12-02 pásmo 4–6 dostáva aj otázky s 3–4 možnosťami a krátke otvorené, pilot 4–6 ohodnotený a vložený do produkcie (12-04), pilot 7–9 a 10–12 ohodnotený a vložený (12-08, 11 schválených, 32 len pre betu); režim zapnutý pre betu 12-08, App Store vypnutý — [plán](../issues/issue-236-family-section.md), [plán stavby](../issues/issue-236-family-mode-build.md)

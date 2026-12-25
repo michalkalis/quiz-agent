@@ -1,6 +1,7 @@
 # #257 — Úvod ako nastavenie hry a živé hlasové tlačidlá
 
-**Triage:** enhancement · built 2026-12-09 (všetkých deväť krokov zlúčených, server nasadený; čaká na betu a skúšku na telefóne)
+**Triage:** enhancement · done
+**Status:** 2026-12-25: všetkých deväť krokov je v App Store od 1.4. Predošlé označenie: enhancement · built 2026-12-09 (všetkých deväť krokov zlúčených, server nasadený; čaká na betu a skúšku na telefóne)
 **Zdroj:** founder 2026-12-08, šesť stránok `/decide` v session quiz-agent-70 (odpovede z toho istého dňa).
 **Nadväzuje:** #253 (Úvodné nastavenie pred hraním, jednoduchší Úvod: toto ho nahrádza), #122 (spätná väzba na hlasové povely a slovo „štart“), #243 (hlasová navigácia), #254 (vizuálne pravidlá).
 **Živá ukážka schválenej podoby:** [`docs/design/variants/issue-257-living-voice-buttons.html`](../design/variants/issue-257-living-voice-buttons.html) (otvor v prehliadači, reaguje na mikrofón).
@@ -102,3 +103,7 @@ Approved mockup "recording r1". While the answer is recorded: one full-width pin
 
 1. **No-answer sheet:** the bottom row is Again (primary) + Next only. Repeat question moved up under the "Nothing heard" heading as a small secondary living voice button (the question card's corner Repeat: 32 pt, violet); its spoken command stays live.
 2. **Multiple choice gets Answer.** With voice on, the MCQ footer is Answer + Next like the open question's (shared `QuestionAnswerButton`, no Type: options are tapped). Tap or "answer" starts the recording as on an open question; `offersCommand(.answer)` is true on multiple choice again. Silent quiz: neither. Also neither while the mic is closed for answers (voice used up / off this quiz): there the open question's Answer opens the typed field, which multiple choice does not need. `mcqStatusLine` still shows no think time (the comment claiming so was stale; left as is).
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [x] **#257 — Úvod ako nastavenie hry a živé hlasové tlačidlá** (founder 2026-12-08; všetkých deväť krokov zlúčených 2026-12-09, server nasadený, čaká na betu a skúšku na telefóne) — vzhľad rozhodnutý na štyroch stránkach: Úvod z riadkov s dlaždicami „Hlasom“ a „Na čas“, hlasové tlačidlá s orbom pod slovom, ktoré sa plnia pri rozpoznávaní povelu, pás nad tlačidlami v hre preč, úvodné nastavenie z #253 sa ruší— [plán](../issues/issue-257-home-config-and-living-voice-buttons.md) · [živá ukážka](../design/variants/issue-257-living-voice-buttons.html)

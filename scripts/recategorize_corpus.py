@@ -20,7 +20,7 @@ import os
 import sys
 import urllib.request
 
-API_BASE = os.environ.get("QUIZ_API_BASE", "https://quiz-agent-api.fly.dev")
+API_BASE = os.environ.get("QUIZ_API_BASE", "https://api.trubbo.app")
 
 SCIENCE = "science-nature"
 HISTORY = "history"

@@ -1,6 +1,6 @@
 # Prepínače appky bez reštartu (#207 — pripravenosť na produkciu, úloha 207.18)
 
-Vynútená aktualizácia (minimálna verzia), odporúčaná aktualizácia, režim údržby, vypínač objednávok vlastných balíčkov a oznam sa menia cez admin endpoint quiz-agent. Zmena sa prejaví hneď, bez reštartu stroja (Fly secret by reštartoval jediný stroj počas kvízu). Appka si `/app-config` načíta pri spustení a pri návrate do popredia (cache do 60 s).
+Vynútená aktualizácia (minimálna verzia), odporúčaná aktualizácia, režim údržby, vypínač objednávok vlastných balíčkov a oznam sa menia cez admin endpoint quiz-agent. Zmena sa prejaví hneď, bez reštartu servera (zmena env by reštartovala kontajner počas kvízu). Appka si `/app-config` načíta pri spustení a pri návrate do popredia (cache do 60 s).
 
 | Prepínač | Hodnota | Účinok |
 |---|---|---|
@@ -17,7 +17,7 @@ Vynútená aktualizácia (minimálna verzia), odporúčaná aktualizácia, reži
 | `voice_only_limit`, `voice_only_min_build`, `voice_only_max_build`, `voice_only_free_voice_answers` (#256 — limit len na hlas, úloha 256.5b) | `true` / `false`; číslo buildu, `null` = žiadny; číslo buildu, `null` = bez hornej hranice; celé číslo 0 až 100000, reset = ako `free_monthly_voice_answers` | pri `true` majú buildy od `voice_only_min_build` vyššie (číslo z hlavičky `X-App-Version`) bez celkového limitu otázok, len mesačný limit hlasových odpovedí, aj s Plus. Otázky sa ďalej počítajú, ale nikdy neminú denný bonus ani kredit. Bez hlavičky, so starším buildom, vo vlastnom balíku, zdieľanom kvíze, dennej výzve, rodinnom kole a v hre spolu platia dnešné pravidlá. `voice_only_max_build` drží model len do daného buildu (bety 97 až 99; App Store 100 a 101 ostanú na starých pravidlách). `voice_only_free_voice_answers` je mesačný bezplatný limit hlasových odpovedí len pre požiadavky na tomto modeli (hlásený v `monthly_voice_limit`), ostatné ostávajú na `free_monthly_voice_answers`. Predvolene vypnuté, `voice_only_limit` a `voice_only_min_build` musia byť nastavené |
 | `plus_monthly_voice_answers` (#256 — úloha 256.5b) | celé číslo, aspoň 1; `reset` = späť na env (1000) | mesačný limit hlasových odpovedí pre Plus, len na modeli „limit len na hlas“ |
 
-Bez zmeny cez endpoint platí hodnota z env / Fly secretu (`MIN_APP_VERSION_*`, `PACK_ORDERS_ENABLED`, `APP_NOTICE_*`), presne ako predtým. Zmena cez endpoint má prednosť. Odporúčaná verzia, údržba, `multiplayer_enabled_app_store`, `voice_limit_old_builds` a `triage_bridge_enabled` nemajú env hodnotu, sú len v DB (predvolene vypnuté, `triage_bridge_enabled` predvolene zapnutý).
+Bez zmeny cez endpoint platí hodnota z env na serveri (`env/quiz-agent.env`) (`MIN_APP_VERSION_*`, `PACK_ORDERS_ENABLED`, `APP_NOTICE_*`), presne ako predtým. Zmena cez endpoint má prednosť. Odporúčaná verzia, údržba, `multiplayer_enabled_app_store`, `voice_limit_old_builds` a `triage_bridge_enabled` nemajú env hodnotu, sú len v DB (predvolene vypnuté, `triage_bridge_enabled` predvolene zapnutý).
 
 **Pozor pri odporúčanej verzii a údržbe:**
 - Odporúčanú ani minimálnu verziu nezvyšuj, kým nový build nie je v App Store naozaj dostupný (pri postupnom vydaní ho hráč vie stiahnuť ručne, takže odporúčaná verzia je v poriadku od prvého dňa, minimum radšej až po dokončení).
@@ -28,45 +28,45 @@ Bez kľúča na počítači: workflow `app-switches` (`gh workflow run app-switc
 
 Sekcia „S deťmi“: `family_mode_enabled` (beta), `family_mode_enabled_app_store` (hráči z App Store, nerozlišuje verziu appky), `family_mode_hidden_storefronts` (zoznam krajín obchodu, kde je skrytá).
 
-Admin kľúč je v GitHub secrete `QUIZ_AGENT_ADMIN_API_KEY` (na laptope v `.env` ako `ADMIN_API_KEY` alebo cez `fly secrets`, ak ho máš).
+Admin kľúč je v GitHub secrete `QUIZ_AGENT_ADMIN_API_KEY` (na laptope v `.env` ako `ADMIN_API_KEY`).
 
 ```bash
 # stav: čo appka dostáva, čo je prepnuté v DB, čo je v env
-curl -s -H "X-Admin-Key: $KEY" https://quiz-agent-api.fly.dev/api/v1/admin/app-switches
+curl -s -H "X-Admin-Key: $KEY" https://api.trubbo.app/api/v1/admin/app-switches
 
 # pozastaviť objednávky + oznam
 curl -s -X PUT -H "X-Admin-Key: $KEY" -H 'Content-Type: application/json' \
   -d '{"set": {"orders_enabled": false, "notice_sk": "Objednávky sú dnes pozastavené."}}' \
-  https://quiz-agent-api.fly.dev/api/v1/admin/app-switches
+  https://api.trubbo.app/api/v1/admin/app-switches
 
 # údržba zapnúť (s oznamom pre staršie buildy) / vypnúť
 curl -s -X PUT -H "X-Admin-Key: $KEY" -H 'Content-Type: application/json' \
   -d '{"set": {"maintenance_enabled": true, "maintenance_sk": "Späť o 10:00.", "notice_sk": "Dnes 9:00 až 10:00 údržba."}}' \
-  https://quiz-agent-api.fly.dev/api/v1/admin/app-switches
+  https://api.trubbo.app/api/v1/admin/app-switches
 curl -s -X PUT -H "X-Admin-Key: $KEY" -H 'Content-Type: application/json' \
   -d '{"set": {"maintenance_enabled": false}, "reset": ["maintenance_sk", "notice_sk"]}' \
-  https://quiz-agent-api.fly.dev/api/v1/admin/app-switches
+  https://api.trubbo.app/api/v1/admin/app-switches
 
 # zapnúť Spolu (Together) pre App Store build (bez novej verzie appky) / vrátiť skryté
 curl -s -X PUT -H "X-Admin-Key: $KEY" -H 'Content-Type: application/json' \
   -d '{"set": {"multiplayer_enabled_app_store": true}}' \
-  https://quiz-agent-api.fly.dev/api/v1/admin/app-switches
+  https://api.trubbo.app/api/v1/admin/app-switches
 curl -s -X PUT -H "X-Admin-Key: $KEY" -H 'Content-Type: application/json' \
   -d '{"reset": ["multiplayer_enabled_app_store"]}' \
-  https://quiz-agent-api.fly.dev/api/v1/admin/app-switches
+  https://api.trubbo.app/api/v1/admin/app-switches
 
 # vypnúť most do triáže (#218) / zapnúť späť
 curl -s -X PUT -H "X-Admin-Key: $KEY" -H 'Content-Type: application/json' \
   -d '{"set": {"triage_bridge_enabled": false}}' \
-  https://quiz-agent-api.fly.dev/api/v1/admin/app-switches
+  https://api.trubbo.app/api/v1/admin/app-switches
 curl -s -X PUT -H "X-Admin-Key: $KEY" -H 'Content-Type: application/json' \
   -d '{"reset": ["triage_bridge_enabled"]}' \
-  https://quiz-agent-api.fly.dev/api/v1/admin/app-switches
+  https://api.trubbo.app/api/v1/admin/app-switches
 
 # vrátiť na hodnoty z env
 curl -s -X PUT -H "X-Admin-Key: $KEY" -H 'Content-Type: application/json' \
   -d '{"reset": ["orders_enabled", "notice_sk"]}' \
-  https://quiz-agent-api.fly.dev/api/v1/admin/app-switches
+  https://api.trubbo.app/api/v1/admin/app-switches
 ```
 
 Chybná hodnota (napr. verzia `v1.2`) vráti 422 a nezmení nič, ani ostatné prepínače z tej istej požiadavky. Uložené je to v tabuľke `app_switches` (migrácia quiz-agent `0015_app_switches`); quiz-pack-api z nej číta `orders_enabled` pri každej novej objednávke a pri chybe čítania použije svoju env hodnotu.

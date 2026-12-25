@@ -48,7 +48,7 @@ RESOLVE_AGE_HOURS = 72
 
 UPTIME = {
     "name": "quiz-agent-api health",
-    "url": "https://quiz-agent-api.fly.dev/api/v1/health",
+    "url": "https://api.trubbo.app/api/v1/health",
     "method": "GET",
     "headers": [],
     "body": None,

@@ -1,6 +1,7 @@
 # Issue #64 — Full-project review: findings ledger (code · arch · security · cost · UX · competitive · process)
 
-**Triage:** review · umbrella (spin-offs #65–#71 carry the actionable work)
+**Triage:** review · done
+**Status:** 2026-12-25: všetky oddelené úlohy #65 až #71 sú zatvorené; prerušovanie čítania hlasom je v zozname Neskôr. Predošlé označenie: review · umbrella (spin-offs #65–#71 carry the actionable work)
 
 **Created:** 2026-06-21 · **Founder:** Michal
 

@@ -1,6 +1,7 @@
 # #175 — České hlasové povely
 
-**Triage:** in-progress · **Owner:** agent (session 2026-09-09, vetva `feat/175-czech-voice-commands`) · **Nadväzuje na:** #168 — jazyková vetva SK/CS, #174 — TF feedback 2026-09-08 · **Founder:** 2026-09-09 „určite treba pridať“
+**Triage:** feature · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25. Predošlé označenie: in-progress · **Owner:** agent (session 2026-09-09, vetva `feat/175-czech-voice-commands`) · **Nadväzuje na:** #168 — jazyková vetva SK/CS, #174 — TF feedback 2026-09-08 · **Founder:** 2026-09-09 „určite treba pridať“
 
 ## Problém
 

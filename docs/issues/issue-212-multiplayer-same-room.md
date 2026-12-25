@@ -1,6 +1,7 @@
 # #212 — Hra spolu (multiplayer v jednej miestnosti)
 
-**Triage:** enhancement · ready-for-agent
+**Triage:** enhancement · waiting
+**Status:** 2026-12-25: koľko hier, hostí a nových hráčov. Hra je zapnutá aj v App Store. Predošlé označenie: enhancement · ready-for-agent
 **Founder:** 2026-10-23 až 10-28 · rešerš [multiplayer-same-room-2026-10-23.md](../research/multiplayer-same-room-2026-10-23.md) · návrhy obrazoviek https://claude.ai/artifact/9FH1tX3o5TRtBnnyFzcUV7
 
 ## Cieľ
@@ -120,3 +121,7 @@ Poradie: 212.1 → 212.2 a 212.3 súbežne (dohodnuté API) → 212.4 → 212.5.
 - `/design-soundness` 2026-10-28: SOUND 0,85 po jednej oprave (IPv6, vlastný tok miestnosti, uzavretie otázky, existujúci hodnotiteľ).
 - Zásady ochrany súkromia: veta o tom, že hostiteľ vidí meno a odpovede hostí a že server pri hľadaní hier porovnáva IP adresu.
 - Firemná sieť alebo hotelová wifi: veľa ľudí na jednej IP, v zozname môžu byť cudzie hry. Riešenie v prvej verzii: zoznam ukazuje len miestnosti založené za posledných 30 min a meno hostiteľa, hosť vyberá sám.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#212 — Hra spolu (multiplayer v jednej miestnosti)** (founder 2026-10-23/28; 212.1–212.4 hotové (PR #616 #617 #621 #624), 212.5 meranie PR #640, zásady PR #637; **prepínač v prode ZAPNUTÝ 2026-10-30, TestFlight build 81 len pre Founder**; ďalej test foundera, potom na povel blízkym; vyhodnotenie 212.5 po 4 týždňoch) — hostiteľ + hostia na vlastných mobiloch, všetci odpovedajú; hra sa nájde sama v tej istej wifi (bez povolení), QR a odkaz; A až D aj voľné odpovede (čas o pár sekúnd dlhší ako hlas); platí hostiteľ (M1), bez App Clipu; odchod z appky vidí len hostiteľ na konci; nastavenia hry spolu (hlasové povely vypnuté); za prepínačom — [plan](../issues/issue-212-multiplayer-same-room.md) · [návrhy](https://claude.ai/artifact/9FH1tX3o5TRtBnnyFzcUV7)

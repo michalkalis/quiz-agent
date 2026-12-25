@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Post-deploy smoke test for one backend app (#207 task 207.16).
 #
-#   infra/deploy/smoke.sh quiz-agent    https://quiz-agent-api.fly.dev
-#   infra/deploy/smoke.sh quiz-pack-api https://quiz-pack-api-staging.fly.dev
+#   infra/deploy/smoke.sh quiz-agent    https://api.trubbo.app
+#   infra/deploy/smoke.sh quiz-pack-api https://pack.trubbo.app
 #
 # Fails (exit 1) when the app does not answer like a working deploy. Checks
 # only public, data-free endpoints: the repo is public and so are CI logs.
-# Retries allow a cold start (staging and quiz-pack-api web scale to zero).
+# Retries allow for a container that is still starting.
 set -euo pipefail
 
 app="${1:?app: quiz-agent | quiz-pack-api}"

@@ -1,7 +1,7 @@
 # #172 — Session worker: custom packy v bete cez Claude Code subscription (mba ako worker na prod fronte)
 
-**Triage:** feature · ready-for-agent (founder GO 2026-09-06)
-**Status:** Plán + implementácia 2026-09-06. Zapnutie v prode + spustenie na `mba` = founder krok (mba nedostupný cez Tailscale, Remote Control).
+**Triage:** feature · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25. Predošlé označenie: feature · ready-for-agent (founder GO 2026-09-06) · Staršie: Plán + implementácia 2026-09-06. Zapnutie v prode + spustenie na `mba` = founder krok (mba nedostupný cez Tailscale, Remote Control).
 **Created:** 2026-09-06
 **Reversibility:** `a` — prepínač v env; rollback = odstrániť `ORDER_QUEUE_NAME` + vrátiť Fly worker na 1.
 

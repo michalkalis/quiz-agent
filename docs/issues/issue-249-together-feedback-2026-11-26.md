@@ -1,6 +1,7 @@
 # #249 — Hra spolu a zdieľanie: poznámky z testu 2026-11-26
 
-**Triage:** enhancement · in-progress (všetko rozhodnuté 2026-11-26, stavia sa)
+**Triage:** enhancement · done
+**Status:** 2026-12-25: všetko zlúčené, founder otestoval 2026-11-27: „zdá sa byť OK“. Predošlé označenie: enhancement · in-progress (všetko rozhodnuté 2026-11-26, stavia sa)
 **Founder:** 2026-11-26, test hry spolu + solo obrazoviek (TF 1.3) · stránka /decide session quiz-agent-cf
 **Nadväzuje:** #212 — hra spolu v jednej miestnosti, #230 — hra spolu na diaľku, #232 — zdieľanie kvízu odkazom, #242 — extra kategórie, #205 — denná výzva
 
@@ -47,3 +48,7 @@
 | 249.4 | Hra spolu, horná lišta ako v hre sám: reproduktor u každého, pauza hostiteľa aj počas otázky (server zastaví spoločný čas), čítanie u hosťa predvolene podľa siete | [x] PR #1005, server nasadený 2026-11-26 |
 | 249.5 | Hra spolu, spodok ako v hre sám: tlačidlá odpovede (hlas + písanie), čas ako pásik pod otázkou; prepis hlasu na serveri (`POST /rooms/{id}/answer/voice`: čas sa ráta pri prijatí nahrávky, otázka počká na prepis; bez mesačného limitu hlasových odpovedí, len denné stropy ako solo); nahrávka končí pri tichu ako v hre sám | [x] PR #1007, server nasadený 2026-11-26 |
 | 249.6 | Denná výzva: text + samostatný odkaz, náhľad odkazu = karta so skóre | [x] PR #1004, server nasadený 2026-11-26; na telefóne overiť otvorenie odkazu a náhľady v iMessage/WhatsApp |
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#249 — Hra spolu a zdieľanie: poznámky z testu 2026-11-26** (founder) — všetko zlúčené a server nasadený 2026-11-26 (zoznam kategórií, medzera A až D, rozpísaná odpoveď, horná lišta + pauza hostiteľa, odpoveď hlasom v hre spolu, denná výzva ako text + odkaz s kartou); founder otestoval 2026-11-27 v TF 1.3 (94): „zdá sa byť OK“; drobné poznámky pošle neskôr — [plán](../issues/issue-249-together-feedback-2026-11-26.md)

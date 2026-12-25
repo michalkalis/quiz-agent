@@ -4,7 +4,7 @@
 # Seeds and the web fact-check still use the Anthropic API (server-side search tools).
 set -u
 RUN=${0:A:h}; WT=${RUN:h:h:h:h}
-set -a; source /Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.env; set +a
+set -a; source $HOME/Documents/personal/ai-developer-course/code/quiz-agent/.env; set +a
 DB="${PROD_DATABASE_URL%%\?*}"; DB="${DB/quiz-pack-db.flycast:5432/localhost:15432}"; DB="${DB/quiz-pack-db.internal:5432/localhost:15432}"
 export DATABASE_URL="$DB?sslmode=disable" FRESH_TOPUP_SESSION=1
 nc -z localhost 15432 2>/dev/null || { env -u FLY_API_TOKEN nohup fly proxy 15432:5432 -a quiz-pack-db > $RUN/tunnel.log 2>&1 & sleep 8; }

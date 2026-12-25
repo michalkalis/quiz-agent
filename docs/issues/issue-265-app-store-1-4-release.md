@@ -1,7 +1,7 @@
 # #265 — Verzia 1.4 do App Store: od textov po podanie na kontrolu
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-20: **1.4 (build 100) je v App Store od 2026-12-19.** Web trubbo.app je na 1.4, verzia v kóde je 1.5. Sekcia „S deťmi“ je od 12-20 zapnutá aj hráčom z App Store (`family_mode_enabled_app_store`): sk, cs aj en majú aspoň 30 schválených otázok na každú zo šiestich tém (behy `docs/testing/runs/kids-*-2026-12-20/`). Prepínače sa menia cez workflow `app-switches`.
+**Status:** 2026-12-25: 1.4 aj 1.5 sú vonku, príspevky schválené a zverejnené. Do 28. 12. sledovať pády, recenzie a nákupy; opraviť znenie 91 zadržaných detských otázok; prefotiť obrázky vlastných stránok v obchode. · Staršie: 2026-12-20: **1.4 (build 100) je v App Store od 2026-12-19.** Web trubbo.app je na 1.4, verzia v kóde je 1.5. Sekcia „S deťmi“ je od 12-20 zapnutá aj hráčom z App Store (`family_mode_enabled_app_store`): sk, cs aj en majú aspoň 30 schválených otázok na každú zo šiestich tém (behy `docs/testing/runs/kids-*-2026-12-20/`). Prepínače sa menia cez workflow `app-switches`.
 
 **Ostáva:**
 - Čaká na foundera: schválenie prerobených príspevkov na siete.
@@ -103,3 +103,7 @@ Každý krok = jeden malý PR alebo jedna operácia. Kroky 1 až 5 idú súbežn
 ## Mimo rozsahu
 
 Ukrajinčina v App Store · darček za vernosť · skracovanie zvyšných dlhých otázok (beží v #261 — priame otázky) · iPad obrázky (appka je len pre iPhone, overiť v 265.14).
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#265 — Verzia 1.4 do App Store: od textov po podanie na kontrolu** (founder 2026-12-18) — **1.4 je v App Store od 12-19**, web je na 1.4, sekcia pre deti zapnutá aj v obchode 12-20; udalosť v obchode zrušená 12-21; 1.5 podaná Applu 12-21, limit len na hlas zapnutý iba v bete 12-21; ostáva: schválenie príspevkov na siete, sledovanie po vydaní. Plán: [issue-265](../issues/issue-265-app-store-1-4-release.md)

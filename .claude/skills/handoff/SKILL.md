@@ -100,7 +100,7 @@ Anything unresolved, awaiting a human, or blocked on an external system. If none
 ## Rules
 
 - **Cite real paths and line numbers**, never placeholders.
-- **Don't echo secrets** — refer to them by env var name and where they're stored (e.g. "Fly secret on quiz-pack-api: `OPENAI_API_KEY`"). The handoff is committed to the repo.
+- **Don't echo secrets** — refer to them by env var name and where they're stored (e.g. "`OPENAI_API_KEY` in `env/quiz-pack-api.env` on the server"). The handoff is committed to the repo.
 - **Don't summarize what's already in CLAUDE.md or memory.** The handoff is for *this session's state*, not project-wide knowledge.
 - **Don't speculate about next steps you haven't thought through.** Three solid next steps beat seven hand-wavy ones.
 - **One file per invocation.** If the user runs `/handoff` twice in the same minute, suffix `-2`.

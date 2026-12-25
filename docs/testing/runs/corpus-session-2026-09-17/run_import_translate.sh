@@ -4,7 +4,7 @@
 # Usage: run_import_translate.sh <merged.json>
 set -u
 MERGED="$1"
-ROOT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+ROOT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent
 RUN=$ROOT/docs/testing/runs/corpus-session-2026-09-17
 APP=$ROOT/apps/quiz-pack-api
 PY=$ROOT/.venv/bin/python

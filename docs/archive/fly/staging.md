@@ -1,5 +1,7 @@
 # Staging backendu (#193 — spevnenie pred betou, úloha 193.10)
 
+> **Archived.** Every Fly.io app was shut down on 2026-12-02; production runs on Hetzner ([`infra/hetzner/README.md`](../../../infra/hetzner/README.md)). The files and commands below no longer exist.
+
 Lacné predprodukčné prostredie na skúšku rizikových zmien backendu a migrácií na kópii prod dát. Len backend: iOS staging build sa nerobí (TestFlight = len prod, od 2026-07-30).
 
 | | URL | Fly appka |

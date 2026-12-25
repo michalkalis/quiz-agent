@@ -1,27 +1,6 @@
 # Advisories the Security scan workflow ignores. One id per line, then the reason.
 # Remove a line as soon as a fixed version exists and the lock is bumped.
 
-# ecdsa: Minerva timing attack when SIGNING with P-256. No fixed release. Pulled in
-# only by python-jose's ecdsa backend (via pyattest); we never sign with it.
-PYSEC-2026-1325  ecdsa, CVE-2024-23342, no fix; signing only, we never sign with ecdsa
-GHSA-wj6h-64fc-37mp  same advisory under its GHSA id
-
-# python-jose: HMAC initialised with an asymmetric key. No fixed release. Reached
-# only through pyattest's Google Play verifier; the app verifies Apple App Attest
-# with cryptography/cbor2 directly (app/auth/app_attest.py) and never calls jose.
-PYSEC-2026-4298  python-jose, no fix; Google Play verifier path is unused
-
-# orjson 3.13.0: four memory-safety advisories in dumps()/loads() (published
-# 2026-12), no fixed release yet (3.13.0 is the newest, checked 2026-12-13). Only
-# in quiz-pack-api, pulled in by langsmith and langgraph-sdk; our code never
-# imports orjson, LangSmith tracing is off in production (no LANGSMITH_*/
-# LANGCHAIN_* env) and the langgraph-sdk client is unused, so nothing calls it.
-# Re-check before ever switching LangSmith tracing on.
-PYSEC-2026-4403  orjson, CVE-2026-111182, no fix; unreachable (tracing off)
-PYSEC-2026-4404  orjson, CVE-2026-111186, no fix; unreachable (tracing off)
-PYSEC-2026-4405  orjson, CVE-2026-111189, no fix; unreachable (tracing off)
-PYSEC-2026-4406  orjson, CVE-2026-120506, no fix; unreachable (tracing off)
-
 # pillow 13.0.0: ImageMath divide/modulo can crash the process (INT32_MIN / -1).
 # No fixed release yet (13.0.0 is the newest, checked 2026-12-25); the fix is
 # upstream in python-pillow/Pillow#10641. quiz-agent only draws the share card

@@ -13,6 +13,13 @@ members = [
     "apps/quiz-pack-api"
 ]
 
+[tool.uv]
+# python-jose has a critical advisory without a fix (GHSA-3qf3-8w2g-rqmx) and
+# brings in ecdsa, which has another one. pyattest declares it, but only its
+# Google Play verifier imports it; we use the Apple one (app/auth/app_attest.py,
+# covered by tests/test_app_attest.py). Drop this line when pyattest drops jose.
+exclude-dependencies = ["python-jose"]
+
 [tool.ruff.lint]
 extend-ignore = ["E402"]
 

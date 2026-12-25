@@ -14,17 +14,17 @@
     "test": "tsx --test cli/*.test.ts"
   },
   "dependencies": {
-    "@remotion/bundler": "4.0.537",
-    "@remotion/captions": "4.0.537",
-    "@remotion/cli": "4.0.537",
-    "@remotion/install-whisper-cpp": "4.0.537",
-    "@remotion/renderer": "4.0.537",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/captions": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/install-whisper-cpp": "4.0.551",
+    "@remotion/renderer": "4.0.551",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "remotion": "4.0.537"
+    "remotion": "4.0.551"
   },
   "devDependencies": {
-    "@remotion/player": "4.0.537",
+    "@remotion/player": "4.0.551",
     "@types/node": "24.9.1",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",

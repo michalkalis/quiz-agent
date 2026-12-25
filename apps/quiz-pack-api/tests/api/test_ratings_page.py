@@ -34,14 +34,14 @@ async def _register(client: httpx.AsyncClient) -> str:
         headers=ADMIN,
     )
     assert resp.status_code == 201, resp.text
-    return resp.json()["batch_id"]
+    return resp.json()["link_token"]
 
 
 async def test_rate_page_served_without_admin_key(
     ratings_client: httpx.AsyncClient,
 ) -> None:
-    batch_id = await _register(ratings_client)
-    resp = await ratings_client.get(f"/web/rate/{batch_id}?rater=Michal")
+    link = await _register(ratings_client)
+    resp = await ratings_client.get(f"/web/rate/{link}?rater=Michal")
     assert resp.status_code == 200, resp.text
     assert "Which planet has the shortest day?" in resp.text
     # The rater identity reaches the page, so a reload resumes as the same person.
@@ -51,14 +51,14 @@ async def test_rate_page_served_without_admin_key(
 async def test_rate_page_carries_no_arm_or_mapping(
     ratings_client: httpx.AsyncClient,
 ) -> None:
-    batch_id = await _register(ratings_client)
-    resp = await ratings_client.get(f"/web/rate/{batch_id}")
+    link = await _register(ratings_client)
+    resp = await ratings_client.get(f"/web/rate/{link}")
     assert resp.status_code == 200
     assert ARM_SENTINEL not in resp.text
     assert "orig-1" not in resp.text
 
 
-async def test_rate_page_unknown_batch_404(ratings_client: httpx.AsyncClient) -> None:
+async def test_rate_page_unknown_link_404(ratings_client: httpx.AsyncClient) -> None:
     resp = await ratings_client.get(f"/web/rate/{uuid.uuid4()}")
     assert resp.status_code == 404
 
@@ -74,8 +74,8 @@ async def test_rate_page_carries_the_editorial_checklist(
     ratings_client: httpx.AsyncClient,
 ) -> None:
     """D21b: every rater card gets the 4 checklist chips next to the meter."""
-    batch_id = await _register(ratings_client)
-    resp = await ratings_client.get(f"/web/rate/{batch_id}?rater=Michal")
+    link = await _register(ratings_client)
+    resp = await ratings_client.get(f"/web/rate/{link}?rater=Michal")
     assert resp.status_code == 200
     for label in ("faktická chyba", "logická diera", "zastaraný údaj", "duplicita"):
         assert label in resp.text

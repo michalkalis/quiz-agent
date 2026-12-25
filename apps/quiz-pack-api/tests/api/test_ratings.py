@@ -10,8 +10,9 @@ What is actually at stake in each group:
   re-rate appended instead of updating, the average for that question would be
   a mix of a first impression and a considered one; if two raters collapsed
   into one row, D25 attribution would be silently lost.
-- *Auth boundaries*: the batch id is the only credential the rater routes have,
-  so "unknown batch" and "export needs admin" are the security surface.
+- *Auth boundaries*: the link secret is the only credential the rater routes
+  have, so "unknown link" and "export needs admin" are the security surface.
+  When a link stops working is covered in `test_ratings_link.py` (#266).
 - *Normalisation*: historical 1–5 rounds (#156) and current 1–10 rounds share
   one export; the derived column is what makes them comparable, and the raw
   score must survive untouched next to it.
@@ -65,12 +66,17 @@ def _batch_payload(**overrides: Any) -> dict[str, Any]:
     return payload
 
 
-async def _register(client: httpx.AsyncClient, **overrides: Any) -> str:
+async def _create(client: httpx.AsyncClient, **overrides: Any) -> dict[str, Any]:
     resp = await client.post(
         "/v1/ratings/batches", json=_batch_payload(**overrides), headers=ADMIN
     )
     assert resp.status_code == 201, resp.text
-    return resp.json()["batch_id"]
+    return resp.json()
+
+
+async def _register(client: httpx.AsyncClient, **overrides: Any) -> str:
+    """Create a batch, return the secret its rater link carries."""
+    return (await _create(client, **overrides))["link_token"]
 
 
 # --- batch registration ------------------------------------------------------
@@ -89,8 +95,11 @@ async def test_create_batch_returns_token_and_rate_url(
     )
     assert resp.status_code == 201, resp.text
     body = resp.json()
-    batch_id = uuid.UUID(body["batch_id"])  # the id IS the URL token
-    assert body["rate_url_template"].endswith(f"/web/rate/{batch_id}?rater={{rater}}")
+    assert body["rate_url_template"].endswith(
+        f"/web/rate/{body['link_token']}?rater={{rater}}"
+    )
+    # The id goes into exports and docs, so it must not be in the link.
+    assert body["batch_id"] not in body["rate_url_template"]
 
 
 async def test_create_batch_rejects_arm_field_on_a_question(
@@ -119,8 +128,8 @@ async def test_create_batch_rejects_mapping_for_unknown_qid(
 async def test_batch_view_leaks_no_arm_or_mapping(
     ratings_client: httpx.AsyncClient,
 ) -> None:
-    batch_id = await _register(ratings_client)
-    resp = await ratings_client.get(f"/v1/ratings/batches/{batch_id}?rater=Michal")
+    link = await _register(ratings_client)
+    resp = await ratings_client.get(f"/v1/ratings/batches/{link}?rater=Michal")
     assert resp.status_code == 200
     raw = resp.text
     assert ARM_SENTINEL not in raw
@@ -133,8 +142,8 @@ async def test_batch_view_leaks_no_arm_or_mapping(
 # --- rater routes: auth boundaries -------------------------------------------
 
 
-async def test_unknown_batch_is_404_not_422(ratings_client: httpx.AsyncClient) -> None:
-    """Both a well-formed unknown id and a malformed one answer identically."""
+async def test_unknown_link_is_404_not_422(ratings_client: httpx.AsyncClient) -> None:
+    """Nothing about the answer hints at what a real link looks like."""
     for bad in (str(uuid.uuid4()), "not-a-uuid"):
         assert (await ratings_client.get(f"/v1/ratings/batches/{bad}")).status_code == 404
         put = await ratings_client.put(
@@ -145,10 +154,10 @@ async def test_unknown_batch_is_404_not_422(ratings_client: httpx.AsyncClient) -
 
 
 async def test_rating_needs_no_admin_key(ratings_client: httpx.AsyncClient) -> None:
-    """The batch id is the capability — raters have no credentials (D25)."""
-    batch_id = await _register(ratings_client)
+    """The link is the capability — raters have no credentials (D25)."""
+    link = await _register(ratings_client)
     resp = await ratings_client.put(
-        f"/v1/ratings/batches/{batch_id}/ratings",
+        f"/v1/ratings/batches/{link}/ratings",
         json={"rater": "Michal", "qid": "q01", "score": 8, "reason": "surprising"},
     )
     assert resp.status_code == 200, resp.text
@@ -166,9 +175,9 @@ async def test_rating_needs_no_admin_key(ratings_client: httpx.AsyncClient) -> N
 async def test_rating_rejects_bad_input(
     ratings_client: httpx.AsyncClient, body: dict[str, Any], expected: int
 ) -> None:
-    batch_id = await _register(ratings_client)
+    link = await _register(ratings_client)
     resp = await ratings_client.put(
-        f"/v1/ratings/batches/{batch_id}/ratings", json=body
+        f"/v1/ratings/batches/{link}/ratings", json=body
     )
     assert resp.status_code == expected, resp.text
 
@@ -179,10 +188,10 @@ async def test_rating_rejects_bad_input(
 async def test_two_raters_are_attributed_separately(
     ratings_client: httpx.AsyncClient, test_session: AsyncSession
 ) -> None:
-    batch_id = await _register(ratings_client)
+    link = await _register(ratings_client)
     for rater, score in (("Michal", 8), ("Zuzka", 3)):
         resp = await ratings_client.put(
-            f"/v1/ratings/batches/{batch_id}/ratings",
+            f"/v1/ratings/batches/{link}/ratings",
             json={"rater": rater, "qid": "q01", "score": score},
         )
         assert resp.status_code == 200, resp.text
@@ -194,10 +203,10 @@ async def test_two_raters_are_attributed_separately(
 async def test_same_rater_twice_updates_one_row(
     ratings_client: httpx.AsyncClient, test_session: AsyncSession
 ) -> None:
-    batch_id = await _register(ratings_client)
+    link = await _register(ratings_client)
     for score, reason in ((4, "first take"), (9, "reconsidered")):
         resp = await ratings_client.put(
-            f"/v1/ratings/batches/{batch_id}/ratings",
+            f"/v1/ratings/batches/{link}/ratings",
             json={"rater": "Michal", "qid": "q01", "score": score, "reason": reason},
         )
         assert resp.status_code == 200, resp.text
@@ -218,17 +227,17 @@ async def test_get_batch_returns_only_this_raters_ratings(
     ratings_client: httpx.AsyncClient,
 ) -> None:
     """Resume-across-devices must not show one rater another's scores."""
-    batch_id = await _register(ratings_client)
+    link = await _register(ratings_client)
     await ratings_client.put(
-        f"/v1/ratings/batches/{batch_id}/ratings",
+        f"/v1/ratings/batches/{link}/ratings",
         json={"rater": "Michal", "qid": "q01", "score": 8},
     )
     await ratings_client.put(
-        f"/v1/ratings/batches/{batch_id}/ratings",
+        f"/v1/ratings/batches/{link}/ratings",
         json={"rater": "Zuzka", "qid": "q02", "score": 2},
     )
 
-    mine = await ratings_client.get(f"/v1/ratings/batches/{batch_id}?rater=Michal")
+    mine = await ratings_client.get(f"/v1/ratings/batches/{link}?rater=Michal")
     assert mine.json()["ratings"] == {
         "q01": {
             "score": 8.0,
@@ -237,7 +246,7 @@ async def test_get_batch_returns_only_this_raters_ratings(
             "flags": None,
         }
     }
-    anon = await ratings_client.get(f"/v1/ratings/batches/{batch_id}")
+    anon = await ratings_client.get(f"/v1/ratings/batches/{link}")
     assert anon.json()["ratings"] == {}
 
 
@@ -248,9 +257,9 @@ async def test_flags_persist_and_hydrate(
     ratings_client: httpx.AsyncClient, test_session: AsyncSession
 ) -> None:
     """Checklist flags live in extra["flags"] and come back on GET (resume)."""
-    batch_id = await _register(ratings_client)
+    link = await _register(ratings_client)
     resp = await ratings_client.put(
-        f"/v1/ratings/batches/{batch_id}/ratings",
+        f"/v1/ratings/batches/{link}/ratings",
         json={
             "rater": "Michal",
             "qid": "q01",
@@ -263,7 +272,7 @@ async def test_flags_persist_and_hydrate(
     row = (await test_session.execute(select(Rating))).scalars().one()
     assert row.extra == {"flags": {"fact_error": True, "stale": False}}
 
-    mine = await ratings_client.get(f"/v1/ratings/batches/{batch_id}?rater=Michal")
+    mine = await ratings_client.get(f"/v1/ratings/batches/{link}?rater=Michal")
     assert mine.json()["ratings"]["q01"]["flags"] == {
         "fact_error": True,
         "stale": False,
@@ -274,8 +283,8 @@ async def test_flags_resubmit_replaces_and_clears(
     ratings_client: httpx.AsyncClient, test_session: AsyncSession
 ) -> None:
     """A re-rate must be able to change AND clear flags — not just add them."""
-    batch_id = await _register(ratings_client)
-    url = f"/v1/ratings/batches/{batch_id}/ratings"
+    link = await _register(ratings_client)
+    url = f"/v1/ratings/batches/{link}/ratings"
     base = {"rater": "Michal", "qid": "q01", "score": 5}
     for flags in ({"duplicate": True}, {"logic_flaw": True}, {}):
         resp = await ratings_client.put(url, json={**base, "flags": flags})
@@ -290,8 +299,8 @@ async def test_omitted_flags_leave_stored_flags_alone(
     ratings_client: httpx.AsyncClient, test_session: AsyncSession
 ) -> None:
     """A score-only push (older device, pre-hydrate race) must not wipe flags."""
-    batch_id = await _register(ratings_client)
-    url = f"/v1/ratings/batches/{batch_id}/ratings"
+    link = await _register(ratings_client)
+    url = f"/v1/ratings/batches/{link}/ratings"
     await ratings_client.put(
         url,
         json={"rater": "Michal", "qid": "q01", "score": 5, "flags": {"stale": True}},
@@ -308,9 +317,9 @@ async def test_omitted_flags_leave_stored_flags_alone(
 
 
 async def test_unknown_flag_key_is_422(ratings_client: httpx.AsyncClient) -> None:
-    batch_id = await _register(ratings_client)
+    link = await _register(ratings_client)
     resp = await ratings_client.put(
-        f"/v1/ratings/batches/{batch_id}/ratings",
+        f"/v1/ratings/batches/{link}/ratings",
         json={
             "rater": "Michal",
             "qid": "q01",
@@ -325,9 +334,9 @@ async def test_export_carries_top_level_flags(
     ratings_client: httpx.AsyncClient,
 ) -> None:
     """The correlate/eval scripts read `flags` without digging into extra."""
-    batch_id = await _register(ratings_client)
+    link = await _register(ratings_client)
     await ratings_client.put(
-        f"/v1/ratings/batches/{batch_id}/ratings",
+        f"/v1/ratings/batches/{link}/ratings",
         json={
             "rater": "Michal",
             "qid": "q01",
@@ -336,7 +345,7 @@ async def test_export_carries_top_level_flags(
         },
     )
     await ratings_client.put(
-        f"/v1/ratings/batches/{batch_id}/ratings",
+        f"/v1/ratings/batches/{link}/ratings",
         json={"rater": "Michal", "qid": "q02", "score": 8},
     )
 
@@ -424,9 +433,10 @@ async def test_export_requires_admin(ratings_client: httpx.AsyncClient) -> None:
 async def test_export_normalizes_without_touching_the_raw_score(
     ratings_client: httpx.AsyncClient, test_session: AsyncSession
 ) -> None:
-    batch_id = await _register(ratings_client)
+    created = await _create(ratings_client)
+    batch_id, link = created["batch_id"], created["link_token"]
     await ratings_client.put(
-        f"/v1/ratings/batches/{batch_id}/ratings",
+        f"/v1/ratings/batches/{link}/ratings",
         json={"rater": "Michal", "qid": "q01", "score": 8},
     )
     # A historical 1–5 round, the shape #156 backfills.

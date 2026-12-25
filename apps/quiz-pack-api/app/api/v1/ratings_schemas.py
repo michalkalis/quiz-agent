@@ -42,7 +42,17 @@ class BatchQuestion(BaseModel):
     meta: Optional[dict[str, Any]] = None
 
 
-class CreateBatchRequest(BaseModel):
+# How long a rater link works. Rounds are rated within days; the cap keeps a
+# forgotten link from becoming a permanent one (#266).
+LINK_DAYS_DEFAULT = 14
+LINK_DAYS_MAX = 60
+
+
+class LinkRequest(BaseModel):
+    expires_in_days: int = Field(default=LINK_DAYS_DEFAULT, ge=1, le=LINK_DAYS_MAX)
+
+
+class CreateBatchRequest(LinkRequest):
     title: str
     questions: list[BatchQuestion] = Field(min_length=1)
     # Server-only: {qid: {arm, original_id, ...}}. Free-form on purpose — the
@@ -62,7 +72,16 @@ class CreateBatchRequest(BaseModel):
 
 class CreateBatchResponse(BaseModel):
     batch_id: uuid.UUID
+    # Shown once: the server keeps only a hash, so a lost link is replaced
+    # through `POST /batches/{batch_id}/link`, never looked up.
+    link_token: str
+    link_expires_at: datetime
     rate_url_template: str
+
+
+class CloseBatchResponse(BaseModel):
+    batch_id: uuid.UUID
+    closed_at: datetime
 
 
 class SavedRating(BaseModel):

@@ -61,7 +61,7 @@ def test_alembic_upgrade_head_is_idempotent() -> None:
     # text on top of that; #238 F6 monthly fact-check spend on top of that).
     # It is what makes "at head" mean the head THIS build expects, not merely
     # "some revision".
-    assert "a238f6c1d2e3" in (current.stdout + current.stderr)
+    assert "e266c1a7d4b9" in (current.stdout + current.stderr)
     # First run is allowed to be a no-op too (DB may already be at head from a
     # prior pytest invocation), so we don't assert on it — its purpose is only
     # to guarantee the DB is at head before the second-run idempotency check.

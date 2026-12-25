@@ -2,12 +2,15 @@
 
 Three authorisation regimes on one router, deliberately:
 
-- `POST /batches` and `GET /export` are ADMIN (`require_admin`): creating an
-  experiment round and reading the whole dataset are founder operations.
-- `GET /batches/{batch_id}` and `PUT /batches/{batch_id}/ratings` are
-  UNAUTHENTICATED — the batch UUID *is* the capability (D25: no auth system,
-  identity is a name in the URL). Everything reachable with it is already
-  blinded; `RatingBatch.mapping` has no code path to a response.
+- `POST /batches`, `POST /batches/{batch_id}/link`, `POST
+  /batches/{batch_id}/close` and `GET /export` are ADMIN (`require_admin`):
+  running an experiment round and reading the whole dataset are founder
+  operations.
+- `GET /batches/{link_token}` and `PUT /batches/{link_token}/ratings` need no
+  sign-in — the secret in the rater link *is* the capability (D25: no auth
+  system, identity is a name in the URL). It expires, dies when the round is
+  closed, and is not the batch id (#266). Everything reachable with it is
+  already blinded; `RatingBatch.mapping` has no code path to a response.
 - `POST /` is the in-app path (#155), authorised by the quiz-agent owner JWT
   via `require_user` — the same mechanism the #146 order-retry path uses.
 
@@ -18,6 +21,7 @@ admin export would be surface for no caller — same reasoning as `appstore.py`.
 from __future__ import annotations
 
 import uuid
+from datetime import datetime, timezone
 from typing import Annotated, AsyncIterator, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -32,16 +36,39 @@ from ..deps import require_admin, require_user
 from .ratings_schemas import (
     BatchQuestion,
     BatchViewResponse,
+    CloseBatchResponse,
     CreateBatchRequest,
     CreateBatchResponse,
     InAppRatingRequest,
+    LinkRequest,
     RatingSavedResponse,
     SavedRating,
     WebRatingRequest,
 )
-from .ratings_store import export_line, load_batch, original_question_id, upsert_rating
+from .ratings_store import (
+    export_line,
+    issue_link,
+    load_batch,
+    load_batch_by_link,
+    original_question_id,
+    upsert_rating,
+)
 
 router = APIRouter(prefix="/v1/ratings", tags=["ratings"])
+
+
+async def _commit_with_new_link(
+    session: AsyncSession, request: Request, batch: RatingBatch, expires_in_days: int
+) -> CreateBatchResponse:
+    token = issue_link(batch, expires_in_days)
+    await session.commit()
+    base = str(request.base_url).rstrip("/")
+    return CreateBatchResponse(
+        batch_id=batch.id,
+        link_token=token,
+        link_expires_at=batch.link_expires_at,
+        rate_url_template=f"{base}/web/rate/{token}?rater={{rater}}",
+    )
 
 
 @router.post(
@@ -55,7 +82,7 @@ async def create_batch(
     request: Request,
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> CreateBatchResponse:
-    """Register a blind rating round; the returned id doubles as its URL token."""
+    """Register a blind rating round and return its rater link."""
     qids = {q.qid.strip() for q in payload.questions}
     unknown = sorted(set(payload.mapping) - qids)
     if unknown:
@@ -72,23 +99,54 @@ async def create_batch(
         mapping=payload.mapping,
     )
     session.add(batch)
-    await session.commit()
-
-    base = str(request.base_url).rstrip("/")
-    return CreateBatchResponse(
-        batch_id=batch.id,
-        rate_url_template=f"{base}/web/rate/{batch.id}?rater={{rater}}",
+    return await _commit_with_new_link(
+        session, request, batch, payload.expires_in_days
     )
 
 
-@router.get("/batches/{batch_id}", response_model=BatchViewResponse)
-async def get_batch(
+@router.post(
+    "/batches/{batch_id}/link",
+    response_model=CreateBatchResponse,
+    dependencies=[Depends(require_admin)],
+)
+async def renew_batch_link(
     batch_id: str,
+    payload: LinkRequest,
+    request: Request,
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> CreateBatchResponse:
+    """New link for an existing round (reopens it); the previous link dies."""
+    batch = await load_batch(session, batch_id)
+    return await _commit_with_new_link(
+        session, request, batch, payload.expires_in_days
+    )
+
+
+@router.post(
+    "/batches/{batch_id}/close",
+    response_model=CloseBatchResponse,
+    dependencies=[Depends(require_admin)],
+)
+async def close_batch(
+    batch_id: str,
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> CloseBatchResponse:
+    """End a round: its link stops showing questions and saving ratings."""
+    batch = await load_batch(session, batch_id)
+    if batch.closed_at is None:
+        batch.closed_at = datetime.now(timezone.utc)
+        await session.commit()
+    return CloseBatchResponse(batch_id=batch.id, closed_at=batch.closed_at)
+
+
+@router.get("/batches/{link_token}", response_model=BatchViewResponse)
+async def get_batch(
+    link_token: str,
     session: Annotated[AsyncSession, Depends(get_session)],
     rater: Optional[str] = None,
 ) -> BatchViewResponse:
     """Blinded questions + this rater's saved ratings (resume across devices)."""
-    batch = await load_batch(session, batch_id)
+    batch = await load_batch_by_link(session, link_token)
 
     saved: dict[str, SavedRating] = {}
     name = (rater or "").strip()
@@ -115,14 +173,14 @@ async def get_batch(
     )
 
 
-@router.put("/batches/{batch_id}/ratings", response_model=RatingSavedResponse)
+@router.put("/batches/{link_token}/ratings", response_model=RatingSavedResponse)
 async def put_web_rating(
-    batch_id: str,
+    link_token: str,
     payload: WebRatingRequest,
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> RatingSavedResponse:
     """Persist one web rater's score for one blinded question."""
-    batch = await load_batch(session, batch_id)
+    batch = await load_batch_by_link(session, link_token, for_write=True)
 
     question = next(
         (q for q in batch.questions if str(q.get("qid")) == payload.qid), None

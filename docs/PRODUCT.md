@@ -46,13 +46,15 @@ Quality of the questions is the product. It may not drop to save cost or to suit
 - **A question is good when an ordinary adult can know or guess it and the answer pleases them.** Leave out lesser known facts, award lists and film crews. Fewer questions are better than dull ones.
 - **Direct wording.** One plain sentence; about one in five may have a short context first. The surprise belongs in the choice of fact and in the explanation. Why: the question is heard once, not read twice.
 - **No clue that gives the answer away, no ambiguity, no clichés.**
-- **New questions lean easy.** Difficulty labels come from an independent blind rating, not from the author. If the chosen difficulty runs out, serve another one quietly and log it.
+- **The mixed game is about half easy, and hard questions stay a small share** (founder, 2026-12-25). New questions follow the same balance. Why: people stay when they get answers right. The exact split is a detail of the code.
+- **Difficulty is measured, not guessed.** Labels come from an independent blind rating, not from the author. If the chosen difficulty runs out, serve another one quietly and log it.
 - **Multiple choice is the minority,** roughly a quarter. A number nobody can work out becomes multiple choice.
 - **Every question has a source and passes a fact check.** Wikipedia and its citations first, then authorities in the field, never aggregators. If the check cannot run, the question waits.
 - **The App Store serves only `approved` questions.** The beta may also serve `pending_review`. A machine may approve when every gate passes, so never claim that a person approves each question or that there are no mistakes.
 - **No spoilers.** For titles still in cinemas use only what was known before release. No deaths, endings or twists.
 - **Off limits: current politics and current wars.** History is fine, and so is crime in fiction. Real domestic political crime is out. Ukrainian questions also avoid the war since 2014 and relations with Russia.
 - **Local questions are written in the language, not translated.** A native question about local life is served only to players of that language.
+- **Very famous worlds belong in the mixed game too** (founder, 2026-12-25). The bar is the fame of Harry Potter. Niche fandoms stay in categories the player picks. Why: nearly everyone can enjoy the first kind, only fans the second.
 - **Topics follow what people care about now.** Subcultures, hobbies, everyday life, reality shows. Choose extra categories from trend data and rotate them.
 - **Podcasts, forums and other quizzes are inspiration only.** Never copy their questions.
 - **Archive, do not delete.** Show the founder any bulk change of status or text of existing questions before it runs.
@@ -72,7 +74,8 @@ Recipes: [general questions](setup/general-corpus-recipe.md), [fresh entertainme
 ## Money
 
 - **Free is generous and there is never a hard paywall.** Do not tighten limits to force a purchase. Why: people pay for something they already enjoy.
-- **Voice is what people pay for,** because it is what makes Trubbo different and what costs us money to run.
+- **The goal is a limit on voice only** (founder, 2026-12-25): play without voice is not limited, voice has a monthly allowance. Why: voice is what makes Trubbo different and what costs us money to run. The beta already works this way; the App Store still counts all questions, as a step on the way.
+- **A free trial is possible, but not now** (founder, 2026-12-25). Propose it when work on the subscription comes up. Why: it may help people decide, but it is not needed today.
 - **No new things to buy** without the founder; there are already enough. At most three purchase options on one screen.
 - **Never say "unlimited"** about something that has a number behind it.
 - **A custom pack always delivers the full number of questions that was paid for.** A pack shared with a friend can be played once and is not copied.
@@ -95,7 +98,8 @@ How it is done: [release flow](setup/release-flow.md).
 - **Say what Trubbo is and why it is fun,** not what changed in the last version. Nobody cares where a button moved.
 - **Questions checked against sources** is our steady claim. Use it often, never stretch it to "no mistakes".
 - **No prices on social media, no competitor names, no mocking of ordinary quizzes, no hard selling.**
-- **Social posts are never framed as "for the road",** and carry no series numbers that mean nothing to the viewer.
+- **"For the road" is allowed everywhere** (founder, 2026-12-25). On social media judge whether it suits the post, and give the car as one example among others. Why: driving is a real use, but Trubbo is not only for the car.
+- **No series numbers in posts** that mean nothing to the viewer.
 - **Speak to one person,** gender neutral, in every language.
 - **Few store pictures, one idea each:** fun verified questions first, then voice, a quick game, playing together. Always the real app.
 - **No paid ads or services without the founder's approval.**

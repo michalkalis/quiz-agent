@@ -39,14 +39,22 @@ Founder dá veľké zadanie projektu a číta len prehľad („čaká na teba“
   - [ ] 266.5 strážne pravidlá auto mode: founder spustí `/auto-mode-setup` (agent si ich neprepisuje sám)
   - [x] 266.9 odkazy na hodnotenie otázok: vlastný tajný kód, platnosť 14 dní, po uzavretí kola nefungujú (PR #1322, nasadené 2026-12-25, šesť uniknutých odkazov overene mŕtvych)
   - [x] 266.10 osobné údaje a súkromné odkazy preč z aktuálnych súborov verejného repozitára (PR #1323)
-  - [ ] 266.11 kontaktná adresa v odchádzajúcich požiadavkách servera: adresa produktu; potrebný krok foundera
-- [~] **Fáza 2: znalosti do repozitára**
+  - [x] 266.11 kontaktná adresa v odchádzajúcich požiadavkách servera je adresa produktu (PR #1326; founder 2026-12-25); k hráčom pôjde s najbližším nasadením servera
+- [x] **Fáza 2: znalosti do repozitára**
   - [x] 266.6 `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md` schválené founderom a zlúčené (PR #1319); odkazuje na ne `CLAUDE.md`
-  - [~] 266.7 zručnosť „verify“ pre každú časť a prípravný skript pre cloud (PR #1320, v kontrole)
+  - [x] 266.7 zručnosť „verify“ pre každú časť a prípravný skript pre cloud (PR #1320). Server a web vyskúšané naostro; iOS a generovanie otázok len skontrolované proti existujúcim skriptom. V skutočnom projekte zatiaľ nevyskúšané; príprava prostredia trvá 4 až 5 minút, hranica pre uloženie do medzipamäte je asi 5 minút. Návod: [`docs/setup/claude-projects.md`](../setup/claude-projects.md)
   - [x] 266.8 záloha pamäte agenta beží každý večer sama (`~/.claude/scripts/memory-backup.sh`, launchd `com.agent.memory-backup`)
-- [ ] **Fáza 3: projekt „Trubbo“** — inštrukcie pripravené v [`docs/setup/claude-project-instructions.md`](../setup/claude-project-instructions.md); server, web, otázky a dokumenty v cloude, iOS a generovanie z predplatného ako vlákno na Macu; najprv jedna malá skutočná úloha, potom jedna veľká. Čaká na 266.6 a 266.7.
+- [~] **Fáza 3: projekt „Trubbo“** — inštrukcie v [`docs/setup/claude-project-instructions.md`](../setup/claude-project-instructions.md), návod na prostredie v [`docs/setup/claude-projects.md`](../setup/claude-projects.md); server, web, otázky a dokumenty v cloude, iOS a generovanie z predplatného ako vlákno na Macu; najprv jedna malá skutočná úloha, potom jedna veľká. Projekt a cloudové prostredie zakladá founder (agent to za neho spraviť nemôže).
 - [ ] **Fáza 4: údržbové rutiny** — kandidáti podľa toho, čo sa našlo: plánované úlohy, ktoré sú červené dlhšie než deň, upozornenia na zraniteľné knižnice, čistenie disku servera, nestabilné iOS testy, čas iOS kontroly, mŕtvy kód, zastarané pravidlá a dokumenty, upratovanie vetiev
 - [ ] **Fáza 5: väčšie zadania** — až keď fázy 1 až 3 držia
+
+## Rozhodnutia foundera pri schvaľovaní princípov (2026-12-25)
+
+Platné znenie je v [`docs/PRODUCT.md`](../PRODUCT.md). Čo z nich vzniklo ako práca:
+
+- Zmiešaná hra podáva asi polovicu ľahkých otázok: 50 / 35 / 15 namiesto 40 / 45 / 15, rovnaký pomer dostalo zadanie pre generovanie zmiešaných dávok (PR #1328). Zlúčené, čaká na súhlas s nasadením servera.
+- Veľmi známe svety v zmiešanej hre: nič ich nevylučuje, len takmer neexistujú. Treba zoznam svetov od foundera a asi 10 až 15 ľahkých otázok na svet a jazyk; zapísané v [#242 — extra kategórie](issue-242-extra-categories-rotation.md).
+- Repozitár ostáva verejný a čistý, adresa v gite ostáva.
 
 ## Nájdené a opravené popri práci (2026-12-25)
 

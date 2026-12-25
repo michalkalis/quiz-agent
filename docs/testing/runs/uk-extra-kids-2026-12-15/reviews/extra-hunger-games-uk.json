@@ -1,0 +1,277 @@
+{
+ "keep": [
+  "04c71263-4559-43ac-a566-c4220e6be255",
+  "2760fefa-0ed6-4351-9252-f456674685bc",
+  "4f8dd9b6-4df7-4981-b6b3-672223619501",
+  "b3f8add5-5892-4011-a684-1e54fbbaf7f3",
+  "3f125014-c95a-4398-9f87-cd6233d03c18",
+  "c7a2b7d5-aea2-44c0-90a8-61c13d02dae4",
+  "c5c97529-4888-49bb-8607-8db9d26d179b",
+  "574f5044-7dba-4f1c-807e-7614bb893561",
+  "87df8b63-a0a5-4a65-a03c-18d7ce534c2a",
+  "1fd910b3-92a0-421c-867f-90345e39aa40",
+  "06f68cdf-34f5-47cc-b304-496e5ef937f4",
+  "bfc07ed1-08ff-48c5-a099-b5ee457c6350",
+  "8b9bd5ae-6d83-472d-943a-d69f7d0b58b7",
+  "43449112-c18f-410a-8b4a-e4e1dd3fad4d",
+  "a7c23899-8a3b-46af-ae6c-9736ea2e5b2f",
+  "16417709-dadf-44da-bca7-240e15c3e7de",
+  "2c2e9d19-ef45-49e0-bcaf-0ac36bf7aa26",
+  "6fd6cf5d-3cf3-4a41-8f54-83ee3b7ff800",
+  "7e1cfe73-9f25-47e1-9bcd-692eca40ff09",
+  "2b98c758-07e7-47d1-bd5f-bf47fe7d7774",
+  "ff82f4e9-f417-422d-b18b-426e71028077",
+  "2146486a-5be3-4c55-a82a-fdec1a498a46",
+  "0514d822-d7db-4cd6-ac5c-4923d9f68e83",
+  "e3667cc5-a7a0-4c1d-a911-f21cf9bc01cb",
+  "24555009-8729-47b1-99d3-b22ab222d576",
+  "c231c0cc-3dd0-4370-a2ca-7c59b5b4f544",
+  "a52f3184-798a-46e0-9e48-9b36c56239b3",
+  "ad37f1e0-3bb8-43bb-a927-569316289d6d",
+  "ecc86857-2127-4127-9d51-b2fcda3d1ed6",
+  "85593d91-a22b-4303-9f98-e3e5de9c2eb6",
+  "b09015c1-ac29-4e31-b30e-dfe93f691997",
+  "83609ded-b13d-4714-a63d-c97c170c9563",
+  "b4fc9a8e-81a0-4d54-9213-3f480b26c2f1",
+  "6c56817f-c2ac-49b6-98a2-90ff4120dd6a",
+  "5593df80-fa1e-47bf-bbb5-c37964b6c772",
+  "986f840b-a0fe-4468-963b-5caaede244d9",
+  "0144fe5a-d4bf-4c9a-af48-e0c40de78d92",
+  "2e048c0b-a021-4801-99cc-36e33516aeca",
+  "37a44dc5-495b-4f75-b976-d8823152cb4e",
+  "5670bf0c-2280-4d4f-bd52-dc1ef5434855",
+  "79eefa14-7456-4f7b-8fd3-fa5db6c91e20",
+  "783786db-3731-48a2-90b6-e3035267e817",
+  "ce542b2f-5162-4001-bd6d-9860003a4bd0",
+  "9422e193-8b6b-442d-bea1-6abcb7679ac6",
+  "4bdd04c6-11a1-44b7-9b8b-c42db0c69a85",
+  "b176b5a9-3d80-443d-bf05-da718100a413",
+  "6154ff36-5b83-4d5a-871d-a0ff940ac765",
+  "a5798491-db75-417d-af4e-8485905ded19",
+  "7e655a89-e0cf-4c70-9f5d-2f0e3daa6412",
+  "9488c73c-f90f-43e9-bcff-4dfc9d6f40ab",
+  "a44108aa-344a-47b0-8fed-b15066ea7cf8",
+  "19f27499-6866-4bbc-bbbd-2fffe9c12a58",
+  "e7a5017a-e188-449d-8f4a-01453199e2a7",
+  "840b341c-f62b-425e-9086-48b01bd663ab",
+  "40ea7e89-a499-425c-9ce3-ef65229afe97",
+  "1cc9ab5a-f00c-4d85-b17b-b73f8ca3451a",
+  "331f5962-8574-4612-8b8a-27b061fc5315",
+  "028326e1-2d60-414d-be02-420fd7a8ad0f",
+  "38205162-95fb-4ce9-b54e-67db90907351",
+  "6a063bfb-f26b-4f90-82d7-7cd828724436",
+  "2d319301-0de2-4aea-a532-de37cb74083a",
+  "12ced8b7-16be-4f9a-acab-2ad691b84416",
+  "237f8652-83d9-49b6-94cb-af3d63b91b9c",
+  "4ef0597c-137a-4d5c-851c-f9f43d4cfd0c",
+  "d91aca5d-3272-4d64-ada8-fbcbaa3c0a26",
+  "f083ddac-9e95-4e0a-abd1-3579cd45fbc0",
+  "1dc54bf4-c3a9-48a7-85d7-67bc4bd4d8ba",
+  "5096ca8b-f009-4218-bfeb-14bcb01d2488",
+  "42e6f04c-d666-480e-b910-9223a44856f2",
+  "1765c0dd-8117-42ea-871e-2e9780517a0e",
+  "93008a51-e875-4260-af89-34cce6011c86",
+  "1c90a6bf-2231-47fb-9461-4ff43fe99547",
+  "eed73c98-6b3c-42c8-8954-496287932f7c",
+  "8f1e8ec0-512d-46ea-8004-36545962620d",
+  "26ad2797-23da-44dc-84a4-d3c8d3f9c0bd"
+ ],
+ "drop": [
+  {
+   "id": "4c054b8d-9bcd-4fab-96dd-ed9f26f18c48",
+   "why": "tone",
+   "note": "Broken text: the correct answer is cut off to «Я, and the rest of the title ended up at the end of the explanation",
+   "pass": 1
+  },
+  {
+   "id": "efb746ee-9b97-40b6-907f-7b7ec5e89499",
+   "why": "spoiler",
+   "note": "The source_excerpt says it was not verified. Wikipedia mentions camouflage in rocks and mud but not cake decorating. The explanation (Katniss almost stepping on him) also describes first-book arena events and implies his survival there.",
+   "pass": 2
+  },
+  {
+   "id": "70559261-c4b7-4fd0-b45f-bb4fe792485d",
+   "why": "verify_drop",
+   "note": "Saverio is Indonesian, but the page only says he designed a wedding dress Lawrence wore in publicity. It does not support that he dressed Katniss in the film or the Summerville claim.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "4f8dd9b6-4df7-4981-b6b3-672223619501",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/The_Hunger_Games",
+   "why": "The fact is correct: tributes are aged 12 to 18, and Wikipedia confirms the age range. The current source is a weak AI-summary site, so I replaced it with Wikipedia. I did not verify the entry-count detail in the explanation against Wikipedia."
+  },
+  {
+   "id": "4f8dd9b6-4df7-4981-b6b3-672223619501",
+   "field": "source_excerpt",
+   "new": "one boy and one girl from each of the twelve remaining districts, between the ages of 12 and 18, are selected by lottery",
+   "why": "The fact is correct: tributes are aged 12 to 18, and Wikipedia confirms the age range. The current source is a weak AI-summary site, so I replaced it with Wikipedia. I did not verify the entry-count detail in the explanation against Wikipedia."
+  },
+  {
+   "id": "b3f8add5-5892-4011-a684-1e54fbbaf7f3",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/The_Hunger_Games",
+   "why": "Wikipedia confirms District 12 is 'located in Appalachia'. The source is a fan wiki, so I replaced it with Wikipedia. 'Аппалачі' is the Ukrainian form used on uk.wikipedia."
+  },
+  {
+   "id": "b3f8add5-5892-4011-a684-1e54fbbaf7f3",
+   "field": "source_excerpt",
+   "new": "District 12 ... located in Appalachia",
+   "why": "Wikipedia confirms District 12 is 'located in Appalachia'. The source is a fan wiki, so I replaced it with Wikipedia. 'Аппалачі' is the Ukrainian form used on uk.wikipedia."
+  },
+  {
+   "id": "3f125014-c95a-4398-9f87-cd6233d03c18",
+   "field": "explanation",
+   "new": "Сьомий дистрикт живе лісом: там рубають дерева і роблять папір.",
+   "why": "District 7 supplies lumber and paper, which is correct. The explanation claims tributes are often dressed as trees on the parade. I could not verify that as a regular feature, so I removed it."
+  },
+  {
+   "id": "574f5044-7dba-4f1c-807e-7614bb893561",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Katniss_Everdeen",
+   "why": "Katniss is named after Sagittaria, whose Ukrainian name is стрілолист. The source URL has the odd domain en.wikipedia.com, so I corrected it to en.wikipedia.org. The explanation says Sagittaria means 'стрілець', but it derives from sagitta, 'стріла' (arrow)."
+  },
+  {
+   "id": "574f5044-7dba-4f1c-807e-7614bb893561",
+   "field": "explanation",
+   "new": "Латинська назва Sagittaria походить від слова sagitta, «стріла»: листки рослини схожі на вістря стріли. Батько казав Кітнісс, що поки вона може знайти саму себе, голодувати їй не доведеться, адже бульби цієї рослини їстівні.",
+   "why": "Katniss is named after Sagittaria, whose Ukrainian name is стрілолист. The source URL has the odd domain en.wikipedia.com, so I corrected it to en.wikipedia.org. The explanation says Sagittaria means 'стрілець', but it derives from sagitta, 'стріла' (arrow)."
+  },
+  {
+   "id": "b4fc9a8e-81a0-4d54-9213-3f480b26c2f1",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Primrose_Everdeen",
+   "why": "Wikipedia says 'Prim is a skilled healer, a pupil of her mother.' The current source hints at a later plot point, so I replaced it with Wikipedia."
+  },
+  {
+   "id": "b4fc9a8e-81a0-4d54-9213-3f480b26c2f1",
+   "field": "source_excerpt",
+   "new": "Prim is a skilled healer, a pupil of her mother.",
+   "why": "Wikipedia says 'Prim is a skilled healer, a pupil of her mother.' The current source hints at a later plot point, so I replaced it with Wikipedia."
+  },
+  {
+   "id": "6c56817f-c2ac-49b6-98a2-90ff4120dd6a",
+   "field": "source_url",
+   "new": "https://americanliterature.com/author/suzanne-collins/book/the-hunger-games/part-one-chapter-5",
+   "why": "Chapter 5 of the book has Cinna say it is his first year in the Games. The fandom source returned an error (HTTP 402), so I replaced it with the book text."
+  },
+  {
+   "id": "6c56817f-c2ac-49b6-98a2-90ff4120dd6a",
+   "field": "source_excerpt",
+   "new": "Cinna appears with a little gold eyeliner and says this is his first year in the Games.",
+   "why": "Chapter 5 of the book has Cinna say it is his first year in the Games. The fandom source returned an error (HTTP 402), so I replaced it with the book text."
+  },
+  {
+   "id": "5593df80-fa1e-47bf-bbb5-c37964b6c772",
+   "field": "source_url",
+   "new": "https://americanliterature.com/author/suzanne-collins/book/the-hunger-games/part-one-chapter-5",
+   "why": "Chapter 5 of the book describes Cinna's only adornment as a touch of gold eyeliner. The blog source is weak, so I replaced it with the book text."
+  },
+  {
+   "id": "5593df80-fa1e-47bf-bbb5-c37964b6c772",
+   "field": "source_excerpt",
+   "new": "Cinna wears plain black clothes and only a touch of gold eyeliner.",
+   "why": "Chapter 5 of the book describes Cinna's only adornment as a touch of gold eyeliner. The blog source is weak, so I replaced it with the book text."
+  },
+  {
+   "id": "37a44dc5-495b-4f75-b976-d8823152cb4e",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/The_Ballad_of_Songbirds_%26_Snakes",
+   "why": "Fact correct (10th Games, 64 years before, Snow 18). Source URL uses odd wikipedia.com host; use canonical en.wikipedia.org."
+  },
+  {
+   "id": "b176b5a9-3d80-443d-bf05-da718100a413",
+   "field": "explanation",
+   "new": "«Смертельні реліквії» вийшли двома частинами в 2010 і 2011 роках. Згодом так само вчинили «Сутінки» і «Голодні ігри».",
+   "why": "Answer Harry Potter is right, but the explanation wrongly says Divergent also split its last book; Allegiant Part 2 was cancelled and never released."
+  },
+  {
+   "id": "a44108aa-344a-47b0-8fed-b15066ea7cf8",
+   "field": "alternative_answers",
+   "new": [
+    "Ідеальний голос 2",
+    "Pitch Perfect 2"
+   ],
+   "why": "Banks directed Pitch Perfect 2 (debut, highest-grossing musical comedy then). Alternatives wrongly accept the first film; source URL malformed."
+  },
+  {
+   "id": "a44108aa-344a-47b0-8fed-b15066ea7cf8",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Pitch_Perfect_2",
+   "why": "Banks directed Pitch Perfect 2 (debut, highest-grossing musical comedy then). Alternatives wrongly accept the first film; source URL malformed."
+  },
+  {
+   "id": "331f5962-8574-4612-8b8a-27b061fc5315",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Khatuna_Lorig",
+   "why": "Lorig was born in Tbilisi and competed in five Olympics; the source URL is malformed."
+  },
+  {
+   "id": "6a063bfb-f26b-4f90-82d7-7cd828724436",
+   "field": "explanation",
+   "new": "Дінклейдж зіграв Тиріона Ланністера, і за цю роль отримав чотири премії «Еммі».",
+   "why": "Casting is correct (Casca Highbottom, dean). The word 'рекордні' in the explanation is unverified, so the explanation is trimmed. Dinklage won four Emmys for Game of Thrones."
+  },
+  {
+   "id": "4ef0597c-137a-4d5c-851c-f9f43d4cfd0c",
+   "field": "alternative_answers",
+   "new": [
+    "Геймітч Абернеті",
+    "Абернеті",
+    "Геймітч Абернаті",
+    "Абернаті"
+   ],
+   "why": "Fact and premise are right (16-year-old Haymitch, 50th Games, reaping on his birthday); this is the official synopsis, not a spoiler. Ukrainian media use the spelling «Абернаті», so it is added as an accepted answer."
+  },
+  {
+   "id": "f083ddac-9e95-4e0a-abd1-3579cd45fbc0",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Sunrise_on_the_Reaping",
+   "why": "The premise is public: the 50th Games is the Second Quarter Quell, and each district sends four tributes instead of two, which gives 48 across 12 districts. The original source is an 'ending explained' article, so the source is swapped for Wikipedia."
+  },
+  {
+   "id": "f083ddac-9e95-4e0a-abd1-3579cd45fbc0",
+   "field": "source_excerpt",
+   "new": "For the 50th Games, the Second Quarter Quell, all districts must provide four tributes instead of the typical two.",
+   "why": "The premise is public: the 50th Games is the Second Quarter Quell, and each district sends four tributes instead of two, which gives 48 across 12 districts. The original source is an 'ending explained' article, so the source is swapped for Wikipedia."
+  },
+  {
+   "id": "5096ca8b-f009-4218-bfeb-14bcb01d2488",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Billy_Porter",
+   "why": "Porter is in the cast and wore a tuxedo jacket with a velvet gown by Christian Siriano at the 2019 Oscars. The original source (Playbill) does not support the Oscars fact, so the source is changed to Wikipedia."
+  },
+  {
+   "id": "5096ca8b-f009-4218-bfeb-14bcb01d2488",
+   "field": "source_excerpt",
+   "new": "At the 91st Academy Awards, Porter wore a fitted tuxedo jacket and a velvet gown by Christian Siriano.",
+   "why": "Porter is in the cast and wore a tuxedo jacket with a velvet gown by Christian Siriano at the 2019 Oscars. The original source (Playbill) does not support the Oscars fact, so the source is changed to Wikipedia."
+  },
+  {
+   "id": "eed73c98-6b3c-42c8-8954-496287932f7c",
+   "field": "source_url",
+   "new": "https://www.gradesaver.com/catching-fire/study-guide/summary-part-1-the-spark-chapters-4-6",
+   "why": "The scene is real: at a Capitol party in Catching Fire guests drink an emetic to vomit and keep eating. The listed Wikipedia source does not describe it and the excerpt says it was not checked. A better source and a real excerpt are needed."
+  },
+  {
+   "id": "eed73c98-6b3c-42c8-8954-496287932f7c",
+   "field": "source_excerpt",
+   "new": "a clear liquid that will make them throw up so they can continue eating",
+   "why": "The scene is real: at a Capitol party in Catching Fire guests drink an emetic to vomit and keep eating. The listed Wikipedia source does not describe it and the excerpt says it was not checked. A better source and a real excerpt are needed."
+  },
+  {
+   "id": "8f1e8ec0-512d-46ea-8004-36545962620d",
+   "field": "explanation",
+   "new": "Син пекаря Піта впізнає дистрикт за хлібом. Морський Дистрикт 4 пече хліб у формі риби й підфарбовує його водоростями.",
+   "why": "The fish-shaped bread tinted green with seaweed from District 4 is right. The explanation's claim about District 11 crescent rolls with nuts is not verified, so remove it."
+  },
+  {
+   "id": "26ad2797-23da-44dc-84a4-d3c8d3f9c0bd",
+   "field": "explanation",
+   "new": "Потяг мчить зі швидкістю 250 миль на годину, тобто близько 400 км/год. Для трибутів це перша подорож у розкішному швидкісному потязі.",
+   "why": "The train speed of 250 mph (about 400 km/h) is supported. The explanation claims that the trip takes less than a day, and the cited page does not support that. It also claims the train is faster than ordinary high-speed trains, which is shaky because maglevs reach about 430 km/h. Simplify the explanation."
+  }
+ ]
+}

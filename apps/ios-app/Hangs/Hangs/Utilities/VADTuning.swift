@@ -13,8 +13,12 @@
 //  target iOS 26+ device in real cabin noise at the 77.15 [HUMAN] gate (accent /
 //  cabin-noise / BT). Do not treat any number here as load-bearing until then.
 //
-//  NO pre-roll / prefix-padding lives here: START is the button/timer (P1), so
-//  there is no need to capture audio before the mic opens. Since #185 track A
+//  NO pre-roll / prefix-padding lives here (#263.9 re-decided it): the mic
+//  engine already runs under the "Answer." prompt, so kept audio starts the
+//  moment the route-tail guard ends. Audio from before that point can only be
+//  vouched for by the guard itself (reported output latency + 150 ms margin),
+//  so a pre-roll would eat exactly the margin that keeps the prompt's tail out
+//  of the answer (TF drive 2026-11-23: "…skús to znova." under it). Since #185 track A
 //  the on-device speech signal is `EnergyVAD` (a band-limited level detector):
 //  Apple's SpeechDetector reports no speech results at all (see
 //  `commandGateSensitivity`).
@@ -87,6 +91,19 @@ nonisolated enum VADTuning {
     /// does not become "the noise").
     static let noiseCalibrationSecs: TimeInterval = 0.3
 
+    /// #263.9: the go-tone now plays when the recording starts keeping audio,
+    /// so it lands in the answer. Its first `goToneLeadSecs` of audio are
+    /// kept but never judged as speech: the 140 ms tone, the route's output
+    /// latency before it sounds, and a margin. A word begun under it is still
+    /// heard once the lead ends; the floor is carried in from before the
+    /// prompt, so nothing has to be calibrated after it.
+    static let goToneSecs: TimeInterval = 0.14
+    static let goToneMarginSecs: TimeInterval = 0.05
+
+    static func goToneLeadSecs(outputLatency: TimeInterval) -> TimeInterval {
+        goToneSecs + max(0, outputLatency) + goToneMarginSecs
+    }
+
     /// Speech starts when the level stays this far above the noise floor for
     /// `speechOnsetHoldSecs`, and ends when it drops below `speechReleaseMarginDb`
     /// (hysteresis, so one soft syllable does not split an answer).
@@ -108,6 +125,22 @@ nonisolated enum VADTuning {
     static let noiseFloorFallSecs: TimeInterval = 0.1
     static let noiseFloorRiseSecs: TimeInterval = 2.0
 
+    /// #260 (tester feedback 2026-12-13): noise that rose after the
+    /// calibration kept speech "on" until the cap. During speech, a level that
+    /// stays within `steadyNoiseBandDb` for `steadyNoiseSecs`, at least
+    /// `steadyNoiseBelowPeakDb` under the utterance's loudest buffer, is noise:
+    /// speech ends there and the floor moves up to it.
+    /// Band: under the 4 dB release margin, so the re-anchored noise never
+    /// reads as "maybe speech"; a voice swings ~10 dB per syllable.
+    static let steadyNoiseBandDb: Float = 3
+    /// Longer than a held vowel inside a word, short enough that the answer
+    /// still ends ~1 s after the last word (the silence is dated from the
+    /// start of the steady stretch).
+    static let steadyNoiseSecs: TimeInterval = 0.3
+    /// A held vowel sits within a few dB of the utterance's peak; a steady
+    /// level this far under it is the noise, not the voice.
+    static let steadyNoiseBelowPeakDb: Float = 6
+
     /// Time the level may spend above the release margin without becoming
     /// speech before the detector admits "maybe someone is talking". Past it,
     /// the 5 s no-speech window may no longer end the recording (#185: an
@@ -119,27 +152,13 @@ nonisolated enum VADTuning {
     /// a stalled engine is not "silence".
     static let levelStaleAfterSecs: TimeInterval = 0.5
 
-    // MARK: - ElevenLabs Scribe v2 Realtime streaming VAD
+    // MARK: - Neural VAD (SileroVAD + NeuralVADGate, #204 track 204.3)
 
-    /// Silence (seconds) after which ElevenLabs commits the streaming transcript.
-    /// Source of truth for the value `Config.elevenLabsVadSilenceThresholdSecs`
-    /// forwards for back-compat.
-    static let elevenLabsVadSilenceThresholdSecs: Double = 1.5
-
-    /// Minimum speech (ms) ElevenLabs should see before treating audio as an
-    /// utterance — the streaming-side twin of `minSpeechDurationSecs`, rejecting
-    /// blips server-side.
-    static let elevenLabsMinSpeechDurationMs: Int = 300
-
-    /// Minimum silence (ms) ElevenLabs should require before a commit — the
-    /// streaming-side twin of the hangover.
-    ///
-    /// NOTE: `min_speech_duration_ms` / `min_silence_duration_ms` are sent as
-    /// query params on a best-effort basis; their exact names + acceptance are
-    /// confirmed on-device at 77.15. The streaming path already falls back to
-    /// Whisper batch on any WebSocket setup failure, so an unrecognised param
-    /// cannot strand the hot path.
-    static let elevenLabsMinSilenceDurationMs: Int = 1500
+    /// Speech starts when a 32 ms window scores at least this probability and
+    /// ends when one drops below the release — Silero's own defaults
+    /// (`VADIterator`: threshold 0.5, neg_threshold = threshold − 0.15).
+    static let neuralSpeechOnsetProbability: Float = 0.5
+    static let neuralSpeechReleaseProbability: Float = 0.35
 }
 
 /// Pure STOP-on-silence decision, factored OUT of

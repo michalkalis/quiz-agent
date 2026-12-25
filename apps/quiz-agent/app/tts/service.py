@@ -9,14 +9,24 @@ import asyncio
 import io
 import logging
 import random
+from dataclasses import dataclass
 from typing import Optional
+
+import sentry_sdk
 
 from ..config import get_settings
 from .cache import TTSCache
-from .providers import TTSProvider, build_provider
-from .voices import STATIC_FEEDBACK
+from .remote_cache import R2AudioStore
+from .providers import PRIMARY_TTS_TIMEOUT_S, TTSProvider, build_provider, is_cyrillic
+from .voices import STATIC_FEEDBACK, SpeechStyle, cache_voice, speech_style
 
 logger = logging.getLogger(__name__)
+
+# #207.20 cross-machine single-flight: the synthesizing machine holds a lease
+# this long; the other polls R2 for its upload, then synthesizes itself.
+TTS_LEASE_TTL_S = 30.0
+TTS_SHARED_WAIT_S = 10.0
+TTS_SHARED_POLL_S = 0.5
 
 # Target peak level after volume boost (in dBFS)
 # 0 dBFS = maximum digital level. We target -0.5 to leave tiny headroom.
@@ -27,6 +37,24 @@ TARGET_PEAK_DBFS = -0.5
 # but increases perceived loudness significantly for speech.
 # +3dB on top of normalization ≈ 2x louder than old +6dB flat boost
 POST_NORMALIZE_BOOST_DB = 3.0
+
+
+# One loud report per process: a broken audio stack fails every clip, and a
+# warning per clip went unseen for 10 days (#263 — beta feedback 2026-12-14).
+_boost_failure_reported = False
+
+
+def _report_boost_failure(error: Exception) -> None:
+    global _boost_failure_reported
+    if _boost_failure_reported:
+        return
+    _boost_failure_reported = True
+    message = (
+        "TTS volume boost is broken, speech is served UNBOOSTED (quiet) until "
+        f"fixed: {type(error).__name__}: {error}"
+    )
+    logger.error(message)
+    sentry_sdk.capture_message(message, level="error")
 
 
 def boost_volume(
@@ -68,7 +96,8 @@ def boost_volume(
         return buffer.getvalue()
 
     except Exception as e:
-        logger.warning(f"Volume boost failed (returning original): {e}")
+        # Speech must still play, so serve the original, but never silently.
+        _report_boost_failure(e)
         return audio_data
 
 
@@ -90,7 +119,61 @@ def _resolve_provider(
     """
     if name is None or not name.strip() or name.strip().lower() == "none":
         return None
-    return build_provider(name, model=_model_for(name, settings), voice=voice)
+    return build_provider(
+        name,
+        model=_model_for(name, settings),
+        voice=voice,
+        cyrillic_model=settings.elevenlabs_tts_model_cyrillic,
+    )
+
+
+def _style_model(provider: TTSProvider, style: SpeechStyle) -> Optional[str]:
+    """The model that reads a styled language: the style's model is an
+    ElevenLabs one, the OpenAI backup keeps its own."""
+    if provider.name == "elevenlabs" and style.model:
+        return style.model
+    return getattr(provider, "model", None)
+
+
+def primary_cache_voice(
+    voice: str, language: Optional[str], settings=None, text: str = ""
+) -> str:
+    """Cache-key voice of an ElevenLabs primary clip in ``language``, without
+    building a service: lets read-only tools (social-studio's
+    fetch_question.py) find the clip the app plays. Must match
+    ``TTSService._cache_voice`` for the primary; Cyrillic ``text`` (#231)
+    keys by what is sent, so it needs the text."""
+    settings = settings or get_settings()
+    style = speech_style(language, settings.tts_language_styles)
+    if style and style.voice:
+        voice = style.voice
+    if text and is_cyrillic(text):
+        provider = build_provider(
+            "elevenlabs",
+            model=settings.elevenlabs_tts_model,
+            cyrillic_model=settings.elevenlabs_tts_model_cyrillic,
+        )
+        return TTSService._cache_voice(provider, voice, style, text)
+    if style is None:
+        return voice
+    return cache_voice(voice, style.model or settings.elevenlabs_tts_model, style)
+
+
+class TTSBudgetExceeded(Exception):
+    """Billed primary is over budget and there is no fallback provider."""
+
+
+@dataclass
+class TTSBilling:
+    """Per-request budget gate (#193.13), shared between route and service.
+
+    The route sets ``allow_primary`` from the caller's daily budget; the service
+    records in ``billed_chars`` what the metered primary was actually asked to
+    speak (cache hits and fallback audio stay 0), so only real spend is counted.
+    """
+
+    allow_primary: bool = True
+    billed_chars: int = 0
 
 
 class TTSService:
@@ -117,7 +200,7 @@ class TTSService:
         fallback_provider: Optional[TTSProvider] = None,
         cache_dir: Optional[str] = None,
         max_concurrent: int = 20,
-        max_cache_mb: int = 100,
+        max_cache_mb: Optional[int] = None,
     ):
         """Initialize TTS service.
 
@@ -127,7 +210,7 @@ class TTSService:
                 `TTS_FALLBACK_PROVIDER` (openai). Set to "none" to disable.
             cache_dir: Directory for audio cache; defaults to `TTS_CACHE_DIR`
             max_concurrent: Max concurrent TTS API requests
-            max_cache_mb: Max cache size in megabytes
+            max_cache_mb: Max cache size in megabytes; defaults to `TTS_CACHE_MAX_MB`
         """
         settings = get_settings()
         self.provider = provider or _resolve_provider(
@@ -152,12 +235,22 @@ class TTSService:
                 settings,
             )
 
+        # Per-language model/speed (`TTS_LANGUAGE_STYLES`, founder 2026-11-18).
+        self.styles = dict(settings.tts_language_styles or {})
+
         # Static feedback is namespaced by provider so flipping `TTS_PROVIDER`
-        # cannot serve yesterday's voice out of a warm cache.
+        # cannot serve yesterday's voice out of a warm cache. The phrases are
+        # English, so the English style joins the namespace: a new speed
+        # records them anew (at startup) instead of replaying the old reading.
+        namespace = self.provider.name
+        en_style = self.style_for("en")
+        if en_style is not None:
+            namespace = self._cache_voice(self.provider, namespace, en_style)
+            namespace = namespace.replace(":", "-")
         self.cache = TTSCache(
             cache_dir=cache_dir or settings.tts_cache_dir,
-            max_size_mb=max_cache_mb,
-            provider=self.provider.name,
+            max_size_mb=max_cache_mb or settings.tts_cache_max_mb,
+            provider=namespace,
         )
         self._semaphore = asyncio.Semaphore(max_concurrent)
         # Single-flight: identical (text, voice) requests in flight share one
@@ -165,6 +258,15 @@ class TTSService:
         # within ~100 ms of each other on every first question (prod logs
         # 2026-09-13), both missed the cache and both paid the provider.
         self._in_flight: dict[tuple[str, str], "asyncio.Task[bytes]"] = {}
+        # #207.13: service-wide ElevenLabs daily budget (wired in main.py).
+        # Past it, new speech uses the fallback voice; None = no budget.
+        self.primary_budget = None
+        # #207.20: the disk cache is a per-machine L1; R2 is the durable L2
+        # every machine shares (None without its env: dev/tests). ``leases``
+        # (wired in main.py) makes single-flight work across machines too.
+        self.remote: Optional[R2AudioStore] = R2AudioStore.from_env()
+        self.leases = None
+        self.primary_timeout_cyrillic_s = settings.tts_primary_timeout_cyrillic_s
 
         logger.info(
             "TTS provider: %s (fallback: %s)",
@@ -173,7 +275,12 @@ class TTSService:
         )
 
     async def synthesize(
-        self, text: str, voice: Optional[str] = None, use_cache: bool = True
+        self,
+        text: str,
+        voice: Optional[str] = None,
+        use_cache: bool = True,
+        billing: Optional[TTSBilling] = None,
+        language: Optional[str] = None,
     ) -> bytes:
         """Synthesize text to speech with caching, failing over to the backup.
 
@@ -184,6 +291,8 @@ class TTSService:
             text: Text to synthesize (any language)
             voice: Voice id/name (default: the active provider's default)
             use_cache: Whether to use cache (default: True)
+            language: Quiz language; picks its style (model, speed) when one is
+                configured. None = the voice as before styles.
 
         Returns:
             Audio bytes in MP3 format
@@ -196,21 +305,82 @@ class TTSService:
         if not text.strip():
             raise ValueError("Text cannot be empty")
 
-        primary_voice = voice or self.provider.default_voice
-        if not use_cache:
-            return await self._synthesize_failover(text, primary_voice, use_cache)
+        style = self.style_for(language)
+        primary_voice = voice or self._primary_voice(style)
+        if self._primary_paused():
+            # Same path as a user over their own budget: cached primary audio
+            # is still free to serve, anything new goes to the fallback.
+            billing = billing or TTSBilling()
+            billing.allow_primary = False
+        # A budget-blocked caller must not share a single-flight task with
+        # (or seed one for) callers who are allowed the primary voice.
+        if not use_cache or (billing and not billing.allow_primary):
+            return await self._synthesize_failover(
+                text, primary_voice, use_cache, billing, style
+            )
 
-        key = (text, primary_voice)
+        key = (text, self._cache_voice(self.provider, primary_voice, style, text))
         task = self._in_flight.get(key)
         if task is None:
             task = asyncio.create_task(
-                self._synthesize_failover(text, primary_voice, use_cache)
+                self._synthesize_failover(
+                    text, primary_voice, use_cache, billing, style
+                )
             )
             self._in_flight[key] = task
             task.add_done_callback(self._forget_in_flight(key))
         # Shielded: a caller that goes away (client disconnect) must not cancel
         # the shared synthesis under the other waiters — or the cache warm-up.
         return await asyncio.shield(task)
+
+    def style_for(self, language: Optional[str]) -> Optional[SpeechStyle]:
+        return speech_style(language, self.styles)
+
+    def _primary_voice(self, style: Optional[SpeechStyle]) -> str:
+        """The language's own voice (an ElevenLabs id), else the default."""
+        if style and style.voice and self.provider.name == "elevenlabs":
+            return style.voice
+        return self.provider.default_voice
+
+    @staticmethod
+    def _cache_voice(
+        provider: TTSProvider,
+        voice: str,
+        style: Optional[SpeechStyle],
+        text: str = "",
+    ) -> str:
+        """Voice part of the cache key for ``provider`` reading in ``style``.
+        Cyrillic text on ElevenLabs keys by the model and settings it sends
+        (#231); Latin keys are exactly as before."""
+        variant = getattr(provider, "cache_variant", None)
+        tag = variant(text, style) if variant and text else None
+        if tag:
+            return f"{voice}|{tag}"
+        if style is None:
+            return voice
+        return cache_voice(voice, _style_model(provider, style), style)
+
+    def remote_key_for(
+        self, text: str, language: Optional[str], voice: Optional[str] = None
+    ) -> str:
+        """R2 key of the primary voice's clip of ``text`` in ``language``."""
+        style = self.style_for(language)
+        voice = voice or self._primary_voice(style)
+        return self._remote_key(
+            text, self._cache_voice(self.provider, voice, style, text)
+        )
+
+    def _primary_paused(self) -> bool:
+        """The service spent today's ElevenLabs budget (#207.13). Never pauses
+        without a fallback: a question must not go silent over a budget. Never
+        waits on the budget's meter either (#240): the last verdict stands
+        while a stale one refreshes in the background."""
+        return (
+            self.primary_budget is not None
+            and self.fallback is not None
+            and self.provider.name == "elevenlabs"
+            and self.primary_budget.exhausted_now()
+        )
 
     def _forget_in_flight(self, key: tuple[str, str]):
         def _done(task: "asyncio.Task[bytes]") -> None:
@@ -220,13 +390,50 @@ class TTSService:
         return _done
 
     async def _synthesize_failover(
-        self, text: str, primary_voice: str, use_cache: bool
+        self,
+        text: str,
+        primary_voice: str,
+        use_cache: bool,
+        billing: Optional[TTSBilling] = None,
+        style: Optional[SpeechStyle] = None,
     ) -> bytes:
         """Primary provider, then the fallback — one synthesis, no coalescing."""
         try:
-            return await self._synthesize_with(
-                self.provider, text, primary_voice, use_cache
+            if billing and not billing.allow_primary:
+                # Over budget: already-cached primary audio is free to serve,
+                # anything that would cost credits goes to the fallback.
+                primary_key = self._cache_voice(
+                    self.provider, primary_voice, style, text
+                )
+                cached = (
+                    await self._cached_audio(text, primary_key) if use_cache else None
+                )
+                if not cached and use_cache and style is not None:
+                    # George at the old speed beats the fallback voice (also
+                    # for Czech until its clips are re-recorded by Josef).
+                    cached = await self._cached_audio(text, self.provider.default_voice)
+                if cached:
+                    return cached
+                if self.fallback is None:
+                    raise TTSBudgetExceeded()
+                raise RuntimeError("daily TTS budget exhausted")
+            primary = self._synthesize_with(
+                self.provider, text, primary_voice, use_cache, billing, style
             )
+            if self.fallback is None:
+                return await primary
+            # #235: a slow primary hands over to the backup instead of
+            # outlasting the app's wait. The cut-off attempt is cancelled, so
+            # it neither bills nor fills the cache; letting it finish in the
+            # background would keep a synthesis slot busy while the backup
+            # needs one, exactly when the primary is struggling.
+            limit = self._primary_timeout(text)
+            try:
+                return await asyncio.wait_for(primary, limit)
+            except TimeoutError:
+                raise RuntimeError(f"no audio within {limit:g} s") from None
+        except TTSBudgetExceeded:
+            raise
         except Exception as primary_error:
             if self.fallback is None:
                 raise RuntimeError(f"TTS synthesis failed: {primary_error}")
@@ -234,15 +441,21 @@ class TTSService:
             # The primary is the metered one (ElevenLabs credits are shared with
             # realtime STT), so a quota wall here must degrade the voice, not
             # silence the question.
+            model_for = getattr(self.provider, "model_for", None)
             logger.warning(
-                "TTS provider %s failed, falling back to %s: %s",
+                "TTS provider %s failed, falling back to %s: %s (model %s)",
                 self.provider.name,
                 self.fallback.name,
                 primary_error,
+                model_for(text, style) if model_for else self.provider.name,
             )
             try:
                 return await self._synthesize_with(
-                    self.fallback, text, self.fallback.default_voice, use_cache
+                    self.fallback,
+                    text,
+                    self.fallback.default_voice,
+                    use_cache,
+                    style=style,
                 )
             except Exception as fallback_error:
                 raise RuntimeError(
@@ -251,31 +464,118 @@ class TTSService:
                     f"({fallback_error})"
                 )
 
+    def _primary_timeout(self, text: str) -> float:
+        """#231: the Cyrillic model is slower, so it gets its own cut-off."""
+        if hasattr(self.provider, "model_for") and is_cyrillic(text):
+            return self.primary_timeout_cyrillic_s
+        return PRIMARY_TTS_TIMEOUT_S
+
     async def _synthesize_with(
-        self, provider: TTSProvider, text: str, voice: str, use_cache: bool
+        self,
+        provider: TTSProvider,
+        text: str,
+        voice: str,
+        use_cache: bool,
+        billing: Optional[TTSBilling] = None,
+        style: Optional[SpeechStyle] = None,
     ) -> bytes:
         """Cache lookup → synthesis → volume boost → cache store, for one backend.
 
         The cache key is (text, voice) and voices never collide across vendors
         (ElevenLabs uses opaque ids, OpenAI uses names like "nova"), so primary
         and fallback audio coexist in one cache without shadowing each other.
+        A styled language adds its model and speed to the voice part.
         """
+        key_voice = self._cache_voice(provider, voice, style, text)
         if use_cache:
-            cached = self.cache.get(text, voice)
+            cached = await self._cached_audio(text, key_voice)
             if cached:
                 return cached
 
-        async with self._semaphore:
-            audio_data = await provider.synthesize(text, voice)
+        lease = await self._claim_synthesis(text, key_voice) if use_cache else None
+        if lease is False:
+            # Another machine is synthesizing this exact audio right now:
+            # wait for its upload instead of paying the provider twice.
+            shared = await self._await_remote(text, key_voice)
+            if shared:
+                return shared
+        try:
+            async with self._semaphore:
+                audio_data = await provider.synthesize(text, voice, style)
+            if billing is not None and provider is self.provider:
+                billing.billed_chars = len(text)
 
-        # Apply volume boost (normalize + extra boost for max loudness)
-        audio_data = boost_volume(audio_data)
+            # Apply volume boost (normalize + extra boost for max loudness)
+            audio_data = boost_volume(audio_data)
 
-        # Cache result (cache the boosted version)
-        if use_cache:
-            self.cache.set(text, voice, audio_data)
+            # Cache result (cache the boosted version)
+            if use_cache:
+                await self._store_audio(text, key_voice, audio_data)
+        finally:
+            if isinstance(lease, tuple):
+                await self._release_synthesis(*lease)
 
         return audio_data
+
+    # ── #207.20: shared L2 in R2 + cross-machine single-flight ────────────
+
+    def _remote_key(self, text: str, voice: str) -> str:
+        return f"questions/{self.cache._hash(text, voice)}.opus"
+
+    def _remote_static_key(self, result: str, variant: int) -> str:
+        return f"static/{self.cache._static_path(result, variant).name}"
+
+    async def _cached_audio(self, text: str, voice: str) -> Optional[bytes]:
+        """L1 disk, else R2 (refilling L1)."""
+        cached = self.cache.get(text, voice)
+        if cached or self.remote is None:
+            return cached
+        remote = await self.remote.get(self._remote_key(text, voice))
+        if remote:
+            self.cache.set(text, voice, remote)
+        return remote
+
+    async def _store_audio(self, text: str, voice: str, audio: bytes) -> None:
+        self.cache.set(text, voice, audio)
+        if self.remote is not None:
+            await self.remote.put(self._remote_key(text, voice), audio)
+
+    async def _claim_synthesis(self, text: str, voice: str):
+        """(name, holder) when this machine may synthesize, False when another
+        machine already is, None when there is nothing to coordinate (no
+        shared store, or the lease table is unreachable: synthesize)."""
+        if self.leases is None or self.remote is None:
+            return None
+        from ..coordination.leases import new_holder
+
+        name = f"tts:{self.cache._hash(text, voice)}"
+        holder = new_holder()
+        try:
+            if await self.leases.try_acquire(name, holder, TTS_LEASE_TTL_S):
+                return (name, holder)
+            return False
+        except Exception as e:  # noqa: BLE001 — coordination is best effort
+            logger.warning("TTS lease unavailable, synthesizing: %s", e)
+            return None
+
+    async def _release_synthesis(self, name: str, holder: str) -> None:
+        try:
+            await self.leases.release(name, holder)
+        except Exception:  # noqa: BLE001 — it expires on its own
+            logger.warning("TTS lease release failed for %s", name)
+
+    async def _await_remote(self, text: str, voice: str) -> Optional[bytes]:
+        """Poll R2 for the other machine's upload; None after the wait, so the
+        worst case is today's duplicate synthesis, never a silent question."""
+        key = self._remote_key(text, voice)
+        deadline = asyncio.get_running_loop().time() + TTS_SHARED_WAIT_S
+        while asyncio.get_running_loop().time() < deadline:
+            await asyncio.sleep(TTS_SHARED_POLL_S)
+            audio = await self.remote.get(key)
+            if audio:
+                self.cache.set(text, voice, audio)
+                return audio
+        return None
 
     async def get_feedback_audio(
         self, result: str, variant: Optional[int] = None
@@ -304,15 +604,24 @@ class TTSService:
         elif variant >= len(phrases):
             variant = 0
 
-        # Get from static cache
-        return self.cache.get_static_feedback(result, variant)
+        return await self._static_audio(result, variant)
+
+    async def _static_audio(self, result: str, variant: int) -> Optional[bytes]:
+        """Static clip from L1, else R2 (refilling L1)."""
+        audio = self.cache.get_static_feedback(result, variant)
+        if audio or self.remote is None:
+            return audio
+        audio = await self.remote.get(self._remote_static_key(result, variant))
+        if audio:
+            self.cache.set_static_feedback(result, variant, audio)
+        return audio
 
     async def pregenerate_static_feedback(self):
         """Pre-generate all static feedback phrases.
 
         Called on server startup to ensure instant feedback playback. Skipped
         for phrases already on disk, so the real cost is paid once per provider
-        per cache volume: ~250 ElevenLabs credits (1 credit/char) or ~$0.005 on
+        per cache volume: ~50 ElevenLabs credits (~240 chars at 0.2 credit/char on v4 Turbo) or ~$0.005 on
         OpenAI. Note that an ephemeral cache dir turns "once" into "every
         deploy" — see `TTS_CACHE_DIR`.
 
@@ -330,7 +639,7 @@ class TTSService:
         for result, phrases in STATIC_FEEDBACK.items():
             for i, phrase in enumerate(phrases):
                 # Check if already exists
-                existing = self.cache.get_static_feedback(result, i)
+                existing = await self._static_audio(result, i)
                 if existing:
                     total_skipped += 1
                     continue
@@ -340,10 +649,15 @@ class TTSService:
                     audio_data = await self.synthesize(
                         text=phrase,
                         use_cache=False,  # Don't cache in LRU, goes to static
+                        language="en",
                     )
 
-                    # Store in static cache
+                    # Store in static cache (+ the shared R2 copy, #207.20)
                     self.cache.set_static_feedback(result, i, audio_data)
+                    if self.remote is not None:
+                        await self.remote.put(
+                            self._remote_static_key(result, i), audio_data
+                        )
                     total_generated += 1
 
                     logger.debug('Generated: %s variant %d - "%s"', result, i, phrase)
@@ -386,7 +700,10 @@ class TTSService:
         self.cache._save_metadata()
 
     async def synthesize_question(
-        self, question_text: str, voice: Optional[str] = None
+        self,
+        question_text: str,
+        voice: Optional[str] = None,
+        language: Optional[str] = None,
     ) -> bytes:
         """Synthesize quiz question with caching.
 
@@ -394,9 +711,12 @@ class TTSService:
 
         Args:
             question_text: Question text (any language)
-            voice: Voice name (default: "nova")
+            voice: Voice name (default: the active provider's default)
+            language: Quiz language (picks its speech style)
 
         Returns:
             Audio bytes in MP3 format
         """
-        return await self.synthesize(text=question_text, voice=voice, use_cache=True)
+        return await self.synthesize(
+            text=question_text, voice=voice, use_cache=True, language=language
+        )

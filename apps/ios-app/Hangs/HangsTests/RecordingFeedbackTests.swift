@@ -4,7 +4,7 @@
 //
 //  #185 track F (car test 2026-09-23, finding 4b; founder pick F2 "Lišta
 //  dýcha"): while the driver answers, the question screen's listen bar must say
-//  which phase the recording is in — "Listening…" → "Capturing…" →
+//  which phase the recording is in — "Listening…" → "Hearing you…" →
 //  "Processing…" — and glow with the live mic level, and a gentle tone must mark
 //  the moment speech is first heard. In the car nothing on screen said whether
 //  the mic heard anything at all, so the driver could not tell a deaf detector
@@ -38,7 +38,7 @@ struct ListenBarRecordingStatusTests {
             #expect(throws: Never.self) { try tree.find(text: "Listening…") }
             #expect(throws: Never.self) { try tree.find(text: "Say your answer") }
             #expect(throws: (any Error).self, "no speech was heard yet") {
-                try tree.find(text: "Capturing…")
+                try tree.find(text: "Hearing you…")
             }
         }
     }
@@ -46,10 +46,10 @@ struct ListenBarRecordingStatusTests {
     /// WHY: the car finding — the driver could not tell whether the mic heard
     /// him. Once speech is detected the bar must SAY so, and say how it ends,
     /// so nobody keeps talking to fill a silence the app is waiting for.
-    @Test("speech heard: \"Capturing…\" and how the recording will end")
+    @Test("speech heard: \"Hearing you…\" and how the recording will end")
     func capturing() async throws {
         try await host(ListenBar(mode: .answer(.mcq), speechHeard: true)) { tree in
-            #expect(throws: Never.self) { try tree.find(text: "Capturing…") }
+            #expect(throws: Never.self) { try tree.find(text: "Hearing you…") }
             #expect(throws: Never.self) { try tree.find(text: "I'll stop when you go quiet") }
             #expect(throws: (any Error).self, "the status must move on, not stack") {
                 try tree.find(text: "Listening…")
@@ -93,23 +93,28 @@ struct ListenBarRecordingStatusTests {
     @Test("a stale speech flag cannot make the in-flight bar claim it is capturing")
     func speechFlagIgnoredOutsideAnswerMode() async throws {
         try await host(ListenBar(mode: .evaluating, speechHeard: true)) { tree in
-            #expect(throws: (any Error).self) { try tree.find(text: "Capturing…") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Hearing you…") }
         }
     }
 
-    /// WHY: F2's large status lives only where the recording is — the command
-    /// states keep their chips layout, and the SE-class slim bar has no room
-    /// for two lines. The taller bar is the price the MCQ grid pays only while
-    /// an answer is in flight, so it must stay limited to those states.
-    @Test("the 58pt status layout is used only by the answer and in-flight states")
+    /// WHY: F2's large status is the question screen's — #188 G11 extended it
+    /// from the answer and in-flight states to the reading and think states,
+    /// because the tiny teal caption there was the one state a driver could not
+    /// read at a glance. The other screens' command bars (Home, confirmation,
+    /// result: `.command` with no think window, the read-back) keep their
+    /// layout, and the SE-class slim bar has no room for two lines.
+    @Test("the 58pt status layout is the question screen's, in every state")
     func statusLayoutScope() {
         #expect(ListenBar(mode: .answer(.open)).usesStatusLayout)
         #expect(ListenBar(mode: .answer(.mcq), onDismiss: {}).usesStatusLayout)
         #expect(ListenBar(mode: .evaluating).usesStatusLayout)
         #expect(ListenBar(mode: .skipping).usesStatusLayout)
-        #expect(!ListenBar(mode: .command).usesStatusLayout)
-        #expect(!ListenBar(mode: .readingQuestion).usesStatusLayout)
+        #expect(ListenBar(mode: .readingQuestion).usesStatusLayout)
+        #expect(ListenBar(mode: .command, thinkCountdown: .init(remaining: 5, total: 10)).usesStatusLayout)
+        #expect(!ListenBar(mode: .command).usesStatusLayout, "Home, confirmation and result keep theirs")
+        #expect(!ListenBar(mode: .readingAnswerBack).usesStatusLayout)
         #expect(!ListenBar(mode: .answer(.open), size: .slim).usesStatusLayout)
+        #expect(!ListenBar(mode: .readingQuestion, size: .slim).usesStatusLayout)
         #expect(ListenBar.statusHeight == 58)
         #expect(ListenBar.statusHeight > ListenBar.height(size: .full, hasSubLine: true),
                 "the status bar is the larger, glanceable one")
@@ -215,7 +220,6 @@ struct RecordingFeedbackPipelineTests {
             audioService: MockAudioService(),
             persistenceStore: MockPersistenceStore(),
             silenceDetectionService: silence,
-            sttService: nil,
             clock: AnyClock(TestClock())
         )
         vm.currentSession = Fixtures.makeActiveSession()
@@ -269,11 +273,12 @@ struct RecordingFeedbackPipelineTests {
         await pumpUntil({ vm.isHearingAnswer }, "speech never reached the bar")
     }
 
-    /// WHY (founder 2026-09-24): ONE gentle tone when speech starts. The
+    /// WHY (founder 2026-09-24): ONE gentle cue when speech starts. The
     /// streaming path reports speech on every partial transcript, so without
-    /// the once-per-recording gate the driver would hear a tone per word.
-    @Test("the speech-start tone plays once per recording")
-    func speechStartToneOnce() async {
+    /// the once-per-recording gate the driver would feel a tap per word.
+    /// #188 G6: it is a haptic only now (no tone).
+    @Test("the speech-start cue fires once per recording, as a tap")
+    func speechStartCueOnce() async {
         let (vm, _, earcons) = makeVM()
         await vm.recordingCoordinator.startRecording()
         earcons.reset()
@@ -282,7 +287,8 @@ struct RecordingFeedbackPipelineTests {
         vm.recordingCoordinator.noteSpeechStarted()
         vm.recordingCoordinator.noteSpeechStarted()
 
-        #expect(earcons.played == [.speechStart])
+        #expect(earcons.hapticsOnly == [.speechStart])
+        #expect(earcons.played.isEmpty)
     }
 
     /// WHY (founder 2026-09-25): "Recording sounds" off means SILENT, not

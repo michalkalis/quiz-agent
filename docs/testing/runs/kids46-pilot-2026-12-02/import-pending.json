@@ -1,0 +1,825 @@
+[
+ {
+  "id": "1835120e-4383-5057-a2bf-1b6960c30115",
+  "question": "Čo najradšej lovil spinosaurus s plachtou na chrbte?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Spinosaurus žil pri vode a lovil najmä ryby, podobne ako dnešný krokodíl.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Spinosaurus",
+  "source_excerpt": "Spinosaurus is known to have eaten both aquatic and terrestrial prey ... biased toward fishing",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "dino-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "dino-11",
+    "shape": "mcq"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Ryby",
+   "b": "Banány",
+   "c": "Vtáky",
+   "d": "Trávu"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "a465d402-7d32-5d5a-a23b-7d57b29e53b8",
+  "question": "Na čo zrejme slúžil parasaurolofovi dutý hrebeň na hlave?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Hrebeň bol dutý ako trúbka. Vzduch v ňom hučal a dinosaurus sa tak zrejme volal so stádom.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Parasaurolophus",
+  "source_excerpt": "often hypothesized to have used its crest as a resonating chamber to produce low-frequency sounds",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "dino-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "dino-12",
+    "shape": "mcq"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Na trúbenie",
+   "b": "Na plávanie",
+   "c": "Na kopanie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "39fd083e-d6c0-5059-bae3-f110a8980439",
+  "question": "Na ktorých kontinentoch sa našli kosti dinosaurov?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Kosti dinosaurov sa našli všade na svete, dokonca aj v ľadovej Antarktíde.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Dinosaur",
+  "source_excerpt": "Dinosaurs are represented on every continent by both extant species (birds) and fossil remains.",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "dino-13"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "dino-13",
+    "shape": "mcq"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Len Afrika",
+   "b": "Len Amerika",
+   "c": "Všade"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "b62bb844-2a2b-5d41-b5ab-930cc2f32fb0",
+  "question": "Ktorý dinosaurus mal najsilnejšie zahryznutie?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Tyranosaurus hrýzol silnejšie ako ktorékoľvek iné zviera, čo kedy chodilo po súši.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+  "source_excerpt": "estimated bite force being the largest among all terrestrial animals",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "dino-14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "dino-14",
+    "shape": "mcq"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Tyranosaurus",
+   "b": "Stegosaurus",
+   "c": "Triceratops",
+   "d": "Velociraptor"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "bcef23c3-9437-58a1-93b3-2a970d2cd520",
+  "question": "Koľko rohov mal triceratops na hlave?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Jeho meno znamená tvár s tromi rohmi. Jeden roh mal na nose a dva nad očami.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Triceratops",
+  "source_excerpt": "three horns on the skull ... which means 'three-horned face'",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "dino-15"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "dino-15",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Tri",
+  "alternative_answers": [
+   "3"
+  ]
+ },
+ {
+  "id": "2b1950b5-b6ca-53e0-abad-a6a204d6a904",
+  "question": "Z čoho sa liahli malé dinosaury?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Väčšina dinosaurov znášala vajcia a mnohé si stavali hniezda, presne ako vtáky.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Dinosaur",
+  "source_excerpt": "most dinosaurs were egg-laying",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "dino-16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "dino-16",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Z vajec",
+  "alternative_answers": [
+   "Vajce",
+   "Vajíčko",
+   "Z vajíčok"
+  ]
+ },
+ {
+  "id": "fe70ada4-9a80-58f2-a774-1fa43cf566c8",
+  "question": "Čo mal triceratops na konci papule namiesto predných zubov?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Ostrým zobákom trhal rastliny ako papagáj. Triceratops mäso nejedol.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Triceratops",
+  "source_excerpt": "The jaws were tipped with a deep, narrow beak",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "dino-17"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "dino-17",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zobák",
+  "alternative_answers": [
+   "Zobáčik"
+  ]
+ },
+ {
+  "id": "379f2dcb-8c98-56aa-8a97-904ce55f7a81",
+  "question": "Čo spadlo z vesmíru, keď veľké dinosaury vyhynuli?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Obrovský kameň z vesmíru zatienil Slnko prachom. Prežili len dinosaury, z ktorých sú dnešné vtáky.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
+  "source_excerpt": "the K–Pg extinction resulted from the impact of a massive asteroid 10 to 15 km (6 to 9 mi) wide",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "dino-18"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "dino-18",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Asteroid",
+  "alternative_answers": [
+   "Kameň",
+   "Meteorit",
+   "Kométa"
+  ]
+ },
+ {
+  "id": "6c5d61c8-a959-559f-8503-08f09a1e351e",
+  "question": "Čo mal stegosaurus na chrbte v dvoch radoch?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Na chrbte mu trčali veľké platne v tvare šarkana a na chvoste ostne.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Stegosaurus",
+  "source_excerpt": "the distinctive double row of kite-shaped plates rising vertically along the rounded back",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "dino-19"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "dino-19",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Platne",
+  "alternative_answers": [
+   "Dosky",
+   "Šupiny",
+   "Štíty"
+  ]
+ },
+ {
+  "id": "7d6008ec-c4b4-5b37-a5cf-31a265bb00a8",
+  "question": "Zobák parasaurolofa sa podobal zobáku ktorého vtáka?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Patril medzi dinosaury s kačacím zobákom. Ním spásal rastliny.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Parasaurolophus",
+  "source_excerpt": "a hadrosaurid 'duck-billed' dinosaur",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "dino-20"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "dino-20",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Kačica",
+  "alternative_answers": [
+   "Kačka",
+   "Kačací"
+  ]
+ },
+ {
+  "id": "547483ff-5a7a-5796-a248-681acdad2041",
+  "question": "Dýcha morská uhorka zadkom?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Morská uhorka nasáva vodu zadným otvorom a berie z nej vzduch, ktorý potrebuje.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Sea_cucumber",
+  "source_excerpt": "respiratory trees branch inside the cloaca ... water is drawn in through the anus and oxygen extracted",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-05",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "f37efd16-b0df-5b06-b916-95d8b0f52bd1",
+  "question": "Kaká lenivec trojprstý raz za týždeň alebo každý deň?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Lenivec trojprstý je taký pomalý, že zlieza zo stromu kakať len asi raz za týždeň.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Sloth",
+  "source_excerpt": "Three-toed sloths go to the ground to urinate and defecate about once a week",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-07",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Raz týždenne",
+   "b": "Každý deň"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "ce063926-2243-5184-b55a-a413eb590d99",
+  "question": "Čo robí bocian, keď je mu horúco?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Mokrý trus na nohách vysychá a chladí ho, ako keď ti fúka vetrík na mokrú kožu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Urohidrosis",
+  "source_excerpt": "defecating onto the scaly portions of the legs as a cooling mechanism. Several species of storks and New World vultures exhibit this behaviour.",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-08",
+    "shape": "mcq"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Pokaká nohy",
+   "b": "Zje ľad",
+   "c": "Vyzlečie perie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "49112ec0-45e7-5f98-8328-fde8fb8750fb",
+  "question": "Čo robí hroch chvostom, keď kaká?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Hroch krúti chvostom ako vrtuľkou a rozhadzuje kakanie široko okolo seba.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Hippopotamus",
+  "source_excerpt": "hippos defecating while spinning their tails to spread feces over a wider area",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-09",
+    "shape": "mcq"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Točí ním",
+   "b": "Schová ho",
+   "c": "Nič"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "54aca24c-fe8a-521c-a64e-f9f0b29e2764",
+  "question": "Ktorá potravina ti spraví najviac prdov?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Fazuľu za teba v bruchu dojedajú baktérie a pritom robia plyny.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Flatulence",
+  "source_excerpt": "beans ... fermented by bacteria in the large intestine, producing copious amounts of flatus",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-11",
+    "shape": "mcq"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Fazuľa",
+   "b": "Jablko",
+   "c": "Ryža"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "1c2bb90f-5802-5d42-91ba-3316db86613e",
+  "question": "Na čo sa podobá smrad prdov?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Smrdí sírovodík, ten istý plyn ako v pokazených vajciach. V prde je ho len maličko.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Flatulence",
+  "source_excerpt": "hydrogen sulfide (described as ... rotten eggs) ... Over 99% of the volume of flatus is composed of odorless gases.",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-12",
+    "shape": "mcq"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Pokazené vajcia",
+   "b": "Ruže",
+   "c": "Čokoláda"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "d58d3383-f5de-57ae-8259-afed2c17c384",
+  "question": "Podľa čoho sa v noci riadi chrobák, keď kotúľa guľu z trusu?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Hnojník sa pozerá na Mliečnu cestu na oblohe, aby išiel rovno.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Dung_beetle",
+  "source_excerpt": "Dung beetles can also navigate when only the Milky Way or clusters of bright stars are visible.",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-13"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-13",
+    "shape": "mcq"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Podľa hviezd",
+   "b": "Podľa vône",
+   "c": "Podľa hudby"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "a13314fb-2fd4-5c8b-8656-95a328068e65",
+  "question": "Akú farbu má „krvavý pot“ hrocha?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Nie je to krv ani pot. Je to hrochov krém na opaľovanie, chráni ho pred slnkom.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Hippopotamus",
+  "source_excerpt": "'blood sweat' ... neither blood nor sweat ... turns red-orange ... sunscreen effect",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-14",
+    "shape": "mcq"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Červenú",
+   "b": "Modrú",
+   "c": "Zelenú"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "f7943ad2-bcc8-5c3f-a0f6-8aacb8970dfa",
+  "question": "Ktoré zviera na lúke veľa grgá, keď trávi trávu?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Krava grgá plyn, ktorý vzniká v jej žalúdku pri trávení trávy.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Burping",
+  "source_excerpt": "a dairy cow ... 95% of this gas (wind) is emitted through burping",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-15"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-15",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Krava",
+  "alternative_answers": [
+   "Kravy",
+   "Kravička"
+  ]
+ },
+ {
+  "id": "180053f0-d130-5c43-a78a-430177a8388a",
+  "question": "Po akom pití sa ti chce najviac grgať?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Bublinky v pití sú plyn. V bruchu sa nezmestia, tak vyletia von ako grg.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Burping",
+  "source_excerpt": "beer and carbonated drinks ... the gas released is mostly carbon dioxide",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-16",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Bublinkové",
+  "alternative_answers": [
+   "Sóda",
+   "Minerálka",
+   "Malinovka",
+   "Perlivé"
+  ]
+ },
+ {
+  "id": "1608592f-9fbc-5ccf-b4ee-bced4a22aae7",
+  "question": "Kam ide väčšina hlienu z nosa, keď ho nevysmrkáš?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Hlien sa pomaly posúva do hrdla a ty ho prehltneš, ani o tom nevieš.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Mucus",
+  "source_excerpt": "moves mucus from the nasal passages ... to the pharynx, where most of it is swallowed unconsciously",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-17"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-17",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Do brucha",
+  "alternative_answers": [
+   "Zjem ho",
+   "Prehltnem",
+   "Do žalúdka",
+   "Do krku"
+  ]
+ },
+ {
+  "id": "19d2da68-9561-59f4-bf18-dd3beed43756",
+  "question": "Čo chytá ušný maz, aby to nedošlo k bubienku?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Maz je lepkavý ako pasca na prach. Potom sám pomaly vypadne z ucha.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Earwax",
+  "source_excerpt": "trapping dust and other foreign particles ... falls out or is washed away",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-18"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-18",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Prach",
+  "alternative_answers": [
+   "Špinu",
+   "Smeti"
+  ]
+ },
+ {
+  "id": "230716c9-c552-522f-a949-87ecbc5daf11",
+  "question": "Čo krava znova žuje, keď jej to príde späť do úst?",
+  "topic": "Fuj ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Krava si zjedenú trávu vráti z brucha do úst a prežúva ju znova. Má štyri časti žalúdka.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Ruminant",
+  "source_excerpt": "regurgitated and chewed again ... ruminants' stomachs have four compartments ... cattle",
+  "tags": [
+   "family",
+   "pilot-236-kids46-2026-12-02",
+   "fuj-20"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids46-mixed-shapes",
+   "extra": {
+    "pilot_id": "fuj-20",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Trávu",
+  "alternative_answers": [
+   "Tráva",
+   "Seno",
+   "Jedlo"
+  ]
+ }
+]

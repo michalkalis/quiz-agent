@@ -57,7 +57,7 @@ struct HomeViewStateContractTests {
     /// The plan card is intentionally NOT asserted: `HomeView.onAppear` fires
     /// `refreshUsage()`, so which branch mounts (`home.freePlanLoading` vs
     /// `home.freePlanCard`) races the hosting. `HomeFreePlanCardTests` owns it.
-    @Test("Idle Home renders wordmark, session config card and a tappable Start Quiz CTA")
+    @Test("Idle Home renders wordmark, the session settings and a tappable Start Quiz CTA")
     func idleHomeContract() async throws {
         let vm = Fixtures.makeViewModel()
         #expect(vm.quizState == .idle, "precondition: Home is the idle screen")
@@ -66,13 +66,16 @@ struct HomeViewStateContractTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
 
-            // Brand hero + tagline: the driver must land on a recognisable app.
-            #expect(throws: Never.self) { try tree.find(text: "trubbo.") }
-            #expect(throws: Never.self) { try tree.find(text: "voice-based trivia for the road") }
+            // Brand wordmark: the driver must land on a recognisable app.
+            #expect(throws: Never.self) { try tree.find(text: "trubbo") }
 
-            // Session config card (its section label) — where difficulty /
-            // language / categories are chosen before starting.
-            #expect(throws: Never.self) { try tree.find(text: "quiz") }
+            // Session settings — where difficulty / language / round length /
+            // categories are chosen before starting (TestFlight build 90: one
+            // settings list under the deck, was three pills).
+            // #253 (2026-12-01): language and difficulty behind "How you play".
+            for id in ["home.tile.voice", "home.tile.timed", "home-categories-menu", "home.difficulty", "home.allSettings"] {
+                #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: id) }
+            }
 
             // The one CTA that must exist on Home, and it must be usable.
             let start = try tree.find(viewWithAccessibilityIdentifier: "home.startQuiz").button()
@@ -140,7 +143,7 @@ struct QuestionViewStateContractTests {
     /// because commands are not accepted mid-answer and a chip there would invite
     /// one that is never heard. #181: the transcript card is gone for good — the
     /// bar is the only recording surface.
-    @Test("Recording state renders the pink answer bar and Stop — no Record, no command words, no transcript card")
+    @Test("Recording state renders the pink Listening button — no Record, no bar, no transcript card")
     func recordingStateContract() async throws {
         let vm = makeVoiceViewModel(state: .recording)
         let view = QuestionView(viewModel: vm)
@@ -168,15 +171,9 @@ struct QuestionViewStateContractTests {
             #expect(throws: (any Error).self, "Record must not coexist with Stop") {
                 try tree.find(viewWithAccessibilityIdentifier: "question.record")
             }
-            // #179 D1 reverses #131 Track C's "the card won, drop the bar": the
-            // bar is the one state surface and it holds its slot in all four
-            // states. Only the words go while the answer mic is live.
-            #expect(throws: Never.self, "the bar must not vanish mid-answer") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            }
-            #expect(throws: (any Error).self, "no command words while the answer mic is live") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar.commands")
-            }
+            // #257.2 reverses #179 D1: the bar is gone. The pink "Listening…"
+            // button (question.stop, tap = end the recording) is the one
+            // recording surface, so nothing may claim a bar or command words.
             #expect(vm.quizState == .recording)
         }
     }
@@ -199,18 +196,18 @@ struct ResultViewStateContractTests {
     ///
     /// One verdict word, and the way onward. `result.continue` is the control the
     /// whole hands-free loop depends on — nothing else asserted its presence.
-    @Test("Correct result states NAILED IT once and offers the continue CTA")
+    @Test("Correct result states Nailed it once and offers the continue CTA")
     func correctVerdictContract() async throws {
         let view = ResultView(viewModel: makeViewModel(.previewCorrect))
 
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.verdict") }
-            #expect(throws: Never.self) { try tree.find(text: "NAILED IT.") }
+            #expect(throws: Never.self) { try tree.find(text: "Correct") }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.continue") }
             // No competing verdict may appear on the same screen.
-            #expect(throws: (any Error).self) { try tree.find(text: "MISSED IT.") }
-            #expect(throws: (any Error).self) { try tree.find(text: "SKIPPED.") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Wrong") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Skipped") }
         }
     }
 
@@ -218,19 +215,19 @@ struct ResultViewStateContractTests {
     ///
     /// A wrong answer must reveal the right one and footnote what the driver
     /// said — the two things they need before the next question.
-    @Test("Incorrect result states MISSED IT, reveals the answer and keeps the you-said row")
+    @Test("Incorrect result states Missed, reveals the answer and keeps the you-said row")
     func incorrectVerdictContract() async throws {
         let view = ResultView(viewModel: makeViewModel(.previewIncorrect))
 
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.verdict") }
-            #expect(throws: Never.self) { try tree.find(text: "MISSED IT.") }
-            #expect(throws: Never.self) { try tree.find(text: "the answer") }
-            #expect(throws: Never.self) { try tree.find(text: "you said") }
+            #expect(throws: Never.self) { try tree.find(text: "Wrong") }
+            #expect(throws: Never.self) { try tree.find(text: "Correct answer") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.said") }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.continue") }
-            #expect(throws: (any Error).self) { try tree.find(text: "NAILED IT.") }
-            #expect(throws: (any Error).self) { try tree.find(text: "SKIPPED.") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Correct") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Skipped") }
         }
     }
 
@@ -238,7 +235,7 @@ struct ResultViewStateContractTests {
     ///
     /// A skip is not a failure: neutral verdict, and no "you said" row over an
     /// answer the driver never gave. Continue must still be there.
-    @Test("Skipped result states SKIPPED neutrally with no you-said row")
+    @Test("Skipped result states Skipped neutrally with no you-said row")
     func skippedVerdictContract() async throws {
         let evaluation = Evaluation(
             userAnswer: "", result: .skipped, points: 0.0,
@@ -249,11 +246,11 @@ struct ResultViewStateContractTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.verdict") }
-            #expect(throws: Never.self) { try tree.find(text: "SKIPPED.") }
+            #expect(throws: Never.self) { try tree.find(text: "Skipped") }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.continue") }
-            #expect(throws: (any Error).self) { try tree.find(text: "you said") }
-            #expect(throws: (any Error).self) { try tree.find(text: "MISSED IT.") }
-            #expect(throws: (any Error).self) { try tree.find(text: "NAILED IT.") }
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "result.said") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Wrong") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Correct") }
         }
     }
 }
@@ -326,7 +323,7 @@ struct PaywallViewStateContractTests {
     func limitErrorWithProductContract() async throws {
         let offerings = PurchasableOfferings(
             monthly: PurchasableProduct(
-                id: StoreProduct.monthlySubId, displayPrice: "€4.99", displayName: "Hangs Unlimited"
+                id: StoreProduct.monthlySubId, displayPrice: "€4.99", displayName: "Trubbo Plus"
             ),
             pack: nil
         )
@@ -344,7 +341,7 @@ struct PaywallViewStateContractTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "paywall.headline") }
-            #expect(throws: Never.self) { try tree.find(text: "GO UNLIMITED") }
+            #expect(throws: Never.self) { try tree.find(text: "Trubbo Plus") }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "paywall.countdownPill") }
             #expect(treeHasText(tree, containing: ["4.99"]), "the CTA must state what it costs")
             // The `.disabled` lives on the Button inside HangsPrimaryButton, one
@@ -378,7 +375,7 @@ struct PaywallViewStateContractTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "paywall.headline") }
-            #expect(throws: Never.self) { try tree.find(text: "GO UNLIMITED") }
+            #expect(throws: Never.self) { try tree.find(text: "Trubbo Plus") }
             #expect(throws: (any Error).self, "no quota error → nothing to count down to") {
                 try tree.find(viewWithAccessibilityIdentifier: "paywall.countdownPill")
             }

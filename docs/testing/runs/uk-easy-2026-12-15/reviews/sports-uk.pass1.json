@@ -1,0 +1,44 @@
+{
+ "drop": [
+  {
+   "id": "e4546212-dd5b-4dc1-b867-64417f16edbf",
+   "why": "fact_doubt",
+   "note": "Their daughter Skaï was born in 2024, not 2022. The source also reports the couple splitting up, so the marriage fact may change."
+  },
+  {
+   "id": "2b4cf6b9-99e7-45df-8d5a-fb79448dd2a5",
+   "why": "dup_set",
+   "note": "The explanation of 0e30bfe9 already covers Shevchenko's 2004 Ballon d'Or. As a true/false question this one is weaker."
+  }
+ ],
+ "keep": [
+  "c10cc648-acc3-4624-a5f8-5f9171a41167",
+  "9f7b4b56-1a1e-45d8-9bb9-887382935fd2",
+  "9660a03f-b7b4-4a96-afc7-227e5762754e",
+  "5b5806ae-d648-488d-9780-ae8af822d1e8",
+  "9a29a6d4-3cb9-4871-af59-2ea7f500e510",
+  "111f8ae0-5c01-467d-8601-6fac5bd40196",
+  "7c643ce5-dc37-4b98-a4af-c8a7361b321e",
+  "3e3c3465-0553-4fe0-815f-c5218cfec054",
+  "d53cc04b-aed2-40c7-906c-9f2d595fbb21",
+  "0fba6dbf-e3f4-419f-8d13-c0e373ee865f",
+  "bd714920-5dd1-4d68-b8b7-d4c73667282d",
+  "52245569-6dce-4a13-b19d-f8b1b42c87c9",
+  "3f852da8-7fdc-4024-9eef-be34593e8271",
+  "d464c73a-c481-45bd-9247-db60aaad1737",
+  "05dfe5ac-4303-49ab-856e-cea347e43dc1",
+  "3c438a08-b7ae-4713-85d2-a46c63093614",
+  "00055a4f-5a8a-486b-bc06-d110c0c52aca",
+  "ac0d9775-3797-46f2-a92b-9250cd1c9eee",
+  "6f688661-e543-4929-a1b3-7acc75d1e0a9",
+  "04cdd25f-66ec-4914-a128-fd10987c68d1",
+  "a0a3b26d-ff6d-45af-a147-3b43bbd59d6f",
+  "851415f3-7b34-4b86-9e04-23e2baec4f7d",
+  "3f84ead8-527d-4bbb-846f-559e6045ac35",
+  "114f48d8-bc14-430b-b1c1-af77fa33bf3b",
+  "9e2636dc-6d51-4ef7-9016-1203b878bab9",
+  "0e30bfe9-82e8-4cea-bd5e-b96a4689b1e4",
+  "f399a21a-ba18-4b4a-a045-e54139b9b579",
+  "93d97201-9491-4d87-9430-724269be956e"
+ ]
+}

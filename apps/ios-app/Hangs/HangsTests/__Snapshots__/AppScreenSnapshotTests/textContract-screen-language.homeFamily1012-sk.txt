@@ -1,0 +1,46 @@
+# texts
+setup-voice
+Hlasom
+Počúva povely
+setup-timed
+Na čas
+Bez odpočtu
+setup-kids
+S deťmi
+4–6
+7–9
+10–12
+Vek
+10–12
+Vek
+10–12
+Harry Potter
+Špióni a šifry
+Téma
+Harry Potter
+Téma
+Harry Potter
+Hlasitosť
+Všetky nastavenia kvízu
+Profil
+trubbo
+Nastavenia
+Odpovedáš ty, deti hádajú s tebou.
+Štart s deťmi
+# identifiers
+home.tile.voice
+home.tile.timed
+home.kids
+home.band.menu
+home.band.kids_4_6
+home.band.kids_7_9
+home.band.kids_10_12
+home.topic.menu
+home.topic.family-harry-potter
+home.topic.family-spies-and-codes
+home.volume
+home.allSettings
+home.profile
+home.settings
+home.family.adultAnswers
+home.startFamily

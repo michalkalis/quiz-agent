@@ -7,9 +7,10 @@ the transaction in `revoked_transactions` and revoking what it granted.
 **Auth = the signature, nothing else.** There is no header, key, or bearer on
 this route: Apple does not send one. Authenticity is the JWS chaining to the
 configured Apple root plus `data.bundleId` matching ours, both enforced by the
-same `AppleJWSVerifier` the order path uses. Configure the URL in App Store
-Connect → App Information → App Store Server Notifications (V2):
-`https://quiz-pack-api.fly.dev/v1/appstore/notifications`.
+same `AppleJWSVerifier` the order path uses. App Store Connect sends the
+notifications to RevenueCat, which forwards them here (RevenueCat app settings →
+Apple Server Notification Forwarding URL):
+`https://pack.trubbo.app/v1/appstore/notifications`.
 
 **Status codes are retry control.** Apple retries any non-200 for up to ~3 days,
 so a non-200 must mean "retrying could work":
@@ -114,9 +115,9 @@ async def appstore_notifications(
         # retrying, and log which one.
         logger.warning(
             "App Store %s notification: inner transaction not usable by this "
-            "deploy (environment=%s): %s",
+            "deploy (environments=%s): %s",
             kind,
-            verifier.environment,
+            sorted(verifier.environments or ()),
             exc,
         )
         return _ack("ignored", notification_type=kind)

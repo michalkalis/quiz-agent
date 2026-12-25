@@ -1,0 +1,85 @@
+{
+ "keep": [
+  "488544ef-9571-496f-a32b-0b889397ca2b",
+  "9f2f0724-de17-49b6-b760-541d1d666d41",
+  "47ee2c01-ea65-4bf1-a917-274677b00006",
+  "7b66e2a6-e7ad-437c-9d9e-9d8e9a73c321",
+  "d72405a6-5e24-49d7-8223-b9bb5ebb186c",
+  "6a72617b-5429-458c-9f97-71629edc0f4a",
+  "578a51ce-9e9d-4e9d-bae3-7605b5eba1a0",
+  "aeb63e61-2039-4586-b4aa-d47ec95d062c",
+  "6903225f-333e-47bf-a51c-b1c4f302d097",
+  "d38b1059-342a-4e33-8d69-4e4f19e74835",
+  "16b713c9-ec89-414f-b3e6-5387c0cd24a7",
+  "7552e086-2593-4395-a3ac-5869a46fcf71",
+  "6ebbf16a-a394-4bc5-aaee-35ee034dddbb"
+ ],
+ "drop": [
+  {
+   "id": "774fa4d0-9afd-4233-98a6-e82ff4a4cfaa",
+   "why": "dup_live",
+   "note": "live: У якому місті з'явився гурт The Beatles? Ліверпуль",
+   "pass": 1
+  },
+  {
+   "id": "baf2937e-85a2-4d5c-8c59-e846f9e52d79",
+   "why": "dup_live",
+   "note": "live bandura question states guitar has six strings; also cliche",
+   "pass": 1
+  },
+  {
+   "id": "5e2f5a00-36cf-4e31-84ee-2e4d62f83788",
+   "why": "dup_set",
+   "note": "kept: blindness of kobzars",
+   "pass": 1
+  },
+  {
+   "id": "03f141bc-6c5d-4aad-b1e8-9eb18f7c258d",
+   "why": "dup_set",
+   "note": "kept: Мавка за п'єсою Лесі Українки",
+   "pass": 1
+  },
+  {
+   "id": "9505f1b5-8a01-414b-be30-fde1ddd57e3e",
+   "why": "spoiler",
+   "note": "explanation reveals the ending (Fiona stays an ogre)",
+   "pass": 1
+  },
+  {
+   "id": "38388586-3706-482d-9e6b-9e347b852719",
+   "why": "dup_set",
+   "note": "same as 6ebbf16a",
+   "pass": 1
+  },
+  {
+   "id": "6bf15663-fb8b-4925-8ef0-7ad5c6a84fd3",
+   "why": "dup_set",
+   "note": "same as 16b713c9 (open answer kept)",
+   "pass": 1
+  },
+  {
+   "id": "851e656f-dd31-425f-a19b-100e9fcc1ea8",
+   "why": "dup_live",
+   "note": "live: Куди летить родина Кевіна... До Парижа",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "47ee2c01-ea65-4bf1-a917-274677b00006",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Andriy_Danylko",
+   "why": "Факт правильний (Данилко, друге місце 2007). Потрібне лише коректне посилання, бо домен wikipedia.com нестандартний."
+  },
+  {
+   "id": "6903225f-333e-47bf-a51c-b1c4f302d097",
+   "field": "alternative_answers",
+   "new": [
+    "культуризм",
+    "бодибілдинг",
+    "бодібілдер"
+   ],
+   "why": "Факт правильний (бодібілдинг, сім разів «Містер Олімпія»). В альтернативних відповідях є друкарська помилка «кульутризм»."
+  }
+ ]
+}

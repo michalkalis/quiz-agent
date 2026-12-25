@@ -116,6 +116,17 @@ struct MCQAnswerWireContractTests {
         #expect(question.optionLabels == letterLabels)
         #expect(Question.preview.optionLabels == nil)
     }
+
+    /// #256.2: the wire key is `fact_checked`; a question without it must decode
+    /// as not verified (never as true), since the server omits it by design.
+    @Test("fact_checked decodes when sent and is nil when absent")
+    func factCheckedDecode() throws {
+        let base = #""id":"q1","question":"?","type":"text","difficulty":"easy","topic":"t","category":"adults""#
+        let sent = try JSONDecoder().decode(Question.self, from: Data("{\(base),\"fact_checked\":true}".utf8))
+        let absent = try JSONDecoder().decode(Question.self, from: Data("{\(base)}".utf8))
+        #expect(sent.factChecked == true)
+        #expect(absent.factChecked == nil)
+    }
 }
 
 // MARK: - Labels on screen
@@ -147,21 +158,6 @@ struct MCQOptionLabelTests {
         #expect(mcq(labels: nil).labelledAnswer("Jupiter") == "B — Jupiter")
     }
 
-    /// WHY: hand-added catalog entries have shipped untranslated before — the
-    /// on-screen twin of each spoken line must resolve in every app language.
-    @Test("the on-screen retry lines resolve in en, sk and cs", arguments: [
-        (SpokenPrompt.mcqUnmatchedNumber, "sk", "Nezachytil som, ktorú možnosť myslíš. Povedz jej číslo."),
-        (SpokenPrompt.mcqUnmatchedNumber, "cs", "Nezachytil jsem, kterou možnost myslíš. Řekni její číslo."),
-        (SpokenPrompt.mcqUnmatchedNumber, "en", "I didn't catch which option you meant. Please say its number."),
-        (SpokenPrompt.mcqUnmatchedLetter, "sk", "Nezachytil som, ktorú možnosť myslíš. Povedz jej písmeno."),
-        (SpokenPrompt.mcqUnmatchedLetter, "cs", "Nezachytil jsem, kterou možnost myslíš. Řekni její písmeno."),
-        (SpokenPrompt.mcqUnmatchedLetter, "en", "I didn't catch which option you meant. Please say its letter."),
-    ])
-    func retryLineResolves(prompt: SpokenPrompt, language: String, expected: String) throws {
-        let text = try EmptyAnswerRetryHint(prompt: prompt).inspect().find(ViewType.Text.self)
-        #expect(try text.string(locale: Locale(identifier: language)) == expected)
-    }
-
     @Test("the 1–4 listen-bar caption resolves in en, sk and cs")
     func captionResolves() throws {
         let text = try ListenBar(mode: .answer(.mcq)).inspect().find(text: "Say 1–4 or the answer")
@@ -180,12 +176,15 @@ struct MCQOptionLabelTests {
         #expect(SpokenPrompt.retry(for: .noSpeech, question: mcq(labels: numberLabels)) == .didNotCatch)
         #expect(SpokenPrompt.retry(for: .noAnswer, question: nil) == .didNotCatch)
 
-        #expect(SpokenPrompt.mcqUnmatchedNumber.text(language: .slovak) == "Nezachytil som, ktorú možnosť myslíš. Povedz jej číslo.")
-        #expect(SpokenPrompt.mcqUnmatchedNumber.text(language: .czech) == "Nezachytil jsem, kterou možnost myslíš. Řekni její číslo.")
+        #expect(SpokenPrompt.mcqUnmatchedNumber.text(language: .slovak) == "Nebolo jasné, ktorú možnosť myslíš. Povedz jej číslo.")
+        #expect(SpokenPrompt.mcqUnmatchedNumber.text(language: .czech) == "Nebylo jasné, kterou možnost myslíš. Řekni její číslo.")
         #expect(SpokenPrompt.mcqUnmatchedNumber.text(language: .english) == "I didn't catch which option you meant. Please say its number.")
-        #expect(SpokenPrompt.mcqUnmatchedLetter.text(language: .slovak) == "Nezachytil som, ktorú možnosť myslíš. Povedz jej písmeno.")
-        #expect(SpokenPrompt.mcqUnmatchedLetter.text(language: .czech) == "Nezachytil jsem, kterou možnost myslíš. Řekni její písmeno.")
+        #expect(SpokenPrompt.mcqUnmatchedLetter.text(language: .slovak) == "Nebolo jasné, ktorú možnosť myslíš. Povedz jej písmeno.")
+        #expect(SpokenPrompt.mcqUnmatchedLetter.text(language: .czech) == "Nebylo jasné, kterou možnost myslíš. Řekni její písmeno.")
         #expect(SpokenPrompt.mcqUnmatchedLetter.text(language: .english) == "I didn't catch which option you meant. Please say its letter.")
+        // #231: the spoken line equals its on-screen twin in Localizable.xcstrings.
+        #expect(SpokenPrompt.mcqUnmatchedNumber.text(language: .ukrainian) == "Незрозуміло, який варіант ти маєш на увазі. Назви його номер.")
+        #expect(SpokenPrompt.mcqUnmatchedLetter.text(language: .ukrainian) == "Незрозуміло, який варіант ти маєш на увазі. Назви його літеру.")
     }
 }
 
@@ -204,7 +203,6 @@ struct MCQUnmatchedRetryTests {
             audioService: audio,
             persistenceStore: MockPersistenceStore(),
             silenceDetectionService: silence,
-            sttService: nil,
             clock: AnyClock(TestClock())
         )
         vm.currentSession = Fixtures.makeActiveSession()
@@ -244,7 +242,7 @@ struct MCQUnmatchedRetryTests {
         #expect(vm.emptyAnswerRetryHintPrompt == nil)
     }
 
-    @Test("voice: on an A–D question the line asks for the letter, on screen too")
+    @Test("voice: on an A–D question the spoken line asks for the letter and the screen says it was missed")
     func voiceUnmatchedOnLetterQuestion() async throws {
         let (vm, silence, network) = makeVM(labels: letterLabels)
         network.submitVoiceAnswerError = NetworkError.answerNotCaptured(code: .mcqUnmatched, heard: "dva")
@@ -257,7 +255,14 @@ struct MCQUnmatchedRetryTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "I didn't catch which option you meant. Please say its letter.") }
+            // #257 (2026-12-11): the retry hint sits inside the recording bar, not as a
+            // note line. ("Say A–D" is a plain hint and went with the bar: the spoken
+            // prompt already asked for the letter.)
+            let label = try tree.find(viewWithAccessibilityIdentifier: "question.stop.label")
+            #expect(try label.text().string() == "Didn't catch that")
+            #expect(throws: (any Error).self, "no separate note line while recording") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.voiceNote")
+            }
         }
     }
 

@@ -14,10 +14,19 @@ from pydantic import (
 )
 
 
+# #236 — the child age bands a question can be WRITTEN for (`Question.age_band`).
+# Same strings as the custom-pack order's `audience` (quiz-pack-api
+# `app/audience.py`, a test keeps the two equal).
+AGE_BANDS: tuple[str, ...] = ("kids_4_6", "kids_7_9", "kids_10_12")
+
 QuestionType = Literal["text", "text_multichoice", "audio", "image", "video"]
 _ALLOWED_QUESTION_TYPES: frozenset[str] = frozenset(
     {"text", "text_multichoice", "audio", "image", "video"}
 )
+
+# #242: the category key prefix of the free rotating extra categories. Their
+# questions are served only to a session that asks for that category by key.
+EXTRA_CATEGORY_PREFIX = "extra-"
 
 
 class GenerationProvenance(BaseModel):
@@ -121,7 +130,8 @@ class Question(BaseModel):
         ...,
         description=(
             "Interest category the app's picker filters on (science-nature, "
-            "history, geography-world, movies-music, sports, food-everyday — "
+            "history, geography-world, movies-music, sports, food-everyday, "
+            "entertainment — "
             "see CATEGORY_TAXONOMY in the quiz-agent admin API); custom packs "
             "may carry free-form categories, reached via pack selection."
         ),
@@ -147,6 +157,17 @@ class Question(BaseModel):
     age_appropriate: Optional[str] = Field(
         None,
         description="Minimum recommended age band: 'all' | '8+' | '12+' | '16+'. None = unrated (legacy).",
+    )
+    # #236 — NOT `age_appropriate`: that says "suitable from this age", this
+    # says "written for this child band" (vocabulary, length, shape). The
+    # ordinary quiz and the daily challenge never serve a row that carries one;
+    # only a session that asks for exactly this band does.
+    age_band: Optional[str] = Field(
+        None,
+        description=(
+            "Child age band the question is written for: 'kids_4_6' | "
+            "'kids_7_9' | 'kids_10_12' (AGE_BANDS). None = an ordinary question."
+        ),
     )
     language: Optional[str] = Field(
         None,
@@ -260,6 +281,19 @@ class Question(BaseModel):
     # Time-sensitive question support
     expires_at: Optional[datetime] = None
     freshness_tag: Optional[str] = None  # e.g., "2024-news", "trending-feb-2024"
+    # #195 — fresh-question selection boost: until this instant the live
+    # retriever weighs the question higher in its final pick. `None` = never
+    # boosted; a far-future sentinel = permanently boosted. Unlike
+    # `expires_at` it never hides the question — after the window it simply
+    # behaves like an ordinary one.
+    boost_until: Optional[datetime] = None
+    # #206 — the country a "local" question is tied to (ISO 3166-1 alpha-2,
+    # lowercase, e.g. "sk", "cz", "us"): answering needs knowledge people from
+    # that one country have and others generally do not (city transport,
+    # domestic TV, national holidays). `None` = universal, which is also every
+    # row the local-scope classifier has not labelled yet. A player who opts
+    # out of local questions gets only `None` rows.
+    local_scope: Optional[str] = None
 
     def is_expired(self) -> bool:
         """Check if this question has expired."""
@@ -400,6 +434,7 @@ class Question(BaseModel):
             difficulty=data.get("difficulty", default_difficulty),
             tags=data.get("tags", []),
             language_dependent=data.get("language_dependent", False),
+            local_scope=data.get("local_scope"),
             age_appropriate=data.get("age_appropriate"),
             media_url=data.get("media_url"),
             image_subtype=data.get("image_subtype"),
@@ -460,6 +495,34 @@ class PublicQuestionWire(TypedDict):
     translation_language: NotRequired[str]
     review_note: NotRequired[str]
     option_labels: NotRequired[Dict[str, str]]
+    fact_checked: NotRequired[bool]
+
+
+def has_fact_check_record(question: "Question") -> bool:
+    """True only when the stored evidence shows this question passed the web
+    fact-check (#256.2), the same record `machine_approval_block_reason` reads.
+
+    Fail-closed: every missing or odd piece reads as "not checked". The
+    evidence is ``generation_metadata.extra`` written by the pack pipeline's
+    ``VerificationStage`` (corpus and custom-pack questions alike): tier
+    ``web``, verdict ok, confidence at least 0.5, not held for review. A
+    question without a source link is never marked, and neither is one with
+    no stored provenance (hand-written or imported without the pipeline).
+    """
+    if not (question.source_url or "").strip():
+        return False
+    provenance = question.generation_metadata
+    if provenance is None:
+        return False
+    extra = provenance.extra or {}
+    if extra.get("factcheck_tier") != "web":
+        return False
+    if extra.get("verified") is not True or extra.get("held_for_review"):
+        return False
+    score = extra.get("verification_score")
+    if isinstance(score, bool) or not isinstance(score, (int, float)):
+        return False
+    return score >= 0.5
 
 
 class PublicQuestion(BaseModel):
@@ -504,11 +567,15 @@ class PublicQuestion(BaseModel):
     review_badge: Optional[str] = None
     translation_language: Optional[str] = None
     review_note: Optional[str] = None
-    # #185 G: option key → the label the player sees and says ("1".."4", or
-    # "A".."D" when the options are themselves numbers). Derived from the
+    # #185 G: option key → the label the player sees and says ("1".."4"; the
+    # voice reads ordinal words when the options are themselves numbers). Derived from the
     # served options by the app (``app.evaluation.mcq_matcher.option_labels``);
     # MCQ only, absent otherwise. Additive: clients that predate it ignore it.
     option_labels: Optional[Dict[str, str]] = None
+    # #256.2: true ONLY when a stored record shows the question passed the web
+    # fact-check (`has_fact_check_record`). Unlike `review_badge` it reaches App
+    # Store clients too. Additive and absent (never null/false) otherwise.
+    fact_checked: Optional[bool] = None
 
     @classmethod
     def from_question(cls, question: Question) -> "PublicQuestion":
@@ -532,6 +599,7 @@ class PublicQuestion(BaseModel):
                 if question.generation_metadata
                 else None
             ),
+            fact_checked=True if has_fact_check_record(question) else None,
         )
 
     @model_serializer(mode="plain")
@@ -567,4 +635,6 @@ class PublicQuestion(BaseModel):
             wire["review_note"] = self.review_note
         if self.option_labels:
             wire["option_labels"] = self.option_labels
+        if self.fact_checked:
+            wire["fact_checked"] = True
         return wire

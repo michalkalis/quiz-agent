@@ -20,11 +20,26 @@ import uuid
 from typing import Optional
 
 from fastapi import HTTPException
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import delete, func, select, text, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ..db.models import AnonymousIdentity, DailyUsage, RefreshToken, User
+from ..db.models import (
+    AskedQuestion,
+    AnalyticsEvent,
+    AnonymousIdentity,
+    DailyChallengePlay,
+    DailyCrewRemoval,
+    DailyUsage,
+    Feedback,
+    PlayerRecap,
+    QuestionReport,
+    RefreshToken,
+    SharedQuiz,
+    SharedQuizResult,
+    UsageCounter,
+    User,
+)
 from ..usage.tracker import _month_start
 from .app_attest import AppAttestError
 from .apple_oauth import AppleOAuthClient, AppleOAuthError
@@ -109,34 +124,6 @@ async def bootstrap_with_assertion(
     return anon_id, issued.raw_token
 
 
-async def user_profile_fields(
-    sessionmaker, subject_id: str
-) -> tuple[Optional[str], Optional[str]]:
-    """The stored ``(full_name, email)`` for a token subject, or ``(None, None)``.
-
-    #78: an Apple-upgraded account's subject is users.id — round-trip its
-    full_name/email on refresh too, or a signed-in user's stored name silently
-    disappears client-side on every routine refresh (~900s), not just on
-    sign-out/re-sign-in. Plain anon subjects are also UUIDs, so the lookup
-    runs for them too and simply finds no row; the parse guard only filters
-    legacy non-UUID device ids."""
-    full_name: Optional[str] = None
-    email: Optional[str] = None
-    try:
-        user_uuid = uuid.UUID(subject_id)
-    except ValueError:
-        user_uuid = None
-    if user_uuid is not None:
-        async with sessionmaker() as session:
-            user = (
-                await session.execute(select(User).where(User.id == user_uuid))
-            ).scalar_one_or_none()
-        if user is not None:
-            full_name = user.full_name
-            email = user.email
-    return full_name, email
-
-
 async def resolve_account(subject: AuthSubject, session: AsyncSession) -> User:
     """Resolve an authenticated subject to its ``users`` row, or reject.
 
@@ -159,28 +146,191 @@ async def resolve_account(subject: AuthSubject, session: AsyncSession) -> User:
     return user
 
 
-async def erase_account(session: AsyncSession, user: User) -> None:
+async def resolve_anonymous(
+    subject: AuthSubject, session: AsyncSession
+) -> Optional[AnonymousIdentity]:
+    """The caller's anonymous identity, or None when the bearer is not an anon.
+
+    Anonymous users have a server-side identity (and data) from first launch, so
+    GDPR erasure / App Store 5.1.1(v) deletion and the Art. 20 export must work
+    without signing in.
+
+    A ``users.id`` is never an anon, even though starting a quiz upserts an
+    identity row for it too (``identity._touch_identity`` runs for every bearer):
+    without this check a signed-in player's deletion took the anon branch and
+    left the account alive (#239)."""
+    if not subject.authenticated or not subject.subject_id:
+        return None
+    anon = (
+        await session.execute(
+            select(AnonymousIdentity).where(
+                AnonymousIdentity.anon_id == subject.subject_id
+            )
+        )
+    ).scalar_one_or_none()
+    if anon is None or await _is_account_id(session, subject.subject_id):
+        return None
+    return anon
+
+
+async def _is_account_id(session: AsyncSession, subject_id: str) -> bool:
+    try:
+        user_id = uuid.UUID(subject_id)
+    except ValueError:
+        return False  # e.g. a legacy ``dev_…`` id is never a users.id
+    return (
+        await session.execute(select(User.id).where(User.id == user_id))
+    ).first() is not None
+
+
+async def erase_account(session: AsyncSession, user: User) -> list[str]:
     """Erase the account's local data in the caller's transaction (GDPR Art. 17).
 
-    The ``users`` row, its ``daily_usage`` (keyed on ``subject_id`` == ``users.id``)
+    The ``users`` row, its ``daily_usage`` and ``analytics_events`` (keyed on ``subject_id`` == ``users.id``)
     and its ``refresh_tokens`` (filtered on ``anon_id`` == ``users.id`` — migration
     0004 dropped the cascade, so these go explicitly). The merged anonymous trail
     is de-linked by nulling ``upgraded_to_user_id``; the leftover anon row is then
     an unlinked random id (not personal data) and, unlike deleting it, the
-    device's App Attest key binding is left intact. The caller commits."""
+    device's App Attest key binding is left intact.
+
+    In-app ``feedback`` rows are deleted outright (screenshot, dictation audio,
+    logs, free text). Custom pack orders and their packs stay for refunds and
+    accounting but are unlinked (see ``_unlink_pack_orders``). Purchase records
+    (``subscription``, ``credit_ledger``, ``revoked_transactions``) are kept
+    untouched: accounting/refund law requires them. Quiz sessions and ratings
+    are unlinked by the route in the same transaction
+    (``SessionManager.forget_user``). The caller commits.
+
+    Sign-in does not re-key feedback, analytics or sessions (pack orders it does,
+    #217.2, but one bought while signed out may still wait for the next sign-in),
+    so what the person produced *before* signing in still sits under the linked
+    anon ids.
+    Those trails are erased the same way, or de-linking would leave them behind.
+    Returns every subject id erased (account + linked anons) for the route's
+    ratings-store unlink."""
     user_id = str(user.id)
-    await _preserve_month_usage_on_anons(session, user_id)
+    anon_ids = await linked_anon_ids(session, user_id)
+    await _preserve_month_usage_on_anons(session, user_id, anon_ids)
     await session.execute(delete(DailyUsage).where(DailyUsage.subject_id == user_id))
+    # #207.13 cost-cap counters (today's only). The linked anons keep theirs,
+    # like their month usage above: the device stays bound to them.
+    await session.execute(
+        delete(UsageCounter).where(UsageCounter.subject_id == user_id)
+    )
+    subject_ids = [user_id, *anon_ids]
+    await _erase_personal_trail(session, subject_ids)
     await session.execute(delete(RefreshToken).where(RefreshToken.anon_id == user_id))
     await session.execute(
         update(AnonymousIdentity)
         .where(AnonymousIdentity.upgraded_to_user_id == user_id)
         .values(upgraded_to_user_id=None)
     )
+    # The row starting a quiz upserted under the account's own id (#239): it
+    # names the deleted account and no device key is bound to it.
+    await session.execute(
+        delete(AnonymousIdentity).where(AnonymousIdentity.anon_id == user_id)
+    )
     await session.execute(delete(User).where(User.id == user.id))
+    return subject_ids
 
 
-async def _preserve_month_usage_on_anons(session: AsyncSession, user_id: str) -> None:
+async def erase_anonymous(session: AsyncSession, anon_id: str) -> None:
+    """Erase an anonymous user's data in the caller's transaction (GDPR Art. 17).
+
+    Same trail as an account erasure (feedback, analytics, pack orders unlinked)
+    plus the anon's refresh tokens; the route unlinks sessions and ratings. The
+    ``anonymous_identities`` row and the *current month's* ``daily_usage`` stay,
+    for the reason ``_preserve_month_usage_on_anons`` gives: the device's App
+    Attest key stays bound to this anon, so dropping the counters would make
+    erase→re-bootstrap a free quota reset. Older usage rows go. Purchase
+    records stay (accounting). The caller commits."""
+    await _erase_personal_trail(session, [anon_id])
+    await session.execute(
+        delete(DailyUsage).where(
+            DailyUsage.subject_id == anon_id, DailyUsage.usage_date < _month_start()
+        )
+    )
+    await session.execute(delete(RefreshToken).where(RefreshToken.anon_id == anon_id))
+
+
+async def _erase_personal_trail(session: AsyncSession, subject_ids: list[str]) -> None:
+    """Delete feedback, analytics events, recap snapshots, daily challenge plays (their answers
+    cascade) shared quizzes / results and crew removals, and unlink pack orders for each id. A deleted play drops out of
+    that day's crowd numbers too."""
+    await session.execute(
+        delete(AnalyticsEvent).where(AnalyticsEvent.subject_id.in_(subject_ids))
+    )
+    await session.execute(
+        delete(DailyChallengePlay).where(DailyChallengePlay.subject_id.in_(subject_ids))
+    )
+    await session.execute(delete(Feedback).where(Feedback.user_id.in_(subject_ids)))
+    await session.execute(
+        delete(PlayerRecap).where(PlayerRecap.subject_id.in_(subject_ids))
+    )
+    # #232: their shared quizzes (friends' results on them cascade) and their
+    # results on others' — both show a name and a score to other players.
+    await session.execute(
+        delete(SharedQuiz).where(SharedQuiz.sender_subject_id.in_(subject_ids))
+    )
+    await session.execute(
+        delete(SharedQuizResult).where(SharedQuizResult.subject_id.in_(subject_ids))
+    )
+    # #239: crew removals, both who they removed and who removed them.
+    await session.execute(
+        delete(DailyCrewRemoval).where(
+            DailyCrewRemoval.subject_id.in_(subject_ids)
+            | DailyCrewRemoval.removed_subject_id.in_(subject_ids)
+        )
+    )
+    # #255: question reports carry the player's own words and answer.
+    await session.execute(
+        delete(QuestionReport).where(QuestionReport.subject_id.in_(subject_ids))
+    )
+    # #256: which questions they were served is personal data too.
+    await session.execute(
+        delete(AskedQuestion).where(AskedQuestion.subject_id.in_(subject_ids))
+    )
+    for subject_id in subject_ids:
+        await _unlink_pack_orders(session, subject_id)
+
+
+async def linked_anon_ids(session: AsyncSession, user_id: str) -> list[str]:
+    return list(
+        (
+            await session.execute(
+                select(AnonymousIdentity.anon_id).where(
+                    AnonymousIdentity.upgraded_to_user_id == user_id
+                )
+            )
+        )
+        .scalars()
+        .all()
+    )
+
+
+async def _unlink_pack_orders(session: AsyncSession, user_id: str) -> None:
+    """Unlink the account's custom pack orders and packs (quiz-pack-api tables in
+    the same Postgres; Core ``text()`` so quiz-agent never imports pack-api models).
+
+    The rows stay, text included (founder decision 2026-10-07): an order is the
+    purchase's accounting/refund record and the pack is what was delivered for
+    it. Only ``user_id`` is nulled (nullable on both tables). A nulled pack owner
+    also makes the pack unplayable for everyone, since the play-time ownership
+    check is ``user_id = :subject``."""
+    params = {"uid": user_id}
+    await session.execute(
+        text("UPDATE question_packs SET user_id = NULL WHERE user_id = :uid"),
+        params,
+    )
+    await session.execute(
+        text("UPDATE generation_orders SET user_id = NULL WHERE user_id = :uid"),
+        params,
+    )
+
+
+async def _preserve_month_usage_on_anons(
+    session: AsyncSession, user_id: str, anon_ids: list[str]
+) -> None:
     """Carry the account's *current calendar month* question counts back onto its
     linked anonymous identities before the GDPR erasure drops its usage rows.
 
@@ -210,17 +360,6 @@ async def _preserve_month_usage_on_anons(session: AsyncSession, user_id: str) ->
     )
     if not month_rows:
         return
-    anon_ids = (
-        (
-            await session.execute(
-                select(AnonymousIdentity.anon_id).where(
-                    AnonymousIdentity.upgraded_to_user_id == user_id
-                )
-            )
-        )
-        .scalars()
-        .all()
-    )
     for anon_id in anon_ids:
         for row in month_rows:
             await session.execute(
@@ -243,7 +382,11 @@ async def _preserve_month_usage_on_anons(session: AsyncSession, user_id: str) ->
 
 
 async def usage_history(session: AsyncSession, subject_id: str) -> list[DailyUsage]:
-    """The account's full per-day usage rows, oldest first (GDPR Art. 20 export)."""
+    """The subject's full per-day usage rows, oldest first (GDPR Art. 20 export).
+
+    For an account this already covers its pre-sign-in usage: sign-in sums the
+    linked anon's rows into the account's (``merge_anonymous_identity``), so
+    adding the anon rows again would double-count."""
     return list(
         (
             await session.execute(
@@ -262,8 +405,12 @@ async def revoke_apple_grant(
     cipher: Optional[AppleTokenCipher],
     encrypted: Optional[bytes],
     user_id: str,
+    *,
+    client_id: Optional[str] = None,
 ) -> None:
     """Best-effort Apple token revoke for a just-deleted account (F4).
+
+    ``client_id`` is the app that obtained the token (#234); None = primary.
 
     Never raises: the GDPR delete already committed, so neither a missing refresh
     token, an unconfigured client, a decrypt error, nor an Apple outage may undo it.
@@ -285,7 +432,7 @@ async def revoke_apple_grant(
         )
         return
     try:
-        await oauth_client.revoke(cipher.decrypt(encrypted))
+        await oauth_client.revoke(cipher.decrypt(encrypted), client_id=client_id)
         logger.info("Revoked Apple grant for deleted account %s.", user_id)
     except AppleOAuthError:
         logger.warning(

@@ -1,0 +1,262 @@
+[
+{
+"id": "45558c0f-1e52-43fd-833c-e7ced71494be",
+"category": "entertainment",
+"reason": "fans_only"
+},
+{
+"id": "6113d5aa-4ff7-43e7-9714-03e58f2e4326",
+"category": "entertainment",
+"reason": "fans_only"
+},
+{
+"id": "4e4c8d26-d529-4651-aa13-c159fa7c8840",
+"category": "entertainment",
+"reason": "fans_only"
+},
+{
+"id": "1b88a6b7-8312-4929-8736-1e2a6f1dec58",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "4bb6ad9a-2775-4bad-abcf-3bd6ff38f50d",
+"category": "entertainment",
+"reason": "fans_only"
+},
+{
+"id": "fa149a6d-494f-4c78-8237-8fd78c3f5ec3",
+"category": "entertainment",
+"reason": "fans_only"
+},
+{
+"id": "089ed3c3-6627-4861-95e7-7fa4b14854c6",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "2ba44b11-6a07-4b30-89a9-18c89e543b96",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "dad5cc85-3ab1-43f6-a34b-d49a7ef93a04",
+"category": "entertainment",
+"reason": "foreign_detail"
+},
+{
+"id": "83ec1eea-280a-4e27-a214-bf76b07a0e0c",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "342f25d4-7ba6-4507-841f-70ed9f1c03f0",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "f58249c3-9ead-4c4c-b2e3-1d2724d5f2ae",
+"category": "entertainment",
+"reason": "fans_only"
+},
+{
+"id": "0315373c-3003-4e9d-81d0-fc0e9b057b4a",
+"category": "entertainment",
+"reason": "fans_only"
+},
+{
+"id": "d3a71fa4-cf31-4af2-aaf3-fe2196b6111a",
+"category": "entertainment",
+"reason": "obscure"
+},
+{
+"id": "d22b3c73-e4f4-413e-9e9d-c155fa3a8695",
+"category": "entertainment",
+"reason": "obscure"
+},
+{
+"id": "a27dc2cf-39d0-4f17-9ad1-dd5725690f37",
+"category": "entertainment",
+"reason": "obscure"
+},
+{
+"id": "775c84ab-d61b-42d8-9b84-859abf2d9982",
+"category": "entertainment",
+"reason": "foreign_detail"
+},
+{
+"id": "f6ddbedf-3ef4-4fd1-b319-b45626b19c69",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "13d6026d-1283-4e44-ae99-11298ae32066",
+"category": "entertainment",
+"reason": "fans_only"
+},
+{
+"id": "d493c43a-8773-4692-add5-d968c63ef82f",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "5e0f31f4-b198-4303-91d5-298f69af2e45",
+"category": "entertainment",
+"reason": "fans_only"
+},
+{
+"id": "f0caa373-5ce1-499d-a23b-7b7927ca5fb5",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "fb847b30-4ced-4fcb-87da-c974564042f7",
+"category": "food-everyday",
+"reason": "foreign_detail"
+},
+{
+"id": "fab4fb97-1b8e-4744-be3d-04c945276941",
+"category": "food-everyday",
+"reason": "record_trivia"
+},
+{
+"id": "04a9736a-c00d-45df-9d27-5ab0824a7448",
+"category": "geography-world",
+"reason": "too_hard"
+},
+{
+"id": "ec16c9d1-5213-4fcc-b9c8-fc56bddbae24",
+"category": "geography-world",
+"reason": "record_trivia"
+},
+{
+"id": "028b589f-38bf-4c8c-bfeb-7d6a2d89e5e8",
+"category": "geography-world",
+"reason": "obscure"
+},
+{
+"id": "d0984090-2baf-41f4-b73b-c7d6c33616c2",
+"category": "geography-world",
+"reason": "record_trivia"
+},
+{
+"id": "ce9db11d-019b-49ae-89a7-087c320cc15d",
+"category": "geography-world",
+"reason": "dull"
+},
+{
+"id": "fdb1ebee-5e24-4b6b-a5a5-a2d070d1ffd4",
+"category": "history",
+"reason": "dull"
+},
+{
+"id": "670a535b-2f5d-4af6-a910-374d07a5066a",
+"category": "history",
+"reason": "record_trivia"
+},
+{
+"id": "1c4e5298-8833-4b6e-9941-de954d11329f",
+"category": "history",
+"reason": "record_trivia"
+},
+{
+"id": "74b7d99b-098f-432f-8c03-edfff28836e0",
+"category": "history",
+"reason": "too_hard"
+},
+{
+"id": "0f71b58c-4f74-4447-804c-6d7a7d442322",
+"category": "history",
+"reason": "too_hard"
+},
+{
+"id": "b255196f-f80e-46b6-84b1-6ac81335cb07",
+"category": "movies-music",
+"reason": "fans_only"
+},
+{
+"id": "bca59889-8460-4397-832f-0c63ec7ef69e",
+"category": "movies-music",
+"reason": "foreign_detail"
+},
+{
+"id": "2444cadf-4d08-4448-a852-bcb300bdf016",
+"category": "movies-music",
+"reason": "fans_only"
+},
+{
+"id": "bfd6cee9-36e4-4b29-8334-b0f5ff0d06bc",
+"category": "movies-music",
+"reason": "too_hard"
+},
+{
+"id": "1dbfa59e-f7a0-498e-a09d-e16a09708810",
+"category": "movies-music",
+"reason": "too_hard"
+},
+{
+"id": "5026b5d7-eb00-42f0-b8ac-9a4cd6831a8a",
+"category": "movies-music",
+"reason": "record_trivia"
+},
+{
+"id": "d7ceb10c-5bd1-4a42-8b46-cc982b3894d0",
+"category": "movies-music",
+"reason": "fans_only"
+},
+{
+"id": "0b5247d9-8c8a-4be5-b784-d41ea1ac7091",
+"category": "movies-music",
+"reason": "too_hard"
+},
+{
+"id": "39614a77-20da-4ab2-9575-94fb7d439c7c",
+"category": "science-nature",
+"reason": "too_hard"
+},
+{
+"id": "538398e6-8c84-4ca7-ab3b-26694c95926d",
+"category": "science-nature",
+"reason": "too_hard"
+},
+{
+"id": "d518b2ee-0eb3-4bab-96ef-8082d4571a45",
+"category": "science-nature",
+"reason": "foreign_detail"
+},
+{
+"id": "582f3c22-e76b-4941-9c0f-48465457bdfd",
+"category": "sports",
+"reason": "record_trivia"
+},
+{
+"id": "49c5a34c-c293-46fa-8a4b-8501c0c20c62",
+"category": "sports",
+"reason": "fans_only"
+},
+{
+"id": "0877f901-3f48-4034-9aca-dbeef9720cea",
+"category": "sports",
+"reason": "record_trivia"
+},
+{
+"id": "c7424f59-0452-44a0-9283-e8684382d254",
+"category": "sports",
+"reason": "record_trivia"
+},
+{
+"id": "ac6fe737-236e-45c7-a9cf-e66cf94f08ad",
+"category": "sports",
+"reason": "fans_only"
+},
+{
+"id": "2b5e54e5-5dca-4a2d-a748-3812c48153cc",
+"category": "sports",
+"reason": "fans_only"
+},
+{
+"id": "68202812-80fa-46a3-ae47-0144d2268c26",
+"category": "sports",
+"reason": "record_trivia"
+}
+]

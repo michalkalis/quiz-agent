@@ -1,0 +1,1659 @@
+{
+ "run": "fresh-topup",
+ "date": "2026-12-17",
+ "iso_week": "2026-W51",
+ "dry_run": false,
+ "order": [
+  "sk"
+ ],
+ "max_usd": 15.0,
+ "cap_hit": false,
+ "languages": {
+  "sk": {
+   "status": "done",
+   "reason": null,
+   "seeds": 22,
+   "seed_candidates": 34,
+   "seed_digest_lines": 0,
+   "seed_harvested": 0,
+   "seed_dropped": {
+    "page_mismatch": 1,
+    "low_fame": 11
+   },
+   "page_check": {
+    "page_ok": 33,
+    "page_mismatch": 1,
+    "page_unchecked": 0
+   },
+   "domestic_share": 0.82,
+   "fame_checked": true,
+   "cost": {
+    "seeds_usd": 0.0,
+    "seed_gather_usd": 0.0,
+    "seed_pick_usd": 0.0,
+    "total_usd": 0.0,
+    "model_usd": 0.0,
+    "factcheck_search_usd": 0.0
+   },
+   "unpriced_models": [
+    "session:opus",
+    "session:sonnet"
+   ],
+   "generated": 14,
+   "approved": 0,
+   "pending": 14,
+   "inserted": 14,
+   "dropped": {},
+   "pending_reasons": {
+    "gates_v2=factcheck_unchecked:monthly budget reached": 11,
+    "gates_v2=language_fail": 3
+   },
+   "questions": [
+    {
+     "id": "7592a964-0942-41ff-a17d-37379e6293c7",
+     "question": "Nitrianski pankáči Horkýže Slíže vydali v auguste 2026 po piatich rokoch album s názvom …A čarovné slovíčko? Čo chce rodič od dieťaťa, keď mu podá cukrík a opýta sa práve toto?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Aby povedalo prosím alebo ďakujem",
+     "alternative_answers": [
+      "Prosím",
+      "Ďakujem",
+      "Aby poďakovalo",
+      "Aby poprosilo",
+      "Aby bolo slušné / zdvorilé",
+      "Slušné slovo, prosím či ďakujem"
+     ],
+     "headline_answer": "Aby povedalo prosím alebo ďakujem",
+     "topic": "Slovenská hudba – Horkýže Slíže",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [
+      "Horkýže Slíže",
+      "slovenská hudba",
+      "album 2026",
+      "punk",
+      "Nitra"
+     ],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:50:42.718244",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.teraz.sk/slovensko/horkyze-slize-chystaju-po-piatich-r/957201-clanok.html",
+     "source_excerpt": "Horkýže Slíže chystajú po piatich rokoch nový album ...A čarovné slovíčko?",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "open",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": null,
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "source_attribution": "fabricated_citation_stripped",
+       "topicality": {
+        "tier": "quarter",
+        "event_date": "2026-08-01",
+        "rationale": "Hinges on a notable album release from August 2026 that stays in conversation for a season."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Album ...A čarovné slovíčko? vyšlo 28. augusta 2026 po piatich rokoch (teraz.sk, Wikipédia); odpoveď 'prosím/ďakujem' zodpovedá bežnému významu 'čarovného slovíčka'.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": "sk",
+        "reason": "Slovak punk band Horkýže Slíže and their album; the answer itself is general politeness (please/thank you) but the framing relies on domestic band knowledge",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:00:19.346227+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Čarovné slovíčko je to zdvorilé „prosím“ či „ďakujem“, bez ktorého dieťa cukrík nedostane, a Horkýže Slíže si túto otázku z detstva požičali do názvu albumu so šestnástimi skladbami.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "sk"
+    },
+    {
+     "id": "5226b3b4-7de5-48d8-8fc8-c8f60aa102e1",
+     "question": "V ktorej krajine mala Ewa Farna hit číslo jeden s piesňou Ewakuacja?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "V Poľsku",
+     "alternative_answers": [
+      "Poľsko"
+     ],
+     "headline_answer": null,
+     "topic": "Hudba",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:52:47.442765",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Ewa_Farna",
+     "source_excerpt": "\"Ewakuacja\" (2010) – peak position 1 (Poland)",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Slovaks know Farna as a Czech pop star and SuperStar judge. Her chart-topper abroad came from the neighbouring country, and the Polish spelling of the title is a fair clue.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Hit from 2009; general music trivia."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Wikipedia's singles table shows Ewakuacja peaking at No. 1 on the Polish chart, with no Czech or Slovak chart entry; the exact Polish chart wasn't confirmed.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Geography/music fact: Polish chart success; answerable from the name Ewakuacja and general knowledge, and Poland is a well-known country",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:00:19.481800+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Ewakuacja v roku 2010 vyhrala poľský rebríček Top Airplay. Farna, rodáčka z Třinca, spieva po česky aj po poľsky.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "225c76f1-533c-4d37-9e77-8dd93cc0a850",
+     "question": "V ktorom newyorskom hoteli sa ubytuje Kevin vo filme Sám doma 2?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Plaza",
+     "alternative_answers": [
+      "Hotel Plaza",
+      "The Plaza"
+     ],
+     "headline_answer": null,
+     "topic": "Vianočné filmy",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:52:47.442959",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Home_Alone_2:_Lost_in_New_York",
+     "source_excerpt": "Kevin stays at the Plaza Hotel.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "It's a Christmas TV ritual in Slovakia. Everyone has seen the lobby scene, but naming the hotel takes a real memory.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Classic film trivia."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Kevin checks into the Plaza Hotel in Home Alone 2: Lost in New York, per Wikipedia.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Internationally known film Home Alone 2 and the Plaza Hotel in New York",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:00:19.717911+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Kevin si v hoteli Plaza zaplatí luxusnú izbu otcovou kreditnou kartou, čím podozrivému personálu riadne zamotá hlavu.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "a9c67eb2-a495-422d-a1c7-017f3e402520",
+     "question": "Ako sa volá plyšový medvedík pána Beana?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Teddy",
+     "alternative_answers": [
+      "Tedy"
+     ],
+     "headline_answer": null,
+     "topic": "Komédia",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:52:47.442983",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.tvmaze.com/episodes/320601/mr-bean-1x02-missing-teddy",
+     "source_excerpt": "mr bean 1x02 missing teddy",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "It's a mega-famous character, and the answer is charmingly simple. People hesitate, then laugh when they hear it.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Classic TV trivia."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Mr. Bean's teddy bear is widely known as Teddy, including in the episode 'Missing Teddy' and the animated series, though the name is only loosely official in the live-action show.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Mr. Bean's teddy bear is internationally known pop culture",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:00:19.857628+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Teddy je Beanov najvernejší kamarát. Bean sa s ním rozpráva, dáva mu darčeky a ukladá ho spať.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "b3ed17e3-50e3-45d2-903a-84d21b137256",
+     "question": "Ako sa volá strašidelný maskot skupiny Iron Maiden?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Eddie",
+     "alternative_answers": [
+      "Eddie the Head",
+      "Edi"
+     ],
+     "headline_answer": null,
+     "topic": "Metal",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:52:47.443007",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Eddie_(Iron_Maiden)",
+     "source_excerpt": "Eddie, also called \"Eddie the Head,\" is the mascot of the English heavy metal band Iron Maiden.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Many people know Eddie's face from T-shirts without knowing his name. The Bratislava stadium gig gives it a fresh hook.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Long-standing band mascot trivia."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Eddie is Iron Maiden's long-standing mascot, and I found no newer development that changes this (https://en.wikipedia.org/wiki/Eddie_(Iron_Maiden)).",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Iron Maiden mascot Eddie is internationally known music culture",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "fail",
+         "findings": [
+          "explanation: grammar “Eddie strašia”"
+         ],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "verdict": "hold",
+        "reasons": [
+         "language_fail"
+        ],
+        "checked_at": "2026-12-17T09:00:19.147649+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Eddie strašia na takmer všetkých obaloch albumov aj na koncertoch. Kapela v máji 2026 zahrala na Národnom futbalovom štadióne v Bratislave.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "56749acb-b5dd-47d9-a9e3-659c9f76f5de",
+     "question": "Reality šou Farma mala v 18. sérii z roku 2026 podtitul „Vo víne je pravda“. Čo podľa tohto starého latinského príslovia víno s človekom robí?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Rozviaže mu jazyk, povie pravdu",
+     "alternative_answers": [
+      "Opitý človek hovorí pravdu",
+      "Človek po víne prezradí, čo si naozaj myslí",
+      "Odhalí jeho pravú tvár",
+      "Prestane klamať a pretvarovať sa",
+      "Vyzradí tajomstvá"
+     ],
+     "headline_answer": "Rozviaže mu jazyk, povie pravdu",
+     "topic": "Farma – 18. séria (2026)",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [
+      "Farma",
+      "Markíza",
+      "reality šou",
+      "príslovie",
+      "víno",
+      "2026"
+     ],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:54:26.363030",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.markiza.sk/relacie/farma/clanok/1045614-vo-vine-je-pravda-sledujte-nove-zabery-z-farmy-18",
+     "source_excerpt": "Vo víne je pravda: Sledujte nové zábery z Farmy 18",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "open",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": null,
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "source_attribution": "fabricated_citation_stripped",
+       "topicality": {
+        "tier": "quarter",
+        "event_date": "2026-03-01",
+        "rationale": "Framed around the 2026 Farma season's subtitle, a TV season that stays in conversation for a few months."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Markíza's own page confirms Farma 18 carries the subtitle 'Vo víne je pravda'. The answer is the standard reading of 'In vino veritas' (wine loosens the tongue and makes people tell the truth).",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": "sk",
+        "reason": "Slovak reality show Farma season; however the answer is the Latin proverb 'in vino veritas', which is general knowledge",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "fail",
+         "findings": [
+          "answer: unnatural “Rozviaže mu jazyk, povie pravdu”"
+         ],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "verdict": "hold",
+        "reasons": [
+         "language_fail"
+        ],
+        "checked_at": "2026-12-17T09:00:19.147655+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Príslovie pochádza z latinského „in vino veritas“: kto si vypije, prestane sa pretvarovať a vyklopí, čo si naozaj myslí. Pre reality šou plnú intríg a aliancií sa ako podtitul hodilo dokonale.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "sk"
+    },
+    {
+     "id": "e3f63d8c-6456-4c13-b3cc-c32bba38f051",
+     "question": "Ktorá postava zo seriálov Disney dala názov hitu rapera Calina?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Hannah Montana",
+     "alternative_answers": [
+      "Hannah"
+     ],
+     "headline_answer": null,
+     "topic": "Rap a pop",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:56:31.644197",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.theculture.cz/en/artists/calin",
+     "source_excerpt": "The hit Hannah Montana spent 32 weeks at the top of the Czech digital chart.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_recall",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "It seems odd for a rapper to name a hit after a Disney teen character. A player who knows nothing about Calin can still reason from the Disney clue to the most famous Disney TV heroine.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Pop-culture trivia about an existing song, not tied to recent news."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Calin's 2022 hit 'Hannah Montana' (album Popstar) was 32 weeks at no. 1 on the Czech chart, and Hannah Montana is the Disney Channel series' title character (https://www.theculture.cz/en/artists/calin).",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Disney's Hannah Montana is internationally known; Calin is a known rapper song reference",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:00:20.008452+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Calinov hit Hannah Montana dlhé týždne vládol českému digitálnemu rebríčku. Rapera preslávil aj na Slovensku, kde neskôr zasadol do poroty SuperStar.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "6a473451-e8ae-411d-8268-d9d482a1fb1f",
+     "question": "Marika Gombitová oslávila v septembri 2026 sedemdesiatku. V ktorej skupine na začiatku kariéry spievala?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Modus",
+     "alternative_answers": [
+      "skupina Modus"
+     ],
+     "headline_answer": null,
+     "topic": "Slovenská populárna hudba",
+     "category": "entertainment",
+     "difficulty": "hard",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:56:31.644231",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Marika_Gombitov%C3%A1",
+     "source_excerpt": "gained early acclaim while a member of Modus",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "short_context",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Gombitová is known as a solo legend. Many players forget she broke through as the voice of a band.",
+       "topicality": {
+        "tier": "month",
+        "event_date": "2026-09-01",
+        "rationale": "Hooked on a milestone birthday celebration that people talk about for a few weeks."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Gombitová (b. 12 Sept 1956) joined Modus in 1976 and rose to fame there; she earlier sang in minor groups (Matador, Profily), a minor ambiguity.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": "sk",
+        "reason": "Slovak singer Marika Gombitová and her early band Modus, domestic music knowledge",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:00:20.224496+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Ako speváčka Modusu sa koncom 70. rokov dostala do povedomia celého Československa. Potom sa vydala na veľkú sólovú dráhu.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "sk"
+    },
+    {
+     "id": "8a9e20f0-8c2b-46f7-af2e-50d57a90feee",
+     "question": "Akú prezývku má Peter Hrivňák, spevák kapely Horkýže Slíže?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Kuko",
+     "alternative_answers": [],
+     "headline_answer": null,
+     "topic": "Slovenský rock a punk",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:56:31.644289",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Hork%C3%BD%C5%BEe_Sl%C3%AD%C5%BEe",
+     "source_excerpt": "Peter 'Kuko' Hrivňák – vocals (1992–present), bass guitar (1992–2018)",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_recall",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Almost every Slovak has sung along to Horkýže Slíže, but few could name the singer. His short nickname is the half-remembered detail that clicks.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Evergreen music trivia about a band member's nickname."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Wikipedia confirms Peter Hrivňák, vocalist of Horkýže Slíže, is nicknamed 'Kuko'; no newer developments contradict this.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": "sk",
+        "reason": "Nickname of the frontman of Slovak band Horkýže Slíže, domestic music knowledge",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:00:20.364487+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Kuko je hlasom nitrianskej kapely, ktorá vznikla v roku 1992. V roku 2026 vydala nový album po piatich rokoch.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "sk"
+    },
+    {
+     "id": "f7412f57-9944-4bbf-ad1a-ce046a191eeb",
+     "question": "Čo nájde Popoluška v treťom oriešku?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Svadobné šaty",
+     "alternative_answers": [
+      "svadobné šaty",
+      "šaty na svadbu"
+     ],
+     "headline_answer": null,
+     "topic": "Vianočné rozprávky",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:56:31.644417",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Three_Wishes_for_Cinderella",
+     "source_excerpt": "Not verified by fetch this session; the film's plot has the third nut containing a wedding dress.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_recall",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Everyone remembers the magic nuts but mixes up their order. The third one leads naturally to the happy ending, so players can reason their way there.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Classic Christmas film trivia, evergreen."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "In Tři oříšky pro Popelku (1973) the third nut contains the wedding dress (first: hunting outfit, second: ball gown); this is from memory and I did not fetch the page.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Cinderella-type fairy tale (Three Wishes for Cinderella); wedding dress is known from the classic Czechoslovak-German film but the tale is widely known",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:00:20.512335+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Prvý oriešok jej dá poľovnícky odev a druhý plesové šaty. Tretí ju už oblečie na svadbu s princom.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "8cc0f53e-929f-44bf-918e-e9a39674a514",
+     "question": "Aké zviera si vezme za ženu Oslík vo filmoch o Shrekovi?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Dračicu",
+     "alternative_answers": [
+      "draka",
+      "drak",
+      "dračica"
+     ],
+     "headline_answer": null,
+     "topic": "Animované filmy",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:56:31.644453",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Donkey_(Shrek)",
+     "source_excerpt": "Donkey proposes to Dragon at Shrek and Fiona's wedding reception, after the dragon has swallowed Lord Farquaad.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_recall",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "A talking donkey marrying a fire-breathing dragon is absurd enough to stick. Anyone who saw the first film has a path to the answer.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "General animated film trivia, not news."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Dragon, a female dragon (dračica), is Donkey's wife in the Shrek franchise, per Wikipedia's Donkey (Shrek) article; I found no newer development that changes this.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Shrek films, Donkey marries a dragon, international pop culture",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:00:20.746962+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Dračica strážila Fionin hrad, no Oslík si ju získal lichôtkami. Ich deti, napoly osly a napoly draky, sa objavia v ďalších filmoch.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "145441d0-2ceb-43e1-a424-e90663dc5666",
+     "question": "Na základe ktorého nárečia uzákonil hrdina filmu Štúr z roku 2026 spisovnú slovenčinu?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Stredoslovenského",
+     "alternative_answers": [
+      "Stredoslovenské nárečie",
+      "Stredoslovenské",
+      "Stredoslovenčina"
+     ],
+     "headline_answer": null,
+     "topic": "Slovenský film",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:58:46.462963",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.teraz.sk/slovensko/v-dejinach-slovenskeho-jazyka-zaujal-stu/309020-clanok.html",
+     "source_excerpt": "Štúr, Hurban and Hodža agreed on July 16, 1843 at the parsonage in Hlboké that the Central Slovak dialect would become the literary language.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Everyone knows Štúr 'created' Slovak, but few remember which dialect he based it on. The answer is school knowledge that a player can retrieve.",
+       "topicality": {
+        "tier": "quarter",
+        "event_date": "2026-10-01",
+        "rationale": "Tied to a notable 2026 Slovak film release that stays in conversation for a season; the premiere date is estimated."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Štúr codified standard Slovak on the Central Slovak dialect (1843 agreement, 1846 grammar); the 2026 film Štúr is a biopic about him (https://sfu.sk/en/films/stur/).",
+       "naturalness": {
+        "ok": false,
+        "problems": [
+         {
+          "kind": "unnatural",
+          "quote": "uzákonil"
+         }
+        ],
+        "rewrite": "Na základe ktorého nárečia kodifikoval hrdina filmu Štúr z roku 2026 spisovnú slovenčinu?",
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": "sk",
+        "reason": "Ľudovít Štúr codifying Slovak on the Central Slovak dialect, Slovak history and school curriculum",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "fail",
+         "findings": [
+          "question: unnatural “uzákonil”"
+         ],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "verdict": "hold",
+        "reasons": [
+         "language_fail"
+        ],
+        "checked_at": "2026-12-17T09:00:19.147658+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Štúr a jeho druhovia sa v roku 1843 dohodli, že spisovná slovenčina bude stáť na stredoslovenskom nárečí. Bernolák pred nimi siahol po západoslovenskom.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": "2026-12-30T00:00:00Z",
+     "local_scope": "sk"
+    },
+    {
+     "id": "33b68f0e-7207-4f17-81da-b2a0e30fed8b",
+     "question": "Približne koľko utržila hra GTA VI v prvý deň predaja v novembri 2026?",
+     "type": "text_multichoice",
+     "possible_answers": {
+      "a": "Asi 380 miliónov dolárov",
+      "b": "Asi 3,8 miliardy dolárov",
+      "c": "Asi 38 miliárd dolárov"
+     },
+     "correct_answer": "Asi 3,8 miliardy dolárov",
+     "alternative_answers": [],
+     "headline_answer": null,
+     "topic": "Videohry",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:58:46.463019",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.cleveland19.com/2026/11/21/grand-theft-auto-vi-sets-record-with-379b-first-day-retail-sales/",
+     "source_excerpt": "‘Grand Theft Auto VI’ sets record with $3.79B in first-day retail sales",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "order_of_magnitude",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Players anchor on film openings measured in hundreds of millions. A single game day in the billions overturns that assumption.",
+       "topicality": {
+        "tier": "year",
+        "event_date": "2026-11-19",
+        "rationale": "GTA VI's record-breaking launch is a headline entertainment result people will remember for about a year."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Take-Two/Rockstar reported ~$3.79B worldwide first-day retail sales (Nov 19, 2026), matching the ~3.8 billion option; Sensor Tower's $2.36B estimate is still closest to that option; https://www.cleveland19.com/2026/11/21/grand-theft-auto-vi-sets-record-with-379b-first-day-retail-sales/",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "GTA VI first-day sales is international gaming news",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:00:20.881876+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Za jediný deň to bolo asi 3,8 miliardy dolárov. To je viac, než väčšina hollywoodskych trhákov zarobí za celý čas v kinách.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": "2027-11-19T00:00:00Z",
+     "local_scope": null
+    },
+    {
+     "id": "b4ef6a26-c444-418c-8f02-3f7009802ed0",
+     "question": "Čo chce v slávnom príbehu ukradnúť zelený Grinch obyvateľom Ktovína?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Vianoce",
+     "alternative_answers": [
+      "Vianočné sviatky",
+      "Darčeky a Vianoce"
+     ],
+     "headline_answer": null,
+     "topic": "Rozprávky a filmy",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "sk",
+     "pack_id": null,
+     "prompt_seed": "347208e809624467",
+     "created_at": "2026-12-17T09:58:46.463044",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!",
+     "source_excerpt": "The Grinch... attempts to stop Christmas from coming by stealing Christmas presents and decorations from the Whos of Whoville.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "The question is seasonal for a December pack and easy to grab. The fun lies in the payoff about how long Carrey spent being made up for the role.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Classic story plot knowledge; seasonal but not news."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "The Grinch tries to steal Christmas from the Whos of Whoville (Ktovín), per https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!; no newer event affects this.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "The Grinch story by Dr. Seuss is internationally known",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:00:21.018753+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Grinch berie Ktovíňanom darčeky, stromčeky aj hostinu, no Vianoce aj tak prídu. Jim Carrey kvôli tejto úlohe trávil v maskérni denne niekoľko hodín.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    }
+   ]
+  }
+ },
+ "spent_usd": 0.0
+}

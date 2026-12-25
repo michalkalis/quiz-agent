@@ -5,9 +5,9 @@
 //  #131 Tracks B + C — the voice-answer question screen's footer, rebuilt after
 //  the founder's 2026-07-29 TestFlight session:
 //
-//   B. ONE countdown from the end of the question read to submit or expiry, living
-//      in the Record/Stop button. The THINK chip is gone; nothing the driver does
-//      may blank the number.
+//   B. ONE countdown from the end of the question read to submit or expiry.
+//      Nothing the driver does may blank the number. (#188 G11 moved it from the
+//      Record/Stop button into the listen bar: two copies of one countdown.)
 //   C. Footer row = Record · Type · Skip; while recording the screen shows the
 //      transcript card as its listening surface, not a second pink bar.
 //
@@ -30,6 +30,7 @@ struct QuestionFooterInspectorTests {
             silenceDetectionService: MockSilenceDetectionService()
         )
         vm.currentQuestion = Question.preview // .text → voice body
+        vm.settings.quickGame = true // the answer-time line belongs to a timed game
         vm.quizState = .askingQuestion
         return vm
     }
@@ -55,6 +56,41 @@ struct QuestionFooterInspectorTests {
         #expect(vm.quizState == .recording)
         #expect(vm.answerWindowRemaining > 0, "the number must NOT blank when the mic opens")
         #expect(vm.answerWindowTotal > 0, "…and the button's fill must still have a window to drain")
+    }
+
+    /// Founder 2026-12-10, "time belongs to the question": the ONE countdown is a
+    /// line on the question card, in the think window AND while recording; the
+    /// voice buttons carry no time at all.
+    @Test("the countdown is a line on the question card, not text in a button")
+    func countdownLivesOnTheCard() async throws {
+        let vm = makeVoiceViewModel()
+        vm.settings.thinkingTime = 10
+        vm.thinkingTimeCountdown = 7
+        let thinking = QuestionView(viewModel: vm)
+        try await ViewHosting.host(thinking) {
+            let tree = try thinking.inspect()
+            let line = try #require(try? tree.find(viewWithAccessibilityIdentifier: "question.countdown"))
+            #expect(try line.accessibilityLabel().string() == "7 seconds left", "VoiceOver reads the remaining seconds on the line")
+            let button = try #require(try? tree.find(viewWithAccessibilityIdentifier: "question.record"))
+            #expect(!Self.shows("7 s", in: button), "the button must show voice only, no time")
+        }
+
+        vm.quizState = .recording
+        vm.recordingCountdown = 12
+        #expect(vm.answerWindowRemaining == 12)
+        let recording = QuestionView(viewModel: vm)
+        try await ViewHosting.host(recording) {
+            let tree = try recording.inspect()
+            let button = try #require(try? tree.find(viewWithAccessibilityIdentifier: "question.stop"))
+            #expect(!Self.shows("12 s", in: button), "the listening button shows no time either")
+            let line = try #require(try? tree.find(viewWithAccessibilityIdentifier: "question.countdown"))
+            #expect(try line.accessibilityLabel().string() == "12 seconds left", "the recording window never goes blank")
+        }
+    }
+
+    /// Whether any text inside `view` reads `string`.
+    private static func shows(_ string: String, in view: InspectableView<some MultipleViewContent>) -> Bool {
+        view.findAll(ViewType.Text.self).contains { ((try? $0.string()) ?? "") == string }
     }
 
     /// The chip that used to carry it is gone from the voice screen — if it comes
@@ -102,13 +138,13 @@ struct QuestionFooterInspectorTests {
     /// re-shuffle is caught, not just presence. #171 Track C1: the order is read
     /// off the accessibility identifiers now — Type and Skip no longer render a
     /// visible word to sort by.
-    @Test("footer row reads Record · Type · Skip")
+    @Test("footer row reads Answer · Next · Type")
     func footerRowOrder() async throws {
         let vm = makeVoiceViewModel()
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            let expected = ["question.record", "question.textInputToggle", "question.skip"]
+            let expected = ["question.record", "question.skip", "question.textInputToggle"]
             // All three present…
             for id in expected {
                 #expect(throws: Never.self, "\(id) missing from the footer") {
@@ -131,21 +167,31 @@ struct QuestionFooterInspectorTests {
     /// the row, which is why #171's icon-only Skip could come back as a word).
     /// Type is not a voice command and stays icon-only, with its word kept for
     /// VoiceOver.
-    @Test("Start and Skip show their command words; Type stays icon-only")
+    ///
+    /// #194 (founder 2026-10-08) changes the primary title to "Answer" with a
+    /// mic: the button says what it does, while the "start" command keeps being
+    /// taught by the listen bar's chips.
+    @Test("Answer and Next are words; Type is an icon with its word as label")
     func commandButtonsShowTheirWords() async throws {
         let vm = makeVoiceViewModel()
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             let visible = tree.findAll(ViewType.Text.self).compactMap { try? $0.string() }
-            #expect(visible.contains("Start"), "the primary button's title is the voice command")
-            #expect(visible.contains("Skip"), "Skip is a voice command — the word is the hint")
+            #expect(visible.contains("Answer"), "the primary button says it opens the mic to answer")
             #expect(!visible.contains("Record"), "'Record' is not a word the driver can say")
-            #expect(!visible.contains("Type"), "Type is a tap, not a command — icon-only")
+            // #257.2 (founder 2026-12-08): "Next" is written as a word, the voice
+            // command that skips, so reading the button teaches it.
+            #expect(visible.contains("Next"), "Next is a word button now")
 
+            // Typing is not a voice command: an icon, its word kept for VoiceOver.
             let type = try tree.find(viewWithAccessibilityIdentifier: "question.textInputToggle")
-            #expect(try type.accessibilityLabel().string() == "Type",
-                    "Type must still announce its word to VoiceOver")
+            #expect(try type.accessibilityLabel().string() == "Type")
+            #expect(!visible.contains("Type"), "typing is the icon, not a word")
+
+            let skip = try tree.find(viewWithAccessibilityIdentifier: "question.skip")
+            #expect(try skip.find(ViewType.Button.self).accessibilityLabel().string() == "Next",
+                    "VoiceOver keeps the word it always read")
         }
     }
 
@@ -160,8 +206,6 @@ struct QuestionFooterInspectorTests {
     func recordingShowsOnlyTheAnswerBar() async throws {
         let vm = makeVoiceViewModel()
         vm.quizState = .recording
-        vm.recordingCoordinator.isStreamingSTT = false // batch path, nothing streamed yet
-        vm.recordingCoordinator.liveTranscript = ""
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
@@ -174,15 +218,16 @@ struct QuestionFooterInspectorTests {
         }
     }
 
-    /// The command bar keeps its slot while idle — and now names the words.
-    @Test("the command bar carries the concrete commands sub-line")
-    func commandBarShowsCommands() async throws {
+    /// #243.6 (founder 2026-11-24) reverses TF build 90: whenever the app
+    /// listens for commands the strip shows the words it listens for, so the
+    /// player knows what to say.
+    @Test("an armed command window lights the command buttons")
+    func armedWindowLightsTheButtons() async throws {
         let vm = QuizViewModel(
             networkService: MockNetworkService(),
             audioService: MockAudioService(),
             persistenceStore: MockPersistenceStore(),
-            silenceDetectionService: MockSilenceDetectionService(),
-            sttService: nil
+            silenceDetectionService: MockSilenceDetectionService()
         )
         vm.currentQuestion = Question.preview
         vm.quizState = .askingQuestion
@@ -192,9 +237,14 @@ struct QuestionFooterInspectorTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar.commands")
-            }
+            // #257.2: no bar, no words to read: the buttons themselves show that
+            // the app listens, and for which word.
+            let states = try tree.findAll(LivingVoiceButton.self).map { try $0.actualView().state }
+            #expect(states.count == 3, "Answer, Next and Repeat")
+            // Repeat has no audio to replay in this fixture, so it stays dimmed; the
+            // other two words are heard in the think window and must be lit.
+            #expect(states.filter { $0 == .listening }.count == 2, "Answer and Next are lit: \(states)")
+            #expect(states.contains(.disabled), "a Repeat with nothing to replay must not look available")
         }
     }
 }

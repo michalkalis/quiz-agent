@@ -1,0 +1,38 @@
+# texts
+setup-voice
+Hlasom
+Ovládaš ťuknutím
+setup-timed
+Na čas
+Bez odpočtu
+Kategória
+All Categories
+Kategória
+All Categories
+Náročnosť
+Easy
+Medium
+Hard
+Random
+Náročnosť
+Náročnosť
+Easy
+Medium
+Hard
+Random
+Náročnosť
+Všetky nastavenia kvízu
+Profil
+trubbo
+Nastavenia
+Štart
+# identifiers
+home.tile.voice
+home.tile.timed
+home-categories-menu
+home.difficulty
+home.difficulty
+home.allSettings
+home.profile
+home.settings
+home.startQuiz

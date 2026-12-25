@@ -1,0 +1,846 @@
+[
+ {
+  "id": "059887a3-2de0-5b4f-aa4a-dae4ca1d9dc6",
+  "question": "Z ktorého zvieraťa omylom vznikol creeper?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Tvorca hry pri robení prasaťa pomiešal výšku a šírku. Vyšlo z toho zvláštne vzpriamené stvorenie, a tak si ho nechal ako príšerku.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Creeper",
+  "source_excerpt": "A mistake in creating the model for pigs lead to an upright body, which was then used for creepers.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-01",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Z prasaťa",
+   "b": "Z kravy",
+   "c": "Z ovce",
+   "d": "Zo sliepky"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "c07baa61-71e2-5ee1-ae19-6d74a9a9b845",
+  "question": "Čo niekedy podáva železný golem osadníkom?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Železný golem je veľký strážca dediny, ale vie byť aj nežný. Občas v ruke drží červený vlčí mak a ponúka ho.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Iron_Golem",
+  "source_excerpt": "Iron golems can spawn poppies in their hands and offer them to villagers",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-02",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Vlčí mak",
+   "b": "Chlieb",
+   "c": "Smaragd",
+   "d": "Jablko"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "cc88eaa6-c2ac-56d0-b810-9c0a89e3805f",
+  "question": "Kam ťa dovedie delfín, keď ho nakŕmiš surovou rybou?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Delfín sa za rybu odvďačí. Dopláva k najbližšiemu vraku lode alebo k podmorským ruinám a stačí plávať za ním.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Dolphin",
+  "source_excerpt": "When dolphins are fed raw fish, they swim to the nearest shipwreck or ocean ruins",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-03",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Do jaskyne",
+   "b": "K vraku lode",
+   "c": "K osadníkom",
+   "d": "Na púšť"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "897c8ffb-6162-5001-b03e-93c60bac350e",
+  "question": "Kto v skutočnosti vydáva plačlivé zvuky ghasta?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Skladateľ hudby k Minecraftu nahral svoju mačku. Takto mrnčala, keď ju zobudil zo spánku.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Ghast",
+  "source_excerpt": "C418 revealed in an AMA on Reddit that ghast sounds are taken from his pet cat, who makes them when disturbed while sleeping.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Sova",
+   "b": "Pes",
+   "c": "Mačka",
+   "d": "Koza"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "8bd8f5ee-f3a3-5670-b7b3-b4037b620f02",
+  "question": "Žije axolotl aj naozaj, mimo Minecraftu?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Axolotl je skutočný mlok. Pôvodne žije v jazerách a mokradiach v Mexiku.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Axolotl",
+  "source_excerpt": "Axolotls originally inhabited a system of interconnected wetlands and lakes in the highlands of Mexico.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-05",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "283219cb-e663-5677-a1eb-6d6770c07405",
+  "question": "Môže sa v Minecrafte z hodeného vajca vyliahnuť kuriatko?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Vyjde to asi pri každom ôsmom vajci. Občas z jedného vajca vyskočia dokonca štyri kuriatka naraz.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Egg",
+  "source_excerpt": "an egg has a 1/8 (12.5%) chance of spawning a chick. If this occurs, there is a 1/32 (3.125%) chance of spawning three additional chicks",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-06",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "bbcbef72-269c-518d-95eb-f7ce17127615",
+  "question": "Koľko kociek hliny sa zmestí na jedno políčko v inventári?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Väčšina kociek a vecí sa ukladá na seba po 64. Niektoré veci, napríklad meč, sa neukladajú vôbec.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Item",
+  "source_excerpt": "Items, both in a GUI and dropped, can either stack up to 64 or 16, or not stack at all: Most items can stack to 64. This includes all full blocks",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-07",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Šesťdesiatštyri",
+  "alternative_answers": [
+   "64",
+   "šesťdesiat štyri",
+   "šesťdesiatštyri kociek"
+  ]
+ },
+ {
+  "id": "aa2c4144-d9c0-5961-b987-1305e3db1e74",
+  "question": "Čo musíš držať v ruke, aby osedlané prasa išlo, kam chceš?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Prasa sa stále ťahá za mrkvou, ktorá mu visí pred nosom. Tak ho môžeš riadiť skoro ako koňa.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Carrot_on_a_Stick",
+  "source_excerpt": "A carrot on a stick is a tool that can be used to control saddled pigs. ... The pig then moves in the direction of the carrot.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Mrkvu na udici",
+  "alternative_answers": [
+   "Mrkva na udici",
+   "Mrkvu na palici",
+   "Mrkva na palici",
+   "Udicu s mrkvou",
+   "Udica s mrkvou",
+   "Mrkvu",
+   "Mrkva"
+  ]
+ },
+ {
+  "id": "39945aa8-b76f-56a4-98e6-f5d34f2d56b4",
+  "question": "Ktorého zvieraťa sa boja creepery a utekajú pred ním?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Creepery utekajú pred mačkami aj ocelotmi. Mačka pri dome je preto dobrý strážca.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Creeper",
+  "source_excerpt": "Creepers flee from ocelots and cats within a 6-block radius",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-09",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Mačky",
+  "alternative_answers": [
+   "Mačka",
+   "Mačiek",
+   "Ocelot",
+   "Ocelota",
+   "Ocelotov"
+  ]
+ },
+ {
+  "id": "c4c669dd-ba34-5720-b151-a25fba9c2bc3",
+  "question": "Čo musíš položiť na dve kocky snehu, aby ožil snehuliak?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Tekvica mu slúži ako hlava. Snehuliak potom chodí okolo a za sebou necháva cestičku zo snehu.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Snow_Golem",
+  "source_excerpt": "Snow golems are created by stacking two snow blocks vertically, and then placing a carved pumpkin or jack o'lantern on top of the stack.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Tekvicu",
+  "alternative_answers": [
+   "Tekvica",
+   "Vyrezanú tekvicu",
+   "Vyrezaná tekvica",
+   "Tekvicový lampáš"
+  ]
+ },
+ {
+  "id": "581dc565-4fb6-5cf5-9eca-3d5cb5191fe7",
+  "question": "Čo Endermanovi ubližuje, hoci väčšine tvorov v hre vôbec nevadí?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Voda ani dážď mu nerobia dobre. Keď prší, Enderman sa stále premiestňuje, kým nenájde suché miesto.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Enderman",
+  "source_excerpt": "Endermen can be damaged by rain, water, splash water bottles ... In rain, endermen continuously teleport until they find a dry spot",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-11",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Vode",
+  "alternative_answers": [
+   "Voda",
+   "Dažďu",
+   "Dážď"
+  ]
+ },
+ {
+  "id": "a30af6c0-4b72-5e8d-9960-9024bdcc4545",
+  "question": "Koľko minút skutočného času trvá v Minecrafte jeden celý deň aj s nocou?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Čas v hre beží 72-krát rýchlejšie ako naozaj. Kým sa doma naobeduješ, v Minecrafte prejde celý deň.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Daylight_cycle",
+  "source_excerpt": "The daylight cycle is a 20-minute-long cycle in a world between two main light settings: day and night.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Dvadsať",
+  "alternative_answers": [
+   "20",
+   "20 minút",
+   "dvadsať minút"
+  ]
+ },
+ {
+  "id": "7872f755-d0bb-58a4-9b9b-250007842f46",
+  "question": "Z ktorej krajiny pochádzajú kocky LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "LEGO vzniklo v malom dánskom meste Billund. Firma tam má sídlo dodnes.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "The Lego Group began in the workshop of Ole Kirk Christiansen (1891–1958), a carpenter from Billund, Denmark",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-01",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Z Nemecka",
+   "b": "Zo Švédska",
+   "c": "Z Dánska",
+   "d": "Z Japonska"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "5edbdb5d-3643-5583-8d17-e837c775f609",
+  "question": "Čo vyrába firma LEGO viac než ktorákoľvek iná firma na svete?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Sú to malé gumené pneumatiky na autíčka LEGO. Za rok ich vyrobí viac než hociktorá firma, ktorá robí pneumatiky na skutočné autá.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Tire",
+  "source_excerpt": "The Lego group produced over 318 million toy tires in 2011 and was recognized by Guinness World Records as having the highest annual production of tires by any manufacturer.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-02",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Pneumatiky",
+   "b": "Lopty",
+   "c": "Gombíky",
+   "d": "Ceruzky"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "35f000c7-481b-58e4-b5e7-8675fbc26bd4",
+  "question": "Z akej rastliny robí LEGO niektoré stromčeky a kríky?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Z cukrovej trstiny sa dá vyrobiť plast. LEGO z neho robí listy, kríky a stromy, takže rastliny sú naozaj z rastlín.",
+  "source": "generated",
+  "source_url": "https://web.archive.org/web/20181227111335/https://www.lego.com/en-us/aboutus/news-room/2018/march/pfp",
+  "source_excerpt": "LEGO® botanical elements such as leaves, bushes and trees will be made from plant-based plastic sourced from sugarcane",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-03",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Zo zemiakov",
+   "b": "Z cukrovej trstiny",
+   "c": "Z bavlny",
+   "d": "Z bambusu"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "904edcce-e259-5d51-8c4b-bf07f573a0a4",
+  "question": "Z čoho boli úplne prvé hračky LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Prvé hračky LEGO boli drevené, napríklad kačička na kolieskach, ktorú ťaháš za sebou. Plastové kocky prišli až neskôr.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Ole_Kirk_Christiansen",
+  "source_excerpt": "By 1935, the toy range included a variety of animals, including a pull-along wooden duck",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Z plastu",
+   "b": "Z látky",
+   "c": "Z papiera",
+   "d": "Z dreva"
+  },
+  "correct_answer": "d",
+  "alternative_answers": []
+ },
+ {
+  "id": "8bbb7e93-eb9e-5df9-a584-89604fdb132e",
+  "question": "Dá sa šesť kociek LEGO s ôsmimi výstupkami spojiť viac ako miliónom spôsobov?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Matematik to vypočítal a vyšlo mu viac ako deväťsto miliónov spôsobov. A to je len zo šiestich kociek!",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "Six bricks of 2 × 4 studs ... can be combined in 915,103,765 ways.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-05",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "e8a978c2-eaf3-51d9-a8d6-6a7d449a1fa5",
+  "question": "Dá sa malá kocka LEGO nacvaknúť na veľkú kocku Duplo?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Kocky Duplo sú na každú stranu dvakrát väčšie. Vymysleli ich však tak, aby do seba s malými kockami pasovali.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Duplo",
+  "source_excerpt": "twice the size of traditional Lego bricks in each of their three dimensions ... Despite their size, they are still compatible with traditional Lego bricks",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-06",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "b39f4f5c-c31e-5e44-9e03-44ed3b662b7e",
+  "question": "Slovo LEGO vzniklo z dánskeho leg godt. Čo to znamená?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Leg godt po dánsky znamená hraj sa dobre. Zo začiatkov oboch slov vzniklo meno LEGO.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "his company came to be called \"Lego\", derived from the Danish phrase leg godt ... which means 'play well'.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-07",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Hraj sa dobre",
+  "alternative_answers": [
+   "Hrajte sa dobre",
+   "Dobre sa hraj",
+   "Hraj dobre",
+   "Hrať sa dobre",
+   "Dobrá hra"
+  ]
+ },
+ {
+  "id": "7bff9d17-12d9-54bb-be47-799474568ea4",
+  "question": "Akú farbu má Lloyd, legendárny nindža z LEGO Ninjago?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Lloyd je Zelený nindža a vedie celý tím. Každý nindža má svoju farbu, napríklad Kai je červený.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Ninjago",
+  "source_excerpt": "Lloyd Garmadon – The legendary Green Ninja, Elemental Master of Life ... Kai – The red ninja, Elemental Master of Fire",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zelenú",
+  "alternative_answers": [
+   "Zelená",
+   "Zelený"
+  ]
+ },
+ {
+  "id": "5622683b-adc0-5bd7-901d-114c0883f64e",
+  "question": "Ako sa volá zábavný park plný stavieb z kociek LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Prvý Legoland otvorili v dánskom Billunde, kde LEGO vzniklo. Dnes je takých parkov na svete viac než desať.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Legoland",
+  "source_excerpt": "founded = 7 June 1968 (Legoland Billund) ... num_locations = 12 (plus 3 planned)",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-09",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Legoland",
+  "alternative_answers": [
+   "Lego land",
+   "Lególend",
+   "Legolend",
+   "Lego park"
+  ]
+ },
+ {
+  "id": "5aa674ae-5572-5a10-a134-3d2920e04e4a",
+  "question": "Akú farbu tváre a rúk mávajú klasické postavičky LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Žltá nepatrí nikomu konkrétnemu. Každé dieťa si tak môže samo vymyslieť, kto je postavička zač.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "without any gender or racial components, believing that these factors would be \"determined by the child's imagination and play\" ... the yellow used until this point",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Žltú",
+  "alternative_answers": [
+   "Žltá",
+   "Žlté"
+  ]
+ },
+ {
+  "id": "4c8cc2e1-4316-5cc7-b4ac-9cea233116e1",
+  "question": "Pán, ktorý založil LEGO, najprv vyrábal veci z dreva. Aké mal remeslo?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Bol to stolár z Billundu a robil drevené veci do domácnosti. Keď sa mu s nimi prestalo dariť, začal vyrábať hračky.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/The_Lego_Group",
+  "source_excerpt": "a carpenter whose primary business of producing household goods had suffered due to the Great Depression. Initially producing wooden toys",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Stolár",
+  "alternative_answers": [
+   "Stolárom",
+   "Stolárstvo",
+   "Tesár",
+   "Tesárom",
+   "Tesárstvo",
+   "Truhlár",
+   "Drevár"
+  ]
+ }
+]

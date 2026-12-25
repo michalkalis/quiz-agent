@@ -25,11 +25,11 @@ struct LanguagePickerTests {
 
     // MARK: - Filtering
 
-    @Test("The display catalogue keeps all ten codes — only the offer list narrows")
+    @Test("The display catalogue keeps all eleven codes — only the offer list narrows")
     func testDisplayCatalogueIsUnfiltered() {
         // Hiding a language must not lose its name: a stored 'de' still has to
         // render somewhere, and re-enabling it is an env flip, not a build.
-        #expect(Language.supportedLanguages.count == 10)
+        #expect(Language.supportedLanguages.count == 11)
         #expect(Language.forCode("de")?.nativeName == "Deutsch")
     }
 
@@ -38,6 +38,23 @@ struct LanguagePickerTests {
         // Server order deliberately scrambled: the menu order is ours.
         let offered = Language.selectableLanguages(in: ["cs", "en", "sk"])
         #expect(offered.map(\.id) == ["en", "sk", "cs"])
+    }
+
+    /// WHY (#231): Ukrainian goes live by a server switch only after the native
+    /// speaker approved it. Until the server lists it, no picker may offer it,
+    /// and a phone set to Ukrainian starts in English; once listed, it shows
+    /// under its own name right after Czech.
+    @Test("Ukrainian is offered only once the server lists it")
+    func ukrainianFollowsTheServer() {
+        #expect(!LanguageAvailability.fallbackQuizCodes.contains("uk"))
+        #expect(!LanguageAvailability.fallbackPackOrderCodes.contains("uk"))
+        #expect(!Language.selectableLanguages(in: LanguageAvailability.fallbackQuizCodes).map(\.id).contains("uk"))
+        #expect(Language.selectable("uk", in: Language.selectableLanguages(in: ["en", "sk", "cs"])).id == "en")
+
+        let live = Language.selectableLanguages(in: ["uk", "en", "sk", "cs"])
+        #expect(live.map(\.id) == ["en", "sk", "cs", "uk"])
+        #expect(Language.forCode("uk")?.nativeName == "Українська")
+        #expect(Language.selectable("uk", in: live).id == "uk")
     }
 
     @Test("An unusable server list falls back to the default rather than emptying the menu")
@@ -73,12 +90,22 @@ struct LanguagePickerTests {
         #expect(restored.numberOfQuestions == stored.numberOfQuestions)
     }
 
-    @Test("A quiz language packs cannot be generated in degrades on the order form")
-    func testPackOrderLanguageNarrowerThanQuiz() {
-        // DD15: packs are generated in English and only stamped with the code,
-        // so a Slovak quiz language must not become a Slovak pack order.
+    @Test("Before any fetch lands, a Slovak quiz language still orders a Slovak pack")
+    func testPackOrderFallbackKeepsSlovak() {
+        // TestFlight 2026-10-09: the launch fetch often meets a cold pack API,
+        // so the compiled fallback is what the order form sees. Since #192
+        // packs are generated natively in sk/cs — a fallback of ["en"] turned
+        // every Slovak order into an English one.
         let packOrder = Language.selectableLanguages(in: LanguageAvailability.fallbackPackOrderCodes)
-        #expect(packOrder.map(\.id) == ["en"])
+        #expect(Language.selectable("sk", in: packOrder).id == "sk")
+        #expect(Language.selectable("cs", in: packOrder).id == "cs")
+    }
+
+    @Test("A quiz language the server can't generate packs in degrades on the order form")
+    func testPackOrderLanguageNarrowerThanQuiz() {
+        // The server list may be narrower than the quiz one (an env flip);
+        // the form must never send a code the server would reject.
+        let packOrder = Language.selectableLanguages(in: ["en"])
         #expect(Language.selectable("sk", in: packOrder).id == "en")
     }
 
@@ -88,7 +115,8 @@ struct LanguagePickerTests {
     func testFallbackWhenNothingCached() throws {
         let store = try makeIsolatedStore()
         #expect(store.quizCodes == ["en", "sk", "cs"])
-        #expect(store.packOrderCodes == ["en"])
+        // Mirrors the server default (quiz_shared/languages.py, #192).
+        #expect(store.packOrderCodes == ["en", "sk", "cs"])
     }
 
     @Test("A fetched list is cached, so an offline launch keeps the server's menu")
@@ -99,6 +127,25 @@ struct LanguagePickerTests {
 
         // A fresh handle on the same defaults reads the cache — the offline path.
         #expect(LanguageAvailability(defaults: defaults).quizCodes == ["en", "sk", "cs", "pl"])
+    }
+
+    @Test("The App Store build never offers Ukrainian, even when the server lists it")
+    func testStoreBuildHidesUkrainian() throws {
+        // Founder 2026-11-27: uk stays in the beta, not in the store. The server
+        // list is shared by both apps, so the store binary must drop it itself;
+        // a uk phone then falls back to English instead of a uk quiz.
+        let defaults = try makeIsolatedDefaults()
+        let server = ServableLanguages(quiz: ["en", "sk", "cs", "uk"], packOrder: ["en", "sk", "cs", "uk"])
+        let store = LanguageAvailability(defaults: defaults, hiddenCodes: LanguageAvailability.storeHiddenCodes)
+        store.store(server)
+
+        #expect(store.quizCodes == ["en", "sk", "cs"])
+        #expect(store.packOrderCodes == ["en", "sk", "cs"])
+        #expect(Language.selectable("uk", in: Language.selectableLanguages(in: store.quizCodes)) == Language.default)
+
+        // The beta reads the same server list and keeps uk.
+        let beta = LanguageAvailability(defaults: defaults, hiddenCodes: [])
+        #expect(beta.quizCodes.contains("uk"))
     }
 
     @Test("An empty server list is ignored — a picker with no options is worse than a stale one")

@@ -1,0 +1,25 @@
+# texts
+1/2
+M
+Michal
+P
+Peťo
+SCIENCE & NATURE
+Which planet has the most known moons?
+Odpoveď je zamknutá
+Jupiter
+Ostatní ju uvidia po otázke.
+Odpovedali: Michal, Peťo
+Kontrolujeme odpovede…
+# identifiers
+room.close
+question.mute
+question.progress
+question.counter
+room.question.players
+question.category
+question.text
+room.question.bar
+room.answer.locked
+room.answer.answeredBy
+room.question.grading

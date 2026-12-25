@@ -1,0 +1,14 @@
+# texts
+Trubbo Plus
+Ulož si Plus
+Po prihlásení sa Trubbo Plus naviaže na tvoj Apple účet. Zostane ti aj na novom telefóne či po preinštalovaní.
+Prihlásenie sa nepodarilo. Skontroluj pripojenie a skús to znova. Tvoj nákup zostáva uložený v tomto zariadení.
+Neskôr, prihlásim sa v Nastaveniach
+# identifiers
+signInPrompt.root
+signInPrompt.hero
+signInPrompt.title
+signInPrompt.subtitle
+signInPrompt.errorBanner
+signInPrompt.appleButton
+signInPrompt.later

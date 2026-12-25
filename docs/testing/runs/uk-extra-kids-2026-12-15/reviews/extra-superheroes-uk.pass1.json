@@ -1,0 +1,140 @@
+{
+ "drop": [
+  {
+   "id": "da99b01b-d9b6-4e12-b742-dd61937920c9",
+   "why": "dup_set",
+   "note": "Same Cleveland fact as 55fcf6fd, which is shorter and more direct; this one tells a story before a 'why' question"
+  },
+  {
+   "id": "e2ef287b-f3a2-40d6-bcf4-c192bbe39654",
+   "why": "off_category",
+   "note": "Oppenheimer Oscar has nothing to do with the Avengers"
+  },
+  {
+   "id": "dedf5438-9e9b-45e6-8ba1-56a40b388ea4",
+   "why": "off_category",
+   "note": "The film Her, not the Avengers"
+  },
+  {
+   "id": "35d43f37-30b7-413a-9d4c-02c73562afbe",
+   "why": "tone",
+   "note": "English title as the spoken answer; the alternative 'Замедлений розвиток' is a Russianism"
+  },
+  {
+   "id": "3f4dda19-5558-41a4-9b92-261d3916e7b8",
+   "why": "dup_set",
+   "note": "Same five-engines fact as 7d6d8e08, which has a shorter answer"
+  },
+  {
+   "id": "496f7668-8534-41c1-ab10-0204cd0fbf30",
+   "why": "may_change",
+   "note": "Title of a film not yet released; Kang Dynasty was already renamed once"
+  },
+  {
+   "id": "49bef842-aa25-4a19-932c-63410e385e13",
+   "why": "tone",
+   "note": "'з ведучими стільцями' sounds machine-written; same livestream as f645ba43"
+  },
+  {
+   "id": "e33fe12e-5b36-4b21-b212-1aa1ec92e198",
+   "why": "off_category",
+   "note": "The Crown, not the Avengers"
+  },
+  {
+   "id": "e58ba296-4a7d-4cc6-bc59-b2e04290c0e5",
+   "why": "off_category",
+   "note": "Sonic films, not the Avengers"
+  },
+  {
+   "id": "3eb9948e-cb19-4482-b8b0-c76db19c812e",
+   "why": "off_category",
+   "note": "The Last of Us, not the Avengers"
+  },
+  {
+   "id": "ce7f32d7-3fe6-40cd-896c-b8722814b8c5",
+   "why": "not_voice",
+   "note": "Long explanatory answer; overlaps with d73157fd"
+  },
+  {
+   "id": "1ffad51d-5492-497b-8d05-a1b8ecd25042",
+   "why": "dup_set",
+   "note": "Same beard fact as c57eae72, which is shorter and has no story before the question"
+  },
+  {
+   "id": "b7d0bb12-efc5-409d-9e51-61223f2fb46f",
+   "why": "spoiler",
+   "note": "Reveals who is behind the attack on Earth (Thanos as the master)"
+  },
+  {
+   "id": "56a07d45-3c1e-43b1-86d9-e01b8f138834",
+   "why": "spoiler",
+   "note": "A cameo set in 1970 gives away Endgame's time travel"
+  }
+ ],
+ "keep": [
+  "946766bc-5661-4927-b42b-ec78308be057",
+  "8dc69457-8848-44d5-970c-beb4b0bf7f54",
+  "4ce768c8-f796-42d3-bbb8-17d62091c534",
+  "029b8201-5abe-4eb2-8eaa-4578e75a8d7a",
+  "187b4e2d-610a-43ac-a876-d07391bf059f",
+  "246b4234-4618-449d-96ff-8fbeb28ff448",
+  "09f29c55-0291-4a5f-baa1-b0a8a39e37c5",
+  "c9dafbb5-6ece-4ab4-bc48-731931af2960",
+  "aa3aa8a3-17d8-4ecb-9d4b-8b4b7d69a5b9",
+  "ba2524ea-02ba-47fe-84fd-73540dcfc0f8",
+  "7d6d8e08-dcfb-43c7-89dd-8b451ec874ac",
+  "1fde6058-79e4-4c75-97e1-f90c4730ed19",
+  "87f416e8-538b-4747-a55c-4041df7bee6b",
+  "9ace7545-4feb-49e3-9b1a-793bdc08cfc4",
+  "89fb401c-1db8-444b-8c93-31502a30242d",
+  "addbec5e-4b3f-4fe7-a873-c320e26c5c67",
+  "a4daa2a5-a01a-4ca7-98a5-628a8884b676",
+  "fd367431-cc1f-48fe-a4e5-921a78ef3066",
+  "f2035bed-6e7e-4408-8d3f-187f4fa9da3b",
+  "e7e91f74-e4f7-4993-9381-bc29b52cd05f",
+  "ecca2652-3c75-4cc4-b047-2e716f82ebed",
+  "0abeb834-ded5-49de-ac30-081d6322dfa1",
+  "1138099b-1a6d-4989-8f35-857478cee937",
+  "a7947d0c-ea09-475f-88e7-69873747b796",
+  "d73157fd-d8a6-4ffe-9be5-26c8d49ab3d8",
+  "f645ba43-add7-4dd6-aa76-05545b5c39de",
+  "c713a5d7-4d75-470d-b21f-e7fa82de03a0",
+  "042976dc-56d7-43a6-bc7e-b369b32cba9d",
+  "94d23deb-7f15-4a47-bc81-aa7f59a28205",
+  "f788740d-68f4-4933-8e61-98e611412b04",
+  "01da317c-583a-41ee-9df1-38f86daa55be",
+  "b97c3382-ff3c-464f-82c1-e8700c4bcc40",
+  "9064e851-ac17-409f-ba34-bf8c6a898601",
+  "0bceb09d-8907-49fd-8600-b05f0c68d04b",
+  "1e5f9dbc-a635-4aaa-b91c-4d467aabc44f",
+  "e5e850aa-60c4-48c1-925c-a27a7feb761d",
+  "5caaa422-e05d-4888-aedc-64132c03cccf",
+  "ce8ba6f8-4b38-414e-8cb5-c3c7de17eec5",
+  "c9cadf8d-92a2-4f48-9a6e-2bc236af18e3",
+  "2c0e5b1c-4814-4feb-af11-5b50a0ba2624",
+  "55fcf6fd-e182-4db6-864e-6a53f121fb34",
+  "f7816419-e0b7-4469-9fda-2942109c1673",
+  "31a0f089-8138-4ebb-845d-aaf1d941959c",
+  "b425b519-a8e5-4540-8a2c-7235ebbfe53d",
+  "d3c82b8f-2278-4a53-8758-a49352209027",
+  "ec9082d6-08ac-4101-a744-83c9e2f3bc14",
+  "937bddfa-1cfa-45f8-8d78-3dd170e234f4",
+  "436cc833-cec5-413f-b53d-1e40b3ae6269",
+  "1f353ece-4a7c-492f-943f-67f6284f045b",
+  "153d80ca-6e38-40f4-a0c9-19b952965707",
+  "d5ab33e7-7444-4d3e-9a4f-c0e5c9adaa5f",
+  "479d60b5-038f-4197-a7fb-b85b01c1dff6",
+  "cf3e7d80-4f6f-4d59-adb5-5ce8fdd341ce",
+  "c57eae72-06b7-4783-bc78-cda8bc248c84",
+  "219790bf-4531-4da6-a930-24504aac90a7",
+  "2ac46ccc-ea0d-4b61-89de-1afe0c57ba5d",
+  "d4779ccf-ac54-451b-a5c8-4886b2921b69",
+  "43511763-d801-4aa8-9400-0fa67e113e79",
+  "7aac2617-9df4-412c-844f-4ac04b4508f0",
+  "ebc337d9-68b1-485e-ab49-0fd70801d7c3",
+  "555b2b9f-62cb-4880-afe4-0164472f687d",
+  "da312798-f088-4a76-8d3f-1691b6019b0a",
+  "fb7eb689-a776-446d-b9d9-1f1f14861834",
+  "05f3f4f9-cc1c-4a69-9efd-ca226f9599a8"
+ ]
+}

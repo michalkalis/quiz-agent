@@ -3,18 +3,48 @@
   "nonRenewingSubscriptions" : [],
   "products" : [
     {
-      "displayPrice" : "2.99",
+      "displayPrice" : "1.99",
       "familyShareable" : false,
       "internalID" : "8B1F3C2A-91D4-4E6B-A2C7-5D0E9F41B3AA",
       "localizations" : [
         {
-          "description" : "100 extra questions, never expire",
-          "displayName" : "100 Question Pack",
+          "description" : "100 voice answers that never expire",
+          "displayName" : "Voice pack 100",
           "locale" : "en_US"
         }
       ],
       "productID" : "com.carquiz.pack.questions100",
       "referenceName" : "100 Question Pack",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "6.99",
+      "familyShareable" : false,
+      "internalID" : "4D2E8A61-7B3C-4F95-9E1A-2C6B8D0F5E73",
+      "localizations" : [
+        {
+          "description" : "A custom quiz pack of 30 questions on your topic",
+          "displayName" : "Custom pack",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pack_30",
+      "referenceName" : "Custom pack 30",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "3.49",
+      "familyShareable" : false,
+      "internalID" : "9C3F1B72-5E8D-4A06-B4D2-7E1A3C9F0B58",
+      "localizations" : [
+        {
+          "description" : "A custom quiz pack of 10 questions on your topic",
+          "displayName" : "Custom pack",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pack_10",
+      "referenceName" : "Custom pack 10",
       "type" : "Consumable"
     }
   ],
@@ -39,14 +69,14 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "Unlimited quiz questions",
-              "displayName" : "Unlimited (Monthly)",
+              "description" : "1,000 voice answers a month",
+              "displayName" : "Trubbo Plus (Monthly)",
               "locale" : "en_US"
             }
           ],
           "productID" : "com.carquiz.unlimited.monthly",
           "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "Unlimited Monthly",
+          "referenceName" : "Trubbo Plus Monthly",
           "subscriptionGroupID" : "21532888",
           "type" : "RecurringSubscription",
           "winbackOffers" : []

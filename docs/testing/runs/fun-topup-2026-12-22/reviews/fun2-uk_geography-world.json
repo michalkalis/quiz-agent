@@ -1,0 +1,82 @@
+{
+ "keep": [
+  "c455943c-df15-4b1f-961c-0b4c08f330b9",
+  "5cb1d631-f0aa-41ee-a45a-4437fc3c6657",
+  "745ca6b1-dc87-4372-9d66-8f9bd7f31a4f",
+  "74c50a89-1161-4125-a3de-b71f4ad99fda",
+  "01e6565f-83a3-419b-af40-7193167b274c",
+  "0be18ba2-5ba4-4861-9ce8-097187a5032e",
+  "888ccb8c-eb93-44af-b10a-e4f8ffee9016",
+  "e53ff548-982b-4b5e-879c-7fd40ba57570",
+  "31336d4a-a103-4f8b-bf51-ff5389bf9d2c",
+  "4d38dfc0-9515-4e12-ae23-1a9912ce129c",
+  "d926b922-aea0-4f24-af28-d88f44bb62fc",
+  "873e564e-c7a6-4142-9bb1-38cca1e55975",
+  "fc3d9652-8c18-4289-b8f7-92b3cc9042bd",
+  "e176b2cd-50aa-4736-a3ef-ad4cde4b5201",
+  "ccb6bd20-a851-4f9a-83d2-2468bdc79ef5",
+  "6877752d-02fb-4524-a12e-8fce9487c0e3",
+  "db4c9957-e07b-4c49-a964-408cf8e2589c",
+  "c4ea867d-938e-438c-a813-b6d3bb2fa18b"
+ ],
+ "drop": [
+  {
+   "id": "3c9ccfee-bed2-4c99-807d-7a7a8382cf56",
+   "why": "off_category",
+   "note": "Mars belongs to astronomy, not Earth geography",
+   "pass": 1
+  },
+  {
+   "id": "0897ba9a-bc7c-4763-8933-d6b818f98456",
+   "why": "dup_set",
+   "note": "Same Vylkove/Danube fact as c455943c",
+   "pass": 1
+  },
+  {
+   "id": "0249ff9f-6cc1-4cdc-bbc0-215cd3aa4fd7",
+   "why": "tone",
+   "note": "Cliché fact, and a range answer instead of 12 is an awkward format",
+   "pass": 1
+  },
+  {
+   "id": "fd2d9cdb-dca7-42f2-b2e9-b3c65c0c6464",
+   "why": "dup_set",
+   "note": "Same fact as e176b2cd",
+   "pass": 1
+  },
+  {
+   "id": "c6d59c6c-f83a-4071-96c4-596dd2276e1d",
+   "why": "violence",
+   "note": "Explanation brings in nuclear weapon tests",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "d926b922-aea0-4f24-af28-d88f44bb62fc",
+   "field": "explanation",
+   "new": "Полтавські галушки знає вся країна, тож пам'ятник має вигляд великої тарілки з галушками і ложки.",
+   "why": "Пам'ятник у Полтаві підтверджено, але це тарілка з галушками та ложка, а не миска."
+  },
+  {
+   "id": "ccb6bd20-a851-4f9a-83d2-2468bdc79ef5",
+   "field": "question",
+   "new": "Яка з цих частин Сполученого Королівства не має свого символу на британському прапорі?",
+   "why": "Відповідь Уельс правильна, але Північна Ірландія не входить до Великої Британії (це острів), тому формулювання хибне. Треба «Сполученого Королівства»."
+  },
+  {
+   "id": "db4c9957-e07b-4c49-a964-408cf8e2589c",
+   "field": "alternative_answers",
+   "new": [
+    "Београд"
+   ],
+   "why": "Факт правильний (Белград = «Білий місто»). Витяг із джерела не підтверджує значення назви. Варіант «Бєлград» не є українською формою."
+  },
+  {
+   "id": "db4c9957-e07b-4c49-a964-408cf8e2589c",
+   "field": "source_excerpt",
+   "new": "Belgrade (Serbian: Београд, lit. 'White City')",
+   "why": "Факт правильний (Белград = «Білий місто»). Витяг із джерела не підтверджує значення назви. Варіант «Бєлград» не є українською формою."
+  }
+ ]
+}

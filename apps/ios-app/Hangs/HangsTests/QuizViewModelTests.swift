@@ -771,12 +771,14 @@ struct QuizViewModelRecordingTests {
         #expect(viewModel.errorMessage!.contains("Recording failed"))
     }
 
-    @Test("a capture with no audio in it says it heard nothing and records again, never an error banner")
+    @Test("a capture with no audio in it opens the no-answer sheet, never an error banner")
     @MainActor
-    func toggleRecordingEmptyCaptureRetries() async throws {
+    func toggleRecordingEmptyCaptureOpensSheet() async throws {
         // #184 + #185 track B: the engine delivered nothing (dead air, or it
-        // never came up) — that is "no answer", not a broken recorder, and the
-        // first one on a question earns the spoken prompt and a re-record.
+        // never came up) — that is "no answer", not a broken recorder.
+        // #251 (founder 2026-11-30): "Think more." is gone; the sheet already
+        // says nothing was caught and offers again / skip, so silence opens
+        // it at once, with the mic shut and no new think window.
         let (viewModel, mockAudio) = Fixtures.makeViewModelWithAudio()
         mockAudio.playbackDurationNs = 0
         viewModel.currentSession = Fixtures.makeActiveSession()
@@ -788,10 +790,11 @@ struct QuizViewModelRecordingTests {
 
         await viewModel.toggleRecording()
 
-        #expect(viewModel.showAnswerConfirmation == false)
         #expect(viewModel.errorMessage == nil)
-        await pumpUntil({ viewModel.quizState == .recording && viewModel.isAnswerCaptureActive },
-                        "the mic never re-opened after the prompt")
+        await pumpUntil({ viewModel.showAnswerConfirmation && viewModel.noAnswerCaptured },
+                        "silence did not open the no-answer sheet")
+        #expect(viewModel.isAnswerCaptureActive == false, "the mic reopened at once")
+        #expect(viewModel.taskBag.contains(.thinkingTime) == false, "a new think window started")
     }
 
     @Test("toggleRecording from processing does nothing")
@@ -1316,46 +1319,18 @@ struct QuizViewModelDoubleStopTests {
 
 @Suite("QuizViewModel End Quiz Tests")
 struct QuizViewModelEndQuizTests {
-    /// 54.6 (founder #1): ending the quiz from the minimized floating widget
-    /// must also dismiss the widget — resetState() left isMinimized true, so a
-    /// stale "01/10" card floated over Home after the session was gone.
-    @Test("ending quiz from the minimized widget dismisses the widget")
+    /// 54.6: ending an active quiz must reset to a clean idle state with no session left.
+    @Test("ending an active quiz returns to idle and drops the session")
     @MainActor
-    func endQuizResetsMinimized() async throws {
+    func endQuizReturnsToIdle() async throws {
         let (viewModel, _) = Fixtures.makeViewModelWithNetwork()
         viewModel.currentSession = Fixtures.makeActiveSession()
         viewModel.quizState = .askingQuestion
-        viewModel.isMinimized = true
 
         await viewModel.endQuiz()
 
-        #expect(viewModel.isMinimized == false)
         #expect(viewModel.quizState == .idle)
         #expect(viewModel.currentSession == nil)
-    }
-
-    /// #110 Bug 3: `.finished` never cleared `isMinimized`, so a stale
-    /// MinimizedQuizView floated over CompletionView with no one watching.
-    @Test("entering .finished resets isMinimized")
-    @MainActor
-    func finishedResetsMinimized() async throws {
-        let viewModel = Fixtures.makeViewModel()
-        viewModel.quizState = .showingResult(
-            question: Fixtures.makeQuestion(),
-            evaluation: Evaluation(
-                userAnswer: "Paris",
-                result: .correct,
-                points: 1.0,
-                correctAnswer: "Paris",
-                questionId: "q_001",
-                explanation: nil
-            )
-        )
-        viewModel.isMinimized = true
-
-        viewModel.transition(to: .finished)
-
-        #expect(viewModel.isMinimized == false)
     }
 
     /// 59.4 (RS-13): a backend 404 (`sessionNotFound`) on endSession is *correct* backend

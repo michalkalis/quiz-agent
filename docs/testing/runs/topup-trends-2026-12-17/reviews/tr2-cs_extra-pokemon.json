@@ -1,0 +1,193 @@
+{
+ "keep": [
+  "49eff8c6-6a8c-4d35-a85e-d9ce63746cbb",
+  "a30513a9-b9a5-47e9-9a4d-2bb8576aa149",
+  "245a41a4-e1c1-4e17-803e-4f621623ac59",
+  "03edbf68-8541-4358-b9b2-18d22a4c2502",
+  "0abf5f59-716d-4586-8e33-d306e5dd2ae4",
+  "1f117615-f433-460f-9ab4-5d797f548d1c",
+  "f5337f91-0839-485a-93e7-6ae214409346",
+  "6f7d1ae2-b4dc-4ff5-8f3b-209a57871acd",
+  "c0162614-c557-4793-87fa-b5c845ebe04d",
+  "75633878-2290-40e9-bcdd-f66398d6f50a",
+  "1a72ab86-bdeb-45be-98ec-55791a223885",
+  "0d499120-818e-47bd-aa22-30042b16e823",
+  "0aee478a-ea3d-42d2-bb30-ce6772eeb2c1",
+  "8302757d-057d-4a34-95dd-68b9c2b8e096",
+  "cd30d7e2-a97c-445f-a08b-c6b4a475f219",
+  "a9aa9fb0-cbd7-4cda-a338-20139cae9c10",
+  "754e34b2-b228-4164-a5fa-8c21a9d6e06d",
+  "179a2b3c-cb23-41b4-8c6f-3320fdd34836",
+  "d7107dac-c8d5-4c77-bbb7-6fda921591b6",
+  "d93a94eb-f366-406d-96f9-716db5ff6df8",
+  "f18ed35c-ff63-49f7-bcfa-9128d0d8c100",
+  "245e0ef0-1eff-42c7-98cd-f328d022ab7f",
+  "0eabe9ae-f09c-411d-b42d-c654101162b6",
+  "2d66c33f-dc0f-4769-9cd1-fedfc2546885",
+  "bdcc7fb6-6038-400b-b1e3-5e96b73f8f2a",
+  "789794c2-5190-45e1-b06c-92094d8c110c",
+  "edaa31e3-9a9f-4e11-88a4-39572fd5ea66",
+  "93e69970-5170-47b3-a1e7-2756a718767b",
+  "83b61bfc-e2d8-493d-8a8e-89274f49347c",
+  "754bdb60-47a5-4ad3-9807-773a96e35c2d",
+  "ec8b52f0-c351-4145-a435-68b9360e5be3",
+  "b43bdf43-2468-4b7b-bd47-aec903787e3a",
+  "db062f59-c68d-4417-a416-e7e3d4898656",
+  "bb229392-5128-40aa-9fcf-d7879ece9695",
+  "ca072338-0674-4cfa-87f1-262b81ef435c",
+  "ce6ad709-52c6-43fb-bd2a-a76a09e92ae0"
+ ],
+ "drop": [
+  {
+   "id": "0b237bfe-6925-443f-b73d-b618d455e172",
+   "why": "dup_set",
+   "note": "Jigglypuff drawing on faces is already kept",
+   "pass": 1
+  },
+  {
+   "id": "9e5e11fd-3c75-4bc5-b088-e567f3443792",
+   "why": "dup_set",
+   "note": "same fact as 83b61bfc, which is cleaner as MCQ",
+   "pass": 1
+  },
+  {
+   "id": "cf81e110-a35c-43b5-88f6-57c3d0c29df0",
+   "why": "dup_set",
+   "note": "Magikarp Splash already kept",
+   "pass": 1
+  },
+  {
+   "id": "e1f747e6-e1e3-4f28-ba86-f9759120cd4f",
+   "why": "violence",
+   "note": "question is built around Charmander's death",
+   "pass": 1
+  },
+  {
+   "id": "5cae55f7-7277-4a6f-93b9-8101162157c2",
+   "why": "dup_set",
+   "note": "Squirtle Squad sunglasses already kept",
+   "pass": 1
+  },
+  {
+   "id": "d08ca268-8af7-4f22-8a77-2c8ccc348c80",
+   "why": "dup_set",
+   "note": "Pichu/Pikachu evolution already kept",
+   "pass": 1
+  },
+  {
+   "id": "f64a27ad-1c09-4a21-9c2e-087102aff649",
+   "why": "violence",
+   "note": "explanation mentions child suicides",
+   "pass": 1
+  },
+  {
+   "id": "f3eb2ceb-e843-40de-a038-a61fff1d3cce",
+   "why": "dup_set",
+   "note": "same as 245e0ef0, and the answer is long",
+   "pass": 1
+  },
+  {
+   "id": "effc4629-6472-4cf7-9789-0f2fed446b3c",
+   "why": "dup_set",
+   "note": "Prism Tower and the Eiffel Tower already kept",
+   "pass": 1
+  },
+  {
+   "id": "454f02a7-aead-4df2-8f6f-cf496871dba1",
+   "why": "dup_set",
+   "note": "Ditto breeding already kept",
+   "pass": 1
+  },
+  {
+   "id": "af45c430-fa56-4c31-b945-555eba68c259",
+   "why": "dup_set",
+   "note": "trade evolution answer already kept via Haunter/Gengar",
+   "pass": 1
+  },
+  {
+   "id": "e5ef5d73-d057-4c74-abec-3fbf4e2312c6",
+   "why": "spoiler",
+   "note": "explanation reveals Ghetsis's real goal (a plot twist)",
+   "pass": 1
+  },
+  {
+   "id": "b5f7a443-bd7a-4f36-ab6e-accf50cf4460",
+   "why": "spoiler",
+   "note": "Giovanni being a gym leader is an in-game reveal",
+   "pass": 1
+  },
+  {
+   "id": "60aa25a6-923a-4c6f-9756-7cb281900f60",
+   "why": "dup_set",
+   "note": "Logan Paul with the Illustrator card already kept",
+   "pass": 1
+  },
+  {
+   "id": "3f8ecf94-e887-42df-8d7b-b95f13ea7b3e",
+   "why": "dup_set",
+   "note": "Psyduck's headache already kept",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "75633878-2290-40e9-bcdd-f66398d6f50a",
+   "field": "correct_answer",
+   "new": "tisíc",
+   "why": "Pokédex uvádí přesně 1000 paží. „Tisíce“ (množné číslo) je nepřesné a mohlo by se plést s „miliony“. Navrhuji přesné číslo."
+  },
+  {
+   "id": "75633878-2290-40e9-bcdd-f66398d6f50a",
+   "field": "possible_answers",
+   "new": {
+    "a": "deset",
+    "b": "sto",
+    "c": "tisíc",
+    "d": "milion"
+   },
+   "why": "Pokédex uvádí přesně 1000 paží. „Tisíce“ (množné číslo) je nepřesné a mohlo by se plést s „miliony“. Navrhuji přesné číslo."
+  },
+  {
+   "id": "75633878-2290-40e9-bcdd-f66398d6f50a",
+   "field": "explanation",
+   "new": "Pokédex tvrdí, že Arceus vymodeloval vesmír tisícem paží. Na jeho čtyřnohé postavě je ale ve hře nikdy neuvidíte.",
+   "why": "Pokédex uvádí přesně 1000 paží. „Tisíce“ (množné číslo) je nepřesné a mohlo by se plést s „miliony“. Navrhuji přesné číslo."
+  },
+  {
+   "id": "0aee478a-ea3d-42d2-bb30-ce6772eeb2c1",
+   "field": "explanation",
+   "new": "Birch je jediný profesor, kterého hráč na začátku hry zachraňuje: honí ho divoká Poochyena. Prvního pokémona si hráč narychlo vybere z jeho brašny a hned s ním bojuje.",
+   "why": "Fakt sedí (Poochyena na Route 101). Vysvětlení tvrdí „česky bříza“, což hráči nepoužívají a nemám to ze zdroje; odstranit."
+  },
+  {
+   "id": "754e34b2-b228-4164-a5fa-8c21a9d6e06d",
+   "field": "source_url",
+   "new": "https://bulbapedia.bulbagarden.net/wiki/Move",
+   "why": "Čtyři útoky je správně, ale source_url (Vice o Legends Z-A a cooldownech) fakt nepodporuje. Zdroj nahradit stránkou Move na Bulbapedii."
+  },
+  {
+   "id": "754e34b2-b228-4164-a5fa-8c21a9d6e06d",
+   "field": "source_excerpt",
+   "new": "A Pokémon can only know four moves at a time.",
+   "why": "Čtyři útoky je správně, ale source_url (Vice o Legends Z-A a cooldownech) fakt nepodporuje. Zdroj nahradit stránkou Move na Bulbapedii."
+  },
+  {
+   "id": "789794c2-5190-45e1-b06c-92094d8c110c",
+   "field": "source_url",
+   "new": "https://bulbapedia.bulbagarden.net/wiki/Unova",
+   "why": "Fact correct (Castelia based on Manhattan/NYC; Unova first region not based on Japan), but the Smogon source is weak. Use Bulbapedia Unova page."
+  },
+  {
+   "id": "789794c2-5190-45e1-b06c-92094d8c110c",
+   "field": "source_excerpt",
+   "new": "Unova draws inspiration from the New York City metropolitan area; Castelia City is based on Manhattan.",
+   "why": "Fact correct (Castelia based on Manhattan/NYC; Unova first region not based on Japan), but the Smogon source is weak. Use Bulbapedia Unova page."
+  },
+  {
+   "id": "bb229392-5128-40aa-9fcf-d7879ece9695",
+   "field": "explanation",
+   "new": "Kartu dostali výherci soutěží o nejlepší kresbu Pokémona v časopise CoroCoro Comic. Existuje jich jen několik desítek, takže jde o jednu z nejvzácnějších karet vůbec.",
+   "why": "Fact right (CoroCoro illustration contest winners), but explanation's claim that Pikachu holds a pen is unverified (it is a paintbrush); remove the detail."
+  }
+ ]
+}

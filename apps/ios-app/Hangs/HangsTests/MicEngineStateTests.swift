@@ -55,7 +55,6 @@ struct MicEngineStateTests {
             audioService: audio,
             persistenceStore: MockPersistenceStore(),
             silenceDetectionService: silence,
-            sttService: nil,
             clock: AnyClock(clock)
         )
         vm.currentSession = Fixtures.makeActiveSession()
@@ -109,7 +108,7 @@ struct MicEngineStateTests {
     func rerecordAdoptsInFlightStart() async {
         let clock = TestClock()
         let (vm, silence, _, audio) = makeVM(clock: clock)
-        vm.quizMuteOverride = true // no read-back: the sheet arms its listener at once
+        vm.settings.isMuted = true // no read-back: the sheet arms its listener at once
         let gate = EngineGate()
         silence.onStartListeningSuspend = {
             silence.isStartingListening = true
@@ -186,7 +185,10 @@ struct MicEngineStateTests {
         await vm.recordingCoordinator.startRecording()
         audio.onPlaybackStarted = { [weak vm] in vm?.enterPause() } // pressed while the prompt plays
 
-        await vm.recordingCoordinator.stopRecordingAndSubmit() // nothing was said
+        // #243.4: heard but not understood — only that miss speaks the retry
+        // line (a silent window goes back to thinking instead).
+        vm.recordingCoordinator.noteSpeechStarted()
+        await vm.recordingCoordinator.stopRecordingAndSubmit()
 
         await pumpUntil({ vm.isPaused && !vm.recordingCoordinator.isSpeakingRetryPrompt }, "the retry prompt never played")
         await drain()
@@ -227,7 +229,8 @@ struct MicEngineStateTests {
         #expect(vm.quizState == .finished)
         #expect(silence.isListening == false, "the mic stayed hot on the results")
         #expect(vm.voiceCommandCoordinator.commandCapturePhase == .idle)
-        #expect(audio.deactivateSessionCallCount == 1)
+        // #188 G3: the quiz session is released once the score has been said.
+        await pumpUntil({ audio.deactivateSessionCallCount == 1 }, "the quiz session was never released")
     }
 
     // MARK: - M5

@@ -48,7 +48,12 @@ REVIEW_STATUSES = (
 # *transient* ORM object: the Python-side `default=list` has not run yet, so the
 # value would go over the wire as an explicit NULL against a NOT NULL column.
 # Omitting it lets the server default apply.
-PIPELINE_OWNED_COLUMNS = frozenset({"approved_languages"})
+#
+# #238 F5: the approval fingerprint and the revoke record are written only by
+# the database trigger (migration f238a5b1c2d3), never by a writer.
+PIPELINE_OWNED_COLUMNS = frozenset(
+    {"approved_languages", "approval_fingerprint", "approval_revoked"}
+)
 
 
 class QuestionRow(Base, UUIDPrimaryKeyMixin):
@@ -111,6 +116,19 @@ class QuestionRow(Base, UUIDPrimaryKeyMixin):
         DateTime(timezone=True), nullable=True
     )
     freshness_tag: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    # #195 — fresh-question selection boost window (migration e195b0057a11).
+    # NULL = never boosted; read by the live retriever's weighted pick only.
+    boost_until: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    # #206 — country a local question is tied to (migration a206c0a1e5b7);
+    # NULL = universal / not labelled yet. Read by the live retriever's
+    # "skip local questions" filter.
+    local_scope: Mapped[Optional[str]] = mapped_column(String(8), nullable=True)
+    # #236 — child age band the question is written for (migration
+    # c236a0b1d2e3); NULL = an ordinary question. Not `age_appropriate`.
+    # The live retriever serves a banded row only to a session of that band.
+    age_band: Mapped[Optional[str]] = mapped_column(String(16), nullable=True)
 
     # Fields not in the schema sketch but present in Pydantic `Question`.
     # Kept as plain columns so round-trip is value-equal without leaning on
@@ -152,6 +170,14 @@ class QuestionRow(Base, UUIDPrimaryKeyMixin):
     # `Question` would let any ordinary question write clobber the serving gate.
     approved_languages: Mapped[List[str]] = mapped_column(
         ARRAY(Text), nullable=False, default=list, server_default=text("'{}'::text[]")
+    )
+    # #238 F5 — approval bound to the exact text. Trigger-owned (migration
+    # f238a5b1c2d3), outside the seam like `approved_languages`: the hash of the
+    # visible text the row was approved with (NULL unless approved), and why
+    # its last approval was revoked (`app/corpus/text_edit.py`).
+    approval_fingerprint: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    approval_revoked: Mapped[Optional[Dict[str, Any]]] = mapped_column(
+        JSONB, nullable=True
     )
 
     __table_args__ = (
@@ -250,6 +276,9 @@ def question_to_row(q: Question) -> QuestionRow:
         created_at=_ensure_utc(q.created_at) or datetime.now(timezone.utc),
         expires_at=_ensure_utc(q.expires_at),
         freshness_tag=q.freshness_tag,
+        boost_until=_ensure_utc(q.boost_until),
+        local_scope=q.local_scope,
+        age_band=q.age_band,
         created_by=q.created_by,
         reviewed_by=q.reviewed_by,
         reviewed_at=_ensure_utc(q.reviewed_at),
@@ -319,6 +348,9 @@ def row_to_question(row: QuestionRow) -> Question:
         created_at=row.created_at,
         expires_at=row.expires_at,
         freshness_tag=row.freshness_tag,
+        boost_until=row.boost_until,
+        local_scope=row.local_scope,
+        age_band=row.age_band,
         created_by=row.created_by,
         reviewed_by=row.reviewed_by,
         reviewed_at=row.reviewed_at,

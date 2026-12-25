@@ -1,0 +1,12 @@
+# texts
+Trubbo Plus
+Ulož si Plus
+Po prihlásení sa Trubbo Plus naviaže na tvoj Apple účet. Zostane ti aj na novom telefóne či po preinštalovaní.
+Možno neskôr
+# identifiers
+signInPrompt.root
+signInPrompt.hero
+signInPrompt.title
+signInPrompt.subtitle
+signInPrompt.appleButton
+signInPrompt.later

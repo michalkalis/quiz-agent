@@ -1,0 +1,53 @@
+{
+ "keep": [
+  "2f4ef415-bc8f-4336-bb3b-3ce17c8b7473",
+  "c08ec399-9066-40cf-bdb1-e8f32f1d6fcb",
+  "ef724bfc-533a-48d1-8e64-9c2fc43c1b0c",
+  "6a267f6f-31dd-4de7-a1d6-417396b567f2",
+  "05f90d61-2ad5-4d81-9d5d-448696154db7",
+  "9514bce8-706a-458b-9cdf-cf6c91116ccf",
+  "001a4635-3cab-4d79-9eb1-d4b6d8fee799",
+  "131e0f98-074e-43d2-8ca2-906e345d0103",
+  "bf3baa7b-eaec-4618-ade5-55dfb6c7c709",
+  "b24beaa3-07f2-42bd-81a5-9ea045269042",
+  "fad6ac8e-4c0f-46a4-a902-0bb796cb065e",
+  "031bb221-47c7-4946-9cf0-8f2ef14c60c2",
+  "0357827d-c7bb-4695-b98f-af8db60a8f95",
+  "8cf5dccf-70c9-43d1-91c5-d18b8f3f72ed",
+  "ff8be8f5-90b0-4c6c-9563-613cd6c9b6c9",
+  "9838ad1f-8923-46d1-b38b-c0d8e3b42ea8"
+ ],
+ "drop": [
+  {
+   "id": "d058929f-3f35-497a-873f-4b99a703e250",
+   "why": "spoiler",
+   "note": "the explanation calls Tom in Succession 'підступний' (scheming), which hints at his betrayal in the series",
+   "pass": 1
+  },
+  {
+   "id": "8c630c24-377c-429c-9191-5b8d44ad3687",
+   "why": "dup_set",
+   "note": "same fact as 031bb221 (the Bell pen names); keep 031bb221 because its answer is shorter",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "fad6ac8e-4c0f-46a4-a902-0bb796cb065e",
+   "field": "alternative_answers",
+   "new": [
+    "Каролайн Бінглі",
+    "Кароліна Бінглі",
+    "міс Бінглі",
+    "сестра Бінглі"
+   ],
+   "why": "Quote is Caroline Bingley's and appears on the £10 note. Alternative 'Бінглі' is ambiguous (Charles Bingley), so remove it."
+  },
+  {
+   "id": "0357827d-c7bb-4695-b98f-af8db60a8f95",
+   "field": "question",
+   "new": "Яка співачка у 18 років написала хіт «Wuthering Heights» за романом Емілі Бронте?",
+   "why": "Wikipedia: Bush wrote the song aged 18 (5 March 1977), not 19. Release was Jan 1978 at 19, so the question wording is ambiguous. Changed to 'у 18 років написала'. Other facts are supported: shared birthday with Emily Brontë, first self-written UK number one by a woman."
+  }
+ ]
+}

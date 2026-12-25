@@ -1,0 +1,11 @@
+# texts
+ТВОЯ ВІДПОВІДЬ
+Paris, I think. Or maybe Lyon.
+Image('mic.fill') «Ще раз»
+Підтверди
+# identifiers
+confirmation.edit
+confirmation.answer
+
+confirmation.reRecord
+confirmation.confirm

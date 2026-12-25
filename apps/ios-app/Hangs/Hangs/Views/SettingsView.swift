@@ -13,7 +13,6 @@
 import AuthenticationServices
 import AVFoundation
 import Combine
-import os
 import SwiftUI
 
 struct SettingsView: View {
@@ -28,42 +27,20 @@ struct SettingsView: View {
     @EnvironmentObject private var navModel: NavigationModel
     @Environment(\.openURL) private var openURL
 
-    /// Called when the user taps "Replay intro". Caller is responsible for
-    /// presenting the onboarding flow; this view only fires the callback.
-    /// Wired to `OnboardingViewModel.startOnboarding()` — must not clear
-    /// `hasCompletedOnboarding` (52.5 founder decision, tested in 52.9 suite).
-    var onReplayOnboarding: (() -> Void)? = nil
-
     // MARK: State
 
     @State private var showResetConfirmation = false
+    /// The settings as they were when the screen opened (`setting_changed`).
+    @State private var settingsOnOpen: QuizSettings?
     @State private var showDeleteConfirmation = false
-    @State private var isSigningIn = false
-    @State private var isDeletingAccount = false
-    @State private var accountErrorMessage: String? = nil
-    /// Ephemeral raw nonce generated at sign-in tap time; held across the
-    /// `SignInWithAppleButton` onRequest → onCompletion lifecycle.
-    @State private var pendingRawNonce: String = ""
-
-    // Reflects the current Keychain state; refreshed on appear + after auth events.
-    @State private var currentTokens: AuthTokens? = nil
+    @StateObject private var account = AccountSettingsModel()
 
     // Custom packs (#95/#140): entry is open to all users; the admin-key field
     // is the Debug-only internal door.
     @State private var adminKeyInput: String = ""
 
-    /// #184 voice-pipeline diagnostics (TestFlight/debug only). Mirrors of the
-    /// UserDefaults-backed `VoicePipelineFlags`, kept in view state so the rows
-    /// re-render on toggle.
-    @State private var voiceProcessingEnabled = VoicePipelineFlags.voiceProcessingEnabled
-    @State private var voiceProcessingOnExternalOutput = VoicePipelineFlags.voiceProcessingOnExternalOutput
-    /// #185 track C: the live route line (output · input · session mode · the
-    /// voice-processing mode a mic engine would get now).
-    @State private var audioRouteSummary = VoiceProcessingPolicy.routeSummary()
-    @State private var conditionAnswerUpload = VoicePipelineFlags.conditionAnswerUpload
-    @State private var realtimeSTTEnabled = VoicePipelineFlags.realtimeSTTEnabled
-    @State private var saveAnswerRecordings = VoicePipelineFlags.saveAnswerRecordings
-    @State private var savedRecordingCount = AnswerRecordingStore.recordingCount()
+    /// #184 voice-pipeline diagnostics (TestFlight/debug only).
+    @StateObject private var diagnostics = VoiceDiagnosticsSettingsModel()
 
     // #138/#146: the order flow's view model is owned by AppState, not by this
     // view — closing "Preparing" must not cancel a paid order, and neither must
@@ -88,14 +65,16 @@ struct SettingsView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                HangsHeroBlock(
-                    title: "SETTINGS",
-                    subtitle: "tune your experience",
-                    titleFont: .hangsDisplayMD
-                )
-                .padding(.horizontal, Theme.Hangs.Spacing.lg)
-                .padding(.top, Theme.Hangs.Spacing.md)
-                .padding(.bottom, Theme.Hangs.Spacing.xl)
+                // #194 C8 (canvas Bg-Settings): a plain large title, no accent rule.
+                Text("SETTINGS")
+                    .font(.hangsTitle)
+                    .foregroundStyle(Theme.Hangs.Colors.ink)
+                    .hangsHeadlineFit()
+                    .accessibilityAddTraits(.isHeader)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, Theme.Hangs.Spacing.lg)
+                    .padding(.top, Theme.Hangs.Spacing.xs)
+                    .padding(.bottom, Theme.Hangs.Spacing.lg)
 
                 VStack(spacing: Theme.Hangs.Spacing.lg) {
                     voiceGroup
@@ -104,9 +83,9 @@ struct SettingsView: View {
                     audioFeedbackGroup
                     accountGroup
                     subscriptionGroup
+                    packsGroup
                     aboutGroup
                     feedbackGroup
-                    packsGroup
                     if BuildChannel.debugSurfacesEnabled() {
                         voiceDiagnosticsGroup
                     }
@@ -114,8 +93,8 @@ struct SettingsView: View {
                         developerGroup
                     #endif
                 }
-                .padding(.horizontal, Theme.Hangs.Spacing.lg)
-                .padding(.bottom, 40)
+                .padding(.horizontal, Theme.Hangs.Spacing.md)
+                .padding(.bottom, Theme.Hangs.Spacing.xxl)
             }
         }
         .onScrollGeometryChange(for: Bool.self) { geometry in
@@ -139,13 +118,17 @@ struct SettingsView: View {
             }
         }
         .task {
-            // Load auth state from Keychain on appear.
-            currentTokens = KeychainTokenStore().load()
+            account.reloadTokens()
+        }
+        .onAppear { settingsOnOpen = viewModel.settings }
+        .onDisappear {
+            if let settingsOnOpen { viewModel.trackSettingsChanges(since: settingsOnOpen) }
+            settingsOnOpen = nil
         }
         .onReceive(NotificationCenter.default.publisher(for: .authSignedInSessionDropped)) { _ in
             // A signed-in session was dropped out-of-band (refresh 401) — reload so the
             // account section reflects the fresh anon identity (I7).
-            currentTokens = KeychainTokenStore().load()
+            account.reloadTokens()
         }
         .alert("Reset Question History?", isPresented: $showResetConfirmation) {
             Button("Cancel", role: .cancel) {}
@@ -156,20 +139,20 @@ struct SettingsView: View {
         .alert("Delete account?", isPresented: $showDeleteConfirmation) {
             Button("Cancel", role: .cancel) {}
             Button("Delete", role: .destructive) {
-                Task { await performDeleteAccount() }
+                account.deleteAccount(auth: appState.authService, onIdentityChanged: appState.identityChanged)
             }
         } message: {
-            Text("This permanently removes your data, history, and premium access. This can't be undone.")
+            Text("This permanently removes your data, history, and Trubbo Plus access. This can't be undone.")
         }
         .alert(
             "Something went wrong",
             isPresented: Binding(
-                get: { accountErrorMessage != nil },
-                set: { if !$0 { accountErrorMessage = nil } }
+                get: { account.errorMessage != nil },
+                set: { if !$0 { account.errorMessage = nil } }
             ),
-            presenting: accountErrorMessage
+            presenting: account.errorMessage
         ) { _ in
-            Button("OK", role: .cancel) { accountErrorMessage = nil }
+            Button("OK", role: .cancel) { account.errorMessage = nil }
         } message: { message in
             Text(message)
         }
@@ -179,13 +162,7 @@ struct SettingsView: View {
         .sheet(item: $feedbackPresentation) { presentation in
             FeedbackView(viewModel: presentation.viewModel)
         }
-        .sheet(isPresented: $navModel.orderFlowPresented) {
-            OrderPackFlowView(
-                viewModel: appState.orderPackViewModel,
-                onPlayPack: { packId in viewModel.beginQuizStart(packId: packId) },
-                onClose: { navModel.orderFlowPresented = false }
-            )
-        }
+        // The order sheet itself is presented by ContentView, shared with Home.
     }
 
     /// Open the create-pack modal (#138). The view model lives on AppState
@@ -200,13 +177,13 @@ struct SettingsView: View {
     // MARK: - Groups
 
     private var voiceGroup: some View {
-        groupSection(label: "voice", color: Theme.Hangs.Colors.pink) {
+        groupSection(label: "voice") {
             // Master command toggle (#96 P2, pen `gEPhB`). Governs the whole
             // screen-scoped command listener; default ON. Refreshes the window
             // immediately so flipping it off tears the listener down at once.
             HangsToggleRow(
                 label: "Voice commands",
-                subtitle: "Hands-free spoken commands while driving",
+                subtitle: "Control the quiz by voice, without tapping",
                 isOn: $viewModel.settings.voiceCommandsEnabled
             )
             .accessibilityIdentifier("settings.voiceCommands")
@@ -220,8 +197,8 @@ struct SettingsView: View {
             // #174 five-quiz expiry is gone — it hid them from the one person who
             // still needed them). The row reads the effective state.
             HangsToggleRow(
-                label: "Voice hints",
-                subtitle: "Show the words to say under the listening bar",
+                label: "Command hints",
+                subtitle: "Show the voice commands you can say",
                 isOn: Binding(
                     get: { viewModel.showsVoiceHints },
                     set: { viewModel.settings.voiceHintsEnabled = $0 }
@@ -231,24 +208,9 @@ struct SettingsView: View {
 
             hairline
 
-            // Release-visible recognizer diagnostics (#96 P2): asset state + the
-            // last command heard, so the founder can confirm on-device that
-            // recognition is armed and firing. Full failure reason → Sentry.
-            HangsValueRow(label: "Status", value: voiceCommandsDiagnostic)
-                .accessibilityIdentifier("settings-voice-commands-status")
-
-            hairline
-
-            HangsToggleRow(
-                label: "Auto-record answers",
-                isOn: $viewModel.settings.autoRecordEnabled
-            )
-            .accessibilityIdentifier("settings.autoRecord")
-
-            hairline
-
             HangsToggleRow(
                 label: "Auto-confirm answers",
+                subtitle: "Your answer is sent automatically after \(Config.autoConfirmDelaySecs) seconds unless you change it",
                 isOn: $viewModel.settings.autoConfirmEnabled
             )
             .accessibilityIdentifier("settings.autoConfirm")
@@ -257,8 +219,7 @@ struct SettingsView: View {
 
             HangsConfigRow(
                 label: "Microphone",
-                value: viewModel.currentInputDeviceName,
-                valueColor: Theme.Hangs.Colors.blue
+                value: viewModel.currentInputDeviceName
             ) {
                 viewModel.showingMicrophonePicker = true
             }
@@ -287,51 +248,25 @@ struct SettingsView: View {
     }
 
     private var languageGroup: some View {
-        groupSection(label: "language", color: Theme.Hangs.Colors.blue) {
+        groupSection(label: "language") {
             Menu {
                 ForEach(Language.selectableLanguages) { language in
-                    Button(language.nativeName) { viewModel.settings.language = language.id }
+                    Button(language.nativeName) { viewModel.chooseLanguage(language.id) }
                         .accessibilityIdentifier("settings.language.\(language.id)")
                 }
             } label: {
-                HangsConfigRow(
-                    // "Current language" read as the APP language — this is the
-                    // quiz content/voice language (founder batch 2026-07-12).
+                // #240.3: the row look without a button of its own, so VoiceOver
+                // reads the menu as one named control (was a nameless button).
+                HangsConfigRowLabel(
+                    // Founder 2026-10-30: one language for everything — the
+                    // interface follows it too (`InterfaceLanguage`).
                     label: "Quiz language",
                     value: Language.selectable(viewModel.settings.language).nativeName,
-                    subtitle: "Questions, answers and voice",
-                    valueColor: Theme.Hangs.Colors.pink,
-                    action: {}
+                    subtitle: "Questions, voice and the whole app"
                 )
-                .allowsHitTesting(false)
             }
             .accessibilityIdentifier("settings-language-menu")
-
-            hairline
-
-            // #130: the interface language is a separate, much smaller list
-            // (English + Slovak). iOS already owns that picker per app, so we
-            // only mirror the current value and deep-link to it instead of
-            // duplicating a second picker in-app.
-            HangsConfigRow(
-                label: "App language",
-                value: Self.appLanguageDisplayName,
-                subtitle: "Buttons, labels and settings",
-                valueColor: Theme.Hangs.Colors.blue
-            ) {
-                if let url = URL(string: "app-settings:") {
-                    openURL(url)
-                }
-            }
-            .accessibilityIdentifier("settings-app-language-row")
         }
-    }
-
-    /// Native name of the localization iOS actually resolved for the app bundle,
-    /// which is what the user sees in the interface — not `settings.language`.
-    private static var appLanguageDisplayName: String {
-        let code = Bundle.main.preferredLocalizations.first ?? Language.default.id
-        return Language.forCode(String(code.prefix(2)))?.nativeName ?? Language.default.nativeName
     }
 
     // MARK: - Session group (#68, founder decision 6 Variant A)
@@ -340,13 +275,15 @@ struct SettingsView: View {
     // previously code-only. Design reference: Pencil NEW_Screen/Settings (Jjcs5).
 
     private var sessionGroup: some View {
-        groupSection(label: "session", color: Theme.Hangs.Colors.blue) {
+        groupSection(label: "session") {
             sessionMenuRow(
                 label: "Thinking time",
+                subtitle: "Pause before the microphone turns on",
                 idPrefix: "settings.thinkingTime",
                 options: QuizSettings.thinkingTimeOptions,
                 selection: $viewModel.settings.thinkingTime,
-                display: Self.secondsDisplay
+                display: Self.thinkingTimeDisplay,
+                optionId: { $0 == QuizSettings.unlimitedThinkingTime ? "noLimit" : "\($0)" }
             )
             .accessibilityIdentifier("settings-thinking-time-menu")
 
@@ -365,23 +302,14 @@ struct SettingsView: View {
 
             sessionMenuRow(
                 label: "Auto-advance delay",
+                subtitle: "Pause on the result before the next question",
                 idPrefix: "settings.autoAdvance",
                 options: QuizSettings.autoAdvanceDelayOptions,
                 selection: $viewModel.settings.autoAdvanceDelay,
-                display: Self.secondsDisplay
+                display: Self.autoAdvanceDisplay,
+                optionId: { $0 == QuizSettings.waitForNextAutoAdvance ? "waitForNext" : "\($0)" }
             )
             .accessibilityIdentifier("settings-auto-advance-menu")
-
-            hairline
-
-            sessionMenuRow(
-                label: "Answer time limit",
-                idPrefix: "settings.answerLimit",
-                options: QuizSettings.answerTimeLimitOptions,
-                selection: $viewModel.settings.answerTimeLimit,
-                display: Self.answerLimitDisplay
-            )
-            .accessibilityIdentifier("settings-answer-limit-menu")
 
             hairline
 
@@ -395,13 +323,10 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settings.answerReveal.\(mode.rawValue)")
                 }
             } label: {
-                HangsConfigRow(
-                    label: "Answer reveal",
-                    value: viewModel.settings.answerRevealMode.displayName,
-                    valueColor: Theme.Hangs.Colors.blue,
-                    action: {}
+                HangsConfigRowLabel(
+                    label: "When to show answers",
+                    value: viewModel.settings.answerRevealMode.displayName
                 )
-                .allowsHitTesting(false)
             }
             .accessibilityIdentifier("settings-answer-reveal-menu")
         }
@@ -409,50 +334,63 @@ struct SettingsView: View {
 
     private func sessionMenuRow(
         label: LocalizedStringKey,
+        subtitle: LocalizedStringKey? = nil,
         idPrefix: String,
         options: [Int],
         selection: Binding<Int>,
-        display: @escaping (Int) -> String
+        display: @escaping (Int) -> String,
+        optionId: @escaping (Int) -> String = { "\($0)" }
     ) -> some View {
         // a11y-id: call-site — each caller names the menu (settings-*-menu)
         Menu {
             ForEach(options, id: \.self) { option in
                 Button(display(option)) { selection.wrappedValue = option }
-                    .accessibilityIdentifier("\(idPrefix).\(option)")
+                    .accessibilityIdentifier("\(idPrefix).\(optionId(option))")
             }
         } label: {
-            // a11y-id: menu label, not tappable (allowsHitTesting false); the caller names the menu
-            HangsConfigRow(
+            // #240.3: the row look without a button of its own, so VoiceOver
+            // reads the menu as one named control (was a nameless button).
+            HangsConfigRowLabel(
                 label: label,
                 value: display(selection.wrappedValue),
-                valueColor: Theme.Hangs.Colors.blue,
-                action: {}
+                subtitle: subtitle
             )
-            .allowsHitTesting(false)
         }
     }
 
-    /// "10s"; 0 stays literal ("0s" = record immediately for thinking time).
+    /// "10s".
     private static func secondsDisplay(_ seconds: Int) -> String {
-        String(localized: "\(seconds)s", comment: "Seconds value in session settings, e.g. 10s")
+        String(localized: "\(seconds)s", bundle: .interface, locale: .interface, comment: "Seconds value in session settings, e.g. 10s")
+    }
+
+    /// #243.8: "10s", or "No limit".
+    private static func thinkingTimeDisplay(_ seconds: Int) -> String {
+        guard seconds == QuizSettings.unlimitedThinkingTime else { return secondsDisplay(seconds) }
+        return String(localized: "No limit", bundle: .interface, locale: .interface, comment: "Thinking time setting: no countdown, the question waits for the spoken answer command or a tap")
+    }
+
+    /// #243.8: "8s", "Right after the verdict" or "Wait for "next"".
+    private static func autoAdvanceDisplay(_ seconds: Int) -> String {
+        switch seconds {
+        case QuizSettings.rightAfterVerdictAutoAdvance:
+            String(localized: "Right after the verdict", bundle: .interface, locale: .interface, comment: "Auto-advance setting: the next question follows a short moment after the spoken verdict")
+        case QuizSettings.waitForNextAutoAdvance:
+            String(localized: "Wait for \"next\"", bundle: .interface, locale: .interface, comment: "Auto-advance setting: the result stays until the player taps Next or says the next command")
+        default:
+            secondsDisplay(seconds)
+        }
     }
 
     /// "10 questions" per the approved frame.
     private static func questionCountDisplay(_ count: Int) -> String {
-        String(localized: "\(count) questions", comment: "Questions-per-session value in session settings")
-    }
-
-    /// Answer time limit: 0 means the timer is disabled.
-    private static func answerLimitDisplay(_ seconds: Int) -> String {
-        seconds == 0
-            ? String(localized: "Off", comment: "Answer time limit disabled")
-            : secondsDisplay(seconds)
+        String(localized: "\(count) questions", bundle: .interface, locale: .interface, comment: "Questions-per-session value in session settings")
     }
 
     private var audioFeedbackGroup: some View {
-        groupSection(label: "audio feedback", color: Theme.Hangs.Colors.pink) {
+        groupSection(label: "audio feedback") {
             HangsToggleRow(
-                label: "Speak scores aloud",
+                label: "Read aloud",
+                subtitle: "Questions, results and scores",
                 isOn: Binding(
                     get: { !viewModel.settings.isMuted },
                     set: { viewModel.settings.isMuted = !$0 }
@@ -464,6 +402,7 @@ struct SettingsView: View {
 
             HangsToggleRow(
                 label: "Recording sounds",
+                subtitle: "A short tone when the microphone turns on. The vibration stays.",
                 isOn: $viewModel.settings.recordingSoundsEnabled
             )
             .accessibilityIdentifier("settings-recording-sounds-toggle")
@@ -478,7 +417,7 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var accountGroup: some View {
-        if let tokens = currentTokens, tokens.isSignedIn {
+        if let tokens = account.currentTokens, tokens.isSignedIn {
             signedInAccountGroup(tokens: tokens)
         } else {
             signedOutAccountGroup
@@ -486,30 +425,29 @@ struct SettingsView: View {
     }
 
     private var signedOutAccountGroup: some View {
-        groupSection(label: "account", color: Theme.Hangs.Colors.accentTeal) {
-            VStack(spacing: Theme.Hangs.Spacing.md) {
-                Text("Sign in to keep your premium and history when you reinstall.")
-                    .font(.hangsBody(14))
-                    .foregroundColor(Theme.Hangs.Colors.muted)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 18)
-                    .padding(.top, Theme.Hangs.Spacing.md)
+        groupSection(label: "account") {
+            VStack(spacing: 0) {
+                // #194 C8: the gap belongs between the intro and the button only;
+                // the rows below sit flush like every other group.
+                VStack(spacing: Theme.Hangs.Spacing.sm) {
+                    Text("Sign in to keep Trubbo Plus and your history when you reinstall.")
+                        .font(.hangsBody)
+                        .foregroundStyle(Theme.Hangs.Colors.muted)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
 
-                SignInWithAppleButton(.signIn) { request in
-                    let rawNonce = appState.authService.generateRawNonce()
-                    pendingRawNonce = rawNonce
-                    request.requestedScopes = [.fullName, .email]
-                    request.nonce = appState.authService.hashedNonce(for: rawNonce)
-                } onCompletion: { result in
-                    handleAppleSignInResult(result)
+                    SignInWithAppleButton(.signIn) { request in
+                        account.prepareSignInRequest(request, auth: appState.authService)
+                    } onCompletion: { result in
+                        account.handleSignInResult(result, auth: appState.authService)
+                    }
+                    .signInWithAppleButtonStyle(.black)
+                    .frame(height: 50)
+                    .clipShape(Capsule())
+                    .disabled(account.isSigningIn)
+                    .accessibilityIdentifier("account.signInWithApple")
                 }
-                .signInWithAppleButtonStyle(.black)
-                .frame(height: 50)
-                .padding(.horizontal, 18)
-                .padding(.bottom, Theme.Hangs.Spacing.md)
-                .disabled(isSigningIn)
-                .accessibilityIdentifier("account.signInWithApple")
+                .padding(Theme.Hangs.Spacing.md)
 
                 hairline
 
@@ -523,7 +461,7 @@ struct SettingsView: View {
                     valueColor: Theme.Hangs.Colors.muted,
                     showsChevron: true
                 ) {
-                    Task { await performExportData() }
+                    account.exportData(auth: appState.authService)
                 }
                 .accessibilityIdentifier("account.exportData")
 
@@ -537,31 +475,24 @@ struct SettingsView: View {
                     showDeleteConfirmation = true
                 }
                 .accessibilityIdentifier("account.deleteMyData")
-                .disabled(isDeletingAccount)
+                .disabled(account.isDeletingAccount)
             }
         }
     }
 
-    private func signedInAccountGroup(tokens: AuthTokens) -> some View {
-        groupSection(label: "account", color: Theme.Hangs.Colors.accentTeal) {
+    private func signedInAccountGroup(tokens _: AuthTokens) -> some View {
+        groupSection(label: "account") {
             VStack(spacing: 0) {
-                if let name = tokens.accountName {
-                    HangsValueRow(label: "Name", value: name)
-                        .accessibilityIdentifier("account.name")
-                    hairline
-                }
-                if let email = tokens.accountEmail {
-                    HangsValueRow(label: "Email", value: email)
-                        .accessibilityIdentifier("account.email")
-                    hairline
-                }
+                HangsValueRow(label: "Signed in with", value: "Apple")
+                    .accessibilityIdentifier("account.provider")
+                hairline
                 HangsConfigRow(
                     label: "Export my data",
                     value: "",
                     valueColor: Theme.Hangs.Colors.muted,
                     showsChevron: true
                 ) {
-                    Task { await performExportData() }
+                    account.exportData(auth: appState.authService)
                 }
                 .accessibilityIdentifier("account.exportData")
 
@@ -570,9 +501,11 @@ struct SettingsView: View {
                 HangsConfigRow(
                     label: "Sign out",
                     value: "",
-                    valueColor: Theme.Hangs.Colors.muted
+                    valueColor: Theme.Hangs.Colors.error,
+                    showsChevron: false,
+                    labelColor: Theme.Hangs.Colors.error
                 ) {
-                    Task { await performSignOut() }
+                    account.signOut(auth: appState.authService, onIdentityChanged: appState.identityChanged)
                 }
                 .accessibilityIdentifier("account.signOut")
 
@@ -586,81 +519,8 @@ struct SettingsView: View {
                     showDeleteConfirmation = true
                 }
                 .accessibilityIdentifier("account.deleteAccount")
-                .disabled(isDeletingAccount)
+                .disabled(account.isDeletingAccount)
             }
-        }
-    }
-
-    // MARK: Account actions
-
-    private func handleAppleSignInResult(
-        _ result: Result<ASAuthorization, Error>
-    ) {
-        switch result {
-        case let .success(auth):
-            guard let payload = AppleSignInPayload(authorization: auth) else {
-                Logger.network.warning("🔐 Apple sign-in: missing identity_token or authorization_code")
-                return
-            }
-            let rawNonce = pendingRawNonce
-
-            isSigningIn = true
-            Task {
-                let newTokens = await appState.authService.completeAppleSignIn(
-                    identityToken: payload.identityToken,
-                    authorizationCode: payload.authorizationCode,
-                    rawNonce: rawNonce,
-                    user: payload.user,
-                    fullName: payload.fullName,
-                    email: payload.email
-                )
-                isSigningIn = false
-                if newTokens != nil {
-                    currentTokens = KeychainTokenStore().load()
-                }
-            }
-        case let .failure(error):
-            // User cancelled or system error — not an app error; ASAuthorizationError.canceled is common.
-            Logger.network.info("🔐 Apple sign-in cancelled/failed: \(error.localizedDescription, privacy: .public)")
-        }
-    }
-
-    private func performSignOut() async {
-        await appState.authService.signOut()
-        currentTokens = KeychainTokenStore().load()
-    }
-
-    private func performDeleteAccount() async {
-        isDeletingAccount = true
-        do {
-            try await appState.authService.deleteAccount()
-            currentTokens = KeychainTokenStore().load()
-        } catch {
-            accountErrorMessage = error.localizedDescription
-        }
-        isDeletingAccount = false
-    }
-
-    private func performExportData() async {
-        do {
-            let data = try await appState.authService.exportData()
-            // Present the export data as a share sheet.
-            let tempURL = FileManager.default.temporaryDirectory
-                .appendingPathComponent("my-data-export.json")
-            try data.write(to: tempURL)
-            await MainActor.run {
-                let activityVC = UIActivityViewController(
-                    activityItems: [tempURL],
-                    applicationActivities: nil
-                )
-                if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-                   let root = windowScene.windows.first?.rootViewController
-                {
-                    root.present(activityVC, animated: true)
-                }
-            }
-        } catch {
-            Logger.network.warning("🔐 Export data failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 
@@ -673,14 +533,13 @@ struct SettingsView: View {
     // Reads viewModel.usageInfo (refreshed on Home appear); no extra network call.
 
     private var subscriptionGroup: some View {
-        groupSection(label: "subscription", color: Theme.Hangs.Colors.pink) {
+        groupSection(label: "subscription") {
             HangsConfigRow(
                 label: "Plan",
                 value: subscriptionPlanDisplay,
-                valueColor: Theme.Hangs.Colors.pink,
                 showsChevron: true
             ) {
-                viewModel.presentPaywall()
+                viewModel.presentPaywall(source: .settings)
             }
             .accessibilityIdentifier("settings.subscription")
         }
@@ -688,44 +547,41 @@ struct SettingsView: View {
 
     private var subscriptionPlanDisplay: String {
         guard let usage = viewModel.usageInfo else {
-            // #123 Track A: previously the literal "Free" — briefly told an
-            // unlimited subscriber they were on the free plan. Read as
-            // loading, not as a (possibly wrong) answer.
-            return String(localized: "Loading…", comment: "Settings subscription row value before usage has loaded")
+            // #123 Track A: previously the literal "Free" — briefly told a
+            // subscriber they were on the free plan. Read as loading, not as
+            // a (possibly wrong) answer.
+            return String(localized: "Loading…", bundle: .interface, locale: .interface, comment: "Settings subscription row value before usage has loaded")
         }
-        if usage.isPremium {
-            return String(localized: "Unlimited", comment: "Settings subscription row value for premium users")
+        // #256: on the voice-only limit only voice answers are counted.
+        if let allowance = usage.voiceOnlyAllowance {
+            return usage.isPlus
+                ? String(localized: "Trubbo Plus · \(allowance.remaining) voice answers", bundle: .interface, locale: .interface, comment: "Settings subscription row value on the voice-only limit: Trubbo Plus with voice answers left this month")
+                : String(localized: "Free · \(allowance.remaining) voice answers", bundle: .interface, locale: .interface, comment: "Settings subscription row value on the voice-only limit: free plan with voice answers left this month (pack credits included)")
+        }
+        if usage.isPlus {
+            guard let remaining = usage.remaining, let limit = usage.questionsLimit else {
+                return "Trubbo Plus"
+            }
+            return String(localized: "Trubbo Plus · \(remaining) of \(limit) left", bundle: .interface, locale: .interface, comment: "Settings subscription row value: Trubbo Plus with remaining monthly questions")
         }
         if usage.creditBalance > 0 {
-            return String(localized: "Free · \(usage.creditBalance) credits", comment: "Settings subscription row value: free plan with pack credits remaining")
+            return String(localized: "Free · \(usage.creditBalance) credits", bundle: .interface, locale: .interface, comment: "Settings subscription row value: free plan with pack credits remaining")
         }
-        return String(localized: "Free · \(usage.remaining ?? 0) of \(usage.questionsLimit ?? 0) left", comment: "Settings subscription row value: free plan with remaining monthly questions")
+        return String(localized: "Free · \(usage.remaining ?? 0) of \(usage.questionsLimit ?? 0) left", bundle: .interface, locale: .interface, comment: "Settings subscription row value: free plan with remaining monthly questions")
     }
 
     private var aboutGroup: some View {
-        groupSection(label: "about", color: Theme.Hangs.Colors.blue) {
+        groupSection(label: "about") {
             HangsValueRow(label: "Version", value: appVersion)
 
             hairline
 
-            HangsConfigRow(
-                label: "Replay intro",
-                value: "",
-                valueColor: Theme.Hangs.Colors.muted,
-                showsChevron: true
-            ) {
-                onReplayOnboarding?()
-            }
-            .accessibilityIdentifier("settings.replayOnboarding")
-
-            hairline
-
-            // Recovery path for the 500-question history cap: the at-capacity
-            // error directs users here (#54 task 54.17 — row was dropped in 52.9).
+            // The played-question history no longer blocks play (#376); this row
+            // is how a player brings played questions back.
             HangsConfigRow(
                 label: "Reset question history",
-                value: "\(viewModel.questionHistoryCount) / 500",
-                valueColor: Theme.Hangs.Colors.pink
+                value: "\(viewModel.questionHistoryCount)",
+                subtitle: "Played questions don't repeat. Resetting brings them back."
             ) {
                 if viewModel.questionHistoryCount > 0 {
                     showResetConfirmation = true
@@ -757,16 +613,23 @@ struct SettingsView: View {
             }
             .accessibilityIdentifier("settings.termsOfUse")
 
-            // EU AI Act Art. 50 transparency: users must be told they are
-            // interacting with AI-generated content.
-            Text("Questions and answer evaluation are AI-generated and may contain inaccuracies.")
-                .font(.hangsBody(12))
-                .foregroundColor(Theme.Hangs.Colors.mutedFaint)
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 18)
-                .padding(.vertical, Theme.Hangs.Spacing.sm)
-                .accessibilityIdentifier("settings.aiDisclosure")
+            VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
+                // EU AI Act Art. 50 transparency: users must be told they are
+                // interacting with AI-generated content.
+                Text("Questions are created and answers evaluated with the help of AI. Questions are checked against sources, but a mistake can still slip through now and then.")
+                    .accessibilityIdentifier("settings.aiDisclosure")
+
+                // #209 (guideline 5.1.2(i)): the onboarding AI services disclosure,
+                // reachable again after onboarding. Keep the provider list in sync.
+                Text("Your spoken answers and the topics you type for packs are processed by AI services from OpenAI, Anthropic, ElevenLabs, Amazon and OpenRouter.")
+                    .accessibilityIdentifier("settings.aiServices")
+            }
+            .font(.hangsBody(12))
+            .foregroundColor(Theme.Hangs.Colors.mutedFaint)
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 18)
+            .padding(.vertical, Theme.Hangs.Spacing.sm)
         }
     }
 
@@ -778,22 +641,14 @@ struct SettingsView: View {
     // state before presenting.
 
     private var feedbackGroup: some View {
-        groupSection(label: "feedback", color: Theme.Hangs.Colors.accentTeal) {
+        groupSection(label: "feedback") {
             HangsConfigRow(
                 label: "Send feedback",
                 value: "",
                 valueColor: Theme.Hangs.Colors.muted,
                 showsChevron: true
             ) {
-                let screenshot = ScreenshotCapture.captureKeyWindow()
-                feedbackPresentation = FeedbackPresentation(
-                    viewModel: FeedbackViewModel(
-                        networkService: appState.networkService,
-                        context: FeedbackContext.capture(from: viewModel),
-                        screenshot: screenshot,
-                        voice: appState.makeFeedbackVoice(for: viewModel)
-                    )
-                )
+                feedbackPresentation = appState.makeFeedbackPresentation(for: viewModel)
             }
             .accessibilityIdentifier("settings.sendFeedback")
         }
@@ -808,7 +663,7 @@ struct SettingsView: View {
     // packs are a distinct concept from #93 credit packs.
 
     private var packsGroup: some View {
-        groupSection(label: "custom packs", color: Theme.Hangs.Colors.accentTeal) {
+        groupSection(label: "custom packs") {
             VStack(spacing: 0) {
                 #if DEBUG
                     HStack(spacing: 10) {
@@ -825,7 +680,7 @@ struct SettingsView: View {
                             adminKeyInput = ""
                         }
                         .font(.hangsBody(15, weight: .semibold))
-                        .foregroundColor(Theme.Hangs.Colors.pink)
+                        .foregroundColor(Theme.Hangs.Colors.action)
                         .accessibilityIdentifier("packs.saveAdminKey")
                     }
                     .padding(.horizontal, 18)
@@ -834,15 +689,8 @@ struct SettingsView: View {
                     hairline
                 #endif
 
-                // #138: a modal trigger, not a push — hence no chevron.
-                HangsConfigRow(
-                    label: "Create a pack",
-                    value: "",
-                    valueColor: Theme.Hangs.Colors.muted,
-                    showsChevron: false,
-                    action: presentCreatePack
-                )
-                .accessibilityIdentifier("packs.createPack")
+                CreatePackRow(appConfig: appState.appConfig, action: presentCreatePack)
+                    .accessibilityIdentifier("packs.createPack")
 
                 hairline
 
@@ -855,7 +703,7 @@ struct SettingsView: View {
         }
     }
 
-    /// Release-visible readout of the voice-command recognizer state (#96 P2):
+    /// Tester-only readout of the voice-command recognizer state (#96 P2):
     /// master-toggle state, on-device asset availability, and the last command
     /// heard. Kept short for the row; the full failure reason goes to Sentry via
     /// `SilenceDetectionService.markCommandsUnavailable`.
@@ -863,22 +711,25 @@ struct SettingsView: View {
         // #130: these are String-typed, so they need explicit localization —
         // bare literals here stayed English in a Slovak interface.
         if !viewModel.settings.voiceCommandsEnabled {
-            return String(localized: "Off", comment: "Voice-command status: the feature is switched off")
+            return String(localized: "Off", bundle: .interface, locale: .interface, comment: "Voice-command status: the feature is switched off")
         }
         // Read the view-model's observable mirror (not the service's plain
         // property) so this row live-updates when the recognizer flips to
         // `.ready` after the model finishes installing (#96 S2).
         let base: String
         switch viewModel.commandAvailability {
-        case .unknown: base = String(localized: "Checking…", comment: "Voice-command status: availability is being determined")
-        case .installingAssets: base = String(localized: "Installing…", comment: "Voice-command status: on-device recognizer assets are downloading")
-        case .ready: base = String(localized: "Ready", comment: "Voice-command status: recognizer is ready")
-        case .unavailable: base = String(localized: "Unavailable", comment: "Voice-command status: recognizer could not start")
+        case .unknown: base = String(localized: "Checking…", bundle: .interface, locale: .interface, comment: "Voice-command status: availability is being determined")
+        case .permissionNeeded: base = String(localized: "Not turned on", bundle: .interface, locale: .interface, comment: "Voice-command status: speech recognition was never allowed; the player can turn commands on from the quiz listen bar")
+        case .permissionDenied: base = String(localized: "No permission", bundle: .interface, locale: .interface, comment: "Voice-command status: speech recognition is denied in iOS Settings")
+        case .installingAssets: base = String(localized: "Installing…", bundle: .interface, locale: .interface, comment: "Voice-command status: on-device recognizer assets are downloading")
+        case .ready: base = String(localized: "Ready", bundle: .interface, locale: .interface, comment: "Voice-command status: recognizer is ready")
+        case .unavailable: base = String(localized: "Unavailable", bundle: .interface, locale: .interface, comment: "Voice-command status: recognizer could not start")
         }
         if let last = viewModel.lastRecognizedCommand {
             let word = VoiceCommandLexicon.spokenWord(last, language: viewModel.commandLanguage)
             return String(
                 localized: "\(base) · heard \"\(word)\"",
+                bundle: .interface, locale: .interface,
                 comment: "Voice-command status with the last recognized command word appended"
             )
         }
@@ -890,20 +741,25 @@ struct SettingsView: View {
     /// The founder's in-car A/B switches for the answer pipeline plus the car
     /// sample collector. Product-neutral (App Store builds never see it): the
     /// defaults ARE the shipped behaviour; these only let one drive compare
-    /// combinations without a rebuild. Recordings stay on the device until
-    /// exported from here.
+    /// combinations without a rebuild. Saved recordings upload to the backend
+    /// for the replay tests (#197); unsent ones can still be exported here.
     private var voiceDiagnosticsGroup: some View {
-        groupSection(label: "voice diagnostics", color: Theme.Hangs.Colors.blue) {
+        groupSection(label: "voice diagnostics") {
+            // Recognizer diagnostics (#96 P2): asset state + the last command
+            // heard, so the founder can confirm on-device that recognition is
+            // armed and firing. Full failure reason → Sentry. Tester-only since
+            // #243.2 (founder, TF 2026-11-22: players read it as noise).
+            HangsValueRow(label: "Speech recognition", value: voiceCommandsDiagnostic)
+                .accessibilityIdentifier("settings-voice-commands-status")
+
+            hairline
+
             HangsToggleRow(
                 label: "Mic voice processing",
                 subtitle: "Apple echo cancellation, noise suppression and gain control on the microphone, while sound plays from the iPhone or in Call Mode",
                 isOn: Binding(
-                    get: { voiceProcessingEnabled },
-                    set: {
-                        voiceProcessingEnabled = $0
-                        VoicePipelineFlags.voiceProcessingEnabled = $0
-                        audioRouteSummary = VoiceProcessingPolicy.routeSummary()
-                    }
+                    get: { diagnostics.voiceProcessingEnabled },
+                    set: diagnostics.setVoiceProcessingEnabled
                 )
             )
             .accessibilityIdentifier("settings-voice-processing-toggle")
@@ -915,16 +771,81 @@ struct SettingsView: View {
                 label: "Voice processing on car audio",
                 subtitle: "Also on Bluetooth, CarPlay, AirPlay or wired output. iOS then moves the sound to the iPhone speaker",
                 isOn: Binding(
-                    get: { voiceProcessingOnExternalOutput },
-                    set: {
-                        voiceProcessingOnExternalOutput = $0
-                        VoicePipelineFlags.voiceProcessingOnExternalOutput = $0
-                        audioRouteSummary = VoiceProcessingPolicy.routeSummary()
-                    }
+                    get: { diagnostics.voiceProcessingOnExternalOutput },
+                    set: diagnostics.setVoiceProcessingOnExternalOutput
                 )
             )
-            .disabled(!voiceProcessingEnabled)
+            .disabled(!diagnostics.voiceProcessingEnabled)
             .accessibilityIdentifier("settings.voiceProcessingExternalOutputToggle")
+
+            hairline
+
+            // #208.7: the command listener stays up through the question read.
+            HangsToggleRow(
+                label: "Commands while the question is read",
+                subtitle: "\"Repeat\" and \"next\" work while the question is read, on the iPhone speaker or a hands-free call route. The question then plays at call volume",
+                isOn: Binding(
+                    get: { diagnostics.commandsDuringReading },
+                    set: diagnostics.setCommandsDuringReading
+                )
+            )
+            .accessibilityIdentifier("settings.commandsDuringReadingToggle")
+
+            hairline
+
+            // #263.8: raw mic under the app's own voice, for the offline test
+            // of commands said while the app reads. Records only, never acts.
+            HangsToggleRow(
+                label: "Record during read-out",
+                subtitle: "Records the microphone while the app reads aloud over Bluetooth, CarPlay, AirPlay or wired audio, and sends it to the developer to test voice commands during reading",
+                isOn: Binding(
+                    get: { diagnostics.recordDuringReadout },
+                    set: diagnostics.setRecordDuringReadout
+                )
+            )
+            .accessibilityIdentifier("settings.recordDuringReadoutToggle")
+
+            hairline
+
+            // #204.9: the app A/B tests the three switches below it marks
+            // inactive (echo cancellation, front mic, neural detection).
+            HangsToggleRow(
+                label: "Automatic testing",
+                subtitle: "The app sets echo cancellation, the front microphone and neural speech detection for each quiz and measures which works better. When off, you set them yourself",
+                isOn: Binding(
+                    get: { diagnostics.autoTesting },
+                    set: diagnostics.setAutoTesting
+                )
+            )
+            .accessibilityIdentifier("settings.autoTestingToggle")
+
+            hairline
+
+            // #204.4: echo cancellation without voice processing, car routes only.
+            HangsToggleRow(
+                label: "Echo cancellation on car audio",
+                subtitle: "Removes the quiz's own sound from the microphone on Bluetooth, CarPlay or wired output, without moving the sound. iPhone models from 2024 on",
+                isOn: Binding(
+                    get: { diagnostics.echoCancelledInputOnExternalRoutes },
+                    set: diagnostics.setEchoCancelledInputOnExternalRoutes
+                )
+            )
+            .disabled(diagnostics.autoTesting)
+            .accessibilityIdentifier("settings.echoCancelledInputToggle")
+
+            hairline
+
+            // #204.5: the front built-in mic, directional.
+            HangsToggleRow(
+                label: "Front microphone, directional",
+                subtitle: "Records with the iPhone's front microphone in a cardioid pattern when the iPhone's own microphone is used without voice processing",
+                isOn: Binding(
+                    get: { diagnostics.frontCardioidMic },
+                    set: diagnostics.setFrontCardioidMic
+                )
+            )
+            .disabled(diagnostics.autoTesting)
+            .accessibilityIdentifier("settings.frontCardioidMicToggle")
 
             hairline
 
@@ -938,32 +859,47 @@ struct SettingsView: View {
                 label: "Clean up uploaded answers",
                 subtitle: "High-pass filter and level normalization on the audio sent for transcription. Saved recordings stay unprocessed",
                 isOn: Binding(
-                    get: { conditionAnswerUpload },
-                    set: { conditionAnswerUpload = $0; VoicePipelineFlags.conditionAnswerUpload = $0 }
+                    get: { diagnostics.conditionAnswerUpload },
+                    set: diagnostics.setConditionAnswerUpload
                 )
             )
             .accessibilityIdentifier("settings.conditionAnswerUploadToggle")
 
             hairline
 
+            // #204 track 204.3: A/B of the end-of-answer detector in the car.
             HangsToggleRow(
-                label: "Realtime transcription",
-                subtitle: "ElevenLabs Realtime with server-side end-of-speech instead of on-device silence detection and batch upload",
+                label: "Neural speech detection",
+                subtitle: "An on-device speech model decides when you finished answering, instead of the sound level",
                 isOn: Binding(
-                    get: { realtimeSTTEnabled },
-                    set: { realtimeSTTEnabled = $0; VoicePipelineFlags.realtimeSTTEnabled = $0 }
+                    get: { diagnostics.neuralVADEnabled },
+                    set: diagnostics.setNeuralVADEnabled
                 )
             )
-            .accessibilityIdentifier("settings-realtime-stt-toggle")
+            .disabled(diagnostics.autoTesting)
+            .accessibilityIdentifier("settings.neuralVADToggle")
+
+            hairline
+
+            // #204.2: a re-record must not bring back the rejected transcript.
+            HangsToggleRow(
+                label: "Avoid rejected transcript",
+                subtitle: "When you record an answer again, transcription looks for a different result than the one you rejected",
+                isOn: Binding(
+                    get: { diagnostics.avoidRejectedTranscriptOnRetry },
+                    set: diagnostics.setAvoidRejectedTranscriptOnRetry
+                )
+            )
+            .accessibilityIdentifier("settings.avoidRejectedTranscriptToggle")
 
             hairline
 
             HangsToggleRow(
-                label: "Save answer recordings",
-                subtitle: "Keeps each spoken answer on this device for the recognition comparison",
+                label: "Send answer recordings",
+                subtitle: "Sends your spoken answers to the developer to improve speech recognition",
                 isOn: Binding(
-                    get: { saveAnswerRecordings },
-                    set: { saveAnswerRecordings = $0; VoicePipelineFlags.saveAnswerRecordings = $0 }
+                    get: { diagnostics.saveAnswerRecordings },
+                    set: diagnostics.setSaveAnswerRecordings
                 )
             )
             .accessibilityIdentifier("settings-save-recordings-toggle")
@@ -972,9 +908,9 @@ struct SettingsView: View {
 
             HangsConfigRow(
                 label: "Export recordings",
-                value: "\(savedRecordingCount)",
-                valueColor: savedRecordingCount > 0 ? Theme.Hangs.Colors.blue : Theme.Hangs.Colors.muted,
-                action: { exportAnswerRecordings() }
+                value: "\(diagnostics.savedRecordingCount)",
+                valueColor: diagnostics.savedRecordingCount > 0 ? Theme.Hangs.Colors.rowValue : Theme.Hangs.Colors.muted,
+                action: diagnostics.exportRecordings
             )
             .accessibilityIdentifier("settings-export-recordings-row")
 
@@ -985,22 +921,16 @@ struct SettingsView: View {
                 value: "",
                 valueColor: Theme.Hangs.Colors.muted,
                 showsChevron: false,
-                action: {
-                    AnswerRecordingStore.deleteAll()
-                    savedRecordingCount = AnswerRecordingStore.recordingCount()
-                }
+                action: diagnostics.deleteRecordings
             )
             .accessibilityIdentifier("settings-delete-recordings-row")
         }
-        .onAppear {
-            savedRecordingCount = AnswerRecordingStore.recordingCount()
-            audioRouteSummary = VoiceProcessingPolicy.routeSummary()
-        }
+        .onAppear(perform: diagnostics.refresh)
         .onReceive(
             NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification)
                 .receive(on: RunLoop.main)
         ) { _ in
-            audioRouteSummary = VoiceProcessingPolicy.routeSummary()
+            diagnostics.refreshRoute()
         }
     }
 
@@ -1012,7 +942,7 @@ struct SettingsView: View {
             Text("Audio route")
                 .font(.hangsBody(16, weight: .semibold))
                 .foregroundColor(Theme.Hangs.Colors.ink)
-            Text(verbatim: audioRouteSummary)
+            Text(verbatim: diagnostics.audioRouteSummary)
                 .font(.hangsMono(12, weight: .medium))
                 .foregroundColor(Theme.Hangs.Colors.muted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -1024,26 +954,22 @@ struct SettingsView: View {
         .accessibilityIdentifier("settings.audioRoute")
     }
 
-    /// Share sheet over every saved WAV + sidecar (same presentation path as
-    /// `performExportData`).
-    private func exportAnswerRecordings() {
-        let files = AnswerRecordingStore.files()
-        guard !files.isEmpty else { return }
-        let activityVC = UIActivityViewController(activityItems: files, applicationActivities: nil)
-        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-           let root = windowScene.windows.first?.rootViewController
-        {
-            root.present(activityVC, animated: true)
-        }
-    }
-
     #if DEBUG
         private var developerGroup: some View {
-            groupSection(label: "developer", color: Theme.Hangs.Colors.blue) {
+            groupSection(label: "developer") {
                 NavigationLink(value: AppRoute.debugLog) {
                     HangsConfigRow(
                         label: "View Logs",
                         value: "OSLogStore",
+                        valueColor: Theme.Hangs.Colors.muted,
+                        action: {}
+                    )
+                    .allowsHitTesting(false)
+                }
+                NavigationLink(value: AppRoute.voiceButtonGallery) {
+                    HangsConfigRow(
+                        label: "Voice buttons",
+                        value: "#257",
                         valueColor: Theme.Hangs.Colors.muted,
                         action: {}
                     )
@@ -1057,13 +983,12 @@ struct SettingsView: View {
 
     private func groupSection<Content: View>(
         label: LocalizedStringKey,
-        color: Color,
         @ViewBuilder content: () -> Content
     ) -> some View {
         let inner = content()
-        return VStack(alignment: .leading, spacing: 10) {
-            HangsSectionLabel(text: label, color: color)
-                .padding(.leading, Theme.Hangs.Spacing.xxs)
+        return VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
+            HangsSectionLabel(text: label)
+                .padding(.leading, Theme.Hangs.Spacing.md)
             HangsCard {
                 VStack(spacing: 0) {
                     inner
@@ -1076,7 +1001,7 @@ struct SettingsView: View {
         Rectangle()
             .fill(Theme.Hangs.Colors.hairline)
             .frame(height: 1)
-            .padding(.leading, 18)
+            .padding(.leading, Theme.Hangs.Spacing.md)
     }
 
     private var appVersion: String {

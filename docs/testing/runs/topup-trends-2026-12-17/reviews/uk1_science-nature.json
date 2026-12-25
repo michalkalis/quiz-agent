@@ -1,0 +1,104 @@
+{
+ "keep": [
+  "20dc35b8-bc07-44de-950a-6a800b7233a2",
+  "0a317e50-c4c9-4fb5-8a50-a33fdf993d98",
+  "309dbe7e-4439-40d7-960d-71f81404013e",
+  "785a093a-eedd-4b1a-bcf0-5a0e859914c9",
+  "e285a30c-cbdf-46b4-bbf9-c1d5a0d44237",
+  "f9e2adc5-94f0-41a6-95ea-f2b8731f94ff",
+  "a5e35061-b1db-4fd8-a02f-d52286f33547",
+  "e0167bfb-ac3e-4a8f-b76e-4c48f510d39f",
+  "4ef212f1-7f82-4f0d-9dc0-0c76990b0e2b",
+  "3cdf8528-b4c8-4172-b267-3e04c846e664",
+  "9fb410fd-4d51-406f-90d0-be2e57be138e",
+  "dc72ed03-a3f7-4413-b458-bbe97677dbc0",
+  "79804cd2-d047-4d53-8db1-dfcfceb57805",
+  "dec4c06d-5b27-4881-b2fd-4c62bc2ad11a",
+  "0003b7a7-0881-41ff-b6f8-defd41371ba9",
+  "c4818c35-7e08-4fac-a2e5-e18a2e59c5e9",
+  "eab695f6-ea4c-4e91-8fab-e13702ad983a",
+  "6fda1816-1dcc-4a33-a29e-759bd9fb55d1",
+  "59aa14f6-3806-4f51-bbab-45a57ad2db3f",
+  "c121e356-318d-4665-9270-17832bf25c9b",
+  "47b53811-8b7f-4ac8-93b1-bb583422f00a",
+  "aa6c6176-a61d-48a8-8479-bc0500f8d8d3",
+  "9e71e90c-c152-47b4-bbba-a0a5bf7236ac",
+  "f1d77f51-967e-439f-9a1f-cfc2c447d073",
+  "bc3ea16a-35bd-48a2-bc5b-9589c8bb6130",
+  "c2115a6e-5469-418d-87f8-2cc6eb92f8e3",
+  "f25b92ea-422b-43e0-a5ee-fe172728044e",
+  "7410ad7e-253d-4c22-b3e0-1d7f2d0e5657"
+ ],
+ "drop": [
+  {
+   "id": "9cb46bf7-2438-4a77-a0dc-f4b86596a7b9",
+   "why": "dup_live",
+   "note": "A live question on the ozone hole already names freons as the cause.",
+   "pass": 1
+  },
+  {
+   "id": "60b3fac4-a060-4a90-b2b8-f159287f5db5",
+   "why": "dup_live",
+   "note": "A live question already asks where the smallest bone is: in the ear.",
+   "pass": 1
+  },
+  {
+   "id": "c99e0203-ca9c-4095-9af0-93aa16fb86a0",
+   "why": "dup_live",
+   "note": "A live question covers Kyiv's horse chestnuts, with the same explanation.",
+   "pass": 1
+  },
+  {
+   "id": "e90df244-1741-4237-b39c-f472daece7f4",
+   "why": "tone",
+   "note": "A well-known cliché, and its explanation overlaps the live question about how fast thunder's sound travels.",
+   "pass": 1
+  },
+  {
+   "id": "97b7ff79-1193-46ba-b3b0-46d916cc15b6",
+   "why": "violence",
+   "note": "About a disaster that flooded a city.",
+   "pass": 1
+  },
+  {
+   "id": "dd0bd284-ce4e-4599-85aa-225d441e70c6",
+   "why": "dup_live",
+   "note": "The same baking soda and vinegar carbon dioxide question is already live.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "eab695f6-ea4c-4e91-8fab-e13702ad983a",
+   "field": "question",
+   "new": "Хто зазвичай важчий: дорослий білий лелека чи доросла свійська гуска?",
+   "why": "У питанні в слові «дорослa» стоїть латинська «a». Твердження «легко набирає 5–7 кг» завузьке: типові ваги гусей різняться за породами. Краще спертися на джерело, де великі породи сягають 10 кг. Основна відповідь правильна. Цю сторінку я не відкривав, виправлення ґрунтується на цитаті з джерела."
+  },
+  {
+   "id": "eab695f6-ea4c-4e91-8fab-e13702ad983a",
+   "field": "explanation",
+   "new": "Білий лелека з розмахом крил близько двох метрів важить лише 2,5–4,5 кг. Свійська гуска зазвичай важча, а великі породи сягають 10 кг.",
+   "why": "У питанні в слові «дорослa» стоїть латинська «a». Твердження «легко набирає 5–7 кг» завузьке: типові ваги гусей різняться за породами. Краще спертися на джерело, де великі породи сягають 10 кг. Основна відповідь правильна. Цю сторінку я не відкривав, виправлення ґрунтується на цитаті з джерела."
+  },
+  {
+   "id": "bc3ea16a-35bd-48a2-bc5b-9589c8bb6130",
+   "field": "explanation",
+   "new": "Чистий алюміній навчилися дешево отримувати лише 1886 року завдяки електролізу. До того Наполеон III подавав найпочеснішим гостям алюмінієві столові прибори.",
+   "why": "Premise is supported (aluminium more valuable than gold in the mid-1800s; 1886 Hall-Héroult). The source says Napoleon III's less honoured guests got silver, not gold, so the explanation detail conflicts with the cited page. I removed that detail and the odd alternative 'алюмінь'."
+  },
+  {
+   "id": "bc3ea16a-35bd-48a2-bc5b-9589c8bb6130",
+   "field": "alternative_answers",
+   "new": [
+    "алюмінію"
+   ],
+   "why": "Premise is supported (aluminium more valuable than gold in the mid-1800s; 1886 Hall-Héroult). The source says Napoleon III's less honoured guests got silver, not gold, so the explanation detail conflicts with the cited page. I removed that detail and the odd alternative 'алюмінь'."
+  },
+  {
+   "id": "f25b92ea-422b-43e0-a5ee-fe172728044e",
+   "field": "source_url",
+   "new": "https://www.usgs.gov/media/images/distribution-water-and-above-earth",
+   "why": "The USGS page could not be fetched (host error on the URL as given), so I did not check the 2.5% figure on it. The figure of about 2.5-3% freshwater is standard USGS data. 'менше 5 %' is the only correct option, and the other options are far off. The URL as written may be broken, so use https://www.usgs.gov/media/images/distribution-water-and-above-earth."
+  }
+ ]
+}

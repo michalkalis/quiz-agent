@@ -1,0 +1,13 @@
+# texts
+YOU SAID
+Nothing heard
+Image('mic.fill') “Repeat”
+Image('mic.fill') “Again”
+Image('mic.fill') “Next”
+# identifiers
+confirmation.edit
+confirmation.noAnswer
+
+confirmation.repeatQuestion
+confirmation.reRecord
+confirmation.skip

@@ -40,6 +40,20 @@ private nonisolated enum Stubs {
     }
     """#
 
+    /// #199 — a Trubbo Plus subscriber who spent the month: the server says the
+    /// plan they hold is the only one, so there is no upgrade to offer.
+    static let allowanceSpentJSON = #"""
+    {
+      "detail": {
+        "error": "quota_limit_reached",
+        "questions_used": 1000,
+        "questions_limit": 1000,
+        "resets_at": "2026-11-01T00:00:00Z",
+        "upgrade_available": false
+      }
+    }
+    """#
+
     static let rateLimitJSON = #"""
     {
       "error": "Rate limit exceeded: 10 per 1 minute"
@@ -104,6 +118,27 @@ struct NetworkServiceTests {
             } else {
                 Issue.record("Expected .quotaLimitReached, got \(error)")
             }
+        }
+    }
+
+    @Test("429 for a subscriber who spent the allowance carries upgrade_available false to the paywall (#199)")
+    func quotaLimitReachedForSubscriberCarriesNoUpgrade() async throws {
+        let service = makeService()
+        StubURLProtocol.handler = { _ in
+            (.make(status: 429), Data(Stubs.allowanceSpentJSON.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        do {
+            _ = try await service.submitTextInput(sessionId: "s1", input: "Paris", audio: false)
+            Issue.record("Expected throw, got success")
+        } catch let error as NetworkError {
+            guard case let .quotaLimitReached(detail) = error else {
+                Issue.record("Expected .quotaLimitReached, got \(error)")
+                return
+            }
+            #expect(detail.questionsLimit == 1000)
+            #expect(detail.upgradeAvailable == false, "the paywall stops pitching the plan they already hold only if this flag survives decoding")
         }
     }
 
@@ -308,6 +343,38 @@ struct NetworkServiceTests {
         #expect(usage.questionsLimit == 10)
         #expect(usage.isPremium == false)
         #expect(usage.resetsAt == "2026-05-08T00:00:00Z")
+    }
+
+    // MARK: 9b. Analytics batch (#51)
+
+    /// WHY: the server attributes every analytics row to the build from
+    /// `X-App-Version` (TestFlight noise is filtered on it) and stores only the
+    /// allowlisted body shape — a missing header or a renamed field loses data
+    /// silently.
+    @Test("postAnalyticsEvents posts the batch with X-App-Version")
+    func postAnalyticsEventsShape() async throws {
+        let service = makeService()
+        let captured = OSAllocatedUnfairLock<URLRequest?>(initialState: nil)
+        StubURLProtocol.handler = { req in
+            captured.withLock { $0 = req }
+            return (.make(status: 200), Data(#"{"accepted": 1, "dropped": 0}"#.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        try await service.postAnalyticsEvents(AnalyticsBatch(events: [AnalyticsBatch.Event(
+            name: "paywall_viewed", occurredAt: Date(), sessionId: nil, properties: ["source": .string("home")]
+        )]))
+
+        let request = try #require(captured.withLock { $0 })
+        #expect(request.httpMethod == "POST")
+        #expect(request.url?.path == "/api/v1/analytics/events")
+        #expect(request.value(forHTTPHeaderField: "X-App-Version") == NetworkService.appVersion)
+        #expect(NetworkService.appVersion.contains(" ("), "<short version> (<build>)")
+        let body = try #require(readBody(from: request))
+        let json = try #require(JSONSerialization.jsonObject(with: body) as? [String: Any])
+        let event = try #require((json["events"] as? [[String: Any]])?.first)
+        #expect(event["name"] as? String == "paywall_viewed")
+        #expect((event["properties"] as? [String: String])?["source"] == "home")
     }
 
     // MARK: 10. getUsage decode failure
@@ -540,6 +607,51 @@ struct NetworkServiceTests {
         #expect(request.url?.query == nil)
     }
 
+    // #204.2: the rejected transcripts ride as their own form part. Lost on
+    // the wire, the backend re-grades the very transcript the player rejected.
+    @Test("submitVoiceAnswer sends rejected_transcripts as a JSON-array form field")
+    func voiceSubmitCarriesRejectedTranscripts() async throws {
+        let service = makeService()
+        let captured = OSAllocatedUnfairLock<URLRequest?>(initialState: nil)
+        StubURLProtocol.handler = { req in
+            captured.withLock { $0 = req }
+            return (.make(status: 200), Data())
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        _ = try? await service.submitVoiceAnswer(
+            sessionId: "s1", audioData: Data([0x1]), fileName: "answer.wav",
+            questionId: "q_001", rejectedTranscripts: ["mokrá", "\"quoted\""]
+        )
+
+        let request = try #require(captured.withLock { $0 })
+        let body = try #require(readBody(from: request).flatMap { String(data: $0, encoding: .utf8) })
+        let part = try #require(body.components(separatedBy: "name=\"rejected_transcripts\"\r\n\r\n").last)
+        let json = try #require(part.components(separatedBy: "\r\n--").first)
+        let decoded = try JSONDecoder().decode([String].self, from: Data(json.utf8))
+        #expect(decoded == ["mokrá", "\"quoted\""], "the backend parses this field as JSON — quotes and diacritics must survive")
+    }
+
+    @Test("submitVoiceAnswer leaves rejected_transcripts out when there are none")
+    func voiceSubmitOmitsEmptyRejectedTranscripts() async throws {
+        let service = makeService()
+        let captured = OSAllocatedUnfairLock<URLRequest?>(initialState: nil)
+        StubURLProtocol.handler = { req in
+            captured.withLock { $0 = req }
+            return (.make(status: 200), Data())
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        _ = try? await service.submitVoiceAnswer(sessionId: "s1", audioData: Data([0x1]), fileName: "answer.wav", questionId: "q_001")
+
+        let request = try #require(captured.withLock { $0 })
+        let body = try #require(readBody(from: request))
+        #expect(
+            body.range(of: Data("rejected_transcripts".utf8)) == nil,
+            "a first attempt is today's request, byte for byte"
+        )
+    }
+
     @Test("submitTextInput sends question_id in the JSON body")
     func textSubmitCarriesQuestionIdInBody() async throws {
         let service = makeService()
@@ -621,6 +733,135 @@ struct NetworkServiceTests {
             guard case let .serverError(code, _) = error, code == 409 else {
                 Issue.record("Expected .serverError(409, …), got \(error)"); return
             }
+        }
+    }
+
+    // MARK: 19. #193 task 193.12 — the transport never retries a 5xx on its own
+
+    /// The deploy-restart retry is opt-in at idempotent call sites
+    /// (`TransientRetry`: question-scoped submits, skip, quiz start). A blanket
+    /// retry down here would re-send non-idempotent writes too — a second
+    /// feedback report, a second flag — so a 503 must surface after ONE request.
+    @Test("a 503 on a non-idempotent write is sent exactly once")
+    func transportDoesNotRetry503() async throws {
+        let service = makeService()
+        let requests = OSAllocatedUnfairLock<Int>(initialState: 0)
+        StubURLProtocol.handler = { _ in
+            requests.withLock { $0 += 1 }
+            return (.make(status: 503), Data(#"{"detail": "restarting"}"#.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        do {
+            try await service.submitFeedback(message: "hi", metadataJSON: nil, appVersion: nil, screenshotPNG: nil, audioWAV: nil, logsText: nil)
+            Issue.record("Expected throw, got success")
+        } catch let error as NetworkError {
+            guard case let .serverError(code, _) = error, code == 503 else {
+                Issue.record("Expected .serverError(503, …), got \(error)"); return
+            }
+        }
+        #expect(requests.withLock { $0 } == 1, "the transport must not re-send a non-idempotent write")
+    }
+}
+
+// MARK: - #255 question report
+
+extension NetworkServiceTests {
+    /// WHY: the server takes exactly these fields; an unknown or missing one
+    /// is a 422, and a 422 drops the report on the phone.
+    @Test("reportQuestion posts reasons and screen to the question's path, returns the id")
+    func reportQuestionBody() async throws {
+        let service = makeService()
+        let captured = OSAllocatedUnfairLock<URLRequest?>(initialState: nil)
+        StubURLProtocol.handler = { req in
+            captured.withLock { $0 = req }
+            return (.make(status: 200), Data(#"{"id":"r-1"}"#.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        let id = try await service.reportQuestion(PendingQuestionReport(
+            sessionId: "s1", questionId: "q9", reasons: [.wrongFact, .repeated], text: nil, screen: .result
+        ))
+
+        #expect(id == "r-1")
+        let request = try #require(captured.withLock { $0 })
+        #expect(request.httpMethod == "POST")
+        #expect(request.url?.path.hasSuffix("/api/v1/sessions/s1/questions/q9/report") == true)
+        let body = try #require(readBody(from: request))
+        let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
+        #expect(json["reasons"] as? [String] == ["wrong_fact", "repeated"])
+        #expect(json["screen"] as? String == "result")
+        #expect(json["text"] == nil, "no note = no text field")
+    }
+
+    /// WHY: a guest's report must reach the room route (the quiz route would
+    /// 404 for a guest, who has no session); the body stays the same.
+    @Test("a room report posts to the room's route with the same body")
+    func reportQuestionInRoom() async throws {
+        let service = makeService()
+        let captured = OSAllocatedUnfairLock<URLRequest?>(initialState: nil)
+        StubURLProtocol.handler = { req in
+            captured.withLock { $0 = req }
+            return (.make(status: 200), Data(#"{"id":"r-2"}"#.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        let id = try await service.reportQuestion(PendingQuestionReport(
+            sessionId: "room7", questionId: "q9", reasons: [.unclear], text: nil, screen: .question, inRoom: true
+        ))
+
+        #expect(id == "r-2")
+        let request = try #require(captured.withLock { $0 })
+        #expect(request.url?.path.hasSuffix("/api/v1/rooms/room7/questions/q9/report") == true)
+        let body = try #require(readBody(from: request))
+        let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
+        #expect(json["reasons"] as? [String] == ["unclear"])
+        #expect(json["inRoom"] == nil && json["in_room"] == nil, "routing is not part of the body")
+    }
+
+    /// WHY: founder decision 2026-12-03: a report with no reason just flags
+    /// the question. The server's `reasons` field is required (PR #1097
+    /// allows it empty), so the body must carry `"reasons": []`, never drop it.
+    @Test("a bare flag posts an empty reasons list")
+    func reportQuestionEmptyReasons() async throws {
+        let service = makeService()
+        let captured = OSAllocatedUnfairLock<URLRequest?>(initialState: nil)
+        StubURLProtocol.handler = { req in
+            captured.withLock { $0 = req }
+            return (.make(status: 200), Data(#"{"id":"r-2"}"#.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        _ = try await service.reportQuestion(PendingQuestionReport(
+            sessionId: "s1", questionId: "q9", reasons: [], text: nil, screen: .question
+        ))
+
+        let request = try #require(captured.withLock { $0 })
+        let body = try #require(readBody(from: request))
+        let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
+        #expect(json["reasons"] as? [String] == [])
+    }
+
+    /// WHY: the two report limits lead to different things on the phone
+    /// (daily: drop and say so; minute: keep for later), so the app must
+    /// tell them apart by the server's code.
+    @Test("a report limit 429 becomes reportLimit with the right kind", arguments: [
+        ("report_limit_daily", true), ("report_limit_minute", false),
+    ])
+    func reportLimit(code: String, daily: Bool) async throws {
+        let service = makeService()
+        StubURLProtocol.handler = { _ in
+            (.make(status: 429), Data(#"{"detail":{"code":"\#(code)","message":"x"}}"#.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        await #expect {
+            _ = try await service.reportQuestion(PendingQuestionReport(
+                sessionId: "s1", questionId: "q1", reasons: [.unclear], text: "x", screen: .question
+            ))
+        } throws: { error in
+            guard case let NetworkError.reportLimit(isDaily) = error else { return false }
+            return isDaily == daily
         }
     }
 }

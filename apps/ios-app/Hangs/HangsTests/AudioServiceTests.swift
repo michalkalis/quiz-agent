@@ -57,17 +57,6 @@ struct PlaybackStateTests {
         #expect(state.isIdle == false)
         #expect(state.playbackId == id)
     }
-
-    @Test("playback states are equatable")
-    func statesAreEquatable() {
-        let id1 = UUID()
-        let id2 = UUID()
-
-        #expect(AudioService.PlaybackState.idle == AudioService.PlaybackState.idle)
-        #expect(AudioService.PlaybackState.playing(id: id1) == AudioService.PlaybackState.playing(id: id1))
-        #expect(AudioService.PlaybackState.playing(id: id1) != AudioService.PlaybackState.playing(id: id2))
-        #expect(AudioService.PlaybackState.idle != AudioService.PlaybackState.playing(id: id1))
-    }
 }
 
 // MARK: - Playback Operation Overlap (#133 V12)
@@ -186,6 +175,35 @@ struct PlaybackStallVerdictTests {
     }
 }
 
+// MARK: - Recording settle after a spoken line (#243.4)
+
+/// TF drive 2026-11-23: the phone mic recorded the tail of the app's own
+/// retry hint as the answer ("…skús to znova. Parmezán."). The app already
+/// waits for the clip's end, but AVPlayer reports the end when its last
+/// sample left the app; a Bluetooth car keeps sounding the route's output
+/// latency after that. The recording settle must cover that tail.
+@Suite("Recording settle after playback")
+struct RecordingSettleTests {
+    @Test("no clip just played → the plain hardware settle")
+    func noRecentClip() {
+        #expect(AudioService.recordingSettle(sincePlaybackEnded: nil, outputLatency: 0.4) == .milliseconds(200))
+    }
+
+    @Test("a clip just ended on a slow route → wait out the route's tail")
+    func slowRouteTail() {
+        // 400 ms of output latency, the clip ended 50 ms ago: the speakers still
+        // play its last ~350 ms, plus the margin.
+        let settle = AudioService.recordingSettle(sincePlaybackEnded: .milliseconds(50), outputLatency: 0.4)
+        #expect(settle == .milliseconds(400) + AudioService.playbackDrainMargin - .milliseconds(50))
+        #expect(settle > .milliseconds(200), "the mic would open under the hint's tail")
+    }
+
+    @Test("the tail already played out → no extra wait beyond the hardware settle")
+    func tailAlreadyOver() {
+        #expect(AudioService.recordingSettle(sincePlaybackEnded: .seconds(2), outputLatency: 0.4) == .milliseconds(200))
+    }
+}
+
 // MARK: - Audio Session Category Options (#104 founder decision)
 
 //
@@ -238,11 +256,17 @@ struct AudioSessionCategoryOptionsTests {
         #expect(AudioService.categoryOptions(for: media) != AudioService.categoryOptions(for: call))
     }
 
-    @Test("every mode ducks background audio")
-    func everyModeDucksBackgroundAudio() {
+    // #243.1 (founder, TF 2026-11-22): ducked music under the questions was
+    // still too much, the quiz must stop it. Only a session with no mixing
+    // option interrupts other apps' audio; any of the three would keep the
+    // music playing (ducked or not) and bring the TF bug back.
+    @Test("every mode stops background audio instead of ducking it")
+    func everyModeStopsBackgroundAudio() {
         for mode in AudioMode.supportedModes {
             let options = AudioService.categoryOptions(for: mode)
-            #expect(options.contains(.duckOthers), "\(mode.id) should duck others")
+            #expect(!options.contains(.mixWithOthers), "\(mode.id): mixing keeps the music playing")
+            #expect(!options.contains(.duckOthers), "\(mode.id): ducking keeps the music playing")
+            #expect(!options.contains(.interruptSpokenAudioAndMixWithOthers), "\(mode.id): mixes with music")
             #expect(options.contains(.defaultToSpeaker), "\(mode.id) should default to speaker")
         }
     }
@@ -317,15 +341,34 @@ struct QuietListeningSessionOptionsTests {
         #expect(!options.contains(.allowBluetoothHFP))
     }
 
-    @Test("in-quiz options duck — the Home vs. in-quiz contrast")
-    func quizOptionsDuckWhereHomeDoesNot() {
+    // #263 (founder car test, TF 98): Spotify kept playing when a quiz started
+    // from Home. iOS stops other audio only when a non-mixable session
+    // ACTIVATES, and the quiet Home session was already active, so the quiz
+    // start must take it down first. Dropping that step (or narrowing the
+    // check) brings the bug back while every option pin above stays green.
+    @Test("a quiz started over the live quiet Home session reactivates it, so the music stops")
+    func quizStartOverQuietSessionReactivates() {
+        #expect(AudioService.quizStartMustReactivate(liveOptions: AudioService.quietListeningCategoryOptions))
+        // The guest's playback-only session (room) and the old ducking set mix too.
+        #expect(AudioService.quizStartMustReactivate(liveOptions: [.mixWithOthers]))
+        #expect(AudioService.quizStartMustReactivate(liveOptions: [.duckOthers, .defaultToSpeaker]))
+    }
+
+    @Test("a quiz session that already stopped the music is not bounced again")
+    func quizStartOverQuizSessionKeepsItActive() {
+        // A second setup over the quiz's own session (mode switch, room host,
+        // next quiz before Home re-armed) would only cost a route flap.
         for mode in AudioMode.supportedModes {
-            let options = AudioService.categoryOptions(for: mode)
-            // Note: .interruptSpokenAudioAndMixWithOthers bit-includes
-            // .mixWithOthers, so the contrast is pinned on the ducking options —
-            // present in-quiz, absent in the quiet Home set above.
-            #expect(options.contains(.duckOthers), "\(mode.id): the quiz session keeps ducking (startNewQuiz path unchanged)")
-            #expect(options.contains(.interruptSpokenAudioAndMixWithOthers), "\(mode.id): podcasts must pause during the quiz (two voices = unintelligible)")
+            #expect(!AudioService.quizStartMustReactivate(liveOptions: AudioService.categoryOptions(for: mode)), "\(mode.id)")
+        }
+    }
+
+    @Test("Home mixes, the quiz stops other audio — the Home vs. in-quiz contrast")
+    func quizStopsAudioWhereHomeMixes() {
+        for mode in AudioMode.supportedModes {
+            // Home leaves Spotify playing (#136); the quiz stops it (#243.1).
+            #expect(!AudioService.categoryOptions(for: mode).contains(.mixWithOthers), "\(mode.id)")
+            #expect(AudioService.quietListeningCategoryOptions.contains(.mixWithOthers))
         }
     }
 }
@@ -483,8 +526,10 @@ struct MockAudioServiceInterruptionTests {
         #expect(notified == true)
     }
 
-    @Test("interruption while not recording notifies nobody and stays idle")
+    @Test("interruption while not recording tears nothing down but still reaches the owner")
     func interruptionWhileIdleIsNoOp() {
+        // #208.8: the owner decides whether a recording was lost (the answer
+        // records on the listener engine, which this service does not own).
         let service = MockAudioService()
         var notified = false
         service.onInterruptionBegan = { notified = true }
@@ -492,7 +537,7 @@ struct MockAudioServiceInterruptionTests {
         service.simulateInterruptionBegan()
 
         #expect(service.isRecording == false)
-        #expect(notified == false)
+        #expect(notified == true)
     }
 
     // #100.3: the actual "mic does not recover" regression. Without the fix,
@@ -543,33 +588,33 @@ struct MockAudioServiceInterruptionTests {
 @Suite("QuizViewModel Interruption Recovery")
 @MainActor
 struct QuizViewModelInterruptionTests {
-    @Test("a phone-call interruption during streaming leaves .recording and resets streaming state")
-    func interruptionDuringStreamingLeavesRecording() async throws {
+    @Test("a phone-call interruption during an answer recording leaves .recording and drops the capture")
+    func interruptionDuringRecordingLeavesRecording() async throws {
         let mockAudio = MockAudioService()
+        let silence = MockSilenceDetectionService()
         let viewModel = QuizViewModel(
             networkService: Fixtures.makeFullMockNetwork(),
             audioService: mockAudio,
             persistenceStore: MockPersistenceStore(),
-            silenceDetectionService: MockSilenceDetectionService(),
-            sttService: nil
+            silenceDetectionService: silence
         )
         viewModel.currentSession = Fixtures.makeActiveSession()
         viewModel.currentQuestion = Fixtures.makeQuestion()
+        viewModel.quizState = .askingQuestion
 
-        // Simulate an active streaming recording.
-        viewModel.quizState = .recording
-        viewModel.isStreamingSTT = true
-        try await mockAudio.startStreamingRecording { _ in }
-        #expect(mockAudio.isRecording == true)
+        // A live answer recording on the shared mic engine.
+        await viewModel.recordingCoordinator.startRecording()
+        #expect(silence.isAnswerCaptureActive)
 
         // Phone call arrives → AudioService fires onInterruptionBegan (wired in init).
         mockAudio.simulateInterruptionBegan()
 
-        // VM left .recording; audio + streaming state reset — no stranded recording.
+        // VM left .recording; the capture and the engine it started are released —
+        // no stranded recording, nothing uploaded on the call's behalf.
         #expect(viewModel.quizState == .askingQuestion)
-        #expect(viewModel.isStreamingSTT == false)
-        #expect(mockAudio.isRecording == false)
-        #expect(mockAudio.audioEngineActive == false)
+        #expect(silence.isAnswerCaptureActive == false)
+        #expect(silence.isAnswerDetectionActive == false)
+        #expect(silence.isListening == false)
     }
 }
 

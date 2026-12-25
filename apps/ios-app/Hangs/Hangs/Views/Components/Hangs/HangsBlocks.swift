@@ -3,20 +3,20 @@
 //  Hangs
 //
 //  Reusable building blocks: hero header, section label, card wrapper,
-//  stat box, config row, result banner, answer row.
+//  stat box, result banner, answer row. Settings-style rows: HangsRows.swift.
 //
 
 import SwiftUI
 
 // MARK: - Hero title block
 
-/// Editorial hero: big Anton-style headline + short pink rule + muted sub.
+/// Hero: big display headline + muted sub. #194: no accent rule under the
+/// headline — the canvas keeps colour for the one main action.
 struct HangsHeroBlock: View {
     let title: LocalizedStringKey
     var subtitle: LocalizedStringKey? = nil
     var titleFont: Font = .hangsBlock
     var alignment: HorizontalAlignment = .leading
-    var underlineWidth: CGFloat = 40
     var textColor: Color = Theme.Hangs.Colors.ink
 
     var body: some View {
@@ -26,10 +26,7 @@ struct HangsHeroBlock: View {
                 .tracking(-2)
                 .foregroundColor(textColor)
                 .multilineTextAlignment(alignment == .center ? .center : .leading)
-                .fixedSize(horizontal: false, vertical: true)
-            Rectangle()
-                .fill(Theme.Hangs.Colors.pink)
-                .frame(width: underlineWidth, height: 2)
+                .hangsHeadlineFit()
             if let subtitle {
                 Text(subtitle)
                     .font(.hangsBody(14))
@@ -41,17 +38,36 @@ struct HangsHeroBlock: View {
     }
 }
 
-// MARK: - Section label (pink / blue mono micro-caps)
+// MARK: - Display headline rule
 
+extension View {
+    /// The display (Anton) headline rule: one line, scaled down to fit, never
+    /// wrapped mid-word and never cut to "…" (#188 G9 D7). The headline is
+    /// already the biggest text on screen, so it stops growing with Dynamic
+    /// Type at the largest standard size instead of shrinking back from a
+    /// size it could never show. `lines` > 1 only for a headline written with
+    /// an explicit line break.
+    func hangsHeadlineFit(lines: Int = 1) -> some View {
+        lineLimit(lines)
+            .minimumScaleFactor(0.4)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+    }
+}
+
+// MARK: - Section label (caps overline)
+
+/// Label above a group of rows. One colour everywhere (#188 G12); pass
+/// `color` only when the label itself carries a verdict (correct / wrong).
 struct HangsSectionLabel: View {
     let text: LocalizedStringKey
-    var color: Color = Theme.Hangs.Colors.pink
+    var color: Color = Theme.Hangs.Colors.sectionLabel
 
     var body: some View {
         Text(text)
             .textCase(.uppercase)
-            .font(.hangsMono(11, weight: .medium))
-            .tracking(2)
+            // #194 canvas `.t-overline`: 13 semibold caps, light tracking.
+            .font(.hangsOverline)
+            .tracking(0.6)
             .foregroundColor(color)
     }
 }
@@ -82,7 +98,7 @@ struct HangsCard<Content: View>: View {
 struct HangsStatBox: View {
     let label: LocalizedStringKey
     let value: String
-    var labelColor: Color = Theme.Hangs.Colors.pink
+    var labelColor: Color = Theme.Hangs.Colors.action
     var valueColor: Color = Theme.Hangs.Colors.blue
     var suffix: String? = nil
     /// When true, renders the number + suffix baseline-aligned on one row.
@@ -130,120 +146,26 @@ struct HangsStatBox: View {
     }
 }
 
-// MARK: - Config row (Language / Difficulty / Categories / settings)
-
-struct HangsConfigRow: View {
-    let label: LocalizedStringKey
-    let value: String
-    /// Optional muted line under the label, for rows whose scope isn't
-    /// self-evident (#130: quiz language vs. app language).
-    var subtitle: LocalizedStringKey? = nil
-    var valueColor: Color = Theme.Hangs.Colors.blue
-    var showsChevron: Bool = true
-    var action: (() -> Void)? = nil
-
-    var body: some View {
-        // a11y-id: call-site — the identifier belongs to the screen that places this component
-        Button(action: { action?() }) {
-            HStack {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(label)
-                        .font(.hangsBody(17, weight: .semibold))
-                        .foregroundColor(Theme.Hangs.Colors.ink)
-                    if let subtitle {
-                        Text(subtitle)
-                            .font(.hangsBody(12))
-                            .foregroundColor(Theme.Hangs.Colors.muted)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                Spacer()
-                HStack(spacing: 6) {
-                    Text(value)
-                        .font(.hangsBody(17, weight: .semibold))
-                        .foregroundColor(valueColor)
-                    if showsChevron {
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundColor(valueColor)
-                    }
-                }
-            }
-            .padding(.horizontal, 18)
-            .padding(.vertical, Theme.Hangs.Spacing.md)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-}
-
-/// Toggle row for settings (Voice commands, Speak scores aloud). An optional
-/// subtitle renders muted under the label for toggles whose effect isn't
-/// self-evident (Call Mode — founder batch 2026-07-12, pen Jjcs5 `arow3`).
-struct HangsToggleRow: View {
-    let label: LocalizedStringKey
-    var subtitle: LocalizedStringKey? = nil
-    @Binding var isOn: Bool
-
-    var body: some View {
-        HStack(spacing: Theme.Hangs.Spacing.sm) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(label)
-                    .font(.hangsBody(16, weight: .semibold))
-                    .foregroundColor(Theme.Hangs.Colors.ink)
-                if let subtitle {
-                    Text(subtitle)
-                        .font(.hangsBody(12))
-                        .foregroundColor(Theme.Hangs.Colors.muted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            Spacer()
-            // a11y-id: call-site — the identifier belongs to the screen that places this component
-            Toggle("", isOn: $isOn)
-                .labelsHidden()
-                .tint(Theme.Hangs.Colors.pink)
-        }
-        .padding(.horizontal, 18)
-        .padding(.vertical, 14)
-    }
-}
-
-/// Static value row (Version · 1.0.0).
-struct HangsValueRow: View {
-    let label: LocalizedStringKey
-    let value: String
-    var valueFont: Font = .hangsMono(14, weight: .medium)
-
-    var body: some View {
-        HStack {
-            Text(label)
-                .font(.hangsBody(16, weight: .semibold))
-                .foregroundColor(Theme.Hangs.Colors.ink)
-            Spacer()
-            Text(value)
-                .font(valueFont)
-                .foregroundColor(Theme.Hangs.Colors.muted)
-        }
-        .padding(.horizontal, 18)
-        .padding(.vertical, 14)
-    }
-}
-
 // MARK: - Result banner
 
 enum HangsResultKind {
     case correct
     case incorrect
 
-    var label: String { self == .correct ? String(localized: "correct", comment: "Result banner label when the answer is correct") : String(localized: "not quite", comment: "Result banner label when the answer is incorrect") }
+    var label: String { self == .correct ? String(localized: "correct", bundle: .interface, locale: .interface, comment: "Result banner label when the answer is correct") : String(localized: "incorrect", bundle: .interface, locale: .interface, comment: "Result banner label when the answer is incorrect") }
     var icon: String { self == .correct ? "checkmark" : "xmark" }
     var color: Color {
-        self == .correct ? Theme.Hangs.Colors.greenCorrect : Theme.Hangs.Colors.pink
+        self == .correct ? Theme.Hangs.Colors.greenCorrect : Theme.Hangs.Colors.action
     }
 
     var softBg: Color {
-        self == .correct ? Theme.Hangs.Colors.greenSoft : Theme.Hangs.Colors.pinkSoft
+        self == .correct ? Theme.Hangs.Colors.greenSoft : Theme.Hangs.Colors.actionSoft
+    }
+
+    /// Badge fill under a white glyph — `color` is a text colour and flips to
+    /// near-white in dark mode, which would swallow the glyph (#194 B1).
+    var fill: Color {
+        self == .correct ? Theme.Hangs.Colors.greenCheck : Theme.Hangs.Colors.wrong
     }
 }
 
@@ -278,42 +200,7 @@ struct HangsInlineBadge: View {
             .font(.system(size: size * 0.5, weight: .bold))
             .foregroundColor(Theme.Hangs.Colors.textOnAccent)
             .frame(width: size, height: size)
-            .background(Circle().fill(kind.color))
-    }
-}
-
-// MARK: - Stat chip
-
-/// Compact inline stat: value + muted label in a hairline capsule.
-/// Used where full HangsStatBox is too large (e.g. quiz-complete row).
-struct HangsStatChip: View {
-    let label: LocalizedStringKey
-    let value: String
-    var labelColor: Color = Theme.Hangs.Colors.muted
-    var valueColor: Color = Theme.Hangs.Colors.ink
-    var icon: String? = nil
-
-    var body: some View {
-        HStack(spacing: 6) {
-            if let icon {
-                Image(systemName: icon)
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundColor(valueColor)
-            }
-            Text(value)
-                .font(.hangsMono(14, weight: .semibold))
-                .foregroundColor(valueColor)
-            Text(label)
-                .textCase(.uppercase)
-                .font(.hangsMono(10, weight: .medium))
-                .tracking(1)
-                .foregroundColor(labelColor)
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 5)
-        .background(
-            Capsule().fill(Theme.Hangs.Colors.hairline)
-        )
+            .background(Circle().fill(kind.fill))
     }
 }
 
@@ -331,31 +218,9 @@ struct HangsVerdictCard: View {
                 Spacer()
                 Text(pointsDelta)
                     .font(.hangsDisplay(28, weight: .black))
-                    .foregroundColor(isCorrect ? Theme.Hangs.Colors.greenCorrect : Theme.Hangs.Colors.pink)
+                    .foregroundColor(isCorrect ? Theme.Hangs.Colors.greenCorrect : Theme.Hangs.Colors.action)
             }
         }
-    }
-}
-
-struct HangsAnswerRow: View {
-    let label: LocalizedStringKey
-    let value: String
-    var valueColor: Color = Theme.Hangs.Colors.ink
-
-    var body: some View {
-        HStack {
-            Text(label)
-                .font(.hangsMonoLabel)
-                .tracking(2)
-                .foregroundColor(Theme.Hangs.Colors.muted)
-            Spacer()
-            Text(value)
-                .font(.hangsBody(16, weight: .semibold))
-                .foregroundColor(valueColor)
-        }
-        .padding(.horizontal, Theme.Hangs.Spacing.md)
-        .padding(.vertical, Theme.Hangs.Spacing.sm)
-        .background(Theme.Hangs.Colors.bgCard)
     }
 }
 
@@ -363,19 +228,18 @@ struct HangsAnswerRow: View {
     #Preview {
         ScrollView {
             VStack(spacing: 16) {
-                HangsHeroBlock(title: "TRUBBO", subtitle: "voice-based trivia for the road")
+                HangsHeroBlock(title: "TRUBBO")
                 HStack(spacing: 12) {
                     HangsStatBox(label: "streak", value: "47")
                     HangsStatBox(label: "best", value: "9.5",
                                  labelColor: Theme.Hangs.Colors.blue,
-                                 valueColor: Theme.Hangs.Colors.pink)
+                                 valueColor: Theme.Hangs.Colors.action)
                 }
                 HangsCard {
                     VStack(spacing: 0) {
                         HangsConfigRow(label: "Language", value: "English")
                         Rectangle().fill(Theme.Hangs.Colors.hairline).frame(height: 1)
-                        HangsConfigRow(label: "Difficulty", value: "Medium",
-                                       valueColor: Theme.Hangs.Colors.pink)
+                        HangsConfigRow(label: "Difficulty", value: "Medium")
                     }
                 }
                 HangsResultBanner(kind: .correct)

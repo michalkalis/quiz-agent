@@ -26,8 +26,7 @@ private func makeVM(
         networkService: Fixtures.makeFullMockNetwork(),
         audioService: audio,
         persistenceStore: MockPersistenceStore(),
-        silenceDetectionService: silence,
-        sttService: nil
+        silenceDetectionService: silence
     )
     vm.currentSession = Fixtures.makeActiveSession()
     vm.currentQuestion = Fixtures.makeQuestion()
@@ -51,31 +50,31 @@ struct VoiceCommandObservabilityTests {
     // MARK: - Indicator hint copy
 
     /// #174: the hint names exactly the words printed on the screen's buttons
-    /// (Confirm / Again) — one vocabulary, seen and heard. #185: the answer
-    /// sheet also says a new answer can simply be spoken (5.1), and the
-    /// no-answer sheet names ITS buttons (Again / Skip), not Confirm.
+    /// (Again) — one vocabulary, seen and heard. The no-answer sheet names
+    /// ITS words (repeat / again / next), not Confirm; #243.5: the answer
+    /// sheet no longer offers "a new answer".
     @Test("lexicon hint names the valid words for each screen")
     func lexiconHints() {
-        #expect(VoiceCommandLexicon.hint(on: .home) == #"Say "start""#)
-        #expect(VoiceCommandLexicon.hint(on: .question) == #"Say "start" or "skip""#)
-        #expect(VoiceCommandLexicon.hint(on: .confirmation) == #"Say "confirm", "again" or a new answer"#)
-        #expect(VoiceCommandLexicon.hint(on: .noAnswer) == #"Say "again" or "skip""#)
-        #expect(VoiceCommandLexicon.hint(on: .result) == #"Say "next""#)
+        #expect(VoiceCommandLexicon.hint(on: .question) == #"Say "answer" or "next""#)
+        // #243.5: "again" is all the answer sheet listens for.
+        #expect(VoiceCommandLexicon.hint(on: .confirmation) == #"Say "again""#)
+        // #243.4: the no-answer sheet also leads back to the question.
+        #expect(VoiceCommandLexicon.hint(on: .noAnswer) == #"Say "repeat", "again" or "next""#)
     }
 
     @Test("commandListenerHint is nil until listening, then names the screen's words")
     func hintTracksListeningWindow() async {
         let (vm, _, _) = makeVM()
-        vm.quizState = .idle
+        vm.quizState = .askingQuestion
         #expect(vm.commandListenerHint == nil, "not listening yet → no indicator")
 
         await vm.audioDeviceState.startSilenceDetectionListening() // arms the consumer → .listening
         #expect(vm.voiceCommandCoordinator.commandCapturePhase == .listening)
-        #expect(vm.commandListenerHint == #"Say "start""#)
+        #expect(vm.commandListenerHint == #"Say "answer" or "next""#)
 
-        // Moving to the result screen swaps the words shown.
-        vm.quizState = makeResultState()
-        #expect(vm.commandListenerHint == #"Say "next""#)
+        // Moving to the confirmation sheet swaps the words shown.
+        vm.quizState = .processing
+        #expect(vm.commandListenerHint == #"Say "again""#)
 
         // Tearing the listener down hides the indicator.
         vm.audioDeviceState.stopSilenceDetectionListening()
@@ -94,12 +93,12 @@ struct VoiceCommandObservabilityTests {
         let (vm, _, _) = makeVM()
         vm.quizState = .processing
         #expect(vm.sheetListenerState == .readingBack, "sheet is up, listener not armed yet")
-        #expect(vm.sheetHintWords != nil, "the hint words must not go blank during the gap")
+        #expect(vm.sheetAgainState == .idle, "Again stays a plain button during the read-back gap")
 
         await vm.audioDeviceState.startSilenceDetectionListening()
         #expect(vm.voiceCommandCoordinator.commandCapturePhase == .listening)
         #expect(vm.sheetListenerState == .listening)
-        #expect(vm.sheetHintWords == vm.voiceHintWords, "same words once actually listening")
+        #expect(vm.sheetAgainState == .listening, "Again carries the listening state once the window is live")
     }
 
     @Test("indicator stays hidden when the recognizer is unavailable (never lies)")
@@ -112,7 +111,7 @@ struct VoiceCommandObservabilityTests {
         await pumpUntil({ vm.commandAvailability == .unavailable(reason: "assets missing") },
                         "availability mirror did not pick up the unavailable state")
 
-        vm.quizState = .idle
+        vm.quizState = .askingQuestion
         await vm.audioDeviceState.startSilenceDetectionListening()
         #expect(vm.voiceCommandCoordinator.commandCapturePhase == .listening, "the consumer still arms")
         #expect(vm.commandListenerHint == nil, "but the cue must not claim to be listening")
@@ -136,7 +135,7 @@ struct VoiceCommandObservabilityTests {
         await pumpUntil({ vm.commandAvailability == .installingAssets },
                         "mirror did not observe the installing state")
 
-        vm.quizState = .idle
+        vm.quizState = .askingQuestion
         await vm.audioDeviceState.startSilenceDetectionListening()
         #expect(vm.voiceCommandCoordinator.commandCapturePhase == .listening)
         #expect(vm.commandListenerHint == nil, "installing → the cue must not claim to be listening yet")
@@ -145,7 +144,7 @@ struct VoiceCommandObservabilityTests {
         mock.commandAvailability = .ready
         await pumpUntil({ vm.commandAvailability == .ready },
                         "the observable mirror did not pick up the .ready flip")
-        #expect(vm.commandListenerHint == #"Say "start""#, "ready → the Home hint must now appear")
+        #expect(vm.commandListenerHint == #"Say "answer" or "next""#, "ready → the hint must now appear")
     }
 
     // MARK: - Master toggle
@@ -160,8 +159,21 @@ struct VoiceCommandObservabilityTests {
         }
         // Re-enabling restores the normal mapping.
         vm.settings.voiceCommandsEnabled = true
-        vm.quizState = .idle
-        #expect(vm.voiceCommandCoordinator.currentCommandScreen == .home)
+        vm.quizState = .askingQuestion
+        #expect(vm.voiceCommandCoordinator.currentCommandScreen == .question)
+    }
+
+    /// WHY (#224, founder TF 2026-11-02): Home starts with its button and the
+    /// result advances with its button / countdown. A listener there only
+    /// confused (and held the mic open); it must never arm with voice commands ON.
+    @Test("Home and the single-player result never open a command window")
+    func homeAndResultNeverListen() {
+        let (vm, _, _) = makeVM()
+        vm.settings.voiceCommandsEnabled = true
+        for state in [QuizState.idle, makeResultState()] {
+            vm.quizState = state
+            #expect(vm.voiceCommandCoordinator.currentCommandScreen == nil, "\(state) must not listen")
+        }
     }
 
     @Test("disabling the toggle tears down an already-armed listener")
@@ -181,7 +193,7 @@ struct VoiceCommandObservabilityTests {
     @Test("master toggle off suppresses the indicator even mid-listen")
     func toggleOffSuppressesHint() async {
         let (vm, _, _) = makeVM()
-        vm.quizState = .idle
+        vm.quizState = .askingQuestion
         await vm.audioDeviceState.startSilenceDetectionListening()
         #expect(vm.commandListenerHint != nil)
 
@@ -198,12 +210,12 @@ struct VoiceCommandObservabilityTests {
             let mock = silence
             #expect(vm.lastRecognizedCommand == nil)
 
-            vm.quizState = .idle // Home — spoken "start" is valid
+            vm.quizState = .askingQuestion
             await vm.audioDeviceState.startSilenceDetectionListening()
-            mock.simulateCommandTranscript("start")
+            mock.simulateCommandTranscript("answer")
             await pumpUntil({ vm.lastRecognizedCommand != nil }, "no command recorded")
 
-            #expect(vm.lastRecognizedCommand == .start)
+            #expect(vm.lastRecognizedCommand == .answer)
         }
     }
 
@@ -232,11 +244,10 @@ struct VoiceCommandObservabilityTests {
 
     /// WHY (#185 3.5, founder 2026-09-24): commands that did not fire could not
     /// be debugged from Sentry, because only the text LENGTH was logged — so
-    /// TestFlight and debug builds now log what the recognizer heard (and a
-    /// final's alternatives). The App Store build keeps the no-raw-speech rule
-    /// of Logging.swift: that half of the gate is the privacy invariant, and
-    /// the Settings switch has no say in it either way.
-    @Test("drop logs carry what was heard in TestFlight/debug builds only")
+    /// With the gate off, drop logs carry metadata only (the no-raw-speech
+    /// rule of Logging.swift). Since #207 (207.23) the gate is off in every
+    /// build, TestFlight included; the Settings switch has no say either way.
+    @Test("drop logs never carry what was heard")
     func dropLogTextFollowsBuildChannel() {
         let (vm, _, _) = makeVM()
         let coordinator = vm.voiceCommandCoordinator
@@ -258,8 +269,9 @@ struct VoiceCommandObservabilityTests {
 
         #expect(VoiceCommandCoordinator.heardTextAttributes("stop", enabled: false).isEmpty)
         #expect(VoiceCommandCoordinator.heardTextAttributes("stop", enabled: true)["text"] as? String == "stop")
-        // The gate itself is the build channel, not a Settings toggle.
-        #expect(VoiceCommandCoordinator.logsHeardText == BuildChannel.debugSurfacesEnabled())
+        // #207 (207.23): the gate is off in every build, TestFlight included,
+        // because the privacy policy does not cover speech text in Sentry.
+        #expect(VoiceCommandCoordinator.logsHeardText == false)
     }
 
     // MARK: - Persisted settings backward-compat

@@ -1,0 +1,36 @@
+{"keep": ["d49b3917", "14b79070", "2b45afbe", "9609b7b4", "e12bf061", "14d37dbc", "8b5b12de", "f85cf43c", "313abfa2", "a0252985", "0e7bb96f", "63be04c3", "fb0dfbda", "fa40a88f", "0c07e523", "3c6e7a85", "1ed922de", "b4438a18", "085aa084", "36e2eabd", "37a643e2", "321191fa", "0570c5f0", "894b74f1", "450eb997", "94a60110", "33c4d0a9", "7be41aaa", "2437f653"],
+ "fix": [
+  {"id": "bafcf489", "changes": {"alternative_answers": ["джек-фрут", "індійське хлібне дерево", "плід індійського хлібного дерева"], "explanation": "Один плід джекфрута може важити понад 40 кілограмів. Недозрілий джекфрут продають як веганську заміну м'яса.", "source_url": "https://www.guinnessworldrecords.com/world-records/503857-largest-tree-bearing-fruit"}, "why": "'хлібне дерево' alone is breadfruit, a different fruit; GWR record page supports 'largest tree-borne fruit'; meat-texture reason unsupported"},
+  {"id": "9d880c0e", "changes": {"explanation": "Мигдаль належить до того самого роду, що й персик, абрикоса та слива, а «горіх», який ми їмо, — це насінина з кісточки його плоду. Зелений плід мигдалю нагадує недостиглий пухнастий персик."}, "why": "edible part is the seed inside the stone, not the stone itself"},
+  {"id": "f108deae", "changes": {"explanation": "Назва tira mi su з італійської означає «підніми мене», тобто «підбадьор мене»."}, "why": "claim that the name refers to the coffee is not supported by the source"},
+  {"id": "1c3f0d40", "changes": {"source_url": "https://en.wikipedia.org/wiki/Hawaiian_Islands"}, "why": "Hawaii page does not state the Sandwich Islands naming; Hawaiian Islands page does"},
+  {"id": "42e02cd0", "changes": {"explanation": "Багет потрапив у В'єтнам за часів французької колоніальної влади. В'єтнамський багет коротший, з тонкою хрусткою скоринкою і легким повітряним м'якушем."}, "why": "'lighter than and unlike the Parisian one' comparison unsupported; source describes thin crust and airy crumb"},
+  {"id": "4765dc51", "changes": {"explanation": "Mushy peas роблять не зі свіжого горошку, а з великого сушеного гороху, який замочують на ніч і розварюють. А яскраво-зеленим його зазвичай роблять харчові барвники."}, "why": "bright green colour comes from added colourants, not from the cooking"},
+  {"id": "27a32478", "changes": {"explanation": "Ще за династії Чосон при королівському дворі подавали кунджун-токпоккі: рисові палички тушкували з яловичиною та овочами в соєвому соусі. Червоний гострий токпоккі з гочуджаном з'явився лише 1953 року, а популярною вуличною їжею став у 1970-х."}, "why": "spicy version appeared 1953 and became popular in the 1970s, not 1950s"},
+  {"id": "ac3fb174", "changes": {"explanation": "Перець чилі походить з Америки, і в Кореї його вперше згадали лише 1614 року, тож століттями кімчі було зовсім не гострим, а просто квашеним і солоним. Часник, імбир і редьку в Азії вирощували задовго до того."}, "why": "source: chili unknown in Korea until early 17th century (first mention 1614), not late 16th"},
+  {"id": "cbc0b853", "changes": {"explanation": "Від дерев'яної колодки походить і назва свята, Колодій. Щоб її зняти, «покараний» відкупався подарунками чи грошима."}, "why": "source says ransom with gifts or money, not a treat"},
+  {"id": "8c19642f", "changes": {"explanation": "Класичний сорбет роблять із фруктового соку чи пюре, цукру й води, без молока. Тому його можуть їсти навіть ті, хто не переносить лактози."}, "why": "'only fruit, sugar, water' too absolute (wine, honey also used); fat-taste claim unsupported"},
+  {"id": "308c3e3b", "changes": {"explanation": "Київську ГЕС у Вишгороді збудували в 1960-х, і за нею розлилося водосховище завдовжки близько ста кілометрів."}, "why": "reservoir filled 1964–66 and is now up to 96 km long (not over 100); 'other bank invisible' unsupported"},
+  {"id": "234d173f", "changes": {"explanation": "Щотравня до бузкового саду приходять тисячі людей: у колекції близько 90 сортів, від білого до темно-фіолетового.", "source_url": "https://uk.wikipedia.org/wiki/Національний_ботанічний_сад_імені_М._М._Гришка_НАН_України"}, "why": "collection has about 90 lilac cultivars, not hundreds; uk page documents the lilac garden"},
+  {"id": "050c698b", "changes": {"explanation": "Назва може збити з пантелику, але парк лежить у Львові, а не в Стрию. 1894 року тут проходила велика Галицька крайова виставка."}, "why": "naming origin after Stryiska street not supported by source"},
+  {"id": "c46dfa09", "changes": {"explanation": "У 2019 році ЮНЕСКО внесло традицію косівської мальованої кераміки до свого списку. Її легко впізнати: зелені, жовті й коричневі візерунки на білому тлі, часто з оленями, кіньми й птахами."}, "why": "riders not listed among motifs; horses, deer, birds are"},
+  {"id": "24492d51", "changes": {"explanation": "Сан-Марино з усіх боків оточує Італія, а її столиця стоїть на горі Монте-Тітано. Монако лежить на узбережжі Середземного моря, Мальта — острови в ньому, а Науру — острів посеред Тихого океану."}, "why": "the capital, not the whole country, sits on Monte Titano"}
+ ],
+ "drop": [],
+ "opened": ["d49b3917", "bafcf489", "9d880c0e", "14b79070", "2b45afbe", "9609b7b4", "e12bf061", "14d37dbc", "f108deae", "1c3f0d40", "42e02cd0", "4765dc51", "27a32478", "ac3fb174", "8b5b12de", "f85cf43c", "cbc0b853", "313abfa2", "a0252985", "0e7bb96f", "63be04c3", "fb0dfbda", "8c19642f", "fa40a88f", "0c07e523", "3c6e7a85", "308c3e3b", "1ed922de", "234d173f", "050c698b", "b4438a18", "085aa084", "36e2eabd", "37a643e2", "c46dfa09", "321191fa", "0570c5f0", "894b74f1", "450eb997", "24492d51", "94a60110", "33c4d0a9", "7be41aaa", "2437f653"],
+ "factual_errors": [
+  {"id": "bafcf489", "why": "alternatives 'хлібне дерево' / 'плід хлібного дерева' name breadfruit, a different fruit"},
+  {"id": "9d880c0e", "why": "eaten 'nut' called the stone; it is the seed inside the stone"},
+  {"id": "4765dc51", "why": "green colour attributed to cooking; it comes from added colourants"},
+  {"id": "27a32478", "why": "spicy tteokbokki said to be popular street food in 1950s; appeared 1953, popular in 1970s"},
+  {"id": "ac3fb174", "why": "chili arrival dated to late 16th century; source says early 17th (1614)"},
+  {"id": "cbc0b853", "why": "ransom described as a treat; source says gifts or money"},
+  {"id": "308c3e3b", "why": "reservoir 'over 100 km' and dam 'early 1960s'; filled 1964-66, now up to 96 km"},
+  {"id": "234d173f", "why": "'hundreds of varieties'; collection has about 90 cultivars"}
+ ],
+ "notes": [
+  {"id": "bafcf489", "why": "GWR heaviest-jackfruit page does not say largest tree fruit; replaced with GWR largest tree-bearing fruit record"},
+  {"id": "1c3f0d40", "why": "en Hawaii page excerpt did not show the naming; replaced with en Hawaiian Islands"},
+  {"id": "234d173f", "why": "en garden page lacks lilac collection detail; replaced with uk.wikipedia page"}
+ ]
+}

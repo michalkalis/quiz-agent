@@ -1,0 +1,57 @@
+{
+ "_comment": "App Store screenshot captions (issue #190). Order = order in the store (1.4: five images, founder 2026-12-10). Captions of scenes not in the list stay for custom product pages and later sets. *text* = accent words. Scene = raw capture name. photos = lifestyle background per scene for variant p (Pexels License, sources in docs/design/store-photos-sources.json).",
+ "scenes": [
+  "result",
+  "listening",
+  "home",
+  "together",
+  "pack"
+ ],
+ "captions": {
+  "en": {
+   "listening": "Trivia you play *by voice*",
+   "confirm": "Answer in *your own words*",
+   "result": "Every answer *explained*",
+   "mcq": "Multiple choice? *Say the answer or its number*",
+   "home": "Choose how you play *and tap Start*",
+   "pack": "A pack on *any topic you like*",
+   "together": "Play together, *each on your own phone*",
+   "ranking": "At the end, *the ranking*",
+   "daily": "A new quiz *every day*",
+   "dailyresult": "See how *other players* did"
+  },
+  "sk": {
+   "listening": "Kvíz, ktorý hráš *hlasom*",
+   "confirm": "Odpovedaj *vlastnými slovami*",
+   "result": "Ku každej odpovedi *vysvetlenie*",
+   "mcq": "Otázka s možnosťami? *Povedz odpoveď alebo číslo*",
+   "home": "Vyber si, ako hráš, *a ťukni na Štart*",
+   "pack": "Balík otázok *na akúkoľvek tému*",
+   "together": "Hra spolu, *každý na svojom telefóne*",
+   "ranking": "Na konci *poradie hráčov*",
+   "daily": "Nový kvíz *každý deň*",
+   "dailyresult": "Pozri, ako dopadli *ostatní hráči*"
+  },
+  "cs": {
+   "listening": "Kvíz, který hraješ *hlasem*",
+   "confirm": "Odpovídej *vlastními slovy*",
+   "result": "Ke každé odpovědi *vysvětlení*",
+   "mcq": "Otázka s možnostmi? *Řekni odpověď nebo číslo*",
+   "home": "Vyber si, jak hraješ, *a ťukni na Start*",
+   "pack": "Balíček otázek *na jakékoli téma*",
+   "together": "Hra spolu, *každý na svém telefonu*",
+   "ranking": "Na konci *pořadí hráčů*",
+   "daily": "Nový kvíz *každý den*",
+   "dailyresult": "Podívej se, jak dopadli *ostatní hráči*"
+  }
+ },
+ "shot_width": {
+  "home": 990
+ },
+ "photos": {
+  "listening": "party-1.jpg",
+  "confirm": "car-1.jpg",
+  "mcq": "kids-2.jpg",
+  "pack": "picnic-1.jpg"
+ }
+}

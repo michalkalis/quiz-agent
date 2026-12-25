@@ -33,9 +33,9 @@ import Testing
 @Suite("CommandEngineSelection (#120)")
 @MainActor
 struct CommandEngineSelectionTests {
-    @Test("only four valid engine-language pairs exist; Slovak and Czech are dictation-only")
+    @Test("only five valid engine-language pairs exist; Slovak, Czech and Ukrainian are dictation-only")
     func validPairs() {
-        #expect(CommandEngineSelection.allCases.count == 4)
+        #expect(CommandEngineSelection.allCases.count == 5)
         // No case maps SpeechTranscriber to Slovak or Czech (#175) — those
         // combinations do not exist in the SDK (no sk_SK / cs_CZ in
         // SpeechTranscriber.supportedLocales) and must be unconstructible,
@@ -71,6 +71,10 @@ struct CommandEngineSelectionTests {
         #expect(CommandEngineSelection.forQuizLanguage("de") == .speechEnglish)
         #expect(CommandEngineSelection.forQuizLanguage("") == .speechEnglish)
         #expect(CommandLanguage.forQuizLanguage("cs") == .czech)
+        // #231: Ukrainian commands on the uk_UA dictation engine.
+        #expect(CommandEngineSelection.forQuizLanguage("uk") == .dictationUkrainian)
+        #expect(CommandEngineSelection.forQuizLanguage("uk-UA") == .dictationUkrainian)
+        #expect(CommandLanguage.forQuizLanguage("uk") == .ukrainian)
     }
 }
 
@@ -96,7 +100,7 @@ struct CommandTranscriberAdapterTests {
             locale: Locale(identifier: "en_US"), language: .english
         )
         #expect(english.engineTag == "dictation")
-        #expect(english.contextualStrings?.contains("start") == true)
+        #expect(english.contextualStrings?.contains("answer") == true)
         #expect(english.contextualStrings?.contains("skip") == true)
 
         let slovak = DictationTranscriberCommandAdapter(
@@ -106,7 +110,7 @@ struct CommandTranscriberAdapterTests {
         // Real diacritics — the recognizer is biased toward the SPOKEN forms;
         // folding is the matcher's job, not the engine's.
         #expect(slovak.contextualStrings?.contains("preskoč") == true)
-        #expect(slovak.contextualStrings?.contains("štart") == true)
+        #expect(slovak.contextualStrings?.contains("odpovedz") == true)
         #expect(slovak.contextualStrings?.contains("ďalej") == true)
     }
 
@@ -128,17 +132,6 @@ struct CommandTranscriberAdapterTests {
         #expect(slovak is DictationTranscriberCommandAdapter)
         #expect(slovak.locale.identifier == "sk_SK")
         #expect(slovak.engineTag == "dictation")
-    }
-
-    @Test("simulator reality probe (#120): does DictationTranscriber run here at all?")
-    func simulatorLocaleProbe() async {
-        // NON-GATING by design: SpeechTranscriber reports zero locales on the
-        // Simulator, which is why the whole suite mocks at the protocol level.
-        // This probe records whether DictationTranscriber is any better — a
-        // genuine testability win if it is — without failing on either answer.
-        let supported = await DictationTranscriber.supportedLocales
-        let installed = await DictationTranscriber.installedLocales
-        print("#120 probe: DictationTranscriber supportedLocales=\(supported.count) installedLocales=\(installed.count) sk_SK-supported=\(supported.contains { $0.identifier(.bcp47) == "sk-SK" })")
     }
 }
 
@@ -162,30 +155,41 @@ struct SlovakCommandGrammarTests {
     func slovakCommandsRoute() {
         // Raw transcripts as a Slovak recognizer would render them — normalize
         // folds the diacritics before matching.
-        #expect(VoiceCommandMatcher.match(transcript: "Štart", on: .home, language: .slovak) == .start)
-        #expect(VoiceCommandMatcher.match(transcript: "Preskoč", on: .question, language: .slovak) == .skip)
-        #expect(VoiceCommandMatcher.match(transcript: "vynechaj", on: .question, language: .slovak) == .skip)
+        #expect(VoiceCommandMatcher.match(transcript: "Odpovedz", on: .question, language: .slovak) == .answer)
+        #expect(VoiceCommandMatcher.match(transcript: "Odpoveď", on: .question, language: .slovak) == .answer)
+        #expect(VoiceCommandMatcher.match(transcript: "Ďalšia", on: .question, language: .slovak) == .next)
+        // The old words stay as hidden synonyms (muscle memory, #224).
+        #expect(VoiceCommandMatcher.match(transcript: "Preskoč", on: .question, language: .slovak) == .next)
+        #expect(VoiceCommandMatcher.match(transcript: "vynechaj", on: .question, language: .slovak) == .next)
         #expect(VoiceCommandMatcher.match(transcript: "Zopakuj", on: .question, language: .slovak) == .repeatQuestion)
-        #expect(VoiceCommandMatcher.match(transcript: "Ďalej", on: .result, language: .slovak) == .next)
-        #expect(VoiceCommandMatcher.match(transcript: "pokračuj", on: .result, language: .slovak) == .next)
+        #expect(VoiceCommandMatcher.match(transcript: "Ďalej", on: .noAnswer, language: .slovak) == .next)
         #expect(VoiceCommandMatcher.match(transcript: "Znova", on: .confirmation, language: .slovak) == .again)
-        #expect(VoiceCommandMatcher.match(transcript: "potvrď", on: .confirmation, language: .slovak) == .ok)
-        #expect(VoiceCommandMatcher.match(transcript: "Stop", on: .confirmation, language: .slovak) == .stop)
-        // #185 5.3: no voice cancel — "zruš" is not a sheet command any more.
-        #expect(VoiceCommandMatcher.match(transcript: "zruš", on: .confirmation, language: .slovak) == nil)
+    }
+
+    /// WHY (founder 2026-11-22): confirm, stop, pause and home are gone, and
+    /// "štart" is no longer the answer word. On the sheet they are filler or a
+    /// new answer; "zruš" stays dead since #185 5.3 (no voice cancel).
+    @Test("removed Slovak words are no command")
+    func slovakRemovedWordsAreInert() {
+        for (word, screen) in [
+            ("potvrď", VoiceCommandScreen.confirmation), ("Stop", .confirmation), ("Pauza", .confirmation),
+            ("zruš", .confirmation), ("Štart", .question),
+            // #243 decision 5: "domov" acts at the round end only.
+            ("Domov", .error),
+        ] {
+            #expect(VoiceCommandMatcher.match(transcript: word, on: screen, language: .slovak) == nil, "'\(word)' on \(screen)")
+        }
     }
 
     @Test("precision: Slovak backchannels and particles never fire a command")
     func slovakConversationIsInert() {
         // The words a passenger conversation is MADE of — deliberately filler,
         // so a backchannel-only utterance strips to zero content tokens. "áno"
-        // must NOT confirm an answer; that is the precision-over-recall trade
-        // the Slovak set is built on (#120).
-        // #185 5.3 (founder): on the confirmation sheet "áno"/"hej" DO confirm —
-        // covered in VoiceCommandLexiconParityTests; every other screen keeps
-        // them inert.
+        // must NOT fire anything; that is the precision-over-recall trade the
+        // Slovak set is built on (#120). Founder 2026-11-22: confirm is gone,
+        // so they are inert on the answer sheet too.
         for phrase in ["áno", "dobre", "hej", "jasné", "no", "tak", "no tak", "áno áno", "dobre dobre"] {
-            for screen: VoiceCommandScreen in [.home, .question, .result] {
+            for screen: VoiceCommandScreen in [.question, .noAnswer, .confirmation] {
                 #expect(
                     VoiceCommandMatcher.match(transcript: phrase, on: screen, language: .slovak) == nil,
                     "'\(phrase)' must be inert on \(screen)"
@@ -197,7 +201,7 @@ struct SlovakCommandGrammarTests {
     @Test("precision: ordinary Slovak sentences are rejected by the content-token cap")
     func slovakSentencesAreInert() {
         for phrase in ["to bolo dobré", "poď ďalej ideme", "no tak to preskočíme neskôr"] {
-            for screen: VoiceCommandScreen in [.question, .confirmation, .result] {
+            for screen: VoiceCommandScreen in [.question, .confirmation, .noAnswer] {
                 #expect(
                     VoiceCommandMatcher.match(transcript: phrase, on: screen, language: .slovak) == nil,
                     "'\(phrase)' must be inert on \(screen)"
@@ -206,44 +210,47 @@ struct SlovakCommandGrammarTests {
         }
     }
 
-    @Test("strict skip tolerates filler padding but not content words (Slovak)")
-    func slovakStrictSkip() {
+    @Test("strict next tolerates filler padding but not content words (Slovak)")
+    func slovakStrictNext() {
         // "no preskoč" — particle + imperative: filler strips, skip fires.
-        #expect(VoiceCommandMatcher.match(transcript: "no preskoč", on: .question, language: .slovak) == .skip)
+        #expect(VoiceCommandMatcher.match(transcript: "no preskoč", on: .question, language: .slovak) == .next)
         // "preskoč túto otázku" — content words remain → NOT a skip (it burns
         // a freemium question; the utterance must BE the skip word).
         #expect(VoiceCommandMatcher.match(transcript: "preskoč túto otázku", on: .question, language: .slovak) == nil)
     }
 
-    @Test("volatile floor holds for Slovak: near-miss fires only from a final")
-    func slovakVolatileFloor() {
-        // One edit on "preskoc" ("preskok" — a real Slovak noun, 'a jump').
-        // Skip is final-only anyway, so probe the floor on a benign command:
-        // "dalej" vs "dale" (one edit, 0.8): passes the 0.72 final floor,
-        // fails the 0.85 volatile floor.
-        #expect(VoiceCommandMatcher.match(transcript: "dale", on: .result, isFinal: true, language: .slovak) == .next)
-        #expect(VoiceCommandMatcher.match(transcript: "dale", on: .result, isFinal: false, language: .slovak) == nil)
+    /// WHY (#224): "ďalšia" and "ďalej" share a stem. "ďalej" is the
+    /// empty-answer sheet's button word only: on the question screen it is
+    /// conversation ("go on"), and a skip there has no undo. On the sheet both
+    /// are Next and each must resolve.
+    @Test("'ďalšia' skips everywhere; 'ďalej' only on the no-answer sheet")
+    func slovakNextVersusSheetNextWords() {
+        #expect(VoiceCommandMatcher.match(transcript: "ďalej", on: .question, language: .slovak) == nil)
+        #expect(VoiceCommandMatcher.match(transcript: "ďalšia", on: .noAnswer, language: .slovak) == .next)
+        #expect(VoiceCommandMatcher.match(transcript: "ďalej", on: .noAnswer, language: .slovak) == .next)
+        // "dal" ("he gave") is an everyday word, not a half-heard "ďalšia".
+        #expect(VoiceCommandMatcher.match(transcript: "dal", on: .question, language: .slovak) == nil)
     }
 
-    @Test("undo-abort accepts the Slovak no-word 'nie' (fail-safe direction only)")
-    func slovakCancelWords() {
-        #expect(VoiceCommandLexicon.isCancelWord("nie", language: .slovak))
-        #expect(VoiceCommandLexicon.isCancelWord("stop", language: .slovak))
-        #expect(VoiceCommandLexicon.isCancelWord("zrus", language: .slovak))
-        // …and "nie" is NOT a `.stop` variant (#185: it re-records instead).
-        #expect(!VoiceCommandLexicon.variants(for: .stop, language: .slovak).contains("nie"))
+    @Test("volatile floor holds for Slovak: near-miss fires only from a final")
+    func slovakVolatileFloor() {
+        // "dale" vs "dalej" (one edit, 0.8): a cut-off word earns the
+        // truncation credit on a final (next's floor 0.8), but a volatile is
+        // held to next's 0.85 volatile floor and edit distance alone.
+        #expect(VoiceCommandMatcher.match(transcript: "dale", on: .noAnswer, isFinal: true, language: .slovak) == .next)
+        #expect(VoiceCommandMatcher.match(transcript: "dale", on: .noAnswer, isFinal: false, language: .slovak) == nil)
     }
 
     @Test("driver-facing strings are language-scoped: hints and spoken words")
     func slovakDisplayStrings() {
-        #expect(VoiceCommandLexicon.hint(on: .home, language: .slovak).contains("štart"))
-        #expect(VoiceCommandLexicon.hint(on: .question, language: .slovak).contains("preskoč"))
-        #expect(VoiceCommandLexicon.spokenWord(.skip, language: .slovak) == "preskoč")
-        #expect(VoiceCommandLexicon.spokenWord(.next, language: .slovak) == "ďalej")
+        #expect(VoiceCommandLexicon.hint(on: .question, language: .slovak).contains("odpovedz"))
+        #expect(VoiceCommandLexicon.hint(on: .question, language: .slovak).contains("ďalšia"))
+        #expect(VoiceCommandLexicon.spokenWord(.next, language: .slovak) == "ďalšia")
+        #expect(VoiceCommandLexicon.spokenWord(.answer, language: .slovak) == "odpovedz")
         // English is untouched (the default path — pinned explicitly here, and
         // implicitly by every pre-#120 test that omits the language argument).
-        #expect(VoiceCommandLexicon.hint(on: .home, language: .english) == #"Say "start""#)
-        #expect(VoiceCommandLexicon.spokenWord(.skip, language: .english) == "skip")
+        #expect(VoiceCommandLexicon.hint(on: .question, language: .english) == #"Say "answer" or "next""#)
+        #expect(VoiceCommandLexicon.spokenWord(.next, language: .english) == "next")
     }
 }
 
@@ -254,10 +261,6 @@ struct SlovakCommandGrammarTests {
 struct FirstHypothesisLatencyTests {
     @Test("VAD speech-start arms the anchor; the first transcript consumes it once")
     func anchorArmsAndConsumesOnce() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let clock = TestClock()
         let service = SilenceDetectionService(clock: AnyClock(clock))
 
@@ -272,10 +275,6 @@ struct FirstHypothesisLatencyTests {
 
     @Test("a resumed utterance does not re-arm; a NEW utterance does")
     func anchorFollowsUtteranceBoundaries() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let clock = TestClock()
         let service = SilenceDetectionService(clock: AnyClock(clock))
 

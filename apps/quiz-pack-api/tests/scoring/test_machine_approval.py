@@ -60,11 +60,19 @@ def test_clean_english_row_is_machine_approvable() -> None:
     assert machine_approval_block_reason(_q()) is None
 
 
+@pytest.mark.parametrize("language", ["sk", "cs"])
+def test_native_sk_cs_row_is_machine_approvable(language: str) -> None:
+    """Founder 2026-10-08: native sk/cs corpus rows are approved automatically
+    "like English" once the same gates clear. If this blocked them, every native
+    batch would pile up in the human review queue."""
+    assert machine_approval_block_reason(_q(language=language)) is None
+
+
 @pytest.mark.parametrize(
     "overrides,expected_fragment",
     [
         ({"language": None}, "language="),
-        ({"language": "sk"}, "language="),
+        ({"language": "de"}, "language="),
         ({"pack_id": "f0e1d2c3"}, "pack_scoped"),
         ({"source_url": None}, "no_source_url"),
         ({"source_url": "   "}, "no_source_url"),
@@ -141,6 +149,16 @@ def test_craft_finding_is_recomputed_for_a_pre_177_batch() -> None:
     )
     reason = machine_approval_block_reason(q)
     assert reason is not None and reason.startswith(f"{CRAFT_FLAG_KEY}=")
+
+
+def test_long_explanation_waits_for_a_human() -> None:
+    # #243.10 (founder 2026-11-24): explanations are read aloud after the
+    # answer; past two sentences they overwhelm the player, so such a row is
+    # not machine-approved.
+    long = _q(explanation="Venus is hottest. Its air is CO2. That traps heat.")
+    assert machine_approval_block_reason(long) == f"{CRAFT_FLAG_KEY}=long_explanation(3s)"
+    short = _q(explanation="Venus is hottest. Its CO2 air traps heat.")
+    assert machine_approval_block_reason(short) is None
 
 
 def test_undated_record_is_recomputed_for_a_pre_177_batch() -> None:

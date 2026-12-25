@@ -3,34 +3,67 @@
 //  Hangs
 //
 //  Home "my packs" entry (issue #141, founder variant B 2026-08-05): up to
-//  three custom-pack rows directly on Home — a delivered pack plays on one
-//  tap, an in-progress pack shows "Preparing…" so a fresh buyer sees their
+//  three custom-pack rows directly on Home, in one card with the "Create your
+//  own pack" row (Home redesign, founder pick 2026-10-13). A delivered pack plays on one
+//  tap, an in-progress pack shows "Preparing" so a fresh buyer sees their
 //  order exists (founder pick: visible even before the first delivery).
 //  Failed/refunded orders never surface here — Home is a play entry, not an
-//  order-status surface; MyPacksView owns failure comms. Hidden entirely for
-//  signed-out users and empty accounts.
+//  order-status surface; MyPacksView owns failure comms. The "Create your own
+//  pack" row closes the card whenever the presenter wires it.
+//
+//  #200 (TF 2026-10-12: the section "sometimes disappeared"): the title always
+//  shows, with what is known under it: loading, no pack yet, the list failed
+//  to load (with Retry), or the rows. A row shows how much of the pack this
+//  phone has played.
+//
+//  #208.5 (TF 2026-10-16: after a quiz Home said "Loading your packs…"): the
+//  list model is the app's one long-lived `MyPacksViewModel` (AppState), not
+//  owned here. ContentView rebuilds Home after every quiz; the list stays on
+//  screen while it refreshes.
 //
 
 import SwiftUI
 
 struct HomePacksSection: View {
-    @StateObject private var viewModel: MyPacksViewModel
-    /// Play a delivered pack by its packId (same path as MyPacksView).
-    let onPlayPack: (String) -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ObservedObject private var viewModel: MyPacksViewModel
+    /// Play a delivered pack (same path as MyPacksView).
+    let onPlayPack: (PackPlay) -> Void
+    /// The "Create your own pack" card. Nil (inspector tests, previews) hides it.
+    let createPack: CreatePackEntry?
+    /// The pack whose quiz is starting right now: its play control spins, like
+    /// Home's Start button does (TestFlight 2026-10-10: a pack tap gave no
+    /// feedback). Any start in flight disables every play control.
+    let quizStart: QuizStart
+    /// #232: send a finished pack to a friend (row menu); nil hides it.
+    let onSendPack: ((OrderSnapshot) -> Void)?
 
-    init(service: PackOrderServiceProtocol, onPlayPack: @escaping (String) -> Void) {
-        _viewModel = StateObject(wrappedValue: MyPacksViewModel(service: service))
-        self.onPlayPack = onPlayPack
+    struct QuizStart: Equatable {
+        var isInFlight = false
+        var packId: String?
+
+        static let idle = QuizStart()
     }
 
-    #if DEBUG
-        /// Test seam: inject a pre-populated view model so inspector tests can
-        /// assert the rendered rows without waiting on the async `.task` load.
-        init(viewModel: MyPacksViewModel, onPlayPack: @escaping (String) -> Void) {
-            _viewModel = StateObject(wrappedValue: viewModel)
-            self.onPlayPack = onPlayPack
-        }
-    #endif
+    struct CreatePackEntry {
+        let appConfig: AppConfigStore
+        let action: () -> Void
+    }
+
+    /// `viewModel` outlives this view (AppState owns it, #208.5).
+    init(
+        viewModel: MyPacksViewModel,
+        createPack: CreatePackEntry? = nil,
+        quizStart: QuizStart = .idle,
+        onSendPack: ((OrderSnapshot) -> Void)? = nil,
+        onPlayPack: @escaping (PackPlay) -> Void
+    ) {
+        self.viewModel = viewModel
+        self.createPack = createPack
+        self.quizStart = quizStart
+        self.onSendPack = onSendPack
+        self.onPlayPack = onPlayPack
+    }
 
     /// Orders Home surfaces: playable (delivered with a packId) or still
     /// brewing (non-terminal), newest-first as the service returns them,
@@ -39,106 +72,165 @@ struct HomePacksSection: View {
         Array(orders.filter { $0.isPlayable || !$0.isTerminal }.prefix(3))
     }
 
+    /// What sits under the section title (#200). A list already loaded wins
+    /// over a later failure; an account whose only orders failed shows no
+    /// cards, just "Show all" to the list that explains them.
+    enum ListState: Equatable {
+        case loading
+        case failed
+        case empty
+        case packs([OrderSnapshot])
+    }
+
+    static func listState(orders: [OrderSnapshot], isLoading: Bool, loadFailed: Bool) -> ListState {
+        if !orders.isEmpty { return .packs(visibleOrders(orders)) }
+        if isLoading { return .loading }
+        return loadFailed ? .failed : .empty
+    }
+
     var body: some View {
-        let visible = Self.visibleOrders(viewModel.orders)
-        if !visible.isEmpty {
-            VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.lg) {
-                HangsSectionLabel(text: "my packs", color: Theme.Hangs.Colors.pink)
-                    .padding(.horizontal, Theme.Hangs.Spacing.lg)
-                    .padding(.top, Theme.Hangs.Spacing.xs)
-                HangsCard {
+        VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
+            // At accessibility text the label and "Show all" stack: side by
+            // side the link was cut to "Zobraz v…" (no "…" in controls).
+            headerLayout {
+                HangsSectionLabel(text: "my packs")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if !viewModel.orders.isEmpty {
+                    showAllLink
+                }
+            }
+            .padding(.horizontal, Theme.Hangs.Spacing.xxs)
+            // Home redesign (founder pick 2026-10-13, canvas "C"): the packs
+            // and the create entry are rows of one card, like a list.
+            if hasStatusOrRows || createPack != nil {
+                HangsCard(padding: Metrics.cardPadding) {
                     VStack(spacing: 0) {
-                        ForEach(visible) { order in
-                            packRow(order)
-                            HangsDivider()
+                        listContent
+                        if let createPack {
+                            if hasStatusOrRows {
+                                HomePackRowDivider()
+                            }
+                            HomeCreatePackRow(appConfig: createPack.appConfig, action: createPack.action)
                         }
-                        showAllRow
                     }
                 }
-                .padding(.horizontal, Theme.Hangs.Spacing.lg)
-            }
-            .accessibilityIdentifier("home.myPacksSection")
-        }
-        // Invisible anchor keeps the keep-fresh loop alive even while the
-        // section itself renders nothing (first load, or an account whose only
-        // order is terminal-failed) — the `.task` must live on a view that is
-        // always mounted.
-        Color.clear
-            .frame(height: 0)
-            .task { await viewModel.start() }
-    }
-
-    private func packRow(_ order: OrderSnapshot) -> some View {
-        // #182: playable from the first persisted batch, not only when delivered.
-        let playable = order.isPlayable
-        return HStack(spacing: Theme.Hangs.Spacing.sm) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(verbatim: order.category ?? order.language.uppercased())
-                    .font(.hangsBody(15, weight: .semibold))
-                    .foregroundColor(Theme.Hangs.Colors.ink)
-                    .lineLimit(1)
-                if order.isStillGenerating {
-                    // Honest count: what can be played right now, out of what
-                    // was ordered (#182).
-                    Text("\(order.readyCount) of \(order.targetCount) ready")
-                        .font(.hangsBody(12))
-                        .foregroundColor(Theme.Hangs.Colors.accentPrimary)
-                        .accessibilityIdentifier("home.myPacks.readyCount")
-                } else if playable {
-                    Text("\(order.targetCount) questions")
-                        .font(.hangsBody(12))
-                        .foregroundColor(Theme.Hangs.Colors.muted)
-                } else {
-                    Text("Preparing…")
-                        .font(.hangsBody(12))
-                        .foregroundColor(Theme.Hangs.Colors.accentPrimary)
-                }
-            }
-            Spacer()
-            if playable, let packId = order.packId {
-                Button {
-                    onPlayPack(packId)
-                } label: {
-                    playIcon(active: true)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(String(localized: "Start quiz", comment: "Accessibility label: play this custom pack from Home"))
-                .accessibilityIdentifier("home.myPacks.play")
-            } else {
-                playIcon(active: false)
             }
         }
-        .padding(.horizontal, 18)
-        .padding(.vertical, Theme.Hangs.Spacing.sm)
+        // A container, so the section's id doesn't replace the ids of the
+        // rows inside it (UI tests reach each row's play and create control).
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("home.myPacksSection")
+        .task { await viewModel.start() }
     }
 
-    private func playIcon(active: Bool) -> some View {
-        Image(systemName: "play.fill")
-            .font(.system(size: 13, weight: .semibold))
-            .foregroundColor(active ? Theme.Hangs.Colors.textOnAccent : Theme.Hangs.Colors.mutedFaint)
-            .frame(width: 34, height: 34)
-            .background(
-                Circle().fill(active ? Theme.Hangs.Colors.pink : Theme.Hangs.Colors.hairline)
-            )
-            .accessibilityHidden(!active)
+    private var listState: ListState {
+        Self.listState(orders: viewModel.orders, isLoading: viewModel.isLoading, loadFailed: viewModel.loadFailed)
     }
 
-    private var showAllRow: some View {
+    /// False only for an account whose orders all failed: no row to show.
+    private var hasStatusOrRows: Bool {
+        if case let .packs(visible) = listState { return !visible.isEmpty }
+        return true
+    }
+
+    @ViewBuilder private var listContent: some View {
+        switch listState {
+        case .loading:
+            HStack(spacing: Theme.Hangs.Spacing.xs) {
+                ProgressView()
+                    .tint(Theme.Hangs.Colors.muted)
+                Text("Loading your packs…")
+            }
+            .modifier(SectionStatusLine())
+            .accessibilityIdentifier("home.myPacks.loading")
+        case .failed:
+            Button(action: retryLoad) {
+                HStack(spacing: Theme.Hangs.Spacing.xs) {
+                    Text("Couldn't load your packs")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    HStack(spacing: Theme.Hangs.Spacing.xxs) {
+                        Text("Retry")
+                            .font(.hangsLabel)
+                        Image(systemName: "arrow.clockwise")
+                            .font(.hangsCaption.weight(.bold))
+                            .accessibilityHidden(true)
+                    }
+                    .foregroundStyle(Theme.Hangs.Colors.blue)
+                    .fixedSize()
+                }
+                .modifier(SectionStatusLine())
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("home.myPacks.retry")
+        case .empty:
+            Text("No packs yet")
+                .modifier(SectionStatusLine())
+                .accessibilityIdentifier("home.myPacks.empty")
+        case let .packs(visible):
+            ForEach(Array(visible.enumerated()), id: \.element.id) { index, order in
+                if index > 0 {
+                    HomePackRowDivider()
+                }
+                HomePackRow(
+                    order: order,
+                    progress: viewModel.progress(of: order),
+                    isStarting: quizStart.isInFlight && quizStart.packId == order.packId,
+                    isPlayDisabled: quizStart.isInFlight,
+                    onPlay: onPlayPack,
+                    onSend: onSendPack
+                )
+            }
+        }
+    }
+
+    private enum Metrics {
+        static let cardPadding = EdgeInsets(
+            top: Theme.Hangs.Spacing.xxs,
+            leading: Theme.Hangs.Spacing.md,
+            bottom: Theme.Hangs.Spacing.xxs,
+            trailing: Theme.Hangs.Spacing.md
+        )
+    }
+
+    private var headerLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+    }
+
+    private func retryLoad() {
+        Task { await viewModel.retryLoad() }
+    }
+
+    private var showAllLink: some View {
         NavigationLink(value: AppRoute.myPacks) {
             HStack(spacing: Theme.Hangs.Spacing.xxs) {
                 Text("Show all")
-                    .font(.hangsBody(13, weight: .semibold))
+                    .font(.hangsLabel)
+                    .fixedSize()
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.hangsCaption.weight(.bold))
                     .accessibilityHidden(true)
             }
-            .foregroundColor(Theme.Hangs.Colors.pinkText)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, Theme.Hangs.Spacing.sm)
-            .contentShape(Rectangle())
+            // Home links are blue, like the plan card's.
+            .foregroundStyle(Theme.Hangs.Colors.blue)
+            .frame(minHeight: HomePackRow.Metrics.minTapTarget)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("home.myPacks.showAll")
+    }
+}
+
+/// #200: the one-line state under the section title (loading, failed, no
+/// pack yet), as a row of the packs card at a full row's height.
+private struct SectionStatusLine: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.hangsBody)
+            .foregroundStyle(Theme.Hangs.Colors.muted)
+            .frame(maxWidth: .infinity, minHeight: HomePackRow.Metrics.rowHeight, alignment: .leading)
     }
 }
 
@@ -146,7 +238,7 @@ struct HomePacksSection: View {
     #Preview {
         NavigationStack {
             ScrollView {
-                HomePacksSection(service: MockPackOrderService(), onPlayPack: { _ in })
+                HomePacksSection(viewModel: MyPacksViewModel(service: MockPackOrderService()), onPlayPack: { _ in })
             }
             .background(Theme.Hangs.Colors.bg)
         }

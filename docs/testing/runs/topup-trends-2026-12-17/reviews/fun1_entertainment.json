@@ -1,0 +1,99 @@
+{
+ "keep": [
+  "8f6221d1-d1e4-45d9-a515-28efd061589f",
+  "87c4c32b-470d-4120-b99b-08e49f044d93",
+  "b774a126-f87b-423b-995d-afbdb0171e9c",
+  "ff989ef2-4861-43a5-a689-8f2ee89b1faa",
+  "ff7849c7-9a42-4743-affc-d84f6b06829f"
+ ],
+ "drop": [
+  {
+   "id": "577f5eff-75e2-4e2a-8f19-48efbcb01db2",
+   "why": "dup_live",
+   "note": "LIVE už má: Čo bol Mario povolaním v hre Donkey Kong z roku 1981? → tesár",
+   "pass": 1
+  },
+  {
+   "id": "af7b702b-3126-44df-8b7e-1b507d05ceea",
+   "why": "dup_live",
+   "note": "LIVE už má Kevinovu rodinu letiacu do Paríža (dokonca dvakrát)",
+   "pass": 1
+  },
+  {
+   "id": "ceeb9c27-dfe6-4891-bb3c-dedac8cb401b",
+   "why": "violence",
+   "note": "celé je postavené na smrti dievčaťa, ktoré vlk zje; navyše je to tvrdenie, nie priama otázka",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "8f6221d1-d1e4-45d9-a515-28efd061589f",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Henry_Cavill",
+   "why": "Fact is right: Cavill played Superman, while Clooney, Affleck and Pattinson all played Batman. The source_url is malformed (Wikipedia.com)."
+  },
+  {
+   "id": "b774a126-f87b-423b-995d-afbdb0171e9c",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Pat_%26_Mat",
+   "why": "The catchphrase 'A je to!' is right. The source_url uses the wrong domain (wikipedia.com). The alternative 'Je to' is too loose."
+  },
+  {
+   "id": "b774a126-f87b-423b-995d-afbdb0171e9c",
+   "field": "alternative_answers",
+   "new": [
+    "A je to"
+   ],
+   "why": "The catchphrase 'A je to!' is right. The source_url uses the wrong domain (wikipedia.com). The alternative 'Je to' is too loose."
+  },
+  {
+   "id": "ff989ef2-4861-43a5-a689-8f2ee89b1faa",
+   "field": "alternative_answers",
+   "new": [
+    "nohavičky",
+    "nohavice s vreckami",
+    "kalhotky"
+   ],
+   "why": "The first film (1957) is 'Jak krtek ke kalhotkám přišel', so trousers is correct. The alternative 'gate' is nonsense. The explanation names a crayfish cutting and a spider weaving, which I could not confirm. Sources only confirm that animals helped and that the film is about flax."
+  },
+  {
+   "id": "ff989ef2-4861-43a5-a689-8f2ee89b1faa",
+   "field": "explanation",
+   "new": "Krtko chcel nohavice s veľkými vreckami a zvieratá mu pomohli celou cestou od ľanu na poli až po hotové nohavice.",
+   "why": "The first film (1957) is 'Jak krtek ke kalhotkám přišel', so trousers is correct. The alternative 'gate' is nonsense. The explanation names a crayfish cutting and a spider weaving, which I could not confirm. Sources only confirm that animals helped and that the film is about flax."
+  },
+  {
+   "id": "ff989ef2-4861-43a5-a689-8f2ee89b1faa",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Krtek",
+   "why": "The first film (1957) is 'Jak krtek ke kalhotkám přišel', so trousers is correct. The alternative 'gate' is nonsense. The explanation names a crayfish cutting and a spider weaving, which I could not confirm. Sources only confirm that animals helped and that the film is about flax."
+  },
+  {
+   "id": "ff7849c7-9a42-4743-affc-d84f6b06829f",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Scooby-Doo_(character)",
+   "why": "Great Dane is correct. The source_url points to the wrong page (Skippy Doo). The explanation says 'vystrčená brada', but Takamoto gave Scooby a small, under-swung chin. 'dánska doga' is not a standard Slovak name for the breed."
+  },
+  {
+   "id": "ff7849c7-9a42-4743-affc-d84f6b06829f",
+   "field": "source_excerpt",
+   "new": "Takamoto consulted a Great Dane breeder about the breed's ideal traits, then did the opposite: a hump back, bowed legs, small chin.",
+   "why": "Great Dane is correct. The source_url points to the wrong page (Skippy Doo). The explanation says 'vystrčená brada', but Takamoto gave Scooby a small, under-swung chin. 'dánska doga' is not a standard Slovak name for the breed."
+  },
+  {
+   "id": "ff7849c7-9a42-4743-affc-d84f6b06829f",
+   "field": "alternative_answers",
+   "new": [
+    "doga"
+   ],
+   "why": "Great Dane is correct. The source_url points to the wrong page (Skippy Doo). The explanation says 'vystrčená brada', but Takamoto gave Scooby a small, under-swung chin. 'dánska doga' is not a standard Slovak name for the breed."
+  },
+  {
+   "id": "ff7849c7-9a42-4743-affc-d84f6b06829f",
+   "field": "explanation",
+   "new": "Výtvarník Iwao Takamoto si nechal od chovateľa vysvetliť, ako vyzerá ideálna doga, a potom nakreslil opak. Preto má Scooby krivé nohy, sklonený chrbát a malú podsadenú bradu.",
+   "why": "Great Dane is correct. The source_url points to the wrong page (Skippy Doo). The explanation says 'vystrčená brada', but Takamoto gave Scooby a small, under-swung chin. 'dánska doga' is not a standard Slovak name for the breed."
+  }
+ ]
+}

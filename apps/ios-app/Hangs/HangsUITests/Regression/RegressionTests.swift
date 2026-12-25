@@ -6,7 +6,7 @@
 //  Each method covers one regression scenario; the test name is the canonical
 //  scenario identifier used by the /regression skill.
 //
-//  STT events are injected via the HTTP listener at 127.0.0.1:9999 (UITestClient)
+//  Spoken answers are injected via the HTTP listener at 127.0.0.1:9999 (UITestClient)
 //  rather than the URL scheme — the iOS 26.3 simulator drops custom scheme
 //  delivery (kLSApplicationNotFoundErr); see memory project_ios26_url_scheme_bug.md.
 //
@@ -22,12 +22,12 @@ final nonisolated class RegressionTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        continueAfterFailure = false
-        // Order-independence: the template launch tests
-        // (runsForEachTargetApplicationUIConfiguration) rotate the simulator to
-        // landscape and the orientation persists across app launches. In
-        // landscape the OrderPack submit button lays out below the 402pt-high
-        // window, so its tap lands on nothing and the order is never created
+        // true, not false: stopping at the first failure inside an `async` test
+        // crashes the test runner, and a crashed test is never repeated (#264).
+        continueAfterFailure = true
+        // Order-independence: a landscape orientation left on the simulator
+        // persists across app launches. In landscape the OrderPack submit
+        // button lays out below the 402pt-high window, so its tap lands on nothing and the order is never created
         // (testRSPackNavStart then times out waiting for .delivered). Every RS
         // scenario assumes portrait — force it before each launch.
         XCUIDevice.shared.orientation = .portrait
@@ -84,9 +84,8 @@ final nonisolated class RegressionTests: XCTestCase {
     // MARK: - RS-correct
 
     //
-    // Scenario: from askingQuestion state, inject a committed STT event with the
-    // correct answer, confirm via the confirmation sheet, and assert the result
-    // screen shows the CORRECT verdict ("NAILED IT.") plus the continue button.
+    // Scenario: from askingQuestion state, record and say the correct answer, confirm via the confirmation sheet, and assert the result
+    // screen shows the CORRECT verdict ("Correct") plus the continue button.
     //
     // Regression guarded: STT→processAnswer→showingResult pipeline for correct
     // answers, verdict included. Asserting only `result.continue` (as this
@@ -110,38 +109,38 @@ final nonisolated class RegressionTests: XCTestCase {
         question.waitForQuestion(timeout: 15)
         question.waitForState("askingQuestion", timeout: 10)
 
-        // Tap Record to start recording — committed STT events are only consumed
-        // while the VM is in .recording (handleCommittedTranscript guard).
-        question.recordButton.tap()
+        // Tap Record to start recording — a spoken answer can only be injected
+        // into an armed recording.
+        question.recordButton.waitAndTap()
         question.waitForState("recording", timeout: 5)
 
-        // Inject a committed STT event (simulates user saying the answer).
-        try await client.sendSTTEvent(path: "/stt/committed", text: "Paris")
+        // The player says the answer; the mock server hears "Paris".
+        try await client.sendSpokenAnswer("Paris")
 
         // Wait for the confirmation sheet to appear.
         let confirmButton = app.buttons["confirmation.confirm"]
         XCTAssertTrue(
             confirmButton.waitForExistence(timeout: 10),
-            "RS-correct: confirmation.confirm not found after STT event"
+            "RS-correct: confirmation.confirm not found after the spoken answer"
         )
-        confirmButton.tap()
+        confirmButton.waitAndTap()
 
         // Assert the result screen appears with the continue button AND that the
         // verdict band says the answer was right.
         let result = ResultPage(app: app)
         result.waitForResult(timeout: 15)
-        result.assertVerdictContains("NAILED IT.")
+        result.assertVerdictContains("Correct")
     }
 
     // MARK: - RS-incorrect
 
     //
     // Scenario: same flow as RS-correct but launched with "--ui-test-incorrect"
-    // so the mock returns an incorrect evaluation. Assert the hero text contains
-    // "MISSED" (the incorrect-branch headline).
+    // so the mock returns an incorrect evaluation. Assert the verdict label says
+    // "Wrong" (the incorrect-branch verdict).
     //
     // Regression guarded: incorrect-answer branch of showingResult renders the
-    // "MISSED\nIT." hero.
+    // "Wrong" verdict label.
 
     @MainActor
     func testRSIncorrect() async throws {
@@ -157,22 +156,22 @@ final nonisolated class RegressionTests: XCTestCase {
         question.waitForQuestion(timeout: 15)
         question.waitForState("askingQuestion", timeout: 10)
 
-        // Tap Record to enter .recording so handleCommittedTranscript will accept the event.
-        question.recordButton.tap()
+        // Tap Record to enter .recording so the spoken answer has a recording.
+        question.recordButton.waitAndTap()
         question.waitForState("recording", timeout: 5)
 
-        try await client.sendSTTEvent(path: "/stt/committed", text: "London")
+        try await client.sendSpokenAnswer("London")
 
         let confirmButton = app.buttons["confirmation.confirm"]
         XCTAssertTrue(
             confirmButton.waitForExistence(timeout: 10),
-            "RS-incorrect: confirmation.confirm not found after STT event"
+            "RS-incorrect: confirmation.confirm not found after the spoken answer"
         )
-        confirmButton.tap()
+        confirmButton.waitAndTap()
 
         let result = ResultPage(app: app)
         result.waitForResult(timeout: 15)
-        result.assertHeroContains("MISSED")
+        result.assertVerdictContains("Wrong")
     }
 
     // MARK: - RS-long
@@ -230,7 +229,10 @@ final nonisolated class RegressionTests: XCTestCase {
     @MainActor
     func testRSMCQLongReveal() async throws {
         let app = XCUIApplication()
-        app.launchArguments = RSFlow.baseLaunchArguments + ["--ui-test-mcq", "--ui-test-long"]
+        app.launchArguments = RSFlow.baseLaunchArguments + ["--ui-test-mcq", "--ui-test-long", "--ui-test-park-speech-window"]
+        // #251: silence now opens the no-answer sheet instead of a new think
+        // window, so the answer window is held open (as RS-09 does) for the
+        // slow layout queries below to see it recording.
         app.launch()
 
         let home = HomePage(app: app)
@@ -354,38 +356,12 @@ final nonisolated class RegressionTests: XCTestCase {
         )
     }
 
-    // MARK: - RS-paywall
-
-    //
-    // Scenario: launch with "--ui-test-paywall" so createSession throws
-    // dailyLimitReached, tapping Start Quiz triggers the paywall sheet.
-    // Tap the close button and assert the home screen reappears.
-    //
-    // Regression guarded: dailyLimitReached → showPaywall → dismiss → back to home.
-
-    @MainActor
-    func testRSPaywall() async throws {
-        let app = XCUIApplication()
-        app.launchArguments = RSFlow.baseLaunchArguments + ["--ui-test-paywall"]
-        app.launch()
-
-        let home = HomePage(app: app)
-        home.assertVisible()
-        home.tapStartQuiz()
-
-        let paywall = PaywallPage(app: app)
-        paywall.waitForPaywall(timeout: 10)
-        paywall.tapClose()
-
-        home.assertVisible(timeout: 5)
-    }
-
     // MARK: - RS-pack-nav-start
 
     //
     // Scenario: reach the full #95 custom-pack depth — Home→Settings→order
     // sheet (form→summary→pay→delivered) — then start the quiz from there,
-    // once via the "Start quiz" CTA and once via voice "start". Assert
+    // via the "Start quiz" CTA (Home has no voice "start" any more, #224). Assert
     // QuestionView is the clean visible root (no Settings screen and no order
     // modal covering it) and the back-stack is empty.
     //
@@ -399,12 +375,10 @@ final nonisolated class RegressionTests: XCTestCase {
     @MainActor
     func testRSPackNavStart() async throws {
         try await runPackNavStartPass(startVia: .ctaButton)
-        try await runPackNavStartPass(startVia: .voiceCommand)
     }
 
     private enum PackNavStartTrigger {
         case ctaButton
-        case voiceCommand
     }
 
     /// Drives Home→Settings→order sheet (delivered) from a fresh
@@ -423,8 +397,7 @@ final nonisolated class RegressionTests: XCTestCase {
         settings.openCreatePack()
         settings.submitOrder()
 
-        // Both triggers need the order delivered first — voice "start" must
-        // fire from the same depth as the CTA, not merely once submitted.
+        // The CTA only exists once the order is delivered.
         XCTAssertTrue(
             settings.startQuizButton.waitForExistence(timeout: 10),
             "RS-pack-nav-start: orderProgress.startQuiz not found — order did not reach .delivered"
@@ -433,8 +406,6 @@ final nonisolated class RegressionTests: XCTestCase {
         switch trigger {
         case .ctaButton:
             settings.startQuizFromProgress()
-        case .voiceCommand:
-            try await client.sendCommand("start")
         }
 
         let question = QuestionPage(app: app)

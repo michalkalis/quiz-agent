@@ -46,12 +46,15 @@ from ...auth.account_service import (
     bootstrap_with_assertion,
     bootstrap_with_attestation,
     erase_account,
+    erase_anonymous,
+    linked_anon_ids,
     resolve_account,
+    resolve_anonymous,
     revoke_apple_grant,
     usage_history,
-    user_profile_fields,
 )
 from ...auth.app_attest import AppAttestService
+from ...auth.data_export import export_trail
 from ...auth.apple import AppleIdentityVerifier, AppleVerificationError
 from ...auth.apple_oauth import AppleOAuthClient, AppleOAuthError
 from ...auth.apple_secrets import AppleTokenCipher
@@ -61,9 +64,14 @@ from ...auth.refresh import RefreshError, RefreshTokenStore
 from ...auth.tokens import TokenError, TokenService
 from ...config import get_settings
 from ...rate_limit import fly_client_ip, limiter
+from ...voice.sample_erasure import (
+    VoiceSampleErasureFailed,
+    erase_stt_shadow_pairs,
+    erase_voice_samples,
+)
+from ...voice.sample_storage import VoiceSampleStorage, get_voice_sample_storage
 from ...usage.account_merge import (
     merge_anonymous_identity,
-    precheck_merge_conflict,
     upsert_apple_user,
 )
 
@@ -181,17 +189,11 @@ async def refresh(
 
     access_token = token_service.create_access_token(result.anon_id)
 
-    # #78: round-trip a signed-in user's stored full_name/email on every refresh
-    # too — see user_profile_fields for the why.
-    full_name, email = await user_profile_fields(sessionmaker, result.anon_id)
-
     return AuthTokenResponse(
         access_token=access_token,
         refresh_token=result.refresh.raw_token,
         expires_in=token_service.access_ttl_seconds,
         anon_id=result.anon_id,
-        full_name=full_name,
-        email=email,
     )
 
 
@@ -265,27 +267,20 @@ async def apple_sign_in(
     # there is simply nothing to merge.
     anon_id = _anon_subject_for_merge(request, token_service)
 
-    # 2) Pre-check the merge conflict BEFORE the code exchange (#91 item 5): the
-    #    409 below in merge_anonymous_identity is deterministic — no retry can
-    #    ever succeed — so raising it only after the exchange burns a single-use
-    #    Apple code per attempt for a guaranteed failure. Everything the check
-    #    needs (anon row + apple_sub) is already available here.
-    if anon_id is not None:
-        async with sessionmaker() as session:
-            await precheck_merge_conflict(session, anon_id, apple_sub)
-
-    # 3) Exchange the authorization code immediately — Apple voids it after ~5 min
+    # 2) Exchange the authorization code immediately — Apple voids it after ~5 min
     #    (F10). Capture Apple's refresh token (it is not always present).
+    # The verified `aud` names the app this sign-in came from (#234: App Store
+    # app or beta app); Apple binds the code and its refresh token to it.
+    client_id = claims.get("aud")
     try:
         exchange = await oauth_client.exchange_authorization_code(
-            body.authorization_code
+            body.authorization_code, client_id=client_id
         )
     except AppleOAuthError:
         raise HTTPException(status_code=502, detail="Apple token exchange failed")
 
-    # email: trust the verified id_token claim over the client-supplied body.
-    email = claims.get("email") or (body.user.email if body.user else None)
-    full_name = body.user.name if body.user else None
+    # Data minimisation (founder 2026-10-07): the id_token email claim and any
+    # client-supplied body.user name/email are deliberately dropped — never stored.
     encrypted = (
         cipher.encrypt(exchange.refresh_token) if exchange.refresh_token else None
     )
@@ -294,9 +289,8 @@ async def apple_sign_in(
         user = await upsert_apple_user(
             session,
             apple_sub=apple_sub,
-            email=email,
-            full_name=full_name,
             encrypted_refresh=encrypted,
+            refresh_client_id=client_id,
         )
         user_id = str(user.id)
         if anon_id is not None and anon_id != user_id:
@@ -311,11 +305,6 @@ async def apple_sign_in(
         refresh_token=issued.raw_token,
         expires_in=token_service.access_ttl_seconds,
         anon_id=user_id,  # subject is now users.id (field name is legacy)
-        # #78: read from the persisted user row, not the local full_name/email
-        # request variables — a re-sign-in's body carries no name (Apple only
-        # sends it once), but the row still holds it from the first sign-in.
-        full_name=user.full_name,
-        email=user.email,
     )
 
 
@@ -349,9 +338,11 @@ async def delete_account(
     sessionmaker=Depends(get_auth_sessionmaker),
     oauth_client: Optional[AppleOAuthClient] = Depends(get_apple_oauth_client),
     cipher: Optional[AppleTokenCipher] = Depends(get_apple_token_cipher),
+    voice_storage: VoiceSampleStorage = Depends(get_voice_sample_storage),
 ) -> Response:
     """Delete the caller's account and all its data (GDPR Art. 17), then sever the
-    Apple grant.
+    Apple grant. An anonymous caller (no account yet) gets its own data erased
+    instead (``erase_anonymous``) — the app offers "Delete my data" before sign-in.
 
     The local erasure is one transaction (see ``erase_account``). F4: the Apple
     revoke runs *after* the local delete commits and is best-effort — a missing
@@ -360,14 +351,49 @@ async def delete_account(
     if sessionmaker is None:
         raise HTTPException(status_code=503, detail="Auth unavailable")
 
+    user_id: Optional[str] = None
+    encrypted: Optional[bytes] = None
+    refresh_client_id: Optional[str] = None
     async with sessionmaker() as session:
-        user = await resolve_account(subject, session)
-        user_id = str(user.id)
-        encrypted = user.apple_refresh_token_encrypted
-        await erase_account(session, user)
+        anon = await resolve_anonymous(subject, session)
+        anon_id = anon.anon_id if anon is not None else None
+        if anon_id is not None:
+            await erase_anonymous(session, anon_id)
+            erased_ids = [anon_id]
+        else:
+            user = await resolve_account(subject, session)
+            user_id = str(user.id)
+            encrypted = user.apple_refresh_token_encrypted
+            refresh_client_id = user.apple_refresh_token_client_id
+            erased_ids = await erase_account(session, user)
+        # #197: car answer recordings live in R2 as well — same before-commit
+        # rule as the ratings store below (see ``erase_voice_samples``).
+        try:
+            await erase_voice_samples(session, erased_ids, voice_storage)
+        except VoiceSampleErasureFailed:
+            raise HTTPException(
+                status_code=503,
+                detail="Could not delete your voice recordings, please try again",
+            )
+        await erase_stt_shadow_pairs(session, erased_ids)
+        # Sessions + ratings live in this same Postgres (#207.20): unlink them
+        # inside this transaction, so the erasure commits all or nothing.
+        session_manager = getattr(request.app.state, "session_manager", None)
+        if session_manager is not None:
+            for subject_id in erased_ids:
+                await session_manager.forget_user(subject_id, db=session)
+        rooms = getattr(request.app.state, "rooms", None)
+        if rooms is not None:
+            for subject_id in erased_ids:
+                await rooms.store.forget_host(subject_id, db=session)
         await session.commit()
 
-    await revoke_apple_grant(oauth_client, cipher, encrypted, user_id)
+    if user_id is None:
+        logger.info("Anonymous identity %s erased (GDPR erasure).", anon_id)
+        return Response(status_code=204)
+    await revoke_apple_grant(
+        oauth_client, cipher, encrypted, user_id, client_id=refresh_client_id
+    )
     logger.info("Account %s deleted (GDPR erasure).", user_id)
     return Response(status_code=204)
 
@@ -379,25 +405,39 @@ async def export_account(
     subject: AuthSubject = Depends(require_auth_or_grace),
     sessionmaker=Depends(get_auth_sessionmaker),
 ) -> AccountExportResponse:
-    """Return the caller's account data as JSON (GDPR Art. 20 portability).
+    """Return the caller's account data as JSON (GDPR Art. 15/20).
 
-    Profile + full per-day usage history + derived premium. Never includes the
+    Profile + full per-day usage history + derived premium, plus feedback,
+    analytics events and custom pack orders (``export_trail``) under every id the
+    person used: the account and its linked anonymous ids. Never includes the
     encrypted Apple refresh token or any other secret (the response model has no
-    field for one)."""
+    field for one), nor attachment bytes. An anonymous caller (the app offers
+    "Export my data" before sign-in) gets its own identity's data, with
+    ``apple_sub`` null."""
     if sessionmaker is None:
         raise HTTPException(status_code=503, detail="Auth unavailable")
 
     async with sessionmaker() as session:
-        user = await resolve_account(subject, session)
-        rows = await usage_history(session, str(user.id))
+        anon = await resolve_anonymous(subject, session)
+        if anon is not None:
+            apple_sub, created_at = None, anon.created_at
+            rows = await usage_history(session, anon.anon_id)
+            subject_ids = [anon.anon_id]
+        else:
+            user = await resolve_account(subject, session)
+            apple_sub, created_at = user.apple_sub, user.created_at
+            rows = await usage_history(session, str(user.id))
+            subject_ids = [
+                str(user.id),
+                *await linked_anon_ids(session, str(user.id)),
+            ]
+        trail = await export_trail(session, subject_ids)
 
     today = datetime.now(timezone.utc).date()
     is_premium = any(row.is_premium for row in rows if row.usage_date == today)
     return AccountExportResponse(
-        apple_sub=user.apple_sub,
-        email=user.email,
-        full_name=user.full_name,
-        created_at=user.created_at,
+        apple_sub=apple_sub,
+        created_at=created_at,
         is_premium=is_premium,
         usage=[
             AccountUsageRecord(
@@ -407,4 +447,5 @@ async def export_account(
             )
             for row in rows
         ],
+        **trail,
     )

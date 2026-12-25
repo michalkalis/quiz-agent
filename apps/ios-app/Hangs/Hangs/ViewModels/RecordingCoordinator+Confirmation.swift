@@ -22,12 +22,6 @@ enum ConfirmTrigger: Equatable, Sendable {
 extension RecordingCoordinator {
     /// Confirm the transcribed answer and proceed to show result
     func confirmAnswer(trigger: ConfirmTrigger = .user) async {
-        // #185 5.1: a new spoken answer is still being transcribed — there is
-        // nothing on the sheet to confirm yet (a spoken "potvrď" can land here).
-        guard spokenReplacement == nil else {
-            attemptLedger.record(.command, "confirm.ignoredWhileTranscribing")
-            return
-        }
         if case let .autoConfirm(owner) = trigger {
             // #186 step 1: a countdown armed for an earlier attempt never fires.
             guard attemptLedger.owns(owner, "autoConfirm.fire") else { return }
@@ -49,8 +43,8 @@ extension RecordingCoordinator {
         }
         let owner = confirmationOwner ?? attemptLedger.current
         cancelAnswerReadBack()
+        cancelRetryPrompt() // #243.4: Next tapped over the no-answer sheet's offer
         cancelAutoConfirm()
-        stopSheetCapture() // #185 5.1: the sheet stops listening for a new answer
         clearPause()
         // #100.2 / #79: the sheet flag is this call's single-flight token. A
         // stray or concurrent second confirm finds it already down, and must not
@@ -105,7 +99,7 @@ extension RecordingCoordinator {
             return
         }
 
-        // Streaming STT path: submit the transcribed text via /sessions/{id}/input
+        // No graded upload to reuse (edited, or a typed sheet): submit the text via /sessions/{id}/input
         // An edited transcript is the driver's typing, not a spoken answer.
         await resubmitAnswer(answer, silent, !silent)
     }
@@ -170,6 +164,9 @@ extension RecordingCoordinator {
         // #186 step 1: the rejected recording's attempt ends here — its upload,
         // read-back or late 400 can no longer land on the re-record.
         let owner = attemptLedger.begin("rerecord")
+        // #204.2: the transcript on the sheet is what the driver just rejected
+        // (the recognizer's, not an edit typed over it).
+        rememberRejectedTranscript(preEditTranscript ?? transcribedAnswer)
         cancelAnswerReadBack()
         cancelAutoConfirm()
         clearPause()
@@ -187,7 +184,6 @@ extension RecordingCoordinator {
         transcriptWasEdited = false
         preEditTranscript = nil
         setIsRerecording(true)
-        cancelAnswerTimer()
         cancelThinkingTime()
         transition(to: .askingQuestion) // Transient bridge state before recording starts
         setErrorMessage(nil)
@@ -204,15 +200,13 @@ extension RecordingCoordinator {
         guard !attemptLedger.refuseAfterAnswerSent("cancelProcessing.afterAnswerSent") else { return }
         // #186 step 1: whatever the cancelled attempt still has in flight is void.
         attemptLedger.begin("cancelProcessing")
+        rememberRejectedTranscript(preEditTranscript ?? transcribedAnswer) // #204.2
         cancelAnswerReadBack()
         cancelAutoConfirm()
         clearPause()
         taskBag.cancel(.voiceSubmission)
-        taskBag.cancel(.sttCommitWatchdog)
-        cancelAnswerTimer()
         cancelAutoStopRecordingTimer()
         cancelSilenceDetection()
-        cleanupStreamingSTT()
         abandonAnswerCapture()
         setIsAutoRecording(false)
         speechDetectedDuringAutoRecord = false
@@ -223,7 +217,6 @@ extension RecordingCoordinator {
         transcriptWasEdited = false
         preEditTranscript = nil
         transcribedAnswer = ""
-        liveTranscript = ""
         transition(to: .askingQuestion)
         setErrorMessage(nil)
 

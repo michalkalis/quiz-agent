@@ -50,6 +50,7 @@ from typing import Optional
 
 from langchain_core.messages import HumanMessage
 
+from app import audience as order_audience
 from app import feature_flags
 from quiz_shared.llm import factory as llm_factory
 
@@ -68,6 +69,10 @@ _ANSWER_TAIL_MARKERS = (
     " namely ",
     " i.e.",
     " which means ",
+    # #192: Slovak / Czech "because".
+    " pretože ",
+    " lebo ",
+    " protože ",
 )
 
 # Bound on concurrent judge calls per score_batch (dimensions × judges ×
@@ -253,7 +258,9 @@ SCORING_DIMENSIONS: dict[str, dict[str, str]] = {
             "- 1-3 anchor: single-fact lookups with no reveal behind them — "
             '"Which element is named after the creator of the periodic '
             'table?" (Mendelevium). Naming a thing from its best-known '
-            "attribute surprises no one."
+            "attribute surprises no one.\n"
+            "Judge the fact behind the question, not how the stem is dressed "
+            "up: a short, direct stem loses nothing here."
         ),
     },
     "tellability": {
@@ -280,6 +287,9 @@ SCORING_DIMENSIONS: dict[str, dict[str, str]] = {
     "clever_framing": {
         "title": "Clever Framing",
         "rubric": (
+            "A short, direct one-sentence stem is the house style, not a "
+            "defect by itself; a story, list of dates or second fact in front "
+            "of the actual question is padding and caps this dimension at 5.\n"
             'Avoids boring "What is..." recall AND avoids these craft defects '
             "(each caps this dimension at 3):\n"
             "- Stem answer-leak: a word in the stem gives the answer away or "
@@ -412,6 +422,16 @@ def _gate_v2_prompt(
         dim_count=dim_count,
         dim_count_upper=dim_count.upper(),
     )
+
+
+def _with_audience(prompt: str, audience: str | None) -> str:
+    """#236: a child-band prompt gains the band's judge lens after its opening
+    paragraph (which describes the adult player the lens replaces). Every
+    other prompt is returned as is: adult scoring stays byte-identical."""
+    if not order_audience.is_child(audience):
+        return prompt
+    head, rest = prompt.split("\n\n", 1)
+    return f"{head}\n\n{order_audience.judge_lens(audience)}\n\n{rest}"
 
 
 def _response_text(response) -> str:
@@ -725,8 +745,12 @@ class MultiModelScorer:
         topic: str = "General",
         possible_answers: Optional[dict] = None,
         semaphore: Optional[asyncio.Semaphore] = None,
+        audience: str | None = None,
     ) -> list[dict]:
         """Score a single question with all judges, one dimension per call.
+
+        ``audience`` (#236): a child band re-aims every judge prompt at that
+        band (`_with_audience`); None / "adults" leaves them untouched.
 
         Returns list of {model_name, scores, overall_score, reasoning}. Every
         entry's ``scores`` dict carries ``answer_brevity`` (always) and
@@ -761,9 +785,12 @@ class MultiModelScorer:
                 else [GATE_V2_DIMENSION_KEYS]
             )
             cluster_prompts = [
-                _gate_v2_prompt(
-                    question, options_block, answer_text, difficulty, topic,
-                    dim_keys,
+                _with_audience(
+                    _gate_v2_prompt(
+                        question, options_block, answer_text, difficulty, topic,
+                        dim_keys,
+                    ),
+                    audience,
                 )
                 for dim_keys in clusters
             ]
@@ -792,14 +819,17 @@ class MultiModelScorer:
         else:
             dim_items = list(SCORING_DIMENSIONS.items())
             prompts = {
-                dim_key: _CONTEXT_HEADER.format(
-                    question=question,
-                    options_block=options_block,
-                    answer=answer_text,
-                    difficulty=difficulty,
-                    topic=topic,
-                    dim_title=spec["title"],
-                    dim_rubric=spec["rubric"],
+                dim_key: _with_audience(
+                    _CONTEXT_HEADER.format(
+                        question=question,
+                        options_block=options_block,
+                        answer=answer_text,
+                        difficulty=difficulty,
+                        topic=topic,
+                        dim_title=spec["title"],
+                        dim_rubric=spec["rubric"],
+                    ),
+                    audience,
                 )
                 for dim_key, spec in dim_items
             }
@@ -868,12 +898,15 @@ class MultiModelScorer:
         self,
         questions: list[dict],
         sql_client=None,
+        audience: str | None = None,
     ) -> list[dict]:
         """Score a batch of questions with all judges, concurrently.
 
         Args:
             questions: List of {id, question, correct_answer, difficulty, topic}
             sql_client: Optional SQLClient to persist scores
+            audience: #236 — the order's audience; a child band is judged
+                for that band (see `score_question`)
 
         Returns:
             List of {id, model_scores: [{model_name, scores, overall_score}]}
@@ -888,6 +921,7 @@ class MultiModelScorer:
                 topic=q.get("topic", "General"),
                 possible_answers=q.get("possible_answers"),
                 semaphore=semaphore,
+                audience=audience,
             )
             return {"id": q.get("id", "unknown"), "model_scores": scores}
 

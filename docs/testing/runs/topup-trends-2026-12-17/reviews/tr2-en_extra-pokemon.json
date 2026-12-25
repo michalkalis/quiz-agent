@@ -1,0 +1,156 @@
+{
+ "keep": [
+  "68de2838-cb68-4f34-a672-02448fa56846",
+  "f1503917-4968-4190-bf33-aa05de188a9a",
+  "b2d54152-6ca5-40d4-95bd-b4f64ebdb587",
+  "84b40329-8283-41be-8b21-278d4204cf99",
+  "e6677921-7da7-477a-a57b-9571815be79f",
+  "1eb02922-a565-42e0-a2d5-91b2e0c57c8a",
+  "dbf92ae3-d240-49a8-9a28-3f8c96b24cd0",
+  "033c512d-de57-4a5e-90bd-3caa0a04764b",
+  "e2375637-7bd3-498a-a567-bad3cb39e9c0",
+  "497d6505-8e60-4f79-92c8-1f517163924f",
+  "1029ffe8-3c6f-45a0-aabe-7fd350324e55",
+  "c9a01931-f4e0-40ae-916d-5d067e0ea65f",
+  "f3c0faa0-ca5a-4364-81fe-9ce2fbbfe460",
+  "1498b53b-7f02-4144-819d-acdfe753168b",
+  "53ae4141-579a-4bc8-a5b2-251a309d9bf2",
+  "b3b065c6-d4bd-4feb-837d-e458a5acc521",
+  "6dc79154-3eda-4c8f-af94-7e7e9e22a1e8",
+  "ec5ec752-53b0-4832-86c5-3d99170afd70",
+  "37cf3be6-4b82-4f9c-b273-bf76d76c5b6e",
+  "d5bf6914-5088-4009-ab27-c3da0d3f5c6c",
+  "56e6a354-ae7a-4005-a91f-641c2da4aa37",
+  "036eed4c-3822-4f8f-8fbc-b92e98e788e5",
+  "ed3e2dfc-f6fb-4c61-8f70-726bb20d963d",
+  "45950d91-1ae4-415a-a693-ad446ea51a7f",
+  "0e2c3b80-a85d-4e3d-9635-326f50f8d238",
+  "9d92f3aa-c30a-4fe6-b9d7-8ce186e54829",
+  "c5d6e391-0295-48f4-8b12-b21295a45f87",
+  "c1d869d9-1ed1-4eb7-b201-9dd21c84d2e5",
+  "5b79473c-6109-4dba-a15a-af3b0eb30983",
+  "24d5a753-1502-42b0-b82a-43e95ae3d6ea",
+  "3f9f226a-0677-4540-8555-5aae687ae17c",
+  "754c6ef2-7758-45f8-b6e3-c324cdadf12d",
+  "af13d8e5-1d5e-4797-8939-f3cc970b103f",
+  "5c3b813d-edae-46ab-9119-53e313b63c70",
+  "e6632c57-cd5d-4920-8fe4-707e5a71e63d",
+  "10d6f531-839c-421e-a2bd-8bc922ce764a",
+  "8d7be63c-f2c6-4337-9892-172542df9480",
+  "9784aa3a-9c6d-4205-8a65-b289697b4dc6",
+  "cbe2757f-41ea-473d-b306-0ff4b37a3774",
+  "915e93c0-457c-4749-ab18-f1b915627692"
+ ],
+ "drop": [
+  {
+   "id": "7500645f-dbf0-4703-886a-34d463cee6ce",
+   "why": "dup_set",
+   "note": "Same fact as d5bf6914; kept the open-answer version",
+   "pass": 1
+  },
+  {
+   "id": "8afa0490-3187-4a0b-ac77-36b8b9615455",
+   "why": "dup_set",
+   "note": "Identical to a kept row",
+   "pass": 1
+  },
+  {
+   "id": "b6c247c1-a47e-4594-b2a7-2d5bc7cacf8e",
+   "why": "dup_set",
+   "note": "Kept row already covers Jigglypuff drawing on faces",
+   "pass": 1
+  },
+  {
+   "id": "5fc2ae53-c707-40ef-8ab6-29e3a436f6c7",
+   "why": "dup_set",
+   "note": "Kept: Magikarp's Splash",
+   "pass": 1
+  },
+  {
+   "id": "94dc5401-97ed-47b2-b771-dece45f1e4ca",
+   "why": "violence",
+   "note": "Suicide legend",
+   "pass": 1
+  },
+  {
+   "id": "bc07abfb-576f-4a88-963a-8a24a18b11c6",
+   "why": "dup_set",
+   "note": "Identical to kept Prism Tower row",
+   "pass": 1
+  },
+  {
+   "id": "a949a565-2498-43ed-84e8-f37e6c414ad9",
+   "why": "spoiler",
+   "note": "Reveals Giovanni's secret identity and the game's ending",
+   "pass": 1
+  },
+  {
+   "id": "6054ed3f-9b98-4c30-a355-2006db524cd0",
+   "why": "dup_set",
+   "note": "Same as kept Meowth row",
+   "pass": 1
+  },
+  {
+   "id": "354155cb-b7b8-44e0-9d17-84a17f344c45",
+   "why": "spoiler",
+   "note": "Explanation reveals Ghetsis as the real leader (twist)",
+   "pass": 1
+  },
+  {
+   "id": "f4ff29bd-fe6e-4953-9c6f-481a32652e43",
+   "why": "fact_doubt",
+   "note": "Purchase was July 2021, not 2022",
+   "pass": 1
+  },
+  {
+   "id": "1818b006-da54-4437-bccd-1f14066f6be0",
+   "why": "dup_live",
+   "note": "Clefairy mascot question already live",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "dbf92ae3-d240-49a8-9a28-3f8c96b24cd0",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Articuno,_Zapdos,_and_Moltres",
+   "why": "The fact is right: Moltres ends in 'tres', and the Pokédex numbers 144, 145 and 146 are correct. The source_url is an IPFS mirror, so it is better replaced with the canonical Wikipedia page."
+  },
+  {
+   "id": "53ae4141-579a-4bc8-a5b2-251a309d9bf2",
+   "field": "source_excerpt",
+   "new": "A party is a group of up to six Pokémon that a Trainer carries with them.",
+   "why": "The answer of six is right, and Bulbapedia's Party page says a party is up to six Pokémon, with extras sent to the PC. The source_excerpt is about Eggs and doesn't support the answer, so I replaced it."
+  },
+  {
+   "id": "b3b065c6-d4bd-4feb-837d-e458a5acc521",
+   "field": "source_url",
+   "new": "https://bulbapedia.bulbagarden.net/wiki/Move",
+   "why": "The answer of four is right and well established. The source is a Legends: Z-A battle page with a doubtful excerpt, so I pointed it at the general Move page. I couldn't fetch either page (403)."
+  },
+  {
+   "id": "b3b065c6-d4bd-4feb-837d-e458a5acc521",
+   "field": "source_excerpt",
+   "new": "A Pokémon can know up to four moves at a time.",
+   "why": "The answer of four is right and well established. The source is a Legends: Z-A battle page with a doubtful excerpt, so I pointed it at the general Move page. I couldn't fetch either page (403)."
+  },
+  {
+   "id": "56e6a354-ae7a-4005-a91f-641c2da4aa37",
+   "field": "explanation",
+   "new": "Celebi's official Pokédex title is the Time Travel Pokémon. In the fourth movie, Pokémon 4Ever, it brings a boy from forty years in the past to Ash's time.",
+   "why": "Time travel is correct. The explanation is ambiguous about the movie: in Pokémon 4Ever, Celebi brings Sam from 40 years in the past to the present, and I corrected the wording. The movie is from 2001, so it isn't a spoiler concern."
+  },
+  {
+   "id": "ed3e2dfc-f6fb-4c61-8f70-726bb20d963d",
+   "field": "alternative_answers",
+   "new": [],
+   "why": "Typhlosion is correct, and Hisuian Typhlosion is Fire/Ghost. The alternative_answers list only repeats the correct answer, so I removed the duplicate."
+  },
+  {
+   "id": "e6632c57-cd5d-4920-8fe4-707e5a71e63d",
+   "field": "explanation",
+   "new": "Swampert is Water and Ground, so Electric does nothing to it. Grass beats both of its types, so Grass attacks deal four times the damage.",
+   "why": "The answer Grass is correct, because Water/Ground has a single 4x weakness to Grass. The explanation is wrong that Fire barely hurts it: Fire is resisted by Water but super effective against Ground, so it is neutral."
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "keep": [
+  "86e0538b-cf12-4863-9afe-f478f47d4fd0",
+  "2a8203b5-62d5-412f-afcd-078be91d5e74",
+  "d74f47c0-8b6d-4401-a392-8d9049919316",
+  "d1e760cf-841a-4b21-8ddb-032038192377",
+  "e9332be8-b639-47d0-a48d-7ad37f73929e",
+  "3fa02a00-3834-40e1-a838-51a3e72d95d3",
+  "96733df6-ca68-403c-a1f7-b263aacdae3e",
+  "4096ef88-5e9a-4019-9693-1d9728d7e3e5",
+  "26d1ccb4-2ccf-4874-a608-8b21cd50e758",
+  "508c3540-65ba-4b84-9645-9c1ca238b38a",
+  "d050c721-0e37-44d2-938d-8a8bf6b793c7"
+ ],
+ "drop": [
+  {
+   "id": "af71494e-fa7c-4d03-91ad-6b2077d18b30",
+   "why": "dup_live",
+   "note": "LIVE: На якій вулиці Лондона жив Шерлок Холмс? Бейкер-стріт",
+   "pass": 1
+  },
+  {
+   "id": "a6acb228-4e4b-4658-898a-04970cb35000",
+   "why": "dup_live",
+   "note": "LIVE: Яка квітка росла на планеті Маленького принца? Троянда",
+   "pass": 1
+  },
+  {
+   "id": "01d9f41a-35d0-4317-ba53-bfb1ff7d8315",
+   "why": "tone",
+   "note": "too easy; the options give the answer away",
+   "pass": 1
+  },
+  {
+   "id": "3568043a-8054-4600-bf3b-fe86c55d70d5",
+   "why": "dup_live",
+   "note": "LIVE: шашка в останньому ряду -> Дамка",
+   "pass": 1
+  },
+  {
+   "id": "cadffe76-601c-454a-97c9-89f68f8e8a2e",
+   "why": "tone",
+   "note": "cliché everyone knows, and the explanation moralises (\"Казка вчить...\")",
+   "pass": 1
+  },
+  {
+   "id": "d3438af3-f205-4921-bfd7-ef7594eb55a7",
+   "why": "dup_live",
+   "note": "LIVE Рукавичка question (Дідів собачка) already covers the grandfather and the dog; the explanation repeats it",
+   "pass": 1
+  },
+  {
+   "id": "364f20a3-95cb-469b-8e2b-8f6265d4c96a",
+   "why": "dup_live",
+   "note": "LIVE question about the turning chairs and the Dutch format of Голос країни",
+   "pass": 1
+  },
+  {
+   "id": "d00f6402-94ce-44d9-aac1-90528525d720",
+   "why": "dup_live",
+   "note": "LIVE: Central Perk",
+   "pass": 1
+  },
+  {
+   "id": "c53b6f88-622c-46b8-970e-878ae5823ba4",
+   "why": "dup_live",
+   "note": "LIVE: Друзі not filmed in NYC; explanation repeats it, and the 'never a Central Perk in NYC' claim ignores the 2014 pop-up",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "96733df6-ca68-403c-a1f7-b263aacdae3e",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Instagram",
+   "why": "Факт правильний (логотип Instagram камера, перша іконка у стилі Polaroid), але сторінка Meta з правилами бренду цього не підтверджує. Потрібне краще джерело."
+  },
+  {
+   "id": "508c3540-65ba-4b84-9645-9c1ca238b38a",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Minions_(franchise)",
+   "why": "Факт про банани та Пʼєра Коффена вірний, але джерело (стаття про банани Dole) слабке для цього твердження. Замінити на Вікіпедію про Посіпак."
+  }
+ ]
+}

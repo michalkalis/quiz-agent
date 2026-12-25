@@ -1,0 +1,282 @@
+{
+ "keep": [
+  "c95d8f77-9a9a-4aae-b39c-495bdf7a56d3",
+  "bc133244-915a-40f8-8b19-53e759547837",
+  "c5ec88c2-117a-4e39-b881-95ef2a3b4518",
+  "973d7516-4f15-4f49-91b7-2253d7fcf6d4",
+  "379d55ba-07c0-475b-9dcf-8b7cdc5cda4b",
+  "692c5bb7-0daa-4735-8e8b-e9f4bee23e8c",
+  "f4a62832-d6ad-40e7-8708-36f9005a739d",
+  "c7758a7c-b5c9-44a2-9229-4d739f3e41d9",
+  "212d99f6-eb65-46b5-90d3-754cfbc5f2ff",
+  "029d8203-8310-40cb-8b9a-eebabd787403",
+  "a742fdd1-f403-4c12-a804-2491708fd69c",
+  "082278d8-d8d2-448f-a2bc-5274cd058bbc",
+  "0df6a61d-c47c-4ac3-9cc9-b0b17db92e1f",
+  "690d9086-92b1-4607-b9c4-8e669cea242e",
+  "477646e4-6f46-4dec-826b-907272119e22",
+  "9f8f0567-00a0-4bf3-9274-eb0a446853bd",
+  "cfb6bb3b-c61d-4ee6-ba4f-0d55e302a41d",
+  "def19074-12b3-4933-b5f5-2a37dcf63b32",
+  "82dda551-1130-48b1-8f54-da030dd09a7c",
+  "7abad44d-0763-4f1e-af97-04b065ac1e94",
+  "3404261a-5557-4f25-ac74-82aeea3fd1ff",
+  "e75ec36b-ca0f-476e-abe0-e46b27b32d94",
+  "2a34f369-b3a0-480b-bfc6-e94658fd86ae",
+  "020bb46c-be9f-42c3-ad25-c384a8c51234",
+  "a0b3536b-e9f4-45be-85d9-d43cb0a1abda",
+  "2c5ba0f1-f73d-47e6-bd69-d2a61014c0c1",
+  "d1961b4c-2fbd-46f2-82a4-eb7f0c4f40d6",
+  "3bf8b12e-955b-429c-97fd-b161eb846f8e",
+  "fb45f8bd-b75a-42a3-94de-488c2641174c",
+  "b381838b-4b40-4161-9213-dabf531118bb",
+  "ef63d5d0-1eee-406f-9ba4-7f6b48dda4c6",
+  "f8ac8bea-7138-4bc8-a9ae-547b1cbfebfa",
+  "80c78293-9d39-4f5c-9b54-185ad75de0ee",
+  "37202124-e060-4c56-a78d-1c6cb5af10fe",
+  "dbf61ecd-708d-4063-a432-9c30548e6733",
+  "e15be550-0c81-4b69-ab8d-d9870231a428",
+  "e3b74a59-339c-400f-b06a-2a5cd8534ada",
+  "4f35221b-1dcf-4e07-a065-ea15da02cc30",
+  "5bec15e9-e115-4b4f-b281-48ad76060eae",
+  "8a4be5e8-e834-41f9-b59d-60d96e151cba",
+  "19a6a1db-15b5-4899-9918-7de9528defdd",
+  "ef34ebb5-d1e7-4c6b-8ece-e905cf91c9e4",
+  "3c503daa-5a9a-4358-accc-76438d57472f",
+  "3632ee64-1aa9-412b-acd4-2a998ab0ff51",
+  "eccdfdb4-e44e-410a-9987-f8e884060fc3",
+  "4b2e2ec4-cc56-4e7b-a857-a82377b72bfa",
+  "bca88b36-6fab-42b8-8c8c-252aa82db9b4",
+  "9cbd1fff-6b0c-43b3-8719-c91881c365e3",
+  "adae8bef-2a4d-45a6-a30f-d014a9b760f6",
+  "ba349a1a-1031-48cd-97ae-16057972b828",
+  "1d7fa378-f386-4b4b-adb6-eb16f8211823",
+  "6b60a4eb-d73a-46d6-9768-ced1d8d44483",
+  "53c71e5e-d1f4-44ef-aa38-dcb46ef8e1d0",
+  "e609e56d-12f5-4aa9-8944-0d424e501e80",
+  "3021137b-c0f5-4653-a93a-60a1a040c211",
+  "cf9b8b7d-5377-40c7-9f9b-9a2e66244d4d",
+  "bda852e7-0cfe-4793-be9b-931d3cfb7654",
+  "5ee21c75-2c72-4c4e-bf56-584399981454",
+  "c3e4f11a-5d2a-4c77-b36e-ee2298a4316c",
+  "3d76d88f-38bb-4a24-995b-f430ed047194",
+  "08fdcc0a-f712-441e-b7d7-f3d949a9c028",
+  "ba7ced23-1d6d-462b-8d8d-04287794d8d3",
+  "432eb047-7243-44b0-b181-08e931b4c4cd",
+  "367c192b-221c-42bc-ac20-13ac22c92304",
+  "8771d244-d556-438f-a6d5-be0d66944804",
+  "094769b6-a357-4e97-908e-91120f7aa440",
+  "a2dc91f2-2116-4335-9fd8-4b0c2a906d76",
+  "3b2c735a-123c-4efa-8884-5507e5c05000",
+  "18ddbba9-0d7c-4a14-997c-d2de9b0288e9",
+  "ce30def0-279f-4558-bcb5-3bd907126c07",
+  "150ae9d1-d2c6-4dc1-8da6-13594b443d4b",
+  "65ace073-21ef-442d-b228-03f5e900eba1",
+  "597eee4a-4523-4f2d-a3c0-1d15f742fadf",
+  "d3ca5dfb-880c-4e61-a874-9b7c88e2ff6d",
+  "2dbde266-e7bb-4071-88bc-62e3ad1f08d9",
+  "50de628d-312b-4c0b-9ab0-5a90cd5c25a0",
+  "6deaefb2-b881-4eff-aa2b-d5e521ef7c44",
+  "ecc1f6ff-1aee-44f4-963a-6cdc0cfe11d5",
+  "6e9d332e-670c-49b3-ad25-44d1206677c2"
+ ],
+ "drop": [
+  {
+   "id": "e60d7a76-a76a-4fe1-9306-65c5ba85978e",
+   "why": "tone",
+   "note": "cliche, trident of sea god is common knowledge",
+   "pass": 1
+  },
+  {
+   "id": "632215d7-3a21-46a1-9258-1f4d290293e3",
+   "why": "dup_set",
+   "note": "same fact as 37202124; two-name answer harder by voice",
+   "pass": 1
+  },
+  {
+   "id": "4157a21e-029f-41fa-bbb0-149db34bbb95",
+   "why": "dup_set",
+   "note": "same Hermès fact as cfb6bb3b; long options",
+   "pass": 1
+  },
+  {
+   "id": "d89838fa-2536-4720-888e-eaf6d0bb6359",
+   "why": "dup_live",
+   "note": "Versace Medusa already live",
+   "pass": 1
+  },
+  {
+   "id": "e07194a5-da55-4981-ace5-2d298e813600",
+   "why": "tone",
+   "note": "too obvious, Pegasus is the only famous winged horse",
+   "pass": 1
+  },
+  {
+   "id": "2d0cc0c8-341e-48ef-bdaf-2091365d7b77",
+   "why": "dup_set",
+   "note": "Mentor, keep 082278d8",
+   "pass": 1
+  },
+  {
+   "id": "521b830f-e825-418e-b4ca-45e79e037d69",
+   "why": "dup_set",
+   "note": "Penelope shroud, keep 5ee21c75",
+   "pass": 1
+  },
+  {
+   "id": "808abe79-7095-496a-a4a8-cdbeb0e90886",
+   "why": "dup_set",
+   "note": "answer given away by def19074 (same contest)",
+   "pass": 1
+  },
+  {
+   "id": "7ee911fa-8261-4871-b954-103d8db7b06b",
+   "why": "dup_set",
+   "note": "Pythia, keep d1961b4c",
+   "pass": 1
+  },
+  {
+   "id": "ff7185a8-687b-4f54-b071-9ceb0cf275b9",
+   "why": "dup_set",
+   "note": "olive, keep def19074",
+   "pass": 1
+  },
+  {
+   "id": "3c1d4ecf-c6f5-486d-85a4-ab03cc07e6d0",
+   "why": "fact_doubt",
+   "note": "source says the Hestia-gave-throne story is a modern invention",
+   "pass": 1
+  },
+  {
+   "id": "c1f9c342-3925-4368-a757-403f2d925e89",
+   "why": "dup_set",
+   "note": "Venus fact covered by 029d8203; also easy",
+   "pass": 1
+  },
+  {
+   "id": "ca682025-5485-49f7-ad64-dc935fc22551",
+   "why": "dup_set",
+   "note": "same as 4f35221b (Helen)",
+   "pass": 1
+  },
+  {
+   "id": "52e17c0a-5900-4e5f-b17e-64574b4ddfbd",
+   "why": "dup_set",
+   "note": "Styx, keep 19a6a1db",
+   "pass": 1
+  },
+  {
+   "id": "4a06b7e7-10dd-4066-a645-d23aca2a1a6c",
+   "why": "dup_set",
+   "note": "Penelope shroud, keep 5ee21c75",
+   "pass": 1
+  },
+  {
+   "id": "ffe3a13e-22be-4905-82b8-5101a4fa001f",
+   "why": "dup_live",
+   "note": "Versace Medusa already live",
+   "pass": 1
+  },
+  {
+   "id": "436512b0-0187-4f54-8b32-8d4cfd2eb0d5",
+   "why": "dup_set",
+   "note": "Cassiopeia, keep 477646e4 (shorter)",
+   "pass": 1
+  },
+  {
+   "id": "77ca49f5-d8ed-4228-a213-7907683a2106",
+   "why": "tone",
+   "note": "cliche; overlaps 367c192b",
+   "pass": 1
+  },
+  {
+   "id": "84df69e4-e3cd-4b8d-a68a-4ca51e72e5b3",
+   "why": "dup_set",
+   "note": "same fact as 3632ee64 (Heracles holds sky for Atlas)",
+   "pass": 1
+  },
+  {
+   "id": "0e738d8c-5b7a-4660-8751-e2cde643a73a",
+   "why": "dup_set",
+   "note": "Amalthea goat, keep 2dbde266",
+   "pass": 1
+  },
+  {
+   "id": "c160c57b-f338-4187-9666-54ff8498ed7e",
+   "why": "dup_live",
+   "note": "Versace Medusa already live",
+   "pass": 1
+  },
+  {
+   "id": "0313ef17-8653-4e22-aa05-ff504d0d7520",
+   "why": "dup_live",
+   "note": "Versace Medusa already live",
+   "pass": 1
+  },
+  {
+   "id": "f366312b-72e2-4eb2-a68e-57d7ccacfa10",
+   "why": "dup_set",
+   "note": "same Echo/Hera fact as 379d55ba",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "c95d8f77-9a9a-4aae-b39c-495bdf7a56d3",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Muses",
+   "why": "Факт правильний (Гесіод: Зевс і Мнемосина). Неправильний домен у source_url (wikipedia.com)."
+  },
+  {
+   "id": "029d8203-8310-40cb-8b9a-eebabd787403",
+   "field": "explanation",
+   "new": "Меркурій, Марс, Юпітер, Сатурн, Уран і Нептун названо на честь богів, а Земля не має імені божества. Тож Венера, богиня кохання, єдина серед шести чоловіків.",
+   "why": "Твердження правильне, але в поясненні помилка в рахунку: шість богів-чоловіків, а не сім."
+  },
+  {
+   "id": "e75ec36b-ca0f-476e-abe0-e46b27b32d94",
+   "field": "question",
+   "new": "Яку морську потвору наказує випустити Зевс у фільмі «Битва титанів» (1981)?",
+   "why": "Two films titled «Битва титанів» (1981, 2010); Zeus's order is in the 1981 film, so the year removes ambiguity."
+  },
+  {
+   "id": "e609e56d-12f5-4aa9-8944-0d424e501e80",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Circe",
+   "why": "Факт вірний: Цирцея перетворила моряків на свиней, а Гермес дав Одіссею моли. Але в source_url неправильний домен .com, треба .org."
+  },
+  {
+   "id": "3021137b-c0f5-4653-a93a-60a1a040c211",
+   "field": "alternative_answers",
+   "new": [
+    "Мессінська",
+    "Між Сицилією та Італією",
+    "протока між Сицилією та Італією"
+   ],
+   "why": "Відповідь «Мессінська протока» правильна. Альтернатива «Мессінська затока» хибна, бо це протока, а не затока."
+  },
+  {
+   "id": "cf9b8b7d-5377-40c7-9f9b-9a2e66244d4d",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Argos_(Odyssey)",
+   "why": "Факт вірний: Аргос упізнав Одіссея першим, Евриклея пізніше за шрамом. Але статті Argos_(dog) немає, правильна сторінка Argos_(Odyssey)."
+  },
+  {
+   "id": "094769b6-a357-4e97-908e-91120f7aa440",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Argonauta",
+   "why": "Факт вірний (Argonauta, пелагічний восьминіг); джерело має дивний хост і редирект, краще пряма сторінка."
+  },
+  {
+   "id": "3b2c735a-123c-4efa-8884-5507e5c05000",
+   "field": "alternative_answers",
+   "new": [
+    "оре",
+    "оре землю",
+    "орає",
+    "працює з плугом"
+   ],
+   "why": "Факт вірний (орач на передньому плані); альтернатива «пише плугом» безглузда, прибрати."
+  }
+ ]
+}

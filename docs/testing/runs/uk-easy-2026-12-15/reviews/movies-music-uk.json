@@ -1,0 +1,93 @@
+{
+ "keep": [
+  "dfd78461-87c1-445c-b705-caa0a18179af",
+  "1f6e7cf1-b228-4697-a01f-2f5636477040",
+  "06c7df7e-b9c6-4443-95d3-7b8980551a7e",
+  "f36e0481-ce19-48dc-9566-585788d87e6e",
+  "2d49dcd8-b813-4519-93f1-61562c14a0f8",
+  "d5dcab9a-29cb-49dd-8fa0-922d771674bb",
+  "a549b676-922f-4bc3-9bde-52c14239f907",
+  "430ff795-0d9c-4190-abe7-759a20aa62d4",
+  "9255c46b-2743-4614-a439-5bfdcae48de9",
+  "c77134d7-ef45-4d58-94e5-7adcba63084b",
+  "9ec7afed-1c77-496a-8c20-47d77b6a3aaf",
+  "55a9cf5b-44a7-4e67-978e-f67bb5351a0b",
+  "10b88b61-a2ec-407f-90a7-04b2426c4f64",
+  "2f1d07c1-3905-4651-9972-5e717dda13a8",
+  "761ce291-1d6b-4a34-84c0-6316715a68f4",
+  "37bba187-f7f6-430b-9f98-228b6d3b0a7c",
+  "2395aa11-698f-472d-acec-6962cbe2523a",
+  "003e34a3-ad59-4228-b8a6-9c21805a8f82",
+  "4b79113e-947c-46e2-a43f-54a4adf98604",
+  "219204be-d92d-466e-b98f-cb167e80cfb7",
+  "40c099ca-7319-46d9-b30f-429edf77bcc0",
+  "7131b64d-3315-4c66-9738-05f7ae26ece2",
+  "906780b9-616d-446b-8bf7-79baf5264485",
+  "14570537-e196-414d-a1fa-c8241e6fc319",
+  "c3859252-d6ff-4b08-8f4a-d7c5db80a5ca",
+  "4224889a-0dc0-43be-ae02-8662277cbca3",
+  "61700269-708d-47e3-be81-cee1b5a91cfb",
+  "cf3492b6-cf55-4fa1-a775-820f6fde1c95",
+  "f0b6af72-b8a5-4f7e-be9b-da909d18a21d"
+ ],
+ "drop": [
+  {
+   "id": "4e5d0800-1a8f-42db-8321-d6239beafaf4",
+   "why": "fact_doubt",
+   "note": "The song is called «Обійми», but the explanation calls it «Обійми мене»",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "f36e0481-ce19-48dc-9566-585788d87e6e",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Home_Alone",
+   "why": "The fact is right (flight to Paris-Orly; the house is in Winnetka). Only the source_url is malformed (EN.wikipedia.com)."
+  },
+  {
+   "id": "d5dcab9a-29cb-49dd-8fa0-922d771674bb",
+   "field": "question",
+   "new": "Яка акторка зіграла молоду Роуз у «Титаніку»?",
+   "why": "Kate Winslet is correct, but Gloria Stuart played the old Rose, so the question is ambiguous. Specify the young Rose."
+  },
+  {
+   "id": "a549b676-922f-4bc3-9bde-52c14239f907",
+   "field": "explanation",
+   "new": "Олег Псюк присвятив пісню своїй мамі, яку також звуть Стефанія. У фіналі вона здобула 631 бал.",
+   "why": "The win with 631 points and the dedication to Psiuk's mother Stefania are confirmed. The claim that she appears in the video is not supported, so remove it. The alternative «Стефаніє» is not a natural answer."
+  },
+  {
+   "id": "a549b676-922f-4bc3-9bde-52c14239f907",
+   "field": "alternative_answers",
+   "new": [
+    "Стефанія"
+   ],
+   "why": "The win with 631 points and the dedication to Psiuk's mother Stefania are confirmed. The claim that she appears in the video is not supported, so remove it. The alternative «Стефаніє» is not a natural answer."
+  },
+  {
+   "id": "c77134d7-ef45-4d58-94e5-7adcba63084b",
+   "field": "alternative_answers",
+   "new": [],
+   "why": "Kuzma led Скрябін; the facts are correct. The alternative answer duplicates the correct answer, so remove it. A Wikipedia source is better than a news piece about his death."
+  },
+  {
+   "id": "c77134d7-ef45-4d58-94e5-7adcba63084b",
+   "field": "source_url",
+   "new": "https://uk.wikipedia.org/wiki/Скрябін_(гурт)",
+   "why": "Kuzma led Скрябін; the facts are correct. The alternative answer duplicates the correct answer, so remove it. A Wikipedia source is better than a news piece about his death."
+  },
+  {
+   "id": "4224889a-0dc0-43be-ae02-8662277cbca3",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Adventures_of_Captain_Vrungel",
+   "why": "Fact is right: the yacht was «Победа» and became «Беда»/«Біда». Cherkassky and Kyivnaukfilm are confirmed. The given uk URL is a disambiguation page that does not mention the yacht, so the source should change."
+  },
+  {
+   "id": "cf3492b6-cf55-4fa1-a775-820f6fde1c95",
+   "field": "explanation",
+   "new": "Для сцени зльоту аніматори Pixar показали тисячі повітряних кульок, хоча справжній будинок не підняли б навіть мільйони таких.",
+   "why": "The Ukrainian title «Вперед і вгору» is confirmed and balloons lift the house. The uk Wikipedia page gives 10–20 thousand balloons, so the claim 'over twenty thousand' is not supported and should be softened."
+  }
+ ]
+}

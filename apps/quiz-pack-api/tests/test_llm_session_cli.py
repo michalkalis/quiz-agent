@@ -169,6 +169,28 @@ def test_structured_output_parses_into_model_with_one_tool_call(tmp_path, monkey
     assert record["argv"][record["argv"].index("--max-turns") + 1] == "2"
 
 
+def test_structured_output_accepts_auto_tool_choice(tmp_path, monkeypatch):
+    """The MCQ generator passes ``tool_choice="auto"`` because Fable 5.1 /
+    Opus 5.5 reject a forced tool on the API path. The session transport
+    must accept the same call, or every subscription generation run of MCQ
+    batches crashes on an unsupported-argument error."""
+    setup_fake_claude(
+        monkeypatch,
+        tmp_path,
+        control={
+            "response": default_response(
+                structured_output={"is_correct": False, "reason": "wrong year"}
+            )
+        },
+    )
+    structured_llm = ChatClaudeSession(alias="fable").with_structured_output(
+        _Verdict, method="function_calling", include_raw=True, tool_choice="auto"
+    )
+    result = structured_llm.invoke("check this claim")
+
+    assert result["parsed"] == _Verdict(is_correct=False, reason="wrong year")
+
+
 def test_structured_output_missing_envelope_field_parses_to_none(tmp_path, monkeypatch):
     """A session run that returns no ``structured_output`` (e.g. the model
     answered in prose instead of calling the tool) must degrade to
@@ -214,14 +236,42 @@ def test_is_error_envelope_raises_runtime_error(tmp_path, monkeypatch):
         ChatClaudeSession(alias="opus").invoke("hi")
 
 
-def test_auth_api_key_login_is_refused(tmp_path, monkeypatch):
-    """API-key auth is the exact thing the session gateway exists to avoid —
-    refusing it is the safety property, not an incidental check."""
-    setup_fake_claude(
-        monkeypatch,
-        tmp_path,
-        control={"auth": {"loggedIn": True, "authMethod": "api-key"}},
-    )
+# Field values as `claude auth status` reports them (checked 2026-10-14):
+# interactive login → claude.ai; Claude Code cloud session (subscription
+# OAuth token) → oauth_token; ANTHROPIC_API_KEY → api_key.
+
+
+@pytest.mark.parametrize(
+    "auth",
+    [
+        {"loggedIn": True, "authMethod": "claude.ai", "apiProvider": "firstParty"},
+        # #203: cloud sessions run on the subscription via an OAuth token —
+        # refusing it blocked generation in cloud sessions entirely.
+        {"loggedIn": True, "authMethod": "oauth_token", "apiProvider": "firstParty"},
+    ],
+    ids=["claude.ai", "oauth_token-firstParty"],
+)
+def test_auth_subscription_logins_are_accepted(tmp_path, monkeypatch, auth):
+    setup_fake_claude(monkeypatch, tmp_path, control={"auth": auth})
+    ensure_subscription_login()
+
+
+@pytest.mark.parametrize(
+    "auth",
+    [
+        {"loggedIn": True, "authMethod": "api_key", "apiProvider": "firstParty"},
+        # An OAuth token through a non-Anthropic provider is not the
+        # subscription — it bills that provider's account.
+        {"loggedIn": True, "authMethod": "oauth_token", "apiProvider": "bedrock"},
+        {"loggedIn": True, "authMethod": "oauth_token"},
+    ],
+    ids=["api_key", "oauth_token-bedrock", "oauth_token-no-provider"],
+)
+def test_auth_non_subscription_logins_are_refused(tmp_path, monkeypatch, auth):
+    """API-key (or third-party) billing is the exact thing the session gateway
+    exists to avoid — refusing it is the safety property, not an incidental
+    check."""
+    setup_fake_claude(monkeypatch, tmp_path, control={"auth": auth})
     with pytest.raises(RuntimeError, match="subscription"):
         ChatClaudeSession(alias="opus").invoke("hi")
 

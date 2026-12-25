@@ -1,1 +1,1 @@
-kvíz,vedomostný,hlasový,auto,cesta,otázky,vedomosti,rodina,zábava,hra
+všeobecný,prehľad,otázky,odpovede,rodina,kamaráti,hra,párty,páry,filmy,hádanky,zábava,auto,cesta

@@ -18,7 +18,7 @@ import Testing
 @Suite("Unified reset model (#113 T7)")
 struct ResetModelTests {
     /// WHY: before T7, resetState missed ≥9 fields (paywall, mic-picker,
-    /// command capture, skip window, no-answer flag, auto-confirm, edit
+    /// command capture, no-answer flag, auto-confirm, edit
     /// flags, error model, MCQ match) — each a sticky-state bug across quiz
     /// teardown. The per-child reset() mechanism must clear every one of them.
     @Test("full teardown leaves zero residual across all previously-missed fields")
@@ -37,9 +37,6 @@ struct ResetModelTests {
         )
         viewModel.showingMicrophonePicker = true
         _ = viewModel.voiceCommandCoordinator.applyCaptureEvent(.arm)
-        // The skip undo-window only opens while the question is being asked.
-        viewModel.quizState = .askingQuestion
-        viewModel.voiceCommandCoordinator.beginSkipUndoWindow()
         viewModel.recordingCoordinator.noAnswerCaptured = true
         viewModel.recordingCoordinator.currentQuestionAudioUrl = "https://example.com/q.mp3"
         viewModel.autoConfirmCountdown = 5
@@ -47,11 +44,10 @@ struct ResetModelTests {
         viewModel.recordingCoordinator.preEditTranscript = "draft"
         viewModel.mcqVoiceMatchedKey = "b"
         viewModel.currentSession = Fixtures.session(score: 5.0, answered: 3)
-        viewModel.answerTimerCountdown = 10
+        viewModel.thinkingTimeCountdown = 10
         viewModel.setError(message: "boom", context: .general)
 
         #expect(viewModel.voiceCommandCoordinator.commandCapturePhase == .armed)
-        #expect(viewModel.voiceCommandCoordinator.pendingSkipWindow != nil)
         #expect(viewModel.activeErrorModel != nil)
         #expect(viewModel.score == 5.0)
 
@@ -62,7 +58,6 @@ struct ResetModelTests {
         #expect(viewModel.quotaLimitError == nil)
         #expect(viewModel.showingMicrophonePicker == false)
         #expect(viewModel.voiceCommandCoordinator.commandCapturePhase == .idle)
-        #expect(viewModel.voiceCommandCoordinator.pendingSkipWindow == nil)
         #expect(viewModel.recordingCoordinator.noAnswerCaptured == false)
         #expect(viewModel.recordingCoordinator.currentQuestionAudioUrl == nil)
         #expect(viewModel.autoConfirmCountdown == 0)
@@ -72,26 +67,24 @@ struct ResetModelTests {
         #expect(viewModel.mcqVoiceMatchedKey == nil)
         #expect(viewModel.score == 0.0)
         #expect(viewModel.questionsAnswered == 0)
-        #expect(viewModel.answerTimerCountdown == 0)
+        #expect(viewModel.thinkingTimeCountdown == 0)
     }
 
     /// WHY: decision 8 — phase state must drop atomically when the quiz leaves
     /// the recording/processing pair, but an in-pair move (recording →
-    /// processing) must keep in-flight capture state or streaming submissions
-    /// would lose their transcript. Question-scoped fields must SURVIVE the
+    /// processing) must keep in-flight capture state or a submission would
+    /// lose what the recording learned. Question-scoped fields must SURVIVE the
     /// exit: the question audio URL is replayed from .showingResult
     /// ("read aloud" / voice "repeat").
     @Test("leaving the recording/processing pair drops phase-scoped state; question-scoped state survives")
     func leavingRecordingPairDropsPhaseState() async throws {
         let viewModel = Fixtures.makeViewModel()
         viewModel.quizState = .recording
-        viewModel.liveTranscript = "hello"
         viewModel.recordingCoordinator.speechDetectedDuringAutoRecord = true
         viewModel.recordingCoordinator.currentQuestionAudioUrl = "https://example.com/q.mp3"
 
         // In-pair move: recording → processing must NOT reset.
         #expect(viewModel.transition(to: .processing))
-        #expect(viewModel.liveTranscript == "hello")
         #expect(viewModel.recordingCoordinator.speechDetectedDuringAutoRecord == true)
 
         viewModel.transcribedAnswer = "Paris"
@@ -101,7 +94,6 @@ struct ResetModelTests {
         // Leaving the pair: processing → askingQuestion drops the capture +
         // confirmation subsets…
         #expect(viewModel.transition(to: .askingQuestion))
-        #expect(viewModel.liveTranscript.isEmpty)
         #expect(viewModel.recordingCoordinator.speechDetectedDuringAutoRecord == false)
         #expect(viewModel.transcribedAnswer.isEmpty)
         #expect(viewModel.showAnswerConfirmation == false)
@@ -115,6 +107,8 @@ struct ResetModelTests {
     /// didn't catch that, say it again" — and the mic opens again at once. No
     /// sheet, no banner, no fresh think+answer countdown (#171 Track B's reason
     /// for deleting the old escalation still holds: that read as a broken timer).
+    /// #243.4 (founder 2026-11-24): only when the player was heard; a window
+    /// that heard nothing goes back to thinking (`SilenceBackToThinkingTests`).
     @Test("the first failed capture says it heard nothing and re-records — no sheet, no banner")
     func firstFailedCaptureRetries() async throws {
         let (viewModel, mockNetwork) = Fixtures.makeViewModelWithNetwork()
@@ -123,7 +117,7 @@ struct ResetModelTests {
         viewModel.currentQuestion = Fixtures.makeQuestion()
         viewModel.quizState = .recording
 
-        viewModel.recordingCoordinator.handleTranscriptionFailure()
+        viewModel.recordingCoordinator.handleTranscriptionFailure(heardSpeech: true)
 
         #expect(viewModel.showAnswerConfirmation == false, "the first miss is not a sheet")
         #expect(viewModel.errorMessage == nil, "a banner re-reads as 'something broke, try again'")
@@ -144,10 +138,10 @@ struct ResetModelTests {
         viewModel.currentSession = Fixtures.makeActiveSession()
         viewModel.currentQuestion = Fixtures.makeQuestion()
         viewModel.quizState = .recording
-        viewModel.recordingCoordinator.handleTranscriptionFailure()
+        viewModel.recordingCoordinator.handleTranscriptionFailure(heardSpeech: true)
         await pumpUntil({ viewModel.quizState == .recording }, "the retry never re-opened the mic")
 
-        viewModel.recordingCoordinator.handleTranscriptionFailure()
+        viewModel.recordingCoordinator.handleTranscriptionFailure(heardSpeech: true)
 
         #expect(viewModel.showAnswerConfirmation == true)
         #expect(viewModel.noAnswerCaptured == true, "the sheet renders the no-answer body, not the Transcribing spinner")
@@ -156,39 +150,66 @@ struct ResetModelTests {
         #expect(viewModel.taskBag.contains(.autoConfirm) == false, "no countdown may resolve this sheet")
         #expect(viewModel.autoConfirmCountdown == 0)
         #expect(viewModel.errorMessage == nil)
-        #expect(mockNetwork.synthesizedTexts.count == 1, "the sheet is not announced")
+        // #243.4: the sheet's offer line is a bundled clip, never a synthesized one.
+        #expect(mockNetwork.synthesizedTexts.count == 1, "nothing more is synthesized for the sheet")
     }
 
     /// WHY: the founder's exact TF trace — the answer window expires,
-    /// auto-record opens, ElevenLabs commits dead air on its own. Dead air must
-    /// take the same path as every other miss: the prompt and one re-record.
-    @Test("empty spontaneous commit during auto-record takes the retry path")
-    func emptyCommitDuringAutoRecordRetries() async throws {
-        let viewModel = Fixtures.makeViewModel()
-        viewModel.quizState = .recording
+    /// auto-record opens and captures dead air. Never an upload. #251
+    /// (founder 2026-11-30): "Think more." is gone, dead air opens the
+    /// no-answer sheet at once, with no spoken retry and the mic shut.
+    @Test("dead air during auto-record opens the no-answer sheet, never an upload")
+    func deadAirDuringAutoRecordOpensSheet() async throws {
+        let (viewModel, mockNetwork) = Fixtures.makeViewModelWithNetwork()
+        viewModel.currentSession = Fixtures.makeActiveSession()
+        viewModel.currentQuestion = Fixtures.makeQuestion()
+        viewModel.quizState = .askingQuestion
+        await viewModel.recordingCoordinator.startRecording()
         viewModel.recordingCoordinator.setIsAutoRecording(true)
-        viewModel.recordingCoordinator.speechDetectedDuringAutoRecord = false
+        viewModel.mockSilence?.simulateAnswerAudio(Data(count: 100)) // far under 0.2 s
 
-        await viewModel.recordingCoordinator.handleCommittedTranscript("")
+        await viewModel.recordingCoordinator.stopRecordingAndSubmit(reason: .noSpeechWindow)
 
-        #expect(viewModel.showAnswerConfirmation == false)
+        #expect(mockNetwork.submitVoiceAnswerCallCount == 0, "dead air is not a transcription job")
+        #expect(viewModel.showAnswerConfirmation, "the no-answer sheet did not open")
+        #expect(viewModel.noAnswerCaptured)
         #expect(viewModel.isAutoRecording == false)
         #expect(viewModel.errorMessage == nil)
-        #expect(viewModel.taskBag.contains(.emptyAnswerRetry), "the retry is armed")
+        #expect(mockNetwork.synthesizedTexts.isEmpty, "silence got the spoken 'didn't catch' retry")
+        #expect(viewModel.taskBag.contains(.thinkingTime) == false, "no new think window")
     }
 
-    /// WHY: a spoken-but-lost answer (a content-bearing partial arrived, the
-    /// commit came back empty) does not fork from dead air — one predictable
-    /// path after every miss.
-    @Test("empty commit after detected speech takes the same path")
-    func emptyCommitAfterSpeechTakesSamePath() async throws {
-        let viewModel = Fixtures.makeViewModel()
-        viewModel.quizState = .recording
+    /// WHY: a spoken-but-lost answer (speech was heard, the server's transcript
+    /// came back empty) keeps the spoken retry. #243.4 (founder 2026-11-24):
+    /// it now forks from dead air on purpose — the hint is for a player the app
+    /// heard but did not understand.
+    @Test("an empty transcript after detected speech takes the retry path")
+    func emptyTranscriptAfterSpeechTakesSamePath() async throws {
+        let (viewModel, mockNetwork) = Fixtures.makeViewModelWithNetwork()
+        let base = try #require(mockNetwork.mockResponse)
+        mockNetwork.mockResponse = QuizResponse(
+            success: true,
+            message: base.message,
+            session: base.session,
+            currentQuestion: base.currentQuestion,
+            evaluation: Evaluation(
+                userAnswer: "  ", result: .incorrect, points: 0, correctAnswer: "Expected Answer",
+                questionId: "q_001", explanation: nil
+            ),
+            feedbackReceived: [],
+            audio: nil
+        )
+        viewModel.currentSession = Fixtures.makeActiveSession()
+        viewModel.currentQuestion = Fixtures.makeQuestion()
+        viewModel.quizState = .askingQuestion
+        await viewModel.recordingCoordinator.startRecording()
         viewModel.recordingCoordinator.setIsAutoRecording(true)
         viewModel.recordingCoordinator.speechDetectedDuringAutoRecord = true
+        viewModel.mockSilence?.simulateAnswerAudio(Data(count: 16000))
 
-        await viewModel.recordingCoordinator.handleCommittedTranscript("")
+        await viewModel.recordingCoordinator.stopRecordingAndSubmit(reason: .vad)
 
+        #expect(mockNetwork.submitVoiceAnswerCallCount == 1)
         #expect(viewModel.showAnswerConfirmation == false)
         #expect(viewModel.errorMessage == nil)
         #expect(viewModel.taskBag.contains(.emptyAnswerRetry))

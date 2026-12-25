@@ -1,0 +1,178 @@
+{
+ "keep": [
+  "e0cfdbf8-5dd7-4aac-82ba-6e3dcb051550",
+  "72555982-f8f5-4bd9-aed1-b991c91b68e0",
+  "b7bf9dd6-68a2-447d-870c-03ea466269ae",
+  "ee0662c9-6616-4aac-a58f-f40cd85d48f6",
+  "fcaffbbd-043a-41d9-b90f-7bb3e73b3edd",
+  "139e9d33-dce4-4abc-b00e-053e087011b4",
+  "7246544f-0bb6-473f-9fd4-59b0a36881d8",
+  "81456272-ea71-4da7-94c6-728d811cca93",
+  "f978f822-cc69-4931-8606-3b74ef7dd2d5",
+  "d8155ad1-57f8-42fb-8d3e-c33f6bb5c674",
+  "3ab8b564-f1ab-4d5c-a9e4-9f8a085d0c88",
+  "bc850b8d-9b8a-4b1a-887c-76eadf165ab6",
+  "06fb160b-3f6d-4b3d-8aee-0da825c2f44d",
+  "cfb1771d-5d3c-435f-9858-b9b9a7297136",
+  "63f2d200-d40f-4fd7-a1e3-cf92a96c8a1d",
+  "cf43e9b7-ed06-47a5-8d93-87c08cc11b87",
+  "34c09b19-311f-4c86-bd10-8c32c141fc7a",
+  "94da569b-5b4c-45a9-b637-005cd710220b",
+  "620f8c0e-8af1-454d-a8d8-670feb86a447",
+  "21efcef4-1000-4834-806f-c1a7e83d2ccd",
+  "bb86b18f-c957-4d67-9eef-ae77f02d2ee5",
+  "79bf4922-7e1e-4bc2-950c-722ddc5a2e5c",
+  "0e0e2549-ac6c-4959-8f0a-4e8800a3e1d4",
+  "b6a7c119-2808-43cb-bf68-57b51bdd671f",
+  "4831b584-17de-41e6-8be5-97076a546976",
+  "0398f405-e18c-4462-8f85-cabc583c9376",
+  "5949f28a-383b-463e-b9a4-ea2c1205aa0e",
+  "dbb13f0e-8458-4e0c-8497-71686d01e2b3",
+  "e6fdd15e-58ab-4cc3-a414-24046b32431b",
+  "155c0efa-83c3-4940-afaa-8d3aff7ae215",
+  "455a1b95-7c12-450d-9616-66407255954a",
+  "dd54de10-9a1c-42f9-8859-f98ed1f78592"
+ ],
+ "drop": [
+  {
+   "id": "39280c05-139b-45a1-a352-4b6701036cf3",
+   "why": "dup_live",
+   "note": "Already live: Jigglypuff draws on the faces of sleeping listeners.",
+   "pass": 1
+  },
+  {
+   "id": "60944638-aa31-4c6d-9d6d-5f2e2ff3c2b5",
+   "why": "dup_set",
+   "note": "Kalos is France, already in ALREADY_KEPT.",
+   "pass": 1
+  },
+  {
+   "id": "24c28bc1-6634-4432-b31b-96251a36c084",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT already gives the three turns of Dynamax.",
+   "pass": 1
+  },
+  {
+   "id": "64b3456f-d6fb-40bf-ad67-c70fedd771b3",
+   "why": "spoiler",
+   "note": "Gives away the story climax of Emerald.",
+   "pass": 1
+  },
+  {
+   "id": "c731ddc7-42f0-4b60-beac-0d179e4d5a2c",
+   "why": "dup_set",
+   "note": "Same juniper/borovička fact as f978f822; keep f978f822.",
+   "pass": 1
+  },
+  {
+   "id": "2dba4883-8e5a-4f91-86a2-0f0d9e0a2779",
+   "why": "tone",
+   "note": "Uses the Czech 'jalovec' for juniper (Slovak: borievka). The 'prvou profesorkou, teda ženou' wording is clumsy.",
+   "pass": 1
+  },
+  {
+   "id": "56df6ef6-4af5-41dd-84ef-9a6b26368ccd",
+   "why": "spoiler",
+   "note": "Reveals Giovanni's secret identity as boss of Team Rocket.",
+   "pass": 1
+  },
+  {
+   "id": "16412813-f893-4b4c-83b9-e43bfb48d3ab",
+   "why": "dup_set",
+   "note": "Same fact as e0cfdbf8.",
+   "pass": 1
+  },
+  {
+   "id": "23ea38cf-1a83-4fc7-9fad-54bee82ab753",
+   "why": "tone",
+   "note": "The explanation has 'jedenásty do počtu' (should be the 151st) and a doubtful claim about the anime.",
+   "pass": 1
+  },
+  {
+   "id": "aa7c623a-fca1-4065-a4d7-3d2e860c2257",
+   "why": "violence",
+   "note": "Creepypasta about children's suicides.",
+   "pass": 1
+  },
+  {
+   "id": "60788542-6bb2-4d6f-8937-5a68f274ec07",
+   "why": "violence",
+   "note": "Answer is about children's suicides.",
+   "pass": 1
+  },
+  {
+   "id": "f8f29c8e-bb19-480a-8554-07d62d0da6c6",
+   "why": "dup_set",
+   "note": "Kalos is France, already in ALREADY_KEPT.",
+   "pass": 1
+  },
+  {
+   "id": "7dc47b31-ce4e-404c-baed-ef591c5ee1b9",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT already has Ditto as the breeding partner.",
+   "pass": 1
+  },
+  {
+   "id": "e8709bb9-a81c-4ee7-99fb-b42b16966b7b",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT already has Haunter evolving into Gengar by trade.",
+   "pass": 1
+  },
+  {
+   "id": "77a5e57f-4b8a-4b9e-a979-2ee7165f96d0",
+   "why": "spoiler",
+   "note": "Reveals Giovanni's secret identity as boss of Team Rocket.",
+   "pass": 1
+  },
+  {
+   "id": "a370abe2-efc2-4e31-9fb9-9dc000664b09",
+   "why": "spoiler",
+   "note": "Explanation reveals the twist that Ghetsis is the real leader.",
+   "pass": 1
+  },
+  {
+   "id": "41605732-05da-4131-b66b-020a9d78c7a7",
+   "why": "dup_live",
+   "note": "Already live: the drawing contest for the Illustrator card.",
+   "pass": 1
+  },
+  {
+   "id": "847b5647-b4ee-4f79-aa29-a7a1f8fd96c2",
+   "why": "dup_live",
+   "note": "The clue repeats the live Jigglypuff face-drawing question.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "72555982-f8f5-4bd9-aed1-b991c91b68e0",
+   "field": "explanation",
+   "new": "Mimikyu sa schováva pod handrou ušitou tak, aby vyzerala ako Pikachu, lebo dúfa, že si ho ľudia obľúbia. Keď ho v boji prvýkrát zasiahnu, prestrojenie sa pokazí a ochráni ho to pred poškodením.",
+   "why": "Fakt platí, Mimikyu sa prezlieka za Pikachua. Veta „zlomia krk prestrojenia“ nie je prirodzená slovenčina a mechaniku (schopnosť Disguise) opisuje nepresne."
+  },
+  {
+   "id": "63f2d200-d40f-4fd7-a1e3-cf92a96c8a1d",
+   "field": "explanation",
+   "new": "Squirtle Squad je banda Squirtlov, ktorých na prvý pohľad spoznáš podľa tmavých okuliarov. Poznať ich vieš z jednej z prvých sérií seriálu.",
+   "why": "Sunglasses fact is right. The explanation reveals later plot developments of the episode (firefighters, Ash's Squirtle leaving), so I neutralised it."
+  },
+  {
+   "id": "bb86b18f-c957-4d67-9eef-ae77f02d2ee5",
+   "field": "explanation",
+   "new": "Sada mala 25 motívov: štartovacích Pokémonov z hier a Pikachua. Prekupníci skupovali celé menu len kvôli kartám, preto predaj obmedzovali.",
+   "why": "The 25 designs covering the starter Pokémon is supported by search results, but the pokemon.com page could not be fetched. The explanation's claim that some countries limited sales to one per customer is not verified (reports mention a limit of five per person and UK restrictions), so I softened it."
+  },
+  {
+   "id": "e6fdd15e-58ab-4cc3-a414-24046b32431b",
+   "field": "explanation",
+   "new": "Prvú edíciu spoznáte podľa malej čiernej pečiatky „Edition 1“ vľavo pod obrázkom. Charizard s touto pečiatkou v perfektnom stave sa predáva za státisíce až milióny dolárov.",
+   "why": "Charizard z 1. edície základnej sady je najcennejšia karta tejto sady. Posledné predaje však presiahli milión dolárov, takže „stovky tisíc“ je zastaralé."
+  },
+  {
+   "id": "455a1b95-7c12-450d-9616-66407255954a",
+   "field": "explanation",
+   "new": "Meno spája anglické slová squirt, čiže striekať, a turtle, čiže korytnačka. Squirtle strieka vodu zo svojich úst.",
+   "why": "Odpoveď Squirtle je správna. Pôvod mena v zdôvodnení (squirrel) nepotvrdený, štandardný výklad je squirt + turtle."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "keep": [
+  "3871edee-7e51-40c4-8ec8-b8550034f74c",
+  "eca17834-5f7f-4d7c-ad28-8e2f98f2a12b",
+  "08ce9cb9-fa9a-4acd-918e-928f4087742a"
+ ],
+ "drop": [
+  {
+   "id": "16dec4e6-ccd5-47a7-90a8-3599ed2cdf28",
+   "why": "dup_live",
+   "note": "LIVE already asks what the hay under the tablecloth stands for (the manger)",
+   "pass": 1
+  },
+  {
+   "id": "2f6e21ad-0d2c-40df-b979-a45201d270b2",
+   "why": "violence",
+   "note": "Explanation is about Herod ordering the babies of Bethlehem killed",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

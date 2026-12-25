@@ -1,0 +1,36 @@
+{
+ "keep": [
+  "ef08b502-c5b8-472a-9f95-67577d4c2e7a",
+  "ff8fdf5d-a4bd-4192-81f5-46540c29c8e2",
+  "08bbf3d5-769b-4b3c-9298-5738189b8f11",
+  "cd3c10ca-d04d-43b3-833a-bdf3674bb6e5",
+  "31b3e4b3-190c-4cea-a1d2-8a4424239e50",
+  "1b816afe-8cbf-4abf-9847-b55eb93b9dd7",
+  "963987f3-cb58-4b3f-a611-d788f55d48d0",
+  "39512c95-07c5-4258-b9ae-7cb05cb4390a",
+  "757d86f6-0550-4388-bc0f-4d4175849c83",
+  "59c93fa9-2cd7-4e27-a24f-f4c615c27217",
+  "0b888636-278a-4b55-8919-63a958e2ec23",
+  "fca58a84-cf23-4c93-9ccf-af4219e0fa0b",
+  "6d79fe0e-14b0-4f01-920a-63e4c7840dae",
+  "204659a8-8e87-4be2-9d3b-bf761ded2873",
+  "a79c155e-6965-4577-b7b6-13ba013034de",
+  "533c2302-2973-4e12-b588-994f8cc8e485",
+  "55d77aca-9aad-49b0-9a71-c1d23961e0ad",
+  "ec2eff90-288c-4786-9c01-fa8fa0b6b126",
+  "c654f948-c12d-4924-938e-7aa3a8acb019",
+  "94cf390e-9f2d-4c33-8ad2-41890ab3c28a",
+  "d0f45596-a3d9-49dd-b56a-8eab7ca241a3",
+  "6fc04bae-0e1b-4556-91cb-7e41485c64f6",
+  "fdb1558d-01bc-4ea8-b5fb-719922235537"
+ ],
+ "drop": [
+  {
+   "id": "349311b9-a3dd-4765-af26-2a6a1b4cd74f",
+   "why": "dup_set",
+   "note": "same Dalí/Chupa Chups fact as 55d77aca",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

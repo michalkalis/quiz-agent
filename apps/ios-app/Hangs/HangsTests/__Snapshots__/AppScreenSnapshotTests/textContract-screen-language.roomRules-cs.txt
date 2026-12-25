@@ -1,0 +1,19 @@
+# texts
+Pravidla hry
+Hotovo
+Čas na odpověď
+15 s
+30 s
+45 s
+60 s
+Vlastní
+Čas na odpověď
+Kdy ukázat odpovědi
+After each question
+Kdy ukázat odpovědi
+After each question
+Změny platí od další otázky. Kdy ukázat odpovědi jde změnit jen před hrou.
+# identifiers
+room.rules.done
+room.rules.sheet.time
+room.rules.sheet.reveal

@@ -1,0 +1,33 @@
+# texts
+Hra spolu
+Dohráno
+Dinosaury
+4–6
+M
+Michal (ty)
+Správně 2 z 2
+J
+Jana
+Správně 1 z 2
+Jana: mimo Trubbo během 1 otázky
+Vidíš to jen ty.
+Otázky
+1
+Which planet has the most known moons?
+Saturn
+2
+What is the capital of Australia?
+Canberra
+Ještě jednou
+Hotovo
+# identifiers
+room.close
+room.final.kids
+room.final.kids.topic
+room.final.kids.player.p_you
+room.final.kids.player.p_other
+room.final.away
+room.final.round.1
+room.final.round.2
+room.playAgain
+room.done

@@ -39,7 +39,7 @@ nonisolated struct ComponentSample {
         self.make = { @MainActor in AnyView(make()) }
     }
 
-    static var all: [ComponentSample] { controls + quiz }
+    static var all: [ComponentSample] { controls + quiz + voiceButtons + voiceTints + voiceLines + homeSetup }
 
     /// Long Slovak copy — the language that wraps first.
     static let longSlovak = "Pokračovať bez odpovede a prejsť na ďalšiu otázku"
@@ -60,7 +60,10 @@ struct ComponentSnapshotTests {
         .enabled(if: SnapshotBaseline.runtimeMatches, "pixel baselines were recorded on iOS \(SnapshotBaseline.iosVersion); re-record on this runtime to enable them here"),
         arguments: ComponentSample.all.map(\.id)
     )
-    func pixels(id: String) throws {
+    func pixels(id: String) async throws {
+        // Code-made text speaks English whatever the simulator speaks (#264.3).
+        await HeroLanguage.en.enterInterfaceFace()
+        defer { HeroLanguage.leaveInterfaceFace() }
         let sample = try #require(ComponentSample.all.first { $0.id == id })
         for (scheme, size, suffix) in [
             (ColorScheme.dark, DynamicTypeSize.large, "dark"),
@@ -76,6 +79,10 @@ struct ComponentSnapshotTests {
         AnyView(
             sample.make()
                 .frame(width: SnapshotBaseline.width - 2 * Theme.Hangs.Spacing.md)
+                // #188 G9: size to the content's own height at this width. The
+                // -xl samples were measured shorter than they drew, so wrapped
+                // text spilled out of its frame and an overlap could not show.
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(Theme.Hangs.Spacing.md)
                 .background(Theme.Hangs.Colors.bg)
                 .environment(\.locale, Locale(identifier: "en"))
@@ -88,7 +95,7 @@ struct ComponentSnapshotTests {
 
     private func strategy(_ scheme: ColorScheme) -> Snapshotting<AnyView, UIImage> {
         .image(
-            precision: 0.99,
+            precision: 0.9995,
             perceptualPrecision: 0.98,
             layout: .sizeThatFits,
             traits: UITraitCollection(traitsFrom: [

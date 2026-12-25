@@ -10,7 +10,6 @@
 //  Seam-to-cue mapping under test:
 //    • startRecording()          → .micLive
 //    • stopRecordingAndSubmit()  → .gotIt
-//    • beginSkipUndoWindow()     → .skipConfirm
 //    • handleRecognizedCommand() → .commandAck
 //
 
@@ -25,8 +24,7 @@ private func makeVM() -> (QuizViewModel, MockEarconPlayer) {
         networkService: Fixtures.makeFullMockNetwork(),
         audioService: MockAudioService(),
         persistenceStore: MockPersistenceStore(),
-        silenceDetectionService: MockSilenceDetectionService(),
-        sttService: nil
+        silenceDetectionService: MockSilenceDetectionService()
     )
     vm.currentSession = Fixtures.makeActiveSession()
     vm.currentQuestion = Fixtures.makeQuestion(id: "q_001")
@@ -64,43 +62,33 @@ struct EarconTests {
         }
     }
 
-    @Test("stopping recording plays exactly the got-it (STOP) cue")
+    @Test("stopping recording gives exactly the got-it (STOP) cue, as a haptic only")
     func gotItOnStop() async {
         await withMainSerialExecutor {
             let (vm, earcon) = makeVM()
             vm.quizState = .recording
-            vm.isStreamingSTT = false // batch path — no STT service in this VM
 
             await vm.recordingCoordinator.stopRecordingAndSubmit()
 
-            #expect(earcon.played.first == .gotIt, "stop must play got-it first, got \(earcon.played)")
-            #expect(earcon.played == [.gotIt], "stop must play exactly got-it, got \(earcon.played)")
+            // #188 G6: only the mic-live cue has a tone; STOP is a tap.
+            #expect(earcon.hapticsOnly == [.gotIt], "stop must give exactly got-it, got \(earcon.hapticsOnly)")
+            #expect(earcon.played.isEmpty, "stop must make no sound, got \(earcon.played)")
         }
     }
 
-    @Test("opening the skip undo-window plays exactly the skip-confirm cue")
-    func skipConfirmOnUndoWindow() async {
-        await withMainSerialExecutor {
-            let (vm, earcon) = makeVM()
-            vm.quizState = .askingQuestion
-
-            vm.voiceCommandCoordinator.beginSkipUndoWindow(duration: 10) // long window: no commit during the assertion
-
-            #expect(earcon.played == [.skipConfirm], "opening the skip window must play exactly skip-confirm, got \(earcon.played)")
-        }
-    }
-
-    @Test("recognizing a command plays exactly the command-ack cue")
+    /// WHY (founder 2026-11-22): a haptic alone is easy to miss on a car mount,
+    /// so the command ack now also carries one quiet tick.
+    @Test("recognizing a command gives exactly the command-ack cue, tick and haptic")
     func commandAckOnRecognition() async {
         await withMainSerialExecutor {
             let (vm, earcon) = makeVM()
-            vm.quizState = makeResultState() // result: "next" advances, emits no further cue
+            vm.quizState = makeResultState() // no command window here: the routed action is inert, emits no further cue
 
             vm.voiceCommandCoordinator.handleRecognizedCommand(.next)
 
-            // command-ack is emitted synchronously; the routed action (advance) emits
-            // no earcon, so this is the only cue.
-            #expect(earcon.played == [.commandAck], "recognizing a command must play exactly command-ack, got \(earcon.played)")
+            // command-ack is emitted synchronously, so this is the only cue.
+            #expect(earcon.played == [.commandAck], "recognizing a command must give exactly command-ack, got \(earcon.played)")
+            #expect(earcon.hapticsOnly.isEmpty)
         }
     }
 
@@ -115,10 +103,11 @@ struct EarconTests {
             // Every funnelled cue must be suppressed for the duration of TTS.
             vm.emitEarcon(.micLive)
             vm.emitEarcon(.gotIt)
-            vm.emitEarcon(.skipConfirm)
             vm.emitEarcon(.commandAck)
+            vm.emitEarcon(.speechStart)
 
             #expect(earcon.played.isEmpty, "no cue may play during TTS, got \(earcon.played)")
+            #expect(earcon.hapticsOnly.isEmpty, "no tap during TTS either, got \(earcon.hapticsOnly)")
         }
     }
 
@@ -131,7 +120,8 @@ struct EarconTests {
 
             vm.voiceCommandCoordinator.handleRecognizedCommand(.next)
 
-            #expect(earcon.played.isEmpty, "command-ack must be suppressed during TTS, got \(earcon.played)")
+            #expect(earcon.played.isEmpty && earcon.hapticsOnly.isEmpty,
+                    "command-ack must be suppressed during TTS, got \(earcon.played) / \(earcon.hapticsOnly)")
         }
     }
 
@@ -140,23 +130,46 @@ struct EarconTests {
         await withMainSerialExecutor {
             let (vm, earcon) = makeVM()
             vm.isPlayingQuestionTTS = true
-            vm.emitEarcon(.commandAck)
+            vm.emitEarcon(.micLive)
             #expect(earcon.played.isEmpty)
 
             vm.isPlayingQuestionTTS = false
-            vm.emitEarcon(.commandAck)
-            #expect(earcon.played == [.commandAck], "cue must fire once TTS ends, got \(earcon.played)")
+            vm.emitEarcon(.micLive)
+            #expect(earcon.played == [.micLive], "cue must fire once TTS ends, got \(earcon.played)")
         }
     }
 
     // MARK: - "Recording sounds" setting (#68)
 
-    /// #68: the Settings toggle must actually silence the recording pair —
-    /// otherwise the user-facing switch is a lie. Only mic-live/got-it are
-    /// gated; command-ack and skip stay on as driving-safety feedback, so a
-    /// driver still hears that a spoken command landed.
-    @Test("recording sounds off silences mic-live and got-it but not command cues")
-    func recordingSoundsToggleGatesOnlyRecordingPair() async {
+    /// #188 G6 (founder 2026-10-06, earcons were "really annoying and
+    /// frequent"): the recording cues are taps except mic-live. Since founder
+    /// 2026-11-22 the command ack also ticks, so a command is heard as well as
+    /// felt; speech-start and got-it stay taps, whatever the setting.
+    @Test("only mic-live and the command tick make a sound; the other cues are haptic only")
+    func onlyMicLiveHasATone() async {
+        await withMainSerialExecutor {
+            let (vm, earcon) = makeVM()
+
+            for cue in Earcon.allCases { vm.emitEarcon(cue) }
+
+            #expect(earcon.played == [.micLive, .commandAck, .notUnderstood], "only mic-live, the tick and the buzz may play a tone, got \(earcon.played)")
+            #expect(earcon.hapticsOnly == [.speechStart, .gotIt])
+        }
+    }
+
+    /// WHY: the policy lives in one pure rule; a cue added later must opt in to
+    /// a tone explicitly, and every cue (tone or not) must still be felt.
+    @Test("every cue keeps a haptic; exactly mic-live and the command tick have a tone")
+    func toneRuleAndHaptics() {
+        #expect(Earcon.allCases == [.micLive, .speechStart, .gotIt, .commandAck, .notUnderstood])
+        #expect(Earcon.allCases.filter(\.hasTone) == [.micLive, .commandAck, .notUnderstood])
+    }
+
+    /// #68: the Settings toggle must actually silence the one remaining tone —
+    /// otherwise the user-facing switch is a lie. The tap stays, so the mic
+    /// opening is still felt (founder 2026-09-25).
+    @Test("recording sounds off silences every tone but keeps the haptics")
+    func recordingSoundsToggleSilencesMicLiveTone() async {
         await withMainSerialExecutor {
             let (vm, earcon) = makeVM()
             vm.settings.recordingSoundsEnabled = false
@@ -164,13 +177,9 @@ struct EarconTests {
             vm.emitEarcon(.micLive)
             vm.emitEarcon(.gotIt)
             vm.emitEarcon(.commandAck)
-            vm.emitEarcon(.skipConfirm)
 
-            #expect(earcon.played == [.commandAck, .skipConfirm],
-                    "with recording sounds off only command/skip cues may play, got \(earcon.played)")
-            // #185 track F (founder 2026-09-25): silent is not unconfirmed —
-            // the recording pair still taps.
-            #expect(earcon.hapticsOnly == [.micLive, .gotIt])
+            #expect(earcon.played.isEmpty, "with recording sounds off nothing may sound, got \(earcon.played)")
+            #expect(earcon.hapticsOnly == [.micLive, .gotIt, .commandAck])
         }
     }
 

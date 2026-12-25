@@ -26,7 +26,22 @@
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<true/>
+#ifdef CARPLAY
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>CPTemplateApplicationSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>CarPlay</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+#endif
 	</dict>
+#ifdef DEBUG
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -38,6 +53,7 @@
 			</array>
 		</dict>
 	</array>
+#endif
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
@@ -57,26 +73,18 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>UISupportedInterfaceOrientations~ipad</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>We need microphone access to record your quiz answers hands-free while driving.</string>
+	<string>Trubbo uses the microphone to hear your spoken quiz answers and voice commands.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Voice commands let you control the quiz hands-free. Recognition happens on your device.</string>
+	<string>Lets you control the quiz with voice commands like “next”. Recognition stays on your device.</string>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Anton-Regular.ttf</string>
-		<string>IBMPlexMono-Regular.ttf</string>
-		<string>IBMPlexMono-Medium.ttf</string>
-		<string>Inter-Regular.ttf</string>
-		<string>Inter-Medium.ttf</string>
-		<string>Inter-SemiBold.ttf</string>
-		<string>Inter-Bold.ttf</string>
+		<string>RethinkSans-SemiBold.ttf</string>
+		<string>RethinkSans-Bold.ttf</string>
+		<string>RethinkSans-ExtraBold.ttf</string>
+		<string>Manrope-SemiBold.ttf</string>
+		<string>Manrope-Bold.ttf</string>
+		<string>Manrope-ExtraBold.ttf</string>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>

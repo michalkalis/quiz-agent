@@ -24,7 +24,8 @@ import ViewInspector
 @MainActor
 private func makeQuestion(
     explanation: String? = nil,
-    sourceUrl: String? = "https://www.nasa.gov/uranus"
+    sourceUrl: String? = "https://www.nasa.gov/uranus",
+    factChecked: Bool? = nil
 ) -> Question {
     Question(
         id: "q_test",
@@ -39,7 +40,8 @@ private func makeQuestion(
         mediaUrl: nil,
         imageSubtype: nil,
         explanation: explanation,
-        generatedBy: nil
+        generatedBy: nil,
+        factChecked: factChecked
     )
 }
 
@@ -72,9 +74,9 @@ struct ResultViewInspectorTests {
     // MARK: - Correct variant
 
     /// #131 Track D Variant A: the band states the outcome ONCE — the big
-    /// "NAILED IT." word plus the check badge. The old "correct" status chip is
+    /// "Correct" word plus the check badge. The old "correct" status chip is
     /// gone; the screen must never say the same state twice.
-    @Test("Correct evaluation renders the verdict band, NAILED word and 'your answer' panel")
+    @Test("Correct evaluation renders the verdict label, Nailed it word and 'the answer' panel")
     func correctVariantRendersVerdictAndAnswerPanel() async throws {
         let evaluation = Evaluation(
             userAnswer: "Uranus", result: .correct, points: 1.0,
@@ -84,25 +86,91 @@ struct ResultViewInspectorTests {
 
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "NAILED IT.") }
+            #expect(throws: Never.self) { try tree.find(text: "Correct") }
             #expect(throws: (any Error).self, "the status chip must not repeat the verdict") {
                 try tree.find(text: "correct")
             }
             #expect(throws: Never.self) {
                 try tree.find(ViewType.Image.self, where: { try $0.actualImage().name() == "checkmark" })
             }
-            // Answer panel: correct-branch label + the answer itself.
-            #expect(throws: Never.self) { try tree.find(text: "your answer") }
+            // #250 (variant A): a right answer said word for word is the
+            // headline by itself, with no "Correct answer" label to repeat it.
+            #expect(throws: (any Error).self) { try tree.find(text: "Correct answer") }
             #expect(throws: Never.self) { try tree.find(text: "Uranus") }
+        }
+    }
+
+    // MARK: - #250 variant A: the player's answer is the headline
+
+    /// WHY (founder, TF 1.3 b93): "nie je jasné, čo je moja odpoveď a čo
+    /// správna". On a miss the player's own answer leads, struck, and the
+    /// correct one follows under its label; a right answer heard differently
+    /// shows the exact wording small under it.
+    @Test("a miss leads with the player's answer, the correct one under its label")
+    func missLeadsWithPlayersAnswer() async throws {
+        let evaluation = Evaluation(
+            userAnswer: "Saturn", result: .incorrect, points: 0,
+            correctAnswer: "Uranus", questionId: "q_test", explanation: nil
+        )
+        let view = ResultView(viewModel: makeViewModel(evaluation: evaluation))
+
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            let said = try tree.find(viewWithAccessibilityIdentifier: "result.said")
+            let answer = try tree.find(viewWithAccessibilityIdentifier: "result.answer")
+            #expect(try said.text().string() == "Saturn")
+            #expect(try answer.text().string() == "Uranus")
+            #expect(throws: Never.self) { try tree.find(text: "Correct answer") }
+            #expect(throws: (any Error).self, "the old small 'Your answer' row is back") {
+                try tree.find(text: "Your answer")
+            }
+        }
+    }
+
+    @Test("a right answer heard differently shows the exact wording under it")
+    func heardDifferentlyShowsExactWording() async throws {
+        let evaluation = Evaluation(
+            userAnswer: "Eva Farna", result: .correct, points: 1,
+            correctAnswer: "Ewa Farná", questionId: "q_test", explanation: nil
+        )
+        let view = ResultView(viewModel: makeViewModel(evaluation: evaluation))
+
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            #expect(try tree.find(viewWithAccessibilityIdentifier: "result.heard").text().string() == "Eva Farna")
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.answer") }
+        }
+    }
+
+    /// WHY (founder 2026-11-26): the silent green dot of an approved question
+    /// read as an unexplained element on the result. A badge asking for a
+    /// check stays, it carries words.
+    @Test("the result hides the approved dot, keeps a badge that asks for a check", arguments: ["approved", "pending_review"])
+    func approvedDotHiddenOnResult(badge: String) async throws {
+        let evaluation = Evaluation(
+            userAnswer: "Uranus", result: .correct, points: 1,
+            correctAnswer: "Uranus", questionId: "q_test", explanation: nil
+        )
+        let question = Question(
+            id: "q_test", question: "Which planet rotates on its side?", type: .text,
+            possibleAnswers: nil, difficulty: "medium", topic: "Astronomy", category: "adults",
+            sourceUrl: nil, sourceExcerpt: nil, mediaUrl: nil, imageSubtype: nil,
+            explanation: nil, generatedBy: nil, reviewBadge: badge
+        )
+        let view = ResultView(viewModel: makeViewModel(evaluation: evaluation, question: question), debugSurfaces: true)
+
+        try await ViewHosting.host(view) {
+            let shown = (try? view.inspect().find(viewWithAccessibilityIdentifier: "result.reviewBadge")) != nil
+            #expect(shown == (badge != "approved"))
         }
     }
 
     // MARK: - Incorrect variant
 
-    /// Incorrect: the band says "MISSED IT." once (xmark badge, no "not quite"
+    /// Incorrect: the band says "Wrong" once (xmark badge, no "incorrect"
     /// chip), the card labels the revealed answer "the answer", and what the
     /// driver said drops to the muted meta row under the card.
-    @Test("Incorrect evaluation renders MISSED word, 'the answer' panel and 'you said' line")
+    @Test("Incorrect evaluation renders Missed word, 'the answer' panel and 'you said' line")
     func incorrectVariantRendersAnswerPanel() async throws {
         let evaluation = Evaluation(
             userAnswer: "Saturn", result: .incorrect, points: 0.0,
@@ -112,28 +180,28 @@ struct ResultViewInspectorTests {
 
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "MISSED IT.") }
+            #expect(throws: Never.self) { try tree.find(text: "Wrong") }
             #expect(throws: (any Error).self, "the status chip must not repeat the verdict") {
-                try tree.find(text: "not quite")
+                try tree.find(text: "incorrect")
             }
             #expect(throws: Never.self) {
                 try tree.find(ViewType.Image.self, where: { try $0.actualImage().name() == "xmark" })
             }
             // The revealed correct answer is the dominant text under "the answer".
-            #expect(throws: Never.self) { try tree.find(text: "the answer") }
+            #expect(throws: Never.self) { try tree.find(text: "Correct answer") }
             #expect(throws: Never.self) { try tree.find(text: "Uranus") }
-            // The wrong answer is footnoted in the meta row's "you said" entry.
-            #expect(throws: Never.self) { try tree.find(text: "you said") }
+            // The wrong answer is the quiet struck-through "you said" line.
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.said") }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.metaRow") }
             // NAILED must NOT appear.
-            #expect(throws: (any Error).self) { try tree.find(text: "NAILED IT.") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Correct") }
         }
     }
 
     // MARK: - Skipped variant (#131 Track D)
 
-    /// A skip must never render "MISSED IT. / not quite" over an answer the
-    /// driver never gave — it gets its own neutral verdict: a "SKIPPED."
+    /// A skip must never render "MISSED IT. / incorrect" over an answer the
+    /// driver never gave — it gets its own neutral verdict: a "Skipped"
     /// headline over a neutral dash badge, and no MISSED/NAILED word at all.
     @Test("Skipped evaluation renders neutral SKIPPED verdict, not MISSED IT")
     func skippedVariantRendersNeutralVerdict() async throws {
@@ -145,14 +213,14 @@ struct ResultViewInspectorTests {
 
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "SKIPPED.") }
+            #expect(throws: Never.self) { try tree.find(text: "Skipped") }
             #expect(throws: Never.self) {
                 try tree.find(ViewType.Image.self, where: { try $0.actualImage().name() == "minus" })
             }
             // The wrong verdicts must NOT appear.
-            #expect(throws: (any Error).self) { try tree.find(text: "MISSED IT.") }
-            #expect(throws: (any Error).self) { try tree.find(text: "not quite") }
-            #expect(throws: (any Error).self) { try tree.find(text: "NAILED IT.") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Wrong") }
+            #expect(throws: (any Error).self) { try tree.find(text: "incorrect") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Correct") }
         }
     }
 
@@ -168,7 +236,7 @@ struct ResultViewInspectorTests {
 
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: (any Error).self) { try tree.find(text: "you said") }
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "result.said") }
         }
     }
 
@@ -188,7 +256,7 @@ struct ResultViewInspectorTests {
         }
     }
 
-    /// A genuine wrong answer must still show "MISSED IT." — the new `.skipped`
+    /// A genuine wrong answer must still show "Wrong" — the new `.skipped`
     /// branch must not swallow the existing incorrect path.
     @Test("Wrong answer still renders MISSED IT after the skipped verdict was added")
     func incorrectVariantStillRendersMissedIt() async throws {
@@ -200,9 +268,9 @@ struct ResultViewInspectorTests {
 
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "MISSED IT.") }
-            #expect(throws: Never.self) { try tree.find(text: "you said") }
-            #expect(throws: (any Error).self) { try tree.find(text: "SKIPPED.") }
+            #expect(throws: Never.self) { try tree.find(text: "Wrong") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.said") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Skipped") }
         }
     }
 
@@ -221,7 +289,7 @@ struct ResultViewInspectorTests {
 
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "MISSED IT.") }
+            #expect(throws: Never.self) { try tree.find(text: "Wrong") }
             #expect(vm.resultEvaluation?.result == .partiallyCorrect)
             #expect(vm.resultEvaluation?.points == 0.5)
         }
@@ -229,9 +297,9 @@ struct ResultViewInspectorTests {
 
     // MARK: - Explanation "why" block on BOTH outcomes (gated on text, not correctness)
 
-    /// When explanation text exists, the "why" label + "hear it" control render on
-    /// a CORRECT answer.
-    @Test("Explanation present: 'why' + 'hear it' render on a correct answer")
+    /// When explanation text exists, the "why" label and the tappable text render
+    /// on a CORRECT answer.
+    @Test("Explanation present: 'why' + tappable text render on a correct answer")
     func explanationRendersOnCorrect() async throws {
         let evaluation = Evaluation(
             userAnswer: "Uranus", result: .correct, points: 1.0,
@@ -243,14 +311,15 @@ struct ResultViewInspectorTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(text: "why") }
-            #expect(throws: Never.self) { try tree.find(text: "hear it") }
+            // #250: read aloud by itself; the text is the tap to hear it again.
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.explanationRead") }
             #expect(throws: Never.self) { try tree.find(text: "Uranus is tipped about 98 degrees.") }
         }
     }
 
     /// The SAME "why" block renders on an INCORRECT answer — the explanation is
     /// gated on the text existing, never on correctness (issue #127 fix).
-    @Test("Explanation present: 'why' + 'hear it' render on an incorrect answer too")
+    @Test("Explanation present: 'why' + tappable text render on an incorrect answer too")
     func explanationRendersOnIncorrect() async throws {
         let evaluation = Evaluation(
             userAnswer: "Saturn", result: .incorrect, points: 0.0,
@@ -262,7 +331,8 @@ struct ResultViewInspectorTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(text: "why") }
-            #expect(throws: Never.self) { try tree.find(text: "hear it") }
+            // #250: read aloud by itself; the text is the tap to hear it again.
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.explanationRead") }
         }
     }
 
@@ -309,6 +379,31 @@ struct ResultViewInspectorTests {
         }
     }
 
+    /// #256.2: the player is told "Verified" only for a question the server marked
+    /// fact-checked; any other question keeps the plain "source". A regression
+    /// that always (or never) shows it fails one of these two.
+    @Test("Source link reads 'Verified · source' only when the question is fact-checked")
+    func sourceLinkShowsVerifiedOnlyForFactChecked() async throws {
+        let evaluation = Evaluation(
+            userAnswer: "Uranus", result: .correct, points: 1.0,
+            correctAnswer: "Uranus", questionId: "q_test", explanation: nil
+        )
+        let checked = ResultView(viewModel: makeViewModel(
+            evaluation: evaluation, question: makeQuestion(factChecked: true)
+        ))
+        try await ViewHosting.host(checked) {
+            let tree = try checked.inspect()
+            #expect(throws: Never.self) { try tree.find(text: "Verified · source") }
+            #expect(throws: (any Error).self) { try tree.find(text: "source") }
+        }
+        let plain = ResultView(viewModel: makeViewModel(evaluation: evaluation))
+        try await ViewHosting.host(plain) {
+            let tree = try plain.inspect()
+            #expect(throws: Never.self) { try tree.find(text: "source") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Verified · source") }
+        }
+    }
+
     /// And on a correct answer — the source line is symmetric.
     @Test("Source line renders on a correct answer when sourceUrl exists")
     func sourceLineRendersOnCorrectWhenUrlExists() async throws {
@@ -345,11 +440,11 @@ struct ResultViewInspectorTests {
         }
     }
 
-    // MARK: - Footer consolidation
+    // MARK: - Footer
 
-    /// Footer consolidates to one row: STAY pill + "Next question" CTA. The old
-    /// "Why is this correct?" ghost button is cut on BOTH outcomes.
-    @Test("Footer shows STAY + Next question; the cut 'Why is this correct?' ghost is gone")
+    /// The footer is the "Next" CTA alone (TF build 90 dropped the STAY pill,
+    /// `ResultScreenC1Tests`). The old "Why is this correct?" ghost stays cut.
+    @Test("Footer shows Next; the cut 'Why is this correct?' ghost is gone")
     func footerIsConsolidatedSingleRow() async throws {
         let evaluation = Evaluation(
             userAnswer: "Uranus", result: .correct, points: 1.0,
@@ -360,31 +455,7 @@ struct ResultViewInspectorTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(button: "Next") }
-            #expect(throws: Never.self) { try tree.find(text: "STAY") }
             #expect(throws: (any Error).self) { try tree.find(button: "Why is this correct?") }
-        }
-    }
-
-    /// #131 Track D: "Next question" is the primary CTA and must sit LEFT of the
-    /// STAY/RESUME pill (swapped from the #127 layout, founder spec). Asserted by
-    /// document order of the two footer buttons, which mirrors left-to-right
-    /// layout order in the underlying HStack.
-    @Test("Footer button order: Next question precedes the STAY pill")
-    func footerNextQuestionPrecedesStayPill() async throws {
-        let evaluation = Evaluation(
-            userAnswer: "Uranus", result: .correct, points: 1.0,
-            correctAnswer: "Uranus", questionId: "q_test", explanation: nil
-        )
-        let view = ResultView(viewModel: makeViewModel(evaluation: evaluation))
-
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            // Document order of Text nodes mirrors left-to-right HStack layout
-            // order; "Next question" is the CTA's label, "STAY" the pill's.
-            let texts = try tree.findAll(ViewType.Text.self).compactMap { try? $0.string() }
-            let nextIndex = try #require(texts.firstIndex(of: "Next"))
-            let stayIndex = try #require(texts.firstIndex(of: "STAY"))
-            #expect(nextIndex < stayIndex)
         }
     }
 
@@ -406,8 +477,8 @@ struct ResultViewInspectorTests {
             // Footer still works.
             #expect(throws: Never.self) { try tree.find(button: "Next") }
             // Neutral: neither verdict word appears.
-            #expect(throws: (any Error).self) { try tree.find(text: "NAILED IT.") }
-            #expect(throws: (any Error).self) { try tree.find(text: "MISSED IT.") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Correct") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Wrong") }
             #expect(vm.resultEvaluation == nil)
         }
     }
@@ -427,7 +498,7 @@ struct ResultViewInspectorTests {
             // Recap label + stem (from the seeded question), not the answer branch.
             #expect(throws: Never.self) { try tree.find(text: "the question") }
             #expect(throws: Never.self) { try tree.find(text: "Which planet rotates on its side?") }
-            #expect(throws: (any Error).self) { try tree.find(text: "the answer") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Correct answer") }
         }
     }
 
@@ -471,7 +542,33 @@ struct ResultViewInspectorTests {
 
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "00 / 05") }
+            let counter = try tree.find(viewWithAccessibilityIdentifier: "question.counter")
+            #expect(try counter.text().string() == "0/5")
+        }
+    }
+
+    // MARK: - #188 G9 (D9): one top bar for question and result
+
+    /// The result used to draw its own row (✕ + logo + "03 / 10") with the
+    /// TestFlight chips floated over it; at large text the counter landed on the
+    /// chips. It now wears the question screen's native toolbar (sound and pause
+    /// in the same places) and the same header, so the count can only scale.
+    @Test("the result shares the question screen's toolbar and header")
+    func resultSharesQuizChrome() async throws {
+        let vm = makeViewModel(evaluation: Evaluation(
+            userAnswer: "Paris", result: .correct, points: 1.0,
+            correctAnswer: "Paris", questionId: "q_test", explanation: nil
+        ))
+        let view = ResultView(viewModel: vm, ratingEntry: nil)
+        try await ViewHosting.host(view) {
+            #expect(QuizToolbarInspection.hasToolbar(view), "the native quiz toolbar, as on the question screen")
+            #expect(
+                (try? QuizToolbarInspection.bodyOccurrences(of: "question.closeButton", in: view)) == 0,
+                "the ✕ lives in the toolbar, not a hand-drawn row"
+            )
+            let tree = try view.inspect()
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.progress") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.counter") }
         }
     }
 
@@ -498,8 +595,59 @@ struct ResultViewInspectorTests {
             #expect(throws: (any Error).self) {
                 _ = try tree.find(viewWithAccessibilityIdentifier: "result.readAloud")
             }
+            // #250: the explanation reads itself by default; tapping its text
+            // is the one replay left.
             #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "result.hearIt")
+                try tree.find(viewWithAccessibilityIdentifier: "result.explanationRead")
+            }
+        }
+    }
+
+    // MARK: - #250: "hear it" only when the result does not read by itself
+
+    /// #250: with explanations the result reads its explanation by itself, so
+    /// a "hear it" button beside it would only repeat what is already playing.
+    @Test("'hear it' is hidden while the result reads its explanation")
+    func hearItHiddenDuringAutoRead() async throws {
+        let why = "Paris has been the capital since the 10th century."
+        let evaluation = Evaluation(
+            userAnswer: "Paris", result: .correct, points: 1.0,
+            correctAnswer: "Paris", questionId: "q_test", explanation: why
+        )
+        let vm = makeViewModel(evaluation: evaluation, question: makeQuestion(explanation: why))
+        let view = ResultView(viewModel: vm)
+
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            #expect((try? tree.find(viewWithAccessibilityIdentifier: "result.hearIt")) == nil)
+            #expect(throws: Never.self, "a tap on the text still reads it") {
+                try tree.find(viewWithAccessibilityIdentifier: "result.explanationRead")
+            }
+        }
+    }
+
+    /// #260 (founder 2026-12-13): reverses #252. The Timed game's result carries
+    /// the explanation and source like any other; they are what the player
+    /// gets for the question, whatever the pace.
+    @Test("The explanation and the source are shown with Timed on and off", arguments: [false, true])
+    func timedGameShowsExplanationToo(quickGame: Bool) async throws {
+        let why = "Paris has been the capital since the 10th century."
+        let evaluation = Evaluation(
+            userAnswer: "Paris", result: .correct, points: 1.0,
+            correctAnswer: "Paris", questionId: "q_test", explanation: why
+        )
+        let vm = makeViewModel(evaluation: evaluation, question: makeQuestion(explanation: why))
+        vm.settings.quickGame = quickGame
+        let view = ResultView(viewModel: vm)
+
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            let explanation = try? tree.find(viewWithAccessibilityIdentifier: "result.explanation")
+            let source = try? tree.find(viewWithAccessibilityIdentifier: "result.source")
+            #expect(explanation != nil, "the explanation is missing (quickGame: \(quickGame))")
+            #expect(source != nil, "the source is missing (quickGame: \(quickGame))")
+            #expect(throws: Never.self, "the verdict stays in both modes") {
+                try tree.find(viewWithAccessibilityIdentifier: "result.verdict")
             }
         }
     }
@@ -549,8 +697,9 @@ struct ResultViewInspectorTests {
                     _ = try tree.find(text: banned)
                 }
             }
-            let meta = try tree.find(viewWithAccessibilityIdentifier: "result.metaRow")
-            #expect(throws: Never.self) { try meta.find(text: "you said") }
+            // #194 R-Wrong: "you said" moved from the meta row up under the
+            // answer on the card — the driver sees both answers together.
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.said") }
         }
     }
 
@@ -675,20 +824,26 @@ struct ResultViewSkipHapticTests {
         #expect(ResultView.haptic(for: .skipped) != ResultView.haptic(for: .incorrect))
     }
 
-    @Test("non-skip results keep their existing haptics")
+    /// #188 G5 (founder 2026-10-06): a miss is shown mildly ("not quite"), so
+    /// it must not be felt as the harshest pattern the system has — one soft
+    /// tap for every non-correct verdict, and a correct answer still feels
+    /// different from a miss.
+    @Test("a miss gets one soft tap, never the error or warning buzz")
     @MainActor
-    func nonSkipHapticsUnchanged() {
+    func missHapticIsSoftTap() {
         #expect(ResultView.haptic(for: .correct) == .success)
-        #expect(ResultView.haptic(for: .incorrect) == .error)
-        #expect(ResultView.haptic(for: .partiallyCorrect) == .warning)
-        #expect(ResultView.haptic(for: .partiallyIncorrect) == .warning)
+        for result in [Evaluation.EvaluationResult.incorrect, .partiallyCorrect, .partiallyIncorrect] {
+            #expect(ResultView.haptic(for: result) == ResultView.missHaptic)
+            #expect(ResultView.haptic(for: result) != .error)
+            #expect(ResultView.haptic(for: result) != .warning)
+        }
     }
 }
 
-// MARK: - CTA countdown + STAY/RESUME pill (#108B / #127)
+// MARK: - CTA countdown (#108B)
 
-/// #108B: the auto-advance countdown lives inside the "Next question" CTA. #127
-/// consolidates the escape hatch into a single STAY/RESUME pill in the same row.
+/// #108B: the auto-advance countdown lives inside the "Next question" CTA. The
+/// pause is the toolbar's (TF build 90 removed the STAY/RESUME pill).
 @Suite("ResultView CTA Countdown Tests")
 @MainActor
 struct ResultViewCTACountdownTests {
@@ -708,7 +863,7 @@ struct ResultViewCTACountdownTests {
         return vm
     }
 
-    @Test("Active auto-advance shows the seconds chip in the CTA and the STAY pill")
+    @Test("Active auto-advance shows the seconds chip in the CTA")
     func activeCountdownShowsChipAndStay() async throws {
         let vm = makeCountdownViewModel(countdown: 7)
         let view = ResultView(viewModel: vm)
@@ -717,11 +872,10 @@ struct ResultViewCTACountdownTests {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(text: "7s") }
             #expect(throws: (any Error).self) { try tree.find(text: "Next in 7s") }
-            #expect(throws: Never.self) { try tree.find(text: "STAY") }
         }
     }
 
-    @Test("Paused countdown hides the chip and swaps STAY → RESUME in the same slot")
+    @Test("Paused countdown hides the chip and keeps Next")
     func pausedCountdownSwapsPill() async throws {
         let vm = makeCountdownViewModel(countdown: 7)
         vm.isPaused = true
@@ -730,8 +884,6 @@ struct ResultViewCTACountdownTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: (any Error).self) { try tree.find(text: "7s") }
-            #expect(throws: (any Error).self) { try tree.find(text: "STAY") }
-            #expect(throws: Never.self) { try tree.find(text: "RESUME") }
             #expect(throws: Never.self) { try tree.find(text: "Next") }
         }
     }

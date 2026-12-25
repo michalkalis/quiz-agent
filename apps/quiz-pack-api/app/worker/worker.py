@@ -16,8 +16,12 @@ from typing import Any, Dict
 from arq.connections import RedisSettings
 from arq.cron import cron
 from quiz_shared.paths import find_in_ancestors
+from redis.asyncio.retry import Retry
+from redis.backoff import ExponentialBackoff
+from redis.exceptions import ConnectionError as RedisConnectionError
+from redis.exceptions import TimeoutError as RedisTimeoutError
 
-from app.config import get_settings
+from app.config import WORKER_HEALTH_CHECK_INTERVAL_S, get_settings
 
 from .sweep import sweep_stuck_orders
 from .tasks import process_order
@@ -46,6 +50,20 @@ async def on_startup(ctx: Dict[str, Any]) -> None:
     # too, or refund-eligible pipeline failures report nowhere.
     setup_logging()
     init_sentry(get_settings().sentry_dsn)
+
+    # #207 207.5: a worker that consumes a different queue than the one orders
+    # are routed to never sees a paid order, yet looks healthy. That split was
+    # the beta's session-queue mode, where every `fly deploy` restarted a Fly
+    # worker that had to be stopped again by hand. Refuse it, so the mistake
+    # shows up as a failed deploy instead of silently stranded orders.
+    settings = get_settings()
+    if settings.worker_queue_name != settings.order_queue_name:
+        raise RuntimeError(
+            f"WORKER_QUEUE_NAME={settings.worker_queue_name!r} but orders go to "
+            f"ORDER_QUEUE_NAME={settings.order_queue_name!r}: this worker would "
+            "never see an order. Unset both (#207: Fly worker primary, mba backup "
+            "on the same queue, docs/setup/session-worker-mba.md)."
+        )
 
     # #172 — session worker (mba, Claude Code subscription). Two fail-loud
     # gates BEFORE this process starts pulling paid orders off the queue:
@@ -78,10 +96,18 @@ async def on_startup(ctx: Dict[str, Any]) -> None:
 
     await assert_migrations_at_head(get_settings().database_url, logger)
 
+    # #207: liveness check-ins to the Sentry Cron monitor (checkin.py). A
+    # background task, not an arq cron job: cron jobs wait for a free job slot,
+    # and a worker busy with long packs would look dead.
+    from .checkin import start_checkins
+
+    ctx["checkin_task"] = start_checkins()
+
     from app.db.session import AsyncSessionLocal
     from app.generation.advanced_generator import AdvancedQuestionGenerator
     from app.generation.answer_normalizer import AnswerNormalizer
     from app.generation.expiry_classifier import ExpiryClassifier
+    from app.generation.topicality_classifier import TopicalityClassifier
     from app.scoring.multi_model_scorer import MultiModelScorer
     from app.sourcing.fact_sourcer import FactSourcer
     from app.verification.fact_verifier import FactVerifier
@@ -102,6 +128,15 @@ async def on_startup(ctx: Dict[str, Any]) -> None:
         # #166 D21b: direct_v1 by default; GEN_PROMPT_VERSION=v2_cot rolls back.
         prompt_version=feature_flags.generation_prompt_version(),
     )
+    # Founder 2026-10-08 model mix: GEN_ALT_SHARE of orders run on GEN_ALT
+    # (picked per order in `_build_stages`). A GENERATION_MODEL override pins
+    # one model and turns the mix off.
+    if not feature_flags.generation_model() and llm_factory.GEN_ALT_SHARE > 0:
+        ctx["generator_alt"] = AdvancedQuestionGenerator(
+            generation_model=llm_factory.GEN_ALT,
+            critique_model=feature_flags.critique_model() or llm_factory.CRITIQUE,
+            prompt_version=feature_flags.generation_prompt_version(),
+        )
     # 46.A2b — fail-safe to drop when GOOGLE_API_KEY is absent.
     ctx["answer_normalizer"] = AnswerNormalizer()
     # Issue #76 F-3b — post-generation expiry classifier, default OFF. Dormant
@@ -110,6 +145,11 @@ async def on_startup(ctx: Dict[str, Any]) -> None:
     ctx["expiry_classifier"] = (
         ExpiryClassifier() if feature_flags.expiry_classification() else None
     )
+    # Issue #195 — fresh-question boost classifier, default ON (founder: runs
+    # on every generation); TOPICALITY_CLASSIFICATION=0 leaves it `None`.
+    ctx["topicality_classifier"] = (
+        TopicalityClassifier() if feature_flags.topicality_classification() else None
+    )
     ctx["fact_verifier"] = FactVerifier()
     # 46.B6 — logical-consistency judge for lateral puzzles; fail-safe to
     # `uncertain` when GOOGLE_API_KEY is absent.
@@ -117,8 +157,11 @@ async def on_startup(ctx: Dict[str, Any]) -> None:
     # #135 D10 — round-trip answerability checker (cheap blind-player proxy);
     # stage inclusion is flag-gated in tasks._build_stages.
     from app.verification.answerability import AnswerabilityChecker
+    from app.verification.casual_player import CasualPlayerChecker
 
     ctx["answerability_checker"] = AnswerabilityChecker()
+    # #201 — runs only where CASUAL_PLAYER_GATE / _CATEGORIES say so.
+    ctx["casual_player_checker"] = CasualPlayerChecker()
     # #160 — answer-blind auditor of the logical_puzzle routing marker (P4:
     # no model-controlled routing); same mid-class model role as answerability.
     from app.verification.shape_classifier import ShapeClassifier
@@ -151,7 +194,6 @@ async def on_startup(ctx: Dict[str, Any]) -> None:
         )
     ctx["gold_standard_path"] = _GOLD_STANDARD_PATH
 
-    settings = get_settings()
     logger.info(
         "worker on_startup: collaborators initialised gateway=%s queue_name=%s "
         "max_jobs=%s job_timeout=%s",
@@ -160,6 +202,33 @@ async def on_startup(ctx: Dict[str, Any]) -> None:
         settings.worker_max_jobs,
         settings.worker_job_timeout_s,
     )
+
+
+def _worker_redis_settings(dsn: str) -> RedisSettings:
+    """RedisSettings that ride out a dropped connection instead of dying on it.
+
+    #193: redis-py 5 retries nothing by default, and ARQ's poll loop has no
+    error handling of its own, so a single "Connection closed by server" (the
+    mba worker reaches Redis through a `fly proxy` tunnel) killed the worker
+    and every pack run in it. Reconnect with backoff (2+4+8+16+30+30 ≈ 90 s);
+    an outage longer than that still exits, loudly, and the supervisor
+    (launchd on mba, Fly on the Fly worker) restarts the process. WATCHed
+    transactions are never retried by redis-py, so job pickup stays atomic.
+
+    #207 207.29: the retry above does not cover the FIRST connect at boot;
+    ARQ's own startup loop does (``conn_*``), and its default (5 tries, 1 s
+    apart, 1 s connect timeout) gave up within ~5-11 s. On 2026-10-16 a Fly
+    host crash took Redis away for minutes; every boot exited and Fly stopped
+    the worker for good. Boot now waits up to ~10 min (120 tries, 5 s apart,
+    5 s connect timeout: Fly's private network can be slow on a fresh boot).
+    """
+    rs = RedisSettings.from_dsn(dsn)
+    rs.retry_on_error = [RedisConnectionError, RedisTimeoutError]
+    rs.retry = Retry(ExponentialBackoff(cap=30, base=1), retries=6)
+    rs.conn_timeout = 5
+    rs.conn_retries = 120
+    rs.conn_retry_delay = 5
+    return rs
 
 
 class WorkerSettings:
@@ -176,7 +245,8 @@ class WorkerSettings:
     heartbeat in tasks.process_order, not from this timeout.
     """
 
-    redis_settings: RedisSettings = RedisSettings.from_dsn(get_settings().redis_url)
+    redis_settings: RedisSettings = _worker_redis_settings(get_settings().redis_url)
+    health_check_interval: int = WORKER_HEALTH_CHECK_INTERVAL_S
     functions = [process_order]
     # #103 F4 — periodic recovery for orders stuck in 'pending'/'in_progress'
     # (dead worker, Redis blip between commit and enqueue). `run_at_startup`

@@ -133,6 +133,47 @@ def expiry_classification() -> bool:
     return _truthy(os.getenv("EXPIRY_CLASSIFICATION"))
 
 
+def topicality_classification() -> bool:
+    """Issue #195: run the post-generation topicality classifier that stamps
+    the fresh-question selection boost (``boost_until``).
+
+    ``True`` by default — founder 2026-10-08: it runs on every generation
+    (one batched call per generation stage run). Set
+    ``TOPICALITY_CLASSIFICATION=0``/``false`` to leave every question unboosted.
+    """
+    return _default_on(os.getenv("TOPICALITY_CLASSIFICATION"))
+
+
+def local_scope_classification() -> bool:
+    """Issue #206: label every question the corpus importer inserts with the
+    country it is tied to (``local_scope``), so "skip local questions" works
+    for new rows without a manual step.
+
+    ``True`` by default — founder 2026-10-15: new questions are labelled the
+    same way as the existing corpus. Set ``LOCAL_SCOPE_CLASSIFICATION=0`` to
+    import unlabelled; ``scripts/classify_local_scope.py`` picks those up.
+    """
+    return _default_on(os.getenv("LOCAL_SCOPE_CLASSIFICATION"))
+
+
+def naturalness_check() -> bool:
+    """#211: on import, check every new native sk/cs corpus row for calques and
+    empty home hooks and record the verdict (a label, never a gate). Default
+    on; ``NATURALNESS_CHECK=0`` imports unchecked and
+    ``scripts/check_naturalness.py`` picks those rows up later.
+    """
+    return _default_on(os.getenv("NATURALNESS_CHECK"))
+
+
+def naturalness_autofix() -> bool:
+    """#211 211.4: on import, replace a flagged sk/cs row's text with the
+    check's smallest-edit rewrite (the original stays in provenance). Founder
+    2026-10-23 chose auto-fix over label-only; OFF until the second blind
+    round of the stricter rewrites passes (``NATURALNESS_AUTOFIX=1``).
+    """
+    return _truthy(os.getenv("NATURALNESS_AUTOFIX"))
+
+
 def mcq_critique_telemetry() -> bool:
     """Lever D (Phase 4): run the self_critique judge over the MCQ sub-batch
     questions as **telemetry** — annotate each kept question with a
@@ -192,6 +233,41 @@ def answerability_check() -> bool:
     ``ANSWERABILITY_CHECK=0`` to remove the stage entirely.
     """
     return _default_on(os.getenv("ANSWERABILITY_CHECK"))
+
+
+def casual_player_gate() -> str:
+    """#201: the "casual player" check in ScoringStage — ``off`` / ``shadow`` / ``on``.
+
+    ``CASUAL_PLAYER_GATE=1`` drops questions a casual adult in the player's
+    country has no real chance at (or whose stem gives the answer away);
+    ``shadow`` only records the verdict. Default ``off`` until the founder's
+    blind comparison (issue-201 201.4) shows no quality loss.
+    """
+    raw = (os.getenv("CASUAL_PLAYER_GATE") or "").strip().lower()
+    if raw == "shadow":
+        return "shadow"
+    return "on" if raw in _TRUTHY else "off"
+
+
+def casual_player_applies(category: str | None) -> bool:
+    """#201: whether the casual-player check covers ``category``.
+
+    One switch for both readers — ScoringStage (runs the check) and the
+    answerability checker (skips its open-text ``wrong_answer`` drop, which a
+    pre-cutoff blind model fails on every fair post-cutoff question).
+    ``CASUAL_PLAYER_CATEGORIES`` is a comma list, default ``entertainment``.
+    """
+    if casual_player_gate() == "off" or not category:
+        return False
+    raw = os.getenv("CASUAL_PLAYER_CATEGORIES") or "entertainment"
+    return category.strip().lower() in {
+        c.strip().lower() for c in raw.split(",") if c.strip()
+    }
+
+
+def casual_player_floor() -> int:
+    """#201: minimum estimated % of casual adults who'd get it (default 25)."""
+    return _int_env("CASUAL_PLAYER_FLOOR", 25, minimum=0)
 
 
 def overgen_multiplier() -> int:
@@ -279,6 +355,56 @@ def generation_prompt_version() -> str:
     return (os.getenv("GEN_PROMPT_VERSION") or "").strip() or "direct_v1"
 
 
+def gen_house_style() -> bool:
+    """#203 203.9: append the house style (``prompts/house_style.md`` — the
+    founder's taste brief, hard rules, and for sk/cs the home-country share)
+    to every generation prompt as its own section after the order brief.
+
+    OFF by default until the blind round; ``GEN_HOUSE_STYLE=1`` turns it on.
+    The #202 weekly job ignores this secret: ``fresh_pins`` sets it from
+    ``FRESH_HOUSE_STYLE`` instead.
+    """
+    return _truthy(os.getenv("GEN_HOUSE_STYLE"))
+
+
+def gen_house_style_v2() -> bool:
+    """#211: house style v2 — sk/cs written natively (examples from the
+    founder's 9-10 sk/cs ratings, no bolted-on home hook, no English calques)
+    and the "every part of the question earns its place" rule for all
+    languages. Also swaps the English output-language override for a native
+    sk/cs one. OFF until the founder's blind round (``GEN_HOUSE_STYLE_V2=1``).
+    """
+    return _truthy(os.getenv("GEN_HOUSE_STYLE_V2"))
+
+
+def gen_plain_stem() -> bool:
+    """#261: plain, direct questions. Appends the plain-stem rule (about four
+    in five questions one direct sentence, aim ≤ 15 words, cap 18; about one
+    in five a short context + the question, two sentences, cap 22; the
+    interesting fact goes to ``explanation``) to every adult generation
+    prompt except the open puzzle slice, and drops stems that break it
+    (``craft_guards.plain_stem_reason``) or push the context form past its
+    batch share. ON by default for all new questions (founder 2026-12-13);
+    ``GEN_PLAIN_STEM=0`` is the off-switch, byte-identical to before #261.
+    """
+    return _default_on(os.getenv("GEN_PLAIN_STEM"))
+
+
+def gen_checked_claims() -> bool:
+    """#238: fewer wrong explanations. Appends the checked-claims rule to
+    every generation prompt (kids and open puzzle included): the explanation
+    and any context sentence carry only facts the writer is as sure of as of
+    the answer, no side details, no unsupported superlatives, no changing
+    figures, nothing added when writing in another language. Why: the
+    2026-12 subscription fact-check pulled 746 of 4,207 approved questions,
+    550 of them for a claim in the explanation while the answer was right.
+    ON by default for all new questions (founder 2026-12-20, after the
+    comparison run: 13 of 99 pulled without the rule, 6 of 99 with it);
+    ``GEN_CHECKED_CLAIMS=0`` is the off-switch, byte-identical to before.
+    """
+    return _default_on(os.getenv("GEN_CHECKED_CLAIMS"))
+
+
 def best_of_n() -> bool:
     """#166: best-of-N over-generation + critique + pairwise duels, now OFF
     by default (duels already ruled out in D21 #164; critique added no signal
@@ -314,7 +440,7 @@ def judge_models() -> list[str] | None:
 # Read ONLY by the corpus CLI (`scripts/generate_pack.py`) and the replay
 # harness (`scripts/replay_dedup_json.py`). `app/worker/tasks.py` never reads
 # them, so a mis-set prod secret cannot change a customer pack (locked 3).
-# Every default is OFF; nothing here is enabled in prod.
+# Every default is OFF except the gray-zone judge (founder 2026-10-22).
 
 
 def coverage_steering() -> bool:
@@ -350,8 +476,21 @@ def dedup_strictness_per_category() -> str | None:
 def dedup_grayzone_judge() -> bool:
     """#170 D7: pairwise same-fact judge for cosine 0.70–0.85. Independent of
     `JUDGE_GATE` / the session-mode judge cut — it is a dedup verdict, not a
-    quality judge."""
-    return _truthy(os.getenv("DEDUP_GRAYZONE_JUDGE"))
+    quality judge.
+
+    Default ON (founder 2026-10-22): on the 2026-10-01 corpus batch it caught
+    50 of 80 hand-dropped duplicates the 0.85 cosine missed, plus 15 the
+    review had let through, with no wrong drop. ``DEDUP_GRAYZONE_JUDGE=0``
+    turns it off."""
+    return _default_on(os.getenv("DEDUP_GRAYZONE_JUDGE"))
+
+
+def dedup_cross_language() -> bool:
+    """#229 fix 2: a native sk/cs corpus candidate is also compared with the
+    English corpus (same normalized answer + nearest English neighbours) and
+    the same-fact judge decides. Only active while the gray-zone judge is on.
+    Default ON (founder 2026-12-04); ``DEDUP_CROSS_LANGUAGE=0`` turns it off."""
+    return _default_on(os.getenv("DEDUP_CROSS_LANGUAGE"))
 
 
 def grayzone_judge_max_calls() -> int | None:
@@ -392,3 +531,74 @@ def pack_batch_schedule() -> tuple[int, ...]:
     if not sizes or any(n < 1 for n in sizes):
         return DEFAULT_PACK_BATCH_SCHEDULE
     return sizes
+
+
+def pack_max_ask() -> int:
+    """#228: most questions one customer round may ask the generator for when
+    it over-asks to cover the gates' losses. Env ``PACK_MAX_ASK`` (default 16)."""
+    return _int_env("PACK_MAX_ASK", default=16)
+
+
+def pack_topup_extra_rounds() -> int:
+    """#228: customer-pack rounds allowed beyond the ones the batch schedule
+    needs (was a fixed 2). Env ``PACK_TOPUP_EXTRA_ROUNDS`` (default 4)."""
+    return _int_env("PACK_TOPUP_EXTRA_ROUNDS", default=4)
+
+
+def pack_topup_time_budget_s() -> float:
+    """#228: no new customer round starts after this many seconds, so a slow
+    order ends on what it has (the floor check decides) instead of being
+    killed mid-round by ``STAGE_TIMEOUT_SECONDS``. Env
+    ``PACK_TOPUP_TIME_BUDGET_S``; default 80 % of the stage timeout."""
+    stage_timeout = float(os.getenv("STAGE_TIMEOUT_SECONDS", "1200") or 1200)
+    return float(_int_env("PACK_TOPUP_TIME_BUDGET_S", default=int(stage_timeout * 0.8)))
+
+
+def pack_subthemes() -> bool:
+    """#203 203.9 changes 2 + 4: split a customer pack into narrow sub-themes
+    (3-4 questions each) and drop a question whose embedding cosine to one
+    already in the pack reaches the corpus threshold.
+
+    Read only by the customer-pack worker (``app/worker/tasks.py``); the corpus
+    CLI and the #202 weekly job never ask for sub-themes. ``False`` by default
+    until the founder's blind round; OFF is behaviour-identical to before.
+    """
+    return _truthy(os.getenv("PACK_SUBTHEMES"))
+
+
+def pack_same_fact_judge() -> bool:
+    """Customer packs: the gray-zone judge's pairwise "same fact?" verdict
+    between each new question and its nearest questions already in the pack
+    (`DedupStage(in_pack_judge=...)`). Default ON: without it nothing stops a
+    true/false rewording of a question already in the pack (2026-11-18 LEGO
+    kids pack). Read only by the customer worker and ``--customer-order``;
+    ``PACK_SAME_FACT_JUDGE=0`` turns it off."""
+    return _default_on(os.getenv("PACK_SAME_FACT_JUDGE"))
+
+
+def explanation_repair() -> bool:
+    """#238: when the whole-question fact-check of a new corpus question
+    fails only on claims in the explanation, the importer has the disputed
+    claims removed and runs the language gate and the fact-check again on the
+    new text; the question is approved only if they pass, otherwise it is
+    held with its original text as before (``corpus/explanation_repair.py``).
+    A fail in the question or the answer is never repaired. Founder
+    2026-12-20: on. ``EXPLANATION_REPAIR=0`` is the off-switch and is
+    behaviour-identical to before the step existed.
+    """
+    return _default_on(os.getenv("EXPLANATION_REPAIR"))
+
+
+def pack_language_fix() -> bool:
+    """Custom packs: before each round is saved, the #211 naturalness check
+    (with a pack note: names, punctuation, answer and explanation) fixes
+    wording, spelling, names and punctuation of sk/cs/uk questions, all
+    audiences. Every proposed edit is recorded on the question
+    (``provenance.extra.text_edits``) and counted in the round's step_log
+    entry. Founder 2026-11-18: on for all custom packs, after a measured run
+    (28 trial questions: 9 fixed, no number or answer changed, about $0.20
+    per pack of 30). On by default; ``PACK_LANGUAGE_FIX=0`` is the rollback
+    lever and is behaviour-identical to before the step existed.
+    Read only by the customer-pack worker (``app/worker/tasks.py``).
+    """
+    return _default_on(os.getenv("PACK_LANGUAGE_FIX"))

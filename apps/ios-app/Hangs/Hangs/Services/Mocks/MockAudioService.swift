@@ -73,12 +73,12 @@ import os
             ) {
             case .streaming:
                 stopStreamingRecording()
-                onInterruptionBegan?()
             case .batch:
                 isRecording = false
             case .none:
                 break
             }
+            onInterruptionBegan?()
         }
 
         // #100.3. Mirrors whether the real AVAudioSession is active, so the
@@ -101,6 +101,8 @@ import os
         // when shouldFailPlayback throws (the attempt still happened).
         var playOpusCallCount = 0
         var lastPlayedData: Data?
+        /// Every clip handed to `playOpusAudio`, in order.
+        var playedData: [Data] = []
 
         /// Stop spy (tap-to-replay restart contract): proves an in-flight TTS was
         /// actually stopped before the restarted playback, which is otherwise
@@ -116,6 +118,8 @@ import os
 
         // Device management
         var availableInputDevices: [AudioDevice] = [.previewBuiltIn, .previewBluetooth]
+        /// #200: headphones on the output route; empty = none connected.
+        var bluetoothOutputDevices: [AudioDevice] = []
         var currentInputDevice: AudioDevice?
         var currentOutputDeviceName: String = "iPhone"
 
@@ -137,8 +141,36 @@ import os
         /// the command window on Home applies the mixable, non-ducking session.
         var setupQuietListeningSessionCallCount = 0
 
-        func setupQuietListeningSession() throws {
+        /// Holds the quiet switch in flight until the test calls `releaseQuietSwitch()`.
+        var holdsQuietSwitch = false
+        private var heldQuietSwitch: CheckedContinuation<Void, Never>?
+
+        func setupQuietListeningSession() async throws {
             setupQuietListeningSessionCallCount += 1
+            guard holdsQuietSwitch else { return }
+            await withCheckedContinuation { heldQuietSwitch = $0 }
+        }
+
+        func releaseQuietSwitch() {
+            heldQuietSwitch?.resume()
+            heldQuietSwitch = nil
+        }
+
+        var setupPlaybackOnlySessionCallCount = 0
+
+        func setupPlaybackOnlySession() throws {
+            setupPlaybackOnlySessionCallCount += 1
+        }
+
+        /// False mirrors launch with voice commands off (#237): the session is
+        /// still the system default, which has no mic input, so the real
+        /// engine reads a 0 Hz format and refuses to start.
+        var hasRecordingSession = true
+        var ensureRecordingSessionCallCount = 0
+
+        func ensureRecordingSession() throws {
+            ensureRecordingSessionCallCount += 1
+            hasRecordingSession = true
         }
 
         /// Counts deactivations so the scene-phase teardown tests can assert the
@@ -166,7 +198,15 @@ import os
 
         var micPermissionResult = true
 
+        /// #188 G7: what the system currently reports; a request settles it.
+        var micPermissionStatus: MicrophonePermissionStatus = .granted
+        var micPermissionRequestCount = 0
+
+        var microphonePermissionStatus: MicrophonePermissionStatus { micPermissionStatus }
+
         func requestMicrophonePermission() async -> Bool {
+            micPermissionRequestCount += 1
+            micPermissionStatus = micPermissionResult ? .granted : .denied
             return micPermissionResult
         }
 
@@ -183,6 +223,7 @@ import os
 
         func prepareForRecording() async {
             isPlaying = false
+            if isPlaybackPaused { releaseHeldClip(continuing: false) }
             prepareForRecordingCallCount += 1
             await prepareForRecordingGate?()
         }
@@ -205,14 +246,62 @@ import os
         func playOpusAudio(_ data: Data) async throws -> TimeInterval {
             playOpusCallCount += 1
             lastPlayedData = data
+            playedData.append(data)
             if shouldFailPlayback {
                 throw AudioError.playbackFailed
             }
             isPlaying = true
             onPlaybackStarted?()
+            if holdsPlaybackUntilStopped {
+                // A clip that never ends by itself: only `stopPlayback()` ends it
+                // (CancellationError, as from the real service). No real-time wait.
+                let continued = await withCheckedContinuation { stoppableClip = $0 }
+                isPlaying = false
+                guard continued else { throw CancellationError() }
+                return 3.0
+            }
             try await Task.sleep(nanoseconds: playbackDurationNs)
+            if isPlaybackPaused {
+                let continued = await withCheckedContinuation { heldClip = $0 }
+                guard continued else { throw CancellationError() }
+            }
             isPlaying = false
             return 3.0 // Mock duration
+        }
+
+        /// #200: a clip a pause is holding. `playOpusAudio` stays suspended in
+        /// it until `resumePlayback()` continues it, or `stopPlayback()` ends
+        /// it — its caller then gets `CancellationError`, as from the real service.
+        /// A test that needs a clip still playing when the user acts: it stays
+        /// in flight until `stopPlayback()`, with no timer to race.
+        var holdsPlaybackUntilStopped = false
+        private var stoppableClip: CheckedContinuation<Bool, Never>?
+
+        /// #243.4: the held clip plays to its end (its caller returns normally).
+        func finishHeldClip() {
+            stoppableClip?.resume(returning: true)
+            stoppableClip = nil
+        }
+
+        private(set) var isPlaybackPaused = false
+        private var heldClip: CheckedContinuation<Bool, Never>?
+
+        func pausePlayback() -> Bool {
+            guard isPlaying else { return false }
+            isPlaybackPaused = true
+            return true
+        }
+
+        func resumePlayback() -> Bool {
+            guard isPlaybackPaused else { return false }
+            releaseHeldClip(continuing: true)
+            return true
+        }
+
+        private func releaseHeldClip(continuing: Bool) {
+            isPlaybackPaused = false
+            heldClip?.resume(returning: continuing)
+            heldClip = nil
         }
 
         func playOpusAudioFromBase64(_ base64: String) async throws -> TimeInterval {
@@ -225,6 +314,9 @@ import os
         func stopPlayback() async {
             stopPlaybackCallCount += 1
             isPlaying = false
+            stoppableClip?.resume(returning: false)
+            stoppableClip = nil
+            if isPlaybackPaused { releaseHeldClip(continuing: false) }
         }
 
         /// The real service invokes this on an audio thread with each PCM chunk.
@@ -234,7 +326,7 @@ import os
         private(set) var streamingChunkHandler: PCMChunkHandler?
 
         func startStreamingRecording(onChunk: @escaping PCMChunkHandler) async throws {
-            if shouldFailRecording || !sessionActive {
+            if shouldFailRecording || !sessionActive || !hasRecordingSession {
                 throw AudioError.recordingFailed
             }
             // Single-engine invariant (#109): refuse a second concurrent start,
@@ -259,8 +351,12 @@ import os
             streamingChunkHandler?(data)
         }
 
+        /// #200: how often the app re-read the device lists from the session.
+        private(set) var refreshAvailableDevicesCallCount = 0
+
         func refreshAvailableDevices() {
-            // Mock: devices don't change
+            // Mock: devices don't change on their own; a test edits the lists.
+            refreshAvailableDevicesCallCount += 1
         }
 
         func setPreferredInputDevice(_ device: AudioDevice?) throws {

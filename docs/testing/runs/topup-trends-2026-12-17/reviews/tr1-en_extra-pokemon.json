@@ -1,0 +1,274 @@
+{
+ "keep": [
+  "a6d18a66-f49a-4ca3-8121-04b7b9e86e0a",
+  "c0a2e748-33a2-42b5-835f-537c1f7e04b9",
+  "69d7ece8-4cb6-4d02-8b93-dbc616a967c4",
+  "b4ffb463-c55f-4328-bcb1-6ac5fe4f38ce",
+  "2c85fda3-5b01-4b11-bcca-bb54d739e2fd",
+  "c7e1757e-dc33-4468-b4c3-60b27a06e918",
+  "811db5bb-b550-4310-9ec9-2dc18d77294f",
+  "d5764740-2c56-4e32-bbd3-f17f5e46ee62",
+  "96864a38-25a3-4731-b52f-4b21c02bbd5d",
+  "413103c1-0f81-4706-8549-f4dc0dd0b771",
+  "9e625d24-e99d-442e-9be2-12f964751fe0",
+  "2941c9f3-97c0-4ea9-a3bb-cd80be44bb20",
+  "e261c113-a351-4078-92b2-b35f025a9906",
+  "bb346de7-08dc-43b1-b24d-8dffe4d9a4fa",
+  "3fe722c9-4ed2-4078-90e0-bd9896d7b4a2",
+  "34e5c04f-cdc7-4522-bcec-9b8dfacff2ae",
+  "a6c49eee-9c6c-42a0-8310-5264764ece83",
+  "2d92faba-6322-4d02-bcc6-30fd40d96b59",
+  "f1af2067-4c3b-481c-bda7-61cd56bc5818",
+  "8fd0d338-47b7-4150-aca9-bb0e1409ad19",
+  "d11a04a2-9e6a-4d49-a910-d0e56dcc2255",
+  "4a08ca6f-d90c-4549-891b-eaadfbfbb08a",
+  "b0727ba6-2592-4315-a8bd-78cb2824a8d3",
+  "f5021b3e-3113-4190-9848-c45128695685",
+  "a3134069-571f-4811-b4ab-34759d69e1ae",
+  "43db70e7-9b5a-4703-ad6d-10ceaaad6c9e",
+  "6a19ed35-1386-4d09-b14b-65449626147a",
+  "638b6a0a-0db3-4b4e-a1d2-817a64b597ba",
+  "f8ebbfe6-ab82-49ce-a859-d81d8f58c443",
+  "feda90a5-691e-4325-b592-013a625f6714",
+  "1ba007eb-e6d1-465a-a03a-01e6c303d56f",
+  "8f95f26d-4e6e-4522-878e-e352faba3133",
+  "2c19a79f-7019-4a8e-82b2-24a7ddc2d8e8",
+  "25d65b33-bc9a-4857-9953-a9c671ad9fed",
+  "c1f5662f-8fb1-45d9-bd25-72e6a2ba5e96",
+  "a65f2401-af82-4829-afb9-b61d103d702d",
+  "7d5a158a-a1ca-4b6b-8c37-c80fe5a89ea8",
+  "fe334015-6abd-42dd-838c-589b55b45a72",
+  "adfc5373-016c-4dfb-bb4c-a6b0ae5c36a0",
+  "8c0a6dd1-9804-4be4-888f-f8f29a8acc44",
+  "1773fdfc-3615-4ec9-b790-51732f810e7c",
+  "e59f3d80-8c44-454f-9aa7-e3d02fd0afe8",
+  "3e7e1459-96af-4189-8246-410783fcbc5d",
+  "602f5564-cfbf-4f04-823b-7c0c09621ffc",
+  "30ec9953-7e20-44a6-979f-9ecc2a805b3f",
+  "c7d3ab1a-2c96-4dcd-aef9-7c5fa1ce194f",
+  "f15f50a0-21bb-421a-8ce5-fad22fa69402",
+  "f0646e4d-0d1f-4259-8c1a-7be261b77d44",
+  "1e973af5-9656-4a1d-864b-81d5a79eef5e",
+  "93055273-9f0b-400d-bb7f-d7a20edc2681",
+  "2b3bbc36-76d6-4d34-93c9-70fbb8e69155"
+ ],
+ "drop": [
+  {
+   "id": "0d0eea2e-195b-40dd-abab-e7b25e968b02",
+   "why": "dup_live",
+   "note": "LIVE: Bulbasaur is number one in the National Pokédex",
+   "pass": 1
+  },
+  {
+   "id": "e417f1b0-0376-4baa-b05d-d5135f1116df",
+   "why": "violence",
+   "note": "the answer is the creature's death",
+   "pass": 1
+  },
+  {
+   "id": "5219d70c-a805-4f87-b961-44c5efe47387",
+   "why": "dup_live",
+   "note": "LIVE: Bulbasaur is number one",
+   "pass": 1
+  },
+  {
+   "id": "2a213460-3c3b-4474-b10e-7ac43093dfc7",
+   "why": "dup_live",
+   "note": "LIVE: versions split so players would trade",
+   "pass": 1
+  },
+  {
+   "id": "96d5e547-8c38-4af4-aa63-28729b40406f",
+   "why": "dup_set",
+   "note": "same fact as feda90a5",
+   "pass": 1
+  },
+  {
+   "id": "7f5caea1-2129-4a36-a4a4-c4d8fae31a29",
+   "why": "dup_live",
+   "note": "LIVE: Rhydon was the first designed",
+   "pass": 1
+  },
+  {
+   "id": "1bca2850-147e-4d8c-a1df-33e665d24254",
+   "why": "dup_live",
+   "note": "LIVE: first pair was Red and Green, not Red and Blue",
+   "pass": 1
+  },
+  {
+   "id": "2b8315ae-0fc7-4a53-ae91-dd847ff8f3d3",
+   "why": "may_change",
+   "note": "count of Eevee evolutions can grow with new games",
+   "pass": 1
+  },
+  {
+   "id": "60fad712-1cd0-4ee4-b52d-80dbb7a77b98",
+   "why": "not_voice",
+   "note": "answer is a list of three invented names; explanation is about death",
+   "pass": 1
+  },
+  {
+   "id": "23937f67-3a3b-4474-9948-93def7e219f6",
+   "why": "dup_set",
+   "note": "same Fairy-vs-Dragon fact as 638b6a0a",
+   "pass": 1
+  },
+  {
+   "id": "e6d114df-08d8-4958-8f06-35d8839e777e",
+   "why": "dup_live",
+   "note": "LIVE: Tajiri collected insects",
+   "pass": 1
+  },
+  {
+   "id": "ae031667-3102-45ae-9c59-e1c5a3443b71",
+   "why": "dup_live",
+   "note": "LIVE: chu is a mouse squeak",
+   "pass": 1
+  },
+  {
+   "id": "536ee446-c2c0-419f-8c46-1613fcd8923a",
+   "why": "spoiler",
+   "note": "reveals the hidden post-game region and Red as the final opponent",
+   "pass": 1
+  },
+  {
+   "id": "510f46c7-e8a2-445b-985d-fbf1486b0eb6",
+   "why": "dup_set",
+   "note": "same Paldea/Iberia fact as 25d65b33",
+   "pass": 1
+  },
+  {
+   "id": "c55d6aba-e606-490a-bc08-f046708b066c",
+   "why": "spoiler",
+   "note": "who wins the series final",
+   "pass": 1
+  },
+  {
+   "id": "7e3e939e-c81a-45a0-88c6-7f7a7a02fa01",
+   "why": "spoiler",
+   "note": "implies Ash wins the championship",
+   "pass": 1
+  },
+  {
+   "id": "2ac2851f-9cc6-4942-8049-4229e7330ae4",
+   "why": "spoiler",
+   "note": "reveals a villain's secret identity in the game",
+   "pass": 1
+  },
+  {
+   "id": "1f5bf56b-181b-47ee-b405-dac529cd3f24",
+   "why": "spoiler",
+   "note": "reveals the final-boss twist",
+   "pass": 1
+  },
+  {
+   "id": "25966465-94b9-4968-ab03-6001082d75df",
+   "why": "dup_live",
+   "note": "LIVE: Pokémon Go began as a Google April Fools' prank",
+   "pass": 1
+  },
+  {
+   "id": "a58c1472-1f56-46c3-96ee-9afe4bb9f015",
+   "why": "dup_live",
+   "note": "LIVE: first English cards came from the makers of Magic",
+   "pass": 1
+  },
+  {
+   "id": "809f2a3c-0916-4fde-822d-faea8b189b4e",
+   "why": "dup_live",
+   "note": "LIVE: Ryan Reynolds voiced Detective Pikachu; explanation also gives away the twist",
+   "pass": 1
+  },
+  {
+   "id": "14bbb41c-1558-4aaa-9e3f-a55dda4cf6d4",
+   "why": "spoiler",
+   "note": "gives away the film's climax and ending",
+   "pass": 1
+  },
+  {
+   "id": "d399614b-6e30-4aca-9fca-772a528610a4",
+   "why": "dup_set",
+   "note": "same as 8fd0d338",
+   "pass": 1
+  },
+  {
+   "id": "c0e82cbd-ab7b-4161-953a-fda40c728ff9",
+   "why": "dup_set",
+   "note": "same carp-into-dragon fact as a6d18a66",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "96864a38-25a3-4731-b52f-4b21c02bbd5d",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Jet",
+   "why": "Fact is right (ANA); the source URL has odd capitalisation, so use the canonical one."
+  },
+  {
+   "id": "1773fdfc-3615-4ec9-b790-51732f810e7c",
+   "field": "source_url",
+   "new": "https://bulbapedia.bulbagarden.net/wiki/Master_Ball",
+   "why": "The fact is right: the Master Ball never fails. The source is a weak page, so I'm pointing to the Master Ball page itself."
+  },
+  {
+   "id": "1773fdfc-3615-4ec9-b790-51732f810e7c",
+   "field": "source_excerpt",
+   "new": "The Master Ball is the ultimate Poké Ball that catches any wild Pokémon without fail.",
+   "why": "The fact is right: the Master Ball never fails. The source is a weak page, so I'm pointing to the Master Ball page itself."
+  },
+  {
+   "id": "e59f3d80-8c44-454f-9aa7-e3d02fd0afe8",
+   "field": "source_url",
+   "new": "https://bulbapedia.bulbagarden.net/wiki/Great_Ball",
+   "why": "The answer (blue top with red patches) is correct. The source is a low-quality aggregator, so I'm replacing it with Bulbapedia."
+  },
+  {
+   "id": "c7d3ab1a-2c96-4dcd-aef9-7c5fa1ce194f",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go",
+   "why": "Ingress is correct. The source URL uses a nonstandard host, so I'm giving the canonical Wikipedia URL."
+  },
+  {
+   "id": "1e973af5-9656-4a1d-864b-81d5a79eef5e",
+   "field": "source_url",
+   "new": "https://nintendosoup.com/detective-pikachus-coffee-addiction-answered",
+   "why": "Fact is right (film Pikachu is hooked on coffee), but the cited slashfilm page only says 'caffeine' and never names coffee. Use a source that names coffee. Alternatives 'caffeine' and 'espresso' are loose."
+  },
+  {
+   "id": "1e973af5-9656-4a1d-864b-81d5a79eef5e",
+   "field": "source_excerpt",
+   "new": "Detective Pikachu loves coffee",
+   "why": "Fact is right (film Pikachu is hooked on coffee), but the cited slashfilm page only says 'caffeine' and never names coffee. Use a source that names coffee. Alternatives 'caffeine' and 'espresso' are loose."
+  },
+  {
+   "id": "1e973af5-9656-4a1d-864b-81d5a79eef5e",
+   "field": "alternative_answers",
+   "new": [
+    "black coffee"
+   ],
+   "why": "Fact is right (film Pikachu is hooked on coffee), but the cited slashfilm page only says 'caffeine' and never names coffee. Use a source that names coffee. Alternatives 'caffeine' and 'espresso' are loose."
+  },
+  {
+   "id": "93055273-9f0b-400d-bb7f-d7a20edc2681",
+   "field": "question",
+   "new": "Ekans is 'snake' spelled backwards. Its evolution Arbok is a backwards spelling of which snake?",
+   "why": "Pokemondb says 'arbok' backwards is 'kobra', so the answer is Cobra. The question says 'spelled backwards', yet the word is spelled with a K, so Cobra is only an approximate match. Accepting Kobra is already covered. Keep it, but rephrase the question to say 'sounds like'. Distinct, but a fix is safer."
+  },
+  {
+   "id": "93055273-9f0b-400d-bb7f-d7a20edc2681",
+   "field": "correct_answer",
+   "new": "Cobra",
+   "why": "Pokemondb says 'arbok' backwards is 'kobra', so the answer is Cobra. The question says 'spelled backwards', yet the word is spelled with a K, so Cobra is only an approximate match. Accepting Kobra is already covered. Keep it, but rephrase the question to say 'sounds like'. Distinct, but a fix is safer."
+  },
+  {
+   "id": "93055273-9f0b-400d-bb7f-d7a20edc2681",
+   "field": "alternative_answers",
+   "new": [
+    "Kobra",
+    "King cobra"
+   ],
+   "why": "Pokemondb says 'arbok' backwards is 'kobra', so the answer is Cobra. The question says 'spelled backwards', yet the word is spelled with a K, so Cobra is only an approximate match. Accepting Kobra is already covered. Keep it, but rephrase the question to say 'sounds like'. Distinct, but a fix is safer."
+  }
+ ]
+}

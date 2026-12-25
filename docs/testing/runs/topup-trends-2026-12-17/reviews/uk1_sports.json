@@ -1,0 +1,99 @@
+{
+ "keep": [
+  "9f1ea22e-51f4-4931-82e8-a98c1e8cc96f",
+  "ea7cc929-c2ef-44cc-9c2c-047e7a6f3718",
+  "53ad8f15-749c-4b24-9043-81bc58d25bc6",
+  "063d1993-3c37-4150-88f2-f6705e956e4b",
+  "d941b977-f42b-46ed-8d45-740801a07e89",
+  "157e6de5-c19f-45c2-a2e2-ab70798e5d3a",
+  "da0397e0-ff5c-42cb-9deb-b0bfba89b013",
+  "978d6293-8495-4699-b94b-69dad372d1a1",
+  "e49d0417-0ccd-4178-8b98-226f25f4f2c9",
+  "f5f75548-c552-4037-909e-940e2eb62ec1",
+  "3f07184a-20cd-4305-b922-975778cdf9e2",
+  "02bb8395-e954-4f88-85ef-a3484de8a869",
+  "9aeedcef-d4bb-44d8-851f-6eed063977b5",
+  "aa959c9b-d07e-4fa5-a0ef-51f0a4a34745",
+  "4e672ecf-b18c-42e6-b4b5-fe94033f1466",
+  "a6a3ace2-a5cc-4d04-83ad-f6bb828e0b5a",
+  "2eae787b-b013-4b73-905f-2eb21f5e6bbc",
+  "3897884e-6c00-4c58-8a93-f2633203b6c1",
+  "dc92b07d-567e-400d-ab9c-52e74a9c23df",
+  "0cefe8a7-a404-41bd-9584-4fda0b3eee54",
+  "ca7bfa3e-a88c-4e07-8fc3-96034cda9afb",
+  "d933b213-c111-4e83-87ef-7831452aeedc",
+  "552e9dbb-acc9-4482-b7ed-1cfcdebfc26c",
+  "ff07b209-9ca4-4dbe-92c4-67af1152ed54",
+  "793ceb2d-f7a6-4d5c-abd8-0020e01dcb53"
+ ],
+ "drop": [
+  {
+   "id": "e13177bb-41cb-4dff-83d4-e750f3e2bcbb",
+   "why": "dup_live",
+   "note": "LIVE already asks the Euro 2012 final score in Kyiv, which says Spain beat Italy",
+   "pass": 1
+  },
+  {
+   "id": "db8c71ea-76e0-4030-be3d-cbb71fffacb7",
+   "why": "dup_live",
+   "note": "LIVE: Abramenko's discipline, lizhna akrobatyka",
+   "pass": 1
+  },
+  {
+   "id": "7b4e4193-52ae-421f-9c38-3a109a8a7884",
+   "why": "not_voice",
+   "note": "answer is a list of three colours",
+   "pass": 1
+  },
+  {
+   "id": "b826828a-21ea-4258-b4bb-3b2c9c8550a5",
+   "why": "dup_live",
+   "note": "LIVE: Medvedenko's two NBA titles with the Lakers alongside Kobe",
+   "pass": 1
+  },
+  {
+   "id": "e66da439-4e76-459a-af42-4cd8b0a85fce",
+   "why": "may_change",
+   "note": "current world record, she may still improve it",
+   "pass": 1
+  },
+  {
+   "id": "cf6e2917-bef0-4a01-9c18-0b697c16235f",
+   "why": "dup_live",
+   "note": "LIVE: Verniaiev, gold on parallel bars",
+   "pass": 1
+  },
+  {
+   "id": "43133379-fa2d-4e97-9086-385357fd6481",
+   "why": "dup_live",
+   "note": "LIVE: Podkopaieva, floor exercise",
+   "pass": 1
+  },
+  {
+   "id": "7608cc5d-e259-40ca-95df-9440ed81d74a",
+   "why": "dup_live",
+   "note": "LIVE: Italy knocked Ukraine out in the 2006 quarter-final",
+   "pass": 1
+  },
+  {
+   "id": "0f727e17-6fe8-4be5-adbf-407e849f37d1",
+   "why": "dup_live",
+   "note": "LIVE: Real Madrid, most Champions League titles",
+   "pass": 1
+  },
+  {
+   "id": "89e43a15-85af-4990-8450-d43e3913f8c7",
+   "why": "dup_live",
+   "note": "LIVE has the exact same question with answer 4:0; the explanation is also wrong to call it the biggest World Cup final margin (Brazil 5:2 Sweden in 1958)",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "9f1ea22e-51f4-4931-82e8-a98c1e8cc96f",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Madison_Square_Garden",
+   "why": "Fact is right (MSG sits above Penn Station). The source_url has a malformed host, so I replaced it with the proper Wikipedia URL."
+  }
+ ]
+}

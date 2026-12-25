@@ -157,7 +157,22 @@ async def test_non_english_session_excludes_language_dependent_questions(client,
     await _ask(client, language="sk")
 
     filters = store.count.await_args.kwargs["filters"]
-    assert filters["language_dependent"] is False
+    # Native sk/cs corpus (2026-10-08): the #128 guard now lives in the English
+    # branch of the language gate — native Slovak wordplay stays countable.
+    english_rows, native_rows = filters["$or"]
+    assert english_rows["language_dependent"] is False
+    assert native_rows == {"language": "sk"}
+
+
+async def test_skip_local_questions_narrows_the_count(client, store):
+    """WHY (#206): a player who switched local questions off is served fewer;
+    a count that ignored the switch would promise a set length it cannot
+    deliver."""
+    await _ask(client, language="sk", skip_local_questions=True)
+    assert store.count.await_args.kwargs["filters"]["local_scope"] is None
+
+    await _ask(client, language="sk")
+    assert "local_scope" not in store.count.await_args.kwargs["filters"]
 
 
 async def test_english_session_keeps_language_dependent_questions(client, store):
@@ -165,7 +180,8 @@ async def test_english_session_keeps_language_dependent_questions(client, store)
     an English count that applied it would under-report and alert needlessly."""
     await _ask(client, language="en")
 
-    assert "language_dependent" not in store.count.await_args.kwargs["filters"]
+    filters = store.count.await_args.kwargs["filters"]
+    assert "language_dependent" not in filters and "$or" not in filters
 
 
 async def test_category_selection_narrows_the_count(client, store):
@@ -321,6 +337,27 @@ async def test_enough_quota_stays_silent(client, store, usage_tracker):
 
     assert response.json()["sufficient"] is True
     assert response.json()["limited_by"] is None
+
+
+async def test_refund_debt_never_blocks_the_free_allowance(
+    client, store, usage_tracker
+):
+    """WHY (#240 — audit round 2): a pack refund claws back the whole pack, so
+    the credit balance can go negative. The quota gate treats a balance of 0 or
+    less as "no credits" and still serves the free monthly allowance; the probe
+    must agree, or the player with 30 free questions left sees "Only -50 free
+    questions left" with Cancel as the only button, every month."""
+    store.count.return_value = 50
+    usage_tracker.get_usage.return_value = _usage(remaining=30, credits=-80)
+
+    response = await _ask(client, requested_count=10)
+
+    assert response.json() == {
+        "available": 50,
+        "requested": 10,
+        "sufficient": True,
+        "limited_by": None,
+    }
 
 
 async def test_route_declares_the_shared_auth_dependency():

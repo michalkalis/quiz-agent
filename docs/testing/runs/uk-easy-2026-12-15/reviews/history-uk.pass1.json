@@ -1,0 +1,38 @@
+{
+ "drop": [
+  {
+   "id": "b91f3db3-7907-43fa-ba71-951f804d7744",
+   "why": "fact_doubt",
+   "note": "The source is a Russian-language article titled 'officially no, but in fact?', so the answer is contested, and Russian sources are not allowed for uk"
+  },
+  {
+   "id": "b4e86c05-00a7-4e99-a438-c973ba18989b",
+   "why": "dup_set",
+   "note": "Same first flight as 85b3ee46, and that row's explanation already gives away the 12 seconds"
+  }
+ ],
+ "keep": [
+  "85b3ee46-25f6-4679-b1b3-0fc6a161c5ce",
+  "8edf1c09-76f9-4a79-835b-c475379126cf",
+  "22656379-1b12-4ef6-bb1b-49b2422437b8",
+  "ed2f268a-bd35-4c38-a7ce-9cd15a37a362",
+  "af52ec62-e500-4256-a12f-ca27298bf22d",
+  "c637273e-0388-46d6-bf38-d975215ea36e",
+  "23e34934-f533-475a-aaf5-0b65c4de2359",
+  "b8f54ccc-3c8e-4340-8d1c-49b55bb6e20f",
+  "cc62ef23-3e8b-4e46-9571-ac35cd417b24",
+  "40d78054-6466-40cd-945b-bf44897cca78",
+  "3088f394-224f-4386-b4ac-893a850cdbfa",
+  "e8127cad-e27b-46bc-a353-65435f374a0d",
+  "ac98c4e5-083c-4e5e-af28-497ed4558704",
+  "646f9c01-b6c9-4490-97fc-1e29a6b507ea",
+  "3ebf6c05-56ac-4d04-99cb-e652edb37e41",
+  "9159bc38-5c45-49ff-9e73-d20cfb4a6719",
+  "1f3c0a15-b5b7-4417-8374-78d774cb9256",
+  "4c7e0bac-3ab0-4209-8b10-c8e40002d0e6",
+  "1f1b3863-d873-485f-b113-dd78f97aab7b",
+  "2211b68b-b4bb-4507-83c6-6b449086e576",
+  "a6e8764a-532a-46d2-9d75-dad2ba7b836d",
+  "9033360d-1016-4f53-b40a-727c043601f2"
+ ]
+}

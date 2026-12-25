@@ -1,0 +1,44 @@
+# texts
+setup-voice
+Voice
+Listens for commands
+setup-timed
+Timed
+No countdown
+Daily challenge · done
+4/5
+Category
+All Categories
+Category
+All Categories
+Difficulty
+Easy
+Medium
+Hard
+Random
+Difficulty
+Difficulty
+Easy
+Medium
+Hard
+Random
+Difficulty
+Volume
+All quiz settings
+Profile
+trubbo
+Settings
+Start
+# identifiers
+home.tile.voice
+home.tile.timed
+home.daily.open
+home.daily.score
+home-categories-menu
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
+home.profile
+home.settings
+home.startQuiz

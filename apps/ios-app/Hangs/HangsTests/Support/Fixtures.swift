@@ -42,6 +42,17 @@ func pumpUntil(
     Issue.record(comment ?? "pumpUntil exhausted \(turns) scheduler turns", sourceLocation: sourceLocation)
 }
 
+/// Like `pumpUntil`, for a flow that crosses the advance's audio settle, which
+/// stays on wall time by design (#180 track A): polls in short real sleeps.
+@MainActor
+func pumpUntilAdvanced(
+    _ predicate: @MainActor () -> Bool,
+    _ comment: Comment? = nil,
+    sourceLocation: SourceLocation = #_sourceLocation
+) async {
+    await pumpUntil(predicate, turns: 5000, comment ?? "the advance never finished", sourceLocation: sourceLocation)
+}
+
 /// #184: where a batch-path test used to assert `mockAudio.isRecording`, the
 /// observable is now the answer capture armed on the (mock) shared mic engine.
 extension QuizViewModel {
@@ -104,14 +115,16 @@ enum Fixtures {
         answered: Int = 0,
         correct: Int = 0,
         maxQuestions: Int = 10,
-        phase: String = "asking"
+        phase: String = "asking",
+        askedCount: Int? = nil
     ) -> QuizSession {
         QuizSession.preview(
             score: score,
             answered: answered,
             correct: correct,
             maxQuestions: maxQuestions,
-            phase: phase
+            phase: phase,
+            askedCount: askedCount
         )
     }
 
@@ -119,7 +132,8 @@ enum Fixtures {
     static func makeActiveSession(
         id: String = "test_session_123",
         phase: String = "asking",
-        maxQuestions: Int = 10
+        maxQuestions: Int = 10,
+        language: String = "en"
     ) -> QuizSession {
         QuizSession(
             id: id,
@@ -128,7 +142,7 @@ enum Fixtures {
             maxQuestions: maxQuestions,
             currentDifficulty: "medium",
             category: nil,
-            language: "en",
+            language: language,
             participants: [],
             expiresAt: Date().addingTimeInterval(30 * 60),
             createdAt: Date()

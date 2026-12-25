@@ -95,6 +95,11 @@ class QuestionTranslation(Base, UUIDPrimaryKeyMixin):
     # (DD3/F1). NOT NULL: without it, an English edit after approval leaves a
     # silently wrong translation serving with nothing able to detect it.
     source_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    # #238 F5 — hash of this translation's own visible text as approved; set
+    # by the database trigger (migration f238a5b1c2d3), NULL unless approved.
+    approval_fingerprint: Mapped[Optional[str]] = mapped_column(
+        String(64), nullable=True
+    )
 
     # Guard results, blind-answerability outcome, MQM-Quiz findings, regional
     # flag. JSONB because nothing queries inside it — the gate's *verdict* is

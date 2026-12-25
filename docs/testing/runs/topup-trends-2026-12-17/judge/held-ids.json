@@ -1,0 +1,1040 @@
+[
+{
+"id": "76812f4e-eac8-42db-bcc9-cfe39c89908a",
+"language": "sk",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "84c9c570-a442-44b6-88ab-68035d7de87a",
+"language": "sk",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "f24f7746-8788-46c5-8be7-dbd5ac8d78e5",
+"language": "sk",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "58be9f74-fd67-4fb7-bdc1-3c354e7ce9eb",
+"language": "sk",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "f1c4a4b2-c9ec-4ccc-8757-8b5abafdabfb",
+"language": "sk",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "693f7b11-2bcb-4bfa-8caf-144c54109f98",
+"language": "sk",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "0288fd0d-9b2c-44fe-a3e4-c9ea7650eac8",
+"language": "sk",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "319c6e5a-64a2-48e4-81da-55e297c761ef",
+"language": "sk",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "7ea3efd0-6d5c-4131-8ac1-517d7f77221a",
+"language": "sk",
+"category": "extra-myths",
+"reason": "record_trivia"
+},
+{
+"id": "5f6b528e-0fd3-43b4-9793-6522a3d54536",
+"language": "sk",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "cc1daedc-188d-4f37-93ef-b5c4ffd48f08",
+"language": "sk",
+"category": "extra-myths",
+"reason": "too_hard"
+},
+{
+"id": "139e9d33-dce4-4abc-b00e-053e087011b4",
+"language": "sk",
+"category": "extra-pokemon",
+"reason": "fans_only"
+},
+{
+"id": "d12788a4-3696-40f3-8cce-bb01500f7d22",
+"language": "sk",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "44cc8a88-08ba-444a-b805-c6438e36c04d",
+"language": "sk",
+"category": "extra-pokemon",
+"reason": "foreign_detail"
+},
+{
+"id": "94e2a56f-3bac-4eb5-bcb4-16d9cebede0f",
+"language": "sk",
+"category": "extra-pokemon",
+"reason": "record_trivia"
+},
+{
+"id": "accf8185-b1be-4d04-9409-d700477dc95b",
+"language": "sk",
+"category": "extra-pokemon",
+"reason": "record_trivia"
+},
+{
+"id": "fa60e583-17e4-4477-a524-b6880db77628",
+"language": "sk",
+"category": "entertainment",
+"reason": "too_hard"
+},
+{
+"id": "f07b6693-7261-4b4d-965d-52c848d6d100",
+"language": "sk",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "a9b53a5a-fee7-4a06-98a5-827e4b5cc1d3",
+"language": "sk",
+"category": "sports",
+"reason": "fans_only"
+},
+{
+"id": "76a40b88-e769-4cc9-88a2-11172a7f3db8",
+"language": "sk",
+"category": "extra-winter-sports",
+"reason": "foreign_detail"
+},
+{
+"id": "c73c5770-a19a-4311-8c2c-bc72e5a89805",
+"language": "sk",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "9ba7e1fb-3261-4ad6-9176-7f04d4905b72",
+"language": "sk",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "e8d678dc-3b9f-49a6-96a3-d3e04d1b1b99",
+"language": "sk",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "e3ed0c90-f9e3-423e-a7dc-2bb5c31954ec",
+"language": "cs",
+"category": "extra-myths",
+"reason": "obscure"
+},
+{
+"id": "aeb80684-284d-4b2a-a967-0f2832761819",
+"language": "cs",
+"category": "extra-myths",
+"reason": "obscure"
+},
+{
+"id": "eb6e9e48-fd6c-4915-b524-a24585f325ca",
+"language": "cs",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "6f1161c1-01f2-496b-8f48-949a9ddb33b3",
+"language": "cs",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "4dd573c4-aa53-4a77-87c2-abbfa9dd14f5",
+"language": "cs",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "a5a8b478-de39-48ba-8928-f70e185844f2",
+"language": "cs",
+"category": "extra-football",
+"reason": "too_hard"
+},
+{
+"id": "085db409-d70a-4923-a2e4-2eb6813327cf",
+"language": "cs",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "9677b974-45b2-47dc-9229-cbbc14830c79",
+"language": "cs",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "85c9d8da-a228-4923-80da-6daa250b1d5b",
+"language": "cs",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "90c088b2-afec-4d81-b97b-d757b2661082",
+"language": "cs",
+"category": "extra-myths",
+"reason": "record_trivia"
+},
+{
+"id": "55473a66-41b3-40c2-8bef-cc18ac84f974",
+"language": "cs",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "1531154f-f163-4e5a-91dc-ee3a14f26153",
+"language": "cs",
+"category": "extra-myths",
+"reason": "record_trivia"
+},
+{
+"id": "5fbc3c8c-614b-471b-b894-fbad2dde9a44",
+"language": "cs",
+"category": "extra-pokemon",
+"reason": "fans_only"
+},
+{
+"id": "5f2feb0a-f924-4115-8a1d-c539e45a7f65",
+"language": "cs",
+"category": "extra-pokemon",
+"reason": "fans_only"
+},
+{
+"id": "15428831-4da0-40c2-a7fa-ed1e6ddbd511",
+"language": "cs",
+"category": "extra-pokemon",
+"reason": "fans_only"
+},
+{
+"id": "54ec20c7-de79-4c47-9bd2-1ce1283cd386",
+"language": "cs",
+"category": "extra-pokemon",
+"reason": "fans_only"
+},
+{
+"id": "a8dc1d75-637b-44a6-b7bb-2ac575b7f7ea",
+"language": "cs",
+"category": "extra-pokemon",
+"reason": "record_trivia"
+},
+{
+"id": "47f827b1-0a40-4fe8-870b-de9152f4e34b",
+"language": "cs",
+"category": "extra-winter-sports",
+"reason": "fans_only"
+},
+{
+"id": "9d8353cb-bd1a-429f-b9a5-241388e6ebc5",
+"language": "cs",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "5e8e8767-f609-4799-a045-d19b8f3214ab",
+"language": "cs",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "1a17b7aa-62b0-4b52-88e5-e887a656696e",
+"language": "cs",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "37f5c850-8780-42de-97ad-659efdecdc64",
+"language": "cs",
+"category": "entertainment",
+"reason": "too_hard"
+},
+{
+"id": "6191ec8c-2c91-4f8e-ba82-6766d0d47bf3",
+"language": "cs",
+"category": "entertainment",
+"reason": "foreign_detail"
+},
+{
+"id": "67ba924b-0e46-4d37-a352-0c28e7d0c3a5",
+"language": "cs",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "c6ca76e2-fb53-4e02-9c6e-a13f7dada2fa",
+"language": "cs",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "c6f1ce0b-27b8-4f5b-afd9-c467d8a41a71",
+"language": "cs",
+"category": "extra-winter-sports",
+"reason": "foreign_detail"
+},
+{
+"id": "3b13d8b7-3968-4715-b131-c40b0f2f46d8",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "d277816c-98c5-47d4-95f9-7500df9a3d8f",
+"language": "en",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "a16c1ae9-a13a-4c2e-b59a-b79f1516fecd",
+"language": "en",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "d3a7b10f-a5ef-43bd-bb56-8472a8f3a7e3",
+"language": "en",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "4ce9f844-b849-491d-962f-abbe89fe4292",
+"language": "en",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "59d4b20c-e2bd-4690-b1fe-d613ed2ed0d0",
+"language": "en",
+"category": "extra-football",
+"reason": "too_hard"
+},
+{
+"id": "4e369f83-cf04-47fe-a706-e63ff4c14f24",
+"language": "en",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "969de5c0-4e6d-49e1-b787-f9ed1e5922c9",
+"language": "en",
+"category": "extra-football",
+"reason": "too_hard"
+},
+{
+"id": "a3e18bc5-adeb-4663-b9af-39b34894c8f8",
+"language": "en",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "c6a6657e-de51-41b2-9c7b-fa0eb348c2d6",
+"language": "en",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "0ff2e4d9-a7ef-4d27-85d9-a4d514a1d889",
+"language": "en",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "48c6d7cd-4863-4bae-a1eb-e7a6329cb9ae",
+"language": "en",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "1e342771-304d-48f2-93a8-c775e42c8b42",
+"language": "en",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "46583246-c55e-4795-9d08-f863138be4df",
+"language": "en",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "dc324474-e6e0-4668-8263-5bd000fa62e6",
+"language": "en",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "9c12f4e8-34b7-4ab5-82c3-83777660c3d1",
+"language": "en",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "32a5eff7-cec9-4da1-acec-5f8580d3373d",
+"language": "en",
+"category": "entertainment",
+"reason": "fans_only"
+},
+{
+"id": "2684589d-2769-4e6a-80b7-05f6cb26f2b4",
+"language": "en",
+"category": "entertainment",
+"reason": "too_hard"
+},
+{
+"id": "147be4fc-775e-4ddc-98bc-5e3acfb081fc",
+"language": "en",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "9e2c13e3-a32a-444e-af59-9ddf5d04af3e",
+"language": "en",
+"category": "entertainment",
+"reason": "too_hard"
+},
+{
+"id": "02b9b351-4a90-4bf5-8100-62b5f3685040",
+"language": "en",
+"category": "entertainment",
+"reason": "too_hard"
+},
+{
+"id": "ffa6cf19-f509-4dd1-9f4d-0ba785852009",
+"language": "en",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "c16a393b-d0ba-4518-a80a-59f23e96c124",
+"language": "en",
+"category": "extra-myths",
+"reason": "too_hard"
+},
+{
+"id": "57bb96f6-8a18-4caf-856d-c1cdf4955449",
+"language": "en",
+"category": "extra-myths",
+"reason": "too_hard"
+},
+{
+"id": "2b62cc0e-dbfa-4232-8f85-121148b347c2",
+"language": "en",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "89c40fc4-5176-4d2e-ae69-ec868bdc24e2",
+"language": "en",
+"category": "extra-myths",
+"reason": "too_hard"
+},
+{
+"id": "f656ae6f-ea22-45d5-a9d4-6e83d0c843fe",
+"language": "en",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "83d19bfa-760d-40fa-8b05-b591dc29f09d",
+"language": "en",
+"category": "extra-myths",
+"reason": "record_trivia"
+},
+{
+"id": "ae99fcab-1bd1-4ae2-9c2c-c0f8fd96c1e9",
+"language": "en",
+"category": "extra-myths",
+"reason": "too_hard"
+},
+{
+"id": "b7daeebf-b9d8-4f35-b64a-00eaf5035a4c",
+"language": "en",
+"category": "extra-myths",
+"reason": "obscure"
+},
+{
+"id": "4297c364-e373-477b-9897-e1eed1dfccc4",
+"language": "en",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "90b9ffaf-4178-4870-9303-85c572c053bf",
+"language": "en",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "2646575b-3469-456d-942f-c4977e9d7b1c",
+"language": "en",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "8070f0da-261d-401f-be0c-d4fc28d378cd",
+"language": "en",
+"category": "movies-music",
+"reason": "foreign_detail"
+},
+{
+"id": "727a0aee-7cdf-47f8-ac40-f8dd48605b22",
+"language": "en",
+"category": "movies-music",
+"reason": "record_trivia"
+},
+{
+"id": "fa481eec-f5b4-47b2-b88c-bb51de593233",
+"language": "en",
+"category": "movies-music",
+"reason": "record_trivia"
+},
+{
+"id": "dd862cbf-07b1-4ddf-9e4f-b76a025a7105",
+"language": "en",
+"category": "science-nature",
+"reason": "record_trivia"
+},
+{
+"id": "c7e1757e-dc33-4468-b4c3-60b27a06e918",
+"language": "en",
+"category": "extra-pokemon",
+"reason": "too_hard"
+},
+{
+"id": "43db70e7-9b5a-4703-ad6d-10ceaaad6c9e",
+"language": "en",
+"category": "extra-pokemon",
+"reason": "fans_only"
+},
+{
+"id": "b5ad2a63-0162-4169-85ce-ba876a54e3fa",
+"language": "en",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "715a0d44-09b4-494a-af1d-046d2254ffbc",
+"language": "en",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "ae87b0ca-8f98-4c4e-a793-032224fa9ec3",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "fans_only"
+},
+{
+"id": "f6bbd0a1-10df-4d58-bd8e-1f66d9b71a90",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "foreign_detail"
+},
+{
+"id": "ba2f1115-64e7-401a-982e-670735649b01",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "obscure"
+},
+{
+"id": "a7aeabac-4888-45c0-9e10-660c3d5d0b46",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "foreign_detail"
+},
+{
+"id": "85abb634-ad64-434c-bae5-11e4ad5fcfaa",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "fans_only"
+},
+{
+"id": "be827269-86f2-4e9a-a78a-636b3cadba19",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "8fadd9be-117a-43b0-9e75-927adab635a3",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "bd3f9759-9ad0-41bb-805f-529636c533bf",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "too_hard"
+},
+{
+"id": "e6b5a852-d462-4771-9b18-8f796b68c455",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "fans_only"
+},
+{
+"id": "36e6f314-dc7a-4b97-87eb-cef5c9abdd9f",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "fans_only"
+},
+{
+"id": "6676233a-8457-4658-b6d7-edf14715c8bd",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "0ebd1546-4d3d-4541-b48c-23dfff8d4879",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "fans_only"
+},
+{
+"id": "6ab83df9-c81e-42ca-a90b-b8fd619ff260",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "1f4cb23f-894d-4a1e-ae00-8a80d955a3b4",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "fans_only"
+},
+{
+"id": "766422c3-16d3-4330-92d8-dbc8eb112d1c",
+"language": "en",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "1b4a0791-948e-4400-b1e7-9af287309f89",
+"language": "en",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "b1e808cb-4689-41ab-8401-96701d9df074",
+"language": "en",
+"category": "extra-myths",
+"reason": "record_trivia"
+},
+{
+"id": "23f6452b-0095-4c2b-b80b-5660a118e1c0",
+"language": "en",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "7117f679-d411-4ea1-a802-becc3356a880",
+"language": "en",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "7749f941-1083-4e13-9b84-e02f30c756eb",
+"language": "en",
+"category": "extra-myths",
+"reason": "foreign_detail"
+},
+{
+"id": "18a1c079-1c50-448c-bf8f-6a6f8bdd7484",
+"language": "en",
+"category": "extra-myths",
+"reason": "too_hard"
+},
+{
+"id": "ef71427c-968b-47ce-9029-dddc9afee10b",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "foreign_detail"
+},
+{
+"id": "54fa0043-e513-492a-9e3f-8dfffbb125b4",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "obscure"
+},
+{
+"id": "e74d587f-3aff-47bd-b452-924516e07e67",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "fans_only"
+},
+{
+"id": "52f738fc-9159-4530-95f9-f0e491ff1e56",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "obscure"
+},
+{
+"id": "909eca63-dacd-4589-9fb4-92faf0da4504",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "fans_only"
+},
+{
+"id": "add4fc01-3127-4078-baef-c3a17f60b0a0",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "dull"
+},
+{
+"id": "690e360a-9592-43fd-b084-e666bece61dd",
+"language": "en",
+"category": "extra-winter-sports",
+"reason": "obscure"
+},
+{
+"id": "6f566bcb-8758-4bfa-b11d-7934f53ce4a8",
+"language": "uk",
+"category": "entertainment",
+"reason": "record_trivia"
+},
+{
+"id": "09ab4258-0c43-4d2a-a96c-6e37005e4906",
+"language": "uk",
+"category": "entertainment",
+"reason": "fans_only"
+},
+{
+"id": "da6c9dcc-4dbd-4af2-908e-4da40dce7077",
+"language": "uk",
+"category": "geography-world",
+"reason": "record_trivia"
+},
+{
+"id": "a29af356-38c3-479f-8900-b9e1403f1c67",
+"language": "uk",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "9b751753-c14a-439e-b2b8-2b1b34f17951",
+"language": "uk",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "5ceddfe7-f417-49e3-9aff-82f2d7f7b30f",
+"language": "uk",
+"category": "extra-football",
+"reason": "fans_only"
+},
+{
+"id": "831b76ec-4ab9-460e-a0ae-24c6156ecb6d",
+"language": "uk",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "058dbb7a-fdc7-4609-aeef-3bc1802ab93a",
+"language": "uk",
+"category": "extra-football",
+"reason": "record_trivia"
+},
+{
+"id": "4ef212f1-7f82-4f0d-9dc0-0c76990b0e2b",
+"language": "uk",
+"category": "science-nature",
+"reason": "too_hard"
+},
+{
+"id": "6fda1816-1dcc-4a33-a29e-759bd9fb55d1",
+"language": "uk",
+"category": "science-nature",
+"reason": "too_hard"
+},
+{
+"id": "3b2c735a-123c-4efa-8884-5507e5c05000",
+"language": "uk",
+"category": "extra-myths",
+"reason": "obscure"
+},
+{
+"id": "150ae9d1-d2c6-4dc1-8da6-13594b443d4b",
+"language": "uk",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "65ace073-21ef-442d-b228-03f5e900eba1",
+"language": "uk",
+"category": "extra-myths",
+"reason": "too_hard"
+},
+{
+"id": "6deaefb2-b881-4eff-aa2b-d5e521ef7c44",
+"language": "uk",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "9f1ea22e-51f4-4931-82e8-a98c1e8cc96f",
+"language": "uk",
+"category": "sports",
+"reason": "foreign_detail"
+},
+{
+"id": "d941b977-f42b-46ed-8d45-740801a07e89",
+"language": "uk",
+"category": "sports",
+"reason": "too_hard"
+},
+{
+"id": "e49d0417-0ccd-4178-8b98-226f25f4f2c9",
+"language": "uk",
+"category": "sports",
+"reason": "foreign_detail"
+},
+{
+"id": "f5f75548-c552-4037-909e-940e2eb62ec1",
+"language": "uk",
+"category": "sports",
+"reason": "foreign_detail"
+},
+{
+"id": "3f07184a-20cd-4305-b922-975778cdf9e2",
+"language": "uk",
+"category": "sports",
+"reason": "record_trivia"
+},
+{
+"id": "9aeedcef-d4bb-44d8-851f-6eed063977b5",
+"language": "uk",
+"category": "sports",
+"reason": "fans_only"
+},
+{
+"id": "aa959c9b-d07e-4fa5-a0ef-51f0a4a34745",
+"language": "uk",
+"category": "sports",
+"reason": "fans_only"
+},
+{
+"id": "3897884e-6c00-4c58-8a93-f2633203b6c1",
+"language": "uk",
+"category": "sports",
+"reason": "fans_only"
+},
+{
+"id": "dc92b07d-567e-400d-ab9c-52e74a9c23df",
+"language": "uk",
+"category": "sports",
+"reason": "fans_only"
+},
+{
+"id": "7eabb972-be3a-41bd-bf7f-c56ad2017b82",
+"language": "uk",
+"category": "extra-pokemon",
+"reason": "fans_only"
+},
+{
+"id": "001a4635-3cab-4d79-9eb1-d4b6d8fee799",
+"language": "uk",
+"category": "entertainment",
+"reason": "foreign_detail"
+},
+{
+"id": "131e0f98-074e-43d2-8ca2-906e345d0103",
+"language": "uk",
+"category": "entertainment",
+"reason": "obscure"
+},
+{
+"id": "9838ad1f-8923-46d1-b38b-c0d8e3b42ea8",
+"language": "uk",
+"category": "entertainment",
+"reason": "too_hard"
+},
+{
+"id": "057ac0fc-f265-4fbf-af0e-844df2fb37ed",
+"language": "uk",
+"category": "movies-music",
+"reason": "record_trivia"
+},
+{
+"id": "f5d4143d-96cf-4e85-8f1b-2ccd37508f69",
+"language": "uk",
+"category": "movies-music",
+"reason": "fans_only"
+},
+{
+"id": "c0a30e33-948f-4be0-845c-083ca95128f2",
+"language": "uk",
+"category": "movies-music",
+"reason": "obscure"
+},
+{
+"id": "e6ec61a6-731b-4d20-a50f-d3e04a055b80",
+"language": "uk",
+"category": "science-nature",
+"reason": "fans_only"
+},
+{
+"id": "39d92d81-a3aa-48f8-81ee-24e3540afb6d",
+"language": "uk",
+"category": "science-nature",
+"reason": "record_trivia"
+},
+{
+"id": "25163f65-2d69-4456-8d11-7a92fefc1e54",
+"language": "uk",
+"category": "science-nature",
+"reason": "record_trivia"
+},
+{
+"id": "55ae76e5-33c6-422f-a18f-c1730e555a60",
+"language": "uk",
+"category": "science-nature",
+"reason": "obscure"
+},
+{
+"id": "62788cca-e5f4-47d7-8caa-bfece0be0c83",
+"language": "uk",
+"category": "science-nature",
+"reason": "record_trivia"
+},
+{
+"id": "2db7a75d-ece6-4673-a9b7-a7744fce6b3f",
+"language": "uk",
+"category": "sports",
+"reason": "record_trivia"
+},
+{
+"id": "f99edfba-97df-4e3c-a505-e70e8bdbe635",
+"language": "uk",
+"category": "sports",
+"reason": "fans_only"
+},
+{
+"id": "7d420f41-fa38-4ae7-a616-d0608855d0d1",
+"language": "uk",
+"category": "extra-harry-potter",
+"reason": "fans_only"
+},
+{
+"id": "f503dda9-7479-4047-b3c5-d73959cd4b9f",
+"language": "uk",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "5cf60bcf-b7d6-43d0-aae9-2741bcdf9aca",
+"language": "uk",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "1f607d1b-5b9a-48ce-bc24-7659f6c104f0",
+"language": "uk",
+"category": "extra-winter-sports",
+"reason": "foreign_detail"
+},
+{
+"id": "96d3639c-301f-4e6f-ac55-a1819e1b0130",
+"language": "uk",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "381407db-68a0-4b4d-939b-eace1dabfca2",
+"language": "uk",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "df52ef65-84cc-4da4-868c-a4c69b2d1d84",
+"language": "uk",
+"category": "extra-winter-sports",
+"reason": "fans_only"
+},
+{
+"id": "75e74f3e-d6a5-44d3-95f7-5825c8ffd00f",
+"language": "uk",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "57ef10a7-0546-4293-a81d-a19e26575737",
+"language": "uk",
+"category": "extra-winter-sports",
+"reason": "record_trivia"
+},
+{
+"id": "cbb10b53-06b8-4760-b03f-7995bffa2e2f",
+"language": "uk",
+"category": "extra-winter-sports",
+"reason": "fans_only"
+},
+{
+"id": "2c85e851-3992-481d-9d55-710978a7cdc8",
+"language": "uk",
+"category": "extra-myths",
+"reason": "too_hard"
+},
+{
+"id": "ad6784bf-45ac-4501-ba40-259e4f4db817",
+"language": "uk",
+"category": "extra-myths",
+"reason": "fans_only"
+},
+{
+"id": "1f32649e-8b12-45eb-98b8-cf40314f1ee9",
+"language": "uk",
+"category": "extra-myths",
+"reason": "too_hard"
+},
+{
+"id": "a5d27f2b-95e4-417e-9d06-e7cc3ba267c3",
+"language": "uk",
+"category": "extra-video-games",
+"reason": "fans_only"
+},
+{
+"id": "05054077-e8ec-4cd1-a628-e1a3a5739a63",
+"language": "uk",
+"category": "extra-video-games",
+"reason": "fans_only"
+},
+{
+"id": "3652d7f0-44c5-40d0-b47b-849cab48e8e9",
+"language": "uk",
+"category": "extra-video-games",
+"reason": "obscure"
+},
+{
+"id": "882a3682-f264-4537-9ed7-b4eceb66cbf9",
+"language": "uk",
+"category": "extra-video-games",
+"reason": "record_trivia"
+},
+{
+"id": "3c836d94-6320-40bc-9437-3e29e74ca10f",
+"language": "uk",
+"category": "extra-video-games",
+"reason": "fans_only"
+}
+]

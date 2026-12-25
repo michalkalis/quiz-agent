@@ -1,0 +1,29 @@
+# texts
+0/10
+Nesprávne
+Somewhere on the Rhône, I think Lyon or maybe Marseille
+Správna odpoveď
+Paris
+prečo
+Paris has been the capital of France since the 10th century.
+Zobraz otázku
+zdroj
+Ďalej
+Nastavenia
+# identifiers
+question.progress
+question.counter
+result.verdict
+result.said
+result.answer
+result.explanation
+result.explanationRead
+result.metaRow
+result.showQuestion
+result.source
+result.continue
+question.closeButton
+question.mute
+question.pause
+question.moreMenu
+question.settingsButton

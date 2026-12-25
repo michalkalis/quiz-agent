@@ -1,0 +1,138 @@
+{
+ "keep": [
+  "6fac4715-7c25-49d8-83d3-6192c2ed5700",
+  "cd527db3-5dc3-453d-936e-b80d6ca3e171",
+  "dacb4a63-78e5-4f12-bf2d-43a84066ee6d",
+  "36629e2c-05f7-4b7c-8f54-1a2e6e19968f",
+  "889298db-9538-444e-b88a-61720a800a80",
+  "1aa9242a-202f-4a45-bd1f-7467fe7bb104",
+  "423113dc-8de5-4995-b7ab-26edcd8498aa",
+  "38665b9f-0740-457f-92a2-8587068be305",
+  "eacae29b-c076-4e47-b61e-a75730fa0e25",
+  "6497fe7f-6c7b-4c80-b4e0-c67bf3cc95ab",
+  "0172812e-8950-4eba-83ba-5024ac433ffe",
+  "5567dabe-410d-44f4-949e-fe4c6959cc68",
+  "6c2fc212-06eb-4289-88d8-8c608197d039",
+  "e566448d-11a8-48d3-94c5-8eb413760388",
+  "05375bf0-10bc-4cc5-9d78-acfc9be490fb",
+  "6bcc8747-e6f1-41ea-8b98-278c0dcf7cf4",
+  "c0057936-e0ad-4d82-9b23-8853c0fb10bd",
+  "c6803664-fa22-40ac-916e-9ad5a5b5b46e",
+  "9716d82a-48fc-425b-b7aa-b5854ba14029",
+  "523a291f-7280-409b-849a-e9dd6226c72c",
+  "d8c4bed1-812d-4a49-a8d5-ebe838b42cda",
+  "6beedea0-0f8c-45c4-ba33-75ace94303c2",
+  "0a7f995c-29ef-467e-a1bb-fe5fdcaf8987",
+  "b00da2eb-3ba6-4af4-9571-54fad2df243b",
+  "8dd387b8-074c-4975-bd7d-30af5b91e326",
+  "e35569a5-b4d6-409c-bf1f-447dbc3f247d",
+  "179bb07b-407a-4f47-82a1-175ae5c093a3",
+  "9e547419-dd1d-4f0a-843f-ddc277931704",
+  "5ff8531b-b247-4ff6-a2d2-cbb8ce1ddbf5",
+  "da7f88ce-1fa6-46da-a9c5-8972e46ce6c4",
+  "85f307f9-d81f-4826-b436-baae8eb37364",
+  "a146d406-97ae-4856-a7c8-3c2fee6ebee0",
+  "65feac9a-11ab-4859-9656-ee3a601d447c",
+  "b892bac5-6d71-4cd7-bbfd-cd06c3c73dc5",
+  "f536ad6a-059f-437d-bdf1-2836183dbd7f",
+  "eb8d01a9-8bf7-4b97-a622-f14154bd39ac",
+  "fdf62846-1894-41fb-a11a-4e64affd5923",
+  "260eebaf-5222-4dd1-9f0b-e9c8553f361a",
+  "ef169b11-0f0b-468c-a59a-8da683d80d51",
+  "d6c6b51d-fa27-483a-b645-5a65bd5e93e2",
+  "9da71937-1688-44e6-ad8f-bfb3b7a96367",
+  "ba235c58-4a5b-49ff-b146-35d311190b3f",
+  "86071652-eb43-4c5c-a7b5-748e9dbd6e55",
+  "3a2aa5e1-07a2-4148-a796-6f82358638de",
+  "e3028b82-e250-433f-ad88-b9a17156f07b",
+  "6eadaaf0-8ab3-4cf9-89fd-6a5c7818b023",
+  "0990aeae-85c9-4092-97fe-ac0ac9066095",
+  "06127598-1f21-411a-81cc-0986af5814c2",
+  "3895abc1-cbcd-4c31-8720-67d48afe6b37",
+  "99e1a984-323e-4a71-bbcf-67cff3e0c2a4",
+  "8987365c-6833-41c1-b9d7-906f3b12ae87",
+  "7a6b2cf6-b240-4654-969d-5d9dd6b2b6e4",
+  "b6858c57-a58b-4035-835b-7ac25c2c02e8",
+  "9e099688-a6f6-4a7e-a581-98d8447442b4",
+  "043eb2fb-d5f9-4db9-ac66-80878b37c5b2",
+  "de636f2f-929a-41d0-9f41-24f7200eb364",
+  "c5305998-4d50-4f79-86aa-d174d7a2f273",
+  "bf199164-0064-4500-909f-9485954ff852",
+  "52d96a24-ded9-46a5-96a3-a5d75a25f23c",
+  "fa4cdd33-e301-4f03-ad1f-5374a9b0095d",
+  "c7fe44df-097c-4480-a038-17cbaa10bc9a",
+  "5b21971b-30a2-4f7f-b17b-94749e747e41",
+  "5733f38d-b095-4f05-bdca-f3fc72ad76d0",
+  "86a2b018-cc8c-4bb2-a28d-48107279025a",
+  "1948814b-cd95-4515-9e0b-4402932af6b2",
+  "1d0c37af-da51-45b0-a0f3-54c962acfc0d",
+  "fa60d8bf-0b6c-48d7-a0f3-2c57e380f805",
+  "4cbdae36-dca1-40d4-81e5-57cb208161bc",
+  "9a590b7a-c858-4a50-a15b-4cb11adc1dd9",
+  "6d5958be-68b4-45cf-9d54-c679b502dd18",
+  "a56f90cd-2dc4-405b-b141-55330ef47468",
+  "0bb88d27-2a86-4d0e-94b9-427d13f4e6fd",
+  "f9eb58b1-0f4b-4566-9dd2-afd296ab0b25"
+ ],
+ "drop": [
+  {
+   "id": "807fa1fc-b69b-4d38-98f2-92287f339cf9",
+   "why": "tone",
+   "note": "Too easy: almost everyone knows that the birds attack pigs",
+   "pass": 1
+  },
+  {
+   "id": "c83327a6-d570-4ef4-bdad-ae9536c6c8c8",
+   "why": "dup_live",
+   "note": "LIVE already asks which company Sony first worked with on the PlayStation (Nintendo)",
+   "pass": 1
+  },
+  {
+   "id": "c93226d5-6be5-4fc5-a8e8-a891fcfa095a",
+   "why": "dup_live",
+   "note": "LIVE already asks Mario's job in Donkey Kong (carpenter)",
+   "pass": 1
+  },
+  {
+   "id": "1bc6f743-1242-45ee-9d1b-9b6d0920af62",
+   "why": "dup_live",
+   "note": "LIVE already asks what Nintendo made in 1889",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "38665b9f-0740-457f-92a2-8587068be305",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Peaches_(Jack_Black_song)",
+   "why": "Fact correct (Jack Black's Peaches, Hot 100 charting); source domain is malformed (wikipedia.com), use en.wikipedia.org."
+  },
+  {
+   "id": "5567dabe-410d-44f4-949e-fe4c6959cc68",
+   "field": "question",
+   "new": "Кого в серіалі «Одні з нас» зіграла Ешлі Джонсон, голос Еллі з гри?",
+   "why": "Fact is right (Ashley Johnson played Ellie's mother Anna). But the official Ukrainian title of The Last of Us is «Одні з нас», not «Останні з нас». Fix the title in the question."
+  },
+  {
+   "id": "0a7f995c-29ef-467e-a1bb-fe5fdcaf8987",
+   "field": "alternative_answers",
+   "new": [
+    "Батарея",
+    "Батарейка-таблетка"
+   ],
+   "why": "The premise is correct (battery-backed SRAM). The alternative «Акумулятор» is wrong because the cell is not rechargeable, so it should be removed."
+  },
+  {
+   "id": "b892bac5-6d71-4cd7-bbfd-cd06c3c73dc5",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Sam_Houser",
+   "why": "Fact right (English producers born in London); source_url should be the canonical en.wikipedia address."
+  },
+  {
+   "id": "f9eb58b1-0f4b-4566-9dd2-afd296ab0b25",
+   "field": "explanation",
+   "new": "Вілл Райт придумав мову без реального змісту, щоб гравці зосереджувалися на емоціях персонажів, а діалоги не набридали повторами. Перед тим він пробував поєднувати кілька реальних мов, зокрема навахо, естонську, українську й тагальську.",
+   "why": "Відповідь Simlish підтверджена. Пояснення стверджує, що українська й тагальська були «натхненням для акторів». Вікіпедія каже інше: Райт пробував кілька мов (навахо, естонську, українську, тагальську), а українську відкинули. Тому речення про натхнення прибрано."
+  }
+ ]
+}

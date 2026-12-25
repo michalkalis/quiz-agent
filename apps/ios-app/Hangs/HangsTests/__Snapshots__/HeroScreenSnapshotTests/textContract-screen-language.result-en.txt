@@ -1,22 +1,26 @@
 # texts
-trubbo.
-00 / 10
-NAILED IT.
-your answer
+0/10
+Correct
 Paris
 why
-hear it
 Paris has been the capital of France since the 10th century.
-source
+Show question
+Verified · source
 Next
-STAY
+Settings
 # identifiers
-question.closeButton
-result.heroBanner
+question.progress
+question.counter
 result.verdict
-result.hearIt
+result.answer
 result.explanation
+result.explanationRead
 result.metaRow
+result.showQuestion
 result.source
 result.continue
-result.stayHere
+question.closeButton
+question.mute
+question.pause
+question.moreMenu
+question.settingsButton

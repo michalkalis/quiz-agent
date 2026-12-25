@@ -25,18 +25,11 @@ import Testing
 @MainActor
 private func waitForAudioSettle(
     _ predicate: @MainActor () -> Bool,
-    timeoutMillis: Int = 20000,
+    timeoutMillis _: Int = 0,
     _ comment: Comment? = nil,
     sourceLocation: SourceLocation = #_sourceLocation
 ) async {
-    let deadline = ContinuousClock.now.advanced(by: .milliseconds(timeoutMillis))
-    while ContinuousClock.now < deadline {
-        if predicate() { return }
-        await Task.yield()
-        try? await Task.sleep(for: .milliseconds(5))
-    }
-    if predicate() { return }
-    Issue.record(comment ?? "audio-settle wait timed out after \(timeoutMillis)ms", sourceLocation: sourceLocation)
+    await pumpUntil(predicate, turns: 5000, comment ?? "audio-settle wait never reached its state", sourceLocation: sourceLocation)
 }
 
 @MainActor
@@ -70,13 +63,15 @@ private func makeResponse(
 @MainActor
 private func makeDeferredViewModel() -> (QuizViewModel, MockNetworkService) {
     // #180 track A: a `TestClock` nobody advances. These tests are about the
-    // reveal FLOW, so no quiz timer (answer timer, thinking time, dead-air cap,
+    // reveal FLOW, so no quiz timer (thinking time, dead-air cap,
     // auto-advance) may fire underneath and move the state out from under an
     // assertion while the shared main actor is busy with parallel suites.
     let (vm, network) = Fixtures.makeViewModelWithNetwork(clock: AnyClock(TestClock()))
+    // The hardware settle in the advance and the audio mock's playback are
+    // collapsed too (#264): waits below are turn-bounded, not wall-clock.
+    vm.settleClock = AnyClock(ImmediateClock())
+    (vm.audioService as? MockAudioService)?.playbackDurationNs = 0
     vm.settings.answerRevealMode = .endOfSet
-    vm.settings.autoRecordEnabled = false // keep the mic out of these tests
-    vm.settings.answerTimeLimit = 0 // Off — no lingering answer-timer tasks
     vm.currentSession = Fixtures.makeQuizSession()
     vm.currentQuestion = Fixtures.makeQuestion()
     return (vm, network)
@@ -223,7 +218,8 @@ struct RecapNarrationTests {
     private func entry(
         number: Int,
         result: Evaluation.EvaluationResult,
-        explanation: String? = nil
+        explanation: String? = nil,
+        answer: String = "Expected Answer"
     ) -> RecapEntry {
         RecapEntry(
             number: number,
@@ -232,7 +228,7 @@ struct RecapNarrationTests {
                 userAnswer: result == .skipped ? "" : "Said",
                 result: result,
                 points: 0,
-                correctAnswer: "Expected Answer",
+                correctAnswer: answer,
                 questionId: "q_001",
                 explanation: explanation,
                 headlineAnswer: nil
@@ -240,9 +236,9 @@ struct RecapNarrationTests {
         )
     }
 
-    /// Score first, then one line per question (verdict + revealed answer),
-    /// then its explanation as its own chunk.
-    @Test("chunks: intro, per-question verdict lines, explanations")
+    /// Score first, then per question: its number, its verdict + revealed
+    /// answer, then its explanation, each as its own chunk.
+    @Test("chunks: intro, then number, verdict line and explanation per question")
     func chunkComposition() {
         let chunks = QuizViewModel.narrationChunks(for: [
             entry(number: 1, result: .correct, explanation: "Because."),
@@ -250,12 +246,37 @@ struct RecapNarrationTests {
             entry(number: 3, result: .skipped),
         ])
 
-        #expect(chunks.count == 5)
+        #expect(chunks.count == 8)
         #expect(chunks[0].contains("1") && chunks[0].contains("3"), "intro carries score 1/3")
-        #expect(chunks[1].contains("Expected Answer"))
-        #expect(chunks[2] == "Because.")
-        #expect(chunks[3].contains("Expected Answer"))
-        #expect(chunks[4].contains("Expected Answer"))
+        #expect(chunks[1].contains("1"))
+        #expect(chunks[2].contains("Expected Answer"))
+        #expect(chunks[3] == "Because.")
+        #expect(chunks[4].contains("2"))
+        #expect(chunks[5].contains("Expected Answer"))
+        #expect(chunks[6].contains("3"))
+        #expect(chunks[7].contains("Expected Answer"))
+    }
+
+    /// Why the number is its own clip (#200): the server caches each clip by
+    /// its exact text and pays ElevenLabs only on a miss. A question met at
+    /// position 2 by one player and at position 5 by the next must cost the
+    /// second player nothing, so every clip it narrates for that question has
+    /// to be one the first player's recap already put in the cache.
+    @Test("same question at another position is narrated entirely from cache")
+    func sharedQuestionHitsCache() {
+        let paris = { (number: Int) in
+            self.entry(number: number, result: .correct, explanation: "Seine.", answer: "Paris")
+        }
+        let filler = { (number: Int) in self.entry(number: number, result: .incorrect, answer: "Other \(number)") }
+        let firstPlayer = [filler(1), paris(2), filler(3), filler(4), filler(5)]
+        let secondPlayer = [filler(1), filler(2), filler(3), filler(4), paris(5)]
+
+        let serverCache = Set(QuizViewModel.narrationChunks(for: firstPlayer))
+        let secondChunks = QuizViewModel.narrationChunks(for: secondPlayer)
+        let parisClips = Array(secondChunks.suffix(3))
+
+        #expect(parisClips.contains { $0.contains("Paris") }, "the verdict clip carries the answer")
+        #expect(parisClips.allSatisfy { serverCache.contains($0) }, "uncached clips: \(parisClips.filter { !serverCache.contains($0) })")
     }
 
     /// The server rejects >1000-char text; long explanations split at
@@ -290,8 +311,8 @@ struct RecapNarrationTests {
 
     /// Mute wins everywhere TTS starts (#85) — including the recap, and
     /// including the hands-free auto-read.
-    @Test("muted or hands-on: no auto-narration")
-    func muteAndHandsOnGates() async throws {
+    @Test("muted: no narration, auto-read included")
+    func muteGatesNarration() async throws {
         let (vm, network) = makeDeferredViewModel()
         vm.quizState = .processing
         await vm.handleQuizResponse(makeResponse(result: .correct, nextQuestion: nil, sessionPhase: "finished"))
@@ -299,8 +320,6 @@ struct RecapNarrationTests {
 
         vm.settings.isMuted = true
         vm.playRecapSummary()
-        vm.settings.isMuted = false
-        vm.settings.autoRecordEnabled = false
         vm.autoPlayRecapIfHandsFree()
 
         // Give any wrongly-started narration a chance to surface — scheduler
@@ -309,17 +328,17 @@ struct RecapNarrationTests {
         for _ in 0 ..< 200 {
             await Task.yield()
         }
-        #expect(network.synthesizedTexts.isEmpty, "narration started despite mute / hands-on mode")
+        #expect(network.synthesizedTexts.isEmpty, "narration started despite mute")
     }
 
-    /// The hands-free path (autoRecord ON) auto-reads the recap on appear.
+    /// Auto-record — the hands-free signal — is always on (#200), so the recap
+    /// reads itself on appear.
     @Test("hands-free mode auto-reads the recap")
     func handsFreeAutoReads() async throws {
         let (vm, network) = makeDeferredViewModel()
         vm.quizState = .processing
         await vm.handleQuizResponse(makeResponse(result: .correct, nextQuestion: nil, sessionPhase: "finished"))
         await waitForAudioSettle { vm.quizState == .finished }
-        vm.settings.autoRecordEnabled = true
 
         vm.autoPlayRecapIfHandsFree()
 

@@ -62,12 +62,17 @@ _SCRUBBED_ENV = (
 
 
 def session_alias(model_id: str) -> str:
-    """``session:opus`` → ``opus``; rejects unknown aliases loudly."""
+    """``session:opus`` → ``opus``; rejects unknown aliases loudly.
+
+    A pinned Claude id (``session:claude-fable-5``) passes through too: the
+    bare aliases float to the newest model in their tier, so model
+    comparisons (founder 2026-10-08) need to pin an exact version.
+    """
     alias = model_id.removeprefix(SESSION_PREFIX)
-    if alias not in SESSION_ALIASES:
+    if alias not in SESSION_ALIASES and not alias.startswith("claude-"):
         raise ValueError(
             f"Unknown session model {model_id!r}; expected session:<"
-            f"{'|'.join(SESSION_ALIASES)}>"
+            f"{'|'.join(SESSION_ALIASES)}> or session:claude-<version>"
         )
     return alias
 
@@ -125,7 +130,7 @@ _login_checked = False
 
 
 def ensure_subscription_login() -> None:
-    """Fail loud unless ``claude`` is on PATH and logged in via claude.ai.
+    """Fail loud unless ``claude`` is on PATH and logged in on a subscription.
 
     Checked once per process. API-key auth is deliberately refused: the
     whole point of the session gateway is that these runs never bill the API.
@@ -151,7 +156,14 @@ def ensure_subscription_login() -> None:
         status = json.loads(proc.stdout)
     except json.JSONDecodeError:
         status = {}
-    if not status.get("loggedIn") or status.get("authMethod") != "claude.ai":
+    # Subscription logins only: an interactive claude.ai login, or the
+    # subscription OAuth token Claude Code cloud sessions run on (#203), which
+    # reports `oauth_token` and must be first-party Anthropic.
+    method = status.get("authMethod")
+    subscription = method == "claude.ai" or (
+        method == "oauth_token" and status.get("apiProvider") == "firstParty"
+    )
+    if not status.get("loggedIn") or not subscription:
         detail = (proc.stdout or proc.stderr).strip()[:200]
         raise RuntimeError(
             "The session gateway requires a Claude subscription login "
@@ -287,6 +299,14 @@ class ChatClaudeSession(BaseChatModel):
                 "schema": spec.get("parameters") or {"type": "object"},
             }
         )
+
+    def with_structured_output(
+        self, schema: Any, *, tool_choice: Any = None, **kwargs: Any
+    ):
+        """Accept the API path's ``tool_choice`` (``"auto"`` for models that
+        reject a forced tool, 2026-10-08) and drop it: ``--json-schema``
+        always enforces the schema, and langchain-core rejects unknown kwargs."""
+        return super().with_structured_output(schema, **kwargs)
 
     def _prepare(
         self, messages: list[BaseMessage], kwargs: dict[str, Any]

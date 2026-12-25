@@ -14,6 +14,11 @@ from quiz_shared.models.question import Question
 # it inside customer order text; it has no activating effect.
 DIRECT_GENERATION_MARKER = "DIRECT GENERATION MODE"
 
+# Product id of offline CLI orders (`offline_stages.build_order`). Only these
+# may steer the pipeline through in-prompt markers (`--mcq-bias`): a paying
+# customer's or admin's order text is player data, same rule as #157.
+CLI_PRODUCT_ID = "pack_cli"
+
 
 @dataclass
 class OrderContext:
@@ -35,6 +40,10 @@ class OrderContext:
     # batch — the generation prompt asks the LLM for an honest per-question
     # assessment with a spread instead of one echoed value.
     difficulty: str | None = None
+    # #236: who the pack is written for (`app.audience`). None / "adults" =
+    # today's generation; a child band picks the kids prompt and the
+    # post-generation kids check.
+    audience: str | None = None
     # Issue #42 task 42.20 blocker fix (root cause D): True when the order
     # asks for a mostly-MCQ batch. Set by `PackGenerator` from the
     # MULTIPLE-CHOICE EMPHASIS marker on the order prompt; read by
@@ -60,6 +69,32 @@ class OrderContext:
     # the pack (and possibly being played). Batch-level stages must count them
     # but never drop them — a played question cannot be un-delivered.
     locked_count: int = 0
+    # #203 203.9 (PACK_SUBTHEMES): the order's full size. `target_count` is
+    # retargeted to each round's shortfall by TopUpStage, so the sub-theme
+    # quotas need the original. Defaults to the construction-time target.
+    pack_target: int | None = None
+    # #203 203.9: the sub-theme plan — `[{"name": str, "quota": int}, ...]`,
+    # `[]` once the planner failed (the pack then runs as before), `None`
+    # until it is known. `subtheme_task` is the planner call running
+    # concurrently with round 1.
+    subtheme_plan: list[dict[str, Any]] | None = None
+    subtheme_task: Any = None
+    # #203 203.9 change 4: question id → question embedding, in memory only
+    # (pack rows are persisted without embeddings), for the in-pack cosine.
+    pack_embeddings: dict[str, list[float]] = field(default_factory=dict)
+    # Ids the in-pack same-fact judge already let through. Never judged again,
+    # so a later round cannot drop a question an earlier round accepted.
+    same_fact_cleared: set[str] = field(default_factory=set)
+    # #256.3: web fact-check outcomes of this attempt not yet written to the
+    # order. VerificationStage adds to them on every call (the first pass and
+    # each top-up round); PersistStage moves them onto the order's running
+    # totals and zeroes them, so retries and resumes never double count.
+    factcheck_passed: int = 0
+    factcheck_dropped: int = 0
+
+    def __post_init__(self) -> None:
+        if self.pack_target is None:
+            self.pack_target = self.target_count
 
 
 @dataclass

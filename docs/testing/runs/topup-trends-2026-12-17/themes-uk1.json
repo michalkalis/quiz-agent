@@ -1,0 +1,886 @@
+{
+ "themes": [
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Varenyky and their dumpling cousins: fillings, halushky, pelmeni, pierogi, khinkali, ravioli",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "mixed",
+   "theme": "Rulers of Kyivan Rus: Volodymyr the Great, Yaroslav the Wise, Princess Olha, Anna of Kyiv as queen of France",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "medium",
+   "theme": "Ukraine's regions and their centres: which city leads which oblast, the largest and smallest regions",
+   "mcq": true
+  },
+  {
+   "category": "entertainment",
+   "level": "medium",
+   "theme": "Ukrainian TV talent and cooking shows: Holos Krainy, X-Factor, MasterChef, Tantsi z zirkamy, Karaoke na Maidani",
+   "mcq": true
+  },
+  {
+   "category": "movies-music",
+   "level": "mixed",
+   "theme": "Eurovision curiosities: how voting works, twelve points, ABBA, records, Ukraine's hosting years",
+   "mcq": false
+  },
+  {
+   "category": "sports",
+   "level": "medium",
+   "theme": "Tennis: the four Grand Slams, the surfaces, how scoring works, Federer, Nadal, Djokovic, the Williams sisters",
+   "mcq": true
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "Weather: kinds of clouds, lightning and thunder, hail, how hurricanes get names, fog and dew",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "Potato dishes: deruny, mashed potato, French fries, crisps, gnocchi and where the potato came from",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "Trypillia culture and the Scythians: giant settlements, painted pottery, the golden pectoral, burial mounds",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Ukraine's seas and great rivers: the Dnipro, the Dniester, the Southern Buh, the Danube delta, the Black Sea",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "medium",
+   "theme": "Eggs in the kitchen: omelette, poached and boiled eggs, quail eggs, what the yolk and white are",
+   "mcq": true
+  },
+  {
+   "category": "sports",
+   "level": "easy",
+   "theme": "Formula 1: Monaco, Ferrari, Schumacher, Hamilton, Verstappen, pit stops, the flags",
+   "mcq": false
+  },
+  {
+   "category": "science-nature",
+   "level": "mixed",
+   "theme": "Life in the ocean: whales, dolphins, sharks, octopuses, coral, jellyfish",
+   "mcq": false
+  },
+  {
+   "category": "movies-music",
+   "level": "easy",
+   "theme": "Ukrainian pop of the 2010s and 2020s: MONATIK, Jerry Heil, alyona alyona, Dorofeeva, Artem Pyvovarov, The Hardkiss",
+   "mcq": false
+  },
+  {
+   "category": "entertainment",
+   "level": "easy",
+   "theme": "Card games: the suits, how many cards in a deck, durak, poker hands, bridge, solitaire",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "medium",
+   "theme": "Ancient Greek cities on the Black Sea coast: Olbia, Chersonesus, Tyras, Panticapaeum",
+   "mcq": true
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Honey and beekeeping: Ukraine as a honey country, Petro Prokopovych's frame hive, kinds of honey, propolis",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "mixed",
+   "theme": "Ukraine's neighbours and borders: the seven neighbours, the geographic centre of Europe near Rakhiv",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "Sunflower and cooking oils: sunflower oil, olive oil, halva, sunflower seeds, where the sunflower came from",
+   "mcq": false
+  },
+  {
+   "category": "sports",
+   "level": "mixed",
+   "theme": "The NBA: Jordan, LeBron, Kobe, Curry, the three-pointer, Ukrainians in the NBA",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "mixed",
+   "theme": "The Kingdom of Galicia and Volhynia: King Danylo, the founding of Lviv, Prince Lev, Kholm",
+   "mcq": false
+  },
+  {
+   "category": "science-nature",
+   "level": "medium",
+   "theme": "Dinosaurs and fossils: Tyrannosaurus, Triceratops, mammoths, amber, what ended the dinosaurs",
+   "mcq": true
+  },
+  {
+   "category": "movies-music",
+   "level": "medium",
+   "theme": "Ukrainian rock: Okean Elzy, Skriabin, Vopli Vidopliasova, Boombox, Druha Rika, Plach Yeremii",
+   "mcq": true
+  },
+  {
+   "category": "food-everyday",
+   "level": "hard",
+   "theme": "Baking basics: kinds of flour, yeast, baking soda, gluten, puff pastry, choux pastry",
+   "mcq": true
+  },
+  {
+   "category": "entertainment",
+   "level": "mixed",
+   "theme": "Photography: Kodak, Polaroid, the first photograph, the selfie, the camera in a phone",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "hard",
+   "theme": "UNESCO World Heritage in Ukraine: Saint Sophia, Lviv's old town, wooden churches, beech forests, Chernivtsi university",
+   "mcq": true
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "Everyday life of the Zaporizhian Sich: the kish and kurins, chaika boats, the oseledets, Khortytsia",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "Vegetables and where they came from: tomato, corn, pumpkin, aubergine, beetroot, cabbage",
+   "mcq": false
+  },
+  {
+   "category": "sports",
+   "level": "hard",
+   "theme": "Ice hockey: the NHL, the Stanley Cup, Wayne Gretzky and his Ukrainian roots, Ruslan Fedotenko, the rules",
+   "mcq": true
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "Planets of the Solar System: their order, the largest, the rings, the red planet, Pluto, famous moons",
+   "mcq": false
+  },
+  {
+   "category": "movies-music",
+   "level": "mixed",
+   "theme": "Ukrainian folk music: the bandura, the trembita, the sopilka, tsymbaly, kobzars, famous folk songs",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "mixed",
+   "theme": "Cossack baroque and old schools: the Kyiv-Mohyla Academy, the Ostroh Academy, baroque churches",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Citrus and everyday fruit: lemon, orange, mandarin, grapefruit, pomelo, kiwi, banana",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "mixed",
+   "theme": "Landmarks of Kharkiv, Dnipro and Zaporizhzhia: Freedom Square, Derzhprom, Khortytsia island, the Dnipro embankment",
+   "mcq": false
+  },
+  {
+   "category": "entertainment",
+   "level": "hard",
+   "theme": "Streaming hits of the 2020s: Squid Game, Wednesday, Stranger Things, The Witcher, Bridgerton, Money Heist",
+   "mcq": true
+  },
+  {
+   "category": "food-everyday",
+   "level": "medium",
+   "theme": "Berries and melons: Kherson watermelons, strawberries, raspberries, blueberries, cranberries, melon",
+   "mcq": true
+  },
+  {
+   "category": "sports",
+   "level": "mixed",
+   "theme": "Athletics: the 100 metres, the pole vault from Bubka to Duplantis, Yaroslava Mahuchikh's high jump, the relay",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "medium",
+   "theme": "Ukrainian writers who shaped the nation: Shevchenko and the Kobzar, Kotliarevskyi's Eneida, Lesia Ukrainka, Ivan Franko",
+   "mcq": true
+  },
+  {
+   "category": "science-nature",
+   "level": "mixed",
+   "theme": "The senses and the brain: the eye, the ear, taste buds, sleep and dreams, reflexes",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "Rice and grains in everyday cooking: basmati, arborio, bulgur, couscous, oats, pearl barley",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Zakarpattia: Uzhhorod's sakura, Lake Synevyr, the Valley of Narcissi, Mukachevo, thermal springs",
+   "mcq": false
+  },
+  {
+   "category": "movies-music",
+   "level": "easy",
+   "theme": "Ukrainian cinema hits: Mavka: The Forest Song, The Stolen Princess, Dovbush, Shadows of Forgotten Ancestors, Pamfir",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "Castles and fortresses of Ukraine: Kamianets-Podilskyi, Khotyn, Lutsk, Akkerman, Palanok, Olesko",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Sauces and condiments: ketchup, mayonnaise, mustard, soy sauce, Tabasco, adjika, horseradish",
+   "mcq": false
+  },
+  {
+   "category": "sports",
+   "level": "easy",
+   "theme": "Ukraine in winter sports: the Semerenko sisters, the 2014 biathlon relay gold, Oleksandr Abramenko, Oksana Baiul",
+   "mcq": false
+  },
+  {
+   "category": "entertainment",
+   "level": "mixed",
+   "theme": "Hobbies and crafts: knitting, origami, fishing, stamp and coin collecting, bonsai, pysanka painting",
+   "mcq": false
+  },
+  {
+   "category": "science-nature",
+   "level": "hard",
+   "theme": "Farm animals and village birds: cows, horses, pigs, hens, geese, the stork as a Ukrainian symbol",
+   "mcq": true
+  },
+  {
+   "category": "geography-world",
+   "level": "medium",
+   "theme": "Bukovyna and Podillia: Chernivtsi, the Optymistychna cave, the Dniester canyon, Bakota, Ternopil's lake",
+   "mcq": true
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "Pizza: Margherita, Naples, classic toppings, Hawaiian pizza, calzone",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "mixed",
+   "theme": "Old Kyiv landmarks and their history: the Golden Gate, Saint Sophia, the Lavra, Andriivskyi Descent",
+   "mcq": false
+  },
+  {
+   "category": "movies-music",
+   "level": "mixed",
+   "theme": "Hollywood stars born in Ukraine: Mila Kunis, Milla Jovovich, Olga Kurylenko, and stars with Ukrainian roots",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "medium",
+   "theme": "Georgian cuisine loved in Ukraine: khachapuri, khinkali, satsivi, tkemali, churchkhela, lobio",
+   "mcq": true
+  },
+  {
+   "category": "sports",
+   "level": "medium",
+   "theme": "Ukrainian gymnasts and fencers: Lilia Podkopaieva, Oleh Verniaiev, Hanna Bezsonova, Olha Kharlan",
+   "mcq": true
+  },
+  {
+   "category": "history",
+   "level": "hard",
+   "theme": "The beginnings of Odesa: Duke de Richelieu, the Potemkin Stairs, the opera house, the free port",
+   "mcq": true
+  },
+  {
+   "category": "geography-world",
+   "level": "mixed",
+   "theme": "Poltava, Cherkasy and Chernihiv regions: the Sorochyntsi fair, Dykanka, Kaniv, Uman's Sofiivka park, Baturyn",
+   "mcq": false
+  },
+  {
+   "category": "science-nature",
+   "level": "mixed",
+   "theme": "Trees of Ukraine: the oak, kalyna, the willow, Kyiv's chestnuts, the beech, the pine, the linden",
+   "mcq": false
+  },
+  {
+   "category": "entertainment",
+   "level": "easy",
+   "theme": "Dances of the world: tango, waltz, hopak, salsa, flamenco, breakdance",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Crimean Tatar and Black Sea cooking: chebureky, yantyk, plov, sarma, coffee in a dzhezva",
+   "mcq": false
+  },
+  {
+   "category": "movies-music",
+   "level": "medium",
+   "theme": "DreamWorks and Illumination cartoons: Shrek, Madagascar, Kung Fu Panda, Minions, How to Train Your Dragon",
+   "mcq": true
+  },
+  {
+   "category": "history",
+   "level": "mixed",
+   "theme": "Ancient Mesopotamia and Persia: Babylon, cuneiform, Hammurabi's code, the Hanging Gardens, Persepolis",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "Food of Ukraine's western neighbours: Polish bigos and zurek, Hungarian goulash and langos, schnitzel, strudel",
+   "mcq": false
+  },
+  {
+   "category": "sports",
+   "level": "mixed",
+   "theme": "Ukrainian strongmen and wrestlers: Vasyl Virastiuk, Ivan Piddubnyi, Zhan Beleniuk",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Capitals of Europe that everyone should know",
+   "mcq": false
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "Reptiles and amphibians: vipers and grass snakes, the chameleon, crocodile and alligator, frogs, turtles",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "hard",
+   "theme": "Sweets and chocolate bars known from childhood: Kyiv cake, Kinder Surprise, Haribo, Chupa Chups, M&M's, Snickers, Nutella",
+   "mcq": true
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "Alexander the Great and the Hellenistic world: Macedon, Alexandria, Aristotle as his teacher, Bucephalus",
+   "mcq": false
+  },
+  {
+   "category": "entertainment",
+   "level": "medium",
+   "theme": "Fairy tales: the Brothers Grimm, Andersen, Perrault, and Ukrainian folk tales such as Kolobok, Rukavychka, Ivasyk-Telesyk",
+   "mcq": true
+  },
+  {
+   "category": "movies-music",
+   "level": "easy",
+   "theme": "James Bond: the actors, the cars, the title songs, Ian Fleming, 007 traditions",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "Soft drinks and waters: Coca-Cola, Pepsi, Fanta, Sprite, kvass, uzvar, famous mineral waters",
+   "mcq": false
+  },
+  {
+   "category": "sports",
+   "level": "easy",
+   "theme": "World Cup history: Uruguay 1930, Brazil's five titles, Pele, Maradona, Ukraine's 2006 quarter-final",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "mixed",
+   "theme": "Capitals of Asia, Africa and the Americas",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "medium",
+   "theme": "Byzantium and Constantinople: Hagia Sophia, Justinian, the city's names through time",
+   "mcq": true
+  },
+  {
+   "category": "science-nature",
+   "level": "medium",
+   "theme": "Wild mammals of the world: big cats, elephants, giraffes, kangaroos, pandas, sloths",
+   "mcq": true
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Beer and brewing basics: lager and ale, hops, malt, old Lviv brewing, Oktoberfest, Guinness",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "medium",
+   "theme": "Wine and sparkling wine of the world: Champagne, prosecco, port, the sommelier, corks and vintages",
+   "mcq": true
+  },
+  {
+   "category": "history",
+   "level": "mixed",
+   "theme": "American history basics: 1776, the faces of Mount Rushmore, Lincoln, the gold rush, the Wild West",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "medium",
+   "theme": "Flags of the world: colours, stripes, stars, crosses and what they stand for",
+   "mcq": true
+  },
+  {
+   "category": "entertainment",
+   "level": "mixed",
+   "theme": "The Ukrainian school reading list: Eneida, Lisova Pisnia, Kaidasheva Simia, Zakhar Berkut, Tini Zabutykh Predkiv",
+   "mcq": false
+  },
+  {
+   "category": "movies-music",
+   "level": "mixed",
+   "theme": "Adventure film series: Indiana Jones, Pirates of the Caribbean, Jurassic Park, Back to the Future",
+   "mcq": false
+  },
+  {
+   "category": "sports",
+   "level": "mixed",
+   "theme": "European club football: the Champions League and its anthem, Real Madrid's record, Dynamo 1999, Shakhtar's 2009 UEFA Cup",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "Kitchen appliances and inventions: the microwave oven, the refrigerator, Teflon, the pressure cooker, the blender",
+   "mcq": false
+  },
+  {
+   "category": "science-nature",
+   "level": "mixed",
+   "theme": "Metals and materials: iron and steel, bronze, aluminium, glass, plastic, diamond and graphite",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "British history highlights: 1066, Henry VIII and his wives, the Great Fire of London, the first postage stamp",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Islands of the world: Greenland, Madagascar, Iceland, Hawaii, the islands of Japan, Sri Lanka",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Table manners and eating customs around the world: chopsticks, the history of the fork, tipping, eating with hands",
+   "mcq": false
+  },
+  {
+   "category": "sports",
+   "level": "medium",
+   "theme": "Euro 2012 in Ukraine and Poland: host cities, stadiums, the mascots, the final in Kyiv",
+   "mcq": true
+  },
+  {
+   "category": "movies-music",
+   "level": "hard",
+   "theme": "Classic comedy: Charlie Chaplin, Mr. Bean, Louis de Funes, The Mask, Home Alone's makers",
+   "mcq": true
+  },
+  {
+   "category": "entertainment",
+   "level": "easy",
+   "theme": "World literature classics: Shakespeare, Cervantes, Dumas, Jules Verne, Tolkien, Hemingway, Conan Doyle",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "mixed",
+   "theme": "Ukraine and space: Serhii Korolov from Zhytomyr, Leonid Kadeniuk, Pavlo Popovych, the Dnipro rocket works",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "Reading food labels: barcodes, best-before dates, calories, E numbers, vegetarian and vegan",
+   "mcq": false
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "Water: its three states, boiling in the mountains, why the sea is salty, how much water is fresh",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "mixed",
+   "theme": "Oceans and seas: the Pacific, the Mariana Trench, the Dead Sea, the Red Sea, the Sargasso Sea",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "medium",
+   "theme": "Healthy eating basics: proteins, carbohydrates, fibre, sugar, salt, water, caffeine",
+   "mcq": true
+  },
+  {
+   "category": "sports",
+   "level": "easy",
+   "theme": "Racket sports: table tennis, badminton, squash, padel and their balls, rackets and scoring",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "medium",
+   "theme": "Ancient inventions: the wheel, paper, the compass, gunpowder, glass, the calendar",
+   "mcq": true
+  },
+  {
+   "category": "movies-music",
+   "level": "mixed",
+   "theme": "Classical composers: Mozart, Beethoven, Bach, Chopin, Vivaldi, Lysenko, Leontovych",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Milk products of the world: yogurt, kefir, butter, cream, condensed milk, mozzarella",
+   "mcq": false
+  },
+  {
+   "category": "entertainment",
+   "level": "mixed",
+   "theme": "Stage names and real names of stars: Lady Gaga, Elton John, Sting, Bono, Verka Serduchka, Freddie Mercury",
+   "mcq": false
+  },
+  {
+   "category": "science-nature",
+   "level": "mixed",
+   "theme": "Chemistry at home: baking soda, vinegar, table salt, rust, soap, what burns in a flame",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "hard",
+   "theme": "Volcanoes: Etna, Vesuvius, Fuji, Krakatoa, the Pacific Ring of Fire",
+   "mcq": true
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "Great archaeological finds: Troy and Schliemann, the Lascaux cave, Stonehenge, Otzi the Iceman, Pompeii digs",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "Seafood: shrimp, oysters, caviar, squid, salmon, crab sticks, mussels",
+   "mcq": false
+  },
+  {
+   "category": "sports",
+   "level": "mixed",
+   "theme": "Famous sports arenas: Wembley, the Maracana, Camp Nou, Kyiv's Olimpiiskyi, Madison Square Garden, Wimbledon's Centre Court",
+   "mcq": false
+  },
+  {
+   "category": "movies-music",
+   "level": "easy",
+   "theme": "World pop of the 2020s: Taylor Swift, Billie Eilish, The Weeknd, Dua Lipa, Harry Styles, BTS",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "mixed",
+   "theme": "Prehistory: the Stone Age, mammoths and the Mezhyrich mammoth-bone huts, Neanderthals, cave art",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "hard",
+   "theme": "Grilling and meat traditions of the world: shashlyk, barbecue, steak doneness, kebab, jamon",
+   "mcq": true
+  },
+  {
+   "category": "geography-world",
+   "level": "mixed",
+   "theme": "National symbols of countries: the maple leaf, the kiwi, the shamrock, the kangaroo, the cedar",
+   "mcq": false
+  },
+  {
+   "category": "science-nature",
+   "level": "medium",
+   "theme": "Inventors and their inventions: Edison, Bell, Nobel, Morse, Diesel, the Lumiere brothers",
+   "mcq": true
+  },
+  {
+   "category": "entertainment",
+   "level": "medium",
+   "theme": "Travel trivia: airlines, airport codes, passports, hotel stars, the busiest airports",
+   "mcq": true
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "The winter holiday table in Ukraine and the world: kutia, the twelve dishes, Olivier salad, mandarins, panettone, roast turkey",
+   "mcq": false
+  },
+  {
+   "category": "sports",
+   "level": "hard",
+   "theme": "Sports words: hat-trick, derby, knockout, pole position, grand slam, ace, own goal",
+   "mcq": true
+  },
+  {
+   "category": "history",
+   "level": "hard",
+   "theme": "Ukrainian book history: the Ostromir and Peresopnytsia Gospels, the Lviv Apostol of 1574, the Ostroh Bible",
+   "mcq": true
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Salads and cold dishes: Olivier, vinehret, Caesar, Greek salad, herring under a fur coat, coleslaw",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Poland for visitors: Krakow and Wawel, the Wieliczka salt mine, Gdansk, Zakopane, Warsaw's old town",
+   "mcq": false
+  },
+  {
+   "category": "movies-music",
+   "level": "medium",
+   "theme": "Boy bands and girl groups: Backstreet Boys, Spice Girls, One Direction, Destiny's Child, Take That",
+   "mcq": true
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "Organs of the human body: the liver, the lungs, the kidneys, the stomach, normal body temperature",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "mixed",
+   "theme": "Famous historical documents: Pylyp Orlyk's constitution of 1710, the US Declaration of Independence, Ruska Pravda",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "medium",
+   "theme": "Soups of the world: gazpacho, miso, tom yum, minestrone, pho, French onion soup",
+   "mcq": true
+  },
+  {
+   "category": "sports",
+   "level": "mixed",
+   "theme": "Nicknames of national teams and their kits: the All Blacks, the Selecao, Les Bleus, the Squadra Azzurra, the Oranje",
+   "mcq": false
+  },
+  {
+   "category": "entertainment",
+   "level": "easy",
+   "theme": "Ukrainian esports and game makers: NAVI, s1mple, The International 2011, S.T.A.L.K.E.R., Cossacks, Metro",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "medium",
+   "theme": "Where Ukrainians love to holiday: Antalya, Red Sea resorts of Egypt, Bulgaria, Montenegro, Croatia, Georgia",
+   "mcq": true
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "Everyday inventions at home: the zip, Velcro, the safety pin, the ballpoint pen, sticky notes, the paper clip",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "History of Ukrainian money: the hryvnia of Rus, karbovantsi and coupons, the 1996 hryvnia",
+   "mcq": false
+  },
+  {
+   "category": "movies-music",
+   "level": "mixed",
+   "theme": "Film composers and soundtracks: John Williams, Hans Zimmer, Ennio Morricone, Howard Shore",
+   "mcq": false
+  },
+  {
+   "category": "science-nature",
+   "level": "mixed",
+   "theme": "Ecology and clean energy: recycling, the ozone layer, solar panels, wind turbines, electric cars",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Housekeeping and its inventions: the washing machine, the vacuum cleaner, the iron, soap, toothpaste",
+   "mcq": false
+  },
+  {
+   "category": "sports",
+   "level": "easy",
+   "theme": "Snowboarding and freestyle: the halfpipe, Shaun White, the X Games, big air, moguls",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "medium",
+   "theme": "Ukraine's state symbols and their history: the tryzub, the blue and yellow flag, the anthem by Chubynskyi and Verbytskyi",
+   "mcq": true
+  },
+  {
+   "category": "geography-world",
+   "level": "mixed",
+   "theme": "City nicknames: the Big Apple, the City of Light, the Eternal City, the City of Lions",
+   "mcq": false
+  },
+  {
+   "category": "entertainment",
+   "level": "mixed",
+   "theme": "Circus, zoo and funfair: Cirque du Soleil, clowns, the Ferris wheel, carousels, famous zoos",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "Fabrics and clothes basics: cotton, wool, silk, linen, denim, the vyshyvanka in everyday wear",
+   "mcq": false
+  },
+  {
+   "category": "movies-music",
+   "level": "easy",
+   "theme": "How films are made: the director, stunt doubles, green screen, IMAX, the clapperboard, dubbing",
+   "mcq": false
+  },
+  {
+   "category": "science-nature",
+   "level": "hard",
+   "theme": "School mathematics: shapes, the Pythagorean theorem, Roman numerals, percentages, angles",
+   "mcq": true
+  },
+  {
+   "category": "history",
+   "level": "mixed",
+   "theme": "Famous people of Ukrainian origin abroad: Ihor Sikorsky, Andy Warhol's roots, Ukrainians in Canada, Sonia Delaunay",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "medium",
+   "theme": "Money in everyday life: who is on hryvnia banknotes, coins, cash machines, bank cards",
+   "mcq": true
+  },
+  {
+   "category": "sports",
+   "level": "medium",
+   "theme": "Sports less known in Ukraine: cricket, rugby, baseball, sumo, curling and their basic rules",
+   "mcq": true
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Map skills: the compass, scale, latitude and longitude, the tropics, the hemispheres",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Pets at home beyond cats and dogs: hamsters, parrots, aquarium fish, guinea pigs, rabbits, turtles",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "Engineering feats of history: the Suez and Panama canals, the Eiffel Tower, the Channel Tunnel, the Brooklyn Bridge",
+   "mcq": false
+  },
+  {
+   "category": "entertainment",
+   "level": "hard",
+   "theme": "The Lord of the Rings and The Hobbit: Tolkien's world, the films, the actors, where they were shot",
+   "mcq": true
+  },
+  {
+   "category": "movies-music",
+   "level": "mixed",
+   "theme": "Film festivals and music awards: the Palme d'Or, the Golden Lion, the Golden Bear, the Grammy, the Golden Globes",
+   "mcq": false
+  },
+  {
+   "category": "science-nature",
+   "level": "mixed",
+   "theme": "Artificial intelligence and new technology: chatbots, Deep Blue and AlphaGo, 3D printing, self-driving cars",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "mixed",
+   "theme": "The kitchen garden and the dacha: tomatoes, cucumbers, seedlings, compost, greenhouses, scarecrows",
+   "mcq": false
+  },
+  {
+   "category": "sports",
+   "level": "mixed",
+   "theme": "The Paralympic Games: how they began, the three agitos, the sports, Ukraine's strong team",
+   "mcq": false
+  },
+  {
+   "category": "geography-world",
+   "level": "mixed",
+   "theme": "Geography records: the highest mountain, the longest river, the largest desert, the deepest lake, the largest ocean",
+   "mcq": false
+  },
+  {
+   "category": "history",
+   "level": "mixed",
+   "theme": "The history of everyday communication: the telegraph, the telephone, radio, television, the first SMS",
+   "mcq": false
+  },
+  {
+   "category": "food-everyday",
+   "level": "hard",
+   "theme": "House plants and garden flowers: orchids, cacti, tulips, roses, chornobryvtsi, mallows",
+   "mcq": true
+  }
+ ]
+}

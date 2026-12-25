@@ -358,7 +358,7 @@ function main() {
 		if (slot.format === 'carousel') {
 			const part = (carouselParts[slot.language] = (carouselParts[slot.language] ?? 0) + 1);
 			files = render(['--carousel', ids.join(','), '--part', String(part), '--out', outDir]);
-			// Founder 2026-11-18: no "road trip" and no part number; the hook line says what it is.
+			// Founder 2026-11-18: no part number; the hook line says what it is. ("Road trip" is allowed again since 2026-12-25.)
 			firstLine = COPY[slot.language].openLine(ids.length);
 		} else {
 			files =

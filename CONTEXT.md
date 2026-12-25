@@ -53,13 +53,13 @@ OpenAI `gpt-transcribe` batch transcription of the answer on the backend, primed
 The `AnswerConfirmationView` that appears after the user finishes speaking. Lets the user edit the transcript, re-record, or confirm.
 
 **Auto-confirm**
-A timer that fires `confirmAnswer()` ~10s after the confirmation sheet appears with an unedited transcript. Currently routes through `resubmitAnswer` for streaming-STT paths — that's issue 19.
+A timer that confirms an unedited answer after 3 s (`Config.autoConfirmWindow`), with no countdown on screen. It starts once the sheet listens for commands, at the latest 4 s after the answer was read back (#263 — beta feedback 2026-12-14).
 
 **Barge-in**
 Interrupting the question being read aloud to start answering early.
 
 **Voice commands**
-A small spoken grammar layered on top of the on-screen buttons (buttons always work as the fallback). Since 2026-11-22 it is four commands, each in the quiz language, screen-scoped: on the question "answer" opens the answer early (the Answer button's word), "repeat" replays the question, "next" skips it at once; "again" re-records on the answer sheet and retries / plays again on the error and set-end screens (and "next" moves on from the empty-answer sheet). Since 2026-11-24 (#243 decision 5) every round end (score, recap, daily challenge) asks "Znova, alebo domov?" and also takes a fifth command, "home", there only; on silence it asks once more, then waits. Silence confirms an answer; anything else said on the sheet is a new answer. Each command has its own sensitivity: next strict, repeat lenient, again the most lenient (`VoiceCommandSensitivity.swift`).
+A small spoken grammar layered on top of the on-screen buttons (buttons always work as the fallback). Since 2026-11-22 it is four commands, each in the quiz language, screen-scoped: on the question "answer" opens the answer early (the Answer button's word), "repeat" replays the question, "next" skips it at once; "again" re-records on the answer sheet and retries / plays again on the error and set-end screens (and "next" moves on from the empty-answer sheet). Since 2026-11-24 (#243 decision 5) every round end (score, recap, daily challenge) asks "Znova, alebo domov?" and also takes a fifth command, "home", there only; on silence it asks once more, then waits. Silence confirms an answer; the sheet listens for "again" only and any other speech is ignored (#243 — voice navigation, confirmation, results). Each command has its own sensitivity: next strict, repeat lenient, again the most lenient (`VoiceCommandSensitivity.swift`).
 
 ## Question pipeline
 

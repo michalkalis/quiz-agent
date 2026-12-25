@@ -1,6 +1,7 @@
 # #119 — Voice-command recognition quality ("it understands me very badly")
 
-**Triage:** DONE (agent side) — awaiting founder car leg
+**Triage:** bug · done
+**Status:** 2026-12-25: nahradené jazdami #185, #208 a #263. Predošlé označenie: DONE (agent side) — awaiting founder car leg
 **Priority:** P0 (hands-free is the product)
 **Filed:** 2026-07-26, founder report after driving build 33
 **Predecessor:** the stream-plumbing P0 fixed in `92688fe` (see [issue-105](issue-105-voice-commands-dead.md)) — commands now fire, this issue is about them being usable.

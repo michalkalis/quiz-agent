@@ -83,3 +83,7 @@ Na objednávke: počet kôl, úspešnosť za kolo, počet z prehĺbenia / z kni�
 - [ ] 228.5 otázky navyše do korpusu (6)
 - [ ] 228.6 `pack_10`: meranie nákladu, ASC produkt, appka (7). Appka hotová (variant B: prepínač 10 | 30 v karte zhrnutia, cena zo StoreKitu, `question_count` v `purchase_result`); prepínač sa ukáže až keď StoreKit vráti `pack_10`, dovtedy ostáva len 30.
 - [ ] 228.7 overenie: 5 tém (2 úzke, 2 bežné, 1 osobná) sk/cs/en → vždy 30, kvalita bez zmeny
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] **#228 — Vlastný balík: vždy plný + menší balík s 10 otázkami** (founder 2026-11-04/05) — dnes 24/30 pri bežnej téme, úzka téma zlyhá; viac otázok podľa úspešnosti, prehĺbenie v rámci zadania, doplnenie z knižnice len pri vysokej zhode, navyše do korpusu; `pack_10` €3,49 — [plán](../issues/issue-228-custom-pack-always-full.md)

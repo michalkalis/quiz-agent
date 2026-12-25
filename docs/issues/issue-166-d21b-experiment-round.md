@@ -1,6 +1,7 @@
 # #166 — Experimentálne kolo D21b (gen-review blok 3b)
 
-**Triage:** experiment · in-progress (2026-08-18)
+**Triage:** experiment · done
+**Status:** 2026-12-25: inkrementy 1 až 3 hotové 2026-08-25; lacnejšiu kontrolu faktov dnes robí Opus z predplatného (#238, 2026-12-09). Predošlé označenie: experiment · in-progress (2026-08-18)
 **Nadväzuje na:** #164 — Experimentálne kolo D21 (§ Rozhodnutia zakladateľa, § Metodika ďalšieho kola) · #165 — D21 eval set freeze (baseline čísla).
 **Dĺžka nad cap (~300 riadkov), priznane:** živý experimentálny log jedného
 kola — split uprostred by rozbil kontext; research bloky sa priebežne

@@ -1,8 +1,8 @@
 # Issue 136: Audio session activates at app launch — Spotify pauses before any quiz starts
 
-**Triage:** bug · fixed-pending-device-verify
+**Triage:** bug · done
 **Reversibility:** a
-**Status:** Founder field report 2026-08-04. Confirmed in code same day. **Fix implemented 2026-08-04 (option B)** — see Implementation below; remaining leg = founder on-device A2DP check (sim cannot exercise Bluetooth mixing).
+**Status:** 2026-12-25: opravené 2026-08-04; hudbu odvtedy riešia #243 a #263 (oprava štartu kvízu PR #1249). Predošlé označenie: bug · fixed-pending-device-verify · Staršie: Founder field report 2026-08-04. Confirmed in code same day. **Fix implemented 2026-08-04 (option B)** — see Implementation below; remaining leg = founder on-device A2DP check (sim cannot exercise Bluetooth mixing).
 **Created:** 2026-08-04
 
 Founder: opening the app immediately pauses external audio (e.g. Spotify). The mic/audio session should only take over when a quiz actually starts, not on app launch.

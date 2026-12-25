@@ -72,3 +72,7 @@ Už v poriadku: modely Claude 5.5, min. iOS 26, Swift 6 so striktnou súbežnos�
 
 - Žiadne zmeny modelov AI (pamäť: zmena modelu len s eval dátami a súhlasom).
 - Každý PR prejde Claude review a CI; backend sa nasadzuje hneď po zlúčení.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#221 — Technická modernizácia** (2026-11-01) — Sentry v appke 9, Python 3.13, serverové knižnice, iOS CI na stabilný Xcode, `@Observable`, Redis 8, openai 3.x; 221.1 (PR #659), 221.4+221.5 Sentry 9 + RevenueCat (PR #662) hotové — [plan](../issues/issue-221-tech-modernization.md)

@@ -1,7 +1,7 @@
 # #220 — App Store marketing (ASO): kľúčové slová, vlastné stránky produktu, udalosti v appke
 
-**Triage:** enhancement · ready-for-agent (220.1–220.3 hneď; zvyšok podľa časovania nižšie)
-**Status:** 2026-11-01 founder: robiť ASO, kľúčové slová sk/cs/en, vlastné stránky produktu (CPP) s vlastnými kľúčovými slovami, udalosti v appke (in-app events), testy stránky produktu (PPO).
+**Triage:** enhancement · in-progress
+**Status:** 2026-12-25: do 12. 1. zodpovedať „nie“ na dve nové otázky Apple k veku (randenie, zdieľanie polohy). Potom ukážkové video a druhá kategória Hry › Kvízy. Predošlé označenie: enhancement · ready-for-agent (220.1–220.3 hneď; zvyšok podľa časovania nižšie) · Staršie: 2026-11-01 founder: robiť ASO, kľúčové slová sk/cs/en, vlastné stránky produktu (CPP) s vlastnými kľúčovými slovami, udalosti v appke (in-app events), testy stránky produktu (PPO).
 **Súvisí:** #190 — beta a pripravenosť App Store listingu (zdroj textov, upload) · #217 — verejné vydanie v App Store · #210 — marketing na sociálnych sieťach (odkazy na CPP do bio/reklám) · #212 — Hra spolu · #213 — Prehľad hráča (Wrapped) · [growth research](../research/growth-strategy-2026-10-21.md) · staršia ASO rešerš z PR #148 (`docs/research/app-store-launch-organic-marketing.md`, len v commite 21076d6b, nie v `main`)
 
 ## Cieľ
@@ -143,3 +143,7 @@ Kandidáti na štart (nie finál, doplní 220.2):
 2. **Publiká pre CPP:** stačia na začiatok 3 (Hra spolu, Na cestu autom, Rodina a deti)? *Odporúčam áno, ďalšie až podľa dát.*
 3. **Apple Ads účet bez útraty:** založíš firemný účet Apple Ads len kvôli popularite kľúčových slov (bez kampane, bez platby)? *Odporúčam áno; postup dám krok za krokom, kľúče ani heslá do chatu.*
 4. **Sezónne sady pre eventy:** event musí mať skutočný nový obsah. Vyrobiť na december vianočnú sadu otázok (sk/cs/en, bežný generovací postup a schvaľovanie)? *Odporúčam áno, jedna sada; inak prvé eventy len Hra spolu a „Tvoj rok v Trubbo“.*
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#220 — App Store marketing (ASO)** (founder 2026-11-01; texty schválené PR #667: „Trubbo: Hlasový kvíz“ + „Zábavný kvíz do auta aj partie“, nahrať s najbližšou verziou) — **11-25 review živého obchodu: kratší popis + nový názov sk/cs + kľúčové slová v repo (nahrať s 1.3), Čína stiahnutá, hodnotenie v appke zatiaľ nie** — kľúčové slová sk/cs/en, názov s popisom, vlastné stránky produktu, udalosti v App Store, test stránky; texty na schválenie v artefakte — [plan](../issues/issue-220-app-store-marketing.md)

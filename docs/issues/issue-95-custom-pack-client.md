@@ -1,6 +1,7 @@
 # Issue #95 — Custom quiz-pack ordering: client half ("Phase 4a lite")
 
-**Triage:** feature · ready-for-agent — **IN MVP via #96 phase P5 (founder re-confirmed 2026-07-13** after a brief same-day post-MVP detour). Sessions 2+3 execute as planned below; admin auth = Settings-entered key in Keychain (no key in binary); **fallback: if the e2e doesn't pass cleanly, hide the entry button and ship without it** (founder call). Proper end-user version (IAP-priced, regular users) = later follow-up; Session 4 payments stays deferred
+**Triage:** feature · done
+**Status:** 2026-12-25: objednávka cez nákup v App Store funguje; skúška na telefóne je v #217, krok 217.10. Predošlé označenie: feature · ready-for-agent — **IN MVP via #96 phase P5 (founder re-confirmed 2026-07-13** after a brief same-day post-MVP detour). Sessions 2+3 execute as planned below; admin auth = Settings-entered key in Keychain (no key in binary); **fallback: if the e2e doesn't pass cleanly, hide the entry button and ship without it** (founder call). Proper end-user version (IAP-priced, regular users) = later follow-up; Session 4 payments stays deferred
 
 **Created:** 2026-07-11 · **Source:** founder report "nevidim nikde ui, kde by sa dal kupit balicek podla mojho zadania" → diagnosis workflow 2026-07-11
 

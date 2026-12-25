@@ -104,3 +104,7 @@ Odporúčanie z praxe: viac ako 3 možnosti naraz zvyšuje váhanie a odchody; d
 - [ ] 227.4 ASC produkt + RevenueCat entitlement (agent cez prehliadač; founder len prihlásenie)
 - [ ] 227.5 test v sandboxe: nákup, 20 balíkov, obnova obdobia, refund, prechod Plus ↔ Max
 - [ ] 227.6 spustenie: founder zapne prepínač
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] **#227 — Trubbo Max** (founder 2026-10-28 → 11-05) — €119,99 mesačne (11-09, balík €6,99), 20 vlastných balíkov za obdobie predplatného; po #228; za prepínačom, mimo TF a App Store — [plán](../issues/issue-227-trubbo-max.md)

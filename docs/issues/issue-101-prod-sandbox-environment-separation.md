@@ -1,7 +1,7 @@
 # #101 — Prod vs sandbox environment separation (monetization trust)
 
-**Triage:** infra · design-locked → agent (implementation in progress 2026-07-16, worktree `issue-101-env-separation`)
-**Status:** Planned 2026-07-16 from the pre-MVP review (cross-stack seam finding, the single most severe item). **Founder decided 2026-07-16: Option A — separate environments** (2 now: prod + non-prod/staging; a 3rd likely later), with a **separate database** for the non-prod environment. **Design pass completed + adversarially verified 2026-07-16** (workflow `wf_e55b6f76`: RC docs research, Fly infra grounding via flyctl, codebase recon, adversarial fact-check of the RC routing claim).
+**Triage:** infra · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25. Predošlé označenie: infra · design-locked → agent (implementation in progress 2026-07-16, worktree `issue-101-env-separation`) · Staršie: Planned 2026-07-16 from the pre-MVP review (cross-stack seam finding, the single most severe item). **Founder decided 2026-07-16: Option A — separate environments** (2 now: prod + non-prod/staging; a 3rd likely later), with a **separate database** for the non-prod environment. **Design pass completed + adversarially verified 2026-07-16** (workflow `wf_e55b6f76`: RC docs research, Fly infra grounding via flyctl, codebase recon, adversarial fact-check of the RC routing claim).
 
 ## 1. Why
 

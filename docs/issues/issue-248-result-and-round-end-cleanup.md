@@ -1,6 +1,7 @@
 # #248 — Výsledok otázky a koniec kvízu: upratať (TF 1.3 b92)
 
-**Triage:** enhancement · in-progress (kód hotový 2026-11-26, čaká TF build a rozhodnutie o odmene)
+**Triage:** enhancement · done
+**Status:** 2026-12-25: kód v 1.3, odmenu podľa skóre founder rozhodol 2026-11-26 (variant B, PR #994). Predošlé označenie: enhancement · in-progress (kód hotový 2026-11-26, čaká TF build a rozhodnutie o odmene)
 **Founder:** 2026-11-25, test TF 1.3 (92) + rozhodnutia na stránke /decide (session quiz-agent-85)
 **Nadväzuje:** #243 — hlasová navigácia (decisions 2026-11-24), #205 — denná výzva
 
@@ -50,3 +51,7 @@ Otvorené (founder): kedy a koľko odmeny za dennú výzvu (aj pri zlom skóre? 
 
 - Každá zmena: test, ktorý bez nej zlyhá; snímky obrazoviek prenahrané zámerne (sk/cs/en/uk).
 - Na konci: TestFlight build na požiadanie foundera, test v aute.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#248 — Výsledok otázky a koniec kvízu: upratať** (founder 2026-11-25, TF b92) — výsledok otázky: verdikt ako nadpis („Nesprávne“, „Správna odpoveď“, „Tvoja odpoveď“), bez kategórie a štatistík; „Premýšľaj, máš 10 sekúnd.“ len pri 1. otázke; koniec kvízu: skóre ako nadpis, „Ďalší kvíz“, hlas „Máš správne 1 z 5 odpovedí… Povedz: ďalší.“; štatistiky až pri dostatku hráčov; odmeny za dennú výzvu podľa skóre → rešerš; **kód 248.0–248.4 zlúčený 2026-11-26, server nasadený; odmena podľa skóre čaká na founderovo rozhodnutie; jeden spoločný TF build s #231 — ukrajinčina a #242 — extra kategórie na striedačku až po zlúčení všetkého (vlastní quiz-agent-85)** — [plán](../issues/issue-248-result-and-round-end-cleanup.md)

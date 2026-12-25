@@ -1,6 +1,7 @@
 # #203 — Nudné otázky: príčina a náhrada (pôvodne „otrepané otázky“)
 
-**Triage:** bug · in-progress
+**Triage:** bug · done
+**Status:** 2026-12-25: nový recept zapnutý 2026-10-14, generovanie v cloud session funguje (PR #438), neskoršie dávky idú z predplatného. Predošlé označenie: bug · in-progress
 **Založené:** 2026-10-14 (founder z TF: otázka „Ktorá žena v roku 1955 v Alabame odmietla uvoľniť miesto v autobuse…“ = „hrozná otázka … nezaujímavá“; „nezábavnosť otázok je úplne kritická vec“)
 **Súvisí:** [kalibrácia 07-09](../research/question-quality-founder-calibration-2026-07-09.md) (founder: otrepané otázky rovno vyradiť, bez prepisovania), [prior art 07-10](../research/question-craft-prior-art-2026-07-10.md) (4.6: rozhoduje otázka, nie známosť faktu), #201 — zábava, na ktorú sa dá odpovedať (kontrola „bežný hráč“ nepredpovedala hodnotenie → preto slepé overenie pred nasadením)
 

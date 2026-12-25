@@ -1,6 +1,7 @@
 # #260 — Pripomienky testerov 2026-12-13: potvrdenie odpovede, koniec nahrávania, preklad
 
-**Triage:** bug + enhancement · in-progress
+**Triage:** bug + enhancement · done
+**Status:** 2026-12-25: všetko zlúčené a v App Store (1.4); preklad otázky na obrazovke (260.4) founder odložil. Predošlé označenie: bug + enhancement · in-progress
 **Zdroj:** founder 2026-12-13 (pripomienky testerov). Otázky foundera sú na rozhodovacej stránke „Nastavenia hry: prehľad a pripomienky testerov 13. 12.“ (lokálna, `docs/artifacts/decisions/`). Jednoduchšie otázky a ukrajinčina: #261 — Priame, jednoduché otázky.
 
 ## Stav hry podľa nastavení (overené v kóde 2026-12-13)
@@ -54,3 +55,9 @@ Rozhodnutie foundera: po prečítaní odpovede čakať najviac 1 s, odpočet v t
 ## Hotovo, keď
 - 260.2 a 260.3 zlúčené, founder ich vyskúšal na telefóne v bete.
 - 260.1 a 260.4 rozhodnuté founderom.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] **Nápad: preklad otázky na obrazovke** (founder 2026-12-13: zatiaľ neriešiť) — druhý menší text pod otázkou v inom jazyku, len vizuálne; odhad a možnosti v [#260](../issues/issue-260-tester-feedback-2026-12-13.md), časť 260.4
+>
+> - [~] **#260 — Pripomienky testerov 2026-12-13: potvrdenie odpovede, koniec nahrávania, preklad** (founder 2026-12-13) — potvrdenie čaká 1 s bez odpočtu a „znova“ je zhovievavejšie, nahrávanie sa ukončí aj pri hluku (oboje v PR); preklad otázky na obrazovke a výsledok v hre na čas čakajú na rozhodnutie — [plán](../issues/issue-260-tester-feedback-2026-12-13.md)

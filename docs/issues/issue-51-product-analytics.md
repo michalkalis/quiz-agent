@@ -1,8 +1,8 @@
 # Issue 51: Product analytics for PRD success metrics
 
-**Triage:** enhancement · ready-for-agent
+**Triage:** enhancement · done
 **Reversibility:** a
-**Status:** **2026-10-07: LIVE in prod** (backend v123 + migration 0008; iOS in next TF build). Open: 51.6 verify on real events. **Tool decision REVISED 2026-10-07 — own first-party solution** (events in our Postgres, emitted mainly server-side; Sentry stays for crashes/health only). Supersedes the 2026-06-09 "reuse Sentry" call: Sentry has no funnels/retention/cohorts. Taxonomy (51.1/51.2) still valid. Tasks 51.3–51.5 rewritten below.
+**Status:** 2026-12-25: udalosti v prode a používajú sa pri rozhodnutiach (napr. #232), štítky súkromia hotové (207.21). Predošlé označenie: enhancement · ready-for-agent · Staršie: **2026-10-07: LIVE in prod** (backend v123 + migration 0008; iOS in next TF build). Open: 51.6 verify on real events. **Tool decision REVISED 2026-10-07 — own first-party solution** (events in our Postgres, emitted mainly server-side; Sentry stays for crashes/health only). Supersedes the 2026-06-09 "reuse Sentry" call: Sentry has no funnels/retention/cohorts. Taxonomy (51.1/51.2) still valid. Tasks 51.3–51.5 rewritten below.
 **Created:** 2026-06-09
 **Related:** `docs/product/launch-decisions-2026-06-08.md` (#11), `reference_sentry` memory, PRDs in `docs/product/INDEX.md`
 

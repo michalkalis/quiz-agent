@@ -1,8 +1,8 @@
 # Issue 105: Voice commands dead everywhere + wrong question-screen hints ("repeat"→"start")
 
-**Triage:** bug · needs-triage
+**Triage:** bug · done
 **Reversibility:** a
-**Status:** New — from founder car-test feedback 2026-07-16; investigated via /triage 2026-07-17
+**Status:** 2026-12-25: povely v aute fungujú, ďalšie ladenie je v #263. Predošlé označenie: bug · needs-triage · Staršie: New — from founder car-test feedback 2026-07-16; investigated via /triage 2026-07-17
 **Created:** 2026-07-17
 
 ## Symptom (founder car test, 2026-07-16)

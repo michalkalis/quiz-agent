@@ -1,6 +1,7 @@
 # #197 — Nahrávky odpovedí z auta → automatické testy celej hlasovej cesty
 
-**Triage:** enhancement · ready
+**Triage:** enhancement · waiting
+**Status:** 2026-12-25: sľúbené automatické mazanie po 12 mesiacoch ešte neexistuje. Označovanie a prehrávanie nahrávok prevzala #262 (testovanie hlasu z nahrávok). Predošlé označenie: enhancement · ready
 **Založené:** 2026-10-10 (founder pri #196 — AI volania na priame Anthropic API: „mali by sme zbierať tie hlasové nahrávky, aj so zvukom auta… aby si aj ty mohol automatizovane testovať“; voľba: automaticky na náš server)
 
 ## Cieľ
@@ -37,3 +38,7 @@ Každá zmena rozpoznávania reči (STT), vyhodnocovania odpovedí alebo povelov
 **Hotovo** = po jazde sú nahrávky na serveri bez ručného exportu, founder označil chybné prípady a replay skript vypíše tabuľku presnosti na nich.
 
 Náklady: úložisko R2 zanedbateľné; replay beh = STT + Haiku 5.5 (~centy na desiatky nahrávok, Max kredit / ElevenLabs).
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#197 — Nahrávky z auta → automatické testy hlasovej cesty** (founder 2026-10-10) — pri zapnutom prepínači appka posiela nahrávky odpovedí aj s kontextom na server, founder označí chyby, replay skript overí STT + vyhodnotenie + povely pri každej zmene modelu — 197.1/.2/.4 nasadené 2026-10-10 (PR #334); open = founder R2 bucket + token, TF build na požiadanie, 197.3 označovanie — [plan](../issues/issue-197-voice-replay-corpus.md)

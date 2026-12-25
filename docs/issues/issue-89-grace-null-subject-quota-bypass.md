@@ -1,6 +1,7 @@
 # Issue #89 — Bug: grace-window request with no identity skips the monthly quota entirely
 
-**Triage:** bug · ready-for-agent
+**Triage:** bug · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25. Predošlé označenie: bug · ready-for-agent
 
 **Created:** 2026-07-07 · **Source:** auth security review 2026-07-07 (top-level code-verified `identity.py:116-123` → `quiz.py:60` / `flow.py:245`)
 

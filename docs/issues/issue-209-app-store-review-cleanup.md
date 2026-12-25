@@ -1,7 +1,7 @@
 # #209 — App Store review: verzia bez testerských prvkov, súhlas s AI
 
-**Triage:** bug · ready-for-human (kód hotový 2026-10-19; build pre App Review na požiadanie)
-**Status:** kód v main; open = App Store build (`store: true`) → odoslať namiesto bežného buildu, doplniť Amazon (Bedrock) do privacy policy na webe
+**Triage:** bug · done
+**Status:** 2026-12-25: App Store variant sa používa od 1.1, Amazon Bedrock je v zásadách súkromia na webe. Predošlé označenie: bug · ready-for-human (kód hotový 2026-10-19; build pre App Review na požiadanie) · Staršie: kód v main; open = App Store build (`store: true`) → odoslať namiesto bežného buildu, doplniť Amazon (Bedrock) do privacy policy na webe
 **Založené:** 2026-10-19 (verzia 1.1 v App Store review, hrozí zamietnutie podľa 2.2 a 5.1.2(i))
 **Súvisí:** #155 — hodnotenie otázok v TestFlight, #176 — review odznaky, #197 — nahrávky odpovedí, #207 — pripravenosť na produkciu (tagy buildov, privacy štítky)
 

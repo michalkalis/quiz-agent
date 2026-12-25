@@ -1,7 +1,7 @@
 # #153 — Generation pipeline mega review (models × judges × facts, blind-rated)
 
-**Triage:** quality · planned
-**Status:** Plan approved in-chat 2026-08-07 (founder answered the 3 design questions). Execution = fresh session(s), driver **Fable 5, effort `high`** (not `max` — the design is fixed here; the open craft work is prompt engineering in Phase A, which `high` covers).
+**Triage:** quality · done
+**Status:** 2026-12-25: kolo 2 nahradilo #164 (experimentálne kolo D21, rozhodnutie D10), závery nasadila #166. Predošlé označenie: quality · planned · Staršie: Plan approved in-chat 2026-08-07 (founder answered the 3 design questions). Execution = fresh session(s), driver **Fable 5, effort `high`** (not `max` — the design is fixed here; the open craft work is prompt engineering in Phase A, which `high` covers).
 
 ## Why
 

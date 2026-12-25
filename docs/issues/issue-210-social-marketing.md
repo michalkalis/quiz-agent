@@ -1,6 +1,7 @@
 # Issue #210 — Marketing: sociálne siete s AI obsahom (Instagram, YouTube Shorts; TikTok later)
 
-**Triage:** enhancement · ready-for-agent
+**Triage:** enhancement · in-progress
+**Status:** 2026-12-25: týždenná dávka beží. Ďalej A/B test 3D opičky „Rozcuchaná v plyši“ proti dnešnej na sieťach (PR #1309), appka a web sa do výsledku nemenia. Predošlé označenie: enhancement · ready-for-agent
 
 **Created:** 2026-10-19 · **Founder:** Michal · **Source:** [research](../research/social-marketing-2026-10-19.md) (tools, channels, market size) + launch playbook PR #148 (organic App Store launch marketing: ASO, Apple featuring, Reddit, nano-influencers)
 
@@ -137,3 +138,7 @@ Tools €0 (Remotion is free for companies of ≤3 people, official Instagram an
 - 210.1–210.7 done: one weekly batch rendered in EN + sk/cs, approved by the founder on one page, Instagram and YouTube posts published automatically (YouTube via Studio/Playwright until the audit passes), every link carries a campaign token.
 - 4 consecutive weeks posted, then 210.10 review page delivered and the next-step decision made with the founder.
 - Code via PRs on `main` with review; no TestFlight build needed (no app change unless 210.8 adds one).
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#210 — Marketing: sociálne siete s AI obsahom** (founder 2026-10-19) — **12-01 review a rozhodnutia foundera:** späť na plnú týždennú dávku (W50 + W51 čakajú na schválenie, PR #1043), každé video aj na YouTube a TikTok (nahráva agent), TikTok sa meria cez Buffer (EN ~2 000, SK/CZ ~2 800 zhliadnutí), počítadlo návštev webu pripravené (čaká na označenie z Cloudflare), Apple vyzdvihnutie + vlastné stránky + otázky a odpovede na webe čakajú na schválenie znení, kvíz v ChatGPT nie (znova ~6/2027); [rešerš kanálov](../research/organic-growth-channels-2026-12-01.md) — cieľ viditeľnosť + nákupy balíkov/Plus; kanály Instagram EN @trubboapp (hlavný), Instagram SK/CZ @trubboapp.sk, YouTube Shorts EN + SK/CZ (10-25), Facebook stránky Trubbo + Trubbo SK & CZ založené foundrom ručne (10-26), titulky a YouTube bannery B3 hotové; Instagram + FB automat znova zapnutý 10-26 s novým formátom (W44 v4, 14 príspevkov do 11-01); TikTok EN @trubboapp založený cez web + Google bez telefónu (10-25), SK/CZ TikTok chýba ďalší Google/Apple login; YouTube W44 Shorts nahraté, ale súkromné, kým sa videá prerábajú (10-25); obsah z databázy otázok (reels, karusely), týždenná dávka na schválenie na jednej stránke; publikovanie priamo cez API Instagramu a YouTube, YouTube do schválenia auditu cez Studio v Playwright (10-25); všetko zadarmo; renderer hotový (210.3); open = týždenná dávka (210.4), publikovanie (210.5, 210.6) — [plan](../issues/issue-210-social-marketing.md) · [research](../research/social-marketing-2026-10-19.md) **12-06 otvorené:** W50 + W51 naplánované (Instagram, Facebook, YouTube 20/20, TikTok 20/20 od 12-07); ďalšia dávka (po 20. 12.) má obsahovať videá čisto z jednej extra kategórie (techno alebo nová); karusely postuje founder ručne z iCloudu (prvý 8. 12.).

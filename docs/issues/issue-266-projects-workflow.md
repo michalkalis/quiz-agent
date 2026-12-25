@@ -1,7 +1,7 @@
 # #266 — Práca cez Projects: founder riadi projekty, nie jednotlivé session
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-25: founder schválil prechod podľa vlákna Borisa Chernyho. Fázy 1 a 2 bežia, prístup k Projects founder má.
+**Status:** 2026-12-25: pravidlá uvoľnené (PR #1316). V kontrole je prísna brána len pre App Store (PR #1317), návody na overenie zmien (PR #1320) a tri dokumenty s princípmi (PR #1319). Potom projekt „Trubbo“ a údržbové rutiny. · Staršie: 2026-12-25: founder schválil prechod podľa vlákna Borisa Chernyho. Fázy 1 a 2 bežia, prístup k Projects founder má.
 
 Návrh, kritický stav nastavenia a čo nepreberať: [`docs/research/2026-12-25-boris-workflow-migration.md`](../research/2026-12-25-boris-workflow-migration.md).
 
@@ -29,7 +29,7 @@ Founder dá veľké zadanie projektu a číta len prehľad („čaká na teba“
   - [~] 266.1 pravidlá: uvoľnené riadenie agentov, rutiny, zásada prísnej brány len pre App Store, preč so zmienkami o Fly a starou adresou servera
   - [~] 266.2 bezpečnostná kontrola späť na zeleno (zraniteľné knižnice servera)
   - [~] 266.3 build do App Store neprejde bez celej sady zelených kontrol; beta ostáva ľahká
-  - [ ] 266.4 upratať pracovné kópie, vetvy, staré otvorené zmeny a zoznam úloh
+  - [~] 266.4 upratať pracovné kópie, vetvy, staré otvorené zmeny a zoznam úloh (zoznam úloh hotový 2026-12-25)
   - [ ] 266.5 strážne pravidlá auto mode prepísať z Fly na Hetzner (nastavenie na Macu, nie v repozitári)
 - [~] **Fáza 2: znalosti do repozitára**
   - [~] 266.6 `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md` z pamäte agenta; founder schvaľuje pred zlúčením
@@ -46,3 +46,7 @@ Founder dá veľké zadanie projektu a číta len prehľad („čaká na teba“
 - Nezávislá kontrola faktov pri otázkach ostáva (Borisovo „nepoužívam oddelených overovateľov“ je o kóde).
 - Rutiny nemenia správanie appky a nemíňajú platené služby.
 - Starý spôsob beží, kým nový neprejde jednou veľkou úlohou; potom odovzdávacie dokumenty a ručné pracovné kópie končia.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#266 — Práca cez Projects: founder riadi projekty, nie jednotlivé session** (founder 2026-12-25) — podľa vlákna Borisa Chernyho; fázy 1 a 2 bežia (pravidlá uvoľnené, bezpečnostná kontrola, prísna brána len pre App Store, tri dokumenty s princípmi, zručnosti „verify“, príprava cloudu); potom projekt „Trubbo“ a údržbové rutiny. Plán: [#266](../issues/issue-266-projects-workflow.md)

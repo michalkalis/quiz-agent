@@ -40,3 +40,6 @@ Neither is urgent. Both are cheap, and both make the next person's life easier.
 
 > - [ ] #118 QuizViewModel façade residuals — error-axis owner + QuizState file — [plan](../issues/issue-118-facade-residuals-error-owner-quizstate-file.md) — filed 2026-07-21 from #113 S7's adversarial hunt for a 6th extract. Two clusters deliberately left on the façade: the **error axis has no owner** (110 lines — the only axis in #113's Research map without an owner arrow, and the reason T7 needed an "ownerless field" escape hatch for `activeErrorModel`) and **`QuizState` is a value type sitting in a class file** (77 lines; pure mechanical move, no snapshot drift). Low priority, both cheap; records the rejected 7th candidate (submission pipeline — extracting it would rebuild the shared-state bag via closures, violating #113 decision 4) so it is not re-proposed. **triaged, needs light issue prep (direction + tracks).**
 
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] #118 — QuizViewModel façade residuals (error-axis owner + QuizState file) — [plan](../issues/issue-118-facade-residuals-error-owner-quizstate-file.md) — low priority, oba lacné; triaged, needs ľahkú prípravu issue (smer + tracky)

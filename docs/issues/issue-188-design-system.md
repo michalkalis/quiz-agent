@@ -1,7 +1,7 @@
 # #188 — Jednotný design systém: jeden zdroj pravdy, katalóg na claude.ai, synchronizácia do appky
 
-**Triage:** enhancement · in-progress (founder 2026-09-30: začať)
-**Status:** Smer schválený founderom 2026-09-25 (katalóg na claude.ai, Pen ostáva na tvorbu dizajnu, kód = zdroj pravdy). Tracky A–G hotové (A–C 2026-09-30, D 2026-10-01, E + F 2026-10-05, G audit 2026-10-06); ďalej opravy G1–G14 z auditu a B2 (normalizácia zvyšku), obe len cez review pred/po (founder 2026-09-30).
+**Triage:** enhancement · ready-for-agent
+**Status:** 2026-12-25: hotový, ostáva vyčistiť 94 starých hodnôt v kóde cez náhľad pred a po (B2). Predošlé označenie: enhancement · in-progress (founder 2026-09-30: začať) · Staršie: Smer schválený founderom 2026-09-25 (katalóg na claude.ai, Pen ostáva na tvorbu dizajnu, kód = zdroj pravdy). Tracky A–G hotové (A–C 2026-09-30, D 2026-10-01, E + F 2026-10-05, G audit 2026-10-06); ďalej opravy G1–G14 z auditu a B2 (normalizácia zvyšku), obe len cez review pred/po (founder 2026-09-30).
 **Research:** [mobile-design-workflow-2026-09-25](../research/mobile-design-workflow-2026-09-25.md)
 
 ## Problém
@@ -82,3 +82,7 @@ Poradie: A → B → C → D → E → F; G nezávisle, kedykoľvek. Malý PR na
 - V kóde je jedna sada tokenov, lint v CI je zelený a stráži ju.
 - Katalóg na claude.ai ukazuje všetky tokeny a komponenty so skutočnými SwiftUI obrázkami a zhoduje sa s kódom.
 - Founderova zmena v katalógu sa cez `/design-sync` dostane do PR a po merge katalóg ukazuje „Čaká na appku: 0“.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#188 — Jednotný design systém** (founder 2026-09-25) — **track A (jedna sada tokenov, PR #213) + B (lint v CI so zmenšujúcim sa zoznamom 386 starých hodnôt) + C (216 snímok komponentov) hotové 2026-09-30, D (katalóg https://claude.ai/artifact/RibRqy3ag5avMkoSNQkhkH generovaný z kódu) 2026-10-01, E (`/design-sync`) 2026-10-05, F (premenné v Pen z tokenov + `/design-sync` porovná Pen s kódom) 2026-10-05, G (audit obrazoviek) 2026-10-06, opravy G1–G14 2026-10-07; ďalej B2 (normalizácia zvyšku, cez review pred/po);** jedna sada tokenov + lint v CI, snapshoty komponentov, katalóg na claude.ai generovaný z kódu (founder komentuje), `/design-sync` prenáša zmeny z katalógu/Pen do appky cez PR; Pen ostáva na tvorbu; po #185/#186 — [plan](../issues/issue-188-design-system.md) · [research](../research/mobile-design-workflow-2026-09-25.md)

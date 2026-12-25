@@ -1,6 +1,7 @@
 # Issue 132: TF feedback 2026-07-29 round 2 — MCQ reveal reversal + full-payload translation + deferred answers
 
-**Triage:** wip (tracks A/C/D in-session; B/E design-gated on founder picks)
+**Triage:** enhancement · done
+**Status:** 2026-12-25: v App Store od 1.1. Predošlé označenie: wip (tracks A/C/D in-session; B/E design-gated on founder picks)
 **Source:** founder TestFlight test 2026-07-29 ~15:47 (build with #131 A–D + D/F picks), 5 findings.
 
 ## Tracks

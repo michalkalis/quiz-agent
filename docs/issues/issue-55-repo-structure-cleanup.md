@@ -1,8 +1,8 @@
 # Issue #55 — Repo file-structure cleanup (archive strays, add placement rules)
 
-**Triage:** chore · in progress
+**Triage:** chore · done
 **Opened:** 2026-06-12
-**Status:** Plan re-verified 2026-06-16 against live repo state (was drafted 06-12 while another session ran; several assumptions had gone stale — corrected below). Execution started 2026-06-16.
+**Status:** 2026-12-25: hotové okrem hromadného presunu starých HTML reportov (skupina D), ten bol zámerne odložený; Pen ostáva v `design/` (CLAUDE.md). Predošlé označenie: chore · in progress · Staršie: Plan re-verified 2026-06-16 against live repo state (was drafted 06-12 while another session ran; several assumptions had gone stale — corrected below). Execution started 2026-06-16.
 
 ## Problem
 

@@ -1,7 +1,7 @@
 # #171 — TF feedback 2026-09-05: prvá otázka bez zvuku, hlasitosť, prázdna nahrávka, pauza, vyhodnocujem, päta, timer potvrdenia, MCQ potvrdenie
 
-**Triage:** bug · ready-for-agent (founder rozhodnutia 2026-09-05 nižšie)
-**Status:** IMPLEMENTOVANÉ 2026-09-05 — PR #88 backend (prod v105) · #89 audio · #90 päta + overlay · #91 potvrdzovací flow · #92 pauza; open = founder TF kontrola (ucho: hlasitosť/prvá otázka; oko: sheet, overlay, päta) + follow-upy nižšie. TF build na požiadanie.
+**Triage:** bug · done
+**Status:** 2026-12-25: v App Store od 1.1. Predošlé označenie: bug · ready-for-agent (founder rozhodnutia 2026-09-05 nižšie) · Staršie: IMPLEMENTOVANÉ 2026-09-05 — PR #88 backend (prod v105) · #89 audio · #90 päta + overlay · #91 potvrdzovací flow · #92 pauza; open = founder TF kontrola (ucho: hlasitosť/prvá otázka; oko: sheet, overlay, päta) + follow-upy nižšie. TF build na požiadanie.
 **Created:** 2026-09-05
 **Founder round:** TestFlight, slovenský kvíz, iOS 26
 **Varianty:** [`docs/design/variants/issue-171-tf-feedback-2026-09-05.html`](../design/variants/issue-171-tf-feedback-2026-09-05.html)

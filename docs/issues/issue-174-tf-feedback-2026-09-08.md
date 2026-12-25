@@ -1,6 +1,7 @@
 # #174 — TF feedback 2026-09-08 (slovenský kvíz, MCQ, build 57)
 
-**Triage:** ready-for-human · **Owner:** agent · **Nadväzuje na:** #173 — TF feedback 2026-09-07 · **Varianty:** [HTML](../design/variants/issue-174-tf-feedback-2026-09-08.html)
+**Triage:** bug · done
+**Status:** 2026-12-25: v App Store od 1.1. Predošlé označenie: ready-for-human · **Owner:** agent · **Nadväzuje na:** #173 — TF feedback 2026-09-07 · **Varianty:** [HTML](../design/variants/issue-174-tf-feedback-2026-09-08.html)
 
 ## Nálezy foundera (4 screenshoty, 20:28–20:29)
 

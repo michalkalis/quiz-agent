@@ -1,7 +1,7 @@
 # #224 — TF test 2026-11-02: Hra spolu, Home, výsledky, vlastné balíky
 
-**Triage:** enhancement · ready-for-agent (rýchle opravy) · ready-for-human (návrhy na výber, 2 rozhodnutia)
-**Status:** hotové 2026-11-04: všetko zlúčené a backend nasadený; 224.7 (platený hlas v Hre spolu) odložené; v appke od najbližšieho TF buildu (na požiadanie)
+**Triage:** enhancement · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25. Predošlé označenie: enhancement · ready-for-agent (rýchle opravy) · ready-for-human (návrhy na výber, 2 rozhodnutia) · Staršie: hotové 2026-11-04: všetko zlúčené a backend nasadený; 224.7 (platený hlas v Hre spolu) odložené; v appke od najbližšieho TF buildu (na požiadanie)
 **Založené:** 2026-11-02 (founder testuje TF build, sk/cs)
 **Súvisí:** #212 — Hra spolu (multiplayer v jednej miestnosti), #216 — záložky Hrať + Profil, #208 — hlasové povely z TF testu, #93 — vlastné balíky
 

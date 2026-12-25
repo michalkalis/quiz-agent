@@ -1,8 +1,8 @@
 # Issue 107: Slovak-language quiz occasionally serves an untranslated English question
 
-**Triage:** bug · ready-for-agent
+**Triage:** bug · done
 **Reversibility:** a
-**Status:** New — from founder car-test feedback 2026-07-16; investigated via /triage 2026-07-17
+**Status:** 2026-12-25: opravené, chyby oboch serverov idú do Sentry (#218). Predošlé označenie: bug · ready-for-agent · Staršie: New — from founder car-test feedback 2026-07-16; investigated via /triage 2026-07-17
 **Created:** 2026-07-17
 
 ## Symptom (founder car test, 2026-07-16)

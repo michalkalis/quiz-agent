@@ -1,6 +1,7 @@
 # Issue #88 — Bug: lost refresh response permanently revokes the token family → silent sign-out
 
-**Triage:** bug · ready-for-agent
+**Triage:** bug · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25. Predošlé označenie: bug · ready-for-agent
 
 **Created:** 2026-07-07 · **Source:** auth security/quality review 2026-07-07 (both reviewers flagged; top-level code-verified `refresh.py:155-167` + `AuthService.swift`)
 

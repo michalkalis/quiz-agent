@@ -1,6 +1,7 @@
 # #223 — Stránky s kvízovými otázkami na trubbo.app
 
-**Triage:** enhancement · ready-for-agent (223.1–223.3 hotové 2026-11-02; ostáva 223.4)
+**Triage:** enhancement · waiting
+**Status:** 2026-12-25: vyhodnotiť, koľko stiahnutí priniesli. Stránky v troch jazykoch sú naživo. Predošlé označenie: enhancement · ready-for-agent (223.1–223.3 hotové 2026-11-02; ostáva 223.4)
 **Založené:** 2026-11-02 (founder: „pusti sa do nich“; témy: „1 sa zdá byť ok“; „nikde moc nepromujeme čerstvé entertainment otázky“)
 **Súvisí:** rešerš blogu (artefakt `docs/artifacts/blog-research/`, verdikt: blog nie, stránky s otázkami áno), refresh webu PR #677 #679, #202 (týždenná čerstvá zábava), #210 (App Store odkazy s kampaňou)
 
@@ -25,3 +26,7 @@
 
 ## Poznámky
 - `api.trubbo.app` do prepnutia #222 (presun backendu na Hetzner) vedie na skúšobný Hetzner bez endpointu; web skúša aj Fly (PR #690). Po prepnutí overiť, že `api.trubbo.app` vracia otázky.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#223 — Stránky s kvízovými otázkami na webe** (founder 2026-11-02) — 10 tém sk + cs po 20 overených otázkach, odpoveď po ťuknutí, App Store s kampaňou; čerstvá zábava týždenne obnovovaná; **223.1–223.3 naživo 2026-11-02** (PR #687 #688 #689 #690), ostáva EN + vyhodnotenie o ~6 mesiacov — [plan](../issues/issue-223-question-topic-pages.md)

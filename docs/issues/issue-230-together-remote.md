@@ -1,6 +1,7 @@
 # #230 — Hra spolu na diaľku (cez internet)
 
-**Triage:** enhancement · ready-for-agent
+**Triage:** enhancement · ready-for-human
+**Status:** 2026-12-25: zavolaj niekomu mimo domu cez WhatsApp, pošli mu odkaz a zahrajte si. Povedz, či počul otázku a či nebola ozvena. Predošlé označenie: enhancement · ready-for-agent
 **Founder:** 2026-11-07 · nadväzuje na [#212 — Hra spolu](issue-212-multiplayer-same-room.md)
 
 ## Cieľ
@@ -46,3 +47,7 @@ Hra spolu funguje aj s hráčmi v inom meste (napr. brat). Hosť sa pripojí odk
 - [x] **230.1 Server: zvuk otázky pre hosťa** (2026-11-07, PR #761, nasadené) — endpoint, testy (hosť dostane zvuk, cudzí 404, stará otázka 409, lobby 409), nasadenie.
 - [x] **230.2 Appka: hosť číta nahlas + pozvanie na diaľku** — prepínač, predvolba podľa cesty pripojenia, prehrávanie bez prerušenia hovoru, texty, analytika, unit testy RoomViewModel, snímky.
 - [ ] **230.3 Test na zariadení** — founder s niekým mimo domu (WhatsApp hovor + hra), s TestFlight buildom na požiadanie.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#230 — Hra spolu na diaľku (cez internet)** (founder 2026-11-07; 230.1 server PR #761 nasadený, 230.2 appka v PR; ďalej 230.3 test foundera s hovorom na najbližšom TestFlight builde) — hosť pripojený odkazom počuje otázku zo svojho mobilu (prepínač reproduktora, v miestnosti predvolene vypnuté), rozhovor cez vlastný hovor, v miestnosti veta, že odkaz funguje aj do iného mesta — [plan](../issues/issue-230-together-remote.md)

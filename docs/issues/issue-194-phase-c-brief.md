@@ -1,5 +1,8 @@
 # #194 phase C — worker brief (shared by all screen-group workers)
 
+**Triage:** feature · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25.
+
 ## Goal
 Rebuild the iOS screens of your groups to the redesign "Sklo nad kartami" (release 1.1, `main`). The founder approved the design on the claude.ai canvas and will only look at the FINAL app, so your bar is: a screen that matches the canvas reference while keeping everything the beta screen does today.
 

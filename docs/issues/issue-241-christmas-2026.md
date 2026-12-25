@@ -1,7 +1,7 @@
 # #241 — Vianoce 2026: vianočné otázky a príspevky na sociálne siete
 
-**Triage:** ready-for-agent · enhancement
-**Status:** 73 otázok v produkcii (2026-11-18); videá čakajú na denný limit hlasu
+**Triage:** enhancement · in-progress
+**Status:** 2026-12-25: vianočné otázky majú prednosť do 27. 12. V ten deň zapnúť prednosť novoročným do 6. 1. (krok 241.6). Predošlé označenie: ready-for-agent · enhancement · Staršie: 73 otázok v produkcii (2026-11-18); videá čakajú na denný limit hlasu
 **Session:** quiz-agent-47 · 2026-11-18
 
 ## Cieľ
@@ -29,3 +29,7 @@ Malý sezónny krok, operatívne, bez nových funkcií v appke (founder 2026-11-
   - Hlas: nový hlas pre sociálne siete (#210, PR #892), vlastný vianočný úvod cez `--open-line` (PR #904). Founderovi znie český hlas divne, výmena českého hlasu je samostatná úloha.
 - [x] 241.5 1. 12.: nastaviť zvýhodnenie do 27. 12. pre otázky z tejto sady (id v `ids.txt`). Hotové 2026-12-01 so súhlasom foundera: 73 otázok, koniec 28. 12. 00:00 UTC (celý 27. 12. v SK a CZ); pôvodné hodnoty (všetky prázdne) v `docs/testing/runs/stock-topup-2026-12-01/christmas-boost-backup-2026-12-01.txt`.
 - [ ] 241.6 27. 12.: nastaviť zvýhodnenie do 6. 1. pre novoročné otázky (Silvester, Nový rok, Traja králi, kalendár; 32 otázok sk/cs/en nahraných 2026-11-19 so štítkom `new-year-2026`, id v `docs/testing/runs/seasonal-2026-11-19/ids.txt`). Rovnaký príkaz ako pri 241.5.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#241 — Vianoce 2026: otázky a príspevky** (founder 2026-11-18) — 73 vianočných otázok sk/cs/en v produkcii; **1. 12. nastaviť zvýhodnenie do 27. 12.** (id v `docs/testing/runs/christmas-2026-11-18/ids.txt`); videá na 29. 11. a Mikuláša čakajú na schválenie — [plan](../issues/issue-241-christmas-2026.md)

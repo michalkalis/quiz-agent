@@ -1,7 +1,7 @@
 # Issue 130: UI stays English when the quiz language is Slovak — mixed-language app
 
-**Triage:** ux · ready
-**Status:** Researched 2026-07-28 → [`docs/research/research-130-ui-vs-content-language.md`](../research/research-130-ui-vs-content-language.md). **Founder picked Option B on 2026-07-28**: two decoupled lists — many quiz-content languages, exactly two interface languages (English + Slovak). Implementation in progress.
+**Triage:** ux · done
+**Status:** 2026-12-25: appka je celá po slovensky, česky aj ukrajinsky; texty kontroluje automat (#189) a nezávislý model (#226). Predošlé označenie: ux · ready · Staršie: Researched 2026-07-28 → [`docs/research/research-130-ui-vs-content-language.md`](../research/research-130-ui-vs-content-language.md). **Founder picked Option B on 2026-07-28**: two decoupled lists — many quiz-content languages, exactly two interface languages (English + Slovak). Implementation in progress.
 **Created:** 2026-07-28
 
 ## Symptom

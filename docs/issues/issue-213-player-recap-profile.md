@@ -1,6 +1,7 @@
 # #213 — Prehľad hráča (Wrapped) a záložka Profil
 
-**Triage:** enhancement · ready-for-agent
+**Triage:** enhancement · waiting
+**Status:** 2026-12-25: koľko ľudí otvorilo a zdieľalo prvý mesačný prehľad. Všetko ostatné je hotové. Predošlé označenie: enhancement · ready-for-agent
 **Founder:** 2026-10-27/28 · rešerš [player-recap-wrapped-2026-10-27.md](../research/player-recap-wrapped-2026-10-27.md) · návrh obrazoviek https://claude.ai/artifact/TZdKxSW2v1rdzncgCedQiV
 
 ## Cieľ
@@ -72,3 +73,7 @@ Poradie: 213.1 hneď (dáta sa musia zbierať pred spustením), potom 213.2 → 
 
 - Oznámenie nového prehľadu: zatiaľ len značka na záložke Profil, push notifikácie nie.
 - Hráč bez prihlásenia: štatistiky „na tomto zariadení“, po prihlásení sa spoja.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#213 — Prehľad hráča (Wrapped) a záložka Profil** (founder 2026-10-28) — dolná lišta Hrať + Profil, Profil s kartami štatistík (silná kategória, kde a kedy hráš, zlepšovanie…), mesačný a ročný prehľad ako príbeh na zdieľanie, celé zadarmo; prvý prehľad po ~60 odpovediach v 3 dňoch; najprv 213.1 merania (časové pásmo, rýchlosť odpovede) — **213.1–213.5, 213.7, 213.8 hotové (PR #615 #618 #620 #628 #635 #636 #638); v TestFlight builde 81 (Founder, 2026-10-30); ostáva 213.6 vyhodnotenie v decembri** — [plan](../issues/issue-213-player-recap-profile.md) · [návrh](https://claude.ai/artifact/TZdKxSW2v1rdzncgCedQiV)

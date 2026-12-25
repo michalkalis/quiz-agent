@@ -1,6 +1,7 @@
 # Issue #92 — Rename app: Hangs → Trubbo (display/brand rename; identifiers stay)
 
-**Triage:** enhancement · ready-for-agent (session-split)
+**Triage:** enhancement · done
+**Status:** 2026-12-25: appka je v App Store ako Trubbo; Pen sa už nepoužíva. Predošlé označenie: enhancement · ready-for-agent (session-split)
 
 **Created:** 2026-07-07 · **Source:** founder decision 2026-07-07 ("nazov appky sa zmenil na trubbo")
 

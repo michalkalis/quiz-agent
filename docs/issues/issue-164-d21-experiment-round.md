@@ -63,7 +63,7 @@ implicitné: všetky ramená sú surové). Persona c (auto) vyradená v D23.
 - [x] Generovanie 11 ramien — 88/88 otázok OK (usage: ~150k in / 42k out tokenov)
 - [x] Deploy quiz-pack-api (mobile web) — health 200
 - [x] Publikované 2026-08-15, batch `c1f109ec-9cc9-432c-88fd-d41e39292aec` (88 otázok, seed 20260815, bez dedupe — všetky otázky musia byť ohodnotené):
-      `https://quiz-pack-api.fly.dev/web/rate/c1f109ec-9cc9-432c-88fd-d41e39292aec?rater=michal` · druhý hodnotiteľ `?rater=rater2` (meno v URL = atribúcia; nemeniť uprostred hodnotenia)
+      `https://<host>/web/rate/<link-removed>` · druhý hodnotiteľ `?rater=rater2` (meno v URL = atribúcia; nemeniť uprostred hodnotenia)
 - [x] Ohodnotené 2026-08-18: michal 88/88, druhý rater hodnotil pod menom `svitlanka` (nie `rater2`) 88/88
 - [x] Replay + korelácie hotové 2026-08-18 (fix: stale langchain import v replay skripte; correlate číta `blinded_qid`). Výsledky nižšie. Pôvodné príkazy:
       1. `uv run --no-sync python scripts/rating_page/export_ratings.py --base-url https://quiz-pack-api.fly.dev --admin-key $QUIZ_PACK_ADMIN_API_KEY --out ratings_export.jsonl`

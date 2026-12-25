@@ -144,7 +144,7 @@ hotové položky sú v `docs/archive/todo/TODO-done-archive-2026-08-26.md`.
 
 ### Kvízové podcasty ako inšpirácia
 
-- [ ] Kvízové podcasty ako inšpirácia — **ZAPARKOVANÉ (founder 2026-09-03: využiť neskôr, generované otázky teraz nekaziť)** — [research](../research/podcast-quiz-extraction-2026-09-03.md) — 3 epizódy Kvíz, please! → 153 Q, 31/61 ohodnotených (priemer 8.1, [batch 1d2085e8](https://quiz-pack-api.fly.dev/web/rate/1d2085e8-a564-4c2a-9376-b2cc3fa39e54?rater=michal)); banka 377 tém + formáty kôl (tipovačka, hádačka, blesk) v [runs/podcast-kvizplease-2026-09-03](../testing/runs/podcast-kvizplease-2026-09-03/); pri návrate: témy → topic pool, formáty → nové herné módy, národne špecifické Q → vzor pre SK/CS
+- [ ] Kvízové podcasty ako inšpirácia — **ZAPARKOVANÉ (founder 2026-09-03: využiť neskôr, generované otázky teraz nekaziť)** — [research](../research/podcast-quiz-extraction-2026-09-03.md) — 3 epizódy Kvíz, please! → 153 Q, 31/61 ohodnotených (priemer 8.1, batch 1d2085e8); banka 377 tém + formáty kôl (tipovačka, hádačka, blesk) v [runs/podcast-kvizplease-2026-09-03](../testing/runs/podcast-kvizplease-2026-09-03/); pri návrate: témy → topic pool, formáty → nové herné módy, národne špecifické Q → vzor pre SK/CS
 
 ### Zdroje pri logických hádankách
 

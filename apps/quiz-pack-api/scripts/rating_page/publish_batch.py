@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Register a blind rating batch with quiz-pack-api and print the rater URLs.
+"""Register a blind rating batch with quiz-pack-api and save the rater links.
 
 Server-backed twin of `build_page.py` (issue #154): same arms in, same seeded
 interleave and blinding, but instead of writing `rating.html` + `mapping.json`
-to a run directory it POSTs the batch to `/v1/ratings/batches` and prints
-`/web/rate/{batch_id}?rater=…`. Ratings then land in Postgres per rater
-instead of in one browser's localStorage.
+to a run directory it POSTs the batch to `/v1/ratings/batches`. Ratings then
+land in Postgres per rater instead of in one browser's localStorage. The rater
+links go to a private file, never to the output (see `links.py`).
 
 The selection/blinding functions are IMPORTED from `build_page` — the two
 modes must blind identically or rounds built with different tools stop being
@@ -25,10 +25,8 @@ Usage:
 
 import argparse
 import json
-import os
 import sys
 from pathlib import Path
-from urllib.parse import quote
 
 import httpx
 
@@ -38,6 +36,7 @@ import httpx
 # or the two would drift apart unnoticed.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.rating_page.build_page import add_selection_args, select_and_blind
+from scripts.rating_page.links import add_link_args, admin_key, report_links
 
 META_KEYS = (
     "options",
@@ -65,33 +64,11 @@ def to_api_question(q: dict) -> dict:
     }
 
 
-def _admin_key(explicit: str | None) -> str:
-    if explicit:
-        return explicit
-    try:
-        from quiz_shared.paths import load_dotenv_from_ancestors
-
-        load_dotenv_from_ancestors(Path(__file__))
-    except ImportError:
-        pass
-    key = os.environ.get("ADMIN_API_KEY")
-    if not key:
-        raise SystemExit(
-            "ADMIN_API_KEY not set — put it in the repo .env or pass --admin-key."
-        )
-    return key
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     add_selection_args(ap)
     ap.add_argument("--title", default="Hodnotenie otázok")
-    ap.add_argument("--base-url", default="http://localhost:8003",
-                    help="quiz-pack-api base URL (local or prod)")
-    ap.add_argument("--admin-key", default=None,
-                    help="defaults to ADMIN_API_KEY from the environment / .env")
-    ap.add_argument("--rater", action="append", default=[],
-                    help="print a ready-to-send URL for this rater (repeatable)")
+    add_link_args(ap)
     ap.add_argument("--save-mapping", type=Path, default=None,
                     help="also write the unblinding mapping locally (it is stored "
                          "server-side either way; this is only a convenience copy)")
@@ -102,20 +79,21 @@ def main() -> None:
         "title": args.title,
         "questions": [to_api_question(q) for q in questions],
         "mapping": mapping,
+        "expires_in_days": args.expires_in_days,
     }
 
     base = args.base_url.rstrip("/")
     resp = httpx.post(
         f"{base}/v1/ratings/batches",
         json=payload,
-        headers={"X-Admin-Key": _admin_key(args.admin_key)},
+        headers={"X-Admin-Key": admin_key(args.admin_key)},
         timeout=60.0,
     )
     if resp.status_code != 201:
         raise SystemExit(f"batch registration failed: {resp.status_code} {resp.text}")
 
-    batch_id = resp.json()["batch_id"]
-    print(f"registered batch {batch_id} — {len(questions)} questions, "
+    created = resp.json()
+    print(f"registered batch {created['batch_id']} — {len(questions)} questions, "
           f"{len(args.arm)} arms")
 
     if args.save_mapping:
@@ -125,11 +103,9 @@ def main() -> None:
         )
         print(f"mapping copy: {args.save_mapping} — never send it to a rater")
 
-    print("\nrating URLs:")
-    for rater in args.rater or ["<name>"]:
-        print(f"  {base}/web/rate/{batch_id}?rater={quote(rater)}")
-    print("\nExport when the round is done: python export_ratings.py "
-          f"--base-url {base}")
+    report_links(base, created, args.rater)
+    print("\nWhen the round is done: python export_ratings.py "
+          f"--base-url {base} --close-batch {created['batch_id']}")
 
 
 if __name__ == "__main__":

@@ -8,13 +8,16 @@ inherits the same last-write-wins semantics.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import secrets
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Any, Optional
 
 from fastapi import HTTPException, status
+from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -108,11 +111,10 @@ async def upsert_rating(
 
 
 async def load_batch(session: AsyncSession, batch_id: str) -> RatingBatch:
-    """Fetch a batch or 404 — a malformed UUID is also 404, never 422.
+    """Admin lookup by batch id; unknown and malformed ids are both 404.
 
-    Distinguishing "well-formed but unknown" from "malformed" would help a
-    caller probe the id space, and the id is the only credential these routes
-    have.
+    Never use it on a rater route: the id is not a secret. Those go through
+    `load_batch_by_link`.
     """
     try:
         parsed = uuid.UUID(batch_id)
@@ -124,6 +126,52 @@ async def load_batch(session: AsyncSession, batch_id: str) -> RatingBatch:
     if batch is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Unknown rating batch"
+        )
+    return batch
+
+
+def _hash_token(token: str) -> str:
+    # Plain SHA-256 is enough: the token is 256 random bits, not a password.
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def issue_link(batch: RatingBatch, expires_in_days: int) -> str:
+    """Give the batch a fresh rater link and return its secret (caller commits).
+
+    Replaces the previous link and reopens a closed batch, so a round can be
+    resumed without ever reviving a link that has already been shared.
+    """
+    token = secrets.token_urlsafe(32)
+    batch.link_token_hash = _hash_token(token)
+    batch.link_expires_at = datetime.now(timezone.utc) + timedelta(days=expires_in_days)
+    batch.closed_at = None
+    return token
+
+
+async def load_batch_by_link(
+    session: AsyncSession, token: str, *, for_write: bool = False
+) -> RatingBatch:
+    """The batch behind a rater link: 404 unknown link, 410 expired or closed.
+
+    `for_write` holds a share lock until the rating commits, so closing a batch
+    waits for a save in flight and nothing can land after the close.
+    """
+    stmt = select(RatingBatch).where(RatingBatch.link_token_hash == _hash_token(token))
+    if for_write:
+        stmt = stmt.with_for_update(read=True)
+    batch = (await session.execute(stmt)).scalar_one_or_none()
+    if batch is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Unknown rating link"
+        )
+    expires_at = batch.link_expires_at
+    if (
+        batch.closed_at is not None
+        or expires_at is None
+        or expires_at <= datetime.now(timezone.utc)
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_410_GONE, detail="This rating round is closed"
         )
     return batch
 

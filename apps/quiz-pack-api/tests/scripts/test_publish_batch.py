@@ -10,11 +10,15 @@ fails the moment either contract moves.
 from __future__ import annotations
 
 import json
+import subprocess
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
+import httpx
 import pytest
 from app.api.v1.ratings_schemas import CreateBatchRequest
-from scripts.rating_page import build_page, publish_batch
+from scripts.rating_page import build_page, export_ratings, links, publish_batch
 
 ARM_A = [
     {
@@ -110,3 +114,82 @@ def test_dedupe_by_fact_flag_reaches_the_selection(tmp_path: Path) -> None:
 
     kept, mapping = build_page.select_and_blind(specs, seed=1, dedupe=True)
     assert len(kept) == 1 and len(mapping) == 1
+
+
+CREATED = {
+    "batch_id": "11111111-1111-4111-8111-111111111111",
+    "link_token": "secret-link-token",
+    "link_expires_at": "2027-01-08T00:00:00Z",
+}
+
+
+def test_link_goes_to_a_private_file_not_to_the_output(
+    arm_files: list[str],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Run output is teed into logs that get committed (#266)."""
+    monkeypatch.setattr(links, "LINKS_DIR", tmp_path / "links")
+    monkeypatch.setattr(
+        publish_batch.httpx, "post", lambda *a, **k: httpx.Response(201, json=CREATED)
+    )
+    monkeypatch.setattr(
+        "sys.argv",
+        ["publish_batch.py", "--arm", arm_files[0], "--seed", "1", "--admin-key", "k",
+         "--base-url", "https://pack.example", "--rater", "michal"],
+    )
+    publish_batch.main()
+
+    out = capsys.readouterr().out
+    assert CREATED["link_token"] not in out
+    saved = tmp_path / "links" / f"{CREATED['batch_id']}.txt"
+    assert str(saved) in out
+    assert saved.read_text() == (
+        "https://pack.example/web/rate/secret-link-token?rater=michal\n"
+    )
+    assert saved.stat().st_mode & 0o077 == 0
+
+
+def test_default_links_folder_is_gitignored() -> None:
+    probe = links.LINKS_DIR / "x.txt"
+    assert (
+        subprocess.run(
+            ["git", "check-ignore", "-q", str(probe)], cwd=Path(__file__).parent
+        ).returncode
+        == 0
+    )
+
+
+def test_export_closes_the_round_first_or_says_it_stays_open(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Closing after the download would lose a rating saved in between, and
+    forgetting to decide would leave the round open."""
+    calls: list[str] = []
+
+    def _post(url: str, **_: object) -> httpx.Response:
+        calls.append(url)
+        return httpx.Response(200, json={})
+
+    @contextmanager
+    def _stream(_method: str, url: str, **_: object) -> Iterator[httpx.Response]:
+        calls.append(url)
+        yield httpx.Response(200, text='{"score": 1}\n')
+
+    monkeypatch.setattr(export_ratings.httpx, "post", _post)
+    monkeypatch.setattr(export_ratings.httpx, "stream", _stream)
+    argv = ["export_ratings.py", "--base-url", "http://x", "--admin-key", "k",
+            "--out", str(tmp_path / "r.jsonl")]
+
+    monkeypatch.setattr("sys.argv", argv)
+    with pytest.raises(SystemExit):
+        export_ratings.main()
+    assert calls == []
+
+    monkeypatch.setattr("sys.argv", [*argv, "--close-batch", "b1"])
+    export_ratings.main()
+    assert calls == [
+        "http://x/v1/ratings/batches/b1/close",
+        "http://x/v1/ratings/export",
+    ]

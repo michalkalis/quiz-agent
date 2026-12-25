@@ -69,7 +69,7 @@ Poznámky: ffmpeg na tomto Macu je rozbitý (neoficiálny tap), dekódovanie MP3
 **Extrakcia** (YouTube titulky → Sonnet, 0 €): epizódy Japonská kuchyně/Polsko/atentáty · Věže/Poslanecká sněmovna/slang · Pivní zeměpis/slogany/LEGO → **153 otázok** (52 + 53 + 48). Voľne dostupný je len prvých ~55 min každej epizódy (zvyšok za paywallom), t. j. ~50 zo 70 otázok. Odpoveď potvrdená v nahrávke: 141/153, doplnená LLM: 7, neznáma: 5. CZ-lokálnych: 53/153 (tretina).
 
 **Hodnotiaci batch** `1d2085e8` (61 otázok, stratifikované podľa kola, CZ-lokálne obmedzené na 5, LLM-doplnené odpovede označené ⚠ v poznámke, link na YouTube s časom):
-`https://quiz-pack-api.fly.dev/web/rate/1d2085e8-a564-4c2a-9376-b2cc3fa39e54?rater=michal`
+`https://<host>/web/rate/<link-removed>`
 Rating nemá vplyv na korpus (import je samostatný skript, nespúšťať). Export: `scripts/rating_page/export_ratings.py`.
 
 **Formáty kôl (inšpirácia pre nové herné módy):**

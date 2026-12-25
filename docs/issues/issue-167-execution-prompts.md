@@ -522,7 +522,7 @@ EXPIRY_CLASSIFICATION=1 LLM_GATEWAY=session uv run --no-sync python scripts/gene
 ### Session E delivered 2026-09-02 — pilot published, Segment 1 uzavretý
 
 **Terminálny agentský stav dosiahnutý.** Rating batch **`1eb9a19d-f64a-4de7-9005-100b235a6003`**, 21 otázok, jedno rameno `e-2026`, seed 167, bez `--dedupe-by-fact`.
-Rating URL (curl → **200**): `https://quiz-pack-api.fly.dev/web/rate/1eb9a19d-f64a-4de7-9005-100b235a6003?rater=michal`
+Rating URL (curl → **200**): `https://<host>/web/rate/<link-removed>`
 Artefakty: `docs/testing/runs/167-entertainment-pilot/` (fact pooly, oba pilot JSONy, accepted/rejected, oba logy, `mapping_published.json`, `rating.html`, `merge_facts.py`).
 
 **Transport = `session` (subscription), nie API.** `cost_cents: 0` na generovaní aj fact-checku; sudcovia hard OFF (PR #68). Model parita s D10 držaná: `claude-fable-5` → `session:fable`, fact-check `gpt-5-mini` → `session:sonnet` + WebSearch.

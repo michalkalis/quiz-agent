@@ -285,6 +285,26 @@ async def test_pending_rows_raise_the_summary_to_warning(roles_ok):
     assert any("pending" in w for w in fresh_report.warnings_for(summary))
 
 
+@pytest.mark.asyncio
+async def test_blocked_generation_is_delivered_but_reported(roles_ok):
+    """The accepted questions go live, and the run still says why it is short."""
+    fake = FakeDeps()
+    generate = fake.generate
+
+    async def blocked(lang, brief, count):
+        result = await generate(lang, brief, count)
+        result.generation_blocked = True
+        return result
+
+    deps = fake.deps()
+    deps.generate = blocked
+    summary = await fresh_topup.run(_args("--languages", "sk"), deps, TODAY)
+
+    assert summary["languages"]["sk"]["status"] == "done"
+    assert any("blocked" in n for n in fresh_report.warnings_for(summary))
+    assert "blocked" in fresh_report.compact_summary(summary)
+
+
 def test_low_domestic_share_is_a_warning():
     summary = {
         "languages": {"sk": {"status": "done", "pending": 0, "domestic_share": 0.4}}

@@ -33,6 +33,14 @@ from .. import feature_flags
 
 logger = logging.getLogger(__name__)
 
+
+def is_output_blocked(exc: BaseException) -> bool:
+    """The provider refused to return what the model wrote (Anthropic answers
+    400 "Output blocked by content filtering policy"). Matched on the message:
+    it is the only thing that tells it from a malformed request."""
+    return "blocked by content filtering" in str(exc).lower()
+
+
 # #192 — the per-order prompt tail (player's request + output language,
 # `prompt_builder.order_brief_section`). Set for the duration of one
 # `generate_questions` call and read in `_build_batch_prompt`, so every LLM
@@ -1097,7 +1105,8 @@ class AdvancedQuestionGenerator:
 
     @staticmethod
     async def _ainvoke_generation(llm, messages):
-        """Invoke a generation LLM with one bounded retry on a non-JSON body.
+        """Invoke a generation LLM with one bounded retry on a non-JSON body
+        or a blocked output.
 
         #142: OpenRouter can return a 200 response whose body is not JSON
         (proxy/Cloudflare error page or truncated body on very long calls);
@@ -1105,6 +1114,9 @@ class AdvancedQuestionGenerator:
         the whole batch. Log the raw body (``e.doc``) to confirm the theory
         on next occurrence, then re-invoke exactly once; a second failure
         propagates as before (stage belt still caps the stage).
+
+        Blocked output (fresh-topup 2026-12-23): the provider's filter judges
+        the sampled text, so a second sample of the same prompt can pass.
         """
         try:
             return await llm.ainvoke(messages)
@@ -1116,6 +1128,11 @@ class AdvancedQuestionGenerator:
                 f"(len={len(body)}, pos={e.pos}): retrying once. "
                 f"Body head: {body[:300]!r} … around error: {around!r}"
             )
+            return await llm.ainvoke(messages)
+        except Exception as e:
+            if not is_output_blocked(e):
+                raise
+            logger.warning("provider blocked the generated output, retrying once: %s", e)
             return await llm.ainvoke(messages)
 
     async def _generate_batch(

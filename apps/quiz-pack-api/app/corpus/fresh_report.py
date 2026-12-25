@@ -72,6 +72,8 @@ def warnings_for(summary: dict[str, Any]) -> list[str]:
         if status != "done":
             notes.append(f"{lang} {status}: {entry.get('reason')}")
             continue
+        if entry.get("generation_blocked"):
+            notes.append(f"{lang}: top-up blocked by the provider, short batch")
         if entry.get("pending"):
             notes.append(f"{lang}: {entry['pending']} pending review")
         share = entry.get("domestic_share")
@@ -130,6 +132,8 @@ def _language_line(lang: str, entry: dict[str, Any]) -> str:
         )
     if "generated" in entry:
         dropped = sum((entry.get("dropped") or {}).values())
+        if entry.get("generation_blocked"):
+            parts.append("top-up blocked by the provider")
         parts.append(
             f"generated {entry['generated']}: approved {entry.get('approved', 0)}, "
             f"pending {entry.get('pending', 0)}, dropped {dropped}"

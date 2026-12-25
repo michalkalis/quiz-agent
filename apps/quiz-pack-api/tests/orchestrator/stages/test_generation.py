@@ -36,6 +36,7 @@ from app.generation.expiry_classifier import (
     Classification,
     ExpiryClassifier,
 )
+from app.generation.topicality_classifier import Topicality
 from app.orchestrator import OrderContext
 from app.orchestrator.stages.generation import GenerationStage, _compute_prompt_seed
 from app.sourcing.models import Fact
@@ -975,6 +976,50 @@ async def test_classifier_failure_leaves_expiry_unset_and_warns(
     assert any("ExpiryClassifier" in r.message for r in caplog.records)
 
 
+class _FakeTopicalityClassifier:
+    """Batch-recording stand-in for `TopicalityClassifier` (#195)."""
+
+    def __init__(self, rules: dict[str, Topicality]) -> None:
+        self.rules = rules
+        self.calls: list[int] = []
+
+    async def classify(self, questions: Sequence[Question]) -> list[Optional[Topicality]]:
+        self.calls.append(len(questions))
+        return [
+            next((t for sub, t in self.rules.items() if sub in q.question), None)
+            for q in questions
+        ]
+
+
+@pytest.mark.asyncio
+async def test_stamps_boost_and_keeps_verdict_through_provenance_rewrite() -> None:
+    """#195: a topical question leaves the stage with `boost_until` set and its
+    tier/rationale in provenance — even on the fact-first path, where the
+    stage rewrites provenance (`pipeline="fact_first"`) and could drop it. A
+    `none` question stays unboosted, and the whole run costs ONE batched call.
+    """
+    oscar_q = _stub_question(0, question="who won best actress at the 2026 oscars")
+    plain_q = _stub_question(1, question="what is the capital of france")
+    gen = _FakeGenerator([oscar_q, plain_q])
+    oscar = Topicality("year", datetime.now(timezone.utc).date(), "Oscar result")
+    classifier = _FakeTopicalityClassifier(
+        {"oscars": oscar, "capital": Topicality("none", None, "geography")}
+    )
+    stage = GenerationStage(gen, topicality_classifier=classifier)  # type: ignore[arg-type]
+    ctx = _make_ctx(target_count=2, facts=[Fact(text="t", source_url="https://ex/1")])
+
+    await stage.run(ctx, sink=_RecordingSink())  # type: ignore[arg-type]
+
+    assert classifier.calls == [2]
+    by_text = {q.question: q for q in ctx.questions}
+    boosted = by_text["who won best actress at the 2026 oscars"]
+    assert boosted.boost_until is not None
+    assert boosted.boost_until > datetime.now(timezone.utc)
+    assert boosted.generation_metadata.pipeline == "fact_first"
+    assert boosted.generation_metadata.extra["topicality"]["tier"] == "year"
+    assert by_text["what is the capital of france"].boost_until is None
+
+
 @pytest.mark.asyncio
 async def test_normalizes_per_question_difficulty_and_category() -> None:
     """2026-07-27 live-run F-e — the stage is the fail-safe classifier gate.
@@ -985,24 +1030,47 @@ async def test_normalizes_per_question_difficulty_and_category() -> None:
     off-vocabulary value would make the question invisible to players.
     """
     questions = [
-        _stub_question(0, difficulty="Hard "),           # normalizes to hard
-        _stub_question(1, difficulty="expert"),          # junk -> default
-        _stub_question(2, category="children"),          # age axis, not a category -> fallback
+        _stub_question(0, difficulty="Hard ", category="sports"),  # normalizes to hard
+        _stub_question(1, difficulty="expert", category="Food"),   # junk -> default; alias
         _stub_question(3, category="History"),           # #170 R1: history IS a taxonomy id
+    ]
+    gen = _FakeGenerator(questions)
+    stage = GenerationStage(gen)  # type: ignore[arg-type]
+    facts = [Fact(text="t", source_url="https://ex/1")]
+    ctx = _make_ctx(target_count=3, facts=facts, category=None)
+
+    await stage.run(ctx, sink=_RecordingSink())  # type: ignore[arg-type]
+
+    assert [q.difficulty for q in ctx.questions] == ["hard", "medium", "medium"]
+    assert [q.category for q in ctx.questions] == [
+        "sports", "food-everyday", "history",
+    ]
+
+
+@pytest.mark.asyncio
+async def test_unclassifiable_question_is_dropped_never_stored_as_general() -> None:
+    """2026-11-21 category review: 791 approved questions sat under `general`,
+    which no picker offers, so a player choosing any category never met them.
+    The cause was this gate quietly storing `general` for anything off the
+    taxonomy. Without an order category, a question the model filed under
+    `general`, an age label or nothing at all must be dropped (counted, so a
+    run that loses many is visible), never persisted under an id no player
+    filter reaches."""
+    questions = [
+        _stub_question(0, category="general"),
+        _stub_question(1, category="children"),   # age axis, not a category
+        _stub_question(2, category=""),           # the model emitted none
+        _stub_question(3, category="geography-world"),
     ]
     gen = _FakeGenerator(questions)
     stage = GenerationStage(gen)  # type: ignore[arg-type]
     facts = [Fact(text="t", source_url="https://ex/1")]
     ctx = _make_ctx(target_count=4, facts=facts, category=None)
 
-    await stage.run(ctx, sink=_RecordingSink())  # type: ignore[arg-type]
+    result = await stage.run(ctx, sink=_RecordingSink())  # type: ignore[arg-type]
 
-    assert [q.difficulty for q in ctx.questions] == [
-        "hard", "medium", "medium", "medium",
-    ]
-    assert [q.category for q in ctx.questions] == [
-        "general", "general", "general", "history",
-    ]
+    assert [q.category for q in ctx.questions] == ["geography-world"]
+    assert result.info["dropped_uncategorized"] == 3
 
 
 @pytest.mark.asyncio
@@ -1593,3 +1661,41 @@ async def test_seed_is_deterministic_per_order_and_steps_per_round() -> None:
 
     assert allocator.calls[0][2] == other.calls[0][2]
     assert allocator.calls[1][2] == allocator.calls[0][2] + 1
+
+
+@pytest.mark.asyncio
+async def test_house_style_off_keeps_the_brief_and_stamps_nothing(monkeypatch) -> None:
+    """#203 203.9: until the blind round, GEN_HOUSE_STYLE is off and a paid
+    order must reach the generator exactly as before — same brief, no stamp."""
+    from app.generation.prompt_builder import order_brief_section
+
+    monkeypatch.delenv("GEN_HOUSE_STYLE", raising=False)
+    gen = _FakeGenerator([_stub_question(1)])
+    stage = GenerationStage(gen)  # type: ignore[arg-type]
+    ctx = _make_ctx(prompt="Slovenské hrady", language="sk")
+    await stage.run(ctx, sink=_RecordingSink())  # type: ignore[arg-type]
+
+    assert gen.calls[0]["order_brief"] == order_brief_section("Slovenské hrady", "sk")
+    meta = ctx.questions[0].generation_metadata
+    assert meta is None or "house_style" not in meta.extra
+
+
+@pytest.mark.asyncio
+async def test_house_style_on_reaches_the_prompt_and_is_stamped(monkeypatch) -> None:
+    """#203 203.9 "done" = every generation path proves it ran with the house
+    style through a stamp on the question, and the stamp must agree with the
+    prompt the generator actually got."""
+    from app.generation.prompt_builder import HOUSE_STYLE_VERSION
+
+    monkeypatch.setenv("GEN_HOUSE_STYLE", "1")
+    gen = _FakeGenerator([_stub_question(1)])
+    stage = GenerationStage(gen)  # type: ignore[arg-type]
+    ctx = _make_ctx(prompt="Slovenské hrady", language="sk")
+    await stage.run(ctx, sink=_RecordingSink())  # type: ignore[arg-type]
+
+    brief = gen.calls[0]["order_brief"]
+    assert "## HOUSE STYLE" in brief
+    assert "The players live in Slovakia" in brief
+    assert ctx.questions, "the stub question must survive the stage"
+    meta = ctx.questions[0].generation_metadata
+    assert meta is not None and meta.extra["house_style"] == HOUSE_STYLE_VERSION

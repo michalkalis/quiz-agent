@@ -8,18 +8,6 @@
 import Foundation
 import os
 
-/// Error types for question history operations
-enum QuestionHistoryError: Error {
-    case capacityReached
-
-    var localizedDescription: String {
-        switch self {
-        case .capacityReached:
-            return String(localized: "Question history has reached its maximum capacity of 500 questions.", comment: "Persistence error: the saved-question history hit its cap")
-        }
-    }
-}
-
 /// Protocol for unified persistence (session + settings + question history).
 /// @MainActor because all callers (QuizViewModel, AppState) are @MainActor.
 @MainActor
@@ -56,23 +44,26 @@ protocol PersistenceStoreProtocol: Sendable {
     /// Load saved quiz settings (returns default if not found)
     func loadSettings() -> QuizSettings
 
+    /// #231: the phone's language while the quiz language still follows it —
+    /// from a fresh install until the player picks a language. Nil once they
+    /// have, and on an install from before this build (it may have picked one).
+    var unchosenPhoneLanguage: String? { get }
+
+    /// The player picked a quiz language: the phone's language never overrides it again.
+    func markLanguageChosen()
+
     // MARK: - Question History
 
-    /// All question IDs that have been asked
+    /// Library question IDs already served, oldest first. Packs keep their own
+    /// ledger (`playedPackQuestionIds`) and never land here (#200).
     var askedQuestionIds: [String] { get }
 
-    /// Whether the history has reached maximum capacity (500 questions)
-    var isAtCapacity: Bool { get }
-
-    /// Add a question ID to the history
-    /// - Parameter id: Question ID to add
-    /// - Throws: `QuestionHistoryError.capacityReached` if capacity exceeded
-    func addQuestionId(_ id: String) throws
-
-    /// Add multiple question IDs to the history
-    /// - Parameter ids: Array of question IDs to add
-    /// - Throws: `QuestionHistoryError.capacityReached` if capacity exceeded
-    func addQuestionIds(_ ids: [String]) throws
+    /// Remember a served library question. Keeps only the newest
+    /// `PersistenceStore.historyWindow` ids: the oldest drop off silently,
+    /// because no cap may ever block playing (#200). A question played again
+    /// moves to the end (#236): the list is ordered by LAST play, which is
+    /// what a family round repeats by (oldest first).
+    func addQuestionId(_ id: String)
 
     /// Clear all question history
     func clearHistory()
@@ -80,6 +71,28 @@ protocol PersistenceStoreProtocol: Sendable {
     /// Get list of question IDs for exclusion (alias for askedQuestionIds)
     /// - Returns: Array of question IDs to exclude
     func getExclusionList() -> [String]
+
+    // MARK: - Family mode (#236)
+
+    /// The family mode as last left; defaults when nothing (readable) is saved.
+    func loadExtraCategories() -> [ExtraCategory]
+    func saveExtraCategories(_ categories: [ExtraCategory])
+    func loadFamilySettings() -> FamilySettings
+
+    func saveFamilySettings(_ settings: FamilySettings)
+
+    // MARK: - Pack progress (#200)
+
+    /// The questions of custom pack `packId` already shown on this phone, in
+    /// the order they were shown. Resetting the question history leaves them.
+    func playedPackQuestionIds(packId: String) -> [String]
+
+    /// Count one pack question as played. Called when it is on screen, never
+    /// at prefetch, so a set left early does not burn the question it held back.
+    func markPackQuestionPlayed(_ questionId: String, packId: String)
+
+    /// Forget what was played of `packId`: the pack starts over from the top.
+    func clearPackProgress(packId: String)
 
     // MARK: - Quiz Stats
 
@@ -97,6 +110,36 @@ protocol PersistenceStoreProtocol: Sendable {
 
     /// Record one more presentation of the post-purchase sign-in sheet
     func incrementSignInPromptShownCount()
+
+    // MARK: - Voice allowance notice (free tier split, 2026-11-21)
+
+    /// The `resets_at` of the month whose "voice answers used up" notice was
+    /// shown: the notice comes once a month, also across launches.
+    var voiceLimitNoticeMonth: String? { get }
+
+    func setVoiceLimitNoticeMonth(_ resetsAt: String)
+
+    /// #256: the `resets_at` of the month whose "Plus voice answers used up,
+    /// now the Voice pack" warning was shown (once a month).
+    var plusVoiceWarningMonth: String? { get }
+
+    func setPlusVoiceWarningMonth(_ resetsAt: String)
+
+    // MARK: - No-answer offer (#243.4)
+
+    /// How many times the player has heard the spoken no-answer offer, across
+    /// quizzes: the long line the first times, the short one after.
+    var noAnswerOfferHeardCount: Int { get }
+
+    func incrementNoAnswerOfferHeardCount()
+
+    // MARK: - Home tiles (#257.3)
+
+    /// Whether the player has touched a Home tile (Voice, Timed) yet; until
+    /// then the tiles draw attention to themselves.
+    var homeTilesTouched: Bool { get }
+
+    func markHomeTilesTouched()
 }
 
 /// Unified UserDefaults-based persistence storage.
@@ -113,13 +156,37 @@ final class PersistenceStore: PersistenceStoreProtocol {
     private let sessionIdKey = "current_session_id"
     private let settingsKey = "quiz_settings"
     private let legacyMuteClearedKey = "mute_preference_cleared_173"
+    private let difficultyDefaultMovedKey = "difficulty_default_random_216"
     private let historyKey = "asked_question_history"
-    private let maxCapacity = 500
+    private let packProgressKey = "pack_played_question_ids"
     private let statsKey = "quiz_stats"
     private let signInPromptCountKey = "sign_in_prompt_shown_count"
+    private let familySettingsKey = "family_settings"
+    /// true: the quiz language follows the phone; false: the player chose one;
+    /// absent: an install from before #231, never switched.
+    private let languageFollowsPhoneKey = "quiz_language_follows_phone_231"
+    private let extraCategoriesKey = "extra_categories"
+    private let voiceLimitNoticeKey = "voice_limit_notice_month"
+    private let plusVoiceWarningKey = "plus_voice_warning_month"
+    private let noAnswerOfferCountKey = "no_answer_offer_heard_count"
+    private let homeTilesTouchedKey = "home_tiles_touched_257"
+    /// Decided once, at the first load with no saved settings: does this
+    /// player start with voice on? Fresh install yes; an install that already
+    /// ran 1.4 (marker above present) keeps the voice-off it started with.
+    private let firstLaunchVoiceOnKey = "first_launch_voice_on_2026_12_20"
 
-    init(userDefaults: UserDefaults = .standard) {
+    /// How many library question ids the history keeps (#200, founder
+    /// 2026-10-12). Only an exclusion list: older ids may come back, which is
+    /// fine, while a full list must never stop a quiz from starting.
+    static let historyWindow = 5000
+
+    /// The phone's language among the app's own (en/sk/cs): what a first
+    /// launch starts the quiz in.
+    private let phoneLanguage: String?
+
+    init(userDefaults: UserDefaults = .standard, phoneLanguage: String? = Bundle.main.preferredLocalizations.first) {
         self.userDefaults = userDefaults
+        self.phoneLanguage = phoneLanguage
     }
 
     // MARK: - Device Identity
@@ -183,11 +250,20 @@ final class PersistenceStore: PersistenceStoreProtocol {
         // mute would be wiped as "legacy" on the next launch.
         let legacyMutePending = !userDefaults.bool(forKey: legacyMuteClearedKey)
         userDefaults.set(true, forKey: legacyMuteClearedKey)
+        // #216: spent on the first load like the #173 marker, for the same reason.
+        let difficultyMovePending = !userDefaults.bool(forKey: difficultyDefaultMovedKey)
+        userDefaults.set(true, forKey: difficultyDefaultMovedKey)
 
         // Try to load saved settings
         guard let data = userDefaults.data(forKey: settingsKey) else {
             Logger.persistence.debug("📦 PersistenceStore: No saved settings found, using default")
-            return QuizSettings.default
+            if userDefaults.object(forKey: firstLaunchVoiceOnKey) == nil {
+                userDefaults.set(userDefaults.object(forKey: languageFollowsPhoneKey) == nil, forKey: firstLaunchVoiceOnKey)
+            }
+            if userDefaults.object(forKey: languageFollowsPhoneKey) == nil {
+                userDefaults.set(true, forKey: languageFollowsPhoneKey)
+            }
+            return QuizSettings.firstLaunch(phoneLanguage: phoneLanguage, voiceOn: userDefaults.bool(forKey: firstLaunchVoiceOnKey))
         }
 
         do {
@@ -196,21 +272,46 @@ final class PersistenceStore: PersistenceStoreProtocol {
 
             Logger.persistence.debug("📦 PersistenceStore: Loaded settings: \(String(describing: settings), privacy: .public)")
 
-            return legacyMutePending ? clearingLegacyMute(settings) : settings
+            let cleaned = legacyMutePending ? clearingLegacyMute(settings) : settings
+            return difficultyMovePending ? movingOffOldDefaultDifficulty(cleaned) : cleaned
         } catch {
             Logger.persistence.error("❌ PersistenceStore: Failed to decode settings: \(error, privacy: .public), using default")
             return QuizSettings.default
         }
     }
 
+    var unchosenPhoneLanguage: String? {
+        userDefaults.bool(forKey: languageFollowsPhoneKey) ? phoneLanguage : nil
+    }
+
+    func markLanguageChosen() {
+        userDefaults.set(false, forKey: languageFollowsPhoneKey)
+    }
+
+    /// #216 (founder 2026-10-30): the default moved from Medium to Random. A
+    /// saved Medium is almost always the old default written back by the
+    /// auto-persist sink, and nothing on disk tells it apart from a deliberate
+    /// pick, so it moves to the new default exactly once.
+    private func movingOffOldDefaultDifficulty(_ settings: QuizSettings) -> QuizSettings {
+        guard settings.difficulty == "medium" else { return settings }
+        var moved = settings
+        moved.difficulty = Config.defaultDifficulty
+        // Written back like the #173 mute cleanup: the marker is spent on this
+        // read, and launch reads settings twice (AppState for the speech
+        // recognizer's language, then the quiz view model).
+        saveSettings(moved)
+        return moved
+    }
+
     /// One-time cleanup of a persisted mute that was never a preference (#173).
     /// Until this build the in-quiz mute button and the Settings "Sound" toggle
     /// wrote the SAME persisted flag, so a mute tapped mid-drive survived the
     /// app and silenced the first question of the next quiz (the founder's TF
-    /// screenshot). The button is quiz-scoped now, but the polluted value is
-    /// already on disk and nothing can tell it apart from a deliberate Settings
-    /// choice — so it is dropped exactly once, and everything written from here
-    /// on really is a preference.
+    /// screenshot). The polluted value was already on disk and nothing could
+    /// tell it apart from a deliberate Settings choice, so it is dropped exactly
+    /// once, on the first load of a #173 build. #208 (founder 2026-10-16) makes
+    /// the button write the persisted preference again on purpose: the marker
+    /// is spent by then, so this never wipes such a mute.
     private func clearingLegacyMute(_ settings: QuizSettings) -> QuizSettings {
         guard settings.isMuted else { return settings }
 
@@ -227,47 +328,20 @@ final class PersistenceStore: PersistenceStoreProtocol {
         userDefaults.stringArray(forKey: historyKey) ?? []
     }
 
-    var isAtCapacity: Bool {
-        return askedQuestionIds.count >= maxCapacity
-    }
-
-    func addQuestionId(_ id: String) throws {
+    func addQuestionId(_ id: String) {
         var history = askedQuestionIds
-
-        // Skip if already in history (deduplication)
-        guard !history.contains(id) else {
-            Logger.persistence.debug("📦 PersistenceStore: Question \(id, privacy: .public) already in history, skipping")
-            return
-        }
-
-        // Check capacity before adding
-        if history.count >= maxCapacity {
-            Logger.persistence.warning("❌ PersistenceStore: Capacity reached (\(self.maxCapacity, privacy: .public) questions)")
-            throw QuestionHistoryError.capacityReached
+        if let index = history.firstIndex(of: id) {
+            guard index != history.count - 1 else { return }
+            history.remove(at: index)
         }
 
         history.append(id)
-        userDefaults.set(history, forKey: historyKey)
-
-        Logger.persistence.debug("📦 PersistenceStore: Saved question \(id, privacy: .public) (total: \(history.count, privacy: .public)/\(self.maxCapacity, privacy: .public))")
-    }
-
-    func addQuestionIds(_ ids: [String]) throws {
-        var history = askedQuestionIds
-
-        // Filter out duplicates
-        let newIds = ids.filter { !history.contains($0) }
-
-        // Check capacity before adding
-        if history.count + newIds.count > maxCapacity {
-            Logger.persistence.warning("❌ PersistenceStore: Adding \(newIds.count, privacy: .public) questions would exceed capacity")
-            throw QuestionHistoryError.capacityReached
+        if history.count > Self.historyWindow {
+            history.removeFirst(history.count - Self.historyWindow)
         }
-
-        history.append(contentsOf: newIds)
         userDefaults.set(history, forKey: historyKey)
 
-        Logger.persistence.debug("📦 PersistenceStore: Saved \(newIds.count, privacy: .public) questions (total: \(history.count, privacy: .public)/\(self.maxCapacity, privacy: .public))")
+        Logger.persistence.debug("📦 PersistenceStore: Saved question \(id, privacy: .public) (total: \(history.count, privacy: .public))")
     }
 
     func clearHistory() {
@@ -280,6 +354,64 @@ final class PersistenceStore: PersistenceStoreProtocol {
         let history = askedQuestionIds
         Logger.persistence.debug("📦 PersistenceStore: Retrieved \(history.count, privacy: .public) excluded question IDs")
         return history
+    }
+
+    // MARK: - Extra categories (#242)
+
+    /// The last list the server answered: names for a saved pick before the
+    /// next fetch arrives.
+    func loadExtraCategories() -> [ExtraCategory] {
+        guard let data = userDefaults.data(forKey: extraCategoriesKey),
+              let categories = try? JSONDecoder().decode([ExtraCategory].self, from: data)
+        else { return [] }
+        return categories
+    }
+
+    func saveExtraCategories(_ categories: [ExtraCategory]) {
+        guard let data = try? JSONEncoder().encode(categories) else { return }
+        userDefaults.set(data, forKey: extraCategoriesKey)
+    }
+
+    // MARK: - Family mode (#236)
+
+    func loadFamilySettings() -> FamilySettings {
+        guard let data = userDefaults.data(forKey: familySettingsKey),
+              let settings = try? JSONDecoder().decode(FamilySettings.self, from: data)
+        else { return FamilySettings() }
+        return settings
+    }
+
+    func saveFamilySettings(_ settings: FamilySettings) {
+        guard let data = try? JSONEncoder().encode(settings) else { return }
+        userDefaults.set(data, forKey: familySettingsKey)
+    }
+
+    // MARK: - Pack progress (#200)
+
+    /// Every pack's played ids, keyed by pack id.
+    private var packProgress: [String: [String]] {
+        userDefaults.dictionary(forKey: packProgressKey) as? [String: [String]] ?? [:]
+    }
+
+    func playedPackQuestionIds(packId: String) -> [String] {
+        packProgress[packId] ?? []
+    }
+
+    func markPackQuestionPlayed(_ questionId: String, packId: String) {
+        var progress = packProgress
+        var played = progress[packId] ?? []
+        guard !played.contains(questionId) else { return }
+        played.append(questionId)
+        progress[packId] = played
+        userDefaults.set(progress, forKey: packProgressKey)
+    }
+
+    func clearPackProgress(packId: String) {
+        var progress = packProgress
+        progress[packId] = nil
+        userDefaults.set(progress, forKey: packProgressKey)
+
+        Logger.persistence.info("📦 PersistenceStore: Cleared progress of pack \(packId, privacy: .public)")
     }
 
     // MARK: - Quiz Stats
@@ -314,5 +446,40 @@ final class PersistenceStore: PersistenceStoreProtocol {
     func incrementSignInPromptShownCount() {
         userDefaults.set(signInPromptShownCount + 1, forKey: signInPromptCountKey)
     }
-}
 
+    // MARK: - Voice allowance notice
+
+    var voiceLimitNoticeMonth: String? {
+        userDefaults.string(forKey: voiceLimitNoticeKey)
+    }
+
+    func setVoiceLimitNoticeMonth(_ resetsAt: String) {
+        userDefaults.set(resetsAt, forKey: voiceLimitNoticeKey)
+    }
+
+    var plusVoiceWarningMonth: String? {
+        userDefaults.string(forKey: plusVoiceWarningKey)
+    }
+
+    func setPlusVoiceWarningMonth(_ resetsAt: String) {
+        userDefaults.set(resetsAt, forKey: plusVoiceWarningKey)
+    }
+
+    // MARK: - No-answer offer (#243.4)
+
+    var noAnswerOfferHeardCount: Int {
+        userDefaults.integer(forKey: noAnswerOfferCountKey)
+    }
+
+    func incrementNoAnswerOfferHeardCount() {
+        userDefaults.set(noAnswerOfferHeardCount + 1, forKey: noAnswerOfferCountKey)
+    }
+
+    // MARK: - Home tiles (#257.3)
+
+    var homeTilesTouched: Bool { userDefaults.bool(forKey: homeTilesTouchedKey) }
+
+    func markHomeTilesTouched() {
+        userDefaults.set(true, forKey: homeTilesTouchedKey)
+    }
+}

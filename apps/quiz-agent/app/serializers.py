@@ -65,8 +65,8 @@ def question_to_dict(question: Question) -> Dict[str, Any]:
 def _with_option_labels(question_dict: Dict[str, Any]) -> Dict[str, Any]:
     """Stamp ``option_labels`` for the options this dict actually serves (#185 G).
 
-    Recomputed whenever the options change (translation), because the label
-    scheme depends on the option text: numbers → letters.
+    Recomputed whenever the options change (translation), because how the voice
+    reads the labels depends on the option text (numbers → ordinal words).
     """
     options = question_dict.get("possible_answers")
     if options:

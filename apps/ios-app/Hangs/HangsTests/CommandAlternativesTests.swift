@@ -28,26 +28,19 @@ private func makeCommandVM() -> QuizViewModel {
         audioService: MockAudioService(),
         persistenceStore: MockPersistenceStore(),
         silenceDetectionService: MockSilenceDetectionService(),
-        sttService: nil,
         clock: .continuous
     )
     vm.currentSession = Fixtures.makeActiveSession()
     vm.currentQuestion = Fixtures.makeQuestion()
-    vm.quizState = .showingResult(
-        question: Fixtures.makeQuestion(),
-        evaluation: Evaluation(
-            userAnswer: "x", result: .correct, points: 1.0,
-            correctAnswer: "x", questionId: "q_001", explanation: nil
-        )
-    )
+    vm.quizState = .askingQuestion
     return vm
 }
 
 @Suite("Command n-best alternatives (#184)")
 struct CommandAlternativesTests {
 
-    /// WHY: this is the whole point of n-best. The founder said "next"; the
-    /// engine ranked a wrong word first and "next" second. Before #184 that
+    /// WHY: this is the whole point of n-best. The founder said "answer"; the
+    /// engine ranked a wrong word first and "answer" second. Before #184 that
     /// utterance did nothing at all.
     @Test("A final whose primary text matches nothing fires from an alternative")
     func alternativeFiresOnFinal() async {
@@ -58,10 +51,10 @@ struct CommandAlternativesTests {
             coordinator.onCommandRecognized = { recognized.append($0) }
 
             await coordinator.handleCommandTranscript(
-                CommandTranscript(text: "hello there", isFinal: true, alternatives: ["whatever", "next"])
+                CommandTranscript(text: "hello there", isFinal: true, alternatives: ["whatever", "answer"])
             )
 
-            #expect(recognized == [.next], "the n-best list is what carries the real command")
+            #expect(recognized == [.answer], "the n-best list is what carries the real command")
         }
     }
 
@@ -78,7 +71,7 @@ struct CommandAlternativesTests {
             coordinator.onCommandRecognized = { recognized.append($0) }
 
             await coordinator.handleCommandTranscript(
-                CommandTranscript(text: "hello there", isFinal: false, alternatives: ["next"])
+                CommandTranscript(text: "hello there", isFinal: false, alternatives: ["answer"])
             )
 
             #expect(recognized.isEmpty, "got \(recognized)")
@@ -97,16 +90,16 @@ struct CommandAlternativesTests {
             coordinator.onCommandRecognized = { recognized.append($0) }
 
             await coordinator.handleCommandTranscript(
-                CommandTranscript(text: "next", isFinal: true, alternatives: ["ok"])
+                CommandTranscript(text: "answer", isFinal: true, alternatives: ["repeat"])
             )
 
-            #expect(recognized == [.next])
+            #expect(recognized == [.answer])
         }
     }
 
     /// WHY: screen scoping is the confusion mitigation for a tiny vocabulary,
-    /// and an alternative must not be a way around it — "start" is inert on the
-    /// result screen whether it arrives first or fifth in the n-best list.
+    /// and an alternative must not be a way around it — "again" is inert on the
+    /// question screen whether it arrives first or fifth in the n-best list.
     @Test("An alternative inert on the current screen fires nothing")
     func alternativeStillScreenScoped() async {
         await withMainSerialExecutor {
@@ -116,7 +109,7 @@ struct CommandAlternativesTests {
             coordinator.onCommandRecognized = { recognized.append($0) }
 
             await coordinator.handleCommandTranscript(
-                CommandTranscript(text: "hello there", isFinal: true, alternatives: ["start"])
+                CommandTranscript(text: "hello there", isFinal: true, alternatives: ["again"])
             )
 
             #expect(recognized.isEmpty, "got \(recognized)")

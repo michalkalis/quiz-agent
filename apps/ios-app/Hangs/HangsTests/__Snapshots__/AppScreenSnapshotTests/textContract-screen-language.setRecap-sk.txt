@@ -1,0 +1,28 @@
+# texts
+Geography
+0
+z 10
+Správne 1 · Nesprávne 1 · Preskočené 1
+Najťažšia uhádnutá: Paris
+Otázky
+Prehraj súhrn
+What is the capital of France?
+Paris
+Which river flows through Budapest?
+Danube
+How many strings does a standard violin have?
+Four
+Ďalší kvíz
+Úvod
+# identifiers
+recap.close
+recap.hero
+completion.breakdown
+recap.highlight
+recap.cards
+recap.playSummary
+recap.row.1
+recap.row.2
+recap.row.3
+recap.playAgain
+recap.home

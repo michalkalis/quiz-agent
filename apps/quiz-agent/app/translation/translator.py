@@ -9,6 +9,7 @@ import os
 from typing import Any, Dict, Optional
 
 import sentry_sdk
+from quiz_shared.llm import anthropic_route
 from quiz_shared.llm import factory as llm_factory
 
 from app.translation.duplication import find_duplicated_word
@@ -29,6 +30,7 @@ LANGUAGE_NAMES = {
     "pl": "Polish",
     "hu": "Hungarian",
     "ro": "Romanian",
+    "uk": "Ukrainian",
 }
 
 
@@ -54,44 +56,77 @@ TRANSLATION_PROMPT_VERSION = "3"
 TRANSLATION_MAX_ATTEMPTS = 3
 
 
+def _strip_code_fence(text: str) -> str:
+    """``{...}`` from a reply wrapped in a Markdown ```json fence (else unchanged)."""
+    stripped = text.strip()
+    if stripped.startswith("```") and stripped.endswith("```"):
+        stripped = stripped[3:-3]
+        if stripped.lower().startswith("json"):
+            stripped = stripped[4:]
+    return stripped.strip()
+
+
 class TranslationService:
     """Service for translating quiz content to different languages.
 
     Translation quality IS the product in non-English sessions (every question
     the player hears is this service's output), and each translation is made
     once and cached durably — so a frontier model is the right cost/quality
-    trade (2026-07-30 review). Default claude-opus-5 requires
-    LLM_GATEWAY=openrouter; in direct mode the call fails and the serving path
-    falls back to English (#132 pattern), so override TRANSLATION_MODEL to an
-    OpenAI model for direct-mode setups.
+    trade (2026-07-30 review). The Claude default goes to the Anthropic API
+    when ANTHROPIC_API_KEY is set (#196); without it, it needs
+    LLM_GATEWAY=openrouter — in plain direct mode the call fails and the
+    serving path falls back to English (#132 pattern).
     """
 
-    def __init__(self, model: str | None = None, store_url: str | None = None):
+    def __init__(
+        self,
+        model: str | None = None,
+        store_url: str | None = None,
+        store=None,
+    ):
         """Initialize translation service.
 
         Args:
             model: direct-provider model id; defaults to TRANSLATION_MODEL env
-                var, then claude-opus-5
-            store_url: SQLAlchemy URL for the durable translation store; defaults to
-                TRANSLATION_CACHE_URL env var, then sqlite under ./data (→ /data in prod)
+                var, then claude-opus-5-5
+            store_url: SQLite URL for the durable translation store when no
+                ``store`` is given (dev/tests); defaults to TRANSLATION_CACHE_URL,
+                then sqlite under ./data
+            store: a durable store with async ``get``/``put`` — production passes
+                the shared Postgres one (#207.20)
         """
-        self.client = llm_factory.openai_client(async_=True)
-        self.model = llm_factory.resolve_model(
-            model or os.getenv("TRANSLATION_MODEL", "claude-opus-5")
-        )
+        model_id = model or os.getenv("TRANSLATION_MODEL", "claude-opus-5-5")
+        # #196: a Claude TRANSLATION_MODEL goes straight to the Anthropic API
+        # (Max credit) when ANTHROPIC_API_KEY is set; otherwise the
+        # OpenAI-compatible gateway route, exactly as before.
+        self._anthropic = None
+        if anthropic_route.routes_to_anthropic(model_id):
+            # Same hot-path bound as openai_client()'s DEFAULT_TIMEOUT (#139).
+            self._anthropic = llm_factory.anthropic_client(
+                timeout=llm_factory.DEFAULT_TIMEOUT.read
+            )
+            self.client = None
+            self.model = anthropic_route.anthropic_model_id(model_id)
+            anthropic_route.log_route(model_id, f"anthropic:{self.model}")
+        else:
+            self.client = llm_factory.openai_client(async_=True)
+            self.model = llm_factory.resolve_model(model_id)
         # Process-lifetime cache of validated translations, keyed (kind, text, target_language).
         # TranslationService is a process-wide singleton, so this survives every request/session.
         self._cache: dict[tuple[str, str, str], str] = {}
-        # Durable store: warm-load current-version rows into the dict at startup, write
-        # through on each validated success. Fail-soft is mandatory — this __init__ runs
-        # inside main.py's re-raising services block, so a bad /data/translations.db must
-        # degrade to an empty in-memory cache, never crash-loop the app (#69 Decision #1).
+        # Durable store: read through on an in-memory miss (#207.20: shared by
+        # every machine, so a row another machine wrote is reused, not re-paid),
+        # write through on each validated success. Fail-soft is mandatory — this
+        # __init__ runs inside main.py's re-raising services block, so a bad store
+        # must degrade to the in-memory cache, never crash-loop the app (#69).
+        if store is not None:
+            self._store = store
+            return
         store_url = store_url or os.getenv(
             "TRANSLATION_CACHE_URL", "sqlite:///./data/translations.db"
         )
         try:
-            self._store: TranslationStore | None = TranslationStore(store_url)
-            self._cache = self._store.load_version(TRANSLATION_PROMPT_VERSION)
+            self._store = TranslationStore(store_url)
         except Exception as e:
             logger.warning(
                 "Translation store unavailable (%s), degrading to in-memory cache: %s",
@@ -99,9 +134,57 @@ class TranslationService:
                 e,
             )
             self._store = None
-            self._cache = {}
 
-    def _maybe_store(self, key: tuple[str, str, str], value: str) -> None:
+    async def _complete(
+        self, system: str, user: str, *, max_tokens: int, json_mode: bool = False
+    ) -> str:
+        """One translation completion -> reply text, on the route __init__ chose.
+
+        No temperature on either route: Claude 5-class rejects sampling params
+        (400). ``json_mode`` asks the OpenAI-compatible route for a JSON object;
+        the Anthropic API has no such switch (the system prompt already demands
+        JSON only), so there a stray Markdown code fence is stripped instead.
+        """
+        if self._anthropic is not None:
+            response = await self._anthropic.messages.create(
+                model=self.model,
+                system=system,
+                messages=[{"role": "user", "content": user}],
+                max_tokens=max_tokens,
+            )
+            text = anthropic_route.message_text(response.content)
+            return _strip_code_fence(text) if json_mode else text
+
+        extra: dict[str, Any] = (
+            {"response_format": {"type": "json_object"}} if json_mode else {}
+        )
+        response = await self.client.chat.completions.create(
+            model=self.model,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            max_tokens=max_tokens,
+            **extra,
+        )
+        return response.choices[0].message.content
+
+    async def _cached(self, key: tuple[str, str, str]) -> str | None:
+        """In-memory hit, else the durable store (fail-soft: an error is a miss)."""
+        value = self._cache.get(key)
+        if value is not None or self._store is None:
+            return value
+        kind, text, lang = key
+        try:
+            value = await self._store.get(kind, text, lang, TRANSLATION_PROMPT_VERSION)
+        except Exception as e:
+            logger.warning("Durable translation read failed (treated as miss): %s", e)
+            return None
+        if value is not None and len(self._cache) < CACHE_MAX_ENTRIES:
+            self._cache[key] = value
+        return value
+
+    async def _maybe_store(self, key: tuple[str, str, str], value: str) -> None:
         """Cache a validated translation, bounded by CACHE_MAX_ENTRIES.
 
         Reads the module-global cap at call-time (so a test can monkeypatch it). Once full,
@@ -118,7 +201,9 @@ class TranslationService:
         if self._store is not None:
             kind, text, lang = key
             try:
-                self._store.upsert(kind, text, lang, TRANSLATION_PROMPT_VERSION, value)
+                await self._store.put(
+                    kind, text, lang, TRANSLATION_PROMPT_VERSION, value
+                )
             except Exception as e:
                 logger.warning(
                     "Durable translation write failed (kept in-memory): %s", e
@@ -202,7 +287,7 @@ class TranslationService:
             return question
 
         cache_key = ("question", question, target_language)
-        cached = self._cache.get(cache_key)
+        cached = await self._cached(cache_key)
         if cached is not None:
             return cached
 
@@ -214,24 +299,14 @@ class TranslationService:
         last_failure: dict[str, object] = {}
         for attempt in range(TRANSLATION_MAX_ATTEMPTS):
             try:
-                response = await self.client.chat.completions.create(
-                    model=self.model,
-                    messages=[
-                        {
-                            "role": "system",
-                            "content": f"You are a professional translator. Translate quiz questions to {target_lang_name}. Preserve the meaning and difficulty. Titles of works (films, series, songs, albums, books, games) get their official {target_lang_name} release title ONLY if you are certain of it; when unsure, keep the original title verbatim — never invent or calque a translated title. Return ONLY the translated question, nothing else. The output must be a complete question sentence. Do NOT answer the question, only translate it.",
-                        },
-                        {
-                            "role": "user",
-                            "content": f"Translate this quiz question to {target_lang_name}:\n\n{question}",
-                        },
-                    ],
-                    # No temperature: claude-opus-5 rejects sampling params (400).
+                raw = await self._complete(
+                    f"You are a professional translator. Translate quiz questions to {target_lang_name}. Preserve the meaning and difficulty. Titles of works (films, series, songs, albums, books, games) get their official {target_lang_name} release title ONLY if you are certain of it; when unsure, keep the original title verbatim — never invent or calque a translated title. Return ONLY the translated question, nothing else. The output must be a complete question sentence. Do NOT answer the question, only translate it.",
+                    f"Translate this quiz question to {target_lang_name}:\n\n{question}",
                     # max_tokens covers thinking + output on reasoning models.
                     max_tokens=1500,
                 )
 
-                translated = response.choices[0].message.content.strip()
+                translated = raw.strip()
 
                 # Remove quotes if LLM added them
                 if translated.startswith('"') and translated.endswith('"'):
@@ -253,7 +328,7 @@ class TranslationService:
                         "translated_len": len(translated),
                     }
                     continue
-                self._maybe_store(cache_key, validated)
+                await self._maybe_store(cache_key, validated)
                 return validated
 
             except Exception as e:
@@ -397,7 +472,7 @@ class TranslationService:
             json.dumps(payload, sort_keys=True, ensure_ascii=False),
             target_language,
         )
-        cached = self._cache.get(cache_key)
+        cached = await self._cached(cache_key)
         if cached is not None:
             try:
                 return json.loads(cached)
@@ -429,21 +504,13 @@ class TranslationService:
         last_failure: dict[str, object] = {}
         for attempt in range(TRANSLATION_MAX_ATTEMPTS):
             try:
-                response = await self.client.chat.completions.create(
-                    model=self.model,
-                    messages=[
-                        {"role": "system", "content": system_prompt},
-                        {
-                            "role": "user",
-                            "content": json.dumps(payload, ensure_ascii=False),
-                        },
-                    ],
-                    # No temperature: claude-opus-5 rejects sampling params (400).
+                raw = await self._complete(
+                    system_prompt,
+                    json.dumps(payload, ensure_ascii=False),
                     # max_tokens covers thinking + output on reasoning models.
                     max_tokens=2500,
-                    response_format={"type": "json_object"},
+                    json_mode=True,
                 )
-                raw = response.choices[0].message.content
                 try:
                     parsed = json.loads(raw)
                 except (TypeError, json.JSONDecodeError):
@@ -459,7 +526,9 @@ class TranslationService:
                     last_failure = {"kind": "validation_reject"}
                     continue
 
-                self._maybe_store(cache_key, json.dumps(validated, ensure_ascii=False))
+                await self._maybe_store(
+                    cache_key, json.dumps(validated, ensure_ascii=False)
+                )
                 return validated
 
             except Exception as e:
@@ -514,7 +583,7 @@ class TranslationService:
             return feedback
 
         cache_key = ("feedback", feedback, target_language)
-        cached = self._cache.get(cache_key)
+        cached = await self._cached(cache_key)
         if cached is not None:
             return cached
 
@@ -530,24 +599,14 @@ class TranslationService:
         last_failure: dict[str, object] = {}
         for attempt in range(TRANSLATION_MAX_ATTEMPTS):
             try:
-                response = await self.client.chat.completions.create(
-                    model=self.model,
-                    messages=[
-                        {
-                            "role": "system",
-                            "content": f"You are a professional translator. Translate short feedback messages to {target_lang_name}. Return ONLY the translation, nothing else. Do NOT answer, explain or expand the text, only translate it.",
-                        },
-                        {
-                            "role": "user",
-                            "content": f"Translate to {target_lang_name}: {feedback}",
-                        },
-                    ],
-                    # No temperature: claude-opus-5 rejects sampling params (400).
+                raw = await self._complete(
+                    f"You are a professional translator. Translate short feedback messages to {target_lang_name}. Return ONLY the translation, nothing else. Do NOT answer, explain or expand the text, only translate it.",
+                    f"Translate to {target_lang_name}: {feedback}",
                     # max_tokens covers thinking + output on reasoning models.
                     max_tokens=500,
                 )
 
-                translated = response.choices[0].message.content.strip()
+                translated = raw.strip()
 
                 # Remove quotes if added
                 if translated.startswith('"') and translated.endswith('"'):
@@ -570,7 +629,7 @@ class TranslationService:
                     }
                     continue
 
-                self._maybe_store(cache_key, validated)
+                await self._maybe_store(cache_key, validated)
                 return validated
 
             except Exception as e:

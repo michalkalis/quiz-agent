@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trubbo: game invite</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Play a quiz together with friends in Trubbo, even from another city.">
+<!-- Link preview in chat apps (#240.9). Crawlers skip the script, so it is one static preview for every link and language. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trubbo">
+<meta property="og:title" content="You're invited to a game">
+<meta property="og:description" content="Play a quiz together with friends in Trubbo, even from another city.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:image" content="https://trubbo.app/og-join.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Players around a game, one seat still free">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-itunes-app" content="app-id=6762482437">
+<link rel="preload" href="/calistoga-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+{{gen.link_css}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="brand" href="/" aria-label="Trubbo">trubbo</a>
+<div class="deck" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"><img src="/mascot.svg" alt=""></i></div>
+<main>
+  <!-- Opened only without Trubbo installed: with the app, iOS opens the invite in it (universal link, #212).
+       Also served at /beta/join (Trubbo Beta invites, #234). The button copies this page's link before
+       the App Store, so the invite is still at hand after the install. -->
+  <section lang="en">
+    <h1>You're invited to a game</h1>
+    <p>Play a quiz together with friends in Trubbo, even from another city.</p>
+    <a class="get" href="https://apps.apple.com/app/id6762482437">Get Trubbo on the App Store</a>
+    <p class="hint">After installing, tap the link again.</p>
+  </section>
+  <section lang="sk">
+    <h1>Pozvánka do hry</h1>
+    <p>Zahraj si kvíz spolu s kamarátmi v Trubbe, aj keď si v inom meste.</p>
+    <a class="get" href="https://apps.apple.com/sk/app/trubbo/id6762482437">Stiahni z App Store</a>
+    <p class="hint">Po inštalácii ťukni na odkaz ešte raz.</p>
+  </section>
+  <section lang="cs">
+    <h1>Pozvánka do hry</h1>
+    <p>Zahraj si kvíz společně s kamarády v Trubbu, i když jsi v jiném městě.</p>
+    <a class="get" href="https://apps.apple.com/cz/app/trubbo/id6762482437">Stáhni z App Store</a>
+    <p class="hint">Po instalaci klepni na odkaz ještě jednou.</p>
+  </section>
+</main>
+</div>
+<script>
+{{gen.link_page_js}}
+trubboLinkPage("t");
+</script>
+</body>
+</html>

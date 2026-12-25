@@ -2,16 +2,16 @@
 //  HangsButton.swift
 //  Hangs
 //
-//  Primary / secondary / ghost buttons matching the Pencil redesign.
-//  Primary = pink pill with soft shadow; Secondary = white w/ subtle border;
-//  Ghost = inline text link.
+//  Primary / secondary / ghost buttons.
+//  #194 B2: Primary = ink capsule (the one solid action per screen);
+//  Secondary = Liquid Glass capsule; Ghost = inline text link.
 //
 
 import SwiftUI
 
-/// Primary CTA — pink filled pill. Label + optional leading / trailing SF symbol.
-/// #108B: optional Waze-like countdown — bright pink = remaining time draining
-/// right→left over a darker base, plus a mono "Ns" chip (pen annotation `sYSN7`).
+/// Primary CTA — ink filled capsule. Label + optional leading / trailing SF symbol.
+/// #108B: optional Waze-like countdown — a lighter layer = remaining time
+/// draining right→left over the action fill, plus an "Ns" chip.
 ///
 /// #188 G9 (D10): a title never ends in "…". At the default text size it stays
 /// one line and scales down; once the reader has asked for larger text it may
@@ -38,11 +38,25 @@ struct HangsPrimaryButton: View {
     var showsSpinner: Bool = false
     var loadingStyle: LoadingStyle = .spinnerAndTitle
     /// Minimum height; a two-line title at large text grows past it.
-    var height: CGFloat = 64
+    var height: CGFloat = 56
     /// Seconds left on an active countdown; nil = plain button.
     var countdownSecondsRemaining: Int? = nil
     /// Full countdown duration the fill fraction is computed against.
     var countdownTotal: Int = 0
+    /// #251: `false` while the countdown is held (the app is still speaking):
+    /// the fill stays, the "Ns" chip waits until the seconds really run.
+    var showsCountdownSeconds: Bool = true
+    /// #198: a fill other than the ink action, under white text — only the
+    /// question screen's Stop (`Colors.listenStrong`, canvas Bg-Question).
+    var tint: Color? = nil
+    /// #208.6: one line at every text size (scaled down further), for a
+    /// button sharing its row with another, where a wrapped title broke the
+    /// word ("Po-tvr-ď").
+    var singleLineTitle: Bool = false
+    /// #224: `false` = hug the content and centre, with `contentInset` on each
+    /// side, for a main action that should not out-span the screen.
+    var fillsWidth: Bool = true
+    var contentInset: CGFloat = Theme.Hangs.Spacing.md
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -51,9 +65,8 @@ struct HangsPrimaryButton: View {
     /// `.disabled(isLoading)` below never turns a loading button grey.
     @Environment(\.isEnabled) private var isEnabled
 
-    /// #188 G14 (M9): a disabled button used to be the pink capsule at half
-    /// opacity — white on pale pink, near invisible in light mode. Now it is a
-    /// neutral fill with muted text, readable in both modes, no CTA shadow.
+    /// #188 G14 (M9): a disabled button is a neutral fill with muted text,
+    /// readable in both modes, no CTA shadow — never the action fill faded.
     private var looksDisabled: Bool { !isEnabled && !isLoading }
 
     private var isCountingDown: Bool {
@@ -63,8 +76,11 @@ struct HangsPrimaryButton: View {
     private static let noShadow = Theme.Hangs.ShadowSpec(color: .clear, radius: 0, y: 0)
 
     private var fill: Color {
-        if looksDisabled { return Theme.Hangs.Colors.mutedBorder }
-        return isCountingDown ? Theme.Hangs.Colors.pinkDeep : Theme.Hangs.Colors.pink
+        looksDisabled ? Theme.Hangs.Colors.mutedBorder : tint ?? Theme.Hangs.Colors.action
+    }
+
+    private var label: Color {
+        tint == nil ? Theme.Hangs.Colors.textOnAction : Theme.Hangs.Colors.textOnAccent
     }
 
     private var countdownFraction: CGFloat {
@@ -77,10 +93,10 @@ struct HangsPrimaryButton: View {
         Button(action: action) {
             HStack(spacing: 10) {
                 if isLoading {
-                    ProgressView().tint(Theme.Hangs.Colors.textOnAccent)
+                    ProgressView().tint(label)
                 } else {
                     if showsSpinner {
-                        ProgressView().tint(Theme.Hangs.Colors.textOnAccent)
+                        ProgressView().tint(label)
                     }
                     if let icon {
                         Image(systemName: icon)
@@ -93,20 +109,20 @@ struct HangsPrimaryButton: View {
                         // Localized titles ("Nahrávať") outgrow the EN layout:
                         // scale down first, and at large text wrap rather than
                         // ever cut the word (D10).
-                        .hangsButtonTitle(dynamicTypeSize)
+                        .hangsButtonTitle(dynamicTypeSize, singleLine: singleLineTitle)
                 }
                 if let trailingIcon {
                     Image(systemName: trailingIcon)
                         .font(.system(size: 15, weight: .semibold))
                 }
-                if isCountingDown, let remaining = countdownSecondsRemaining {
+                if isCountingDown, showsCountdownSeconds, let remaining = countdownSecondsRemaining {
                     Text(verbatim: "\(remaining)s")
                         .font(.hangsMono(12, weight: .medium))
                         .padding(.vertical, 3)
                         .padding(.horizontal, Theme.Hangs.Spacing.xs)
                         .background(
                             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                .fill(Color.black.opacity(0.22))
+                                .fill(label.opacity(0.18))
                         )
                         // #171 Track C3 safety: in a narrow row the title must
                         // shrink (it already has minimumScaleFactor) and the
@@ -117,17 +133,20 @@ struct HangsPrimaryButton: View {
                         .accessibilityHidden(true)
                 }
             }
-            .foregroundColor(looksDisabled ? Theme.Hangs.Colors.muted : Theme.Hangs.Colors.textOnAccent)
-            .padding(.horizontal, Theme.Hangs.Spacing.md)
+            .foregroundColor(looksDisabled ? Theme.Hangs.Colors.muted : label)
+            .padding(.horizontal, contentInset)
             .padding(.vertical, Theme.Hangs.Spacing.xs)
-            .frame(maxWidth: .infinity, minHeight: height)
+            .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: height)
             .background(
                 ZStack(alignment: .leading) {
+                    // Lift on the capsule only, never on the title (#194 B2).
+                    // A grey capsule with the lift would still read as the CTA.
                     Capsule().fill(fill)
+                        .hangsShadow(looksDisabled ? Self.noShadow : Theme.Hangs.Shadow.cta)
                     if isCountingDown {
                         GeometryReader { geo in
                             Rectangle()
-                                .fill(Theme.Hangs.Colors.pink)
+                                .fill(Theme.Hangs.Colors.textOnAction.opacity(0.16))
                                 .frame(width: geo.size.width * countdownFraction)
                         }
                         .clipShape(Capsule())
@@ -135,8 +154,6 @@ struct HangsPrimaryButton: View {
                     }
                 }
             )
-            // A grey capsule casting a pink glow would still read as the CTA.
-            .hangsShadow(looksDisabled ? Self.noShadow : Theme.Hangs.Shadow.cta)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(isLoading ? Text("Loading", comment: "Accessibility label for a button while in its loading state") : Text(title))
@@ -144,13 +161,16 @@ struct HangsPrimaryButton: View {
     }
 }
 
-/// Secondary CTA — card-surface pill with hairline border and ink text + optional icon.
+/// Secondary CTA — Liquid Glass capsule with ink text + optional icon (#194 B2:
+/// glass is the control layer; content stays on opaque cards).
 /// Same title rule as the primary (D10): one scaled line, two at large text.
 struct HangsSecondaryButton: View {
     let title: LocalizedStringKey
     var icon: String? = nil
     /// Minimum height; a two-line title at large text grows past it.
-    var height: CGFloat = 52
+    var height: CGFloat = 56
+    /// #208.6: see `HangsPrimaryButton.singleLineTitle`.
+    var singleLineTitle: Bool = false
     let action: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -165,18 +185,13 @@ struct HangsSecondaryButton: View {
                 }
                 Text(title)
                     .font(.hangsBody(16, weight: .semibold))
-                    .hangsButtonTitle(dynamicTypeSize)
+                    .hangsButtonTitle(dynamicTypeSize, singleLine: singleLineTitle)
             }
             .foregroundColor(Theme.Hangs.Colors.ink)
             .padding(.horizontal, Theme.Hangs.Spacing.md)
             .padding(.vertical, Theme.Hangs.Spacing.xs)
             .frame(maxWidth: .infinity, minHeight: height)
-            .background(
-                Capsule().fill(Theme.Hangs.Colors.bgCard)
-            )
-            .overlay(
-                Capsule().stroke(Theme.Hangs.Colors.subtleBorder, lineWidth: 1)
-            )
+            .glassEffect(.regular.interactive(), in: Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(title)
@@ -223,14 +238,19 @@ enum HangsButtonTitle {
     }
 
     static func wraps(at size: DynamicTypeSize) -> Bool { size > .large }
+
+    /// #208.6: the floor for a `singleLineTitle`, which never wraps — half a
+    /// row at the quiz's largest text size needs more room to shrink.
+    static let singleLineMinimumScale: CGFloat = 0.5
 }
 
 private extension Text {
-    func hangsButtonTitle(_ size: DynamicTypeSize) -> some View {
-        lineLimit(HangsButtonTitle.lineLimit(for: size))
-            .minimumScaleFactor(HangsButtonTitle.wraps(at: size) ? 1 : 0.7)
+    func hangsButtonTitle(_ size: DynamicTypeSize, singleLine: Bool = false) -> some View {
+        let wraps = !singleLine && HangsButtonTitle.wraps(at: size)
+        return lineLimit(wraps ? HangsButtonTitle.lineLimit(for: size) : 1)
+            .minimumScaleFactor(wraps ? 1 : singleLine ? HangsButtonTitle.singleLineMinimumScale : 0.7)
             .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: HangsButtonTitle.wraps(at: size))
+            .fixedSize(horizontal: false, vertical: wraps)
     }
 }
 

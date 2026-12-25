@@ -1,20 +1,17 @@
-Trubbo je hlasový vedomostný kvíz stvorený na cesty autom. Spusti kvíz, vypočuj si otázku a odpovedz nahlas. Žiadne ťukanie, žiadne čítanie, len rozprávanie.
+Trubbo ti prečíta otázku nahlas, odpovieš vlastnými slovami a hneď vieš, či máš pravdu. Netreba ťukať ani čítať, takže hrať môže ktokoľvek okolo, napríklad partia doma, deti alebo celé auto.
 
-PREČO TRUBBO
-• Plne hlasové ovládanie: štart, odpoveď, preskočenie aj zopakovanie otázky
-• Otázky číta prirodzený hlas
-• Odpovedaj vlastnými slovami. AI pochopí, čo máš na mysli, nielen presné znenie
-• Funguje v slovenčine aj angličtine
-• Navrhnutý na šoférovanie: zvuk na prvom mieste, veľké ovládacie prvky, obrazovka nezhasína
+• Otázky z bežného života, vedy, histórie, športu, filmu, jedla a ďalších tém
+• Odpovedáš po svojom, Trubbo pochopí, čo myslíš
+• Ku každej odpovedi krátke vysvetlenie a odkaz na zdroj
+• Každú otázku pred hrou overíme podľa zdrojov
+• Vlastný balík na akúkoľvek tému, napríklad vesmír pre deti alebo hudba 90. rokov. Hrať môžeš takmer hneď
+• Hra spolu, každý na svojom telefóne
+• Každý deň nový kvíz, pre všetkých rovnaký
+• Po slovensky, česky aj anglicky. Odpovedať môžeš aj písaním
 
-HRAJ ZADARMO
-Každý mesiac máš balík otázok zadarmo. Predplatné Unlimited limit odstráni a jednorazové balíčky otázok nikdy neexpirujú. Ceny sa zobrazujú v aplikácii pred nákupom.
+Každý mesiac 150 otázok zadarmo, z toho 30 s odpoveďou hlasom. Trubbo Plus ti dá 1 000 otázok mesačne a jednorazový balík 100 otázok nikdy nevyprší. Predplatné sa obnovuje automaticky, kým ho nezrušíš v nastaveniach Apple účtu.
 
-BEZPEČNOSŤ PREDOVŠETKÝM
-Trubbo je navrhnuté na hands-free použitie. Počas jazdy nikdy neobsluhuj obrazovku a vždy dodržiavaj dopravné predpisy.
+Hráš v aute? Jazdi opatrne. Otázky vznikajú s pomocou umelej inteligencie a overujeme ich podľa zdrojov, aj tak sa výnimočne môže objaviť chyba. Svoje údaje môžeš kedykoľvek exportovať alebo vymazať v Nastaveniach.
 
-DOBRÉ VEDIEŤ
-Otázky a vyhodnotenie odpovedí generuje umelá inteligencia a môžu obsahovať nepresnosti. Svoje údaje si môžeš kedykoľvek exportovať alebo vymazať v Nastaveniach.
-
-Zásady ochrany súkromia: https://quiz-agent-api.fly.dev/legal/privacy
-Podmienky používania: https://quiz-agent-api.fly.dev/legal/terms
+Zásady ochrany súkromia: https://trubbo.app/sk/privacy
+Podmienky používania: https://trubbo.app/sk/terms

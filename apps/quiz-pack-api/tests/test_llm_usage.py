@@ -18,6 +18,7 @@ Why each scenario:
 
 from __future__ import annotations
 
+import pytest
 from app import llm_usage
 from langchain_core.messages import AIMessage
 from langchain_core.outputs import ChatGeneration, LLMResult
@@ -154,3 +155,18 @@ def test_unknown_model_lands_in_unpriced_models() -> None:
     assert summary["stages"]["generation"]["some-future-model-xyz"]["cost_cents"] is None
     # Cost from the unpriced model must not sneak into the known total.
     assert summary["total_cost_cents_known"] == 0.0
+
+
+@pytest.mark.parametrize(
+    "model", ["session:opus", "session:claude-opus-5-6", "session:claude-opus-5-5"]
+)
+def test_subscription_calls_stay_unpriced(model):
+    """A subscription run that names an exact version must not be billed at
+    the API list price: the weekly top-up adds this total to its spend and
+    would stop early on a budget it never touched."""
+    assert llm_usage.cost_cents_for(model, 1_000_000, 1_000_000) == 0.0
+    recorder = llm_usage.UsageRecorder()
+    recorder.record("generation", model, 1_000_000, 1_000_000)
+    summary = recorder.summary()
+    assert summary["total_cost_cents_known"] == 0
+    assert summary["stages"]["generation"][model]["cost_cents"] is None

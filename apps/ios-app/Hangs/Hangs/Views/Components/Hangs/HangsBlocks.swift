@@ -10,13 +10,13 @@ import SwiftUI
 
 // MARK: - Hero title block
 
-/// Editorial hero: big Anton-style headline + short pink rule + muted sub.
+/// Hero: big display headline + muted sub. #194: no accent rule under the
+/// headline — the canvas keeps colour for the one main action.
 struct HangsHeroBlock: View {
     let title: LocalizedStringKey
     var subtitle: LocalizedStringKey? = nil
     var titleFont: Font = .hangsBlock
     var alignment: HorizontalAlignment = .leading
-    var underlineWidth: CGFloat = 40
     var textColor: Color = Theme.Hangs.Colors.ink
 
     var body: some View {
@@ -27,9 +27,6 @@ struct HangsHeroBlock: View {
                 .foregroundColor(textColor)
                 .multilineTextAlignment(alignment == .center ? .center : .leading)
                 .hangsHeadlineFit()
-            Rectangle()
-                .fill(Theme.Hangs.Colors.pink)
-                .frame(width: underlineWidth, height: 2)
             if let subtitle {
                 Text(subtitle)
                     .font(.hangsBody(14))
@@ -57,7 +54,7 @@ extension View {
     }
 }
 
-// MARK: - Section label (mono micro-caps)
+// MARK: - Section label (caps overline)
 
 /// Label above a group of rows. One colour everywhere (#188 G12); pass
 /// `color` only when the label itself carries a verdict (correct / wrong).
@@ -68,8 +65,9 @@ struct HangsSectionLabel: View {
     var body: some View {
         Text(text)
             .textCase(.uppercase)
-            .font(.hangsMono(11, weight: .medium))
-            .tracking(2)
+            // #194 canvas `.t-overline`: 13 semibold caps, light tracking.
+            .font(.hangsOverline)
+            .tracking(0.6)
             .foregroundColor(color)
     }
 }
@@ -100,7 +98,7 @@ struct HangsCard<Content: View>: View {
 struct HangsStatBox: View {
     let label: LocalizedStringKey
     let value: String
-    var labelColor: Color = Theme.Hangs.Colors.pink
+    var labelColor: Color = Theme.Hangs.Colors.action
     var valueColor: Color = Theme.Hangs.Colors.blue
     var suffix: String? = nil
     /// When true, renders the number + suffix baseline-aligned on one row.
@@ -154,14 +152,20 @@ enum HangsResultKind {
     case correct
     case incorrect
 
-    var label: String { self == .correct ? String(localized: "correct", comment: "Result banner label when the answer is correct") : String(localized: "not quite", comment: "Result banner label when the answer is incorrect") }
+    var label: String { self == .correct ? String(localized: "correct", bundle: .interface, locale: .interface, comment: "Result banner label when the answer is correct") : String(localized: "incorrect", bundle: .interface, locale: .interface, comment: "Result banner label when the answer is incorrect") }
     var icon: String { self == .correct ? "checkmark" : "xmark" }
     var color: Color {
-        self == .correct ? Theme.Hangs.Colors.greenCorrect : Theme.Hangs.Colors.pink
+        self == .correct ? Theme.Hangs.Colors.greenCorrect : Theme.Hangs.Colors.action
     }
 
     var softBg: Color {
-        self == .correct ? Theme.Hangs.Colors.greenSoft : Theme.Hangs.Colors.pinkSoft
+        self == .correct ? Theme.Hangs.Colors.greenSoft : Theme.Hangs.Colors.actionSoft
+    }
+
+    /// Badge fill under a white glyph — `color` is a text colour and flips to
+    /// near-white in dark mode, which would swallow the glyph (#194 B1).
+    var fill: Color {
+        self == .correct ? Theme.Hangs.Colors.greenCheck : Theme.Hangs.Colors.wrong
     }
 }
 
@@ -196,42 +200,7 @@ struct HangsInlineBadge: View {
             .font(.system(size: size * 0.5, weight: .bold))
             .foregroundColor(Theme.Hangs.Colors.textOnAccent)
             .frame(width: size, height: size)
-            .background(Circle().fill(kind.color))
-    }
-}
-
-// MARK: - Stat chip
-
-/// Compact inline stat: value + muted label in a hairline capsule.
-/// Used where full HangsStatBox is too large (e.g. quiz-complete row).
-struct HangsStatChip: View {
-    let label: LocalizedStringKey
-    let value: String
-    var labelColor: Color = Theme.Hangs.Colors.muted
-    var valueColor: Color = Theme.Hangs.Colors.ink
-    var icon: String? = nil
-
-    var body: some View {
-        HStack(spacing: 6) {
-            if let icon {
-                Image(systemName: icon)
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundColor(valueColor)
-            }
-            Text(value)
-                .font(.hangsMono(14, weight: .semibold))
-                .foregroundColor(valueColor)
-            Text(label)
-                .textCase(.uppercase)
-                .font(.hangsMono(10, weight: .medium))
-                .tracking(1)
-                .foregroundColor(labelColor)
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 5)
-        .background(
-            Capsule().fill(Theme.Hangs.Colors.hairline)
-        )
+            .background(Circle().fill(kind.fill))
     }
 }
 
@@ -249,31 +218,9 @@ struct HangsVerdictCard: View {
                 Spacer()
                 Text(pointsDelta)
                     .font(.hangsDisplay(28, weight: .black))
-                    .foregroundColor(isCorrect ? Theme.Hangs.Colors.greenCorrect : Theme.Hangs.Colors.pink)
+                    .foregroundColor(isCorrect ? Theme.Hangs.Colors.greenCorrect : Theme.Hangs.Colors.action)
             }
         }
-    }
-}
-
-struct HangsAnswerRow: View {
-    let label: LocalizedStringKey
-    let value: String
-    var valueColor: Color = Theme.Hangs.Colors.ink
-
-    var body: some View {
-        HStack {
-            Text(label)
-                .font(.hangsMonoLabel)
-                .tracking(2)
-                .foregroundColor(Theme.Hangs.Colors.muted)
-            Spacer()
-            Text(value)
-                .font(.hangsBody(16, weight: .semibold))
-                .foregroundColor(valueColor)
-        }
-        .padding(.horizontal, Theme.Hangs.Spacing.md)
-        .padding(.vertical, Theme.Hangs.Spacing.sm)
-        .background(Theme.Hangs.Colors.bgCard)
     }
 }
 
@@ -286,7 +233,7 @@ struct HangsAnswerRow: View {
                     HangsStatBox(label: "streak", value: "47")
                     HangsStatBox(label: "best", value: "9.5",
                                  labelColor: Theme.Hangs.Colors.blue,
-                                 valueColor: Theme.Hangs.Colors.pink)
+                                 valueColor: Theme.Hangs.Colors.action)
                 }
                 HangsCard {
                     VStack(spacing: 0) {

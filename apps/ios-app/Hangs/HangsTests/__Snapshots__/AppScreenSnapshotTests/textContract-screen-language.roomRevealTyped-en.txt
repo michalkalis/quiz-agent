@@ -1,0 +1,34 @@
+# texts
+Game rules
+2/2
+Science & Nature
+What is the capital of Australia?
+Correct answer
+Canberra
+Correct: 1/2
+M
+Michal
+(you)
+Canberra
++1
+J
+Jana
+Sydney
+0
+Why
+Mock explanation.
+Next
+# identifiers
+room.close
+question.mute
+question.pause
+room.moreMenu
+room.rules.open
+question.progress
+question.counter
+deck.category
+room.reveal.answer
+room.reveal.count
+room.reveal.row.p_you
+room.reveal.row.p_other
+room.next

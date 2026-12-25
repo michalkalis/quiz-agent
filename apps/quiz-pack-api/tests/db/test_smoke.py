@@ -55,11 +55,13 @@ def test_alembic_upgrade_head_is_idempotent() -> None:
     assert "Running upgrade" not in second.stderr
     assert "Running upgrade" not in second.stdout
     # And current revision should match head.
-    # Head pin — bump this when a migration is added (#182 pack
-    # generation_status, on top of the #170 coverage columns a170c0e5d1b2).
+    # Head pin — bump this when a migration is added (#236 question
+    # age_band, on top of the order audience ba16b5c4cec9; #256.3 order
+    # fact-check counts on top of that; #238 F5 approval bound to the exact
+    # text on top of that; #238 F6 monthly fact-check spend on top of that).
     # It is what makes "at head" mean the head THIS build expects, not merely
     # "some revision".
-    assert "b182a1c2d3e4" in (current.stdout + current.stderr)
+    assert "a238f6c1d2e3" in (current.stdout + current.stderr)
     # First run is allowed to be a no-op too (DB may already be at head from a
     # prior pytest invocation), so we don't assert on it — its purpose is only
     # to guarantee the DB is at head before the second-run idempotency check.

@@ -1,0 +1,1419 @@
+{
+ "run": "fresh-topup",
+ "date": "2026-12-17",
+ "iso_week": "2026-W51",
+ "dry_run": false,
+ "order": [
+  "cs"
+ ],
+ "max_usd": 15.0,
+ "cap_hit": false,
+ "languages": {
+  "cs": {
+   "status": "done",
+   "reason": null,
+   "seeds": 22,
+   "seed_candidates": 34,
+   "seed_digest_lines": 0,
+   "seed_harvested": 0,
+   "seed_dropped": {
+    "same_subject": 1,
+    "low_fame": 11
+   },
+   "page_check": {
+    "page_ok": 34,
+    "page_mismatch": 0,
+    "page_unchecked": 0
+   },
+   "domestic_share": 0.95,
+   "fame_checked": true,
+   "cost": {
+    "seeds_usd": 0.0,
+    "seed_gather_usd": 0.0,
+    "seed_pick_usd": 0.0,
+    "total_usd": 0.0,
+    "model_usd": 0.0,
+    "factcheck_search_usd": 0.0
+   },
+   "unpriced_models": [
+    "session:opus",
+    "session:sonnet"
+   ],
+   "generated": 12,
+   "approved": 0,
+   "pending": 12,
+   "inserted": 12,
+   "dropped": {},
+   "pending_reasons": {
+    "gates_v2=factcheck_unchecked:monthly budget reached": 11,
+    "gates_v2=language_fail": 1
+   },
+   "questions": [
+    {
+     "id": "2decf547-8b2a-4f37-a2b9-192006bda672",
+     "question": "Kolik fanoušků sledovalo finále třetí řady Zrádců přímo v pražské O2 areně?",
+     "type": "text_multichoice",
+     "possible_answers": {
+      "a": "Asi 1 700",
+      "b": "Asi 17 000",
+      "c": "Asi 70 000"
+     },
+     "correct_answer": "Asi 17 000",
+     "alternative_answers": [],
+     "headline_answer": null,
+     "topic": "Reality show",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "cs",
+     "pack_id": null,
+     "prompt_seed": "edd8b1bf7ec5fd34",
+     "created_at": "2026-12-17T10:03:34.414719",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.mediaguru.cz/treti-rada-zradcu-zvysila-na-prima-sledovanost-o-7-finale-sledovalo-v-o2-arene-17-tisic-lidi",
+     "source_excerpt": "Třetí řada Zrádců zvýšila na Prima+ sledovanost o 7 %, finále sledovalo v O2 aréně 17 tisíc lidí",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "order_of_magnitude",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Watching a TV finale together in a sold-out hockey arena is unusual for Czech TV. Players can reason from the arena's capacity to the right option.",
+       "topicality": {
+        "tier": "month",
+        "event_date": "2026-12-02",
+        "rationale": "Attendance detail of a recent TV finale event; fades within weeks."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "MediaGuru reports about 17,000 people watched the third-season Zrádci finale in O2 arena; Blesk says over 16,000, so 'Asi 17 000' is the only fitting option (https://www.mediaguru.cz/treti-rada-zradcu-zvysila-na-prima-sledovanost-o-7-finale-sledovalo-v-o2-arene-17-tisic-lidi).",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": "cz",
+        "reason": "Czech edition of the Traitors TV show and attendance at the Prague O2 arena",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:09:51.748043+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Prima pustila finále 2. prosince 2026 i na obrazovky v O2 areně a dorazilo téměř 17 tisíc lidí. To je skoro plná hala, jako na koncertě světové hvězdy.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": "2027-01-01T00:00:00Z",
+     "local_scope": "cz"
+    },
+    {
+     "id": "23322217-5402-4d7f-a7ac-32a499d29cea",
+     "question": "Kterou talentovou show moderoval Jakub Prachař, než zasedl do poroty SuperStar?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Česko Slovensko má talent",
+     "alternative_answers": [
+      "ČSMT",
+      "Má talent",
+      "Česko Slovensko má talent"
+     ],
+     "headline_answer": null,
+     "topic": "Televizní show",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "cs",
+     "pack_id": null,
+     "prompt_seed": "edd8b1bf7ec5fd34",
+     "created_at": "2026-12-17T10:03:34.414952",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://cs.wikipedia.org/wiki/Česko_Slovensko_má_talent",
+     "source_excerpt": "1 (2010) hosts: Jakub Prachař, Martin Rausch; jurors: Jaro Slávik, Lucie Bílá, Jan Kraus",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Viewers know him as a juror in 2026, so it is a pleasant click to remember that he used to stand on the other side of a talent show as its host.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Career background of a TV host, not time-sensitive news."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Prachař hosted Česko Slovensko má talent (series 1–4, 2010–2013) before later judging it and joining the SuperStar jury in 2026; per https://cs.wikipedia.org/wiki/Česko_Slovensko_má_talent.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": "cz",
+        "reason": "Czech TV talent shows and a Czech host/judge (Jakub Prachař, SuperStar)",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:09:51.901851+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Prachař uváděl Česko Slovensko má talent od roku 2010. V září 2026 přesedl na druhou stranu a stal se porotcem obnovené SuperStar.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "cz"
+    },
+    {
+     "id": "aa2d7cb3-804c-4f63-aa4d-a49d369e880d",
+     "question": "Po které seriálové postavě Miley Cyrus pojmenoval rapper Calin svůj hit z roku 2022?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Hannah Montana",
+     "alternative_answers": [
+      "Hannah"
+     ],
+     "headline_answer": null,
+     "topic": "Česká hudba",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "cs",
+     "pack_id": null,
+     "prompt_seed": "edd8b1bf7ec5fd34",
+     "created_at": "2026-12-17T10:03:34.414992",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://audiomack.com/calin-42/song/hannah-montana-7747081",
+     "source_excerpt": "Hannah Montana by Calin: Listen on Audiomack",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "cross_reference",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "A Czech rap megahit is named after a Disney teen character. Even players who never heard the song can get there through Miley Cyrus.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "2022 song trivia, no longer fresh news."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Calin's Czech rap song 'Hannah Montana' (2022, album POPSTAR) is named after Miley Cyrus's character; release-date listings vary slightly but 2022 hit holds (Audiomack lists March 11, 2022).",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Hannah Montana is internationally known; the Calin hit is also widely known in Europe",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:09:52.131491+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Calinova píseň Hannah Montana vydržela v roce 2022 na vrcholu české digitální hitparády neuvěřitelných 30 týdnů. V roce 2026 pak rapper zasedl do poroty SuperStar.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "b649f879-a147-4153-99ab-6fc6fbbca622",
+     "question": "Kdo tvořil s Jiřím Suchým slavnou autorskou a pěveckou dvojici divadla Semafor?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Jiří Šlitr",
+     "alternative_answers": [
+      "Šlitr"
+     ],
+     "headline_answer": null,
+     "topic": "Divadlo a hudba",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "cs",
+     "pack_id": null,
+     "prompt_seed": "edd8b1bf7ec5fd34",
+     "created_at": "2026-12-17T10:03:34.415034",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://cs.wikipedia.org/wiki/Jiří_Šlitr",
+     "source_excerpt": "tvůrčí a hereckou dvojici",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Suchý turned 95 in October 2026. The duo S+Š is part of Czech pop culture, and many adults half-remember the second name.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Historical Czech theatre culture."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Jiří Šlitr was Jiří Suchý's long-time duo partner at Semafor, as stated on Czech Wikipedia (https://cs.wikipedia.org/wiki/Jiří_Šlitr).",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": "cz",
+        "reason": "Czech theatre Semafor and its Czech duo Suchý and Šlitr",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:09:52.271066+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Suchý psal texty a Šlitr hudbu, a spolu stvořili hity jako Pramínek vlasů nebo Klokočí. Jiří Suchý oslavil v říjnu 2026 pětadevadesátiny.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "cz"
+    },
+    {
+     "id": "cd08d694-5ddd-4a9e-a995-dc57fac5616e",
+     "question": "Ve kterém filmu ze série Letopisy Narnie hrála Klára Issová?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Princ Kaspian",
+     "alternative_answers": [
+      "Letopisy Narnie: Princ Kaspian",
+      "Prince Caspian",
+      "Kaspian"
+     ],
+     "headline_answer": null,
+     "topic": "Film",
+     "category": "entertainment",
+     "difficulty": "hard",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "cs",
+     "pack_id": null,
+     "prompt_seed": "edd8b1bf7ec5fd34",
+     "created_at": "2026-12-17T10:03:34.415086",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Kl%C3%A1ra_Issov%C3%A1",
+     "source_excerpt": "Klára Issová as Hag in The Chronicles of Narnia: Prince Caspian",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "A Czech actress in a Hollywood fantasy blockbuster surprises most people, and Narnia narrows it down to a fair guess.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "2008 film casting trivia."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Cast lists and her Wikipedia page credit Klára Issová as the Hag in The Chronicles of Narnia: Prince Caspian (Princ Kaspian), and I found no other Narnia film with her (https://en.wikipedia.org/wiki/Kl%C3%A1ra_Issov%C3%A1).",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": "cz",
+        "reason": "Requires knowing a Czech actress's role in a film; local celebrity knowledge",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:09:52.428317+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Issová si v Princi Kaspianovi zahrála zlověstnou čarodějnici, Ježibabu. Velká část filmu se natáčela v Česku, mimo jiné v Barrandovských ateliérech.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "cz"
+    },
+    {
+     "id": "50a96e8f-f8e7-4214-adc8-7a07952eaebb",
+     "question": "Ve které skandinávské zemi patří Tři oříšky pro Popelku od 70. let k Vánocům?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Norsko",
+     "alternative_answers": [
+      "V Norsku"
+     ],
+     "headline_answer": null,
+     "topic": "Pohádky",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "cs",
+     "pack_id": null,
+     "prompt_seed": "edd8b1bf7ec5fd34",
+     "created_at": "2026-12-17T10:03:34.415128",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://cs.wikipedia.org/wiki/Tři_oříšky_pro_Popelku",
+     "source_excerpt": "V Norsku ... premiéra 1975 ... vysílán každý Štědrý den",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Czechs think of Popelka as their own Christmas ritual. Learning that a Nordic nation is just as devoted to it is a delightful surprise, and many have heard of it.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Long-standing Christmas tradition, general culture."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Czech Wikipedia confirms Norway, where the film premiered in 1975 and airs every Christmas Eve; Norwegian sources date the fixed Christmas Eve slot to the 1980s/90s, a minor discrepancy.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Well-known Christmas film tradition in Norway; answerable as general culture trivia about an internationally known film",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:09:52.667375+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Norská televize NRK vysílá Popelku s norským komentářem každé Vánoce a pro Nory je to stejně povinná tradice jako pro nás. Libuše Šafránková je tam dodnes miláček.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "a52e5c12-0690-427e-9456-04acc2816653",
+     "question": "Jakou hmyzí hrdinku proslavila u německých dětí titulní píseň v podání Karla Gotta?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Včelka Mája",
+     "alternative_answers": [
+      "Biene Maja",
+      "Mája",
+      "Včelka"
+     ],
+     "headline_answer": null,
+     "topic": "Česká hudba",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "cs",
+     "pack_id": null,
+     "prompt_seed": "edd8b1bf7ec5fd34",
+     "created_at": "2026-12-17T10:03:34.415197",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Die_Biene_Maja_(song)",
+     "source_excerpt": "composed by Czech composer Karel Svoboda with lyrics by Florian Cusano and recorded by Czech singer Karel Gott.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Czechs know Gott as a crooner, but a whole German generation knows him mainly as the voice of a cartoon bee.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Classic cartoon theme song trivia."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Karel Gott sang the title song 'Die Biene Maja' (Včelka Mája) for the German series; no newer event contradicts this (https://en.wikipedia.org/wiki/Die_Biene_Maja_(song)).",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Maya the Bee is a well-known international character; Karel Gott is a famous singer",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:09:52.819878+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Gottova píseň Biene Maja zní v Německu od 70. let a zná ji tam snad každé dítě. Pro mnoho Němců je to jeho nejslavnější nahrávka vůbec.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "c8098c20-a533-4bec-be52-2fb7aafa1e16",
+     "question": "Pravda, nebo nepravda: Last Christmas od Wham! se na první místo britské hitparády dostala až po 36 letech?",
+     "type": "text_multichoice",
+     "possible_answers": {
+      "a": "Pravda",
+      "b": "Nepravda"
+     },
+     "correct_answer": "Pravda",
+     "alternative_answers": [],
+     "headline_answer": null,
+     "topic": "Hudba",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "cs",
+     "pack_id": null,
+     "prompt_seed": "edd8b1bf7ec5fd34",
+     "created_at": "2026-12-17T10:03:34.415257",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://officialcharts.com/chart-news/whams-last-christmas-finally-reaches-number-1-and-sets-official-uk-chart-record__32041",
+     "source_excerpt": "Wham's Last Christmas finally reaches Number 1 and sets Official UK Chart record",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "true_false",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Everyone assumes the most famous Christmas song was a number one right away. It wasn't, and it took 36 years.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "2021 chart fact, general music trivia now."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Last Christmas (1984) first hit UK No. 1 in the chart dated 1 Jan 2021, 36 years after release; later Christmas No. 1s in 2023/2024 don't change this (https://officialcharts.com/chart-news/whams-last-christmas-finally-reaches-number-1-and-sets-official-uk-chart-record__32041).",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Last Christmas by Wham! and UK chart history are internationally known",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:09:52.969694+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Píseň vyšla v roce 1984, ale tehdy ji zablokovala charitativní Do They Know It's Christmas, na které zpíval i George Michael. Na vrchol se dostala až 1. ledna 2021.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "fa909b47-e7ad-48df-9fad-d1a708b86b8a",
+     "question": "Jak se jmenuje kapucínská opička Rosse ze seriálu Přátelé?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Marcel",
+     "alternative_answers": [],
+     "headline_answer": null,
+     "topic": "Seriály",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "cs",
+     "pack_id": null,
+     "prompt_seed": "edd8b1bf7ec5fd34",
+     "created_at": "2026-12-17T10:03:34.415291",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/The_One_with_the_Monkey",
+     "source_excerpt": "Ross adopted Marcel after his divorce to keep him company, and the character first appeared in 'The One with the Monkey'.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Přátelé are endlessly rerun in Czechia. The monkey is iconic, but its name is a satisfying half-remembered detail.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Sitcom character trivia."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Ross's pet capuchin monkey in Friends is Marcel, introduced in 'The One with the Monkey'; no newer developments change this (https://en.wikipedia.org/wiki/The_One_with_the_Monkey).",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Friends is an internationally known TV series",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:09:53.186062+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Ross musí Marcela na konci první řady odevzdat do zoo v San Diegu. Později ho překvapeně zahlédne v reklamě a ve filmu.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "d81d7648-847f-42f4-9a14-d043338bf59c",
+     "question": "Ve kterém americkém velkoměstě žije Kevin s rodinou ve filmu Sám doma?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Chicago",
+     "alternative_answers": [
+      "V Chicagu",
+      "Winnetka",
+      "Předměstí Chicaga"
+     ],
+     "headline_answer": null,
+     "topic": "Světový film",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "cs",
+     "pack_id": null,
+     "prompt_seed": "edd8b1bf7ec5fd34",
+     "created_at": "2026-12-17T10:06:41.352808",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Home_Alone",
+     "source_excerpt": "Peter and Kate's home in a Chicago suburb",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Czechs watch this film every Christmas, yet many picture New York because of the sequel. The player has to separate the two films.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Setting of the 1990 film Home Alone is evergreen trivia, Christmas aside."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Kevin's family lives in a Chicago suburb (house filmed in Winnetka), so 'Chicago' is the standard answer, though strictly it is the metropolitan area rather than the city proper; see https://en.wikipedia.org/wiki/Home_Alone",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Home Alone is an internationally known film",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:09:53.344960+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Dům McCallisterových stojí ve Winnetce na předměstí Chicaga. New York přišel na řadu až ve druhém dílu, kde se Kevin ztratí na letišti.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "f1a45479-a636-489a-b170-bd26a0e8848c",
+     "question": "Kolik soutěžících vstoupilo v září 2026 do třetí řady Zrádců?",
+     "type": "text_multichoice",
+     "possible_answers": {
+      "a": "16",
+      "b": "24",
+      "c": "32"
+     },
+     "correct_answer": "24",
+     "alternative_answers": [],
+     "headline_answer": null,
+     "topic": "Reality show",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "cs",
+     "pack_id": null,
+     "prompt_seed": "edd8b1bf7ec5fd34",
+     "created_at": "2026-12-17T10:08:29.807399",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.mediaguru.cz/druha-osmicka-soutezicich-v-reality-show-zradci-je-znama",
+     "source_excerpt": "Druhá osmička soutěžících v reality show Zrádci je známá",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "order_of_magnitude",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Viewers saw the cast shrink night after night, so they underestimate how big the castle group was at the start. The three clearly separated options make a reasoned guess possible.",
+       "topicality": {
+        "tier": "month",
+        "event_date": "2026-09-01",
+        "rationale": "Launch detail of a reality-show season; talked about for a few weeks around the premiere."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Třetí řadu Zrádců představila Prima ve třech skupinách po osmi hráčích (celkem 24), premiéra 16. září 2026; nenašel jsem žádný rozpor.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": "cz",
+        "reason": "Czech edition of the Traitors TV show and its contestant count",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "fail",
+         "findings": [
+          "explanation: grammar “Postupně je ubývalo”"
+         ],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "verdict": "hold",
+        "reasons": [
+         "language_fail"
+        ],
+        "checked_at": "2026-12-17T09:09:51.470467+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Na hrad jich na začátku dorazilo čtyřiadvacet. Postupně je ubývalo vyřazováním i nočními „vraždami“ zrádců.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "cz"
+    },
+    {
+     "id": "6aa6664d-e604-4f24-be1c-239e1b26f0e5",
+     "question": "Jak se jmenuje sob, který v Ledovém království doprovází Kristoffa?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Sven",
+     "alternative_answers": [
+      "Sob Sven"
+     ],
+     "headline_answer": null,
+     "topic": "Animovaný film",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "cs",
+     "pack_id": null,
+     "prompt_seed": "edd8b1bf7ec5fd34",
+     "created_at": "2026-12-17T10:08:29.807450",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Sven_(Frozen)",
+     "source_excerpt": "a non-speaking reindeer, who has been a companion to Kristoff since they were young.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Everyone remembers Olaf, but the loyal reindeer is the half-remembered detail. Parents and fans in Czechia reach it with a moment's thought.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Character trivia from a 2013 animated film; general pop culture."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Sven is Kristoff's reindeer companion in Frozen, per Wikipedia.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Frozen is an internationally known film",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "language": {
+         "status": "pass",
+         "findings": [],
+         "model": "claude-opus-5-5",
+         "version": 1
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:09:53.503801+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Sven nemluví, ale Kristoff za něj rád „odpovídá“ legračním hlasem. Ledové království je dodnes jednou z nejúspěšnějších animovaných pohádek všech dob.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    }
+   ]
+  }
+ },
+ "spent_usd": 0.0
+}

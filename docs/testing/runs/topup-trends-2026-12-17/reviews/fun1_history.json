@@ -1,0 +1,54 @@
+{
+ "keep": [
+  "d841ef75-0cbc-4b3a-8b96-7c4f6b98689f",
+  "3a1c95f1-c3fa-4182-ae06-2fe936c9edae",
+  "e64bfd65-fff6-47dd-8051-cd9abcf2e233",
+  "047c4147-2d4a-4641-a4bd-7ef95a7a8197"
+ ],
+ "drop": [
+  {
+   "id": "95a3b767-e8d6-463f-993b-e79007750ebe",
+   "why": "dup_live",
+   "note": "LIVE already asks about jingling keys during the Velvet Revolution",
+   "pass": 1
+  },
+  {
+   "id": "f94a087c-c41e-4be0-8522-eb9e7db10d7c",
+   "why": "dup_live",
+   "note": "LIVE already covers the peace signed in Bratislava after Austerlitz (the year 1805, with Bratislava named in the question)",
+   "pass": 1
+  },
+  {
+   "id": "71acf7d4-bf6f-4426-b5de-b48c4e80dc3a",
+   "why": "dup_live",
+   "note": "LIVE already asks about burdock inspiring Velcro",
+   "pass": 1
+  },
+  {
+   "id": "69a48361-978e-45e4-aa6c-f37d9d0cedef",
+   "why": "dup_live",
+   "note": "LIVE already asks about bubble wrap first being meant as wallpaper",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "d841ef75-0cbc-4b3a-8b96-7c4f6b98689f",
+   "field": "explanation",
+   "new": "Kolumbus do smrti veril, že sa dostal do Indie. Preto domorodcov nazval Indiánmi a ostrovy v Karibiku dodnes voláme Západné Indie.",
+   "why": "Fact is supported (Columbus believed he reached Asia/East Indies and called natives indios). Slovak name is 'Západné Indie', not 'Západná India'."
+  },
+  {
+   "id": "3a1c95f1-c3fa-4182-ae06-2fe936c9edae",
+   "field": "explanation",
+   "new": "Mohylu na Bradle navrhol architekt Dušan Jurkovič. Bradlo leží neďaleko Štefánikovej rodnej obce Košariská.",
+   "why": "Burial on Bradlo and Jurkovič as architect are supported. The claim that Štefánik chose the place himself is not supported by the source, so I removed it. The page only says the site lies above his native Košariská."
+  },
+  {
+   "id": "e64bfd65-fff6-47dd-8051-cd9abcf2e233",
+   "field": "explanation",
+   "new": "Vymyslel ju lekárnik John Pemberton a ponúkal ju ako povzbudzujúci nápoj proti únave a bolesti hlavy. Prvé poháre sa čapovali pri pulte so sódovkou v lekárni v Atlante.",
+   "why": "Fact is supported (first glass sold at Jacobs Pharmacy, Atlanta, 1886; Pemberton was a pharmacist). Explanation has a grammar slip ('s sódovkou')."
+  }
+ ]
+}

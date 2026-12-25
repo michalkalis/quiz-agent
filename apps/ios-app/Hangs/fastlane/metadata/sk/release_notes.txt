@@ -1,1 +1,3 @@
-Prvé verejné vydanie.
+Nové pre rodiny: hra S deťmi.
+Zapni na Úvode prepínač S deťmi, vyber vek a tému. Čakajú ľahšie otázky, napríklad o dinosauroch alebo o špiónoch a šifrách. Odpovedáš ty, deti hádajú s tebou.
+Po novej inštalácii je hlas hneď zapnutý: otázky počuješ a odpovedáš nahlas. Vypneš ho jedným ťuknutím na Úvode.

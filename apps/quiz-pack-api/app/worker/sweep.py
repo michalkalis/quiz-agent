@@ -31,6 +31,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict
 
+from arq.jobs import Job, JobStatus
 from sqlalchemy import select
 
 from app import order_budget
@@ -110,6 +111,23 @@ async def sweep_stuck_orders(ctx: Dict[str, Any]) -> None:
             logger.exception("sweep_stuck_orders failed to recover order_id=%s", order_id)
 
 
+async def _attempt_waiting_in_queue(
+    arq_pool: Any, order_id: uuid.UUID, job: GenerationJob
+) -> bool:
+    """True while the order's current arq attempt sits in the queue, not yet picked up.
+
+    Anything else still means stuck: ``in_progress`` with a stale heartbeat is a
+    worker that died mid-run (arq keeps the marker until its timeout), and
+    ``not_found``/``complete`` is an attempt nothing will run again.
+    """
+    status = await Job(
+        attempt_job_id(order_id, job),
+        arq_pool,
+        _queue_name=get_settings().order_queue_name,
+    ).status()
+    return status in (JobStatus.queued, JobStatus.deferred)
+
+
 async def _recover_stuck_order(ctx: Dict[str, Any], order_id: uuid.UUID) -> None:
     session_factory = ctx.get("session_factory") or AsyncSessionLocal
     arq_pool = ctx["redis"]
@@ -141,6 +159,25 @@ async def _recover_stuck_order(ctx: Dict[str, Any], order_id: uuid.UUID) -> None
             await session.commit()
             return
 
+        # #207 207.5: two workers (Fly + the mba backup) can each run a sweep
+        # (each one's run_at_startup tick). The candidate list was read before
+        # this row lock, so the other sweep may have recovered the order in the
+        # meantime: re-check staleness under the lock, or both would requeue
+        # it and run two paid pipelines for one purchase.
+        now = datetime.now(timezone.utc)
+        if order.status == "pending" and order.enqueued_at >= now - PENDING_STUCK_TIMEOUT:
+            return
+        if order.status == "in_progress" and job.updated_at >= now - IN_PROGRESS_STUCK_TIMEOUT:
+            return
+
+        # #193: the session worker runs one pack at a time, for an hour or more,
+        # so an order queued behind it looks dead by `updated_at` alone. If its
+        # current attempt is still waiting in the arq queue, nothing died:
+        # recovering it would charge a paid attempt every tick (ending
+        # refund-eligible without ever running) and queue a second copy.
+        if await _attempt_waiting_in_queue(arq_pool, order_id, job):
+            return
+
         # #145 — one shared gate, the same verdict POST /retry and the worker
         # ask for: recovery is as much a paid attempt as any other, so the
         # per-order spend ceiling and the lifetime attempt budget decide here
@@ -150,6 +187,8 @@ async def _recover_stuck_order(ctx: Dict[str, Any], order_id: uuid.UUID) -> None
         verdict = order_budget.evaluate(order, job)
         if not verdict.ok:
             order_budget.mark_exhausted(order, job, verdict)
+            # #240: a partly filled pack (#182) must stop saying 'generating'.
+            await fail_pack_in_session(session, order)
             job.error = (
                 f"sweep: order stuck in {order.status!r} and cut off — {verdict.detail}"
             )

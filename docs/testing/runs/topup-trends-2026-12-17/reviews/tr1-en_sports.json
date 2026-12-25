@@ -1,0 +1,36 @@
+{
+ "keep": [
+  "7590c0d1-8426-4045-83e5-fd129ec05b66",
+  "55703831-362e-4851-a659-0b5365e7c435",
+  "01e93a9e-b5c3-4948-8065-59b9c4089c53",
+  "257439f5-d15e-49a8-80b6-e9a12eaa65e0"
+ ],
+ "drop": [
+  {
+   "id": "9ac34536-3cf5-4c3a-96a6-a95a5487d9ce",
+   "why": "dup_live",
+   "note": "A LIVE question already says '20 sits at the top' of the dartboard (the one about 1 and 5)",
+   "pass": 1
+  },
+  {
+   "id": "d4a5ab96-521b-4c7f-93fe-dbc98d35a869",
+   "why": "dup_live",
+   "note": "A LIVE question already states that the highest three-dart finish is 170",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "7590c0d1-8426-4045-83e5-fd129ec05b66",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Australian_Open",
+   "why": "Blue courts are right (blue since 2008 per the tournament and Wikipedia). The cited tennis.com.au page returned 403 and I could not check it, so I swapped in the Wikipedia article. Wikipedia source not fetched."
+  },
+  {
+   "id": "55703831-362e-4851-a659-0b5365e7c435",
+   "field": "explanation",
+   "new": "No other woman has won more singles titles in Melbourne. One of the three big arenas at Melbourne Park is named after her.",
+   "why": "Margaret Court's 11 titles are confirmed by Guinness. The explanation says no player, man or woman, has won more in Melbourne. That could change with the men's record, so I limited it to women."
+  }
+ ]
+}

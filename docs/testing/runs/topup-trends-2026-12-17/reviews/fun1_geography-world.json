@@ -1,0 +1,25 @@
+{
+ "keep": [
+  "1ed8d01d-88a3-4767-ace1-691bc77bc544",
+  "05a1326d-ea01-4499-961c-87060a2b99f9",
+  "535ae9b6-0ca2-4ab5-85e3-8e79b8b4f377",
+  "51d39e2a-264f-4108-ad91-4ed60efddab5",
+  "76306125-e014-45aa-a375-2fb381f2a9eb",
+  "cd6ae1cd-c703-469f-91ee-36a4f37c4d89"
+ ],
+ "drop": [
+  {
+   "id": "c0a6547d-3d17-4f0e-9f84-deed8dd87b6f",
+   "why": "dup_live",
+   "note": "LIVE already asks how many capitals the Danube flows through (four).",
+   "pass": 1
+  },
+  {
+   "id": "f9baa8c0-ae5a-4bc8-b685-ce9e0327ae4b",
+   "why": "dup_live",
+   "note": "LIVE has the true/false 'longest border with Poland' = false, which is the same fact.",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

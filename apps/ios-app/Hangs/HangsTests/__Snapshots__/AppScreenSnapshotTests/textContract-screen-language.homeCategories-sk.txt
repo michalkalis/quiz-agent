@@ -1,0 +1,28 @@
+# texts
+Kategórie
+All Categories
+Science & Nature
+History
+Geography
+Movies & Music
+Sports
+Food & Drink
+Pop Culture
+Decades and music
+Nová · do M12 22
+Otázky pre miestnych
+To, čo vie len ten, kto v danej krajine alebo meste žije. Napríklad linky MHD.
+
+Hotovo
+# identifiers
+home.category.all
+home.category.science-nature
+home.category.history
+home.category.geography-world
+home.category.movies-music
+home.category.sports
+home.category.food-everyday
+home.category.entertainment
+home.category.extra-decades
+home.categories.localQuestions
+home.categories.done

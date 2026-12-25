@@ -88,6 +88,10 @@ async def test_create_order_happy_path_202(
     # The queue handoff is stamped, not left to chance: the stuck-order sweep
     # gates its 'pending' branch on `enqueued_at` (#133 item 1e).
     assert order.enqueued_at is not None
+    # Copied from the verified JWS (#207 207.5): it is what lets the mba backup
+    # tell a TestFlight order (Claude subscription allowed) from an App Store
+    # customer's (never on the subscription). The fixture JWS is Sandbox.
+    assert order.storekit_environment == "Sandbox"
 
     # ARQ assertions — exactly one enqueue call with the right args, carrying the
     # deterministic attempt id (adversarial audit 2026-07-30, #133 item 1e).
@@ -102,6 +106,55 @@ async def test_create_order_happy_path_202(
         _job_id=f"process_order:{order_id}:0",
         _queue_name=arq_default_queue_name,
     )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("difficulty", ["easy", "medium", "hard", None])
+async def test_create_order_persists_buyer_difficulty(
+    client: httpx.AsyncClient,
+    make_jws: JWSFactory,
+    test_session: AsyncSession,
+    arq_mock: MagicMock,
+    difficulty: str | None,
+) -> None:
+    """The picked level is stored on the order and echoed by the snapshot
+    (#224 — generated packs were too easy). Omitted = NULL = mixed batch, so
+    app builds shipped before the picker keep ordering."""
+    body = _valid_body()
+    if difficulty is not None:
+        body["difficulty"] = difficulty
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": make_jws(), **BEARER}
+    )
+    assert resp.status_code == 202, resp.text
+    order_id = uuid.UUID(resp.json()["order_id"])
+
+    test_session.expire_all()
+    order = (
+        await test_session.execute(
+            select(GenerationOrder).where(GenerationOrder.id == order_id)
+        )
+    ).scalars().first()
+    assert order is not None
+    assert order.difficulty == difficulty
+
+    snap = await client.get(f"/v1/orders/{order_id}", headers=BEARER)
+    assert snap.status_code == 200, snap.text
+    assert snap.json()["difficulty"] == difficulty
+
+
+@pytest.mark.asyncio
+async def test_create_order_unknown_difficulty_422(
+    client: httpx.AsyncClient,
+    make_jws: JWSFactory,
+    arq_mock: MagicMock,
+) -> None:
+    """Off-vocabulary levels are refused at the edge, never reach the prompt."""
+    body = {**_valid_body(), "difficulty": "impossible"}
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": make_jws(), **BEARER}
+    )
+    assert resp.status_code == 422
 
 
 @pytest.mark.asyncio
@@ -231,6 +284,61 @@ async def test_create_order_unknown_product_400_is_reported(
 
 
 @pytest.mark.asyncio
+async def test_beta_app_order_is_created_for_the_live_pack(
+    client: httpx.AsyncClient,
+    make_jws: JWSFactory,
+    test_session: AsyncSession,
+) -> None:
+    """#234: the beta app buys `beta.pack_30` and sends that id in the body.
+    The order must be the live `pack_30` (30 questions), stored under the live
+    id that pricing, reconcile and analytics key on."""
+    tx_id = "tx-beta-pack-30"
+    jws = make_jws(
+        payload_overrides={
+            "transactionId": tx_id,
+            "productId": "beta.pack_30",
+            "bundleId": "com.missinghue.hangs.beta",
+        }
+    )
+    body = _valid_body(tx_id=tx_id, product_id="beta.pack_30")
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": jws, **BEARER}
+    )
+    assert resp.status_code == 202, resp.text
+
+    test_session.expire_all()
+    order = (
+        await test_session.execute(
+            select(GenerationOrder).where(GenerationOrder.transaction_id == tx_id)
+        )
+    ).scalar_one()
+    assert order.product_id == "pack_30"
+    assert order.target_count == 30
+
+
+@pytest.mark.asyncio
+async def test_beta_product_id_from_the_live_app_is_refused(
+    client: httpx.AsyncClient,
+    make_jws: JWSFactory,
+    test_session: AsyncSession,
+) -> None:
+    """#234: the `beta.` prefix is only honoured for the beta bundle. The same
+    id from the live app is an unknown product: no order, no generation."""
+    tx_id = "tx-beta-on-live"
+    jws = make_jws(
+        payload_overrides={"transactionId": tx_id, "productId": "beta.pack_30"}
+    )
+    body = _valid_body(tx_id=tx_id, product_id="beta.pack_30")
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": jws, **BEARER}
+    )
+    assert resp.status_code == 400
+    assert "unknown product_id" in resp.json()["detail"]
+    test_session.expire_all()
+    assert (await test_session.execute(select(GenerationOrder))).scalars().all() == []
+
+
+@pytest.mark.asyncio
 async def test_create_order_bad_language_422_is_reported(
     client: httpx.AsyncClient,
     make_jws: JWSFactory,
@@ -286,6 +394,83 @@ async def test_admin_reject_is_not_reported_as_lost_purchase(
     assert sentry_messages == []
 
 
+# #193 task 193.9: PACK_ORDERS_ENABLED=false pauses NEW orders server-side,
+# also for builds that ignore the app-config switch. Shipped iOS builds show a
+# failed create's `detail` verbatim and keep the StoreKit proof for the next
+# attempt, so the refusal must be a readable, localized sentence (not a crash
+# or an opaque code) and must never touch an order that already exists.
+
+
+@pytest.mark.asyncio
+async def test_paused_orders_refuse_new_paid_order_with_readable_message(
+    client: httpx.AsyncClient,
+    app_settings,
+    make_jws: JWSFactory,
+    test_session: AsyncSession,
+    arq_mock: MagicMock,
+    sentry_messages: list[str],
+) -> None:
+    app_settings.pack_orders_enabled = False
+    tx_id = "tx-paused-new"
+    jws = make_jws(payload_overrides={"transactionId": tx_id})
+
+    resp = await client.post(
+        "/v1/orders",
+        json=_valid_body(tx_id=tx_id),
+        headers={"X-StoreKit-JWS": jws, "Accept-Language": "sk-SK,sk;q=0.9,en;q=0.8", **BEARER},
+    )
+
+    assert resp.status_code == 503
+    assert resp.json()["detail"] == (
+        "Objednávanie je zatiaľ pozastavené. Platba ostáva uložená, skús to neskôr."
+    )
+    # Nothing written or queued: no generation spend while paused.
+    rows = (await test_session.execute(select(GenerationOrder))).scalars().all()
+    assert rows == []
+    arq_mock.enqueue_job.assert_not_awaited()
+    # Apple already charged: the refusal leaves the reconciliation trail.
+    assert any("orders_paused" in m and tx_id in m for m in sentry_messages), sentry_messages
+
+
+@pytest.mark.asyncio
+async def test_paused_orders_message_falls_back_to_english(
+    client: httpx.AsyncClient,
+    app_settings,
+) -> None:
+    app_settings.pack_orders_enabled = False
+    resp = await client.post(
+        "/v1/orders",
+        json=_valid_body(tx_id="admin-paused"),
+        headers={"X-Admin-Key": TEST_ADMIN_KEY, "Accept-Language": "de-DE", **BEARER},
+    )
+    assert resp.status_code == 503
+    assert resp.json()["detail"] == "Ordering is paused for now. Try again later."
+
+
+@pytest.mark.asyncio
+async def test_paused_orders_keep_serving_existing_paid_orders(
+    client: httpx.AsyncClient,
+    app_settings,
+    make_jws: JWSFactory,
+) -> None:
+    """An order created before the pause still replays (lost-response retry of
+    the same purchase) and still reports its status."""
+    tx_id = "tx-before-pause"
+    jws = make_jws(payload_overrides={"transactionId": tx_id})
+    headers = {"X-StoreKit-JWS": jws, **BEARER}
+    created = await client.post("/v1/orders", json=_valid_body(tx_id=tx_id), headers=headers)
+    assert created.status_code == 202, created.text
+    order_id = created.json()["order_id"]
+
+    app_settings.pack_orders_enabled = False
+
+    replay = await client.post("/v1/orders", json=_valid_body(tx_id=tx_id), headers=headers)
+    assert replay.status_code == 200, replay.text
+    assert replay.json()["order_id"] == order_id
+    status = await client.get(f"/v1/orders/{order_id}", headers={"X-Admin-Key": TEST_ADMIN_KEY})
+    assert status.status_code == 200, status.text
+
+
 @pytest.mark.asyncio
 async def test_create_order_language_de_accepted(
     client: httpx.AsyncClient,
@@ -304,6 +489,43 @@ async def test_create_order_language_de_accepted(
     tx_id = "tx-lang-de"
     jws = make_jws(payload_overrides={"transactionId": tx_id})
     body = {**_valid_body(tx_id=tx_id), "language": "de"}
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": jws, **BEARER}
+    )
+    assert resp.status_code == 202
+
+
+@pytest.mark.asyncio
+async def test_create_order_language_uk_rejected_until_listed(
+    client: httpx.AsyncClient,
+    make_jws: JWSFactory,
+    test_session: AsyncSession,
+    arq_mock: MagicMock,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """#231 — Ukrainian as a fourth language: uk stays dark until it is listed.
+
+    Unlike de, no installed build offers uk, so the soft "accept with a warning"
+    phase has nothing to protect; accepting it would generate (and bill for) a
+    Ukrainian pack while the language is supposed to be completely off. Listing
+    it in PACK_ORDER_LANGUAGES must open it with no code change.
+    """
+    monkeypatch.delenv("PACK_ORDER_LANGUAGES", raising=False)
+    tx_id = "tx-lang-uk-dark"
+    jws = make_jws(payload_overrides={"transactionId": tx_id})
+    body = {**_valid_body(tx_id=tx_id), "language": "uk"}
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": jws, **BEARER}
+    )
+    assert resp.status_code == 422
+    assert "uk" in resp.json()["detail"]
+    test_session.expire_all()
+    assert (await test_session.execute(select(GenerationOrder))).scalars().all() == []
+
+    monkeypatch.setenv("PACK_ORDER_LANGUAGES", "en,sk,cs,uk")
+    tx_id = "tx-lang-uk-listed"
+    jws = make_jws(payload_overrides={"transactionId": tx_id})
+    body = {**_valid_body(tx_id=tx_id), "language": "uk"}
     resp = await client.post(
         "/v1/orders", json=body, headers={"X-StoreKit-JWS": jws, **BEARER}
     )
@@ -370,6 +592,66 @@ async def test_create_order_prompt_too_long_422(
     )
     assert resp.status_code == 422
     assert "prompt" in resp.json()["detail"]
+
+
+@pytest.mark.asyncio
+async def test_create_order_stores_prompt_without_invisible_characters(
+    client: httpx.AsyncClient,
+    make_jws: JWSFactory,
+    test_session: AsyncSession,
+    arq_mock: MagicMock,
+) -> None:
+    """A bidi override makes the order list show a prompt that reads differently
+    from what generation gets; the stored prompt must be what the player sees."""
+    tx_id = "tx-prompt-invisible"
+    jws = make_jws(payload_overrides={"transactionId": tx_id})
+    body = {**_valid_body(tx_id=tx_id), "prompt": "Slovak \u202ecastles\x00\n90s"}
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": jws, **BEARER}
+    )
+    assert resp.status_code == 202
+    order = (
+        await test_session.execute(
+            select(GenerationOrder).where(GenerationOrder.transaction_id == tx_id)
+        )
+    ).scalar_one()
+    assert order.prompt == "Slovak castles\n90s"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("field", ["category", "theme"])
+async def test_create_order_category_theme_over_column_width_422(
+    client: httpx.AsyncClient,
+    make_jws: JWSFactory,
+    field: str,
+) -> None:
+    """#193: category/theme are String(64) columns. A longer value used to pass
+    validation and blow up on INSERT (500) after the purchase was verified;
+    it must be a clean 422 before any work is done."""
+    tx = f"tx-long-{field}"
+    jws = make_jws(payload_overrides={"transactionId": tx})
+    body = {**_valid_body(tx_id=tx), field: "x" * 65}
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": jws, **BEARER}
+    )
+    assert resp.status_code == 422
+    assert field in str(resp.json()["detail"])
+
+
+def test_order_request_accepts_category_theme_at_column_width() -> None:
+    """The cap is the column width, not tighter: 64 chars still validates."""
+    from app.api.v1.orders import CreateOrderRequest
+
+    req = CreateOrderRequest(
+        transaction_id="t",
+        product_id="pack_20",
+        prompt="p",
+        language="en",
+        target_count=20,
+        category="c" * 64,
+        theme="t" * 64,
+    )
+    assert len(req.category) == 64 and len(req.theme) == 64
 
 
 @pytest.mark.asyncio
@@ -736,3 +1018,40 @@ async def test_get_order_without_pack_reports_none_generation_status(
     data = resp.json()
     assert data["pack_generation_status"] is None
     assert data["actual_count"] is None
+
+
+@pytest.mark.asyncio
+async def test_get_order_serves_factcheck_counts_and_none_for_older_orders(
+    client: httpx.AsyncClient,
+    test_session: AsyncSession,
+) -> None:
+    """#256.3: the snapshot carries the whole-order fact-check counts the app
+    shows ("checked N, dropped M"); an order from before the counts serves None
+    so the app shows nothing rather than a made-up zero."""
+    counted = GenerationOrder(
+        transaction_id=f"tx-counts-{uuid.uuid4().hex}",
+        product_id="pack_20",
+        prompt="Solar system",
+        target_count=20,
+        language="en",
+        status="delivered",
+        factcheck_passed_count=20,
+        factcheck_dropped_count=7,
+    )
+    older = GenerationOrder(
+        transaction_id=f"tx-nocounts-{uuid.uuid4().hex}",
+        product_id="pack_20",
+        prompt="Solar system",
+        target_count=20,
+        language="en",
+        status="delivered",
+    )
+    test_session.add_all([counted, older])
+    await test_session.commit()
+
+    headers = {"X-Admin-Key": TEST_ADMIN_KEY}
+    data = (await client.get(f"/v1/orders/{counted.id}", headers=headers)).json()
+    assert (data["factcheck_passed_count"], data["factcheck_dropped_count"]) == (20, 7)
+    data = (await client.get(f"/v1/orders/{older.id}", headers=headers)).json()
+    assert data["factcheck_passed_count"] is None
+    assert data["factcheck_dropped_count"] is None

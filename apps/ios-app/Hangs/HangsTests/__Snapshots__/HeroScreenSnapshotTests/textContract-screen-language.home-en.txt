@@ -1,64 +1,40 @@
 # texts
-trubbo.
-your plan
-18
-of 30 free questions left
-resets in 13 days
-Upgrade
-quiz
-English
-Slovenčina
-Čeština
-Quiz language
-English
-Quiz language
-English
+setup-voice
+Voice
+Listens for commands
+setup-timed
+Timed
+No countdown
+Category
+All Categories
+Category
+All Categories
+Difficulty
 Easy
 Medium
 Hard
 Random
 Difficulty
-Medium
 Difficulty
+Easy
 Medium
-All Categories
-Science & Nature
-History
-Geography & World
-Movies & Music
-Sports
-Food & Everyday Life
-Entertainment
-Categories
-All Categories
-Categories
-All Categories
+Hard
+Random
+Difficulty
+Volume
+All quiz settings
+Profile
+trubbo
+Settings
 Start
 # identifiers
-home.moreSettings
-home.freePlanUpgradeButton
-home.freePlanCard
-home.planLabel
-home.planPrimary
-home.planCaption
-home.freePlanReset
-home.freePlanUpgrade
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
+home.tile.voice
+home.tile.timed
 home-categories-menu
-home.category.all
-home.category.science-nature
-home.category.history
-home.category.geography-world
-home.category.movies-music
-home.category.sports
-home.category.food-everyday
-home.category.entertainment
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
+home.profile
+home.settings
 home.startQuiz

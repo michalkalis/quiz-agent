@@ -1,0 +1,111 @@
+{
+ "keep": [
+  "373f8d0f-df6c-412d-bb6a-2acc747e149e",
+  "22292220-39d2-4afb-a624-742d521d7f1c",
+  "93d16fcb-d375-45d4-9430-cbbf0100ebc7",
+  "b3bb6ee2-74ae-431c-bf88-85d758e482cf",
+  "d89f9c11-1d60-4a18-8a17-003ccb66cfb9",
+  "f2c488e9-60eb-4f8e-ae2f-dc8b0cc19981",
+  "56b91150-1fcd-43a5-97c5-4e9b30265dde",
+  "e802fb9f-82fc-4ad6-8405-b159121d1351",
+  "4ebab7b9-f903-4416-9cf3-86f68701dc58",
+  "3e34f15e-838c-4d40-a70d-e4d7e4e00065",
+  "dc2ade0c-8406-43b5-aeeb-23a0cc91834d",
+  "99414941-76a5-45d1-9e46-c1ac70120b26",
+  "16f161c0-9759-476b-a026-052a2efc66a8",
+  "4fd819c6-4234-4ab4-af04-5c4d89b400dd",
+  "55dec4e4-1d47-4fe5-aa07-3e5cea6f13b3",
+  "904b8971-0cf8-449e-9356-4a260800f114",
+  "e54aa89a-ae6d-433e-b049-f2c1a67b2a0b",
+  "3cba574e-2ce9-4c91-b457-47c7ad21e3e5",
+  "69f6b6f1-d5ba-4912-b3d5-3febddec8698",
+  "cd540fba-b8b7-4f43-92cb-6a68d3404d53",
+  "9829b7b3-a7a9-4a70-b903-72e902f0ea91",
+  "b063ac2e-f9d0-4c34-9352-8e454d288c99",
+  "e92e96cd-c7bb-4f92-b8b8-24e72fa1dc38",
+  "f8c4401e-d7c6-498e-abdd-4217071df99f",
+  "35832a4b-ff6e-41e0-b788-11898f2aed79",
+  "9b34153a-1444-46b0-97fa-cd1afa0065c5",
+  "10925560-7dac-4d8b-bfa6-7857cdb2a14c",
+  "81e165f8-1ae0-499d-89e3-902536e4e306"
+ ],
+ "drop": [
+  {
+   "id": "4d131e7a-edb3-42d7-b510-44698a284ea0",
+   "why": "spoiler",
+   "note": "Empire State climb and plane attack is the film's ending",
+   "pass": 1
+  },
+  {
+   "id": "2d0b622a-088b-4eca-826c-16999b949025",
+   "why": "spoiler",
+   "note": "explanation reveals the gardener is secretly king Miroslav",
+   "pass": 1
+  },
+  {
+   "id": "1443c0b0-fbf6-4460-9bcd-61b3850f3fdd",
+   "why": "spoiler",
+   "note": "climax of Chamber of Secrets, killing the basilisk",
+   "pass": 1
+  },
+  {
+   "id": "d5dc1605-d498-45a2-82b6-59fcdbf00fbf",
+   "why": "violence",
+   "note": "explanation says they will kill the rooster",
+   "pass": 1
+  },
+  {
+   "id": "649bafd1-a051-45cd-aefe-9cb63ee89b40",
+   "why": "dup_set",
+   "note": "same Krtko pants fact as b063ac2e",
+   "pass": 1
+  },
+  {
+   "id": "722dbd54-b471-46e0-8091-4aa1fa1574e4",
+   "why": "dup_set",
+   "note": "same Scrat acorn fact as 9829b7b3",
+   "pass": 1
+  },
+  {
+   "id": "36e2cecf-b989-4de6-aa0b-daf7f967b323",
+   "why": "verify_drop",
+   "note": "The question is ambiguous. Home Alone 2: Lost in New York also has paint cans swinging down the stairs and a paint shelf falling on the thieves. A second Christmas film therefore fits the question.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "cd540fba-b8b7-4f43-92cb-6a68d3404d53",
+   "field": "correct_answer",
+   "new": "žemľu so šunkou",
+   "why": "Zdroj hovorí o ham rolls (žemle so šunkou), nie so salámou; správna odpoveď má byť šunka, salámu ponechať ako akceptovanú alternatívu."
+  },
+  {
+   "id": "cd540fba-b8b7-4f43-92cb-6a68d3404d53",
+   "field": "alternative_answers",
+   "new": [
+    "žemle so šunkou",
+    "šunkovú žemľu",
+    "rožok so šunkou",
+    "žemľu so salámou",
+    "žemle so salámou",
+    "rožok so salámou",
+    "obloženú žemľu",
+    "žemľu"
+   ],
+   "why": "Zdroj hovorí o ham rolls (žemle so šunkou), nie so salámou; správna odpoveď má byť šunka, salámu ponechať ako akceptovanú alternatívu."
+  },
+  {
+   "id": "cd540fba-b8b7-4f43-92cb-6a68d3404d53",
+   "field": "explanation",
+   "new": "Rex miluje žemle so šunkou a kolegovi Stockingerovi ich pokojne zje spred nosa.",
+   "why": "Zdroj hovorí o ham rolls (žemle so šunkou), nie so salámou; správna odpoveď má byť šunka, salámu ponechať ako akceptovanú alternatívu."
+  },
+  {
+   "id": "9b34153a-1444-46b0-97fa-cd1afa0065c5",
+   "field": "question",
+   "new": "Koho sa vo filme Monsters, a.s. boja samotné príšery?",
+   "why": "The fact is supported: monsters believe children are toxic. But the Slovak title is wrong. Příšerky s.r.o. is the Czech title, and the Slovak one is Monsters, a.s. (Apple TV SK listing, Slovak Wikipedia)."
+  }
+ ]
+}

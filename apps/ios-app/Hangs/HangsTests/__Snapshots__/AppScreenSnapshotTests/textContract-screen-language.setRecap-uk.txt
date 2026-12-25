@@ -1,0 +1,28 @@
+# texts
+Geography
+0
+з 10
+Правильно 1 · Неправильно 1 · Пропущено 1
+Найважче вгадане: Paris
+Питання
+Прослухай підсумок
+What is the capital of France?
+Paris
+Which river flows through Budapest?
+Danube
+How many strings does a standard violin have?
+Four
+Наступна вікторина
+Додому
+# identifiers
+recap.close
+recap.hero
+completion.breakdown
+recap.highlight
+recap.cards
+recap.playSummary
+recap.row.1
+recap.row.2
+recap.row.3
+recap.playAgain
+recap.home

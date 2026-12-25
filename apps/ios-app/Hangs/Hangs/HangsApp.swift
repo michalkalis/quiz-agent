@@ -11,10 +11,23 @@ import SwiftUI
 
 @main
 struct HangsApp: App {
-    @StateObject private var appState = AppState()
+    @StateObject private var appState: AppState
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+        // Built here, not lazily by the first view: the CarPlay scene can
+        // connect while the phone is locked and no phone view exists (#97).
+        let appState = AppState()
+        _appState = StateObject(wrappedValue: appState)
+        #if CARPLAY
+            CarPlaySceneDelegate.appState = appState
+        #endif
+        #if DEBUG
+            UITestSupport.roomInvites = appState.roomInvites
+            UITestSupport.sharedQuizInbox = appState.sharedQuizInbox
+            UITestSupport.disableAnimationsIfRequested()
+        #endif
+
         // Skip Sentry on simulator — only real-device debug + release builds report.
         // Simulator runs are noisy (hot reloads, repeated launches) and would burn through quota.
         guard !Config.isSimulator, !Config.sentryDSN.isEmpty else { return }
@@ -35,8 +48,8 @@ struct HangsApp: App {
             options.sendDefaultPii = false
             options.beforeSend = Self.scrubEvent
 
-            // Structured Logs (experimental in sentry-cocoa 8.x; moves to options.enableLogs in 9.0)
-            options.experimental.enableLogs = true
+            // Structured Logs (top-level option since sentry-cocoa 9.0)
+            options.enableLogs = true
 
             // #109: our own in-app feedback UI (feedback chip + Settings row →
             // FeedbackView) replaces Sentry's shake widget so there is exactly one
@@ -64,14 +77,22 @@ struct HangsApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView(appState: appState)
-                .environmentObject(appState)
+            // #193 task 193.9: a forced update covers the whole app.
+            AppUpdateGate(store: appState.appConfig) {
+                ContentView(appState: appState)
+                    .environmentObject(appState)
+            }
+                .environment(\.locale, appState.interfaceLocale)
                 // #188 G9: past accessibility3 a single word ("Slovenčina",
                 // "Automaticky") no longer fits a row even stacked and breaks
                 // mid-word. A screen may set a lower cap of its own.
                 .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                 .onOpenURL { url in
                     Logger.quiz.info("📱 onOpenURL: \(url.absoluteString, privacy: .public)")
+                    // #212: a game invite (QR code or shared link).
+                    if appState.roomInvites.receive(url) { return }
+                    // #232: a friend's quiz link.
+                    if appState.sharedQuizInbox.receive(url) { return }
                     #if DEBUG
                     Task { @MainActor in
                         await UITestSupport.handleTestURL(url)
@@ -84,22 +105,28 @@ struct HangsApp: App {
                 .task {
                     await Self.warmUpBackend()
                 }
-                // #168 DD14: fetch the servable language lists once per launch
-                // so the pickers offer exactly what the backend will accept.
-                // Best-effort — failure leaves the cached/compiled lists.
+                // #168 DD14 + #231: the servable language lists (see AppState).
                 .task {
-                    await LanguageAvailability.shared.refresh()
+                    await appState.refreshLanguages()
                 }
                 // Mic-in-background fix: UIBackgroundModes audio keeps TTS
                 // playing while driving, but the mic INPUT must never survive
                 // backgrounding. Route phase changes to the quiz view model,
                 // which tears down input on .background and re-arms on .active.
-                .onChange(of: scenePhase) { _, newPhase in
+                // The phone window's OWN phase, not the app-wide one: a live
+                // CarPlay screen keeps the app active while the phone is locked.
+                .modifier(WindowScenePhaseRelay { newPhase in
                     appState.quizViewModel?.handleScenePhase(newPhase)
-                }
+                })
                 // #51: `app_opened` + flushing queued analytics on background.
                 .onChange(of: scenePhase, initial: true) { _, newPhase in
                     appState.trackScenePhase(newPhase)
+                }
+                // #193 task 193.9: re-read the server switches on every launch
+                // and return to the foreground. Fails open.
+                .onChange(of: scenePhase, initial: true) { _, newPhase in
+                    guard newPhase == .active else { return }
+                    Task { await appState.appConfig.refresh() }
                 }
         }
     }
@@ -141,7 +168,7 @@ struct HangsApp: App {
                     data[key] = "[REDACTED]"
                     mutated = true
                 }
-                if mutated { crumb.data = data }
+                if mutated { crumb.setData(data) }
             }
         }
 
@@ -153,5 +180,16 @@ struct HangsApp: App {
         event.extra = extra
 
         return event
+    }
+}
+
+/// Reads the scene phase from inside the window, where it is that window's
+/// own phase; read in `App` it is the aggregate of every scene (#97).
+private struct WindowScenePhaseRelay: ViewModifier {
+    let onChange: (ScenePhase) -> Void
+    @Environment(\.scenePhase) private var scenePhase
+
+    func body(content: Content) -> some View {
+        content.onChange(of: scenePhase) { _, newPhase in onChange(newPhase) }
     }
 }

@@ -90,17 +90,35 @@ _PRICE_TABLE_USD_PER_1M: dict[str, dict[str, float]] = {
     # (quiz_shared.llm.factory.ANSWERABILITY = "deepseek-v4-flash" ->
     # OpenRouter slug "deepseek/deepseek-v4-flash").
     "deepseek-v4-flash": {"input": 0.15, "output": 0.60},
-    # #166 increment 2 — FACTCHECK role on the direct Anthropic API (list
-    # price; the 2026 intro discount is lower, so this over- rather than
-    # under-states cost). Token cost only: the server-side web_search tool's
-    # $10/1k-searches fee is billed per request, not per token, and is not
-    # counted here.
-    "claude-sonnet-5": {"input": 3.00, "output": 15.00},
+    # Anthropic API list prices (claude-api reference, cached 2026-10-06;
+    # #196 — Claude calls now run on the direct API). Token cost only: the
+    # server-side web_search tool's $10/1k-searches fee is billed per request
+    # and is not counted here. Dashed keys match what the Anthropic API
+    # reports; dotted keys match OpenRouter slugs. Longest-key-first matching
+    # keeps "claude-opus-5-5" from falling through to "claude-opus-5".
+    "claude-fable-5-1": {"input": 10.00, "output": 50.00},
+    "claude-fable-5.1": {"input": 10.00, "output": 50.00},
+    "claude-fable-5": {"input": 10.00, "output": 50.00},
+    "claude-opus-5-6": {"input": 4.00, "output": 20.00},
+    "claude-opus-5.6": {"input": 4.00, "output": 20.00},
+    "claude-opus-5-5": {"input": 4.00, "output": 20.00},
+    "claude-opus-5.5": {"input": 4.00, "output": 20.00},
+    "claude-opus-5": {"input": 5.00, "output": 25.00},
+    "claude-sonnet-5-5": {"input": 2.00, "output": 10.00},
+    "claude-sonnet-5.5": {"input": 2.00, "output": 10.00},
+    "claude-sonnet-5": {"input": 2.00, "output": 10.00},
+    # Prompts up to 100k tokens; $0.50/$2.50 beyond (not modelled — this
+    # table is per-model, not per-request-size).
+    "claude-haiku-5-5": {"input": 0.10, "output": 0.50},
+    "claude-haiku-5.5": {"input": 0.10, "output": 0.50},
     # #166 provider swap (2026-08-26) — FACTCHECK role on the direct OpenAI
     # Responses API (list price, verified developers.openai.com/api/docs/
     # pricing 2026-08-26). Token cost only: the web_search tool's $10/1k-calls
     # fee is per call, not per token — FactVerifier adds it separately.
     "gpt-5-mini": {"input": 0.25, "output": 2.00},
+    # FACTCHECK since 2026-12-13 (gpt-5-mini retired). List price after the
+    # 2026-07-30 cut, checked 2026-12-13.
+    "gpt-5.6-luna": {"input": 0.20, "output": 1.20},
 }
 _PRICE_KEYS_BY_LENGTH_DESC = sorted(_PRICE_TABLE_USD_PER_1M, key=len, reverse=True)
 
@@ -124,8 +142,14 @@ def cost_cents_for(model: str, input_tokens: int, output_tokens: int) -> float:
 
 
 def _price_for_model(model_id: str) -> dict[str, float] | None:
-    """Best-effort price lookup by substring match; `None` when unpriced."""
+    """Best-effort price lookup by substring match; `None` when unpriced.
+
+    A ``session:`` id runs on the Claude subscription and costs nothing per
+    call, whatever version it names.
+    """
     lowered = model_id.lower()
+    if lowered.startswith("session:"):
+        return None
     for key in _PRICE_KEYS_BY_LENGTH_DESC:
         if key in lowered:
             return _PRICE_TABLE_USD_PER_1M[key]

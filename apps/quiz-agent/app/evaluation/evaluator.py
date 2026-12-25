@@ -5,13 +5,17 @@ Ported from graph.py:445-518
 
 import logging
 import re
-from typing import Tuple
+from typing import Tuple, Any
 
-from quiz_shared.llm import factory as llm_factory
 from quiz_shared.models.question import Question
+from quiz_shared.sentry_privacy import user_text_log
 from quiz_shared.utils.text_normalization import normalize_text
 
+from .. import hot_path_llm
+from ..config import get_settings
+from ..usage.ai_grading_cap import ai_grading_allowed
 from .mcq_matcher import match_option
+from .phonetic_match import phonetic_matches
 from .voice_match import sounds_like_any
 
 logger = logging.getLogger(__name__)
@@ -30,15 +34,20 @@ class AnswerEvaluator:
     2. LLM path: Nuanced evaluation for partial credit
     """
 
-    def __init__(self, model: str = "gpt-4o-mini", temperature: float = 0.3):
+    def __init__(self, model: str | None = None, temperature: float = 0.3):
         """Initialize answer evaluator.
 
         Args:
-            model: OpenAI model for evaluation
+            model: Model id; default EVAL_MODEL env, else Claude Haiku 5.5 (#196)
             temperature: Lower temperature for deterministic evaluation
         """
-        self.client = llm_factory.openai_client(async_=True)
-        self.model = llm_factory.resolve_model(model)
+        self.client = hot_path_llm.client()
+        # Anthropic-SDK-shaped client for Claude ids; None = the shared direct
+        # client. Injected by the eval harness to record real Claude calls.
+        self.claude_client: Any = None
+        # Not gateway-resolved (#207.11): the answer path talks to Anthropic
+        # and OpenAI directly, never through LLM_GATEWAY.
+        self.model = model or hot_path_llm.role_model("EVAL_MODEL")
         self.temperature = temperature
 
     async def evaluate(
@@ -102,12 +111,24 @@ class AnswerEvaluator:
         if sounds_like_any(
             user_answer, [str(scoring_answer), *question.alternative_answers]
         ):
-            logger.info(
+            user_text_log.info(
                 "Sound-alike accepted without LLM: heard=%r expected=%r",
                 user_answer,
                 str(scoring_answer),
             )
             return "correct", 1.0
+
+        # #204.6: same pronunciation key (sk/cs/en spelling rules) as the answer
+        # or an alternative, and not that of a wrong option. Flag-gated.
+        if get_settings().answer_phonetic_match and phonetic_matches(
+            user_answer, [str(scoring_answer), *question.alternative_answers]
+        ):
+            logger.info("Phonetic key accepted without LLM")
+            return "correct", 1.0
+
+        # #218.7: a player past the daily AI cap is graded by the fast path only.
+        if not await ai_grading_allowed():
+            return "incorrect", 0.0
 
         # LLM evaluation for nuanced scoring
         result = await self._llm_evaluate(
@@ -192,6 +213,7 @@ class AnswerEvaluator:
         eval_prompt = f"""You are a fair quiz answer evaluator for a voice quiz played in a car. Compare the user's answer to the correct answer.
 
 The user's answer is a speech-to-text transcript of the player talking in a moving car. The recogniser is set to the language of the quiz, so it makes predictable mistakes: foreign words and names come back respelled the way they sound in that language, or as a similar-sounding real word or brand name (e.g. "Carling" or "Karling" for "curling"), and road noise can swap or drop a sound.
+The transcript may contain a spelled-out answer: letters the player spelled are joined into one word (e.g. "VAH" for "Váh"), so judge the word it spells.
 
 Question: {question_text}
 Correct Answer: {correct_answer}
@@ -201,22 +223,28 @@ Rules:
 - "correct": The answer captures the key concept correctly. Accept:
   - Valid paraphrases that express the same fact in different words (e.g., "his parachute didn't open" for "His parachute failed to open", "it goes faster than sound" for "It breaks the sound barrier")
   - Anything matching one of the Also Accepted Answers, if listed
-  - Shorter forms that contain the essential element (e.g., "sequoia" for "giant sequoia", "carbon" for "carbon dioxide")
+  - Shorter forms of the same name (e.g., "sequoia" for "giant sequoia", "Lincoln" for "Abraham Lincoln")
+  - Synonyms, symbols and other-language names of the same thing (e.g., "F" or "fluorine" for "fluór")
   - Common abbreviations (NYC for New York City, WW2 for World War II)
   - Minor spelling errors that don't change the meaning
   - Transcripts that SOUND like the correct answer when read aloud, even when spelled differently or when they happen to spell a different real word or brand (e.g., "Carling" for "curling", "Šekspír" for "Shakespeare", "Njuton" for "Newton")
-  - More specific correct answers (e.g., "carbon dioxide" when answer is "carbon")
+- An answer that names a DIFFERENT thing than the one asked for is "incorrect" (not partially_correct or partially_incorrect), even when it is related to, made from, or contains the correct answer: a compound or product for its element, a material for its ingredient, a country for its capital, a band for its singer, a whole for its part. Example: the question asks which element besides carbon makes up the polymer on non-stick pans (answer: fluorine); "Teflon" is the polymer itself, not the element, so it is "incorrect", while "fluorine", "F" or "fluór" is "correct". Likewise "carbon dioxide" is not "carbon".
 - Never accept a sound-alike that names a different answer that would itself be a plausible answer to this question (e.g., "Manet" when the answer is "Monet", "Austria" for "Australia", "Iraq" for "Iran"). Numbers, years and ordinals must be the same number, whether spoken as words or digits ("Henry VII" is not "Henry VIII").
 - "partially_correct": Has the right general idea but missing important qualifiers or has minor factual errors
 - "partially_incorrect": Mentions something related but is mostly wrong
 - "incorrect": Completely wrong, unrelated, or nonsensical answer
 
-The key principle: judge what the player most likely SAID, not how it was spelled. If the user clearly knows the answer, mark it correct; when the only doubt comes from the transcription, give the player the benefit of the doubt.
+The key principle: judge what the player most likely SAID, not how it was spelled. If the user clearly names the asked-for answer, mark it correct; when the only doubt comes from the transcription, give the player the benefit of the doubt.
 If they're in the right ballpark but not quite there, mark it partially_correct.
 
 Respond with EXACTLY one of these words: correct, partially_correct, partially_incorrect, incorrect"""
 
-        response = await self.client.chat.completions.create(
+        # #193 (193.11): bounded — a provider outage raises JudgeUnavailable
+        # in seconds; every deterministic path above has already run.
+        response = await hot_path_llm.complete(
+            self.client,
+            claude_llm=self.claude_client,
+            stage="evaluate",
             model=self.model,
             temperature=self.temperature,
             messages=[

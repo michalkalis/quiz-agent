@@ -21,12 +21,14 @@ from quiz_shared.llm import factory as llm_factory
 import os
 
 from quiz_shared.models.question import GenerationProvenance, Question
+from .classification import CATEGORIES
 from .prompt_builder import PromptBuilder, STRUCTURED_MCQ_FORMAT_NOTE
 from . import inline_options
 from .mcq_answer import resolve_mcq_answer
 from .pattern_routing import verification_mode
 from .examples import example_corpus_path
 from ..scoring.multi_model_scorer import resolve_correct_answer
+from .. import audience as order_audience
 from .. import feature_flags
 
 logger = logging.getLogger(__name__)
@@ -37,6 +39,67 @@ logger = logging.getLogger(__name__)
 # call the order fans out into (open slice, best-of-N batch, MCQ sub-batches)
 # carries it; a ContextVar keeps concurrent orders on one generator apart.
 _ORDER_BRIEF: ContextVar[str] = ContextVar("order_brief", default="")
+# #236 — the order's audience (`app.audience`), carried the same way. A child
+# band swaps the generic (direct) prompt for its kids variant; None/"adults"
+# leave every prompt exactly as before.
+_ORDER_AUDIENCE: ContextVar[Optional[str]] = ContextVar("order_audience", default=None)
+
+# #236 — prompt_version stamped on questions written with the kids template.
+KIDS_PROMPT_VERSION = "direct_kids_v1"
+
+# #261 (founder 2026-12-13, `GEN_PLAIN_STEM`, on by default): testers found the
+# questions overcomplicated — a story or fun fact in front of the actual
+# question. Style: "mostly direct, occasionally with a story". One block,
+# appended LAST to every adult prompt (direct, fact-first, entertainment, MCQ
+# sub-batches) so it outranks the reveal/footholds/house-style wording above
+# it. The open puzzle slice and the kids prompt keep their own shape.
+# Bump the version whenever the text changes; it is stamped on provenance.
+PLAIN_STEM_VERSION = "2026-12-13b"
+_PLAIN_STEM_SECTION = """
+
+## PLAIN QUESTION RULE (overrides everything above about how `question` is worded)
+
+Players find long questions tiring: a story or a fun fact in front of the actual question. The `question` field is now plain and direct:
+- About four in five questions of this batch are ONE sentence that asks the thing directly. Aim for 15 words or fewer; 18 words is the hard limit.
+- At most one in five may be a short context + the question, for variety: at most two short sentences and 22 words in total. Use it only when the context is needed to make the question interesting or unambiguous; never a second fun fact, never a list of dates. In a batch of fewer than five, at most one.
+- Anything longer is thrown away: one sentence over 18 words, two sentences over 22 words, or three sentences. So are context questions beyond the one-in-five share.
+- In a direct question: no backstory, no date, no second fact, unless the question cannot be understood without it.
+- No reveal or riddle framing, no "what am I", no question that only makes sense after a story ("Which one?", "What is it?").
+- The interesting fact goes into `explanation` (1–2 spoken sentences, as before), never into the question.
+- The question still must not give the answer away, and exactly one answer must be correct. If the plain question would be ambiguous, add the smallest qualifier (a year, a country, "the original singer"), not a story.
+- This overrides the instructions above about reveals, surprise, footholds, creative shapes, setup sentences and the longer example questions. Surprise now comes from which fact you pick and from the explanation, not from the wording of the question. Everything else above still applies: topics, output language, answers, MCQ options and the response format.
+
+Not: "Stranger Things' fourth season sent Running Up That Hill, a 1985 song, back to the top of the world charts in 2022. Which British singer originally recorded it?"
+Instead: "Which singer recorded Running Up That Hill?" (Kate Bush), with the explanation: "Stranger Things brought the 1985 song back to the top of the world charts in 2022."
+"""
+
+# #238 (`GEN_CHECKED_CLAIMS`, on by default since the founder approved the
+# comparison run on 2026-12-20): the 2026-12 subscription fact-check pulled 746 of 4,207 approved
+# questions; 550 for a claim in the explanation and 172 for a context claim in
+# the question, while the answer itself was almost always right. The writer
+# has no source in front of it, so the rule asks for restraint instead:
+# nothing beyond what it is as sure of as of the answer. Appended LAST to
+# every prompt (kids and open included), after the plain-question rule.
+# Bump the version whenever the text changes; it is stamped on provenance.
+CHECKED_CLAIMS_VERSION = "2026-12-18"
+_CHECKED_CLAIMS_SECTION = """
+
+## CHECKED CLAIMS RULE (overrides everything above about what `explanation` may say)
+
+After you write, a fact-checker reads every sentence against a source: the question, the options, the answer AND the explanation. In the last audit one question in six was pulled, and in three cases out of four the answer was right: the question died on a side detail in the explanation or in a context sentence. A plain explanation that is true beats a colourful one that is nearly true.
+- `explanation` says why the answer is the answer, with facts you are as sure of as of the answer itself. If that takes one sentence, write one sentence. Never add a second fun fact to fill the space.
+- Every detail is a claim that gets checked: a number, a year, a name, a title, a place, a cause ("because", "which is why"), a count or an order ("the second", "three times", "for 20 years"). Keep a detail only if you would stake the whole question on it. If you are reaching or half-remembering, leave it out; do not replace it with a vaguer guess.
+- No "first", "only", "oldest", "largest", "most", "never", "always", "still", "to this day" unless that is the well-documented fact the question is built on.
+- No figures that change or that you cannot date: view and sales counts, rankings, current records, prices, "currently", "recently", "this year".
+- No embellishment presented as fact: no invented scene, quote, motive, reaction or anecdote, no "legend has it".
+- Mind near-twins: works, people and places with similar names, original versus remake, a nomination versus a win, a founding versus an opening.
+- The same holds for a context sentence in `question` and for every MCQ option.
+- Writing in a language other than English: state exactly the facts you would state in English. Add nothing local you are not certain of: no local title, dubbing actor, local release or broadcast date, local record or local name of a thing.
+- Everything else above still applies; an explanation is still 1-2 spoken sentences and must not just repeat the answer.
+
+Not: "Giorgio Moroder won his second Oscar for the song, recorded in one afternoon, and it remains the best-selling film single ever."
+Instead: "Giorgio Moroder wrote the song for the film and won the Oscar for best original song with it."
+"""
 
 try:
     from ..sourcing.models import Fact
@@ -114,11 +177,17 @@ _SOURCE_MATCH_STOPWORDS = frozenset({
     "how", "why", "than", "then", "into", "about", "over", "after", "before",
     "more", "most", "some", "any", "all", "one", "two", "first", "also", "has",
     "have", "had", "but", "not", "you", "your", "they", "their", "them",
+    # #231: Ukrainian glue words, so Cyrillic overlap is also driven by content.
+    "хто", "що", "яка", "який", "яке", "які", "якого", "коли", "де", "як",
+    "чому", "цей", "ця", "це", "ці", "для", "від", "про", "при", "або", "але",
+    "його", "вона", "вони", "був", "була", "було", "були", "між", "після",
+    "перед", "понад", "також", "один", "одна", "перший", "першим",
 })
 
 
 def _content_tokens(*texts: object) -> set[str]:
-    """Lowercased alphanumeric content tokens (len >= 3, stopwords removed).
+    """Lowercased content tokens (len >= 3, stopwords removed), letters of any
+    alphabet (#231: Cyrillic Ukrainian; ASCII text tokenizes as before).
 
     The match key for `_best_matching_fact`: shared content words between a
     question and a fact signal that the question was built from that fact.
@@ -127,7 +196,7 @@ def _content_tokens(*texts: object) -> set[str]:
     for text in texts:
         if not text:
             continue
-        for raw in re.findall(r"[a-z0-9]+", str(text).lower()):
+        for raw in re.findall(r"[^\W_]+", str(text).lower()):
             if len(raw) >= 3 and raw not in _SOURCE_MATCH_STOPWORDS:
                 tokens.add(raw)
     return tokens
@@ -209,9 +278,8 @@ class MCQQuestionItem(BaseModel):
         description=(
             "Player-facing category filter id. When the prompt names an order "
             "category, copy it exactly; otherwise classify this question as "
-            "one of: general | adults | kids | wizarding-world | superheroes "
-            "| disney | football | sports-mix (use 'general' when nothing "
-            "themed fits)"
+            "exactly one of: " + " | ".join(CATEGORIES) + " (see DIFFICULTY & "
+            "CATEGORY in the prompt)"
         ),
     )
     difficulty: Optional[str] = Field(
@@ -342,6 +410,13 @@ class AdvancedQuestionGenerator:
             )
 
         self.prompt_builder = PromptBuilder(template_path=template_path)
+        # #236 — kids variant of the direct prompt, picked per order in
+        # `_build_batch_prompt` for a child-band audience.
+        self.kids_prompt_builder = PromptBuilder(
+            template_path=os.path.join(
+                current_dir, "..", "..", "prompts", "question_generation_direct_kids.md"
+            )
+        )
 
         # Load V3 fact-first template (used when source_facts provided).
         # #153 Phase A: an explicit override must exist — a typo'd experiment
@@ -436,6 +511,7 @@ class AdvancedQuestionGenerator:
         mcq_emphasis: bool = False,
         open_count: int = 0,
         order_brief: str = "",
+        audience: Optional[str] = None,
     ) -> List[Question]:
         """Generate questions using multi-stage quality pipeline.
 
@@ -480,6 +556,8 @@ class AdvancedQuestionGenerator:
             order_brief: #192 — rendered ``order_brief_section`` (the
                 player's request + output language) appended to every
                 generation prompt of this call. Empty = no tail.
+            audience: #236 — the order's audience; a child band writes the
+                generic-path batches with the kids prompt. None = adults.
 
         Returns:
             List of Question objects with quality metadata
@@ -495,6 +573,7 @@ class AdvancedQuestionGenerator:
             ... )
         """
         token = _ORDER_BRIEF.set(order_brief)
+        audience_token = _ORDER_AUDIENCE.set(audience)
         try:
             return await self._generate_questions(
                 count=count,
@@ -513,6 +592,7 @@ class AdvancedQuestionGenerator:
                 open_count=open_count,
             )
         finally:
+            _ORDER_AUDIENCE.reset(audience_token)
             _ORDER_BRIEF.reset(token)
 
     async def _generate_questions(
@@ -912,8 +992,18 @@ class AdvancedQuestionGenerator:
                 )
             if reason is None:
                 reason = craft_guards.units_reason(
-                    q.question, q.correct_answer, q.possible_answers
+                    q.question, q.correct_answer, q.possible_answers,
+                    language=q.language,
                 )
+            # #261: only stems written under the plain-stem rule (kids keep
+            # their own shape).
+            if (
+                reason is None
+                and feature_flags.gen_plain_stem()
+                and q.generation_metadata is not None
+                and "plain_stem" in q.generation_metadata.extra
+            ):
+                reason = craft_guards.plain_stem_reason(q.question)
             if reason is not None:
                 filtered += 1
                 logger.warning(
@@ -1082,9 +1172,9 @@ class AdvancedQuestionGenerator:
 
         # Parse response
         questions = self._parse_response(
-            response.content,
+            llm_factory.message_text(response),
             default_difficulty=difficulty or "medium",
-            default_category=categories[0] if categories else "general"
+            default_category=categories[0] if categories else ""
         )
 
         return self._finalize_questions(
@@ -1160,6 +1250,15 @@ class AdvancedQuestionGenerator:
 
         # Build the facts section for V3 prompt
         extra_kwargs = {}
+        # #236 — a child-band order writes its generic-path batches with the
+        # kids prompt, band and difficulty as two separate axes. Open and
+        # fact-first never run for one (GenerationStage / PackGenerator).
+        band = _ORDER_AUDIENCE.get()
+        if not use_open and not use_fact_first and order_audience.is_child(band):
+            prompt_builder = self.kids_prompt_builder
+            prompt_version = KIDS_PROMPT_VERSION
+            extra_kwargs["band_section"] = order_audience.band_section(band)
+            extra_kwargs["difficulty_player"] = order_audience.difficulty_player(band)
         if use_fact_first:
             facts_section = self._format_facts_section(source_facts)
             extra_kwargs["facts_section"] = facts_section
@@ -1200,6 +1299,14 @@ class AdvancedQuestionGenerator:
             generation_model=self.generation_model,
             **extra_kwargs,
         ) + _ORDER_BRIEF.get()
+        if (
+            feature_flags.gen_plain_stem()
+            and not use_open
+            and prompt_builder is not self.kids_prompt_builder
+        ):
+            prompt += _PLAIN_STEM_SECTION
+        if feature_flags.gen_checked_claims():
+            prompt += _CHECKED_CLAIMS_SECTION
         return prompt, prompt_version, use_open, use_fact_first
 
     def _prompt_message_content(self, prompt: str):
@@ -1291,6 +1398,17 @@ class AdvancedQuestionGenerator:
                     "stage": "initial_generation",
                     "escape_hatch": feature_flags.v3_escape_hatch(),
                     "gen_craft_guards": feature_flags.gen_craft_guards(),
+                    **(
+                        {"plain_stem": PLAIN_STEM_VERSION}
+                        if feature_flags.gen_plain_stem()
+                        and prompt_version not in ("open", KIDS_PROMPT_VERSION)
+                        else {}
+                    ),
+                    **(
+                        {"checked_claims": CHECKED_CLAIMS_VERSION}
+                        if feature_flags.gen_checked_claims()
+                        else {}
+                    ),
                     **(
                         {"why_interesting": why_interesting}
                         if why_interesting
@@ -1405,15 +1523,17 @@ class AdvancedQuestionGenerator:
         # with it (measured: 64/106 delivered, one batch collapsed to 4/16).
         # The raw tool-call args survive the failed parse, so we salvage
         # per-question below instead of hardening the prompt further.
+        # tool_choice="auto": Fable 5.1 / Opus 5.5 reject a forced tool choice
+        # (400); the format note above already tells the model to use the tool.
         structured_llm = self.generation_llm.with_structured_output(
-            MCQBatchOutput, method="function_calling", include_raw=True
+            MCQBatchOutput, method="function_calling", include_raw=True, tool_choice="auto"
         )
         result = await self._ainvoke_generation(structured_llm, [
             HumanMessage(content=self._prompt_message_content(prompt))
         ])
         items = self._mcq_items_from_structured_result(result)
 
-        default_category = categories[0] if categories else "general"
+        default_category = categories[0] if categories else ""
         pinned_pattern = sorted(mcq_patterns)[0] if mcq_patterns else None
 
         questions: List[Question] = []
@@ -1885,7 +2005,7 @@ Respond in JSON only:
             except Exception as exc:  # noqa: BLE001 — judge call boundary
                 print(f"Pairwise judge call failed (pair skipped): {exc!r}")
                 return None
-            winner = self._parse_pairwise_winner(response.content)
+            winner = self._parse_pairwise_winner(llm_factory.message_text(response))
             if winner is None:
                 print("Pairwise judge verdict unparseable (pair skipped)")
                 return None
@@ -1943,7 +2063,7 @@ Respond in JSON only:
                 response = await self.critique_llm.ainvoke([
                     HumanMessage(content=critique_prompt)
                 ])
-                critique_content = self._strip_markdown_fences(response.content)
+                critique_content = self._strip_markdown_fences(llm_factory.message_text(response))
                 start = critique_content.find('{')
                 end = critique_content.rfind('}') + 1
                 if start == -1 or end <= start:
@@ -1975,7 +2095,7 @@ Respond in JSON only:
         self,
         content: str,
         default_difficulty: str = "medium",
-        default_category: str = "general"
+        default_category: str = ""
     ) -> List[Question]:
         """Parse LLM response into Question objects.
 

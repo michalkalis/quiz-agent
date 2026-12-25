@@ -1,12 +1,13 @@
 """Entitlement/quota gate tests for issue #93 (subscription IAP + packs).
 
-Pins the Design §3 serving order **subscription → free-30 → pack credits → deny**
+Pins the Design §3 serving order **monthly allowance → pack credits → deny**
 enforced by ``UsageTracker.check_limit`` (non-mutating) and the single consume
 point ``record_question`` (mutating). The load-bearing invariants:
 
 * the free cap is **30** (down from 100);
-* an ``active`` OR ``grace`` subscription (``expires_at > now``) is unlimited and
-  is neither counted nor debited;
+* an ``active`` OR ``grace`` subscription (``expires_at > now``) is entitled to
+  the Trubbo Plus allowance (1,000 a month, #199) instead of the free 30, drawn
+  from the same monthly counter (the cap itself is tested in ``test_plus_limit``);
 * one served question on the credit path = exactly one ``-1`` debit, and a
   fully-spent balance debits nothing (no double-spend / #90 TOCTOU);
 * a **pre-record 500** (question retrieval fails between ``check_limit`` and
@@ -44,7 +45,13 @@ from app.usage.entitlement import (
     account_credit_balance,
     account_is_entitled,
 )
-from app.usage.tracker import FREE_MONTHLY_LIMIT, UsageTracker, _month_start
+from app.usage.tracker import (
+    FREE_MONTHLY_LIMIT,
+    SUBSCRIBER_MONTHLY_LIMIT,
+    UsageTracker,
+    _month_start,
+)
+from tests._pg_locks import wait_until_blocked_or_done
 from quiz_shared.models.phase import SessionPhase
 from quiz_shared.models.question import Question
 from quiz_shared.models.session import QuizSession
@@ -144,19 +151,20 @@ def _tracker(db_sessionmaker, limit=FREE_MONTHLY_LIMIT) -> UsageTracker:
 # --- free-tier sizing --------------------------------------------------------
 
 
-async def test_free_cap_is_30(db_sessionmaker):
-    """The free monthly cap is 30 (issue #93, down from 100): allowed at 29
-    used, denied once 30 are used."""
-    assert FREE_MONTHLY_LIMIT == 30
+async def test_free_cap_is_150(db_sessionmaker):
+    """The free monthly cap is 150 (2026-11-21 experiment, up from 30 now that
+    only 30 of them may be voice answers): allowed at 149 used, denied once 150
+    are used."""
+    assert FREE_MONTHLY_LIMIT == 150
 
     t = _tracker(db_sessionmaker)
-    await _seed_daily(db_sessionmaker, 29)
+    await _seed_daily(db_sessionmaker, 149)
 
     allowed, remaining, _ = await t.check_limit(SUBJECT)
     assert allowed and remaining == 1
 
-    # The 30th question records, then the gate closes.
-    assert await t.record_question(SUBJECT) == 30
+    # The 150th question records, then the gate closes.
+    assert await t.record_question(SUBJECT) == 150
     allowed, remaining, _ = await t.check_limit(SUBJECT)
     assert not allowed and remaining == 0
 
@@ -164,9 +172,11 @@ async def test_free_cap_is_30(db_sessionmaker):
 # --- subscription entitlement ------------------------------------------------
 
 
-async def test_active_sub_unlimited(db_sessionmaker):
-    """An active sub (expires in the future) is unlimited: check returns -1 and
-    record neither increments the free counter nor debits credits."""
+async def test_active_sub_gets_plus_allowance_not_free_cap(db_sessionmaker):
+    """An active sub (expires in the future) is entitled to the Trubbo Plus
+    allowance (#199), not an unlimited bypass: check returns the real
+    remaining, record counts against the monthly counter, and pack credits are
+    left alone while the allowance lasts."""
     await _seed_subscription(
         db_sessionmaker, "active", expires_at=utcnow() + timedelta(days=30)
     )
@@ -174,31 +184,32 @@ async def test_active_sub_unlimited(db_sessionmaker):
     t = _tracker(db_sessionmaker)
 
     allowed, remaining, _ = await t.check_limit(SUBJECT)
-    assert allowed and remaining == -1
+    assert allowed and remaining == SUBSCRIBER_MONTHLY_LIMIT
 
-    # Recording is a no-op for the quota: counter stays 0, balance stays 5.
-    assert await t.record_question(SUBJECT) == 0
-    assert await t.record_question(SUBJECT) == 0
+    # Recording counts toward the subscriber limit; the balance stays 5.
+    assert await t.record_question(SUBJECT) == 1
+    assert await t.record_question(SUBJECT) == 2
     usage = await t.get_usage(SUBJECT)
-    assert usage["questions_used"] == 0
-    assert usage["questions_limit"] is None
+    assert usage["questions_used"] == 2
+    assert usage["questions_limit"] == SUBSCRIBER_MONTHLY_LIMIT
+    assert usage["remaining"] == SUBSCRIBER_MONTHLY_LIMIT - 2
     assert usage["subscription_status"] == "active"
     assert usage["credit_balance"] == 5
     assert await _ledger_balance(db_sessionmaker) == 5
 
 
-async def test_grace_sub_unlimited(db_sessionmaker):
+async def test_grace_sub_still_gets_plus_allowance(db_sessionmaker):
     """A grace sub (Apple billing-retry window, expires_at in the future) still
-    counts as entitled — it must not fall through to the free allotment."""
+    counts as entitled — it must not fall through to the free 30. With the free
+    allotment already used up, only the subscriber limit can allow here."""
     await _seed_subscription(
         db_sessionmaker, "grace", expires_at=utcnow() + timedelta(days=3)
     )
-    # Free allotment already exhausted: only entitlement can allow here.
     await _seed_daily(db_sessionmaker, FREE_MONTHLY_LIMIT)
     t = _tracker(db_sessionmaker)
 
     allowed, remaining, _ = await t.check_limit(SUBJECT)
-    assert allowed and remaining == -1
+    assert allowed and remaining == SUBSCRIBER_MONTHLY_LIMIT - FREE_MONTHLY_LIMIT
 
 
 async def test_expired_sub_not_entitled(db_sessionmaker):
@@ -284,8 +295,9 @@ async def test_no_double_spend_concurrent(db_sessionmaker):
             await sb.commit()
 
         task_b = asyncio.create_task(_b_debit())
-        # Give B time to either block on the lock (fix) or double-spend (bug).
-        await asyncio.sleep(0.3)
+        # Wait until B is observably blocked on the lock (fix) or has already
+        # finished (double-spend, bug) — then the assertions below discriminate.
+        await wait_until_blocked_or_done(db_sessionmaker, task_b)
 
         # (3) A commits, releasing the lock so B can re-evaluate its guard.
         await sa.commit()
@@ -360,7 +372,7 @@ async def test_pre_record_retrieval_500_no_debit(db_sessionmaker):
     )
 
     flow = QuizFlowService(
-        session_manager=MagicMock(),
+        session_manager=AsyncMock(),
         input_parser=input_parser,
         question_retriever=question_retriever,
         answer_evaluator=MagicMock(),

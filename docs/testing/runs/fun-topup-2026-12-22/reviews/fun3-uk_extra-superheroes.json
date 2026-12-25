@@ -1,0 +1,88 @@
+{
+ "keep": [
+  "2dfdee3a-e5e9-4ffb-aaf3-a2a97f6dbb8a",
+  "d44ebab2-2b0f-48d6-8e95-74ff03c38aa7",
+  "c7900cd3-6012-4f43-b335-43bdf8b2df7b",
+  "09e8a5f3-5e56-46c5-b94e-c727462dceae",
+  "774979f8-45c5-4d40-9911-14bfe4160339",
+  "266a92b6-15b2-4f76-9aa3-137afa13940b",
+  "eda35068-6930-4200-b34b-770ca709f695",
+  "3a1e7e3f-b189-4b1c-a9bc-ad4a6cebbc76",
+  "ec0037a7-a4be-42d7-b691-bfbcd3fd8991",
+  "30965f41-839f-4a17-b7b0-e3e08d5980e7",
+  "5eb2b84d-61fa-42d2-8f49-b12ed7964d30",
+  "a374f4e3-d5a8-4a43-8b2b-658185d4491d",
+  "5a2c0134-40ca-405f-81bc-4f4ffedfb3ca",
+  "505a1bde-d10f-40eb-8b54-a348d0c98c70",
+  "ba7110f9-4931-43f0-b4df-95748ea6a9d6",
+  "1e709a50-95ad-411a-862a-3f93b62c9f71",
+  "05b33be0-3837-49d2-b490-9cfe145dfca0",
+  "cecc0f63-a278-4c5d-93e2-cefbf27f151e"
+ ],
+ "drop": [
+  {
+   "id": "afdd08a6-5a2b-4d00-9c41-9d87484bcde5",
+   "why": "dup_set",
+   "note": "Same fact as 5a2c0134. That one is kept because its explanation is gentler (no heroine pulled into a turbine).",
+   "pass": 1
+  },
+  {
+   "id": "0545cc83-f80c-433a-b593-3c2a7b9d44a0",
+   "why": "violence",
+   "note": "The whole question is about blood and wounds. The answer is also a long phrase.",
+   "pass": 1
+  },
+  {
+   "id": "534ab765-22aa-4a29-a96a-29b3266accdb",
+   "why": "dup_set",
+   "note": "Same fact as 774979f8.",
+   "pass": 1
+  },
+  {
+   "id": "77384fda-f23e-4459-aa3b-420f4c9557d3",
+   "why": "dup_set",
+   "note": "Same fact as 774979f8.",
+   "pass": 1
+  },
+  {
+   "id": "eeba60d9-a9b1-4aa6-97de-89461f57d740",
+   "why": "tone",
+   "note": "Uses the English title Big Hero 6 instead of the name Ukrainians know the film by. The answer is also loose, with many possible wordings.",
+   "pass": 1
+  },
+  {
+   "id": "55722225-cb45-40ca-97c9-bcce7bf7d91a",
+   "why": "dup_set",
+   "note": "Same fact as 3a1e7e3f (Bruce Wayne's fear of bats).",
+   "pass": 1
+  },
+  {
+   "id": "bddd6738-0a33-4297-8417-1f103260707c",
+   "why": "violence",
+   "note": "Same blood-themed Deadpool fact as 0545cc83.",
+   "pass": 1
+  },
+  {
+   "id": "49fe0319-883e-454d-ae97-d9eecb611f09",
+   "why": "dup_set",
+   "note": "Same fact as 1e709a50 (Superman draws power from the sun).",
+   "pass": 1
+  },
+  {
+   "id": "b2cbbfd7-c40e-4cc4-b3c7-770f7cd24c75",
+   "why": "dup_set",
+   "note": "Same fact as 505a1bde (Peter sells photos of himself).",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "cecc0f63-a278-4c5d-93e2-cefbf27f151e",
+   "field": "alternative_answers",
+   "new": [
+    "Звичайні окуляри"
+   ],
+   "why": "Fact correct (Clark Kent wears eyeglasses). The alternative 'Очки' is a Russianism, not native Ukrainian; remove it."
+  }
+ ]
+}

@@ -3,8 +3,9 @@
 Founder car test 2026-09-23: the spoken answer "C" was not understood. The #184
 batch voice path uploads audio, so the iOS ``MCQTranscriptMatcher`` never ran,
 and the server compared the transcript to the option texts verbatim. Founder
-decision 2026-09-24: options are labelled 1–4 (letters A–D only when the options
-are themselves numbers), and the number, the letter, the ordinal and the option
+decision 2026-09-24 (letters part superseded 2026-12-07, see
+test_mcq_ordinal_labels): options are labelled 1–4 (read as ordinal words when
+the options are themselves numbers), and the number, the letter, the ordinal and the option
 text are all accepted, in sk / cs / en, declined or colloquial.
 
 Two failure directions matter and both are pinned here:
@@ -39,10 +40,11 @@ class TestLabelScheme:
         "options",
         [YEARS, COUNTS, {"a": "Four", "b": "Five"}, {"a": "3 minutes", "b": "Never"}],
     )
-    def test_numeric_options_switch_to_letters(self, options):
-        """Otherwise "tri" would mean both "option 3" and the answer "3"."""
-        assert label_scheme(options) == "letters"
-        assert option_labels(options)["a"] == "A"
+    def test_numeric_options_are_labelled_by_ordinal_words(self, options):
+        """Otherwise "tri" would mean both "option 3" and the answer "3". The
+        screen label stays "1" (builds in the field); the voice says "Prvá"."""
+        assert label_scheme(options) == "ordinals"
+        assert option_labels(options)["a"] == "1"
 
     def test_labels_follow_display_order_not_dict_order(self):
         """iOS and question TTS both sort options by key; position N is the N-th
@@ -60,9 +62,8 @@ class TestLabelScheme:
             "tri",
             "štyri",
         ]
-        assert label_keyterms(option_labels(YEARS), "cs")[2] == "céčko"
-        # English letters are never keyterms: a bare "C" is invented from noise.
-        assert label_keyterms(option_labels(YEARS), "en") == []
+        assert label_keyterms(option_labels(YEARS), "cs", ordinal=True)[2] == "třetí"
+        assert label_keyterms(option_labels(YEARS), "en", ordinal=True)[3] == "fourth"
 
 
 # Every form the founder named (and its declension / colloquial neighbours),
@@ -169,3 +170,54 @@ def test_negation_word_inside_an_option_is_not_a_negation():
 def test_no_options_never_match():
     assert match_option("C", None) is None
     assert match_option("C", {}) is None
+
+
+# #263 — beta feedback 2026-12-14, step 263.7: a drive answer "Теніс. Теніс."
+# was refused for the option "У тенісі" (preposition + inflected form + repeat).
+# A wrong match is worse than a re-ask, so the negatives are pinned too.
+class TestWordFormsAndPrepositions:
+    SPORTS = {"a": "У тенісі", "b": "У футболі", "c": "У хокеї", "d": "У гольфі"}
+
+    @pytest.mark.parametrize(
+        "spoken", ["Теніс. Теніс.", "Теніс", "у тенісі", "в тенісі", "Тенісі"]
+    )
+    def test_uk_inflected_preposition_option(self, spoken):
+        assert match_option(spoken, self.SPORTS) == "a"
+
+    def test_sk_locative(self):
+        opts = {
+            "a": "V Bratislave",
+            "b": "V Košiciach",
+            "c": "V Nitre",
+            "d": "V Žiline",
+        }
+        assert match_option("Bratislava", opts) == "a"
+        assert match_option("Bratislava. Bratislava.", opts) == "a"
+
+    def test_cs_locative(self):
+        opts = {"a": "v Praze", "b": "v Brně", "c": "v Plzni", "d": "v Olomouci"}
+        assert match_option("Praha", opts) == "a"
+
+    def test_voicing_slip_unique_option(self):
+        opts = {"a": "Гоку", "b": "Вегета", "c": "Наруто", "d": "Лаффі"}
+        assert match_option("Хоку", opts) == "a"
+
+    def test_voicing_slip_ambiguous_is_refused(self):
+        opts = {"a": "Хоку", "b": "Коку", "c": "Наруто", "d": "Лаффі"}
+        assert match_option("Гоку", opts) is None  # two twins: never guess
+
+    def test_voicing_slip_needs_four_letters(self):
+        assert (
+            match_option("Кот", {"a": "Гот", "b": "Лис", "c": "Пес", "d": "Кіт"})
+            is None
+        )
+
+    def test_two_options_sharing_a_stem_stay_unmatched(self):
+        opts = {"a": "У тенісі", "b": "Теніс", "c": "У хокеї", "d": "У гольфі"}
+        assert match_option("Теніс", opts) == "b"  # exact text wins
+        opts = {"a": "У тенісі", "b": "З тенісом", "c": "У хокеї", "d": "У гольфі"}
+        assert match_option("Теніс", opts) is None
+
+    def test_number_word_still_refused_for_numeric_options(self):
+        opts = {"a": "10", "b": "20", "c": "30", "d": "40"}
+        assert match_option("Один", opts) is None

@@ -23,10 +23,14 @@ import sentry_sdk
 
 from app import cost_tracking, llm_usage, order_budget
 from app.db.models import GenerationJob, GenerationOrder
+from app.db.models.job import attempt_job_id
 from app.db.session import AsyncSessionLocal
 from app.orchestrator import PackGenerator
 from app.orchestrator.pack_generator import Stage
 from app.orchestrator.progress_sink import DBProgressSink
+from app.orchestrator.stages.dedup import IN_PACK_JUDGE_MAX_CALLS
+from app.orchestrator.stages.grayzone_judge import GrayZoneJudge
+from app.orchestrator.stages.language_fix import LanguageFixStage
 from app.orchestrator.stages.persist import fail_pack_in_session
 from app.orchestrator.stages import (
     AnswerabilityStage,
@@ -40,6 +44,8 @@ from app.orchestrator.stages import (
     VerificationStage,
 )
 from quiz_shared.llm import factory as llm_factory
+
+from .failure_class import non_retryable_reason
 
 logger = logging.getLogger(__name__)
 
@@ -90,17 +96,39 @@ def _build_stages(ctx: Dict[str, Any]) -> list[Stage]:
     from app import feature_flags
 
     session_factory = ctx.get("session_factory") or AsyncSessionLocal
+    generator = ctx["generator"]
+    if ctx.get("generator_alt") is not None and (
+        llm_factory.pick_generation_model() == llm_factory.GEN_ALT
+    ):
+        generator = ctx["generator_alt"]
     generation = GenerationStage(
-        ctx["generator"],
+        generator,
         ctx.get("answer_normalizer"),
         expiry_classifier=ctx.get("expiry_classifier"),
+        topicality_classifier=ctx.get("topicality_classifier"),
         shape_classifier=ctx.get("shape_classifier"),
+        # #203 203.9: this is a customer order — the only caller that may
+        # split a pack into sub-themes (PACK_SUBTHEMES decides whether it does).
+        customer_order=True,
     )
     verification = VerificationStage(ctx["fact_verifier"], ctx.get("logical_verifier"))
     # #166 D21b: the LLM judge panel is out of the default flow (JUDGE_GATE=1
     # restores it); scorer=None keeps the stage's deterministic gates only.
-    scoring = ScoringStage(ctx["scorer"] if feature_flags.judge_gate() else None)
-    dedup = DedupStage(ctx["question_store"], ctx.get("gold_standard_path"))
+    scoring = ScoringStage(
+        ctx["scorer"] if feature_flags.judge_gate() else None,
+        casual_checker=ctx.get("casual_player_checker"),  # #201
+    )
+    dedup = DedupStage(
+        ctx["question_store"],
+        ctx.get("gold_standard_path"),
+        in_pack_cosine=feature_flags.pack_subthemes(),  # #203 203.9 change 4
+        # Same-fact pairs inside the pack (one call per pair, per-order budget).
+        in_pack_judge=(
+            GrayZoneJudge(max_calls=IN_PACK_JUDGE_MAX_CALLS)
+            if feature_flags.pack_same_fact_judge()
+            else None
+        ),
+    )
     answerability = None
     if feature_flags.answerability_check() and ctx.get("answerability_checker"):
         answerability = AnswerabilityStage(ctx["answerability_checker"])
@@ -113,7 +141,8 @@ def _build_stages(ctx: Dict[str, Any]) -> list[Stage]:
         stages.append(answerability)
     # #153 Phase 0.1 — deterministic batch caps (per-topic, T/F) right after
     # scoring, so judge scores decide which questions survive each cap.
-    composition = CompositionStage()
+    # A customer order has no per-topic cap (founder 2026-11-18).
+    composition = CompositionStage(customer_order=True)
     batch_schedule = feature_flags.pack_batch_schedule()
     if batch_schedule:
         # #182 incremental delivery: sourcing once, then scheduled rounds
@@ -131,6 +160,12 @@ def _build_stages(ctx: Dict[str, Any]) -> list[Stage]:
                 composition_stage=composition,
                 persist_stage=PersistStage(session_factory),
                 batch_schedule=batch_schedule,
+                max_rounds=feature_flags.pack_topup_extra_rounds(),
+                max_ask=feature_flags.pack_max_ask(),
+                time_budget_s=feature_flags.pack_topup_time_budget_s(),
+                language_stage=(
+                    LanguageFixStage() if feature_flags.pack_language_fix() else None
+                ),
             ),
         ]
     stages += [
@@ -187,10 +222,36 @@ async def process_order(ctx: Dict[str, Any], order_id: str) -> None:
             # without this check the ceiling could be crossed by two more paid
             # attempts after the order had already been cut off.
             job = await session.get(GenerationJob, job_id) if job_id else None
+            # #193: arq re-runs a claimed job once its in-progress marker
+            # expires (a worker that died mid-run). By then the sweep has
+            # already re-enqueued the order under a newer attempt id, or the
+            # order was delivered — running this copy would generate (and pay
+            # for) the same pack twice. Same for a copy of an order already
+            # closed as failed (e.g. create_order's enqueue raised after Redis
+            # took the job) or refunded: spending on it is pure loss. Every
+            # legitimate start (create, /retry, sweep recovery) parks the order
+            # at 'pending' before enqueueing, so no real attempt starts here.
+            arq_job_id = ctx.get("job_id")
+            if order.status in ("delivered", "failed", "refunded") or (
+                job is not None and arq_job_id and arq_job_id != attempt_job_id(order_uuid, job)
+            ):
+                logger.warning(
+                    "process_order skipped superseded attempt order_id=%s arq_job_id=%s "
+                    "order_status=%s", order_id, arq_job_id, order.status,
+                )
+                if order.status == "refunded":
+                    # #240: nothing adds questions to a refunded order again,
+                    # so its partly filled pack must stop saying 'generating'.
+                    await fail_pack_in_session(session, order)
+                    await session.commit()
+                return
             if job is not None:
                 verdict = order_budget.evaluate(order, job)
                 if not verdict.ok:
                     order_budget.mark_exhausted(order, job, verdict)
+                    # #240: a partly filled pack (#182) must stop saying
+                    # 'generating', or players wait on it forever.
+                    await fail_pack_in_session(session, order)
                     step_log_tail = list(job.step_log or [])[-10:]
                     await session.commit()
                     order_budget.report_breach(order_id, verdict, step_log_tail)
@@ -264,13 +325,17 @@ async def process_order(ctx: Dict[str, Any], order_id: str) -> None:
         cost_cents = stage_cost_cents + search_cost_cents + llm_cost_cents
 
         async with session_factory() as session:
-            order = await session.get(GenerationOrder, order_uuid)
+            # #240: locked and re-read, because an App Store refund can land
+            # while the pack generates — a refunded purchase buys nothing, so
+            # it must never be turned back into a delivered order.
+            order = await session.get(GenerationOrder, order_uuid, with_for_update=True)
             job = await session.get(GenerationJob, job_id)
             if order is None or job is None:
                 raise LookupError(f"order/job missing after generation: {order_id}")
-            order.status = "delivered"
+            if order.status != "refunded":
+                order.status = "delivered"
+                order.delivered_at = _now()
             order.pack_id = pack.id
-            order.delivered_at = _now()
             order.llm_cost_usd = llm_cost_usd
             order.search_cost_cents = search_cost_cents
             job.status = "done"
@@ -313,7 +378,8 @@ async def process_order(ctx: Dict[str, Any], order_id: str) -> None:
             tracker, usage_before, generator, fetch_usage=False
         )
         await _handle_failure(
-            ctx, order_uuid, order_id, sink, exc, attempt_cost_cents=attempt_cost
+            ctx, order_uuid, order_id, sink, exc,
+            attempt_cost_cents=attempt_cost, cancelled=True,
         )
         raise
     except Exception as exc:
@@ -373,6 +439,7 @@ async def _handle_failure(
     sink: DBProgressSink | None,
     exc: Exception,
     attempt_cost_cents: int = 0,
+    cancelled: bool = False,
 ) -> None:
     """Mark job (and order on final retry) failed; publish failure event.
 
@@ -388,7 +455,8 @@ async def _handle_failure(
 
     try:
         async with session_factory() as session:
-            order = await session.get(GenerationOrder, order_uuid)
+            # Locked so a refund committed mid-run is seen (#240, below).
+            order = await session.get(GenerationOrder, order_uuid, with_for_update=True)
             if order is None:
                 return
             job = await session.get(GenerationJob, order.job_id)
@@ -409,19 +477,34 @@ async def _handle_failure(
             # counted twice; the counter is deliberately conservative — it may
             # over-state lifetime attempts, never under-state them.
             effective_try = max(job.retry_count + 1, job_try)
-            # Two ways an attempt is the last one: this arq sequence is out of
+            # Three ways an attempt is the last one: this arq sequence is out of
             # tries (terminal for the order today — it is what makes /retry
-            # reachable), or the order has burned its whole lifetime budget.
-            is_final = job_try >= max_tries or effective_try >= order_budget.attempt_budget()
+            # reachable), the order has burned its whole lifetime budget, or
+            # #207: the failure cannot succeed on a retry (a rejected key, an
+            # invalid request). Left 'in_progress', the sweep would re-drive
+            # such an order every ~20 min, a paid attempt each time, until the
+            # budget stopped it; terminal now, it reaches the refund alert at
+            # once and /retry stays open for after the cause is fixed.
+            non_retryable = non_retryable_reason(exc)
+            is_final = (
+                job_try >= max_tries
+                or effective_try >= order_budget.attempt_budget()
+                or non_retryable is not None
+            )
             job.status = "failed"
-            job.error = repr(exc)
+            job.error = (
+                f"non-retryable ({non_retryable}): {exc!r}" if non_retryable else repr(exc)
+            )
             job.retry_count = effective_try
             # #145: record spend for the attempt that just died — the ceiling
             # is only enforceable because failures pay into this total too.
             job.cumulative_cost_cents = job.cumulative_cost_cents + attempt_cost_cents
             if is_final:
-                order.status = "failed"
-                order.refund_eligible = True
+                # #240: Apple already refunded a 'refunded' order; flagging it
+                # refund_eligible would owe the customer a second refund.
+                if order.status != "refunded":
+                    order.status = "failed"
+                    order.refund_eligible = True
                 # #182: a partially delivered pack stays playable with what it
                 # has, but the live backend must stop waiting for more.
                 await fail_pack_in_session(session, order)
@@ -450,11 +533,17 @@ async def _handle_failure(
                     "job_try": job_try,
                     "effective_try": effective_try,
                     "is_final_attempt": is_final,
+                    "non_retryable": non_retryable,
                     "attempt_cost_cents": attempt_cost_cents,
                 },
             )
             scope.set_context("step_log_tail", {"steps": step_log_tail})
-            sentry_sdk.capture_exception(exc)
+            # A cancel (worker shutdown on deploy/machine restart, or ARQ
+            # job_timeout) on a non-final attempt is retried by ARQ or the
+            # sweep, so the order is not lost: warn. The final attempt still
+            # reports as an error — that one ends refund-eligible.
+            level = "warning" if cancelled and not is_final else "error"
+            sentry_sdk.capture_exception(exc, level=level)
 
         if sink is not None:
             await sink.publish(

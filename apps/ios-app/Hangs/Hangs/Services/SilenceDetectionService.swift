@@ -44,6 +44,24 @@ enum SilenceEvent: Sendable, Equatable {
     case silenceAfterSpeech(duration: TimeInterval)
 }
 
+/// #208.7 (founder, TF 2026-10-16: "from the moment I start saying a command
+/// it should show it hears me, then that it's processing"): the command bar's
+/// own speech edges. Finer than `SilenceEvent`, which only knows "started" and
+/// "the 0.8 s hangover elapsed": the bar must turn to "processing" as soon as
+/// the level drops, not a second later. Levels are dBFS of the band-limited
+/// meter (`InputLevelMeter`), for the per-utterance log only.
+enum SpeechActivityEvent: Sendable, Equatable {
+    /// The level held the onset margin above the floor (EnergyVAD, 7 dB / 60 ms).
+    case began(levelDb: Float, noiseFloorDb: Float?)
+    /// The level fell under the release margin; `speechSecs` is how long the
+    /// speech before it lasted, `peakDb` its loudest buffer.
+    case paused(speechSecs: TimeInterval, peakDb: Float)
+    /// Speech came back before the hangover elapsed (same utterance).
+    case resumed
+    /// The utterance is over: the hangover elapsed, or it was dropped as a blip.
+    case ended
+}
+
 /// Fail-loud availability of the on-device English voice-command transcriber
 /// (#77 device fix). Every failure that used to be swallowed (missing model
 /// assets, `analyzer.start` throw, nil audio format, transcriber stream error)
@@ -51,12 +69,28 @@ enum SilenceEvent: Sendable, Equatable {
 enum VoiceCommandAvailability: Sendable, Equatable {
     /// Not yet determined (prepareAssets hasn't finished).
     case unknown
+    /// #237: speech recognition was never asked for. Commands stay off until
+    /// the player turns them on (onboarding or the listen bar); nothing asks
+    /// on its own.
+    case permissionNeeded
+    /// #237: speech recognition is denied or restricted; only iOS Settings
+    /// can turn commands on now.
+    case permissionDenied
     /// en-US model assets are being downloaded/installed.
     case installingAssets
     /// Recognizer assets installed — commands can work.
     case ready
     /// Commands cannot work; the app is button-only. Reason is human-readable.
     case unavailable(reason: String)
+
+    /// #237: commands wait on the speech-recognition permission (never asked,
+    /// or refused) — the states only the player can change.
+    var awaitsPermission: Bool {
+        switch self {
+        case .permissionNeeded, .permissionDenied: true
+        case .unknown, .installingAssets, .ready, .unavailable: false
+        }
+    }
 }
 
 /// One transcriber result on the command path, carrying its own finality.
@@ -100,6 +134,11 @@ protocol SilenceDetectionServiceProtocol: AnyObject, Sendable {
     // every listening window, and cancelling a `for await` permanently finishes
     // a shared AsyncStream — the dead-voice-commands P0.
     func makeSilenceEventStream() -> AsyncStream<SilenceEvent>
+    /// The VAD's speech edges for the command bar's "hearing" / "processing"
+    /// cues (TF 2026-10-07, #208.7), on a channel of their own. Separate
+    /// because a channel serves ONE consumer (StreamChannel): sharing the
+    /// silence channel would let the cue steal auto-stop from an answer.
+    func makeSpeechActivityStream() -> AsyncStream<SpeechActivityEvent>
     func makeBargeInStream() -> AsyncStream<Void>
 
     /// English transcripts from the paired command transcriber (#77, task 77.5),
@@ -134,8 +173,29 @@ protocol SilenceDetectionServiceProtocol: AnyObject, Sendable {
     /// nothing from the command window may leak into the answer, H3) and sets
     /// the blip bar (`minSpeechDuration`, lower for multiple choice); `end`
     /// closes it and returns what the detectors saw, for the stop telemetry.
-    func beginAnswerDetection(minSpeechDuration: TimeInterval)
+    ///
+    /// #263.9: `carriesNoiseFloor` keeps the floor this engine measured before
+    /// the recording (the cabin, never the app's own voice: speech edges are
+    /// held under a prompt), so an answer begun at once is not calibrated
+    /// away. `ignoredLeadSecs` of audio at the start are kept but never judged
+    /// (the go-tone sounding through the route).
+    func beginAnswerDetection(minSpeechDuration: TimeInterval, carriesNoiseFloor: Bool, ignoredLeadSecs: TimeInterval)
     func endAnswerDetection() -> AnswerDetectionReport
+
+    /// #263.9: hold a running engine under a spoken prompt ("Answer.", the
+    /// retry line) so the answer can start the moment it ends. Held, the tap
+    /// feeds the command transcriber nothing (the app never transcribes its
+    /// own voice, #119/#149), the speech detector raises no edge and keeps the
+    /// floor it had, and nothing is kept unless an answer sink is set. Works on
+    /// an engine still starting; `stopListening()` ends it.
+    func holdCaptureForPrompt(_ held: Bool)
+    var isHeldForPrompt: Bool { get }
+
+    /// #263.9: whether an engine started now would arm voice processing (the
+    /// route policy and `voiceProcessingAllowed`). Arming switches the session
+    /// to `.voiceChat` (VoiceProcessingPolicy), so an engine that would arm it
+    /// is never started under a playing prompt.
+    var nextStartArmsVoiceProcessing: Bool { get }
 
     /// Whether the 5 s no-speech window may end the recording in progress —
     /// only when a detector demonstrably works and heard nothing (#185).
@@ -144,13 +204,34 @@ protocol SilenceDetectionServiceProtocol: AnyObject, Sendable {
     func startListening() async
     func stopListening()
 
+    /// The command screen the next (or the live) window listens for, so the
+    /// recognizer is biased toward that screen's commands only. `nil` = no
+    /// window: the whole grammar.
+    func setCommandScreen(_ screen: VoiceCommandScreen?)
+
     /// #175: make the command recognizer match the quiz language. No-op when
     /// it already does; deferred (retried at the next window) while a
-    /// listening window is open. Called before every window start.
+    /// listening window is open. Called before every window start. Never
+    /// raises the speech-recognition prompt (#237).
     func setCommandEngine(_ selection: CommandEngineSelection) async
+
+    /// #237: the player asked for voice commands. Raises the system
+    /// speech-recognition prompt only while it was never answered, and returns
+    /// whether recognition is allowed. Allowed starts preparing the on-device
+    /// model without waiting for it (`commandAvailability` reports
+    /// `.installingAssets` → `.ready`); refused lands in `.permissionDenied`.
+    func enableCommands() async -> Bool
 
     /// Signal whether TTS is currently playing (enables barge-in detection).
     func setTTSPlaybackActive(_ active: Bool)
+
+    /// #208.7: while the question is read with the listener kept up, the
+    /// detector must not take the app's own voice for speech — an echo would
+    /// hold it "speaking" through the read and the driver's first word after
+    /// it would raise no edge. Suspended, levels are still metered but no
+    /// edge is raised and the noise floor stays the cabin's; resuming starts
+    /// from silence. No effect on an answer recording.
+    func suspendSpeechEdges(_ suspended: Bool)
 
     /// #184 track B: the shared mic engine doubles as the ANSWER recorder. The
     /// batch answer path needs to know whether an engine is live (or coming up)
@@ -165,6 +246,12 @@ protocol SilenceDetectionServiceProtocol: AnyObject, Sendable {
     /// read it.
     var voiceProcessingStatus: VoiceProcessingStatus? { get }
 
+    /// #208.5: whether the next engine start may arm voice processing at all.
+    /// `false` under the quiet Home / set-end session, `true` under the quiz
+    /// session; the route policy still decides within the quiz. Read once per
+    /// engine start.
+    var voiceProcessingAllowed: Bool { get set }
+
     /// Sample rate of the 16-bit mono PCM the answer sink receives (the
     /// analyzer format: 16 kHz, or 8 kHz on a narrowband Bluetooth route).
     var answerAudioSampleRate: Double { get }
@@ -174,6 +261,28 @@ protocol SilenceDetectionServiceProtocol: AnyObject, Sendable {
     /// One engine, one tap: the VAD and the recording see the SAME audio, and
     /// no second mic client (#64/#77 two-engine class) ever opens.
     func setAnswerAudioSink(_ sink: (@Sendable (Data) -> Void)?)
+
+    /// #263.8 (read-out diagnostic): tee the tap's RAW buffers (the input
+    /// node's native rate, before the analyzer conversion) into `sink`, on
+    /// the audio thread; `nil` stops it. Same engine, same tap: no second mic
+    /// client. Used only while the app reads aloud over a held engine.
+    func setReadoutAudioSink(_ sink: (@Sendable (ReadoutAudioChunk) -> Void)?)
+}
+
+extension SilenceDetectionServiceProtocol {
+    /// #263.9: voice processing is armed on the live engine, or an engine
+    /// started now would arm it. Arming switches the session to `.voiceChat`,
+    /// so no engine is ever held or started under app speech on such a route
+    /// (the "Answer." line, #263.8's read-out recording).
+    var voiceProcessingRouteNow: Bool {
+        let live = voiceProcessingStatus.map { $0.armed || $0.mode.armsVoiceProcessing } ?? false
+        return live || nextStartArmsVoiceProcessing
+    }
+
+    /// A detection session that measures its own floor and judges every buffer.
+    func beginAnswerDetection(minSpeechDuration: TimeInterval) {
+        beginAnswerDetection(minSpeechDuration: minSpeechDuration, carriesNoiseFloor: false, ignoredLeadSecs: 0)
+    }
 }
 
 // MARK: - Implementation
@@ -184,14 +293,21 @@ final class SilenceDetectionService: SilenceDetectionServiceProtocol {
     // re-arm gets a fresh AsyncStream, so cancelling a replaced consumer can
     // never starve the current one. See StreamChannel.swift for the invariant.
     let silenceChannel = StreamChannel<SilenceEvent>()
+    let speechActivityChannel = StreamChannel<SpeechActivityEvent>()
     let bargeInChannel = StreamChannel<Void>()
     let commandChannel = StreamChannel<CommandTranscript>()
     private let commandAvailabilityChannel = StreamChannel<VoiceCommandAvailability>()
     let inputLevelChannel = StreamChannel<InputLevel>()
 
     func makeSilenceEventStream() -> AsyncStream<SilenceEvent> { silenceChannel.makeStream() }
+    func makeSpeechActivityStream() -> AsyncStream<SpeechActivityEvent> { speechActivityChannel.makeStream() }
     func makeBargeInStream() -> AsyncStream<Void> { bargeInChannel.makeStream() }
-    func makeCommandTranscriptStream() -> AsyncStream<CommandTranscript> { commandChannel.makeStream() }
+    func makeCommandTranscriptStream() -> AsyncStream<CommandTranscript> {
+        let stream = commandChannel.makeStream()
+        redeliverDrainedFinal() // +Drain: a final the last teardown finished
+        return stream
+    }
+
     func makeCommandAvailabilityStream() -> AsyncStream<VoiceCommandAvailability> { commandAvailabilityChannel.makeStream() }
     func makeInputLevelStream() -> AsyncStream<InputLevel> { inputLevelChannel.makeStream() }
 
@@ -201,10 +317,27 @@ final class SilenceDetectionService: SilenceDetectionServiceProtocol {
     // reach an extension in another file.
     var audioEngine: AVAudioEngine?
     var analyzer: SpeechAnalyzer?
+    /// The command screen the recognizer is biased for (`setCommandScreen`),
+    /// and the list the live analyzer last received, so an unchanged screen
+    /// costs no `setContext` call.
+    var commandScreen: VoiceCommandScreen?
+    var appliedContextualStrings: [String]?
     var analyzerTask: Task<Void, Never>?
     var detectionTask: Task<Void, Never>?
     var transcriptionTask: Task<Void, Never>?
     var inputContinuation: AsyncStream<AnalyzerInput>.Continuation?
+    /// The listening window results belong to (+Drain): bumped at every start
+    /// and stop, so a result of a window already torn down is told apart.
+    var listeningWindow = 0
+    /// A stopped window's analyzer finishing what it already heard (+Drain),
+    /// its last final, and that final kept for the next window on the same
+    /// screen.
+    var drainTask: Task<Void, Never>?
+    /// The live analyzer has started on this window's audio; one that never
+    /// did has nothing to finalize and is cancelled as before.
+    var analyzerStarted = false
+    var drainedFinal: CommandTranscript?
+    var pendingDrainedFinal: DrainedFinal?
     /// #185: the tap's per-buffer levels, drained on the main actor into the VAD.
     var levelTask: Task<Void, Never>?
     var levelContinuation: AsyncStream<InputLevelSample>.Continuation?
@@ -228,6 +361,9 @@ final class SilenceDetectionService: SilenceDetectionServiceProtocol {
     /// #185 track C — see the protocol. Written by the +Engine lifecycle.
     var voiceProcessingStatus: VoiceProcessingStatus?
 
+    /// #208.5 — see the protocol.
+    var voiceProcessingAllowed = true
+
     /// #184 track B — see the protocol. Set when the tap is installed.
     var answerAudioSampleRate: Double = 16000
 
@@ -237,6 +373,28 @@ final class SilenceDetectionService: SilenceDetectionServiceProtocol {
 
     func setAnswerAudioSink(_ sink: (@Sendable (Data) -> Void)?) {
         answerAudioSink.withLock { $0 = sink }
+    }
+
+    /// #263.8: the read-out tee — see the protocol.
+    let readoutAudioSink = OSAllocatedUnfairLock<(@Sendable (ReadoutAudioChunk) -> Void)?>(initialState: nil)
+
+    func setReadoutAudioSink(_ sink: (@Sendable (ReadoutAudioChunk) -> Void)?) {
+        readoutAudioSink.withLock { $0 = sink }
+    }
+
+    /// #263.9: the tap's analyzer gate (`holdCaptureForPrompt`), lock-held
+    /// like the sink so the audio thread reads it without an actor hop.
+    let analyzerInputHeld = OSAllocatedUnfairLock(initialState: false)
+
+    var isHeldForPrompt: Bool { analyzerInputHeld.withLock { $0 } }
+
+    func holdCaptureForPrompt(_ held: Bool) {
+        analyzerInputHeld.withLock { $0 = held }
+        suspendSpeechEdges(held)
+    }
+
+    var nextStartArmsVoiceProcessing: Bool {
+        voiceProcessingAllowed && VoiceProcessingPolicy.currentMode().armsVoiceProcessing
     }
 
     /// The engine seam (#120): constructs, configures and normalizes the
@@ -262,6 +420,12 @@ final class SilenceDetectionService: SilenceDetectionServiceProtocol {
 
     var isTTSPlaybackActive = false
 
+    /// #208.7 — see `suspendSpeechEdges`. `lastLevelDb` / `utterancePeakDb`
+    /// feed the `SpeechActivityEvent` levels.
+    var speechEdgesSuspended = false
+    var lastLevelDb: Float = -160
+    var utterancePeakDb: Float = -160
+
     // MARK: Speech detection (#185 track A — the logic lives in +VAD.swift)
 
     /// The band-limited level detector fed by the tap.
@@ -281,6 +445,23 @@ final class SilenceDetectionService: SilenceDetectionServiceProtocol {
     var silenceCheckTask: Task<Void, Never>?
     /// The answer recording in progress, if any (`beginAnswerDetection`).
     var answerSession: AnswerDetectionSession?
+
+    // MARK: Neural speech detection (#204 track 204.3 — +NeuralVAD.swift)
+
+    /// The bundled Silero model, loaded once by the first window that asks
+    /// for it; `neuralVADLoadFailed` keeps a broken model from being retried
+    /// every window.
+    var sileroVAD: SileroVAD?
+    var neuralVADLoadFailed = false
+    /// Whether this listening window started with `neuralVADEnabled`, and
+    /// whether the model actually runs on its tap.
+    var neuralVADRequested = false
+    var neuralVADActive = false
+    var neuralGate = NeuralVADGate()
+    var neuralSpeaking = false
+    /// The `SileroVAD` epoch of the last reset — scores from before it are
+    /// stale (`currentProbability`).
+    var neuralEpoch = 0
 
     /// Fail-loud command availability (#77). Written by `prepareAssets()` and by
     /// every failure path that previously swallowed its error silently. Each
@@ -317,16 +498,27 @@ final class SilenceDetectionService: SilenceDetectionServiceProtocol {
     /// status. Defaults to the real `SFSpeechRecognizer` dialog; tests inject
     /// a stub so the decision logic can run without the system prompt (#105).
     /// Internal, not `private` — consumed by the +Assets sibling-file extension.
+    /// #237: called ONLY from `enableCommands()`, i.e. after the player asked.
     let authorizationProvider: () async -> SFSpeechRecognizerAuthorizationStatus
+
+    /// #237: the current speech-recognition status, read without prompting.
+    /// Launch, a language switch and every listening window read this one.
+    let authorizationStatusProvider: () -> SFSpeechRecognizerAuthorizationStatus
+
+    /// #237: the model preparation `enableCommands()` started, so a second tap
+    /// while it runs does not start a second download.
+    var assetPreparationTask: Task<Void, Never>?
 
     init(
         clock: AnyClock<Duration> = .continuous,
         authorizationProvider: (() async -> SFSpeechRecognizerAuthorizationStatus)? = nil,
+        authorizationStatusProvider: (() -> SFSpeechRecognizerAuthorizationStatus)? = nil,
         engine: CommandTranscriberAdapter? = nil,
         selection: CommandEngineSelection = .speechEnglish
     ) {
         self.clock = clock
         self.authorizationProvider = authorizationProvider ?? Self.requestSystemAuthorization
+        self.authorizationStatusProvider = authorizationStatusProvider ?? { SFSpeechRecognizer.authorizationStatus() }
         let resolvedEngine = engine ?? selection.makeAdapter()
         transcriberEngine = resolvedEngine
         // Stamp the process-wide engine/locale telemetry tags (#120): every
@@ -340,6 +532,7 @@ final class SilenceDetectionService: SilenceDetectionServiceProtocol {
 
     deinit {
         silenceChannel.finish()
+        speechActivityChannel.finish()
         bargeInChannel.finish()
         commandChannel.finish()
         commandAvailabilityChannel.finish()
@@ -349,9 +542,9 @@ final class SilenceDetectionService: SilenceDetectionServiceProtocol {
     // MARK: - Authorization + assets
 
     //
-    // requestAuthorizationAndPrepareAssets() / prepareAssets() /
-    // markCommandsUnavailable() — the #105 permission flow and the #77/#120
-    // engine-asset preparation — live in SilenceDetectionService+Assets.swift.
+    // prepareCommandsIfAuthorized() / enableCommands() / prepareAssets() /
+    // markCommandsUnavailable() — the #105/#237 permission flow and the
+    // #77/#120 engine-asset preparation — live in SilenceDetectionService+Assets.swift.
 
     // MARK: - Lifecycle
 

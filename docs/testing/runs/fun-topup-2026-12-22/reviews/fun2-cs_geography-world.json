@@ -1,0 +1,49 @@
+{
+ "keep": [
+  "e637128f-64c1-4899-905e-28ad84aed4d2",
+  "4213b4e8-6d5e-423f-96bb-445e54a76673",
+  "c3bd3f9f-8b1f-4d57-8b20-661e467209e2",
+  "522f70d8-de36-432d-83e2-5acab1835376",
+  "c5e610c6-9c6b-48f2-8e44-b6d1f3fe1071",
+  "53115841-9c54-4fd2-b09a-afe84d80489e",
+  "a307a835-82e3-4d8f-be4d-8cab3e72f926",
+  "a92a7971-7c4c-4708-9080-946ed2e16e80",
+  "ae6eb682-9854-40b6-8f30-46f2eb9f649d",
+  "577d98ec-7bed-4961-832a-0a209b3782ce",
+  "8b5e3d0b-2f7e-4a4d-bcf1-fff963b317e2",
+  "37574094-c48d-4307-a371-8e07e716a619"
+ ],
+ "drop": [
+  {
+   "id": "977e4e51-f07a-431f-a80e-8f03da856d8d",
+   "why": "off_category",
+   "note": "Asks about a mythological goddess. Cyprus appears only in the explanation.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "e637128f-64c1-4899-905e-28ad84aed4d2",
+   "field": "correct_answer",
+   "new": "Papouščí ryby",
+   "why": "Zdroj potvrzuje papouščí ryby (parrotfish) jako hlavní producenty písku na Maledivách. Česky se jim ale neříká „ploskozubci“. Odpověď „Ryby“ je příliš vágní."
+  },
+  {
+   "id": "e637128f-64c1-4899-905e-28ad84aed4d2",
+   "field": "alternative_answers",
+   "new": [
+    "Papouščí ryba",
+    "Papouščíci",
+    "Papoušci",
+    "Papouškovití"
+   ],
+   "why": "Zdroj potvrzuje papouščí ryby (parrotfish) jako hlavní producenty písku na Maledivách. Česky se jim ale neříká „ploskozubci“. Odpověď „Ryby“ je příliš vágní."
+  },
+  {
+   "id": "e637128f-64c1-4899-905e-28ad84aed4d2",
+   "field": "explanation",
+   "new": "Papouščí ryby okusují korály, rozdrtí je a vyloučí jako jemný bílý písek.",
+   "why": "Zdroj potvrzuje papouščí ryby (parrotfish) jako hlavní producenty písku na Maledivách. Česky se jim ale neříká „ploskozubci“. Odpověď „Ryby“ je příliš vágní."
+  }
+ ]
+}

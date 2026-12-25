@@ -1,0 +1,14 @@
+# Secret leak scan (Security scan workflow). Default rules plus known public values.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public values that look like keys"
+regexes = [
+  # Cloudflare Web Analytics site token: public by design, in every web page (apps/website/build.py).
+  '''329a3f70f8ae476d8e4bc5646eb80e1e''',
+]
+paths = [
+  # Pen design file (no longer in use): its fileToken is an editor id, not a credential.
+  '''^design/quiz-agent\.pen$''',
+]

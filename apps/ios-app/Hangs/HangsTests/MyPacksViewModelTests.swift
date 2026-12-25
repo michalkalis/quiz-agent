@@ -296,8 +296,169 @@ struct MyPacksViewLoadingLayoutTests {
     @Test("the loading spinner spans the full content width, not a narrow strip")
     func spinnerFullWidth() throws {
         // Fresh view: isLoading starts true and .task hasn't run under inspection.
-        let view = MyPacksView(service: MockPackOrderService(), onPlayPack: { _ in })
+        let view = MyPacksView(viewModel: MyPacksViewModel(service: MockPackOrderService()), onPlayPack: { _ in })
         let progress = try view.inspect().find(ViewType.ProgressView.self)
         #expect(try progress.flexFrame().maxWidth == .infinity)
     }
+}
+
+// MARK: - #200 sign-in prompt only when signed out
+
+/// Field report (#200 TF test): with the network down, a signed-in user was told
+/// to sign in, a dead end that hides the real problem and offers no way back.
+/// The sign-in prompt must follow a genuine 401 only; any other failure gets
+/// Home's "Couldn't load your packs" + Retry.
+@MainActor
+@Suite("MyPacks failed load: sign in vs retry")
+struct MyPacksFailedLoadStateTests {
+    private func failedView(_ failure: PackOrderError?) async -> (MyPacksView, MyPacksViewModel, MockPackOrderService) {
+        let service = failure.map { MockPackOrderService(listFailure: $0) }
+            ?? MockPackOrderService(listResults: [.failure(.init("offline"))])
+        let viewModel = MyPacksViewModel(service: service, clock: AnyClock(TestClock()))
+        let task = Task { await viewModel.start() }
+        await pumpUntil({ !viewModel.isLoading }, "the failed load never cleared the spinner")
+        task.cancel()
+        return (MyPacksView(viewModel: viewModel, onPlayPack: { _ in }), viewModel, service)
+    }
+
+    @Test("signed out (401): asks to sign in, offers no Retry")
+    func signedOutAsksToSignIn() async throws {
+        let (view, viewModel, _) = await failedView(.unauthorized)
+        #expect(viewModel.needsSignIn)
+
+        let tree = try view.inspect()
+        _ = try tree.find(viewWithAccessibilityIdentifier: "myPacks.signIn")
+        #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "myPacks.retryLoad") }
+    }
+
+    @Test("signed in, load failed: says it couldn't load and Retry fetches again")
+    func otherFailureOffersRetry() async throws {
+        let (view, viewModel, service) = await failedView(nil)
+        #expect(viewModel.loadFailed && !viewModel.needsSignIn)
+
+        let tree = try view.inspect()
+        _ = try tree.find(text: String(localized: "Couldn't load your packs"))
+        #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "myPacks.signIn") }
+
+        let callsBefore = service.listOrdersCallCount
+        try tree.find(viewWithAccessibilityIdentifier: "myPacks.retryLoad").button().tap()
+        await pumpUntil({ service.listOrdersCallCount > callsBefore }, "Retry never fetched the list again")
+    }
+}
+
+// MARK: - #200 failed loads and pack progress
+
+@MainActor
+@Suite("MyPacksViewModel failed loads and progress (#200)")
+struct MyPacksViewModelRecoveryTests {
+    /// WHY: the pack API scales to zero, so the first list request after idle
+    /// can fail. That load was never tried again and Home lost the section.
+    /// It must come back on its own, on a growing schedule rather than a
+    /// hammering one.
+    @Test("a failed first load retries on its own after 5 s, then 10 s, and shows the list")
+    func failedLoadRetriesWithBackoff() async {
+        let clock = TestClock()
+        let service = MockPackOrderService(listResults: [
+            .failure(.init("cold start")),
+            .failure(.init("still cold")),
+            .success([order(status: "delivered")]),
+        ])
+        let vm = MyPacksViewModel(service: service, clock: AnyClock(clock))
+        let task = Task { await vm.start() }
+        await pumpUntil({ vm.loadFailed }, "the first load never failed")
+        #expect(!vm.isLoading)
+        for _ in 0 ..< 10 {
+            await Task.yield() // let the loop park on the clock before time moves
+        }
+
+        await clock.advance(by: .milliseconds(4900))
+        #expect(service.listOrdersCallCount == 1, "retried before the first pause was over")
+        await clock.advance(by: .milliseconds(101))
+        await pumpUntil({ service.listOrdersCallCount == 2 }, "the first retry never ran")
+
+        await clock.advance(by: .milliseconds(9900))
+        #expect(service.listOrdersCallCount == 2, "the second pause must be longer than the first")
+        await clock.advance(by: .milliseconds(101))
+        await pumpUntil({ vm.orders.count == 1 }, "the second retry never brought the list")
+        #expect(!vm.loadFailed)
+        task.cancel()
+    }
+
+    /// WHY: coming back to Home re-runs the load; a failure there used to wipe
+    /// the packs already shown.
+    @Test("a failed reload keeps the list that was already on screen")
+    func failedReloadKeepsList() async {
+        let vm = MyPacksViewModel(
+            service: MockPackOrderService(listResults: [
+                .success([order(status: "delivered")]),
+                .failure(.init("offline")),
+            ]),
+            clock: AnyClock(TestClock())
+        )
+        let first = Task { await vm.start() }
+        await pumpUntil({ vm.orders.count == 1 }, "the first load never landed")
+        first.cancel()
+
+        let again = Task { await vm.start() }
+        await pumpUntil({ vm.loadFailed }, "the reload never failed")
+        again.cancel()
+
+        #expect(vm.orders.count == 1)
+        #expect(!vm.isLoading, "a reload must not put the spinner over the packs")
+    }
+
+    /// WHY: leaving Home while a cold load waits cancels it. That is no
+    /// answer; reading it as a failure showed "Couldn't load your packs" over
+    /// the load that runs when Home comes back.
+    @Test("a load cancelled by leaving the screen is not a failure")
+    func cancelledLoadIsNotAFailure() async {
+        let vm = MyPacksViewModel(service: HangingListService(), clock: AnyClock(TestClock()))
+        let task = Task { await vm.start() }
+        for _ in 0 ..< 10 {
+            await Task.yield()
+        }
+        task.cancel()
+        await task.value
+
+        #expect(!vm.loadFailed, "leaving the screen must not read as a failed load")
+        #expect(vm.isLoading, "the next appearance still starts from loading")
+    }
+
+    @Test("the automatic retry pause grows to a minute and stays there")
+    func reloadDelaySchedule() {
+        let pauses = [1, 2, 3, 4, 5, 6, 500].map { MyPacksViewModel.reloadDelay(afterFailures: $0) }
+        #expect(pauses == [.seconds(5), .seconds(10), .seconds(20), .seconds(40), .seconds(60), .seconds(60), .seconds(60)])
+    }
+
+    /// WHY (#200): "10 / 30" is counted against what the pack really holds
+    /// once it is generated, so a played-through pack reads 30 / 30 and the
+    /// start can ask before replaying it.
+    @Test("progress counts played questions against the pack's real size")
+    func progressAgainstPackSize() {
+        let vm = MyPacksViewModel(
+            service: MockPackOrderService(),
+            playedCount: { ["pack-1": 10, "pack-2": 40, "pack-3": 4][$0] ?? 0 }
+        )
+
+        #expect(vm.progress(of: order(status: "delivered", packId: "pack-1", actualCount: 30)) == PackProgress(played: 10, total: 30))
+        #expect(vm.progress(of: order(status: "delivered", packId: "pack-2", actualCount: 28)) == PackProgress(played: 28, total: 28))
+        #expect(vm.progress(of: order(status: "in_progress", packId: "pack-3", actualCount: 5, packGenerationStatus: "generating"))
+            == PackProgress(played: 4, total: 30), "a growing pack counts against what was ordered")
+        #expect(vm.progress(of: order(status: "delivered", packId: "pack-9", actualCount: 30)) == nil, "nothing played, nothing shown")
+        #expect(vm.progress(of: order(status: "in_progress")) == nil, "no pack yet")
+    }
+}
+
+/// A pack API that never answers: `listOrders` waits until it is cancelled.
+private final class HangingListService: PackOrderServiceProtocol, Sendable {
+    private let clock = TestClock()
+
+    func listOrders() async throws -> [OrderSnapshot] {
+        try await clock.sleep(for: .seconds(3600))
+        return []
+    }
+
+    func createOrder(intent _: PackOrderIntent) async throws -> OrderCreatedResponse { throw CancellationError() }
+    func getOrder(id _: String) async throws -> OrderSnapshot { throw CancellationError() }
+    func retryOrder(id _: String, paymentProof _: PackPaymentProof?) async throws -> OrderCreatedResponse { throw CancellationError() }
 }

@@ -12,11 +12,19 @@ import Sentry
 
 /// Protocol for network operations
 protocol NetworkServiceProtocol: Sendable {
-    func createSession(maxQuestions: Int, difficulty: String, language: String, categories: [String], userId: String?, includeImages: Bool, packId: String?) async throws -> QuizSession
+    /// `ageBand` (#236): a family round of that band; `categories` then holds
+    /// its one `family-*` topic. Nil = an ordinary quiz (the key is left out).
+    func createSession(maxQuestions: Int, difficulty: String, language: String, categories: [String], userId: String?, includeImages: Bool, skipLocalQuestions: Bool, packId: String?, ageBand: String?) async throws -> QuizSession
+    /// #236: `GET /family/topics?language=` — per band the topics with a whole
+    /// round in that language for this build's channel; empty with the switch off.
+    func familyTopics(language: String) async throws -> FamilyTopicsResponse
+    /// #242: `GET /categories/extra?language=` — the free rotating categories
+    /// on offer now (empty while the server switch is off).
+    func extraCategories(language: String) async throws -> ExtraCategoriesResponse
     /// #174: how many unseen questions this configuration still has, asked
     /// BEFORE the session is created. Read-only and cheap (one COUNT server
     /// side) so it can sit on the tap-to-start path.
-    func questionAvailability(requestedCount: Int, difficulty: String, language: String, categories: [String], includeImages: Bool, excludedQuestionIds: [String]) async throws -> QuestionAvailability
+    func questionAvailability(requestedCount: Int, difficulty: String, language: String, categories: [String], includeImages: Bool, skipLocalQuestions: Bool, excludedQuestionIds: [String]) async throws -> QuestionAvailability
     func startQuiz(sessionId: String, excludedQuestionIds: [String]) async throws -> QuizResponse
     /// `questionId` (#133 1a) is the id of the question the submission answers —
     /// pass it on EVERY submit. The backend then replays an already-graded
@@ -25,7 +33,13 @@ protocol NetworkServiceProtocol: Sendable {
     /// unseen question and burning a second freemium question. An id the session
     /// cannot grade comes back as `NetworkError.questionMismatch`; `nil` selects
     /// the legacy, un-scoped behaviour.
-    func submitVoiceAnswer(sessionId: String, audioData: Data, fileName: String, questionId: String?) async throws -> QuizResponse
+    /// `rejectedTranscripts` (#204.2): what the player already rejected on this
+    /// question, sent as the `rejected_transcripts` form field (JSON array);
+    /// empty = the field is left out (today's request).
+    /// `readBack` (#208.3): ask the server to synthesize the "you said" read-back
+    /// while it grades and return it as `QuizResponse.readBack`. Send it only
+    /// when the read-back will be played (not muted).
+    func submitVoiceAnswer(sessionId: String, audioData: Data, fileName: String, questionId: String?, rejectedTranscripts: [String], readBack: Bool) async throws -> QuizResponse
     func submitTextInput(sessionId: String, input: String, audio: Bool, questionId: String?) async throws -> QuizResponse
     /// #182: fetch the next question of a custom pack that was still generating
     /// when the previous answer was graded (`QuizResponse.awaitingQuestion`).
@@ -43,12 +57,17 @@ protocol NetworkServiceProtocol: Sendable {
     /// #132 E: generic TTS (`POST /tts/synthesize`) for the recap narration —
     /// speaks arbitrary already-translated text. The server caps `text` at
     /// 1000 chars per call; callers chunk longer narrations.
-    func synthesizeSpeech(text: String) async throws -> Data
+    /// `language` = the quiz language: the backend spells digits out in it, so a
+    /// bare "366" read back in a Slovak quiz is not spoken in English.
+    func synthesizeSpeech(text: String, language: String?) async throws -> Data
     func endSession(sessionId: String) async throws
     func extendSession(sessionId: String, minutes: Int) async throws
     func rateQuestion(sessionId: String, rating: Int) async throws
     func flagQuestion(sessionId: String, reason: String?) async throws
-    func fetchElevenLabsToken() async throws -> String
+    /// #208.8: `POST /voice/dictation` — a dictated clip (16-bit mono WAV) in,
+    /// its text out (empty when nothing intelligible was heard). Used by the
+    /// feedback, rating and pack-prompt dictation; the server runs OpenAI STT.
+    func transcribeDictation(audioWAV: Data, language: String) async throws -> String
     /// `GET /usage/me` — the backend derives the subject from the bearer, the
     /// same identity every write path (sessions, RC webhook grants, sync) is
     /// keyed on. Never pass a client-side id here: reading usage under the
@@ -63,13 +82,90 @@ protocol NetworkServiceProtocol: Sendable {
     /// #51: one batch of client analytics events. Callers fire and forget —
     /// a failure is theirs to drop, never to surface.
     func postAnalyticsEvents(_ batch: AnalyticsBatch) async throws
+    /// #205: `GET /daily-challenge` — played or not, and the live crowd
+    /// numbers. `date` is the device's local calendar date (`YYYY-MM-DD`),
+    /// `language` the quiz language. 404 while the server switch is off.
+    func fetchDailyChallenge(date: String, language: String) async throws -> DailyChallengeState
+    /// #205: `POST /daily-challenge/start` — a session to play through the
+    /// usual `/sessions/{id}/start`, or no session when today's challenge is
+    /// already played (the state then carries the result).
+    func startDailyChallenge(date: String, language: String) async throws -> DailyStartResult
+    /// #232: `POST /shared-quizzes` — a link to the caller's finished quiz
+    /// (`sessionId`) or finished pack (`packId`). `displayName` is the name the
+    /// comparison shows (the one from a game together), nil = "Player N".
+    func createSharedQuiz(sessionId: String?, packId: String?, displayName: String?) async throws -> SharedQuizCreated
+    /// #232: `POST /shared-quizzes/{token}/start` — the friend's session.
+    func startSharedQuiz(token: String, displayName: String?) async throws -> SharedQuizStart
+    /// #232: `GET /shared-quizzes/{token}/results` — the comparison as the
+    /// server filters it for this viewer.
+    func sharedQuizResults(token: String) async throws -> SharedQuizResults
+    /// #239: `GET /daily-challenge/crew` — everyone the player swapped a
+    /// daily link with, by rarity points this week. Empty = no crew yet.
+    func fetchDailyCrew(date: String, language: String) async throws -> DailyCrew
+    /// #239: `DELETE /daily-challenge/crew/{member_id}` — both stop seeing
+    /// each other in the table.
+    func removeDailyCrewMember(memberId: String) async throws
+    /// #255: `POST /sessions/{id}/questions/{question_id}/report`. Returns the
+    /// report id (the same one for an unchanged resend). 404 = not this
+    /// player's quiz or not a question of it; 429 = `reportLimit`.
+    func reportQuestion(_ report: PendingQuestionReport) async throws -> String
+    /// #255 step 255.5: `POST /sessions/{id}/questions/{question_id}/accept-answer`,
+    /// no body. 409 = the point cannot be given; 404 = not this player's quiz.
+    func acceptAnswer(sessionId: String, questionId: String) async throws -> AcceptAnswerResult
+}
+
+/// #232/#239: test doubles that never share answer like the server with the switch off.
+extension NetworkServiceProtocol {
+    /// #236: like the server with the switch off.
+    func familyTopics(language _: String) async throws -> FamilyTopicsResponse {
+        FamilyTopicsResponse(bands: [])
+    }
+
+    /// #242: like the server with the switch off.
+    func extraCategories(language _: String) async throws -> ExtraCategoriesResponse {
+        ExtraCategoriesResponse(categories: [])
+    }
+
+    func createSharedQuiz(sessionId _: String?, packId _: String?, displayName _: String?) async throws -> SharedQuizCreated {
+        throw NetworkError.sharedQuizUnavailable(.notFound)
+    }
+
+    func startSharedQuiz(token _: String, displayName _: String?) async throws -> SharedQuizStart {
+        throw NetworkError.sharedQuizUnavailable(.notFound)
+    }
+
+    func sharedQuizResults(token _: String) async throws -> SharedQuizResults {
+        throw NetworkError.sharedQuizUnavailable(.notFound)
+    }
+
+    /// #239: like the server with the daily challenge off.
+    func fetchDailyCrew(date _: String, language _: String) async throws -> DailyCrew {
+        throw NetworkError.serverError(statusCode: 404, message: "Daily challenge is off")
+    }
+
+    func removeDailyCrewMember(memberId _: String) async throws {
+        throw NetworkError.serverError(statusCode: 404, message: "Daily challenge is off")
+    }
+
+    /// #255: like a server without the report endpoint.
+    func reportQuestion(_: PendingQuestionReport) async throws -> String {
+        throw NetworkError.serverError(statusCode: 404, message: "Not Found")
+    }
+
+    /// #255 step 255.5: like a server without the accept-answer endpoint.
+    func acceptAnswer(sessionId _: String, questionId _: String) async throws -> AcceptAnswerResult {
+        throw NetworkError.serverError(statusCode: 404, message: "Not Found")
+    }
 }
 
 /// Thread-safe network service using Swift 6 actor
 actor NetworkService: NetworkServiceProtocol {
     /// `X-Client-Capabilities` sent on session create (#185 track G): coded
     /// "say it again" 400s, and question audio that reads the option labels.
-    nonisolated static let clientCapabilities = "answer-codes, option-labels"
+    /// `voice-allowance` (2026-11-21): this build handles the 429
+    /// `voice_limit_reached`, so the server may refuse a voice answer once the
+    /// free voice answers are used up.
+    nonisolated static let clientCapabilities = "answer-codes, option-labels, voice-allowance"
 
     /// `X-App-Version` on every request (#51), "<short version> (<build>)", so
     /// the server's analytics events carry the build that caused them.
@@ -80,7 +176,7 @@ actor NetworkService: NetworkServiceProtocol {
         return "\(version) (\(build))"
     }()
 
-    private let baseURL: URL
+    let baseURL: URL
     private let session: URLSession
     /// Server-trusted anonymous identity (#60). When present, every request
     /// carries `Authorization: Bearer <access>` and a 401 triggers a
@@ -142,7 +238,7 @@ actor NetworkService: NetworkServiceProtocol {
     private nonisolated func breadcrumbRequest(method: String, endpoint: String) {
         let crumb = Breadcrumb(level: .info, category: "network.request")
         crumb.message = "\(method) \(endpoint)"
-        crumb.data = ["method": method, "endpoint": endpoint]
+        crumb.setData(["method": method, "endpoint": endpoint])
         SentryBreadcrumb.add(crumb)
     }
 
@@ -150,7 +246,7 @@ actor NetworkService: NetworkServiceProtocol {
         let level: SentryLevel = (200 ... 299).contains(status) ? .info : .warning
         let crumb = Breadcrumb(level: level, category: "network.response")
         crumb.message = "HTTP \(status) \(endpoint) (\(bytes)B)"
-        crumb.data = ["status": status, "bytes": bytes, "endpoint": endpoint]
+        crumb.setData(["status": status, "bytes": bytes, "endpoint": endpoint])
         SentryBreadcrumb.add(crumb)
     }
 
@@ -178,10 +274,10 @@ actor NetworkService: NetworkServiceProtocol {
     //
     // Returns raw `Data` rather than decoding — callers own their own decode
     // (MainActor iso8601 for createSession/startQuiz/submitVoiceAnswer/
-    // submitTextInput; plain decode for getUsage/fetchElevenLabsToken) so this
+    // submitTextInput; plain decode for getUsage/transcribeDictation) so this
     // stays off the main actor and no decode is dragged onto it implicitly.
 
-    private func performRequestData(_ request: URLRequest, endpointPath: String) async throws -> Data {
+    func performRequestData(_ request: URLRequest, endpointPath: String) async throws -> Data {
         breadcrumbRequest(method: request.httpMethod ?? "?", endpoint: endpointPath)
 
         let (data, response) = try await sendAuthorized(request)
@@ -194,8 +290,21 @@ actor NetworkService: NetworkServiceProtocol {
         // Handle 429 daily limit reached
         if httpResponse.statusCode == 429 {
             logHTTPError(endpoint: endpointPath, status: 429)
+            // 2026-11-21: the free voice answers are used up. Not the quota:
+            // the question stays open for a typed or tapped answer.
+            if let voiceLimit = try? JSONDecoder().decode(VoiceLimitErrorWrapper.self, from: data),
+               voiceLimit.detail.code == VoiceLimitError.reachedCode
+            {
+                throw NetworkError.voiceLimitReached(voiceLimit.detail)
+            }
             if let limitError = try? JSONDecoder().decode(QuotaLimitErrorWrapper.self, from: data) {
                 throw NetworkError.quotaLimitReached(limitError.detail)
+            }
+            // #255: the per-account report limits (a minute, a day).
+            if let coded = try? JSONDecoder().decode(AnswerRetryWrapper.self, from: data),
+               coded.detail.code.hasPrefix("report_limit_")
+            {
+                throw NetworkError.reportLimit(daily: coded.detail.code == "report_limit_daily")
             }
             throw NetworkError.serverError(statusCode: 429, message: "Rate limited")
         }
@@ -230,6 +339,49 @@ actor NetworkService: NetworkServiceProtocol {
         {
             logHTTPError(endpoint: endpointPath, status: 400, code: coded.detail.code)
             throw NetworkError.sessionFinished
+        }
+
+        // #200: a pack start found nothing this phone has not played yet. An
+        // expected end of the pack, not a fault: the start offers it again.
+        if httpResponse.statusCode == 409,
+           let coded = try? JSONDecoder().decode(AnswerRetryWrapper.self, from: data),
+           coded.detail.code == "pack_exhausted"
+        {
+            logHTTPError(endpoint: endpointPath, status: 409, code: coded.detail.code)
+            throw NetworkError.packExhausted
+        }
+
+        // #236: a family topic with no question in this language (it thinned
+        // out after the topics list was cached). The app hides the topic.
+        if httpResponse.statusCode == 409,
+           let coded = try? JSONDecoder().decode(AnswerRetryWrapper.self, from: data),
+           coded.detail.code == "family_topic_empty"
+        {
+            logHTTPError(endpoint: endpointPath, status: 409, code: coded.detail.code)
+            throw NetworkError.familyTopicEmpty
+        }
+
+        // #242: a rotating extra category that is gone (400) or has nothing
+        // left this phone has not played (409). Neither is a failure.
+        if [400, 409].contains(httpResponse.statusCode),
+           let coded = try? JSONDecoder().decode(AnswerRetryWrapper.self, from: data)
+        {
+            if coded.detail.code == "extra_category_invalid" {
+                logHTTPError(endpoint: endpointPath, status: httpResponse.statusCode, code: coded.detail.code)
+                throw NetworkError.extraCategoryInvalid
+            }
+            if coded.detail.code == "extra_category_exhausted" {
+                logHTTPError(endpoint: endpointPath, status: httpResponse.statusCode, code: coded.detail.code)
+                throw NetworkError.extraCategoryExhausted
+            }
+        }
+
+        // #232: a shared quiz that cannot be created or started; the code
+        // decides what the player is told. A 404 also means the switch is off.
+        if endpointPath.hasPrefix("/api/v1/shared-quizzes"), [404, 409].contains(httpResponse.statusCode) {
+            let code = (try? JSONDecoder().decode(AnswerRetryWrapper.self, from: data))?.detail.code
+            logHTTPError(endpoint: endpointPath, status: httpResponse.statusCode, code: code)
+            throw NetworkError.sharedQuizUnavailable(SharedQuizUnavailable(statusCode: httpResponse.statusCode, code: code))
         }
 
         guard (200 ... 299).contains(httpResponse.statusCode) else {
@@ -267,7 +419,7 @@ actor NetworkService: NetworkServiceProtocol {
 
     // MARK: - Session Management
 
-    func createSession(maxQuestions: Int = 10, difficulty: String = "medium", language: String = "en", categories: [String] = [], userId: String? = nil, includeImages: Bool = false, packId: String? = nil) async throws -> QuizSession {
+    func createSession(maxQuestions: Int = 10, difficulty: String = "medium", language: String = "en", categories: [String] = [], userId: String? = nil, includeImages: Bool = false, skipLocalQuestions: Bool = false, packId: String? = nil, ageBand: String? = nil) async throws -> QuizSession {
         let endpoint = baseURL.appendingPathComponent("/api/v1/sessions")
 
         let base = baseURL
@@ -295,6 +447,8 @@ actor NetworkService: NetworkServiceProtocol {
             "mode": "single",
             "language": language,
             "include_images": includeImages,
+            // #206: only universal questions when the player switched local ones off.
+            "skip_local_questions": skipLocalQuestions,
         ]
 
         // Add category filter if any selected (#82 item 4: multi-select list;
@@ -314,6 +468,11 @@ actor NetworkService: NetworkServiceProtocol {
             body["pack_id"] = packId
         }
 
+        // #236: a family round; the server sets its size, difficulty and images.
+        if let ageBand {
+            body["age_band"] = ageBand
+        }
+
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 
         let endpointPath = "/api/v1/sessions"
@@ -328,7 +487,45 @@ actor NetworkService: NetworkServiceProtocol {
         }
     }
 
-    func questionAvailability(requestedCount: Int, difficulty: String, language: String, categories: [String], includeImages: Bool, excludedQuestionIds: [String]) async throws -> QuestionAvailability {
+    func familyTopics(language: String) async throws -> FamilyTopicsResponse {
+        guard var components = URLComponents(url: baseURL.appendingPathComponent("/api/v1/family/topics"), resolvingAgainstBaseURL: false) else {
+            throw NetworkError.invalidURL
+        }
+        components.queryItems = [URLQueryItem(name: "language", value: language)]
+        guard let url = components.url else { throw NetworkError.invalidURL }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        // Same header contract as createSession: the server shows a topic only
+        // when this build's channel has a whole round of it.
+        if BuildChannel.debugSurfacesEnabled() {
+            request.setValue("testflight", forHTTPHeaderField: "X-Build-Channel")
+        }
+
+        let data = try await performRequestData(request, endpointPath: "/api/v1/family/topics")
+        return try JSONDecoder().decode(FamilyTopicsResponse.self, from: data)
+    }
+
+    func extraCategories(language: String) async throws -> ExtraCategoriesResponse {
+        guard var components = URLComponents(url: baseURL.appendingPathComponent("/api/v1/categories/extra"), resolvingAgainstBaseURL: false) else {
+            throw NetworkError.invalidURL
+        }
+        components.queryItems = [URLQueryItem(name: "language", value: language)]
+        guard let url = components.url else { throw NetworkError.invalidURL }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        // Same header contract as createSession: a category is offered only
+        // when this build's channel has its questions.
+        if BuildChannel.debugSurfacesEnabled() {
+            request.setValue("testflight", forHTTPHeaderField: "X-Build-Channel")
+        }
+
+        let data = try await performRequestData(request, endpointPath: "/api/v1/categories/extra")
+        return try JSONDecoder().decode(ExtraCategoriesResponse.self, from: data)
+    }
+
+    func questionAvailability(requestedCount: Int, difficulty: String, language: String, categories: [String], includeImages: Bool, skipLocalQuestions: Bool, excludedQuestionIds: [String]) async throws -> QuestionAvailability {
         let endpoint = baseURL.appendingPathComponent("/api/v1/questions/availability")
 
         var request = URLRequest(url: endpoint)
@@ -347,6 +544,7 @@ actor NetworkService: NetworkServiceProtocol {
             "difficulty": difficulty,
             "language": language,
             "include_images": includeImages,
+            "skip_local_questions": skipLocalQuestions,
             "excluded_question_ids": excludedQuestionIds,
         ]
         if !categories.isEmpty {
@@ -425,13 +623,15 @@ actor NetworkService: NetworkServiceProtocol {
 
     // MARK: - Generic TTS (#132 E recap narration)
 
-    func synthesizeSpeech(text: String) async throws -> Data {
+    func synthesizeSpeech(text: String, language: String?) async throws -> Data {
         let endpoint = baseURL.appendingPathComponent("/api/v1/tts/synthesize")
 
         var request = URLRequest(url: endpoint)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONEncoder().encode(["text": text])
+        var body = ["text": text]
+        body["language"] = language
+        request.httpBody = try JSONEncoder().encode(body)
 
         Logger.network.debug("🌐 POST \(endpoint, privacy: .public) (tts, \(text.count, privacy: .public) chars)")
 
@@ -471,14 +671,23 @@ actor NetworkService: NetworkServiceProtocol {
 
     // MARK: - Voice Submission
 
-    func submitVoiceAnswer(sessionId: String, audioData: Data, fileName: String = "answer.m4a", questionId: String? = nil) async throws -> QuizResponse {
+    func submitVoiceAnswer(sessionId: String, audioData: Data, fileName: String = "answer.m4a", questionId: String? = nil, rejectedTranscripts: [String] = [], readBack: Bool = false) async throws -> QuizResponse {
         // #133 1a: the route takes `question_id` as a QUERY param (the body is the
         // multipart audio), and rejects a mismatch BEFORE paying for transcription.
         guard var components = URLComponents(url: baseURL.appendingPathComponent("/api/v1/voice/submit/\(sessionId)"), resolvingAgainstBaseURL: false) else {
             throw NetworkError.invalidURL
         }
+        var queryItems: [URLQueryItem] = []
         if let questionId {
-            components.queryItems = [URLQueryItem(name: "question_id", value: questionId)]
+            queryItems.append(URLQueryItem(name: "question_id", value: questionId))
+        }
+        // #208.3: a backend without the parameter ignores it (and so does an
+        // old one, which then simply sends no `read_back`).
+        if readBack {
+            queryItems.append(URLQueryItem(name: "read_back", value: "true"))
+        }
+        if !queryItems.isEmpty {
+            components.queryItems = queryItems
         }
 
         guard let endpoint = components.url else {
@@ -500,6 +709,12 @@ actor NetworkService: NetworkServiceProtocol {
         body.append(Data("Content-Disposition: form-data; name=\"audio\"; filename=\"\(fileName)\"\r\n".utf8))
         body.append(Data("Content-Type: audio/m4a\r\n\r\n".utf8))
         body.append(audioData)
+        // #204.2: a backend without the field ignores the extra form part.
+        if let rejected = RejectedTranscripts.formValue(rejectedTranscripts) {
+            body.append(Data("\r\n--\(boundary)\r\n".utf8))
+            body.append(Data("Content-Disposition: form-data; name=\"rejected_transcripts\"\r\n\r\n".utf8))
+            body.append(Data(rejected.utf8))
+        }
         body.append(Data("\r\n--\(boundary)--\r\n".utf8))
 
         request.httpBody = body
@@ -631,6 +846,56 @@ actor NetworkService: NetworkServiceProtocol {
         }
     }
 
+    // MARK: - Voice samples (#197)
+
+    /// One saved answer recording + its sidecar to `POST /voice-samples`.
+    /// Only called while the switch is on, which is the tester's consent (the
+    /// one-time question or the Settings switch), so every upload declares it.
+    /// The server takes allowlisted accounts, or consenting testers once its
+    /// consented mode is on; a 403 or another permanent 4xx makes the uploader
+    /// drop that recording.
+    func uploadVoiceSample(stamp: String, wav: Data, sidecarJSON: Data) async throws {
+        try await uploadVoiceSample(stamp: stamp, wav: wav, sidecarJSON: sidecarJSON, kind: nil)
+    }
+
+    /// `kind` (#263.8): `readout` for a read-out clip; `nil` sends no field,
+    /// which the server takes as an answer, exactly as before.
+    func uploadVoiceSample(stamp: String, wav: Data, sidecarJSON: Data, kind: String?) async throws {
+        let endpoint = baseURL.appendingPathComponent("/api/v1/voice-samples")
+        let boundary = UUID().uuidString
+        var request = URLRequest(url: endpoint)
+        request.httpMethod = "POST"
+        request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
+        request.timeoutInterval = 60
+
+        var body = Data()
+        func appendField(_ name: String, _ value: Data) {
+            body.append(Data("--\(boundary)\r\nContent-Disposition: form-data; name=\"\(name)\"\r\n\r\n".utf8))
+            body.append(value)
+            body.append(Data("\r\n".utf8))
+        }
+        appendField("consent", Data("true".utf8))
+        appendField("stamp", Data(stamp.utf8))
+        appendField("sidecar", sidecarJSON)
+        if let kind { appendField("kind", Data(kind.utf8)) }
+        body.append(Data("--\(boundary)\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"\(stamp).wav\"\r\n".utf8))
+        body.append(Data("Content-Type: audio/wav\r\n\r\n".utf8))
+        body.append(wav)
+        body.append(Data("\r\n--\(boundary)--\r\n".utf8))
+        request.httpBody = body
+
+        let endpointPath = "/api/v1/voice-samples"
+        breadcrumbRequest(method: "POST", endpoint: endpointPath)
+        let (data, response) = try await sendAuthorized(request)
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw NetworkError.invalidResponse
+        }
+        breadcrumbResponse(endpoint: endpointPath, status: httpResponse.statusCode, bytes: data.count)
+        guard (200 ... 299).contains(httpResponse.statusCode) else {
+            throw NetworkError.serverError(statusCode: httpResponse.statusCode, message: "voice sample upload failed")
+        }
+    }
+
     // MARK: - Audio Download
 
     func downloadAudio(from urlString: String) async throws -> Data {
@@ -686,31 +951,37 @@ actor NetworkService: NetworkServiceProtocol {
         return data
     }
 
-    // MARK: - ElevenLabs Token
+    // MARK: - Dictation (#208.8)
 
-    func fetchElevenLabsToken() async throws -> String {
-        let endpoint = baseURL.appendingPathComponent("/api/v1/elevenlabs/token")
+    func transcribeDictation(audioWAV: Data, language: String) async throws -> String {
+        let endpoint = baseURL.appendingPathComponent("/api/v1/voice/dictation")
 
+        let boundary = UUID().uuidString
         var request = URLRequest(url: endpoint)
         request.httpMethod = "POST"
-        // #181: this wait is spent with the mic SHUT and the screen saying
-        // "listening". On a cold prod machine it ran the full 10 s before the
-        // batch fallback opened the mic; 5 s is still ~10× a normal round trip.
-        request.timeoutInterval = 5
+        request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
+        // Upload of up to 2 min of audio plus one transcription.
+        request.timeoutInterval = 60
 
-        Logger.network.debug("🌐 POST \(endpoint, privacy: .public) (ElevenLabs token)")
+        var body = Data()
+        body.append(Data("--\(boundary)\r\n".utf8))
+        body.append(Data("Content-Disposition: form-data; name=\"language\"\r\n\r\n".utf8))
+        body.append(Data(language.utf8))
+        body.append(Data("\r\n--\(boundary)\r\n".utf8))
+        body.append(Data("Content-Disposition: form-data; name=\"audio\"; filename=\"dictation.wav\"\r\n".utf8))
+        body.append(Data("Content-Type: audio/wav\r\n\r\n".utf8))
+        body.append(audioWAV)
+        body.append(Data("\r\n--\(boundary)--\r\n".utf8))
+        request.httpBody = body
 
-        let data = try await performRequestData(request, endpointPath: "/api/v1/elevenlabs/token")
+        Logger.network.debug("🌐 POST \(endpoint, privacy: .public) (dictation: \(audioWAV.count, privacy: .public) bytes)")
 
-        struct TokenResponse: Decodable {
-            let token: String
+        let data = try await performRequestData(request, endpointPath: "/api/v1/voice/dictation")
+
+        struct DictationResponse: Decodable {
+            let text: String
         }
-
-        let tokenResponse = try JSONDecoder().decode(TokenResponse.self, from: data)
-
-        Logger.network.info("✅ ElevenLabs token received")
-
-        return tokenResponse.token
+        return try JSONDecoder().decode(DictationResponse.self, from: data).text
     }
 
     // MARK: - Usage / Freemium
@@ -754,6 +1025,58 @@ actor NetworkService: NetworkServiceProtocol {
         request.httpBody = try batch.encoded()
 
         try await performRequest(request, endpointPath: "/api/v1/analytics/events")
+    }
+
+    // MARK: - Daily challenge (#205)
+
+    func fetchDailyChallenge(date: String, language: String) async throws -> DailyChallengeState {
+        guard var components = URLComponents(url: baseURL.appendingPathComponent("/api/v1/daily-challenge"), resolvingAgainstBaseURL: false) else {
+            throw NetworkError.invalidURL
+        }
+        components.queryItems = [
+            URLQueryItem(name: "date", value: date),
+            URLQueryItem(name: "language", value: language),
+        ]
+        guard let url = components.url else { throw NetworkError.invalidURL }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.timeoutInterval = 10
+
+        let data = try await performRequestData(request, endpointPath: "/api/v1/daily-challenge")
+        return try JSONDecoder().decode(DailyChallengeState.self, from: data)
+    }
+
+    func startDailyChallenge(date: String, language: String) async throws -> DailyStartResult {
+        let endpoint = baseURL.appendingPathComponent("/api/v1/daily-challenge/start")
+
+        var request = URLRequest(url: endpoint)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        // Same headers as createSession: the server builds an ordinary quiz
+        // session from this request.
+        if BuildChannel.debugSurfacesEnabled() {
+            request.setValue("testflight", forHTTPHeaderField: "X-Build-Channel")
+        }
+        request.setValue(Self.clientCapabilities, forHTTPHeaderField: "X-Client-Capabilities")
+        request.httpBody = try Self.dailyStartBody(date: date, language: language)
+
+        let data = try await performRequestData(request, endpointPath: "/api/v1/daily-challenge/start")
+        return try await MainActor.run {
+            let decoder = JSONDecoder()
+            decoder.dateDecodingStrategy = .iso8601
+            return try decoder.decode(DailyStartResult.self, from: data)
+        }
+    }
+
+    /// #205.8: the device's offset from UTC rides along, so the server knows
+    /// where the player's day ends (the extra questions expire then).
+    nonisolated static func dailyStartBody(date: String, language: String, timeZone: TimeZone = .current) throws -> Data {
+        try JSONSerialization.data(withJSONObject: [
+            "date": date,
+            "language": language,
+            "utc_offset_minutes": timeZone.secondsFromGMT() / 60,
+        ] as [String: Any])
     }
 
     // MARK: - Helper Methods
@@ -827,6 +1150,11 @@ private nonisolated struct QuotaLimitErrorWrapper: Decodable, Sendable {
     let detail: QuotaLimitError
 }
 
+/// The voice-allowance 429 (`VoiceLimitError`), wrapped the same way.
+private nonisolated struct VoiceLimitErrorWrapper: Decodable, Sendable {
+    let detail: VoiceLimitError
+}
+
 /// Backend 409 for a submit whose `question_id` the session cannot grade (#133 1a):
 /// `{"detail": {"code": "question_mismatch", "current_question_id": "…"}}`.
 /// `current_question_id` is nullable server-side (a session with no open question).
@@ -850,6 +1178,10 @@ enum NetworkError: LocalizedError {
     case decodingError(Error)
     case serverError(statusCode: Int, message: String)
     case quotaLimitReached(QuotaLimitError)
+    /// HTTP 429 `voice_limit_reached` (2026-11-21): this month's free voice
+    /// answers are used up. Nothing was transcribed or charged; the question
+    /// is still open for a typed or tapped answer.
+    case voiceLimitReached(VoiceLimitError)
     case sessionNotFound
     /// HTTP 409 `question_mismatch` (#133 1a): the submitted `question_id` is
     /// neither the session's current question nor the last one it graded, so the
@@ -864,28 +1196,67 @@ enum NetworkError: LocalizedError {
     /// (its last answer was graded before the driver confirmed it), so there
     /// is nothing left to answer or skip. Not a failure — end into the results.
     case sessionFinished
+    /// HTTP 409 `pack_exhausted` (#200): every question of the pack is in the
+    /// start's exclusions. Not a failure — the pack can start over.
+    case packExhausted
+    /// HTTP 404/409 from a shared-quiz route (#232).
+    case sharedQuizUnavailable(SharedQuizUnavailable)
+    /// HTTP 409 `family_topic_empty` (#236): the family topic has no question
+    /// in this language. Not a failure — Home hides the topic.
+    case familyTopicEmpty
+    /// HTTP 400 `extra_category_invalid` (#242): the extra category is no
+    /// longer on offer. Not a failure — Home falls back to all categories.
+    case extraCategoryInvalid
+    /// HTTP 409 `extra_category_exhausted` (#242): this phone has played every
+    /// question of the extra category. Not a failure — a calm message, never
+    /// the reset-history offer.
+    case extraCategoryExhausted
+    /// #255: too many question reports from this account, in the last minute
+    /// or today (`report_limit_minute` / `report_limit_daily`).
+    case reportLimit(daily: Bool)
+
+    var isExtraCategoryAnswer: Bool {
+        switch self {
+        case .extraCategoryInvalid, .extraCategoryExhausted: true
+        default: false
+        }
+    }
 
     var errorDescription: String? {
         switch self {
         case .invalidResponse:
-            return String(localized: "Invalid server response", comment: "Network error: server returned a malformed response")
+            return String(localized: "Invalid server response", bundle: .interface, locale: .interface, comment: "Network error: server returned a malformed response")
         case .invalidURL:
-            return String(localized: "Invalid URL", comment: "Network error: the request URL could not be built")
+            return String(localized: "Invalid URL", bundle: .interface, locale: .interface, comment: "Network error: the request URL could not be built")
         case let .decodingError(error):
-            return String(localized: "Failed to decode response: \(error.localizedDescription)", comment: "Network error: response body could not be decoded; placeholder is the underlying error")
+            return String(localized: "Failed to decode response: \(error.localizedDescription)", bundle: .interface, locale: .interface, comment: "Network error: response body could not be decoded; placeholder is the underlying error")
         case let .serverError(_, message):
             // Server-provided message, already localized by the backend — do not wrap.
             return message
         case .quotaLimitReached:
-            return String(localized: "Free question limit reached", comment: "Network error: user hit the free monthly question quota")
+            return String(localized: "Free question limit reached", bundle: .interface, locale: .interface, comment: "Network error: user hit the free monthly question quota")
+        case .voiceLimitReached:
+            return String(localized: "This month's free voice answers are used up. Keep playing by typing or tapping.", bundle: .interface, locale: .interface, comment: "Question screen notice, shown once a month: the free voice answers are used up and the quiz goes on with typed and tapped answers")
         case .sessionNotFound:
-            return String(localized: "Session not found or already ended", comment: "Network error: the quiz session is no longer active")
+            return String(localized: "Session not found or already ended", bundle: .interface, locale: .interface, comment: "Network error: the quiz session is no longer active")
         case .questionMismatch:
-            return String(localized: "The quiz moved on to another question", comment: "Network error: the answer was submitted for a question the session is no longer on")
+            return String(localized: "The quiz moved on to another question", bundle: .interface, locale: .interface, comment: "Network error: the answer was submitted for a question the session is no longer on")
         case .answerNotCaptured:
-            return String(localized: "I didn't catch your answer, please try again.", comment: "Question screen: shown above the mic during the one automatic re-record after an empty answer; the same line is spoken")
+            return String(localized: "I didn't catch your answer, please try again.", bundle: .interface, locale: .interface, comment: "Question screen: shown above the mic during the one automatic re-record after an empty answer; the same line is spoken")
         case .sessionFinished:
-            return String(localized: "Session not found or already ended", comment: "Network error: the quiz session is no longer active")
+            return String(localized: "Session not found or already ended", bundle: .interface, locale: .interface, comment: "Network error: the quiz session is no longer active")
+        case .packExhausted:
+            return String(localized: "You've played every question in this pack.", bundle: .interface, locale: .interface, comment: "A custom pack has nothing left this phone has not played")
+        case let .sharedQuizUnavailable(reason):
+            return reason.message
+        case .familyTopicEmpty:
+            return String(localized: "This topic has no questions in your quiz language yet.", bundle: .interface, locale: .interface, comment: "#236 family mode: the chosen topic has no question in the quiz language")
+        case .extraCategoryInvalid:
+            return ExtraCategoryNotice.invalid
+        case .extraCategoryExhausted:
+            return ExtraCategoryNotice.exhausted
+        case let .reportLimit(daily):
+            return daily ? QuestionReportNotice.limitDaily.message : QuestionReportNotice.limitMinute.message
         }
     }
 }

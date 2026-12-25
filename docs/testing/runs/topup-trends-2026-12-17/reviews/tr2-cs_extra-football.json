@@ -1,0 +1,127 @@
+{
+ "keep": [
+  "99403982-9ea9-48a0-8748-427b2474692c",
+  "79567560-028f-4708-b060-1ec4bff53ace",
+  "7d4c9f51-31ff-42da-a873-361bfa6fbe88",
+  "fcaeea16-80a0-4897-8245-8b3e813871c0",
+  "baabbcb9-5198-41df-b069-b6f63e5fd798",
+  "6b8d3f13-e0e5-44df-aaba-cd299e603569",
+  "84ac7e60-124c-4b24-bcca-e63bf244ea18",
+  "1207a9c9-221a-47f9-bb52-f40bad82d151",
+  "be986c5e-4d37-4161-af3b-15c4de84a6b9",
+  "0b339f61-a8e0-4896-b02f-c47df1b2c370",
+  "461e35de-860b-4031-b6be-3e2fbf9aa52f",
+  "08e2b77d-12d2-440d-b924-fe8b4ed472f0",
+  "90d6dc6e-5a83-46f9-975a-87de40b443b1",
+  "4915d8ed-19a3-4472-9d11-698c0d989372",
+  "7aeb2c0d-8a6b-49e6-b233-6865fbdb9682",
+  "1a17b7aa-62b0-4b52-88e5-e887a656696e",
+  "a4110e39-a574-4e99-8903-645c44da05d7",
+  "aac389f1-1aad-4263-9b26-82094da2272e",
+  "64608eb3-cd4c-4a6f-a872-2ccd11612b19",
+  "cafb5ecf-b4e6-40ec-8e44-67e0fe72f145",
+  "ba28c8a2-e849-4d37-bd2d-6f872a76f96c",
+  "58582265-91c8-4e26-bda8-40df5b46d484",
+  "49a890aa-7456-482f-ae8d-c489360fb194",
+  "7a265297-2f3c-402f-852c-87ceb5fcf371",
+  "b3d2ca99-65b2-4161-8c84-2844b8526e04",
+  "2ec7709f-aefb-4db3-ab3c-4f9de890d481",
+  "19de5a4c-ce68-4461-94b5-d909820baf42",
+  "7d92a521-5629-4778-bf79-33be712aa356",
+  "67a4a75a-39d1-4e6b-88ee-02a76fc64c84",
+  "23da893c-bc16-4a60-91d6-ea53069221bf",
+  "d45d2b86-2ef6-4f4a-b6d8-bb981dcd8ac2",
+  "7fb780cf-fc5b-4778-88f9-68a698e493bf",
+  "d84b5ae7-7f2c-4f8b-a4ba-789940b301ea",
+  "cd7df25c-0f5d-4b11-815f-db0e6f5d8281",
+  "52feaffa-f9e3-45b3-8078-b51056a9ac94",
+  "23d9e5c2-aa5b-41cc-8335-da7e7f61d9b5",
+  "2383ddfd-44ec-475f-9ffe-032210b793ed"
+ ],
+ "drop": [
+  {
+   "id": "7f4924d5-65cc-4a88-9503-db058b21ad4d",
+   "why": "may_change",
+   "note": "The record for most UEFA Cup and Europa League titles can still change.",
+   "pass": 1
+  },
+  {
+   "id": "c98e5a10-6d3b-480c-a949-d6277a27177c",
+   "why": "violence",
+   "note": "Built around a civil war and laying down arms.",
+   "pass": 1
+  },
+  {
+   "id": "6b4585a9-8585-4157-a1f2-e109e67dba3d",
+   "why": "dup_set",
+   "note": "Same fact as the already-kept row about masia meaning statek (farmhouse).",
+   "pass": 1
+  },
+  {
+   "id": "dc25a8cf-defa-429f-9bfd-9defeb0d691f",
+   "why": "dup_set",
+   "note": "Same fact as 23da893c; that row has the exact age and a better source.",
+   "pass": 1
+  },
+  {
+   "id": "ae8f0cf2-6ea0-4cbc-b2ea-e6b37ab5d44f",
+   "why": "dup_set",
+   "note": "Already kept: the Champions League anthem is based on Händel.",
+   "pass": 1
+  },
+  {
+   "id": "09ab8b50-3786-4796-8a61-72dddf8589d7",
+   "why": "violence",
+   "note": "About a kidnapping by guerrillas.",
+   "pass": 1
+  },
+  {
+   "id": "6d9c3c1d-9f3f-40d1-ae2c-b49caca75f85",
+   "why": "dup_set",
+   "note": "Already kept: Maldini never won the Ballon d'Or.",
+   "pass": 1
+  },
+  {
+   "id": "359bfd35-8ab4-408a-afba-76196d532621",
+   "why": "dup_set",
+   "note": "Already kept: a traffic light (semafor) inspired the yellow and red cards.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "08e2b77d-12d2-440d-b924-fe8b4ed472f0",
+   "field": "explanation",
+   "new": "Fanoušci Brugg začali riff zpívat v říjnu 2003 při zápase Ligy mistrů v Itálii proti AC Milán, který jejich tým vyhrál. Do celého světa ji ale rozšířili až Italové, když s ní slavili titul mistrů světa v roce 2006.",
+   "why": "The answer is right, but the 'bar in Milan' detail in the explanation is not supported. Wikipedia says only that fans sang during the October 2003 match against AC Milan in Italy, which Brugge won. I removed the bar claim."
+  },
+  {
+   "id": "4915d8ed-19a3-4472-9d11-698c0d989372",
+   "field": "alternative_answers",
+   "new": [
+    "orlice",
+    "orel bělohlavý",
+    "Vitória"
+   ],
+   "why": "Orel správně, ale Vitória je orel bělohlavý, ne skalní, a přistává na znaku, ne u cvičitele."
+  },
+  {
+   "id": "4915d8ed-19a3-4472-9d11-698c0d989372",
+   "field": "explanation",
+   "new": "Orel je ve znaku Benfiky a hráčům i fanouškům se říká Águias, tedy Orli. Před výkopem obletí stadion a obvykle přistane na vrcholu klubového znaku.",
+   "why": "Orel správně, ale Vitória je orel bělohlavý, ne skalní, a přistává na znaku, ne u cvičitele."
+  },
+  {
+   "id": "a4110e39-a574-4e99-8903-645c44da05d7",
+   "field": "source_excerpt",
+   "new": "Madrid fans applauded his performance after his second goal, a tribute only Diego Maradona had previously received from Madrid fans as a Barcelona player.",
+   "why": "Ověřeno: 19. 11. 2005 dva góly, 3:0, potlesk vestoje, dříve jen Maradona."
+  },
+  {
+   "id": "58582265-91c8-4e26-bda8-40df5b46d484",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Roberto_Baggio",
+   "why": "Fakt je správný (buddhismus, Soka Gakkai); jen zdrojová URL má divnou velikost písmen."
+  }
+ ]
+}

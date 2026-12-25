@@ -20,6 +20,17 @@ struct AudioDevice: Identifiable, Codable, Sendable, Hashable {
     /// Port type string (e.g., "builtInMic", "bluetoothHFP")
     let portType: String
 
+    /// #200: a Bluetooth device iOS reports on the OUTPUT route only. Media Mode
+    /// asks the session for A2DP (output) and iOS then offers no Bluetooth
+    /// microphone, so the headphones are connected and playing the quiz yet
+    /// absent from `availableInputs`. The picker lists them for information; they
+    /// are not an input. `id` is the output port's uid, never persisted.
+    var isOutputOnly = false
+
+    private enum CodingKeys: String, CodingKey {
+        case id, name, portType
+    }
+
     /// Whether this is a built-in device (mic/speaker)
     var isBuiltIn: Bool {
         portType == AVAudioSession.Port.builtInMic.rawValue ||
@@ -58,19 +69,50 @@ struct AudioDevice: Identifiable, Codable, Sendable, Hashable {
 
     /// Display subtitle describing the device type
     var subtitle: String {
-        if isBuiltIn {
-            return String(localized: "Built-in", comment: "Audio device subtitle: the device's built-in microphone")
+        if isOutputOnly {
+            return String(localized: "Bluetooth, plays the quiz sound", bundle: .interface, locale: .interface, comment: "Microphone picker row note for connected Bluetooth headphones (information only, not selectable as a microphone)")
+        } else if isBuiltIn {
+            return String(localized: "Built-in", bundle: .interface, locale: .interface, comment: "Audio device subtitle: the device's built-in microphone")
         } else if isHFP {
-            return String(localized: "Bluetooth (Call Mode)", comment: "Audio device subtitle: a Bluetooth mic in hands-free call mode")
+            return String(localized: "Bluetooth (Call Mode)", bundle: .interface, locale: .interface, comment: "Audio device subtitle: a Bluetooth mic in hands-free call mode")
         } else if isBluetooth {
-            return String(localized: "Bluetooth", comment: "Audio device subtitle: a Bluetooth audio device")
+            return String(localized: "Bluetooth", bundle: .interface, locale: .interface, comment: "Audio device subtitle: a Bluetooth audio device")
         } else if portType == AVAudioSession.Port.headphones.rawValue {
-            return String(localized: "Wired", comment: "Audio device subtitle: a wired headset/headphones")
+            return String(localized: "Wired", bundle: .interface, locale: .interface, comment: "Audio device subtitle: a wired headset/headphones")
         } else if portType == AVAudioSession.Port.usbAudio.rawValue {
-            return String(localized: "USB", comment: "Audio device subtitle: a USB audio device")
+            return String(localized: "USB", bundle: .interface, locale: .interface, comment: "Audio device subtitle: a USB audio device")
         } else {
-            return String(localized: "External", comment: "Audio device subtitle: a generic external audio device")
+            return String(localized: "External", bundle: .interface, locale: .interface, comment: "Audio device subtitle: a generic external audio device")
         }
+    }
+
+    /// Whether `other` is the same physical Bluetooth device on another profile.
+    /// One headset exposes an output (A2DP / LE) and an input (HFP) port with
+    /// different uids that share the hardware-address stem before the profile
+    /// suffix ("AA-BB-CC-DD-EE-FF-tacl" vs "...-tsco"); the name is the fallback
+    /// for stacks that number the ports differently.
+    func isSameBluetoothDevice(as other: AudioDevice) -> Bool {
+        guard isBluetooth, other.isBluetooth else { return false }
+        func stem(_ uid: String) -> String {
+            uid.lastIndex(of: "-").map { String(uid[..<$0]) } ?? uid
+        }
+        let ownStem = stem(id)
+        if !ownStem.isEmpty, ownStem.caseInsensitiveCompare(stem(other.id)) == .orderedSame { return true }
+        let ownName = name.trimmingCharacters(in: .whitespaces)
+        return !ownName.isEmpty && ownName.caseInsensitiveCompare(other.name.trimmingCharacters(in: .whitespaces)) == .orderedSame
+    }
+
+    /// The microphone list: the inputs iOS offers plus, for each Bluetooth
+    /// device on the output route that has no input of its own among them, an
+    /// `isOutputOnly` entry. Pure so the rule is testable without a session.
+    static func pickerList(inputs: [AudioDevice], bluetoothOutputs: [AudioDevice]) -> [AudioDevice] {
+        var list = inputs
+        for output in bluetoothOutputs where !list.contains(where: { $0.isSameBluetoothDevice(as: output) }) {
+            var entry = output
+            entry.isOutputOnly = true
+            list.append(entry)
+        }
+        return list
     }
 
     // MARK: - Factory Methods
@@ -89,11 +131,13 @@ struct AudioDevice: Identifiable, Codable, Sendable, Hashable {
     // MARK: - Special Devices
 
     /// "Automatic" device - lets iOS choose the best available input
-    static let automatic = AudioDevice(
-        id: "automatic",
-        name: String(localized: "Automatic", comment: "Name of the automatic audio input device (iOS picks the best mic)"),
-        portType: "automatic"
-    )
+    static var automatic: AudioDevice {
+        AudioDevice(
+            id: "automatic",
+            name: String(localized: "Automatic", bundle: .interface, locale: .interface, comment: "Name of the automatic audio input device (iOS picks the best mic)"),
+            portType: "automatic"
+        )
+    }
 
     /// Check if this is the automatic device
     var isAutomatic: Bool {

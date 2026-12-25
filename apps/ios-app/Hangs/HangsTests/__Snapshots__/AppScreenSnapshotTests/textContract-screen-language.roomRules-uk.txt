@@ -1,0 +1,19 @@
+# texts
+Правила гри
+Готово
+Час на відповідь
+15 s
+30 s
+45 s
+60 s
+Власний
+Час на відповідь
+Коли показувати відповіді
+After each question
+Коли показувати відповіді
+After each question
+Зміни діють з наступного питання. Коли показувати відповіді, можна змінити лише до початку гри.
+# identifiers
+room.rules.done
+room.rules.sheet.time
+room.rules.sheet.reveal

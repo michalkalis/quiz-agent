@@ -1,0 +1,75 @@
+{
+ "keep": [
+  "485ffc4a-8447-4bc9-96d0-e10a12d81e07",
+  "35dd78f2-20a9-428b-9752-bd59b35af71f",
+  "e8087c72-7c14-48b4-810a-2b8120416cb5",
+  "7d6fd8e9-c945-4019-9200-5d497b8689ba",
+  "22a0f758-a910-4a77-83a7-81de30b5006d",
+  "2cc5a229-f79d-4db9-8d31-9f113569bf39",
+  "060340fb-670d-472d-84b3-e39fcf5aa4de",
+  "38e8858c-fa36-41a8-a930-e7ebbdf6bf70",
+  "608eed8b-4182-4a38-8275-2fb10516dfb0",
+  "69dd98e0-6321-4485-8aa7-c4500e86d696",
+  "28ab05b4-cfa8-45e1-8970-2d723c8f53f4",
+  "ec5d3ec1-e666-4481-a2be-6feb8aec48bf",
+  "83f2022b-e7af-40b1-9bf3-4f2df0b3f238"
+ ],
+ "drop": [
+  {
+   "id": "e7bb810d-1260-4f77-b584-1652bf6b57c6",
+   "why": "dup_live",
+   "note": "Usyk hopak already live",
+   "pass": 1
+  },
+  {
+   "id": "0661a06c-7a4f-4db0-8546-9b84bcfaa64d",
+   "why": "dup_live",
+   "note": "identical live question; explanation also wrong (2.10 m was not at the Olympics)",
+   "pass": 1
+  },
+  {
+   "id": "d72039c9-993e-4113-82a2-542607673236",
+   "why": "dup_live",
+   "note": "live flame question already names Greek Olympia",
+   "pass": 1
+  },
+  {
+   "id": "2f8cd38b-e932-4845-8439-9d53eee03a16",
+   "why": "dup_live",
+   "note": "three-pointer already live",
+   "pass": 1
+  },
+  {
+   "id": "5c32e6a5-c0b4-4ae4-9156-7bb8a15bab46",
+   "why": "dup_live",
+   "note": "puck already live",
+   "pass": 1
+  },
+  {
+   "id": "dcf26f55-c144-481f-91eb-16779568744d",
+   "why": "dup_live",
+   "note": "Bolt Jamaica already live",
+   "pass": 1
+  },
+  {
+   "id": "f07ff937-a484-4681-8194-86834b826752",
+   "why": "dup_live",
+   "note": "Schumacher Ferrari already live",
+   "pass": 1
+  },
+  {
+   "id": "b5f63931-819d-4ccb-b30b-d2d869035b2a",
+   "why": "dup_live",
+   "note": "biathlon = skiing + shooting already live",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "060340fb-670d-472d-84b3-e39fcf5aa4de",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Tennis_ball",
+   "why": "Факт правильний: Вімблдон перейшов на жовті м'ячі у 1986 році. Але source_url має дивний домен (EN.wikipedia.com), тому його варто замінити на нормальний."
+  }
+ ]
+}

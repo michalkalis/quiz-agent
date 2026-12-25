@@ -38,7 +38,7 @@ class FakeProvider:
         self._fails = fails
         self.calls: list[tuple[str, str]] = []
 
-    async def synthesize(self, text: str, voice: str) -> bytes:
+    async def synthesize(self, text: str, voice: str, style=None) -> bytes:
         self.calls.append((text, voice))
         if self._fails:
             raise RuntimeError(f"{self.name} quota exhausted")
@@ -80,6 +80,18 @@ class TestBackendSelection:
     async def test_fallback_can_be_switched_off(self, monkeypatch):
         monkeypatch.setenv("TTS_FALLBACK_PROVIDER", "none")
         assert TTSService().fallback is None
+
+    async def test_cache_holds_the_whole_corpus_by_default(self, monkeypatch):
+        """#200: every evicted question clip is bought again from ElevenLabs.
+
+        The corpus is ~850 MB of clips; the old 100 MB default thrashed. The
+        cap must default well above that and stay tunable per deploy.
+        """
+        monkeypatch.delenv("TTS_CACHE_MAX_MB", raising=False)
+        assert TTSService().cache.max_size_bytes >= 1000 * 1024 * 1024
+
+        monkeypatch.setenv("TTS_CACHE_MAX_MB", "200")
+        assert TTSService().cache.max_size_bytes == 200 * 1024 * 1024
 
     async def test_voice_override_applies_to_primary_only(self, monkeypatch):
         """A voice override is vendor-specific, so it must not poison the backup.
@@ -256,7 +268,7 @@ class GatedProvider(FakeProvider):
         super().__init__(*args, **kwargs)
         self.release = asyncio.Event()
 
-    async def synthesize(self, text: str, voice: str) -> bytes:
+    async def synthesize(self, text: str, voice: str, style=None) -> bytes:
         self.calls.append((text, voice))
         await self.release.wait()
         return self._audio

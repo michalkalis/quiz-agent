@@ -138,12 +138,22 @@ async def test_concurrent_retrievals_overlap_on_the_async_path():
     retriever = QuestionRetriever(question_store=_store(_slow_async_embedder))
 
     started = time.perf_counter()
+    # #229 fix 3: the primary pick no longer embeds a query, so the overlap
+    # is measured on the similarity search the fallbacks and packs still use.
     results = await asyncio.gather(
-        *(retriever.get_next_question(_session()) for _ in range(CONCURRENCY))
+        *(
+            retriever._retrieve_candidates_semantic(
+                semantic_query="quiz question",
+                filters={},
+                n_candidates=5,
+                excluded_ids=[],
+            )
+            for _ in range(CONCURRENCY)
+        )
     )
     elapsed = time.perf_counter() - started
 
-    assert all(q is not None for q in results)
+    assert all(results)
     # One delay (plus slack), not CONCURRENCY delays.
     assert elapsed < EMBED_DELAY * 2, (
         f"{CONCURRENCY} retrievals took {elapsed:.3f}s — they are serializing, "

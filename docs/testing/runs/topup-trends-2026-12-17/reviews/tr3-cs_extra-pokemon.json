@@ -1,0 +1,106 @@
+{
+ "keep": [
+  "5fbc3c8c-614b-471b-b894-fbad2dde9a44",
+  "1f28d3f6-5512-4703-be2e-ad10fc0570c5",
+  "e7ee229b-608e-41c5-b81d-f47b25c4fc6c",
+  "47b0f879-512d-4105-abb0-f16da7b26bc6",
+  "5c004486-12e3-4da8-b15e-391928ffffb5",
+  "0e70e819-f3f3-464c-9ccc-be38727851e4",
+  "54ee7f70-1e4e-4975-a82f-173aba3d78ae",
+  "04083408-a6cd-4305-bbc6-f9da63f13fda",
+  "d30fcf0b-d962-434e-80d7-1e53766e8923",
+  "29171309-8ccc-42c6-b0f5-8daccd83b2aa",
+  "b9598d81-e43d-4bbb-9acd-3162d5191006",
+  "e365110e-9eaa-41da-ab0f-72f66826c2a5",
+  "e499244a-7714-4ecb-979a-3c9b7a4f028f",
+  "8a8590a3-b112-4b36-a70c-2a7037b21b0f",
+  "f920baed-2f0f-48d1-888d-06d62304f5cf",
+  "e40fb6fb-8445-441b-972e-5a1a0a21543f",
+  "aff18458-4ada-4019-bacb-b8a3371612ab",
+  "85cf23b4-6f77-45d8-ac4b-588b2f653cfd",
+  "027149e6-eb30-4603-9095-a0824030a2fb",
+  "e3ba702f-5f34-445a-8ccd-d0e5542f1f6a"
+ ],
+ "drop": [
+  {
+   "id": "0aecea7f-68be-44d9-9499-6bd57279cc23",
+   "why": "dup_live",
+   "note": "LIVE extra-video-games: samička Pikachu – ocas do srdíčka",
+   "pass": 1
+  },
+  {
+   "id": "a2de3681-b2d8-4a0b-9203-155705d1d858",
+   "why": "dup_live",
+   "note": "LIVE: „ču“ = pištění myši",
+   "pass": 1
+  },
+  {
+   "id": "cf7988b5-cc1c-44c3-bea7-e2e0265f1d64",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: Articuno/Zapdos/Moltres – španělština",
+   "pass": 1
+  },
+  {
+   "id": "1ad13ab2-15e2-4e6f-a260-2536c6827637",
+   "why": "dup_set",
+   "note": "same fact as 47b0f879",
+   "pass": 1
+  },
+  {
+   "id": "002d0090-f722-4eef-a078-8fdfb4e9cb6d",
+   "why": "hard_name",
+   "note": "Tanegašima is obscure and hard to say; source URL also odd",
+   "pass": 1
+  },
+  {
+   "id": "0d561953-9d10-4049-9601-8bd8003a4ddc",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: Koga v Elitní čtyřce",
+   "pass": 1
+  },
+  {
+   "id": "1152c648-2bd5-4184-8f49-e3123002ff6c",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: Arbok pozpátku = kobra",
+   "pass": 1
+  },
+  {
+   "id": "ae796b79-be18-4d77-87e7-fb725efe6c0c",
+   "why": "not_voice",
+   "note": "meaning of a proverb, many defensible wordings; lead-in sentence",
+   "pass": 1
+  },
+  {
+   "id": "af07ae36-9a78-4304-b5a4-d166e2854181",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: Mystery Dungeon osobnostní test",
+   "pass": 1
+  },
+  {
+   "id": "248565a2-ad33-469d-bd82-df65c23e329d",
+   "why": "dup_set",
+   "note": "same fact as 0e70e819; Smogon line misleading",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "1f28d3f6-5512-4703-be2e-ad10fc0570c5",
+   "field": "source_url",
+   "new": "https://bulbapedia.bulbagarden.net/wiki/Lumiose_City",
+   "why": "Fakt sedí (lumière = světlo, Paříž = Město světla), ale zdroj je fanouškovská wiki. Lepší je Bulbapedia."
+  },
+  {
+   "id": "d30fcf0b-d962-434e-80d7-1e53766e8923",
+   "field": "source_url",
+   "new": "https://bulbapedia.bulbagarden.net/wiki/Vermilion_Gym",
+   "why": "Fakt sedí (vypínače v odpadkových koších). Zdroj je ale zdrojový kód z Forgejo, ne spolehlivá stránka. Nahradit Bulbapedií."
+  },
+  {
+   "id": "d30fcf0b-d962-434e-80d7-1e53766e8923",
+   "field": "source_excerpt",
+   "new": "the trainer must find two hidden switches in the trash cans to open the door to Lt. Surge",
+   "why": "Fakt sedí (vypínače v odpadkových koších). Zdroj je ale zdrojový kód z Forgejo, ne spolehlivá stránka. Nahradit Bulbapedií."
+  }
+ ]
+}

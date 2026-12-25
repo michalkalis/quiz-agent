@@ -1,42 +1,49 @@
 """Shared dependencies, models, and helpers for REST API routes."""
 
 import logging
-
-from typing import Literal, Optional, List, Any
-from pydantic import BaseModel, Field, field_validator
-from datetime import datetime, date
-from fastapi import Depends, Request
+import uuid
+from datetime import date, datetime
+from typing import Any, List, Literal, Optional
 
 import sentry_sdk
-
-from quiz_shared.languages import QUIZ_LANGUAGES, servable_quiz_languages
-
-from quiz_shared.models.session import QuizSession
+from fastapi import Depends, Request
+from pydantic import BaseModel, Field, field_validator
+from quiz_shared.database.pgvector_client import PgvectorQuestionStore
+from quiz_shared.languages import (
+    QUIZ_LANGUAGES,
+    is_dark_language,
+    servable_quiz_languages,
+)
 from quiz_shared.models.participant import Participant
-from quiz_shared.models.question import PublicQuestion
+from quiz_shared.models.question import AGE_BANDS, PublicQuestion
+from quiz_shared.models.session import QuizSession
 from quiz_shared.models.submit import AudioInfo, Evaluation
-from quiz_shared.database.question_store import QuestionStore
 
-from ..session.manager import SessionManager
-from ..retrieval.question_retriever import QuestionRetriever
 from ..analytics.recorder import AnalyticsRecorder
-from ..rating.feedback import FeedbackService
-from ..voice.transcriber import VoiceTranscriber
-from ..tts.service import TTSService
-from ..usage.tracker import UsageTracker
-from ..auth.tokens import TokenService
-from ..auth.refresh import RefreshTokenStore
-from ..auth.attest_challenge import ChallengeStore
 from ..auth.app_attest import AppAttestService
 from ..auth.apple import AppleIdentityVerifier
 from ..auth.apple_oauth import AppleOAuthClient
 from ..auth.apple_secrets import AppleTokenCipher
+from ..auth.attest_challenge import ChallengeStore
 from ..auth.identity import AuthSubject, require_bearer_or_grace
-from ..quiz.flow import QuizFlowService, FlowResult
+from ..auth.refresh import RefreshTokenStore
+from ..auth.tokens import TokenService
+from ..daily_challenge.schemas import CrowdStrip
+from ..asked_history import AskedHistory
+from ..quiz.flow import FlowResult, QuizFlowService
+from ..rating.feedback import FeedbackService
+from ..retrieval.question_retriever import QuestionRetriever
 from ..serializers import (
     question_to_dict as question_to_dict,
+)
+from ..serializers import (
     question_to_dict_translated as question_to_dict_translated,
 )
+from ..session.manager import SessionManager
+from ..tts.service import TTSService
+from ..usage.caps import UsageCaps
+from ..usage.tracker import UsageTracker
+from ..voice.transcriber import VoiceTranscriber
 
 logger = logging.getLogger(__name__)
 
@@ -79,6 +86,13 @@ class CreateSessionRequest(BaseModel):
         default=False,
         description="Whether image-type questions may be served (#68, default off)",
     )
+    skip_local_questions: bool = Field(
+        default=False,
+        description=(
+            "Skip questions only people from one country understand (#206, "
+            "default off = local questions included). Older builds never send it."
+        ),
+    )
     pack_id: Optional[str] = Field(
         default=None,
         description=(
@@ -89,6 +103,15 @@ class CreateSessionRequest(BaseModel):
     )
     ttl_minutes: int = Field(
         default=30, ge=10, le=120, description="Session expiry time"
+    )
+    age_band: Optional[Literal[AGE_BANDS]] = Field(
+        default=None,
+        description=(
+            "#236 family round: the child age band to play, with exactly one "
+            "`family-*` topic of that band in `categories`. The server then sets "
+            "the round size (6 for kids_4_6, else 10), difficulty and images, "
+            "and picks the whole round at /start. Omit for a normal quiz."
+        ),
     )
 
     @field_validator("language")
@@ -103,6 +126,8 @@ class CreateSessionRequest(BaseModel):
 
         * outside ``QUIZ_LANGUAGES`` → 422. No shipped build can send such a
           code, so it is a bug or a probe either way.
+        * known but not yet offered by any build (``uk``, #231) and not in
+          ``SERVABLE_QUIZ_LANGUAGES`` → 422.
         * known but not in ``SERVABLE_QUIZ_LANGUAGES`` (de/fr/es/it/pl/hu/ro
           today) → **accepted**, with a WARNING and a Sentry breadcrumb naming
           the code. Every installed build still offers all ten languages, so
@@ -113,6 +138,11 @@ class CreateSessionRequest(BaseModel):
         if code not in QUIZ_LANGUAGES:
             raise ValueError(f"language must be one of {', '.join(QUIZ_LANGUAGES)}")
         servable = servable_quiz_languages()
+        if is_dark_language(code, servable):
+            # #231: no build offers it, so there is nothing to keep working.
+            raise ValueError(
+                f"language {code!r} is not available (available: {', '.join(servable)})"
+            )
         if code not in servable:
             logger.warning(
                 "Session requested non-servable quiz language %r (servable: %s); "
@@ -142,6 +172,21 @@ class SessionResponse(BaseModel):
     participants: List[Participant]
     expires_at: datetime
     created_at: datetime
+    age_band: Optional[str] = Field(
+        default=None,
+        description="#236: the child age band of a family round; null otherwise",
+    )
+    asked_count: int = Field(
+        default=0,
+        description=(
+            "Questions served in this session so far, answered OR skipped — the "
+            "1-based number of the most recently served question. Drives the "
+            "client's 'question N of M' counter: a participant's answered_count "
+            "does not move on a skip, so a counter built on it fell back by one "
+            "after every skip. A response that grades a question AND serves the "
+            "next one already counts that next one."
+        ),
+    )
 
 
 class StartQuizRequest(BaseModel):
@@ -156,10 +201,18 @@ class StartQuizRequest(BaseModel):
 class SubmitInputRequest(BaseModel):
     """Request to submit user input (AI-powered parsing)."""
 
-    input: str = Field(..., min_length=1, description="User's natural language input")
-    participant_id: Optional[str] = Field(default=None, description="For multiplayer")
+    # #193: the text goes to the LLM parser/evaluator, so an unbounded body is
+    # unbounded spend. A real answer is a few words; 1000 chars leaves ample
+    # room for an on-device transcript of a full 15 s recording.
+    input: str = Field(
+        ..., min_length=1, max_length=1000, description="User's natural language input"
+    )
+    participant_id: Optional[str] = Field(
+        default=None, max_length=128, description="For multiplayer"
+    )
     question_id: Optional[str] = Field(
         default=None,
+        max_length=128,
         description=(
             "The question this input answers (#133). Send it on every submit: a "
             "retry of an already-graded submission is then replayed (or, if the "
@@ -169,6 +222,21 @@ class SubmitInputRequest(BaseModel):
             "`question_mismatch`. Omit for the legacy behaviour."
         ),
     )
+
+
+class ReadBackAudio(BaseModel):
+    """#208.3: the confirmation read-back, synthesized during grading."""
+
+    text: str = Field(
+        description=(
+            "The text this audio speaks (= evaluation.user_answer); play it only "
+            "while the sheet still shows exactly this text"
+        )
+    )
+    audio_base64: str = Field(
+        description="Same audio POST /tts/synthesize returns for that text"
+    )
+    format: str = Field(default="opus", description="Audio codec")
 
 
 class InputResponse(BaseModel):
@@ -195,6 +263,34 @@ class InputResponse(BaseModel):
             "POST /sessions/{id}/next-question"
         ),
     )
+    answer_uncertain: bool = Field(
+        default=False,
+        description=(
+            "#263 — beta feedback 2026-12-14: the accepted voice answer text came "
+            "from the ElevenLabs fallback (a quiet clip), so the app may ask the "
+            "player to confirm it"
+        ),
+    )
+    crowd: Optional[CrowdStrip] = Field(
+        default=None,
+        description="#205: daily challenge only — the crowd strip for this answer",
+    )
+    read_back: Optional[ReadBackAudio] = Field(
+        default=None,
+        description=(
+            "#208.3: /voice/submit with read_back=true only — the answer read "
+            "aloud, so the app skips its own /tts/synthesize call. Absent when "
+            "synthesis failed or was not ready in time; the app then falls back."
+        ),
+    )
+    repeats: Optional[bool] = Field(
+        default=None,
+        description=(
+            "#236: /start of a family round only. True when the round repeats "
+            "questions played before (the topic ran out of new ones); the app "
+            "then says so once on the first question."
+        ),
+    )
 
 
 class QuestionProgress(BaseModel):
@@ -217,9 +313,11 @@ class RateQuestionRequest(BaseModel):
 
     rating: int = Field(..., ge=1, le=5, description="Rating 1-5")
     feedback_text: Optional[str] = Field(
-        default=None, description="Optional text feedback"
+        default=None, max_length=2000, description="Optional text feedback"
     )
-    participant_id: Optional[str] = Field(default=None, description="For multiplayer")
+    participant_id: Optional[str] = Field(
+        default=None, max_length=128, description="For multiplayer"
+    )
 
 
 class FlagQuestionRequest(BaseModel):
@@ -257,6 +355,13 @@ class SynthesizeTTSRequest(BaseModel):
     format: Optional[str] = Field(
         default="opus", description="Audio format (opus, mp3, aac)"
     )
+    # TF 2026-10-10: a read-back of a bare "366" in a Slovak quiz came out in
+    # English — with no surrounding words the voice cannot tell the language.
+    # The quiz language lets the route spell digits out, as question audio does.
+    language: Optional[str] = Field(
+        default=None,
+        description="Quiz language (e.g. 'sk'); digits are spelled out in it",
+    )
 
 
 class ElevenLabsTokenResponse(BaseModel):
@@ -272,9 +377,11 @@ class UsageResponse(BaseModel):
 
     Additive over the pre-#93 raw dict: ``subscription_status`` + ``credit_balance``
     are new; the legacy fields are unchanged so an un-updated iOS client keeps
-    working (it just sees the 30-question cap and no pack UI). ``questions_limit``
-    / ``remaining`` are ``None`` when the account is unlimited (entitled sub or
-    the legacy premium flag)."""
+    working (it just sees the free question cap and no pack UI). ``questions_limit``
+    / ``remaining`` are the monthly allowance (free 150, or 1,000 for an entitled
+    Trubbo Plus sub, #199); ``None`` only for the legacy premium flag on a
+    non-entitled account. The ``voice_answers_*`` fields (2026-11-21) are the
+    free voice allowance inside it (``usage.voice_allowance``)."""
 
     user_id: str
     is_premium: bool = Field(
@@ -282,10 +389,10 @@ class UsageResponse(BaseModel):
     )
     questions_used: int
     questions_limit: Optional[int] = Field(
-        description="Free monthly cap, or null when unlimited"
+        description="Monthly cap (free or Plus), or null for the legacy premium flag"
     )
     remaining: Optional[int] = Field(
-        description="Free questions left this month, or null when unlimited"
+        description="Questions left in the monthly allowance, or null for the legacy premium flag"
     )
     resets_at: str = Field(description="ISO-8601 UTC start of next month")
     subscription_status: str = Field(
@@ -293,6 +400,37 @@ class UsageResponse(BaseModel):
     )
     credit_balance: int = Field(
         description="Pack-credit balance = SUM(credit_ledger.delta)"
+    )
+    voice_answers_used: int = Field(
+        default=0, description="Answers given by voice this month (every plan)"
+    )
+    voice_answers_limit: Optional[int] = Field(
+        default=None,
+        description=(
+            "Monthly cap on voice answers (free plan without pack credits); "
+            "null = voice is not limited (Trubbo Plus or pack credits)"
+        ),
+    )
+    voice_answers_remaining: Optional[int] = Field(
+        default=None,
+        description="Voice answers left this month, or null when not limited",
+    )
+    # #256 task 256.5b: present only for a build on the voice-only model (no
+    # question limit, a monthly voice limit on every plan); absent otherwise.
+    voice_only: bool | None = Field(
+        default=None,
+        description="True when this build is on the voice-only limit; absent otherwise",
+    )
+    monthly_voice_limit: int | None = Field(
+        default=None,
+        description="Voice-only model: monthly voice answers (free or Plus); null = not limited",
+    )
+    monthly_voice_used: int | None = Field(
+        default=None, description="Voice-only model: voice answers this month"
+    )
+    monthly_voice_remaining: int | None = Field(
+        default=None,
+        description="Voice-only model: voice answers left this month; null = not limited",
     )
 
 
@@ -317,6 +455,7 @@ class QuestionAvailabilityRequest(BaseModel):
     )
     language: str = Field(default="en", description="Language code (ISO 639-1)")
     include_images: bool = Field(default=False)
+    skip_local_questions: bool = Field(default=False)
     excluded_question_ids: Optional[List[str]] = Field(
         default=None, description="Client-side seen history, same list /start sends"
     )
@@ -405,26 +544,23 @@ class AuthTokenResponse(BaseModel):
     anon_id: str = Field(description="The server-assigned subject id (JWT sub)")
     full_name: Optional[str] = Field(
         default=None,
-        description="Account display name (Apple sign-in only; null for anonymous or if Apple never shared one)",
+        description="Deprecated, always null (no longer stored; kept for older iOS builds)",
     )
     email: Optional[str] = Field(
         default=None,
-        description="Account email (Apple sign-in only; null for anonymous)",
+        description="Deprecated, always null (no longer stored; kept for older iOS builds)",
     )
 
 
 class AppleSignInUser(BaseModel):
-    """First-authorization profile Apple hands the *client* exactly once, via the
-    native credential only (never inside the id_token). Both fields are optional —
-    absent on every sign-in after the first. ``name`` is the display name the
-    client assembles from Apple's name components (decision F5)."""
+    """Legacy first-authorization profile older iOS builds still send. Accepted so
+    their requests keep parsing, but ignored: the server never stores name/email
+    (GDPR data minimisation, founder 2026-10-07)."""
 
-    name: Optional[str] = Field(
-        default=None, description="Display name (first auth only)"
-    )
+    name: Optional[str] = Field(default=None, description="Ignored, never stored")
     email: Optional[str] = Field(
         default=None,
-        description="Email (first auth only; the verified id_token email is preferred)",
+        description="Ignored, never stored",
     )
 
 
@@ -448,7 +584,7 @@ class AppleSignInRequest(BaseModel):
         ),
     )
     user: Optional[AppleSignInUser] = Field(
-        default=None, description="First-login name/email Apple returns only once"
+        default=None, description="Legacy, ignored: name/email are never stored"
     )
 
 
@@ -460,24 +596,214 @@ class AccountUsageRecord(BaseModel):
     is_premium: bool = Field(description="Whether premium was active that day")
 
 
+class AccountFeedbackAttachment(BaseModel):
+    """A binary attachment on a feedback entry, listed but never embedded."""
+
+    kind: Literal["screenshot", "audio"] = Field(description="Attachment type")
+    content_type: Optional[str] = Field(description="MIME type as uploaded")
+
+
+class AccountFeedbackRecord(BaseModel):
+    """One in-app feedback submission, for the GDPR export (#193)."""
+
+    id: uuid.UUID = Field(description="Feedback entry id")
+    created_at: datetime = Field(description="When it was submitted")
+    message: str = Field(description="The feedback text")
+    metadata: Optional[dict] = Field(description="Device/app context sent with it")
+    app_version: Optional[str] = Field(description="App version that sent it")
+    logs: Optional[str] = Field(description="Log tail attached to it")
+    attachments: List[AccountFeedbackAttachment] = Field(
+        description="Screenshot / dictation audio, listed by type (not embedded)"
+    )
+
+
+class AccountAnalyticsEventRecord(BaseModel):
+    """One product-analytics event, for the GDPR export (#193)."""
+
+    name: str = Field(description="Event name")
+    occurred_at: datetime = Field(description="When it happened")
+    session_id: Optional[str] = Field(description="Quiz session it belongs to")
+    source: str = Field(description='"server" or "ios"')
+    app_version: Optional[str] = Field(description="App version, when known")
+    properties: dict = Field(description="Event properties")
+
+
+class AccountPackOrderRecord(BaseModel):
+    """One custom quiz pack order, for the GDPR export (#193)."""
+
+    id: uuid.UUID = Field(description="Order id")
+    created_at: datetime = Field(description="When it was ordered")
+    product_id: str = Field(description="Store product bought")
+    prompt: str = Field(description="What the pack was asked to be about")
+    category: Optional[str] = Field(description="Chosen category")
+    theme: Optional[str] = Field(description="Chosen theme")
+    language: str = Field(description="Pack language")
+    target_count: int = Field(description="Questions ordered")
+    status: str = Field(description="Order status")
+    delivered_at: Optional[datetime] = Field(description="When it was delivered")
+    pack_id: Optional[uuid.UUID] = Field(description="The delivered pack's id")
+
+
+class AccountVoiceSampleAudio(BaseModel):
+    """The stored recording, described but not embedded (private storage)."""
+
+    content_type: str = Field(description="MIME type of the stored audio")
+    bytes: int = Field(description="Size of the stored audio")
+
+
+class AccountVoiceSampleRecord(BaseModel):
+    """One answer recording from voice diagnostics, for the GDPR export (#197)."""
+
+    id: uuid.UUID = Field(description="Recording id")
+    created_at: datetime = Field(description="When it was received")
+    session_id: Optional[str] = Field(description="Quiz session it was answered in")
+    question_id: Optional[str] = Field(description="Question it answered")
+    language: Optional[str] = Field(description="Quiz language")
+    sidecar: dict = Field(
+        description="Recording context sent by the app, incl. the transcript"
+    )
+    label: Optional[dict] = Field(description="Correction added for replay tests")
+    audio: AccountVoiceSampleAudio = Field(description="The stored audio, listed")
+
+
+class AccountDailyChallengeAnswer(BaseModel):
+    question_id: str
+    result: str = Field(description="The graded verdict (no answer text is kept)")
+    answered_at: datetime
+
+
+class AccountDailyChallengeRecord(BaseModel):
+    """One daily challenge played (#205)."""
+
+    challenge_date: date
+    language: str
+    started_at: datetime
+    finished_at: Optional[datetime]
+    score: Optional[int]
+    answers: List[AccountDailyChallengeAnswer]
+
+
+class AccountPlayerRecapRecord(BaseModel):
+    """One stored recap snapshot (#213.3)."""
+
+    kind: str
+    period_start: date
+    created_at: datetime
+    seen_at: Optional[datetime]
+    schema_version: int
+    payload: dict
+
+
+class AccountSharedQuizRecord(BaseModel):
+    """A quiz the person sent by link, with their own result (#232)."""
+
+    token: str = Field(description="The link id")
+    kind: str = Field(description="round | daily | pack")
+    language: str
+    title: Optional[str] = Field(description="The pack's name")
+    question_count: int
+    created_at: datetime
+    display_name: Optional[str] = Field(description="Name shown to friends")
+    score: Optional[float]
+    total: Optional[int]
+
+
+class AccountSharedQuizResultRecord(BaseModel):
+    """The person's own play of a quiz a friend sent (#232)."""
+
+    kind: str
+    language: str
+    display_name: Optional[str] = Field(description="Name shown to the others")
+    score: Optional[float]
+    total: Optional[int]
+    started_at: datetime
+    finished_at: Optional[datetime]
+
+
+class AccountQuestionReportRecord(BaseModel):
+    """A problem the person reported with a question (#255)."""
+
+    question_id: str
+    session_id: str
+    reasons: List[str]
+    text: Optional[str] = Field(description="What they wrote or said")
+    screen: str
+    player_answer: Optional[str] = Field(description="Their answer, as recorded")
+    verdict: Optional[str]
+    created_at: datetime
+    updated_at: datetime
+
+
+class AccountAnswerRecognitionRecord(BaseModel):
+    """A beta answer as OpenAI and ElevenLabs heard it (2026-12-10 shadow
+    comparison); texts are kept 30 days, then null."""
+
+    id: uuid.UUID
+    created_at: datetime
+    session_id: str
+    question_id: Optional[str]
+    language: Optional[str]
+    openai_text: Optional[str]
+    openai_correct: Optional[bool]
+    scribe_model: str
+    scribe_status: str
+    scribe_text: Optional[str]
+    scribe_correct: Optional[bool]
+
+
 class AccountExportResponse(BaseModel):
-    """GDPR Art. 20 data export for a Sign in with Apple account (issue #61, 61.5).
+    """GDPR Art. 20 data export for a Sign in with Apple account (issue #61, 61.5)
+    or an anonymous identity (``apple_sub`` null; #193 — beta hardening).
 
     Carries only the caller's own data — profile, full usage history, and derived
     premium. It deliberately has **no field** for the encrypted Apple refresh token
     or any other secret, so the export cannot leak one."""
 
-    apple_sub: str = Field(description="Apple's stable per-app subject id (anchor)")
-    email: Optional[str] = Field(default=None, description="Email, if Apple shared one")
-    full_name: Optional[str] = Field(
-        default=None, description="Name from first sign-in (F5)"
+    apple_sub: Optional[str] = Field(
+        description="Apple's stable per-app subject id (anchor); null when anonymous"
     )
-    created_at: datetime = Field(description="When the account was created")
+    created_at: datetime = Field(
+        description="When the account (or anonymous identity) was created"
+    )
     is_premium: bool = Field(
         description="Derived premium state as of today (F8: no plan tier)"
     )
     usage: List[AccountUsageRecord] = Field(
         description="Per-day usage history, oldest first"
+    )
+    feedback: List[AccountFeedbackRecord] = Field(
+        default_factory=list, description="In-app feedback, oldest first"
+    )
+    analytics_events: List[AccountAnalyticsEventRecord] = Field(
+        default_factory=list, description="Product-analytics events, oldest first"
+    )
+    pack_orders: List[AccountPackOrderRecord] = Field(
+        default_factory=list, description="Custom quiz pack orders, oldest first"
+    )
+    voice_samples: List[AccountVoiceSampleRecord] = Field(
+        default_factory=list,
+        description="Answer recordings sent from voice diagnostics, oldest first",
+    )
+    daily_challenges: List[AccountDailyChallengeRecord] = Field(
+        default_factory=list, description="Daily challenges played, oldest first"
+    )
+    player_recaps: List[AccountPlayerRecapRecord] = Field(
+        default_factory=list, description="Stored recap snapshots, oldest first"
+    )
+    shared_quizzes: List[AccountSharedQuizRecord] = Field(
+        default_factory=list, description="Quizzes sent by link, oldest first"
+    )
+    shared_quiz_results: List[AccountSharedQuizResultRecord] = Field(
+        default_factory=list,
+        description="Own results on quizzes friends sent, oldest first",
+    )
+    question_reports: List[AccountQuestionReportRecord] = Field(
+        default_factory=list,
+        description="Problems reported with questions (#255), oldest first",
+    )
+    answer_recognition_pairs: List[AccountAnswerRecognitionRecord] = Field(
+        default_factory=list,
+        description="Beta answers recognised by two services, oldest first",
     )
 
 
@@ -508,7 +834,18 @@ def get_tts_service(request: Request) -> TTSService:
 
 def get_usage_tracker(request: Request) -> Optional[UsageTracker]:
     # None when DATABASE_URL is unset (usage persistence disabled); callers guard.
-    return request.app.state.usage_tracker
+    return getattr(request.app.state, "usage_tracker", None)
+
+
+def get_asked_history(request: Request) -> Optional[AskedHistory]:
+    # None without a database (#256); callers guard.
+    state = getattr(getattr(request, "app", None), "state", None)
+    return getattr(state, "asked_history", None)
+
+
+def get_usage_caps(request: Request) -> UsageCaps:
+    # #207.13: a disabled instance (no caps) when the app has none wired.
+    return getattr(request.app.state, "usage_caps", None) or UsageCaps(None)
 
 
 def get_token_service(request: Request) -> Optional[TokenService]:
@@ -551,6 +888,26 @@ def get_analytics(request: Request) -> AnalyticsRecorder:
     return getattr(state, "analytics", None) or AnalyticsRecorder()
 
 
+def get_daily_challenge(request: Request):
+    """#205 DailyChallengeService (None without a database)."""
+    return getattr(request.app.state, "daily_challenge", None)
+
+
+def get_daily_crew(request: Request):
+    """#239 the daily crew; None without a database."""
+    return getattr(request.app.state, "daily_crew", None)
+
+
+def get_shared_quiz(request: Request):
+    """#232 SharedQuizService (None without a database)."""
+    return getattr(request.app.state, "shared_quiz", None)
+
+
+def get_rooms(request: Request):
+    """#212 RoomService (None when auth is not configured)."""
+    return getattr(request.app.state, "rooms", None)
+
+
 def get_auth_sessionmaker(request: Request):
     """Sessionmaker dedicated to the auth tables (None when auth is disabled)."""
     return getattr(request.app.state, "auth_sessionmaker", None)
@@ -573,7 +930,7 @@ def get_quiz_flow(request: Request) -> QuizFlowService:
     return request.app.state.quiz_flow
 
 
-def get_question_store(request: Request) -> QuestionStore:
+def get_question_store(request: Request) -> PgvectorQuestionStore:
     return request.app.state.question_store
 
 
@@ -597,6 +954,8 @@ def session_to_response(session: QuizSession) -> SessionResponse:
         participants=session.participants,
         expires_at=session.expires_at,
         created_at=session.created_at,
+        age_band=session.age_band,
+        asked_count=len(session.asked_question_ids),
     )
 
 
@@ -611,4 +970,5 @@ def flow_to_response(flow_result: FlowResult, session: Any) -> InputResponse:
         feedback_received=flow_result.feedback_received,
         audio=flow_result.audio_info,
         awaiting_question=flow_result.awaiting_question,
+        crowd=flow_result.crowd,
     )

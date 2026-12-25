@@ -35,26 +35,9 @@ extension RecordingCoordinator {
         setIsAutoRecording(false)
         let heardSpeech = speechDetectedDuringAutoRecord
         speechDetectedDuringAutoRecord = false
+        stoppedRecordingHeardSpeech = heardSpeech
 
-        if isStreamingSTT {
-            // Streaming path: commit and let the event listener handle the response
-            do {
-                try await sttService?.commitAndClose()
-                // The STT event listener will call handleCommittedTranscript.
-                // If ElevenLabs never answers the forced commit (dead air, dropped
-                // socket), only this watchdog stops the UI from showing RECORDING
-                // forever (#54 task 54.4, founder #5).
-                startCommitWatchdog(owner: attempt)
-            } catch {
-                // Cleanup and fallback
-                isStreamingSTT = false
-                audioService.stopStreamingRecording()
-                await sttService?.disconnect()
-                trackCaptureFailure(.sttCommitFailed)
-                setErrorMessage(String(localized: "Transcription failed: \(error.localizedDescription)", comment: "Inline error when streaming speech-to-text fails; placeholder is the underlying error"))
-                transition(to: .askingQuestion)
-            }
-        } else if usesLegacyRecorder {
+        if usesLegacyRecorder {
             // The no-engine fallback (see startLegacyRecorderFallback): M4A upload.
             usesLegacyRecorder = false
             do {
@@ -62,7 +45,7 @@ extension RecordingCoordinator {
                 await submitVoiceAnswer(audioData: data, owner: attempt)
             } catch {
                 trackCaptureFailure(.recorderFailed)
-                setErrorMessage(String(localized: "Recording failed: \(error.localizedDescription)", comment: "Inline error when audio recording fails; placeholder is the underlying error"))
+                setErrorMessage(String(localized: "Recording failed: \(error.localizedDescription)", bundle: .interface, locale: .interface, comment: "Inline error when audio recording fails; placeholder is the underlying error"))
                 transition(to: .askingQuestion)
 
                 Logger.audio.error("❌ Recording stop failed: \(error, privacy: .public)")
@@ -79,6 +62,9 @@ extension RecordingCoordinator {
             let voiceProcessing = silenceDetectionService.voiceProcessingStatus
             let outputPort = VoiceProcessingPolicy.currentOutputPort()
             let conditionUpload = VoicePipelineFlags.conditionAnswerUpload
+            // #204.4 / .5 / .9: the mic side too, before the release.
+            let mic = MicCaptureSnapshot.current()
+            let micAttributes = MicCapturePolicy.captureAttributes()
             releaseAnswerEngineIfOwned()
 
             // #185 track A: why it stopped and what the detectors saw — the
@@ -96,9 +82,22 @@ extension RecordingCoordinator {
                 "vpMode": voiceProcessing?.mode.rawValue ?? "none",
                 "upload": conditionUpload ? AnswerAudioConditioning.conditionedLabel : AnswerAudioConditioning.rawLabel,
             ]
+            // #204.4 / #204.5: the mic-capture switches and what the mic ran with.
+            attributes.merge(micAttributes) { current, _ in current }
             attributes.merge(detection.sentryAttributes) { current, _ in current }
+            attributes.merge(rejectedTranscriptAttributes()) { current, _ in current }
             SentryLog.info("answer recording stopped", category: .audio, attributes: attributes)
             noSpeechWindowDeferral = nil
+            // #204.9: the same capture in our own events table, for the A/B.
+            trackAnswerCaptured(
+                reason: reason,
+                heardSpeech: heardSpeech,
+                detection: detection,
+                durationMs: capture.durationMs,
+                voiceProcessing: voiceProcessing?.armed ?? false,
+                outputPort: outputPort,
+                mic: mic
+            )
 
             // Under a fifth of a second of audio is dead air or an engine that
             // never delivered — not a transcription job. #171 Track B funnel.
@@ -115,19 +114,28 @@ extension RecordingCoordinator {
             let upload = AnswerAudioConditioning.uploadWAV(
                 raw: capture.wav, sampleRate: capture.sampleRate, enabled: conditionUpload
             )
+            let question = currentQuestion()
             savedRecordingStamp = AnswerRecordingStore.save(
                 wav: capture.wav,
                 sidecar: AnswerRecordingStore.Sidecar(
                     recordedAt: Date(),
                     language: currentSession()?.language ?? settings().language,
-                    inputPort: VoiceProcessingPolicy.currentInputPort(),
+                    inputPort: mic.inputRoute,
                     voiceProcessing: voiceProcessing?.armed ?? false,
                     outputPort: outputPort,
                     voiceProcessingMode: voiceProcessing?.mode.rawValue,
                     uploadConditioning: upload.label,
                     sampleRate: capture.sampleRate,
                     durationMs: capture.durationMs,
-                    questionId: currentQuestion()?.id
+                    questionId: question?.id,
+                    sessionId: currentSession()?.id,
+                    questionType: question.map { $0.isMultipleChoice ? "mcq" : "open" },
+                    questionText: question?.question,
+                    options: question?.possibleAnswers,
+                    firstSpeechMs: detection.firstSpeechMs,
+                    lastSpeechEndMs: detection.lastSpeechEndMs,
+                    micWarm: micWarm,
+                    promptToCaptureMs: promptToCaptureMs
                 )
             )
             await submitVoiceAnswer(audioData: upload.wav, fileName: "answer.wav", owner: attempt)
@@ -149,7 +157,7 @@ extension RecordingCoordinator {
     func submitVoiceAnswer(audioData: Data, fileName: String = "answer.m4a", owner: AttemptID? = nil) async {
         let owner = owner ?? attemptLedger.current
         guard let sessionId = currentSession()?.id else {
-            setError(message: String(localized: "No active session", comment: "Inline error: no quiz session is currently active"), context: .general)
+            setError(message: String(localized: "No active session", bundle: .interface, locale: .interface, comment: "Inline error: no quiz session is currently active"), context: .general)
             return
         }
 
@@ -158,11 +166,18 @@ extension RecordingCoordinator {
         // any response can advance it. A retry of this upload is then replayed
         // against THAT question instead of grading the next, unseen one.
         let answeredQuestionId = currentQuestion()?.id
+        // #204.2: read with the question id, for the same reason.
+        let rejectedTranscripts = rejectedTranscriptsForUpload()
+        // #208.3: the server synthesizes the read-back while it grades — only
+        // worth it when the read-back will be played.
+        let wantsReadBack = !isMuted()
         trackVoiceAnswerSubmitted(questionId: answeredQuestionId)
+        // #197: the saved car sample this upload answers, if any.
+        let recordingStamp = savedRecordingStamp
+        savedRecordingStamp = nil
 
-        // #185 5.1: a new answer spoken on the confirmation sheet is uploaded
-        // from `.processing` already, and `.processing → .processing` is not a
-        // legal edge.
+        // An upload may start from `.processing` already (#185), and
+        // `.processing → .processing` is not a legal edge.
         if quizState() != .processing {
             transition(to: .processing)
         }
@@ -171,14 +186,19 @@ extension RecordingCoordinator {
         // Create a task that can be cancelled via cancelProcessing()
         let task = Task { [weak self] in
             guard let self else { return }
+            // #197: whatever the server decided lands on the saved sample once
+            // this attempt is over — after the UI has already moved on.
+            var outcome = AnswerRecordingStore.Outcome.error
+            defer { self.finishSavedRecording(recordingStamp, outcome: outcome) }
 
             do {
                 Logger.network.info("🎤 Submitting voice answer: \(audioData.count, privacy: .public) bytes")
 
                 // Race the network call against a 30-second timeout. #131 Track A:
-                // the bounded cold-wake retry sits INSIDE the timeout, so all three
-                // attempts plus their 1s/2s backoff still land within the one
-                // user-facing 30s budget — a staging machine waking up costs a
+                // the bounded cold-wake retry sits INSIDE the timeout, so every
+                // attempt plus its backoff (#193 task 193.12: up to a 24 s window,
+                // sized for a deploy restart) still lands within the one
+                // user-facing 30s budget — a machine waking or restarting costs a
                 // pause, never an OOPS screen.
                 let clock = self.clock
                 let response = try await withUserFacingTimeout(seconds: 30, clock: clock) {
@@ -190,10 +210,14 @@ extension RecordingCoordinator {
                             sessionId: sessionId,
                             audioData: audioData,
                             fileName: fileName,
-                            questionId: answeredQuestionId
+                            questionId: answeredQuestionId,
+                            rejectedTranscripts: rejectedTranscripts,
+                            readBack: wantsReadBack
                         )
                     }
                 }
+
+                outcome = AnswerRecordingStore.Outcome(response: response)
 
                 // Check for cancellation before updating UI
                 try Task.checkCancellation()
@@ -230,22 +254,17 @@ extension RecordingCoordinator {
                         return
                     }
                     self.attemptLedger.record(.network, "voiceSubmit.transcript", "len=\(evaluation.userAnswer.count)")
-                    // #185 5.1: a new answer spoken on the sheet may turn out
-                    // to be a command word the on-device recognizer missed.
-                    if self.resolveSpokenReplacement(evaluation.userAnswer) { return }
+                    if self.handleSpokenLineEcho(in: evaluation.userAnswer, owner: owner) { return }
                     self.pendingResponse = response
-                    if let stamp = self.savedRecordingStamp {
-                        AnswerRecordingStore.attachTranscript(evaluation.userAnswer, provider: nil, to: stamp)
-                        self.savedRecordingStamp = nil
-                    }
                     // #184 track D: the sheet opens AND the recognised answer is
                     // read back; auto-confirm + the "ok"/"again" window arm after.
-                    self.presentVoiceTranscript(evaluation.userAnswer, owner: owner)
+                    self.presentVoiceTranscript(evaluation.userAnswer, owner: owner, readBack: response.readBack)
                 }
 
                 // Don't call handleQuizResponse yet - wait for user confirmation
 
             } catch is CancellationError {
+                outcome = AnswerRecordingStore.Outcome(decision: "cancelled")
                 // User cancelled - state already cleaned up by cancelProcessing()
                 Logger.network.debug("🚫 Voice submission task was cancelled")
             } catch let error as URLError where error.code == .cancelled {
@@ -254,6 +273,7 @@ extension RecordingCoordinator {
                 // mid-request, and the rejected submission must vanish silently —
                 // routing it to `setError` would raise an "Action cancelled" screen
                 // over the recording the driver just started (#133 V14).
+                outcome = AnswerRecordingStore.Outcome(decision: "cancelled")
                 Logger.network.debug("🚫 Voice submission cancelled mid-request")
             } catch let error as URLError where error.code == .timedOut {
                 // #131 Track A: pass the error through. Without it `setError` fell
@@ -263,7 +283,7 @@ extension RecordingCoordinator {
                 await MainActor.run {
                     guard self.attemptLedger.owns(owner, "voiceSubmit.timeout") else { return }
                     self.setError(
-                        message: String(localized: "Request timed out. Please try again.", comment: "Inline error when a voice answer submission times out"),
+                        message: String(localized: "Request timed out. Please try again.", bundle: .interface, locale: .interface, comment: "Inline error when a voice answer submission times out"),
                         context: .submission,
                         error: error
                     )
@@ -274,13 +294,30 @@ extension RecordingCoordinator {
                 // Handle daily limit reached — show paywall
                 if case .quotaLimitReached = error {
                     guard self.attemptLedger.owns(owner, "voiceSubmit.quota") else { return }
-                    await self.handleError(error, context: .submission, fallbackMessage: String(localized: "Failed to submit answer", comment: "Error prefix when submitting a voice answer fails; error detail is appended"))
+                    await self.handleError(error, context: .submission, fallbackMessage: String(localized: "Failed to submit answer", bundle: .interface, locale: .interface, comment: "Error prefix when submitting a voice answer fails; error detail is appended"))
+                    return
+                }
+
+                // 2026-11-21: the free voice answers are used up. Nothing was
+                // transcribed or charged: back to the same question, which the
+                // player answers by typing or tapping. No retry, no error screen.
+                if case let .voiceLimitReached(limit) = error {
+                    outcome = .notCaptured(VoiceLimitError.reachedCode)
+                    guard self.attemptLedger.owns(owner, "voiceSubmit.voiceLimit") else { return }
+                    self.cancelAutoStopRecordingTimer()
+                    self.setIsAutoRecording(false)
+                    self.setErrorMessage(nil)
+                    self.transition(to: .askingQuestion)
+                    self.voiceAllowanceSpent(limit)
+                    Logger.network.info("🎙️ Voice answer refused — voice answers are used up this month")
                     return
                 }
 
                 // #185 track G: the server's coded "say it again" — nothing was
                 // graded. An MCQ answer that named no option gets its own line.
-                if case let .answerNotCaptured(code, _) = error {
+                if case let .answerNotCaptured(code, heard) = error {
+                    outcome = .notCaptured(code.rawValue)
+                    outcome.transcript = heard
                     await MainActor.run {
                         self.attemptLedger.record(.network, "voiceSubmit.400", code.rawValue)
                         self.handleTranscriptionFailure(
@@ -297,7 +334,7 @@ extension RecordingCoordinator {
                 // plain 400 this looped "didn't catch that" (TF 2026-09-29).
                 if case .sessionFinished = error {
                     guard self.attemptLedger.owns(owner, "voiceSubmit.sessionFinished") else { return }
-                    await self.handleError(error, context: .submission, fallbackMessage: String(localized: "Failed to submit answer", comment: "Error prefix when submitting a voice answer fails; error detail is appended"))
+                    await self.handleError(error, context: .submission, fallbackMessage: String(localized: "Failed to submit answer", bundle: .interface, locale: .interface, comment: "Error prefix when submitting a voice answer fails; error detail is appended"))
                     return
                 }
 
@@ -305,6 +342,7 @@ extension RecordingCoordinator {
                 // loop — the empty confirmation sheet, where the driver can type
                 // or re-record before it counts as no answer.
                 if case let .serverError(statusCode, _) = error, statusCode == 400 {
+                    outcome = .notCaptured(nil)
                     await MainActor.run {
                         self.attemptLedger.record(.network, "voiceSubmit.400")
                         self.handleTranscriptionFailure(owner: owner)
@@ -318,7 +356,7 @@ extension RecordingCoordinator {
                 await MainActor.run {
                     guard self.attemptLedger.owns(owner, "voiceSubmit.error") else { return }
                     self.setError(
-                        message: String(localized: "Failed to submit answer: \(error.localizedDescription)", comment: "Inline error when submitting a voice answer fails; placeholder is the underlying error"),
+                        message: String(localized: "Failed to submit answer: \(error.localizedDescription)", bundle: .interface, locale: .interface, comment: "Inline error when submitting a voice answer fails; placeholder is the underlying error"),
                         context: .submission,
                         error: error
                     )
@@ -329,7 +367,7 @@ extension RecordingCoordinator {
                 await MainActor.run {
                     guard self.attemptLedger.owns(owner, "voiceSubmit.error") else { return }
                     self.setError(
-                        message: String(localized: "Failed to submit answer: \(error.localizedDescription)", comment: "Inline error when submitting a voice answer fails; placeholder is the underlying error"),
+                        message: String(localized: "Failed to submit answer: \(error.localizedDescription)", bundle: .interface, locale: .interface, comment: "Inline error when submitting a voice answer fails; placeholder is the underlying error"),
                         context: .submission,
                         error: error
                     )

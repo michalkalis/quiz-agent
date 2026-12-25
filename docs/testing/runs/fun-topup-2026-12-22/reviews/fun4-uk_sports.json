@@ -1,0 +1,61 @@
+{
+ "keep": [
+  "acb60a26-9eee-4e5c-a0ad-766ad0dac175",
+  "1a4ae4ab-6832-456a-9ab8-054fca837c6b",
+  "2bb617c3-6d07-45d6-964d-17ae3a2898fc",
+  "336aa6e7-698a-4aed-9df4-5c86b4329a37",
+  "a5e14f47-e0f5-40dd-accf-07355b132177",
+  "275bb59f-f8c7-45fc-8651-6ca49d3e94fd",
+  "8462dda2-6b4c-4c93-a724-1244eb3a20cf",
+  "8d288726-95b1-4c85-9798-1695f6c39d8a",
+  "11bd7494-7897-49d6-b27c-630026de7236",
+  "64e63bcb-12de-494a-bde2-6ff60690057a",
+  "ab883b09-18cf-4484-9158-89ffdd204cb5",
+  "f88e7977-3032-45cd-a38e-10004985ccc7",
+  "2091cf88-2f17-451a-bd4c-c1df3829250b",
+  "d6f0e8a6-fc5c-4e85-8360-a35e93a15f83",
+  "81cdbb91-f62c-48be-ba0e-74bee424324a",
+  "a0e538b5-3541-45b2-9614-0c53d569c594",
+  "b6961163-725f-4e9a-a80a-0f8ba1538183",
+  "6e48beeb-81f9-4078-b818-b79a4f32e845",
+  "7d3fa53a-78e4-426b-a4b6-e7a47bcec886",
+  "4b8251db-e828-4af4-96e9-b71b5a8d0d37",
+  "b4d2cf0d-1b6c-4b0b-9f85-2dfadd871c79",
+  "0e6db723-89fa-4aee-bbbd-21b4fb9fc180",
+  "4563859c-9bf6-48a0-83d0-349cc8dbc6c4"
+ ],
+ "drop": [
+  {
+   "id": "da06ad2d-5223-4712-980e-8ad9fda93021",
+   "why": "dup_set",
+   "note": "same Space Jam fact as b6961163; that one fits the sports-star subtopic better and doesn't use the English title",
+   "pass": 1
+  },
+  {
+   "id": "dc320141-8f46-4603-b184-2be93f9461e4",
+   "why": "dup_set",
+   "note": "0e6db723's question already says curlers sweep the ice; kept the myth-buster version",
+   "pass": 1
+  },
+  {
+   "id": "0369597f-8202-46b1-af58-fceb2976fa86",
+   "why": "dup_live",
+   "note": "a live row already asks about the first Olympic breaking gold, so it gives away that breaking is an Olympic event",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "8d288726-95b1-4c85-9798-1695f6c39d8a",
+   "field": "explanation",
+   "new": "Оселедець — це довге пасмо волосся на поголеній голові, яке носили запорозькі козаки. Усик з'явився з такою зачіскою на пресконференції перед боєм з Джошуа 2022 року.",
+   "why": "Oseledets answer is right, but the cited source says Usyk wore it at an August 2022 press conference before the Joshua fight. It does not support boxing with that hairstyle at the 2012 Olympics, so the explanation should drop that claim."
+  },
+  {
+   "id": "b6961163-725f-4e9a-a80a-0f8ba1538183",
+   "field": "explanation",
+   "new": "У фільмі «Космічний джем» Майкл Джордан зіграв самого себе. Він стає на бік мультяшних героїв у баскетбольному матчі проти прибульців.",
+   "why": "Факт вірний (Джордан у «Космічному джемі» 1996). Пояснення згадує, що герої виграють матч, тобто підсумок фільму; прибираю це."
+  }
+ ]
+}

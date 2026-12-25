@@ -1,0 +1,1156 @@
+{
+ "themes": [
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Ukraine's Winter Olympic medals: Oksana Baiul in 1994, the biathlon relay of 2014, Oleksandr Abramenko's aerials gold",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Andrii Shevchenko: the Ballon d'Or of 2004, Milan, his goals for Ukraine",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "The twelve Olympians: who rules what on Mount Olympus",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Pikachu: the face of Pokemon, its type, its evolutions, its number in the Pokedex",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "entertainment",
+   "level": "spread",
+   "theme": "Jane Austen: her novels, her heroines, the England of her time, the banknote with her portrait",
+   "mcq": false,
+   "n": 3,
+   "rule": "No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "movies-music",
+   "level": "spread",
+   "theme": "Ukrainian screen and stage in 2026: the series Tykha Nava, The Voice of Ukraine, the year's most talked-about Ukrainian films and songs",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "science-nature",
+   "level": "spread",
+   "theme": "The Moon: its phases, the far side, tides, its distance, why we always see one face",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "sports",
+   "level": "spread",
+   "theme": "Oleksandr Usyk: undisputed champion in two weight classes, the Olympic gold of 2012, his 2026 fight at the Pyramids",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Zeus: the thunderbolt, the eagle, his brothers and how he became king of the gods",
+   "mcq": true,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Ukrainian biathletes: the Semerenko sisters, Olena Pidhrushna, Dmytro Pidruchnyi",
+   "mcq": true,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Valerii Lobanovskyi, Oleh Blokhin and the great Dynamo Kyiv teams: the Cup Winners' Cups, the 1975 Super Cup",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "The first starter Pokemon: Bulbasaur, Charmander, Squirtle and what they evolve into",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Poseidon and the sea: the trident, horses, the contest for Athens",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Ukrainians and hockey: Sokil Kyiv, Ruslan Fedotenko's Stanley Cups, NHL stars with Ukrainian roots such as Wayne Gretzky",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Dynamo Kyiv and Shakhtar Donetsk in Europe: the 1999 semi-final, the 2009 UEFA Cup, the Brazilians of Shakhtar",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Famous Pokemon of the first generation: Snorlax, Jigglypuff, Psyduck, Gengar, Magikarp and Gyarados",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Athena: the owl, the olive tree, the Parthenon, how she was born",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Skiing in the Ukrainian Carpathians: Bukovel, Drahobrat, Slavske, the highest lifts",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Ukraine's national team: the 2006 World Cup quarter-final, Euro 2012 at home, Euro 2020, record scorers and caps",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Apollo and Artemis: the twins, the lyre and the bow, Delphi and its oracle",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Eevee and its evolutions: how many there are and what triggers them",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Ice hockey basics: the rink, the lines, periods, penalties, icing and offside, the puck",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "The first World Cups: Uruguay 1930, the Jules Rimet trophy, the Maracanazo of 1950, the Miracle of Bern",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "movies-music",
+   "level": "spread",
+   "theme": "The Oscars: how the statuette got its name, the big five awards, record winners, famous mix-ups",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Hermes, Hephaestus and Ares: the winged sandals, the forge, the god of war",
+   "mcq": true,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "The Stanley Cup: its traditions, names on the cup, record winners, the Original Six",
+   "mcq": true,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "World Cups from 1966 to 1990: England 1966, Pele's Brazil of 1970, Total Football, Maradona in 1986",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Legendary and mythical Pokemon: Mewtwo, Mew, Lugia, Ho-Oh, Rayquaza, the legendary birds",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "entertainment",
+   "level": "spread",
+   "theme": "Pride and Prejudice on screen: the 1995 BBC series, the 2005 film, the 2026 Netflix series and its cast",
+   "mcq": false,
+   "n": 3,
+   "rule": "No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "science-nature",
+   "level": "spread",
+   "theme": "The Apollo programme beyond Apollo 11: Apollo 8, Apollo 13, the lunar rover, the last men on the Moon",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Aphrodite and Eros: the goddess from the sea foam, the golden apple, Cupid's arrows",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Hockey legends: Wayne Gretzky, Mario Lemieux, Gordie Howe, Bobby Orr and their records",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "World Cups from 1994 to 2022: Zidane's France, Brazil's fifth star, Spain 2010, Germany's 7-1, Messi in Qatar",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Pokemon types: which type beats which, how many types there are, the types added later",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Hades and the underworld: Cerberus, the river Styx, Charon the ferryman, Persephone and the seasons",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "NHL stars of today: Connor McDavid, Sidney Crosby, Leon Draisaitl, David Pastrnak, Nathan MacKinnon",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "The 2026 World Cup in the USA, Canada and Mexico: the hosts, the 48 teams, the stadiums, the final and the champion",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "The twelve labours of Heracles: the Nemean lion, the Hydra, the Augean stables, the golden apples",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "How Pokemon began: Satoshi Tajiri and his bug collecting, Game Freak, Red and Green in 1996, the Game Boy",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Olympic hockey history: the Miracle on Ice of 1980, Nagano 1998, the golden goal of Vancouver 2010",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "World Cup records: top scorers, most titles, the youngest and oldest players, the fastest goal",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "How the Trojan War began: the apple of discord, the judgement of Paris, Helen of Sparta",
+   "mcq": true,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "The Pokemon games through the generations: Gold and Silver, Ruby and Sapphire, Sword and Shield, Scarlet and Violet",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "The Ice Hockey World Championship: its history, famous finals, record champions, host cities",
+   "mcq": true,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "World Cup mascots, balls and songs: from World Cup Willie to the Jabulani and Waka Waka",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "movies-music",
+   "level": "spread",
+   "theme": "Oscar firsts: the first ceremony, the first colour and the first foreign-language best picture, youngest and oldest winners",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Heroes of the Trojan War: Achilles and his heel, Hector, Agamemnon, Ajax",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Hockey goalies and their gear: the first mask and Jacques Plante, Dominik Hasek, Patrick Roy, the Zamboni",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Pele, Maradona and Cruyff: the facts every fan knows",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Pokemon regions and the real places behind them: Kanto, Johto, Hoenn, Kalos, Galar, Paldea",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "The Trojan horse: whose idea it was, Laocoon's warning, what the phrase means today",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "entertainment",
+   "level": "spread",
+   "theme": "The Bronte sisters and their novels: Jane Eyre, Wuthering Heights, the pen names, Haworth",
+   "mcq": true,
+   "n": 3,
+   "rule": "No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "science-nature",
+   "level": "spread",
+   "theme": "Artemis: NASA's return to the Moon, the Artemis II flight of 2026 and its four astronauts, the Orion capsule",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Winter Olympics history: Chamonix 1924, host cities, the countries with the most medals",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Lionel Messi and Cristiano Ronaldo: clubs, records, trophies, shirt numbers",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "The voyage of Odysseus: the Cyclops Polyphemus, the Sirens, Circe, Scylla and Charybdis, the lotus-eaters",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "The animated series: Ash Ketchum, Misty and Brock, Team Rocket, the theme song, Ash becoming champion",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Winter Olympics curiosities: the Jamaican bobsleigh team, Eddie the Eagle, Steven Bradbury's gold",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Stars of today: Erling Haaland, Kylian Mbappe, Jude Bellingham, Lamine Yamal and their clubs",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Ithaca and home: Penelope and her weaving, Telemachus, the bow of Odysseus, the dog Argos",
+   "mcq": true,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Team Rocket and other rivals: Jessie, James, Meowth, Giovanni, Gary Oak",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "The Milano Cortina 2026 Winter Olympics: host towns and venues, the mascots Tina and Milo, the new sport of ski mountaineering",
+   "mcq": true,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "The Ballon d'Or: its history, record winners, famous winners who were not forwards",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Homer and his epics: the Iliad and the Odyssey, how they were passed on, what an epic is",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "movies-music",
+   "level": "spread",
+   "theme": "The Golden Globes and other film awards: who gives them, the Cecil B. DeMille award, BAFTA, the Cesar",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Ski jumping: the Four Hills Tournament and its four hills, the V-style, ski flying, Adam Malysz, Ryoyu Kobayashi",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "The Champions League: the anthem, the trophy with big ears, Real Madrid's record, famous finals",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Poke Balls and trainer gear: the Great, Ultra and Master Ball, the Pokedex, Potions, Rare Candy",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Perseus: Medusa and her gaze, the winged horse Pegasus, Andromeda",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Biathlon: the rifle and the targets, the penalty loop, the race formats, Ole Einar Bjoerndalen, Martin Fourcade, Johannes Boe",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "The European Championship: its history, surprise winners, Panenka's penalty, golden goals",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Theseus and the Minotaur: the labyrinth, Ariadne's thread, King Minos, the black sail",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Gyms, badges and the Pokemon League: gym leaders of Kanto, the Elite Four",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Alpine skiing: slalom to downhill, the crystal globe, Mikaela Shiffrin, Lindsey Vonn, Marcel Hirscher, Ingemar Stenmark",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "The Premier League: its start in 1992, the Invincibles, Leicester's title, the great managers",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Jason and the Argonauts: the Golden Fleece, the ship Argo, Colchis",
+   "mcq": true,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "entertainment",
+   "level": "spread",
+   "theme": "Charles Dickens: Oliver Twist, A Christmas Carol, David Copperfield, his London",
+   "mcq": false,
+   "n": 3,
+   "rule": "No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "science-nature",
+   "level": "spread",
+   "theme": "Solar and lunar eclipses: how they happen, totality, the corona, the total solar eclipse of August 2026 in Spain",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "sports",
+   "level": "spread",
+   "theme": "Elina Svitolina and Ukrainian tennis: her titles, Olympic bronze, the Australian Open, Marta Kostiuk, Dayana Yastremska",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Pokemon GO: the summer of 2016, Niantic, how catching works, gyms and raids, community days",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Daedalus and Icarus: the wax wings, the labyrinth's builder",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Cross-country skiing and Nordic combined: classic and skating style, Marit Bjoergen, Johannes Klaebo, the Vasaloppet",
+   "mcq": true,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Spanish football: El Clasico, La Masia, Real Madrid's galacticos, the tiki-taka years",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Prometheus and Pandora: the gift of fire, the box and what stayed inside",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "The Pokemon Trading Card Game: the first sets, the holographic Charizard, record prices, how a deck works",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Figure skating: the jumps and how to tell them apart, Torvill and Dean, Yuzuru Hanyu, the scoring",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Italian and German football: catenaccio, the Milan derby, Bayern Munich, the yellow wall in Dortmund",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "movies-music",
+   "level": "spread",
+   "theme": "The Grammy Awards: the gramophone trophy, record winners such as Beyonce, the big four categories",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Titans and the first gods: Cronus, Gaia, Uranus, Atlas holding the sky",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Speed skating and short track: the klap skate, the Dutch dominance, the oval, Martina Sablikova",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "The rules and how they changed: offside, the back-pass rule, red and yellow cards, VAR, penalty shoot-outs",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Pokemon films: Mewtwo Strikes Back, Detective Pikachu and who voiced him",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Monsters of Greek myth: the Hydra, the Chimera, the Sphinx, the Harpies, the Gorgons",
+   "mcq": true,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Bobsleigh, luge and skeleton: how they differ, the speeds, the famous tracks",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "The history of the game: the first rules of 1863, the oldest clubs, the first international match",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Where the names come from: Pokemon as pocket monsters, puns in English names, names read backwards such as Ekans",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Creatures of Greek myth: centaurs, satyrs, nymphs, Pegasus, the phoenix",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Curling: the stones and the brooms, the house, the hammer, where the granite comes from",
+   "mcq": true,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Great goalkeepers: Lev Yashin's Ballon d'Or, Gianluigi Buffon, Manuel Neuer, Iker Casillas, Petr Cech",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "entertainment",
+   "level": "spread",
+   "theme": "Classic novels that became famous films and series: Little Women, Les Miserables, Dracula, Frankenstein",
+   "mcq": false,
+   "n": 3,
+   "rule": "No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "science-nature",
+   "level": "spread",
+   "theme": "Rockets and launch sites: Saturn V, Falcon 9, Starship, Cape Canaveral, Kourou",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "The nine Muses and the arts: who they were, Mount Parnassus, words such as museum and music",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Real animals and objects behind Pokemon: Magikarp and the carp legend, Cubone, Vulpix, Sandshrew, Voltorb",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Snowboarding and freestyle skiing: the halfpipe, Shaun White, Chloe Kim, Ester Ledecka's two golds in two sports",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Great coaches: Alex Ferguson, Pep Guardiola, Jose Mourinho, Carlo Ancelotti, Jurgen Klopp",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Orpheus and Eurydice, Narcissus and Echo, King Midas: famous short myths",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "movies-music",
+   "level": "spread",
+   "theme": "The Super Bowl halftime show: its history, Michael Jackson's turn of 1993, the most watched shows",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Famous ski races and slopes: the Streif in Kitzbuehel, the Lauberhorn in Wengen, night slalom in Schladming",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Famous stadiums: Wembley, the Maracana, Camp Nou, the Santiago Bernabeu, San Siro, Old Trafford",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Odd and special Pokemon: Ditto, Magikarp, MissingNo, shiny Pokemon, Unown",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Sisyphus, Tantalus and Oedipus: famous punishments and the riddle of the Sphinx",
+   "mcq": true,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Snow and ice: how snowflakes form, avalanches, glaciers, why ice is slippery, artificial snow",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Club nicknames and crests: the Red Devils, the Old Lady, the Gunners, the Reds, Los Blancos",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Pokemon by numbers: how many there were at first and how many now, the bestselling games, the franchise's worth",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Greek gods and their Roman names: Jupiter, Neptune, Venus, Mars, Mercury, and the planets named after them",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "The history of skis, skates and sledges: the oldest skis, the first ski lift, the first artificial rink",
+   "mcq": true,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "National team nicknames and kits: the Selecao, Les Bleus, the Three Lions, the Albiceleste, the Oranje",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Greek myth in everyday words: Achilles heel, Pandora's box, odyssey, panic, echo, atlas, mentor, titanic",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Pokemon in the real world: the Pokemon jets, Pokemon Centers, the World Championships, mascots at big events",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Winter sports on film: Cool Runnings, Miracle, Eddie the Eagle, The Mighty Ducks",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Record transfers and famous shirt numbers: Neymar's move, the number 10, the number 7 at Manchester United",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Greek myth in the night sky: Orion, Andromeda, Pegasus, Hercules, Cassiopeia, the Pleiades",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "entertainment",
+   "level": "spread",
+   "theme": "K-pop and the Korean wave: BTS, BLACKPINK, KATSEYE, lightsticks, how idol groups are trained",
+   "mcq": false,
+   "n": 3,
+   "rule": "No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "science-nature",
+   "level": "spread",
+   "theme": "Life on the International Space Station: sleeping, eating, how long a day lasts, records for the longest stay",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Pokemon spin-offs: Pokemon Snap, Mystery Dungeon, Pokemon Sleep, Pokken, Pokemon Legends: Arceus",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "The World Junior hockey championship: its history, famous players who starred there, record champions",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Famous derbies and rivalries: the Old Firm, Boca and River, the Manchester and Milan derbies, El Clasico",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Greek myth in brands and logos: Nike, the Versace Medusa, Ajax, Hermes, Pandora, the Apollo programme",
+   "mcq": true,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "movies-music",
+   "level": "spread",
+   "theme": "Spotify and streaming records: the most streamed artists and songs, Wrapped, Bad Bunny's record years",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Olympic winter traditions: the flame and torch relay, mascots through the years, medals and their design",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "South American football: the Copa America, the Copa Libertadores, Brazil and Argentina's great players",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Pokemon on Nintendo consoles: from the Game Boy and link cable to the Switch",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Greek myth on screen and in games: Troy, Disney's Hercules, Percy Jackson, God of War, Clash of the Titans",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Unusual sports on ice and snow: bandy, ice climbing, skijoring, sled dog races such as the Iditarod",
+   "mcq": true,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Women's football: the World Cup, Marta, Megan Rapinoe, Alexia Putellas, record crowds",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Christopher Nolan's film The Odyssey of 2026: the director, the cast, where it was shot, IMAX cameras, release facts",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "Ghost, Dragon and Fossil Pokemon: Gengar, Dragonite, Aerodactyl, Omanyte, Kabuto",
+   "mcq": true,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "Hockey nations and their teams: nicknames, emblems, famous jerseys, great rivalries",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Football curiosities: the hand of God, the fastest red cards, strange mascots, goalkeepers who scored",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Real places of the myths: Mount Olympus, Delphi, the site of Troy, Ithaca, Knossos, Mycenae",
+   "mcq": false,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  },
+  {
+   "category": "extra-pokemon",
+   "level": "spread",
+   "theme": "The 30th anniversary year of Pokemon in 2026: Pokemon Day, Pokemon Pokopia and the announced games",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-winter-sports",
+   "level": "spread",
+   "theme": "The Winter Paralympics: the sports, sledge hockey, the sit-ski, how the Games began",
+   "mcq": false,
+   "n": 3,
+   "rule": ""
+  },
+  {
+   "category": "extra-football",
+   "level": "spread",
+   "theme": "Football in games and on screen: the FIFA video game series, Football Manager, Ted Lasso, Captain Tsubasa",
+   "mcq": false,
+   "n": 3,
+   "rule": "Any fact from 2025 or 2026 must come from a web page you opened and cite as the source; if you cannot check it, use a timeless fact about the subject instead. No predictions about events that have not happened yet."
+  },
+  {
+   "category": "extra-myths",
+   "level": "spread",
+   "theme": "Women of Greek myth: the Amazons, Atalanta, Ariadne, Cassandra, Penelope",
+   "mcq": true,
+   "n": 3,
+   "rule": "Myths are stories: keep it light, ask about who is who, symbols, places, names and what they gave to language and culture; do not dwell on killings or cruelty. No spoilers: never mention an ending, a twist, a death or who wins in any film, series or book; for films and series of 2026 use only cast, makers, production and facts public before release."
+  }
+ ]
+}

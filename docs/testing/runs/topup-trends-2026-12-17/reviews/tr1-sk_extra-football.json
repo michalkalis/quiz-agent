@@ -1,0 +1,226 @@
+{
+ "keep": [
+  "c4a4d1de-abff-4b24-abd4-cc811f440369",
+  "36b8a68b-6a4c-4310-8fa0-9b477d12f86d",
+  "42b06c6b-272b-4afe-8240-0cf144113a96",
+  "c0998afc-b335-4edc-a07e-0d12e3187b60",
+  "dcb49182-e14e-4175-b68b-604b015ea3d0",
+  "76812f4e-eac8-42db-bcc9-cfe39c89908a",
+  "451131b2-f8a9-4f73-b249-4fad2e56665e",
+  "edab2af5-9263-4f3c-9635-51ed7ba7a136",
+  "13a5d727-3c16-4368-a943-1e4f2076d67c",
+  "9222d1ff-3433-492e-865e-56cc297de1f9",
+  "84c9c570-a442-44b6-88ab-68035d7de87a",
+  "82dbcf38-0d5d-4e6f-aa2b-d4aa15ffa31e",
+  "160c7da7-6434-456b-ad24-f018601c1b6e",
+  "193d6abd-4033-4e80-a632-5f5031535cf4",
+  "73b5027f-97f0-4c3d-b1bc-a8bf2f1931e9",
+  "2081c008-04f3-4a89-9982-0231b50ebb71",
+  "767670d9-c75b-4ebc-b921-5f0e11e601a9",
+  "76b71300-be6f-4a5d-87d2-bb87a9a4c4f3",
+  "108d41e7-661d-45bd-bd20-6c5384c4dee1",
+  "834b4b70-c59c-42fe-b9fb-93a1ed09968e",
+  "3700f5a4-6701-46fe-ac38-a532c4c23aed",
+  "f24f7746-8788-46c5-8be7-dbd5ac8d78e5",
+  "509b1984-dc24-4805-8357-46c3034d8e03",
+  "5e949e0f-a0b1-4939-b3af-0284276768c9",
+  "49c96af7-b865-4283-baab-8e88132b2bd0",
+  "e4540482-38f6-4139-b635-ca8947c58e8b",
+  "082cc068-c7e1-4fdd-bf1e-46e92734d485",
+  "dc376b00-582e-43b7-a91c-72e18a9ebb79",
+  "37e47341-720c-4d99-83f7-b9e17ef04b03",
+  "1534591c-8584-4bb2-ba85-dc7c0cb47cfc",
+  "f51e913c-a8e8-401d-8c14-a7a560558da7",
+  "31009ab7-82d2-49d9-8777-d45b31e7aa5e",
+  "4d2d03fc-ebe5-492f-9d3f-574a671754be",
+  "c000fa51-86a7-461c-afa1-80b925f396bc",
+  "90d3b520-c439-4843-97d1-10b8de1a48b8",
+  "be15eaf4-e6f3-45ae-bc4e-48fc72d84eee",
+  "9a6e5863-6933-4c8b-a4a7-57bd461ebce2",
+  "e7cfa2b0-370e-4cbd-9827-79f60accbc89",
+  "58be9f74-fd67-4fb7-bdc1-3c354e7ce9eb",
+  "d7f0608e-40c9-4018-aeee-4aa2adf36123",
+  "2de74471-153e-4e20-abd2-55f3859da6f9",
+  "d8d6a0c3-9fb8-48fe-bb54-20276ec99f10",
+  "61691dd2-35bb-4934-980c-f8e894b7478c",
+  "d5aa252c-475a-4c71-876a-0a9aad955004",
+  "bc2a4b5d-5ca9-4f11-8830-659e9548d202",
+  "b7759ebf-f7eb-4aa9-acd7-ddfd702bbd74",
+  "f1c4a4b2-c9ec-4ccc-8757-8b5abafdabfb",
+  "0629cf42-4aab-4e3d-88a4-23d2e264916d",
+  "eb1eb54c-338e-47e2-9564-e97eb3eae329",
+  "194c2f32-b321-4158-afcb-c66b4d98cb05",
+  "87a627ab-b150-44b3-998b-1768186f6baa",
+  "0fc48387-ff91-43c3-9191-aea96ab1e4c2",
+  "3934f568-550d-418f-a6ff-3e3dbdd87700",
+  "f264c454-9e8c-4222-96ec-fda3ba7ad929",
+  "442f7c11-04c2-43d3-8460-a18ad6dd69c8",
+  "e2f3b63c-58a1-4e56-9b3c-72cf89b992d1",
+  "55e4d305-0a80-4e55-9bc0-8f1e2264407f",
+  "e847de36-e155-4a9f-8b38-9540b223dee9",
+  "04a82995-5665-494c-95a9-6df9b76174ba",
+  "91787af3-1659-4c66-b84c-6fd0189ea7d2",
+  "dcb2ed3d-7ff2-466f-88de-131fb9dcb3f9",
+  "20796514-98ed-4beb-9098-0a4b0532ad9a",
+  "ee9907dd-cfb4-4724-922b-71175ba5c006",
+  "161ce5d0-324b-4057-a510-59256f9ee5e3",
+  "8dafc1a7-83ae-4ad6-adfb-0f39e4c1f897",
+  "63dc6854-ee80-48d9-bec2-39792f836f58",
+  "456dd78e-7aaf-471e-bf9f-dea3f71de29c",
+  "7320c124-8672-42fa-a902-9088b159aab0",
+  "6afdee92-3056-4cdc-882f-211cb04169ae",
+  "693f7b11-2bcb-4bfa-8caf-144c54109f98",
+  "f951ef41-78f7-43f3-9d96-52d6651b51d1",
+  "be4dcdec-bdf9-451b-a16b-3165e98fe924",
+  "0288fd0d-9b2c-44fe-a3e4-c9ea7650eac8",
+  "cdb24a29-1bcb-4243-a6b7-7d4f841b965a"
+ ],
+ "drop": [
+  {
+   "id": "c775b582-0b7f-40bc-9729-5d63885fd5fe",
+   "why": "dup_live",
+   "note": "LIVE: Uruguaj porazil Brazíliu 1950",
+   "pass": 1
+  },
+  {
+   "id": "2655179b-891e-4df3-8e66-b7598091abb9",
+   "why": "dup_live",
+   "note": "LIVE: San Siro = Giuseppe Meazza",
+   "pass": 1
+  },
+  {
+   "id": "e434dd4f-cef6-4b24-a370-994ad9cd22c9",
+   "why": "dup_set",
+   "note": "same fact as 13a5d727 (white kits before 1950)",
+   "pass": 1
+  },
+  {
+   "id": "6d92a2b3-5d4e-4c94-a193-8bd8ec891d23",
+   "why": "dup_live",
+   "note": "LIVE: Milan and Inter share a stadium; LIVE: Meazza",
+   "pass": 1
+  },
+  {
+   "id": "1b2c810d-1d3c-4fb3-94d2-0999635de21b",
+   "why": "may_change",
+   "note": "attendance record can be broken",
+   "pass": 1
+  },
+  {
+   "id": "f0a58ab5-c893-45d3-97f6-86fea108a2d7",
+   "why": "may_change",
+   "note": "title count can change (2027 Women's World Cup)",
+   "pass": 1
+  },
+  {
+   "id": "20b40045-d7d1-4ea4-b6f3-9e63c1e9aed7",
+   "why": "dup_set",
+   "note": "same Ceni fact as 108d41e7",
+   "pass": 1
+  },
+  {
+   "id": "a889ee6e-48ec-410c-8860-b19171a7aba3",
+   "why": "dup_set",
+   "note": "Masopust Ballon d'Or, same as 49c96af7",
+   "pass": 1
+  },
+  {
+   "id": "cdecbdc8-f824-447a-a134-867872376819",
+   "why": "dup_live",
+   "note": "LIVE: Pickles was a dog",
+   "pass": 1
+  },
+  {
+   "id": "919aa1f9-4044-4cdb-9fc8-66ebc9d51671",
+   "why": "dup_live",
+   "note": "LIVE: Pickles was a dog",
+   "pass": 1
+  },
+  {
+   "id": "e494fa80-731d-462b-98be-719ce9074b65",
+   "why": "tone",
+   "note": "answer is obvious, too easy",
+   "pass": 1
+  },
+  {
+   "id": "fc5c63a5-a328-49f1-92b2-dc03a2b28598",
+   "why": "fact_doubt",
+   "note": "explanation says Messi has 13 World Cup goals, likely outdated after the 2026 World Cup",
+   "pass": 1
+  },
+  {
+   "id": "3f225818-4f9b-48c5-83fc-eb6beb0cff97",
+   "why": "dup_live",
+   "note": "LIVE: Madeira airport and Ronaldo bust",
+   "pass": 1
+  },
+  {
+   "id": "c7931952-d46e-42fb-84d2-50fa14818e72",
+   "why": "may_change",
+   "note": "current record, also a cliché",
+   "pass": 1
+  },
+  {
+   "id": "f78f1952-8623-4232-b992-37b76bf694d0",
+   "why": "dup_live",
+   "note": "LIVE: Panenka beat West Germany in Belgrade",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "82dbcf38-0d5d-4e6f-aa2b-d4aa15ffa31e",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Wayne_Rooney",
+   "why": "Fakt sedí (Rooney nosil 8 a 10; Best, Cantona, Beckham 7), ale zdroj nepodporuje; lepší je Wikipedia."
+  },
+  {
+   "id": "82dbcf38-0d5d-4e6f-aa2b-d4aa15ffa31e",
+   "field": "source_excerpt",
+   "new": "Rooney wore the number 8 shirt at Manchester United, later switching to number 10.",
+   "why": "Fakt sedí (Rooney nosil 8 a 10; Best, Cantona, Beckham 7), ale zdroj nepodporuje; lepší je Wikipedia."
+  },
+  {
+   "id": "f51e913c-a8e8-401d-8c14-a7a560558da7",
+   "field": "explanation",
+   "new": "Proti Švédsku tak oklamal obrancu Jana Olssona. Cruyffov obrat sa dnes učia deti na tréningoch.",
+   "why": "Answer is right (Cruyff turn vs Sweden's Jan Olsson, 1974). The claim about Olsson's later quote is not supported by the source, so remove it."
+  },
+  {
+   "id": "e7cfa2b0-370e-4cbd-9827-79f60accbc89",
+   "field": "source_excerpt",
+   "new": "Milla became the oldest goalscorer in World Cup history when he scored against Russia in 1994 at the age of 42 years and 39 days.",
+   "why": "Fact is right (Milla oldest World Cup scorer, 42y 39d, 1994), but source_excerpt says 'not verified, from memory'. Replace with a real excerpt."
+  },
+  {
+   "id": "61691dd2-35bb-4934-980c-f8e894b7478c",
+   "field": "explanation",
+   "new": "Cruyff si v Ajaxe obliekol štrnástku a nechal si ju aj v holandskej reprezentácii. Na majstrovstvách sveta 1974 dostali Holanďania čísla podľa abecedy, no on si svoju štrnástku ponechal.",
+   "why": "Answer 14 is right, but the explanation's claim that he took the number 'after returning from injury' is unsupported. Rewrite it to what is safe and sourced."
+  },
+  {
+   "id": "bc2a4b5d-5ca9-4f11-8830-659e9548d202",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Stadio_Diego_Armando_Maradona",
+   "why": "Fact right (Napoli's Stadio San Paolo renamed Stadio Diego Armando Maradona in 2020); source_url has a bad domain (wikipedia.com)."
+  },
+  {
+   "id": "b7759ebf-f7eb-4aa9-acd7-ddfd702bbd74",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
+   "why": "Fact right (Ronaldo won the Champions League with Man United in 2008, final v Chelsea on penalties, and 4 with Real), but the source_url is an unrelated Al-Nassr match report."
+  },
+  {
+   "id": "b7759ebf-f7eb-4aa9-acd7-ddfd702bbd74",
+   "field": "source_excerpt",
+   "new": "Ronaldo won the UEFA Champions League with Manchester United in 2008 and four times with Real Madrid.",
+   "why": "Fact right (Ronaldo won the Champions League with Man United in 2008, final v Chelsea on penalties, and 4 with Real), but the source_url is an unrelated Al-Nassr match report."
+  },
+  {
+   "id": "0288fd0d-9b2c-44fe-a3e4-c9ea7650eac8",
+   "field": "explanation",
+   "new": "Je to pravda: po titule majstrov sveta s Nemeckom ho predbehli len Cristiano Ronaldo a Lionel Messi.",
+   "why": "Neuer 3rd in 2014 with 15.72% is confirmed. The last explanation sentence about no goalkeeper getting closer to Yashin since then is unverified and risky (Buffon was 2nd in 2006), so it should be removed."
+  }
+ ]
+}

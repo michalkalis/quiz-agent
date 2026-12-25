@@ -8,7 +8,9 @@ import logging
 from typing import Dict, List, Any
 from difflib import SequenceMatcher
 
-from quiz_shared.llm import factory as llm_factory
+from quiz_shared.sentry_privacy import user_text_log
+
+from .. import hot_path_llm
 
 logger = logging.getLogger(__name__)
 
@@ -32,15 +34,20 @@ class InputParser:
             [answer: "Paris", rating: 1]
     """
 
-    def __init__(self, model: str = "gpt-4o-mini", temperature: float = 0.3):
+    def __init__(self, model: str | None = None, temperature: float = 0.3):
         """Initialize input parser.
 
         Args:
-            model: OpenAI model for intent classification
+            model: Model id; default PARSE_MODEL env, else Claude Haiku 5.5 (#196)
             temperature: Lower temperature for more deterministic parsing
         """
-        self.client = llm_factory.openai_client(async_=True)
-        self.model = llm_factory.resolve_model(model)
+        self.client = hot_path_llm.client()
+        # Anthropic-SDK-shaped client for Claude ids; None = the shared direct
+        # client. Injected by the eval harness to record real Claude calls.
+        self.claude_client: Any = None
+        # Not gateway-resolved (#207.11): the answer path talks to Anthropic
+        # and OpenAI directly, never through LLM_GATEWAY.
+        self.model = model or hot_path_llm.role_model("PARSE_MODEL")
         self.temperature = temperature
 
     async def parse(
@@ -112,7 +119,7 @@ class InputParser:
             ]
 
         # Fast path for simple answers (1-3 words, no commands)
-        # This saves 0.5-1s by skipping the LLM call for direct answers like "Paris"
+        # This saves ~1.5-2 s (classifier p50, measured 2026-10-08) by skipping the LLM call for direct answers like "Paris"
         words = user_input.split()
         if len(words) <= 3 and phase in ["asking", "awaiting_answer"]:
             # Check if input contains any command keywords
@@ -142,7 +149,12 @@ class InputParser:
         # Use LLM for complex input
         prompt = self._create_classifier_prompt(user_input, current_question)
 
-        response = await self.client.chat.completions.create(
+        # #193 (193.11): bounded — a provider outage raises JudgeUnavailable
+        # in seconds instead of hanging the submit.
+        response = await hot_path_llm.complete(
+            self.client,
+            claude_llm=self.claude_client,
+            stage="parse",
             model=self.model,
             temperature=self.temperature,
             messages=[
@@ -202,10 +214,9 @@ class InputParser:
                 # Check if answer suspiciously long (likely captured question)
                 if len(answer) > 100:
                     logger.warning(
-                        "Suspiciously long answer detected (%d chars): %s...",
-                        len(answer),
-                        answer[:50],
+                        "Suspiciously long answer detected (%d chars)", len(answer)
                     )
+                    user_text_log.info("Suspiciously long answer: %.50s...", answer)
                     intent["intent_type"] = "skip"
                     intent["extracted_data"] = {}
                     intent["confirmation_message"] = "Answer too long, treating as skip"

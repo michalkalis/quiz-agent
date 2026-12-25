@@ -1,0 +1,33 @@
+# texts
+0/10
+Nesprávne
+Gerlach
+Správna odpoveď
+Gerlachovský štít
+prečo
+Paris has been the capital of France since the 10th century.
+Zobraz otázku
+zdroj
+Vďaka, pozrieme sa na to.
+Myslíš, že tvoja odpoveď bola správna?
+Pripíš mi bod
+Ďalej
+Nastavenia
+# identifiers
+question.progress
+question.counter
+result.verdict
+result.said
+result.answer
+result.explanation
+result.metaRow
+result.showQuestion
+result.source
+result.acceptOffer
+result.acceptOffer.thanks
+result.acceptOffer.button
+result.continue
+question.closeButton
+question.pause
+question.moreMenu
+question.settingsButton

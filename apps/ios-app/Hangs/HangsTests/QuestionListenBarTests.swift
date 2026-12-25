@@ -36,17 +36,23 @@ struct QuestionListenPhaseTests {
     @Test("every quiz state maps to the same bar state for both question types",
           arguments: [ListenBar.AnswerKind.mcq, .open])
     func mappingIsIdenticalForBothQuestionTypes(kind: ListenBar.AnswerKind) {
-        func phase(_ state: QuizState, remaining: Int = 0, total: Int = 0) -> QuestionListenPhase? {
+        func phase(_ state: QuizState, remaining: Int = 0, total: Int = 0, reading: Bool = false) -> QuestionListenPhase? {
             QuestionListenPhase.current(
                 quizState: state,
                 answerWindowRemaining: remaining,
                 answerWindowTotal: total,
-                answerKind: kind
+                answerKind: kind,
+                isReadingQuestion: reading
             )
         }
 
         // 1 — the question is being read: no window has started draining yet.
-        #expect(phase(.askingQuestion) == .readingQuestion)
+        #expect(phase(.askingQuestion, reading: true) == .readingQuestion)
+        // #208 finding 1 (TF 2026-10-16): no window AND no read (muted, no clip,
+        // after a skip, a retry bridge) is NOT reading. The bar said "Reading the
+        // question" while nothing spoke; it shows the command bar without a fill.
+        #expect(phase(.askingQuestion) == .thinking(remaining: 0, total: 0))
+        #expect(phase(.askingQuestion)?.countdown == nil, "no window runs, so none may be drawn")
         // 2 — the think window drains (#132 B: as a fill inside the bar).
         #expect(phase(.askingQuestion, remaining: 12, total: 30) == .thinking(remaining: 12, total: 30))
         // 3 — the answer mic is open.
@@ -69,7 +75,7 @@ struct QuestionListenPhaseTests {
     @Test("every state only offers commands the question screen really routes")
     func chipsOnlyOfferRoutedCommands() {
         let routed = VoiceCommandLexicon.commands(on: .question)
-        #expect(routed == [.start, .repeatQuestion, .skip], "the screen's real grammar")
+        #expect(routed == [.answer, .repeatQuestion, .next], "the screen's real grammar")
 
         for phase in [QuestionListenPhase.readingQuestion,
                       .thinking(remaining: 5, total: 30),
@@ -82,11 +88,11 @@ struct QuestionListenPhaseTests {
             }
         }
 
-        // "repeat" and "skip" work throughout; "start" is withheld during the
+        // "repeat" and "next" work throughout; "answer" is withheld during the
         // read on purpose — saying it there cuts the question off mid-sentence.
-        #expect(QuestionListenPhase.readingQuestion.commands == [.repeatQuestion, .skip])
+        #expect(QuestionListenPhase.readingQuestion.commands == [.repeatQuestion, .next])
         #expect(QuestionListenPhase.thinking(remaining: 5, total: 30).commands
-            == [.start, .repeatQuestion, .skip])
+            == [.answer, .repeatQuestion, .next])
 
         // The 2026-07-28 rule: the app hears EITHER commands or the answer, never
         // both — so the two states where the mic is not on commands offer none.
@@ -127,15 +133,15 @@ struct QuestionListenBarRenderTests {
 
     /// State 1 — the bar that did not exist. It must name what the app is doing
     /// and the two commands that work while a question is being read.
-    @Test("state 1 reads the question and offers repeat + skip")
+    @Test("state 1 reads the question and offers repeat + next")
     func readingQuestionState() async throws {
         try await host(.readingQuestion, language: .slovak) { tree in
             #expect(throws: Never.self) { try tree.find(text: "Reading the question") }
             let chips = try tree.find(viewWithAccessibilityIdentifier: "listen-bar.commands")
             #expect(throws: Never.self) { try chips.find(text: "„zopakuj“") }
-            #expect(throws: Never.self) { try chips.find(text: "„preskoč“") }
-            #expect(throws: (any Error).self, "start would cut the read off mid-sentence") {
-                try chips.find(text: "„štart“")
+            #expect(throws: Never.self) { try chips.find(text: "„ďalšia“") }
+            #expect(throws: (any Error).self, "answer would cut the read off mid-sentence") {
+                try chips.find(text: "„odpovedz“")
             }
         }
     }
@@ -150,7 +156,7 @@ struct QuestionListenBarRenderTests {
             let seconds = try tree.find(viewWithAccessibilityIdentifier: "listen-bar.seconds")
             #expect(try seconds.text().string() == "32 s")
             let chips = try tree.find(viewWithAccessibilityIdentifier: "listen-bar.commands")
-            for word in ["„štart“", "„zopakuj“", "„preskoč“"] {
+            for word in ["„odpovedz“", "„zopakuj“", "„ďalšia“"] {
                 #expect(throws: Never.self, "\(word) missing") { try chips.find(text: word) }
             }
         }
@@ -215,8 +221,8 @@ struct QuestionListenBarRenderTests {
     func chipsFollowCommandLanguage() async throws {
         try await host(.thinking(remaining: 5, total: 30), language: .english) { tree in
             let chips = try tree.find(viewWithAccessibilityIdentifier: "listen-bar.commands")
-            #expect(throws: Never.self) { try chips.find(text: "“start”") }
-            #expect(throws: (any Error).self) { try chips.find(text: "„štart“") }
+            #expect(throws: Never.self) { try chips.find(text: "“answer”") }
+            #expect(throws: (any Error).self) { try chips.find(text: "„odpovedz“") }
         }
     }
 
@@ -240,7 +246,7 @@ struct QuestionListenBarRenderTests {
 // MARK: - On the question screen
 
 @MainActor
-@Suite("QuestionView — the D1 bar never leaves the screen (#179)")
+@Suite("QuestionView — the D1 bar while it has something to say (#179, TF build 90)")
 struct QuestionViewListenBarPresenceTests {
     /// Arms the command listener the way `QuestionViewInspectorTests` does, so
     /// `commandListenerHint` is non-nil and the chips are allowed to render.
@@ -249,8 +255,7 @@ struct QuestionViewListenBarPresenceTests {
             networkService: MockNetworkService(),
             audioService: MockAudioService(),
             persistenceStore: MockPersistenceStore(),
-            silenceDetectionService: MockSilenceDetectionService(),
-            sttService: nil
+            silenceDetectionService: MockSilenceDetectionService()
         )
         vm.currentSession = Fixtures.makeActiveSession()
         vm.currentQuestion = question
@@ -259,56 +264,67 @@ struct QuestionViewListenBarPresenceTests {
         return vm
     }
 
-    /// Finding 6 / screenshot 9: on MCQ the bar was simply absent while the
-    /// question was read aloud — the driver's first look at the screen showed no
-    /// hint, no countdown and nothing to say.
-    @Test("the bar is on screen while the question is being read, on both question types",
+    /// TF build 90 (founder) reverses finding 6: the read is audible, so a bar
+    /// saying "Reading the question" was noise. The slot stays (nothing moves),
+    /// the bar does not.
+    @Test("no bar while the question is being read, on both question types",
           arguments: [Question.previewMCQ, Question.preview])
-    func barIsPresentWhileTheQuestionIsRead(question: Question) async throws {
+    func noBarWhileTheQuestionIsRead(question: Question) async throws {
         let vm = await makeArmedViewModel(question: question)
+        vm.isPlayingQuestionTTS = true // #208: "reading" is claimed only while a read plays
         #expect(vm.answerWindowRemaining == 0, "precondition: the read is still running")
 
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
-            #expect(throws: Never.self) { try tree.find(text: "Reading the question") }
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Reading the question") }
+        }
+    }
+
+    /// #257.2 removed the bar from the solo question screen; it lives only in a
+    /// game together. This is the ONE place that states it for the three phases
+    /// that used to show it. The positive control (the same lookup finds the bar
+    /// in Room) makes sure a typo'd identifier cannot make the absence pass.
+    @Test("the solo question screen has no listen bar while thinking, recording or evaluating",
+          arguments: [QuizState.askingQuestion, .recording, .processing])
+    func soloScreenHasNoListenBar(state: QuizState) async throws {
+        let vm = await makeArmedViewModel(question: Question.preview)
+        vm.quizState = state
+        if state == .askingQuestion {
+            vm.settings.thinkingTime = 30
+            vm.thinkingTimeCountdown = 12
+        }
+        let view = QuestionView(viewModel: vm)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            #expect(throws: (any Error).self, "no bar on the solo screen in \(state)") {
+                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
+            }
+        }
+
+        let room = RoomListenBar(phase: .thinking(remaining: 12, total: 30), secondsLeft: nil, showsMicOff: false)
+        try await ViewHosting.host(room) {
+            #expect(throws: Never.self, "control: the same lookup must find the bar in Room") {
+                try room.inspect().find(viewWithAccessibilityIdentifier: "listen-bar")
+            }
         }
     }
 
     /// Finding 1 / screenshot 3: while the answer was graded the bar disappeared
     /// (MCQ hid it on `isProcessing`, the open question footer on its command
     /// window), and the greyed-out screen read as frozen.
-    @Test("the bar is on screen while the answer is evaluated, on both question types",
+    @Test("the spinner is on screen while the answer is evaluated, on both question types",
           arguments: [Question.previewMCQ, Question.preview])
-    func barIsPresentWhileEvaluating(question: Question) async throws {
+    func spinnerIsPresentWhileEvaluating(question: Question) async throws {
         let vm = await makeArmedViewModel(question: question)
         vm.quizState = .processing
 
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
-            #expect(throws: Never.self) { try tree.find(text: "Processing…") }
-        }
-    }
-
-    /// #174's five-quiz expiry is reversed (D1): the founder is well past five
-    /// and it had left him with a caption naming nothing he could say.
-    @Test("the command words are still there after more than five completed quizzes",
-          arguments: [Question.previewMCQ, Question.preview])
-    func wordsSurviveTheFifthQuiz(question: Question) async throws {
-        let vm = await makeArmedViewModel(question: question)
-        vm.quizStats.totalQuizzes = 12 // well past the retired gate
-        vm.answerTimerCountdown = 12
-        #expect(vm.showsVoiceHints, "the words must not expire with use")
-
-        let view = QuestionView(viewModel: vm)
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            let chips = try tree.find(viewWithAccessibilityIdentifier: "listen-bar.commands")
-            #expect(throws: Never.self) { try chips.find(text: "“start”") }
-            #expect(throws: Never.self) { try chips.find(text: "“skip”") }
+            // #257.2: the hint bar is gone; the Answer button's spinner replaced "Processing…".
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.processingIndicator") }
         }
     }
 
@@ -316,17 +332,18 @@ struct QuestionViewListenBarPresenceTests {
     /// and the bottom action row stays on ONE line. Structural, so it fails if
     /// the chip row ever pushes the footer into wrapping: all three controls must
     /// live in the SAME HStack, and the bar must not be inside it.
-    @Test("the open question's Start · Type · Skip row stays one row with the chips on screen")
+    @Test("the open question's Answer · Next · Type row stays one row with the think time on screen")
     func openQuestionFooterStaysOneRow() async throws {
         let vm = await makeArmedViewModel(question: .preview)
-        vm.answerTimerCountdown = 12
+        vm.settings.quickGame = true
+        vm.thinkingTimeCountdown = 8
 
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self, "precondition: the chip row is on screen") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar.commands")
-            }
+            // Founder 2026-12-10: the think time is the line on the card.
+            #expect((try? tree.find(viewWithAccessibilityIdentifier: "question.countdown")) != nil,
+                    "precondition: the countdown is on screen")
 
             let row = try tree.find(ViewType.HStack.self, where: { stack in
                 (try? stack.find(viewWithAccessibilityIdentifier: "question.record")) != nil
@@ -334,24 +351,23 @@ struct QuestionViewListenBarPresenceTests {
             })
             #expect((try? row.find(viewWithAccessibilityIdentifier: "question.textInputToggle")) != nil,
                     "Type must share the row, not drop to a second line")
-            #expect((try? row.find(viewWithAccessibilityIdentifier: "listen-bar")) == nil,
-                    "the bar belongs above the row, never inside it")
         }
     }
 
     /// The MCQ side of the same condition: the skip chip stays pinned with a
     /// taller bar on screen. #188 G9: it is the stack's last row now (an inset
     /// let the options scroll under it), always outside the options' scroll.
-    @Test("the MCQ skip chip stays pinned with the chips on screen")
+    @Test("the MCQ Next button stays pinned with the think time on screen")
     func mcqFooterStaysPinned() async throws {
         let vm = await makeArmedViewModel(question: .previewMCQLongOptions)
-        vm.answerTimerCountdown = 12
+        vm.settings.quickGame = true
+        vm.thinkingTimeCountdown = 8
 
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self, "precondition: the chip row is on screen") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar.commands")
+            #expect(throws: Never.self, "precondition: the think time is on screen") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.countdown")
             }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.skip") }
             let options = try tree.find(viewWithAccessibilityIdentifier: "mcq.option.a")

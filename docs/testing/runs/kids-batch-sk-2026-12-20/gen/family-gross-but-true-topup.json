@@ -1,0 +1,104 @@
+[
+ {
+  "pilot_id": "gross-t01",
+  "category": "family-gross-but-true",
+  "topic": "Fuj, ale pravda",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "two",
+  "question": "Čo vidno na fotkách z vesmíru: tučniaky či ich kakanie?",
+  "possible_answers": {
+   "a": "Tučniaky",
+   "b": "Ich kakanie"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "Tučniaky sú na fotkách zo satelitu primalé, ale veľké škvrny z ich kakania na ľade vidno.",
+  "source_url": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2/Discovering_new_penguin_colonies_from_space",
+  "source_excerpt": "Although penguins are too small to show up in satellite images, giant stains on the ice from penguin droppings – known as guano – are easy to identify at the 10 m pixel resolution that the Copernicus Sentinel-2 mission offers."
+ },
+ {
+  "pilot_id": "gross-t02",
+  "category": "family-gross-but-true",
+  "topic": "Fuj, ale pravda",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Čoho je najviac v tvojom kakaní?",
+  "possible_answers": {
+   "a": "Piesku",
+   "b": "Vody",
+   "c": "Kamienkov"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "V čerstvom kakaní sú asi tri štvrtiny vody.",
+  "source_url": "https://en.wikipedia.org/wiki/Human_feces",
+  "source_excerpt": "Fresh feces contains around 75% water and the remaining solid fraction is 84–93% organic solids along with some insoluble phosphate salts."
+ },
+ {
+  "pilot_id": "gross-t03",
+  "category": "family-gross-but-true",
+  "topic": "Fuj, ale pravda",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Čo zje mláďa koaly od mamy, aby si zvyklo na listy?",
+  "possible_answers": null,
+  "correct_answer": "Kakanie",
+  "alternative_answers": [
+   "trus",
+   "bobky",
+   "hovienko",
+   "kaku",
+   "mamino kakanie"
+  ],
+  "explanation": "Mláďa zje od mamy riedke kakanie, ktoré ho pripraví na eukalyptové listy.",
+  "source_url": "https://en.wikipedia.org/wiki/Koala",
+  "source_excerpt": "Around this time, the mother prepares it for a eucalyptus diet by producing a faecal pap that the joey eats from her cloaca."
+ },
+ {
+  "pilot_id": "gross-t04",
+  "category": "family-gross-but-true",
+  "topic": "Fuj, ale pravda",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Keď si žaba zvlečie starú kožu, čo s ňou urobí?",
+  "possible_answers": null,
+  "correct_answer": "Zje ju",
+  "alternative_answers": [
+   "zje",
+   "zožerie ju",
+   "zožerie",
+   "zje si ju"
+  ],
+  "explanation": "Žaba si starú kožu posunie k hlave a rýchlo ju zje.",
+  "source_url": "https://en.wikipedia.org/wiki/Frog",
+  "source_excerpt": "The sloughed skin is then worked towards the head where it is quickly eaten."
+ },
+ {
+  "pilot_id": "gross-t05",
+  "category": "family-gross-but-true",
+  "topic": "Fuj, ale pravda",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Čo sú modré žilky v niektorých syroch?",
+  "possible_answers": null,
+  "correct_answer": "Pleseň",
+  "alternative_answers": [
+   "plesne",
+   "plesnivina",
+   "jedlá pleseň"
+  ],
+  "explanation": "Do týchto syrov sa pridáva jedlá pleseň, ktorá v nich vytvorí modrozelené žilky.",
+  "source_url": "https://en.wikipedia.org/wiki/Blue_cheese",
+  "source_excerpt": "Blue cheese is any cheese made with the addition of cultures of edible molds, which create blue-green spots or veins through the cheese."
+ }
+]

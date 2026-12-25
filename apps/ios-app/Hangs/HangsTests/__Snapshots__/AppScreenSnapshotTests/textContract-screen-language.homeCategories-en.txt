@@ -1,0 +1,28 @@
+# texts
+Categories
+All Categories
+Science & Nature
+History
+Geography
+Movies & Music
+Sports
+Food & Drink
+Pop Culture
+Decades and music
+New · until M12 22
+Questions for locals
+Things only people who live in that country or city know. For example, bus and tram routes.
+
+Done
+# identifiers
+home.category.all
+home.category.science-nature
+home.category.history
+home.category.geography-world
+home.category.movies-music
+home.category.sports
+home.category.food-everyday
+home.category.entertainment
+home.category.extra-decades
+home.categories.localQuestions
+home.categories.done

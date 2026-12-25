@@ -1,0 +1,56 @@
+{
+ "keep": [
+  "7383a905-75fe-4dcf-9de3-d4dd6d69afef",
+  "d52422f6-e712-41cf-a99c-ba4e0dfaf43f",
+  "ded8d1e6-aea8-4d7c-b907-ae390501f418",
+  "3eadab51-a266-4241-b3ca-8ffb5949f873",
+  "45db189d-1e52-458f-9f2a-2e4cd03fed56",
+  "36e19b54-faee-4915-adbe-e2b196336d17",
+  "9bc171ca-e006-4287-8e67-e41733d686aa",
+  "05b60822-dcfd-4368-84c4-a198228e9b68",
+  "c6f30af4-d497-48cc-aa19-1a24cc063c05",
+  "cc901444-7294-42e4-a2ae-0521df24040d",
+  "b1e268e5-9e2d-48ad-ad05-8c5778172001",
+  "dccdead0-f206-438a-b0b6-51dca78f1e23",
+  "5eb2d33e-e9bd-493d-a134-99a9f166731c",
+  "971f2eb8-b746-45cc-82cf-82a63dbec528",
+  "4f68f3b4-2d13-4998-820e-4d6d5738ea8b",
+  "133c6877-0904-4531-9a80-30c6da1984ee",
+  "b0d8a3c1-03d5-400e-8a54-6f47e1e63503",
+  "c04dad1c-cefc-4c3a-a271-2dbcea9cf1bf",
+  "ed7f364b-2c65-4778-bfbc-30bee6127c9f",
+  "c8f2a66a-6b59-44e4-9cd2-9d0fcba0280c",
+  "b993da71-e373-4dcb-b695-8bced6aedf29",
+  "6ae1c831-c88e-4230-8e77-276d87897cf7",
+  "6c998c73-76e6-4d71-a367-19cb83e43fe7",
+  "d30e9878-0540-4ace-8fa8-a88a7179f2bc",
+  "c53c3957-f15e-44de-9470-e864b5c7b7c5"
+ ],
+ "drop": [
+  {
+   "id": "599a92d4-3ff0-463e-bd91-8bd04c04e633",
+   "why": "dup_live",
+   "note": "LIVE already asks about the Amazon having no bridge",
+   "pass": 1
+  },
+  {
+   "id": "b9686148-7248-46a7-8879-e3ee2457632a",
+   "why": "dup_set",
+   "note": "same as c6f30af4, which has the better source excerpt",
+   "pass": 1
+  },
+  {
+   "id": "c0fce190-6d19-421e-ab30-b670987fab94",
+   "why": "dup_set",
+   "note": "same as 45db189d",
+   "pass": 1
+  },
+  {
+   "id": "8ca6b261-7819-424f-b856-0be8de628f23",
+   "why": "dup_live",
+   "note": "LIVE already states that Rio de Janeiro means River of January",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

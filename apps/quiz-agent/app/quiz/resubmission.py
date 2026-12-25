@@ -31,6 +31,7 @@ from quiz_shared.models.phase import SessionPhase
 from quiz_shared.models.session import LastEvaluation, QuizSession
 from quiz_shared.models.submit import AudioInfo, Evaluation
 
+from ..daily_challenge.schemas import CrowdStrip
 from .errors import QuestionMismatch, QuestionUnavailable
 from ..review_badge import apply_review_badge
 from ..serializers import (
@@ -67,6 +68,8 @@ class IntentOutcome:
     score_delta: float = 0.0
     answered_delta: int = 0
     feedback_audio: Optional[bytes] = None
+    # 263.7: the parser found no answer in the words; they were graded as one anyway.
+    was_unclear: bool = False
 
 
 def _same_submission(new_text: str, graded_text: str) -> bool:
@@ -169,6 +172,8 @@ async def process_resubmission(
     participant_id: Optional[str],
     include_audio: bool,
     result: "FlowResult",
+    route: Optional[str] = None,
+    heard_is_answer: bool = False,
 ) -> "FlowResult":
     """Handle a submit for the question this session already graded (#133 1a).
 
@@ -219,6 +224,7 @@ async def process_resubmission(
         participant_id=participant_id,
         include_audio=include_audio,
         result=result,
+        heard_is_answer=heard_is_answer,
     )
 
     # An edit that parses to no answer must not destroy the verdict the client
@@ -244,7 +250,33 @@ async def process_resubmission(
         outcome=outcome,
         regrade_count=previous.regrade_count + 1,
     )
-    flow.session_manager.update_session(session)
+    if result.crowd is not None:
+        session.last_evaluation.crowd = result.crowd.model_dump()
+    session.question_results[previous.question_id] = result.evaluation.result
+    # #213: the corrected verdict supersedes the first ``answer_evaluated`` row;
+    # player stats keep the latest row per (session, question).
+    flow.analytics.emit(
+        "answer_evaluated",
+        subject_id=session.user_id,
+        session_id=session.session_id,
+        properties={
+            "question_id": previous.question_id,
+            "result": result.evaluation.result,
+            "category": question.category,
+            "question_type": question.type,
+            "difficulty": question.difficulty,
+            "route": route,
+            "is_regrade": True,
+            "was_unclear": outcome.was_unclear,
+            "question_index": len(session.asked_question_ids),
+            "age_band": session.age_band,
+        },
+    )
+    # #205: an edited transcript is the same attempt, corrected.
+    await flow._daily_record(
+        session, previous.question_id, result.evaluation.result, regrade=True
+    )
+    await flow.session_manager.update_session(session)
 
     result.next_question_dict = await _current_question_payload(flow, session)
     result.message = "Answer re-evaluated"
@@ -271,6 +303,8 @@ async def _replay_stored_verdict(
     """
     result.evaluation = previous.evaluation.model_copy(deep=True)
     result.feedback_received = list(previous.feedback_received)
+    if previous.crowd:
+        result.crowd = CrowdStrip(**previous.crowd)
     result.message = message
     result.next_question_dict = await _current_question_payload(flow, session)
     if include_audio:

@@ -1,0 +1,8 @@
+# texts
+
+Připravuji tvůj balíček…
+Každou otázku ověřujeme podle zdrojů, proto to trvá pár minut.
+Aplikaci můžeš zavřít, hotový balíček najdeš v Mých balíčcích.
+Rozumím
+# identifiers
+orderPack.gotIt

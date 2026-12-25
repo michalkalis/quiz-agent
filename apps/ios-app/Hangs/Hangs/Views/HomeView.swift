@@ -2,236 +2,256 @@
 //  HomeView.swift
 //  Hangs
 //
-//  Hangs redesign home screen — cream editorial aesthetic.
-//  See docs/design/hangs-redesign-spec.md section "1. Home".
+//  Home — #194 C1 "Sklo nad kartami" (canvas R-Home), sections reordered by
+//  the founder on 2026-10-13 (canvas "Home: poradie a plán", A + C + P1):
+//  the quiz (category deck and its three setting pills) and my packs under
+//  the same section label (#216.3: your plan moved to Profile); the slim
+//  command bar and Start stay pinned at the bottom. 2026-12-10: no tab bar;
+//  the Profile button sits top left, the logo in the middle, the gear top
+//  right. Start is a bar over the content, which scrolls under it.
+//  #236 (canvas „B · rozpracované“ F1–F4): the switch "Kvíz | S deťmi" on top
+//  turns Home into the family version while the server lists topics: the
+//  deck shows the age band's topics, Vek and Téma replace Náročnosť and
+//  Kategórie, Start reads "Štart s deťmi" under the line that the adult
+//  answers; the daily challenge, "Choose several" and Quick quiz hide.
+//  TestFlight build 90 (variant A1, founder 2026-11-21): a gear at the top
+//  opens Settings, and one grouped list under the deck (quiz language,
+//  difficulty, number of questions, Quick quiz) replaces the three pills and
+//  the loose toggle row.
+//  #253 (founder 2026-11-29/30): the start setup before Home asks who plays,
+//  the pace and the sound; Home keeps the deck, Language and Difficulty, and
+//  the card "How you play" under them opens the rest. The switch
+//  "Kvíz | S deťmi" moved into that card's sheet. 2026-12-01: Language and
+//  Difficulty moved into that sheet too; with kids Vek and Téma stay here.
+//  #257.3 (founder 2026-12-08, live design variant A): Home is the game setup
+//  screen. Two tiles (Voice, Timed), one card of rows (With kids, Category,
+//  Difficulty, Time per question, Volume), "All quiz settings" in place and
+//  Start as the living voice button. The card deck and the "How you play"
+//  card and sheet are gone.
 //
 
 import SwiftUI
-import UIKit
 
 struct HomeView: View {
+    @Environment(\.accessibilityReduceMotion) var reduceMotion
+    @State private var showingCategoryPicker = false
+    /// A tile was touched in this launch (the store remembers it for the next).
+    @State private var touchedTileNow = false
     @ObservedObject var viewModel: QuizViewModel
     /// #141: injected from ContentView so Home can list the account's custom
-    /// packs. Nil (inspector tests / previews that don't exercise the packs
-    /// section) renders Home without the section.
-    var packOrderService: PackOrderServiceProtocol?
+    /// packs — the app's one long-lived list model (#208.5). Nil (inspector
+    /// tests / previews that don't exercise the packs section) renders Home
+    /// without the section.
+    var myPacks: MyPacksViewModel?
+    /// #193 task 193.9: source of the server notice. Nil in inspector tests and
+    /// previews, which then render Home without it.
+    var appConfig: AppConfigStore?
+    /// #205: today's daily challenge. Nil (inspector tests, previews) — or the
+    /// server switch off — renders Home without the card.
+    var dailyChallenge: DailyChallengeViewModel?
+    /// #232: a friend's quiz link; nil (inspector tests, previews) renders Home
+    /// without the first-launch paste row.
+    var sharedQuiz: SharedQuizInbox?
+    /// Opens the custom-pack order sheet. Nil in inspector tests and previews,
+    /// which then render Home without the create card.
+    var onCreatePack: (() -> Void)?
+    /// #257.8: opens the game together (Multiplayer button, nearby notice). Nil
+    /// leaves both out: switch off, "With kids" on, inspector tests, previews.
+    var together: TogetherEntry?
+    /// Pushes Settings from the gear. Nil in inspector tests and previews,
+    /// where the gear does nothing.
+    var onOpenSettings: (() -> Void)?
+    /// Pushes the Profile from the button at the top left. Nil in inspector
+    /// tests and previews, where the button does nothing.
+    var onOpenProfile: (() -> Void)?
+    /// #257.6: the AI services note under Start, until the player starts a quiz
+    /// (the consent). Off in inspector tests and previews.
+    var showsAIDisclosure = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            HangsBrandRow {
-                NavigationLink(value: AppRoute.settings) {
-                    navChipVisual(icon: "gearshape")
+        ScrollView {
+            VStack(spacing: Theme.Hangs.Spacing.xl) {
+                if let appConfig {
+                    UpdateAvailableCard(store: appConfig)
+                    AppNoticeBanner(store: appConfig)
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(String(localized: "Settings", comment: "Accessibility label for the settings navigation button"))
-                .accessibilityIdentifier("home.moreSettings")
-            }
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.lg) {
-                    freePlanCard
-                        .padding(.horizontal, Theme.Hangs.Spacing.lg)
-
-                    // #141: pick-and-play entry for owned custom packs
-                    // (variant B — founder 2026-08-05). Renders nothing for
-                    // accounts without pack orders.
-                    if let packOrderService {
-                        HomePacksSection(service: packOrderService) { packId in
-                            viewModel.beginQuizStart(packId: packId)
-                        }
+                HomeSetupSection(viewModel: viewModel, tilesTouched: tilesTouched, openCategories: { showingCategoryPicker = true }) {
+                    // #205.4: the daily challenge opens the page, right above the settings card
+                    // (founder 2026-12-10: it sat below the fold). #236: it is for adults, so
+                    // the family version leaves it out.
+                    if let appConfig, let dailyChallenge, !viewModel.isFamilyModeOn {
+                        HomeDailyChallengeSection(
+                            appConfig: appConfig,
+                            viewModel: dailyChallenge,
+                            language: Language.selectable(viewModel.settings.language).id,
+                            isStarting: viewModel.isStartingDailyChallenge,
+                            isStartDisabled: viewModel.quizState == .startingQuiz,
+                            onPlay: startDailyChallenge
+                        )
                     }
-
-                    HangsSectionLabel(text: "session")
-                        .padding(.horizontal, Theme.Hangs.Spacing.lg)
-                        .padding(.top, Theme.Hangs.Spacing.xs)
-
-                    configCard
-                        .padding(.horizontal, Theme.Hangs.Spacing.lg)
                 }
-                .padding(.top, Theme.Hangs.Spacing.xs)
-                .padding(.bottom, Theme.Hangs.Spacing.xl)
-            }
 
-            // #77/#96 P2: listening indicator above the primary action — visible
-            // only while the Home command window is armed. #131 Track F: the one
-            // shared `ListenBar`, slim here — Home's command never changes and
-            // the screen has content to show.
-            if viewModel.commandListenerHint != nil {
-                ListenBar(
-                    mode: .command,
-                    feedback: viewModel.voiceFeedbackPhase,
-                    commandHint: viewModel.voiceHintWords,
-                    size: .slim,
-                    language: viewModel.commandLanguage
-                )
-                    .padding(.horizontal, Theme.Hangs.Spacing.lg)
-                    .padding(.bottom, 10)
-                    .transition(.opacity)
-            }
+                // #232: the first launch's "quiz link from a friend?" row.
+                if let appConfig, let sharedQuiz {
+                    HomeSharedQuizPasteRow(inbox: sharedQuiz, appConfig: appConfig)
+                }
 
-            startQuizButton
-                .padding(.horizontal, Theme.Hangs.Spacing.lg)
-                .padding(.bottom, Theme.Hangs.Spacing.lg)
+                // #141: pick-and-play entry for owned custom packs, plus
+                // the always-on "Create your own pack" row.
+                if let myPacks {
+                    HomePacksSection(
+                        viewModel: myPacks,
+                        createPack: createPackEntry,
+                        quizStart: packQuizStart,
+                        onSendPack: sendPackAction,
+                        onPlayPack: startPack
+                    )
+                }
+
+                // #96 P3: the "Image questions" toggle is hidden until
+                // image content ships (founder, 2026-07-12). Wiring
+                // stays; only the UI is gated behind a Config flag.
+                if Config.imageQuestionsToggleVisible {
+                    HangsCard { imageQuestionsRow }
+                }
+            }
+            .padding(.horizontal, Theme.Hangs.Spacing.md)
+            .padding(.vertical, Theme.Hangs.Spacing.sm)
         }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaBar(edge: .bottom) { bottomBar }
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) { profileButton }
+            ToolbarItem(placement: .principal) { HangsBrandMark() }
+            ToolbarItem(placement: .topBarTrailing) { settingsButton }
+        }
+        .navigationBarTitleDisplayMode(.inline)
         .background(Theme.Hangs.Colors.bg.ignoresSafeArea())
         .onAppear {
             viewModel.refreshAudioDevices()
             Task { await viewModel.refreshUsage() }
-            // #77: arm the on-device English command listener on Home (idle) so
-            // spoken "start" begins the quiz. Founder-overridable (default ON);
-            // nothing leaves the device.
-            if viewModel.voiceStartOnHomeEnabled {
-                viewModel.refreshCommandWindow()
-            }
+        }
+        // #257.5: a sheet of Home's own (categories, age, microphone; the voice
+        // explanation never overlaps, Voice is still off while it asks) stops the spoken "Start"; so does Home leaving the screen.
+        .onChange(of: homeSheetUp, initial: true) { _, up in
+            viewModel.homeVoiceScreen.homeSheetUp = up
+        }
+        .onChange(of: viewModel.isFamilyModeOn) { _, _ in viewModel.homeVoiceScreenChanged() }
+        .onChange(of: viewModel.familyRound == nil) { _, _ in viewModel.homeVoiceScreenChanged() }
+        .onDisappear { viewModel.homeVoiceScreen.homeSheetUp = false }
+        .task(id: familyTopicsRequest) {
+            await viewModel.refreshFamilyTopics(enabled: familyTopicsRequest.enabled, language: familyTopicsRequest.language)
+        }
+        .task(id: extraCategoriesRequest) {
+            await viewModel.refreshExtraCategories(enabled: extraCategoriesRequest.enabled, language: extraCategoriesRequest.language)
+        }
+        .sheet(isPresented: $viewModel.showingFamilyBandSheet) {
+            FamilyBandSheet(
+                bands: viewModel.familyBands,
+                selected: viewModel.familySettings.band,
+                onSelect: viewModel.selectFamilyBand,
+                onClose: viewModel.dismissFamilyBandSheet
+            )
         }
         .sheet(isPresented: $viewModel.showingMicrophonePicker) {
             AudioDevicePickerView(viewModel: viewModel)
         }
-    }
-
-    // MARK: - Start Quiz / Cancel (quiz-start in-button loading)
-
-    // While `.startingQuiz` is in flight, the button flips to a still-tappable
-    // "Cancel" control (spinner + xmark) instead of `isLoading` (which both
-    // spins AND disables — Home now stays on screen during the start, per
-    // ContentView routing, so cancelling mid-start must remain reachable).
-    @ViewBuilder
-    private var startQuizButton: some View {
-        if viewModel.quizState == .startingQuiz {
-            HangsPrimaryButton(
-                title: "Cancel",
-                icon: "xmark",
-                showsSpinner: true
-            ) {
-                viewModel.cancelQuizStart()
-            }
-            .accessibilityIdentifier("home.cancelStart")
-        } else {
-            // #174 (founder 2026-09-09): "Start" — the title IS the voice command.
-            HangsPrimaryButton(
-                title: "Start",
-                icon: "play.fill"
-            ) {
-                viewModel.beginQuizStart()
-            }
-            .accessibilityIdentifier("home.startQuiz")
+        .sheet(isPresented: $showingCategoryPicker) {
+            HomeCategoryPicker(
+                categories: $viewModel.settings.categories,
+                includeLocalQuestions: $viewModel.settings.includeLocalQuestions,
+                extras: viewModel.extraCatalog
+            )
         }
     }
 
-    // MARK: - Plan / entitlement card (#87 · #123 Track B)
-
-    // The adaptive balance card (Variant A): one surface, one whole-card tap
-    // target, six visuals derived from UsageInfo — free · free+credits ·
-    // subscriber · subscriber+credits · grace · expired (rendered by
-    // `HomePlanCard`). The tap destination forks by state: family A (free /
-    // free+credits / expired) opens the paywall; family B (active / grace)
-    // opens the manage-subscription surface.
-    // #123 Track A: the slot is never silently blank — while /usage is still
-    // in flight it shows a loading placeholder instead of disappearing.
-    @ViewBuilder
-    private var freePlanCard: some View {
-        if let usage = viewModel.usageInfo {
-            if HomePlanCard.state(for: usage).isManageSurface {
-                Button {
-                    openManageSubscriptions()
-                } label: {
-                    HomePlanCard(usage: usage)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("home.planManageButton")
-            } else {
-                Button {
-                    viewModel.presentPaywall(source: .home)
-                } label: {
-                    HomePlanCard(usage: usage)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("home.freePlanUpgradeButton")
-            }
-        } else if viewModel.usageLoadState == .failed {
-            // Fetch failed with nothing cached (typically a Fly cold start) —
-            // show a lightweight retry placeholder instead of silently
-            // vanishing (#FIX2, CLAUDE.md Rule #2 fail-loud).
-            freePlanCardUnavailable
-        } else {
-            // #123: still loading (the launch/foreground fetch hasn't
-            // resolved yet).
-            freePlanCardLoading
-        }
+    private var homeSheetUp: Bool {
+        viewModel.showingFamilyBandSheet || viewModel.showingMicrophonePicker || showingCategoryPicker
     }
 
-    /// Manage-subscription destination for an active/grace subscriber (#123
-    /// Track B). The standard App Store account-subscriptions URL is the
-    /// simplest reliable surface: it's one hop and needs no live UIWindowScene,
-    /// unlike StoreKit's `AppStore.showManageSubscriptions(in:)`.
-    private func openManageSubscriptions() {
-        guard let url = URL(string: "https://apps.apple.com/account/subscriptions") else { return }
-        UIApplication.shared.open(url)
+    // MARK: - Family mode (#236)
+
+    /// What the topics fetch depends on: the server switch and the quiz language.
+    private struct FamilyTopicsRequest: Equatable {
+        let enabled: Bool
+        let language: String
     }
 
-    // Shown only while /usage's launch/foreground fetch is still in flight and
-    // nothing is cached yet (#123 Track A). Holds the loaded card's full
-    // scaffold — the "your plan" label, a headline-height spinner row, an empty
-    // track and a skeleton meta line — so the slot doesn't jump when /usage
-    // resolves into the loaded (or failed) state.
-    private var freePlanCardLoading: some View {
-        HangsCard(padding: .init(top: 12, leading: 16, bottom: 12, trailing: 16)) {
-            VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
-                Text("your plan")
-                    .font(.hangsMono(11, weight: .medium))
-                    .tracking(1)
-                    .foregroundColor(Theme.Hangs.Colors.blueText)
-                    .accessibilityIdentifier("home.planLabel")
-                HStack(spacing: 6) {
-                    ProgressView()
-                        .tint(Theme.Hangs.Colors.muted)
-                    Text("Loading your plan…")
-                        .font(.hangsBody(13, weight: .semibold))
-                        .foregroundColor(Theme.Hangs.Colors.ink)
-                    Spacer()
-                }
-                .frame(height: 40)
-                Capsule()
-                    .fill(Theme.Hangs.Colors.subtleBorder)
-                    .frame(height: 4)
-                RoundedRectangle(cornerRadius: 3)
-                    .fill(Theme.Hangs.Colors.subtleBorder)
-                    .frame(width: 96, height: 11)
-                    .accessibilityIdentifier("home.planLoadingSkeleton")
-            }
-        }
-        .accessibilityIdentifier("home.freePlanLoading")
+    private var familyTopicsRequest: FamilyTopicsRequest {
+        FamilyTopicsRequest(
+            enabled: appConfig?.familyModeEnabled == true,
+            language: Language.selectable(viewModel.settings.language).id
+        )
     }
 
-    // Shown only when /usage failed to load and there is nothing cached — a
-    // tap re-fetches. Reuses the free-plan card styling; no new design system.
-    private var freePlanCardUnavailable: some View {
+    /// #242: what the extra categories fetch depends on: the server switch and the quiz language.
+    private var extraCategoriesRequest: FamilyTopicsRequest {
+        FamilyTopicsRequest(
+            enabled: appConfig?.extraCategoriesEnabled == true,
+            language: Language.selectable(viewModel.settings.language).id
+        )
+    }
+
+    /// The pack whose start is running spins: the start request names it
+    /// (#200), so a library start never spins a pack card.
+    private var packQuizStart: HomePacksSection.QuizStart {
+        HomePacksSection.QuizStart(
+            isInFlight: viewModel.quizState == .startingQuiz,
+            packId: viewModel.activePackId
+        )
+    }
+
+    private func startPack(_ pack: PackPlay) {
+        _ = viewModel.startAfterVoiceCheck { viewModel.beginQuizStart(pack: pack) }
+    }
+
+    /// #232: "Send to a friend" in a finished pack's menu, with the switch on.
+    private var sendPackAction: ((OrderSnapshot) -> Void)? {
+        guard appConfig?.sharedQuizEnabled == true else { return nil }
+        return sendPack
+    }
+
+    private func sendPack(_ order: OrderSnapshot) {
+        guard let packId = order.packId else { return }
+        viewModel.sendPack(packId: packId)
+    }
+
+    private func startDailyChallenge(_ day: DailyChallengeDay) {
+        viewModel.beginDailyChallenge(day: day)
+    }
+
+    private var createPackEntry: HomePacksSection.CreatePackEntry? {
+        guard let appConfig, let onCreatePack else { return nil }
+        return HomePacksSection.CreatePackEntry(appConfig: appConfig, action: onCreatePack)
+    }
+
+    /// Whether the attention animation of the tiles is spent.
+    private var tilesTouched: Binding<Bool> {
+        Binding(
+            get: { touchedTileNow || viewModel.persistenceStore.homeTilesTouched },
+            set: { touchedTileNow = $0 }
+        )
+    }
+
+    private var profileButton: some View {
         Button {
-            Task { await viewModel.refreshUsage() }
+            onOpenProfile?()
         } label: {
-            HangsCard(padding: .init(top: 12, leading: 16, bottom: 12, trailing: 16)) {
-                HStack(spacing: 6) {
-                    Image(systemName: "bolt.slash")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(Theme.Hangs.Colors.muted)
-                        .accessibilityHidden(true)
-                    Text("Couldn't load your plan")
-                        .font(.hangsBody(13, weight: .semibold))
-                        .foregroundColor(Theme.Hangs.Colors.ink)
-                    Spacer()
-                    HStack(spacing: Theme.Hangs.Spacing.xxs) {
-                        Text("Retry")
-                            .font(.hangsBody(13, weight: .semibold))
-                        Image(systemName: "arrow.clockwise")
-                            .font(.system(size: 11, weight: .semibold))
-                            .accessibilityHidden(true)
-                    }
-                    .foregroundColor(Theme.Hangs.Colors.pink)
-                }
-            }
+            Label("Profile", systemImage: "person")
+                .labelStyle(.iconOnly)
         }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("home.freePlanRetryButton")
+        .accessibilityIdentifier("home.profile")
+    }
+
+    private var settingsButton: some View {
+        Button {
+            onOpenSettings?()
+        } label: {
+            Label("Settings", systemImage: "gearshape")
+                .labelStyle(.iconOnly)
+        }
+        .accessibilityIdentifier("home.settings")
     }
 
     /// Fraction of the free quota still available (drives the track fill).
@@ -248,129 +268,16 @@ struct HomeView: View {
         guard let reset = usage.resetDate else { return nil }
         let seconds = reset.timeIntervalSince(now)
         guard seconds > 3600 else {
-            return String(localized: "resets soon", comment: "Home quota card: free questions reset in under an hour")
+            return String(localized: "resets soon", bundle: .interface, locale: .interface, comment: "Home quota card: free questions reset in under an hour")
         }
         if seconds >= 86400 {
             let days = Int((seconds / 86400).rounded(.up))
             return days == 1
-                ? String(localized: "resets in 1 day", comment: "Home quota card: one day until the free-question reset")
-                : String(localized: "resets in \(days) days", comment: "Home quota card: days until the free-question reset")
+                ? String(localized: "resets in 1 day", bundle: .interface, locale: .interface, comment: "Home quota card: one day until the free-question reset")
+                : String(localized: "resets in \(days) days", bundle: .interface, locale: .interface, comment: "Home quota card: days until the free-question reset")
         }
         let hours = Int((seconds / 3600).rounded(.up))
-        return String(localized: "resets in \(hours) hours", comment: "Home quota card: hours until the free-question reset")
-    }
-
-    // MARK: - Config card
-
-    private var configCard: some View {
-        HangsCard {
-            VStack(spacing: 0) {
-                languageRow
-                HangsDivider()
-                difficultyRow
-                HangsDivider()
-                categoriesRow
-                // #96 P3: the "Image questions" toggle is hidden until image
-                // content ships (founder, 2026-07-12). Wiring stays; only the UI
-                // is gated behind a Config flag, so re-enabling is a one-line flip.
-                if Config.imageQuestionsToggleVisible {
-                    HangsDivider()
-                    imageQuestionsRow
-                }
-            }
-        }
-    }
-
-    // #82 item 4 (decision 7): every picker marks the active choice with a
-    // checkmark; categories are multi-select (toggle membership, "All
-    // Categories" clears the selection).
-
-    private var languageRow: some View {
-        Menu {
-            ForEach(Language.selectableLanguages) { language in
-                Button {
-                    viewModel.settings.language = language.id
-                } label: {
-                    if viewModel.settings.language == language.id {
-                        Label(language.nativeName, systemImage: "checkmark")
-                    } else {
-                        Text(language.nativeName)
-                    }
-                }
-                .accessibilityIdentifier("home.language.\(language.id)")
-            }
-        } label: {
-            HangsConfigRowLabel(
-                // #130: same scope wording as Settings — this picks the quiz
-                // content language, not the interface language.
-                label: "Quiz language",
-                value: Language.selectable(viewModel.settings.language).nativeName
-            )
-        }
-        .accessibilityIdentifier("home-language-menu")
-    }
-
-    private var difficultyRow: some View {
-        Menu {
-            ForEach(Config.difficultyOptions, id: \.0) { id, display in
-                Button {
-                    viewModel.settings.difficulty = id
-                } label: {
-                    if viewModel.settings.difficulty == id {
-                        Label(display, systemImage: "checkmark")
-                    } else {
-                        Text(display)
-                    }
-                }
-                .accessibilityIdentifier("home.difficulty.\(id)")
-            }
-        } label: {
-            HangsConfigRowLabel(
-                label: "Difficulty",
-                value: viewModel.settings.difficultyDisplayName()
-            )
-        }
-        .accessibilityIdentifier("home-difficulty-menu")
-    }
-
-    private var categoriesRow: some View {
-        Menu {
-            ForEach(Config.categoryOptions, id: \.id) { option in
-                Button {
-                    toggleCategory(option.id)
-                } label: {
-                    if isCategorySelected(option.id) {
-                        Label(option.display, systemImage: "checkmark")
-                    } else {
-                        Text(option.display)
-                    }
-                }
-                .accessibilityIdentifier("home.category.\(option.id ?? "all")")
-            }
-        } label: {
-            HangsConfigRowLabel(
-                label: "Categories",
-                value: viewModel.settings.categoryDisplayName()
-            )
-        }
-        .accessibilityIdentifier("home-categories-menu")
-    }
-
-    private func isCategorySelected(_ id: String?) -> Bool {
-        guard let id else { return viewModel.settings.categories.isEmpty }
-        return viewModel.settings.categories.contains(id)
-    }
-
-    private func toggleCategory(_ id: String?) {
-        guard let id else {
-            viewModel.settings.categories = []
-            return
-        }
-        if let index = viewModel.settings.categories.firstIndex(of: id) {
-            viewModel.settings.categories.remove(at: index)
-        } else {
-            viewModel.settings.categories.append(id)
-        }
+        return String(localized: "resets in \(hours) hours", bundle: .interface, locale: .interface, comment: "Home quota card: hours until the free-question reset")
     }
 
     // #68: image questions are fun but unsuitable while driving — user-selectable
@@ -382,26 +289,12 @@ struct HomeView: View {
         )
         .accessibilityIdentifier("home-image-questions-toggle")
     }
-
-    // MARK: - Nav chip visual (used inside NavigationLink label)
-
-    private func navChipVisual(icon: String) -> some View {
-        Image(systemName: icon)
-            .font(.system(size: 16, weight: .semibold))
-            .foregroundColor(Theme.Hangs.Colors.ink)
-            .frame(width: 36, height: 36)
-            .background(
-                RoundedRectangle(cornerRadius: Theme.Hangs.Radius.navSquare)
-                    .fill(Theme.Hangs.Colors.bgCard)
-            )
-            .hangsShadow(Theme.Hangs.Shadow.navChip)
-    }
 }
 
 #if DEBUG
     #Preview {
         NavigationStack {
-            HomeView(viewModel: QuizViewModel.preview, packOrderService: MockPackOrderService())
+            HomeView(viewModel: QuizViewModel.preview, myPacks: MyPacksViewModel(service: MockPackOrderService()))
         }
     }
 #endif

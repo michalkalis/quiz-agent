@@ -21,8 +21,8 @@ import os
 
 /// Parks async calls until something resolves them. Lock-based: the
 /// cancellation handler runs outside the main actor.
-nonisolated final class ParkedCalls<Value: Sendable>: Sendable {
-    nonisolated private enum Slot {
+final nonisolated class ParkedCalls<Value: Sendable>: Sendable {
+    private nonisolated enum Slot {
         case registered
         case resolved(Result<Value, Error>)
         case parked(CheckedContinuation<Value, Error>)
@@ -173,7 +173,9 @@ final class SequenceNetwork: NetworkServiceProtocol {
         self.config = config
     }
 
-    static func transcript(of request: Request) -> String { "answer \(request.id)" }
+    /// Not "answer …": after the app said "Answer." a leading "answer" is the
+    /// app's own echo and is stripped (#243.4).
+    static func transcript(of request: Request) -> String { "reply \(request.id)" }
 
     func hasPending(voice: Bool) -> Bool {
         requests.contains { $0.isVoice == voice && parked.isOpen($0.id) }
@@ -270,7 +272,7 @@ final class SequenceNetwork: NetworkServiceProtocol {
 
     private var requestKeys: [Int: String] = [:]
 
-    func submitVoiceAnswer(sessionId: String, audioData _: Data, fileName _: String, questionId: String?) async throws -> QuizResponse {
+    func submitVoiceAnswer(sessionId: String, audioData _: Data, fileName _: String, questionId: String?, rejectedTranscripts _: [String], readBack _: Bool) async throws -> QuizResponse {
         try await send(sessionId: sessionId, isVoice: true, questionId: questionId, input: nil)
     }
 
@@ -278,11 +280,11 @@ final class SequenceNetwork: NetworkServiceProtocol {
         try await send(sessionId: sessionId, isVoice: false, questionId: questionId, input: input)
     }
 
-    func createSession(maxQuestions _: Int, difficulty _: String, language _: String, categories _: [String], userId _: String?, includeImages _: Bool, packId _: String?) async throws -> QuizSession {
+    func createSession(maxQuestions _: Int, difficulty _: String, language _: String, categories _: [String], userId _: String?, includeImages _: Bool, skipLocalQuestions _: Bool, packId _: String?, ageBand _: String?) async throws -> QuizSession {
         SequenceQuiz.session(finished: false, config)
     }
 
-    func questionAvailability(requestedCount: Int, difficulty _: String, language _: String, categories _: [String], includeImages _: Bool, excludedQuestionIds _: [String]) async throws -> QuestionAvailability {
+    func questionAvailability(requestedCount: Int, difficulty _: String, language _: String, categories _: [String], includeImages _: Bool, skipLocalQuestions _: Bool, excludedQuestionIds _: [String]) async throws -> QuestionAvailability {
         QuestionAvailability(available: requestedCount, requested: requestedCount, sufficient: true)
     }
 
@@ -308,19 +310,28 @@ final class SequenceNetwork: NetworkServiceProtocol {
         return Data(urlString.utf8)
     }
 
-    func synthesizeSpeech(text: String) async throws -> Data {
+    func synthesizeSpeech(text: String, language _: String?) async throws -> Data {
         calls += 1
         return Data("tts:\(text)".utf8)
     }
+
     func submitFeedback(message _: String, metadataJSON _: String?, appVersion _: String?, screenshotPNG _: Data?, audioWAV _: Data?, logsText _: String?) async throws {}
     func endSession(sessionId _: String) async throws {}
     func extendSession(sessionId _: String, minutes _: Int) async throws {}
     func rateQuestion(sessionId _: String, rating _: Int) async throws {}
     func flagQuestion(sessionId _: String, reason _: String?) async throws {}
-    func fetchElevenLabsToken() async throws -> String { "harness-token" }
+    func transcribeDictation(audioWAV _: Data, language _: String) async throws -> String { "" }
     func syncEntitlements() async throws {}
 
     func postAnalyticsEvents(_: AnalyticsBatch) async throws {}
+
+    func fetchDailyChallenge(date _: String, language _: String) async throws -> DailyChallengeState {
+        throw NetworkError.invalidResponse // the harness never plays the daily challenge
+    }
+
+    func startDailyChallenge(date _: String, language _: String) async throws -> DailyStartResult {
+        throw NetworkError.invalidResponse
+    }
 
     func getUsage() async throws -> UsageInfo {
         UsageInfo(
@@ -404,13 +415,8 @@ final class SequenceAudio: AudioServiceProtocol {
         nextId += 1
         let id = nextId
         parked.register(id)
-        let clock = clock
         let length = clip == .question && questionClipsEndOnCue ? .seconds(3600) : Self.length(of: clip)
-        let timer = Task { [weak self] in
-            guard (try? await clock.sleep(for: length)) != nil else { return }
-            self?.finish(id)
-        }
-        playing = (id, clip, questionId, timer)
+        playing = (id, clip, questionId, endTimer(id, after: length))
         defer { activity += 1 }
         do {
             return try await parked.park(id)
@@ -418,6 +424,7 @@ final class SequenceAudio: AudioServiceProtocol {
             // Still "playing" = nobody stopped it: the awaiting task was cancelled.
             if let current = playing, current.id == id {
                 playing = nil
+                heldRemaining = nil
                 current.timer.cancel()
                 onCutShort(current.clip, .callerCancelled, current.questionId)
             }
@@ -425,9 +432,42 @@ final class SequenceAudio: AudioServiceProtocol {
         }
     }
 
+    /// The clip ends when the test clock has run `length` — unless a pause
+    /// holds it first (#200).
+    private func endTimer(_ id: Int, after length: Duration) -> Task<Void, Never> {
+        let clock = clock
+        playingEndsAt = clock.now.advanced(by: length)
+        return Task { [weak self] in
+            guard (try? await clock.sleep(for: length)) != nil else { return }
+            self?.finish(id)
+        }
+    }
+
+    /// #200: what a clip held by a pause still had to play.
+    private var heldRemaining: Duration?
+    private var playingEndsAt: AnyClock<Duration>.Instant?
+
+    /// Like the real service: the clip stops where it is and its caller keeps
+    /// waiting; `resumePlayback()` plays the rest.
+    func pausePlayback() -> Bool {
+        guard let current = playing, heldRemaining == nil else { return false }
+        current.timer.cancel()
+        heldRemaining = max(.zero, clock.now.duration(to: playingEndsAt ?? clock.now))
+        return true
+    }
+
+    func resumePlayback() -> Bool {
+        guard let remaining = heldRemaining else { return false }
+        heldRemaining = nil
+        guard let current = playing else { return false }
+        playing = (current.id, current.clip, current.questionId, endTimer(current.id, after: remaining))
+        return true
+    }
+
     private func finish(_ id: Int) {
         guard let current = playing, current.id == id else { return }
         playing = nil
+        heldRemaining = nil
         if let questionId = current.questionId { completedQuestionClips.append(questionId) }
         parked.resolve(id, .success(4))
     }
@@ -436,6 +476,7 @@ final class SequenceAudio: AudioServiceProtocol {
         guard let current = playing else { return }
         activity += 1
         playing = nil
+        heldRemaining = nil
         current.timer.cancel()
         parked.resolve(current.id, .failure(CancellationError()))
         onCutShort(current.clip, cut, current.questionId)
@@ -478,7 +519,9 @@ final class SequenceAudio: AudioServiceProtocol {
     }
 
     func setupAudioSession(mode _: AudioMode) throws {}
-    func setupQuietListeningSession() throws {}
+    func setupQuietListeningSession() async throws {}
+    func setupPlaybackOnlySession() throws {}
+    func ensureRecordingSession() throws {}
     func restoreSessionAfterVoiceProcessing() {}
     func deactivateSession() {}
     func switchAudioMode(_: AudioMode) async throws {}

@@ -57,8 +57,7 @@ private func makeStartingVM() -> (QuizViewModel, MockAudioService, MockSilenceDe
         networkService: network,
         audioService: audio,
         persistenceStore: MockPersistenceStore(),
-        silenceDetectionService: silence,
-        sttService: nil
+        silenceDetectionService: silence
     )
     return (vm, audio, silence)
 }
@@ -73,9 +72,10 @@ struct QuizAudioSessionStabilityTests {
 
         // Home is listening for "start" when the quiz begins — exactly the state
         // the founder's first question started from.
-        vm.quizState = .idle
+        vm.quizState = .finished
+        vm.quizEndCommandsArmed = true
         await vm.voiceCommandCoordinator.syncCommandListenerWindow()
-        #expect(silence.isListening, "precondition: the Home command listener is live")
+        #expect(silence.isListening, "precondition: the set-end command listener is live")
 
         audio.onSetupAudioSession = { recorder.listenerLiveAtSessionSetup = silence.isListening }
         audio.onPlaybackStarted = {
@@ -99,7 +99,6 @@ struct QuizAudioSessionStabilityTests {
         #expect(audio.playOpusCallCount == 1, "the first question is read exactly once")
 
         vm.quizTimersController.cancelThinkingTime()
-        vm.quizTimersController.cancelAnswerTimer()
     }
 
     @Test("the audio session is configured once and never touched again during the quiz")
@@ -109,7 +108,6 @@ struct QuizAudioSessionStabilityTests {
         await vm.startNewQuiz() // question read
         #expect(audio.setupAudioSessionCallCount == 1)
         vm.quizTimersController.cancelThinkingTime()
-        vm.quizTimersController.cancelAnswerTimer()
 
         // Listening for commands on the question screen.
         await vm.voiceCommandCoordinator.syncCommandListenerWindow()

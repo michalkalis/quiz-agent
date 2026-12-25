@@ -1,64 +1,40 @@
 # texts
-trubbo.
-tvůj plán
-18
-z 30 otázek zdarma
-resets in 13 days
-Vylepši
-kvíz
-English
-Slovenčina
-Čeština
-Jazyk kvízu
-English
-Jazyk kvízu
-English
+setup-voice
+Hlasem
+Poslouchá povely
+setup-timed
+Na čas
+Bez odpočtu
+Kategorie
+All Categories
+Kategorie
+All Categories
+Obtížnost
 Easy
 Medium
 Hard
 Random
 Obtížnost
-Medium
 Obtížnost
+Easy
 Medium
-All Categories
-Science & Nature
-History
-Geography & World
-Movies & Music
-Sports
-Food & Everyday Life
-Entertainment
-Kategorie
-All Categories
-Kategorie
-All Categories
+Hard
+Random
+Obtížnost
+Hlasitost
+Všechna nastavení kvízu
+Profil
+trubbo
+Nastavení
 Start
 # identifiers
-home.moreSettings
-home.freePlanUpgradeButton
-home.freePlanCard
-home.planLabel
-home.planPrimary
-home.planCaption
-home.freePlanReset
-home.freePlanUpgrade
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
+home.tile.voice
+home.tile.timed
 home-categories-menu
-home.category.all
-home.category.science-nature
-home.category.history
-home.category.geography-world
-home.category.movies-music
-home.category.sports
-home.category.food-everyday
-home.category.entertainment
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
+home.profile
+home.settings
 home.startQuiz

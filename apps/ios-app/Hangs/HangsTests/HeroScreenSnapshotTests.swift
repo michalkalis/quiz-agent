@@ -48,13 +48,45 @@ nonisolated enum SnapshotBaseline {
 
     static var runtimeMatches: Bool {
         let v = ProcessInfo.processInfo.operatingSystemVersion
-        return "\(v.majorVersion).\(v.minorVersion)" == iosVersion
+        return iosVersion == "\(v.majorVersion).\(v.minorVersion)"
     }
 }
 
 nonisolated enum HeroLanguage: String, CaseIterable {
-    case en, sk, cs
+    case en, sk, cs, uk
     var locale: Locale { Locale(identifier: rawValue) }
+
+    /// #231: the content face follows the interface language (Manrope for
+    /// Ukrainian, `Theme.Hangs.Fonts`), which `\.locale` alone cannot reach.
+    /// sk/cs/en keep the process default, so their baselines stay untouched.
+    /// The interface language is process-wide and a pixel test holds it across
+    /// awaits, so one window is open at a time across both snapshot suites: in
+    /// a parallel run sk would otherwise render in Manrope or uk in Rethink
+    /// Sans. Close it with `leaveInterfaceFace()` once the snapshots are taken.
+    @MainActor
+    func enterInterfaceFace() async {
+        while FaceWindow.isOpen {
+            await withCheckedContinuation { FaceWindow.waiters.append($0) }
+        }
+        FaceWindow.isOpen = true
+        // "en" for sk/cs/en, never nil: nil is the host simulator's language, and a
+        // run on a Slovak simulator would build every code-made string in Slovak
+        // (#264.3). The baselines were recorded in English, so English it stays.
+        InterfaceLanguage.set(self == .uk ? rawValue : "en")
+    }
+
+    @MainActor
+    static func leaveInterfaceFace() {
+        InterfaceLanguage.set(nil)
+        FaceWindow.isOpen = false
+        if !FaceWindow.waiters.isEmpty { FaceWindow.waiters.removeFirst().resume() }
+    }
+}
+
+@MainActor
+private enum FaceWindow {
+    static var isOpen = false
+    static var waiters: [CheckedContinuation<Void, Never>] = []
 }
 
 // MARK: - Screens
@@ -74,6 +106,8 @@ enum HeroScreen: String, CaseIterable {
     /// #188 G9: a wrong answer long enough that the meta row must wrap rather
     /// than cut the driver's answer to "…" at large text.
     case resultMissed
+    /// #248.2: a skip, a muted headline over the revealed answer, no "Your answer".
+    case resultSkipped
 
     func make() async -> AnyView {
         switch self {
@@ -83,7 +117,7 @@ enum HeroScreen: String, CaseIterable {
             let vm = QuizViewModel(
                 networkService: network,
                 audioService: MockAudioService(),
-                persistenceStore: MockPersistenceStore(),
+                persistenceStore: MockPersistenceStore.stillHome(),
                 silenceDetectionService: MockSilenceDetectionService(),
                 clock: AnyClock(TestClock())
             )
@@ -93,7 +127,10 @@ enum HeroScreen: String, CaseIterable {
         case .question:
             let vm = Self.quizViewModel()
             vm.quizState = .askingQuestion
-            return AnyView(QuestionView(viewModel: vm, debugSurfaces: false))
+            // #208: the frozen screen is the question being READ, which the bar
+            // now only claims while a read really plays.
+            vm.isPlayingQuestionTTS = true
+            return AnyView(QuestionView(viewModel: vm, showsProvenance: false))
 
         case .questionMCQ:
             let vm = Self.quizViewModel()
@@ -101,7 +138,7 @@ enum HeroScreen: String, CaseIterable {
             vm.quizState = .askingQuestion
             vm.settings.thinkingTime = 30
             vm.thinkingTimeCountdown = 27
-            return AnyView(QuestionView(viewModel: vm, debugSurfaces: false))
+            return AnyView(QuestionView(viewModel: vm, showsProvenance: false))
 
         case .resultMissed:
             let vm = Self.quizViewModel()
@@ -114,20 +151,30 @@ enum HeroScreen: String, CaseIterable {
             vm.quizState = .showingResult(question: Question.preview, evaluation: evaluation)
             return AnyView(ResultView(viewModel: vm, debugSurfaces: false))
 
-        case .result:
+        case .resultSkipped:
             let vm = Self.quizViewModel()
             let evaluation = Evaluation(
-                userAnswer: "Paris", result: .correct, points: 1.0,
+                userAnswer: "", result: .skipped, points: 0.0,
                 correctAnswer: "Paris", questionId: Question.preview.id,
                 explanation: Question.preview.explanation
             )
             vm.quizState = .showingResult(question: Question.preview, evaluation: evaluation)
             return AnyView(ResultView(viewModel: vm, debugSurfaces: false))
 
+        case .result:
+            let vm = Self.quizViewModel()
+            let evaluation = Evaluation(
+                userAnswer: "Paris", result: .correct, points: 1.0,
+                correctAnswer: "Paris", questionId: Question.previewFactChecked.id,
+                explanation: Question.previewFactChecked.explanation
+            )
+            vm.quizState = .showingResult(question: Question.previewFactChecked, evaluation: evaluation)
+            return AnyView(ResultView(viewModel: vm, debugSurfaces: false))
+
         case .paywall:
             let purchases = MockPurchaseService()
             purchases.stubbedOfferings = PurchasableOfferings(
-                monthly: PurchasableProduct(id: StoreProduct.monthlySubId, displayPrice: "€4.99", displayName: "Hangs Unlimited"),
+                monthly: PurchasableProduct(id: StoreProduct.monthlySubId, displayPrice: "€4.99", displayName: "Trubbo Plus"),
                 pack: PurchasableProduct(id: StoreProduct.packId, displayPrice: "€2.99", displayName: "100 Question Pack")
             )
             purchases.stubbedIsEntitled = false
@@ -182,7 +229,7 @@ enum HeroScreen: String, CaseIterable {
 @MainActor
 private func buildTextContract(of screen: HeroScreen, in language: HeroLanguage) async throws -> String {
     let view = await screen.make()
-    var lines: [String] = ["# texts"]
+    var lines = ["# texts"]
     try await ViewHosting.host(view, function: "\(screen.rawValue)-\(language.rawValue)") {
         let tree = try view.inspect()
         for text in tree.findAll(ViewType.Text.self) {
@@ -205,6 +252,9 @@ private func buildTextContract(of screen: HeroScreen, in language: HeroLanguage)
 struct HeroScreenSnapshotTests {
     @Test("text contract", arguments: HeroScreen.allCases, HeroLanguage.allCases)
     func textContract(screen: HeroScreen, language: HeroLanguage) async throws {
+        // Code-made text speaks English whatever the simulator speaks (#264.3).
+        await HeroLanguage.en.enterInterfaceFace()
+        defer { HeroLanguage.leaveInterfaceFace() }
         let contract = try await buildTextContract(of: screen, in: language)
         assertSnapshot(of: contract, as: .lines, named: "\(screen.rawValue)-\(language.rawValue)")
     }
@@ -215,15 +265,18 @@ struct HeroScreenSnapshotTests {
         arguments: HeroScreen.allCases, HeroLanguage.allCases
     )
     func pixels(screen: HeroScreen, language: HeroLanguage) async {
+        await language.enterInterfaceFace()
+        defer { HeroLanguage.leaveInterfaceFace() }
         // Pinned, not inherited: the app ships dark-first and the CI simulator
         // boots in light mode with whatever text size the image left behind.
         let view = await screen.make()
+            .environment(\.hangsCardMotion, false)
             .environment(\.locale, language.locale)
             .environment(\.layoutDirection, .leftToRight)
             .environment(\.colorScheme, .dark)
             .preferredColorScheme(.dark)
         let strategy: Snapshotting<AnyView, UIImage> = .image(
-            precision: 0.99,
+            precision: 0.9995,
             perceptualPrecision: 0.98,
             layout: .fixed(width: SnapshotBaseline.width, height: SnapshotBaseline.height),
             traits: UITraitCollection(traitsFrom: [
@@ -241,6 +294,28 @@ struct HeroScreenSnapshotTests {
             of: AnyView(view.dynamicTypeSize(.accessibility2)),
             as: strategy,
             named: "\(screen.rawValue)-\(language.rawValue)-xl"
+        )
+        // #194 B: the redesign is light-first, so the default size is frozen in
+        // light too (the dark pair above stays; layout does not depend on it).
+        let light = await screen.make()
+            .environment(\.hangsCardMotion, false)
+            .environment(\.locale, language.locale)
+            .environment(\.layoutDirection, .leftToRight)
+            .environment(\.colorScheme, .light)
+            .preferredColorScheme(.light)
+        assertSnapshot(
+            of: AnyView(light.dynamicTypeSize(.large)),
+            as: .image(
+                precision: 0.9995,
+                perceptualPrecision: 0.98,
+                layout: .fixed(width: SnapshotBaseline.width, height: SnapshotBaseline.height),
+                traits: UITraitCollection(traitsFrom: [
+                    UITraitCollection(displayScale: 1),
+                    UITraitCollection(userInterfaceStyle: .light),
+                    UITraitCollection(preferredContentSizeCategory: .large),
+                ])
+            ),
+            named: "\(screen.rawValue)-\(language.rawValue)-light"
         )
     }
 }

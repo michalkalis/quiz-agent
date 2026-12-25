@@ -7,6 +7,7 @@ Importing this package side-effects registration of every model on
 ``Base.metadata``; ``alembic/env.py`` and the test fixture rely on that.
 """
 
+from .factcheck_spend import FactCheckSpend
 from .job import JOB_STATUSES, GenerationJob, append_step
 from .order import ORDER_STATUSES, GenerationOrder
 from .pack import QuestionPack
@@ -28,6 +29,7 @@ from .translation import (
 
 __all__ = [
     "EMBEDDING_DIM",
+    "FactCheckSpend",
     "GenerationJob",
     "GenerationOrder",
     "JOB_STATUSES",

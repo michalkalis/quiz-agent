@@ -32,6 +32,7 @@ import sys
 import uuid
 from pathlib import Path
 from typing import Any, AsyncIterator, Dict, Iterator, List
+from unittest.mock import AsyncMock
 
 import pytest
 import pytest_asyncio
@@ -438,6 +439,103 @@ async def test_failure_non_final_retry(
     await _cleanup(session, order_id)
 
 
+# ── #207: non-retryable failures ──────────────────────────────────────────────
+
+
+class _RaisingSourcer:
+    """FactSourcer double that raises a given provider error."""
+
+    def __init__(self, exc: Exception) -> None:
+        self._exc = exc
+
+    async def gather_facts(self, *_args: Any, **_kwargs: Any) -> None:
+        raise self._exc
+
+
+def _provider_error(cls: type, code: int) -> Exception:
+    import httpx
+
+    request = httpx.Request("POST", "https://openrouter.ai/api/v1/chat/completions")
+    return cls("provider said no", response=httpx.Response(code, request=request), body=None)
+
+
+@pytest.mark.asyncio
+async def test_non_retryable_failure_is_terminal_on_first_attempt(
+    session: AsyncSession,
+    worker_ctx: Dict[str, Any],
+    pipeline_http_mocks: respx.MockRouter,
+) -> None:
+    """#207 drill finding: a rejected key (401) on the FIRST attempt must end
+    the order failed + refund_eligible at once. Left 'in_progress', the sweep
+    re-drove it every ~20 min, a paid attempt each time, until the attempt
+    budget stopped it; a paying customer's order must not burn money on a
+    failure no retry can fix."""
+    import openai
+
+    from app.worker.sweep import sweep_stuck_orders
+    from app.worker.tasks import process_order
+
+    order_id, job_id = await _create_order_and_job(session, target_count=3)
+    worker_ctx["job_try"] = 1  # far from the end of the ARQ sequence / budget
+    worker_ctx["fact_sourcer"] = _RaisingSourcer(
+        _provider_error(openai.AuthenticationError, 401)
+    )
+
+    with pytest.raises(openai.AuthenticationError):
+        await process_order(worker_ctx, str(order_id))
+
+    session.expire_all()
+    order = await session.get(GenerationOrder, order_id)
+    assert order.status == "failed"
+    # The refund alert (worker watch) and the admin attention endpoint key on this.
+    assert order.refund_eligible is True
+    job = await session.get(GenerationJob, job_id)
+    assert job.status == "failed"
+    assert job.retry_count == 1, "one attempt spent, not the whole budget"
+    assert job.error.startswith("non-retryable"), job.error
+
+    # And the sweep, even once the job looks long dead, never re-drives it.
+    await session.execute(
+        text("UPDATE generation_jobs SET updated_at = now() - interval '2 hours' WHERE id = :id"),
+        {"id": job_id},
+    )
+    await session.commit()
+    pool = AsyncMock()
+    await sweep_stuck_orders({"redis": pool, "session_factory": worker_ctx["session_factory"]})
+    pool.enqueue_job.assert_not_awaited()
+
+    await _cleanup(session, order_id)
+
+
+@pytest.mark.asyncio
+async def test_transient_provider_failure_still_retries(
+    session: AsyncSession,
+    worker_ctx: Dict[str, Any],
+    pipeline_http_mocks: respx.MockRouter,
+) -> None:
+    """The other half of #207: a provider 5xx / rate limit can pass, so the
+    order must stay recoverable (in_progress, not refunded) exactly as before."""
+    import openai
+
+    from app.worker.tasks import process_order
+
+    order_id, job_id = await _create_order_and_job(session, target_count=3)
+    worker_ctx["job_try"] = 1
+    worker_ctx["fact_sourcer"] = _RaisingSourcer(
+        _provider_error(openai.RateLimitError, 429)
+    )
+
+    with pytest.raises(openai.RateLimitError):
+        await process_order(worker_ctx, str(order_id))
+
+    session.expire_all()
+    order = await session.get(GenerationOrder, order_id)
+    assert order.status == "in_progress"
+    assert order.refund_eligible is False
+
+    await _cleanup(session, order_id)
+
+
 # ── Cancellation (ARQ job_timeout / worker shutdown) ──────────────────────────
 
 
@@ -683,6 +781,249 @@ async def test_attempt_past_the_ceiling_is_refused_before_spending(
 
 
 @pytest.mark.asyncio
+async def test_ceiling_refusal_fails_the_partly_filled_pack(
+    session: AsyncSession,
+    worker_ctx: Dict[str, Any],
+    pipeline_http_mocks: respx.MockRouter,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """#240 (audit round 2): an ARQ retry refused at the budget gate ends the
+    order, so the pack a player may already be playing (#182) must stop saying
+    'generating' — otherwise the live backend waits on it forever."""
+    import sentry_sdk
+
+    monkeypatch.setattr(sentry_sdk, "capture_message", lambda *a, **kw: None)
+    order_id, job_id = await _create_order_and_job(session, target_count=3)
+    order = await session.get(GenerationOrder, order_id)
+    pack = QuestionPack(
+        order_id=order_id,
+        prompt=order.prompt,
+        language=order.language,
+        target_count=order.target_count,
+        actual_count=1,
+        generation_status="generating",
+    )
+    session.add(pack)
+    await session.flush()
+    order.pack_id = pack.id
+    pack_id = pack.id
+    await session.execute(
+        text("UPDATE generation_jobs SET cumulative_cost_cents = :c WHERE id = :id"),
+        {"c": order_budget.spend_ceiling_cents("pack_10"), "id": job_id},
+    )
+    await session.commit()
+
+    from app.worker.tasks import process_order
+
+    await process_order(worker_ctx, str(order_id))
+
+    session.expire_all()
+    order = await session.get(GenerationOrder, order_id)
+    assert (order.status, order.refund_eligible) == ("failed", True)
+    assert (await session.get(QuestionPack, pack_id)).generation_status == "failed"
+
+    await _cleanup(session, order_id)
+
+
+async def _refund(engine: AsyncEngine, order_id: uuid.UUID) -> None:
+    """What an App Store REFUND notification does to the order (revocation.py
+    `_revoke_grants`), committed from its own connection mid-run."""
+    async with engine.begin() as conn:
+        await conn.execute(
+            text("UPDATE generation_orders SET status = 'refunded' WHERE id = :id"),
+            {"id": order_id},
+        )
+
+
+@pytest.mark.asyncio
+async def test_refund_during_a_run_is_never_overwritten_by_delivery(
+    engine: AsyncEngine,
+    session: AsyncSession,
+    worker_ctx: Dict[str, Any],
+    pipeline_http_mocks: respx.MockRouter,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """#240 (audit round 2): Apple refunded the purchase while its pack was
+    still generating. A refunded purchase buys nothing, forever — the run that
+    finishes afterwards must not turn the order back into a delivered pack
+    (playable in My packs, and a #225 reuse source)."""
+    from app.worker import tasks
+
+    order_id, _ = await _create_order_and_job(session, target_count=3)
+    real_run = tasks.PackGenerator.run
+
+    async def run_then_refund(self, order):  # type: ignore[no-untyped-def]
+        pack = await real_run(self, order)
+        await _refund(engine, order_id)
+        return pack
+
+    monkeypatch.setattr(tasks.PackGenerator, "run", run_then_refund)
+
+    await tasks.process_order(worker_ctx, str(order_id))
+
+    session.expire_all()
+    order = await session.get(GenerationOrder, order_id)
+    assert order.status == "refunded"
+    assert order.delivered_at is None
+
+    await _cleanup(session, order_id)
+
+
+class _RefundThenBoomSourcer:
+    """Sourcer double: the refund lands mid-run, then the attempt dies."""
+
+    def __init__(self, engine: AsyncEngine, order_id: uuid.UUID) -> None:
+        self._engine, self._order_id = engine, order_id
+
+    async def gather_facts(self, *_args: Any, **_kwargs: Any) -> None:
+        await _refund(self._engine, self._order_id)
+        raise RuntimeError("boom after the refund")
+
+
+@pytest.mark.asyncio
+async def test_refund_during_a_run_is_never_turned_into_a_refund_we_owe(
+    engine: AsyncEngine,
+    session: AsyncSession,
+    worker_ctx: Dict[str, Any],
+    pipeline_http_mocks: respx.MockRouter,
+) -> None:
+    """#240 (audit round 2): Apple already refunded this purchase. If the
+    attempt then fails for good, the order must stay 'refunded' and must not
+    be flagged refund_eligible — that flag tells the operator we owe a refund,
+    and paying it would refund the customer twice."""
+    order_id, _ = await _create_order_and_job(session, target_count=3)
+    worker_ctx["job_try"] = WorkerSettings.max_tries  # the final attempt
+    worker_ctx["fact_sourcer"] = _RefundThenBoomSourcer(engine, order_id)
+
+    from app.worker.tasks import process_order
+
+    with pytest.raises(RuntimeError):
+        await process_order(worker_ctx, str(order_id))
+
+    session.expire_all()
+    order = await session.get(GenerationOrder, order_id)
+    assert (order.status, order.refund_eligible) == ("refunded", False)
+
+    await _cleanup(session, order_id)
+
+
+@pytest.mark.asyncio
+async def test_retry_of_a_refunded_order_closes_its_pack(
+    session: AsyncSession,
+    worker_ctx: Dict[str, Any],
+    pipeline_http_mocks: respx.MockRouter,
+) -> None:
+    """#240: Apple refunded the order while an attempt was failing, so ARQ's
+    retry is skipped and nothing will add questions again. A player still in
+    the round they started before the refund must not wait on a pack that
+    says 'generating' forever; the order stays refunded, never refund-owed."""
+    order_id, _ = await _create_order_and_job(session, target_count=3)
+    order = await session.get(GenerationOrder, order_id)
+    pack = QuestionPack(
+        order_id=order_id,
+        prompt=order.prompt,
+        language=order.language,
+        target_count=order.target_count,
+        actual_count=1,
+        generation_status="generating",
+    )
+    session.add(pack)
+    await session.flush()
+    order.pack_id = pack.id
+    order.status = "refunded"
+    pack_id = pack.id
+    await session.commit()
+
+    from app.worker.tasks import process_order
+
+    await process_order(worker_ctx, str(order_id))
+
+    session.expire_all()
+    order = await session.get(GenerationOrder, order_id)
+    assert (order.status, order.refund_eligible) == ("refunded", False)
+    assert (await session.get(QuestionPack, pack_id)).generation_status == "failed"
+
+    await _cleanup(session, order_id)
+
+
+@pytest.mark.asyncio
+async def test_superseded_attempt_never_runs_a_second_pipeline(
+    session: AsyncSession,
+    worker_ctx: Dict[str, Any],
+    pipeline_http_mocks: respx.MockRouter,
+) -> None:
+    """#193: when a worker dies mid-run, the sweep re-enqueues the order under
+    a new attempt id — but arq still holds the old copy and re-runs it once its
+    in-progress marker expires (hours later on the session worker). That copy,
+    or any copy of an already-delivered order, must exit untouched: running it
+    generates and pays for the same purchase twice."""
+    from app.worker.tasks import process_order
+
+    stale_id, stale_job = await _create_order_and_job(session, target_count=3)
+    await session.execute(
+        text("UPDATE generation_jobs SET attempt_seq = 1 WHERE id = :id"), {"id": stale_job}
+    )
+    delivered_id, delivered_job = await _create_order_and_job(session, target_count=3)
+    await session.execute(
+        text("UPDATE generation_orders SET status = 'delivered' WHERE id = :id"),
+        {"id": delivered_id},
+    )
+    await session.commit()
+
+    await process_order({**worker_ctx, "job_id": f"process_order:{stale_id}:0"}, str(stale_id))
+    await process_order(
+        {**worker_ctx, "job_id": f"process_order:{delivered_id}:0"}, str(delivered_id)
+    )
+
+    session.expire_all()
+    for order_id, job_id, status in (
+        (stale_id, stale_job, "in_progress"),
+        (delivered_id, delivered_job, "delivered"),
+    ):
+        order = await session.get(GenerationOrder, order_id)
+        job = await session.get(GenerationJob, job_id)
+        assert order.status == status
+        assert job.step_log == [], "a superseded attempt must not run a single stage"
+        await _cleanup(session, order_id)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("closed_status", ["failed", "refunded"])
+async def test_copy_of_a_closed_order_never_runs_the_pipeline(
+    session: AsyncSession,
+    worker_ctx: Dict[str, Any],
+    pipeline_http_mocks: respx.MockRouter,
+    closed_status: str,
+) -> None:
+    """#193: a queue copy can outlive its order — create_order marks the order
+    failed + refund_eligible when the enqueue call raises, even if Redis took
+    the job; a refund can land while the order still waits in the queue. That
+    copy carries the CURRENT attempt id and its budget is untouched, so only
+    the order status can stop it: running it pays for a pack the customer is
+    being refunded for. (A real retry always moves the order to 'pending'
+    before enqueueing, so this never blocks one.)"""
+    from app.worker.tasks import process_order
+
+    order_id, job_id = await _create_order_and_job(session, target_count=3)
+    await session.execute(
+        text(
+            "UPDATE generation_orders SET status = :s, refund_eligible = true WHERE id = :id"
+        ),
+        {"s": closed_status, "id": order_id},
+    )
+    await session.commit()
+
+    await process_order({**worker_ctx, "job_id": f"process_order:{order_id}:0"}, str(order_id))
+
+    session.expire_all()
+    order = await session.get(GenerationOrder, order_id)
+    job = await session.get(GenerationJob, job_id)
+    assert order.status == closed_status
+    assert job.step_log == [], "a closed order must not run a single stage"
+    await _cleanup(session, order_id)
+
+
+@pytest.mark.asyncio
 async def test_heartbeat_keeps_job_fresh_during_long_stage(
     session: AsyncSession,
     worker_ctx: Dict[str, Any],
@@ -791,3 +1132,33 @@ def test_worker_stages_use_default_170_parameters(
     assert dedup._strictness.profiles == {}
     assert topup._strictness.profiles == {}
     assert topup._strictness.answer_cap is False
+
+
+def test_build_stages_routes_an_order_to_the_alt_generator(monkeypatch):
+    """Founder 2026-10-08 model mix: an order picked for the Fable share must
+    really generate on the alt generator — otherwise every pack silently runs
+    on Opus and the long-run Opus-vs-Fable comparison has no Fable data."""
+    from app.orchestrator.stages import GenerationStage
+    from app.worker.tasks import _build_stages as build_worker_stages
+    from quiz_shared.llm import factory as llm_factory
+
+    # Flat legacy stage list — the only shape this test can inspect by type.
+    monkeypatch.setenv("PACK_BATCH_SCHEDULE", "0")
+    main, alt = object(), object()
+    ctx = {
+        "generator": main,
+        "generator_alt": alt,
+        "fact_verifier": object(),
+        "scorer": object(),
+        "question_store": object(),
+        "fact_sourcer": object(),
+        "session_factory": object(),
+    }
+
+    def generator_of(stages):
+        return next(s for s in stages if isinstance(s, GenerationStage))._generator
+
+    monkeypatch.setattr(llm_factory, "pick_generation_model", lambda: llm_factory.GEN_ALT)
+    assert generator_of(build_worker_stages(ctx)) is alt
+    monkeypatch.setattr(llm_factory, "pick_generation_model", lambda: llm_factory.GEN)
+    assert generator_of(build_worker_stages(ctx)) is main

@@ -1,0 +1,155 @@
+{
+ "keep": [
+  "d81d7bd2-1d1a-4cae-8c16-7cd287d849b2",
+  "79217908-91f5-4e1e-b735-235fda919da1",
+  "9b544b4d-20f3-4d2f-ab5f-a8b141379daf",
+  "8b929463-9429-4fbd-a245-1e7ad240dbb0",
+  "3b256cfc-3c46-490d-aa0b-a56951299873",
+  "e3ed0c90-f9e3-423e-a7dc-2bb5c31954ec",
+  "ace1651a-623c-4b60-828c-fdf41e91a9fe",
+  "f0a7cf3f-5395-4fc1-92e6-025f2650c2dc",
+  "c4cd74c8-6f49-4391-9066-d1a426962a05",
+  "c03d22a0-8b79-4cc7-8fc2-c8a679b1c05c",
+  "5a236f2d-b898-4133-8ddb-fd7cf461c22b",
+  "56fa5486-1f14-4183-be2d-d6a5f25818cd",
+  "aeb80684-284d-4b2a-a967-0f2832761819",
+  "b51b6dde-792e-4bd6-bfc9-8a2c0ad8b906",
+  "4d41d651-100c-4392-945c-f5f56d086744",
+  "b0fa8171-5877-4eb4-8760-5262ccf110c4",
+  "2454222e-2a32-483d-aa8c-ade413937545",
+  "2a39cd74-79f1-42a5-8a00-e9d7f7d81b1c",
+  "2e930fc6-cc1c-489d-94f8-fc75442f23e7",
+  "077466ab-7e63-4230-96b4-d35d3147e49d",
+  "db743afa-628a-4bf1-bdfe-c8d2016d1335",
+  "9ff43c1a-efdb-467a-9774-480b663b76e3",
+  "674c98b5-0e37-4ca2-a775-42ab33db1098",
+  "3ce62cbb-24d6-4a71-b667-cedb02824d2b",
+  "54e81c30-90bd-45cc-8178-1b9b31d0c2dc",
+  "aa1d21c5-7fef-4684-8d68-6051213c1e7c",
+  "2fb2f050-46a1-4b02-b54c-688d11faabca",
+  "1c57d007-5690-4032-9030-bc55bcbc62b0",
+  "7eb321da-580c-4601-9bcd-f1f8c0830639",
+  "bba070b9-fe33-4d87-b074-aab6a6919ae2",
+  "18aa5d97-7389-44a8-a71d-b7b1a21d206f",
+  "1c886b58-9882-4fee-bdc5-822ba00737f3",
+  "c1f4825a-c1dd-47a2-95f5-e64179a5ddfb",
+  "853b7bcc-076b-4286-8f09-f2825884445d",
+  "f37ae0fb-44c8-45ee-b45b-e701ec86f9ab",
+  "41ec0c0a-bfbf-467b-b300-bdae784654de",
+  "ab025e07-dea7-4b5e-bdac-6886b8f61a71",
+  "369cdd40-c56e-4fe5-991d-0f2ef4ef1b67"
+ ],
+ "drop": [
+  {
+   "id": "b5f16ce2-1e43-4121-ad1e-633129cac1bd",
+   "why": "dup_set",
+   "note": "same Dodona oak fact as aeb80684, which has the shorter answer",
+   "pass": 1
+  },
+  {
+   "id": "9afb8897-02a7-4358-bdd7-9df8bd83bc9d",
+   "why": "dup_live",
+   "note": "LIVE history row already states the Olympic winner's olive wreath",
+   "pass": 1
+  },
+  {
+   "id": "cee82449-6986-4829-b52c-962aec242b00",
+   "why": "dup_set",
+   "note": "kept row already covers Niké, the goddess of victory, and the Nike brand",
+   "pass": 1
+  },
+  {
+   "id": "20c6486a-23bf-46e3-8070-4e36de9f7afb",
+   "why": "dup_set",
+   "note": "kept row already covers Laocoön's warning about the Greeks bearing gifts",
+   "pass": 1
+  },
+  {
+   "id": "6f1772c9-c901-476c-95f9-d059f7ca7e39",
+   "why": "dup_set",
+   "note": "kept row already covers Echo only being able to repeat others' words",
+   "pass": 1
+  },
+  {
+   "id": "a3cacec0-afff-4957-a7bc-c4681a6f923b",
+   "why": "dup_set",
+   "note": "same helium/Helios fact as 674c98b5, which is the more surprising question",
+   "pass": 1
+  },
+  {
+   "id": "7af5600a-2a7a-4c75-8508-368500b29a24",
+   "why": "dup_set",
+   "note": "kept row already has Atlas holding up the sky, plus the atlas vertebra",
+   "pass": 1
+  },
+  {
+   "id": "ae1a2998-3e7c-44e5-b6b0-a7e47db1930c",
+   "why": "dup_set",
+   "note": "kept row already has Atlas and Heracles swapping the sky",
+   "pass": 1
+  },
+  {
+   "id": "94b51e56-c46b-43b1-a162-33446c9a7bb4",
+   "why": "dup_set",
+   "note": "kept row asks exactly what Niké was the goddess of",
+   "pass": 1
+  },
+  {
+   "id": "49a7d887-1d5a-4614-8b24-837d3fec7f8d",
+   "why": "tone",
+   "note": "Hermes' winged sandals are widely known; the caduceus question ab025e07 is the better Hermes row",
+   "pass": 1
+  },
+  {
+   "id": "b04bdbab-ee06-4f67-8516-d674399d3f55",
+   "why": "dup_set",
+   "note": "same question as the kept Athena-as-Mentor row",
+   "pass": 1
+  },
+  {
+   "id": "7b4c6fb7-55af-48c6-8af0-ca9ab886f9f7",
+   "why": "dup_set",
+   "note": "kept row already covers the owl on the Greek 1 euro coin",
+   "pass": 1
+  },
+  {
+   "id": "b2caf07b-c04f-4e18-8d69-9d97463c5b8b",
+   "why": "dup_set",
+   "note": "kept row already names the ship Argó; the accepted answer 'Argos' is also the dog's name",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "3b256cfc-3c46-490d-aa0b-a56951299873",
+   "field": "alternative_answers",
+   "new": [
+    "Moje krásná lady",
+    "My Fair Lady"
+   ],
+   "why": "Správná odpověď My Fair Lady je v pořádku. Alternativy „Má zlatá dáma“ a „My Fair Lady ze Zelňáku“ ani věta o Brně v vysvětlení nejsou ověřitelné, proto se odstraňují. Přidává se český název filmu „Moje krásná lady“."
+  },
+  {
+   "id": "3b256cfc-3c46-490d-aa0b-a56951299873",
+   "field": "explanation",
+   "new": "Profesor Higgins tu nevytesá sochu, ale „vypiluje“ prodavačku květin na dámu, stejně jako Pygmalion stvořil svou vysněnou ženu.",
+   "why": "Správná odpověď My Fair Lady je v pořádku. Alternativy „Má zlatá dáma“ a „My Fair Lady ze Zelňáku“ ani věta o Brně v vysvětlení nejsou ověřitelné, proto se odstraňují. Přidává se český název filmu „Moje krásná lady“."
+  },
+  {
+   "id": "853b7bcc-076b-4286-8f09-f2825884445d",
+   "field": "explanation",
+   "new": "Princezna se jmenovala Európé a býka, na kterém přeplula moře, si podle mýtu Zeus umístil na oblohu jako souhvězdí Býka.",
+   "why": "Fact correct, but the usual Czech form of the princess's name is Európé, not Európa."
+  },
+  {
+   "id": "853b7bcc-076b-4286-8f09-f2825884445d",
+   "field": "alternative_answers",
+   "new": [
+    "Európa",
+    "Európé",
+    "Evropy"
+   ],
+   "why": "Fact correct, but the usual Czech form of the princess's name is Európé, not Európa."
+  }
+ ]
+}

@@ -12,21 +12,28 @@ Triggers the `ios-release.yml` GitHub Actions workflow which:
 1. Runs on `xcode-27` (GitHub Xcode 27 image) with Xcode 27.0
 2. Uses fastlane `match` (read-only) to import the distribution cert from `carquiz-certs` repo into an isolated keychain
 3. Runs `fastlane ios beta` (staging) or `fastlane ios release` (production) — archives, exports IPA, uploads to TestFlight
-4. Auto-increments build number based on latest TestFlight build
+4. Auto-increments the build number past the latest TestFlight build of BOTH apps (one counter, so `ios/<version>-b<build>` tags stay unique)
 5. Uploads IPA + dSYM as workflow artifacts (14-day retention) for Sentry symbolication
 
-**Bundle ID:** `com.missinghue.hangs` · **App name in TestFlight:** `hangs`
+## Two apps (#234 — Trubbo Beta)
 
-## Two environments, one TestFlight app (#101 env separation)
+| Build | App in ASC / TestFlight | Bundle ID | Home-screen name |
+|---|---|---|---|
+| TestFlight build (`store` off, the default) | **Trubbo Beta** | `com.missinghue.hangs.beta` | Trubbo Beta (orange BETA band on the icon) |
+| App Store variant (`-f store=true`) | **Trubbo** | `com.missinghue.hangs` | Trubbo |
+
+Both can sit on one phone. The live app's TestFlight holds only App Store builds, for the check before submission. The beta's groups (Founder, family+friends) get every build automatically. Fastlane derives bundle id, match profile and export map from `APP_STORE_VARIANT`; a beta build refuses to start while `Config.revenueCatPublicSDKKeyBeta` is the placeholder. Catalog/price changes go to both apps (`docs/setup/release-flow.md`).
+
+## Two environments (#101 env separation, staging deprecated)
 
 | `environment` input | Lane | Scheme/config | APIs | Home-screen name |
 |---|---|---|---|---|
-| `staging` | `beta` | `Hangs-Staging` / `Release-Staging` | `*-staging.fly.dev` | **Trubbo Beta** |
-| `production` (default) | `release` | `Hangs-Prod` / `Release-Prod` | prod `*.fly.dev` | **Trubbo** |
+| `staging` | `beta` | `Hangs-Staging` / `Release-Staging` | `*-staging.fly.dev` | live bundle id, never built |
+| `production` (default) | `release` | `Hangs-Prod` / `Release-Prod` | prod | see the two apps above |
 
-Both upload to the SAME TestFlight app (same bundle id) — only one can be installed at a time; the tester picks the build in TestFlight (Previous Builds) and the home-screen label says which one is on the device. Default to **production** — founder decision 2026-07-30 (staging deprecated until App Store launch; its backend is frozen at the 2026-07-31 deploy and its corpus is stale, so a staging build reproduces long-fixed bugs — see #174). Build staging ONLY when the founder explicitly asks for it (e.g. to test the sandbox money path).
+Default to **production** — founder decision 2026-07-30 (staging deprecated until App Store launch; its backend is frozen at the 2026-07-31 deploy and its corpus is stale, so a staging build reproduces long-fixed bugs — see #174). Don't propose staging builds (founder 2026-10-08).
 
-⚠️ **Purchases:** TestFlight ALWAYS uses the StoreKit sandbox. Sandbox purchases route to the staging backend and are dropped by the prod gate — so the **money path is only testable on the staging build**. A production TF build validates the prod app surface (questions, voice, auth), not payments; attempting a purchase there will look odd by design (RC sandbox entitlement, no backend grant).
+**Purchases:** TestFlight always uses the StoreKit sandbox, and prod honours sandbox purchases (`RC_ALLOWED_ENVIRONMENT` = `PRODUCTION,SANDBOX`, `apps/quiz-agent/app/config.py`), so the money path is tested on the production build.
 
 ## Prerequisites (one-time, already done)
 
@@ -43,7 +50,7 @@ git status
 git log origin/main..HEAD --oneline   # must be empty
 ```
 
-If there are unpushed commits, ask the user before pushing (per `feedback_commit_autonomy` memory: push needs explicit confirmation).
+`main` changes only through merged PRs (`.claude/rules/shared.md`); local commits that aren't on `origin/main` are not in the build — land them through a PR first.
 
 ### 2. Pre-flight — verify prod backend is healthy
 
@@ -63,38 +70,54 @@ Stop and tell the user **before triggering the workflow** if any of these are tr
 - admin-health `total_approved == 0` (CRITICAL: No questions in database)
 - admin-health `runway_days < 7` (warn — questions will run out soon)
 
-Common fix for empty DB: `CHROMA_PATH` Fly secret out of sync with `fly.toml` mount destination — chroma initializes on the ephemeral filesystem and gets wiped on every deploy. Verify with `fly logs -a quiz-agent-api --no-tail | grep "QuestionStore initialized"` and compare the path to the `[mounts]` destination in `apps/quiz-agent/fly.toml`. See memory `project_prod_chroma_mount.md`.
+Questions live in Postgres + pgvector; an empty count means the question store, not the app — check the server logs (`ssh trubbo-prod`, then `docker compose logs --since 30m quiz-agent` in `~/trubbo/repo/infra/hetzner`; `fly logs` shows only the forwarder) for the store's startup errors before triggering.
 
-### 3. Trigger the workflow
+### 3. Pick the check level (founder, 2026-12-18)
+
+The workflow checks the commit before it builds; the founder's main complaint is waiting for a build, so do not over-check. Every change already passed the whole check on its pull request. The check runs on our own Mac (`mba`).
+
+| Build | Check | Flag | Wait before the build starts |
+|---|---|---|---|
+| TestFlight, small change (a fix, a text, one screen; typical for a build asked from the phone) | quick: unit tests only | `-f quick_check=true` | about 10–20 min |
+| TestFlight, larger changes (a new feature, several merged changes, anything touching audio, purchases or the quiz flow) | whole | none | about 1 h |
+| App Store (`-f store=true`) | whole, always; all green | none (the workflow ignores `quick_check` and `skip_checks`) | about 1 h |
+
+The founder may say which level they want; otherwise decide yourself by the table and say in the reply which one ran. A bad TestFlight build can be replaced by the next one; an App Store build cannot.
+
+**The Mac must stay on while the check runs.** Check the runner first:
 
 ```bash
-# Production build (DEFAULT — prod APIs; money path NOT testable here — see warning above):
-gh workflow run ios-release.yml --ref main -f environment=production -f notes="<short release notes>"
-
-# Staging build (ONLY on explicit founder request — sandbox purchases land in staging):
-gh workflow run ios-release.yml --ref main -f environment=staging -f notes="<short release notes>"
+gh api repos/michalkalis/quiz-agent/actions/runners -q '.runners[] | [.name, .status, .busy] | @tsv'
 ```
 
-For staging builds, run the §2 health checks against the staging hosts instead (`https://quiz-agent-api-staging.fly.dev/...`); note staging machines auto-stop, so the first request may take a few seconds to wake them.
+- `online`: go on. For a whole check, tell the founder in the reply that the Mac has to stay on for about an hour; if they said they are about to turn it off, use the offline route.
+- `offline`, or the Mac is going off: `gh variable set IOS_CHECK_ON_GITHUB --body true`, trigger with `-f quick_check=true` (GitHub's runners are slow and unreliable; an App Store build still gets the whole check there), and `gh variable delete IOS_CHECK_ON_GITHUB` when the Mac is back. While the variable is set every pull request check runs on GitHub too.
 
-Notes are optional. Keep them short — they show up in workflow run metadata, not in TestFlight itself.
+### 4. Trigger the workflow
 
-### 4. Watch the run
+```bash
+# Production build (prod APIs, sandbox purchases included):
+gh workflow run ios-release.yml --ref main -f environment=production -f notes="<short release notes>"
+```
+
+Add `-f quick_check=true` for the quick level (step 3). Notes are optional. Keep them short — they show up in workflow run metadata, not in TestFlight itself.
+
+### 5. Watch the run
 
 ```bash
 # Get the run ID of the most recent release
 gh run list --workflow=ios-release.yml --limit 1 --json databaseId,status,conclusion,headBranch
 
-# Stream logs live (blocks until done, ~10–15 min)
+# Stream logs live (blocks until done; the job can run up to its 45-min timeout)
 gh run watch <run-id>
 
 # Or poll status without blocking
 gh run view <run-id> --json status,conclusion,jobs
 ```
 
-**Typical timing:** ~10–15 min for build + upload. TestFlight then needs another ~5–10 min before the build is installable (Apple-side processing).
+**Timing:** build + upload can take up to the job's 45-minute timeout (`ios-release.yml`). TestFlight then needs another ~5–10 min before the build is installable (Apple-side processing).
 
-### 5. Handle failures
+### 6. Handle failures
 
 If the run fails, get the logs:
 
@@ -122,10 +145,10 @@ If a build ever shows **"Missing Compliance"** (e.g. the Info.plist key got lost
 
 ```bash
 cd apps/ios-app/Hangs
-PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH" bundle exec fastlane ios set_compliance
+PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH" bundle exec fastlane ios set_compliance bundle_id:com.missinghue.hangs.beta   # or com.missinghue.hangs
 ```
 
-This uses Spaceship ConnectAPI to PATCH `usesNonExemptEncryption=false` on the latest build. It's idempotent — no-op if already declared.
+This uses Spaceship ConnectAPI to PATCH `usesNonExemptEncryption=false` on the latest build of that app. It's idempotent — no-op if already declared.
 
 **Before running it, confirm the declaration is still accurate:** no custom crypto algorithms were added since last review (grep for `CommonCrypto`, `CryptoKit`, third-party crypto libs). If any custom encryption exists, the correct answer may be `true`, which requires a US government export compliance classification — stop and ask the user.
 

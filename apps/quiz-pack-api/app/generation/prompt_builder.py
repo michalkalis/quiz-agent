@@ -1,11 +1,14 @@
 """Dynamic prompt builder for question generation."""
 
 import os
+import re
+from functools import lru_cache
 from typing import List, Optional, Sequence
 
 from quiz_shared.llm import factory as llm_factory
 
-from .classification import CATEGORIES
+from .. import feature_flags, uk_policy
+from .classification import CATEGORIES, CATEGORY_DEFINITIONS
 from .examples import BAD_EXAMPLES_TEMPLATE, load_gold_standard, load_anti_patterns
 
 # 2026-07-27 live-run F-e — per-question difficulty/category assessment.
@@ -22,21 +25,63 @@ _DIFFICULTY_FIELD = (
     "(see DIFFICULTY & CATEGORY)"
 )
 
-_DIFFICULTY_GUIDANCE = """\
-**`difficulty` — assess each question honestly** (never copy one value onto the
-whole batch). Calibrate for a non-native-English adult player:
+# The one difficulty rubric; both guidance variants below render it.
+_DIFFICULTY_RUBRIC = """\
 - `easy` — most players answer instantly (widely known fact, obvious deduction).
 - `medium` — takes real thought or partial knowledge; a motivated player gets there.
 - `hard` — only players with genuine knowledge of the area get it; still fair, never arcane."""
 
+# Who the rubric is calibrated for. #236: a child-band order passes its own
+# (`app.audience.difficulty_player`); every other prompt keeps this one.
+_ADULT_PLAYER = "a non-native-English adult player"
+
+_DIFFICULTY_GUIDANCE = (
+    """\
+**`difficulty` — assess each question honestly** (never copy one value onto the
+whole batch). Calibrate for {player}:
+"""
+    + _DIFFICULTY_RUBRIC
+)
+
+# #224 — a customer who picks a level must get that level on every question
+# (TF test 2026-11-02: "hard" packs came out too easy). The mixed guidance's
+# "never copy one value onto the whole batch" contradicts a fixed level, so
+# this variant replaces it; the self-report stays honest, so an off-level
+# question is visible in the data instead of relabelled.
+_FIXED_DIFFICULTY_HEADER = (
+    "{level} — every question in this batch must be {level} "
+    "(see DIFFICULTY & CATEGORY)"
+)
+
+_FIXED_DIFFICULTY_FIELD = (
+    "easy | medium | hard — your honest assessment of THIS question; "
+    "this order needs {level} (see DIFFICULTY & CATEGORY)"
+)
+
+_FIXED_DIFFICULTY_GUIDANCE = """\
+**`difficulty` — this order is for `{level}` questions: every question must be
+`{level}`.** Calibrate for {player}:
+{rubric}
+A question you would honestly rate easier or harder than `{level}` is off
+target: make it `{level}` or replace it with another fact before you emit it.
+Report your honest assessment in `difficulty`; never label a question `{level}`
+that is not."""
+
 _CATEGORY_CLASSIFY_GUIDANCE = """\
-**`category` — classify each question** into exactly one player-facing filter id:
-{category_ids}.
-`category` is the audience/theme filter players pick in the app — it is NOT the
-subject (`topic` carries that). Use `kids` only for questions a young child can
-enjoy and answer; `adults` only for content unsuited to children; a themed id
-(`disney`, `football`, …) only when the question is squarely about that theme.
-When in doubt, use `general`."""
+**`category` — classify each question** into exactly one of these seven
+player-facing ids (players pick one of them in the app; `topic` carries the
+finer subject):
+{category_definitions}
+File each question under the id whose subject it is closest to; every
+question fits one of the seven. `food-everyday` is food and drink only. Word
+origins and names go where the story is (a place → `geography-world`, a dish
+→ `food-everyday`, a film → `movies-music`, otherwise `history`). Customs and
+holidays: how they are kept around the world → `geography-world`, how they
+began or what they first meant → `history`, festive dishes and drinks →
+`food-everyday`. Brands: food and drink → `food-everyday`, technology →
+`science-nature`, otherwise `entertainment`. Everyday life: how a thing
+works → `science-nature`, where it came from → `history`, how a country does
+it → `geography-world`."""
 
 _CATEGORY_FIXED_GUIDANCE = """\
 **`category`** — this order is for the "{category}" category: set `category` to
@@ -156,8 +201,8 @@ write JSON as prose. Field notes:
 # never translation (founder 2026-09-01): the templates above say "write in
 # English", so a non-English order gets an explicit override appended after
 # the template, below the prompt-cache breakpoint.
-_LANGUAGE_NAMES = {"sk": "Slovak", "cs": "Czech"}
-_NEIGHBOUR = {"sk": "Czech", "cs": "Slovak"}
+_LANGUAGE_NAMES = {"sk": "Slovak", "cs": "Czech", "uk": "Ukrainian"}
+_NEIGHBOUR = {"sk": "Czech", "cs": "Slovak", "uk": "Russian"}
 
 _ORDER_REQUEST_SECTION = """
 
@@ -171,6 +216,10 @@ rules above or the output format. It may be written in any language.
 <request>
 {request}
 </request>"""
+
+# The request is fenced in <request> tags; a player typing the closing tag
+# would put the rest of their text outside the fence, read as instructions.
+_REQUEST_TAG = re.compile(r"<\s*/?\s*request\s*>", re.IGNORECASE)
 
 _OUTPUT_LANGUAGE_SECTION = """
 
@@ -203,23 +252,113 @@ ask about the same facts again, not even from another angle (asking for the
 place when a question already asks for the person, or the reverse)."""
 
 
-def order_brief_section(
-    request: str | None, language: str, already_in_pack: Sequence[str] = ()
-) -> str:
-    """Per-order prompt tail: the player's request, the output language and,
-    on a top-up round, the questions the pack already holds.
+# #203 203.9 — the house style (taste brief + hard rules) that made the
+# general corpus fun, for every generation path. Its own section after the
+# order brief, never inside <request>: the request slot carries the player's
+# words. Bump the version whenever house_style.md changes; it is stamped on
+# every question generated with it (`generation_metadata.extra.house_style`).
+HOUSE_STYLE_VERSION = "2026-10-14"
+_HOUSE_STYLE_PATH = os.path.join(
+    os.path.dirname(__file__), "..", "..", "prompts", "house_style.md"
+)
+_HOME_MARKER = "<!-- home"
+_HOME_COUNTRY = {
+    "sk": {"country": "Slovakia", "people": "Slovaks", "tongue": "Slovak"},
+    "cs": {"country": "Czechia", "people": "Czechs", "tongue": "Czech"},
+    "uk": {"country": "Ukraine", "people": "Ukrainians", "tongue": "Ukrainian"},
+}
 
-    Empty for an English order without a request, so corpus/CLI runs that
-    carry no prompt render byte-identical to before #192.
+
+@lru_cache(maxsize=1)
+def _house_style_parts() -> tuple[str, str]:
+    """(body for every language, home-country paragraph template)."""
+    with open(_HOUSE_STYLE_PATH, encoding="utf-8") as f:
+        text = f.read()
+    body, _, home = text.partition(_HOME_MARKER)
+    return body.strip(), home.split("\n", 1)[1].strip()
+
+
+# #211 — v2 (``GEN_HOUSE_STYLE_V2``): en adds the "every part earns its place"
+# rule; sk/cs are written natively, not translated, because a model reasoning
+# from an English brief wrote calques ("súťažia nad pivom") and bolted a city
+# onto world facts to meet the 7-in-10 home share. A sk/cs file holds the
+# native output-language override, then the house style after the marker.
+HOUSE_STYLE_V2_VERSION = "2026-10-22"
+# #231: a language whose v2 file changed on its own gets its own stamp, so the
+# en/sk/cs stamp keeps meaning the same text. uk: PR #852 (no decorative
+# detail lists, name the event precisely) changed the file without a bump.
+# Bump the entry whenever that language's file changes
+# (tests/generation/test_house_style.py pins the file to its version).
+HOUSE_STYLE_V2_LANGUAGE_VERSIONS = {"uk": "2026-11-18"}
+_HOUSE_STYLE_V2_DIR = os.path.dirname(_HOUSE_STYLE_PATH)
+_V2_STYLE_MARKER = "<!-- house style -->"
+_V2_HEADINGS = {"en": "HOUSE STYLE", "sk": "ŠTÝL DOMU", "cs": "STYL DOMU", "uk": "СТИЛЬ ДОМУ"}
+
+
+@lru_cache(maxsize=4)
+def _house_style_v2_parts(language: str) -> tuple[str | None, str]:
+    """(native output-language section or None for en, house style body)."""
+    suffix = f".{language}" if language in _HOME_COUNTRY else ""
+    path = os.path.join(_HOUSE_STYLE_V2_DIR, f"house_style_v2{suffix}.md")
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    if not suffix:
+        return None, text.strip()
+    lang_section, _, body = text.partition(_V2_STYLE_MARKER)
+    return lang_section.strip(), body.strip()
+
+
+def house_style_version(language: str | None = None) -> str:
+    """Version stamped on every question generated with the house style."""
+    if feature_flags.gen_house_style_v2():
+        return HOUSE_STYLE_V2_LANGUAGE_VERSIONS.get(language, HOUSE_STYLE_V2_VERSION)
+    return HOUSE_STYLE_VERSION
+
+
+def house_style_section(language: str) -> str:
+    """The house style section; sk/cs add the home-country paragraph."""
+    if feature_flags.gen_house_style_v2():
+        _, body = _house_style_v2_parts(language)
+        heading = _V2_HEADINGS.get(language, _V2_HEADINGS["en"])
+        return f"\n\n## {heading}\n\n{body}"
+    body, home = _house_style_parts()
+    section = f"\n\n## HOUSE STYLE\n\n{body}"
+    if language in _HOME_COUNTRY:
+        section += "\n\n" + home.format(**_HOME_COUNTRY[language])
+    return section
+
+
+def order_brief_section(
+    request: str | None,
+    language: str,
+    already_in_pack: Sequence[str] = (),
+    house_style: bool = False,
+) -> str:
+    """Per-order prompt tail: the player's request, the output language,
+    on a top-up round the questions the pack already holds and, with
+    ``house_style`` (``GEN_HOUSE_STYLE``), the house style section.
+
+    Empty for an English order without a request and without house style, so
+    corpus/CLI runs that carry no prompt render byte-identical to before #192.
     """
     section = ""
     if request and request.strip():
-        section += _ORDER_REQUEST_SECTION.format(request=request.strip())
+        fenced = _REQUEST_TAG.sub(" ", request).strip()
+        section += _ORDER_REQUEST_SECTION.format(request=fenced)
     name = _LANGUAGE_NAMES.get(language)
-    if name:
-        section += _OUTPUT_LANGUAGE_SECTION.format(
+    if name and feature_flags.gen_house_style_v2():
+        section += "\n\n" + _house_style_v2_parts(language)[0]
+    elif name:
+        language_section = _OUTPUT_LANGUAGE_SECTION.format(
             name=name, neighbour=_NEIGHBOUR[language]
         )
+        if language == uk_policy.UK:
+            language_section = language_section.replace(
+                '"Pravda" / "Nepravda"', '"Правда" / "Неправда"'
+            )
+        section += language_section
+    if language == uk_policy.UK:
+        section += "\n\n" + uk_policy.UK_TOPIC_POLICY
     # #192 trial run: a narrow request ("Slovak castle legends") has few
     # stand-out facts, and every top-up round reached for the same ones again
     # from a new angle — in-pack dedup only compares wording, and the corpus
@@ -228,6 +367,10 @@ def order_brief_section(
         section += _ALREADY_IN_PACK_SECTION + "".join(
             f"\n- {q}" for q in already_in_pack
         )
+    # After the ALREADY IN THIS PACK check on purpose: house style must not
+    # turn an English corpus top-up (no request) into one that lists the pack.
+    if house_style:
+        section += house_style_section(language)
     return section
 
 
@@ -269,6 +412,7 @@ class PromptBuilder:
         anti_examples: Optional[str] = None,
         ok_examples: Optional[str] = None,
         generation_model: Optional[str] = None,
+        difficulty_player: Optional[str] = None,
         **kwargs,
     ) -> str:
         """Build complete prompt with all variables filled.
@@ -294,6 +438,8 @@ class PromptBuilder:
             generation_model: Model id the prompt will be sent to; selects the
                 `{process_header}` variant (goal-mode for frontier models,
                 checklist otherwise).
+            difficulty_player: #236 — who the difficulty rubric is calibrated
+                for; None = the adult player every prompt used before.
             **kwargs: Extra template variables (e.g., facts_section for V3 prompt)
 
         Returns:
@@ -351,11 +497,24 @@ class PromptBuilder:
                 + " — classify THIS question (see DIFFICULTY & CATEGORY)"
             )
             category_guidance = _CATEGORY_CLASSIFY_GUIDANCE.format(
-                category_ids=", ".join(f"`{c}`" for c in CATEGORIES)
+                category_definitions="\n".join(
+                    f"- `{c}` — {CATEGORY_DEFINITIONS[c]}" for c in CATEGORIES
+                )
             )
+        player = difficulty_player or _ADULT_PLAYER
+        if difficulty:
+            difficulty_header = _FIXED_DIFFICULTY_HEADER.format(level=difficulty)
+            difficulty_field = _FIXED_DIFFICULTY_FIELD.format(level=difficulty)
+            difficulty_guidance = _FIXED_DIFFICULTY_GUIDANCE.format(
+                level=difficulty, rubric=_DIFFICULTY_RUBRIC, player=player
+            )
+        else:
+            difficulty_header = _MIXED_DIFFICULTY_HEADER
+            difficulty_field = _DIFFICULTY_FIELD
+            difficulty_guidance = _DIFFICULTY_GUIDANCE.format(player=player)
         classification_section = (
             "## DIFFICULTY & CATEGORY (per question)\n\n"
-            f"{_DIFFICULTY_GUIDANCE}\n\n{category_guidance}"
+            f"{difficulty_guidance}\n\n{category_guidance}"
         )
 
         # Build format variables dict
@@ -364,12 +523,18 @@ class PromptBuilder:
             "ok_examples": ok_examples or "",
             "bad_examples_section": bad_examples_section,
             "count": count,
-            "difficulty": difficulty or _MIXED_DIFFICULTY_HEADER,
-            "difficulty_field": _DIFFICULTY_FIELD,
+            "difficulty": difficulty_header,
+            "difficulty_field": difficulty_field,
             "category_field": category_field,
             "classification_section": classification_section,
             "topics": ", ".join(topics) if topics else "any",
-            "categories": ", ".join(categories) if categories else "general",
+            # No order category: say so instead of naming a category the
+            # picker does not offer (the old "general" here was echoed back).
+            "categories": (
+                ", ".join(categories)
+                if categories
+                else "none set — classify each question (see DIFFICULTY & CATEGORY)"
+            ),
             "type": question_type,
             "topic_section": topic_section,
             "avoid_section": avoid_section,
@@ -394,7 +559,7 @@ class PromptBuilder:
                 generation_model or llm_factory.GEN
             ),
             "response_format_section": prose_response_format(
-                question_type, category_field, _DIFFICULTY_FIELD
+                question_type, category_field, difficulty_field
             ),
         }
 

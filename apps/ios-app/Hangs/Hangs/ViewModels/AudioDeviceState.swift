@@ -37,9 +37,13 @@ final class AudioDeviceState: ObservableObject {
 
     // MARK: - Device State (computed over AudioService)
 
-    /// Available input devices from AudioService
+    /// What the microphone picker lists: the inputs iOS offers right now plus
+    /// the Bluetooth devices it only reports on the output route (#200).
     var availableInputDevices: [AudioDevice] {
-        audioService.availableInputDevices
+        AudioDevice.pickerList(
+            inputs: audioService.availableInputDevices,
+            bluetoothOutputs: audioService.bluetoothOutputDevices
+        )
     }
 
     /// Currently selected input device (nil = automatic)
@@ -52,7 +56,7 @@ final class AudioDeviceState: ObservableObject {
         if let device = audioService.currentInputDevice {
             return device.name
         }
-        return String(localized: "Automatic", comment: "Fallback name when no audio input device is selected (iOS picks the best mic)")
+        return String(localized: "Automatic", bundle: .interface, locale: .interface, comment: "Fallback name when no audio input device is selected (iOS picks the best mic)")
     }
 
     /// Current audio mode, derived from persisted settings
@@ -78,14 +82,25 @@ final class AudioDeviceState: ObservableObject {
     /// clear the flag or re-arm the listener under the newer read.
     var questionReadOutGeneration = 0
 
+    /// #200: the read-out (its generation) a quiz pause is holding, nil when
+    /// none. Keyed by generation so a hold the pause never released (answering
+    /// also ends a pause) can never silence a later read.
+    var heldQuestionReadOut: Int?
+
+    /// #263.8: the read-out diagnostic (`AudioDeviceState+Readout`); `nil`
+    /// records nothing. The façade sets it; off by default even when set.
+    var readoutRecorder: ReadoutRecorder?
+
     // MARK: - Injected façade closures (decision 4 — scoped reads/writes, never a vm ref)
 
     let settings: @MainActor () -> QuizSettings
+    /// #192: the running session — its language (a custom pack's own) picks
+    /// the command recognizer over the Settings language.
+    let currentSession: @MainActor () -> QuizSession?
     let setAudioMode: @MainActor (String) -> Void
     let setPreferredInputDeviceId: @MainActor (String?) -> Void
-    /// #173: the EFFECTIVE mute (in-quiz override over the persisted Settings
-    /// preference) — every playback guard in this child reads it, never
-    /// `settings().isMuted`, which is only what Settings persisted.
+    /// The quiz mute every playback guard in this child reads (#208: the
+    /// persisted preference both the header button and Settings write).
     let isMuted: @MainActor () -> Bool
     let setMuted: @MainActor (Bool) -> Void
     let isAskingQuestion: @MainActor () -> Bool
@@ -119,8 +134,22 @@ final class AudioDeviceState: ObservableObject {
     let onBargeIn: @MainActor () async -> Void
     let startCommandConsumer: @MainActor () -> Void
     let stopCommandConsumer: @MainActor () -> Void
-    let startThinkingTimeCountdown: @MainActor () -> Void
-    let startAnswerTimer: @MainActor () -> Void
+    /// `true` (#208): nothing read the question aloud — a silent reading pause first.
+    let startThinkingTimeCountdown: @MainActor (_ afterSilentRead: Bool) -> Void
+    /// #208.7 (VoiceCommandCoordinator+Reading): a question read is about to
+    /// play — `true` when the live listener stays up through it.
+    let beginQuestionRead: @MainActor () -> Bool
+    /// #208.7: the read is over; the kept listener judges speech again.
+    let endQuestionRead: @MainActor () -> Void
+    /// #208.7: the listener was kept up for the read in progress.
+    let isListenerKeptThroughRead: @MainActor () -> Bool
+    /// The think line plays right after this read and brings the listener up
+    /// after itself, so the read's tail leaves the mic down (founder, TF b92:
+    /// a long pause before "Think." came from arming the listener only to
+    /// tear it down again for the line).
+    let thinkLineFollowsRead: @MainActor () -> Bool
+    /// The question read failed twice: the driver heard nothing (analytics).
+    let questionReadFailed: @MainActor () -> Void
 
     // MARK: - Initialization
 
@@ -131,6 +160,7 @@ final class AudioDeviceState: ObservableObject {
         taskBag: TaskBag,
         attemptLedger: AttemptLedger,
         settings: @escaping @MainActor () -> QuizSettings,
+        currentSession: @escaping @MainActor () -> QuizSession?,
         setAudioMode: @escaping @MainActor (String) -> Void,
         setPreferredInputDeviceId: @escaping @MainActor (String?) -> Void,
         isMuted: @escaping @MainActor () -> Bool,
@@ -150,8 +180,12 @@ final class AudioDeviceState: ObservableObject {
         onBargeIn: @escaping @MainActor () async -> Void,
         startCommandConsumer: @escaping @MainActor () -> Void,
         stopCommandConsumer: @escaping @MainActor () -> Void,
-        startThinkingTimeCountdown: @escaping @MainActor () -> Void,
-        startAnswerTimer: @escaping @MainActor () -> Void
+        startThinkingTimeCountdown: @escaping @MainActor (_ afterSilentRead: Bool) -> Void,
+        beginQuestionRead: @escaping @MainActor () -> Bool = { false },
+        endQuestionRead: @escaping @MainActor () -> Void = {},
+        isListenerKeptThroughRead: @escaping @MainActor () -> Bool = { false },
+        thinkLineFollowsRead: @escaping @MainActor () -> Bool = { false },
+        questionReadFailed: @escaping @MainActor () -> Void = {}
     ) {
         self.audioService = audioService
         self.networkService = networkService
@@ -159,6 +193,7 @@ final class AudioDeviceState: ObservableObject {
         self.taskBag = taskBag
         self.attemptLedger = attemptLedger
         self.settings = settings
+        self.currentSession = currentSession
         self.setAudioMode = setAudioMode
         self.setPreferredInputDeviceId = setPreferredInputDeviceId
         self.isMuted = isMuted
@@ -179,7 +214,11 @@ final class AudioDeviceState: ObservableObject {
         self.startCommandConsumer = startCommandConsumer
         self.stopCommandConsumer = stopCommandConsumer
         self.startThinkingTimeCountdown = startThinkingTimeCountdown
-        self.startAnswerTimer = startAnswerTimer
+        self.beginQuestionRead = beginQuestionRead
+        self.endQuestionRead = endQuestionRead
+        self.isListenerKeptThroughRead = isListenerKeptThroughRead
+        self.thinkLineFollowsRead = thinkLineFollowsRead
+        self.questionReadFailed = questionReadFailed
     }
 
     /// T7 unified reset model: clears this child's own scoped device-UI state.
@@ -187,6 +226,7 @@ final class AudioDeviceState: ObservableObject {
     /// T7 (S6b) wires the per-child `reset()` calls.
     func reset() {
         showingMicrophonePicker = false
+        heldQuestionReadOut = nil
     }
 
     // MARK: - Silence Detection Choke Points
@@ -211,6 +251,11 @@ final class AudioDeviceState: ObservableObject {
         // master switch.
         guard mayCaptureAudio() else { return }
 
+        // #208.7: a listener kept up through the question read is never
+        // re-armed under it — re-minting the consumer streams would drop a
+        // command said in that instant.
+        if service.isListening, isListenerKeptThroughRead() { return }
+
         // #188 G7: while the user has not decided, no listener may be the first
         // to touch the mic (iOS would prompt implicitly, at a random moment).
         // The quiz start asks explicitly; the next window sync arms this.
@@ -220,7 +265,10 @@ final class AudioDeviceState: ObservableObject {
         // one window-start choke point — so a language change in Settings
         // lands on the next window, never mid-window. Suspends (asset
         // download on a first switch), so the capture gate is re-checked.
-        await service.setCommandEngine(.forQuizLanguage(settings().language))
+        // #192: a custom pack session runs in the pack's language.
+        await service.setCommandEngine(
+            .forQuizLanguage(currentSession()?.language ?? settings().language)
+        )
         guard mayCaptureAudio() else { return }
 
         // #185 track C: a fresh engine decides voice processing from the output
@@ -312,6 +360,15 @@ final class AudioDeviceState: ObservableObject {
         routeRestartedThisWindow = false
     }
 
+    /// #263.9: the command window closes for a prompt that runs straight into
+    /// the answer (no barge-in, no command consumer), but the engine stays up,
+    /// held by the caller, so the answer needs no engine start after the line.
+    func closeCommandWindowKeepingEngine() {
+        attemptLedger.record(.route, "listener.heldForPrompt")
+        taskBag.cancel(.bargeIn)
+        stopCommandConsumer()
+    }
+
     // MARK: - Audio Device Management
 
     /// Toggle audio mode between Call Mode and Media Mode
@@ -326,8 +383,11 @@ final class AudioDeviceState: ObservableObject {
                 setAudioMode(newMode.id)
 
                 Logger.audio.info("🔄 Switched to \(newMode.name, privacy: .public)")
+                // #200: which inputs iOS offers depends on the mode (a Bluetooth
+                // microphone only in call mode) and nothing else republishes them.
+                refreshAudioDevices()
             } catch {
-                setErrorMessage(String(localized: "Failed to switch audio mode: \(error.localizedDescription)", comment: "Inline error when switching audio output mode fails; placeholder is the underlying error"))
+                setErrorMessage(String(localized: "Failed to switch audio mode: \(error.localizedDescription)", bundle: .interface, locale: .interface, comment: "Inline error when switching audio output mode fails; placeholder is the underlying error"))
 
                 Logger.audio.error("❌ Error switching audio mode: \(error, privacy: .public)")
             }
@@ -341,7 +401,7 @@ final class AudioDeviceState: ObservableObject {
         // Try to restore saved preferred device
         if let savedId = settings().preferredInputDeviceId {
             // Check if saved device is still available
-            if let device = availableInputDevices.first(where: { $0.id == savedId }) {
+            if let device = audioService.availableInputDevices.first(where: { $0.id == savedId }) {
                 do {
                     try audioService.setPreferredInputDevice(device)
                     Logger.audio.info("🎤 Restored preferred input device: \(device.name, privacy: .public)")
@@ -353,6 +413,15 @@ final class AudioDeviceState: ObservableObject {
                 Logger.audio.info("🎤 Saved input device not available, using automatic")
             }
         }
+
+        republishDeviceLists()
+    }
+
+    /// #200: the device lists live in the audio service, which this object
+    /// cannot observe; a picker or Settings row already on screen re-reads them
+    /// on this signal (after a refresh, a mode toggle or a route change).
+    func republishDeviceLists() {
+        objectWillChange.send()
     }
 
     /// Set preferred input device
@@ -366,7 +435,7 @@ final class AudioDeviceState: ObservableObject {
 
             Logger.audio.info("🎤 Set preferred input device: \(device?.name ?? "Automatic", privacy: .public)")
         } catch {
-            setErrorMessage(String(localized: "Failed to set audio device: \(error.localizedDescription)", comment: "Inline error when selecting a preferred input device fails; placeholder is the underlying error"))
+            setErrorMessage(String(localized: "Failed to set audio device: \(error.localizedDescription)", bundle: .interface, locale: .interface, comment: "Inline error when selecting a preferred input device fails; placeholder is the underlying error"))
 
             Logger.audio.error("❌ Error setting preferred input device: \(error, privacy: .public)")
         }

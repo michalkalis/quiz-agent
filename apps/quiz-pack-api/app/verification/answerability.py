@@ -33,7 +33,16 @@ from app.translation_verification.normalize import covers_tokens
 logger = logging.getLogger(__name__)
 
 _ARTICLES = ("the ", "a ", "an ")
-_INFLECTED_LANGUAGES = frozenset({"sk", "cs"})
+_INFLECTED_LANGUAGES = frozenset({"sk", "cs", "uk"})
+# #228.3: the blind-attempt check model. Picked over deepseek-v4-flash on the
+# 2026-11-06 eval (docs/testing/runs/answerability-eval-2026-11-06): keeps
+# 52/53 good questions vs 44, drops more genuinely ambiguous ones, and the
+# founder's blind review agreed with it most. Scoped to this checker only —
+# the shared factory ANSWERABILITY role (regional, shape classifier) is
+# unchanged. ANSWERABILITY_MODEL still overrides.
+CHECK_MODEL = "google/gemini-4-argon"
+# Room for a reasoning model's thinking plus the short JSON verdict.
+_MAX_OUTPUT_TOKENS = 4096
 
 _PROMPT = """You are a strong quiz player. Answer the question below. You cannot look anything up — use reasoning, estimation, elimination and general knowledge. Commit to your single best answer, written in the language of the question.
 
@@ -52,7 +61,10 @@ class AnswerabilityResult:
 
 def _normalize(text: str) -> str:
     # #192: keep letters of any alphabet (Slovak/Czech pack answers).
-    text = re.sub(r"[^\w ]+|_", " ", text.lower()).strip()
+    # Apostrophes vanish rather than split: "April Fool's" = "April Fools".
+    # #231: also ʼ (U+02BC), the Ukrainian apostrophe: "мʼясо" = "м'ясо".
+    text = re.sub(r"['’ʼ]", "", text.lower())
+    text = re.sub(r"[^\w ]+|_", " ", text).strip()
     for article in _ARTICLES:
         if text.startswith(article):
             text = text[len(article):]
@@ -108,7 +120,7 @@ class AnswerabilityChecker:
         self._model = (
             model
             or feature_flags.answerability_model()
-            or llm_factory.ANSWERABILITY
+            or CHECK_MODEL
         )
         self._client = None
 
@@ -118,10 +130,20 @@ class AnswerabilityChecker:
             if self._client is None:
                 # chat_model routes bedrock: ids to Bedrock; the OpenAI path
                 # defaults to the generation timeout.
-                self._client = llm_factory.chat_model(self._model)
+                # Explicit output cap: OpenRouter reserves the model's full
+                # output limit against remaining credit per request, so 8
+                # parallel checks hit 402 on a low balance (2026-12-12) though
+                # the reply is a short JSON.
+                self._client = llm_factory.chat_model(
+                    self._model, max_tokens=_MAX_OUTPUT_TOKENS
+                )
             response = await self._client.ainvoke(prompt)
             return llm_factory.message_text(response)
         except Exception:  # noqa: BLE001 — checker call boundary (fail-safe)
+            # The question stays in the pack unchecked; say so in the log.
+            logger.warning(
+                "answerability check unavailable (%s)", self._model, exc_info=True
+            )
             return None
 
     @staticmethod
@@ -178,6 +200,16 @@ class AnswerabilityChecker:
         if audited_answer_shape(question) == "open":
             # Sentence answers can't be fuzzy-matched meaningfully; the
             # gave-up/issue signals above are the whole check for open shapes.
+            return AnswerabilityResult(passed=True, model_answer=model_answer)
+
+        if not question.possible_answers and feature_flags.casual_player_applies(
+            question.category
+        ):
+            # #201: a pre-cutoff blind model cannot know a fair post-cutoff
+            # fact, so a text miss here mostly drops fair questions and keeps
+            # giveaways; the casual-player check in ScoringStage judges these
+            # instead. MCQ keeps its mismatch drop (second-defensible-option
+            # guard).
             return AnswerabilityResult(passed=True, model_answer=model_answer)
 
         if question.possible_answers:

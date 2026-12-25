@@ -1,20 +1,17 @@
-Trubbo is a voice-first trivia quiz built for the road. Start a quiz, listen to the question, and answer out loud. No tapping, no reading, just talking.
+Trubbo reads each question aloud, you answer in your own words and hear right away whether you got it. No tapping or reading, so anyone nearby can play, for example friends at home, the kids or everyone in the car.
 
-WHY TRUBBO
-• Fully voice controlled: start, answer, skip and repeat with your voice
-• Questions are read aloud with natural speech
-• Answer in your own words. AI understands what you mean, not just exact matches
-• Plays in Slovak and English
-• Built for driving: audio-first flow, big controls, screen stays awake
+• Questions from everyday life, science, history, sports, film, food and more
+• Answer your own way, Trubbo understands what you mean
+• A short explanation and a source link after every answer
+• Every question is checked against sources before you play it
+• Your own pack on any topic, for example space for kids or 90s music. You can start playing almost right away
+• Play together, each on your own phone
+• A new quiz every day, the same one for everyone
+• Play in English, Slovak or Czech. You can also type your answers
 
-FREE TO PLAY
-You get a monthly allowance of free questions. The Unlimited subscription removes the limit, and one-time question packs never expire. Prices are shown in the app before any purchase.
+150 free questions every month, 30 of them answered by voice. Trubbo Plus gives you 1,000 questions a month, and a one-time pack of 100 questions never expires. The subscription renews automatically until you cancel it in your Apple Account settings.
 
-STAY SAFE
-Trubbo is designed for hands-free use. Never operate the screen while driving and always follow traffic laws.
+Playing in the car? Drive safe. Questions are created with the help of AI and checked against sources, but a mistake can still slip through now and then. You can export or delete your data anytime in Settings.
 
-GOOD TO KNOW
-Questions and answer evaluation are AI generated and may contain inaccuracies. You can export or delete your data anytime in Settings.
-
-Privacy Policy: https://quiz-agent-api.fly.dev/legal/privacy
-Terms of Use: https://quiz-agent-api.fly.dev/legal/terms
+Privacy Policy: https://trubbo.app/privacy
+Terms of Use: https://trubbo.app/terms

@@ -7,9 +7,10 @@
 //  Why these tests matter:
 //  - The view's `summary` property must derive from QuizCompleteSummary.from(...)
 //    rather than inline viewModel fields; a drift there would show stale values.
-//  - The breakdown card must show Accuracy (not the legacy "Avg points") and use
-//    successText (green) for Correct and .error (red) for Incorrect — matching NPlqf.
-//  - Structural: "Accuracy" row label must be present in the tree; "Avg points" must not.
+//  - The breakdown card shows Correct / Incorrect / Skipped (#200: the round's skipped
+//    questions were counted nowhere); neither "Accuracy" nor the legacy "Avg points".
+//  - Structural: the "Skipped" row label must be present in the tree; "Accuracy" and
+//    "Avg points" must not.
 //
 
 import Foundation
@@ -75,13 +76,13 @@ struct CompletionViewSummaryTests {
     }
 }
 
-// MARK: - Structural: Accuracy row in view tree
+// MARK: - Structural: breakdown rows in view tree
 
 @MainActor
 @Suite("CompletionView — breakdown card structure (NPlqf)")
 struct CompletionViewBreakdownTests {
-    @Test("'Accuracy' label renders in breakdown card")
-    func accuracyRowPresent() async throws {
+    @Test("'Skipped' label renders in the breakdown card, 'Accuracy' does not (#200)")
+    func skippedRowReplacesAccuracy() async throws {
         let vm: QuizViewModel = {
             let v = QuizViewModel(
                 networkService: MockNetworkService(),
@@ -96,13 +97,15 @@ struct CompletionViewBreakdownTests {
         let view = CompletionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) {
+            let breakdown = try tree.find(viewWithAccessibilityIdentifier: "completion.breakdown").text().string()
+            #expect(breakdown.contains("Skipped"))
+            #expect(throws: (any Error).self) {
                 try tree.find(text: "Accuracy")
             }
         }
     }
 
-    @Test("'Avg points' label does NOT render (replaced by Accuracy)")
+    @Test("'Avg points' label does NOT render (replaced by the breakdown)")
     func avgPointsRowAbsent() async throws {
         let vm: QuizViewModel = {
             let v = QuizViewModel(
@@ -125,6 +128,33 @@ struct CompletionViewBreakdownTests {
     }
 }
 
+// MARK: - Close button accessibility
+
+// Why this test matters: the icon-only close chip used to fall back to the SF Symbol
+// name, so VoiceOver read "xmark" instead of a localized "Close"/"Zavri".
+@MainActor
+@Suite("CompletionView — close button a11y label")
+struct CompletionViewCloseLabelTests {
+    @Test("close chip speaks 'Close', never the SF Symbol name")
+    func closeChipHasLocalizedLabel() async throws {
+        let vm = QuizViewModel(
+            networkService: MockNetworkService(),
+            audioService: MockAudioService(),
+            persistenceStore: MockPersistenceStore(),
+            silenceDetectionService: MockSilenceDetectionService()
+        )
+        vm.currentSession = Fixtures.session(score: 8, answered: 10)
+        vm.quizState = .finished
+        let view = CompletionView(viewModel: vm)
+        try await ViewHosting.host(view) {
+            let close = try view.inspect().find(viewWithAccessibilityIdentifier: "completion.close")
+            let label = try close.find(ViewType.Button.self).accessibilityLabel().string()
+            #expect(label == "Close")
+            #expect(label != "xmark")
+        }
+    }
+}
+
 // MARK: - Soft upsell (#94 third paywall touchpoint)
 
 // Why these tests matter: the upsell must fire only at the "almost out" moment
@@ -134,15 +164,17 @@ struct CompletionViewBreakdownTests {
 @MainActor
 @Suite("CompletionView — free-quota upsell (#94)")
 struct CompletionViewUpsellTests {
-    private func makeUsage(isPremium: Bool, remaining: Int?) -> UsageInfo {
+    // `isPremium` stays false for a subscriber: that is what the server sends
+    // (the legacy flag has no writer); Plus is carried by the status alone.
+    private func makeUsage(subscriber: Bool, remaining: Int?) -> UsageInfo {
         UsageInfo(
             userId: "test-user",
-            isPremium: isPremium,
+            isPremium: false,
             questionsUsed: 25,
-            questionsLimit: 30,
+            questionsLimit: subscriber ? 1000 : 30,
             remaining: remaining,
             resetsAt: "2099-01-01T08:00:00.000Z",
-            subscriptionStatus: isPremium ? "active" : "none",
+            subscriptionStatus: subscriber ? "active" : "none",
             creditBalance: 0
         )
     }
@@ -164,35 +196,35 @@ struct CompletionViewUpsellTests {
     @Test("Upsell shows for a free user at 5 or fewer remaining questions")
     func upsellVisibleAtThreshold() {
         for remaining in [5, 3, 0] {
-            let view = CompletionView(viewModel: makeViewModel(usage: makeUsage(isPremium: false, remaining: remaining)))
+            let view = CompletionView(viewModel: makeViewModel(usage: makeUsage(subscriber: false, remaining: remaining)))
             #expect(view.upsellRemaining == remaining, "remaining=\(remaining) must show the upsell")
         }
     }
 
-    @Test("Upsell hidden above the threshold, for premium, and without quota data")
+    @Test("Upsell hidden above the threshold, for Trubbo Plus (it would sell them their own plan), and without quota data")
     func upsellHiddenOutsideThreshold() {
-        #expect(CompletionView(viewModel: makeViewModel(usage: makeUsage(isPremium: false, remaining: 6))).upsellRemaining == nil)
-        #expect(CompletionView(viewModel: makeViewModel(usage: makeUsage(isPremium: true, remaining: 2))).upsellRemaining == nil)
-        #expect(CompletionView(viewModel: makeViewModel(usage: makeUsage(isPremium: false, remaining: nil))).upsellRemaining == nil)
+        #expect(CompletionView(viewModel: makeViewModel(usage: makeUsage(subscriber: false, remaining: 6))).upsellRemaining == nil)
+        #expect(CompletionView(viewModel: makeViewModel(usage: makeUsage(subscriber: true, remaining: 2))).upsellRemaining == nil)
+        #expect(CompletionView(viewModel: makeViewModel(usage: makeUsage(subscriber: false, remaining: nil))).upsellRemaining == nil)
         #expect(CompletionView(viewModel: makeViewModel(usage: nil)).upsellRemaining == nil)
     }
 
-    @Test("Upsell card renders 'Go Unlimited' in the hosted tree")
+    @Test("Upsell card renders 'Get Trubbo Plus' in the hosted tree")
     func upsellCardRenders() async throws {
-        let view = CompletionView(viewModel: makeViewModel(usage: makeUsage(isPremium: false, remaining: 3)))
+        let view = CompletionView(viewModel: makeViewModel(usage: makeUsage(subscriber: false, remaining: 3)))
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "Go Unlimited") }
+            #expect(throws: Never.self) { try tree.find(text: "Get Trubbo Plus") }
             #expect(throws: Never.self) { try tree.find(text: "Running low on free questions") }
         }
     }
 
     @Test("Upsell card absent from the hosted tree when quota is healthy")
     func upsellCardAbsentWhenHealthy() async throws {
-        let view = CompletionView(viewModel: makeViewModel(usage: makeUsage(isPremium: false, remaining: 25)))
+        let view = CompletionView(viewModel: makeViewModel(usage: makeUsage(subscriber: false, remaining: 25)))
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: (any Error).self) { try tree.find(text: "Go Unlimited") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Get Trubbo Plus") }
         }
     }
 }
@@ -226,13 +258,91 @@ struct CompletionViewPlayAgainTests {
             let tree = try view.inspect()
             #expect(!vm.taskBag.contains(.quizStart))
 
-            try tree.find(viewWithAccessibilityIdentifier: "completion.playAgain").button().tap()
+            try tree.find(viewWithAccessibilityIdentifier: "completion.playAgain").find(ViewType.Button.self).tap()
             #expect(vm.taskBag.contains(.quizStart),
                     "an untracked Task { } here survives resetToHome()'s cancelAll and speaks TTS on Home")
 
             vm.resetToHome()
             #expect(!vm.taskBag.contains(.quizStart),
                     "Home must be able to stop the start Play Again just spawned")
+        }
+    }
+}
+
+// MARK: - #248.3 — the round end plays on and shares from the top bar
+
+// Why: the founder (TF 1.3 b92) wanted the next quiz, not "play again", at the
+// end of a round, and a quiet screen: Share as an icon where Apple puts it,
+// one filled action, Home under it. A friend's round keeps "Send to a friend"
+// as its main action (#232).
+@MainActor
+@Suite("CompletionView — Next quiz and top-bar share (#248.3)")
+struct CompletionViewRoundEndLayoutTests {
+    private func makeView(sharedQuiz: Bool, friendsRound: Bool = false) -> (CompletionView, QuizViewModel) {
+        let vm = QuizViewModel(
+            networkService: MockNetworkService(),
+            audioService: MockAudioService(),
+            persistenceStore: MockPersistenceStore(),
+            silenceDetectionService: MockSilenceDetectionService(),
+            sharedQuizEnabled: { sharedQuiz }
+        )
+        vm.currentSession = Fixtures.session(score: 7, answered: 10)
+        if friendsRound { vm.activeShare = SharedQuizPlay(token: "tok") }
+        vm.quizState = .finished
+        return (CompletionView(viewModel: vm), vm)
+    }
+
+    private func allTexts<V>(_ tree: InspectableView<V>) -> [String] {
+        tree.findAll(ViewType.Text.self).compactMap { try? $0.string() }
+    }
+
+    @Test("the primary action is Next quiz, not Play Again, and Home stays under it")
+    func nextQuizIsPrimary() async throws {
+        let (view, vm) = makeView(sharedQuiz: false)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            let texts = allTexts(tree)
+            #expect(texts.contains("Next quiz"))
+            #expect(!texts.contains("Play Again"))
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "completion.home") }
+            // Same action as before: a tracked new round (see the V15 suite).
+            try tree.find(viewWithAccessibilityIdentifier: "completion.playAgain").find(ViewType.Button.self).tap()
+            #expect(vm.taskBag.contains(.quizStart))
+            vm.taskBag.cancelAll()
+        }
+    }
+
+    @Test("share is a top-bar icon with a name, and the old send card is gone")
+    func shareIsTopBarIcon() async throws {
+        let (view, vm) = makeView(sharedQuiz: true)
+        vm.currentSession = Fixtures.makeQuizSession(id: "s_mine")
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            let share = try tree.find(viewWithAccessibilityIdentifier: "completion.sendToFriend")
+            let label = try share.find(ViewType.Button.self).accessibilityLabel().string()
+            #expect(label == "Send to a friend", "an icon-only control must be named")
+            #expect(!allTexts(tree).contains("Send to a friend"), "no card or button with the words, only the icon")
+        }
+    }
+
+    @Test("switch off: no share icon at all")
+    func noShareWhenSwitchOff() async throws {
+        let (view, _) = makeView(sharedQuiz: false)
+        try await ViewHosting.host(view) {
+            #expect(throws: (any Error).self) {
+                try view.inspect().find(viewWithAccessibilityIdentifier: "completion.sendToFriend")
+            }
+        }
+    }
+
+    @Test("a friend's round keeps Send to a friend as its main button, no Next quiz")
+    func friendsRoundKeepsSend() async throws {
+        let (view, _) = makeView(sharedQuiz: true, friendsRound: true)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            let texts = allTexts(tree)
+            #expect(texts.contains("Send to a friend"))
+            #expect(!texts.contains("Next quiz"))
         }
     }
 }

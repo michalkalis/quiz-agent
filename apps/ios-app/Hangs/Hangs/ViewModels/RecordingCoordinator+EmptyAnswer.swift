@@ -17,6 +17,26 @@
 //     auto-confirm: the question is skipped only by a tap or a spoken command.
 //     The sheet appears without being announced (1.2 was rejected).
 //
+//  #243.4 (founder 2026-11-24, decision 2; TF 2026-11-22/23 B1, B2): a window
+//  that heard nothing is a player still thinking, not a miss to retry. On the
+//  first silence the quiz goes back to thinking, without a word or a hint:
+//  "Think more." and a fresh window, the mic opens when it runs out. The spoken
+//  hint and the at-once retry stay for a player the app heard but did not
+//  understand. The sheet now says its choices ("Repeat the question, again, or
+//  next?") before it listens for them, and "repeat" leads back to the question.
+//
+//  #251 (founder 2026-11-30): "Think more." is gone. A silent window opens the
+//  sheet at once; its spoken offer already says how to go on.
+//
+//  #253.1 (founder 2026-11-29): the quick game has a hard deadline. A miss
+//  there is the end of its time: no "Think more.", no retry, no sheet; the
+//  question is skipped and counts as wrong (`timeOutQuickQuestion`).
+//
+//  #263.7 — beta feedback 2026-12-14 (founder): "give the player a chance to
+//  repeat when the answer was not captured". The quick game now gets the same
+//  one re-ask first, silence included; the think window is over by then, so
+//  only the fresh answer window runs. The second miss times the question out.
+//
 //  Moved out of +Capture with the funnel it replaces (#171 Track B, which sent
 //  every miss straight to an auto-confirming empty sheet).
 //
@@ -41,20 +61,19 @@ extension RecordingCoordinator {
     /// `prompt` is what the retry says; `allowAutoRetry: false` goes straight
     /// to the sheet (the background case: the driver was not there to hear a
     /// prompt, and the mic must not open by itself on the way back).
+    /// `heardSpeech` (#243.4): whether the player was heard at all; `nil` =
+    /// what the stopped recording's voice detector heard.
     func handleTranscriptionFailure(
         owner: AttemptID? = nil,
         prompt: SpokenPrompt = .didNotCatch,
-        allowAutoRetry: Bool = true
+        allowAutoRetry: Bool = true,
+        heardSpeech: Bool? = nil
     ) {
         let attempt = owner ?? attemptLedger.current
         guard attemptLedger.owns(attempt, "transcriptionFailure") else { return }
-        // #185 5.1: a new answer spoken ON the sheet that came back empty keeps
-        // the answer it was meant to replace — no retry prompt, no second miss.
-        if restoreAfterUnheardReplacement() { return }
 
-        // Diagnostics only: dead air and a spoken-but-lost answer end alike, and
-        // the TF loop's first question about a miss is which of the two it was.
-        let heardSpeech = speechDetectedDuringAutoRecord
+        // #243.4: dead air and a spoken-but-lost answer now end differently.
+        let heardSpeech = heardSpeech ?? stoppedRecordingHeardSpeech
         cancelAutoStopRecordingTimer()
         setIsAutoRecording(false)
         speechDetectedDuringAutoRecord = false
@@ -62,25 +81,65 @@ extension RecordingCoordinator {
         setErrorMessage(nil)
 
         let questionKey = attempt.questionId ?? ""
+        let quick = isQuickGame()
         // #189 M3: a paused quiz never reopens the mic by itself. Pausing
         // mid-recording submits what was said; when that comes back empty it
         // lands on Again / Skip (no countdown) — the automatic retry is the
         // driver's to take once they resume.
         let paused = isPaused()
         let retries = allowAutoRetry && !paused && emptyAnswerRetryQuestionKey != questionKey
+        // #243.4: only the generic line can mean silence; an MCQ line means the
+        // server heard an answer naming no option. #251 (founder 2026-11-30):
+        // silence no longer goes back to thinking ("Think more."); it opens the
+        // sheet at once, whose spoken offer says what to say next.
+        let silent = prompt == .didNotCatch && !heardSpeech
+        // #263.7 — beta feedback 2026-12-14 (founder): a quick game has no
+        // sheet, so its one re-ask covers silence too; only the second miss
+        // on the question times it out. A typed answer (`allowAutoRetry:
+        // false`) still times out at once, as in a silent quick game.
+        let autoRetries = retries && (quick || !silent)
+        let outcome: AnswerMissOutcome = autoRetries ? .retry : quick ? .timeout : .sheet
         SentryLog.info("no answer captured", category: .audio, attributes: [
             "heardSpeech": heardSpeech,
-            "outcome": retries ? "autoRetry" : "sheet",
+            "outcome": outcome.rawValue,
             "attempt": attempt.description,
             "paused": paused,
         ])
+        trackAnalytics(.answerRetry(
+            quick: quick,
+            code: silent ? .silence : prompt == .didNotCatch ? .notUnderstood : .mcqUnmatched,
+            heardSpeech: heardSpeech,
+            outcome: outcome
+        ))
 
-        if retries {
+        switch outcome {
+        case .retry:
             emptyAnswerRetryQuestionKey = questionKey
             retryAfterEmptyAnswer(prompt: prompt, owner: attempt)
-        } else {
+        case .timeout:
+            timeOutQuickQuestion(owner: attempt, heardSpeech: heardSpeech)
+        case .sheet:
             presentNoAnswerChoice()
         }
+    }
+
+    // MARK: - 0. Quick game: the time is up (#253.1)
+
+    /// Back to the question for a moment (the sheet's Skip takes the same
+    /// edge), then the skip that counts it wrong. Its own task: the skip ends
+    /// the recording state this was called from.
+    private func timeOutQuickQuestion(owner: AttemptID, heardSpeech: Bool) {
+        cancelAutoConfirm()
+        cancelThinkingTime()
+        setIsRerecording(false)
+        if quizState() != .askingQuestion {
+            guard transition(to: .askingQuestion) else { return }
+        }
+        attemptLedger.record(.prompt, "emptyAnswer.quickTimeout", heardSpeech ? "heard" : "silence")
+        taskBag.add(Task { [weak self] in
+            guard let self, attemptLedger.owns(owner, "emptyAnswer.quickTimeout") else { return }
+            await quickTimeOut()
+        }, key: .quickDeadline)
     }
 
     // MARK: - 1. Automatic retry
@@ -90,21 +149,23 @@ extension RecordingCoordinator {
     /// a stale question-TTS tail cannot arm a think/answer countdown on top.
     private func retryAfterEmptyAnswer(prompt: SpokenPrompt, owner: AttemptID) {
         cancelAutoConfirm()
-        cancelAnswerTimer()
         cancelThinkingTime()
         setIsRerecording(true)
 
         let speaks = !isMuted()
         if speaks {
             // App TTS: no live input under it (#119/#149) and the command
-            // window stays closed while it plays. The recording re-arms the mic.
-            stopSilenceDetectionListening()
+            // window stays closed while it plays. #263.9: the engine may run
+            // under it, held (nothing kept or transcribed); otherwise the
+            // recording re-arms the mic.
+            if !holdMicForPrompt() { stopSilenceDetectionListening() }
             isSpeakingRetryPrompt = true
             setPlayingAnswerReadBack(true)
         }
 
         guard transition(to: .askingQuestion) else {
             finishRetryPrompt()
+            releaseUnusedPromptHold()
             return
         }
         // After the transition: leaving the recording/processing pair resets the
@@ -114,19 +175,27 @@ extension RecordingCoordinator {
         attemptLedger.record(.prompt, "emptyAnswer.retry", prompt.rawValue)
 
         let text = prompt.text(language: promptLanguage)
+        if speaks { noteSpokenLine(text) }
         let task = Task { [weak self] in
             guard let self else { return }
-            if speaks { await self.speakRetryPrompt(text) }
+            if speaks {
+                await self.speakRetryPrompt(text)
+                self.notePromptEnded()
+            }
             self.finishRetryPrompt()
             guard !Task.isCancelled,
                   self.quizState() == .askingQuestion,
                   self.attemptLedger.owns(owner, "emptyAnswer.retry")
-            else { return }
+            else {
+                self.releaseUnusedPromptHold()
+                return
+            }
             // #189 M3: paused while the prompt played — the mic stays shut.
             // P9: drop the re-record latch too, or resuming finds this
             // question's own window (`startRecordingOrTimer`) blocked by it and
             // the question sits with no countdown and no mic.
             guard !self.isPaused() else {
+                self.releaseUnusedPromptHold()
                 self.setIsRerecording(false)
                 self.attemptLedger.record(.prompt, "emptyAnswer.retryHeldByPause")
                 return
@@ -144,8 +213,9 @@ extension RecordingCoordinator {
         do {
             // Bounded: the driver waits in silence with the mic closed until
             // this returns, so a slow TTS round trip skips the line, not the retry.
+            let language = currentSession()?.language ?? settings().language
             let audio = try await withUserFacingTimeout(seconds: 3, clock: clock) {
-                try await self.networkService.synthesizeSpeech(text: text)
+                try await self.networkService.synthesizeSpeech(text: text, language: language)
             }
             try Task.checkCancellation()
             _ = try await audioService.playOpusAudio(audio)
@@ -177,11 +247,12 @@ extension RecordingCoordinator {
         Task { [audioService] in await audioService.stopPlayback() }
     }
 
-    // MARK: - 2. The Again / Skip sheet
+    // MARK: - 2. The Repeat / Again / Skip sheet
 
     /// The second miss: the confirmation sheet with an empty field, Again and
     /// Skip — and no auto-confirm. Skip (or a spoken confirm) goes through
     /// `confirmAnswer()`, whose empty branch submits the backend's skip.
+    /// #243.4: also "Repeat question", and the sheet says its choices first.
     private func presentNoAnswerChoice() {
         // The sheet is a `.processing` screen; the upload paths are already
         // there and `.processing → .processing` is not a legal edge.
@@ -200,10 +271,67 @@ extension RecordingCoordinator {
         noAnswerCaptured = true
         confirmationOwner = sheetOwner
         showAnswerConfirmation = true
-        // #77 (77.5): "again" / "ok" work here like on any confirmation.
-        refreshCommandWindow()
+        offerNoAnswerChoices(owner: sheetOwner)
         verifyConfirmationInvariants(after: "noAnswerSheet")
-        Logger.stt.info("🎙️ Nothing captured again — Again/Skip sheet, no auto-confirm")
+        Logger.stt.info("🎙️ Nothing captured again — Repeat/Again/Skip sheet, no auto-confirm")
+    }
+
+    /// #243.4: "Repeat the question, again, or next?" in the app voice, and
+    /// only then the sheet's command window (founder: commands are listened
+    /// for after a line that names them). Silent with read-aloud off, in a
+    /// silent quiz or under a pause; the window then opens at once (a pause
+    /// keeps it shut until play). Shares the retry prompt's latch, so a tap
+    /// or a teardown stops it like that line.
+    private func offerNoAnswerChoices(owner: AttemptID) {
+        guard !isMuted(), !isSilentMode(), !isPaused() else {
+            refreshCommandWindow()
+            return
+        }
+        // Long the first times a player hears it, short after (counted here).
+        let offer = takeNoAnswerOffer()
+        guard let audio = offer.audio(language: promptLanguage) else {
+            refreshCommandWindow()
+            return
+        }
+        stopSilenceDetectionListening()
+        isSpeakingRetryPrompt = true
+        setPlayingAnswerReadBack(true)
+        attemptLedger.record(.prompt, "phase", offer.resourceName)
+        noteSpokenLine(offer.text(language: promptLanguage))
+        let task = Task { [weak self] in
+            guard let self else { return }
+            do {
+                _ = try await audioService.playOpusAudio(audio)
+            } catch {
+                // Stopped (a tap, a pause) or failed: the sheet still listens.
+                Logger.audio.warning("🔈 No-answer offer cut: \(error, privacy: .public)")
+            }
+            finishRetryPrompt()
+            guard !Task.isCancelled, attemptLedger.owns(owner, "noAnswerSheet.offer") else { return }
+            refreshCommandWindow()
+        }
+        taskBag.add(task, key: .emptyAnswerRetry)
+    }
+
+    /// #243.4 (B2): "Repeat question" on the no-answer sheet. Closes the
+    /// sheet as a new attempt and reopens the question; the caller reads it
+    /// again. `false` = no such sheet up (or the move lost a race).
+    func leaveNoAnswerSheetForQuestion() async -> Bool {
+        guard showAnswerConfirmation, noAnswerCaptured, quizState() == .processing else { return false }
+        let owner = attemptLedger.begin("noAnswer.repeat")
+        let wasSpeaking = isSpeakingRetryPrompt
+        finishRetryPrompt()
+        taskBag.cancel(.emptyAnswerRetry)
+        cancelAutoConfirm()
+        clearPause()
+        showAnswerConfirmation = false
+        noAnswerCaptured = false
+        pendingResponse = nil
+        // The question read's tail arms the think window only without it.
+        setIsRerecording(false)
+        guard transition(to: .askingQuestion) else { return false }
+        if wasSpeaking { await audioService.stopPlayback() }
+        return attemptLedger.owns(owner, "noAnswer.repeat")
     }
 
     // MARK: - Invariants (#186 step 1)

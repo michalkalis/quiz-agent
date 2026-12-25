@@ -22,6 +22,16 @@ struct QuizResponse: Codable, Sendable {
     /// `POST /sessions/{id}/next-question` until a question (or a finished
     /// session) lands. Absent on every pre-#182 response → false.
     let awaitingQuestion: Bool
+    /// #205: the crowd strip of a daily-challenge answer. Absent = no strip
+    /// (a wrong answer most others knew, or not a daily round).
+    let crowd: CrowdStrip?
+    /// #208.3: the "you said" read-back the server synthesized while grading a
+    /// voice answer (only when the submit asked for it with `read_back=true`).
+    /// Absent = synthesize it with `POST /tts/synthesize` as before.
+    let readBack: ReadBackAudio?
+    /// #236: `/start` of a family round only — true when the round replays
+    /// questions played before (the topic ran out of new ones).
+    let repeats: Bool?
 
     enum CodingKeys: String, CodingKey {
         case success
@@ -32,6 +42,9 @@ struct QuizResponse: Codable, Sendable {
         case feedbackReceived = "feedback_received"
         case audio
         case awaitingQuestion = "awaiting_question"
+        case crowd
+        case readBack = "read_back"
+        case repeats
     }
 
     init(
@@ -42,7 +55,10 @@ struct QuizResponse: Codable, Sendable {
         evaluation: Evaluation?,
         feedbackReceived: [String],
         audio: AudioInfo?,
-        awaitingQuestion: Bool = false
+        awaitingQuestion: Bool = false,
+        crowd: CrowdStrip? = nil,
+        readBack: ReadBackAudio? = nil,
+        repeats: Bool? = nil
     ) {
         self.success = success
         self.message = message
@@ -52,6 +68,9 @@ struct QuizResponse: Codable, Sendable {
         self.feedbackReceived = feedbackReceived
         self.audio = audio
         self.awaitingQuestion = awaitingQuestion
+        self.crowd = crowd
+        self.readBack = readBack
+        self.repeats = repeats
     }
 
     /// Hand-written so a missing `awaiting_question` decodes as `false` — the
@@ -67,6 +86,26 @@ struct QuizResponse: Codable, Sendable {
         feedbackReceived = try container.decodeIfPresent([String].self, forKey: .feedbackReceived) ?? []
         audio = try container.decodeIfPresent(AudioInfo.self, forKey: .audio)
         awaitingQuestion = try container.decodeIfPresent(Bool.self, forKey: .awaitingQuestion) ?? false
+        // #205: never the reason an answer is lost — an unreadable strip is no strip.
+        crowd = try? container.decodeIfPresent(CrowdStrip.self, forKey: .crowd)
+        // #208.3: an optional speed-up — an unreadable one falls back to TTS.
+        readBack = try? container.decodeIfPresent(ReadBackAudio.self, forKey: .readBack)
+        repeats = try? container.decodeIfPresent(Bool.self, forKey: .repeats)
+    }
+}
+
+/// #208.3 `ReadBackAudio` (backend `api/deps.py`): the confirmation read-back,
+/// synthesized during grading. Play it only while the sheet still shows
+/// exactly `text` (= `evaluation.userAnswer`).
+struct ReadBackAudio: Codable, Sendable, Equatable {
+    let text: String
+    let audioBase64: String
+    let format: String
+
+    enum CodingKeys: String, CodingKey {
+        case text
+        case audioBase64 = "audio_base64"
+        case format
     }
 }
 

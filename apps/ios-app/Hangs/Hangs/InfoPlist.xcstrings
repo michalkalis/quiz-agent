@@ -7,19 +7,25 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mikrofon potřebujeme, abychom mohli nahrávat tvoje odpovědi v kvízu. Hraješ tak bez rukou, i během jízdy."
+            "value" : "Trubbo používá mikrofon k poslouchání tvých hlasových odpovědí v kvízu a hlasových příkazů."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We need microphone access to record your quiz answers hands-free while driving."
+            "value" : "Trubbo uses the microphone to hear your spoken quiz answers and voice commands."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mikrofón potrebujeme, aby sme mohli nahrávať tvoje odpovede v kvíze. Hráš tak bez rúk, aj počas jazdy."
+            "value" : "Trubbo používa mikrofón na počúvanie tvojich hlasových odpovedí v kvíze a hlasových príkazov."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trubbo використовує мікрофон, щоб чути твої голосові відповіді у вікторині та голосові команди."
           }
         }
       }
@@ -30,19 +36,25 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hlasovými příkazy ovládáš kvíz bez rukou. Řeč se rozpoznává přímo ve tvém zařízení."
+            "value" : "Ovládáš kvíz hlasovými příkazy, třeba „dál“. Řeč se rozpoznává jen ve tvém zařízení."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voice commands let you control the quiz hands-free. Recognition happens on your device."
+            "value" : "Lets you control the quiz with voice commands like “next”. Recognition stays on your device."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hlasovými príkazmi ovládaš kvíz bez rúk. Reč sa rozpoznáva priamo v tvojom zariadení."
+            "value" : "Ovládaš kvíz hlasovými príkazmi, napríklad „ďalej“. Reč sa rozpoznáva len v tvojom zariadení."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Керуй вікториною голосовими командами, наприклад «далі». Мовлення розпізнається лише на твоєму пристрої."
           }
         }
       }

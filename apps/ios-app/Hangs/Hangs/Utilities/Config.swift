@@ -27,15 +27,30 @@ nonisolated enum Config {
         return url
     }
 
-    /// Public legal pages served by the quiz-agent backend. The same URLs are
-    /// printed into the App Store listing — paths must stay in sync with
-    /// apps/quiz-agent/app/api/routes/legal.py.
+    /// Public legal pages on the brand site (apps/website, `LEGAL` in build.py),
+    /// in the app's UI language: trubbo.app/privacy (en), /sk/privacy, /cs/privacy.
+    /// The same URLs are printed into the App Store listing (fastlane/metadata).
     static var privacyPolicyURL: URL {
-        URL(string: apiBaseURL + "/legal/privacy")!
+        legalPageURL("privacy")
     }
 
     static var termsOfUseURL: URL {
-        URL(string: apiBaseURL + "/legal/terms")!
+        legalPageURL("terms")
+    }
+
+    static func legalPageURL(
+        _ page: String,
+        languageCode: String = InterfaceLanguage.code
+    ) -> URL {
+        let prefix = ["sk", "cs", "uk"].contains(languageCode) ? "/\(languageCode)" : ""
+        return URL(string: "https://trubbo.app\(prefix)/\(page)")!
+    }
+
+    /// The brand site's home page in the app's UI language: trubbo.app (en),
+    /// trubbo.app/sk/, trubbo.app/cs/, trubbo.app/uk/ (`LANGS` in apps/website/build.py).
+    static func homePageURL(languageCode: String = InterfaceLanguage.code) -> URL {
+        let path = ["sk", "cs", "uk"].contains(languageCode) ? "/\(languageCode)/" : ""
+        return URL(string: "https://trubbo.app\(path)")!
     }
 
     /// API version prefix
@@ -64,10 +79,11 @@ nonisolated enum Config {
     // MARK: - App Configuration
 
     /// Default number of questions per quiz
-    static let defaultQuestions = 10
+    static let defaultQuestions = 8
 
-    /// Default quiz difficulty
-    static let defaultDifficulty = "medium"
+    /// Default quiz difficulty: a mix, each question's level picked by the
+    /// server (#216, founder 2026-10-30).
+    static let defaultDifficulty = "random"
 
     /// Session expiry time in minutes (should match backend TTL)
     static let sessionTTLMinutes = 30
@@ -81,36 +97,70 @@ nonisolated enum Config {
     // MARK: - Settings Options
 
     /// Available question count options for quiz settings
-    static let questionCountOptions = [5, 10, 15, 20]
+    static let questionCountOptions = [5, 8, 10, 15]
 
     /// Available difficulty options for quiz settings
-    static let difficultyOptions = [
-        ("easy", String(localized: "Easy", comment: "Quiz difficulty option")),
-        ("medium", String(localized: "Medium", comment: "Quiz difficulty option")),
-        ("hard", String(localized: "Hard", comment: "Quiz difficulty option")),
-        ("random", String(localized: "Random", comment: "Quiz difficulty option: pick difficulty at random")),
-    ]
+    static var difficultyOptions: [(String, String)] {
+        [
+            ("easy", String(localized: "Easy", bundle: .interface, locale: .interface, comment: "Quiz difficulty option")),
+            ("medium", String(localized: "Medium", bundle: .interface, locale: .interface, comment: "Quiz difficulty option")),
+            ("hard", String(localized: "Hard", bundle: .interface, locale: .interface, comment: "Quiz difficulty option")),
+            ("random", String(localized: "Random", bundle: .interface, locale: .interface, comment: "Quiz difficulty option: pick difficulty at random")),
+        ]
+    }
 
     /// Available category options for quiz settings (nil = All Categories)
     /// Interest-based taxonomy (2026-08 revamp) — mirrors the backend
     /// `CATEGORY_TAXONOMY` in `apps/quiz-agent/app/api/admin.py`. Age is a
     /// separate axis (`ageAppropriateOptions`); fandom/themed content lives in
     /// packs, not here. Backend filters on whatever id is sent.
-    static let categoryOptions: [(id: String?, display: String)] = [
-        (nil, String(localized: "All Categories", comment: "Quiz category option: no category filter")),
-        ("science-nature", String(localized: "Science & Nature", comment: "Quiz category option")),
-        ("history", String(localized: "History", comment: "Quiz category option")),
-        ("geography-world", String(localized: "Geography & World", comment: "Quiz category option")),
-        ("movies-music", String(localized: "Movies & Music", comment: "Quiz category option")),
-        ("sports", String(localized: "Sports", comment: "Quiz category option")),
-        ("food-everyday", String(localized: "Food & Everyday Life", comment: "Quiz category option")),
-        ("entertainment", String(localized: "Entertainment", comment: "Quiz category option")),
+    static var categoryOptions: [(id: String?, display: String)] {
+        [
+            (nil, String(localized: "All Categories", bundle: .interface, locale: .interface, comment: "Quiz category option: no category filter")),
+            ("science-nature", String(localized: "Science & Nature", bundle: .interface, locale: .interface, comment: "Quiz category option")),
+            ("history", String(localized: "History", bundle: .interface, locale: .interface, comment: "Quiz category option")),
+            ("geography-world", String(localized: "Geography", bundle: .interface, locale: .interface, comment: "Quiz category option")),
+            ("movies-music", String(localized: "Movies & Music", bundle: .interface, locale: .interface, comment: "Quiz category option")),
+            ("sports", String(localized: "Sports", bundle: .interface, locale: .interface, comment: "Quiz category option")),
+            ("food-everyday", String(localized: "Food & Drink", bundle: .interface, locale: .interface, comment: "Quiz category option")),
+            ("entertainment", String(localized: "Pop Culture", bundle: .interface, locale: .interface, comment: "Quiz category option")),
+        ]
+    }
+
+    /// Human-readable (localized) name for a taxonomy category id; nil for
+    /// anything else (#198: a raw id like "general" or "adults" must never
+    /// reach the screen — the caller shows nothing instead).
+    static func categoryDisplayName(for id: String) -> String? {
+        categoryOptions.first { $0.id == id }?.display
+    }
+
+    /// Same names as `categoryOptions`, as resources so a screen can resolve
+    /// them in the locale it is rendered in. `categoryOptions` freezes the
+    /// process language at first access; a view that pins its own locale
+    /// (the end-of-round label, snapshot hosts) would then mix two languages.
+    private static let categoryResources: [String: LocalizedStringResource] = [
+        "science-nature": "Science & Nature",
+        "history": "History",
+        "geography-world": "Geography",
+        "movies-music": "Movies & Music",
+        "sports": "Sports",
+        "food-everyday": "Food & Drink",
+        "entertainment": "Pop Culture",
     ]
 
-    /// Human-readable (localized) name for a category id: taxonomy ids map
-    /// through `categoryOptions`; free-form pack categories display as-is.
-    static func categoryDisplayName(for id: String) -> String {
-        categoryOptions.first { $0.id == id }?.display ?? id
+    /// #240: the resource behind a `categoryOptions` name (nil id = All
+    /// Categories), for a card that resolves it in the locale it is drawn in.
+    static func categoryNameResource(for id: String?) -> LocalizedStringResource? {
+        guard let id else { return "All Categories" }
+        return categoryResources[id]
+    }
+
+    /// `categoryDisplayName(for:)` resolved in `locale` (the view's environment
+    /// locale). nil for anything outside the taxonomy, as above.
+    static func categoryDisplayName(for id: String, locale: Locale) -> String? {
+        guard var resource = categoryResources[id] else { return nil }
+        resource.locale = locale
+        return String(localized: resource)
     }
 
     /// Available age-appropriate filter options (nil = no filter / show all)
@@ -131,11 +181,15 @@ nonisolated enum Config {
 
     /// HIDDEN dead-air cap for one recording (seconds). The driver never sees
     /// it: it only guarantees the mic closes when nothing is ever said and no
-    /// VAD commit arrives. Once speech starts, the answer ends on ElevenLabs
-    /// VAD (1.5 s of silence), not here — which is why it can stay this long
+    /// VAD commit arrives. Once speech starts, the answer ends on the
+    /// on-device VAD's silence, not here — which is why it can stay this long
     /// (raised from 4 s to 15 s for Phase 2 silence detection so a long spoken
     /// answer is never cut off mid-sentence).
-    static let autoRecordingDuration: TimeInterval = 15.0
+    /// Lowered 15 → 8 s (founder 2026-10-10): in car noise the energy VAD
+    /// takes road noise for speech and never ends, so 7 of 40 answers sat out
+    /// the full 15 s while a real answer is ≤ 3 s of speech. Proper fix =
+    /// #197.6 (silence detection tuned on recorded data).
+    static let autoRecordingDuration: TimeInterval = 8.0
 
     /// VISIBLE "time to start speaking" countdown (seconds) — founder
     /// 2026-09-07 (#173). Showing the 15 s cap made the screen look frozen: the
@@ -148,47 +202,60 @@ nonisolated enum Config {
     /// empty transcript → confirmation sheet with an empty field (#171 B).
     static let speechStartWindow: TimeInterval = 5.0
 
-    /// How long the streaming path waits after a forced STT commit before
-    /// treating the silence as a transcription failure (#54 task 54.4)
-    static let sttCommitWatchdogSecs: TimeInterval = 5.0
+    /// #260 (tester feedback 2026-12-13): the longest an answer may run past
+    /// the first word before it is stopped and sent. A real answer is ≤ 3 s of
+    /// speech (`answer_captured` 2026-10..12: median 1.1 s); this bounds a
+    /// detector that keeps hearing noise as speech well before the cap.
+    static let answerAfterSpeechLimit: TimeInterval = 5.0
+
+    /// #243.8: "right after the verdict" with nothing spoken (Voice off, read
+    /// aloud off, no audio): the time to read the result off the screen.
+    /// #260 (founder 2026-12-13): 3 s, was 5. When the app does speak, the
+    /// result moves on the moment the speech ends (no pause after it).
+    static let resultReadingPause = 3
+
+    /// #240.9: the longest the result waits for its spoken verdict (a slow
+    /// download included) before the countdown starts anyway, so the result
+    /// never sits still without a visible reason.
+    static let spokenVerdictWaitCap: Duration = .seconds(12)
+
+    /// #240.9: how long the end-of-round screen shows before the paywall when
+    /// the monthly limit ended the round (after the spoken score, if any).
+    static let roundEndPaywallDelay = 3
 
     /// Delay after TTS finishes before auto-starting recording (milliseconds)
     static let autoRecordDelayMs: UInt64 = 500
 
-    /// Countdown duration for auto-confirm (also controls re-record window) in
-    /// seconds. #171 Track F (founder 2026-09-05): 10 s read as "the app froze"
-    /// on the TF round — the driver has already spoken and is waiting to hear
-    /// the result. 5 s is still long enough to say "again" or tap Re-record.
-    static let autoConfirmDelaySecs: Int = 5
+    /// #208 (founder 2026-10-16): with read-aloud muted, or a question without
+    /// audio, the think countdown stands still (full) for a silent reading pause
+    /// first: question words / `silentReadingWordsPerSecond`, clamped to the
+    /// min/max. Deterministic from the text, so the same question always gets
+    /// the same pause.
+    static let silentReadingWordsPerSecond: Double = 2.5
+    static let silentReadingPauseMin: TimeInterval = 3
+    static let silentReadingPauseMax: TimeInterval = 15
 
-    // MARK: - ElevenLabs Streaming STT
+    /// How long the answer confirmation sheet waits after the read-back before
+    /// it sends the answer (#260, founder 2026-12-13: testers found the old 5 s
+    /// countdown annoying; #263, 2026-12-14: one second left no time to say
+    /// "again", so 3 s). Nothing counts down on screen; it is just the
+    /// moment to say "again" or tap Again.
+    static let autoConfirmWindow: Duration = .seconds(3)
+    /// The window starts once the command listener is live; if the listener is
+    /// not live this long after the read-back ended, the answer is sent anyway.
+    static let autoConfirmListenerGrace: Duration = .seconds(4)
+    /// `autoConfirmWindow` in whole seconds: the settings copy, and the value
+    /// `autoConfirmCountdown` holds while the window runs (0 = not running).
+    static let autoConfirmDelaySecs: Int = 3
 
-    /// Compile-time availability of the ElevenLabs Scribe v2 Realtime answer
-    /// path (live word-by-word transcript, server-side VAD). Whether a recording
-    /// actually takes it is a RUNTIME choice since #184 —
-    /// `VoicePipelineFlags.realtimeSTTEnabled`, default OFF: the car test showed
-    /// the server VAD (1.5 s) appending trailing words, so answers now go local
-    /// VAD → WAV → backend batch (Scribe v2). The realtime path stays wired for
-    /// the A/B measurement; on any setup/connection failure it too falls back to
-    /// the batch upload.
-    static let useElevenLabsSTT: Bool = true
+    // MARK: - Dictation (feedback, rating, pack prompt)
 
-    /// ElevenLabs Scribe v2 Realtime model ID
-    static let elevenLabsModel: String = "scribe_v2_realtime"
-
-    /// Audio format for ElevenLabs WebSocket (raw PCM, 16kHz, 16-bit, mono)
-    static let elevenLabsAudioFormat: String = "pcm_16000"
-
-    /// Interval for streaming audio chunks to ElevenLabs WebSocket (milliseconds)
+    /// How often the dictation recorder hands its PCM chunks over (milliseconds).
     static let sttStreamingChunkIntervalMs: UInt64 = 250
 
     /// Hard cap on a single in-app feedback dictation (#109). ~120 s of 16 kHz
-    /// 16-bit mono PCM ≈ 3.8 MB WAV, under the backend's 10 MB audio guideline.
+    /// 16-bit mono PCM ≈ 3.8 MB WAV, under the dictation endpoint's 5 MB limit.
     static let feedbackDictationCapSecs: TimeInterval = 120
-
-    /// VAD silence threshold — ElevenLabs commits transcript after this many seconds of silence.
-    /// Centralised in `VADTuning` (77.11); forwarded here for back-compat.
-    static let elevenLabsVadSilenceThresholdSecs: Double = VADTuning.elevenLabsVadSilenceThresholdSecs
 
     // MARK: - Voice Commands (#77)
 
@@ -201,18 +268,22 @@ nonisolated enum Config {
     /// (so tests can flip it without a global).
     static let voiceStartCommandEnabled: Bool = true
 
-    /// Founder-overridable build/settings flag: arm the command listener on the idle
-    /// Home screen so spoken "start" begins the quiz. Default ON. On-device English
-    /// command recognition only — nothing leaves the device. Copied into
-    /// `VoiceCommandCoordinator.voiceStartOnHomeEnabled` per instance.
-    static let voiceHomeStartEnabled: Bool = true
-
     // MARK: - Freemium
 
     /// RevenueCat public Apple SDK key (project "CarQuiz", fe489552). Public by
     /// design — safe to embed in the client; entitlement is still resolved
     /// server-side via the backend's RevenueCat secret key + webhook mirror.
-    static let revenueCatPublicSDKKey = "appl_zaNZviocTQkXpIoNzpqJehlnLwm"
+    static var revenueCatPublicSDKKey: String {
+        BetaApp.isBetaBuild ? revenueCatPublicSDKKeyBeta : revenueCatPublicSDKKeyLive
+    }
+
+    static let revenueCatPublicSDKKeyLive = "appl_zaNZviocTQkXpIoNzpqJehlnLwm"
+
+    /// #234 — Trubbo Beta is its own iOS app in the same RevenueCat project,
+    /// with its own public key; its `beta.` products hang off the same
+    /// `unlimited` entitlement and offering.
+    /// RevenueCat app "Trubbo Beta (TestFlight)" (app411663fe8f), created 2026-11-14.
+    static let revenueCatPublicSDKKeyBeta = "appl_YDuzXLReVxhTTmWTWKCkoWPYpMJ"
 
     // MARK: - Sentry
 

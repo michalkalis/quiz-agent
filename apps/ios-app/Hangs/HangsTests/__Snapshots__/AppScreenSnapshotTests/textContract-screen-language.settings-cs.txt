@@ -1,0 +1,160 @@
+# texts
+NASTAVENÍ
+hlas
+Hlasové příkazy
+Ovládej kvíz hlasem, bez klepání
+
+Nápověda příkazů
+Zobrazovat hlasové příkazy, které můžeš říct
+
+Automaticky potvrzovat odpovědi
+Odpověď se odešle sama po 3 sekundách, pokud ji nezměníš
+
+Mikrofon
+Automatic
+Mikrofon
+Automatic
+Režim hovoru
+Používá Bluetooth mikrofon (v autě se může tvářit jako hovor)
+
+jazyk
+English
+Slovenčina
+Čeština
+Jazyk kvízu
+English
+Jazyk kvízu
+English
+Otázky, hlas i celá aplikace
+kvíz
+5s
+10s
+20s
+30s
+No limit
+Čas na rozmyšlenou
+10s
+Čas na rozmyšlenou
+10s
+Pauza, než se zapne mikrofon
+5 questions
+8 questions
+10 questions
+15 questions
+Počet otázek v kvízu
+8 questions
+Počet otázek v kvízu
+8 questions
+Right after the verdict
+8s
+15s
+Wait for "next"
+Automatický posun
+Right after the verdict
+Automatický posun
+Right after the verdict
+Pauza na výsledku před další otázkou
+After each question
+At the end of the quiz
+Kdy ukázat odpovědi
+After each question
+Kdy ukázat odpovědi
+After each question
+zvuková odezva
+Číst nahlas
+Otázky, výsledky i skóre
+
+Zvuky nahrávání
+Krátký tón, když se zapne mikrofon. Vibrace zůstává.
+
+účet
+Přihlas se, aby ti po přeinstalování zůstalo Trubbo Plus i historie.
+Exportuj moje údaje
+
+Exportuj moje údaje
+
+Smaž moje údaje
+
+Smaž moje údaje
+
+předplatné
+Plán
+Loading…
+Plán
+Loading…
+vlastní balíčky
+Admin klíč
+Ulož
+Vytvoř balíček
+
+Vytvoř balíček
+
+o aplikaci
+Verze
+Verze
+Vynuluj historii otázek
+0
+Vynuluj historii otázek
+0
+Zahrané otázky se neopakují. Po vynulování se vrátí.
+Zásady ochrany soukromí
+
+Zásady ochrany soukromí
+
+Podmínky používání
+
+Podmínky používání
+
+Otázky vznikají a odpovědi vyhodnocuje umělá inteligence. Otázky ověřujeme podle zdrojů, přesto se výjimečně může objevit chyba.
+Tvoje mluvené odpovědi a témata, která napíšeš pro balíčky, zpracovávají AI služby od OpenAI, Anthropic, ElevenLabs, Amazon a OpenRouter.
+zpětná vazba
+Odešli zpětnou vazbu
+
+Odešli zpětnou vazbu
+
+# identifiers
+settings.voiceCommands
+settings.voiceHints
+settings.autoConfirm
+settings-microphone-row
+settings-call-mode-toggle
+settings-language-menu
+settings.language.en
+settings.language.sk
+settings.language.cs
+settings-thinking-time-menu
+settings.thinkingTime.5
+settings.thinkingTime.10
+settings.thinkingTime.20
+settings.thinkingTime.30
+settings.thinkingTime.noLimit
+settings-question-count-menu
+settings.questionCount.5
+settings.questionCount.8
+settings.questionCount.10
+settings.questionCount.15
+settings-auto-advance-menu
+settings.autoAdvance.0
+settings.autoAdvance.8
+settings.autoAdvance.15
+settings.autoAdvance.waitForNext
+settings-answer-reveal-menu
+settings.answerReveal.per_question
+settings.answerReveal.end_of_set
+settings-speak-scores-toggle
+settings-recording-sounds-toggle
+account.signInWithApple
+account.exportData
+account.deleteMyData
+settings.subscription
+packs.adminKeyField
+packs.saveAdminKey
+packs.createPack
+packs.myPacks
+settings.resetHistory
+settings.privacyPolicy
+settings.termsOfUse
+settings.aiDisclosure
+settings.aiServices
+settings.sendFeedback
+settings-voice-commands-status

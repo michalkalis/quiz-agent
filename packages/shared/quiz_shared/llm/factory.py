@@ -7,6 +7,8 @@ configurable, a resolved model id); they never read an API key or hardcode a
 
     LLM_GATEWAY=direct      # canonical provider endpoints
     LLM_GATEWAY=openrouter  # everything OpenRouter can serve routes through OpenRouter
+    LLM_GATEWAY=mixed       # offline runs: openrouter, but Claude ids must draw the
+                            # Anthropic credit — fails loud without either key
 
 Phase 0 of issue #53 proved OpenRouter serves chat + embeddings but **not**
 audio (TTS / Whisper) or image (gpt-image-1). Those capabilities pass
@@ -39,10 +41,13 @@ a smart player, not an oracle). Both stay env-overridable via
 
 import logging
 import os
+import random
 from typing import Any, Optional, Union
 
 import httpx
 from openai import AsyncOpenAI, OpenAI
+
+from . import anthropic_route
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
@@ -54,6 +59,13 @@ OPENROUTER = "openrouter"
 # ``claude -p`` (see session_cli.py). Never set on Fly.
 SESSION = "session"
 SESSION_PREFIX = "session:"
+# Offline runs on the founder's Anthropic API credit: ``openrouter`` plus the
+# #196 Claude-direct rule, made mandatory. Plain ``openrouter`` quietly sends
+# Claude through OpenRouter when ANTHROPIC_API_KEY is missing; ``mixed``
+# refuses instead. ``gateway()`` reports it as ``openrouter`` so every
+# OpenRouter-aware call site (judge panel, cost delta, caching) behaves alike.
+MIXED = "mixed"
+_MIXED_KEYS = ("ANTHROPIC_API_KEY", "OPENROUTER_API_KEY")
 
 BEDROCK_PREFIX = "bedrock:"
 
@@ -125,14 +137,24 @@ def _role(env_name: str, default: str) -> str:
 # Logical role -> canonical (direct-provider) model id. Frontier-only for the
 # generation pipeline (founder policy 2026-07-30, generation-review fix run);
 # verified against the live OpenRouter catalog the same day.
-GEN = _role("LLM_ROLE_GEN", "claude-fable-5")
+# Founder 2026-12-22: new questions are written by Opus 5.6 (blind sk/en
+# comparison with Opus 5.5 on the same themes: same fact-check pass rate, same
+# fun rating, same price). Judges, checks, repair and translation stay on 5.5.
+GEN = _role("LLM_ROLE_GEN", "claude-opus-5-6")
+# Founder 2026-10-08: Opus 5.5 everywhere (blind test ≈ Fable 5.1 at ~40 % of
+# the cost per new question), but a share of generation keeps running on
+# Fable 5.1 so ratings can show over time which model is really better.
+# Picked per order / per CLI run; provenance records the model on every
+# question. GEN_ALT_SHARE=0 turns the mix off.
+GEN_ALT = _role("LLM_ROLE_GEN_ALT", "claude-fable-5-1")
+GEN_ALT_SHARE = float(os.getenv("GEN_ALT_SHARE") or 0.15)
 CRITIQUE = _role("LLM_ROLE_CRITIQUE", "gpt-5.6-sol")
 # EVAL is the serve-time answer grader (voice hot path, per-answer cost model)
 # — deliberately NOT part of the 2026-07-30 frontier refresh; revisit
 # separately with the founder.
 EVAL = "gpt-4o-mini"
 PARSE = "gpt-5.6-sol"
-TRANSLATE = "claude-opus-5"
+TRANSLATE = "claude-opus-5-5"
 NORMALIZE = _role("LLM_ROLE_NORMALIZE", "gemini-3.1-pro-preview")
 # #135 D9 (founder carve-out, 2026-08-03): evidence arbitration reads Tavily
 # snippets against a claim — frontier-class comprehension at ~7% of the
@@ -150,7 +172,10 @@ VERIFY = "deepseek-v4-pro"
 # A ``claude*`` id routes FactVerifier back to the Anthropic path — rollback
 # is ``LLM_ROLE_FACTCHECK=claude-sonnet-5``. Both paths are direct-provider
 # carve-outs (no gateway serves either server-side search tool).
-FACTCHECK = _role("LLM_ROLE_FACTCHECK", "gpt-5-mini")
+# 2026-12-13: OpenAI retired gpt-5-mini (404 model_not_found from 12-12, every
+# custom pack order failed 0/30). Founder picked gpt-5.6-luna; 40q validation
+# in docs/testing/runs/d21b-round-2026-08-18/factcheck-eval-166.
+FACTCHECK = _role("LLM_ROLE_FACTCHECK", "gpt-5.6-luna")
 SCORE_OPENAI = "gpt-5.6-sol"
 # Second judge family. Google, not Anthropic: generation now runs on a Claude
 # model, and an Anthropic judge scoring Anthropic output is the documented
@@ -166,11 +191,47 @@ SCORE_THIRD = "deepseek-v4-pro"
 # cheap model can't reach the answer blind, a player won't either.
 ANSWERABILITY = "deepseek-v4-flash"
 # #170 D7: pairwise "same fact yes/no" for the dedup gray zone (cosine
-# 0.70–0.85). A one-word comprehension verdict, not a quality judge — the
-# cheap FACTCHECK-class model is enough and stays family-disjoint from the
-# generator. Session tier: sonnet (via the gpt-5-mini alias below).
-DEDUP_JUDGE = _role("LLM_ROLE_DEDUP_JUDGE", "gpt-5-mini")
+# 0.70–0.85). A one-word comprehension verdict, not a quality judge, so
+# family overlap with the generator does not matter. Sonnet since the judge
+# went default-on (2026-10-22): the model the 2026-10-01 replay measured, and
+# the weekly job already pinned it. Rollback: LLM_ROLE_DEDUP_JUDGE=gpt-5-mini.
+DEDUP_JUDGE = _role("LLM_ROLE_DEDUP_JUDGE", "claude-sonnet-5-5")
+# #201: "casual player" check — estimates how many ordinary adults in the
+# player's country would get an entertainment question. Sonnet, not the
+# flash-class ANSWERABILITY proxy: it must know small-market (sk/cs) pop
+# culture, which haiku barely does (#195 run notes).
+CASUAL_PLAYER = _role("LLM_ROLE_CASUAL_PLAYER", "claude-sonnet-5-5")
 EMBED = "text-embedding-3-small"
+# #196 track 196.4 — offline quiz-pack-api helper roles. Each has its own env
+# override so one secret rolls a single role back (topic planner + expiry used
+# to borrow CRITIQUE; the rest were hardcoded OpenAI ids). Defaults are the
+# winners of docs/testing/runs/offline-roles-eval-2026-10-10/ (Claude where it
+# won or tied; rollback = set the env var to the previous id in the comment).
+SOURCING = _role("LLM_ROLE_SOURCING", "claude-sonnet-5-5")  # was gpt-5-mini
+TOPIC_PLAN = _role("LLM_ROLE_TOPIC_PLAN", CRITIQUE)  # kept: Claude less varied
+EXPIRY = _role("LLM_ROLE_EXPIRY", "claude-sonnet-5-5")  # was CRITIQUE
+OTDB_REWRITE = _role("LLM_ROLE_OTDB_REWRITE", "claude-haiku-5-5")  # was gpt-4o-mini
+# #233: custom pack topic check before payment; serve-time, one word out.
+TOPIC_CHECK = _role("LLM_ROLE_TOPIC_CHECK", "claude-haiku-5-5")
+# #236: child-band pack check after generation (forbidden themes), same model.
+KIDS_CHECK = _role("LLM_ROLE_KIDS_CHECK", "claude-haiku-5-5")
+HINT_QUESTION = _role("LLM_ROLE_HINT_QUESTION", "gpt-4o")  # kept: Claude over-clues
+SILHOUETTE_QUESTION = _role("LLM_ROLE_SILHOUETTE_QUESTION", "gpt-4o")  # kept: 2x longer
+HINT_VALIDATE = _role("LLM_ROLE_HINT_VALIDATE", "claude-haiku-5-5")  # was gpt-4o-mini
+# #206: "local question" label (which country a question is tied to). Sonnet,
+# not haiku: it must know which sk/cs shows, people and customs are domestic,
+# the same small-market knowledge CASUAL_PLAYER needs.
+LOCAL_SCOPE = _role("LLM_ROLE_LOCAL_SCOPE", "claude-sonnet-5-5")
+# #211: native sk/cs naturalness check (calques, empty home hooks) + proposed
+# rewrite. Opus: the rewrite may replace a live question once the founder's
+# blind pairs approve it, so it must write the best Slovak/Czech we have.
+NATURALNESS = _role("LLM_ROLE_NATURALNESS", "claude-opus-5-5")
+
+
+def pick_generation_model(rand=random.random) -> str:
+    """GEN, or GEN_ALT for a ``GEN_ALT_SHARE`` fraction of calls (see above)."""
+    return GEN_ALT if GEN_ALT and rand() < GEN_ALT_SHARE else GEN
+
 
 # Direct model id -> OpenRouter slug. Confirmed served via OpenRouter in the
 # Phase 0 spike (see docs/issues/issue-53-openrouter-llm-gateway.md). Audio and
@@ -185,6 +246,15 @@ _REMAP_OPENROUTER = {
     # 2026-07-30 generation-review refresh — frontier stack. Slugs verified
     # live against the OpenRouter catalog on 2026-07-30.
     "claude-fable-5": "anthropic/claude-fable-5",
+    # Founder 2026-10-08: successors (blind test picked Fable 5.1 for GEN;
+    # translation moves to Opus 5.5, ~20 % cheaper). Slugs verified live.
+    "claude-fable-5-1": "anthropic/claude-fable-5.1",
+    "claude-opus-5-5": "anthropic/claude-opus-5.5",
+    "claude-opus-5-6": "anthropic/claude-opus-5.6",
+    # #196 track 196.4 offline helper roles (only reached without
+    # ANTHROPIC_API_KEY; with it, Claude ids go to the Anthropic API).
+    "claude-sonnet-5-5": "anthropic/claude-sonnet-5.5",
+    "claude-haiku-5-5": "anthropic/claude-haiku-5.5",
     "gpt-5.6-sol": "openai/gpt-5.6-sol",
     "claude-sonnet-4-6": "anthropic/claude-sonnet-4.6",
     # Serve-time question translation (quiz-agent TranslationService, 2026-07-30
@@ -224,6 +294,9 @@ _NO_SAMPLING_PARAMS_PREFIXES = (
     "claude-fable-5",
     "claude-opus-5",
     "claude-sonnet-5",
+    # Claude Haiku 5.5 rejects non-default sampling values too (claude-api
+    # reference, 2026-10-06).
+    "claude-haiku-5",
     "gpt-5",
 )
 
@@ -251,9 +324,15 @@ def is_session_model(model_id: str) -> bool:
 # opus. ``LLM_SESSION_MAP="gpt-5-mini=haiku,..."`` overrides per id.
 _SESSION_ALIAS_FOR_ID = {
     "claude-fable-5": "fable",
+    "claude-fable-5-1": "fable",
     "claude-opus-5": "opus",
+    # Pinned ids, not the floating ``opus`` alias: on 2026-12-22 the alias had
+    # moved to Opus 5.6, so runs labelled 5.5 were written by 5.6.
+    "claude-opus-5-5": "claude-opus-5-5",
+    "claude-opus-5-6": "claude-opus-5-6",
     "claude-sonnet-5": "sonnet",
     "gpt-5-mini": "sonnet",
+    "gpt-5.6-luna": "sonnet",  # FACTCHECK since 2026-12-13
     "deepseek-v4-flash": "haiku",
     # Frontier-class judges/critique/normalize (mostly OFF in prod defaults).
     "gpt-5.6-sol": "opus",
@@ -303,6 +382,22 @@ def session_model_for(model_id: str) -> str:
     return SESSION_PREFIX + alias
 
 
+def chat_available(model_id: str) -> bool:
+    """Whether ``chat_model(model_id)`` can reach its provider right now.
+
+    Mirrors ``chat_openai``'s routing: ``bedrock:``/``session:`` ids and the
+    session gateway need no provider key here; a Claude id with
+    ``ANTHROPIC_API_KEY`` goes direct; everything else needs the active
+    gateway's key. Lets fail-safe call sites skip a call they cannot make
+    instead of logging a provider error per item.
+    """
+    if is_bedrock_model(model_id) or is_session_model(model_id) or gateway() == SESSION:
+        return True
+    if anthropic_route.routes_to_anthropic(model_id):
+        return True
+    return bool(_base_url_and_key(direct=False)[1])
+
+
 def supports_sampling_params(model_id: str) -> bool:
     """Whether the model accepts ``temperature``/``top_p`` (see prefix list)."""
     if is_session_model(model_id):
@@ -349,9 +444,18 @@ def provider_for_model(model_id: str) -> str:
 def gateway() -> str:
     """Active gateway, read fresh each call so tests/env flips take effect."""
     value = os.getenv("LLM_GATEWAY", DIRECT).strip().lower()
+    if value == MIXED:
+        missing = [k for k in _MIXED_KEYS if not (os.getenv(k) or "").strip()]
+        if missing:
+            raise RuntimeError(
+                f"LLM_GATEWAY=mixed needs {' and '.join(missing)} — refusing to "
+                "route Claude or the other models through another provider."
+            )
+        return OPENROUTER
     if value not in (DIRECT, OPENROUTER, SESSION):
         raise ValueError(
-            f"LLM_GATEWAY must be {DIRECT!r}, {OPENROUTER!r} or {SESSION!r}, got {value!r}"
+            f"LLM_GATEWAY must be {DIRECT!r}, {OPENROUTER!r}, {SESSION!r} or "
+            f"{MIXED!r}, got {value!r}"
         )
     return value
 
@@ -530,6 +634,14 @@ def chat_openai(model: str, **kwargs):
         return _chat_bedrock(model, **kwargs)
     if is_session_model(model):
         return _chat_session(model, **kwargs)
+    # #196: Claude ids go straight to the Anthropic API (Max credit) when a key
+    # is set; without one they keep the OpenAI-compatible route below.
+    if anthropic_route.routes_to_anthropic(model):
+        return anthropic_route.chat_anthropic(
+            model, default_timeout=GENERATION_TIMEOUT.read, **kwargs
+        )
+    if anthropic_route.is_claude_model(model):
+        anthropic_route.log_route(model, f"{gateway()} (ANTHROPIC_API_KEY unset)")
 
     from langchain_openai import ChatOpenAI
 

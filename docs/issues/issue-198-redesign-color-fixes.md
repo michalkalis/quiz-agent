@@ -1,6 +1,7 @@
 # #198 — Redizajn: vrátiť farby (čierne karty, vejár všade)
 
-**Triage:** bug · ready
+**Triage:** bug · done
+**Status:** 2026-12-25: opravy farieb v App Store od 1.1; Úvod aj výsledky sa odvtedy prerobili (#250, #257). Predošlé označenie: bug · ready
 **Založené:** 2026-10-10 (founder po prezretí #194 — redizajn „Sklo nad kartami“: „karty otázok čierne, kategória adults, vejáre čierne/šedé všade, farby chýbajú, nedodržal si návrh“)
 
 ## Zistenia (recon origin/main 30f2b6f2)

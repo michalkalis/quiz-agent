@@ -1,6 +1,7 @@
 # Issue #133 — Audit 2026-07-30: deferred fixes + test debt
 
-**Triage:** DONE (agent run 2026-07-30 on mba, branch i133 → main; close-out block at end of file)
+**Triage:** bug · done
+**Status:** 2026-12-25: oznámenia Apple idú cez RevenueCat do servera, overené 2026-11-05 (217.5) a po presune na Hetzner 2026-12-02. Predošlé označenie: DONE (agent run 2026-07-30 on mba, branch i133 → main; close-out block at end of file)
 
 **Founder decisions (2026-07-30, in-chat):**
 - 1b precedence: **option-text match wins**; positional/letter directives apply only when no unique value match exists.

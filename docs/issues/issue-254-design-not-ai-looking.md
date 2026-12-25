@@ -1,7 +1,7 @@
 # #254 — Vzhľad, ktorý nepôsobí ako z AI: pravidlá a dotiahnutie webu, promo a appky
 
-**Triage:** enhancement · in-progress
-**Status:** 2026-12-02 prvá dávka rozhodnutá a zlúčená (pravidlá platia, vedľajšie stránky, modrá zdieľaná karta, plná farba vo videu, písmo nechať, farby kategórií podľa appky); tretia dávka rozhodnutá (samostatná stránka o vzniku otázok, rámik telefónu ostáva, kresba na úvodnej karte videa, štýl titulkov zapísaný, štyri kresby v appke); founder schválil riešiť všetkých 15 návrhov z rešerše; každú zmenu a návrh chce vidieť a schváliť pred zlúčením.
+**Triage:** enhancement · ready-for-agent
+**Status:** 2026-12-25: web, videá a kresby hotové. Ostáva prejsť appku proti pravidlám a čitateľnosť pri priehľadnosti iOS 27. Predošlé označenie: enhancement · in-progress · Staršie: 2026-12-02 prvá dávka rozhodnutá a zlúčená (pravidlá platia, vedľajšie stránky, modrá zdieľaná karta, plná farba vo videu, písmo nechať, farby kategórií podľa appky); tretia dávka rozhodnutá (samostatná stránka o vzniku otázok, rámik telefónu ostáva, kresba na úvodnej karte videa, štýl titulkov zapísaný, štyri kresby v appke); founder schválil riešiť všetkých 15 návrhov z rešerše; každú zmenu a návrh chce vidieť a schváliť pred zlúčením.
 **Zdroj:** [rešerš](../research/design-bez-ai-vzhladu-2026-12-02.md) (PR #1058), founder 2026-12-02: „za mňa môžeš asi každý návrh riešiť, všetky zmeny/návrhy chcem pozrieť a schváliť“.
 
 ## Cieľ
@@ -45,3 +45,7 @@ Web, promo a appka majú jeden rukopis a nič z toho nepôsobí ako vygenerovan�
 
 - Zmena schválených obrazoviek appky, farieb, maskota alebo ilustračného štýlu z 12-01.
 - Cudzie databázy štýlov (Taste Skill, UI UX Pro Max) a Figma.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#254 — Vzhľad, ktorý nepôsobí ako z AI: pravidlá a dotiahnutie webu, promo a appky** (founder 2026-12-02) — 15 návrhov z rešerše schválených na riešenie, každú zmenu founder vidí a schvaľuje vopred; hotové: vizuálne pravidlá, stránky hry a pozvánky, kroky s kresbami, video na plnej farbe, modrá zdieľaná karta; rozhodnuté 12-02 a v práci: stránka o vzniku otázok, kresba na úvodnej karte videa, štyri kresby v appke; rámik telefónu ostáva — [plán](../issues/issue-254-design-not-ai-looking.md) · [rešerš](../research/design-bez-ai-vzhladu-2026-12-02.md)

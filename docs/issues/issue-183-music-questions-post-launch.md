@@ -30,3 +30,7 @@ Zakázané bez ohľadu na cestu: AI covery/soundalike reálnych skladieb, prompt
 
 - Founder: A, B alebo C (kombinácia)? Odpoveď až po prvom App Store release.
 - Pri A: akceptuje founder riziko stiahnutia z App Store pre tento typ otázok?
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] **#183 — Hudobné otázky po prvom App Store release** (founder 2026-09-16/18) — research: AI cover/soundalike reálnej pesničky licencie NEobíde (GEMA v. Suno 07/2026, Suno/Udio ToS); Apple Music ukážky = šedá zóna (podmienky zakazujú „samostatnú zábavnú hodnotu“, v praxi tolerované); čisté = AI originálna hudba cez ElevenLabs Music (štýlové otázky, znelky) — **až po launchi, žiadne veľké zmeny do prvej App Store verzie**; open = founder rozhodnutie A/B/C — [plan](../issues/issue-183-music-questions-post-launch.md) · [research](../research/ai-music-licensing-quiz.md)

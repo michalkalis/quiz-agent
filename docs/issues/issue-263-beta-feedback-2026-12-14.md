@@ -1,6 +1,7 @@
 # #263 — Pripomienky z bety 2026-12-14: hlas, povely a obrazovka kvízu v aute
 
 **Triage:** bug + enhancement · in-progress
+**Status:** 2026-12-25: všetko z decembra je v App Store. Ostáva zlúčiť nahrávanie počas čítania (PR #1261), vyhodnotiť z neho povely počas čítania a povely potichu.
 **Zdroj:** founder 2026-12-14, jazda autom s najnovším beta buildom (hra po ukrajinsky aj po slovensky). Súvisí: #260 — Pripomienky testerov 2026-12-13, #262 — Samostatné testovanie hlasu z nahrávok bety, #257 — Úvod ako nastavenie hry a živé hlasové tlačidlá.
 
 ## Pripomienky a príčiny (z kódu, 2026-12-14)
@@ -86,3 +87,7 @@ Zistiť, prečo poslucháč povelov potrebuje hlasnejšiu reč než nahrávanie 
 - Otvorené: 263.10 povely potichu (jazda bez vynúteného potláčania ozveny); 14 z 19 odpovedí zastavených limitom malo hlas už v prvých 0,6 s, počas merania hluku, takže sa nezistil koniec reči (pozrieť po bete s okamžitým nahrávaním).
 - Kratšia a spoľahlivejšia kontrola iOS appky: samostatná session „d1“ (zadanie odovzdané founderovi 2026-12-15).
 - Skúška v aute má potvrdiť: žiadny hovor na displeji, začiatok odpovede sa nestráca, signály a bzučanie počuť, guľu nerozhýbe hluk motora, stihne sa „znova“, zopakovanie v hre na čas, hudba sa pri štarte kvízu zastaví, so zapnutým nahrávaním počas čítania sa zvuk nepresunie z auta.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#263 — Pripomienky z bety 2026-12-14: hlas, povely a obrazovka kvízu v aute** (founder 2026-12-14) — server opravený (hlasitosť, ukrajinčina, záchrana tichých odpovedí, počutý text je vždy odpoveď); v appke zlúčené všetky úpravy z 12-14 a 12-15 okrem opravy hudby pri štarte kvízu (v PR); čaká na betu a skúšku v aute; potom povely počas čítania (meranie na nahrávkach) a povely potichu — [plán](../issues/issue-263-beta-feedback-2026-12-14.md)

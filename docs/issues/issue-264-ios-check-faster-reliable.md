@@ -113,3 +113,7 @@ Test, ktorý prešiel až na opakovanie, zanechá pri behu upozornenie s názvom
 - Uchovávať zostavenie medzi behmi: najviac 5 min, nespoľahlivé.
 - Vypnúť kontrolu súbehu vlákien: zmerané, žiadna úspora.
 - Menej jazykov v obrázkoch: dlhšie texty sk/cs/uk sú práve tam, kde sa rozloženie láme.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [x] **#264 — Kontrola iOS appky: kratšia a bez falošných pádov** (founder 2026-12-15, hotové 2026-12-19) — celá kontrola beží na našom Macu (60–74 min namiesto 88–90, tri behy po sebe zelené), padnutý test klikania sa opakuje, pred buildom do TestFlightu s malou zmenou len rýchla kontrola (18 min), App Store vždy celá — [plán](../issues/issue-264-ios-check-faster-reliable.md)

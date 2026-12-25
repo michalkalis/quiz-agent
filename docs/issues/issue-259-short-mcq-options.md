@@ -20,3 +20,7 @@ Možnosť sa dá prečítať jedným pohľadom a vypočuť bez straty pozornosti
 ## Hotovo, keď
 
 Žiadna schválená otázka s výberom nemá možnosť nad limit a generovanie také otázky neprepustí.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] **#259 — Krátke možnosti pri otázkach s výberom** (founder 2026-12-11) — pravidlo ~40 znakov pri generovaní a kontrole, 15 existujúcich otázok nad limit prepísať — [plán](../issues/issue-259-short-mcq-options.md)

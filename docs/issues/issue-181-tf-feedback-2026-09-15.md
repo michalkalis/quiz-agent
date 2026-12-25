@@ -1,6 +1,7 @@
 # #181 — TF feedback 2026-09-15 (build 62, slovenský kvíz, otvorené otázky)
 
-**Triage:** bug · done (agent-side) · **Owner:** agent · **Nadväzuje na:** #179 — TF feedback 2026-09-14
+**Triage:** bug · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25. Predošlé označenie: bug · done (agent-side) · **Owner:** agent · **Nadväzuje na:** #179 — TF feedback 2026-09-14
 
 Founder testoval build 62 (2026-09-15 15:33–15:41, 2 screenshoty, 5 nálezov). Všetko opravené v jednej vetve `fix/181-tf-feedback-2026-09-15`.
 

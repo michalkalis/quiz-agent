@@ -1,7 +1,7 @@
 # #208 — TF test 2026-10-16: hlasové povely, prepis odpovede, stavy kvízu
 
-**Triage:** bug · ready-for-human (kód hotový 2026-10-16; overenie na zariadení)
-**Status:** všetky tracky v main, backend v174; open = TF build na požiadanie → test na zariadení; povely počas čítania (prepínač OFF) a MCQ riadok čakajú na founder
+**Triage:** bug · done
+**Status:** 2026-12-25: v App Store od 1.1; povely počas čítania pokračujú v #263 (pripomienky z bety), krok 263.8. Predošlé označenie: bug · ready-for-human (kód hotový 2026-10-16; overenie na zariadení) · Staršie: všetky tracky v main, backend v174; open = TF build na požiadanie → test na zariadení; povely počas čítania (prepínač OFF) a MCQ riadok čakajú na founder
 **Založené:** 2026-10-16 (founder testuje TF build z `main`, sk, reproduktor iPhonu, „Posielať nahrávky“ ON)
 **Súvisí:** #204 — rozpoznanie odpovede (A/B prepínače), #197 — nahrávky z auta (replay), #185 — test v aute, #173 — stlmenie počas jazdy
 

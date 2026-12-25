@@ -1,7 +1,7 @@
 # #234 — Trubbo Beta ako samostatná appka vedľa App Store verzie
 
-**Triage:** enhancement · ready-for-agent
-**Status:** 2026-11-12 plán skontrolovaný (SOUND), ďalej 234.1
+**Triage:** enhancement · done
+**Status:** 2026-12-25: Trubbo Beta je bežná cesta pre všetky beta buildy od buildu 87; skúška nákupov je v #217, krok 217.10. Predošlé označenie: enhancement · ready-for-agent · Staršie: 2026-11-12 plán skontrolovaný (SOUND), ďalej 234.1
 **Founder:** 2026-11-12 „radšej by som mal plnú betu aj s nákupmi“ · betu dostane len founder a Svitlana
 
 ## Prečo

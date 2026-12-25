@@ -1,7 +1,7 @@
 # #217 — Verejné vydanie v App Store
 
-**Triage:** enhancement · ready-for-agent (founder rozhodnutia 2026-11-01 nižšie)
-**Status:** 2026-11-01 plán. Nahrádza zvyšok #62 (cross-device, väzba nákupov) a zbiera otvorené body z #209, #140, #133, #61, #78, #155, #190, #207 do jedného poradia.
+**Triage:** enhancement · ready-for-human
+**Status:** 2026-12-25: v bete kúp balík otázok a vlastný balík (nič sa neplatí), zmaž appku, nainštaluj ju znova, prihlás sa a over, že všetko ostalo. Kroky sú v 217.10. Predošlé označenie: enhancement · ready-for-agent (founder rozhodnutia 2026-11-01 nižšie) · Staršie: 2026-11-01 plán. Nahrádza zvyšok #62 (cross-device, väzba nákupov) a zbiera otvorené body z #209, #140, #133, #61, #78, #155, #190, #207 do jedného poradia.
 **Súvisí:** #61 — Sign in with Apple, #62 — cross-device a väzba nákupov (týmto uzavretý), #93 — predplatné a balíky, #140 — nákup vlastného balíka cez StoreKit, #209 — App Store variant buildu, #212 — hra spolu, [release-flow.md](../setup/release-flow.md)
 
 ## Cieľ
@@ -183,3 +183,7 @@ potrebuje 217.6) → 217.9 → TF build na požiadanie → 217.10 → 217.11 →
    každému. Nechať zapnutú, alebo do vydania vypnúť a zapnúť neskôr?
    **Rozhodnuté 2026-11-01:** v App Store builde skrytá, kým ju founder s blízkymi neotestuje; v TestFlighte viditeľná;
    zapnutie prepínačom `multiplayer_enabled_app_store` bez novej verzie (PR #661, [app-switches.md](../setup/app-switches.md)).
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#217 — Verejné vydanie v App Store** (founder 2026-11-01; 217.2 PR #663 + 217.3 PR #664 nasadené, Hra spolu v store skrytá PR #661, 217.4 PR #731, 217.5–217.9 hotové 11-04/05; 217.11 1.2 build 84 podaná do review 11-06; súbežne 217.10 test na zariadení → 217.12) — všetky zvyšné body pred vydaním v jednom poradí; nákupy a postup idú s Apple účtom (aj vlastné balíky kúpené pred prihlásením); 1.1 vyjde sama po schválení, verejný štart s 1.2; Hra spolu v App Store skrytá do otestovania — [plan](../issues/issue-217-app-store-launch.md)

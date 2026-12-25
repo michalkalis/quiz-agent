@@ -18,3 +18,6 @@ Saying "start" while looking at a delivered pack (OrderProgress with the "Start 
 
 > - [ ] #117 Voice "start" plays the visible delivered pack — [plan](../issues/issue-117-voice-start-pack-context.md) — filed 2026-07-20 from #111 residual R1 (founder-confirmed follow-up): saying "start" on a delivered pack screen starts a *generic* quiz, not that pack — voice-first gap in the #95 pack flow. **triaged, needs light issue prep (direction + tracks)**; coordinate with #113 — QuizViewModel decomposition (routeCommand moves there).
 
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] #117 — Voice „start“ plays the visible delivered pack — [plan](../issues/issue-117-voice-start-pack-context.md) — triaged, needs ľahkú prípravu issue (smer + tracky); koordinovať s #113 (QuizViewModel decomposition)

@@ -1,7 +1,7 @@
 # #242 — Extra kategórie zadarmo na striedačku
 
-**Triage:** enhancement · ready-for-agent
-**Status:** plán (2026-11-22)
+**Triage:** enhancement · waiting
+**Status:** 2026-12-25: bežia Harry Potter, filmy, videohry, Vianoce aj trendové kategórie. Pripraviť ďalšiu výmenu a po nej vyhodnotiť, koľko sa hrajú. Predošlé označenie: enhancement · ready-for-agent · Staršie: plán (2026-11-22)
 **Session:** quiz-agent-fd · 2026-11-22
 
 ## Cieľ
@@ -74,3 +74,7 @@ Katalóg je v kóde (`apps/quiz-agent/app/extra_categories.py`). Výmena = v PR 
 
 - Bez obsahu je funkcia prázdna: päť kategórií × 60 otázok × tri jazyky je asi 900 schválených otázok, najväčšia časť práce.
 - Kategória, ktorú hráč rozohral, zmizne pri výmene. Zmierenie: na karte vidieť, dokedy je dostupná.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#242 — Extra kategórie zadarmo na striedačku** (founder 2026-11-22) — platené kategórie zatiaľ nie; tri bezplatné tematické kategórie naraz, mesačná výmena, v rade za stálymi; server, appka aj 804 overených otázok (Harry Potter, Superhrdinovia, Techno a klubová scéna, Rozprávky a animáky; sk/cs/en) hotové a v produkcii za vypnutým vypínačom; ostáva test foundera v bete (TestFlight build na požiadanie), potom zapnúť vypínač; výmena 23. 12. — [plán](../issues/issue-242-extra-categories-rotation.md) · [rešerš](../research/paid-extra-categories-2026-11-22.md) **12-04:** vlna 2 naživo: 1 575 schválených otázok (Videohry, Hunger Games, Duna, Filmové rozprávky sk/cs, doplnenie Superhrdinov a Techna), Techno sa ukáže 23. 12. **12-07:** Vianočné zvyky naživo (sk/cs/en po 70 otázok, do 6. 1.) **12-08:** Harry Potter (sk/cs/en) a Animáky (cs/en) doplnené na 70, znova viditeľné

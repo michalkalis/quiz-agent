@@ -1,6 +1,7 @@
 # #182 — Custom pack: hrať hneď po prvej otázke (inkrementálne generovanie)
 
-**Triage:** done (agent-side) — PR #166 MERGED 2026-09-17, rampa dávok 1/2/4/8 = follow-up PR 2026-09-18; DEPLOYNUTÉ 2026-09-21 (migrácia na prode, pack-api v69, quiz-agent v115); open = `mba` session worker na novom main (founder krok), founder e2e z TestFlightu
+**Triage:** enhancement · done
+**Status:** 2026-12-25: naživo od 2026-09-21; balíky robí serverový worker, worker na Macu je len záloha (#207). Predošlé označenie: done (agent-side) — PR #166 MERGED 2026-09-17, rampa dávok 1/2/4/8 = follow-up PR 2026-09-18; DEPLOYNUTÉ 2026-09-21 (migrácia na prode, pack-api v69, quiz-agent v115); open = `mba` session worker na novom main (founder krok), founder e2e z TestFlightu
 
 ## Cieľ
 
@@ -82,3 +83,7 @@ appka povie „pripravujem ďalšiu otázku“ a pokračuje, keď otázka doraz�
 - iOS: unit testy OrderPackViewModel (hrateľné počas in_progress),
   QuizViewModel (awaiting → asking / finished).
 - E2E na zariadení = founder (objednávka z TF, štart po prvej dávke).
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] Research (iná session, founder 2026-09-18): custom pack — po zaplatení ukázať prvú vygenerovanú otázku a spýtať sa „spokojný / upraviť prompt“ (objednávka sa neruší, mení sa len prompt); doriešiť právo na vrátenie pri nespokojnosti s otázkami a stav, keď používateľ zabije appku pred úpravou promptu — nadväzuje na [#182](../issues/issue-182-incremental-pack-play.md)

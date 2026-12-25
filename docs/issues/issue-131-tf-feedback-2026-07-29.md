@@ -1,6 +1,7 @@
 # #131 — TF feedback 2026-07-29: voice-screen layout v2, timer, submit OOPS, result skip state
 
-**Triage:** Approved (founder feedback batch, TestFlight staging build with the 2026-07-28 redesign)
+**Triage:** enhancement · done
+**Status:** 2026-12-25: v App Store od 1.1, obrazovka výsledku odvtedy prerobená (#250). Predošlé označenie: Approved (founder feedback batch, TestFlight staging build with the 2026-07-28 redesign)
 **Source:** founder on-device test 2026-07-29 ~10:34–10:44 (4 screenshots in session)
 
 Founder feedback partially **supersedes the 2026-07-28 ListenBar addendum** (docs/design/ui-variants-2026-07-28-decisions.md): the docked bar stays, but the think-chip removal + answer-mode bar swap did not survive contact with real use.

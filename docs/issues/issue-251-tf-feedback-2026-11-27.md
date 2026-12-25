@@ -1,6 +1,7 @@
 # Issue #251 — TF test 2026-11-27: pripomienky k 1.3
 
-**Triage:** in progress · founder 2026-11-27 (TF 1.3 build 94, tá ide do App Store bez týchto zmien; App Store prípravu robí session quiz-agent-1d)
+**Triage:** enhancement · done
+**Status:** 2026-12-25: všetko okrem animácie po „Štart“ vyšlo v 1.3 a 1.4; animáciu founder 11-27 odložil, je v zozname Neskôr. Predošlé označenie: in progress · founder 2026-11-27 (TF 1.3 build 94, tá ide do App Store bez týchto zmien; App Store prípravu robí session quiz-agent-1d)
 
 ## Pripomienky foundera
 
@@ -28,3 +29,7 @@
 - [x] 251.8 — tipy hlasom (PR #1028, TF 1.3 b96) (founder 11-30): pri potvrdení „Ak to nesedí, povedz: znova. Inak sa odpoveď o chvíľu potvrdí sama.“ v kvízoch 1, 2, 3, 10, 20, 40…, pri prvej hlasovej odpovedi (bez automatického potvrdenia len prvá veta); „Odpovedať môžeš aj skôr. Povedz: odpovedz.“ v kvízoch 4, 8, 15, 25, 35, 85, potom zdvojnásobenie, na 4. otázke ak hráč nechal dobehnúť čas na 3., inak na 5.; odpočet počas tipu stojí
 - [x] 251.9 — povely berú aj blízke podoby (founder 11-30: „ak si užívatelia nezapamätajú presné znenie“): odpovedať/odpovedám, preskočiť, ďalšie, zopakovať, odznova, koniec… vo všetkých jazykoch; appka sama ďalej hovorí a ukazuje „odpovedz“ (PR #1028, TF 1.3 b96)
 - [x] 251.6 (nahradené 251.8) — hlasový tip: text a chvíľa čakajú na druhú rozhodovaciu stránku (návrh: „Na koniec času čakať nemusíš…“, keď hráč prvýkrát nechá dobehnúť celý čas, inak na 5. otázke)
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#251 — TF test 2026-11-27: pripomienky k 1.3** (founder) — hotové v TF 1.3 b96: vysvetlenie po verdikte, sekundy na „Ďalej“ len pri odpočte, zoznam otázok dennej výzvy, odmena na Home, povely pri „Premýšľaj“ v kvízoch 1–3, 10, 20…, bez „Premýšľaj ešte“, tipy hlasom (odpočet počas nich stojí), povely berú blízke podoby; ostáva animácia po „Štart“ (neskôr natívne) — [plán](../issues/issue-251-tf-feedback-2026-11-27.md)

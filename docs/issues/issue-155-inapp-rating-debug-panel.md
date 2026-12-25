@@ -1,8 +1,8 @@
 # Issue 155: In-app question rating panel (TestFlight-only debug feature)
 
-**Triage:** enhancement · ready-for-agent — start precondition: #154 ratings API deployed
+**Triage:** enhancement · done
 **Reversibility:** a (iOS commits only; talks to the #154 API)
-**Status:** Created from the gen-pipeline joint review 2026-08-09 (candidate 14; D24 incl. its two refinements, D20). Founder pick 2026-08-14 in-session: button on question/result screen → rating panel.
+**Status:** 2026-12-25: všetky tri časti sa používajú, hodnotenie otázok je v beta buildoch. Predošlé označenie: enhancement · ready-for-agent — start precondition: #154 ratings API deployed · Staršie: Created from the gen-pipeline joint review 2026-08-09 (candidate 14; D24 incl. its two refinements, D20). Founder pick 2026-08-14 in-session: button on question/result screen → rating panel.
 **Created:** 2026-08-14
 
 ## Context

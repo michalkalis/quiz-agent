@@ -1,8 +1,8 @@
 # Issue #56 — iOS text localization (String Catalog)
 
-**Triage:** refactor · in progress
+**Triage:** refactor · done
 **Reversibility:** a
-**Status:** Plan written 2026-06-12; atomized into 9 Ralph `- [ ]` tasks + 1 `- [HUMAN]` 2026-06-13. **Reviewed + fact-corrected 2026-06-15** against the live codebase (see "Review corrections" below); phase 1 (56.1a/56.1b) started on the local machine. English is the source language; Slovak and other languages come later as pure translation work in the catalog.
+**Status:** 2026-12-25: appka je v štyroch jazykoch; kontrola dlhých textov (pseudojazyk) je v #240. Predošlé označenie: refactor · in progress · Staršie: Plan written 2026-06-12; atomized into 9 Ralph `- [ ]` tasks + 1 `- [HUMAN]` 2026-06-13. **Reviewed + fact-corrected 2026-06-15** against the live codebase (see "Review corrections" below); phase 1 (56.1a/56.1b) started on the local machine. English is the source language; Slovak and other languages come later as pure translation work in the catalog.
 
 ### Review corrections (2026-06-15) — plan vs. verified codebase state
 

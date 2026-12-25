@@ -1,7 +1,7 @@
 # #222 — Presun backendu z Fly.io na Hetzner
 
-**Triage:** chore · ready-for-agent
-**Status:** 2026-11-02 founder: presunúť na Hetzner, údržbu (zálohy, aktualizácie, dohľad) robí agent; server vytvára agent; Fly zrušiť po skončení App Store review. Founder má Hetzner účet.
+**Triage:** chore · done
+**Status:** 2026-12-25: presun hotový 2026-11-06, Fly úplne zrušené 2026-12-02 (PR #1069). Predošlé označenie: chore · ready-for-agent · Staršie: 2026-11-02 founder: presunúť na Hetzner, údržbu (zálohy, aktualizácie, dohľad) robí agent; server vytvára agent; Fly zrušiť po skončení App Store review. Founder má Hetzner účet.
 **Súvisí:** #217 — verejné vydanie v App Store · [analýza nákladov](../research/hetzner-migration-cost-2026-11-02.md)
 
 ## Cieľ
@@ -60,3 +60,7 @@ Limity (vytváranie identít, auth, miestnosti) idú podľa IP. Dnes `quiz_share
 ## Založenie servera — potrebné od foundera
 
 API token (raz): Hetzner Console → projekt → **Security** → **API tokens** → **Generate API token**, oprávnenie **Read & Write** → hodnotu vložiť do root `.env` ako `HCLOUD_TOKEN=...` (nie do chatu).
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#222 — Presun backendu na Hetzner** (founder 2026-11-02) — jeden Hetzner server namiesto Fly, údržbu robí agent; počas App Store review sa prod nemení, prepnutie po schválení 1.1, Fly ostane len ako presmerovač pre staré buildy; **11-06 prepnuté, prod na Hetzneri**, ostáva upratanie Fly po 7 dňoch — [plan](../issues/issue-222-hetzner-migration.md)

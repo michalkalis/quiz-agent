@@ -1,6 +1,7 @@
 # #239 — Partia v dennej výzve (týždenná tabuľka s kamarátmi)
 
-**Triage:** ready-for-agent · enhancement
+**Triage:** enhancement · done
+**Status:** 2026-12-25: postavené 2026-11-18, do App Store išlo s verziou 1.3; test na dvoch zariadeniach (239.5) nie je nikde zapísaný. Predošlé označenie: ready-for-agent · enhancement
 **Session:** quiz-agent-47 · 2026-11-18
 
 ## Cieľ

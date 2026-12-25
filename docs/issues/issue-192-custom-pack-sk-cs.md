@@ -1,6 +1,7 @@
 # #192 — Vlastné balíky v slovenčine a češtine (natívne generovanie)
 
-**Triage:** enhancement · ready-for-human
+**Triage:** enhancement · done
+**Status:** 2026-12-25: vlastné balíky sa generujú v sk a cs od 2026-10-07; nákup na telefóne je v #217, krok 217.10. Predošlé označenie: enhancement · ready-for-human
 **Založené:** 2026-10-07 (founder: „vlastné balíky v slovenčine a češtine“)
 **Nadväzuje na:** TODO „Custom packy: natívne generovanie v jazyku promptu“ (founder 2026-09-01, pri príprave #168 — batch preklad SK/CS, DD15)
 

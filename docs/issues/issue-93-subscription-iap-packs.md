@@ -1,7 +1,7 @@
 # #93 — Subscription IAP + balíčky otázok + free-tier sizing
 
-**Triage:** ready-for-agent (class b under 2026-07-10 rails: maker≠checker + [HUMAN] gates) · monetization · autonomous/orchestrated execution permitted with maker≠checker review rails and `[HUMAN]` steps preserved (founder decision 2026-07-10; supersedes the earlier "ready-for-human, Ralph never")
-**Status:** ready — re-prep complete, `issue-93-execution-prompts.md` regenerated 2026-07-10 (Reviewed column + per-session review legs + model routing; both execution modes). Executable via mode (a) autonomous loop or mode (b) Fable orchestration.
+**Triage:** monetization · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25. Predošlé označenie: ready-for-agent (class b under 2026-07-10 rails: maker≠checker + [HUMAN] gates) · monetization · autonomous/orchestrated execution permitted with maker≠checker review rails and `[HUMAN]` steps preserved (founder decision 2026-07-10; supersedes the earlier "ready-for-human, Ralph never") · Staršie: ready — re-prep complete, `issue-93-execution-prompts.md` regenerated 2026-07-10 (Reviewed column + per-session review legs + model routing; both execution modes). Executable via mode (a) autonomous loop or mode (b) Fable orchestration.
 **Created:** 2026-07-08
 **Reversibility:** class b — payments/monetization. NOT "Ralph never" anymore: executable either (a) autonomously via a deliberately-launched fresh-context loop, or (b) via a Fable coordinator orchestrating subagents — both under the maker≠checker + `[HUMAN]`-gate rails in `## Execution model (re-prep 2026-07-10)` (founder decision 2026-07-10).
 

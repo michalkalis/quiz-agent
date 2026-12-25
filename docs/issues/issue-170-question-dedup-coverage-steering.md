@@ -1,7 +1,7 @@
 # #170 — Coverage-driven dedup: pozitívne riadenie tém pre priame generovanie otázok
 
-**Triage:** backend/content · ready-for-human
-**Status:** Session E HOTOVÁ 2026-09-07 na integračnej vetve `feat/170-coverage-dedup` (170.8 profil prísnosti `strictness.py` + 170.9 strop odpovedí v `DedupStage`, počítadlo `count_answer_key` v pgvector store; Session C zmergovaná PR #105 po prevesení migrácie za #168 `c7e2b45a90d3`). **Nič do main/produ** (founder 09-04). Ďalej na vetve: F (QA embedding vetva), G (sudca + replay), H, I.
+**Triage:** backend/content · deferred
+**Status:** 2026-12-25: pripravené a vypnuté, zapnúť len ak budú duplicity znova problém. Predošlé označenie: backend/content · ready-for-human · Staršie: Session E HOTOVÁ 2026-09-07 na integračnej vetve `feat/170-coverage-dedup` (170.8 profil prísnosti `strictness.py` + 170.9 strop odpovedí v `DedupStage`, počítadlo `count_answer_key` v pgvector store; Session C zmergovaná PR #105 po prevesení migrácie za #168 `c7e2b45a90d3`). **Nič do main/produ** (founder 09-04). Ďalej na vetve: F (QA embedding vetva), G (sudca + replay), H, I.
 **Created:** 2026-09-03
 **Reversibility:** `b` — potvrdené v Phase 1 a spresnené v Phase 2 (D8/D9): alembic migrácia nutná (4 nullable stĺpce na `questions`; **žiadna zmena vector indexu** — D9). Všetko ostatné aditívne za feature flagmi default OFF. → `ready-for-human`, nie Ralph.
 
@@ -354,3 +354,7 @@ Každé kritérium je falzifikovateľné a menuje spôsob overenia. Príkazy sa 
 | 6 · Split             | ✅ done | 12 sedení (A–L) + 2 founder brány → [`issue-170-execution-prompts.md`](issue-170-execution-prompts.md); 19 úloh (pribudlo 170.14b) |
 
 **Last updated:** 2026-09-03 · **Next:** finalize (`/triage`) → `ready-for-human` (trieda `b`) · **Gate attempts:** P3 3/3 (+1 founder-approved) · P5 3/3 (+1 founder-approved) · **Finálne verdikty:** P3 ready-check READY · design-soundness SOUND 0.89 · P5 ready-check READY · design-soundness SOUND 0.88 (nity cyklu 4 zapracované v Phase 6)
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#170 — Coverage-driven dedup: pozitívne riadenie tém pre priame generovanie** (founder 2026-09-03) — **kód kompletný 2026-09-09 na integračnej vetve `feat/170-coverage-dedup`** (sedenia A–I, PR #83–#123; 5 prepínačov default OFF, číta ich len `scripts/generate_pack.py`, worker/prompt voči main byte-identické). **Prod PRIPRAVENÝ 09-09** (PR #128 v main, migrácia + backfilly na prode hotové, quiz-pack-api v67), generovanie ostáva po starom (5 prepínačov OFF); A/B guard (J) + slepé hodnotenie (F2) až keď duplikáty budú reálny problém; sudca šedej zóny = subscription (gpt-5-mini → Sonnet), žiadny API kredit v session; otvorené: `general` (93 živých) bez podtém → pred J prekategorizovať novým skriptom na taxonómiu R1 (nie koreňový `recategorize_corpus.py`), inak founder mení R2/A18; follow-upy pred zapnutím v pláne § Prod pripravený — [plan](../issues/issue-170-question-dedup-coverage-steering.md) · [execution prompts](../issues/issue-170-execution-prompts.md) · handoff `docs/handoffs/handoff-2026-09-09-1330.md` (na vetve) · [research](../research/question-dedup-strategy.md)

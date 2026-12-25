@@ -1,6 +1,7 @@
 # #253 — Úvodné nastavenie pred hraním, jednoduchší Úvod, čas v rýchlej hre
 
-**Triage:** enhancement · in-progress (nový úvod zlúčený 2026-12-06 v PR #1111, čaká na test foundera v appke)
+**Triage:** enhancement · done
+**Status:** 2026-12-25: úvodné nastavenie zrušené v #257 (Úvod ako nastavenie hry) 2026-12-08, pevný čas v rýchlej hre je v App Store. Predošlé označenie: enhancement · in-progress (nový úvod zlúčený 2026-12-06 v PR #1111, čaká na test foundera v appke)
 **Stav 2026-12-08:** úvodné nastavenie pred hraním je zrušené v #257.6 (nový hráč ide rovno na Úvod); čas v rýchlej hre ostáva. Nižšie je história.
 **Zdroj:** founder 2026-11-29 po teste buildu s #252 (Herný režim, Režim zvuku na Úvode); rozhodnutia na dvoch stránkach `/decide` (session quiz-agent-15), odpovede 2026-11-29/30.
 **Nadväzuje:** #252 (Ukrajinčina a nastavenia na Úvode), #224.8 (rýchly kvíz), #243 (hlasová navigácia).
@@ -102,3 +103,7 @@ Ukrajinčina (beta): preložiť podľa pravidiel 21 až 26 v `copy-style.md`, pr
 - 2026-12-03: kontrola textov (pravidlá 3 a 22 v `copy-style.md`): „Preskoč“ / „Přeskoč“ / «Пропусти» v rozkazovacom spôsobe, nie neurčitok.
 - 2026-12-03: vetva zlúčená s `main` po PR #1062 (s deťmi aj „Na čas“): s deťmi Kto → vek → tempo → zvuk, s Preskoč, tlačidlom dole a mikrofónom po našom vysvetlení.
 - 2026-12-06: nový úvod (nastavenie namiesto onboardingu, „Preskoč“, tlačidlo dole, bez prepínača, mikrofón až po našom vysvetlení) zlúčený v PR #1111, server s novými udalosťami nasadený. Slabé miesta: hlasový štart v CarPlay čaká na vysvetlenie mikrofónu na telefóne; odsunutie vysvetlenia mikrofónu sa ráta ako prečítané.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#253 — Úvodné nastavenie pred hraním a čas v rýchlej hre** (founder 2026-11-29) — 3 kroky pri každom novom hraní (kto hrá, Na čas/Na pohodu, Audio režim; 12-01 ťuk posunie, potiahnutie späť, nové texty, s deťmi krok veku), Úvod s kartou „Ako hráš“ (12-01 aj Jazyk a Náročnosť, denná výzva ako jeden riadok), rýchla hra s pevným časom a bez pauzy, písomná hra bez automatickej klávesnice; ilustrácie volieb hotové (PR #1048), denná výzva bez dátumu s odmenou a odohranými dňami (PR #1049); s deťmi aj „Na čas“ s dlhším časom podľa veku (12-02); 12-03 founder schválil „Preskoč“, nastavenie namiesto úvodu a spätný krok (bez prepínača, mikrofón až po našom vysvetlení), `onboarding_finished` nahrádza `start_setup_shown`/`start_setup_completed`/`start_setup_skipped`, zlúčené 12-06 v PR #1111, čaká na test foundera v appke — [plan](../issues/issue-253-start-setup-and-quick-timing.md)

@@ -225,3 +225,7 @@ Work the sub-sections in order (A → G) as independent commits; nothing here ha
 - [ ] seccost-2: a deliberately failed order run persists non-zero `llm_cost_usd` / `search_cost_cents`.
 - [ ] seccost-7: a request with a `\x80` byte in `Authorization` returns 401, not 500 (pytest).
 - [ ] Backend suites green for both services; deployed to prod; TODO line for #152 updated.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] #152 — Arch review 2026-08 small findings collector — [plan](../issues/issue-152-arch-review-small-findings.md) — 33 minor findings (14 verified), one triage session top-to-bottom

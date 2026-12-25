@@ -1,7 +1,7 @@
 # #99 — Question-formulation craft v2 (G3 blind-rating fixes)
 
-**Triage:** enhancement · agent-phases-done
-**Status:** Phases 1–3 **DONE 2026-07-16** (prompt rules 9–12 + scorer caps + `units_reason`/`undated_record_reason` guards + proxies + tests; regression results in §6). Remaining = **Phase 4 founder gate at un-park** (blind-rate a fresh batch with the new rules; settles `GENERATION_MODEL` — parity → glm-5.2). Generation stays **PARKED**; no generation run, no corpus writes happened.
+**Triage:** enhancement · done
+**Status:** 2026-12-25: pravidlá v zadaní; hodnotenie foundera nahradili kolá #164, #203 a #211, generovanie dávno beží. Predošlé označenie: enhancement · agent-phases-done · Staršie: Phases 1–3 **DONE 2026-07-16** (prompt rules 9–12 + scorer caps + `units_reason`/`undated_record_reason` guards + proxies + tests; regression results in §6). Remaining = **Phase 4 founder gate at un-park** (blind-rate a fresh batch with the new rules; settles `GENERATION_MODEL` — parity → glm-5.2). Generation stays **PARKED**; no generation run, no corpus writes happened.
 
 ## 1. Why — what the G3 ratings showed
 

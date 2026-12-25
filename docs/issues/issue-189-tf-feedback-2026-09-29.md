@@ -1,6 +1,7 @@
 # #189 — TF feedback 2026-09-29 (AirPods, mimo auta, slovenský kvíz)
 
-**Triage:** code-complete (2026-09-29) · open = TF test na požiadanie (Pencil D hotový 2026-10-05, PR #220) · **Build:** TF z `6310b647` (2026-09-25) · **Zdroj:** founder poznámky + 5 screenshotov, Sentry 08:43–09:04 UTC, Fly logy
+**Triage:** enhancement · done
+**Status:** 2026-12-25: v App Store od 1.1. Predošlé označenie: code-complete (2026-09-29) · open = TF test na požiadanie (Pencil D hotový 2026-10-05, PR #220) · **Build:** TF z `6310b647` (2026-09-25) · **Zdroj:** founder poznámky + 5 screenshotov, Sentry 08:43–09:04 UTC, Fly logy
 
 ## Nálezy a diagnóza
 

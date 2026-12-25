@@ -1,7 +1,7 @@
 # #233 — Vlastný balík: kontrola témy pred platbou
 
-**Triage:** enhancement · ready-for-agent
-**Status:** 2026-11-11 server NASADENÝ a overený naostro (PR #775); appka zlúčená, k hráčom príde s buildom 1.3; ostáva 233.5 test na zariadení
+**Triage:** enhancement · done
+**Status:** 2026-12-25: server aj appka v App Store od 1.3. Predošlé označenie: enhancement · ready-for-agent · Staršie: 2026-11-11 server NASADENÝ a overený naostro (PR #775); appka zlúčená, k hráčom príde s buildom 1.3; ostáva 233.5 test na zariadení
 **Founder:** 2026-11-11 „najlepšie by bolo, keby je informovaný, že zadal nepovolenú tému a nech vyberie niečo iné“
 
 ## Prečo

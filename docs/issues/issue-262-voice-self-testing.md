@@ -1,6 +1,7 @@
 # #262 — Samostatné testovanie hlasu z nahrávok bety
 
-**Triage:** enhancement · in-progress
+**Triage:** enhancement · ready-for-agent
+**Status:** 2026-12-25: koniec nahrávania sa už skúša na reálnych nahrávkach. Ďalej viac údajov k nahrávke, povely, označovanie a pravidelný beh pred vydaním. Predošlé označenie: enhancement · in-progress
 **Zdroj:** founder 2026-12-13: „je potrebné, aby si vedel mega sám testovať. Brať nahrávky z beta appky a používať pri testovaní a zvyšovaní kvality rozpoznávania odpovedí.“ Nadväzuje na #197 — vzorky hlasu z bety.
 
 ## Čo už existuje (overené 2026-12-13)
@@ -37,3 +38,7 @@
 ## Otvorené
 
 - Krok 3 mení, čo beta nahráva (aj povely, nielen odpovede): text súhlasu a zásady súkromia treba doplniť; rozhoduje founder.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#262 — Samostatné testovanie hlasu z nahrávok bety** (founder 2026-12-13) — agent prehráva reálne nahrávky z bety cez ukončenie nahrávania, povely a rozpoznanie odpovede bez človeka pri telefóne; krok 1 (ukončenie nahrávania na reálnych nahrávkach) v práci — [plán](../issues/issue-262-voice-self-testing.md)

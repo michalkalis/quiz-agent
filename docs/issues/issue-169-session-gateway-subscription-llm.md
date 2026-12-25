@@ -1,7 +1,7 @@
 # #169 — Session gateway: dev pipeline na Claude Code subscription
 
-**Triage:** backend/content · in-review (PR)
-**Status:** DONE — PR #67 merged 2026-09-02; follow-up: sudcovia OFF v session režime
+**Triage:** backend/content · done
+**Status:** 2026-12-25: PR #67 zlúčený 2026-09-02, cesta sa denne používa. Predošlé označenie: backend/content · in-review (PR) · Staršie: DONE — PR #67 merged 2026-09-02; follow-up: sudcovia OFF v session režime
 **Created:** 2026-09-02
 **Reversibility:** `a` — additívne; `LLM_GATEWAY` unset/`direct`/`openrouter` = nezmenené správanie. Nikdy nenasadené na Fly (dev-only prepínač).
 

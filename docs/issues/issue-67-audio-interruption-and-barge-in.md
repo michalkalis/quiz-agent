@@ -1,6 +1,7 @@
 # Issue #67 — Bug: audio interruption misses the streaming path; barge-in is structurally dead
 
-**Triage:** bug · Part A done / Part B deferred
+**Triage:** bug · ready-for-human
+**Status:** 2026-12-25: počas otázky si nechaj zavolať, zlož a pozri, či kvíz pokračuje a mikrofón počúva. Predošlé označenie: bug · Part A done / Part B deferred
 
 **Status (2026-07-06):** Part A shipped via #77 task 77.2 (ce349bd, teardown refactored into `AudioService.interruptionTeardown`). Part B barge-in deferred by founder decision 2026-07-02 (out of #77 scope).
 - [HUMAN] on-device phone-call-interruption recovery check not yet verified (sim-only tests so far).
@@ -57,3 +58,8 @@ infrastructure** with a TODO so it isn't mistaken for working. Recommend decidin
 
 > - [~] #67 Bug: audio interruption + barge-in — **Part A ✓ shipped via #77 task 77.2 (`ce349bd`, 2026-07-03); Part B barge-in deferred post-MVP (founder 2026-07-05). Remaining: `[HUMAN]` on-device phone-call-interruption recovery check** — [plan](../issues/issue-67-audio-interruption-and-barge-in.md) — Was: **HIGH (verified).** Part A: phone-call interruption during streaming STT calls batch `stopRecording()` (guards on nil `audioRecorder`) → `AVAudioEngine` keeps running, VM stranded; `stopStreamingRecording()` never called from `handleInterruption`. Part B: barge-in structurally dead — `setTTSPlaybackActive(true)` never called in prod (needs session-design decision)
 
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] #67 — Bug: audio interruption + barge-in — [plan](../issues/issue-67-audio-interruption-and-barge-in.md) — Part A shipped cez 77.2; Part B barge-in deferred post-MVP; remaining = `[HUMAN]` phone-call recovery check
+>
+> - [ ] #67-B barge-in — **founder decision 2026-07-05: MVP ships without barge-in**; revisit post-MVP po reálnom testovaní v aute

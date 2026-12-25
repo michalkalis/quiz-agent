@@ -1,8 +1,8 @@
 # Issue 108: Driving UX papercuts (re-record, timer-in-button, idle-timer)
 
-**Triage:** enhancement · ready-for-agent
+**Triage:** enhancement · done
 **Reversibility:** a
-**Status:** From founder car-test feedback 2026-07-16; investigated via /triage 2026-07-17; B design direction locked 2026-07-17 (design-first, simple, Waze-like) → ready-for-agent
+**Status:** 2026-12-25: v App Store od 1.1. Predošlé označenie: enhancement · ready-for-agent · Staršie: From founder car-test feedback 2026-07-16; investigated via /triage 2026-07-17; B design direction locked 2026-07-17 (design-first, simple, Waze-like) → ready-for-agent
 **Created:** 2026-07-17
 
 **Per-item readiness:** A and C are CONFIRMED root cause, commits-only, machine-evaluable — agent-executable now. B is design-first per founder decision (below): draft the `.pen` frame, get founder sign-off in-session, then implement.

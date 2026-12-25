@@ -1,6 +1,7 @@
 # #256 — Odlíšenie od AI asistentov: hra spolu, viditeľné overenie, pamäť otázok
 
-**Triage:** enhancement · ready-for-agent
+**Triage:** enhancement · ready-for-human
+**Status:** 2026-12-25: v bete zapnutý. Zahraj pár kôl hlasom aj bez hlasu, skús hru spolu na dvoch telefónoch a povedz, či ho zapnúť všetkým. Predošlé označenie: enhancement · ready-for-agent
 **Founder:** 2026-12-03 (session quiz-agent-eb, dve stránky /decide)
 **Súvisí:** [#212 — Hra spolu](issue-212-multiplayer-same-room.md) · [#217 — Verejné vydanie v App Store](issue-217-app-store-launch.md) · [#229 — audit vyhľadávania a duplicít](issue-229-vector-search-dedup-audit.md) · [#238 — kontroly kvality otázok](issue-238-question-qa-gates.md) · [#182 — hranie balíka po dávkach](issue-182-incremental-pack-play.md) · rešerš [ai-assistants-quiz-competition-2026-11-07](../research/ai-assistants-quiz-competition-2026-11-07.md)
 
@@ -150,3 +151,7 @@ Rozhodnutia foundera 12-05: pred zapnutím to prekliká agent v simulátore prot
 - Nové platené položky, obmedzenie veľkosti partie, doplnky len pre Plus, zastavenie hry spolu s ponukou.
 - App Store obrázky vedené hrou spolu (možno neskôr).
 - Nález z #229, že každý nový hráč začína tými istými 50 otázkami: patrí do #229.
+
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] **#256 — Odlíšenie od AI asistentov: hra spolu, viditeľné overenie, pamäť otázok** (founder 2026-12-03) — hra spolu ide do verejnej verzie, žiadne nové nákupy; staviam: pamäť odohraných otázok na serveri, „Overené · zdroj“ na výsledku, počty overených pri vlastnom balíku; rozhodnuté 12-03: limit len na hlas (100 hlasových odpovedí zadarmo, hra spolu ráta len hlas hostiteľa), balík 100 za 1,99 €, hra spolu verejne hneď, vlastný balík pre partiu ako riadok v Mojich balíkoch → [plán](../issues/issue-256-differentiation-from-assistants.md)

@@ -1,6 +1,7 @@
 # #199 — Stráženie zásoby otázok + Trubbo Plus s mesačným limitom
 
-**Triage:** enhancement · in-progress
+**Triage:** enhancement · done
+**Status:** 2026-12-25: stráženie zásoby aj Trubbo Plus naživo, texty nahrané s 1.2 a 1.3; drahší plán rieši #227 (Trubbo Max). Predošlé označenie: enhancement · in-progress
 **Založené:** 2026-10-10 (founder: aktívna kontrola stavu otázok, aby sa napr. čerstvé otázky zo zábavy generovali vopred; predplatné „bez limitu“ sa dá zneužiť nonstop hraním)
 **PR:** #358 (199.1 + plán), #359 (199.2), #357 (199.4), #361 (199.3)
 

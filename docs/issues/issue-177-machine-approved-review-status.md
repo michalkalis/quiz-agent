@@ -1,6 +1,7 @@
 # #177 — Strojové schválenie: čisté EN otázky idú pri importe rovno do `approved`
 
-**Triage:** `ready-for-human` · founder rozhodnutie 2026-09-10 · mení pravidlo z 2026-08-28 (PR #81)
+**Triage:** feature · done
+**Status:** 2026-12-25: zlúčené (PR #140); či smie otázka bez overenia na webe do App Store, rozhodla #238: nie, len po kontrole faktov (founder 2026-12-04). Predošlé označenie: `ready-for-human` · founder rozhodnutie 2026-09-10 · mení pravidlo z 2026-08-28 (PR #81)
 **Stav:** T1–T6 implementované 2026-09-10 na vetve `feat/177-machine-approved-review-status` (oba backend suity zelené); čaká review + merge
 **Súvisí:** #176 (TF štítky), #168 (coverage bary počítajú approved-only EN), CONTEXT.md „Review status × build channel“
 

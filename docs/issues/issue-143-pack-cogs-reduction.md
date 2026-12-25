@@ -1,7 +1,7 @@
 # #143 — Custom-pack COGS reduction (pack_30 ≈ $4.23 → sustainable margin)
 
-**Triage:** enhancement · in-progress (interrupted)
-**Status:** started 2026-08-04 on mba; that session was cut off mid-step-1, right before the analytical cost model was filled in. mba cannot push (GitHub creds invalid there), so the file sat stranded locally until it was recovered onto main 2026-08-06. Pipeline call structure below is verified; the per-phase $ split is still missing.
+**Triage:** enhancement · ready-for-agent
+**Status:** 2026-12-25: jediná zmeraná objednávka stála 1,65 USD, chýba rozpad podľa krokov. Predošlé označenie: enhancement · in-progress (interrupted) · Staršie: started 2026-08-04 on mba; that session was cut off mid-step-1, right before the analytical cost model was filled in. mba cannot push (GitHub creds invalid there), so the file sat stranded locally until it was recovered onto main 2026-08-06. Pipeline call structure below is verified; the per-phase $ split is still missing.
 **Founder prompt:** 2026-08-04 — reduce pack generation COGS without visible quality loss. Retail €4.99, current COGS ≈ $4.23 → ~zero margin.
 
 ## Working hypothesis (verify with data first)
@@ -65,3 +65,6 @@ _To be filled from token measurement + live prices._
 
 > - [ ] #143 Custom-pack COGS reduction (pack_30 ≈ $4.23 vs €4.99 retail) — [plan](../issues/issue-143-pack-cogs-reduction.md) — started 2026-08-04 on mba, **session interrupted mid-measurement**; recovered onto main 2026-08-06 (mba can pull but not push — GitHub creds invalid there, `[HUMAN]` re-auth needed before any further mba run). Verified so far: ~700–720 LLM calls per pack, of which 420 = judge panel and 2 = generation → the spend is almost entirely QA, not writing. Open: per-phase $ split, real judge-benefit measurement, blind-eval prep (needs OpenRouter top-up). Parallel research the same evening: [Gemini quiz teardown](../research/gemini-quiz-teardown-2026-08-04.md) — two-speed pack model is an open founder product decision.
 
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [ ] #143 — Custom-pack COGS reduction (pack_30 ≈ $4.23 vs €8.99 retail od 2026-09-18) — [plan](../issues/issue-143-pack-cogs-reduction.md) — ~700 LLM callov/pack, 420 = judge panel; open = per-phase $ split + blind eval

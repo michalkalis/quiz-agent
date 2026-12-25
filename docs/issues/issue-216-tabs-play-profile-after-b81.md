@@ -1,6 +1,7 @@
 # #216 — Karty Hraj · Spolu · Profil po teste buildu 81
 
-**Triage:** approved (founder 2026-10-30) · **Návrh:** https://claude.ai/artifact/MJPWTXepxHeGxxaLcggyjr
+**Triage:** enhancement · done
+**Status:** 2026-12-25: hotové, pôvodný riadok je v archíve zoznamu úloh 2026-12-25. Predošlé označenie: approved (founder 2026-10-30) · **Návrh:** https://claude.ai/artifact/MJPWTXepxHeGxxaLcggyjr
 
 Founder otestoval TestFlight build 81 a vybral z variantov v návrhu: **B** (tri karty), **P2**
 (veľké logo, ktoré sa pri rolovaní zmenší do hornej lišty; len natívne, inak bez loga), **S1**

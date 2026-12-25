@@ -1,6 +1,7 @@
 # Issue #135 — Gen pipeline founder feedback round 2 (prompt genericization + call-count diet)
 
-**Triage:** ready-for-agent (D6/D7 confirmed by the founder in chat 2026-08-03)
+**Triage:** enhancement · ready-for-agent
+**Status:** 2026-12-25: ostáva porovnanie dvoch postupov, náklady a vyčistenie ukážok (T8 až T10). Predošlé označenie: ready-for-agent (D6/D7 confirmed by the founder in chat 2026-08-03)
 
 Founder reviewed the deep-review report (`docs/research/gen-pipeline-deep-review-2026-08-03.md`) on 2026-08-03 and gave line-by-line feedback. This issue captures the locked decisions and the implementation plan. Companion artifact: `docs/artifacts/few-shot-examples-2026-08-03.html` (full gold + anti-pattern pool shown to the founder).
 
@@ -68,3 +69,6 @@ Quality-relevant knob changes made under this issue, so a future quality regress
 
 > - [~] #135 Gen pipeline founder feedback round 2 — [plan](../issues/issue-135-gen-pipeline-founder-feedback-round-2.md) — **T1–T5+T7 SHIPPED 2026-08-03; T6 validácia RAN 2026-08-03 → FAIL → GATE_V2 zostáva OFF (v2 korelácia s founderom horšia než v1; fallback = 2-cluster experiment)**; zvyšok = T8 (A/B v blind teste), T9 (cost fáza), T10 (few-shot cleanup, vlastná session). Founder decisions 2026-08-03 on the deep-review report: generation model configurable (no fixed Fable; GLM/Kimi/DeepSeek candidates, blind test decides default), generic persona bez voice/driving framingu, kontrakt→hints (leakage rule ostáva hard), 80/20 text/MCQ, selector diet (2× overgen + ring-3), gate redesign 7→5 dimenzií + 1 call/judge (validovať na 36-rated kalibračnej sade), fact-first vs free-gen A/B, lacnejší fact-verify arbiter (founder carve-out z no-mini-class), O3 answerability check EARLY. Bedrock Claude stále locked (probe 2026-08-03) → OpenRouter only. D6/D7 CONFIRMED founderom v chate 2026-08-03 (2× overgen + ring-3; brána = 5 dim × 3 sudcovia × 1 call, validácia na 36-rated sade); zmeny nastavení sa evidujú v § Setting changes v issue (founder podmienka — traceability pri poklese kvality). **Few-shot pool prehnaný sudcami pipeline 2026-08-03** (46 príkladov, výsledky v [docs/research/few-shot-examples-judged-2026-08-03.md](../research/few-shot-examples-judged-2026-08-03.md): 23/46 má dimenziu ≤4, 6 formátových flagov) → cleanup = **T10, vlastná session**; ⚠ príklady môžu byť zastarané — návrh vyhodení/prepisov founder osobne overí interaktívne v chate.
 
+## TODO detail (migrované z TODO.md 2026-12-25)
+
+> - [~] #135 — Gen pipeline founder feedback round 2 — [plan](../issues/issue-135-gen-pipeline-founder-feedback-round-2.md) — T1–T5+T7 shipped, GATE_V2 zostáva OFF; zvyšok = T8 (A/B), T9 (cost), T10 (few-shot cleanup)

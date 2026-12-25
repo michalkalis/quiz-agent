@@ -9,6 +9,7 @@ Why split: `quiz-agent` serves the live quiz hot path (must stay fast/cheap); `q
 
 - `docs/todo/TODO.md` — `[ ]` todo · `[~]` wip · `[x]` done. Check `[~]` items at session start. `/todo` to manage. Session handoff: `/handoff` (durable committed file — work crosses a session/day/machine) · `/summarize` (ephemeral copy-paste block — finishing today in a new window) · `/catchup` (resume from git diff after a break).
 - Plan files for sizable tasks: `docs/issues/issue-NN-{slug}.md`, linked from TODO line.
+- `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md` — standing product, design and security principles (founder-approved 2026-12-25); read before product, UX or security work.
 - `CONTEXT.md` — domain glossary, read before PRDs / issues / arch suggestions.
 - `docs/product/INDEX.md` — PRDs with Draft / Approved / Shipped / Deferred status.
 - `docs/issues/INDEX.md` — issues with `**Triage:**` state in header.

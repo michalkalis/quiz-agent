@@ -21,7 +21,7 @@ Only for: a product, user experience, scope or money decision; anything destruct
 
 - Production: deploy only through the Backend Deploy workflow from `main`. Never edit production data by hand, never put production secrets into the cloud environment.
 - Releases: TestFlight builds only when the founder asks. An App Store build passes the full release gate; pull requests and beta builds stay light. Do not add required checks to pull requests.
-- Money: do not spend on paid services beyond the caps recorded in `docs/PRODUCT.md` and the issue plans. Near 85 to 90 percent of a subscription limit, bring the work to a safe state and stop.
+- Money: do not spend on paid services beyond the caps recorded in the issue plans; where no cap is recorded, ask the founder first. Near 85 to 90 percent of a subscription limit, bring the work to a safe state and stop.
 - Questions: every question shown to App Store players has passed the independent fact check. Models in the question pipeline change only with the founder's approval.
 - The repository is public: no personal data, no credentials, no working private links in any file, commit or pull request.
 

@@ -9,8 +9,9 @@ pin the guard: held/failed rows are rejected loudly, clean and hand-curated
 rows still import.
 
 The second half pins #177 (founder 2026-09-10): review status is now decided
-per row, so a clean EN row with a source becomes `approved` with a machine
-marker while anything short of that stays `pending_review`. The #158 guard runs
+per row, so a clean EN row with a source becomes a gates-v2 candidate (#238
+F6: only the gates, run on --execute, can approve it) while anything short of
+that stays `pending_review`. The #158 guard runs
 FIRST — "held" still means "does not enter", whatever the approval predicate
 would say.
 """
@@ -22,7 +23,7 @@ import sys
 from pathlib import Path
 
 import scripts.import_questions_json as importer
-from app.scoring.machine_approval import GATE_VERSION
+from app.corpus.importer import GATES_NOT_RUN
 from scripts.import_questions_json import AUTO_REVIEW_STATUS, _load_questions
 
 
@@ -91,7 +92,9 @@ def test_cli_default_review_status_is_auto(monkeypatch, tmp_path: Path) -> None:
         return 0
 
     monkeypatch.setattr(importer, "_run", _fake_run)
-    monkeypatch.setattr(sys, "argv", ["import_questions_json.py", "--json-path", str(path)])
+    monkeypatch.setattr(
+        sys, "argv", ["import_questions_json.py", "--json-path", str(path)]
+    )
 
     assert importer.main() == 0
     assert captured["review_status"] == AUTO_REVIEW_STATUS
@@ -119,17 +122,19 @@ def _clean_row(qid: str = "q_auto", **overrides) -> dict:
     return row
 
 
-def test_auto_mode_approves_a_clean_english_row(tmp_path: Path) -> None:
-    """The founder's new rule in one assertion: gates clean → `approved`, and
-    `reviewed_by` says a machine (not the founder) vouched for it, so the
-    corpus stays auditable."""
+def test_clean_english_row_is_only_a_candidate_before_gates_v2(tmp_path: Path) -> None:
+    """#238 F6 (importer path to approved): a row the #177 predicate finds clean
+    still never reached a fact-check of its explanation or its source, so the
+    parse/prepare step alone must not approve it. It waits, marked as a
+    gates-v2 candidate, and carries no machine marker yet."""
     path = _write(tmp_path, [_clean_row()])
+    stats: dict = {}
 
-    loaded = _load_questions([path], AUTO_REVIEW_STATUS)
+    loaded = _load_questions([path], AUTO_REVIEW_STATUS, stats)
 
-    assert [q.review_status for q in loaded] == ["approved"]
-    assert loaded[0].reviewed_by == GATE_VERSION
-    assert loaded[0].reviewed_at is not None
+    assert [q.review_status for q in loaded] == ["pending_review"]
+    assert stats["pending_reasons"] == {"q_auto": GATES_NOT_RUN}
+    assert loaded[0].reviewed_by is None and loaded[0].reviewed_at is None
 
 
 def test_auto_mode_keeps_a_row_without_a_source_pending(tmp_path: Path) -> None:
@@ -156,12 +161,47 @@ def test_auto_mode_keeps_a_flagged_row_pending(tmp_path: Path) -> None:
 
 
 def test_explicit_status_still_forces_every_row(tmp_path: Path) -> None:
-    """The human paths must stay absolute: `--review-status pending_review`
-    quarantines even a row the machine would have approved (and `approved`
-    remains the founder's promotion lever)."""
+    """The quarantine path must stay absolute: `--review-status pending_review`
+    quarantines even a row the machine would have approved."""
     path = _write(tmp_path, [_clean_row()])
 
     forced = _load_questions([path], "pending_review")
 
     assert [q.review_status for q in forced] == ["pending_review"]
     assert forced[0].reviewed_by is None
+
+
+def test_forced_approved_is_a_gated_request_not_a_stamp(tmp_path: Path) -> None:
+    """#238 F6: `--review-status approved` used to approve every row unread
+    (prod: pyramids with an unrelated source, Star Wars, Styles). It is now
+    accepted for old run scripts but only asks for approval: the row stays
+    pending until gates-v2 passes, and the founder's rating is kept as the
+    request, not as `reviewed_by` on an unchecked row."""
+    row = _row("q_founder")  # hand-curated: no pipeline record at all
+    row.update(
+        language="sk",
+        source_url="https://sk.wikipedia.org/wiki/Slon",
+        reviewed_by="michal",
+    )
+    stats: dict = {}
+
+    (q,) = _load_questions([_write(tmp_path, [row])], "approved", stats)
+
+    assert q.review_status == "pending_review"
+    assert q.reviewed_by is None
+    assert q.generation_metadata.extra["approval_request"]["requested_by"] == "michal"
+    # No pipeline fact-check record is required of a human request, but
+    # everything else (source, gates-v2) still is.
+    assert stats["pending_reasons"] == {"q_founder": GATES_NOT_RUN}
+
+
+def test_forced_approved_without_source_stays_pending(tmp_path: Path) -> None:
+    """A rating cannot replace the source rule (founder 2026-09-09)."""
+    row = _row("q_nosrc")
+    row.update(language="en", reviewed_by="michal")
+    stats: dict = {}
+
+    (q,) = _load_questions([_write(tmp_path, [row])], "approved", stats)
+
+    assert q.review_status == "pending_review"
+    assert stats["pending_reasons"] == {"q_nosrc": "no_source_url"}

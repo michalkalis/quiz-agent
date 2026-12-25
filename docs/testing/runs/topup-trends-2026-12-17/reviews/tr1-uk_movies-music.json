@@ -1,0 +1,52 @@
+{
+ "keep": [
+  "8a37825e-ed84-44d5-ae2c-1bada56d6870",
+  "7394acfe-8fdf-4a0d-9850-c34a7c9e7fe7",
+  "057ac0fc-f265-4fbf-af0e-844df2fb37ed",
+  "f5d4143d-96cf-4e85-8f1b-2ccd37508f69",
+  "2b5a3d10-f62a-40b8-8322-0a2425c44349",
+  "90296650-a30a-4e5d-b8b5-9516156cb1ae",
+  "6e8a553e-276f-46c5-8a4c-45dd3669a4f9",
+  "87b02b9b-36bc-4c0e-90cd-4663f842877a",
+  "a41e7a87-6edf-4609-b160-9b97ad4a79c8",
+  "d3b13b8e-dfa6-4e01-bb65-72774434a9cf",
+  "35085a45-64b2-43cc-9f30-674c5755ea98",
+  "2c8f38a7-ef41-4266-ba14-c13da106dad5",
+  "1c3f4956-5088-4f33-9e5d-dfce561cbb0a",
+  "9b400466-7b8c-4d0e-9e23-a35866a2bfd6",
+  "a4df8441-ec88-44a7-bc6d-398a55b352b3",
+  "cead6497-6e84-4e83-8a82-a532b50ff725",
+  "c0a30e33-948f-4be0-845c-083ca95128f2",
+  "d5b1e08c-2b02-4dbd-b456-b9a6f08cdc96",
+  "8500f2d2-3329-415f-928b-b0cb8ec41c48",
+  "ebdb74c8-1865-4869-9767-e76036167611"
+ ],
+ "drop": [
+  {
+   "id": "5e1edd41-3d3a-495b-ab5c-3130bf21c7f2",
+   "why": "dup_live",
+   "note": "live already has Go_A «Шум» as a spring ritual song (answer: весну)",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "35085a45-64b2-43cc-9f30-674c5755ea98",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/93rd_Academy_Awards",
+   "why": "The fact is right: Hopkins won at 83 for The Father and was not at the ceremony. The source_url points to an unrelated 2026 Michael B. Jordan article, so it needs replacing."
+  },
+  {
+   "id": "35085a45-64b2-43cc-9f30-674c5755ea98",
+   "field": "source_excerpt",
+   "new": "Anthony Hopkins became the oldest winner of Best Actor at age 83 for The Father.",
+   "why": "The fact is right: Hopkins won at 83 for The Father and was not at the ceremony. The source_url points to an unrelated 2026 Michael B. Jordan article, so it needs replacing."
+  },
+  {
+   "id": "9b400466-7b8c-4d0e-9e23-a35866a2bfd6",
+   "field": "source_url",
+   "new": "https://uk.wikipedia.org/wiki/Голос_країни",
+   "why": "Ruslana was a season 1 coach. Tina Karol, Jamala and Potap were not (Potap coached seasons 5-10 and 12). The answer is correct, but the source_url is a malformed en.wikipedia.com link, so it is replaced with the Ukrainian Wikipedia page."
+  }
+ ]
+}

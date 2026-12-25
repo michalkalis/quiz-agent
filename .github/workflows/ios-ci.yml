@@ -5,7 +5,9 @@ on:
     # ralph/**: overnight-agent branches get a remote test run when pushed for
     # review, so a red branch is visible before it merges (#54 §54.8 item 1).
     # hotfix/**: fix line cut from a store build tag (shared.md › Releases); release/**: archived 1.0 line.
-    branches: [main, 'ralph/**', 'release/**', 'hotfix/**']
+    # No run on main (#264, founder 2026-12-15): every change is checked on its
+    # pull request, and ios-release.yml runs this whole workflow before a build.
+    branches: ['ralph/**', 'release/**', 'hotfix/**']
     paths:
       - 'apps/ios-app/**'
       # fastlane only runs in ios-release.yml; its gems are checked by fastlane-check.yml.
@@ -33,30 +35,86 @@ on:
       - 'scripts/design_catalog/**'
       - '.github/workflows/ios-ci.yml'
   workflow_dispatch:
+    inputs:
+      quick:
+        description: 'Quick check: unit tests only (as before a TestFlight build with a small change)'
+        type: boolean
+        default: false
+  # ios-release.yml calls this before it builds for TestFlight.
+  workflow_call:
+    inputs:
+      # Founder 2026-12-18: a TestFlight build with a small change does not wait
+      # for the whole check, only for the unit tests. Every change already
+      # passed the whole check on its pull request. App Store builds and builds
+      # with larger changes run it whole.
+      quick:
+        type: boolean
+        default: false
 
-# macOS runners bill at 10× — never run two builds of the same ref concurrently.
+# Never run two checks of the same ref concurrently. github.workflow is the
+# caller's name under workflow_call, so a release check and a PR check of the
+# same ref do not cancel each other.
 concurrency:
-  group: ios-ci-${{ github.ref }}
+  group: ios-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+  # xcodebuild test selection of each part.
+  TEST_FLAGS: >-
+    {"unit": "-only-testing:HangsTests
+    -skip-testing:HangsTests/AppScreenSnapshotTests
+    -skip-testing:HangsTests/HeroScreenSnapshotTests
+    -skip-testing:HangsTests/ComponentSnapshotTests
+    -skip-testing:HangsTests/DailyShareCardTests",
+    "snapshots": "-only-testing:HangsTests/AppScreenSnapshotTests
+    -only-testing:HangsTests/HeroScreenSnapshotTests
+    -only-testing:HangsTests/ComponentSnapshotTests
+    -only-testing:HangsTests/DailyShareCardTests",
+    "ui": "-only-testing:HangsUITests"}
 
 jobs:
+  # #264 (founder 2026-12-15): one serial job took 88-90 min, so the suite runs as
+  # parts side by side, each on its own runner. Every part builds for itself:
+  # a shared build job would not shorten the wall time (the tests wait for the
+  # build either way) and would add an artifact hand-over that can break.
+  #
+  # Founder 2026-12-16 and 2026-12-18: the whole check runs on our own Mac
+  # (self-hosted runner "mba", label trubbo-ui), one part at a time. GitHub's
+  # Xcode 27 runners are a preview: on 2026-12-17 they broke every check (no
+  # runner assigned, test runner hung, unit tests 103 min against 8-18 on the
+  # Mac) with no app or test failure. Because this repository is public,
+  # workflows from outside contributors need the founder's approval before
+  # they run (repo setting "Require approval for all external contributors");
+  # never relax it while a self-hosted runner is attached. If the Mac is off,
+  # set the repository variable IOS_CHECK_ON_GITHUB to "true" and every part
+  # runs on a GitHub runner again (slow and unreliable), and delete the
+  # variable when the Mac is back.
   build-and-test:
-    name: Build and Test iOS App
+    name: iOS ${{ matrix.part == 'unit' && 'unit tests' || matrix.part == 'snapshots' && 'screen snapshots' || 'UI tests' }}
     # xcode-27: GitHub's Xcode 27 image (public preview, runner-images#14404).
     # Switch to the GA macOS image once it ships Xcode 27.
-    runs-on: xcode-27
-    # A cold build (~11 min), unit tests (~6 min) and the RS XCUITest suite (~14 min, #180 track D) no longer fit in 30.
-    # The xcode-27 preview image runs the whole job in 42–46 min, so 45 cut a green run off.
-    timeout-minutes: 60
+    runs-on: ${{ vars.IOS_CHECK_ON_GITHUB != 'true' && fromJSON('["self-hosted", "macOS", "trubbo-ui"]') || 'xcode-27' }}
+    # Measured 2026-12-15 on one hosted runner: setup 4, build 7, simulator start
+    # 7, then unit tests 19, snapshots 12, all UI tests 43 min; runner speed varies
+    # by a factor of two, hence the headroom. The UI part gets more for the case
+    # it runs whole on a hosted runner (on the Mac it takes about 25 min).
+    # 120 for every part: release run 49916277062 lost its unit and snapshot
+    # parts to a 75 min limit on a slow hosted runner (one of them after the
+    # "simulator did not start" repeat), which cancelled a TestFlight build.
+    timeout-minutes: 120
+    strategy:
+      # A red part must not hide the result of the others.
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.quick && '["unit"]' || '["unit", "snapshots", "ui"]') }}
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
 
       - name: Cache SPM dependencies
+        if: runner.environment == 'github-hosted'
         uses: actions/cache@v6
         with:
           path: ~/Library/Caches/org.swift.swiftpm
@@ -64,6 +122,7 @@ jobs:
           restore-keys: spm-
 
       - name: Select Xcode version
+        if: runner.environment == 'github-hosted'
         run: sudo xcode-select -s /Applications/Xcode_27.0.app/Contents/Developer
 
       - name: Show build environment
@@ -73,41 +132,92 @@ jobs:
           xcodebuild -showsdks | grep -q iphoneos27.0 || exit 1
           xcrun simctl list devices available | grep iPhone
 
+      # The lints run once, in the unit part.
       # #180 track E: every interactive SwiftUI control declares an
       # accessibilityIdentifier and UI tests locate by identifier, never by
       # visible text (three UI languages). Cheap, runs before the build so a
       # missing identifier fails in seconds, not after a 20-minute test run.
       - name: Lint accessibility identifiers
+        if: matrix.part == 'unit'
         run: python3 scripts/lint-a11y-ids.py
 
       # #97: CarPlay is built into Local builds only until Apple grants the
       # entitlement and the founder ships it; Staging/Prod (TestFlight, App
       # Store) must carry no CarPlay flag, entitlement or scene.
       - name: Guard CarPlay isolation
+        if: matrix.part == 'unit'
         run: python3 scripts/lint-carplay-isolation.py
 
       # Founder 2026-10-30: the whole app speaks the quiz language; text built
       # in code reads it only through `bundle: .interface, locale: .interface`.
       - name: Lint interface language
+        if: matrix.part == 'unit'
         run: python3 scripts/lint-interface-language.py
 
       # #188: colors, font sizes, spacing and radii come from Theme.swift; the
       # baseline lists pre-#188 values and may only shrink.
       - name: Lint design tokens
+        if: matrix.part == 'unit'
         run: python3 scripts/lint-design-tokens.py
 
       # #188: the claude.ai design catalog is generated from Theme.swift, the
       # component guide and the snapshots; fail here if a change makes them
       # unparseable instead of at the next /design-sync.
       - name: Design catalog builds from code
+        if: matrix.part == 'unit'
         run: |
           python3 -m unittest scripts.design_catalog.test_sync
           python3 -m scripts.design_catalog.build --out "$RUNNER_TEMP/design-catalog" --check
 
       - name: Build and test
+        env:
+          TESTS: ${{ fromJSON(env.TEST_FLAGS)[matrix.part] }}
+          # Founder 2026-12-15: a UI test that fails is repeated, at most twice.
+          # 26 UI failures in 8 weeks passed on a second attempt with no change,
+          # each costing a whole new run. A test that passes on a repeat is
+          # reported as unstable in the next step; one that fails three times
+          # fails the part. Unit and snapshot tests are never repeated.
+          RETRY: ${{ matrix.part == 'ui' && '-retry-tests-on-failure -test-iterations 3' || '' }}
+          # On our own Mac the unit and UI tests use the second phone of the fixed
+          # simulator set, so they do not fight the agents' work on iPhone 18 Pro.
+          # The snapshots always run on iPhone 18 Pro, the device their baselines
+          # were recorded on; on the Mac they hold the agents' lock for it.
+          DEVICE: ${{ (runner.environment == 'github-hosted' || matrix.part == 'snapshots') && 'iPhone 18 Pro' || 'iPhone 17e' }}
+          PART: ${{ matrix.part }}
+          OWN_MAC: ${{ runner.environment != 'github-hosted' }}
         run: |
           set -o pipefail
           cd apps/ios-app/Hangs
+          EXTRA=""
+          if [ "$OWN_MAC" = "true" ]; then
+            # Founder rule: no sound out of the Mac speaker during simulator
+            # tests. Unmute afterwards only if it was unmuted before and no other
+            # test run (an agent's) is still going.
+            was_muted=$(osascript -e "output muted of (get volume settings)" || echo true)
+            osascript -e "set volume output muted true" || true
+            sim_lock=""
+            clean_up() {
+              if [ -n "$sim_lock" ]; then rmdir "$sim_lock" || true; fi
+              if [ "$was_muted" = "false" ] && ! pgrep -x xcodebuild > /dev/null; then
+                osascript -e "set volume output muted false" || true
+              fi
+            }
+            trap clean_up EXIT
+            # Pixel snapshots on the shared iPhone 18 Pro run one at a time: the
+            # agents take the same lock (never remove one this job does not hold).
+            if [ "$PART" = "snapshots" ]; then
+              until mkdir /tmp/trubbo-sim-18pro.lock 2> /dev/null; do sleep 20; done
+              sim_lock=/tmp/trubbo-sim-18pro.lock
+            fi
+            # Kept between runs so only changed files compile; half the cores so
+            # the Mac stays usable while a check builds.
+            # English pinned: the audit baselines and text checks must not depend
+            # on the language somebody set on the shared simulator.
+            EXTRA="-derivedDataPath $HOME/Library/Caches/trubbo-ci/DerivedData -jobs 4 -testLanguage en -testRegion US"
+          fi
+          pretty() {
+            if command -v xcpretty > /dev/null; then xcpretty; else grep -E "Test Case '|^✘|recorded an issue|error:|\*\* " || true; fi
+          }
           # #115: no CODE_SIGNING_ALLOWED=NO here — a fully unsigned sim app has
           # no entitlements, so every Keychain call fails with -34018 and the
           # UI-test admin-key seed (RS-pack-nav-start, #111) breaks. Simulator
@@ -124,19 +234,98 @@ jobs:
           # Destination OS is pinned to the runtime the pixel snapshots were
           # recorded on (SnapshotBaseline.iosVersion); "latest" would pick a newer
           # beta runtime from the image and silently skip them.
-          xcodebuild test \
+          # No code coverage: nothing reads it (#264).
+          # $TESTS, $RETRY and $EXTRA are flag lists and must word-split.
+          # shellcheck disable=SC2086
+          run_tests() {
+            rm -rf TestResults.xcresult
+            xcodebuild "$1" \
+              -scheme Hangs-Local \
+              -destination "platform=iOS Simulator,name=$DEVICE,OS=27.0" \
+              -parallel-testing-enabled NO \
+              $TESTS $RETRY $EXTRA \
+              -resultBundlePath TestResults.xcresult \
+              2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | pretty
+          }
+          # The hosted simulator sometimes never comes up for UI testing ("Timed
+          # out waiting for AX loaded notification", run 49561743788; a silent
+          # variant in run 49624802242): the build succeeds and not a single test
+          # starts. That is the machine, not the app, so the part is tried once
+          # more without rebuilding. A run in which any test started is never
+          # covered by this. xcpretty hides the reason, so the raw error lines
+          # are printed either way.
+          if ! run_tests test; then
+            grep -E "^✘|error:|encountered an error|Testing failed|Testing cancelled|\*\* TEST" "$RUNNER_TEMP/xcodebuild.log" | tail -30 || true
+            # "Test Case '" is an XCTest test, "◇ Test " a Swift Testing one.
+            if ! grep -qE "Test Case '|^◇ Test " "$RUNNER_TEMP/xcodebuild.log" \
+              && ! grep -qE "\.swift:[0-9]+:[0-9]+: error" "$RUNNER_TEMP/xcodebuild.log"; then
+              echo "::warning title=Simulator did not start::no test started; running the part once more"
+              # Never "all" on our own Mac: the agents' simulators run there too.
+              if [ "$OWN_MAC" = "true" ]; then xcrun simctl shutdown "$DEVICE" || true; else xcrun simctl shutdown all || true; fi
+              run_tests test-without-building
+            else
+              exit 1
+            fi
+          fi
+
+      # A UI test that failed and then passed on a repeat leaves a warning on the
+      # run; scripts/ios-unstable-ui-tests.sh lists them across recent runs.
+      - name: Report unstable UI tests
+        if: always() && matrix.part == 'ui'
+        run: |
+          log="$RUNNER_TEMP/xcodebuild.log"
+          [ -f "$log" ] || exit 0
+          grep -oE "Test Case '-\[[^]]+\]' (passed|failed)" "$log" \
+            | sed -E "s/Test Case '-\[([^]]+)\]' (passed|failed)/\2 \1/" \
+            | awk '$1=="failed"{f[$2" "$3]=1} $1=="passed"{p[$2" "$3]=1} END{for(t in f) if(t in p) print t}' \
+            | sort | while read -r t; do
+                echo "::warning title=Unstable UI test::$t passed only on a repeat"
+              done
+
+      # Founder 2026-12-15: snapshots keep blocking, but re-recording after an
+      # intended UI change is one step. When the part fails, the failing snapshots
+      # are rendered again on this runner (the baselines must come from the CI
+      # render; our Mac renders the same pixels as the hosted runner) and uploaded: unpack the artifact over the repo root, look at the
+      # images, commit them with the UI change.
+      - name: Render new baselines for the failed snapshots
+        if: failure() && matrix.part == 'snapshots'
+        env:
+          OWN_MAC: ${{ runner.environment != 'github-hosted' }}
+          TESTS: ${{ fromJSON(env.TEST_FLAGS)[matrix.part] }}
+          TEST_RUNNER_SNAPSHOT_TESTING_RECORD: failed
+        run: |
+          cd apps/ios-app/Hangs
+          EXTRA=""
+          if [ "$OWN_MAC" = "true" ]; then
+            # Same lock, build folder and language as the test step above.
+            until mkdir /tmp/trubbo-sim-18pro.lock 2> /dev/null; do sleep 20; done
+            trap 'rmdir /tmp/trubbo-sim-18pro.lock || true' EXIT
+            EXTRA="-derivedDataPath $HOME/Library/Caches/trubbo-ci/DerivedData -testLanguage en -testRegion US"
+          fi
+          # shellcheck disable=SC2086
+          xcodebuild test-without-building \
             -scheme Hangs-Local \
             -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.0' \
             -parallel-testing-enabled NO \
-            -enableCodeCoverage YES \
-            -resultBundlePath TestResults.xcresult \
-            | xcpretty
+            $TESTS $EXTRA > "$RUNNER_TEMP/record.log" 2>&1 || true
+          cd "$GITHUB_WORKSPACE"
+          git status --porcelain -- apps/ios-app/Hangs/HangsTests/__Snapshots__ | cut -c4- > "$RUNNER_TEMP/changed.txt"
+          echo "$(wc -l < "$RUNNER_TEMP/changed.txt") snapshot files differ"
+          tar -czf "$RUNNER_TEMP/new-snapshots.tar.gz" -T "$RUNNER_TEMP/changed.txt"
+
+      - name: Upload new baselines
+        if: failure() && matrix.part == 'snapshots'
+        uses: actions/upload-artifact@v7
+        with:
+          name: new-snapshots
+          path: ${{ runner.temp }}/new-snapshots.tar.gz
+          retention-days: 7
 
       - name: Archive test results
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: ios-test-results
+          name: ios-test-results-${{ matrix.part }}
           path: apps/ios-app/Hangs/TestResults.xcresult
           retention-days: 7
 
@@ -156,10 +345,10 @@ jobs:
       - name: Set up Python and virtualenv
         # ubuntu-24.04's system Python (3.12) is externally managed (PEP 668), so
         # `uv pip install --system` fails / resolves the wrong interpreter. Install
-        # 3.11 and put it in a project venv that the install + run steps both use.
+        # 3.13 and put it in a project venv that the install + run steps both use.
         run: |
-          uv python install 3.11
-          uv venv --python 3.11
+          uv python install 3.13
+          uv venv --python 3.13
 
       - name: Install backend dependencies
         run: |

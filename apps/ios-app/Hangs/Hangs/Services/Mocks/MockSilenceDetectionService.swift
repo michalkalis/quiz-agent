@@ -40,9 +40,26 @@ final class MockSilenceDetectionService: SilenceDetectionServiceProtocol {
     /// set another verdict to drive the defer-to-cap path.
     var noSpeechWindowVerdict: NoSpeechWindowVerdict = .quiet
 
-    func beginAnswerDetection(minSpeechDuration: TimeInterval) {
+    /// #263.9: how each detection session started (floor carried, lead ignored).
+    private(set) var answerDetectionStarts: [(carriesNoiseFloor: Bool, ignoredLeadSecs: TimeInterval)] = []
+
+    func beginAnswerDetection(minSpeechDuration: TimeInterval, carriesNoiseFloor: Bool, ignoredLeadSecs: TimeInterval) {
         answerDetectionMinSpeechDurations.append(minSpeechDuration)
+        answerDetectionStarts.append((carriesNoiseFloor, ignoredLeadSecs))
         isAnswerDetectionActive = true
+    }
+
+    /// #263.9: the prompt hold, and every call in order.
+    private(set) var isHeldForPrompt = false
+    private(set) var promptHolds: [Bool] = []
+    /// Whether a start now would arm voice processing. `true` by default: with
+    /// no engine live, the answer engine starts after the prompt, as before
+    /// #263.9; a test sets `false` for a car (A2DP) route.
+    var nextStartArmsVoiceProcessing = true
+
+    func holdCaptureForPrompt(_ held: Bool) {
+        isHeldForPrompt = held
+        promptHolds.append(held)
     }
 
     func endAnswerDetection() -> AnswerDetectionReport {
@@ -90,6 +107,21 @@ final class MockSilenceDetectionService: SilenceDetectionServiceProtocol {
     func simulateAnswerAudio(_ pcm16: Data) {
         answerAudioSink?(pcm16)
     }
+
+    /// #263.8: the read-out tee, and how often anyone touched it.
+    private(set) var readoutAudioSink: (@Sendable (ReadoutAudioChunk) -> Void)?
+    private(set) var readoutSinkSetCount = 0
+    var isReadoutCaptureActive: Bool { readoutAudioSink != nil }
+
+    func setReadoutAudioSink(_ sink: (@Sendable (ReadoutAudioChunk) -> Void)?) {
+        readoutAudioSink = sink
+        if sink != nil { readoutSinkSetCount += 1 }
+    }
+
+    /// Push raw mic audio into the read-out tee as the real tap would.
+    func simulateReadoutAudio(_ chunk: ReadoutAudioChunk) {
+        readoutAudioSink?(chunk)
+    }
     var startListeningCallCount = 0
     var stopListeningCallCount = 0
 
@@ -132,8 +164,16 @@ final class MockSilenceDetectionService: SilenceDetectionServiceProtocol {
 
     func stopListening() {
         isListening = false
+        isHeldForPrompt = false
         voiceProcessingStatus = nil
         stopListeningCallCount += 1
+    }
+
+    /// The screen the listener was last told it listens for.
+    private(set) var commandScreen: VoiceCommandScreen?
+
+    func setCommandScreen(_ screen: VoiceCommandScreen?) {
+        commandScreen = screen
     }
 
     /// #175: every requested engine, in order — lets a test prove the window
@@ -142,6 +182,22 @@ final class MockSilenceDetectionService: SilenceDetectionServiceProtocol {
 
     func setCommandEngine(_ selection: CommandEngineSelection) async {
         commandEngineRequests.append(selection)
+    }
+
+    /// #237: how many times the player turned commands on, and what the
+    /// system answers. A grant lands on `availabilityAfterGrant` (`.ready`
+    /// by default; `.installingAssets` holds the model download).
+    private(set) var enableCommandsCallCount = 0
+    var enableCommandsGrants = true
+    var availabilityAfterGrant: VoiceCommandAvailability = .ready
+    /// Runs while the "system prompt" is up — lets a test look at the quiz then.
+    var onEnableCommands: (@MainActor () -> Void)?
+
+    func enableCommands() async -> Bool {
+        enableCommandsCallCount += 1
+        onEnableCommands?()
+        commandAvailability = enableCommandsGrants ? availabilityAfterGrant : .permissionDenied
+        return enableCommandsGrants
     }
 
     func setTTSPlaybackActive(_ active: Bool) {

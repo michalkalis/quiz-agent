@@ -9,7 +9,7 @@
     "studio": "remotion studio src/index.ts",
     "render": "tsx cli/render.ts",
     "batch": "tsx cli/batch.ts",
-    "coverage": "fly ssh console -a quiz-agent-api -C 'python - --coverage' < scripts/fetch_question.py",
+    "coverage": "ssh trubbo-prod 'docker exec -i trubbo-quiz-agent-1 python - --coverage' < scripts/fetch_question.py",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test cli/*.test.ts"
   },
@@ -24,8 +24,10 @@
     "remotion": "4.0.537"
   },
   "devDependencies": {
+    "@remotion/player": "4.0.537",
     "@types/node": "24.9.1",
     "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
     "tsx": "4.20.6",
     "typescript": "5.9.3"
   }

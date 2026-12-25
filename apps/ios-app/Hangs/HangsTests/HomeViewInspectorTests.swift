@@ -11,6 +11,7 @@
 
 import Foundation
 @testable import Hangs
+import SwiftUI
 import Testing
 import ViewInspector
 
@@ -54,8 +55,9 @@ struct HomeViewInspectorTests {
         }
     }
 
-    // #194 C1: the session settings moved from a config card to three pills;
-    // the driver must still reach all three pickers and the Start CTA.
+    // TestFlight build 90 (variant A1): the pills became one settings list
+    // under the deck; the player must still reach every quiz setting (the
+    // round length is new on Home), the categories and the Start CTA.
     @Test("Home still renders the session settings and Start Quiz CTA")
     func homeKeepsSessionConfigAndCta() async throws {
         let view = HomeView(viewModel: makeViewModel())
@@ -63,7 +65,10 @@ struct HomeViewInspectorTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
 
-            for id in ["home-language-menu", "home-difficulty-menu", "home-categories-menu"] {
+            // #257.3: the tiles, the category row and difficulty are rows on
+            // Home; round length, language and answer timing sit behind
+            // "All quiz settings".
+            for id in ["home.tile.voice", "home.tile.timed", "home-categories-menu", "home.difficulty", "home.allSettings"] {
                 #expect(throws: Never.self) {
                     try tree.find(viewWithAccessibilityIdentifier: id)
                 }
@@ -125,5 +130,81 @@ struct HomeViewInspectorTests {
                 try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
             }
         }
+    }
+
+    /// The toolbar button with this identifier. Looked up by identifier, not
+    /// position, so adding or moving a toolbar item cannot break the tests.
+    private func toolbarButton(_ view: HomeView, id: String) throws -> InspectableView<ViewType.Button> {
+        let toolbar = try view.inspect().scrollView().toolbar()
+        // Out-of-range items throw and are skipped.
+        for index in 0..<6 {
+            if let button = try? toolbar.item(index).button(),
+               (try? button.accessibilityIdentifier()) == id {
+                return button
+            }
+        }
+        throw InspectionError.viewNotFound(parent: "Home toolbar: no button \(id)")
+    }
+
+    /// WHY (TestFlight build 90): Home had no way into Settings, so changing
+    /// e.g. the round length meant finding the Profile tab. The gear must be
+    /// there and must open Settings.
+    @Test("Home's gear opens Settings")
+    func gearOpensSettings() async throws {
+        var opened = 0
+        let view = HomeView(viewModel: makeViewModel(), onOpenSettings: { opened += 1 })
+
+        try await ViewHosting.host(view) {
+            // Navigation-bar items are not reached by the tree search.
+            try toolbarButton(view, id: "home.settings").tap()
+        }
+        #expect(opened == 1)
+    }
+
+    /// WHY: Home has no tab bar any more; the Profile button at the top left
+    /// is the only way into Profile, so it must call the open-Profile handler.
+    @Test("Home's Profile button opens Profile")
+    func profileButtonOpensProfile() async throws {
+        var opened = 0
+        let view = HomeView(viewModel: makeViewModel(), onOpenProfile: { opened += 1 })
+
+        try await ViewHosting.host(view) {
+            try toolbarButton(view, id: "home.profile").tap()
+        }
+        #expect(opened == 1)
+    }
+
+    /// WHY: the large-text layout stacks the two tiles; the player must
+    /// still reach both switches and the category row there.
+    @Test("at accessibility text sizes the tiles and the category row are still there")
+    func tilesAtAccessibilitySizes() async throws {
+        let view = HomeView(viewModel: makeViewModel())
+            .environment(\.dynamicTypeSize, .accessibility2)
+
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            for id in ["home.tile.voice", "home.tile.timed", "home-categories-menu", "home.startQuiz"] {
+                #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: id) }
+            }
+        }
+    }
+
+    /// WHY: the round length picked on Home is the one the next quiz plays,
+    /// and the change is counted once (a re-pick of the same value is not).
+    @Test("picking a round length on Home sets it and reports it once")
+    func roundLengthFromHome() {
+        let analytics = MockAnalyticsClient()
+        let vm = QuizViewModel(
+            networkService: MockNetworkService(),
+            audioService: MockAudioService(),
+            persistenceStore: MockPersistenceStore(),
+            silenceDetectionService: MockSilenceDetectionService(),
+            analytics: analytics
+        )
+        vm.setQuestionCount(15)
+        vm.setQuestionCount(15)
+        vm.settingsOpenedFromHome()
+        #expect(vm.settings.numberOfQuestions == 15)
+        #expect(analytics.events == [.homeRoundLengthChanged(questions: 15), .homeSettingsOpened])
     }
 }

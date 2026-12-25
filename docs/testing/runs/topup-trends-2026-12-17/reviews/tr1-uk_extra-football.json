@@ -1,0 +1,297 @@
+{
+ "keep": [
+  "d6a8bfbb-83aa-4ee7-813c-fc36cb25927d",
+  "61b5d3ec-e91a-46f3-a973-dfa23bdffe01",
+  "e7391db5-8f44-4d1a-b6d9-0386b74213d0",
+  "4f076d11-e7cf-4e1c-91bb-0e6f02d94e46",
+  "a3272e0d-649b-4f38-a3e5-74acc4eca807",
+  "56a4995b-a492-4f2f-a79b-a0480df6dfae",
+  "ac53cd29-9f81-43cc-9b33-a2fe1b4f9436",
+  "ed9a3edd-574e-4b21-898f-d3a7f4eb2665",
+  "db3c6799-f626-44f6-a0ca-007a55f06337",
+  "a3347c5a-9db4-471e-b8a5-e5ce4bdb7254",
+  "d555d8ce-70b1-4005-bf78-5e8bda9b6154",
+  "a29af356-38c3-479f-8900-b9e1403f1c67",
+  "efe9a24e-1be1-4ef1-89e8-1525aa0b5e95",
+  "692b5ed9-b001-45ce-af55-16da7eaf36fe",
+  "311ec6e5-dedc-43d5-9861-51957dacd81f",
+  "8d24758f-4963-42e3-b488-18d143cf89d0",
+  "acef6416-7f82-4279-910c-571bd9aeafb1",
+  "f32be2df-6ba1-4c59-af58-827f87d03a21",
+  "8d9c9d22-17da-4593-84d7-35ef658d0f9f",
+  "e202235c-26a2-4f2e-9b3f-39802ff0ab2f",
+  "deb4f122-553c-4cbd-980a-61ea2c0fe72b",
+  "9b751753-c14a-439e-b2b8-2b1b34f17951",
+  "7d9dddbc-e23d-4800-ba07-89b732c1c4d3",
+  "c86ce80b-dc66-4a4d-b897-cd96e5139a47",
+  "5ceddfe7-f417-49e3-9aff-82f2d7f7b30f",
+  "bc8e9a3f-64ff-4163-afdf-4d2ccd02a32e",
+  "c682bb3b-69ba-414a-af7f-b6f6a181208a",
+  "2aa641a5-d76e-4108-9b3b-6b3136a8b164",
+  "831b76ec-4ab9-460e-a0ae-24c6156ecb6d",
+  "2ff02f8f-2100-421d-944e-a59278af8e93",
+  "8b923511-5901-48c9-8a6e-347265f32fd0",
+  "23aaf53e-21cb-4063-a20a-f48fd92da1c2",
+  "01ba2f66-f752-4367-b11f-a2a2f5321697",
+  "dcf8e5ef-9a56-4cc5-a537-ec2473bb0837",
+  "9b6d4127-d2b1-4027-a615-3a7bb3a71717",
+  "5412a6db-cfa0-49fe-b123-ba34d9062f19",
+  "98b7b381-acf6-4ad6-8741-88994636d14d",
+  "2723612f-ad99-49df-a853-208ef140ef11",
+  "8876392f-c5e0-4333-8e41-d686d04440b6",
+  "ece06a33-f716-4ab8-951d-977cda6d88c8",
+  "baf29867-13d4-466b-9c63-126d2e6255e4",
+  "058dbb7a-fdc7-4609-aeef-3bc1802ab93a",
+  "da5f0280-a3c5-484a-b4bc-3a79431f0174",
+  "ac6b70b6-31e9-4db8-ad10-82a96e29cf46",
+  "fb51a0ea-4dee-4f78-b9a4-59749c69df14",
+  "132aa165-c491-40a2-aa39-154253a79877",
+  "992aea48-41ab-49fd-b98f-ec3857473758",
+  "b8807293-3a1c-4eeb-aec0-045579c62fcb",
+  "3701edfa-a6b9-4d90-a8f4-c460b2c0cd75",
+  "60d20f78-499c-40e1-8437-c93c55d65cb3",
+  "3ed55a62-0ec8-45e8-aa07-0e0bac4ae5b1",
+  "1a1e6277-8177-4b9d-bdb4-0b02c0b3ed8a",
+  "c3351c67-5c0e-4eca-87e0-f875023a686d",
+  "dcaef0e1-49f7-4971-8c5e-3df95d2a84fa",
+  "39f43b7d-d79a-4770-a50d-553644a8e55f",
+  "ee9a0b85-aaf8-4b0d-ae50-e64417585025",
+  "dc29ccf4-abe7-46c3-95f2-4124d54ad7fd",
+  "51822886-5f18-4286-a8c9-037b7b574a00",
+  "81489d0f-6878-4fe3-b208-f85355dabee5",
+  "935630ac-0635-4032-b6ac-0749ec451f74",
+  "7fd4f9ce-74d9-4777-822e-ee8842f3cd0e",
+  "691ef8b0-6ce0-4e26-a160-30970109827a",
+  "5b631b1f-2a98-43f0-abcd-4178858d4605",
+  "658f5615-e979-41b9-b5e4-e18827ed14f1",
+  "e785d6c2-4a90-4ce8-b9f2-2b6111bbfb19",
+  "f11532d7-b431-4657-824c-f744afd9503c",
+  "e8718378-8170-4e19-a09a-2a4bb3d9bf28",
+  "b87f03bc-7433-4993-ab8e-7c61c2170fc2",
+  "389e40ed-7898-463e-b271-43bbf1827ec5",
+  "d34b05f5-c65c-421f-ab89-dce65389a617",
+  "4789a47d-985e-43f2-95b9-25d7ac3dfe74",
+  "1122f28b-5be3-4624-94df-5d963968e75d",
+  "8d0e3074-6636-4a7b-a75b-21353bca0118",
+  "8c1b0890-09b7-459c-a3f0-0e388d9e9542",
+  "3b7fd12e-758c-4a6c-9cb0-17a21295569f",
+  "e7fc6d0a-e504-4f75-87e3-482ba30828eb",
+  "e7b48e58-4a9a-4c92-b798-d18fa51197f3"
+ ],
+ "drop": [
+  {
+   "id": "eef34e5e-095c-4b97-a4fb-e4f0f7eeeebf",
+   "why": "dup_live",
+   "note": "Live Super Cup 1975 question already names Bayern",
+   "pass": 1
+  },
+  {
+   "id": "c4913604-51f3-44c6-a594-ade233f2a566",
+   "why": "dup_set",
+   "note": "same as acef6416",
+   "pass": 1
+  },
+  {
+   "id": "9aababcb-7a1e-4ec7-bf7e-a5221c47e2a7",
+   "why": "dup_set",
+   "note": "same as a3272e0d",
+   "pass": 1
+  },
+  {
+   "id": "f44b1698-484a-4975-b74b-29700b23f994",
+   "why": "dup_set",
+   "note": "Edson/Edison same fact as 3701edfa",
+   "pass": 1
+  },
+  {
+   "id": "451f0c52-9462-4e9e-be76-a5765c60007e",
+   "why": "dup_live",
+   "note": "hand of God live",
+   "pass": 1
+  },
+  {
+   "id": "2dc4fa4f-0414-433a-8fde-7d8109e330bd",
+   "why": "spoiler",
+   "note": "explanation reveals Rebecca's revenge motive, a season 1 twist",
+   "pass": 1
+  },
+  {
+   "id": "fa3ccc5d-bb35-4a26-b11b-e1b58eac6dd8",
+   "why": "spoiler",
+   "note": "plot progression of the manga/anime, mentions later move to Barcelona",
+   "pass": 1
+  },
+  {
+   "id": "455b47c6-fed4-4f81-b2b1-407db18ef4b5",
+   "why": "dup_live",
+   "note": "2006 QF Italy live",
+   "pass": 1
+  },
+  {
+   "id": "0ab1de43-d62c-473a-b171-60150e94e206",
+   "why": "dup_live",
+   "note": "Euro 2012 Sweden goals live",
+   "pass": 1
+  },
+  {
+   "id": "f7ff8dc2-ad1f-4e99-b7ef-df1c8dc85a00",
+   "why": "dup_live",
+   "note": "live question names Switzerland shootout",
+   "pass": 1
+  },
+  {
+   "id": "e92ecc6b-f8cd-4541-9894-fedf35667b3a",
+   "why": "dup_live",
+   "note": "Euro 2012 Sweden live",
+   "pass": 1
+  },
+  {
+   "id": "65d6e82d-61cf-4f7b-8f97-2e4a2300d259",
+   "why": "dup_set",
+   "note": "same as 56a4995b",
+   "pass": 1
+  },
+  {
+   "id": "b999e8f0-3d89-4514-bf94-2204e2dabb6c",
+   "why": "dup_live",
+   "note": "dog found trophy live",
+   "pass": 1
+  },
+  {
+   "id": "030b83ed-c25d-42f0-85d4-bf2cc74bc441",
+   "why": "dup_live",
+   "note": "napkin live",
+   "pass": 1
+  },
+  {
+   "id": "9d97e901-6d9d-46cc-9993-0eb405d7e7b5",
+   "why": "dup_live",
+   "note": "live question states two Dynamo Ballon d'Or winners",
+   "pass": 1
+  },
+  {
+   "id": "4a03bdd0-c3f8-47fe-85f4-ffb437f7fd21",
+   "why": "dup_live",
+   "note": "Denmark replacing Yugoslavia live",
+   "pass": 1
+  },
+  {
+   "id": "77c75372-7569-499d-a41e-786436d47b10",
+   "why": "may_change",
+   "note": "clubs plan to move to a new stadium from 2031/32",
+   "pass": 1
+  },
+  {
+   "id": "d5e18a0f-d779-4e34-9b67-01359e9d8779",
+   "why": "dup_live",
+   "note": "traffic light live",
+   "pass": 1
+  },
+  {
+   "id": "bbc6ec84-8c27-4759-88b4-dc55aef9bee7",
+   "why": "violence",
+   "note": "dwells on skull fracture and near death",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "db3c6799-f626-44f6-a0ca-007a55f06337",
+   "field": "alternative_answers",
+   "new": [
+    "Гармата",
+    "Пушка",
+    "Гармату",
+    "Канон"
+   ],
+   "why": "Факт правильний: на емблемі гармата. Але «Канонію» не є українським словом, тож його варто прибрати з альтернатив."
+  },
+  {
+   "id": "f32be2df-6ba1-4c59-af58-827f87d03a21",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/History_of_Boca_Juniors",
+   "why": "Fact is right (legend of the Swedish ship), but source URL domain en.wikipedia.com is wrong."
+  },
+  {
+   "id": "9b751753-c14a-439e-b2b8-2b1b34f17951",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Ballon_d%27Or_F%C3%A9minin",
+   "why": "Answer correct: Rapinoe (2019), Putellas, Hegerberg (2018) won; Marta never. The cited source is about Putellas's 2026 win and doesn't directly support the claim; use the winners list."
+  },
+  {
+   "id": "9b751753-c14a-439e-b2b8-2b1b34f17951",
+   "field": "source_excerpt",
+   "new": "Winners: 2018 Ada Hegerberg, 2019 Megan Rapinoe, 2021 and 2022 Alexia Putellas, 2023-2025 Aitana Bonmatí.",
+   "why": "Answer correct: Rapinoe (2019), Putellas, Hegerberg (2018) won; Marta never. The cited source is about Putellas's 2026 win and doesn't directly support the claim; use the winners list."
+  },
+  {
+   "id": "2aa641a5-d76e-4108-9b3b-6b3136a8b164",
+   "field": "explanation",
+   "new": "Перший матч у Києві закінчився 1:1, а в другому «Шахтар» переміг 2:1 і за сумою пройшов далі, 3:2. Це був перший європейський півфінал в історії донецького клубу.",
+   "why": "Відповідь вірна (3:2 за сумою). Але в поясненні порядок матчів хибний: перший матч був 1:1, другий виграв Шахтар 2:1, обидва в Києві. Твердження про «єдиний в історії» не підтверджене, його прибрано."
+  },
+  {
+   "id": "2aa641a5-d76e-4108-9b3b-6b3136a8b164",
+   "field": "source_url",
+   "new": "https://www.uefa.com/uefaeuropaleague/news/newsid=820316.html",
+   "why": "Відповідь вірна (3:2 за сумою). Але в поясненні порядок матчів хибний: перший матч був 1:1, другий виграв Шахтар 2:1, обидва в Києві. Твердження про «єдиний в історії» не підтверджене, його прибрано."
+  },
+  {
+   "id": "2aa641a5-d76e-4108-9b3b-6b3136a8b164",
+   "field": "source_excerpt",
+   "new": "Shakhtar Donetsk beat Dynamo Kyiv 3–2 on aggregate in the semi-finals",
+   "why": "Відповідь вірна (3:2 за сумою). Але в поясненні порядок матчів хибний: перший матч був 1:1, другий виграв Шахтар 2:1, обидва в Києві. Твердження про «єдиний в історії» не підтверджене, його прибрано."
+  },
+  {
+   "id": "058dbb7a-fdc7-4609-aeef-3bc1802ab93a",
+   "field": "explanation",
+   "new": "Хакан Шукюр забив Південній Кореї в матчі за третє місце, і цей гол досі найшвидший в історії чемпіонатів світу. Туреччина того матчу виграла 3:2 і взяла бронзу.",
+   "why": "Fact correct, but the explanation says the record was held for 'over twenty years', implying it has been broken. It has not been broken, including at the 2026 World Cup, so the wording will mislead."
+  },
+  {
+   "id": "b8807293-3a1c-4eeb-aec0-045579c62fcb",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/1989%E2%80%9390_Serie_A",
+   "why": "Fact correct (Napoli titles 1986-87 and 1989-90). The source_url uses the odd host wikipedia.com, so replace it with the standard English Wikipedia page."
+  },
+  {
+   "id": "ee9a0b85-aaf8-4b0d-ae50-e64417585025",
+   "field": "source_excerpt",
+   "new": "Paolo Maldini never won the Ballon d'Or; he finished third in 1994 and 2003.",
+   "why": "The answer is correct: Beckenbauer, Cannavaro and Sammer won the award, and Maldini never did. The source_excerpt wrongly says he was second in 1994. He was third in 1994 and 2003, as the explanation says."
+  },
+  {
+   "id": "dc29ccf4-abe7-46c3-95f2-4124d54ad7fd",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Lev_Yashin",
+   "why": "The fact is right: Yashin is the only goalkeeper to win, in 1963. Buffon was second in 2006. The 2026 winner was Kane, so nothing has changed. The source_url and excerpt are about Kane's 2026 win and don't support the fact, so they need replacing."
+  },
+  {
+   "id": "dc29ccf4-abe7-46c3-95f2-4124d54ad7fd",
+   "field": "source_excerpt",
+   "new": "Yashin is the only goalkeeper to have won the Ballon d'Or (1963).",
+   "why": "The fact is right: Yashin is the only goalkeeper to win, in 1963. Buffon was second in 2006. The 2026 winner was Kane, so nothing has changed. The source_url and excerpt are about Kane's 2026 win and don't support the fact, so they need replacing."
+  },
+  {
+   "id": "389e40ed-7898-463e-b271-43bbf1827ec5",
+   "field": "alternative_answers",
+   "new": [
+    "дверний засув",
+    "засувка"
+   ],
+   "why": "Факт вірний (door-bolt). У поясненні російська орфографія «Ерреры»; українською Еленіо Еррера. Також «замок» і «клямка» не є точними відповідниками, їх краще прибрати."
+  },
+  {
+   "id": "389e40ed-7898-463e-b271-43bbf1827ec5",
+   "field": "explanation",
+   "new": "Команда наче зачиняє власні ворота на засув: щільна оборона, вільний захисник позаду і швидкі контратаки. Так у 1960-х «Інтер» Еленіо Еррери двічі виграв Кубок чемпіонів.",
+   "why": "Факт вірний (door-bolt). У поясненні російська орфографія «Ерреры»; українською Еленіо Еррера. Також «замок» і «клямка» не є точними відповідниками, їх краще прибрати."
+  },
+  {
+   "id": "e7b48e58-4a9a-4c92-b798-d18fa51197f3",
+   "field": "source_url",
+   "new": "https://www.nbcsports.com/nhl/news/petr-cech-marks-hockey-debut-with-winning-shootout-save",
+   "why": "The fact is correct. Cech debuted for Guildford Phoenix on 13 Oct 2019, saved a shootout penalty and was named man of the match. The chelseafc.com URL redirects to a login page, so the source_url should change."
+  }
+ ]
+}

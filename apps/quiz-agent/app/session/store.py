@@ -6,6 +6,8 @@ keeps the same contract inside one process for unit tests and DB-less dev.
 
 Contract shared by both:
 - ``get`` returns only active rows, with their ``version``;
+- ``get_record`` returns the stored JSON of any row, active or ended (rows
+  are deactivated, never deleted), for reading what a finished quiz held;
 - ``update`` is conditional on the version the caller read and returns the new
   version, or None when the row moved on (or is gone) — the caller decides
   which via ``get``;
@@ -87,6 +89,8 @@ class SessionStore(Protocol):
 
     async def get(self, session_id: str) -> StoredSession | None: ...
 
+    async def get_record(self, session_id: str) -> str | None: ...
+
     async def update(
         self,
         session_id: str,
@@ -119,6 +123,10 @@ class MemorySessionStore:
         if row is None or not row[2]:
             return None
         return StoredSession(row[0], row[1])
+
+    async def get_record(self, session_id) -> str | None:
+        row = self._rows.get(session_id)
+        return row[0] if row else None
 
     async def update(self, session_id, data_json, expires_at, expected_version):
         row = self._rows.get(session_id)
@@ -186,6 +194,14 @@ class PostgresSessionStore:
                 )
             ).first()
         return StoredSession(row.data_json, row.version) if row else None
+
+    async def get_record(self, session_id) -> str | None:
+        async with self._sm() as db:
+            return await db.scalar(
+                select(QuizSessionRow.data_json).where(
+                    QuizSessionRow.session_id == session_id
+                )
+            )
 
     async def update(self, session_id, data_json, expires_at, expected_version):
         async with self._sm() as db:

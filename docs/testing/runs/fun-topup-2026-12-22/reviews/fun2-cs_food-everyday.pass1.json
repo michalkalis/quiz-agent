@@ -1,0 +1,33 @@
+{
+ "drop": [
+  {
+   "id": "23453654-6dea-43e4-813d-70dd91443647",
+   "why": "dup_live",
+   "note": "LIVE already asks about Kofola and its leftover caffeine from roasting coffee"
+  }
+ ],
+ "keep": [
+  "602f5401-f85b-400c-9bc7-e73b2d14344d",
+  "d9089060-10e9-4bfc-9a1e-f582deaceefc",
+  "9576a1d5-add7-4d82-bb32-5b2c113be074",
+  "28307f32-52ca-454b-be7f-095e42686613",
+  "89c643fc-e43a-4a3a-a3d9-063ab84e93ad",
+  "78c0fff9-b8ed-4d0c-9ee7-34f364783b86",
+  "796dd449-e80a-4108-8f00-78ae30086a8e",
+  "e178b1cb-e7b7-40ac-8988-223935f3766d",
+  "45b2906b-9d63-4d10-a9db-e04cde1eb2d9",
+  "36e59581-cde1-4472-b5b2-2c0ff40dcaba",
+  "13843a9d-e619-49f9-9a59-0801ef9fa309",
+  "334980ea-44ad-4060-8058-874c0a401da9",
+  "76925ebd-97a4-44b7-9ee5-bf4fd41e9528",
+  "13d4e78e-7aca-49ae-924c-cdb0a4087d91",
+  "8c0bd54a-3431-4076-b47d-b56cb7e1410f",
+  "40af31b0-7b86-4667-9466-f5634512db91",
+  "bae14801-0059-48ef-b070-ed7d18f2c214",
+  "18a979c9-9f98-43a9-bcee-c8b73b091050",
+  "98870883-8858-474c-9590-24e0274e8b0b",
+  "c7a9c9ea-b8ac-4e34-b5ac-7f4393ed7201",
+  "329c8269-618f-43d8-8933-3a62cf1380ae",
+  "2f394880-e0c6-4e77-8678-926db059d83d"
+ ]
+}

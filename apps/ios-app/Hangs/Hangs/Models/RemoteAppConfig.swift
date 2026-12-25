@@ -18,12 +18,17 @@ nonisolated struct RemoteAppConfig: Codable, Sendable, Equatable {
         let sk: String?
         let cs: String?
         let en: String?
+        /// #231: the server omits `uk` while it has no Ukrainian text.
+        let uk: String?
 
         /// The text for `languageCode`, else English, else whichever exists.
+        /// Ukrainian is never the stand-in for another language: a Slovak
+        /// player reads English sooner than Cyrillic.
         func text(for languageCode: String) -> String? {
             let preferred = switch languageCode {
             case "sk": sk
             case "cs": cs
+            case "uk": uk
             default: en
             }
             return [preferred, en, sk, cs].lazy.compactMap { $0 }.first { !$0.isEmpty }
@@ -55,6 +60,23 @@ nonisolated struct RemoteAppConfig: Codable, Sendable, Equatable {
     /// #217: the App Store build shows Together only when this is also on
     /// (TestFlight builds ignore it). Off unless the server says on.
     let multiplayerEnabledAppStore: Bool
+    /// #232: share a quiz by link (send, open, paste, compare, a pack in a
+    /// game together). Off unless the server says on, also in `permissive`:
+    /// the shared-quiz endpoints answer 404 while the server switch is off.
+    let sharedQuizEnabled: Bool
+    /// #236: family mode „S deťmi“ on Home. TestFlight builds read
+    /// `familyModeEnabled`; the App Store build needs `familyModeEnabledAppStore`
+    /// too. Off unless the server says on, also in `permissive`.
+    let familyModeEnabled: Bool
+    let familyModeEnabledAppStore: Bool
+    /// #236: App Store countries (StoreKit `Storefront.countryCode`, alpha-3
+    /// such as "USA") where the mode stays hidden.
+    let familyModeHiddenStorefronts: [String]
+    /// #242: the free rotating extra categories on Home. Off unless the server says on.
+    let extraCategoriesEnabled: Bool
+    /// The Trubbo Plus monthly allowance the server enforces, for the paywall
+    /// copy. Nil from a server that does not send it; the app then names 1,000.
+    let plusMonthlyQuestions: Int?
 
     /// What the app assumes until (or unless) a fetch succeeds.
     static let permissive = RemoteAppConfig(
@@ -63,6 +85,30 @@ nonisolated struct RemoteAppConfig: Codable, Sendable, Equatable {
         ordersEnabled: true,
         notice: nil
     )
+
+    /// This config with maintenance off (for a config restored from disk).
+    var withoutMaintenance: RemoteAppConfig {
+        RemoteAppConfig(
+            minVersionAppStore: minVersionAppStore,
+            minVersionTestflight: minVersionTestflight,
+            ordersEnabled: ordersEnabled,
+            notice: notice,
+            voiceExperiment: voiceExperiment,
+            dailyChallengeEnabled: dailyChallengeEnabled,
+            recommendedVersionAppStore: recommendedVersionAppStore,
+            recommendedVersionTestflight: recommendedVersionTestflight,
+            maintenanceEnabled: false,
+            maintenanceMessage: nil,
+            multiplayerEnabled: multiplayerEnabled,
+            multiplayerEnabledAppStore: multiplayerEnabledAppStore,
+            sharedQuizEnabled: sharedQuizEnabled,
+            familyModeEnabled: familyModeEnabled,
+            familyModeEnabledAppStore: familyModeEnabledAppStore,
+            familyModeHiddenStorefronts: familyModeHiddenStorefronts,
+            extraCategoriesEnabled: extraCategoriesEnabled,
+            plusMonthlyQuestions: plusMonthlyQuestions
+        )
+    }
 
     enum CodingKeys: String, CodingKey {
         case minVersionAppStore = "min_version_app_store"
@@ -77,6 +123,12 @@ nonisolated struct RemoteAppConfig: Codable, Sendable, Equatable {
         case maintenanceMessage = "maintenance_message"
         case multiplayerEnabled = "multiplayer_enabled"
         case multiplayerEnabledAppStore = "multiplayer_enabled_app_store"
+        case sharedQuizEnabled = "shared_quiz_enabled"
+        case familyModeEnabled = "family_mode_enabled"
+        case familyModeEnabledAppStore = "family_mode_enabled_app_store"
+        case familyModeHiddenStorefronts = "family_mode_hidden_storefronts"
+        case extraCategoriesEnabled = "extra_categories_enabled"
+        case plusMonthlyQuestions = "plus_monthly_questions"
     }
 
     init(
@@ -91,7 +143,13 @@ nonisolated struct RemoteAppConfig: Codable, Sendable, Equatable {
         maintenanceEnabled: Bool = false,
         maintenanceMessage: Notice? = nil,
         multiplayerEnabled: Bool = false,
-        multiplayerEnabledAppStore: Bool = false
+        multiplayerEnabledAppStore: Bool = false,
+        sharedQuizEnabled: Bool = false,
+        familyModeEnabled: Bool = false,
+        familyModeEnabledAppStore: Bool = false,
+        familyModeHiddenStorefronts: [String] = [],
+        extraCategoriesEnabled: Bool = false,
+        plusMonthlyQuestions: Int? = nil
     ) {
         self.minVersionAppStore = minVersionAppStore
         self.minVersionTestflight = minVersionTestflight
@@ -105,6 +163,12 @@ nonisolated struct RemoteAppConfig: Codable, Sendable, Equatable {
         self.maintenanceMessage = maintenanceMessage
         self.multiplayerEnabled = multiplayerEnabled
         self.multiplayerEnabledAppStore = multiplayerEnabledAppStore
+        self.sharedQuizEnabled = sharedQuizEnabled
+        self.familyModeEnabled = familyModeEnabled
+        self.familyModeEnabledAppStore = familyModeEnabledAppStore
+        self.familyModeHiddenStorefronts = familyModeHiddenStorefronts
+        self.extraCategoriesEnabled = extraCategoriesEnabled
+        self.plusMonthlyQuestions = plusMonthlyQuestions
     }
 
     init(from decoder: Decoder) throws {
@@ -122,5 +186,12 @@ nonisolated struct RemoteAppConfig: Codable, Sendable, Equatable {
         maintenanceMessage = try? container.decodeIfPresent(Notice.self, forKey: .maintenanceMessage)
         multiplayerEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .multiplayerEnabled)) ?? false
         multiplayerEnabledAppStore = (try? container.decodeIfPresent(Bool.self, forKey: .multiplayerEnabledAppStore)) ?? false
+        sharedQuizEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .sharedQuizEnabled)) ?? false
+        familyModeEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .familyModeEnabled)) ?? false
+        familyModeEnabledAppStore = (try? container.decodeIfPresent(Bool.self, forKey: .familyModeEnabledAppStore)) ?? false
+        familyModeHiddenStorefronts = (try? container.decodeIfPresent([String].self, forKey: .familyModeHiddenStorefronts)) ?? []
+        extraCategoriesEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .extraCategoriesEnabled)) ?? false
+        // A nonsense number is dropped, never shown on the paywall.
+        plusMonthlyQuestions = (try? container.decodeIfPresent(Int.self, forKey: .plusMonthlyQuestions)).flatMap { $0 > 0 ? $0 : nil }
     }
 }

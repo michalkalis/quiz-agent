@@ -40,7 +40,7 @@ logger = logging.getLogger(__name__)
 
 PING_STALE_S = 180.0
 WORKER_DOWN_ALERT_S = 1800.0
-_PACK_API_HEALTH_DEFAULT = "https://quiz-pack-api.fly.dev/health"
+_PACK_API_HEALTH_DEFAULT = "https://pack.trubbo.app/health"
 PACK_API_EVERY_S = 1800.0
 PACK_API_FAILS_TO_ALERT = 2
 WORKER_HEARTBEAT = "pack worker"

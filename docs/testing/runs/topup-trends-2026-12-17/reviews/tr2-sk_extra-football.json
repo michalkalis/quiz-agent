@@ -1,0 +1,115 @@
+{
+ "keep": [
+  "fb915a13-96c1-4bec-895d-cadeb8b2f3d7",
+  "2b07323e-491d-42df-b6a2-a55da452e8a3",
+  "6f8db565-48a9-4fab-9826-d069b4f06eed",
+  "0f6e08c6-053f-49ce-9c81-ae294a4fad90",
+  "38c24a4a-f2d2-49c3-8c17-1aa43adcab1c",
+  "a86df1a3-ac0c-4509-bcc4-771bb248f78d",
+  "c60202b7-bfd1-4e05-a3fb-c707e99c5703",
+  "d624e81d-f618-48fd-bcfc-a8397b113c3d",
+  "45e90631-a325-4961-8545-ff1496bec9c6",
+  "71338509-b127-4141-ac51-e8f8443693e2",
+  "61e94a41-cc3a-4508-a5ac-e751c09fea13",
+  "842dc79b-ba21-464a-854a-4fed6a923e5a",
+  "e8d678dc-3b9f-49a6-96a3-d3e04d1b1b99",
+  "10a5a5a9-a895-4be2-b460-dabb11b972c5",
+  "6205c900-ea63-4f08-b3a2-1dd38cdd7221",
+  "00a67bd7-931a-4210-96ab-0dfa31129051",
+  "73707dbf-ec61-4c42-9f99-616d6b7e6a93",
+  "a5bf4146-cb18-4683-b886-6cd30cff2026",
+  "f64fd96e-96c3-442a-bbed-9bd786f47ed1",
+  "e0290314-089f-4ed7-b789-db5ee36b0303",
+  "34492138-ed72-46a8-b00d-e5b857e6675c",
+  "1d599dd7-e46c-4028-81ec-442b78603f54",
+  "af1a167e-e156-4128-877a-45a56af028b6",
+  "91b7d3cc-10cd-4444-bf84-d2abb56da69b",
+  "a36b39f2-d6dc-4140-b792-c47861061c93",
+  "55b6e730-209a-4785-ae54-98bea7803c46",
+  "735c10a4-11a7-4685-8435-252ea0ca9c65",
+  "25e9d3c0-6378-40c8-92cf-4f2ab8329951",
+  "95aafa82-e728-4fa7-ae73-1a88be8e3600",
+  "3ca8e2cb-4b65-4864-9d38-862f19f65b2a",
+  "8a2b62da-9ad3-421c-bb28-69df1c9c58fb",
+  "b6649dad-780b-48bc-b339-81a1c93a7b3b",
+  "7c224668-4051-4e1f-a444-d8f18596d68d",
+  "ebef5ea9-c558-46fe-86bc-e53ec696db9f",
+  "23a2703c-3e2d-4389-8968-f5f41b2b6b37"
+ ],
+ "drop": [
+  {
+   "id": "d868e974-511e-423b-8e89-b5796693bb64",
+   "why": "not_voice",
+   "note": "Správna možnosť je dlhá veta, nahlas ju povieš len ťažko",
+   "pass": 1
+  },
+  {
+   "id": "c64106e9-c118-43b9-81be-2135b988eeb7",
+   "why": "violence",
+   "note": "Ide o občiansku vojnu našej doby",
+   "pass": 1
+  },
+  {
+   "id": "ee718a7f-37a1-4781-b820-3b019d23d682",
+   "why": "dup_set",
+   "note": "Otázku o lopte Telstar už máme v ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "f6849e7e-296c-45fb-94ef-304b53340722",
+   "why": "dup_set",
+   "note": "Otázku o Händelovi a hymne Ligy majstrov už máme v ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "fc075e7d-f741-426e-b461-b3a82bfacae0",
+   "why": "dup_set",
+   "note": "V ALREADY_KEPT už je otázka, koľko PSG zaplatilo za Neymara; „rekordných“ sa navyše môže zmeniť",
+   "pass": 1
+  },
+  {
+   "id": "e3d6b722-0e89-4834-a100-90f155241bd9",
+   "why": "fact_doubt",
+   "note": "V roku 1995 Maldini nebol druhý za Weahom (druhý bol Klinsmann); Maldini skončil tretí v rokoch 1994 a 2003",
+   "pass": 1
+  },
+  {
+   "id": "70bfa6dc-8a0b-4143-b6a5-6d6c8850fa4d",
+   "why": "dup_set",
+   "note": "Otázku o Kenovi Astonovi a semafore už máme v ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "d62daa0a-2599-4384-8c27-5d6edf6a1fea",
+   "why": "dup_set",
+   "note": "Otázku o Bellinghamovi proti Slovensku už máme v ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "ce017a65-70b8-48c2-a73b-c265aeb2fb5d",
+   "why": "dup_set",
+   "note": "Rovnaké pravidlo o veku na olympiáde ako b6649dad, ponechaná je b6649dad",
+   "pass": 1
+  },
+  {
+   "id": "f6eebc83-ee54-404b-ae3a-9f2a1353b364",
+   "why": "dup_set",
+   "note": "V ALREADY_KEPT už je otázka o Zidanovom voleji vo finále 2002",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "0f6e08c6-053f-49ce-9c81-ae294a4fad90",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/2022_UEFA_Europa_Conference_League_final",
+   "why": "The facts are right: Roma beat Feyenoord 1-0 in Tirana, Zaniolo scored, and Mourinho was the first coach to win all three UEFA club competitions. The source_url uses the odd domain wikipedia.com and should be wikipedia.org."
+  },
+  {
+   "id": "ebef5ea9-c558-46fe-86bc-e53ec696db9f",
+   "field": "explanation",
+   "new": "Lopta letela tak ďaleko mimo múru, že sa chlapec s loptami pri bránke zhýbal, a potom sa stočila späť k žrdi. Fyzici neskôr o tejto trajektórii napísali aj odborný článok.",
+   "why": "Fact correct (France, Barthez, Tournoi de France 1997). The explanation says 'podavač', which is unnatural Slovak. Use 'chlapec pri bránke'."
+  }
+ ]
+}

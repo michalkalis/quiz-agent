@@ -1,0 +1,137 @@
+{
+ "keep": [
+  "1e539f6d-236e-4641-9d6d-76038b2dac64",
+  "053dacb6-045c-4bc6-8650-01742b0a6656",
+  "3b13d8b7-3968-4715-b131-c40b0f2f46d8",
+  "8641514b-735d-4f9e-a733-58ad7349828c",
+  "edf1055c-b34c-443d-9a26-dbdfee04c1fc",
+  "533dbc26-b02b-47df-969f-71f82031cb12",
+  "45949fe6-49ed-44a8-9290-cfd524d0145f",
+  "e60cf220-00ee-4d08-b525-02bc0480a89e",
+  "ef71427c-968b-47ce-9029-dddc9afee10b",
+  "9b36ed36-212e-4966-9e67-591a2f32f164",
+  "54fa0043-e513-492a-9e3f-8dfffbb125b4",
+  "e74d587f-3aff-47bd-b452-924516e07e67",
+  "51500bcf-ea1c-451e-8051-3504d70d20e6",
+  "33c759fd-0c17-4bc3-a481-5bfc53b59c07",
+  "52f738fc-9159-4530-95f9-f0e491ff1e56",
+  "909eca63-dacd-4589-9fb4-92faf0da4504",
+  "4957db5b-f105-4f80-bbee-47a748a284ba",
+  "84ed9b84-a999-40b8-9c26-25db3293160d",
+  "ef72e685-01c2-4a0d-9fc8-0147e06198d7",
+  "82ff56ec-242a-47cb-bd2a-8199090aa356",
+  "d352668e-4163-4c65-8413-9be50d4a7a69",
+  "5186f2a4-5e27-4336-9fce-ed12dbafe49e",
+  "44b1e900-a16f-4e5c-aac8-94d328ed3928",
+  "97d7ac7e-3b99-45f9-aa04-9783fcb7f29e",
+  "add4fc01-3127-4078-baef-c3a17f60b0a0",
+  "3bdf4524-fcfd-423f-94bb-5fd19945ff02",
+  "69e5cae3-e000-4e12-b77e-7eef863f9feb",
+  "a727145f-0080-4a10-b2c1-f76fc200faee",
+  "6273fbee-9f01-42aa-b373-94720c641f92",
+  "690e360a-9592-43fd-b084-e666bece61dd",
+  "d5c161f0-d814-46be-943d-f54818843348",
+  "1293849f-e47a-4e8a-8925-23bba285a67f",
+  "e7dbbe53-7ba8-42fa-a20f-15d89fc47161"
+ ],
+ "drop": [
+  {
+   "id": "3c014776-4dab-4114-af49-77f878e5a92b",
+   "why": "dup_set",
+   "note": "Gordie Howe hat trick is already kept",
+   "pass": 1
+  },
+  {
+   "id": "ac583c43-8f60-40dc-be5a-e2fdd9aba3c9",
+   "why": "dup_set",
+   "note": "Bradbury's win is already kept (the sport question)",
+   "pass": 1
+  },
+  {
+   "id": "52c49a15-8508-4bd4-a1b8-6b9c4f6c3a9e",
+   "why": "dup_set",
+   "note": "Kept question already names Torvill and Dean's Bolero",
+   "pass": 1
+  },
+  {
+   "id": "6d2b80af-35c3-4015-a66a-8f9b831458ed",
+   "why": "dup_live",
+   "note": "Kiss and cry is already live",
+   "pass": 1
+  },
+  {
+   "id": "029634b4-2ea0-4c6f-baf9-5d2183a22221",
+   "why": "may_change",
+   "note": "A current world record",
+   "pass": 1
+  },
+  {
+   "id": "bac45772-f42e-4811-b5e0-2a8079d38ef6",
+   "why": "dup_set",
+   "note": "The Cool Runnings and Jamaica question is already kept",
+   "pass": 1
+  },
+  {
+   "id": "2660d5ec-67ab-4257-ba44-67f5fea89c19",
+   "why": "dup_set",
+   "note": "Same Toblerone story as ef72e685",
+   "pass": 1
+  },
+  {
+   "id": "1326201a-fc18-4c63-ab9b-12de308742b1",
+   "why": "dup_set",
+   "note": "The 50 metre biathlon distance is already kept",
+   "pass": 1
+  },
+  {
+   "id": "f268a376-1f30-4c8a-b41e-ef5c47fc23cb",
+   "why": "dup_set",
+   "note": "Norway's medal record is already kept",
+   "pass": 1
+  },
+  {
+   "id": "ed96c59f-64ab-4bff-be59-fd78c95f2c5f",
+   "why": "off_category",
+   "note": "About house paint, not winter sport",
+   "pass": 1
+  },
+  {
+   "id": "984faeec-5fac-4515-aa31-10a3f0c4c6b7",
+   "why": "dup_set",
+   "note": "The bananas chairlift question is already kept",
+   "pass": 1
+  },
+  {
+   "id": "743fc536-01c1-48df-b737-80beb4d76740",
+   "why": "dup_live",
+   "note": "Zamboni in California is already live",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "3b13d8b7-3968-4715-b131-c40b0f2f46d8",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Art_Ross_Trophy",
+   "why": "Fact correct (Orr 1970, 1975), but the source excerpt is about McDavid and does not support the claim. Use the Wikipedia page."
+  },
+  {
+   "id": "3b13d8b7-3968-4715-b131-c40b0f2f46d8",
+   "field": "source_excerpt",
+   "new": "Bobby Orr is the only defenceman to have won the Art Ross Trophy, in 1969–70 and 1974–75.",
+   "why": "Fact correct (Orr 1970, 1975), but the source excerpt is about McDavid and does not support the claim. Use the Wikipedia page."
+  },
+  {
+   "id": "82ff56ec-242a-47cb-bd2a-8199090aa356",
+   "field": "explanation",
+   "new": "Chamonix, at the foot of Mont Blanc, hosted the first Winter Games in 1924. St. Moritz followed in 1928 and hosted again in 1948.",
+   "why": "The answer is correct (Chamonix 1924). The explanation says St. Moritz is the only resort to host twice, which is wrong: Lake Placid (1932, 1980) and Innsbruck (1964, 1976) also hosted twice. I removed the claim."
+  },
+  {
+   "id": "69e5cae3-e000-4e12-b77e-7eef863f9feb",
+   "field": "question",
+   "new": "Which company, long a maker of both trains and aircraft, started out building snowmobiles?",
+   "why": "Bombardier began with snowmobiles, but it sold its rail business to Alstom in 2021 and now makes only business jets, so the present-tense 'train and aircraft maker' is outdated."
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "keep": [
+  "f3efc7d1-67af-4348-bd17-87ce8261dcff",
+  "ef420f18-96a0-4411-b9e3-6ec2d9adf371",
+  "c8d52f5d-84f8-41d8-8cc1-6c31e077eb73",
+  "bafe75d5-b9b9-4110-81fe-4e932e52f3c6",
+  "52999fd6-ea7c-4fb1-9801-52f6e7e63ab1",
+  "abd17a84-01c2-42c5-acc9-5673eecc4cb4",
+  "709d2881-f376-4619-8325-a8eba0db8e73",
+  "9d2c443d-0879-4250-9ff1-6b15d502af67",
+  "d5804f51-11d5-4f67-90aa-acabc49d8a2d",
+  "a255ae67-ed3e-4545-830f-7b9e013501ca",
+  "f4f2203c-6e46-49ec-9a9c-89ac80865cfa",
+  "0ede9635-bf39-4235-a56f-1fec8dbcefa4",
+  "6bd8350e-d51d-4872-9397-e436d29ee979",
+  "bf73b232-de29-46dc-8cfd-3fa0970440a1",
+  "3360f6f9-4194-4bc5-9cac-06ff354f6126",
+  "9749e8cb-1b8f-4e56-9b23-c62fd2820bce",
+  "06a7692c-2303-4072-bdec-b6a7e3a7cba0",
+  "60ea3579-21c7-491b-8ed9-7dcda29c0b5d",
+  "ac8b1c37-4c12-4f37-8e7c-1a5844a24f04",
+  "fb20fa0f-d021-4f18-aa2a-facb371f9f98",
+  "9e86c5c9-6392-4c65-ba6a-fee37f9a9721",
+  "4e369f83-cf04-47fe-a706-e63ff4c14f24",
+  "9c7c6c12-f5f6-45e9-a64b-5a3531296e79",
+  "b0e8e7cd-f7de-4952-9af4-520c9b38c6db",
+  "d5f48eec-4ae3-4aa1-824f-dd3e70d92e89",
+  "6a2c765b-9c87-4a8d-82fb-006e7b811b97",
+  "47280d92-7870-432d-9f41-111dfe6a66d7",
+  "4212e71b-fbee-4740-81f2-5d5b88977715",
+  "005655a6-db79-4c3c-8961-d2dec893ef4d",
+  "2496a9c5-67cf-46c1-8160-bcd423298751",
+  "babb239f-de0f-404d-adfd-690f81532cfc",
+  "58533285-ea0e-4ad1-8557-36b264cd6675",
+  "69fb57dd-1bbc-4f2f-8a51-9c991e2605d8",
+  "6f1995e4-a30e-46cf-9bd9-37ae0fa5ac14",
+  "ce70095f-49e3-4b73-af94-14c3c9757d47",
+  "606b81db-d93e-4fc0-978f-f0b2c0198e92",
+  "ae3d6b41-b239-404b-be13-0cffbadab44f",
+  "920db8ba-1e7e-4a46-9601-fb2fcc9ca0d9",
+  "8e673ecb-f77d-479d-9536-8a1aa7692287",
+  "969de5c0-4e6d-49e1-b787-f9ed1e5922c9",
+  "20b954c7-4b95-4d8a-9948-c4821ab8ec71",
+  "a3e18bc5-adeb-4663-b9af-39b34894c8f8",
+  "075d3661-e0f9-4865-bfef-312a5dd613c1",
+  "6286f06d-28d1-4f37-9e7b-5c6f54ac1e35",
+  "b6e26385-0d19-4e96-b61f-3278fd446b18",
+  "05f458e3-d05c-48f8-886d-c8398ba3d7c2",
+  "c6a6657e-de51-41b2-9c7b-fa0eb348c2d6",
+  "c90e8ea2-eb73-4be0-bcb9-691b7587f434",
+  "c6342791-eeed-439e-8688-d9031d5968dc",
+  "602dd42a-0e8a-4263-ab28-58adaeab364d",
+  "73fe534a-b069-4ad2-9eef-382ead08645a",
+  "253c52fb-ea68-42c0-8d85-1702def4bf4c",
+  "a706a2b8-a10e-41f6-b0f7-d3f16a7cb664",
+  "99debed9-8e17-4129-9faf-2049d62bba94",
+  "8a2c507e-dcc0-4c2f-bf70-d7cf4437a0cb",
+  "4d38a7e0-3c39-4616-9956-859906d93925",
+  "22a6d2a7-4442-43f6-9214-236106ab1081",
+  "0ff2e4d9-a7ef-4d27-85d9-a4d514a1d889",
+  "a5ffcea6-e017-4626-902c-fd72de26d6a5",
+  "e3755132-353c-4146-8e93-54eee605997d",
+  "a633b09a-d6a1-4925-ae42-2d2b32480d48",
+  "f6e1d6c8-791a-40ba-aa17-dbb1494cf073",
+  "764f8c78-b2fb-49d7-9b28-0090777c76ca",
+  "05c37606-8c4f-458e-aa59-0be95b98b373",
+  "bbb098e4-0c7e-4956-b06a-bfe2eeac4b4f",
+  "48c6d7cd-4863-4bae-a1eb-e7a6329cb9ae",
+  "1e342771-304d-48f2-93a8-c775e42c8b42",
+  "ef87817a-a434-4e41-beeb-2f66bfd14470",
+  "7efd2617-b506-48bf-b5c0-a31068579cc4",
+  "e3dac3b7-d3e1-414e-8ed6-2822006cf02c",
+  "08847b02-63fa-4a74-9654-581936091634",
+  "9c81bfd5-f7fa-42a6-a9cd-54cfb96a3ef0",
+  "85efce39-b2d2-4645-b802-e463e254ff00"
+ ],
+ "drop": [
+  {
+   "id": "2458d63e-eea1-43bb-a254-66a0270ebb35",
+   "why": "dup_set",
+   "note": "same as babb239f (kept, open answer)",
+   "pass": 1
+  },
+  {
+   "id": "9155d50c-64fb-41ac-ae52-21efa15fc616",
+   "why": "dup_live",
+   "note": "Juventus = youth already live",
+   "pass": 1
+  },
+  {
+   "id": "621e266d-3d5c-4b96-a8f9-fbb064e68d5f",
+   "why": "dup_set",
+   "note": "same fact as 60ea3579",
+   "pass": 1
+  },
+  {
+   "id": "305a7c4d-89b7-4d69-9176-a6a2e9b7105b",
+   "why": "dup_live",
+   "note": "live Bombonera question already names Boca Juniors",
+   "pass": 1
+  },
+  {
+   "id": "adaa0a13-c403-4304-b16b-06065b55e11c",
+   "why": "tone",
+   "note": "Hand of God vs England: cliche everyone knows",
+   "pass": 1
+  },
+  {
+   "id": "0722442a-e7fb-4e7f-81fb-5fd35d76b1c4",
+   "why": "dup_set",
+   "note": "same as 6a2c765b; long MCQ answer",
+   "pass": 1
+  },
+  {
+   "id": "596f85bd-c261-4151-9c19-80957a4105a3",
+   "why": "dup_live",
+   "note": "live: dog found stolen 1966 trophy",
+   "pass": 1
+  },
+  {
+   "id": "9b1b3ece-955d-4b88-8df3-d0f805af342d",
+   "why": "dup_live",
+   "note": "live: dog found stolen 1966 trophy",
+   "pass": 1
+  },
+  {
+   "id": "c99f2447-d7e9-48d6-b8b3-dcb2018fdcae",
+   "why": "dup_set",
+   "note": "same fact as 606b81db (Mexico hosted 1970 and 1986)",
+   "pass": 1
+  },
+  {
+   "id": "4c9e3069-6620-4819-a11a-805763614476",
+   "why": "tone",
+   "note": "cliche; source excerpt unrelated (Spain 1-0 Argentina)",
+   "pass": 1
+  },
+  {
+   "id": "7a79b085-db3f-47bd-ae74-bf45d4bd19ba",
+   "why": "dup_live",
+   "note": "live: Hakan Sukur 11-second goal",
+   "pass": 1
+  },
+  {
+   "id": "3e7e6daa-7b7b-4f6a-bf29-9646ba769db2",
+   "why": "dup_set",
+   "note": "same as b0e8e7cd",
+   "pass": 1
+  },
+  {
+   "id": "3afb7aa8-92aa-4311-8a69-574ca820ada9",
+   "why": "dup_set",
+   "note": "same as ac8b1c37",
+   "pass": 1
+  },
+  {
+   "id": "d5ca61c6-0a2d-45c8-9f47-420a7fc9f885",
+   "why": "dup_set",
+   "note": "same as 709d2881",
+   "pass": 1
+  },
+  {
+   "id": "0f3f407c-e2a4-4809-a825-dca99b03d36e",
+   "why": "may_change",
+   "note": "title counts change with future Euros; no source",
+   "pass": 1
+  },
+  {
+   "id": "97ce7515-c8bd-4d3c-b6a1-c8a292de555b",
+   "why": "dup_live",
+   "note": "live: traffic lights inspired cards",
+   "pass": 1
+  },
+  {
+   "id": "9719512a-7696-4809-b877-81c8f06ec6d3",
+   "why": "dup_live",
+   "note": "live: no offside from a throw-in",
+   "pass": 1
+  },
+  {
+   "id": "2ea36c40-285e-47f4-8b02-fc41d363a5c9",
+   "why": "tone",
+   "note": "broken text: answer '0' and stray '0' at the end of the explanation; fix and resubmit",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "06a7692c-2303-4072-bdec-b6a7e3a7cba0",
+   "field": "possible_answers",
+   "new": {
+    "a": "Italy",
+    "b": "Sweden",
+    "c": "Germany",
+    "d": "Colombia"
+   },
+   "why": "Wikipedia confirms the legend of the Swedish ship's flag. The distractor Ukraine also has a blue and yellow flag, so it is defensible as an answer. I replaced it with Germany."
+  },
+  {
+   "id": "d5f48eec-4ae3-4aa1-824f-dd3e70d92e89",
+   "field": "explanation",
+   "new": "Ceni took São Paulo's free kicks and penalties for years and finished with around 130 goals (129 by the Guinness-recognised count), more than many professional strikers ever score.",
+   "why": "Answer 'More than 100' is right, but Wikipedia gives 129 in the lead and 131 elsewhere, so 'over 130' in the explanation is not safe."
+  },
+  {
+   "id": "8e673ecb-f77d-479d-9536-8a1aa7692287",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Miroslav_Klose",
+   "why": "Fact is right (Klose's 16th goal vs Brazil broke Ronaldo's record), but the ESPN source is a current ranking page that does not support the 7-1 claim. Better source is Klose's Wikipedia page."
+  },
+  {
+   "id": "8e673ecb-f77d-479d-9536-8a1aa7692287",
+   "field": "source_excerpt",
+   "new": "Klose scored his 16th World Cup goal in the 7–1 semi-final win over Brazil in 2014, surpassing Ronaldo as the tournament's all-time top scorer.",
+   "why": "Fact is right (Klose's 16th goal vs Brazil broke Ronaldo's record), but the ESPN source is a current ranking page that does not support the 7-1 claim. Better source is Klose's Wikipedia page."
+  },
+  {
+   "id": "c6342791-eeed-439e-8688-d9031d5968dc",
+   "field": "question",
+   "new": "Which football legend was photographed holding a baby Lamine Yamal in a Barcelona charity calendar?",
+   "why": "The source confirms Messi in the charity calendar photo with baby Yamal. It says he held him and doesn't mention bathing, so the question is reworded to match."
+  },
+  {
+   "id": "c6342791-eeed-439e-8688-d9031d5968dc",
+   "field": "explanation",
+   "new": "The photo came from the 2008 FC Barcelona charity calendar shoot, when Yamal was a few months old. Years later the two were compared as Barcelona's left-footed wonderkids.",
+   "why": "The source confirms Messi in the charity calendar photo with baby Yamal. It says he held him and doesn't mention bathing, so the question is reworded to match."
+  },
+  {
+   "id": "0ff2e4d9-a7ef-4d27-85d9-a4d514a1d889",
+   "field": "explanation",
+   "new": "Panenka's gentle chip past Sepp Maier won the shootout for Czechoslovakia. The cheeky style has been called a 'Panenka' ever since.",
+   "why": "The answer is right, but the explanation's claim about Germany's last lost shootout is false. Germany lost a Euro 2016 quarter-final shootout to Italy. The claim is removed."
+  }
+ ]
+}

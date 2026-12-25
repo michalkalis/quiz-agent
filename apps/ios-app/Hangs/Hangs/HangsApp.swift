@@ -24,6 +24,8 @@ struct HangsApp: App {
         #endif
         #if DEBUG
             UITestSupport.roomInvites = appState.roomInvites
+            UITestSupport.sharedQuizInbox = appState.sharedQuizInbox
+            UITestSupport.disableAnimationsIfRequested()
         #endif
 
         // Skip Sentry on simulator — only real-device debug + release builds report.
@@ -89,6 +91,8 @@ struct HangsApp: App {
                     Logger.quiz.info("📱 onOpenURL: \(url.absoluteString, privacy: .public)")
                     // #212: a game invite (QR code or shared link).
                     if appState.roomInvites.receive(url) { return }
+                    // #232: a friend's quiz link.
+                    if appState.sharedQuizInbox.receive(url) { return }
                     #if DEBUG
                     Task { @MainActor in
                         await UITestSupport.handleTestURL(url)
@@ -101,11 +105,9 @@ struct HangsApp: App {
                 .task {
                     await Self.warmUpBackend()
                 }
-                // #168 DD14: fetch the servable language lists once per launch
-                // so the pickers offer exactly what the backend will accept.
-                // Best-effort — failure leaves the cached/compiled lists.
+                // #168 DD14 + #231: the servable language lists (see AppState).
                 .task {
-                    await LanguageAvailability.shared.refresh()
+                    await appState.refreshLanguages()
                 }
                 // Mic-in-background fix: UIBackgroundModes audio keeps TTS
                 // playing while driving, but the mic INPUT must never survive

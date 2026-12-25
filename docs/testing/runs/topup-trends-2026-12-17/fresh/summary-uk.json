@@ -1,0 +1,1435 @@
+{
+ "run": "fresh-topup",
+ "date": "2026-12-17",
+ "iso_week": "2026-W51",
+ "dry_run": false,
+ "order": [
+  "uk"
+ ],
+ "max_usd": 15.0,
+ "cap_hit": false,
+ "languages": {
+  "uk": {
+   "status": "done",
+   "reason": null,
+   "seeds": 22,
+   "seed_candidates": 33,
+   "seed_digest_lines": 0,
+   "seed_harvested": 0,
+   "seed_dropped": {
+    "low_fame": 11
+   },
+   "page_check": {
+    "page_ok": 20,
+    "page_mismatch": 0,
+    "page_unchecked": 13
+   },
+   "domestic_share": 0.86,
+   "fame_checked": true,
+   "cost": {
+    "seeds_usd": 0.0,
+    "seed_gather_usd": 0.0,
+    "seed_pick_usd": 0.0,
+    "total_usd": 0.0,
+    "model_usd": 0.0,
+    "factcheck_search_usd": 0.0
+   },
+   "unpriced_models": [
+    "session:opus",
+    "session:sonnet"
+   ],
+   "generated": 13,
+   "approved": 0,
+   "pending": 13,
+   "inserted": 13,
+   "dropped": {},
+   "pending_reasons": {
+    "naturalness=gives_away": 2,
+    "naturalness=not_ok": 2,
+    "naturalness=off_policy": 1,
+    "gates_v2=factcheck_unchecked:monthly budget reached": 8
+   },
+   "questions": [
+    {
+     "id": "d75a4f90-76cb-43aa-a1a8-5c08cbb067b9",
+     "question": "У 14-му сезоні «Голосу країни», який стартував 25 жовтня 2026 року на 1+1 Україна, тренери на перших прослуховуваннях знову сиділи спиною до сцени. Навіщо так придумали?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Щоб оцінювати лише голос, не зовнішність",
+     "alternative_answers": [
+      "Щоб судити тільки за голосом",
+      "Щоб не бачили, хто співає",
+      "Щоб зовнішність не впливала на вибір",
+      "Щоб вибирали наосліп, лише на слух",
+      "Щоб оцінювати чесно, без упереджень щодо вигляду чи віку",
+      "Сліпі прослуховування"
+     ],
+     "headline_answer": "Щоб оцінювати лише голос, не зовнішність",
+     "topic": "Шоу «Голос країни»",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [
+      "Голос країни",
+      "1+1 Україна",
+      "вокальне шоу",
+      "сліпі прослуховування",
+      "2026"
+     ],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:10:19.462808",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://tsn.ua/glamur/holos-krayiny-14-koly-vidbudetsia-premyera-novoho-sezonu-vokalnoho-shou-ta-imena-veduchykh-3166613.html",
+     "source_excerpt": "Прем’єра 14-го сезону «Голосу країни» — 25 жовтня на телеканалі «1+1 Україна»",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "open",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": null,
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "source_attribution": "fabricated_citation_stripped",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Asks about the show's long-standing blind-audition format; the season date is just framing."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Прем'єра 14-го сезону 25 жовтня на 1+1 підтверджена, а пояснення сліпих прослуховувань (оцінка лише голосу) є стандартним, і новіших подій, що його спростували б, я не знайшов; джерело: https://tsn.ua/glamur/holos-krayiny-14-koly-vidbudetsia-premyera-novoho-sezonu-vokalnoho-shou-ta-imena-veduchykh-3166613.html",
+       "naturalness": {
+        "ok": false,
+        "problems": [
+         {
+          "kind": "padding",
+          "quote": "який стартував 25 жовтня 2026 року на 1+1 Україна"
+         }
+        ],
+        "rewrite": "У 14-му сезоні «Голосу країни» тренери на перших прослуховуваннях знову сиділи спиною до сцени. Навіщо так придумали?",
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": false,
+        "gives_away": true
+       },
+       "local_scope": {
+        "scope": "ua",
+        "reason": "Ukrainian TV show 'Holos Krainy' format on 1+1",
+        "model": "claude-sonnet-5-5"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Це «сліпі прослуховування», на яких тримається весь формат The Voice: тренер не бачить, хто співає, тож вибирає тільки за голосом, а не за віком, зовнішністю чи сценічним образом. Формат з'явився в Нідерландах у 2010 році, звідти потрапив у десятки країн, зокрема в Україну.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "ua"
+    },
+    {
+     "id": "5ccea269-c978-4118-a867-837f5f3e76d5",
+     "question": "З якою піснею тренерка «Голосу країни» 2026 року Тіна Кароль виступала на Євробаченні-2006?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Show Me Your Love",
+     "alternative_answers": [
+      "Шоу мі йор лав"
+     ],
+     "headline_answer": null,
+     "topic": "Голос країни",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:12:40.922526",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Ukraine_in_the_Eurovision_Song_Contest_2006",
+     "source_excerpt": "Tina Karol performed \"Show Me Your Love\" at Eurovision 2006.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Тіну Кароль знають як тренерку й зірку, але мало хто пригадає, що вона починала з Євробачення. Назва пісні знайома тим, хто 2006 року дивився конкурс.",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Historical Eurovision 2006 fact; the 2026 coaching role is incidental context."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Tina Karol performed 'Show Me Your Love' at Eurovision 2006 for Ukraine (https://en.wikipedia.org/wiki/Ukraine_in_the_Eurovision_Song_Contest_2006), and she is a 2026 Holos Krainy coach.",
+       "naturalness": {
+        "ok": false,
+        "problems": [
+         {
+          "kind": "padding",
+          "quote": "тренерка «Голосу країни» 2026 року"
+         }
+        ],
+        "rewrite": "З якою піснею Тіна Кароль виступала на Євробаченні-2006?",
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": false,
+        "gives_away": false
+       },
+       "local_scope": {
+        "scope": "ua",
+        "reason": "Ukrainian singer Tina Karol, her Eurovision song and role on the domestic show",
+        "model": "claude-sonnet-5-5"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "На Євробаченні-2006 в Афінах Тіна Кароль посіла сьоме місце, а через двадцять років уже сама обирає голоси в червоному кріслі.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "ua"
+    },
+    {
+     "id": "919a9745-b0b6-4769-b282-5b2599f66aee",
+     "question": "Який серіал українці 2026 року гуглили частіше, ніж «Тиху Наву»?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Дивні дива",
+     "alternative_answers": [
+      "Stranger Things",
+      "Дивні дива (Stranger Things)"
+     ],
+     "headline_answer": null,
+     "topic": "Пошук Google 2026",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:12:40.922751",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://ukrinform.ua/rubric-society/4193359-najpopularnisi-zapiti-google-v-ukraini-ta-sviti-u-2026-roci.html",
+     "source_excerpt": "Графіки відключення світла, Усик і «Дивні дива»: що українці шукали в Google у 2026 році",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Гравець думає про українські хіти, а відповідь — світовий фінал, що вийшов на Новий рік. До неї можна дійти міркуванням.",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "month",
+        "event_date": "2026-12-10",
+        "rationale": "Year-end Google search trends story, talked about for a few weeks."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Google's 2026 Ukraine trending ranking puts «Дивні дива» 1st and «Тиха Нава» 2nd among series, though the ranking measures growth in search interest rather than search volume, so «частіше» is slightly loose.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": false,
+        "gives_away": false
+       },
+       "local_scope": {
+        "scope": "ua",
+        "reason": "Ukrainian Google search trends and the domestic series 'Tykha Nava'",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:18:04.630458+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Фінал «Дивних див» вийшов у новорічну ніч 2025 року, тож у пошуку Google 2026 року він обійшов навіть найгучнішу українську прем'єру.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": "2027-01-09T00:00:00Z",
+     "local_scope": "ua"
+    },
+    {
+     "id": "e3b928d8-6227-47da-92ea-6d5672077ea7",
+     "question": "Правда чи неправда: фільм «Мавка. Справжній міф» заробив за кордоном більше, ніж в Україні?",
+     "type": "text_multichoice",
+     "possible_answers": {
+      "a": "Правда",
+      "b": "Неправда"
+     },
+     "correct_answer": "Правда",
+     "alternative_answers": [],
+     "headline_answer": null,
+     "topic": "Українське кіно",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:12:40.922801",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://forbes.ua/news/fentezi-mavka-spravzhniy-mif-vid-filmua-zibralo-v-mizhnarodnomu-prokati-u-15-raza-bilshe-nizh-v-ukraini-17062026-39696",
+     "source_excerpt": "Мавка. Справжній міф від Film.ua зібрало в міжнародному прокаті у 1,5 раза більше, ніж в Україні",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "true_false",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Гравець вважає, що український фільм про Мавку передусім дивляться вдома. Насправді закордонний прокат приніс більше.",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "quarter",
+        "event_date": "2026-10-01",
+        "rationale": "Box-office performance of a major 2026 Ukrainian release; relevant for a season."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Forbes Ukraine (June 2026) reports the international gross (~$750K) is about 1.5x the Ukrainian gross (~$500K); I found no newer data contradicting it.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": false,
+        "gives_away": false
+       },
+       "local_scope": {
+        "scope": "ua",
+        "reason": "Ukrainian animated film 'Mavka' box office in Ukraine vs abroad",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:18:04.778412+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Правда: у міжнародному прокаті фільм зібрав близько 750 тисяч доларів, приблизно в півтора раза більше, ніж в українських кінотеатрах.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": "2026-12-30T00:00:00Z",
+     "local_scope": "ua"
+    },
+    {
+     "id": "44dd972c-d553-4a8b-b559-f66a6ae8b2bc",
+     "question": "Яке місце посіла Leléka у фіналі Євробачення-2026?",
+     "type": "text_multichoice",
+     "possible_answers": {
+      "a": "Друге",
+      "b": "Дев'яте",
+      "c": "Двадцять друге"
+     },
+     "correct_answer": "Дев'яте",
+     "alternative_answers": [],
+     "headline_answer": null,
+     "topic": "Євробачення",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:12:40.922875",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.ukrinform.net/amp/rubric-society/4124199-bulgaria-wins-eurovision-2026-ukraine-finishes-ninth.html",
+     "source_excerpt": "Bulgaria wins Eurovision 2026, Ukraine finishes ninth",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "number_choice",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Результат легко сплутати з топ-3 попередніх років. Три далекі один від одного варіанти дають шанс тим, хто пам'ятає хоча б, що це був топ-10.",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "year",
+        "event_date": "2026-05-16",
+        "rationale": "Ukraine's Eurovision 2026 result is remembered for about a year."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Multiple news sources confirm Ukraine's Leléka finished 9th in the Eurovision 2026 final with 221 points; Bulgaria won (https://www.ukrinform.net/amp/rubric-society/4124199-bulgaria-wins-eurovision-2026-ukraine-finishes-ninth.html).",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": false,
+        "gives_away": false
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Eurovision final placement of Ukraine's entry, an internationally followed contest",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:18:05.035000+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Leléka з піснею «Рідним» набрала у Відні 221 бал і посіла дев'яте місце, тож Україна знову була в першій десятці.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": "2027-05-16T00:00:00Z",
+     "local_scope": null
+    },
+    {
+     "id": "528030f9-a342-4157-9523-55a3aad3aef8",
+     "question": "Якого лиходія грає Роберт Дауні-молодший у фільмі «Месники: Судний день»?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Доктора Дума",
+     "alternative_answers": [
+      "Доктор Дум",
+      "Дум",
+      "Віктор фон Дум",
+      "Doctor Doom"
+     ],
+     "headline_answer": null,
+     "topic": "Marvel",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:12:40.922921",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.thewrap.com/avengers-doomsday-cast-release-date-plot",
+     "source_excerpt": "Robert Downey Jr. is cast as Doctor Doom.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Усі пам'ятають Дауні як Залізну людину, і гравця тішить поворот: тепер він на боці лиходіїв.",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "quarter",
+        "event_date": "2026-12-18",
+        "rationale": "Major blockbuster release, hot for a season around its premiere."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Robert Downey Jr. is cast as Doctor Doom in Avengers: Doomsday (release Dec 18, 2026); no later change found.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": false,
+        "gives_away": false
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Marvel film casting, internationally known",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:18:05.206549+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Після смерті Залізної людини в «Месниках: Фінал» Дауні повернувся до Marvel у залізній масці, але тепер це Доктор Дум.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": "2027-03-18T00:00:00Z",
+     "local_scope": null
+    },
+    {
+     "id": "dff8e797-f752-425d-a660-c229cb1e9780",
+     "question": "На якому світовому стримінгу, крім 1+1 Україна, виходив 14-й сезон «Голосу країни»?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Netflix",
+     "alternative_answers": [
+      "Нетфлікс"
+     ],
+     "headline_answer": null,
+     "topic": "Голос країни",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:15:27.635325",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://tsn.ua/glamur/holos-krayiny-14-koly-vidbudetsia-premyera-novoho-sezonu-vokalnoho-shou-ta-imena-veduchykh-3166613.html",
+     "source_excerpt": "Прем’єра 14-го сезону «Голосу країни» — 25 жовтня на телеканалі «1+1 Україна» та на Netflix.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_question",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Гравець звик, що «Голос» живе лише на 1+1. Те, що вітчизняне вокальне шоу одночасно виходить на світовому стримінгу, стає приємною несподіванкою.",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "quarter",
+        "event_date": "2025-01-01",
+        "rationale": "The Netflix distribution of a specific talent-show season is a release story that stays relevant for a few months."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "TSN підтверджує, що прем'єра 14-го сезону відбулася 25 жовтня на «1+1 Україна» та на Netflix; суперечливих даних немає, але Вікіпедія Netflix не згадує.",
+       "naturalness": {
+        "ok": false,
+        "problems": [
+         {
+          "kind": "unnatural",
+          "quote": "світовому стримінгу"
+         }
+        ],
+        "rewrite": "На якому світовому стримінговому сервісі, крім 1+1 Україна, виходив 14-й сезон «Голосу країни»?",
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": false,
+        "gives_away": false
+       },
+       "local_scope": {
+        "scope": "ua",
+        "reason": "Distribution of the Ukrainian show 'Holos Krainy' on streaming platforms",
+        "model": "claude-sonnet-5-5"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Прем'єра відбулася 25 жовтня 2026 року, і шоу повернулося після майже трьох років перерви.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "ua"
+    },
+    {
+     "id": "ccd9352e-c4b9-46ed-828f-dc9e5d05e2ef",
+     "question": "Ким працював Монатік, перш ніж прославитися як співак?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Танцюристом",
+     "alternative_answers": [
+      "танцюрист",
+      "хореограф",
+      "хореографом",
+      "танцівник",
+      "танцівником"
+     ],
+     "headline_answer": null,
+     "topic": "Монатік",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:15:27.635377",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://uk.wikipedia.org/wiki/Монатік",
+     "source_excerpt": "У 2000—2006 роках був учасником луцького брейкданс-колективу «DBS Crew»",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "hidden_backstory",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Монатіка знають як співака з хітами. Те, що він починав як танцюрист і ставив номери іншим, багато хто пам'ятає лише наполовину, тому відповідь викликає реакцію «а, точно!».",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "This is a biographical fact about an artist's early career, not news."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Українська Вікіпедія підтверджує, що до співацької кар'єри Монатік був брейкдансером і танцюристом у балеті (Могилевська, D'arts).",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": false,
+        "gives_away": false
+       },
+       "local_scope": {
+        "scope": "ua",
+        "reason": "Biography of Ukrainian singer Monatik",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:18:05.452075+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Монатік починав як танцюрист і хореограф, ставив номери іншим артистам. Тому пізніше він сів і в суддівське крісло «Танців з зірками».",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "ua"
+    },
+    {
+     "id": "0d55e5a2-3a93-44c0-91e3-045e8b5359fe",
+     "question": "Яку програму про життя знаменитостей Катерина Осадча роками вела на 1+1?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "«Світське життя»",
+     "alternative_answers": [
+      "Світське життя"
+     ],
+     "headline_answer": null,
+     "topic": "Українське телебачення",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:15:27.635413",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.wikipedia.com/wiki/Kateryna_Osadcha",
+     "source_excerpt": "ведуча програм «Світське життя», «Голос країни» (1–3, 6–8 сезони) та «Голос. Діти» на телеканалі «1+1»",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_question",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Обличчя Осадчої знає кожен, а назву її головної програми гравець має витягти з пам'яті. Саме таке впізнавання й дає задоволення.",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "This is general TV culture about a long-running show, not tied to recent news."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Osadcha hosted the celebrity-life show «Світське життя» on 1+1 for years (from 2008), per Wikipedia and LB.ua; no later developments contradict this.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": false,
+        "gives_away": true
+       },
+       "local_scope": {
+        "scope": "ua",
+        "reason": "Ukrainian TV host and her show on 1+1",
+        "model": "claude-sonnet-5-5"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Окрім неї, Осадча вела кілька сезонів «Голосу країни» і дитячий «Голос».",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "ua"
+    },
+    {
+     "id": "ada1e6f9-94d9-4ead-9e38-c369f483f085",
+     "question": "З якою реперкою Jerry Heil виступала на Євробаченні-2024?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "alyona alyona",
+     "alternative_answers": [
+      "Альона Альона",
+      "Alyona Alyona",
+      "Альона Савраненко"
+     ],
+     "headline_answer": null,
+     "topic": "Українська музика",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:15:27.635482",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Ukraine_in_the_Eurovision_Song_Contest_2024",
+     "source_excerpt": "Ukraine's entry, \"Teresa & Maria,\" was performed by Alyona Alyona and Jerry Heil",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_question",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Дует пам'ятають усі, хто дивився Євробачення, але ім'я партнерки треба згадати. Для більшості це миттєве «оце я знаю!».",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "year",
+        "event_date": "2024-05-11",
+        "rationale": "Eurovision entry details are headline material for about a year and are already past that window."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Ukraine's 2024 entry 'Teresa & Maria' was performed by alyona alyona and Jerry Heil, who placed 3rd in the final; this can't be superseded.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": false,
+        "gives_away": false
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Eurovision 2024 entry, internationally followed contest",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:18:05.672009+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Їхня «Teresa & Maria» принесла Україні третє місце в Мальме.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "6a2ae818-1f05-473d-9c80-adfb756df6af",
+     "question": "Якого числа в Україні з 2023 року святкують День святого Миколая?",
+     "type": "text_multichoice",
+     "possible_answers": {
+      "a": "6 грудня",
+      "b": "19 грудня",
+      "c": "25 грудня"
+     },
+     "correct_answer": "6 грудня",
+     "alternative_answers": [],
+     "headline_answer": null,
+     "topic": "Українське кіно і свята",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:15:27.635524",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://life.pravda.com.ua/society/koli-v-ukrajini-svyatkuyut-den-svyatogo-mikolaya-305168/",
+     "source_excerpt": "6 грудня світ вшановує святителя Миколая Чудотворця. Для України ця дата нова – до реформи церковного календаря ми відзначали день цього святого 19 грудня.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "year_guess",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Стара звичка тягне до 19 грудня, тож гравцеві треба згадати, що дата змінилася. Варіант 19 грудня — правдоподібна пастка.",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "This is a now-established calendar fact and general culture rather than fresh news."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Since the 2023 calendar reform, St. Nicholas Day is marked on 6 December in Ukraine (19 December persists only among old-style observers), per https://life.pravda.com.ua/society/koli-v-ukrajini-svyatkuyut-den-svyatogo-mikolaya-305168/",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": true,
+        "gives_away": false
+       },
+       "local_scope": {
+        "scope": "ua",
+        "reason": "Ukrainian national calendar change moving St. Nicholas Day to December 6",
+        "model": "claude-sonnet-5-5"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Свято перенесли з 19 на 6 грудня. Тому новий фільм «S Миколай та загублений лист» вийшов у кіно ще в листопаді 2026 року, до святкових вихідних.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "ua"
+    },
+    {
+     "id": "9d2ea5d7-7ea0-4eed-860d-c6aff39ce88e",
+     "question": "Як називається синій народ Пандори з фільмів «Аватар»?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "На'ві",
+     "alternative_answers": [
+      "Наві",
+      "Na'vi"
+     ],
+     "headline_answer": null,
+     "topic": "Аватар",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:15:27.635591",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Na%27vi",
+     "source_excerpt": "a blue, cat-like humanoid and intelligent species",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_question",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Синіх велетнів бачив кожен, але як вони називаються, треба згадати. Це легкий вхід у світову частину пакета.",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "This is long-standing film franchise trivia."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "The Na'vi are the blue humanoid native people of Pandora in the Avatar films, per https://en.wikipedia.org/wiki/Na%27vi, and I found nothing newer that contradicts this.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": false,
+        "gives_away": false
+       },
+       "local_scope": {
+        "scope": null,
+        "reason": "Avatar film franchise, globally known",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:18:06.025883+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "«Аватар: Вогонь і попіл» став фільмом, який українці 2026 року найчастіше шукали в Google.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "c5efb55c-9097-45a4-9e4b-8807d1af8b74",
+     "question": "Під яким сценічним ім'ям виступає співак Дмитро Шуров?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Pianoбой",
+     "alternative_answers": [
+      "Піанобой",
+      "Pianoboy",
+      "Піанобой Шуров"
+     ],
+     "headline_answer": null,
+     "topic": "Українська музика",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "uk",
+     "pack_id": null,
+     "prompt_seed": "9a1000dff8fd9b5d",
+     "created_at": "2026-12-17T10:17:02.875559",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Dmytro_Shurov",
+     "source_excerpt": "In 2009, Shurov started his own project called \"Pianoboy\"",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Пісні Pianoбоя знають майже всі, а його справжнє ім'я — мало хто. Гравець чує незнайоме ім'я, потім розуміє, що добре знає цю людину. У поясненні є бонус: Шуров колись грав на клавішних в «Океані Ельзи».",
+       "house_style": "2026-11-18",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Long-established stage name of a well-known musician; general culture, not news."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Шуров виступає як Pianoбой (Pianoboy), і новіші події цього не змінили; див. https://en.wikipedia.org/wiki/Dmytro_Shurov.",
+       "naturalness": {
+        "ok": true,
+        "problems": [],
+        "rewrite": null,
+        "model": "claude-opus-5-5",
+        "version": 4,
+        "off_policy": false,
+        "gives_away": false
+       },
+       "local_scope": {
+        "scope": "ua",
+        "reason": "Stage name of Ukrainian singer Dmytro Shurov (Pianoboy)",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:18:06.345333+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "До сольної кар'єри Дмитро Шуров грав на клавішних в «Океані Ельзи». У листопаді 2026 року він став музичним продюсером Нацвідбору на Євробачення-2027.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": "ua"
+    }
+   ]
+  }
+ },
+ "spent_usd": 0.0
+}

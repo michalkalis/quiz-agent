@@ -14,6 +14,7 @@ from ..deps import (
     QuestionAvailabilityRequest,
     QuestionAvailabilityResponse,
     UsageResponse,
+    get_asked_history,
     get_auth_sessionmaker,
     get_question_retriever,
     get_usage_caps,
@@ -21,9 +22,12 @@ from ..deps import (
     require_auth_or_grace,
 )
 from ...retrieval.question_retriever import QuestionRetriever
+from ...usage import voice_only as voice_only_model
 from ...usage.tracker import UsageTracker
 from ...usage.caps import STT_TOKENS, DailyCapExceeded, UsageCaps
 from ...config import get_settings
+from ...extra_categories import check_extra_request, exhausted_error, only_extra
+from ...asked_history import server_exclusions
 from ...rate_limit import limiter
 from quiz_shared.models.session import QuizSession
 
@@ -142,7 +146,11 @@ async def get_elevenlabs_token(
 # Usage / Freemium
 
 
-@router.get("/usage/me", response_model=UsageResponse)
+# Unset = absent: the voice-only fields (#256 task 256.5b) ride only on
+# requests on that model; every other field is always set.
+@router.get(
+    "/usage/me", response_model=UsageResponse, response_model_exclude_unset=True
+)
 async def get_usage(
     subject: AuthSubject = Depends(require_auth_or_grace),
     usage_tracker: UsageTracker = Depends(get_usage_tracker),
@@ -159,7 +167,10 @@ async def get_usage(
         raise HTTPException(status_code=503, detail="Usage tracking unavailable")
     if not subject.subject_id:
         raise HTTPException(status_code=401, detail="Authentication required")
-    return await usage_tracker.get_usage(subject.subject_id)
+    return await usage_tracker.get_usage(
+        subject.subject_id,
+        voice_only=await voice_only_model.applies(usage_tracker),
+    )
 
 
 # Corpus availability (pre-flight)
@@ -173,6 +184,7 @@ async def get_question_availability(
     question_retriever: QuestionRetriever = Depends(get_question_retriever),
     usage_tracker: Optional[UsageTracker] = Depends(get_usage_tracker),
     subject: AuthSubject = Depends(require_auth_or_grace),
+    auth_sessionmaker=Depends(get_auth_sessionmaker),
 ):
     """How many unseen questions this configuration still has (#174 finding 1).
 
@@ -187,6 +199,12 @@ async def get_question_availability(
     # A throwaway session is the input `_build_metadata_filters` takes, and
     # routing through it is what keeps this count honest: the eligibility can
     # never drift from what the retriever actually serves with. Not persisted.
+    await check_extra_request(
+        body.categories or ([body.category] if body.category else []),
+        body.language,
+        get_settings(),
+        auth_sessionmaker,
+    )
     probe = QuizSession(
         session_id="availability-probe",
         max_questions=body.requested_count,
@@ -204,9 +222,20 @@ async def get_question_availability(
     if request.headers.get("X-Build-Channel") == "testflight":
         probe.build_channel = "testflight"
 
-    available = await question_retriever.count_available(
-        probe, client_excluded_ids=body.excluded_question_ids
+    # #256: the server's own memory of this player joins the phone's list.
+    probe.server_excluded_ids = await server_exclusions(
+        get_asked_history(request), probe, subject_ids=[subject.subject_id]
     )
+    available = await question_retriever.count_available(
+        probe,
+        client_excluded_ids=body.excluded_question_ids,
+        requested_count=body.requested_count,
+    )
+    # #242: an extra-only request that has nothing unplayed left gets the
+    # coded end instead of the shorter-set / history-reset offer (the player
+    # ran out of one category, not of the library).
+    if only_extra(probe.preferred_categories) and available == 0:
+        raise exhausted_error()
     limited_by = None
     if available < body.requested_count:
         limited_by = "corpus"
@@ -219,10 +248,18 @@ async def get_question_availability(
     # the count because ``record_question`` spends the monthly allowance first,
     # then credits.
     # Custom packs never reach this probe (the client skips it for ``pack_id``).
-    if usage_tracker is not None and subject.subject_id:
+    # #256 task 256.5b: no question limit on the voice-only model.
+    if (
+        usage_tracker is not None
+        and subject.subject_id
+        and not await voice_only_model.applies(usage_tracker)
+    ):
         usage = await usage_tracker.get_usage(subject.subject_id)
         if usage["questions_limit"] is not None:
-            quota = usage["remaining"] + usage["credit_balance"]
+            # A refund clawback can leave the balance negative; the quota gate
+            # treats <= 0 as "no credits" and still serves the free allowance,
+            # so the probe must not subtract the debt from it (#240).
+            quota = usage["remaining"] + max(0, usage["credit_balance"])
             if quota <= available and quota < body.requested_count:
                 available, limited_by = quota, "quota"
 

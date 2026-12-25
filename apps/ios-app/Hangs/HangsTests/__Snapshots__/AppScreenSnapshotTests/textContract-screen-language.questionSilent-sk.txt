@@ -1,0 +1,20 @@
+# texts
+1/10
+GEOGRAPHY
+What is the capital of France?
+Ďalšia
+askingQuestion
+Nastavenia
+# identifiers
+question.progress
+question.counter
+question.category
+question.replay
+question.text
+question.skip
+question.textInputToggle
+question.state
+question.closeButton
+question.pause
+question.moreMenu
+question.settingsButton

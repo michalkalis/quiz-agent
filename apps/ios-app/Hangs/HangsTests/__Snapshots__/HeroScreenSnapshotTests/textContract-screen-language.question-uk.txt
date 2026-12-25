@@ -1,0 +1,25 @@
+# texts
+1/10
+GEOGRAPHY
+Повтори
+What is the capital of France?
+Відповідай
+Пропусти
+askingQuestion
+Налаштування
+# identifiers
+question.progress
+question.counter
+question.category
+question.repeat
+question.replay
+question.text
+question.record
+question.skip
+question.textInputToggle
+question.state
+question.closeButton
+question.mute
+question.pause
+question.moreMenu
+question.settingsButton

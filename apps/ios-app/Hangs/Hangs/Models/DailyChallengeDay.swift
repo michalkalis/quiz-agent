@@ -3,8 +3,8 @@
 //  Hangs
 //
 //  #205: the day a daily challenge belongs to — the device's local calendar
-//  date, sent to the server as `YYYY-MM-DD` and shown as "15. 10." (sk, cs)
-//  or "Oct 15" (en).
+//  date, sent to the server as `YYYY-MM-DD` and shown as "15. 10." (sk, cs),
+//  "15 жовтня" (uk) or "Oct 15" (en).
 //
 
 import Foundation
@@ -15,6 +15,11 @@ nonisolated struct DailyChallengeDay: Equatable, Sendable {
     let day: Int
 
     private static let englishMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    /// #231: Ukrainian names the month in the genitive after the day ("18 листопада").
+    private static let ukrainianMonths = [
+        "січня", "лютого", "березня", "квітня", "травня", "червня",
+        "липня", "серпня", "вересня", "жовтня", "листопада", "грудня",
+    ]
 
     init(year: Int, month: Int, day: Int) {
         self.year = year
@@ -22,9 +27,14 @@ nonisolated struct DailyChallengeDay: Equatable, Sendable {
         self.day = day
     }
 
-    /// The local calendar date of `date` (time zone and calendar of the device).
+    /// The local date of `date` in the time zone of `calendar`, always
+    /// counted in the Gregorian calendar: the server reads `YYYY-MM-DD` as
+    /// Gregorian, and a phone set to the Japanese or Buddhist calendar would
+    /// otherwise send "8-10-15" or 2569 (#240 audit finding 18).
     init(_ date: Date, calendar: Calendar = .current) {
-        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = calendar.timeZone
+        let parts = gregorian.dateComponents([.year, .month, .day], from: date)
         self.init(year: parts.year ?? 1970, month: parts.month ?? 1, day: parts.day ?? 1)
     }
 
@@ -43,10 +53,11 @@ nonisolated struct DailyChallengeDay: Equatable, Sendable {
         value < 10 ? "0\(value)" : "\(value)"
     }
 
-    /// "15. 10." in Slovak and Czech, "Oct 15" otherwise.
+    /// "15. 10." in Slovak and Czech, "15 жовтня" in Ukrainian, "Oct 15" otherwise.
     func label(languageCode: String) -> String {
         switch languageCode {
         case "sk", "cs": "\(day). \(month)."
+        case "uk": "\(day) \(Self.ukrainianMonths[month - 1])"
         default: "\(Self.englishMonths[month - 1]) \(day)"
         }
     }

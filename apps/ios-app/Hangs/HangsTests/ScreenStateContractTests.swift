@@ -69,9 +69,11 @@ struct HomeViewStateContractTests {
             // Brand wordmark: the driver must land on a recognisable app.
             #expect(throws: Never.self) { try tree.find(text: "trubbo") }
 
-            // Session settings — where difficulty / language / categories are
-            // chosen before starting (#194 C1: three pills, was a config card).
-            for id in ["home-language-menu", "home-difficulty-menu", "home-categories-menu"] {
+            // Session settings — where difficulty / language / round length /
+            // categories are chosen before starting (TestFlight build 90: one
+            // settings list under the deck, was three pills).
+            // #253 (2026-12-01): language and difficulty behind "How you play".
+            for id in ["home.tile.voice", "home.tile.timed", "home-categories-menu", "home.difficulty", "home.allSettings"] {
                 #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: id) }
             }
 
@@ -141,7 +143,7 @@ struct QuestionViewStateContractTests {
     /// because commands are not accepted mid-answer and a chip there would invite
     /// one that is never heard. #181: the transcript card is gone for good — the
     /// bar is the only recording surface.
-    @Test("Recording state renders the pink answer bar and Stop — no Record, no command words, no transcript card")
+    @Test("Recording state renders the pink Listening button — no Record, no bar, no transcript card")
     func recordingStateContract() async throws {
         let vm = makeVoiceViewModel(state: .recording)
         let view = QuestionView(viewModel: vm)
@@ -169,15 +171,9 @@ struct QuestionViewStateContractTests {
             #expect(throws: (any Error).self, "Record must not coexist with Stop") {
                 try tree.find(viewWithAccessibilityIdentifier: "question.record")
             }
-            // #179 D1 reverses #131 Track C's "the card won, drop the bar": the
-            // bar is the one state surface and it holds its slot in all four
-            // states. Only the words go while the answer mic is live.
-            #expect(throws: Never.self, "the bar must not vanish mid-answer") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            }
-            #expect(throws: (any Error).self, "no command words while the answer mic is live") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar.commands")
-            }
+            // #257.2 reverses #179 D1: the bar is gone. The pink "Listening…"
+            // button (question.stop, tap = end the recording) is the one
+            // recording surface, so nothing may claim a bar or command words.
             #expect(vm.quizState == .recording)
         }
     }
@@ -207,10 +203,10 @@ struct ResultViewStateContractTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.verdict") }
-            #expect(throws: Never.self) { try tree.find(text: "Nailed it") }
+            #expect(throws: Never.self) { try tree.find(text: "Correct") }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.continue") }
             // No competing verdict may appear on the same screen.
-            #expect(throws: (any Error).self) { try tree.find(text: "Missed") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Wrong") }
             #expect(throws: (any Error).self) { try tree.find(text: "Skipped") }
         }
     }
@@ -226,11 +222,11 @@ struct ResultViewStateContractTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.verdict") }
-            #expect(throws: Never.self) { try tree.find(text: "Missed") }
-            #expect(throws: Never.self) { try tree.find(text: "the answer") }
+            #expect(throws: Never.self) { try tree.find(text: "Wrong") }
+            #expect(throws: Never.self) { try tree.find(text: "Correct answer") }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.said") }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.continue") }
-            #expect(throws: (any Error).self) { try tree.find(text: "Nailed it") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Correct") }
             #expect(throws: (any Error).self) { try tree.find(text: "Skipped") }
         }
     }
@@ -253,8 +249,8 @@ struct ResultViewStateContractTests {
             #expect(throws: Never.self) { try tree.find(text: "Skipped") }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "result.continue") }
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "result.said") }
-            #expect(throws: (any Error).self) { try tree.find(text: "Missed") }
-            #expect(throws: (any Error).self) { try tree.find(text: "Nailed it") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Wrong") }
+            #expect(throws: (any Error).self) { try tree.find(text: "Correct") }
         }
     }
 }

@@ -4,6 +4,7 @@ Scan to join
 Players on the same Wi-Fi also find the game in Trubbo under Together.
 Send the link
 Join my game in Trubbo
+The link also works for friends in another city.
 Players
 4
 M
@@ -16,7 +17,7 @@ Peťo
 Z
 Zuzka
 Game rules
-10 questions · Random · At the end of the quiz · 30 s
+8 questions · Random · After each question · 15 s
 Start the game
 # identifiers
 room.close

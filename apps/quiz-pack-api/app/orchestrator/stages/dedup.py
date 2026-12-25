@@ -39,6 +39,15 @@ Two independent checks, either of which is enough to drop a question:
   ``PACK_SUBTHEMES`` only)** — the question's embedding against every question
   already in the pack and earlier batchmates, same threshold as the corpus
   check. Embeddings live in ``ctx.pack_embeddings`` (memory only).
+- **In-pack same-fact judge (``in_pack_judge``, customer orders)** — the
+  gray-zone judge's pairwise "same fact?" verdict, asked of each new question
+  against its ``IN_PACK_JUDGE_NEIGHBOURS`` nearest questions already in the
+  pack, with no cosine floor. One customer pack is one topic, so every pair
+  sits close on cosine and a true/false statement of a fact ("...and you
+  could really drive it. True or false?") shares few words and only part of
+  its meaning with the open question it answers; neither word overlap nor a
+  threshold separates them (2026-11-18 LEGO kids pack). "yes" drops the later
+  question; an outage, a parse failure or a spent budget keeps it.
 
 The dropped count is published via `StageResult.info["dropped"]` so SSE
 clients see the filter activity, mirroring `VerificationStage`'s shape.
@@ -55,6 +64,7 @@ ctx.pack_id`) belongs inside the store's query implementation, not here.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import math
@@ -84,6 +94,21 @@ DEFAULT_IN_BATCH_JACCARD_THRESHOLD = 0.60
 # 0.39/0.46/0.52, noisiest non-dup pair 0.21 → 0.35 keeps a wide margin both
 # ways.
 DEFAULT_FACT_JACCARD_THRESHOLD = 0.35
+# In-pack same-fact judge: pairs asked per new question (its nearest earlier
+# pack questions by cosine), and the per-order call budget. Two neighbours,
+# because a true/false rewording need not be the single nearest; 150 calls
+# covers a 30-pack's ~60 candidates (about $0.09 at most on DEDUP_JUDGE).
+IN_PACK_JUDGE_NEIGHBOURS = 2
+IN_PACK_JUDGE_MAX_CALLS = 150
+# #229 — vector search and duplicate check audit, fixes 1 and 2 (corpus runs):
+# at most this many same-fact judge calls per candidate (gray-zone neighbours
+# of its own language, or cross-language twin candidates), and the lowest
+# similarity at which an English neighbour is worth asking the judge about
+# (audit: native sk/cs twins of English questions sat at 0.38-0.80).
+JUDGE_CALLS_PER_CANDIDATE = 5
+CROSS_LANGUAGE_MIN_SIMILARITY = 0.50
+CROSS_LANGUAGE_SOURCE = "en"
+TWIN_LANGUAGES = frozenset({"sk", "cs"})
 
 # #192: letters of any alphabet, so Slovak/Czech words keep their diacritic
 # letters ("[a-z0-9]+" cut "čokoláda" into "okol", "d", "a"). ASCII text
@@ -133,6 +158,18 @@ class AsyncQaDuplicateFinder(Protocol):
     async def count_missing_language(self) -> int: ...
 
 
+class AsyncAnswerFinder(Protocol):
+    """#229 fix 2 — live corpus rows of one language with a normalized answer."""
+
+    async def find_by_answer_key(
+        self,
+        language: str,
+        answer_key: str,
+        limit: int = 5,
+        servable_to_non_english: bool = False,
+    ) -> list[Question]: ...
+
+
 QA_BACKFILL_INSTRUCTION = (
     "run `python scripts/backfill_embedding_qa.py --execute` (apps/quiz-pack-api) "
     "over this database before enabling DEDUP_QA_EMBEDDING"
@@ -177,8 +214,31 @@ class DedupStage:
         qa_cosine_threshold: float = DEFAULT_QA_COSINE_THRESHOLD,
         grayzone_judge: GrayZoneJudge | None = None,
         in_pack_cosine: bool = False,
+        in_pack_judge: GrayZoneJudge | None = None,
+        corpus_scope: bool = False,
+        cross_language: bool = False,
     ) -> None:
         self._store = question_store
+        # #229 fix 2 (corpus runs with a judge only): a native sk/cs candidate
+        # is also put to the same-fact judge against English twins.
+        self._cross_language = cross_language
+        if cross_language and not hasattr(question_store, "find_by_answer_key"):
+            raise ValueError(
+                "DedupStage: cross_language is ON but the question store has no "
+                "find_by_answer_key — the twin check would silently never run"
+            )
+        # #229 — vector search and duplicate check audit, fix 4 (corpus runs
+        # only; customer orders keep the unscoped query): compare a candidate
+        # only with live rows of its own language, so a Czech candidate is
+        # never dropped for its Slovak twin.
+        self._corpus_scope = corpus_scope
+        # Customer orders only (worker, `--customer-order`): see module doc.
+        self._in_pack_judge = in_pack_judge
+        if in_pack_judge is not None and not hasattr(question_store, "embed"):
+            raise ValueError(
+                "DedupStage: in_pack_judge is set but the question store has no "
+                "embed() — the same-fact judge would silently never run"
+            )
         # #203 203.9 change 4 (worker only, PACK_SUBTHEMES): the corpus check
         # never sees the pack's own questions (pack rows carry no embedding),
         # and concurrent sub-theme calls cannot see each other. ON, every
@@ -213,6 +273,7 @@ class DedupStage:
                 "find_duplicates_qa — the QA branch would silently never run"
             )
         self._grayzone_judge = grayzone_judge
+        self._judge_down = False
         self._gold_tokens: list[frozenset[str]] | None = None
         # Per-candidate trace of the last `run` (id, kept, reason, nearest
         # corpus pair + score). An attribute, not `StageResult.info`, so the
@@ -222,6 +283,12 @@ class DedupStage:
 
     # Per-candidate thresholds (D6): resolved by the candidate's category at
     # check time; a category without a profile gets the constructor scalar.
+    def _scope(self, q: Question) -> dict[str, Any]:
+        """Extra ``find_duplicates`` arguments for the corpus scope (none off)."""
+        if not self._corpus_scope:
+            return {}
+        return {"language": q.language or "en", "live_only": True}
+
     def _cosine_for(self, q: Question) -> float:
         return self._strictness.cosine_for(q.category, self._cosine_threshold)
 
@@ -253,6 +320,7 @@ class DedupStage:
             "cosine": 0,
             "cosine_qa": 0,
             "grayzone_judge": 0,
+            "cross_language_judge": 0,
             "jaccard": 0,
             "in_batch": 0,
             "fact_key": 0,
@@ -260,11 +328,16 @@ class DedupStage:
         }
         if self._in_pack_cosine:
             reasons["in_pack_cosine"] = 0
+        if self._in_pack_judge is not None:
+            reasons["in_pack_judge"] = 0
+        embed = self._in_pack_cosine or self._in_pack_judge is not None
         kept_embeddings: list[tuple[list[float], float]] = []  # (vector, norm)
+        # Aligned with `kept`, for the in-pack judge: each kept row's vector
+        # (None after an embedding outage) and its index in `ctx.questions`.
+        kept_vectors: list[tuple[list[float], float] | None] = []
+        kept_index: list[int] = []
         for index, q in enumerate(ctx.questions):
-            embedding = (
-                await self._pack_embedding(ctx, q) if self._in_pack_cosine else None
-            )
+            embedding = await self._pack_embedding(ctx, q) if embed else None
             verdict, pair = await self._cosine_verdict(
                 q, self._cosine_for(q), embedding
             )
@@ -306,7 +379,11 @@ class DedupStage:
             # pack (any round) or an earlier batchmate. A persisted question
             # (#182 locked prefix) is never dropped — it may be mid-play.
             vector = _with_norm(embedding)
-            if vector is not None and index >= ctx.locked_count:
+            if (
+                self._in_pack_cosine
+                and vector is not None
+                and index >= ctx.locked_count
+            ):
                 threshold = self._cosine_for(q)
                 similarity = max(
                     (_cosine(vector, k) for k in kept_embeddings), default=0.0
@@ -393,7 +470,17 @@ class DedupStage:
                 kept_fact_keys.add(fact_key)
             if vector is not None:
                 kept_embeddings.append(vector)
+            kept_vectors.append(vector)
+            kept_index.append(index)
 
+        if self._in_pack_judge is not None:
+            judged_out = await self._judge_in_pack(
+                ctx, kept, kept_vectors, kept_index, decisions
+            )
+            if judged_out:
+                fact_dropped += len(judged_out)
+                reasons["in_pack_judge"] += len(judged_out)
+                kept = [q for q in kept if q.id not in judged_out]
         ctx.questions = kept
         self.last_decisions = decisions
         judge = self._grayzone_judge
@@ -409,9 +496,97 @@ class DedupStage:
                 # #170 D7 — budget accounting; zeros when no judge is injected.
                 "grayzone_judge_calls": judge.calls if judge else 0,
                 "grayzone_judge_skipped": judge.skipped if judge else 0,
+                **(
+                    {
+                        "in_pack_judge_calls": self._in_pack_judge.calls,
+                        "in_pack_judge_skipped": self._in_pack_judge.skipped,
+                    }
+                    if self._in_pack_judge is not None
+                    else {}
+                ),
             },
             cost_cents=0,
         )
+
+    async def _judge_in_pack(
+        self,
+        ctx: OrderContext,
+        kept: list[Question],
+        vectors: list[tuple[list[float], float] | None],
+        indices: list[int],
+        decisions: list[dict[str, Any]],
+    ) -> set[str]:
+        """Ids of kept questions that test the same fact as an earlier one.
+
+        Each new question (not persisted, not cleared by an earlier run) is
+        put to the judge against its nearest earlier kept questions; the calls
+        run concurrently, so a round waits for one judge round-trip. The
+        earlier question wins: it may already be persisted, and with the
+        judge panel off (`JUDGE_GATE`, the worker default) there is no score
+        yet at this point, so generation order is the pack's only ranking. A
+        "yes" against a question that is itself dropped here still drops:
+        both repeat the same fact.
+        """
+        judge = self._in_pack_judge
+        assert judge is not None
+        jobs: list[tuple[Question, Question, float]] = []
+        judged: list[Question] = []
+        for pos, q in enumerate(kept):
+            vector = vectors[pos]
+            if indices[pos] < ctx.locked_count or q.id in ctx.same_fact_cleared:
+                continue
+            judged.append(q)
+            if vector is None:  # embedding outage: kept, like every outage
+                continue
+            nearest = sorted(
+                (
+                    (_cosine(vector, v), earlier)
+                    for earlier, v in zip(kept[:pos], vectors[:pos])
+                    if v is not None
+                ),
+                key=lambda pair: pair[0],
+                reverse=True,
+            )[:IN_PACK_JUDGE_NEIGHBOURS]
+            jobs += [(q, earlier, score) for score, earlier in nearest]
+
+        async def verdict(q: Question, earlier: Question, score: float) -> bool | None:
+            try:
+                return await judge.same_fact(q, earlier, score)
+            except Exception:  # an outage never drops
+                logger.warning(
+                    "DedupStage in-pack judge failed for id=%s vs id=%s — kept",
+                    q.id,
+                    earlier.id,
+                    exc_info=True,
+                )
+                return None
+
+        verdicts = await asyncio.gather(*(verdict(*job) for job in jobs))
+        dropped: dict[str, Question] = {}
+        for (q, earlier, score), same in zip(jobs, verdicts):
+            if same and q.id not in dropped:
+                dropped[q.id] = earlier
+                logger.warning(
+                    "DedupStage in-pack judge dropped id=%s (same fact as id=%s, "
+                    "cosine %.3f)",
+                    q.id,
+                    earlier.id,
+                    score,
+                )
+        # Every question looked at here and kept is final, whatever the reason
+        # (a "no", no verdict, no vector): a re-run never re-judges it.
+        ctx.same_fact_cleared.update(q.id for q in judged if q.id not in dropped)
+        for row in decisions:
+            if row["id"] in dropped and row["kept"]:
+                match = dropped[row["id"]]
+                row.update(
+                    kept=False,
+                    reason="in_pack_judge",
+                    match_id=match.id,
+                    match_question=match.question,
+                    score=None,
+                )
+        return set(dropped)
 
     async def _pack_embedding(
         self, ctx: OrderContext, question: Question
@@ -444,16 +619,27 @@ class DedupStage:
         """Question-only corpus check → (drop reason or None, nearest pair).
 
         Without a gray-zone judge this is exactly the legacy
-        ``_is_cosine_duplicate`` call. With one, the store is asked down to
+        ``_cosine_match`` call. With one, the store is asked down to
         ``GRAYZONE_LOW`` so the nearest below-threshold match is visible; only
         the single nearest gray-zone pair is judged (one call per candidate).
         ``embedding`` (in-pack check on) is handed to the store so the text is
         not embedded twice.
         """
         reuse = {"query_embedding": embedding} if embedding is not None else {}
+        reuse.update(self._scope(question))
         if self._grayzone_judge is None:
-            is_dup = await self._is_cosine_duplicate(question, threshold, reuse)
-            return ("cosine" if is_dup else None), None
+            match = await self._cosine_match(question, threshold, reuse)
+            if match is None:
+                return None, None
+            logger.info(
+                "DedupStage cosine dropped id=%s (%.3f vs corpus id=%s, "
+                "rule=cosine>=%.2f)",
+                question.id,
+                match[1],
+                match[0].id,
+                threshold,
+            )
+            return "cosine", match
         try:
             matches = await self._store.find_duplicates(
                 question.question, threshold=GRAYZONE_LOW, **reuse
@@ -467,30 +653,132 @@ class DedupStage:
             reverse=True,
         )
         if not others:
-            return None, None
+            twin = await self._cross_language_verdict(question, embedding)
+            return ("cross_language_judge", twin) if twin else (None, None)
         nearest = others[0]
         if nearest[1] >= threshold:
-            return "cosine", nearest
-        if nearest[1] >= GRAYZONE_LOW:
-            same = await self._grayzone_judge.same_fact(
-                question, nearest[0], nearest[1]
+            logger.info(
+                "DedupStage cosine dropped id=%s (%.3f vs corpus id=%s, "
+                "rule=cosine>=%.2f)",
+                question.id,
+                nearest[1],
+                nearest[0].id,
+                threshold,
             )
-            if same:
-                logger.info(
-                    "DedupStage gray-zone judge dropped id=%s (%.3f vs corpus id=%s)",
-                    question.id,
-                    nearest[1],
-                    nearest[0].id,
-                )
-                return "grayzone_judge", nearest
+            return "cosine", nearest
+        # #229 fix 1: every gray-zone neighbour (nearest first), at most
+        # JUDGE_CALLS_PER_CANDIDATE calls, the first "yes" drops.
+        gray = [p for p in others if GRAYZONE_LOW <= p[1] < threshold]
+        for match, score in gray[:JUDGE_CALLS_PER_CANDIDATE]:
+            outcome = await self._ask_judge(question, match, score, "grayzone_judge")
+            if outcome is True:
+                return "grayzone_judge", (match, score)
+            if outcome is None and self._judge_down:
+                break
+        twin = await self._cross_language_verdict(question, embedding)
+        if twin is not None:
+            return "cross_language_judge", twin
         return None, nearest
 
-    async def _is_cosine_duplicate(
+    async def _ask_judge(
+        self, question: Question, match: Question, score: float, rule: str
+    ) -> bool | None:
+        """One same-fact call. ``True`` = drop. An outage keeps the candidate
+        (never drops, never falls back to another model) and says so loudly."""
+        judge = self._grayzone_judge
+        assert judge is not None
+        self._judge_down = False
+        try:
+            same = await judge.same_fact(question, match, score)
+        except Exception:  # noqa: BLE001 — a judge outage must never drop
+            self._judge_down = True
+            logger.error(
+                "DedupStage judge unavailable — candidate id=%s KEPT unjudged "
+                "(rule=%s, vs corpus id=%s at %.3f)",
+                question.id,
+                rule,
+                match.id,
+                score,
+                exc_info=True,
+            )
+            return None
+        if same:
+            logger.info(
+                "DedupStage same-fact judge dropped id=%s (%.3f vs corpus id=%s, "
+                "rule=%s)",
+                question.id,
+                score,
+                match.id,
+                rule,
+            )
+        return same
+
+    async def _cross_language_verdict(
+        self, question: Question, embedding: list[float] | None
+    ) -> tuple[Question, float] | None:
+        """#229 fix 2 — English twins of a native sk/cs candidate that the
+        candidate's players also hear (English corpus rows the game serves to
+        sk/cs: not language-dependent, no stored translation needed): rows
+        with the same normalized answer, then the nearest English neighbours at
+        similarity >= 0.50, at most 5 judge calls in total. sk and cs are never
+        compared with each other (their players never meet). Store trouble or
+        a judge outage keeps the candidate."""
+        language = question.language or "en"
+        if not (
+            self._cross_language
+            and self._grayzone_judge is not None
+            and language in TWIN_LANGUAGES
+        ):
+            return None
+        candidates: dict[str, tuple[Question, float, str]] = {}
+        try:
+            answer_key = _normalize_answer(question.correct_answer)
+            if answer_key:
+                for m in await self._store.find_by_answer_key(  # type: ignore[attr-defined]
+                    CROSS_LANGUAGE_SOURCE,
+                    answer_key,
+                    limit=JUDGE_CALLS_PER_CANDIDATE,
+                    servable_to_non_english=True,
+                ):
+                    candidates[m.id] = (m, 0.0, "cross_language_same_answer")
+            kwargs: dict[str, Any] = {
+                "language": CROSS_LANGUAGE_SOURCE,
+                "live_only": True,
+                # Only English rows a sk/cs player can be served (not
+                # language-dependent; translated at serve time).
+                "servable_to_non_english": True,
+            }
+            if embedding is not None:
+                kwargs["query_embedding"] = embedding
+            near = await self._store.find_duplicates(
+                question.question, threshold=CROSS_LANGUAGE_MIN_SIMILARITY, **kwargs
+            )
+        except Exception:  # noqa: BLE001 — store outage never drops
+            logger.warning(
+                "DedupStage cross-language lookup failed for id=%s — kept",
+                question.id,
+                exc_info=True,
+            )
+            return None
+        for m, score in sorted(near, key=lambda p: p[1], reverse=True):
+            if m.id in candidates:
+                candidates[m.id] = (m, score, "cross_language_same_answer")
+            else:
+                candidates[m.id] = (m, score, "cross_language_neighbour")
+        for match, score, rule in list(candidates.values())[:JUDGE_CALLS_PER_CANDIDATE]:
+            outcome = await self._ask_judge(question, match, score, rule)
+            if outcome is True:
+                return match, score
+            if outcome is None and self._judge_down:
+                return None
+        return None
+
+    async def _cosine_match(
         self,
         question: Question,
         threshold: float | None = None,
         reuse: dict[str, Any] | None = None,
-    ) -> bool:
+    ) -> tuple[Question, float] | None:
         if threshold is None:
             threshold = self._cosine_threshold
         try:
@@ -500,14 +788,14 @@ class DedupStage:
         except Exception:
             # A failing store must not silently approve dups; surface via
             # info but do not drop the question on a store outage.
-            return False
+            return None
         # `find_duplicates` returns same-or-higher similarity matches, but
         # may include the question itself if it was already persisted. Skip
         # self-matches by id so a re-run is idempotent.
-        for match, _score in duplicates:
+        for match, score in duplicates:
             if match.id != question.id:
-                return True
-        return False
+                return match, score
+        return None
 
     async def _qa_match(self, question: Question) -> tuple[Question, float] | None:
         """#170 D2 — same fact, disjoint wording: the nearest non-self QA match
@@ -520,6 +808,9 @@ class DedupStage:
             question.correct_answer,
             question.possible_answers,
             threshold=self._qa_cosine_threshold,
+            **(
+                {"language": question.language or "en"} if self._corpus_scope else {}
+            ),
         )
         for match, score in duplicates:
             if match.id != question.id:

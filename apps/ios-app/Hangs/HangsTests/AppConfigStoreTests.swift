@@ -107,6 +107,29 @@ struct AppConfigStoreTests {
         #expect(czech.notice == "Maintenance tonight.")
     }
 
+    /// WHY (#231): the server sends an optional `uk` notice; a Ukrainian
+    /// player must read it, and while the server omits it (it drops a blank
+    /// `uk`), English stands in. Ukrainian never stands in for sk/cs/en.
+    @Test("A Ukrainian notice reaches a Ukrainian player; without one English stands in")
+    func ukrainianNotice() async throws {
+        let withUk = try JSONDecoder().decode(RemoteAppConfig.self, from: Data("""
+        {"orders_enabled": true,
+         "notice": {"sk": null, "cs": null, "en": "Maintenance tonight.", "uk": "Сьогодні технічні роботи."}}
+        """.utf8))
+        let withoutUk = try JSONDecoder().decode(RemoteAppConfig.self, from: Data("""
+        {"orders_enabled": true, "notice": {"sk": "Údržba.", "cs": null, "en": "Maintenance tonight."}}
+        """.utf8))
+        let ukrainian = makeStore(version: "1.0", language: "uk") { withUk }
+        let fallback = makeStore(version: "1.0", language: "uk") { withoutUk }
+        let slovak = makeStore(version: "1.0", language: "sk") { withUk }
+        await ukrainian.refresh()
+        await fallback.refresh()
+        await slovak.refresh()
+        #expect(ukrainian.notice == "Сьогодні технічні роботи.")
+        #expect(fallback.notice == "Maintenance tonight.")
+        #expect(slovak.notice == "Maintenance tonight.")
+    }
+
     @Test("A dismissed notice stays hidden across launches until the text changes")
     func dismissedNoticeIsRemembered() async {
         let defaults = UserDefaults(suiteName: "AppConfigStoreTests.\(UUID().uuidString)")!
@@ -116,7 +139,7 @@ struct AppConfigStoreTests {
                 minVersionAppStore: nil,
                 minVersionTestflight: nil,
                 ordersEnabled: true,
-                notice: .init(sk: nil, cs: nil, en: text)
+                notice: .init(sk: nil, cs: nil, en: text, uk: nil)
             )
         }
         let first = makeStore(version: "1.0", defaults: defaults, fetch: fetch)
@@ -270,12 +293,100 @@ struct AppConfigStoreTests {
         #expect(!config.multiplayerEnabledAppStore)
     }
 
+    // MARK: Remembered between launches (remote config 2026-11-26)
+
+    // Why: the app is often opened without signal (tunnel, underground garage,
+    // flight). Before, every launch started from `permissive`, so the daily
+    // challenge, Together and the other switched-on features vanished until a
+    // fetch landed, then popped in. The last config the server sent applies
+    // from the first frame instead, and never one that could lock a player out.
+
+    @Test("A launch without signal shows what the server switched on last time")
+    func lastConfigSurvivesAnOfflineRelaunch() async throws {
+        let defaults = try #require(UserDefaults(suiteName: "AppConfigStoreTests.\(UUID().uuidString)"))
+        let online = RemoteAppConfig(
+            minVersionAppStore: nil, minVersionTestflight: nil, ordersEnabled: false,
+            notice: RemoteAppConfig.Notice(sk: nil, cs: nil, en: "Hello", uk: nil),
+            voiceExperiment: VoiceExperimentConfig(arms: [:]),
+            dailyChallengeEnabled: true, multiplayerEnabled: true,
+            sharedQuizEnabled: true, extraCategoriesEnabled: true, plusMonthlyQuestions: 1200
+        )
+        let first = makeStore(version: "1.3", defaults: defaults, remembersConfig: true) { online }
+        await first.refresh()
+
+        let relaunch = makeStore(version: "1.3", defaults: defaults, remembersConfig: true) { throw Offline() }
+        #expect(relaunch.config == online)
+        await relaunch.refresh()
+        #expect(relaunch.config == online)
+        #expect(relaunch.multiplayerEnabled && relaunch.sharedQuizEnabled && !relaunch.ordersEnabled)
+        #expect(relaunch.plusMonthlyQuestions == 1200)
+    }
+
+    @Test("A remembered maintenance flag never blocks the next launch")
+    func rememberedMaintenanceIsDropped() async throws {
+        let defaults = try #require(UserDefaults(suiteName: "AppConfigStoreTests.\(UUID().uuidString)"))
+        let duringMaintenance = RemoteAppConfig(
+            minVersionAppStore: nil, minVersionTestflight: nil, ordersEnabled: true, notice: nil,
+            dailyChallengeEnabled: true, maintenanceEnabled: true,
+            maintenanceMessage: RemoteAppConfig.Notice(sk: nil, cs: nil, en: "Back at 10", uk: nil)
+        )
+        let first = makeStore(version: "1.3", defaults: defaults, remembersConfig: true) { duringMaintenance }
+        await first.refresh()
+        #expect(first.maintenance)
+
+        let relaunch = makeStore(version: "1.3", defaults: defaults, remembersConfig: true) { throw Offline() }
+        #expect(!relaunch.maintenance)
+        #expect(relaunch.config.dailyChallengeEnabled)
+    }
+
+    @Test("A newer answer from the server replaces the remembered one")
+    func freshFetchWinsOverTheRememberedConfig() async throws {
+        let defaults = try #require(UserDefaults(suiteName: "AppConfigStoreTests.\(UUID().uuidString)"))
+        let on = RemoteAppConfig(minVersionAppStore: nil, minVersionTestflight: nil, ordersEnabled: true,
+                                 notice: nil, multiplayerEnabled: true)
+        await makeStore(version: "1.3", defaults: defaults, remembersConfig: true) { on }.refresh()
+
+        let relaunch = makeStore(version: "1.3", defaults: defaults, remembersConfig: true) { .permissive }
+        #expect(relaunch.multiplayerEnabled)
+        await relaunch.refresh()
+        #expect(!relaunch.multiplayerEnabled)
+        let third = makeStore(version: "1.3", defaults: defaults, remembersConfig: true) { throw Offline() }
+        #expect(third.config == .permissive)
+    }
+
+    @Test("A store that does not remember leaves nothing behind (UI tests, seeded launches)")
+    func notRememberingWritesNothing() async throws {
+        let defaults = try #require(UserDefaults(suiteName: "AppConfigStoreTests.\(UUID().uuidString)"))
+        let on = RemoteAppConfig(minVersionAppStore: "999", minVersionTestflight: "999",
+                                 ordersEnabled: true, notice: nil)
+        await makeStore(version: "1.3", defaults: defaults) { on }.refresh()
+
+        let relaunch = makeStore(version: "1.3", defaults: defaults, remembersConfig: true) { throw Offline() }
+        #expect(!relaunch.updateRequired)
+    }
+
+    // MARK: Plus allowance on the paywall
+
+    @Test("The paywall names the server's Plus allowance, 1,000 when none is sent", arguments: [
+        (#"{"plus_monthly_questions": 1200}"#, 1200),
+        ("{}", 1000),
+        (#"{"plus_monthly_questions": 0}"#, 1000),
+        (#"{"plus_monthly_questions": "lots"}"#, 1000),
+    ])
+    func plusAllowanceFromServer(body: String, expected: Int) async throws {
+        let config = try JSONDecoder().decode(RemoteAppConfig.self, from: Data(body.utf8))
+        let store = makeStore(version: "1.3") { config }
+        await store.refresh()
+        #expect(store.plusMonthlyQuestions == expected)
+    }
+
     private func makeStore(
         version: String,
         isTestFlight: Bool = false,
         isAppStoreBuild: Bool = false,
         language: String = "en",
         defaults: UserDefaults? = nil,
+        remembersConfig: Bool = false,
         fetch: @escaping AppConfigStore.Fetch
     ) -> AppConfigStore {
         AppConfigStore(
@@ -284,6 +395,7 @@ struct AppConfigStoreTests {
             appVersion: version,
             isTestFlight: isTestFlight,
             isAppStoreBuild: isAppStoreBuild,
+            remembersConfig: remembersConfig,
             languageCode: language
         )
     }

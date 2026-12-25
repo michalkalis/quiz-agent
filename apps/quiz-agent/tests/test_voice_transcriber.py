@@ -52,6 +52,8 @@ def env(monkeypatch):
     """VoiceTranscriber builds an OpenAI client eagerly; no call is ever made."""
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
     monkeypatch.setenv("LLM_GATEWAY", "direct")
+    # No test may reach the real Scribe; fallback tests opt in explicitly.
+    monkeypatch.delenv("ELEVENLABS_API_KEY", raising=False)
     monkeypatch.setattr(transcriber_module, "TRANSIENT_RETRY_BACKOFF_S", 0)
 
 

@@ -86,6 +86,7 @@ struct RecapStoryTests {
         #expect(october.monthName(locale: Locale(identifier: "sk")) == "október")
         #expect(october.monthName(locale: Locale(identifier: "cs")) == "říjen")
         #expect(october.monthName(locale: Locale(identifier: "en")) == "October")
+        #expect(october.monthName(locale: Locale(identifier: "uk")) == "жовтень")
     }
 
     @Test("the newest known recap becomes the card; showing it tells the server once")
@@ -99,7 +100,7 @@ struct RecapStoryTests {
         model.recapShown(shown)
         #expect(model.latestRecap?.seen == true)
         model.recapShown(model.latestRecap!)
-        try? await Task.sleep(for: .milliseconds(50))
+        await pumpUntil({ service.seenIDs == ["r"] }, turns: 2000, "the server was never told the recap was seen")
         #expect(service.seenIDs == ["r"])
     }
 

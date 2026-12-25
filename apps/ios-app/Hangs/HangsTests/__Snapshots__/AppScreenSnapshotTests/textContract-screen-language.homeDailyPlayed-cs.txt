@@ -1,68 +1,44 @@
 # texts
-denní výzva · Oct 15
+setup-voice
+Hlasem
+Poslouchá povely
+setup-timed
+Na čas
+Bez odpočtu
+Denní výzva · hotovo
 4/5
-Lepšie skóre ako 2 z 3 hráčov.
-Kvíz
-Vyber více
+Kategorie
 All Categories
-10 otázek
+Kategorie
 All Categories
-Science & Nature
-10 otázek
-Science & Nature
-History
-10 otázek
-History
-Geography & World
-10 otázek
-Geography & World
-Movies & Music
-10 otázek
-Movies & Music
-Sports
-10 otázek
-Sports
-Food & Everyday Life
-10 otázek
-Food & Everyday Life
-Entertainment
-10 otázek
-Entertainment
-English
-Slovenčina
-Čeština
-Jazyk kvízu
-Slovenčina
+Obtížnost
 Easy
 Medium
 Hard
 Random
 Obtížnost
+Obtížnost
+Easy
+Medium
+Hard
 Random
-Kategorie
-All Categories
-Rychlý kvíz
-Po „Další“ hned další otázka, bez vysvětlení
-
+Obtížnost
+Hlasitost
+Všechna nastavení kvízu
+Profil
 trubbo
+Nastavení
 Start
 # identifiers
+home.tile.voice
+home.tile.timed
 home.daily.open
 home.daily.score
-home.daily.comparison
-home.categories.chooseSeveral
-home.categoryDeck
-home.categoryDeck.previous
-home.categoryDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
 home-categories-menu
-home.quickGame
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
+home.profile
+home.settings
 home.startQuiz

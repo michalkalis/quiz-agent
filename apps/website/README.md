@@ -1,7 +1,7 @@
 # trubbo.app website
 
 Static landing page in three languages: English at `/`, Slovak at `/sk/`, Czech at `/cs/`. Also the legal pages (privacy policy, terms of use, support) at `/privacy`, `/terms`, `/support` and their `/sk/…`, `/cs/…` variants; the iOS app and the App Store listing link to these URLs.
-No framework, no external requests. Three self-hosted web fonts, all SIL OFL (licenses in `calistoga-OFL.txt`, `funnel-OFL.txt`, `rethink-sans-OFL.txt`): Calistoga for headings and the demo question (founder 2026-11-03), Rethink Sans ExtraBold for the "trubbo" logo like the app's wordmark, Funnel Sans for everything else. Each page is one self-contained HTML file.
+No framework, no external requests (one exception once `CF_ANALYTICS_TOKEN` in `build.py` is set: Cloudflare's cookieless visit counter, #220 — App Store marketing (ASO), setup in `docs/setup/web-analytics.md`; while empty nothing is emitted and the privacy policy says "no analytics"). Three self-hosted web fonts, all SIL OFL (licenses in `calistoga-OFL.txt`, `funnel-OFL.txt`, `rethink-sans-OFL.txt`): Calistoga for headings and the demo question (founder 2026-11-03), Rethink Sans ExtraBold for the "trubbo" logo like the app's wordmark, Funnel Sans for everything else. Each page is one self-contained HTML file.
 
 The main call to action is the App Store listing (id 6762482437, local storefront on `/sk/` and `/cs/`, Smart App Banner in Safari); the public TestFlight beta is the secondary link. Both URLs live in `build.py` (`STORE`, `BETA`).
 
@@ -17,6 +17,8 @@ The main call to action is the App Store listing (id 6762482437, local storefron
 | `src/strings/en.json`, `sk.json`, `cs.json` | All visible text, one file per language, same keys. |
 | `src/legal.html`, `src/legal/<page>.<lang>.html` | Legal page shell and the legal texts (privacy, terms, support), one file per page and language. Written as plain HTML; the `<h1>` becomes the page title. Built to `public/<page>.html`, which GitHub Pages serves at `/<page>`. |
 | `src/rethink-sans-*` | Rethink Sans, the app's font. Not used by the site; kept here because the website is the brand source for `apps/social-studio` (`sync-brand.mjs`) and `scripts/brand/mascot_assets.py`. |
+| `src/article.html`, `src/articles/how-made.<lang>.json` | How the questions are made (#254), at `/how-questions-are-made`, `/sk/ako-vznikaju-otazky`, `/cs/jak-vznikaji-otazky`; linked from the footer. Its texts have their own key set, checked like the strings. |
+| `src/play.html`, `src/join.html`, `src/link-page.js` | Pages a shared quiz link (`/play?s=…`) and a game invite (`/join?t=…`, also `/beta/join`) open without the app. `build.py` inlines `link-page.js` (visitor's language first; the App Store button copies the link first). Chat link previews use `og-play.png` / `og-join.png`, drawn by `scripts/brand/share_previews.py`. |
 | `src/*.png`, `src/*.woff2`, `src/favicon.svg`, `src/robots.txt` | Static files copied as is. |
 | `build.py` | Generator (Python stdlib only). |
 | `build.py` → `sitemap.xml`, `llms.txt`, JSON-LD | Generated for search engines and AI assistants: the sitemap lists every page with its language alternates, `llms.txt` is a plain summary built from the English strings, the landing page carries schema.org data (publisher, site, app with links to the social accounts). Social accounts live in `SOCIAL_EN` / `SOCIAL_SKCZ` and also render in the footer. |

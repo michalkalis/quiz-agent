@@ -1,0 +1,2422 @@
+[
+ {
+  "id": "7be345e0-9e3f-5817-bc57-0455ba516e45",
+  "question": "Čím se dá nejlépe porazit bubák, který se mění v to, čeho se nejvíc bojíš?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Bubáka dokonale zničí smích, když si ho představíš v legrační podobě.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Tvorové_ve_světě_Harryho_Pottera",
+  "source_excerpt": "Prostředkem, který jej dokonale zničí, je smích. Je potřeba ho donutit, aby na sebe vzal legrační podobu, tím, že si jej tak představíme.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-01",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Smíchem",
+  "alternative_answers": [
+   "smích",
+   "smát se mu",
+   "zasmát se"
+  ]
+ },
+ {
+  "id": "25d543d1-9de3-5952-b232-af1065eb0097",
+  "question": "Co musí pán dát domácímu skřítkovi, aby byl skřítek volný?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Když pán dá skřítkovi oblečení, znamená to, že je skřítek volný.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Tvorové_ve_světě_Harryho_Pottera",
+  "source_excerpt": "Pokud někdo z jeho pánů dá skřítkovi oblečení, znamená to, že je volný, sami se ale ze služby uvolnit nemohou a berou ji velmi vážně.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Oblečení",
+  "alternative_answers": [
+   "kus oblečení",
+   "ponožku",
+   "šaty",
+   "nějaké oblečení"
+  ]
+ },
+ {
+  "id": "1876e362-6ccb-5347-8246-0681214ed8d4",
+  "question": "Co nejraději sbírá hrabák z Fantastických zvířat?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Hrabák miluje blýskavé věci, třeba mince nebo lžičky, a schovává je do vaku na břiše.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Tvorové_ve_světě_Harryho_Pottera",
+  "source_excerpt": "Má velkou zálibu v blýskavých předmětech všeho druhu, ať už se jedná o mince, šperky nebo třeba čajové lžičky. Na břiše má vak, ve kterém nalezené věci schraňuje.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-03",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Blýskavé věci",
+   "b": "Kosti",
+   "c": "Šišky",
+   "d": "Kamínky"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "2aac7688-c514-5999-ae5c-99d6da3ade95",
+  "question": "Který tvor dal jméno nejhorší známce v Bradavicích?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Trollové mají pověst velkých hlupáků, a tak je nejnižší známka v Bradavicích T jako troll.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Tvorové_ve_světě_Harryho_Pottera",
+  "source_excerpt": "Provází je taková pověst totální hlouposti, že na stupnici hodnocení používané v Bradavické škole je nejnižší známka T jako troll.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-04",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Troll",
+  "alternative_answers": [
+   "trol",
+   "podle trolla"
+  ]
+ },
+ {
+  "id": "81b9ddf3-cf2a-5b93-9545-2bb6a9644412",
+  "question": "Do kterého stromu narazili Harry a Ron létajícím autem?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Harry a Ron narazili létajícím autem do vrby mlátičky a strom jim to pořádně oplatil.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Tvorové_ve_světě_Harryho_Pottera",
+  "source_excerpt": "Harry Potter a Ron Weasley se s Vrbou mlátičkou poprvé setkávají na začátku druhého dílu knihy (Harry Potter a Tajemná komnata), kdy do ní při cestě létajícím autem (Ford Anglia) narazili, což jim tento strom náležitě oplatil.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Do vrby mlátičky",
+  "alternative_answers": [
+   "vrba mlátička",
+   "vrby mlátičky",
+   "do vrby"
+  ]
+ },
+ {
+  "id": "6fde11fb-269e-5511-940d-ccbb7150e763",
+  "question": "Jakou barvu mají rarachové, které profesor Lockhart pustil ve třídě z klece?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Rarach je kovově modrý, až 25 centimetrů vysoký a velice nezbedný.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Tvorové_ve_světě_Harryho_Pottera",
+  "source_excerpt": "Rarach (v originále Pixie) je kovově modrý, až 25 cm vysoký a velice nezbedný.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-06",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Zelenou",
+   "b": "Modrou",
+   "c": "Červenou",
+   "d": "Fialovou"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "222d4ae3-eb16-5ef0-bbd6-ada8e8c0b2f2",
+  "question": "Co najdeš v krabičce s čokoládovou žabkou kromě žabky?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "V krabičce ve tvaru pětiúhelníku je k žabce přiložena karta se slavným kouzelníkem.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+  "source_excerpt": "V krabičce, v níž jsou zabaleny a která má tvar pětiúhelníku, je přiložena karta se slavným kouzelníkem.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-07",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Kartu se slavným kouzelníkem",
+  "alternative_answers": [
+   "kartičku",
+   "kartu",
+   "kartičku s kouzelníkem",
+   "sběratelskou kartičku"
+  ]
+ },
+ {
+  "id": "2fcab697-7ce9-5243-9c66-4dc7a6b9c161",
+  "question": "Co udělá hulák, když ho neotevřeš?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Hulák je zářivě rudá obálka, která vybuchne, když se neotevře.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+  "source_excerpt": "Je to zářivě rudá obálka, která když se neotevře tak vybuchne.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Vybuchne",
+  "alternative_answers": [
+   "bouchne",
+   "exploduje"
+  ]
+ },
+ {
+  "id": "02ac0cbf-0d98-5941-bd4c-8b034297e2ba",
+  "question": "Kam hodí kouzelník letaxový prášek, když chce cestovat letaxovou sítí?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Kouzelník hodí prášek do krbu, vstoupí do zeleného ohně a nahlas řekne, kam chce.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+  "source_excerpt": "Spočívá ve vhození letaxového prášku do krbu a poté co se v krbu se objeví smaragdově zelený oheň, kouzelník vstoupí do krbu, vysloví jasně a nahlas název místa, kam chce přemístit.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-09",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Do krbu",
+  "alternative_answers": [
+   "krb",
+   "do ohně v krbu"
+  ]
+ },
+ {
+  "id": "886ea984-597e-5d74-80d8-efe2bc3d3fcb",
+  "question": "Co udělá Moudrý klobouk každý rok, než si ho nasadí prváci?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Moudrý klobouk každý rok odzpívá novou píseň a teprve potom si ho nasazují prváci.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+  "source_excerpt": "Poté, co odzpívá píseň (každý rok novou), si jej nasazují prváci.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zazpívá píseň",
+  "alternative_answers": [
+   "zazpívá",
+   "zpívá",
+   "zpívá píseň",
+   "zazpívá novou píseň"
+  ]
+ },
+ {
+  "id": "867a6866-df3e-55e6-bd14-8a28cfbf2253",
+  "question": "Co ukáže zrcadlo z Erisedu tomu, kdo se do něj podívá?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Zrcadlo z Erisedu neukáže tvůj odraz, ale tvoje nejhlubší přání a touhy.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+  "source_excerpt": "Tomu, kdo do něj pohlédne, neukáže jeho odraz, nýbrž jeho nejhlubší přání a touhy.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-11",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Jeho budoucnost",
+   "b": "Jeho nejhorší strach",
+   "c": "Jeho nejhlubší přání",
+   "d": "Jeho nejlepšího kamaráda"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "cf99f838-a654-5b25-ac70-a6127653616b",
+  "question": "Jak končí věta, která otevře Pobertův plánek: Slavnostně přísahám, že jsem připraven…?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Když na plánek klepneš hůlkou a řekneš tuhle větu, Pobertův plánek se aktivuje.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+  "source_excerpt": "Plánek se aktivuje tím, že na něj kouzelník klepne kouzelnou hůlkou, a řekne: „Slavnostně přísahám, že jsem připraven ke každé špatnosti.“",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Ke každé špatnosti",
+  "alternative_answers": [
+   "každé špatnosti",
+   "ke špatnosti"
+  ]
+ },
+ {
+  "id": "730b2611-d53c-5774-8676-6688c7ebb2f3",
+  "question": "Kolik pater má Záchranný kouzelnický autobus?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Záchranný autobus je fialový třípatrový autobus pro kouzelníky v nouzi.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+  "source_excerpt": "Záchranný kouzelnický autobus je fialový třípatrový autobus, sloužící jako dopravní prostředek pro kouzelníky v nouzi.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-13"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-13",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Tři",
+  "alternative_answers": [
+   "tři patra",
+   "3"
+  ]
+ },
+ {
+  "id": "88aa813d-7fe9-5b4e-9eee-d971b68c4bd1",
+  "question": "Kdo spravuje kouzelnickou Gringottovu banku?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Gringottovu banku spravují skřeti a jsou v ní ukryty velké poklady kouzelnických rodin.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Místa_v_Harrym_Potterovi",
+  "source_excerpt": "Gringottovu banku spravují skřeti. V této bance jsou ukryty velké poklady kouzelnických rodin.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-15"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-15",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Skřeti",
+  "alternative_answers": [
+   "skřet",
+   "skřetové"
+  ]
+ },
+ {
+  "id": "1c2d6095-07a6-5158-ad33-3d3667f13e57",
+  "question": "Čím se dá uspat Hagridův trojhlavý pes Chloupek?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Chloupka obejdeš jen tak, že mu zahraješ nějakou píseň a on usne.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Rubeus_Hagrid",
+  "source_excerpt": "Jediný způsob, jak ho obejít, byl zahrát mu nějakou píseň, po které usnul.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-16",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Hudbou",
+  "alternative_answers": [
+   "písní",
+   "hudba",
+   "zahrát mu",
+   "muzikou"
+  ]
+ },
+ {
+  "id": "8a506907-7af8-5960-a669-c4b74a421d55",
+  "question": "Na čem převáží Hagrid prváky přes jezero do Bradavic?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Hagrid na začátku školního roku převáží prváky přes jezero do školy na člunech.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Rubeus_Hagrid",
+  "source_excerpt": "Na začátku školního roku také převáží prvňáky na člunech přes jezero do školy.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-17"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-17",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na člunech",
+  "alternative_answers": [
+   "čluny",
+   "na loďkách",
+   "loďky",
+   "na lodích"
+  ]
+ },
+ {
+  "id": "3c81d7fa-25fe-5b72-89d8-02b48bb81e66",
+  "question": "Kolik starších bratrů má Ron Weasley?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Ron má pět starších bratrů, Billa, Charlieho, Percyho, Freda a George, a jednu mladší sestru Ginny.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Ron_Weasley",
+  "source_excerpt": "Má pět starších bratrů – Billa, Charlieho, Percyho, Freda a George – a jednu mladší sestru – Ginny.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-18"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-18",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Pět",
+  "alternative_answers": [
+   "5",
+   "pět bratrů"
+  ]
+ },
+ {
+  "id": "61b883eb-7c0b-5069-af47-cd845ea41a90",
+  "question": "Ronovi bratři mu kdysi proměnili oblíbenou hračku ve zvíře. Kterého zvířete se od té doby bojí?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Fred a George proměnili Ronovu oblíbenou hračku v pavouka, a proto z nich má Ron strach.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Ron_Weasley",
+  "source_excerpt": "Jednou, když byl Ron malý, proměnili jeho bratři Fred a George jeho oblíbenou hračku v pavouka, a proto z nich má Ron nyní strach.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-19"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-19",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Pavouka",
+  "alternative_answers": [
+   "pavouk",
+   "pavouků"
+  ]
+ },
+ {
+  "id": "01e7e38d-7be3-5371-9156-7f0f63eaa156",
+  "question": "Jaké povolání mají Hermionini rodiče?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Hermiona pochází z mudlovské rodiny a oba její rodiče jsou zubaři.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Hermiona_Grangerová",
+  "source_excerpt": "Hermiona je mudlovského původu, oba její rodiče jsou zubaři",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-20"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-20",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Jsou učitelé",
+   "b": "Jsou kuchaři",
+   "c": "Jsou hasiči",
+   "d": "Jsou zubaři"
+  },
+  "correct_answer": "d",
+  "alternative_answers": []
+ },
+ {
+  "id": "02467ce9-41e5-5ca7-9a86-c493ecbb9564",
+  "question": "Jaké zvíře je Hermionin patron?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Hermionin patron je vydra, nejoblíbenější zvíře J. K. Rowlingové.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Hermiona_Grangerová",
+  "source_excerpt": "V Brumbálově armádě se naučí vykouzlit svého patrona – vydru (jedná se o nejoblíbenější zvíře J. K. Rowling",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-21"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-21",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Vydra",
+  "alternative_answers": [
+   "vydru"
+  ]
+ },
+ {
+  "id": "f3b11946-d8b0-58fd-a665-6c70920658bc",
+  "question": "Jaký hmyz znamenalo staré české slovo brumbál?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "hard",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Slovo dumbledore je staré označení čmeláka, stejně jako starší české brumbál.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Albus_Brumbál",
+  "source_excerpt": "Jméno Albus znamená v latině bílý, slovo dumbledore je archaický výraz pro čmeláka (stejně tak i starší české brumbál).",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-22"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-22",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Čmelák",
+  "alternative_answers": [
+   "čmeláka",
+   "čmeláci"
+  ]
+ },
+ {
+  "id": "f0d09057-cfc3-5da7-9ff1-10e6523cd865",
+  "question": "Co se stane s Brumbálovým fénixem Fawkesem chvíli poté, co shoří?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Harry viděl, jak Fawkes shořel a po chvíli se znovu zrodil ze svého popela.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Albus_Brumbál",
+  "source_excerpt": "Před Harryho očima shořel, aby se po chvíli znovu zrodil ze svého popela.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-23"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-23",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Znovu se zrodí z popela",
+  "alternative_answers": [
+   "zrodí se znovu",
+   "znovu se narodí",
+   "ožije",
+   "vstane z popela"
+  ]
+ },
+ {
+  "id": "61e2ff62-df0f-5923-a474-64f967a821de",
+  "question": "Čím postříká vchod do mrzimorské společenské místnosti toho, kdo zaklepe heslo špatně?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Heslo do Mrzimoru se klepe, a kdo ho zaklepe špatně, toho to postříká octem.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Škola_čar_a_kouzel_v_Bradavicích",
+  "source_excerpt": "Pokud je však heslo zaklepáno špatně, dotyčný je postříkán octem.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-24"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-24",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Inkoustem",
+   "b": "Octem",
+   "c": "Bahnem",
+   "d": "Medem"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "cc10d703-1798-5b29-a12d-0a13c5a8ded8",
+  "question": "Na co se dívají zmijozelští z oken své společenské místnosti?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Zmijozelská kolej je hluboko pod vodou, takže z oken je vidět dno jezera, ryby a jiní podvodní živočichové.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Škola_čar_a_kouzel_v_Bradavicích",
+  "source_excerpt": "Oproti všem ostatním se výrazně liší v tom, že všechny její místnosti jsou ukryté hluboko pod vodou. Její okna nabízejí velmi neobvyklý pohled na dno jezera obklopujího školu. Studenti za nimi můžou pozorovat ryby a jiné podvodní živočichy.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-25"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-25",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na dno jezera",
+  "alternative_answers": [
+   "dno jezera",
+   "do jezera",
+   "pod vodu",
+   "na ryby",
+   "jezero"
+  ]
+ },
+ {
+  "id": "1428aeb2-cd26-5347-8d6d-4dcf519669b8",
+  "question": "Jak končí heslo Bradavic: Nikdy nelechtej spícího…?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Latinské heslo Bradavic znamená Nikdy nelechtej spícího draka.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Škola_čar_a_kouzel_v_Bradavicích",
+  "source_excerpt": "Heslem školy je Draco dormiens nunquam titillandus – „Nikdy nelechtej spícího draka“.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-26"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-26",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Draka",
+  "alternative_answers": [
+   "drak",
+   "spícího draka"
+  ]
+ },
+ {
+  "id": "85f91e30-5ea3-5618-aa50-fc122a64f953",
+  "question": "Které kouzlo otevře zamčený zámek?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Alohomora otevře zamčený zámek, kdežto po kouzle Lumos z hůlky vytryskne světlo.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Škola_čar_a_kouzel_v_Bradavicích",
+  "source_excerpt": "V kouzelných formulích se žáci učí kouzla jako Lumos (z hůlky vytryskne světlo) nebo Alohomora (otevře zamčený zámek).",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-27"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-27",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Lumos",
+   "b": "Accio",
+   "c": "Alohomora",
+   "d": "Riddikulus"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "ea8ca142-4d35-5d55-9379-72bd5bf5d042",
+  "question": "V jaké zvíře se umí proměnit profesorka McGonagallová?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Profesorka McGonagallová je zvěromág a umí se přeměnit v kočku.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Škola_čar_a_kouzel_v_Bradavicích",
+  "source_excerpt": "McGonagallová je zvěromág, umí se přeměnit v kočku.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-29"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-29",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "V kočku",
+  "alternative_answers": [
+   "kočka",
+   "kočku",
+   "v mourovatou kočku"
+  ]
+ },
+ {
+  "id": "16747232-137d-52db-beed-64d3ed48ca67",
+  "question": "Jak velká je zlatonka?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Zlatonka je malý zlatý míček velký jako vlašský ořech, se stříbrnými křídly.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Famfrpál",
+  "source_excerpt": "Zlatonka (anglicky Golden snitch) je malý, třpytivě zlatý železný míček o velikosti vlašského ořechu se stříbrnými křídly.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-30"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-30",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Jako hrášek",
+   "b": "Jako vlašský ořech",
+   "c": "Jako jablko",
+   "d": "Jako fotbalový míč"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "ff5b9c77-d636-5076-b761-22b70f818f0b",
+  "question": "Kým je Harry ve famfrpálovém týmu Nebelvíru?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Harry se už v prvním ročníku stal nejmladším chytačem nebelvírského famfrpálového mužstva za sto let.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Harry_Potter_(postava)",
+  "source_excerpt": "Hned v prvním ročníku (ač to normálně není běžné) se stává nejmladším chytačem nebelvírského Famfrpálového mužstva za sto let, čímž kráčí ve stopách svého otce.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-31"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-31",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Chytačem",
+  "alternative_answers": [
+   "chytač",
+   "na postu chytače"
+  ]
+ },
+ {
+  "id": "aa9dce2a-9d78-5384-82b2-b9414767501a",
+  "question": "S jakými zvířaty umí Harry mluvit?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Harry má takzvaný hadí jazyk, takže umí mluvit s hady.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Harry_Potter_(postava)",
+  "source_excerpt": "Harry zjišťuje, že disponuje tzv. hadím jazykem (umí mluvit s hady).",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-32"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-32",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "S hady",
+  "alternative_answers": [
+   "hadi",
+   "s hadem",
+   "hady"
+  ]
+ },
+ {
+  "id": "d7c2bd2b-f64b-5232-832d-9e32ac0f5324",
+  "question": "Po kom má J. K. Rowlingová ve jméně písmeno K?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "hard",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Rowlingová nemá prostřední jméno, a tak jako druhou iniciálu použila jméno své babičky Kathleen.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Joanne_Rowlingová",
+  "source_excerpt": "Joanne se zkrátilo na J., a protože Rowlingová nemá žádné prostřední jméno, použila jako druhou iniciálu jméno po své babičce Kathleen.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-33"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-33",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Po babičce",
+  "alternative_answers": [
+   "babička",
+   "po své babičce",
+   "po babičce Kathleen",
+   "Kathleen"
+  ]
+ },
+ {
+  "id": "35ab6e1d-347e-5c19-b7dd-d2f937b62cf2",
+  "question": "Kde objevili filmaři Daniela Radcliffa, pozdějšího Harryho Pottera?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Producent a scenárista si ho všimli v divadle, kde seděl hned za nimi.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_(film_series)",
+  "source_excerpt": "In 2000, after a seven-month search, lead actor Daniel Radcliffe was discovered by producer David Heyman and writer Steve Kloves seated just behind them in a theatre.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-34"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-34",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "V divadle",
+   "b": "Na fotbalovém hřišti",
+   "c": "V cukrárně",
+   "d": "Ve vlaku"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "baefe9b7-646a-5228-93ff-aedfb77f377a",
+  "question": "Kolik let bylo Emmě Watsonové, když dostala roli Hermiony?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Když Emmu Watsonovou vybrali pro roli Hermiony, bylo jí deset a hrála předtím jen ve školních představeních.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_(film_series)",
+  "source_excerpt": "Also in 2000, the then-unknown British actors Emma Watson and Rupert Grint were selected from thousands of auditioning children to play the roles of Hermione Granger and Ron Weasley, respectively. Their only previous acting experience was in school plays. Grint was eleven years old and Watson ten at the time they were cast.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "harry-potter-cs-35"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "harry-potter-cs-35",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Deset",
+  "alternative_answers": [
+   "10",
+   "deset let"
+  ]
+ },
+ {
+  "id": "b762626b-eae9-5aa9-8535-5491b42f519e",
+  "question": "Které písmeno má v Morseově abecedě nejkratší znak, jedinou tečku?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Nejčastější písmena v angličtině dostala nejkratší znaky a E je nejčastější ze všech, proto je to jen jedna tečka.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Morseova_abeceda",
+  "source_excerpt": "Při volbě kódování byly znaky voleny tak, aby nejfrekventovanějším písmenům (v angličtině) odpovídaly nejkratší sekvence teček a čárek. Proto má také nejfrekventovanější písmeno „E“ vůbec nejkratší znak „•“ (tečka), tedy jeden jediný krátký signál.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-01",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "E",
+  "alternative_answers": [
+   "písmeno E",
+   "é"
+  ]
+ },
+ {
+  "id": "d1d0240d-ae21-5c35-bec3-c29a7eafb890",
+  "question": "Kolikrát déle trvá v Morseově abecedě čárka než tečka?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Základní jednotkou je délka tečky a čárka trvá stejně dlouho jako tři tečky.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Morseova_abeceda",
+  "source_excerpt": "základní časovou jednotkou je délka tečky\nčárka má stejnou dobu trvání jako tři tečky",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Třikrát",
+  "alternative_answers": [
+   "3krát",
+   "třikrát déle",
+   "tři krát"
+  ]
+ },
+ {
+  "id": "b2a2122a-b07d-5ac6-b0d6-c096cb8c9857",
+  "question": "Morseovku můžeš ťukat nahlas. Čím ji ale potichu pošleš potmě kamarádovi do okna naproti?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Morseovku lze přenášet zvukem, elektrickým signálem i světlem, třeba blikáním reflektorů.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Morseova_abeceda",
+  "source_excerpt": "K přenosu morseovky je možné použít zvukový signál, elektrický signál (telegraf) a optický signál (signalizace vlajkami blikání reflektorů atd).",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Světlem",
+  "alternative_answers": [
+   "baterkou",
+   "blikáním",
+   "svítilnou",
+   "lampou",
+   "blikáním světla"
+  ]
+ },
+ {
+  "id": "f9f6d207-0724-58a3-958e-040ed6ca0829",
+  "question": "Morseovku se děti učí podle slov jako sobota nebo ibis. Co v takovém slově ukazuje, kde je tečka a kde čárka?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Pomocné slovo začíná na dané písmeno a délka jeho slabik odpovídá tečkám a čárkám toho písmene.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Morseova_abeceda",
+  "source_excerpt": "Pro výuku a zapamatování morseovky se často jako mnemotechnická pomůcka používají pomocná slova, jejichž počáteční písmeno a délka slabik odpovídá kódu písmene. U některých písmen může být pomocných slov více (např. F – Filipíny/Fifipírko, I – ibis/Ivan, S – Sekera/Sobota…).",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Délka slabik",
+  "alternative_answers": [
+   "dlouhé a krátké slabiky",
+   "slabiky",
+   "délka slabiky"
+  ]
+ },
+ {
+  "id": "bf8cc9c2-391b-5b69-8876-2091ab45960f",
+  "question": "V tajném písmu posuneš každé písmeno o tři místa dál v abecedě. Na které písmeno se změní A?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Při posunu o tři místa se písmeno A zašifruje jako D a písmeno B jako E.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Caesarova_šifra",
+  "source_excerpt": "Například u klíče velikosti 3 je každé písmeno A ze vstupu (zdroje) převedeno (zašifrováno) na písmeno D, každé písmeno B je zašifrováno na písmeno E atd.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-06",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na D",
+  "alternative_answers": [
+   "D",
+   "dé",
+   "na dé"
+  ]
+ },
+ {
+  "id": "c6af7e73-fb0f-58f2-90bb-942f6d979ee3",
+  "question": "Šifra, která posouvá písmena v abecedě, nese jméno slavného starověkého Římana. Kterého?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Julius Caesar se zapsal do historie šifrování šifrou, která po něm dostala jméno Caesarova šifra.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Kryptografie",
+  "source_excerpt": "Do historie kryptografie se zapsal i Julius Caesar vynalezením šifry, která byla pojmenována jako Caesarova šifra.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-07",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Julia Caesara",
+  "alternative_answers": [
+   "Caesara",
+   "Julius Caesar",
+   "Caesar",
+   "Cézara"
+  ]
+ },
+ {
+  "id": "eeb24e16-8202-565e-add9-15f4769490cc",
+  "question": "Proč je nápis vepředu na sanitce napsaný zrcadlově obráceně?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Řidiči jedoucí před sanitkou si zrcadlový nápis snadno přečtou ve zpětném zrcátku.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Zrcadlové_písmo",
+  "source_excerpt": "Sériózním moderním použitím zrcadlového písma jsou velké nápisy vepředu na vozech integrovaného záchranného systému, zejména na sanitkách, které si mohou řidiči poměrně snadno přečíst ve zpětném zrcátku.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Aby se dal číst v zrcátku",
+  "alternative_answers": [
+   "aby ho řidiči přečetli ve zpětném zrcátku",
+   "kvůli zpětnému zrcátku",
+   "aby ho řidič viděl v zrcátku"
+  ]
+ },
+ {
+  "id": "aa423c95-1996-5c3e-b27c-3ca4e3923748",
+  "question": "Dětská špionážní fixa s neviditelným inkoustem mívá dva hroty. K čemu slouží ten druhý?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Jedním hrotem se píše neviditelným inkoustem a druhým se ten inkoust zviditelní.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Invisible_ink",
+  "source_excerpt": "There are also toy invisible ink pens which have two tips—one tip for invisible ink writing, and another tip for developing the ink.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-09",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Ke zviditelnění zprávy",
+  "alternative_answers": [
+   "k odhalení zprávy",
+   "aby se zpráva ukázala",
+   "ke zviditelnění inkoustu",
+   "k přečtení zprávy"
+  ]
+ },
+ {
+  "id": "3f714963-2acd-5eee-ab1f-7162c110306d",
+  "question": "Ital Giovanni Porta uměl napsat tajnou zprávu na bílek vejce natvrdo. Co přitom nemusel rozbít?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Porta vymyslel, jak psát na bílek vejce natvrdo bez rozbití skořápky, a to tinkturou ledku a octa.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Steganografie",
+  "source_excerpt": "Kromě řady způsobů výroby neviditelného inkoustu vymyslel i techniku psaní na bílek natvrdo uvařeného vejce bez nutnosti rozbít skořápku, a to pomocí tinktury ledku a octa.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Skořápku",
+  "alternative_answers": [
+   "skořápka",
+   "vejce",
+   "skořápku vejce"
+  ]
+ },
+ {
+  "id": "7e25d67a-4ba2-5d53-9cf2-614a75d277b2",
+  "question": "Ve starém Řecku vyryli zprávu do dřevěné destičky a pak ji něčím zalili, aby vypadala nepopsaná. Čím?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Zpráva vyrytá do dřeva zmizela pod voskem a destička pak na první pohled vypadala jako nepopsaná.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Steganografie",
+  "source_excerpt": "V antickém Řecku se používaly k přenosu zpráv dřevěné destičky zalité voskem, do kterého bylo vyryto písmo. Jeden z prvních zaznamenaných případů steganografie popisuje vyrytí zprávy přímo do dřevěné destičky, která byla následně zalita voskem a na první pohled vypadala jako nepopsaná.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-11",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Voskem",
+  "alternative_answers": [
+   "vosk",
+   "včelím voskem"
+  ]
+ },
+ {
+  "id": "ac8c37c7-28ec-51bf-8140-3f2800c8985a",
+  "question": "Jakou barvu mají tečky, kterými některé tiskárny zapisují na papír své sériové číslo?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Některé tiskárny a kopírky zapisují kódem z teček žlutého inkoustu své sériové číslo a také datum a čas tisku.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Steganografie",
+  "source_excerpt": "Některé počítačové tiskárny a kopírky jsou schopny zaznamenat (do kódu tvořeného tečkami žlutým inkoustem) své sériové číslo zařízení a datum a čas tisku.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Žlutou",
+  "alternative_answers": [
+   "žlutá",
+   "žluté"
+  ]
+ },
+ {
+  "id": "fd6c0844-9c13-59c6-898a-b682ccabaa03",
+  "question": "U staré šifry skytalé se proužek pergamenu namotal na něco, než se na něj psalo. Na co?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Po odmotání písmena nedávala smysl a přečíst je šlo jen po namotání na válec stejně silný.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Skytalé",
+  "source_excerpt": "Princip šifrování údajů spočívá v tom, že se na dřevěný válec předem dohodnutého průměru namotal pásek pergamenu a ve směru hlavní osy válce se na něj napsal text od jednoho konce k druhému. Po jeho odmotaní na pásku zůstala písmena, která nedávala spolu smysl. Jediným způsobem, jak dešifrovat text, bylo namotaní pásky na válec o stejné velikosti průměru .",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-13"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-13",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na dřevěný válec",
+  "alternative_answers": [
+   "na válec",
+   "na hůl",
+   "na tyč",
+   "na kolík",
+   "na klacek",
+   "válec"
+  ]
+ },
+ {
+  "id": "1a48c773-82f5-53f3-b5f7-ced87e380d47",
+  "question": "V šifře Atbaš se abeceda bez háčků a čárek obrátí, takže A se změní na Z. Na co se změní B?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Atbaš mění první písmeno abecedy na poslední a druhé na předposlední, a to je Y.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Atbash",
+  "source_excerpt": "The Atbash cipher is a particular type of monoalphabetic cipher formed by taking the alphabet (or abjad, syllabary, etc.) and mapping it to its reverse, so that the first letter becomes the last letter, the second letter becomes the second to last letter, and so on.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-14",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na Y",
+  "alternative_answers": [
+   "Y",
+   "ypsilon",
+   "na ypsilon"
+  ]
+ },
+ {
+  "id": "bfa8fa11-be0d-5026-b71f-b01858a785af",
+  "question": "Voynichův rukopis je záhadná kniha psaná neznámým písmem. Z kterého města byl alchymista, její první známý majitel?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Prvním doloženým majitelem rukopisu byl pražský alchymista Jiří Bareš.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Voynichův_rukopis",
+  "source_excerpt": "Prvním doloženým vlastníkem byl Jiří Bareš (Georg Baresch) z Prahy, alchymista ze 17. století.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-15"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-15",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Z Prahy",
+  "alternative_answers": [
+   "Praha",
+   "z Prahy"
+  ]
+ },
+ {
+  "id": "bed3ac97-d698-544e-9f27-a1243cf1c385",
+  "question": "V jedné povídce o Sherlocku Holmesovi se tajné zprávy píšou tančícími figurkami. Co znamená figurka s vlaječkou?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Každá figurka zastupuje jedno písmeno abecedy a vlaječka značí konec slova.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Tančící_figurky",
+  "source_excerpt": "Jedná se o jednoduchou substituční šifru, kde každá figurka zastupuje jedno písmeno abecedy, vlaječka pak značí konec slova.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-16",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Konec slova",
+  "alternative_answers": [
+   "že slovo končí",
+   "konec slova ve zprávě"
+  ]
+ },
+ {
+  "id": "c56f76d4-d4a4-5fb5-be2e-43ac71dcaea6",
+  "question": "Jak se říká tajnému úkrytu, třeba dutině ve stromě, kam jeden špion schová zprávu a druhý si ji později vyzvedne?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Mrtvou schránkou může být dutina ve stromě, nepoužívaná poštovní schránka nebo úkryt na dětském hřišti.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Mrtvá_schránka",
+  "source_excerpt": "Mrtvá schránka je výraz pro místo, kam se dají ukládat informace pro další osoby, většinou zpravodajského rázu. Takovým místem se mohla stát například dutina ve stromě, nepoužívaná poštovní schránka, vyčnívající roura, nádržka splachovadla na veřejných toaletách, úkryty na dětských hřištích atd.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-17"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-17",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Mrtvá schránka",
+  "alternative_answers": [
+   "mrtvá schránka",
+   "mrtvou schránkou"
+  ]
+ },
+ {
+  "id": "00bdc5c7-1f15-5925-bd3d-edf1b8913db9",
+  "question": "Jaké tajné heslo otevíralo jeskyni s poklady v pohádce o Ali Babovi?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Klíčem k otevření zázračné jeskyně s poklady bylo heslo Sezame, otevři se.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Ali_Baba",
+  "source_excerpt": "Klíčem k otevření zázračné jeskyně s poklady je heslo \"Sezame otevři se\".",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-18"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-18",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Sezame, otevři se",
+  "alternative_answers": [
+   "Sezame otevři se",
+   "Sezame"
+  ]
+ },
+ {
+  "id": "3b1621e6-4922-5e2a-97d1-42ca2227200e",
+  "question": "Jaké číslo má slavný filmový tajný agent James Bond?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "James Bond je vymyšlený britský tajný agent, kterému se říká také agent 007.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/James_Bond",
+  "source_excerpt": "James Bond, také známý jako agent 007 (v anglickém originále výslovnost [dabl ou sevn]), je fiktivní britský tajný agent, sloužící v britské tajné službě MI6.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-19"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-19",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Nula nula sedm",
+  "alternative_answers": [
+   "007",
+   "dvě nuly sedm",
+   "agent 007"
+  ]
+ },
+ {
+  "id": "4fe55fd4-85ea-5736-8710-5f85ea9b43a9",
+  "question": "U knižní šifry nahradíš slova čísly stránek a řádků. Co musí mít odesílatel i příjemce úplně stejné?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Odesílatel i příjemce musí mít přesně stejné vydání knihy, která slouží jako klíč.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Book_cipher",
+  "source_excerpt": "This method requires that the sender and receiver use exactly the same edition of the key book.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-20"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-20",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Knihu",
+  "alternative_answers": [
+   "stejnou knihu",
+   "stejné vydání knihy",
+   "vydání knihy"
+  ]
+ },
+ {
+  "id": "fc92e0d8-d08c-511e-8e7e-53378da27561",
+  "question": "Na starých šifrovacích kotoučích se místo číslic jedna a dva používaly jednička a osmička. Proč?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "hard",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Jednička a osmička vypadají stejně vzhůru nohama i normálně, a na šifrovacím kotouči bývá často něco vzhůru nohama.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Cipher_disk",
+  "source_excerpt": "Instead of 1 and 2 though, 1 and 8 were used since these numerals look the same upside down (as things often are on a cipher disk) as they do right side up.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-21"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-21",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Vzhůru nohama vypadají stejně",
+  "alternative_answers": [
+   "otočené vypadají stejně",
+   "dají se číst i obráceně",
+   "jsou stejné i vzhůru nohama"
+  ]
+ },
+ {
+  "id": "a6d7bcf8-65aa-5fd0-88b0-281358ffaf0c",
+  "question": "Americká tajná služba CIA vyvinula malý špionážní fotoaparát na baterie, který nosili ptáci. Kteří?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "CIA vyvinula fotoaparát na baterie pro špionážní fotografování pomocí holubů a podrobnosti o jeho použití jsou dodnes tajné.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Pigeon_photography",
+  "source_excerpt": "The United States Central Intelligence Agency (CIA) later developed a battery-powered camera designed for espionage pigeon photography; details of its use remain classified.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-22"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-22",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Holubi",
+  "alternative_answers": [
+   "holub",
+   "poštovní holubi",
+   "holubům"
+  ]
+ },
+ {
+  "id": "9ea7f76c-91fe-5aa8-8955-d725db0ec59a",
+  "question": "Čtrnáctiletý roznašeč novin dostal minci, která se mu nezdála. Čím mu byla podezřelá?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Když chlapec lehkou minci upustil na zem, otevřela se a uvnitř byl mikrofilm.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Hollow_Nickel_Case",
+  "source_excerpt": "On June 22, 1953, Jimmy Bozart, a fourteen-year-old newspaper boy collecting for the Brooklyn Eagle, at an apartment building at 3403 Foster Avenue in the New York City borough of Brooklyn, was paid with a nickel (U.S. five-cent piece) that felt too light to him. When he dropped it on the ground, it popped open, revealing that it contained microfilm.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-23"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-23",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Tím, že byla moc lehká",
+  "alternative_answers": [
+   "byla moc lehká",
+   "byla lehká",
+   "lehkostí",
+   "málo vážila",
+   "byla příliš lehká"
+  ]
+ },
+ {
+  "id": "62db914b-1e0c-5e3b-bb9a-c139cef27215",
+  "question": "Pirát Olivier Levasseur prý vyhodil papírek popsaný šifrou. Co na něm mělo být ukryté?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Levasseurův zašifrovaný papírek měl prý ukrývat, kde je jeho poklad, který se dodnes nenašel.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Pigpen_cipher",
+  "source_excerpt": "On the 7th July 1730, a French pirate named Olivier Levasseur threw out a scrap of paper written in the pigpen cipher, allegedly containing the whereabouts of his treasure which was never found but is speculated to be located in the Seychelles.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-24"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-24",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Kde je jeho poklad",
+  "alternative_answers": [
+   "poklad",
+   "místo pokladu",
+   "cesta k pokladu",
+   "kde má poklad"
+  ]
+ },
+ {
+  "id": "0bd22da7-bc3a-5bd0-91af-67b3577d2b5e",
+  "question": "V Polybiově čtverci jsou písmena srovnaná v tabulce. Čím se pak každé písmeno ve zprávě nahradí?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Každé písmeno se zapíše svými souřadnicemi v tabulce, tedy dvojicí čísel.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Polybiův_čtverec",
+  "source_excerpt": "Písmeno je následně reprezentováno svými souřadnicemi, tedy například ΕΓΩ je převedeno na 15 13 54.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-25"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-25",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Dvěma čísly",
+  "alternative_answers": [
+   "souřadnicemi",
+   "číslem řádku a sloupce",
+   "dvojicí čísel",
+   "čísly"
+  ]
+ },
+ {
+  "id": "c982bfc3-9e47-5f70-a85d-17a41e55d80d",
+  "question": "Špion dával vědět, že na tajné místo uložil zprávu, třeba značkou na zdi. Čím ji nakreslil?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Smluveným znamením mohla být značka křídou na zdi, žvýkačka na lampě nebo noviny na lavičce v parku.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Dead_drop",
+  "source_excerpt": "Various signaling methods are employed to indicate that a dead drop has been made. These include chalk marks on a wall, a piece of chewing gum on a lamppost or a newspaper placed on a park bench.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-26"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-26",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Křídou",
+  "alternative_answers": [
+   "křída",
+   "kouskem křídy"
+  ]
+ },
+ {
+  "id": "9c09b528-b209-5524-862a-42a11a875805",
+  "question": "Co doopravdy znamená tísňový signál SOS?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "SOS není zkratka žádných slov, vybrali ho proto, že se v Morseově abecedě snadno vysílá.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/SOS",
+  "source_excerpt": "Jedním z častých vysvětlení je, že signál vznikl jako zkratka anglických vět „Save Our Souls“ (česky Spaste naše duše) nebo „Save Our Ship“ (Zachraňte naši loď), to však není pravda. Svůj původ má ve snadném signalizování v Morseově abecedě a není zkratkou žádného slovního spojení.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-27"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-27",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Spaste naše duše",
+   "b": "Zachraňte naši loď",
+   "c": "Nic, jen se snadno vysílá"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "534105e2-5274-51fd-8352-aca3a3102149",
+  "question": "Samuel Morse, po kterém se jmenuje Morseova abeceda, nebyl jen vynálezce. Čím ještě byl?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Samuel Morse byl americký sochař, malíř a vynálezce.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Samuel_F._B._Morse",
+  "source_excerpt": "Samuel Finley Breese Morse [mórs] (27. dubna 1791, Charlestown, Massachusetts, USA – 2. dubna 1872, New York, New York, USA) byl americký sochař, malíř a vynálezce.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-28"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-28",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Malířem",
+   "b": "Kuchařem",
+   "c": "Lékařem",
+   "d": "Námořníkem"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "f085fdf2-91a0-59d1-911b-034c32e7ce7c",
+  "question": "Který slavný malíř si psal osobní poznámky zrcadlovým písmem?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Leonardo da Vinci psal zrcadlovým písmem některé své osobní poznámky.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Zrcadlové_písmo",
+  "source_excerpt": "Zrcadlovým písmem psal některé své osobní poznámky Leonardo da Vinci.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-29"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-29",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Pablo Picasso",
+   "b": "Leonardo da Vinci",
+   "c": "Josef Lada"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "f885a079-6027-5a07-8417-13f7968dac97",
+  "question": "Čím se dá napsat tajná zpráva, která po zaschnutí na papíře není vidět?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Mléko, ocet nebo ovocné šťávy po zaschnutí na papíře nejsou vidět.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Steganografie",
+  "source_excerpt": "Běžné zdroje byly ocet, mléko či různé ovocné šťávy, které po zaschnutí nejdou na papíře vidět, ovšem při zahřátí ztmavnou a zpráva je na světě.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-30"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-30",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Kečupem",
+   "b": "Mlékem",
+   "c": "Kakaem"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "4a6cabae-d004-533a-b3bb-853e93313f83",
+  "question": "Malý létající špionážní stroj americké tajné služby CIA vypadal jako hmyz. Jako který?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Stroj Insectothopter byl velký jako vážka a byl ručně nabarvený, aby jí byl podobný.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Insectothopter",
+  "source_excerpt": "The  Insectothopter was a miniature unmanned aerial vehicle developed by the United States Central Intelligence Agency's research and development office in the 1970s.  The Insectothopter was the size of a dragonfly, and was hand-painted to look like one.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-31"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-31",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Jako moucha",
+   "b": "Jako včela",
+   "c": "Jako motýl",
+   "d": "Jako vážka"
+  },
+  "correct_answer": "d",
+  "alternative_answers": []
+ },
+ {
+  "id": "216c10c1-46f6-5b60-aaf9-51f42a259010",
+  "question": "Co pomohlo lidem rozluštit staroegyptské hieroglyfy?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Na Rosettské desce je stejný nápis ve třech verzích, a to umožnilo rozluštit egyptské hieroglyfy.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Rosettská_deska",
+  "source_excerpt": "Rosettská deska (francouzsky la pierre de Rosette) je tradiční název fragmentu staroegyptské kamenné stély s třemi variantami téhož nápisu, které umožnily v 19. století rozluštit egyptské hieroglyfy a položit tak základy moderní egyptologie.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-32"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-32",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Rosettská deska",
+   "b": "Kámen mudrců",
+   "c": "Velká sfinga"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "daa808a1-99d1-5e25-8028-126e94d164f1",
+  "question": "Jakou barvou inkoustu se podepisoval první šéf britské tajné služby?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "První ředitel britské tajné služby se podepisoval jen písmenem C, napsaným zeleným inkoustem.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Q_(James_Bond)",
+  "source_excerpt": "The use of letters as pseudonyms for senior officers in the British Secret Service was started by its first director, Captain Sir Mansfield George Smith-Cumming (1859–1923), who signed himself with a C written in green ink.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-33"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-33",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Červenou",
+   "b": "Modrou",
+   "c": "Zelenou"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "637232c1-d393-54ab-ae02-70a0b39aea5d",
+  "question": "Louis Braille vymyslel písmo z vystouplých bodů, které nevidomí čtou hmatem. Kolik mu tehdy bylo let?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Louis Braille, který v dětství přišel o zrak, vytvořil písmo z hmatatelných bodů už v patnácti letech.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Brailleovo_písmo",
+  "source_excerpt": "Funguje na principu plastických bodů vyražených do materiálu, které čtenář vnímá hmatem. Písmo je pojmenováno podle francouzského učitele Louise Brailla, který poté, co v dětství ztratil zrak, v patnácti letech vytvořil toto písmo",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-34"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-34",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Čtyřicet",
+   "b": "Patnáct",
+   "c": "Sedmdesát"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "e06f5a90-1b0e-5c23-873b-c929b6bfd4a6",
+  "question": "Který spisovatel dobrodružných románů proslavil šifrovací mřížku, papírovou kartu s okénky na tajné zprávy?",
+  "topic": "Špioni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Jules Verne šifrovací mřížku zpopularizoval, když ji použil ve svém románu Matyáš Sandorf.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Šifrovací_mřížka",
+  "source_excerpt": "V 19. století šifrovací mřížku zpopularizoval Jules Verne, když ji použil ve svém románu Matyáš Sandorf (1885).",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "spies-and-codes-cs-35"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "spies-and-codes-cs-35",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Jules Verne",
+   "b": "Karel May",
+   "c": "Astrid Lindgrenová"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ }
+]

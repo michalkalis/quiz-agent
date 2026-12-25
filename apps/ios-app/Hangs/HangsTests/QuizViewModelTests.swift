@@ -771,12 +771,14 @@ struct QuizViewModelRecordingTests {
         #expect(viewModel.errorMessage!.contains("Recording failed"))
     }
 
-    @Test("a capture with no audio in it says it heard nothing and records again, never an error banner")
+    @Test("a capture with no audio in it opens the no-answer sheet, never an error banner")
     @MainActor
-    func toggleRecordingEmptyCaptureRetries() async throws {
+    func toggleRecordingEmptyCaptureOpensSheet() async throws {
         // #184 + #185 track B: the engine delivered nothing (dead air, or it
-        // never came up) — that is "no answer", not a broken recorder, and the
-        // first one on a question earns the spoken prompt and a re-record.
+        // never came up) — that is "no answer", not a broken recorder.
+        // #251 (founder 2026-11-30): "Think more." is gone; the sheet already
+        // says nothing was caught and offers again / skip, so silence opens
+        // it at once, with the mic shut and no new think window.
         let (viewModel, mockAudio) = Fixtures.makeViewModelWithAudio()
         mockAudio.playbackDurationNs = 0
         viewModel.currentSession = Fixtures.makeActiveSession()
@@ -788,10 +790,11 @@ struct QuizViewModelRecordingTests {
 
         await viewModel.toggleRecording()
 
-        #expect(viewModel.showAnswerConfirmation == false)
         #expect(viewModel.errorMessage == nil)
-        await pumpUntil({ viewModel.quizState == .recording && viewModel.isAnswerCaptureActive },
-                        "the mic never re-opened after the prompt")
+        await pumpUntil({ viewModel.showAnswerConfirmation && viewModel.noAnswerCaptured },
+                        "silence did not open the no-answer sheet")
+        #expect(viewModel.isAnswerCaptureActive == false, "the mic reopened at once")
+        #expect(viewModel.taskBag.contains(.thinkingTime) == false, "a new think window started")
     }
 
     @Test("toggleRecording from processing does nothing")

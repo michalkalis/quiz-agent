@@ -5,7 +5,8 @@
 //  #224.4: the question card of a game together. It takes the room the
 //  options leave free, shows no scroll bar and, like the solo screen, lets a
 //  long question drift to its end at reading pace. The host's card replays the
-//  question on a tap; a guest has no audio controls.
+//  question on a tap (solo's ↻); the speaker for every player is in the top
+//  bar since #249.4.
 //
 
 import SwiftUI
@@ -48,7 +49,7 @@ struct RoomQuestionCard: View {
                 overflow = new
             }
             .task(id: question.id) { await drift() }
-            // a11y-id: the speaker button in the card header is the accessible "read again"
+            // a11y-id: the replay button in the card header is the accessible "read again"
             .onTapGesture { if isHost, canReplay { replay() } }
         }
         .frame(minHeight: Metrics.minHeight)
@@ -57,8 +58,9 @@ struct RoomQuestionCard: View {
     @ViewBuilder
     private var accessory: some View {
         if isHost {
+            // #249.4: solo's replay glyph; a speaker here read as a second mute.
             Button(action: replay) {
-                Image(systemName: "speaker.wave.2.fill")
+                Image(systemName: "arrow.counterclockwise")
                     .font(.hangsBody(Metrics.iconSize, weight: .semibold))
                     .frame(width: Metrics.buttonSide, height: Metrics.buttonSide)
             }
@@ -68,13 +70,17 @@ struct RoomQuestionCard: View {
             .accessibilityLabel(Text("Read again"))
             .accessibilityIdentifier("room.readAgain")
         } else if hostIsReading {
-            Label("The host is reading aloud", systemImage: "speaker.wave.2")
-                .font(.hangsCaption)
-                .labelStyle(.titleAndIcon)
-                .lineLimit(1)
-                .minimumScaleFactor(Metrics.minScale)
-                .accessibilityIdentifier("room.question.reading")
+            hostReadingLabel
         }
+    }
+
+    private var hostReadingLabel: some View {
+        Label("The host is reading aloud", systemImage: "speaker.wave.2")
+            .font(.hangsCaption)
+            .labelStyle(.titleAndIcon)
+            .lineLimit(1)
+            .minimumScaleFactor(Metrics.minScale)
+            .accessibilityIdentifier("room.question.reading")
     }
 
     /// Same pacing as the solo screen: a beat on the top, then a slow drift.

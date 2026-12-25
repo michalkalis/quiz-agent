@@ -7,8 +7,8 @@
 //  never clip — only the explanation scrolls, inside the answer card.
 //
 //  #224 (founder, TF 2026-11-02, canvas B1b) makes it calm: one neutral card,
-//  the verdict a quiet label in its header (green only when right), the answer
-//  big, the rest demoted. Zone views live in ResultScreenSections /
+//  the answer big, the rest demoted. #248.2 (variant A): the verdict is the
+//  card's headline, no category chip. Zone views live in ResultScreenSections /
 //  ResultAnswerPanel / ResultFooter. SourceWebView sheet preserved.
 //
 //  #132 (founder, 2026-07-29): the band's replay-question speaker and the meta
@@ -19,6 +19,11 @@
 //  (✕, sound + pause, ⋯) over `HangsQuizProgressHeader`. The old hand-drawn row
 //  (✕ + logo + "03 / 10", TestFlight chips floated on top) broke at large text.
 //
+//  TF build 90 (founder pick C1, docs/artifacts/tf90-layouts.html): the card is
+//  verdict, the question's correct answer, what was heard when it differs, why
+//  and the source. The question is one tap away ("Show question" sheet). The
+//  STAY/RESUME pill is gone: the toolbar's pause does the same thing.
+//
 
 import SwiftUI
 
@@ -26,6 +31,8 @@ struct ResultView: View {
     @ObservedObject var viewModel: QuizViewModel
     /// #155 TestFlight-only rating affordance; nil (the default) = no chip.
     var ratingEntry: QuestionRatingEntry?
+    /// #255: the ⋯ menu's "Report question" in every build; nil = no row.
+    var reportEntry: QuestionReportEntry?
     /// #176: whether TestFlight/Debug-only surfaces may render — here the review
     /// badge (and its note) in the meta row. Plain injected Bool so a test can
     /// force either build channel.
@@ -42,8 +49,10 @@ struct ResultView: View {
     @State private var showSourceWebView = false
     @State private var showEndQuizConfirmation = false
     @State private var showQuizSettings = false
+    @State private var showQuestionSheet = false
     /// The ⋯ menu's "Rate question" row (TestFlight/Debug), as on the question screen.
     @State private var ratingPresentation: QuestionRatingPresentation?
+    @State private var reportPresentation: QuestionReportPresentation?
 
     var body: some View {
         ZStack {
@@ -68,17 +77,22 @@ struct ResultView: View {
                 resultCard
                     .padding(.horizontal, Theme.Hangs.Spacing.md)
                     .padding(.top, Theme.Hangs.Spacing.sm)
-                    .padding(.bottom, Theme.Hangs.Spacing.xs)
+                    // TF build 90: the screen's standard gap between the card and Next.
+                    .padding(.bottom, Theme.Hangs.Spacing.md)
                     .frame(maxHeight: .infinity)
+
+                // #255 step 255.5: in the column, so it never covers Next.
+                if let offer = viewModel.visibleAcceptAnswerOffer {
+                    AcceptAnswerPill(state: offer) { viewModel.acceptAnswer() }
+                }
 
                 ResultFooter(
                     autoAdvanceActive: autoAdvanceActive,
-                    isPaused: viewModel.isPaused,
-                    countdownRemaining: viewModel.autoAdvanceCountdown,
-                    countdownTotal: viewModel.settings.autoAdvanceDelay,
-                    onNext: { viewModel.continueToNext() },
-                    onStay: { viewModel.pauseQuiz() },
-                    onResume: { viewModel.resumeAutoAdvance() }
+                    countdownRemaining: viewModel.isAwaitingSpokenVerdict
+                        ? viewModel.autoAdvanceTotal : viewModel.autoAdvanceCountdown,
+                    countdownTotal: viewModel.autoAdvanceTotal,
+                    countdownHeld: viewModel.isAwaitingSpokenVerdict,
+                    onNext: { viewModel.continueToNext() }
                 )
             }
         }
@@ -87,15 +101,18 @@ struct ResultView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
         // #188 G9 (D9): the question screen's bar, with sound and pause in the
-        // same places. Pause here holds the auto-advance (the STAY pill's job).
+        // same places. Pause here holds the auto-advance (TF build 90: the
+        // only pause, the footer's STAY pill duplicated it).
         .quizToolbar(
             isMuted: viewModel.isAudioMuted,
             isPaused: viewModel.isPaused,
             isPauseEnabled: autoAdvanceActive || viewModel.isPaused,
-            onClose: { showEndQuizConfirmation = true },
-            onMute: { Task { await viewModel.toggleMute() } },
-            onPause: { viewModel.isPaused ? viewModel.resumeAutoAdvance() : viewModel.pauseQuiz() },
+            onClose: confirmEndQuiz,
+            onMute: viewModel.isSilentMode ? nil : { Task { await viewModel.toggleMute() } },
+            // #253.1: the quick game has no pause.
+            onPause: viewModel.offersPause ? { viewModel.isPaused ? viewModel.resumeAutoAdvance() : viewModel.pauseQuiz() } : nil,
             onSettings: { showQuizSettings = true },
+            onReportQuestion: reportQuestionAction,
             onFeedback: ratingEntry?.isEnabled == true ? ratingEntry?.openFeedback : nil,
             onRateQuestion: rateQuestionAction
         )
@@ -103,6 +120,11 @@ struct ResultView: View {
         // floating chips were what the counter collided with.
         .sheet(item: $ratingPresentation) { presentation in
             QuestionRatingSheet(viewModel: presentation.viewModel)
+        }
+        // #255: the report sheet holds the question (and a quick game's clock)
+        // until it closes, by Send, Cancel or a swipe.
+        .sheet(item: $reportPresentation, onDismiss: viewModel.questionReportClosed) { presentation in
+            QuestionReportSheet(viewModel: presentation.viewModel)
         }
         .sheet(isPresented: $showQuizSettings) {
             SettingsView(viewModel: viewModel)
@@ -119,6 +141,16 @@ struct ResultView: View {
             guard cardMotion, !reduceMotion else { return }
             cardReveal += 1
         }
+        .sheet(isPresented: $showQuestionSheet) {
+            if let question = resultQuestionModel {
+                ResultQuestionSheet(
+                    question: question,
+                    identity: deckIdentity,
+                    correctAnswer: answerText,
+                    reveal: optionReveal(for: question)
+                )
+            }
+        }
         .sheet(isPresented: $showSourceWebView) {
             if let sourceUrl = viewModel.resultQuestion?.sourceUrl ?? viewModel.currentQuestion?.sourceUrl {
                 SourceWebView(url: sourceUrl, isPresented: $showSourceWebView)
@@ -126,11 +158,17 @@ struct ResultView: View {
         }
         // #81 follow-up (founder 2026-07-06): the X must confirm before quitting.
         .alert("End Quiz?", isPresented: $showEndQuizConfirmation) {
-            Button("Continue", role: .cancel) {}
+            Button("Continue", role: .cancel, action: viewModel.releaseQuestionAfterModal)
             Button("End Quiz", role: .destructive) {
                 Task { await viewModel.endQuiz() }
             }
         }
+    }
+
+    /// #243.13: the dialog holds the auto-advance, as on the question.
+    private func confirmEndQuiz() {
+        viewModel.holdQuestionForModal()
+        showEndQuizConfirmation = true
     }
 
     /// The #155 gate: TestFlight/Debug only, and only with a question to rate —
@@ -145,40 +183,68 @@ struct ResultView: View {
         )
     }
 
-    /// #224 (canvas B1b): a neutral card for every verdict. The category is a
-    /// dot and a name; the verdict is a quiet label in the header and the only
-    /// green is a right answer.
+    /// #224 (canvas B1b): a neutral card for every verdict; the only green is a
+    /// right answer.
     private var resultCard: some View {
-        HangsDeckCard(
-            // The dot never takes the correct-answer mint: green means "right" here.
-            style: deckIdentity.notCorrectStyle,
-            categoryName: deckIdentity.chipName,
-            categoryIdentifier: "question.category",
-            isCalm: true
-        ) {
-            ResultVerdictLabel(verdict: verdict)
-        } content: {
+        // #248.2 (founder 2026-11-25, variant A): no category on the card; the
+        // verdict is its headline, then the answer, what the player said, why.
+        ResultCardSurface {
             VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
+                ResultVerdictLabel(verdict: verdict, streak: viewModel.resultStreak)
                 ResultAnswerPanel(
-                    questionStem: questionStem,
                     answerLabel: answerLabel,
                     answerText: answerText,
                     isRecap: isRecap,
                     isCorrect: verdict == .correct,
                     explanation: explanationText,
-                    userAnswer: metaUserAnswer,
-                    onHearIt: { if let explanationText { viewModel.readExplanationAloud(explanationText) } }
+                    saidLine: saidLine,
+                    hearItFailed: viewModel.readAloudFailure == .explanation,
+                    onHearIt: viewModel.isSilentMode ? nil : { if let explanationText { viewModel.readExplanationAloud(explanationText) } },
+                    // Timed shows the explanation but never adds a control (#260).
+                    showsHearItChip: !viewModel.readsExplanationOnResult && !viewModel.isQuickGame
                 )
                 ResultMetaRow(
                     sourceDomain: sourceDomain,
+                    sourceVerified: (viewModel.resultQuestion ?? viewModel.currentQuestion)?.factChecked == true,
                     crowd: isRecap ? nil : viewModel.resultCrowd,
                     reviewBadge: reviewBadge,
                     reviewNote: reviewNote,
+                    onShowQuestion: showQuestionAction,
                     onOpenSource: { showSourceWebView = true }
                 )
             }
         }
         .hangsCardArrival(trigger: cardReveal)
+    }
+
+    /// Recap has none: the question is already the card's text.
+    private var showQuestionAction: (() -> Void)? {
+        guard !isRecap else { return nil }
+        return {
+            viewModel.openResultQuestion()
+            showQuestionSheet = true
+        }
+    }
+
+    /// MCQ only: the correct option and, on a miss, the one the player chose.
+    private func optionReveal(for question: Question) -> MCQOptionPicker.Reveal? {
+        guard !question.sortedAnswerOptions.isEmpty, let evaluation = viewModel.resultEvaluation else { return nil }
+        let correctKey = question.optionKey(matching: evaluation.correctAnswer)
+        let chosenKey = evaluation.wasSkipped ? nil : question.optionKey(matching: evaluation.userAnswer)
+        return MCQOptionPicker.Reveal(correctKey: correctKey, chosenKey: chosenKey)
+    }
+
+    /// #255: every build; the question this result is about.
+    private var reportQuestionAction: (() -> Void)? {
+        guard let reportEntry, viewModel.currentSession != nil,
+              let questionId = (viewModel.resultQuestion ?? viewModel.currentQuestion)?.id
+        else { return nil }
+        let questionText = questionStem
+        return {
+            guard let model = reportEntry.makeViewModel(questionId, questionText, .result) else { return }
+            viewModel.questionReportOpened(screen: .result)
+            reportPresentation = QuestionReportPresentation(viewModel: model)
+        }
     }
 
     private var rateQuestionAction: (() -> Void)? {
@@ -207,11 +273,16 @@ struct ResultView: View {
         return evaluation.isCorrect ? .correct : .incorrect
     }
 
-    /// The 46pt answer: the user's (correct) answer on a correct result, the
-    /// revealed correct answer on a wrong one. Empty in the neutral path.
+    /// The big answer: always the question's correct answer, also when the
+    /// player's was accepted (TF build 90: an accepted "solo" was printed as
+    /// the answer to a question whose answer is "soľ"). Only a backend that sent
+    /// no correct answer falls back to the accepted one. Empty in the neutral path.
     private var canonicalAnswer: String {
         guard let evaluation = viewModel.resultEvaluation else { return "" }
-        return evaluation.isCorrect ? evaluation.userAnswer : revealedAnswer
+        if revealedAnswer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, evaluation.isCorrect {
+            return evaluation.userAnswer
+        }
+        return revealedAnswer
     }
 
     /// Recap fallback: nil evaluation OR an empty canonical answer. The question
@@ -222,8 +293,7 @@ struct ResultView: View {
     }
 
     private var answerLabel: LocalizedStringKey {
-        if isRecap { return "the question" }
-        return verdict == .correct ? "your answer" : "the answer"
+        isRecap ? "the question" : "Correct answer"
     }
 
     private var answerText: String {
@@ -238,14 +308,35 @@ struct ResultView: View {
         return question.labelledAnswer(raw)
     }
 
-    /// "you said" (under the answer since #194) appears only when the driver actually said
-    /// something that was wrong — never on a correct answer (it is already the
-    /// headline answer) and never on a skip (#131 Track D: nothing was said).
-    private var metaUserAnswer: String? {
-        guard verdict == .incorrect || verdict == .neutral,
-              let said = viewModel.resultEvaluation?.userAnswer,
+    /// "Your answer", under the right one: struck through on a miss; on an
+    /// accepted answer only when it is worded differently (#248.2); never on a
+    /// skip (#131 Track D: nothing was said).
+    private var saidLine: ResultAnswerPanel.SaidLine? {
+        guard let said = viewModel.resultEvaluation?.userAnswer,
               !said.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
-        return said
+        switch verdict {
+        // #250: an option key reads as the card's "C — text", like the answer.
+        case .incorrect, .neutral: return .missed(mcqLabelled(said))
+        case .correct:
+            if viewModel.resultIsSelfAccepted { return .accepted(mcqLabelled(said)) }
+            return heardDiffers(said) ? .heard(mcqLabelled(said)) : nil
+        case .skipped: return nil
+        }
+    }
+
+    /// Whether the player's answer reads differently from the answer on the card:
+    /// case, accents and surrounding spaces don't count, and on MCQ a key and
+    /// its option text are the same answer.
+    private func heardDiffers(_ said: String) -> Bool {
+        if let question = resultQuestionModel, let saidKey = question.optionKey(matching: said) {
+            return saidKey != question.optionKey(matching: canonicalAnswer)
+        }
+        return Self.comparable(said) != Self.comparable(canonicalAnswer)
+    }
+
+    private static func comparable(_ text: String) -> String {
+        text.trimmingCharacters(in: .whitespacesAndNewlines)
+            .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
     }
 
     private var questionStem: String? {
@@ -266,7 +357,7 @@ struct ResultView: View {
     /// source line is gated on the URL only, never on correctness (issue #127
     /// root cause 1: the old `if isCorrect` gate dies).
     private var sourceDomain: String? {
-        HangsSourceLink.domain(
+        return HangsSourceLink.domain(
             from: viewModel.resultQuestion?.sourceUrl ?? viewModel.currentQuestion?.sourceUrl
         )
     }
@@ -276,7 +367,11 @@ struct ResultView: View {
     /// the answer on screen.
     private var reviewBadge: String? {
         guard debugSurfaces else { return nil }
-        return (viewModel.resultQuestion ?? viewModel.currentQuestion)?.reviewBadge
+        let badge = (viewModel.resultQuestion ?? viewModel.currentQuestion)?.reviewBadge
+        // #250 (founder 2026-11-26): a vouched question's silent green dot
+        // read as an unexplained element; the result shows only a badge that
+        // asks for a check. The question screen keeps the dot.
+        return badge == "approved" ? nil : badge
     }
 
     /// The gate's objection, one line. Only ever sent by the backend for the
@@ -291,13 +386,13 @@ struct ResultView: View {
     // MARK: - Footer state
 
     /// #113 S6a: "active" = not paused && still ticking (no Settings toggle).
+    /// #240.9: also while the verdict is spoken (the countdown waits for it).
     private var autoAdvanceActive: Bool {
-        !viewModel.isPaused && viewModel.autoAdvanceCountdown > 0
+        !viewModel.isPaused && (viewModel.autoAdvanceCountdown > 0 || viewModel.isAwaitingSpokenVerdict)
     }
 
     private func pauseAutoAdvanceIfActive() {
-        guard !viewModel.isPaused,
-              viewModel.autoAdvanceCountdown > 0 else { return }
+        guard autoAdvanceActive else { return }
         viewModel.pauseQuiz()
     }
 

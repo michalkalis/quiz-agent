@@ -41,5 +41,9 @@ for (const lang of ['en', 'sk', 'cs']) {
 	for (const f of readdirSync(path.join(shots, lang))) copyFileSync(path.join(shots, lang, f), path.join(app, 'public/store', lang, f));
 }
 copyFileSync(path.join(site, 'app-store-badge.svg'), path.join(app, 'public/store/app-store-badge.svg'));
+// House drawings (#254, 254.9): the web-step scenes, each tuned for its coloured card (-card.svg).
+const drawings = path.resolve(app, '../../docs/design/illustrations/web-steps');
+mkdirSync(path.join(app, 'public/illustrations'), {recursive: true});
+for (const f of readdirSync(drawings).filter((f) => f.endsWith('-card.svg'))) copyFileSync(path.join(drawings, f), path.join(app, 'public/illustrations', f));
 
 console.log('social-studio: brand assets synced');

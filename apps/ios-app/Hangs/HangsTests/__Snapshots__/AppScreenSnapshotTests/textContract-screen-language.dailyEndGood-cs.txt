@@ -1,25 +1,52 @@
 # texts
-HOTOVO
-konečné skóre
+Denní výzva · hotovo
 4
 z 5
+Za odměnu máš dnes 10 otázek navíc.
 Lepšie skóre ako 2 z 3 hráčov.
-tohle věděl málokdo
-Libanon
-Ktorá krajina má na vlajke cédrový strom?
-Vedel to len 1 z 3.
-Sdílej
-Úvod
-Sdílej
+Odehrané dny: 1
+Otázky
+Ktoré mesto je hlavným mestom Kanady?
+Ottawa
+Koľko strún má klasické husle?
+Štyri
+Ktorá rieka preteká Budapešťou?
+Dunaj
+Ktorá planéta je najbližšie k Slnku?
+Merkúr
+Z ktorej krajiny pochádza pizza?
+Taliansko
+tvoje parta tento týden
+1.
+Peter
+240
+2.
+Jana (ty)
+185
+3.
+Mama
+90
+Správná odpověď, kterou vědělo málo lidí, má víc bodů, až 100.
+Další kvíz
 Úvod
 # identifiers
 daily.end
 daily.close
-daily.tiles
+daily.share
 daily.score
+daily.tiles
+daily.bonusLeft
 daily.comparison
-daily.bestHit
-daily.share
-daily.home
-daily.share
+daily.daysPlayed
+daily.questions
+recap.row.1
+recap.row.2
+recap.row.3
+recap.row.4
+recap.row.5
+daily.crew
+daily.crew.member
+daily.crew.you
+daily.crew.member
+daily.nextQuiz
 daily.home

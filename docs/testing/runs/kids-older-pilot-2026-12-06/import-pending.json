@@ -1,0 +1,1126 @@
+[
+ {
+  "id": "897c8ffb-6162-5001-b03e-93c60bac350e",
+  "question": "Kto v skutočnosti vydáva plačlivé zvuky ghasta?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Skladateľ hudby k Minecraftu nahral svoju mačku. Takto mrnčala, keď ju zobudil zo spánku.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Ghast",
+  "source_excerpt": "C418 revealed in an AMA on Reddit that ghast sounds are taken from his pet cat, who makes them when disturbed while sleeping.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Sova",
+   "b": "Pes",
+   "c": "Mačka",
+   "d": "Koza"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "8bd8f5ee-f3a3-5670-b7b3-b4037b620f02",
+  "question": "Žije axolotl aj naozaj, mimo Minecraftu?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Axolotl je skutočný mlok. Pôvodne žije v jazerách a mokradiach v Mexiku.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Axolotl",
+  "source_excerpt": "Axolotls originally inhabited a system of interconnected wetlands and lakes in the highlands of Mexico.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-05",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "283219cb-e663-5677-a1eb-6d6770c07405",
+  "question": "Môže sa v Minecrafte z hodeného vajca vyliahnuť kuriatko?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Vyjde to asi pri každom ôsmom vajci. Občas z jedného vajca vyskočia dokonca štyri kuriatka naraz.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Egg",
+  "source_excerpt": "an egg has a 1/8 (12.5%) chance of spawning a chick. If this occurs, there is a 1/32 (3.125%) chance of spawning three additional chicks",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-06",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "bbcbef72-269c-518d-95eb-f7ce17127615",
+  "question": "Koľko kociek hliny sa zmestí na jedno políčko v inventári?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Väčšina kociek a vecí sa ukladá na seba po 64. Niektoré veci, napríklad meč, sa neukladajú vôbec.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Item",
+  "source_excerpt": "Items, both in a GUI and dropped, can either stack up to 64 or 16, or not stack at all: Most items can stack to 64. This includes all full blocks",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-07",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Šesťdesiatštyri",
+  "alternative_answers": [
+   "64",
+   "šesťdesiat štyri",
+   "šesťdesiatštyri kociek"
+  ]
+ },
+ {
+  "id": "aa2c4144-d9c0-5961-b987-1305e3db1e74",
+  "question": "Čo musíš držať v ruke, aby osedlané prasa išlo, kam chceš?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Prasa sa stále ťahá za mrkvou, ktorá mu visí pred nosom. Tak ho môžeš riadiť skoro ako koňa.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Carrot_on_a_Stick",
+  "source_excerpt": "A carrot on a stick is a tool that can be used to control saddled pigs. ... The pig then moves in the direction of the carrot.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Mrkvu na udici",
+  "alternative_answers": [
+   "Mrkva na udici",
+   "Mrkvu na palici",
+   "Mrkva na palici",
+   "Udicu s mrkvou",
+   "Udica s mrkvou",
+   "Mrkvu",
+   "Mrkva"
+  ]
+ },
+ {
+  "id": "39945aa8-b76f-56a4-98e6-f5d34f2d56b4",
+  "question": "Ktorého zvieraťa sa boja creepery a utekajú pred ním?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Creepery utekajú pred mačkami aj ocelotmi. Mačka pri dome je preto dobrý strážca.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Creeper",
+  "source_excerpt": "Creepers flee from ocelots and cats within a 6-block radius",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-09",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Mačky",
+  "alternative_answers": [
+   "Mačka",
+   "Mačiek",
+   "Ocelot",
+   "Ocelota",
+   "Ocelotov"
+  ]
+ },
+ {
+  "id": "c4c669dd-ba34-5720-b151-a25fba9c2bc3",
+  "question": "Čo musíš položiť na dve kocky snehu, aby ožil snehuliak?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Tekvica mu slúži ako hlava. Snehuliak potom chodí okolo a za sebou necháva cestičku zo snehu.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Snow_Golem",
+  "source_excerpt": "Snow golems are created by stacking two snow blocks vertically, and then placing a carved pumpkin or jack o'lantern on top of the stack.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Tekvicu",
+  "alternative_answers": [
+   "Tekvica",
+   "Vyrezanú tekvicu",
+   "Vyrezaná tekvica",
+   "Tekvicový lampáš"
+  ]
+ },
+ {
+  "id": "581dc565-4fb6-5cf5-9eca-3d5cb5191fe7",
+  "question": "Čo Endermanovi ubližuje, hoci väčšine tvorov v hre vôbec nevadí?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Voda ani dážď mu nerobia dobre. Keď prší, Enderman sa stále premiestňuje, kým nenájde suché miesto.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Enderman",
+  "source_excerpt": "Endermen can be damaged by rain, water, splash water bottles ... In rain, endermen continuously teleport until they find a dry spot",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-11",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Vode",
+  "alternative_answers": [
+   "Voda",
+   "Dažďu",
+   "Dážď"
+  ]
+ },
+ {
+  "id": "a30af6c0-4b72-5e8d-9960-9024bdcc4545",
+  "question": "Koľko minút skutočného času trvá v Minecrafte jeden celý deň aj s nocou?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Čas v hre beží 72-krát rýchlejšie ako naozaj. Kým sa doma naobeduješ, v Minecrafte prejde celý deň.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Daylight_cycle",
+  "source_excerpt": "The daylight cycle is a 20-minute-long cycle in a world between two main light settings: day and night.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "mc-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "mc-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Dvadsať",
+  "alternative_answers": [
+   "20",
+   "20 minút",
+   "dvadsať minút"
+  ]
+ },
+ {
+  "id": "35f000c7-481b-58e4-b5e7-8675fbc26bd4",
+  "question": "Z akej rastliny robí LEGO niektoré stromčeky a kríky?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Z cukrovej trstiny sa dá vyrobiť plast. LEGO z neho robí listy, kríky a stromy, takže rastliny sú naozaj z rastlín.",
+  "source": "generated",
+  "source_url": "https://web.archive.org/web/20181227111335/https://www.lego.com/en-us/aboutus/news-room/2018/march/pfp",
+  "source_excerpt": "LEGO® botanical elements such as leaves, bushes and trees will be made from plant-based plastic sourced from sugarcane",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-03",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Zo zemiakov",
+   "b": "Z cukrovej trstiny",
+   "c": "Z bavlny",
+   "d": "Z bambusu"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "904edcce-e259-5d51-8c4b-bf07f573a0a4",
+  "question": "Z čoho boli úplne prvé hračky LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Prvé hračky LEGO boli drevené, napríklad kačička na kolieskach, ktorú ťaháš za sebou. Plastové kocky prišli až neskôr.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Ole_Kirk_Christiansen",
+  "source_excerpt": "By 1935, the toy range included a variety of animals, including a pull-along wooden duck",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Z plastu",
+   "b": "Z látky",
+   "c": "Z papiera",
+   "d": "Z dreva"
+  },
+  "correct_answer": "d",
+  "alternative_answers": []
+ },
+ {
+  "id": "8bbb7e93-eb9e-5df9-a584-89604fdb132e",
+  "question": "Dá sa šesť kociek LEGO s ôsmimi výstupkami spojiť viac ako miliónom spôsobov?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Matematik to vypočítal a vyšlo mu viac ako deväťsto miliónov spôsobov. A to je len zo šiestich kociek!",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "Six bricks of 2 × 4 studs ... can be combined in 915,103,765 ways.",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-05",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "e8a978c2-eaf3-51d9-a8d6-6a7d449a1fa5",
+  "question": "Dá sa malá kocka LEGO nacvaknúť na veľkú kocku Duplo?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Kocky Duplo sú na každú stranu dvakrát väčšie. Vymysleli ich však tak, aby do seba s malými kockami pasovali.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Duplo",
+  "source_excerpt": "twice the size of traditional Lego bricks in each of their three dimensions ... Despite their size, they are still compatible with traditional Lego bricks",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-06",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "5622683b-adc0-5bd7-901d-114c0883f64e",
+  "question": "Ako sa volá zábavný park plný stavieb z kociek LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Prvý Legoland otvorili v dánskom Billunde, kde LEGO vzniklo. Dnes je takých parkov na svete viac než desať.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Legoland",
+  "source_excerpt": "founded = 7 June 1968 (Legoland Billund) ... num_locations = 12 (plus 3 planned)",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-09",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Legoland",
+  "alternative_answers": [
+   "Lego land",
+   "Lególend",
+   "Legolend",
+   "Lego park"
+  ]
+ },
+ {
+  "id": "5aa674ae-5572-5a10-a134-3d2920e04e4a",
+  "question": "Akú farbu tváre a rúk mávajú klasické postavičky LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Žltá nepatrí nikomu konkrétnemu. Každé dieťa si tak môže samo vymyslieť, kto je postavička zač.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "without any gender or racial components, believing that these factors would be \"determined by the child's imagination and play\" ... the yellow used until this point",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Žltú",
+  "alternative_answers": [
+   "Žltá",
+   "Žlté"
+  ]
+ },
+ {
+  "id": "4c8cc2e1-4316-5cc7-b4ac-9cea233116e1",
+  "question": "Pán, ktorý založil LEGO, najprv vyrábal veci z dreva. Aké mal remeslo?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Bol to stolár z Billundu a robil drevené veci do domácnosti. Keď sa mu s nimi prestalo dariť, začal vyrábať hračky.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/The_Lego_Group",
+  "source_excerpt": "a carpenter whose primary business of producing household goods had suffered due to the Great Depression. Initially producing wooden toys",
+  "tags": [
+   "family",
+   "pilot-236-kids79-2026-12-06",
+   "lego-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids79",
+   "extra": {
+    "pilot_id": "lego-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Stolár",
+  "alternative_answers": [
+   "Stolárom",
+   "Stolárstvo",
+   "Tesár",
+   "Tesárom",
+   "Tesárstvo",
+   "Truhlár",
+   "Drevár"
+  ]
+ },
+ {
+  "id": "f8d272fb-32bf-5ee6-9ccb-ae5284127c23",
+  "question": "Aké zviera je v erbe fakulty Slizolin?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Slizolinčania majú v erbe hada a ich farby sú zelená a strieborná. Had má pôsobiť prefíkane a odhodlane.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Slizolin",
+  "source_excerpt": "V erbe sa nachádza had.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Had",
+  "alternative_answers": [
+   "Hada",
+   "Hady",
+   "Hadík"
+  ]
+ },
+ {
+  "id": "f22575fa-0180-5dea-b9a8-299801aa33f4",
+  "question": "Aké zviera je v erbe fakulty Bifľomor?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Jazvec je pokojný, ale húževnatý a svoju noru si ubráni. Farby Bifľomoru sú žltá a čierna.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Bifľomor",
+  "source_excerpt": "V erbe sa nachádza jazvec. Propagačné farby fakulty sú žltá a čierna.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Jazvec",
+  "alternative_answers": [
+   "Jazveca",
+   "Jazvece"
+  ]
+ },
+ {
+  "id": "d1f87d44-6d5c-5ad6-a5c4-6f816fe85cfb",
+  "question": "Koľko hráčov má jeden metlobalový tím vo vzduchu?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Traja triafači, dvaja odrážači, jeden strážca a jeden stíhač. Spolu sedem čarodejníkov na metlách.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Metlobal",
+  "source_excerpt": "Jedno družstvo má sedem hráčov: 3 triafačov, 2 odrážačov, 1 strážcu a 1 stíhača.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Sedem",
+  "alternative_answers": [
+   "7"
+  ]
+ },
+ {
+  "id": "0eaa4cdf-8179-5b89-aec4-287b4b3fe973",
+  "question": "Koho v knihách o Harrym volajú mukel?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Mukel nemá čarodejnícky pôvod ani čarovné schopnosti. Takí sú Harryho teta a strýko, ale aj väčšina ľudí na svete.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Mukel_(Harry_Potter)",
+  "source_excerpt": "pomenovanie človeka, ktorý nemá čarodejnícky pôvod a nemá vrodené čarodejné schopnosti",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-06",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Čarodejníka",
+   "b": "Človeka, ktorý nevie čarovať"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "2ea4063d-09e3-5234-b011-91b9237a8b00",
+  "question": "Kde dostala spisovateľka J. K. Rowlingová nápad na Harryho Pottera?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Vlak z Manchestru do Londýna meškal štyri hodiny. Počas dlhého čakania ju napadol chlapec, ktorý ide do školy čarodejníkov.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/J._K._Rowling",
+  "source_excerpt": "she was on a train delayed by four hours from Manchester to London",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-07",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Vo vlaku",
+   "b": "V lietadle",
+   "c": "Na pláži",
+   "d": "V kine"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "ffe8b2c1-5860-5f51-afad-17eb1bd7b274",
+  "question": "Aké zviera si Harry odnesie spolu s prútikom, keď nakupuje veci do školy?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "V čarodejníckom svete nosia listy a balíky sovy. Vlastná sova je pre žiaka poštár aj kamarát.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone",
+  "source_excerpt": "He buys a wand, an owl named Hedwig, and other school supplies.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Sova",
+  "alternative_answers": [
+   "Sovu",
+   "Snežná sova",
+   "Snežnú sovu",
+   "Sovička",
+   "Hedvigu",
+   "Hedviga"
+  ]
+ },
+ {
+  "id": "bc5fee6d-001a-555b-8782-f33374f732fb",
+  "question": "Aký čarovný plášť dostane Harry v prvej knihe na Vianoce?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Kto si ho prehodí cez seba, toho nikto nevidí. Harry ho dostal ako darček, na ktorom nebolo meno darcu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone",
+  "source_excerpt": "On Christmas, Harry receives an anonymous gift—his father's invisibility cloak.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-11",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Neviditeľný plášť",
+  "alternative_answers": [
+   "Plášť neviditeľnosti",
+   "Neviditeľný"
+  ]
+ },
+ {
+  "id": "5a8fa279-0bd4-509b-b450-3a7840ef5a09",
+  "question": "Koľko vydavateľov odmietlo prvú knihu o Harrym, kým ju niekto vydal?",
+  "topic": "Harry Potter",
+  "category": "family-harry-potter",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Rukopis dostalo dvanásť vydavateľstiev a všetky povedali nie. Dnes patrí Harry medzi najčítanejšie knihy na svete.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/J._K._Rowling",
+  "source_excerpt": "Her manuscript was submitted to twelve publishers, all of which rejected it.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "hp-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "hp-12",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Dvaja",
+   "b": "Piati",
+   "c": "Dvanásti"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "6c52bccf-d8bc-5aa8-ac7b-3eb7fe7fe36d",
+  "question": "Ako sa volá abeceda, v ktorej má každé písmeno svoje bodky a čiarky?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Vymyslel ju Samuel Morse. Bodky a čiarky sa dajú pípať, ťukať aj blikať baterkou, takže správa prejde aj bez hlasu.",
+  "source": "generated",
+  "source_url": "https://sk.wikipedia.org/wiki/Morseova_abeceda",
+  "source_excerpt": "Autorom abecedy je Samuel Finley Breese Morse.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Morseova abeceda",
+  "alternative_answers": [
+   "Morzeovka",
+   "Morseovka",
+   "Morseho abeceda",
+   "Morse"
+  ]
+ },
+ {
+  "id": "77238b9d-5a47-5cb0-b320-2c9fc6dafb55",
+  "question": "Napíšeš správu jedlou sódou rozmiešanou vo vode a necháš uschnúť. Čím papier natrieš, aby sa správa objavila?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Hroznová šťava je trochu kyslá a sóda zásaditá. Keď sa stretnú, šťava na písmenách zmení farbu a tajná správa vystúpi.",
+  "source": "generated",
+  "source_url": "https://kids.nationalgeographic.com/explorer-academy/article/invisible-ink",
+  "source_excerpt": "To reveal the message, use a sponge or brush to paint the paper with grape juice. The slight acidity of the juice reacts with the baking soda to reveal your message.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Hroznovou šťavou",
+   "b": "Čistou vodou",
+   "c": "Mliekom",
+   "d": "Olejom"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "fa9f5d47-a30e-5a86-b23c-6bbfe86ea771",
+  "question": "Leonardo da Vinci písal poznámky sprava doľava, obrátene. Čo ti pomôže ich ľahko prečítať?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Leonardo písal ľavou rukou, a tak mu písanie sprava doľava zrejme šlo ľahšie. V zrkadle sa jeho písmo otočí späť. Skús napísať svoje meno zrkadlovo.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+  "source_excerpt": "Most of Leonardo's writings are in mirror-image cursive. Since Leonardo wrote with his left hand, it was probably easier for him to write from right to left.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zrkadlo",
+  "alternative_answers": [
+   "Zrkadlom",
+   "Zrkadielko"
+  ]
+ },
+ {
+  "id": "02dcd831-4a0a-56d2-8d5c-e3882d89e579",
+  "question": "Starí Gréci napísali správu na pásik omotaný okolo palice. Čo potrebuje ten, kto ju chce prečítať?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Odmotaný pásik je len zmes písmen. Až na palici rovnakej hrúbky sa písmená zoradia do správy. Skús to s pásikom papiera a ceruzkou.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Scytale",
+  "source_excerpt": "The recipient uses a rod of the same diameter on which the parchment is wrapped to read the message.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Rovnako hrubú palicu",
+  "alternative_answers": [
+   "Palicu",
+   "Paličku",
+   "Rovnakú palicu",
+   "Valec"
+  ]
+ },
+ {
+  "id": "a97483b8-a238-50d4-b9f9-8cc82cc7a143",
+  "question": "Mohol slávny šifrovací stroj Enigma zašifrovať to isté písmeno zakaždým inak?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Pri každom stlačení klávesu sa v Enigme pootočili kolieska a zmenili spojenia. Preto bola taká ťažká na rozlúštenie.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Enigma_machine",
+  "source_excerpt": "The rotor mechanism changes the electrical connections between the keys and the lights with each keypress.",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-10",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "ce7aba2c-2abb-5594-bcee-e216b5ab71ef",
+  "question": "Čo pôvodne znamenajú písmená SOS v tiesňovom volaní?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "SOS je jednoducho tri bodky, tri čiarky, tri bodky, ktoré sa ľahko vysielajú. Vety ako Zachráňte naše duše ľudia vymysleli až neskôr.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/SOS",
+  "source_excerpt": "was merely a distinctive Morse code sequence and was initially not an abbreviation",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-11",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Zachráňte naše duše",
+   "b": "Zachráňte našu loď",
+   "c": "Nič, je to len signál"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "c20a46e1-5b19-5d40-b1a4-c28e1cd7a5e3",
+  "question": "Rozlúšti šifru: každé písmeno posuň v anglickej abecede o jedno späť. Aké slovo je P, L, P?",
+  "topic": "Špióni a šifry",
+  "category": "family-spies-and-codes",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "P o jedno späť je O a L o jedno späť je K. Tak funguje Caesarova šifra, len s posunom o jedno.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Caesar_cipher",
+  "source_excerpt": "each letter in the plaintext is replaced by a letter some fixed number of positions along the alphabet",
+  "tags": [
+   "family",
+   "pilot-236-kids1012-2026-12-06",
+   "spy-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "pilot-236-kids1012",
+   "extra": {
+    "pilot_id": "spy-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Oko",
+  "alternative_answers": [
+   "OKO"
+  ]
+ }
+]

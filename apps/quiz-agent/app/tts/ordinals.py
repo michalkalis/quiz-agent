@@ -1,4 +1,4 @@
-"""Spell Slovak / Czech ordinals ("19. storočí", "1. mája") for TTS (#200).
+"""Spell Slovak / Czech / Ukrainian ordinals ("19. storočí", "1. mája") for TTS (#200).
 
 A digit followed by a period and a lowercase word is an ordinal in sk/cs. The
 cardinal pass in ``number_normalization`` used to read it as a cardinal and keep
@@ -18,6 +18,13 @@ built here, declined in the case the following word asks for:
 - anything else falls back to the masculine nominative — a real ordinal word,
   never "number-period". Above 100, the cardinal without the period.
 
+Ukrainian (#231) writes dates and centuries without the period ("8 листопада",
+"19 століття"), so a number before a genitive month or a century noun is the
+ordinal there ("восьмого листопада", "дев'ятнадцятого століття"); "N." works
+as in sk/cs. Tens stay cardinal in compounds ("двадцять перший"). The
+Ukrainian-only passes (years, suffixes "1-го", Roman centuries) live in
+``ordinals_uk``.
+
 Deterministic text transform only; the displayed text keeps its digits.
 """
 
@@ -29,6 +36,9 @@ import re
 M_NOM, F_NOM, N_NOM = "m_nom", "f_nom", "n_nom"
 GEN, DAT, LOC, INS = "gen", "dat", "loc", "ins"
 F_OBL, F_ACC, F_INS, PL_GEN = "f_obl", "f_acc", "f_ins", "pl_gen"
+# uk only: its fem dat/loc ("п'ятій") differs from the genitive ("п'ятої"), and
+# suffixes name plural forms ("1990-ті", "1990-ми").
+F_LOC, PL_NOM, PL_INS = "f_loc", "pl_nom", "pl_ins"
 
 # fmt: off
 # Ordinal stems for 1–10, the teens, the tens and 100 (+ whether the stem ends
@@ -65,7 +75,28 @@ _CS_HARD = {M_NOM: "ý", F_NOM: "á", N_NOM: "é", GEN: "ého", DAT: "ému", LOC
 _CS_SOFT = {M_NOM: "í", F_NOM: "í", N_NOM: "í", GEN: "ího", DAT: "ímu", LOC: "ím",
             INS: "ím", F_OBL: "í", F_ACC: "í", F_INS: "í", PL_GEN: "ích"}
 
+_UK_STEMS = {
+    1: "перш", 2: "друг", 4: "четверт", 5: "п'ят", 6: "шост", 7: "сьом",
+    8: "восьм", 9: "дев'ят", 10: "десят", 11: "одинадцят", 12: "дванадцят",
+    13: "тринадцят", 14: "чотирнадцят", 15: "п'ятнадцят", 16: "шістнадцят",
+    17: "сімнадцят", 18: "вісімнадцят", 19: "дев'ятнадцят", 20: "двадцят",
+    30: "тридцят", 40: "сороков", 50: "п'ятдесят", 60: "шістдесят",
+    70: "сімдесят", 80: "вісімдесят", 90: "дев'яност", 100: "сот",
+}
+_UK_HARD = {M_NOM: "ий", F_NOM: "а", N_NOM: "е", GEN: "ого", DAT: "ому", LOC: "ому",
+            INS: "им", F_OBL: "ої", F_ACC: "у", F_INS: "ою", PL_GEN: "их",
+            F_LOC: "ій", PL_NOM: "і", PL_INS: "ими"}
+_UK_TRETII = {M_NOM: "третій", F_NOM: "третя", N_NOM: "третє", GEN: "третього",
+              DAT: "третьому", LOC: "третьому", INS: "третім", F_OBL: "третьої",
+              F_ACC: "третю", F_INS: "третьою", PL_GEN: "третіх",
+              F_LOC: "третій", PL_NOM: "треті", PL_INS: "третіми"}
+# Tens stay cardinal before the ordinal unit: "двадцять перший".
+_UK_TENS = {20: "двадцять", 30: "тридцять", 40: "сорок", 50: "п'ятдесят",
+            60: "шістдесят", 70: "сімдесят", 80: "вісімдесят", 90: "дев'яносто"}
+
 _MONTHS_GENITIVE = {
+    "uk": "січня лютого березня квітня травня червня липня серпня вересня "
+          "жовтня листопада грудня".split(),
     "sk": "januára februára marca apríla mája júna júla augusta septembra "
           "októbra novembra decembra".split(),
     "cs": "ledna února března dubna května června července srpna září října "
@@ -83,6 +114,16 @@ _KNOWN_NOUNS = {
         **dict.fromkeys(["storočiu", "tisícročiu"], DAT),
         **dict.fromkeys(["storočí", "tisícročí"], LOC),
         **dict.fromkeys(["storočím", "tisícročím"], INS),
+    },
+    "uk": {
+        **dict.fromkeys(_MONTHS_GENITIVE["uk"], GEN),
+        **dict.fromkeys(
+            "січень лютий березень квітень травень червень липень серпень "
+            "вересень жовтень листопад грудень".split(), M_NOM),
+        **dict.fromkeys(["століття", "тисячоліття"], GEN),
+        **dict.fromkeys(["столітті", "тисячолітті"], LOC),
+        **dict.fromkeys(["століттю", "тисячоліттю"], DAT),
+        **dict.fromkeys(["століттям", "тисячоліттям"], INS),
     },
     "cs": {
         **dict.fromkeys(_MONTHS_GENITIVE["cs"], GEN),
@@ -110,14 +151,16 @@ _ADJECTIVE_ENDINGS = {
     "sk": [("ieho", GEN), ("iemu", DAT), ("ého", GEN), ("eho", GEN), ("ému", DAT),
            ("emu", DAT), ("ých", PL_GEN), ("ej", F_OBL), ("ou", F_INS),
            ("ým", INS), ("á", F_NOM), ("é", N_NOM), ("ú", F_ACC), ("ý", M_NOM)],
+    "uk": [("ого", GEN), ("ому", DAT), ("ої", F_OBL), ("ою", F_INS), ("их", PL_GEN),
+           ("им", INS), ("а", F_NOM), ("е", N_NOM), ("ий", M_NOM)],
     "cs": [("ího", GEN), ("ímu", DAT), ("ého", GEN), ("ému", DAT), ("ých", PL_GEN),
            ("ém", LOC), ("ým", INS), ("ou", F_INS), ("á", F_NOM), ("é", N_NOM),
            ("ý", M_NOM)],
 }
 # Neuter nouns in the nominative ("3. miesto", "10. výročie", cs "1. kolo").
-_NEUTER_ENDINGS = {"sk": ("ie", "o"), "cs": ("o",)}
+_NEUTER_ENDINGS = {"sk": ("ie", "o"), "cs": ("o",), "uk": ("о",)}
 # Words that join ordinals: "1. a 2. svetová vojna" — look past them.
-_JOINERS = frozenset("a alebo aj i až či nebo".split())
+_JOINERS = frozenset("a alebo aj i až či nebo і й та або чи".split())
 # fmt: on
 
 # "19." followed by whitespace and a word (group 2: its first letter; a
@@ -142,8 +185,20 @@ def _cs_word(n: int, case: str) -> str:
     return _CS_HARD_STEMS[n] + _CS_HARD[case]
 
 
+def _uk_word(n: int, case: str) -> str:
+    if n == 3:
+        return _UK_TRETII[case]
+    return _UK_STEMS[n] + _UK_HARD[case]
+
+
 def ordinal_words(n: int, language: str, case: str) -> str | None:
     """1–100 as a declined ordinal ("dvadsiateho prvého"); None outside it."""
+    if language == "uk":
+        if 1 <= n <= 20 or (n % 10 == 0 and 20 < n <= 100):
+            return _uk_word(n, case)
+        if 20 < n < 100:
+            return f"{_UK_TENS[n - n % 10]} {_uk_word(n % 10, case)}"
+        return None
     word = _sk_word if language == "sk" else _cs_word
     if 1 <= n <= 20 or (n % 10 == 0 and 20 < n <= 100):
         return word(n, case)
@@ -174,8 +229,8 @@ def _case_for(language: str, following: list[str], preceding: str | None) -> str
 
 
 def spell_ordinals(text: str, language: str) -> str:
-    """Replace "N." ordinals in sk/cs ``text`` with declined words."""
-    if language not in ("sk", "cs"):
+    """Replace "N." ordinals in sk/cs/uk ``text`` with declined words."""
+    if language not in ("sk", "cs", "uk"):
         return text
 
     def replace(match: re.Match) -> str:
@@ -198,4 +253,9 @@ def spell_ordinals(text: str, language: str) -> str:
         tail = " " if rest[:1].isdigit() else ""
         return f"{ordinal_words(day, language, GEN)} {month_word}{tail}"
 
-    return _ORDINAL_RE.sub(replace, _NUMERIC_DATE_RE.sub(replace_date, text))
+    text = _NUMERIC_DATE_RE.sub(replace_date, text)
+    if language == "uk":
+        from .ordinals_uk import spell_uk_ordinals  # it builds on this module
+
+        text = spell_uk_ordinals(text)
+    return _ORDINAL_RE.sub(replace, text)

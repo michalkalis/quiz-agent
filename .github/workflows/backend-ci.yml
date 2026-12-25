@@ -83,7 +83,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
 
       - name: Install uv
         uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
@@ -108,6 +108,10 @@ jobs:
           DATABASE_URL: postgresql://quiz:quiz@localhost:5432/quiz_pack_test
         run: alembic upgrade head
 
+      # #263: tests/test_tts_boost_volume.py runs real pydub, which shells out to ffmpeg.
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+
       - name: Run backend tests
         env:
           # Tests mock OpenAI; the placeholder covers runs without repo secrets
@@ -118,6 +122,12 @@ jobs:
         run: |
           cd apps/quiz-agent
           pytest tests/ -v --cov=app --cov-report=xml --cov-report=term
+
+      # #235 task 235.6: packages/shared is imported by both apps (DB engine,
+      # user-text guards, query helpers) but its own tests never ran in CI.
+      - name: Run shared package tests
+        working-directory: packages/shared
+        run: pytest tests/ -v
 
       - name: Upload coverage reports
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
@@ -140,7 +150,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
 
       - name: Install uv
         uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
@@ -203,7 +213,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
 
       - name: Install uv
         uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
@@ -265,7 +275,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
 
       - name: Install uv
         uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0

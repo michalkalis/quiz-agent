@@ -14,6 +14,8 @@ from .routes import (
     daily_challenge,
     dictation,
     entitlements,
+    extra_categories,
+    family,
     feedback,
     hooks,
     me_recaps,
@@ -21,11 +23,14 @@ from .routes import (
     misc,
     provider_balances,
     public_questions,
+    accept_answer,
+    question_reports,
     question_stock,
     quiz,
     room_play,
     rooms,
     sessions,
+    shared_quiz,
     tts,
     voice,
     voice_experiment,
@@ -45,6 +50,8 @@ router.include_router(tts.router)
 router.include_router(misc.router)
 router.include_router(entitlements.router)
 router.include_router(feedback.router)
+router.include_router(accept_answer.router)
+router.include_router(question_reports.router)
 router.include_router(hooks.router)
 router.include_router(analytics.router)
 router.include_router(provider_balances.router)
@@ -56,6 +63,9 @@ router.include_router(voice_experiment.router)
 router.include_router(daily_challenge.router)
 router.include_router(rooms.router)
 router.include_router(room_play.router)
+router.include_router(shared_quiz.router)
+router.include_router(family.router)
+router.include_router(extra_categories.router)
 router.include_router(me_recaps.router)
 router.include_router(me_stats.router)
 router.include_router(pack_watch.router)  # #207: pack worker's minute ping

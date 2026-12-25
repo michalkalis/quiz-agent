@@ -63,7 +63,7 @@ def caption_html(text: str) -> str:
     return "".join(f'<em>{p}</em>' if i % 2 else p for i, p in enumerate(parts))
 
 
-def page(v: dict, caption: str, shot: Path, photo: Path | None = None) -> str:
+def page(v: dict, caption: str, shot: Path, photo: Path | None = None, width: int = 1060) -> str:
     if photo:  # photo fills the upper part and fades into the background; caption turns white on it
         v = {**v, "ink": "#FFFFFF", "accent": "#8C9BFF"}
         extra = f"""
@@ -82,7 +82,7 @@ html, body {{ margin: 0; width: {W}px; height: {H}px; overflow: hidden; backgrou
   font: 800 {v["size"]}px/1.08 "Rethink Sans", sans-serif; letter-spacing: {"0.5px" if v["upper"] else "-1px"};
   text-transform: {"uppercase" if v["upper"] else "none"}; text-wrap: balance; }}
 .cap em {{ font-style: normal; color: {v["accent"]}; }}
-.shot {{ position: absolute; left: 50%; top: 700px; width: 1060px; transform: translateX(-50%);
+.shot {{ position: absolute; left: 50%; top: 700px; width: {width}px; transform: translateX(-50%);
   border-radius: 92px; box-shadow: 0 40px 120px {v["glow"]}, 0 0 0 10px rgba(255,255,255,{.0 if v["shot"] == "dark" else .55}); }}{extra}
 </style></head><body>{layer}<div class="cap">{caption_html(caption)}</div><img class="shot" src="{shot.as_uri()}"></body></html>"""
 
@@ -136,7 +136,7 @@ def main() -> None:
                 out = args.out_dir / vk / loc / f"{n:02d}-{scene}.png"
                 photo_name = cfg.get("photos", {}).get(scene) if vk == "p" else None
                 photo = args.photo_dir / photo_name if photo_name and args.photo_dir else None
-                render(page(v, cfg["captions"][loc][scene], with_island(shot, island_dir), photo), out)
+                render(page(v, cfg["captions"][loc][scene], with_island(shot, island_dir), photo, cfg.get("shot_width", {}).get(scene, 1060)), out)
                 print(out)
 
 

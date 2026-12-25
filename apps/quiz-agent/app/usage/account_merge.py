@@ -3,10 +3,9 @@
 Sibling to ``rc_service`` — the sign-in-side counterpart of the webhook-side
 subscription/credit writes. Extracted verbatim from ``app.api.routes.auth``
 (backend architecture review 2026-07-18): the ``users`` upsert, the row-locked
-identity merge (usage summing, subscription/credit folding), and its
-pre-exchange 409 check. All helpers run in the caller's session/transaction —
-the sign-in route owns the commit. Error mapping is preserved exactly as it was
-in the route layer, so the merge guards raise ``fastapi.HTTPException`` (409).
+identity merge (usage summing, subscription/credit folding). All helpers run in
+the caller's session/transaction — the sign-in route owns the commit. An anon
+linked to another account is left alone (#240), so nothing here raises.
 """
 
 from __future__ import annotations
@@ -14,13 +13,14 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from fastapi import HTTPException
-from sqlalchemy import select, text, update
+from sqlalchemy import case, delete, literal, select, text, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db.models import (
     AnonymousIdentity,
+    AskedQuestion,
     CreditLedger,
     DailyChallengePlay,
     DailyUsage,
@@ -34,46 +34,20 @@ from ..db.models import (
 from .subscription_state import SubscriptionState, merge_subscription_rows
 
 
-async def precheck_merge_conflict(
-    session: AsyncSession, anon_id: str, apple_sub: str
-) -> None:
-    """Raise the merge 409 before Apple's single-use code is exchanged (#91 item 5).
-
-    An unlocked read answering the same question as merge_anonymous_identity's
-    guard, from data available before the exchange: the anon is already upgraded
-    to some account, and this apple_sub is not it (a first-time apple_sub can
-    never match a pre-existing upgrade). The locked check downstream stays
-    authoritative — a race between this read and the transaction is still caught
-    there, at the same one-time-code cost as today."""
-    anon = (
-        await session.execute(
-            select(AnonymousIdentity).where(AnonymousIdentity.anon_id == anon_id)
-        )
-    ).scalar_one_or_none()
-    if anon is None or anon.upgraded_to_user_id is None:
-        return
-    user = (
-        await session.execute(select(User).where(User.apple_sub == apple_sub))
-    ).scalar_one_or_none()
-    if user is not None and str(user.id) == str(anon.upgraded_to_user_id):
-        return  # already folded into this same account — the idempotent path
-    raise HTTPException(
-        status_code=409,
-        detail="This anonymous identity already belongs to another account",
-    )
-
-
 async def upsert_apple_user(
     session: AsyncSession,
     *,
     apple_sub: str,
     encrypted_refresh: Optional[bytes],
+    refresh_client_id: Optional[str] = None,
 ) -> User:
     """Find the account for ``apple_sub`` or create it.
 
     Never persists email or name (GDPR data minimisation, founder 2026-10-07):
     nothing uses them, so they are deliberately not parameters. The encrypted
-    Apple refresh token is refreshed whenever Apple returns a new one."""
+    Apple refresh token is refreshed whenever Apple returns a new one, together
+    with ``refresh_client_id``, the app that obtained it (#234): the revoke at
+    account deletion must authenticate as that same client."""
     user = (
         await session.execute(select(User).where(User.apple_sub == apple_sub))
     ).scalar_one_or_none()
@@ -87,6 +61,9 @@ async def upsert_apple_user(
                 user = User(
                     apple_sub=apple_sub,
                     apple_refresh_token_encrypted=encrypted_refresh,
+                    apple_refresh_token_client_id=(
+                        refresh_client_id if encrypted_refresh is not None else None
+                    ),
                 )
                 session.add(user)
                 await session.flush()  # populate user.id for merge + token issue
@@ -97,6 +74,7 @@ async def upsert_apple_user(
             ).scalar_one()
     if encrypted_refresh is not None:
         user.apple_refresh_token_encrypted = encrypted_refresh
+        user.apple_refresh_token_client_id = refresh_client_id
     return user
 
 
@@ -106,8 +84,8 @@ async def merge_anonymous_identity(
     """Fold an anonymous identity's usage into the account, exactly once (F3).
 
     Guarded by ``anonymous_identities.upgraded_to_user_id``: already this user →
-    only ``rekey_purchases`` runs again; a different user → 409 (the anon belongs
-    elsewhere, nothing moves). The
+    only the subscription fold and ``rekey_purchases`` run again; a different
+    user → nothing at all (the anon belongs elsewhere, #240). The
     anon's ``daily_usage`` rows (keyed on ``subject_id``) are **summed** into the
     account's rows (``is_premium`` OR-ed) — sum, not max, so signing in cannot
     reset the freemium limit. The anon's own rows are **kept** (frozen — nothing
@@ -129,12 +107,15 @@ async def merge_anonymous_identity(
         return  # bearer named a subject with no identity row — nothing to merge
     if anon.upgraded_to_user_id is not None:
         if anon.upgraded_to_user_id != user_id:
-            raise HTTPException(
-                status_code=409,
-                detail="This anonymous identity already belongs to another account",
-            )
+            # A second Apple ID on a device linked to another account (#240,
+            # founder 2026-11-18): it signs in to its own clean account and
+            # nothing moves; what the device bought signed out stays the first
+            # account's.
+            return
         # Usage is already folded (once per anon), but a device that signed out
-        # returns to this same anon and can buy again before signing back in.
+        # returns to this same anon and can buy again before signing back in,
+        # a subscription included (#239).
+        await _fold_subscription(session, anon_id, user_id)
         await rekey_purchases(session, anon_id, user_id)
         return
 
@@ -163,16 +144,19 @@ async def merge_anonymous_identity(
                     usage_date=row.usage_date,
                     questions_count=row.questions_count,
                     tts_chars=row.tts_chars,
+                    voice_answers=row.voice_answers,
                     is_premium=row.is_premium,
                 )
             )
         else:
             existing.questions_count += row.questions_count  # SUM (F3, not max)
             existing.tts_chars += row.tts_chars
+            existing.voice_answers += row.voice_answers  # SUM, same as questions
             existing.is_premium = existing.is_premium or row.is_premium  # OR (F3)
 
     await _fold_subscription(session, anon_id, user_id)
     await _fold_daily_challenges(session, anon_id, user_id)
+    await fold_asked_history(session, anon_id, user_id)
 
     await session.execute(
         update(RefreshToken)
@@ -201,6 +185,37 @@ async def _fold_daily_challenges(
             DailyChallengePlay.challenge_date.not_in(account_dates),
         )
         .values(subject_id=user_id)
+    )
+
+
+async def fold_asked_history(session: AsyncSession, anon_id: str, user_id: str) -> None:
+    """#256: the anon's asked-question history moves to the account, so the
+    questions a player heard before signing in are still never repeated. A
+    question both already have keeps the newer ``asked_at``. Reads follow the
+    person across the account and its linked anon ids (``person_ids``), so a
+    device that signs out again keeps its history too."""
+    moved = select(
+        literal(user_id), AskedQuestion.question_id, AskedQuestion.asked_at
+    ).where(AskedQuestion.subject_id == anon_id)
+    stmt = pg_insert(AskedQuestion).from_select(
+        ["subject_id", "question_id", "asked_at"], moved
+    )
+    await session.execute(
+        stmt.on_conflict_do_update(
+            index_elements=["subject_id", "question_id"],
+            set_={
+                "asked_at": case(
+                    (
+                        stmt.excluded.asked_at > AskedQuestion.asked_at,
+                        stmt.excluded.asked_at,
+                    ),
+                    else_=AskedQuestion.asked_at,
+                )
+            },
+        )
+    )
+    await session.execute(
+        delete(AskedQuestion).where(AskedQuestion.subject_id == anon_id)
     )
 
 
@@ -264,8 +279,8 @@ async def rekey_purchases(session: AsyncSession, anon_id: str, user_id: str) -> 
 
     Runs on every sign-in, not once per anon: sign-out returns the device to the
     same, already linked anon, which can buy again before signing back in. Always
-    after the 409 guard, so an anon that belongs to another account never gets
-    here and its purchases never move. Idempotent: a second run finds nothing
+    after the ownership guard, so an anon that belongs to another account never
+    gets here and its purchases never move. Idempotent: a second run finds nothing
     left on the anon id. Only the signing-in device's anon moves, so a different,
     signed-out device of the same person keeps what it bought until it signs in
     itself. Also the one-off backfill (``scripts/rekey_linked_purchases.py``).

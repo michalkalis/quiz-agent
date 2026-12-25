@@ -8,6 +8,7 @@
 //
 
 import Foundation
+import UIKit
 
 struct DailyRoundEndContent: Equatable {
     let marks: [Bool?]
@@ -17,6 +18,9 @@ struct DailyRoundEndContent: Equatable {
     let comparison: String?
     let bestHit: DailyBestHit?
     let shareText: String
+    private let day: DailyChallengeDay
+    private let language: String
+    private let rank: String?
 
     init(state: DailyChallengeState?, localMarks: [Bool?], round: DailyRound) {
         let summary = state?.status == .played ? state?.summary : nil
@@ -28,13 +32,20 @@ struct DailyRoundEndContent: Equatable {
         self.total = total
         comparison = summary?.comparison
         bestHit = summary?.bestHit
-        shareText = DailyShareText.make(
-            day: round.day,
-            language: state?.language ?? round.language,
-            marks: marks,
-            score: score,
-            total: total,
-            rank: summary?.rank
-        )
+        day = round.day
+        language = state?.language ?? round.language
+        rank = summary?.rank
+        shareText = DailyShareText.make(day: day, language: language, marks: marks, score: score, total: total, rank: rank)
+    }
+
+    /// #232: the same text with an invite line; the link travels as its own
+    /// share item (#249.6).
+    var inviteText: String {
+        DailyShareText.make(day: day, language: language, marks: marks, score: score, total: total, rank: rank, invite: true)
+    }
+
+    /// #249.6: the score card for the share sheet's link header.
+    @MainActor func shareCard() -> UIImage? {
+        DailyShareCardView.image(day: day, language: language, marks: marks, score: score, total: total)
     }
 }

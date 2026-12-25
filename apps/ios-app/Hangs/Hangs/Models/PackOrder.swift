@@ -43,6 +43,70 @@ nonisolated enum PackDifficulty: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
+// MARK: - Audience (#236)
+
+/// Who a custom pack is written for (#236, 236.1). A content setting on the
+/// order ("questions for 7 to 9"), never a fact about the player: it is not
+/// stored on the account and never sent to analytics as a player property.
+/// Adults is the default, so unlike difficulty it never blocks the order.
+nonisolated enum PackAudience: String, CaseIterable, Identifiable, Sendable {
+    case adults
+    case kids4to6 = "kids_4_6"
+    case kids7to9 = "kids_7_9"
+    case kids10to12 = "kids_10_12"
+
+    var id: String { rawValue }
+
+    var isChild: Bool { self != .adults }
+
+    /// Value for the `audience` request field; nil for adults, which the
+    /// server reads exactly like a build before the choice, so an adult order
+    /// stays byte-for-byte today's request.
+    var wireValue: String? {
+        isChild ? rawValue : nil
+    }
+
+    var label: LocalizedStringKey {
+        switch self {
+        case .adults: "Adults"
+        case .kids4to6: "Kids 4–6"
+        case .kids7to9: "Kids 7–9"
+        case .kids10to12: "Kids 10–12"
+        }
+    }
+}
+
+// MARK: - Topic check (#233)
+
+/// Verdict of `POST /v1/orders/topic-check`, asked before the player pays.
+/// `softened`: the questions will be toned down; `blocked`: pick another topic.
+nonisolated enum TopicVerdict: String, Sendable {
+    case ok, softened, blocked
+}
+
+nonisolated struct TopicCheckRequest: Encodable, Sendable {
+    let prompt: String
+    let language: String
+    /// #236: a child band checks the topic at the stricter child tier.
+    var audience: PackAudience = .adults
+
+    enum CodingKeys: String, CodingKey {
+        case prompt, language, audience
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(prompt, forKey: .prompt)
+        try container.encode(language, forKey: .language)
+        try container.encodeIfPresent(audience.wireValue, forKey: .audience)
+    }
+}
+
+/// `verdict` is a plain string on the wire; an unknown value reads as `.ok`.
+nonisolated struct TopicCheckResponse: Decodable, Sendable {
+    let verdict: String
+}
+
 // MARK: - Create order request
 
 /// Body of `POST /v1/orders`. `category`/`theme` are omitted from the JSON when
@@ -58,6 +122,8 @@ nonisolated struct CreateOrderRequest: Encodable, Sendable {
     /// Optional on the wire (older servers/clients omit it); the order form
     /// always sends one.
     var difficulty: PackDifficulty? = nil
+    /// #236: sent only for a child band (`PackAudience.wireValue`).
+    var audience: PackAudience = .adults
 
     enum CodingKeys: String, CodingKey {
         case transactionId = "transaction_id"
@@ -68,6 +134,7 @@ nonisolated struct CreateOrderRequest: Encodable, Sendable {
         case category
         case theme
         case difficulty
+        case audience
     }
 
     func encode(to encoder: Encoder) throws {
@@ -80,6 +147,7 @@ nonisolated struct CreateOrderRequest: Encodable, Sendable {
         try container.encodeIfPresent(category, forKey: .category)
         try container.encodeIfPresent(theme, forKey: .theme)
         try container.encodeIfPresent(difficulty?.wireValue, forKey: .difficulty)
+        try container.encodeIfPresent(audience.wireValue, forKey: .audience)
     }
 }
 
@@ -103,6 +171,8 @@ nonisolated struct PackOrderIntent: Equatable, Sendable {
     let theme: String?
     /// Buyer-chosen level (#224); nil only for callers that predate the picker.
     let difficulty: PackDifficulty?
+    /// #236: who the pack is written for.
+    let audience: PackAudience
     /// StoreKit proof authorising this order; nil = Debug admin path.
     let paymentProof: PackPaymentProof?
     /// #228.6: the pack size ordered. With a proof it is the size that proof
@@ -116,6 +186,7 @@ nonisolated struct PackOrderIntent: Equatable, Sendable {
         category: String?,
         theme: String?,
         difficulty: PackDifficulty? = nil,
+        audience: PackAudience = .adults,
         size: PackSize = .standard,
         paymentProof: PackPaymentProof? = nil,
         idempotencyKey: String = "admin-\(UUID().uuidString)"
@@ -127,6 +198,7 @@ nonisolated struct PackOrderIntent: Equatable, Sendable {
         self.category = category
         self.theme = theme
         self.difficulty = difficulty
+        self.audience = audience
         self.paymentProof = paymentProof
     }
 }
@@ -152,6 +224,13 @@ nonisolated struct OrderCreatedResponse: Decodable, Sendable {
 /// response. `status` is kept as a raw `String` and interpreted through
 /// computed helpers so an unrecognised server status never crashes the poll
 /// loop (defensive decode — issue #95 contract note).
+/// #256.3: "we checked N questions against sources and dropped M".
+nonisolated struct FactCheckSummary: Equatable, Sendable {
+    /// Every question that got a verdict: the ones kept plus the ones dropped.
+    let checked: Int
+    let dropped: Int
+}
+
 nonisolated struct OrderSnapshot: Decodable, Identifiable, Sendable, Equatable {
     let orderId: String
     /// Raw wire status: `pending|in_progress|delivered|failed|refunded` (or an
@@ -183,6 +262,15 @@ nonisolated struct OrderSnapshot: Decodable, Identifiable, Sendable, Equatable {
     /// added don't send it; a `var` with a default so the mocks' memberwise
     /// inits stay as they are.
     var prompt: String? = nil
+    /// #236: `kids_4_6` / `kids_7_9` / `kids_10_12`, `adults`, or null (an
+    /// order from a build before the choice: an adult pack). Kept raw like
+    /// `status`, so an unknown future band never breaks a row.
+    var audience: String? = nil
+    /// #256.3: questions the server's source check let through / dropped, summed
+    /// over the whole order. Nil for orders from before the counts; the app then
+    /// says nothing about the check.
+    var factcheckPassedCount: Int? = nil
+    var factcheckDroppedCount: Int? = nil
 
     var id: String { orderId }
 
@@ -216,6 +304,20 @@ nonisolated struct OrderSnapshot: Decodable, Identifiable, Sendable, Equatable {
         case actualCount = "actual_count"
         case packGenerationStatus = "pack_generation_status"
         case prompt
+        case audience
+        case factcheckPassedCount = "factcheck_passed_count"
+        case factcheckDroppedCount = "factcheck_dropped_count"
+    }
+
+    /// #256.3: what the finished-pack screen says about the source check. Only a
+    /// complete pack with both numbers (and something actually checked) has it;
+    /// a pack still growing or an older order has none.
+    var factCheckSummary: FactCheckSummary? {
+        guard !isStillGenerating,
+              let passed = factcheckPassedCount, let dropped = factcheckDroppedCount,
+              passed >= 0, dropped >= 0, passed + dropped > 0
+        else { return nil }
+        return FactCheckSummary(checked: passed + dropped, dropped: dropped)
     }
 
     /// #198.4: the pack's colour key — its pack id once one exists, the order
@@ -241,6 +343,10 @@ nonisolated struct OrderSnapshot: Decodable, Identifiable, Sendable, Equatable {
     var isStillGenerating: Bool {
         isPlayable && (packGenerationStatus == "generating" || !isTerminal)
     }
+
+    /// #232: every question is made, so the pack can be sent to a friend or
+    /// played together (the server refuses a pack still being made).
+    var isFinishedPack: Bool { isPlayable && !isStillGenerating }
 
     /// #200: the questions the pack holds once generation is over: what was
     /// persisted (`actual_count`), the ordered count when the server did not

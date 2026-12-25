@@ -2,7 +2,8 @@
 //  OrderPackStatusSteps.swift
 //  Hangs
 //
-//  Post-purchase states of the #138 order sheet: Preparing, Ready, Failed.
+//  Post-purchase states of the #138 order sheet: Preparing, Still preparing,
+//  Ready, Failed.
 //  None of them offers a route back to the form — the order is paid for.
 //  "Close"/"Got it"/X dismiss the sheet WITHOUT cancelling: generation keeps
 //  running and the pack lands in My packs either way, which is exactly what the
@@ -35,7 +36,7 @@ struct OrderPackPreparingStep: View {
                     .foregroundStyle(Theme.Hangs.Colors.ink)
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
-                Text("Usually takes a few minutes.")
+                Text("We check every question against sources, so it takes a few minutes.")
                     .font(.hangsBodyLG)
                     .foregroundStyle(Theme.Hangs.Colors.muted)
                     .multilineTextAlignment(.center)
@@ -59,6 +60,45 @@ struct OrderPackPreparingStep: View {
     }
 }
 
+/// `.stillPreparing` — the foreground wait ran out but the pack is still being
+/// made (#240, 240.9). It must not read as a failure: it says the pack is on
+/// its way and where it will appear, and closing is the whole action.
+struct OrderPackStillPreparingStep: View {
+    let onClose: () -> Void
+
+    var body: some View {
+        VStack(spacing: Theme.Hangs.Spacing.lg) {
+            PackMiniDeck(label: "", style: Theme.Hangs.Category.style(forPack: nil), size: .hero)
+                .overlay {
+                    Image(systemName: "clock")
+                        .font(.hangsTitle)
+                        .foregroundStyle(Theme.Hangs.Category.style(forPack: nil).text)
+                        .accessibilityHidden(true)
+                }
+                .padding(.top, Theme.Hangs.Spacing.lg)
+
+            VStack(spacing: Theme.Hangs.Spacing.sm) {
+                Text("Still preparing your pack")
+                    .font(.hangsTitle)
+                    .foregroundStyle(Theme.Hangs.Colors.ink)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                Text("It is taking longer than usual. When it's ready, you'll find it in My packs.")
+                    .font(.hangsBodyLG)
+                    .foregroundStyle(Theme.Hangs.Colors.muted)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("orderPack.stillPreparing")
+
+            HangsPrimaryButton(title: "Got it", action: onClose)
+                .accessibilityIdentifier("orderPack.gotIt")
+        }
+    }
+}
+
 /// `.delivered` — the pack exists; play it now or find it in My packs later.
 /// Since #182 it is also the screen for a pack that is playable but still
 /// growing: the first batch is enough to start, and the rest is written while
@@ -70,6 +110,8 @@ struct OrderPackReadyStep: View {
     /// Questions playable right now / questions ordered (#182 copy).
     var readyCount: Int = 0
     var targetCount: Int = 0
+    /// #256.3: nil while generating or for older orders; then no line is shown.
+    var factCheck: FactCheckSummary?
     let onPlayPack: (String) -> Void
     let onClose: () -> Void
 
@@ -82,7 +124,7 @@ struct OrderPackReadyStep: View {
                 style: Theme.Hangs.Category.style(forPack: packId),
                 size: .hero
             )
-                .padding(.top, Theme.Hangs.Spacing.lg)
+            .padding(.top, Theme.Hangs.Spacing.lg)
 
             VStack(spacing: Theme.Hangs.Spacing.sm) {
                 Image(systemName: "checkmark.circle.fill")
@@ -103,6 +145,8 @@ struct OrderPackReadyStep: View {
                         .accessibilityIdentifier("orderPack.readyCount")
                     PackReadySegments(ready: readyCount, total: targetCount)
                         .padding(.top, Theme.Hangs.Spacing.xs)
+                } else if let factCheck {
+                    factCheckLine(factCheck)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -118,15 +162,32 @@ struct OrderPackReadyStep: View {
                 .accessibilityIdentifier("orderPack.closeButton")
         }
     }
+
+    /// #256.3: the one quiet line that shows what the custom pack paid for.
+    @ViewBuilder
+    private func factCheckLine(_ summary: FactCheckSummary) -> some View {
+        Group {
+            if summary.dropped > 0 {
+                Text("We checked \(summary.checked) questions against sources and dropped \(summary.dropped).")
+            } else {
+                Text("We checked \(summary.checked) questions against sources.")
+            }
+        }
+        .font(.hangsBodyLG)
+        .foregroundStyle(Theme.Hangs.Colors.muted)
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityIdentifier("orderPack.factCheck")
+    }
 }
 
 /// `.failed`. A retryable failure offers "Try again", which re-runs the order
 /// that was already paid for (backend retry), never a second charge.
 ///
-/// The soft poll timeout is NOT retryable: the order is still pending/
-/// in_progress server-side, so the retry endpoint would 409 and dump raw
-/// backend text on the user (review finding 2). There the only honest action is
-/// to close — the pack keeps generating and lands in My packs.
+/// A refunded order or a spent retry budget is NOT retryable: the retry
+/// endpoint would refuse and dump raw backend text on the user (review
+/// finding 2). There the only honest action is to close. (A poll that ran out
+/// of time is no failure at all: `OrderPackStillPreparingStep`.)
 struct OrderPackFailedStep: View {
     let message: String
     var isRetryable: Bool = true
@@ -179,12 +240,7 @@ struct OrderPackFailedStep: View {
                     onClose: {}
                 )
                 OrderPackFailedStep(message: "Pack generation failed.", onRetry: {}, onClose: {})
-                OrderPackFailedStep(
-                    message: "Still working — check My packs later.",
-                    isRetryable: false,
-                    onRetry: {},
-                    onClose: {}
-                )
+                OrderPackStillPreparingStep(onClose: {})
             }
             .padding(20)
         }

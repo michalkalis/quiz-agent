@@ -19,12 +19,26 @@ extension AppScreen {
 
     func makeDaily() async -> AnyView {
         switch self {
-        case .dailyEndGood: Self.roundEnd(marks: DailyChallengeFixtures.goodMarks)
-        case .dailyEndWeak: Self.roundEnd(marks: DailyChallengeFixtures.weakMarks)
+        case .dailyEndGood: await Self.roundEnd(marks: DailyChallengeFixtures.goodMarks, bonusLeft: 10, crew: Self.crew)
+        case .dailyEndWeak: await Self.roundEnd(marks: DailyChallengeFixtures.weakMarks)
         case .homeDaily: await Self.home(state: nil)
         case .homeDailyPlayed: await Self.home(state: Self.played(DailyChallengeFixtures.goodMarks))
+        case .homeDailyOffer:
+            await Self.home(state: DailyChallengeState(
+                date: Self.day.isoDate, language: "sk", status: .notPlayed, total: 5, summary: nil, bonusOffer: 10
+            ))
+        case .homeDailyPlayedBonus:
+            await Self.home(state: Self.withBonus(Self.played(DailyChallengeFixtures.goodMarks)))
         default: preconditionFailure("\(self) is not a daily challenge screen")
         }
+    }
+
+    /// #205.8: a finished day with the reward still all there and three days played.
+    private static func withBonus(_ base: DailyChallengeState) -> DailyChallengeState {
+        DailyChallengeState(
+            date: base.date, language: base.language, status: base.status, total: base.total, summary: base.summary,
+            bonusOffer: 10, bonusLeft: 10, daysPlayed: 3
+        )
     }
 
     private static func played(_ marks: [Bool?]) -> DailyChallengeState {
@@ -37,13 +51,41 @@ extension AppScreen {
         return network
     }
 
-    private static func roundEnd(marks: [Bool?]) -> AnyView {
-        let state = played(marks)
+    /// #239: a good day with a crew of two friends (the weak day has none).
+    private static let crew = DailyCrew(weekStart: "2026-10-12", members: [
+        DailyCrewMember(memberId: "m-1", name: "Peter", points: 240, today: 65, days: 3, place: 1, isYou: false),
+        DailyCrewMember(memberId: nil, name: nil, points: 185, today: 120, days: 2, place: 2, isYou: true),
+        DailyCrewMember(memberId: "m-2", name: "Mama", points: 90, today: 0, days: 2, place: 3, isYou: false),
+    ])
+
+    /// #251: the day's five questions, answered as the marks say.
+    private static let questions: [(text: String, answer: String, wrong: String)] = [
+        ("Ktoré mesto je hlavným mestom Kanady?", "Ottawa", "Toronto"),
+        ("Koľko strún má klasické husle?", "Štyri", "Päť"),
+        ("Ktorá rieka preteká Budapešťou?", "Dunaj", "Váh"),
+        ("Ktorá planéta je najbližšie k Slnku?", "Merkúr", "Venuša"),
+        ("Z ktorej krajiny pochádza pizza?", "Taliansko", "Grécko"),
+    ]
+
+    private static func roundEnd(marks: [Bool?], bonusLeft: Int? = nil, crew: DailyCrew? = nil) async -> AnyView {
+        // #248.3: the good day earned the reward line; the weak one did not.
+        let base = played(marks)
+        let state = bonusLeft == nil ? base : DailyChallengeState(
+            date: base.date, language: base.language, status: base.status, total: base.total, summary: base.summary,
+            bonusOffer: 10, bonusLeft: bonusLeft, daysPlayed: 1
+        )
         let vm = Fixtures.makeViewModel(clock: AnyClock(TestClock()))
+        await fillLedger(vm, rounds: zip(marks, questions).enumerated().map { index, pair in
+            let (mark, q) = pair
+            let result: Evaluation.EvaluationResult = mark == nil ? .skipped : mark == true ? .correct : .incorrect
+            return (index + 1, q.text, q.answer, result, mark == false ? q.wrong : (mark == true ? q.answer : ""), "geography-world")
+        })
         vm.activeDaily = DailyRound(day: day, language: "sk", state: state)
         vm.quizState = .finished
-        let daily = DailyChallengeViewModel(network: network(state), now: { fixedNow }, day: day, state: state)
-        return AnyView(DailyRoundEndView(viewModel: vm, daily: daily))
+        let network = network(state)
+        network.stubbedDailyCrew = crew
+        let daily = DailyChallengeViewModel(network: network, now: { fixedNow }, day: day, state: state)
+        return AnyView(DailyRoundEndView(viewModel: vm, daily: daily, crew: DailyCrewViewModel(network: network, crew: crew)))
     }
 
     private static func home(state: DailyChallengeState?) async -> AnyView {
@@ -57,7 +99,7 @@ extension AppScreen {
         let vm = QuizViewModel(
             networkService: quizNetwork,
             audioService: MockAudioService(),
-            persistenceStore: MockPersistenceStore(),
+            persistenceStore: MockPersistenceStore.stillHome(),
             silenceDetectionService: MockSilenceDetectionService(),
             clock: AnyClock(TestClock())
         )

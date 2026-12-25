@@ -18,23 +18,25 @@ struct QuestionView: View {
     @ObservedObject var viewModel: QuizViewModel
     /// #155 TestFlight-only rating affordance; nil (the default) = no chip.
     var ratingEntry: QuestionRatingEntry?
-    /// #176: whether TestFlight/Debug-only surfaces may render — here the
-    /// provenance + review-badge row under the question. Injected as a plain
-    /// Bool (the `QuestionRatingEntry.isEnabled` pattern) so a test can force
-    /// both an App Store and a TestFlight build without faking a receipt.
-    var debugSurfaces: Bool = BuildChannel.debugSurfacesEnabled()
+    /// #255: the ⋯ menu's "Report question" in every build; nil = no row.
+    var reportEntry: QuestionReportEntry?
+    /// #176: whether the provenance row (model · language · review badge) under
+    /// the question renders. #263 (founder 2026-12-14): Debug builds only, no
+    /// longer TestFlight. Injected as a plain Bool (the
+    /// `QuestionRatingEntry.isEnabled` pattern) so a test can force either state
+    /// without faking a receipt.
+    var showsProvenance: Bool = BuildChannel.provenanceRowEnabled()
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.hangsCardMotion) private var cardMotion
+    @Environment(\.openURL) private var openURL
     @State private var showEndQuizConfirmation = false
     @State private var showQuizSettings = false
     /// #173: the ⋯ menu's "Rate question" row presents the #155 panel from here
     /// now that the floating chip is gone (it collided with the MCQ category —
     /// the founder's 2026-09-07 report).
     @State private var ratingPresentation: QuestionRatingPresentation?
-    /// #173 B1: the ListenBar the driver hid with the ✕. Per question on
-    /// purpose — the next question arms its own bar (see `ListenBarDismissal`).
-    @State private var listenBarDismissal = ListenBarDismissal()
+    @State private var reportPresentation: QuestionReportPresentation?
     @State private var showTextInput = false
     @State private var textAnswer = ""
     /// #125: true while more of the stem sits below the fold — drives the
@@ -57,6 +59,12 @@ struct QuestionView: View {
     /// measured — it grows with the text size, so it cannot be a constant.
     @State private var stemCardHeight: CGFloat = 0
     @State private var stemRegionHeight: CGFloat = 0
+    /// #249.2: the heights of everything on the MCQ screen that is not the stem
+    /// card, so the card's floor can leave the options the room they need.
+    @State private var mcqBodyHeight: CGFloat = 0
+    @State private var provenanceHeight: CGFloat = 0
+    @State private var listenRowHeight: CGFloat = 0
+    @State private var mcqFooterHeight: CGFloat = 0
     /// #194 B3: bumped once per question to play the card arrival. Starts at
     /// rest, so a first render (and every snapshot) shows the card in place.
     @State private var cardArrival = 0
@@ -73,12 +81,17 @@ struct QuestionView: View {
         static let ghostDash = StrokeStyle(lineWidth: 1.5, dash: [6, 6])
         /// The canvas question type has a slightly tighter tracking than SF's default.
         static let questionTracking: CGFloat = -0.4
-        /// Canvas: the replay glyph is a 28pt plate, as tall as the category chip.
-        static let replayGlyph: CGFloat = 28
+        /// #257.2: the Repeat button on the card is as tall as the category chip row.
+        static let repeatHeight: CGFloat = 32
+        /// The quick-game note's offset under `topChrome`: the card's top inset
+        /// (16) plus the chip row (28, `HangsDeckCard`) plus a gap, so the note
+        /// sits just below the category chip.
+        static let quickNoteTop: CGFloat = 16 + 28 + Theme.Hangs.Spacing.lg
         /// Canvas type steps used on this screen: body 17, small label 15.
         static let bodySize: CGFloat = 17
         static let captionSize: CGFloat = 15
     }
+
     @FocusState private var isTextFieldFocused: Bool
     /// #171 Track E: the answer just submitted for THIS question, echoed by the
     /// evaluating overlay. Written at each submit site the screen owns (tapped MCQ
@@ -106,13 +119,17 @@ struct QuestionView: View {
                 VStack(spacing: 0) {
                     topChrome
                     // #224.8: over the question, not in its layout, so it never
-                    // moves the stem or the answers.
+                    // moves the stem or the answers. Founder 2026-12-10: below the
+                    // category chip on the card, so chip and progress stay visible.
                     Color.clear.frame(height: 0)
                         .overlay(alignment: .top) {
                             if let note = viewModel.quickSkipNote {
-                                QuickSkipNote(correctAnswer: note)
-                                    .padding(.top, Theme.Hangs.Spacing.xs)
-                                    .transition(.opacity.combined(with: .move(edge: .top)))
+                                QuickSkipNote(
+                                    correctAnswer: note,
+                                    onDismiss: viewModel.dismissQuickNote
+                                )
+                                .padding(.top, Metrics.quickNoteTop)
+                                .transition(.opacity.combined(with: .move(edge: .top)))
                             }
                         }
                         .zIndex(1)
@@ -152,10 +169,19 @@ struct QuestionView: View {
         // so the options and the controls keep a screen to live on. Applied to
         // the screen only — the Settings sheet below is not a quiz screen.
         .dynamicTypeSize(...QuizTypeSize.screenCap)
-        // The echo belongs to one question only.
+        // The echo belongs to one question only, and so does an open answer
+        // field: a quick-game skip or the end-of-set reveal goes to the next
+        // question without leaving this screen (TestFlight build 90).
         .onChange(of: viewModel.currentQuestion?.id) { _, _ in
             submittedAnswer = ""
+            showTextInput = false
+            textAnswer = ""
+            isTextFieldFocused = false
         }
+        // #253.1: a quick game sends what is typed when its time runs out.
+        // The keyboard opens only from Type, silent quiz included (#253.1:
+        // it covered the question when it opened by itself).
+        .onChange(of: textAnswer) { _, text in viewModel.noteTypedDraft(text) }
         // The voice paths (confirm sheet, auto-confirm, an edited transcript) all
         // land the final text in `transcribedAnswer` before submitting, and it is
         // cleared on submit — so the last non-empty value IS what was sent.
@@ -178,10 +204,12 @@ struct QuestionView: View {
             isMuted: viewModel.isAudioMuted,
             isPaused: viewModel.isPaused,
             isPauseEnabled: viewModel.canPauseQuiz || viewModel.isPaused,
-            onClose: { showEndQuizConfirmation = true },
-            onMute: { Task { await viewModel.toggleMute() } },
-            onPause: { viewModel.togglePause() },
-            onSettings: { showQuizSettings = true },
+            onClose: openEndQuizConfirmation,
+            onMute: viewModel.isSilentMode ? nil : { Task { await viewModel.toggleMute() } },
+            // #253.1: the quick game has no pause.
+            onPause: viewModel.offersPause ? { viewModel.togglePause() } : nil,
+            onSettings: openQuizSettings,
+            onReportQuestion: reportQuestionAction,
             onFeedback: ratingEntry?.isEnabled == true ? ratingEntry?.openFeedback : nil,
             onRateQuestion: rateQuestionAction
         )
@@ -189,6 +217,11 @@ struct QuestionView: View {
         // never reads an answer or moves the quiz state machine.
         .sheet(item: $ratingPresentation) { presentation in
             QuestionRatingSheet(viewModel: presentation.viewModel)
+        }
+        // #255: the report sheet holds the question (and a quick game's clock)
+        // until it closes, by Send, Cancel or a swipe.
+        .sheet(item: $reportPresentation, onDismiss: viewModel.questionReportClosed) { presentation in
+            QuestionReportSheet(viewModel: presentation.viewModel)
         }
         // #173 C2: the sheet OUTLIVES the confirm tap — it stays up, showing the
         // evaluating state in its own primary button, until the result lands.
@@ -200,28 +233,29 @@ struct QuestionView: View {
                 transcribedAnswer: $viewModel.transcribedAnswer,
                 autoConfirmCountdown: viewModel.autoConfirmCountdown,
                 autoConfirmEnabled: viewModel.settings.autoConfirmEnabled,
-                autoConfirmTotal: Config.autoConfirmDelaySecs,
                 onConfirm: { Task { await viewModel.confirmAnswer() } },
                 onReRecord: { viewModel.rerecordAnswer() },
                 onEditingBegan: { viewModel.beginEditingTranscript() },
                 onCancelEditing: { viewModel.cancelEditingTranscript() },
                 onCancel: { viewModel.cancelProcessing() },
-                sheetListenerState: viewModel.sheetListenerState,
-                commandHint: viewModel.sheetHintWords,
-                commandLanguage: viewModel.commandLanguage,
-                commandFeedback: viewModel.voiceFeedbackPhase,
-                recognizingWord: viewModel.recognizingWord,
+                againState: viewModel.sheetAgainState,
+                repeatState: viewModel.sheetCommandState(for: .repeatQuestion),
+                nextState: viewModel.sheetCommandState(for: .next),
+                voiceNote: viewModel.sheetVoiceNote,
+                commandLevel: viewModel.commandInputLevel,
                 matchedOption: viewModel.matchedVoiceOptionLabel,
                 isPaused: viewModel.isPaused,
                 evaluatingAnswer: viewModel.isEvaluatingAnswer ? submittedAnswer : nil,
                 noAnswerCaptured: viewModel.noAnswerCaptured,
+                onRepeatQuestion: { Task { await viewModel.repeatQuestion() } },
                 autoConfirmHeld: viewModel.isAutoConfirmHeld,
                 showsSpellingHint: viewModel.showsSpellingHint
             )
             // #188 G9: the answer sheet is part of the quiz — same cap.
             .dynamicTypeSize(...QuizTypeSize.screenCap)
         }
-        .sheet(isPresented: $showQuizSettings) {
+        // #240: Settings holds the question while it is open.
+        .sheet(isPresented: $showQuizSettings, onDismiss: viewModel.releaseQuestionAfterModal) {
             // #68 resolution: the chip opens the full settings screen, which now
             // contains the Session group (decision 6 Variant A rows). The #86
             // Pencil pass approved the session card on the Settings screen only —
@@ -231,10 +265,10 @@ struct QuestionView: View {
         // #81 / frame w9tOoU: native alert, Continue (cancel) + destructive End Quiz,
         // title only — replaces the bottom confirmationDialog.
         .alert("End Quiz?", isPresented: $showEndQuizConfirmation) {
-            Button("Continue", role: .cancel) {}
+            Button("Continue", role: .cancel, action: viewModel.releaseQuestionAfterModal)
             // #125: the MCQ screen drops its settings gear, so settings stay
             // reachable through this sheet (both modes share the alert).
-            Button("Settings") { showQuizSettings = true }
+            Button("Settings", action: openQuizSettings)
             // Founder 2026-08-03 (Sporcle-style early exit): ending mid-quiz can
             // land on the score screen for the questions answered so far instead
             // of discarding the run.
@@ -245,13 +279,29 @@ struct QuestionView: View {
                 Task { await viewModel.endQuiz() }
             }
         }
-        // #81 follow-up (founder 2026-07-06): the think/answer countdowns keep
-        // running behind the dialog and the settings sheet — a pause here would
-        // let the user buy thinking time by opening a modal (same rationale as
-        // the no-pause-while-typing decision 2a).
+        // TF build 90 (founder): the alert holds the question like Settings
+        // (#240). The #81 follow-up (2026-07-06) let the countdown run behind
+        // it so a modal could not buy thinking time, but the toolbar pause
+        // (#173) gives that time anyway, and a countdown running out under
+        // "End Quiz?" opened the mic behind the dialog. "Continue" goes on
+        // where it stopped; "Settings" hands the hold to the sheet; ending
+        // the quiz needs no release.
     }
 
     // MARK: - Toolbar actions
+
+    /// The ✕: ask before quitting, with the question held meanwhile.
+    private func openEndQuizConfirmation() {
+        viewModel.holdQuestionForModal()
+        showEndQuizConfirmation = true
+    }
+
+    /// #240: from the ⋯ menu or the End Quiz alert. The sheet's dismissal
+    /// lets the question go on.
+    private func openQuizSettings() {
+        viewModel.holdQuestionForModal()
+        showQuizSettings = true
+    }
 
     /// The #155 gate, unchanged: TestFlight/Debug only, and only with a question
     /// to rate. nil = the row is absent, which is what an App Store build gets.
@@ -264,6 +314,18 @@ struct QuestionView: View {
             ratingPresentation = QuestionRatingPresentation(
                 viewModel: ratingEntry.makeViewModel(questionId, questionText)
             )
+        }
+    }
+
+    /// #255: every build, with a question of the player's own quiz on screen.
+    private var reportQuestionAction: (() -> Void)? {
+        guard let reportEntry, viewModel.currentSession != nil,
+              let question = viewModel.currentQuestion
+        else { return nil }
+        return {
+            guard let model = reportEntry.makeViewModel(question.id, question.question, .question) else { return }
+            viewModel.questionReportOpened(screen: .question)
+            reportPresentation = QuestionReportPresentation(viewModel: model)
         }
     }
 
@@ -386,23 +448,31 @@ struct QuestionView: View {
         .accessibilityIdentifier("question.replay")
     }
 
-    /// Discoverability affordance for the tappable question block: a small muted
-    /// glyph under the question, fading when replay is unavailable.
-    ///
-    /// #173 finding 6: `arrow.counterclockwise` — Apple's restart/reload symbol,
-    /// which is what a replay IS. The old `speaker.wave.2.fill` collided with the
-    /// mute toggle (same speaker family, opposite meaning), and `repeat` reads as
-    /// loop mode. The MCQ stem gets the SAME glyph now: it was dropped there "for
-    /// space", which left the driver with no sign the stem was tappable at all.
-    private var replayGlyph: some View {
-        Image(systemName: "arrow.counterclockwise")
-            .font(.hangsBody(Metrics.captionSize, weight: .semibold))
-            .foregroundStyle(Theme.Hangs.Category.chipText)
-            .frame(width: Metrics.replayGlyph, height: Metrics.replayGlyph)
-            .background(Circle().fill(Theme.Hangs.Category.chipFill))
-            .opacity(viewModel.canReplayAudio ? 1 : 0.4)
+    /// #257.2 (founder 2026-12-08): "Repeat" is a living voice button at the top
+    /// right of the card, next to the question (compact, secondary, purple hue):
+    /// it lights while the app listens for the word and fills while it is
+    /// recognised. It replaced the round replay glyph; the whole question block
+    /// still replays on tap, and that block (not this twin) is what VoiceOver
+    /// reads, so the twin stays hidden from it.
+    private func repeatButton(for question: Question) -> some View {
+        let phase = viewModel.listenPhase(for: question)
+        return CommandOrbLevel(meter: viewModel.commandInputLevel) { level in
+            LivingVoiceButton(
+                title: "Repeat",
+                accessibilityTitle: "Repeat question",
+                role: .secondary,
+                hue: .violet,
+                state: viewModel.voiceButtonState(for: .repeatQuestion, phase: phase, isDisabled: !viewModel.canReplayAudio),
+                level: level,
+                onCard: true,
+                height: Metrics.repeatHeight
+            ) {
+                Task { await viewModel.replayQuestionAudio() }
+            }
+            .accessibilityIdentifier("question.repeat")
+            .fixedSize(horizontal: true, vertical: false)
             .accessibilityHidden(true)
-            .accessibilityIdentifier("question.replayGlyph")
+        }
     }
 
     // MARK: - Question card (#194 "Sklo nad kartami")
@@ -428,17 +498,15 @@ struct QuestionView: View {
             categoryName: identity.chipName,
             categoryIdentifier: "question.category"
         ) {
-            // a11y-id: twin of `question.replay` for the corner glyph; hidden from VoiceOver, which uses the question itself
-            Button {
-                Task { await viewModel.replayQuestionAudio() }
-            } label: {
-                replayGlyph
+            // Silent mode (founder 2026-11-22): nothing is read, so no replay.
+            if !viewModel.isSilentMode {
+                repeatButton(for: question)
             }
-            .buttonStyle(QuestionReplayButtonStyle())
-            .disabled(!viewModel.canReplayAudio)
-            .accessibilityHidden(true)
         } content: {
-            content()
+            VStack(spacing: 0) {
+                content()
+                answerTimeLine
+            }
         }
         .hangsCardArrival(trigger: cardArrival)
         // #194 B3: a new question deals a new card. `.task` runs after the first
@@ -446,6 +514,23 @@ struct QuestionView: View {
         .task(id: question.id) {
             guard cardMotion, !reduceMotion else { return }
             cardArrival += 1
+        }
+    }
+
+    /// Founder 2026-12-10, "time belongs to the question": the answer time is a
+    /// thin line on the bottom edge of the card, in every solo mode. Its slot is
+    /// kept while a window is set so the text does not jump when it appears.
+    @ViewBuilder private var answerTimeLine: some View {
+        if viewModel.reservesAnswerTimeLine {
+            let total = viewModel.answerWindowTotal
+            QuestionCountdownLine(
+                seconds: viewModel.answerWindowRemaining,
+                total: total,
+                isFrozen: viewModel.isAnswerWindowFrozen
+            )
+            .id(total)
+            .opacity(viewModel.showsAnswerTimeLine ? 1 : 0)
+            .padding(.top, Theme.Hangs.Spacing.xs)
         }
     }
 
@@ -500,16 +585,25 @@ struct QuestionView: View {
             // #176: model · language · review badge, TF/Debug only, under the card.
             QuestionProvenanceRow(
                 question: question,
-                isEnabled: debugSurfaces,
+                isEnabled: showsProvenance,
                 horizontalPadding: Metrics.gutter
             )
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { provenanceHeight = $0 }
 
             // #173 B1 (founder pick): the listening banner sits ABOVE the option
             // grid, directly under the stem — where the eye already is when the
             // countdown starts. Below the grid it was reliably missed (the
             // 2026-09-07 report), and it is the one element that tells the driver
             // the mic is about to open.
-            mcqListenBar(question: question, compact: compact)
+            // 2026-11-21: once a month, the voice answers are used up; the
+            // options below stay tappable.
+            if viewModel.showsVoiceLimitNotice {
+                VoiceLimitNotice(voiceOnly: viewModel.usesVoiceOnlyLimit, onPlus: viewModel.openPaywallFromVoiceLimitNotice)
+                    .padding(.horizontal, Metrics.gutter)
+                    .padding(.top, Metrics.blockGap)
+                    .transition(.opacity)
+            }
+            mcqStatusLine(question: question)
 
             mcqOptions(question: question, compact: compact)
 
@@ -539,10 +633,12 @@ struct QuestionView: View {
             // now, so nothing can push it away; and as an inset it let the
             // options' scroll view run underneath it, where the chip covered the
             // last option (founder screenshot, large text). A row never overlaps.
-            mcqFooter(compact: compact)
+            mcqFooter(question: question, compact: compact)
                 .fixedSize(horizontal: false, vertical: true)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { mcqFooterHeight = $0 }
         }
         .frame(maxHeight: .infinity)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { mcqBodyHeight = $0 }
     }
 
     /// #188 G9 (founder screenshot, xxxLarge): the options are sized to their
@@ -597,11 +693,13 @@ struct QuestionView: View {
     }
 
     /// The pinned MCQ footer: the feedback sweep strip and the skip chip.
-    private func mcqFooter(compact: Bool) -> some View {
+    private func mcqFooter(question: Question, compact: Bool) -> some View {
         VStack(spacing: 0) {
             // #122: light sweep strip — always reserves its 4 pt so the chip
             // below never shifts; glows only during a feedback phase.
+            // Not drawn while the answer is recorded; the 4 pt stay (#257, 2026-12-10).
             GlowSweepLine(phase: viewModel.voiceFeedbackPhase)
+                .opacity(isRecording ? 0 : 1)
                 .padding(.horizontal, Metrics.gutter)
                 .padding(.top, Theme.Hangs.Spacing.xs)
 
@@ -610,67 +708,90 @@ struct QuestionView: View {
             // styling), no longer a full-width bar competing with the options.
             // #174: it STAYS on screen while evaluating (disabled) — the chip is
             // where a skip in flight shows its own spinner now.
-            mcqSkipChip(compact: compact)
+            mcqSkipChip(question: question, compact: compact)
                 .padding(.top, compact ? 8 : 12)
                 .padding(.bottom, compact ? 10 : 16)
         }
     }
 
-    /// #132 Track B (variant A "odpočet v lište"): ONE bar slot from the first
-    /// countdown tick to submit. #179 D1 widened that slot to the whole question:
-    /// the bar is also there while the question is being READ (it was missing
-    /// entirely on MCQ — founder screenshot 9) and while the answer is EVALUATED
-    /// (it used to vanish, which read as a frozen screen). The state it shows
-    /// comes from `QuestionListenPhase`, the same one the open question uses.
+    /// #257.2 (founder 2026-12-08): the listening bar is gone. What stays between
+    /// the stem and the options is one calm line: what the player must know when
+    /// commands do not work (`QuestionVoiceNote`), the low progress line while an
+    /// answer is graded or a skip loads, or the think time (multiple choice has
+    /// no Answer button to carry it). It takes no room while it has nothing to say.
     ///
-    /// #173 B1: it carries a ✕. Dismissal is scoped to the question on screen
-    /// (`ListenBarDismissal`) — nothing is persisted, so the next question arms
-    /// its own bar and a driver cannot permanently lose the only surface that
-    /// names the voice commands.
-    @ViewBuilder
-    private func mcqListenBar(question: Question, compact: Bool) -> some View {
-        // #185 track B: the retry line sits with the bar (not behind its ✕ —
-        // a dismissed bar must not hide why the mic opened again).
-        if let prompt = viewModel.emptyAnswerRetryHintPrompt {
-            EmptyAnswerRetryHint(prompt: prompt)
-                .padding(.horizontal, Metrics.gutter)
-                .padding(.top, Metrics.blockGap)
-                .transition(.opacity)
+    /// #249.2 (founder, 2026-11-26): it never reserves an empty slot, so the
+    /// options do not move when it comes and goes; the stem card above them is
+    /// the flexible part.
+    private func mcqStatusLine(question: Question) -> some View {
+        let phase = viewModel.listenPhase(for: question)
+        // Recording: the only strip is the answer-time line on the card (#257, 2026-12-10).
+        let note = (viewModel.isSilentMode || isRecording) ? nil : viewModel.questionVoiceNote(phase: phase)
+        let showsLine = note != nil
+        return ZStack {
+            if let note {
+                QuestionVoiceNoteLine(note: note, onTurnOn: turnOnCommands, onOpenSettings: openSystemSettings)
+                    .transition(.opacity)
+            }
         }
-        if !listenBarDismissal.isHidden(questionId: question.id),
-           let phase = viewModel.listenPhase(for: question)
-        {
-            QuestionListenBar(
-                phase: phase,
-                feedback: viewModel.voiceFeedbackPhase,
-                recognizingWord: viewModel.recognizingWord,
-                showsWords: viewModel.showsCommandWords,
-                // #131 Track F folded the old SE-class `compact` flag into the
-                // one size axis: a short container gets the slim bar.
-                size: compact ? .slim : .full,
-                language: viewModel.commandLanguage,
-                speechHeard: viewModel.isHearingAnswer,
-                inputLevel: viewModel.recordingInputLevel,
-                answerRemaining: viewModel.answerWindowRemaining,
-                onDismiss: { listenBarDismissal.dismiss(questionId: question.id) }
-            )
-            .padding(.horizontal, Metrics.gutter)
-            .padding(.top, Metrics.blockGap)
-            .transition(.opacity)
-        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, Metrics.gutter)
+        .padding(.top, showsLine ? Metrics.blockGap : 0)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { listenRowHeight = $0 }
+        .animation(.easeInOut(duration: 0.25), value: showsLine)
+        .animation(.easeInOut(duration: 0.25), value: note)
     }
 
-    /// #179 D3: the shared skip capsule — same shape, same word as the voice
-    /// footer's. Disabled while an answer is being evaluated.
-    private func mcqSkipChip(compact: Bool) -> some View {
-        // #194 R-MCQ: the lone skip capsule is as tall as the voice row's.
-        QuestionSkipButton(
-            isSkipping: isSkipping,
-            isDisabled: viewModel.isQuestionScreenBusy,
-            height: compact ? QuestionSkipButton.chipHeight : QuestionSkipButton.compactRowHeight
-        ) {
-            Task { await viewModel.skipQuestion() }
+    /// #237: the listen bar's "Turn on" / "Settings".
+    private func turnOnCommands() {
+        Task { await viewModel.turnOnVoiceCommandsFromListenBar() }
+    }
+
+    private func openSystemSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+    }
+
+    /// #257.2: the MCQ footer row: "Answer" + "Next" word buttons (the voice
+    /// commands that open the mic and skip; no Answer in a silent quiz or while
+    /// the voice answers are used up); while the answer mic is open the pink
+    /// "Listening…" button (tap = end the recording) is alone on the row. Next is disabled
+    /// while an answer is evaluated; a skip in flight shows the progress line.
+    private func mcqSkipChip(question: Question, compact: Bool) -> some View {
+        // The same row height as the open question's voice row (`QuestionVoiceFooter`).
+        let height = compact ? QuestionSkipButton.compactRowHeight : QuestionSkipButton.rowHeight
+        let phase = viewModel.listenPhase(for: question)
+        return HStack(spacing: Theme.Hangs.Spacing.xs) {
+            // Founder 2026-12-11: Answer + Next like the open question's row
+            // (no Type: the options are tapped). Recording: the bar alone.
+            if viewModel.offersCommand(.answer, on: .question) || isRecording {
+                QuestionAnswerButton(
+                    viewModel: viewModel,
+                    phase: phase,
+                    height: height,
+                    hint: isRecording ? viewModel.questionVoiceNote(phase: phase) : nil
+                )
+            }
+            // The command button is not drawn while recording (#257, 2026-12-10).
+            if !isRecording {
+                CommandOrbLevel(meter: viewModel.commandInputLevel) { level in
+                    LivingVoiceButton(
+                        title: "Next (skip question)",
+                        role: .secondary,
+                        hue: .blue,
+                        state: viewModel.voiceButtonState(for: .next, phase: phase, isDisabled: viewModel.isQuestionScreenBusy),
+                        level: level,
+                        height: height,
+                        // #263: with no Answer button on the row, Next carries the spinner.
+                        busyLabel: viewModel.offersCommand(.answer, on: .question) ? nil : viewModel.quizState.busyLabel
+                    ) {
+                        Task { await viewModel.skipQuestion() }
+                    }
+                    .accessibilityIdentifier("question.skip")
+                    .fixedSize(horizontal: true, vertical: false)
+                }
+            }
         }
+        .padding(.horizontal, Metrics.gutter)
     }
 
     // MARK: - MCQ stem (floor + overflow affordance — #125 Variant A)
@@ -699,7 +820,19 @@ struct QuestionView: View {
         // (chip row + insets) on top of the question it has to show.
         let chrome = max(0, stemCardHeight - stemRegionHeight)
         let natural = stemContentHeight + chrome
-        let floor = max(baseFloor, min(natural, screenHeight * Metrics.stemMaxShare))
+        // #249.2: and never more than what is left once the options (all four,
+        // when they fit), the strip and the footer have their room. A long
+        // question scrolls inside its card; the options never have to.
+        var share = min(natural, screenHeight * Metrics.stemMaxShare)
+        if mcqBodyHeight > 0, optionsHeight > 0 {
+            let others = Metrics.blockGap + provenanceHeight + listenRowHeight
+                + optionsHeight + Metrics.blockGap + mcqFooterHeight
+            let budget = mcqBodyHeight - others
+            // Only when that really lets all options in. At large text they
+            // cannot fit anyway, and the whole question stays in view (#188 G9).
+            if budget >= baseFloor { share = min(share, budget) }
+        }
+        let floor = max(baseFloor, share)
         let fill = deckIdentity(question).style
         return questionCard(question) {
             GeometryReader { geo in
@@ -829,7 +962,7 @@ struct QuestionView: View {
             // card, not on it: its dev colours are not made for a category fill.
             QuestionProvenanceRow(
                 question: question,
-                isEnabled: debugSurfaces,
+                isEnabled: showsProvenance,
                 horizontalPadding: Metrics.gutter
             )
 
@@ -872,7 +1005,7 @@ struct QuestionView: View {
 /// #188 G8: the tap-to-replay question block. Unlike `.plain`, it does NOT dim a
 /// disabled label — the label is the question itself, and it must read at full
 /// contrast in every state. Pressed feedback stays (only an enabled button can
-/// be pressed); availability is shown by `replayGlyph` alone.
+/// be pressed); availability is shown by the Repeat button's disabled look alone.
 struct QuestionReplayButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label

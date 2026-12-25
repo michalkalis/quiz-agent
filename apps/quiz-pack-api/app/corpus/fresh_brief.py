@@ -15,6 +15,7 @@ from collections.abc import Sequence
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from app import uk_policy
 from app.corpus.covered import format_covered_block
 
 if TYPE_CHECKING:
@@ -42,6 +43,7 @@ AUDIENCE = {
     "en": "adults anywhere in the world",
     "sk": "adults who live in Slovakia and play in Slovak",
     "cs": "adults who live in Czechia and play in Czech",
+    "uk": "adults who live in Ukraine and play in Ukrainian",
 }
 
 _FOCUS_EN = (
@@ -55,7 +57,28 @@ _FOCUS_DOMESTIC = (
     "people in {country} talked about; the rest are world mega-hits well known in "
     "{country}. Do not ask about the {other} scene unless it is genuinely shared."
 )
-_SCENE = {"sk": ("Slovak", "Slovakia", "Czech"), "cs": ("Czech", "Czechia", "Slovak")}
+_SCENE = {
+    "sk": ("Slovak", "Slovakia", "Czech"),
+    "cs": ("Czech", "Czechia", "Slovak"),
+    "uk": ("Ukrainian", "Ukraine", "Russian"),
+}
+
+# Founder 2026-12-18 / 12-20: new questions were random facts nobody enjoyed; this
+# choice-of-fact rule fixed it in the trial wave he approved. It stands in the seed
+# pick (``seed_research``) and in the brief, so a dull fact is not picked at all.
+# The last two sentences are his comments on single questions (2026-12-22).
+FUN_FACTS = (
+    "The choice of fact decides whether the quiz is fun. The answer is either known "
+    "to most of these players or can be worked out or guessed with a bit of thought, "
+    "and hearing it feels good (a small surprise, a smile, 'of course!'). Never "
+    "record-keeping trivia (exact dates, who was first, minor names, numbers nobody "
+    "remembers), details only fans know, or facts that are dull even when known. "
+    "Fewer items are better than a weak one. Popular TV, talent and reality shows "
+    "are fun, not niche: who won, who hosts and what happens in them is fine, which "
+    "season number or how much prize money is not. No fact that rests on slang, a "
+    "nickname or a saying many adults there have never heard, and no real crimes, "
+    "scandals or political affairs, not even through a film or documentary about them."
+)
 
 PLAYER = (
     "Who must be able to answer: an ordinary adult who follows film, TV, music and "
@@ -127,7 +150,10 @@ def build_fresh_brief(
     )
     head = (
         f"FRESH entertainment questions for {AUDIENCE[lang]}. {focus(lang)} "
-        f"{PLAYER} {fresh} {ANCHOR} {_SEEDS_HEADER.format(today=today.isoformat())}"
+        f"{PLAYER} {FUN_FACTS} "
+        f"About half of the questions should be easy. {fresh} {ANCHOR} {_SEEDS_HEADER.format(today=today.isoformat())}"
     )
+    if lang == "uk":
+        head += " " + uk_policy.UK_TOPIC_POLICY
     seed_block = "\n".join(seed_line(s) for s in seeds)
     return f"{head}\n{seed_block}\n\n{format_covered_block(list(covered))}"

@@ -161,12 +161,41 @@ struct ProfileViewModelTests {
         #expect(signedIn.account == .init(name: "Michal", isSignedIn: true))
     }
 
-    @Test("opening the tab is measured, split by signed in or not")
-    func tabOpenedIsTracked() {
+    @Test("founder 2026-11-14: \"Your name\" starts as the Apple first name; a new name is kept for games and shared quizzes")
+    func yourNameRow() throws {
+        let defaults = try #require(UserDefaults(suiteName: "ProfileViewModelTests.yourName"))
+        defaults.removePersistentDomain(forName: "ProfileViewModelTests.yourName")
+        let names = PlayerNameStore(defaults: defaults)
+        let analytics = MockAnalyticsClient()
+        let model = ProfileViewModel(
+            service: MockPlayerStatsService(),
+            tokenStore: StubTokenStore(AuthTokens(
+                accessToken: "a", refreshToken: "r", anonId: "user",
+                accountName: "Michal Kalis", accountEmail: nil, appleUserId: "apple"
+            )),
+            nameStore: names,
+            analytics: analytics
+        )
+        model.appeared()
+        #expect(model.playerName == "Michal", "friends see the first name, not the surname")
+
+        model.rename(to: "  Miško ")
+
+        #expect(model.playerName == "Miško")
+        #expect(names.chosenName == "Miško", "a game together and a shared quiz read the same stored name")
+        #expect(analytics.events == [.playerNameChanged])
+
+        model.rename(to: "   ")
+        #expect(model.playerName == "Miško", "an empty name is ignored")
+        #expect(analytics.events == [.playerNameChanged])
+    }
+
+    @Test("opening the Profile is measured, split by signed in or not")
+    func openedIsTracked() {
         let analytics = MockAnalyticsClient()
         let model = ProfileViewModel(service: MockPlayerStatsService(), tokenStore: StubTokenStore(nil), analytics: analytics)
 
-        model.tabOpened()
+        model.opened()
 
         #expect(analytics.events == [.profileOpened(hasAccount: false)])
     }
@@ -192,6 +221,27 @@ struct ProfileViewModelTests {
         #expect(resolved("\(5) more quizzes", "sk") == "Ešte 5 kvízov")
         #expect(resolved("\(2) more days of play", "cs") == "Ještě 2 dny hraní")
         #expect(try text(0, 2, "moons", "en") == "Keep playing")
+    }
+
+    /// WHY (#231 — Ukrainian as a fourth language): Ukrainian has a fourth
+    /// plural form, "many" (5–20, 11–14, 25…), that no sk/cs/en count uses.
+    /// ViewInspector picks plurals by English rules, so the forms are read
+    /// from the real catalog: "5 питання" or "Ще 11 вікторини" would read broken.
+    @Test("Ukrainian counts take one / few / many from the catalog")
+    func ukrainianPluralForms() {
+        func resolved(_ resource: LocalizedStringResource) -> String {
+            var resource = resource
+            resource.locale = Locale(identifier: "uk")
+            return String(localized: resource)
+        }
+        #expect(resolved("\(1) questions") == "1 питання")
+        #expect(resolved("\(2) questions") == "2 питання")
+        #expect(resolved("\(5) questions") == "5 питань")
+        #expect(resolved("\(21) questions") == "21 питання")
+        #expect(resolved("\(11) questions") == "11 питань")
+        #expect(resolved("\(1) more quizzes") == "Ще 1 вікторина")
+        #expect(resolved("\(3) more quizzes") == "Ще 3 вікторини")
+        #expect(resolved("\(5) more quizzes") == "Ще 5 вікторин")
     }
 }
 

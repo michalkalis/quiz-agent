@@ -7,6 +7,9 @@ delivery). Founder rules (2026-11-02):
 
 - Match = the same text, ignoring letter case, spacing and punctuation.
   Diacritics stay significant ("Pán prsteňov" != "Pan prstenov").
+- #236: the audience is part of the match. An adult pack and a child-band
+  pack on the same topic never stand in for each other; NULL (builds before
+  the choice) and "adults" are the same adult pack.
 - Full price either way; the purchase path in `create_order` is unchanged.
 - The same player ordering the same prompt again gets new questions.
 
@@ -26,6 +29,7 @@ from sqlalchemy import func, insert, literal, or_, select, text
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from .audience import is_child
 from .config import Settings
 from .db.models.job import GenerationJob, append_step
 from .db.models.order import GenerationOrder
@@ -48,7 +52,9 @@ def prompt_key(prompt: str) -> str:
     symbols as spaces, whitespace collapsed. Hashed so the key has a fixed
     size (a 1000-char prompt can exceed a btree entry) and does not repeat
     the prompt text."""
-    folded = unicodedata.normalize("NFKC", prompt).casefold()
+    # #231: Ukrainian keyboards type the apostrophe as ' or ʼ (U+02BC, a
+    # letter, not punctuation): "м'ясо" and "мʼясо" are the same prompt.
+    folded = unicodedata.normalize("NFKC", prompt).replace("ʼ", "'").casefold()
     spaced = "".join(
         " " if unicodedata.category(ch)[0] in "PS" else ch for ch in folded
     )
@@ -81,6 +87,12 @@ def _same(column, value):
     return column.is_(None) if value is None else column == value
 
 
+def _same_audience(column, value):
+    if is_child(value):
+        return column == value
+    return or_(column.is_(None), column == "adults")
+
+
 async def _identity_ids(session: AsyncSession, user_id: str) -> set[str]:
     """All ids of one person: the account plus every anon id linked to it.
 
@@ -111,6 +123,7 @@ async def _find_source(
         _same(o.difficulty, order.difficulty),
         _same(o.category, order.category),
         _same(o.theme, order.theme),
+        _same_audience(o.audience, order.audience),
     )
 
     # Same player, same prompt again → new questions (founder 2026-11-02).
@@ -251,6 +264,9 @@ async def try_reuse(
         order.status = "delivered"
         order.delivered_at = datetime.now(UTC)
         order.reused_from_order_id = source_order.id
+        # #256.3: the copied questions were checked on the original order.
+        order.factcheck_passed_count = source_order.factcheck_passed_count
+        order.factcheck_dropped_count = source_order.factcheck_dropped_count
         order.llm_cost_usd = 0
         order.search_cost_cents = 0
         job.status = "done"

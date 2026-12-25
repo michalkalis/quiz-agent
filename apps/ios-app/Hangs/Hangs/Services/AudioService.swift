@@ -63,7 +63,15 @@ protocol AudioServiceProtocol: AnyObject, Sendable {
     var currentOutputDeviceName: String { get }
 
     func setupAudioSession(mode: AudioMode) throws
-    func setupQuietListeningSession() throws
+    /// Suspends (never blocks the main thread) until the switch is done, so a
+    /// caller can start its listener after it (Sentry CARQUIZ-X).
+    func setupQuietListeningSession() async throws
+    /// #230.2: a guest's phone only plays the question. No microphone, mixable,
+    /// so it never interrupts a call or music that is already running.
+    func setupPlaybackOnlySession() throws
+    /// Text dictation outside a quiz: make sure the session can record.
+    /// With voice commands off (#237) nothing else sets one up on Home.
+    func ensureRecordingSession() throws
     func deactivateSession()
     /// #185 track C: undo the implicit `.voiceChat` a voice-processing engine
     /// leaves on the session — called while no command-listener engine is up
@@ -121,8 +129,15 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     /// this service react — no live audio session, no real phone call (#180 track G).
     private let notificationCenter: NotificationCenter
 
-    init(notificationCenter: NotificationCenter = .default) {
+    /// Where session switches run, in order, off the main thread (CARQUIZ-X).
+    let sessionQueue: AudioSessionQueue
+
+    init(
+        notificationCenter: NotificationCenter = .default,
+        sessionSwitcher: any AudioSessionSwitching = SystemAudioSessionSwitcher()
+    ) {
         self.notificationCenter = notificationCenter
+        sessionQueue = AudioSessionQueue(switcher: sessionSwitcher)
         super.init()
     }
 
@@ -192,6 +207,12 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     /// moves it between `.spokenAudio` and `.default`.
     var appliedSessionConfiguration: SessionConfiguration?
 
+    /// Whether the session is active as far as this service knows: set by the
+    /// quiet switch, cleared by a deactivation or an interruption. With
+    /// `appliedSessionConfiguration` it tells a quiet switch that changes
+    /// nothing apart from one that must run (CARQUIZ-X).
+    private(set) var isSessionActive = false
+
     /// #204.4 / #204.5: what the mic-capture reconcile applied (see
     /// AudioService+MicCapture).
     var micCapture = MicCaptureState()
@@ -199,6 +220,9 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     // Timestamps for Sentry breadcrumb durations (metadata only — no audio bytes).
     private var recordingStartedAt: Date?
     private var playbackStartedAt: Date?
+    /// When the last clip played to its end — `prepareForRecording` waits out
+    /// the route's tail after it (#243.4).
+    private var playbackEndedAt: ContinuousClock.Instant?
 
     // Session-level NotificationCenter observer tokens.
     // NSObjectProtocol is not Sendable in Swift 6, and `deinit` runs nonisolated even
@@ -241,15 +265,12 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     ///   is reachable via HFP and the car shows a "phone call" UI, which the user
     ///   accepts by design.
     nonisolated static func categoryOptions(for mode: AudioMode) -> AVAudioSession.CategoryOptions {
-        // Duck background audio (Spotify/podcasts) while the quiz is active.
-        // .duckOthers lowers music; .interruptSpokenAudioAndMixWithOthers pauses
-        // podcasts (two simultaneous voices = unintelligible). Apple HIG recommends
-        // this combination for apps with spoken-audio prompts.
-        let duckingOptions: AVAudioSession.CategoryOptions = [
-            .duckOthers,
-            .interruptSpokenAudioAndMixWithOthers,
-        ]
-
+        // #243.1 (founder, TF 2026-11-22): the quiz STOPS music and podcasts,
+        // it no longer ducks them — ducked music under the questions was still
+        // too much. No mixing option at all makes the session non-mixable, so
+        // activating it interrupts other audio; `deactivateSession()` notifies
+        // others at quiz end so the player's music may resume. A silent quiz
+        // never applies this session and leaves music playing.
         var options: AVAudioSession.CategoryOptions
         switch mode.id {
         case "media":
@@ -265,7 +286,6 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
             // Fallback to call mode.
             options = [.defaultToSpeaker, .allowBluetoothHFP, .allowBluetoothA2DP]
         }
-        options.formUnion(duckingOptions)
         return options
     }
 
@@ -309,8 +329,47 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
         let options: AVAudioSession.CategoryOptions
     }
 
+    nonisolated static let quietListeningConfiguration = SessionConfiguration(
+        category: .playAndRecord,
+        mode: .default,
+        options: quietListeningCategoryOptions
+    )
+
+    /// Whether the quiz start must deactivate the live session before applying
+    /// the quiz configuration (#263, founder car test TF 98: Spotify kept
+    /// playing when a quiz started).
+    ///
+    /// iOS interrupts other apps' audio only at the moment a non-mixable
+    /// session ACTIVATES. Starting from Home, the session is already active
+    /// under the quiet mixable options (#136), so changing the options and
+    /// calling `setActive(true)` again activated nothing and the music played
+    /// on (#243.1 never took effect on that path). A session left mixable must
+    /// go inactive first; one that is already non-mixable has interrupted
+    /// others already. Pure for the same simulator-testability reason as
+    /// `categoryOptions(for:)`.
+    nonisolated static func quizStartMustReactivate(liveOptions: AVAudioSession.CategoryOptions) -> Bool {
+        !liveOptions.isDisjoint(with: [.mixWithOthers, .duckOthers])
+    }
+
     func setupAudioSession(mode: AudioMode) throws {
+        sessionQueue.waitForPendingSwitches() // never overtaken by a quiet switch in flight
         let session = AVAudioSession.sharedInstance()
+
+        // #263: without notifying others, so the player's music is not told to
+        // resume a moment before the quiz session stops it. The callers stop
+        // the command listener's engine first (#171), so no I/O is cut here.
+        if Self.quizStartMustReactivate(liveOptions: session.categoryOptions) {
+            let otherAudioPlaying = session.isOtherAudioPlaying
+            do {
+                try session.setActive(false)
+            } catch {
+                Logger.audio.warning("⚠️ Quiet session deactivation before the quiz failed: \(error.localizedDescription, privacy: .public)")
+            }
+            SentryLog.info("quiz start reactivated the session to stop other audio", category: .audio, attributes: [
+                "otherAudioPlaying": otherAudioPlaying,
+                "outputPort": VoiceProcessingPolicy.currentOutputPort(),
+            ])
+        }
 
         // Store current mode
         currentAudioMode = mode
@@ -331,8 +390,7 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
         // .defaultToSpeaker forces output to speaker instead of receiver (louder audio)
         // .allowBluetoothHFP enables Bluetooth microphone input (Hands-Free Profile)
         // .allowBluetoothA2DP enables high-quality Bluetooth playback (A2DP)
-        // Ducking options are applied above — replaces previous .mixWithOthers
-        // because mixing at equal volume made TTS inaudible over music.
+        // No mixing option (see categoryOptions): activating stops other audio.
         try session.setCategory(
             configuration.category,
             mode: configuration.mode,
@@ -355,26 +413,59 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     /// decision B): `.playAndRecord` so the command mic can run, but with
     /// `quietListeningCategoryOptions` — external audio keeps playing, nothing
     /// is ducked or interrupted. The full quiz session (with ducking) is
-    /// applied only by the `startNewQuiz` path via `setupAudioSession(mode:)`.
-    func setupQuietListeningSession() throws {
-        let session = AVAudioSession.sharedInstance()
-        let configuration = SessionConfiguration(
-            category: .playAndRecord,
-            mode: .default,
-            options: Self.quietListeningCategoryOptions
-        )
+    /// applied only by the `startNewQuiz` path via `setupAudioSession(mode:)`;
+    /// that one stops other audio (#243.1).
+    ///
+    /// CARQUIZ-X: `setCategory` / `setActive` wait on the system audio daemon
+    /// (seconds when it is busy), so they run on `sessionQueue`, off the main
+    /// thread. A call while this session is already active does no session
+    /// work at all; it only waits for a switch still in flight.
+    func setupQuietListeningSession() async throws {
+        let configuration = Self.quietListeningConfiguration
+        guard appliedSessionConfiguration != configuration || !isSessionActive else {
+            await sessionQueue.pendingSwitchesFinished()
+            return
+        }
         resetMicCapture() // #204.4 / #204.5 are quiz-only
-        try session.setCategory(
-            configuration.category,
-            mode: configuration.mode,
-            options: configuration.options
-        )
+        // Recorded at request time, in main-actor order, so a setup requested
+        // after this one always overwrites it, never the other way round.
         appliedSessionConfiguration = configuration
-        try session.setActive(true)
-
+        isSessionActive = true
         registerSessionObservers()
+        do {
+            try await sessionQueue.apply(configuration)
+        } catch {
+            isSessionActive = false // the next call tries again
+            throw error
+        }
 
         Logger.audio.info("🎤 Audio session configured for quiet Home listening (mixable, no ducking)")
+    }
+
+    func setupPlaybackOnlySession() throws {
+        sessionQueue.waitForPendingSwitches()
+        let session = AVAudioSession.sharedInstance()
+        let configuration = SessionConfiguration(category: .playback, mode: .default, options: [.mixWithOthers])
+        resetMicCapture()
+        try session.setCategory(configuration.category, mode: configuration.mode, options: configuration.options)
+        appliedSessionConfiguration = configuration
+        try session.setActive(true)
+        registerSessionObservers()
+        Logger.audio.info("Audio session configured for playback only (mixable, no microphone)")
+    }
+
+    /// Leaves any recording-capable session (the quiz's, with its ducking) as
+    /// it is; otherwise applies the quiet Home session, so music keeps playing.
+    /// Still synchronous (text dictation), but ordered on `sessionQueue`.
+    func ensureRecordingSession() throws {
+        sessionQueue.waitForPendingSwitches()
+        guard AVAudioSession.sharedInstance().category != .playAndRecord else { return }
+        let configuration = Self.quietListeningConfiguration
+        resetMicCapture()
+        try sessionQueue.applyNow(configuration)
+        appliedSessionConfiguration = configuration
+        isSessionActive = true
+        registerSessionObservers()
     }
 
     /// Observe route changes (Bluetooth connect/disconnect) and session
@@ -415,6 +506,8 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     /// (Spotify, podcasts) can resume at full volume after the quiz ends.
     /// Safe to call when already inactive — failures are logged, never thrown.
     func deactivateSession() {
+        sessionQueue.waitForPendingSwitches()
+        isSessionActive = false
         let session = AVAudioSession.sharedInstance()
         do {
             try session.setActive(false, options: [.notifyOthersOnDeactivation])
@@ -445,6 +538,7 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     /// and the 5 s stall timer fires `AudioError.playbackFailed` — TTS never
     /// speaks.
     private func activateSessionForPlayback() throws {
+        sessionQueue.waitForPendingSwitches()
         try AVAudioSession.sharedInstance().setActive(true)
     }
 
@@ -465,6 +559,7 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
         }
 
         // Deactivate current session
+        sessionQueue.waitForPendingSwitches()
         try AVAudioSession.sharedInstance().setActive(false)
 
         // Reconfigure with new mode
@@ -493,10 +588,8 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
         // #185 track C: structured, queryable — where the sound went and why.
         AudioService.logRouteChange(change)
 
-        // #131 Track E: breadcrumb every route change (reason only, no PII) so
-        // it can be correlated against volume-change events from
-        // VolumeChangeMonitor — a Bluetooth/route flip is one of the
-        // candidate mechanisms for the founder's volume-drift report.
+        // #131 Track E: breadcrumb every route change (reason only, no PII)
+        // for Sentry correlation.
         let routeCrumb = Breadcrumb(level: .info, category: "audio.route_change")
         routeCrumb.message = "Audio route changed"
         routeCrumb.setData(["reason": String(describing: reason)])
@@ -600,6 +693,7 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
         Task { @MainActor in
             switch phase {
             case .began:
+                self.isSessionActive = false // iOS deactivated it
                 // Interruption started - stop any active operations to prevent corruption.
                 // #67 Part A: route to the correct teardown. The streaming PCM path holds an
                 // AVAudioEngine that the batch stopRecording() never stops — misrouting it
@@ -630,6 +724,7 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
                 // tap on the same question runs against a session iOS deactivated and
                 // fails with "Recording failed" until a TTS replay reactivates it (#100.3).
                 if shouldResume {
+                    self.sessionQueue.waitForPendingSwitches()
                     do {
                         try AVAudioSession.sharedInstance().setActive(true)
                         Logger.audio.info("✅ Audio session interruption ended, reactivated (.shouldResume)")
@@ -751,8 +846,13 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
 
         // Hardware settle time - AVAudioSession needs time to release playback resources
         // and transition to recording mode. Without this delay, recording may start
-        // before hardware is ready, resulting in empty/corrupt recordings (28 bytes)
-        try? await Task.sleep(nanoseconds: 200_000_000) // 200ms
+        // before hardware is ready, resulting in empty/corrupt recordings (28 bytes).
+        // #243.4: after a clip, also until the route has finished sounding it.
+        let settle = Self.recordingSettle(
+            sincePlaybackEnded: playbackEndedAt.map { ContinuousClock.now - $0 },
+            outputLatency: AVAudioSession.sharedInstance().outputLatency
+        )
+        try? await Task.sleep(for: settle)
 
         Logger.audio.debug("🎤 Audio system ready for recording")
     }
@@ -1195,6 +1295,21 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
     /// - `playerIsPlaying` — within its own operation, only a player that never
     ///   reached `.playing` is a stall. Failing unconditionally aborted every TTS
     ///   longer than 5 s and started the thinking-timer mid-read.
+    /// Headroom on top of the route's reported output latency (#243.4).
+    nonisolated static let playbackDrainMargin: Duration = .milliseconds(150)
+
+    /// The wait before a recording opens the mic: the 200 ms hardware settle,
+    /// and after a clip that just ended, long enough for the route to finish
+    /// sounding it. AVPlayer reports the end when its last sample left the app;
+    /// a Bluetooth car plays the route's output latency after that (TF drive
+    /// 2026-11-23: the mic recorded "…skús to znova." under the answer).
+    nonisolated static func recordingSettle(sincePlaybackEnded: Duration?, outputLatency: TimeInterval) -> Duration {
+        let hardware = Duration.milliseconds(200)
+        guard let sincePlaybackEnded else { return hardware }
+        let tail = Duration.milliseconds(Int((outputLatency * 1000).rounded())) + playbackDrainMargin - sincePlaybackEnded
+        return max(hardware, tail)
+    }
+
     nonisolated static func shouldFailStalledPlayback(isCurrentOperation: Bool, playerIsPlaying: Bool) -> Bool {
         isCurrentOperation && !playerIsPlaying
     }
@@ -1322,6 +1437,7 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
             Task { @MainActor [weak self] in
                 self?.isPlaying = false
                 self?.playbackState = .idle
+                self?.playbackEndedAt = .now
                 Logger.audio.info("🔊 Playback completed")
                 self?.emitPlaybackEndBreadcrumb(reason: "completed")
                 continuation.yield(durationSeconds)
@@ -1433,6 +1549,7 @@ final class AudioService: NSObject, ObservableObject, AudioServiceProtocol {
         isPlaying = false
         isPlaybackPaused = false
         playbackState = .idle
+        playbackEndedAt = .now // a cut clip's last samples are still in the route
 
         Logger.audio.info("🔊 Stopped playback")
         emitPlaybackEndBreadcrumb(reason: "stopped")
@@ -1564,4 +1681,13 @@ enum MicrophonePermissionStatus: Equatable {
     case undetermined
     case granted
     case denied
+
+    /// #240.9: `answer_captured.mic_permission`.
+    var analyticsValue: String {
+        switch self {
+        case .undetermined: "undetermined"
+        case .granted: "granted"
+        case .denied: "denied"
+        }
+    }
 }

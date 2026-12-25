@@ -1,0 +1,119 @@
+{
+ "keep": [
+  "4d818d02-817e-428b-869a-fd5abdc7104d",
+  "b54e7bc1-b43e-42c9-a31a-bf6b599cc134",
+  "23e5aa63-1244-47ab-847d-b9a5b83ba3f0",
+  "5afeb27a-cd2c-4e04-ad13-00d50ba15a11",
+  "30b04970-00ec-431d-9d06-16bc90571fdc",
+  "d1159dd7-349f-40fe-abe2-fc0e03a69d07",
+  "d6e26a32-9103-4a81-8938-e63f598c4193",
+  "10fdf57a-6f4d-4cc0-a45b-fae491195d13",
+  "a8d318bb-28a7-4625-937b-8b53aa67fb23",
+  "cec9e346-ddce-45a0-a4a7-423ca9715634",
+  "085f6b76-5ebd-42d2-adc1-c7588bfac537",
+  "a408756a-3943-4d33-91c1-8cc9f0a670d7",
+  "db02a989-c526-4710-b118-6574ed3e46d7",
+  "8966b0a7-6c90-4f9d-aac1-d21265fb1f37"
+ ],
+ "drop": [
+  {
+   "id": "7cbea6de-69f5-4d85-b08a-ccda688d2de8",
+   "why": "dup_live",
+   "note": "LIVE: Через яке чуття їжа під час нежитю здається майже несмачною? -> Нюх",
+   "pass": 1
+  },
+  {
+   "id": "879eb46a-2a99-49a7-b180-bffcb07152d1",
+   "why": "tone",
+   "note": "Too well known; the explanation repeats the kept Mars iron oxide question",
+   "pass": 1
+  },
+  {
+   "id": "39dab60e-ff0e-475d-8c3e-0af3158644ec",
+   "why": "dup_live",
+   "note": "LIVE: Хто першим ступив на Місяць? -> Ніл Армстронг",
+   "pass": 1
+  },
+  {
+   "id": "69d6e82f-6c26-427b-b19c-cc0e22b9ae82",
+   "why": "dup_live",
+   "note": "LIVE: the stork with a spear question, answer З Африки",
+   "pass": 1
+  },
+  {
+   "id": "11d2a6d1-f3a4-49aa-bcdd-5a61269fa89c",
+   "why": "may_change",
+   "note": "Who is the top exporter changes; the source compares Ukraine with Russia",
+   "pass": 1
+  },
+  {
+   "id": "bbc472c0-c213-4df2-bd3c-5159b0dac6a9",
+   "why": "dup_live",
+   "note": "LIVE: Який колір завжди на зовнішньому краї звичайної веселки? -> Червоний",
+   "pass": 1
+  },
+  {
+   "id": "b0f59d72-5038-43c7-b1aa-b7e716a15edc",
+   "why": "dup_live",
+   "note": "LIVE: Newton's apple",
+   "pass": 1
+  },
+  {
+   "id": "948adcd5-bf68-4875-bf78-9b2950f56fa5",
+   "why": "dup_set",
+   "note": "Same willow and aspirin fact as cec9e346, which is shorter",
+   "pass": 1
+  },
+  {
+   "id": "42346a10-1061-4772-96d0-46c7b31d5b45",
+   "why": "dup_live",
+   "note": "LIVE: Яка найбільша тварина за всю історію Землі? -> Синій кит",
+   "pass": 1
+  },
+  {
+   "id": "1cbebb44-44d5-48b1-8682-2a4d26f7f89d",
+   "why": "dup_live",
+   "note": "LIVE: Що їсть велика панда майже весь день? -> Бамбук",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "10fdf57a-6f4d-4cc0-a45b-fae491195d13",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Horseshoe",
+   "why": "Факт вірний (підкова на щастя над дверима), але краще замінити слабке джерело на Вікіпедію."
+  },
+  {
+   "id": "10fdf57a-6f4d-4cc0-a45b-fae491195d13",
+   "field": "source_excerpt",
+   "new": "The horseshoe is a popular good luck charm, often hung over doorways.",
+   "why": "Факт вірний (підкова на щастя над дверима), але краще замінити слабке джерело на Вікіпедію."
+  },
+  {
+   "id": "db02a989-c526-4710-b118-6574ed3e46d7",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Snowflake",
+   "why": "Факт правильний (шість променів, шестикратна симетрія). Але source_url має неправильний домен en.wikipedia.com, а source_excerpt про дванадцять гілок не підтверджує відповідь «шість» прямо. Потрібні правильний URL і кращий уривок."
+  },
+  {
+   "id": "db02a989-c526-4710-b118-6574ed3e46d7",
+   "field": "source_excerpt",
+   "new": "The six \"arms\" of the snowflake, or dendrites, then grow independently from each of the corners of the hexagon.",
+   "why": "Факт правильний (шість променів, шестикратна симетрія). Але source_url має неправильний домен en.wikipedia.com, а source_excerpt про дванадцять гілок не підтверджує відповідь «шість» прямо. Потрібні правильний URL і кращий уривок."
+  },
+  {
+   "id": "8966b0a7-6c90-4f9d-aac1-d21265fb1f37",
+   "field": "alternative_answers",
+   "new": [
+    "білий лелека",
+    "бусол",
+    "бусел",
+    "чорногуз",
+    "бузько",
+    "боцян"
+   ],
+   "why": "Лелека білий гніздиться на стовпах і будівлях, це підтверджено. Сторінка дає назви бусел, чорногуз, бузько, боцян, бусол, тож альтернативи слушні. Не вистачає форми «бусел», основної словникової назви. У поясненні сказано, що вони летять «аж до Африки», а за Вікіпедією це приблизно 10 000 км, тож «тисячі кілометрів» нормально."
+  }
+ ]
+}

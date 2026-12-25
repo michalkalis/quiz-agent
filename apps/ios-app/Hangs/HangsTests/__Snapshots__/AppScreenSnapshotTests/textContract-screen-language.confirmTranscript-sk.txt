@@ -1,9 +1,8 @@
 # texts
 TVOJA ODPOVEĎ
 Paris, I think. Or maybe Lyon.
-Znova
+Image('mic.fill') „Znova“
 Potvrď
-4s
 # identifiers
 confirmation.edit
 confirmation.answer

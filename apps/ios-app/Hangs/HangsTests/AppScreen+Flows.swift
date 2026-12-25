@@ -16,33 +16,48 @@ extension AppScreen {
     func makeFlow() async -> AnyView {
         switch self {
         case .settings: Self.settings()
-        case .onboardingWelcome: await Self.onboarding(advances: 0)
-        case .onboardingFeatures: await Self.onboarding(advances: 1)
-        case .onboardingPermission: await Self.onboarding(advances: 2)
-        case .onboardingDenied: await Self.onboarding(advances: 2, micDenied: true)
         case .signInIdle: Self.signIn(.idle)
         case .signInSigningIn: Self.signIn(.signingIn)
         case .signInFailed: Self.signIn(.failed)
         case .signInCredit: Self.signIn(.idle, purchase: .credit(questionCount: 100))
+        case .signInVoiceCredit: Self.signIn(.idle, purchase: .voiceCredit(voiceAnswers: 100))
         case .signInPack: Self.signIn(.idle, purchase: .customPack(name: "Harry Potter", questionCount: 30, colorKey: "order-1"))
-        case .orderForm, .orderSummary, .orderPreparing, .orderReadyGenerating, .orderReady, .orderFailed:
+        case .orderForm, .orderSummary, .orderPreparing, .orderReadyGenerating, .orderReady, .orderFailed, .orderStillPreparing:
             await makeOrder()
-        case .paywallPack, .paywallAllowanceSpent, .paywallOffline:
+        case .paywallPack, .paywallAllowanceSpent, .paywallOffline, .paywallVoiceOnly:
             await makePaywall()
-        case .homeCredits, .homeSubscriber, .homeGrace, .homeExpired, .homePacks, .homeCategories:
+        case .homeCredits, .homeSubscriber, .homeGrace, .homeExpired, .homePacks, .homePacksLongTitle, .homeCategories:
             await makeHome()
         case .myPacks:
             await makePacks()
         case .myPacksLoadFailed:
             await makePacksLoadFailed()
-        case .dailyEndGood, .dailyEndWeak, .homeDaily, .homeDailyPlayed:
+        case .myPacksEmpty:
+            await makePacksEmpty()
+        case .myPacksSignIn:
+            await makePacksSignIn()
+        case .dailyEndGood, .dailyEndWeak, .homeDaily, .homeDailyPlayed, .homeDailyOffer, .homeDailyPlayedBonus:
             await makeDaily()
-        case .roomLobbyHost, .roomLobbyGuest, .roomQuestion, .roomQuestionHost, .roomReveal, .roomRevealTyped, .roomRevealPaused, .roomFinal, .roomFinalExpanded, .roomRules, .roomRulesLobby, .roomLobbyHostFull:
+        case .roomLobbyHost, .roomLobbyGuest, .roomQuestion, .roomQuestionHost, .roomReveal, .roomRevealTyped, .roomRevealPaused, .roomFinal, .roomFinalExpanded, .roomRules, .roomRulesLobby, .roomLobbyHostFull,
+             .roomQuestionReading, .roomQuestionGrading, .roomRevealCancelled, .roomFinalGuest, .roomRankingShareImage,
+             .roomQuestionPaused, .roomQuestionPausedHost, .roomQuestionTyped, .roomQuestionTypedHost, .roomQuestionRecording, .roomAwaitingQuestion, .roomLobbyHostKids, .roomFinalKids:
             await makeRoom()
         case .recapShareImage:
             makeRecapShareImage()
+        case .sharedQuizRanking, .homeSharedPaste, .roomContentPicker, .roomKidsPicker:
+            await makeSharedQuiz()
         case .profile, .profileNewPlayer, .profileLoadFailed, .allStats:
             await makeProfile()
+        case .homeFamily46, .homeFamily79, .homeFamily1012, .familyBandSheet:
+            await makeFamily()
+        case .homeSilent, .questionSilent, .questionSilentMCQ:
+            makeSilent()
+        case .homeMultiplayer:
+            await makeHomeMultiplayer()
+        case .microphoneExplanation, .voiceExplanation:
+            makeMicrophoneExplanation()
+        case .questionReportSheet, .questionReportSheetFilled, .questionReportThanks, .resultAcceptOffer, .resultAccepted:
+            makeQuestionReport()
         default: preconditionFailure("\(self) is built in AppScreen+Quiz")
         }
     }
@@ -62,19 +77,6 @@ extension AppScreen {
             .environmentObject(appState)
             .environmentObject(NavigationModel())
         )
-    }
-
-    // MARK: Onboarding
-
-    /// `advances` walks welcome → features → permission; `micDenied` then answers
-    /// the permission request with "no", which lands on the denied page.
-    private static func onboarding(advances: Int, micDenied: Bool = false) async -> AnyView {
-        let audio = MockAudioService()
-        audio.micPermissionResult = !micDenied
-        let vm = OnboardingViewModel(audioService: audio, persistenceStore: MockPersistenceStore())
-        for _ in 0 ..< advances { vm.advance() }
-        if micDenied { await vm.requestMicPermission() }
-        return AnyView(OnboardingView(viewModel: vm))
     }
 
     // MARK: Contextual sign-in
@@ -117,14 +119,16 @@ extension AppScreen {
             // Loaded up front: the summary's own `.task` load isn't awaited by a snapshot.
             await vm.loadPrice()
         default:
+            // #240: the foreground budget is spent at once, the pack never finishes.
+            if self == .orderStillPreparing { vm.pollTimeoutSeconds = 0 }
             vm.selectDifficulty(.medium)
             vm.advanceToSummary()
             // Fire-and-forget: `submit()` only returns once the order is terminal,
             // and the parked poll never gets there. Retained by the VM's `pollTask`.
             Task { await vm.submit() }
-            await pumpUntil({ vm.state != .confirming && vm.state != .submitting })
+            await pumpUntil { vm.state != .confirming && vm.state != .submitting }
             if case .polling(nil) = vm.state {
-                await pumpUntil({ if case .polling(nil) = vm.state { false } else { true } })
+                await pumpUntil { if case .polling(nil) = vm.state { false } else { true } }
             }
         }
         return AnyView(OrderPackFlowView(viewModel: vm, onPlayPack: { _ in }, onClose: {}))
@@ -132,10 +136,23 @@ extension AppScreen {
 
     private var orderSnapshot: OrderSnapshot {
         switch self {
-        case .orderPreparing: .mockPending
+        case .orderPreparing, .orderStillPreparing: .mockPending
         case .orderReadyGenerating: .mockGenerating
         case .orderFailed: .mockFailed
+        case .orderReady:
+            // #256.3: a finished pack whose source check dropped some questions.
+            .mockDelivered.withFactCheck(passed: 23, dropped: 7)
         default: .mockDelivered
         }
+    }
+}
+
+extension OrderSnapshot {
+    /// #256.3: the same order with the server's fact-check counts.
+    func withFactCheck(passed: Int?, dropped: Int?) -> OrderSnapshot {
+        var copy = self
+        copy.factcheckPassedCount = passed
+        copy.factcheckDroppedCount = dropped
+        return copy
     }
 }

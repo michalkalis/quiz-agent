@@ -1,0 +1,93 @@
+{
+ "keep": [
+  "e6200f37-587e-40b9-b0b1-37152dfd18bf",
+  "98cabe93-2ef8-48c3-8234-a4df376aef80",
+  "6f3e36ee-07a8-4d0a-88a3-083ecaacc486",
+  "48a2a7d1-a88e-4214-b620-37d037ea9f60",
+  "a717b615-91da-4654-9a32-b7169dcfd04f",
+  "0a70ec30-7b23-4c3d-aeaf-1e3bc9416268",
+  "d16624ca-0e23-4fda-86e6-3067ca5c4450",
+  "73eae269-41a4-4036-8df1-e88525d7d6e6",
+  "5a600158-350a-4e46-b60e-2e54f6b51c85",
+  "a0b4f0eb-714e-455e-a795-0f2a745f216d",
+  "d1eba29f-82ff-440f-90cf-d0f1d7ba4c78",
+  "0a42e6ee-b945-4e97-ad8f-7bfb6df8fab0",
+  "4480362e-dcb2-4ec2-9812-5e0a038c3bdc",
+  "1d185643-91f6-4188-b213-1a89b1d7c386",
+  "7ac01897-d05a-4004-86c0-450f2b6e275d",
+  "1d5e1624-8ccb-40e0-b350-a63108be4eba",
+  "8895fd9c-2de1-43d1-aa72-f52258122b03",
+  "6619d96a-e0ef-40d4-8fd6-46499c97d875",
+  "25c30e40-fd96-4403-a6c3-cf9fd37aef43",
+  "dbb6081b-224b-4b75-a77c-61ec913747ba",
+  "577f5e4d-9f87-4347-9c08-f65d6f137755",
+  "9246ef4b-8d7d-4d22-80c5-76ad12479bef",
+  "5121db17-99d9-44d0-893d-2df2ef627303",
+  "f9447154-164a-4107-8373-d57e62845957",
+  "d29c88d0-ff51-4e73-8fde-81571810654b",
+  "ef463fde-7224-4c8d-a788-3f30e298e6ba",
+  "7a603e96-c3e4-4875-9c18-4d30e2a735ef",
+  "62e5b717-fb6f-4d9f-89e4-5ce5fdc23d4a",
+  "9790c0de-4b1f-4e8e-a33f-e3fcb6af8d3b",
+  "7019fa9e-23bd-4d8c-a8c6-a519239ec0a4",
+  "612b24cc-5592-4394-9a18-8a0729e2133f",
+  "fd6877e3-6654-4a44-a829-b301ab054ba0",
+  "b355e52c-a030-4584-813a-ffdfb1e0d9a0",
+  "176065e7-ec00-4308-bf82-d5759c49f8db"
+ ],
+ "drop": [
+  {
+   "id": "2708a0ad-e8df-40cf-9dcf-716a8806d6b6",
+   "why": "dup_live",
+   "note": "A LIVE question already says that people in Gloucestershire chase a rolling cheese",
+   "pass": 1
+  },
+  {
+   "id": "e36b5eb9-d24c-415c-8252-8436484ccca4",
+   "why": "dup_live",
+   "note": "A LIVE question already describes Panenka's lob into the middle of the goal in 1976",
+   "pass": 1
+  },
+  {
+   "id": "f341251b-cb29-4ebe-a731-5d947f522429",
+   "why": "tone",
+   "note": "cliché that everyone knows",
+   "pass": 1
+  },
+  {
+   "id": "673a704d-1bcd-4bd5-8b9b-4a571f421ccb",
+   "why": "verify_drop",
+   "note": "Ročné obdobia na esách sú len pri vzore 'Hungarian Seasons'/Tell; nie všetky sedmové karty ich majú, zdroj to pre sedmové karty všeobecne nepotvrdzuje. Nejednoznačné.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "7ac01897-d05a-4004-86c0-450f2b6e275d",
+   "field": "alternative_answers",
+   "new": [
+    "ľudský moč",
+    "močenie"
+   ],
+   "why": "Fakt platí (moč a pot tvoria chloramíny), ale slangové alternatívy ('cikanie', 'šteky') sú nevhodné."
+  },
+  {
+   "id": "62e5b717-fb6f-4d9f-89e4-5ce5fdc23d4a",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Water_polo",
+   "why": "Fact is right (field players cannot touch the pool bottom in water polo), but the cited goalkeeper page does not support it, and the claim that the goalkeeper may stand on the bottom is not verified (it depends on pool depth). Use the main Water polo article and drop the goalkeeper claim."
+  },
+  {
+   "id": "62e5b717-fb6f-4d9f-89e4-5ce5fdc23d4a",
+   "field": "source_excerpt",
+   "new": "It is typically played in an all-deep pool where players cannot touch the bottom.",
+   "why": "Fact is right (field players cannot touch the pool bottom in water polo), but the cited goalkeeper page does not support it, and the claim that the goalkeeper may stand on the bottom is not verified (it depends on pool depth). Use the main Water polo article and drop the goalkeeper claim."
+  },
+  {
+   "id": "62e5b717-fb6f-4d9f-89e4-5ce5fdc23d4a",
+   "field": "explanation",
+   "new": "Hráči vodného póla musia počas hry plávať alebo šliapať vodu, pretože bazén je zvyčajne hlboký a dno nedosiahnu.",
+   "why": "Fact is right (field players cannot touch the pool bottom in water polo), but the cited goalkeeper page does not support it, and the claim that the goalkeeper may stand on the bottom is not verified (it depends on pool depth). Use the main Water polo article and drop the goalkeeper claim."
+  }
+ ]
+}

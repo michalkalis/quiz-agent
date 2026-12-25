@@ -82,7 +82,7 @@ struct QuizPauseResumeTests {
         vm.togglePause()
         await readOut.value
 
-        #expect(audio.playOpusCallCount == 1, "play continues the SAME clip — the question is not restarted")
+        #expect(audio.nonPhasePlayCount == 1, "play continues the SAME clip — the question is not restarted")
         await pumpUntil({ vm.thinkingTimeCountdown == 10 }, "the finished read never armed the think window")
     }
 
@@ -127,7 +127,7 @@ struct QuizPauseResumeTests {
         vm.togglePause()
 
         await pumpUntil({ vm.thinkingTimeCountdown == 10 }, "play did not arm the think window")
-        #expect(audio.playOpusCallCount == 1, "play read the question again although nothing was cut")
+        #expect(audio.nonPhasePlayCount == 1, "play read the question again although nothing was cut")
         vm.quizTimersController.cancelThinkingTime()
     }
 
@@ -243,12 +243,13 @@ struct QuizPauseResumeTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // The full bar shows the state word and a trailing "6 s"; the slim
-            // bar a short screen gets folds the seconds into its caption.
-            let fullBar = (try? tree.find(viewWithAccessibilityIdentifier: "listen-bar.seconds").text().string())
-                == "6 s"
-            let slimBar = (try? tree.find(text: "THINK. LISTENING IN 6 S")) != nil
-            #expect(fullBar || slimBar, "the bar lost the think state and its frozen 6 s")
+            // Founder 2026-12-10: only a Timed game shows seconds (the line on the card),
+            // and a Timed game has no pause. A paused game keeps the frozen 6 s in the
+            // model and draws no number, but never the reading caption.
+            #expect(vm.answerWindowRemaining == 6, "the screen lost the think state and its frozen 6 s")
+            #expect(throws: (any Error).self, "an untimed game shows no seconds line") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.countdown")
+            }
             #expect(throws: (any Error).self, "the bar claims the app is reading while it is paused and silent") {
                 try tree.find(text: "Reading the question")
             }

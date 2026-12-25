@@ -334,6 +334,11 @@ def _row_matches(filters: dict, row: dict) -> bool:
         elif isinstance(value, dict) and "$in" in value:
             if row.get(key) not in value["$in"]:
                 return False
+        elif isinstance(value, dict) and "$not_prefix_or_null" in value:
+            if row.get(key) is not None and row[key].startswith(
+                value["$not_prefix_or_null"]
+            ):
+                return False
         elif row.get(key) != value:
             return False
     return True
@@ -379,6 +384,33 @@ def test_native_rows_reach_only_their_own_language(
         assert _row_matches(filters, row) is (session_language in served_to), (
             session_language
         )
+
+
+@pytest.mark.parametrize(
+    "preferred,row_category,served",
+    [
+        # #242: "all categories" never reaches a rotating extra category ...
+        ([], "extra-techno", False),
+        ([], "science", True),
+        # ... but an unlabelled row (classifier miss) stays playable ...
+        ([], None, True),
+        # ... and a player who picked the extra category on purpose gets it.
+        (["extra-techno"], "extra-techno", True),
+        (["extra-techno"], "science", False),
+    ],
+)
+def test_extra_category_only_served_when_asked_for(preferred, row_category, served):
+    session = QuizSession(
+        session_id="sess_test",
+        current_difficulty="medium",
+        language="en",
+        preferred_categories=preferred,
+    )
+    row = {**_BASE_ROW, "category": row_category}
+
+    filters = _retriever()._build_metadata_filters("medium", session)
+
+    assert _row_matches(filters, row) is served
 
 
 def test_custom_pack_branch_has_no_language_filter():
@@ -438,3 +470,71 @@ def test_pack_session_ignores_skip_local_questions():
     filters = _retriever()._build_metadata_filters("medium", session)
 
     assert "local_scope" not in filters
+
+
+def test_ordinary_session_keeps_only_unbanded_rows():
+    # #236: a question written for a child band must never reach an ordinary
+    # session, and every session is ordinary unless it asks for a band (old
+    # builds never do). `None` is the store's IS NULL, like `pack_id`.
+    session = QuizSession(session_id="s", current_difficulty="medium", language="sk")
+
+    filters = _retriever()._build_metadata_filters("medium", session)
+
+    assert "age_band" in filters and filters["age_band"] is None
+
+
+def test_band_session_asks_for_exactly_its_band():
+    session = QuizSession(
+        session_id="s", current_difficulty="medium", language="sk", age_band="kids_7_9"
+    )
+
+    filters = _retriever()._build_metadata_filters("medium", session)
+
+    assert filters["age_band"] == "kids_7_9"
+
+
+def test_pack_session_ignores_age_band():
+    # A child-band pack (#236 task 236.1) is the closed set the player paid
+    # for: its rows carry the band, and the pack must still play in full.
+    session = QuizSession(
+        session_id="s", current_difficulty="medium", language="sk", pack_id="pack-1"
+    )
+
+    filters = _retriever()._build_metadata_filters("medium", session)
+
+    assert "age_band" not in filters
+
+
+def _lang_filters(language: str) -> dict:
+    session = QuizSession(
+        session_id="sess_test", current_difficulty="medium", language=language
+    )
+    return _retriever()._build_metadata_filters("medium", session)
+
+
+def test_ukrainian_session_gets_only_native_rows():
+    """#231: no Ukrainian translation is stored or approved, so an English row
+    served to a Ukrainian player would be a live machine translation with no
+    Russian check, no Ukrainian topic policy and no human approval. Native-only
+    means a plain language equality, with no English branch at all."""
+    filters = _lang_filters("uk")
+
+    assert filters["language"] == "uk"
+    assert "$or" not in filters
+    assert "language_dependent" not in filters
+
+
+def test_en_sk_cs_filters_are_exactly_as_before_231():
+    """The hot path for the three live languages must not move: English and
+    legacy rows (+ native rows for sk/cs), language-dependent ones excluded
+    outside English."""
+    english = {"language": {"$in_or_null": ["en"]}}
+    assert _lang_filters("en")["language"] == english["language"]
+    assert "$or" not in _lang_filters("en")
+    for lang in ("sk", "cs"):
+        filters = _lang_filters(lang)
+        assert filters["$or"] == [
+            {"language": {"$in_or_null": ["en"]}, "language_dependent": False},
+            {"language": lang},
+        ]
+        assert "language" not in filters

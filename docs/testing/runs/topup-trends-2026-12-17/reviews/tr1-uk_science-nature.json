@@ -1,0 +1,47 @@
+{
+ "keep": [
+  "2d19c0be-6437-4578-9ee3-88ca45371d7f",
+  "7d9d515d-97e2-4c81-9736-d628cf03c51a",
+  "e6ec61a6-731b-4d20-a50f-d3e04a055b80",
+  "e54dc69d-c7f6-4849-b43b-c5b633019312",
+  "d053ac38-b5d8-49b5-b8c0-289ca33a4c4e",
+  "39d92d81-a3aa-48f8-81ee-24e3540afb6d",
+  "4966a1d3-5c49-45c5-9398-9bc9619dd4ed",
+  "25163f65-2d69-4456-8d11-7a92fefc1e54",
+  "55ae76e5-33c6-422f-a18f-c1730e555a60",
+  "b39eabd4-ab54-4e69-ab0f-1f7da2dce793",
+  "62788cca-e5f4-47d7-8caa-bfece0be0c83",
+  "d6dc8f97-cc19-48a7-bcf5-775e05a3fe71",
+  "8242c2eb-aaad-4cb1-9956-554f330a0fc2",
+  "0e771c48-16c4-4c82-958f-dae282df7987",
+  "440c9afd-68b1-48ed-8511-6fc536e9c56c"
+ ],
+ "drop": [
+  {
+   "id": "8afcbd05-66cc-40c1-99fb-333c385f6e0b",
+   "why": "dup_live",
+   "note": "LIVE: Скільки світанків щодоби бачать астронавти на МКС? -> 16",
+   "pass": 1
+  },
+  {
+   "id": "3312bd4c-5770-43f7-b351-28f94f27afdc",
+   "why": "dup_live",
+   "note": "LIVE: 16 sunrises on the ISS",
+   "pass": 1
+  },
+  {
+   "id": "c3584334-798f-43f8-a30d-a0d84b35995a",
+   "why": "dup_set",
+   "note": "Same fact as 39d92d81 (rovers left on the Moon); kept 39d92d81 for its shorter spoken answer",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "d053ac38-b5d8-49b5-b8c0-289ca33a4c4e",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Gene_Cernan",
+   "why": "Fact correct (Cernan last to walk on the Moon, boarded LM after Schmitt); only the source_url uses a non-standard host."
+  }
+ ]
+}

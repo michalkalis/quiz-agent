@@ -115,6 +115,7 @@ struct ContextualSignInSheet: View {
         switch purchase {
         case .plus: "Save your Plus"
         case .credit: "Save your credit"
+        case .voiceCredit: "Save your voice answers"
         case .customPack: "Save your pack"
         }
     }
@@ -123,6 +124,7 @@ struct ContextualSignInSheet: View {
         switch purchase {
         case .plus: "Signing in links Trubbo Plus to your Apple account, so it stays with you on a new phone or after reinstalling."
         case .credit: "Your credit is only on this phone for now. Sign in with Apple and it stays with you on a new phone or after reinstalling."
+        case .voiceCredit: "Your voice answers from the pack are only on this phone for now. Sign in with Apple and they stay with you on a new phone or after reinstalling."
         case .customPack: "Your pack is only on this phone for now. Sign in with Apple and it stays with you on a new phone or after reinstalling."
         }
     }

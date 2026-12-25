@@ -1,0 +1,54 @@
+{
+ "keep": [
+  "19c9ca1e-e3f7-45c9-a03d-857d99e39604",
+  "3de242b8-786d-4ef1-b1c5-57c75653a634",
+  "2497dfbc-f69a-42e2-9f54-ade016c0c206",
+  "3c413f24-a9ba-42ef-a606-0d9989aac682"
+ ],
+ "drop": [
+  {
+   "id": "f6281793-319e-4c8e-a2f4-d43edfddba4d",
+   "why": "violence",
+   "note": "Answer is the sitting US president: current politics.",
+   "pass": 1
+  },
+  {
+   "id": "db979da2-8a26-4166-819c-e4d527b7bf41",
+   "why": "spoiler",
+   "note": "Explanation gives away the plot: the king's murder, the revenge and the ending.",
+   "pass": 1
+  },
+  {
+   "id": "b25d6e2a-979c-485e-8795-e9cb8f13c6ef",
+   "why": "dup_live",
+   "note": "LIVE already asks which country Popoluška's castle is in (Germany).",
+   "pass": 1
+  },
+  {
+   "id": "90fa3001-584d-4cbe-89d3-3fe3496e70e3",
+   "why": "fact_doubt",
+   "note": "Explanation says 2003; the source describes a different concert on 21 Sept 2007. Year and details aren't backed by the source.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "19c9ca1e-e3f7-45c9-a03d-857d99e39604",
+   "field": "explanation",
+   "new": "V roku 2011 ho americký astronaut Andrew Feustel vzal raketoplánom Endeavour (misia STS-134) na Medzinárodnú vesmírnu stanicu. Celý let trval takmer 16 dní.",
+   "why": "Krtko naozaj letel s Feustelom na Endeavour (STS-134, 2011). Vysvetlenie je ale nepresné: na ISS bol okolo 12 dní, celý let trval takmer 16 dní. Opravené je vysvetlenie aj zdroj, lebo radio.cz je len predstartový článok."
+  },
+  {
+   "id": "19c9ca1e-e3f7-45c9-a03d-857d99e39604",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/STS-134",
+   "why": "Krtko naozaj letel s Feustelom na Endeavour (STS-134, 2011). Vysvetlenie je ale nepresné: na ISS bol okolo 12 dní, celý let trval takmer 16 dní. Opravené je vysvetlenie aj zdroj, lebo radio.cz je len predstartový článok."
+  },
+  {
+   "id": "19c9ca1e-e3f7-45c9-a03d-857d99e39604",
+   "field": "source_excerpt",
+   "new": "Endeavour launched on May 16, 2011, and landed on June 1, 2011.",
+   "why": "Krtko naozaj letel s Feustelom na Endeavour (STS-134, 2011). Vysvetlenie je ale nepresné: na ISS bol okolo 12 dní, celý let trval takmer 16 dní. Opravené je vysvetlenie aj zdroj, lebo radio.cz je len predstartový článok."
+  }
+ ]
+}

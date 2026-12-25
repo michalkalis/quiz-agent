@@ -25,6 +25,8 @@ import os
 struct AnswerDetectionSession {
     let minSpeechDuration: TimeInterval
     let startedAt: AnyClock<Duration>.Instant
+    /// #263.9: audio at the start kept but not judged (the go-tone).
+    var ignoredLeadSecs: TimeInterval = 0
     var speechDetectorResults = 0
     var energyHeardSpeech = false
     /// #204: the neural detector's verdicts, and whether it stopped scoring
@@ -59,11 +61,26 @@ extension SilenceDetectionService {
             inputLevelChannel.yield(InputLevel(db: sample.db, noiseFloorDb: energyVAD.noiseFloorDb))
             return
         }
+        // #263.9: the go-tone at the start of the answer is kept, not judged.
+        // A floor still calibrating takes it (the lower quartile ignores a
+        // 140 ms tone); a measured one is left alone.
+        if var session = answerSession, session.audioSecs + 1e-6 < session.ignoredLeadSecs,
+           energyVAD.noiseFloorDb != nil {
+            session.levelBuffers += 1
+            session.audioSecs += sample.duration
+            answerSession = session
+            inputLevelChannel.yield(InputLevel(db: sample.db, noiseFloorDb: energyVAD.noiseFloorDb))
+            return
+        }
         let wasSpeaking = primarySpeaking || speechDetectorSpeaking
         let wasPrimarySpeaking = primarySpeaking
         energySpeaking = energyVAD.process(sample)
         let probability = currentProbability(sample)
         neuralSpeaking = neuralGate.process(probability: probability, duration: sample.duration)
+        // #260: a steady-noise release dates the silence back to where the
+        // level went flat — the answer ended there.
+        let silenceLagSecs = wasPrimarySpeaking && !primarySpeaking && !usesNeuralDetector
+            ? energyVAD.steadyReleaseSecs : 0
         inputLevelChannel.yield(InputLevel(db: sample.db, noiseFloorDb: energyVAD.noiseFloorDb))
         if primarySpeaking { utterancePeakDb = max(utterancePeakDb, sample.db) }
         if var session = answerSession {
@@ -74,7 +91,7 @@ extension SilenceDetectionService {
             if primarySpeaking && !wasPrimarySpeaking && session.firstSpeechSecs == nil {
                 session.firstSpeechSecs = session.audioSecs + sample.duration
             }
-            if !primarySpeaking && wasPrimarySpeaking { session.lastSpeechEndSecs = session.audioSecs }
+            if !primarySpeaking && wasPrimarySpeaking { session.lastSpeechEndSecs = session.audioSecs - silenceLagSecs }
             session.audioSecs += sample.duration
             if energySpeaking { session.energyHeardSpeech = true }
             if neuralSpeaking { session.neuralHeardSpeech = true }
@@ -82,7 +99,7 @@ extension SilenceDetectionService {
             fallBackIfNeuralSilent(&session, scored: probability != nil, duration: sample.duration)
             answerSession = session
         }
-        applyCombinedSpeech(wasSpeaking: wasSpeaking)
+        applyCombinedSpeech(wasSpeaking: wasSpeaking, silenceLagSecs: silenceLagSecs)
     }
 
     /// One result from Apple's SpeechDetector (only when paired). Apple
@@ -105,16 +122,17 @@ extension SilenceDetectionService {
     /// Move the state machine on the combined opinion. Idempotent: called on
     /// every detector input, it only acts on a change (plus the per-event
     /// silence re-check the clock-driven check backs up).
-    private func applyCombinedSpeech(wasSpeaking: Bool) {
+    private func applyCombinedSpeech(wasSpeaking: Bool, silenceLagSecs: TimeInterval = 0) {
         let speaking = primarySpeaking || speechDetectorSpeaking
         guard speaking else {
             switch state {
             case let .speechActive(speechStart):
-                let now = clock.now
-                state = .silenceAccumulating(speechStart: speechStart, since: now)
-                scheduleSilenceCheck(since: now)
+                let lag = Duration.milliseconds(Int((silenceLagSecs * 1000).rounded()))
+                let since = max(speechStart, clock.now.advanced(by: .zero - lag))
+                state = .silenceAccumulating(speechStart: speechStart, since: since)
+                scheduleSilenceCheck(since: since)
                 speechActivityChannel.yield(.paused(
-                    speechSecs: speechStart.duration(to: now).timeInterval, peakDb: utterancePeakDb
+                    speechSecs: speechStart.duration(to: since).timeInterval, peakDb: utterancePeakDb
                 ))
                 Logger.voice.debug("🔇 Silence detection: silence started after speech")
             case .silenceAccumulating:
@@ -128,7 +146,7 @@ extension SilenceDetectionService {
         // Barge-in: only when TTS is playing on an external audio route (echo
         // from the device speaker would trigger false positives). Fired on the
         // rising edge only — the energy detector reports every buffer.
-        if isTTSPlaybackActive && isExternalAudioRoute() {
+        if isTTSPlaybackActive, isExternalAudioRoute() {
             if !wasSpeaking {
                 bargeInChannel.yield(())
                 Logger.voice.info("🗣️ Barge-in: speech detected during TTS on external route")
@@ -249,9 +267,14 @@ extension SilenceDetectionService {
 
     // MARK: - Answer detection session
 
-    func beginAnswerDetection(minSpeechDuration: TimeInterval) {
+    func beginAnswerDetection(minSpeechDuration: TimeInterval, carriesNoiseFloor: Bool, ignoredLeadSecs: TimeInterval) {
+        let floor = carriesNoiseFloor ? energyVAD.noiseFloorDb : nil
         resetSpeechDetection()
-        answerSession = AnswerDetectionSession(minSpeechDuration: minSpeechDuration, startedAt: clock.now)
+        // #263.9: speech state is never carried (H3), the cabin's floor may be.
+        if let floor { energyVAD = EnergyVAD(noiseFloorDb: floor) }
+        answerSession = AnswerDetectionSession(
+            minSpeechDuration: minSpeechDuration, startedAt: clock.now, ignoredLeadSecs: ignoredLeadSecs
+        )
     }
 
     func endAnswerDetection() -> AnswerDetectionReport {

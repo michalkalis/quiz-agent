@@ -55,6 +55,10 @@ nonisolated struct Question: Codable, Identifiable, Equatable, Sendable {
     /// questions and on anything decoded from before the field existed, which
     /// then keeps the legacy letter labels (`optionLabel(for:)`).
     let optionLabels: [String: String]?
+    /// #256.2: true only when the server holds a record that this question
+    /// passed the web fact-check. Absent otherwise, and sent to every build
+    /// (unlike `reviewBadge`). Drives "Verified · source" on the result card.
+    let factChecked: Bool?
 
     /// Whether this question has an associated image
     var hasImage: Bool {
@@ -97,6 +101,7 @@ nonisolated struct Question: Codable, Identifiable, Equatable, Sendable {
         case translationLanguage = "translation_language"
         case reviewNote = "review_note"
         case optionLabels = "option_labels"
+        case factChecked = "fact_checked"
     }
 
     /// Backward-compatible decoder — `ageAppropriate` is optional so existing
@@ -127,6 +132,7 @@ nonisolated struct Question: Codable, Identifiable, Equatable, Sendable {
         translationLanguage = try container.decodeIfPresent(String.self, forKey: .translationLanguage)
         reviewNote = try container.decodeIfPresent(String.self, forKey: .reviewNote)
         optionLabels = try container.decodeIfPresent([String: String].self, forKey: .optionLabels)
+        factChecked = try container.decodeIfPresent(Bool.self, forKey: .factChecked)
     }
 
     init(
@@ -153,7 +159,8 @@ nonisolated struct Question: Codable, Identifiable, Equatable, Sendable {
         reviewBadge: String? = nil,
         translationLanguage: String? = nil,
         reviewNote: String? = nil,
-        optionLabels: [String: String]? = nil
+        optionLabels: [String: String]? = nil,
+        factChecked: Bool? = nil
     ) {
         self.id = id
         self.question = question
@@ -179,6 +186,7 @@ nonisolated struct Question: Codable, Identifiable, Equatable, Sendable {
         self.translationLanguage = translationLanguage
         self.reviewNote = reviewNote
         self.optionLabels = optionLabels
+        self.factChecked = factChecked
     }
 }
 
@@ -228,6 +236,17 @@ extension Question {
             imageSubtype: nil,
             explanation: "Paris has been the capital of France since the 10th century.",
             generatedBy: "claude-opus-4.6"
+        )
+
+        /// `preview` with a stored fact-check record (#256.2): the result card
+        /// reads "Verified · source".
+        static let previewFactChecked = Question(
+            id: preview.id, question: preview.question, type: preview.type,
+            possibleAnswers: nil, difficulty: preview.difficulty, topic: preview.topic,
+            category: preview.category, sourceUrl: preview.sourceUrl,
+            sourceExcerpt: preview.sourceExcerpt, mediaUrl: nil, imageSubtype: nil,
+            explanation: preview.explanation, generatedBy: preview.generatedBy,
+            factChecked: true
         )
 
         /// Long Slovak question exercising every caron in Latin Extended-A

@@ -28,6 +28,19 @@ class DailyBestHit(BaseModel):
     text: str = Field(description="Crowd line for it, e.g. 'Vedeli to len 2 z 9.'")
 
 
+class DailyQuestionReview(BaseModel):
+    """One question of a finished challenge, to re-read later (#251)."""
+
+    question_id: str
+    question: str = Field(description="As the player saw it, in the play language")
+    answer: str = Field(description="The correct answer")
+    explanation: Optional[str] = None
+    source_url: Optional[str] = None
+    knew: Optional[bool] = Field(
+        default=None, description="Knew it, missed it, or null if never answered"
+    )
+
+
 class DailySummary(BaseModel):
     """A finished challenge, computed live on every request."""
 
@@ -48,6 +61,11 @@ class DailySummary(BaseModel):
     best_hit: Optional[DailyBestHit] = Field(
         default=None, description="The rarest question the player knew, shown last"
     )
+    questions: Optional[List[DailyQuestionReview]] = Field(
+        default=None,
+        description="#251 the day's questions in play order with answers and "
+        "explanations; only ever sent once the player has finished",
+    )
 
 
 class DailyChallengeState(BaseModel):
@@ -56,3 +74,43 @@ class DailyChallengeState(BaseModel):
     status: Literal["not_played", "in_progress", "played"]
     total: int = Field(description="Questions in the challenge")
     summary: Optional[DailySummary] = None
+    bonus_offer: Optional[int] = Field(
+        default=None,
+        description="Extra questions for the rest of the day after finishing; "
+        "null for subscribers or when the reward is off",
+    )
+    bonus_left: Optional[int] = Field(
+        default=None,
+        description="Null until today's challenge is finished, then the bonus "
+        "questions still left (0 after midnight or when used up); null for subscribers",
+    )
+    days_played: int = Field(
+        default=0, description="Finished daily challenges, all dates, never resets"
+    )
+
+
+class DailyCrewMember(BaseModel):
+    """One row of the week's crew table (#239)."""
+
+    member_id: Optional[str] = Field(
+        default=None,
+        description="Opaque id to remove this person; null on the player's own row",
+    )
+    name: Optional[str] = Field(
+        default=None, description="Their name in the app; null on the player's own row"
+    )
+    points: int = Field(description="Rarity points from Monday to the given date")
+    today: int = Field(description="Rarity points on the given date")
+    days: int = Field(description="Days played this week")
+    place: int = Field(default=0, description="1 = most points; equal points share it")
+    is_you: bool = False
+
+
+class DailyCrew(BaseModel):
+    """Everyone the player swapped a daily link with who is in this week (#239).
+    Empty ``members`` = no crew yet (the app shows how one forms)."""
+
+    week_start: str = Field(description="Monday of the week, YYYY-MM-DD")
+    members: List[DailyCrewMember] = Field(
+        description="Best first, the player included; empty when no crew"
+    )

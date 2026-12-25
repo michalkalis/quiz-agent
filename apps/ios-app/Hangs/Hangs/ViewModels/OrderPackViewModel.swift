@@ -42,10 +42,13 @@ final class OrderPackViewModel: ObservableObject {
         /// before the first `getOrder` answers.
         case polling(OrderSnapshot?)
         case delivered(OrderSnapshot)
-        /// `retryable: false` means "Try again" would be a lie: the order is
-        /// still pending/in_progress server-side, and the backend's retry
-        /// endpoint 409s anything that isn't `failed` (orders.py). The soft
-        /// poll-timeout is the only such case — the pack is still coming.
+        /// The foreground poll ran out of its budget while the order is still
+        /// pending/in_progress server-side: the pack is still coming and lands
+        /// in My packs. Not a failure (#240, 240.9), and nothing to retry: the
+        /// backend's retry endpoint 409s anything that isn't `failed`.
+        case stillPreparing
+        /// `retryable: false` means "Try again" would be a lie: the order can
+        /// never run again (refunded, retry budget spent).
         case failed(String, retryable: Bool)
     }
 
@@ -53,6 +56,11 @@ final class OrderPackViewModel: ObservableObject {
     /// server enforces no minimum, and the old 10-char rule rejected perfectly
     /// good one-word topics ("Bratislava").
     static let maxPromptLength = 1000
+
+    /// Hard cap on what the field holds. Above `maxPromptLength` so a paste
+    /// that runs a little long stays editable (red counter, Order disabled)
+    /// instead of being cut silently; a huge paste can't bloat the field.
+    static let maxPromptInputLength = 2 * maxPromptLength
 
     /// Consecutive `getOrder` failures tolerated before the poll gives up with
     /// `.failed`. A transient network/timeout blip on cellular must NOT dead-end a
@@ -82,6 +90,11 @@ final class OrderPackViewModel: ObservableObject {
     /// default; `isValid` stays false while this is nil.
     @Published private(set) var difficulty: PackDifficulty?
 
+    /// Who the pack is written for (#236, 236.1). Adults unless the buyer picks
+    /// a child band; a default, so it never holds the order back. Kept across
+    /// orders like the prompt it belongs to.
+    @Published private(set) var audience: PackAudience = .adults
+
     /// Wire language of the ordered pack. Written only through
     /// `selectLanguage(_:)` so the view model can tell an explicit user choice
     /// from the value it preselects out of the global quiz language.
@@ -100,6 +113,16 @@ final class OrderPackViewModel: ObservableObject {
     /// True while an unspent, already-paid proof waits (an interrupted earlier
     /// order). It is spent before any new charge, so it decides the size.
     @Published private(set) var isSizeFixedByPendingPurchase = false
+
+    /// #233: the topic check for `checkedPrompt` is running / came back.
+    @Published private(set) var isCheckingTopic = false
+    @Published private(set) var topicVerdict: TopicVerdict?
+    /// The trimmed text `topicVerdict` belongs to: an edit makes it stale, so
+    /// the blocked notice goes away as soon as the player changes the topic.
+    private var checkedPrompt: String?
+    /// The audience `topicVerdict` was given for: a child band is checked at a
+    /// stricter tier (#236), so switching it asks again.
+    private var checkedAudience: PackAudience?
 
     private let service: PackOrderServiceProtocol
     private let purchaseService: PackPurchaseServiceProtocol
@@ -200,9 +223,11 @@ final class OrderPackViewModel: ObservableObject {
         isPromptValid && difficulty != nil
     }
 
-    /// Live character count of the trimmed prompt (for the counter UI).
+    /// Live character count of the trimmed prompt (for the counter UI), in
+    /// Unicode scalars like the server's check: counted as characters, a
+    /// prompt with emoji could pass here and be refused after the purchase.
     var trimmedPromptCount: Int {
-        prompt.trimmingCharacters(in: .whitespacesAndNewlines).count
+        prompt.trimmingCharacters(in: .whitespacesAndNewlines).unicodeScalars.count
     }
 
     /// #182: the snapshot to offer "Start quiz" for. A pack becomes playable at
@@ -235,16 +260,16 @@ final class OrderPackViewModel: ObservableObject {
     /// in-flight one is shown exactly where it is, so reopening lands on
     /// "Preparing", never back on the form the user already paid from.
     ///
-    /// A `.failed` order is NOT automatically finished business: a poll timeout
-    /// or a run of network errors leaves a PAID, server-side order behind.
+    /// A `.failed` order is NOT automatically finished business: a run of
+    /// network errors leaves a PAID, server-side order behind.
     /// Resetting there would hand the user a fresh form whose next submit
     /// charges them a second time for the same pack (review finding 1), so the
     /// failed state is kept — with its order id, its proof and its "Try again" —
     /// unless nothing was ever paid for.
     ///
-    /// The one paid case that *is* actionable on reopen is the soft timeout: the
-    /// order is alive server-side, so reopening resumes the poll on a fresh
-    /// budget rather than parking the user on "Still working" forever. That
+    /// The one paid case that *is* actionable on reopen is `.stillPreparing`:
+    /// the order is alive server-side, so reopening resumes the poll on a fresh
+    /// budget rather than parking the user on "Still preparing" forever. That
     /// completes dismiss ≠ cancel — the pack keeps coming, and the sheet catches
     /// up with wherever it got to (delivered, or a real retryable failure).
     func prepareForPresentation(defaultLanguage: String) {
@@ -252,7 +277,7 @@ final class OrderPackViewModel: ObservableObject {
         switch state {
         case .delivered:
             resetForNewOrder(defaultLanguage: defaultLanguage)
-        case .failed(_, retryable: false):
+        case .stillPreparing, .failed(_, retryable: false):
             if let orderId {
                 resumePolling(orderId: orderId)
             } else if purchaseService.pendingProof() == nil {
@@ -314,6 +339,53 @@ final class OrderPackViewModel: ObservableObject {
         difficulty = level
     }
 
+    /// Explicit audience pick (form buttons, #236).
+    func selectAudience(_ choice: PackAudience) {
+        audience = choice
+    }
+
+    /// #233: the form's "Continue". Checks the topic before the summary (and
+    /// so before any payment): `blocked` keeps the player on the form,
+    /// `softened` shows a note on the summary. A failed check lets them through.
+    /// The form locks its inputs while the check runs; should the text or the
+    /// audience still change meanwhile, the verdict belongs to the old values,
+    /// so the new ones are checked before anything advances (#236).
+    func continueFromForm() async {
+        guard state == .editing, isValid, !isCheckingTopic else { return }
+        while true {
+            let text = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+            let audience = audience
+            guard isValid, checkedPrompt != text || checkedAudience != audience else { break }
+            isCheckingTopic = true
+            let verdict: TopicVerdict
+            do {
+                verdict = try await service.checkTopic(prompt: text, language: language, audience: audience)
+                analytics.track(.packTopicChecked(verdict: verdict.rawValue))
+            } catch {
+                verdict = .ok
+                analytics.track(.packTopicChecked(verdict: "error"))
+            }
+            isCheckingTopic = false
+            topicVerdict = verdict
+            checkedPrompt = text
+            checkedAudience = audience
+        }
+        guard !isTopicBlocked else { return }
+        advanceToSummary()
+    }
+
+    /// #233: the current text was checked and must not become a pack.
+    var isTopicBlocked: Bool { verdict(for: .blocked) }
+
+    /// #233: the current text passed, but its questions will be toned down.
+    var isTopicSoftened: Bool { verdict(for: .softened) }
+
+    private func verdict(for wanted: TopicVerdict) -> Bool {
+        topicVerdict == wanted
+            && checkedPrompt == prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+            && checkedAudience == audience
+    }
+
     /// Form → payment summary. Guarded on `.editing` so it can never re-enter
     /// the pre-purchase flow from a submitted order.
     func advanceToSummary() {
@@ -353,8 +425,8 @@ final class OrderPackViewModel: ObservableObject {
     /// "Try again" from a *retryable* failure. If the order was created
     /// server-side we re-enqueue THAT order (no second charge); if the create
     /// itself never landed we resubmit the same intent, whose idempotency key is
-    /// unchanged. A non-retryable failure (the soft poll timeout) is refused
-    /// here as well as hidden in the UI — the backend would 409 it.
+    /// unchanged. A non-retryable failure and `.stillPreparing` are refused
+    /// here as well as hidden in the UI — the backend would 409 them.
     func retry() async {
         guard case .failed(_, retryable: true) = state else { return }
         state = .submitting
@@ -472,6 +544,7 @@ final class OrderPackViewModel: ObservableObject {
            pending.prompt == trimmedPrompt,
            pending.language == language,
            pending.difficulty == difficulty,
+           pending.audience == audience,
            pending.size == orderSize,
            pending.paymentProof == proof
         {
@@ -486,6 +559,7 @@ final class OrderPackViewModel: ObservableObject {
                 category: nil,
                 theme: nil,
                 difficulty: difficulty,
+                audience: audience,
                 size: orderSize,
                 paymentProof: proof
             )
@@ -598,13 +672,15 @@ final class OrderPackViewModel: ObservableObject {
             // and never resolve the "Building your pack…" spinner. Stop and hand the
             // user off to My packs; any generation still runs server-side.
             if clock.now >= deadline {
-                state = .failed(String(localized: "Still working — check My packs later.", bundle: .interface, locale: .interface, comment: "Shown when the foreground poll for a custom-pack order runs past its time budget; generation continues server-side and the pack appears in My packs when done"), retryable: false)
+                state = .stillPreparing
                 return
             }
 
             let snapshot: OrderSnapshot
             do {
                 snapshot = try await service.getOrder(id: orderId)
+                // Stopped while the reply was on its way: the watch is over (#235.2).
+                guard !Task.isCancelled else { return }
                 consecutiveErrors = 0 // any success clears the transient-error run
             } catch {
                 // Transient-error tolerance: a single network/timeout blip on

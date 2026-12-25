@@ -15,12 +15,13 @@ from __future__ import annotations
 
 import logging
 import re
-from typing import Optional
+from typing import Any, Optional
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from quiz_shared.auth.identity import JWT_AUDIENCE, JWT_ISSUER
+from quiz_shared.store_ids import parse_id_list
 
 logger = logging.getLogger(__name__)
 
@@ -105,6 +106,8 @@ class Settings(BaseSettings):
     # (TestFlight/App Store), or "both" (one backend serves both build
     # distributions without flipping a flag). It is set via the
     # `APP_ATTEST_PRODUCTION` env var (see `_attest_environment`).
+    # #234: APP_ATTEST_APP_ID is comma-separated (App Store app first, then the
+    # TestFlight-only beta app); one value = one app, as before.
     attest_challenge_ttl_seconds: int = 300  # 5 min — one attest/assert round-trip
     app_attest_required: bool = False
     app_attest_app_id: Optional[str] = None
@@ -119,6 +122,9 @@ class Settings(BaseSettings):
     # `…_team_id` form the client_secret header.kid / issuer. `apple_token_enc_key`
     # is a Fernet key (one `Fernet.generate_key()`) for encrypting Apple's refresh
     # token at rest (F1/F2).
+    # #234: APPLE_SIGNIN_CLIENT_ID is comma-separated — the App Store app first
+    # (primary), then the beta app. Any entry is an accepted id_token `aud`; the
+    # client_secret `sub` is always the client id that issued the token.
     # #101 prod/sandbox separation: which RevenueCat purchase environment(s)
     # this deployment ingests + honors — comma-separated, e.g.
     # "PRODUCTION,SANDBOX" on prod (TestFlight + App Review buy in sandbox).
@@ -162,17 +168,75 @@ class Settings(BaseSettings):
     # #218.7: AI (LLM) answer gradings per player per UTC day. Not a 429: past it
     # that player's answers are graded by the fast deterministic path only.
     daily_cap_ai_gradings: int = 300
-    # #207 (207.13): service-wide ElevenLabs credits per UTC day (Starter = 30k
-    # a month, ~420/day average so far). Past it, new speech uses the OpenAI
-    # voice/recogniser until midnight UTC, so one bad day cannot spend the
-    # month. 0 disables.
-    elevenlabs_daily_credit_budget: int = 5000
+    # #207 (207.13): service-wide ElevenLabs credits per UTC day. Past it, new
+    # speech uses the OpenAI voice/recogniser until midnight UTC, so one bad day
+    # cannot spend the month. 0 disables. Founder 2026-11-18: 20k; 2026-12-04: 60k
+    # (grant ~33M credits a year, ~90k a day, so headroom stays; 20k tripped and
+    # players got the backup voice). Server env: ELEVENLABS_DAILY_CREDIT_BUDGET.
+    elevenlabs_daily_credit_budget: int = 60000
     elevenlabs_tts_model: str = "eleven_v4_turbo"
+    # #231: model for Cyrillic (Ukrainian) text, see tts/voices.py.
+    elevenlabs_tts_model_cyrillic: str = "eleven_v3"
+    # #231: how long that slower model (~3.5 s a question vs ~1.6 s) may take
+    # before the backup voice speaks; Latin text keeps `PRIMARY_TTS_TIMEOUT_S`
+    # (6 s). 8 s is the top of the founder's 6–8 s range for the primary's share
+    # of the app's 10 s wait, so a long Ukrainian question rarely falls to a
+    # backup voice no native speaker has heard.
+    tts_primary_timeout_cyrillic_s: float = 8.0
     openai_tts_model: str = "tts-1"
+    # Founder 2026-12-07: eleven_v4 beat eleven_flash_v2_5 for en, sk and cs in
+    # a blind listening test (docs/testing/runs/voice-blind-test-2026-12-04/).
+    # Before that: Flash with a speed (founder 2026-11-18: en 1.1x, sk/cs 1.07x).
+    # v4 has no speed setting, so the request omits `speed` for it (providers.py)
+    # and the test clips the founder heard had none; `speed` stays in the entry
+    # because the backup OpenAI voice still reads at it. sk/cs also name their
+    # language. Keys: `model` (ElevenLabs), `speed` (OpenAI backup; ElevenLabs
+    # only for models that take it), `language_code` (ElevenLabs), `voice`
+    # (ElevenLabs voice id; founder 2026-11-19: Josef, a native Czech voice,
+    # reads Czech instead of George). A styled language's cache key includes the
+    # model, so Flash clips stay in R2: rollback is `TTS_LANGUAGE_STYLES` (JSON)
+    # with the previous flash entries (en/sk 1.1/1.07 as before, cs with Josef).
+    # Ukrainian only names its language (#231 follow-up, beta 2026-12-14): v3
+    # guesses the language of a short Cyrillic text and read answers in Russian.
+    # Model, voice and settings stay as they were (v3, stability 1.0).
+    tts_language_styles: dict[str, dict[str, Any]] = Field(
+        default_factory=lambda: {
+            "en": {"model": "eleven_v4", "speed": 1.1},
+            "sk": {"model": "eleven_v4", "speed": 1.07, "language_code": "sk"},
+            "cs": {
+                "model": "eleven_v4",
+                "speed": 1.07,
+                "language_code": "cs",
+                "voice": "RxVyXZsJK1kay0fTKgd2",  # Josef, tts/voices.py
+            },
+            "uk": {"language_code": "uk"},
+        }
+    )
     # Answer transcription (#208.1): OpenAI is the only answer recogniser
     # (ElevenLabs Scribe left the answer path after the 2026-10-16 replay).
     # Set to "whisper-1" to roll back to the pre-#184 model.
     stt_model: str = "gpt-transcribe"
+    # Founder decision 2026-12-07: when the recogniser above returns an EMPTY
+    # transcript (even after the unprimed second decoding), the same audio goes
+    # once to ElevenLabs Scribe and its text is used if non-empty. Measured on
+    # 79 founder-labelled recordings: production heard nothing on 7, Scribe
+    # heard 5 of those right. As the main recogniser Scribe was worse (51/79 vs
+    # 61/79), so it is a fallback only. Any failure/timeout = today's behaviour.
+    # 2026-12-10: also used once when the OpenAI call itself fails or is refused
+    # (credit exhausted, outage); on a Scribe miss the original error is raised.
+    stt_empty_fallback_enabled: bool = True
+    stt_empty_fallback_timeout_s: float = 4.0
+    # Beta shadow comparison (founder, 2026-12-10; app/voice/stt_shadow.py):
+    # TestFlight answers also go to Scribe in the background, pairs stored for
+    # the OpenAI-vs-ElevenLabs evaluation. On only with this AND the
+    # `stt_shadow_enabled` app switch. Never touches the game.
+    stt_shadow_enabled: bool = False
+    stt_shadow_model_id: str = "scribe_v3"
+    stt_shadow_keyterms: bool = False
+    stt_shadow_timeout_s: float = 8.0
+    stt_shadow_sample_rate: float = 1.0
+    stt_shadow_daily_credits: int = 1500
+    stt_shadow_text_retention_days: int = 30
     # #204.2: when a retry's transcript equals one the player already rejected,
     # re-recognise with another decoding (#208.1: no prompt, then sampled)
     # instead of grading the same wrong words again. Only acts when the client sends
@@ -240,6 +304,13 @@ class Settings(BaseSettings):
     # #205 daily challenge: on in dev/tests, off in prod until the founder
     # flips it (fly.toml [env] DAILY_CHALLENGE_ENABLED).
     daily_challenge_enabled: bool = True
+    # #205 205.8: extra questions for the rest of the local day after a player
+    # finishes the daily challenge; spent before the monthly allowance. 0 = off.
+    daily_bonus_questions: int = 10
+    # #248.5 (founder 2026-11-26, option B): this many right answers or more
+    # earn the extra on top of the base reward.
+    daily_bonus_top_score: int = 4
+    daily_bonus_top_score_extra: int = 5
     # #212 same-room multiplayer: on in dev/tests, off in prod until the
     # founder flips it (fly.toml [env] MULTIPLAYER_ENABLED).
     multiplayer_enabled: bool = True
@@ -252,6 +323,7 @@ class Settings(BaseSettings):
     room_read_fallback_seconds: int = 45
     app_notice_sk: Optional[str] = None
     app_notice_cs: Optional[str] = None
+    app_notice_uk: Optional[str] = None
     app_notice_en: Optional[str] = None
     apple_signin_client_id: Optional[str] = None
     apple_signin_key_id: Optional[str] = None
@@ -271,7 +343,13 @@ class Settings(BaseSettings):
     def _normalize_min_app_version(cls, value: object) -> Optional[str]:
         return _min_app_version(None if value is None else str(value))
 
-    @field_validator("app_notice_sk", "app_notice_cs", "app_notice_en", mode="before")
+    @field_validator(
+        "app_notice_sk",
+        "app_notice_cs",
+        "app_notice_uk",
+        "app_notice_en",
+        mode="before",
+    )
     @classmethod
     def _normalize_app_notice(cls, value: object) -> Optional[str]:
         text_value = None if value is None else str(value).strip()
@@ -281,6 +359,16 @@ class Settings(BaseSettings):
     @classmethod
     def _normalize_rc_environment(cls, value: object) -> Optional[frozenset[str]]:
         return _rc_environment(None if value is None else str(value))
+
+    @property
+    def apple_signin_client_ids(self) -> tuple[str, ...]:
+        """`APPLE_SIGNIN_CLIENT_ID` as an ordered tuple; first = primary."""
+        return parse_id_list(self.apple_signin_client_id)
+
+    @property
+    def app_attest_app_ids(self) -> tuple[str, ...]:
+        """`APP_ATTEST_APP_ID` as an ordered tuple; first = primary."""
+        return parse_id_list(self.app_attest_app_id)
 
 
 def get_settings() -> Settings:

@@ -76,12 +76,15 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Trubbo uses the microphone to hear your spoken quiz answers and voice commands.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Voice commands let you control the quiz hands-free. Recognition happens on your device.</string>
+	<string>Lets you control the quiz with voice commands like “next”. Recognition stays on your device.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>RethinkSans-SemiBold.ttf</string>
 		<string>RethinkSans-Bold.ttf</string>
 		<string>RethinkSans-ExtraBold.ttf</string>
+		<string>Manrope-SemiBold.ttf</string>
+		<string>Manrope-Bold.ttf</string>
+		<string>Manrope-ExtraBold.ttf</string>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>

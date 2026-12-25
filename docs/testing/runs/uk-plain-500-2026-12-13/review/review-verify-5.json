@@ -1,0 +1,43 @@
+{"keep": ["1cbe4667", "f090579e", "23310d23", "e6cc5b82", "ebd5dad8", "c8717c46", "ebd1dbbc", "9dc129bc", "1d4c2811", "cd41a8ec", "ba094dc6", "7080e545", "859a0b4c", "6be575b4", "761b57be", "19f36772", "5897bfed", "5092d636", "7cbd34de", "99917bf4", "d6a414fb", "81a1a6bc", "c018e2ed", "815dc505", "ab809e1b"],
+ "fix": [
+  {"id": "82525393", "changes": {"explanation": "Вали Більського городища тягнуться понад 30 кілометрів, це найбільше укріплення скіфської доби у Східній Європі. Археолог Борис Шрамко побачив у ньому дерев'яне місто Гелон, яке описав Геродот."}, "why": "comparison with Greek poleis not supported by the source; replaced with the sourced 'largest Scythian-era fortification'"},
+  {"id": "661691cc", "changes": {"question": "Що, за легендою, тліло під капелюхом Чорної Бороди під час бою?", "explanation": "Так його описав Чарльз Джонсон 1724 року: пірат засовував під капелюх запалені повільні гарматні ґноти. Дим довкола обличчя робив його схожим на демона, і Чорна Борода брав радше залякуванням, ніж силою."}, "why": "source says the slow matches were under his hat, not in the beard; 'many crews surrendered without a fight' unsupported"},
+  {"id": "4755234b", "changes": {"explanation": "Кодекс Наполеона зі змінами діє у Франції досі, і він сильно вплинув на право багатьох інших країн."}, "why": "Belgium/Louisiana detail not supported by the source"},
+  {"id": "39e60c87", "changes": {"explanation": "Руже де Ліль написав її в Страсбурзі як бойову пісню Рейнської армії. Назву «Марсельєза» пісня дістала від добровольців з Марселя, які співали її дорогою на Париж."}, "why": "'Parisians named it' not in source; source says the nickname came from the Marseille volunteers"},
+  {"id": "2733a5d0", "changes": {"explanation": "Чорно-рожевий лайтстик BLACKPINK має форму іграшкового молотка з рожевими сердечками на обох кінцях. Форму підказали іграшкові молоточки з корейського шоу Weekly Idol.", "source_url": "https://aegisdigitalmuseum.kennesaw.edu/items/show/229"}, "why": "shop page (rate-limited, now ver. 2 only) replaced by a museum catalogue entry; 2018 date only on fandom, replaced with sourced origin"},
+  {"id": "6f79cc4e", "changes": {"explanation": "Танго народилося серед міської бідноти двох столиць на берегах Ла-Плати: Буенос-Айреса і Монтевідео. А одне з найвідоміших танго світу, «La Cumparsita», написав уругваєць."}, "why": "'port districts' not in UNESCO text; La Cumparsita is 'among the most famous', not 'the most famous'"},
+  {"id": "33787d34", "changes": {"source_url": "https://uk.wikipedia.org/wiki/Смерічка_(ансамбль)"}, "why": "en source does not say Yaremchuk and Zinkevych started in Smerichka; uk article does (Vyzhnytsia, 1968/1969)"},
+  {"id": "c939d686", "changes": {"explanation": "Фільм виріс з популярності пісні Володимира Івасюка «Червона рута». Разом із Зінкевичем у ньому знялися Софія Ротару й Назарій Яремчук."}, "why": "'made him recognizable across the Union' unsupported; replaced with sourced cast detail"},
+  {"id": "d8714920", "changes": {"explanation": "«Ґодзіра» поєднує японські слова «ґоріра», тобто горила, і «кудзіра», тобто кит. За однією з версій, так на студії Toho прозвали кремезного працівника, який любив китове м'ясо."}, "why": "'gorilla strength + whale size' is not the sourced origin (nickname of a Toho employee; origin disputed)"},
+  {"id": "ecd1eca4", "changes": {"explanation": "У 1963 році такі сині будки з телефоном для поліції стояли по всій Британії. Механізм маскування ТАРДІС зламався, тож вона назавжди застрягла в цій формі."}, "why": "source says a number of police boxes still stand; 'almost none left' removed"},
+  {"id": "de426e83", "changes": {"explanation": "Темп хіта з «Saturday Night Fever» близько 103 ударів на хвилину, а натискань рекомендують робити від 100 до 120 на хвилину. До того ж назва перекладається як «Залишатися живим».", "source_url": "https://en.wikipedia.org/wiki/Stayin%27_Alive"}, "why": "tempo is ~103 bpm and guideline is 100-120/min, not 'exactly 100'; PubMed page not readable, replaced"},
+  {"id": "5d399d94", "changes": {"explanation": "«Довгі проводи» 1971 року надовго поклали на полицю, і глядачі побачили фільм лише 1987-го. Більшість своїх фільмів Муратова зняла на Одеській кіностудії."}, "why": "she worked in Leningrad 1978-83, so 'lived and worked in Odesa until the end' is inaccurate"},
+  {"id": "69a1c3f0", "changes": {"explanation": "Він перевертав гітару і перетягував струни у зворотному порядку. Через це найнижча струна звучала в нього яскравіше, а найвища глухіше, ніж задумали у Fender."}, "why": "volume-knob detail not in source; replaced with the sourced tonal effect"},
+  {"id": "65fa43ad", "changes": {"source_url": "https://en.wikipedia.org/wiki/Nod_(gesture)"}, "why": "Head shake article does not mention Bulgaria; Nod article lists Bulgaria where a nod means no"},
+  {"id": "aef0952b", "changes": {"explanation": "У вагонах немає двигуна: під вулицею безперервно біжить сталевий трос зі швидкістю близько 15 км/год, а водій затискачем чіпляється за нього або відпускає. Трос рухають великі мотори в машинному залі, поруч із яким працює музей канатних трамваїв.", "source_url": "https://en.wikipedia.org/wiki/San_Francisco_cable_car_system"}, "why": "streetcar.org lacks speed/no-motor/museum facts; wiki confirms 15.3 km/h and museum beside the powerhouse (not 'one depot as museum')"},
+  {"id": "6bfb4370", "changes": {"source_url": "https://en.wikipedia.org/wiki/Academic_grading_in_Ukraine"}, "why": "PDF source not readable; wiki confirms high level = 10-12"},
+  {"id": "a4e48bad", "changes": {"explanation": "Наймолодша учениця школи дзвонить для найстарших, а несе її одинадцятикласник. Так символічно поєднуються початок і кінець шкільного шляху."}, "why": "'same scene at the First Bell' not supported by the source"},
+  {"id": "8549a3cd", "changes": {"explanation": "Англійською ця гра зветься hopscotch. Гравець кидає в першу клітинку бітку, а потім, стрибаючи на одній нозі, переганяє її з клітинки в клітинку, не наступаючи на лінії."}, "why": "'rules almost everywhere the same' unsupported; rules restated per source"},
+  {"id": "7acde01b", "changes": {"source_url": "https://uk.wikipedia.org/wiki/Великий_Віз"}, "why": "EarthSky lacks the 'five times' and Ukrainian name; uk wiki supports both"}
+ ],
+ "drop": [],
+ "opened": ["82525393", "1cbe4667", "f090579e", "661691cc", "4755234b", "39e60c87", "23310d23", "e6cc5b82", "ebd5dad8", "c8717c46", "ebd1dbbc", "9dc129bc", "2733a5d0", "6f79cc4e", "1d4c2811", "cd41a8ec", "33787d34", "c939d686", "ba094dc6", "7080e545", "859a0b4c", "6be575b4", "d8714920", "ecd1eca4", "761b57be", "de426e83", "5d399d94", "19f36772", "69a1c3f0", "5897bfed", "5092d636", "7cbd34de", "99917bf4", "65fa43ad", "d6a414fb", "81a1a6bc", "c018e2ed", "aef0952b", "6bfb4370", "a4e48bad", "815dc505", "8549a3cd", "7acde01b", "ab809e1b"],
+ "factual_errors": [
+  {"id": "661691cc", "why": "Johnson's account puts the lit slow matches under his hat, not in the beard"},
+  {"id": "d8714920", "why": "explanation invented the reason for the name (gorilla strength + whale size)"},
+  {"id": "ecd1eca4", "why": "claimed almost no police boxes are left; many still stand"},
+  {"id": "de426e83", "why": "song tempo ~103 bpm vs guideline 100-120, not 'exactly the recommended 100'"},
+  {"id": "5d399d94", "why": "Muratova did not work in Odesa continuously to the end (Leningrad 1978-83)"}
+ ],
+ "notes": [
+  {"id": "2733a5d0", "why": "shop page replaced with Kennesaw Aegis Digital Museum catalogue entry"},
+  {"id": "33787d34", "why": "uk.wikipedia Смерічка (ансамбль) used for Yaremchuk/Zinkevych"},
+  {"id": "de426e83", "why": "PubMed blocked; en.wikipedia Stayin' Alive used"},
+  {"id": "5d399d94", "why": "shelving and 1987 release confirmed on en.wikipedia The Long Farewell"},
+  {"id": "65fa43ad", "why": "en.wikipedia Nod (gesture) used"},
+  {"id": "aef0952b", "why": "en.wikipedia San Francisco cable car system used"},
+  {"id": "6bfb4370", "why": "unreadable PDF replaced with en.wikipedia Academic grading in Ukraine"},
+  {"id": "7acde01b", "why": "uk.wikipedia Великий Віз used"},
+  {"id": "82525393", "why": "Shramko attribution confirmed on en.wikipedia Gelonus"},
+  {"id": "c018e2ed", "why": "Stadnyk refusal to be measured confirmed via news search (Fox/AP, SBS)"}
+ ]}

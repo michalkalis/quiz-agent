@@ -159,6 +159,11 @@ class DailyUsage(Base):
     tts_chars: Mapped[int] = mapped_column(
         Integer, default=0, nullable=False, server_default="0"
     )
+    # 2026-11-21: answers given by voice today, against the free voice allowance
+    # (``usage.voice_allowance``); summed over the month like questions_count.
+    voice_answers: Mapped[int] = mapped_column(
+        Integer, default=0, nullable=False, server_default="0"
+    )
     # Dead column post-#93: check_limit no longer reads it; kept pending a cleanup migration.
     is_premium: Mapped[bool] = mapped_column(
         Boolean, default=False, nullable=False, server_default="false"
@@ -211,6 +216,12 @@ class User(Base):
     # does not always return a refresh token (then we use the no-token revoke).
     apple_refresh_token_encrypted: Mapped[bytes | None] = mapped_column(
         LargeBinary, nullable=True
+    )
+    # The Sign in with Apple client (app bundle id) that obtained that refresh
+    # token (#234: App Store app or beta app). Apple only honours a revoke from
+    # the same client. NULL = the primary client (every pre-#234 row).
+    apple_refresh_token_client_id: Mapped[str | None] = mapped_column(
+        Text, nullable=True
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
@@ -288,6 +299,13 @@ class CreditLedger(Base):
             unique=True,
             postgresql_where="kind = 'clawback'",
         ),
+        # #256 task 256.5b: one voice answer debits at most one credit.
+        Index(
+            "ix_credit_ledger_voice_answer_key",
+            "voice_answer_key",
+            unique=True,
+            postgresql_where="voice_answer_key IS NOT NULL",
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -302,6 +320,9 @@ class CreditLedger(Base):
     # #101: store environment for RC-origin rows (PRODUCTION|SANDBOX); NULL on
     # pre-#101 rows and on non-RC kinds (e.g. consume) — audit column only.
     environment: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # #256 task 256.5b: the voice answer a ``consume`` row paid for (the
+    # ``voice_allowance.answer_key``); NULL on every other row.
+    voice_answer_key: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )
@@ -490,6 +511,14 @@ class DailyChallengePlay(Base):
     score: Mapped[int | None] = mapped_column(Integer, nullable=True)
     # Crowd lines the host has spoken in this play (max 3, across resumes).
     spoken_lines: Mapped[int] = mapped_column(
+        Integer, default=0, nullable=False, server_default="0"
+    )
+    # 205.8: the extra questions earned by finishing run until the player's
+    # local midnight (set at creation); ``bonus_used`` of them are spent.
+    bonus_expires_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    bonus_used: Mapped[int] = mapped_column(
         Integer, default=0, nullable=False, server_default="0"
     )
 
@@ -701,3 +730,308 @@ class PlayerRecap(Base):
     seen_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+
+
+class SharedQuiz(Base):
+    """A quiz a player sent by link (#232 — share a quiz by link).
+
+    Created only on request, from the sender's own session or owned finished
+    pack: ``question_ids`` (play order) is what the server itself served the
+    sender, already filtered to rows any recipient could get. Holds no answer
+    text. ``token`` is the unguessable link id; ``kind`` is round | daily |
+    pack. The sender's result sits here so the ranking needs no other row.
+    """
+
+    __tablename__ = "shared_quizzes"
+    __table_args__ = (
+        Index("ux_shared_quizzes_token", "token", unique=True),
+        Index("ix_shared_quizzes_sender", "sender_subject_id"),
+        # One link per sender per quiz, so a double tap cannot make two: per
+        # session for a round / daily, per pack for a pack (play once per pack).
+        Index(
+            "ux_shared_quizzes_sender_session",
+            "sender_subject_id",
+            "source_session_id",
+            unique=True,
+            postgresql_where="source_session_id IS NOT NULL AND pack_id IS NULL",
+        ),
+        Index(
+            "ux_shared_quizzes_sender_pack",
+            "sender_subject_id",
+            "pack_id",
+            unique=True,
+            postgresql_where="pack_id IS NOT NULL",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    token: Mapped[str] = mapped_column(Text, nullable=False)
+    kind: Mapped[str] = mapped_column(Text, nullable=False)
+    language: Mapped[str] = mapped_column(Text, nullable=False)
+    question_ids: Mapped[list] = mapped_column(JSONB, nullable=False)
+    pack_id: Mapped[uuid.UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), nullable=True
+    )
+    challenge_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    title: Mapped[str | None] = mapped_column(Text, nullable=True)
+    topic: Mapped[str | None] = mapped_column(Text, nullable=True)
+    source_session_id: Mapped[str | None] = mapped_column(Text, nullable=True)
+    sender_subject_id: Mapped[str] = mapped_column(Text, nullable=False)
+    sender_name: Mapped[str | None] = mapped_column(Text, nullable=True)
+    sender_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    sender_total: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # #232.2b: per question of ``question_ids`` (same order) true / false /
+    # null (not played). NULL: shared before marks were kept, or a pack shared
+    # without playing it.
+    sender_marks: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+
+
+class SharedQuizResult(Base):
+    """One person's play of a shared quiz (#232). Created when the play starts
+    (a pack link is played once per person, checked at that point) and given
+    its score at the first finish; later replays never change it, so the
+    ranking cannot be skewed by playing again."""
+
+    __tablename__ = "shared_quiz_results"
+    __table_args__ = (
+        UniqueConstraint(
+            "shared_quiz_id", "subject_id", name="uq_shared_quiz_results_person"
+        ),
+        Index("ix_shared_quiz_results_subject_id", "subject_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    shared_quiz_id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("shared_quizzes.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    subject_id: Mapped[str] = mapped_column(Text, nullable=False)
+    display_name: Mapped[str | None] = mapped_column(Text, nullable=True)
+    session_id: Mapped[str | None] = mapped_column(Text, nullable=True)
+    score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    total: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # #232.2b: like ``SharedQuiz.sender_marks``, for this person's play.
+    marks: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    started_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+    finished_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+
+class DailyCrewRemoval(Base):
+    """A person taken out of a player's daily crew (#239 — the daily crew).
+
+    Both sides stop seeing each other, and it stays so even when they share a
+    daily link again. Each side is one id of that person; the crew folds every
+    id a person plays under, so a sign-in never brings a removed person back.
+    """
+
+    __tablename__ = "daily_crew_removals"
+    __table_args__ = (
+        UniqueConstraint(
+            "subject_id", "removed_subject_id", name="uq_daily_crew_removals_pair"
+        ),
+        Index("ix_daily_crew_removals_removed", "removed_subject_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    subject_id: Mapped[str] = mapped_column(Text, nullable=False)
+    removed_subject_id: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+
+
+class QuestionReport(Base):
+    """A player's report of a problem with one question (#255 — question report).
+
+    One row per account and question: a later report from the same account
+    replaces the earlier one, so counts per question are counts of people.
+    ``player_answer`` and ``verdict`` come from the server's own record of the
+    quiz, never from the app. ``build_channel`` (testflight | app_store) keeps
+    tester reports apart from store players.
+    """
+
+    __tablename__ = "question_reports"
+    __table_args__ = (
+        UniqueConstraint(
+            "subject_id", "question_id", name="uq_question_reports_subject_question"
+        ),
+        Index("ix_question_reports_question", "question_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    subject_id: Mapped[str] = mapped_column(Text, nullable=False)
+    question_id: Mapped[str] = mapped_column(Text, nullable=False)
+    session_id: Mapped[str] = mapped_column(Text, nullable=False)
+    language: Mapped[str] = mapped_column(Text, nullable=False)
+    app_version: Mapped[str | None] = mapped_column(Text, nullable=True)
+    build_channel: Mapped[str] = mapped_column(Text, nullable=False)
+    screen: Mapped[str] = mapped_column(Text, nullable=False)
+    game_kind: Mapped[str] = mapped_column(Text, nullable=False)
+    reasons: Mapped[list] = mapped_column(JSONB, nullable=False)
+    text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    player_answer: Mapped[str | None] = mapped_column(Text, nullable=True)
+    verdict: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Sent after the quiz had ended (the app queues reports made offline);
+    # still checked against the ended quiz's stored record.
+    late: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False, server_default="false"
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+
+
+class AnswerAcceptance(Base):
+    """A player took the point for an answer the evaluator did not accept
+    (#255 — question report, step 255.5).
+
+    One row per quiz and question (the unique pair makes a repeated tap a
+    no-op). The point itself counts like a correct answer in the quiz score and
+    the long-term statistics; this row only keeps, for the founder's reports
+    page, that it was accepted by the player and what they had answered.
+    """
+
+    __tablename__ = "answer_acceptances"
+    __table_args__ = (
+        UniqueConstraint(
+            "session_id", "question_id", name="uq_answer_acceptances_session_question"
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    account_id: Mapped[str] = mapped_column(Text, nullable=False)
+    question_id: Mapped[str] = mapped_column(Text, nullable=False)
+    session_id: Mapped[str] = mapped_column(Text, nullable=False)
+    submitted_text: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+
+
+class AskedQuestion(Base):
+    """A question the server served to a player (#256 — server remembers asked
+    questions): the player-side memory of "never repeats", so it survives a
+    reinstall or a new phone and covers guests in a game together.
+
+    One row per player and question; asking it again only refreshes
+    ``asked_at``. The newest rows are the ones that count (the phone's own
+    history keeps its last 5,000), hence the index by subject and time.
+    """
+
+    __tablename__ = "asked_questions"
+    __table_args__ = (
+        Index("ix_asked_questions_subject_asked", "subject_id", "asked_at"),
+    )
+
+    subject_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    question_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    asked_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+
+
+class QuestionPull(Base):
+    """A question pulled from new draws after 3 different accounts reported it
+    (#255 — question report, step 255.4).
+
+    A separate record, not a ``review_status`` change: fixed sets (a daily
+    challenge already drawn, a shared quiz) re-read questions by status and
+    must keep theirs. Only the drawing paths exclude ``pulled`` and ``retired``
+    rows (``exclude_pulled`` in the retriever). ``returned`` = the founder put
+    the question back; it stays as history, and a later pull is a new row.
+    ``reason_counts`` and ``reporter_count`` are the reports as they stood at
+    the pull. At most one ``pulled`` / ``retired`` row per question.
+    """
+
+    __tablename__ = "question_pulls"
+    __table_args__ = (
+        Index(
+            "uq_question_pulls_active",
+            "question_id",
+            unique=True,
+            postgresql_where="status <> 'returned'",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    question_id: Mapped[str] = mapped_column(Text, nullable=False)
+    pulled_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+    reason_counts: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    reporter_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(Text, nullable=False)
+    decided_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+
+class SttShadowPair(Base):
+    """One beta answer recognised twice: by OpenAI (what the game used) and by
+    ElevenLabs Scribe in the background (``app/voice/stt_shadow.py``, founder
+    2026-12-10), to decide on real answers whether Scribe could replace OpenAI.
+
+    TestFlight players only. The two texts are nulled after
+    ``stt_shadow_text_retention_days``; verdicts and timings stay. Deleted with
+    the account, included in the data export. ``scribe_correct`` and
+    ``scribe_judge`` are filled later by the evaluation script.
+    """
+
+    __tablename__ = "stt_shadow_pairs"
+    __table_args__ = (
+        Index("ix_stt_shadow_pairs_created_at", "created_at"),
+        Index("ix_stt_shadow_pairs_user_id", "user_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+    session_id: Mapped[str] = mapped_column(Text, nullable=False)
+    user_id: Mapped[str] = mapped_column(Text, nullable=False)
+    question_id: Mapped[str | None] = mapped_column(Text, nullable=True)
+    language: Mapped[str | None] = mapped_column(Text, nullable=True)
+    app_version: Mapped[str | None] = mapped_column(Text, nullable=True)
+    build_channel: Mapped[str] = mapped_column(Text, nullable=False)
+    audio_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    voice_sample_id: Mapped[uuid.UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), nullable=True
+    )
+    openai_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    openai_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    openai_empty: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    openai_correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    scribe_model: Mapped[str] = mapped_column(Text, nullable=False)
+    scribe_source: Mapped[str] = mapped_column(Text, nullable=False)
+    scribe_status: Mapped[str] = mapped_column(Text, nullable=False)
+    scribe_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    scribe_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    scribe_language: Mapped[str | None] = mapped_column(Text, nullable=True)
+    scribe_empty: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    scribe_correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    scribe_judge: Mapped[str | None] = mapped_column(Text, nullable=True)

@@ -1,0 +1,8 @@
+# texts
+Microphone
+Trubbo needs microphone access to hear your answers. You can also type them.
+Allow Microphone
+# identifiers
+micExplanation.root
+micExplanation.note
+micExplanation.allow

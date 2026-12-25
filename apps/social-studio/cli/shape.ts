@@ -26,6 +26,8 @@ export type QuestionInput = {
 	explanation_audio_b64?: string | null;
 	/** Round reels: the answer said by the app voice. */
 	answer_audio_b64?: string | null;
+	/** Prod rows: what the app reads (question with its options, explanation, a reel's answer), clip or not. */
+	app_texts?: {question: string; explanation?: string; answer?: string};
 	/** Prod rows: the question's source, shown on the approval page. */
 	source_url?: string | null;
 };
@@ -73,6 +75,22 @@ export const explainParts = (text: string): string[] =>
 const optionLabels = (raw: QuestionInput, options: string[]): string[] => {
 	const letters = raw.spoken_text ? /[?.!] A: /.test(raw.spoken_text) : options.some((o) => /^\s*\d/.test(o));
 	return options.map((_, i) => (letters ? 'ABCD'[i] : String(i + 1)));
+};
+
+/** The options the voice reads after the stem. A round or a one-question reel
+ * hides a question's options on screen, but the clip still reads them ("…
+ * uhlí. Jedna: pravda. Dva: nepravda."), so the word timing must know about
+ * them whether they are shown or not. */
+export const spokenOptions = (raw: QuestionInput): string[] => raw.options ?? Object.values(raw.possible_answers ?? {});
+
+/** Which part of the clip reads the question itself: the on-screen words are
+ * spread over this share only, the rest is the options. Without it the
+ * captions run late across the whole clip (cs Christmas round, 2026-12-05). */
+export const stemShare = (raw: QuestionInput): number => {
+	const options = spokenOptions(raw);
+	if (!options.length) return 1;
+	const spoken = raw.spoken_text ?? [raw.question, ...options].join(' ');
+	return Math.min(1, raw.question.length / spoken.length);
 };
 
 export const shapeQuestion = (raw: QuestionInput): ReelQuestion => {

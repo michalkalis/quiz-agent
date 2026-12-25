@@ -8,15 +8,12 @@ Hotovo
 60 s
 Vlastní
 Čas na odpověď
-Číst otázky nahlas
-
 Kdy ukázat odpovědi
-At the end of the quiz
+After each question
 Kdy ukázat odpovědi
-At the end of the quiz
+After each question
 Změny platí od další otázky. Kdy ukázat odpovědi jde změnit jen před hrou.
 # identifiers
 room.rules.done
 room.rules.sheet.time
-room.rules.sheet.readsAloud
 room.rules.sheet.reveal

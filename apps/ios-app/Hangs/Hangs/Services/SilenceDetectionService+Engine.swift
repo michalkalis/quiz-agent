@@ -50,6 +50,13 @@ extension SilenceDetectionService {
         startInFlight = true
         defer { startInFlight = false }
 
+        // A stopped window's analyzer may still be finalizing (+Drain,
+        // bounded by `drainBudget`): never run two analyses at once — the
+        // system limits simultaneous analyses and would fail the new one.
+        if let drainTask { await drainTask.value }
+        listeningWindow += 1
+        let window = listeningWindow
+
         resetSpeechDetection()
         loggedVolatileThisSegment = false
 
@@ -64,38 +71,84 @@ extension SilenceDetectionService {
         // transcriber hears — commands had to be shouted in the car. Speech is
         // detected on the tap instead (EnergyVAD, +VAD.swift). A SpeechDetector
         // needs a transcriber beside it (CARQUIZ-3); a transcriber alone is fine.
-        let session = transcriberEngine.makeSession()
-        let detector = Self.makeSpeechDetector()
-        speechDetectorPaired = detector != nil
-        let modules: [any SpeechModule] = [session.module] + (detector.map { [$0] } ?? [])
+        //
+        // #237: without the speech-recognition permission no transcriber is
+        // built — it could not hear a command, and a failing analyzer would
+        // overwrite the permission state the listen bar's "Turn on" button
+        // reads. The engine then runs answer-only: the tap still feeds the
+        // answer recording and the speech detection (EnergyVAD / neural VAD),
+        // neither of which ever depended on the recognizer.
+        let runsTranscriber = Self.runsCommandTranscriber(authorizationStatusProvider())
+        speechDetectorPaired = false
+        var session: CommandTranscriberSession?
+        var detector: SpeechDetector?
+        var analyzer: SpeechAnalyzer?
+        let analyzerFormat: AVAudioFormat
+        if runsTranscriber {
+            let transcriberSession = transcriberEngine.makeSession()
+            let speechDetector = Self.makeSpeechDetector()
+            speechDetectorPaired = speechDetector != nil
+            let modules: [any SpeechModule] = [transcriberSession.module] + (speechDetector.map { [$0] } ?? [])
 
-        let analyzer = SpeechAnalyzer(modules: modules)
-        self.analyzer = analyzer
+            let speechAnalyzer = SpeechAnalyzer(modules: modules, options: Self.analyzerOptions)
+            self.analyzer = speechAnalyzer
 
-        // Vocabulary biasing (#120): fed ONLY to an engine that declares the
-        // capability — DictationTranscriber honors contextual strings,
-        // SpeechTranscriber ignores them (adapter returns nil; no call at all).
-        // Failure is non-fatal: an unbiased recognizer still recognizes, so log
-        // and continue rather than degrade to buttons.
-        if let vocabulary = transcriberEngine.contextualStrings {
-            let context = AnalysisContext()
-            context.contextualStrings = [.general: vocabulary]
-            do {
-                try await analyzer.setContext(context)
-            } catch {
-                SentryLog.warn(
-                    "contextual strings rejected",
-                    category: .voice,
-                    attributes: ["error": error.localizedDescription, "count": vocabulary.count]
-                )
+            // Vocabulary biasing (#120): fed ONLY to an engine that declares the
+            // capability — DictationTranscriber honors contextual strings,
+            // SpeechTranscriber ignores them (adapter returns nil; no call at all).
+            // Only the words that are commands on the window's screen.
+            appliedContextualStrings = nil
+            if let vocabulary = transcriberEngine.contextualStrings(on: commandScreen) {
+                appliedContextualStrings = vocabulary
+                await Self.applyContextualStrings(vocabulary, to: speechAnalyzer)
             }
+
+            guard let bestFormat = await SpeechAnalyzer.bestAvailableAudioFormat(
+                compatibleWith: modules
+            ) else {
+                markCommandsUnavailable(reason: "No compatible audio format for SpeechAnalyzer")
+                return
+            }
+            session = transcriberSession
+            detector = speechDetector
+            analyzer = speechAnalyzer
+            analyzerFormat = bestFormat
+        } else {
+            analyzerFormat = Self.answerOnlyFormat
         }
 
-        guard let analyzerFormat = await SpeechAnalyzer.bestAvailableAudioFormat(
-            compatibleWith: modules
-        ) else {
-            markCommandsUnavailable(reason: "No compatible audio format for SpeechAnalyzer")
-            return
+        let (inputSequence, continuation) = AsyncStream<AnalyzerInput>.makeStream()
+        inputContinuation = continuation
+
+        // Fail loud (#77): a swallowed throw here was the silent death of both
+        // VAD and voice commands on device. Cancellation (normal teardown via
+        // stopListening) is not a failure. Started BEFORE the engine so the
+        // model loads (`prepareToAnalyze`, Apple's "preheat") while the mic
+        // settles — up to seconds on Bluetooth — instead of on the first
+        // buffer; the audio captured meanwhile waits in the input stream.
+        analyzerStarted = false
+        if let analyzer {
+            analyzerTask = Task { [weak self] in
+                do {
+                    try await analyzer.prepareToAnalyze(in: analyzerFormat)
+                } catch {
+                    if Task.isCancelled { return }
+                    SentryLog.warn("analyzer preheat failed", category: .voice, attributes: ["error": error.localizedDescription])
+                }
+                do {
+                    try Task.checkCancellation()
+                    try await analyzer.start(inputSequence: inputSequence)
+                    if self?.listeningWindow == window { self?.analyzerStarted = true }
+                } catch is CancellationError {
+                    // normal stopListening() teardown
+                } catch {
+                    self?.markCommandsUnavailable(reason: "SpeechAnalyzer start failed: \(error.localizedDescription)")
+                }
+            }
+        } else {
+            // #237 answer-only engine: nobody reads the analyzer input, so it
+            // must not buffer the whole window's audio.
+            continuation.finish()
         }
 
         // #204: before the engine exists, like the other suspensions above.
@@ -156,9 +209,6 @@ extension SilenceDetectionService {
             )
         }
 
-        let (inputSequence, continuation) = AsyncStream<AnalyzerInput>.makeStream()
-        inputContinuation = continuation
-
         // #185: the tap measures every buffer's level for the energy VAD; the
         // main actor drains them in order (audio time drives the detector).
         let (levelSequence, levels) = AsyncStream<InputLevelSample>.makeStream(
@@ -176,21 +226,8 @@ extension SilenceDetectionService {
         installInputTap(
             on: inputNode, format: inputFormat, analyzerFormat: analyzerFormat,
             continuation: continuation, levels: levels, answerSink: answerAudioSink,
-            neuralVAD: neuralVAD
+            readoutSink: readoutAudioSink, analyzerHold: analyzerInputHeld, neuralVAD: neuralVAD
         )
-
-        // Fail loud (#77): a swallowed throw here was the silent death of both
-        // VAD and voice commands on device. Cancellation (normal teardown via
-        // stopListening) is not a failure.
-        analyzerTask = Task { [weak self] in
-            do {
-                try await analyzer.start(inputSequence: inputSequence)
-            } catch is CancellationError {
-                // normal stopListening() teardown
-            } catch {
-                self?.markCommandsUnavailable(reason: "SpeechAnalyzer start failed: \(error.localizedDescription)")
-            }
-        }
 
         // NOTE: SpeechDetector delivers results on its own queue; route back to
         // @MainActor before touching our state.
@@ -216,20 +253,22 @@ extension SilenceDetectionService {
         // from the transcriber stream flips `commandAvailability` (fail-loud,
         // #77) and ends the loop — VAD is unaffected and the app degrades to the
         // manual mic-button/tap flow rather than crashing.
-        transcriptionTask = Task { [weak self] in
-            do {
-                for try await transcript in session.transcripts {
-                    guard let self, !Task.isCancelled else { break }
-                    guard !transcript.text.isEmpty else { continue }
-                    await MainActor.run { [weak self] in
-                        self?.handleEngineTranscript(transcript)
+        if let session {
+            transcriptionTask = Task { [weak self] in
+                do {
+                    for try await transcript in session.transcripts {
+                        guard let self, !Task.isCancelled else { break }
+                        guard !transcript.text.isEmpty else { continue }
+                        await MainActor.run { [weak self] in
+                            self?.handleEngineTranscript(transcript, window: window)
+                        }
                     }
-                }
-            } catch is CancellationError {
-                // normal stopListening() teardown
-            } catch {
-                await MainActor.run { [weak self] in
-                    self?.markCommandsUnavailable(reason: "Command transcriber failed: \(error.localizedDescription)")
+                } catch is CancellationError {
+                    // normal stopListening() teardown
+                } catch {
+                    await MainActor.run { [weak self] in
+                        self?.markCommandsUnavailable(reason: "Command transcriber failed: \(error.localizedDescription)")
+                    }
                 }
             }
         }
@@ -284,8 +323,63 @@ extension SilenceDetectionService {
                 "vpMode": voiceProcessing.mode.rawValue,
                 "sessionMode": VoiceProcessingPolicy.modeName(AVAudioSession.sharedInstance().mode),
                 "speechDetector": VADTuning.commandGateSensitivity?.rawValue ?? "off",
+                "transcriber": runsTranscriber, // #237: false = answer-only (no permission)
             ]
         )
+    }
+
+    /// #237: whether a listening window builds the command transcriber at all.
+    /// Pure, like `shouldStartEngine`: the engine cannot run headlessly, so
+    /// the rule that keeps answers independent of the permission is tested
+    /// here.
+    nonisolated static func runsCommandTranscriber(_ status: SFSpeechRecognizerAuthorizationStatus) -> Bool {
+        status == .authorized
+    }
+
+    /// #237: the tap's target format when no transcriber runs (no
+    /// speech-recognition permission) — 16 kHz mono 16-bit, what the
+    /// transcriber itself asks for on a wideband route, and the rate the
+    /// answer upload and the neural VAD expect.
+    nonisolated static let answerOnlyFormat = AVAudioFormat(
+        commonFormat: .pcmFormatInt16, sampleRate: 16000, channels: 1, interleaved: false
+    )!
+
+    func setCommandScreen(_ screen: VoiceCommandScreen?) {
+        commandScreen = screen
+        // A live analyzer is re-biased in place — Apple documents no
+        // restriction on `setContext` mid-analysis, unconfirmed on device; a
+        // rejection only logs. One not built yet reads `commandScreen`.
+        guard let analyzer,
+              let vocabulary = transcriberEngine.contextualStrings(on: screen),
+              vocabulary != appliedContextualStrings else { return }
+        appliedContextualStrings = vocabulary
+        Task { await Self.applyContextualStrings(vocabulary, to: analyzer) }
+    }
+
+    /// Vocabulary biasing (#120). Failure is non-fatal: an unbiased
+    /// recognizer still recognizes, so log and continue rather than degrade
+    /// to buttons.
+    private static func applyContextualStrings(_ vocabulary: [String], to analyzer: SpeechAnalyzer) async {
+        let context = AnalysisContext()
+        context.contextualStrings = [.general: vocabulary]
+        do {
+            try await analyzer.setContext(context)
+        } catch {
+            SentryLog.warn(
+                "contextual strings rejected",
+                category: .voice,
+                attributes: ["error": error.localizedDescription, "count": vocabulary.count]
+            )
+        }
+    }
+
+    /// Keep the recognizer's models loaded for the next window's analyzer
+    /// (Apple: `.lingering` keeps them "for a time so that they can be reused
+    /// by another compatible analyzer session") instead of reloading them
+    /// after every question read. The analyzer itself stays per window: one
+    /// kept across the read would need a different lifecycle (see the PR).
+    nonisolated static var analyzerOptions: SpeechAnalyzer.Options {
+        SpeechAnalyzer.Options(priority: .userInitiated, modelRetention: .lingering)
     }
 
     /// The optional command-gate SpeechDetector (`VADTuning.commandGateSensitivity`).
@@ -312,7 +406,12 @@ extension SilenceDetectionService {
     /// (`shouldLogDroppedTranscript`). A transcript carrying the one-shot
     /// first-hypothesis measurement is always logged — dropping it would lose
     /// the engine-comparison data point #120 exists for.
-    func handleEngineTranscript(_ transcript: CommandTranscript) {
+    func handleEngineTranscript(_ transcript: CommandTranscript, window: Int) {
+        // A window already torn down is finishing what it heard (+Drain).
+        guard window == listeningWindow else {
+            noteDrainedTranscript(transcript)
+            return
+        }
         answerSession?.transcriberResults += 1 // #189: results out (+Telemetry)
         let firstHypothesisMs = consumeFirstHypothesisLatencyMs()
         if transcript.isFinal || !loggedVolatileThisSegment || firstHypothesisMs != nil {
@@ -355,12 +454,8 @@ extension SilenceDetectionService {
         detectionTask?.cancel()
         detectionTask = nil
 
-        transcriptionTask?.cancel()
-        transcriptionTask = nil
-
-        analyzerTask?.cancel()
-        analyzerTask = nil
-
+        // End of input: the mic comes down NOW, whatever the analyzer is
+        // still doing — the app never listens under its own speech.
         inputContinuation?.finish()
         inputContinuation = nil
         stopLevelStream()
@@ -371,9 +466,11 @@ extension SilenceDetectionService {
         audioEngine = nil
         voiceProcessingStatus = nil
 
-        analyzer = nil
+        // Finalize what was already heard instead of cancelling it (+Drain).
+        drainAnalyzer()
         neuralVADActive = false
         speechEdgesSuspended = false // #208.7: a suspension never outlives its engine
+        analyzerInputHeld.withLock { $0 = false } // #263.9: nor does a prompt hold
         resetSpeechDetection()
 
         Logger.voice.info("🔇 SilenceDetection: listening stopped")

@@ -1,8 +1,9 @@
 # texts
-Geography & World
+Geography
 7.5
 out of 10
-Correct 7 · Missed 3 · Skipped 0
+Correct 7 · Wrong 3 · Skipped 0
+Hardest one you got: Answer 10
 Running low on free questions
 ^[4 free questions](inflect: true) left this month.
 Get Trubbo Plus
@@ -27,14 +28,13 @@ Question 9 of the round?
 Answer 9
 Question 10 of the round?
 Answer 10
-Play Again
-Home
-Play Again
+Next quiz
 Home
 # identifiers
 completion.close
 completion.score
 completion.breakdown
+completion.highlight
 completion.cards
 completion.upsell
 recap.row.1
@@ -47,7 +47,5 @@ recap.row.7
 recap.row.8
 recap.row.9
 recap.row.10
-completion.playAgain
-completion.home
 completion.playAgain
 completion.home

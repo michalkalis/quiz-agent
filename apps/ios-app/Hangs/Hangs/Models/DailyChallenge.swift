@@ -26,6 +26,57 @@ nonisolated struct DailyChallengeState: Codable, Sendable, Equatable {
     /// Questions in the challenge.
     let total: Int
     let summary: DailySummary?
+    /// #205.8: extra questions a free player is promised for finishing today's
+    /// challenge; nil for subscribers or with the reward off (older servers omit it).
+    let bonusOffer: Int?
+    /// Extra questions left today; nil until the challenge is finished, 0 when
+    /// used up or expired.
+    let bonusLeft: Int?
+    /// Finished daily challenges, never resets; 0 when the server omits it.
+    let daysPlayed: Int
+
+    enum CodingKeys: String, CodingKey {
+        case date, language, status, total, summary
+        case bonusOffer = "bonus_offer"
+        case bonusLeft = "bonus_left"
+        case daysPlayed = "days_played"
+    }
+
+    init(
+        date: String, language: String, status: Status, total: Int, summary: DailySummary?,
+        bonusOffer: Int? = nil, bonusLeft: Int? = nil, daysPlayed: Int = 0
+    ) {
+        self.date = date
+        self.language = language
+        self.status = status
+        self.total = total
+        self.summary = summary
+        self.bonusOffer = bonusOffer
+        self.bonusLeft = bonusLeft
+        self.daysPlayed = daysPlayed
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        date = try c.decode(String.self, forKey: .date)
+        language = try c.decode(String.self, forKey: .language)
+        status = try c.decode(Status.self, forKey: .status)
+        total = try c.decode(Int.self, forKey: .total)
+        summary = try c.decodeIfPresent(DailySummary.self, forKey: .summary)
+        bonusOffer = try c.decodeIfPresent(Int.self, forKey: .bonusOffer)
+        bonusLeft = try c.decodeIfPresent(Int.self, forKey: .bonusLeft)
+        daysPlayed = try c.decodeIfPresent(Int.self, forKey: .daysPlayed) ?? 0
+    }
+}
+
+extension DailyChallengeState {
+    /// Extra questions the finished challenge left for today; nil when none
+    /// (not finished, used up, a subscriber, an older server). What the
+    /// daily round end shows and its spoken line says (#248).
+    var earnedBonusLeft: Int? {
+        guard status == .played, summary != nil, let left = bonusLeft, left > 0 else { return nil }
+        return left
+    }
 }
 
 /// A finished challenge, computed live by the server on every request.
@@ -41,10 +92,30 @@ nonisolated struct DailySummary: Codable, Sendable, Equatable {
     /// The rank line, only in the top half (used by the share text).
     let rank: String?
     let bestHit: DailyBestHit?
+    /// #251: the day's questions with answers and explanations, sent once the
+    /// player has finished; nil from an older server.
+    var questions: [DailyQuestionReview]? = nil
 
     enum CodingKeys: String, CodingKey {
-        case score, total, marks, players, comparison, rank
+        case score, total, marks, players, comparison, rank, questions
         case bestHit = "best_hit"
+    }
+}
+
+/// #251: one question of a finished challenge, to re-read later.
+nonisolated struct DailyQuestionReview: Codable, Sendable, Equatable {
+    let questionId: String
+    let question: String
+    let answer: String
+    let explanation: String?
+    let sourceUrl: String?
+    /// Knew it, missed it, or nil (never answered).
+    let knew: Bool?
+
+    enum CodingKeys: String, CodingKey {
+        case question, answer, explanation, knew
+        case questionId = "question_id"
+        case sourceUrl = "source_url"
     }
 }
 

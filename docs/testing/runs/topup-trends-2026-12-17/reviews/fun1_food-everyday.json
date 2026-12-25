@@ -1,0 +1,38 @@
+{
+ "keep": [
+  "6a696eea-8932-4d12-a69d-66c942f8295c",
+  "6d822a82-5cdd-4071-b632-83f6d5fb5e61",
+  "2133f795-3230-48c2-9046-4ffc0b75a6f4",
+  "aefe1a8c-596c-4854-957d-ee1eabfe5e5e",
+  "37a93d66-07bd-464f-ae0e-5a2a947fbfcd",
+  "bec8a35f-b0f5-4ba2-b6bf-5196191c6357"
+ ],
+ "drop": [
+  {
+   "id": "9896841b-d0b9-40aa-8b52-5c937378e417",
+   "why": "dup_live",
+   "note": "Same fact as the live Kofola row (syrup from coffee processing leftovers, answer káva).",
+   "pass": 1
+  },
+  {
+   "id": "d9fe238d-236d-464c-9954-4a228aa0742c",
+   "why": "dup_live",
+   "note": "Same fact as the live Hawaiian pizza row (Canada).",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "6a696eea-8932-4d12-a69d-66c942f8295c",
+   "field": "question",
+   "new": "Z mlieka ktorého zvieraťa sa vyrába hlavná zložka slovenskej bryndze?",
+   "why": "Bryndza je ovčia, ale podľa Wikipédie musí mať aspoň 50 % ovčieho (nie „viac ako polovicu“) a zvyšok môže byť kravský. Opravujem vysvetlenie a zjemňujem otázku, aby „ovčie“ bolo jednoznačné."
+  },
+  {
+   "id": "6a696eea-8932-4d12-a69d-66c942f8295c",
+   "field": "explanation",
+   "new": "Slovenská bryndza má v EÚ chránené zemepisné označenie a musí obsahovať aspoň polovicu ovčieho syra. Zvyšok môže byť kravský.",
+   "why": "Bryndza je ovčia, ale podľa Wikipédie musí mať aspoň 50 % ovčieho (nie „viac ako polovicu“) a zvyšok môže byť kravský. Opravujem vysvetlenie a zjemňujem otázku, aby „ovčie“ bolo jednoznačné."
+  }
+ ]
+}

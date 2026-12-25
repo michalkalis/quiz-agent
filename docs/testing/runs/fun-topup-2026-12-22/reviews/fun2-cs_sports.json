@@ -1,0 +1,63 @@
+{
+ "keep": [
+  "849f93a6-1809-4425-8c66-f7f7f4c89094",
+  "2dee1d09-225d-41d2-a53a-f93f67e0451d",
+  "5bfb5895-5af9-476d-bdd3-95f20da33fc2",
+  "ddad794a-8bb6-47ff-b86f-44541e1f16c3",
+  "86f10523-63c2-4dd6-af60-c18638580041",
+  "8ee87d90-420f-4d50-a522-e3330d301b56",
+  "72d8222e-8074-4bc7-b377-bd6399ad5c28",
+  "c4206a88-e015-4f6e-b7ca-4f2a45aca632",
+  "092b9bee-9799-4531-84a2-2664ec7aa1de",
+  "cbb2e72d-c486-4d7e-a71d-469610d0d82e",
+  "84d643e2-e5c5-4c6e-bfa5-70692c5bac08",
+  "d542da5f-891b-47ed-a4b8-c10735cda605",
+  "c9d8d6cd-29f6-4009-9137-2d0995b29d91",
+  "776d92dc-bd55-4aa3-a7b9-d301bf239d19",
+  "4a208549-9be5-4017-93fe-d28b102a62c6",
+  "3f3fe991-877a-446a-a215-3d4827cdec18",
+  "ce515980-d4c6-42ac-973f-bd6c02b7cb71",
+  "1e66931f-b5f1-40f8-83d3-f8fa73110b13",
+  "000495c7-7b8b-4c00-aa99-4563d11c27bd",
+  "927f7d1b-5dbb-4dbf-a8d3-d7b54bdeb991",
+  "266bf705-6715-48ca-923d-41bf5a220e5e",
+  "462d856f-7f9a-4a95-8aad-656ecc71a78d",
+  "13505f8c-633b-4551-8577-279fb33585a8",
+  "6d05fdaf-d779-4a2a-902d-c9edd52fa06f",
+  "2e5cdb99-ff02-4929-9111-8e2e2243ee8b",
+  "7a13e2ae-58c9-4398-9cf1-23237e76567f",
+  "26836263-819c-4ee9-9de8-25b2f0db50d0",
+  "8fe5bf5a-6b9c-45c8-b0cd-33cd25a0993a",
+  "02af1934-84a1-4f91-a510-100da87f8b66",
+  "8543aedb-0d70-4145-b8de-89ac1a189c35",
+  "4511e505-2504-4033-9da9-98b23ddec30e"
+ ],
+ "drop": [
+  {
+   "id": "acc29871-1741-44e7-97d4-1eb455db0d7f",
+   "why": "dup_live",
+   "note": "Živá otázka: Zátopkovi se narodili ve stejný den",
+   "pass": 1
+  },
+  {
+   "id": "e3e3e56b-4d2f-44ff-9586-5966ddce57f0",
+   "why": "dup_live",
+   "note": "Skoro doslova stejné jako živá otázka pravda/nepravda o Zátopkových",
+   "pass": 1
+  },
+  {
+   "id": "015e320e-30c4-4ae2-8458-66f31bc639d5",
+   "why": "not_verified",
+   "note": "missing from pass 2 output",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "4511e505-2504-4033-9da9-98b23ddec30e",
+   "field": "explanation",
+   "new": "Bolt v Pekingu údajně snědl za deset dní zhruba tisíc kuřecích nugetů a přesto vyhrál sprinty na 100 i 200 metrů.",
+   "why": "The nuggets fact is right. The Time page I fetched quotes Bolt as saying he ate 20 nuggets at lunch and 20 at dinner. It doesn't show that he estimated about 1000 himself, so the explanation shouldn't credit that estimate to his autobiography."
+  }
+ ]
+}

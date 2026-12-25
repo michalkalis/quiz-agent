@@ -55,10 +55,17 @@ final class MockPersistenceStore: PersistenceStoreProtocol {
         savedSettings ?? QuizSettings.default
     }
 
+    /// #231: nil = the language never follows the phone (UI tests seed theirs).
+    var unchosenPhoneLanguage: String?
+
+    func markLanguageChosen() {
+        unchosenPhoneLanguage = nil
+    }
+
     // MARK: - Question History
 
     func addQuestionId(_ id: String) {
-        guard !askedQuestionIds.contains(id) else { return }
+        askedQuestionIds.removeAll { $0 == id }
         askedQuestionIds.append(id)
         if askedQuestionIds.count > PersistenceStore.historyWindow {
             askedQuestionIds.removeFirst(askedQuestionIds.count - PersistenceStore.historyWindow)
@@ -71,6 +78,30 @@ final class MockPersistenceStore: PersistenceStoreProtocol {
 
     func getExclusionList() -> [String] {
         return askedQuestionIds
+    }
+
+    // MARK: - Extra categories (#242)
+
+    var extraCategories: [ExtraCategory] = []
+
+    func loadExtraCategories() -> [ExtraCategory] {
+        extraCategories
+    }
+
+    func saveExtraCategories(_ categories: [ExtraCategory]) {
+        extraCategories = categories
+    }
+
+    // MARK: - Family mode (#236)
+
+    var familySettings = FamilySettings()
+
+    func loadFamilySettings() -> FamilySettings {
+        familySettings
+    }
+
+    func saveFamilySettings(_ settings: FamilySettings) {
+        familySettings = settings
     }
 
     // MARK: - Pack progress (#200)
@@ -106,6 +137,44 @@ final class MockPersistenceStore: PersistenceStoreProtocol {
 
     func incrementSignInPromptShownCount() {
         signInPromptShownCount += 1
+    }
+
+    // MARK: - Voice allowance notice
+
+    var voiceLimitNoticeMonth: String?
+
+    func setVoiceLimitNoticeMonth(_ resetsAt: String) {
+        voiceLimitNoticeMonth = resetsAt
+    }
+
+    var plusVoiceWarningMonth: String?
+
+    func setPlusVoiceWarningMonth(_ resetsAt: String) {
+        plusVoiceWarningMonth = resetsAt
+    }
+
+    // MARK: - No-answer offer (#243.4)
+
+    var noAnswerOfferHeardCount: Int = 0
+
+    func incrementNoAnswerOfferHeardCount() {
+        noAnswerOfferHeardCount += 1
+    }
+
+    var homeTilesTouched = false
+
+    func markHomeTilesTouched() {
+        homeTilesTouched = true
+    }
+}
+
+extension MockPersistenceStore {
+    /// A store whose Home tiles were already touched: the tiles' attention
+    /// breath never stops, so a pixel snapshot of Home would catch it mid-way.
+    static func stillHome() -> MockPersistenceStore {
+        let store = MockPersistenceStore()
+        store.homeTilesTouched = true
+        return store
     }
 }
 #endif

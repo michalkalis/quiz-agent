@@ -28,6 +28,9 @@ from app.db.session import AsyncSessionLocal
 from app.orchestrator import PackGenerator
 from app.orchestrator.pack_generator import Stage
 from app.orchestrator.progress_sink import DBProgressSink
+from app.orchestrator.stages.dedup import IN_PACK_JUDGE_MAX_CALLS
+from app.orchestrator.stages.grayzone_judge import GrayZoneJudge
+from app.orchestrator.stages.language_fix import LanguageFixStage
 from app.orchestrator.stages.persist import fail_pack_in_session
 from app.orchestrator.stages import (
     AnswerabilityStage,
@@ -119,6 +122,12 @@ def _build_stages(ctx: Dict[str, Any]) -> list[Stage]:
         ctx["question_store"],
         ctx.get("gold_standard_path"),
         in_pack_cosine=feature_flags.pack_subthemes(),  # #203 203.9 change 4
+        # Same-fact pairs inside the pack (one call per pair, per-order budget).
+        in_pack_judge=(
+            GrayZoneJudge(max_calls=IN_PACK_JUDGE_MAX_CALLS)
+            if feature_flags.pack_same_fact_judge()
+            else None
+        ),
     )
     answerability = None
     if feature_flags.answerability_check() and ctx.get("answerability_checker"):
@@ -132,7 +141,8 @@ def _build_stages(ctx: Dict[str, Any]) -> list[Stage]:
         stages.append(answerability)
     # #153 Phase 0.1 — deterministic batch caps (per-topic, T/F) right after
     # scoring, so judge scores decide which questions survive each cap.
-    composition = CompositionStage()
+    # A customer order has no per-topic cap (founder 2026-11-18).
+    composition = CompositionStage(customer_order=True)
     batch_schedule = feature_flags.pack_batch_schedule()
     if batch_schedule:
         # #182 incremental delivery: sourcing once, then scheduled rounds
@@ -153,6 +163,9 @@ def _build_stages(ctx: Dict[str, Any]) -> list[Stage]:
                 max_rounds=feature_flags.pack_topup_extra_rounds(),
                 max_ask=feature_flags.pack_max_ask(),
                 time_budget_s=feature_flags.pack_topup_time_budget_s(),
+                language_stage=(
+                    LanguageFixStage() if feature_flags.pack_language_fix() else None
+                ),
             ),
         ]
     stages += [
@@ -226,11 +239,19 @@ async def process_order(ctx: Dict[str, Any], order_id: str) -> None:
                     "process_order skipped superseded attempt order_id=%s arq_job_id=%s "
                     "order_status=%s", order_id, arq_job_id, order.status,
                 )
+                if order.status == "refunded":
+                    # #240: nothing adds questions to a refunded order again,
+                    # so its partly filled pack must stop saying 'generating'.
+                    await fail_pack_in_session(session, order)
+                    await session.commit()
                 return
             if job is not None:
                 verdict = order_budget.evaluate(order, job)
                 if not verdict.ok:
                     order_budget.mark_exhausted(order, job, verdict)
+                    # #240: a partly filled pack (#182) must stop saying
+                    # 'generating', or players wait on it forever.
+                    await fail_pack_in_session(session, order)
                     step_log_tail = list(job.step_log or [])[-10:]
                     await session.commit()
                     order_budget.report_breach(order_id, verdict, step_log_tail)
@@ -304,13 +325,17 @@ async def process_order(ctx: Dict[str, Any], order_id: str) -> None:
         cost_cents = stage_cost_cents + search_cost_cents + llm_cost_cents
 
         async with session_factory() as session:
-            order = await session.get(GenerationOrder, order_uuid)
+            # #240: locked and re-read, because an App Store refund can land
+            # while the pack generates — a refunded purchase buys nothing, so
+            # it must never be turned back into a delivered order.
+            order = await session.get(GenerationOrder, order_uuid, with_for_update=True)
             job = await session.get(GenerationJob, job_id)
             if order is None or job is None:
                 raise LookupError(f"order/job missing after generation: {order_id}")
-            order.status = "delivered"
+            if order.status != "refunded":
+                order.status = "delivered"
+                order.delivered_at = _now()
             order.pack_id = pack.id
-            order.delivered_at = _now()
             order.llm_cost_usd = llm_cost_usd
             order.search_cost_cents = search_cost_cents
             job.status = "done"
@@ -430,7 +455,8 @@ async def _handle_failure(
 
     try:
         async with session_factory() as session:
-            order = await session.get(GenerationOrder, order_uuid)
+            # Locked so a refund committed mid-run is seen (#240, below).
+            order = await session.get(GenerationOrder, order_uuid, with_for_update=True)
             if order is None:
                 return
             job = await session.get(GenerationJob, order.job_id)
@@ -474,8 +500,11 @@ async def _handle_failure(
             # is only enforceable because failures pay into this total too.
             job.cumulative_cost_cents = job.cumulative_cost_cents + attempt_cost_cents
             if is_final:
-                order.status = "failed"
-                order.refund_eligible = True
+                # #240: Apple already refunded a 'refunded' order; flagging it
+                # refund_eligible would owe the customer a second refund.
+                if order.status != "refunded":
+                    order.status = "failed"
+                    order.refund_eligible = True
                 # #182: a partially delivered pack stays playable with what it
                 # has, but the live backend must stop waiting for more.
                 await fail_pack_in_session(session, order)

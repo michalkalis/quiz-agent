@@ -16,6 +16,7 @@ import Foundation
             fetchDailyChallengeCallCount += 1
             capturedDailyFetchDate = date
             capturedDailyFetchLanguage = language
+            try await simulateNetwork(.fetchDailyChallenge)
             if let fetchDailyChallengeError { throw fetchDailyChallengeError }
             if let stubbedDailyState { return stubbedDailyState }
             if let dailyScript { return dailyScript.state(date: date, language: language) }
@@ -26,6 +27,7 @@ import Foundation
             startDailyChallengeCallCount += 1
             capturedDailyStartDate = date
             capturedDailyStartLanguage = language
+            try await simulateNetwork(.startDailyChallenge)
             if let startDailyChallengeError { throw startDailyChallengeError }
             if let stubbedDailyStart { return stubbedDailyStart }
             if let dailyScript { return dailyScript.start(date: date, language: language) }
@@ -34,6 +36,25 @@ import Foundation
                 state: DailyChallengeState(date: date, language: language, status: .inProgress, total: 5, summary: nil),
                 session: session
             )
+        }
+
+        func fetchDailyCrew(date: String, language _: String) async throws -> DailyCrew {
+            fetchDailyCrewCallCount += 1
+            try await simulateNetwork(.fetchDailyCrew)
+            if let fetchDailyCrewError { throw fetchDailyCrewError }
+            return stubbedDailyCrew ?? DailyCrew(weekStart: date, members: [])
+        }
+
+        /// Like the server: the person leaves the table (and the places are
+        /// the server's to recompute on the next fetch).
+        func removeDailyCrewMember(memberId: String) async throws {
+            try await simulateNetwork(.removeDailyCrewMember)
+            if let removeDailyCrewMemberError { throw removeDailyCrewMemberError }
+            removedDailyCrewMemberIds.append(memberId)
+            if let crew = stubbedDailyCrew {
+                let left = crew.members.filter { $0.memberId != memberId }
+                stubbedDailyCrew = DailyCrew(weekStart: crew.weekStart, members: left.count > 1 ? left : [])
+            }
         }
     }
 

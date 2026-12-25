@@ -1,0 +1,179 @@
+{
+ "keep": [
+  "381a4c2e-2cb3-4c11-89c8-1be8fe965424",
+  "dbeb2cb7-4128-4b75-8a51-75571f278345",
+  "be670431-d5e6-416f-959a-436407c29ee6",
+  "913f0c37-3349-4bbc-8a3e-1e9c61632cd9"
+ ],
+ "drop": [
+  {
+   "id": "eb3d587d-a1d3-40ec-b3fe-abb94248451f",
+   "why": "dup_live",
+   "note": "Король Лев already live",
+   "pass": 1
+  },
+  {
+   "id": "f3e73aba-9629-45f4-8b59-34b2e6bb9be1",
+   "why": "dup_live",
+   "note": "Тенет already live",
+   "pass": 1
+  },
+  {
+   "id": "4cdda302-7bcc-4673-b3db-6ae996990781",
+   "why": "dup_live",
+   "note": "волинка already live",
+   "pass": 1
+  },
+  {
+   "id": "b8af87b1-8848-46fe-bb27-e803349d7fa4",
+   "why": "dup_live",
+   "note": "six Oscars already live",
+   "pass": 1
+  },
+  {
+   "id": "e32b0149-2db9-4f06-a553-1d8c09511851",
+   "why": "dup_live",
+   "note": "Канада already live",
+   "pass": 1
+  },
+  {
+   "id": "0afe5c03-61d3-4738-b3ac-d210dbcaa34a",
+   "why": "dup_live",
+   "note": "Месія Дюни / second novel already live",
+   "pass": 1
+  },
+  {
+   "id": "988d4a60-246f-4e4c-a8b3-0019c2be6a98",
+   "why": "dup_live",
+   "note": "Liwa in Abu Dhabi already live",
+   "pass": 1
+  },
+  {
+   "id": "4d2d9aa6-625b-4a6d-ae15-8b109b617f02",
+   "why": "dup_live",
+   "note": "journalist already live",
+   "pass": 1
+  },
+  {
+   "id": "e7922dd3-6f92-4980-812b-cba753000f0c",
+   "why": "dup_live",
+   "note": "Wadi Rum Jordan already live",
+   "pass": 1
+  },
+  {
+   "id": "5711e095-98f2-43ca-b303-51faecdede0b",
+   "why": "dup_live",
+   "note": "Iron Maiden / To Tame a Land story already live",
+   "pass": 1
+  },
+  {
+   "id": "c7fa208a-b360-4bf5-b07c-946af047372f",
+   "why": "dup_live",
+   "note": "near-verbatim of live row",
+   "pass": 1
+  },
+  {
+   "id": "b6466a20-64c8-4b79-b7d2-c4d5d90c79bb",
+   "why": "dup_live",
+   "note": "live C&C row names Westwood after Dune II; also no source",
+   "pass": 1
+  },
+  {
+   "id": "283e656f-ca66-4623-8b19-3009beb3be7a",
+   "why": "dup_live",
+   "note": "Command & Conquer already live",
+   "pass": 1
+  },
+  {
+   "id": "75b1831e-cdfa-40f7-8453-0202a94383f8",
+   "why": "dup_live",
+   "note": "son already live",
+   "pass": 1
+  },
+  {
+   "id": "12a06fa0-434a-45b2-84b9-37f45cd1834f",
+   "why": "dup_live",
+   "note": "Star Wars already live",
+   "pass": 1
+  },
+  {
+   "id": "c7b37c59-e9f1-4cb4-ba0a-db080a0d0a3d",
+   "why": "dup_live",
+   "note": "Діти Дюни hardcover already live",
+   "pass": 1
+  },
+  {
+   "id": "43e326cf-4202-4941-915b-9ca0882b9eac",
+   "why": "dup_live",
+   "note": "bank safe already live",
+   "pass": 1
+  },
+  {
+   "id": "0ea86751-474c-40ee-b8b8-901fb9df76df",
+   "why": "dup_live",
+   "note": "dragonfly already live",
+   "pass": 1
+  },
+  {
+   "id": "c438c257-0f85-4b7d-83a1-27aa1ce5ffc9",
+   "why": "dup_live",
+   "note": "whale already live",
+   "pass": 1
+  },
+  {
+   "id": "d789e15c-cbc9-4fa8-99bf-d517b900bbdf",
+   "why": "dup_live",
+   "note": "Norway already live",
+   "pass": 1
+  },
+  {
+   "id": "035c5c0b-69fc-439e-a831-99ed79b72ce5",
+   "why": "dup_live",
+   "note": "infrared already live",
+   "pass": 1
+  },
+  {
+   "id": "1fcebe2f-7a9b-406d-8f8a-e1dd44b4c428",
+   "why": "violence",
+   "note": "Chernobyl disaster; sensitive for uk",
+   "pass": 1
+  },
+  {
+   "id": "3708fba0-b46a-44b8-b945-d97c8e655d2a",
+   "why": "dup_live",
+   "note": "Ragnar already live",
+   "pass": 1
+  },
+  {
+   "id": "a26d30ae-f746-4a55-952c-248f5c3bc61f",
+   "why": "dup_live",
+   "note": "thinking machines already live",
+   "pass": 1
+  },
+  {
+   "id": "8b9650ba-f464-4a96-8c55-99cad1041103",
+   "why": "dup_live",
+   "note": "Mark Strong already live",
+   "pass": 1
+  },
+  {
+   "id": "67bae5f6-2262-400b-bfe6-91da706211e9",
+   "why": "dup_live",
+   "note": "Skarsgård voice already live",
+   "pass": 1
+  },
+  {
+   "id": "85b360af-0bdc-4796-8fb0-0b684ab3f533",
+   "why": "dup_live",
+   "note": "Guatemala already live",
+   "pass": 1
+  },
+  {
+   "id": "dc1f25c3-95c9-4954-a0cb-e7a45fab3724",
+   "why": "dup_live",
+   "note": "No Country already live",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

@@ -1,67 +1,46 @@
 # texts
-daily challenge · Oct 15
-Five questions. The same for everyone.
-Play today
-Quiz
-Choose several
+setup-voice
+Voice
+Listens for commands
+setup-timed
+Timed
+No countdown
+Daily challenge
+5 questions
+Play
+Category
 All Categories
-10 questions
+Category
 All Categories
-Science & Nature
-10 questions
-Science & Nature
-History
-10 questions
-History
-Geography & World
-10 questions
-Geography & World
-Movies & Music
-10 questions
-Movies & Music
-Sports
-10 questions
-Sports
-Food & Everyday Life
-10 questions
-Food & Everyday Life
-Entertainment
-10 questions
-Entertainment
-English
-Slovenčina
-Čeština
-Quiz language
-Slovenčina
+Difficulty
 Easy
 Medium
 Hard
 Random
 Difficulty
+Difficulty
+Easy
+Medium
+Hard
 Random
-Categories
-All Categories
-Quick quiz
-After "Next": next question, no explanation
-
+Difficulty
+Volume
+All quiz settings
+Profile
 trubbo
+Settings
 Start
 # identifiers
+home.tile.voice
+home.tile.timed
 home.daily
+home.daily.questionCount
 home.daily.play
-home.categories.chooseSeveral
-home.categoryDeck
-home.categoryDeck.previous
-home.categoryDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
 home-categories-menu
-home.quickGame
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
+home.profile
+home.settings
 home.startQuiz

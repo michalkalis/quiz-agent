@@ -21,8 +21,8 @@ import os
 
 /// Parks async calls until something resolves them. Lock-based: the
 /// cancellation handler runs outside the main actor.
-nonisolated final class ParkedCalls<Value: Sendable>: Sendable {
-    nonisolated private enum Slot {
+final nonisolated class ParkedCalls<Value: Sendable>: Sendable {
+    private nonisolated enum Slot {
         case registered
         case resolved(Result<Value, Error>)
         case parked(CheckedContinuation<Value, Error>)
@@ -173,7 +173,9 @@ final class SequenceNetwork: NetworkServiceProtocol {
         self.config = config
     }
 
-    static func transcript(of request: Request) -> String { "answer \(request.id)" }
+    /// Not "answer …": after the app said "Answer." a leading "answer" is the
+    /// app's own echo and is stripped (#243.4).
+    static func transcript(of request: Request) -> String { "reply \(request.id)" }
 
     func hasPending(voice: Bool) -> Bool {
         requests.contains { $0.isVoice == voice && parked.isOpen($0.id) }
@@ -278,7 +280,7 @@ final class SequenceNetwork: NetworkServiceProtocol {
         try await send(sessionId: sessionId, isVoice: false, questionId: questionId, input: input)
     }
 
-    func createSession(maxQuestions _: Int, difficulty _: String, language _: String, categories _: [String], userId _: String?, includeImages _: Bool, skipLocalQuestions _: Bool, packId _: String?) async throws -> QuizSession {
+    func createSession(maxQuestions _: Int, difficulty _: String, language _: String, categories _: [String], userId _: String?, includeImages _: Bool, skipLocalQuestions _: Bool, packId _: String?, ageBand _: String?) async throws -> QuizSession {
         SequenceQuiz.session(finished: false, config)
     }
 
@@ -312,6 +314,7 @@ final class SequenceNetwork: NetworkServiceProtocol {
         calls += 1
         return Data("tts:\(text)".utf8)
     }
+
     func submitFeedback(message _: String, metadataJSON _: String?, appVersion _: String?, screenshotPNG _: Data?, audioWAV _: Data?, logsText _: String?) async throws {}
     func endSession(sessionId _: String) async throws {}
     func extendSession(sessionId _: String, minutes _: Int) async throws {}
@@ -516,7 +519,9 @@ final class SequenceAudio: AudioServiceProtocol {
     }
 
     func setupAudioSession(mode _: AudioMode) throws {}
-    func setupQuietListeningSession() throws {}
+    func setupQuietListeningSession() async throws {}
+    func setupPlaybackOnlySession() throws {}
+    func ensureRecordingSession() throws {}
     func restoreSessionAfterVoiceProcessing() {}
     func deactivateSession() {}
     func switchAudioMode(_: AudioMode) async throws {}

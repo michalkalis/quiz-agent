@@ -17,11 +17,13 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from ... import app_switches
 from ...config import get_settings
+from ...daily_challenge.gate import daily_challenge_on
 from ...voice_experiment.served import voice_experiment_config
 from ..admin import verify_admin_key
 from ..deps import get_auth_sessionmaker
@@ -39,6 +41,9 @@ class AppNotice(BaseModel):
     sk: Optional[str] = None
     cs: Optional[str] = None
     en: Optional[str] = None
+    # #231: additive; left out of the served JSON while blank (see
+    # ``_without_blank_uk``), so a three-language body stays byte-identical.
+    uk: Optional[str] = None
 
 
 class VoiceExperimentArmConfig(BaseModel):
@@ -73,33 +78,69 @@ class AppConfigResponse(BaseModel):
     # message is optional; without it the app shows its own default text.
     maintenance_enabled: bool = False
     maintenance_message: Optional[AppNotice] = None
+    # #232: offer "send to a friend" and open shared-quiz links. DB switch, off.
+    shared_quiz_enabled: bool = False
+    # #236: family mode „S deťmi“ (DB switches, off). TestFlight builds read
+    # ``family_mode_enabled``; the App Store build needs both. The app hides
+    # the mode in the listed App Store countries (StoreKit alpha-3 codes).
+    family_mode_enabled: bool = False
+    family_mode_enabled_app_store: bool = False
+    family_mode_hidden_storefronts: list[str] = Field(default_factory=list)
+    # #242: free rotating extra categories (DB switch, off); the list itself
+    # is ``GET /categories/extra``.
+    extra_categories_enabled: bool = False
+    # The Trubbo Plus monthly allowance, for the paywall copy: it must name the
+    # number the server enforces (admin switch ``plus_monthly_questions``).
+    plus_monthly_questions: int = 1000
 
 
 @router.get("/app-config", response_model=AppConfigResponse)
 async def get_app_config(
-    response: Response, sessionmaker=Depends(get_auth_sessionmaker)
-) -> AppConfigResponse:
+    request: Request,
+    sessionmaker=Depends(get_auth_sessionmaker),
+) -> JSONResponse:
     settings = get_settings()
     switches = app_switches.effective(
         settings, await app_switches.cached_overrides(sessionmaker)
     )
     notice = _localized(switches, "notice")
     maintenance_message = _localized(switches, "maintenance")
-    response.headers["Cache-Control"] = CACHE_CONTROL
-    return AppConfigResponse(
+    config = AppConfigResponse(
         min_version_app_store=switches["min_version_app_store"],
         min_version_testflight=switches["min_version_testflight"],
         recommended_version_app_store=switches["recommended_version_app_store"],
         recommended_version_testflight=switches["recommended_version_testflight"],
         orders_enabled=switches["orders_enabled"],
-        daily_challenge_enabled=settings.daily_challenge_enabled,
+        daily_challenge_enabled=await daily_challenge_on(request, sessionmaker),
         multiplayer_enabled=settings.multiplayer_enabled,
         multiplayer_enabled_app_store=switches["multiplayer_enabled_app_store"],
         notice=notice,
         voice_experiment=await voice_experiment_config(sessionmaker),
         maintenance_enabled=switches["maintenance_enabled"],
         maintenance_message=maintenance_message,
+        shared_quiz_enabled=switches["shared_quiz_enabled"],
+        family_mode_enabled=switches["family_mode_enabled"],
+        family_mode_enabled_app_store=switches["family_mode_enabled_app_store"],
+        family_mode_hidden_storefronts=switches["family_mode_hidden_storefronts"],
+        extra_categories_enabled=switches["extra_categories_enabled"],
+        plus_monthly_questions=switches["plus_monthly_questions"],
     )
+    return JSONResponse(
+        _without_blank_uk(config.model_dump(mode="json")),
+        # The daily-challenge beta preview depends on the app's build number
+        # in the User-Agent (#205), so a cache must not share bodies across it.
+        headers={"Cache-Control": CACHE_CONTROL, "Vary": "User-Agent"},
+    )
+
+
+def _without_blank_uk(body: dict[str, Any]) -> dict[str, Any]:
+    """Drop ``uk`` from a notice that has none: the client falls back to ``en``
+    and every other build reads exactly the body it read before (#231)."""
+    for key in ("notice", "maintenance_message"):
+        notice = body.get(key)
+        if notice is not None and notice.get("uk") is None:
+            notice.pop("uk", None)
+    return body
 
 
 def _localized(switches: dict[str, Any], prefix: str) -> Optional[AppNotice]:
@@ -108,8 +149,9 @@ def _localized(switches: dict[str, Any], prefix: str) -> Optional[AppNotice]:
         sk=switches[f"{prefix}_sk"],
         cs=switches[f"{prefix}_cs"],
         en=switches[f"{prefix}_en"],
+        uk=switches[f"{prefix}_uk"],
     )
-    return text if (text.sk or text.cs or text.en) else None
+    return text if (text.sk or text.cs or text.en or text.uk) else None
 
 
 class AppSwitchesUpdate(BaseModel):

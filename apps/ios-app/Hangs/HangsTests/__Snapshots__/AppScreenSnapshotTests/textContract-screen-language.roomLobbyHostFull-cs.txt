@@ -1,9 +1,10 @@
 # texts
 Hra spolu
 Naskenuj a přidej se
-Hráči ve stejné Wi-Fi najdou hru i v Trubbu pod tlačítkem Spolu.
+Hráči na stejné Wi-Fi najdou hru i v Trubbu pod tlačítkem Spolu.
 Pošli odkaz
 Přidej se k mé hře v Trubbu
+Odkaz funguje i pro kamarády v jiném městě.
 Hráči
 4
 M
@@ -16,7 +17,7 @@ Peťo
 Z
 Zuzka
 Pravidla hry
-10 otázek · Random · At the end of the quiz · 30 s
+8 otázek · Random · After each question · 15 s
 Začni hru
 # identifiers
 room.close

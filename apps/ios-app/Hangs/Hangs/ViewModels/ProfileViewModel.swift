@@ -29,25 +29,38 @@ final class ProfileViewModel: ObservableObject {
     @Published private(set) var stats: PlayerStats?
     @Published private(set) var loadState: LoadState = .loading
     @Published private(set) var account = Account(name: nil, isSignedIn: false)
+    /// #232 (founder 2026-11-14): the name friends see in a game together and
+    /// in a shared quiz, changed in the "Your name" row.
+    @Published private(set) var playerName = ""
     /// Newest first, only kinds this build knows.
     @Published private(set) var recaps: [PlayerRecap] = []
+    /// The recap the card shows, picked when the recaps arrive (#240): the
+    /// oldest one not seen yet, else the newest. Kept until the next fetch,
+    /// so marking it seen does not swap the card under the player's eyes.
+    private var shownRecapID: String?
 
     private let service: PlayerStatsServiceProtocol
     private let tokenStore: any TokenStore
     private let nameStore: PlayerNameStore
     private let analytics: AnalyticsClient
+    private let defaults: UserDefaults
     private var loadTask: Task<Void, Never>?
+
+    /// #235 F4: recaps seen here whose "seen" the server has not taken yet.
+    static let unsentSeenKey = "profile.unsentRecapSeen"
 
     init(
         service: PlayerStatsServiceProtocol,
         tokenStore: any TokenStore = KeychainTokenStore(),
         nameStore: PlayerNameStore = PlayerNameStore(),
-        analytics: AnalyticsClient = NoopAnalyticsClient()
+        analytics: AnalyticsClient = NoopAnalyticsClient(),
+        defaults: UserDefaults = .standard
     ) {
         self.service = service
         self.tokenStore = tokenStore
         self.nameStore = nameStore
         self.analytics = analytics
+        self.defaults = defaults
     }
 
     /// The three numbers the founder finds worth a look (2026-10-30), in the
@@ -88,21 +101,23 @@ final class ProfileViewModel: ObservableObject {
         return progress
     }
 
-    /// The recap card on the Profile.
+    /// The recap card on the Profile. An older recap the player has not
+    /// seen comes first, so a newer one never hides it for good (#240).
     var latestRecap: PlayerRecap? {
-        recaps.first
+        recaps.first { $0.id == shownRecapID } ?? recaps.first
     }
 
-    /// The player switched to the Profile tab.
-    func tabOpened() {
+    /// The player opened the Profile from Home.
+    func opened() {
         reloadAccount()
         analytics.track(.profileOpened(hasAccount: account.isSignedIn))
     }
 
-    /// The Profile is on screen: the tab was opened or a pushed screen closed.
+    /// The Profile is on screen: it was opened or a pushed screen closed.
     func appeared() {
         reloadAccount()
         refresh()
+        resendUnsentSeen()
     }
 
     @discardableResult
@@ -122,7 +137,14 @@ final class ProfileViewModel: ObservableObject {
             }
             // A failed recap fetch keeps the banner the player already saw.
             if let fetched = await freshRecaps, !Task.isCancelled {
-                recaps = fetched.filter { $0.kind != nil }
+                // A "seen" still on its way: the server's copy is older than this phone's.
+                let unsent = unsentSeenIDs
+                recaps = fetched.filter { $0.kind != nil }.map { recap in
+                    var recap = recap
+                    if unsent.contains(recap.id) { recap.seen = true }
+                    return recap
+                }
+                shownRecapID = (recaps.last { !$0.seen } ?? recaps.first)?.id
             }
         }
         loadTask = task
@@ -133,13 +155,55 @@ final class ProfileViewModel: ObservableObject {
     func recapShown(_ recap: PlayerRecap) {
         guard !recap.seen, let index = recaps.firstIndex(where: { $0.id == recap.id }) else { return }
         recaps[index].seen = true
+        unsentSeenIDs.insert(recap.id)
+        sendSeen(recap.id)
+    }
+
+    /// #235 F4: the next Profile visit sends again what failed, so the recap
+    /// does not come back as new. Nothing is shown to the player.
+    @discardableResult
+    func resendUnsentSeen() -> Task<Void, Never>? {
+        let ids = unsentSeenIDs
+        guard !ids.isEmpty else { return nil }
+        let sends = ids.sorted().map { sendSeen($0) }
+        return Task { for send in sends {
+            await send.value
+        } }
+    }
+
+    /// Forgotten once the server took it or no longer knows the recap (404,
+    /// e.g. another account), so it is never sent forever.
+    @discardableResult
+    private func sendSeen(_ id: String) -> Task<Void, Never> {
         let service = service
-        Task { try? await service.markRecapSeen(id: recap.id) }
+        return Task {
+            do {
+                try await service.markRecapSeen(id: id)
+            } catch NetworkError.serverError(statusCode: 404, _) {
+                // Gone for good: sending it again cannot help.
+            } catch {
+                return
+            }
+            unsentSeenIDs.remove(id)
+        }
+    }
+
+    private var unsentSeenIDs: Set<String> {
+        get { Set(defaults.stringArray(forKey: Self.unsentSeenKey) ?? []) }
+        set { defaults.set(Array(newValue), forKey: Self.unsentSeenKey) }
     }
 
     /// The share sheet opened on the recap card.
     func shareOpened(_ recap: PlayerRecap) {
         analytics.track(.recapShared(kind: recap.kind?.rawValue ?? ""))
+    }
+
+    /// A name typed in the "Your name" row; it wins over the account's first name.
+    func rename(to name: String) {
+        guard let clean = PlayerNameStore.cleaned(name), clean != playerName else { return }
+        nameStore.save(clean)
+        reloadAccount()
+        analytics.track(.playerNameChanged)
     }
 
     /// The account changed (sign-in, sign-out, deletion): the old cards
@@ -148,6 +212,7 @@ final class ProfileViewModel: ObservableObject {
         loadTask?.cancel()
         stats = nil
         recaps = []
+        shownRecapID = nil
         loadState = .loading
         reloadAccount()
     }
@@ -157,5 +222,6 @@ final class ProfileViewModel: ObservableObject {
         let isSignedIn = tokens?.isSignedIn == true
         let name = tokens?.accountName.flatMap(PlayerNameStore.cleaned) ?? nameStore.chosenName
         account = Account(name: name, isSignedIn: isSignedIn)
+        playerName = nameStore.playerName(accountName: tokens?.accountName)
     }
 }

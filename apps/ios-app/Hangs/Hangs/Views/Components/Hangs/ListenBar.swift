@@ -82,28 +82,17 @@
 
 import SwiftUI
 
-/// #173 B1: which question's listening bar the driver has hidden with the ✕.
-/// A value rather than a bare flag, so "only for the current question" is a
-/// property of the type instead of a convention at the call site — and so the
-/// rule is assertable without driving SwiftUI `@State` through a hosted view.
-struct ListenBarDismissal: Equatable {
-    private var dismissedQuestionId: String?
-
-    init() {}
-
-    mutating func dismiss(questionId: String) { dismissedQuestionId = questionId }
-
-    /// Nothing carries across questions: a dismissal that outlived its question
-    /// would quietly remove the only surface naming the voice commands for the
-    /// rest of the quiz.
-    func isHidden(questionId: String) -> Bool { dismissedQuestionId == questionId }
-}
-
 struct ListenBar: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     private enum Metrics {
         /// #188 G11: the countdown beside the 17pt status line — one step
         /// larger, so the number is what the eye lands on.
         static let statusSeconds: CGFloat = 20
+        /// "What the app hears" under a think countdown: a band thin enough
+        /// to read as an edge, not as a second fill.
+        static let heardBand: CGFloat = 3
     }
 
     /// The answer form the driver should speak — drives the answer-mode caption.
@@ -146,6 +135,33 @@ struct ListenBar: View {
         case slim // compact question screens: short caption + the words on a single ~40pt row
     }
 
+    /// #237 (canvas pick L1, "button on the right"): what the bar offers while
+    /// voice commands wait on the speech-recognition permission. Decided by
+    /// `VoiceCommandCoordinator.commandsBarAccessory`; the bar only renders it.
+    enum CommandsAccessory: Equatable {
+        /// Never asked: a "Turn on" button.
+        case turnOn
+        /// Allowed, the on-device model is still coming: a note and a spinner.
+        case preparing
+        /// Refused: a "Settings" button into iOS Settings.
+        case openSettings
+        /// #240: the microphone itself is refused, so no answer can be
+        /// heard: the same "Settings" button, and a note that says so.
+        case micOff
+    }
+
+    /// TF build 90 (founder): the question screen's hints live in the open
+    /// mic's bar, not as free lines under the question. Answer mode only, and
+    /// only until speech is heard.
+    enum AnswerNote: Equatable {
+        /// #185 track B: the mic opened again after an empty answer; the state
+        /// line says why.
+        case didNotCatch
+        /// #208.6: a transcript of this question was thrown away; the
+        /// instruction offers spelling.
+        case spelling
+    }
+
     /// #132 Track B — the think-phase window this bar is counting down. The fill
     /// fraction is `remaining/total`; a zero total hides the fill (no window is
     /// draining, e.g. while the question is still being read).
@@ -163,6 +179,11 @@ struct ListenBar: View {
     /// as a ready caption (`VoiceCommandLexicon.recognizingCaption`, command
     /// language, verbatim). Shown with a spinner while `feedback == .recognizing`.
     var recognizingWord: String? = nil
+
+    /// "What the app hears" (founder 2026-11-22): the command the words in
+    /// progress resemble. Its label takes the caption, its certainty a soft
+    /// fill; VoiceOver keeps the state caption (a guess is not announced).
+    var heard: CommandHeard? = nil
 
     /// The screen's concrete command words, already rendered by
     /// `VoiceCommandLexicon.hint(on:language:)` (the same string the caller gates
@@ -203,6 +224,9 @@ struct ListenBar: View {
     /// Stop button so the quiz counts down in one place.
     var answerRemaining: Int? = nil
 
+    /// TF build 90: the retry or spelling hint (answer mode only).
+    var answerNote: AnswerNote? = nil
+
     /// #173 B1 (founder locked 2026-09-07): a trailing ✕ that hides the bar for
     /// the CURRENT question only. Nil = no dismiss affordance (Home, result,
     /// confirmation — screens where the bar is the only thing talking). The
@@ -210,6 +234,11 @@ struct ListenBar: View {
     /// decision, and a permanently hidden command bar is how a driver loses the
     /// hands-free commands without noticing.
     var onDismiss: (() -> Void)? = nil
+
+    /// #237: the commands control (command modes only), and what its buttons do.
+    var commandsAccessory: CommandsAccessory? = nil
+    var onTurnOnCommands: (() -> Void)? = nil
+    var onOpenSettings: (() -> Void)? = nil
 
     /// The countdown, iff the mode can host one.
     private var activeThinkCountdown: ThinkCountdown? {
@@ -229,16 +258,47 @@ struct ListenBar: View {
     /// The chips actually rendered. Answer mode has none by the 2026-07-28 rule
     /// (a command spoken there is not heard, so offering one would be a lie);
     /// evaluating has none because nothing is listening at all.
-    private var chipWords: [String] { isCommandMode ? commandWords : [] }
+    /// #237: no words while commands are off: they would not work, and the
+    /// note under the caption says why instead.
+    private var chipWords: [String] {
+        isCommandMode && activeCommandsAccessory == nil ? commandWords : []
+    }
 
     /// #189: the trailing "live mic" dots only mean something while a command
     /// window is actually armed — the read-back/settle state never had a live
     /// mic to represent.
     private var showsDots: Bool {
+        // #237: no live-mic tell while commands are off — nothing is listening for them.
+        guard activeCommandsAccessory == nil else { return false }
         switch mode {
         case .command, .readingQuestion: return true
         case .readingAnswerBack, .answer, .evaluating, .skipping: return false
         }
+    }
+
+    /// #237: the commands control, in the modes that name command words only.
+    private var activeCommandsAccessory: CommandsAccessory? {
+        isCommandMode && !isBusy ? commandsAccessory : nil
+    }
+
+    /// #237: what the bar says while commands wait — the caption of a plain
+    /// command bar, the line under "Reading the question" / "Think" otherwise.
+    private var commandsNote: Text? {
+        switch activeCommandsAccessory {
+        case .turnOn: Text("Commands are off")
+        case .preparing: Text("Preparing commands…")
+        case .openSettings: Text("Speech recognition is off")
+        case .micOff: Text("Microphone is off for Trubbo")
+        case nil: nil
+        }
+    }
+
+    /// The note takes the caption slot only on a plain command bar (no
+    /// countdown, nothing heard) — where the caption would otherwise claim
+    /// "LISTENING FOR COMMANDS".
+    private var commandsNoteIsCaption: Bool {
+        guard commandsNote != nil, case .command = mode, activeThinkCountdown == nil else { return false }
+        return !isHearing && !isRecognizing
     }
 
     /// #122 follow-up: command modes only — answer mode and the busy states have
@@ -388,6 +448,10 @@ struct ListenBar: View {
         if case .skipping = mode {
             return Text("Loading the next question")
         }
+        // #237: commands are off — say so where the words would be.
+        if let commandsNote, chipWords.isEmpty {
+            return commandsNoteIsCaption ? nil : commandsNote
+        }
         // Chips replace the sentence wherever they are given (question screen).
         guard isCommandMode, chipWords.isEmpty, let commandHint else { return nil }
         switch feedback {
@@ -404,12 +468,28 @@ struct ListenBar: View {
     /// catalog-localized like the answer captions, since it narrates the answer
     /// flow ("listening in N s"), not the command engine.
     private var captionText: Text {
+        // The status layout keeps its large state and shows the label on the
+        // small line under it (`statusContent`); the "hearing" / recognizing
+        // caption would only say the label twice.
+        guard let heardCaption else { return stateCaption() }
+        return usesStatusLayout ? stateCaption(showsMicState: false) : heardCaption
+    }
+
+    /// The heard label, while there is one and the bar is listening.
+    private var heardCaption: Text? {
+        guard let heard, !isBusy else { return nil }
+        return Text(verbatim: VoiceCommandLexicon.heardCaption(heard.command, language: language, on: heard.screen))
+    }
+
+    /// The caption for the bar's state, without the live preview — also what
+    /// VoiceOver reads.
+    private func stateCaption(showsMicState: Bool = true) -> Text {
         // #208.7: what the mic is doing right now outranks the countdown — on
         // the question screen the think caption used to hide both cues.
-        if isRecognizing {
+        if showsMicState, isRecognizing {
             return Text(verbatim: recognizingWord ?? VoiceCommandLexicon.processingCaption(language: language))
         }
-        if isHearing { return Text(verbatim: VoiceCommandLexicon.hearingCaption(language: language)) }
+        if showsMicState, isHearing { return Text(verbatim: VoiceCommandLexicon.hearingCaption(language: language)) }
         if let countdown = activeThinkCountdown {
             // #188 G11: in the status layout the seconds are their own large
             // number, so the state line is the one word.
@@ -430,6 +510,7 @@ struct ListenBar: View {
         case .skipping:
             return Text("Skipping the question")
         case .command:
+            if commandsNoteIsCaption, let commandsNote { return commandsNote }
             // #174: without the words sub-line (hints outgrown) the miss must
             // still be readable, not just amber — so it takes the caption slot.
             if feedback == .unmatched, commandHint == nil {
@@ -442,7 +523,8 @@ struct ListenBar: View {
         // #185 track F: the state, not the instruction — the instruction
         // moved to `answerInstruction` (the sub-line).
         case .answer:
-            return speechHeard ? Text("Hearing you…") : Text("Listening…")
+            if speechHeard { return Text("Hearing you…") }
+            return answerNote == .didNotCatch ? Text("Didn't catch that") : Text("Listening…")
         }
     }
 
@@ -452,6 +534,12 @@ struct ListenBar: View {
     private var answerInstruction: Text? {
         guard case let .answer(kind) = mode else { return nil }
         if speechHeard { return Text("I'll stop when you go quiet") }
+        if answerNote == .spelling, kind == .open {
+            return Text(
+                "Or spell it: P, A, R, I, S",
+                comment: "Under 'Listening…' after the player rejected a transcript: the answer can be spoken letter by letter. Short, it shares one line with the countdown. The example spells Paris as it is written in this language."
+            )
+        }
         switch kind {
         // #171 Track I: answering with the option TEXT works (and goes through
         // the confirmation sheet like every other answer), so the caption must
@@ -465,11 +553,8 @@ struct ListenBar: View {
     }
 
     var body: some View {
-        content
-            // Combined so VoiceOver reads one "listening … say X" element.
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel(accessibilityText)
-            .accessibilityIdentifier("listen-bar")
+        commandsRow
+            .padding(.vertical, stacksCommandsControl ? Theme.Hangs.Spacing.sm : 0)
             .padding(.leading, usesStatusLayout ? 18 : (size == .slim ? 16 : 14))
             .padding(.trailing, trailingPadding)
             // The ✕ is a sibling of the combined element, never inside it: VoiceOver
@@ -495,6 +580,19 @@ struct ListenBar: View {
                         }
                         .clipShape(Capsule())
                     }
+                    // "What the app hears": grows with the certainty, full on a
+                    // fire. Under a draining think window it is a thin band on
+                    // the bottom edge, so the two fills never read as one.
+                    // Under Reduce Motion only the label shows.
+                    if let heard, heardCaption != nil, !reduceMotion {
+                        Rectangle()
+                            .fill(live.opacity(thinkFillFraction == nil ? 0.16 : 0.5))
+                            .frame(height: thinkFillFraction == nil ? nil : Metrics.heardBand)
+                            .frame(maxHeight: .infinity, alignment: .bottom)
+                            .scaleEffect(x: heard.certainty, anchor: .leading)
+                            .clipShape(Capsule())
+                            .animation(.easeOut(duration: 0.2), value: heard.certainty)
+                    }
                 }
             )
             .overlay(Capsule().strokeBorder(border, lineWidth: 1))
@@ -510,6 +608,7 @@ struct ListenBar: View {
             }
             .animation(.easeInOut(duration: 0.25), value: feedback)
             .animation(.easeInOut(duration: 0.25), value: speechHeard)
+            .animation(.easeInOut(duration: 0.25), value: heard == nil)
     }
 
     /// Room for the ✕ when there is one (F2 widens it with the larger bar).
@@ -539,7 +638,13 @@ struct ListenBar: View {
                     .foregroundColor(statusTextColor)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
-                if !chipWords.isEmpty {
+                if let heardCaption {
+                    heardCaption
+                        .font(.hangsMonoMini)
+                        .foregroundColor(accent)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                } else if !chipWords.isEmpty {
                     words
                 } else if let subLine {
                     subLine
@@ -590,8 +695,9 @@ struct ListenBar: View {
         HStack(spacing: Theme.Hangs.Spacing.xs) {
             leadingGlyph
 
-            switch size {
-            case .full:
+            // #237: a slim bar that stacks its commands button is two rows
+            // anyway, so its caption gets the full row too.
+            if size == .full || stacksCommandsControl {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
                         caption
@@ -599,7 +705,7 @@ struct ListenBar: View {
                     }
                     words
                 }
-            case .slim:
+            } else {
                 // One row: the short caption and the words share the 40pt bar.
                 caption
                 trailingIndicator
@@ -647,7 +753,7 @@ struct ListenBar: View {
 
     /// The bar as one VoiceOver element: state, seconds left, then what to say.
     private var accessibilityText: Text {
-        var text = captionText
+        var text = stateCaption()
         if let trailingSeconds {
             text = text + Text(verbatim: ", ") + Text("\(trailingSeconds) seconds left")
         }
@@ -685,11 +791,98 @@ struct ListenBar: View {
         }
     }
 
+    /// #237: at accessibility text sizes the commands button goes under the
+    /// caption, so the caption keeps the full width and never truncates; at
+    /// the default sizes it sits beside it (canvas pick L1).
+    private var stacksCommandsControl: Bool {
+        activeCommandsAccessory != nil && dynamicTypeSize.isAccessibilitySize
+    }
+
+    /// The status content beside the commands control, or above it at
+    /// accessibility sizes. Like the ✕, the commands button is its own
+    /// VoiceOver element, never read as part of the combined one.
+    @ViewBuilder
+    private var commandsRow: some View {
+        if stacksCommandsControl {
+            VStack(spacing: Theme.Hangs.Spacing.xs) {
+                labeledContent
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                commandsControl
+            }
+        } else {
+            HStack(spacing: Theme.Hangs.Spacing.xs) {
+                labeledContent
+                commandsControl
+            }
+        }
+    }
+
+    /// Combined so VoiceOver reads one "listening … say X" element.
+    private var labeledContent: some View {
+        content
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(accessibilityText)
+            .accessibilityIdentifier("listen-bar")
+    }
+
+    /// #237: "Turn on" / "Settings", or the small spinner while the model is
+    /// prepared (the note beside it says what it waits for).
+    @ViewBuilder
+    private var commandsControl: some View {
+        switch activeCommandsAccessory {
+        case .turnOn:
+            commandsButton(title: "Turn on", icon: nil, action: onTurnOnCommands)
+                .accessibilityIdentifier("listen-bar.enableCommands")
+        case .openSettings:
+            commandsButton(title: "Settings", icon: "gearshape.fill", action: onOpenSettings)
+                .accessibilityIdentifier("listen-bar.openSettings")
+        case .micOff:
+            commandsButton(title: "Settings", icon: "gearshape.fill", action: onOpenSettings)
+                .accessibilityIdentifier("listen-bar.openMicSettings")
+        case .preparing:
+            ProgressView()
+                .controlSize(.small)
+                .tint(accent)
+                .accessibilityHidden(true)
+                .accessibilityIdentifier("listen-bar.preparingCommands")
+        case nil:
+            EmptyView()
+        }
+    }
+
+    /// The ink capsule of the L1 pick, at the HIG's 44pt tap height.
+    private func commandsButton(title: LocalizedStringKey, icon: String?, action: (() -> Void)?) -> some View {
+        // a11y-id: call-site
+        Button {
+            action?()
+        } label: {
+            // Not a Label: "Turn on" has no icon, and an empty icon slot would
+            // still take its spacing.
+            HStack(spacing: Theme.Hangs.Spacing.xxs) {
+                if let icon { Image(systemName: icon).accessibilityHidden(true) }
+                Text(title)
+            }
+            .font(.hangsBody.weight(.semibold))
+            .foregroundStyle(Theme.Hangs.Colors.textOnAction)
+            .lineLimit(1)
+            .fixedSize()
+            .padding(.horizontal, Theme.Hangs.Spacing.md)
+            .frame(minHeight: Self.commandsButtonHeight)
+            .background(Capsule().fill(Theme.Hangs.Colors.action))
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// #237: the HIG minimum tap height, the L1 button's own height.
+    static let commandsButtonHeight: CGFloat = 44
+
     private var caption: some View {
         captionText
             .font(.hangsMono(11, weight: .medium))
             .tracking(0.6)
-            .textCase(.uppercase)
+            // The heard label stays lowercase: it is a quiet aside, not a state.
+            .textCase(heardCaption == nil || usesStatusLayout ? .uppercase : nil)
             .foregroundColor(accent)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
@@ -841,15 +1034,15 @@ struct ListenBarLevelGlow: View {
 #if DEBUG
     #Preview {
         VStack(spacing: 16) {
-            ListenBar(mode: .command, commandHint: #"Say "start" or "next""#)
-            ListenBar(mode: .command, commandHint: #"Say "start" or "next""#,
+            ListenBar(mode: .command, commandHint: #"Say "answer" or "next""#)
+            ListenBar(mode: .command, commandHint: #"Say "answer" or "next""#,
                       thinkCountdown: .init(remaining: 32, total: 45))
-            ListenBar(mode: .command, feedback: .matched, commandHint: #"Say "start" or "next""#)
-            ListenBar(mode: .command, feedback: .unmatched, commandHint: #"Say "start" or "next""#)
-            ListenBar(mode: .command, feedback: .hearing, commandHint: #"Say "start" or "next""#)
+            ListenBar(mode: .command, feedback: .matched, commandHint: #"Say "answer" or "next""#)
+            ListenBar(mode: .command, feedback: .unmatched, commandHint: #"Say "answer" or "next""#)
+            ListenBar(mode: .command, feedback: .hearing, commandHint: #"Say "answer" or "next""#)
             ListenBar(mode: .command, feedback: .recognizing,
-                      recognizingWord: VoiceCommandLexicon.recognizingCaption(.skip),
-                      commandHint: #"Say "start" or "next""#)
+                      recognizingWord: VoiceCommandLexicon.recognizingCaption(.next),
+                      commandHint: #"Say "answer" or "next""#)
             ListenBar(mode: .answer(.mcq))
             ListenBar(mode: .answer(.trueFalse), feedback: .unmatched)
             ListenBar(mode: .answer(.open))
@@ -859,18 +1052,18 @@ struct ListenBarLevelGlow: View {
                       commandWords: ["„zopakuj“", "„ďalšia“"], language: .slovak)
             // #189 — the confirmation sheet right after it opens.
             ListenBar(mode: .readingAnswerBack,
-                      commandHint: "Povedz „potvrď“, „znova“ alebo novú odpoveď",
+                      commandHint: "Povedz „znova“",
                       shortCaption: true, language: .slovak)
             ListenBar(mode: .command,
-                      commandWords: ["„štart“", "„zopakuj“", "„ďalšia“"],
+                      commandWords: ["„odpovedz“", "„zopakuj“", "„ďalšia“"],
                       language: .slovak,
                       thinkCountdown: .init(remaining: 32, total: 45))
             ListenBar(mode: .evaluating)
             ListenBar(mode: .skipping)
-            ListenBar(mode: .command, commandHint: #"Say "start" or "next""#, onDismiss: {})
-            ListenBar(mode: .command, commandHint: #"Povedz „štart" alebo „ďalšia""#, language: .slovak)
-            ListenBar(mode: .command, commandHint: #"Say "start""#, size: .slim)
-            ListenBar(mode: .command, feedback: .unmatched, commandHint: #"Povedz „štart""#,
+            ListenBar(mode: .command, commandHint: #"Say "answer" or "next""#, onDismiss: {})
+            ListenBar(mode: .command, commandHint: #"Povedz „odpovedz" alebo „ďalšia""#, language: .slovak)
+            ListenBar(mode: .command, commandHint: #"Say "again""#, size: .slim)
+            ListenBar(mode: .command, feedback: .unmatched, commandHint: #"Povedz „znova""#,
                       size: .slim, language: .slovak)
         }
         .padding(20)

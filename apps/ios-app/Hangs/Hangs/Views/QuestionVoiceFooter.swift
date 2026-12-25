@@ -45,6 +45,7 @@
 import SwiftUI
 
 struct QuestionVoiceFooter: View {
+    @Environment(\.openURL) private var openURL
     @ObservedObject var viewModel: QuizViewModel
 
     @Binding var showTextInput: Bool
@@ -58,7 +59,7 @@ struct QuestionVoiceFooter: View {
 
     /// #194 canvas: the footer shares the screen's 16pt edge.
     private static let gutter = Theme.Hangs.Spacing.md
-    private static let pairTypeCap = DynamicTypeSize.xLarge
+    static let pairTypeCap = DynamicTypeSize.xLarge
     /// Glyph size of the send control.
     private static let glyphSize: CGFloat = 17
     /// Bg-Typed: the typed answer reads larger than body text.
@@ -70,64 +71,97 @@ struct QuestionVoiceFooter: View {
 
     var body: some View {
         VStack(spacing: Theme.Hangs.Spacing.sm) {
-            if showTextInput {
-                textInputRow
-            }
-
-            // #122: light sweep strip — reserved in every phase so the stack
-            // below never shifts; glows only during feedback.
-            GlowSweepLine(phase: viewModel.voiceFeedbackPhase)
-                .padding(.horizontal, Self.gutter)
-
-            // #185 track B: the retry line, next to the mic it explains.
-            if viewModel.showsEmptyAnswerRetryHint {
-                EmptyAnswerRetryHint()
-                    .padding(.horizontal, Self.gutter)
-                    .transition(.opacity)
-            } else if viewModel.showsSpellingHint {
-                // #208.6: after a rejected transcript, before the next try.
-                AnswerSpellingHint()
+            // 2026-11-21: once a month, the voice answers are used up. Shown in
+            // both states, because Answer now opens the typed field.
+            if viewModel.showsVoiceLimitNotice {
+                VoiceLimitNotice(voiceOnly: viewModel.usesVoiceOnlyLimit, onPlus: viewModel.openPaywallFromVoiceLimitNotice)
                     .padding(.horizontal, Self.gutter)
                     .transition(.opacity)
             }
 
-            // #179 D1: the docked bar, in whichever of the four states the quiz
-            // is in — never gated on the command window any more, because two of
-            // those states listen for no command at all and the bar still has to
-            // be there. The words inside it are what the arming gates.
-            if let phase = listenPhase {
-                QuestionListenBar(
-                    phase: phase,
-                    feedback: viewModel.voiceFeedbackPhase,
-                    recognizingWord: viewModel.recognizingWord,
-                    showsWords: showsCommandWords,
-                    // #131 Track F: the SE-class `compact` flag is now the slim size.
-                    size: compact ? .slim : .full,
-                    language: viewModel.commandLanguage,
-                    speechHeard: viewModel.isHearingAnswer,
-                    inputLevel: viewModel.recordingInputLevel,
-                    // #188 G11: the recording window, moved out of the Stop button.
-                    answerRemaining: viewModel.answerWindowRemaining
-                )
-                .padding(.horizontal, Self.gutter)
+            // Silent mode (founder 2026-11-22): typing is the only way to
+            // answer, so there is no Answer. #253.1: Type opens the field; a
+            // keyboard that opened by itself covered the question.
+            if showTextInput || viewModel.isSilentMode {
+                // TF build 90 (founder): typing is its own calm state: the
+                // countdown stands still above the field, send and Skip sit on
+                // the keyboard.
+                statusLine
+                    .padding(.horizontal, Self.gutter)
+                if showTextInput {
+                    textInputRow
+                } else {
+                    actionRow
+                        .padding(.horizontal, Self.gutter)
+                }
+            } else {
+                // #122: light sweep strip, glows only during feedback.
+                // While the answer is recorded the strip is not drawn, but its 4 pt
+                // stay: the card and the buttons must not move (founder 2026-12-10).
+                GlowSweepLine(phase: viewModel.voiceFeedbackPhase)
+                    .opacity(isRecording ? 0 : 1)
+                    .padding(.horizontal, Self.gutter)
+
+                statusLine
+                    .padding(.horizontal, Self.gutter)
+
+                actionRow
+                    .padding(.horizontal, Self.gutter)
+            }
+        }
+        .animation(.easeInOut(duration: 0.25), value: note)
+            }
+
+    /// #257.2: the line between the card and the buttons. Not a bar: it holds
+    /// only what a button cannot say (`QuestionVoiceNote`). The answer time is not
+    /// here: it is the line on the question card. Grading and skipping show a
+    /// spinner in the Answer button (#263), not here.
+    @ViewBuilder private var statusLine: some View {
+        if let note {
+            QuestionVoiceNoteLine(note: note, onTurnOn: turnOnCommands, onOpenSettings: openSystemSettings)
                 .transition(.opacity)
-            }
-
-            actionRow
-                .padding(.horizontal, Self.gutter)
         }
     }
 
-    // MARK: - Action row (Record · Type · Skip)
+    private var commandPhase: QuestionListenPhase? {
+        QuestionListenPhase.current(
+            quizState: viewModel.quizState,
+            answerWindowRemaining: viewModel.answerWindowRemaining,
+            answerWindowTotal: viewModel.answerWindowTotal,
+            answerKind: .open,
+            isReadingQuestion: viewModel.isReadingQuestion
+        )
+    }
+
+    /// The hint of an open answer mic (didn't catch / spelling): shown inside the
+    /// recording button, never as a line (founder 2026-12-11).
+    private var recordingHint: QuestionVoiceNote? {
+        isRecording ? viewModel.questionVoiceNote(phase: commandPhase) : nil
+    }
+
+    private var note: QuestionVoiceNote? {
+        // Recording: the only strip is the answer-time line on the card.
+        guard !viewModel.isSilentMode, !isRecording else { return nil }
+        return viewModel.questionVoiceNote(phase: commandPhase)
+    }
+
+    // MARK: - Action row (Answer · Next · Type)
 
     private var actionRow: some View {
         HStack(spacing: Theme.Hangs.Spacing.xs) {
-            recordButton
-            typeButton
-            skipButton
+            if !viewModel.isSilentMode {
+                recordButton
+            }
+            // #257 (founder 2026-12-10): while the answer is recorded the
+            // recording surface owns the whole row, so it differs from command
+            // listening; the command buttons come back when recording ends.
+            if !isRecording {
+                nextButton
+                typeButton
+            }
         }
-        // Answer and Type read as a pair, so both labels scale together: capped at
-        // the size where "Odpovedz" still fits beside "Napíš" without shrinking.
+        // Answer and Next read as a pair, so both labels scale together: capped at
+        // the size where "Odpovedz" still fits beside "Ďalšia" without shrinking.
         .dynamicTypeSize(...Self.pairTypeCap)
     }
 
@@ -135,63 +169,51 @@ struct QuestionVoiceFooter: View {
     /// `.askingQuestion` and stops + submits from `.recording`. Auto-record still
     /// fires on its own via `startRecordingOrTimer()`.
     ///
-    /// #188 G11 (founder audit D13 + M8) reverses #131 Track B here: the
-    /// countdown is NOT in this button any more. It showed twice ("Štart 23s"
-    /// under a bar counting the same seconds) and the pair truncated at large
-    /// text. The listen bar above is the one home of state, countdown and
-    /// "Processing…"; this button says only its action.
-    private var recordButton: some View {
-        HangsPrimaryButton(
-            // #194 (founder 2026-10-08): "Answer" with a mic says what the
-            // button does; the voice command that opens the mic stays "start"
-            // and the listen bar's chips keep teaching it.
-            title: isRecording ? "Stop" : "Answer",
-            icon: isRecording ? "stop.fill" : "mic.fill",
-            // #174: the typed-answer path never opens the confirmation sheet, so
-            // this button IS its evaluating state — a spinner alone (G11), the
-            // word "Processing…" is the bar's. `isLoading` also disables it.
-            isLoading: isEvaluating,
-            loadingStyle: .spinnerOnly,
+    /// #257.2 (founder 2026-12-08): a living voice button. The word "Answer" is
+    /// the voice command that opens the mic
+    /// (it lights while the app listens for it); while the mic is open it reads
+    /// "Listening…" in the pink answer hue, its orb follows the real input level,
+    /// and a tap ends the recording (it replaced the Stop button).
+    @ViewBuilder private var recordButton: some View {
+        QuestionAnswerButton(
+            viewModel: viewModel,
+            phase: commandPhase,
             height: rowHeight,
-            // #198 (canvas Bg-Question): Stop is pink while the mic is open,
-            // matching the answer bar; "Answer" stays the ink action.
-            tint: isRecording ? Theme.Hangs.Colors.listenStrong : nil,
-            singleLineTitle: true
-        ) {
-            Task { await viewModel.toggleRecording() }
-        }
-        // #174 review: during an in-flight skip the footer stays mounted, so
-        // gate the CTA on `.skipping` too — a tap there is a silent no-op.
-        // #188 G14: the button draws its own disabled state now; an extra
-        // opacity on top would fade it twice.
-        .disabled(isSkipping)
-        // #122: teal ring while a matched-command glow is live.
-        .overlay {
-            if viewModel.voiceFeedbackPhase == .matched {
-                Capsule()
-                    .inset(by: -2)
-                    .stroke(Theme.Hangs.Colors.liveAccent.opacity(0.30), lineWidth: 4)
-            }
-        }
-        .accessibilityIdentifier(isRecording ? "question.stop" : "question.record")
+            hint: recordingHint,
+            // 2026-11-21: with the voice answers used up, Answer opens the
+            // typed field instead of a mic the server would refuse.
+            onMicClosed: openTypedAnswer
+        )
     }
 
-    /// Typed-answer fallback (#54 task 54.18). #224 (canvas E1): the same weight as
-    /// the Answer button beside it, a labelled glass button, so typing is a
-    /// first-class way to answer and not a hidden icon.
+    /// #257.2: "Next" written as a word, the voice command that skips the question.
+    private var nextButton: some View {
+        CommandOrbLevel(meter: viewModel.commandInputLevel) { level in
+            LivingVoiceButton(
+                title: "Next (skip question)",
+                role: .secondary,
+                hue: .blue,
+                state: viewModel.voiceButtonState(for: .next, phase: commandPhase, isDisabled: isRecording || isProcessing),
+                level: level,
+                height: rowHeight,
+                // #263: a silent quiz has no Answer button to carry the spinner.
+                busyLabel: viewModel.offersCommand(.answer, on: .question) ? nil : viewModel.quizState.busyLabel
+            ) {
+                Task { await viewModel.skipQuestion() }
+            }
+            .accessibilityIdentifier("question.skip")
+            .fixedSize(horizontal: true, vertical: false)
+        }
+    }
+
+    /// Typed-answer fallback (#54 task 54.18). #257.2: an icon button now (the
+    /// word buttons are the voice ones); its label stays "Type" for VoiceOver.
     private var typeButton: some View {
-        Button {
-            showTextInput = true
-            isTextFieldFocused.wrappedValue = true
-        } label: {
-            Label("Type", systemImage: "keyboard")
+        Button(action: openTypedAnswer) {
+            Image(systemName: "keyboard")
                 .font(.hangsButton)
-                .lineLimit(1)
-                .minimumScaleFactor(HangsButtonTitle.singleLineMinimumScale)
                 .foregroundColor(Theme.Hangs.Colors.ink)
-                .frame(maxWidth: .infinity)
-                .frame(height: rowHeight)
-                // Canvas E1: a visible pill, same height and width as Answer.
+                .frame(width: rowHeight, height: rowHeight)
                 .background(Capsule().fill(Theme.Hangs.Colors.bgCard))
                 .overlay(Capsule().strokeBorder(Theme.Hangs.Colors.subtleBorder, lineWidth: 1))
                 .contentShape(Capsule())
@@ -199,11 +221,12 @@ struct QuestionVoiceFooter: View {
         .buttonStyle(.plain)
         .disabled(!canInteract || showTextInput)
         .opacity((canInteract && !showTextInput) ? 1 : 0.45)
+        .accessibilityLabel(Text("Type"))
         .accessibilityIdentifier("question.textInputToggle")
     }
 
-    /// #224 (canvas E1): icon only, its word is the accessibility label and the
-    /// voice command (#174). The same round control the MCQ screen draws (#179 D3).
+    /// The icon skip control, kept for the typed row where a word does not fit
+    /// beside the field (#224 E1).
     private var skipButton: some View {
         QuestionSkipButton(
             isSkipping: isSkipping,
@@ -217,7 +240,8 @@ struct QuestionVoiceFooter: View {
     // MARK: - Typed answer
 
     /// #194 Bg-Typed: a white capsule field with the ink send button beside it,
-    /// above the listen bar (the countdown keeps running while typing, 2a).
+    /// under the listen bar. Founder F2 (TF build 90): Skip stays beside them,
+    /// players used it while typing.
     private var textInputRow: some View {
         HStack(spacing: Theme.Hangs.Spacing.xs) {
             TextField("Type your answer…", text: $textAnswer)
@@ -227,6 +251,7 @@ struct QuestionVoiceFooter: View {
                 .accessibilityIdentifier("question.textField")
                 .submitLabel(.send)
                 .onSubmit(submitTypedAnswer)
+                .limitLength($textAnswer, to: TextInputLimit.answer)
                 .padding(.horizontal, Theme.Hangs.Spacing.lg)
                 .frame(maxWidth: .infinity, minHeight: rowHeight)
                 .background(Capsule().fill(Theme.Hangs.Colors.bgCard))
@@ -242,14 +267,23 @@ struct QuestionVoiceFooter: View {
                             .fill(textAnswer.isEmpty ? Theme.Hangs.Colors.mutedBorder : Theme.Hangs.Colors.action)
                     )
             }
-            .disabled(textAnswer.isEmpty)
+            // The field stays up while a silent answer is graded; one send.
+            .disabled(textAnswer.isEmpty || !canInteract)
             .accessibilityIdentifier("question.textSubmit")
+
+            skipButton
         }
         .padding(.horizontal, Self.gutter)
     }
 
+    private func openTypedAnswer() {
+        viewModel.beginTypingAnswer()
+        showTextInput = true
+        isTextFieldFocused.wrappedValue = true
+    }
+
     private func submitTypedAnswer() {
-        guard !textAnswer.isEmpty else { return }
+        guard !textAnswer.isEmpty, canInteract else { return }
         let answer = textAnswer
         submittedAnswer = answer
         textAnswer = ""
@@ -257,26 +291,19 @@ struct QuestionVoiceFooter: View {
         Task { await viewModel.resubmitAnswer(answer) }
     }
 
+    // MARK: - Commands (#237)
+
+    private func turnOnCommands() {
+        Task { await viewModel.turnOnVoiceCommandsFromListenBar() }
+    }
+
+    private func openSystemSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+    }
+
     // MARK: - Derived
 
     private var isRecording: Bool { viewModel.quizState == .recording }
-
-    /// #179 D1: the one state model — the same call the MCQ body makes.
-    private var listenPhase: QuestionListenPhase? {
-        QuestionListenPhase.current(
-            quizState: viewModel.quizState,
-            answerWindowRemaining: viewModel.answerWindowRemaining,
-            answerWindowTotal: viewModel.answerWindowTotal,
-            answerKind: .open,
-            isReadingQuestion: viewModel.isReadingQuestion
-        )
-    }
-
-    /// A chip is a promise the word will be heard: Settings toggle AND an armed
-    /// listener. The bar itself no longer depends on either.
-    private var showsCommandWords: Bool {
-        viewModel.showsVoiceHints && viewModel.commandListenerHint != nil
-    }
 
     private var canInteract: Bool { viewModel.quizState == .askingQuestion }
 
@@ -285,8 +312,54 @@ struct QuestionVoiceFooter: View {
     }
 
     private var isSkipping: Bool { viewModel.quizState == .skipping }
+}
 
-    /// An answer is being graded with no confirmation sheet in front of this
-    /// footer — the typed path, and (invisibly, behind the sheet) the voice one.
-    private var isEvaluating: Bool { viewModel.quizState == .processing }
+/// The Answer button of the question screen's footer, shared by the open-question
+/// footer and the multiple-choice one (#257, founder 2026-12-11): a living voice
+/// button whose word "Answer" opens the mic; while the mic is open the full-width
+/// pink "Listening…" bar, whose tap ends the recording.
+struct QuestionAnswerButton: View {
+    @ObservedObject var viewModel: QuizViewModel
+    let phase: QuestionListenPhase?
+    let height: CGFloat
+    /// The hint shown inside the recording bar (didn't catch / spelling).
+    var hint: QuestionVoiceNote?
+    /// Tap while the voice answers are used up; `nil` on multiple choice, where
+    /// the button is not offered then (see `QuizViewModel.offersCommand`).
+    var onMicClosed: (() -> Void)?
+
+    var body: some View {
+        Group {
+            if viewModel.quizState == .recording {
+                ListeningAnswerButton(level: viewModel.recordingInputLevel, height: height, hint: hint) {
+                    Task { await viewModel.toggleRecording() }
+                }
+                .accessibilityIdentifier("question.stop")
+            } else {
+                CommandOrbLevel(meter: viewModel.commandInputLevel) { level in
+                    LivingVoiceButton(
+                        title: "Answer",
+                        role: .primary,
+                        hue: .green,
+                        state: viewModel.voiceButtonState(
+                            for: .answer, phase: phase,
+                            isDisabled: viewModel.quizState == .skipping || viewModel.quizState == .processing
+                        ),
+                        level: level,
+                        height: height,
+                        // #263: while the answer is graded or a skip loads, the spinner is here.
+                        busyLabel: viewModel.quizState.busyLabel
+                    ) {
+                        if viewModel.isMicClosedForAnswers, let onMicClosed {
+                            onMicClosed()
+                        } else {
+                            Task { await viewModel.toggleRecording() }
+                        }
+                    }
+                    .accessibilityIdentifier("question.record")
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
 }

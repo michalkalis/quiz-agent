@@ -8,7 +8,7 @@ import {COPY} from './copy';
 import {AnswerReveal} from './AnswerReveal';
 import {Countdown, EndCard, HOOK_HOLD_MS, HookLine, HookSolo, QuestionCard, SAFE, SMALL_Q, f, ms} from './ReelParts';
 import {FONT, INK, INK2, OK, SURF, tintFor} from './theme';
-import {HOOK_SOLO_MS, roundTimeline} from './timing';
+import {HOOK_SOLO_MS, VOICE_RATE, roundTimeline} from './timing';
 import type {RoundItem, RoundProps} from './types';
 
 const Tally: React.FC<{n: number; of: number; color: string}> = ({n, of, color}) => (
@@ -22,14 +22,14 @@ const Tally: React.FC<{n: number; of: number; color: string}> = ({n, of, color})
 	</div>
 );
 
-export const Round: React.FC<RoundProps> = ({items, opening}) => {
+export const Round: React.FC<RoundProps> = ({items, opening, openLine}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const now = ms(frame, fps);
 	const solo = opening === 'solo';
 	const t = roundTimeline(
 		items.map((it) => it.questionMs),
-		items.map((it) => ({answerMs: it.answerMs, whyChars: it.q.why.length})),
+		items.map((it) => ({answerMs: it.answerMs, whyChars: it.q.explanation.length})),
 		solo ? HOOK_SOLO_MS : 0,
 	);
 	const last = items[items.length - 1];
@@ -37,7 +37,7 @@ export const Round: React.FC<RoundProps> = ({items, opening}) => {
 	const clip = (src: string | null, from: number, to: number, key: string) =>
 		src ? (
 			<Sequence key={key} from={f(from, fps)} durationInFrames={Math.max(1, f(to - from, fps))}>
-				<Audio src={staticFile(src)} />
+				<Audio src={staticFile(src)} playbackRate={VOICE_RATE} />
 			</Sequence>
 		) : null;
 	const audio = [
@@ -64,7 +64,7 @@ export const Round: React.FC<RoundProps> = ({items, opening}) => {
 				{audio}
 				<Tally n={k} of={items.length} color={tint.onBg} />
 				<div style={{position: 'absolute', top: SAFE.top + 90, left: SAFE.left, right: SAFE.right - 50, bottom: SAFE.bottom}}>
-					<AnswerReveal key={k} q={it.q} round text={it.q.why} appear={enter(r.start, 16)} why={enter(r.whyStart, 20)} startFrame={f(r.start, fps)} />
+					<AnswerReveal key={k} q={it.q} appear={enter(r.start, 16)} why={enter(r.whyStart, 20)} startFrame={f(r.start, fps)} />
 				</div>
 			</AbsoluteFill>
 		);
@@ -81,7 +81,7 @@ export const Round: React.FC<RoundProps> = ({items, opening}) => {
 		<AbsoluteFill style={{backgroundColor: tint.bg, fontFamily: FONT, color: INK}}>
 			{audio}
 			{now >= step.start ? <Tally n={i} of={items.length} color={tint.onBg} /> : null}
-			{solo ? <HookSolo line={COPY[item.q.language].openLine(items.length)} color={tint.onBg} endMs={step.start} /> : null}
+			{solo ? <HookSolo line={openLine ?? COPY[item.q.language].openLine(items.length)} color={tint.onBg} endMs={step.start} /> : null}
 			{now >= step.start ? (
 			<div style={{position: 'absolute', top: SAFE.top + 90, left: SAFE.left, right: SAFE.right - 50, bottom: SAFE.bottom, display: 'flex', flexDirection: 'column', gap: 44}}>
 				{fused ? <HookLine text={hook} color={tint.onBg} grow={grow} /> : null}

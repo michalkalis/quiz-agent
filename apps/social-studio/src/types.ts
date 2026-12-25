@@ -60,13 +60,23 @@ export type ReelProps = {
 	hookIndex: number;
 };
 
+/** Bands of an App Store screenshot (1320×2868 px, fastlane/screenshots), in screenshot pixels: columns `left` to `right`, the `rows` bands stacked (a band with `pill` is clipped to that x range with round bottom ends), drawn at `scale`. */
+export type SlideShot = {src: string; scale: number; left?: number; right?: number; rows: {from: number; to: number; pill?: [number, number]}[]};
+
 export type CarouselSlideProps = {
-	kind: 'cover' | 'question' | 'answer';
+	/** `feature`: a release carousel slide, one line + the real screen below it (#265, version 1.4). */
+	kind: 'cover' | 'question' | 'answer' | 'feature';
 	language: Language;
 	part: number;
 	questions: ReelQuestion[];
 	/** Which question (0-based); its answer slide follows it right away (founder 2026-11-04). */
 	index: number;
+	/** Cover and feature text instead of the quiz copy (release carousels have no questions). */
+	title?: string;
+	sub?: string;
+	/** Cover only: the line before the arrow. */
+	swipe?: string;
+	shot?: SlideShot;
 };
 
 /** One question of a round reel, timed like a one-question reel, plus its answer read aloud right after it. */
@@ -85,4 +95,6 @@ export type RoundProps = {
 	hookIndex: number;
 	/** `solo`: the hook line alone before the first question; otherwise fused onto it. */
 	opening?: Opening;
+	/** Replaces the language's opening line ("3 trivia questions…"), e.g. for a holiday round. */
+	openLine?: string;
 };

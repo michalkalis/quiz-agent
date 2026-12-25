@@ -25,13 +25,18 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db.models import (
+    AskedQuestion,
     AnalyticsEvent,
     AnonymousIdentity,
     DailyChallengePlay,
+    DailyCrewRemoval,
     DailyUsage,
     Feedback,
     PlayerRecap,
+    QuestionReport,
     RefreshToken,
+    SharedQuiz,
+    SharedQuizResult,
     UsageCounter,
     User,
 )
@@ -148,16 +153,34 @@ async def resolve_anonymous(
 
     Anonymous users have a server-side identity (and data) from first launch, so
     GDPR erasure / App Store 5.1.1(v) deletion and the Art. 20 export must work
-    without signing in."""
+    without signing in.
+
+    A ``users.id`` is never an anon, even though starting a quiz upserts an
+    identity row for it too (``identity._touch_identity`` runs for every bearer):
+    without this check a signed-in player's deletion took the anon branch and
+    left the account alive (#239)."""
     if not subject.authenticated or not subject.subject_id:
         return None
-    return (
+    anon = (
         await session.execute(
             select(AnonymousIdentity).where(
                 AnonymousIdentity.anon_id == subject.subject_id
             )
         )
     ).scalar_one_or_none()
+    if anon is None or await _is_account_id(session, subject.subject_id):
+        return None
+    return anon
+
+
+async def _is_account_id(session: AsyncSession, subject_id: str) -> bool:
+    try:
+        user_id = uuid.UUID(subject_id)
+    except ValueError:
+        return False  # e.g. a legacy ``dev_…`` id is never a users.id
+    return (
+        await session.execute(select(User.id).where(User.id == user_id))
+    ).first() is not None
 
 
 async def erase_account(session: AsyncSession, user: User) -> list[str]:
@@ -202,6 +225,11 @@ async def erase_account(session: AsyncSession, user: User) -> list[str]:
         .where(AnonymousIdentity.upgraded_to_user_id == user_id)
         .values(upgraded_to_user_id=None)
     )
+    # The row starting a quiz upserted under the account's own id (#239): it
+    # names the deleted account and no device key is bound to it.
+    await session.execute(
+        delete(AnonymousIdentity).where(AnonymousIdentity.anon_id == user_id)
+    )
     await session.execute(delete(User).where(User.id == user.id))
     return subject_ids
 
@@ -226,8 +254,8 @@ async def erase_anonymous(session: AsyncSession, anon_id: str) -> None:
 
 
 async def _erase_personal_trail(session: AsyncSession, subject_ids: list[str]) -> None:
-    """Delete feedback, analytics events, recap snapshots and daily challenge plays (their answers
-    cascade) and unlink pack orders for each id. A deleted play drops out of
+    """Delete feedback, analytics events, recap snapshots, daily challenge plays (their answers
+    cascade) shared quizzes / results and crew removals, and unlink pack orders for each id. A deleted play drops out of
     that day's crowd numbers too."""
     await session.execute(
         delete(AnalyticsEvent).where(AnalyticsEvent.subject_id.in_(subject_ids))
@@ -238,6 +266,29 @@ async def _erase_personal_trail(session: AsyncSession, subject_ids: list[str]) -
     await session.execute(delete(Feedback).where(Feedback.user_id.in_(subject_ids)))
     await session.execute(
         delete(PlayerRecap).where(PlayerRecap.subject_id.in_(subject_ids))
+    )
+    # #232: their shared quizzes (friends' results on them cascade) and their
+    # results on others' — both show a name and a score to other players.
+    await session.execute(
+        delete(SharedQuiz).where(SharedQuiz.sender_subject_id.in_(subject_ids))
+    )
+    await session.execute(
+        delete(SharedQuizResult).where(SharedQuizResult.subject_id.in_(subject_ids))
+    )
+    # #239: crew removals, both who they removed and who removed them.
+    await session.execute(
+        delete(DailyCrewRemoval).where(
+            DailyCrewRemoval.subject_id.in_(subject_ids)
+            | DailyCrewRemoval.removed_subject_id.in_(subject_ids)
+        )
+    )
+    # #255: question reports carry the player's own words and answer.
+    await session.execute(
+        delete(QuestionReport).where(QuestionReport.subject_id.in_(subject_ids))
+    )
+    # #256: which questions they were served is personal data too.
+    await session.execute(
+        delete(AskedQuestion).where(AskedQuestion.subject_id.in_(subject_ids))
     )
     for subject_id in subject_ids:
         await _unlink_pack_orders(session, subject_id)
@@ -354,8 +405,12 @@ async def revoke_apple_grant(
     cipher: Optional[AppleTokenCipher],
     encrypted: Optional[bytes],
     user_id: str,
+    *,
+    client_id: Optional[str] = None,
 ) -> None:
     """Best-effort Apple token revoke for a just-deleted account (F4).
+
+    ``client_id`` is the app that obtained the token (#234); None = primary.
 
     Never raises: the GDPR delete already committed, so neither a missing refresh
     token, an unconfigured client, a decrypt error, nor an Apple outage may undo it.
@@ -377,7 +432,7 @@ async def revoke_apple_grant(
         )
         return
     try:
-        await oauth_client.revoke(cipher.decrypt(encrypted))
+        await oauth_client.revoke(cipher.decrypt(encrypted), client_id=client_id)
         logger.info("Revoked Apple grant for deleted account %s.", user_id)
     except AppleOAuthError:
         logger.warning(

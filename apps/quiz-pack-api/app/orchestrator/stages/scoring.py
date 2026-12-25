@@ -57,6 +57,7 @@ import logging
 import sentry_sdk
 
 from app import feature_flags
+from app.audience import is_child
 from app.orchestrator.context import OrderContext, StageResult
 from app.orchestrator.progress_sink import ProgressSink
 from app.scoring import craft_guards
@@ -170,6 +171,13 @@ def _shadow_veto_reason(model_scores: list[dict]) -> str | None:
     return None
 
 
+def _plain_stem_written(q) -> bool:
+    """#261: the question came from a prompt carrying the plain-stem rule (the
+    open puzzle slice and the kids prompt keep their own shape)."""
+    meta = q.generation_metadata
+    return meta is not None and "plain_stem" in meta.extra
+
+
 class ScoringStage:
     """Scores via MultiModelScorer; drops questions below the quality gate.
 
@@ -197,12 +205,17 @@ class ScoringStage:
         # direct-mode source, and TopUpStage reuses this same instance.
         self._casual_checker = casual_checker
 
-    async def _casual_verdicts(self, questions: list) -> dict[str, CasualVerdict]:
+    async def _casual_verdicts(
+        self, questions: list, audience: str | None = None
+    ) -> dict[str, CasualVerdict]:
         """Verdicts for the questions the check covers; failures are omitted.
 
         Fail-open inside a fail-closed stage: a checker error keeps the
-        question and never counts toward ``judge_failures``.
+        question and never counts toward ``judge_failures``. A child-band
+        ``audience`` (#236) is judged for that band; an adult call is made
+        exactly as before.
         """
+        band = {"audience": audience} if is_child(audience) else {}
         if self._casual_checker is None:
             return {}
         covered = [
@@ -215,7 +228,7 @@ class ScoringStage:
 
         async def _one(q):
             async with semaphore:
-                return await self._casual_checker.check(q, floor)
+                return await self._casual_checker.check(q, floor, **band)
 
         results = await asyncio.gather(
             *(_one(q) for q in covered), return_exceptions=True
@@ -235,6 +248,9 @@ class ScoringStage:
 
         judges_on = self._scorer is not None
         scores_by_id: dict = {}
+        # #236: a child-band pack is judged for its band (same judges, quorum
+        # and gate); an adult call carries no audience, exactly as before.
+        band = {"audience": ctx.audience} if is_child(ctx.audience) else {}
         if judges_on:
             payload = [
                 {
@@ -247,7 +263,7 @@ class ScoringStage:
                 }
                 for q in ctx.questions
             ]
-            results = await self._scorer.score_batch(payload)
+            results = await self._scorer.score_batch(payload, **band)
             scores_by_id = {
                 r.get("id"): r.get("model_scores", [])
                 for r in results
@@ -269,9 +285,25 @@ class ScoringStage:
             if key is not None:
                 tf_items.append((q.id, key))
         tf_excess = set(craft_guards.tf_imbalance_excess(tf_items))
+        # #261: the "short context + question" form is the minority (founder:
+        # about one in five). Batch-level like the T/F balance: among stems
+        # written under the plain rule, context ones past the share are
+        # dropped and the top-up round regenerates the slot.
+        context_excess: set[str] = set()
+        if feature_flags.gen_plain_stem():
+            plain_stems = [q for q in ctx.questions if _plain_stem_written(q)]
+            context_ids = [
+                q.id
+                for q in plain_stems
+                if craft_guards.plain_stem_reason(q.question) is None
+                and craft_guards.is_context_stem(q.question)
+            ]
+            context_excess = set(
+                craft_guards.context_stem_excess(context_ids, len(plain_stems))
+            )
 
         casual_mode = feature_flags.casual_player_gate()
-        casual_verdicts = await self._casual_verdicts(ctx.questions)
+        casual_verdicts = await self._casual_verdicts(ctx.questions, ctx.audience)
 
         kept: list = []
         dropped = 0
@@ -304,7 +336,7 @@ class ScoringStage:
             # craft_guards.undated_record_reason): counted and logged for
             # every question, never a drop, even under CRAFT_GUARDS_ENFORCE.
             undated_reason = craft_guards.undated_record_reason(
-                q.question, q.explanation
+                q.question, q.explanation, language=q.language
             )
             if undated_reason is not None:
                 undated_flagged += 1
@@ -325,8 +357,20 @@ class ScoringStage:
                 )
             if craft_reason is None:
                 craft_reason = craft_guards.units_reason(
-                    q.question, q.correct_answer, q.possible_answers
+                    q.question, q.correct_answer, q.possible_answers,
+                    language=q.language,
                 )
+            # #261: only stems written under the plain-stem rule (the open
+            # puzzle slice and kids prompt keep their own shape). A dropped
+            # stem is regenerated by the top-up round like any craft drop.
+            if (
+                craft_reason is None
+                and feature_flags.gen_plain_stem()
+                and _plain_stem_written(q)
+            ):
+                craft_reason = craft_guards.plain_stem_reason(q.question)
+            if craft_reason is None and q.id in context_excess:
+                craft_reason = "context_stem_excess"
             if craft_reason is None and q.id in tf_excess:
                 craft_reason = "tf_key_imbalance"
             if craft_reason is not None:

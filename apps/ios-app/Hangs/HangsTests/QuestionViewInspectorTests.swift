@@ -49,13 +49,14 @@ struct QuestionViewMCQInspectorTests {
     @Test("MCQ renders the shared category + counter, not the old merged Qn label")
     func mcqHeaderRendersSharedMetaRow() async throws {
         let vm = makeMCQViewModel()
-        // questionsAnswered = 0 → question 1
+        // questionsAnswered = 0 → question 1; no session yet, so the total is
+        // the round length from the settings (Home A1: 8 by default).
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             let category = try tree.find(viewWithAccessibilityIdentifier: "question.category")
             #expect(try category.text().string() == Config.categoryDisplayName(for: "science-nature")?.uppercased())
-            #expect(throws: Never.self) { try tree.find(text: "1/10") }
+            #expect(throws: Never.self) { try tree.find(text: "1/\(Config.defaultQuestions)") }
             #expect(throws: (any Error).self, "the merged #125 row is gone") {
                 try tree.find(text: "adults · Q1")
             }
@@ -77,16 +78,19 @@ struct QuestionViewMCQInspectorTests {
         }
     }
 
-    @Test("MCQ body shows the docked answer ListenBar once recording starts (#125)")
-    func mcqShowsListenBar() async throws {
+    @Test("MCQ shows the pink Listening button in place of Answer, with no Next, once recording starts (#257.2)")
+    func mcqShowsListeningButton() async throws {
         let vm = makeMCQViewModel()
         vm.quizState = .recording
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            }
+            // The bar that used to say "Listening…" is gone; without this button an
+            // MCQ player would have no sign that the mic is open nor a way to end it.
+            let stop = try tree.find(viewWithAccessibilityIdentifier: "question.stop")
+            #expect(stop.findAll(ViewType.Text.self).compactMap { try? $0.string() }.contains("Listening…"))
+            // The command button is not drawn while recording (#257, 2026-12-10): recording never looks like command listening.
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "question.skip") }
         }
     }
 
@@ -128,6 +132,7 @@ struct QuestionViewMCQOptionVisibilityTests {
         vm.currentSession = Fixtures.makeActiveSession()
         vm.currentQuestion = Question.previewMCQLong
         vm.quizState = .askingQuestion
+        vm.settings.quickGame = true // the answer-time line belongs to a timed game
         vm.settings.thinkingTime = 30
         vm.thinkingTimeCountdown = 12 // the think countdown is still running
         return (vm, network)
@@ -149,10 +154,10 @@ struct QuestionViewMCQOptionVisibilityTests {
             #expect(throws: Never.self) {
                 try tree.find(viewWithAccessibilityIdentifier: "question.text")
             }
-            // #173: mute left the screen for the toolbar, so the strip is gone.
-            // The countdown surface is the ListenBar, now ABOVE the grid.
+            // #257.2: the bar is gone; MCQ has no Answer button, so the think time
+            // is the quiet countdown line above the grid.
             #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
+                try tree.find(viewWithAccessibilityIdentifier: "question.countdown")
             }
         }
     }
@@ -161,19 +166,16 @@ struct QuestionViewMCQOptionVisibilityTests {
     /// think phase the bar is MCQ's countdown surface — in the teal think state,
     /// which does NOT claim "LISTENING" (the #125-gate lesson survives) — and the
     /// moment the mic goes live it flips to the pink answer state.
-    @Test("the ListenBar counts the think phase down and flips to answer mode with recording")
-    func listenBarCountsThinkAndFlipsToAnswer() async throws {
+    @Test("MCQ counts the think phase down on its line and flips to the Listening button with recording")
+    func mcqCountsThinkAndFlipsToListening() async throws {
         let (vm, _) = makeThinkPhaseViewModel()
         let thinking = QuestionView(viewModel: vm)
         try await ViewHosting.host(thinking) {
             let tree = try thinking.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            }
             // The think state counts the running window down (12 s left in the
             // fixture's think window)…
-            let bar = try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            #expect(bar.findAll(ViewType.Text.self).contains { ((try? $0.string()) ?? "").contains("12") })
+            let line = try tree.find(viewWithAccessibilityIdentifier: "question.countdown")
+            #expect(try line.accessibilityLabel().string() == "12 seconds left")
             // …and never claims a live mic during the think phase.
             #expect(throws: (any Error).self) {
                 _ = try tree.find(text: "Listening…")
@@ -182,6 +184,7 @@ struct QuestionViewMCQOptionVisibilityTests {
 
         vm.quizState = .recording
         vm.thinkingTimeCountdown = 0
+        vm.recordingCountdown = 9
         let recording = QuestionView(viewModel: vm)
         try await ViewHosting.host(recording) {
             let tree = try recording.inspect()
@@ -189,7 +192,8 @@ struct QuestionViewMCQOptionVisibilityTests {
                 try tree.find(text: "Listening…")
             }
             #expect(throws: (any Error).self) { _ = try tree.find(text: "Think") }
-            #expect(throws: (any Error).self) { _ = try tree.find(text: "THINK. LISTENING IN 0 S") }
+            let recordingLine = try tree.find(viewWithAccessibilityIdentifier: "question.countdown")
+            #expect(try recordingLine.accessibilityLabel().string() == "9 seconds left", "the line stays on the card while the mic is open")
             // #173: the mute is a toolbar control now — the on-screen strip that
             // used to carry it is gone from both phases.
             #expect(throws: (any Error).self) {
@@ -285,51 +289,22 @@ struct QuestionViewVoiceInspectorTests {
         return vm
     }
 
-    @Test("Voice body shows category in lowercase (design: f9csl)")
-    func voiceCategoryIsLowercase() async throws {
+    // WHY: the resting voice body is what a player sees first on every open
+    // question; each of these elements missing is a screen they cannot use (no
+    // question to read, no way to answer, no way to bail out).
+    @Test("Voice body shows its category chip, question text, Record and Skip", arguments: [
+        ("question.category", "category chip (a taxonomy id shown lowercase, design f9csl)"),
+        ("question.text", "question text (no left bar, Anton font)"),
+        ("question.record", "Record button in resting state (design f9csl)"),
+        ("question.skip", "Skip button"),
+    ])
+    func voiceBodyShowsElement(identifier: String, element: String) async throws {
         let vm = makeVoiceViewModel()
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // category is "geography-world" — a taxonomy id, so the chip shows
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "question.category")
-            }
-        }
-    }
-
-    @Test("Voice body shows question text (no left bar, Anton font)")
-    func voiceShowsQuestionText() async throws {
-        let vm = makeVoiceViewModel()
-        let view = QuestionView(viewModel: vm)
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "question.text")
-            }
-        }
-    }
-
-    @Test("Voice body shows Record button in resting state (design: f9csl)")
-    func voiceShowsRecordButton() async throws {
-        let vm = makeVoiceViewModel()
-        let view = QuestionView(viewModel: vm)
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "question.record")
-            }
-        }
-    }
-
-    @Test("Voice body shows Skip button")
-    func voiceShowsSkipButton() async throws {
-        let vm = makeVoiceViewModel()
-        let view = QuestionView(viewModel: vm)
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "question.skip")
+            #expect(throws: Never.self, "the voice body lost its \(element)") {
+                try tree.find(viewWithAccessibilityIdentifier: identifier)
             }
         }
     }
@@ -342,8 +317,10 @@ struct QuestionViewVoiceInspectorTests {
     /// docked bar (id "listen-bar") appears. This is the unit-level cover for the
     /// sim state the UI-test harness cannot produce (its mock forces
     /// `commandAvailability = .unavailable`).
-    @Test("Voice body shows the docked command ListenBar while a command window is armed (#125)")
-    func voiceShowsCommandListenBarWhenArmed() async throws {
+    /// #243.6 (founder 2026-11-24) reverses TF build 90: an armed command
+    /// window shows the bar with the words the app listens for.
+    @Test("Voice body lights its buttons for an armed command window (#257.2)")
+    func voiceLightsButtonsWhenArmed() async throws {
         let vm = QuizViewModel(
             networkService: MockNetworkService(),
             audioService: MockAudioService(),
@@ -358,9 +335,8 @@ struct QuestionViewVoiceInspectorTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            }
+            let states = try tree.findAll(LivingVoiceButton.self).map { try $0.actualView().state }
+            #expect(states.contains(.listening), "an armed window must show on a button: \(states)")
         }
     }
 }
@@ -568,9 +544,11 @@ struct QuestionViewReplayProcessingInspectorTests {
             #expect(try replay.isDisabled(), "nothing to replay is still nothing to replay")
             #expect(try replay.buttonStyle() is QuestionReplayButtonStyle,
                     "`.plain` is the style that halves a disabled label's contrast")
-            // #194: the glyph sits in the card corner, outside the scroll region.
-            let glyph = try tree.find(viewWithAccessibilityIdentifier: "question.replayGlyph")
-            #expect(try glyph.opacity() < 1, "the glyph alone says replay is unavailable")
+            // #257.2: the Repeat button sits in the card corner, outside the scroll
+            // region; its disabled look alone says replay is unavailable.
+            _ = try tree.find(viewWithAccessibilityIdentifier: "question.repeat")
+            let states = try tree.findAll(LivingVoiceButton.self).map { try $0.actualView().state }
+            #expect(states.contains(.disabled), "only Repeat is disabled here: \(states)")
         }
         // The style itself never fades the label at rest.
         #expect(try QuestionReplayButtonStyle().inspect(isPressed: false).opacity() == 1)
@@ -591,24 +569,21 @@ struct QuestionViewReplayProcessingInspectorTests {
 
     /// 59.6 (RS-15): the typed-answer path stays on QuestionView while the answer
     /// is evaluated (it bypasses the voice confirmation sheet that owns the other
-    /// evaluating state). #174 moved that state into the Record button itself, so
-    /// this is what keeps the screen from looking idle between submit and result.
-    @Test("the record button carries the evaluating state while processing (RS-15)")
-    func recordButtonShowsEvaluatingWhileProcessing() async throws {
+    /// evaluating state). #257.2: the Answer button's spinner is what keeps the screen
+    /// from looking idle between submit and result.
+    @Test("evaluating shows the spinner and locks Answer (RS-15)")
+    func evaluatingShowsProgressLine() async throws {
         let vm = makeVoiceViewModel()
         vm.quizState = .processing
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // #188 G11: the button spins and says nothing — "Processing…" is the
-            // bar's word, in ONE place (two copies truncated to "Spr…").
-            let button = try tree.find(viewWithAccessibilityIdentifier: "question.record")
-            #expect(throws: Never.self) { try button.find(ViewType.ProgressView.self) }
-            #expect(throws: (any Error).self, "the state word lives in the bar only") {
-                try button.find(text: "Processing…")
-            }
-            let bar = try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            #expect(throws: Never.self) { try bar.find(text: "Processing…") }
+            // #257.2: no bar and no words on screen, only a spinner in the Answer button
+            // (VoiceOver still hears "Processing…"), so the screen never looks idle.
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.processingIndicator") }
+            #expect(throws: (any Error).self, "no bar with text") { try tree.find(text: "Processing…") }
+            let states = try tree.findAll(LivingVoiceButton.self).map { try $0.actualView().state }
+            #expect(states.contains(.disabled), "a second tap on Answer while grading must be impossible")
         }
     }
 
@@ -647,50 +622,54 @@ struct QuestionViewReplayProcessingInspectorTests {
         }
     }
 
-    /// A skip in flight has to be visible somewhere now that the overlay is gone:
-    /// in the control that started it.
-    @Test("skipping spins in the skip control on the voice body")
+    /// A skip in flight has to be visible somewhere. #257.2: the Next button is a
+    /// word (no room for a spinner), so the spinner in the Answer button
+    /// shows it, and Next stays on screen so the row keeps its shape.
+    @Test("skipping shows the spinner on the voice body, Next stays in the row")
     func skippingSpinsInVoiceSkipControl() async throws {
         let vm = makeVoiceViewModel()
         vm.quizState = .skipping
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            let skip = try tree.find(viewWithAccessibilityIdentifier: "question.skip")
-            #expect(throws: Never.self) {
-                try skip.find(viewWithAccessibilityIdentifier: "question.processingIndicator")
+            #expect(throws: Never.self, "a skip in flight must be visible") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.processingIndicator")
+            }
+            #expect(throws: Never.self, "Next stays in the row") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.skip")
             }
         }
     }
 
     /// Review on #174: with the footer mounted during a skip, the Record CTA must
     /// not read as tappable — a tap there is a silent no-op while `.skipping`.
-    @Test("skipping disables the record CTA next to the spinning skip control")
+    @Test("skipping locks the record CTA (spinner, no action) while the skip loads")
     func skippingDisablesRecordButton() async throws {
         let vm = makeVoiceViewModel()
         vm.quizState = .skipping
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
+            // #263: a busy button is not `.disabled` (that would grey its spinner out); it
+            // takes no hit and its action is guarded, so it is locked all the same.
             let record = try view.inspect().find(viewWithAccessibilityIdentifier: "question.record")
-            #expect(try record.isDisabled(), "record CTA must be disabled while a skip is in flight")
+                .find(LivingVoiceButton.self).actualView()
+            #expect(record.state == .disabled && record.busyLabel != nil, "record CTA must be locked while a skip is in flight")
         }
     }
 
-    /// Same contract on the MCQ side — one evaluating state, not two. The chip
-    /// stays put instead of vanishing, and it keeps its label while spinning so
-    /// the capsule cannot change width under the driver's thumb.
-    @Test("skipping spins in the MCQ skip control and keeps its label")
+    /// Same contract on the MCQ side — one evaluating state, not two. Next stays
+    /// put instead of vanishing, with its label, so VoiceOver still names it.
+    @Test("skipping shows the progress line on MCQ and keeps the Next button labelled")
     func skippingSpinsInMCQSkipChip() async throws {
         let vm = makeMCQEvaluatingViewModel(state: .skipping)
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            let skip = try tree.find(viewWithAccessibilityIdentifier: "question.skip")
             #expect(throws: Never.self) {
-                try skip.find(viewWithAccessibilityIdentifier: "question.processingIndicator")
+                try tree.find(viewWithAccessibilityIdentifier: "question.processingIndicator")
             }
-            // #224: icon only; the word lives in the accessibility label.
-            #expect(try skip.accessibilityLabel().string() == "Next")
+            let skip = try tree.find(viewWithAccessibilityIdentifier: "question.skip")
+            #expect(try skip.find(ViewType.Button.self).accessibilityLabel().string() == "Next")
         }
     }
 

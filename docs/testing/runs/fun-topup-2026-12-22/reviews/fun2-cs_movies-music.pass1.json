@@ -1,0 +1,55 @@
+{
+ "drop": [
+  {
+   "id": "240451bc-7d3e-4a92-b0c7-8d68ae89ccc0",
+   "why": "dup_set",
+   "note": "Same Sting nickname fact as dd4cbd70"
+  },
+  {
+   "id": "78744221-2895-4a6d-beb6-09964355f8c8",
+   "why": "dup_set",
+   "note": "Same Sting nickname fact as dd4cbd70"
+  },
+  {
+   "id": "6dceea0b-18af-4afd-805c-f08cf5217a34",
+   "why": "dup_live",
+   "note": "LIVE already has Karel Gott and the Včelka Mája theme"
+  },
+  {
+   "id": "435c2241-5ab5-4fb3-bd24-52c4aa3ca53b",
+   "why": "dup_set",
+   "note": "Same Vader breathing fact as 6c602b99, which has the shorter spoken answer"
+  },
+  {
+   "id": "a495ea01-e5e2-4fb3-b868-49f0e3dacd0e",
+   "why": "violence",
+   "note": "About a prop drug (meth), a crime subject"
+  },
+  {
+   "id": "d29f6113-19e6-4b44-a184-3066f38c86de",
+   "why": "dup_set",
+   "note": "Same Shrek onion fact as 8f66b7fa"
+  }
+ ],
+ "keep": [
+  "d95f13fb-da52-4941-91ca-19402bb0b567",
+  "ce257f20-b603-4df7-8963-ab7709015e3f",
+  "8f66b7fa-dd8d-4e85-a846-c5b2126624dd",
+  "dd4cbd70-fd9d-49d5-b9f9-144476530633",
+  "9a0c954c-e10e-4563-81f2-99fdd53a5e19",
+  "1c5e6b70-0baa-4a75-b66d-80810ec46853",
+  "fcdb3bdd-0bc2-4189-ba45-f2c41f29e603",
+  "d5dc878f-e837-4916-b416-9bf8561548e7",
+  "1eff88af-c8cf-4c9e-a628-2de2d30b20ed",
+  "64aa89f8-8a2e-48eb-9dc7-a028ae37ccc8",
+  "1dbcf8d5-85a1-4875-8920-a2e2cdfad197",
+  "20917d54-b5b6-482d-9087-e48a0df56559",
+  "daf0d199-8de8-4dca-809b-4e2425e84cee",
+  "6c602b99-ac2b-44fa-a250-1615584ffaac",
+  "d60c476a-1605-4ab8-a52a-067e4a396179",
+  "591321fe-a05f-4898-807d-30f2b567a88c",
+  "9bef16ec-5cf6-4b17-a8ab-cac590413f32",
+  "605a2fd9-8aaf-4d0b-be8e-5b6f9b9f647e",
+  "3c4cb2b6-f0f6-46ab-a8d2-9adc418b0998"
+ ]
+}

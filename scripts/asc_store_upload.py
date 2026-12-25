@@ -8,11 +8,19 @@ Sources of truth (all in apps/ios-app/Hangs/fastlane/):
   metadata/age_rating.json           age rating questionnaire answers (ageRatingDeclarations attributes)
   Hangs.xcodeproj MARKETING_VERSION  the App Store version string
   store_copy.json                    TestFlight Test Information, What to Test, IAP texts, consumables to create
-  screenshots/<locale>/NN-*.jpg      6.9" iPhone screenshots (1320x2868)
+  screenshots/<locale>/NN-*.jpg      6.9" iPhone screenshots (1320x2868); the .png ones are for custom product pages only
+  store_marketing.json, app_event/   custom product pages + In-App Event (asc_marketing.py, #220 — App Store listing)
 
 Dry run by default (prints what would change). `--apply` writes. Steps are opt-in:
-  python scripts/asc_store_upload.py --steps listing,review,testflight,iap-create,iap,screenshots,version,age-rating,beta-group,groups-setup,promote,phased-release [--build 66 [--submit-beta-review]] --apply
+  python scripts/asc_store_upload.py --steps listing,review,testflight,iap-create,iap-price,iap,iap-mirror,iap-review,screenshots,version,age-rating,beta-group,groups-setup,promote,phased-release,custom-pages,event,marketing-review,custom-pages-review,marketing-status [--build 66 [--submit-beta-review]] --apply
 Runs in CI with the ASC_API_* secrets (see .github/workflows/asc-store-upload.yml).
+
+Target app (#234 — Trubbo Beta): ASC_AUDIT_BUNDLE_ID, default the live app com.missinghue.hangs. For
+com.missinghue.hangs.beta every product id of store_copy.json is read as `beta.` + the id (--product-prefix
+overrides), the catalog is copied from the live app (iap-mirror, asc_iap_mirror.py), only the TestFlight
+steps run, and groups-setup makes Founder + family+friends, both internal with automatic distribution:
+  ASC_AUDIT_BUNDLE_ID=com.missinghue.hangs.beta python scripts/asc_store_upload.py --steps iap-mirror,iap,iap-review --apply
+A catalog or price change runs for both apps.
 """
 
 from __future__ import annotations
@@ -25,18 +33,59 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
+import asc_iap_mirror as mirror
+import asc_marketing as marketing
+import asc_marketing_review as marketing_review
 import requests
-from asc_audit import BASE, BUNDLE_ID, HEADERS, get, prices_with_points
+from asc_audit import (
+    BASE,
+    BUNDLE_ID,
+    HEADERS,
+    VERSIONS,
+    exact_bundle,
+    get,
+    latest_version,
+    prices_with_points,
+    version_localizations,
+)
 
 FL = Path(__file__).resolve().parents[1] / "apps/ios-app/Hangs/fastlane"
 MD = FL / "metadata"
 LOCALES = ["en-GB", "en-US", "sk", "cs"]
 V2 = BASE.replace("/v1", "/v2")
 APPLY = False
+BETA_BUNDLE_ID = "com.missinghue.hangs.beta"
+# The beta app is never released: its App Store side (listing, version, review, public group) stays empty.
+BETA_STEPS = {"testflight", "iap-create", "iap-price", "iap", "iap-mirror", "iap-review", "groups-setup", "promote"}
 
 
 def txt(path: Path) -> str | None:
     return path.read_text().strip() if path.exists() else None
+
+
+class ApiError(SystemExit):
+    """A refused write; exits like before unless a step catches it (asc_marketing does for the event)."""
+
+
+def api_errors(text: str) -> list[str]:
+    """Every error of an App Store Connect error response, associated errors included, in full:
+    the missing attribute of a 409 is only named in the associated error's detail or source."""
+    try:
+        errors = json.loads(text).get("errors") or []
+    except (ValueError, AttributeError):
+        return [text]
+
+    def line(e: dict, indent: str) -> str:
+        src = e.get("source") or {}
+        where = src.get("pointer") or src.get("parameter")
+        return f"{indent}{e.get('status', '')} {e.get('code')}: {e.get('title')} {e.get('detail')}" + (f" [{where}]" if where else "")
+
+    out = []
+    for e in errors:
+        out.append(line(e, ""))
+        for entity, assoc in ((e.get("meta") or {}).get("associatedErrors") or {}).items():
+            out += [line(a, f"  {entity}: ") for a in assoc]
+    return out or [text]
 
 
 def send(method: str, path: str, body: dict | None = None) -> dict:
@@ -48,23 +97,52 @@ def send(method: str, path: str, body: dict | None = None) -> dict:
     url = path if path.startswith("http") else f"{BASE}{path}"
     r = requests.request(method, url, headers={**HEADERS, "Content-Type": "application/json"}, json=body, timeout=60)
     if r.status_code >= 300:
-        print(f"  !! {r.status_code} {r.text[:600]}")
-        raise SystemExit(1)
+        print(f"  !! {r.status_code} {method} {path}")
+        for msg in api_errors(r.text):
+            print(f"  !!   {msg}")
+        raise ApiError(1)
     return r.json() if r.text else {}
 
 
-def upsert(kind: str, existing: list[dict], locale: str, attrs: dict, rel: tuple[str, str, str]) -> None:
+def upsert(kind: str, existing: list[dict], locale: str, attrs: dict, rel: tuple[str, str, str], base: str = "") -> None:
     """Create or patch a localization resource of type `kind` for `locale`."""
     attrs = {k: v for k, v in attrs.items() if v is not None}
     cur = next((e for e in existing if e["attributes"].get("locale") == locale), None)
     if cur:
         diff = {k: v for k, v in attrs.items() if cur["attributes"].get(k) != v}
         if diff:
-            send("PATCH", f"/{kind}/{cur['id']}", {"data": {"type": kind, "id": cur["id"], "attributes": diff}})
+            send("PATCH", f"{base}/{kind}/{cur['id']}", {"data": {"type": kind, "id": cur["id"], "attributes": diff}})
     else:
         rel_name, rel_type, rel_id = rel
-        send("POST", f"/{kind}", {"data": {"type": kind, "attributes": {"locale": locale, **attrs},
-                                           "relationships": {rel_name: {"data": {"type": rel_type, "id": rel_id}}}}})
+        send("POST", f"{base}/{kind}", {"data": {"type": kind, "attributes": {"locale": locale, **attrs},
+                                                  "relationships": {rel_name: {"data": {"type": rel_type, "id": rel_id}}}}})
+
+
+PRODUCT_EDITABLE = {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "REJECTED", "DEVELOPER_REJECTED"}
+
+
+def sync_product_texts(kind: str, product_id: str, texts: dict[str, dict]) -> None:
+    """Upsert IAP / subscription / group texts ({locale: attrs}) on the product's editable version.
+
+    Texts live on versions; an approved version is frozen, so a change opens a new version
+    (it then rides along with the next app review, see asc_app_review_submit.py)."""
+    vtype = VERSIONS[kind][1]
+    loc_kind = vtype.replace("Versions", "Localizations")
+    ver = latest_version(kind, product_id)
+    existing = version_localizations(kind, ver)
+    have = {e["attributes"].get("locale"): e["attributes"] for e in existing}
+    changed = [loc for loc, a in texts.items() if any(have.get(loc, {}).get(k) != v for k, v in a.items() if v is not None)]
+    if not changed:
+        return
+    if not ver or ver["attributes"]["state"] not in PRODUCT_EDITABLE:
+        state = ver["attributes"]["state"] if ver else "none"
+        print(f"  {kind}/{product_id}: version {state} is frozen, opening a new one")
+        res = send("POST", f"/{vtype}", {"data": {"type": vtype, "relationships": {kind[:-1]: {"data": {"type": kind, "id": product_id}}}}})
+        ver = res.get("data") or {"id": "<new>"}
+        if APPLY:  # a new version may start with a copy of the previous texts
+            existing = version_localizations(kind, ver)
+    for loc in changed:
+        upsert(loc_kind, existing, loc, texts[loc], ("version", vtype, ver["id"]), base=V2)
 
 
 EDITABLE = "PREPARE_FOR_SUBMISSION,DEVELOPER_REJECTED,REJECTED"
@@ -94,6 +172,7 @@ def step_listing(app_id: str) -> None:
     info = next((i for i in get(f"/apps/{app_id}/appInfos")["data"] if i["attributes"].get("state") != "READY_FOR_DISTRIBUTION"), None)
     if info is None:
         print("  no editable app info: every version is on sale, run the version step first")
+        promo_text_only(app_id)
         return
     cat = txt(MD / "primary_category.txt")
     cur_cat = (get(f"/appInfos/{info['id']}/primaryCategory").get("data") or {}).get("id")
@@ -204,6 +283,42 @@ def iap_price_point(iap_id: str, territory: str, price: str) -> dict:
     return hit
 
 
+def set_base_price(iap_id: str, base: str, point_id: str) -> None:
+    """Replace the price schedule with one base-territory price, effective now; other territories follow
+    Apple's equalization (manual prices in other territories are dropped)."""
+    send("POST", "/inAppPurchasePriceSchedules", {"data": {"type": "inAppPurchasePriceSchedules", "relationships": {
+        "inAppPurchase": {"data": {"type": "inAppPurchases", "id": iap_id}},
+        "baseTerritory": {"data": {"type": "territories", "id": base}},
+        "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": "${base-price}"}]}}},
+        "included": [{"type": "inAppPurchasePrices", "id": "${base-price}", "attributes": {"startDate": None},
+                      "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap_id}},
+                                        "inAppPurchasePricePoint": {"data": {"type": "inAppPurchasePricePoints", "id": point_id}}}}]})
+
+
+def step_iap_price(app_id: str, copy: dict) -> None:
+    """Set the base-territory price of existing products listed under iap_prices when it differs from ASC."""
+    print("iap-price")
+    have = {p["attributes"]["productId"]: p for p in all_pages(f"/apps/{app_id}/inAppPurchasesV2", limit=200)}
+    for pid, price in copy.get("iap_prices", {}).items():
+        if pid.startswith("_"):
+            continue
+        cur = have.get(pid)
+        if not cur:
+            raise SystemExit(f"  !! {pid}: not found in ASC")
+        base, manual = iap_base_price(cur["id"])
+        if not base:
+            raise SystemExit(f"  !! {pid}: no price schedule (iap-create sets the first price)")
+        now = next((m.get("customerPrice") for m in manual if m["territory"] == base), None)
+        if now is not None and Decimal(now) == Decimal(price):
+            print(f"  {pid}: {base} {now} already")
+            continue
+        if len(manual) > 1:
+            print(f"  note: {pid} has manual prices beyond {base}; they are replaced by equalization")
+        point = iap_price_point(cur["id"], base, price)
+        print(f"  {pid}: {base} {now} -> {point['attributes']['customerPrice']} (proceeds {point['attributes'].get('proceeds')})")
+        set_base_price(cur["id"], base, point["id"])
+
+
 def step_iap_create(app_id: str, copy: dict) -> None:
     """Create the consumables listed under iap_create that are missing in ASC: reference name, review note,
     price in the base territory of `mirror` (other territories follow Apple's equalization) and the territories
@@ -242,13 +357,7 @@ def step_iap_create(app_id: str, copy: dict) -> None:
             # Price point ids belong to one product; a dry run looks the tier up on the mirror instead.
             point = iap_price_point(iap_id or mirror["id"], base, spec["price"])
             print(f"  price {base} {point['attributes']['customerPrice']} (proceeds {point['attributes'].get('proceeds')})")
-            send("POST", "/inAppPurchasePriceSchedules", {"data": {"type": "inAppPurchasePriceSchedules", "relationships": {
-                "inAppPurchase": {"data": {"type": "inAppPurchases", "id": iap_id}},
-                "baseTerritory": {"data": {"type": "territories", "id": base}},
-                "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": "${base-price}"}]}}},
-                "included": [{"type": "inAppPurchasePrices", "id": "${base-price}", "attributes": {"startDate": None},
-                              "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap_id}},
-                                                "inAppPurchasePricePoint": {"data": {"type": "inAppPurchasePricePoints", "id": point["id"]}}}}]})
+            set_base_price(iap_id, base, point["id"])
         if need_avail:
             send("POST", "/inAppPurchaseAvailabilities", {"data": {"type": "inAppPurchaseAvailabilities",
                 "attributes": {"availableInNewTerritories": avail[0]}, "relationships": {
@@ -261,32 +370,21 @@ def step_iap(app_id: str, copy: dict) -> None:
     iap = copy["in_app_purchases"]
     for p in get(f"/apps/{app_id}/inAppPurchasesV2", limit=50).get("data", []):
         texts = iap.get(p["attributes"]["productId"])
-        if not texts:
-            continue
-        # Only the v2 path lists IAP localizations; the v1 path answers with an empty list.
-        existing = get(f"{V2}/inAppPurchases/{p['id']}/inAppPurchaseLocalizations").get("data", [])
-        for loc in LOCALES:
-            name, desc = texts[loc]
-            upsert("inAppPurchaseLocalizations", existing, loc, {"name": name, "description": desc}, ("inAppPurchaseV2", "inAppPurchases", p["id"]))
+        if texts:
+            sync_product_texts("inAppPurchases", p["id"], {loc: {"name": texts[loc][0], "description": texts[loc][1]} for loc in LOCALES})
     for g in get(f"/apps/{app_id}/subscriptionGroups", limit=20).get("data", []):
-        existing = get(f"/subscriptionGroups/{g['id']}/subscriptionGroupLocalizations").get("data", [])
-        for loc in LOCALES:
-            upsert("subscriptionGroupLocalizations", existing, loc, {"name": iap["subscription_group"][loc]}, ("subscriptionGroup", "subscriptionGroups", g["id"]))
+        sync_product_texts("subscriptionGroups", g["id"], {loc: {"name": iap["subscription_group"][loc]} for loc in LOCALES})
         for s in get(f"/subscriptionGroups/{g['id']}/subscriptions", limit=20).get("data", []):
             texts = iap.get(s["attributes"]["productId"])
-            if not texts:  # annual stays untouched and unsubmitted (founder 2026-10-07)
-                continue
-            existing = get(f"/subscriptions/{s['id']}/subscriptionLocalizations").get("data", [])
-            for loc in LOCALES:
-                name, desc = texts[loc]
-                upsert("subscriptionLocalizations", existing, loc, {"name": name, "description": desc}, ("subscription", "subscriptions", s["id"]))
+            if texts:  # annual stays untouched and unsubmitted (founder 2026-10-07)
+                sync_product_texts("subscriptions", s["id"], {loc: {"name": texts[loc][0], "description": texts[loc][1]} for loc in LOCALES})
 
 
 def step_screenshots(app_id: str) -> None:
     print("screenshots")
     ver = editable_version(app_id)
     locs = {l["attributes"]["locale"]: l for l in get(f"/appStoreVersions/{ver['id']}/appStoreVersionLocalizations").get("data", [])}
-    for loc in LOCALES:
+    for loc in LOCALES:  # .jpg only: the .png shots belong to custom product pages (store_marketing.json)
         files = sorted((FL / "screenshots" / loc).glob("*.jpg")) or sorted((FL / "screenshots" / loc.split("-")[0]).glob("*.jpg"))
         if not files or loc not in locs:
             print(f"  skip {loc}: {'no files' if not files else 'no version localization yet (run listing first)'}")
@@ -350,10 +448,10 @@ def step_age_rating(app_id: str) -> None:
 
 
 def step_phased_release(app_id: str) -> None:
-    """Release the MARKETING_VERSION over Apple's 7-day phased rollout (#207 task 207.3).
+    """Release the MARKETING_VERSION to everyone at once (founder, 2026-12-03; replaces #207 task 207.3).
 
-    A phased release can be attached until the version goes live; it starts INACTIVE and
-    Apple activates it on release, so a bad build reaches ~1 % of auto-updaters first.
+    No phased rollout is ever attached. A rollout that is still running (ACTIVE or PAUSED)
+    is completed, so every App Store user gets the version immediately.
     """
     print("phased-release")
     v = marketing_version()
@@ -365,13 +463,16 @@ def step_phased_release(app_id: str) -> None:
     cur = get(f"/appStoreVersions/{ver['id']}/appStoreVersionPhasedRelease")
     if "_error" in cur:
         raise SystemExit(f"  !! {cur}")
-    if cur.get("data"):
-        a = cur["data"]["attributes"]
-        print(f"  phased release: {a.get('phasedReleaseState')} day {a.get('currentDayNumber')}")
+    if not cur.get("data"):
+        print("  no phased release: goes to everyone on release")
         return
-    send("POST", "/appStoreVersionPhasedReleases", {"data": {
-        "type": "appStoreVersionPhasedReleases", "attributes": {"phasedReleaseState": "INACTIVE"},
-        "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
+    a = cur["data"]["attributes"]
+    print(f"  phased release: {a.get('phasedReleaseState')} day {a.get('currentDayNumber')}")
+    if a.get("phasedReleaseState") == "INACTIVE":  # not live yet: drop it so the release goes to everyone
+        send("DELETE", f"/appStoreVersionPhasedReleases/{cur['data']['id']}", None)
+    elif a.get("phasedReleaseState") in ("ACTIVE", "PAUSED"):
+        send("PATCH", f"/appStoreVersionPhasedReleases/{cur['data']['id']}", {"data": {
+            "type": "appStoreVersionPhasedReleases", "id": cur["data"]["id"], "attributes": {"phasedReleaseState": "COMPLETE"}}})
 
 
 PUBLIC_GROUP = "Public beta"
@@ -412,6 +513,20 @@ def tester_count(group_id: str) -> str:
 def find_group(app_id: str, name: str) -> dict | None:
     groups = get(f"/apps/{app_id}/betaGroups", limit=200).get("data", [])
     return next((g for g in groups if g["attributes"]["name"] == name), None)
+
+
+def step_groups_setup_beta(app_id: str) -> None:
+    """Trubbo Beta (#234): Founder and family+friends, both internal and getting every build automatically.
+    Automatic distribution is set when the group is created; existing groups are only reported."""
+    print("groups-setup (beta)")
+    for name in (FOUNDER_GROUP, FRIENDS_GROUP):
+        g = find_group(app_id, name)
+        if g:
+            print(f"  {name}: exists, hasAccessToAllBuilds={g['attributes'].get('hasAccessToAllBuilds')}")
+            continue
+        send("POST", "/betaGroups", {"data": {"type": "betaGroups", "attributes": {
+            "name": name, "isInternalGroup": True, "hasAccessToAllBuilds": True, "feedbackEnabled": True},
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})
 
 
 def step_groups_setup(app_id: str) -> None:
@@ -479,10 +594,24 @@ def step_promote(app_id: str, copy: dict, build: str | None, group_name: str | N
                                                             "relationships": {"build": {"data": {"type": "builds", "id": b["id"]}}}}})
 
 
+def prefixed(copy: dict, prefix: str) -> dict:
+    """store_copy.json with every product id under `prefix` (the beta app's catalog, #234)."""
+    if not prefix:
+        return copy
+    out = dict(copy)
+    out["in_app_purchases"] = {(k if k == "subscription_group" or k.startswith("_") else prefix + k): v
+                               for k, v in copy["in_app_purchases"].items()}
+    out["iap_prices"] = {(k if k.startswith("_") else prefix + k): v for k, v in copy.get("iap_prices", {}).items()}
+    out["iap_create"] = {(k if k.startswith("_") else prefix + k): (v if k.startswith("_") else {**v, "mirror": prefix + v["mirror"]})
+                         for k, v in copy.get("iap_create", {}).items()}
+    return out
+
+
 def main() -> int:
     global APPLY
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", default="listing,review,testflight,iap")
+    ap.add_argument("--product-prefix", help="product id prefix in the target app (default: 'beta.' for the beta app, else none)")
     ap.add_argument("--build", help="build number that gets What to Test")
     ap.add_argument("--group", choices=PROMOTE_GROUPS, help="with promote: target TestFlight group")
     ap.add_argument("--apply", action="store_true")
@@ -490,9 +619,17 @@ def main() -> int:
     args = ap.parse_args()
     APPLY = args.apply
     print("APPLY" if APPLY else "DRY RUN (pass --apply to write)")
-    app_id = get("/apps", **{"filter[bundleId]": BUNDLE_ID})["data"][0]["id"]
-    copy = json.loads((FL / "store_copy.json").read_text())
+    beta = BUNDLE_ID == BETA_BUNDLE_ID
+    prefix = args.product_prefix if args.product_prefix is not None else ("beta." if beta else "")
+    print(f"app {BUNDLE_ID}, product id prefix '{prefix}'")
+    app_id = exact_bundle(get("/apps", **{"filter[bundleId]": BUNDLE_ID}), BUNDLE_ID)["data"][0]["id"]
+    source = json.loads((FL / "store_copy.json").read_text())
+    copy = prefixed(source, prefix)
     steps = args.steps.split(",")
+    if beta and (refused := sorted(set(steps) - BETA_STEPS)):
+        raise SystemExit(f"!! not for the beta app (never released): {refused}")
+    if beta and args.group == PUBLIC_GROUP:
+        raise SystemExit("!! the beta app has no public group")
     if "version" in steps:  # first: listing needs the editable version it may create
         step_version(app_id)
     if "listing" in steps:
@@ -501,10 +638,17 @@ def main() -> int:
         step_review(app_id)
     if "testflight" in steps:
         step_testflight(app_id, copy, args.build)
+    if "iap-price" in steps:
+        step_iap_price(app_id, copy)
     if "iap-create" in steps:
         step_iap_create(app_id, copy)
+    if "iap-mirror" in steps:
+        live_id = exact_bundle(get("/apps", **{"filter[bundleId]": mirror.LIVE_BUNDLE_ID}), mirror.LIVE_BUNDLE_ID)["data"][0]["id"]
+        mirror.step_iap_mirror(sys.modules[__name__], app_id, live_id, prefix, source)
     if "iap" in steps:
         step_iap(app_id, copy)
+    if "iap-review" in steps:
+        mirror.step_iap_review(sys.modules[__name__], app_id, prefix, source)
     if "screenshots" in steps:
         step_screenshots(app_id)
     if "age-rating" in steps:
@@ -512,11 +656,21 @@ def main() -> int:
     if "beta-group" in steps:
         step_beta_group(app_id, args.build, args.submit_beta_review)
     if "groups-setup" in steps:
-        step_groups_setup(app_id)
+        step_groups_setup_beta(app_id) if beta else step_groups_setup(app_id)
     if "promote" in steps:
         step_promote(app_id, copy, args.build, args.group)
     if "phased-release" in steps:
         step_phased_release(app_id)
+    if "custom-pages" in steps:
+        marketing.step_custom_pages(sys.modules[__name__], app_id)
+    if "event" in steps:
+        marketing.step_event(sys.modules[__name__], app_id)
+    if "marketing-review" in steps:  # after the two above: submits what they prepared
+        marketing_review.step_marketing_review(sys.modules[__name__], app_id)
+    if "custom-pages-review" in steps:
+        marketing_review.step_custom_pages_review(sys.modules[__name__], app_id)
+    if "marketing-status" in steps:  # read only
+        marketing_review.step_marketing_status(sys.modules[__name__], app_id)
     return 0
 
 

@@ -18,6 +18,8 @@ extension RoomViewModel {
         switch error {
         case NetworkError.serverError(statusCode: 404, _):
             String(localized: "This game is no longer open.", bundle: .interface, locale: .interface, comment: "Hra spolu: joining failed, the game ended or the link is old")
+        case NetworkError.serverError(statusCode: 409, "Everyone needs the latest app to play a pack that is still being made"):
+            oldBuildMessage
         case NetworkError.serverError(statusCode: 409, _):
             String(localized: "This game is full or already over.", bundle: .interface, locale: .interface, comment: "Hra spolu: joining failed, 8 players or finished")
         default:
@@ -25,11 +27,33 @@ extension RoomViewModel {
         }
     }
 
+    /// Why a room could not be created, in words the host can act on. Kids
+    /// games are refused by a server or a guest's build that cannot run them;
+    /// without a connection the host is told so rather than "went wrong".
+    static func hostMessage(for error: Error, kids: Bool) -> String {
+        switch error {
+        case let NetworkError.serverError(statusCode, detail) where statusCode == 403 && (detail == "Family mode is not available" || (kids && detail == "HTTP 403")):
+            // Session creation answers with a coded body the app cannot read ("HTTP 403"); room creation with the plain text.
+            return String(localized: "Games with kids aren't available in this version of Trubbo.", bundle: .interface, locale: .interface, comment: "Hra spolu: the host tried to create a kids game, but the server has family mode off for this build")
+        case NetworkError.serverError(statusCode: 409, "Everyone needs the latest app to play a pack that is still being made"):
+            return kids
+                ? String(localized: "This game needs the latest version of Trubbo. Update the app and try again.", bundle: .interface, locale: .interface, comment: "Hra spolu: creating a kids game failed because this app is too old for it")
+                : oldBuildMessage
+        case let NetworkError.serverError(_, detail) where detail == "Only a finished pack can be played together" || detail == "The pack's first questions are not ready yet":
+            return contentMessage(for: error)
+        case let urlError as URLError where [.notConnectedToInternet, .networkConnectionLost, .timedOut].contains(urlError.code):
+            return String(localized: "No connection. Check your internet and try again.", bundle: .interface, locale: .interface, comment: "Hra spolu: the host's room could not be created because the phone is offline or the server did not answer")
+        default:
+            return genericMessage
+        }
+    }
+
     /// In the round-reveal mode there is nothing to look at between questions.
     static let roundModePauseSeconds = 3
 
-    /// The host's name: the account's first name, else the one typed before.
-    var hostName: String? { accountName ?? names.chosenName }
+    /// The host's name: the one typed before (in a game or the Profile), else
+    /// the account's first name.
+    var hostName: String? { names.chosenName ?? accountName }
 
     /// Starts hosting; without a name to show, asks for one first.
     func beginHosting() async {
@@ -53,32 +77,49 @@ extension RoomViewModel {
         isWorking = true
         defer { isWorking = false }
         do {
-            let session = try await network.createSession(
-                maxQuestions: solo.numberOfQuestions,
-                difficulty: solo.difficulty,
-                language: Language.selectable(solo.language).id,
-                categories: solo.categories,
-                userId: deviceId,
-                includeImages: MultiplayerSettings.includeImageQuestions,
-                skipLocalQuestions: !solo.includeLocalQuestions,
-                packId: nil
-            )
-            created = try await rooms.createRoom(
-                sessionId: session.id,
-                hostName: name,
-                revealMode: settings.revealMode,
-                thinkingSeconds: settings.thinkingSeconds,
-                readsAloud: settings.readsAloud
-            )
+            let room = try await createRoom(hostName: name)
+            // Closed while the room was being made: end it at once (#235.2).
+            guard !hasLeft else {
+                try? await network.endSession(sessionId: room.sessionId)
+                return
+            }
+            created = room
             await refresh()
             startPolling()
         } catch {
+            guard !hasLeft else { return }
             Logger.network.error("Room create failed: \(error, privacy: .public)")
             role = nil
             created = nil
-            errorMessage = Self.genericMessage
+            errorMessage = Self.hostMessage(for: error, kids: content.kids != nil)
             startNearbySearch()
         }
+    }
+
+    /// A fresh session with the room's content, made a room. #240.9: with
+    /// `moving`, the host's room moves onto it with everyone in it.
+    func createRoom(hostName name: String, moving roomId: String? = nil) async throws -> RoomCreated {
+        // #257.9: a kids topic is its own round; the server fixes its size.
+        let kids = content.kids
+        let session = try await network.createSession(
+            maxQuestions: kids?.topic.roundSize ?? solo.numberOfQuestions,
+            difficulty: solo.difficulty,
+            language: Language.selectable(solo.language).id,
+            categories: kids.map { [$0.topic.key] } ?? offeredCategories,
+            userId: deviceId,
+            includeImages: MultiplayerSettings.includeImageQuestions,
+            skipLocalQuestions: !solo.includeLocalQuestions,
+            packId: content.packId,
+            ageBand: kids?.band.rawValue
+        )
+        return try await rooms.createRoom(
+            sessionId: session.id,
+            hostName: name,
+            revealMode: settings.revealMode,
+            thinkingSeconds: settings.thinkingSeconds,
+            readsAloud: settings.readsAloud,
+            movingRoomId: roomId
+        )
     }
 
     func remove(_ player: RoomState.Player) async {
@@ -98,9 +139,11 @@ extension RoomViewModel {
         defer { isWorking = false }
         if settings.readsAloud { prepareReadAloudAudio() }
         do {
+            // A pack plays its own questions; the solo history does not apply.
+            // #240.9: a game after another one in this room skips its questions.
             let response = try await network.startQuiz(
                 sessionId: created.sessionId,
-                excludedQuestionIds: excludedQuestionIds()
+                excludedQuestionIds: content.packId == nil ? excludedQuestionIds() + questionsById.keys.sorted() : []
             )
             questionAudioPath = response.audio?.questionUrl
             await refresh()
@@ -144,13 +187,20 @@ extension RoomViewModel {
 
     /// Reads the question aloud again; the answer time keeps running.
     func readAgain() {
-        guard isHost, settings.readsAloud, !isReadingAloud else { return }
+        guard isHost, settings.readsAloud, !isReadingAloud, !isPaused else { return }
         Task { await readAloud() }
     }
 
     func hostReact(to state: RoomState) {
+        // #256.6b: waiting for a pack still being made; only the host's phone asks again.
+        if state.status == .playing, state.awaitingQuestion == true {
+            startAwaitingRetry()
+            return
+        }
+        stopAwaitingRetry()
         guard state.status == .playing, let round = state.round else { return }
-        if round.phase == .reading, readQuestionId != round.questionId {
+        // #249.4: a pause while reading stopped the clip; the resume reads it again.
+        if round.phase == .reading, !round.isPaused, readQuestionId != round.questionId {
             readQuestionId = round.questionId
             readTask?.cancel()
             readTask = Task { await readAloudAndOpen(questionId: round.questionId) }
@@ -165,26 +215,44 @@ extension RoomViewModel {
         state?.revealMode == .round ? Self.roundModePauseSeconds : autoAdvanceSeconds
     }
 
+    /// #249.4: the host's pause button in the top bar works while the
+    /// question is read, while it is answered and on the reveal; not while the
+    /// answers are being checked. A paused game always keeps its way back.
+    var canTogglePause: Bool {
+        guard isHost, let round, !isChangingPause, !isWorking else { return false }
+        return round.isPaused || round.phase != .grading
+    }
+
     /// #224.4: stay on this reveal (the countdown stops, guests are told) or
     /// let the game go on (the countdown starts over). "Next" still moves on.
+    /// #249.4: an open question pauses too: the server stops its time for
+    /// everyone; a clip being read stops and is read again on the resume.
     func togglePause() async {
-        guard isHost, !isChangingPause, !isWorking, let roomId = created?.roomId,
-              let round, round.phase == .revealed
-        else { return }
+        guard canTogglePause, let roomId = created?.roomId, let round else { return }
         let pause = !round.isPaused
+        let revealed = round.phase == .revealed
         isChangingPause = true
         defer { isChangingPause = false }
-        if pause {
+        if pause, revealed {
             advanceTask?.cancel()
             autoAdvanceLeft = nil
+        } else if pause {
+            if round.phase == .reading {
+                readTask?.cancel()
+                readQuestionId = nil
+            }
+            if isReadingAloud { await audio.stopPlayback() }
         }
         do {
             try apply(await rooms.setPaused(roomId: roomId, paused: pause))
-            if !pause { scheduleAutoAdvance(after: revealSeconds(for: state)) }
-            analytics.track(.roomPauseChanged(paused: pause, question: round.number))
+            if !pause, revealed { scheduleAutoAdvance(after: revealSeconds(for: state)) }
+            analytics.track(.roomPauseChanged(paused: pause, question: round.number, phase: round.phase.rawValue))
         } catch {
-            if pause { scheduleAutoAdvance(after: revealSeconds(for: state)) }
+            if pause, revealed { scheduleAutoAdvance(after: revealSeconds(for: state)) }
             await refresh()
+            // A clip stopped for a pause that never landed is read again
+            // (an unchanged poll would not get to `hostReact`).
+            if let state { hostReact(to: state) }
             errorMessage = Self.genericMessage
         }
     }

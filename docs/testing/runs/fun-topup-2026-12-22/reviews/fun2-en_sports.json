@@ -1,0 +1,56 @@
+{
+ "keep": [
+  "686867eb-332c-422a-92d7-937d1200d064",
+  "3e22a383-646a-4a35-b22c-1866e308c6dc",
+  "7333d1d2-959b-4f9c-bc65-f430f8492618",
+  "199f3ddc-55a0-477f-8d02-cba5ec8f3bb2",
+  "c613e592-efe1-4bd3-830d-b4765c2818af",
+  "ce96fbb2-d8b1-4044-92b2-2847110af716",
+  "12b8c7cf-b7bf-4be9-bde0-42ed588360ba",
+  "124cc773-7ab4-4960-8571-4d85be796950",
+  "2b3e79a4-66f2-423c-b50f-cf1e26378740",
+  "3e6668f6-6353-40f3-a0b4-0e47ff82819a",
+  "0ca0752f-a026-4d70-9a3f-da7546adbb29",
+  "b1966ca4-4e75-421c-a683-bf56f7e239b8",
+  "500087a1-8569-4398-b8b6-a57915f5dd16",
+  "56a6ee15-a83b-4b62-999f-29bb50eb8bb0",
+  "7bbb7c84-dab0-49e7-ab72-0f827db2a32f",
+  "de62e61b-9285-4397-b7fa-8306af5326d1",
+  "d0f483b5-b519-4e6e-9aaa-d9e4d8b92f39",
+  "8df72c42-23ff-4889-a2fc-c6fe749f4459",
+  "df1d22cc-c31a-4c3f-8bb9-d42e5c424703",
+  "995cef3f-6962-4de6-83a4-faa39a2a60bf",
+  "64919360-6e2b-4dd2-9f33-76b73c0d1285",
+  "6519e987-b087-4d65-80d2-6da40e7a8b90",
+  "1e63e676-8172-4cd4-8c47-49b55896c556",
+  "081a3fc6-d03d-4427-8b6c-a828001c9703",
+  "8e87b839-8518-40b7-9179-5abba4bdf93b",
+  "391580de-3131-48be-bb54-85fc85656f7f",
+  "77d5b6f2-6641-4ec5-9aa3-5ad52abbb375",
+  "10e48bf1-7584-420f-9714-7d8de60ec993",
+  "d1078599-7940-4663-a485-f75fb0b58653",
+  "cc8ff55c-4a67-4ec2-a5d4-35a225caec8f",
+  "bd1a3a15-378c-4d75-a890-b91b2140bd54"
+ ],
+ "drop": [
+  {
+   "id": "4185852a-6aeb-4f67-ad5f-dab8fc4730e3",
+   "why": "tone",
+   "note": "Hand of God is a cliché that nearly everyone knows",
+   "pass": 1
+  },
+  {
+   "id": "48e7f87f-9962-4491-9d98-07634f0e27c9",
+   "why": "dup_set",
+   "note": "same as d1078599, which has the better explanation",
+   "pass": 1
+  },
+  {
+   "id": "58d41c93-e922-442d-9ba9-5106f59396c2",
+   "why": "off_category",
+   "note": "invention of Velcro, not sport; the source also says hunting trip, not a walk",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

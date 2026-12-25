@@ -23,6 +23,16 @@ nonisolated protocol VoiceSampleUploading: Sendable {
 
 extension NetworkService: VoiceSampleUploading {}
 
+/// #263.8: the same upload for read-out clips (`ReadoutRecordingStore`),
+/// tagged `kind=readout` so the backend never mixes them with answers.
+nonisolated struct ReadoutSampleTransport: VoiceSampleUploading {
+    let network: NetworkService
+
+    func uploadVoiceSample(stamp: String, wav: Data, sidecarJSON: Data) async throws {
+        try await network.uploadVoiceSample(stamp: stamp, wav: wav, sidecarJSON: sidecarJSON, kind: "readout")
+    }
+}
+
 /// What the quiz holds: a non-blocking "there may be something to send".
 nonisolated protocol AnswerRecordingUploading: Sendable {
     nonisolated func requestUpload()

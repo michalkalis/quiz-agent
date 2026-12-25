@@ -14,11 +14,12 @@ extension NetworkService: RoomServiceProtocol {
         hostName: String,
         revealMode: RoomState.RevealMode,
         thinkingSeconds: Int,
-        readsAloud: Bool
+        readsAloud: Bool,
+        movingRoomId: String?
     ) async throws -> RoomCreated {
         // `net_tickets` stays empty until the IPv4/IPv6 probe hostnames exist:
         // the server matches the Wi-Fi on the request's own address.
-        let body: [String: Any] = [
+        var body: [String: Any] = [
             "session_id": sessionId,
             "host_name": hostName,
             "net_tickets": [String](),
@@ -26,6 +27,7 @@ extension NetworkService: RoomServiceProtocol {
             "thinking_seconds": thinkingSeconds,
             "reads_aloud": readsAloud,
         ]
+        if let movingRoomId { body["room_id"] = movingRoomId }
         let data = try await roomRequest("POST", "/api/v1/rooms", endpoint: "/api/v1/rooms", body: body)
         return try JSONDecoder().decode(RoomCreated.self, from: data)
     }
@@ -103,6 +105,29 @@ extension NetworkService: RoomServiceProtocol {
         return try JSONDecoder().decode(RoomState.self, from: data)
     }
 
+    func answerByVoice(roomId: String, questionId: String, audioWAV: Data) async throws -> RoomState {
+        let path = "/api/v1/rooms/\(roomId)/answer/voice"
+        let boundary = UUID().uuidString
+        var request = URLRequest(url: baseURL.appendingPathComponent(path))
+        request.httpMethod = "POST"
+        request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
+        // The server holds the question for a recording in transcription up
+        // to 30 s; past that a late reply would not count anyway.
+        request.timeoutInterval = 30
+        var body = Data()
+        body.append(Data("--\(boundary)\r\n".utf8))
+        body.append(Data("Content-Disposition: form-data; name=\"question_id\"\r\n\r\n".utf8))
+        body.append(Data(questionId.utf8))
+        body.append(Data("\r\n--\(boundary)\r\n".utf8))
+        body.append(Data("Content-Disposition: form-data; name=\"audio\"; filename=\"answer.wav\"\r\n".utf8))
+        body.append(Data("Content-Type: audio/wav\r\n\r\n".utf8))
+        body.append(audioWAV)
+        body.append(Data("\r\n--\(boundary)--\r\n".utf8))
+        request.httpBody = body
+        let data = try await performRequestData(request, endpointPath: "/api/v1/rooms/{id}/answer/voice")
+        return try JSONDecoder().decode(RoomState.self, from: data)
+    }
+
     func reportAway(roomId: String, questionId: String) async throws {
         _ = try await roomRequest(
             "POST",
@@ -146,6 +171,10 @@ extension NetworkService: RoomServiceProtocol {
         if let body {
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        }
+        // The server allows kids topics in a beta room only for this header (as on the solo calls).
+        if BuildChannel.debugSurfacesEnabled() {
+            request.setValue("testflight", forHTTPHeaderField: "X-Build-Channel")
         }
         return try await performRequestData(request, endpointPath: endpoint)
     }

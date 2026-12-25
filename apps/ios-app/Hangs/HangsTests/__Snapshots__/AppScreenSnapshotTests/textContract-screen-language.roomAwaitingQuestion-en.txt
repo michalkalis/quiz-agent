@@ -1,0 +1,12 @@
+# texts
+M
+Michal
+P
+Peťo
+Preparing the next question…
+Questions are added as you play. The quiz goes on by itself for everyone once the next one is ready.
+# identifiers
+room.close
+question.mute
+room.question.players
+room.awaitingQuestion

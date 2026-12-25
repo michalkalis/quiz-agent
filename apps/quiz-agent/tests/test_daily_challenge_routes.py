@@ -138,4 +138,84 @@ async def test_a_finished_challenge_comes_back_as_its_result(client, app):
     assert body["session"] is None
     assert body["state"]["status"] == "played"
     assert body["state"]["summary"]["score"] == 5
-    assert body["state"]["summary"]["comparison"] == "Nobody played before you today."
+    # #248: alone today → no comparison at all.
+    assert body["state"]["summary"]["comparison"] is None
+
+
+async def test_questions_and_answers_only_reach_a_player_who_finished(client, app):
+    """#251: the daily set is the same five questions for everyone all day, so
+    its answers must never reach a player before they finish; once finished
+    they come back on every state call (the app reopens the screen later)."""
+    svc = app.state.daily_challenge
+    params = {"date": _today(), "language": "en"}
+
+    def leaks(state):
+        return "summary" in state and (state["summary"] or {}).get("questions")
+
+    before = (
+        await client.get("/api/v1/daily-challenge", params=params, headers=_bearer())
+    ).json()
+    assert before["status"] == "not_played" and not leaks(before)
+
+    start = await client.post(
+        "/api/v1/daily-challenge/start", json=params, headers=_bearer()
+    )
+    assert not leaks(start.json()["state"])
+    session = await app.state.session_manager.get_session(
+        start.json()["session"]["session_id"]
+    )
+    ids = session.fixed_question_ids
+    await svc.record_answer(session, ids[0], "correct")
+    midway = (
+        await client.get("/api/v1/daily-challenge", params=params, headers=_bearer())
+    ).json()
+    assert midway["status"] == "in_progress" and not leaks(midway)
+    # Another player who has not played sees nothing either.
+    other = (
+        await client.get(
+            "/api/v1/daily-challenge", params=params, headers=_bearer("anon-other")
+        )
+    ).json()
+    assert not leaks(other)
+
+    for qid in ids[1:]:
+        await svc.record_answer(session, qid, "incorrect")
+    await svc.finish(session)
+    after = (
+        await client.get("/api/v1/daily-challenge", params=params, headers=_bearer())
+    ).json()
+    questions = after["summary"]["questions"]
+    assert [q["question_id"] for q in questions] == ids
+    assert [q["knew"] for q in questions] == [True, False, False, False, False]
+    assert all(q["question"] and q["answer"] for q in questions)
+
+
+async def test_beta_builds_reach_the_endpoints_before_launch(client, monkeypatch):
+    """#205 beta preview: with the env switch off, only builds at or above
+    ``daily_challenge_beta_min_build`` reach the endpoints (see
+    test_daily_challenge_gate.py); a store build still gets 404."""
+    from app import app_switches
+
+    monkeypatch.setenv("DAILY_CHALLENGE_ENABLED", "false")
+
+    async def fake_cached(_sessionmaker):
+        return {"daily_challenge_beta_min_build": "87"}
+
+    monkeypatch.setattr(app_switches, "cached_overrides", fake_cached)
+    params = {"date": _today(), "language": "en"}
+    ua = "Hangs/{} CFNetwork/3826.500.111 Darwin/25.0.0"
+
+    store = await client.get(
+        "/api/v1/daily-challenge",
+        params=params,
+        headers={**_bearer(), "User-Agent": ua.format(86)},
+    )
+    beta = await client.get(
+        "/api/v1/daily-challenge",
+        params=params,
+        headers={**_bearer(), "User-Agent": ua.format(89)},
+    )
+
+    assert store.status_code == 404
+    assert beta.status_code == 200
+    assert beta.json()["status"] == "not_played"

@@ -38,6 +38,8 @@ struct SilentReadingPauseTests {
             silenceDetectionService: MockSilenceDetectionService(),
             clock: AnyClock(clock)
         )
+        // #264: the audio hardware settle is not a quiz timer; collapse it so the advance needs no wall time.
+        vm.settleClock = AnyClock(ImmediateClock())
         vm.currentSession = Fixtures.makeActiveSession()
         vm.currentQuestion = Fixtures.makeQuestion(text: text)
         vm.quizState = .askingQuestion
@@ -211,12 +213,9 @@ struct SilentReadingPauseTests {
         vm.currentQuestion = Fixtures.makeQuestion(id: "q_001", text: "What is 2+2?")
         vm.settings.isMuted = true
 
+        // #260: a skip goes straight to the next question, no result between.
         await vm.skipQuestion()
-        guard case .showingResult = vm.quizState else {
-            Issue.record("the skip must land on the result screen, got \(vm.quizState)")
-            return
-        }
-        await vm.proceedToNextQuestion()
+        await pumpUntilAdvanced({ vm.currentQuestion?.id == "q_002" }, "the skip never reached the next question")
         await drain()
 
         let next = try #require(vm.currentQuestion)

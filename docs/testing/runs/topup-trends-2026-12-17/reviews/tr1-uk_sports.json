@@ -1,0 +1,30 @@
+{
+ "keep": [
+  "b130360b-5bbf-4965-8ae2-87e17528c9f5",
+  "423f3b53-3779-4eb7-be7a-7d33aac31ff5",
+  "2db7a75d-ece6-4673-a9b7-a7744fce6b3f",
+  "f99edfba-97df-4e3c-a505-e70e8bdbe635"
+ ],
+ "drop": [
+  {
+   "id": "2508d7f4-ea1e-4da4-b34c-f4386faadd5b",
+   "why": "dup_live",
+   "note": "LIVE already asks which dance Usyk did in the ring after London 2012 (гопак)",
+   "pass": 1
+  },
+  {
+   "id": "e0e4f089-2dc8-4d33-bb6c-1229b7b493c8",
+   "why": "dup_live",
+   "note": "LIVE already asks which Briton Usyk beat to become undisputed heavyweight champion (Тайсон Ф'юрі)",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "b130360b-5bbf-4965-8ae2-87e17528c9f5",
+   "field": "explanation",
+   "new": "Світоліна і Монфіс одружилися 2021 року, а 2022 року в них народилася донька Скай.",
+   "why": "Шлюб підтверджено (16 липня 2021, Женева). Дочка Скай народилася в жовтні 2022, тобто «за рік» неточно."
+  }
+ ]
+}

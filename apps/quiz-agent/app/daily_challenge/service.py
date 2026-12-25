@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import logging
 import uuid
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 from typing import Dict, List, Optional, Tuple
 
 from sqlalchemy import func, select, update
@@ -18,17 +18,21 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from quiz_shared.models.question import Question
 from quiz_shared.models.session import QuizSession
 
+from ..config import get_settings
 from ..db.base import utcnow
 from ..db.models import (
-    AnonymousIdentity,
     DailyChallengeAnswer,
     DailyChallengePlay,
     DailyChallengeSet,
 )
 from ..retrieval.question_retriever import QuestionRetriever
 from ..serializers import correct_option_key
+from ..usage.entitlement import account_is_entitled
+from ..shared_quiz.store import person_ids
 from . import copy
+from .reward import bonus_allowance
 from .rules import (
+    MIN_CROWD,
     MAX_SPOKEN_LINES,
     RARE_SHARE,
     Crowd,
@@ -37,7 +41,13 @@ from .rules import (
     is_spoken,
     knew,
 )
-from .schemas import CrowdStrip, DailyBestHit, DailyChallengeState, DailySummary
+from .schemas import (
+    CrowdStrip,
+    DailyBestHit,
+    DailyChallengeState,
+    DailyQuestionReview,
+    DailySummary,
+)
 from .selection import SET_SIZE, pick_daily_set
 
 logger = logging.getLogger(__name__)
@@ -74,7 +84,11 @@ class DailyChallengeService:
 
         candidates = await self._retriever.daily_candidates(language)
         ids = pick_daily_set(
-            candidates, language=language, seed=f"{language}:{day}", used_ids=used_ids
+            candidates,
+            language=language,
+            seed=f"{language}:{day}",
+            used_ids=used_ids,
+            now=datetime.now(UTC),
         )
         if len(ids) < SET_SIZE:
             raise DailySetUnavailable(f"{language} {day}: {len(ids)} questions")
@@ -92,11 +106,17 @@ class DailyChallengeService:
 
     # ── 205.2 play + record ────────────────────────────────────────────────
     async def begin(
-        self, subject_id: str, language: str, day: date
+        self,
+        subject_id: str,
+        language: str,
+        day: date,
+        utc_offset_minutes: Optional[int] = None,
     ) -> Tuple[DailyChallengePlay, List[str]]:
         """The subject's play for ``day`` (created on first start) and the
         questions still to play. Empty list → the play is finished. A play
-        started in another language keeps that language."""
+        started in another language keeps that language. ``utc_offset_minutes``
+        (None = UTC) fixes when the finish bonus expires: the end of ``day``
+        in the player's local time; never rewritten on resume."""
         async with self._sm() as db:
             play = await self._play(db, subject_id, day)
             if play is None:
@@ -108,6 +128,10 @@ class DailyChallengeService:
                         challenge_date=day,
                         language=language,
                         started_at=utcnow(),
+                        bonus_expires_at=datetime.combine(
+                            day + timedelta(days=1), datetime.min.time(), tzinfo=UTC
+                        )
+                        - timedelta(minutes=utc_offset_minutes or 0),
                     )
                     .on_conflict_do_nothing()
                 )
@@ -166,6 +190,14 @@ class DailyChallengeService:
             await db.commit()
         if regrade and play.finished_at is not None:
             await self._finish(play.id, rescore=True)
+
+    async def knew_by_question(self, subject_id: str, day: date) -> Dict[str, bool]:
+        """question_id → knew it, over the person's whole play of ``day``
+        (#232 shared quiz marks: a challenge resumed in a second session
+        still has every answer here)."""
+        async with self._sm() as db:
+            play = await self._play(db, subject_id, day)
+        return await self._answers(play.id) if play is not None else {}
 
     async def finish(self, session: QuizSession) -> None:
         play = await self._session_play(session)
@@ -254,20 +286,47 @@ class DailyChallengeService:
     ) -> DailyChallengeState:
         async with self._sm() as db:
             play = await self._play(db, subject_id, day)
+            offer = get_settings().daily_bonus_questions
+            entitled = await account_is_entitled(db, subject_id, now=utcnow())
+            ids = await self._identity_ids(db, subject_id)
+            days_played = (
+                await db.execute(
+                    select(func.count()).where(
+                        DailyChallengePlay.subject_id.in_(ids),
+                        DailyChallengePlay.finished_at.is_not(None),
+                    )
+                )
+            ).scalar_one()
+        # Subscribers get no bonus and see nothing about it.
+        extra = dict(
+            bonus_offer=offer if offer > 0 and not entitled else None,
+            days_played=days_played,
+        )
         if play is None:
             return DailyChallengeState(
                 date=day.isoformat(),
                 language=language,
                 status="not_played",
                 total=SET_SIZE,
+                **extra,
             )
         set_ids = await self.question_ids(play.language, day)
-        base = dict(date=day.isoformat(), language=play.language, total=len(set_ids))
+        base = dict(
+            date=day.isoformat(), language=play.language, total=len(set_ids), **extra
+        )
         if play.finished_at is None:
             return DailyChallengeState(status="in_progress", **base)
+        if extra["bonus_offer"] is not None:
+            base["bonus_left"] = self._bonus_left(play)
         return DailyChallengeState(
             status="played", summary=await self._summary(play, set_ids), **base
         )
+
+    @staticmethod
+    def _bonus_left(play: DailyChallengePlay) -> int:
+        if play.bonus_expires_at is None or play.bonus_expires_at <= utcnow():
+            return 0
+        return max(0, bonus_allowance(play.score) - play.bonus_used)
 
     async def _summary(
         self, play: DailyChallengePlay, set_ids: List[str]
@@ -292,17 +351,57 @@ class DailyChallengeService:
         standing = Standing(
             others=others, beaten=beaten, score=score, total=len(set_ids)
         )
+        # #248 (founder 2026-11-25): no comparison with a thin crowd; "first
+        # result today" or "best of 2" read as an empty app.
+        crowded = others >= MIN_CROWD
         return DailySummary(
             score=score,
             total=len(set_ids),
             marks=[answers.get(q) for q in set_ids],
             players=others + 1,
-            comparison=copy.comparison_text(standing, play.language),
-            rank=copy.rank_text(standing, play.language),
+            comparison=copy.comparison_text(standing, play.language)
+            if crowded
+            else None,
+            rank=copy.rank_text(standing, play.language) if crowded else None,
             best_hit=await self._best_hit(
                 play, [q for q in set_ids if answers.get(q)], exclude
-            ),
+            )
+            if crowded
+            else None,
+            questions=await self._review(play.language, set_ids, answers),
         )
+
+    async def _review(
+        self, language: str, set_ids: List[str], answers: Dict[str, Optional[bool]]
+    ) -> List[DailyQuestionReview]:
+        """#251 the day's questions to re-read after finishing. Only called from
+        ``_summary``, which exists only for a finished play, so nothing leaks to
+        a player who has not played. A question gone from the store is skipped."""
+        translations = (
+            await self._retriever.get_translations(set_ids, language)
+            if language != "en"
+            else {}
+        )
+        review = []
+        for qid in set_ids:
+            question = await self._retriever.get(qid)
+            if question is None:
+                continue
+            text, answer = await self._display(question, language)
+            record = translations.get(qid) if question.language != language else None
+            review.append(
+                DailyQuestionReview(
+                    question_id=qid,
+                    question=text,
+                    answer=answer,
+                    explanation=(record or {}).get("explanation")
+                    if record is not None
+                    else question.explanation,
+                    source_url=question.source_url,
+                    knew=answers.get(qid),
+                )
+            )
+        return review
 
     async def _best_hit(
         self, play: DailyChallengePlay, known_ids: List[str], exclude: List[str]
@@ -311,7 +410,7 @@ class DailyChallengeService:
         best: Optional[Tuple[float, str, Crowd]] = None
         for qid in known_ids:
             crowd = await self.crowd(play.language, play.challenge_date, qid, exclude)
-            if crowd.others and (best is None or crowd.share < best[0]):
+            if crowd.others >= MIN_CROWD and (best is None or crowd.share < best[0]):
                 best = (crowd.share, qid, crowd)
         if best is None:
             return None
@@ -352,23 +451,7 @@ class DailyChallengeService:
         anonymous id was signed in to, and that account's other anonymous ids.
         Sign-in moves plays to the account and sign-out returns the device to
         its anon id, so a one-per-day guard on one id alone could be replayed."""
-        ids = {subject_id}
-        upgraded = (
-            await db.execute(
-                select(AnonymousIdentity.upgraded_to_user_id).where(
-                    AnonymousIdentity.anon_id == subject_id
-                )
-            )
-        ).scalar_one_or_none()
-        owner = upgraded or subject_id
-        ids.add(owner)
-        linked = await db.execute(
-            select(AnonymousIdentity.anon_id).where(
-                AnonymousIdentity.upgraded_to_user_id == owner
-            )
-        )
-        ids.update(linked.scalars())
-        return sorted(ids)
+        return await person_ids(db, subject_id)
 
     async def _play(
         self, db: AsyncSession, subject_id: str, day: date

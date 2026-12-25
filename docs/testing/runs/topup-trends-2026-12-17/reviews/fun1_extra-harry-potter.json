@@ -1,0 +1,41 @@
+{
+ "keep": [
+  "9e6ff651-5904-43a2-9bf1-c6f6958bae4f",
+  "10238bc7-4b2d-421a-898e-057478080b7b",
+  "d3fe5edc-2832-4702-bd56-42901baa5d63",
+  "4a619afe-140e-49e2-9130-bc5547f0e4dc"
+ ],
+ "drop": [],
+ "fix": [
+  {
+   "id": "9e6ff651-5904-43a2-9bf1-c6f6958bae4f",
+   "field": "correct_answer",
+   "new": "v komôrke pod schodmi",
+   "why": "Fakt je správny (komôrka pod schodmi, Privet Drive 4). Slovenský preklad používa „komôrka pod schodmi“, „prístenok“ je nezvyčajný. Hlavná odpoveď sa upravuje, ostatné ostávajú ako alternatívy. Slovenské znenie som online nepotvrdil, ide o ustálený názov z knihy."
+  },
+  {
+   "id": "9e6ff651-5904-43a2-9bf1-c6f6958bae4f",
+   "field": "alternative_answers",
+   "new": [
+    "pod schodmi",
+    "v prístenku pod schodmi",
+    "v komore pod schodmi",
+    "v kumbále pod schodmi",
+    "komôrka pod schodmi"
+   ],
+   "why": "Fakt je správny (komôrka pod schodmi, Privet Drive 4). Slovenský preklad používa „komôrka pod schodmi“, „prístenok“ je nezvyčajný. Hlavná odpoveď sa upravuje, ostatné ostávajú ako alternatívy. Slovenské znenie som online nepotvrdil, ide o ustálený názov z knihy."
+  },
+  {
+   "id": "10238bc7-4b2d-421a-898e-057478080b7b",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone_(film)",
+   "why": "Fakt je známy: v zoo Harry hovorí s hadom (hroznýšom) a nechtiac ho vypustí. Pôvodný source_excerpt bol priznane z pamäte. Wikipédia potvrdzuje scénu v hadom dome zoo, kde Harry nechtiac pustí hada na Dudleyho. Slovo „boa“ na stránke nie je, preto je v alternatívach aj „had“."
+  },
+  {
+   "id": "10238bc7-4b2d-421a-898e-057478080b7b",
+   "field": "source_excerpt",
+   "new": "London Zoo's Reptile House was used as the location for the scene in which Harry accidentally sets a snake on Dudley.",
+   "why": "Fakt je známy: v zoo Harry hovorí s hadom (hroznýšom) a nechtiac ho vypustí. Pôvodný source_excerpt bol priznane z pamäte. Wikipédia potvrdzuje scénu v hadom dome zoo, kde Harry nechtiac pustí hada na Dudleyho. Slovo „boa“ na stránke nie je, preto je v alternatívach aj „had“."
+  }
+ ]
+}

@@ -21,6 +21,7 @@ from fastapi import (
 from ..deps import (
     InputResponse,
     ReadBackAudio,
+    get_auth_sessionmaker,
     get_session_manager,
     get_tts_service,
     get_usage_tracker,
@@ -37,8 +38,14 @@ from ...serializers import session_translation
 from ..submit_errors import phase_guard_error, retry_answer_error, submit_http_error
 from ...auth.identity import AuthSubject
 from ...client_capabilities import OPTION_LABELS, has_capability
-from ...evaluation.mcq_matcher import label_keyterms, match_option, option_labels
+from ...evaluation.mcq_matcher import (
+    label_keyterms,
+    label_scheme,
+    match_option,
+    option_labels,
+)
 from ...session.manager import SessionManager
+from ...voice import stt_shadow
 from ...voice.transcriber import VoiceTranscriber
 from ...retrieval.question_retriever import QuestionRetriever
 from ...quiz.errors import InvalidSubmission, QuestionUnavailable
@@ -46,7 +53,14 @@ from ...quiz.flow import QuizFlowService, elapsed_ms
 from ...quiz.resubmission import reanswers_finished_session
 from ...config import get_settings
 from ...usage.ai_grading_cap import bind_ai_grading
-from ...usage.caps import STT_SECONDS, UsageCaps, answer_attempts, recording_seconds
+from ...usage.voice_allowance import gate_voice_answer
+from ...usage.caps import (
+    STT_SECONDS,
+    DailyCapExceeded,
+    UsageCaps,
+    answer_attempts,
+    recording_seconds,
+)
 from ...rate_limit import limiter
 from quiz_shared.utils.text_normalization import normalize_text
 from quiz_shared.models.phase import SessionPhase
@@ -103,11 +117,13 @@ def mcq_keyterms(current_question, session) -> list[str]:
         return []
     if has_capability(session, OPTION_LABELS):
         labels = option_labels(options)
+        ordinal = label_scheme(options) == "ordinals"
     else:
         # Builds before #185 show the key letters (A–D) whatever the options are.
         labels = {key: str(key).upper() for key in options}
+        ordinal = False
     return [str(v) for v in options.values() if v] + label_keyterms(
-        labels, session.language
+        labels, session.language, ordinal
     )
 
 
@@ -220,6 +236,25 @@ async def transcribe_and_submit(
                     status_code=409, detail="Waiting for the next question"
                 )
 
+            def record_rejection(
+                reason: str,
+                transcript_chars: Optional[int] = None,
+                stt_fallback: str = "none",
+            ) -> None:
+                # #240: why a voice answer was turned away, and how long the
+                # transcript was — a count, never the player's words.
+                quiz_flow.analytics.emit(
+                    "transcription_failed",
+                    subject_id=session.user_id,
+                    session_id=session_id,
+                    properties={
+                        "reason": reason,
+                        "question_id": session.current_question_id,
+                        "transcript_chars": transcript_chars,
+                        "stt_fallback": stt_fallback,
+                    },
+                )
+
             try:
                 if not voice_transcriber.is_supported_format(audio.filename):
                     raise InvalidSubmission(
@@ -236,17 +271,32 @@ async def transcribe_and_submit(
                 # these bound how much STT one account can buy.
                 settings = get_settings()
                 cap_subject = subject.subject_id or session.user_id
-                await usage_caps.consume(
-                    cap_subject,
-                    answer_attempts(question_id or session.current_question_id),
-                    1,
-                    settings.daily_cap_answer_attempts,
-                )
-                await usage_caps.consume(
-                    cap_subject,
-                    STT_SECONDS,
-                    recording_seconds(audio.file),
-                    settings.daily_cap_stt_seconds,
+                try:
+                    await usage_caps.consume(
+                        cap_subject,
+                        answer_attempts(question_id or session.current_question_id),
+                        1,
+                        settings.daily_cap_answer_attempts,
+                    )
+                    await usage_caps.consume(
+                        cap_subject,
+                        STT_SECONDS,
+                        recording_seconds(audio.file),
+                        settings.daily_cap_stt_seconds,
+                    )
+                except DailyCapExceeded:
+                    record_rejection("daily_cap")
+                    raise
+
+                # The free voice allowance, also before transcription is paid
+                # for; charged only once the transcript is usable (below).
+                voice_charge = await gate_voice_answer(
+                    quiz_flow,
+                    session,
+                    question_id or session.current_question_id,
+                    is_resubmission,
+                    get_auth_sessionmaker(request),
+                    on_refused=lambda: record_rejection("voice_limit"),
                 )
 
                 # Transcribe against the question this recording is FOR: a retry of a
@@ -279,15 +329,19 @@ async def transcribe_and_submit(
 
                 # Transcribe with quiz context
                 stage_started = time.perf_counter()
-                transcription_result = (
-                    await voice_transcriber.transcribe_with_quiz_context(
-                        audio_file=audio.file,
-                        filename=audio.filename,
-                        current_question=current_question.question,
-                        language=session.language,
-                        keyterms=mcq_keyterms(current_question, session),
+                try:
+                    transcription_result = (
+                        await voice_transcriber.transcribe_with_quiz_context(
+                            audio_file=audio.file,
+                            filename=audio.filename,
+                            current_question=current_question.question,
+                            language=session.language,
+                            keyterms=mcq_keyterms(current_question, session),
+                        )
                     )
-                )
+                except Exception:
+                    record_rejection("stt_error")
+                    raise
                 stage_ms["stt_ms"] = elapsed_ms(stage_started)
 
                 # #185 G: a one-character MCQ answer ("C", "3") is a whole answer
@@ -316,19 +370,21 @@ async def transcribe_and_submit(
                         session_id,
                         transcription_result.text,
                     )
-                    quiz_flow.analytics.emit(
-                        "transcription_failed",
-                        subject_id=session.user_id,
-                        session_id=session_id,
-                        properties={
-                            "reason": "no_speech",
-                            "question_id": session.current_question_id,
-                        },
+                    record_rejection(
+                        transcription_result.rejection_code(min_chars),
+                        len(transcription_result.text.strip()),
+                        transcription_result.stt_fallback,
                     )
                     raise retry_answer_error(
                         session,
                         "no_speech",
                         "No clear speech detected. Please speak clearly and try again.",
+                    )
+                if voice_charge:
+                    await quiz_flow.usage_tracker.record_voice_answer(
+                        session.user_id,
+                        voice_charge.key,
+                        voice_only=voice_charge.voice_only,
                     )
 
                 if rejected and get_settings().stt_retry_avoid_rejected:
@@ -359,7 +415,7 @@ async def transcribe_and_submit(
 
                 transcribed_text = transcription_result.text
                 user_text_log.info(
-                    "Transcribed: '%s' (no_speech=%.2f, logprob=%.2f)",
+                    "Transcribed: %r (no_speech=%.2f, logprob=%.2f)",
                     transcribed_text,
                     transcription_result.no_speech_prob,
                     transcription_result.avg_logprob,
@@ -409,9 +465,14 @@ async def transcribe_and_submit(
                     next_question_task=next_question_task,
                     stage_ms=stage_ms,
                     read_back=synthesize_read_back if read_back else None,
+                    heard_is_answer=True,
                 )
 
-                # Voice-specific: require an answer intent
+                # 263.7 (founder 2026-12-15): heard words are graded like any other
+                # answer, so this is unreachable for a non-empty transcript (empty
+                # ones end as "no_speech" above). Kept as a guard: the "no_answer"
+                # code and its ``heard`` field stay in the contract for builds
+                # that still handle them.
                 if flow_result.evaluation is None:
                     logger.warning(
                         "No answer intent detected in transcription (chars=%d)",
@@ -420,10 +481,16 @@ async def transcribe_and_submit(
                     user_text_log.info(
                         "No answer intent in transcription: %r", transcribed_text
                     )
+                    record_rejection(
+                        "no_answer",
+                        len(transcribed_text.strip()),
+                        transcription_result.stt_fallback,
+                    )
                     raise retry_answer_error(
                         session,
                         "no_answer",
                         "Could not understand your answer. Please speak clearly and try again.",
+                        heard=transcribed_text.strip(),
                     )
 
                 flow_result.feedback_received.insert(
@@ -437,7 +504,29 @@ async def transcribe_and_submit(
                     )
 
                 response = flow_to_response(flow_result, session)
+                response.answer_uncertain = (
+                    transcription_result.stt_fallback == "recovered"
+                )
                 read_back_task = flow_result.read_back_task
+
+                # Beta shadow comparison (2026-12-10): enqueue only, never waits
+                # for Scribe and never changes or fails this answer.
+                await stt_shadow.enqueue_answer(
+                    getattr(request.app.state, "stt_shadow", None),
+                    session,
+                    audio_file=audio.file,
+                    filename=audio.filename,
+                    question_id=question_id or current_question.id,
+                    app_version=request.headers.get("X-App-Version"),
+                    transcription=transcription_result,
+                    openai_ms=stage_ms.get("stt_ms"),
+                    openai_correct=(
+                        None
+                        if response.evaluation is None
+                        else response.evaluation.result == "correct"
+                    ),
+                    keyterms=mcq_keyterms(current_question, session),
+                )
 
             except HTTPException:
                 raise

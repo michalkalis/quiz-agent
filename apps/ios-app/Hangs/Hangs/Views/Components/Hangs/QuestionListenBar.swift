@@ -82,13 +82,13 @@ enum QuestionListenPhase: Equatable {
     }
 
     /// The commands this state actually routes, in the order the driver reads
-    /// them. `.question` routes start / repeat / skip (`VoiceCommandLexicon`), but
-    /// "start" is deliberately withheld while the question is being read — saying
+    /// them. `.question` routes answer / repeat / next (`VoiceCommandLexicon`), but
+    /// "answer" is deliberately withheld while the question is being read — saying
     /// it there opens the mic over the rest of the sentence.
     var commands: [VoiceCommand] {
         switch self {
-        case .readingQuestion: return [.repeatQuestion, .skip]
-        case .thinking: return [.start, .repeatQuestion, .skip]
+        case .readingQuestion: return [.repeatQuestion, .next]
+        case .thinking: return [.answer, .repeatQuestion, .next]
         case .listening, .evaluating, .skipping: return []
         }
     }
@@ -128,6 +128,9 @@ struct QuestionListenBar: View {
     /// #122 follow-up: the recognized-but-not-yet-fired command caption.
     var recognizingWord: String? = nil
 
+    /// "What the app hears" (founder 2026-11-22).
+    var heard: CommandHeard? = nil
+
     /// Whether the command words may be shown at all: the Settings toggle AND an
     /// armed listener. A chip is a promise that the word will be heard.
     var showsWords: Bool = true
@@ -145,7 +148,23 @@ struct QuestionListenBar: View {
     /// bar is the quiz's one countdown, so the Stop button no longer carries it.
     var answerRemaining: Int? = nil
 
+    /// TF build 90: the retry or spelling hint, carried by the open mic's bar.
+    var answerNote: ListenBar.AnswerNote? = nil
+
     var onDismiss: (() -> Void)? = nil
+
+    /// #237: the commands control while commands wait on the permission
+    /// (`QuizViewModel.commandsAccessory(for:)`), and its two actions.
+    var commandsAccessory: ListenBar.CommandsAccessory? = nil
+    var onTurnOnCommands: (() -> Void)? = nil
+    var onOpenSettings: (() -> Void)? = nil
+
+    /// TF build 90: the slot the question screen keeps for this bar while it
+    /// is hidden — as tall as the bar's own floor in its tallest state, so the
+    /// card and the controls never move when it appears.
+    static func slotHeight(size: ListenBar.Size) -> CGFloat {
+        size == .full ? ListenBar.statusHeight : ListenBar.height(size: .slim, hasSubLine: true)
+    }
 
     private var words: [String] {
         guard showsWords else { return [] }
@@ -157,6 +176,7 @@ struct QuestionListenBar: View {
             mode: phase.barMode,
             feedback: feedback,
             recognizingWord: recognizingWord,
+            heard: heard,
             commandWords: words,
             size: size,
             language: language,
@@ -164,7 +184,11 @@ struct QuestionListenBar: View {
             speechHeard: speechHeard,
             inputLevel: inputLevel,
             answerRemaining: answerRemaining,
-            onDismiss: phase.isDismissable ? onDismiss : nil
+            answerNote: answerNote,
+            onDismiss: phase.isDismissable ? onDismiss : nil,
+            commandsAccessory: commandsAccessory,
+            onTurnOnCommands: onTurnOnCommands,
+            onOpenSettings: onOpenSettings
         )
     }
 }

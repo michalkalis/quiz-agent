@@ -1,8 +1,9 @@
 # texts
-Geography & World
+Geography
 0
 z 10
-Správně 1 · Vedle 1 · Přeskočeno 1
+Správně 1 · Nesprávně 1 · Přeskočeno 1
+Nejtěžší uhodnutá: Paris
 Otázky
 Přehraj souhrn
 What is the capital of France?
@@ -11,20 +12,17 @@ Which river flows through Budapest?
 Danube
 How many strings does a standard violin have?
 Four
-Hraj znovu
-Úvod
-Hraj znovu
+Další kvíz
 Úvod
 # identifiers
 recap.close
 recap.hero
 completion.breakdown
+recap.highlight
 recap.cards
 recap.playSummary
 recap.row.1
 recap.row.2
 recap.row.3
-recap.playAgain
-recap.home
 recap.playAgain
 recap.home

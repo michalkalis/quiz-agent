@@ -43,6 +43,12 @@ final class RecordingCoordinator: ObservableObject {
         set { recordingState.speechDetectedDuringAutoRecord = newValue }
     }
 
+    /// See `RecordingState.stoppedRecordingHeardSpeech` (#243.4).
+    var stoppedRecordingHeardSpeech: Bool {
+        get { recordingState.stoppedRecordingHeardSpeech }
+        set { recordingState.stoppedRecordingHeardSpeech = newValue }
+    }
+
     /// Prevents concurrent stopRecordingAndSubmit calls (silence detection + user tap can race)
     var isStoppingRecording: Bool {
         get { recordingState.isStoppingRecording }
@@ -79,6 +85,50 @@ final class RecordingCoordinator: ObservableObject {
     var emptyAnswerRetryQuestionKey: String? {
         get { recordingState.emptyAnswerRetryQuestionKey }
         set { recordingState.emptyAnswerRetryQuestionKey = newValue }
+    }
+
+    /// See `RecordingState.recordingEchoLine` (#243.4).
+    var recordingEchoLine: String? {
+        get { recordingState.recordingEchoLine }
+        set { recordingState.recordingEchoLine = newValue }
+    }
+
+    /// #243.4: the app just said `text` on the open question — the next
+    /// recording strips it from the front of its transcript.
+    func noteSpokenLine(_ text: String) {
+        guard !text.isEmpty else { return }
+        recordingState.lastSpokenLine = (currentQuestion()?.id ?? "", text)
+    }
+
+    /// The line said right before this recording on this question, once.
+    func takeLastSpokenLine() -> String? {
+        defer { recordingState.lastSpokenLine = nil }
+        guard let line = recordingState.lastSpokenLine, line.questionKey == (currentQuestion()?.id ?? "") else { return nil }
+        return line.text
+    }
+
+    /// See `RecordingState.recordingTrigger` (#240.9).
+    var recordingTrigger: RecordingTrigger? {
+        get { recordingState.recordingTrigger }
+        set { recordingState.recordingTrigger = newValue }
+    }
+
+    /// See `RecordingState.micOpenDelayMs` (#240.9).
+    var micOpenDelayMs: Int? {
+        get { recordingState.micOpenDelayMs }
+        set { recordingState.micOpenDelayMs = newValue }
+    }
+
+    /// See `RecordingState.micWarm` (#263.9).
+    var micWarm: Bool? {
+        get { recordingState.micWarm }
+        set { recordingState.micWarm = newValue }
+    }
+
+    /// See `RecordingState.promptToCaptureMs` (#263.9).
+    var promptToCaptureMs: Int? {
+        get { recordingState.promptToCaptureMs }
+        set { recordingState.promptToCaptureMs = newValue }
     }
 
     /// See `RecordingState.rejectedTranscripts` (#204.2).
@@ -150,11 +200,6 @@ final class RecordingCoordinator: ObservableObject {
         set { confirmationState.countdownHold = newValue }
     }
 
-    /// See `ConfirmationState.spokenReplacement` (#185 5.1).
-    var spokenReplacement: SpokenReplacement? {
-        get { confirmationState.spokenReplacement }
-        set { confirmationState.spokenReplacement = newValue }
-    }
 
     /// See `ConfirmationState.readBackText` (car test 2026-10-30).
     var readBackText: String? {
@@ -206,15 +251,16 @@ final class RecordingCoordinator: ObservableObject {
     /// re-record is playing (see RecordingCoordinator+EmptyAnswer).
     var isSpeakingRetryPrompt = false
 
-    /// #185 5.1: the listener's audio is being kept while the answer sheet is
-    /// up, so a new spoken answer can be transcribed without saying it twice
-    /// (see RecordingCoordinator+SpokenAnswer).
-    var isSheetCaptureActive = false
-
     /// This recording runs on the plain `AVAudioRecorder` because the shared
     /// mic engine could not come up (recognizer setup failed). No voice
     /// processing, no VAD — the dead-air cap ends it — but the mic button works.
     var usesLegacyRecorder = false
+
+    /// #263.9 (+PromptMic): the engine held under the prompt that runs into
+    /// the answer, until the recording opens its sink or the hold is released;
+    /// and when that prompt ended, on the injected clock.
+    var promptMicHold: PromptMicWarmth?
+    var promptEndedAt: AnyClock<Duration>.Instant?
 
     /// #185 track A: why the 5 s no-speech window did NOT end this recording
     /// (the detector could not vouch for the silence), or `nil`. Telemetry
@@ -247,8 +293,7 @@ final class RecordingCoordinator: ObservableObject {
     /// #185 5.2: bring the command window up and report whether the listener
     /// is live — the auto-confirm countdown waits for it.
     let armCommandWindow: @MainActor () async -> Bool
-    let abortSkipUndoWindow: @MainActor () -> Void
-    let startAutoConfirmIfEnabled: @MainActor () -> Void
+    let startAutoConfirmIfEnabled: @MainActor (_ window: Duration) -> Void
     let cancelAutoConfirm: @MainActor () -> Void
     /// #171 Track D: drop the quiz-level pause. Leaving the sheet by ANY
     /// route resumes — confirming, re-recording and cancelling all move the
@@ -259,6 +304,9 @@ final class RecordingCoordinator: ObservableObject {
     /// mic under a pause (see RecordingCoordinator+EmptyAnswer).
     let isPaused: @MainActor () -> Bool
     let cancelThinkingTime: @MainActor () -> Void
+    /// #243.4: arm a fresh think window on the open question (the façade's
+    /// `startRecordingOrTimer`), after an answer window heard nothing.
+    let startThinkingTime: @MainActor () -> Void
     /// Test seam (#173): the two window lengths this coordinator arms —
     /// `speechStartWindow` is the visible "time to start speaking",
     /// `deadAirCap` is the hidden cap under it. Production never assigns them;
@@ -281,6 +329,9 @@ final class RecordingCoordinator: ObservableObject {
     /// start speaking" countdown (the hidden dead-air cap keeps running).
     let onSpeechStarted: @MainActor () -> Void
     let stopSilenceDetectionListening: @MainActor () -> Void
+    /// #263.9: close the command window but leave the engine up (a prompt
+    /// that runs straight into the answer).
+    let closeCommandWindowKeepingEngine: @MainActor () -> Void
     /// #184 track D: the answer read-back is app TTS — while it plays the
     /// command window must stay closed (`isPlayingAnyTTS`) and mute must win.
     let isMuted: @MainActor () -> Bool
@@ -295,6 +346,24 @@ final class RecordingCoordinator: ObservableObject {
     /// #197: a saved car recording got its decision — kick the uploader.
     /// Must return at once; the upload runs on its own task.
     let answerRecordingDecided: @MainActor () -> Void
+    /// Free tier split (2026-11-21): this month's voice answers are used up,
+    /// so no recording opens; the player types or taps.
+    let isVoiceAllowanceSpent: @MainActor () -> Bool
+    /// A voice answer was refused (429 `voice_limit_reached`, or the mic was
+    /// asked for with the allowance spent): the once-a-month notice.
+    let voiceAllowanceSpent: @MainActor (VoiceLimitError?) -> Void
+    /// Silent mode (founder 2026-11-22): the mic never opens.
+    let isSilentMode: @MainActor () -> Bool
+    /// #243.4: the no-answer offer to play now — long the first times a player
+    /// hears it, short after — counted as heard by this call.
+    let takeNoAnswerOffer: @MainActor () -> PhasePrompt
+    /// #253.1: the quick game is on; its answer window is a hard deadline.
+    let isQuickGame: @MainActor () -> Bool
+    /// #251: the confirmation tip, when this read-back is due one; returns
+    /// once it has played (at once when not).
+    let playConfirmTip: @MainActor () async -> Void
+    /// #253.1: the question's time ran out: skipped and counted wrong.
+    let quickTimeOut: @MainActor () async -> Void
 
     init(
         audioService: AudioServiceProtocol,
@@ -322,23 +391,31 @@ final class RecordingCoordinator: ObservableObject {
         emitEarcon: @escaping @MainActor (Earcon) -> Void,
         refreshCommandWindow: @escaping @MainActor () -> Void,
         armCommandWindow: @escaping @MainActor () async -> Bool,
-        abortSkipUndoWindow: @escaping @MainActor () -> Void,
-        startAutoConfirmIfEnabled: @escaping @MainActor () -> Void,
+        startAutoConfirmIfEnabled: @escaping @MainActor (_ window: Duration) -> Void,
         cancelAutoConfirm: @escaping @MainActor () -> Void,
         clearPause: @escaping @MainActor () -> Void,
         isPaused: @escaping @MainActor () -> Bool,
         cancelThinkingTime: @escaping @MainActor () -> Void,
+        startThinkingTime: @escaping @MainActor () -> Void,
         startAutoStopRecordingTimer: @escaping @MainActor (TimeInterval, TimeInterval) -> Void,
         armRecordingDeadAirCap: @escaping @MainActor (TimeInterval) -> Void,
         cancelAutoStopRecordingTimer: @escaping @MainActor () -> Void,
         onSpeechStarted: @escaping @MainActor () -> Void,
         stopSilenceDetectionListening: @escaping @MainActor () -> Void,
+        closeCommandWindowKeepingEngine: @escaping @MainActor () -> Void = {},
         isMuted: @escaping @MainActor () -> Bool = { false },
         setPlayingAnswerReadBack: @escaping @MainActor (Bool) -> Void = { _ in },
         isPlayingQuestionTTS: @escaping @MainActor () -> Bool = { false },
         stopQuestionReadOut: @escaping @MainActor () async -> Void = {},
         trackAnalytics: @escaping @MainActor (AnalyticsEvent) -> Void = { _ in },
-        answerRecordingDecided: @escaping @MainActor () -> Void = {}
+        answerRecordingDecided: @escaping @MainActor () -> Void = {},
+        isVoiceAllowanceSpent: @escaping @MainActor () -> Bool = { false },
+        voiceAllowanceSpent: @escaping @MainActor (VoiceLimitError?) -> Void = { _ in },
+        isSilentMode: @escaping @MainActor () -> Bool = { false },
+        takeNoAnswerOffer: @escaping @MainActor () -> PhasePrompt = { .noAnswerOffer },
+        isQuickGame: @escaping @MainActor () -> Bool = { false },
+        playConfirmTip: @escaping @MainActor () async -> Void = {},
+        quickTimeOut: @escaping @MainActor () async -> Void = {}
     ) {
         self.audioService = audioService
         self.networkService = networkService
@@ -365,23 +442,31 @@ final class RecordingCoordinator: ObservableObject {
         self.emitEarcon = emitEarcon
         self.refreshCommandWindow = refreshCommandWindow
         self.armCommandWindow = armCommandWindow
-        self.abortSkipUndoWindow = abortSkipUndoWindow
         self.startAutoConfirmIfEnabled = startAutoConfirmIfEnabled
         self.cancelAutoConfirm = cancelAutoConfirm
         self.clearPause = clearPause
         self.isPaused = isPaused
         self.cancelThinkingTime = cancelThinkingTime
+        self.startThinkingTime = startThinkingTime
         self.startAutoStopRecordingTimer = startAutoStopRecordingTimer
         self.armRecordingDeadAirCap = armRecordingDeadAirCap
         self.cancelAutoStopRecordingTimer = cancelAutoStopRecordingTimer
         self.onSpeechStarted = onSpeechStarted
         self.stopSilenceDetectionListening = stopSilenceDetectionListening
+        self.closeCommandWindowKeepingEngine = closeCommandWindowKeepingEngine
         self.isMuted = isMuted
         self.setPlayingAnswerReadBack = setPlayingAnswerReadBack
         self.isPlayingQuestionTTS = isPlayingQuestionTTS
         self.stopQuestionReadOut = stopQuestionReadOut
         self.trackAnalytics = trackAnalytics
         self.answerRecordingDecided = answerRecordingDecided
+        self.isVoiceAllowanceSpent = isVoiceAllowanceSpent
+        self.voiceAllowanceSpent = voiceAllowanceSpent
+        self.isSilentMode = isSilentMode
+        self.takeNoAnswerOffer = takeNoAnswerOffer
+        self.isQuickGame = isQuickGame
+        self.playConfirmTip = playConfirmTip
+        self.quickTimeOut = quickTimeOut
     }
 
     // MARK: - Façade fan-out wrappers (keep the moved call sites byte-identical)
@@ -415,7 +500,6 @@ final class RecordingCoordinator: ObservableObject {
         // window closed for the rest of the session. Idempotent.
         cancelAnswerReadBack()
         cancelRetryPrompt() // #185 — same latch hazard as the read-back
-        stopSheetCapture() // #185 5.1 — before the capture it shares is abandoned
         abandonAnswerCapture()
         inputLevel.reset() // #185 track F — the façade's cancelAll ended its feed
         recordingState.reset()
@@ -429,7 +513,6 @@ final class RecordingCoordinator: ObservableObject {
     /// `.showingResult` ("read aloud" / voice "repeat").
     func resetOnPhaseExit() {
         cancelAnswerReadBack() // #184 — see reset()
-        stopSheetCapture() // #185 5.1: the sheet it listened for is gone
         recordingState.resetCaptureState()
         confirmationState.reset()
     }

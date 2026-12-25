@@ -69,12 +69,11 @@ if sentry_dsn:
     )
 
 from quiz_shared.database.pgvector_client import PgvectorQuestionStore
-from quiz_shared.database.sync_pgvector_store import SyncPgvectorStore
 
 from .config import get_settings
 from .session.manager import SessionManager
 from .input.parser import InputParser
-from .retrieval.question_retriever import QuestionRetriever
+from .retrieval.question_retriever import QuestionRetriever, embed_query
 from .evaluation.evaluator import AnswerEvaluator
 from .rating.feedback import FeedbackService
 from .voice.transcriber import VoiceTranscriber
@@ -82,11 +81,19 @@ from .tts.service import TTSService
 from .translation import TranslationService
 from .usage.caps import UsageCaps
 from .usage.elevenlabs_budget import ElevenLabsBudget
-from .usage.tracker import UsageTracker
+from .usage.tracker import (
+    FREE_MONTHLY_LIMIT,
+    SUBSCRIBER_MONTHLY_LIMIT,
+    UsageTracker,
+)
 from .api import rest, admin
+from .api.routes import share_card as share_card_routes
+from .api.routes import shared_quiz as shared_quiz_routes
 from .api.routes import webhooks
+from .asked_history import AskedHistory
 from .quiz.flow import QuizFlowService
 from .analytics.recorder import AnalyticsRecorder, AppVersionMiddleware, drain_pending
+from .daily_challenge.crew import DailyCrewService
 from .daily_challenge.service import DailyChallengeService
 from .monitoring.ops_watch import LatencyMiddleware
 
@@ -174,8 +181,10 @@ async def lifespan(app: FastAPI):
     )
     # #151: the serve path awaits the async store directly — one bridged,
     # blocking call per retrieval capped the whole process at ~one lookup at a
-    # time. The sync facade stays for the admin/write callers that need it.
-    question_store = SyncPgvectorStore(async_pgvector)
+    # time. The admin routes await it too: the sync facade ran their calls on
+    # another event loop, and the shared async engine's pooled connections
+    # belong to the main loop ("Future attached to a different loop").
+    question_store = async_pgvector
     logger.info("Question store: PgvectorQuestionStore (canonical, read + write)")
 
     # Initialize services
@@ -197,7 +206,11 @@ async def lifespan(app: FastAPI):
             leases=LeaseStore(shared_sm),
         )
         input_parser = InputParser()
-        question_retriever = QuestionRetriever(question_store=async_pgvector)
+        # #235: the serve path bounds its query embedding (slow API → an
+        # unranked pick); admin writes on `async_pgvector` keep the long default.
+        question_retriever = QuestionRetriever(
+            question_store=async_pgvector.with_embedder(embed_query)
+        )
         answer_evaluator = AnswerEvaluator()
         # Ratings persist in SQL only (#41 D1) — no question-store writes.
         feedback_service = FeedbackService(
@@ -225,6 +238,7 @@ async def lifespan(app: FastAPI):
 
             auth_sessionmaker = get_sessionmaker()
             usage_tracker = UsageTracker(auth_sessionmaker)
+            asked_history = AskedHistory(auth_sessionmaker)
             # App Attest challenges need only the DB (no JWT secret), so the
             # endpoint is live wherever usage persistence is. The verification
             # gate that *uses* these challenges is flag-controlled (#60.12).
@@ -252,9 +266,10 @@ async def lifespan(app: FastAPI):
                     "anon-bootstrap will fail safe (503) until the app id is set."
                 )
             logger.info(
-                "Services initialized (limits: free %d, Plus %d questions/month, persistent)",
-                usage_tracker.monthly_limit,
-                usage_tracker.subscriber_monthly_limit,
+                "Services initialized (limits: free %d, Plus %d questions/month "
+                "unless an app switch overrides them, persistent)",
+                FREE_MONTHLY_LIMIT,
+                SUBSCRIBER_MONTHLY_LIMIT,
             )
             # Auth token services (#60.4). Need the JWT secret too; without it the
             # /auth/* endpoints stay disabled (503) rather than minting tokens an
@@ -299,6 +314,7 @@ async def lifespan(app: FastAPI):
                 )
         else:
             usage_tracker = None
+            asked_history = None
             logger.warning(
                 "DATABASE_URL not set — usage limits disabled (no daily_usage "
                 "persistence). Production must set DATABASE_URL (#60)."
@@ -346,11 +362,21 @@ async def lifespan(app: FastAPI):
     app.state.translation_service = translation_service
     app.state.question_store = question_store
     app.state.usage_tracker = usage_tracker
+    app.state.asked_history = asked_history
     # #207.13: per-user daily cost caps; disabled without a database.
     app.state.usage_caps = UsageCaps(auth_sessionmaker)
     # #207.13: service-wide ElevenLabs daily budget -> OpenAI voice.
     elevenlabs_budget = ElevenLabsBudget(auth_sessionmaker)
     tts_service.primary_budget = elevenlabs_budget
+    voice_transcriber.scribe_budget = elevenlabs_budget
+    # Beta shadow comparison of OpenAI and Scribe (2026-12-10); the worker
+    # runs on every machine but idles unless env + app switch are on.
+    from .voice.stt_shadow import SttShadow
+
+    stt_shadow = SttShadow(auth_sessionmaker, elevenlabs_budget)
+    app.state.stt_shadow = stt_shadow
+    if auth_sessionmaker is not None:
+        stt_shadow.start()
     # #207.20: one synthesis per audio across machines (lease + shared R2).
     tts_service.leases = LeaseStore(shared_sm)
     app.state.elevenlabs_budget = elevenlabs_budget
@@ -372,6 +398,24 @@ async def lifespan(app: FastAPI):
         else None
     )
     app.state.daily_challenge = daily_challenge
+    # #239: the daily crew (who you swapped a daily link with, this week).
+    app.state.daily_crew = (
+        DailyCrewService(auth_sessionmaker) if auth_sessionmaker is not None else None
+    )
+    # #232: share a quiz by link (needs the database for shares and results).
+    shared_quiz = None
+    if auth_sessionmaker is not None:
+        from .shared_quiz.service import SharedQuizService
+        from .shared_quiz.store import SharedQuizStore
+
+        shared_quiz = SharedQuizService(
+            SharedQuizStore(auth_sessionmaker),
+            session_manager,
+            question_retriever,
+            daily_challenge,
+            analytics,
+        )
+    app.state.shared_quiz = shared_quiz
     # #212: same-room multiplayer rooms; tickets are signed with the auth
     # secret, so rooms exist only where sign-in does.
     rooms = None
@@ -385,6 +429,8 @@ async def lifespan(app: FastAPI):
             PostgresRoomStore(shared_sm),
             NetTickets(settings.auth_jwt_secret),
             analytics,
+            pack_status=question_retriever.pack_status,
+            pack_questions=question_retriever.pack_question_ids,
         )
     app.state.rooms = rooms
     app.state.quiz_flow = quiz_flow = QuizFlowService(
@@ -397,6 +443,8 @@ async def lifespan(app: FastAPI):
         translation_service=translation_service,
         analytics=analytics,
         daily_challenge=daily_challenge,
+        shared_quiz=shared_quiz,
+        asked_history=asked_history,
     )
     if rooms is not None:
         from .rooms.play import RoomPlay
@@ -467,6 +515,7 @@ async def lifespan(app: FastAPI):
     # Shutdown
     logger.info("Shutting down Quiz Agent API...")
     await session_manager.stop_cleanup()
+    await stt_shadow.stop()
     leader_task.cancel()
     await monitor_leader.resign()
     await drain_pending()
@@ -522,12 +571,18 @@ app.add_middleware(
     allow_headers=["Content-Type", "X-Admin-Key", "Authorization"],
 )
 
+# #232.3: the website's play page reads the public shared-quiz preview.
+app.middleware("http")(shared_quiz_routes.website_cors)
+
 # Include API routes
 app.include_router(rest.router)
 app.include_router(admin.router)
 # RevenueCat webhook — mounted at the app root (no /api/v1) to match the URL
 # registered in the RevenueCat dashboard: https://<host>/webhooks/revenuecat.
 app.include_router(webhooks.router)
+# #249.6: the shared daily link's page + score card, at the root (no /api/v1):
+# trubbo.app is static, so the preview tags come from here.
+app.include_router(share_card_routes.router)
 
 
 @app.get("/api/v1/admin/health")

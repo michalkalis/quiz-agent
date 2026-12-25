@@ -128,6 +128,54 @@ async def test_together_opened_is_accepted_and_carries_nothing():
     assert cleaned == {}
 
 
+async def test_app_and_server_agree_on_the_client_event_list():
+    # The app keeps its own copy of this allowlist and tests against it. When
+    # the two drift, the server silently drops what the app sends and the
+    # numbers just never show up (#233: every topic-check event was lost).
+    import re
+    from pathlib import Path
+
+    swift = (
+        Path(__file__).resolve().parents[3]
+        / "apps/ios-app/Hangs/HangsTests/AnalyticsEventsTests.swift"
+    )
+    if not swift.exists():
+        pytest.skip("iOS sources not in this checkout")
+    table = swift.read_text().split("backendClientEvents", 1)[1].split("\n]\n", 1)[0]
+    app_copy = {
+        name: frozenset(re.findall(r'"([a-z_]+)"', keys))
+        for name, keys in re.findall(
+            r'^    "([a-z_]+)": \[(.*?)\],?$', table, re.M | re.S
+        )
+    }
+    assert app_copy, "could not read the app's copy of the list"
+    for name, keys in app_copy.items():
+        assert name in CLIENT_EVENTS, f"the app sends {name}, the server drops it"
+        assert keys <= CLIENT_EVENTS[name], (
+            f"{name}: the server drops {keys - CLIENT_EVENTS[name]}"
+        )
+
+
+async def test_family_mode_events_carry_the_content_setting_and_nothing_personal():
+    # #236: the mode's events tell how families use it (which band, which
+    # topic). The band is a content setting; nothing about the child or the
+    # player may ride along, and an unlisted event would be dropped silently.
+    for name in (
+        "family_mode_changed",
+        "family_band_selected",
+        "family_topic_selected",
+        "family_topic_empty",
+        "extra_category_quiz_started",
+        "family_round_end_action",
+    ):
+        assert name in CLIENT_EVENTS
+    cleaned = clean_properties(
+        CLIENT_EVENTS["family_band_selected"],
+        {"band": "kids_7_9", "first_time": True, "child_name": "Ema", "age": 8},
+    )
+    assert cleaned == {"band": "kids_7_9", "first_time": True}
+
+
 async def test_recap_events_keep_only_progress_and_kind():
     # #213.5: tells whether players watch their recap to the end and share
     # it; the recap's contents (cards, player type) must not leak into events.
@@ -176,6 +224,71 @@ async def test_home_category_events_keep_only_the_step_and_the_entry_point():
     assert opened == {"source": "deck_button"}
 
 
+async def test_result_question_opened_keeps_only_kind_and_verdict():
+    # TF build 90 (C1): the result no longer prints the question; this counts
+    # how often players still open it, per question type and verdict, and
+    # nothing about the question or the player rides along.
+    opened = clean_properties(
+        CLIENT_EVENTS["result_question_opened"],
+        {"kind": "mcq", "verdict": "incorrect", "question_id": "q1", "answer": "x"},
+    )
+    assert opened == {"kind": "mcq", "verdict": "incorrect"}
+
+
+async def test_home_settings_events_keep_only_the_round_length():
+    # TestFlight build 90 feedback (Home A1): how often Home's own gear and
+    # round-length row get used; the count is the only property that rides.
+    opened = clean_properties(CLIENT_EVENTS["home_settings_opened"], {"name": "x"})
+    assert opened == {}
+    changed = clean_properties(
+        CLIENT_EVENTS["home_round_length_changed"], {"questions": 8, "name": "x"}
+    )
+    assert changed == {"questions": 8}
+
+
+async def test_start_setup_events_keep_only_the_picks():
+    # #253: how often the start setup comes up and why, and what players pick
+    # in it (the founder's question: which ways of playing people choose);
+    # nothing about the player rides along.
+    shown = clean_properties(
+        CLIENT_EVENTS["start_setup_shown"], {"trigger": "away", "name": "x"}
+    )
+    assert shown == {"trigger": "away"}
+    completed = clean_properties(
+        CLIENT_EVENTS["start_setup_completed"],
+        {"who": "this_phone", "pace": "fast", "sound": "quiet", "name": "x"},
+    )
+    assert completed == {"who": "this_phone", "pace": "fast", "sound": "quiet"}
+    opened = clean_properties(CLIENT_EVENTS["home_play_settings_opened"], {"name": "x"})
+    assert opened == {}
+    # 2026-12-02: skips, back-off and the lazy microphone ask.
+    assert clean_properties(
+        CLIENT_EVENTS["start_setup_skipped"], {"step": "pace", "name": "x"}
+    ) == {"step": "pace"}
+    assert clean_properties(
+        CLIENT_EVENTS["start_setup_auto_show_changed"],
+        {"enabled": False, "source": "never_again", "name": "x"},
+    ) == {"enabled": False, "source": "never_again"}
+    assert clean_properties(
+        CLIENT_EVENTS["mic_permission_asked"],
+        {"source": "setup", "granted": True, "name": "x"},
+    ) == {"source": "setup", "granted": True}
+
+
+async def test_home_voice_explanation_keeps_only_the_outcome():
+    # #257.4: how often the explanation before the permissions is read through
+    # or left with "Not now"; nothing about the player rides along.
+    assert clean_properties(
+        CLIENT_EVENTS["home_voice_explanation"], {"outcome": "not_now", "name": "x"}
+    ) == {"outcome": "not_now"}
+
+
+async def test_home_voice_start_carries_nothing():
+    # #257.5: only the count of quizzes started by the spoken word matters;
+    # nothing about the player rides along.
+    assert clean_properties(CLIENT_EVENTS["home_voice_start"], {"name": "x"}) == {}
+
+
 async def test_quick_game_events_keep_only_the_mode():
     # #224.8: compares skipping and finishing in the quick quiz with the
     # normal flow, and whether the switch gets used; nothing else rides along.
@@ -191,6 +304,114 @@ async def test_quick_game_events_keep_only_the_mode():
         CLIENT_EVENTS["quiz_context"], {"quick_game": True, "city": "Bratislava"}
     )
     assert ctx == {"quick_game": True}
+
+
+async def test_answer_retry_events_keep_the_miss_and_what_followed():
+    # #263.7 — beta feedback 2026-12-14: whether the quick game's one re-ask
+    # saves answers the app did not capture; a dropped key would leave the
+    # founder's decision unmeasurable. Nothing about the answer rides along.
+    retry = clean_properties(
+        CLIENT_EVENTS["answer_retry"],
+        {
+            "quick": True,
+            "code": "silence",
+            "heard_speech": False,
+            "outcome": "retry",
+            "transcript": "x",
+        },
+    )
+    assert retry == {
+        "quick": True,
+        "code": "silence",
+        "heard_speech": False,
+        "outcome": "retry",
+    }
+    timed_out = clean_properties(
+        CLIENT_EVENTS["quick_answer_timed_out"],
+        {"mode": "voice", "kind": "open", "draft_sent": False, "retried": True},
+    )
+    assert timed_out["retried"] is True
+
+
+async def test_silent_mode_events_keep_only_the_mode():
+    # 2026-11-22: how many players turn sound off, and how many quizzes run
+    # silent; a dropped key would leave both unanswerable.
+    changed = clean_properties(
+        CLIENT_EVENTS["silent_mode_changed"], {"enabled": True, "name": "x"}
+    )
+    assert changed == {"enabled": True}
+    ctx = clean_properties(
+        CLIENT_EVENTS["quiz_context"], {"silent_mode": True, "city": "Bratislava"}
+    )
+    assert ctx == {"silent_mode": True}
+
+
+async def test_voice_commands_turned_on_keeps_only_where_and_the_answer():
+    # #237: how many players turn commands on, from the onboarding or the quiz
+    # listen bar, and how many then refuse speech recognition; nothing about
+    # the device or the quiz rides along.
+    cleaned = clean_properties(
+        CLIENT_EVENTS["voice_commands_turned_on"],
+        {"source": "listen_bar", "result": "denied", "language": "sk"},
+    )
+    assert cleaned == {"source": "listen_bar", "result": "denied"}
+
+
+async def test_voice_command_window_keeps_counts_and_never_text():
+    # One report per listening window decides whether sk / cs / uk stay on the
+    # on-device recognizer: counts and one latency per language and engine.
+    # What was heard must never be stored, whatever key a build sends it under.
+    cleaned = clean_properties(
+        CLIENT_EVENTS["voice_command_window"],
+        {
+            "engine": "dictation",
+            "language": "sk",
+            "screen": "question",
+            "transcripts": 0,
+            "matched": 0,
+            "unmatched": 0,
+            "late": 1,
+            "cut_off": 0,
+            "first_transcript_ms": None,
+            "transcript": "zopakuj otázku",
+            "heard": "zopakuj",
+        },
+    )
+    assert cleaned == {
+        "engine": "dictation",
+        "language": "sk",
+        "screen": "question",
+        "transcripts": 0,
+        "matched": 0,
+        "unmatched": 0,
+        "late": 1,
+        "cut_off": 0,
+    }
+
+
+async def test_voice_command_keeps_language_path_and_latency_never_text():
+    # Founder 2026-11-22: fired commands per command and language, next to the
+    # windows per language, answer "are sk and cs recognised worse than en?";
+    # speech_end_ms is how long a command took after the word. What was heard
+    # must never be stored.
+    cleaned = clean_properties(
+        CLIENT_EVENTS["voice_command"],
+        {
+            "command": "next",
+            "phase": "question",
+            "language": "cs",
+            "path": "final",
+            "speech_end_ms": 640,
+            "text": "další",
+        },
+    )
+    assert cleaned == {
+        "command": "next",
+        "phase": "question",
+        "language": "cs",
+        "path": "final",
+        "speech_end_ms": 640,
+    }
 
 
 async def test_sign_in_prompt_events_keep_only_kind_and_outcome():
@@ -426,6 +647,8 @@ async def test_last_answer_emits_graded_answer_and_completion():
         "questions_asked": 1,
         "score": 1.0,
         "is_pack": False,
+        "game_kind": "solo",
+        "build_channel": "app_store",
     }
 
 

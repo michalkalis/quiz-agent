@@ -8,16 +8,27 @@ Order of operations in :func:`import_questions`:
 
 1. #158 fail-closed guard — rows the verifier held / failed never enter.
 2. De-duplicate by id (first surviving row wins).
-3. Review status (#177): ``review_status="auto"`` decides per row via the
-   machine-approval predicate (``approved`` + ``reviewed_by=machine:gates-v1``
-   when every gate cleared, else ``pending_review``); an explicit status is
-   forced onto every row (the human promotion / quarantine path). Auto-approve
-   is allowed for en/sk/cs (``app.scoring.machine_approval``).
-4. Existing ids are skipped; the rest are embedded (question + question/answer
-   vectors, #170 D2/D10) and inserted idempotently on the primary key.
+3. Review status: every row starts ``pending_review``. #238 F6 (question QA
+   gates) made ``approved`` reachable on one path only: a row that clears the
+   #177 machine predicate (``app.scoring.machine_approval``; en/sk/cs/uk) is a
+   *candidate*, and only a candidate that then passes gates-v2
+   (``app.corpus.qa_gates``: source quality, sk/cs language gate,
+   whole-question fact-check within the monthly budget) becomes ``approved``
+   with ``reviewed_by=GATE_VERSION`` and its own ``reviewed_at``.
+   ``review_status="approved"`` is a human approval *request*, not a stamp:
+   it skips only the pipeline-evidence part of the predicate (hand-curated
+   rows have none), records the request in ``extra["approval_request"]`` and
+   goes through the same gates. Any other explicit status (quarantine) is
+   forced onto every row. A uk row needs a passing naturalness verdict, which
+   the importer writes only on ``execute``, so uk rows are decided again
+   after labelling.
+4. Existing ids are skipped; on ``execute`` gates-v2 runs on the new
+   candidates, then rows are embedded (question + question/answer vectors,
+   #170 D2/D10) and inserted idempotently on the primary key.
 
-``execute=False`` stops after step 3 plus the id lookup: nothing is embedded or
-written (the OpenAI key is not needed).
+``execute=False`` stops after step 3 plus the id lookup: no gate, embedding or
+write runs (no key is needed), so a dry run shows candidates as
+``gates_v2=runs_on_execute`` and approves nothing.
 """
 
 from __future__ import annotations
@@ -32,13 +43,15 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from openai import OpenAI
-from quiz_shared.models.question import Question
+from quiz_shared.models.question import GenerationProvenance, Question
 from quiz_shared.utils.qa_text import qa_text
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
 
-from app import feature_flags
+from app import feature_flags, uk_policy
+from app.corpus.factcheck_budget import FactCheckBudget
+from app.corpus.qa_gates import QaGates
 from app.db import (
     PIPELINE_OWNED_COLUMNS,
     QuestionRow,
@@ -59,6 +72,7 @@ from app.scoring.machine_approval import (
     GATE_VERSION,
     machine_approval_block_reason,
     tf_imbalance_excess_ids,
+    uk_texts,
 )
 
 logger = logging.getLogger("import_questions_json")
@@ -69,6 +83,11 @@ EMBEDDING_DIM = 1536
 # `review_status="auto"` (the default, #177): decide per row via the machine
 # approval predicate instead of stamping one status on the whole batch.
 AUTO_REVIEW_STATUS = "auto"
+# `review_status="approved"` (#238 F6): a human approval request, gated like auto.
+APPROVAL_REQUEST_STATUS = "approved"
+_GATED_STATUSES = (AUTO_REVIEW_STATUS, APPROVAL_REQUEST_STATUS)
+# Block reason of a candidate whose gates-v2 run is still ahead (dry run).
+GATES_NOT_RUN = "gates_v2=runs_on_execute"
 
 
 class EmbeddingKeyMissing(RuntimeError):
@@ -106,6 +125,17 @@ class ImportResult:
     pending_reasons: dict[str, str] = field(default_factory=dict)
     # Final status per surviving (unique) question id.
     statuses: dict[str, str] = field(default_factory=dict)
+    # #238 F6: candidates gates-v2 ran on, the fact-check spend of this run
+    # (cents) and how many candidates the monthly budget left unchecked.
+    gates_checked: int = 0
+    factcheck_cost_cents: float = 0.0
+    budget_reached: int = 0
+    # Subscription fact-check (founder 2026-12-09): paid spot checks
+    # run / agreed / disagreed / skipped (`QaGates.spot_checks`).
+    spot_checks: dict[str, int] = field(default_factory=dict)
+    # Explanation repair (founder 2026-12-20): explanation-only fact-check
+    # fails tried / repaired and approved (`QaGates.repairs`).
+    explanation_repairs: dict[str, int] = field(default_factory=dict)
 
 
 def _verification_block_reason(q: Question) -> str | None:
@@ -121,30 +151,39 @@ def _verification_block_reason(q: Question) -> str | None:
         return "held_for_review"
     if extra.get("verified") is False:
         return "verified=False"
+    if q.language == uk_policy.UK:
+        # #231: the reject tier (the war since 2014, current politics) never
+        # enters, not even for review; the hold tier is machine_approval's.
+        reason = uk_policy.topic_reject_reason(uk_texts(q))
+        if reason is not None:
+            return f"uk_policy={reason}"
     return None
 
 
-def _apply_auto_review_status(
-    questions: list[Question], per_question: dict[str, str] | None = None
+def _mark_candidates(
+    questions: list[Question],
+    per_question: dict[str, str] | None = None,
+    tf_excess: set[str] | None = None,
+    human_request: bool = False,
 ) -> dict[str, int]:
-    """Stamp ``approved`` / ``pending_review`` per row (#177); return reasons.
+    """Set every row ``pending_review`` with its block reason; return reasons.
 
-    ``approved`` here means "every machine gate cleared with zero findings",
-    marked ``reviewed_by=machine:gates-v1`` so it stays distinguishable from a
-    human verdict (`reviewed_by LIKE 'machine:%'`). The returned dict maps
-    block reason → row count, so a dry run shows WHY rows stayed pending
-    instead of only how many. ``per_question`` (optional) collects id → reason.
+    Never approves (#238 F6): a row that clears the #177 predicate gets the
+    reason ``GATES_NOT_RUN`` and only gates-v2 (``_run_gates``) can approve it.
+    The returned dict maps block reason → row count, so a dry run shows WHY
+    rows stayed pending. ``per_question`` (optional) collects id → reason.
+    ``tf_excess`` defaults to the T/F balance of ``questions`` themselves.
     """
-    tf_excess = tf_imbalance_excess_ids(questions)
-    now = datetime.now(UTC)
+    if tf_excess is None:
+        tf_excess = tf_imbalance_excess_ids(questions)
     reasons: dict[str, int] = {}
     for q in questions:
-        reason = machine_approval_block_reason(q, tf_excess)
-        if reason is None:
-            q.review_status = "approved"
-            q.reviewed_by = GATE_VERSION
-            q.reviewed_at = now
-            continue
+        reason = (
+            machine_approval_block_reason(
+                q, tf_excess, require_pipeline_evidence=not human_request
+            )
+            or GATES_NOT_RUN
+        )
         q.review_status = "pending_review"
         reasons[reason] = reasons.get(reason, 0) + 1
         if per_question is not None:
@@ -152,14 +191,30 @@ def _apply_auto_review_status(
     return reasons
 
 
+def _record_approval_request(q: Question) -> None:
+    """#238 F6: a forced `approved` (e.g. the founder's fun rating) is kept as
+    a request beside the row; it never sets `approved` by itself, and the
+    row's `reviewed_by` only ever names the gate that approved it."""
+    provenance = q.generation_metadata or GenerationProvenance()
+    extra = dict(provenance.extra)
+    extra["approval_request"] = {
+        "requested_by": q.reviewed_by,
+        "requested_at": (q.reviewed_at or datetime.now(UTC)).isoformat(),
+        "via": "review_status=approved",
+    }
+    q.generation_metadata = provenance.model_copy(update={"extra": extra})
+    q.reviewed_by = None
+    q.reviewed_at = None
+
+
 def parse_questions(raw_rows: Iterable[dict], review_status: str) -> list[Question]:
     """Validate raw dicts into ``Question`` objects (no guard, no dedup).
 
-    The payload carries the requested status exactly as the CLI always did
-    (``pending_review`` for auto mode, the forced status otherwise), plus the
-    embedding model/dim defaults the INSERT needs.
+    The payload carries ``pending_review`` for the gated modes (auto and the
+    approval request; only gates-v2 approves), the forced status otherwise,
+    plus the embedding model/dim defaults the INSERT needs.
     """
-    row_status = "pending_review" if review_status == AUTO_REVIEW_STATUS else review_status
+    row_status = "pending_review" if review_status in _GATED_STATUSES else review_status
     questions: list[Question] = []
     for raw in raw_rows:
         payload = {**raw, "review_status": row_status}
@@ -184,13 +239,14 @@ def prepare_questions(
     review_status: str = AUTO_REVIEW_STATUS,
     stats: dict | None = None,
 ) -> list[Question]:
-    """Guard (#158), de-duplicate by id, stamp the review status.
+    """Guard (#158), de-duplicate by id, mark the review status.
 
     The #158 guard runs FIRST either way — a held/failed row never enters the
-    corpus, so it never reaches the approval predicate. An explicit status is
-    forced onto every surviving row. ``stats`` (optional) receives
-    ``skipped`` (id → guard reason), ``block_reasons`` and ``pending_reasons``
-    (auto mode only).
+    corpus, so it never reaches the approval predicate. Auto and approval
+    request leave every row ``pending_review`` (candidates included; gates-v2
+    decides on execute); another explicit status is forced onto every
+    surviving row. ``stats`` (optional) receives ``skipped`` (id → guard
+    reason), ``block_reasons`` and ``pending_reasons`` (gated modes only).
     """
     by_id: dict[str, Question] = {}
     skipped: dict[str, str] = {}
@@ -210,9 +266,15 @@ def prepare_questions(
     prepared = list(by_id.values())
     if stats is not None:
         stats["skipped"] = skipped
-    if review_status == AUTO_REVIEW_STATUS:
+    if review_status in _GATED_STATUSES:
+        human_request = review_status == APPROVAL_REQUEST_STATUS
+        if human_request:
+            for q in prepared:
+                _record_approval_request(q)
         pending_reasons: dict[str, str] = {}
-        block_reasons = _apply_auto_review_status(prepared, pending_reasons)
+        block_reasons = _mark_candidates(
+            prepared, pending_reasons, human_request=human_request
+        )
         if stats is not None:
             stats["block_reasons"] = block_reasons
             stats["pending_reasons"] = pending_reasons
@@ -222,9 +284,13 @@ def prepare_questions(
     return prepared
 
 
+# asyncpg's limit on bind parameters in one query.
+_MAX_QUERY_PARAMS = 32767
+
+
 def _batched(items: Sequence, size: int) -> Iterable[Sequence]:
     for i in range(0, len(items), size):
-        yield items[i:i + size]
+        yield items[i : i + size]
 
 
 def _embed_batch(client: OpenAI, texts: list[str]) -> list[list[float]]:
@@ -268,9 +334,11 @@ def _embed_questions(needs_embedding: list[Question], batch_size: int) -> None:
         vectors = _embed_batch(
             client,
             [q.question for q in batch]
-            + [qa_text(q.question, q.correct_answer, q.possible_answers) for q in batch],
+            + [
+                qa_text(q.question, q.correct_answer, q.possible_answers) for q in batch
+            ],
         )
-        q_vectors, qa_vectors = vectors[: len(batch)], vectors[len(batch):]
+        q_vectors, qa_vectors = vectors[: len(batch)], vectors[len(batch) :]
         for q, vec, qa_vec in zip(batch, q_vectors, qa_vectors):
             if q.embedding is None:
                 q.embedding = list(vec)
@@ -280,6 +348,72 @@ def _embed_questions(needs_embedding: list[Question], batch_size: int) -> None:
                 q.embedding_qa = list(qa_vec)
                 q.embedding_qa_model = EMBEDDING_MODEL
         logger.info("Embedded batch %d/%d (%d row(s))", i, batches, len(batch))
+
+
+def _set_reason(result: ImportResult, qid: str, reason: str | None) -> None:
+    """Move one row's block reason (``None`` = approved) and keep counts true."""
+    old = result.pending_reasons.pop(qid, None)
+    if old is not None:
+        result.block_reasons[old] -= 1
+        if not result.block_reasons[old]:
+            del result.block_reasons[old]
+    if reason is not None:
+        result.pending_reasons[qid] = reason
+        result.block_reasons[reason] = result.block_reasons.get(reason, 0) + 1
+
+
+def _redecide_uk_rows(
+    prepared: list[Question],
+    to_insert: list[Question],
+    result: ImportResult,
+    human_request: bool,
+) -> None:
+    """#231: decide new uk rows again now that they carry a naturalness
+    verdict (or still none, when the check is off or failed: they stay
+    pending). en/sk/cs rows are not touched."""
+    uk_rows = [q for q in to_insert if q.language == uk_policy.UK]
+    if not uk_rows:
+        return
+    reasons: dict[str, str] = {}
+    _mark_candidates(
+        uk_rows, reasons, tf_imbalance_excess_ids(prepared), human_request=human_request
+    )
+    for q in uk_rows:
+        _set_reason(result, q.id, reasons[q.id])
+
+
+async def _run_gates(
+    to_insert: list[Question],
+    result: ImportResult,
+    gates: QaGates | None,
+    async_engine: AsyncEngine,
+    gate_options: dict | None = None,
+) -> None:
+    """#238 F6: the importer's path to ``approved``. Gates-v2 runs on the new
+    candidates; a pass is approved and stamped with the time its own check
+    finished, anything else stays ``pending_review`` with the gate's reason."""
+    candidates = [
+        q for q in to_insert if result.pending_reasons.get(q.id) == GATES_NOT_RUN
+    ]
+    if candidates:
+        gates = gates or QaGates(FactCheckBudget(async_engine), **(gate_options or {}))
+        outcomes = await gates.check(candidates)
+        for q in candidates:
+            outcome = outcomes.get(q.id)
+            if outcome is not None and outcome.passed:
+                q.review_status = "approved"
+                q.reviewed_by = GATE_VERSION
+                q.reviewed_at = outcome.checked_at
+            reason = "gates_v2=no_outcome" if outcome is None else outcome.short_reason
+            _set_reason(result, q.id, reason)
+        result.gates_checked = len(candidates)
+        result.factcheck_cost_cents = gates.cost_cents
+        result.budget_reached = gates.budget_reached
+        result.spot_checks = dict(gates.spot_checks)
+        result.explanation_repairs = dict(gates.repairs)
+    result.statuses.update({q.id: q.review_status for q in to_insert})
+    result.approved = sum(1 for q in to_insert if q.review_status == "approved")
+    result.pending = len(to_insert) - result.approved
 
 
 async def import_questions(
@@ -292,6 +426,8 @@ async def import_questions(
     on_plan: Callable[[ImportResult], None] | None = None,
     local_scope_classifier: LocalScopeClassifier | None = None,
     naturalness_checker: NaturalnessChecker | None = None,
+    qa_gates: QaGates | None = None,
+    gate_options: dict | None = None,
 ) -> ImportResult:
     """Guard, stamp, embed and insert ``questions``; return what happened.
 
@@ -302,7 +438,9 @@ async def import_questions(
     fails. Raises :class:`EmbeddingKeyMissing` when rows need vectors and
     ``execute`` is on but ``OPENAI_API_KEY`` is unset (nothing is written).
     ``local_scope_classifier`` overrides the default #206 labeller (tests),
-    ``naturalness_checker`` the #211 sk/cs check (tests).
+    ``naturalness_checker`` the #211 sk/cs check (tests), ``qa_gates`` the
+    #238 gates-v2 runner (default: the real gates, spend counted in this
+    database, built with ``gate_options``, e.g. ``subscription_factcheck``).
     """
     stats: dict = {}
     prepared = prepare_questions(questions, review_status, stats)
@@ -348,6 +486,11 @@ async def import_questions(
 
         if not execute:
             return result
+        if needs_embedding and not os.getenv("OPENAI_API_KEY"):
+            # Fail before any paid gate call, not after it (checked again below).
+            raise EmbeddingKeyMissing(
+                f"OPENAI_API_KEY not set; cannot embed {len(needs_embedding)} row(s)."
+            )
 
         # #211: same single write point for the sk/cs naturalness label. It
         # runs before embedding because an auto-fixed row is embedded with its
@@ -362,10 +505,14 @@ async def import_questions(
                     apply_rewrite(q, "import") for q in to_insert
                 )
                 needs_embedding = [
-                    q for q in to_insert
+                    q
+                    for q in to_insert
                     if q.embedding is None or q.embedding_qa is None
                 ]
-
+        # #238 F6: everything that can fail without a paid gate call (embedding,
+        # local-scope label) runs first; the gates only add evidence in
+        # generation_metadata (the text that is embedded is the text that is
+        # stored), so the paid checks sit right before the insert.
         if needs_embedding:
             if not os.getenv("OPENAI_API_KEY"):
                 raise EmbeddingKeyMissing(
@@ -384,16 +531,34 @@ async def import_questions(
                 labeller = local_scope_classifier or LocalScopeClassifier()
                 result.local_scope_labelled = await labeller.label(unlabelled)
 
+        if review_status in _GATED_STATUSES:
+            _redecide_uk_rows(
+                prepared, to_insert, result, review_status == APPROVAL_REQUEST_STATUS
+            )
+            # The importer saves the rows after the gates, so it may let them
+            # repair an explanation; the re-gate scripts never pass this.
+            options = {
+                "repair_explanations": feature_flags.explanation_repair(),
+                **(gate_options or {}),
+            }
+            await _run_gates(to_insert, result, qa_gates, async_engine, options)
+
         rows = [_row_to_insert_dict(question_to_row(q)) for q in to_insert]
         if rows:
+            # One multi-row INSERT binds one parameter per column per row, and
+            # asyncpg caps a query at 32767 (#203: a 1470-row import failed).
+            # Chunk under that cap, all inside one transaction: still all or nothing.
+            # The compiled INSERT carries every table column (defaults included).
+            rows_per_insert = _MAX_QUERY_PARAMS // len(QuestionRow.__table__.columns)
             async with async_engine.begin() as conn:
-                stmt = (
-                    pg_insert(QuestionRow.__table__)
-                    .values(rows)
-                    .on_conflict_do_nothing(index_elements=["id"])
-                )
-                insert_result = await conn.execute(stmt)
-                result.inserted = insert_result.rowcount or 0
+                for chunk in _batched(rows, rows_per_insert):
+                    stmt = (
+                        pg_insert(QuestionRow.__table__)
+                        .values(list(chunk))
+                        .on_conflict_do_nothing(index_elements=["id"])
+                    )
+                    insert_result = await conn.execute(stmt)
+                    result.inserted += insert_result.rowcount or 0
         return result
     finally:
         if owned_engine:

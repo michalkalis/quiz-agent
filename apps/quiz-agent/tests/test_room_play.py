@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 from collections import Counter
 from datetime import datetime, timedelta, timezone
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 import pytest_asyncio
@@ -26,6 +27,7 @@ from app.api.routes import quiz as quiz_routes
 from app.api.routes import room_play as play_routes
 from app.api.routes import rooms as room_routes
 from app.auth.tokens import TokenService
+from app.quiz.errors import JudgeUnavailable
 from app.quiz.flow import QuizFlowService
 from app.rate_limit import limiter
 from app.rooms import rounds
@@ -33,7 +35,9 @@ from app.rooms.network import NetTickets
 from app.rooms.play import RoomPlay
 from app.rooms.service import RoomService
 from app.rooms.store import MemoryRoomStore
+from app.session import manager as session_manager
 from app.session.manager import SessionManager
+from app.usage.tracker import VoiceCheck
 
 pytestmark = pytest.mark.asyncio
 
@@ -84,10 +88,13 @@ class Judge:
 
     def __init__(self):
         self.calls: list[str] = []
+        self.down = False  # the provider is down or too slow (hot_path_llm)
 
     async def evaluate(self, user_answer, question, question_text=""):
         self.calls.append(user_answer)
         await asyncio.sleep(0)
+        if self.down:
+            raise JudgeUnavailable("evaluate")
         ok = normalize_text(user_answer) == normalize_text(str(question.correct_answer))
         return ("correct", 1.0) if ok else ("incorrect", 0.0)
 
@@ -102,6 +109,12 @@ class Usage:
 
     async def record_question(self, user_id):
         self.used[user_id] += 1
+
+    async def check_voice_answer(self, user_id, key, voice_only=False):
+        return VoiceCheck(True, 0, None, datetime.now(timezone.utc))
+
+    async def record_voice_answer(self, user_id, key, voice_only=False):
+        return True
 
     async def get_usage(self, user_id):
         return {
@@ -301,6 +314,40 @@ async def test_equal_answers_are_graded_once(game):
     assert sorted(normalize_text(c) for c in game.judge.calls) == ["lyon", "paris"]
 
 
+async def test_a_native_answer_in_its_own_language_is_never_machine_translated(game):
+    """#231: in a Ukrainian room a native Ukrainian question's answer is shown
+    exactly as written and gate-checked: the reveal must not run the live
+    "translate to Ukrainian" LLM call (hot path, and it could reword the answer)."""
+    native = Question(
+        id="q_uk",
+        question="Яке місто є столицею України?",
+        type="text",
+        correct_answer="Київ",
+        topic="geo",
+        category="geography",
+        difficulty="easy",
+        language="uk",
+    )
+    flow = game.service.play.flow
+    flow.question_retriever.questions[:] = [native]
+    flow.translation_service = MagicMock()
+    flow.translation_service.translate_feedback = AsyncMock(return_value="LLM:Київ")
+    await game.setup(max_questions=1, start=False)
+    session = await game.sessions.get_session(game.session_id)
+    session.language = "uk"
+    await game.sessions.update_session(session)
+    start = await game.c.post(
+        f"/api/v1/sessions/{game.session_id}/start", json={}, headers=_h("host")
+    )
+    assert start.status_code == 200, start.text
+
+    for who in ("host", "jana", "peto"):
+        last = await game.answer(who, "q_uk", "Київ")
+    rnd = last.json()["round"]
+    assert rnd["phase"] == "revealed" and rnd["correct_answer"] == "Київ"
+    flow.translation_service.translate_feedback.assert_not_called()
+
+
 async def test_time_up_closes_once_and_silence_scores_zero(game):
     await game.setup(thinking_seconds=10)
     await game.post("open", question_id="q_mcq")
@@ -490,6 +537,11 @@ async def test_measurement_counts_each_guest_once_with_how_they_found_the_game(g
         ("room_created", "host", {"room_id": game.room_id}),
         ("room_joined", "jana", {"room_id": game.room_id, "via": "link"}),
         (
+            "room_started",
+            "host",
+            {"room_id": game.room_id, "players": 2, "rematch": False},
+        ),
+        (
             "room_finished",
             "host",
             {
@@ -525,10 +577,10 @@ async def test_a_guest_from_the_nearby_list_or_a_scanned_qr_is_told_apart(game):
 async def test_host_pause_is_seen_by_guests_and_clears_with_the_next_question(game):
     # #224.4: the host phone owns auto-advance, so guests can only learn that
     # the host stayed on the reveal from the server; a pause must never leak
-    # into the next question or be settable by a guest.
+    # into the next question or be settable by a guest. (#249.4: an open
+    # question pauses too, see test_room_pause.py.)
     await game.setup()
     await game.post("open", question_id="q_mcq")
-    assert (await game.post("pause", paused=True)).status_code == 409  # still open
     for who in ("host", "jana", "peto"):
         await game.answer(who, "q_mcq", "b")
     assert "paused" not in (await game.state("jana"))["round"]
@@ -540,4 +592,87 @@ async def test_host_pause_is_seen_by_guests_and_clears_with_the_next_question(ga
     await game.post("pause", paused=True)
     await game.post("next")
     assert "paused" not in (await game.state("jana"))["round"]
-    assert (await game.post("pause", paused=True)).status_code == 409  # new, open
+
+
+async def test_a_long_game_outlives_the_30_minutes_a_fresh_session_gets(
+    game, monkeypatch
+):
+    # A lobby wait plus 20 typed questions with 60 s to think runs past the
+    # 30 minutes the app's session starts with. The room lives 6 hours, so
+    # the game must not end under the players with no final ranking.
+    await game.setup()
+    later = datetime.now(timezone.utc) + timedelta(minutes=31)
+
+    class Later(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return later
+
+    monkeypatch.setattr(session_manager, "datetime", Later)
+    assert (await game.state("jana"))["round"]["question_id"] == "q_mcq"
+    assert (await game.answer("peto", "q_mcq", "b")).status_code == 200
+
+
+async def test_a_judge_outage_on_the_last_answer_keeps_that_answer(game):
+    # The last player's answer closes the question. If the judge is down at
+    # that moment, the answer must still count once it can be judged: the
+    # player sees the question being graded, never an error and a lost answer.
+    await game.setup()
+    for who in ("host", "jana", "peto"):
+        await game.answer(who, "q_mcq", "b")
+    await game.post("next")
+    await game.answer("host", "q_open", "Paris")
+    await game.answer("jana", "q_open", "Lyon")
+
+    game.judge.down = True
+    last = await game.answer("peto", "q_open", "Paris")
+    assert last.status_code == 200, last.text
+    assert last.json()["round"]["phase"] == "grading"
+    await game.settle()
+
+    game.judge.down = False
+    await game.state()
+    await game.settle()
+    rnd = (await game.state("peto"))["round"]
+    assert rnd["phase"] == "revealed"
+    points = {r["participant_id"]: r["points"] for r in rnd["results"]}
+    assert points[await game.pid("peto")] == 1.0
+
+
+async def test_a_question_the_judge_cannot_grade_is_cancelled_when_the_host_moves_on(
+    game,
+):
+    # Founder 2026-11-18: a room can always move on, and nobody is scored on a
+    # question that could not be judged fairly, not even a player whose answer
+    # was right. Polls keep working while the judge is down.
+    later = OPEN.model_copy(update={"id": "q_open2", "correct_answer": "Rome"})
+    game.service.play.flow.question_retriever.questions.append(later)
+    await game.setup(max_questions=3, thinking_seconds=10)
+    for who in ("host", "jana", "peto"):
+        await game.answer(who, "q_mcq", "b")
+    await game.post("next")
+    await game.post("open", question_id="q_open")
+    game.judge.down = True
+    await game.answer("host", "q_open", "Paris")
+    await game.answer("jana", "q_open", "Paris")
+    game.clock.tick(60)
+    assert (await game.state("peto"))["round"]["phase"] == "grading"
+    await game.settle()
+
+    moved = await game.post("next")
+    assert moved.status_code == 200, moved.text
+    assert moved.json()["round"]["question_id"] == "q_open2"
+    scores = {p["display_name"]: p["score"] for p in moved.json()["players"]}
+    assert scores == {"Michal": 1.0, "Jana": 1.0, "Peto": 1.0}  # first question only
+
+    game.judge.down = False
+    for who in ("host", "jana", "peto"):
+        await game.answer(who, "q_open2", "Oslo")
+    end = (await game.post("next")).json()
+    cancelled = end["rounds"][1]
+    assert cancelled["cancelled"] is True and cancelled["phase"] == "revealed"
+    assert {(r["result"], r["points"]) for r in cancelled["results"]} == {
+        ("skipped", 0.0)
+    }
+    assert "cancelled" not in end["rounds"][0]
+    assert [r["correct_count"] for r in end["ranking"]] == [1, 1, 1]

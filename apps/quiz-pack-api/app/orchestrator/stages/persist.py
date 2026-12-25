@@ -37,6 +37,7 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.audience import is_child
 from app.db.models import (
     EMBEDDING_DIM,
     PIPELINE_OWNED_COLUMNS,
@@ -87,7 +88,9 @@ class PersistStage:
             session.add(pack)
             await session.flush()  # populate pack.id
 
-            rows = [_question_row_dict(q, pack.id) for q in ctx.questions]
+            rows = [
+                _question_row_dict(q, pack.id, _age_band(ctx)) for q in ctx.questions
+            ]
             inserted = 0
             if rows:
                 stmt = (
@@ -98,6 +101,7 @@ class PersistStage:
                 result = await session.execute(stmt)
                 inserted = result.rowcount or 0
 
+            _flush_factcheck(order, ctx)
             await session.commit()
 
         ctx.pack_id = pack.id
@@ -193,7 +197,9 @@ class PersistStage:
                 await session.flush()
                 order.pack_id = pack.id
 
-            rows = [_question_row_dict(q, pack.id) for q in new_questions]
+            rows = [
+                _question_row_dict(q, pack.id, _age_band(ctx)) for q in new_questions
+            ]
             inserted = 0
             if rows:
                 stmt = (
@@ -204,6 +210,7 @@ class PersistStage:
                 inserted = (await session.execute(stmt)).rowcount or 0
             pack.actual_count = (pack.actual_count or 0) + inserted
             pack.generation_status = "generating"
+            _flush_factcheck(order, ctx)
             # Job progress = share of the pack that is playable; the client's
             # bar tracks questions ready, not which stage is running.
             if order.job_id is not None:
@@ -221,6 +228,20 @@ class PersistStage:
         )
         return pack
 
+    async def record_factcheck(self, ctx: OrderContext) -> None:
+        """Write fact-check counts that no batch carried (a round whose
+        survivors were all dropped, or the round before a shortfall failure)."""
+        if not (ctx.factcheck_passed or ctx.factcheck_dropped):
+            return
+        async with self._session_factory() as session:
+            order = await session.get(
+                GenerationOrder, ctx.order_id, with_for_update=True
+            )
+            if order is None:
+                raise LookupError(f"GenerationOrder {ctx.order_id} not found")
+            _flush_factcheck(order, ctx)
+            await session.commit()
+
     async def finalize(self, ctx: OrderContext, status: str) -> QuestionPack | None:
         """Close the pack: `complete` (all rounds done) or `failed`. Stamps
         `generated_at` so the row reads like a single-shot pack. No-op when
@@ -228,6 +249,21 @@ class PersistStage:
         if ctx.pack_id is None:
             return None
         return await mark_pack(self._session_factory, ctx.pack_id, status)
+
+
+def _flush_factcheck(order: GenerationOrder, ctx: OrderContext) -> None:
+    """#256.3: add this attempt's unsaved fact-check counts to the order's
+    running totals (NULL counts as 0) and zero them on the context."""
+    if not (ctx.factcheck_passed or ctx.factcheck_dropped):
+        return
+    order.factcheck_passed_count = (
+        order.factcheck_passed_count or 0
+    ) + ctx.factcheck_passed
+    order.factcheck_dropped_count = (
+        order.factcheck_dropped_count or 0
+    ) + ctx.factcheck_dropped
+    ctx.factcheck_passed = 0
+    ctx.factcheck_dropped = 0
 
 
 async def mark_pack(
@@ -261,7 +297,16 @@ async def fail_pack_in_session(session: AsyncSession, order: GenerationOrder) ->
             pack.generated_at = datetime.now(timezone.utc)
 
 
-def _question_row_dict(question: Any, pack_id: uuid.UUID) -> dict[str, Any]:
+def _age_band(ctx: OrderContext) -> str | None:
+    """#236: a pack ordered for a child band stamps that band on its questions
+    (`questions.age_band`), so the row says who it was written for wherever it
+    is read later. Adult / legacy orders stamp nothing."""
+    return ctx.audience if is_child(ctx.audience) else None
+
+
+def _question_row_dict(
+    question: Any, pack_id: uuid.UUID, age_band: str | None = None
+) -> dict[str, Any]:
     """Build a `{column_name: value}` dict for a dialect-level INSERT.
 
     Going through `question_to_row` keeps the Pydantic↔ORM seam authoritative —
@@ -270,6 +315,8 @@ def _question_row_dict(question: Any, pack_id: uuid.UUID) -> dict[str, Any]:
     """
     row = question_to_row(question)
     row.pack_id = pack_id
+    if age_band is not None:
+        row.age_band = age_band
     if row.id is None:
         row.id = uuid.uuid4()
     if row.embedding is not None:

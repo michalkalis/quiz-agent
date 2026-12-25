@@ -101,6 +101,29 @@ _DATE_ANCHOR_RE = re.compile(
     r"victorian|renaissance|middle ages|bce?|ad|ce|world war)\b"
 )
 
+# #231 — Ukrainian as a fourth language: the same two guards in Ukrainian,
+# used only when the caller says the row is ``uk`` (the English lists above
+# never match Cyrillic, so a uk row slipped through both). Imperial units are
+# quantified by digits only; "фунт стерлінгів" is money, not weight.
+_UK_IMPERIAL_ALWAYS_RE = re.compile(r"(?i)(?:\bфаренгейт\w*|\bмил\w* на годину)")
+_UK_IMPERIAL_QUANTIFIED_RE = re.compile(
+    r"(?i)\d[\d\s,.]*\s*(?:фут\w*|мил[яіьею]\w*|фунт(?!\w*\s+стерлінг)\w*|"
+    r"дюйм\w*|ярд\w*|галон\w*|унці\w*|акр\w*)"
+)
+_UK_METRIC_RE = re.compile(
+    r"(?i)(?:\bцельсі\w*|\bкілометр\w*|\bкм\b|\bметр(?:а|и|ів|ах|ом)?\b|"
+    r"\bсантиметр\w*|\bміліметр\w*|\bсм\b|\bмм\b|\bкілограм\w*|\bкг\b|"
+    r"\bграм(?:а|и|ів)?\b|\bлітр\w*|\bтонн\w*)"
+)
+_UK_RECORD_MARKER_RE = re.compile(
+    r"(?i)(?:\b[ув]перше\b|\bрекорд\w*|\bніколи раніше\b|"
+    r"\bнай\w+ (?:у|в) світі\b)"
+)
+_UK_DATE_ANCHOR_RE = re.compile(
+    r"(?i)(?:\b\d0-х\b|\bстоліт\w*|\bсторіч\w*|\bсередньовіч\w*|\bантичн\w*|"
+    r"\bстародавн\w*|\bдо н\.\s?е\.|\bсвітов\w+ війн\w*)"
+)
+
 
 def _content_tokens(text: str) -> set[str]:
     return {
@@ -249,6 +272,97 @@ def stem_leak_reason(
     return None
 
 
+#: #243.10 (founder 2026-11-24): the explanation is read aloud right after the
+#: answer; more than two sentences overwhelmed the player in the car.
+EXPLANATION_MAX_SENTENCES = 2
+
+# A sentence ends at . ! ? (or …) before a space or the end, unless the word
+# before it is an initial ("J. R. R.") or a short abbreviation ("St.", "napr."),
+# or the text goes on in lower case.
+_SENTENCE_END = re.compile(r"(\S*?)[.!?…]+[\"'“”»)]*(?=\s|$)")
+_ABBREVIATIONS = frozenset(
+    "st mr mrs dr jr sr vs etc approx cca napr tzv atď resp tj sv mil mld min max "
+    "č kap str roč stol pr n l r".split()
+)
+
+
+def explanation_sentence_count(explanation: str | None) -> int:
+    """Spoken sentences in an explanation (0 when empty)."""
+    text = (explanation or "").strip()
+    count = 0
+    for match in _SENTENCE_END.finditer(text):
+        word = match.group(1).strip("\"'“„(«").lower()
+        if len(word) == 1 and word.isalpha() or word in _ABBREVIATIONS:
+            continue
+        # A quoted "spark joy?" inside a running sentence goes on in lower case.
+        rest = text[match.end() :].lstrip()
+        if rest[:1].islower():
+            continue
+        count += 1
+    return count
+
+
+def long_explanation_reason(explanation: str | None) -> str | None:
+    """Reason string when the explanation runs past two spoken sentences."""
+    count = explanation_sentence_count(explanation)
+    if count > EXPLANATION_MAX_SENTENCES:
+        return f"long_explanation({count}s)"
+    return None
+
+
+#: #261 (founder 2026-12-13): "the simpler the question, the better", mostly
+#: direct, occasionally with a story. Under ``GEN_PLAIN_STEM`` a direct stem is
+#: one sentence (prompt aims for 15 words; this is the hard cap) and about one
+#: in five may be a short context sentence + the question (two sentences, cap
+#: below). The context form stays a minority of each batch (share below).
+PLAIN_STEM_MAX_WORDS = 18
+CONTEXT_STEM_MAX_WORDS = 22
+CONTEXT_STEM_MAX_SHARE = 0.3
+# A word holds at least one letter or digit, in any alphabet: a lone dash or
+# quote mark is not a word, "1985" and "Шевченко" are.
+_WORD_RE = re.compile(r"[^\W_]")
+
+
+def stem_word_count(question: str | None) -> int:
+    """Spoken words in a stem, for any language (uk/sk/cs/en)."""
+    return sum(1 for w in (question or "").split() if _WORD_RE.search(w))
+
+
+def plain_stem_reason(question: str | None) -> str | None:
+    """Reason string when a stem is not plain.
+
+    Accepted: one sentence of at most 18 words, or a short context sentence +
+    the question (two sentences, at most 22 words). The story or fun fact in
+    front of the question is what testers called overcomplicated; it shows up
+    as a third sentence or a long stem.
+    """
+    sentences = explanation_sentence_count(question)
+    if sentences > 2:
+        return f"long_stem({sentences}s)"
+    words = stem_word_count(question)
+    if sentences == 2 and words > CONTEXT_STEM_MAX_WORDS:
+        return f"long_stem(2s,{words}w)"
+    if sentences < 2 and words > PLAIN_STEM_MAX_WORDS:
+        return f"long_stem({words}w)"
+    return None
+
+
+def is_context_stem(question: str | None) -> bool:
+    """True for the "short context + question" form (two sentences)."""
+    return explanation_sentence_count(question) == 2
+
+
+def context_stem_excess(context_ids: list[str], batch_size: int) -> list[str]:
+    """Ids of context-form stems beyond the batch allowance, in batch order.
+
+    The founder wants about one in five questions with a short context; the
+    rest direct. A batch may hold at most 30 % of them (rounded down, at least
+    one), keeping the earliest; later ones are dropped and regenerated.
+    """
+    allowed = max(1, math.floor(CONTEXT_STEM_MAX_SHARE * batch_size))
+    return context_ids[allowed:]
+
+
 def long_answer_reason(
     correct_answer: object, possible_answers: dict | None = None
 ) -> str | None:
@@ -279,6 +393,7 @@ def units_reason(
     question: str,
     correct_answer: object,
     possible_answers: dict | None = None,
+    language: str | None = None,
 ) -> str | None:
     """Reason string when a figure is imperial-only, else None.
 
@@ -297,9 +412,12 @@ def units_reason(
     elif correct_answer is not None:
         parts.append(str(correct_answer))
     text = " ".join(parts)
-    if _METRIC_RE.search(text):
+    uk = language == "uk"
+    if _METRIC_RE.search(text) or (uk and _UK_METRIC_RE.search(text)):
         return None
     m = _IMPERIAL_ALWAYS_RE.search(text) or _IMPERIAL_QUANTIFIED_RE.search(text)
+    if m is None and uk:
+        m = _UK_IMPERIAL_ALWAYS_RE.search(text) or _UK_IMPERIAL_QUANTIFIED_RE.search(text)
     if m:
         marker = " ".join(m.group(0).split()).lower()
         return f"imperial_units({marker})"
@@ -307,7 +425,7 @@ def units_reason(
 
 
 def undated_record_reason(
-    question: str, explanation: str | None = None
+    question: str, explanation: str | None = None, language: str | None = None
 ) -> str | None:
     """Reason string when a record/first/milestone claim has no date, else None.
 
@@ -319,16 +437,27 @@ def undated_record_reason(
     until it is validated on a founder-rated batch (#99 Phase 4).
     """
     text = f"{question or ''} {explanation or ''}"
+    uk = language == "uk"
     m = _RECORD_MARKER_RE.search(text)
+    if m is None and uk:
+        m = _UK_RECORD_MARKER_RE.search(text)
     if m is None:
         return None
-    if _DATE_ANCHOR_RE.search(text):
+    if _DATE_ANCHOR_RE.search(text) or (uk and _UK_DATE_ANCHOR_RE.search(text)):
         return None
     return f"undated_record({m.group(0).lower()})"
 
 
-# #192: Slovak/Czech packs write the T/F options as "Pravda" / "Nepravda".
-_TF_WORDS = {"true": "true", "false": "false", "pravda": "true", "nepravda": "false"}
+# #192: Slovak/Czech packs write the T/F options as "Pravda" / "Nepravda";
+# #231: Ukrainian packs as "Правда" / "Неправда" (Cyrillic).
+_TF_WORDS = {
+    "true": "true",
+    "false": "false",
+    "pravda": "true",
+    "nepravda": "false",
+    "правда": "true",
+    "неправда": "false",
+}
 
 
 def true_false_key(
@@ -358,7 +487,7 @@ def true_false_key(
 
     if ans in _TF_WORDS:
         return _TF_WORDS[ans]
-    m = re.match(r"^(true|false|pravda|nepravda)\s*[—–:,.;-]", ans)
+    m = re.match(r"^(true|false|pravda|nepravda|правда|неправда)\s*[—–:,.;-]", ans)
     return _TF_WORDS[m.group(1)] if m else None
 
 

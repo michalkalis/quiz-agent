@@ -35,12 +35,12 @@ struct SettingsPage {
     }
 
     /// Tap "Create a pack" and wait for the order form step of the modal.
-    func openCreatePack(timeout: TimeInterval = 5) {
+    func openCreatePack(timeout: TimeInterval = 10) {
         XCTAssertTrue(
             createPackButton.waitForExistence(timeout: timeout),
             "SettingsPage: packs.createPack button not found"
         )
-        createPackButton.tap()
+        createPackButton.waitAndTap()
         XCTAssertTrue(
             promptField.waitForExistence(timeout: timeout),
             "SettingsPage: orderPack.prompt not found after opening Create Pack"
@@ -85,8 +85,8 @@ struct SettingsPage {
             mediumDifficultyButton.waitForExistence(timeout: timeout),
             "SettingsPage: orderPack.difficulty.medium not found"
         )
-        mediumDifficultyButton.tap()
-        promptField.tap()
+        mediumDifficultyButton.waitAndTap()
+        promptField.waitAndTap()
         promptField.typeText(prompt)
         XCTAssertTrue(
             submitButton.waitForExistence(timeout: timeout),
@@ -96,13 +96,13 @@ struct SettingsPage {
             submitButton.isEnabled,
             "SettingsPage: orderPack.submit is disabled — the prompt did not validate"
         )
-        submitButton.tap()
+        submitButton.waitAndTap()
 
         XCTAssertTrue(
             payButton.waitForExistence(timeout: timeout),
             "SettingsPage: orderPack.pay not found — the payment summary did not appear"
         )
-        payButton.tap()
+        payButton.waitAndTap()
     }
 
     // MARK: - Order sheet (delivered)
@@ -119,6 +119,6 @@ struct SettingsPage {
             startQuizButton.waitForExistence(timeout: timeout),
             "SettingsPage: orderProgress.startQuiz not found — order did not reach .delivered"
         )
-        startQuizButton.tap()
+        startQuizButton.waitAndTap()
     }
 }

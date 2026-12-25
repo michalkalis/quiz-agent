@@ -46,8 +46,8 @@ const CATEGORY_TAG: Record<string, Record<Language, string>> = {
 	general: {en: '#funfacts', sk: '#zaujímavosti', cs: '#zajímavosti'},
 };
 
-export function hashtags(language: Language, categories: string[], format: PostFormat): string[] {
-	const tags = [...T[language].tags];
+export function hashtags(language: Language, categories: string[], format: PostFormat, extra: string[] = []): string[] {
+	const tags = [...new Set([...extra, ...T[language].tags])];
 	for (const c of new Set(categories)) {
 		const t = CATEGORY_TAG[c]?.[language];
 		if (t && !tags.includes(t) && tags.length < 4) tags.push(t);
@@ -58,13 +58,13 @@ export function hashtags(language: Language, categories: string[], format: PostF
 }
 
 /** `firstLine` = the question (reels), the round title (carousel) or the hook line (round). */
-export function caption(o: {language: Language; format: PostFormat; firstLine: string; categories: string[]; nameApp: boolean}): string {
+export function caption(o: {language: Language; format: PostFormat; firstLine: string; categories: string[]; nameApp: boolean; tags?: string[]}): string {
 	const t = T[o.language];
 	// A round asks for a score, like the carousel.
 	const prompt = o.format === 'round' ? t.carousel : t[o.format];
 	const parts = [noDashes(o.firstLine), prompt];
 	if (o.nameApp) parts.push(t.app);
-	parts.push(hashtags(o.language, o.categories, o.format).join(' '));
+	parts.push(hashtags(o.language, o.categories, o.format, o.tags).join(' '));
 	return parts.join('\n\n');
 }
 

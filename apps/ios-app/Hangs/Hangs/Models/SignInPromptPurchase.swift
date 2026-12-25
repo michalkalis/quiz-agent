@@ -13,6 +13,8 @@ import Foundation
 enum SignInPromptPurchase: Equatable, Identifiable {
     case plus
     case credit(questionCount: Int)
+    /// #256 voice-only limit: the same pack, counted in voice answers.
+    case voiceCredit(voiceAnswers: Int)
     /// `colorKey` picks the pack's colour the way every other screen does
     /// (`Theme.Hangs.Category.style(forPack:)`).
     case customPack(name: String, questionCount: Int, colorKey: String)
@@ -22,7 +24,7 @@ enum SignInPromptPurchase: Equatable, Identifiable {
     var analyticsKind: SignInPromptKind {
         switch self {
         case .plus: .plus
-        case .credit: .credit
+        case .credit, .voiceCredit: .credit
         case .customPack: .customPack
         }
     }
@@ -30,12 +32,16 @@ enum SignInPromptPurchase: Equatable, Identifiable {
     /// A finished credit purchase. `.activating` counts too: the money moved
     /// and the credit is on this phone's identity, the server mirror is just
     /// a few seconds behind.
-    static func credit(after state: PurchaseState) -> SignInPromptPurchase? {
+    /// `voiceOnly`: the player is on the voice-only limit (#256).
+    static func credit(after state: PurchaseState, voiceOnly: Bool = false) -> SignInPromptPurchase? {
         switch state {
         case let .success(productID?), let .activating(productID?):
-            productID == StoreProduct.packId ? .credit(questionCount: StoreProduct.packQuestionCount) : nil
+            guard productID == StoreProduct.packId else { return nil }
+            return voiceOnly
+                ? .voiceCredit(voiceAnswers: StoreProduct.packQuestionCount)
+                : .credit(questionCount: StoreProduct.packQuestionCount)
         default:
-            nil
+            return nil
         }
     }
 }

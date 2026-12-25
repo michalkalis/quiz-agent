@@ -7,21 +7,50 @@ Proper RAG Implementation:
 - Metadata filters are constraints, not primary selection criteria
 """
 
+import asyncio
 import logging
+from collections import OrderedDict
 from datetime import datetime, timezone
-from typing import Callable, List, Optional, Sequence, TypeVar
+from typing import Any, Callable, List, Optional, Sequence, TypeVar
 import random
 
 logger = logging.getLogger(__name__)
 
-from quiz_shared.models.question import Question
+from quiz_shared.languages import NATIVE_ONLY_LANGUAGES
+from quiz_shared.models.question import EXTRA_CATEGORY_PREFIX, Question
 from quiz_shared.models.session import QuizSession
-from quiz_shared.database.pgvector_client import PgvectorQuestionStore
+from quiz_shared.database.pgvector_client import (
+    NOT_PULLED_KEY,
+    PgvectorQuestionStore,
+)
 from quiz_shared.utils.embeddings import generate_embedding_async, calculate_similarity
 
 from ..config import get_settings
 
 T = TypeVar("T")
+
+# Founder 2026-12-15: "mixed" should feel relaxed, with a hard question now and then.
+MIXED_DIFFICULTY_WEIGHTS = {"easy": 0.40, "medium": 0.45, "hard": 0.15}
+
+
+def _record_difficulty_fallback(
+    requested: Optional[str],
+    served: str,
+    step: str,
+    language: Optional[str],
+    category: Any,
+) -> None:
+    """One greppable warning when a question is served at a difficulty other
+    than the requested one (the player's result is unchanged)."""
+    logger.warning(
+        "difficulty_fallback requested=%s served=%s step=%s language=%s category=%s",
+        requested,
+        served,
+        step,
+        language,
+        category,
+    )
+
 
 # #195 — fresh-question boost: a candidate whose `boost_until` is still in the
 # future weighs this much in the final random pick (ordinary = 1). Applied ONLY
@@ -30,6 +59,67 @@ T = TypeVar("T")
 # boost far above 2×. Reads a column the row already carries: no extra LLM or
 # DB round trip on the hot path.
 BOOST_WEIGHT = 2.0
+# #205: how many timely questions join the daily challenge candidates.
+DAILY_TIMELY_SAMPLE = 30
+
+# #232: pack rows never get approved, so these are the statuses that take one
+# out of a pack (same rule as quiz-pack-api's pack copy, #225 pack_reuse.py).
+PACK_DROPPED_STATUSES = ("rejected", "archived")
+
+# #235: the next-question lookup embeds its query text to rank candidates by
+# similarity. With the shared client's 30 s timeout and 2 retries a slow
+# embeddings API held the next question for 90 s or more. One attempt, at most
+# this long, then the question is picked without ranking. An embedding of a
+# short query normally comes back well under a second, so 2 s only trips when
+# the API is truly slow, and the whole lookup stays far inside the app's wait.
+QUERY_EMBED_TIMEOUT_S = 2.0
+
+
+class QueryEmbeddingUnavailable(Exception):
+    """The query could not be embedded in time (slow or failed API)."""
+
+
+# Query texts are few and repeat (topic + difficulty + language per lookup), so
+# a text embedded once is remembered: the player never waits on the provider
+# again for it. Bounded LRU so free-form texts (custom topics) cannot grow
+# memory without limit. Only successful vectors are stored, never failures.
+QUERY_EMBED_MODEL = "text-embedding-3-small"
+QUERY_EMBED_CACHE_MAX = 4096
+_query_embed_cache: "OrderedDict[tuple[str, str], List[float]]" = OrderedDict()
+
+
+def clear_query_embed_cache() -> None:
+    _query_embed_cache.clear()
+
+
+async def embed_query(text: str) -> List[float]:
+    """Embedder for the next-question lookup: one bounded attempt, no retries.
+
+    Ranking is a nicety, the question is not: a retry here would only spend
+    the time the player is waiting, so any failure goes to the unranked pick.
+    A text seen before is answered from memory without calling the provider.
+    """
+    key = (QUERY_EMBED_MODEL, text)
+    cached = _query_embed_cache.get(key)
+    if cached is not None:
+        _query_embed_cache.move_to_end(key)
+        return cached
+    try:
+        vector = await asyncio.wait_for(
+            generate_embedding_async(text, model=QUERY_EMBED_MODEL, max_retries=0),
+            QUERY_EMBED_TIMEOUT_S,
+        )
+    except Exception as e:
+        raise QueryEmbeddingUnavailable(
+            str(e) or f"no embedding within {QUERY_EMBED_TIMEOUT_S:g} s"
+        ) from e
+    # Concurrent misses for one text may both call the provider; both store the
+    # same complete vector, so the race is harmless.
+    _query_embed_cache[key] = vector
+    _query_embed_cache.move_to_end(key)
+    while len(_query_embed_cache) > QUERY_EMBED_CACHE_MAX:
+        _query_embed_cache.popitem(last=False)
+    return vector
 
 
 def pick_weight(q: Question, now: datetime) -> float:
@@ -42,17 +132,25 @@ def pick_weight(q: Question, now: datetime) -> float:
     return BOOST_WEIGHT if until > now else 1.0
 
 
-def weighted_pick(items: Sequence[T], key: Callable[[T], Question] = lambda x: x) -> T:
+def weighted_pick(
+    items: Sequence[T],
+    key: Callable[[T], Question] = lambda x: x,
+    rng: Any = random,
+) -> T:
     """`random.choice`, but boosted questions weigh `BOOST_WEIGHT` (#195)."""
     now = datetime.now(timezone.utc)
     weights = [pick_weight(key(item), now) for item in items]
-    return random.choices(items, weights=weights, k=1)[0]
+    return rng.choices(items, weights=weights, k=1)[0]
 
 
 class QuestionRetriever:
     """Retrieves questions using proper RAG with semantic search."""
 
-    def __init__(self, question_store: Optional[PgvectorQuestionStore] = None):
+    def __init__(
+        self,
+        question_store: Optional[PgvectorQuestionStore] = None,
+        rng: Optional[random.Random] = None,
+    ):
         """Initialize question retriever.
 
         Args:
@@ -66,6 +164,9 @@ class QuestionRetriever:
         retrieval in the process behind one blocking embedding round trip.
         """
         self._store = question_store or self._build_default_store()
+        # #229 fix 3: the candidate draw and the picks are random; tests pass a
+        # seeded Random to make them reproducible.
+        self._rng = rng or random
 
     @staticmethod
     def _build_default_store() -> PgvectorQuestionStore:
@@ -76,7 +177,9 @@ class QuestionRetriever:
                 "explicit question_store=... or set DATABASE_URL so the "
                 "PgvectorQuestionStore can connect."
             )
-        return PgvectorQuestionStore(database_url=settings.database_url)
+        return PgvectorQuestionStore(
+            database_url=settings.database_url, embedder=embed_query
+        )
 
     async def get(self, question_id: str) -> Optional[Question]:
         """Look up a single question by ID.
@@ -150,6 +253,30 @@ class QuestionRetriever:
         session: QuizSession,
         client_excluded_ids: Optional[List[str]] = None,
         extra_filters: Optional[dict] = None,
+        requested_count: int = 1,
+    ) -> int:
+        """Unseen questions left, with the server's memory (#256) as a soft
+        preference: when it leaves fewer than ``requested_count``, count again
+        by the phone's list alone and report the larger number (one extra
+        query, only then)."""
+        count = await self._count_available(
+            session, client_excluded_ids, extra_filters, True
+        )
+        if session.server_excluded_ids and count < requested_count:
+            count = max(
+                count,
+                await self._count_available(
+                    session, client_excluded_ids, extra_filters, False
+                ),
+            )
+        return count
+
+    async def _count_available(
+        self,
+        session: QuizSession,
+        client_excluded_ids: Optional[List[str]],
+        extra_filters: Optional[dict],
+        use_server: bool,
     ) -> int:
         """How many unseen questions this session could still be served.
 
@@ -168,7 +295,9 @@ class QuestionRetriever:
         would make the count disagree with what the serve path delivers, so a
         clash raises instead of silently winning.
         """
-        filters = self._build_metadata_filters(session.current_difficulty, session)
+        filters = self._build_metadata_filters(
+            session.current_difficulty, session, exclude_pulled=True
+        )
         filters.pop("difficulty", None)
         if extra_filters:
             clash = sorted(set(extra_filters) & set(filters))
@@ -183,6 +312,7 @@ class QuestionRetriever:
                 list(client_excluded_ids or [])
                 + session.asked_question_ids
                 + session.client_excluded_ids
+                + (session.server_excluded_ids if use_server else [])
                 + await self._structure_fix_pending(session)
             )
         )
@@ -197,6 +327,25 @@ class QuestionRetriever:
         session: QuizSession,
         n_candidates: int = 50,  # Fetch more for better semantic selection
         client_excluded_ids: Optional[List[str]] = None,
+    ) -> Optional[Question]:
+        """The server's memory of served questions (#256) is a soft
+        preference: if it leaves nothing to serve, select again by the phone's
+        list alone, exactly as before the server remembered anything."""
+        question = await self._next_question(
+            session, n_candidates, client_excluded_ids, True
+        )
+        if question is None and session.server_excluded_ids:
+            question = await self._next_question(
+                session, n_candidates, client_excluded_ids, False
+            )
+        return question
+
+    async def _next_question(
+        self,
+        session: QuizSession,
+        n_candidates: int,
+        client_excluded_ids: Optional[List[str]],
+        use_server: bool,
     ) -> Optional[Question]:
         """Get next question using RAG-first approach.
 
@@ -234,11 +383,17 @@ class QuestionRetriever:
         question_difficulty = self._determine_difficulty(session)
 
         # Step 3: Build metadata filters (as CONSTRAINTS, not primary selection)
-        filters = self._build_metadata_filters(question_difficulty, session)
+        # The fallback strategies reuse this dict, so they leave pulled
+        # questions out too (#255 255.4).
+        filters = self._build_metadata_filters(
+            question_difficulty, session, exclude_pulled=True
+        )
 
         # Step 4: Merge session-scoped and client-side exclusions
         session_excluded = session.asked_question_ids
         client_excluded = list(client_excluded_ids or []) + session.client_excluded_ids
+        if use_server:
+            client_excluded += session.server_excluded_ids
         all_excluded_ids = list(
             set(
                 session_excluded
@@ -254,26 +409,43 @@ class QuestionRetriever:
             len(client_excluded),
         )
 
-        # Step 5: Retrieve candidates using semantic search (PRIMARY mechanism)
-        candidates = await self._retrieve_candidates_semantic(
-            semantic_query=semantic_query,
-            filters=filters,
-            n_candidates=n_candidates,
-            excluded_ids=all_excluded_ids,
-        )
-
-        # Filter out expired questions
-        candidates = [c for c in candidates if not c.is_expired()]
-
-        if not candidates:
-            logger.debug(
-                "No candidates from semantic search, trying fallback strategies"
+        try:
+            # Step 5: Retrieve candidates using semantic search (PRIMARY mechanism)
+            candidates = await self._retrieve_candidates_semantic(
+                semantic_query=semantic_query,
+                filters=filters,
+                n_candidates=n_candidates,
+                excluded_ids=all_excluded_ids,
+                category_balanced=not session.pack_id,
             )
-            candidates = await self._fallback_retrieval(
-                session, question_difficulty, n_candidates, all_excluded_ids, filters
-            )
-            # Filter out expired questions from fallback results too
+
+            # Filter out expired questions
             candidates = [c for c in candidates if not c.is_expired()]
+
+            if not candidates:
+                logger.debug(
+                    "No candidates from semantic search, trying fallback strategies"
+                )
+                candidates = await self._fallback_retrieval(
+                    session,
+                    question_difficulty,
+                    n_candidates,
+                    all_excluded_ids,
+                    filters,
+                    category_balanced=not session.pack_id,
+                )
+                # Filter out expired questions from fallback results too
+                candidates = [c for c in candidates if not c.is_expired()]
+        except QueryEmbeddingUnavailable as e:
+            # #235: a slow embeddings API costs the ranking, not the question.
+            logger.warning(
+                "Next question picked without similarity ranking "
+                "(query embedding unavailable): %s",
+                e,
+            )
+            candidates = await self._unranked_candidates(
+                filters, n_candidates, all_excluded_ids, session.language
+            )
 
         if not candidates:
             return await self._handle_no_candidates(session, question_difficulty)
@@ -343,21 +515,83 @@ class QuestionRetriever:
         """
         question_difficulty = session.current_difficulty
         if question_difficulty == "random":
-            question_difficulty = random.choice(["easy", "medium", "hard"])
+            question_difficulty = random.choices(
+                list(MIXED_DIFFICULTY_WEIGHTS),
+                weights=list(MIXED_DIFFICULTY_WEIGHTS.values()),
+            )[0]
             logger.debug("Selected random difficulty: %s", question_difficulty)
         return question_difficulty
 
     async def _next_fixed_question(self, session: QuizSession) -> Optional[Question]:
         """The first question of ``fixed_question_ids`` not asked yet. A row that
-        has since disappeared is skipped rather than ending the round."""
+        has since disappeared is skipped rather than ending the round.
+
+        #232: a shared-quiz list was built from someone else's session, so each
+        row is re-checked against THIS session's serving filters (its build's
+        review statuses, images, language, rows rejected since). Only the daily
+        challenge's own set — pre-filtered for every player — reads rows as is.
+        """
+        recheck = bool(session.shared_quiz_id) and not session.daily_challenge_date
         for question_id in session.fixed_question_ids:
             if question_id in session.asked_question_ids:
                 continue
-            question = await self._store.get(question_id)
+            question = await (
+                self.shared_question(session, question_id)
+                if recheck
+                else self._store.get(question_id)
+            )
             if question is not None:
                 return question
-            logger.warning("Daily challenge question %s is gone", question_id)
+            logger.warning(
+                "Fixed-list question %s is gone or not servable", question_id
+            )
         return None
+
+    async def shared_question(
+        self, session: QuizSession, question_id: str
+    ) -> Optional[Question]:
+        """``question_id`` if this session's own serving filters allow it (#232).
+
+        The same filter dict a normal question of this session would pass
+        (difficulty aside: a shared list mixes them), narrowed to the one row.
+        A pack session additionally drops rows rejected or archived since —
+        pack rows carry no approval, so the review gate cannot do it.
+        """
+        filters = self._build_metadata_filters("random", session)
+        filters.pop("difficulty", None)
+        filters["id"] = question_id
+        rows = await self._store.search(query_text=None, filters=filters, n_results=1)
+        question = rows[0] if rows else None
+        if question is None or question.is_expired():
+            return None
+        if session.pack_id and question.review_status in PACK_DROPPED_STATUSES:
+            return None
+        if question_id in await self._structure_fix_pending(session):
+            return None
+        return question
+
+    async def pack_question_ids(self, pack_id: str, limit: int = 500) -> List[str]:
+        """A pack's playable questions in creation order (#232 share a finished
+        pack): the same rule as copying a pack for another owner (#225) —
+        neither rejected nor archived, not expired."""
+        rows = await self._store.search(
+            query_text=None, filters={"pack_id": pack_id}, n_results=limit
+        )
+        rows = [
+            q
+            for q in rows
+            if q.review_status not in PACK_DROPPED_STATUSES and not q.is_expired()
+        ]
+        rows.sort(key=lambda q: (q.created_at, q.id))
+        return [q.id for q in rows]
+
+    async def pack_status(self, pack_id: Optional[str]) -> Optional[str]:
+        """``question_packs.generation_status`` (#232: only a ``complete`` pack
+        may be shared or played together). None = no such pack or no state."""
+        probe = getattr(self._store, "pack_generation_status", None)
+        if not pack_id or probe is None:
+            return None
+        return await probe(pack_id)
 
     async def daily_candidates(self, language: str, n: int = 300) -> List[Question]:
         """Random approved questions a daily challenge in ``language`` may use
@@ -369,31 +603,102 @@ class QuestionRetriever:
         serve-time translation would word the question differently per player.
         """
         session = QuizSession(session_id="daily-challenge", language=language)
-        filters = self._build_metadata_filters("random", session)
+        filters = self._build_metadata_filters("random", session, exclude_pulled=True)
         filters.pop("difficulty")
+        fix_pending = await self._structure_fix_pending(session)
         rows = await self._store.sample(
-            filters=filters,
-            n_results=n,
-            excluded_ids=await self._structure_fix_pending(session),
+            filters=filters, n_results=n, excluded_ids=fix_pending
         )
-        rows = [q for q in rows if not q.is_expired()]
+        # Timely questions are a handful among thousands, so a random sample
+        # almost never holds one: fetch them on their own for the set's timely
+        # place (`pick_daily_set`). A permanent boost (9999-01-01) is not timely.
+        timely = await self._store.sample(
+            filters={
+                **filters,
+                "boost_until": {
+                    "$gt": datetime.now(timezone.utc),
+                    "$lt": datetime(9000, 1, 1, tzinfo=timezone.utc),
+                },
+            },
+            n_results=DAILY_TIMELY_SAMPLE,
+            excluded_ids=fix_pending + [q.id for q in rows],
+        )
+        rows = [q for q in rows + timely if not q.is_expired()]
         if language == "en":
             return rows
         english = [q.id for q in rows if q.language != language]
         translated = await self.get_translations(english, language) if english else {}
         return [q for q in rows if q.language == language or q.id in translated]
 
+    def _band_filters(self, session: QuizSession) -> dict:
+        """#236 family round pool: the session's own serving filters (band,
+        topic, build channel's review statuses, no packs, no images), any
+        difficulty, and the session's language ONLY. Band questions are never
+        translated at play time: the child checks (word and number limits,
+        the kids judge) ran on the text in the language it was written in."""
+        filters = self._build_metadata_filters("random", session, exclude_pulled=True)
+        filters.pop("difficulty")
+        filters.pop("$or", None)
+        filters.pop("language_dependent", None)
+        filters["language"] = session.language
+        return filters
+
+    async def band_pool_ids(self, session: QuizSession, limit: int = 2000) -> List[str]:
+        """Every playable question of a family session's band + topic (#236)."""
+        rows = await self._store.search(
+            query_text=None, filters=self._band_filters(session), n_results=limit
+        )
+        return [q.id for q in rows if not q.is_expired()]
+
+    async def band_topic_counts(
+        self, language: str, build_channel: Optional[str]
+    ) -> dict:
+        """Playable band questions per ``(age_band, category)`` in one query,
+        under the same filters ``band_pool_ids`` plays from (#236 topics)."""
+        template = QuizSession(
+            session_id="family-topics",
+            language=language,
+            build_channel=build_channel,
+            age_band="kids_4_6",
+        )
+        filters = self._band_filters(template)
+        filters["age_band"] = {"$ne": None}
+        return await self._store.grouped_counts(("age_band", "category"), filters)
+
+    async def extra_category_counts(
+        self, language: str, build_channel: Optional[str], keys: Sequence[str]
+    ) -> dict:
+        """Playable questions per ``(category,)`` for the #242 extra keys, under
+        the filters a session asking for them plays from (language only, as
+        ``band_topic_counts``)."""
+        template = QuizSession(
+            session_id="extra-categories",
+            language=language,
+            build_channel=build_channel,
+            preferred_categories=list(keys),
+        )
+        return await self._store.grouped_counts(
+            ("category",), self._band_filters(template)
+        )
+
     @staticmethod
     def _image_types(session: QuizSession) -> list[str]:
         """Image type is served only when the session opted in (#68, default off)."""
         return ["image"] if session.include_images else []
 
-    def _build_metadata_filters(self, difficulty: str, session: QuizSession) -> dict:
+    def _build_metadata_filters(
+        self, difficulty: str, session: QuizSession, exclude_pulled: bool = False
+    ) -> dict:
         """Build metadata filters as CONSTRAINTS (not primary selection).
 
         Args:
             difficulty: Difficulty level
             session: Current quiz session
+            exclude_pulled: leave out questions pulled after player reports
+                (#255 255.4). Only paths that DRAW new questions pass True;
+                ``shared_question`` (a shared quiz's fixed list) must not, or
+                a friend would lose a question the sender played. A pack
+                session ignores it: the pack is the set the player paid for.
 
         Returns:
             Metadata filters dict
@@ -432,6 +737,11 @@ class QuestionRetriever:
             # user-scoped paid content. pack_id IS NULL keeps the shared free quiz
             # to the curated global corpus (#95).
             "pack_id": None,
+            # #236: a question written for a child age band is served ONLY to
+            # a session that asks for exactly that band; every other session
+            # (None) gets NULL-band rows only. Packs never reach this branch,
+            # so a child-band pack still plays in full above.
+            "age_band": session.age_band,
         }
 
         # Native sk/cs corpus (founder 2026-10-08): a native row is written for
@@ -441,7 +751,14 @@ class QuestionRetriever:
         # non-English session, whose English wordplay breaks in translation. A
         # native row's wordplay is in its own language, so that guard skips it.
         english_rows = {"language": {"$in_or_null": ["en"]}}
-        if session.language and session.language != "en":
+        if session.language in NATIVE_ONLY_LANGUAGES:
+            # #231: no English row, translated or not. Stored approved
+            # translations are not offered here either: the filter dict has no
+            # cheap, exact way to say "has one" (the serve path reads the
+            # translation table, `approved_languages` is only a derived index),
+            # and a mismatch would fall through to a live machine translation.
+            filters["language"] = session.language
+        elif session.language and session.language != "en":
             english_rows["language_dependent"] = False
             filters["$or"] = [english_rows, {"language": session.language}]
         else:
@@ -456,6 +773,15 @@ class QuestionRetriever:
         # Add category filter if specified
         if session.preferred_categories:
             filters["category"] = {"$in": session.preferred_categories}
+        else:
+            # #242: "all categories" never includes an extra (rotating)
+            # category, so old builds, the daily challenge, shared quizzes and
+            # the availability count stay on the permanent corpus. NULL
+            # categories still pass.
+            filters["category"] = {"$not_prefix_or_null": EXTRA_CATEGORY_PREFIX}
+
+        if exclude_pulled:
+            filters[NOT_PULLED_KEY] = True
 
         return filters
 
@@ -465,8 +791,14 @@ class QuestionRetriever:
         filters: dict,
         n_candidates: int,
         excluded_ids: List[str],
+        category_balanced: bool = False,
     ) -> List[Question]:
         """Retrieve candidates using semantic search as PRIMARY mechanism.
+
+        ``category_balanced`` (#229 fix 3, general pool only): no similarity to
+        a fixed sentence; a random draw with equal weight per category, so a
+        new player does not start from the same ~50 questions and the category
+        mix does not depend on the pool's skew.
 
         Args:
             semantic_query: Rich semantic query
@@ -478,11 +810,15 @@ class QuestionRetriever:
             List of candidate questions
         """
         # ALWAYS use semantic search (RAG-first approach)
+        extra = (
+            {"category_balanced": True, "rng": self._rng} if category_balanced else {}
+        )
         candidates = await self._store.search(
-            query_text=semantic_query,  # Always provide semantic query
+            query_text=None if category_balanced else semantic_query,
             filters=filters,
             n_results=n_candidates,
             excluded_ids=excluded_ids,
+            **extra,
         )
 
         logger.debug("Retrieved %d candidates via semantic search", len(candidates))
@@ -495,6 +831,7 @@ class QuestionRetriever:
         n_candidates: int,
         excluded_ids: List[str],
         filters: dict,
+        category_balanced: bool = False,
     ) -> List[Question]:
         """Fallback retrieval strategies when primary semantic search fails.
 
@@ -522,17 +859,25 @@ class QuestionRetriever:
         if session.pack_id:
             return []
 
-        # Fallback 1: Simpler semantic query, same constraints
-        logger.debug("Fallback 1 - Simpler semantic query")
+        # #229 fix 3: after a balanced primary draw, fallback 1 (same filters)
+        # could only return what the draw rejected, and the other steps must not
+        # fall back to the fixed-sentence order, so they draw balanced as well.
         simple_query = "quiz question"
-        candidates = await self._store.search(
-            query_text=simple_query,
-            filters=dict(filters),
-            n_results=n_candidates,
-            excluded_ids=excluded_ids,
+        balanced = (
+            {"category_balanced": True, "rng": self._rng} if category_balanced else {}
         )
-        if candidates:
-            return candidates
+
+        # Fallback 1: Simpler semantic query, same constraints
+        if not category_balanced:
+            logger.debug("Fallback 1 - Simpler semantic query")
+            candidates = await self._store.search(
+                query_text=simple_query,
+                filters=dict(filters),
+                n_results=n_candidates,
+                excluded_ids=excluded_ids,
+            )
+            if candidates:
+                return candidates
 
         # Fallback 2: Try other difficulty levels with semantic search
         logger.debug("Fallback 2 - Other difficulties with semantic search")
@@ -542,10 +887,11 @@ class QuestionRetriever:
 
         for fallback_difficulty in difficulty_fallback:
             candidates = await self._store.search(
-                query_text=simple_query,
+                query_text=None if category_balanced else simple_query,
                 filters={**filters, "difficulty": fallback_difficulty},
                 n_results=n_candidates,
                 excluded_ids=excluded_ids,
+                **balanced,
             )
             if candidates:
                 logger.debug(
@@ -553,18 +899,69 @@ class QuestionRetriever:
                     len(candidates),
                     fallback_difficulty,
                 )
+                _record_difficulty_fallback(
+                    question_difficulty,
+                    fallback_difficulty,
+                    "other_difficulty",
+                    session.language,
+                    filters.get("category"),
+                )
                 return candidates
 
         # Fallback 3: Drop the difficulty constraint, keep everything else
         logger.debug("Fallback 3 - Minimal constraints")
         candidates = await self._store.search(
-            query_text="question",
+            query_text=None if category_balanced else "question",
             filters={k: v for k, v in filters.items() if k != "difficulty"},
             n_results=n_candidates,
             excluded_ids=excluded_ids,
+            **balanced,
         )
+        if candidates:
+            _record_difficulty_fallback(
+                question_difficulty,
+                "any",
+                "difficulty_dropped",
+                session.language,
+                filters.get("category"),
+            )
 
         return candidates
+
+    async def _unranked_candidates(
+        self,
+        filters: dict,
+        n_candidates: int,
+        excluded_ids: List[str],
+        language: Optional[str] = None,
+    ) -> List[Question]:
+        """Candidates without a query embedding (#235): the store's random
+        sample (the daily challenge's draw) under the SAME filters and
+        exclusions, then without difficulty, as ``_fallback_retrieval``'s last
+        step does. Rows a ranked search could not return stay out: expired ones
+        and ones without a stored embedding (the diversity pick that follows
+        would otherwise embed them on the spot)."""
+        for constraints in (
+            filters,
+            {k: v for k, v in filters.items() if k != "difficulty"},
+        ):
+            rows = await self._store.sample(
+                filters=constraints,
+                n_results=n_candidates,
+                excluded_ids=excluded_ids,
+            )
+            rows = [q for q in rows if q.embedding is not None and not q.is_expired()]
+            if rows:
+                if "difficulty" in filters and "difficulty" not in constraints:
+                    _record_difficulty_fallback(
+                        filters["difficulty"],
+                        "any",
+                        "unranked_difficulty_dropped",
+                        language,
+                        filters.get("category"),
+                    )
+                return rows
+        return []
 
     async def _handle_no_candidates(
         self, session: QuizSession, question_difficulty: str
@@ -643,7 +1040,7 @@ class QuestionRetriever:
 
         # If no questions asked yet, just pick randomly
         if not session.asked_question_ids:
-            return weighted_pick(candidates)
+            return weighted_pick(candidates, rng=self._rng)
 
         # Pack rows carry no embedding (see get_next_question), and embedding
         # every candidate on the fly would put one OpenAI call per pack
@@ -658,6 +1055,11 @@ class QuestionRetriever:
             # If can't retrieve recent questions, fall back to topic-based diversity
             return self._select_diverse_by_topic(candidates, session)
 
+        # #229 fix 3: not the same category twice in a row, when another is on offer.
+        last_category = recent_questions[-1].category
+        other = [c for c in candidates if c.category != last_category]
+        candidates = other or candidates
+
         # Score each candidate by semantic diversity
         scored_candidates = []
         for candidate in candidates:
@@ -671,7 +1073,7 @@ class QuestionRetriever:
 
         # Select from top 5 most diverse to maintain some randomness
         top_diverse = scored_candidates[:5]
-        selected, score = weighted_pick(top_diverse, key=lambda c: c[0])
+        selected, score = weighted_pick(top_diverse, key=lambda c: c[0], rng=self._rng)
 
         logger.debug("Selected question with diversity score %.3f", score)
         return selected
@@ -767,7 +1169,7 @@ class QuestionRetriever:
             diverse_candidates = candidates
 
         # Randomly select from diverse candidates
-        return weighted_pick(diverse_candidates)
+        return weighted_pick(diverse_candidates, rng=self._rng)
 
     async def search_questions(
         self,

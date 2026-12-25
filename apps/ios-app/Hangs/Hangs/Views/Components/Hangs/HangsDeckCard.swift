@@ -152,7 +152,7 @@ extension View {
     }
 }
 
-/// White capsule with the category name in caps — readable on every category fill.
+/// The category name in capitals, plain text in the deck card's ink (no pill): readable on every category fill.
 struct HangsCategoryChip: View {
     let name: String
     var identifier: String?
@@ -170,10 +170,13 @@ struct HangsCategoryChip: View {
             .font(.hangsOverline)
             .tracking(0.6)
             .lineLimit(1)
-            .foregroundStyle(Theme.Hangs.Category.chipText)
-            .padding(.horizontal, Theme.Hangs.Spacing.sm)
+            // The Repeat button shares the header row (#257.2): at large text the
+            // name shrinks to fit instead of being cut ("may be clipped" audit).
+            .minimumScaleFactor(0.6)
+            // Plain text in the card's own ink (founder 2026-12-11): a white pill read
+            // as a button next to Repeat. No fill, no side padding: the name starts at
+            // the question text's leading edge, in the card style's text colour.
             .frame(minHeight: DeckCardMetrics.chipHeight)
-            .background(Capsule().fill(Theme.Hangs.Category.chipFill))
     }
 }
 
@@ -228,7 +231,7 @@ struct HangsAnswerSticker: View {
 #if DEBUG
     #Preview {
         VStack(spacing: 16) {
-            HangsDeckCard(style: Theme.Hangs.Category.style(for: "geography-world"), categoryName: "Geografia a svet") {
+            HangsDeckCard(style: Theme.Hangs.Category.style(for: "geography-world"), categoryName: "Zemepis") {
                 Text("Ktoré mesto je hlavným mestom Austrálie?").font(.hangsDisplay(40))
             }
             HangsDeckCard(style: Theme.Hangs.Category.style(for: "sports"), categoryName: "Šport") {

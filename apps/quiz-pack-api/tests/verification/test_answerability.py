@@ -260,3 +260,34 @@ async def test_casual_gate_off_keeps_text_miss_drop(
     result = await checker.check(_question(category="entertainment"))
 
     assert result.reason == "wrong_answer"
+
+
+# --- 2026-12-12: OpenRouter 402 on a low balance ------------------------------
+
+
+@pytest.mark.asyncio
+async def test_provider_error_caps_output_and_is_logged(monkeypatch, caplog) -> None:
+    """Why: without an output cap OpenRouter reserves the model's full output
+    limit per request, so parallel checks ran out of credit (402) and the
+    questions shipped unchecked with no log line. The cap keeps the
+    reservation small; the warning makes an unchecked question visible."""
+    from quiz_shared.llm import factory as llm_factory
+
+    seen: dict[str, Any] = {}
+
+    class _Failing:
+        async def ainvoke(self, prompt: str) -> Any:
+            raise RuntimeError("402 in_flight_budget_exhausted")
+
+    def _chat_model(model: str, **kwargs: Any) -> _Failing:
+        seen.update(kwargs)
+        return _Failing()
+
+    monkeypatch.setattr(llm_factory, "chat_model", _chat_model)
+
+    with caplog.at_level("WARNING", logger="app.verification.answerability"):
+        result = await AnswerabilityChecker().check(_question())
+
+    assert result.reason == "check_unavailable"
+    assert 0 < seen["max_tokens"] <= 8192
+    assert "in_flight_budget_exhausted" in caplog.text

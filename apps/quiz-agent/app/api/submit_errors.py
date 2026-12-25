@@ -130,18 +130,27 @@ def submit_http_error(
 
 
 def retry_answer_error(
-    session, code: str, message: str, *, reason: str | None = None
+    session,
+    code: str,
+    message: str,
+    *,
+    reason: str | None = None,
+    heard: str | None = None,
 ) -> HTTPException:
     """A "say it again" 400: coded for `answer-codes` sessions, legacy string otherwise.
 
     ``code`` is ``no_speech`` (nothing usable was heard) or ``no_answer`` (speech,
     but no answer in it). Nothing was graded or charged in either case.
     ``reason`` is an optional finer cause next to ``code`` (``judge_unavailable``).
+    ``heard`` is the transcript text, for ``no_answer`` (#263 — beta feedback
+    2026-12-14); older builds ignore the extra key.
     """
     if has_capability(session, ANSWER_CODES):
         detail = {"code": code, "message": message}
         if reason:
             detail["reason"] = reason
+        if heard:
+            detail["heard"] = heard
         return HTTPException(status_code=400, detail=detail)
     return HTTPException(status_code=400, detail=message)
 

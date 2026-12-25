@@ -47,15 +47,16 @@ from typing import Any
 
 from quiz_shared.llm import factory as llm_factory
 
-from app import llm_usage
+from app import llm_usage, uk_policy
 from app.corpus import seed_gather
-from app.corpus.fresh_brief import AUDIENCE, freshness_window
+from app.corpus.fresh_brief import AUDIENCE, FUN_FACTS, freshness_window
 from app.corpus.seed_filters import (
     Seed,
     cite_filter,
     domestic_share,
     fame_cut,
     subject_cap,
+    topic_policy_cut,
 )
 from app.corpus.seed_gather import WIKI_LANGUAGE, ModelCall
 from app.corpus.seed_page_check import FetchText, check_pages
@@ -91,6 +92,12 @@ _SCENE = {
         "Czechia talked about. The rest are world mega-hits well known in Czechia "
         '(scope "world"). Skip the Slovak scene unless it is genuinely shared.'
     ),
+    "uk": (
+        'About 7 in 10 seeds come from the Ukrainian scene (scope "domestic"): '
+        "Ukrainian celebrities, TV shows, music, domestic hits and moments people "
+        "in Ukraine talked about. The rest are world mega-hits well known in "
+        'Ukraine (scope "world"). Skip the Russian scene entirely.'
+    ),
 }
 
 _PROMPT = """Today is {today}. From the news digest below, pick {count} seed facts for a voice trivia quiz played by {audience}.
@@ -99,6 +106,7 @@ A seed is one thing people talked about, one surprising angle a question can ask
 
 What to pick:
 - Fame first: pick a subject an ordinary adult who follows film, TV, music and celebrities only loosely has heard of, then find the surprising angle.
+- {fun_facts}
 - {scene}
 - Freshness: most seeds are about things that happened or came out {window}; the rest may be surprising facts about mega-famous films, songs, shows or games.
 - Skip award categories ("who won X"), directors, producers, puppeteers and other crew (famous singers and songwriters are fine), and topics only US audiences or fans would know.
@@ -140,16 +148,18 @@ class SeedResult:
 def build_pick_prompt(
     lang: str, today: date, ideas: list[str], digest: list[str]
 ) -> str:
-    return _PROMPT.format(
+    prompt = _PROMPT.format(
         today=today.isoformat(),
         count=TARGET_CANDIDATES,
         audience=AUDIENCE[lang],
+        fun_facts=FUN_FACTS,
         scene=_SCENE[lang],
         window=freshness_window(today),
         wiki=WIKI_LANGUAGE[lang],
         ideas="\n".join(ideas) or "- (none available today)",
         digest="\n".join(digest),
     )
+    return prompt + "\n\n" + uk_policy.UK_TOPIC_POLICY if lang == "uk" else prompt
 
 
 def gather_ideas(lang: str, today: date, client=None) -> list[str]:
@@ -298,6 +308,7 @@ async def research_seeds(
     seeds, result.page_check = await check_pages(seeds, fetch_page)
     if result.page_check["page_mismatch"]:
         dropped["page_mismatch"] = result.page_check["page_mismatch"]
+    seeds = topic_policy_cut(seeds, lang, dropped)
     seeds = subject_cap(seeds, dropped)
     if fame_of is None:
         fame_of = _wiki_fame_lookup(lang, today)

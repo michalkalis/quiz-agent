@@ -8,7 +8,8 @@
 //  app release. #214 adds an optional update nudge on Home and a full-screen
 //  maintenance message.
 //
-//  Fails open by design: until a fetch succeeds the app runs on
+//  Fails open by design: until a fetch succeeds the app runs on the config it
+//  fetched last time (kept on the phone, remote config 2026-11-26), else on
 //  `RemoteAppConfig.permissive`, and a failed fetch keeps whatever was last
 //  known. This endpoint must never be the reason someone cannot play.
 //
@@ -16,20 +17,37 @@
 import Combine
 import Foundation
 import os
+import StoreKit
 
 @MainActor
 final class AppConfigStore: ObservableObject {
     typealias Fetch = () async throws -> RemoteAppConfig
+    /// #236: the App Store country (alpha-3, "USA"); nil when StoreKit cannot tell.
+    typealias StorefrontLookup = () async -> String?
 
     @Published private(set) var config: RemoteAppConfig = .permissive
     @Published private var dismissedNotice: String?
     @Published private var dismissedRecommendedVersion: String?
+    /// #236: read only while the server hides family mode somewhere.
+    @Published private var storefrontCountry: String?
 
     private static let dismissedNoticeKey = "dismissedAppNotice"
     private static let dismissedRecommendedVersionKey = "dismissedRecommendedVersion"
+    private static let lastConfigKey = "lastAppConfig"
+
+    /// What the paywall names while no server has sent the Plus allowance.
+    static let defaultPlusMonthlyQuestions = 1000
+    /// #256 voice-only limit: the Trubbo Plus voice answers a month the
+    /// paywall names. `/app-config` does not send this number; it is the
+    /// server's `PLUS_MONTHLY_VOICE_LIMIT` default.
+    static let plusMonthlyVoiceAnswers = 1000
 
     private let fetch: Fetch
+    private let storefront: StorefrontLookup
     private let defaults: UserDefaults
+    /// Off for UI tests and seeded debug launches, whose fake configs must
+    /// not outlive the run.
+    private let remembersConfig: Bool
     private let appVersion: String
     private let interfaceLanguage: () -> String
     private var languageCode: String { interfaceLanguage() }
@@ -37,6 +55,10 @@ final class AppConfigStore: ObservableObject {
     /// The channel decides which minimum applies and where "update" leads.
     let isTestFlight: Bool
     private let isAppStoreBuild: Bool
+    /// #236: the build announces itself as TestFlight to the server
+    /// (`X-Build-Channel`, a TestFlight install or a development build): the
+    /// same test the server makes for family mode.
+    private let sendsTestFlightChannel: Bool
 
     var updateRequired: Bool {
         let minimum = isTestFlight ? config.minVersionTestflight : config.minVersionAppStore
@@ -60,6 +82,8 @@ final class AppConfigStore: ObservableObject {
 
     var ordersEnabled: Bool { config.ordersEnabled }
 
+    var plusMonthlyQuestions: Int { config.plusMonthlyQuestions ?? Self.defaultPlusMonthlyQuestions }
+
     /// #212: the Together button on Home. #217: in the App Store build it also
     /// needs its own switch, so the feature can stay hidden from the public
     /// until the founder and close friends have tested it.
@@ -71,6 +95,27 @@ final class AppConfigStore: ObservableObject {
 
     /// #204.9: the voice-settings experiment, read when a quiz round starts.
     var voiceExperiment: VoiceExperimentConfig? { config.voiceExperiment }
+
+    /// #232: share a quiz by link; every surface of it hides while off.
+    var sharedQuizEnabled: Bool { config.sharedQuizEnabled }
+
+    /// #242: the free rotating extra categories may show on Home.
+    var extraCategoriesEnabled: Bool { config.extraCategoriesEnabled }
+
+    /// #236: family mode „S deťmi“ may show on Home: on for this build's
+    /// channel (the server's own test, `family/rounds.py` family_mode_on) and
+    /// not hidden in this App Store country. With a country list set and the
+    /// country not known yet, it stays hidden: the list is the legal lever.
+    /// The topics list is the last gate: no topics, no mode.
+    var familyModeEnabled: Bool {
+        guard config.familyModeEnabled,
+              sendsTestFlightChannel || config.familyModeEnabledAppStore
+        else { return false }
+        let hidden = config.familyModeHiddenStorefronts
+        guard !hidden.isEmpty else { return true }
+        guard let storefrontCountry else { return false }
+        return !hidden.contains { $0.uppercased() == storefrontCountry.uppercased() }
+    }
 
     /// The notice to show on Home, nil once the player dismissed this text.
     /// A new text from the server shows again.
@@ -85,9 +130,15 @@ final class AppConfigStore: ObservableObject {
         appVersion: String = AppVersion.current,
         isTestFlight: Bool = BuildChannel.isTestFlight(),
         isAppStoreBuild: Bool = BuildChannel.isAppStoreBuild,
+        sendsTestFlightChannel: Bool = BuildChannel.debugSurfacesEnabled(),
+        storefront: @escaping StorefrontLookup = AppConfigStore.liveStorefront,
+        remembersConfig: Bool = AppConfigStore.remembersConfigByDefault,
         languageCode: @autoclosure @escaping () -> String = InterfaceLanguage.code
     ) {
         self.fetch = fetch
+        self.remembersConfig = remembersConfig
+        self.storefront = storefront
+        self.sendsTestFlightChannel = sendsTestFlightChannel
         self.defaults = defaults
         self.appVersion = appVersion
         self.isTestFlight = isTestFlight
@@ -103,14 +154,56 @@ final class AppConfigStore: ObservableObject {
         #endif
         dismissedNotice = defaults.string(forKey: Self.dismissedNoticeKey)
         dismissedRecommendedVersion = defaults.string(forKey: Self.dismissedRecommendedVersionKey)
+        if remembersConfig, let remembered = Self.remembered(in: defaults) {
+            config = remembered
+        }
+    }
+
+    /// The last config the server sent, so a launch without signal (tunnel,
+    /// flight) shows the switched-on features instead of hiding them until
+    /// the fetch lands. Maintenance is never restored: an old maintenance
+    /// flag must not block a player the server would let in.
+    private static func remembered(in defaults: UserDefaults) -> RemoteAppConfig? {
+        guard let data = defaults.data(forKey: lastConfigKey),
+              let config = try? JSONDecoder().decode(RemoteAppConfig.self, from: data)
+        else { return nil }
+        return config.withoutMaintenance
+    }
+
+    private func remember(_ config: RemoteAppConfig) {
+        guard remembersConfig else { return }
+        // A config that cannot be encoded is simply not remembered: the next
+        // launch falls back to the defaults, exactly the behaviour before.
+        guard let data = try? JSONEncoder().encode(config) else { return }
+        defaults.set(data, forKey: Self.lastConfigKey)
+    }
+
+    static var remembersConfigByDefault: Bool {
+        #if DEBUG
+            // Unit tests opt in per store: a config one test fetched must not
+            // reach the next test's AppState through `.standard`.
+            if UITestSupport.isUITesting
+                || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+                || debugSeed(arguments: CommandLine.arguments) != nil
+            {
+                return false
+            }
+        #endif
+        return true
     }
 
     /// Best-effort fetch at launch and on every return to the foreground.
     func refresh() async {
         do {
-            config = try await fetch()
+            let fetched = try await fetch()
+            config = fetched
+            remember(fetched)
         } catch {
             Logger.network.info("app-config fetch skipped: \(error.localizedDescription, privacy: .public)")
+        }
+        // #236: StoreKit is asked only when a country list needs the answer.
+        if !config.familyModeHiddenStorefronts.isEmpty, storefrontCountry == nil {
+            storefrontCountry = await storefront()
         }
     }
 
@@ -142,6 +235,10 @@ final class AppConfigStore: ObservableObject {
         isTestFlight ? config.recommendedVersionTestflight : config.recommendedVersionAppStore
     }
 
+    static func liveStorefront() async -> String? {
+        await Storefront.current?.countryCode
+    }
+
     /// Short timeout: this runs at launch and must never hold anything up.
     static func liveFetch() async throws -> RemoteAppConfig {
         #if DEBUG
@@ -164,7 +261,8 @@ final class AppConfigStore: ObservableObject {
         /// Launch arguments that show each state on the simulator without a
         /// backend: `--app-config-update-required`, `--app-config-orders-off`,
         /// `--app-config-notice`, `--app-config-update-recommended`,
-        /// `--app-config-maintenance` (#214), `--app-config-multiplayer` (#212); any `--ui-test-daily-*` flag
+        /// `--app-config-maintenance` (#214), `--app-config-multiplayer` (#212),
+        /// `--app-config-family` (#236), `--app-config-extra-categories` (#242); any `--ui-test-daily-*` flag
         /// turns the #205 daily challenge on.
         static func debugSeed(arguments: [String]) -> RemoteAppConfig? {
             let update = arguments.contains("--app-config-update-required")
@@ -174,7 +272,10 @@ final class AppConfigStore: ObservableObject {
             let maintenance = arguments.contains("--app-config-maintenance")
             let daily = DailyChallengeFixtures.isActive(arguments)
             let multiplayer = arguments.contains("--app-config-multiplayer")
-            guard update || ordersOff || notice || recommended || maintenance || daily || multiplayer else { return nil }
+            let sharedQuiz = arguments.contains("--app-config-shared-quiz")
+            let family = arguments.contains("--app-config-family")
+            let extraCategories = arguments.contains("--app-config-extra-categories")
+            guard update || ordersOff || notice || recommended || maintenance || daily || multiplayer || sharedQuiz || family || extraCategories else { return nil }
             return RemoteAppConfig(
                 minVersionAppStore: update ? "999" : nil,
                 minVersionTestflight: update ? "999" : nil,
@@ -182,13 +283,18 @@ final class AppConfigStore: ObservableObject {
                 notice: notice ? RemoteAppConfig.Notice(
                     sk: "Dnes od 22:00 prebieha údržba. Kvíz môže byť krátko nedostupný.",
                     cs: "Dnes od 22:00 probíhá údržba. Kvíz může být krátce nedostupný.",
-                    en: "Maintenance tonight from 22:00. Quizzes may be briefly unavailable."
+                    en: "Maintenance tonight from 22:00. Quizzes may be briefly unavailable.",
+                    uk: "Сьогодні з 22:00 технічні роботи. Вікторина може бути недоступна недовго."
                 ) : nil,
                 dailyChallengeEnabled: daily,
                 recommendedVersionAppStore: recommended ? "999" : nil,
                 recommendedVersionTestflight: recommended ? "999" : nil,
                 maintenanceEnabled: maintenance,
-                multiplayerEnabled: multiplayer
+                multiplayerEnabled: multiplayer,
+                sharedQuizEnabled: sharedQuiz,
+                familyModeEnabled: family,
+                familyModeEnabledAppStore: family,
+                extraCategoriesEnabled: extraCategories
             )
         }
     #endif

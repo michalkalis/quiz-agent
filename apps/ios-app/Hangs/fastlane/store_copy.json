@@ -4,16 +4,16 @@
   "feedback_email": "hello@missinghue.com",
   "privacy_policy_url": "https://trubbo.app/privacy",
   "beta_description": {
-   "en-GB": "Trubbo is a trivia quiz you play with your voice: it reads each question aloud and you answer out loud in your own words. Thanks for testing! We especially want to hear where your spoken answer was misunderstood, which questions are wrong or unclear, and anything that confused you. Purchases in TestFlight are test purchases and are not charged.",
-   "en-US": "Trubbo is a trivia quiz you play with your voice: it reads each question aloud and you answer out loud in your own words. Thanks for testing! We especially want to hear where your spoken answer was misunderstood, which questions are wrong or unclear, and anything that confused you. Purchases in TestFlight are test purchases and are not charged.",
-   "sk": "Trubbo je vedomostný kvíz, ktorý hráš hlasom: otázku ti prečíta a ty odpovieš nahlas vlastnými slovami. Ďakujeme, že testuješ! Najviac nás zaujíma, kde appka nepochopila tvoju odpoveď, ktoré otázky sú zlé alebo nejasné a čokoľvek, čo ťa zmiatlo. Nákupy v TestFlighte sú testovacie a nič sa nezaplatí.",
-   "cs": "Trubbo je vědomostní kvíz, který hraješ hlasem: otázku ti přečte a ty odpovíš nahlas vlastními slovy. Díky, že testuješ! Nejvíc nás zajímá, kde appka nepochopila tvou odpověď, které otázky jsou špatně nebo nejasné a cokoli, co tě zmátlo. Nákupy v TestFlightu jsou testovací a nic se nezaplatí."
+   "en-GB": "Trubbo is a trivia quiz you play with your voice: it reads each question aloud and you answer out loud in your own words. Thanks for testing! We especially want to hear where your spoken answer was misunderstood, which questions are wrong or unclear, and anything that confused you. Purchases in TestFlight are test purchases and are not charged. To compare two speech recognisers we keep the text of your spoken answers for 30 days, then delete it. We keep no voice recordings for this.",
+   "en-US": "Trubbo is a trivia quiz you play with your voice: it reads each question aloud and you answer out loud in your own words. Thanks for testing! We especially want to hear where your spoken answer was misunderstood, which questions are wrong or unclear, and anything that confused you. Purchases in TestFlight are test purchases and are not charged. To compare two speech recognisers we keep the text of your spoken answers for 30 days, then delete it. We keep no voice recordings for this.",
+   "sk": "Trubbo je vedomostný kvíz, ktorý hráš hlasom: otázku ti prečíta a ty odpovieš nahlas vlastnými slovami. Ďakujeme, že testuješ! Najviac nás zaujíma, kde appka nepochopila tvoju odpoveď, ktoré otázky sú zlé alebo nejasné a čokoľvek, čo ťa zmiatlo. Nákupy v TestFlighte sú testovacie a nič sa nezaplatí. Aby sme porovnali dva rozpoznávače reči, ukladáme na 30 dní text tvojich hovorených odpovedí, potom ho zmažeme. Nahrávky hlasu kvôli tomu neukladáme.",
+   "cs": "Trubbo je vědomostní kvíz, který hraješ hlasem: otázku ti přečte a ty odpovíš nahlas vlastními slovy. Díky, že testuješ! Nejvíc nás zajímá, kde appka nepochopila tvou odpověď, které otázky jsou špatně nebo nejasné a cokoli, co tě zmátlo. Nákupy v TestFlightu jsou testovací a nic se nezaplatí. Abychom porovnali dva rozpoznávače řeči, ukládáme na 30 dní text tvých mluvených odpovědí, potom ho smažeme. Nahrávky hlasu kvůli tomu neukládáme."
   },
   "what_to_test": {
-   "en-GB": "First public beta. Please try:\n• A whole quiz by voice, also with background noise\n• Answering in your own words and the voice commands: start, ok, next, repeat, skip\n• Your own pack on a topic you like: Settings › Create a pack\n• Purchases: free test purchases, nothing is charged\n\nWrong or unclear question? Tap ⋯ › Rate question. Anything else: Settings › Send feedback, or take a screenshot and send it through TestFlight.",
-   "en-US": "First public beta. Please try:\n• A whole quiz by voice, also with background noise\n• Answering in your own words and the voice commands: start, ok, next, repeat, skip\n• Your own pack on a topic you like: Settings › Create a pack\n• Purchases: free test purchases, nothing is charged\n\nWrong or unclear question? Tap ⋯ › Rate question. Anything else: Settings › Send feedback, or take a screenshot and send it through TestFlight.",
-   "sk": "Prvá verejná beta. Vyskúšaj prosím:\n• Celý kvíz hlasom, aj s hlukom v pozadí\n• Odpovede vlastnými slovami a hlasové povely: štart, ok, ďalej, zopakuj, preskoč\n• Vlastný balík na tému, ktorá ťa baví: Nastavenia › Vytvor balík\n• Nákupy: sú testovacie, nič sa nezaplatí\n\nZlá alebo nejasná otázka? Ťukni na ⋯ › Ohodnoť otázku. Všetko ostatné: Nastavenia › Odošli spätnú väzbu, alebo urob screenshot a pošli ho cez TestFlight.",
-   "cs": "První veřejná beta. Vyzkoušej prosím:\n• Celý kvíz hlasem, i s hlukem v pozadí\n• Odpovědi vlastními slovy a hlasové povely: start, ok, dál, zopakuj, přeskoč\n• Vlastní balíček na téma, které tě baví: Nastavení › Vytvoř balíček\n• Nákupy: jsou testovací, nic se nezaplatí\n\nŠpatná nebo nejasná otázka? Ťukni na ⋯ › Ohodnoť otázku. Všechno ostatní: Nastavení › Odešli zpětnou vazbu, nebo udělej screenshot a pošli ho přes TestFlight."
+   "en-GB": "New in this beta. Please try:\n• The new Home: turn Voice and Timed on or off, then tap Start\n• With Voice on, say \"Start\" and play a whole quiz without touching the phone\n• The buttons in the quiz: they fill up as Trubbo recognises your command\n• Together, now on Home next to Start. Playing with kids? Pick Topics for kids\n• Report question, right in the quiz. If your correct answer was not accepted, choose My answer should have counted\n\nAnything else: Settings › Send feedback, or take a screenshot and send it through TestFlight.",
+   "en-US": "New in this beta. Please try:\n• The new Home: turn Voice and Timed on or off, then tap Start\n• With Voice on, say \"Start\" and play a whole quiz without touching the phone\n• The buttons in the quiz: they fill up as Trubbo recognises your command\n• Together, now on Home next to Start. Playing with kids? Pick Topics for kids\n• Report question, right in the quiz. If your correct answer was not accepted, choose My answer should have counted\n\nAnything else: Settings › Send feedback, or take a screenshot and send it through TestFlight.",
+   "sk": "Novinky v tejto bete. Vyskúšaj prosím:\n• Nový úvod: zapni alebo vypni Hlasom a Na čas a ťukni na Štart\n• So zapnutým hlasom povedz „Štart“ a zahraj celý kvíz bez dotyku telefónu\n• Tlačidlá v kvíze: plnia sa, keď Trubbo rozpoznáva tvoj povel\n• Spolu, teraz na úvode vedľa Štartu. Hráš s deťmi? Vyber Témy pre deti\n• Nahlás otázku, priamo v kvíze. Ak Trubbo neuznal tvoju správnu odpoveď, vyber Moju odpoveď to neuznalo\n\nVšetko ostatné: Nastavenia › Odošli spätnú väzbu, alebo urob screenshot a pošli ho cez TestFlight.",
+   "cs": "Novinky v této betě. Vyzkoušej prosím:\n• Nový úvod: zapni nebo vypni Hlasem a Na čas a ťukni na Start\n• Se zapnutým hlasem řekni „Start“ a zahraj celý kvíz bez doteku telefonu\n• Tlačítka v kvízu: plní se, když Trubbo rozpoznává tvůj povel\n• Spolu, teď na úvodu vedle Startu. Hraješ s dětmi? Vyber Témata pro děti\n• Nahlas otázku, přímo v kvízu. Pokud Trubbo neuznal tvou správnou odpověď, vyber Moji odpověď to neuznalo\n\nVšechno ostatní: Nastavení › Odešli zpětnou vazbu, nebo udělej screenshot a pošli ho přes TestFlight."
   }
  },
  "in_app_purchases": {
@@ -26,37 +26,45 @@
   "com.carquiz.unlimited.monthly": {
    "en-GB": [
     "Trubbo Plus",
-    "1,000 questions a month"
+    "1,000 voice answers a month"
    ],
    "en-US": [
     "Trubbo Plus",
-    "1,000 questions a month"
+    "1,000 voice answers a month"
    ],
    "sk": [
     "Trubbo Plus",
-    "1 000 otázok mesačne"
+    "1 000 hlasových odpovedí mesačne"
    ],
    "cs": [
     "Trubbo Plus",
-    "1 000 otázek měsíčně"
+    "1 000 hlasových odpovědí měsíčně"
+   ],
+   "uk": [
+    "Trubbo Plus",
+    "1 000 голосових відповідей на місяць"
    ]
   },
   "com.carquiz.pack.questions100": {
    "en-GB": [
-    "100 Question Pack",
-    "100 extra questions that never expire"
+    "Voice pack 100",
+    "100 voice answers that never expire"
    ],
    "en-US": [
-    "100 Question Pack",
-    "100 extra questions that never expire"
+    "Voice pack 100",
+    "100 voice answers that never expire"
    ],
    "sk": [
-    "Balík 100 otázok",
-    "100 otázok navyše, ktoré nikdy nevypršia"
+    "Hlasový balík 100",
+    "100 hlasových odpovedí, ktoré nikdy nevypršia"
    ],
    "cs": [
-    "Balíček 100 otázek",
-    "100 otázek navíc, které nikdy nevyprší"
+    "Hlasový balíček 100",
+    "100 hlasových odpovědí, které nikdy nevyprší"
+   ],
+   "uk": [
+    "Голосовий набір 100",
+    "100 голосових відповідей без терміну дії"
    ]
   },
   "pack_30": {
@@ -95,6 +103,11 @@
     "10 otázek na téma, které si vybereš"
    ]
   }
+ },
+ "iap_prices": {
+  "_comment": "Customer price in each product's base territory; the iap-price step changes ASC when it differs (other territories follow Apple's equalization). 2026-11-09 founder: pack_30 8.99 -> 6.99. 2026-12-03 founder: 100 question pack 2.99 -> 1.99 (#256).",
+  "pack_30": "6.99",
+  "com.carquiz.pack.questions100": "1.99"
  },
  "iap_create": {
   "_comment": "Consumables the iap-create step creates when missing in App Store Connect (existing ones are never changed). price = customer price in the base territory copied from `mirror`; availability is copied from `mirror`; other territories follow Apple's equalization.",

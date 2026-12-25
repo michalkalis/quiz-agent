@@ -10,8 +10,9 @@ only. Uses the Pages Reels API (start → hosted file_url upload → finish).
 - Idempotent: a reel whose caption is already a recent Page reel's
   description counts as published.
 
-One-time setup, after FB_USER_TOKEN (long-lived, from the Access Token Tool)
-is in the root .env:
+One-time setup, after FB_USER_TOKEN (long-lived: Graph API Explorer token
+with pages_show_list, pages_read_engagement, pages_manage_posts,
+read_insights, then Access Token Debugger > Extend) is in the root .env:
 
     uv run --no-sync python apps/social-studio/scripts/fb_pages.py --setup
 
@@ -61,6 +62,21 @@ def recent_descriptions(token: str) -> tuple[str, set[str]]:
     return page, {r.get("description", "").strip() for r in reels.get("data", [])}
 
 
+def read_reel(vid: str, token: str) -> dict:
+    """Status of a reel; {} while Facebook cannot load the new video yet.
+
+    Right after publishing, the Graph API sometimes answers "object does not
+    exist" (code 100) for a reel that is already live on the Page. Failing
+    there turned a published reel into a red run, so it counts as not ready.
+    """
+    try:
+        return call("GET", vid, token, fields="status,permalink_url")
+    except RuntimeError as e:
+        if '"code":100' not in str(e):
+            raise
+        return {}
+
+
 def publish_reel(post: dict, page: str, token: str) -> str:
     video = next(u for u in post["media_urls"] if u.endswith(".mp4"))
     vid = call("POST", f"{page}/video_reels", token, upload_phase="start")["video_id"]
@@ -87,13 +103,12 @@ def publish_reel(post: dict, page: str, token: str) -> str:
         description=post["caption"],
     )
     for _ in range(30):  # processing usually takes under a minute
-        status = call("GET", vid, token, fields="status")["status"]
+        info = read_reel(vid, token)
+        status = info.get("status", {})
         if status.get("video_status") == "error":
             raise RuntimeError(f"reel {vid}: {json.dumps(status)[:300]}")
         if status.get("publishing_phase", {}).get("status") == "complete":
-            return call("GET", vid, token, fields="permalink_url").get(
-                "permalink_url", vid
-            )
+            return info.get("permalink_url", vid)
         time.sleep(10)
     raise RuntimeError(f"reel {vid}: not published after 5 min")
 
@@ -124,6 +139,15 @@ def setup() -> None:
         if name not in by_name:
             print(f"{key}: Page {name!r} not granted (got {sorted(by_name)})")
             continue
+        # A Page token from a short-lived user token dies within the hour and
+        # would break publishing, so it never overwrites a working one.
+        info = call("GET", "debug_token", by_name[name], input_token=by_name[name])
+        info = info.get("data", {})
+        if info.get("expires_at", 1) != 0:
+            print(f"{key}: Page token expires, not saved (extend FB_USER_TOKEN first)")
+            continue
+        if "read_insights" not in info.get("scopes", []):
+            print(f"{key}: note, no read_insights, Page stats stay unreadable")
         set_key(env, key, by_name[name], quote_mode="never")
         subprocess.run(
             ["gh", "secret", "set", key], input=by_name[name].encode(), check=True

@@ -1,0 +1,147 @@
+{
+ "keep": [
+  "6970d9b2-f176-4fbb-8ae4-e2484ebb9cb4",
+  "b3d6fc23-84e7-47cf-ad28-8d6b2f56ade3",
+  "db56e02c-4f60-4cab-8fbf-04385db7cadc",
+  "194fe065-2570-4bb9-aef2-18cd247da1a3",
+  "b109b5c9-70c5-49af-8504-6338e87b583e",
+  "9821ce32-3c6c-4a49-9a9c-7468176cee61",
+  "17b96af2-718c-48ed-b998-d038a785d0fe",
+  "2640d24e-63fd-4f97-a9bd-7e2fdb710fcf",
+  "86f6f94e-5cb9-4eb2-adad-f86fb5b26565",
+  "d6d9a8a6-5642-4b57-9440-aca729a67310",
+  "4aa20135-5788-41c2-8987-c27a97e4a9df",
+  "62a08175-fe02-439e-827a-bccfc178eb25",
+  "79e35b83-0343-446e-a8c5-e4111188ef61",
+  "10d4b791-d922-4eeb-974b-8322c1ccdf61",
+  "a40eeae2-7c85-4dc2-97c3-dfb5c93383fe",
+  "e07d6a9d-51b9-474d-9ab3-ac98c48d715a",
+  "6d2bb152-cb4a-48be-b49b-4fe703803b31",
+  "c533d173-258c-4844-bdf1-9cd34d64cbc7",
+  "637b8afc-9757-4195-aad7-a33f4c8ed718",
+  "17fbd5f0-68e9-4587-b94b-5222a58a39a4",
+  "f55bc768-097d-440c-a852-d27d010cb6e5",
+  "28e87770-465d-4734-8d9b-8f7051ece504",
+  "e67b8f8c-28ea-44e5-bb85-82d46fcf9eae",
+  "75e6f01a-1ae1-46af-8858-6418e3d1611a",
+  "2ffed688-73a8-4ca6-959b-c1d716d1c099",
+  "e8ab2333-5982-48ff-91d6-8e4f17f9fc4d",
+  "15660e11-4ac2-4a16-88f0-d2c8aa7e5346",
+  "f228c489-fb72-40aa-ac39-800d9e5524f4",
+  "4e46875a-cec4-431b-a153-3d7f4991cabf",
+  "52b5f351-033e-4da8-ac74-3798f123f8c1",
+  "b6436913-8296-4099-800d-ac4906cddd4c"
+ ],
+ "drop": [
+  {
+   "id": "4989e8ff-55ba-429e-93d9-71b72c69aeb0",
+   "why": "violence",
+   "note": "explanation centres on Vezina collapsing and dying of TB; the question itself is fine",
+   "pass": 1
+  },
+  {
+   "id": "ad344e65-18dd-4975-a635-f2e5127ea415",
+   "why": "dup_set",
+   "note": "same as kept 'хет-трик Горді Хау -> бійка'",
+   "pass": 1
+  },
+  {
+   "id": "1279912f-c8a9-45fa-a015-41d17bee4a52",
+   "why": "dup_live",
+   "note": "LIVE: Abramenko discipline -> лижна акробатика",
+   "pass": 1
+  },
+  {
+   "id": "1d143837-6813-4289-b2fa-0a70b851f2f4",
+   "why": "fact_doubt",
+   "note": "explanation: 'first after Ammann to defend an individual title' is wrong (Ammann's titles not consecutive; Nykänen defended in 1988)",
+   "pass": 1
+  },
+  {
+   "id": "18092cb7-c7e1-4908-b6d1-30bb2454a38b",
+   "why": "dup_live",
+   "note": "LIVE: Torvill and Dean -> Болеро",
+   "pass": 1
+  },
+  {
+   "id": "76fafaab-0e9c-41d9-86ab-46805a1807b3",
+   "why": "may_change",
+   "note": "current record; explanation names Origone 2016 but the source gives Simon Billy 2023",
+   "pass": 1
+  },
+  {
+   "id": "909da032-84df-400b-ace6-f3cd2e199622",
+   "why": "tone",
+   "note": "too easy, 'найшвидша' gives away 'швидкісний спуск'",
+   "pass": 1
+  },
+  {
+   "id": "44aab00a-5905-41bc-8a0b-2b6ae2ed714b",
+   "why": "dup_set",
+   "note": "same as kept skeleton question",
+   "pass": 1
+  },
+  {
+   "id": "e6167507-2fda-4872-aec1-66497cde63c4",
+   "why": "dup_set",
+   "note": "kept: first Winter Olympics 1924 -> Монблан, same fact",
+   "pass": 1
+  },
+  {
+   "id": "01bd0333-7d3d-44ad-9cc2-956e796cd85b",
+   "why": "dup_set",
+   "note": "identical to kept row",
+   "pass": 1
+  },
+  {
+   "id": "8d66714f-52e9-449c-8c51-11d5b86bef5b",
+   "why": "dup_set",
+   "note": "kept: most Winter Olympic medals -> Норвегія",
+   "pass": 1
+  },
+  {
+   "id": "47ba4e95-a40c-48d9-9834-7b2d18ec068c",
+   "why": "tone",
+   "note": "lead-in sentence before the question",
+   "pass": 1
+  },
+  {
+   "id": "fe05ecb5-1ec0-4353-9586-67d37fb4c31a",
+   "why": "may_change",
+   "note": "title count changes; explanation says 4, source already lists 5 (2025-26)",
+   "pass": 1
+  },
+  {
+   "id": "538a59ea-9520-4470-a24c-45f98398951f",
+   "why": "dup_set",
+   "note": "overlaps b6436913 (66 = upside-down 99); 52b5f351 states the number in its question",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "db56e02c-4f60-4cab-8fbf-04385db7cadc",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Hat-trick",
+   "why": "The answer is right, but the source excerpt is about bench minor penalties and doesn't support the hat-trick claim. Better source: the Wikipedia Hat-trick article, which covers hats thrown on the ice and the cricket origin."
+  },
+  {
+   "id": "db56e02c-4f60-4cab-8fbf-04385db7cadc",
+   "field": "source_excerpt",
+   "new": "In ice hockey, it is customary for fans to throw hats onto the ice after a player scores a hat-trick.",
+   "why": "The answer is right, but the source excerpt is about bench minor penalties and doesn't support the hat-trick claim. Better source: the Wikipedia Hat-trick article, which covers hats thrown on the ice and the cricket origin."
+  },
+  {
+   "id": "2ffed688-73a8-4ca6-959b-c1d716d1c099",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Ski-Doo",
+   "why": "Факт правильний (Бомбардьє, 1959, Квебек, Канада). Вихідний URL нестандартний (www.wikipedia.org), краще en.wikipedia.org."
+  },
+  {
+   "id": "52b5f351-033e-4da8-ac74-3798f123f8c1",
+   "field": "explanation",
+   "new": "Ягр набрав у НХЛ 1921 очко, а Лем'є — 1723. Більше за чеха має лише Вейн Ґрецкі, бо Ягр грав у лізі аж до 45 років.",
+   "why": "Ягр 1921 очко, друге місце після Грецкі, підтверджено. Але в НХЛ він востаннє грав у 45 років (нар. лютий 1972, сезон 2017/18), а не до 46."
+  }
+ ]
+}

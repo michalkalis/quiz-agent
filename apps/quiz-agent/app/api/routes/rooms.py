@@ -7,24 +7,35 @@ host keeps driving it through the existing ``/sessions/{id}`` routes.
 
 from __future__ import annotations
 
-from typing import List, Literal, Optional
+from typing import Annotated, List, Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, BeforeValidator, Field
 
+from ... import app_switches
 from ...auth.identity import AuthSubject
 from ...config import get_settings
 from ...rate_limit import fly_client_ip, limiter
+from ...family.rounds import build_channel, family_mode_on
 from ...rooms.network import collect_keys, network_key
 from quiz_shared.models.room import RoomGame
+from quiz_shared.utils.user_text import clean_user_text
 
 from ...rooms.service import NearbyRoom, RoomError, RoomService
-from ..deps import get_rooms, require_auth_or_grace
+from ..deps import get_auth_sessionmaker, get_rooms, require_auth_or_grace
 from .room_view import GameView, game_view, stable
 
 router = APIRouter()
 
-_NAME = Field(min_length=1, max_length=24)
+# Other players see this name (lobby, results, the nearby list), so it is one
+# line of visible text: no bidi tricks, no line breaks, not blank.
+_PlayerName = Annotated[
+    str,
+    BeforeValidator(
+        lambda v: " ".join(clean_user_text(v).split()) if isinstance(v, str) else v
+    ),
+    Field(min_length=1, max_length=24),
+]
 _TICKETS = Field(default_factory=list, max_length=4)
 
 
@@ -35,12 +46,15 @@ class NetProbeResponse(BaseModel):
 
 class CreateRoomRequest(BaseModel):
     session_id: str
-    host_name: str = _NAME
+    host_name: _PlayerName
     net_tickets: List[str] = _TICKETS
     # #212.2: the host's choices, the same for every player.
     reveal_mode: Literal["question", "round"] = "question"
     thinking_seconds: int = Field(10, ge=3, le=60)
     reads_aloud: bool = True
+    # #240.9: the host's current room. It moves to this session with its
+    # players, link and QR (play again, or other content in the lobby).
+    room_id: Optional[str] = Field(None, max_length=64)
 
 
 class RoomResponse(BaseModel):
@@ -65,7 +79,7 @@ class NearbyResponse(BaseModel):
 
 
 class JoinRoomRequest(BaseModel):
-    display_name: str = _NAME
+    display_name: _PlayerName
     join_token: Optional[str] = Field(None, max_length=64)
     room_id: Optional[str] = Field(None, max_length=64)
     net_tickets: List[str] = _TICKETS
@@ -91,6 +105,20 @@ class RoomStateResponse(GameView):
     question_number: Optional[int] = None
     max_questions: Optional[int] = None
     players: Optional[List[RoomPlayer]] = None
+    same_network: Optional[bool] = Field(
+        None,
+        description="Join reply only (#249.4): the guest is on the host's "
+        "network (true) or elsewhere (false); absent when either is unknown",
+    )
+
+
+PARTIAL_PACK_MIN_BUILD = "room_partial_pack_min_build"
+KIDS_MIN_BUILD = "room_kids_min_build"
+
+
+def _int_or_none(value) -> Optional[int]:
+    """A build switch: a number, or None for unset / 0 (no build check)."""
+    return int(value) or None if value else None
 
 
 def subject_or_401(subject: AuthSubject) -> str:
@@ -143,6 +171,10 @@ async def create_room(
     subject_id = subject_or_401(subject)
     service = service_or_404(rooms)
     keys = _keys(request, body.net_tickets, subject_id, service)
+    switches = app_switches.effective(
+        get_settings(),
+        await app_switches.cached_overrides(get_auth_sessionmaker(request)),
+    )
     try:
         room, _ = await service.create(
             body.session_id,
@@ -154,6 +186,19 @@ async def create_room(
                 thinking_seconds=body.thinking_seconds,
                 reads_aloud=body.reads_aloud,
             ),
+            # #232.2: a finished custom pack plays together behind this switch.
+            allow_pack=bool(switches["shared_quiz_enabled"]),
+            room_id=body.room_id,
+            # #256 task 256.6b: and one still being made, for new builds only.
+            partial_pack_min_build=_int_or_none(switches[PARTIAL_PACK_MIN_BUILD]),
+            # #257: a kids topic plays together when family mode is on for the
+            # caller (as solo), for builds at or above the switch.
+            family_on=await family_mode_on(
+                get_settings(),
+                get_auth_sessionmaker(request),
+                build_channel(request.headers),
+            ),
+            kids_min_build=_int_or_none(switches[KIDS_MIN_BUILD]),
         )
     except RoomError as e:
         raise_http(e)
@@ -192,18 +237,27 @@ async def join_room(
 ):
     subject_id = subject_or_401(subject)
     service = service_or_404(rooms)
+    keys = _keys(request, body.net_tickets, subject_id, service)
     try:
         room = await service.resolve(
-            subject_id,
-            _keys(request, body.net_tickets, subject_id, service),
-            join_token=body.join_token,
-            room_id=body.room_id,
+            subject_id, keys, join_token=body.join_token, room_id=body.room_id
         )
         via = body.via if body.join_token else "nearby"
         await service.join(room, subject_id, body.display_name, via)
     except RoomError as e:
         raise_http(e)
-    return await state_reply(service, room.room_id, subject_id, since=None)
+    reply = await state_reply(service, room.room_id, subject_id, since=None)
+    reply.same_network = same_network(room, keys)
+    return reply
+
+
+def same_network(room, keys: dict[str, str]) -> Optional[bool]:
+    """#249.4: the guest's phone reads the questions aloud by default only
+    away from the host (same address check as the nearby list, rooms.network)."""
+    host = {room.net_v4, room.net_v6} - {None}
+    if not host or not keys:
+        return None
+    return bool(host & set(keys.values()))
 
 
 @router.delete("/rooms/{room_id}/players/{participant_id}", status_code=204)
@@ -260,7 +314,9 @@ def _status(session) -> str:
 
 
 def _state(room_id, session, you, *, since) -> RoomStateResponse:
-    version = session._store_version
+    # #240.9: a room that moved to a new session keeps counting up.
+    game = session.room_game
+    version = session._store_version + (game.version_base if game else 0)
     if since is not None and since == version and stable(session):
         return RoomStateResponse(room_id=room_id, version=version, changed=False)
     return RoomStateResponse(

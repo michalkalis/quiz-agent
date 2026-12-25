@@ -1,0 +1,121 @@
+{
+ "keep": [],
+ "fix": [
+  {
+   "id": "d5af2aae",
+   "changes": {
+    "possible_answers": {
+     "a": "Від крамниці ірисок по сусідству",
+     "b": "Від спонсора — кондитерської фабрики",
+     "c": "Від «липкої», тягучої гри в обороні",
+     "d": "Від ласощів для гравців за перемогу"
+    }
+   },
+   "why": "option shortened to the 40-character cap (merge check)"
+  },
+  {
+   "id": "e6cc5b82",
+   "changes": {
+    "possible_answers": {
+     "a": "Із прізвиська їхнього шкільного вчителя",
+     "b": "Із розгромної рецензії на їхній гурт",
+     "c": "Із назви французького мультфільму",
+     "d": "Із напису на стіні паризького клубу"
+    }
+   },
+   "why": "option shortened to the 40-character cap (merge check)"
+  }
+ ],
+ "drop": [
+  {
+   "id": "9eb02375",
+   "why": "MCQ trim to <= 30 % multiple choice: Sommelier recommends wine: guessable by anyone, nothing to learn"
+  },
+  {
+   "id": "9e1b8b19",
+   "why": "MCQ trim to <= 30 % multiple choice: Duplicates the vergun topic (58572d4b is stronger); plain recall"
+  },
+  {
+   "id": "2ada7f15",
+   "why": "MCQ trim to <= 30 % multiple choice: Duplicates funicular-to-Podil question; plain Kyiv recall"
+  },
+  {
+   "id": "e62bbe9e",
+   "why": "MCQ trim to <= 30 % multiple choice: Capsaicin is school-level recall; overlaps chili/milk question"
+  },
+  {
+   "id": "4b0e92ac",
+   "why": "MCQ trim to <= 30 % multiple choice: Latte = milk is common knowledge, guessable"
+  },
+  {
+   "id": "ce159e8e",
+   "why": "MCQ trim to <= 30 % multiple choice: Shevchenko's cherry orchard is known to every Ukrainian player"
+  },
+  {
+   "id": "3d543d04",
+   "why": "MCQ trim to <= 30 % multiple choice: Earl of Sandwich is common knowledge; 'English' gives it away"
+  },
+  {
+   "id": "2f46ffc2",
+   "why": "MCQ trim to <= 30 % multiple choice: Answer contains the brand name, stands out; only three options"
+  },
+  {
+   "id": "e22ae05e",
+   "why": "MCQ trim to <= 30 % multiple choice: Ratatouille set in Paris is common knowledge"
+  },
+  {
+   "id": "e6357c87",
+   "why": "MCQ trim to <= 30 % multiple choice: Ankara as capital is a well-worn trick; easy elimination"
+  },
+  {
+   "id": "df0d2e79",
+   "why": "MCQ trim to <= 30 % multiple choice: Switzerland keeping the franc is common knowledge"
+  },
+  {
+   "id": "0895b770",
+   "why": "MCQ trim to <= 30 % multiple choice: Alaska vs Texas is a common-knowledge 50/50"
+  },
+  {
+   "id": "d07aee09",
+   "why": "MCQ trim to <= 30 % multiple choice: Colorado carved the Grand Canyon: plain, widely known recall"
+  },
+  {
+   "id": "83d5a710",
+   "why": "MCQ trim to <= 30 % multiple choice: Vatican inside Rome is obvious; third Vatican item in the batch"
+  },
+  {
+   "id": "88d77f9e",
+   "why": "MCQ trim to <= 30 % multiple choice: Plain recall; overlaps the stronger Southern Bug question 0c07e523"
+  },
+  {
+   "id": "d46bf78d",
+   "why": "MCQ trim to <= 30 % multiple choice: Dull area figure; 1.3/13/130/1300 hectares awkward to read aloud"
+  },
+  {
+   "id": "27739cfe",
+   "why": "MCQ trim to <= 30 % multiple choice: Ukrainian word 'одинадцятиметровий' gives the answer away"
+  },
+  {
+   "id": "558f8ed7",
+   "why": "MCQ trim to <= 30 % multiple choice: 'Houston' plus 'problem' points straight at Apollo 13"
+  },
+  {
+   "id": "9355015d",
+   "why": "MCQ trim to <= 30 % multiple choice: 500 sheets in a ream: dull trivia, little to learn"
+  },
+  {
+   "id": "2c487123",
+   "why": "MCQ trim to <= 30 % multiple choice: Three stars in Orion's Belt is common knowledge, dull"
+  },
+  {
+   "id": "5802f9d2",
+   "why": "MCQ trim to <= 30 % multiple choice: Options are long clauses, awkward to read aloud and recall by voice"
+  },
+  {
+   "id": "dc9945f7",
+   "why": "MCQ trim to <= 30 % multiple choice: 'Lightning Bolt' nickname is guessable from the name itself"
+  }
+ ],
+ "opened": [],
+ "factual_errors": []
+}

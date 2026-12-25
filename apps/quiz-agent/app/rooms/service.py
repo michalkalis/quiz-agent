@@ -9,7 +9,7 @@ lease and optimistic-version rules cover it and any machine can serve it.
 from __future__ import annotations
 
 import secrets
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 
 from quiz_shared.models.participant import Participant
@@ -17,7 +17,9 @@ from quiz_shared.models.phase import SessionPhase
 from quiz_shared.models.room import RoomGame
 from quiz_shared.models.session import QuizSession
 
+from ..analytics.recorder import app_version_var
 from ..session.manager import SessionManager
+from ..usage.voice_only import build_number
 from .network import NetTickets
 from .store import Room, RoomStore
 
@@ -26,6 +28,10 @@ MAX_PLAYERS = 8
 # office network many strangers share one address.
 NEARBY_WINDOW = timedelta(minutes=30)
 ROOM_TTL = timedelta(hours=6)
+# #256 task 256.6b: why a pack still being made cannot be played together.
+NOT_FINISHED = "Only a finished pack can be played together"
+NOT_READY = "The pack's first questions are not ready yet"
+OLD_BUILD = "Everyone needs the latest app to play a pack that is still being made"
 COLORS = (
     "#ff6b2c",
     "#7a5cff",
@@ -59,6 +65,10 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def _band_property(session: QuizSession) -> dict:
+    return {"age_band": session.age_band} if session.age_band else {}
+
+
 def _host(session: QuizSession) -> Participant | None:
     return next((p for p in session.participants if p.is_host), None)
 
@@ -79,10 +89,19 @@ class RoomService:
         store: RoomStore,
         tickets: NetTickets,
         analytics=None,
+        pack_status=None,
+        pack_questions=None,
     ) -> None:
         self.sessions = sessions
         self.store = store
         self.tickets = tickets
+        # #232.2: async pack_id -> question_packs.generation_status (the
+        # question retriever's); a pack plays together only once complete.
+        self.pack_status = pack_status
+        # #256 task 256.6b: async pack_id -> its playable question ids (the
+        # retriever's ``pack_question_ids``): a pack still being made plays
+        # together only once its first batch is stored.
+        self.pack_questions = pack_questions
         # #212.5: room_created / room_joined (app.analytics.AnalyticsRecorder).
         self.analytics = analytics
         # #212.2 answer flow (rooms.play.RoomPlay), wired once the quiz flow exists.
@@ -95,9 +114,31 @@ class RoomService:
         host_name: str,
         keys: dict[str, str],
         game: RoomGame | None = None,
+        allow_pack: bool = False,
+        room_id: str | None = None,
+        partial_pack_min_build: int | None = None,
+        family_on: bool = False,
+        kids_min_build: int | None = None,
     ) -> tuple[Room, QuizSession]:
         """Make the host's idle session a room. Calling it again for the same
-        session returns the same room (a retried request must not fork it)."""
+        session returns the same room (a retried request must not fork it).
+
+        #232.2: the host's own custom pack plays together once it is finished
+        (``allow_pack`` = the shared-quiz switch); one still being made is
+        refused, so a game never has to wait for questions.
+
+        #256 task 256.6b: with ``partial_pack_min_build`` (the switch) set, a
+        pack still being made plays once its first question is stored, when
+        the host and every member run at least that build: only those builds
+        know the waiting state (``RoomPlay._park``).
+
+        #240.9: with ``room_id`` (the host's room) the room moves to this
+        session instead of a new room being made (see ``_move``).
+
+        #257: a round with kids (``age_band``) plays together when family mode
+        is on for the caller (``family_on``). The room is then unranked and
+        needs ``kids_min_build`` (the switch) from the host and every member:
+        older builds cannot show an unranked game."""
         async with self.sessions.session_lock(session_id):
             session = await self.sessions.get_session(session_id)
             if session is None or session.user_id != subject_id:
@@ -106,22 +147,41 @@ class RoomService:
                 room = await self.store.get(session.room_code, _now())
                 if room is not None:
                     return room, session
-            if session.is_quota_exempt:
-                raise RoomError(422, "Packs and the daily challenge are solo only")
+            if session.is_solo_only:
+                raise RoomError(422, "The daily challenge is solo only")
+            if session.age_band and not family_on:
+                raise RoomError(403, "Family mode is not available")
+            build = build_number(app_version_var.get())
+            pack_min_build = None
+            if session.age_band:
+                pack_min_build = kids_min_build or None
+                if pack_min_build is not None and (build or 0) < pack_min_build:
+                    raise RoomError(409, OLD_BUILD)
+            elif session.pack_id:
+                pack_min_build = await self._pack_min_build(
+                    session, allow_pack, partial_pack_min_build, build
+                )
             if session.phase != SessionPhase.IDLE:
                 raise RoomError(409, "The quiz has already started")
             now = _now()
-            room = Room(
-                room_id=f"r_{secrets.token_hex(8)}",
-                session_id=session_id,
-                host_subject_id=subject_id,
-                join_token=secrets.token_urlsafe(16),
-                net_v4=keys.get("v4"),
-                net_v6=keys.get("v6"),
-                created_at=now,
-                expires_at=now + ROOM_TTL,
-            )
-            await self.store.insert(room)
+            game = game or RoomGame()
+            game.pack_min_build = pack_min_build
+            game.age_band = session.age_band
+            game.topic = session.category if session.age_band else None
+            if room_id:
+                room = await self._move(room_id, session, subject_id, game, now)
+            else:
+                room = Room(
+                    room_id=f"r_{secrets.token_hex(8)}",
+                    session_id=session_id,
+                    host_subject_id=subject_id,
+                    join_token=secrets.token_urlsafe(16),
+                    net_v4=keys.get("v4"),
+                    net_v6=keys.get("v6"),
+                    created_at=now,
+                    expires_at=now + ROOM_TTL,
+                )
+                await self.store.insert(room)
             host = _host(session) or member(session, subject_id)
             if host is None:
                 host = Participant(
@@ -133,14 +193,118 @@ class RoomService:
             host.is_host = True
             host.display_name = host_name
             host.color = host.color or COLORS[0]
+            if build is not None:
+                game.builds[host.participant_id] = build
             session.mode = "multiplayer"
             session.room_code = room.room_id
-            session.room_game = game or RoomGame()
+            session.room_game = game
+            # The app's session starts with 30 minutes and nothing in a room
+            # extends it; a game lives as long as its room.
+            session.expires_at = max(session.expires_at, room.expires_at)
             # One picture on several phones is not in the first version.
             session.include_images = False
             await self.sessions.update_session(session)
-            self._emit("room_created", subject_id, session_id, room.room_id)
+            # A moved room was counted when it was made (#240.9).
+            if not room_id:
+                self._emit(
+                    "room_created",
+                    subject_id,
+                    session_id,
+                    room.room_id,
+                    **_band_property(session),
+                )
+            if session.pack_id:
+                self._emit("room_with_pack", subject_id, session_id, room.room_id)
             return room, session
+
+    async def _move(
+        self,
+        room_id: str,
+        session: QuizSession,
+        subject_id: str,
+        game: RoomGame,
+        now: datetime,
+    ) -> Room:
+        """#240.9: the host's room moves to their new idle session with
+        everyone in it, so nobody is invited again: "play again" once a game
+        is over, or other content picked in the lobby. The room id, the link
+        and the QR stay; every phone keeps polling the same room and sees the
+        new lobby. Mid-game it is refused (409). The old session drops the
+        room, so a join racing the move fails instead of landing in it."""
+        room = await self.store.get(room_id, now)
+        if room is None or room.host_subject_id != subject_id:
+            raise RoomError(404, "Game not found")
+        if room.session_id == session.session_id:
+            raise RoomError(409, "The game is already in this room")
+        async with self.sessions.session_lock(room.session_id):
+            old = await self.sessions.get_session(room.session_id)
+            if old is None or old.room_game is None:
+                raise RoomError(404, "Game not found")
+            if old.phase not in (SessionPhase.IDLE, SessionPhase.FINISHED):
+                raise RoomError(409, "The game is still running")
+            # #256 task 256.6b: every guest moving into a pack still being
+            # made must run a build that knows the waiting state.
+            # #257: the same for a kids topic (an unranked game).
+            if game.pack_min_build is not None and any(
+                not p.is_host
+                and old.room_game.builds.get(p.participant_id, 0) < game.pack_min_build
+                for p in old.participants
+            ):
+                raise RoomError(409, OLD_BUILD)
+            game.builds = dict(old.room_game.builds)
+            again = old.phase == SessionPhase.FINISHED
+            session.participants = [
+                Participant(
+                    participant_id=p.participant_id,
+                    user_id=p.user_id,
+                    display_name=p.display_name,
+                    color=p.color,
+                    is_host=p.is_host,
+                )
+                for p in old.participants
+            ]
+            game.version_base = old._store_version + old.room_game.version_base + 1
+            game.rematch = again or old.room_game.rematch
+            old.room_code = None
+            await self.sessions.update_session(old)
+        expires_at = max(room.expires_at, now + ROOM_TTL)
+        await self.store.move(room.room_id, session.session_id, expires_at)
+        if again:
+            self._emit(
+                "room_rematch",
+                subject_id,
+                session.session_id,
+                room.room_id,
+                players=len(session.participants),
+            )
+        return replace(room, session_id=session.session_id, expires_at=expires_at)
+
+    async def _pack_min_build(
+        self,
+        session: QuizSession,
+        allow_pack: bool,
+        min_build: int | None,
+        build: int | None,
+    ) -> int | None:
+        """None: the pack is finished and plays as before. A pack still being
+        made (#256 task 256.6b) returns the build every member must run; any
+        other pack (switch off, failed, unknown) is refused as before."""
+        if not allow_pack or self.pack_status is None:
+            raise RoomError(422, NOT_FINISHED)
+        status = await self.pack_status(session.pack_id)
+        if status == "complete":
+            return None
+        if (
+            status != "generating"
+            or min_build is None
+            or build is None
+            or build < min_build
+            or self.pack_questions is None
+        ):
+            raise RoomError(422, NOT_FINISHED)
+        if not await self.pack_questions(session.pack_id):
+            raise RoomError(409, NOT_READY)
+        return min_build
 
     async def nearby(self, subject_id: str, keys: dict[str, str]) -> list[NearbyRoom]:
         """Rooms waiting to start on the caller's network (not the caller's own)."""
@@ -207,12 +371,27 @@ class RoomService:
                 raise RoomError(409, "The game has ended")
             if len(session.participants) >= MAX_PLAYERS:
                 raise RoomError(409, "The game is full")
+            build = build_number(app_version_var.get())
+            game = session.room_game
+            # #256 task 256.6b: an older build cannot show the waiting state.
+            # #257: a kids room refuses an older build whatever the content.
+            if (
+                game.pack_min_build is not None
+                and (build or 0) < game.pack_min_build
+                and (
+                    game.age_band
+                    or await self.pack_status(session.pack_id) == "generating"
+                )
+            ):
+                raise RoomError(409, OLD_BUILD)
             guest = Participant(
                 participant_id=f"p_{secrets.token_hex(4)}",
                 user_id=subject_id,
                 display_name=display_name,
                 color=_free_color(session),
             )
+            if build is not None:
+                game.builds[guest.participant_id] = build
             session.participants.append(guest)
             await self.sessions.update_session(session)
             self._emit(

@@ -34,6 +34,36 @@ extension RecordingCoordinator {
     /// Handles audio preparation, state transitions, and error rollback
     /// `trigger` decides what happens to a question read-out in progress (+Trigger).
     func startRecording(trigger: RecordingTrigger = .tap) async {
+        // #263.9: a start that never reaches the sink gives back the engine
+        // the line before it held.
+        defer { releaseUnusedPromptHold() }
+        // Silent mode (founder 2026-11-22): nothing in the quiz listens. The
+        // think window never arms there; this covers every other way in.
+        guard !isSilentMode() else {
+            Logger.audio.info("🎙️ startRecording refused — silent mode")
+            return
+        }
+        // #240: iOS hands an app without mic access silence. Recording it
+        // uploaded an empty answer and the player heard "didn't catch that",
+        // twice per question. The listen bar says the mic is off instead
+        // (`.micOff`), and the question stays answerable by tapping or typing.
+        guard audioService.microphonePermissionStatus != .denied else {
+            if quizState() == .askingQuestion {
+                trackAnalytics(.voiceCaptureFailed(reason: .micDenied, questionId: currentQuestion()?.id))
+            }
+            Logger.audio.info("🎙️ startRecording refused — microphone access is denied")
+            return
+        }
+
+        // Free tier split (2026-11-21): no voice answers left this month. The
+        // mic stays closed, as with the mic denied above, and the question
+        // stays answerable by typing or tapping; the notice comes once.
+        guard !isVoiceAllowanceSpent() else {
+            Logger.audio.info("🎙️ startRecording refused — voice answers are used up this month")
+            if quizState() == .askingQuestion { voiceAllowanceSpent(nil) }
+            return
+        }
+
         // #185 (founder 2026-09-24): a manual start stops the read-out, the
         // hands-free one waits for it to end — see RecordingCoordinator+Trigger.
         let readOut = await resolveQuestionReadOut(for: trigger)
@@ -66,9 +96,6 @@ extension RecordingCoordinator {
             return
         }
 
-        // #110 Bug 2: starting an answer (voice or tap) supersedes any pending skip.
-        abortSkipUndoWindow()
-
         backgroundSuppressedRecordingAt = nil
         setErrorMessage(nil)
         // #186 step 1: a rejected edge (the quiz already left the question)
@@ -78,6 +105,9 @@ extension RecordingCoordinator {
         // Every recording is a new attempt: whatever the previous one still has
         // in flight (an upload, a transcript, a prompt) can no longer land here.
         let attempt = attemptLedger.begin("recording.\(trigger.rawValue)")
+        recordingTrigger = trigger
+        micOpenDelayMs = nil
+        recordingEchoLine = takeLastSpokenLine() // #243.4
         // After the transition, as #178 orders the MCQ tap: the interrupted
         // read's tail then sees `.recording` and arms no countdown.
         if readOut == .interrupt {
@@ -97,7 +127,9 @@ extension RecordingCoordinator {
         // the engine was still coming up, so it must not carry over from the
         // previous one.
         speechDetectedDuringAutoRecord = false
-        emitEarcon(.micLive) // 77.10 mic-live tone — the mic just opened
+        // 77.10's mic-live tone plays when audio starts being kept (#263.9:
+        // it used to play here, before the engine came up, and the player
+        // spoke into nothing) — `beginKeepingAnswerAudio`.
 
         // #131 Track B armed the recording window HERE, before the engine was up,
         // so the button never showed a blank countdown during the handshake.
@@ -129,6 +161,7 @@ extension RecordingCoordinator {
     /// say the driver was speaking.
     private func armRecordingWindow(hasSpeechSignal: Bool) {
         startAutoStopRecordingTimer(hasSpeechSignal ? speechStartWindow : deadAirCap, deadAirCap)
+        micOpenDelayMs = attemptLedger.latency.elapsedMs(questionId: currentQuestion()?.id)
 
         // The driver may already have been heard while the engine was coming up
         // (auto-record's VAD fires `.speechStarted` exactly ONCE per recording).
@@ -148,6 +181,10 @@ extension RecordingCoordinator {
     /// a second mic client that never saw the voice processing (#64/#77 class).
     private func startBatchRecording(attempt: AttemptID) async {
         await audioService.prepareForRecording()
+        // #263.9: an engine already running (held under the line, or the
+        // command window's) records at once; its floor needs no calibration.
+        let engineWasUp = silenceDetectionService.isListening && !silenceDetectionService.isStartingListening
+        if promptMicHold == .kept { startedListenerForAnswer = true } // as when the recording started it
 
         // The engine is normally already up — the command window armed it after
         // the question TTS. Voice commands OFF (or a window that never armed)
@@ -156,7 +193,7 @@ extension RecordingCoordinator {
         // the read-back, typically on Bluetooth) is adopted — but only once it
         // has landed: the capture's sample rate is the one that start picks
         // (8 kHz on a narrowband route), and until then there is no audio.
-        var listener = "window"
+        var listener = promptMicHold.map { "prompt.\($0.rawValue)" } ?? "window"
         if !silenceDetectionService.isListening, !silenceDetectionService.isStartingListening {
             startedListenerForAnswer = true
             listener = "own"
@@ -182,25 +219,16 @@ extension RecordingCoordinator {
         // back to the plain recorder rather than refusing to record.
         guard silenceDetectionService.isListening || silenceDetectionService.isStartingListening else {
             startedListenerForAnswer = false
+            promptMicHold = nil
+            if silenceDetectionService.isHeldForPrompt { silenceDetectionService.holdCaptureForPrompt(false) }
             await startLegacyRecorderFallback()
             return
         }
 
         let sampleRate = Int(silenceDetectionService.answerAudioSampleRate)
-        let capture = answerCapture
-        capture.begin(sampleRate: sampleRate)
-        silenceDetectionService.setAnswerAudioSink { capture.append($0) }
-
         speechDetectedDuringAutoRecord = false
-        // #185 track A: a fresh detection session per recording — nothing the
-        // command window's VAD saw may decide this answer (H3) — with the lower
-        // blip bar when the whole answer can be one syllable ("c", "dva").
         noSpeechWindowDeferral = nil
-        silenceDetectionService.beginAnswerDetection(
-            minSpeechDuration: currentQuestion()?.isMultipleChoice == true
-                ? VADTuning.mcqMinSpeechDurationSecs
-                : VADTuning.minSpeechDurationSecs
-        )
+        beginKeepingAnswerAudio(sampleRate: sampleRate, engineWasUp: engineWasUp)
         startSilenceDetection(service: silenceDetectionService, attempt: attempt)
 
         // The capture is armed and the VAD's `.speechStarted` is the speech
@@ -229,6 +257,10 @@ extension RecordingCoordinator {
         do {
             try audioService.startRecording()
             usesLegacyRecorder = true
+            emitEarcon(.micLive) // #263.9: the recorder runs — talk now
+            micWarm = false
+            promptToCaptureMs = promptEndedAt.map { SilenceDetectionService.milliseconds($0.duration(to: clock.now)) }
+            promptEndedAt = nil
             SentryLog.warn("answer recording on legacy recorder", category: .audio, attributes: [
                 "reason": "mic_engine_unavailable",
                 "inputPort": VoiceProcessingPolicy.currentInputPort(),
@@ -275,6 +307,11 @@ extension RecordingCoordinator {
     /// Drop an in-progress batch capture without submitting — the teardown
     /// paths (interruption, background, a typed answer superseding the mic).
     func abandonAnswerCapture() {
+        if promptMicHold != nil {
+            promptMicHold = nil
+            silenceDetectionService.holdCaptureForPrompt(false)
+        }
+        promptEndedAt = nil
         silenceDetectionService.setAnswerAudioSink(nil)
         _ = silenceDetectionService.endAnswerDetection()
         answerCapture.cancel()

@@ -99,6 +99,8 @@ _PRICE_TABLE_USD_PER_1M: dict[str, dict[str, float]] = {
     "claude-fable-5-1": {"input": 10.00, "output": 50.00},
     "claude-fable-5.1": {"input": 10.00, "output": 50.00},
     "claude-fable-5": {"input": 10.00, "output": 50.00},
+    "claude-opus-5-6": {"input": 4.00, "output": 20.00},
+    "claude-opus-5.6": {"input": 4.00, "output": 20.00},
     "claude-opus-5-5": {"input": 4.00, "output": 20.00},
     "claude-opus-5.5": {"input": 4.00, "output": 20.00},
     "claude-opus-5": {"input": 5.00, "output": 25.00},
@@ -114,6 +116,9 @@ _PRICE_TABLE_USD_PER_1M: dict[str, dict[str, float]] = {
     # pricing 2026-08-26). Token cost only: the web_search tool's $10/1k-calls
     # fee is per call, not per token — FactVerifier adds it separately.
     "gpt-5-mini": {"input": 0.25, "output": 2.00},
+    # FACTCHECK since 2026-12-13 (gpt-5-mini retired). List price after the
+    # 2026-07-30 cut, checked 2026-12-13.
+    "gpt-5.6-luna": {"input": 0.20, "output": 1.20},
 }
 _PRICE_KEYS_BY_LENGTH_DESC = sorted(_PRICE_TABLE_USD_PER_1M, key=len, reverse=True)
 
@@ -137,8 +142,14 @@ def cost_cents_for(model: str, input_tokens: int, output_tokens: int) -> float:
 
 
 def _price_for_model(model_id: str) -> dict[str, float] | None:
-    """Best-effort price lookup by substring match; `None` when unpriced."""
+    """Best-effort price lookup by substring match; `None` when unpriced.
+
+    A ``session:`` id runs on the Claude subscription and costs nothing per
+    call, whatever version it names.
+    """
     lowered = model_id.lower()
+    if lowered.startswith("session:"):
+        return None
     for key in _PRICE_KEYS_BY_LENGTH_DESC:
         if key in lowered:
             return _PRICE_TABLE_USD_PER_1M[key]

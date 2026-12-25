@@ -139,6 +139,11 @@ class _NoopQuestionStore:
     ) -> list[tuple[Question, float]]:
         return []
 
+    async def find_by_answer_key(
+        self, language: str, answer_key: str, limit: int = 5, **_: object
+    ) -> list[Question]:
+        return []
+
     async def embed(self, text: str) -> list[float]:
         """#203 203.9: `--customer-order` with PACK_SUBTHEMES runs the in-pack
         cosine check, which needs the question embedding even without a
@@ -441,7 +446,8 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help=(
             "#203 203.9: generate the way the worker builds a paid custom "
             "pack: customer-order flag (sub-themes + in-pack cosine when "
-            "PACK_SUBTHEMES=1), worker dedup, and the PACK_BATCH_SCHEDULE "
+            "PACK_SUBTHEMES=1), worker dedup, no per-topic cap unless "
+            "--per-topic-cap is set, and the PACK_BATCH_SCHEDULE "
             "round walk. With --dry-run nothing is written. Off by default."
         ),
     )

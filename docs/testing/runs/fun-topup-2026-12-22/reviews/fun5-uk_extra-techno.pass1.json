@@ -1,0 +1,22 @@
+{
+ "drop": [
+  {
+   "id": "1ec03a26-fe65-42a0-a303-b280432ca04e",
+   "why": "dup_live",
+   "note": "A live question already says Daft Punk became robots after a sampler exploded"
+  }
+ ],
+ "keep": [
+  "f5230762-c44e-4030-bd4f-9c392aa47b76",
+  "b5137c49-3370-4012-aa70-e872359cdc6d",
+  "73c58072-831d-4719-a64f-9d88d2d7729d",
+  "d71f7a54-eba0-484d-aaac-888a4924ccf0",
+  "01a7fa45-02ab-4037-9219-3e8108cbb9f3",
+  "57b58af2-5aa1-4ce2-9b50-0096762630c7",
+  "fa7cbe45-bc07-4e2d-9b1f-b2582be86683",
+  "bbc6dd45-8bff-481f-990c-a3d719ad5889",
+  "16322feb-3104-455d-8614-e3131186b1b3",
+  "f0e3d713-3c6e-46aa-8f83-f9ae63b73a9c",
+  "bce32947-b230-4f15-9c9b-52f97f793f77"
+ ]
+}

@@ -14,7 +14,8 @@
 //  think→record hand-off jumped the music volume in the car. The self-hearing
 //  it once guarded against (build-33: the app transcribing its own TTS) is now
 //  handled structurally — #119/#149 tear the listener down for the whole
-//  duration of any app TTS.
+//  duration of any app TTS — except the prompt right before an answer
+//  (#263.9), under which the engine runs held: nothing reaches the analyzer.
 //
 
 // @preconcurrency: see SilenceDetectionService+Engine.swift — AVAudio tap and
@@ -37,6 +38,8 @@ extension SilenceDetectionService {
         continuation: AsyncStream<AnalyzerInput>.Continuation,
         levels: AsyncStream<InputLevelSample>.Continuation,
         answerSink: OSAllocatedUnfairLock<(@Sendable (Data) -> Void)?>,
+        readoutSink: OSAllocatedUnfairLock<(@Sendable (ReadoutAudioChunk) -> Void)?>,
+        analyzerHold: OSAllocatedUnfairLock<Bool>,
         neuralVAD: SileroVAD?
     ) {
         let tapFormat = format
@@ -54,7 +57,8 @@ extension SilenceDetectionService {
         } : nil
         let tapNeuralVAD = needsResampling && neuralResampler == nil ? nil : neuralVAD
 
-        inputNode.installTap(onBus: 0, bufferSize: 1024, format: format) { @Sendable buffer, _ in
+        inputNode.installTap(onBus: 0, bufferSize: 1024, format: format) { @Sendable buffer, when in
+            Self.teeRaw(buffer, at: when, into: readoutSink)
             if let tapConverter {
                 guard tapFormat.sampleRate > 0 else { return }
                 let frameCount = AVAudioFrameCount(
@@ -83,12 +87,12 @@ extension SilenceDetectionService {
                 }
 
                 if error == nil {
-                    continuation.yield(AnalyzerInput(buffer: convertedBuffer))
+                    Self.forward(convertedBuffer, to: continuation, unless: analyzerHold)
                     Self.tee(convertedBuffer, into: answerSink)
                     Self.measure(convertedBuffer, with: meter, neural: tapNeuralVAD, resampler: neuralResampler, into: levels)
                 }
             } else {
-                continuation.yield(AnalyzerInput(buffer: buffer))
+                Self.forward(buffer, to: continuation, unless: analyzerHold)
                 Self.tee(buffer, into: answerSink)
                 Self.measure(buffer, with: meter, neural: tapNeuralVAD, resampler: neuralResampler, into: levels)
             }
@@ -111,6 +115,36 @@ extension SilenceDetectionService {
             sample.speechScore = speechScore(of: buffer, vad: neural, resampler: resampler)
         }
         levels.yield(sample)
+    }
+
+    /// #263.9: the command transcriber hears the buffer only while no prompt
+    /// holds the engine: under "Answer." it is the app's own voice (#119/#149).
+    nonisolated static func forward(
+        _ buffer: AVAudioPCMBuffer,
+        to continuation: AsyncStream<AnalyzerInput>.Continuation,
+        unless held: OSAllocatedUnfairLock<Bool>
+    ) {
+        guard !held.withLock({ $0 }) else { return }
+        continuation.yield(AnalyzerInput(buffer: buffer))
+    }
+
+    /// #263.8: the read-out diagnostic keeps the mic as the hardware delivers
+    /// it (native rate, first channel), stamped with the buffer's host time so
+    /// the offline test can line it up with the clip the app played. Audio-
+    /// thread code: one lock read; the conversion runs only while a read-out
+    /// is being recorded.
+    nonisolated static func teeRaw(
+        _ buffer: AVAudioPCMBuffer,
+        at when: AVAudioTime,
+        into readoutSink: OSAllocatedUnfairLock<(@Sendable (ReadoutAudioChunk) -> Void)?>
+    ) {
+        guard let sink = readoutSink.withLock({ $0 }) else { return }
+        guard let bytes = PCM16.bytes(from: buffer) else { return }
+        sink(ReadoutAudioChunk(
+            pcm16: bytes,
+            sampleRate: buffer.format.sampleRate,
+            hostTimeSeconds: when.isHostTimeValid ? AVAudioTime.seconds(forHostTime: when.hostTime) : nil
+        ))
     }
 
     /// #184 track B: hand the analyzer-format buffer to the answer capture as

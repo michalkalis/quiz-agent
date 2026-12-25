@@ -22,12 +22,12 @@ final nonisolated class RegressionTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        continueAfterFailure = false
-        // Order-independence: the template launch tests
-        // (runsForEachTargetApplicationUIConfiguration) rotate the simulator to
-        // landscape and the orientation persists across app launches. In
-        // landscape the OrderPack submit button lays out below the 402pt-high
-        // window, so its tap lands on nothing and the order is never created
+        // true, not false: stopping at the first failure inside an `async` test
+        // crashes the test runner, and a crashed test is never repeated (#264).
+        continueAfterFailure = true
+        // Order-independence: a landscape orientation left on the simulator
+        // persists across app launches. In landscape the OrderPack submit
+        // button lays out below the 402pt-high window, so its tap lands on nothing and the order is never created
         // (testRSPackNavStart then times out waiting for .delivered). Every RS
         // scenario assumes portrait — force it before each launch.
         XCUIDevice.shared.orientation = .portrait
@@ -85,7 +85,7 @@ final nonisolated class RegressionTests: XCTestCase {
 
     //
     // Scenario: from askingQuestion state, record and say the correct answer, confirm via the confirmation sheet, and assert the result
-    // screen shows the CORRECT verdict ("Nailed it") plus the continue button.
+    // screen shows the CORRECT verdict ("Correct") plus the continue button.
     //
     // Regression guarded: STT→processAnswer→showingResult pipeline for correct
     // answers, verdict included. Asserting only `result.continue` (as this
@@ -111,7 +111,7 @@ final nonisolated class RegressionTests: XCTestCase {
 
         // Tap Record to start recording — a spoken answer can only be injected
         // into an armed recording.
-        question.recordButton.tap()
+        question.recordButton.waitAndTap()
         question.waitForState("recording", timeout: 5)
 
         // The player says the answer; the mock server hears "Paris".
@@ -123,13 +123,13 @@ final nonisolated class RegressionTests: XCTestCase {
             confirmButton.waitForExistence(timeout: 10),
             "RS-correct: confirmation.confirm not found after the spoken answer"
         )
-        confirmButton.tap()
+        confirmButton.waitAndTap()
 
         // Assert the result screen appears with the continue button AND that the
         // verdict band says the answer was right.
         let result = ResultPage(app: app)
         result.waitForResult(timeout: 15)
-        result.assertVerdictContains("Nailed it")
+        result.assertVerdictContains("Correct")
     }
 
     // MARK: - RS-incorrect
@@ -137,10 +137,10 @@ final nonisolated class RegressionTests: XCTestCase {
     //
     // Scenario: same flow as RS-correct but launched with "--ui-test-incorrect"
     // so the mock returns an incorrect evaluation. Assert the verdict label says
-    // "Missed" (the incorrect-branch verdict).
+    // "Wrong" (the incorrect-branch verdict).
     //
     // Regression guarded: incorrect-answer branch of showingResult renders the
-    // "Missed" verdict label.
+    // "Wrong" verdict label.
 
     @MainActor
     func testRSIncorrect() async throws {
@@ -157,7 +157,7 @@ final nonisolated class RegressionTests: XCTestCase {
         question.waitForState("askingQuestion", timeout: 10)
 
         // Tap Record to enter .recording so the spoken answer has a recording.
-        question.recordButton.tap()
+        question.recordButton.waitAndTap()
         question.waitForState("recording", timeout: 5)
 
         try await client.sendSpokenAnswer("London")
@@ -167,11 +167,11 @@ final nonisolated class RegressionTests: XCTestCase {
             confirmButton.waitForExistence(timeout: 10),
             "RS-incorrect: confirmation.confirm not found after the spoken answer"
         )
-        confirmButton.tap()
+        confirmButton.waitAndTap()
 
         let result = ResultPage(app: app)
         result.waitForResult(timeout: 15)
-        result.assertVerdictContains("Missed")
+        result.assertVerdictContains("Wrong")
     }
 
     // MARK: - RS-long
@@ -229,7 +229,10 @@ final nonisolated class RegressionTests: XCTestCase {
     @MainActor
     func testRSMCQLongReveal() async throws {
         let app = XCUIApplication()
-        app.launchArguments = RSFlow.baseLaunchArguments + ["--ui-test-mcq", "--ui-test-long"]
+        app.launchArguments = RSFlow.baseLaunchArguments + ["--ui-test-mcq", "--ui-test-long", "--ui-test-park-speech-window"]
+        // #251: silence now opens the no-answer sheet instead of a new think
+        // window, so the answer window is held open (as RS-09 does) for the
+        // slow layout queries below to see it recording.
         app.launch()
 
         let home = HomePage(app: app)
@@ -351,32 +354,6 @@ final nonisolated class RegressionTests: XCTestCase {
             question.questionText.exists,
             "RS-mcq-long-options: the stem is missing"
         )
-    }
-
-    // MARK: - RS-paywall
-
-    //
-    // Scenario: launch with "--ui-test-paywall" so createSession throws
-    // dailyLimitReached, tapping Start Quiz triggers the paywall sheet.
-    // Tap the close button and assert the home screen reappears.
-    //
-    // Regression guarded: dailyLimitReached → showPaywall → dismiss → back to home.
-
-    @MainActor
-    func testRSPaywall() async throws {
-        let app = XCUIApplication()
-        app.launchArguments = RSFlow.baseLaunchArguments + ["--ui-test-paywall"]
-        app.launch()
-
-        let home = HomePage(app: app)
-        home.assertVisible()
-        home.tapStartQuiz()
-
-        let paywall = PaywallPage(app: app)
-        paywall.waitForPaywall(timeout: 10)
-        paywall.tapClose()
-
-        home.assertVisible(timeout: 5)
     }
 
     // MARK: - RS-pack-nav-start

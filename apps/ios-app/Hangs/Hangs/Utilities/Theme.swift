@@ -59,6 +59,13 @@ private enum Palette {
     static let violetDark = "#7052F5"
     static let lime = "#A3E635"
     static let limeDark = "#8FCB2C"
+    // #242: the free rotating extra categories, apart from the seven above.
+    static let sky = "#4CC9F0"
+    static let skyDark = "#3DB8DE"
+    static let peach = "#FFB59E"
+    static let peachDark = "#F0A38B"
+    static let graphite = "#3B3F4B"
+    static let graphiteDark = "#4A4E5B"
 
     // Links and the selected choice
     static let cobalt = "#2C45F5"
@@ -86,6 +93,7 @@ private enum Palette {
 extension Theme.Hangs {
     enum Colors {
         // MARK: Surfaces (light / dark)
+
         static let bg = Color(light: Palette.page, dark: Palette.night) // page bg
         static let bgCard = Color(light: Palette.white, dark: Palette.nightCard) // white card
         /// #174 A1: modal sheet surface. MUST stay distinct from `bg` — a sheet
@@ -97,6 +105,7 @@ extension Theme.Hangs {
         static let bgInset = Color(light: Palette.page, dark: Palette.nightInset)
 
         // MARK: Text
+
         static let ink = Color(light: Palette.ink, dark: Palette.paper) // primary text
         static let muted = Color(light: Palette.slate, dark: Palette.fog) // subtext
         static let mutedFaint = Color(light: Palette.slateFaint, dark: Palette.fogFaint) // struck-through answer text
@@ -105,6 +114,7 @@ extension Theme.Hangs {
         static let textOnAccent = Color.white
 
         // MARK: Action — #194 B1: the main action is ink, not pink. Founder
+
         // rule "accent only for the main action" holds; the accent is now ink
         // (light) / paper (dark), so its text flips with it.
         static let action = Color(light: Color(hex: Palette.ink).opacity(0.92), dark: Color(hex: Palette.paper))
@@ -114,6 +124,7 @@ extension Theme.Hangs {
         static let actionSoft = ink.opacity(0.06)
 
         // MARK: Selection and links
+
         /// The chosen option (paywall plan, selected MCQ answer) — cobalt with white text.
         static let accentPrimary = Color(light: Palette.cobalt, dark: Palette.cobaltDark)
         static let accentPrimarySoft = Color(light: Palette.cobalt, dark: Palette.cobaltDark).opacity(0.12)
@@ -125,6 +136,7 @@ extension Theme.Hangs {
         static let credits = Color(light: Palette.mint, dark: Palette.mintDark)
 
         // MARK: Live — listening, reading, thinking (#194 B1, was teal)
+
         /// Text and icons in the live state: 6.4:1 on the light page, 11:1 dark.
         static let live = Color(light: Palette.liveDeep, dark: Palette.liveBright)
         /// Dots, glows and progress fills in the live state (non-text).
@@ -132,6 +144,7 @@ extension Theme.Hangs {
         static let liveSoft = Color(hex: Palette.liveFill).opacity(0.12)
 
         // MARK: Listening for an answer — #198 (canvas Bg-Question): the open
+
         // mic is pink, so it never reads as the green "listening for commands".
         /// Border and wash of the answer bar.
         static let listen = Color(light: Palette.rose, dark: Palette.roseDark)
@@ -142,6 +155,7 @@ extension Theme.Hangs {
         static let listenText = Color(light: Palette.missText, dark: Palette.missTextDark)
 
         // MARK: Rows and groups (#188 G12). One colour per role on every
+
         // screen; the action colour stays reserved for the main action.
         /// Caps label above a group of rows (Settings, Home, sheets).
         static let sectionLabel = muted
@@ -151,6 +165,7 @@ extension Theme.Hangs {
         static let rowValue = muted
 
         // MARK: Feedback
+
         static let greenCheck = Color(hex: Palette.liveFill) // correct fill (white glyph)
         static let greenCorrect = live // correct text/icon on a surface
         static let successText = live
@@ -167,6 +182,7 @@ extension Theme.Hangs {
         static let warning = Color(light: Palette.amber, dark: Palette.amberDark)
 
         // MARK: Borders. Hairline outlines replace drop shadows (#194 B1).
+
         static let hairline = Color( // border-subtle
             light: Color(hex: Palette.ink).opacity(0.06),
             dark: Color(hex: Palette.white).opacity(0.08)
@@ -180,11 +196,26 @@ extension Theme.Hangs {
         static let track = ink.opacity(0.14)
 
         // MARK: Soft washes, translucent fills that read in both appearances
+
         static let greenSoft = liveSoft
         static let errorSoft = error.opacity(0.15)
         /// neutral-soft — the "no verdict either way" wash (skipped result
         /// band, neutral chips). Derived from ink so it adapts per mode.
         static let neutralSoft = ink.opacity(0.055)
+    }
+
+    /// #257.1 (founder 2026-12-08): the soft colour blends under the word of a
+    /// voice button. Four colours per hue, drawn as blurred blobs inside the
+    /// button only. The flash colour is the mint of a recognised command.
+    enum VoiceOrb {
+        static let green = [Palette.liveFill, Palette.mint, Palette.liveFill, Palette.cobalt].map { Color(hex: $0) }
+        static let blue = [Palette.cobalt, "#5C7CFF", Palette.cobalt, Palette.mint].map { Color(hex: $0) }
+        static let violet = [Palette.violet, "#A08CFF", Palette.violet, Palette.cobalt].map { Color(hex: $0) }
+        /// Pink stays for recording the answer (visual-style rule 9).
+        static let pink = ["#F0236F", "#FF4F94", "#D4005F", "#C23CE0"].map { Color(hex: $0) }
+        static let recognized = Color(hex: Palette.mint)
+        /// Word on the mint flash: fixed ink in both modes, mint is light in both.
+        static let onRecognized = Color(hex: Palette.ink)
     }
 
     /// #213.5: the recap story's slides (canvas "Lišta a Profil", section 3).
@@ -205,6 +236,17 @@ extension Theme.Hangs {
             Category.Style(fill: Color(hex: Palette.violet), text: white),
             Category.Style(fill: Color(hex: Palette.rose), text: ink),
         ]
+    }
+
+    /// #249.6: the daily share card (link preview picture). Fixed in both
+    /// modes: it is read in a chat on someone else's phone.
+    enum ShareCard {
+        static let background = Color(hex: Palette.cobalt)
+        static let right = Color(hex: Palette.mint)
+        static let wrong = Color(hex: Palette.mandarin)
+        static let hook = Color(hex: Palette.yellow)
+        static let glyph = Color(hex: Palette.ink)
+        static let text = Color(hex: Palette.white)
     }
 
     /// #194 B1: category colours (founder rounds 2–4). Each card carries its
@@ -236,6 +278,18 @@ extension Theme.Hangs {
             // black card read as "broken" (founder, 2026-10-10).
             default: return Style(fill: Color(light: Palette.cobalt, dark: Palette.cobaltDark), text: .white)
             }
+        }
+
+        /// #242: the extra categories take these in turn, by their position in
+        /// the served list, so neighbours in the deck never share a colour and
+        /// none looks like one of the seven.
+        static func extraStyle(position: Int) -> Style {
+            let palette = [
+                Style(fill: Color(light: Palette.sky, dark: Palette.skyDark), text: inkText),
+                Style(fill: Color(light: Palette.peach, dark: Palette.peachDark), text: inkText),
+                Style(fill: Color(light: Palette.graphite, dark: Palette.graphiteDark), text: .white),
+            ]
+            return palette[((position % palette.count) + palette.count) % palette.count]
         }
 
         /// #212: a player's colour in a game together. The server deals out
@@ -361,7 +415,34 @@ extension Theme.Hangs {
         }
 
         private static func content(_ size: CGFloat, weight: Font.Weight, relativeTo style: Font.TextStyle) -> Font {
-            .custom(RethinkSans.name(for: weight), size: size, relativeTo: style)
+            .custom(contentFaceName(for: weight, language: InterfaceLanguage.code), size: size, relativeTo: style)
+        }
+
+        /// The "trubbo" wordmark is a logo: Rethink Sans in every language.
+        static func wordmark(_ size: CGFloat) -> Font {
+            .custom(RethinkSans.name(for: .heavy), size: size, relativeTo: textStyle(for: size))
+        }
+
+        /// #231 (founder 2026-11-17): Rethink Sans has no Cyrillic, so a
+        /// Ukrainian interface sets its content in Manrope (same weights), the
+        /// whole text, so Cyrillic, Latin and digits never mix two faces. Every
+        /// other language keeps Rethink Sans. Read when a view body runs, like
+        /// code-built text in the interface language (`InterfaceLanguage`).
+        nonisolated static func contentFaceName(for weight: Font.Weight, language: String) -> String {
+            language == "uk" ? Manrope.name(for: weight) : RethinkSans.name(for: weight)
+        }
+
+        /// Manrope (OFL, Google Fonts) static 600/700/800 cuts for Ukrainian.
+        nonisolated enum Manrope {
+            static let all = ["Manrope-SemiBold", "Manrope-Bold", "Manrope-ExtraBold"]
+
+            static func name(for weight: Font.Weight) -> String {
+                switch weight {
+                case .heavy, .black: return "Manrope-ExtraBold"
+                case .bold: return "Manrope-Bold"
+                default: return "Manrope-SemiBold"
+                }
+            }
         }
 
         /// PostScript names of the bundled cuts; any weight maps to the nearest.
@@ -448,7 +529,7 @@ extension Font {
     static var hangsContent: Font { Theme.Hangs.Fonts.content(17) }
     /// Long answers in the one-column MCQ list.
     static var hangsContentCompact: Font { Theme.Hangs.Fonts.content(16) }
-    static var hangsWordmark: Font { Theme.Hangs.Fonts.content(28, weight: .heavy) }
+    static var hangsWordmark: Font { Theme.Hangs.Fonts.wordmark(28) }
 }
 
 // MARK: - View helpers

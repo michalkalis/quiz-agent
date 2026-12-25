@@ -1,9 +1,8 @@
 # texts
 YOU SAID
 Paris, I think. Or maybe Lyon.
-Again
+Image('mic.fill') “Again”
 Confirm
-4s
 # identifiers
 confirmation.edit
 confirmation.answer

@@ -1,0 +1,28 @@
+# texts
+Категорії
+All Categories
+Science & Nature
+History
+Geography
+Movies & Music
+Sports
+Food & Drink
+Pop Culture
+Decades and music
+Нова · до M12 22
+Питання для місцевих
+Те, що знає лише той, хто живе в певній країні чи місті. Наприклад, маршрути міського транспорту.
+
+Готово
+# identifiers
+home.category.all
+home.category.science-nature
+home.category.history
+home.category.geography-world
+home.category.movies-music
+home.category.sports
+home.category.food-everyday
+home.category.entertainment
+home.category.extra-decades
+home.categories.localQuestions
+home.categories.done

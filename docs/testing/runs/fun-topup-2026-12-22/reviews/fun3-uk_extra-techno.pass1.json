@@ -1,0 +1,27 @@
+{
+ "drop": [
+  {
+   "id": "c30b5fe4-cf99-4907-a1ed-bcaeb53d9014",
+   "why": "dup_set",
+   "note": "Same fact as f4628a46 (Axel F comes from Beverly Hills Cop). I kept f4628a46 because its spoken answer is shorter."
+  }
+ ],
+ "keep": [
+  "bb234e99-b86f-4547-82d9-f4f04166f565",
+  "45c5a084-1c5f-4cc4-840d-d436f6b75d46",
+  "fae4a57a-8f56-4959-a707-8a657d73ccf6",
+  "802cc3f7-e3ef-4dae-908f-89471dc4812c",
+  "7fa50a61-6dc0-47ba-a5aa-5c14506d09ec",
+  "83472de0-449d-4124-bc05-cc89ddaf5bd3",
+  "e50ab1d5-0ce0-488f-9036-a00c3cd3a780",
+  "4f2a2fe4-24a6-4305-b9c8-0a68aa80eed5",
+  "00762f0d-964b-4143-a696-083530245c75",
+  "529414da-be80-4497-9d49-8402f2fc12d1",
+  "b4c6bc67-8997-4395-bdd0-f8b0b077c072",
+  "2775b172-bb1c-4a51-9472-c01c18b1d510",
+  "f17e912d-b50f-4fc1-b6b6-7e85d37d20a7",
+  "dfd37744-338f-4f05-b7dc-31f7a1b0dc81",
+  "f4628a46-3d0e-42bf-a199-872e78b6b67c",
+  "f69bb259-e1c2-45c5-b543-e00ea8de4a8d"
+ ]
+}

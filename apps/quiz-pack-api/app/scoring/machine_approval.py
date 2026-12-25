@@ -25,6 +25,18 @@ with the judge panel off (``JUDGE_GATE=0``, today's configuration) it is inert
 by construction — which is exactly why the marker below is *versioned*:
 ``GATE_VERSION`` names "the gates as configured", and a changed gate set gets a
 new version rather than a silently different meaning for the same string.
+
+``machine:gates-v2`` (#231 — Ukrainian as a fourth language): Ukrainian rows
+also need a passing naturalness verdict (whose uk flags ``off_policy`` and
+``gives_away`` must both be ``False``), a source that is not Russian, and the
+tiered topic policy and wider Russian check of ``app.uk_policy`` over every
+text field. The en/sk/cs gates are the same as in v1.
+
+#238 F6 (question QA gates, 2026-12-04): from this change on, a row stamped
+``machine:gates-v2`` has also passed ``app.corpus.qa_gates`` (source quality,
+sk/cs language gate, whole-question fact-check at confidence >= 0.9). Rows
+stamped earlier with the same string (uk since #231) did not; their
+``generation_metadata.extra.gates_v2`` record is what tells them apart.
 """
 
 from __future__ import annotations
@@ -33,14 +45,15 @@ from collections.abc import Collection, Iterable
 
 from quiz_shared.models.question import GenerationProvenance, Question
 
+from app import uk_policy
 from app.scoring import craft_guards
 
 # Stamped into `reviewed_by` so a machine approval is distinguishable from a
 # human one in SQL (`reviewed_by LIKE 'machine:%'`); humans stay `michal`.
-GATE_VERSION = "machine:gates-v1"
+GATE_VERSION = "machine:gates-v2"
 
 # Languages whose corpus rows are generated natively through the gated pipeline.
-MACHINE_APPROVABLE_LANGUAGES = frozenset({"en", "sk", "cs"})
+MACHINE_APPROVABLE_LANGUAGES = frozenset({"en", "sk", "cs", "uk"})
 
 # Shadow-flag keys written into `generation_metadata.extra` by ScoringStage
 # (#177 T1). Defined here — the predicate is the consumer that gives them
@@ -98,12 +111,22 @@ def tf_imbalance_excess_ids(questions: Iterable[Question]) -> set[str]:
 
 
 def machine_approval_block_reason(
-    q: Question, tf_excess: Collection[str] = ()
+    q: Question,
+    tf_excess: Collection[str] = (),
+    *,
+    require_pipeline_evidence: bool = True,
 ) -> str | None:
     """Why this row must NOT be machine-approved, or ``None`` when it is clean.
 
     The returned string is a short, greppable reason (it lands in the
-    importer's dry-run summary), not a sentence.
+    importer's dry-run summary), not a sentence. ``None`` makes the row a
+    candidate only: the importer still runs gates-v2 (``app.corpus.qa_gates``,
+    #238 F6) before anything becomes ``approved``.
+
+    ``require_pipeline_evidence=False`` is the human approval request
+    (``--review-status approved``, #238 F6): a hand-curated row has no
+    pipeline fact-check record, so those checks are skipped, while every
+    deterministic guard here and all of gates-v2 still apply.
     """
     if q.language not in MACHINE_APPROVABLE_LANGUAGES:
         # Native sk/cs corpus rows run the same pipeline gates as English
@@ -116,13 +139,28 @@ def machine_approval_block_reason(
         return "no_source_url"
 
     provenance = q.generation_metadata
-    if provenance is None:
+    if provenance is None and require_pipeline_evidence:
         return "no_provenance"
-    extra = provenance.extra or {}
+    extra = (provenance.extra if provenance else None) or {}
 
     if extra.get("held_for_review"):
         return "held_for_review"
 
+    if require_pipeline_evidence:
+        reason = _pipeline_evidence_reason(extra)
+        if reason is not None:
+            return reason
+
+    for key in _FLAG_KEYS:
+        flag = extra.get(key)
+        if flag:
+            return f"{key}={flag}"
+
+    return _recomputed_guard_reason(q, tf_excess)
+
+
+def _pipeline_evidence_reason(extra: dict) -> str | None:
+    """The pipeline's own fact-check record must prove a clean web check."""
     verified = extra.get("verified")
     if verified is not True:
         return f"verified={verified!r}"
@@ -136,13 +174,7 @@ def machine_approval_block_reason(
     tier = extra.get("factcheck_tier")
     if tier != _WEB_FACTCHECK_TIER:
         return f"factcheck_tier={tier!r}"
-
-    for key in _FLAG_KEYS:
-        flag = extra.get(key)
-        if flag:
-            return f"{key}={flag}"
-
-    return _recomputed_guard_reason(q, tf_excess)
+    return None
 
 
 def _recomputed_guard_reason(q: Question, tf_excess: Collection[str]) -> str | None:
@@ -160,13 +192,58 @@ def _recomputed_guard_reason(q: Question, tf_excess: Collection[str]) -> str | N
         )
     if craft_reason is None:
         craft_reason = craft_guards.units_reason(
-            q.question, q.correct_answer, q.possible_answers
+            q.question, q.correct_answer, q.possible_answers, language=q.language
         )
+    if craft_reason is None:
+        craft_reason = craft_guards.long_explanation_reason(q.explanation)
     if craft_reason is not None:
         return f"{CRAFT_FLAG_KEY}={craft_reason}"
     if q.id in tf_excess:
         return f"{CRAFT_FLAG_KEY}=tf_key_imbalance"
-    undated_reason = craft_guards.undated_record_reason(q.question, q.explanation)
+    if q.language == uk_policy.UK:
+        uk_reason = _uk_reason(q)
+        if uk_reason is not None:
+            return uk_reason
+    undated_reason = craft_guards.undated_record_reason(
+        q.question, q.explanation, language=q.language
+    )
     if undated_reason is not None:
         return f"{UNDATED_FLAG_KEY}={undated_reason}"
+    return None
+
+
+def uk_texts(q: Question) -> list[str]:
+    """Every text of a row a player or the reviewer reads (#231)."""
+    texts = [q.question, str(q.correct_answer), q.explanation or "", q.topic or ""]
+    texts += [q.headline_answer or "", q.source_excerpt or ""]
+    texts += [str(v) for v in (q.possible_answers or {}).values()]
+    texts += [str(a) for a in (q.alternative_answers or [])]
+    return texts
+
+
+def _uk_reason(q: Question) -> str | None:
+    """#231: Russian contamination, topic policy (either tier) and a Russian
+    source, recomputed like the guards above; then the naturalness verdict,
+    which for Ukrainian is a gate, not only a label: no native speaker reads
+    the rows before they would serve, so a missing or failing verdict holds."""
+    texts = uk_texts(q)
+    reason = (
+        uk_policy.russian_contamination_reason(texts)
+        or uk_policy.topic_policy_reason(texts)
+        or uk_policy.source_reason(q.source_url)
+    )
+    if reason is not None:
+        return f"uk_policy={reason}"
+    extra = q.generation_metadata.extra if q.generation_metadata else {}
+    verdict = extra.get("naturalness")
+    if not isinstance(verdict, dict):
+        return "naturalness=missing"
+    # The model's second opinion beside the keyword lists, which leaked twice:
+    # war/politics/Russia in other words, an answer given away in another
+    # case. Only an explicit False clears it (a verdict without flags holds).
+    for flag in ("off_policy", "gives_away"):
+        if verdict.get(flag) is not False:
+            return f"naturalness={flag}"
+    if verdict.get("ok") is not True:
+        return "naturalness=not_ok"
     return None

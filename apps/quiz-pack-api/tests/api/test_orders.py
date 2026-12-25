@@ -284,6 +284,61 @@ async def test_create_order_unknown_product_400_is_reported(
 
 
 @pytest.mark.asyncio
+async def test_beta_app_order_is_created_for_the_live_pack(
+    client: httpx.AsyncClient,
+    make_jws: JWSFactory,
+    test_session: AsyncSession,
+) -> None:
+    """#234: the beta app buys `beta.pack_30` and sends that id in the body.
+    The order must be the live `pack_30` (30 questions), stored under the live
+    id that pricing, reconcile and analytics key on."""
+    tx_id = "tx-beta-pack-30"
+    jws = make_jws(
+        payload_overrides={
+            "transactionId": tx_id,
+            "productId": "beta.pack_30",
+            "bundleId": "com.missinghue.hangs.beta",
+        }
+    )
+    body = _valid_body(tx_id=tx_id, product_id="beta.pack_30")
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": jws, **BEARER}
+    )
+    assert resp.status_code == 202, resp.text
+
+    test_session.expire_all()
+    order = (
+        await test_session.execute(
+            select(GenerationOrder).where(GenerationOrder.transaction_id == tx_id)
+        )
+    ).scalar_one()
+    assert order.product_id == "pack_30"
+    assert order.target_count == 30
+
+
+@pytest.mark.asyncio
+async def test_beta_product_id_from_the_live_app_is_refused(
+    client: httpx.AsyncClient,
+    make_jws: JWSFactory,
+    test_session: AsyncSession,
+) -> None:
+    """#234: the `beta.` prefix is only honoured for the beta bundle. The same
+    id from the live app is an unknown product: no order, no generation."""
+    tx_id = "tx-beta-on-live"
+    jws = make_jws(
+        payload_overrides={"transactionId": tx_id, "productId": "beta.pack_30"}
+    )
+    body = _valid_body(tx_id=tx_id, product_id="beta.pack_30")
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": jws, **BEARER}
+    )
+    assert resp.status_code == 400
+    assert "unknown product_id" in resp.json()["detail"]
+    test_session.expire_all()
+    assert (await test_session.execute(select(GenerationOrder))).scalars().all() == []
+
+
+@pytest.mark.asyncio
 async def test_create_order_bad_language_422_is_reported(
     client: httpx.AsyncClient,
     make_jws: JWSFactory,
@@ -441,6 +496,43 @@ async def test_create_order_language_de_accepted(
 
 
 @pytest.mark.asyncio
+async def test_create_order_language_uk_rejected_until_listed(
+    client: httpx.AsyncClient,
+    make_jws: JWSFactory,
+    test_session: AsyncSession,
+    arq_mock: MagicMock,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """#231 — Ukrainian as a fourth language: uk stays dark until it is listed.
+
+    Unlike de, no installed build offers uk, so the soft "accept with a warning"
+    phase has nothing to protect; accepting it would generate (and bill for) a
+    Ukrainian pack while the language is supposed to be completely off. Listing
+    it in PACK_ORDER_LANGUAGES must open it with no code change.
+    """
+    monkeypatch.delenv("PACK_ORDER_LANGUAGES", raising=False)
+    tx_id = "tx-lang-uk-dark"
+    jws = make_jws(payload_overrides={"transactionId": tx_id})
+    body = {**_valid_body(tx_id=tx_id), "language": "uk"}
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": jws, **BEARER}
+    )
+    assert resp.status_code == 422
+    assert "uk" in resp.json()["detail"]
+    test_session.expire_all()
+    assert (await test_session.execute(select(GenerationOrder))).scalars().all() == []
+
+    monkeypatch.setenv("PACK_ORDER_LANGUAGES", "en,sk,cs,uk")
+    tx_id = "tx-lang-uk-listed"
+    jws = make_jws(payload_overrides={"transactionId": tx_id})
+    body = {**_valid_body(tx_id=tx_id), "language": "uk"}
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": jws, **BEARER}
+    )
+    assert resp.status_code == 202
+
+
+@pytest.mark.asyncio
 async def test_create_order_prompt_one_char_accepted(
     client: httpx.AsyncClient,
     make_jws: JWSFactory,
@@ -500,6 +592,30 @@ async def test_create_order_prompt_too_long_422(
     )
     assert resp.status_code == 422
     assert "prompt" in resp.json()["detail"]
+
+
+@pytest.mark.asyncio
+async def test_create_order_stores_prompt_without_invisible_characters(
+    client: httpx.AsyncClient,
+    make_jws: JWSFactory,
+    test_session: AsyncSession,
+    arq_mock: MagicMock,
+) -> None:
+    """A bidi override makes the order list show a prompt that reads differently
+    from what generation gets; the stored prompt must be what the player sees."""
+    tx_id = "tx-prompt-invisible"
+    jws = make_jws(payload_overrides={"transactionId": tx_id})
+    body = {**_valid_body(tx_id=tx_id), "prompt": "Slovak \u202ecastles\x00\n90s"}
+    resp = await client.post(
+        "/v1/orders", json=body, headers={"X-StoreKit-JWS": jws, **BEARER}
+    )
+    assert resp.status_code == 202
+    order = (
+        await test_session.execute(
+            select(GenerationOrder).where(GenerationOrder.transaction_id == tx_id)
+        )
+    ).scalar_one()
+    assert order.prompt == "Slovak castles\n90s"
 
 
 @pytest.mark.asyncio
@@ -902,3 +1018,40 @@ async def test_get_order_without_pack_reports_none_generation_status(
     data = resp.json()
     assert data["pack_generation_status"] is None
     assert data["actual_count"] is None
+
+
+@pytest.mark.asyncio
+async def test_get_order_serves_factcheck_counts_and_none_for_older_orders(
+    client: httpx.AsyncClient,
+    test_session: AsyncSession,
+) -> None:
+    """#256.3: the snapshot carries the whole-order fact-check counts the app
+    shows ("checked N, dropped M"); an order from before the counts serves None
+    so the app shows nothing rather than a made-up zero."""
+    counted = GenerationOrder(
+        transaction_id=f"tx-counts-{uuid.uuid4().hex}",
+        product_id="pack_20",
+        prompt="Solar system",
+        target_count=20,
+        language="en",
+        status="delivered",
+        factcheck_passed_count=20,
+        factcheck_dropped_count=7,
+    )
+    older = GenerationOrder(
+        transaction_id=f"tx-nocounts-{uuid.uuid4().hex}",
+        product_id="pack_20",
+        prompt="Solar system",
+        target_count=20,
+        language="en",
+        status="delivered",
+    )
+    test_session.add_all([counted, older])
+    await test_session.commit()
+
+    headers = {"X-Admin-Key": TEST_ADMIN_KEY}
+    data = (await client.get(f"/v1/orders/{counted.id}", headers=headers)).json()
+    assert (data["factcheck_passed_count"], data["factcheck_dropped_count"]) == (20, 7)
+    data = (await client.get(f"/v1/orders/{older.id}", headers=headers)).json()
+    assert data["factcheck_passed_count"] is None
+    assert data["factcheck_dropped_count"] is None

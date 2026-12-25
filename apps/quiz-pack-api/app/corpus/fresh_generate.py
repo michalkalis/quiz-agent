@@ -28,7 +28,7 @@ from quiz_shared.llm import factory as llm_factory
 from quiz_shared.models.question import Question
 
 from app import llm_usage
-from app.corpus.fresh_roles import ANSWERABILITY_PIN, OPUS
+from app.corpus.fresh_roles import ANSWERABILITY_PIN, GEN_OPUS
 from app.corpus.numeric_answer import is_numeric_answer
 
 logger = logging.getLogger(__name__)
@@ -86,7 +86,7 @@ def build_fresh_stages(lang: str, dedup_store) -> list:
         dedup_store=dedup_store,
         judges=False,
         floor_fraction=0,
-        generation_model=OPUS,
+        generation_model=GEN_OPUS,
         answerability_model=ANSWERABILITY_PIN[lang],
     )
 

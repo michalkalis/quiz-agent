@@ -1,0 +1,88 @@
+{
+ "keep": [
+  "7506dafb-0fc0-412c-8dab-623f15c9a613",
+  "ef447e0a-6f70-4cfc-bf4f-aea08fb1eff8",
+  "280b6622-3b63-474f-8fef-77aa5bc08ab9",
+  "493129c0-ec2e-4525-8237-1d5cb61022ea",
+  "fe292673-8552-4faa-9281-bf4cfb4735cf",
+  "b8d2ada1-30c6-4baa-9624-0554efd859d5",
+  "9bc7b7b7-30a3-4d35-935d-5446132dc844",
+  "bdec1b53-ded4-4eb1-a8e0-f59bbfbe9502",
+  "a50e0de4-127d-4f82-a823-26ad837d20f4",
+  "c21f63bd-eab8-4b07-af29-a066cbd01e7f",
+  "0ac18081-9745-4e93-ab30-63a9b93f0d9a",
+  "a16f2fa4-9ff5-4fb2-ad6c-84f776cc0fbb",
+  "be0c03dd-b2ce-44be-b46c-570cdfa0e464",
+  "3b66281d-d33e-40ef-bab8-99249f328400",
+  "0106bbb2-f62d-4bb1-86c3-43f2b2d9198e",
+  "6ec89f9a-5005-4624-ad53-337d7aef3d1c",
+  "c2f08031-0dee-43be-93b5-33916f491aa9",
+  "58dafa52-95b6-4f3e-b1e7-42ef56edec7e",
+  "676e5747-c12f-49eb-9480-272e4cca7bcd",
+  "fa1d2441-586b-412a-8d0a-db4e45ef0f1f",
+  "c2632e6d-b39a-4881-8c7f-b92b804ff339",
+  "b3da5a66-d710-4298-b941-83bea88504b3",
+  "dcc4363a-5deb-4489-95e2-5f4eef8e1389",
+  "424504d8-a53b-47d0-be61-772db7ce5468",
+  "06784aa0-c4f0-4cc7-ac2c-e25ef40d2c30",
+  "f6ed5028-3aec-4650-a157-c25d1b664bbe",
+  "3d0937cb-a7ed-4f82-9b9b-d4f983a621c9",
+  "bb40acf5-c1b5-4b08-8a79-072673e7d40e",
+  "05589f9a-d14e-42e6-be2b-12c87e21e3d7",
+  "d7c214ae-a8ee-44a0-b78c-5d4cc34b7b57",
+  "d4c16910-3fad-4a72-87e2-c927515a3022",
+  "3241c654-5204-4ecf-9de8-e4647877a851"
+ ],
+ "other_category": [
+  "0106bbb2-f62d-4bb1-86c3-43f2b2d9198e"
+ ],
+ "fix": [
+  {
+   "id": "b3da5a66-d710-4298-b941-83bea88504b3",
+   "field": "question",
+   "new": "According to a famous story, the ice cream cone took off at a World's Fair when an ice cream seller ran out of cups. The stall next door saved the day by rolling up what?",
+   "why": "Wikipedia: vendor ran out of paper cups, not bowls"
+  },
+  {
+   "id": "6ec89f9a-5005-4624-ad53-337d7aef3d1c",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Qullqa",
+   "why": "Chuño page does not mention armies; Qullqa page covers state storehouses supplying armies"
+  },
+  {
+   "id": "493129c0-ec2e-4525-8237-1d5cb61022ea",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Conching",
+   "why": "Wikipedia confirms Rodolphe Lindt invented the conche in 1879; si.edu page not loadable"
+  },
+  {
+   "id": "c21f63bd-eab8-4b07-af29-a066cbd01e7f",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Washing_machine",
+   "why": "Replace retailer page with Wikipedia (spin speed in RPM, home machines 1000-1400)"
+  },
+  {
+   "id": "0ac18081-9745-4e93-ab30-63a9b93f0d9a",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Can_opener",
+   "why": "Wikipedia quotes the label: chisel and hammer; first openers 1855"
+  }
+ ],
+ "drop": [
+  {
+   "id": "38f5aa4f-ed05-4e2d-b829-9a43074b41f7",
+   "reason": "dup_set",
+   "why": "Same hay-particle Swiss cheese fact as 06784aa0; kept that one"
+  },
+  {
+   "id": "ce9cc524-f85f-4da5-81a5-2664a5816dd1",
+   "reason": "not_voice",
+   "why": "Long free-text reason (humility/hygiene/respect all cited); hard to grade by voice"
+  },
+  {
+   "id": "7a4630df-9c1e-465e-b33a-25bf250714f7",
+   "reason": "craft",
+   "why": "Cliché (upright chopsticks) and same answer/structure as 58dafa52 in this batch (lead agent)"
+  }
+ ]
+}

@@ -28,12 +28,24 @@ struct OrderPackFormStep: View {
                 selection: viewModel.difficulty,
                 onSelect: viewModel.selectDifficulty
             )
+            OrderPackAudiencePicker(
+                selection: viewModel.audience,
+                onSelect: viewModel.selectAudience
+            )
+            // The topic check is asked for this band; no switching under it.
+            .disabled(viewModel.isCheckingTopic)
             languageGroup
 
-            HangsPrimaryButton(title: "Continue", trailingIcon: "arrow.right", action: continueToSummary)
-                // #188 G14 (M9): the button draws its own legible disabled state.
-                .disabled(!viewModel.isValid)
-                .accessibilityIdentifier("orderPack.submit")
+            HangsPrimaryButton(
+                title: "Continue",
+                trailingIcon: "arrow.right",
+                // #233: the topic check runs before the summary.
+                isLoading: viewModel.isCheckingTopic,
+                action: continueToSummary
+            )
+            // #188 G14 (M9): the button draws its own legible disabled state.
+            .disabled(!viewModel.isValid)
+            .accessibilityIdentifier("orderPack.submit")
         }
     }
 
@@ -58,6 +70,9 @@ struct OrderPackFormStep: View {
                     .font(.hangsBodyLG)
                     .foregroundStyle(Theme.Hangs.Colors.ink)
                     .accessibilityIdentifier("orderPack.prompt")
+                    .limitLength($viewModel.prompt, to: OrderPackViewModel.maxPromptInputLength)
+                    // The topic check is asked for this text; no edits under it.
+                    .disabled(viewModel.isCheckingTopic)
 
                     if dictation.isTranscribing {
                         Text("Transcribing…")
@@ -72,6 +87,14 @@ struct OrderPackFormStep: View {
                         .foregroundStyle(viewModel.isPromptValid ? Theme.Hangs.Colors.muted : Theme.Hangs.Colors.error)
                         .frame(maxWidth: .infinity, alignment: .trailing)
                 }
+            }
+            if viewModel.isTopicBlocked {
+                Text("We can't make a quiz on this topic. Please try a different one.")
+                    .font(.hangsCaption)
+                    .foregroundStyle(Theme.Hangs.Colors.error)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.leading, Theme.Hangs.Spacing.md)
+                    .accessibilityIdentifier("orderPack.topicBlocked")
             }
             Text("Tell us what the quiz should be about. A few words are enough.")
                 .font(.hangsCaption)
@@ -102,7 +125,7 @@ struct OrderPackFormStep: View {
             }
         }
         .frame(minHeight: Metrics.minTapTarget)
-        .disabled(dictation.micButtonDisabled)
+        .disabled(dictation.micButtonDisabled || viewModel.isCheckingTopic)
         .opacity(dictation.micButtonDisabled ? 0.4 : 1)
         .accessibilityIdentifier("orderPack.mic")
     }
@@ -135,7 +158,7 @@ struct OrderPackFormStep: View {
     private func continueToSummary() {
         Task {
             await dictation.stop()
-            viewModel.advanceToSummary()
+            await viewModel.continueFromForm()
         }
     }
 
@@ -161,6 +184,7 @@ struct OrderPackFormStep: View {
                     .allowsHitTesting(false)
                 }
                 .accessibilityIdentifier("orderPack.language")
+                .disabled(viewModel.isCheckingTopic)
             }
             Text("Preselected from your quiz language in Settings.")
                 .font(.hangsCaption)

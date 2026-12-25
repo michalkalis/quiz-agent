@@ -1,9 +1,10 @@
 # texts
 Hra spolu
 Naskenuj a pridaj sa
-Hráči v tej istej Wi-Fi nájdu hru aj v Trubbe pod tlačidlom Spolu.
+Hráči na tej istej Wi-Fi nájdu hru aj v Trubbe pod tlačidlom Spolu.
 Pošli odkaz
 Pridaj sa k mojej hre v Trubbe
+Odkaz funguje aj pre kamarátov v inom meste.
 Hráči
 2
 M
@@ -12,7 +13,7 @@ ty · hostiteľ
 J
 Jana
 Pravidlá hry
-10 otázok · Random · At the end of the quiz · 30 s
+8 otázok · Random · After each question · 15 s
 Začni hru
 # identifiers
 room.close

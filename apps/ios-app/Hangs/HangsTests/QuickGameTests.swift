@@ -52,14 +52,20 @@ private struct Rig {
 
     init(quick: Bool, result: Evaluation.EvaluationResult = .skipped) {
         network = Fixtures.makeFullMockNetwork()
+        let audio = MockAudioService()
+        audio.playbackDurationNs = 0
         vm = QuizViewModel(
             networkService: network,
-            audioService: MockAudioService(),
+            audioService: audio,
             persistenceStore: MockPersistenceStore(),
             silenceDetectionService: MockSilenceDetectionService(),
             clock: AnyClock(clock),
             analytics: analytics
         )
+        // The advance's audio settle is a hardware wait, not a quiz timer
+        // (#180 track A): collapse it, and the mock's playback, so the flow
+        // is reached in scheduler turns. The quiz clock above stays parked.
+        vm.settleClock = AnyClock(ImmediateClock())
         network.mockResponse = response(result)
         vm.settings.quickGame = quick
         vm.currentSession = Fixtures.makeQuizSession()
@@ -70,13 +76,11 @@ private struct Rig {
         states = log
     }
 
-    /// The advance sits behind a real audio settle (#180 track A keeps it on wall time).
+    /// The advance's audio settle is collapsed (`settleClock`), so the only
+    /// thing left to wait for is task scheduling: a turn-bounded pump. A flow
+    /// that never gets there still fails, via the caller's assertions.
     func waitUntil(_ predicate: @MainActor () -> Bool) async {
-        let deadline = ContinuousClock.now.advanced(by: .seconds(20))
-        while ContinuousClock.now < deadline, !predicate() {
-            await Task.yield()
-            try? await Task.sleep(for: .milliseconds(5))
-        }
+        await pumpUntil(predicate, turns: 5000)
     }
 }
 
@@ -116,12 +120,64 @@ struct QuickGameTests {
         #expect(rig.vm.quickSkipNote == nil, "a note that stays would cover the next question")
     }
 
-    @Test("with the mode off a skip still lands on the result screen, as before")
-    func defaultSkipKeepsTheResultScreen() async {
-        let rig = Rig(quick: false)
-        await rig.vm.skipQuestion()
-        #expect(rig.vm.quizState.isShowingResult)
+    @Test("a tap or swipe on the note removes it at once, without waiting for the timer")
+    func dismissClearsTheNoteAtOnce() async {
+        let rig = Rig(quick: true)
+        rig.vm.showQuickSkipNote("1989")
+        #expect(rig.vm.quickSkipNote == "1989")
+        rig.vm.dismissQuickNote()
+        #expect(rig.vm.quickSkipNote == nil, "the player asked for it gone; it must not linger for 4 s")
+    }
+
+    @Test("the dismissed note's timer cannot clear the next note")
+    func dismissedTimerLeavesANewerNoteAlone() async {
+        let rig = Rig(quick: true)
+        rig.vm.showQuickSkipNote("1989")
+        await rig.clock.advance(by: .seconds(2))
+        rig.vm.dismissQuickNote()
+        rig.vm.showQuickSkipNote("2001")
+        // Past the FIRST note's deadline, before the second one's.
+        await rig.clock.advance(by: QuizViewModel.quickSkipNoteDuration - .seconds(2) + .milliseconds(1))
+        await Task.yield()
+        #expect(rig.vm.quickSkipNote == "2001", "an old timer ate the newer note before it could be read")
+        await rig.clock.advance(by: .seconds(2))
+        await Task.yield()
+        #expect(rig.vm.quickSkipNote == nil, "the newer note keeps its own auto-dismiss")
+    }
+
+    @Test("dismissing with no note on screen does nothing")
+    func dismissWithoutNoteIsANoOp() async {
+        let rig = Rig(quick: true)
+        rig.vm.dismissQuickNote()
         #expect(rig.vm.quickSkipNote == nil)
+    }
+
+    /// WHY (#260, founder 2026-12-13): the player chose to leave the question,
+    /// so no result screen interrupts the next one in ANY mode; the request
+    /// still goes out (quota, stats, recap row) and only Timed keeps the note.
+    @Test("an explicit skip never shows a result screen, in Voice on/off and Timed on/off",
+          arguments: [(true, true), (true, false), (false, true), (false, false)])
+    func explicitSkipNeverShowsAResult(voice: Bool, timed: Bool) async {
+        let rig = Rig(quick: timed)
+        rig.vm.settings.silentMode = !voice
+        await rig.vm.skipQuestion()
+        await rig.waitUntil { rig.vm.quizState == .askingQuestion && rig.vm.currentQuestion?.id == "q_next" }
+        #expect(rig.vm.currentQuestion?.id == "q_next")
+        #expect(!rig.states.seen.contains { $0.isShowingResult }, "the player skipped; a result would hold them back")
+        #expect(rig.network.submitTextInputCallCount == 1, "the skip must still be counted by the server")
+        #expect(rig.vm.recapEntries.last?.wasSkipped == true, "the recap must still list it as skipped")
+        #expect(rig.vm.quickSkipNote == (timed ? "1989" : nil), "only Timed shows the small note")
+    }
+
+    /// WHY: the Skip voice command and the no-answer sheet reach the same
+    /// `submitSkip`, so they must be as result-free as the button.
+    @Test("a skip through submitSkip (voice command, no-answer sheet) shows no result either", arguments: [false, true])
+    func submitSkipShowsNoResult(timed: Bool) async {
+        let rig = Rig(quick: timed)
+        await rig.vm.submitSkip()
+        await rig.waitUntil { rig.vm.quizState == .askingQuestion && rig.vm.currentQuestion?.id == "q_next" }
+        #expect(rig.vm.currentQuestion?.id == "q_next")
+        #expect(!rig.states.seen.contains { $0.isShowingResult })
     }
 
     @Test("an answered question still shows its result in the quick quiz")

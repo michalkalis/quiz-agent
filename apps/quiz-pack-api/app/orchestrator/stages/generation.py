@@ -18,7 +18,8 @@ import uuid
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any
 
-from app import feature_flags
+from app import feature_flags, kids_check
+from app.audience import is_child
 from app.generation.advanced_generator import AdvancedQuestionGenerator
 from app.generation.answer_normalizer import AnswerNormalizer
 from app.generation.prompt_builder import house_style_version, order_brief_section
@@ -263,7 +264,10 @@ class GenerationStage:
             )
 
         # #203 203.9 — read once, so the prompt and the stamp below agree.
-        house_style = feature_flags.gen_house_style()
+        # #236: the house style is the adults' taste brief; a child-band pack
+        # follows the kids prompt alone.
+        child = is_child(ctx.audience)
+        house_style = feature_flags.gen_house_style() and not child
 
         # Founder blind rating 2026-09-03 — the deterministic inline-option
         # repair. A question that recites "closer to 400 years, 1,400 years,
@@ -289,9 +293,19 @@ class GenerationStage:
                     ctx, calls, topics, categories, coverage_kwargs, house_style
                 )
 
-        return await self._postprocess(
+        result = await self._postprocess(
             ctx, questions, allocation, inline_counts, house_style
         )
+        if child:
+            # #236: before the paid fact-check, so a dropped question costs
+            # no verification. Judge outage raises and fails the order.
+            ctx.questions, dropped = await kids_check.filter_questions(
+                ctx.questions, ctx.audience
+            )
+            result.info["questions"] = len(ctx.questions)
+            result.info["dropped_kids_length"] = dropped["length"]
+            result.info["dropped_kids_theme"] = dropped["theme"]
+        return result
 
     async def _generate_subthemes(
         self,
@@ -350,6 +364,10 @@ class GenerationStage:
         open_count = round(count * self._open_fraction)
         if open_count == 0 and count >= OPEN_SHAPE_MIN_ORDER:
             open_count = 1
+        # #236: the open slice uses the adult lateral-puzzle prompt; a
+        # child-band pack writes every question with the kids prompt.
+        if is_child(ctx.audience):
+            open_count = 0
 
         return await self._generator.generate_questions(
             count=count,
@@ -403,6 +421,9 @@ class GenerationStage:
                 [q.question for q in ctx.questions],
                 house_style=house_style,
             ),
+            # #236: only a child-band call carries it, so an adult call stays
+            # identical to before (same convention as `coverage_kwargs`).
+            **({"audience": ctx.audience} if is_child(ctx.audience) else {}),
             **coverage_kwargs,
         )
 
@@ -439,6 +460,7 @@ class GenerationStage:
                 id(q): t for q, t in zip(questions, topicalities)
             }
         now = datetime.now(timezone.utc)
+        uncategorized: set[int] = set()
 
         for q in questions:
             # AdvancedQuestionGenerator inherits the Phase 1 `q_<hex>` id
@@ -461,10 +483,16 @@ class GenerationStage:
             # difficulty/category; normalize fail-safe so an off-vocabulary
             # value can never reach Postgres (difficulty → easy|medium|hard,
             # category → taxonomy id, with an explicit order category winning).
+            # An unclassifiable category is dropped after this loop
+            # (2026-11-21: no silent `general` bucket).
             q.difficulty = normalize_difficulty(
                 q.difficulty, default=ctx.difficulty or "medium"
             )
-            q.category = normalize_category(q.category, order_category=ctx.category)
+            category = normalize_category(q.category, order_category=ctx.category)
+            if category is None:
+                uncategorized.add(id(q))
+            else:
+                q.category = category
 
             provenance = q.generation_metadata or GenerationProvenance()
             # #160: never clobber the open branch's `logical_puzzle` marker —
@@ -479,7 +507,7 @@ class GenerationStage:
                     update={
                         "extra": {
                             **provenance.extra,
-                            "house_style": house_style_version(),
+                            "house_style": house_style_version(ctx.language),
                         }
                     }
                 )
@@ -511,6 +539,26 @@ class GenerationStage:
                 if ttl is not None:
                     q.expires_at = now + ttl
                     q.freshness_tag = classification.content_class
+
+        # 2026-11-21 category review: a question the model filed under no
+        # taxonomy id used to be stored as `general`, which no picker offers
+        # (791 approved questions were reachable only via "all categories").
+        # Drop it loudly instead (counted in `dropped_uncategorized`); with
+        # the seven ids spelled out in the prompt this should stay near zero.
+        dropped_uncategorized = 0
+        classified: list[Question] = []
+        for q in questions:
+            if id(q) in uncategorized:
+                dropped_uncategorized += 1
+                logger.warning(
+                    "GenerationStage dropped question id=%s reason=uncategorized "
+                    "category=%r",
+                    q.id,
+                    q.category,
+                )
+                continue
+            classified.append(q)
+        questions = classified
 
         # Issue #42 task 42.7 + #46 task 46.A2 — post-generation brevity
         # validator, now **normalize-then-drop** instead of drop-only. A
@@ -801,6 +849,7 @@ class GenerationStage:
         return StageResult(
             info={
                 "questions": len(ctx.questions),
+                "dropped_uncategorized": dropped_uncategorized,
                 "dropped_quality": dropped_quality,
                 "normalized_quality": normalized_quality,
                 "dropped_mcq_missing_options": dropped_mcq_missing_options,

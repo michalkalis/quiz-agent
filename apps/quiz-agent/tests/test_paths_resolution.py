@@ -65,6 +65,8 @@ def test_loads_discovered_env_without_overriding_preset(tmp_path, monkeypatch):
     module = tmp_path / "apps" / "svc" / "alembic" / "env.py"
     module.parent.mkdir(parents=True)
 
+    # scripts/backend-local.sh switches python-dotenv off; here it is the subject.
+    monkeypatch.delenv("PYTHON_DOTENV_DISABLED", raising=False)
     monkeypatch.delenv("QUIZ_P3_FRESH", raising=False)
     monkeypatch.setenv("QUIZ_P3_PRESET", "fromenv")
 

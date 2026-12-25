@@ -77,6 +77,9 @@ def _harness(db, capabilities, *, voice_limit=30):
     h = _Harness(_open(), capabilities=capabilities)
     h.tracker = UsageTracker(db, voice_monthly_limit=voice_limit)
     h.flow.usage_tracker = h.tracker
+    # Words that are not the exact answer go to the AI judge: stubbed, or these
+    # tests make a real paid call and pass only where a real key is set (#266).
+    h.flow.answer_evaluator._llm_evaluate = AsyncMock(return_value="incorrect")
     h.events = _Events()
     h.flow.analytics = h.events
     return h

@@ -46,7 +46,7 @@ Quality of the questions is the product. It may not drop to save cost or to suit
 - **A question is good when an ordinary adult can know or guess it and the answer pleases them.** Leave out lesser known facts, award lists and film crews. Fewer questions are better than dull ones.
 - **Direct wording.** One plain sentence; about one in five may have a short context first. The surprise belongs in the choice of fact and in the explanation. Why: the question is heard once, not read twice.
 - **No clue that gives the answer away, no ambiguity, no clichés.**
-- **Mostly easy.** Difficulty labels come from an independent blind rating, not from the author. If the chosen difficulty runs out, serve another one quietly and log it.
+- **New questions lean easy.** Difficulty labels come from an independent blind rating, not from the author. If the chosen difficulty runs out, serve another one quietly and log it.
 - **Multiple choice is the minority,** roughly a quarter. A number nobody can work out becomes multiple choice.
 - **Every question has a source and passes a fact check.** Wikipedia and its citations first, then authorities in the field, never aggregators. If the check cannot run, the question waits.
 - **The App Store serves only `approved` questions.** The beta may also serve `pending_review`. A machine may approve when every gate passes, so never claim that a person approves each question or that there are no mistakes.

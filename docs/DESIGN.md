@@ -38,7 +38,7 @@ The code is the source of truth for colours, type and components. The catalog mi
 ## How it moves
 
 - **Motion only when it means something:** listening, time running, a card giving way to the next one. No decorative loops.
-- **Voice buttons are the exception.** The orb inside the button reacts to the voice, each button keeps its own hue, and the button does not fill up while a word is being recognised.
+- **Voice buttons are the exception.** The orb inside the button reacts to the voice, each button keeps its own hue, and the button does not fill up while a word is being recognised. This is newer than the fill described in rule 35 of the visual style.
 - **Everything stands still under Reduce Motion** and still makes sense.
 
 ## Everyone can use it

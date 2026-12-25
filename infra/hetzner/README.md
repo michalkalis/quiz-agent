@@ -48,7 +48,7 @@ The one exception, a request with `X-Trubbo-Forwarder: $FORWARDER_SECRET`, serve
 Both apps build from their `Dockerfile` with the repo root as context.
 
 - Dependencies come from `uv.lock` (`uv export --locked --package <app>`, hashes verified), and CI installs the same lock. After changing a dependency in `pyproject.toml` run `uv lock` and commit `uv.lock`; an out-of-date lock fails CI and the image build.
-- quiz-pack-api's script-only dependencies (gradio, geopandas, cartopy, matplotlib, deepl) live in its `scripts` extra, which the image leaves out.
+- quiz-pack-api's script-only dependencies (geopandas, cartopy, matplotlib, deepl) live in its `scripts` extra, which the image leaves out.
 - The apps run as the unprivileged user `app` (uid 10001). quiz-agent's `docker-entrypoint.sh` starts as root only to hand `/data` to it, then drops privileges.
 - quiz-agent keeps no state on disk: sessions, ratings, translations and alert state are in Postgres, TTS audio in the private R2 bucket `trubbo-tts-cache` (the local `./data/tts_cache` is only a cache). Any new store goes to Postgres or R2, never to the container's disk.
 

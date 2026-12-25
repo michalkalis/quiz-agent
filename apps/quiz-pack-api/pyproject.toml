@@ -52,12 +52,11 @@ dependencies = [
 [project.optional-dependencies]
 # Script-only deps (#207 task 207.24): never reachable from a FastAPI route or
 # the arq worker, so the runtime image (built from uv.lock without extras)
-# leaves them out. gradio/geopandas/matplotlib/cartopy drive
+# leaves them out. geopandas/matplotlib/cartopy drive
 # app/image_generation/ + its scripts; DeepL is the non-LLM translation arm of
 # the #168 phase-1 arm test (scripts/translate_arms.py). Install locally with
 # `uv sync --extra scripts` (or `uv pip install -e "apps/quiz-pack-api[scripts]"`).
 scripts = [
-    "gradio>=4.0.0",
     "geopandas>=0.14.0",
     "matplotlib>=3.8.0",
     "cartopy>=0.22.0",

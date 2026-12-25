@@ -5,8 +5,8 @@
 # #207 task 207.24: dependencies come from uv.lock (exact versions + hashes),
 # not a hand-copied pip list, so the image ships exactly what CI tested and a
 # dep declared in apps/quiz-pack-api/pyproject.toml can no longer be missing
-# here (the old "Dockerfile drift" crash-loop). Script-only deps (gradio,
-# geopandas, cartopy, matplotlib, deepl) live in the `scripts` extra, which the
+# here (the old "Dockerfile drift" crash-loop). Script-only deps (geopandas,
+# cartopy, matplotlib, deepl) live in the `scripts` extra, which the
 # image does not install. Base images are pinned by digest.
 
 FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder

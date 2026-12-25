@@ -8,7 +8,7 @@
 
 ## Robí sa a je na rade
 
-- [~] **#266 — Práca cez Projects**: pravidlá uvoľnené (PR #1316). V kontrole je prísna brána len pre App Store (PR #1317), návody na overenie zmien (PR #1320) a tri dokumenty s princípmi (PR #1319). Potom projekt „Trubbo“ a údržbové rutiny. [plán](../issues/issue-266-projects-workflow.md)
+- [~] **#266 — Práca cez Projects**: fáza 1 hotová (pravidlá uvoľnené, prísna brána len pre App Store, repozitár a zoznam úloh upratané, odkazy na hodnotenie zabezpečené a nasadené). Ostáva schváliť tri dokumenty s princípmi (PR #1319), dokončiť návody na overenie zmien (PR #1320) a založiť projekt „Trubbo“. Plán: [#266 — Práca cez Projects](../issues/issue-266-projects-workflow.md)
 - [~] **#263 — Pripomienky z bety 2026-12-14**: všetko z decembra je v App Store. Ostáva zlúčiť nahrávanie počas čítania (PR #1261), vyhodnotiť z neho povely počas čítania a povely potichu. [plán](../issues/issue-263-beta-feedback-2026-12-14.md)
 - [~] **#265 — Verzia 1.4 do App Store**: 1.4 aj 1.5 sú vonku, príspevky schválené a zverejnené. Do 28. 12. sledovať pády, recenzie a nákupy; opraviť znenie 91 zadržaných detských otázok; prefotiť obrázky vlastných stránok v obchode. [plán](../issues/issue-265-app-store-1-4-release.md)
 - [~] **#241 — Vianoce 2026**: vianočné otázky majú prednosť do 27. 12. V ten deň zapnúť prednosť novoročným do 6. 1. (krok 241.6). [plán](../issues/issue-241-christmas-2026.md)
@@ -21,7 +21,7 @@
 
 ## Čaká na teba
 
-- [ ] **Dokumenty a kľúče** (#266 — Práca cez Projects): prečítaj a schváľ tri krátke dokumenty o produkte, vzhľade a bezpečnosti (PR #1319). Záložnú kópiu súboru s kľúčmi presuň mimo repozitára a v ňom ju zmaž. [plán](../issues/issue-266-projects-workflow.md)
+- [ ] **Dokumenty a strážne pravidlá** (#266 — Práca cez Projects): odpovedz na päť sporných miest v princípoch produktu a schváľ tri dokumenty (PR #1319). V session s Claudom spusti `/auto-mode-setup`, aby strážne pravidlá opisovali dnešný hosting. Rozhodni, či repozitár ostane verejný.
 - [ ] **Záložný hlas** (nové, zistené 2026-12-18): OpenAI 6. 1. 2027 vypne hlas `tts-1`, ktorý číta otázky, keď ElevenLabs neodpovie. Vyber náhradu: nový hlas OpenAI alebo druhý hlas ElevenLabs. Bez nej bude v tej chvíli ticho.
 - [ ] **Jazda v aute s betou** (#263 — pripomienky z bety): zapni „Record during read-out“, zahraj dva kvízy a skús povely aj počas čítania. Sleduj, či nenaskočí hovor, či sa zastaví hudba a či sa nestráca začiatok odpovede. [plán](../issues/issue-263-beta-feedback-2026-12-14.md)
 - [ ] **Telefonát uprostred otázky** (#67 — prerušenie zvuku): počas otázky si nechaj zavolať, zlož a pozri, či kvíz pokračuje a mikrofón počúva. [plán](../issues/issue-67-audio-interruption-and-barge-in.md)

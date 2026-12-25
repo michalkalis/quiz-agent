@@ -29,8 +29,9 @@ from ..config import get_settings
 
 T = TypeVar("T")
 
-# Founder 2026-12-15: "mixed" should feel relaxed, with a hard question now and then.
-MIXED_DIFFICULTY_WEIGHTS = {"easy": 0.40, "medium": 0.45, "hard": 0.15}
+# Founder 2026-12-25: about half of a mixed game is easy, hard stays a small share
+# (was 40/45/15 since 2026-12-15): players leave over boring, hard facts.
+MIXED_DIFFICULTY_WEIGHTS = {"easy": 0.50, "medium": 0.35, "hard": 0.15}
 
 
 def _record_difficulty_fallback(

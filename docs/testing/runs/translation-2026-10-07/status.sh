@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 # Read-only (2026-10-07, founder-authorised): sk/cs translation plan in prod — rows still to translate.
 set -u
-ROOT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+ROOT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent
 APP=$ROOT/../quiz-agent-wt-tr1007/apps/quiz-pack-api
 RUN=$ROOT/docs/testing/runs/translation-2026-10-07
 set -a; source $ROOT/.env; set +a

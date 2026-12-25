@@ -3,8 +3,8 @@
 # Usage: run_gen.sh <en|sk|cs> <batch-id> <target-count> <scope: world|domestic> "<extra brief>"
 set -u
 lang=$1; id=$2; n=$3; scope=$4; extra=$5
-RUN=${0:A:h}; WT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent-wt-fresh-code  # has --floor-fraction (#195 PR #285)
-set -a; source /Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.env; set +a
+RUN=${0:A:h}; WT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent-wt-fresh-code  # has --floor-fraction (#195 PR #285)
+set -a; source $HOME/Documents/personal/ai-developer-course/code/quiz-agent/.env; set +a
 export LLM_GATEWAY=session
 case $lang in
   en) aud="adults anywhere in the world"; topics=$RUN/topics-world.md ;;

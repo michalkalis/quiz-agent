@@ -2,7 +2,7 @@
 # Two batches of 15 target EN questions on the Claude Code subscription (#169), founder cap 2026-09-10: <= 35 % of the 5h window.
 # --dry-run only: JSON on disk, NO database writes. Dedup against prod corpus via the fly proxy tunnel (falls back to noop).
 set -u
-ROOT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+ROOT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent
 RUN=$ROOT/docs/testing/runs/corpus-session-2026-09-09
 API=$ROOT/apps/quiz-pack-api
 set -a; source $ROOT/.env; set +a

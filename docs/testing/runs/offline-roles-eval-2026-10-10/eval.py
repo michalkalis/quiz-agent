@@ -27,8 +27,8 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DATA = Path(
-    "/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/"
+DATA = Path.home() / (
+    "Documents/personal/ai-developer-course/code/quiz-agent/"
     "apps/quiz-pack-api/data"
 )
 

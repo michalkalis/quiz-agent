@@ -20,7 +20,7 @@ Complete guide to set up and test the enhanced quiz question system.
 ### Step 1: Install Dependencies
 
 ```bash
-cd /Users/michalkalis/Library/CloudStorage/GoogleDrive-michal.kalis@gmail.com/My\ Drive/_projects/ai-developer-course/code/quiz-agent
+cd <drive path>/_projects/ai-developer-course/code/quiz-agent
 
 # Install jinja2 for web templates (if not already installed)
 pip install jinja2
@@ -30,7 +30,7 @@ pip install jinja2
 
 ```bash
 # Import high-quality questions from pub-quiz-finetuning
-cd /Users/michalkalis/Library/CloudStorage/GoogleDrive-michal.kalis@gmail.com/My\ Drive/_projects/ai-developer-course/code/quiz-agent
+cd <drive path>/_projects/ai-developer-course/code/quiz-agent
 
 python scripts/import_rated_questions.py
 ```

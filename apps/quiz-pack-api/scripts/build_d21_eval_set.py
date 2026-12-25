@@ -5,7 +5,7 @@ Deterministic join over the D21 run artifacts (blinded_qid is the key):
     mapping.json          blinded qid -> {arm, original_id, topic, question}
     <arm>.json            original question records (answer, explanation, ...)
     ratings_export.jsonl  michal scores (product axis, primary label)
-    svitlanka_flags.json  editorial flags (fact/logic/stale/dup) + comments
+    tester_a_flags.json   editorial flags (fact/logic/stale/dup) + comments
     replay_results.json   layer verdicts (critique/duels/answerability/judges/verify)
 
 Output: docs/testing/eval-sets/d21-2026-08.jsonl — one row per rated question,
@@ -64,9 +64,9 @@ def main() -> int:
     run_dir = Path(args.run_dir)
     mapping = json.loads((run_dir / "mapping.json").read_text())
     replay = json.loads((run_dir / "replay_results.json").read_text())
-    flags_doc = json.loads((run_dir / "svitlanka_flags.json").read_text())["flags"]
+    flags_doc = json.loads((run_dir / "tester_a_flags.json").read_text())["flags"]
     michal = _load_ratings(run_dir / "ratings_export.jsonl", "michal")
-    svitlanka = _load_ratings(run_dir / "ratings_export.jsonl", "svitlanka")
+    tester_a = _load_ratings(run_dir / "ratings_export.jsonl", "tester_a")
 
     # original_id -> full question record, from the per-arm files
     records: dict[str, dict] = {}
@@ -82,16 +82,16 @@ def main() -> int:
         rec = records.get(m["original_id"])
         rep = replay.get(m["original_id"])
         mich = michal.get(qid)
-        svit = svitlanka.get(qid)
+        edit = tester_a.get(qid)
         for cond, msg in (
             (rec is None, "question record"),
             (rep is None, "replay entry"),
             (mich is None, "michal rating"),
-            (svit is None, "svitlanka rating"),
+            (edit is None, "tester_a rating"),
         ):
             if cond:
                 problems.append(f"{qid}: missing {msg}")
-        if rec is None or rep is None or mich is None or svit is None:
+        if rec is None or rep is None or mich is None or edit is None:
             continue
 
         qflags = flags_doc.get(qid, {})
@@ -108,12 +108,12 @@ def main() -> int:
             # primary label: product axis (fun/playability while driving)
             "michal_score": mich["score_normalized_10"],
             "michal_comment": mich.get("reason"),
-            # editorial axis: binary flags + original comment; svitlanka's 1-10
+            # editorial axis: binary flags + original comment; tester_a's 1-10
             # score kept for provenance only — it is NOT a quality label
             "flags": {k: bool(qflags.get(k)) for k in FLAG_KEYS},
             "flag_note": qflags.get("note"),
-            "svitlanka_comment": svit.get("reason"),
-            "svitlanka_score_raw": svit["score_normalized_10"],
+            "tester_a_comment": edit.get("reason"),
+            "tester_a_score_raw": edit["score_normalized_10"],
             # replayed layer verdicts, for judge/layer calibration
             "layers": {k: rep.get(k) for k in
                        ("critique", "duels", "answerability", "judges", "verify")},

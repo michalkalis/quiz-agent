@@ -17,7 +17,7 @@ flowchart LR
 
 | Variant | Appka | Kto ho dostane | Tester nástroje | Ako vzniká |
 |---|---|---|---|---|
-| **TestFlight** | **Trubbo Beta** (`com.missinghue.hangs.beta`) | Founder a blízki (Svitlana) | áno (diagnostika hlasu, nahrávky odpovedí, hodnotenie otázok, neschválené otázky, štítky) | `gh workflow run ios-release.yml -f environment=production` |
+| **TestFlight** | **Trubbo Beta** (`com.missinghue.hangs.beta`) | Founder a blízki (tester A) | áno (diagnostika hlasu, nahrávky odpovedí, hodnotenie otázok, neschválené otázky, štítky) | `gh workflow run ios-release.yml -f environment=production` |
 | **App Store** | **Trubbo** (`com.missinghue.hangs`) | App Review a zákazníci (Founder ho vidí v TestFlighte na kontrolu pred podaním) | nie, vypnuté už pri stavbe | `gh workflow run ios-release.yml --ref main -f environment=production -f store=true` |
 
 **Dve appky vedľa seba (#234 — Trubbo Beta).** TestFlight build je samostatná appka „Trubbo Beta“ s oranžovým pásikom BETA na ikone, takže na telefóne môže byť vedľa verzie z App Store. Identifikátor, názov, ikonu a podmienku `BETA` určuje `Prod.xcconfig` podľa `APP_STORE_VARIANT`; fastlane z neho berie aj profil a appku v ASC. Číslo buildu je spoločné pre obe appky (najvyšší TestFlight build z oboch + 1), takže tag `ios/<verzia>-b<build>` je vždy jednoznačný. Odlišnosti bety:

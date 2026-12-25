@@ -5,13 +5,13 @@
 set -u
 LANG_CODE="${1:-sk}"
 BATCH="${2:-}"
-ROOT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/sk-question-structure
+ROOT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/sk-question-structure
 RUN=$ROOT/docs/testing/runs/sk-question-structure-2026-09-21
 APP=$ROOT/apps/quiz-pack-api
-PY=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.venv/bin/python
+PY=$HOME/Documents/personal/ai-developer-course/code/quiz-agent/.venv/bin/python
 export PYTHONPATH="$ROOT/packages/shared:$APP"
 # worktrees have no .env of their own — read the main checkout's
-set -a; source /Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.env; set +a
+set -a; source $HOME/Documents/personal/ai-developer-course/code/quiz-agent/.env; set +a
 # prod admin key lives under QUIZ_PACK_ADMIN_API_KEY (lesson 2026-09-10)
 export ADMIN_API_KEY="$QUIZ_PACK_ADMIN_API_KEY"
 cd "$APP" || exit 1

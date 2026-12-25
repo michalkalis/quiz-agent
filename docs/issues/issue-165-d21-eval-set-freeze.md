@@ -1,7 +1,7 @@
 # #165 — Zmraziť D21 otázky ako eval set
 
 **Triage:** enhancement · done
-**Status:** DONE 2026-08-18 (commit `5c5fee0b`). Eval set `docs/testing/eval-sets/d21-2026-08.jsonl` (88 riadkov, žiadne chýbajúce labely), flags v `docs/testing/runs/d21-round-2026-08-15/svitlanka_flags.json` (ručný pass, 22 flagged riadkov, 10 hard-error), helper `apps/quiz-pack-api/scripts/eval_d21_set.py` reprodukuje judges Spearman .242 (`--include-duplicates`) + verify recall 4/10 (likely_wrong proti fact/logic/stale flagom, precision 1.0). README v eval-sets adresári.
+**Status:** DONE 2026-08-18 (commit `5c5fee0b`). Eval set `docs/testing/eval-sets/d21-2026-08.jsonl` (88 riadkov, žiadne chýbajúce labely), flags v `docs/testing/runs/d21-round-2026-08-15/tester_a_flags.json` (ručný pass, 22 flagged riadkov, 10 hard-error), helper `apps/quiz-pack-api/scripts/eval_d21_set.py` reprodukuje judges Spearman .242 (`--include-duplicates`) + verify recall 4/10 (likely_wrong proti fact/logic/stale flagom, precision 1.0). README v eval-sets adresári.
 
 ## Cieľ
 
@@ -14,7 +14,7 @@ hodnotiaceho kola.
 
 - otázka + odpoveď + vysvetlenie + rameno (model, prompt, režim) + téma
 - michal skóre 1–10 (**produktová os** — primárny label)
-- editorské nálezy zo svitlanka osi ako binárne flagy: faktická chyba /
+- editorské nálezy zo tester_a osi ako binárne flagy: faktická chyba /
   logická diera / zastaraný údaj / duplicita (16 dup položiek označiť —
   vylučujú sa z kvality, hodia sa na dedupe testy) + pôvodný komentár
 - replay výstupy vrstiev (critique, answerability, judges, verify) pre
@@ -24,7 +24,7 @@ hodnotiaceho kola.
 
 Všetko lokálne v `docs/testing/runs/d21-round-2026-08-15/`:
 `mapping.json` (blind→arm), `ratings_export.jsonl`, `replay_results.json`,
-per-arm `*.json`. Editorské flagy treba ručne/LLM klasifikovať zo svitlanka
+per-arm `*.json`. Editorské flagy treba ručne/LLM klasifikovať zo tester_a
 komentárov (~25 netriviálnych, zvyšok clean) — zoznam chýb je v issue-164
 § Os 2.
 
@@ -33,7 +33,7 @@ komentárov (~25 netriviálnych, zvyšok clean) — zoznam chýb je v issue-164
 - [x] Skript `scripts/build_d21_eval_set.py` → jeden commitnutý JSONL
       (`docs/testing/eval-sets/d21-2026-08.jsonl`), deterministický join
       podľa `blinded_qid`
-- [x] Klasifikácia svitlanka komentárov na flagy (fact/logic/stale/dup) —
+- [x] Klasifikácia tester_a komentárov na flagy (fact/logic/stale/dup) —
       súčasť skriptu alebo jednorazový ručný pass, výsledok v JSONL
 - [x] README riadok v eval-sets adresári: čo je label, čo je flag, ako
       počítať korelácie (Spearman proti michal; recall proti flagom)

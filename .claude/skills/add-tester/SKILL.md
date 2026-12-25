@@ -15,7 +15,7 @@ Runs `.github/workflows/asc-add-tester.yml` (script `scripts/asc_add_tester.py`)
 - **app** — TestFlight builds live in **Trubbo Beta** (`com.missinghue.hangs.beta`, #234), the workflow's default: groups `Founder` and `family+friends`, both get every build automatically, no Public beta. The live app **Trubbo** (`-f app=com.missinghue.hangs`) has only App Store builds for the pre-submission check plus its old groups; use it only on explicit request.
 - **email** (required) — the tester's Apple ID e-mail.
 - **group** — default `family+friends` in the beta app. `Public beta` exists only in the live app (strangers, builds after Apple beta review); `Founder` only on explicit request.
-- **first / last name** — optional; derive from the e-mail if obvious (martin.kalis → Martin Kalis), else leave empty.
+- **first / last name** — optional; derive from the e-mail if obvious (jan.novak → Jan Novak), else leave empty.
 
 ## 2. Dry run, then apply
 

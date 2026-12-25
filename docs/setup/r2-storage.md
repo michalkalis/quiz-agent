@@ -17,7 +17,7 @@ iOS nemá žiadnu R2 adresu natvrdo: URL obrázka príde v odpovedi API (`media_
 
 ## Presun z osobného účtu (2026-10-16)
 
-Predtým boli oba buckety v osobnom účte `michal.kalis@gmail.com` (account `a4575c47…`, verejná URL `pub-2f9ac644….r2.dev`).
+Predtým boli oba buckety v osobnom účte `<founder e-mail>` (account `a4575c47…`, verejná URL `pub-2f9ac644….r2.dev`).
 
 - Skopírované všetky objekty (`quiz-images` 45, `trubbo-voice-samples` všetky vrátane nahrávok pribudnutých počas prepnutia), overené počty, veľkosti a ETag (MD5).
 - `questions.media_url` + `reveal_url` v `questions.provenance` prepísané na novú verejnú URL v `quiz_pack` aj `quiz_pack_staging` (25 riadkov v každej, všetky `archived`). Záloha pôvodných hodnôt: tabuľka `r2_move_backup.questions_20261016` v oboch databázach; návrat = `update questions q set media_url = b.media_url, provenance = b.provenance from r2_move_backup.questions_20261016 b where b.id = q.id`.

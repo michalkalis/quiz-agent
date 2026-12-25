@@ -2,9 +2,9 @@
 # #195 — classify topicality, import the curated fresh batch into prod, translate the EN rows to sk/cs.
 # Usage: run_import.sh classify | import --dry-run|--execute | translate <plan|submit|ingest|verify> <sk|cs> [job-id]
 set -u
-RUN=${0:A:h}; WT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent-wt-fresh-code
+RUN=${0:A:h}; WT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent-wt-fresh-code
 PY=$WT/.venv/bin/python; APP=$WT/apps/quiz-pack-api
-set -a; source /Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.env; set +a
+set -a; source $HOME/Documents/personal/ai-developer-course/code/quiz-agent/.env; set +a
 export LLM_GATEWAY=session
 DB="${PROD_DATABASE_URL%%\?*}"; DB="${DB/quiz-pack-db.flycast:5432/localhost:15432}"; DB="${DB/quiz-pack-db.internal:5432/localhost:15432}"; DB="$DB?sslmode=disable"
 tunnel() { nc -z localhost 15432 2>/dev/null || { env -u FLY_API_TOKEN nohup fly proxy 15432:5432 -a quiz-pack-db > $RUN/tunnel.log 2>&1 & sleep 8; }; }

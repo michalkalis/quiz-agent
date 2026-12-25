@@ -167,7 +167,7 @@ MATCH_READONLY=true bundle exec fastlane ios verify_setup
 ## Časť D — GitHub Secrets
 
 ```bash
-cd /Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+cd /Users/<founder>/Documents/personal/ai-developer-course/code/quiz-agent
 
 gh secret set ASC_API_KEY_ID --body "ABC1234DEF"
 gh secret set ASC_API_ISSUER_ID --body "69a6de7f-0000-0000-0000-000000000000"

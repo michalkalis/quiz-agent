@@ -53,7 +53,7 @@ Almost done! Just one quick manual step to complete the environment setup.
 # Select "Hangs-Local" scheme from dropdown → Cmd+R
 
 # Option 2: Build from command line
-cd /Users/michalkalis/Library/CloudStorage/GoogleDrive-michal.kalis@gmail.com/My\ Drive/_projects/ai-developer-course/code/quiz-agent/apps/ios-app/Hangs
+cd <drive path>/_projects/ai-developer-course/code/quiz-agent/apps/ios-app/Hangs
 xcodebuild -scheme Hangs-Local -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
 ```
 

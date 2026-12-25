@@ -11,7 +11,7 @@
 # zero), which costs machine time; 30 min keeps that well under ~$1/month.
 # GitHub delays scheduled runs heavily: in practice they start every ~4-7 h
 # (checked 2026-11-02), so this is the safety net, not the fast alarm. The
-# fast alarm is Sentry's uptime monitor (every minute, outside Fly, e-mail
+# fast alarm is Sentry's uptime monitor (every minute, outside our server, e-mail
 # after ~3 min; scripts/sentry_monitoring.py). Logs are public: print states,
 # never customer data (the endpoint returns none).
 name: prod-monitor
@@ -78,9 +78,9 @@ jobs:
       # The orders check above stays silent when nothing is queued, so a dead
       # worker went unnoticed for ~20 h (2026-10-08). The worker refreshes its
       # heartbeat every 60 s; no heartbeat = no worker. Re-ask for ~3 min first
-      # so a deploy or restart (~1 min) never pages anyone. #207: the Fly worker
+      # so a deploy or restart (~1 min) never pages anyone. #207: the server's worker
       # is primary, the mba backup only steps in when it is gone, so a missing
-      # Fly heartbeat alerts even when the backup is covering.
+      # main heartbeat alerts even when the backup is covering.
       - name: pack worker is alive
         if: always()
         env:

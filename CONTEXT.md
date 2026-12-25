@@ -17,7 +17,7 @@ Legacy product name (2026-04-19 – 2026-07-07), renamed to Trubbo. Still appear
 Legacy product name. Still appears in: Sentry org/project slug (`missinghue/carquiz`) and StoreKit product IDs. Do **not** rename either of those — they are stable identifiers. Everywhere else, use Trubbo.
 
 **quiz-agent**
-The monorepo and the FastAPI backend service inside it. Always lowercase, hyphenated. Backend deploys to `quiz-agent-api.fly.dev`.
+The monorepo and the FastAPI backend service inside it. Always lowercase, hyphenated. Backend runs at `api.trubbo.app` (Hetzner).
 
 **Voice-first quiz**
 The core experience: TTS reads the question, the user answers by speaking, evaluation happens server-side, the result is read back. Designed for hands-free use while driving.
@@ -116,7 +116,7 @@ Lite RS-01 variant at `scripts/pre-push-rs01-smoke.sh`. Opt-in git hook installe
 
 **iOS schemes**
 - `Hangs-Local` — points at `http://localhost:8002`
-- `Hangs-Prod` — points at `https://quiz-agent-api.fly.dev`
+- `Hangs-Prod` — points at `https://api.trubbo.app`
 
 **Question state probe**
 `Text("...")` view with `accessibilityIdentifier("question.state")` exposing `QuizState` for UI test assertions. Pair with the status-pill fallback `question.statusPill` (AXValue) when the confirmation sheet overlays QuestionView.

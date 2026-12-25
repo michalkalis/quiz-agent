@@ -91,6 +91,9 @@ class OrderContext:
     # totals and zeroes them, so retries and resumes never double count.
     factcheck_passed: int = 0
     factcheck_dropped: int = 0
+    # The provider blocked a top-up round's output and TopUpStage ended with the
+    # questions accepted before it, so the batch is short for that reason.
+    generation_blocked: bool = False
 
     def __post_init__(self) -> None:
         if self.pack_target is None:

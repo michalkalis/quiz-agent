@@ -1201,6 +1201,64 @@ async def test_generate_batch_second_non_json_failure_propagates() -> None:
     assert fake_ainvoke.await_count == 2
 
 
+# --- Provider blocks its own output: one more try, then fail loud ----------
+#
+# fresh-topup 2026-12-23: Anthropic answered 400 "Output blocked by content
+# filtering policy" to one call and the whole Slovak week was lost. The block
+# judges the sampled text, not the request, so a second sample can pass. Any
+# other 400 is a broken request: repeating it only costs time.
+
+
+def _bad_request(message: str) -> Exception:
+    import anthropic
+    import httpx
+
+    request = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+    return anthropic.BadRequestError(
+        message, response=httpx.Response(400, request=request), body=None
+    )
+
+
+def _blocked() -> Exception:
+    return _bad_request("400 Output blocked by content filtering policy")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("replies", "calls", "raises"),
+    [
+        ([_blocked(), "ok"], 2, None),
+        ([_blocked(), _blocked()], 2, "content filtering"),
+        ([_bad_request("400 max_tokens is too large"), "ok"], 1, "max_tokens"),
+    ],
+    ids=["second-sample-passes", "blocked-twice", "other-400-not-repeated"],
+)
+async def test_generate_batch_retries_once_when_output_is_blocked(
+    replies, calls, raises
+) -> None:
+    fake_ainvoke = AsyncMock(
+        side_effect=[_llm_response(_TEXT_RESPONSE) if r == "ok" else r for r in replies]
+    )
+    gen = _make_generator_with_fake_llm(fake_ainvoke)
+    call = gen._generate_batch(
+        count=1,
+        difficulty="easy",
+        topics=None,
+        categories=["general"],
+        question_type="text",
+        excluded_topics=None,
+        avoid_questions=None,
+        user_bad_examples=None,
+    )
+
+    if raises:
+        with pytest.raises(Exception, match=raises):
+            await call
+    else:
+        assert [q.correct_answer for q in await call] == ["Paris"]
+    assert fake_ainvoke.await_count == calls
+
+
 @pytest.mark.asyncio
 async def test_craft_gates_prefilter_runs_before_critique() -> None:
     """#163 (gen-review D14): a raw candidate a deterministic guard will kill

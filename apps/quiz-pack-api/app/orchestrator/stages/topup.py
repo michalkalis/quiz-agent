@@ -42,6 +42,7 @@ import time
 from collections.abc import Callable
 
 from app import llm_usage
+from app.generation.advanced_generator import is_output_blocked
 from app.orchestrator.context import OrderContext, StageResult
 from app.orchestrator.progress_sink import ProgressSink
 from app.orchestrator.stages.dedup import DEFAULT_FACT_JACCARD_THRESHOLD
@@ -278,6 +279,21 @@ class TopUpStage:
                 cost_cents += (
                     await _run_substage(self._generation_stage, ctx, sink)
                 ).cost_cents
+            except Exception as exc:
+                # Corpus walk only: a paid order's failed attempt is retried by
+                # the worker and resumes from what it already persisted.
+                if incremental or not survivors_so_far or not is_output_blocked(exc):
+                    raise
+                logger.warning(
+                    "TopUpStage round=%d blocked by the provider, keeping the "
+                    "%d questions accepted so far: %s",
+                    rounds + 1,
+                    n_old,
+                    exc,
+                )
+                ctx.questions = survivors_so_far
+                ctx.generation_blocked = True
+                break
             finally:
                 ctx.target_count = original_target
                 ctx.facts = original_facts
@@ -366,6 +382,7 @@ class TopUpStage:
             "target_count": target,
             "topup_rounds": rounds,
             "fact_pool_exhausted": exhausted,
+            "generation_blocked": ctx.generation_blocked,
         }
         if incremental:
             info["asked_total"] = asked_total

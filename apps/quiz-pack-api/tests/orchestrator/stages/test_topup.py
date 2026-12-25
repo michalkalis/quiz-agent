@@ -659,3 +659,64 @@ async def test_time_budget_ends_on_what_is_persisted() -> None:
 
     assert persist.batches, "what was generated before the budget stays playable"
     assert persist.finalized is None
+
+
+class _BlockedGenStage:
+    """Generation whose provider keeps blocking its own output."""
+
+    name = "generating"
+
+    def __init__(self, message: str = "400 Output blocked by content filtering policy"):
+        self._message = message
+
+    async def run(self, ctx: OrderContext, sink: Any) -> StageResult:
+        raise RuntimeError(self._message)
+
+
+def _blocked_stage(gen, **kwargs) -> TopUpStage:
+    return TopUpStage(
+        gen,
+        _FakeDropStage("verifying", drop_n=0),
+        _FakeDropStage("scoring", drop_n=0),
+        _PassthroughDedupStage(),
+        **kwargs,
+    )
+
+
+@pytest.mark.asyncio
+async def test_blocked_topup_keeps_the_questions_already_accepted() -> None:
+    """fresh-topup 2026-12-23: five Slovak questions had passed every gate when
+    the top-up call was blocked, and all five were thrown away with it."""
+    ctx = _make_ctx(target_count=15, initial=5)
+    accepted = list(ctx.questions)
+
+    result = await _blocked_stage(_BlockedGenStage(), floor_fraction=0).run(
+        ctx, _RecordingSink()
+    )
+
+    assert ctx.questions == accepted
+    assert ctx.target_count == 15
+    # Short because of a block, not because the week was thin: the report says so.
+    assert ctx.generation_blocked is True
+    assert result.info["generation_blocked"] is True
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("initial", "floor", "message"),
+    [
+        (0, 0, "400 Output blocked by content filtering policy"),
+        (5, 0.8, "400 Output blocked by content filtering policy"),
+        (5, 0, "You have no credits remaining"),
+    ],
+    ids=["nothing-accepted", "below-the-floor", "another-failure"],
+)
+async def test_blocked_topup_still_fails_loud(initial, floor, message) -> None:
+    """An empty result, a pack under its floor and any other provider failure
+    must never pass for a finished run."""
+    ctx = _make_ctx(target_count=15, initial=initial)
+
+    with pytest.raises((RuntimeError, ValueError)):
+        await _blocked_stage(_BlockedGenStage(message), floor_fraction=floor).run(
+            ctx, _RecordingSink()
+        )

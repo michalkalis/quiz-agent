@@ -188,6 +188,8 @@ async def run_language(
     if gen.unpriced_models:
         entry["unpriced_models"] = gen.unpriced_models
     entry["generated"] = len(gen.questions)
+    if gen.generation_blocked:
+        entry["generation_blocked"] = True
     if gen.error:
         entry.update(status="failed", reason=gen.error)
         return entry, spent

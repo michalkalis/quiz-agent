@@ -43,6 +43,7 @@ class GenerationResult:
     factcheck_search_cents: float = 0.0
     unpriced_models: list[str] = field(default_factory=list)
     error: str | None = None
+    generation_blocked: bool = False
 
     @property
     def cost_cents(self) -> float:
@@ -134,6 +135,7 @@ async def generate_language(lang: str, brief: str, count: int) -> GenerationResu
     ctx = generator.last_ctx if generator is not None else None
     if ctx is not None:
         result.questions = list(ctx.questions)
+        result.generation_blocked = ctx.generation_blocked
     summary = recorder.summary()
     result.tokens_cents, result.factcheck_search_cents = pipeline_spend_cents(
         summary, ctx.cost_cents if ctx else 0, llm_factory.FACTCHECK

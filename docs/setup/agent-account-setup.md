@@ -80,7 +80,7 @@ bash ~/Downloads/install.sh
 ```
 
 Skript robí:
-- Inštaluje Homebrew + CLI tools (tmux, mosh, cliclick, gh, flyctl, uv, node)
+- Inštaluje Homebrew + CLI tools (tmux, mosh, cliclick, gh, uv, node)
 - Inštaluje Claude Code (`npm i -g @anthropic-ai/claude-code`)
 - Klonuje `quiz-agent` repo do `~/code/quiz-agent`
 - Nastaví tmux config + zsh aliases

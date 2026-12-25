@@ -44,5 +44,6 @@ def reroute_off_openrouter() -> str:
     return (
         "Automatic action: quiz-agent switched its OpenRouter traffic (question "
         "embeddings) to direct OpenAI until its next restart. Top up OpenRouter, "
-        "or make it permanent with `fly secrets set LLM_GATEWAY=direct -a quiz-agent-api`."
+        "or make it permanent: LLM_GATEWAY=direct in env/quiz-agent.env on the server, "
+        "then `docker compose up -d --force-recreate quiz-agent`."
     )

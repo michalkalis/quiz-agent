@@ -11,7 +11,7 @@ Usage
 -----
 ::
 
-    # Dry-run against prod (via `fly proxy`)
+    # Dry-run against prod (SSH tunnel: ssh -N -L 15432:127.0.0.1:5432 trubbo-prod)
     python scripts/archive_questions.py \\
         --keep-json data/generation-2026-07-10/batch.json \\
         --keep-json data/validation-2026-07-10/fresh_batch.json \\

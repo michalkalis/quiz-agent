@@ -9,7 +9,7 @@ Od 2026-10-16 sú všetky súbory appky vo **firemnom** Cloudflare účte `hello
 
 Jeden token (Object Read & Write na oba buckety) je v root `.env` ako `R2_COMPANY_*` a skopírovaný do mien, ktoré čítá kód:
 
-- `quiz-agent-api` (Fly secrets): `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `VOICE_SAMPLES_R2_BUCKET=trubbo-voice-samples`.
+- quiz-agent (`env/quiz-agent.env` na serveri): `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `VOICE_SAMPLES_R2_BUCKET=trubbo-voice-samples`.
 - root `.env` pre skripty: `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET=quiz-images`, `R2_PUBLIC_URL` (základ verejných URL, ktoré sa ukladajú do `questions.media_url`); `VOICE_SAMPLES_R2_*` na ručné čítanie nahrávok.
 - `quiz-pack-api` R2 nepoužíva (obrázky generujú len lokálne skripty).
 

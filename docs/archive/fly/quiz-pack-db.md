@@ -1,5 +1,7 @@
 # quiz-pack-db custom image (pgvector)
 
+> **Archived.** Every Fly.io app was shut down on 2026-12-02; production runs on Hetzner ([`infra/hetzner/README.md`](../../../infra/hetzner/README.md)). The files and commands below no longer exist.
+
 The Fly Postgres app `quiz-pack-db` (region `cdg`, 1 GB RAM) runs this custom
 image instead of `flyio/postgres-flex:17.2` because the default image lacks
 the `pgvector` apt package and runtime `apt install` does not persist across

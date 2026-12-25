@@ -1,6 +1,8 @@
 # Cutover: Fly.io → Hetzner (#222 — moving the backend to Hetzner)
 
-Moves production from Fly to `trubbo-prod-1` (2.31.163.95, see [`infra/hetzner/README.md`](../../infra/hetzner/README.md)).
+> **Archived.** Every Fly.io app was shut down on 2026-12-02; production runs on Hetzner ([`infra/hetzner/README.md`](../../../infra/hetzner/README.md)). The files and commands below no longer exist.
+
+Moves production from Fly to `trubbo-prod-1` (2.31.163.95, see [`infra/hetzner/README.md`](../../../infra/hetzner/README.md)).
 - Downtime: about 10 minutes (forwarder deploy + ~60 MB copy + start), behind maintenance mode.
 - Run it from the agent Mac. `KEY` = prod admin key (root `.env` `ADMIN_API_KEY`). Always `env -u FLY_API_TOKEN fly …` (founder login).
 - Server commands run in `~/trubbo/repo/infra/hetzner` (`ssh trubbo-prod`).

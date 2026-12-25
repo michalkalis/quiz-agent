@@ -18,7 +18,7 @@ restored DB; `--source-db` adds its transaction ids as seeds, and
 `--transaction-id` takes any others (e.g. from a support email).
 
 Run on the web machine (it has the secrets):
-  fly ssh console -a quiz-pack-api -C "python -m app.storekit.reconcile --since 2026-10-16T02:17:00Z"
+  docker compose exec pack-web python -m app.storekit.reconcile --since 2026-10-16T02:17:00Z
 Dry run by default; `--apply` writes and enqueues. Prints ids and states only,
 never a prompt.
 """

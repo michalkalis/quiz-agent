@@ -22,8 +22,8 @@ COPY packages/shared/pyproject.toml packages/shared/
 COPY apps/quiz-agent/pyproject.toml apps/quiz-agent/
 COPY apps/quiz-pack-api/pyproject.toml apps/quiz-pack-api/
 
-# Into the system interpreter (not a venv) so `fly ssh console` scripts keep
-# working with the plain `python` on PATH. Hashes are verified.
+# Into the system interpreter (not a venv) so `docker compose exec` scripts
+# work with the plain `python` on PATH. Hashes are verified.
 RUN uv export --locked --no-dev --package quiz-pack-api --no-emit-workspace -o requirements.txt \
     && uv pip install --system --no-deps --require-hashes --compile-bytecode -r requirements.txt
 

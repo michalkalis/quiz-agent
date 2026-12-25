@@ -190,7 +190,7 @@ def main():
     print(f"  python apps/quiz-agent/import_questions.py \\")
     print(f"    --questions-file {output_path} \\")
     print(f"    --admin-key $ADMIN_API_KEY \\")
-    print(f"    --api-url https://quiz-agent-api.fly.dev")
+    print(f"    --api-url https://api.trubbo.app")
 
 
 if __name__ == "__main__":

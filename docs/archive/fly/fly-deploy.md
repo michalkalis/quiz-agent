@@ -1,6 +1,8 @@
 # Fly.io Deployment Runbook — quiz-agent
 
-> **Since 2026-11-06 production runs on Hetzner** (#222 — moving the backend to Hetzner; deploy and rollback: `/deploy` skill, [`infra/hetzner/README.md`](../../infra/hetzner/README.md)). The Fly app `quiz-agent-api` now runs only the forwarder for `*.fly.dev`. **Do not run `fly deploy` from `apps/quiz-agent`**: it replaces the forwarder with the old app on the old Fly database. The image notes below still apply, because Hetzner builds the same Dockerfiles.
+> **Archived.** Every Fly.io app was shut down on 2026-12-02; production runs on Hetzner ([`infra/hetzner/README.md`](../../../infra/hetzner/README.md)). The files and commands below no longer exist.
+
+> **Since 2026-11-06 production runs on Hetzner** (#222 — moving the backend to Hetzner; deploy and rollback: `/deploy` skill, [`infra/hetzner/README.md`](../../../infra/hetzner/README.md)). The Fly app `quiz-agent-api` now runs only the forwarder for `*.fly.dev`. **Do not run `fly deploy` from `apps/quiz-agent`**: it replaces the forwarder with the old app on the old Fly database. The image notes below still apply, because Hetzner builds the same Dockerfiles.
 
 - **Production URL (until 2026-11-06):** https://quiz-agent-api.fly.dev (Fly.io, 1 machine, no volume, bluegreen deploys)
 

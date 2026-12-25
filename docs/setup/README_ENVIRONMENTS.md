@@ -9,7 +9,7 @@ Your iOS app now has a complete multi-environment configuration system!
 Configuration/
 ├── Shared.xcconfig       # Common settings for all environments
 ├── Local.xcconfig        # Local development (localhost:8002)
-└── Prod.xcconfig         # Production (quiz-agent-api.fly.dev)
+└── Prod.xcconfig         # Production (api.trubbo.app)
 ```
 
 ### 2. Build Configurations
@@ -79,7 +79,7 @@ xcodebuild archive -scheme Hangs-Prod \
 - **Requirement:** Backend must be running locally
 
 ### Production Environment
-- **API URL:** `https://quiz-agent-api.fly.dev`
+- **API URL:** `https://api.trubbo.app`
 - **Use Case:** Testing against production, TestFlight builds, App Store releases
 - **Device:** Works on both Simulator and Physical Device
 
@@ -131,7 +131,7 @@ cat > Configuration/Dev.xcconfig << 'EOF'
 #include "Shared.xcconfig"
 
 ENVIRONMENT_NAME = Development
-API_BASE_URL = https://dev.quiz-agent-api.fly.dev
+API_BASE_URL = https://dev.example.com
 PRODUCT_BUNDLE_IDENTIFIER = $(BUNDLE_ID_BASE).dev
 PRODUCT_NAME = $(APP_DISPLAY_NAME) Dev
 EOF

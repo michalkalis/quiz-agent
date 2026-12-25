@@ -119,15 +119,10 @@ def _map_category_to_topic(category: str) -> str:
 
 
 if __name__ == "__main__":
-    # Default path to high quality questions
-    default_path = os.path.expanduser(
-        "~/Library/CloudStorage/GoogleDrive-michal.kalis@gmail.com/My Drive/_projects/ai-developer-course/code/pub-quiz-finetuning/data/dpo_training/high_quality.json"
-    )
-
-    if len(sys.argv) > 1:
-        file_path = sys.argv[1]
-    else:
-        file_path = default_path
+    if len(sys.argv) < 2:
+        print(f"Usage: python {sys.argv[0]} <path_to_questions.json>")
+        sys.exit(1)
+    file_path = sys.argv[1]
 
     if not os.path.exists(file_path):
         print(f"Error: File not found: {file_path}")

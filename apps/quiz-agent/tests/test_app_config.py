@@ -51,7 +51,7 @@ async def test_defaults_never_block_or_hide_anything():
         "min_version_app_store": None,
         "min_version_testflight": None,
         "orders_enabled": True,
-        # #205: on in dev; prod's fly.toml turns it off until the founder flips it.
+        # #205: on in dev; the prod env turned it off until the founder flips it.
         "daily_challenge_enabled": True,
         # #212: same; off in prod until the founder flips it.
         "multiplayer_enabled": True,

@@ -17,7 +17,7 @@ import sys
 import requests
 from pathlib import Path
 
-API_URL = os.getenv("QUIZ_API_URL", "https://quiz-agent-api.fly.dev")
+API_URL = os.getenv("QUIZ_API_URL", "https://api.trubbo.app")
 ADMIN_KEY = os.getenv("ADMIN_API_KEY")
 
 

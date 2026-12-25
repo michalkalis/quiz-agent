@@ -21,7 +21,7 @@ Destructive ops (force-push, reset --hard, amend, history rewrites) require a he
 
 - **Every uploaded build is tagged** `ios/<version>-b<build>` by `ios-release.yml` (`-staging` suffix for the staging lane). Store versions are found by tag, not by branch.
 - **Hotfix for a live store version** only when `main` already carries unreleased work that must not ship; otherwise fix on `main` and ship the next build. Procedure: `docs/setup/release-flow.md` (Git).
-- **Strict checks sit on the road to the App Store, not on every change (founder, 2026-12-25).** Pull requests and beta (TestFlight) builds stay light; an App Store build needs the full set of checks green for its exact commit (the guard lands with #266 — agent workflow: move to Projects, step 266.3). Do not add required checks to pull requests to make things "safer".
+- **Strict checks sit on the road to the App Store, not on every change (founder, 2026-12-25).** Pull requests and beta (TestFlight) builds stay light; an App Store build needs the full set of checks green for its exact commit (the "Release gate" job in `ios-release.yml`, rule in `infra/ci/release_gate.py`; `docs/setup/release-flow.md`). Do not add required checks to pull requests to make things "safer".
 - **Backend** deploys from `main` only and must keep every live app version working (store version + any TestFlight build still in testers' hands): no breaking API changes; the min-version switch in `/app-config` retires old builds.
 
 ### Commit Messages

@@ -60,11 +60,12 @@ export const LookSheet: React.FC<LookSheetProps> = ({look, part, item}) => {
 			g.uniform1i(u('P'), 0);
 			g.uniform1f(u('M'), pose.mouth);
 			g.uniform2f(u('LID'), ...pose.lid);
+			g.uniform1f(u('ES'), 1.2);
 			g.uniform2f(u('BR'), ...pose.brow);
 			g.uniform2f(u('G'), ...pose.gaze);
 			g.uniform2f(u('HD'), ...pose.head);
-			g.uniform1f(u('SM'), 0);
-			g.uniform1f(u('BL'), 0.25);
+			g.uniform1f(u('SM'), pose.smirk);
+			g.uniform1f(u('BL'), 0.45);
 			g.uniform1f(u('GS'), l.gs);
 			g.uniform3fv(u('LD'), norm(l.ld));
 			g.uniform3fv(u('KC'), l.kc);

@@ -1,11 +1,12 @@
-// What the mascot does during one question, as a dry quiz host: it looks at you, barely moves, and reacts late.
+// What the mascot does during one question, as a quiz host: wide awake, curious, a bit sly.
+// The eyelids move only to blink: half-closed eyes read as "stoned" (founder 2026-12-25).
 import {roundTimeline} from '../timing';
 import type {RoundItem} from '../types';
 
 export type LookName = 'podcast' | 'bar' | 'text';
 export const LOOK_FPS = 15;
 type V3 = [number, number, number];
-export type DryPose = {lid: [number, number]; brow: [number, number]; gaze: [number, number]; head: [number, number]; mouth: number; arms: [V3, V3, V3, V3]};
+export type DryPose = {lid: [number, number]; brow: [number, number]; gaze: [number, number]; head: [number, number]; mouth: number; /** 0 = even smile, 1 = one-sided. */ smirk: number; arms: [V3, V3, V3, V3]};
 
 /** Pictures of the mascot per look: the full frame's camera plus the part that is drawn. */
 export const FRAMING: Record<LookName, {zoom: number; cam: [number, number]; x: number; y: number; w: number; h: number; /** Moved down on screen by this much. */ drop?: number}> = {
@@ -18,7 +19,7 @@ export const FRAMING: Record<LookName, {zoom: number; cam: [number, number]; x: 
 /** The mascot is drawn at this share of its size on screen. */
 export const DRAWN = 0.75;
 
-type Key = {at: number; lid?: [number, number]; brow?: [number, number]; gaze?: [number, number]; head?: [number, number]; ms?: number};
+type Key = {at: number; brow?: [number, number]; gaze?: [number, number]; head?: [number, number]; smirk?: [number, number]; ms?: number};
 const ease = (t: number) => t * t * (3 - 2 * t);
 /** Hands on the edge the mascot looks over (the `text` look). */
 export const EDGE_Y = 1452;
@@ -33,28 +34,29 @@ export function dryPose(ms: number, it: RoundItem, look: LookName): DryPose {
 	const rv = t.reveals[0].start;
 	const why = t.reveals[0].whyStart;
 	const end = t.endStart;
-	const flat: [number, number] = [0.36, 0.36];
 	const keys: Key[] = [
-		{at: -1000, lid: flat, brow: [0, 0], gaze: [0, 0], head: [0, 0]},
-		{at: 1500, head: [0.05, 0]},
-		{at: 2100, brow: [0, 0.07], lid: [0.36, 0.22]},
-		{at: 3500, brow: [0, 0], lid: flat, head: [-0.03, 0]},
-		// The wait: stares, looks away, looks back, one brow up.
-		{at: cd + 250, head: [0, 0], lid: [0.42, 0.42]},
-		{at: cd + 1300, gaze: [0.052, 0.012], ms: 160},
-		{at: cd + 2350, gaze: [0, 0], ms: 160},
-		{at: cd + 2900, brow: [-0.01, 0.1], lid: [0.44, 0.16], head: [0.09, 0], ms: 260},
-		// The answer: a small nod, then back to business.
-		{at: rv + 120, brow: [0.05, 0.05], lid: [0.22, 0.22], head: [0, -0.06], ms: 200},
-		{at: rv + 520, head: [0, 0.01], ms: 260},
-		{at: why, brow: [0, 0], lid: flat, head: [-0.05, 0]},
-		{at: why + 2600, head: [0.05, 0], brow: [0.06, 0]},
-		{at: why + 3600, brow: [0, 0]},
-		{at: why + 5600, head: [-0.02, 0]},
-		{at: end - 600, gaze: [-0.052, 0.01], lid: [0.4, 0.4], ms: 180},
-		{at: end + 300, gaze: [0, 0], brow: [0, 0.09], lid: [0.4, 0.18], head: [0.07, 0], ms: 220},
+		// Asks: looks at you, brows up on the first words, a glance up at the question.
+		{at: -1000, brow: [0.02, 0.05], gaze: [0, 0], head: [0.05, 0], smirk: [0.5, 0]},
+		{at: 1100, brow: [0, 0], head: [-0.03, 0]},
+		{at: 2000, gaze: [-0.012, 0.04], ms: 130},
+		{at: 2800, gaze: [0, 0], brow: [0.03, 0.03], ms: 130},
+		{at: 3600, brow: [0, 0], head: [0.04, 0]},
+		// The wait: thinks along, looks back, one brow up: "so?"
+		{at: cd + 200, gaze: [0.04, 0.03], head: [-0.07, 0.01], brow: [0.02, 0.02], ms: 180},
+		{at: cd + 1500, gaze: [-0.04, 0.03], head: [-0.03, 0.01], ms: 180},
+		{at: cd + 2600, gaze: [0, 0], brow: [-0.015, 0.055], head: [0.1, 0], smirk: [1, 0], ms: 240},
+		// The answer: a quick nod and a wide, even smile.
+		{at: rv + 60, brow: [0.05, 0.05], head: [0.02, -0.05], smirk: [0, 0], ms: 160},
+		{at: rv + 320, head: [0, 0.025], ms: 220},
+		{at: rv + 700, head: [0, 0], ms: 260},
+		{at: why, brow: [0, 0], head: [-0.05, 0], smirk: [0.4, 0]},
+		{at: why + 1900, gaze: [0.01, 0.04], ms: 130},
+		{at: why + 2700, gaze: [0, 0], head: [0.05, 0], brow: [0.035, 0.035], ms: 200},
+		{at: why + 3700, brow: [0, 0]},
+		{at: why + 5400, head: [-0.03, 0], brow: [0.01, 0.045], smirk: [1, 0]},
+		{at: end + 100, gaze: [0, 0], brow: [0.03, 0.03], head: [0.07, 0], smirk: [0.2, 0], ms: 260},
 	];
-	const at = (key: 'lid' | 'brow' | 'gaze' | 'head'): [number, number] => {
+	const at = (key: 'brow' | 'gaze' | 'head' | 'smirk'): [number, number] => {
 		let v: [number, number] = [0, 0];
 		for (const k of keys) {
 			const to = k[key];
@@ -69,18 +71,19 @@ export function dryPose(ms: number, it: RoundItem, look: LookName): DryPose {
 		return i < 0 || !src ? 0 : ((src[Math.floor(i)] ?? 0) + (src[Math.floor(i) + 1] ?? 0)) / 2;
 	};
 	const loud = Math.max(level(it.questionLevels, t.steps[0].voiceStart), level(it.answerLevels, t.reveals[0].voiceStart));
-	// Slow, heavy blinks.
-	const blinkAt = [900, 4300, cd + 700, cd + 2150, why + 1200, why + 4600, end + 1300];
-	const blink = Math.max(0, ...blinkAt.map((b) => 1 - Math.abs(ms - b) / 170));
-	const lid = at('lid').map((l) => l + (0.93 - l) * Math.min(1, blink * 1.5)) as [number, number];
+	// Quick, light blinks, some in pairs.
+	const blinkAt = [1000, 2750, 4400, cd + 1450, cd + 2550, rv + 640, why + 1500, why + 1780, why + 4300, why + 6500, end + 1200];
+	const blink = Math.max(0, ...blinkAt.map((b) => 1 - Math.abs(ms - b) / 115));
+	const lid = 0.93 * Math.min(1, blink * 1.5);
 	const head = at('head');
 	const s = ms / 1000;
 	const breath = Math.sin(s * 1.5);
 	return {
-		lid,
+		lid: [lid, lid],
+		smirk: at('smirk')[0],
 		brow: at('brow'),
 		gaze: at('gaze'),
-		head: [head[0] + 0.012 * Math.sin(s * 0.9), head[1] + 0.008 * breath + 0.012 * loud],
+		head: [head[0] + 0.012 * Math.sin(s * 0.9), head[1] + 0.008 * breath + 0.02 * loud],
 		mouth: loud < 0.1 ? 0 : 0.14 + 0.5 * Math.min(1, loud),
 		arms: (look === 'text' ? GRIP : REST).map((p, i) => [p[0], p[1] + (i % 2 ? 0 : 0.012 * breath), p[2]]) as DryPose['arms'],
 	};

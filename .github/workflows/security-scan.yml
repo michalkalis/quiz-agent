@@ -9,6 +9,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # ios-release.yml runs this before an App Store build (#266).
+  workflow_call:
   workflow_dispatch:
 
 env:
@@ -32,6 +34,11 @@ jobs:
         run: |
           # Only the commits this PR/push adds: history before the scan existed
           # is not re-litigated on every run.
+          # A release check or a manual run has no base: take everything since
+          # the previous App Store build.
+          if [ -z "$BASE" ]; then
+            BASE=$(git describe --tags --match 'ios/*-store' --abbrev=0 "$HEAD^" || true)
+          fi
           range="$HEAD"
           if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
             range="$BASE..$HEAD"

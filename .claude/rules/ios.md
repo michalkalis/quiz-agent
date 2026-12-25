@@ -20,7 +20,7 @@ swift-concurrency/, ios-mvvm/, ios-networking/, ios-audio/, ios-debugging/
 | Scheme | API URL |
 |--------|---------|
 | Hangs-Local | `http://localhost:8002` |
-| Hangs-Prod | `https://quiz-agent-api.fly.dev` |
+| Hangs-Prod | `https://api.trubbo.app` |
 
 | Task | Command |
 |------|---------|

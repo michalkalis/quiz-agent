@@ -65,7 +65,7 @@ When updating shared models, verify iOS still builds (`/verify-api`).
 
 Production runs on the Hetzner server since 2026-11-06 (#222 — moving the backend to Hetzner, `infra/hetzner/README.md`). Normal path: the **Backend Deploy** workflow (`.github/workflows/backend-deploy.yml`, #207 — production readiness): full Backend CI → `infra/hetzner/deploy-ssh.sh` over SSH (build, migrate, swap, wait healthy, automatic rollback without migrating) → smoke on `api.trubbo.app` / `pack.trubbo.app`; `deployed/<app>` tags mark what prod runs. Run it with `gh workflow run backend-deploy.yml --ref main` (Hetzner has no staging, so a branch ref only runs the tests). The `/deploy` skill is the manual emergency path. Backend CI's `Backend CI gate` job is a required PR check.
 
-**Never `fly deploy` the app configs** (`apps/*/fly.toml`) or a release image to `quiz-agent-api` / `quiz-pack-api`: those Fly apps now run only the forwarder for builds that call `*.fly.dev`, and a deploy replaces it with the old app on the old Fly database. The image notes in `docs/runbooks/fly-deploy.md` (dependency lock, unprivileged user) still apply to the Dockerfiles; its Fly deploy commands do not.
+Fly.io is gone: every Fly app was shut down on 2026-12-02 and nothing serves `*.fly.dev`. The `fly*.toml` files and the deploy commands in `docs/runbooks/fly-deploy.md` are history; its image notes (dependency lock, unprivileged user) still apply to the Dockerfiles.
 
 ## Migrations
 

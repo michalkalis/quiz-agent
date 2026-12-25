@@ -58,10 +58,10 @@ A TestFlight build is useless if the prod API is down or the question DB is empt
 
 ```bash
 # Public liveness — must return 200 with "healthy"
-curl -fsS https://quiz-agent-api.fly.dev/api/v1/health | python3 -m json.tool
+curl -fsS https://api.trubbo.app/api/v1/health | python3 -m json.tool
 
 # DB / runway — must return level != "critical" and total_approved > 0
-curl -fsS https://quiz-agent-api.fly.dev/api/v1/admin/health | python3 -m json.tool
+curl -fsS https://api.trubbo.app/api/v1/admin/health | python3 -m json.tool
 ```
 
 Stop and tell the user **before triggering the workflow** if any of these are true:

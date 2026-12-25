@@ -31,6 +31,11 @@ Prečo dva: App Review inštaluje appku s rovnakým „sandbox“ dokladom ako T
 
 TestFlight buildy len na požiadanie foundera (CLAUDE.md, pravidlo 8). Každý nahraný build dostane git tag `ios/<verzia>-b<build>`, App Store variant navyše `-store`.
 
+**Kontroly pred buildom (#266, founder 2026-12-25): prísne len pre App Store.** Rozhoduje úloha „Release gate“ v `ios-release.yml` (`infra/ci/release_gate.py`), kontroly bežia v tom istom behu, teda presne na stavanom commite.
+- **App Store build:** celá iOS kontrola + celá kontrola backendu (Backend CI gate) + bezpečnostná kontrola (uniknuté kľúče, zraniteľné knižnice). Čokoľvek červené, zrušené alebo vynechané build zastaví a chyba povie, čo a ako opraviť; `quick_check` ani `skip_checks` tu neplatia.
+- **Beta build:** len iOS kontrola, dá sa skrátiť (`quick_check`) alebo vynechať (`skip_checks`). Backend ani bezpečnosť ho nezdržia.
+- **Hotfix** z tagu staršieho ako táto zmena má starý `ios-release.yml`: najprv do vetvy preniesť tento commit, inak prísna kontrola nebeží.
+
 ## Skupiny testerov (TestFlight)
 
 **Trubbo Beta:** `Founder` a `family+friends`, obe interné a každý build automaticky (`gh workflow run asc-store-upload.yml -f app=com.missinghue.hangs.beta -f steps=groups-setup -f apply=true`). Public beta tu nie je.

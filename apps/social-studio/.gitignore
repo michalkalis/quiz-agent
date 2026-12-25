@@ -15,3 +15,4 @@ public/store/
 public/illustrations/
 # pose library of the plush mascot, drawn by `npm run host`
 public/host/
+public/looks/

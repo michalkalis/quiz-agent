@@ -13,11 +13,14 @@ import {Koala3D, koalaFrames} from './three/Koala3D';
 import {HostRound} from './host/HostRound';
 import {HOST_PX, PlushSheet} from './host/PlushSheet';
 import {LIBRARY} from './host/poses';
+import {DRAWN, FRAMING, LOOK_FPS, timelineOf, type LookName} from './looks/acting';
+import {LookRound} from './looks/LookRound';
+import {LookSheet, type LookSheetProps} from './looks/LookSheet';
 import {Look} from './three/Look';
 import {Race3D, raceFrames} from './three/Race3D';
 import {Same3D, sameFrames} from './three/Same3D';
 import type {SceneProps} from './three/types';
-import type {CarouselSlideProps, ReelProps, RoundProps} from './types';
+import type {CarouselSlideProps, Host, ReelProps, RoundProps} from './types';
 
 loadBrandFonts();
 
@@ -124,6 +127,30 @@ export const RemotionRoot: React.FC = () => (
 		<Composition id="AppRoundEnd" component={RoundEndMoment} width={804} height={1748} fps={FPS} durationInFrames={165} />
 		<Composition id="AppHome" component={HomeMoment} width={804} height={1748} fps={FPS} durationInFrames={176} />
 		<Composition id="PlushSheet" component={PlushSheet} width={HOST_PX} height={HOST_PX} fps={30} durationInFrames={LIBRARY.length} />
+		<Composition
+			id="LookSheet"
+			component={LookSheet}
+			width={1080}
+			height={1920}
+			fps={LOOK_FPS}
+			durationInFrames={1}
+			defaultProps={{look: 'podcast', part: 'back', item: ROUND_SAMPLE.items[0]} as LookSheetProps}
+			calculateMetadata={({props}) => ({
+				durationInFrames: props.part === 'mascot' ? Math.ceil((timelineOf(props.item).totalMs / 1000) * LOOK_FPS) + 1 : 1,
+				width: props.part === 'mascot' ? FRAMING[props.look].w * DRAWN : 1080,
+				height: props.part === 'mascot' ? FRAMING[props.look].h * DRAWN : 1920,
+			})}
+		/>
+		<Composition
+			id="LookRound"
+			component={LookRound}
+			width={1080}
+			height={1920}
+			fps={FPS}
+			durationInFrames={600}
+			defaultProps={{look: 'podcast' as LookName, item: ROUND_SAMPLE.items[0], host: 'plush' as Host}}
+			calculateMetadata={({props}) => ({durationInFrames: Math.ceil((timelineOf(props.item).totalMs / 1000) * FPS)})}
+		/>
 		<Composition id="Look3D" component={Look} width={1080} height={1080} fps={30} durationInFrames={3} />
 		<Composition
 			id="FiveSeconds"

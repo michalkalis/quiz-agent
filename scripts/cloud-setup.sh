@@ -55,7 +55,9 @@ install_python() {
   python3 -m pip install -q --break-system-packages --root-user-action=ignore \
     --target /opt/trubbo-uv --upgrade "uv==$UV_VERSION"
   local uv=/opt/trubbo-uv/bin/uv
-  "$uv" python install -q 3.13
+  # Straight from GitHub: uv's own download host is not on the cloud allowlist.
+  UV_PYTHON_INSTALL_MIRROR=https://github.com/astral-sh/python-build-standalone/releases/download \
+    "$uv" python install -q 3.13
   [ -x "$VENV/bin/python" ] || "$uv" venv -q --python 3.13 "$VENV"
   cd "$ROOT"
   "$uv" export -q --locked --all-packages --all-extras --no-hashes \

@@ -8,6 +8,9 @@
 #   token     print a bearer token for a new anonymous player
 #   contract  API compatibility with live iOS builds (as in CI)
 #   test [quiz-agent|quiz-pack-api|shared]   the CI test suites (default: all)
+#   run DIR [VAR=...] CMD   one command in the same clean environment (no .env, no keys)
+#   db        psql into the throwaway database (SQL on stdin or after -c)
+#   admin URL [curl options]   call an admin endpoint with the local admin key
 #   logs      print the log paths
 #   down      stop everything this checkout started (logs stay)
 #
@@ -19,6 +22,7 @@ ID="$(printf %s "$ROOT" | cksum | cut -d' ' -f1)"   # one stack per checkout
 STATE="${TMPDIR:-/tmp}/trubbo-local-$ID"
 AGENT_PORT="${AGENT_PORT:-18002}"
 PACK_PORT="${PACK_PORT:-18003}"
+ADMIN_KEY=local-admin   # exists only in the throwaway stack
 die() { echo "ERROR: $*" >&2; exit 1; }
 
 # Both apps read .env files next to them. The clean environment below cannot stop
@@ -28,15 +32,26 @@ for f in "$ROOT/.env" "$ROOT/apps/quiz-agent/.env" "$ROOT/apps/quiz-pack-api/.en
 done
 
 find_python() {
-  local main p
-  main="$(dirname "$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir)")"
-  for p in "${TRUBBO_VENV:-/opt/trubbo-venv}" "$ROOT/.venv" "$main/.venv"; do
-    if [ -x "$p/bin/python" ]; then echo "$p/bin"; return; fi
-  done
-  die "no Python environment; in the cloud run: bash scripts/cloud-setup.sh"
+  local venv="${TRUBBO_VENV:-/opt/trubbo-venv}"   # made by cloud-setup.sh
+  if [ ! -x "$venv/bin/python" ]; then
+    # On the Mac: this checkout's own .venv from uv.lock. The main checkout's one
+    # may lag behind the lock and points at the main checkout's code.
+    venv="$ROOT/.venv"
+    if [ ! -e "$venv/.trubbo-lock" ] || ! cmp -s "$ROOT/uv.lock" "$venv/.trubbo-lock"; then
+      command -v uv >/dev/null || die "uv missing; in the cloud run: bash scripts/cloud-setup.sh"
+      echo "installing Python packages from uv.lock into $venv" >&2
+      [ -x "$venv/bin/python" ] || uv venv -q --python 3.13 "$venv" >&2
+      ( cd "$ROOT" && uv export -q --locked --all-packages --all-extras --no-hashes \
+          --no-emit-package quiz-system -o "$STATE/requirements.txt" \
+        && uv pip install -q --python "$venv/bin/python" -r "$STATE/requirements.txt" \
+          pytest pytest-cov pytest-asyncio httpx ) >&2 || die "Python packages failed to install"
+      cp "$ROOT/uv.lock" "$venv/.trubbo-lock"
+    fi
+  fi
+  echo "$venv/bin"
 }
-BIN="$(find_python)"
 mkdir -p "$STATE"
+BIN="$(find_python)" || exit 1
 
 start_services() {  # sets PG, REDIS (host:port) and PSQL
   if [ "$(uname -s)" = Linux ] && [ -d /etc/postgresql/16 ]; then
@@ -62,7 +77,7 @@ start_services() {  # sets PG, REDIS (host:port) and PSQL
 clean() {  # clean DIR [VAR=...] cmd: nothing from the caller's environment leaks in
   local dir="$1"; shift
   cd "$ROOT/$dir"
-  exec env -i PATH="$BIN:$PATH" HOME="$HOME" LANG=C.UTF-8 TMPDIR="${TMPDIR:-/tmp}" \
+  exec env -i PATH="$BIN:$PATH" HOME="$HOME" USER="${USER:-root}" LANG=C.UTF-8 TMPDIR="${TMPDIR:-/tmp}" \
     PYTHONPATH="$ROOT/$dir:$ROOT/packages/shared" PYTHON_DOTENV_DISABLED=1 "$@"
 }
 
@@ -116,7 +131,7 @@ cmd_up() {
   # Placeholder key as in CI: every paid provider call is refused, nothing is billed.
   local env=(DATABASE_URL="$url" REDIS_URL="redis://$REDIS/0" OPENAI_API_KEY=sk-test-key
     AUTH_JWT_SECRET=local-only-local-only-local-only-local-only-local-only-local-only-local-only
-    ADMIN_API_KEY=local-admin TTS_PREGENERATE=0)
+    ADMIN_API_KEY="$ADMIN_KEY" TTS_PREGENERATE=0)
   ( clean apps/quiz-agent "${env[@]}" uvicorn app.main:app --host 127.0.0.1 --port "$AGENT_PORT" ) >"$STATE/agent.log" 2>&1 &
   echo $! >"$STATE/agent.pid"
   ( clean apps/quiz-pack-api "${env[@]}" uvicorn app.main:app --host 127.0.0.1 --port "$PACK_PORT" ) >"$STATE/pack.log" 2>&1 &
@@ -174,7 +189,10 @@ case "${1:-}" in
     -H 'Content-Type: application/json' -d '{}' | "$BIN/python" -c 'import json,sys; print(json.load(sys.stdin)["access_token"])' ;;
   contract) cmd_contract ;;
   test) cmd_test "${2:-all}" ;;
+  run) shift; ( clean "$@" ) ;;
+  db) shift; start_services; "${PSQL[@]}" -d trubbo_local "$@" ;;
+  admin) shift; curl -si -H "X-Admin-Key: $ADMIN_KEY" "$@" ;;
   logs) echo "$STATE/agent.log"; echo "$STATE/pack.log" ;;
   down) cmd_down ;;
-  *) sed -n '2,15p' "$0"; exit 2 ;;
+  *) sed -n '2,17p' "$0"; exit 2 ;;
 esac

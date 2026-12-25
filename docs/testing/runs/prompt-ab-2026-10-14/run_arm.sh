@@ -5,7 +5,7 @@
 set -u
 ARM=$1; PV=$2
 RUN=${0:A:h}; API=$RUN/../../../../apps/quiz-pack-api
-MAIN=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+MAIN=$HOME/Documents/personal/ai-developer-course/code/quiz-agent
 set -a; source $MAIN/.env; set +a
 # Prod-parity pins = app/corpus/fresh_pins.py (#202); the local .env turns the judge panel on.
 export LLM_GATEWAY=direct LLM_ROLE_GEN=claude-opus-5-5 GENERATION_MODEL=claude-opus-5-5 GEN_ALT_SHARE=0 \

@@ -5,7 +5,7 @@
 set -u
 arm=$1; lang=$2; n=$3
 RUN=${0:A:h}; OUT=${0:A:h}; WT=${RUN:h:h:h:h}
-set -a; source /Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.env; set +a
+set -a; source $HOME/Documents/personal/ai-developer-course/code/quiz-agent/.env; set +a
 export LLM_GATEWAY=session PYTHONPATH=$WT/packages/shared GENERATION_MODEL=claude-opus-5-5 GEN_ALT_SHARE=0
 map="claude-opus-5-5=claude-opus-5-5"
 today=$(date +%Y-%m-%d)
@@ -34,6 +34,6 @@ $(cat $RUN/B-topics-$lang.md)
 $(cat $RUN/covered.txt)"
 out=$OUT/$arm-$lang.json
 echo "start $arm-$lang $(date '+%H:%M:%S') n=$n" >> $OUT/run.log
-(cd $WT/apps/quiz-pack-api && /Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.venv/bin/python scripts/generate_pack.py --direct --dry-run --language $lang --category entertainment \
+(cd $WT/apps/quiz-pack-api && $HOME/Documents/personal/ai-developer-course/code/quiz-agent/.venv/bin/python scripts/generate_pack.py --direct --dry-run --language $lang --category entertainment \
    --floor-fraction 0 --target-count $n --prompt "$brief" --dedup-store noop --out $out) > $OUT/$arm-$lang.log 2>&1
 echo "rc=$? end $arm-$lang $(date '+%H:%M:%S') $(grep -E '^questions:' $OUT/$arm-$lang.log)" >> $OUT/run.log

@@ -170,7 +170,7 @@ tailscale ip -4               # tvoja Tailscale IP (100.x.x.x)
 - [ ] `agent` účet existuje, Standard type, NIE admin
 - [ ] FileVault je ON, `agent` má povolené unlocknúť disk
 - [ ] Po reboote: FileVault prompt → vybrať `agent` → prihlásený
-- [ ] `agent` nevidí `/Users/michalkalis/Documents/` (test: `ls /Users/michalkalis/Documents` → Permission denied)
+- [ ] `agent` nevidí `/Users/<founder>/Documents/` (test: `ls /Users/<founder>/Documents` → Permission denied)
 - [ ] Homebrew + Claude Code nainštalované pod `agent`
 - [ ] `claude` v termináli pod `agent` funguje
 - [ ] Tailscale beží, Mac viditeľný z iPhonu

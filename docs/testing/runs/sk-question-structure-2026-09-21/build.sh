@@ -4,10 +4,10 @@
 # Usage: build.sh <sk|cs>
 set -u
 LANG_CODE="${1:-sk}"
-ROOT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/sk-question-structure
+ROOT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/sk-question-structure
 RUN=$ROOT/docs/testing/runs/sk-question-structure-2026-09-21
 APP=$ROOT/apps/quiz-pack-api
-PY=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.venv/bin/python
+PY=$HOME/Documents/personal/ai-developer-course/code/quiz-agent/.venv/bin/python
 export PYTHONPATH="$ROOT/packages/shared:$APP"
 set -a; source $ROOT/.env; set +a
 # Same transport as the 2026-09-17 corpus batch (Opus on the subscription, no API credit).

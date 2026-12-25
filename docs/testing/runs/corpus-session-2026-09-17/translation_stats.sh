@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 # Read-only: status of sk/cs translation rows written today (2026-09-17) via the proxy tunnel.
 set -u
-ROOT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+ROOT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent
 set -a; source $ROOT/.env; set +a
 $ROOT/.venv/bin/python - <<'EOF'
 import asyncio, os, re

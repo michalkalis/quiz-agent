@@ -8,9 +8,9 @@
 set -u
 ROOT="$1"; OUT="$2"; mkdir -p "$OUT"
 APP="$ROOT/apps/quiz-pack-api"
-PY="/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.venv/bin/python"
+PY="$HOME/Documents/personal/ai-developer-course/code/quiz-agent/.venv/bin/python"
 export PYTHONPATH="$ROOT/packages/shared:$APP"
-set -a; source "/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.env"; set +a
+set -a; source "$HOME/Documents/personal/ai-developer-course/code/quiz-agent/.env"; set +a
 export LLM_GATEWAY=session
 BASE_URL="https://quiz-pack-api.fly.dev"
 cd "$APP" || exit 1

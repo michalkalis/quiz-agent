@@ -46,31 +46,31 @@ Generating 1 open-shape questions...
 [04] start  scoring
 [05] start  failed {'error': "JudgePanelUnavailable('19 question(s) reached the ship gate below the 2-judge verdict quorum — refusing to deliver an ungated pack')"}
 Traceback (most recent call last):
-  File "/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/agent-a546df1261b55eb75/apps/quiz-pack-api/scripts/generate_pack.py", line 682, in <module>
+  File "/Users/<founder>/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/agent-a546df1261b55eb75/apps/quiz-pack-api/scripts/generate_pack.py", line 682, in <module>
     sys.exit(cli_main())
              ^^^^^^^^^^
-  File "/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/agent-a546df1261b55eb75/apps/quiz-pack-api/scripts/generate_pack.py", line 678, in cli_main
+  File "/Users/<founder>/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/agent-a546df1261b55eb75/apps/quiz-pack-api/scripts/generate_pack.py", line 678, in cli_main
     return asyncio.run(_run(args))
            ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/michalkalis/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/asyncio/runners.py", line 190, in run
+  File "/Users/<founder>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/asyncio/runners.py", line 190, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "/Users/michalkalis/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/asyncio/runners.py", line 118, in run
+  File "/Users/<founder>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/asyncio/runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/michalkalis/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+  File "/Users/<founder>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/agent-a546df1261b55eb75/apps/quiz-pack-api/scripts/generate_pack.py", line 454, in _run
+  File "/Users/<founder>/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/agent-a546df1261b55eb75/apps/quiz-pack-api/scripts/generate_pack.py", line 454, in _run
     pack = await pack_generator.run(order)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/agent-a546df1261b55eb75/apps/quiz-pack-api/app/orchestrator/pack_generator.py", line 203, in run
+  File "/Users/<founder>/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/agent-a546df1261b55eb75/apps/quiz-pack-api/app/orchestrator/pack_generator.py", line 203, in run
     result = await asyncio.wait_for(
              ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/michalkalis/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/asyncio/tasks.py", line 489, in wait_for
+  File "/Users/<founder>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/asyncio/tasks.py", line 489, in wait_for
     return fut.result()
            ^^^^^^^^^^^^
-  File "/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/agent-a546df1261b55eb75/apps/quiz-pack-api/app/orchestrator/stages/scoring.py", line 370, in run
+  File "/Users/<founder>/Documents/personal/ai-developer-course/code/quiz-agent/.claude/worktrees/agent-a546df1261b55eb75/apps/quiz-pack-api/app/orchestrator/stages/scoring.py", line 370, in run
     raise JudgePanelUnavailable(
 app.orchestrator.stages.scoring.JudgePanelUnavailable: 19 question(s) reached the ship gate below the 2-judge verdict quorum — refusing to deliver an ungated pack
 WARNING app.scoring.multi_model_scorer: Judge gpt-5.6-sol failed on surprise_delight (attempt 1): APIStatusError("Error code: 402 - {'error': {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.', 'headers': {'Retry-After': '120'}, 'provider_name': None}}, 'user_id': 'user_3Ez710X4ybMaBHxsX2shQyOPS2U'}")

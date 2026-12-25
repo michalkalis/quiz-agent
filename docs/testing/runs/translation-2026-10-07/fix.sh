@@ -3,12 +3,12 @@
 # Usage: fix.sh verify <sk|cs> (re-gate pending rows) · fix.sh plan|mark <sk|cs>   ·   fix.sh rewrite <sk|cs> <N>
 set -u
 CMD="$1"; LANG_CODE="${2:-sk}"; N="${3:-50}"
-ROOT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent-wt-tr1007
-RUN=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/docs/testing/runs/translation-2026-10-07
+ROOT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent-wt-tr1007
+RUN=$HOME/Documents/personal/ai-developer-course/code/quiz-agent/docs/testing/runs/translation-2026-10-07
 APP=$ROOT/apps/quiz-pack-api
-PY=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.venv/bin/python
+PY=$HOME/Documents/personal/ai-developer-course/code/quiz-agent/.venv/bin/python
 export PYTHONPATH="$ROOT/packages/shared:$APP"
-set -a; source /Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent/.env; set +a
+set -a; source $HOME/Documents/personal/ai-developer-course/code/quiz-agent/.env; set +a
 export LLM_GATEWAY=session
 DB="${PROD_DATABASE_URL%%\?*}"; DB="${DB/quiz-pack-db.flycast:5432/localhost:15432}"; DB="${DB/quiz-pack-db.internal:5432/localhost:15432}"; DB="$DB?sslmode=disable"
 if ! nc -z localhost 15432 2>/dev/null; then

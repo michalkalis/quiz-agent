@@ -2,7 +2,7 @@
 
 **Triage:** enhancement · done
 **Status:** 2026-12-25: Trubbo Beta je bežná cesta pre všetky beta buildy od buildu 87; skúška nákupov je v #217, krok 217.10. Predošlé označenie: enhancement · ready-for-agent · Staršie: 2026-11-12 plán skontrolovaný (SOUND), ďalej 234.1
-**Founder:** 2026-11-12 „radšej by som mal plnú betu aj s nákupmi“ · betu dostane len founder a Svitlana
+**Founder:** 2026-11-12 „radšej by som mal plnú betu aj s nákupmi“ · betu dostane len founder a tester A
 
 ## Prečo
 
@@ -15,7 +15,7 @@ Predchádzajúce zamietnutia (07-22 pred vydaním, 10-11 prepínanie dizajnov) m
 | Téma | Rozhodnutie | Kto |
 |---|---|---|
 | Nákupy v bete | áno, plný katalóg (predplatné, balík 100, balíky na mieru) | founder 11-12 |
-| Kto dostane betu | founder + Svitlana (interní testeri) | founder 11-12 |
+| Kto dostane betu | founder + tester A (interní testeri) | founder 11-12 |
 | Názov a ikona | „Trubbo Beta“, ikona s oranžovým pásikom BETA | agent (kozmetika) |
 | Pozvánky do Hry spolu | beta posiela odkazy `trubbo.app/beta/join`, ostrá ostáva `trubbo.app/join` | agent (viď nižšie) |
 | Ostrá appka v TestFlighte | ostáva len na kontrolu App Store buildu pred podaním | agent |
@@ -48,7 +48,7 @@ Dnes server prijíma práve jeden identifikátor. Zmeniť na zoznam (spätne kom
 | quiz-agent Sign in with Apple | `APPLE_SIGNIN_CLIENT_ID` (jeden audience) | zoznam audience; client secret podľa appky; pri refresh tokene sa uloží aj appka, ktorá ho vydala (dnes jeden stĺpec `apple_refresh_token_encrypted`), a odvolanie pri zmazaní účtu použije tú istú, inak GDPR odvolanie potichu zlyhá |
 | quiz-agent App Attest | `APP_ATTEST_APP_ID` (jeden) | zoznam |
 
-Prihlásenie: Apple dáva identifikátor používateľa v rámci tímu ([Apple: Authenticating users with Sign in with Apple](https://developer.apple.com/documentation/signinwithapple/authenticating-users-with-sign-in-with-apple)); beta App ID sa navyše **zoskupí pod primárne `com.missinghue.hangs`** (jeden súhlas, jedna položka v „Apps using Apple ID“). Zoskupenie treba nastaviť výslovne, API aj fastlane predvolene zakladajú primárne App ID. Founder a Svitlana budú v bete na tom istom účte ako v ostrej appke (po jednom prihlásení, keychain je oddelený). Overí sa v 234.7.
+Prihlásenie: Apple dáva identifikátor používateľa v rámci tímu ([Apple: Authenticating users with Sign in with Apple](https://developer.apple.com/documentation/signinwithapple/authenticating-users-with-sign-in-with-apple)); beta App ID sa navyše **zoskupí pod primárne `com.missinghue.hangs`** (jeden súhlas, jedna položka v „Apps using Apple ID“). Zoskupenie treba nastaviť výslovne, API aj fastlane predvolene zakladajú primárne App ID. Founder a tester A budú v bete na tom istom účte ako v ostrej appke (po jednom prihlásení, keychain je oddelený). Overí sa v 234.7.
 
 **Spoločný stav účtu:** predplatné a kredity patria účtu, nie appke. Sandbox predplatné kúpené v bete odomkne Trubbo Plus aj v ostrej appke toho istého účtu (TestFlight to tak robí už dnes). Ostrá appka teda ukazuje to isté rozhranie ako hráčom, nie nutne ten istý platený stav.
 
@@ -59,14 +59,14 @@ Premenné idú do tajomstiev na Hetzneri (prod beží tam od 11-06), nie do Fly.
 Ak by obe appky mali v `apple-app-site-association` rovnakú cestu, iOS nezaručuje, ktorá odkaz otvorí. Preto:
 - ostrá appka: `/join?t=…` (bez zmeny, staré buildy fungujú ďalej),
 - beta appka: `/beta/join?t=…`; beta pri zdieľaní pozvánky vytvorí odkaz s touto cestou a vie ju prečítať. Web stránka `/beta/join` sa správa ako `/join` (záložná stránka, keď appka nie je nainštalovaná).
-- Testovanie pozvánok (#230 — Hra spolu na diaľku) teda ide beta ↔ beta (founder ↔ Svitlana).
+- Testovanie pozvánok (#230 — Hra spolu na diaľku) teda ide beta ↔ beta (founder ↔ tester A).
 
 ### Build a vydávanie
 
 - **fastlane:** identifikátor appky sa neberie natvrdo (dnes 3 miesta vo Fastfile + Appfile + Matchfile), ale podľa variantu. match spravuje profil pre oba identifikátory.
 - **Číslo buildu:** jedno spoločné počítadlo pre obe appky (max z oboch + 1), aby git tagy `ios/<verzia>-b<build>` ostali jednoznačné a CI kontrola API (openapi_compat) videla každý živý build.
 - **Exportná deklarácia** (`set_compliance`) a TestFlight info pre beta appku.
-- **ASC skripty** (testeri, skupiny, promote) už berú identifikátor z `ASC_AUDIT_BUNDLE_ID`; workflowy dostanú voľbu appky. Skupiny v bete: `Founder` (automaticky každý build) a `family+friends` so Svitlanou (automaticky každý build; pri založení skupiny sa to nastaví hneď, neskôr sa nedá zmeniť). Public beta pre betu nezakladať.
+- **ASC skripty** (testeri, skupiny, promote) už berú identifikátor z `ASC_AUDIT_BUNDLE_ID`; workflowy dostanú voľbu appky. Skupiny v bete: `Founder` (automaticky každý build) a `family+friends` s testerom A (automaticky každý build; pri založení skupiny sa to nastaví hneď, neskôr sa nedá zmeniť). Public beta pre betu nezakladať.
 - **Skill `testflight` a `release-flow.md`:** TestFlight build ide do Trubbo Beta, App Store build do Trubbo; ostrá appka v TestFlighte len na kontrolu pred podaním.
 
 ### Čo sa nemení
@@ -79,11 +79,11 @@ Poradie je dané závislosťami: server najprv (spätne kompatibilný, nasadí s
 
 - [ ] **234.1 Server: zoznam identifikátorov + predpona `beta.`** — quiz-pack-api (overenie, notifikácie, Server API `bid`), quiz-agent (Sign in with Apple, App Attest, RevenueCat webhook a entitlements). Testy: beta transakcia sa započíta ako ostrý produkt; neznámy identifikátor sa stále odmietne; jeden prvok v zozname = dnešné správanie. Nasadiť.
 - [ ] **234.2 Identifikátor a profil (agent cez ASC API)** — zaregistrovať `com.missinghue.hangs.beta` so schopnosťami Sign in with Apple (zoskupené pod primárne App ID) a Associated Domains, match profily App Store + vývojový.
-- [ ] **234.3 Záznam appky v ASC (founder klikne, Apple to cez API nedovolí)** — presný postup v sekcii nižšie. Potom agent: TestFlight info, skupiny Founder + family+friends (automatické buildy), Svitlana do skupiny.
+- [ ] **234.3 Záznam appky v ASC (founder klikne, Apple to cez API nedovolí)** — presný postup v sekcii nižšie. Potom agent: TestFlight info, skupiny Founder + family+friends (automatické buildy), tester A do skupiny.
 - [ ] **234.4 Beta katalóg nákupov (agent)** — `asc_store_upload.py` s cieľovou appkou a predponou; predplatné, balík 100, pack_10/pack_30 (+ pack_20/50 ak sú v katalógu), ceny, lokalizácie; stav Ready to Submit (vrátane review screenshotu, bez neho tam nákup nedôjde). URL notifikácií v ASC pre beta appku (API, inak Playwright v spoločnom prehliadači).
 - [ ] **234.5 RevenueCat (agent cez Playwright, founder sa len prihlási)** — nová iOS appka v projekte, produkty k entitlementu `unlimited` a ponuke, `appl_` kľúč do appky.
 - [~] **234.6 Appka + pipeline** — identifikátor/názov/ikona podľa variantu, ID produktov s predponou, RevenueCat kľúč podľa variantu, beta cesta pozvánok, Fastfile (`latest_testflight_build_number`, mapa profilov, `set_compliance`)/Appfile/Matchfile, spoločné číslo buildu, workflowy s voľbou appky, AASA s `/beta/join` na webe. Unit testy: beta variant skladá ID s predponou, ostrý bez; pozvánka z bety má beta cestu. Release-Prod sa skompiluje lokálne v oboch variantoch.
-- [ ] **234.7 Overenie na zariadení (founder, na požiadanie TestFlight build)** — beta a ostrá appka vedľa seba; v bete prihlásenie (ten istý účet), nákup balíka a predplatného v sandboxe, pozvánka do Hry spolu beta ↔ beta so Svitlanou; ostrá appka nedotknutá.
+- [ ] **234.7 Overenie na zariadení (founder, na požiadanie TestFlight build)** — beta a ostrá appka vedľa seba; v bete prihlásenie (ten istý účet), nákup balíka a predplatného v sandboxe, pozvánka do Hry spolu beta ↔ beta s testerom A; ostrá appka nedotknutá.
 - [ ] **234.8 Dokumentácia** — `release-flow.md`, skill `testflight`, `add-tester`, pamäť (nahradí `project_no_separate_staging_app_mvp`).
 
 ## Postup pre foundera (234.3)
@@ -108,6 +108,6 @@ Apple ani RevenueCat nič neúčtujú (beta nákupy sú sandbox). Práca: 6 krok
 
 - 2026-11-12: plán podľa rozhodnutí foundera; `/design-soundness` SOUND 0,78 bez vád, 5 upozornení zapracovaných (zoskupenie App ID, väzba refresh tokenu na appku, všetky vstupy ID produktov, podmienka `BETA` len v Prod, spoločný platený stav).
 - 2026-11-14: 234.1 server NASADENÝ (PR #790) a hodnoty pre obe appky nastavené na Hetzneri. Pozor: `infra/hetzner/pull-env.sh` by ich prepísal hodnotami z Fly, po jeho behu ich doplniť znova.
-- 2026-11-14: 234.2–234.5 hotové cez web a `asc-store-upload`: App ID `com.missinghue.hangs.beta` (Sign in with Apple zoskupené pod ostrú appku), ASC appka „Trubbo Beta“ (6834881608), 4 beta nákupy kompletné, skupina Founder (founder + Svitlana), RevenueCat appka + produkty + entitlement `unlimited` + ponuka `default`. Voliteľne ostáva URL notifikácií z Apple do RevenueCat (chce heslo foundera).
+- 2026-11-14: 234.2–234.5 hotové cez web a `asc-store-upload`: App ID `com.missinghue.hangs.beta` (Sign in with Apple zoskupené pod ostrú appku), ASC appka „Trubbo Beta“ (6834881608), 4 beta nákupy kompletné, skupina Founder (founder + tester A), RevenueCat appka + produkty + entitlement `unlimited` + ponuka `default`. Voliteľne ostáva URL notifikácií z Apple do RevenueCat (chce heslo foundera).
 - 2026-11-14: 234.6 kód v PR #789 (appka podľa variantu, `beta.` produkty, `/beta/join`, fastlane + ASC skripty s voľbou appky).
 - 2026-11-14: PR #789 zlúčený, AASA `/beta/join` naživo; match App Store + Development profily pre beta bundle v certs repe (`register_beta_app` lokálne, podpisové údaje sú v `apps/ios-app/Hangs/fastlane/.env`). Ostáva 234.7 test na telefóne s prvým TF buildom (na požiadanie foundera).

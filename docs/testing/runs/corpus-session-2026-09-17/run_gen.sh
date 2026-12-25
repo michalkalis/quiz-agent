@@ -4,7 +4,7 @@
 # (JSON on disk, NO database writes). Dedup against the prod corpus via the fly proxy tunnel (started here
 # if down; falls back to noop). Import + translation = run_import_translate.sh (phase 2).
 set -u
-ROOT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+ROOT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent
 RUN=$ROOT/docs/testing/runs/corpus-session-2026-09-17
 API=$ROOT/apps/quiz-pack-api
 set -a; source $ROOT/.env; set +a

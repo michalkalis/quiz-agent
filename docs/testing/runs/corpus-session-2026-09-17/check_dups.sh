@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 # Keyword check of the 2026-09-17 batches against the live prod corpus (read-only) via the fly proxy tunnel.
 set -u
-ROOT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+ROOT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent
 set -a; source $ROOT/.env; set +a
 $ROOT/.venv/bin/python - "$@" <<'EOF'
 import asyncio, os, sys, re

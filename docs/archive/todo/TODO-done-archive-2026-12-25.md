@@ -10,7 +10,7 @@ Riadky sú **verbatim** kópie z TODO.md, zmenené sú len relatívne odkazy. St
 Tieto položky boli v zozname otvorené. Pri každej je najprv dôvod zatvorenia, pod ním pôvodný riadok (aj s pôvodnou značkou).
 
 - **Dôvod:** Trubbo Beta je bežná cesta pre všetky beta buildy od buildu 87; skúška nákupov je v #217, krok 217.10.
-  > - [~] **#234 — Trubbo Beta ako samostatná appka vedľa App Store verzie** (founder 2026-11-12) — vlastný identifikátor a záznam v App Store Connect, plný katalóg nákupov (sandbox), betu dostane founder a Svitlana; server, appka, Apple, RevenueCat aj podpis hotové; ďalej 234.7 test na telefóne s prvým TF buildom — [plán](../../issues/issue-234-beta-app-side-by-side.md)
+  > - [~] **#234 — Trubbo Beta ako samostatná appka vedľa App Store verzie** (founder 2026-11-12) — vlastný identifikátor a záznam v App Store Connect, plný katalóg nákupov (sandbox), betu dostane founder a tester A; server, appka, Apple, RevenueCat aj podpis hotové; ďalej 234.7 test na telefóne s prvým TF buildom — [plán](../../issues/issue-234-beta-app-side-by-side.md)
 
 - **Dôvod:** server aj appka v App Store od 1.3.
   > - [~] **#233 — Vlastný balík: kontrola témy pred platbou** (founder 2026-11-11) — nebezpečná téma sa zastaví pred platbou s hláškou „skús inú“, hraničná (vulgárna, dospelá) prejde s upozornením, že otázky budú zjemnené; výpadok kontroly nákup nezastaví; server nasadený a overený (PR #775), appka príde s buildom 1.3, ostáva test na zariadení — [plán](../../issues/issue-233-custom-pack-topic-check.md)

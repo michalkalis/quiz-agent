@@ -33,7 +33,7 @@ Každá zmena rozpoznávania reči (STT), vyhodnocovania odpovedí alebo povelov
 
 - [ ] **197.8 — automatické mazanie nahrávok po 12 mesiacoch** (sľúbené v zásadach ochrany súkromia, PR #352): denný job zmaže riadky `voice_samples` + R2 objekty staršie ako 12 mesiacov. Termín: pred 2027-10.
 
-**Stav 2026-10-10:** allowlist `VOICE_SAMPLE_UPLOAD_USER_IDS` nastavený; privátny R2 bucket `trubbo-voice-samples` (Cloudflare účet michal.kalis@gmail.com, východná Európa) + token scoped na bucket nastavené na quiz-agent-api. Bezpečnostný review: 4 nálezy opravené.
+**Stav 2026-10-10:** allowlist `VOICE_SAMPLE_UPLOAD_USER_IDS` nastavený; privátny R2 bucket `trubbo-voice-samples` (Cloudflare účet `<founder e-mail>`, východná Európa) + token scoped na bucket nastavené na quiz-agent-api. Bezpečnostný review: 4 nálezy opravené.
 
 **Hotovo** = po jazde sú nahrávky na serveri bez ručného exportu, founder označil chybné prípady a replay skript vypíše tabuľku presnosti na nich.
 

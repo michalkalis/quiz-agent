@@ -26,7 +26,7 @@ presúvajú do `docs/research/` (naposledy provider comparison 2026-08-26).
 
 - **Obe osi obom raterom:** škála 1–10 AJ editorský checklist
   (fact_error/logic_flaw/stale/duplicate) na každej karte, pre michal aj
-  svitlanka. Žiadna DB migrácia — flagy v `ratings.extra["flags"]`.
+  tester_a. Žiadna DB migrácia — flagy v `ratings.extra["flags"]`.
 - **Dedupe pred publikáciou:** primárne cez odpovede (normalizovaná zhoda
   vrát. alternatív), druhé sito embedding cosine ≥ .88 nad otázka+odpoveď
   (`scripts/dedupe_d21b.py`). e-news ramená majú disjunktné fakty (seeded 2:1),
@@ -72,10 +72,10 @@ founderov príklad (producenti ↔ ich umelci).
       `max_tokens=16384` v skripte.
 - [x] Dedupe: kept 70/70 + 20/20 + 10/10 (dropped 88; `dedupe_report.json`)
 - [x] Publish 2026-08-18: batch `df12c686-a914-4715-a71b-6b94190a19bd`, 100 q,
-      rateri michal + svitlanka; mapping v run dir; checklist flagy overené
+      rateri michal + tester_a; mapping v run dir; checklist flagy overené
       v live HTML (4/4 prítomné)
 - [x] **[HUMAN] ratingy** — michal 100/100 hotové 2026-08-18/20
-      (0 checklist flagov); svitlanka hodnotiť NEBUDE (founder 2026-08-26,
+      (0 checklist flagov); tester_a hodnotiť NEBUDE (founder 2026-08-26,
       položka zrušená — korelácia raterov sa pre D21b nepočíta)
 - [x] Replay 4 vrstiev (bez duelov) nad publikovanou 100 — 2026-08-21,
       `replay/replay_results.json` (pozor: run-dir `replay/` = dedup súbory,
@@ -361,7 +361,7 @@ web-grounded Claude fact-check (6/6).
   (founder 2026-08-21) — 0 flagov ≠ 0 chýb. Dôvody nízkych skóre sú
   štylistické (príliš očividné q23/q67, prekomplikované znenie q29/q38/q34,
   niche fakt q22), ale editorská os chýba.
-- **Editorská os (founder 2026-08-21):** svitlanka toto kolo hodnotiť nebude
+- **Editorská os (founder 2026-08-21):** tester_a toto kolo hodnotiť nebude
   a founder sa faktickej kontrole chce vyhnúť → náhrada = agentný
   web-grounded fact-check všetkých 100 otázok (Claude subagenti s vyhľadávaním);
   founderovi sa predložia len podozrivé nálezy na potvrdenie. Recall
@@ -417,7 +417,7 @@ news ~10 % a Fable 5 direct ~6 % tvrdých chýb.
 
 Follow-up 2026-08-26: opravné znenia (q37, q58, q68, q73) + vyradenia (11
 otázok) zapísané v `corrections_2026-08-26.json` v run adresári — blind dávka
-v prod rating DB sa NEmení, kým beží svitlankino hodnotenie; korekcie sa
+v prod rating DB sa NEmení, kým beží hodnotenie tester_a; korekcie sa
 uplatnia pri prípadnom importe do korpusu. Root cause q45 (bare-letter MCQ
 odpoveď) opravený štrukturálne: normalizácia presunutá do
 `AdvancedQuestionGenerator._finalize_questions` (`app/generation/mcq_answer.py`),

@@ -1,6 +1,6 @@
 {
   "input": [
-    "/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent-wt-cmp2/docs/testing/runs/model-compare-2026-10-08b/fable51.json"
+    "/Users/<founder>/Documents/personal/ai-developer-course/code/quiz-agent-wt-cmp2/docs/testing/runs/model-compare-2026-10-08b/fable51.json"
   ],
   "candidates": 30,
   "env": {

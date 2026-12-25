@@ -5,7 +5,7 @@
 # Stops on: quota exhausted after the 00:10 window reset, 3 consecutive non-quota failures, or the
 # 04:20 no-new-batch cutoff (hard kill 04:50). Never writes to the DB.
 set -u
-ROOT=/Users/michalkalis/Documents/personal/ai-developer-course/code/quiz-agent
+ROOT=$HOME/Documents/personal/ai-developer-course/code/quiz-agent
 RUN=$ROOT/docs/testing/runs/corpus-session-2026-09-02
 API=$ROOT/apps/quiz-pack-api
 BATCH=${BATCH:-10}

@@ -2,7 +2,7 @@
   "created_at": "2026-08-26",
   "based_on": "factcheck_founder_verdicts_2026-08-25.json + factcheck_founder_verdicts_2026-08-26.json",
   "batch_id": "df12c686-a914-4715-a71b-6b94190a19bd",
-  "policy": "The blinded prod rating batch is left UNTOUCHED while svitlanka's rating pass (0/100) is pending — editing questions between raters would skew inter-rater comparison, and broken questions are themselves rating signal. Apply this file when (if ever) D21b questions are imported into the canonical corpus: skip `exclusions`, apply `fixes` by original_id.",
+  "policy": "The blinded prod rating batch is left UNTOUCHED while tester_a's rating pass (0/100) is pending — editing questions between raters would skew inter-rater comparison, and broken questions are themselves rating signal. Apply this file when (if ever) D21b questions are imported into the canonical corpus: skip `exclusions`, apply `fixes` by original_id.",
   "exclusions": {
     "q03": "temp id in mapping.json — error_confirmed (Last Christmas chart years)",
     "q18": "indeterminate_drop_question (Wikipedia inconsistent)",

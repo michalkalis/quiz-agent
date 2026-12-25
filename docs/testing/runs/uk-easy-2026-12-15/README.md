@@ -7,7 +7,7 @@ Founder feedback (2026-12-15): the difficulty setting felt no different, "easy" 
 1. Relabel by independent rating: Ukrainian at once, the other languages after measuring. All three showed the same shift, so all four were relabelled.
 2. Write about 150 truly easy Ukrainian questions.
 3. When the chosen difficulty runs out, serve another silently but record it.
-4. "Mixed" = about 40 % easy, 45 % medium, 15 % hard (was equal thirds).
+4. "Mixed" = about 40 % easy, 45 % medium, 15 % hard (was equal thirds). Superseded 2026-12-25: 50 / 35 / 15.
 
 Decisions 3 and 4: PR #1256, deployed.
 

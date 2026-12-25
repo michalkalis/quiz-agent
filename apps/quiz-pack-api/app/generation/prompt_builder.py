@@ -16,8 +16,10 @@ from .examples import BAD_EXAMPLES_TEMPLATE, load_gold_standard, load_anti_patte
 # the JSON schema lines reference it through `{difficulty_field}` /
 # `{category_field}`. The calibration lens matches the scorer's
 # (multi_model_scorer.py): a non-native-English adult player.
+# Founder 2026-12-18: about half of new questions easy. Same split the mixed game
+# serves (quiz-agent `MIXED_DIFFICULTY_WEIGHTS`), so the stock grows as it is used.
 _MIXED_DIFFICULTY_HEADER = (
-    "mixed — aim for roughly 30% easy / 50% medium / 20% hard across the batch"
+    "mixed — aim for roughly 50% easy / 35% medium / 15% hard across the batch"
 )
 
 _DIFFICULTY_FIELD = (

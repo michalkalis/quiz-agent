@@ -1,4 +1,4 @@
-"""Mixed difficulty mix and the recorded difficulty fallback (founder 2026-12-15)."""
+"""Mixed difficulty mix (founder 2026-12-25) and the recorded fallback (2026-12-15)."""
 
 import logging
 import random
@@ -20,16 +20,62 @@ def _session(difficulty: str) -> QuizSession:
     return QuizSession(session_id="s", current_difficulty=difficulty, language="en")
 
 
-def test_mixed_difficulty_leans_easy_and_hard_is_rarest(monkeypatch):
-    """WHY: the founder decided mixed should feel relaxed (40/45/15); a revert
-    to equal thirds would make quizzes harder than promised."""
-    assert qr.MIXED_DIFFICULTY_WEIGHTS == {"easy": 0.40, "medium": 0.45, "hard": 0.15}
+class _Store:
+    """Unlimited questions in the given difficulties, none in the others."""
+
+    def __init__(self, *stocked: str):
+        self.stocked = stocked
+
+    async def search(self, *, filters, **_):
+        level = filters.get("difficulty")
+        if level not in self.stocked:
+            return []
+        q = MagicMock(difficulty=level)
+        q.is_expired.return_value = False
+        return [q]
+
+
+async def _served(monkeypatch, store, count: int) -> list[str]:
+    """Difficulties a mixed session is really served, through the full lookup."""
     monkeypatch.setattr(qr, "random", random.Random(7))
-    retriever = _retriever()
-    picks = [retriever._determine_difficulty(_session("random")) for _ in range(4000)]
-    share = {d: picks.count(d) / len(picks) for d in ("easy", "medium", "hard")}
-    assert share["hard"] < 0.22 < 0.33 < share["easy"]
-    assert share["medium"] > share["easy"] > share["hard"]
+    retriever = QuestionRetriever(question_store=store)
+    monkeypatch.setattr(
+        retriever,
+        "_select_with_semantic_diversity",
+        AsyncMock(side_effect=lambda candidates, _session: candidates[0]),
+    )
+    session = _session("random")
+    return [
+        (await retriever.get_next_question(session)).difficulty for _ in range(count)
+    ]
+
+
+@pytest.mark.asyncio
+async def test_about_half_of_a_mixed_game_is_easy_and_hard_is_rarest(monkeypatch):
+    """WHY: players report boring, hard facts, so the founder wants about half of
+    the mixed game easy (2026-12-25). Going back to 40 % easy must fail here."""
+    served = await _served(monkeypatch, _Store("easy", "medium", "hard"), 4000)
+    share = {d: served.count(d) / len(served) for d in ("easy", "medium", "hard")}
+    assert 0.46 < share["easy"] < 0.54
+    assert share["hard"] < 0.20 < share["medium"] < share["easy"]
+
+
+@pytest.mark.asyncio
+async def test_mixed_game_out_of_easy_questions_goes_on_and_is_recorded(
+    monkeypatch, caplog
+):
+    """WHY: a player who used up the easy questions must still get a full game,
+    from the next easiest level, and the log must show the stock was short."""
+    with caplog.at_level(logging.WARNING, logger=qr.logger.name):
+        served = await _served(monkeypatch, _Store("medium", "hard"), 200)
+    records = [
+        r.getMessage()
+        for r in caplog.records
+        if "difficulty_fallback" in r.getMessage()
+    ]
+    assert len(served) == 200 and "easy" not in served
+    assert 80 < len(records) < 120  # the easy half, each one recorded
+    assert all("requested=easy served=medium" in r for r in records)
 
 
 def test_fixed_difficulty_is_not_resampled():

@@ -17,6 +17,12 @@ Founder dá veľké zadanie projektu a číta len prehľad („čaká na teba“
 - Údržbové rutiny bez dozoru: áno. Končia zmenou na schválenie, nikdy zásahom do produkcie.
 - Záložnú kópiu súboru s kľúčmi z koreňa repozitára presunúť mimo a zmazať (robí founder, agentovi to blokuje zákaz na `.env*`).
 
+### Rozhodnutia k princípom, ktoré menia hru (2026-12-25)
+
+- **Zmiešaná hra má asi polovicu ľahkých otázok:** 50 % ľahké, 35 % stredné, 15 % ťažké (predtým 40/45/15). Určuje to `MIXED_DIFFICULTY_WEIGHTS` v `apps/quiz-agent/app/retrieval/question_retriever.py`; rovnaký pomer dostáva aj zmiešaná dávka pri generovaní (`prompt_builder.py`, predtým 30/50/20). Keď ľahké dôjdu, hra ide ďalej strednou a server to zapíše (`difficulty_fallback`). Prejaví sa po nasadení oboch serverov.
+- Schválené ľahké otázky v siedmich stálych kategóriách (dopočítané zo záznamov behov po 2026-12-22, nie z produkcie): en 337 z 1221, sk 310 z 995, cs 294 z 967, uk 414 z 1078. Pri 5 ľahkých na hru stačia na 67, 62, 58 a 82 hier bez opakovania. Najtenšie pri hre z jednej kategórie: en história 28, sk a uk film a hudba 32 a 38, cs film a hudba a šport po 34.
+- **Veľmi známe svety aj v zmiešanej hre: zatiaľ neurobené**, treba výber otázok a rozhodnutie, ktoré svety; podrobnosti v [#242 — extra kategórie](issue-242-extra-categories-rotation.md), časť Otvorené.
+
 ## Čo sa na pláne Ultra nedá (overené v dokumentácii 2026-12-25)
 
 - Tag v Slacku, Claude Ship (automatické schvaľovanie a opravovanie zmien ako služba) a vlastné stroje ako cloudové prostredie sú len pre Team a Enterprise.

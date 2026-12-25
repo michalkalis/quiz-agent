@@ -68,7 +68,11 @@ Katalóg je v kóde (`apps/quiz-agent/app/extra_categories.py`). Výmena = v PR 
 
 ## Otvorené
 
-- Zatiaľ nič. Odpovede z 242.1 sú zapracované v krokoch vyššie.
+- **Veľmi známe svety v zmiešanej hre** (founder 2026-12-25: úroveň Harryho Pottera áno, úzke fandomy nie). Dnes ich zo zmiešanej hry drží preč len oddelenie z bodu 5 (predpona `extra-`); v stálych kategóriách im nič nebráni, ale je ich tam pár (Harry Potter po 2 otázky v sk, cs a uk z decembrových dávok). Pustiť celú kategóriu Harry Potter dnu nestačí:
+  - Kategória je písaná pre fanúšikov: v ukrajinskej dávke je ľahkých len 28 z 96.
+  - Výber dáva každej kategórii rovnaký diel, takže by každý pustený svet tvoril asi osminu zmiešanej hry a míňal by zásobu vlastnej kategórie.
+  - Ktoré svety okrem Harryho Pottera sú dosť známe, je produktové rozhodnutie.
+  - Návrh: founder schváli krátky zoznam svetov; asi 10 až 15 ľahkých otázok na svet a jazyk sa napíše priamo do stálych kategórií (`entertainment`, `movies-music`) bežným postupom. Kód ani databáza sa nemenia.
 
 ## Riziká
 

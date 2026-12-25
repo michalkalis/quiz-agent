@@ -124,8 +124,10 @@ def _build(categories=None, difficulty=None) -> str:
 
 
 def test_no_order_difficulty_renders_mixed_spread_header() -> None:
+    """WHY: half of the mixed game is easy (founder 2026-12-25); if new batches
+    lean back to medium, the easy stock runs dry and the game falls back."""
     prompt = _build()
-    assert "mixed — aim for roughly 30% easy / 50% medium / 20% hard" in prompt
+    assert "mixed — aim for roughly 50% easy / 35% medium / 15% hard" in prompt
     # The JSON schema line instructs assessment instead of echoing a value.
     assert "your honest assessment of THIS question" in prompt
 
@@ -145,12 +147,11 @@ _TEMPLATES = [
     os.path.join(_PROMPTS_DIR, "question_generation_direct.md"),
 ]
 
-# The exact text the mixed path rendered before #224. Every corpus run takes
-# this path, and its 30/50/20 spread + honest-assessment wording are what the
-# corpus difficulty filter is calibrated on, so a fixed-level change must not
-# leak into it.
-_MIXED_HEADER_BEFORE_224 = (
-    "**Difficulty:** mixed — aim for roughly 30% easy / 50% medium / 20% hard "
+# The text of the mixed path. Every corpus run takes it, so a fixed-level change
+# (#224) must not leak into it. The guidance and the field are unchanged since
+# before #224; the spread was 30/50/20 until 2026-12-25.
+_MIXED_HEADER = (
+    "**Difficulty:** mixed — aim for roughly 50% easy / 35% medium / 15% hard "
     "across the batch\n"
 )
 _MIXED_GUIDANCE_BEFORE_224 = """\
@@ -175,11 +176,11 @@ def _build_with(template, difficulty=None) -> str:
 
 
 @pytest.mark.parametrize("template", _TEMPLATES)
-def test_mixed_path_difficulty_text_is_byte_identical_to_before_224(
+def test_fixed_level_wording_does_not_leak_into_the_mixed_path(
     template,
 ) -> None:
     prompt = _build_with(template)
-    assert _MIXED_HEADER_BEFORE_224 in prompt
+    assert _MIXED_HEADER in prompt
     assert _MIXED_GUIDANCE_BEFORE_224 in prompt
     assert _MIXED_FIELD_BEFORE_224 in prompt
     assert "must be" not in prompt.split("## DIFFICULTY & CATEGORY")[1].split(
@@ -201,7 +202,7 @@ def test_fixed_level_is_enforced_on_every_question(template, level) -> None:
     assert f"this order needs {level}" in prompt
     # The contradicting mixed-batch instructions are gone.
     assert "never copy one value onto the whole batch" not in prompt
-    assert "30% easy / 50% medium / 20% hard" not in prompt
+    assert "50% easy / 35% medium / 15% hard" not in prompt
 
 
 @pytest.mark.parametrize("level", ["easy", "medium", "hard"])

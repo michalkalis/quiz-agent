@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# #172 / #207 — backup pack worker on mba: opens the prod Fly tunnels
-# (Postgres + Redis) and runs the gated backup worker on the Claude Code
-# subscription via run_session_worker.sh. It takes orders only while the Fly
-# worker is down or an order sits unclaimed (app/worker/backup.py). Logs + pids in
+# #172 / #207 — backup pack worker on mba: opens the SSH tunnel
+# to the prod server (Postgres + Redis) and runs the gated backup worker on the Claude Code
+# subscription via run_session_worker.sh. It takes orders only while the main
+# worker (pack-worker on the server) is down or an order sits unclaimed (app/worker/backup.py). Logs + pids in
 # ~/Library/Logs/quiz-session-worker/.
 #
 #   session_worker_local.sh start | stop | status   one-off run, detached (nohup)
@@ -16,11 +16,8 @@
 #
 # Needs in repo-root .env: PROD_DATABASE_URL (localhost:15432 form),
 # PROD_REDIS_URL (redis://:<REDIS_PASSWORD>@localhost:16379/0), OPENAI_API_KEY.
-# Tunnels use the founder's `fly auth login` (app-scoped tokens do not cover
-# quiz-pack-db / quiz-pack-redis), hence `env -u FLY_API_TOKEN`.
-# #222 (moving the backend to Hetzner): PROD_TUNNEL=hetzner in .env opens one
-# SSH tunnel to the Hetzner server instead, on the same local ports, so the URLs
-# keep their localhost form (infra/hetzner/local-prod-env.sh switches .env).
+# One SSH tunnel to the Hetzner server serves both ports, so the URLs keep their
+# localhost form (infra/hetzner/local-prod-env.sh writes them to .env).
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/../../.." && pwd)"
@@ -39,15 +36,6 @@ refuse_if_launchd() {
   exit 1
 }
 
-start_proxy() {  # name local_port remote_port fly_app
-  if listening "$2"; then echo "$1 tunnel already listening on :$2"; return; fi
-  env -u FLY_API_TOKEN nohup fly proxy "$2:$3" -a "$4" >"$RUN_DIR/$1-proxy.log" 2>&1 &
-  echo $! >"$RUN_DIR/$1-proxy.pid"
-  for _ in $(seq 1 30); do listening "$2" && break; sleep 1; done
-  listening "$2" || { echo "$1 tunnel failed — see $RUN_DIR/$1-proxy.log" >&2; exit 1; }
-  echo "$1 tunnel up on :$2"
-}
-
 start_ssh_tunnel() {  # #222: Postgres + Redis of the Hetzner server, one SSH connection
   if listening 15432 && listening 16379; then echo "hetzner tunnel already listening"; return; fi
   nohup ssh -N -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 \
@@ -64,12 +52,7 @@ prepare() {  # env + tunnels, shared by start and supervise
     [ -n "${!var:-}" ] || { echo "$var missing in $REPO/.env" >&2; exit 1; }
   done
 
-  if [ "${PROD_TUNNEL:-fly}" = hetzner ]; then
-    start_ssh_tunnel
-  else
-    start_proxy db 15432 5432 quiz-pack-db
-    start_proxy redis 16379 6379 quiz-pack-redis
-  fi
+  start_ssh_tunnel
 
   export PATH="$REPO/.venv/bin:$HOME/.local/bin:$PATH"
   # The shared venv also has apps/quiz-agent installed editable, whose `app`
@@ -78,14 +61,14 @@ prepare() {  # env + tunnels, shared by start and supervise
   export PYTHONPATH="$REPO/apps/quiz-pack-api${PYTHONPATH:+:$PYTHONPATH}"
   export DATABASE_URL="$PROD_DATABASE_URL"
   export REDIS_URL="$PROD_REDIS_URL"
-  # #207: the backup consumes the Fly worker's queue (ARQ default) and takes
-  # orders only when the Fly worker is down or an order sits unclaimed.
+  # #207: the backup consumes the main worker's queue (ARQ default) and takes
+  # orders only when the main worker is down or an order sits unclaimed.
   unset ORDER_QUEUE_NAME WORKER_QUEUE_NAME
   export WORKER_MAX_JOBS="${WORKER_MAX_JOBS:-1}"
   export WORKER_JOB_TIMEOUT_S="${WORKER_JOB_TIMEOUT_S:-14400}"
   export ENVIRONMENT=production
   # #203 203.9 (founder blind test 2026-10-14, new 8.9 vs old 8.3): the custom-pack recipe,
-  # same values as the quiz-pack-api Fly secrets. Override with the env var to roll back.
+  # same values as env/quiz-pack-api.env on the server. Override with the env var to roll back.
   export GEN_HOUSE_STYLE="${GEN_HOUSE_STYLE:-1}"
   export PACK_SUBTHEMES="${PACK_SUBTHEMES:-1}"
   export GENERATION_MODEL="${GENERATION_MODEL:-claude-opus-5-6}"
@@ -117,7 +100,7 @@ cmd_supervise() {
   exec "$REPO/apps/quiz-pack-api/scripts/run_session_worker.sh"
 }
 
-cmd_plist() {  # PATH = the installing shell's; launchd's default lacks fly/claude
+cmd_plist() {  # PATH = the installing shell's; launchd's default lacks claude
   cat <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -161,7 +144,7 @@ cmd_uninstall_launchd() {
 }
 
 cmd_stop() {
-  for name in worker redis-proxy db-proxy ssh-tunnel; do
+  for name in worker ssh-tunnel; do
     if alive "$name"; then kill "$(cat "$RUN_DIR/$name.pid")" && echo "stopped $name"; fi
     rm -f "$RUN_DIR/$name.pid"
   done
@@ -174,7 +157,7 @@ cmd_status() {
   else
     echo "launchd: not installed"
   fi
-  for name in db-proxy redis-proxy ssh-tunnel worker; do
+  for name in ssh-tunnel worker; do
     alive "$name" && echo "$name: running (pid $(cat "$RUN_DIR/$name.pid"))" || echo "$name: stopped"
   done
   [ -f "$RUN_DIR/worker.log" ] && { echo "--- worker.log (tail)"; tail -15 "$RUN_DIR/worker.log"; }

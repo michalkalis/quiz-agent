@@ -1,9 +1,9 @@
 """One-off: copy the volume's TTS cache into the shared R2 bucket (#207.20).
 
-Run on the prod machine before the volume goes away, so nothing already paid
-for is bought again from ElevenLabs:
+Done in October 2026, before the old host's volume was deleted, so nothing
+already paid for was bought again from ElevenLabs. Usage:
 
-    fly ssh console -a quiz-agent-api -C "python -m scripts.tts_cache_to_r2 /data/tts_cache"
+    python -m scripts.tts_cache_to_r2 <cache dir>
 
 Keys match ``TTSService._remote_key`` / ``_remote_static_key``
 (``questions/<hash>.opus``, ``static/<file>``). Objects already in the bucket

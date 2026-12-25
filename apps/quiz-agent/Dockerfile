@@ -21,8 +21,8 @@ COPY packages/shared/pyproject.toml packages/shared/
 COPY apps/quiz-agent/pyproject.toml apps/quiz-agent/
 COPY apps/quiz-pack-api/pyproject.toml apps/quiz-pack-api/
 
-# Into the system interpreter (not a venv) so `fly ssh console` scripts keep
-# working with the plain `python` on PATH. Hashes are verified.
+# Into the system interpreter (not a venv) so `docker compose exec` scripts
+# work with the plain `python` on PATH. Hashes are verified.
 RUN uv export --locked --no-dev --package quiz-agent --no-emit-workspace -o requirements.txt \
     && uv pip install --system --no-deps --require-hashes --compile-bytecode -r requirements.txt
 
@@ -36,7 +36,7 @@ FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefee
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
 
 # Unprivileged runtime user (#207 task 207.24). docker-entrypoint.sh starts as
-# root only to hand the root-owned Fly volume (/data) to it, then drops to it.
+# root only to hand the root-owned /data directory to it, then drops to it.
 RUN useradd --system --uid 10001 --create-home --shell /usr/sbin/nologin app
 
 COPY --from=builder /usr/local/lib/python3.13/site-packages /usr/local/lib/python3.13/site-packages
@@ -44,10 +44,10 @@ COPY --from=builder /usr/local/bin /usr/local/bin
 
 WORKDIR /app
 COPY apps/quiz-agent /app
-# Migration scripts (for running via fly ssh console)
+# Migration scripts (run inside the container)
 COPY scripts /scripts
 
-# /data = Fly volume mount point; /app/data = main.py's ./data working dir.
+# /data = optional volume mount point; /app/data = main.py's ./data working dir.
 RUN mkdir -p /data /app/data && chown app:app /data /app/data
 
 EXPOSE 8002

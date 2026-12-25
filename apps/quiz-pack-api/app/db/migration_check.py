@@ -25,7 +25,7 @@ _APP_ROOT = Path(__file__).resolve().parents[2]  # apps/quiz-pack-api (alembic.i
 
 _UPGRADE_CMD = (
     "cd apps/quiz-pack-api && python -m alembic upgrade head "
-    "(prod: via `fly ssh console`)"
+    "(prod: `docker compose run --rm pack-web alembic upgrade head` on the server)"
 )
 
 

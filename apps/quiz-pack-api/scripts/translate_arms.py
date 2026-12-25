@@ -22,7 +22,7 @@ shape `scripts/rating_page/build_page.py:57-68` reads.
   the four arms down to one.
 
 Usage (from apps/quiz-pack-api/, repo .env loaded, prod reached read-only
-through `fly proxy -p 5433:5432 -a quiz-pack-db` in another shell):
+through `ssh -N -L 5433:127.0.0.1:5432 trubbo-prod` in another shell):
 
     uv run --no-sync python scripts/translate_arms.py --seed 168            # plan
     uv run --no-sync python scripts/translate_arms.py --seed 168 --execute

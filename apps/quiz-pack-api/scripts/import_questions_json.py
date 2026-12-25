@@ -34,7 +34,7 @@ Usage
     # Local dry-run (uses DATABASE_URL from .env), per-row auto status
     python scripts/import_questions_json.py --json-path data/generation-2026-07-10/batch.json
 
-    # Prod execute against the Fly Postgres instance (via `fly proxy`)
+    # Prod execute (SSH tunnel: ssh -N -L 15432:127.0.0.1:5432 trubbo-prod)
     python scripts/import_questions_json.py \\
         --json-path data/generation-2026-07-10/batch.json \\
         --database-url "$PROD_DATABASE_URL" --execute

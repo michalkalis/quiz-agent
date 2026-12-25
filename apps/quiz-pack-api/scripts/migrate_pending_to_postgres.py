@@ -15,10 +15,10 @@ and the legacy id, so the same SQLite input always produces the same Postgres
 row id — a second ``--execute`` produces zero inserts. The original SQLite id
 is preserved at ``generation_metadata.extra.legacy_id`` for traceability.
 
-Prod runbook (approach a — `fly ssh sftp get`)
-----------------------------------------------
+Prod runbook (done once in 2026, on the old host; kept for the row mapping)
+---------------------------------------------------------------------------
 1. Freeze /import writes on the question-generator web UI (≤ 5 min window).
-2. ``fly ssh sftp get /data/pending.db ./prod_pending.db -a quiz-agent``
+2. Copy ``/data/pending.db`` from the host to ``./prod_pending.db``.
 3. ``python apps/quiz-pack-api/scripts/migrate_pending_to_postgres.py \\
        --sqlite-path ./prod_pending.db \\
        --database-url "$PROD_DATABASE_URL" \\
@@ -27,10 +27,6 @@ Prod runbook (approach a — `fly ssh sftp get`)
    ``sqlite3 prod_pending.db 'SELECT COUNT(*) FROM pending_questions;'``,
    rerun the command with ``--execute``.
 5. Verify: ``SELECT count(*) FROM questions WHERE embedding IS NULL`` → 0.
-
-Approach (b) — ``fly machine run`` on quiz-pack-api with the quiz-agent volume
-mounted read-only — is documented in the issue but adds infra friction. We
-prefer (a) for the one-shot Phase 1 migration.
 
 Usage
 -----
@@ -43,7 +39,7 @@ Usage
     python apps/quiz-pack-api/scripts/migrate_pending_to_postgres.py \\
         --sqlite-path apps/quiz-pack-api/data/pending.db --execute
 
-    # Prod execute against the Fly Postgres instance
+    # Prod execute
     python apps/quiz-pack-api/scripts/migrate_pending_to_postgres.py \\
         --sqlite-path ./prod_pending.db \\
         --database-url "$PROD_DATABASE_URL" --execute

@@ -23,7 +23,7 @@ services:
     depends_on: [quiz-agent, pack-web]
 
   # pgvector + barman-cloud: WAL to R2 for point-in-time recovery (postgres/).
-  # Settings in postgres/trubbo.conf, R2 access in env/wal.env (pull-env.sh).
+  # Settings in postgres/trubbo.conf, R2 access in env/wal.env.
   postgres:
     build: { context: postgres }
     image: trubbo/postgres:local

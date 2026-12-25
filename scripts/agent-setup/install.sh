@@ -80,16 +80,6 @@ ln -sf "$(brew --prefix)/bin/docker-compose" "$HOME/.docker/cli-plugins/docker-c
 colima status >/dev/null 2>&1 || colima start
 brew services start colima 2>/dev/null || warn "brew services start colima zlyhal — colima sa nemusí spustiť po reboote; pridaj 'colima start' do loginu."
 
-# Fly.io CLI
-if ! command -v flyctl >/dev/null 2>&1; then
-  log "Inštalujem flyctl…"
-  curl -L https://fly.io/install.sh | sh
-  echo 'export FLYCTL_INSTALL="$HOME/.fly"' >> "$HOME/.zprofile"
-  echo 'export PATH="$FLYCTL_INSTALL/bin:$PATH"' >> "$HOME/.zprofile"
-  export FLYCTL_INSTALL="$HOME/.fly"
-  export PATH="$FLYCTL_INSTALL/bin:$PATH"
-fi
-
 # ─── Claude Code ───────────────────────────────────────────────
 log "Inštalujem Claude Code…"
 npm i -g @anthropic-ai/claude-code

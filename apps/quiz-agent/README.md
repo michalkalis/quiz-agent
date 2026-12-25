@@ -491,7 +491,7 @@ Quiz Agent API
 ## Scaling constraint
 
 Session state lives in an in-memory dict backed by a per-machine SQLite volume
-(`app/session/manager.py`). A second Fly machine has its own memory and its
+(`app/session/manager.py`). A second machine has its own memory and its
 own volume, so a session started on one machine 404s on the other mid-quiz.
 Sessions must move to Postgres or Redis before running >1 machine.
 

@@ -9,11 +9,8 @@ dedup-against-corpus, DB persistence) lives in ``generate_questions`` and the
 pipeline stages, and is deliberately never entered here. ``critique_llm`` is
 dropped right after construction so no critique call is even possible.
 
-Runs on the Fly machine (AWS credentials are Fly secrets only):
-
-    cat scripts/bedrock_raw_sample.py | fly ssh console -a quiz-pack-api \\
-        --machine <id> -C "sh -c 'cat > /tmp/x.py'"
-    fly ssh console -a quiz-pack-api --machine <id> -C "python /tmp/x.py"
+Needs the AWS credentials in the environment. It ran once on the old host
+(2026); to repeat it, run it inside the quiz-pack-api container.
 
 Prints both markdown documents to stdout between markers; the caller writes
 them into docs/research/ locally.

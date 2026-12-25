@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
 # Backup pack worker on the Claude Code subscription (#172 — session worker,
-# #207 207.5 — mba only a backup to the Fly worker). It consumes the Fly
-# worker's queue but takes orders only while the Fly worker has no heartbeat
+# #207 207.5 — mba only a backup to the main worker on the server). It consumes
+# the main worker's queue but takes orders only while that worker has no heartbeat
 # or an order sits unclaimed (app/worker/backup.py). Normally started by
-# session_worker_local.sh (launchd on mba), which opens the two tunnels:
-#
-#   fly proxy 15432:5432 -a quiz-pack-db
-#   fly proxy 16379:6379 -a quiz-pack-redis
+# session_worker_local.sh (launchd on mba), which opens the SSH tunnel.
 #
 # Full founder procedure: docs/setup/session-worker-mba.md
 set -euo pipefail

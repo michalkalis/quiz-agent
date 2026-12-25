@@ -96,9 +96,10 @@ async def check_worker(book: AlertBook, now: float) -> None:
         await book.update(
             "pack worker",
             "down",
-            "No ping from the Fly pack worker for over 30 minutes: paid custom "
+            "No ping from the pack worker for over 30 minutes: paid custom "
             "packs are not being generated (the mba backup takes over after 5 min "
-            "if it runs). Check: fly status -a quiz-pack-api (process 'worker').",
+            "if it runs). Check on the server (ssh trubbo-prod, "
+            "~/trubbo/repo/infra/hetzner): docker compose ps pack-worker.",
         )
     elif silent_for <= PING_STALE_S:
         await book.update("pack worker", None)

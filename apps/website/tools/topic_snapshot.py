@@ -1,7 +1,7 @@
 """Turn a production export + curated picks into src/topics/questions.<lang>.json (#223).
 
-1. Export (read-only, on the quiz-agent-api machine; prints gzip+base64 JSON after "B64:"):
-   fly ssh console -a quiz-agent-api -C "python -c \"import base64;exec(base64.b64decode('<base64 of tools/export_questions.py>'))\""
+1. Export (read-only, in the quiz-agent container; prints gzip+base64 JSON after "B64:"):
+   ssh trubbo-prod 'cd trubbo/repo/infra/hetzner && docker compose exec -T quiz-agent python -' < tools/export_questions.py
 2. Pick ids per topic slug: {"<slug>": ["<question id>", ...]} (order = page order).
 3. python3 tools/topic_snapshot.py <export.json> <picks.json> <lang>
 

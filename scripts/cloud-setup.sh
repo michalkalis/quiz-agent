@@ -21,13 +21,17 @@ SECONDS=0
 step() { echo "==> [${SECONDS}s] $*"; }
 WORK="$(mktemp -d)"   # downloads and logs; small, left in place
 
-step "system packages"
+step "download tools"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq || echo "warning: apt-get update reported errors, continuing" >&2
-apt-get install -y -qq --no-install-recommends \
-  ca-certificates curl git jq ffmpeg build-essential python3-pip redis-server \
-  postgresql-16 postgresql-server-dev-16 >"$WORK/apt.log" 2>&1 \
+apt-get install -y -qq --no-install-recommends ca-certificates curl git python3-pip >"$WORK/apt.log" 2>&1 \
   || { tail -30 "$WORK/apt.log" >&2; exit 1; }
+
+install_system() {
+  apt-get install -y -qq --no-install-recommends jq ffmpeg build-essential redis-server \
+    postgresql-16 postgresql-server-dev-16
+  install_pgvector   # needs the Postgres headers from above
+}
 
 install_pgvector() {
   local ctl=/usr/share/postgresql/16/extension/vector.control
@@ -68,12 +72,12 @@ install_python() {
 
 # `set -e` is ignored inside a function used in an || list, so each job runs in
 # its own `bash -e` subshell in the background and is judged by `wait`.
-step "pgvector, oasdiff and Python packages (in parallel)"
-( set -e; install_pgvector ) >"$WORK/pgvector.log" 2>&1 & p1=$!
-( set -e; install_oasdiff )  >"$WORK/oasdiff.log" 2>&1 & p2=$!
-( set -e; install_python )   >"$WORK/python.log" 2>&1 & p3=$!
+step "Postgres + pgvector, oasdiff and Python packages (in parallel)"
+( set -e; install_system )  >"$WORK/system.log" 2>&1 & p1=$!
+( set -e; install_oasdiff ) >"$WORK/oasdiff.log" 2>&1 & p2=$!
+( set -e; install_python )  >"$WORK/python.log" 2>&1 & p3=$!
 failed=""
-wait "$p1" || failed="$failed pgvector"
+wait "$p1" || failed="$failed system"
 wait "$p2" || failed="$failed oasdiff"
 wait "$p3" || failed="$failed python"
 for job in $failed; do echo "FAILED: $job" >&2; tail -30 "$WORK/$job.log" >&2; done

@@ -17,18 +17,21 @@ const GREEN: Tint = {bg: '#3FE0AE', deep: '#16B386', onBg: '#111216'};
 const YELLOW: Tint = {bg: '#FFD23F', deep: '#F5B800', onBg: '#111216'};
 const PINK: Tint = {bg: '#D42A72', deep: '#A91F5A', onBg: '#FFFFFF'};
 const PURPLE: Tint = {bg: '#7052F5', deep: '#5638D6', onBg: '#FFFFFF'};
+const LIME: Tint = {bg: '#A3E635', deep: '#8FCB2C', onBg: '#111216'};
 
 // Each category keeps one colour so a series looks varied but recognisable
 // (content plan principle 4: identical-looking output gets penalised).
+// Follows the app (Theme.swift Category.style): geography cobalt, history mandarin, science mint,
+// movies-music rose, sports yellow, food-everyday violet, entertainment lime.
 const BY_CATEGORY: Record<string, Tint> = {
 	'science-nature': GREEN,
 	'geography-world': COBALT,
 	geography: COBALT,
-	entertainment: PINK,
-	'movies-music': PURPLE,
-	'food-everyday': YELLOW,
+	entertainment: LIME,
+	'movies-music': PINK,
+	'food-everyday': PURPLE,
 	history: ORANGE,
-	sports: ORANGE,
+	sports: YELLOW,
 	general: COBALT,
 };
 const ROTATION = [COBALT, ORANGE, GREEN, YELLOW, PINK, PURPLE];

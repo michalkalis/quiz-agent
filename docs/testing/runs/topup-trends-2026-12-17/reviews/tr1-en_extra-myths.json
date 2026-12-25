@@ -1,0 +1,251 @@
+{
+ "keep": [
+  "c2c253d2-565c-45b6-9737-38d040af1077",
+  "ffa6cf19-f509-4dd1-9f4d-0ba785852009",
+  "8fb1ddbd-a7f1-41fa-8cb0-8e3290313aac",
+  "6ff2f9dc-7c0b-4cda-b839-e32c83ff62be",
+  "abd12558-3baa-4e68-b070-34b4d09690d8",
+  "38721f6a-e8ec-4905-9a7a-2a87869d0cca",
+  "c16a393b-d0ba-4518-a80a-59f23e96c124",
+  "14d0e92a-23a2-4ffd-b602-dea86c931c39",
+  "740e1612-ade1-4d16-83f4-82eea22a9b43",
+  "1290d4f1-af69-49ba-8f38-58f2cf5ef927",
+  "ea035a6b-afe7-4c06-915b-6e70ffd08418",
+  "36ee5bd2-e3a1-4d6b-bff2-d4d76a2accc1",
+  "7704e35a-9cd4-4c19-a076-fe61bc28d451",
+  "20ba3cab-20aa-411e-8901-d5b922e68dea",
+  "57bb96f6-8a18-4caf-856d-c1cdf4955449",
+  "0ca56984-4a93-45f7-af3f-b975cc8a97f3",
+  "2f37d330-20a6-4e35-b142-d991f152b386",
+  "98f0da98-ff4c-4083-a94e-60bbd57117d5",
+  "4911e3ec-a631-4f55-909e-5dfc23991c30",
+  "89878cb8-1b7c-466e-bd12-57507a22ceec",
+  "bb1dcde6-c0d9-4c96-9bbd-5bf9bcab5190",
+  "4e0b3094-79dd-470a-9974-cf5508a0d7d5",
+  "f615811b-a566-4e41-954b-2f8751d83750",
+  "acd703b3-54f7-4b65-ab6a-3d33ac18b2a7",
+  "3a64b0dd-82e9-4eec-bc64-81cf4cc7a894",
+  "731d867d-2526-48e9-909a-81d2324a34a3",
+  "368ac6a3-d387-48f9-a65b-aa06d8fb86b3",
+  "5e9f17b8-461a-4a59-a2f7-f3946399e71d",
+  "99b043df-38d0-4e7f-bddc-62b0128be5e8",
+  "05ada951-d4eb-4861-b40e-fd1eebf527cd",
+  "d588ae2d-b4c4-4452-8356-3d23174ab7fa",
+  "f5af6338-130c-4ebd-9416-2086de49dc30",
+  "2b62cc0e-dbfa-4232-8f85-121148b347c2",
+  "e40e0cf4-3460-48c0-8d21-3bbc2eed6e69",
+  "25649eb9-1a86-4781-a3ea-e3f39682a990",
+  "39a65b6b-5a00-43d4-9499-91d5a3e12aa0",
+  "4ee2fedf-510e-46f4-9c68-f6a8a04e76ef",
+  "e160186a-df29-4326-9c4c-6f64402a3cc3",
+  "cbf2be26-a0c6-4d09-9de4-36d35be75321",
+  "1feb894d-d6f8-4114-a396-af952baf6646",
+  "23704b11-8a4e-4011-8fe1-8adc5ac987a8",
+  "6e766e87-a7db-49ff-ad70-231b40c5f103",
+  "ad682b70-0c71-46e0-aa66-8b29b82e7df6",
+  "fb1f8b69-5851-4c17-ac1d-8b29a9b820e5",
+  "5ba87319-ddab-4995-9135-d6a0ec909f94",
+  "1c95f1fc-e510-44c1-b7ef-3041029f3574",
+  "7445cd83-890d-42b3-8552-a0090d58d021",
+  "89c40fc4-5176-4d2e-ae69-ec868bdc24e2",
+  "fe39c817-6f0c-4efb-8403-445516563ba0",
+  "388fa074-9cce-49d2-ab18-77213763557c",
+  "52c687a5-2a56-4ac7-817a-131e9ca78206",
+  "24c7ecbe-259b-4814-8348-b531736df7e3",
+  "59e9e70d-747a-4ba8-9f14-33f22d239756",
+  "8009621f-f176-48db-adce-dbf732a644c2",
+  "fb4b28cd-5019-4f1e-960c-41cbc264cab8",
+  "a6551cc5-89e9-4515-a386-7e67f374b1e9",
+  "f656ae6f-ea22-45d5-a9d4-6e83d0c843fe",
+  "83d19bfa-760d-40fa-8b05-b591dc29f09d",
+  "3643281d-6cb6-4106-beae-3faaf14d141f",
+  "fe008460-7698-41d6-b58c-cd0357478124",
+  "0b37bc05-84f9-42b8-806c-8d50464557fe",
+  "071edd39-722c-46ff-aa26-8a5726837236",
+  "5d5ea953-fc6e-46cd-8bcf-587b2d759927",
+  "e6d5aeb9-3ed4-49d6-8511-a94f2d55738c",
+  "ae99fcab-1bd1-4ae2-9c2c-c0f8fd96c1e9",
+  "88bd098d-6af6-43d6-8ef3-49f164868e99",
+  "b7daeebf-b9d8-4f35-b64a-00eaf5035a4c",
+  "ba44afcb-48b4-4680-982e-9f3dee16e634",
+  "4297c364-e373-477b-9897-e1eed1dfccc4",
+  "f7b8a9f3-bd5a-4f39-982e-4fb96071a540",
+  "500f8920-810b-4410-8200-ccc27d678fa8",
+  "a977d6ec-6d6f-4cf3-bfea-551dd96d174f",
+  "4d07c270-7b48-4858-9f8e-923aa75935cc",
+  "cf33c2f4-acb8-4299-96de-2d715db160af",
+  "90b9ffaf-4178-4870-9303-85c572c053bf",
+  "9340aa14-83ea-4ee1-be5e-9d7afd3efdd9",
+  "a2ccef38-22ee-44f3-a580-549363a2c7f8",
+  "2646575b-3469-456d-942f-c4977e9d7b1c",
+  "31c083cd-a0a9-4ef3-868f-d58069beb647",
+  "c8bfafd7-3d38-4cff-a0e1-916eb6304d34",
+  "fc035304-ae73-4b9b-85fd-0c3044b55efa"
+ ],
+ "drop": [
+  {
+   "id": "cf3a3bbe-b0fd-4fc7-8ac4-bcf79cd9d607",
+   "why": "dup_set",
+   "note": "Urania/astronomy; kept c2c253d2",
+   "pass": 1
+  },
+  {
+   "id": "cc19474a-51cf-46fb-baf2-65abe26dfa52",
+   "why": "dup_set",
+   "note": "Urania/astronomy; kept c2c253d2",
+   "pass": 1
+  },
+  {
+   "id": "8eafd980-6189-41ac-9412-c388d7178598",
+   "why": "dup_live",
+   "note": "LIVE: Odysseus left son with Mentor",
+   "pass": 1
+  },
+  {
+   "id": "2a2ddb9b-9812-4541-b5be-a27b3e24b164",
+   "why": "dup_live",
+   "note": "LIVE: Matt Damon plays Odysseus",
+   "pass": 1
+  },
+  {
+   "id": "042209f5-c91a-45b9-a0d8-e84ba36ea4c4",
+   "why": "dup_set",
+   "note": "Ariadne's thread; kept 0b37bc05",
+   "pass": 1
+  },
+  {
+   "id": "21efe069-b954-4651-b5c7-b1120872e39e",
+   "why": "dup_set",
+   "note": "contest for Athens; kept 4911e3ec",
+   "pass": 1
+  },
+  {
+   "id": "4065ba66-93e0-4680-9d26-e9f8ad1104d3",
+   "why": "dup_set",
+   "note": "Athena's owl on coins; kept f5af6338",
+   "pass": 1
+  },
+  {
+   "id": "4396b3c0-3c49-40d7-837e-a19cd26cd488",
+   "why": "dup_set",
+   "note": "same as 2f37d330",
+   "pass": 1
+  },
+  {
+   "id": "c39f0a3b-68d0-4bed-9263-8f2e48b6c899",
+   "why": "dup_set",
+   "note": "cereal from Ceres; kept 36ee5bd2",
+   "pass": 1
+  },
+  {
+   "id": "44c773cd-f4eb-421b-bcd4-57e7ef50ea11",
+   "why": "dup_set",
+   "note": "Venus; kept 14d0e92a",
+   "pass": 1
+  },
+  {
+   "id": "2153fcf5-4eea-4bd9-a7ab-734db4ce067a",
+   "why": "dup_set",
+   "note": "Heracles holds sky for Atlas; kept a977d6ec",
+   "pass": 1
+  },
+  {
+   "id": "a23d9f1f-b6cb-48d8-b0e5-e32a65e71420",
+   "why": "hard_name",
+   "note": "two obscure river names",
+   "pass": 1
+  },
+  {
+   "id": "a1de6f46-86b9-4d60-ae95-cbfc71407db3",
+   "why": "dup_live",
+   "note": "LIVE: Nobody",
+   "pass": 1
+  },
+  {
+   "id": "c641d34f-5126-4925-8f22-02d81d91c632",
+   "why": "dup_live",
+   "note": "LIVE: Mentor",
+   "pass": 1
+  },
+  {
+   "id": "6eb80fc5-daec-4ec9-b4e8-5d4881148f51",
+   "why": "dup_live",
+   "note": "LIVE: Nobody",
+   "pass": 1
+  },
+  {
+   "id": "9eda11ef-2bd6-4ce5-9976-31eba9dec63f",
+   "why": "dup_live",
+   "note": "LIVE: Mentor",
+   "pass": 1
+  },
+  {
+   "id": "3631971c-0d81-48be-8613-e131dd832b67",
+   "why": "dup_set",
+   "note": "Versace Medusa; kept 9340aa14",
+   "pass": 1
+  },
+  {
+   "id": "32c6db20-3a6b-4524-931d-1a5d0fad836e",
+   "why": "dup_set",
+   "note": "Cassiopeia; kept 20ba3cab",
+   "pass": 1
+  },
+  {
+   "id": "67ca70a9-657d-4b0a-8ed9-3fbb60a669ab",
+   "why": "dup_set",
+   "note": "Labyrinth on Crete/Knossos; kept 368ac6a3",
+   "pass": 1
+  },
+  {
+   "id": "6acdf2f8-783a-46ea-ae19-dcb8cc8b714f",
+   "why": "dup_live",
+   "note": "LIVE: Pandora's jar",
+   "pass": 1
+  },
+  {
+   "id": "ebd0fbf2-3be4-479d-93fc-64fc25bb88ad",
+   "why": "hard_name",
+   "note": "Mnemosyne hard to say aloud",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "8fb1ddbd-a7f1-41fa-8cb0-8e3290313aac",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Narcissus_(mythology)",
+   "why": "The fact is right, but the source excerpt says there is no evidence the flower was named after Narcissus, which contradicts the question's framing. The myth page is a better source."
+  },
+  {
+   "id": "8fb1ddbd-a7f1-41fa-8cb0-8e3290313aac",
+   "field": "source_excerpt",
+   "new": "Narcissus ... in Greek mythology, was a hunter from Thespiae in Boeotia who was known for his beauty; the narcissus flower is associated with the myth.",
+   "why": "The fact is right, but the source excerpt says there is no evidence the flower was named after Narcissus, which contradicts the question's framing. The myth page is a better source."
+  },
+  {
+   "id": "39a65b6b-5a00-43d4-9499-91d5a3e12aa0",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Hephaestus",
+   "why": "The fact is right, since in the Odyssey Aphrodite is Hephaestus's wife. The source_url uses the wrong domain, wikipedia.com, so it needs to be wikipedia.org."
+  },
+  {
+   "id": "23704b11-8a4e-4011-8fe1-8adc5ac987a8",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Apollo_and_Daphne",
+   "why": "The fact is right: lead for Daphne in Ovid. The source_url has odd capitalisation and a Www.Wikipedia.org host, so I replaced it with the canonical URL."
+  },
+  {
+   "id": "fb1f8b69-5851-4c17-ac1d-8b29a9b820e5",
+   "field": "explanation",
+   "new": "Charon, the ferryman of the dead, gave his name to Pluto's largest moon, discovered in 1978. Pluto is the Roman name for Hades, and its smaller moons include Styx and Kerberos, the Greek spelling of Cerberus.",
+   "why": "Charon is correct. The explanation says it was named in 1978, but 1978 is the discovery year and the name came later. I reworded the explanation."
+  },
+  {
+   "id": "24c7ecbe-259b-4814-8348-b531736df7e3",
+   "field": "explanation",
+   "new": "The plan was cunning Odysseus's, and a craftsman called Epeius built the horse. Surprisingly, Homer's Iliad ends before the horse appears; it is told in the Odyssey and most fully in Virgil's Aeneid.",
+   "why": "The answer is correct. The explanation wrongly implies Virgil alone tells the full story, when the Odyssey and other epics also cover the horse."
+  }
+ ]
+}

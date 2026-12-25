@@ -29,6 +29,7 @@ from ..auth.identity import AuthSubject, require_bearer_or_grace
 from ..auth.refresh import RefreshTokenStore
 from ..auth.tokens import TokenService
 from ..daily_challenge.schemas import CrowdStrip
+from ..asked_history import AskedHistory
 from ..quiz.flow import FlowResult, QuizFlowService
 from ..rating.feedback import FeedbackService
 from ..retrieval.question_retriever import QuestionRetriever
@@ -262,6 +263,14 @@ class InputResponse(BaseModel):
             "POST /sessions/{id}/next-question"
         ),
     )
+    answer_uncertain: bool = Field(
+        default=False,
+        description=(
+            "#263 — beta feedback 2026-12-14: the accepted voice answer text came "
+            "from the ElevenLabs fallback (a quiet clip), so the app may ask the "
+            "player to confirm it"
+        ),
+    )
     crowd: Optional[CrowdStrip] = Field(
         default=None,
         description="#205: daily challenge only — the crowd strip for this answer",
@@ -405,6 +414,23 @@ class UsageResponse(BaseModel):
     voice_answers_remaining: Optional[int] = Field(
         default=None,
         description="Voice answers left this month, or null when not limited",
+    )
+    # #256 task 256.5b: present only for a build on the voice-only model (no
+    # question limit, a monthly voice limit on every plan); absent otherwise.
+    voice_only: bool | None = Field(
+        default=None,
+        description="True when this build is on the voice-only limit; absent otherwise",
+    )
+    monthly_voice_limit: int | None = Field(
+        default=None,
+        description="Voice-only model: monthly voice answers (free or Plus); null = not limited",
+    )
+    monthly_voice_used: int | None = Field(
+        default=None, description="Voice-only model: voice answers this month"
+    )
+    monthly_voice_remaining: int | None = Field(
+        default=None,
+        description="Voice-only model: voice answers left this month; null = not limited",
     )
 
 
@@ -694,6 +720,37 @@ class AccountSharedQuizResultRecord(BaseModel):
     finished_at: Optional[datetime]
 
 
+class AccountQuestionReportRecord(BaseModel):
+    """A problem the person reported with a question (#255)."""
+
+    question_id: str
+    session_id: str
+    reasons: List[str]
+    text: Optional[str] = Field(description="What they wrote or said")
+    screen: str
+    player_answer: Optional[str] = Field(description="Their answer, as recorded")
+    verdict: Optional[str]
+    created_at: datetime
+    updated_at: datetime
+
+
+class AccountAnswerRecognitionRecord(BaseModel):
+    """A beta answer as OpenAI and ElevenLabs heard it (2026-12-10 shadow
+    comparison); texts are kept 30 days, then null."""
+
+    id: uuid.UUID
+    created_at: datetime
+    session_id: str
+    question_id: Optional[str]
+    language: Optional[str]
+    openai_text: Optional[str]
+    openai_correct: Optional[bool]
+    scribe_model: str
+    scribe_status: str
+    scribe_text: Optional[str]
+    scribe_correct: Optional[bool]
+
+
 class AccountExportResponse(BaseModel):
     """GDPR Art. 20 data export for a Sign in with Apple account (issue #61, 61.5)
     or an anonymous identity (``apple_sub`` null; #193 — beta hardening).
@@ -740,6 +797,14 @@ class AccountExportResponse(BaseModel):
         default_factory=list,
         description="Own results on quizzes friends sent, oldest first",
     )
+    question_reports: List[AccountQuestionReportRecord] = Field(
+        default_factory=list,
+        description="Problems reported with questions (#255), oldest first",
+    )
+    answer_recognition_pairs: List[AccountAnswerRecognitionRecord] = Field(
+        default_factory=list,
+        description="Beta answers recognised by two services, oldest first",
+    )
 
 
 # ── Dependency Injection (FastAPI Depends) ───────────────────────────────────
@@ -770,6 +835,12 @@ def get_tts_service(request: Request) -> TTSService:
 def get_usage_tracker(request: Request) -> Optional[UsageTracker]:
     # None when DATABASE_URL is unset (usage persistence disabled); callers guard.
     return getattr(request.app.state, "usage_tracker", None)
+
+
+def get_asked_history(request: Request) -> Optional[AskedHistory]:
+    # None without a database (#256); callers guard.
+    state = getattr(getattr(request, "app", None), "state", None)
+    return getattr(state, "asked_history", None)
 
 
 def get_usage_caps(request: Request) -> UsageCaps:

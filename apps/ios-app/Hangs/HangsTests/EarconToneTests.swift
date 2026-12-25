@@ -91,19 +91,25 @@ struct EarconToneTests {
         #expect(EarconHaptic.haptic(for: .commandAck) == .light)
     }
 
-    /// WHY (founder 2026-11-22): the command acknowledgement must be heard in a
-    /// car, but never compete with the mic-live cue — so it is a tick at half
-    /// the mic peak, not a copy of the mic tone.
-    @Test("The command tick is a quiet tone at half the mic peak")
+    /// WHY (founder 2026-11-22, levels raised 2026-12-14): the command
+    /// acknowledgement must be heard in a car, but never compete with the
+    /// mic-live cue. Its sample peak may not exceed the mic tone's (the 40 ms
+    /// tick already reads 2-3 LU quieter, `EarconLoudnessTests`), and the "not
+    /// understood" buzz sits clearly under the tick.
+    @Test("The command tick never peaks above the mic tone, and the buzz peaks under the tick")
     func commandTickIsQuieter() {
         #expect(Earcon.commandAck.hasTone)
-        let data = EarconTone.wavData(for: .commandAck)
-        let peak = stride(from: 44, to: data.count, by: 2)
-            .map { abs(Int(Int16(bitPattern: UInt16(data[$0]) | UInt16(data[$0 + 1]) << 8))) }
-            .max() ?? 0
-        let expected = Int(EarconTone.peak / 2 * Double(Int16.max))
-        #expect(peak <= expected + 1, "must never clip or exceed half the mic peak")
-        #expect(peak > expected * 9 / 10)
+        func peak(_ earcon: Earcon) -> Int {
+            let data = EarconTone.wavData(for: earcon)
+            return stride(from: 44, to: data.count, by: 2)
+                .map { abs(Int(Int16(bitPattern: UInt16(data[$0]) | UInt16(data[$0 + 1]) << 8))) }
+                .max() ?? 0
+        }
+        let expected = Int(EarconTone.tickPeak * Double(Int16.max))
+        #expect(peak(.commandAck) <= expected + 1, "must never clip or exceed the designed peak")
+        #expect(peak(.commandAck) > expected * 9 / 10)
+        #expect(peak(.commandAck) <= peak(.micLive), "the tick must not overtake the mic tone")
+        #expect(peak(.notUnderstood) < peak(.commandAck), "the buzz must stay under the acknowledgement")
     }
 
     /// WHY: a waveform that starts or ends mid-cycle clicks, and on a car

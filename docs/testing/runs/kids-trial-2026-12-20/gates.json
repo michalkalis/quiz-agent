@@ -1,0 +1,1520 @@
+[
+ {
+  "id": "68a76c62-98d5-591d-a58f-b853c7a99445",
+  "pilot_id": "dino-01",
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1385822352,
+    "content_hash": "cfacd5e797a44f7ab78f2bc8fde34784ee785bd64a8cdff1a0bf196aec9a120e",
+    "fetched_at": "2026-12-20T10:38:40.567599+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.95,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:38:50.791635+00:00"
+  }
+ },
+ {
+  "id": "812f7b8f-29fa-5284-bd9d-8bcb800136ab",
+  "pilot_id": "dino-02",
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1388156728,
+    "content_hash": "21da90457dba9a801796299ff6714eb7c3c5bf7dd71e2bfd1530502a26c1a2b3",
+    "fetched_at": "2026-12-20T10:38:51.192995+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.96,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:39:00.889968+00:00"
+  }
+ },
+ {
+  "id": "ae4f4ddb-c05f-5b73-a94a-13a1a2bf1da1",
+  "pilot_id": "dino-03",
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1392461301,
+    "content_hash": "c7812d8d8b9da44e918efee002cff260a64a1c5e38173123418f3957309d34ad",
+    "fetched_at": "2026-12-20T10:39:01.369608+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:39:11.133485+00:00"
+  }
+ },
+ {
+  "id": "fc3f7894-a74f-51af-8aaf-81bbe05d02dd",
+  "pilot_id": "dino-04",
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1390099189,
+    "content_hash": "69c3c91c5bbbda763af9e9df77b71dc1d2b1acc103b13aced202148a3155bda9",
+    "fetched_at": "2026-12-20T10:39:11.657163+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.96,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:39:21.644519+00:00"
+  }
+ },
+ {
+  "id": "e21e9e91-b75d-5b5b-8985-df00f10b7a18",
+  "pilot_id": "dino-05",
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1391070724,
+    "content_hash": "bb35edbeaa11cb30f90682fd17becc2b0acfbd995b27d04f0c397f0f648824cc",
+    "fetched_at": "2026-12-20T10:39:22.244353+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.98,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:39:29.780766+00:00"
+  }
+ },
+ {
+  "id": "05878bab-5098-5978-a229-67bf3259305e",
+  "pilot_id": "dino-06",
+  "age_band": "kids_4_6",
+  "category": "family-dinosaurs",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1388301992,
+    "content_hash": "5496c7e4015866275818caf71a3a70cdff006a9d3850a4561a8d1665dc479559",
+    "fetched_at": "2026-12-20T10:39:30.171334+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:39:38.413596+00:00"
+  }
+ },
+ {
+  "id": "1986baba-a4e8-533d-9d8c-eefd3716b119",
+  "pilot_id": "gross-01",
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": null,
+    "content_hash": "3875dbeec578009a792fec87cf8513240fd13fc54bcc43706598ae81eacdb5b7",
+    "fetched_at": "2026-12-20T10:39:39.447957+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.93,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": false,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:39:49.260354+00:00"
+  }
+ },
+ {
+  "id": "4f8ec893-c1c8-5525-8686-ea771a0ed5c0",
+  "pilot_id": "gross-02",
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": null,
+    "content_hash": "4d41fb905192efc8bff2659d64d4197039cf7c53dca16cba2e2172dacb4bedfc",
+    "fetched_at": "2026-12-20T10:39:49.405282+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.95,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:39:58.695897+00:00"
+  }
+ },
+ {
+  "id": "b3e7d912-432c-5b8f-affb-652798799c1a",
+  "pilot_id": "gross-03",
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1390651636,
+    "content_hash": "1a25dc510ae856f8590784f16adafddd873c558a88f2b84651b6d814bd957465",
+    "fetched_at": "2026-12-20T10:39:59.087759+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.95,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:40:09.332454+00:00"
+  }
+ },
+ {
+  "id": "e895deb7-90d2-59b8-b079-6e902feb8a5b",
+  "pilot_id": "gross-04",
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1390842480,
+    "content_hash": "6e8b39e248844717a3278b1e954d6183492793ca16c02db3fc4cf10d67cb9395",
+    "fetched_at": "2026-12-20T10:40:09.772822+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.9,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:40:19.407748+00:00"
+  }
+ },
+ {
+  "id": "2ba27db4-d935-5638-b554-9936ce90444a",
+  "pilot_id": "gross-05",
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1387240394,
+    "content_hash": "d312034b337162858108a6d0de6258437fb02ceeca639d8b26f322365f7a4d67",
+    "fetched_at": "2026-12-20T10:40:19.686943+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.96,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:40:29.135146+00:00"
+  }
+ },
+ {
+  "id": "caec95d6-2eb1-5c58-9d1f-f073db23ff65",
+  "pilot_id": "gross-06",
+  "age_band": "kids_4_6",
+  "category": "family-gross-but-true",
+  "verdict": "hold",
+  "reasons": [
+   "language_fail"
+  ],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "fail",
+    "findings": [
+     "question: unnatural “kým ho vysaje”"
+    ],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "verdict": "hold",
+   "reasons": [
+    "language_fail"
+   ],
+   "checked_at": "2026-12-20T10:38:40.197135+00:00"
+  }
+ },
+ {
+  "id": "19f76366-58b5-5d58-819c-6c064fedebe1",
+  "pilot_id": "lego-01",
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1391776524,
+    "content_hash": "5ca443c1ea05e80d42462220117ce691e30df0e4db08b00fc3fb609e2085fb9f",
+    "fetched_at": "2026-12-20T10:40:29.553319+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.96,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:40:41.091855+00:00"
+  }
+ },
+ {
+  "id": "f55862a5-b178-56bd-95a3-ed16f00e9bf1",
+  "pilot_id": "lego-02",
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "verdict": "hold",
+  "reasons": [
+   "language_fail"
+  ],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "fail",
+    "findings": [
+     "explanation: unnatural “z neho vychladne kocka”"
+    ],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "verdict": "hold",
+   "reasons": [
+    "language_fail"
+   ],
+   "checked_at": "2026-12-20T10:38:40.197143+00:00"
+  }
+ },
+ {
+  "id": "478a812e-27b7-5d0d-b7da-c32a24caaeb1",
+  "pilot_id": "lego-03",
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1392468969,
+    "content_hash": "42f24be2fba719c7f825da1403a2c3f07297d930964b63e33e93b48a4e0c8bb5",
+    "fetched_at": "2026-12-20T10:40:41.473699+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.96,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:40:49.481481+00:00"
+  }
+ },
+ {
+  "id": "34e4dbb9-2391-5973-90e9-046c7f99da3b",
+  "pilot_id": "lego-04",
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1364538313,
+    "content_hash": "ddb72f0e77d5c29801224cf3a63738b71d3b92390d20461cb71b865db049c4ba",
+    "fetched_at": "2026-12-20T10:40:49.805266+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:40:57.682194+00:00"
+  }
+ },
+ {
+  "id": "243dfd71-d586-5c02-802b-adc33081bd3d",
+  "pilot_id": "lego-05",
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1392454243,
+    "content_hash": "da578bcc4e17bc1f707a9be37ee74bbda502fefeaf3f0e0aaccbb63f48e11f2f",
+    "fetched_at": "2026-12-20T10:40:58.014187+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.96,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:41:07.742928+00:00"
+  }
+ },
+ {
+  "id": "5ee5afd4-8639-5529-915b-0b97a25d6fb1",
+  "pilot_id": "lego-06",
+  "age_band": "kids_7_9",
+  "category": "family-lego",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1391970290,
+    "content_hash": "afb7494594c065154a303694c84f57e0d157a0a474dfb1e4525f7277ea972698",
+    "fetched_at": "2026-12-20T10:41:08.158413+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.98,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:41:13.686255+00:00"
+  }
+ },
+ {
+  "id": "c32ff4d2-1115-525f-a98a-b8dd2415517c",
+  "pilot_id": "mc-01",
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "unknown",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": null,
+    "content_hash": "2d81f55d62add915bdcda3ab964efb519f889e89c87fdc814815e496ebbc993a",
+    "fetched_at": "2026-12-20T10:41:14.200656+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:41:21.791638+00:00"
+  }
+ },
+ {
+  "id": "39cc4670-371c-5078-922f-0109b4a5cd19",
+  "pilot_id": "mc-02",
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "verdict": "hold",
+  "reasons": [
+   "factcheck_fail"
+  ],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "unknown",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": null,
+    "content_hash": "7e34b7f87c8835f681ba4d56987b821c7a147002d9ad3861f48aaca1dff0d907",
+    "fetched_at": "2026-12-20T10:41:22.079683+00:00"
+   },
+   "fact_check": {
+    "verdict": "fail",
+    "model": "session:opus",
+    "confidence": 0.35,
+    "findings": [
+     "explanation claim contradicted: Parrots dance to jukebox music even while sitting on a player's shoulder (stated generally for Minecraft)"
+    ],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "hold",
+   "reasons": [
+    "factcheck_fail"
+   ],
+   "checked_at": "2026-12-20T10:41:35.633414+00:00"
+  }
+ },
+ {
+  "id": "aea9cc53-d9f7-5e20-8005-ff75c8a99ee5",
+  "pilot_id": "mc-03",
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "unknown",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": null,
+    "content_hash": "45e632ab775747705fe2c974fabd95d005edebbd6d42a0d60b338448bdba0698",
+    "fetched_at": "2026-12-20T10:41:35.954962+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:41:43.031678+00:00"
+  }
+ },
+ {
+  "id": "fe5b0dc3-0c62-55e6-97e3-b567b1c21990",
+  "pilot_id": "mc-04",
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "unknown",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": null,
+    "content_hash": "a8af94863414ed537ccb27281761c73629314e1855fb1ca5825f53e506ba0fdd",
+    "fetched_at": "2026-12-20T10:41:43.274605+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:41:52.253985+00:00"
+  }
+ },
+ {
+  "id": "82bc2721-9adc-5177-9fd5-e00d5a57a3a3",
+  "pilot_id": "mc-05",
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "unknown",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": null,
+    "content_hash": "f7ade0d7d9bfd90319ce019f90188a006d0941e6c8f3c64490c69d04c060468e",
+    "fetched_at": "2026-12-20T10:41:52.572520+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:42:01.947540+00:00"
+  }
+ },
+ {
+  "id": "c9a38908-e3ed-5fbd-88ec-190beeb0a20d",
+  "pilot_id": "mc-06",
+  "age_band": "kids_7_9",
+  "category": "family-minecraft",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "unknown",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": null,
+    "content_hash": "efe30d9c8f930dce5148ba105f7c09574be56332c2fa33ff156e51b273bf417a",
+    "fetched_at": "2026-12-20T10:42:02.153235+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:42:11.630866+00:00"
+  }
+ },
+ {
+  "id": "4dd047e4-e4eb-5c69-a04e-dfc7b1ce9a28",
+  "pilot_id": "hp-01",
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1388883158,
+    "content_hash": "3d04d2d52bdc2c1de7db8a1212ba21992227b8cfa41b7165a855434ee5f34fad",
+    "fetched_at": "2026-12-20T10:42:11.998454+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.98,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:42:23.149228+00:00"
+  }
+ },
+ {
+  "id": "23e15d78-6bf1-5aa5-bd18-803014cf3c07",
+  "pilot_id": "hp-02",
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1372139829,
+    "content_hash": "22ba78ded30852b4445001ee9dc2c84edb769fd13dbe82f9c33258e4c4e8d9dd",
+    "fetched_at": "2026-12-20T10:42:23.518936+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.96,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:42:33.794454+00:00"
+  }
+ },
+ {
+  "id": "c0fe4071-5da6-506c-a49b-46226e5f9249",
+  "pilot_id": "hp-03",
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1392299716,
+    "content_hash": "1ff82a0bc8fcb54927013ec5b4cf579b33e2c78f815903219d8ba91f81a7b9f7",
+    "fetched_at": "2026-12-20T10:42:34.139163+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.96,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:42:43.076658+00:00"
+  }
+ },
+ {
+  "id": "bc840089-eff0-5a12-9361-dd7934909f6b",
+  "pilot_id": "hp-04",
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "unknown",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": null,
+    "content_hash": "7790b6e456017a78527946c4538bdc671e034e6ec79e1583dcb7bc0f2a8480c2",
+    "fetched_at": "2026-12-20T10:42:43.273700+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.95,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:42:54.682723+00:00"
+  }
+ },
+ {
+  "id": "2b14d795-204d-53de-bfab-24ba3385ff0e",
+  "pilot_id": "hp-05",
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1391991519,
+    "content_hash": "7d881f52c01243977de8e408527f65a2b499e7f81b18c7dba43608c265bee317",
+    "fetched_at": "2026-12-20T10:42:55.014352+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.95,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:43:04.679276+00:00"
+  }
+ },
+ {
+  "id": "fb2ca1a3-07ca-5b94-b2d3-8af1c0533487",
+  "pilot_id": "hp-06",
+  "age_band": "kids_10_12",
+  "category": "family-harry-potter",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "unavailable",
+    "reason": "http_403",
+    "revid": null,
+    "content_hash": "",
+    "fetched_at": "2026-12-20T10:43:04.807812+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": null,
+    "replacement_source_url": "https://www.hp-lexicon.org/thing/draco-dormiens-nunquam-titillandus/",
+    "source_status": "unavailable:http_403",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:43:25.351254+00:00"
+  }
+ },
+ {
+  "id": "757b68ce-38f8-5e73-85e8-af6dfd1dffab",
+  "pilot_id": "spy-01",
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1390645989,
+    "content_hash": "77a617036e61b570cefcebbedc8ecbbbde46d8dd3a5290a4f65bed5d8d22e4f1",
+    "fetched_at": "2026-12-20T10:43:26.052005+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.95,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:43:36.010493+00:00"
+  }
+ },
+ {
+  "id": "e290f726-567c-5593-9556-4bf86e73d75e",
+  "pilot_id": "spy-02",
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "verdict": "hold",
+  "reasons": [
+   "language_fail"
+  ],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "fail",
+    "findings": [
+     "explanation: unnatural “preto si ho ľudia pamätajú ako SOS”"
+    ],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "verdict": "hold",
+   "reasons": [
+    "language_fail"
+   ],
+   "checked_at": "2026-12-20T10:38:40.197152+00:00"
+  }
+ },
+ {
+  "id": "af5f72d5-e132-574a-8a0f-285a9af17f03",
+  "pilot_id": "spy-03",
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1390867678,
+    "content_hash": "0365a1a36e842aacebc31172561f512ec3949018babb909f57c58a51d6ef9fc8",
+    "fetched_at": "2026-12-20T10:43:36.314208+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:43:46.120514+00:00"
+  }
+ },
+ {
+  "id": "4c5dd15e-41fe-5cd2-8831-74e307e4087c",
+  "pilot_id": "spy-04",
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1389114189,
+    "content_hash": "1baefc03912171b4846f5d5f480dc282efa7cb618fa19bf0d478b0e37e8580f6",
+    "fetched_at": "2026-12-20T10:43:46.401777+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:43:55.939376+00:00"
+  }
+ },
+ {
+  "id": "135e6b97-be28-52c9-abc4-977cb884e533",
+  "pilot_id": "spy-05",
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1296193441,
+    "content_hash": "906c0f14515d31acaace9e11d927de6ba1ebf47405d6238a01f55eae94d2d595",
+    "fetched_at": "2026-12-20T10:43:56.215046+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:44:05.206022+00:00"
+  }
+ },
+ {
+  "id": "9f6754f0-6baa-549f-aac8-8108c3415e41",
+  "pilot_id": "spy-06",
+  "age_band": "kids_10_12",
+  "category": "family-spies-and-codes",
+  "verdict": "pass",
+  "reasons": [],
+  "gates_v2": {
+   "version": "machine:gates-v2",
+   "source_quality": {
+    "verdict": "preferred",
+    "kind": "",
+    "list_version": "2026-12-02.1"
+   },
+   "language": {
+    "status": "pass",
+    "findings": [],
+    "model": "claude-opus-5-5",
+    "version": 1
+   },
+   "source_fetch": {
+    "status": "ok",
+    "reason": "",
+    "revid": 1391060620,
+    "content_hash": "3bfffdcedec95d09994cb3b7c19f3aa4a97f82fc325670538a5e2c2ce9af289c",
+    "fetched_at": "2026-12-20T10:44:05.626174+00:00"
+   },
+   "fact_check": {
+    "verdict": "pass",
+    "model": "session:opus",
+    "confidence": 0.97,
+    "findings": [],
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "replacement_source_url": null,
+    "source_status": "ok",
+    "cost_cents": 0.0
+   },
+   "verdict": "pass",
+   "reasons": [],
+   "checked_at": "2026-12-20T10:44:16.732006+00:00"
+  }
+ }
+]

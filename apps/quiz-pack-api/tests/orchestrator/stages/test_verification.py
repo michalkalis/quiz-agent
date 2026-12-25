@@ -571,3 +571,24 @@ async def test_ukrainian_pack_never_cites_a_russian_source() -> None:
         en_ctx, _RecordingSink()
     )
     assert en_ctx.questions[0].source_url == "https://vkusvill.ru/goods/x"
+
+
+@pytest.mark.asyncio
+async def test_counts_accumulate_on_the_context_across_calls_and_skip_unchecked() -> None:
+    """#256.3: the order's "checked N, dropped M" is summed from every call of
+    this stage (first pass + top-up rounds). Withheld questions were never
+    actually checked, so they must be in neither number."""
+    verdicts = {
+        "q_0": VerificationResult(verdict="ok", confidence=0.9),
+        "q_1": VerificationResult(verdict="fact_error", confidence=0.0),
+        "q_2": VerificationResult(verdict="uncertain", confidence=0.9, held_for_review=True),
+    }
+    stage = VerificationStage(_FakeFactVerifier(verdicts))  # type: ignore[arg-type]
+    ctx = _make_ctx([_stub_question(i) for i in range(3)])
+
+    await stage.run(ctx, sink=_RecordingSink())  # type: ignore[arg-type]
+    assert (ctx.factcheck_passed, ctx.factcheck_dropped) == (1, 1)
+
+    ctx.questions = [_stub_question(0), _stub_question(1)]
+    await stage.run(ctx, sink=_RecordingSink())  # type: ignore[arg-type]
+    assert (ctx.factcheck_passed, ctx.factcheck_dropped) == (2, 2)

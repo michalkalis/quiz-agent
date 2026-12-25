@@ -1,24 +1,20 @@
 # texts
 0/10
-Geography
-Влучно
-правильна відповідь
+Правильно
 Paris
 чому
-послухай
 Paris has been the capital of France since the 10th century.
 Покажи питання
-джерело
+Перевірено · джерело
 Далі
 Налаштування
 # identifiers
 question.progress
 question.counter
-question.category
 result.verdict
 result.answer
-result.hearIt
 result.explanation
+result.explanationRead
 result.metaRow
 result.showQuestion
 result.source

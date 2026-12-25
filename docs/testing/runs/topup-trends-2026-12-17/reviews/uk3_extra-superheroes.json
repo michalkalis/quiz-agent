@@ -1,0 +1,162 @@
+{
+ "keep": [
+  "e0985527-6a29-4e68-a8eb-e33f4c5e1790",
+  "df9a9cab-a6d2-4eaf-98c4-01c89ef421bc",
+  "acc95d75-682a-4712-858b-10f4bd093264",
+  "0a6d5927-6701-44f4-99d5-d7e7fa0f61c8",
+  "51b8ff9e-0276-4382-bdbc-d3096e27a382"
+ ],
+ "drop": [
+  {
+   "id": "ac7b7055-4d65-4730-a967-2cd56eae3bdb",
+   "why": "dup_live",
+   "note": "Silvestri + Back to the Future already live",
+   "pass": 1
+  },
+  {
+   "id": "b5f1903e-e28d-482f-978f-d3159bed98b9",
+   "why": "dup_live",
+   "note": "Whedon + Toy Story already live",
+   "pass": 1
+  },
+  {
+   "id": "8ae4f362-7d0e-4d2b-96aa-6da64aa028ee",
+   "why": "dup_live",
+   "note": "Emily Blunt / Black Widow already live",
+   "pass": 1
+  },
+  {
+   "id": "d66977f6-9008-41f5-bff1-717d5e9e40ee",
+   "why": "dup_live",
+   "note": "Liam Hemsworth Thor audition already live",
+   "pass": 1
+  },
+  {
+   "id": "3855b9ad-83d2-49b8-bc4e-60c00462d12b",
+   "why": "may_change",
+   "note": "'never nominated' can change; source excerpt does not support it",
+   "pass": 1
+  },
+  {
+   "id": "cde3336c-bf09-4ad8-aa33-573f07171ff8",
+   "why": "dup_live",
+   "note": "Seoul / South Korea filming already live",
+   "pass": 1
+  },
+  {
+   "id": "67a3dfb8-8e87-4ef2-9a31-23f1adf7b7e3",
+   "why": "dup_live",
+   "note": "Edinburgh scene already live",
+   "pass": 1
+  },
+  {
+   "id": "3269f1dd-2bce-45ae-88bd-c7bd40fe3d80",
+   "why": "dup_live",
+   "note": "Cap not in original line-up already live",
+   "pass": 1
+  },
+  {
+   "id": "f9fd4344-42ed-4665-a955-88d201f4ae5f",
+   "why": "dup_live",
+   "note": "UK title Avengers Assemble already live",
+   "pass": 1
+  },
+  {
+   "id": "cf6d9494-4a6b-4452-833d-4c38589e3163",
+   "why": "dup_live",
+   "note": "Wasp named the team already live",
+   "pass": 1
+  },
+  {
+   "id": "2270cc6f-d794-46c6-ba19-8751013b1469",
+   "why": "dup_live",
+   "note": "Jarvis the butler already live",
+   "pass": 1
+  },
+  {
+   "id": "f3e65ab1-aaff-4aee-baf7-6a55b62a0740",
+   "why": "dup_live",
+   "note": "identical live question",
+   "pass": 1
+  },
+  {
+   "id": "550f6da5-0283-412f-9404-0ccfb47657e8",
+   "why": "dup_live",
+   "note": "Norton replaced by Ruffalo already live",
+   "pass": 1
+  },
+  {
+   "id": "02b9e08d-c5c4-4d39-b31d-18294ca4f5ad",
+   "why": "dup_live",
+   "note": "Latveria already live",
+   "pass": 1
+  },
+  {
+   "id": "15fbb801-1fe1-451e-bf58-4f72cb4f61ea",
+   "why": "dup_live",
+   "note": "live question on the Comic-Con mask reveal already gives Comic-Con",
+   "pass": 1
+  },
+  {
+   "id": "efffde0b-79f7-4c46-9b29-2d8c00139ff3",
+   "why": "dup_live",
+   "note": "identical live question",
+   "pass": 1
+  },
+  {
+   "id": "cbeebc39-beb2-48bb-98eb-2c76a78c9d29",
+   "why": "off_category",
+   "note": "Norse myth, not Avengers",
+   "pass": 1
+  },
+  {
+   "id": "dcd96b1d-cb99-43f3-b7bb-1d322b2013a9",
+   "why": "dup_live",
+   "note": "Veronica already live",
+   "pass": 1
+  },
+  {
+   "id": "71d878e0-ce92-4ac6-ba62-98d65658408c",
+   "why": "dup_live",
+   "note": "Evans beard in shawarma scene already live",
+   "pass": 1
+  },
+  {
+   "id": "57532595-77b2-45c1-a1a8-f77fe4a64b17",
+   "why": "dup_live",
+   "note": "Stan Lee drinks Thor's drink already live",
+   "pass": 1
+  },
+  {
+   "id": "5bc8d799-11c8-445c-9f4d-3adbce5bc0c1",
+   "why": "dup_live",
+   "note": "Cleveland as New York already live",
+   "pass": 1
+  },
+  {
+   "id": "4743523a-67ae-4298-92c7-a3cc65589ced",
+   "why": "dup_live",
+   "note": "UK title already live",
+   "pass": 1
+  },
+  {
+   "id": "1e433663-9ec2-4630-b6c4-105fd4f17b9a",
+   "why": "dup_live",
+   "note": "Cleveland as New York already live",
+   "pass": 1
+  },
+  {
+   "id": "87874c09-5e77-403d-8c9f-82d3ec1cf75b",
+   "why": "spoiler",
+   "note": "Питання про фінальну сцену після титрів фільму, а це кінцівка. Твердження про зростання продажів шаурми не підтверджене. За правилом сумніву краще прибрати.",
+   "pass": 2
+  },
+  {
+   "id": "c7b46fe1-81f7-41fc-8380-8cf028fb94ea",
+   "why": "spoiler",
+   "note": "Питання і пояснення розкривають наслідки фінальної битви у фільмі, тобто кінцівку. Факт правильний, але це спойлер.",
+   "pass": 2
+  }
+ ],
+ "fix": []
+}

@@ -1,5 +1,3 @@
-New look: the game is quicker to reach and results are calmer.
-Start a Quick quiz with one tap and pick categories with a tap.
-Choose the difficulty of your custom pack: easy, medium, hard or mix.
-Purchases and progress follow your Apple account, even on a new phone.
-Lots of small fixes and improvements.
+New for families: play With kids.
+Turn on With kids on Home, then pick an age and a topic. Easier questions, for example about dinosaurs or spies and codes. You answer, the kids guess along with you.
+On a fresh install, voice is now on from the start: you hear the questions and answer out loud. One tap on Home turns it off.

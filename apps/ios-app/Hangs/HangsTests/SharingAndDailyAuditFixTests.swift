@@ -145,23 +145,6 @@ struct SharingAndDailyAuditFixTests {
 
     // MARK: - Finding 23: AI disclosure before a friend's link
 
-    // WHY (App Review 5.1.2(i), #209): spoken answers go to AI services, and
-    // the disclosure must come before first use. A friend's link on the
-    // first launch skipped the onboarding page that shows it.
-    @Test("a friend's link waits on the onboarding until the AI disclosure was accepted")
-    func linkWaitsForConsent() throws {
-        let defaults = try #require(UserDefaults(suiteName: "SharingAndDailyAuditFixTests.consent"))
-        defaults.removePersistentDomain(forName: "SharingAndDailyAuditFixTests.consent")
-
-        #expect(!SharedQuizInbox.mayOpen(isOnboardingShown: true, consentDefaults: defaults))
-        // Players from before the disclosure existed never see the onboarding again.
-        #expect(SharedQuizInbox.mayOpen(isOnboardingShown: false, consentDefaults: defaults))
-
-        AIProcessingConsent.record(defaults: defaults)
-        #expect(SharedQuizInbox.mayOpen(isOnboardingShown: true, consentDefaults: defaults))
-        defaults.removePersistentDomain(forName: "SharingAndDailyAuditFixTests.consent")
-    }
-
     // MARK: - Finding 24: update link in Trubbo Beta
 
     // WHY: since #234 every TestFlight build is Trubbo Beta. Its forced

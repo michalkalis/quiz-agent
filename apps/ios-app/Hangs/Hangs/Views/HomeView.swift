@@ -6,10 +6,9 @@
 //  the founder on 2026-10-13 (canvas "Home: poradie a plán", A + C + P1):
 //  the quiz (category deck and its three setting pills) and my packs under
 //  the same section label (#216.3: your plan moved to Profile); the slim
-//  command bar and Start stay pinned at the bottom. #216.2 (founder 2026-10-30, P2): the logo is the
-//  navigation bar's large title; on scroll the system swaps it for the
-//  inline title "Play" (a `.title` logo item showed at rest too, so none).
-//  Start is a bar over the content, which scrolls under it.
+//  command bar and Start stay pinned at the bottom. 2026-12-10: no tab bar;
+//  the Profile button sits top left, the logo in the middle, the gear top
+//  right. Start is a bar over the content, which scrolls under it.
 //  #236 (canvas „B · rozpracované“ F1–F4): the switch "Kvíz | S deťmi" on top
 //  turns Home into the family version while the server lists topics: the
 //  deck shows the age band's topics, Vek and Téma replace Náročnosť and
@@ -19,14 +18,25 @@
 //  opens Settings, and one grouped list under the deck (quiz language,
 //  difficulty, number of questions, Quick quiz) replaces the three pills and
 //  the loose toggle row.
+//  #253 (founder 2026-11-29/30): the start setup before Home asks who plays,
+//  the pace and the sound; Home keeps the deck, Language and Difficulty, and
+//  the card "How you play" under them opens the rest. The switch
+//  "Kvíz | S deťmi" moved into that card's sheet. 2026-12-01: Language and
+//  Difficulty moved into that sheet too; with kids Vek and Téma stay here.
+//  #257.3 (founder 2026-12-08, live design variant A): Home is the game setup
+//  screen. Two tiles (Voice, Timed), one card of rows (With kids, Category,
+//  Difficulty, Time per question, Volume), "All quiz settings" in place and
+//  Start as the living voice button. The card deck and the "How you play"
+//  card and sheet are gone.
 //
 
 import SwiftUI
 
 struct HomeView: View {
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) var reduceMotion
     @State private var showingCategoryPicker = false
+    /// A tile was touched in this launch (the store remembers it for the next).
+    @State private var touchedTileNow = false
     @ObservedObject var viewModel: QuizViewModel
     /// #141: injected from ContentView so Home can list the account's custom
     /// packs — the app's one long-lived list model (#208.5). Nil (inspector
@@ -45,42 +55,47 @@ struct HomeView: View {
     /// Opens the custom-pack order sheet. Nil in inspector tests and previews,
     /// which then render Home without the create card.
     var onCreatePack: (() -> Void)?
+    /// #257.8: opens the game together (Multiplayer button, nearby notice). Nil
+    /// leaves both out: switch off, "With kids" on, inspector tests, previews.
+    var together: TogetherEntry?
     /// Pushes Settings from the gear. Nil in inspector tests and previews,
     /// where the gear does nothing.
     var onOpenSettings: (() -> Void)?
+    /// Pushes the Profile from the button at the top left. Nil in inspector
+    /// tests and previews, where the button does nothing.
+    var onOpenProfile: (() -> Void)?
+    /// #257.6: the AI services note under Start, until the player starts a quiz
+    /// (the consent). Off in inspector tests and previews.
+    var showsAIDisclosure = false
 
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Hangs.Spacing.xl) {
-                // #236: only while the server lists topics for this build.
-                if viewModel.isFamilyModeAvailable {
-                    modePicker
+                if let appConfig {
+                    UpdateAvailableCard(store: appConfig)
+                    AppNoticeBanner(store: appConfig)
+                }
+
+                HomeSetupSection(viewModel: viewModel, tilesTouched: tilesTouched, openCategories: { showingCategoryPicker = true }) {
+                    // #205.4: the daily challenge opens the page, right above the settings card
+                    // (founder 2026-12-10: it sat below the fold). #236: it is for adults, so
+                    // the family version leaves it out.
+                    if let appConfig, let dailyChallenge, !viewModel.isFamilyModeOn {
+                        HomeDailyChallengeSection(
+                            appConfig: appConfig,
+                            viewModel: dailyChallenge,
+                            language: Language.selectable(viewModel.settings.language).id,
+                            isStarting: viewModel.isStartingDailyChallenge,
+                            isStartDisabled: viewModel.quizState == .startingQuiz,
+                            onPlay: startDailyChallenge
+                        )
+                    }
                 }
 
                 // #232: the first launch's "quiz link from a friend?" row.
                 if let appConfig, let sharedQuiz {
                     HomeSharedQuizPasteRow(inbox: sharedQuiz, appConfig: appConfig)
                 }
-
-                // #205.4: the daily challenge opens the page, above the quiz.
-                // #236: it is for adults, so the family version leaves it out.
-                if let appConfig, let dailyChallenge, !viewModel.isFamilyModeOn {
-                    HomeDailyChallengeSection(
-                        appConfig: appConfig,
-                        viewModel: dailyChallenge,
-                        language: Language.selectable(viewModel.settings.language).id,
-                        isStarting: viewModel.isStartingDailyChallenge,
-                        isStartDisabled: viewModel.quizState == .startingQuiz,
-                        onPlay: startDailyChallenge
-                    )
-                }
-
-                if let appConfig {
-                    UpdateAvailableCard(store: appConfig)
-                    AppNoticeBanner(store: appConfig)
-                }
-
-                quizSection
 
                 // #141: pick-and-play entry for owned custom packs, plus
                 // the always-on "Create your own pack" row.
@@ -107,19 +122,24 @@ struct HomeView: View {
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaBar(edge: .bottom) { bottomBar }
         .toolbar {
-            ToolbarItem(placement: .largeTitle) {
-                HangsBrandMark()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
+            ToolbarItem(placement: .topBarLeading) { profileButton }
+            ToolbarItem(placement: .principal) { HangsBrandMark() }
             ToolbarItem(placement: .topBarTrailing) { settingsButton }
         }
-        .navigationTitle(Self.navigationTitle(in: locale))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .background(Theme.Hangs.Colors.bg.ignoresSafeArea())
         .onAppear {
             viewModel.refreshAudioDevices()
             Task { await viewModel.refreshUsage() }
         }
+        // #257.5: a sheet of Home's own (categories, age, microphone; the voice
+        // explanation never overlaps, Voice is still off while it asks) stops the spoken "Start"; so does Home leaving the screen.
+        .onChange(of: homeSheetUp, initial: true) { _, up in
+            viewModel.homeVoiceScreen.homeSheetUp = up
+        }
+        .onChange(of: viewModel.isFamilyModeOn) { _, _ in viewModel.homeVoiceScreenChanged() }
+        .onChange(of: viewModel.familyRound == nil) { _, _ in viewModel.homeVoiceScreenChanged() }
+        .onDisappear { viewModel.homeVoiceScreen.homeSheetUp = false }
         .task(id: familyTopicsRequest) {
             await viewModel.refreshFamilyTopics(enabled: familyTopicsRequest.enabled, language: familyTopicsRequest.language)
         }
@@ -146,32 +166,8 @@ struct HomeView: View {
         }
     }
 
-    /// The inline title that replaces the logo on scroll (#216.2). The bar
-    /// draws it outside the view's locale, so a `Text` key came out in the
-    /// phone's language ("Play" in a Slovak app, TestFlight build 90); it is
-    /// resolved in the screen's locale instead, like the tab label.
-    static func navigationTitle(in locale: Locale) -> String {
-        var title = LocalizedStringResource("Play", comment: "Tab bar: the tab with the quiz (Home)")
-        title.locale = locale
-        return String(localized: title)
-    }
-
-    /// The Start button; Home has no voice commands (#224). #236: in the
-    /// family version the line that the adult answers sits above it.
-    private var bottomBar: some View {
-        VStack(spacing: Theme.Hangs.Spacing.xs) {
-            if viewModel.isFamilyModeOn {
-                Text("You answer, the kids guess along with you.")
-                    .font(.hangsCaption)
-                    .foregroundStyle(Theme.Hangs.Colors.muted)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("home.family.adultAnswers")
-            }
-            startQuizButton
-        }
-        .padding(.horizontal, Theme.Hangs.Spacing.md)
-        .padding(.vertical, Theme.Hangs.Spacing.sm)
+    private var homeSheetUp: Bool {
+        viewModel.showingFamilyBandSheet || viewModel.showingMicrophonePicker || showingCategoryPicker
     }
 
     // MARK: - Family mode (#236)
@@ -197,24 +193,6 @@ struct HomeView: View {
         )
     }
 
-    /// Canvas F1–F4: a compact segmented switch, leading. While the age sheet
-    /// of the first flip is up it already shows "S deťmi".
-    private var modePicker: some View {
-        Picker("Mode", selection: Binding(
-            get: { viewModel.isFamilyModeOn || viewModel.showingFamilyBandSheet },
-            set: { viewModel.setFamilyMode($0) }
-        )) {
-            Text("Quiz").tag(false)
-                .accessibilityIdentifier("home.mode.quiz")
-            Text("With kids").tag(true)
-                .accessibilityIdentifier("home.mode.family")
-        }
-        .pickerStyle(.segmented)
-        .fixedSize()
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityIdentifier("home.mode")
-    }
-
     /// The pack whose start is running spins: the start request names it
     /// (#200), so a library start never spins a pack card.
     private var packQuizStart: HomePacksSection.QuizStart {
@@ -225,7 +203,7 @@ struct HomeView: View {
     }
 
     private func startPack(_ pack: PackPlay) {
-        viewModel.beginQuizStart(pack: pack)
+        _ = viewModel.startAfterVoiceCheck { viewModel.beginQuizStart(pack: pack) }
     }
 
     /// #232: "Send to a friend" in a finished pack's menu, with the switch on.
@@ -248,83 +226,22 @@ struct HomeView: View {
         return HomePacksSection.CreatePackEntry(appConfig: appConfig, action: onCreatePack)
     }
 
-    // MARK: - Sections (founder 2026-10-13: one label style for every section)
-
-    @ViewBuilder
-    private var quizSection: some View {
-        if viewModel.isFamilyModeOn, let band = viewModel.familySettings.band {
-            familySection(band)
-        } else {
-            VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
-                HStack(alignment: .firstTextBaseline) {
-                    sectionLabel("Quiz")
-                    Spacer(minLength: Theme.Hangs.Spacing.sm)
-                    // #224.6 (canvas C4): the deck steps one category per tap, so
-                    // the multi-select picker gets its own entry beside the label.
-                    if !dynamicTypeSize.isAccessibilitySize {
-                        chooseSeveralButton
-                    }
-                }
-                // The deck now opens the page, so it gets a fixed height instead
-                // of whatever the content left: it overlapped the pills and lost
-                // its bottom under Start once packs filled the screen.
-                if !dynamicTypeSize.isAccessibilitySize {
-                    HomeCategoryDeck(
-                        selectedCategories: viewModel.settings.categories,
-                        title: viewModel.settings.categoryDisplayName(extras: viewModel.extraCatalog),
-                        questionCount: viewModel.settings.numberOfQuestions,
-                        extras: viewModel.extraCatalog,
-                        onStep: { viewModel.stepCategory($0, input: $1) }
-                    )
-                    .frame(height: Metrics.deckHeight)
-                    // The fanned back cards turn on their bottom edge, so one
-                    // corner dips below the cards: the page dots' gap holds it.
-                }
-                quizSettingsList
-            }
-        }
-    }
-
-    /// #236 (canvas F2–F4): the band's topics on the deck, one per round.
-    /// A band with nothing to play keeps its pills, so another age is one tap.
-    private func familySection(_ band: FamilyBand) -> some View {
-        VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
-            sectionLabel("Topics for \(band.label)")
-            if !dynamicTypeSize.isAccessibilitySize, let topic = viewModel.familyTopic {
-                HomeCategoryDeck(
-                    cards: HomeDeckCard.topics(viewModel.familyBandTopics),
-                    front: viewModel.familyBandTopics.firstIndex(of: topic) ?? 0,
-                    title: topic.name,
-                    questionCount: topic.roundSize,
-                    label: "Topic",
-                    identifier: "home.familyDeck",
-                    onStep: { direction, _ in viewModel.stepFamilyTopic(direction) }
-                )
-                .frame(height: Metrics.deckHeight)
-            }
-            quizSettingsList
-        }
-    }
-
-    /// #224.8 (canvas D2): "Quick quiz", the last row of the list. Off = today's flow.
-    private var quickGameRow: some View {
-        HangsToggleRow(
-            label: "Quick quiz",
-            subtitle: "After \"Next\": next question, no explanation",
-            isOn: Binding(get: { viewModel.settings.quickGame }, set: { viewModel.setQuickGame($0) })
+    /// Whether the attention animation of the tiles is spent.
+    private var tilesTouched: Binding<Bool> {
+        Binding(
+            get: { touchedTileNow || viewModel.persistenceStore.homeTilesTouched },
+            set: { touchedTileNow = $0 }
         )
-        .accessibilityIdentifier("home.quickGame")
     }
 
-    /// Founder 2026-11-22: "No sound", directly under "Quick quiz". Also in the
-    /// family list: a round with kids plays on the same question screen.
-    private var silentModeRow: some View {
-        HangsToggleRow(
-            label: "No sound",
-            subtitle: "Read the questions, type the answers",
-            isOn: Binding(get: { viewModel.settings.silentMode }, set: { viewModel.setSilentMode($0) })
-        )
-        .accessibilityIdentifier("home.silentMode")
+    private var profileButton: some View {
+        Button {
+            onOpenProfile?()
+        } label: {
+            Label("Profile", systemImage: "person")
+                .labelStyle(.iconOnly)
+        }
+        .accessibilityIdentifier("home.profile")
     }
 
     private var settingsButton: some View {
@@ -335,64 +252,6 @@ struct HomeView: View {
                 .labelStyle(.iconOnly)
         }
         .accessibilityIdentifier("home.settings")
-    }
-
-    private var chooseSeveralButton: some View {
-        HangsGhostButton(title: "Choose several", icon: "checklist") {
-            viewModel.categoryPickerOpened(from: .deckButton)
-            showingCategoryPicker = true
-        }
-        .fixedSize()
-        .accessibilityIdentifier("home.categories.chooseSeveral")
-    }
-
-    private func sectionLabel(_ text: LocalizedStringKey) -> some View {
-        HangsSectionLabel(text: text)
-            .padding(.horizontal, Theme.Hangs.Spacing.xxs)
-    }
-
-    private enum Metrics {
-        /// The deck's card height plus the page dots under it.
-        static let deckHeight: CGFloat = DeckMetrics.cardSize.height + DeckMetrics.dotsGap + DeckMetrics.dotsHeight
-    }
-
-    // MARK: - Start Quiz / Cancel (quiz-start in-button loading)
-
-    // While `.startingQuiz` is in flight, the button flips to a still-tappable
-    // "Cancel" control (spinner + xmark) instead of `isLoading` (which both
-    // spins AND disables — Home now stays on screen during the start, per
-    // ContentView routing, so cancelling mid-start must remain reachable).
-    @ViewBuilder
-    private var startQuizButton: some View {
-        if viewModel.quizState == .startingQuiz {
-            HangsPrimaryButton(
-                title: "Cancel",
-                icon: "xmark",
-                showsSpinner: true
-            ) {
-                viewModel.cancelQuizStart()
-            }
-            .accessibilityIdentifier("home.cancelStart")
-        } else if viewModel.isFamilyModeOn {
-            // #236: the mode is remembered, so Start names it (founder 2026-11-18).
-            HangsPrimaryButton(
-                title: "Start with kids",
-                icon: "play.fill"
-            ) {
-                viewModel.beginFamilyStart()
-            }
-            .disabled(viewModel.familyRound == nil)
-            .accessibilityIdentifier("home.startFamily")
-        } else {
-            // #174 (founder 2026-09-09): "Start" — the title IS the voice command.
-            HangsPrimaryButton(
-                title: "Start",
-                icon: "play.fill"
-            ) {
-                viewModel.beginQuizStart()
-            }
-            .accessibilityIdentifier("home.startQuiz")
-        }
     }
 
     /// Fraction of the free quota still available (drives the track fill).
@@ -419,172 +278,6 @@ struct HomeView: View {
         }
         let hours = Int((seconds / 3600).rounded(.up))
         return String(localized: "resets in \(hours) hours", bundle: .interface, locale: .interface, comment: "Home quota card: hours until the free-question reset")
-    }
-
-    // MARK: - Settings list (TestFlight build 90, variant A1)
-
-    // #82 item 4 (decision 7): every picker marks the active choice with a
-    // checkmark; categories are multi-select (the picker sheet toggles
-    // membership, "All Categories" clears the selection).
-
-    /// One grouped list under the deck, as in the iPhone's Settings. The deck
-    /// and its "Choose several" hide at accessibility text sizes, so the
-    /// categories get a row there instead.
-    private var quizSettingsList: some View {
-        HangsCard {
-            VStack(spacing: 0) {
-                languageMenu
-                hairline
-                if viewModel.isFamilyModeOn {
-                    bandMenu
-                    hairline
-                    topicMenu
-                    hairline
-                    silentModeRow
-                } else {
-                    difficultyMenu
-                    hairline
-                    if dynamicTypeSize.isAccessibilitySize {
-                        categoriesButton
-                        hairline
-                    }
-                    questionCountMenu
-                    hairline
-                    quickGameRow
-                    hairline
-                    silentModeRow
-                }
-            }
-        }
-    }
-
-    private var hairline: some View {
-        HangsDivider()
-            .padding(.leading, Theme.Hangs.Spacing.md)
-    }
-
-    private var languageMenu: some View {
-        Menu {
-            ForEach(Language.selectableLanguages) { language in
-                Button {
-                    viewModel.settings.language = language.id
-                } label: {
-                    if viewModel.settings.language == language.id {
-                        Label(language.nativeName, systemImage: "checkmark")
-                    } else {
-                        Text(language.nativeName)
-                    }
-                }
-                .accessibilityIdentifier("home.language.\(language.id)")
-            }
-        } label: {
-            // #130: same scope wording as Settings — this picks the quiz
-            // content language, not the interface language.
-            HangsConfigRowLabel(
-                label: "Quiz language",
-                value: Language.selectable(viewModel.settings.language).nativeName
-            )
-        }
-        .accessibilityIdentifier("home-language-menu")
-    }
-
-    private var difficultyMenu: some View {
-        Menu {
-            ForEach(Config.difficultyOptions, id: \.0) { id, display in
-                Button {
-                    viewModel.settings.difficulty = id
-                } label: {
-                    if viewModel.settings.difficulty == id {
-                        Label(display, systemImage: "checkmark")
-                    } else {
-                        Text(display)
-                    }
-                }
-                .accessibilityIdentifier("home.difficulty.\(id)")
-            }
-        } label: {
-            HangsConfigRowLabel(
-                label: "Difficulty",
-                value: viewModel.settings.difficultyDisplayName()
-            )
-        }
-        .accessibilityIdentifier("home-difficulty-menu")
-    }
-
-    private var questionCountMenu: some View {
-        Menu {
-            ForEach(QuizSettings.questionCountOptions, id: \.self) { count in
-                Button {
-                    viewModel.setQuestionCount(count)
-                } label: {
-                    if viewModel.settings.numberOfQuestions == count {
-                        Label(String(count), systemImage: "checkmark")
-                    } else {
-                        Text(verbatim: String(count))
-                    }
-                }
-                .accessibilityIdentifier("home.questionCount.\(count)")
-            }
-        } label: {
-            HangsConfigRowLabel(
-                label: "Number of questions",
-                value: String(viewModel.settings.numberOfQuestions)
-            )
-        }
-        .accessibilityIdentifier("home.questionCount")
-    }
-
-    /// #236: "Vek" replaces "Náročnosť" (canvas F3).
-    private var bandMenu: some View {
-        Menu {
-            ForEach(viewModel.familyBands, id: \.self) { band in
-                Button {
-                    viewModel.selectFamilyBand(band)
-                } label: {
-                    if viewModel.familySettings.band == band {
-                        Label(band.label, systemImage: "checkmark")
-                    } else {
-                        Text(verbatim: band.label)
-                    }
-                }
-                .accessibilityLabel(Text(band.spokenLabel))
-                .accessibilityIdentifier("home.band.\(band.rawValue)")
-            }
-        } label: {
-            HangsConfigRowLabel(label: "Age", value: viewModel.familySettings.band?.label ?? "")
-        }
-        .accessibilityValue(viewModel.familySettings.band.map { Text($0.spokenLabel) } ?? Text(verbatim: ""))
-        .accessibilityIdentifier("home.band.menu")
-    }
-
-    /// #236: the topic, also the way to change it where the deck hides
-    /// (accessibility text sizes).
-    private var topicMenu: some View {
-        Menu {
-            ForEach(viewModel.familyBandTopics) { topic in
-                Button {
-                    viewModel.selectFamilyTopic(topic.key)
-                } label: {
-                    if viewModel.familyTopic == topic {
-                        Label(topic.name, systemImage: "checkmark")
-                    } else {
-                        Text(verbatim: topic.name)
-                    }
-                }
-                .accessibilityIdentifier("home.topic.\(topic.key)")
-            }
-        } label: {
-            HangsConfigRowLabel(label: "Topic", value: viewModel.familyTopic?.name ?? "")
-        }
-        .accessibilityIdentifier("home.topic.menu")
-    }
-
-    private var categoriesButton: some View {
-        HangsConfigRow(label: "Categories", value: viewModel.settings.categoryDisplayName(extras: viewModel.extraCatalog)) {
-            viewModel.categoryPickerOpened(from: .pill)
-            showingCategoryPicker = true
-        }
-        .accessibilityIdentifier("home-categories-menu")
     }
 
     // #68: image questions are fun but unsuitable while driving — user-selectable

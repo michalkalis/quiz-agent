@@ -22,6 +22,7 @@ extension AppScreen {
         case .setRecap: await Self.setRecap()
         case .confirmTranscribing: Self.confirmation(isProcessing: true, transcript: "", onCancel: {})
         case .confirmTranscript: Self.confirmation(isProcessing: false, transcript: "Paris, I think. Or maybe Lyon.")
+        case .confirmNoAnswer: Self.noAnswerSheet()
         case .errorRetry: Self.error(.from(URLError(.notConnectedToInternet)))
         case .errorGoHome: Self.error(.from(NetworkError.sessionNotFound))
         case .errorDismiss: Self.error(.from(CancellationError()))
@@ -85,13 +86,13 @@ extension AppScreen {
         return AnyView(SetRecapView(viewModel: vm))
     }
 
-    private typealias Round = (
+    typealias Round = (
         number: Int, text: String, answer: String,
         result: Evaluation.EvaluationResult, said: String, category: String
     )
 
     /// Fills the recap ledger through the real capture path (`handleQuizResponse`).
-    private static func fillLedger(_ vm: QuizViewModel, rounds: [Round]) async {
+    static func fillLedger(_ vm: QuizViewModel, rounds: [Round]) async {
         let reveal = vm.settings.answerRevealMode
         vm.settings.answerRevealMode = .endOfSet
         vm.currentSession = Fixtures.makeQuizSession()
@@ -153,10 +154,29 @@ extension AppScreen {
             transcribedAnswer: .constant(transcript),
             autoConfirmCountdown: 4,
             autoConfirmEnabled: true,
-            autoConfirmTotal: 5,
             onConfirm: {},
             onReRecord: {},
-            onCancel: onCancel
+            onCancel: onCancel,
+            // #257: the sheet as it is while the command window is live, the orb held still.
+            againState: .listening,
+            holdsOrbStill: true
+        ))
+    }
+
+    private static func noAnswerSheet() -> AnyView {
+        AnyView(AnswerConfirmationView(
+            isProcessing: false,
+            transcribedAnswer: .constant(""),
+            autoConfirmCountdown: 0,
+            autoConfirmEnabled: false,
+            onConfirm: {},
+            onReRecord: {},
+            againState: .listening,
+            repeatState: .listening,
+            nextState: .listening,
+            holdsOrbStill: true,
+            noAnswerCaptured: true,
+            onRepeatQuestion: {}
         ))
     }
 

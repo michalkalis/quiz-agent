@@ -63,21 +63,76 @@ extension QuizViewModel {
         return "\(question.optionLabel(for: key)) · \(value)"
     }
 
-    /// TF build 90: what the strip between the card and the buttons shows, or
-    /// nil when it is not on screen (`QuestionListenPhase.strip`), for the
-    /// bar phase the screen derived. Both question types ask this one function.
-    func questionStripPhase(_ phase: QuestionListenPhase?) -> QuestionListenPhase? {
-        QuestionListenPhase.strip(
-            phase,
-            hasCommandsAccessory: phase.flatMap { commandsAccessory(for: $0) } != nil
-        )
-    }
-
     /// TF build 90: the hint the open mic's bar carries. The retry line wins,
     /// as it did when both were lines of their own.
     var answerBarNote: ListenBar.AnswerNote? {
         if showsEmptyAnswerRetryHint { return .didNotCatch }
         return showsSpellingHint ? .spelling : nil
+    }
+
+    /// #257.2: what the button for `command` shows. Armed = the command listener
+    /// is live and this phase routes the command (`QuestionListenPhase.commands`).
+    func voiceButtonState(
+        for command: VoiceCommand,
+        phase: QuestionListenPhase?,
+        isDisabled: Bool = false
+    ) -> LivingVoiceButtonState {
+        QuestionVoiceControls.buttonState(
+            for: command,
+            heard: commandHeard,
+            isArmed: commandListenerHint != nil && (phase?.commands.contains(command) ?? false),
+            isDisabled: isDisabled
+        )
+    }
+
+    /// The round came from a friend's link (switch on): its round end offers
+    /// "Send to a friend" where a played round offers "Next quiz".
+    var isFriendsRound: Bool { activeShare != nil && sharedQuizEnabled() }
+
+    /// #257 (founder 2026-12-10): is the button for `command` on `screen` right
+    /// now? A spoken command is live only while its button is. The lexicon
+    /// lists everything a screen can route; this names what the layout shows.
+    func offersCommand(_ command: VoiceCommand, on screen: VoiceCommandScreen) -> Bool {
+        switch (screen, command) {
+        // Answer is on screen on open and multiple-choice questions alike
+        // (founder 2026-12-11); a silent quiz has none, and on multiple choice
+        // none while the mic is closed (the open question's Answer opens the
+        // typed field then; the options are already tappable).
+        case (.question, .answer):
+            !isSilentMode && (currentQuestion?.isMultipleChoice != true || !isMicClosedForAnswers)
+        // A friend's round end has "Send to a friend" instead of "Next quiz".
+        case (.setEnd, .next): !isFriendsRound
+        // "Try Again" exists only for an error that can be retried.
+        case (.error, .again): activeErrorModel?.retryAction == .retryOperation
+        default: true
+        }
+    }
+
+    /// #257: the button for `command` on a round-end or error screen: lit while
+    /// that screen listens for it, the mint flash when it fired, plain when
+    /// commands are off or the layout has no such button.
+    func endScreenButtonState(for command: VoiceCommand, on screen: VoiceCommandScreen) -> LivingVoiceButtonState {
+        QuestionVoiceControls.buttonState(
+            for: command,
+            heard: commandHeard,
+            isArmed: commandListenerHint != nil && offersCommand(command, on: screen)
+        )
+    }
+
+    /// #257.2: the one line the screen keeps near its buttons now that the
+    /// hint bar is gone (commands off, mic refused, spelling hint).
+    ///
+    /// #263 (founder 2026-12-14): a spoken command that matched nothing is NOT a
+    /// line here any more. It flashed too briefly to read and moved the question
+    /// card; the amber glow (`voiceFeedbackPhase == .unmatched`) still tells it.
+    /// The confirmation sheet keeps its own note (`sheetVoiceNote`).
+    func questionVoiceNote(phase: QuestionListenPhase?) -> QuestionVoiceNote? {
+        QuestionVoiceNote.current(
+            accessory: phase.flatMap { commandsAccessory(for: $0) },
+            feedback: .idle,
+            answerNote: answerBarNote,
+            isRecording: quizState == .recording
+        )
     }
 
     /// #179 D1: the one state model, asked the same way by both question types.

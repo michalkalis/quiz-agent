@@ -11,6 +11,9 @@ These pins encode the rule, not the mechanics: the default must be the
 non-serving `pending_review`, and `approved` must be reachable only when the
 caller says so explicitly (the human-gated promotion path).
 
+#238: since gates-v2 this endpoint cannot approve at all (see the test
+below); only quiz-pack-api's importer or the human review-status call can.
+
 #177 (founder 2026-09-10) lets the *machine gates* produce `approved` — but
 only in the trusted CLI importer, which reads the pipeline's own evidence. This
 endpoint's payload has no `source_url` and no gate flags, and whatever it does
@@ -102,13 +105,19 @@ async def test_import_defaults_to_pending_review(client, store):
     assert store.added[0].review_status == "pending_review"
 
 
-async def test_explicit_approved_is_honoured(client, store):
-    """Promotion after a human verdict still has to work — the founder's
-    rating flow imports already-reviewed rows as `approved`."""
+async def test_requested_approved_is_stored_pending_and_reported(client, store):
+    """#238: the import endpoint has no gates, so a requested `approved` must
+    never become `approved`; it is stored pending_review, the request is kept
+    for the human step, and the response says so (no silent pretend)."""
     response = await _post(client, _payload(review_status="approved"))
 
     assert response.status_code == 200
-    assert store.added[0].review_status == "approved"
+    body = response.json()
+    assert store.added[0].review_status == "pending_review"
+    assert body["approval_downgraded_ids"] == ["q-import-1"]
+    assert "pending_review" in body["message"]
+    extra = store.added[0].generation_metadata.extra
+    assert "approval_request" in extra
 
 
 async def test_non_review_statuses_are_rejected(client, store):

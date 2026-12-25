@@ -31,6 +31,24 @@ nonisolated struct RoomState: Decodable, Sendable, Equatable {
     let away: [Away]?
     /// #240.9: small awards on the final screen; nil from an older server.
     var awards: [Award]? = nil
+    /// #249.4: join reply only: the guest is on the host's network; nil when
+    /// the server cannot tell (or an older server).
+    var sameNetwork: Bool? = nil
+    /// #256.6b: the game caught up with a custom pack still being made and waits
+    /// for its next question (no question, no round). Absent otherwise.
+    var awaitingQuestion: Bool? = nil
+    /// #257.9: a kids game (lobby, question, final): the band, the topic and
+    /// whether the end is a ranking. Absent from an older server: ranked, no topic.
+    var ageBand: String? = nil
+    var topic: Topic? = nil
+    var ranked: Bool? = nil
+
+    var isRanked: Bool { ranked != false }
+
+    struct Topic: Decodable, Sendable, Equatable {
+        let key: String
+        let name: String
+    }
 
     enum Status: String, Decodable, Sendable {
         case lobby, playing, finished
@@ -74,6 +92,7 @@ nonisolated struct RoomState: Decodable, Sendable, Equatable {
         let explanation: String?
         let results: [Result]?
         /// #224.4: the host stays on this reveal; the server leaves it out otherwise.
+        /// #249.4: also while the host pauses the open question (its time stands still).
         let paused: Bool?
         /// #240.9: the judge could not grade this question, so it counts for nobody.
         var cancelled: Bool? = nil
@@ -163,5 +182,9 @@ nonisolated struct RoomState: Decodable, Sendable, Equatable {
         case question, round
         case finishedReason = "finished_reason"
         case ranking, rounds, away, awards
+        case sameNetwork = "same_network"
+        case awaitingQuestion = "awaiting_question"
+        case ageBand = "age_band"
+        case topic, ranked
     }
 }

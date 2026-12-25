@@ -1,0 +1,43 @@
+{
+ "keep": [
+  "47ec2bd3-60d4-46bc-8119-cad34529dc8e",
+  "65283c65-9ce8-42c1-a835-68fd113671b3",
+  "d84392c7-7f96-41ee-8ab8-c69fe4e81deb",
+  "4c1024d8-a240-4471-bbfe-65d33c0cb943",
+  "a50524ff-7a8f-4dbf-a7b7-30249676fd19",
+  "b6b3b9d3-9c19-42a0-a884-f2ffb66f5f7e",
+  "8070f0da-261d-401f-be0c-d4fc28d378cd",
+  "3323639e-7199-4e4f-b4ff-3e4314b4774d",
+  "b066cb9f-55a1-48ea-a162-d1a3a3a06480",
+  "5931372f-23f1-4caa-a1b7-55476425c1e5",
+  "051f7253-fd2d-42f4-b1c4-a3ec0156640a",
+  "ace2fcf9-4034-4875-841f-607458b42a86",
+  "588c26cd-335f-4b69-9766-f772c241b8f1",
+  "3d61e58e-cc8b-4b8d-a2b5-55237bb09652",
+  "727a0aee-7cdf-47f8-ac40-f8dd48605b22",
+  "fa481eec-f5b4-47b2-b88c-bb51de593233",
+  "a440dcce-0da1-467f-8295-da1885673fd8"
+ ],
+ "drop": [
+  {
+   "id": "3acb4082-f442-4cf4-b33c-acb2adf93baa",
+   "why": "dup_live",
+   "note": "LIVE already has 'most decorated artist in Grammy history: Beyoncé'",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "727a0aee-7cdf-47f8-ac40-f8dd48605b22",
+   "field": "explanation",
+   "new": "A giant inflatable globe rose from the field while the crowd held up cards to form pictures. Before that, Jackson had opened by standing completely frozen and silent for almost two minutes.",
+   "why": "Heal the World closing the show is correct. Wikipedia says Jackson stood frozen for almost two minutes, not about a minute and a half. Wikipedia also says the card stunt was done by the audience, so the explanation is reworded."
+  },
+  {
+   "id": "a440dcce-0da1-467f-8295-da1885673fd8",
+   "field": "explanation",
+   "new": "Timberlake pulled part of Jackson's costume on the final line of 'Rock Your Body'. The incident led some networks to adopt broadcast delays of up to five minutes for live events.",
+   "why": "Timberlake is correct. The explanation's claim about Jawed Karim is contested and not supported by his own Wikipedia page, so it is replaced with the broadcast-delay fact that the incident article supports."
+  }
+ ]
+}

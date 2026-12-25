@@ -299,6 +299,13 @@ class CreditLedger(Base):
             unique=True,
             postgresql_where="kind = 'clawback'",
         ),
+        # #256 task 256.5b: one voice answer debits at most one credit.
+        Index(
+            "ix_credit_ledger_voice_answer_key",
+            "voice_answer_key",
+            unique=True,
+            postgresql_where="voice_answer_key IS NOT NULL",
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -313,6 +320,9 @@ class CreditLedger(Base):
     # #101: store environment for RC-origin rows (PRODUCTION|SANDBOX); NULL on
     # pre-#101 rows and on non-RC kinds (e.g. consume) — audit column only.
     environment: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # #256 task 256.5b: the voice answer a ``consume`` row paid for (the
+    # ``voice_allowance.answer_key``); NULL on every other row.
+    voice_answer_key: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )
@@ -842,3 +852,186 @@ class DailyCrewRemoval(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )
+
+
+class QuestionReport(Base):
+    """A player's report of a problem with one question (#255 — question report).
+
+    One row per account and question: a later report from the same account
+    replaces the earlier one, so counts per question are counts of people.
+    ``player_answer`` and ``verdict`` come from the server's own record of the
+    quiz, never from the app. ``build_channel`` (testflight | app_store) keeps
+    tester reports apart from store players.
+    """
+
+    __tablename__ = "question_reports"
+    __table_args__ = (
+        UniqueConstraint(
+            "subject_id", "question_id", name="uq_question_reports_subject_question"
+        ),
+        Index("ix_question_reports_question", "question_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    subject_id: Mapped[str] = mapped_column(Text, nullable=False)
+    question_id: Mapped[str] = mapped_column(Text, nullable=False)
+    session_id: Mapped[str] = mapped_column(Text, nullable=False)
+    language: Mapped[str] = mapped_column(Text, nullable=False)
+    app_version: Mapped[str | None] = mapped_column(Text, nullable=True)
+    build_channel: Mapped[str] = mapped_column(Text, nullable=False)
+    screen: Mapped[str] = mapped_column(Text, nullable=False)
+    game_kind: Mapped[str] = mapped_column(Text, nullable=False)
+    reasons: Mapped[list] = mapped_column(JSONB, nullable=False)
+    text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    player_answer: Mapped[str | None] = mapped_column(Text, nullable=True)
+    verdict: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Sent after the quiz had ended (the app queues reports made offline);
+    # still checked against the ended quiz's stored record.
+    late: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False, server_default="false"
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+
+
+class AnswerAcceptance(Base):
+    """A player took the point for an answer the evaluator did not accept
+    (#255 — question report, step 255.5).
+
+    One row per quiz and question (the unique pair makes a repeated tap a
+    no-op). The point itself counts like a correct answer in the quiz score and
+    the long-term statistics; this row only keeps, for the founder's reports
+    page, that it was accepted by the player and what they had answered.
+    """
+
+    __tablename__ = "answer_acceptances"
+    __table_args__ = (
+        UniqueConstraint(
+            "session_id", "question_id", name="uq_answer_acceptances_session_question"
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    account_id: Mapped[str] = mapped_column(Text, nullable=False)
+    question_id: Mapped[str] = mapped_column(Text, nullable=False)
+    session_id: Mapped[str] = mapped_column(Text, nullable=False)
+    submitted_text: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+
+
+class AskedQuestion(Base):
+    """A question the server served to a player (#256 — server remembers asked
+    questions): the player-side memory of "never repeats", so it survives a
+    reinstall or a new phone and covers guests in a game together.
+
+    One row per player and question; asking it again only refreshes
+    ``asked_at``. The newest rows are the ones that count (the phone's own
+    history keeps its last 5,000), hence the index by subject and time.
+    """
+
+    __tablename__ = "asked_questions"
+    __table_args__ = (
+        Index("ix_asked_questions_subject_asked", "subject_id", "asked_at"),
+    )
+
+    subject_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    question_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    asked_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+
+
+class QuestionPull(Base):
+    """A question pulled from new draws after 3 different accounts reported it
+    (#255 — question report, step 255.4).
+
+    A separate record, not a ``review_status`` change: fixed sets (a daily
+    challenge already drawn, a shared quiz) re-read questions by status and
+    must keep theirs. Only the drawing paths exclude ``pulled`` and ``retired``
+    rows (``exclude_pulled`` in the retriever). ``returned`` = the founder put
+    the question back; it stays as history, and a later pull is a new row.
+    ``reason_counts`` and ``reporter_count`` are the reports as they stood at
+    the pull. At most one ``pulled`` / ``retired`` row per question.
+    """
+
+    __tablename__ = "question_pulls"
+    __table_args__ = (
+        Index(
+            "uq_question_pulls_active",
+            "question_id",
+            unique=True,
+            postgresql_where="status <> 'returned'",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    question_id: Mapped[str] = mapped_column(Text, nullable=False)
+    pulled_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+    reason_counts: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    reporter_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(Text, nullable=False)
+    decided_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+
+class SttShadowPair(Base):
+    """One beta answer recognised twice: by OpenAI (what the game used) and by
+    ElevenLabs Scribe in the background (``app/voice/stt_shadow.py``, founder
+    2026-12-10), to decide on real answers whether Scribe could replace OpenAI.
+
+    TestFlight players only. The two texts are nulled after
+    ``stt_shadow_text_retention_days``; verdicts and timings stay. Deleted with
+    the account, included in the data export. ``scribe_correct`` and
+    ``scribe_judge`` are filled later by the evaluation script.
+    """
+
+    __tablename__ = "stt_shadow_pairs"
+    __table_args__ = (
+        Index("ix_stt_shadow_pairs_created_at", "created_at"),
+        Index("ix_stt_shadow_pairs_user_id", "user_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        PGUUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+    session_id: Mapped[str] = mapped_column(Text, nullable=False)
+    user_id: Mapped[str] = mapped_column(Text, nullable=False)
+    question_id: Mapped[str | None] = mapped_column(Text, nullable=True)
+    language: Mapped[str | None] = mapped_column(Text, nullable=True)
+    app_version: Mapped[str | None] = mapped_column(Text, nullable=True)
+    build_channel: Mapped[str] = mapped_column(Text, nullable=False)
+    audio_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    voice_sample_id: Mapped[uuid.UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), nullable=True
+    )
+    openai_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    openai_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    openai_empty: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    openai_correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    scribe_model: Mapped[str] = mapped_column(Text, nullable=False)
+    scribe_source: Mapped[str] = mapped_column(Text, nullable=False)
+    scribe_status: Mapped[str] = mapped_column(Text, nullable=False)
+    scribe_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    scribe_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    scribe_language: Mapped[str | None] = mapped_column(Text, nullable=True)
+    scribe_empty: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    scribe_correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    scribe_judge: Mapped[str | None] = mapped_column(Text, nullable=True)

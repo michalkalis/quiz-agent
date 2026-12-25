@@ -8,9 +8,12 @@ Scribe left the answer path (it was primary since #184; TTS stays ElevenLabs).
 
 import asyncio
 import logging
+import os
+import time
 from typing import Optional, BinaryIO
 from dataclasses import dataclass
 
+import httpx  # noqa: F401 -- tests patch transcriber.httpx.AsyncClient
 import openai
 
 from quiz_shared.llm import factory as llm_factory
@@ -20,6 +23,7 @@ from quiz_shared.utils.text_normalization import normalize_text
 from ..config import get_settings
 from ..monitoring.provider_alerts import report_openai_refusal
 from ..quiz.errors import InvalidSubmission
+from .scribe import SCRIBE_MODEL_ID, SCRIBE_URL, scribe_transcribe  # noqa: F401
 
 logger = logging.getLogger(__name__)
 
@@ -53,6 +57,23 @@ TRANSIENT_ERRORS = (
     openai.InternalServerError,
 )
 TRANSIENT_RETRY_BACKOFF_S = 0.3
+# A 429 that means "no credit left" is not a hiccup: waiting won't fix it.
+_CREDIT_EXHAUSTED_CODES = ("insufficient_quota", "credit_balance_exhausted")
+
+
+def _is_credit_exhausted(exc: BaseException) -> bool:
+    body = getattr(exc, "body", None)
+    body = body if isinstance(body, dict) else {}
+    body = body.get("error") if isinstance(body.get("error"), dict) else body
+    code = str(getattr(exc, "code", None) or body.get("code") or "")
+    err_type = str(getattr(exc, "type", None) or body.get("type") or "")
+    return code in _CREDIT_EXHAUSTED_CODES or err_type in _CREDIT_EXHAUSTED_CODES
+
+
+# Founder decision 2026-12-07: ElevenLabs Scribe only as a fallback, never the
+# main recogniser: for an empty transcript, and (2026-12-10, after OpenAI ran
+# out of credit and every spoken answer 500'd) when OpenAI fails or refuses
+# after its retry (config: stt_empty_fallback_*, same switch and budget).
 
 # #204.2: a sampled decoding is a different hypothesis of the same audio
 # (gpt-transcribe accepts `temperature`, checked against the API 2026-10-16).
@@ -110,6 +131,12 @@ class TranscriptionResult:
     no_speech_prob: float
     avg_logprob: float
     duration: float
+    # "elevenlabs" when the Scribe fallback produced the text (the beta
+    # shadow comparison then stores it instead of calling Scribe again).
+    provider: str = "openai"
+    # #263 — beta feedback 2026-12-14: what the ElevenLabs fallback did.
+    # "none" = not tried, "recovered" = it produced this text, "empty" = tried, heard nothing.
+    stt_fallback: str = "none"
 
     def is_valid(self, min_chars: int = 2) -> bool:
         """Check if transcription passes quality thresholds.
@@ -211,6 +238,8 @@ class VoiceTranscriber:
         )
         self.model = model or get_settings().stt_model
         self.language = language
+        # Wired in main.py: the shared ElevenLabs daily credit budget (None = no gate).
+        self.scribe_budget = None
 
     async def transcribe(
         self,
@@ -291,7 +320,38 @@ class VoiceTranscriber:
                     keyterms=keyterms,
                 )
         except Exception as e:
-            raise RuntimeError(f"Transcription failed: {str(e)}")
+            # 2026-12-10: OpenAI refused (credit gone) or is down. One Scribe
+            # attempt before the player gets an error; same switch and budget
+            # as the empty-transcript fallback. Any miss raises the OpenAI error.
+            audio_file.seek(0)
+            rescued = await self._scribe_fallback(
+                audio_file,
+                filename,
+                effective_language,
+                TranscriptionResult(
+                    text="",
+                    language=effective_language or "",
+                    no_speech_prob=0.0,
+                    avg_logprob=0.0,
+                    duration=0.0,
+                ),
+                keyterms,
+            )
+            if not rescued.text:
+                raise RuntimeError(f"Transcription failed: {str(e)}")
+            logger.warning(
+                # #193: length only — the player's words stay out of logs.
+                "Transcribed provider=elevenlabs:%s chars=%d after primary failure reason=%s",
+                SCRIBE_MODEL_ID,
+                len(rescued.text),
+                type(e).__name__,
+            )
+            return rescued
+
+        if not result.text:
+            result = await self._scribe_fallback(
+                audio_file, filename, effective_language, result, keyterms
+            )
 
         logger.info(
             # #193: length only — the player's words stay out of logs.
@@ -303,11 +363,78 @@ class VoiceTranscriber:
         )
         return result
 
+    async def _scribe_fallback(
+        self,
+        audio_file: BinaryIO,
+        filename: str,
+        language: Optional[str],
+        empty: TranscriptionResult,
+        keyterms: Optional[list[str]] = None,
+    ) -> TranscriptionResult:
+        """One ElevenLabs Scribe attempt on a clip the primary heard nothing in.
+
+        Never raises: any failure, timeout or empty answer returns ``empty``
+        untouched, so the caller behaves exactly as before. Logs one line with
+        the outcome and latency (never the text, #193). ``keyterms`` (MCQ option
+        words; none for open questions) go to Scribe like the primary path's
+        (#263 — beta feedback 2026-12-14: a quiet correct answer was recovered
+        only with them).
+        """
+        settings = get_settings()
+        api_key = os.environ.get("ELEVENLABS_API_KEY")
+        if not settings.stt_empty_fallback_enabled or not api_key:
+            return empty
+        # Same credit pool as speech; non-blocking last verdict, like TTS.
+        budget = self.scribe_budget
+        if budget is not None and budget.exhausted_now():
+            return empty
+
+        started = time.monotonic()
+        outcome = "failed"
+        text = ""
+        try:
+            audio_file.seek(0)
+            scribed = await scribe_transcribe(
+                audio_file.read(),
+                language,
+                sanitize_keyterms(keyterms) or None,
+                SCRIBE_MODEL_ID,
+                settings.stt_empty_fallback_timeout_s,
+                filename=filename,
+            )
+            if scribed is not None:
+                text = scribed.text
+                outcome = "recovered" if text else "empty"
+        except Exception as e:
+            logger.warning("Scribe fallback error: %s", type(e).__name__)
+        logger.info(
+            "stt_empty_fallback outcome=%s latency_ms=%d chars=%d keyterms=%d",
+            outcome,
+            int((time.monotonic() - started) * 1000),
+            len(text),
+            len(sanitize_keyterms(keyterms)),
+        )
+        if not text:
+            if outcome == "empty":
+                empty.stt_fallback = "empty"
+            return empty
+        return TranscriptionResult(
+            text=text,
+            language=language or empty.language,
+            no_speech_prob=0.0,
+            avg_logprob=0.0,
+            duration=empty.duration,
+            provider="elevenlabs",
+            stt_fallback="recovered",
+        )
+
     async def _transcribe_retrying(self, **kwargs) -> TranscriptionResult:
         """One OpenAI transcription, retried once on a transient failure (#208.1)."""
         try:
             return await self._transcribe_openai(**kwargs)
         except TRANSIENT_ERRORS as e:
+            if _is_credit_exhausted(e):
+                raise  # no point waiting; transcribe() goes to the fallback
             logger.warning(
                 "Transcription transient failure, retrying once: %s", type(e).__name__
             )

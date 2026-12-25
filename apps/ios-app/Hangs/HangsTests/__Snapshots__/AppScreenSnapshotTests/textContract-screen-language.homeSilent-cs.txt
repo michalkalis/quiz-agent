@@ -1,82 +1,38 @@
 # texts
-Kvíz
-Vyber více
+setup-voice
+Hlasem
+Ovládáš klepnutím
+setup-timed
+Na čas
+Bez odpočtu
+Kategorie
 All Categories
-8 otázek
+Kategorie
 All Categories
-Science & Nature
-8 otázek
-Science & Nature
-History
-8 otázek
-History
-Geography
-8 otázek
-Geography
-Movies & Music
-8 otázek
-Movies & Music
-Sports
-8 otázek
-Sports
-Food & Drink
-8 otázek
-Food & Drink
-Pop Culture
-8 otázek
-Pop Culture
-English
-Slovenčina
-Čeština
-Jazyk kvízu
-English
-Jazyk kvízu
-English
+Obtížnost
 Easy
 Medium
 Hard
 Random
 Obtížnost
+Obtížnost
+Easy
+Medium
+Hard
 Random
 Obtížnost
-Random
-5
-8
-10
-15
-Počet otázek
-8
-Počet otázek
-8
-Rychlý kvíz
-Po „Další“ hned další otázka, bez vysvětlení
-
-Bez zvuku
-Otázky čteš, odpovědi píšeš
-
+Všechna nastavení kvízu
+Profil
 trubbo
 Nastavení
 Start
 # identifiers
-home.categories.chooseSeveral
-home.categoryDeck
-home.categoryDeck.previous
-home.categoryDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
-home.questionCount
-home.questionCount.5
-home.questionCount.8
-home.questionCount.10
-home.questionCount.15
-home.quickGame
-home.silentMode
+home.tile.voice
+home.tile.timed
+home-categories-menu
+home.difficulty
+home.difficulty
+home.allSettings
+home.profile
 home.settings
 home.startQuiz

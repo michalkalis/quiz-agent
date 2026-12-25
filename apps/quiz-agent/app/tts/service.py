@@ -12,6 +12,8 @@ import random
 from dataclasses import dataclass
 from typing import Optional
 
+import sentry_sdk
+
 from ..config import get_settings
 from .cache import TTSCache
 from .remote_cache import R2AudioStore
@@ -35,6 +37,24 @@ TARGET_PEAK_DBFS = -0.5
 # but increases perceived loudness significantly for speech.
 # +3dB on top of normalization ≈ 2x louder than old +6dB flat boost
 POST_NORMALIZE_BOOST_DB = 3.0
+
+
+# One loud report per process: a broken audio stack fails every clip, and a
+# warning per clip went unseen for 10 days (#263 — beta feedback 2026-12-14).
+_boost_failure_reported = False
+
+
+def _report_boost_failure(error: Exception) -> None:
+    global _boost_failure_reported
+    if _boost_failure_reported:
+        return
+    _boost_failure_reported = True
+    message = (
+        "TTS volume boost is broken, speech is served UNBOOSTED (quiet) until "
+        f"fixed: {type(error).__name__}: {error}"
+    )
+    logger.error(message)
+    sentry_sdk.capture_message(message, level="error")
 
 
 def boost_volume(
@@ -76,7 +96,8 @@ def boost_volume(
         return buffer.getvalue()
 
     except Exception as e:
-        logger.warning(f"Volume boost failed (returning original): {e}")
+        # Speech must still play, so serve the original, but never silently.
+        _report_boost_failure(e)
         return audio_data
 
 

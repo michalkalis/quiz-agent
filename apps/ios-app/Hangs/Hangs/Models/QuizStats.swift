@@ -38,6 +38,16 @@ struct QuizStats: Codable, Equatable, Sendable {
         }
     }
 
+    /// #255.5: the last recorded answer was wrong, then the player took the
+    /// point for it. Leaves the stats as if it had been recorded correct: the
+    /// streak continues from what it was before that answer.
+    /// - Parameter streakBefore: `currentStreak` just before the wrong answer was recorded
+    mutating func correctLastAnswerToCorrect(streakBefore: Int) {
+        totalCorrect += 1
+        currentStreak = streakBefore + 1
+        bestStreak = max(bestStreak, currentStreak)
+    }
+
     /// Record a completed quiz
     mutating func recordQuizCompleted() {
         totalQuizzes += 1

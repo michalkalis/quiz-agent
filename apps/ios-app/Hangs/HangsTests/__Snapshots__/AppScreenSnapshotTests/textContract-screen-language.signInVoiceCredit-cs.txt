@@ -1,0 +1,13 @@
+# texts
++100
+hlasových odpovědí
+Ulož si hlasové odpovědi
+Hlasové odpovědi z balíčku jsou zatím jen v tomto telefonu. Po přihlášení přes Apple ti zůstanou i na novém telefonu nebo po přeinstalování.
+Možná později
+# identifiers
+signInPrompt.root
+signInPrompt.hero
+signInPrompt.title
+signInPrompt.subtitle
+signInPrompt.appleButton
+signInPrompt.later

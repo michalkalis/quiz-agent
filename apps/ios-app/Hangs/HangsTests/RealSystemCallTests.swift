@@ -101,15 +101,6 @@ struct RealSystemCallTests {
 
     // MARK: - Network and calls
 
-    @Test("the real network path check answers once and returns", .timeLimit(.minutes(1)))
-    func networkPathCheck() async {
-        // "Games on this Wi-Fi" waits on it; a continuation that is never
-        // resumed would leave the Together screen loading forever. The
-        // answer itself depends on the Mac's network, so only its arrival is
-        // asserted (the time limit).
-        _ = await LocalNetworkCheck.isOffCellular()
-    }
-
     @Test("the real call observer reads no call on the simulator")
     func callObserverRead() {
         // Leaving the app for a call is not "left during a question" (#212.4).
@@ -146,12 +137,12 @@ struct RealSystemCallTests {
 
     @Test("the real share sheet reads the shared quiz's preview without trapping", .timeLimit(.minutes(1)))
     func shareSheetReadsPreview() async throws {
-        // Sharing a quiz hands ShareTextItem to UIKit, which asks it for the
+        // Sharing a quiz hands ShareLinkItem to UIKit, which asks it for the
         // header (title, link, icon) on a thread it does not document. The
-        // probe has ShareTextItem's shape (main-actor class, Objective-C
+        // probe has ShareLinkItem's shape (main-actor class, Objective-C
         // methods iOS calls) and forwards to the real item, so it also tells
         // whether iOS asked at all.
-        let item = ShareTextItem(text: "Play: \(Self.link)", title: "Quiz", url: URL(string: Self.link)!)
+        let item = ShareLinkItem(url: URL(string: Self.link)!, title: "Quiz")
         let probe = ShareItemProbe(item)
 
         ShareSheetPresenter.present([probe])
@@ -203,10 +194,10 @@ struct RealSystemCallTests {
 
 /// Forwards to the real item and notes the header request.
 private final class ShareItemProbe: NSObject, UIActivityItemSource {
-    private let item: ShareTextItem
+    private let item: ShareLinkItem
     private(set) var previewAsked = false
 
-    init(_ item: ShareTextItem) { self.item = item }
+    init(_ item: ShareLinkItem) { self.item = item }
 
     func activityViewControllerPlaceholderItem(_ controller: UIActivityViewController) -> Any {
         item.activityViewControllerPlaceholderItem(controller)

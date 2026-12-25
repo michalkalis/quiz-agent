@@ -54,7 +54,7 @@ jobs:
         run: |
           curl -fsS --retry 3 --retry-all-errors --retry-delay 15 --max-time 60 \
             -X POST -H "X-Admin-Key: ${ADMIN_KEY}" \
-            "https://quiz-agent-api.fly.dev/api/v1/admin/voice-experiment/evaluate?dry_run=${DRY_RUN}" \
+            "https://api.trubbo.app/api/v1/admin/voice-experiment/evaluate?dry_run=${DRY_RUN}" \
             -o result.json
 
       - name: Write the summary

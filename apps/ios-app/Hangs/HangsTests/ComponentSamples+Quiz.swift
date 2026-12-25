@@ -2,7 +2,7 @@
 //  ComponentSamples+Quiz.swift
 //  HangsTests
 //
-//  #188 track C: quiz chrome, voice bars, verdicts and Home cards — see
+//  #188 track C: quiz chrome, voice bars and Home cards — see
 //  ComponentSnapshotTests.
 //
 
@@ -11,11 +11,10 @@ import Foundation
 import SwiftUI
 
 nonisolated extension ComponentSample {
-    static var quiz: [ComponentSample] { chrome + voice + verdicts + home }
+    static var quiz: [ComponentSample] { chrome + voice + home }
 
     private static var chrome: [ComponentSample] {
         [
-            ComponentSample("brandRow.default") { HangsBrandRow() },
             // #198: the logo-less row of the screens past Home.
             ComponentSample("topBar.close") {
                 HangsTopBar { HangsNavChip(icon: "xmark", label: "Close") {} }
@@ -28,7 +27,6 @@ nonisolated extension ComponentSample {
                 HangsQuizProgressHeader(category: "Geography", current: 3, total: 10, isRecording: true)
             },
             ComponentSample("progressBar.default") { HangsProgressBar(progress: 0.3) },
-            ComponentSample("pageIndicator.default") { HangsPageIndicator(pageCount: 4, currentPage: 1) },
             ComponentSample("questionPrompt.default") { HangsQuestionPrompt(text: "What is the capital of France?") },
             ComponentSample("questionPrompt.longText") {
                 HangsQuestionPrompt(text: "Ktorý európsky štát má najdlhšie pobrežie, ak nerátame zámorské územia a ostrovy?")
@@ -93,10 +91,6 @@ nonisolated extension ComponentSample {
             ComponentSample("listenBar.commandHearing") {
                 ListenBar(mode: .command, feedback: .hearing, commandWords: ["skip", "repeat", "pause"])
             },
-            ComponentSample("listenBar.commandRecognizing") {
-                ListenBar(mode: .command, feedback: .recognizing, recognizingWord: "„preskoč“…",
-                          commandWords: ["skip", "repeat", "pause"])
-            },
             ComponentSample("listenBar.answerOpen") { ListenBar(mode: .answer(.open)) },
             ComponentSample("listenBar.slimSlovak") {
                 ListenBar(mode: .command, size: .slim, shortCaption: true, language: .slovak)
@@ -111,14 +105,6 @@ nonisolated extension ComponentSample {
             ComponentSample("questionListenBar.thinkingHearing") {
                 QuestionListenBar(phase: .thinking(remaining: 21, total: 30), feedback: .hearing, language: .slovak)
             },
-            ComponentSample("questionListenBar.thinkingProcessing") {
-                QuestionListenBar(phase: .thinking(remaining: 20, total: 30), feedback: .recognizing, language: .slovak)
-            },
-            ComponentSample("questionListenBar.readingRecognizing") {
-                QuestionListenBar(phase: .readingQuestion, feedback: .recognizing,
-                                  recognizingWord: VoiceCommandLexicon.recognizingCaption(.next, language: .slovak),
-                                  language: .slovak)
-            },
             // "What the app hears" (founder 2026-11-22): the guess on the
             // strip's small line with its fill, on a bar, and as the quiet
             // line where no bar shows.
@@ -129,15 +115,6 @@ nonisolated extension ComponentSample {
             ComponentSample("listenBar.commandHeard") {
                 ListenBar(mode: .command, feedback: .hearing, heard: CommandHeard(command: .again, certainty: 0.6),
                           commandHint: #"Say "again" or a new answer"#)
-            },
-            ComponentSample("commandHeardLine.partial") {
-                CommandHeardLine(heard: CommandHeard(command: .repeatQuestion, certainty: 0.6))
-            },
-            ComponentSample("commandHeardLine.fired") {
-                CommandHeardLine(heard: .fired(.next), language: .slovak)
-            },
-            ComponentSample("listenBar.commandProcessing") {
-                ListenBar(mode: .command, feedback: .recognizing, commandWords: ["skip", "repeat", "pause"])
             },
             ComponentSample("questionListenBar.listeningMCQ") { QuestionListenBar(phase: .listening(.mcq)) },
             ComponentSample("questionListenBar.listeningCountdown") {
@@ -161,9 +138,6 @@ nonisolated extension ComponentSample {
                 QuestionListenBar(phase: .thinking(remaining: 27, total: 30), language: .slovak, onDismiss: {},
                                   commandsAccessory: .turnOn, onTurnOnCommands: {})
             },
-            ComponentSample("questionListenBar.readingPreparing") {
-                QuestionListenBar(phase: .readingQuestion, language: .slovak, onDismiss: {}, commandsAccessory: .preparing)
-            },
             ComponentSample("questionListenBar.readingOpenSettings") {
                 QuestionListenBar(phase: .readingQuestion, language: .slovak, onDismiss: {},
                                   commandsAccessory: .openSettings, onOpenSettings: {})
@@ -175,22 +149,10 @@ nonisolated extension ComponentSample {
                 QuestionListenBar(phase: .thinking(remaining: 12, total: 30), size: .slim, language: .slovak,
                                   onDismiss: {}, commandsAccessory: .turnOn, onTurnOnCommands: {})
             },
-            ComponentSample("questionListenBar.evaluating") { QuestionListenBar(phase: .evaluating) },
-            ComponentSample("questionListenBar.skipping") { QuestionListenBar(phase: .skipping) },
             ComponentSample("spellingHint.default") { AnswerSpellingHint() },
         ]
     }
 
-    private static var verdicts: [ComponentSample] {
-        [
-            ComponentSample("resultBanner.correct") { HangsResultBanner(kind: .correct) },
-            ComponentSample("resultBanner.incorrect") { HangsResultBanner(kind: .incorrect) },
-            ComponentSample("inlineBadge.correct") { HangsInlineBadge(kind: .correct) },
-            ComponentSample("inlineBadge.incorrect") { HangsInlineBadge(kind: .incorrect) },
-        ]
-    }
-
-    /// Reset 12½ days out, like the hero Home screen, so the countdown copy is stable.
     private static var home: [ComponentSample] {
         [
             ComponentSample("planCard.free") { HomePlanCard(usage: usage(status: "none")) },
@@ -203,7 +165,21 @@ nonisolated extension ComponentSample {
             ComponentSample("planCard.freeVoice") { HomePlanCard(usage: usage(status: "none", voiceRemaining: 12)) },
             ComponentSample("planCard.freeVoiceSpent") { HomePlanCard(usage: usage(status: "none", voiceRemaining: 0)) },
             ComponentSample("voiceLimitNotice.default") { VoiceLimitNotice(onPlus: {}) },
+            ComponentSample("voiceLimitNotice.voiceOnly") { VoiceLimitNotice(voiceOnly: true, onPlus: {}) },
+            // #256 voice-only limit: voice answers instead of questions.
+            ComponentSample("planCard.voiceOnlyFree") { HomePlanCard(usage: voiceOnly(usage(status: "none"), remaining: 87, limit: 100)) },
+            ComponentSample("planCard.voiceOnlyPlus") { HomePlanCard(usage: voiceOnly(usage(status: "active", premium: true), remaining: 870, limit: 1000)) },
+            ComponentSample("planCard.voiceOnlySpent") { HomePlanCard(usage: voiceOnly(usage(status: "none"), remaining: 0, limit: 100)) },
         ]
+    }
+
+    private static func voiceOnly(_ base: UsageInfo, remaining: Int, limit: Int) -> UsageInfo {
+        var usage = base
+        usage.voiceOnly = true
+        usage.monthlyVoiceLimit = limit
+        usage.monthlyVoiceUsed = limit - remaining
+        usage.monthlyVoiceRemaining = remaining
+        return usage
     }
 
     private static func usage(status: String, premium: Bool = false, credits: Int = 0, voiceRemaining: Int? = nil) -> UsageInfo {

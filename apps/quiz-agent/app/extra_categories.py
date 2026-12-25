@@ -41,15 +41,25 @@ class ExtraCategory:
 CATALOG: tuple[ExtraCategory, ...] = (
     ExtraCategory(
         "extra-harry-potter",
-        {"sk": "Harry Potter", "cs": "Harry Potter", "en": "Harry Potter"},
+        {
+            "sk": "Harry Potter",
+            "cs": "Harry Potter",
+            "en": "Harry Potter",
+            "uk": "Гаррі Поттер",
+        },
         starts=date(2026, 11, 22),
-        until=date(2026, 12, 22),
+        until=date(2027, 1, 31),
     ),
     ExtraCategory(
         "extra-superheroes",
-        {"sk": "Superhrdinovia", "cs": "Superhrdinové", "en": "Superheroes"},
+        {
+            "sk": "Superhrdinovia",
+            "cs": "Superhrdinové",
+            "en": "Superheroes",
+            "uk": "Супергерої",
+        },
         starts=date(2026, 11, 22),
-        until=date(2026, 12, 22),
+        until=date(2027, 1, 31),
     ),
     ExtraCategory(
         "extra-techno",
@@ -57,10 +67,11 @@ CATALOG: tuple[ExtraCategory, ...] = (
             "sk": "Techno a klubová scéna",
             "cs": "Techno a klubová scéna",
             "en": "Techno & Club Culture",
+            "uk": "Техно та клубна сцена",
         },
-        # Joins at the first monthly swap (founder: three at a time).
+        # Joins at the first swap (founder 2026-12-02: more categories at a time is fine).
         starts=date(2026, 12, 23),
-        until=date(2027, 1, 22),
+        until=date(2027, 1, 31),
     ),
     ExtraCategory(
         "extra-animation",
@@ -71,6 +82,87 @@ CATALOG: tuple[ExtraCategory, ...] = (
         },
         starts=date(2026, 11, 22),
         until=date(2026, 12, 22),
+    ),
+    # Second wave (founder 2026-12-02, picked from trend data: films in cinemas
+    # in December 2026, the GTA VI launch). Shown as soon as the content is live.
+    ExtraCategory(
+        "extra-video-games",
+        {"sk": "Videohry", "cs": "Videohry", "en": "Video Games", "uk": "Відеоігри"},
+        starts=date(2026, 12, 3),
+        until=date(2027, 1, 31),
+    ),
+    ExtraCategory(
+        "extra-hunger-games",
+        {
+            "sk": "Hunger Games",
+            "cs": "Hunger Games",
+            "en": "Hunger Games",
+            "uk": "Голодні ігри",
+        },
+        starts=date(2026, 12, 3),
+        until=date(2027, 1, 31),
+    ),
+    ExtraCategory(
+        "extra-dune",
+        {"sk": "Duna", "cs": "Duna", "en": "Dune", "uk": "Дюна"},
+        starts=date(2026, 12, 3),
+        until=date(2027, 1, 31),
+    ),
+    # Christmas special, sk and cs only (no English name hides it there).
+    ExtraCategory(
+        "extra-fairy-tales",
+        {"sk": "Filmové rozprávky", "cs": "Filmové pohádky"},
+        starts=date(2026, 12, 3),
+        until=date(2027, 1, 6),
+    ),
+    # Christmas and Advent customs and traditions (founder 2026-12-04), through Epiphany.
+    ExtraCategory(
+        "extra-christmas",
+        {
+            "sk": "Vianočné zvyky",
+            "cs": "Vánoční zvyky",
+            "en": "Christmas Traditions",
+            "uk": "Різдвяні звичаї",
+        },
+        starts=date(2026, 12, 4),
+        until=date(2027, 1, 6),
+    ),
+    # Third wave (founder 2026-12-17, picked from trend data: Google Year in Search
+    # 2026, cinema and streaming charts; docs/research/question-theme-trends-2026-12-17.md).
+    # Each shows in a language once it holds MIN_QUESTIONS playable questions there.
+    ExtraCategory(
+        "extra-winter-sports",
+        {
+            "sk": "Zimné športy",
+            "cs": "Zimní sporty",
+            "en": "Winter Sports",
+            "uk": "Зимові види спорту",
+        },
+        starts=date(2026, 12, 17),
+        until=date(2027, 2, 28),
+    ),
+    ExtraCategory(
+        "extra-myths",
+        {
+            "sk": "Grécke mýty",
+            "cs": "Řecké mýty",
+            "en": "Greek Myths",
+            "uk": "Грецькі міфи",
+        },
+        starts=date(2026, 12, 17),
+        until=date(2027, 2, 28),
+    ),
+    ExtraCategory(
+        "extra-pokemon",
+        {"sk": "Pokémon", "cs": "Pokémon", "en": "Pokémon", "uk": "Покемони"},
+        starts=date(2026, 12, 17),
+        until=date(2027, 2, 28),
+    ),
+    ExtraCategory(
+        "extra-football",
+        {"sk": "Futbal", "cs": "Fotbal", "en": "Football", "uk": "Футбол"},
+        starts=date(2026, 12, 17),
+        until=date(2027, 2, 28),
     ),
 )
 KEYS = tuple(c.key for c in CATALOG)

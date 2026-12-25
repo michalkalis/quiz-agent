@@ -38,11 +38,20 @@ struct SharedQuizResultsSheet: View {
                 } else if share.rows.isEmpty, share.hasLoaded {
                     // A pack sent from Home has no sender score, so until a
                     // friend finishes it the server lists nobody.
-                    Text("No one has finished this quiz yet.")
-                        .font(.hangsBody)
-                        .foregroundStyle(Theme.Hangs.Colors.muted)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .accessibilityIdentifier("sharedQuiz.results.empty")
+                    VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
+                        // #254.15: the link flew off, the podium is still empty
+                        // (docs/design/illustrations/app-states/); decorative.
+                        Image(decorative: "state-results-waiting")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: Metrics.drawingWidth, height: Metrics.drawingHeight)
+                            .accessibilityHidden(true)
+                        Text("No one has finished this quiz yet.")
+                            .font(.hangsBody)
+                            .foregroundStyle(Theme.Hangs.Colors.muted)
+                            .accessibilityIdentifier("sharedQuiz.results.empty")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 } else if share.rows.isEmpty {
                     ProgressView()
                         .frame(maxWidth: .infinity)
@@ -57,5 +66,11 @@ struct SharedQuizResultsSheet: View {
         .presentationDetents([.medium, .large])
         .background(Theme.Hangs.Colors.bgSheet)
         .task { await share.loadResults().value }
+    }
+
+    private enum Metrics {
+        /// The drawing at 4/3 of its 96x72 canvas.
+        static let drawingWidth: CGFloat = 128
+        static let drawingHeight: CGFloat = 96
     }
 }

@@ -137,16 +137,28 @@ extension QuizViewModel {
     /// sheet are left as they are. A pause the player chose stays theirs.
     /// TF build 90 (founder): the "End Quiz?" alert holds the question the
     /// same way; its countdown ran on behind the dialog.
+    /// #243.13 (founder TF 2026-11-22): the result's ✕ does the same — its
+    /// auto-advance ran on behind "End Quiz?" and could leave the screen.
     func holdQuestionForModal() {
-        guard !isPaused, quizState == .askingQuestion else { return }
-        enterPause()
+        guard !isPaused else { return }
+        if quizState == .askingQuestion {
+            enterPause()
+        } else if quizState.isShowingResult {
+            holdResultAutoAdvance()
+        } else {
+            return
+        }
         isHeldByModal = isPaused
     }
 
     func releaseQuestionAfterModal() {
         guard isHeldByModal else { return }
         isHeldByModal = false
-        exitPause()
+        if quizState.isShowingResult {
+            resumeAutoAdvance()
+        } else {
+            exitPause()
+        }
     }
 
     /// Founder F3 + C2 (TF build 90): the think window ran out while the
@@ -154,9 +166,21 @@ extension QuizViewModel {
     /// holds the countdown where it stands and the mic stays shut until the
     /// question is over: send grades the typed answer, Skip moves on as
     /// usual, and the next question arms its own window (`transition`).
+    /// #253.1: in the quick game the clock keeps running while the player
+    /// types, and its end sends what is typed instead of opening the mic.
     func beginTypingAnswer() {
         guard quizState == .askingQuestion else { return }
-        quizTimersController.holdThinkingTimeForTyping()
+        if isQuickGame {
+            quizTimersController.typeAgainstDeadline()
+        } else {
+            quizTimersController.holdThinkingTimeForTyping()
+        }
+    }
+
+    /// #253.1 (founder 2026-11-29): the quick game has no pause. A pause
+    /// from elsewhere (a modal's hold, CarPlay) still keeps its way back.
+    var offersPause: Bool {
+        !isQuickGame || isPaused
     }
 
     /// The toolbar's single pause/resume control (and the spoken "pauza").
@@ -167,7 +191,7 @@ extension QuizViewModel {
         isHeldByModal = false
         if isPaused {
             exitPause()
-        } else {
+        } else if offersPause {
             enterPause()
         }
     }

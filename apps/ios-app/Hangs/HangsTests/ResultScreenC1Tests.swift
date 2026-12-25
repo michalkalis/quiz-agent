@@ -63,11 +63,14 @@ struct ResultScreenC1Tests {
         let view = ResultView(viewModel: makeViewModel(accepted("solo", correct: "Soľ")))
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
+            // #250 variant A: what was heard is the headline; the question's
+            // own answer sits under it as "exactly: …", never replaced by it.
             let answer = try tree.find(viewWithAccessibilityIdentifier: "result.answer")
-            #expect(try answer.text().string() == "Soľ")
-            #expect(throws: Never.self) { try tree.find(text: "the answer") }
-            #expect(throws: (any Error).self, "\"your answer\" labelled the transcript") { try tree.find(text: "your answer") }
-            #expect(throws: Never.self, "what was heard stays visible, quietly") {
+            #expect(try answer.text().string() == "exactly: Soľ")
+            #expect(throws: (any Error).self, "#250: a right answer needs no \"Correct answer\" label") {
+                try tree.find(text: "Correct answer")
+            }
+            #expect(throws: Never.self, "what the player said stays visible, quietly") {
                 try tree.find(viewWithAccessibilityIdentifier: "result.heard")
             }
             #expect(throws: (any Error).self, "an accepted answer is never struck through") {

@@ -14,7 +14,7 @@
 //  Critical spots kept: the hero is one line with no sentence under it, the
 //  breakdown counts the whole round, the list groups each answer under its
 //  question and a row expands to the full question + source. The voice
-//  commands that work here ("znova", "domov") are named in the listen bar.
+//  commands that work here ("ďalší", "domov") are named in the listen bar.
 //
 
 import SwiftUI
@@ -33,13 +33,10 @@ struct RoundCompleteView: View {
     }
 
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.scenePhase) private var scenePhase
     @ObservedObject var viewModel: QuizViewModel
     /// #232: this round's link and comparison (sender or friend).
     @StateObject private var share: SharedQuizShareModel
-    @State private var expandedEntryId: Int?
-    @State private var sourceSheet: RecapSource?
     let route: Route
     let summary: QuizCompleteSummary
     /// Free questions left when the upsell applies (score route only).
@@ -61,16 +58,20 @@ struct RoundCompleteView: View {
     private enum Metrics {
         /// Canvas B4a: the score figure (64 display).
         static let figure: CGFloat = 64
-        /// R-Complete: Home beside the main action.
-        static let homeWidth: CGFloat = 124
     }
 
     var body: some View {
         VStack(spacing: 0) {
             // #198: the logo stays on Home and Onboarding only.
             HangsTopBar {
-                HangsNavChip(icon: "xmark", label: "Close") { viewModel.resetToHome() }
-                    .accessibilityIdentifier("\(route.idPrefix).close")
+                HStack {
+                    HangsNavChip(icon: "xmark", label: "Close") { viewModel.resetToHome() }
+                        .accessibilityIdentifier("\(route.idPrefix).close")
+                    Spacer()
+                    if offersShareIcon {
+                        shareIcon
+                    }
+                }
             }
 
             ScrollView {
@@ -88,12 +89,14 @@ struct RoundCompleteView: View {
                             .accessibilityIdentifier("\(route.idPrefix).cards")
                     }
 
-                    // #232 (1A): send the round to a friend; then (4A) how
-                    // everyone who played it did.
-                    if viewModel.shareableRoundSessionId != nil {
-                        SharedQuizSendCard(isCreating: share.isCreating, failureMessage: share.failureMessage, action: sendToFriend)
-                            .padding(.top, Theme.Hangs.Spacing.xxs)
-                            .accessibilityIdentifier("\(route.idPrefix).sendToFriend")
+                    // #232 (1A): sending the round on is the trailing top-bar
+                    // icon (#248.3); then (4A) how everyone who played it did.
+                    if let failure = share.failureMessage {
+                        Text(verbatim: failure)
+                            .font(.hangsBody)
+                            .foregroundStyle(Theme.Hangs.Colors.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("\(route.idPrefix).shareFailed")
                     }
                     if showsSharing, !share.rows.isEmpty {
                         SharedQuizRankingCard(rows: share.rows)
@@ -107,7 +110,7 @@ struct RoundCompleteView: View {
                     if !viewModel.recapEntries.isEmpty {
                         listHeader
                             .padding(.top, Theme.Hangs.Spacing.xs)
-                        answerList
+                        RecapAnswerList(viewModel: viewModel)
                     }
                 }
                 .padding(.horizontal, Theme.Hangs.Spacing.md)
@@ -123,32 +126,37 @@ struct RoundCompleteView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active, showsSharing { share.loadResults() }
         }
-        .sheet(item: $sourceSheet) { source in
-            SourceWebView(
-                url: source.id,
-                isPresented: Binding(
-                    get: { sourceSheet != nil },
-                    set: { if !$0 { sourceSheet = nil } }
-                )
-            )
-        }
     }
 
     // MARK: - Shared quiz (#232)
 
     /// The round came from a friend's link (switch on).
-    private var isFriendsRound: Bool {
-        viewModel.activeShare != nil && viewModel.sharedQuizEnabled()
-    }
+    private var isFriendsRound: Bool { viewModel.isFriendsRound }
 
     /// The comparison has a link to read: the friend's, or the sender's once sent.
     private var showsSharing: Bool {
         viewModel.sharedQuizEnabled() && (isFriendsRound || viewModel.shareableRoundSessionId != nil)
     }
 
+    /// #248.3: Share lives in the top bar, where Apple puts it. A friend's
+    /// round has "Send to a friend" as its main button instead.
+    private var offersShareIcon: Bool {
+        viewModel.shareableRoundSessionId != nil && !isFriendsRound
+    }
+
+    private var shareIcon: some View {
+        Button(action: sendToFriend) {
+            HangsNavChipLabel(icon: "square.and.arrow.up", isLoading: share.isCreating)
+        }
+        .buttonStyle(.plain)
+        .disabled(share.isCreating)
+        .accessibilityLabel(Text("Send to a friend"))
+        .accessibilityIdentifier("\(route.idPrefix).sendToFriend")
+    }
+
     private func sendToFriend() {
         let score = summary.displayScore
-        share.send { SharedQuizMessage.round(questionCount: $0.questionCount, score: score, url: $0.url) }
+        share.send { SharedQuizMessage.round(questionCount: $0.questionCount, score: score) }
     }
 
     /// The share sheet's title: the pack's name, else the round's one category.
@@ -218,7 +226,7 @@ struct RoundCompleteView: View {
             .accessibilityLabel(String(localized: "Final score: \(summary.displayScore) out of \(summary.totalQuestions)", bundle: .interface, locale: .interface, comment: "Accessibility label for the final-score card"))
             .accessibilityIdentifier(route == .score ? "completion.score" : "recap.hero")
 
-            Text("Correct \(correctCount) · Missed \(incorrectCount) · Skipped \(skippedCount)")
+            Text("Correct \(correctCount) · Wrong \(incorrectCount) · Skipped \(skippedCount)")
                 .font(.hangsBody)
                 .foregroundStyle(Theme.Hangs.Colors.muted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -325,75 +333,13 @@ struct RoundCompleteView: View {
         viewModel.isNarratingRecap ? "Stop summary" : "Play summary"
     }
 
-    private var answerList: some View {
-        VStack(spacing: 0) {
-            ForEach(Array(viewModel.recapEntries.enumerated()), id: \.element.id) { index, entry in
-                if index > 0 {
-                    Rectangle()
-                        .fill(Theme.Hangs.Colors.hairline)
-                        .frame(height: 1)
-                        .padding(.leading, SetRecapRow.groupDividerInset)
-                }
-                SetRecapRow(
-                    entry: entry,
-                    isExpanded: expandedEntryId == entry.id,
-                    hearItDisabled: viewModel.isAudioMuted,
-                    hearItFailed: viewModel.readAloudFailure == .recapEntry(entry.id),
-                    onToggle: { toggle(entry.id) },
-                    onHearIt: { viewModel.playRecapEntryExplanation(entry) },
-                    onOpenSource: { sourceSheet = RecapSource(id: $0) }
-                )
-            }
-        }
-        .background(
-            RoundedRectangle(cornerRadius: Theme.Hangs.Radius.card, style: .continuous)
-                .fill(Theme.Hangs.Colors.bgCard)
-        )
-        .clipShape(RoundedRectangle(cornerRadius: Theme.Hangs.Radius.card, style: .continuous))
-        .hangsShadow(Theme.Hangs.Shadow.card)
-    }
-
-    private func toggle(_ id: Int) {
-        withAnimation(.easeInOut(duration: 0.2)) {
-            expandedEntryId = expandedEntryId == id ? nil : id
-        }
-    }
-
     // MARK: - Footer
 
     private var footer: some View {
-        VStack(spacing: Theme.Hangs.Spacing.sm) {
-            // Founder round 4: the commands are shown wherever they work —
-            // here "znova" plays again and "domov" goes Home.
-            if viewModel.commandListenerHint != nil {
-                ListenBar(
-                    mode: .command,
-                    feedback: viewModel.voiceFeedbackPhase,
-                    recognizingWord: viewModel.recognizingWord,
-                    heard: viewModel.commandHeard,
-                    commandHint: viewModel.voiceHintWords,
-                    language: viewModel.commandLanguage
-                )
-                .transition(.opacity)
-            }
-
-            // From the size where button titles wrap, the two stack: a 124pt Home
-            // beside Play Again would break "Home" mid-word.
-            let stacked = VStack(spacing: Theme.Hangs.Spacing.xs) {
-                mainButton
-                homeButton
-            }
-            if HangsButtonTitle.wraps(at: dynamicTypeSize) {
-                stacked
-            } else {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: Theme.Hangs.Spacing.sm) {
-                        mainButton
-                        homeButton.frame(width: Metrics.homeWidth)
-                    }
-                    stacked
-                }
-            }
+        // #257: "Next quiz" and "Home" are the two words the round end
+        // listens for, so they are the living buttons, side by side.
+        RoundEndButtonRow(viewModel: viewModel, homeIdentifier: "\(route.idPrefix).home") {
+            mainButton
         }
         .padding(.horizontal, Theme.Hangs.Spacing.md)
         .padding(.bottom, Theme.Hangs.Spacing.md)
@@ -402,24 +348,11 @@ struct RoundCompleteView: View {
     /// #232 (4A): a friend's round is not played again; it is sent on.
     @ViewBuilder private var mainButton: some View {
         if isFriendsRound {
-            HangsPrimaryButton(title: "Send to a friend", icon: "square.and.arrow.up", isLoading: share.isCreating, action: sendToFriend)
+            HangsPrimaryButton(title: "Send to a friend", icon: "square.and.arrow.up", isLoading: share.isCreating, singleLineTitle: true, action: sendToFriend)
                 .accessibilityIdentifier("\(route.idPrefix).sendToFriend")
         } else {
-            playAgainButton
+            RoundEndNextButton(viewModel: viewModel) { viewModel.playAgain() }
+                .accessibilityIdentifier("\(route.idPrefix).playAgain")
         }
-    }
-
-    private var playAgainButton: some View {
-        HangsPrimaryButton(title: "Play Again", icon: "arrow.counterclockwise") {
-            viewModel.playAgain()
-        }
-        .accessibilityIdentifier("\(route.idPrefix).playAgain")
-    }
-
-    private var homeButton: some View {
-        HangsSecondaryButton(title: "Home", icon: "house.fill") {
-            viewModel.resetToHome()
-        }
-        .accessibilityIdentifier("\(route.idPrefix).home")
     }
 }

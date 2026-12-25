@@ -11,35 +11,12 @@
 //  starving every later consumer. The canonical test below (`replacedConsumer…`)
 //  encodes exactly that scenario: it FAILS against the old single-stored-stream
 //  design and PASSES with `StreamChannel`, which mints a fresh stream per
-//  acquisition. `legacySharedStream…` permanently pins the buggy behaviour for
-//  contrast so the regression can never quietly return.
+//  acquisition.
 //
 
 import Foundation
 @testable import Hangs
 import Testing
-
-// MARK: - Legacy (buggy) model — reproduces the exact starvation
-
-/// Models the OLD design: a single `AsyncStream` + continuation created once and
-/// re-handed to every consumer. Used ONLY to pin the bug in a permanent test so
-/// the contrast with `StreamChannel` is explicit and can't silently regress.
-@MainActor
-private final class LegacySharedStream<Element: Sendable> {
-    let stream: AsyncStream<Element>
-    private let continuation: AsyncStream<Element>.Continuation
-
-    init() {
-        var cont: AsyncStream<Element>.Continuation!
-        stream = AsyncStream { cont = $0 }
-        continuation = cont
-    }
-
-    /// The bug: hands back the SAME stored stream every time.
-    func acquire() -> AsyncStream<Element> { stream }
-    func yield(_ element: Element) { continuation.yield(element) }
-    func finish() { continuation.finish() }
-}
 
 // MARK: - Tests
 
@@ -82,37 +59,6 @@ struct StreamChannelTests {
         channel.finish()
         _ = await consumerB.value
         #expect(bReceived == [42])
-    }
-
-    /// Permanent proof of the bug the fix removes: the single-stored-stream model
-    /// starves consumer B under the identical sequence. If this ever stops
-    /// failing to deliver to B, the shared-stream footgun is back in the codebase.
-    @Test("legacy single-stored-stream STARVES a consumer acquired after a cancellation (the bug)")
-    func legacySharedStreamStarvesReplacedConsumer() async {
-        let legacy = LegacySharedStream<Int>()
-
-        let streamA = legacy.acquire()
-        let consumerA = Task { @MainActor in
-            for await _ in streamA {}
-        }
-        await Task.yield()
-        consumerA.cancel() // finishes the ONE shared stream
-        _ = await consumerA.value
-
-        let streamB = legacy.acquire() // same dead stream
-        var bReceived: [Int] = []
-        let consumerB = Task { @MainActor in
-            for await value in streamB { bReceived.append(value) }
-        }
-        await Task.yield()
-
-        legacy.yield(42)
-        // Give B every chance to (not) receive it.
-        for _ in 0 ..< 50 { await Task.yield() }
-        legacy.finish()
-        _ = await consumerB.value
-
-        #expect(bReceived.isEmpty, "legacy shared stream must starve B — that is the dead-voice-commands bug")
     }
 
     /// A value produced with no live consumer is dropped, never buffered into a

@@ -17,6 +17,14 @@ buggy client cannot flood the bucket.
 
 ``GET /voice-samples`` — admin-key gated list with presigned audio URLs, read
 by ``scripts/voice_replay.py`` (and later the labeling page, track 197.3).
+
+#263 — beta feedback 2026-12-14, step 263.8: a second kind, ``readout``. The
+diagnostics switch "Record during read-out" sends the raw mic while the app
+reads aloud (native rate, up to 60 s), for the offline test of voice commands
+over the app's own voice. Those recordings are never answers: they get their
+own key prefix and their own daily cap, and the list returns them only when
+asked for (``?kind=readout``), so the answer replay never sees them. A client
+that sends no ``kind`` is an answer upload, as before.
 """
 
 from __future__ import annotations
@@ -60,9 +68,18 @@ DEFAULT_DAILY_CAP = 300
 # The app caps a capture at the dead-air cap (~15 s ≈ 0.5 MB at 16 kHz mono);
 # 5 MB leaves room for a long answer and nothing more.
 AUDIO_MAX_BYTES = 5 * 1024 * 1024
+# A read-out clip: at most 60 s of 16-bit mono at the mic's native 48 kHz
+# (5.76 MB) plus the header.
+READOUT_AUDIO_MAX_BYTES = 6 * 1024 * 1024
 SIDECAR_MAX_BYTES = 64 * 1024
 # Whole multipart body: audio + sidecar + stamp + part headers.
-BODY_MAX_BYTES = AUDIO_MAX_BYTES + SIDECAR_MAX_BYTES + 64 * 1024
+BODY_MAX_BYTES = (
+    max(AUDIO_MAX_BYTES, READOUT_AUDIO_MAX_BYTES) + SIDECAR_MAX_BYTES + 64 * 1024
+)
+KIND_ANSWER = "answer"
+KIND_READOUT = "readout"
+SAMPLE_KINDS = (KIND_ANSWER, KIND_READOUT)
+READOUT_KEY_PREFIX = f"{KEY_PREFIX}/{KIND_READOUT}/"
 
 
 class _BodyCapRoute(APIRoute):
@@ -178,12 +195,30 @@ def is_wav(data: bytes) -> bool:
     return len(data) > 44 and data[0:4] == b"RIFF" and data[8:12] == b"WAVE"
 
 
-def sample_key(user_id: str, stamp: str) -> str:
-    """Deterministic per (user, recording): a retried upload whose response was
-    lost maps to the same key, so it is answered as a duplicate instead of
-    stored twice. The user part is hashed so bucket listings carry no ids."""
+def sample_key(user_id: str, stamp: str, kind: str = KIND_ANSWER) -> str:
+    """Deterministic per (user, kind, recording): a retried upload whose
+    response was lost maps to the same key, so it is answered as a duplicate
+    instead of stored twice. The user part is hashed so bucket listings carry
+    no ids. Read-out clips live under their own prefix (#263.8)."""
     user_part = hashlib.sha256(user_id.encode()).hexdigest()[:16]
+    if kind == KIND_READOUT:
+        return f"{READOUT_KEY_PREFIX}{user_part}/{stamp}.wav"
     return f"{KEY_PREFIX}/{user_part}/{stamp}.wav"
+
+
+def kind_clause(kind: str):
+    """Rows of one kind, told apart by key prefix (no schema change): an
+    answer is every row outside the read-out prefix, old rows included."""
+    readout = VoiceSample.r2_key.like(f"{READOUT_KEY_PREFIX}%")
+    return readout if kind == KIND_READOUT else ~readout
+
+
+def _check_kind(kind: str) -> str:
+    if kind not in SAMPLE_KINDS:
+        raise HTTPException(
+            status_code=400, detail=f"kind must be one of {', '.join(SAMPLE_KINDS)}"
+        )
+    return kind
 
 
 def _optional_text(sidecar: dict, key: str) -> str | None:
@@ -200,10 +235,12 @@ async def upload_voice_sample(
     stamp: str = Form(...),
     sidecar: str = Form(...),
     audio: UploadFile = File(...),
+    kind: str = Form(KIND_ANSWER),
     subject: AuthSubject = Depends(require_sample_uploader),
     sessionmaker=Depends(get_auth_sessionmaker),
     storage: VoiceSampleStorage = Depends(get_voice_sample_storage),
 ):
+    _check_kind(kind)
     if not STAMP_PATTERN.match(stamp):
         raise HTTPException(status_code=400, detail="stamp must be yyyyMMdd-HHmmss-SSS")
     if len(sidecar.encode()) > SIDECAR_MAX_BYTES:
@@ -214,25 +251,29 @@ async def upload_voice_sample(
         raise HTTPException(status_code=400, detail="sidecar must be valid JSON")
     if not isinstance(sidecar_dict, dict):
         raise HTTPException(status_code=400, detail="sidecar must be a JSON object")
+    # The stored kind is the form's, whatever the sidecar says.
+    sidecar_dict["kind"] = kind
 
     content_type = (audio.content_type or "").split(";")[0].strip().lower()
     if content_type not in WAV_CONTENT_TYPES:
         raise HTTPException(status_code=415, detail="audio must be audio/wav")
-    audio_bytes = await _read_capped(audio, max_bytes=AUDIO_MAX_BYTES, field="audio")
+    max_audio = READOUT_AUDIO_MAX_BYTES if kind == KIND_READOUT else AUDIO_MAX_BYTES
+    audio_bytes = await _read_capped(audio, max_bytes=max_audio, field="audio")
     if not is_wav(audio_bytes):
         raise HTTPException(status_code=415, detail="audio is not a RIFF/WAVE file")
 
     if sessionmaker is None:
         raise HTTPException(status_code=503, detail="Voice sample storage unavailable")
 
-    key = sample_key(subject.subject_id, stamp)
+    key = sample_key(subject.subject_id, stamp, kind)
     existing = await _existing_id(sessionmaker, key)
     if existing is not None:
         return VoiceSampleUploadResponse(id=str(existing), duplicate=True)
 
     # Checked after the duplicate lookup: a retry of a stored recording is
-    # still answered as a duplicate, so the app can delete its copy.
-    if await _uploads_last_day(sessionmaker, subject.subject_id) >= daily_cap():
+    # still answered as a duplicate, so the app can delete its copy. Counted
+    # per kind: a drive's read-out clips must not crowd out its answers.
+    if await _uploads_last_day(sessionmaker, subject.subject_id, kind) >= daily_cap():
         raise HTTPException(status_code=429, detail="Daily voice sample limit reached")
 
     row = VoiceSample(
@@ -282,14 +323,18 @@ async def _existing_id(sessionmaker, key: str):
         ).scalar_one_or_none()
 
 
-async def _uploads_last_day(sessionmaker, user_id: str) -> int:
+async def _uploads_last_day(sessionmaker, user_id: str, kind: str) -> int:
     since = datetime.now(timezone.utc) - timedelta(days=1)
     async with sessionmaker() as session:
         return (
             await session.execute(
                 select(func.count())
                 .select_from(VoiceSample)
-                .where(VoiceSample.user_id == user_id, VoiceSample.created_at >= since)
+                .where(
+                    VoiceSample.user_id == user_id,
+                    VoiceSample.created_at >= since,
+                    kind_clause(kind),
+                )
             )
         ).scalar_one()
 
@@ -306,15 +351,19 @@ async def _remove_orphan(storage: VoiceSampleStorage, key: str) -> None:
 @router.get("/voice-samples", response_model=VoiceSampleListResponse)
 async def list_voice_samples(
     limit: int = 500,
+    kind: str = KIND_ANSWER,
     sessionmaker=Depends(get_auth_sessionmaker),
     storage: VoiceSampleStorage = Depends(get_voice_sample_storage),
     _: str = Depends(verify_admin_key),
 ):
-    """Newest first, each with a 1-hour presigned audio URL — admin-key gated."""
+    """Newest first, each with a 1-hour presigned audio URL — admin-key gated.
+    Answers by default; read-out clips (#263.8) only with ``kind=readout``."""
+    _check_kind(kind)
     if sessionmaker is None:
         raise HTTPException(status_code=503, detail="Voice sample storage unavailable")
     stmt = (
         select(VoiceSample)
+        .where(kind_clause(kind))
         .order_by(VoiceSample.created_at.desc())
         .limit(max(1, min(limit, 2000)))
     )

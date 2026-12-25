@@ -1,84 +1,40 @@
 # texts
-Вікторина
-Вибери кілька
+setup-voice
+Голосом
+Слухає команди
+setup-timed
+На час
+Без відліку
+Категорія
 All Categories
-8 питання
+Категорія
 All Categories
-Science & Nature
-8 питання
-Science & Nature
-History
-8 питання
-History
-Geography
-8 питання
-Geography
-Movies & Music
-8 питання
-Movies & Music
-Sports
-8 питання
-Sports
-Food & Drink
-8 питання
-Food & Drink
-Pop Culture
-8 питання
-Pop Culture
-English
-Slovenčina
-Čeština
-Мова вікторини
-English
-Мова вікторини
-English
+Складність
 Easy
 Medium
 Hard
 Random
 Складність
+Складність
+Easy
+Medium
+Hard
 Random
 Складність
-Random
-5
-8
-10
-15
-Кількість питань
-8
-Кількість питань
-8
-Швидка вікторина
-Після «Пропусти» одразу наступне питання, без пояснення
-
-Без звуку
-Питання читаєш, відповіді пишеш
-
+Гучність
+Усі налаштування вікторини
+Профіль
 trubbo
 Налаштування
 Старт
-# navigation title
-Грай
 # identifiers
-home.categories.chooseSeveral
-home.categoryDeck
-home.categoryDeck.previous
-home.categoryDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
-home.questionCount
-home.questionCount.5
-home.questionCount.8
-home.questionCount.10
-home.questionCount.15
-home.quickGame
-home.silentMode
+home.tile.voice
+home.tile.timed
+home-categories-menu
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
+home.profile
 home.settings
 home.startQuiz

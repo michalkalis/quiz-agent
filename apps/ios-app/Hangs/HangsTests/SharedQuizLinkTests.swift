@@ -103,9 +103,13 @@ struct SharedQuizLinkTests {
     /// second in the app).
     @Test("the real clipboard check survives iOS answering off the main thread")
     func realClipboardCheckDoesNotCrash() async {
+        // The clipboard is never read here, only written and asked for a
+        // pattern. On our Mac the simulator shares the Mac's clipboard, and
+        // reading what another app put there waits for an "Allow Paste"
+        // answer nobody gives: the unit part stood still for 35 min (#264,
+        // run 50387975876).
         let pasteboard = UIPasteboard.general
-        let before = pasteboard.items
-        defer { pasteboard.items = before }
+        defer { pasteboard.items = [] }
 
         pasteboard.string = "https://trubbo.app/play?s=\(Self.token)"
         #expect(await SharedQuizInbox.clipboardProbablyHasURL())

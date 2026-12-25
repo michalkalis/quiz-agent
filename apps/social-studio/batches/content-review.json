@@ -27,12 +27,26 @@
   "note": "Great twist (tyres); not web-checked, well known",
   "reviewed": "2026-10-24"
  },
+ "017bd1e5-fa31-40e8-b4c5-00e898ac6249": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Answer derived from the name hint, dull",
+  "reviewed": "2026-12-01"
+ },
  "019753d4-dab2-4bdc-b8bf-4d5cdccb66da": {
   "verdict": "keep",
   "stop_power": 6,
   "fact": "verified",
   "note": "Local beer everyone knows, guessable; 'most exported' confirmed via search",
   "reviewed": "2026-10-24"
+ },
+ "02044c9f-fbd2-4ff7-95f7-a9cb7b43c256": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Rybicka knife nostalgia for CZ/SK",
+  "reviewed": "2026-12-01"
  },
  "021292e9-44d9-41eb-b411-58d1eb821629": {
   "verdict": "drop",
@@ -82,6 +96,13 @@
   "fact": "verified",
   "note": "Many viewers know it or can check instantly; explanation only restates the answer",
   "reviewed": "2026-10-24"
+ },
+ "03de72b1-ce9d-4e03-8202-5272f8340717": {
+  "verdict": "keep",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Mamma Mia Skopelos, popular holiday topic",
+  "reviewed": "2026-12-01"
  },
  "0405a185-eba9-4bb0-ab1f-2e381389ba06": {
   "verdict": "keep",
@@ -160,6 +181,13 @@
   "note": "Relatable, testable on your own hand; middle-finger claim verified (the dominant-hand line isn't in the source)",
   "reviewed": "2026-10-24"
  },
+ "074e5fc4-f929-482b-84a1-173b431e2120": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "unverified",
+  "note": "Zradci host claim unverified",
+  "reviewed": "2026-12-01"
+ },
  "076fdcd5-ef78-4e28-b8c0-66b7de53ef1f": {
   "verdict": "drop",
   "stop_power": 4,
@@ -173,6 +201,13 @@
   "fact": "unverified",
   "note": "Low stop power | fact-check pending",
   "reviewed": "2026-10-25"
+ },
+ "08102673-dc70-40e5-9c86-64b276117f4d": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Duplicate Street Fighter topic.",
+  "reviewed": "2026-12-01"
  },
  "0843fba6-416c-47ec-8a4a-03c1014de63a": {
   "verdict": "keep",
@@ -216,6 +251,20 @@
   "note": "Explanation wrong: Vice City was also visited in Vice City Stories (2006), not last in 2002",
   "reviewed": "2026-10-26"
  },
+ "08e9790f-4d8e-4665-8777-d5ea02732c72": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Duplicate Nuremberg topic; prune men stronger.",
+  "reviewed": "2026-12-01"
+ },
+ "099d197b-b51d-49e8-8e3b-0a3ff68dd8de": {
+  "verdict": "keep",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Vanilla is an orchid, tidy fun fact",
+  "reviewed": "2026-12-01"
+ },
  "0a4fd580-cb14-4cd2-95af-f26af33c12bc": {
   "verdict": "keep",
   "stop_power": 8,
@@ -230,12 +279,33 @@
   "note": "Good | FACT: Year inconsistent: recorded 1975, ZDF premiere 9 Sep 1976, Polydor single 1977 (en.wikipedia); 'nazpíval v roce 1976' not clearly right. Nickname 'goldene Stimme aus Prag' confirmed.",
   "reviewed": "2026-10-25"
  },
+ "0b653a7e-5d29-4d77-9a25-bde1a2a5a428": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "First-escape-room-in-Europe claim is disputed, niche",
+  "reviewed": "2026-12-01"
+ },
+ "0b738d67-c228-4a0a-8a31-47d607fdf72f": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Unverified cameo.",
+  "reviewed": "2026-12-01"
+ },
  "0c3914e6-2761-43a5-83e4-82813cf8bd50": {
   "verdict": "keep",
   "stop_power": 6,
   "fact": "verified",
   "note": "Good etymology",
   "reviewed": "2026-10-25"
+ },
+ "0cb58959-c0a8-41d0-8dd1-6f288833b039": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Time-bound unverified claims",
+  "reviewed": "2026-12-01"
  },
  "0cbfd418-30b7-41d5-93ac-fa0df318188c": {
   "verdict": "keep",
@@ -293,6 +363,13 @@
   "note": "Exact-number recall, heavy topic (imprisonment), no surprise",
   "reviewed": "2026-10-24"
  },
+ "105af38e-e2ad-45e1-8e9a-323be0ecb6a6": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "unverified",
+  "note": "Singing ban claim not supported by sources; Miroslav gardener question is stronger",
+  "reviewed": "2026-12-01"
+ },
  "108c6250-ef96-4b98-b951-1dbbbdcb5404": {
   "verdict": "hold",
   "stop_power": 6,
@@ -307,12 +384,33 @@
   "note": "Universal brand, easy hunch; explanation mostly restates, so it's carried by the question",
   "reviewed": "2026-10-24"
  },
+ "111dbb44-0fc3-4d06-902f-640a0d9e76cb": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Funny folk belief about jumping housewife",
+  "reviewed": "2026-12-01"
+ },
+ "1191380d-f9b1-459d-b7f7-300ea87a4917": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "UNESCO bead ornaments, only place in the world; local",
+  "reviewed": "2026-12-01"
+ },
  "11a1b23b-150c-465a-8ae4-21082f1970f2": {
   "verdict": "keep",
   "stop_power": 6,
   "fact": "verified",
   "note": "Good everyday puzzle",
   "reviewed": "2026-10-25"
+ },
+ "1246d52d-1173-4359-9b4b-2e85f0189670": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Secret 81 code.",
+  "reviewed": "2026-12-01"
  },
  "12548c53-ea95-4b0b-9fcc-9f9138342931": {
   "verdict": "keep",
@@ -327,6 +425,27 @@
   "fact": "verified",
   "note": "Many guess Russia or Australia, so it's a mild surprise; Arctic islands explanation works",
   "reviewed": "2026-10-24"
+ },
+ "12a0cb9b-8769-4712-b2a7-0f006f635f1d": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Rafiki means friend.",
+  "reviewed": "2026-12-01"
+ },
+ "12dc01f7-73f5-4a65-88ed-1e9eb122e90a": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Czech tradition, true; nice local hook",
+  "reviewed": "2026-12-01"
+ },
+ "13064b49-3d21-494d-8733-a1075bc3cf10": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Duplicate Merkur topic",
+  "reviewed": "2026-12-01"
  },
  "13447f39-e4b7-4026-adb3-15f88ad6c8c6": {
   "verdict": "keep",
@@ -384,6 +503,13 @@
   "note": "Relatable",
   "reviewed": "2026-10-25"
  },
+ "1a14e3ea-4b2e-4e18-9e45-14db0519cd54": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Pohoda 30th edition at Trencin airport verified",
+  "reviewed": "2026-12-01"
+ },
  "1aa93807-323d-4a9f-a762-38cdc81a3fc4": {
   "verdict": "drop",
   "stop_power": 4,
@@ -433,6 +559,13 @@
   "note": "A PM winning Literature surprises many people; explanation is thin (just the year and term)",
   "reviewed": "2026-10-24"
  },
+ "1ca7556c-062a-472a-9287-1c9e1b7be4f4": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Perrault ending without hunter, true",
+  "reviewed": "2026-12-01"
+ },
  "1d1d53cd-ef9f-4830-9642-8dbda67132c6": {
   "verdict": "keep",
   "stop_power": 5,
@@ -447,12 +580,47 @@
   "note": "Answer given away by 'famous Prague writer'",
   "reviewed": "2026-10-26"
  },
+ "1d1dd945-0927-4733-a5e1-060a2ad9706c": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "A113 easter egg.",
+  "reviewed": "2026-12-01"
+ },
+ "1d3d1173-d4fc-4f45-9a03-56baff271db1": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Duplicate Adela topic, weaker than Coachella/Nicole Kidman",
+  "reviewed": "2026-12-01"
+ },
+ "1e0e518a-31ae-41f6-8f84-e5bd573131a2": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Muppet niche.",
+  "reviewed": "2026-12-01"
+ },
+ "1ea19d48-bb57-4ed9-a9f6-01226419d496": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Duplicate of Moritzburg question (idx 42 is cleaner)",
+  "reviewed": "2026-12-01"
+ },
  "2008b006-db2a-4104-b561-26de7f5015e3": {
   "verdict": "keep",
   "stop_power": 6,
   "fact": "verified",
   "note": "KPop Demon Hunters is huge; saja = lion and grim reaper pun verified",
   "reviewed": "2026-10-26"
+ },
+ "204a1da7-a74f-48cc-87cf-a538e35caf33": {
+  "verdict": "keep",
+  "stop_power": 8,
+  "fact": "verified",
+  "note": "Cimrman disqualified from Greatest Czech, true and fun",
+  "reviewed": "2026-12-01"
  },
  "2073ce96-36e4-4f46-8d1f-cd24994c14e4": {
   "verdict": "keep",
@@ -481,6 +649,27 @@
   "fact": "verified",
   "note": "Easy pop-culture opener",
   "reviewed": "2026-10-24"
+ },
+ "2301b160-9716-4b53-a59e-efa011c2d5d2": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "unverified",
+  "note": "Filming location unverified",
+  "reviewed": "2026-12-01"
+ },
+ "23191228-69c4-4604-90d5-c1a3514a0cd3": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Unverified chart claim",
+  "reviewed": "2026-12-01"
+ },
+ "23401ef7-8f1e-4f4f-9ad0-7ae1da24e3f3": {
+  "verdict": "hold",
+  "stop_power": 5,
+  "fact": "unverified",
+  "note": "Bruno outselling Let It Go claim is shaky; fix explanation.",
+  "reviewed": "2026-12-01"
  },
  "237cf4f5-9369-41d2-8ea6-6dea84c3af48": {
   "verdict": "keep",
@@ -524,6 +713,20 @@
   "note": "Neat cross-language etymology",
   "reviewed": "2026-10-24"
  },
+ "271a7292-9329-4514-9c20-47cacfb8334b": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Bratislava rolls abroad, strong local hook",
+  "reviewed": "2026-12-01"
+ },
+ "273f656b-f43d-4df5-afee-628a6e9b9588": {
+  "verdict": "keep",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Nut-shell boats custom, fun but mild",
+  "reviewed": "2026-12-01"
+ },
  "274ae4bf-21c4-4877-a71c-877776f6f68e": {
   "verdict": "keep",
   "stop_power": 6,
@@ -552,12 +755,33 @@
   "note": "Relatable",
   "reviewed": "2026-10-25"
  },
+ "29420e4f-d7ad-4364-928f-20821cdf4775": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Easy answer, school-level recall",
+  "reviewed": "2026-12-01"
+ },
  "2944f5ef-f08e-4edb-a019-35d60c36ceb4": {
   "verdict": "keep",
   "stop_power": 5,
   "fact": "verified",
   "note": "Relatable etymology",
   "reviewed": "2026-10-25"
+ },
+ "2a1254c6-3930-4f37-86fd-96e85e25279b": {
+  "verdict": "hold",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Explanation says 'Kralovstvo pristatie' mismatching question; fix names",
+  "reviewed": "2026-12-01"
+ },
+ "2a4b6b86-0b20-4b0f-9a70-e3446e108311": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Lucia goose-wing custom is odd and local; explanation slightly clumsy",
+  "reviewed": "2026-12-01"
  },
  "2ad7699c-0903-4836-a65d-75a56acf6fbc": {
   "verdict": "keep",
@@ -580,6 +804,13 @@
   "note": "Dry chemistry answer",
   "reviewed": "2026-10-24"
  },
+ "2c98885d-04eb-4d20-a923-c7958c1b49c6": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Adela Nicole Kidman Hot 100 top 10, verified",
+  "reviewed": "2026-12-01"
+ },
  "2dba3a9f-2bd9-48b7-9b8f-ffc0984db6a6": {
   "verdict": "drop",
   "stop_power": 4,
@@ -594,12 +825,33 @@
   "note": "'Čínske polievky' are Japanese: good twist",
   "reviewed": "2026-10-24"
  },
+ "2e6a3f3b-8688-4d80-8853-db04ae9fb0b0": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Common knowledge.",
+  "reviewed": "2026-12-01"
+ },
+ "2f8926e5-9e8c-4e1b-86f9-b3d5ca1cd0e2": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Guitar in church is a good twist.",
+  "reviewed": "2026-12-01"
+ },
  "2fac4c7c-92b9-415d-9b79-f701647339c3": {
   "verdict": "drop",
   "stop_power": 2,
   "fact": "verified",
   "note": "Vague, dry answer; nobody can guess the wording; explanation restates the question",
   "reviewed": "2026-10-24"
+ },
+ "2fca7aad-9e4e-4a82-a400-e73b21c6edc6": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Hidden 95 nod.",
+  "reviewed": "2026-12-01"
  },
  "300aafa6-2493-4286-84dd-dbab078eef29": {
   "verdict": "drop",
@@ -615,6 +867,27 @@
   "note": "Fine | FACT: Premise overstated: sources (Wikipedia 'Earth's inner core') put the inner-core surface at ~5,700 K (5,430 C), 'about the temperature at the surface of the Sun', not hotter. Answer 'Solid' is correct.",
   "reviewed": "2026-10-25"
  },
+ "30f146e0-4579-4dfb-a2d3-92537f7bbdf5": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Too easy.",
+  "reviewed": "2026-12-01"
+ },
+ "31e7b44e-2918-4451-9f22-71859fc00b5d": {
+  "verdict": "keep",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Home Alone Paris, Christmas classic",
+  "reviewed": "2026-12-01"
+ },
+ "31e9b1a0-05e8-4951-b29e-760dc3529b76": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Dull TV format origin, Farma duplicate",
+  "reviewed": "2026-12-01"
+ },
  "3222f149-a0d7-4b6f-9e5e-f4fe82d030b9": {
   "verdict": "drop",
   "stop_power": 4,
@@ -629,12 +902,75 @@
   "note": "No woman won cinematography in ~100 years: 'huh, really?'; Durald Arkapaw verified",
   "reviewed": "2026-10-26"
  },
+ "333f43d4-699c-4065-bdca-9a3f50ce32eb": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Owl Rozarka, beloved SK/CZ Christmas classic",
+  "reviewed": "2026-12-01"
+ },
+ "3364b3e9-f42c-4afd-a297-9e0541a498bd": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Dull, filming location unverified, many Farma questions",
+  "reviewed": "2026-12-01"
+ },
+ "33cbada0-6a72-4c51-a458-112f20fca3cc": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Duplicate Warhol; soup given away by Campbell",
+  "reviewed": "2026-12-01"
+ },
+ "3434b629-95df-4a4f-9546-03808b7e34ea": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Living-room Macbeth under normalisation; Stoppard link",
+  "reviewed": "2026-12-01"
+ },
+ "3454cac1-baae-4a17-99de-c838d70a22c8": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "unverified",
+  "note": "Record claim and sales figure are disputed.",
+  "reviewed": "2026-12-01"
+ },
+ "3481d009-b085-4852-9542-df2ea27faa3d": {
+  "verdict": "keep",
+  "stop_power": 8,
+  "fact": "verified",
+  "note": "Creeper was a bug, great.",
+  "reviewed": "2026-12-01"
+ },
+ "34b3a512-fa05-4d5d-ba6b-69c5a8853460": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Gravestone line.",
+  "reviewed": "2026-12-01"
+ },
+ "35013ffa-254b-44bc-8b22-7e87f6020f8e": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Mike Bison nod, strong.",
+  "reviewed": "2026-12-01"
+ },
  "35017ad6-7fdb-4968-b285-28188e7d80f2": {
   "verdict": "drop",
   "stop_power": 5,
   "fact": "verified",
   "note": "Most viewers already know honey crystallises; low surprise",
   "reviewed": "2026-10-24"
+ },
+ "351778f3-d309-4f50-a133-d804d8dba2ed": {
+  "verdict": "keep",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Church-shaped Betlehem, quirky local tradition",
+  "reviewed": "2026-12-01"
  },
  "35a66df5-be4f-4c88-bd7c-3eda142d6684": {
   "verdict": "keep",
@@ -650,12 +986,26 @@
   "note": "Case error: \"Cez koľko?\" needs \"štyri\", answer \"štyrmi\" is instrumental",
   "reviewed": "2026-10-25"
  },
+ "361bc496-38f2-4654-919e-8f8056cfb1ba": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Too easy.",
+  "reviewed": "2026-12-01"
+ },
  "37132e63-9a4b-4009-9d42-336a08eb4670": {
   "verdict": "keep",
   "stop_power": 5,
   "fact": "verified",
   "note": "Liam, not Chris, Hemsworth twist; S4 with Liam premiered 30 Oct 2025, verified",
   "reviewed": "2026-10-26"
+ },
+ "3748cc8a-5ca5-4b49-a585-5b71be7e6c44": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Too easy; duplicate GTA topic",
+  "reviewed": "2026-12-01"
  },
  "37c9d7d0-4004-4805-8777-3e0b46ab9dc8": {
   "verdict": "keep",
@@ -727,6 +1077,13 @@
   "note": "UK-only awards trivia",
   "reviewed": "2026-10-24"
  },
+ "3bc2b263-bd21-415b-b16a-80f4b6a51d71": {
+  "verdict": "keep",
+  "stop_power": 8,
+  "fact": "verified",
+  "note": "One big Oscar plus seven small ones, true and visual",
+  "reviewed": "2026-12-01"
+ },
  "3c1ca1e4-f58b-4f14-9b4f-f9a720cd06c5": {
   "verdict": "keep",
   "stop_power": 6,
@@ -754,6 +1111,13 @@
   "fact": "unverified",
   "note": "Dry numeric answer; pencil comparison is off (~19 cm) | fact-check pending",
   "reviewed": "2026-10-25"
+ },
+ "404794a8-b94e-4467-af03-7bac84b544f8": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Biblical title origin; answer wording a bit long.",
+  "reviewed": "2026-12-01"
  },
  "41000fa4-0993-4214-af48-6a3996b02630": {
   "verdict": "hold",
@@ -811,6 +1175,20 @@
   "note": "Fine",
   "reviewed": "2026-10-25"
  },
+ "43981a32-63b8-4760-9b59-710f5181eca3": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Silver tinsel surprise.",
+  "reviewed": "2026-12-01"
+ },
+ "45558c0f-1e52-43fd-833c-e7ced71494be": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Unverified Asia Express detail",
+  "reviewed": "2026-12-01"
+ },
  "45a584a4-4f38-48d4-879a-d8c2d39e6eab": {
   "verdict": "keep",
   "stop_power": 6,
@@ -818,12 +1196,33 @@
   "note": "Record 16 nominations for a vampire film is a decent surprise; stays true",
   "reviewed": "2026-10-24"
  },
+ "45daf916-a381-4020-af26-1249c352c0d7": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Rudolph missing from the poem is a good hook.",
+  "reviewed": "2026-12-01"
+ },
+ "467872b5-c337-4c6a-aeda-b4201eb34554": {
+  "verdict": "keep",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Nicholas relics in Bari, fine but known",
+  "reviewed": "2026-12-01"
+ },
  "467b4b0b-80b2-4b59-bd58-bb7fc1271b79": {
   "verdict": "drop",
   "stop_power": 3,
   "fact": "unverified",
   "note": "Brand/advertorial, low stop power | fact-check pending",
   "reviewed": "2026-10-25"
+ },
+ "46b565ae-663f-43a9-bc42-009e3158e0c0": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Czech dub of Let It Go, Absolonova",
+  "reviewed": "2026-12-01"
  },
  "46cd3c93-466b-4f86-b791-13294bf9ad16": {
   "verdict": "keep",
@@ -860,6 +1259,13 @@
   "note": "Fine | FACT (unverified, 2nd check): 26 holes confirmed, but the claim that the holes make the ball fly on the correct path / allow spin is not supported (Wikipedia mentions only aerodynamic/drag reduction); 'falošná rotácia' is unsupported.",
   "reviewed": "2026-10-25"
  },
+ "4862614d-1e6d-4c59-a448-55eb9ca5a5ca": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Answer given away by 'Prečo?' (pôst), dull",
+  "reviewed": "2026-12-01"
+ },
  "48ee69d1-8e1a-4658-b458-115dd1c95e2e": {
   "verdict": "drop",
   "stop_power": 3,
@@ -881,12 +1287,40 @@
   "note": "Dry box-office ranking",
   "reviewed": "2026-10-26"
  },
+ "4a42aaac-4bd7-4239-89e7-0d8e9100db13": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Arabela voiced by Safrankova, true; Studna premise unchecked",
+  "reviewed": "2026-12-01"
+ },
+ "4a5e0a37-3504-4cf3-ae79-ad6607fbd3a8": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Movie-magic snow trick, fun.",
+  "reviewed": "2026-12-01"
+ },
+ "4a84ef59-0204-45cc-98f9-c1c248dc78bd": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Merkur from Police nad Metuji; local; hint slightly gives away",
+  "reviewed": "2026-12-01"
+ },
  "4af0f85c-b11e-4480-99df-5b364fa6ad69": {
   "verdict": "keep",
   "stop_power": 7,
   "fact": "verified",
   "note": "Good etymology surprise",
   "reviewed": "2026-10-24"
+ },
+ "4b23ae22-fed4-466d-b083-bc09976f8a88": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Dull recall.",
+  "reviewed": "2026-12-01"
  },
  "4b346999-aae8-42be-901a-6f3445d8d458": {
   "verdict": "keep",
@@ -944,6 +1378,20 @@
   "note": "Julie Andrews as the hidden Whistledown voice surprises people; ~92 to 103M views reported",
   "reviewed": "2026-10-26"
  },
+ "4e4c8d26-d529-4651-aa13-c159fa7c8840": {
+  "verdict": "hold",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Wording tied to Nov 2026 release which may have slipped; fix premise first",
+  "reviewed": "2026-12-01"
+ },
+ "4e617aa8-b65e-4123-8234-809f10bde409": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Queen Charlotte tree 1800, good twist on Albert.",
+  "reviewed": "2026-12-01"
+ },
  "4ed73037-185b-42e4-b0e0-8cc4686f8c08": {
   "verdict": "keep",
   "stop_power": 5,
@@ -971,6 +1419,27 @@
   "fact": "verified",
   "note": "Surprising and visual; figures consistent with standard values (not web-checked)",
   "reviewed": "2026-10-24"
+ },
+ "511805df-2e91-45de-9ce3-126f1296b255": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Dull definition, duplicate GTA topic",
+  "reviewed": "2026-12-01"
+ },
+ "51420bbf-8c08-406f-b8d9-e98c1de729d3": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Biohazard name twist; timely hook.",
+  "reviewed": "2026-12-01"
+ },
+ "5188db92-629f-4b70-9111-b92b3ed88820": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Rhydon first designed, surprising.",
+  "reviewed": "2026-12-01"
  },
  "51db3704-0de3-45dd-8880-f6eb21f20cfd": {
   "verdict": "keep",
@@ -1035,12 +1504,26 @@
   "note": "Vienna 1991 confirmed, near-home hook",
   "reviewed": "2026-10-24"
  },
+ "53fd811d-792b-4afb-b28a-5e051705923a": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Throne of swords.",
+  "reviewed": "2026-12-01"
+ },
  "54135c1a-7932-4e12-9dab-5bdca901a7b3": {
   "verdict": "keep",
   "stop_power": 8,
   "fact": "verified",
   "note": "'67' as Word of the Year: viral and absurd; Dictionary.com and Skrilla verified",
   "reviewed": "2026-10-26"
+ },
+ "5461017e-1c91-4131-838f-5cf23708c368": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Nobody trick, great wordplay.",
+  "reviewed": "2026-12-01"
  },
  "54b1a0dd-ec4e-4f9f-8ac1-c154072eebc4": {
   "verdict": "drop",
@@ -1091,6 +1574,20 @@
   "note": "Fine",
   "reviewed": "2026-10-25"
  },
+ "5841a08f-c8ba-4c3e-9026-2d7f18fb6772": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Easy local landmark, dull",
+  "reviewed": "2026-12-01"
+ },
+ "587c95c1-56c4-42ff-b89d-f2b722e9fdf1": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Unverified film premise, niche",
+  "reviewed": "2026-12-01"
+ },
  "58c69ecf-ae5a-40fe-8435-e7bb22a05ad3": {
   "verdict": "drop",
   "stop_power": 4,
@@ -1112,12 +1609,33 @@
   "note": "Oscar-winning classic, button shop detail",
   "reviewed": "2026-10-26"
  },
+ "59e4f847-7049-4865-a208-2773277ec64c": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Frog Prince thrown at wall, true",
+  "reviewed": "2026-12-01"
+ },
  "5ac96e6d-8cd3-4ac2-ac72-339b7471e70c": {
   "verdict": "keep",
   "stop_power": 8,
   "fact": "verified",
   "note": "Jožin going viral in Poland: fun local surprise (sold-out claim unconfirmed, core fact checked)",
   "reviewed": "2026-10-26"
+ },
+ "5af92acc-333a-40ba-b0bc-52708e1ee7ed": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Common knowledge.",
+  "reviewed": "2026-12-01"
+ },
+ "5b64e2c0-e612-41a2-b517-767bf4743c4f": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Gojira = gorilla + whale.",
+  "reviewed": "2026-12-01"
  },
  "5b876950-2cdb-4035-a600-3587cdc9be8f": {
   "verdict": "keep",
@@ -1133,6 +1651,20 @@
   "note": "Surprising answer, rich payoff (Mary's cloak, Marienkäfer)",
   "reviewed": "2026-10-24"
  },
+ "5bca93ec-0678-4f4f-b83c-b10648441c7b": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Grey Hulk, surprising.",
+  "reviewed": "2026-12-01"
+ },
+ "5beff7de-c18a-4268-99bc-37fb4de60e0e": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Easy, logo gives it away",
+  "reviewed": "2026-12-01"
+ },
  "5cd7218e-bebc-404e-9bdb-2ea6bd67e8de": {
   "verdict": "hold",
   "stop_power": 5,
@@ -1146,6 +1678,13 @@
   "fact": "wrong",
   "note": "Fine | FACT: Height outdated: sk.wikipedia gives ~22 m after 2016 reconstruction (15 m was the old/pre-repair figure); interval 34-36 h (ok for 'deň a pol'). UNESCO source 403.",
   "reviewed": "2026-10-25"
+ },
+ "5d7eb42b-7f3c-4ef8-978e-7026bf214ed9": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Local Dobra novina tradition, Africa; fine",
+  "reviewed": "2026-12-01"
  },
  "5de176f7-6920-4a5e-becd-bb98bc18eabc": {
   "verdict": "drop",
@@ -1167,6 +1706,13 @@
   "fact": "verified",
   "note": "Easter tradition etymology",
   "reviewed": "2026-10-24"
+ },
+ "5fa72ec1-39e3-4b09-bfe9-784f84bbd72e": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Death-focused topic.",
+  "reviewed": "2026-12-01"
  },
  "5fc1853e-4565-40b1-9553-9d6127fc9d5d": {
   "verdict": "drop",
@@ -1224,12 +1770,26 @@
   "note": "Shared driving memory",
   "reviewed": "2026-10-24"
  },
+ "624b3a52-1177-4319-963b-0e16a9e47101": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Fellini's wife as Perinbaba, strong local hook",
+  "reviewed": "2026-12-01"
+ },
  "62899481-c170-4a14-8a33-25da85635bc8": {
   "verdict": "hold",
   "stop_power": 7,
   "fact": "unverified",
   "note": "Funny, international | FACT: Not flushing a public toilet is an offence (Public Cleansing Regs reg 16; max fine on conviction S$1,000, composition fine S$150), so fine and 'up to a thousand' are OK. 'Enforcement officers have even carried out spot checks' is not in the cited source and only weakly supported elsewhere.",
   "reviewed": "2026-10-25"
+ },
+ "6303e77b-bb13-465e-90fe-b10064f23157": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Argos is emotional and known.",
+  "reviewed": "2026-12-01"
  },
  "633c6cb4-f1f7-4bcc-a210-6c54e37b7c90": {
   "verdict": "drop",
@@ -1245,12 +1805,40 @@
   "note": "Strong nostalgia, very relatable",
   "reviewed": "2026-10-24"
  },
+ "637e8559-0994-4c72-b594-2b49899a6a09": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Flamingo Ostrava soul; local",
+  "reviewed": "2026-12-01"
+ },
+ "63fb660c-c3d6-4789-856b-b7d844a4d0db": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Guessable, mild.",
+  "reviewed": "2026-12-01"
+ },
  "64903dc6-0aa3-4af5-a95d-f88159f57c24": {
   "verdict": "keep",
   "stop_power": 7,
   "fact": "verified",
   "note": "Forint from Florence is a real surprise",
   "reviewed": "2026-10-24"
+ },
+ "64b135a1-7c99-440f-a5c2-6acc44db3324": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Scandalous first card.",
+  "reviewed": "2026-12-01"
+ },
+ "65226a5c-9305-47cf-b33f-82b67c58ca88": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Fake film in Home Alone, fun pravda/nepravda",
+  "reviewed": "2026-12-01"
  },
  "6584c288-c478-41e2-a955-c830f7c3e04e": {
   "verdict": "hold",
@@ -1308,12 +1896,33 @@
   "note": "Relatable surprise",
   "reviewed": "2026-10-25"
  },
+ "677d9e04-431c-4e61-af62-3f2b1e09fa85": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Easy.",
+  "reviewed": "2026-12-01"
+ },
  "682864b3-9356-46db-b496-06605e6df995": {
   "verdict": "keep",
   "stop_power": 7,
   "fact": "verified",
   "note": "Name-vs-reality twist",
   "reviewed": "2026-10-24"
+ },
+ "6874e964-b5e9-440f-b3b1-b08a060df6ad": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Cracker origin is a nice surprise.",
+  "reviewed": "2026-12-01"
+ },
+ "68dd0df0-4185-46df-b688-40146fa1dafe": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Newspaper/noviny wordplay is a good hook",
+  "reviewed": "2026-12-01"
  },
  "6a3788f6-eba1-4d2e-ba4c-20672978152a": {
   "verdict": "keep",
@@ -1343,12 +1952,26 @@
   "note": "Niche; framed around his relationship with Rihanna",
   "reviewed": "2026-10-24"
  },
+ "6bb246de-9c57-4e5c-8b09-9f42bae8526f": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Foreign rhyme, timely Monster duplicate, murder topic",
+  "reviewed": "2026-12-01"
+ },
  "6bb25426-f343-4fae-ac7f-d2d6f456ca99": {
   "verdict": "hold",
   "stop_power": 7,
   "fact": "verified",
   "note": "Good etymology surprise; minor: Duden derives Paradeiser from Paradeis, not shortened Paradiesapfel | HOLD until the question is fixed in the app (QA investigation 2026-10-25)",
   "reviewed": "2026-10-24"
+ },
+ "6bc97034-9f15-425b-99cb-e0732750a34c": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "unverified",
+  "note": "Etymology is disputed.",
+  "reviewed": "2026-12-01"
  },
  "6c39f657-65ab-409d-8961-56ed3d32cc0f": {
   "verdict": "drop",
@@ -1363,6 +1986,20 @@
   "fact": "verified",
   "note": "Iconic object, guessable; fine filler (not web-checked)",
   "reviewed": "2026-10-24"
+ },
+ "6cd6b96a-9f90-4c6b-b5f2-9fe2d1649499": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Lucia stool witch-spotting legend, quirky",
+  "reviewed": "2026-12-01"
+ },
+ "6d045699-39f5-4503-8243-61971d02f82e": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Band name trivia.",
+  "reviewed": "2026-12-01"
  },
  "6d3e5a61-f775-4667-a04c-042824d46fde": {
   "verdict": "keep",
@@ -1384,6 +2021,20 @@
   "fact": "verified",
   "note": "Seasonal (autumn) and relatable; source lacks it but confirmed by search",
   "reviewed": "2026-10-24"
+ },
+ "6e96d9f1-b147-4435-b47d-8bc6806bd6ec": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Dame jidlo became Foodora, local",
+  "reviewed": "2026-12-01"
+ },
+ "6ecb53de-ee26-4555-97eb-5974c038e15d": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Cortana from Halo.",
+  "reviewed": "2026-12-01"
  },
  "6ef26136-53bc-432d-9576-adff1b717394": {
   "verdict": "drop",
@@ -1413,6 +2064,20 @@
   "note": "Fine | FACT: Source gives a different table (15-20 C max 40 min; 10-15 C max 30 min), not 'minutes = degrees'; rule not confirmed anywhere found.",
   "reviewed": "2026-10-25"
  },
+ "6fe293ee-8639-45b0-8f21-f0c86c49c44b": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Dull.",
+  "reviewed": "2026-12-01"
+ },
+ "700529fe-b0d1-4ca6-bd47-33e29fd1194f": {
+  "verdict": "keep",
+  "stop_power": 8,
+  "fact": "verified",
+  "note": "Norway Christmas tradition with Tri orisky, strong local hook",
+  "reviewed": "2026-12-01"
+ },
  "718f1648-8742-4a96-9ac5-53b3d28c7b4d": {
   "verdict": "keep",
   "stop_power": 7,
@@ -1434,6 +2099,20 @@
   "note": "Awards nominations; niche",
   "reviewed": "2026-10-26"
  },
+ "732a2512-131c-4332-9db6-afb54535fc60": {
+  "verdict": "keep",
+  "stop_power": 8,
+  "fact": "verified",
+  "note": "Trdelnik myth-buster, strong local hook",
+  "reviewed": "2026-12-01"
+ },
+ "7344c130-c0aa-4322-b758-1849dcf629fa": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Rotten potato, funny.",
+  "reviewed": "2026-12-01"
+ },
  "73834ff5-0e3c-4349-844a-5867d9d07ba7": {
   "verdict": "keep",
   "stop_power": 5,
@@ -1448,12 +2127,26 @@
   "note": "Three reggaeton stars from one city is a nice link; Karol G Global 200 No. 1 verified",
   "reviewed": "2026-10-26"
  },
+ "743b55af-9870-4ef5-a5a1-14021890281f": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Duplicate of Perinbaba question (idx 13)",
+  "reviewed": "2026-12-01"
+ },
  "74c654c7-8d47-5ae7-ace1-f6d462e59db6": {
   "verdict": "keep",
   "stop_power": 9,
   "fact": "verified",
   "note": "Top stopper; cube poop is memorable (not web-checked, well established)",
   "reviewed": "2026-10-24"
+ },
+ "766076d3-6b5e-40c4-94eb-e5fd541ebb99": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Luther origin of Ježiško is surprising",
+  "reviewed": "2026-12-01"
  },
  "768ff3fe-e78d-4ed2-ae75-0a4b2bc12dcf": {
   "verdict": "drop",
@@ -1462,6 +2155,13 @@
   "note": "Trick wording: sport (florbal) never named, 'hokejka' suggests hockey",
   "reviewed": "2026-10-24"
  },
+ "76b728b1-665e-40bb-a44d-bdf476c2378e": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Duplicate Street Fighter topic; wording odd.",
+  "reviewed": "2026-12-01"
+ },
  "76f8d853-1a11-4c9f-8166-bc540b257a7b": {
   "verdict": "drop",
   "stop_power": 4,
@@ -1469,12 +2169,26 @@
   "note": "Time-sensitive (NP Křivoklátsko still pending) and dry",
   "reviewed": "2026-10-24"
  },
+ "78020c6f-8f6f-4d1a-a395-0dd8776a7b47": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Chain around table is a striking tradition",
+  "reviewed": "2026-12-01"
+ },
  "7851687b-e510-4f91-956d-96d78a812ce9": {
   "verdict": "drop",
   "stop_power": 4,
   "fact": "verified",
   "note": "Niche ski-race detail",
   "reviewed": "2026-10-24"
+ },
+ "790c0268-3ed2-4824-bfed-884286cc83f7": {
+  "verdict": "hold",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Explanation misspells Lauscha as Lausche; apple-bauble story is partly legend",
+  "reviewed": "2026-12-01"
  },
  "7912ba33-fff0-41cd-9fe3-58e9236250e0": {
   "verdict": "hold",
@@ -1524,6 +2238,34 @@
   "fact": "verified",
   "note": "Myth-buster",
   "reviewed": "2026-10-25"
+ },
+ "7ac2f9a1-18eb-46d4-a7bb-77633adafeeb": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Unverified song, disease term.",
+  "reviewed": "2026-12-01"
+ },
+ "7aee9eb7-649a-4cf1-939a-57906df2b124": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Too easy.",
+  "reviewed": "2026-12-01"
+ },
+ "7afdc82d-61cb-4c3f-9e3a-21dfe3904323": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Stepanek clincher 2012, true; he left StarDance early",
+  "reviewed": "2026-12-01"
+ },
+ "7b019d2c-5e96-4db0-a795-75ed02aaff82": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Answer given away.",
+  "reviewed": "2026-12-01"
  },
  "7b46fd2b-003d-49d0-8064-f112783a1a6b": {
   "verdict": "drop",
@@ -1609,12 +2351,26 @@
   "note": "Relatable, counter-intuitive",
   "reviewed": "2026-10-25"
  },
+ "7f925f0d-2c39-49ad-b942-f1a5500ae9be": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Pettigrew a Gryffindor twist.",
+  "reviewed": "2026-12-01"
+ },
  "7f9638ee-3beb-490a-a931-0c8c9e3bce6f": {
   "verdict": "keep",
   "stop_power": 7,
   "fact": "verified",
   "note": "Everyone has seen tyre hairs; clear surprising cause",
   "reviewed": "2026-10-24"
+ },
+ "7fd14308-3807-429e-911e-b68a9070e35e": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "GTA from Lemmings studio in Dundee, surprising",
+  "reviewed": "2026-12-01"
  },
  "7fd70645-883a-40c8-92b9-6e64e2bb170d": {
   "verdict": "drop",
@@ -1707,6 +2463,20 @@
   "note": "Old Eurovision name recall",
   "reviewed": "2026-10-26"
  },
+ "857d72af-f71b-4217-a39c-afea7b0fbde1": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Relatable car game.",
+  "reviewed": "2026-12-01"
+ },
+ "858783ea-bf97-4e56-be47-34e52390d685": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Zradci format explained well; relevant to audience",
+  "reviewed": "2026-12-01"
+ },
  "85cad3c7-59ac-4e56-8718-bb7df65b5901": {
   "verdict": "hold",
   "stop_power": 9,
@@ -1720,6 +2490,13 @@
   "fact": "verified",
   "note": "Good",
   "reviewed": "2026-10-25"
+ },
+ "86006328-945c-4ac3-ad6b-2338630cb663": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Easy family-tree recall",
+  "reviewed": "2026-12-01"
  },
  "86167653-f7cf-4414-ab89-817711f24321": {
   "verdict": "drop",
@@ -1833,6 +2610,20 @@
   "note": "Answer nearly given by the word slivovice",
   "reviewed": "2026-10-24"
  },
+ "8c552038-f3a1-40cc-b275-af2067f0a5f2": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "1-2-3 linecke rule, correct, relatable",
+  "reviewed": "2026-12-01"
+ },
+ "8cf856a5-ee25-4891-93a4-6343f9dc9656": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Bathory film and Cachtice, strong local topic",
+  "reviewed": "2026-12-01"
+ },
  "8d1342f7-9efc-5d2b-b50f-629e352581ec": {
   "verdict": "drop",
   "stop_power": 3,
@@ -1840,12 +2631,26 @@
   "note": "School chemistry, no surprise | fact-check pending",
   "reviewed": "2026-10-25"
  },
+ "8d446678-67e8-4cd5-9581-bcae75b8b7cb": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Demogorgon from D&D, true",
+  "reviewed": "2026-12-01"
+ },
  "8d997468-40fe-4ef1-8a39-b883e20a1777": {
   "verdict": "hold",
   "stop_power": 7,
   "fact": "wrong",
   "note": "Relatable hangover angle, fun culture fact (not web-checked) | FACT (wrong): Answer (pickle brine) is right but explanation states as fact that brine restores sodium/electrolytes; Healthline says evidence is anecdotal and a small study found 3 oz pickle juice did not significantly change blood electrolytes. Also source URL (munchies.vice.com) is dead. Reword as folk belief. | HOLD until fixed in the app",
   "reviewed": "2026-10-24"
+ },
+ "8e1023d6-14e4-49b9-a91e-e3dfd5e513f5": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Grey Hulk, fun and correct",
+  "reviewed": "2026-12-01"
  },
  "8ea18554-dab3-4950-9902-94a76f157066": {
   "verdict": "drop",
@@ -1868,12 +2673,26 @@
   "note": "Everyday tech origin",
   "reviewed": "2026-10-25"
  },
+ "9015d97d-af17-4fde-9d46-2c065abc5751": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Lidl and Kaufland same owner, relatable",
+  "reviewed": "2026-12-01"
+ },
  "902b92e9-00ff-434d-9c1c-6480a5cef852": {
   "verdict": "keep",
   "stop_power": 5,
   "fact": "verified",
   "note": "Solid, mildly surprising",
   "reviewed": "2026-10-25"
+ },
+ "9039dd73-12d6-4b94-b8e7-96126795d5ce": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Walt voiced Mickey.",
+  "reviewed": "2026-12-01"
  },
  "904928da-79d1-47ea-bd1b-4cafc3b82297": {
   "verdict": "keep",
@@ -1903,6 +2722,13 @@
   "note": "Answer given away by her hit; duplicate SuperStar angle",
   "reviewed": "2026-10-26"
  },
+ "9109646c-9a66-495e-bf8e-53606f0d3283": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Folk custom with a visual payoff",
+  "reviewed": "2026-12-01"
+ },
  "913dd84f-e408-4441-85b4-7f57bd2b08ad": {
   "verdict": "drop",
   "stop_power": 4,
@@ -1923,6 +2749,13 @@
   "fact": "unverified",
   "note": "Textbook, low stop power | fact-check pending",
   "reviewed": "2026-10-25"
+ },
+ "918798e4-aa4e-4622-b520-139477a749e8": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Answer given away by title (kralici z klobouku)",
+  "reviewed": "2026-12-01"
  },
  "92109505-e2c8-48ec-8bdd-91c9aae7f0ee": {
   "verdict": "drop",
@@ -1945,12 +2778,40 @@
   "note": "Explanation names the album 'Occasionally'; the real title is 'Kiss All the Time. Disco, Occasionally'; dry chart trivia",
   "reviewed": "2026-10-24"
  },
+ "934996e6-7049-4c92-ac82-477698976bdb": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Advent length 22-28 days is surprising and correct",
+  "reviewed": "2026-12-01"
+ },
  "93643585-6fa8-4996-ae8e-c5d286f1bcbc": {
   "verdict": "drop",
   "stop_power": 3,
   "fact": "verified",
   "note": "Foreign pop album, low relevance",
   "reviewed": "2026-10-24"
+ },
+ "939f08b1-d50f-4d0b-8191-dcbc667f3a90": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Answer given away by the film name.",
+  "reviewed": "2026-12-01"
+ },
+ "93a71b5c-f87a-4484-9043-9faa4c48ca51": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Swift 15th Hot 100 No.1 from Toy Story 5 verified",
+  "reviewed": "2026-12-01"
+ },
+ "94930bcf-90d1-4ab0-b347-1e380d8c7aa9": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Farma vineyard premise unverified, dull",
+  "reviewed": "2026-12-01"
  },
  "949d87b6-e997-4062-aac9-911ef8525213": {
   "verdict": "hold",
@@ -1959,6 +2820,13 @@
   "note": "Cute, surprising | FACT: Pouch, rock, floating on back, clams/urchins confirmed (Wikipedia). 'Many keep the same favourite rock for a long time' not in Wikipedia; only anecdotal popular-media support.",
   "reviewed": "2026-10-25"
  },
+ "94f86a61-3a7d-4e0b-8bfb-778c2c3d781f": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Easy.",
+  "reviewed": "2026-12-01"
+ },
  "95034bb0-1d3c-4da6-a114-f45ba01959bd": {
   "verdict": "keep",
   "stop_power": 7,
@@ -1966,12 +2834,26 @@
   "note": "Surprising name swap, confirmed",
   "reviewed": "2026-10-24"
  },
+ "9578f182-aad9-4710-8e90-6c0319479ada": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Death-news topic; niche",
+  "reviewed": "2026-12-01"
+ },
  "957e46a3-1683-4f28-962a-3fb0a9e5c625": {
   "verdict": "keep",
   "stop_power": 6,
   "fact": "verified",
   "note": "Everyday brand name decode",
   "reviewed": "2026-10-24"
+ },
+ "960b45ad-3bb6-478e-b7ef-3caec60280a8": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "unverified",
+  "note": "Upside-down hanging tree: niche, unverified regional claim",
+  "reviewed": "2026-12-01"
  },
  "9623de07-128e-47a9-82cc-50b0f2b651ba": {
   "verdict": "keep",
@@ -2050,6 +2932,13 @@
   "note": "Topical local TV, confirmed (source says autumn 2026)",
   "reviewed": "2026-10-24"
  },
+ "992fd83b-0362-4676-8996-9b87494a0f8b": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Easy; duplicate.",
+  "reviewed": "2026-12-01"
+ },
  "9969caa3-a747-4289-b8fd-3cbe8c4a6229": {
   "verdict": "keep",
   "stop_power": 7,
@@ -2063,6 +2952,13 @@
   "fact": "verified",
   "note": "Strong visual surprise",
   "reviewed": "2026-10-25"
+ },
+ "99d292c9-c489-4606-af56-618439aa9897": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Too easy; unverified remaster claim",
+  "reviewed": "2026-12-01"
  },
  "99e9990e-1fa1-4cce-a1ec-33f6f011c7dc": {
   "verdict": "keep",
@@ -2091,6 +2987,13 @@
   "fact": "verified",
   "note": "Question hints answer but ok",
   "reviewed": "2026-10-25"
+ },
+ "9b11f822-d4d2-4b56-80a8-9fc6247b1a76": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "GTA V billion in 3 days, correct",
+  "reviewed": "2026-12-01"
  },
  "9baf6fad-356d-4bed-baa5-3ebf2fa186f6": {
   "verdict": "keep",
@@ -2148,6 +3051,20 @@
   "note": "Relatable chant",
   "reviewed": "2026-10-25"
  },
+ "9f3d20a1-db26-44ea-a4e7-afc7ad77384c": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Duplicate Pokemon topic.",
+  "reviewed": "2026-12-01"
+ },
+ "9f483488-6f33-4117-bc45-5491c6c820d9": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Wordy, niche Prague theatre history",
+  "reviewed": "2026-12-01"
+ },
  "9f73c5dc-35f2-44ce-9778-e0e7ae5c8675": {
   "verdict": "keep",
   "stop_power": 6,
@@ -2176,6 +3093,13 @@
   "note": "Known local nickname, guessable; archbishop bonus confirmed (1541-1820)",
   "reviewed": "2026-10-24"
  },
+ "9fc4e9c0-8b61-487e-94e1-4635120a75d7": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Niche model railways; duplicate topic with Rod Stewart",
+  "reviewed": "2026-12-01"
+ },
  "a02569a9-b250-525e-8598-a72a1817965e": {
   "verdict": "drop",
   "stop_power": 5,
@@ -2203,6 +3127,27 @@
   "fact": "verified",
   "note": "School-level fact; explanation is a stretch",
   "reviewed": "2026-10-24"
+ },
+ "a1419f79-2197-4cc1-b5da-f16a40e8e712": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Mr Bean Olympics, memorable.",
+  "reviewed": "2026-12-01"
+ },
+ "a19179fa-00fd-4529-abd2-f283ee679d72": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Unverified Netflix premise; biblical recall",
+  "reviewed": "2026-12-01"
+ },
+ "a1bae4ce-f680-4986-85ff-0f8c07a9e915": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Dull.",
+  "reviewed": "2026-12-01"
  },
  "a1bc8d74-187e-4f52-8f25-690e2dea9c91": {
   "verdict": "keep",
@@ -2246,6 +3191,13 @@
   "note": "Too easy (question names his famous book) | fact-check pending",
   "reviewed": "2026-10-25"
  },
+ "a3a83347-5d7b-4253-9d7f-21f44849721d": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Easy.",
+  "reviewed": "2026-12-01"
+ },
  "a3d3592c-0688-5ce2-bc48-085a2cc5a641": {
   "verdict": "keep",
   "stop_power": 8,
@@ -2259,6 +3211,13 @@
   "fact": "unverified",
   "note": "Strong surprise; but '40,000 muscle units' conflicts with the cited source (Wikipedia: up to 150,000 muscle fascicles), so expect correcting comments | HOLD until the question is fixed in the app (QA investigation 2026-10-25)",
   "reviewed": "2026-10-24"
+ },
+ "a4168ec9-6f22-4a5a-80e0-b102b995f863": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Jandova clue chain is good; StarDance current",
+  "reviewed": "2026-12-01"
  },
  "a478114b-8659-449c-8785-c4154d4f92be": {
   "verdict": "keep",
@@ -2281,12 +3240,40 @@
   "note": "Niche event logistics; strangers won't care",
   "reviewed": "2026-10-26"
  },
+ "a6f704f0-1c61-44f0-9983-d6bdf20fbb20": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Gott sang German Maya the Bee theme; nostalgia",
+  "reviewed": "2026-12-01"
+ },
  "a708a05b-8839-4f41-8f02-2e03be13da98": {
   "verdict": "keep",
   "stop_power": 6,
   "fact": "verified",
   "note": "Inspector who was the traitor all along: good story from a hit local show",
   "reviewed": "2026-10-26"
+ },
+ "a73c9cb3-f208-42ef-9d97-2b74de51d7b8": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "King Miroslav disguises as gardener, confirmed",
+  "reviewed": "2026-12-01"
+ },
+ "a7b03689-54fc-4a6b-8b6b-9760740933b4": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Duplicate topic with Rottrova Flamingo question",
+  "reviewed": "2026-12-01"
+ },
+ "a7c4523e-1bf2-4307-acf9-9d80144aba80": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Barbora patron of miners; barborky tradition",
+  "reviewed": "2026-12-01"
  },
  "a7d2a02d-68f5-4302-9fe5-a6374f05aba1": {
   "verdict": "drop",
@@ -2309,6 +3296,27 @@
   "note": "'Most-streamed day of 2026' can still be beaten before year end; time-sensitive",
   "reviewed": "2026-10-24"
  },
+ "a8671a00-3c85-4b37-93fd-496e2a066397": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Farma AI assistant claim unverified, TV-specific",
+  "reviewed": "2026-12-01"
+ },
+ "a8d24190-d0b8-43ea-b653-85af394641ed": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Zbirka's English mother verified (Ruth Gale)",
+  "reviewed": "2026-12-01"
+ },
+ "a8f1db55-2223-48da-bb2b-c326f9e8b0a6": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Thing played by Romanian magician, surprising",
+  "reviewed": "2026-12-01"
+ },
  "a9069ed2-b2b8-4fd0-963a-353cc233878d": {
   "verdict": "drop",
   "stop_power": 5,
@@ -2330,6 +3338,13 @@
   "note": "RTVS abolition is current politics",
   "reviewed": "2026-10-24"
  },
+ "aa090ff9-9443-4260-8a8d-7c191893d751": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Shrek from Yiddish/German fear, fun",
+  "reviewed": "2026-12-01"
+ },
  "aa1b113e-0cc3-441b-88be-c29daf7ad754": {
   "verdict": "drop",
   "stop_power": 5,
@@ -2350,6 +3365,13 @@
   "fact": "verified",
   "note": "Huge global hit and KPop crossover appeal; verified",
   "reviewed": "2026-10-24"
+ },
+ "ab402556-e5a0-4fc8-a155-88948956b3e0": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Duplicate Street Fighter topic.",
+  "reviewed": "2026-12-01"
  },
  "ac3b20f1-6b5b-4980-83ae-6fc44bd6fc85": {
   "verdict": "drop",
@@ -2491,6 +3513,27 @@
   "note": "Ironic twist",
   "reviewed": "2026-10-25"
  },
+ "b3fdcb75-a1fa-4ca7-a49b-68ab09b3dd93": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Bozi Dar Jezisek post office; name hints answer a bit",
+  "reviewed": "2026-12-01"
+ },
+ "b424f27e-df33-47e3-8397-efb60d5e3fb3": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Duplicate East of Eden; title question stronger.",
+  "reviewed": "2026-12-01"
+ },
+ "b4401e0e-90d9-4008-bb2d-5e1b5de91f02": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Duplicate Shrek question",
+  "reviewed": "2026-12-01"
+ },
  "b47c5372-ac71-42f0-8a78-a41337326a02": {
   "verdict": "keep",
   "stop_power": 7,
@@ -2518,6 +3561,13 @@
   "fact": "unverified",
   "note": "Dry Grammy result; the sample detail is niche",
   "reviewed": "2026-10-26"
+ },
+ "b6296752-b853-45a1-b2e8-f2348aa1ab50": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Niche Potter, duplicate topic.",
+  "reviewed": "2026-12-01"
  },
  "b6b5e315-eb80-47ae-bd29-e653881df319": {
   "verdict": "keep",
@@ -2554,6 +3604,13 @@
   "note": "Solid",
   "reviewed": "2026-10-25"
  },
+ "b8ce1a8e-6e7d-4334-8f95-4a8b60aafd45": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Lime wood betlem; local pride",
+  "reviewed": "2026-12-01"
+ },
  "b8dd5f56-e5b4-4a0a-a44f-0ed6be880cf9": {
   "verdict": "drop",
   "stop_power": 3,
@@ -2567,6 +3624,13 @@
   "fact": "verified",
   "note": "Good čaj/tea surprise",
   "reviewed": "2026-10-24"
+ },
+ "ba1d6d70-1ffa-4cff-8451-d09e4fcbac54": {
+  "verdict": "keep",
+  "stop_power": 8,
+  "fact": "verified",
+  "note": "Warhol's parents from Mikova, strong local hook",
+  "reviewed": "2026-12-01"
  },
  "ba4c6509-cc4a-4723-8f7d-dd1facb8f35e": {
   "verdict": "drop",
@@ -2589,12 +3653,33 @@
   "note": "Christmas tradition with twist",
   "reviewed": "2026-10-24"
  },
+ "bb9b051b-c83b-43d5-af72-b81d4c75e347": {
+  "verdict": "keep",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Pen-stump cottage, easy nostalgia",
+  "reviewed": "2026-12-01"
+ },
  "bbac6ab1-ed2b-4089-aa75-6f46c34e28f9": {
   "verdict": "drop",
   "stop_power": 5,
   "fact": "verified",
   "note": "'listy sa vyhadzujú dobrým dôvodom' missing 's' (s dobrým dôvodom)",
   "reviewed": "2026-10-24"
+ },
+ "bbcb2211-f2f3-4a38-98f0-7a9da344778f": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "unverified",
+  "note": "Calin EP unverified, niche",
+  "reviewed": "2026-12-01"
+ },
+ "bc48cf63-f0f0-43dc-bcc1-55daad0c991d": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Plain movie recall.",
+  "reviewed": "2026-12-01"
  },
  "bd028c47-d512-469b-9342-a4cfad36f008": {
   "verdict": "keep",
@@ -2609,6 +3694,20 @@
   "fact": "verified",
   "note": "Umbrella Corporation is iconic; RE (2026) topped UK and Ireland with GBP 4.2M, verified",
   "reviewed": "2026-10-26"
+ },
+ "bd210f1e-4ff1-41f9-bf04-2fcd27342484": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Triple 20 = 60 beats bull 50; surprising; film premise unverified",
+  "reviewed": "2026-12-01"
+ },
+ "bd28ae10-9001-4111-b8ef-d1319a57472c": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Dull.",
+  "reviewed": "2026-12-01"
  },
  "bd5e0d88-f829-4450-b36b-603ae1cc195d": {
   "verdict": "keep",
@@ -2631,6 +3730,20 @@
   "note": "Mace is unknown to most strangers, so the question doesn't land; low relatability",
   "reviewed": "2026-10-24"
  },
+ "bdb2af40-2386-47ac-8c86-7c0b1620ca0f": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Duplicate Godzilla topic, easy.",
+  "reviewed": "2026-12-01"
+ },
+ "bde931fe-4d53-4411-84b2-1714ed202c9d": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Rod Stewart model railway is surprising and verified",
+  "reviewed": "2026-12-01"
+ },
  "be005823-636e-4901-8384-b4c09a6ed195": {
   "verdict": "keep",
   "stop_power": 5,
@@ -2644,6 +3757,13 @@
   "fact": "verified",
   "note": "Classic surprise with luštěnina bonus",
   "reviewed": "2026-10-24"
+ },
+ "bf6ce95c-37af-4415-af05-cf474a53c864": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Dull and guessable.",
+  "reviewed": "2026-12-01"
  },
  "bfbf580b-1941-4e36-b1d8-392b118053be": {
   "verdict": "drop",
@@ -2701,6 +3821,13 @@
   "note": "Actor-name recall; low stop power",
   "reviewed": "2026-10-26"
  },
+ "c2631888-7deb-4016-9423-a1e2aeefd0a7": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Pull to refresh is a slot machine.",
+  "reviewed": "2026-12-01"
+ },
  "c28f922e-8af5-444a-92a3-0f4b54ab8ed5": {
   "verdict": "hold",
   "stop_power": 6,
@@ -2714,6 +3841,27 @@
   "fact": "verified",
   "note": "Explanation says 'Oprava fúzov' (repair) instead of 'Úprava'; easy guess anyway",
   "reviewed": "2026-10-24"
+ },
+ "c2fdc05b-409b-4288-ad02-50490ce7ae8e": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Cinderella castle Moritzburg in Germany, beloved local topic",
+  "reviewed": "2026-12-01"
+ },
+ "c301f6bb-40f9-4a31-a12d-9ee48c0ec8c8": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Math trap, classic.",
+  "reviewed": "2026-12-01"
+ },
+ "c37b0fee-2e25-4045-8d83-09d01e2190ab": {
+  "verdict": "keep",
+  "stop_power": 9,
+  "fact": "verified",
+  "note": "Pooping log, instant stop.",
+  "reviewed": "2026-12-01"
  },
  "c4faa4e9-0dd7-47f8-8183-db276c2c2a71": {
   "verdict": "hold",
@@ -2736,6 +3884,13 @@
   "note": "Answer given away by the 2015 CDPR game and its expansion names",
   "reviewed": "2026-10-26"
  },
+ "c6094354-26b3-435d-8a09-33a7501466c8": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Slang explanation, dull and not a clean question",
+  "reviewed": "2026-12-01"
+ },
  "c6beb6fe-cc7d-51fb-910e-1b4adda9d511": {
   "verdict": "drop",
   "stop_power": 2,
@@ -2743,12 +3898,33 @@
   "note": "Niche producer, time-sensitive 2026 news; unguessable | fact-check pending",
   "reviewed": "2026-10-25"
  },
+ "c70689aa-3c65-4582-ae33-42756d382e26": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Mother is the killer, classic twist.",
+  "reviewed": "2026-12-01"
+ },
+ "c7188068-ae94-4231-ac5f-ee1da4c46d11": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Grimm Cinderella gore, true and surprising",
+  "reviewed": "2026-12-01"
+ },
  "c7c4d61d-c518-42ca-afcd-773b6ebd2df3": {
   "verdict": "keep",
   "stop_power": 5,
   "fact": "verified",
   "note": "Easy pop-culture, recent",
   "reviewed": "2026-10-24"
+ },
+ "c86f9ed3-eb72-49bb-b207-8a877e19e54b": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Wagon wheel origin of Advent wreath, surprising",
+  "reviewed": "2026-12-01"
  },
  "c8c19574-5546-4dbb-be1a-6178385b8439": {
   "verdict": "keep",
@@ -2770,6 +3946,13 @@
   "fact": "verified",
   "note": "Everyday word origin",
   "reviewed": "2026-10-25"
+ },
+ "c9048a31-db31-4ac7-a4d0-1eae32859e1b": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Andersen mermaid loses tongue, true",
+  "reviewed": "2026-12-01"
  },
  "c90959f3-224a-477e-ad33-59b1dc7f9da4": {
   "verdict": "drop",
@@ -2834,6 +4017,13 @@
   "note": "Rickroll is universal; M-W added it in Sep 2026, verified",
   "reviewed": "2026-10-26"
  },
+ "cb5fae49-cf32-4d34-9dcd-41e41ade3767": {
+  "verdict": "keep",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Skewers keep braids from sliding; Czech baking sources agree",
+  "reviewed": "2026-12-01"
+ },
  "cb6137e2-ffcc-4e8e-b8f7-666bd05a9ebc": {
   "verdict": "drop",
   "stop_power": 3,
@@ -2876,6 +4066,20 @@
   "note": "Character name recall; near-duplicate of Prada 2 item",
   "reviewed": "2026-10-26"
  },
+ "ccbb570c-a8cf-44ab-a01c-8de0568f9eb9": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "unverified",
+  "note": "Weak hook, Other Mommy unverified.",
+  "reviewed": "2026-12-01"
+ },
+ "cce9052f-bda6-4937-a85c-1ffba0ec13fb": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Bart voiced by a woman originally; Dejdar",
+  "reviewed": "2026-12-01"
+ },
  "ccf9c9d4-4ba0-4749-8f63-ad7b1260c2c5": {
   "verdict": "keep",
   "stop_power": 6,
@@ -2896,6 +4100,13 @@
   "fact": "verified",
   "note": "Iconic, guessable, nice two-collections story; source is a geocache page, facts confirmed by search",
   "reviewed": "2026-10-24"
+ },
+ "cde82f5d-1e2d-4895-a911-9fbed03d07c0": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Jasper, surprising.",
+  "reviewed": "2026-12-01"
  },
  "ce7f2832-5a16-43b6-bd7a-245a20a1de50": {
   "verdict": "drop",
@@ -2925,12 +4136,26 @@
   "note": "Strong brand-origin surprise | FACT: Explanation 'Nokia spent its first century making pulp, rubber boots and cables' is inaccurate: the 1865 company made only paper/pulp; Finnish Rubber Works (1898) and Finnish Cable Works (1912) were separate firms merged into Nokia Corporation in 1967 (~102 years). Answer 'paper pulp' is correct.",
   "reviewed": "2026-10-25"
  },
+ "d0d07960-4729-47fc-8a6a-8cb04780aabe": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Textbook music-history recall",
+  "reviewed": "2026-12-01"
+ },
  "d192e405-c28d-4d82-807f-bd48e943fae2": {
   "verdict": "keep",
   "stop_power": 7,
   "fact": "verified",
   "note": "Czech song gone global",
   "reviewed": "2026-10-24"
+ },
+ "d197d6d2-d96b-4598-90c4-c2c78f05809b": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Fake film inside Home Alone, strong true/false.",
+  "reviewed": "2026-12-01"
  },
  "d1bf4941-3ce7-486c-b019-67ea3050ce04": {
   "verdict": "keep",
@@ -2945,6 +4170,13 @@
   "fact": "verified",
   "note": "Fine",
   "reviewed": "2026-10-25"
+ },
+ "d298696a-e6b9-4a7f-be40-a4de2f4787b1": {
+  "verdict": "drop",
+  "stop_power": 3,
+  "fact": "verified",
+  "note": "Dull.",
+  "reviewed": "2026-12-01"
  },
  "d360d634-7904-448c-9a98-c8b71fe8ccc9": {
   "verdict": "keep",
@@ -3016,6 +4248,13 @@
   "note": "Too obvious, no surprise | fact-check pending",
   "reviewed": "2026-10-25"
  },
+ "d5d0f63a-cfa1-49bd-9c2a-38b247b5977c": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Dull, dark true crime, Monster duplicate",
+  "reviewed": "2026-12-01"
+ },
  "d5ee198f-5fa2-4b18-985d-73e74458756f": {
   "verdict": "drop",
   "stop_power": 4,
@@ -3036,6 +4275,20 @@
   "fact": "verified",
   "note": "Strong wait-really",
   "reviewed": "2026-10-25"
+ },
+ "d64b4209-e8c3-43e6-ba3e-38a5a0dab519": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Moonwalk debut.",
+  "reviewed": "2026-12-01"
+ },
+ "d675ab70-57f5-4ef4-8b62-0b6fdafff97f": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Prune men, quirky.",
+  "reviewed": "2026-12-01"
  },
  "d6ae2464-80b1-4933-b0c2-daa831429d4c": {
   "verdict": "drop",
@@ -3058,6 +4311,13 @@
   "note": "Time-sensitive niche K-pop/Hot Ones claim; source does not support it | fact-check pending",
   "reviewed": "2026-10-25"
  },
+ "d725aeff-1cae-44b1-9650-9200469db3ca": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Plain recall; fairy-tale cluster has stronger ones",
+  "reviewed": "2026-12-01"
+ },
  "d743dc60-dc25-4f1c-a1fe-26f20b947510": {
   "verdict": "drop",
   "stop_power": 4,
@@ -3072,6 +4332,13 @@
   "note": "Stalinov štít is a genuine fakt? moment, guessable (highest peak)",
   "reviewed": "2026-10-24"
  },
+ "d788d6be-2129-425f-83f9-29f1abdca677": {
+  "verdict": "hold",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Totoro cameo true, but explanation says he has lines; he does not speak",
+  "reviewed": "2026-12-01"
+ },
  "d7e2f0e2-6b8f-4171-b691-c9ce9af954e9": {
   "verdict": "keep",
   "stop_power": 6,
@@ -3085,6 +4352,13 @@
   "fact": "wrong",
   "note": "Surprising origin of an everyday thing (Denso Wave, per the official site; not web-checked) | FACT (wrong): 'Denso Wave, a Toyota subsidiary' overstated: source says Denso Wave is a division of DENSO, which is only Toyota-affiliated (Toyota group), not a Toyota subsidiary. Rest (1994, auto parts tracking, more data than barcode, fast reading) confirmed. | HOLD until fixed in the app",
   "reviewed": "2026-10-24"
+ },
+ "d80c4f5f-601c-48a3-ae09-17ae040d2b0c": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Gun emoji changed, relatable.",
+  "reviewed": "2026-12-01"
  },
  "d85c3cf1-f2c1-4a9f-a183-c0b997bd4a82": {
   "verdict": "keep",
@@ -3107,6 +4381,13 @@
   "note": "Guess-the-name recall, gamer niche",
   "reviewed": "2026-10-26"
  },
+ "d99e581d-801b-4e71-937e-444e31c97329": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Adela first Slovak at Coachella (April 2027); verified, timely",
+  "reviewed": "2026-12-01"
+ },
  "d9c655e9-01c4-4651-99bb-bf76eb2c7dee": {
   "verdict": "keep",
   "stop_power": 6,
@@ -3120,6 +4401,13 @@
   "fact": "verified",
   "note": "Popular fact with fresh twist (heart stops when swimming)",
   "reviewed": "2026-10-25"
+ },
+ "daab6b98-c97b-492b-8a8e-8b61be843f57": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Timely for Dec 5, surprising for many",
+  "reviewed": "2026-12-01"
  },
  "dad5cc85-3ab1-43f6-a34b-d49a7ef93a04": {
   "verdict": "drop",
@@ -3177,6 +4465,13 @@
   "note": "Relatable supermarket brands, odd-one-out works in 5 s",
   "reviewed": "2026-10-24"
  },
+ "ddd0bf65-0fb0-4c41-ab4b-8bf242a730ac": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Carp in bathtub is a relatable SK ritual",
+  "reviewed": "2026-12-01"
+ },
  "de088f81-1ebc-4c95-82b1-b9052aec875e": {
   "verdict": "drop",
   "stop_power": 4,
@@ -3190,6 +4485,27 @@
   "fact": "verified",
   "note": "Everyday object with clear 'skunk' payoff",
   "reviewed": "2026-10-24"
+ },
+ "de84ee2e-1fcd-4bd8-9793-b9479286fd9f": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Silent Night guitar, well known but fun",
+  "reviewed": "2026-12-01"
+ },
+ "de8b184f-097b-490c-9d5b-337532ebfa03": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "unverified",
+  "note": "Guessable, queue claim unverified.",
+  "reviewed": "2026-12-01"
+ },
+ "deda86ad-bb41-41a6-83e4-9e0c4b8d068c": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Il Boemo = the Czech; Dyk played Myslivecek",
+  "reviewed": "2026-12-01"
  },
  "df5d56fd-16e5-460b-8a3d-5f1dc8aa6b33": {
   "verdict": "keep",
@@ -3226,12 +4542,26 @@
   "note": "Hour-long single takes: strong 'how?' hook",
   "reviewed": "2026-10-26"
  },
+ "e1008dff-b5a1-4dbe-ace2-f79b9ba8a7ce": {
+  "verdict": "drop",
+  "stop_power": 5,
+  "fact": "unverified",
+  "note": "Claim of never mechanised is disputed.",
+  "reviewed": "2026-12-01"
+ },
  "e159eaf3-f943-47dd-8db3-2f3eb9656f45": {
   "verdict": "keep",
   "stop_power": 5,
   "fact": "verified",
   "note": "Well known but solid",
   "reviewed": "2026-10-25"
+ },
+ "e17a7df7-6a7d-4b3e-8413-2b344b8db2d7": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "No rescue in the original, surprising.",
+  "reviewed": "2026-12-01"
  },
  "e1998d5d-91c0-4331-b463-d384347f1742": {
   "verdict": "drop",
@@ -3247,6 +4577,20 @@
   "note": "Answer 'maso nezkazí' ungrammatical (missing 'se'); answer obvious",
   "reviewed": "2026-10-24"
  },
+ "e26b74ea-2760-4253-a016-6b063e54bd17": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Kate Bush revival, well-known story.",
+  "reviewed": "2026-12-01"
+ },
+ "e2e0e2d1-52a6-4c88-959a-0b2b6a7930a6": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Easy.",
+  "reviewed": "2026-12-01"
+ },
  "e2e2a494-b15d-4864-b771-a290a84d7129": {
   "verdict": "drop",
   "stop_power": 4,
@@ -3260,6 +4604,13 @@
   "fact": "verified",
   "note": "Squid Game chant hides the national flower: good reveal; mugunghwa is Hibiscus syriacus",
   "reviewed": "2026-10-26"
+ },
+ "e4570207-704e-46cb-ac45-d94c88590313": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Folk custom stated factually; fun",
+  "reviewed": "2026-12-01"
  },
  "e49c1c8b-2ab9-4fd8-9598-96834d189c23": {
   "verdict": "drop",
@@ -3289,6 +4640,13 @@
   "note": "National pride record, guessable (7.28 ha confirmed)",
   "reviewed": "2026-10-24"
  },
+ "e5248b1e-1e68-4308-91ff-5c763ba28dc2": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Eggnog riot at West Point, fun and true.",
+  "reviewed": "2026-12-01"
+ },
  "e5298d28-1fc7-433e-809d-7d56fb2f8e71": {
   "verdict": "drop",
   "stop_power": 5,
@@ -3302,6 +4660,13 @@
   "fact": "verified",
   "note": "Duplicate of the Slavík 2025 item, too easy, flat explanation",
   "reviewed": "2026-10-24"
+ },
+ "e710ed6b-ad95-4d1c-9c8b-41861bec0247": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Jumpman, fun.",
+  "reviewed": "2026-12-01"
  },
  "e73fdb39-96db-57a7-927d-8943185e9cea": {
   "verdict": "keep",
@@ -3331,6 +4696,13 @@
   "note": "Show-title recall; fandom-niche",
   "reviewed": "2026-10-26"
  },
+ "e8509df9-fbec-429d-8de8-937f7f8e6a5c": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Too easy, regional.",
+  "reviewed": "2026-12-01"
+ },
  "e8905437-f159-4a1a-8e4f-fde3ea49bf5b": {
   "verdict": "keep",
   "stop_power": 7,
@@ -3345,6 +4717,13 @@
   "note": "Low stop power | fact-check pending",
   "reviewed": "2026-10-25"
  },
+ "e8aafca6-4e9b-4bf4-9676-49990655da71": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Voldemort and M link.",
+  "reviewed": "2026-12-01"
+ },
  "e8d2941c-f4fa-4049-bda7-75203b9ba67f": {
   "verdict": "keep",
   "stop_power": 7,
@@ -3358,6 +4737,13 @@
   "fact": "verified",
   "note": "Stranger Things is globally known; Hawkins plus the NYE 2025 cinema finale verified",
   "reviewed": "2026-10-26"
+ },
+ "e8fd80d6-c2d7-4ab6-a244-80282d752524": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Kryštof Cesta with Klus, true",
+  "reviewed": "2026-12-01"
  },
  "e8fdb87f-085d-4bcb-b881-0ea4f872a3b0": {
   "verdict": "drop",
@@ -3401,12 +4787,26 @@
   "note": "Reality show format tweak, low stop power",
   "reviewed": "2026-10-26"
  },
+ "ec01636c-727d-4984-88b0-3da7d3a5c41a": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Too easy.",
+  "reviewed": "2026-12-01"
+ },
  "ed1c2fb7-db96-468c-9073-1e35517d9927": {
   "verdict": "drop",
   "stop_power": 5,
   "fact": "unverified",
   "note": "Question gives the answer away (night-singing, chirps) | fact-check pending",
   "reviewed": "2026-10-25"
+ },
+ "edba7233-a419-4df7-96a1-1c99a8278ff0": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "First European escape room was Budapest (ParaPark)",
+  "reviewed": "2026-12-01"
  },
  "ee19cc76-0491-404c-a592-1532fec82229": {
   "verdict": "keep",
@@ -3436,6 +4836,13 @@
   "note": "Low stop power | fact-check pending",
   "reviewed": "2026-10-25"
  },
+ "ef267f5b-b7eb-43a6-a29e-06dbae4f6ac5": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Easy; duplicate with Gangnam Style.",
+  "reviewed": "2026-12-01"
+ },
  "ef458c41-a541-42e1-8950-8ccf4aa7b157": {
   "verdict": "keep",
   "stop_power": 5,
@@ -3449,6 +4856,13 @@
   "fact": "verified",
   "note": "Execution topic: unpleasant; violates the no-tragedies rule",
   "reviewed": "2026-10-24"
+ },
+ "efbc8e68-eb61-486e-8ffd-7463f3406b94": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Easy and short-lived TV trivia",
+  "reviewed": "2026-12-01"
  },
  "eff998ec-f106-45c0-a83c-3408861bf667": {
   "verdict": "keep",
@@ -3499,6 +4913,13 @@
   "note": "Relatable sound",
   "reviewed": "2026-10-25"
  },
+ "f295c6f8-2f2a-4ea6-84a2-bdb91f47d05e": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Po's goose father, funny",
+  "reviewed": "2026-12-01"
+ },
  "f30607ef-bf42-4deb-9107-8078a4eca141": {
   "verdict": "keep",
   "stop_power": 7,
@@ -3541,6 +4962,13 @@
   "note": "Fun dialect item | FACT: Source unreachable (connection refused) and no other source found confirming sumny from German schon.",
   "reviewed": "2026-10-25"
  },
+ "f425cbc6-c42e-44cc-8656-c8d4120a00cd": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "unverified",
+  "note": "Easy; explanation dubious.",
+  "reviewed": "2026-12-01"
+ },
  "f536223a-a81e-4448-9cc0-eb3a46d9db8e": {
   "verdict": "drop",
   "stop_power": 3,
@@ -3555,12 +4983,26 @@
   "note": "US-only geography, and it repeats the Maine answer of the stronger Africa question",
   "reviewed": "2026-10-24"
  },
+ "f58249c3-9ead-4c4c-b2e3-1d2724d5f2ae": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "KCD Henry son of blacksmith",
+  "reviewed": "2026-12-01"
+ },
  "f58b5137-b5a0-4390-b233-50941e7c0d0c": {
   "verdict": "keep",
   "stop_power": 5,
   "fact": "verified",
   "note": "Lavi sequel: local hit everyone half-knows",
   "reviewed": "2026-10-26"
+ },
+ "f5b5bf18-4847-4058-9cc8-a19075111485": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Lion King working title King of the Jungle",
+  "reviewed": "2026-12-01"
  },
  "f5c21a5b-9d64-4910-8b54-d643787af029": {
   "verdict": "keep",
@@ -3582,6 +5024,13 @@
   "fact": "verified",
   "note": "Known superstition, guessable",
   "reviewed": "2026-10-24"
+ },
+ "f64d54d4-caf1-4561-8c98-1e2a5d612b82": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Niche British tradition.",
+  "reviewed": "2026-12-01"
  },
  "f6d2289b-2aa4-4e1b-a0a8-ecb04c5973bd": {
   "verdict": "keep",
@@ -3610,6 +5059,27 @@
   "fact": "verified",
   "note": "Good",
   "reviewed": "2026-10-25"
+ },
+ "f78d1497-d820-4b5c-be43-3b29a42afbe8": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Guessable.",
+  "reviewed": "2026-12-01"
+ },
+ "f7c54f11-57fa-4b82-a63a-c3d32199b689": {
+  "verdict": "keep",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Kate Bush revival, known but fine",
+  "reviewed": "2026-12-01"
+ },
+ "f7ebaa25-fb05-4ab9-8784-a98c33654c95": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "unverified",
+  "note": "Gurkerl being merged into Knuspr, can change",
+  "reviewed": "2026-12-01"
  },
  "f85d20c3-823e-4527-9567-4854abfad218": {
   "verdict": "keep",
@@ -3646,6 +5116,13 @@
   "note": "Local, euro-coin hook",
   "reviewed": "2026-10-24"
  },
+ "f95dd98d-5abe-4c7c-a641-fd27f23d049d": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Paper cap of Vecernicek boy confirmed",
+  "reviewed": "2026-12-01"
+ },
  "fa43caf4-a56d-4f31-8677-cb443ee2ec97": {
   "verdict": "drop",
   "stop_power": 4,
@@ -3659,6 +5136,13 @@
   "fact": "unverified",
   "note": "Niche Indian streaming trivia; dry",
   "reviewed": "2026-10-26"
+ },
+ "fa75e1b8-a652-4390-a452-aac6f751159f": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Jiminy sings the Disney tune.",
+  "reviewed": "2026-12-01"
  },
  "fac1dc7c-3e47-4fb8-9985-cf1bf3e19ca2": {
   "verdict": "keep",
@@ -3702,12 +5186,40 @@
   "note": "Textbook biology | fact-check pending",
   "reviewed": "2026-10-25"
  },
+ "fbcf6ecb-a9d0-4652-b0fd-f7a483b7de30": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Too easy; 2026 premise",
+  "reviewed": "2026-12-01"
+ },
+ "fbedb53b-a829-4a55-ad68-cd0811553034": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Rumcajs was a cobbler; nostalgic but easy",
+  "reviewed": "2026-12-01"
+ },
  "fbfdb7c4-5b6a-41c8-99c0-beafbbd40e91": {
   "verdict": "keep",
   "stop_power": 6,
   "fact": "verified",
   "note": "d10 is not a Platonic solid: neat 'aha' for gamers and geeks; verified",
   "reviewed": "2026-10-26"
+ },
+ "fccfc7dd-9d3f-4ae3-92b4-cda090355c51": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Textbook; duplicate topic with Advent wreath question",
+  "reviewed": "2026-12-01"
+ },
+ "fd38ff6a-f9cb-4d88-a4c0-1963910c588c": {
+  "verdict": "keep",
+  "stop_power": 5,
+  "fact": "verified",
+  "note": "Jonatan, nostalgia, easy",
+  "reviewed": "2026-12-01"
  },
  "fdb1ebee-5e24-4b6b-a5a5-a2d070d1ffd4": {
   "verdict": "drop",
@@ -3716,12 +5228,40 @@
   "note": "Duplicate trafika topic; weaker of the two",
   "reviewed": "2026-10-24"
  },
+ "fdf54565-90f5-4618-a273-f280831e9a6e": {
+  "verdict": "keep",
+  "stop_power": 7,
+  "fact": "verified",
+  "note": "Wednesday dance TikTok trivia verified",
+  "reviewed": "2026-12-01"
+ },
+ "fe09f800-0458-4a86-8fee-192c816081ba": {
+  "verdict": "drop",
+  "stop_power": 4,
+  "fact": "verified",
+  "note": "Easy guess, UK-specific.",
+  "reviewed": "2026-12-01"
+ },
  "fe87d67d-dac9-414d-ab4d-9ff3e4873ef9": {
   "verdict": "drop",
   "stop_power": 5,
   "fact": "verified",
   "note": "Greenland is a live political issue (US annexation push); comments would turn political",
   "reviewed": "2026-10-24"
+ },
+ "ff1056ea-9f9e-463b-a4f5-7d33b53865ef": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Packeta international name, true",
+  "reviewed": "2026-12-01"
+ },
+ "ff29f102-46ab-4eae-9a67-30c0fe0a932f": {
+  "verdict": "keep",
+  "stop_power": 6,
+  "fact": "verified",
+  "note": "Psycho chocolate syrup, classic trivia",
+  "reviewed": "2026-12-01"
  },
  "ff30fdb2-2f8f-4df5-929c-9a837e4c0895": {
   "verdict": "keep",
@@ -3743,6 +5283,13 @@
   "fact": "verified",
   "note": "perník = pepřník surprise",
   "reviewed": "2026-10-24"
+ },
+ "ffc54a77-485c-41c6-a0d4-a6778e51075e": {
+  "verdict": "hold",
+  "stop_power": 8,
+  "fact": "verified",
+  "note": "Strong fact but Czech 'herců' in explanation; fix to Slovak 'hercov'",
+  "reviewed": "2026-12-01"
  },
  "ffe2b860-714d-4346-aadc-df4a2bca9c9c": {
   "verdict": "keep",

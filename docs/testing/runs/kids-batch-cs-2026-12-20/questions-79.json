@@ -1,0 +1,2518 @@
+[
+ {
+  "id": "ac61bb9f-defd-5797-9745-fb96ddb948e0",
+  "question": "Ze které země pochází LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "LEGO vyrábí rodinná firma, která sídlí v dánském městě Billund.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Lego",
+  "source_excerpt": "Lego (oficiálně stylizováno vždy LEGO) je řada stavebnicových produktů, vyráběných rodinnou společností The Lego Group sídlící v dánském Billundu.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-01",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Ze Švédska",
+   "b": "Z Německa",
+   "c": "Z Dánska",
+   "d": "Z Itálie"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "7b9d9f09-1db0-5b89-9bee-afa66c3d133f",
+  "question": "Co česky znamenají dánská slova, ze kterých vzniklo jméno LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Jméno LEGO vzniklo z dánského leg godt, což česky znamená hraj si dobře.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Lego",
+  "source_excerpt": "Název Lego byl o dva roky později (1934) vytvořen z dánské věty leg godt, což česky znamená „hraj si dobře“.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Hraj si dobře",
+  "alternative_answers": [
+   "hraj dobře",
+   "hrej si dobře",
+   "hrát si dobře"
+  ]
+ },
+ {
+  "id": "061906b3-d79f-577e-b708-0f3e47670a54",
+  "question": "Z jakého materiálu vyráběl zakladatel firmy LEGO své první hračky?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Zakladatel firmy LEGO byl truhlář a začínal s dřevěnými hračkami.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "The Lego Group began in the workshop of Ole Kirk Christiansen (1891–1958), a carpenter from Billund, Denmark, who began making wooden toys in 1932.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Ze dřeva",
+  "alternative_answers": [
+   "dřevo",
+   "z dřeva",
+   "dřevěné"
+  ]
+ },
+ {
+  "id": "0fcbe532-dafe-59c0-8e2c-81c1723bdfa9",
+  "question": "Jaký je plast, než z něj stroj vyrobí kostičku LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Plast se zahřívá tak dlouho, až je měkký jako těsto.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "The ABS plastic is heated to 232 °C (450 °F) until it reaches a dough-like consistency.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Tvrdý jako kámen",
+   "b": "Měkký jako těsto",
+   "c": "Sypký jako písek"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "ee13493c-1d81-5440-b82c-d159cb8fd289",
+  "question": "Jak dlouho chladne nová kostička LEGO ve formě?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Plast se vstříkne do formy a kostička vychladne asi za 15 sekund.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "It is then injected into the moulds using forces of between 25 and 150 tonnes and takes approximately 15 seconds to cool.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-05",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Celý den",
+   "b": "Asi hodinu",
+   "c": "Asi 15 sekund"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "f62b9dcc-ad78-5ede-97f7-32af1ff1275a",
+  "question": "Dá se dnešní kostička LEGO spojit s kostičkou, se kterou si hrál dědeček?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Kostičky LEGO z roku 1958 do sebe pořád zapadají s těmi dnešními.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "Lego bricks from 1958 still interlock with those made presently, and Lego sets for young children are compatible with those made for teenagers.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-06",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Ano",
+  "alternative_answers": [
+   "ano, dá",
+   "dá",
+   "jo"
+  ]
+ },
+ {
+  "id": "cd266bf4-e302-5149-a76a-32f6eebbf008",
+  "question": "Jak vysoká by musela být věž z kostiček LEGO, aby se ta nejspodnější rozmáčkla?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "hard",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Podle výpočtu by se spodní kostička 2x2 rozmáčkla až pod věží vysokou 3 591 metrů.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "Since an average 2×2 Lego brick has a mass of 1.152 grams (0.0406 oz), according to their calculations it would take a stack of 375,000 bricks to cause the bottom brick to collapse, which represents a stack 3,591 metres (11,781 ft) in height.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-07",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Přes tři kilometry",
+   "b": "Jako stůl",
+   "c": "Jako rodinný dům"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "57b6c3f7-969f-5b1e-bd09-8d238f105328",
+  "question": "Kde lidé celá léta nacházeli kostičky LEGO, které spadly z lodi do moře?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Vlna spláchla z lodi přes pět milionů dílků a moře je pak léta vyplavovalo na břeh.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "In 1997, more than five million Lego pieces were swept into the sea when a wave hit a cargo ship off the coast of Cornwall, England. Pieces have washed up over the ensuing decades, attracting attention from news outlets and social media.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na plážích",
+  "alternative_answers": [
+   "na pláži",
+   "na pobřeží",
+   "na břehu"
+  ]
+ },
+ {
+  "id": "ce56c08e-ebc6-53ea-86d3-f6d548f5ad27",
+  "question": "Kam dopravili kosmonauti stavebnice LEGO, aby zkoumali, jak se chovají ve stavu beztíže?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Kosmonauti vzali 13 stavebnic LEGO na Mezinárodní vesmírnou stanici.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Lego",
+  "source_excerpt": "Roku 2011 dopravili kosmonauti 13 stavebnic Lego na Mezinárodní vesmírnou stanici (ISS), kde studovali její chování v mikrogravitaci.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-09",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na vesmírnou stanici",
+  "alternative_answers": [
+   "na Mezinárodní vesmírnou stanici",
+   "na ISS",
+   "ISS"
+  ]
+ },
+ {
+  "id": "e4549ab2-5dcc-5899-ae22-319875219012",
+  "question": "K jaké planetě doletěly ve vesmírné sondě tři minifigurky LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "hard",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Sonda Juno vezla tři minifigurky až na oběžnou dráhu kolem Jupiteru.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "NASA's Juno spacecraft which entered orbit around the planet Jupiter in 2016 carries three specially commissioned minifigures on board.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "K Jupiteru",
+  "alternative_answers": [
+   "Jupiter",
+   "na Jupiter",
+   "k planetě Jupiter"
+  ]
+ },
+ {
+  "id": "7298eb82-ea5d-5303-91fc-5f8a8789757e",
+  "question": "Jaké písmeno připomíná ruka minifigurky?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Ruka ve tvaru písmene C udrží spoustu doplňků i kostiček.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "The hands of a minifigure resemble the letter C, which allows them to hold many Lego accessories as well as bricks, tiles, and plates.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-11",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "C",
+  "alternative_answers": [
+   "céčko",
+   "písmeno C",
+   "cé"
+  ]
+ },
+ {
+  "id": "def591c5-01f4-558a-b264-a0c380041291",
+  "question": "Jakou barvu obličeje mají klasické minifigurky LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Minifigurky byly dlouho jen žluté, jiné barvy pleti přišly až později.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "In 2003, the first minifigures with naturalistic skin tones (as opposed to the yellow used until this point) were released, as part of the Lego Basketball theme",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Žlutou",
+  "alternative_answers": [
+   "žlutá",
+   "žluté",
+   "žlutý"
+  ]
+ },
+ {
+  "id": "1994b82c-4a0b-50ff-b5c1-dfb58d9c8eb6",
+  "question": "Jaký obličej měly první minifigurky LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Měly jen dvě černé tečky místo očí a černý úsměv.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "As these were made into pieces, the company decided to give them a simple facial expression, rendered as two solid black dots for eyes and a smile painted in solid black",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-13"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-13",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Brýle a knír",
+   "b": "Velké modré oči",
+   "c": "Dvě tečky a úsměv"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "18f131b5-f633-5bf7-b331-6ee3b23a6fc3",
+  "question": "Co má minifigurka navrchu hlavy, aby se na ni dala nacvaknout kostička?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Na hlavě je stejně velký výstupek jako na kostičkách, takže na ni jde kostička nasadit.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "The heads have a stud on top which is the same size as studs on standard Lego bricks which could allow one to be placed on it.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-14",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Výstupek",
+  "alternative_answers": [
+   "čudlík",
+   "výstupek jako na kostičce",
+   "puntík"
+  ]
+ },
+ {
+  "id": "1419e9dd-4a67-5b92-8841-369856f600e1",
+  "question": "Jak vysoká je obyčejná minifigurka LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Běžná minifigurka je vysoká asi 4 centimetry.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "The height of a typical minifigure is 4 centimetres (1.6 in).",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-15"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-15",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Asi 2 centimetry",
+   "b": "Asi 4 centimetry",
+   "c": "Asi 8 centimetrů",
+   "d": "Asi 12 centimetrů"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "8ecc5ac8-64ec-55fb-b80e-74422ee6cadf",
+  "question": "Na kolik dílů bývá minifigurka rozložená v nové stavebnici?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "V krabici bývá zvlášť hlava, trup a nohy.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "Minifigures are usually packaged as three separate parts in Lego sets: head, torso and legs.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-16",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na tři",
+  "alternative_answers": [
+   "tři",
+   "3",
+   "na tři díly"
+  ]
+ },
+ {
+  "id": "23ff5aa6-ff1f-595c-abc3-7a1244154e2f",
+  "question": "Co mají někteří LEGO piráti místo ruky?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "LEGO piráti dostali háky místo rukou a dřevěné nohy.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "In 1989 for the launch of Pirates theme, some minifigures also included hooks for hands, as well as peg legs; this was the first departure from the traditional body parts.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-17"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-17",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Hák",
+  "alternative_answers": [
+   "háček",
+   "hák místo ruky"
+  ]
+ },
+ {
+  "id": "1b5cb2d6-a4a7-5d72-aa78-8b316c4ea4ae",
+  "question": "Která postava z Harryho Pottera má v LEGO větší minifigurku než ostatní?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Hagrid je napůl obr, a tak má větší tělo minifigurky.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "Hagrid, the half-giant character from the Harry Potter series uses a larger minifigure body, with only the head being separable.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-18"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-18",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Hagrid",
+  "alternative_answers": [
+   "Rubeus Hagrid"
+  ]
+ },
+ {
+  "id": "5c25863e-02c2-5a08-8aba-6418e586af60",
+  "question": "Jaké nohy mají minifigurky dětí nebo mistra Yody?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Malé postavy dostávají kratší nohy, které se v bocích neohýbají.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+  "source_excerpt": "Shorter legs, without joints at the hip, are sometimes used to create minifigures which are shorter in stature than standard figures (i.e. children, dwarfs, gnomes, goblins, Ewoks and other small characters like Yoda or The Penguin).",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-19"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-19",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Krátké",
+  "alternative_answers": [
+   "kratší",
+   "krátké nohy",
+   "malé"
+  ]
+ },
+ {
+  "id": "4e6bd3f9-e5fd-5349-ba66-37cc55c3c4df",
+  "question": "Kolikrát je kostka Duplo delší než stejná obyčejná kostička LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Kostky Duplo jsou dvakrát delší, širší i vyšší, takže se malým dětem lépe drží.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Duplo",
+  "source_excerpt": "Duplo bricks are twice the size of traditional Lego bricks in each of their three dimensions, making them easier to handle and less likely to be swallowed and choked on by younger children.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-20"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-20",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Dvakrát",
+  "alternative_answers": [
+   "dvakrát delší",
+   "2krát",
+   "dvojnásobně"
+  ]
+ },
+ {
+  "id": "a99deb4d-5aba-5d98-ad8a-56eba053aadf",
+  "question": "Co dostanou děti v Legolandu, když projedou autoškolu s malými autíčky?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Po projetí malých silnic dostane dítě dětský řidičský průkaz.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Legoland",
+  "source_excerpt": "Autíčka jedou po malé síti silnic, po jejichž absolvování dítě obdrží dětský řidičský průkaz.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-21"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-21",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Řidičský průkaz",
+  "alternative_answers": [
+   "řidičák",
+   "dětský řidičský průkaz",
+   "dětský řidičák"
+  ]
+ },
+ {
+  "id": "cc882571-ae9d-50ab-b8f3-abc984606306",
+  "question": "Jak se jmenuje část Legolandu se zmenšenými slavnými stavbami z celého světa?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Miniland je vesnička z modelů slavných budov postavených z milionů kostiček LEGO.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Legoland",
+  "source_excerpt": "Např. v každém parku se nachází Lego miniland, což je modelová vesnice obsahující modely pamětihodností a významných budov z celého světa, vytvořené z milionů pravých Lego kostek.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-22"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-22",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Miniland",
+  "alternative_answers": [
+   "Lego Miniland",
+   "Mini Land"
+  ]
+ },
+ {
+  "id": "109436ad-f889-50ca-bd3a-3ac832a578b9",
+  "question": "Ve kterém dánském městě je nejstarší Legoland?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Legoland v Billundu je nejstarší ze všech Legolandů.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Legoland",
+  "source_excerpt": "Legoland Billund byl otevřen v roce 1968 a je tak nejstarším z celého řetězce parků.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-23"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-23",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "V Billundu",
+  "alternative_answers": [
+   "Billund",
+   "v Billund"
+  ]
+ },
+ {
+  "id": "6222ecab-15c0-54a2-914c-3c1e9765f50a",
+  "question": "Co nechal majitel firmy LEGO postavit v Billundu, aby mohl hračky snáz prodávat do světa?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "hard",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Majitel firmy začal stavět billundské letiště, aby se hračky LEGO lépe prodávaly po celém světě.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/The_Lego_Group",
+  "source_excerpt": "In 1961, Christiansen built the beginning of Billund Airport to facilitate the sale of Lego toys around the world.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-24"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-24",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Letiště",
+  "alternative_answers": [
+   "letiště Billund"
+  ]
+ },
+ {
+  "id": "21cd64f5-d858-5045-b9f8-fd298be343f5",
+  "question": "Který živel ovládá Kai, červený nindža z LEGO Ninjago?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Kai je červený nindža a mistr ohně.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Ninjago",
+  "source_excerpt": "Kai – The red ninja, Elemental Master of Fire and older brother of Nya.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-25"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-25",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Oheň",
+  "alternative_answers": [
+   "ohně",
+   "oheň a plameny"
+  ]
+ },
+ {
+  "id": "03a493ac-64d6-56eb-a3d6-7d2c88c60065",
+  "question": "Který nindža z LEGO Ninjago je ve skutečnosti robot?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Zane je bílý nindža ledu a zároveň nindroid, tedy robot.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Ninjago",
+  "source_excerpt": "Zane Julien – The white/titanium ninja, Elemental Master of Ice, \"nindroid\" (android)",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-26"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-26",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zane",
+  "alternative_answers": [
+   "Zane Julien"
+  ]
+ },
+ {
+  "id": "c38d8827-51cd-5cf4-97ae-aa29de260066",
+  "question": "Jakou barvu má legendární nindža Lloyd z LEGO Ninjago?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Lloyd je legendární Zelený nindža.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Ninjago",
+  "source_excerpt": "Lloyd Garmadon – The legendary Green Ninja, Elemental Master of Life and the son of Lord Garmadon and Misako.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-27"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-27",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zelenou",
+  "alternative_answers": [
+   "zelená",
+   "zelený"
+  ]
+ },
+ {
+  "id": "f5be793d-4cf3-5912-aec1-2fe4dc33e0ea",
+  "question": "Jak se jmenuje starý moudrý učitel nindžů z LEGO Ninjago?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Mistr Wu je jejich prastarý a moudrý učitel umění Spinjitzu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Ninjago",
+  "source_excerpt": "They are also trained in the fictional martial art of \"Spinjitzu\" by their ancient and wise teacher, Master Wu, giving them the ability to fight against the forces of evil.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-28"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-28",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Mistr Wu",
+  "alternative_answers": [
+   "Wu",
+   "Sensei Wu"
+  ]
+ },
+ {
+  "id": "ab70fdd3-6032-53ba-9921-4c983680362f",
+  "question": "Koho si děti vybraly za padouchy, když se vymýšlelo LEGO Ninjago?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Děti si ze šesti možností nejvíc vybraly kostlivce, protože jim připadali jako opravdoví padouši.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Ninjago",
+  "source_excerpt": "The children in the research groups were given the choice of six options, including monkeys, skeletons, robots and lizard people. The overwhelming preference was for skeletons, which the children considered to be \"real\" fantasy villains.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-29"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-29",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Opice",
+   "b": "Kostlivce",
+   "c": "Roboty",
+   "d": "Ještěří lidi"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "a32690df-4041-5f55-a43b-d55867626582",
+  "question": "Kdo je povoláním Emmet, hlavní hrdina filmu LEGO příběh?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Emmet je obyčejný stavební dělník z města Bricksburg.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/The_Lego_Movie",
+  "source_excerpt": "Eight and a half years later, in Bricksburg, optimistic but unimaginative construction worker Emmet Brickowski falls into a pit and finds the Piece of Resistance.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-30"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-30",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Stavební dělník",
+  "alternative_answers": [
+   "stavbař",
+   "stavař",
+   "dělník na stavbě",
+   "staví domy"
+  ]
+ },
+ {
+  "id": "551c2ed3-d1da-57f1-b0b6-cb8f8dc5c7bb",
+  "question": "Co chtěl padouch ve filmu LEGO příběh udělat se vším ve světě LEGO?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Zlý podnikatel chtěl všechno ve světě LEGO slepit, aby to bylo podle něj dokonalé.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/The_Lego_Movie",
+  "source_excerpt": "The story focuses on Emmet Brickowski (Pratt), an ordinary Lego minifigure who is believed to be \"the Special\" and destined to help a resistance movement stop a tyrannical businessman (Ferrell) from gluing everything in the Lego universe into his vision of perfection.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-31"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-31",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Všechno slepit",
+  "alternative_answers": [
+   "slepit",
+   "slepit to",
+   "zalepit",
+   "slepit lepidlem"
+  ]
+ },
+ {
+  "id": "308aa015-63c1-583f-8cd3-61d4659c30a7",
+  "question": "Jak natočili film LEGO příběh?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Film měl vypadat jako z opravdových kostiček, ale všechno vzniklo počítačovou animací.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/The_Lego_Movie",
+  "source_excerpt": "While Lord and Miller wanted to make the film's animation replicate stop motion, everything was done through computer animation, with the animation rigs following the same articulation limits actual Lego figures have.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-32"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-32",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Fotili opravdové kostičky",
+   "b": "Natočili herce v kostýmech",
+   "c": "Animovali ho na počítači"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "43188483-c024-5eb8-92be-8dbfd8776bf2",
+  "question": "Ve kterém městě se odehrávají stavebnice LEGO Friends?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Stavebnice LEGO Friends ukazují všední život ve vymyšleném městečku Heartlake City.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Friends",
+  "source_excerpt": "Lego Friends is set in the fictional town of Heartlake City, where sets depict scenes from the character's day-to-day lives.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-33"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-33",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "V Heartlake City",
+  "alternative_answers": [
+   "Heartlake City",
+   "Heartlake",
+   "v Heartlaku"
+  ]
+ },
+ {
+  "id": "da8029cb-cde6-5063-b10e-2f30e53fc2d5",
+  "question": "Díky jakým dílkům se stroje z LEGO Technic opravdu hýbou?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "LEGO Technic má ozubená kola, osy a kolíky, ze kterých se staví fungující stroje.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego_Technic",
+  "source_excerpt": "Technic sets are characterized by their use of special pieces, such as gears, axles, and pins, which allow the construction of working mechanisms and mechanical structures.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-34"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-34",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Díky lepidlu",
+   "b": "Díky ozubeným kolům",
+   "c": "Díky barevným nálepkám"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "c68ec404-f814-5532-aade-326a0391ce1a",
+  "question": "Kolik výstupků má kostička LEGO, které se říká dva krát čtyři?",
+  "topic": "LEGO",
+  "category": "family-lego",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Kostička dva krát čtyři má dvě řady po čtyřech výstupcích, tedy osm.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Lego",
+  "source_excerpt": "Six bricks of 2 × 4 studs can be combined in 915,103,765 ways.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "lego-cs-35"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "lego-cs-35",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Osm",
+  "alternative_answers": [
+   "8"
+  ]
+ },
+ {
+  "id": "0db0677a-f7aa-5c4d-93bc-f392469fa635",
+  "question": "Která příšera vznikla z chyby při tvorbě modelu prasete?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Při tvorbě modelu prasete omylem vzniklo vzpřímené tělo a z něj se stal creeper.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Creeper",
+  "source_excerpt": "A mistake in creating the model for pigs lead to an upright body, which was then used for creepers.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-01",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Creeper",
+  "alternative_answers": [
+   "creeper",
+   "krípr",
+   "kríper",
+   "creepr"
+  ]
+ },
+ {
+  "id": "a72949a3-6ee9-5856-9078-214991ef3df9",
+  "question": "Kterého zvířete se creeper bojí a utíká od něj?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Creepeři utíkají před kočkami a oceloty.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Creeper",
+  "source_excerpt": "Creepers flee from ocelots and cats within a 6-block radius, with faster movement than when pursuing a player.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Kočky",
+  "alternative_answers": [
+   "kočka",
+   "kočky",
+   "před kočkami",
+   "před ocelotem",
+   "ocelot"
+  ]
+ },
+ {
+  "id": "53f35321-d190-5e0c-b459-b2878078a9c5",
+  "question": "Co Endermana rozzlobí, i když mu nic neuděláš?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Enderman se rozzlobí na hráče, který se mu podívá přímo do obličeje.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Enderman",
+  "source_excerpt": "It becomes hostile to players that damage it or look directly at its face, using its arms to attack.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Pohled do očí",
+  "alternative_answers": [
+   "když se mu podíváš do očí",
+   "pohled do obličeje",
+   "když se na něj podíváš",
+   "dívat se na něj"
+  ]
+ },
+ {
+  "id": "558900df-8216-5108-8875-f60c61e9a88f",
+  "question": "Jaké jméno dáš zvířeti na jmenovce, aby chodilo vzhůru nohama?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "hard",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Každý tvor, který dostane jméno Dinnerbone nebo Grumm, je otočený vzhůru nohama.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Name_Tag",
+  "source_excerpt": "Any mob that receives the name \"Dinnerbone\" or \"Grumm\" is rendered upside down.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Steve",
+   "b": "Dinnerbone",
+   "c": "Notch",
+   "d": "Alex"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "f49eba6b-4a1d-5104-b989-3e3ce3178cf6",
+  "question": "Co získáš, když ovci ostříháš nůžkami?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Nůžkami z ovce získáš vlnu.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Sheep",
+  "source_excerpt": "Use Shears to obtain wool from a sheep.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Vlnu",
+  "alternative_answers": [
+   "vlna",
+   "bílou vlnu"
+  ]
+ },
+ {
+  "id": "128de360-911e-5de7-b64c-df0c756cc428",
+  "question": "Co se může objevit, když hodíš vajíčko?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Když hozené vajíčko dopadne, může se z něj objevit malé kuřátko.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Egg",
+  "source_excerpt": "can be thrown for a chance to spawn baby chickens on impact.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-06",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Kuřátko",
+  "alternative_answers": [
+   "kuře",
+   "malé kuře",
+   "malá slepice",
+   "slepička",
+   "kuřata"
+  ]
+ },
+ {
+  "id": "37b7f15c-a545-5319-8d07-f10e644e7e07",
+  "question": "Čím platíš vesničanům, když s nimi obchoduješ?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Při obchodu s vesničany jsou smaragdy místo peněz.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Villager",
+  "source_excerpt": "a player can trade with them using emeralds as currency, with their prices affected by reputation.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-07",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Smaragdy",
+  "alternative_answers": [
+   "smaragd",
+   "smaragdem"
+  ]
+ },
+ {
+  "id": "1b8f0f56-46a5-57e9-9a23-e54fd8736cf8",
+  "question": "Jaký krumpáč potřebuješ aspoň, aby ti z diamantové rudy padl diamant?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Diamantovou rudu vytěžíš železným nebo lepším krumpáčem, s jiným nástrojem z ní nic nepadne.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Diamond",
+  "source_excerpt": "Diamond ore can be mined using an iron pickaxe or better. An ore drops a single diamond. If mined by any other tool, it drops nothing.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-08",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Dřevěný",
+   "b": "Kamenný",
+   "c": "Železný"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "5ce0abf6-926f-563c-9d72-118421a5716c",
+  "question": "Jaký blok vznikne, když tekoucí voda narazí na zdroj lávy?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Tekoucí voda promění zdrojový blok lávy v obsidián.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Obsidian",
+  "source_excerpt": "Obsidian is formed when flowing water touches a lava source block",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-09",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Obsidián",
+  "alternative_answers": [
+   "obsidian",
+   "obsidiánový blok"
+  ]
+ },
+ {
+  "id": "8fc0e5c1-ce99-51ee-b340-badbc5024f6c",
+  "question": "Kolik políček má mřížka na pracovním stole?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Pracovní stůl má mřížku tři krát tři, kdežto v inventáři je jen dva krát dva.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Crafting_Table",
+  "source_excerpt": "Pressing use on a crafting table opens the 3×3 crafting grid that allows the player to craft many more items than are available with the crafting grid in the inventory, which is only 2×2.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Devět",
+  "alternative_answers": [
+   "9",
+   "devět políček"
+  ]
+ },
+ {
+  "id": "765270f3-e996-5554-b7fe-d1aaeb5a7b1a",
+  "question": "Co potřebuješ kromě sedla, abys mohl řídit prase?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Na praseti se dá jezdit, když má sedlo a ty držíš mrkev na prutu.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Pig",
+  "source_excerpt": "can be ridden using a saddle and a carrot on a stick.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-11",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Mrkev na prutu",
+  "alternative_answers": [
+   "mrkev na klacku",
+   "mrkev na tyči",
+   "prut s mrkví"
+  ]
+ },
+ {
+  "id": "e6769d28-b68e-5783-8db0-fad6b94975a3",
+  "question": "Jakou barvu má nejvzácnější axolotl?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Modrý axolotl je vzácná barva, mládě ji dostane jen výjimečně.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Axolotl",
+  "source_excerpt": "The baby axolotl has a 1⁄1200 chance to be the rare blue variant; otherwise, it inherits the color of one parent at random.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-12",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Růžovou",
+   "b": "Žlutou",
+   "c": "Modrou",
+   "d": "Hnědou"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "ced8449d-3317-5ac8-8fd2-0efba425d827",
+  "question": "Co dáš navrch na dva bloky sněhu, aby ožil sněhulák?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Sněhuláka postavíš ze dvou bloků sněhu nad sebou a navrch dáš vydlabanou dýni.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Snow_Golem",
+  "source_excerpt": "Snow golems are created by stacking two snow blocks vertically, and then placing a carved pumpkin or jack o'lantern on top of the stack.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-13"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-13",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Dýni",
+  "alternative_answers": [
+   "vydlabanou dýni",
+   "dýně",
+   "svítící dýni"
+  ]
+ },
+ {
+  "id": "0c5bf760-0537-5990-8820-a96021087bb0",
+  "question": "Jakou květinu podává železný golem vesničanům?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "hard",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Železný golem si umí v ruce vytvořit vlčí mák a nabídnout ho vesničanům.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Iron_Golem",
+  "source_excerpt": "Iron golems can spawn poppies in their hands and offer them to villagers and copper golems.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-14",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Vlčí mák",
+  "alternative_answers": [
+   "mák",
+   "vlčí máky",
+   "máky"
+  ]
+ },
+ {
+  "id": "750fead4-c753-566a-8ec0-684805f3725c",
+  "question": "Které zvíře hledá čumákem v zemi prastará semínka?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Sniffer čichá kolem sebe a prastará semínka hledá tak, že tiskne čumák k zemi.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Sniffer",
+  "source_excerpt": "They occasionally smell their surroundings and track ancient seeds by pressing their snout to the ground.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-15"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-15",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Sniffer",
+  "alternative_answers": [
+   "čmuchal",
+   "snifer"
+  ]
+ },
+ {
+  "id": "d2a3951d-41ef-54d4-b4ec-c7add465cb80",
+  "question": "Co dělá allay, když poblíž hraje jukebox?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Allay tančí, když poblíž hraje jukebox, a přestane, když hudba skončí.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Allay",
+  "source_excerpt": "An allay performs a dance animation when there is a nearby jukebox playing. If the jukebox stops playing or if the allay gets too far away from the jukebox, it stops dancing.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-16",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Tančí",
+  "alternative_answers": [
+   "tancuje",
+   "tanec",
+   "začne tančit"
+  ]
+ },
+ {
+  "id": "7620830c-3ade-5770-94c3-ec47871a64b3",
+  "question": "Co může upustit malá panda, když kýchne?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Malá panda po kýchnutí občas upustí kousek slizu.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Panda",
+  "source_excerpt": "Baby pandas have 1⁄700 chance to drop 1 slimeball after they sneeze.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-17"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-17",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Sliz",
+  "alternative_answers": [
+   "slizovou kouli",
+   "kuličku slizu",
+   "slimeball",
+   "kousek slizu"
+  ]
+ },
+ {
+  "id": "1f75dcff-0cd3-5840-b082-ae14d0d4f50a",
+  "question": "Kam tě dovede delfín, když mu dáš rybu?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Nakrmený delfín tě dovede k pokladu.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Dolphin",
+  "source_excerpt": "Feed a dolphin fish to have it lead you to treasure",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-18"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-18",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "K pokladu",
+  "alternative_answers": [
+   "poklad",
+   "k vraku lodi",
+   "ke ztroskotané lodi"
+  ]
+ },
+ {
+  "id": "33f0ed94-739b-54cb-b4b0-e126bcb7da66",
+  "question": "Čím si ochočíš vlka?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Vlka si ochočíš tak, že mu dáváš kosti.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Wolf",
+  "source_excerpt": "A wolf is a neutral mob that can be tamed using bones.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-19"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-19",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Kostí",
+  "alternative_answers": [
+   "kost",
+   "kostmi",
+   "kosti"
+  ]
+ },
+ {
+  "id": "df9904ea-d3cc-5ad8-83c9-952b8197f82f",
+  "question": "Co ti může dát ochočená kočka, když se ráno vzbudíš?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Když v noci spíš, ochočená kočka ti po probuzení často dá dárek.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Cat",
+  "source_excerpt": "There is a 70% chance for a tamed cat to give the player a gift after they wake up, but only if the player sleeps at night",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-20"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-20",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Dárek",
+  "alternative_answers": [
+   "nějaký dárek",
+   "dáreček"
+  ]
+ },
+ {
+  "id": "f4576316-045d-57ae-a890-861acf29ef5e",
+  "question": "Co dostaneš, když podojíš mooshroom do misky?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Houbovou krávu můžeš podojit miskou a získáš houbovou polévku.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Mooshroom",
+  "source_excerpt": "Mooshrooms can also be milked using bowls to get mushroom stew.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-21"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-21",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Houbovou polévku",
+  "alternative_answers": [
+   "houbová polévka",
+   "polévku",
+   "houbový guláš"
+  ]
+ },
+ {
+  "id": "1dae3d68-4d56-522b-896f-a3ff1450ccc3",
+  "question": "Ve kterém biomu se běžně neobjevují nepřátelské příšery?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Houboviště má zvláštní vlastnost: běžně se tam neobjevují žádné nepřátelské příšery.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Mushroom_Fields",
+  "source_excerpt": "They are the only place in the game where mycelium and mooshrooms are found, and have the special property that no hostile mobs normally spawn in them.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-22"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-22",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "V poušti",
+   "b": "Na houbovišti",
+   "c": "V džungli",
+   "d": "V bažině"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "5792bea2-176e-5efb-bc66-a6748cc36839",
+  "question": "Kolik hráčů se najednou vejde na velblouda?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Na osedlaném velbloudovi můžou jet najednou až dva hráči.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Camel",
+  "source_excerpt": "They can be saddled and ridden by up to two players at once.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-23"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-23",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Dva",
+  "alternative_answers": [
+   "2",
+   "dva hráči",
+   "dvojice"
+  ]
+ },
+ {
+  "id": "5c87277d-df3c-5987-bac6-b26f066a6fb1",
+  "question": "Jak dlouho trvá v Minecraftu den i s nocí?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Den a noc se v Minecraftu vystřídají za dvacet minut.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Daylight_cycle",
+  "source_excerpt": "The daylight cycle is a 20-minute-long cycle in a world between two main light settings: day and night.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-24"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-24",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Pět minut",
+   "b": "Dvacet minut",
+   "c": "Hodinu"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "f63268f9-bd2a-5c06-908d-517f7207caf1",
+  "question": "Který blok z pouště spadne dolů, když pod ním nic není?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Písek je blok, na který působí gravitace.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Sand",
+  "source_excerpt": "Sand is a gravity-affected block found abundantly in deserts and beaches, and less commonly in or near surface water.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-25"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-25",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Písek",
+  "alternative_answers": [
+   "písku",
+   "červený písek"
+  ]
+ },
+ {
+  "id": "d3ad2138-c692-53fc-b27f-bda9c9be9865",
+  "question": "Čím posypeš rostlinu, aby hned vyrostla?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Kostní moučka umí spoustu rostlin nechat okamžitě vyrůst.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Bone_Meal",
+  "source_excerpt": "Bone meal is an item that can cause many plants and plantlike blocks to instantly grow when used on them by hand or via a dispenser.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-26"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-26",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Kostní moučkou",
+  "alternative_answers": [
+   "kostní moučka",
+   "moučkou z kostí",
+   "kostní moučku"
+  ]
+ },
+ {
+  "id": "65cba314-ccdf-546d-8fa2-ffbefbf8aaca",
+  "question": "Co si dáš na místo brnění na hruď, abys mohl plachtit vzduchem?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Elytry se nosí na místě brnění na hruď a ve vzduchu ti dovolí plachtit.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Elytra",
+  "source_excerpt": "While worn in the chest armor slot, they allow for gliding by pressing jump while in midair.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-27"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-27",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Elytry",
+  "alternative_answers": [
+   "elytra",
+   "elytru",
+   "krovky",
+   "křídla"
+  ]
+ },
+ {
+  "id": "0089f64d-cad3-5247-b9c6-6f160edda5b2",
+  "question": "Které zvíře z Netheru umí chodit po lávě?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Strider je mírumilovný tvor z Netheru, který umí chodit po lávě.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Strider",
+  "source_excerpt": "A strider is a passive mob found in the Nether. It can walk on lava and be saddled by the player, being directed via a warped fungus on a stick.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-28"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-28",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Strider",
+  "alternative_answers": [
+   "lávouch",
+   "straidr",
+   "strajdr"
+  ]
+ },
+ {
+  "id": "97e71a51-66ba-541d-87ff-16301ffe34b2",
+  "question": "Co udělá pásovec, když kolem něj proběhne hráč?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Pásovec se stočí do klubíčka, když je blízko hráč, který běží.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Armadillo",
+  "source_excerpt": "It rolls up in response to being hurt or being near undead mobs or players that are sprinting or mounted.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-29"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-29",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Začne skákat",
+   "b": "Stočí se do klubíčka",
+   "c": "Zahrabe se do písku",
+   "d": "Uteče do vody"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "a254bd2a-2d3c-5acd-a6e2-cccc53b9da36",
+  "question": "Co dělá měděný golem?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Měděný golem vybírá věci z měděné truhly a ukládá je do truhel poblíž.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Copper_Golem",
+  "source_excerpt": "A copper golem is a buildable passive mob that takes items out of copper chests, and attempts to store them in nearby wooden chests and trapped chests.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-30"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-30",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Hlídá vesnici",
+   "b": "Rovná věci do truhel",
+   "c": "Hází sněhové koule",
+   "d": "Zalévá květiny"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "ea2222a2-cf03-5df6-af70-16191f6a4132",
+  "question": "Jakou barvu má listí stromů v sakurovém háji?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Sakurové stromy poznáš podle růžového listí, ze kterého padají lístečky.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Cherry_Grove",
+  "source_excerpt": "The main environmental features of the cherry grove are cherry trees identified by their pink leaves. Their leaves drop many petal particles in the atmosphere.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-31"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-31",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Růžovou",
+  "alternative_answers": [
+   "růžová",
+   "růžové"
+  ]
+ },
+ {
+  "id": "f46416b2-1425-5e2b-b345-49b98e20013a",
+  "question": "Kolik měří v Minecraftu blok na výšku?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Většina plných bloků v Minecraftu je vysoká přesně jeden metr.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Block",
+  "source_excerpt": "Most solid blocks are 1 meter high",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-32"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-32",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Dva centimetry",
+   "b": "Jeden metr",
+   "c": "Pět metrů"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "e7afaa7c-7d16-5bbd-aa97-25a3e6104d3c",
+  "question": "Co se stane, když hodíš endovou perlu?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Hozená endová perla tě přenese přesně tam, kde dopadne.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Ender_Pearl",
+  "source_excerpt": "An ender pearl is an item that can be thrown to teleport to where it lands",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-33"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-33",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Přeneseš se, kam dopadne",
+  "alternative_answers": [
+   "teleportuješ se",
+   "přenese tě to tam",
+   "teleport",
+   "přemístíš se"
+  ]
+ },
+ {
+  "id": "b4af6007-9f1e-5944-b189-0ac611355226",
+  "question": "Která příšera umí lézt po zdech?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Pavouk umí šplhat po stěnách.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Spider",
+  "source_excerpt": "A spider is a neutral wall-climbing arthropod (arachnid)",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-34"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-34",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Pavouk",
+  "alternative_answers": [
+   "pavouci",
+   "jeskynní pavouk"
+  ]
+ },
+ {
+  "id": "3aea7976-1191-544d-99e8-44cb348f44d0",
+  "question": "Na kolik kousků se dá sníst dort?",
+  "topic": "Minecraft",
+  "category": "family-minecraft",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_7_9",
+  "age_appropriate": "all",
+  "explanation": "Dort má sedm dílků a pokaždé sníš jeden z nich.",
+  "source": "generated",
+  "source_url": "https://minecraft.wiki/w/Cake",
+  "source_excerpt": "It can be eaten by placing and using it, with each use consuming one of its seven slices.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "minecraft-cs-35"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "minecraft-cs-35",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Na tři",
+   "b": "Na sedm",
+   "c": "Na dvanáct"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ }
+]

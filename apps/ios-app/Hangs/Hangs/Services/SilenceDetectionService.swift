@@ -173,8 +173,29 @@ protocol SilenceDetectionServiceProtocol: AnyObject, Sendable {
     /// nothing from the command window may leak into the answer, H3) and sets
     /// the blip bar (`minSpeechDuration`, lower for multiple choice); `end`
     /// closes it and returns what the detectors saw, for the stop telemetry.
-    func beginAnswerDetection(minSpeechDuration: TimeInterval)
+    ///
+    /// #263.9: `carriesNoiseFloor` keeps the floor this engine measured before
+    /// the recording (the cabin, never the app's own voice: speech edges are
+    /// held under a prompt), so an answer begun at once is not calibrated
+    /// away. `ignoredLeadSecs` of audio at the start are kept but never judged
+    /// (the go-tone sounding through the route).
+    func beginAnswerDetection(minSpeechDuration: TimeInterval, carriesNoiseFloor: Bool, ignoredLeadSecs: TimeInterval)
     func endAnswerDetection() -> AnswerDetectionReport
+
+    /// #263.9: hold a running engine under a spoken prompt ("Answer.", the
+    /// retry line) so the answer can start the moment it ends. Held, the tap
+    /// feeds the command transcriber nothing (the app never transcribes its
+    /// own voice, #119/#149), the speech detector raises no edge and keeps the
+    /// floor it had, and nothing is kept unless an answer sink is set. Works on
+    /// an engine still starting; `stopListening()` ends it.
+    func holdCaptureForPrompt(_ held: Bool)
+    var isHeldForPrompt: Bool { get }
+
+    /// #263.9: whether an engine started now would arm voice processing (the
+    /// route policy and `voiceProcessingAllowed`). Arming switches the session
+    /// to `.voiceChat` (VoiceProcessingPolicy), so an engine that would arm it
+    /// is never started under a playing prompt.
+    var nextStartArmsVoiceProcessing: Bool { get }
 
     /// Whether the 5 s no-speech window may end the recording in progress —
     /// only when a detector demonstrably works and heard nothing (#185).
@@ -240,6 +261,28 @@ protocol SilenceDetectionServiceProtocol: AnyObject, Sendable {
     /// One engine, one tap: the VAD and the recording see the SAME audio, and
     /// no second mic client (#64/#77 two-engine class) ever opens.
     func setAnswerAudioSink(_ sink: (@Sendable (Data) -> Void)?)
+
+    /// #263.8 (read-out diagnostic): tee the tap's RAW buffers (the input
+    /// node's native rate, before the analyzer conversion) into `sink`, on
+    /// the audio thread; `nil` stops it. Same engine, same tap: no second mic
+    /// client. Used only while the app reads aloud over a held engine.
+    func setReadoutAudioSink(_ sink: (@Sendable (ReadoutAudioChunk) -> Void)?)
+}
+
+extension SilenceDetectionServiceProtocol {
+    /// #263.9: voice processing is armed on the live engine, or an engine
+    /// started now would arm it. Arming switches the session to `.voiceChat`,
+    /// so no engine is ever held or started under app speech on such a route
+    /// (the "Answer." line, #263.8's read-out recording).
+    var voiceProcessingRouteNow: Bool {
+        let live = voiceProcessingStatus.map { $0.armed || $0.mode.armsVoiceProcessing } ?? false
+        return live || nextStartArmsVoiceProcessing
+    }
+
+    /// A detection session that measures its own floor and judges every buffer.
+    func beginAnswerDetection(minSpeechDuration: TimeInterval) {
+        beginAnswerDetection(minSpeechDuration: minSpeechDuration, carriesNoiseFloor: false, ignoredLeadSecs: 0)
+    }
 }
 
 // MARK: - Implementation
@@ -264,6 +307,7 @@ final class SilenceDetectionService: SilenceDetectionServiceProtocol {
         redeliverDrainedFinal() // +Drain: a final the last teardown finished
         return stream
     }
+
     func makeCommandAvailabilityStream() -> AsyncStream<VoiceCommandAvailability> { commandAvailabilityChannel.makeStream() }
     func makeInputLevelStream() -> AsyncStream<InputLevel> { inputLevelChannel.makeStream() }
 
@@ -329,6 +373,28 @@ final class SilenceDetectionService: SilenceDetectionServiceProtocol {
 
     func setAnswerAudioSink(_ sink: (@Sendable (Data) -> Void)?) {
         answerAudioSink.withLock { $0 = sink }
+    }
+
+    /// #263.8: the read-out tee — see the protocol.
+    let readoutAudioSink = OSAllocatedUnfairLock<(@Sendable (ReadoutAudioChunk) -> Void)?>(initialState: nil)
+
+    func setReadoutAudioSink(_ sink: (@Sendable (ReadoutAudioChunk) -> Void)?) {
+        readoutAudioSink.withLock { $0 = sink }
+    }
+
+    /// #263.9: the tap's analyzer gate (`holdCaptureForPrompt`), lock-held
+    /// like the sink so the audio thread reads it without an actor hop.
+    let analyzerInputHeld = OSAllocatedUnfairLock(initialState: false)
+
+    var isHeldForPrompt: Bool { analyzerInputHeld.withLock { $0 } }
+
+    func holdCaptureForPrompt(_ held: Bool) {
+        analyzerInputHeld.withLock { $0 = held }
+        suspendSpeechEdges(held)
+    }
+
+    var nextStartArmsVoiceProcessing: Bool {
+        voiceProcessingAllowed && VoiceProcessingPolicy.currentMode().armsVoiceProcessing
     }
 
     /// The engine seam (#120): constructs, configures and normalizes the

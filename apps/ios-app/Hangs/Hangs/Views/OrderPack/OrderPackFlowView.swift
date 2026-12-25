@@ -131,6 +131,7 @@ struct OrderPackFlowView: View {
             isStillGenerating: snapshot.isStillGenerating,
             readyCount: snapshot.readyCount,
             targetCount: snapshot.targetCount,
+            factCheck: snapshot.factCheckSummary,
             onPlayPack: { packId in
                 // Close first: the sheet must not survive the quiz start it
                 // triggers.

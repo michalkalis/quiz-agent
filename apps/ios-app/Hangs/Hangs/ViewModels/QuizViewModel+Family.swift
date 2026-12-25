@@ -55,6 +55,12 @@ extension QuizViewModel {
         return FamilyRound(band: band, topic: topic.key, roundSize: topic.roundSize)
     }
 
+    /// #257.9: a game together starts with Home's age and topic while "With kids" is on.
+    var kidsContentFromHome: RoomContent? {
+        guard isFamilyModeOn, let band = familySettings.band, let topic = familyTopic else { return nil }
+        return .kids(band: band, topic: topic)
+    }
+
     /// The session in play is a family round (also after a restore: the
     /// server echoes the band on the session).
     var isFamilySession: Bool { currentSession?.ageBand != nil }
@@ -105,16 +111,6 @@ extension QuizViewModel {
     /// The age sheet closed without a pick: Home stays on Kvíz.
     func dismissFamilyBandSheet() {
         showingFamilyBandSheet = false
-    }
-
-    /// A tap on the deck's halves (or VoiceOver adjust): the band's next or
-    /// previous topic, one topic per round.
-    func stepFamilyTopic(_ direction: CategoryCycle.Direction) {
-        let topics = familyBandTopics
-        guard !topics.isEmpty, let current = familyTopic,
-              let index = topics.firstIndex(of: current) else { return }
-        let delta = direction == .next ? 1 : -1
-        selectFamilyTopic(topics[(index + delta + topics.count) % topics.count].key)
     }
 
     /// A topic from the deck or the Téma menu; remembered for its band.

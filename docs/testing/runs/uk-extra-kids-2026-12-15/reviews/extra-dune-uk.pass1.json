@@ -1,0 +1,124 @@
+{
+ "drop": [
+  {
+   "id": "82a82d68-b6e8-4b84-96e8-6a3bb410e160",
+   "why": "off_category",
+   "note": "The question is only about Benjamin Button and never mentions Dune."
+  },
+  {
+   "id": "0973f12b-826f-44e2-8fbd-258489d188a8",
+   "why": "off_category",
+   "note": "The question is only about Chernobyl and never mentions Dune."
+  },
+  {
+   "id": "5d706e3f-2d9b-436d-934a-1773a7b76d14",
+   "why": "tone",
+   "note": "Cliché: everyone knows Chalamet plays Paul."
+  },
+  {
+   "id": "f7d14cf9-53b1-4542-8ae1-f902c7c73a53",
+   "why": "tone",
+   "note": "«наш герцог Лето» sounds machine-written."
+  },
+  {
+   "id": "3b6ed09d-31de-454f-8391-d047a0e7bdd7",
+   "why": "tone",
+   "note": "«наш Дункан Айдаго» sounds machine-written, and the explanation has a typo (Аквабменом)."
+  },
+  {
+   "id": "12b3634c-eed1-454c-9077-144d3e951335",
+   "why": "off_category",
+   "note": "Bob Dylan biopic; the question has nothing to do with Dune."
+  },
+  {
+   "id": "2fc23bd6-35e9-44e5-b2db-06f0bdac122e",
+   "why": "off_category",
+   "note": "The question is only about The Lion King. Dune appears only in the explanation."
+  },
+  {
+   "id": "93cf7ed1-8bec-4b32-bec6-e9dde80aa703",
+   "why": "fact_doubt",
+   "note": "«єдиний великий новачок» is wrong: Anya Taylor-Joy and others also joined."
+  },
+  {
+   "id": "a9905f10-7dbd-4ebe-ab3e-0d152e8147ed",
+   "why": "spoiler",
+   "note": "Says Jason Momoa is in Part Three (Duncan comes back), and the source names the role: Paul's twin children."
+  },
+  {
+   "id": "d81be668-9c38-4e4c-8b9d-8ae2b63bddb9",
+   "why": "tone",
+   "note": "The series title is left in English; Ukrainians know it as «Хід королеви». The source also names her role (Alia)."
+  }
+ ],
+ "keep": [
+  "81850d59-024c-491e-846a-aa0114d4936a",
+  "cb95eb06-401d-4245-b24c-4267b57a1f70",
+  "52b3c5e7-f22a-4494-aac2-1cdec0b9e179",
+  "7cebf851-df11-4737-8fab-ef2b63c6677c",
+  "9f785834-599a-4a19-b86d-885a5e8e8e94",
+  "a6409d2a-aa53-4bec-b183-0ea2daec3b28",
+  "530c2058-ce2d-4bd3-b85d-f3af1c753b37",
+  "ee329715-c489-45c7-8b28-b1799bf4e3d2",
+  "34a43287-46ef-439d-a3ed-38b97aff4223",
+  "c74e3e95-c9fe-4dac-a94f-7bc67d9bd3a8",
+  "abca799d-16dd-4aba-92d3-4a603780b7f8",
+  "da63edc4-e26e-4694-b75e-e4c91ba3686f",
+  "d0a96388-3f7e-48c8-8de7-eb2d30ba940b",
+  "22fdfcd8-c65a-47e8-bfe3-d952529498bc",
+  "19348178-5edc-4b0b-b959-32906daea0ee",
+  "4252801b-ed3a-4afb-ae06-233fa45bb73d",
+  "d49cd56c-4805-4286-83d0-acbca42ece8f",
+  "0aa3581d-a019-440e-9670-df88b4709a57",
+  "0f09c2c6-e58a-4467-b435-f84e69587763",
+  "f3844bda-e35f-4ae6-a097-df6c5c036b5f",
+  "5a539247-c837-4837-a582-c22b4beccd37",
+  "ccf914fe-e93b-4312-928e-66c37e322c8b",
+  "0ae20e9f-b3f9-4b3f-aa8c-769b27f24117",
+  "09787a9b-d0c1-4769-a1bc-f185f8bf25df",
+  "ff70d5d2-307a-41d2-be6a-87fac02b46bb",
+  "a995ad94-d38a-4da9-818e-15d95f2a551d",
+  "c3c3d560-5ac6-495e-8bf6-a9f8892744a0",
+  "ae464801-9edc-4ed1-aaa6-a1feac9e826d",
+  "90e77a9e-53b8-4755-87f4-eee6dc8853c5",
+  "7ddf06ae-e16e-4a59-8687-c390ebd077fe",
+  "e1915c37-bf41-4d01-84fc-eb5f44393b62",
+  "fafdaba1-100c-4d50-a1a3-e4c40f56a153",
+  "cf6db23d-6287-4063-a311-938d8dbc5519",
+  "6113b964-e04a-4521-8c51-33ddd001ee19",
+  "423de47a-2060-4bc9-8e8c-dd079cbedbcc",
+  "932185ca-7df3-4223-8c2e-3d4469b6494f",
+  "77c76ba9-7064-42e2-b9be-c40be722667b",
+  "d6845c07-2a85-40c6-ac5b-d8d2a12f9575",
+  "53071718-268c-4f01-80c7-12977d310393",
+  "da81cc94-f292-4009-80fd-902953b7c2c5",
+  "3069b86f-17a7-40ed-90ae-62aa34297959",
+  "42a3bc69-96bf-4125-823a-664904479f41",
+  "fbbe8878-dcb7-4d94-8d44-a4ba6a4d7a3e",
+  "d12edea9-aef0-4d86-8a0a-e7d72e9413dd",
+  "1b884f89-fd5d-45fc-881f-3c8220b268a3",
+  "222d8b25-a501-4699-820a-ad555855480e",
+  "5058f526-9f02-453e-82cb-2bb2e520f4bf",
+  "68ba8da7-83f6-4881-a0fb-3f26260f852d",
+  "8be11208-f613-427d-aeec-0f367dae5c34",
+  "ca3c1d4f-bd24-4880-8c4e-8facf762065d",
+  "93e34c34-c3d2-4a42-bd27-8e87477694bc",
+  "640bbef4-e4ac-41e7-b41b-aa3cc3dfa552",
+  "109f7a2f-22d4-42e1-a5be-6f9c823aaf13",
+  "29ba90b1-8601-47a5-96e4-bac97441c21e",
+  "0a24e5d2-62d9-4372-a4fe-66d2f2759ad8",
+  "c396ddb7-d47a-40e4-8183-ad6cbb394d4b",
+  "b1b56dd0-5d38-4eb4-9d03-75a57333387c",
+  "d4975998-0eb8-40c9-8429-69e0dc47e120",
+  "8600b9e9-d3e3-4c08-8e06-769cc1b480a3",
+  "816c6812-1ce9-4aeb-98d7-fa6babddb114",
+  "5c32cf3c-c3ee-46d3-b029-103d3799263f",
+  "204b4a28-8cda-4177-8f8e-68d4b44bb7f1",
+  "a0738430-b914-4a6a-a8b2-b2836e54eea6",
+  "4847f8e6-3611-470c-98cf-6b226792baf9",
+  "6dc3bf41-d563-4a0a-b7ca-3a6be95a7ab6",
+  "9f545896-38ce-4d4c-9976-1d637defc4c2",
+  "0a5e2634-0e25-4fb2-9f03-5ab31439b6d4",
+  "dde5ad33-ba6b-48df-bfa9-bee3dfa4eba8"
+ ]
+}

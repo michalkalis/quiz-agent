@@ -1,0 +1,183 @@
+{
+ "keep": [
+  "c8601864-746b-4cad-a16b-a1adb527d981",
+  "ce144747-af7c-48ea-ac51-2c73a4d23be5",
+  "d1a32fb6-a59f-4ad7-bc8d-eff369218574",
+  "1cfa4fa1-48f0-4761-a9d7-0ce3e8bd55b7",
+  "cac1e84a-8bb3-4471-a4b9-6625c497f128",
+  "7ccb8d9f-b480-4524-b737-954bad2ae9c0",
+  "7ebd383d-d304-48a3-b9db-d1270ebba924",
+  "30309e04-975d-485f-8fdb-d5a45f2b03a3",
+  "0d67cd41-1591-433f-9368-a5c53f7d684f",
+  "8f14c436-72fb-4578-af8b-047656a5d00a",
+  "0dbc86ca-ddde-4c40-9158-2749050264d0",
+  "90c4541d-318e-4dc8-9ad7-6efa11406ad2",
+  "ae2369e2-38c4-4178-95d3-28c1172445f8",
+  "1d3d45e3-3951-4512-a66c-acd2b429b34a",
+  "e334c234-d382-4de2-9e3b-d851e4cb030d",
+  "b83d2a05-149d-4d72-ae1a-79f99b01c89b",
+  "50f7527c-60cb-4cf3-932f-43710ec0da29",
+  "841af3a5-d03d-49eb-bb1e-97598070dd96",
+  "cc8fa088-f925-4556-acae-35f197850a3e",
+  "a995b62e-c832-4ea3-a219-50fc53e4ffd5",
+  "6832ea40-de9f-4510-889b-4a238892dc75",
+  "9857c415-b206-47a2-bb9f-302576b40c51",
+  "60395343-38b2-44c1-a45c-5597dd2300f8",
+  "1029a351-ee50-4be7-a8e7-505180d714d0",
+  "427294b4-a2e9-4f66-906e-67f3a4e3ff0c",
+  "847612a4-0500-4b50-a837-340781409376",
+  "8f06f731-35af-496c-a7a4-8f22f22db597",
+  "ab9c0e0b-0a44-4922-892c-23ebed8ad5a7",
+  "2359cd39-e5a1-48b6-a29f-ca80b1c0b9d5",
+  "63e84c24-76b8-4d66-a16e-fd7a42240178",
+  "874387d5-9177-4a8d-a63a-cfb1edfb92e5",
+  "4fbc0d99-1e4b-43e5-bc00-90edc020a2bf",
+  "eb37e8a7-7b86-43a3-b9a0-6eb1d67aa18c",
+  "3a2fcbfe-a1d8-4d93-9ad7-06e755461fbd",
+  "f304dc6f-d06c-43b9-9199-958794c3ddd8",
+  "6f858f6d-d741-4670-a7e9-155b1450a7cc",
+  "c16c7c3b-da7d-4c13-a4be-94cb2a438d6c",
+  "70e8352e-4a3c-4b5b-9837-0cbfb311a776",
+  "4b3c12f1-7b06-483c-b01a-6fc4861573e5",
+  "64ebaa42-40ac-467b-91fa-be20d1109d93",
+  "49e9719c-0748-4896-bd12-d96f50a6507d",
+  "07c96bd8-7ae0-4641-bc03-08058713e6e1",
+  "d7d82798-ee2b-445e-a90e-82fb9a8341fe",
+  "80829f5b-6cf8-456e-a458-e87f52670e16",
+  "9055c77b-aaa1-4fc1-bf78-2b600972bb8a",
+  "cc15991b-8924-48f3-830b-edbcbc007780",
+  "09faace5-92e6-4f2f-95c9-7973767dc9fa",
+  "4c6f1a7f-ebcb-4166-9fc8-e22c6a8256ca",
+  "cea30e6d-cce5-45af-8230-88e6cf4c0680",
+  "91c33ab9-20b5-4cd0-bfb8-01835dd6f800",
+  "5e823b94-669e-4157-8099-e053fcc47fd8",
+  "71637faa-2353-45fa-aa91-27fe4276c2c0",
+  "efe1888f-3e68-40d5-ae51-aa79eb8ab1db",
+  "0c7f528c-8798-4df0-8aac-8f59df133a92",
+  "5c1cd545-a592-4140-ac55-c74a31c6a7cb",
+  "16832f00-4ba2-4b84-8a66-0ad48d2b2c98",
+  "0ab7ce04-e343-42e1-aa34-8d8072d6af47",
+  "3e41fb1c-81c4-438e-94e0-cf8dd4150b78",
+  "54e3ea34-e03f-4114-ba54-2d9c2f9c9005",
+  "ccd72995-8532-4b21-9f0e-d2bea3d8877e",
+  "c388e479-b65b-47ce-b6d1-145beb14124f",
+  "84eb2002-1497-442a-aaca-07c337babbd8",
+  "bf638747-1bcb-427d-8d11-972a9f42e389",
+  "d73d6efe-89c0-483d-8ea5-4024ccf136f9",
+  "f926dd7d-697b-4eb1-b8dc-681d16db3506",
+  "6c476afc-7eb0-41ee-aa93-e84f028ba37b",
+  "89db7102-9874-4aea-9b9c-8364183dad90",
+  "40b51a06-cee2-496b-8a49-69982fbce151",
+  "f216f6ff-48db-4b7d-896c-a63bc191b566",
+  "75977caa-c052-4556-9657-a8f55a804b2d",
+  "021b9bd0-a7d5-4aaf-8906-a2d4f86a4792"
+ ],
+ "drop": [
+  {
+   "id": "ee885789-2cbb-4c39-9e5f-12b15bba6ff3",
+   "why": "tone",
+   "note": "Starts with a story before the question; the translation has many defensible wordings",
+   "pass": 1
+  },
+  {
+   "id": "6138f2df-41ff-4c6a-9c4a-23b8f81ad472",
+   "why": "fact_doubt",
+   "note": "The explanation has it backwards: it says 'страх перемагає сміх', but laughter beats fear",
+   "pass": 1
+  },
+  {
+   "id": "5b530a88-e800-4f44-95fe-80838873e161",
+   "why": "tone",
+   "note": "Starts with a story before the question",
+   "pass": 1
+  },
+  {
+   "id": "756ae948-b765-43e2-94c4-12a26b845198",
+   "why": "tone",
+   "note": "The alternative answer 'загонщики' is a Russianism, and the Wood quote is garbled (he called them 'human Bludgers')",
+   "pass": 1
+  },
+  {
+   "id": "e54d20a8-c62e-4a0a-9d23-1e53182ad9d8",
+   "why": "tone",
+   "note": "Long setup before the question, and the answer is a long phrase",
+   "pass": 1
+  },
+  {
+   "id": "7069f9bc-b9ea-43c0-a27e-4d7f82d98cc8",
+   "why": "dup_set",
+   "note": "Same fact as 16832f00 (initials so boys would read the book)",
+   "pass": 1
+  },
+  {
+   "id": "3aef3e33-80e4-4b82-ae97-57080c7bab0e",
+   "why": "dup_live",
+   "note": "The 500-copy first print run is already live",
+   "pass": 1
+  },
+  {
+   "id": "1caae22c-e74e-49f6-8bb9-42553c2ac2b6",
+   "why": "fact_doubt",
+   "note": "The explanation says 'over 100,000 per minute', but 11 million in 24 hours is about 7,600 per minute",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "1cfa4fa1-48f0-4761-a9d7-0ce3e8bd55b7",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Albus_Dumbledore",
+   "why": "Fact right (Dumbledore was in Gryffindor); source_url uses an odd domain (wikipedia.com), so switch to the canonical Wikipedia page."
+  },
+  {
+   "id": "7ccb8d9f-b480-4524-b737-954bad2ae9c0",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Nymphadora_Tonks",
+   "why": "Tonks was a Hufflepuff. The Pottermore URL is likely a dead legacy link, so use Wikipedia instead."
+  },
+  {
+   "id": "7ebd383d-d304-48a3-b9db-d1270ebba924",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Hogwarts#Houses",
+   "why": "Ravenclaw's emblem in the books is an eagle. The source is a fan wiki, so use Wikipedia."
+  },
+  {
+   "id": "50f7527c-60cb-4cf3-932f-43710ec0da29",
+   "field": "explanation",
+   "new": "Кожному амортенція пахне тим, що його вабить. Герміоні вона пахла свіжоскошеною травою та новим пергаментом.",
+   "why": "Факт вірний (для кожного пахне по-різному). Подробиця про м'ятну зубну пасту в пояснені не підтверджена, тому її прибираємо."
+  },
+  {
+   "id": "a995b62e-c832-4ea3-a219-50fc53e4ffd5",
+   "field": "alternative_answers",
+   "new": [
+    "річ з одягу",
+    "шкарпетку",
+    "шкарпетка",
+    "одежу"
+   ],
+   "why": "Факт вірний (подарунок одягу звільняє ельфа). Лише дубль «одяг» в альтернативах."
+  },
+  {
+   "id": "6832ea40-de9f-4510-889b-4a238892dc75",
+   "field": "alternative_answers",
+   "new": [
+    "велетенський кальмар",
+    "гігантський кальмар"
+   ],
+   "why": "Кальмар у Чорному озері підтверджено. Деталь про першокурсника не підтверджена джерелом, а «спрут» означає восьминога."
+  },
+  {
+   "id": "6832ea40-de9f-4510-889b-4a238892dc75",
+   "field": "explanation",
+   "new": "Велетенський кальмар зовсім не страшний: учні гріються біля озера на сонці, а сам він радше дружній, ніж небезпечний.",
+   "why": "Кальмар у Чорному озері підтверджено. Деталь про першокурсника не підтверджена джерелом, а «спрут» означає восьминога."
+  },
+  {
+   "id": "4c6f1a7f-ebcb-4166-9fc8-e22c6a8256ca",
+   "field": "explanation",
+   "new": "Буклю в першому фільмі грали три самці білої сови. Самки більші й важчі, а самці легші, тому їх було простіше тримати на руці юному Деніелу Редкліффу.",
+   "why": "The answer (males) is confirmed: all three owls in the first film were male. The source gives a different reason, which is that females are bigger and heavier. The explanation should match the source."
+  }
+ ]
+}

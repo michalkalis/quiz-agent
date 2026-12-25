@@ -38,8 +38,14 @@ from ...serializers import session_translation
 from ..submit_errors import phase_guard_error, retry_answer_error, submit_http_error
 from ...auth.identity import AuthSubject
 from ...client_capabilities import OPTION_LABELS, has_capability
-from ...evaluation.mcq_matcher import label_keyterms, match_option, option_labels
+from ...evaluation.mcq_matcher import (
+    label_keyterms,
+    label_scheme,
+    match_option,
+    option_labels,
+)
 from ...session.manager import SessionManager
+from ...voice import stt_shadow
 from ...voice.transcriber import VoiceTranscriber
 from ...retrieval.question_retriever import QuestionRetriever
 from ...quiz.errors import InvalidSubmission, QuestionUnavailable
@@ -111,11 +117,13 @@ def mcq_keyterms(current_question, session) -> list[str]:
         return []
     if has_capability(session, OPTION_LABELS):
         labels = option_labels(options)
+        ordinal = label_scheme(options) == "ordinals"
     else:
         # Builds before #185 show the key letters (A–D) whatever the options are.
         labels = {key: str(key).upper() for key in options}
+        ordinal = False
     return [str(v) for v in options.values() if v] + label_keyterms(
-        labels, session.language
+        labels, session.language, ordinal
     )
 
 
@@ -229,7 +237,9 @@ async def transcribe_and_submit(
                 )
 
             def record_rejection(
-                reason: str, transcript_chars: Optional[int] = None
+                reason: str,
+                transcript_chars: Optional[int] = None,
+                stt_fallback: str = "none",
             ) -> None:
                 # #240: why a voice answer was turned away, and how long the
                 # transcript was — a count, never the player's words.
@@ -241,6 +251,7 @@ async def transcribe_and_submit(
                         "reason": reason,
                         "question_id": session.current_question_id,
                         "transcript_chars": transcript_chars,
+                        "stt_fallback": stt_fallback,
                     },
                 )
 
@@ -279,7 +290,7 @@ async def transcribe_and_submit(
 
                 # The free voice allowance, also before transcription is paid
                 # for; charged only once the transcript is usable (below).
-                voice_charge_key = await gate_voice_answer(
+                voice_charge = await gate_voice_answer(
                     quiz_flow,
                     session,
                     question_id or session.current_question_id,
@@ -362,15 +373,18 @@ async def transcribe_and_submit(
                     record_rejection(
                         transcription_result.rejection_code(min_chars),
                         len(transcription_result.text.strip()),
+                        transcription_result.stt_fallback,
                     )
                     raise retry_answer_error(
                         session,
                         "no_speech",
                         "No clear speech detected. Please speak clearly and try again.",
                     )
-                if voice_charge_key:
+                if voice_charge:
                     await quiz_flow.usage_tracker.record_voice_answer(
-                        session.user_id, voice_charge_key
+                        session.user_id,
+                        voice_charge.key,
+                        voice_only=voice_charge.voice_only,
                     )
 
                 if rejected and get_settings().stt_retry_avoid_rejected:
@@ -451,9 +465,14 @@ async def transcribe_and_submit(
                     next_question_task=next_question_task,
                     stage_ms=stage_ms,
                     read_back=synthesize_read_back if read_back else None,
+                    heard_is_answer=True,
                 )
 
-                # Voice-specific: require an answer intent
+                # 263.7 (founder 2026-12-15): heard words are graded like any other
+                # answer, so this is unreachable for a non-empty transcript (empty
+                # ones end as "no_speech" above). Kept as a guard: the "no_answer"
+                # code and its ``heard`` field stay in the contract for builds
+                # that still handle them.
                 if flow_result.evaluation is None:
                     logger.warning(
                         "No answer intent detected in transcription (chars=%d)",
@@ -462,11 +481,16 @@ async def transcribe_and_submit(
                     user_text_log.info(
                         "No answer intent in transcription: %r", transcribed_text
                     )
-                    record_rejection("no_answer", len(transcribed_text.strip()))
+                    record_rejection(
+                        "no_answer",
+                        len(transcribed_text.strip()),
+                        transcription_result.stt_fallback,
+                    )
                     raise retry_answer_error(
                         session,
                         "no_answer",
                         "Could not understand your answer. Please speak clearly and try again.",
+                        heard=transcribed_text.strip(),
                     )
 
                 flow_result.feedback_received.insert(
@@ -480,7 +504,29 @@ async def transcribe_and_submit(
                     )
 
                 response = flow_to_response(flow_result, session)
+                response.answer_uncertain = (
+                    transcription_result.stt_fallback == "recovered"
+                )
                 read_back_task = flow_result.read_back_task
+
+                # Beta shadow comparison (2026-12-10): enqueue only, never waits
+                # for Scribe and never changes or fails this answer.
+                await stt_shadow.enqueue_answer(
+                    getattr(request.app.state, "stt_shadow", None),
+                    session,
+                    audio_file=audio.file,
+                    filename=audio.filename,
+                    question_id=question_id or current_question.id,
+                    app_version=request.headers.get("X-App-Version"),
+                    transcription=transcription_result,
+                    openai_ms=stage_ms.get("stt_ms"),
+                    openai_correct=(
+                        None
+                        if response.evaluation is None
+                        else response.evaluation.result == "correct"
+                    ),
+                    keyterms=mcq_keyterms(current_question, session),
+                )
 
             except HTTPException:
                 raise

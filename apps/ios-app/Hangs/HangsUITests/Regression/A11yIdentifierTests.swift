@@ -22,11 +22,14 @@ final nonisolated class A11yIdentifierTests: XCTestCase {
     @MainActor
     func testHomeMenuItemsAreLocatableByIdentifier() {
         let app = RSFlow.launch()
-        HomePage(app: app).assertVisible()
+        let home = HomePage(app: app)
+        home.assertVisible()
+        // #257.3: the language lives under "All quiz settings".
+        home.openAllSettings(scenario: "A11y")
 
         let menu = app.descendants(matching: .any)["home-language-menu"]
-        XCTAssertTrue(menu.waitForExistence(timeout: 5), "home-language-menu missing on Home")
-        menu.tap()
+        XCTAssertTrue(menu.waitForExistence(timeout: 5), "home-language-menu missing in All quiz settings")
+        menu.waitAndTap()
 
         // English is always in the quiz-language catalogue, so its item is
         // the stable probe regardless of what the availability mock serves.
@@ -35,7 +38,7 @@ final nonisolated class A11yIdentifierTests: XCTestCase {
             item.waitForExistence(timeout: 5),
             "Menu item home.language.en not exposed — menu items lost their identifiers"
         )
-        item.tap()
-        HomePage(app: app).assertVisible()
+        item.waitAndTap()
+        home.assertVisible()
     }
 }

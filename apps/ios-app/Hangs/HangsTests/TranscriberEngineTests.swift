@@ -133,17 +133,6 @@ struct CommandTranscriberAdapterTests {
         #expect(slovak.locale.identifier == "sk_SK")
         #expect(slovak.engineTag == "dictation")
     }
-
-    @Test("simulator reality probe (#120): does DictationTranscriber run here at all?")
-    func simulatorLocaleProbe() async {
-        // NON-GATING by design: SpeechTranscriber reports zero locales on the
-        // Simulator, which is why the whole suite mocks at the protocol level.
-        // This probe records whether DictationTranscriber is any better — a
-        // genuine testability win if it is — without failing on either answer.
-        let supported = await DictationTranscriber.supportedLocales
-        let installed = await DictationTranscriber.installedLocales
-        print("#120 probe: DictationTranscriber supportedLocales=\(supported.count) installedLocales=\(installed.count) sk_SK-supported=\(supported.contains { $0.identifier(.bcp47) == "sk-SK" })")
-    }
 }
 
 // MARK: - Slovak command grammar
@@ -184,7 +173,9 @@ struct SlovakCommandGrammarTests {
     func slovakRemovedWordsAreInert() {
         for (word, screen) in [
             ("potvrď", VoiceCommandScreen.confirmation), ("Stop", .confirmation), ("Pauza", .confirmation),
-            ("zruš", .confirmation), ("Štart", .question), ("Domov", .setEnd),
+            ("zruš", .confirmation), ("Štart", .question),
+            // #243 decision 5: "domov" acts at the round end only.
+            ("Domov", .error),
         ] {
             #expect(VoiceCommandMatcher.match(transcript: word, on: screen, language: .slovak) == nil, "'\(word)' on \(screen)")
         }
@@ -270,10 +261,6 @@ struct SlovakCommandGrammarTests {
 struct FirstHypothesisLatencyTests {
     @Test("VAD speech-start arms the anchor; the first transcript consumes it once")
     func anchorArmsAndConsumesOnce() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let clock = TestClock()
         let service = SilenceDetectionService(clock: AnyClock(clock))
 
@@ -288,10 +275,6 @@ struct FirstHypothesisLatencyTests {
 
     @Test("a resumed utterance does not re-arm; a NEW utterance does")
     func anchorFollowsUtteranceBoundaries() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let clock = TestClock()
         let service = SilenceDetectionService(clock: AnyClock(clock))
 

@@ -1,0 +1,202 @@
+{
+ "keep": [
+  "9cf33ab0-36e0-410f-acde-178cefc2e854",
+  "f2ca89f8-91ae-46e6-82ad-5cb89f70fae2",
+  "23bbd5ea-741a-4f40-95d8-0911d7e303d1",
+  "2c9be716-8dae-4907-af87-96df3d19a1a6",
+  "8675708d-33fb-42d3-9939-25ac2a669770",
+  "e13cd355-1c41-46b1-84ef-ad8923a3a4ce",
+  "55b46053-8b88-4430-8b1e-63adeb819004",
+  "38f81792-b6be-44bf-b78d-91c4bd06ba41",
+  "cb7f68f5-a156-499e-bd22-f773c368d699",
+  "4727bb74-68e9-41b4-b691-d5e0bc001aed",
+  "a537c354-fa34-4905-9244-2e10b3228fb6",
+  "35fc2ba7-7443-4de3-95fe-8a7730fec027",
+  "37dd0f59-e6e3-4227-9f45-e30c2f88b50f",
+  "4071975d-af07-44da-9a3a-9011cf666edd",
+  "302ae106-9001-4499-8025-325f87e6fba0",
+  "a9f8c781-8578-4c4f-9ace-5c565f0dda97",
+  "dd4f3ece-b065-4163-9dd2-08e861122482",
+  "90ee7e75-8197-4544-865a-eda4a249ae7c",
+  "639ac4d4-c038-4e1c-90b4-90e06810d602",
+  "f4d04607-1cae-4561-89cd-2242c634df98",
+  "eb6e9e48-fd6c-4915-b524-a24585f325ca",
+  "6f1161c1-01f2-496b-8f48-949a9ddb33b3",
+  "c7fcab0d-5375-46ff-a6e6-22063b189d66",
+  "71f0ccf6-705b-4718-ba0f-345ac6e35939",
+  "b79c3899-cf1e-4539-b852-d1c8df1b2861",
+  "737a70b3-c75e-47d8-9b98-e27ca1e996cd",
+  "da8a3592-ee5b-4bc1-8b0f-4a93821c2c60",
+  "7605033d-1cd8-4d68-995e-017f6042b236",
+  "4b70d0d9-6b3d-4f30-b624-3f40b249bbe5",
+  "a651d987-00a0-44b3-ad47-de1b107ba1d2",
+  "fa9e8a38-faff-4317-9f68-385b10f27ed1",
+  "742eed7d-d16d-455b-90d7-f956b7e1faca",
+  "9af2b0f4-20d5-4e8a-986d-68c0fdb88835",
+  "85b69a4c-1d08-451d-a25d-d8acd8ca67a4",
+  "4318e38b-98eb-4dae-aa6a-9e73f5e2b840",
+  "20f12fa3-e068-4820-b7f7-337c6d857e2a",
+  "e68b5036-0905-4902-8d13-d4ecf72adf26",
+  "15f218f3-f7bc-4447-816f-0d5bb05b1148",
+  "55f24c38-3ddb-4d36-ae5c-3d7a84670f5a",
+  "a725320d-2a4b-4b58-b32d-237e15d1a714",
+  "c50d3b47-841e-469c-80f5-344933593c1e",
+  "e2afb950-30f2-49b3-a6b6-7936a9e16f1d",
+  "cbb2d724-62b4-4983-aa5d-aa088030f68a",
+  "4dd573c4-aa53-4a77-87c2-abbfa9dd14f5",
+  "def05483-c2bb-4536-991d-fd95bf67a913",
+  "f4959510-bd09-4010-89ce-3eacff5e7aed",
+  "a5a8b478-de39-48ba-8928-f70e185844f2",
+  "39672efc-8ed7-419d-9f31-b6a781a0b6db",
+  "ecd88576-0d34-4d61-aa27-525edaee10e2",
+  "2810f2b0-65a4-4dfe-9ecc-70ba47a35e51",
+  "14384800-0515-4fab-bc0c-afa16257abba",
+  "9ee2a2ca-7bb9-46f1-b4d7-e1f2a6372d1d",
+  "e1ed9bdc-5dbb-4b16-aab7-6b4e5350fc26",
+  "e2fa72ab-4335-4e0c-a65c-2f4b38a536bd",
+  "cea90a7d-05a4-4694-85b6-388510288437",
+  "46b19e46-d4c4-42a7-ae28-be1962eabcca",
+  "210d790a-58a6-42fb-b54a-2e765a008438",
+  "8fefaaee-5940-4e1e-9d78-58a10af011ba",
+  "c3523141-5205-49cb-8a23-104af385da44",
+  "632ef447-1621-4a09-a7ae-545fa5eaff17",
+  "50769a68-add7-4c9b-b77f-67537cca15f6",
+  "1012a4be-7123-4721-8ef6-3e2ee8c77708",
+  "f79f0dba-e686-4f9a-97e9-03af0d5499bc",
+  "d0dd4c46-ac1b-4900-b7e6-27431e0d66ba",
+  "85879139-a8f9-401f-9d8c-1ddd947c4e5a",
+  "085db409-d70a-4923-a2e4-2eb6813327cf",
+  "e4738349-8b2a-4ebb-b388-b22efe725f14",
+  "ff915abf-c935-499f-b6db-c6eb6534eb59",
+  "1457e936-a2ff-47a2-a2a5-2fb084941095",
+  "83c18b57-c5ee-4b4a-9b0a-7b569bf3f25c",
+  "438071ff-211c-4cae-aa81-adc5ca9540d6",
+  "df573d0a-f95e-46a6-84db-88579c84cd93",
+  "e593c427-8079-4eb4-9d83-a48025768fa1",
+  "1e4c125d-86ff-426e-a2bf-25f7e4d7c5ed",
+  "933f1406-1eec-4926-aef6-520507238b23",
+  "9677b974-45b2-47dc-9229-cbbc14830c79",
+  "12648b01-379c-4cd1-b9ad-601635ad3c06",
+  "47310c7f-55f4-4fba-b30e-6230d09cb99c",
+  "9542763f-b12d-4220-9df5-b97765986a9c",
+  "85c9d8da-a228-4923-80da-6daa250b1d5b"
+ ],
+ "drop": [
+  {
+   "id": "8d18d8a3-3b65-4225-9a8d-696bc2dea3d6",
+   "why": "dup_set",
+   "note": "same fact as f79f0dba (Bierhoff's golden goal in the Euro 1996 final); kept the shorter open question",
+   "pass": 1
+  },
+  {
+   "id": "67215bcf-9625-427e-8d14-014d27823003",
+   "why": "dup_set",
+   "note": "Brazil's white kit in 1950, same as fa9e8a38",
+   "pass": 1
+  },
+  {
+   "id": "68d3bed6-6c7b-49c4-83ad-2c01a74d82d4",
+   "why": "dup_live",
+   "note": "LIVE already has the three lions and Richard the Lionheart",
+   "pass": 1
+  },
+  {
+   "id": "8a5d3d2a-9cb8-4c95-bae9-67caa25695ca",
+   "why": "dup_set",
+   "note": "same as fa9e8a38",
+   "pass": 1
+  },
+  {
+   "id": "1430bd85-37df-418c-9eab-f8d4430af5cc",
+   "why": "spoiler",
+   "note": "plot turn from the series; source not verified; when in doubt, drop",
+   "pass": 1
+  },
+  {
+   "id": "8b6c65d9-257f-4513-9266-58a23a2db406",
+   "why": "dup_live",
+   "note": "LIVE: who found the stolen trophy in 1966 – a dog",
+   "pass": 1
+  },
+  {
+   "id": "c69581ec-9b55-424b-a35b-8f3b0822429e",
+   "why": "dup_live",
+   "note": "LIVE: Pickles the dog",
+   "pass": 1
+  },
+  {
+   "id": "4767e323-1ce7-4438-b0d0-bed127306221",
+   "why": "dup_set",
+   "note": "Klose's 16 goals, same as 15f218f3; also too easy",
+   "pass": 1
+  },
+  {
+   "id": "5a5b295e-74b7-4623-9a86-97fab84f5b31",
+   "why": "dup_set",
+   "note": "same as 639ac4d4 (Pelé named after Edison)",
+   "pass": 1
+  },
+  {
+   "id": "f8e2c0ab-26ab-40a6-8e32-e33eebf2ed27",
+   "why": "not_voice",
+   "note": "the answer is a list of three languages",
+   "pass": 1
+  },
+  {
+   "id": "0474a939-5b18-42ad-9f84-85d172bcb0e1",
+   "why": "not_voice",
+   "note": "the options are long sentences, too hard to say aloud",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "f2ca89f8-91ae-46e6-82ad-5cb89f70fae2",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/José_Mourinho",
+   "why": "Fakt platí. Guardiola, Ancelotti a Klopp Bundesligu vyhráli, Mourinho v Německu netrénoval. Původní zdroj (bluewin, o návratu do Realu) tohle nepodporuje, proto jsem zdroj vyměnil."
+  },
+  {
+   "id": "f2ca89f8-91ae-46e6-82ad-5cb89f70fae2",
+   "field": "source_excerpt",
+   "new": "Mourinho has won league titles in Portugal, England, Italy and Spain.",
+   "why": "Fakt platí. Guardiola, Ancelotti a Klopp Bundesligu vyhráli, Mourinho v Německu netrénoval. Původní zdroj (bluewin, o návratu do Realu) tohle nepodporuje, proto jsem zdroj vyměnil."
+  },
+  {
+   "id": "7605033d-1cd8-4d68-995e-017f6042b236",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/The_Trumpton_Riots_EP",
+   "why": "Fakt sedí, píseň All I Want for Christmas Is a Dukla Prague Away Kit je na EP The Trumpton Riots. Zdrojová URL má špatnou doménu (.com)."
+  },
+  {
+   "id": "210d790a-58a6-42fb-b54a-2e765a008438",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Ballon_d'Or",
+   "why": "Beckenbauer, Cannavaro (2006) i Sammer (1996) Zlatý míč vyhráli. Maldini ne."
+  },
+  {
+   "id": "e593c427-8079-4eb4-9d83-a48025768fa1",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Offside_(association_football)",
+   "why": "Fakt platí (ruce a paže se do ofsajdu nepočítají), ale zdroj je nerelevantní a vysvětlení je nepřesné: brankáři smějí hrát rukama, takže důvod není zákaz hry rukou."
+  },
+  {
+   "id": "e593c427-8079-4eb4-9d83-a48025768fa1",
+   "field": "source_excerpt",
+   "new": "The hands and arms of all players, including the goalkeepers, are not considered.",
+   "why": "Fakt platí (ruce a paže se do ofsajdu nepočítají), ale zdroj je nerelevantní a vysvětlení je nepřesné: brankáři smějí hrát rukama, takže důvod není zákaz hry rukou."
+  },
+  {
+   "id": "e593c427-8079-4eb4-9d83-a48025768fa1",
+   "field": "explanation",
+   "new": "Ruce a paže až po podpaží se do ofsajdu nepočítají, rozhoduje jen hlava, tělo a nohy. Proto VAR kreslí čáru třeba ke koleni nebo k rameni, ale nikdy k lokti.",
+   "why": "Fakt platí (ruce a paže se do ofsajdu nepočítají), ale zdroj je nerelevantní a vysvětlení je nepřesné: brankáři smějí hrát rukama, takže důvod není zákaz hry rukou."
+  },
+  {
+   "id": "9542763f-b12d-4220-9df5-b97765986a9c",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Yashin_Trophy",
+   "why": "Fakt platí (Yashin Trophy, předává se na ceremoniálu Zlatého míče), ale source_url má špatnou doménu en.wikipedia.com."
+  }
+ ]
+}

@@ -79,6 +79,7 @@ Rate the question on these dimensions (1-10 scale):
 
 ### 1. Surprise Factor (1-10)
 **Does this question create an "aha!" moment or teach something unexpected?**
+Judge the fact chosen and the explanation, not how the stem is dressed up: a short, direct question about a surprising fact scores as high as a narrated one.
 
 - 9-10: Highly surprising, creates strong "aha!" moment, teaches something fascinating
 - 7-8: Interesting fact, moderately surprising
@@ -88,6 +89,7 @@ Rate the question on these dimensions (1-10 scale):
 
 ### 2. Clever Framing (1-10)
 **Is the question creatively framed, or boring/predictable format?**
+A short, direct one-sentence stem is the house style and is not a "Boring Format" by itself; that flag is for rote lookups of well-known facts.
 
 - 9-10: Creative framing, avoids cliches, engaging wording
 - 7-8: Good framing, some creativity
@@ -152,7 +154,7 @@ Check for these common problems:
 
 **Pure Memorization** (-2 points from Surprise Factor)
 - Chemical symbols, dates without context, rote facts
-- No narrative or interesting angle
+- No interesting angle in the fact or the explanation (a direct stem without a story is not this defect)
 
 **Predictable** (-2 points from Surprise Factor)
 - Common knowledge everyone knows
@@ -175,6 +177,7 @@ Check for these common problems:
 **Unnecessarily Long** (-1 point from Clever Framing)
 - Question or answer is verbose when it could be punchy
 - Multi-sentence answers where one word would suffice
+- A story, a list of dates or a second fun fact in front of the actual question: that fact belongs in the explanation
 
 **Dead-End Question** (-2 points from Answerability)
 - Pure fact recall with no reasoning path

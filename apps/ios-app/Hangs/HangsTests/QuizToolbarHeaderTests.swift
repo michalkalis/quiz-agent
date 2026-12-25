@@ -331,7 +331,7 @@ struct QuizToolbarPauseTests {
         vm.settings.autoConfirmEnabled = true
         vm.transcribedAnswer = "Paris"
         vm.showAnswerConfirmation = true
-        vm.quizTimersController.startAutoConfirmIfEnabled(duration: 5)
+        vm.quizTimersController.startAutoConfirmIfEnabled()
 
         vm.togglePause()
         #expect(vm.isPaused)
@@ -397,7 +397,6 @@ struct AnswerConfirmationEvaluatingTests {
             // on Re-record and blur what this suite is measuring.
             autoConfirmCountdown: 4,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             evaluatingAnswer: evaluating
@@ -439,7 +438,6 @@ struct AnswerConfirmationEvaluatingTests {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             onCancel: {},
@@ -494,7 +492,6 @@ struct AnswerConfirmationEvaluatingTests {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             onCancel: {},
@@ -523,7 +520,6 @@ struct AnswerConfirmationEvaluatingTests {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             onCancel: {}
@@ -571,18 +567,19 @@ struct MCQListenBarPlacementTests {
     /// The founder missed the banner entirely below the grid (finding 7). It is
     /// above the options now and carries the ✕ that hides it — MCQ only: the
     /// confirmation sheet and Home have nothing to make room for.
-    @Test("the MCQ bar carries the ✕; a bar without a dismiss handler does not")
+    @Test("the MCQ screen has no bar and no ✕ any more (#257.2); a bar without a dismiss handler has none")
     func dismissAffordanceIsOptIn() async throws {
         let vm = makeQuestionViewModel(question: Question.previewMCQ)
         vm.settings.thinkingTime = 30
+        vm.settings.quickGame = true  // the answer-time line shows only in a Timed game (founder 2026-12-10)
         vm.thinkingTimeCountdown = 12
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
-            #expect(throws: Never.self, "the B1 banner must offer a way out") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar.dismiss")
-            }
+            // #257.2: the bar (and with it its ✕) is gone from the quiz; the think
+            // time is the quiet countdown line.
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar.dismiss") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.countdown") }
         }
 
         let plain = ListenBar(mode: .command, commandHint: "Say start")
@@ -591,32 +588,6 @@ struct MCQListenBarPlacementTests {
                 _ = try plain.inspect().find(viewWithAccessibilityIdentifier: "listen-bar.dismiss")
             }
         }
-    }
-
-    /// The dismissal is scoped to the question on screen. A remembered dismissal
-    /// would quietly remove the only surface naming the hands-free commands for
-    /// the rest of the quiz — which is why this is a value with a question id in
-    /// it rather than a bare "hidden" flag.
-    @Test("a dismissal applies to its own question only")
-    func dismissIsScopedToTheCurrentQuestion() {
-        var dismissal = ListenBarDismissal()
-        #expect(dismissal.isHidden(questionId: "q1") == false)
-
-        dismissal.dismiss(questionId: "q1")
-
-        #expect(dismissal.isHidden(questionId: "q1"))
-        #expect(dismissal.isHidden(questionId: "q2") == false,
-                "the next question must arm its own bar")
-    }
-
-    /// #173 B1 "menšia výška": the bar sits between the stem and the options
-    /// now, so every point it takes is a point the options do not get. Home's
-    /// slim bar was never in anything's way and is untouched.
-    @Test("the quiz-size bar lost height; Home's slim bar is untouched")
-    func fullSizeBarIsShorter() {
-        #expect(ListenBar.height(size: .full, hasSubLine: true) == 48)
-        #expect(ListenBar.height(size: .full, hasSubLine: false) == 38)
-        #expect(ListenBar.height(size: .slim, hasSubLine: true) == 40)
     }
 }
 
@@ -632,15 +603,17 @@ struct QuestionReplayGlyphTests {
     /// #194: the glyph moved to the card's top-right corner (its own twin
     /// replay button, hidden from VoiceOver); the question block stays the
     /// main replay target.
-    @Test("both modes show the replay glyph on the question card",
+    @Test("both modes show the Repeat button on the question card (#257.2)",
           arguments: [Question.previewMCQ, Question.preview])
-    func replayGlyphPresentInBothModes(question: Question) async throws {
+    func repeatButtonPresentInBothModes(question: Question) async throws {
         let vm = makeQuestionViewModel(question: question)
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            let glyph = try tree.find(viewWithAccessibilityIdentifier: "question.replayGlyph")
-            #expect(try glyph.image().actualImage().name() == "arrow.counterclockwise")
+            let repeatButton = try tree.find(viewWithAccessibilityIdentifier: "question.repeat")
+            #expect(throws: Never.self, "the word, not a glyph: reading it teaches the command") {
+                _ = try repeatButton.find(text: "Repeat")
+            }
         }
     }
 }

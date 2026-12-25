@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 from typing import AsyncIterator
 
+import pytest
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
@@ -34,6 +35,7 @@ os.environ["NATURALNESS_CHECK"] = "0"  # #211: same reason, no live LLM call
 # The dedup gray-zone judge is default-on too (2026-10-22): pinned off for the
 # same reason; its own tests set or clear the flag explicitly.
 os.environ["DEDUP_GRAYZONE_JUDGE"] = "0"
+os.environ["DEDUP_CROSS_LANGUAGE"] = "0"  # #229, needs the judge anyway
 os.environ["PACK_SAME_FACT_JUDGE"] = "0"  # customer in-pack judge, same reason
 # #196: with ANTHROPIC_API_KEY set, every Claude chat id routes to the native
 # Anthropic API instead of the OpenAI-compatible endpoints these tests mock.
@@ -57,6 +59,22 @@ from app.db.engine import build_engine, normalize_async_url
 # tests/storekit/conftest.py) so pytest doesn't try to register the same module
 # twice — once via conftest auto-discovery, once via pytest_plugins.
 pytest_plugins = ["tests.storekit._chain_fixtures"]
+
+
+class _UnmockedQaGates:
+    def __init__(self, *args, **kwargs) -> None:
+        raise AssertionError(
+            "gates-v2 would run for real (page fetch + paid fact-check): "
+            "pass qa_gates= or patch app.corpus.importer.QaGates"
+        )
+
+
+@pytest.fixture(autouse=True)
+def _no_live_qa_gates(monkeypatch: pytest.MonkeyPatch) -> None:
+    """#238 F6: an importer run with approval candidates runs the real gates
+    (source fetch over the network, the paid OpenAI fact-check). No test may
+    do that by accident; a test that wants gates injects a fake."""
+    monkeypatch.setattr("app.corpus.importer.QaGates", _UnmockedQaGates)
 
 
 def _resolve_test_url() -> str:

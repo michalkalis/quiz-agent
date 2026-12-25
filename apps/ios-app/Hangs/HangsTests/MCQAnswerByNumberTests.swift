@@ -116,6 +116,17 @@ struct MCQAnswerWireContractTests {
         #expect(question.optionLabels == letterLabels)
         #expect(Question.preview.optionLabels == nil)
     }
+
+    /// #256.2: the wire key is `fact_checked`; a question without it must decode
+    /// as not verified (never as true), since the server omits it by design.
+    @Test("fact_checked decodes when sent and is nil when absent")
+    func factCheckedDecode() throws {
+        let base = #""id":"q1","question":"?","type":"text","difficulty":"easy","topic":"t","category":"adults""#
+        let sent = try JSONDecoder().decode(Question.self, from: Data("{\(base),\"fact_checked\":true}".utf8))
+        let absent = try JSONDecoder().decode(Question.self, from: Data("{\(base)}".utf8))
+        #expect(sent.factChecked == true)
+        #expect(absent.factChecked == nil)
+    }
 }
 
 // MARK: - Labels on screen
@@ -231,7 +242,7 @@ struct MCQUnmatchedRetryTests {
         #expect(vm.emptyAnswerRetryHintPrompt == nil)
     }
 
-    @Test("voice: on an A–D question the line asks for the letter, on screen too")
+    @Test("voice: on an A–D question the spoken line asks for the letter and the screen says it was missed")
     func voiceUnmatchedOnLetterQuestion() async throws {
         let (vm, silence, network) = makeVM(labels: letterLabels)
         network.submitVoiceAnswerError = NetworkError.answerNotCaptured(code: .mcqUnmatched, heard: "dva")
@@ -244,11 +255,14 @@ struct MCQUnmatchedRetryTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            // TF build 90: the open mic's bar says why it opened again and
-            // asks for the letter; there is no free line under the question.
-            let bar = try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            #expect(throws: Never.self) { try bar.find(text: "Didn't catch that") }
-            #expect(throws: Never.self) { try bar.find(text: "Say A–D or the answer") }
+            // #257 (2026-12-11): the retry hint sits inside the recording bar, not as a
+            // note line. ("Say A–D" is a plain hint and went with the bar: the spoken
+            // prompt already asked for the letter.)
+            let label = try tree.find(viewWithAccessibilityIdentifier: "question.stop.label")
+            #expect(try label.text().string() == "Didn't catch that")
+            #expect(throws: (any Error).self, "no separate note line while recording") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.voiceNote")
+            }
         }
     }
 

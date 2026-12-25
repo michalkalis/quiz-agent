@@ -13,8 +13,41 @@ import UIKit
 
 @MainActor
 enum ShareSheetPresenter {
+    /// The live analytics client, set once at launch; a no-op until then.
+    static var analytics: AnalyticsClient = NoopAnalyticsClient()
+
+    /// `share_sheet_closed` for a sheet that has just closed.
+    static func trackClosed(
+        content: ShareSheetContent,
+        activityType: String?,
+        completed: Bool,
+        analytics: AnalyticsClient = ShareSheetPresenter.analytics
+    ) {
+        analytics.track(.shareSheetClosed(
+            content: content,
+            completed: completed,
+            channel: completed ? ShareChannel(activityType: activityType) : nil
+        ))
+    }
+
+    /// The same sheet, reporting how it closed (quiz link, ranking picture).
+    static func present(_ items: [Any], content: ShareSheetContent) {
+        show(items) { activityType, completed in
+            trackClosed(content: content, activityType: activityType?.rawValue, completed: completed)
+        }
+    }
+
     static func present(_ items: [Any]) {
+        show(items, onClose: nil)
+    }
+
+    private static func show(_ items: [Any], onClose: ((UIActivity.ActivityType?, Bool) -> Void)?) {
         let activityVC = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        if let onClose {
+            activityVC.completionWithItemsHandler = { type, completed, _, _ in
+                Task { @MainActor in onClose(type, completed) }
+            }
+        }
         guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
               var top = windowScene.windows.first?.rootViewController
         else { return }

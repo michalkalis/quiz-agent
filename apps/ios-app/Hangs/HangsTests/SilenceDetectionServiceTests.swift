@@ -21,10 +21,7 @@
 //  Because finishing the stream is the only reliable termination signal, the
 //  service is created *inside* `collectSilenceEvents`.
 //
-//  Availability: SilenceDetectionService is @available(iOS 26, *).  Swift Testing
-//  macros (@Suite / @Test) do not support @available on struct/func level, so we
-//  guard with `#available` inside each test body and return early via
-//  `withKnownIssue` when running on iOS < 26.
+//  Availability: the deployment target is iOS 26, so no per-test availability guard.
 //
 
 //  MARK: - Out of scope
@@ -97,10 +94,6 @@ struct SilenceDetectionServiceTests {
 
     @Test("silence while idle emits no event")
     func silenceWhileIdleEmitsNothing() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let events = await collectSilenceEvents { service, _ in
             service.handleSpeechDetectorResult(speechDetected: false)
         }
@@ -111,10 +104,6 @@ struct SilenceDetectionServiceTests {
 
     @Test("speechDetected true while idle emits .speechStarted")
     func idleToSpeechActiveEmitsSpeechStarted() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let events = await collectSilenceEvents { service, _ in
             service.handleSpeechDetectorResult(speechDetected: true)
         }
@@ -125,10 +114,6 @@ struct SilenceDetectionServiceTests {
 
     @Test("repeated speechDetected true while speechActive emits no additional event")
     func speechActiveIsIdempotent() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let events = await collectSilenceEvents { service, _ in
             service.handleSpeechDetectorResult(speechDetected: true) // idle → speechActive
             service.handleSpeechDetectorResult(speechDetected: true) // no-op
@@ -141,10 +126,6 @@ struct SilenceDetectionServiceTests {
 
     @Test("speechDetected false while speechActive emits no event")
     func speechActiveToSilenceAccumulatingEmitsNothing() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let events = await collectSilenceEvents { service, _ in
             service.handleSpeechDetectorResult(speechDetected: true) // idle → speechActive (.speechStarted)
             service.handleSpeechDetectorResult(speechDetected: false) // speechActive → silenceAccumulating (no event)
@@ -157,10 +138,6 @@ struct SilenceDetectionServiceTests {
 
     @Test("speech resuming from silenceAccumulating returns to speechActive without new .speechStarted")
     func resumeFromSilenceAccumulatingNoExtraSpeechStarted() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let events = await collectSilenceEvents { service, _ in
             service.handleSpeechDetectorResult(speechDetected: true) // idle → speechActive
             service.handleSpeechDetectorResult(speechDetected: false) // speechActive → silenceAccumulating
@@ -174,10 +151,6 @@ struct SilenceDetectionServiceTests {
 
     @Test("silence just under the hangover does not stop")
     func silenceUnderHangoverNotEmitted() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let events = await collectSilenceEvents { service, clock in
             service.handleSpeechDetectorResult(speechDetected: true) // idle → speechActive
             await clock.advance(by: .seconds(0.5)) // real utterance (> min-speech guard)
@@ -198,10 +171,6 @@ struct SilenceDetectionServiceTests {
     /// fires on the injected clock — no further detector result needed.
     @Test("silence reaching the hangover emits at the deadline with no further detector result")
     func silenceAtHangoverEmitsOnClock() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let events = await collectSilenceEvents { service, clock in
             service.handleSpeechDetectorResult(speechDetected: true) // idle → speechActive
             await clock.advance(by: .seconds(0.5)) // real utterance (> min-speech guard, 77.11)
@@ -222,10 +191,6 @@ struct SilenceDetectionServiceTests {
 
     @Test("a detector result after the deadline does not emit a second stop")
     func lateResultDoesNotDoubleStop() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let events = await collectSilenceEvents { service, clock in
             service.handleSpeechDetectorResult(speechDetected: true)
             await clock.advance(by: .seconds(0.5)) // real utterance (> min-speech guard, 77.11)
@@ -246,10 +211,6 @@ struct SilenceDetectionServiceTests {
 
     @Test("after threshold emit, further silence yields no event; fresh speech yields .speechStarted again")
     func afterThresholdStateReturnsToIdle() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let events = await collectSilenceEvents { service, clock in
             // Full cycle: speech → silence threshold → idle
             service.handleSpeechDetectorResult(speechDetected: true)
@@ -278,10 +239,6 @@ struct SilenceDetectionServiceTests {
 
     @Test("two complete speech-silence cycles emit two .speechStarted and two .silenceAfterSpeech in order")
     func multipleSpeechSilenceCycles() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let events = await collectSilenceEvents { service, clock in
             // Cycle 1
             service.handleSpeechDetectorResult(speechDetected: true) // .speechStarted
@@ -345,20 +302,12 @@ struct SilenceDetectionServiceTests {
 struct VoiceCommandAvailabilityTests {
     @Test("availability starts .unknown before prepareAssets resolves")
     func initialAvailabilityIsUnknown() {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let service = SilenceDetectionService()
         #expect(service.commandAvailability == .unknown)
     }
 
     @Test("markCommandsUnavailable (the seam every failure path uses) flips the flag with its reason")
     func markUnavailableSetsFlagWithReason() {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let service = SilenceDetectionService()
         service.markCommandsUnavailable(reason: "SpeechAnalyzer start failed: boom")
         #expect(service.commandAvailability == .unavailable(reason: "SpeechAnalyzer start failed: boom"))
@@ -366,10 +315,6 @@ struct VoiceCommandAvailabilityTests {
 
     @Test("prepareAssets resolves to a terminal state — never left .unknown")
     func prepareAssetsResolvesTerminalState() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let service = SilenceDetectionService()
         await service.prepareAssets()
         // On the simulator supportedLocales is empty → .unavailable; on a device
@@ -380,20 +325,10 @@ struct VoiceCommandAvailabilityTests {
 
     @Test("prepareAssets does not overwrite an already-resolved unavailable state (one-time semantics)")
     func prepareAssetsIsOneTime() async {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let service = SilenceDetectionService()
         service.markCommandsUnavailable(reason: "already resolved")
         await service.prepareAssets()
         #expect(service.commandAvailability == .unavailable(reason: "already resolved"))
-    }
-
-    @Test("mock defaults to .ready so command-listener tests exercise the armed path")
-    func mockDefaultsToReady() {
-        let mock = MockSilenceDetectionService()
-        #expect(mock.commandAvailability == .ready)
     }
 
     // MARK: - Window-scoped failures must not latch (field fix, 2026-07-26)
@@ -409,10 +344,6 @@ struct VoiceCommandAvailabilityTests {
 
     @Test("a live window clears a per-window failure — the status must not latch")
     func liveWindowClearsTransientFailure() {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let service = SilenceDetectionService()
         service.assetsPrepared = true
         service.markCommandsUnavailable(reason: "Command listener: invalid input format")
@@ -424,10 +355,6 @@ struct VoiceCommandAvailabilityTests {
 
     @Test("recovery is gated on device capability — a started engine cannot fake .ready")
     func recoveryRequiresPreparedAssets() {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let service = SilenceDetectionService()
         // Permission denied / assets missing → prepareAssets never set the flag.
         service.markCommandsUnavailable(reason: "Speech recognition permission denied")
@@ -439,10 +366,6 @@ struct VoiceCommandAvailabilityTests {
 
     @Test("recovery leaves a still-installing state alone (never claims premature readiness)")
     func recoveryDoesNotDisturbNonFailureStates() {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let service = SilenceDetectionService()
         service.commandAvailability = .installingAssets
 
@@ -476,20 +399,12 @@ struct VoiceCommandAvailabilityTests {
 struct EngineStartGenerationCheckTests {
     @Test("self.audioEngine still IS the engine we're about to start → proceed")
     func sameEngineShouldStart() {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let engine = AVAudioEngine()
         #expect(SilenceDetectionService.shouldStartEngine(engine, tracking: engine))
     }
 
     @Test("a stopListening() ran during the settle sleep (self.audioEngine is nil) → must not start")
     func stoppedDuringSettleMustNotStart() {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let engine = AVAudioEngine()
         // Pre-fix there was no guard at all: engine.start() ran unconditionally
         // here, orphaning `engine` as a running-but-untracked instance.
@@ -498,10 +413,6 @@ struct EngineStartGenerationCheckTests {
 
     @Test("a superseding startListening() replaced self.audioEngine with a new engine → must not start the stale one")
     func supersededByNewEngineMustNotStart() {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         let staleEngine = AVAudioEngine()
         let newEngine = AVAudioEngine()
         // A weaker "just check non-nil" guard would wrongly pass here — self.audioEngine
@@ -533,19 +444,11 @@ struct EngineStartGenerationCheckTests {
 struct StartListeningSingleFlightTests {
     @Test("nothing listening and no start in flight → a start may begin")
     func idleMayBeginStart() {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         #expect(SilenceDetectionService.shouldBeginStart(startInFlight: false, audioEngine: nil))
     }
 
     @Test("a start suspended before the engine exists → a second start must NOT begin (the pre-fix hole)")
     func startInFlightBlocksReentrantStart() {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         // This is exactly the state a start suspended at
         // `bestAvailableAudioFormat` leaves behind: in flight, engine still nil.
         // The pre-fix guard checked ONLY the engine, so this case passed and spun
@@ -555,10 +458,6 @@ struct StartListeningSingleFlightTests {
 
     @Test("already listening → still the documented no-op every choke-point caller relies on")
     func alreadyListeningDoesNotBeginStart() {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         // Dropping the engine term (keeping only the in-flight flag) would let a
         // call arm a SECOND engine over a live listener.
         #expect(!SilenceDetectionService.shouldBeginStart(startInFlight: false, audioEngine: AVAudioEngine()))
@@ -566,10 +465,6 @@ struct StartListeningSingleFlightTests {
 
     @Test("a start in flight past its engine assignment (the 50 ms settle window) also blocks a second start")
     func lateStartWindowBlocksReentrantStart() {
-        guard #available(iOS 26, *) else {
-            withKnownIssue("SilenceDetectionService requires iOS 26+") {}
-            return
-        }
         // Pins that the flag covers the WHOLE call, not just its pre-engine half.
         #expect(!SilenceDetectionService.shouldBeginStart(startInFlight: true, audioEngine: AVAudioEngine()))
     }

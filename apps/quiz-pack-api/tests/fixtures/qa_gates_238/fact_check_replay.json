@@ -1,0 +1,2248 @@
+{
+ "eval_tag": "v1,v2",
+ "cases": {
+  "a3e88337-c04d-4525-82cc-f9d05d5ee57e": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "answer",
+      "claim": "The statement 'an elephant's trunk contains zero bones' is true.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"contains up to 150,000 separate muscle fascicles, with no bone and little fat\""
+     },
+     {
+      "field": "options",
+      "claim": "No other option (40 or 400) is also a correct answer.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"with no bone\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The trunk contains no bones at all.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"with no bone and little fat\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The trunk is made of roughly 40,000 muscle units.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"contains up to 150,000 separate muscle fascicles\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The trunk can lift a log.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"it is powerful enough to lift up to 350 kg (770 lb)\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The trunk can pick up a single peanut (has the precision to handle a peanut).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"has the precision to crack a peanut shell without breaking the seed\""
+     }
+    ],
+    "confidence": 0.0,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "contradicts",
+    "replacement_source_url": null
+   }
+  },
+  "6a737928-4c43-4228-9d94-c1635378a1ff": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Existuje stará pranostika „Na Hromnice o hodinu viac.“",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„nejznámější pranostice ‚Na Hromnice o hodinu více‘.“"
+     },
+     {
+      "field": "answer",
+      "claim": "Pranostika sa vzťahuje na dĺžku dňa (t. j. deň je na Hromnice o hodinu viac).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„u Hromnic se den neprodlužuje ... ale je už delší o hodinu a dvacet minut.“"
+     },
+     {
+      "field": "explanation",
+      "claim": "Od zimného slnovratu do 2. februára sa deň predĺži približne o hodinu, a v strednej Európe dokonca približne o hodinu a dvadsať minút.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„Čas ... od zimního slunovratu do 2. února ... není totiž hodina, ale hodina a dvacet minut“"
+     },
+     {
+      "field": "explanation",
+      "claim": "Táto zmena platí aj pre Slovensko (napr. Bratislava: deň medzi zimným slnovratom a začiatkom februára narástne približne o ~1:00–1:20 hod.).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Timeanddate / Bratislava daylength tables (dec–feb) ukazujú nárast ~1–1.3 h medzi koncom decembra a začiatkom februára."
+     },
+     {
+      "field": "explanation",
+      "claim": "Vyjadrenie v texte: „Naši predkovia to bez hodiniek odhadli takmer presne.“",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "„Předkové byli v odhadování změn délky dne velmi velkorysí.“"
+     },
+     {
+      "field": "explanation",
+      "claim": "Hromnice (Candlemas / Na Hromnice) pripadá na 2. februára / 2. února.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Hromnice / Candlemas je v kalendári 2. februára (Candlemas / Presentation of the Lord)."
+     }
+    ],
+    "confidence": 0.82,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "41b7bf47-dfce-4faa-a72d-4cfc9c80d878": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "There is a 2026 Disney+ series titled \"Star Wars: Shadow Lord\".",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"Star Wars: Maul – Shadow Lord released on April 6, 2026\""
+     },
+     {
+      "field": "question",
+      "claim": "The series is a Disney+ series released in 2026 (April 6, 2026).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Star Wars: Maul – Shadow Lord released on April 6, 2026, with a two-episode premiere.\""
+     },
+     {
+      "field": "answer",
+      "claim": "The series is centred on the villain Maul (Darth Maul).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"it’s centred on one of the galaxy’s most beloved (and villainous) characters: Maul.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Maul appeared in Star Wars: The Phantom Menace (i.e., he is the Phantom Menace villain).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Besides Star Wars: The Phantom Menace and Star Wars: The Clone Wars, Maul has also appeared in Star Wars Rebels\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Maul returned as the lead of his own show, which premiered with two episodes in April 2026.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Star Wars: Maul – Shadow Lord released on April 6, 2026, with a two-episode premiere.\""
+     }
+    ],
+    "confidence": 0.0,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "d4962854-10fc-415a-9416-26ead369f3a8": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "answer",
+      "claim": "The statement 'the famous Yale lock is named after Yale University' is false.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "He was a co-founder ... of the Yale Lock Company."
+     },
+     {
+      "field": "options",
+      "claim": "No other option (True) is also a correct answer.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "He was a co-founder ... of the Yale Lock Company."
+     },
+     {
+      "field": "explanation",
+      "claim": "The Yale lock is named after Linus Yale and his son, who were American locksmiths/inventors.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Yale's father, Linus Yale Sr., opened a lock shop in the 1840s"
+     },
+     {
+      "field": "explanation",
+      "claim": "They perfected (invented/patented) the pin-tumbler lock in the 1800s.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Yale patented a pin tumbler lock for use in banks in 1851"
+     },
+     {
+      "field": "explanation",
+      "claim": "Yale University is named after Elihu Yale.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Elihu Yale, the benefactor to and namesake of the well known Yale University."
+     },
+     {
+      "field": "explanation",
+      "claim": "Elihu Yale is completely unrelated to Linus Yale.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "His ancestors were of the same family as Elihu Yale."
+     }
+    ],
+    "confidence": 0.15,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "contradicts",
+    "replacement_source_url": null
+   }
+  },
+  "932f7686-ee1e-4bfa-aecf-86a1212e5aac": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Harry Styles is a former member of One Direction.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Styles's musical career began in 2010 as part of One Direction.\""
+     },
+     {
+      "field": "question",
+      "claim": "'Aperture' and 'American Girls' are songs released in 2026 by Harry Styles.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"'Aperture' was released on 23 January 2026\""
+     },
+     {
+      "field": "question",
+      "claim": "Both 'Aperture' and 'American Girls' were global number-one singles in 2026.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Kiss All the Time. Disco, Occasionally (2026), featured the global number-one singles 'Aperture' and 'American Girls'.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Both songs came from his 2026 album (they are album tracks/singles from the same 2026 album).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"from the album Kiss All the Time. Disco, Occasionally (2026).\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The album is titled 'Occasionally'.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"His fourth album, Kiss All the Time. Disco, Occasionally (2026)\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Harry Styles has collected six Brit Awards.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"including six Brit Awards, three Grammy Awards\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Harry Styles has collected three Grammy Awards.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"including six Brit Awards, three Grammy Awards\""
+     },
+     {
+      "field": "answer",
+      "claim": "The correct answer given (Harry Styles) is the artist who performed 'Aperture' and 'American Girls'.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"'Aperture' is a song by the British singer and songwriter Harry Styles.\""
+     }
+    ],
+    "confidence": 0.0,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "7a483f8b-341a-49bb-9317-ac80c3251e52": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Sudan has more pyramids than Egypt.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The country with the most extant ancient pyramids is Sudan with at least 230\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Sudan has over 255 known pyramids.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"at least 230 (some posit up to 255) examples still standing as of 2025\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Egypt has approximately 120 pyramids.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"the total in neighbouring Egypt is between 120 and 140\""
+     }
+    ],
+    "confidence": 0.0,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "534619bc-1c4c-4602-9e94-d344087e590f": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "The idiom for feigned sadness is 'crocodile tears' — i.e., crying the tears of a crocodile.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Crocodile tears, or superficial sympathy, is a colloquial term used to describe a false, insincere display of emotion.\""
+     },
+     {
+      "field": "answer",
+      "claim": "The correct answer given — 'Crocodile' — matches the idiom for insincere or feigned sorrow.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Crocodile tears... is a colloquial term used to describe a false, insincere display of emotion.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Medieval travellers (e.g., in travel literature and bestiaries) reported that crocodiles wept while devouring their victims.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The expression comes from an ancient anecdote that crocodiles weep for the victims they are eating.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Scientists later filmed alligators and caimans eating and found their eyes really do water.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"Vliet recorded seven caimans feeding.\" (study observed caimans, not alligators)"
+     },
+     {
+      "field": "explanation",
+      "claim": "Researchers observed the animals' eyes 'weeping' (their eyes really do water during feeding).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Five of the seven animals were seen 'weeping'...\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The watering is caused by the mechanical/physiological act of feeding (hissing warm air through sinuses), not by emotional regret — it is not linked to emotion.",
+      "kind": "checkable",
+      "status": "partly_contradicted",
+      "citation": "\"The 'weeping' may be caused by the hissing of warm air during feeding... stimulating the animals' tear glands\" and \"the tears are not linked to emotion.\""
+     }
+    ],
+    "confidence": 0.2,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "85cad3c7-59ac-4e56-8718-bb7df65b5901": {
+   "source_status": "unavailable:http_403",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "There is a single U.S. state that is the closest to the continent of Africa (i.e., one state is the closest).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The title of 'closest US state to Africa' belongs to Maine.\""
+     },
+     {
+      "field": "answer",
+      "claim": "Maine is the closest U.S. state to Africa.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Quoddy Head State Park is also the closest geographic point in the United States to the African continent.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "On a globe the shortest line from the United States to Morocco starts at the eastern tip of Maine.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"the point closest to Africa, about 3,154 miles (5,076 kilometres) from El Beddouza.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Maine beats Florida by several hundred kilometres.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"Florida is not the closest point to the African continent by almost 1,000 miles (1,609 kilometres).\""
+     }
+    ],
+    "confidence": 0.0,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": "https://www.sciencealert.com/WHICH-US-STATE-IS-CLOSEST-TO-AFRICA"
+   }
+  },
+  "8a441eeb-f4c0-41fb-a3cd-0c8ba7f5f9c3": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "answer",
+      "claim": "Podľa skúsených drevorubačov sa drevo štiepi sekerou najľahšie v mraze.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Splitting wood with a maul or wedge is best done when the wood is frozen\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Voda v dreve zamrzne (voľná voda v bunkových lúmenoch zamŕza pri približne 0 °C; viazaná voda zvyčajne nezamŕza do veľmi nízkych teplôt).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"bound water in wood does not freeze until approximately −30 °C\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Pri zamrznutí drevo stvrdne a stane sa krehkejším (ľahšie praská pri úderoch).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"the cells are frozen and the wood is more brittle than usual\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Kvôli tomu drevo pri štiepaní praskne čistejšie a menej sa roztrhá vláknami.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Frozen wood is brittle and easy to split.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Z tohto dôvodu sa tradične často štiepalo drevo v mrazivom počasí (v zime).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"If you live where winters get cold, split when logs are frozen.\""
+     }
+    ],
+    "confidence": 0.85,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "6bb25426-f343-4fae-ac7f-d2d6f456ca99": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Slovo 'paradajka' v slovenčine pochádza z rakúskeho (= južonemeckého/baier.-rakúskeho) nemeckého slova 'Paradeiser' (t. j. bolo prevzaté z rakúskej nemčiny).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"adjektivní část ... byla odvozena od prvního členu složeniny přejatého z rakouské němčiny (Paradeis-)\""
+     },
+     {
+      "field": "explanation",
+      "claim": "V Rakúsku sa pre paradajku bežne používa označenie 'Paradeiser'.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Paradeiser: österreichisch für Tomate\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Nemecké 'Paradeiser' vzniklo skracovaním/odvodením od zloženiny 'Paradeis(apfel)' / 'Paradiesapfel' (t. j. z 'Paradiesapfel').",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Kürzung aus dem alten Wort Paradiesapfel\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Výraz 'Paradiesapfel' doslova znamená 'paradise apple' (po slovensky 'rajské jablko').",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"rajské jablko ... 'rajče' (der Paradiesapfel)\""
+     },
+     {
+      "field": "explanation",
+      "claim": "V češtine sa ako názov pre paradajku používa tvar 'rajče' dodnes (pochádzajúci z výrazu 'rajské jablko').",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Součástí slovní zásoby ... jsou ... rajské jablíčko/jablko a jejich univerbizovaná podoba rajče.\""
+     }
+    ],
+    "confidence": 0.95,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "0b49491a-a0bc-486f-b23a-6941ce36c0b5": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Některý český zpěvák nazpíval německou úvodní píseň k seriálu Včelka Mája (Die Biene Maja).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"...recorded by Czech singer Karel Gott.\""
+     },
+     {
+      "field": "answer",
+      "claim": "Karel Gott nazpíval německou úvodní píseň k seriálu Včelka Mája.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"recorded by Czech singer Karel Gott.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Karel Gott nahrál píseň „Die Biene Maja“ v roce 1976.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"1976 song performed by Karel Gott\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Píseň složil český skladatel Karel Svoboda a text napsal Florian Cusano.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"composed by Czech composer Karel Svoboda with lyrics by Florian Cusano\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Gott později nahrál píseň také v češtině a slovenštině pro české a slovenské dabingy seriálu.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Later, Gott recorded the song in Czech and Slovak for the Czech and Slovak dubs of the series.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Ve druhé sezóně německé verze byla Gottova nahrávka použita jen v prvních několika epizodách a potom nahrazena znělkou James Last Orchestra s ženským sborovým vokálem.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"used only for the first few episodes, and then replaced with a rendition by James Last Orchestra with female choir vocals.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "V Německu patří tato píseň k Gottovým nejznámějším skladbám a u mnoha generací evokuje vzpomínky na dětství.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Für Generationen von Deutschen wird Karel Gott mit dem Titelsong ... Kindheitserinnerungen wecken.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Němci mu přezdívali „zlatý hlas z Prahy\" (německy: \"Goldene Stimme aus Prag\").",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"where he was known as 'the Golden Voice of Prague'\""
+     },
+     {
+      "field": "question",
+      "claim": "\"Kterou si dodnes broukají miliony Němců\" – miliony Němců si píseň stále broukají (doslovné kvantitativní tvrzení).",
+      "kind": "checkable",
+      "status": "unsupported",
+      "citation": ""
+     }
+    ],
+    "confidence": 0.85,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "3054cd79-94c6-4c29-ac6a-84848759b724": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "The centre of the Earth is hotter than the surface of the sun.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "The temperature at its surface is estimated to be approximately 5,700 K … about the temperature at the surface of the Sun."
+     },
+     {
+      "field": "answer",
+      "claim": "The innermost core is solid.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "It is primarily a solid ball with a radius of about 1,230 km."
+     },
+     {
+      "field": "options",
+      "claim": "No other option (liquid or gas) is also a correct answer.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "It is primarily a solid ball with a radius of about 1,230 km."
+     },
+     {
+      "field": "explanation",
+      "claim": "The pressure at the centre is so enormous that iron and nickel stay locked in a solid ball.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "The inner core is solid at high temperature because of its high pressure, in accordance with the Simon-Glatzel equation."
+     },
+     {
+      "field": "explanation",
+      "claim": "The layer around the inner core, the outer core, is molten (liquid).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "measurements of normal modes of vibration ... were consistent with a liquid outer core."
+     }
+    ],
+    "confidence": 0.0,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "300aafa6-2493-4286-84dd-dbab078eef29": {
+   "source_status": "unavailable:http_404",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Na okrajoch Bratislavy sú parkoviská so značkou „P+R“.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Parkoviská typu P+R ... sú v prvom rade budované v okolí Bratislavy."
+     },
+     {
+      "field": "question",
+      "claim": "P znamená (parkovanie / zaparkuj).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "P+R (\"Park and Ride\") — \"zaparkuj a pokračuj v jazde verejnou dopravou\"."
+     },
+     {
+      "field": "answer",
+      "claim": "R znamená \"Ride\" (v skratke Park and Ride).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "The establishment of P+R (\"Park and Ride\") parking lots ..."
+     },
+     {
+      "field": "explanation",
+      "claim": "P+R je skratka anglického \"Park and Ride\".",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "P+R (\"Park and Ride\") parking lots aim to reduce the amount of individual car traffic..."
+     },
+     {
+      "field": "explanation",
+      "claim": "Teda: zaparkuj a pokračuj verejnou dopravou (\"zaparkuj a cestuj\").",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Park+Ride (P+R) je záchytné parkovisko typu „zaparkuj a cestuj (hromadnou dopravou)\"."
+     },
+     {
+      "field": "explanation",
+      "claim": "Používateľ typicky pokračuje električkou alebo autobusom (MHD) alebo vlakom.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "allow visitors to park ... and then transfer to public transport (e.g. railway or city public transport)."
+     },
+     {
+      "field": "explanation",
+      "claim": "Cieľ je, aby auto nemusel ísť do centra, kde je parkovanie drahšie a miest málo.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "The establishment of P+R ... aims to reduce the amount of individual car traffic heading towards the city center and residential areas."
+     },
+     {
+      "field": "explanation",
+      "claim": "P+R záchytné parkoviská majú za cieľ odľahčiť dopravu v meste (zachytiť individuálnu dopravu pred vstupom do mesta).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "The objective ... is primarily to reduce the volume of individual vehicle traffic headed for the city centre."
+     }
+    ],
+    "confidence": 0.95,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": "https://paas.sk/en/pplusrparking/"
+   }
+  },
+  "8f0a53b1-32a6-4a0b-9b97-7d7bc52175c8": {
+   "source_status": "unavailable:no_main_text",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Svařák se paradoxně nemá vařit (svařené víno by se nemělo převařovat).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Nejčastější chyba je nechat svařák vařit."
+     },
+     {
+      "field": "question",
+      "claim": "Název 'svařák' souvisí s 'svařit'/'svařené víno' (tj. názvem se naznačuje tepelná úprava vína).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "svařit víno (se skořicí a cukrem)"
+     },
+     {
+      "field": "answer",
+      "claim": "Alkohol by z hrnce při zahřívání (u svařáku) unikalo nejrychleji — alkohol je těkavější a odpařuje se přednostně.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Ethanol je ale těkavější a odpařuje se přednostně dávno předtím, než se hladina rozbouří."
+     },
+     {
+      "field": "explanation",
+      "claim": "Alkohol (etanol) má teplotu varu přibližně 78 °C (při 760 mmHg/1 atm).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Boiling Point 78.2 °C"
+     },
+     {
+      "field": "explanation",
+      "claim": "To je dřív, než se voda začne vařit (voda má bod varu ~100 °C při standardním atmosférickém tlaku).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "the boiling point 100 °C (at standard atmospheric pressure)"
+     },
+     {
+      "field": "explanation",
+      "claim": "Pokud se svařák nechá bublat, odpaří se alkohol a těkavé aroma z vína i koření a výsledkem je plošší chuť — de facto horký ovocný nápoj s vůní vína.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Těkavé aromatické látky z vína i koření se odpaří jako první a ve svařáku zůstane plochá, nahořklá a přeslazená chuť."
+     }
+    ],
+    "confidence": 0.9,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C64175&Type=TBOIL"
+   }
+  },
+  "02a5fe1b-4296-4e3f-9a81-908db85e22fb": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Peugeot is a French car manufacturer.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“Peugeot is a French car manufacturer.”"
+     },
+     {
+      "field": "question",
+      "claim": "Peugeot has been making pepper mills since the 1870s.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“The history of the pepper mill began in 1874 at the Peugeot family steel foundry.”"
+     },
+     {
+      "field": "question",
+      "claim": "Peugeot still sells pepper mills to restaurants today (has a professional / HoReCa range).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“Peugeot dedicates an exclusive range of Made in France products for the restaurant, hotel and catering professionals.”"
+     },
+     {
+      "field": "answer",
+      "claim": "The correct answer given (Peugeot) is the manufacturer described in the question.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“The history of the pepper mill began in 1874… the Z model.”"
+     },
+     {
+      "field": "explanation",
+      "claim": "The Peugeot family began with steel tools and coffee mills in the 1840s.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "“transform the mill ... into a steel foundry (1810)”"
+     },
+     {
+      "field": "explanation",
+      "claim": "Peugeot added pepper mills in 1874.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“In 1874, the first table mill simply called by the letter Z is launched.”"
+     },
+     {
+      "field": "explanation",
+      "claim": "Peugeot only built its first car years after that (i.e. after 1874).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“The first Peugeot automobile... was produced in 1889.”"
+     }
+    ],
+    "confidence": 0.0,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "3d70648f-acee-48b0-b73a-74ef9402c447": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Cosplay označuje převlékání za postavy z anime, her a filmů (tj. kostýmové zobrazování postav z těchto médií).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Favorite sources include anime...video games\"."
+     },
+     {
+      "field": "question",
+      "claim": "Slovo „cosplay\" vzniklo spojením (portmanteau) dvou anglických slov.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"A cosplay (a portmanteau of 'costume play')\"."
+     },
+     {
+      "field": "answer",
+      "claim": "Správná odpověď: costume a play.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The term 'cosplay' is a Japanese blend word of the English terms costume and play.\"."
+     },
+     {
+      "field": "explanation",
+      "claim": "Slovo vymyslel v roce 1984 japonský novinář Nobuyuki Takahashi.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"The term was coined by Nobuyuki Takahashi... in June 1983.\"."
+     },
+     {
+      "field": "explanation",
+      "claim": "Takahashi vytvořil termín poté, co viděl převlečené fanoušky na sci‑fi setkání v Los Angeles (tj. coinage happened after seeing them in LA).",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"In June of 1983... an article called 'Costume Play' was published... During WorldCon in 1984... the word 'Cosplay' wasn't used.\" (Studio Hard page by Takahashi)."
+     },
+     {
+      "field": "explanation",
+      "claim": "Termín tedy vytvořil Japonec (Nobuyuki Takahashi).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The term was coined by Nobuyuki Takahashi of Studio Hard\"."
+     },
+     {
+      "field": "explanation",
+      "claim": "Výraz se do Česka dostal z Japonska (termín pochází z Japonska a poté se rozšířil i do ČR).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Do České republiky se dostala koncem 90. let\"."
+     }
+    ],
+    "confidence": 0.9,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "contradicts",
+    "replacement_source_url": null
+   }
+  },
+  "41000fa4-0993-4214-af48-6a3996b02630": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Karlovy Vary se chlubí dvanácti léčivými prameny.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "Ochutnat můžete patnáct léčivých pramenů ukrývajících se v historických kolonádách..."
+     },
+     {
+      "field": "question",
+      "claim": "Existuje přezdívka ‚třináctý léčebný pramen‘ používaná pro nějaký nápoj/spirit.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "někdy pod přezdívkou třináctý léčebný pramen Karlových Varů."
+     },
+     {
+      "field": "answer",
+      "claim": "Becherovka je nápoj, kterému se přezdívá ‚třináctý (karlovarský) léčebný pramen‘.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Ve svém rodném městě si vysloužila přezdívku třináctý karlovarský pramen."
+     },
+     {
+      "field": "explanation",
+      "claim": "Becherovku vymyslel karlovarský lékárník Josef Vitus Becher.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "U zrodu tohoto oblíbeného likéru stál karlovarský lékárník a obchodník Josef Vitus Becher."
+     },
+     {
+      "field": "explanation",
+      "claim": "Becherovka se zpočátku prodávala jako lék na žaludek (žaludeční kapky, English Bitter).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "prodávala pod jménem Anglická hořká a šlo o žaludeční kapky."
+     },
+     {
+      "field": "explanation",
+      "claim": "Přezdívka ‚třináctý pramen‘ vznikla právě proto, že likér byl považován/užíván jako ‚léčivý‘ vedle (tehdy) pramenů.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Přezdívka ... vznikl spontánně ... kdy se likér pil jako „léčivý\" mezi tehdy již známými dvanácti skutečně léčivými prameny."
+     }
+    ],
+    "confidence": 0.05,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "47215cdb-ba7c-4d88-b658-c6eb98e23a15": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Oficiálna zápasová florbalová loptička má 26 dierok.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"It has 26 holes in it.\""
+     },
+     {
+      "field": "question",
+      "claim": "Plastovú florbalovú loptičku plnú dierok pozná takmer každý z telocvične.",
+      "kind": "framing",
+      "status": "unsupported",
+      "citation": ""
+     },
+     {
+      "field": "answer",
+      "claim": "Správna odpoveď '26' je správna pre túto otázku (oficiálny počet dierok = 26).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The ball is to have 26 holes.\""
+     },
+     {
+      "field": "options",
+      "claim": "Žiadna iná možnosť nie je tiež správna (len 26 je správny oficiálny počet dierok).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The ball is to have 26 holes.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Medzinárodná florbalová federácia (IFF) predpisuje presne 26 dierok v oficiálnej loptičke.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The ball is to have 26 holes.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Dierky (a povrchové dimple/úpravy) zlepšujú aerodynamiku loptičky, takže lieta predvídateľnejšie a s menším odporom.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"the dimples help to direct airflow around the ball to reduce drag\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Vďaka dierkam sa loptičke dá dať „falošná rotácia“ (t. j. hráč môže loptičke spoľahlivo udeliť klamlivú/zdánlivú rotáciu práve vďaka dierkam).",
+      "kind": "checkable",
+      "status": "unsupported",
+      "citation": ""
+     }
+    ],
+    "confidence": 0.87,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "5cd7218e-bebc-404e-9bdb-2ea6bd67e8de": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Na soutoku u Mělníka je Vltava delší než Labe (k místu soutoku).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„Ačkoliv je Vltava k místu soutoku delší a vodnější…\""
+     },
+     {
+      "field": "question",
+      "claim": "Na soutoku u Mělníka má Vltava větší průtok (je vodnatější) než Labe.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„Ačkoliv je Vltava k místu soutoku delší a vodnější…\""
+     },
+     {
+      "field": "question",
+      "claim": "Po soutoku u Mělníka pokračuje tok pod jménem Labe.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„…nese tok dále oproti zvyklostem jméno Labe.\""
+     },
+     {
+      "field": "question",
+      "claim": "Soutok Vltavy a Labe je u Mělníka.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„…ústi zleva do Labe v Mělníku.\""
+     },
+     {
+      "field": "answer",
+      "claim": "Správná odpověď uvedená v zadání (Vltava) je správná.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„Vltava … ústí zleva do Labe v Mělníku.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Vltava měří zhruba 430 kilometrů.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„Vltava … s délkou 430,2 km\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Vltava je nejdelší řekou na území Česka.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„…nejdelší řekou na území Česka.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Labe si drží jméno proto, že bylo pojmenováno dřív (tj. jeho hydronym je starší než jméno Vltavy).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„Slované se s hydronymem Labe seznámili nejdříve během 6. století.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Formulace, že „Labe si jméno drží jen tradicí\" (tj. výhradně z historické tradice), je interpretační (framing).",
+      "kind": "framing",
+      "status": "unsupported",
+      "citation": ""
+     }
+    ],
+    "confidence": 0.95,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "5783843b-a7f1-467b-ba54-9eebd650f4d5": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Jež je malý nočný návštevník záhrad.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“European hedgehogs are nocturnal”"
+     },
+     {
+      "field": "question",
+      "claim": "Jež je do veľkej miery odolný voči jedu vretenice (má čiastočnú imunitu / odolnosť voči hadiemu jedu).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“plasma contains factor(s) which neutralize the hemorrhagic activity of European viper (Vipera berus) venom.”"
+     },
+     {
+      "field": "answer",
+      "claim": "Správna odpoveď: jež.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“Erinacin ... from the European hedgehog ... thought to convey (partial) immunity to snake venom.”"
+     },
+     {
+      "field": "explanation",
+      "claim": "Jež má v krvi (plazme) látky, ktoré oslabujú alebo neutralizujú hadí jed (antihemorrhagické faktory).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“Hedgehog (Erinaceus europaeus) plasma contains factor(s) which neutralize the hemorrhagic activity of European viper (Vipera berus) venom.”"
+     },
+     {
+      "field": "explanation",
+      "claim": "Jež dokáže zjesť vretenicu (existujú pozorovania ježa konzumujúceho vretenicu).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“observed and photographed a Western European hedgehog eating a dead snake.”"
+     },
+     {
+      "field": "explanation",
+      "claim": "Jež dokáže uhryznúť vretenicu (t. j. zahryznúť do hada).",
+      "kind": "checkable",
+      "status": "unsupported",
+      "citation": "Observation cited shows the viper was found lifeless and “these wounds could be due to predation or, more likely, to a previous accident.”"
+     },
+     {
+      "field": "explanation",
+      "claim": "Ostne (pichľavý chvost/chrbtová srsť) ježa ho chránia pred hadími zubami a inými predátormi (obranný val/spiny pri zvieraní do klbka).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“To protect themselves, hedgehogs have the ability to curl into a defensive ball that exposes only erected spines.”"
+     }
+    ],
+    "confidence": 0.7,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "4b56db5e-f0c3-4005-9970-b690c4935515": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "The very first product ever scanned by a barcode reader at a supermarket checkout cost 67 cents.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"the NCR cash register in the store rang up 67 cents.\""
+     },
+     {
+      "field": "answer",
+      "claim": "The first product scanned was chewing gum.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"a 10-pack of Wrigley's Juicy Fruit chewing gum was scanned\""
+     },
+     {
+      "field": "explanation",
+      "claim": "It was a pack of Wrigley's Juicy Fruit gum.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"a 10-pack of Wrigley's Juicy Fruit chewing gum was scanned\""
+     },
+     {
+      "field": "explanation",
+      "claim": "It was at a supermarket in Troy, Ohio.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"scanned at retail checkout at Marsh supermarket in Troy, Ohio.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "That pack of gum is now on display at the Smithsonian.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"A part of the gum packet went on display at the Smithsonian Museum of American History\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The gum scanned was a 10-pack.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"At 8:01 A.M., a 10-pack of Wrigley's Juicy Fruit chewing gum was scanned\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The first UPC-marked item was scanned on June 26, 1974 at 8:01 A.M.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"On June 26th, 1974... At 8:01 A.M., a 10-pack... was scanned\""
+     }
+    ],
+    "confidence": 0.0,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "contradicts",
+    "replacement_source_url": null
+   }
+  },
+  "5ce4cc43-a4f8-4f86-8188-1f43ec29ec09": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "answer",
+      "claim": "The correct answer is Herľany (the geyser is located in the village of Herľany).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The site is situated near the village of Herl'any in the middle part of the Kosická basin\""
+     },
+     {
+      "field": "question",
+      "claim": "Herľany is a village/municipality.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The village is known for the Herľany geyser, the only full-scale geyser in Slovakia\""
+     },
+     {
+      "field": "question",
+      "claim": "Herliansky (Herľany) geyser is the only geyser in Slovakia.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"the only full-scale geyser in Slovakia\""
+     },
+     {
+      "field": "question",
+      "claim": "The geyser erupts only about once every day and a half (current intervals about 32–34 hours).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The current eruption intervals are between 32 - 34 hours\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Herliansky geyser is a cold (low-temperature) geyser, not a hot (steam-driven) geyser.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"different from typical geysers ... and its low temperature thermal water\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The geyser is driven by carbon oxide (carbon dioxide) as the main energy source.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The carbon oxide acts as a main energy source causing fluctuating water eruptions\""
+     },
+     {
+      "field": "explanation",
+      "claim": "During eruption the water reaches about 15 metres in height.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"with the water reaching a height of 15 meters\""
+     }
+    ],
+    "confidence": 0.95,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "62899481-c170-4a14-8a33-25da85635bc8": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "In Singapore you can be fined for failing to flush a public (publicly accessible) toilet after using it.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"shall flush the sanitary convenience immediately after using it.\""
+     },
+     {
+      "field": "answer",
+      "claim": "Correct answer: Flush (i.e., the thing you must do is flush the toilet).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"shall flush the sanitary convenience immediately after using it.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Not flushing a public toilet is a fineable offence in Singapore, with penalties that can reach S$1,000.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"for a first offence, to a fine not exceeding $1,000\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Enforcement officers have carried out spot checks to enforce flushing (i.e., spot checks have been used to check compliance).",
+      "kind": "checkable",
+      "status": "unsupported",
+      "citation": ""
+     },
+     {
+      "field": "explanation",
+      "claim": "The legal requirement appears in regulation 16 of the Environmental Public Health (Public Cleansing) Regulations (requirement to flush after urinating/defecating in public sanitary conveniences).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"16. Any person who has urinated or defecated... shall flush the sanitary convenience\""
+     }
+    ],
+    "confidence": 0.7,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "949d87b6-e997-4062-aac9-911ef8525213": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Sea otters have a loose pouch of skin under each foreleg that extends across the chest.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Under each foreleg, the sea otter has a loose pouch of skin that extends across the chest.\""
+     },
+     {
+      "field": "answer",
+      "claim": "Besides food, an otter sometimes stores a rock in that pouch (i.e., the correct answer 'a rock' is accurate).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"In this pouch (preferentially the left one), the animal stores collected food... and sometimes a rock that is used to break open shellfish and clams.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Sea otters eat while floating on their backs at the surface.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"At the surface, the sea otter eats while floating on its back...\""
+     },
+     {
+      "field": "explanation",
+      "claim": "They put a rock on their chest (use it as an anvil/hammer) and pound/smash hard-shelled prey such as clams and (in some populations) sea urchins against it.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"pounding food using a stone as a hammer or anvil on the chest while floating at the surface\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Many sea otters keep the same favourite rock for a long time (i.e., individuals routinely retain a personal 'favorite' rock across long periods).",
+      "kind": "checkable",
+      "status": "unsupported",
+      "citation": "\"There are no data at present on the selection or rate of re-use of stone tools among sea otters.\""
+     }
+    ],
+    "confidence": 0.8,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "6584c288-c478-41e2-a955-c830f7c3e04e": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Kompost môže v mrazivé ráno vydávať paru, ak má vnútorné teplo (vyzerá, akoby ho niekto zvnútra vykuroval).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Compost piles often steam in cold weather."
+     },
+     {
+      "field": "answer",
+      "claim": "Mikroorganizmy (microorganisms) sú to, čo skutočne zohrieva kompostnú kopu.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Bacteria are responsible for most of the decomposition and heat generation in compost."
+     },
+     {
+      "field": "explanation",
+      "claim": "Baktérie a huby pri rozklade organického odpadu uvoľňujú teplo (pri aerobnom rozklade mikroorganizmy produkujú teplo).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Bacteria are responsible for most of the decomposition and heat generation in compost."
+     },
+     {
+      "field": "explanation",
+      "claim": "Vnútro dobre spravovaného (aktívneho) kompostu môže dosiahnuť teploty okolo 60–70 °C.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "commercial or municipal scale compost systems may ... reach temperatures of 60-70°C."
+     },
+     {
+      "field": "explanation",
+      "claim": "Teploty v tejto triede (≈55–70 °C pri dostatočnej dobe vystavenia) stačia zničiť mnohé semená burín (aspoň pre mnohé druhy; účinok závisí od druhu a doby vystavenia).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "This stage also is important for destroying thermosensitive pathogens, fly larvae, and weed seeds."
+     }
+    ],
+    "confidence": 0.92,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "805dc897-9e9d-4c42-9c7f-246cf3941343": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Názov jednej obrovskej krajiny pochádza z indiánskeho slova, ktoré znamenalo 'dedina' alebo 'osada'.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"origin is now accepted as coming from the Laurentian language word kanata, meaning 'village' or 'settlement'.\""
+     },
+     {
+      "field": "answer",
+      "claim": "Touto krajinou je Kanada (Canada).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Cartier transcribed the Saint-Lawrence Iroquoian word (pronounced [kanata]) as 'Canada' ... and was the first European to use the word to refer not only to the village ...\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Domorodí obyvatelia v roku 1535 ukázali francúzskemu moreplavcovi Jacquesovi Cartierovi osadu a použili slovo 'kanata' pri usmernení k tejto osade.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"In 1535, indigenous inhabitants of the present-day Quebec City region used the word to direct French explorer Jacques Cartier to the village of Stadacona.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Cartier si myslel, že 'kanata' je meno celého územia/krajiny (t. j. nesprávne pochopil, že ide o vlastné meno celej oblasti).",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"A widespread perception ... is that Cartier misunderstood ... This is not supported by Cartier's own writings ... Cartier fully understands the actual meaning of the word ('They call a town Canada').\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Slovo 'kanata' (Laurentian / St. Lawrence Iroquoian) znamená 'dedina' alebo 'osada'.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"the St. Lawrence Iroquoian word kanata ([kana:taʔ]), meaning 'village' or 'settlement'.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Kanada je druhá najväčšia krajina sveta podľa celkovej rozlohy.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"2 | Canada | 9,984,670 (3,855,100)\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Jacques Cartier bol francúzsky moreplavec / prieskumník.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"used the word to direct French explorer Jacques Cartier\""
+     }
+    ],
+    "confidence": 0.0,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "contradicts",
+    "replacement_source_url": null
+   }
+  },
+  "6f35c811-aba7-4e1d-8408-9ae5443f8b47": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Among Czech cold-water swimmers there is a simple orientation rule for how long to stay in icy water: 'as many minutes as the water has degrees' (one minute per degree).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Používá se orientační pravidlo jedna minuta na jeden stupeň Celsia jako horní hranice pro zkušené otužilce."
+     },
+     {
+      "field": "answer",
+      "claim": "The missing word in the question is 'stupňů' (degrees).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Orientační pravidlo jedna minuta na jeden stupeň Celsia (minuta na stupeň)."
+     },
+     {
+      "field": "explanation",
+      "claim": "By that rule, at four degrees one would stay roughly four minutes in the water.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Používa sa orientačné pravidlo jedna minúta na jeden stupeň... pri vode s teplotou osem stupňov tedy zhruba osm minut, při čtyřech stupních čtyři."
+     },
+     {
+      "field": "explanation",
+      "claim": "Cold water removes heat from the body much faster than cold air (water conducts heat away far more quickly).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Water conducts heat away from the body 25 times faster than air."
+     },
+     {
+      "field": "explanation",
+      "claim": "Therefore even experienced cold-water swimmers monitor/limit their time in the water.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Otužilci se často řídí pravidlem „minuta na stupeň\", ale i to je jen orientační a platí pro zkušené."
+     }
+    ],
+    "confidence": 0.92,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "contradicts",
+    "replacement_source_url": null
+   }
+  },
+  "8d997468-40fe-4ef1-8a39-b883e20a1777": {
+   "source_status": "unavailable:fetch_error:ConnectError",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "In Poland, a classic hangover cure is to drink the leftover salty liquid (pickle brine) from a jar of pickles.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“Pickle brine, a well-known hangover cure in Poland.”"
+     },
+     {
+      "field": "answer",
+      "claim": "The correct answer is Pickles (the brine comes from pickled cucumbers/pickles).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“Pickle brine...it’s a well-known hangover tonic back in my native Poland.”"
+     },
+     {
+      "field": "explanation",
+      "claim": "Alcohol makes you lose fluids and salt (alcohol is a diuretic and can cause dehydration and electrolyte loss).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“Dehydration and Electrolyte Imbalance… Alcohol causes the body to increase urinary output (i.e., it is a diuretic).”"
+     },
+     {
+      "field": "explanation",
+      "claim": "Pickle brine contains sodium and other electrolytes, so drinking it can replace sodium/electrolytes lost after drinking.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“Since it’s high in sodium, pickle juice should be consumed in moderation.”"
+     },
+     {
+      "field": "explanation",
+      "claim": "Poles commonly use/drink pickle brine as a folk/traditional hangover remedy (i.e., Poles 'swear by it' the morning after).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“Pickle brine, a well-known hangover cure in Poland.”"
+     }
+    ],
+    "confidence": 0.9,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": "https://www.vice.com/en/article/pickle-brine-is-why-the-polish-dont-get-hangovers"
+   }
+  },
+  "9a188120-4c50-4fcf-9343-859f3611ac54": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "The English word 'porpoise' ultimately comes from Vulgar/Latin roots (Vulgar Latin *porcopiscis from Latin porcus + piscis).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"from Vulgar Latin *porcopiscis (…), taken from Latin porcus ('hog, pig') + piscis ('fish').\""
+     },
+     {
+      "field": "question",
+      "claim": "The literal meaning is 'hog-fish' / 'pig-fish' (i.e., a fish named after a hog/pig).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"literally 'hog-fish'\""
+     },
+     {
+      "field": "answer",
+      "claim": "The farm animal indicated by the literal meaning is the pig (hog).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"taken from Latin porcus ('hog, pig')\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The etymological elements are Latin porcus and piscis (porcus = pig, piscis = fish).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"taken from Latin porcus ('hog, pig') + piscis ('fish')\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The citation 'porcus piscis' (i.e. 'pig fish') is an accurate description of the compound sense.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"literally 'hog-fish'\""
+     },
+     {
+      "field": "explanation",
+      "claim": "The element 'porc/porcus' is the same root that gives English 'pork' (via Old French porc from Latin porcus).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"pork... from Old French porc... from Latin porcus 'pig'\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Etymologists say the name likely refers to a fancied resemblance of the porpoise's snout to a pig's snout (the snout probably inspired the name).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"the notion behind the name likely is a fancied resemblance of the snout to that of a pig.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Modern German still uses Schweinswal as a common name for the porpoise (literally 'pig/porcine whale').",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"German: ... Schweinswal (de)\""
+     }
+    ],
+    "confidence": 0.95,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "c28f922e-8af5-444a-92a3-0f4b54ab8ed5": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Podľa starej povery, keď stretnete kominára na ulici, máte sa rýchlo chytiť za gombík, aby vám priniesol šťastie.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "že kominík nosí štěstí a kdo ho potká, má se rychle chytit za knoflík."
+     },
+     {
+      "field": "answer",
+      "claim": "Správna odpoveď 'gombíka' (knoflík) zodpovedá uvedenej povere.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "že kominík nosí štěstí a kdo ho potká, má se rychle chytit za knoflík."
+     },
+     {
+      "field": "explanation",
+      "claim": "Kto stretne kominára, má sa chytiť za vlastný gombík, a šťastie ho vraj neminie.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "když potkáte kominíka, máte se chytit za knoflík a štěstí vás nemine."
+     },
+     {
+      "field": "explanation",
+      "claim": "Kominár bol (v tradícii) vnímaný ako nositeľ šťastia.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Tradice jim přisoudila i roli nositelů štěstí."
+     },
+     {
+      "field": "explanation",
+      "claim": "Dôvod tejto asociácie: vyčistený (vymetený) komín chránil dom pred požiarom.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "čistili komíny a zajišťovali, aby oheň hřál, ale nepáchal škody."
+     }
+    ],
+    "confidence": 0.95,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "9dbfef99-c16c-43de-9286-0227f4cc20e2": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Nejstarší dochovaný kamenný most v Česku stojí v městě ležícím na řece Otavě.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„Písecký most přes řeku Otavu ... Jedná se o nejstarší dochovaný kamenný silniční most na našem území.“"
+     },
+     {
+      "field": "answer",
+      "claim": "Správná odpověď uvedená v kvízu: Písek.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„Písecký kamenný most ... Jedná se o nejstarší dochovaný kamenný silniční most na našem území.“"
+     },
+     {
+      "field": "explanation",
+      "claim": "Písecký most pochází z (konce) 13. století.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„Vznik 3. čtvrt. 13. stol.“"
+     },
+     {
+      "field": "explanation",
+      "claim": "Písecký most přežil velkou povodeň v roce 2002.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„historický Kamenný most v Písku ‚přežil‘ ... extrémní povodeň v srpnu 2002“"
+     },
+     {
+      "field": "explanation",
+      "claim": "Karlův most (v Praze) byl zahájen v roce 1357.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "“The foundation stone was laid down ... on the 9th July 1357.”"
+     },
+     {
+      "field": "question",
+      "claim": "Tvrzení v otázce, že most v Písku je „starší než pražský Karlův most“, je pravdivé (Písek — 13. stol. vs. Karlův most zahájen 1357).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "„Vznik 3. čtvrt. 13. stol.“; „foundation stone ... 9th July 1357.“"
+     }
+    ],
+    "confidence": 0.98,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "a4af55c5-9aec-4ef8-b315-e4c1d4dd3333": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Nosferatu is a 1922 German silent horror (vampire) film.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Nosferatu: A Symphony of Horror ... is a 1922 silent vampire film.\""
+     },
+     {
+      "field": "question",
+      "claim": "Many scenes for Nosferatu (1922) were filmed at Orava Castle in northern Slovakia.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Many scenes of the 1922 film Nosferatu were filmed here.\""
+     },
+     {
+      "field": "answer",
+      "claim": "The correct filming location answer 'Oravský hrad' (Orava Castle) is accurate.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Many scenes of the 1922 film Nosferatu were filmed here, the castle representing Count Orlok's Transylvanian castle.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Orava Castle stands on a high rock above the village of Oravský Podzámok.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"is a castle situated on a high rock above Orava river in the village of Oravský Podzámok, Slovakia.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "In the film the castle represented Count Orlok's Transylvanian castle (i.e. served as his 'residence' on screen).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"the castle representing Count Orlok's Transylvanian castle.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Count Orlok is the first film vampire.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"Loïe Fuller is quite possibly the first vampire film in cinema history.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Night (nočné) tours are held at Orava Castle today.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Veľmi obľúbené sú nočné prehliadky Oravského hradu počas hlavnej turistickej sezóny\""
+     }
+    ],
+    "confidence": 0.1,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "c4faa4e9-0dd7-47f8-8183-db276c2c2a71": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Podle staré irské tradice mohla žena sama požádat muže o ruku jen jeden jediný den (a ne každý rok).",
+      "kind": "checkable",
+      "status": "unsupported",
+      "citation": "In Ireland and Britain, it is a tradition that women may propose marriage only in leap years."
+     },
+     {
+      "field": "answer",
+      "claim": "Tím dnem byl 29. února.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "In some places the tradition was tightened to restricting female proposals to the modern leap day, 29 February..."
+     },
+     {
+      "field": "explanation",
+      "claim": "Legenda tvrdí, že tento přestupný den vyjednala pro ženy svatá Brigita u svatého Patrika.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "While it has been claimed that the tradition was initiated by Saint Patrick or Brigid of Kildare..."
+     },
+     {
+      "field": "explanation",
+      "claim": "Muž, který nabídku odmítl, jí prý musel jako omluvu koupit rukavice nebo hedvábné šaty.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "The \"fine\" could be a kiss, or the traditional silk dress or gloves."
+     },
+     {
+      "field": "options",
+      "claim": "Žádné předem dané možnosti (open answer).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": ""
+     }
+    ],
+    "confidence": 0.3,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": "https://en.wikipedia.org/wiki/Bachelor%27s_Day_(tradition)"
+   }
+  },
+  "c8d12190-10ff-4936-8f27-d38fb213d62b": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Slovácký verbuňk je dnes ozdobou každých hodů.",
+      "kind": "framing",
+      "status": "supported",
+      "citation": "Currently, the ceremonious function further develops – verbuňk is part of ceremonious parades and the whole complex of the kermes customs."
+     },
+     {
+      "field": "question",
+      "claim": "Slovácký verbuňk je mužský tanec.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "The Slovácko verbuňk is a male dance of hopping nature."
+     },
+     {
+      "field": "answer",
+      "claim": "Původně sloužil k náboru vojáků (k verbování).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "The name of the dance is derived from Werbung... and from the practice of military service recruitment performed in the Czech lands until 1781."
+     },
+     {
+      "field": "explanation",
+      "claim": "Název pochází z německého „werben“ (verbovat).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "The name of the dance is derived from Werbung, a German word meaning recruiting..."
+     },
+     {
+      "field": "explanation",
+      "claim": "Verbíři chodili po vesnicích (verbíři obcházeli vesnice).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Právě z období, kdy verbíři obcházeli vesnice a láhali mladé chlapce do armády, má tanec své kořeny."
+     },
+     {
+      "field": "explanation",
+      "claim": "Verbíři chodili po vesnicích s muzikou a vínem.",
+      "kind": "checkable",
+      "status": "unsupported",
+      "citation": ""
+     },
+     {
+      "field": "explanation",
+      "claim": "Mladé muže při tanci lákali na vojnu.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "Tanečníci, často vojáci nebo bývalí vojáci, se snažili svými akrobatickými výkony ... zlákat mladé muže do svých řad."
+     }
+    ],
+    "confidence": 0.85,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "d0c1a81f-ee07-4e5c-a208-680b34e6380f": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Nokia was founded in 1865.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Nokia is a Finnish multinational corporation founded on 12 May 1865 as a single paper mill operation.\""
+     },
+     {
+      "field": "question",
+      "claim": "Nokia was founded as a mill producing paper pulp (a ground wood pulp mill).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"In 1865, the mining engineer, Fredrik Idestam established a ground wood pulp mill on the banks... in the town of Tampere.\""
+     },
+     {
+      "field": "question",
+      "claim": "1865 was long before mobile phones existed (i.e., Nokia's founding predates mobile telephony by many decades).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"In the 1960s, Nokia had started producing commercial and military mobile radio telephones.\""
+     },
+     {
+      "field": "answer",
+      "claim": "Correct answer: Paper pulp.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"established a ground wood pulp mill\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Nokia spent its first century making pulp.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "Although Nokia began as a pulp mill, \"In the 1960s, Nokia had started producing commercial and military mobile radio telephones.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Nokia spent its first century making rubber boots.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Eduard Polón... in 1898, Polón founded Suomen Gummitehdas Oy (Finnish Rubber Works) - a manufacturer of galoshes and other rubber products.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Nokia spent its first century making cables.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The cable works had been founded in 1912... produced telephone, telegraph, and electrical cables.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Nokia made pulp, rubber boots and cables before it ever touched a phone.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"In the 1960s, Nokia had started producing commercial and military mobile radio telephones.\""
+     }
+    ],
+    "confidence": 0.0,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "d7f4a179-688c-41b9-bdbd-7a83cec5e13a": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "QR codes were invented in Japan.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "In 1994, DENSO WAVE (then a division of DENSO CORPORATION) announced the release of its QR Code."
+     },
+     {
+      "field": "question",
+      "claim": "QR codes were invented in 1994.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "In 1994, DENSO WAVE ... announced the release of its QR Code."
+     },
+     {
+      "field": "question",
+      "claim": "QR codes were invented to track components on the production line (i.e., to help manage production/shipping/parts).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "the QR Code was adopted by the auto industry for use in their electronic Kanban, and it contributed greatly to making their management work efficient for a wide range of tasks from production to shipping"
+     },
+     {
+      "field": "answer",
+      "claim": "The industry was car manufacturing (automotive industry).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "the QR Code was adopted by the auto industry for use in their electronic Kanban"
+     },
+     {
+      "field": "explanation",
+      "claim": "Denso Wave is a Toyota subsidiary.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "Ownership | 75% owned by DENSO Corporation, 15% by Toyota Tsusho Corporation"
+     },
+     {
+      "field": "explanation",
+      "claim": "Denso Wave needed a code that could hold more data than a barcode.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "a barcode can only hold 20 alphanumeric characters or so... Users contacted DENSO WAVE ... to ask whether it was possible to develop barcodes that could hold more information"
+     },
+     {
+      "field": "explanation",
+      "claim": "Denso Wave needed a code that could be scanned quickly on the assembly line (focus on high-speed reading).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "the development concept for the code, whose focus was placed on high-speed reading... The greatest challenge for the team was how to make reading their code as fast as possible"
+     },
+     {
+      "field": "explanation",
+      "claim": "Denso Wave invented the QR Code.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "In 1994, DENSO WAVE ... announced the release of its QR Code."
+     }
+    ],
+    "confidence": 0.0,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "d3d6c071-44a6-4f5a-a365-845a12a9216b": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Největší český teknival se jmenoval CzechTek.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"největší festival freetekno scény v České republice Czechtek.\""
+     },
+     {
+      "field": "question",
+      "claim": "Slovo 'teknival' vzniklo spojením slov 'tekno' a 'festival'.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Teknivals (a portmanteau of the words tekno and festival)\""
+     },
+     {
+      "field": "answer",
+      "claim": "Uvedená správná odpověď: \"techno a festival.\"",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"the word 'teknival' was formed by merging the words 'tekno' and 'festival'\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Teknival je zkrátka technový (tekno/techno) festival.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Just as the word 'teknival' was formed by merging the words 'tekno' and 'festival'\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Psaní s „k\" (tekno) pochází z free party scény (zejména britské) a používá se pro odlišení od komerční techno scény.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The spelling tekno is deliberately used to differentiate the musical style from techno\""
+     },
+     {
+      "field": "explanation",
+      "claim": "V té scéně se tomuto syrovému, rychlému stylu říká 'tekno' (free tekno).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Tekno, also called free tekno, is the fast, raw electronic dance music played at free parties\""
+     },
+     {
+      "field": "options",
+      "claim": "OPTIONS: none (otevřená odpověď).",
+      "kind": "framing",
+      "status": "supported",
+      "citation": ""
+     }
+    ],
+    "confidence": 0.0,
+    "answer_correct": false,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "9bd651a8-7be4-44e1-92a5-6ce6cf9a4609": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Prvý ročník festivalu Pohoda v Trenčíne sa konal v roku 1997.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Pohoda is an open-air summer music festival in Slovakia, first organized in 1997 in Trenčín.\""
+     },
+     {
+      "field": "options",
+      "claim": "Žiadna z ostatných možností (1992, 1995, 2000) nie je rokom prvého ročníka Pohody.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The first festival organized on 29 June 1997 was called 'Kráľovská Pohoda'.\""
+     },
+     {
+      "field": "answer",
+      "claim": "Správna odpoveď (1997) je správna — prvý ročník bol v roku 1997.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Pohoda is an open-air summer music festival in Slovakia, first organized in 1997 in Trenčín.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Pohoda vznikla v roku 1997.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Pohoda was established by Michal Kascak and Mario Michna in 1997.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "V roku 2026 Pohoda oslávila (jubilejný) 30. ročník.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"the 30th edition of the Pohoda festival, which will take place 9–11 July 2026\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Organizátori po rýchlom vypredaní navýšili kapacitu festivalu o 10 % (z 30 000 na 33 000).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"we have managed to increase the festival capacity by 10%\" / \"All 33,000 festival passes have been sold\""
+     }
+    ],
+    "confidence": 0.95,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "f6fdf444-79f2-4ea8-a454-d4cc7d5a3815": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Jméno amerického Santa Clause vzniklo zkomolením nizozemského jména jednoho světce.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Santa Claus is in fact a borrowing into English of the Dutch name Sinter Klaas.\""
+     },
+     {
+      "field": "answer",
+      "claim": "Správná odpověď: svatý Mikuláš (Saint Nicholas).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The Dutch name, SinterKlaas, is actually a derivative of the name Saint Nicholas.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Nizozemci mu říkají Sinterklaas.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"a borrowing into English of the Dutch name Sinter Klaas\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Nizozemští osadníci přivezli tradici Sinterklaas do oblasti dnešního New Yorku.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The fact that the first citation appeared in New York is not unusual, given New York's history until 1664 as a Dutch colony\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Santa Claus je historicky odvozen od (svatého) Mikuláše.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"The Dutch name, SinterKlaas, is actually a derivative of the name Saint Nicholas.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "V české tradici je svatý Mikuláš doprovázen čertem (čert a anděl jsou součástí mikulášské trojice).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Mikulášovým nejčastějším pomocníkem bývá čert\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Moderní americká podoba Santa Clause postrádá ‚čerta‘/děsivého pomocníka (evropské bogeyman postavy byly v americké tradici zjednodušeny nebo vynechány).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Americans have neatly and conveniently left out almost all the creepiest and most unpleasant parts of the story.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Shrnutí v vysvětlení (Sinterklaas = svatý Mikuláš; tradice přivezena do NY; Santa bez čerta) reflektuje běžně uváděné historické a lidové souvislosti.",
+      "kind": "framing",
+      "status": "supported",
+      "citation": "\"SinterKlaas... derivative of Saint Nicholas\"; mentions New York and later American development."
+     }
+    ],
+    "confidence": 0.9,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  },
+  "f3fbe279-ca2b-4b07-9de2-ce5883a13020": {
+   "source_status": "unavailable:timeout",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Slovo „šumny“ je východniarske (východoslovenské) nárečie.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"šumní (pekný)\"."
+     },
+     {
+      "field": "question",
+      "claim": "Slovo „šumny“ prišlo do nárečia z nemčiny.",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "\"šumný, jež je přejímkou polského szumny ‘hrdý, okázalý'\"."
+     },
+     {
+      "field": "answer",
+      "claim": "Správna odpoveď uvedená ako ‚pekná‘ (t.j. šumna = pekná).",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"šumný príd. pekný (význ. 1)\"."
+     },
+     {
+      "field": "explanation",
+      "claim": "Výklad v texte: \"Šumny pochádza z nemeckého 'schön'.\"",
+      "kind": "checkable",
+      "status": "contradicted",
+      "citation": "(etymology:) \"šumný ... přejímkou polského szumny\" (tj. nie z nemčiny)."
+     },
+     {
+      "field": "explanation",
+      "claim": "Nemecké slovo \"schön\" znamená 'pekný' alebo 'krásny'.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"schön ... pekný, krásny\"."
+     },
+     {
+      "field": "explanation",
+      "claim": "Ak vás na východe nazvú 'šumnou', ide o kompliment (pôvodne 'pekná').",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Šumný – pekný; používaný napríklad na Spiši a v Šariši.\""
+     }
+    ],
+    "confidence": 0.25,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": "https://www.academia.edu/43637037/2018_SEB_23_Vesper_Slavicus_Sborn%C3%ADk_k_nedo%C5%BEit%C3%BDm_90_narozenin%C3%A1m_prof_Radoslava_Ve%C4%8Derky_Ed_Petr_Mal%C4%8D%C3%ADk_Nakladatelstv%C3%AD_Lidov%C3%A9_noviny_Praha_2018_256_pp"
+   }
+  },
+  "c90959f3-224a-477e-ad33-59b1dc7f9da4": {
+   "source_status": "ok",
+   "data": {
+    "claims": [
+     {
+      "field": "question",
+      "claim": "Na Slovensku sa veľkonočný korbáč tradične pletie z vŕbového prútia.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Prútiky na korbáče sú z košikárskej vŕby.\""
+     },
+     {
+      "field": "answer",
+      "claim": "Správna odpoveď 'vŕba' — korbáče sa bežne pletú zo vŕbového prútia.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Veľkonočné korbáče ... najčastejšie vŕbových prútov.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Vŕba (najmä rakytová) kvitne/pučí skoro na jar, medzi prvými vŕbami.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"Vŕba rakytová kvitne skoro na jar ako prvá z našich vŕb.\""
+     },
+     {
+      "field": "explanation",
+      "claim": "Podľa ľudovej viery mali pružné vŕbové prúty preniesť na dievčatá (pri šibačke) zdravie a sviežosť na celý rok.",
+      "kind": "checkable",
+      "status": "supported",
+      "citation": "\"prostredníctvom mladého prútika odovzdávala sila, zdravie a sviežosť.\""
+     }
+    ],
+    "confidence": 0.95,
+    "answer_correct": true,
+    "explanation_vs_excerpt": "consistent",
+    "replacement_source_url": null
+   }
+  }
+ }
+}

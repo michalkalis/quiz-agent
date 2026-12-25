@@ -74,7 +74,7 @@ struct DailyCrowdStripInspectorTests {
         }
     }
 
-    @Test("the strip sits in the card's bottom row, after the answer and what was said")
+    @Test("the strip sits in the card's bottom row, after what was said and the answer")
     func stripPosition() async throws {
         let view = ResultView(viewModel: resultViewModel(result: .incorrect, said: "Sýria", crowd: DailyChallengeFixtures.hard))
         try await ViewHosting.host(view) {
@@ -82,7 +82,8 @@ struct DailyCrowdStripInspectorTests {
             let answer = try #require(order.firstIndex(of: "Libanon"))
             let strip = try #require(order.firstIndex(of: DailyChallengeFixtures.hard.text))
             let said = try #require(order.firstIndex(where: { $0.contains("Sýria") }))
-            #expect(answer < said && said < strip, "#224 calm result: answer, what was said, then the strip in the bottom row — got \(order)")
+            // #250 variant A: the player's answer is the headline, the correct one below it.
+            #expect(said < answer && answer < strip, "#224 calm result: what was said, the answer, then the strip in the bottom row — got \(order)")
         }
     }
 
@@ -98,9 +99,15 @@ struct DailyCrowdStripInspectorTests {
 @Suite("Daily round end (#205.5)")
 @MainActor
 struct DailyRoundEndInspectorTests {
-    private func makeView(marks: [Bool?]) -> DailyRoundEndView {
+    private func makeView(marks: [Bool?], bonusLeft: Int? = nil) -> DailyRoundEndView {
         let day = DailyChallengeDay(year: 2026, month: 10, day: 15)
-        let state = DailyChallengeFixtures.playedState(date: day.isoDate, language: "sk", marks: marks)
+        var state = DailyChallengeFixtures.playedState(date: day.isoDate, language: "sk", marks: marks)
+        if let bonusLeft {
+            state = DailyChallengeState(
+                date: state.date, language: state.language, status: state.status, total: state.total, summary: state.summary,
+                bonusOffer: 10, bonusLeft: bonusLeft, daysPlayed: 1
+            )
+        }
         let vm = Fixtures.makeViewModel(clock: AnyClock(TestClock()))
         vm.activeDaily = DailyRound(day: day, language: "sk", state: state)
         vm.quizState = .finished
@@ -109,48 +116,108 @@ struct DailyRoundEndInspectorTests {
         return DailyRoundEndView(viewModel: vm, daily: DailyChallengeViewModel(network: network, day: day, state: state))
     }
 
-    @Test("peak-end order: score, comparison, then the rarest hit last")
+    // WHY (#248.3, founder variant B "Minimum"): the end is quiet. The score
+    // is the headline, then the tiles, then one reward line and the server's
+    // crowd sentence as one quiet line; the cards that crowded it are gone.
+    @Test("score headline, tiles, reward line, then the quiet crowd line; no cards")
     func goodRoundOrder() async throws {
-        let view = makeView(marks: DailyChallengeFixtures.goodMarks)
+        let view = makeView(marks: DailyChallengeFixtures.goodMarks, bonusLeft: 10)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             let order = texts(tree)
-            let hero = try #require(order.firstIndex(of: "COMPLETE"))
-            let score = try #require(order.firstIndex(of: "final score"))
+            let label = try #require(order.firstIndex(of: "Daily challenge · done"))
+            let score = try #require(order.firstIndex(of: "4"))
+            let reward = try #require(order.firstIndex(of: "As a reward you get 10 extra questions today."))
             let comparison = try #require(order.firstIndex(of: "Lepšie skóre ako 2 z 3 hráčov."))
-            let hitLabel = try #require(order.firstIndex(of: "few knew this one"))
-            let hitText = try #require(order.firstIndex(of: "Vedel to len 1 z 3."))
-            #expect(hero < score && score < comparison && comparison < hitLabel && hitLabel < hitText, "\(order)")
-            #expect(order.contains("4"))
+            #expect(label < score && score < reward && reward < comparison, "\(order)")
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "daily.tiles") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "daily.comparison") }
+            // #253 (2026-12-01): the days played moved here from Home.
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "daily.daysPlayed") }
+            for gone in ["COMPLETE", "final score", "few knew this one", "your best answer"] {
+                #expect(!order.contains(gone), "\(gone) crowded the screen the founder wanted calm")
+            }
+            #expect(throws: (any Error).self, "the best-hit card is gone") { try tree.find(viewWithAccessibilityIdentifier: "daily.bestHit") }
         }
     }
 
-    @Test("a weak round: 'Ťažká výzva.' and 'your best answer', never 'worse than'")
-    func weakRound() async throws {
+    @Test("no reward line when no bonus is left")
+    func noRewardWithoutBonus() async throws {
         let view = makeView(marks: DailyChallengeFixtures.weakMarks)
         try await ViewHosting.host(view) {
-            let order = try texts(view.inspect())
+            let tree = try view.inspect()
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "daily.bonusLeft") }
+            let order = texts(tree)
             #expect(order.contains("Ťažká výzva."))
-            #expect(order.contains("your best answer"))
-            #expect(!order.contains("few knew this one"))
             #expect(!order.contains { $0.localizedStandardContains("horší") || $0.localizedStandardContains("worse") })
         }
     }
 
-    @Test("one challenge a day: Share and Home, no Play Again, no upsell")
+    // WHY: sharing is the icon in the top bar (Apple's place for it) and the
+    // invite card is gone; "Next quiz" is the one filled action, Home sits
+    // under it. One challenge a day, so still no Play Again and no upsell.
+    @Test("Share is a top-bar icon, Next quiz and Home are the footer, no invite card")
     func footer() async throws {
         let view = makeView(marks: DailyChallengeFixtures.goodMarks)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "daily.share") }
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "daily.home") }
-            #expect(throws: (any Error).self) { try tree.find(text: "Play Again") }
+            for id in ["daily.close", "daily.share", "daily.nextQuiz", "daily.home"] {
+                #expect(throws: Never.self, "\(id) missing") { try tree.find(viewWithAccessibilityIdentifier: id) }
+            }
+            let order = texts(tree)
+            #expect(order.contains("Next quiz"))
+            #expect(!order.contains("Share"), "Share is an icon now, not a footer button")
+            #expect(!order.contains("Play Again"))
+            #expect(!order.contains { $0.contains("friend") || $0.contains("kamarát") }, "the invite card is gone: \(order)")
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "completion.upsell") }
         }
     }
 
-    @Test("no comparison yet: the card is hidden, the round's own score stands in")
+    // WHY (founder 2026-11-25): after the daily challenge "again" makes no
+    // sense; Next quiz starts an ordinary quiz, the same as spoken "again".
+    @Test("Next quiz starts an ordinary quiz through a tracked start")
+    func nextQuizStartsOrdinaryQuiz() async throws {
+        let view = makeView(marks: DailyChallengeFixtures.goodMarks)
+        try await ViewHosting.host(view) {
+            let tree = try view.inspect()
+            let vm = view.viewModel
+            #expect(vm.activeDaily != nil)
+            #expect(!vm.taskBag.contains(.quizStart))
+            try tree.find(viewWithAccessibilityIdentifier: "daily.nextQuiz").find(ViewType.Button.self).tap()
+            #expect(vm.taskBag.contains(.quizStart), "Home must be able to cancel the start Next quiz spawned")
+            vm.taskBag.cancelAll()
+        }
+    }
+
+    // WHY (#239, founder 2026-11-18): the crew table lives only here; the
+    // founder dropped just the invite text. A crew shows; none shows nothing.
+    @Test("crew with members: the table; no crew: no invite and no table")
+    func crewTableOrNothing() async throws {
+        func view(_ crew: DailyCrew) -> DailyRoundEndView {
+            let day = DailyChallengeDay(year: 2026, month: 10, day: 15)
+            let vm = Fixtures.makeViewModel(clock: AnyClock(TestClock()))
+            vm.activeDaily = DailyRound(day: day, language: "sk")
+            vm.quizState = .finished
+            let network = MockNetworkService()
+            return DailyRoundEndView(
+                viewModel: vm,
+                daily: DailyChallengeViewModel(network: network, day: day),
+                crew: DailyCrewViewModel(network: network, crew: crew)
+            )
+        }
+        let withCrew = view(CrewFixtures.crew)
+        try await ViewHosting.host(withCrew) {
+            #expect(throws: Never.self) { try withCrew.inspect().find(viewWithAccessibilityIdentifier: "daily.crew") }
+        }
+        let empty = view(DailyCrew(weekStart: "2026-10-12", members: []))
+        try await ViewHosting.host(empty) {
+            let tree = try empty.inspect()
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "daily.crew") }
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "daily.crew.invite") }
+        }
+    }
+
+    @Test("no comparison yet: no crowd line, the round's own score stands in")
     func comparisonHiddenWhenNil() async throws {
         let day = DailyChallengeDay(year: 2026, month: 10, day: 15)
         let vm = Fixtures.makeViewModel(clock: AnyClock(TestClock()))
@@ -160,7 +227,6 @@ struct DailyRoundEndInspectorTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "daily.comparison") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "daily.bestHit") }
         }
     }
 }
@@ -192,64 +258,51 @@ struct HomeDailyChallengeSectionInspectorTests {
         }
     }
 
-    @Test("not played: the title, and the play pill")
-    func notPlayedCard() async throws {
-        let view = await section(store(enabled: true), DailyChallengeViewModel(network: MockNetworkService()))
+    // WHY (founder 2026-12-10): the question count is the card's ONLY subtitle
+    // under the title, so the row stays calm and says how long the round is.
+    // The reward promise is not on the row, with or without an offer.
+    @Test("not played: the question count as the only subtitle, and the play pill", arguments: [10, nil] as [Int?])
+    func notPlayedCard(offer: Int?) async throws {
+        let network = MockNetworkService()
+        network.stubbedDailyState = DailyChallengeState(date: "2026-10-15", language: "sk", status: .notPlayed, total: 5, summary: nil, bonusOffer: offer)
+        let model = DailyChallengeViewModel(network: network, now: { Date(timeIntervalSince1970: 1_792_058_400) })
+        await model.refreshToday(language: "sk")
+        let view = await section(store(enabled: true), model)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "Five questions. The same for everyone.") }
+            #expect(throws: Never.self) { try tree.find(text: "Daily challenge") }
+            #expect(try tree.find(viewWithAccessibilityIdentifier: "home.daily.questionCount").text().string() == "5 questions")
+            #expect(throws: (any Error).self, "the count is the only subtitle") {
+                try tree.find(viewWithAccessibilityIdentifier: "home.daily.bonusPromise")
+            }
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.play") }
         }
     }
 
-    @Test("205.8: the promise shows before playing only when an offer is on, and no after-lines")
-    func promiseOnCard() async throws {
+    // WHY (#253, 2026-12-01): the reward and the crowd line live on the daily
+    // round end; the Home row says how it went and, on the overline's line so
+    // it stays low, the days played (founder 2026-12-01).
+    @Test("played: days played on the overline line; no reward or crowd lines")
+    func playedRowIsCompact() async throws {
+        let base = DailyChallengeFixtures.playedState(date: "2026-10-15", language: "sk", marks: DailyChallengeFixtures.goodMarks)
+        let state = DailyChallengeState(
+            date: base.date, language: base.language, status: base.status, total: base.total, summary: base.summary,
+            bonusOffer: 10, bonusLeft: 10, daysPlayed: 3
+        )
         let network = MockNetworkService()
-        network.stubbedDailyState = DailyChallengeState(date: "2026-10-15", language: "sk", status: .notPlayed, total: 5, summary: nil, bonusOffer: 10)
-        let withOffer = DailyChallengeViewModel(network: network, now: { Date(timeIntervalSince1970: 1_792_058_400) })
-        await withOffer.refreshToday(language: "sk")
-        let view = await section(store(enabled: true), withOffer)
+        network.stubbedDailyState = state
+        let model = DailyChallengeViewModel(network: network, now: { Date(timeIntervalSince1970: 1_792_058_400) }, state: state)
+        let view = await section(store(enabled: true), model)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.bonusOffer") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.bonusLeft") }
-        }
-        let none = await section(store(enabled: true), DailyChallengeViewModel(network: MockNetworkService()))
-        try await ViewHosting.host(none) {
-            #expect(throws: (any Error).self, "a subscriber or older server hears nothing about a reward") {
-                try none.inspect().find(viewWithAccessibilityIdentifier: "home.daily.bonusOffer")
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.daysPlayed") }
+            for gone in ["home.daily.bonusLeft", "home.daily.comparison"] {
+                #expect(throws: (any Error).self, "\(gone) is still on Home") { try tree.find(viewWithAccessibilityIdentifier: gone) }
             }
         }
     }
 
-    @Test("205.8: finished: the left line and days played; none left means no reward line")
-    func leftAndDaysOnCard() async throws {
-        let base = DailyChallengeFixtures.playedState(date: "2026-10-15", language: "sk", marks: DailyChallengeFixtures.goodMarks)
-        func model(left: Int?) -> DailyChallengeViewModel {
-            let state = DailyChallengeState(
-                date: base.date, language: base.language, status: base.status, total: base.total, summary: base.summary,
-                bonusOffer: 10, bonusLeft: left, daysPlayed: 3
-            )
-            let network = MockNetworkService()
-            network.stubbedDailyState = state
-            return DailyChallengeViewModel(network: network, now: { Date(timeIntervalSince1970: 1_792_058_400) }, state: state)
-        }
-        let withLeft = await section(store(enabled: true), model(left: 10))
-        try await ViewHosting.host(withLeft) {
-            let tree = try withLeft.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.bonusLeft") }
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.daysPlayed") }
-            #expect(throws: (any Error).self, "the promise is gone once played") { try tree.find(viewWithAccessibilityIdentifier: "home.daily.bonusOffer") }
-        }
-        let used = await section(store(enabled: true), model(left: 0))
-        try await ViewHosting.host(used) {
-            let tree = try used.inspect()
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.bonusLeft") }
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.daysPlayed") }
-        }
-    }
-
-    @Test("played: the score and the crowd line, the card opens the round end")
+    @Test("played: the score, the row opens the round end")
     func playedCard() async throws {
         let state = DailyChallengeFixtures.playedState(date: "2026-10-15", language: "sk", marks: DailyChallengeFixtures.goodMarks)
         let network = MockNetworkService()
@@ -261,10 +314,20 @@ struct HomeDailyChallengeSectionInspectorTests {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.daily.open") }
             #expect(throws: Never.self) { try tree.find(text: "4/5") }
-            #expect(throws: Never.self) { try tree.find(text: "Lepšie skóre ako 2 z 3 hráčov.") }
             #expect(throws: (any Error).self, "a played day is not offered again") {
                 try tree.find(viewWithAccessibilityIdentifier: "home.daily.play")
             }
         }
+    }
+}
+
+@Suite("Home daily card: the switch off and on again")
+struct DailyCardSnapshotTests {
+    @Test("a disabled snapshot is not kept, so the card shows again when the switch comes back")
+    func cardComesBack() {
+        let off = HomeDailyChallengeSection.Shown(enabled: false, card: .notPlayed, daysPlayed: nil)
+        let on = HomeDailyChallengeSection.Shown(enabled: true, card: .notPlayed, daysPlayed: nil)
+        #expect(on.retained == on)
+        #expect(off.retained == nil)
     }
 }

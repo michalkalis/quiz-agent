@@ -85,7 +85,10 @@ Kandidáti na štart (nie finál, doplní 220.2):
   Čo: PR so zmenou `fastlane/metadata/*/{name,subtitle,keywords}.txt` → po zlúčení `asc-store-upload` steps=listing dry run → apply → znova dry run, na najbližšej editovateľnej verzii (ideálne verzia pre #217). Review, ktoré beží, nerušiť.
   Hotové: druhý dry run bez PATCH, živé ASC = repo.
 
-- [ ] **220.6 Nástroj pre CPP, eventy a PPO** · agent
+- [~] **220.6 Nástroj pre CPP, eventy a PPO** · agent
+  2026-12-02: kroky `custom-pages`, `event`, `marketing-review` v `scripts/asc_marketing.py` (obsah `fastlane/store_marketing.json`, obrázky `fastlane/app_event/`, testy `scripts/test_asc_marketing.py`); PPO zatiaľ nie. Podanie: vlastná submission bez verzie appky (Apple dovolí jednu takú popri verzii).
+  2026-12-02 (2): event bez deep linku Apple odmietol (409 ATTRIBUTE.REQUIRED); event dostal `https://trubbo.app/play?s=daily` (appka ho ignoruje, ostane na Home), chyby API sa vypisujú celé, `marketing-review` pokračuje v otvorenej submission, nový krok `custom-pages-review` pošle len stránky.
+  2026-12-02 (3): stránky ostali v neodoslanej submission: skript ju bral ako submission s verziou appky, lebo `appStoreVersionForReview` ukazuje na poslednú verziu aj pri submission bez verzie. Teraz rozhodujú položky; nový krok `marketing-status` (len čítanie).
   Čo: nový skript `scripts/asc_marketing.py` (pôvodný má už 417 riadkov) s krokmi `cpp`, `events`, `experiment`, vstupy v `apps/ios-app/Hangs/fastlane/marketing/` (texty per lokalizácia, médiá, kľúčové slová na stránku), napojený na `asc-store-upload.yml`; podanie na review cez review submissions. Dry run ako pri listingu.
   Prečo: agent nahráva sám po schválení, bez klikania v ASC.
   Hotové: dry run vypíše plán zmien pre testovaciu CPP aj event; testy na skladanie požiadaviek.
@@ -116,6 +119,23 @@ Kandidáti na štart (nie finál, doplní 220.2):
 - [ ] **220.12 Meranie a úpravy** · agent
   Čo: mesačne App Analytics (search vs browse, konverzia per CPP, eventy), poradie top slov; slová, ktoré po 2 verziách neprinesú nič, vymeniť.
   Hotové: krátky záznam v research súbore po každom mesiaci, zmeny cez 220.3 až 220.5.
+
+## Stav 2026-11-25 (review živého obchodu)
+
+[Review](../research/asc-listing-review-2026-11-25.md) · [rešerš](../research/aso-app-store-copy-2026-11-25.md). Rozhodnutia foundera 11-25:
+- Kratší popis (~1 100 znakov, háčik v prvej vete, bez zoznamu povelov) vo všetkých 4 jazykoch, v repo. Nahrať s najbližšou verziou (220.5).
+- Názov sk „Trubbo: Vedomostný kvíz hlasom“, cs „Trubbo: Vědomostní kvíz hlasem“, v repo.
+- en-GB kľúčové slová = anglické slová pre SK/CZ obchod (en-GB sa tam podľa testu z 2023 prehľadáva); `qzvox` je testovacie slovo: po vydaní ho vyhľadať v SK obchode, potom vyhodiť.
+- Čína stiahnutá z predaja 11-25 (AIGC povolenie do 2027-01-31 nereálne).
+- Žiadosť o hodnotenie v appke ZATIAĽ NIE: až keď je founder s appkou sám spokojný.
+- Doplniť: udalosti v obchode (220.9), video ukážka (220.13), druhá kategória Hry › Kvízy (220.14). Propagovaný nákup zatiaľ nie.
+- Kľúčové slová držané ≤ 100 bajtov (bezpečné; Apple pravdepodobne počíta znaky, neoverené).
+- Otvorené: dve nové otázky Apple k vekovému hodnoteniu (randenie, zdieľanie polohy) zodpovedať „nie“ do 2027-01-12.
+
+- [ ] **220.13 Video ukážka** · agent, founder schváli
+  Čo: 15 až 30 s záznam appky (sk, cs, en), prvé sekundy musia fungovať bez zvuku; podklad z promo videí #210, ale Apple chce zábery z appky.
+- [ ] **220.14 Druhá kategória Hry › Kvízy** · agent
+  Čo: nastaviť s najbližšou verziou; pred tým overiť, že druhá kategória nemení nárok na CarPlay (#97).
 
 ## Otázky pre foundera
 

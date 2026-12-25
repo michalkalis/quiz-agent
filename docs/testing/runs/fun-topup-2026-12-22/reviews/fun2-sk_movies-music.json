@@ -1,0 +1,123 @@
+{
+ "keep": [
+  "958cebf2-ad51-4c43-a84c-b55dd8c0b677",
+  "40983ffe-248a-41cd-8202-21d17c6fb96a",
+  "f5950811-ae71-4ed7-9a3c-ef7308592fb2",
+  "e54b9db7-5e8f-4392-b454-ae108306e502",
+  "e37955af-1343-4d9b-8023-5b409fc9ddfd",
+  "6d1ef92d-809f-45f7-86bb-1b2f273cf8fc",
+  "8b3e8e6e-08f6-4e3d-9e85-f5dd951d440e",
+  "a7e98d1b-81b1-42bf-92ee-54a7f40be035",
+  "da7f02a0-effa-421d-a317-03a4f6f3e0ec",
+  "6bff4026-4c5b-4090-94f6-866c9e076841",
+  "3d2e97ea-0446-452a-ab54-18b71addbee8",
+  "657577a6-af70-4c38-a5b6-921bb4355765",
+  "a8509011-4f89-4f7e-8df6-a58e11e2157c",
+  "15ded8b1-5575-4b7b-8313-ba2a7930b6f6",
+  "043dd19c-2b76-4b33-a57e-809ef58d1c38",
+  "b4f3e8fd-9e58-4bab-8665-da23d08cb041",
+  "713e781d-c5f7-4ff7-879b-a4d777828ba0",
+  "a9813792-9189-47d2-b581-9d25467fcf91",
+  "72e89058-4d10-4d11-a583-c393cf7a8fd7",
+  "70c3f64c-d408-4916-ae9e-c86e3ec0bdda",
+  "9c7e60c6-6b6d-435c-90e2-c8fb7c922390",
+  "11c76f59-6957-44d2-87f5-e5401e5c8e60",
+  "ae8f91cc-33b8-4fb4-8875-cbd20427b17c",
+  "96643fe7-1cc1-4b43-b702-7d01f7ca7d51",
+  "e0da0e2e-0801-4db9-873e-9273b223e230",
+  "310eb30b-76a9-47e0-b7ad-f97b66441e3e",
+  "c139403d-ca23-42f1-afc4-28ca3eb7713d"
+ ],
+ "drop": [
+  {
+   "id": "904a7303-9395-4b0d-99c7-69421a7e538a",
+   "why": "dup_live",
+   "note": "LIVE already asks where the name Lady Gaga comes from (Queen song).",
+   "pass": 1
+  },
+  {
+   "id": "2cd960a8-3859-4ae8-a32f-d0a16634deda",
+   "why": "dup_set",
+   "note": "Same fact as e0da0e2e (Kopala studienku), which has the cleaner source excerpt.",
+   "pass": 1
+  },
+  {
+   "id": "6111dd1e-a42b-4161-81bc-a3f2101fa8c3",
+   "why": "tone",
+   "note": "Explanation has a grammar error ('hrá málovravného stroja') and dwells on a 'killing machine'.",
+   "pass": 1
+  },
+  {
+   "id": "68ab4059-32cf-4204-a7ca-ec66993b7d1a",
+   "why": "violence",
+   "note": "Blood in the Psycho murder scene. It also hints at what happens in the film.",
+   "pass": 1
+  },
+  {
+   "id": "d97cf5e9-7b65-443d-b894-10b38d9a2583",
+   "why": "dup_set",
+   "note": "Same fact as da7f02a0. This one also says 'obri' (giants), but Shrek is an ogre ('zlobr').",
+   "pass": 1
+  },
+  {
+   "id": "5c967ed8-67dd-4f45-be56-b447331f797b",
+   "why": "spoiler",
+   "note": "The missing secret ingredient is a key reveal in the film's story.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "40983ffe-248a-41cd-8202-21d17c6fb96a",
+   "field": "explanation",
+   "new": "Film Pásla kone na betóne nakrútil režisér Štefan Uher a Milka Zimková v ňom hrá hlavnú postavu Johanku.",
+   "why": "Director Štefan Uher and the title are confirmed. The page names Zimková's character Johanka, not Johana, and she is not described as a 'slobodná matka' in the explanation's sense of a plain single woman. Corrected the explanation to avoid the wrong name and any plot detail."
+  },
+  {
+   "id": "8b3e8e6e-08f6-4e3d-9e85-f5dd951d440e",
+   "field": "source_url",
+   "new": "https://www.allaroundthisworld.com/czech-wedding-song/",
+   "why": "The 'don't make the stove fall over, it is useful in winter' lyric is confirmed on a page about the song. The original mamalisa source excerpt was unverified, so I swapped in a source that supports the meaning."
+  },
+  {
+   "id": "8b3e8e6e-08f6-4e3d-9e85-f5dd951d440e",
+   "field": "source_excerpt",
+   "new": "a warning not to make the stove fall over, since a stove keeps you warm in winter",
+   "why": "The 'don't make the stove fall over, it is useful in winter' lyric is confirmed on a page about the song. The original mamalisa source excerpt was unverified, so I swapped in a source that supports the meaning."
+  },
+  {
+   "id": "11c76f59-6957-44d2-87f5-e5401e5c8e60",
+   "field": "source_url",
+   "new": "https://looper.com/919625/heres-why-the-simpsons-characters-only-have-four-fingers",
+   "why": "Fact right (four digits per hand incl. thumb), but the cited slashfilm excerpt is only generic about cartoons; use a source that states Simpsons characters have four fingers."
+  },
+  {
+   "id": "11c76f59-6957-44d2-87f5-e5401e5c8e60",
+   "field": "source_excerpt",
+   "new": "Homer, Marge, Bart, Lisa, Maggie all have four fingers per hand.",
+   "why": "Fact right (four digits per hand incl. thumb), but the cited slashfilm excerpt is only generic about cartoons; use a source that states Simpsons characters have four fingers."
+  },
+  {
+   "id": "ae8f91cc-33b8-4fb4-8875-cbd20427b17c",
+   "field": "correct_answer",
+   "new": "Cast Away",
+   "why": "Film is Cast Away, but I could not verify 'Stroskotanec' as the Slovak title (Czech is Trosečník; Slovak Apple TV uses Cast Away). Make the original title the correct answer and accept both local names. Source URL normalized."
+  },
+  {
+   "id": "ae8f91cc-33b8-4fb4-8875-cbd20427b17c",
+   "field": "alternative_answers",
+   "new": [
+    "Stroskotanec",
+    "Trosečník",
+    "Trosecnik"
+   ],
+   "why": "Film is Cast Away, but I could not verify 'Stroskotanec' as the Slovak title (Czech is Trosečník; Slovak Apple TV uses Cast Away). Make the original title the correct answer and accept both local names. Source URL normalized."
+  },
+  {
+   "id": "ae8f91cc-33b8-4fb4-8875-cbd20427b17c",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Cast_Away",
+   "why": "Film is Cast Away, but I could not verify 'Stroskotanec' as the Slovak title (Czech is Trosečník; Slovak Apple TV uses Cast Away). Make the original title the correct answer and accept both local names. Source URL normalized."
+  }
+ ]
+}

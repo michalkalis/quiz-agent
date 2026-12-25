@@ -1,0 +1,47 @@
+{
+ "drop": [
+  {
+   "id": "4b896c51-fd2f-487a-810e-24a2f135aa8e",
+   "why": "tone",
+   "note": "Italy as a boot is a cliché everyone knows; same answer as 309b8dec, which is the better row"
+  },
+  {
+   "id": "2eb564c0-5577-4905-b762-3df8b65adddd",
+   "why": "off_category",
+   "note": "Film trivia, not geography; the explanation also mentions blood"
+  },
+  {
+   "id": "7e666e84-9825-4fea-90cf-82e9118b36b6",
+   "why": "dup_set",
+   "note": "Same Pisa photo pose as 6f5fc327; kept the city version"
+  }
+ ],
+ "keep": [
+  "04a9826f-09c2-457a-abde-4a96b1bfb633",
+  "739cfbbf-6900-413e-bb09-f43d32671e58",
+  "0ba0cf20-3686-4cb3-a786-e49a0bf3ce14",
+  "72bfe8cc-4b11-47cf-95ba-c74ef7400f4b",
+  "b6f522ac-a860-476d-b090-94075adab5be",
+  "5458b6bc-e710-4379-a0ea-38ad526b9bf2",
+  "b8673e41-2025-4ca5-aa88-9c7f408698d7",
+  "2c8a859d-7028-417a-bbd8-2aa4bf0d1c03",
+  "cefad63c-05ef-4b56-97d6-967f66085b8b",
+  "5969eee7-f11b-443b-b38d-180934bb523b",
+  "63bec958-5c7f-493c-b7f0-2768859ffd00",
+  "309b8dec-da4f-4c2a-acc5-0cb0c44dc479",
+  "257864d5-5e8b-461d-bc8c-594ed7cafd06",
+  "8efd4f5e-5ae5-4445-8e3b-fbe601d46848",
+  "ce6f6a9c-1614-45c7-8f34-cd2b64f1b2de",
+  "d165a5ee-e026-4c44-ad83-d668e3b66ab5",
+  "ededfc33-99b0-4615-b71c-51fbb5922fb8",
+  "6f5fc327-dad9-4863-b00e-22cfc0d69062",
+  "63b5c89b-fa73-49b0-9416-194b0241014a",
+  "08c35c3b-22f0-4d27-8d4e-e779ddfa23c6",
+  "e1c18cdc-39b2-401c-951a-9673fd9c6e45",
+  "0a2c0de7-57e3-4f9b-9450-db8ac8cab452",
+  "b50eebd6-1452-4ada-9cec-f9955f428ab0",
+  "76047d0f-0b16-4153-974b-20bcee024026",
+  "1732161a-7646-49f9-bc30-64516415f496",
+  "7e2390cb-d246-4735-b2ad-9ccbd03677b2"
+ ]
+}

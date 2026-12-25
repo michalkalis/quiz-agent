@@ -339,6 +339,10 @@ class TopUpStage:
                         survived=max(survived, 0),
                         language_fix=language_fix,
                     )
+                else:
+                    # #256.3: nothing to save, but the round's fact-check
+                    # drops still belong to the order.
+                    await self._persist_stage.record_factcheck(ctx)
             logger.info(
                 "TopUpStage round=%d shortfall=%d now=%d/%d",
                 rounds,

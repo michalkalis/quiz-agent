@@ -1,21 +1,12 @@
 # texts
-Вікторина
+setup-voice
+Голосом
+Слухає команди
+setup-timed
+На час
+Без відліку
+setup-kids
 З дітьми
-Режим
-Теми для 10–12
-Harry Potter
-10 питання
-Harry Potter
-Špióni a šifry
-10 питання
-Špióni a šifry
-English
-Slovenčina
-Čeština
-Мова вікторини
-Slovenčina
-Мова вікторини
-Slovenčina
 4–6
 7–9
 10–12
@@ -29,24 +20,17 @@ Harry Potter
 Harry Potter
 Тема
 Harry Potter
-Без звуку
-Питання читаєш, відповіді пишеш
-
+Гучність
+Усі налаштування вікторини
+Профіль
 trubbo
 Налаштування
 Відповідаєш ти, а діти вгадують разом із тобою.
 Старт із дітьми
 # identifiers
-home.mode
-home.mode.quiz
-home.mode.family
-home.familyDeck
-home.familyDeck.previous
-home.familyDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
+home.tile.voice
+home.tile.timed
+home.kids
 home.band.menu
 home.band.kids_4_6
 home.band.kids_7_9
@@ -54,7 +38,9 @@ home.band.kids_10_12
 home.topic.menu
 home.topic.family-harry-potter
 home.topic.family-spies-and-codes
-home.silentMode
+home.volume
+home.allSettings
+home.profile
 home.settings
 home.family.adultAnswers
 home.startFamily

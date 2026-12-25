@@ -15,27 +15,48 @@ extension VoiceCommandLexicon {
     /// Canonical spoken spelling of a command, for display (diagnostics + the
     /// listening indicator). NOT the matcher input — matching uses `variants`.
     /// Slovak forms carry their real diacritics (display, not matching).
+    /// `screen`: the round end says "next" as „ďalší“ (kvíz), not the
+    /// question's „ďalšia“ (otázka) (#248, founder 2026-11-25).
     static func spokenWord(
         _ command: VoiceCommand,
-        language: CommandLanguage = .english
+        language: CommandLanguage = .english,
+        on screen: VoiceCommandScreen? = nil
     ) -> String {
+        if screen == .setEnd, command == .next { return roundEndNextWord(language) }
         switch (language, command) {
         case (.english, .answer): return "answer"
         case (.english, .next): return "next"
         case (.english, .repeatQuestion): return "repeat"
         case (.english, .again): return "again"
+        case (.english, .home): return "home"
+        case (.english, .start), (.czech, .start): return "start"
+        case (.slovak, .start): return "štart"
+        case (.ukrainian, .start): return "старт"
         case (.slovak, .answer): return "odpovedz"
         case (.slovak, .next): return "ďalšia"
         case (.slovak, .repeatQuestion): return "zopakuj"
         case (.slovak, .again): return "znova"
+        case (.slovak, .home): return "domov"
         case (.czech, .answer): return "odpověz"
         case (.czech, .next): return "další"
         case (.czech, .repeatQuestion): return "zopakuj"
         case (.czech, .again): return "znovu"
+        case (.czech, .home): return "domů"
         case (.ukrainian, .answer): return "відповідай"
         case (.ukrainian, .next): return "пропусти"
         case (.ukrainian, .repeatQuestion): return "повтори"
         case (.ukrainian, .again): return "ще раз"
+        case (.ukrainian, .home): return "додому"
+        }
+    }
+
+    /// #248: the round end's "next" — the next quiz.
+    private static func roundEndNextWord(_ language: CommandLanguage) -> String {
+        switch language {
+        case .english: "next"
+        case .slovak: "ďalší"
+        case .czech: "další"
+        case .ukrainian: "далі"
         }
     }
 
@@ -51,25 +72,38 @@ extension VoiceCommandLexicon {
         switch (language, screen) {
         // Founder 2026-11-22: the Answer button's word, not "start".
         case (.english, .question): return #"Say "answer" or "next""#
-        // #189 founder feedback (2026-09-29): quote the word, then name the
-        // fallback (a new answer covers anything else spoken on the sheet,
-        // per #185 5.1 D1 2026-09-25). Silence confirms (founder 2026-11-22).
-        case (.english, .confirmation): return #"Say "again" or a new answer"#
-        // #185: the no-answer sheet's buttons are Again / Next.
-        case (.english, .noAnswer): return #"Say "again" or "next""#
-        case (.english, .error), (.english, .setEnd): return #"Say "again""#
+        // #189 founder feedback (2026-09-29): quote the word. Silence confirms
+        // (founder 2026-11-22); #243.5: "again" is all the sheet listens for.
+        case (.english, .confirmation): return #"Say "again""#
+        // #185: the no-answer sheet's buttons are Again / Next; #243.4 adds
+        // the way back to the question, in the offer line's order.
+        case (.english, .noAnswer): return #"Say "repeat", "again" or "next""#
+        case (.english, .error): return #"Say "again""#
+        // #248 (founder 2026-11-25): the round end's two words.
+        case (.english, .setEnd): return #"Say "next" or "home""#
+        case (.english, .result): return #"Say "next""#
+        case (.english, .home): return #"Say "start""#
+        case (.slovak, .home): return "Povedz „štart“"
+        case (.czech, .home): return "Řekni „start“"
+        case (.ukrainian, .home): return "Скажи «старт»"
         case (.slovak, .question): return "Povedz „odpovedz“ alebo „ďalšia“"
-        case (.slovak, .confirmation): return "Povedz „znova“ alebo novú odpoveď"
-        case (.slovak, .noAnswer): return "Povedz „znova“ alebo „ďalšia“"
-        case (.slovak, .error), (.slovak, .setEnd): return "Povedz „znova“"
+        case (.slovak, .confirmation): return "Povedz „znova“"
+        case (.slovak, .noAnswer): return "Povedz „zopakuj“, „znova“ alebo „ďalšia“"
+        case (.slovak, .error): return "Povedz „znova“"
+        case (.slovak, .setEnd): return "Povedz „ďalší“ alebo „domov“"
+        case (.slovak, .result): return "Povedz „ďalšia“"
         case (.czech, .question): return "Řekni „odpověz“ nebo „další“"
-        case (.czech, .confirmation): return "Řekni „znovu“ nebo novou odpověď"
-        case (.czech, .noAnswer): return "Řekni „znovu“ nebo „další“"
-        case (.czech, .error), (.czech, .setEnd): return "Řekni „znovu“"
+        case (.czech, .confirmation): return "Řekni „znovu“"
+        case (.czech, .noAnswer): return "Řekni „zopakuj“, „znovu“ nebo „další“"
+        case (.czech, .error): return "Řekni „znovu“"
+        case (.czech, .setEnd): return "Řekni „další“ nebo „domů“"
+        case (.czech, .result): return "Řekni „další“"
         case (.ukrainian, .question): return "Скажи «відповідай» або «пропусти»"
-        case (.ukrainian, .confirmation): return "Скажи «ще раз» або нову відповідь"
-        case (.ukrainian, .noAnswer): return "Скажи «ще раз» або «пропусти»"
-        case (.ukrainian, .error), (.ukrainian, .setEnd): return "Скажи «ще раз»"
+        case (.ukrainian, .confirmation): return "Скажи «ще раз»"
+        case (.ukrainian, .noAnswer): return "Скажи «повтори», «ще раз» або «пропусти»"
+        case (.ukrainian, .error): return "Скажи «ще раз»"
+        case (.ukrainian, .setEnd): return "Скажи «далі» або «додому»"
+        case (.ukrainian, .result): return "Скажи «пропусти»"
         }
     }
 
@@ -162,9 +196,10 @@ extension VoiceCommandLexicon {
     /// language (same quote style as `hint`). Verbatim, never localized.
     static func recognizingCaption(
         _ command: VoiceCommand,
-        language: CommandLanguage = .english
+        language: CommandLanguage = .english,
+        on screen: VoiceCommandScreen? = nil
     ) -> String {
-        let word = spokenWord(command, language: language)
+        let word = spokenWord(command, language: language, on: screen)
         switch language {
         case .english: return "\"\(word)\"…"
         case .slovak, .czech: return "„\(word)“…"
@@ -176,8 +211,10 @@ extension VoiceCommandLexicon {
     /// command the words in progress resemble — always the screen language's
     /// own word, never what the recognizer wrote. Lowercase where the language
     /// allows, and the same for every player. Verbatim, never localized.
-    static func heardCaption(_ command: VoiceCommand, language: CommandLanguage = .english) -> String {
-        let word = spokenWord(command, language: language)
+    static func heardCaption(
+        _ command: VoiceCommand, language: CommandLanguage = .english, on screen: VoiceCommandScreen? = nil
+    ) -> String {
+        let word = spokenWord(command, language: language, on: screen)
         switch language {
         case .english: return "I hear: “\(word)”"
         case .slovak: return "počujem: „\(word)“"

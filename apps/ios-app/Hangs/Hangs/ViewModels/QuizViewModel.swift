@@ -142,6 +142,12 @@ final class QuizViewModel: ObservableObject {
     /// #224.8: the right answer of the question a quick quiz just skipped,
     /// shown briefly on the next one (`QuizViewModel+QuickGame`).
     @Published var quickSkipNote: String?
+    /// #253.1: the question a quick game's deadline skipped; its result
+    /// counts as a wrong answer (`QuizViewModel+QuickGame`).
+    var quickTimeoutQuestionId: String?
+    /// #253.1: what the player has typed on the open question, sent when a
+    /// quick game's time runs out (`noteTypedDraft`).
+    var typedAnswerDraft: (questionId: String, text: String)?
     /// #200: the custom pack the latest start asked for, nil for the shared
     /// library. Kept from the start request, not the created session, so a
     /// start that failed before its session existed still retries the same
@@ -230,6 +236,19 @@ final class QuizViewModel: ObservableObject {
     /// start and in `resetState`.
     @Published private(set) var recapEntries: [RecapEntry] = []
 
+    /// #255 step 255.5: the player took the point for recap question `number`.
+    func markRecapEntryAccepted(number: Int) {
+        guard let index = recapEntries.firstIndex(where: { $0.id == number }) else { return }
+        recapEntries[index] = recapEntries[index].acceptedByPlayer()
+    }
+
+    /// #255 step 255.5: where the "Give me the point" offer stands, for the
+    /// question whose result shows; see `QuizViewModel+AcceptAnswer`.
+    @Published var acceptAnswerOffer: AcceptAnswerOfferState = .none
+    /// Questions whose point the player took, with the verdict as it now
+    /// stands: the result screen reads these instead of the graded one.
+    @Published var acceptedEvaluations: [String: Evaluation] = [:]
+
     /// #132 Track E: whether the full recap summary narration is playing —
     /// drives the recap CTA's play/stop swap. Row-level "hear it" playback
     /// does not set this (it replaces the summary via the shared task key).
@@ -238,6 +257,8 @@ final class QuizViewModel: ObservableObject {
     /// says so next to the button. Cleared by the next read that plays and
     /// by any screen change (`quizState`).
     @Published var readAloudFailure: ReadAloudTarget?
+    /// The screen that opened the paywall now showing (analytics only).
+    var paywallSource: PaywallSource?
     /// Test seam (#200): the recap reads itself aloud on appear. Auto-record,
     /// which used to gate that, is always on now — a test that freezes the
     /// recap screen turns this off instead. Production never assigns it.
@@ -248,6 +269,10 @@ final class QuizViewModel: ObservableObject {
     @Published private(set) var questionShortfall: QuestionShortfall?
 
     @Published var errorMessage: String? // Inline errors shown in QuestionView (e.g., recording failures)
+    /// #253 (founder 2026-12-03): the app's own microphone explanation is on
+    /// screen at a quiz start; iOS asks only after it is acknowledged.
+    @Published var showsMicrophoneExplanation = false
+    var microphoneExplanationAcknowledged: CheckedContinuation<Void, Never>?
     /// Display model for the full-screen Error state, built by `setError` via
     /// `AppErrorModel.from` so ErrorView shows localised copy + the right CTA (54.15).
     @Published private(set) var activeErrorModel: AppErrorModel?
@@ -267,6 +292,11 @@ final class QuizViewModel: ObservableObject {
     var showPaywall: Bool {
         get { entitlementReconciler.showPaywall }
         set { entitlementReconciler.showPaywall = newValue }
+    }
+
+    /// #256: the once-a-month Plus warning before Voice pack credits.
+    var showsPlusVoiceWarning: Bool {
+        entitlementReconciler.showsPlusVoiceWarning
     }
 
     var quotaLimitError: QuotaLimitError? {
@@ -346,6 +376,8 @@ final class QuizViewModel: ObservableObject {
     /// #185 track F: the live mic level the listen bar breathes with. Observed
     /// by the bar's glow alone (see `RecordingInputLevel`).
     var recordingInputLevel: RecordingInputLevel { recordingCoordinator.inputLevel }
+    /// #263.5: the command listener's mic level, for the listening buttons' orbs.
+    var commandInputLevel: RecordingInputLevel { voiceCommandCoordinator.inputLevel }
 
     /// The line `showsEmptyAnswerRetryHint` puts on screen (#185 track G), or
     /// nil while there is none.
@@ -389,11 +421,11 @@ final class QuizViewModel: ObservableObject {
     }
 
     /// #240.9: the result's countdown length for its fill; while the verdict
-    /// is still spoken, the short pause that will follow it.
+    /// is still spoken, the pause that will follow it (#243.8: the preset's).
     var autoAdvanceTotal: Int {
-        if isAwaitingSpokenVerdict { return Config.pauseAfterSpokenVerdict }
+        if isAwaitingSpokenVerdict { return resultPaceSeconds(afterSpokenVerdict: true) ?? 0 }
         let running = quizTimersController.autoAdvanceTotal
-        return running > 0 ? running : settings.autoAdvanceDelay
+        return running > 0 ? running : resultPaceSeconds(afterSpokenVerdict: false) ?? 0
     }
 
     /// Thinking time countdown (visible on QuestionView before auto-recording)
@@ -421,12 +453,34 @@ final class QuizViewModel: ObservableObject {
         return quizTimersController.shownThinkingSeconds
     }
 
-    /// The window `answerWindowRemaining` drains from — the Record/Stop button's
-    /// fill fraction. 0 means "no countdown is running" (fill hidden).
+    /// The window `answerWindowRemaining` drains from — the line on the question
+    /// card. 0 means "no countdown is running" (line hidden).
     var answerWindowTotal: Int {
         if quizState == .recording { return quizTimersController.recordingCountdownTotal }
-        if answerWindowRemaining > 0 { return settings.thinkingTime }
+        if answerWindowRemaining > 0 { return quizTimersController.deadlineWindowTotal ?? thinkWindowSeconds }
         return 0
+    }
+
+    /// The answer time stands still: the quiz is paused, or the player types
+    /// against a held window (a quick game's clock runs on while typing).
+    var isAnswerWindowFrozen: Bool {
+        quizState == .askingQuestion && (isPaused || quizTimersController.isHeldForTyping)
+    }
+
+    /// Founder 2026-12-10, "time belongs to the question": the line on the
+    /// bottom edge of the solo question card shows while an answer window runs.
+    /// Only a timed game has one: an untimed game shows no line even if an
+    /// internal window runs. The one switch for it, so every solo mode (voice, typing, silent,
+    /// multiple choice) shows the same thing.
+    var showsAnswerTimeLine: Bool {
+        isQuickGame && answerWindowRemaining > 0 && answerWindowTotal > 0
+    }
+
+    /// The card keeps the line's slot while a window is set, even before it
+    /// starts (the question is still read), so the question text does not
+    /// jump when the line appears.
+    var reservesAnswerTimeLine: Bool {
+        isQuickGame && (showsAnswerTimeLine || thinkWindowSeconds > 0)
     }
 
     /// #240: the pause is the modal's own (`holdQuestionForModal`: Settings,
@@ -481,10 +535,25 @@ final class QuizViewModel: ObservableObject {
     /// see `VoiceCommandCoordinator.sheetListenerState`.
     var sheetListenerState: SheetListenerState? { voiceCommandCoordinator.sheetListenerState }
 
-    /// #189: the sheet's hint words for `sheetListenerState`, hidden by the same
-    /// settings toggle as `voiceHintWords`.
-    var sheetHintWords: String? {
-        showsVoiceHints ? voiceCommandCoordinator.sheetHint : nil
+    /// #257: the confirmation sheet's "Again" button. Lit while the command window
+    /// is live (`.listening`; the read-back gap before it is a plain button), mint
+    /// for a moment once "again" fired, plain when commands are off.
+    var sheetAgainState: LivingVoiceButtonState { sheetCommandState(for: .again) }
+
+    /// #257: any command button on the confirmation / no-answer sheet.
+    func sheetCommandState(for command: VoiceCommand) -> LivingVoiceButtonState {
+        QuestionVoiceControls.buttonState(
+            for: command,
+            heard: commandHeard,
+            isArmed: sheetListenerState == .listening
+        )
+    }
+
+    /// #257: what the removed sheet bar said that no button can: "didn't catch that".
+    var sheetVoiceNote: QuestionVoiceNote? {
+        sheetListenerState == nil ? nil : QuestionVoiceNote.current(
+            accessory: nil, feedback: voiceFeedbackPhase, answerNote: nil, isRecording: false
+        )
     }
 
     /// #122 Variant C ambient-glow feedback phase — see
@@ -500,7 +569,9 @@ final class QuizViewModel: ObservableObject {
 
     var recognizingWord: String? {
         voiceCommandCoordinator.recognizingCommand.map {
-            VoiceCommandLexicon.recognizingCaption($0, language: commandLanguage)
+            VoiceCommandLexicon.recognizingCaption(
+                $0, language: commandLanguage, on: voiceCommandCoordinator.currentCommandScreen
+            )
         }
     }
 
@@ -533,6 +604,13 @@ final class QuizViewModel: ObservableObject {
 
     @Published var quizStats: QuizStats = .empty
 
+    /// #251: which of the player's quizzes this is (finished ones + 1), taken
+    /// at its start, for the think-phase hint schedule (`ThinkCommandHints`).
+    var thinkHintQuizOrdinal = 1
+
+    /// #251: the spoken tips this quiz has given (`VoiceTips`).
+    var voiceTipProgress = VoiceTipProgress()
+
     /// Streak value immediately before the last recorded answer — captured because
     /// `quizStats.currentStreak` is already 0 by the time ResultView renders an
     /// incorrect answer (54.11).
@@ -542,6 +620,10 @@ final class QuizViewModel: ObservableObject {
     /// when it ends. The result shows the countdown held full meanwhile, and
     /// a tap or STAY holds it as it would the countdown.
     @Published var isAwaitingSpokenVerdict = false
+
+    /// #251: the explanation's speech, fetched once the answer is sent so the
+    /// result reads it right after the verdict (`prefetchExplanationSpeech`).
+    var explanationSpeechPrefetch: ExplanationSpeechPrefetch?
 
     // MARK: - Quiz Settings
 
@@ -595,7 +677,9 @@ final class QuizViewModel: ObservableObject {
 
     /// The evaluation being displayed on the result screen
     var resultEvaluation: Evaluation? {
-        if case let .showingResult(_, evaluation) = quizState { return evaluation }
+        if case let .showingResult(question, evaluation) = quizState {
+            return acceptedEvaluations[question.id] ?? evaluation
+        }
         return nil
     }
 
@@ -620,7 +704,16 @@ final class QuizViewModel: ObservableObject {
 
         Logger.quiz.info("State: \(from) → \(to) [\(caller, privacy: .public)]")
         quizState = newState
+        // #257.5: Home's "start" listener lets go of the microphone the moment
+        // a start begins, before the session call (the quiz's own audio and
+        // recording come after it); back on Home it is re-armed by the window.
+        if to == "startingQuiz" { audioDeviceState.stopSilenceDetectionListening() }
+        if to == "idle" { voiceCommandCoordinator.refreshCommandWindow() }
+        // #251: the answer is on its way; its explanation's speech starts now.
+        if to == "processing" { prefetchExplanationSpeech() }
         quizEndCommandsArmed = false
+        roundEndLineStarted = false
+        resultNextCommandArmed = false
         // T7 (decision 8): leaving the recording/processing phase-pair drops the
         // confirmation + capture subsets atomically via the owner child — never
         // mid-pair (recording → processing keeps in-flight state), and never the
@@ -735,6 +828,17 @@ final class QuizViewModel: ObservableObject {
     /// flow via `defer` so exactly one session is created, mirroring `isSubmittingAnswer`.
     var isStarting = false
 
+    /// #257.5: what covers Home, for the spoken "Start" (`isHomeStartArmed`).
+    /// A change re-syncs the command window at once, so a sheet coming up or
+    /// Home leaving the screen stops the microphone in the same turn.
+    /// #257.5: the start Home's Start button (tap or word) has under way, so a
+    /// second word or tap in the same breath cannot start a second quiz.
+    var homeStartTask: Task<Void, Never>?
+
+    var homeVoiceScreen = HomeVoiceScreenState() {
+        didSet { if oldValue != homeVoiceScreen { homeVoiceScreenChanged() } }
+    }
+
     // MARK: - Auto-Record State
 
     /// Whether auto-record is active for the current recording (for UI hints).
@@ -840,6 +944,8 @@ final class QuizViewModel: ObservableObject {
 
     /// #197: sends saved car recordings to the backend; kicked, never awaited.
     let answerRecordingUploader: AnswerRecordingUploading?
+    /// #263.8: sends the read-out diagnostic's clips (`ReadoutRecorder`).
+    let readoutRecordingUploader: AnswerRecordingUploading?
 
     private var cancellables = Set<AnyCancellable>()
 
@@ -865,6 +971,9 @@ final class QuizViewModel: ObservableObject {
     /// closures can capture `self` weakly — built by
     /// `makeVoiceCommandCoordinator()` on first touch (the `init` re-publish sink).
     private(set) lazy var voiceCommandCoordinator: VoiceCommandCoordinator = makeVoiceCommandCoordinator()
+
+    /// #257.4: the Home Voice tile's permission flow (`makeHomeVoicePermission`).
+    private(set) lazy var homeVoicePermission: HomeVoicePermission = makeHomeVoicePermission()
 
     /// Timer slice owner (#113 T4): the countdown/pause state + every timer
     /// start/cancel. The façade owns the child, re-publishes its
@@ -916,6 +1025,14 @@ final class QuizViewModel: ObservableObject {
     /// at the set end, the quiet session is up), so that screen may listen.
     /// Any state change drops it (`transition`).
     var quizEndCommandsArmed = false
+    /// #243 decision 5: this round end's line has been started — once per
+    /// round end, also when the recap's summary read delays it. Any state
+    /// change drops it (`transition`).
+    var roundEndLineStarted = false
+
+    /// #243.8: the result waits for "next" and its verdict has ended, so the
+    /// result screen may listen for "next". Any state change drops it.
+    var resultNextCommandArmed = false
 
     /// #188 G1: the error line, synthesized while the quiz could still reach
     /// the server — the network is usually what just failed. Keyed by text.
@@ -933,6 +1050,7 @@ final class QuizViewModel: ObservableObject {
         flightRecorder: QuizFlightRecorder = .shared,
         analytics: AnalyticsClient = NoopAnalyticsClient(),
         answerRecordingUploader: AnswerRecordingUploading? = nil,
+        readoutRecordingUploader: AnswerRecordingUploading? = nil,
         voiceExperimentConfig: @escaping @MainActor () -> VoiceExperimentConfig? = { nil },
         voiceExperiment: VoiceExperimentStore = .shared,
         sharedQuizEnabled: @escaping @MainActor () -> Bool = { false }
@@ -943,6 +1061,7 @@ final class QuizViewModel: ObservableObject {
         self.voiceExperimentConfig = voiceExperimentConfig
         self.voiceExperiment = voiceExperiment
         self.answerRecordingUploader = answerRecordingUploader
+        self.readoutRecordingUploader = readoutRecordingUploader
         self.audioService = audioService
         self.persistenceStore = persistenceStore
         self.silenceDetectionService = silenceDetectionService
@@ -1032,7 +1151,7 @@ final class QuizViewModel: ObservableObject {
     /// breaks the ownership cycle (façade → child → closure → façade). Each
     /// closure is the minimal scoped read/write of decision 4 — never a vm ref.
     private func makeAudioDeviceState() -> AudioDeviceState {
-        AudioDeviceState(
+        let state = AudioDeviceState(
             audioService: audioService,
             networkService: networkService,
             silenceDetectionService: silenceDetectionService,
@@ -1073,17 +1192,34 @@ final class QuizViewModel: ObservableObject {
                 // #208.7: a "next" said over the read skips at once; the read's
                 // tail must not start the think window on the way out.
                 guard self.quizState == .askingQuestion else { return }
-                // Silent mode: no time limit and no mic, the question waits.
-                guard !self.isSilentMode else { return }
-                self.attemptLedger.latency.openWindow(questionId: self.currentQuestion?.id)
-                self.quizTimersController.startThinkingTimeCountdown(
-                    readingPause: afterSilentRead ? self.silentReadingPause : .zero
-                )
+                // #256: the same guards as every other start of the window
+                // (silent mode, voice used up, the Plus alert) and the latency
+                // window live in `startRecordingOrTimer`.
+                self.startRecordingOrTimer(afterSilentRead: afterSilentRead)
             },
             beginQuestionRead: { [weak self] in self?.voiceCommandCoordinator.beginQuestionRead() ?? false },
             endQuestionRead: { [weak self] in self?.voiceCommandCoordinator.endQuestionRead() },
-            isListenerKeptThroughRead: { [weak self] in self?.voiceCommandCoordinator.listenerKeptThroughRead ?? false }
+            isListenerKeptThroughRead: { [weak self] in self?.voiceCommandCoordinator.listenerKeptThroughRead ?? false },
+            thinkLineFollowsRead: { [weak self] in self?.thinkLineFollowsRead ?? false },
+            questionReadFailed: { [weak self] in self?.trackAnalytics(.readAloudFailed(target: .question)) }
         )
+        state.readoutRecorder = ReadoutRecorder(
+            isEnabled: { [weak self] in
+                guard let self else { return false }
+                return VoicePipelineFlags.recordDuringReadout && isAppForeground && !isSilentMode
+            },
+            uploader: readoutRecordingUploader,
+            context: { [weak self] in
+                ReadoutContext(
+                    language: self?.currentSession?.language ?? self?.settings.language ?? "",
+                    sessionId: self?.currentSession?.id,
+                    questionId: self?.currentQuestion?.id,
+                    questionText: self?.currentQuestion?.question,
+                    options: self?.currentQuestion?.possibleAnswers
+                )
+            }
+        )
+        return state
     }
 
     /// #113 T3: builds the voice-command child. Every closure captures the
@@ -1113,14 +1249,17 @@ final class QuizViewModel: ObservableObject {
             startSilenceDetectionListening: { [weak self] in await self?.audioDeviceState.startSilenceDetectionListening() },
             stopSilenceDetectionListening: { [weak self] in self?.audioDeviceState.stopSilenceDetectionListening() },
             configureQuietListeningSession: { [weak self] in
+                // #208.5: the quiet session runs without voice processing. Set
+                // before the switch suspends, so a quiz started meanwhile
+                // (which allows it again) is not overridden (CARQUIZ-X).
+                self?.silenceDetectionService.voiceProcessingAllowed = false
                 // Failure is non-fatal: the listener still arms; worst case the
                 // session keeps its previous category (logged in AudioService).
-                try? self?.audioService.setupQuietListeningSession()
-                // #208.5: the quiet session runs without voice processing.
-                self?.silenceDetectionService.voiceProcessingAllowed = false
+                try? await self?.audioService.setupQuietListeningSession()
             },
             emitEarcon: { [weak self] in self?.emitEarcon($0) },
-            startNewQuiz: { [weak self] in _ = self?.beginQuizStart() },
+            // #257.5: the spoken "start" on Home takes the Start button's path.
+            startNewQuiz: { [weak self] in _ = self?.startFromHome(byVoice: true) },
             startRecording: { [weak self] in await self?.recordingCoordinator.startRecording(trigger: .voiceCommand) },
             repeatQuestion: { [weak self] in await self?.repeatQuestion() },
             skipQuestion: { [weak self] in await self?.submitSkip() },
@@ -1137,8 +1276,10 @@ final class QuizViewModel: ObservableObject {
             continueToNext: { [weak self] in self?.advanceFromResult() },
             cancelThinkingTime: { [weak self] in self?.quizTimersController.cancelThinkingTime() },
             quizEndCommandsArmed: { [weak self] in self?.quizEndCommandsArmed ?? false },
+            resultNextCommandArmed: { [weak self] in self?.resultNextCommandArmed ?? false },
             retryFromError: { [weak self] in await self?.retryFromErrorByVoice() },
-            playAgain: { [weak self] in _ = self?.playAgain() },
+            playAgain: { [weak self] in self?.playAgainFromRoundEnd() },
+            goHome: { [weak self] in self?.resetToHome() },
             trackAnalytics: { [weak self] in self?.trackAnalytics($0) },
             isReadingQuestionAloud: { [weak self] in
                 guard let self else { return false }
@@ -1152,7 +1293,9 @@ final class QuizViewModel: ObservableObject {
             answerReadBack: { [weak self] in
                 guard let recording = self?.recordingCoordinator, recording.showAnswerConfirmation else { return nil }
                 return recording.readBackText
-            }
+            },
+            isHomeStartArmed: { [weak self] in self?.isHomeStartArmed ?? false },
+            isCommandOffered: { [weak self] in self?.offersCommand($1, on: $0) ?? true }
         )
     }
 
@@ -1168,6 +1311,7 @@ final class QuizViewModel: ObservableObject {
             clock: clock,
             attemptLedger: attemptLedger,
             settings: { [weak self] in self?.settings ?? .default },
+            thinkingTime: { [weak self] in self?.thinkWindowSeconds ?? QuizSettings.default.thinkingTime },
             quizState: { [weak self] in self?.quizState ?? .idle },
             setIsAutoRecording: { [weak self] in self?.isAutoRecording = $0 },
             showAnswerConfirmation: { [weak self] in self?.recordingCoordinator.showAnswerConfirmation ?? false },
@@ -1175,7 +1319,10 @@ final class QuizViewModel: ObservableObject {
             startRecording: { [weak self] in await self?.recordingCoordinator.startRecording(trigger: .autoRecord) },
             stopRecordingAndSubmit: { [weak self] reason in await self?.recordingCoordinator.stopRecordingAndSubmit(reason: reason) },
             confirmAnswer: { [weak self] owner in await self?.recordingCoordinator.confirmAnswer(trigger: .autoConfirm(owner)) },
-            proceedToNextQuestion: { [weak self] in await self?.proceedToNextQuestion() }
+            proceedToNextQuestion: { [weak self] in await self?.proceedToNextQuestion() },
+            announcePhase: { [weak self] cue in await self?.announcePhase(cue) },
+            releasePromptMic: { [weak self] in self?.recordingCoordinator.releaseUnusedPromptHold() },
+            deadlinePassed: { [weak self] in self?.quickDeadlinePassed() }
         )
     }
 
@@ -1218,29 +1365,48 @@ final class QuizViewModel: ObservableObject {
             armCommandWindow: { [weak self] in
                 await self?.voiceCommandCoordinator.armCommandWindowReportingLive() ?? false
             },
-            startAutoConfirmIfEnabled: { [weak self] in self?.quizTimersController.startAutoConfirmIfEnabled() },
+            startAutoConfirmIfEnabled: { [weak self] in self?.quizTimersController.startAutoConfirmIfEnabled(window: $0) },
             cancelAutoConfirm: { [weak self] in self?.quizTimersController.cancelAutoConfirm() },
             clearPause: { [weak self] in self?.isPaused = false },
             isPaused: { [weak self] in self?.isPaused ?? false },
             cancelThinkingTime: { [weak self] in self?.quizTimersController.cancelThinkingTime() },
+            startThinkingTime: { [weak self] in self?.startRecordingOrTimer() },
             startAutoStopRecordingTimer: { [weak self] duration, hardCap in
-                self?.quizTimersController.startAutoStopRecordingTimer(duration: duration, hardCap: hardCap)
+                guard let self else { return }
+                // #253: a quick game with kids gives them longer to start speaking.
+                quizTimersController.startAutoStopRecordingTimer(
+                    duration: quickVoiceWindow(duration), hardCap: quickVoiceWindow(hardCap)
+                )
             },
             armRecordingDeadAirCap: { [weak self] hardCap in
-                self?.quizTimersController.armRecordingDeadAirCap(hardCap)
+                guard let self else { return }
+                quizTimersController.armRecordingDeadAirCap(quickVoiceWindow(hardCap))
             },
             cancelAutoStopRecordingTimer: { [weak self] in self?.quizTimersController.cancelAutoStopRecordingTimer() },
-            onSpeechStarted: { [weak self] in self?.quizTimersController.speechDetectedDuringRecording() },
+            onSpeechStarted: { [weak self] in
+                guard let self else { return }
+                quizTimersController.speechDetectedDuringRecording(
+                    answerLimit: quickVoiceWindow(Config.answerAfterSpeechLimit)
+                )
+            },
             stopSilenceDetectionListening: { [weak self] in self?.audioDeviceState.stopSilenceDetectionListening() },
+            closeCommandWindowKeepingEngine: { [weak self] in self?.audioDeviceState.closeCommandWindowKeepingEngine() },
             isMuted: { [weak self] in self?.isAudioMuted ?? false },
             setPlayingAnswerReadBack: { [weak self] in self?.isPlayingAnswerReadBack = $0 },
             isPlayingQuestionTTS: { [weak self] in self?.isPlayingQuestionTTS ?? false },
             stopQuestionReadOut: { [weak self] in await self?.stopQuestionReadOut() },
             trackAnalytics: { [weak self] in self?.trackAnalytics($0) },
             answerRecordingDecided: { [answerRecordingUploader] in answerRecordingUploader?.requestUpload() },
-            isVoiceAllowanceSpent: { [weak self] in self?.isVoiceAllowanceSpent ?? false },
+            isVoiceAllowanceSpent: { [weak self] in self?.isMicClosedForAnswers ?? false },
             voiceAllowanceSpent: { [weak self] in self?.noteVoiceAllowanceSpent($0) },
-            isSilentMode: { [weak self] in self?.isSilentMode ?? false }
+            isSilentMode: { [weak self] in self?.isSilentMode ?? false },
+            takeNoAnswerOffer: { [persistenceStore] in
+                defer { persistenceStore.incrementNoAnswerOfferHeardCount() }
+                return PhasePrompt.noAnswerOffer(heardCount: persistenceStore.noAnswerOfferHeardCount)
+            },
+            isQuickGame: { [weak self] in self?.isQuickGame ?? false },
+            playConfirmTip: { [weak self] in await self?.playConfirmTipIfDue() },
+            quickTimeOut: { [weak self] in await self?.submitSkip(timedOut: true) }
         )
     }
 
@@ -1440,8 +1606,14 @@ final class QuizViewModel: ObservableObject {
             // helper hops off the main actor even when it does nothing, which
             // shifted the RS timing for every quiz start.
             // Silent mode never opens the mic, so it never asks for it.
+            // #253: also the lazy ask for a player who skipped the setup or
+            // answered "Audio mode: off" there, after the app's own
+            // explanation (founder 2026-12-03).
             if audioService.microphonePermissionStatus == .undetermined, !isSilentMode {
-                _ = await audioService.requestMicrophonePermission()
+                await explainMicrophone()
+                try Task.checkCancellation()
+                let granted = await audioService.requestMicrophonePermission()
+                trackAnalytics(.micPermissionAsked(source: .quizStart, granted: granted))
             }
 
             // #204.9: this round's voice settings, before the session setup
@@ -1504,6 +1676,7 @@ final class QuizViewModel: ObservableObject {
             sessionCorrectCount = 0
             sessionIncorrectCount = 0
             recapEntries = []
+            clearAcceptedAnswers()
 
             // Start quiz and get first question with exclusion list
             let response = try await withTransientStartRetry {
@@ -1521,6 +1694,8 @@ final class QuizViewModel: ObservableObject {
             nextQuestion = nil
             awaitingNextQuestion = response.awaitingQuestion
             trackQuizContext(entryPoint: entryPoint)
+            thinkHintQuizOrdinal = quizStats.totalQuizzes + 1
+            voiceTipProgress = VoiceTipProgress()
             if pack == nil, daily == nil, shared == nil, activeFamily == nil { trackExtraCategoryStart() }
 
             // #182: a pack whose first question is not persisted yet — wait for
@@ -1633,6 +1808,9 @@ final class QuizViewModel: ObservableObject {
                 Logger.quiz.info("🎯 Quota exhausted before start — deferring to the 429 paywall path")
                 return nil
             }
+            // #256: the voice-only limit has no question quota; a "questions
+            // left this month" alert would name a limit the player does not have.
+            if reason == .quota, usesVoiceOnlyLimit { return nil }
             Logger.quiz.info("🎯 \(reason == .quota ? "Quota" : "Corpus", privacy: .public) short: \(availability.available, privacy: .public) questions for \(requestedCount, privacy: .public) requested")
             return QuestionShortfall(
                 available: availability.available,
@@ -1747,6 +1925,7 @@ final class QuizViewModel: ObservableObject {
             ?? error.map { AppErrorModel.from($0, context: context) }
             ?? AppErrorModel.from(context: context)
         guard transition(to: .error(message: message, context: context)) else { return }
+        trackAnalytics(.errorShown(context: ErrorShownContext(context), kind: ErrorShownKind(error), question: questionScreenNumber))
         announceError()
     }
 
@@ -1783,7 +1962,7 @@ final class QuizViewModel: ObservableObject {
                 )
             } else {
                 entitlementReconciler.presentQuotaPaywall(limitError)
-                trackAnalytics(.paywallViewed(source: .quota))
+                trackPaywallViewed(.quota)
                 transition(to: .idle)
             }
         } else {
@@ -1826,7 +2005,7 @@ final class QuizViewModel: ObservableObject {
     /// `source` is the screen that offered it (#51).
     func presentPaywall(source: PaywallSource) {
         entitlementReconciler.presentPaywall()
-        trackAnalytics(.paywallViewed(source: source))
+        trackPaywallViewed(source)
     }
 
     /// Fetch current usage info — see `EntitlementReconciler.refreshUsage`.
@@ -2222,7 +2401,8 @@ final class QuizViewModel: ObservableObject {
             recordingCoordinator.handleTranscriptionFailure(
                 owner: attempt,
                 prompt: .retry(for: code, question: currentQuestion),
-                allowAutoRetry: spoken
+                allowAutoRetry: spoken,
+                heardSpeech: true // a transcript was sent: the player was heard (#243.4)
             )
         } catch {
             guard attemptLedger.owns(attempt, "textSubmit.error") else { return }
@@ -2240,8 +2420,9 @@ final class QuizViewModel: ObservableObject {
         await submitSkip()
     }
 
-    /// Skip the current question
-    func submitSkip() async {
+    /// Skip the current question. `timedOut` (#253.1): a quick game's time ran
+    /// out; the same request, counted as a wrong answer when it comes back.
+    func submitSkip(timedOut: Bool = false) async {
         // A skip is legal only while the question is open (.askingQuestion) or is
         // being voice-answered (.recording) — mirroring submitMCQAnswer. The MCQ
         // Skip button stays enabled through the 1-3 s evaluation, and
@@ -2276,7 +2457,8 @@ final class QuizViewModel: ObservableObject {
         // on (the state is the single-flight token, as in submitMCQAnswer).
         guard transition(to: .skipping) else { return }
         errorMessage = nil
-        trackAnalytics(.questionSkipped(quick: settings.quickGame))
+        quickTimeoutQuestionId = timedOut ? currentQuestion?.id : nil
+        trackAnalytics(timedOut ? quickTimedOutEvent(draftSent: false) : .questionSkipped(quick: settings.quickGame))
 
         // Stop any playing question audio immediately
         await audioDeviceState.stopAnyPlayingAudio()
@@ -2455,7 +2637,16 @@ final class QuizViewModel: ObservableObject {
         isPaused = false
 
         Task {
-            await quizTimersController.startAutoAdvanceCountdown(duration: settings.autoAdvanceDelay, audioDuration: 0)
+            // #243.8: the pace of a result the player held; a result that
+            // waits for "next" gets its command window back instead of a
+            // countdown. #260: the speech is over or stopped by the hold, so
+            // it is the reading pause, never an advance at the very moment
+            // the player resumed.
+            guard let pace = resultPaceSeconds(afterSpokenVerdict: false) else {
+                await armResultNextCommand()
+                return
+            }
+            await quizTimersController.startAutoAdvanceCountdown(duration: pace, audioDuration: 0)
         }
 
         Logger.quiz.info("▶️ Resuming auto-advance countdown (staying on result)")
@@ -2514,17 +2705,24 @@ final class QuizViewModel: ObservableObject {
     /// waits a silent reading pause first (`silentReadingPause`).
     func startRecordingOrTimer(resumingAt heldSeconds: Int = 0, afterSilentRead: Bool = false) {
         guard quizState == .askingQuestion, !isRerecording else { return }
-        // Silent mode (founder 2026-11-22): no time limit and no mic; the
-        // question waits for a typed or tapped answer or Skip. Before the
-        // voice allowance, which has nothing to say in a silent quiz.
-        guard !isSilentMode else { return }
+        // Silent mode (founder 2026-11-22): no mic; the question waits for a
+        // typed or tapped answer or Skip. #253.1: a quick game gives it a
+        // deadline. Before the voice allowance, which has nothing to say in a
+        // silent quiz.
+        guard !isSilentMode else {
+            startQuickSilentDeadline(resumingAt: heldSeconds)
+            return
+        }
         // Free tier split (2026-11-21): no think window and no mic when the
         // voice answers are used up; the question waits for a typed or tapped
         // answer.
-        guard !isVoiceAllowanceSpent else {
+        // #256: or the player chose to finish this quiz without voice.
+        guard !isMicClosedForAnswers else {
             noteVoiceAllowanceSpent(nil)
             return
         }
+        // #256: Plus is about to spend Voice pack credits; ask first.
+        guard !presentPlusVoiceWarningIfDue() else { return }
         attemptLedger.latency.openWindow(questionId: currentQuestion?.id)
         quizTimersController.startThinkingTimeCountdown(
             resumingAt: heldSeconds,
@@ -2579,7 +2777,7 @@ final class QuizViewModel: ObservableObject {
         currentSession = response.session
 
         // CRITICAL: Validate evaluation exists before showing result
-        guard let evaluation = response.evaluation else {
+        guard var evaluation = response.evaluation else {
             Logger.quiz.error("❌ No evaluation in response, cannot show result")
             setError(
                 message: String(localized: "Could not evaluate your answer. Please try again.", bundle: .interface, locale: .interface, comment: "Shown when the server response contained no evaluation"),
@@ -2603,6 +2801,10 @@ final class QuizViewModel: ObservableObject {
             setError(message: String(localized: "No question to evaluate", bundle: .interface, locale: .interface, comment: "Inline error: result arrived but there is no current question to pair it with"), context: .general)
             return
         }
+
+        // #253.1: a quick game's deadline went out as a skip; it counts as wrong.
+        let timedOut = takeQuickTimeout(question: question, evaluation: evaluation)
+        if timedOut { evaluation = evaluation.timedOut }
 
         // #205: the crowd strip belongs to this question's result card.
         if let crowd = response.crowd {
@@ -2664,11 +2866,15 @@ final class QuizViewModel: ObservableObject {
         // isProcessingResponse through the next question's TTS would drop a
         // fast tap-answer on that question.
         let resultOwner = currentAttempt
-        // #224.8: a quick quiz's skip has no interstitial either: the same
-        // immediate advance, plus a brief note of the right answer.
-        let quickSkip = quickGameSkips(evaluation)
-        if answerRevealMode == .endOfSet || quickSkip {
-            if quickSkip { showQuickSkipNote(evaluation.correctAnswer) }
+        // #260 (founder 2026-12-13): an explicit skip has no interstitial in
+        // any mode: the same immediate advance, plus (quick game only, #224.8)
+        // a brief note of the right answer. A timed-out question was turned
+        // into a wrong answer above, so it shows its result like any answer.
+        // The daily challenge is no exception (founder 2026-12-13): its skip
+        // goes straight on too; the crowd strip stays on answered questions.
+        let explicitSkip = evaluation.result == .skipped
+        if answerRevealMode == .endOfSet || explicitSkip {
+            if explicitSkip, isQuickGame { showQuickSkipNote(evaluation.correctAnswer) }
             taskBag.add(Task { [weak self] in
                 guard let self, self.attemptLedger.ownsQuestion(resultOwner, "deferredAdvance") else { return }
                 await self.advanceToNextQuestionOrFinish()
@@ -2680,7 +2886,8 @@ final class QuizViewModel: ObservableObject {
         // This ensures ResultView is visible when audio starts playing
         transition(to: .showingResult(question: question, evaluation: evaluation))
         // #224: the result screen has no command window (buttons + auto-advance
-        // only); this refresh tears the previous question's listener down.
+        // only; #243.8: "next" once a result that waits has spoken its
+        // verdict); this refresh tears the previous question's listener down.
         refreshCommandWindow()
 
         // #240.9: the countdown follows the spoken verdict (a short pause
@@ -2693,9 +2900,17 @@ final class QuizViewModel: ObservableObject {
             // #186: a result already left behind (Next tapped before this ran)
             // must not start talking or counting over the next question.
             guard attemptLedger.ownsQuestion(resultOwner, "resultFeedback.start") else { return }
-            let countdown = await playVerdictThenPace(response.audio)
+            // #250: and the explanation after it, unless Quick quiz or read-aloud off.
+            let countdown = await speakResultThenPace(
+                response.audio,
+                explanation: question.explanation ?? evaluation.explanation
+            )
             guard !Task.isCancelled,
                   attemptLedger.ownsQuestion(resultOwner, "resultFeedback.countdown") else { return }
+            guard let countdown else {
+                await armResultNextCommand()
+                return
+            }
             await quizTimersController.startAutoAdvanceCountdown(duration: countdown, audioDuration: 0)
         }, key: .autoAdvance)
     }
@@ -2784,17 +2999,18 @@ final class QuizViewModel: ObservableObject {
         // mic stayed hot on the results and the recap played over a running
         // engine. Down before the session goes, like `endQuizWithResults`.
         audioDeviceState.stopSilenceDetectionListening()
-        // #205: the daily round end has no "again" to listen for and says
-        // nothing (the crowd lines rode the answers' feedback).
+        // #243 decision 5 (founder 2026-11-24): every round end (score, recap,
+        // daily challenge) says the score and offers "ďalší" / "domov" (#248) and
+        // listens for those words. It releases the session once it has spoken.
         let quotaLimit = roundEndQuotaLimit
         roundEndQuotaLimit = nil
-        if endsOnRecap || activeDaily != nil {
-            // Release the audio session so Spotify/podcasts resume full volume.
+        if endsOnRecap, recapReadsItself {
+            // The recap reads its summary first (SetRecapView starts it); the
+            // line follows the read (`resumeRoundEndAfterRecapRead`). Release
+            // the audio session so Spotify/podcasts resume full volume.
             audioService.deactivateSession()
             if let quotaLimit { scheduleRoundEndPaywall(quotaLimit) }
         } else {
-            // #188 G3: the score screen says the score first (it releases the
-            // session once it has spoken).
             announceSetFinished(thenPaywall: quotaLimit)
         }
 
@@ -2934,6 +3150,16 @@ final class QuizViewModel: ObservableObject {
 
     /// Repeat the current question audio (public for UI button)
     func repeatQuestion() async {
+        // #243.4 (B2): from the no-answer sheet, back to the question: read it
+        // again, then a fresh think window, as after any read.
+        if quizState == .processing {
+            guard await recordingCoordinator.leaveNoAnswerSheetForQuestion() else { return }
+            if recordingCoordinator.currentQuestionAudioUrl == nil {
+                refreshCommandWindow()
+                startRecordingOrTimer(afterSilentRead: true)
+                return
+            }
+        }
         if quizState == .askingQuestion, let audioUrl = recordingCoordinator.currentQuestionAudioUrl {
             quizTimersController.cancelThinkingTime()
             await audioDeviceState.stopAnyPlayingAudio()
@@ -2962,11 +3188,14 @@ final class QuizViewModel: ObservableObject {
         // the quiz is torn down (resetToHome / endQuiz / paywall reset).
         audioService.deactivateSession()
         quickSkipNote = nil
+        quickTimeoutQuestionId = nil
+        typedAnswerDraft = nil
         currentQuestion = nil
         currentSession = nil // also zeroes the derived score/questionsAnswered (T7)
         sessionCorrectCount = 0
         sessionIncorrectCount = 0
         recapEntries = []
+        clearAcceptedAnswers()
         activeDaily = nil
         activeShare = nil
         activeFamily = nil

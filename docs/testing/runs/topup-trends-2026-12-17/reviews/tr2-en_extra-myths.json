@@ -1,0 +1,115 @@
+{
+ "keep": [
+  "28688541-5b59-45d5-85d6-ad0b8ff9554f",
+  "766422c3-16d3-4330-92d8-dbc8eb112d1c",
+  "0036292d-cc5e-4698-bf28-6693e6bf81a9",
+  "1b4a0791-948e-4400-b1e7-9af287309f89",
+  "9c5ab8ab-5dab-417f-b6f3-8211d3ec38f1",
+  "450bcbab-2fb4-4495-b4ce-9e0bb6bcdbd5",
+  "1096d888-44a4-435f-bce9-c3ddfea82894",
+  "2f2a41fe-93e9-4390-baf6-445646211386",
+  "a3831f92-6633-41c4-8cbf-484a59bb175c",
+  "16f9da6d-6d53-4629-b691-ffcfb3a4530d",
+  "b5ad2a63-0162-4169-85ce-ba876a54e3fa",
+  "2942e8eb-f836-420f-81b3-d11a3ee394a9",
+  "55eec77e-3121-4444-aece-8f0b8862aac4",
+  "ddfecb28-7b9f-4073-a212-eb5e6723692b",
+  "715a0d44-09b4-494a-af1d-046d2254ffbc",
+  "c75360c9-08e0-4bb8-b5ae-d69837199865",
+  "b1e808cb-4689-41ab-8401-96701d9df074",
+  "a49010e6-d745-475f-97ca-3e766f194c00",
+  "a8722d41-72e5-430c-9a26-51f42eca04cb",
+  "f795a688-5a0c-4c46-a16d-fa4b34e5e6b1",
+  "10199878-4628-4421-a48c-7aa2229def90",
+  "f261eeb9-bfd5-4fbd-b8cb-c0990cf6b8ed",
+  "45d0559b-e5b9-4048-9c97-eea4925f76be",
+  "f18e98e0-0a85-425c-8f16-57991a2f6ec9",
+  "4a68dcc9-ec37-4dec-b979-f02d60d14f1a",
+  "49b02c66-b00d-49ad-96e8-5991e632afa9",
+  "1542da5d-2bd2-4577-81bf-76c7fa168062",
+  "6ecfdb5c-cfbf-4587-b45d-fba05e5f3cb8",
+  "c3a9863e-600a-4ef8-8662-33b366ed15d0",
+  "75177038-c3f3-441e-8d4f-1fe9eaf6706e",
+  "23f6452b-0095-4c2b-b80b-5660a118e1c0",
+  "82a3011d-e074-4e94-97f1-c787e15d5948",
+  "7117f679-d411-4ea1-a802-becc3356a880",
+  "7749f941-1083-4e13-9b84-e02f30c756eb",
+  "c308b521-059e-4c1e-9c6f-2181bbf499af",
+  "37e2c315-c905-40f4-8f24-3234cff08907",
+  "7dff7469-d82a-4cd8-bb54-d6d8402e7222",
+  "b24186ba-ecb9-4a65-989b-3af7522622f5",
+  "cbc46695-4728-4255-9e5d-d3c706620c01",
+  "18a1c079-1c50-448c-bf8f-6a6f8bdd7484",
+  "bb6c7596-f6b4-45dc-b1fd-6a5b20270d3a"
+ ],
+ "drop": [
+  {
+   "id": "6a4b61e5-d0c9-4608-80d9-11ab09c3f673",
+   "why": "dup_set",
+   "note": "Same answer as 18a1c079 (Asclepius). The WHO flag row is more surprising, so that one stays.",
+   "pass": 1
+  },
+  {
+   "id": "8e869bc2-767c-47c7-9dd2-be09b32f185e",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT has the Hippomenes golden apples question.",
+   "pass": 1
+  },
+  {
+   "id": "7c4609ce-f69b-402a-921e-f285077a3cf4",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: peacock sacred to Hera.",
+   "pass": 1
+  },
+  {
+   "id": "bfc62a65-6960-473e-9b8f-31f69c002621",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: cereal comes from Roman myth (Ceres).",
+   "pass": 1
+  },
+  {
+   "id": "54f9cb52-ea63-4536-9a69-30a4bdb779e7",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: Nike is the goddess of victory. The explanation repeats the brand fact.",
+   "pass": 1
+  },
+  {
+   "id": "ed704b82-1c2f-447a-8e97-124b1eb8f4b5",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: Echo repeats the last words.",
+   "pass": 1
+  },
+  {
+   "id": "d3c553cd-1cc0-4510-86a4-ab35688e0b0a",
+   "why": "dup_set",
+   "note": "Same fact as 49b02c66 (helium and Helios). Keeping the one whose answer is Helium.",
+   "pass": 1
+  },
+  {
+   "id": "6d204f4a-151e-427c-9c72-0e12f051a6a9",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT covers this Atlas and Heracles sky episode (Atlas holds the sky, Heracles takes it over).",
+   "pass": 1
+  },
+  {
+   "id": "5df08020-ed85-4711-a28c-43202a13789a",
+   "why": "dup_live",
+   "note": "LIVE already has the Mentor / Athena question.",
+   "pass": 1
+  },
+  {
+   "id": "4d3754f7-588f-49a2-923e-479bf689dbd0",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: the caduceus is Hermes's staff with two snakes.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "715a0d44-09b4-494a-af1d-046d2254ffbc",
+   "field": "explanation",
+   "new": "The Rhodians honoured their patron sun god partly by selling the siege gear an enemy army left behind. Centuries later Emma Lazarus's poem about the Statue of Liberty was titled 'The New Colossus' after it.",
+   "why": "Answer Helios is correct. The explanation wrongly says the Statue of Liberty was nicknamed 'The New Colossus'. That is the title of Emma Lazarus's poem about it."
+  }
+ ]
+}

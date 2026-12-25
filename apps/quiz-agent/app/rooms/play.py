@@ -22,6 +22,7 @@ from ..quiz.errors import JudgeUnavailable
 from ..quiz.flow import FlowResult, QuizFlowService
 from ..serializers import session_translation, translated_question_view
 from ..session.manager import SessionManager
+from ..usage import voice_only as voice_only_model
 from . import rounds
 from .service import RoomError, member
 from .store import RoomStore
@@ -71,7 +72,8 @@ class RoomPlay:
                 raise RoomError(403, "Only the host can start the answer time")
             rnd = self._round(session, question_id)
             if rnd.opened_at is None and not rnd.closed:
-                rnd.opened_at = rounds.now()
+                # #249.4: a read that ends during a pause ended at its start.
+                rnd.opened_at = rounds.game_time(rnd, rounds.now())
                 await self.sessions.update_session(session)
 
     async def settings(
@@ -102,21 +104,41 @@ class RoomPlay:
             await self.sessions.update_session(session)
 
     async def answer(
-        self, room_id: str, subject_id: str, question_id: str, text: str
+        self,
+        room_id: str,
+        subject_id: str,
+        question_id: str,
+        text: str,
+        *,
+        received_at=None,
+        route: str = "text",
     ) -> None:
         """One answer per player and question, final once sent. The last
-        missing answer closes the question right away."""
+        missing answer closes the question right away. ``received_at``
+        (#249.5): a transcribed recording counts from when it arrived, held
+        by ``hold_voice``, so the transcription time cannot make it late."""
         session_id = await self._session_id(room_id)
         async with self.sessions.session_lock(session_id):
             session, you = await self._load(session_id, subject_id)
             rnd = self._round(session, question_id)
             at = rounds.now()
-            if you.participant_id in rnd.answers:
+            pid = you.participant_id
+            held = rnd.voice_pending.pop(pid, None) if received_at else None
+            if pid in rnd.answers or (
+                held is None and rounds.voice_pending_for(rnd, pid, at)
+            ):
                 raise RoomError(409, "Already answered")
-            if not rounds.accepts_answers(session.room_game, rnd, at):
+            # The held instant, not ``received_at``: a resume moves it on by the pause.
+            counted_at = held if held is not None else at
+            if not rounds.accepts_answers(session.room_game, rnd, counted_at):
                 raise RoomError(409, "Time is up")
-            rnd.answers[you.participant_id] = RoomAnswer(answer=text.strip(), at=at)
-            if rounds.all_answered(session, rnd):
+            rnd.answers[pid] = RoomAnswer(
+                answer=text.strip(),
+                at=rounds.game_time(rnd, min(counted_at, at)),
+                route=route,
+            )
+            # #249.4: while the host pauses, the question waits for the resume.
+            if rounds.all_answered(session, rnd) and rnd.paused_at is None:
                 # #240.9: stored first, so while the judge works every other
                 # phone sees "grading" instead of a question that looks open.
                 await self.sessions.update_session(session)
@@ -127,6 +149,44 @@ class RoomPlay:
                     # the next poll closes the question once the judge answers.
                     logger.warning("Room grading deferred for session %s", session_id)
             await self.sessions.update_session(session)
+
+    async def hold_voice(
+        self, room_id: str, subject_id: str, question_id: str, received_at
+    ) -> str:
+        """#249.5: a recording arrived. Checked like a typed answer at the
+        instant it was received (in time, not answered yet, an open
+        question), then held so the question waits for its transcript.
+        Returns the session language for the recogniser."""
+        session_id = await self._session_id(room_id)
+        async with self.sessions.session_lock(session_id):
+            session, you = await self._load(session_id, subject_id)
+            rnd = self._round(session, question_id)
+            pid = you.participant_id
+            if pid in rnd.answers or rounds.voice_pending_for(rnd, pid, received_at):
+                raise RoomError(409, "Already answered")
+            if not rnd.is_open:
+                raise RoomError(422, "Tap an option")
+            if not rounds.accepts_answers(session.room_game, rnd, received_at):
+                raise RoomError(409, "Time is up")
+            rnd.voice_pending[pid] = received_at
+            await self.sessions.update_session(session)
+            return session.language
+
+    async def release_voice(
+        self, room_id: str, subject_id: str, question_id: str
+    ) -> None:
+        """#249.5: the held recording gave no answer (nothing heard, the
+        recogniser failed): the question no longer waits for it."""
+        try:
+            session_id = await self._session_id(room_id)
+            async with self.sessions.session_lock(session_id):
+                session, you = await self._load(session_id, subject_id)
+                rnd = session.room_game.current
+                if rnd and rnd.question_id == question_id:
+                    if rnd.voice_pending.pop(you.participant_id, None):
+                        await self.sessions.update_session(session)
+        except RoomError:
+            pass  # the game or the player is gone: nothing waits any more
 
     async def away(self, room_id: str, subject_id: str, question_id: str) -> None:
         """#212.4: the player's app went to the background during the question
@@ -141,30 +201,52 @@ class RoomPlay:
 
     async def pause(self, room_id: str, subject_id: str, paused: bool) -> None:
         """#224.4: the host stays on the revealed question (guests see it) or
-        resumes. Only a closed question can be held; moving on clears it."""
+        resumes; moving on clears it. #249.4: an open question (reading or
+        answering) pauses too: its clock stands still for everyone until the
+        resume. A question whose time is up (grading) cannot be paused."""
         session_id = await self._session_id(room_id)
         async with self.sessions.session_lock(session_id):
             session, you = await self._load(session_id, subject_id)
             if not you.is_host:
                 raise RoomError(403, "Only the host can pause")
             rnd = session.room_game.current
-            if session.phase != SessionPhase.ASKING or rnd is None or not rnd.closed:
+            if session.phase != SessionPhase.ASKING or rnd is None:
                 raise RoomError(409, "Nothing to pause")
-            if rnd.paused != paused:
+            at = rounds.now()
+            if rnd.closed:
+                changed = rnd.paused != paused
                 rnd.paused = paused
+            elif rnd.paused_at is not None:
+                changed = not paused
+                if changed:
+                    rounds.resume(rnd, at)
+            elif not paused:
+                changed = False
+            elif rounds.close_due(session, at) or not rounds.accepts_answers(
+                session.room_game, rnd, at
+            ):
+                raise RoomError(409, "Nothing to pause")
+            else:
+                changed = True
+                rnd.paused_at = at
+            if changed:
                 await self.sessions.update_session(session)
 
     async def next(self, room_id: str, subject_id: str) -> None:
-        """The host moves on: the next question for everyone, or the end."""
+        """The host moves on: the next question for everyone, or the end.
+        #256 task 256.6b: while the game waits for the pack's next question,
+        the same call tries again (the host's app repeats it); a repeat that
+        finds the question already served is refused like a double tap."""
         session_id = await self._session_id(room_id)
         async with self.sessions.session_lock(session_id):
             session, you = await self._load(session_id, subject_id)
             if not you.is_host:
                 raise RoomError(403, "Only the host can move on")
             rnd = session.room_game.current
-            if session.phase != SessionPhase.ASKING or rnd is None:
+            waiting = session.room_game.awaiting_question
+            if session.phase != SessionPhase.ASKING or (rnd is None and not waiting):
                 raise RoomError(409, "The game is not running")
-            if not rnd.closed:
+            if rnd is not None and not rnd.closed:
                 if not rounds.close_due(session, rounds.now()):
                     raise RoomError(409, "Players are still answering")
                 try:
@@ -175,12 +257,19 @@ class RoomPlay:
 
     async def _advance(self, session: QuizSession) -> None:
         """Same order as the solo flow after an answer: question count, the
-        host's monthly limit (M1: only the host's), then the next question."""
+        host's monthly limit (M1: only the host's), then the next question.
+        #256 task 256.5c: a host on the voice-only model has no question
+        limit (only the host moves on, so the request header is the host's)."""
         flow = self.flow
         if len(session.asked_question_ids) >= session.max_questions:
             return await self._finish(session, "max_questions")
         tracker = flow.usage_tracker
-        if tracker and session.user_id and not session.is_quota_exempt:
+        if (
+            tracker
+            and session.user_id
+            and not session.is_quota_exempt
+            and not await voice_only_model.applies(tracker, session, room_host=True)
+        ):
             allowed, _, _ = await tracker.check_limit(session.user_id)
             if not allowed:
                 usage = await tracker.get_usage(session.user_id)
@@ -198,15 +287,39 @@ class RoomPlay:
                 return await self._finish(session, "usage_limit")
         question = await flow.question_retriever.get_next_question(session)
         if question is None:
+            # #256 task 256.6b: only a room that accepted a pack still being
+            # made waits (every member's build knows the waiting state).
+            if (
+                session.room_game.pack_min_build is not None
+                and await flow.question_retriever.pack_is_generating(session.pack_id)
+            ):
+                return await self._park(session)
             return await self._finish(session, "no_more_questions")
-        # Charges the host, opens the next round (rounds.open_round) and warms
-        # the read-aloud audio, exactly as a solo next question.
+        # Charges the host, opens the next round (rounds.open_round, which
+        # also ends a wait) and warms the read-aloud audio, exactly as a solo
+        # next question.
         await flow._advance_to_question(
             session, question, FlowResult(), include_audio=True
         )
 
+    async def _park(self, session: QuizSession) -> None:
+        """#256 task 256.6b: the game caught up with the pack's generation.
+        No current question (as solo's ``_await_question``), so no answer,
+        pause or read-aloud can reach the previous one; stored once, so a
+        retry that still finds nothing writes nothing."""
+        game = session.room_game
+        if game.awaiting_question:
+            return
+        game.awaiting_question = True
+        session.current_question_id = None
+        session.current_question_text = None
+        session.current_question_translation = None
+        await self.sessions.update_session(session)
+
     async def _finish(self, session: QuizSession, reason: str) -> None:
         session.transition(to=SessionPhase.FINISHED, caller=f"rooms.next:{reason}")
+        # The final screen shows the last question again (game.current).
+        session.room_game.awaiting_question = False
         session.room_game.finished_reason = reason
         await self.sessions.update_session(session)
         self.flow._emit_completed(session, reason)
@@ -220,6 +333,7 @@ class RoomPlay:
                 "reason": reason,
                 "players": len(session.participants),
                 "questions_asked": len(session.asked_question_ids),
+                **({"age_band": session.age_band} if session.age_band else {}),
             },
         )
 
@@ -307,7 +421,7 @@ class RoomPlay:
                     "category": question.category,
                     "question_type": question.type,
                     "difficulty": question.difficulty,
-                    "route": "text",
+                    "route": a.route,
                     "is_regrade": False,
                     "question_index": rnd.number,
                     "multiplayer": True,

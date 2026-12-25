@@ -1,0 +1,48 @@
+{
+ "keep": [
+  "3ada6d41-c5f9-479a-b6d4-136f4037f286",
+  "32a5eff7-cec9-4da1-acec-5f8580d3373d",
+  "80688b72-cb7a-40ba-af33-7cfa977d40d7",
+  "62b93f23-ccab-46c4-b3f3-22f95547756a",
+  "f4a3c8db-8bb4-4608-98e0-1abeb7aa2452",
+  "2684589d-2769-4e6a-80b7-05f6cb26f2b4",
+  "4c4968dd-7c8d-4a33-9d62-e6aee240c671",
+  "50885680-c6df-444f-bd9f-f593886dc348",
+  "f4ca2e27-2bd7-4c91-987c-5c1268f0914f",
+  "573f2fcc-eee8-470e-b9fc-316594a4930e",
+  "147be4fc-775e-4ddc-98bc-5e3acfb081fc",
+  "8835a794-43a6-4234-85d9-1c192c21d680",
+  "9e2c13e3-a32a-444e-af59-9ddf5d04af3e",
+  "02b9b351-4a90-4bf5-8100-62b5f3685040",
+  "3aefef74-dbcc-458f-8abb-896aa9244798",
+  "da15d935-053a-46a0-88bc-b5eb66823ec9"
+ ],
+ "drop": [
+  {
+   "id": "4619c38f-7cc5-420b-8b83-5ef97a3d695a",
+   "why": "dup_live",
+   "note": "Live KATSEYE question already states HYBE co-created the group",
+   "pass": 1
+  },
+  {
+   "id": "0f90c4e4-49a6-4432-be85-5d6a8e72c558",
+   "why": "fact_doubt",
+   "note": "Apocryphal anecdote (source says 'supposedly'), stated as fact; also not a short direct question",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "2684589d-2769-4e6a-80b7-05f6cb26f2b4",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Bank_of_England_%C2%A310_note",
+   "why": "The fact is correct (Caroline Bingley, Chapter XI). The source_url has a malformed host, so use the proper en.wikipedia.org URL."
+  },
+  {
+   "id": "3aefef74-dbcc-458f-8abb-896aa9244798",
+   "field": "explanation",
+   "new": "Frankenstein came out in 1818, when Victor Hugo was still a teenager. Les Misérables followed 44 years later, in 1862.",
+   "why": "Frankenstein (1818) came before Les Misérables (1862), so the answer is right. The explanation says Hugo was 'only 16', but he was born 26 Feb 1802, so on 1 Jan 1818 he was 15. I replaced it with 'a teenager'."
+  }
+ ]
+}

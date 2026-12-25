@@ -18,6 +18,7 @@ enum TaskKey: Hashable, Sendable {
     case voiceSubmission
     case autoStopRecording
     case recordingHardCap // #173: hidden dead-air cap under the visible window
+    case answerLimit // #260: an answer ends this long after its first word
     case silenceDetection
     case autoConfirm
     case thinkingTime
@@ -25,6 +26,7 @@ enum TaskKey: Hashable, Sendable {
     case commandListener
     case volatileSettle
     case voiceFeedbackGlow
+    case commandInputLevel // #263.5: the mic level the command buttons' orbs follow
     case commandSpeechEvents // #122 follow-up: VAD speechStarted feed for the "hearing" state
     case voiceProcessingCue // #208.7: speech paused → "processing" after a short hold, and its ceiling
     case questionReplay
@@ -37,9 +39,11 @@ enum TaskKey: Hashable, Sendable {
     case emptyAnswerRetry // #185 track B: "didn't catch that" prompt + the automatic re-record
     case confirmationCountdown // #185 5.2: the sheet's countdown waits for a live command listener
     case confirmationSpeechHold // #185 5.1: bound on how long speech may hold the countdown
+    case confirmationListenerGrace // #260: the auto-confirm never waits longer than this for a live listener
     case inputLevel // #185 track F: the mic level the listen bar breathes with
     case quizEndPrompt // #188 G1/G3: the error / set-end line, then that screen's command window
     case quickSkipNote // #224.8: the "Skipped, correct: X" note leaves by itself
+    case quickDeadline // #253.1: a quick game's time ran out; the draft or the timeout goes out
     case explanationReadOut // #188 G4: "hear it" on the result reads the explanation
     case roundEndPaywall // #240.9: the paywall after a round the monthly limit ended
     case voiceLimitPrompt // 2026-11-21: the once-a-month "voice answers used up" line

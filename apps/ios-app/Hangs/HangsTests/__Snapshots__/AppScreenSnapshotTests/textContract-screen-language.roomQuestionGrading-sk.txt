@@ -1,12 +1,9 @@
 # texts
-Hra spolu
 1/2
 M
 Michal
 P
 Peťo
-30 s
-po prečítaní
 SCIENCE & NATURE
 Which planet has the most known moons?
 Odpoveď je zamknutá
@@ -16,13 +13,13 @@ Odpovedali: Michal, Peťo
 Kontrolujeme odpovede…
 # identifiers
 room.close
+question.mute
 question.progress
 question.counter
 room.question.players
-room.question.timer
 question.category
-room.guestReadAloud
 question.text
+room.question.bar
 room.answer.locked
 room.answer.answeredBy
 room.question.grading

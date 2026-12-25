@@ -28,6 +28,19 @@ class DailyBestHit(BaseModel):
     text: str = Field(description="Crowd line for it, e.g. 'Vedeli to len 2 z 9.'")
 
 
+class DailyQuestionReview(BaseModel):
+    """One question of a finished challenge, to re-read later (#251)."""
+
+    question_id: str
+    question: str = Field(description="As the player saw it, in the play language")
+    answer: str = Field(description="The correct answer")
+    explanation: Optional[str] = None
+    source_url: Optional[str] = None
+    knew: Optional[bool] = Field(
+        default=None, description="Knew it, missed it, or null if never answered"
+    )
+
+
 class DailySummary(BaseModel):
     """A finished challenge, computed live on every request."""
 
@@ -47,6 +60,11 @@ class DailySummary(BaseModel):
     )
     best_hit: Optional[DailyBestHit] = Field(
         default=None, description="The rarest question the player knew, shown last"
+    )
+    questions: Optional[List[DailyQuestionReview]] = Field(
+        default=None,
+        description="#251 the day's questions in play order with answers and "
+        "explanations; only ever sent once the player has finished",
     )
 
 

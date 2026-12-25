@@ -23,7 +23,8 @@ import Foundation
         case extendSession, rateQuestion, flagQuestion, transcribeDictation, getUsage
         case syncEntitlements, postAnalyticsEvents, fetchDailyChallenge, startDailyChallenge
         case createSharedQuiz, startSharedQuiz, sharedQuizResults
-        case fetchDailyCrew, removeDailyCrewMember, extraCategories
+        case fetchDailyCrew, removeDailyCrewMember, extraCategories, reportQuestion
+        case acceptAnswer
     }
 
     /// What a bad network does to a call, shaped as the real `NetworkService`
@@ -141,7 +142,7 @@ import Foundation
     /// #235.2: the game-together service's calls (`MockRoomService.conditions`).
     enum MockRoomCall: String, CaseIterable, Sendable {
         case createRoom, nearbyRooms, joinRoom, removePlayer, roomState, openQuestion
-        case updateSettings, answer, reportAway, setPaused, nextQuestion
+        case updateSettings, answer, answerByVoice, reportAway, setPaused, nextQuestion
     }
 
     /// #235.2: the same gates and conditions for the other mock services, so

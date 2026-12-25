@@ -208,7 +208,6 @@ async def test_server_sets_round_size_difficulty_images_and_topic(monkeypatch):
         ({"categories": [TOPIC, "family-your-body"]}, "family_topic_invalid"),
         ({"categories": ["science"]}, "family_topic_invalid"),
         ({}, "family_topic_invalid"),
-        ({"categories": [TOPIC], "mode": "multiplayer"}, "family_mode_conflict"),
         ({"categories": [TOPIC], "pack_id": "p"}, "family_mode_conflict"),
     ],
 )
@@ -262,3 +261,22 @@ async def test_an_empty_pool_is_a_coded_409_and_the_session_stays_startable(
     assert exc.value.detail["code"] == "family_topic_empty"
     retriever.get_next_question.assert_not_awaited()
     assert (await manager.get_session(created.session_id)).phase == SessionPhase.IDLE
+
+
+def test_ukrainian_families_see_every_topic_that_has_questions():
+    """Founder 2026-12-22: more topics in every language. A topic with questions
+    but no Ukrainian name would be lost silently, and a topic without a whole
+    round of questions must stay hidden."""
+    from app.family.topics import BAND_TOPICS, catalog_bands
+
+    counts = {(band, key): 10 for band, keys in BAND_TOPICS.items() for key in keys}
+    shown = {
+        (b["band"], t["key"]) for b in catalog_bands("uk", counts) for t in b["topics"]
+    }
+    assert shown == set(counts)
+
+    counts[("kids_10_12", "family-space")] = 9
+    shown = {
+        (b["band"], t["key"]) for b in catalog_bands("uk", counts) for t in b["topics"]
+    }
+    assert ("kids_10_12", "family-space") not in shown

@@ -16,6 +16,8 @@ struct RoomLobbyHostView: View {
     @State private var showingContent = false
     /// #232 (5A): the host's packs for "What we play"; nil hides the row.
     var packs: MyPacksViewModel?
+    /// #256.6a: lets the picker order a custom pack; nil hides that row.
+    var createPack: MyPacksCreatePack?
 
     var body: some View {
         VStack(spacing: Theme.Hangs.Spacing.md) {
@@ -30,7 +32,7 @@ struct RoomLobbyHostView: View {
                             .foregroundStyle(Theme.Hangs.Colors.sectionLabel)
                     }
                     playerList
-                    if let packs, viewModel.packsEnabled() {
+                    if let packs {
                         contentRow(packs)
                     }
                     rulesRow
@@ -185,14 +187,15 @@ struct RoomLobbyHostView: View {
             .accessibilityIdentifier("room.lobby.content")
         }
         .sheet(isPresented: $showingContent) {
-            RoomContentSheet(viewModel: viewModel, packs: packs)
+            RoomContentSheet(viewModel: viewModel, packs: packs, createPack: createPack)
         }
     }
 
     @ViewBuilder private var contentSummary: some View {
         switch viewModel.content {
-        case .home: Text("Categories from Home")
+        case .categories: Text(verbatim: viewModel.categorySummary)
         case let .pack(_, title): Text(verbatim: title)
+        case let .kids(band, topic): Text(verbatim: RoomViewModel.kidsLine(topic: topic.name, band: band))
         }
     }
 
@@ -229,14 +232,17 @@ struct RoomLobbyHostView: View {
 
     /// "10 questions · Medium · Answers at the end · 30 s": what everyone
     /// plays (the difficulty reads as on Home) and the room's rules.
+    /// #257.9: a kids game has its own round size, no difficulty and no ranking.
     private var rulesSummary: Text {
         let settings = viewModel.settings
-        let rules = [
-            viewModel.solo.difficultyDisplayName(),
-            settings.revealMode.displayName,
-            MultiplayerSettings.secondsDisplay(settings.thinkingSeconds),
-        ]
-        return Text("\(viewModel.solo.numberOfQuestions) questions")
+        var rules = [settings.revealMode.displayName, MultiplayerSettings.secondsDisplay(settings.thinkingSeconds)]
+        let questions = viewModel.content.kids?.topic.roundSize ?? viewModel.solo.numberOfQuestions
+        if viewModel.content.kids == nil {
+            rules.insert(viewModel.solo.difficultyDisplayName(), at: 0)
+        } else {
+            rules.append(RoomViewModel.noRankingText)
+        }
+        return Text("\(questions) questions")
             + Text(verbatim: rules.map { " · \($0)" }.joined())
     }
 

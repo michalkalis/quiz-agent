@@ -84,6 +84,10 @@ struct CabinAnswer {
     var noiseDb: Float = -42
     /// How far the noise rises after the answer (0 = steady road).
     var swellDb: Float = 0
+    /// #260: when the rise starts (`nil` = when the answer ends) and how long
+    /// it takes.
+    var swellFromSecs: Double?
+    var swellRampSecs = 0.5
 
     var speechEndSecs: Double {
         leadInSecs + Double(speech.count) / SileroVAD.sampleRate
@@ -93,8 +97,8 @@ struct CabinAnswer {
         let rate = SileroVAD.sampleRate
         let total = Int(totalSecs * rate)
         let start = Int(leadInSecs * rate)
-        let swellFrom = start + speech.count
-        let rampFrames = Int(0.5 * rate)
+        let swellFrom = swellFromSecs.map { Int($0 * rate) } ?? start + speech.count
+        let rampFrames = Int(swellRampSecs * rate)
         var noise = RoadNoise()
         var out = noise.samples(count: total) { index in
             guard index > swellFrom else { return noiseDb }
@@ -127,7 +131,12 @@ enum DetectorReplay {
     /// `scoreUntilSecs` keeps the model switched on for the window but stops
     /// it scoring from that audio time on — a model that broke (0 = before
     /// its first window).
-    static func run(_ samples: [Float], neural vad: SileroVAD?, scoreUntilSecs: Double = .infinity) async -> ReplayOutcome {
+    static func run(
+        _ samples: [Float],
+        neural vad: SileroVAD?,
+        scoreUntilSecs: Double = .infinity,
+        energyTuning: EnergyVAD.Tuning? = nil
+    ) async -> ReplayOutcome {
         let clock = TestClock()
         let service = SilenceDetectionService(clock: AnyClock(clock))
         if let vad {
@@ -144,6 +153,8 @@ enum DetectorReplay {
             }
         }
         service.beginAnswerDetection(minSpeechDuration: VADTuning.minSpeechDurationSecs)
+        // beginAnswerDetection resets the detector; swap in the override after it (#262).
+        if let energyTuning { service.energyVAD = EnergyVAD(tuning: energyTuning) }
 
         var meter = InputLevelMeter(sampleRate: SileroVAD.sampleRate)
         var outcome = ReplayOutcome(report: .empty)

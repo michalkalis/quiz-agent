@@ -3,8 +3,10 @@
 //  Hangs
 //
 //  #212: everyone's question screen: tap A–D or type, then the answer locks.
-//  #224.4: faces and time on top, a calm drifting question card, no audio
-//  controls for guests.
+//  #224.4: faces and time on top, a calm drifting question card.
+//  #249.4: the speaker and the host's pause are in the top bar, as in solo.
+//  #249.5: solo's bar under the question carries the answer time, and a
+//  typed-answer question gets solo's Answer (voice) and Type.
 //
 
 import SwiftUI
@@ -19,24 +21,22 @@ struct RoomQuestionView: View {
             VStack(spacing: Theme.Hangs.Spacing.sm) {
                 if let round = viewModel.round {
                     HangsQuizProgressHeader(current: round.number, total: viewModel.state?.maxQuestions ?? round.number)
-                    RoomPlayersStrip(
-                        players: viewModel.players,
-                        answered: Set(round.answered),
-                        secondsLeft: viewModel.secondsLeft(),
-                        fullSeconds: viewModel.state?.thinkingSeconds
-                    )
-                    if let progress = viewModel.readingProgress() {
-                        readingBar(progress)
+                    RoomPlayersStrip(players: viewModel.players, answered: Set(round.answered))
+                    if viewModel.isPaused {
+                        pausedLine
                     }
                     if let question = viewModel.question {
                         RoomQuestionCard(
                             question: question,
                             isHost: viewModel.isHost,
-                            canReplay: viewModel.settings.readsAloud && !viewModel.isReadingAloud,
-                            hostIsReading: round.phase == .reading && !viewModel.guestReadsAloud,
-                            guestReadsAloud: viewModel.guestReadsAloud,
-                            toggleGuestReadAloud: { Task { await viewModel.setGuestReadsAloud(!viewModel.guestReadsAloud) } },
+                            canReplay: viewModel.settings.readsAloud && !viewModel.isReadingAloud && !viewModel.isPaused,
+                            hostIsReading: round.phase == .reading && !round.isPaused && !viewModel.guestReadsAloud,
                             replay: viewModel.readAgain
+                        )
+                        RoomListenBar(
+                            phase: viewModel.listenPhase,
+                            secondsLeft: viewModel.secondsLeft(),
+                            showsMicOff: viewModel.micDenied && !question.isMultipleChoice
                         )
                         answerArea(question, round: round)
                     }
@@ -67,39 +67,13 @@ struct RoomQuestionView: View {
             )
             .disabled(!viewModel.canAnswer)
         } else {
-            typedAnswerField
+            RoomOpenAnswerControls(
+                viewModel: viewModel,
+                canAnswer: viewModel.canAnswer,
+                canSpeak: viewModel.canSpeak,
+                typing: $typing
+            )
         }
-    }
-
-    private var typedAnswerField: some View {
-        HStack(spacing: Theme.Hangs.Spacing.xs) {
-            TextField("Type your answer", text: $viewModel.typedAnswer)
-                .font(.hangsBodyLG)
-                .submitLabel(.send)
-                .focused($typing)
-                .onSubmit { Task { await viewModel.submitTypedAnswer() } }
-                .limitLength($viewModel.typedAnswer, to: RoomViewModel.maxAnswerLength)
-                .padding(Theme.Hangs.Spacing.md)
-                .background(
-                    RoundedRectangle(cornerRadius: Theme.Hangs.Radius.cardInner, style: .continuous)
-                        .fill(Theme.Hangs.Colors.bgCard)
-                )
-                .accessibilityIdentifier("room.answer.field")
-            Button {
-                Task { await viewModel.submitTypedAnswer() }
-            } label: {
-                Image(systemName: "arrow.up")
-                    .font(.hangsBody(Metrics.sendIcon, weight: .bold))
-                    .foregroundStyle(Theme.Hangs.Colors.textOnAction)
-                    .frame(width: Metrics.sendSide, height: Metrics.sendSide)
-                    .background(Circle().fill(Theme.Hangs.Colors.action))
-            }
-            .buttonStyle(.plain)
-            .disabled(viewModel.typedAnswer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            .accessibilityLabel(Text("Send answer"))
-            .accessibilityIdentifier("room.answer.send")
-        }
-        .disabled(!viewModel.canAnswer)
     }
 
     private func lockedCard(_ answer: String) -> some View {
@@ -128,15 +102,23 @@ struct RoomQuestionView: View {
         .accessibilityIdentifier("room.answer.locked")
     }
 
-    /// #240.9: the answer time starts after reading; the bar shows it moving.
-    /// The header already says "after reading" next to the seconds, so the bar
-    /// carries no caption of its own (one more line clipped the question at
-    /// large text).
-    private func readingBar(_ progress: Double) -> some View {
-        HangsProgressBar(progress: progress)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("Answer time starts after reading"))
-            .accessibilityIdentifier("room.question.readingProgress")
+    /// #249.4: the host paused the question; its time stands still for
+    /// everyone (the seconds in the bar under the question stop), answers still count.
+    private var pausedLine: some View {
+        Group {
+            if viewModel.isHost {
+                Label("Paused for everyone", systemImage: "pause.circle.fill")
+            } else {
+                Label("Paused by the host \(viewModel.host?.displayName ?? "")", systemImage: "pause.circle.fill")
+            }
+        }
+        .font(.hangsLabel)
+        .foregroundStyle(Theme.Hangs.Colors.ink)
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("room.question.paused")
     }
 
     @ViewBuilder
@@ -157,6 +139,8 @@ struct RoomQuestionView: View {
                 .font(.hangsLabel)
                 .foregroundStyle(Theme.Hangs.Colors.muted)
                 .accessibilityIdentifier("room.question.timeUp")
+        } else if round.yourAnswer == nil, let note = viewModel.voiceNote {
+            voiceNoteLine(note)
         } else if round.yourAnswer == nil {
             Text("The others see your answer after the question.")
                 .font(.hangsCaption)
@@ -164,8 +148,17 @@ struct RoomQuestionView: View {
         }
     }
 
-    private enum Metrics {
-        static let sendSide: CGFloat = 52
-        static let sendIcon: CGFloat = 18
+    /// #249.5: why the last spoken answer did not count; the question is still open.
+    private func voiceNoteLine(_ note: RoomViewModel.VoiceNote) -> some View {
+        Group {
+            switch note {
+            case .didNotCatch: Text("Didn't catch that")
+            case .notSent: Text("Your answer didn't go through. Try again or type it.")
+            case .typeInstead: Text("Voice answers aren't available right now. Type your answer.")
+            }
+        }
+        .font(.hangsLabel)
+        .foregroundStyle(Theme.Hangs.Colors.warning)
+        .accessibilityIdentifier("room.answer.voiceNote")
     }
 }

@@ -54,6 +54,16 @@ private let sheetIntents: [SpokenIntent] = [
     SpokenIntent(name: "Next button (no answer)", screen: .noAnswer, expected: .next, sk: "ďalej", cs: "dál", en: "next", uk: "далі"),
     SpokenIntent(name: "again (no answer)", screen: .noAnswer, expected: .again, sk: "znova", cs: "znovu", en: "again", uk: "ще раз"),
     SpokenIntent(name: "no (no answer)", screen: .noAnswer, expected: .again, sk: "nie", cs: "ne", en: "no", uk: "ні"),
+    // #251 (founder 2026-11-30): players do not remember the exact command
+    // word, so the close forms of every command work too.
+    SpokenIntent(name: "answer, infinitive", screen: .question, expected: .answer, sk: "odpovedať", cs: "odpovědět", en: "answer", uk: "відповісти"),
+    SpokenIntent(name: "answer, noun", screen: .question, expected: .answer, sk: "Odpoveď.", cs: "Odpověď.", en: "respond", uk: "відповідь"),
+    SpokenIntent(name: "skip, infinitive", screen: .question, expected: .next, sk: "preskočiť", cs: "přeskočit", en: "pass", uk: "пропустити"),
+    SpokenIntent(name: "next, other form", screen: .question, expected: .next, sk: "ďalšie", cs: "následující", en: "skip", uk: "наступна"),
+    SpokenIntent(name: "repeat, infinitive", screen: .question, expected: .repeatQuestion, sk: "zopakovať", cs: "zopakovat", en: "repeat", uk: "повторити"),
+    SpokenIntent(name: "repeat, polite", screen: .noAnswer, expected: .repeatQuestion, sk: "zopakujte", cs: "zopakujte", en: "repeat", uk: "повторіть"),
+    SpokenIntent(name: "again, from the start", screen: .confirmation, expected: .again, sk: "odznova", cs: "nanovo", en: "redo", uk: "заново"),
+    SpokenIntent(name: "home, the end", screen: .setEnd, expected: .home, sk: "koniec", cs: "konec", en: "exit", uk: "кінець"),
 ]
 
 private func intent(_ name: String) -> SpokenIntent {
@@ -195,11 +205,11 @@ struct VoiceCommandLexiconParityTests {
         }
     }
 
-    /// WHY (#189 founder 2026-09-29): the hint must still say a new answer may
-    /// simply be spoken (5.1) and never resurrect the removed voice cancel; the
-    /// no-answer sheet must name ITS buttons. Which words the confirmation hint
+    /// WHY (#189 founder 2026-09-29): the hint quotes "again" and never
+    /// resurrects the removed voice cancel (#243.5: it no longer offers a new
+    /// answer either); the no-answer sheet must name ITS buttons. Which words the confirmation hint
     /// quotes is covered by `confirmationHintQuotesButtonWords` below.
-    @Test("hints: the answer sheet invites a new answer, the no-answer sheet names again/next", arguments: CommandLanguage.allCases)
+    @Test("hints: the answer sheet names again, the no-answer sheet names again/next", arguments: CommandLanguage.allCases)
     func hints(_ language: CommandLanguage) {
         let sheet = VoiceCommandLexicon.hint(on: .confirmation, language: language)
         #expect(sheet.contains(VoiceCommandLexicon.spokenWord(.again, language: language)))

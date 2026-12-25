@@ -377,6 +377,34 @@ def gen_house_style_v2() -> bool:
     return _truthy(os.getenv("GEN_HOUSE_STYLE_V2"))
 
 
+def gen_plain_stem() -> bool:
+    """#261: plain, direct questions. Appends the plain-stem rule (about four
+    in five questions one direct sentence, aim ≤ 15 words, cap 18; about one
+    in five a short context + the question, two sentences, cap 22; the
+    interesting fact goes to ``explanation``) to every adult generation
+    prompt except the open puzzle slice, and drops stems that break it
+    (``craft_guards.plain_stem_reason``) or push the context form past its
+    batch share. ON by default for all new questions (founder 2026-12-13);
+    ``GEN_PLAIN_STEM=0`` is the off-switch, byte-identical to before #261.
+    """
+    return _default_on(os.getenv("GEN_PLAIN_STEM"))
+
+
+def gen_checked_claims() -> bool:
+    """#238: fewer wrong explanations. Appends the checked-claims rule to
+    every generation prompt (kids and open puzzle included): the explanation
+    and any context sentence carry only facts the writer is as sure of as of
+    the answer, no side details, no unsupported superlatives, no changing
+    figures, nothing added when writing in another language. Why: the
+    2026-12 subscription fact-check pulled 746 of 4,207 approved questions,
+    550 of them for a claim in the explanation while the answer was right.
+    ON by default for all new questions (founder 2026-12-20, after the
+    comparison run: 13 of 99 pulled without the rule, 6 of 99 with it);
+    ``GEN_CHECKED_CLAIMS=0`` is the off-switch, byte-identical to before.
+    """
+    return _default_on(os.getenv("GEN_CHECKED_CLAIMS"))
+
+
 def best_of_n() -> bool:
     """#166: best-of-N over-generation + critique + pairwise duels, now OFF
     by default (duels already ruled out in D21 #164; critique added no signal
@@ -455,6 +483,14 @@ def dedup_grayzone_judge() -> bool:
     review had let through, with no wrong drop. ``DEDUP_GRAYZONE_JUDGE=0``
     turns it off."""
     return _default_on(os.getenv("DEDUP_GRAYZONE_JUDGE"))
+
+
+def dedup_cross_language() -> bool:
+    """#229 fix 2: a native sk/cs corpus candidate is also compared with the
+    English corpus (same normalized answer + nearest English neighbours) and
+    the same-fact judge decides. Only active while the gray-zone judge is on.
+    Default ON (founder 2026-12-04); ``DEDUP_CROSS_LANGUAGE=0`` turns it off."""
+    return _default_on(os.getenv("DEDUP_CROSS_LANGUAGE"))
 
 
 def grayzone_judge_max_calls() -> int | None:
@@ -538,6 +574,19 @@ def pack_same_fact_judge() -> bool:
     kids pack). Read only by the customer worker and ``--customer-order``;
     ``PACK_SAME_FACT_JUDGE=0`` turns it off."""
     return _default_on(os.getenv("PACK_SAME_FACT_JUDGE"))
+
+
+def explanation_repair() -> bool:
+    """#238: when the whole-question fact-check of a new corpus question
+    fails only on claims in the explanation, the importer has the disputed
+    claims removed and runs the language gate and the fact-check again on the
+    new text; the question is approved only if they pass, otherwise it is
+    held with its original text as before (``corpus/explanation_repair.py``).
+    A fail in the question or the answer is never repaired. Founder
+    2026-12-20: on. ``EXPLANATION_REPAIR=0`` is the off-switch and is
+    behaviour-identical to before the step existed.
+    """
+    return _default_on(os.getenv("EXPLANATION_REPAIR"))
 
 
 def pack_language_fix() -> bool:

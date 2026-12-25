@@ -13,7 +13,9 @@ final nonisolated class RSMCQTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        continueAfterFailure = false
+        // true, not false: stopping at the first failure inside an `async` test
+        // crashes the test runner, and a crashed test is never repeated (#264).
+        continueAfterFailure = true
     }
 
     // MARK: RS-09 — MCQ voice answer goes through confirmation
@@ -42,10 +44,11 @@ final nonisolated class RSMCQTests: XCTestCase {
 
         // The fixture's 1 s answer timer auto-starts recording; no Record tap here.
         question.waitForState("recording", timeout: 10)
-        let caption = question.answerListenBarLabel ?? ""
+        // #257.2: the hint bar ("say 1-4 or the answer") is gone; the pink
+        // Listening button is the sign that the mic is open.
         XCTAssertTrue(
-            caption.lowercased().contains("or the answer"),
-            "\(tag): listen bar reads '\(caption)' — must say the option TEXT is accepted (#171 I3)"
+            question.stopButton.waitForExistence(timeout: 5),
+            "\(tag): the Listening button (question.stop) is missing while the mic is open"
         )
 
         try await client.sendSpokenAnswer(transcript)
@@ -61,7 +64,7 @@ final nonisolated class RSMCQTests: XCTestCase {
         XCTAssertEqual(question.stateValue, "processing", "\(tag): nothing may be graded before Confirm")
         XCTAssertTrue(question.option("b").exists, "\(tag): options disappeared while the sheet is up")
 
-        confirmation.confirmButton.tap()
+        confirmation.confirmButton.waitAndTap()
         ResultPage(app: app).waitForResult(timeout: 10)
         RSFlow.assertAlive(app, tag)
     }
@@ -75,10 +78,16 @@ final nonisolated class RSMCQTests: XCTestCase {
     @MainActor
     func testRS10MCQTapAnswerSubmitsDirectly() async throws {
         let app = RSFlow.launch(["--ui-test-mcq"])
+        // A new player starts on Timed (#257); a countdown that runs out on a
+        // slow runner before the tap would skip past the result this scenario
+        // waits for. The tap path is the same untimed or timed, so pin untimed.
+        let home = HomePage(app: app)
+        home.assertVisible()
+        home.setTile("timed", on: false, scenario: "RS-10")
         let question = RSFlow.startMCQQuiz(app)
 
-        XCTAssertTrue(question.option("b").waitForExistence(timeout: 3), "RS-10: mcq.option.b missing")
-        question.option("b").tap()
+        XCTAssertTrue(question.option("b").waitForExistence(timeout: 10), "RS-10: mcq.option.b missing")
+        question.option("b").waitAndTap()
 
         let result = ResultPage(app: app)
         result.waitForResult(timeout: 8)

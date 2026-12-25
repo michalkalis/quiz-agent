@@ -5,8 +5,8 @@
 //  TF build 90 (founder): the question screen was "full of nonsense". The
 //  strip between the card and the buttons now appears only when it tells the
 //  player something they need (think countdown, open mic, answer in flight);
-//  it no longer says "Reading the question" over an audible read, never offers
-//  the voice command words (heard unreliably), and the retry and spelling
+//  it no longer says "Reading the question" over an audible read when nothing
+//  listens (#243.6: a live command window shows it, with the words), and the retry and spelling
 //  hints live in the open mic's bar instead of as free lines. Typing an
 //  answer is one calm state above the keyboard, and the "End Quiz?" alert
 //  holds the question like Settings does.
@@ -42,34 +42,9 @@ struct QuestionScreenDeclutterTests {
 
     // MARK: - Which states the strip shows
 
-    /// WHY: the founder's rule, as a table. Reading is audible and the idle
-    /// command bar advertised words that are heard unreliably, so both are
-    /// gone; the countdown, the open mic and the wait for a verdict stay.
-    @Test("the strip keeps the countdown, the mic and the wait, and drops reading and the idle command bar")
-    func stripStates() {
-        let strip = { (phase: QuestionListenPhase) in QuestionListenPhase.strip(phase, hasCommandsAccessory: false) }
-        #expect(strip(.readingQuestion) == nil)
-        #expect(strip(.thinking(remaining: 0, total: 0)) == nil)
-        #expect(strip(.thinking(remaining: 6, total: 10)) == .thinking(remaining: 6, total: 10))
-        #expect(strip(.listening(.open)) == .listening(.open))
-        #expect(strip(.evaluating) == .evaluating)
-        #expect(strip(.skipping) == .skipping)
-        #expect(QuestionListenPhase.strip(nil, hasCommandsAccessory: true) == nil)
-    }
-
-    /// WHY: "Turn on" exists nowhere else after onboarding, and "Settings" is
-    /// how a refused microphone gets fixed. Hiding the reading and idle bars
-    /// must not take that control with them.
-    @Test("the commands permission control survives as the plain bar")
-    func commandsControlSurvives() {
-        #expect(QuestionListenPhase.strip(.readingQuestion, hasCommandsAccessory: true) == .thinking(remaining: 0, total: 0))
-        #expect(QuestionListenPhase.strip(.thinking(remaining: 0, total: 0), hasCommandsAccessory: true)
-            == .thinking(remaining: 0, total: 0))
-    }
-
-    @Test("while the question is read, no strip says so, on both question types",
+    @Test("while the question is read, no line says so, on both question types",
           arguments: [Question.preview, Question.previewMCQ])
-    func noReadingStrip(question: Question) async throws {
+    func noReadingLine(question: Question) async throws {
         let (vm, _, _) = makeVM()
         vm.currentQuestion = question
         vm.isPlayingQuestionTTS = true
@@ -79,28 +54,36 @@ struct QuestionScreenDeclutterTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: (any Error).self) { try tree.find(text: "Reading the question") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
         }
     }
 
-    /// WHY: a chip is a promise that the word will be heard, and the founder
-    /// found that promise broken. Even with the listener armed and the hints
-    /// switched on, the think countdown names no command.
-    @Test("the think countdown shows no command words, even with the listener armed")
-    func noCommandChips() async throws {
+    /// WHY (#243.6, founder 2026-11-24, C4): after build 90 hid the strip the
+    /// founder asked where it went: the app listened with nothing on screen
+    /// saying so. Since #257.2 the voice buttons carry it: whenever a command
+    /// window is live a button is lit, on the countdown and without one.
+    @Test("a live command window lights a voice button, with or without a countdown",
+          arguments: [10, 0])
+    func liveCommandWindowLightsAButton(thinkingTime: Int) async throws {
         let clock = TestClock()
         let (vm, _, _) = makeVM(clock: clock)
+        vm.settings.thinkingTime = thinkingTime
         await vm.audioDeviceState.startSilenceDetectionListening()
         #expect(vm.commandListenerHint != nil, "precondition: a command window is armed")
         #expect(vm.showsVoiceHints, "precondition: the hints setting is on")
         vm.startRecordingOrTimer()
-        await pumpUntil({ vm.thinkingTimeCountdown == 10 }, "the think window never started")
+        if thinkingTime > 0 {
+            await pumpUntil({ vm.thinkingTimeCountdown == 10 }, "the think window never started")
+            // #243.3: „Think.“ is app speech, so it closes the window while it
+            // plays; thinking listens again right after the line.
+            await pumpUntil({ vm.commandListenerHint != nil }, "thinking never listened again after the think line")
+        }
 
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar.commands") }
+            // #257.2: no bar; the buttons are lit instead, with or without a countdown.
+            let states = try tree.findAll(LivingVoiceButton.self).map { try $0.actualView().state }
+            #expect(states.contains(.listening), "a live command window must light a button: \(states)")
         }
         vm.quizTimersController.cancelThinkingTime()
     }
@@ -111,8 +94,8 @@ struct QuestionScreenDeclutterTests {
     /// bar said "Reading the question" while the app was silent and nothing
     /// listened. A paused read now leaves the plain screen: the toolbar's play
     /// control says it is paused, nothing claims otherwise.
-    @Test("a pause during the read leaves no strip claiming a read")
-    func pausedReadShowsNoStrip() async throws {
+    @Test("a pause during the read leaves no line claiming a read")
+    func pausedReadShowsNoReadingLine() async throws {
         let (vm, audio, _) = makeVM()
         let question = try #require(vm.currentQuestion)
         audio.onPlaybackStarted = { [weak vm] in vm?.togglePause() }
@@ -120,12 +103,10 @@ struct QuestionScreenDeclutterTests {
         await pumpUntil({ vm.isPaused }, "the read never started")
         audio.onPlaybackStarted = nil
 
-        #expect(vm.questionStripPhase(vm.listenPhase(for: question)) == nil)
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: (any Error).self) { try tree.find(text: "Reading the question") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
         }
         vm.togglePause()
         await readOut.value
@@ -153,8 +134,12 @@ struct QuestionScreenDeclutterTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            let bar = try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            #expect(throws: Never.self) { try bar.find(text: "Or spell it: P, A, R, I, S") }
+            // #257 (2026-12-11): the tip lives inside the recording bar, not as a note line.
+            let label = try tree.find(viewWithAccessibilityIdentifier: "question.stop.label")
+            #expect(try label.text().string() == "Or spell it: P, A, R, I, S")
+            #expect(throws: (any Error).self, "no separate note line while recording") {
+                try tree.find(viewWithAccessibilityIdentifier: "question.voiceNote")
+            }
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "answer.spellingHint") }
             #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "question.retryHint") }
         }

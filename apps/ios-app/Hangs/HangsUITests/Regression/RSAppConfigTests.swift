@@ -46,7 +46,7 @@ final nonisolated class RSAppConfigTests: XCTestCase {
 
         let notice = app.descendants(matching: .any)["home.notice.text"]
         XCTAssertTrue(notice.waitForExistence(timeout: 10), "RS-23: Home notice missing")
-        app.buttons["home.notice.dismiss"].tap()
+        app.buttons["home.notice.dismiss"].waitAndTap()
         XCTAssertTrue(notice.waitForNonExistence(timeout: 5), "RS-23: notice still shown after dismiss")
 
         let homeCreatePack = HomePage(app: app).revealCreatePack()
@@ -88,7 +88,7 @@ final nonisolated class RSAppConfigTests: XCTestCase {
         XCTAssertTrue(dismiss.waitForExistence(timeout: 10), "RS-27: update card missing")
         XCTAssertTrue(app.buttons["home.update.open"].exists, "RS-27: update button missing")
         XCTAssertTrue(app.buttons["home.startQuiz"].exists, "RS-27: Home not playable next to the update card")
-        dismiss.tap()
+        dismiss.waitAndTap()
         XCTAssertTrue(dismiss.waitForNonExistence(timeout: 5), "RS-27: card still shown after dismiss")
         RSFlow.assertAlive(app, "RS-27")
     }

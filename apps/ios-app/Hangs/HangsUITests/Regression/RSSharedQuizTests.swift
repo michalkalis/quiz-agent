@@ -15,7 +15,9 @@ final nonisolated class RSSharedQuizTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        continueAfterFailure = false
+        // true, not false: stopping at the first failure inside an `async` test
+        // crashes the test runner, and a crashed test is never repeated (#264).
+        continueAfterFailure = true
     }
 
     // MARK: RS-33a — a friend's link starts the quiz from Home
@@ -65,7 +67,7 @@ final nonisolated class RSSharedQuizTests: XCTestCase {
         let shared = SharedQuizPage(app: app)
         shared.waitForRanking(scenario: scenario)
         XCTAssertFalse(QuestionPage(app: app).questionText.exists, "\(scenario): the link started a quiz")
-        shared.doneButton.tap()
+        shared.doneButton.waitAndTap()
         XCTAssertTrue(home.startQuizButton.waitForExistence(timeout: 5), "\(scenario): not back on Home")
         RSFlow.assertAlive(app, scenario)
     }
@@ -94,11 +96,11 @@ final nonisolated class RSSharedQuizTests: XCTestCase {
         XCTAssertTrue(question.questionText.exists, "RS-43: the running question is gone")
         XCTAssertFalse(SharedQuizPage(app: app).ranking.exists, "RS-43: a comparison covered the running quiz")
 
-        question.closeButton.tap()
+        question.closeButton.waitAndTap()
         // a11y-id: system alert — UIAlertController drops identifiers; English is pinned by RSFlow.baseLaunchArguments
         let endQuiz = app.alerts.firstMatch.buttons["End Quiz"]
-        XCTAssertTrue(endQuiz.waitForExistence(timeout: 3), "RS-43: the end-quiz confirmation did not appear")
-        endQuiz.tap()
+        XCTAssertTrue(endQuiz.waitForExistence(timeout: 10), "RS-43: the end-quiz confirmation did not appear")
+        endQuiz.waitAndTap()
 
         // Back on Home the waiting link starts the friend's quiz by itself.
         let home = HomePage(app: app)

@@ -28,15 +28,26 @@
         }
 
         var nearby: [NearbyRoom] = []
+        /// Every nearby search that reached the service.
+        private(set) var nearbyCalls = 0
+        /// #249.4: what the join reply says about the host's network (nil = unknown).
+        var sameNetwork: Bool?
         var createError: Error?
         var joinError: Error?
         /// When set, every poll fails with it (connection loss, a removed player's 404).
         var stateError: Error?
         var revealMode: RoomState.RevealMode = .question
         var thinkingSeconds = 30
+        /// What every poll reports as answer time left. The app counts it down
+        /// on the wall clock, but this mock never closes a round when it runs
+        /// out (the real server does, on the next request): a scenario that
+        /// spends long on the question must ask for a longer window.
+        var answerWindowMs = 20000
         var readsAloud = true
         /// #224: more guests already in the lobby (a full room fits one screen).
         var extraGuests: [String] = []
+        /// The first guest's name (store screenshots show names of the app language).
+        var otherName = "Jana"
         /// #232 (5A): nobody joins the new room (the host can still pick its content).
         var hostAlone = false
         /// When set, `updateSettings` fails with it (the host's change is undone).
@@ -45,6 +56,10 @@
         private(set) var settingsCalls: [SettingsCall] = []
         private(set) var awayReports: [String] = []
         private(set) var answers: [String] = []
+        /// #249.5: every recording uploaded, in order (its byte count).
+        private(set) var voiceUploads: [Int] = []
+        /// #249.5: what the server hears in a recording; nil = nothing (no_speech).
+        var voiceTranscript: String? = "Canberra"
         private(set) var removed: [String] = []
         private(set) var openCalls = 0
         private(set) var pauseCalls: [Bool] = []
@@ -56,6 +71,9 @@
         private(set) var moves: [String?] = []
         /// #240.9: the other player answers only on `othersAnswer()`.
         var othersAnswerLater = false
+        /// #257.9: the room plays a kids topic: the state carries it, and the
+        /// final lists players in join order with no ranks or awards.
+        var kidsGame: (ageBand: String, topic: RoomState.Topic)?
         /// #240.9: once everyone answered the question stays in grading until `finishGrading()`.
         var holdGrading = false
         /// #240.9: question numbers the judge could not grade (cancelled for everyone).
@@ -65,6 +83,15 @@
             RoomState.Award(kind: "fastest", participantId: MockRoomService.otherId, questionNumber: 1, ms: 2300),
             RoomState.Award(kind: "only_one", participantId: MockRoomService.youId, questionNumber: 2, count: 1),
         ]
+
+        /// #256.6b: the pack is still being made and has no question after this
+        /// number yet: the game waits (`awaiting_question`) until `packCatchesUp()`.
+        var awaitsAfterQuestion: Int?
+        /// #256.6b: generation ended with nothing left: the waiting game finishes.
+        var packEnded = false
+        /// #256.6b: every `nextQuestion` the app sent (also those the network then failed).
+        private(set) var nextRequests = 0
+        private var awaiting = false
 
         private var role: RoomViewModel.Role?
         private var players: [RoomState.Player] = []
@@ -129,7 +156,7 @@
                 .init(participantId: Self.youId, displayName: hostName, color: "#ff6b2c", isHost: true, score: 0),
             ]
             if !hostAlone {
-                players += [.init(participantId: Self.otherId, displayName: "Jana", color: "#7a5cff", isHost: false, score: 0)]
+                players += [.init(participantId: Self.otherId, displayName: otherName, color: "#7a5cff", isHost: false, score: 0)]
                     + extraGuests.enumerated().map { offset, name in
                         .init(participantId: "p_guest\(offset)", displayName: name, color: "#2fb67c", isHost: false, score: 0)
                     }
@@ -139,6 +166,7 @@
         }
 
         func nearbyRooms() async throws -> [NearbyRoom] {
+            nearbyCalls += 1
             try await conditions.simulateNetwork(.nearbyRooms)
             return nearby
         }
@@ -158,7 +186,9 @@
                 players[i] = .init(participantId: you.participantId, displayName: displayName, color: you.color, isHost: false, score: you.score)
             }
             bump()
-            return state(full: true)
+            var joined = state(full: true)
+            joined.sameNetwork = sameNetwork
+            return joined
         }
 
         func removePlayer(roomId _: String, participantId: String) async throws {
@@ -219,10 +249,20 @@
             return state(full: true)
         }
 
+        func answerByVoice(roomId: String, questionId: String, audioWAV: Data) async throws -> RoomState {
+            try await conditions.simulateNetwork(.answerByVoice)
+            voiceUploads.append(audioWAV.count)
+            guard let voiceTranscript else { throw NetworkError.answerNotCaptured(code: .noSpeech, heard: nil) }
+            return try await answer(roomId: roomId, questionId: questionId, answer: voiceTranscript)
+        }
+
         /// The other players' answers arrive: the question closes (or is graded first).
+        /// #249.4: a paused question waits for the resume, like the server.
         func othersAnswer() {
             roundAnswers[Self.otherId] = script[index].otherAnswer
-            if holdGrading {
+            if holding {
+                bump()
+            } else if holdGrading {
                 phase = .grading
                 bump()
             } else {
@@ -242,18 +282,28 @@
 
         func setPaused(roomId _: String, paused: Bool) async throws -> RoomState {
             try await conditions.simulateNetwork(.setPaused)
-            guard phase == .revealed else { throw NetworkError.serverError(statusCode: 409, message: "Nothing to pause") }
+            // #249.4: the reveal and an open question pause; not while answers are checked.
+            guard status == .playing, phase != .grading else {
+                throw NetworkError.serverError(statusCode: 409, message: "Nothing to pause")
+            }
             pauseCalls.append(paused)
+            setHolding(paused)
+            return state(full: true)
+        }
+
+        private func setHolding(_ paused: Bool) {
             holding = paused
             bump()
-            return state(full: true)
+            // Every answer came in during the pause: the question closes on the resume.
+            if !paused, phase != .revealed, roundAnswers.count >= players.count { close() }
         }
 
         func nextQuestion(roomId _: String) async throws -> RoomState {
             // Like URLSession: a cancelled task's request never arrives.
             try Task.checkCancellation()
+            nextRequests += 1
             try await conditions.simulateNetwork(.nextQuestion)
-            guard phase == .revealed else { throw NetworkError.serverError(statusCode: 409, message: "Players are still answering") }
+            guard phase == .revealed || awaiting else { throw NetworkError.serverError(statusCode: 409, message: "Players are still answering") }
             advance()
             return state(full: true)
         }
@@ -285,18 +335,46 @@
         func hostMovesOn() {
             guard phase == .revealed else { return }
             advance()
+            if status == .playing, !awaiting { phase = .answering }
+            bump()
+        }
+
+        /// A guest's host stays on the reveal or pauses the open question (or resumes).
+        func hostPauses(_ paused: Bool) {
+            guard status == .playing, phase != .grading else { return }
+            setHolding(paused)
+        }
+
+        /// #256.6b: the pack's next question is stored.
+        func packCatchesUp() {
+            awaitsAfterQuestion = nil
+        }
+
+        /// #256.6b: a guest's host phone asks again after the pack caught up.
+        func hostResumes() {
+            guard awaiting else { return }
+            advance()
             if status == .playing { phase = .answering }
             bump()
         }
 
-        /// A guest's host stays on the reveal (or resumes).
-        func hostPauses(_ paused: Bool) {
-            guard phase == .revealed else { return }
-            holding = paused
-            bump()
-        }
-
         private func advance() {
+            if awaiting, packEnded {
+                awaiting = false
+                status = .finished
+                finishedReason = "no_more_questions"
+                bump()
+                return
+            }
+            if let after = awaitsAfterQuestion, index + 1 >= after, index + 1 < script.count {
+                // A retry that still finds nothing writes nothing (no new version).
+                if !awaiting {
+                    awaiting = true
+                    bump()
+                }
+                return
+            }
+            awaiting = false
             if index + 1 >= script.count {
                 status = .finished
                 finishedReason = "max_questions"
@@ -323,6 +401,7 @@
             closed = []
             finishedReason = nil
             holding = false
+            awaiting = false
             players = players.map { .init(participantId: $0.participantId, displayName: $0.displayName, color: $0.color, isHost: $0.isHost, score: 0) }
             bump()
         }
@@ -353,7 +432,7 @@
                 number: index + 1,
                 questionText: item.question.question,
                 phase: phase,
-                remainingMs: phase == .answering ? 20000 : (phase == .revealed ? 0 : nil),
+                remainingMs: phase == .answering ? answerWindowMs : (phase == .revealed ? 0 : nil),
                 answered: Array(roundAnswers.keys).sorted(),
                 yourAnswer: roundAnswers[Self.youId],
                 correctAnswer: revealed ? item.correctAnswer : nil,
@@ -363,7 +442,7 @@
                     let right = answer.lowercased() == item.correctKey
                     return RoomState.Result(participantId: pid, answer: answer, result: right ? "correct" : "incorrect", points: right ? 1 : 0)
                 } : nil,
-                paused: holding && phase == .revealed ? true : nil,
+                paused: holding && phase != .grading ? true : nil,
                 cancelled: revealed && isCancelled ? true : nil
             )
         }
@@ -378,7 +457,7 @@
                 )
             }
             let finished = status == .finished
-            let ranked = players.sorted { $0.score > $1.score }
+            let ranked = kidsGame == nil ? players.sorted { $0.score > $1.score } : players
             return RoomState(
                 roomId: Self.roomId,
                 version: version,
@@ -392,15 +471,19 @@
                 revealMode: revealMode,
                 thinkingSeconds: thinkingSeconds,
                 readsAloud: readsAloud,
-                question: index >= 0 ? script[index].question : nil,
-                round: index >= 0 ? currentRound(revealed: phase == .revealed) : nil,
+                question: index >= 0 && !awaiting ? script[index].question : nil,
+                round: index >= 0 && !awaiting ? currentRound(revealed: phase == .revealed) : nil,
                 finishedReason: finishedReason,
                 ranking: finished ? ranked.enumerated().map { i, p in
-                    RoomState.Rank(participantId: p.participantId, rank: i + 1, score: p.score, correctCount: Int(p.score))
+                    RoomState.Rank(participantId: p.participantId, rank: kidsGame == nil ? i + 1 : 0, score: p.score, correctCount: Int(p.score))
                 } : nil,
                 rounds: finished ? closed : nil,
                 away: finished && role == .host ? [RoomState.Away(participantId: Self.otherId, questions: 1)] : nil,
-                awards: finished ? awards : nil
+                awards: finished && kidsGame == nil ? awards : nil,
+                awaitingQuestion: awaiting ? true : nil,
+                ageBand: kidsGame?.ageBand,
+                topic: kidsGame?.topic,
+                ranked: kidsGame == nil ? nil : false
             )
         }
 

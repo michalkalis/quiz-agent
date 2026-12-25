@@ -22,7 +22,8 @@ import Testing
 /// server DROPS any event or property key not listed there, so a Swift-side
 /// rename or typo would lose data without an error anywhere. Change both together.
 private let backendClientEvents: [String: Set<String>] = [
-    "app_opened": ["launch"],
+    "app_opened": ["launch", "language"],
+    // Sent by builds before #253 (the start setup replaced the onboarding).
     "onboarding_finished": ["outcome", "step"],
     "quiz_context": ["audio_route", "voice_commands_enabled", "entry_point", "timezone", "quick_game", "silent_mode"],
     // #240.9: reason + question, and `build_channel` on every event below.
@@ -37,6 +38,7 @@ private let backendClientEvents: [String: Set<String>] = [
         "speech_ms", "end_delay_ms", "duration_ms", "voice_processing", "ec_enabled", "aec_applicable",
         "front_mic_applicable", "mic_data_source", "mic_polar_pattern", "rejected_count",
         "trigger", "mic_open_delay_ms", "peak_db", "mic_permission",
+        "mic_warm", "prompt_to_capture_ms", // #263.9
     ],
     "voice_experiment_guard": ["flag", "reason", "from_route", "to_route", "exp_gen"],
     "voice_command": ["command", "phase", "language", "path", "speech_end_ms"],
@@ -52,12 +54,11 @@ private let backendClientEvents: [String: Set<String>] = [
     "recap_shared": ["kind"],
     "together_opened": [],
     "room_settings_changed": ["setting", "value", "surface"],
-    "room_pause_changed": ["paused", "question"],
-    "room_guest_read_aloud": ["on", "via"],
+    "room_pause_changed": ["paused", "question", "phase"],
+    "room_guest_read_aloud": ["on", "via", "same_network"],
     // #240.9 game together endgame. Added to the server allowlist in its own backend PR.
     "room_closed": ["reason", "players", "questions"],
     "room_ranking_shared": ["role", "players"],
-    "home_category_stepped": ["direction", "input", "to"],
     "home_category_picker_opened": ["source"],
     "result_question_opened": ["kind", "verdict"],
     "quick_game_changed": ["enabled"],
@@ -66,7 +67,13 @@ private let backendClientEvents: [String: Set<String>] = [
     "voice_limit_notice_shown": [],
     "home_round_length_changed": ["questions"],
     "question_skipped": ["quick"],
+    "question_report_opened": ["screen"],
+    "answer_accept_tapped": ["outcome"],
+    "quick_answer_timed_out": ["mode", "kind", "draft_sent", "retried"],
+    "answer_retry": ["quick", "code", "heard_speech", "outcome"],
     "pack_topic_checked": ["verdict"],
+    // #256.6a: the server allowlist entry is the same one-line change in its own backend PR.
+    "pack_order_opened": ["source"],
     "shared_quiz_pasted": ["outcome"],
     // #236 family mode (A1). Added to the server allowlist in its own backend PR.
     "family_mode_changed": ["enabled"],
@@ -74,12 +81,26 @@ private let backendClientEvents: [String: Set<String>] = [
     "family_topic_selected": ["band", "topic"],
     "family_topic_empty": ["band", "topic"],
     "extra_category_quiz_started": ["category"],
+    "start_setup_shown": ["trigger"],
+    "start_setup_completed": ["who", "pace", "sound", "changed"],
+    "start_setup_skipped": ["step"],
+    "start_setup_step_viewed": ["step"],
+    "start_setup_auto_show_changed": ["enabled", "source"],
+    "mic_permission_asked": ["source", "granted"],
+    "home_play_settings_opened": [],
+    "home_voice_explanation": ["outcome"],
+    "home_voice_start": [],
+    "error_shown": ["context", "kind", "question"],
+    "read_aloud_failed": ["target"],
+    "room_join_failed": ["reason", "via"],
+    "paywall_products_missing": ["source"],
+    "share_sheet_closed": ["content", "completed", "channel"],
+    "setting_changed": ["setting", "value"],
 ]
 
 /// One instance of every case, with every optional property present.
 private let everyEvent: [AnalyticsEvent] = [
-    .appOpened(launch: .cold),
-    .onboardingFinished(outcome: .commandsOn, step: "commands"),
+    .appOpened(launch: .cold, language: "sk"),
     .quizContext(audioRoute: .carplay, voiceCommandsEnabled: true, entryPoint: .home, timezone: "Europe/Bratislava", quickGame: true, silentMode: true),
     .quizAbandoned(questionsAnswered: 3, phase: "askingQuestion", reason: .endQuiz, question: 4),
     .answerSubmitted(inputMode: .voice, questionId: "q_001", isRetry: false, latencyMs: 1500),
@@ -93,7 +114,8 @@ private let everyEvent: [AnalyticsEvent] = [
         detector: "energy", heardSpeech: true, speechMs: 800, endDelayMs: 600, durationMs: 2000,
         voiceProcessing: false, ecEnabled: false, aecApplicable: true, frontMicApplicable: false,
         micDataSource: "none", micPolarPattern: "none", rejectedCount: 0,
-        trigger: "auto", micOpenDelayMs: 600, peakDb: -24, micPermission: "granted"
+        trigger: "auto", micOpenDelayMs: 600, peakDb: -24, micPermission: "granted",
+        micWarm: true, promptToCaptureMs: 350
     )),
     .voiceExperimentGuard(flag: .aec, fromRoute: "CarAudio", toRoute: "Speaker", expGen: 1),
     .voiceCommand(command: .next, phase: "question", language: "sk", path: "final", speechEndMs: 420),
@@ -103,6 +125,7 @@ private let everyEvent: [AnalyticsEvent] = [
     )),
     .voiceCommandsTurnedOn(source: .listenBar, result: .granted),
     .paywallViewed(source: .quota),
+    .packOrderOpened(source: .roomContent),
     .purchaseResult(productId: "pack_30", kind: .customPack, outcome: .success, questionCount: 30),
     .restoreResult(outcome: .nothingToRestore),
     .signInPromptShown(kind: .customPack),
@@ -111,11 +134,10 @@ private let everyEvent: [AnalyticsEvent] = [
     .recapShared(kind: "month"),
     .togetherOpened,
     .roomSettingsChanged(setting: .thinkingSeconds, value: "45", surface: .inGame),
-    .roomPauseChanged(paused: true, question: 3),
-    .roomGuestReadAloud(on: true, via: "link"),
+    .roomPauseChanged(paused: true, question: 3, phase: "answering"),
+    .roomGuestReadAloud(on: true, via: "link", sameNetwork: "false"),
     .roomClosed(reason: .finished, players: 3, questions: 10),
     .roomRankingShared(role: "host", players: 3),
-    .homeCategoryStepped(direction: .next, input: .tap, to: "history"),
     .homeCategoryPickerOpened(source: .deckButton),
     .resultQuestionOpened(kind: .mcq, verdict: .correct),
     .quickGameChanged(enabled: true),
@@ -124,6 +146,10 @@ private let everyEvent: [AnalyticsEvent] = [
     .voiceLimitNoticeShown,
     .homeRoundLengthChanged(questions: 8),
     .questionSkipped(quick: true),
+    .questionReportOpened(screen: .result),
+    .answerAcceptTapped(outcome: .ok),
+    .quickAnswerTimedOut(mode: .silent, kind: .open, draftSent: true, retried: false),
+    .answerRetry(quick: true, code: .silence, heardSpeech: false, outcome: .retry),
     .packTopicChecked(verdict: "blocked"),
     .sharedQuizPasted(outcome: .notALink),
     .familyModeChanged(enabled: true),
@@ -131,6 +157,16 @@ private let everyEvent: [AnalyticsEvent] = [
     .familyTopicSelected(band: .kids4to6, topic: "family-dinosaurs"),
     .familyTopicEmpty(band: .kids10to12, topic: "family-harry-potter"),
     .extraCategoryQuizStarted(category: "extra-techno"),
+    .homeVoiceExplanation(outcome: .notNow),
+    .micPermissionAsked(source: .homeVoice, granted: false),
+    .homePlaySettingsOpened,
+    .homeVoiceStart,
+    .errorShown(context: .submit, kind: .offline, question: 3),
+    .readAloudFailed(target: .question),
+    .roomJoinFailed(reason: .gone, via: "link"),
+    .paywallProductsMissing(source: .settings),
+    .shareSheetClosed(content: .quizLink, completed: true, channel: .messages),
+    .settingChanged(setting: "thinking_seconds", value: .int(10)),
 ]
 
 @MainActor
@@ -488,6 +524,23 @@ struct AppLifecycleAnalyticsTests {
         #expect(analytics.events == [.appOpened(launch: .cold), .appOpened(launch: .foreground)])
         #expect(analytics.flushCount == 2, "queued events go out every time the app leaves")
     }
+
+    @Test("app_opened carries the app language so activation can be split by market")
+    func appOpenedCarriesLanguage() {
+        let analytics = MockAnalyticsClient()
+        let appState = AppState(
+            networkService: MockNetworkService(),
+            audioService: MockAudioService(),
+            persistenceStore: MockPersistenceStore(),
+            analytics: analytics
+        )
+        appState.sharedQuizViewModel().settings.language = "cs"
+
+        appState.trackScenePhase(.active)
+
+        #expect(analytics.events == [.appOpened(launch: .cold, language: "cs")])
+        #expect(analytics.events.first?.properties["language"] == .string("cs"))
+    }
 }
 
 @Suite("#51 analytics — live client batching")
@@ -563,11 +616,15 @@ struct LiveAnalyticsClientTests {
         client.track(.paywallViewed(source: .home))
         client.flush()
         await pumpUntil({ network.postedAnalyticsBatches.count == 2 }, "no second attempt")
-        for _ in 0 ..< 20 { await Task.yield() }
+        for _ in 0 ..< 20 {
+            await Task.yield()
+        }
         #expect(network.postedAnalyticsBatches.count == LiveAnalyticsClient.maxAttempts)
 
         client.flush()
-        for _ in 0 ..< 20 { await Task.yield() }
+        for _ in 0 ..< 20 {
+            await Task.yield()
+        }
         #expect(network.postedAnalyticsBatches.count == LiveAnalyticsClient.maxAttempts, "a dropped batch is not re-queued")
     }
 }
@@ -655,5 +712,75 @@ struct AnswerLatencyTests {
         tracker.openWindow(questionId: "q1")
         await clock.advance(by: .milliseconds(1000))
         #expect(tracker.consumeLatencyMs(questionId: "q1", isRetry: false, voice: false) == 2000)
+    }
+}
+
+@Suite("analytics batch 3 — share sheet and settings")
+@MainActor
+struct ShareAndSettingsAnalyticsTests {
+    @Test("share_sheet_closed: a sent share names a coarse channel, never the raw activity type")
+    func sentShareIsBucketed() {
+        let analytics = MockAnalyticsClient()
+
+        ShareSheetPresenter.trackClosed(content: .quizLink, activityType: "net.whatsapp.WhatsApp.ShareExtension", completed: true, analytics: analytics)
+        ShareSheetPresenter.trackClosed(content: .ranking, activityType: "com.apple.UIKit.activity.Message", completed: true, analytics: analytics)
+        ShareSheetPresenter.trackClosed(content: .ranking, activityType: "com.some.PrivateApp.Share", completed: true, analytics: analytics)
+
+        #expect(analytics.events == [
+            .shareSheetClosed(content: .quizLink, completed: true, channel: .whatsapp),
+            .shareSheetClosed(content: .ranking, completed: true, channel: .messages),
+            .shareSheetClosed(content: .ranking, completed: true, channel: .other),
+        ])
+    }
+
+    @Test("share_sheet_closed: a cancelled sheet is completed false with no channel")
+    func cancelledShare() {
+        let analytics = MockAnalyticsClient()
+
+        ShareSheetPresenter.trackClosed(content: .quizLink, activityType: nil, completed: false, analytics: analytics)
+
+        #expect(analytics.events == [.shareSheetClosed(content: .quizLink, completed: false, channel: nil)])
+        #expect(analytics.events.first?.properties["channel"] == nil)
+    }
+
+    @Test("setting_changed: only the settings that differ are sent, with the new value")
+    func settingsDiff() {
+        let analytics = MockAnalyticsClient()
+        let (vm, _) = makeQuizViewModel(analytics: analytics)
+        let opened = vm.settings
+
+        vm.settings.voiceCommandsEnabled = !opened.voiceCommandsEnabled
+        vm.settings.thinkingTime = 20
+        vm.settings.answerRevealMode = .endOfSet
+        vm.settings.autoConfirmEnabled = opened.autoConfirmEnabled // unchanged
+        vm.trackSettingsChanges(since: opened)
+
+        #expect(analytics.events == [
+            .settingChanged(setting: "voice_commands", value: .bool(vm.settings.voiceCommandsEnabled)),
+            .settingChanged(setting: "thinking_seconds", value: .int(20)),
+            .settingChanged(setting: "reveal_mode", value: .string("end_of_set")),
+        ])
+    }
+
+    @Test("setting_changed: opening Settings and changing nothing sends nothing")
+    func noChangeNoEvent() {
+        let analytics = MockAnalyticsClient()
+        let (vm, _) = makeQuizViewModel(analytics: analytics)
+
+        vm.trackSettingsChanges(since: vm.settings)
+
+        #expect(analytics.events.isEmpty)
+    }
+
+    @Test("setting_changed: picking the quiz language sends its code once, and only when it differs")
+    func languageChange() {
+        let analytics = MockAnalyticsClient()
+        let (vm, _) = makeQuizViewModel(analytics: analytics)
+        vm.settings.language = "en"
+
+        vm.chooseLanguage("sk")
+        vm.chooseLanguage("sk")
+
+        #expect(analytics.events == [.settingChanged(setting: "language", value: .string("sk"))])
     }
 }

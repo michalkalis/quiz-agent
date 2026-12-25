@@ -31,6 +31,9 @@ private func makeVM(clock: AnyClock<Duration> = .continuous) -> (QuizViewModel, 
         silenceDetectionService: silence,
         clock: clock
     )
+    // #264: hardware settle + mock playback collapsed; the quiz clock is untouched.
+    vm.settleClock = AnyClock(ImmediateClock())
+    audio.playbackDurationNs = 0
     vm.currentSession = Fixtures.makeActiveSession()
     vm.currentQuestion = Fixtures.makeQuestion(id: "q_001")
     return (vm, silence, audio)
@@ -71,18 +74,11 @@ private func makeResultState() -> QuizState {
 @MainActor
 private func waitForAudioSettle(
     _ predicate: @MainActor () -> Bool,
-    timeoutMillis: Int = 15000,
+    timeoutMillis _: Int = 0,
     _ comment: Comment? = nil,
     sourceLocation: SourceLocation = #_sourceLocation
 ) async {
-    let deadline = ContinuousClock.now.advanced(by: .milliseconds(timeoutMillis))
-    while ContinuousClock.now < deadline {
-        if predicate() { return }
-        await Task.yield()
-        try? await Task.sleep(for: .milliseconds(1))
-    }
-    if predicate() { return }
-    Issue.record(comment ?? "audio-settle wait timed out after \(timeoutMillis)ms", sourceLocation: sourceLocation)
+    await pumpUntil(predicate, turns: 5000, comment ?? "audio-settle wait never reached its state", sourceLocation: sourceLocation)
 }
 
 @Suite("Confirm / Result / Repeat / Skip command wiring (77.9)")
@@ -224,7 +220,7 @@ struct ConfirmationPauseTests {
         vm.transcribedAnswer = "Paris"
         vm.showAnswerConfirmation = true
         vm.settings.autoConfirmEnabled = true
-        vm.quizTimersController.startAutoConfirmIfEnabled(duration: 5)
+        vm.quizTimersController.startAutoConfirmIfEnabled()
         return vm
     }
 

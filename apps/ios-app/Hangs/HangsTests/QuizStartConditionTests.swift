@@ -8,7 +8,7 @@
 //  recovers that window must END: the player waits on Home's spinner (with
 //  Cancel, `HomeViewInspectorTests`) and then gets the error screen with Try
 //  again, never a spinner forever. Slow starts, Cancel and tab switches are
-//  covered in QuizViewModelTests, SlowQuizStartTabTests and the navigation
+//  covered in QuizViewModelTests, SlowQuizStartProfileTests and the navigation
 //  sequence suite; these cover timeout, offline, dropped and malformed.
 //
 

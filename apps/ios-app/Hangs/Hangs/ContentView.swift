@@ -11,7 +11,6 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject var appState: AppState
     @StateObject private var viewModel: QuizViewModel
-    @StateObject private var onboardingVM: OnboardingViewModel
     // #111: owns the pushed-stack path for the root NavigationStack, replacing
     // the old broadcast-notification + identity-reset teardown bridge.
     @StateObject private var navModel = NavigationModel()
@@ -19,8 +18,8 @@ struct ContentView: View {
     /// card keeps its last state while a quiz runs.
     @StateObject private var dailyChallenge: DailyChallengeViewModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var showOnboarding: Bool
-    @State private var showOnboardingReplay = false
+    /// The phone window's own phase (the car screen keeps the app active).
+    @Environment(\.scenePhase) private var scenePhase
     // #58 §9 / #217.4: contextual sign-in sheet after every purchase (decision 10).
     @StateObject private var signInPrompt: SignInPromptCoordinator
     // #108C: keeps the screen awake for the duration of an active quiz.
@@ -31,9 +30,11 @@ struct ContentView: View {
     @State private var feedbackPresentation: FeedbackPresentation?
     /// #212: the game together on screen, nil when none.
     @State private var room: RoomViewModel?
-    /// #216.2: the Together tab's room until the player hosts or joins.
-    @State private var togetherRoom: RoomViewModel?
-    /// Shows the Together tab while the server switch is on.
+    /// #257.8: Home's Multiplayer button, nearby notice and sheet.
+    @StateObject private var togetherEntry: TogetherEntry
+    /// #257.6: the player has gone past the AI services note on Home (`HomeAIDisclosure`).
+    @State private var aiConsentGiven = AIProcessingConsent.hasConsented()
+    /// Shows Multiplayer on Home while the server switch is on.
     @ObservedObject private var appConfig: AppConfigStore
     /// #232: a friend's quiz link waiting to start.
     @ObservedObject private var sharedQuiz: SharedQuizInbox
@@ -43,18 +44,8 @@ struct ContentView: View {
         _viewModel = StateObject(wrappedValue: quizViewModel)
         _appConfig = ObservedObject(wrappedValue: appState.appConfig)
         _sharedQuiz = ObservedObject(wrappedValue: appState.sharedQuizInbox)
+        _togetherEntry = StateObject(wrappedValue: TogetherEntry { appState.makeRoomViewModel(for: quizViewModel) })
         _dailyChallenge = StateObject(wrappedValue: DailyChallengeViewModel(network: appState.networkService))
-        _onboardingVM = StateObject(wrappedValue: OnboardingViewModel(
-            audioService: appState.audioService,
-            persistenceStore: appState.persistenceStore,
-            analytics: appState.analytics,
-            // #237: the coordinator raises the speech-recognition prompt, reports
-            // the answer and re-arms the listener once commands are ready.
-            enableCommands: { [weak quizViewModel] in
-                await quizViewModel?.enableVoiceCommands(source: .onboarding)
-            }
-        ))
-        _showOnboarding = State(initialValue: !appState.persistenceStore.hasCompletedOnboarding)
         var signInPromptAtLaunch: SignInPromptPurchase?
         #if DEBUG
             // `--ui-test-signin-prompt`: present the #58 §9 contextual sign-in
@@ -70,21 +61,20 @@ struct ContentView: View {
     }
 
     var body: some View {
-        Group {
-            if showOnboarding {
-                OnboardingView(viewModel: onboardingVM)
-                    .onChange(of: onboardingVM.isComplete) { _, complete in
-                        guard complete else { return }
-                        showOnboarding = false
-                        // A friend's link that waited for the AI disclosure.
-                        openPendingSharedQuiz()
-                    }
-            } else {
-                mainContent
-            }
+        mainContent
+        .onChange(of: viewModel.quizState) { _, state in
+            if state == .startingQuiz { recordAIConsent() }
         }
-        // #232: a friend's link opens over the first launch's onboarding once
-        // the AI disclosure on its first page was accepted (#240 audit finding 23).
+        .onChange(of: room != nil) { _, inGame in
+            if inGame { recordAIConsent() }
+        }
+        // #257.6: no start setup before Home any more; a new player lands on Home.
+        // #255: the thank-you after a question report, over whatever screen is up.
+        .overlay(alignment: .top) {
+            QuestionReportNoticeHost(outbox: appState.questionReportOutbox)
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in windowPhaseChanged(phase) }
+        // #232: a friend's link starts its quiz once Home is up.
         .onReceive(sharedQuiz.$token) { token in
             // @Published delivers before the new value is stored.
             if token != nil { Task { openPendingSharedQuiz() } }
@@ -97,14 +87,17 @@ struct ContentView: View {
         }
     }
 
-    /// #82 item 5: replay presents as a cover over the existing navigation
-    /// stack instead of swapping the whole tree — swapping tore down the
-    /// stack, so finishing the replay always dumped the user on Home rather
-    /// than back in Settings where they started it. First-launch onboarding
-    /// keeps the tree swap (there is no stack to preserve yet).
-    private func replayOnboarding() {
-        onboardingVM.startOnboarding()
-        showOnboardingReplay = true
+    /// Starting a quiz or joining a game is "continuing" under the note on Home:
+    /// the consent (#209).
+    private func recordAIConsent() {
+        guard !aiConsentGiven else { return }
+        AIProcessingConsent.record()
+        aiConsentGiven = true
+    }
+
+    private func windowPhaseChanged(_ phase: ScenePhase) {
+        // #255: reports a previous run or a dead network left on the phone.
+        if phase == .active { appState.questionReportOutbox.flush() }
     }
 
     /// Start a quiz that plays the delivered custom pack (#95). Moved here
@@ -128,6 +121,30 @@ struct ContentView: View {
         return entry
     }
 
+    private func roomFlow(_ room: RoomViewModel) -> some View {
+        RoomFlowView(
+            viewModel: room,
+            packs: appState.myPacksViewModel,
+            createPack: MyPacksCreatePack(
+                orderViewModel: appState.orderPackViewModel,
+                appConfig: appState.appConfig,
+                defaultLanguage: viewModel.settings.language
+            ),
+            reportEntry: appState.makeQuestionReportEntry(for: room),
+            reportOutbox: appState.questionReportOutbox,
+            onShowPlans: {
+                self.room = nil
+                viewModel.showPaywall = true
+            },
+            onClose: { self.room = nil }
+        )
+    }
+
+    /// #255: "Report question" in the ⋯ menu, every build.
+    private var reportEntry: QuestionReportEntry {
+        appState.makeQuestionReportEntry(for: viewModel)
+    }
+
     /// #109: capture the CURRENT screen, then present the feedback sheet.
     /// Capture must happen before presentation so the shot shows the reported
     /// screen, not the sheet. Ignored while one is open. (Replaces the former
@@ -145,38 +162,72 @@ struct ContentView: View {
         navModel.orderFlowPresented = true
     }
 
-    /// The gear on Home pushes Settings onto the Play tab's stack.
+    /// The gear on Home pushes Settings onto the root stack.
     private func openSettingsFromHome() {
         viewModel.settingsOpenedFromHome()
         navModel.path.append(.settings)
     }
 
+    /// The Profile button on Home pushes the Profile the same way.
+    private func openProfileFromHome() {
+        appState.profileViewModel.opened()
+        navModel.path.append(.profile)
+    }
+
     private func openRoom(invite: RoomInvite?) {
         guard room == nil else { return }
         let game = appState.makeRoomViewModel(for: viewModel)
-        room = game
-        // A join link over the Together tab: its search stops under the game.
-        togetherRoom = nil
+        // A join link over the Multiplayer sheet: the sheet goes first.
+        presentGame(game)
         if let invite { Task { await game.join(invite) } }
     }
 
-    /// #216.2: the player hosted or joined on the Together tab; the game takes
-    /// the full screen and the tab starts over when it closes.
-    private func openTogetherGame(_ game: RoomViewModel) {
+    /// #257.8: the player hosted or joined in the Multiplayer sheet (or a link
+    /// opened a game); the game takes the full screen once the sheet is gone.
+    private func presentGame(_ game: RoomViewModel) {
         guard room == nil else { return }
-        room = game
-        togetherRoom = nil
+        room = togetherEntry.gameOpened(game)
     }
 
-    /// A fresh room each time the Together tab shows, so a game always uses
-    /// the solo settings of that moment.
-    private func freshTogetherRoom() {
-        togetherRoom = appState.makeRoomViewModel(for: viewModel)
+    private var homeTogether: TogetherEntry? {
+        appConfig.multiplayerEnabled ? togetherEntry : nil
+    }
+
+    private func togetherSheetDismissed() {
+        if let game = togetherEntry.sheetDismissed(), room == nil { room = game }
     }
 
     private func roomClosed() {
-        if navModel.selectedTab == .together { freshTogetherRoom() }
         offerPendingSignInPrompt()
+    }
+
+    /// What decides whether Home searches for games nearby (and shows Multiplayer).
+    struct TogetherSync: Equatable {
+        let offered: Bool
+        let homeShowing: Bool
+        let sheetUp: Bool
+        let hasRoom: Bool
+    }
+
+    private var togetherSync: TogetherSync {
+        TogetherSync(
+            offered: TogetherEntry.isOffered(enabled: appConfig.multiplayerEnabled),
+            homeShowing: viewModel.quizScreen == .home && viewModel.quizState == .idle && navModel.isHomeOnTop
+                && room == nil && scenePhase == .active,
+            sheetUp: togetherEntry.isSheetUp,
+            hasRoom: togetherEntry.room != nil
+        )
+    }
+
+    /// #257.5: Home is the visible screen, so the spoken "Start" may listen:
+    /// the root with nothing pushed and no sheet or cover from here over it.
+    /// Home's own sheets are reported by HomeView; a start in flight or a quiz
+    /// is the quiz state, which the view model reads itself.
+    private var homeOnScreenForVoice: Bool {
+        viewModel.quizScreen == .home && navModel.isHomeOnTop && room == nil
+            && !togetherEntry.isSheetUp && !viewModel.showPaywall && !navModel.orderFlowPresented
+            && !viewModel.showsMicrophoneExplanation && signInPrompt.presented == nil
+            && feedbackPresentation == nil && viewModel.sharedQuizComparison == nil
     }
 
     /// #217.4: the sign-in prompt never covers another screen; it shows once
@@ -230,18 +281,20 @@ struct ContentView: View {
     /// disclosed before first use (#209, #240 audit finding 23).
     private func openPendingSharedQuiz() {
         guard appConfig.sharedQuizEnabled, room == nil, viewModel.quizState == .idle,
-              SharedQuizInbox.mayOpen(isOnboardingShown: showOnboarding),
               let token = sharedQuiz.take() else { return }
-        showOnboarding = false
         viewModel.beginSharedQuiz(token: token)
     }
 
-    /// The pushed screens, the same on both tabs' stacks.
+    /// The pushed screens of the root stack.
     @ViewBuilder
     private func routeDestination(_ route: AppRoute) -> some View {
         switch route {
         case .settings:
-            SettingsView(viewModel: viewModel, onReplayOnboarding: replayOnboarding)
+            SettingsView(viewModel: viewModel)
+        case .profile:
+            ProfileView(viewModel: appState.profileViewModel, isPlus: viewModel.usageInfo?.isPlus) {
+                PlanSection(viewModel: viewModel)
+            }
         case .myPacks:
             MyPacksView(
                 viewModel: appState.myPacksViewModel,
@@ -257,91 +310,64 @@ struct ContentView: View {
         #if DEBUG
             case .debugLog:
                 DebugLogView()
+            case .voiceButtonGallery:
+                LivingVoiceButtonGallery()
         #endif
+        }
+    }
+
+    private var rootStack: some View {
+        // #213.4 had a tab bar (Play, Profile); founder 2026-12-10: no tab bar.
+        // Home is the root, the Profile is pushed from its top left.
+        NavigationStack(path: $navModel.path) {
+            Group {
+                switch viewModel.quizScreen {
+                case .home:
+                    HomeView(
+                        viewModel: viewModel,
+                        myPacks: appState.myPacksViewModel,
+                        appConfig: appState.appConfig,
+                        dailyChallenge: dailyChallenge,
+                        sharedQuiz: sharedQuiz,
+                        onCreatePack: presentOrderFlow,
+                        together: homeTogether,
+                        onOpenSettings: openSettingsFromHome,
+                        onOpenProfile: openProfileFromHome,
+                        showsAIDisclosure: !aiConsentGiven
+                    )
+                case .question:
+                    QuestionView(viewModel: viewModel, ratingEntry: ratingEntry, reportEntry: reportEntry)
+                case .result:
+                    ResultView(viewModel: viewModel, ratingEntry: ratingEntry, reportEntry: reportEntry)
+                case .setRecap:
+                    SetRecapView(viewModel: viewModel)
+                case .completion:
+                    CompletionView(viewModel: viewModel)
+                case .dailyEnd:
+                    DailyRoundEndView(viewModel: viewModel)
+                case let .error(model):
+                    ErrorView(viewModel: viewModel, model: model)
+                }
+            }
+            .animation(reduceMotion ? nil : .easeInOut, value: viewModel.quizState)
+            // #111: single route table for the root stack's push chain —
+            // replaces the 4 imperative NavigationLink destinations.
+            .navigationDestination(for: AppRoute.self, destination: routeDestination)
         }
     }
 
     @ViewBuilder
     private var mainContent: some View {
-        // #213.4 (founder 2026-10-28, bar B): Play and Profile; #216.2 (founder
-        // 2026-10-30, variant B) Together between them. The quiz runs on Play
-        // and hides the tab bar, so it keeps the full screen.
-        TabView(selection: $navModel.selectedTab) {
-            Tab("Play", systemImage: "play.circle", value: AppTab.play) {
-                NavigationStack(path: $navModel.path) {
-                    Group {
-                        switch viewModel.quizScreen {
-                        case .home:
-                            HomeView(
-                                viewModel: viewModel,
-                                myPacks: appState.myPacksViewModel,
-                                appConfig: appState.appConfig,
-                                dailyChallenge: dailyChallenge,
-                                sharedQuiz: sharedQuiz,
-                                onCreatePack: presentOrderFlow,
-                                onOpenSettings: openSettingsFromHome
-                            )
-                        case .question:
-                            QuestionView(viewModel: viewModel, ratingEntry: ratingEntry)
-                        case .result:
-                            ResultView(viewModel: viewModel, ratingEntry: ratingEntry)
-                        case .setRecap:
-                            SetRecapView(viewModel: viewModel)
-                        case .completion:
-                            CompletionView(viewModel: viewModel)
-                        case .dailyEnd:
-                            DailyRoundEndView(viewModel: viewModel)
-                        case let .error(model):
-                            ErrorView(viewModel: viewModel, model: model)
-                        }
-                    }
-                    .animation(reduceMotion ? nil : .easeInOut, value: viewModel.quizState)
-                    .toolbar(viewModel.quizScreen.showsTabBar ? .visible : .hidden, for: .tabBar)
-                    // #111: single route table for the root stack's push chain —
-                    // replaces the 4 imperative NavigationLink destinations.
-                    .navigationDestination(for: AppRoute.self, destination: routeDestination)
-                }
-            }
-            .accessibilityIdentifier("tab.play")
-
-            if appConfig.multiplayerEnabled {
-                Tab("Together", systemImage: "person.2", value: AppTab.together) {
-                    ZStack {
-                        Theme.Hangs.Colors.bg.ignoresSafeArea()
-                        if let togetherRoom {
-                            TogetherTabView(viewModel: togetherRoom, onGameOpened: openTogetherGame)
-                                .id(togetherRoom.id)
-                        }
-                    }
-                }
-                .accessibilityIdentifier("tab.together")
-            }
-
-            Tab("Profile", systemImage: "person.crop.circle", value: AppTab.profile) {
-                NavigationStack(path: $navModel.profilePath) {
-                    ProfileView(viewModel: appState.profileViewModel, isPlus: viewModel.usageInfo?.isPlus) {
-                        PlanSection(viewModel: viewModel)
-                    }
-                    .navigationDestination(for: AppRoute.self, destination: routeDestination)
-                }
-            }
-            .accessibilityIdentifier("tab.profile")
-        }
-        // #216 (founder 2026-10-30) had the bar shrink to the Play button on scroll;
-        // #224 (founder 2026-11-02): it stays full. iOS has no "shrink a bit" mode.
-        .tabBarMinimizeBehavior(.never)
-        .onChange(of: navModel.selectedTab) { _, tab in
-            if tab == .profile { appState.profileViewModel.tabOpened() }
-            if tab == .together, room == nil {
-                freshTogetherRoom()
-                togetherRoom?.tabOpened()
-            }
-        }
+        rootStack
         // #108C: keep the screen awake for the duration of an active quiz —
         // state and (#185 finding 7) recap narration all
         // affect the answer, and the flag must never outlive this view
         // (onDisappear force-resets it).
         .onAppear {
+            // #257.6: a new player lands on Home; the old first-launch setup
+            // marked the onboarding done, now this does (the paste row's
+            // first-launch flag was claimed when `sharedQuizInbox` was built).
+            appState.persistenceStore.completeOnboarding()
             screenAwakeWriter.apply(state: viewModel.quizState, isNarratingRecap: viewModel.isNarratingRecap)
         }
         .onDisappear {
@@ -356,17 +382,19 @@ struct ContentView: View {
         .onChange(of: viewModel.isNarratingRecap) { _, isNarratingRecap in
             screenAwakeWriter.apply(state: viewModel.quizState, isNarratingRecap: isNarratingRecap)
         }
-        .fullScreenCover(isPresented: $showOnboardingReplay) {
-            OnboardingView(viewModel: onboardingVM)
-                .onChange(of: onboardingVM.isComplete) { _, complete in
-                    if complete { showOnboardingReplay = false }
-                }
+        // #253: the app's explanation before iOS asks for the microphone at
+        // a quiz start; a swipe away counts as read, iOS asks next.
+        .sheet(isPresented: $viewModel.showsMicrophoneExplanation, onDismiss: viewModel.acknowledgeMicrophoneExplanation) {
+            MicrophoneExplanationSheet(onAllow: viewModel.acknowledgeMicrophoneExplanation)
         }
         .sheet(isPresented: $viewModel.showPaywall, onDismiss: { offerPendingSignInPrompt() }) {
             PaywallView(
                 storeManager: appState.storeManager,
                 limitError: viewModel.quotaLimitError,
-                onDismiss: { viewModel.showPaywall = false }
+                plusMonthlyQuestions: appState.appConfig.plusMonthlyQuestions,
+                voiceOnly: viewModel.usesVoiceOnlyLimit,
+                onDismiss: { viewModel.showPaywall = false },
+                onProductsMissing: viewModel.trackPaywallProductsMissing
             )
         }
         // #138 create-pack sheet, opened from Home or Settings. Presented here at
@@ -406,7 +434,7 @@ struct ContentView: View {
         // #217.4: question credit never flips `isPurchased`; its purchase
         // outcome is the signal.
         .onReceive(appState.storeManager.$purchaseState.removeDuplicates()) { state in
-            guard let purchase = SignInPromptPurchase.credit(after: state) else { return }
+            guard let purchase = SignInPromptPurchase.credit(after: state, voiceOnly: viewModel.usesVoiceOnlyLimit) else { return }
             signInPromptPurchaseCompleted(purchase)
         }
         // #111: the sole teardown path — entering `.startingQuiz` (from
@@ -432,23 +460,22 @@ struct ContentView: View {
         .sheet(item: $feedbackPresentation) { presentation in
             FeedbackView(viewModel: presentation.viewModel)
         }
-        .fullScreenCover(item: $room, onDismiss: roomClosed) { room in
-            RoomFlowView(
-                viewModel: room,
-                packs: appState.myPacksViewModel,
-                onShowPlans: {
-                    self.room = nil
-                    viewModel.showPaywall = true
-                },
-                onClose: { self.room = nil }
-            )
-        }
+        .fullScreenCover(item: $room, onDismiss: roomClosed, content: roomFlow)
+        .modifier(TogetherSheetModifier(
+            entry: togetherEntry,
+            sync: togetherSync,
+            presentGame: presentGame,
+            sheetDismissed: togetherSheetDismissed
+        ))
         // #212: a join link opens the game once Home is on screen (never over
         // a solo quiz in progress).
         .onReceive(appState.roomInvites.$invite) { invite in
             // @Published delivers before the new value is stored: take it on
             // the next main-actor turn.
             if invite != nil { Task { openPendingInvite() } }
+        }
+        .onChange(of: homeOnScreenForVoice, initial: true) { _, onScreen in
+            viewModel.homeVoiceScreen.homeOnScreen = onScreen
         }
         .onChange(of: viewModel.quizScreen) { _, _ in
             openPendingInvite()
@@ -477,6 +504,19 @@ struct ContentView: View {
             )
         ) {
             Button("OK", role: .cancel) { viewModel.dismissExtraCategoryNotice() }
+        }
+        // #256: once a month, before Plus voice answers spend Voice pack credits.
+        .alert(
+            Text("You've used all \(viewModel.plusMonthlyVoiceLimit) Trubbo Plus voice answers this month."),
+            isPresented: Binding(
+                get: { viewModel.showsPlusVoiceWarning },
+                set: { if !$0 { viewModel.dismissPlusVoiceWarning() } }
+            )
+        ) {
+            Button("Keep using voice", role: .cancel) { viewModel.continueByVoiceAfterPlusWarning() }
+            Button("Play without voice") { viewModel.playWithoutVoiceAfterPlusWarning() }
+        } message: {
+            Text("The next voice answers come from your Voice pack.")
         }
         .onChange(of: appConfig.multiplayerHiddenByChannel) { _, _ in openPendingInvite() }
         // #174: the corpus ran out mid-quiz and a 10-question set ended after 3.

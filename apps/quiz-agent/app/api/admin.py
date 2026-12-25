@@ -85,10 +85,12 @@ class QuestionImport(BaseModel):
     review_status: Literal["pending_review", "approved"] = Field(
         "pending_review",
         description=(
-            "Review status stamped on the imported row. Defaults to "
-            "'pending_review' (machine gates only, TestFlight-only serving); "
-            "pass 'approved' only when a human has actually reviewed the "
-            "question (founder rule, see CONTEXT.md)."
+            "Review status stamped on the imported row. Always stored as "
+            "'pending_review' (#238): 'approved' is accepted only as a "
+            "request, kept in generation_metadata.extra.approval_request, "
+            "and listed in the response's approval_downgraded_ids. Approval "
+            "comes from the gates-v2 importer in quiz-pack-api, or from a "
+            "human via POST /questions/review-status."
         ),
     )
 
@@ -116,6 +118,7 @@ class ImportQuestionsResponse(BaseModel):
     failed_count: int
     skipped_ids: List[str] = []
     failed_ids: List[str] = []
+    approval_downgraded_ids: List[str] = []
     message: str
 
 
@@ -234,6 +237,7 @@ async def import_questions(
     failed = 0
     skipped_ids = []
     failed_ids = []
+    approval_downgraded_ids: List[str] = []
 
     for q_data in import_request.questions:
         try:
@@ -244,6 +248,23 @@ async def import_questions(
                     skipped += 1
                     skipped_ids.append(q_data.id)
                     continue
+
+            # #238: this endpoint must never stamp `approved` (the gates live
+            # in quiz-pack-api and must not run on the live hot-path service).
+            # A request for it is stored as pending_review, with the request
+            # recorded; a human approves later via /questions/review-status.
+            metadata = q_data.generation_metadata
+            if q_data.review_status == "approved":
+                metadata = dict(metadata or {})
+                metadata["extra"] = {
+                    **(metadata.get("extra") or {}),
+                    "approval_request": {
+                        "via": "admin import review_status=approved",
+                        "requested_at": datetime.now().isoformat(),
+                        "downgraded": "admin import cannot approve without gates-v2",
+                    },
+                }
+                approval_downgraded_ids.append(q_data.id)
 
             # Convert to Question object
             question = Question(
@@ -265,10 +286,10 @@ async def import_questions(
                 explanation=q_data.explanation,
                 image_subtype=q_data.image_subtype,
                 language_dependent=q_data.language_dependent,
-                generation_metadata=q_data.generation_metadata,
+                generation_metadata=metadata,
                 usage_count=0,
                 user_ratings={},
-                review_status=q_data.review_status,
+                review_status="pending_review",
             )
 
             # Check for semantic duplicates unless forced
@@ -306,7 +327,16 @@ async def import_questions(
         failed_count=failed,
         skipped_ids=skipped_ids,
         failed_ids=failed_ids,
-        message=f"Imported {imported} questions, skipped {skipped}, failed {failed}",
+        approval_downgraded_ids=approval_downgraded_ids,
+        message=(
+            f"Imported {imported} questions, skipped {skipped}, failed {failed}"
+            + (
+                f"; {len(approval_downgraded_ids)} approval request(s) stored as "
+                "pending_review (use /questions/review-status after human review)"
+                if approval_downgraded_ids
+                else ""
+            )
+        ),
     )
 
 

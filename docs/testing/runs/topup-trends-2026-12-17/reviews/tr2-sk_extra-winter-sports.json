@@ -1,0 +1,157 @@
+{
+ "keep": [
+  "cb2162ba-0fd4-430c-a01a-85b57edf9cb4",
+  "7a450a13-42a7-4e50-b00c-b9dd6c86c082",
+  "cacf849b-e63e-4734-a665-fad89e6600dd",
+  "0ddfb644-c022-4cf2-8209-3375b975b00c",
+  "0c123d0b-e64c-4f05-9b5a-4001a09f8efc",
+  "285631e1-9939-4fe0-8d7a-ee9b70fe388f",
+  "44488177-0e87-4887-85a2-b7c0a3fba03e",
+  "28e91758-3e71-43b0-8705-1ddf9fb45877",
+  "ac92581f-b5ea-4a20-84df-e519a5ceadc9",
+  "32c39c21-dd6d-4c2f-bfa2-5e466c39c6b8",
+  "ac9908f5-7afd-4fe1-926d-719fc10380ba",
+  "d9a22cc3-290e-4fc9-886d-001c2ba06810",
+  "e117f999-7c10-4f38-8d81-8c2c2ec428d8",
+  "6bd52c40-ecf0-403d-82fe-6ee0c6baf78c",
+  "1e1ce766-c244-4c0c-820e-cc8c5fddf0a3",
+  "031b8db0-c4d1-421c-a93d-427532ae8509",
+  "1d386b02-0e63-49a3-8d76-b122a98f57c9",
+  "5e80fa60-da92-4fb9-936a-0b0d19fa7762",
+  "1353c2c0-9663-4b4c-b76e-1e4533fb9e5f",
+  "7dec9e7f-ccb4-4cc5-b2c4-dc17afe4049c",
+  "aa8942bd-efa6-4fdb-aa23-0acfd1cfea8f",
+  "6a808c0e-6424-4280-8f3f-d4d8a5727d6a",
+  "12535b2d-7484-48cc-b33d-5b2a59b7fecf",
+  "c32b17bf-a3e9-4b89-9078-0bbb98aa4261",
+  "3c99b9dc-85a4-4e3c-b272-bf038f975a50",
+  "c0e792b9-548a-47db-9f78-d25bf03941bd",
+  "33c2f8d0-2222-432b-933c-6c401bebbbdf",
+  "b192ea13-753e-41b6-91cb-a51b404a17f1",
+  "675e494a-1c3e-41da-a15c-bee5b57f6922"
+ ],
+ "drop": [
+  {
+   "id": "f6c027ff-5707-41bc-9428-96806dcc2f11",
+   "why": "dup_set",
+   "note": "Same answer as the kept Chára row (tallest player), and the explanation repeats that fact. The source is about Werenski 2026.",
+   "pass": 1
+  },
+  {
+   "id": "39c607ef-8ba4-4fb6-8e59-a72491e8d68e",
+   "why": "dup_set",
+   "note": "The Gordie Howe hat-trick is already in ALREADY_KEPT.",
+   "pass": 1
+  },
+  {
+   "id": "fd22b1ea-f3b0-4c83-a6b6-7b7bdeaa9b7d",
+   "why": "dup_live",
+   "note": "Hat-trick from cricket is already in LIVE.",
+   "pass": 1
+  },
+  {
+   "id": "5275580e-a462-4e27-bac8-fdd578796582",
+   "why": "dup_live",
+   "note": "The Jamaican bob in Calgary is already in LIVE, and the question names Jamaica.",
+   "pass": 1
+  },
+  {
+   "id": "64a2b70f-b456-4cc7-b8f3-3be5d9a03730",
+   "why": "dup_set",
+   "note": "Torvill and Dean, Bolero, is already in ALREADY_KEPT.",
+   "pass": 1
+  },
+  {
+   "id": "fce5af8c-e572-4eb8-a7b1-0e19a6a36636",
+   "why": "fact_doubt",
+   "note": "The record is Simon Billy's 255.5 km/h (2023), not Origone's. Also a current record that can change.",
+   "pass": 1
+  },
+  {
+   "id": "2630bd61-bf65-48c1-b8dd-cf0f7ce140d0",
+   "why": "dup_set",
+   "note": "Skeleton, head-first, is already in ALREADY_KEPT.",
+   "pass": 1
+  },
+  {
+   "id": "5f7c8d9b-d8ce-4f70-90a1-0b396e61c300",
+   "why": "may_change",
+   "note": "A current World Cup speed record can be broken.",
+   "pass": 1
+  },
+  {
+   "id": "41a49819-76c5-4c67-8623-4188ed651672",
+   "why": "dup_set",
+   "note": "First Winter Olympics: already kept as France/Chamonix.",
+   "pass": 1
+  },
+  {
+   "id": "2c55c466-be90-4902-85e8-c83744a58c92",
+   "why": "dup_set",
+   "note": "First Winter Olympics: already kept, and same fact as 41a49819.",
+   "pass": 1
+  },
+  {
+   "id": "9c3d010a-b65a-4f3b-8519-d8a0f7fa519c",
+   "why": "dup_set",
+   "note": "Clap skate is already kept (the hinge at the toe), which already uses the name.",
+   "pass": 1
+  },
+  {
+   "id": "048179e7-6c83-4f95-839e-9cd9d26ed993",
+   "why": "fact_doubt",
+   "note": "The explanation says it closed before 2008, but the mill closed in 2010–2011. The question itself is fine, so fixing the explanation would make it usable.",
+   "pass": 1
+  },
+  {
+   "id": "d577e625-e3b9-4419-8c7d-392002d87277",
+   "why": "dup_set",
+   "note": "Identical to a row in ALREADY_KEPT.",
+   "pass": 1
+  },
+  {
+   "id": "d774727f-1812-4321-a05d-7043146e25ff",
+   "why": "may_change",
+   "note": "A running count. The explanation (4 titles) also contradicts the source (5).",
+   "pass": 1
+  },
+  {
+   "id": "4a26cd7f-350d-4d47-9bb9-3d933eca4595",
+   "why": "dup_set",
+   "note": "Same as 675e494a, which has the shorter answer.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "ac9908f5-7afd-4fe1-926d-719fc10380ba",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Rettenbach_glacier",
+   "why": "Fact right (Rettenbach glacier, traditional World Cup opener since 2000), but the source_url has a malformed host and a doubtful page name; use the verified page."
+  },
+  {
+   "id": "ac9908f5-7afd-4fe1-926d-719fc10380ba",
+   "field": "source_excerpt",
+   "new": "Since 2000, Rettenbach is a traditional World Cup season opening host with giant slalom in late October, for both men and women.",
+   "why": "Fact right (Rettenbach glacier, traditional World Cup opener since 2000), but the source_url has a malformed host and a doubtful page name; use the verified page."
+  },
+  {
+   "id": "1353c2c0-9663-4b4c-b76e-1e4533fb9e5f",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Biathlon_at_the_2018_Winter_Olympics_%E2%80%93_Women%27s_mass_start",
+   "why": "The fact is right: Kuzmina won the 2018 mass start. The source_url and excerpt point to the 2026 mass start page, which does not support it."
+  },
+  {
+   "id": "1353c2c0-9663-4b4c-b76e-1e4533fb9e5f",
+   "field": "source_excerpt",
+   "new": "Anastasiya Kuzmina of Slovakia won the women's 12.5 km mass start in 35:23.0.",
+   "why": "The fact is right: Kuzmina won the 2018 mass start. The source_url and excerpt point to the 2026 mass start page, which does not support it."
+  },
+  {
+   "id": "12535b2d-7484-48cc-b33d-5b2a59b7fecf",
+   "field": "explanation",
+   "new": "Zostrojil ho Joseph-Armand Bombardier z kanadského Québecu a mal sa volať Ski-Dog, no preklep z neho urobil Ski-Doo. Dnes ich vyrába firma BRP.",
+   "why": "Canada is correct. The claim that Bombardier makes trains today is outdated: Bombardier sold its rail business to Alstom in 2021, and Ski-Doo is now made by BRP."
+  }
+ ]
+}

@@ -30,7 +30,9 @@ from ..serializers import correct_option_key
 from ..usage.entitlement import account_is_entitled
 from ..shared_quiz.store import person_ids
 from . import copy
+from .reward import bonus_allowance
 from .rules import (
+    MIN_CROWD,
     MAX_SPOKEN_LINES,
     RARE_SHARE,
     Crowd,
@@ -39,7 +41,13 @@ from .rules import (
     is_spoken,
     knew,
 )
-from .schemas import CrowdStrip, DailyBestHit, DailyChallengeState, DailySummary
+from .schemas import (
+    CrowdStrip,
+    DailyBestHit,
+    DailyChallengeState,
+    DailyQuestionReview,
+    DailySummary,
+)
 from .selection import SET_SIZE, pick_daily_set
 
 logger = logging.getLogger(__name__)
@@ -309,16 +317,16 @@ class DailyChallengeService:
         if play.finished_at is None:
             return DailyChallengeState(status="in_progress", **base)
         if extra["bonus_offer"] is not None:
-            base["bonus_left"] = self._bonus_left(play, offer)
+            base["bonus_left"] = self._bonus_left(play)
         return DailyChallengeState(
             status="played", summary=await self._summary(play, set_ids), **base
         )
 
     @staticmethod
-    def _bonus_left(play: DailyChallengePlay, offer: int) -> int:
+    def _bonus_left(play: DailyChallengePlay) -> int:
         if play.bonus_expires_at is None or play.bonus_expires_at <= utcnow():
             return 0
-        return max(0, offer - play.bonus_used)
+        return max(0, bonus_allowance(play.score) - play.bonus_used)
 
     async def _summary(
         self, play: DailyChallengePlay, set_ids: List[str]
@@ -343,17 +351,57 @@ class DailyChallengeService:
         standing = Standing(
             others=others, beaten=beaten, score=score, total=len(set_ids)
         )
+        # #248 (founder 2026-11-25): no comparison with a thin crowd; "first
+        # result today" or "best of 2" read as an empty app.
+        crowded = others >= MIN_CROWD
         return DailySummary(
             score=score,
             total=len(set_ids),
             marks=[answers.get(q) for q in set_ids],
             players=others + 1,
-            comparison=copy.comparison_text(standing, play.language),
-            rank=copy.rank_text(standing, play.language),
+            comparison=copy.comparison_text(standing, play.language)
+            if crowded
+            else None,
+            rank=copy.rank_text(standing, play.language) if crowded else None,
             best_hit=await self._best_hit(
                 play, [q for q in set_ids if answers.get(q)], exclude
-            ),
+            )
+            if crowded
+            else None,
+            questions=await self._review(play.language, set_ids, answers),
         )
+
+    async def _review(
+        self, language: str, set_ids: List[str], answers: Dict[str, Optional[bool]]
+    ) -> List[DailyQuestionReview]:
+        """#251 the day's questions to re-read after finishing. Only called from
+        ``_summary``, which exists only for a finished play, so nothing leaks to
+        a player who has not played. A question gone from the store is skipped."""
+        translations = (
+            await self._retriever.get_translations(set_ids, language)
+            if language != "en"
+            else {}
+        )
+        review = []
+        for qid in set_ids:
+            question = await self._retriever.get(qid)
+            if question is None:
+                continue
+            text, answer = await self._display(question, language)
+            record = translations.get(qid) if question.language != language else None
+            review.append(
+                DailyQuestionReview(
+                    question_id=qid,
+                    question=text,
+                    answer=answer,
+                    explanation=(record or {}).get("explanation")
+                    if record is not None
+                    else question.explanation,
+                    source_url=question.source_url,
+                    knew=answers.get(qid),
+                )
+            )
+        return review
 
     async def _best_hit(
         self, play: DailyChallengePlay, known_ids: List[str], exclude: List[str]
@@ -362,7 +410,7 @@ class DailyChallengeService:
         best: Optional[Tuple[float, str, Crowd]] = None
         for qid in known_ids:
             crowd = await self.crowd(play.language, play.challenge_date, qid, exclude)
-            if crowd.others and (best is None or crowd.share < best[0]):
+            if crowd.others >= MIN_CROWD and (best is None or crowd.share < best[0]):
                 best = (crowd.share, qid, crowd)
         if best is None:
             return None

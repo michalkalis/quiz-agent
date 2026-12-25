@@ -20,8 +20,7 @@ Destructive ops (force-push, reset --hard, amend, history rewrites) require a he
 `main` is production: the redesign (1.1+) ships from it. Which build variant goes to which tester group / App Review, environments and versioning: `docs/setup/release-flow.md`. Agents work on short-lived branches merged through PRs; unfinished features stay behind flags (server `/app-config` or build-config flags like CarPlay's `Local.xcconfig`), never on long-lived branches.
 
 - **Every uploaded build is tagged** `ios/<version>-b<build>` by `ios-release.yml` (`-staging` suffix for the staging lane). Store versions are found by tag, not by branch.
-- **Hotfix for a live store version** only when `main` already carries unreleased work that must not ship: `git switch -c hotfix/<version> ios/<version>-b<build>`, fix via PR into `hotfix/<version>`, build with `gh workflow run ios-release.yml --ref hotfix/<version>`, then cherry-pick the squash commit onto `main` in the same task. Otherwise fix on `main` and ship the next build.
-- **Old design (1.0)** is archived: tag `ios/1.0-final` + frozen branch `release/1.0`. No more builds or fixes from it.
+- **Hotfix for a live store version** only when `main` already carries unreleased work that must not ship; otherwise fix on `main` and ship the next build. Procedure: `docs/setup/release-flow.md` (Git).
 - **Backend** deploys from `main` only and must keep every live app version working (store version + any TestFlight build still in testers' hands): no breaking API changes; the min-version switch in `/app-config` retires old builds.
 
 ### Commit Messages
@@ -86,20 +85,28 @@ Advisor/orchestrator pattern via native `Agent`/Workflow `model` only — no thi
 Bulk work (reads, searches, mechanical edits, tests) → Sonnet/Haiku subagents. Frontier only at decision points: planning, architecture, security, verify-before-done, or after 2+ failed attempts. For multi-file work let frontier plan, cheap workers execute.
 Session driver: **Opus 5.5 at `high` effort** (founder, 2026-09-24; set in user `modelSettings`). Per-turn depth: `/effort` or `ultrathink` — changing effort keeps the prompt cache, switching models does not.
 
-### Opus 5.5 vs Fable 5.1 — escalation ladder (founder, 2026-09-24)
+### Implementation workers (founder, 2026-12-03)
 
-Delegation is decided first (does this belong in a cheap subagent?), frontier tier second. Anthropic's own evals put Opus 5.5 at or above Fable 5.1 on every published benchmark (agentic coding, research, knowledge work) at ~⅖ the price (Fable $10/$50 vs Opus $4/$20 per MTok), so **Opus 5.5 does all frontier work by default** — implementation, planning, reviews, debugging, deploys.
+Measured 2026-11-17..12-03: Opus workers handed a whole feature were ~half of all tokens. A worker re-reads its entire context on every step, so cost grows with steps × context size.
+
+- **Sonnet by default**, working from a written plan by the driver (files, done criteria, limits). An Opus worker only after a Sonnet worker failed on the same task, or for genuinely hard work (concurrency, audio pipeline, data model, security).
+- **One worker = one small task** (one issue step, one PR). Never a whole multi-step feature in one worker.
+- **Fresh worker instead of a long one.** Past ~150 steps or ~150k context the worker stops and returns a ≤ 20-line state (done, left, branch); a fresh worker continues from it.
+- **Bulk output stays out of context.** Build and test output goes to a file; read only the failing part.
+- **User-facing texts are Opus at minimum** (writing, translating, copy review, the PR copy check): Sonnet is not good enough there.
+
+### Escalation ladder (founder, 2026-09-24)
+
+Delegation is decided first (does this belong in a cheap subagent?), frontier tier second. **Opus 5.5 does all frontier work by default**: it matched Fable on published evals at well under half the price.
 
 Escalate in this order, never skipping a rung:
 1. Opus 5.5 at `high` (default).
 2. Same task at `xhigh`/`max` (`/effort`, or `ultrathink` for one turn).
-3. **Fable 5.1** only when: Opus has failed twice on the same problem even at rung 2; or deep multistep research / an hours-long unattended task that ends in a finished document; or the founder asks for it.
+3. **Fable** (never the session default) only when: Opus has failed twice on the same problem even at rung 2; or deep multistep research / an hours-long unattended task that ends in a finished document; or the founder asks for it.
 
 Important plans (architecture, data model, anything costly to undo) get an **independent fresh-context review** (Opus subagent, `/design-soundness`) before implementation — a second pair of eyes buys more robustness than a pricier model.
 
-**Prompting differs by model.**
-- *Opus 5.5* wants **brakes**, not encouragement: it always thinks and self-verifies, so "think carefully" / "double-check your work" only adds cost. State what done means and explicit limits.
-- *Fable 5.1* wants **goal + constraints + why**, not a procedure — step-by-step instructions degrade it. It sometimes ends a turn describing next steps instead of doing them: tell it to finish the whole task and to stop only for destructive actions or genuine blockers.
+**Prompting differs by model:** Opus 5.5 wants **brakes** (what done means, explicit limits; no "think carefully"). Fable wants **goal + constraints + why**, not a procedure, and an explicit "finish the whole task".
 
 ### Working with subagents
 

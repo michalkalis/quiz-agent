@@ -16,9 +16,15 @@ struct ResultPage {
         app.otherElements["result.heroBanner"]
     }
 
-    /// "hear it" — replays the question audio from the answer panel.
+    /// "hear it" — reads the explanation; only shown when the result does not
+    /// read it by itself (#250: Quick quiz, read-aloud off).
     var hearItButton: XCUIElement {
         app.buttons["result.hearIt"]
+    }
+
+    /// The explanation text; a tap reads it (#243.9), always available.
+    var explanationReadButton: XCUIElement {
+        app.buttons["result.explanationRead"]
     }
 
     /// The quiz toolbar's pause: holds the auto-advance ⇄ resumes it (TF
@@ -32,7 +38,7 @@ struct ResultPage {
         app.buttons["result.showQuestion"]
     }
 
-    /// The verdict label in the result card header ("Nailed it" / "Missed" /
+    /// The verdict label in the result card header ("Correct" / "Wrong" /
     /// "Skipped") — the one surface that tells the driver what happened.
     var verdict: XCUIElement {
         app.staticTexts["result.verdict"]
@@ -44,6 +50,18 @@ struct ResultPage {
             continueButton.waitForExistence(timeout: timeout),
             "ResultPage: result.continue button not found within \(timeout)s"
         )
+    }
+
+    /// Seconds left on the auto-advance countdown, read from the Next
+    /// button's label ("…auto-advancing in 7 seconds") once the countdown
+    /// runs; nil if it does not start within `timeout`.
+    func waitForAutoAdvanceSeconds(timeout: TimeInterval = 3) -> Int? {
+        let counting = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label CONTAINS %@", "auto-advancing in"), object: continueButton
+        )
+        guard XCTWaiter.wait(for: [counting], timeout: timeout) == .completed,
+              let match = continueButton.label.firstMatch(of: /in (\d+) second/) else { return nil }
+        return Int(match.1)
     }
 
     /// Wait for the result screen to go away (auto-advance or continue fired).
@@ -76,7 +94,7 @@ struct ResultPage {
         let predicate = NSPredicate(format: "label CONTAINS %@", substring)
         let match = app.staticTexts.matching(predicate).firstMatch
         XCTAssertTrue(
-            match.waitForExistence(timeout: 3),
+            match.waitForExistence(timeout: 10),
             "ResultPage: hero text does not contain '\(substring)'"
         )
     }

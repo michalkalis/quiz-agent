@@ -109,21 +109,24 @@ class _FakeDB:
         self.pending = []
 
     async def execute(self, stmt):
-        if "count(" in str(stmt).lower():  # the daily cap
-            user_clause, since_clause = stmt.whereclause.clauses
+        if "count(" in str(stmt).lower():  # the daily cap, per kind
+            user_clause, since_clause, kind = stmt.whereclause.clauses
             user_id, since = user_clause.right.value, since_clause.right.value
             now = datetime.now(timezone.utc)
             return _Result(
                 sum(
                     1
                     for r in self.rows
-                    if r.user_id == user_id and (r.created_at or now) >= since
+                    if r.user_id == user_id
+                    and (r.created_at or now) >= since
+                    and _matches_kind(r, kind)
                 )
             )
-        if stmt.whereclause is None:  # the admin list
+        if "ORDER BY" in str(stmt):  # the admin list, one kind
             for row in self.rows:
                 row.created_at = row.created_at or datetime.now(timezone.utc)
-            return _Result(list(self.rows))
+            kind = stmt.whereclause
+            return _Result([r for r in self.rows if _matches_kind(r, kind)])
         key = stmt.whereclause.right.value
         match = next((r.id for r in self.rows if r.r2_key == key), None)
         return _Result(match)
@@ -136,6 +139,13 @@ class _FakeDB:
             raise OSError("connection reset during commit")
         self.rows.extend(self.pending)
         self.pending = []
+
+
+def _matches_kind(row: VoiceSample, clause) -> bool:
+    """The route's kind clause (a key-prefix LIKE, negated for answers)."""
+    prefix = clause.right.value.rstrip("%")
+    inside = row.r2_key.startswith(prefix)
+    return not inside if "NOT LIKE" in str(clause) else inside
 
 
 class _FakeStorage:
@@ -183,8 +193,11 @@ def _post(
     sidecar=None,
     stamp="20261010-101500-123",
     consent=None,
+    kind=None,
 ):
     extra = {} if consent is None else {"consent": consent}
+    if kind is not None:
+        extra["kind"] = kind
     return client.post(
         "/api/v1/voice-samples",
         headers=headers,
@@ -498,3 +511,85 @@ async def test_daily_cap_is_a_rolling_day_and_still_answers_duplicates(
     db.rows[0].created_at = datetime.now(timezone.utc) - timedelta(days=1, minutes=1)
     later = await _post(client, headers, stamp="20261010-101500-002")
     assert later.status_code == 201
+
+
+# ── #263.8: read-out clips (raw mic while the app speaks) ───────────────────
+# WHY: the read-out clips record the app's own voice through the car
+# speakers. If they reached the answer replay they would be scored as wrong
+# answers; if they shared the answers' daily cap a long drive of them would
+# stop the answer samples the replay depends on.
+
+
+def _readout_sidecar() -> dict:
+    return {
+        "kind": "readout",
+        "clipRole": "question",
+        "language": "sk",
+        "sessionId": "s1",
+        "questionId": "q1",
+        "sampleRate": 48000,
+    }
+
+
+async def test_readout_clip_is_stored_apart_and_listed_only_on_request(
+    env, monkeypatch
+):
+    client, db, storage = env
+    monkeypatch.setenv("ADMIN_API_KEY", "admin-key")
+    answer = await _post(client, _bearer(_FOUNDER))
+    readout = await _post(
+        client, _bearer(_FOUNDER), kind="readout", sidecar=_readout_sidecar()
+    )
+    assert answer.status_code == 201 and readout.status_code == 201, readout.text
+    readout_row = next(r for r in db.rows if r.sidecar["kind"] == "readout")
+    assert readout_row.r2_key.startswith("voice-samples/readout/")
+    assert readout_row.question_id == "q1"
+    assert len(storage.objects) == 2
+
+    admin = {"X-Admin-Key": "admin-key"}
+    default = (await client.get("/api/v1/voice-samples", headers=admin)).json()
+    assert default["total"] == 1, "the answer replay must never see a read-out clip"
+    assert default["items"][0]["sidecar"]["appDecision"] == "correct"
+    readouts = (
+        await client.get("/api/v1/voice-samples?kind=readout", headers=admin)
+    ).json()
+    assert [i["sidecar"]["clipRole"] for i in readouts["items"]] == ["question"]
+
+
+async def test_same_stamp_as_an_answer_is_a_new_readout_not_a_duplicate(env):
+    client, db, _ = env
+    await _post(client, _bearer(_FOUNDER))
+    resp = await _post(client, _bearer(_FOUNDER), kind="readout")
+    assert resp.status_code == 201 and resp.json()["duplicate"] is False
+    assert len(db.rows) == 2
+    assert db.rows[1].sidecar["kind"] == "readout", "the form's kind is stored"
+
+
+async def test_readout_takes_a_minute_at_48_khz_answers_keep_their_cap(env):
+    client, _, _ = env
+    minute = _wav(60 * 48000 * 2)
+    readout = await _post(client, _bearer(_FOUNDER), kind="readout", audio=minute)
+    assert readout.status_code == 201, readout.text
+    answer = await _post(
+        client, _bearer(_FOUNDER), audio=minute, stamp="20261010-101500-999"
+    )
+    assert answer.status_code == 413
+
+
+async def test_unknown_kind_is_refused(env):
+    client, db, storage = env
+    resp = await _post(client, _bearer(_FOUNDER), kind="music")
+    assert resp.status_code == 400
+    assert db.rows == [] and storage.objects == {}
+
+
+async def test_readout_clips_have_their_own_daily_cap(env, monkeypatch):
+    client, _, _ = env
+    monkeypatch.setenv(routes.DAILY_CAP_ENV, "1")
+    headers = _bearer(_FOUNDER)
+    first = await _post(client, headers, kind="readout", stamp="20261010-101500-001")
+    assert first.status_code == 201
+    capped = await _post(client, headers, kind="readout", stamp="20261010-101500-002")
+    assert capped.status_code == 429
+    answer = await _post(client, headers, stamp="20261010-101500-003")
+    assert answer.status_code == 201, "read-out clips must not use up the answers' cap"

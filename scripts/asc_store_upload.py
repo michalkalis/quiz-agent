@@ -8,10 +8,11 @@ Sources of truth (all in apps/ios-app/Hangs/fastlane/):
   metadata/age_rating.json           age rating questionnaire answers (ageRatingDeclarations attributes)
   Hangs.xcodeproj MARKETING_VERSION  the App Store version string
   store_copy.json                    TestFlight Test Information, What to Test, IAP texts, consumables to create
-  screenshots/<locale>/NN-*.jpg      6.9" iPhone screenshots (1320x2868)
+  screenshots/<locale>/NN-*.jpg      6.9" iPhone screenshots (1320x2868); the .png ones are for custom product pages only
+  store_marketing.json, app_event/   custom product pages + In-App Event (asc_marketing.py, #220 — App Store listing)
 
 Dry run by default (prints what would change). `--apply` writes. Steps are opt-in:
-  python scripts/asc_store_upload.py --steps listing,review,testflight,iap-create,iap-price,iap,iap-mirror,iap-review,screenshots,version,age-rating,beta-group,groups-setup,promote,phased-release [--build 66 [--submit-beta-review]] --apply
+  python scripts/asc_store_upload.py --steps listing,review,testflight,iap-create,iap-price,iap,iap-mirror,iap-review,screenshots,version,age-rating,beta-group,groups-setup,promote,phased-release,custom-pages,event,marketing-review,custom-pages-review,marketing-status [--build 66 [--submit-beta-review]] --apply
 Runs in CI with the ASC_API_* secrets (see .github/workflows/asc-store-upload.yml).
 
 Target app (#234 — Trubbo Beta): ASC_AUDIT_BUNDLE_ID, default the live app com.missinghue.hangs. For
@@ -33,6 +34,8 @@ from decimal import Decimal
 from pathlib import Path
 
 import asc_iap_mirror as mirror
+import asc_marketing as marketing
+import asc_marketing_review as marketing_review
 import requests
 from asc_audit import (
     BASE,
@@ -60,6 +63,31 @@ def txt(path: Path) -> str | None:
     return path.read_text().strip() if path.exists() else None
 
 
+class ApiError(SystemExit):
+    """A refused write; exits like before unless a step catches it (asc_marketing does for the event)."""
+
+
+def api_errors(text: str) -> list[str]:
+    """Every error of an App Store Connect error response, associated errors included, in full:
+    the missing attribute of a 409 is only named in the associated error's detail or source."""
+    try:
+        errors = json.loads(text).get("errors") or []
+    except (ValueError, AttributeError):
+        return [text]
+
+    def line(e: dict, indent: str) -> str:
+        src = e.get("source") or {}
+        where = src.get("pointer") or src.get("parameter")
+        return f"{indent}{e.get('status', '')} {e.get('code')}: {e.get('title')} {e.get('detail')}" + (f" [{where}]" if where else "")
+
+    out = []
+    for e in errors:
+        out.append(line(e, ""))
+        for entity, assoc in ((e.get("meta") or {}).get("associatedErrors") or {}).items():
+            out += [line(a, f"  {entity}: ") for a in assoc]
+    return out or [text]
+
+
 def send(method: str, path: str, body: dict | None = None) -> dict:
     data = (body or {}).get("data")
     shown = data.get("attributes", {}) if isinstance(data, dict) else data  # relationship linkage is a list
@@ -69,8 +97,10 @@ def send(method: str, path: str, body: dict | None = None) -> dict:
     url = path if path.startswith("http") else f"{BASE}{path}"
     r = requests.request(method, url, headers={**HEADERS, "Content-Type": "application/json"}, json=body, timeout=60)
     if r.status_code >= 300:
-        print(f"  !! {r.status_code} {r.text[:600]}")
-        raise SystemExit(1)
+        print(f"  !! {r.status_code} {method} {path}")
+        for msg in api_errors(r.text):
+            print(f"  !!   {msg}")
+        raise ApiError(1)
     return r.json() if r.text else {}
 
 
@@ -354,7 +384,7 @@ def step_screenshots(app_id: str) -> None:
     print("screenshots")
     ver = editable_version(app_id)
     locs = {l["attributes"]["locale"]: l for l in get(f"/appStoreVersions/{ver['id']}/appStoreVersionLocalizations").get("data", [])}
-    for loc in LOCALES:
+    for loc in LOCALES:  # .jpg only: the .png shots belong to custom product pages (store_marketing.json)
         files = sorted((FL / "screenshots" / loc).glob("*.jpg")) or sorted((FL / "screenshots" / loc.split("-")[0]).glob("*.jpg"))
         if not files or loc not in locs:
             print(f"  skip {loc}: {'no files' if not files else 'no version localization yet (run listing first)'}")
@@ -418,10 +448,10 @@ def step_age_rating(app_id: str) -> None:
 
 
 def step_phased_release(app_id: str) -> None:
-    """Release the MARKETING_VERSION over Apple's 7-day phased rollout (#207 task 207.3).
+    """Release the MARKETING_VERSION to everyone at once (founder, 2026-12-03; replaces #207 task 207.3).
 
-    A phased release can be attached until the version goes live; it starts INACTIVE and
-    Apple activates it on release, so a bad build reaches ~1 % of auto-updaters first.
+    No phased rollout is ever attached. A rollout that is still running (ACTIVE or PAUSED)
+    is completed, so every App Store user gets the version immediately.
     """
     print("phased-release")
     v = marketing_version()
@@ -433,13 +463,16 @@ def step_phased_release(app_id: str) -> None:
     cur = get(f"/appStoreVersions/{ver['id']}/appStoreVersionPhasedRelease")
     if "_error" in cur:
         raise SystemExit(f"  !! {cur}")
-    if cur.get("data"):
-        a = cur["data"]["attributes"]
-        print(f"  phased release: {a.get('phasedReleaseState')} day {a.get('currentDayNumber')}")
+    if not cur.get("data"):
+        print("  no phased release: goes to everyone on release")
         return
-    send("POST", "/appStoreVersionPhasedReleases", {"data": {
-        "type": "appStoreVersionPhasedReleases", "attributes": {"phasedReleaseState": "INACTIVE"},
-        "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
+    a = cur["data"]["attributes"]
+    print(f"  phased release: {a.get('phasedReleaseState')} day {a.get('currentDayNumber')}")
+    if a.get("phasedReleaseState") == "INACTIVE":  # not live yet: drop it so the release goes to everyone
+        send("DELETE", f"/appStoreVersionPhasedReleases/{cur['data']['id']}", None)
+    elif a.get("phasedReleaseState") in ("ACTIVE", "PAUSED"):
+        send("PATCH", f"/appStoreVersionPhasedReleases/{cur['data']['id']}", {"data": {
+            "type": "appStoreVersionPhasedReleases", "id": cur["data"]["id"], "attributes": {"phasedReleaseState": "COMPLETE"}}})
 
 
 PUBLIC_GROUP = "Public beta"
@@ -628,6 +661,16 @@ def main() -> int:
         step_promote(app_id, copy, args.build, args.group)
     if "phased-release" in steps:
         step_phased_release(app_id)
+    if "custom-pages" in steps:
+        marketing.step_custom_pages(sys.modules[__name__], app_id)
+    if "event" in steps:
+        marketing.step_event(sys.modules[__name__], app_id)
+    if "marketing-review" in steps:  # after the two above: submits what they prepared
+        marketing_review.step_marketing_review(sys.modules[__name__], app_id)
+    if "custom-pages-review" in steps:
+        marketing_review.step_custom_pages_review(sys.modules[__name__], app_id)
+    if "marketing-status" in steps:  # read only
+        marketing_review.step_marketing_status(sys.modules[__name__], app_id)
     return 0
 
 

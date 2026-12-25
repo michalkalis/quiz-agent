@@ -91,8 +91,11 @@ extension VoiceCommandCoordinator {
         guard mayCaptureAudio else { return nil }
 
         switch quizState() {
+        // #257.5: Home, between quizzes, only while the façade says it is armed.
+        case .idle: return isHomeStartArmed() ? .home : nil
         case .askingQuestion: return .question
         case .processing: return isNoAnswerSheet() ? .noAnswer : .confirmation
+        case .showingResult: return resultNextCommandArmed() ? .result : nil
         case .error: return .error
         case .finished: return .setEnd
         default: return nil // startingQuiz / skipping / recording
@@ -129,14 +132,6 @@ extension VoiceCommandCoordinator {
         return commandCapturePhase == .listening ? .listening : .readingBack
     }
 
-    /// The sheet's hint sentence for either `SheetListenerState` case — the
-    /// words are the same whether the listener has reported LIVE yet or not,
-    /// so the `.readingBack` pill can show them too instead of going blank.
-    var sheetHint: String? {
-        guard sheetListenerState != nil else { return nil }
-        return VoiceCommandLexicon.hint(on: isNoAnswerSheet() ? .noAnswer : .confirmation, language: commandLanguage)
-    }
-
     /// Arm or tear down the command/VAD listener to match the current window.
     /// Idempotent (the underlying choke points are).
     func syncCommandListenerWindow() async {
@@ -152,10 +147,13 @@ extension VoiceCommandCoordinator {
         if let screen = currentCommandScreen {
             // #136 (founder decision B): set-end listening runs under the QUIET
             // mixable session — external audio keeps playing while the app
-            // waits for "again". In-quiz windows keep whatever session
+            // waits for "next". In-quiz windows keep whatever session
             // startNewQuiz configured (ducking included).
-            if screen == .setEnd {
-                configureQuietListeningSession()
+            if screen == .setEnd || screen == .home {
+                await configureQuietListeningSession()
+                // CARQUIZ-X: the switch suspends; if the window moved on
+                // meanwhile, arm the window that is current now.
+                guard currentCommandScreen == screen else { return await syncCommandListenerWindow() }
                 // #208.5: a quiz engine still up here would keep `.voiceChat`
                 // (call volume) there; the restart below comes up without it.
                 if silenceDetectionService.voiceProcessingStatus?.armed == true {
@@ -241,6 +239,24 @@ extension VoiceCommandCoordinator {
         }
         taskBag.add(task, key: .commandListener)
         startCommandSpeechConsumer()
+        startCommandLevelFeed()
+    }
+
+    /// #263.5 (founder 2026-12-14, car test: "while I speak a command nothing
+    /// reacts"): the orb of every listening voice button follows the listener's
+    /// own mic level, smoothed like the recording button's. While the app
+    /// speaks, or an answer is recorded (that surface has its own meter), the
+    /// level is the app's own voice or not this listener's: held at rest.
+    private func startCommandLevelFeed() {
+        let levels = silenceDetectionService.makeInputLevelStream()
+        let meter = inputLevel
+        let task = Task { [weak self] in
+            for await level in levels {
+                guard let self, !Task.isCancelled else { break }
+                meter.ingest(self.isPlayingTTS() || self.isRecordingActive ? 0 : Double(level.normalized))
+            }
+        }
+        taskBag.add(task, key: .commandInputLevel)
     }
 
     /// #122 follow-up (TF 2026-10-07, founder: no feedback that the app heard a
@@ -263,6 +279,8 @@ extension VoiceCommandCoordinator {
     func stopCommandConsumer() {
         taskBag.cancel(.commandListener)
         taskBag.cancel(.commandSpeechEvents)
+        taskBag.cancel(.commandInputLevel)
+        inputLevel.reset()
         flushUtteranceLog(screen: currentCommandScreen, outcome: "listenerStopped") // #208.7
         closeCommandWindowReport()
         // #208.7: a listener kept up through a read is gone — nothing may

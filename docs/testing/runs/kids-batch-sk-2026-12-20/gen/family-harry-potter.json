@@ -1,0 +1,382 @@
+[
+ {
+  "pilot_id": "hp-b01",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Kto daroval Harrymu sovu Hedvigu k narodeninám?",
+  "possible_answers": null,
+  "correct_answer": "Hagrid",
+  "alternative_answers": [
+   "Rubeus Hagrid"
+  ],
+  "explanation": "Snežnú sovu Hedvigu dostal Harry ako darček k narodeninám od Rubeusa Hagrida.",
+  "source_url": "https://en.wikipedia.org/wiki/Hedwig_(Harry_Potter)",
+  "source_excerpt": "Harry's snowy owl, whom he got as a birthday gift from Rubeus Hagrid in Philosopher's Stone"
+ },
+ {
+  "pilot_id": "hp-b02",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Akú prácu robia Hermionini rodičia?",
+  "possible_answers": {
+   "a": "Sú zubári",
+   "b": "Sú učitelia",
+   "c": "Sú kuchári",
+   "d": "Sú lekárnici"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Hermionini rodičia sú zubári a nevedia čarovať.",
+  "source_url": "https://en.wikipedia.org/wiki/Hermione_Granger",
+  "source_excerpt": "Rowling said that Hermione's parents, two Muggle dentists, are somewhat bemused by their \"odd\" daughter"
+ },
+ {
+  "pilot_id": "hp-b03",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Čoho sa Ron Weasley bojí najviac zo všetkého?",
+  "possible_answers": null,
+  "correct_answer": "Pavúkov",
+  "alternative_answers": [
+   "Pavúky",
+   "Pavúka"
+  ],
+  "explanation": "Pavúky sú pre Rona tá najhoršia nočná mora.",
+  "source_url": "https://en.wikipedia.org/wiki/Ron_Weasley",
+  "source_excerpt": "During a journey into the Forbidden Forest, Ron is forced to encounter his worst nightmare: spiders."
+ },
+ {
+  "pilot_id": "hp-b04",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "S kým má Harry Potter narodeniny v ten istý deň?",
+  "possible_answers": {
+   "a": "S Ronom",
+   "b": "So spisovateľkou J. K. Rowlingovou",
+   "c": "S Hermionou",
+   "d": "S Hagridom"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "Rowlingová dala Harrymu svoj vlastný dátum narodenia, 31. júl.",
+  "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_(character)",
+  "source_excerpt": "Although Rowling gave Harry her own birth date of 31 July"
+ },
+ {
+  "pilot_id": "hp-b05",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Čo musia urobiť žiaci Bystrohlavu, aby sa dostali do svojej veže?",
+  "possible_answers": null,
+  "correct_answer": "Vyriešiť hádanku",
+  "alternative_answers": [
+   "Uhádnuť hádanku",
+   "Odpovedať na hádanku",
+   "Hádanku"
+  ],
+  "explanation": "Spálne Bystrohlavu sú vo veži a dnu sa dostaneš, len keď vyriešiš hádanku.",
+  "source_url": "https://en.wikipedia.org/wiki/Hogwarts",
+  "source_excerpt": "The dormitories are in Ravenclaw Tower, and students must solve a riddle to gain entry."
+ },
+ {
+  "pilot_id": "hp-b06",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "hard",
+  "type": "text",
+  "shape": "open",
+  "question": "Pod ktorou miestnosťou na Rokforte majú spálne žiaci Bifľomoru?",
+  "possible_answers": null,
+  "correct_answer": "Pod kuchyňou",
+  "alternative_answers": [
+   "Pod kuchyňami",
+   "Kuchyňa",
+   "Pod kuchyňou Veľkej siene"
+  ],
+  "explanation": "Spálne Bifľomoru ležia pod kuchyňami Veľkej siene.",
+  "source_url": "https://en.wikipedia.org/wiki/Hogwarts",
+  "source_excerpt": "Their dormitories are located underneath the kitchens of the Great Hall,"
+ },
+ {
+  "pilot_id": "hp-b07",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "V ktorej krajine leží Rokfort?",
+  "possible_answers": {
+   "a": "V Anglicku",
+   "b": "V Škótsku",
+   "c": "V Írsku",
+   "d": "Vo Walese"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "Podľa oficiálnej stránky Wizarding World založili Rokfort na Škótskej vysočine.",
+  "source_url": "https://en.wikipedia.org/wiki/Hogwarts",
+  "source_excerpt": "The Wizarding World website states that Hogwarts was founded in the Highlands of Scotland"
+ },
+ {
+  "pilot_id": "hp-b08",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Koľko bodov dostane tím v metlobale za jeden gól?",
+  "possible_answers": null,
+  "correct_answer": "Desať",
+  "alternative_answers": [
+   "10",
+   "Desať bodov"
+  ],
+  "explanation": "Gól padne, keď hráč hodí loptu cez jednu z troch obručí súpera, a stojí desať bodov.",
+  "source_url": "https://en.wikipedia.org/wiki/Quidditch_(Harry_Potter)",
+  "source_excerpt": "They must attempt to score goals (worth 10 points) by throwing it through one of the opponents' three hoops."
+ },
+ {
+  "pilot_id": "hp-b10",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Koľko filmov natočili podľa siedmej, poslednej knihy o Harrym Potterovi?",
+  "possible_answers": null,
+  "correct_answer": "Dva",
+  "alternative_answers": [
+   "2",
+   "Dva filmy"
+  ],
+  "explanation": "Siedmu a poslednú knihu, Dary smrti, rozdelili na dva celovečerné filmy.",
+  "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_(film_series)",
+  "source_excerpt": "Harry Potter and the Deathly Hallows, the seventh and final novel in the series, was adapted into two feature-length parts."
+ },
+ {
+  "pilot_id": "hp-b11",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Koľko rokov mala Emma Watsonová, keď ju vybrali hrať Hermionu?",
+  "possible_answers": null,
+  "correct_answer": "Desať",
+  "alternative_answers": [
+   "10",
+   "Desať rokov"
+  ],
+  "explanation": "Keď vyberali hercov, Emma Watsonová mala desať rokov a Rupert Grint jedenásť.",
+  "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_(film_series)",
+  "source_excerpt": "Grint was eleven years old and Watson ten at the time they were cast."
+ },
+ {
+  "pilot_id": "hp-b12",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Spisovateľka J. K. Rowlingová si písmeno K v mene vybrala podľa jednej príbuznej. Podľa koho?",
+  "possible_answers": null,
+  "correct_answer": "Podľa starej mamy",
+  "alternative_answers": [
+   "Podľa babky",
+   "Podľa babičky",
+   "Stará mama",
+   "Babka",
+   "Podľa Kathleen"
+  ],
+  "explanation": "Písmeno K si vybrala podľa starej mamy z otcovej strany, ktorá sa volala Kathleen.",
+  "source_url": "https://en.wikipedia.org/wiki/J._K._Rowling",
+  "source_excerpt": "She chose K as the second initial, from her paternal grandmother Kathleen Rowling,"
+ },
+ {
+  "pilot_id": "hp-b13",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Kde J. K. Rowlingová často písala?",
+  "possible_answers": {
+   "a": "V kaviarňach",
+   "b": "V knižnici",
+   "c": "Na lavičke v parku",
+   "d": "V škole"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Rowlingová často písala v kaviarňach, napríklad v kaviarni Nicolson's.",
+  "source_url": "https://en.wikipedia.org/wiki/J._K._Rowling",
+  "source_excerpt": "She often wrote in cafés, including Nicolson's, part-owned by her brother-in-law."
+ },
+ {
+  "pilot_id": "hp-b14",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Hipogrif je sčasti orol. Aké zviera je jeho druhá časť?",
+  "possible_answers": null,
+  "correct_answer": "Kôň",
+  "alternative_answers": [
+   "Koník"
+  ],
+  "explanation": "Hipogrif je čarovný tvor, ktorý je sčasti orol a sčasti kôň.",
+  "source_url": "https://en.wikipedia.org/wiki/Magical_creatures_in_Harry_Potter",
+  "source_excerpt": "A creature that is part-eagle, part-horse."
+ },
+ {
+  "pilot_id": "hp-b15",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Čo dokážu slzy fénixa?",
+  "possible_answers": null,
+  "correct_answer": "Liečiť",
+  "alternative_answers": [
+   "Liečia",
+   "Uzdravovať",
+   "Hojiť rany",
+   "Liečiť rany"
+  ],
+  "explanation": "Slzy fénixa majú liečivú moc.",
+  "source_url": "https://en.wikipedia.org/wiki/Magical_creatures_in_Harry_Potter",
+  "source_excerpt": "It can carry immensely heavy loads and its tears have healing properties."
+ },
+ {
+  "pilot_id": "hp-b16",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Čarovný tvor niffler je posadnutý zbieraním vecí. Akých?",
+  "possible_answers": null,
+  "correct_answer": "Lesklých",
+  "alternative_answers": [
+   "Lesklé veci",
+   "Ligotavých",
+   "Trblietavých",
+   "Lesklých vecí"
+  ],
+  "explanation": "Niffleri zbierajú lesklé veci a ukladajú si ich do vrecka, ktoré nemá dno.",
+  "source_url": "https://en.wikipedia.org/wiki/Magical_creatures_in_Harry_Potter",
+  "source_excerpt": "Nifflers are obsessed with hoarding shiny objects, which they store in their bottomless pouch."
+ },
+ {
+  "pilot_id": "hp-b17",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Koľko hláv má obrovský pes Fluffy, ktorý v prvej knihe stráži Kameň mudrcov?",
+  "possible_answers": null,
+  "correct_answer": "Tri",
+  "alternative_answers": [
+   "3",
+   "Tri hlavy"
+  ],
+  "explanation": "Fluffy je obrovský pes s tromi hlavami, ktorý stráži Kameň mudrcov.",
+  "source_url": "https://en.wikipedia.org/wiki/Magical_creatures_in_Harry_Potter",
+  "source_excerpt": "a giant three-headed dog named Fluffy guards the Philosopher's Stone"
+ },
+ {
+  "pilot_id": "hp-b18",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Kúzlo Wingardium Leviosa zdvihne veci do vzduchu. Na čom ho žiaci najprv skúšajú?",
+  "possible_answers": {
+   "a": "Na pierkach",
+   "b": "Na stoloch",
+   "c": "Na kotlíkoch",
+   "d": "Na metlách"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Žiaci najprv skúšali kúzlo na menších a ľahších veciach, napríklad na pierkach.",
+  "source_url": "https://www.harrypotter.com/fact-file/spells/the-levitation-charm",
+  "source_excerpt": "Although students first experimented on smaller, lighter objects such as feathers"
+ },
+ {
+  "pilot_id": "hp-b19",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Akej farby oči má Harry Potter v knihách?",
+  "possible_answers": null,
+  "correct_answer": "Zelené",
+  "alternative_answers": [
+   "Zelenej",
+   "Jasne zelené"
+  ],
+  "explanation": "Harry má jasne zelené oči po svojej mame.",
+  "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_(character)",
+  "source_excerpt": "his mother's bright green eyes"
+ },
+ {
+  "pilot_id": "hp-b20",
+  "category": "family-harry-potter",
+  "topic": "Harry Potter",
+  "age_band": "kids_10_12",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Čím je poháňaná skutočná lokomotíva, ktorá vo filmoch hrá Rokfortský expres?",
+  "possible_answers": null,
+  "correct_answer": "Parou",
+  "alternative_answers": [
+   "Para",
+   "Na paru",
+   "Parný stroj",
+   "Parná"
+  ],
+  "explanation": "Vo filmoch hrala Rokfortský expres skutočná parná lokomotíva Olton Hall.",
+  "source_url": "https://en.wikipedia.org/wiki/Hogwarts_Express",
+  "source_excerpt": "The 5972 Olton Hall steam engine was used as the Hogwarts Express in the Harry Potter films."
+ }
+]

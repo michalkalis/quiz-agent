@@ -43,8 +43,11 @@ struct EmptyAnswerRetryTests {
         return (vm, silence, network, audio)
     }
 
-    /// Record something the backend cannot understand (the car-test 400).
+    /// Record speech the backend cannot understand (the car-test 400). #243.4:
+    /// the voice detector heard the player — a window that heard nothing goes
+    /// back to thinking instead (`SilenceBackToThinkingTests`).
     private func recordUnderstoodAsNothing(_ vm: QuizViewModel, _ silence: MockSilenceDetectionService) async {
+        vm.recordingCoordinator.noteSpeechStarted()
         silence.simulateAnswerAudio(Data(count: 16000))
         await vm.recordingCoordinator.stopRecordingAndSubmit()
     }
@@ -167,7 +170,7 @@ struct EmptyAnswerRetryTests {
     /// WHY: muted means no spoken line — which is exactly when the driver needs
     /// the written one to know why the mic opened again. TF build 90: it is
     /// the open mic's own state line, not a free line under the question.
-    @Test("muted: the open mic's bar says why it opened again")
+    @Test("muted: the screen says why the mic opened again")
     func mutedRetryLineOnQuestionScreen() async throws {
         let (vm, silence, network, _) = makeVM(clock: TestClock())
         vm.settings.isMuted = true
@@ -180,9 +183,10 @@ struct EmptyAnswerRetryTests {
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            let bar = try tree.find(viewWithAccessibilityIdentifier: "listen-bar")
-            #expect(throws: Never.self) { try bar.find(text: "Didn't catch that") }
-            #expect(throws: Never.self) { try bar.find(text: "Say your answer") }
+            // #257 (2026-12-11): the hint replaces "Listening…" inside the recording bar,
+            // so a muted player still learns why the mic reopened.
+            let note = try tree.find(viewWithAccessibilityIdentifier: "question.stop.label")
+            #expect(try note.text().string() == "Didn't catch that")
             #expect(throws: (any Error).self, "no free hint line under the question") {
                 try tree.find(viewWithAccessibilityIdentifier: "question.retryHint")
             }
@@ -283,10 +287,10 @@ struct NoAnswerSheetViewTests {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
-            noAnswerCaptured: noAnswer
+            noAnswerCaptured: noAnswer,
+            onRepeatQuestion: {}
         )
     }
 
@@ -309,6 +313,45 @@ struct NoAnswerSheetViewTests {
             return ids.contains(id)
         }).compactMap { try? $0.accessibilityIdentifier() }
         #expect(order == ids, "Again must keep its place on the left")
+    }
+
+    /// WHY (#243.4, B2): the sheet had no way back to the question. "Repeat
+    /// question" calls back so the question is read again. #257 (founder
+    /// 2026-12-11): it sits up under "Nothing heard", so the bottom row holds
+    /// only the two decisions, Again and Next, like every other sheet's pair.
+    @Test("the second-miss sheet offers Repeat question under the heading; the bottom row is Again + Next only")
+    func offersRepeatQuestion() throws {
+        var repeated = false
+        let view = AnswerConfirmationView(
+            isProcessing: false,
+            transcribedAnswer: .constant(""),
+            autoConfirmCountdown: 0,
+            autoConfirmEnabled: true,
+            onConfirm: {},
+            onReRecord: {},
+            noAnswerCaptured: true,
+            onRepeatQuestion: { repeated = true }
+        )
+        let tree = try view.inspect()
+        try tree.find(viewWithAccessibilityIdentifier: "confirmation.repeatQuestion").find(ViewType.Button.self).tap()
+        #expect(repeated)
+        let ids = ["confirmation.repeatQuestion", "confirmation.reRecord", "confirmation.skip"]
+        let order = tree.findAll(where: { view in
+            guard let id = try? view.accessibilityIdentifier() else { return false }
+            return ids.contains(id)
+        }).compactMap { try? $0.accessibilityIdentifier() }
+        #expect(order == ids)
+        // #263.5: the button sits inside the orb-level wrapper, so the row is the nearest enclosing stack.
+        let bottomRow = try tree.find(viewWithAccessibilityIdentifier: "confirmation.reRecord").find(ViewType.HStack.self, relation: .parent)
+        #expect(throws: (any Error).self, "Repeat is not in the bottom row") {
+            try bottomRow.find(viewWithAccessibilityIdentifier: "confirmation.repeatQuestion")
+        }
+        #expect(throws: Never.self, "Next is in the bottom row") {
+            try bottomRow.find(viewWithAccessibilityIdentifier: "confirmation.skip")
+        }
+        #expect(throws: (any Error).self, "only the no-answer sheet offers it") {
+            try makeView(noAnswer: false).inspect().find(viewWithAccessibilityIdentifier: "confirmation.repeatQuestion")
+        }
     }
 
     /// WHY: an empty field the driver cleared while editing is not a miss —

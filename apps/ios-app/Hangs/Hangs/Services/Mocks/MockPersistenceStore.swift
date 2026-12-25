@@ -55,6 +55,13 @@ final class MockPersistenceStore: PersistenceStoreProtocol {
         savedSettings ?? QuizSettings.default
     }
 
+    /// #231: nil = the language never follows the phone (UI tests seed theirs).
+    var unchosenPhoneLanguage: String?
+
+    func markLanguageChosen() {
+        unchosenPhoneLanguage = nil
+    }
+
     // MARK: - Question History
 
     func addQuestionId(_ id: String) {
@@ -138,6 +145,36 @@ final class MockPersistenceStore: PersistenceStoreProtocol {
 
     func setVoiceLimitNoticeMonth(_ resetsAt: String) {
         voiceLimitNoticeMonth = resetsAt
+    }
+
+    var plusVoiceWarningMonth: String?
+
+    func setPlusVoiceWarningMonth(_ resetsAt: String) {
+        plusVoiceWarningMonth = resetsAt
+    }
+
+    // MARK: - No-answer offer (#243.4)
+
+    var noAnswerOfferHeardCount: Int = 0
+
+    func incrementNoAnswerOfferHeardCount() {
+        noAnswerOfferHeardCount += 1
+    }
+
+    var homeTilesTouched = false
+
+    func markHomeTilesTouched() {
+        homeTilesTouched = true
+    }
+}
+
+extension MockPersistenceStore {
+    /// A store whose Home tiles were already touched: the tiles' attention
+    /// breath never stops, so a pixel snapshot of Home would catch it mid-way.
+    static func stillHome() -> MockPersistenceStore {
+        let store = MockPersistenceStore()
+        store.homeTilesTouched = true
+        return store
     }
 }
 #endif

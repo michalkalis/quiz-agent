@@ -105,6 +105,13 @@ protocol NetworkServiceProtocol: Sendable {
     /// #239: `DELETE /daily-challenge/crew/{member_id}` — both stop seeing
     /// each other in the table.
     func removeDailyCrewMember(memberId: String) async throws
+    /// #255: `POST /sessions/{id}/questions/{question_id}/report`. Returns the
+    /// report id (the same one for an unchanged resend). 404 = not this
+    /// player's quiz or not a question of it; 429 = `reportLimit`.
+    func reportQuestion(_ report: PendingQuestionReport) async throws -> String
+    /// #255 step 255.5: `POST /sessions/{id}/questions/{question_id}/accept-answer`,
+    /// no body. 409 = the point cannot be given; 404 = not this player's quiz.
+    func acceptAnswer(sessionId: String, questionId: String) async throws -> AcceptAnswerResult
 }
 
 /// #232/#239: test doubles that never share answer like the server with the switch off.
@@ -138,6 +145,16 @@ extension NetworkServiceProtocol {
 
     func removeDailyCrewMember(memberId _: String) async throws {
         throw NetworkError.serverError(statusCode: 404, message: "Daily challenge is off")
+    }
+
+    /// #255: like a server without the report endpoint.
+    func reportQuestion(_: PendingQuestionReport) async throws -> String {
+        throw NetworkError.serverError(statusCode: 404, message: "Not Found")
+    }
+
+    /// #255 step 255.5: like a server without the accept-answer endpoint.
+    func acceptAnswer(sessionId _: String, questionId _: String) async throws -> AcceptAnswerResult {
+        throw NetworkError.serverError(statusCode: 404, message: "Not Found")
     }
 }
 
@@ -282,6 +299,12 @@ actor NetworkService: NetworkServiceProtocol {
             }
             if let limitError = try? JSONDecoder().decode(QuotaLimitErrorWrapper.self, from: data) {
                 throw NetworkError.quotaLimitReached(limitError.detail)
+            }
+            // #255: the per-account report limits (a minute, a day).
+            if let coded = try? JSONDecoder().decode(AnswerRetryWrapper.self, from: data),
+               coded.detail.code.hasPrefix("report_limit_")
+            {
+                throw NetworkError.reportLimit(daily: coded.detail.code == "report_limit_daily")
             }
             throw NetworkError.serverError(statusCode: 429, message: "Rate limited")
         }
@@ -832,6 +855,12 @@ actor NetworkService: NetworkServiceProtocol {
     /// consented mode is on; a 403 or another permanent 4xx makes the uploader
     /// drop that recording.
     func uploadVoiceSample(stamp: String, wav: Data, sidecarJSON: Data) async throws {
+        try await uploadVoiceSample(stamp: stamp, wav: wav, sidecarJSON: sidecarJSON, kind: nil)
+    }
+
+    /// `kind` (#263.8): `readout` for a read-out clip; `nil` sends no field,
+    /// which the server takes as an answer, exactly as before.
+    func uploadVoiceSample(stamp: String, wav: Data, sidecarJSON: Data, kind: String?) async throws {
         let endpoint = baseURL.appendingPathComponent("/api/v1/voice-samples")
         let boundary = UUID().uuidString
         var request = URLRequest(url: endpoint)
@@ -848,6 +877,7 @@ actor NetworkService: NetworkServiceProtocol {
         appendField("consent", Data("true".utf8))
         appendField("stamp", Data(stamp.utf8))
         appendField("sidecar", sidecarJSON)
+        if let kind { appendField("kind", Data(kind.utf8)) }
         body.append(Data("--\(boundary)\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"\(stamp).wav\"\r\n".utf8))
         body.append(Data("Content-Type: audio/wav\r\n\r\n".utf8))
         body.append(wav)
@@ -1181,6 +1211,9 @@ enum NetworkError: LocalizedError {
     /// question of the extra category. Not a failure — a calm message, never
     /// the reset-history offer.
     case extraCategoryExhausted
+    /// #255: too many question reports from this account, in the last minute
+    /// or today (`report_limit_minute` / `report_limit_daily`).
+    case reportLimit(daily: Bool)
 
     var isExtraCategoryAnswer: Bool {
         switch self {
@@ -1222,6 +1255,8 @@ enum NetworkError: LocalizedError {
             return ExtraCategoryNotice.invalid
         case .extraCategoryExhausted:
             return ExtraCategoryNotice.exhausted
+        case let .reportLimit(daily):
+            return daily ? QuestionReportNotice.limitDaily.message : QuestionReportNotice.limitMinute.message
         }
     }
 }

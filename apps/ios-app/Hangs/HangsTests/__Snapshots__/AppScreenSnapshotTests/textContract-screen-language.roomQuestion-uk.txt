@@ -1,14 +1,13 @@
 # texts
-Гра разом
 1/2
 M
 Michal
 P
 Peťo
-20 с
-на відповідь
 SCIENCE & NATURE
 Which planet has the most known moons?
+Подумай
+20 s
 A
 Jupiter
 B
@@ -20,13 +19,15 @@ Neptune
 Інші побачать твою відповідь лише після питання.
 # identifiers
 room.close
+question.mute
 question.progress
 question.counter
 room.question.players
-room.question.timer
 question.category
-room.guestReadAloud
 question.text
+room.question.bar
+listen-bar
+listen-bar.seconds
 mcq.option.a
 mcq.option.b
 mcq.option.c

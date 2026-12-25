@@ -27,7 +27,7 @@ Nothing pending and no open comments → go to step 4.
 
 Founder rules: nothing critical may break; **visual changes only through a before/after review**.
 
-1. Ask in-session (one `AskUserQuestion`, up to 4 items per call) for each catalog proposal, conflict and comment: **apply** / **reject** / **later**. Show the catalog value next to the app value in plain words; for a conflict, explain both sides. Product calls are the founder's; don't decide them.
+1. Ask on a `/decide` page (never only in chat; founder, 2026-12-17) for each catalog proposal, conflict and comment: **apply** / **reject** / **later**. Show the catalog value next to the app value in plain words; for a conflict, explain both sides. Product calls are the founder's; don't decide them.
 2. For the items marked apply, work on a branch `design/sync-<slug>` from `main`:
    - Token values live only in `apps/ios-app/Hangs/Hangs/Utilities/Theme.swift` (the report gives the line). Change the palette value when every user of that base value should follow; otherwise add a new `Palette` entry and point only this semantic token at it. Keep the `///` doc comment true.
    - A comment about a component changes that component's source, and adds a sample state in `HangsTests/ComponentSamples+*.swift` if the comment is about a state we don't freeze yet.

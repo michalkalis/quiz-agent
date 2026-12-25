@@ -389,13 +389,15 @@ async def test_a_machine_killed_holding_the_lease_does_not_freeze_the_room(
     await two.lobby(["jana"])
     await two.start()
     dead = LeaseStore(two.db)
-    assert await dead.try_acquire(f"session:{two.session_id}", "killed-machine", 0.5)
+    # Long enough that a slow CI runner still reaches the lease while the dead
+    # machine holds it (at 0.5 s it had expired first and nothing waited).
+    assert await dead.try_acquire(f"session:{two.session_id}", "killed-machine", 3.0)
 
     resp = await two.answer(two.b, "jana", "b")
 
     assert resp.status_code == 200, resp.text
     assert two.b.leases.refused.is_set()  # it did wait for the dead holder
-    assert m.SESSION_LEASE_WAIT_S > 0.5
+    assert m.SESSION_LEASE_WAIT_S > 3.0
     rnd = (await two.stored()).room_game.current
     assert await two.pid("jana") in rnd.answers
 

@@ -31,6 +31,8 @@ for _var in (
     "GITHUB_TRIAGE_DISPATCH_TOKEN",
     "SENTRY_TRIAGE_TOKEN",
     "ASC_WEBHOOK_SECRET",
+    # #255 255.4: a question pull mails the founder; never from a test run.
+    "ALERT_SMTP_PASSWORD",
 ):
     os.environ[_var] = ""
 

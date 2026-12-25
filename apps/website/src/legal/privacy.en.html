@@ -1,5 +1,5 @@
 <h1>Privacy Policy · Trubbo</h1>
-<p class="meta">Effective: November 18, 2026</p>
+<p class="meta">Effective: December 18, 2026</p>
 
 <h2>Who we are</h2>
 <p>Trubbo (a voice-first trivia quiz app) is operated by missinghue s.r.o., company ID (IČO) 07288093, with its registered office at Kotěrova 1588/2a, Dejvice, 160 00 Prague 6, Czech Republic ("we"). We are the controller of your personal data. Contact: <a href="mailto:hello@missinghue.com">hello@missinghue.com</a>.</p>
@@ -8,7 +8,7 @@
 <ul>
 <li><strong>Account &amp; identifiers:</strong> an anonymous identifier and sign-in tokens created on first launch, and a device integrity key from Apple (App Attest) that protects the free tier against abuse. If you optionally sign in with Apple, we also process the stable identifier Apple assigns to you; we do not request your name or e-mail from Apple.</li>
 <li><strong>Voice:</strong> recordings of your spoken answers are sent to our server and converted to text by a speech recognition provider; we do not store them (exception: the test version with your consent, see below). Voice commands such as “skip” are recognized on your device and never leave it. We store the text of your answer as part of your quiz history. When the app reads your answer back to you, its text is turned into speech by a speech provider.</li>
-<li><strong>Quiz activity:</strong> answers, scores, daily challenge results, monthly usage counts (for the free-tier limit), question ratings.</li>
+<li><strong>Quiz activity:</strong> answers, scores, daily challenge results, monthly usage counts (for the free-tier limit), question ratings. We also keep which questions from our library we have served you and when, so that they do not repeat even after you reinstall the app or change phones. In a game together this is kept for every player, and when you sign in with Apple the list moves to your account. Deleting your data deletes it too.</li>
 <li><strong>Purchases:</strong> subscription and pack status. Payments are handled entirely by Apple; we never see your card details.</li>
 <li><strong>Diagnostics:</strong> crash and error reports and technical logs (Sentry) so we can fix problems. They do not contain the text of your answers or of what you said.</li>
 <li><strong>Usage statistics:</strong> in-app events (for example a started quiz or a viewed subscription offer), stored in our own database without advertising identifiers, so we can improve the app.</li>
@@ -17,6 +17,7 @@
 <li><strong>Playing together:</strong> when you start or join a game, the other players in it see the name you enter, your points and, once revealed, your answers. At the end of the game the host sees whether you left the app during a question (an incoming call does not count). So that a game can be found on the same Wi-Fi, the server compares the public IP address of the guest's network with the host's (for IPv6 only its network part); we store the host's network with the game, and a game is listed only for 30 minutes after it starts. Deleting the host's data deletes their games too.</li>
 <li><strong>Custom packs:</strong> the topic you enter when ordering a pack.</li>
 <li><strong>Feedback:</strong> what you send us in the feedback form: your text, a screenshot of the current screen (you can remove it before sending), a voice message if you choose to record one, technical details (device model, iOS and app version, language, quiz state) and a recent app log, which may contain the recognized text of your recent answers.</li>
+<li><strong>Question reports:</strong> when you report a problem with a question during a quiz, we store the reasons you pick, a note if you type or dictate one (up to 500 characters), your answer to that question and how it was graded, the question, quiz and language, the app version and whether it is the App Store or test version, and the kind of game. The report is linked to your anonymous identifier or account. Deleting your data deletes it too.</li>
 </ul>
 <p>We show no ads and do not track you across other companies' apps.</p>
 
@@ -46,7 +47,7 @@
 <ul>
 <li><strong>Hetzner Online GmbH</strong> (Germany): hosting of our servers and database, located in the EU (Germany).</li>
 <li><strong>Fly.io, Inc.</strong> (USA): forwarding of requests from older versions of the app to our servers.</li>
-<li><strong>ElevenLabs</strong> (Eleven Labs Inc., USA): reading questions and answers aloud (speech synthesis).</li>
+<li><strong>ElevenLabs</strong> (Eleven Labs Inc., USA): reading questions and answers aloud (speech synthesis) and, as a backup, converting your spoken answer to text when OpenAI hears nothing in it or is unavailable.</li>
 <li><strong>OpenAI</strong> (OpenAI Ireland Ltd, with processing in the USA): converting your spoken answers to text, backup evaluation of your answers, and backup speech synthesis.</li>
 <li><strong>Anthropic</strong> (Anthropic Ireland, Limited, with processing in the USA): evaluating your spoken and typed answers, generating packs from your topic.</li>
 <li><strong>Amazon Web Services</strong> (Amazon Web Services EMEA SARL, with processing in the USA): Amazon Bedrock, generating and checking packs from your topic.</li>
@@ -55,7 +56,7 @@
 <li><strong>Sentry</strong> (Functional Software, Inc., USA): error diagnostics, data stored in the EU (Frankfurt).</li>
 <li><strong>Cloudflare, Inc.</strong> (USA): storage of answer recordings in the test version, of database backups for point in time recovery (stored in the EU) and of the cache of spoken question audio.</li>
 <li><strong>ImprovMX</strong> and <strong>Resend</strong> (USA): receiving and sending e-mail when you write to us at hi@trubbo.app.</li>
-<li><strong>GitHub, Inc.</strong> (USA): storage of our encrypted database backups and hosting of this website (technical access data such as IP addresses; the website uses no cookies and no analytics).</li>
+<li><strong>GitHub, Inc.</strong> (USA): storage of our encrypted database backups and hosting of this website (technical access data such as IP addresses; [[web-stats]]).</li>
 </ul>
 <p>Apple acts as an independent controller for the App Store, payments, Sign in with Apple and App Attest, under its own privacy policy.</p>
 
@@ -77,7 +78,8 @@
 <p>Under the GDPR you have the right of access, rectification, erasure, restriction, portability and objection. Exercise them via <a href="mailto:hello@missinghue.com">hello@missinghue.com</a>. You may also lodge a complaint with the Czech Office for Personal Data Protection (Úřad pro ochranu osobních údajů, uoou.gov.cz) or with the supervisory authority in your country of residence.</p>
 
 <h2>Children</h2>
-<p>The app is not directed at children without adult supervision; the App Store age rating applies.</p>
+<p>The app is not directed at children and is not in the App Store Kids category; the App Store age rating applies.</p>
+<p>The “With kids” section is a quiz for a family where the adult is the player: you play and answer, and the children guess along with you. We do not ask for a child's name or age and there are no child profiles. The age group you pick (4 to 6, 7 to 9 or 10 to 12) only chooses the questions; it is sent with the quiz and with usage statistics as a setting of that quiz. If a child speaks near the phone while your answer is being recorded, their voice is part of the recording and is processed like any other spoken answer (see Voice above).</p>
 
 <h2>Changes</h2>
 <p>We may update this policy; the current version will always be available at this address with its effective date.</p>

@@ -87,6 +87,10 @@ final class AudioDeviceState: ObservableObject {
     /// also ends a pause) can never silence a later read.
     var heldQuestionReadOut: Int?
 
+    /// #263.8: the read-out diagnostic (`AudioDeviceState+Readout`); `nil`
+    /// records nothing. The façade sets it; off by default even when set.
+    var readoutRecorder: ReadoutRecorder?
+
     // MARK: - Injected façade closures (decision 4 — scoped reads/writes, never a vm ref)
 
     let settings: @MainActor () -> QuizSettings
@@ -139,6 +143,13 @@ final class AudioDeviceState: ObservableObject {
     let endQuestionRead: @MainActor () -> Void
     /// #208.7: the listener was kept up for the read in progress.
     let isListenerKeptThroughRead: @MainActor () -> Bool
+    /// The think line plays right after this read and brings the listener up
+    /// after itself, so the read's tail leaves the mic down (founder, TF b92:
+    /// a long pause before "Think." came from arming the listener only to
+    /// tear it down again for the line).
+    let thinkLineFollowsRead: @MainActor () -> Bool
+    /// The question read failed twice: the driver heard nothing (analytics).
+    let questionReadFailed: @MainActor () -> Void
 
     // MARK: - Initialization
 
@@ -172,7 +183,9 @@ final class AudioDeviceState: ObservableObject {
         startThinkingTimeCountdown: @escaping @MainActor (_ afterSilentRead: Bool) -> Void,
         beginQuestionRead: @escaping @MainActor () -> Bool = { false },
         endQuestionRead: @escaping @MainActor () -> Void = {},
-        isListenerKeptThroughRead: @escaping @MainActor () -> Bool = { false }
+        isListenerKeptThroughRead: @escaping @MainActor () -> Bool = { false },
+        thinkLineFollowsRead: @escaping @MainActor () -> Bool = { false },
+        questionReadFailed: @escaping @MainActor () -> Void = {}
     ) {
         self.audioService = audioService
         self.networkService = networkService
@@ -204,6 +217,8 @@ final class AudioDeviceState: ObservableObject {
         self.beginQuestionRead = beginQuestionRead
         self.endQuestionRead = endQuestionRead
         self.isListenerKeptThroughRead = isListenerKeptThroughRead
+        self.thinkLineFollowsRead = thinkLineFollowsRead
+        self.questionReadFailed = questionReadFailed
     }
 
     /// T7 unified reset model: clears this child's own scoped device-UI state.
@@ -343,6 +358,15 @@ final class AudioDeviceState: ObservableObject {
         // can take the car route again. No-op when nothing drifted.
         audioService.restoreSessionAfterVoiceProcessing()
         routeRestartedThisWindow = false
+    }
+
+    /// #263.9: the command window closes for a prompt that runs straight into
+    /// the answer (no barge-in, no command consumer), but the engine stays up,
+    /// held by the caller, so the answer needs no engine start after the line.
+    func closeCommandWindowKeepingEngine() {
+        attemptLedger.record(.route, "listener.heldForPrompt")
+        taskBag.cancel(.bargeIn)
+        stopCommandConsumer()
     }
 
     // MARK: - Audio Device Management

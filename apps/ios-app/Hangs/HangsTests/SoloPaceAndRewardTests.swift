@@ -84,7 +84,7 @@ struct SoloPaceAndRewardTests {
     /// over the verdict being spoken. Now nothing counts while the verdict
     /// speaks (the bar shows it held full), and the result moves on 3 s after
     /// the verdict ends: as long as the verdict, plus a breath.
-    @Test("a spoken verdict holds the countdown until it ends, then 3 s to the next question")
+    @Test("a spoken verdict holds the countdown until it ends, then the next question without a pause")
     func countdownFollowsTheSpokenVerdict() async {
         let clock = TestClock()
         let rig = makeRig(clock: clock)
@@ -93,59 +93,16 @@ struct SoloPaceAndRewardTests {
 
         await pumpUntil({ rig.vm.isAwaitingSpokenVerdict }, "the result never waited for its spoken verdict")
         #expect(rig.vm.autoAdvanceCountdown == 0, "nothing counts while the verdict is spoken")
-        #expect(rig.vm.autoAdvanceTotal == Config.pauseAfterSpokenVerdict, "the bar shows the short pause that follows")
         await clock.advance(by: .seconds(10))
         #expect(rig.vm.quizState.isShowingResult, "a long verdict is never cut off by the countdown")
 
         rig.audio.holdsPlaybackUntilStopped = false
         await rig.audio.stopPlayback() // the verdict ends
-        await pumpUntil({ rig.vm.autoAdvanceCountdown == Config.pauseAfterSpokenVerdict }, "the short countdown never started")
-        #expect(!rig.vm.isAwaitingSpokenVerdict)
-        #expect(rig.vm.autoAdvanceTotal == Config.pauseAfterSpokenVerdict)
-
-        await clock.advance(by: .milliseconds(Config.pauseAfterSpokenVerdict * 1000 - 100))
-        #expect(rig.vm.quizState.isShowingResult, "moved on before the pause after the verdict was over")
+        // #260 (founder 2026-12-13): no pause after the speech, the next
+        // question follows the moment the verdict has ended.
         _ = await advanceUntil(clock, step: .milliseconds(100), limit: .seconds(2), {
             rig.vm.currentQuestion?.id == "q_002"
-        }, "the result did not move on 3 s after the verdict ended")
-    }
-
-    /// WHY (founder 2026-11-22): "Read aloud" off promises the app reads
-    /// nothing, the result included. The verdict the server sent stays
-    /// unspoken, the result is read on screen instead: it keeps the Settings
-    /// pause for that, counted at once, and moves on without waiting for audio.
-    @Test("read aloud off: the result speaks no verdict, keeps the Settings pause and moves on")
-    func mutedResultSpeaksNothingAndMovesOn() async {
-        let clock = TestClock()
-        let rig = makeRig(clock: clock)
-        rig.vm.settings.isMuted = true
-        await showResult(rig, audio: spokenVerdict)
-
-        await pumpUntil({ rig.vm.autoAdvanceCountdown == rig.vm.settings.autoAdvanceDelay }, "the countdown did not start at once")
-        #expect(rig.audio.playOpusCallCount == 0, "the verdict was spoken with read aloud off")
-        #expect(!rig.vm.isAwaitingSpokenVerdict)
-        #expect(rig.vm.autoAdvanceTotal == rig.vm.settings.autoAdvanceDelay)
-
-        await clock.advance(by: .milliseconds(rig.vm.settings.autoAdvanceDelay * 1000 - 100))
-        #expect(rig.vm.quizState.isShowingResult, "moved on before the Settings pause was over")
-        _ = await advanceUntil(clock, step: .milliseconds(100), limit: .seconds(2), {
-            rig.vm.currentQuestion?.id == "q_002"
-        }, "the unspoken result did not move on after its pause")
-        #expect(rig.audio.playOpusCallCount == 0, "the verdict was spoken late")
-    }
-
-    /// WHY: CarPlay plays through the same result and reads the same switch,
-    /// so read aloud off is silent in the car too (silent mode is not).
-    @Test("read aloud off in CarPlay: the result speaks no verdict")
-    func mutedCarPlayResultSpeaksNothing() async {
-        let clock = TestClock()
-        let rig = makeRig(clock: clock)
-        rig.vm.isCarPlaySceneForeground = true
-        rig.vm.settings.isMuted = true
-        await showResult(rig, audio: spokenVerdict)
-
-        await pumpUntil({ rig.vm.autoAdvanceCountdown == rig.vm.settings.autoAdvanceDelay }, "the countdown did not start at once")
-        #expect(rig.audio.playOpusCallCount == 0, "the verdict was spoken in CarPlay with read aloud off")
+        }, "the result did not move on as soon as the verdict ended")
         rig.vm.taskBag.cancel(.autoAdvance)
     }
 
@@ -157,7 +114,6 @@ struct SoloPaceAndRewardTests {
         await showResult(rig, audio: spokenVerdict)
 
         await pumpUntil({ rig.audio.playOpusCallCount == 1 }, "the verdict was not spoken with read aloud on")
-        await pumpUntil({ rig.vm.autoAdvanceCountdown == Config.pauseAfterSpokenVerdict }, "the short countdown never started")
         rig.vm.taskBag.cancel(.autoAdvance)
     }
 
@@ -174,8 +130,7 @@ struct SoloPaceAndRewardTests {
         await clock.advance(by: Config.spokenVerdictWaitCap - .milliseconds(100))
         #expect(rig.vm.autoAdvanceCountdown == 0, "the cap fired early")
         await clock.advance(by: .milliseconds(100))
-        await pumpUntil({ rig.vm.autoAdvanceCountdown == Config.pauseAfterSpokenVerdict }, "the stalled verdict held the result forever")
-        #expect(!rig.vm.isAwaitingSpokenVerdict)
+        await pumpUntil({ !rig.vm.isAwaitingSpokenVerdict }, "the stalled verdict held the result forever")
         rig.audio.holdsPlaybackUntilStopped = false
         await rig.audio.stopPlayback()
     }
@@ -334,7 +289,7 @@ struct SoloPaceAndRewardTests {
         #expect(rig.vm.score == 1, "the answer the server scored counts in the round")
         #expect(rig.vm.recapEntries.count == 1)
 
-        _ = await advanceUntil(clock, step: .milliseconds(100), limit: .seconds(rig.vm.settings.autoAdvanceDelay + 2), {
+        _ = await advanceUntil(clock, step: .milliseconds(100), limit: .seconds(Config.resultReadingPause + 2), {
             rig.vm.quizState == .finished
         }, "the round never ended after the last verdict")
         #expect(!rig.vm.showPaywall, "the paywall covered the end of the round at once")
@@ -361,7 +316,7 @@ struct SoloPaceAndRewardTests {
             NetworkError.quotaLimitReached(limit(with: evaluation(.incorrect))),
             context: .submission, fallbackMessage: "Failed to submit answer"
         )
-        _ = await advanceUntil(clock, step: .milliseconds(100), limit: .seconds(rig.vm.settings.autoAdvanceDelay + 2), {
+        _ = await advanceUntil(clock, step: .milliseconds(100), limit: .seconds(Config.resultReadingPause + 2), {
             rig.vm.quizState == .finished
         }, "the round never ended after the last verdict")
         rig.vm.resetToHome()

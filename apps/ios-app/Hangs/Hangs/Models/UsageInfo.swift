@@ -26,6 +26,15 @@ nonisolated struct UsageInfo: Codable, Sendable, Equatable {
     var voiceAnswersUsed: Int? = nil
     var voiceAnswersLimit: Int? = nil
     var voiceAnswersRemaining: Int? = nil
+    /// #256 voice-only limit: present only when the server runs the build on
+    /// the voice-only model (tapped and typed answers unlimited, a monthly
+    /// voice limit on every plan). Absent on an older server or with the
+    /// server switch off, which keeps today's question counter.
+    var voiceOnly: Bool? = nil
+    var monthlyVoiceLimit: Int? = nil
+    var monthlyVoiceUsed: Int? = nil
+    /// Voice answers left this month, pack credits included.
+    var monthlyVoiceRemaining: Int? = nil
 
     enum CodingKeys: String, CodingKey {
         case userId = "user_id"
@@ -39,6 +48,18 @@ nonisolated struct UsageInfo: Codable, Sendable, Equatable {
         case voiceAnswersUsed = "voice_answers_used"
         case voiceAnswersLimit = "voice_answers_limit"
         case voiceAnswersRemaining = "voice_answers_remaining"
+        case voiceOnly = "voice_only"
+        case monthlyVoiceLimit = "monthly_voice_limit"
+        case monthlyVoiceUsed = "monthly_voice_used"
+        case monthlyVoiceRemaining = "monthly_voice_remaining"
+    }
+
+    /// The voice-only counter the plan surfaces show instead of questions.
+    /// Nil unless the server says `voice_only` and sends both numbers, so a
+    /// partial payload falls back to today's question counter.
+    var voiceOnlyAllowance: (remaining: Int, limit: Int)? {
+        guard voiceOnly == true, let monthlyVoiceRemaining, let monthlyVoiceLimit else { return nil }
+        return (max(0, monthlyVoiceRemaining), monthlyVoiceLimit)
     }
 
     /// Parsed reset time
@@ -67,9 +88,19 @@ nonisolated struct UsageInfo: Codable, Sendable, Equatable {
 
     /// This month's voice answers are used up: the player answers by typing
     /// or tapping until the reset. Never true when voice is not limited.
+    /// #256 voice-only limit: Plus has a voice limit too, so the voice-only
+    /// counter (pack credits included) decides when the server sends it.
     var isVoiceAllowanceSpent: Bool {
+        if let voiceOnlyAllowance { return voiceOnlyAllowance.remaining <= 0 }
         guard voiceAnswersLimit != nil, let voiceAnswersRemaining else { return false }
         return voiceAnswersRemaining <= 0
+    }
+
+    /// #256 voice-only limit: Trubbo Plus has used all its monthly voice
+    /// answers and the next ones spend Voice pack credits.
+    var isPlusVoiceOnCredits: Bool {
+        guard voiceOnly == true, isPlus, let monthlyVoiceLimit, let monthlyVoiceUsed else { return false }
+        return monthlyVoiceUsed >= monthlyVoiceLimit && creditBalance > 0
     }
 }
 

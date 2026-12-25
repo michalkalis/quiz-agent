@@ -224,7 +224,9 @@ async def test_a_retried_answer_is_charged_once(client_for, db_sessionmaker):
     h = _harness(db_sessionmaker, NEW_BUILD)
     c = await client_for(h)
 
-    assert (await h.voice(c, "hmm what")).status_code == 400  # heard, no answer
+    # 263.7 (founder 2026-12-15): heard words are graded like any answer, so the
+    # first take is a verdict (200) and "said again" is a quota-free re-grade.
+    assert (await h.voice(c, "hmm what")).status_code == 200
     assert (await h.voice(c, "curling")).status_code == 200  # said again
     assert (await h.voice(c, "curling")).status_code == 200  # resend: replayed
     assert await _voice_used(h) == 1
@@ -268,7 +270,8 @@ async def test_the_answer_charged_last_is_not_refused_on_retry(
     h = _harness(db_sessionmaker, NEW_BUILD, voice_limit=1)
     c = await client_for(h)
 
-    assert (await h.voice(c, "hmm what")).status_code == 400  # charged: 1 of 1
+    # 263.7 (founder 2026-12-15): unclear words are graded now (200), not rejected.
+    assert (await h.voice(c, "hmm what")).status_code == 200  # charged: 1 of 1
     assert (await h.voice(c, "curling")).status_code == 200
     assert await _voice_used(h) == 1
 

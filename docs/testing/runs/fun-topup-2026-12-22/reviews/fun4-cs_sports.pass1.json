@@ -1,0 +1,41 @@
+{
+ "drop": [
+  {
+   "id": "618dc1f7-952f-4825-9619-247d190f3b86",
+   "why": "dup_set",
+   "note": "same fact as 50c09daf"
+  },
+  {
+   "id": "2450d235-08ce-4c9a-a7cd-fd2f6687c39d",
+   "why": "dup_set",
+   "note": "same fact as 76d68d81 (Forrest Gump ping-pong in China)"
+  }
+ ],
+ "keep": [
+  "50c09daf-a918-403d-8689-4b8a3f118023",
+  "fae7f3d9-d81d-4814-912f-3e72a1d63103",
+  "b14f5f4f-bd42-4c2d-982f-e8dd277bfe39",
+  "bf9dcfd0-8406-4a85-8aef-d473d7afd065",
+  "e77b22d4-10c7-486d-82e5-be7c1357347c",
+  "06a400cb-57b7-4c77-8c6b-d9a8e715f06e",
+  "fd52a471-076b-4bba-b551-41eb64c11a02",
+  "5670d324-8ed7-4040-8b01-21883131d052",
+  "aca1520d-0a27-48df-becb-c11781954f00",
+  "461f35ab-376e-4370-bf79-a628027d5812",
+  "d7823190-4fb2-46b2-97b9-52fcf486f300",
+  "76d68d81-7d51-4de9-9ad1-01da9e926d07",
+  "cdfe02e0-34a9-4f89-89a8-82bf9ff9cfe6",
+  "f929fb2a-ec81-44b0-9807-b5ab195ccaba",
+  "62cc500f-2a01-4f38-bd09-dbab06fea25f",
+  "86f0d7cb-7580-40eb-8212-3f08ff6b227c",
+  "357e63b0-0441-4440-85fb-4165c84557a7",
+  "9d4f46a6-1c7f-4e8c-94fa-b8889f82fd24",
+  "f259b75e-4d7e-41d3-b96a-43d5962db65f",
+  "60544b78-6219-49ae-8b5b-b6bafad9ffcb",
+  "a43ba6d4-164f-444a-a6ed-2dbb3874a932",
+  "9865294b-9d95-4703-8248-29175933daba",
+  "62b11b46-5a6e-4113-9830-146c0b4e05a5",
+  "f45ba2fb-f4f6-4fd3-8b1c-8d044d080c0e",
+  "51add266-72d9-4368-91b1-bffb7fc9316b"
+ ]
+}

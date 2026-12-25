@@ -14,9 +14,7 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
-# api.trubbo.app is the long-term host (#222); until the Hetzner cutover it still serves an older build,
-# so the Fly host (kept as a forwarder after the move) is the second try.
-APIS = ["https://api.trubbo.app", "https://quiz-agent-api.fly.dev"]
+APIS = ["https://api.trubbo.app"]  # production since the Hetzner move (#222); the Fly forwarders are gone
 PATH = "/api/v1/public/fresh-questions"
 SLUGS = {"en": "fresh", "sk": "cerstve", "cs": "cerstve"}
 LIMIT = 12

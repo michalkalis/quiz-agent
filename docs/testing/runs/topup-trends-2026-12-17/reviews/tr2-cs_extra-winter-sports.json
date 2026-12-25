@@ -1,0 +1,131 @@
+{
+ "keep": [
+  "07e21630-6767-4d31-bc35-210faf8c5582",
+  "cd675e59-8477-4380-8447-2f5872c254f8",
+  "6dab56e6-46bf-4da8-8d39-6a74e9d39554",
+  "9594fdb3-e2d5-4a30-8e45-a64a755e6e8c",
+  "fe9c14af-7517-4a04-87ee-16c99a9bb26e",
+  "95cd99de-dbf6-4efb-83d8-25b36da78cd4",
+  "974e52be-3f08-4970-ae51-25503b080c13",
+  "a2980e96-9806-4b00-8d2f-4033c4b85bcf",
+  "a5e694cf-8ebc-48b0-9863-a48e9e7ae116",
+  "f110525b-3274-443d-bf7f-cb608f8bac79",
+  "2e5687d6-cdba-4c7c-961d-cf069c95ae09",
+  "884ebe33-59ca-44fb-ab5e-b10fa161aa43",
+  "2edcec44-97ec-4e08-b0f4-5bdad9626798",
+  "e90baa26-9d61-474d-b84b-ae5eed5c1c2a",
+  "3c8effee-c137-4e16-a093-b87d87abd5b2",
+  "060d8aad-3358-46cd-87c2-e9fffcc1c870",
+  "d2ee7519-9a6f-4bf5-9706-92f10672289b",
+  "84f89f58-3b03-43a9-8e13-9a055b7d2dd7",
+  "c63618fd-d83a-4f0b-9ed1-ef86013a6138",
+  "662eb61a-214e-44c2-8500-c079d7a7c21a",
+  "3b7dd608-7325-4644-9313-33387d50c01c",
+  "b122d871-f1d6-4587-b54e-58b2059fbf07",
+  "06d2da23-713b-4481-9d84-cf16e7cd5592",
+  "075918bc-3a6c-4ef0-b26c-fba88885946b",
+  "163aad25-84eb-4573-9e18-21fa3820c11a",
+  "958e0148-34b2-4479-8101-8860a72f4420",
+  "c6f1ce0b-27b8-4f5b-afd9-c467d8a41a71",
+  "a351a890-76bf-4218-9e35-f81adff2a4f4",
+  "0e36508f-12c0-4cac-948d-ad77f51784c4",
+  "24bbdd19-cb34-4064-a676-42cb768cf611",
+  "52c1c3c0-b4c6-4ac5-a1e4-0db868ba0f2a",
+  "c1f6aac1-80f7-4a90-aa06-7283e701eccf",
+  "c343e5d7-f30c-4f98-b462-58143a8bcfb2"
+ ],
+ "drop": [
+  {
+   "id": "59e478fc-17b2-4a05-ae0f-14ff1a87e8a4",
+   "why": "dup_set",
+   "note": "Same Gordie Howe hat-trick question is in ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "f2b18c0b-e9e9-4648-bcc4-765b1c471c38",
+   "why": "dup_set",
+   "note": "Cool Runnings / Jamaica is in ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "de2b5497-974b-4745-b8cf-3878ec764062",
+   "why": "dup_live",
+   "note": "Ledecká super-G is live; her goggles are also in ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "2d24eef4-8d2a-4436-8f6a-eb035b87eb6f",
+   "why": "dup_set",
+   "note": "Torvill and Dean's Bolero is in ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "e1c09301-d849-4654-b09e-79d9c36ac928",
+   "why": "may_change",
+   "note": "Current record. The explanation also names the wrong person: the record holder is Simon Billy (2023), not Origone",
+   "pass": 1
+  },
+  {
+   "id": "bfccd46e-a16c-4b6b-8a5a-53f63bfbfbba",
+   "why": "dup_set",
+   "note": "Skeleton, lying face down and head first, is in ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "fa971d8b-ce57-4d1f-9662-81c2306813fa",
+   "why": "off_category",
+   "note": "About Toblerone packaging, not winter sport",
+   "pass": 1
+  },
+  {
+   "id": "11cee816-5c16-4dff-9da3-c9e6ed22c461",
+   "why": "dup_live",
+   "note": "Clap skates are live",
+   "pass": 1
+  },
+  {
+   "id": "809272d3-3868-47b9-a435-f9d6d888bbad",
+   "why": "dup_set",
+   "note": "Norway's medal record is in ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "15fe110d-867c-40c1-b429-83460aa510b3",
+   "why": "may_change",
+   "note": "Attendance ranking changes every season",
+   "pass": 1
+  },
+  {
+   "id": "2504315e-9363-49e8-bca2-70c4689b3c5c",
+   "why": "may_change",
+   "note": "Running count of titles",
+   "pass": 1
+  },
+  {
+   "id": "ac4f3f2c-5aa0-4549-bffd-c85d9ad74029",
+   "why": "dup_live",
+   "note": "Jágr's number 68 is live",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "c6f1ce0b-27b8-4f5b-afd9-c467d8a41a71",
+   "field": "explanation",
+   "new": "V roce 1206 přenesli dva bojovníci na lyžích přes hory zhruba jednoletého prince Haakona, aby ho zachránili před nepřáteli. Chlapec se později stal norským králem Haakonem IV.",
+   "why": "The 3.5 kg backpack symbolizes the child Håkon. The source says he was about one year old, not two, so the explanation needs correcting."
+  },
+  {
+   "id": "24bbdd19-cb34-4064-a676-42cb768cf611",
+   "field": "question",
+   "new": "Na kolik stupňů se dokáže iglú vyhřát jen teplem lidí, když venku mrzne −45 °C?",
+   "why": "Wikipedia gives an interior range of −7 to 16 °C with outside temperatures as low as −45 °C, not −40 °C. Only the question's outside temperature needs correcting. The +15 °C answer is the only option in range."
+  },
+  {
+   "id": "24bbdd19-cb34-4064-a676-42cb768cf611",
+   "field": "explanation",
+   "new": "Sníh je plný vzduchu, a proto skvěle izoluje. Jen teplem těl se v iglú dá dostat zhruba na −7 až +16 °C, i když venku mrzne až −45 °C.",
+   "why": "Wikipedia gives an interior range of −7 to 16 °C with outside temperatures as low as −45 °C, not −40 °C. Only the question's outside temperature needs correcting. The +15 °C answer is the only option in range."
+  }
+ ]
+}

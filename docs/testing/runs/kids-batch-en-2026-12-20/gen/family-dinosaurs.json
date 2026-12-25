@@ -1,0 +1,667 @@
+[
+ {
+  "pilot_id": "dino-01",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "How many horns did Triceratops have on its head?",
+  "possible_answers": null,
+  "correct_answer": "three",
+  "alternative_answers": [
+   "3",
+   "three horns"
+  ],
+  "explanation": "Triceratops had three horns on its skull and a big bony frill.",
+  "source_url": "https://en.wikipedia.org/wiki/Triceratops",
+  "source_excerpt": "Bearing a large bony frill, three horns on the skull, and a large, four-legged body"
+ },
+ {
+  "pilot_id": "dino-02",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "How many fingers did T. rex have on each hand?",
+  "possible_answers": null,
+  "correct_answer": "two",
+  "alternative_answers": [
+   "2",
+   "two fingers"
+  ],
+  "explanation": "T. rex had very short arms with only two clawed fingers.",
+  "source_url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+  "source_excerpt": "The forelimbs had only two clawed fingers"
+ },
+ {
+  "pilot_id": "dino-03",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "What did Spinosaurus catch in the water to eat?",
+  "possible_answers": null,
+  "correct_answer": "fish",
+  "alternative_answers": [
+   "fishes",
+   "a fish"
+  ],
+  "explanation": "Spinosaurus is known to have eaten fish.",
+  "source_url": "https://simple.wikipedia.org/wiki/Spinosaurus",
+  "source_excerpt": "Spinosaurus is known to have eaten fish."
+ },
+ {
+  "pilot_id": "dino-04",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Hadrosaurs had a flat snout like the bill of which bird?",
+  "possible_answers": null,
+  "correct_answer": "duck",
+  "alternative_answers": [
+   "a duck",
+   "ducks"
+  ],
+  "explanation": "They are called duck-billed dinosaurs because their snouts looked flat like a duck's bill.",
+  "source_url": "https://en.wikipedia.org/wiki/Hadrosauridae",
+  "source_excerpt": "This group is known as the duck-billed dinosaurs for the flat duck-bill appearance of the bones in their snouts."
+ },
+ {
+  "pilot_id": "dino-05",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Which animal alive today is built most like Brachiosaurus?",
+  "possible_answers": null,
+  "correct_answer": "giraffe",
+  "alternative_answers": [
+   "a giraffe",
+   "giraffes"
+  ],
+  "explanation": "Brachiosaurus was built more like a giraffe than like any other animal alive today.",
+  "source_url": "https://en.wikipedia.org/wiki/Brachiosaurus",
+  "source_excerpt": "The overall build of Brachiosaurus resembles a giraffe more than any other living animal."
+ },
+ {
+  "pilot_id": "dino-06",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "Pachycephalosaurus had super thick bone on which part of its body?",
+  "possible_answers": null,
+  "correct_answer": "head",
+  "alternative_answers": [
+   "its head",
+   "the head",
+   "skull",
+   "top of its head"
+  ],
+  "explanation": "Its skull had a big, bony dome on top, up to 25 centimetres thick.",
+  "source_url": "https://en.wikipedia.org/wiki/Pachycephalosaurus",
+  "source_excerpt": "Pachycephalosaurus is famous for having a large, bony dome on top of its skull, up to 25 cm (10 in) thick"
+ },
+ {
+  "pilot_id": "dino-07",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "How many wings did the little dinosaur Microraptor have?",
+  "possible_answers": null,
+  "correct_answer": "four",
+  "alternative_answers": [
+   "4",
+   "four wings"
+  ],
+  "explanation": "Microraptor had a wing on each arm and on each leg.",
+  "source_url": "https://en.wikipedia.org/wiki/Microraptor",
+  "source_excerpt": "had four wings, one on each of its forelimbs and hindlimbs"
+ },
+ {
+  "pilot_id": "dino-08",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Velociraptor was really only about as big as which farm bird?",
+  "possible_answers": null,
+  "correct_answer": "turkey",
+  "alternative_answers": [
+   "a turkey",
+   "turkeys"
+  ],
+  "explanation": "In real life, Velociraptor was roughly the size of a turkey.",
+  "source_url": "https://en.wikipedia.org/wiki/Velociraptor",
+  "source_excerpt": "In reality, Velociraptor was roughly the size of a turkey"
+ },
+ {
+  "pilot_id": "dino-09",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "Which animals alive today are dinosaurs?",
+  "possible_answers": null,
+  "correct_answer": "birds",
+  "alternative_answers": [
+   "bird",
+   "all birds"
+  ],
+  "explanation": "Birds are the only dinosaurs still living today.",
+  "source_url": "https://en.wikipedia.org/wiki/Bird",
+  "source_excerpt": "Birds are the only extant members of Dinosauria, and are a type of paravian theropods."
+ },
+ {
+  "pilot_id": "dino-10",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "What helped balance T. rex's huge, heavy head?",
+  "possible_answers": null,
+  "correct_answer": "tail",
+  "alternative_answers": [
+   "its tail",
+   "long tail",
+   "the tail"
+  ],
+  "explanation": "T. rex walked on two legs, with its big head balanced by a long, heavy tail.",
+  "source_url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+  "source_excerpt": "Like other tyrannosaurids, Tyrannosaurus was a bipedal carnivore with a massive skull balanced by a long, heavy tail."
+ },
+ {
+  "pilot_id": "dino-11",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "What did some big plant-eating dinosaurs swallow to help mash their food?",
+  "possible_answers": null,
+  "correct_answer": "stones",
+  "alternative_answers": [
+   "stone",
+   "rocks",
+   "pebbles"
+  ],
+  "explanation": "Long-necked dinosaurs seem to have used swallowed stones to grind up tough plants.",
+  "source_url": "https://en.wikipedia.org/wiki/Gastrolith",
+  "source_excerpt": "Some extinct animals such as sauropod dinosaurs appear to have used stones to grind tough plant matter."
+ },
+ {
+  "pilot_id": "dino-12",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "What did Stegosaurus have near the end of its tail?",
+  "possible_answers": null,
+  "correct_answer": "spikes",
+  "alternative_answers": [
+   "spike",
+   "tail spikes",
+   "long spikes"
+  ],
+  "explanation": "Stegosaurus had two pairs of long spikes near the end of its tail.",
+  "source_url": "https://en.wikipedia.org/wiki/Stegosaurus",
+  "source_excerpt": "the two pairs of long spikes extending horizontally near the end of the tail"
+ },
+ {
+  "pilot_id": "dino-13",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "When dinosaurs walked through soft mud, what did their feet leave behind?",
+  "possible_answers": null,
+  "correct_answer": "footprints",
+  "alternative_answers": [
+   "footprint",
+   "tracks",
+   "prints",
+   "trackways"
+  ],
+  "explanation": "Dinosaurs left many trackways of footprints in layers of mud and sand.",
+  "source_url": "https://en.wikipedia.org/wiki/Fossil_trackway",
+  "source_excerpt": "left many trackways, both from plant-eaters and the meat-eaters, in various layers of mud and sand"
+ },
+ {
+  "pilot_id": "dino-14",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "What did the giant long-necked dinosaurs eat?",
+  "possible_answers": null,
+  "correct_answer": "plants",
+  "alternative_answers": [
+   "plant",
+   "leaves",
+   "trees"
+  ],
+  "explanation": "The long-necked dinosaurs, called sauropods, were plant-eaters.",
+  "source_url": "https://en.wikipedia.org/wiki/Sauropoda",
+  "source_excerpt": "Sauropods were herbivorous (plant-eating)"
+ },
+ {
+  "pilot_id": "dino-15",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "T. rex's thick teeth have been compared to which fruit?",
+  "possible_answers": null,
+  "correct_answer": "banana",
+  "alternative_answers": [
+   "bananas",
+   "a banana"
+  ],
+  "explanation": "Many T. rex teeth were thick and strong, like bananas rather than thin daggers.",
+  "source_url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+  "source_excerpt": "The remaining teeth were robust, like \"lethal bananas\" rather than daggers"
+ },
+ {
+  "pilot_id": "dino-16",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "What did the early bird Archaeopteryx have in its mouth, unlike birds today?",
+  "possible_answers": null,
+  "correct_answer": "teeth",
+  "alternative_answers": [
+   "small teeth",
+   "tooth"
+  ],
+  "explanation": "Unlike birds today, Archaeopteryx had small teeth.",
+  "source_url": "https://en.wikipedia.org/wiki/Archaeopteryx",
+  "source_excerpt": "Unlike modern birds, Archaeopteryx had small teeth,"
+ },
+ {
+  "pilot_id": "dino-17",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text",
+  "shape": "open",
+  "question": "What did Spinosaurus have on its back, like a boat?",
+  "possible_answers": null,
+  "correct_answer": "sail",
+  "alternative_answers": [
+   "a sail",
+   "big sail"
+  ],
+  "explanation": "Spinosaurus had a sail on its back about two metres high.",
+  "source_url": "https://simple.wikipedia.org/wiki/Spinosaurus",
+  "source_excerpt": "It had a two meter high sail on its back like Dimetrodon."
+ },
+ {
+  "pilot_id": "dino-18",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "A Citipati fossil was found sitting on top of what, like a bird?",
+  "possible_answers": null,
+  "correct_answer": "nest",
+  "alternative_answers": [
+   "a nest",
+   "its nest",
+   "eggs",
+   "its eggs",
+   "nest of eggs"
+  ],
+  "explanation": "A Citipati fossil was found sitting on top of a nest of eggs.",
+  "source_url": "https://en.wikipedia.org/wiki/Citipati",
+  "source_excerpt": "It was found in a nesting pose, sitting atop a nest of elongatoolithid eggs with folded forelimbs and crouched hindlimbs."
+ },
+ {
+  "pilot_id": "dino-19",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text",
+  "shape": "open",
+  "question": "What colour were the shiny feathers of Microraptor?",
+  "possible_answers": null,
+  "correct_answer": "black",
+  "alternative_answers": [
+   "shiny black",
+   "glossy black"
+  ],
+  "explanation": "Microraptor almost certainly had shimmering black feathers.",
+  "source_url": "https://en.wikipedia.org/wiki/Microraptor",
+  "source_excerpt": "at least some individuals almost certainly possessed an iridescent black coloration"
+ },
+ {
+  "pilot_id": "dino-20",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "two",
+  "question": "Did Velociraptor have feathers?",
+  "possible_answers": {
+   "a": "Yes",
+   "b": "No"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Velociraptor walked on two legs, had feathers and a long tail.",
+  "source_url": "https://en.wikipedia.org/wiki/Velociraptor",
+  "source_excerpt": "It was a bipedal, feathered carnivore with a long tail"
+ },
+ {
+  "pilot_id": "dino-21",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "two",
+  "question": "Did people ever live at the same time as Triceratops?",
+  "possible_answers": {
+   "a": "Yes",
+   "b": "No"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "People and dinosaurs like Triceratops never lived on Earth at the same time.",
+  "source_url": "https://en.wikipedia.org/wiki/Human%E2%80%93dinosaur_coexistence",
+  "source_excerpt": "humans and non-avian dinosaurs have never coexisted at any point in the history of Earth."
+ },
+ {
+  "pilot_id": "dino-23",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "two",
+  "question": "Have dinosaur bones been found in Antarctica, the land of ice?",
+  "possible_answers": {
+   "a": "Yes",
+   "b": "No"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Cryolophosaurus was the second dinosaur ever discovered in Antarctica.",
+  "source_url": "https://en.wikipedia.org/wiki/Cryolophosaurus",
+  "source_excerpt": "Cryolophosaurus was the second dinosaur, and first theropod to be discovered in Antarctica."
+ },
+ {
+  "pilot_id": "dino-24",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "two",
+  "question": "Did Maiasaura parents feed their babies in the nest?",
+  "possible_answers": {
+   "a": "Yes",
+   "b": "No"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Maiasaura fed its young while they were still in the nest.",
+  "source_url": "https://en.wikipedia.org/wiki/Maiasaura",
+  "source_excerpt": "Maiasaura fed its young while they were in the nest."
+ },
+ {
+  "pilot_id": "dino-25",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "two",
+  "question": "When Diplodocus wore out a tooth, did a new one grow?",
+  "possible_answers": {
+   "a": "Yes",
+   "b": "No"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Diplodocus replaced each of its teeth about every 35 days.",
+  "source_url": "https://www.nhm.ac.uk/discover/quick-questions/what-did-diplodocus-eat.html",
+  "source_excerpt": "it's been estimated they replaced each tooth every 35 days."
+ },
+ {
+  "pilot_id": "dino-26",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "two",
+  "question": "Were the heads of long-necked dinosaurs big or small?",
+  "possible_answers": {
+   "a": "Big",
+   "b": "Small"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "Long-necked dinosaurs had very long necks and tails, but small heads for their size.",
+  "source_url": "https://en.wikipedia.org/wiki/Sauropoda",
+  "source_excerpt": "Sauropods had very long necks, long tails, small heads (relative to the rest of their body)"
+ },
+ {
+  "pilot_id": "dino-27",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "two",
+  "question": "Have scientists found dinosaur poo that turned into a fossil?",
+  "possible_answers": {
+   "a": "Yes",
+   "b": "No"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Fossil poo is called a coprolite, and a large one from a meat-eating dinosaur was found.",
+  "source_url": "https://en.wikipedia.org/wiki/Coprolite",
+  "source_excerpt": "A large coprolite of a carnivorous dinosaur found in Harding County, South Dakota, US"
+ },
+ {
+  "pilot_id": "dino-28",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Diplodocus had a very long, thin tail. What was it shaped like?",
+  "possible_answers": {
+   "a": "A fan",
+   "b": "A whip",
+   "c": "A paddle"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "Diplodocus had a long tail shaped like a whip.",
+  "source_url": "https://en.wikipedia.org/wiki/Diplodocus",
+  "source_excerpt": "long, whip-like tails"
+ },
+ {
+  "pilot_id": "dino-29",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Stegosaurus was huge. Its brain was no bigger than which animal's?",
+  "possible_answers": {
+   "a": "An elephant's",
+   "b": "A whale's",
+   "c": "A dog's"
+  },
+  "correct_answer": "c",
+  "alternative_answers": [],
+  "explanation": "The space for the brain in Stegosaurus's skull was small, no larger than a dog's.",
+  "source_url": "https://en.wikipedia.org/wiki/Stegosaurus",
+  "source_excerpt": "the braincase of Stegosaurus was small, being no larger than that of a dog."
+ },
+ {
+  "pilot_id": "dino-30",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "What did Parasaurolophus probably use its long head crest for?",
+  "possible_answers": {
+   "a": "Making sounds",
+   "b": "Digging holes",
+   "c": "Carrying food"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Its crest probably made low sounds to call others of its kind.",
+  "source_url": "https://en.wikipedia.org/wiki/Parasaurolophus",
+  "source_excerpt": "to produce low frequency sounds to alert other members of a group or its species"
+ },
+ {
+  "pilot_id": "dino-31",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "What covered the body of Ankylosaurus?",
+  "possible_answers": {
+   "a": "Soft fur",
+   "b": "Long feathers",
+   "c": "Armour plates"
+  },
+  "correct_answer": "c",
+  "alternative_answers": [],
+  "explanation": "Ankylosaurus was covered in hard armour plates made of bone.",
+  "source_url": "https://en.wikipedia.org/wiki/Ankylosaurus",
+  "source_excerpt": "It was covered in armor plates, or osteoderms"
+ },
+ {
+  "pilot_id": "dino-32",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Scientists once put Iguanodon's thumb spike in the wrong place. Where?",
+  "possible_answers": {
+   "a": "Its tail",
+   "b": "Its nose",
+   "c": "Its back"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "In early pictures, the spike was placed on Iguanodon's nose, but it was really a thumb.",
+  "source_url": "https://en.wikipedia.org/wiki/Iguanodon",
+  "source_excerpt": "In early restorations, the spike was placed on the animal's nose."
+ },
+ {
+  "pilot_id": "dino-33",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Some Sinosauropteryx fossils show a pattern on its tail. Which one?",
+  "possible_answers": {
+   "a": "Stripes",
+   "b": "Spots",
+   "c": "Stars"
+  },
+  "correct_answer": "a",
+  "alternative_answers": [],
+  "explanation": "Its tail had lighter and darker bands, like stripes.",
+  "source_url": "https://en.wikipedia.org/wiki/Sinosauropteryx",
+  "source_excerpt": "Some fossils of Sinosauropteryx show an alternation of lighter and darker bands preserved on the tail."
+ },
+ {
+  "pilot_id": "dino-34",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "medium",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Compared with its back legs, how were Brachiosaurus's front legs?",
+  "possible_answers": {
+   "a": "Shorter",
+   "b": "Same length",
+   "c": "Longer"
+  },
+  "correct_answer": "c",
+  "alternative_answers": [],
+  "explanation": "Brachiosaurus had longer front legs than back legs.",
+  "source_url": "https://en.wikipedia.org/wiki/Brachiosaurus",
+  "source_excerpt": "Brachiosaurus had longer forelimbs than hindlimbs, which resulted in a steeply inclined trunk"
+ },
+ {
+  "pilot_id": "dino-35",
+  "category": "family-dinosaurs",
+  "topic": "Dinosaurs",
+  "age_band": "kids_4_6",
+  "difficulty": "easy",
+  "type": "text_multichoice",
+  "shape": "multi",
+  "question": "Which were the biggest animals ever to live on land?",
+  "possible_answers": {
+   "a": "Elephants",
+   "b": "Long-necked dinosaurs",
+   "c": "Rhinos"
+  },
+  "correct_answer": "b",
+  "alternative_answers": [],
+  "explanation": "Long-necked dinosaurs called sauropods include the largest animals that ever lived on land.",
+  "source_url": "https://en.wikipedia.org/wiki/Sauropoda",
+  "source_excerpt": "the group includes the largest animals to have ever lived on land"
+ }
+]

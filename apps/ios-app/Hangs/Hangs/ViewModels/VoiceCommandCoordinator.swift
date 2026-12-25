@@ -14,15 +14,13 @@ import Clocks
 import Foundation
 import os
 
-/// #185 5.1: what one finished utterance on the answer confirmation sheet
-/// turned out to be.
+/// #185: what one finished utterance on the answer confirmation sheet turned
+/// out to be. (#243.5: the sheet listens for "again" only — anything else,
+/// words included, is nothing to act on.)
 enum ConfirmationUtterance: Equatable, Sendable {
     /// A command fired for it — its action already ran.
     case command
-    /// Not a command, with words in it: the driver's new answer (the local
-    /// recognizer's text — the answer itself is transcribed from the audio).
-    case newAnswer(String)
-    /// Filler, silence, a blip — nothing to act on.
+    /// Anything else — the countdown resumes.
     case noise
 }
 
@@ -70,6 +68,10 @@ final class VoiceCommandCoordinator: ObservableObject {
     /// progress resemble, until it fires or the utterance ends. Written only
     /// through VoiceCommandCoordinator+Heard.swift.
     @Published var commandHeard: CommandHeard?
+    /// #263.5: the live mic level (0…1, smoothed) the listening voice buttons'
+    /// orbs follow; 0 whenever the listener is down. Not `@Published` here: the
+    /// buttons observe the meter itself, so the quiz screen does not redraw.
+    let inputLevel = RecordingInputLevel()
 
     // MARK: - Glow Feedback State (#122 — policy lives in +Feedback)
 
@@ -124,6 +126,10 @@ final class VoiceCommandCoordinator: ObservableObject {
     /// The listening window in progress, for `voice_command_window`
     /// (+WindowReport); `nil` while no listener is live.
     var commandWindowStats: CommandWindowStats?
+    /// Recognizer results heard in any open window since launch. Only ever
+    /// grows, so a caller can tell "nothing heard since then" across window
+    /// re-arms (#243 decision 5: the round end asks once more on silence).
+    var transcriptsHeard = 0
 
     /// P4a founder-overridable flag: spoken "answer" on QuestionView opens the
     /// mic. `false` disables ONLY that wiring — the rest of the command layer
@@ -268,8 +274,9 @@ final class VoiceCommandCoordinator: ObservableObject {
     /// before the Home command window arms, so listening on Home never ducks
     /// or pauses external audio. #188 G3: the set-end screen listens the same
     /// way. In-quiz windows never call this — the quiz session set by
-    /// `startNewQuiz` must stay as-is.
-    let configureQuietListeningSession: @MainActor () -> Void
+    /// `startNewQuiz` must stay as-is. Async (CARQUIZ-X): the switch runs off
+    /// the main thread and the listener starts only after it.
+    let configureQuietListeningSession: @MainActor () async -> Void
     /// The façade's single earcon funnel (suppresses cues during question TTS).
     let emitEarcon: @MainActor (Earcon) -> Void
     // routeCommand fan-out targets — quiz flow / recording / timers stay
@@ -293,11 +300,15 @@ final class VoiceCommandCoordinator: ObservableObject {
     let cancelThinkingTime: @MainActor () -> Void
     /// #188 G1/G3: the error / set-end screen has spoken its line and may listen.
     let quizEndCommandsArmed: @MainActor () -> Bool
+    /// #243.8: the result waits for "next" and has spoken its verdict.
+    let resultNextCommandArmed: @MainActor () -> Bool
     /// #188 G1: spoken "znova" on the error screen — what its primary button does.
     let retryFromError: @MainActor () async -> Void
-    /// #188 G3 / #200: spoken "znova" at the set end — the Play Again button's
-    /// path, which replays the same pack.
+    /// #188 G3 / #200: spoken "znova" at the round end — the Play Again
+    /// button's path, which replays the same pack.
     let playAgain: @MainActor () -> Void
+    /// #243 decision 5: spoken "domov" at the round end — its Home button.
+    let goHome: @MainActor () -> Void
     /// #51 product analytics — the façade attaches the session id.
     let trackAnalytics: @MainActor (AnalyticsEvent) -> Void
     /// #208.7: the QUESTION is being read aloud (not feedback, not the
@@ -308,6 +319,15 @@ final class VoiceCommandCoordinator: ObservableObject {
     /// Car test 2026-10-30: the answer the open sheet read back aloud, for the
     /// sheet's echo guard (`echoGuardText`).
     let answerReadBack: @MainActor () -> String?
+    /// #257.5: Home may listen for "start" right now: Voice on, permissions
+    /// already granted, Home on screen with nothing over it. Decided by the
+    /// façade; the window below only adds the quiz-state gate.
+    let isHomeStartArmed: @MainActor () -> Bool
+    /// #257 (founder 2026-12-10): a spoken command is live only while its button
+    /// is on screen. A screen's lexicon lists every command it can ever route;
+    /// this says which of them the current layout actually offers (no Answer
+    /// button on a multiple-choice question, no Next quiz on a friend's round).
+    let isCommandOffered: @MainActor (VoiceCommandScreen, VoiceCommand) -> Bool
 
     /// #237: the player turned commands on and the live listener (started
     /// without a transcriber) must be rebuilt once they are ready. Written
@@ -334,7 +354,7 @@ final class VoiceCommandCoordinator: ObservableObject {
         isQuizPaused: @escaping @MainActor () -> Bool,
         startSilenceDetectionListening: @escaping @MainActor () async -> Void,
         stopSilenceDetectionListening: @escaping @MainActor () -> Void,
-        configureQuietListeningSession: @escaping @MainActor () -> Void,
+        configureQuietListeningSession: @escaping @MainActor () async -> Void,
         emitEarcon: @escaping @MainActor (Earcon) -> Void,
         startNewQuiz: @escaping @MainActor () async -> Void,
         startRecording: @escaping @MainActor () async -> Void,
@@ -348,12 +368,16 @@ final class VoiceCommandCoordinator: ObservableObject {
         continueToNext: @escaping @MainActor () -> Void,
         cancelThinkingTime: @escaping @MainActor () -> Void,
         quizEndCommandsArmed: @escaping @MainActor () -> Bool,
+        resultNextCommandArmed: @escaping @MainActor () -> Bool,
         retryFromError: @escaping @MainActor () async -> Void,
         playAgain: @escaping @MainActor () -> Void,
+        goHome: @escaping @MainActor () -> Void,
         trackAnalytics: @escaping @MainActor (AnalyticsEvent) -> Void = { _ in },
         isReadingQuestionAloud: @escaping @MainActor () -> Bool = { false },
         textBeingRead: @escaping @MainActor () -> String? = { nil },
-        answerReadBack: @escaping @MainActor () -> String? = { nil }
+        answerReadBack: @escaping @MainActor () -> String? = { nil },
+        isHomeStartArmed: @escaping @MainActor () -> Bool = { false },
+        isCommandOffered: @escaping @MainActor (VoiceCommandScreen, VoiceCommand) -> Bool = { _, _ in true }
     ) {
         self.silenceDetectionService = silenceDetectionService
         self.taskBag = taskBag
@@ -381,12 +405,16 @@ final class VoiceCommandCoordinator: ObservableObject {
         self.continueToNext = continueToNext
         self.cancelThinkingTime = cancelThinkingTime
         self.quizEndCommandsArmed = quizEndCommandsArmed
+        self.resultNextCommandArmed = resultNextCommandArmed
         self.retryFromError = retryFromError
         self.playAgain = playAgain
+        self.goHome = goHome
         self.trackAnalytics = trackAnalytics
         self.isReadingQuestionAloud = isReadingQuestionAloud
         self.textBeingRead = textBeingRead
         self.answerReadBack = answerReadBack
+        self.isHomeStartArmed = isHomeStartArmed
+        self.isCommandOffered = isCommandOffered
 
         // Seed + observe recognizer availability (see `commandAvailability`).
         // Seeding catches whatever the service resolved before this object

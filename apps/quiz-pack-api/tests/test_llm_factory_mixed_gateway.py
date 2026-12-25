@@ -102,7 +102,7 @@ def test_openrouter_without_anthropic_key_still_falls_back_quietly(monkeypatch):
     client = factory.chat_model(factory.GEN)
 
     assert isinstance(client, ChatOpenAI)
-    assert client.model_name == "anthropic/claude-opus-5.5"
+    assert client.model_name == "anthropic/claude-opus-5.6"
 
 
 def test_default_stays_direct(monkeypatch):

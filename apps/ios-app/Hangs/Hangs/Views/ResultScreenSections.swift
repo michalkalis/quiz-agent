@@ -7,8 +7,8 @@
 //  ResultFooter.swift.
 //
 //  #224 (founder, TF 2026-11-02, canvas B1b): the result is calm. One neutral
-//  card, the verdict said once in its header (green only when right), the
-//  answer big, the rest quiet.
+//  card, the answer big, the rest quiet. #248.2 (founder 2026-11-25, variant A):
+//  the verdict is the card's headline, no category on the card.
 //
 //  The #127 zero-scroll rule still holds: card and footer are fixed zones;
 //  only the explanation scrolls, inside the card.
@@ -24,14 +24,14 @@ enum ResultVerdict {
     case incorrect
     case neutral
     /// #131 Track D: a skip is not a failure, distinct from `.incorrect` so it
-    /// never reads "Missed" over an answer the driver never gave.
+    /// never reads "Wrong" over an answer the driver never gave.
     case skipped
 
     /// The verdict word (nil = neutral, no word).
     var word: LocalizedStringKey? {
         switch self {
-        case .correct: return "Nailed it"
-        case .incorrect: return "Missed"
+        case .correct: return "Correct"
+        case .incorrect: return "Wrong"
         case .skipped: return "Skipped"
         case .neutral: return nil
         }
@@ -48,11 +48,11 @@ enum ResultVerdict {
     }
 }
 
-// MARK: - Verdict label (#224, B1b)
+// MARK: - Verdict label (#248.2, variant A "verdict as the headline")
 
-/// The verdict, said once and quietly in the card's header: a glyph and a word.
-/// Green only for a right answer; a miss and a skip stay in the muted text
-/// colour (a wrong answer reads neutral, never red).
+/// The verdict over the answer: a small bold word with its glyph (#250,
+/// variant A: the player's answer is the headline now, founder 2026-11-26).
+/// Green for right, the miss pink for wrong, muted for a skip.
 struct ResultVerdictLabel: View {
     let verdict: ResultVerdict
     /// #240.9: right answers in a row this round, said beside "Correct" from 3.
@@ -60,7 +60,7 @@ struct ResultVerdictLabel: View {
 
     var body: some View {
         if let word = verdict.word, let symbol = verdict.symbol {
-            HStack(spacing: Theme.Hangs.Spacing.xxs) {
+            HStack(alignment: .firstTextBaseline, spacing: Theme.Hangs.Spacing.xs) {
                 Image(systemName: symbol)
                     .accessibilityHidden(true)
                 Text(word)
@@ -74,8 +74,17 @@ struct ResultVerdictLabel: View {
                 }
             }
             .font(.hangsBody.weight(.semibold))
-            .foregroundStyle(verdict == .correct ? Theme.Hangs.Colors.successText : Theme.Hangs.Colors.muted)
+            .foregroundStyle(color)
             .lineLimit(1)
+            .minimumScaleFactor(0.6)
+        }
+    }
+
+    private var color: Color {
+        switch verdict {
+        case .correct: Theme.Hangs.Colors.successText
+        case .incorrect: Theme.Hangs.Colors.missText
+        case .skipped, .neutral: Theme.Hangs.Colors.muted
         }
     }
 }
@@ -87,6 +96,8 @@ struct ResultVerdictLabel: View {
 /// challenge) how the others did sit on their own line above it.
 struct ResultMetaRow: View {
     let sourceDomain: String?
+    /// #256.2: the question has a stored fact-check record.
+    var sourceVerified: Bool = false
     /// #205: how the other players did, daily challenge only.
     var crowd: CrowdStrip? = nil
     var reviewBadge: String? = nil
@@ -97,6 +108,12 @@ struct ResultMetaRow: View {
     /// Opens the question sheet; nil hides the control (recap: the question is on the card).
     var onShowQuestion: (() -> Void)? = nil
     let onOpenSource: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var stacksLinkBelowChip: Bool {
+        sourceVerified && onShowQuestion != nil && dynamicTypeSize.isAccessibilitySize
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
@@ -112,14 +129,21 @@ struct ResultMetaRow: View {
                     }
                 }
             }
-            HStack(spacing: Theme.Hangs.Spacing.xs) {
+            // The longer "Verified · source" caption would squeeze the chip to a
+            // single letter at accessibility sizes, so there it takes its own line.
+            let layout = stacksLinkBelowChip
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs))
+                : AnyLayout(HStackLayout(spacing: Theme.Hangs.Spacing.xs))
+            layout {
                 if let onShowQuestion {
                     ResultCardChip(title: "Show question", systemImage: "doc.text", action: onShowQuestion)
                         .accessibilityIdentifier("result.showQuestion")
                 }
-                Spacer(minLength: Theme.Hangs.Spacing.xs)
+                if !stacksLinkBelowChip {
+                    Spacer(minLength: Theme.Hangs.Spacing.xs)
+                }
                 if let sourceDomain {
-                    HangsSourceLink(domain: sourceDomain, color: tint, action: onOpenSource)
+                    HangsSourceLink(domain: sourceDomain, isVerified: sourceVerified, color: tint, action: onOpenSource)
                         .accessibilityIdentifier("result.source")
                 }
             }
@@ -168,5 +192,27 @@ struct ResultCardChip: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+    }
+}
+
+// MARK: - Card surface
+
+/// The calm result card's plate (#224) without the category header row the
+/// question's `HangsDeckCard` carries: #248.2 opens the result with the verdict
+/// as its headline and prints no category. Same plate, corner and padding as the
+/// calm deck card.
+struct ResultCardSurface<Content: View>: View {
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: Theme.Hangs.Radius.deck, style: .continuous)
+        content()
+            .foregroundStyle(Theme.Hangs.Colors.ink)
+            .padding(EdgeInsets(top: 16, leading: 20, bottom: 18, trailing: 20))
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(
+                shape.fill(Theme.Hangs.Colors.bgCard)
+                    .overlay(shape.strokeBorder(Theme.Hangs.Colors.hairline, lineWidth: 1))
+            )
     }
 }

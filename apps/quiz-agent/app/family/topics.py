@@ -24,61 +24,100 @@ TOPIC_PREFIX = "family-"
 ROUND_SIZE: dict[str, int] = {"kids_4_6": 6, "kids_7_9": 10, "kids_10_12": 10}
 
 # key → name per quiz language. A language without a name hides the topic
-# there (Ukrainian has no family content yet, #231 — Ukrainian).
+# there; a topic without a whole round of questions stays hidden by itself.
 TOPIC_NAMES: dict[str, dict[str, str]] = {
-    "family-dinosaurs": {"sk": "Dinosaury", "cs": "Dinosauři", "en": "Dinosaurs"},
+    "family-dinosaurs": {
+        "sk": "Dinosaury",
+        "cs": "Dinosauři",
+        "en": "Dinosaurs",
+        "uk": "Динозаври",
+    },
     "family-animal-superpowers": {
         "sk": "Superschopnosti zvierat",
         "cs": "Superschopnosti zvířat",
         "en": "Animal superpowers",
+        "uk": "Суперсили тварин",
     },
     "family-fairy-tales": {
         "sk": "Rozprávky a večerníčky",
         "cs": "Pohádky a večerníčky",
         "en": "Fairy tales",
+        "uk": "Казки та мультики",
     },
     "family-gross-but-true": {
         "sk": "Fuj, ale pravda",
         "cs": "Fuj, ale pravda",
         "en": "Gross but true",
+        "uk": "Фу, але правда",
     },
     "family-sounds-and-funny-words": {
         "sk": "Zvuky a smiešne slová",
         "cs": "Zvuky a legrační slova",
         "en": "Sounds and funny words",
+        "uk": "Звуки й кумедні слова",
     },
-    "family-your-body": {"sk": "Tvoje telo", "cs": "Tvoje tělo", "en": "Your body"},
-    "family-lego": {"sk": "LEGO", "cs": "LEGO", "en": "LEGO"},
-    "family-minecraft": {"sk": "Minecraft", "cs": "Minecraft", "en": "Minecraft"},
-    "family-pokemon": {"sk": "Pokémon", "cs": "Pokémon", "en": "Pokémon"},
-    "family-football": {"sk": "Futbal", "cs": "Fotbal", "en": "Football"},
-    "family-records": {"sk": "Rekordy", "cs": "Rekordy", "en": "World records"},
+    "family-your-body": {
+        "sk": "Tvoje telo",
+        "cs": "Tvoje tělo",
+        "en": "Your body",
+        "uk": "Твоє тіло",
+    },
+    "family-lego": {"sk": "LEGO", "cs": "LEGO", "en": "LEGO", "uk": "LEGO"},
+    "family-minecraft": {
+        "sk": "Minecraft",
+        "cs": "Minecraft",
+        "en": "Minecraft",
+        "uk": "Minecraft",
+    },
+    "family-pokemon": {
+        "sk": "Pokémon",
+        "cs": "Pokémon",
+        "en": "Pokémon",
+        "uk": "Покемони",
+    },
+    "family-football": {
+        "sk": "Futbal",
+        "cs": "Fotbal",
+        "en": "Football",
+        "uk": "Футбол",
+    },
+    "family-records": {
+        "sk": "Rekordy",
+        "cs": "Rekordy",
+        "en": "World records",
+        "uk": "Рекорди",
+    },
     "family-how-things-are-made": {
         "sk": "Ako sa čo vyrába",
         "cs": "Jak se co vyrábí",
         "en": "How things are made",
+        "uk": "Як це роблять",
     },
     "family-harry-potter": {
         "sk": "Harry Potter",
         "cs": "Harry Potter",
         "en": "Harry Potter",
+        "uk": "Гаррі Поттер",
     },
-    "family-roblox": {"sk": "Roblox", "cs": "Roblox", "en": "Roblox"},
+    "family-roblox": {"sk": "Roblox", "cs": "Roblox", "en": "Roblox", "uk": "Roblox"},
     "family-spies-and-codes": {
         "sk": "Špióni a šifry",
         "cs": "Špioni a šifry",
         "en": "Spies and codes",
+        "uk": "Шпигуни та шифри",
     },
     "family-could-it-work": {
         "sk": "Dalo by sa to?",
         "cs": "Šlo by to?",
         "en": "Could it work?",
+        "uk": "Чи вийшло б?",
     },
-    "family-space": {"sk": "Vesmír", "cs": "Vesmír", "en": "Space"},
+    "family-space": {"sk": "Vesmír", "cs": "Vesmír", "en": "Space", "uk": "Космос"},
     "family-food-science": {
         "sk": "Jedlo ako veda",
         "cs": "Jídlo jako věda",
         "en": "Food science",
+        "uk": "Їжа як наука",
     },
 }
 

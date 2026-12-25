@@ -1,0 +1,76 @@
+name: app-switches
+
+# Read or change the server switches the app gets from /app-config
+# (docs/setup/app-switches.md). Without apply it only prints the current state
+# and what would be sent. The admin key never leaves the runner.
+
+on:
+  workflow_dispatch:
+    inputs:
+      set:
+        description: 'JSON object of switches to set, e.g. {"family_mode_enabled_app_store": true}'
+        required: false
+        default: ''
+      reset:
+        description: 'Comma-separated switches to reset to their default'
+        required: false
+        default: ''
+      apply:
+        description: 'Write the change (false = show only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  switches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ADMIN_KEY: ${{ secrets.QUIZ_AGENT_ADMIN_API_KEY }}
+      API: https://api.trubbo.app/api/v1
+      SET: ${{ inputs.set }}
+      RESET: ${{ inputs.reset }}
+      APPLY: ${{ inputs.apply }}
+    steps:
+      - name: Read or change switches
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          api, key = os.environ["API"], os.environ["ADMIN_KEY"]
+
+          def call(method, path, body=None, admin=True):
+              req = urllib.request.Request(api + path, method=method)
+              if admin:
+                  req.add_header("X-Admin-Key", key)
+              data = None
+              if body is not None:
+                  req.add_header("Content-Type", "application/json")
+                  data = json.dumps(body).encode()
+              with urllib.request.urlopen(req, data, timeout=30) as resp:
+                  return json.load(resp)
+
+          body = {}
+          if os.environ["SET"].strip():
+              value = json.loads(os.environ["SET"])
+              if not isinstance(value, dict):
+                  raise SystemExit("set must be a JSON object")
+              body["set"] = value
+          reset = [k.strip() for k in os.environ["RESET"].split(",") if k.strip()]
+          if reset:
+              body["reset"] = reset
+
+          print("before:", json.dumps(call("GET", "/admin/app-switches"), ensure_ascii=False, indent=1))
+          if not body:
+              raise SystemExit(0)
+          print("change:", json.dumps(body, ensure_ascii=False))
+          if os.environ["APPLY"] != "true":
+              print("DRY RUN (apply=true writes)")
+              raise SystemExit(0)
+          call("PUT", "/admin/app-switches", body)
+          config = call("GET", "/app-config", admin=False)
+          touched = list(body.get("set", {})) + reset
+          print("app-config now:", json.dumps({k: config.get(k) for k in touched}, ensure_ascii=False))
+          PY

@@ -19,6 +19,8 @@ from app import audience, kids_check, topic_check
 from app.api.v1.orders import CreateOrderRequest, TopicCheckRequest
 from app.generation import advanced_generator
 from app.generation.advanced_generator import (
+    _CHECKED_CLAIMS_SECTION,
+    _PLAIN_STEM_SECTION,
     KIDS_PROMPT_VERSION,
     AdvancedQuestionGenerator,
 )
@@ -130,7 +132,10 @@ def test_adult_prompt_is_unchanged(gen, monkeypatch) -> None:
         mcq_patterns_section="",
     )
     assert version == "direct_v1"
-    assert plain == adults == direct
+    # #261: adult prompts carry the plain-question rule (on by default) after
+    # the direct prompt; kids prompts never do. #238: the checked-claims rule
+    # (on by default) closes every prompt.
+    assert plain == adults == direct + _PLAIN_STEM_SECTION + _CHECKED_CLAIMS_SECTION
     assert "broad international adult audience" in plain
     assert "a non-native-English adult player" in plain
 
@@ -171,6 +176,23 @@ def test_band_and_difficulty_are_separate_axes(gen) -> None:
     assert "a child aged 4-6 (difficulty is relative to this age band" in hard_small
     assert "non-native-English adult player" not in hard_small
     assert "Yes" in hard_small and "exactly two" in hard_small
+
+
+def test_youngest_band_mixes_two_option_multichoice_and_short_open(gen) -> None:
+    # Founder 2026-12-02: 4-6 no longer gets ONLY yes/no and pick-of-two;
+    # normal 3-4 option MCQ and short open questions join, a third each.
+    # The parent answers for a child the app does not understand.
+    small, *_ = _build(gen, "kids_4_6")
+    assert "about a third of the batch each" in small
+    assert "three or four" in small and '`type` = "text"' in small
+    assert "EVERY question is one of two shapes" not in small
+    assert "a pick of two short options" in small  # two-option stays in
+    # Open answers stay a word or two: the cap did not loosen.
+    assert audience.LIMITS["kids_4_6"].answer_words == 2
+    # Older bands keep their own wording, untouched by the 4-6 mix.
+    for band in ("kids_7_9", "kids_10_12"):
+        older, *_ = _build(gen, band)
+        assert "about a third of the batch each" not in older
 
 
 @pytest.mark.asyncio

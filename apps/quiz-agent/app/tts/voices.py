@@ -38,9 +38,10 @@ ELEVENLABS_DEFAULT_VOICE = ELEVENLABS_VOICES["george"]
 # The unstyled cache key is (text, voice) (Cyrillic adds the model and settings,
 # #231), so audio made by v2 keeps playing;
 # roll back via `ELEVENLABS_TTS_MODEL=eleven_multilingual_v2`. Since 2026-11-18
-# en/sk/cs read on `eleven_flash_v2_5` with a speed (`TTS_LANGUAGE_STYLES`,
-# config.py): v4 Turbo ignores `speed`, and Flash given `language_code`
-# passed the founder's listening test that it failed without one.
+# en/sk/cs read on `eleven_flash_v2_5` with a speed; since 2026-12-07 they read
+# on `eleven_v4` (founder's blind test; `TTS_LANGUAGE_STYLES`, config.py). v4
+# takes no `speed`, so it is not sent to it.
+ELEVENLABS_NO_SPEED_MODELS = frozenset({"eleven_v4"})
 ELEVENLABS_DEFAULT_MODEL = "eleven_v4_turbo"
 # #231: Ukrainian (the only Cyrillic quiz language) reads on `eleven_v3`. A native
 # speaker heard v4 Turbo misplace stress in 4 of 5 questions; v3 with the same

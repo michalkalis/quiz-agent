@@ -1,0 +1,70 @@
+{
+ "keep": [
+  "796dd449-e80a-4108-8f00-78ae30086a8e",
+  "329c8269-618f-43d8-8933-3a62cf1380ae",
+  "40af31b0-7b86-4667-9466-f5634512db91",
+  "d9089060-10e9-4bfc-9a1e-f582deaceefc",
+  "13d4e78e-7aca-49ae-924c-cdb0a4087d91",
+  "c7a9c9ea-b8ac-4e34-b5ac-7f4393ed7201",
+  "45b2906b-9d63-4d10-a9db-e04cde1eb2d9",
+  "98870883-8858-474c-9590-24e0274e8b0b",
+  "18a979c9-9f98-43a9-bcee-c8b73b091050",
+  "36e59581-cde1-4472-b5b2-2c0ff40dcaba",
+  "8c0bd54a-3431-4076-b47d-b56cb7e1410f",
+  "78c0fff9-b8ed-4d0c-9ee7-34f364783b86",
+  "13843a9d-e619-49f9-9a59-0801ef9fa309",
+  "334980ea-44ad-4060-8058-874c0a401da9",
+  "89c643fc-e43a-4a3a-a3d9-063ab84e93ad",
+  "28307f32-52ca-454b-be7f-095e42686613",
+  "bae14801-0059-48ef-b070-ed7d18f2c214",
+  "9576a1d5-add7-4d82-bb32-5b2c113be074",
+  "e178b1cb-e7b7-40ac-8988-223935f3766d",
+  "602f5401-f85b-400c-9bc7-e73b2d14344d",
+  "76925ebd-97a4-44b7-9ee5-bf4fd41e9528",
+  "2f394880-e0c6-4e77-8678-926db059d83d"
+ ],
+ "drop": [
+  {
+   "id": "23453654-6dea-43e4-813d-70dd91443647",
+   "why": "dup_live",
+   "note": "LIVE already asks about Kofola and its leftover caffeine from roasting coffee",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "329c8269-618f-43d8-8933-3a62cf1380ae",
+   "field": "source_url",
+   "new": "https://cs.wikipedia.org/wiki/Konopovit%C3%A9",
+   "why": "Hops and cannabis are both in Cannabaceae (konopovité); the distractors are in other families. The source_url is a weak paper about Trema, so replace it."
+  },
+  {
+   "id": "329c8269-618f-43d8-8933-3a62cf1380ae",
+   "field": "source_excerpt",
+   "new": "Konopovité (Cannabaceae) ... zahrnuje rody Cannabis a Humulus",
+   "why": "Hops and cannabis are both in Cannabaceae (konopovité); the distractors are in other families. The source_url is a weak paper about Trema, so replace it."
+  },
+  {
+   "id": "28307f32-52ca-454b-be7f-095e42686613",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Coca-Cola",
+   "why": "Fact right (Jacob's Pharmacy, Atlanta, 1886); the cited Coca-Cola page excerpt doesn't state the pharmacy, so use Wikipedia as source. Odd alternative 'v apatyce' removed."
+  },
+  {
+   "id": "28307f32-52ca-454b-be7f-095e42686613",
+   "field": "source_excerpt",
+   "new": "at Jacob's Pharmacy in Atlanta, Georgia, on May 8, 1886",
+   "why": "Fact right (Jacob's Pharmacy, Atlanta, 1886); the cited Coca-Cola page excerpt doesn't state the pharmacy, so use Wikipedia as source. Odd alternative 'v apatyce' removed."
+  },
+  {
+   "id": "28307f32-52ca-454b-be7f-095e42686613",
+   "field": "alternative_answers",
+   "new": [
+    "lékárna",
+    "v lékárně",
+    "v drugstoru"
+   ],
+   "why": "Fact right (Jacob's Pharmacy, Atlanta, 1886); the cited Coca-Cola page excerpt doesn't state the pharmacy, so use Wikipedia as source. Odd alternative 'v apatyce' removed."
+  }
+ ]
+}

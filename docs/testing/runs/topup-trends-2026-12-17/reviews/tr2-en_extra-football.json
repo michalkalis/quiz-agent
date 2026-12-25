@@ -1,0 +1,108 @@
+{
+ "keep": [
+  "bff0005f-00e5-4951-b15c-803ab6b12b5d",
+  "640177d2-443f-40a6-a5ec-101f93135c6d",
+  "66644ea4-ed64-487a-8403-b4cbbcb52d60",
+  "d277816c-98c5-47d4-95f9-7500df9a3d8f",
+  "a16c1ae9-a13a-4c2e-b59a-b79f1516fecd",
+  "d3a7b10f-a5ef-43bd-bb56-8472a8f3a7e3",
+  "3f6cf7d6-ded3-4272-b545-d709ebf1da6c",
+  "4ce9f844-b849-491d-962f-abbe89fe4292",
+  "2aed5292-f700-43d4-a11d-26318a0dccb7",
+  "59d4b20c-e2bd-4690-b1fe-d613ed2ed0d0",
+  "0af4d987-8658-42f1-87b8-9a7da415ac94",
+  "40d4d294-4d54-4f74-ae1e-27d2fa8b781c",
+  "b0fcf75e-9ef0-4866-b241-ca8a26625a26",
+  "46583246-c55e-4795-9d08-f863138be4df",
+  "dee9d6d9-9053-429a-aa45-e34c97f80bfb",
+  "dd1dc928-09d4-4a38-8803-c9cf73cffc3e",
+  "dc324474-e6e0-4668-8263-5bd000fa62e6",
+  "54add533-7a98-469c-8235-835a37083309",
+  "de181c70-c36f-4d3c-b70e-a71aab1c94e9",
+  "956c8012-be4e-466a-8e8d-4e69d898604f",
+  "00b9d630-d9fc-4ced-9f8c-698697dd79ec",
+  "dd5f8b72-6c7f-475a-bd6d-0118bf563add",
+  "7ae20b94-22e8-4271-8319-460ead0369aa",
+  "701c0503-c3eb-4d20-abeb-17926847ecb5",
+  "b90e5e01-e0f0-4fa9-87e8-876263d88c37",
+  "d0c2fe22-57a6-48c4-8d70-9b7e86c56ac3",
+  "5be8b544-3395-454d-9140-bab989e47382",
+  "9c12f4e8-34b7-4ab5-82c3-83777660c3d1",
+  "f6f5ecb4-0412-4724-9b32-f6c96cbf0ead",
+  "d47f8248-8049-43bf-abcf-b24e8b9fea3a",
+  "f4e2e8b1-9b9c-48b1-b0a5-0dff8a51dcac",
+  "2351e4e7-975c-4424-a0f0-b6a8b10c2323",
+  "f0bbd04c-4b0d-49a5-9baa-977f05e366ff",
+  "045af8f5-24f2-4187-9d15-e7ab26952604"
+ ],
+ "drop": [
+  {
+   "id": "dc6f74eb-4f13-4c83-a944-e3dc6108af6c",
+   "why": "dup_live",
+   "note": "LIVE already asks what 'libero' means in Italian (Free), in the volleyball question",
+   "pass": 1
+  },
+  {
+   "id": "c8e5d505-c6e5-4dc6-97a9-41ee4b42c61d",
+   "why": "dup_set",
+   "note": "catenaccio door bolt is already in ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "c3e43dd5-4a17-48ad-996c-b17676ce8ddf",
+   "why": "violence",
+   "note": "built around a civil war and weapons",
+   "pass": 1
+  },
+  {
+   "id": "f0fda9a2-1c1b-46b1-8167-a58ef7f86bea",
+   "why": "dup_set",
+   "note": "La Masia farmhouse is already in ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "0aeb62ab-84be-4d7e-9658-c86478b235fb",
+   "why": "dup_set",
+   "note": "Handel anthem is already in ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "9ed52241-6bac-4821-a647-8c9d7b3ae0ec",
+   "why": "dup_set",
+   "note": "Garrincha bird is already in ALREADY_KEPT",
+   "pass": 1
+  },
+  {
+   "id": "e4d9656b-a615-4738-a017-2bc214c265fc",
+   "why": "violence",
+   "note": "biting incident, unpleasant and over-familiar",
+   "pass": 1
+  },
+  {
+   "id": "9b387111-0392-4e76-b9b2-52655dfdcb41",
+   "why": "violence",
+   "note": "kidnapping by guerrillas",
+   "pass": 1
+  },
+  {
+   "id": "6ee8e78e-b4d7-437d-8826-03bbe566bbac",
+   "why": "fact_doubt",
+   "note": "Maldini was second in 1994 and 2003, not in 1995 (Weah's year); the explanation contradicts its own excerpt",
+   "pass": 1
+  },
+  {
+   "id": "6a5d118a-5244-4357-9af5-90b8d42ba673",
+   "why": "dup_live",
+   "note": "the traffic lights card idea is already in LIVE",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "66644ea4-ed64-487a-8403-b4cbbcb52d60",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/List_of_UEFA_club_tournament_winning_managers",
+   "why": "Mourinho was the first manager to win all three UEFA competitions, completing the set with Roma in 2022."
+  }
+ ]
+}

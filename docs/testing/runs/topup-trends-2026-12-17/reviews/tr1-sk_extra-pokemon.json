@@ -1,0 +1,247 @@
+{
+ "keep": [
+  "b644c862-2212-45d5-b2f5-e91f669be40e",
+  "b3163cc4-9ce2-4275-ab8c-ad858b1db159",
+  "44cc8a88-08ba-444a-b805-c6438e36c04d",
+  "59f18af0-bee5-4be2-b43d-025d22f252d8",
+  "dd0be304-729f-4cc5-b2fc-8c720a117002",
+  "ee87d6cb-686c-483c-b390-1fefd7969ab9",
+  "f552f309-f701-4973-b8c8-fdabe022315a",
+  "aba57a4a-e1f8-47b6-942d-ef385f1ab8de",
+  "8fb5b4fc-5b93-4c7f-95af-efbe69f020ce",
+  "2c700856-a60e-4d16-9492-daf31c0ddf86",
+  "94e2a56f-3bac-4eb5-bcb4-16d9cebede0f",
+  "accf8185-b1be-4d04-9409-d700477dc95b",
+  "c86edd69-f399-48de-8ce7-b2cab8ca18c8",
+  "59295d24-d7ae-4dac-bfde-7f8c8cb98edd",
+  "176982d4-8cc0-46c2-9550-b65c0235059c",
+  "3dd036f3-2345-4c2d-803f-9bb04fcd18b2",
+  "65bff266-e123-4163-9d26-7d2a89cd4acd",
+  "812a5bf6-b41d-462f-bafb-286c17e10c33",
+  "d2b43d6e-8a5b-4397-935b-f475730c381e",
+  "b24955db-3b26-45b1-8c4e-d9bec8ef8de4",
+  "bf51e6bf-af26-4941-a132-7aac2bb3d999",
+  "a36c13e9-fe9c-48bd-97fb-ee6f55b089cb",
+  "08228a8f-af2e-40b9-9dd0-8d5065129f96",
+  "017ed7af-1917-4011-a611-a370c2e3a322",
+  "df30e697-f83f-4c62-aa00-f32ddc346e3f",
+  "fc8db078-c2fc-4dc1-a2c3-03f088337189",
+  "e62cbf9b-add4-4dbf-a5f5-b62541cccfd1",
+  "8204e6fc-bbdb-46f0-999a-19ab5d5c1140",
+  "bdd9aa51-da91-4436-bc76-1208d9872a7a",
+  "10942ff9-44c3-43c2-839f-0a08b623b972",
+  "b72c26e1-ee9c-4e83-a864-66427ea83734",
+  "a336868e-f82b-4d79-93ab-0cafe49fde28",
+  "fff7be5f-bcb3-4915-85a2-f9050d77fdda",
+  "afc6a913-dd18-411b-a070-eab5aa826d50",
+  "29c90706-6e8d-4b53-9ced-6933d716639d",
+  "7baa3c5f-f5bf-480b-805a-b55de3f614ed",
+  "bc3ed2b3-2dd2-405c-8d2d-75727db80abf",
+  "4bea5d33-040c-4d23-85a3-986f02a75b97",
+  "91400a01-bd92-4d78-9ac7-92133f033f46",
+  "98f47ddf-0e80-44d1-a155-1b098523c5f4",
+  "043b7e41-7afa-4c97-a016-c82468530108",
+  "8e40675b-b27a-4e06-ad67-0f9c8740527a",
+  "6bf45c8f-c908-48b5-a6e6-23b2571c510c",
+  "bb655afa-cf5d-4561-9018-086daebe0d08",
+  "16a11f59-0f88-4eba-93c5-0ccc065c529b",
+  "270b33a5-81e9-4924-8ef3-279e56009f0e",
+  "f1e7c9ce-5de5-409d-adc8-38974e441c78",
+  "6dbba62b-9524-4ca4-b1e5-6c1595391a6e",
+  "e5f17266-3d51-44f4-aba4-dc87161fa088",
+  "8bdedc5b-740d-4e19-ac24-b2fbcc3913e7",
+  "a5179d38-f7b5-42de-83ee-a5820abe9dd3",
+  "d1e59864-07e3-451e-8a00-23f2397f1b40",
+  "f51371f9-a277-431e-a25c-e7515763762c"
+ ],
+ "drop": [
+  {
+   "id": "1868604f-2a4a-426d-8876-a73735e214d1",
+   "why": "violence",
+   "note": "answer is 'zomrie'",
+   "pass": 1
+  },
+  {
+   "id": "3854a1cb-1a99-4681-aa5f-11cb2a2b4269",
+   "why": "dup_live",
+   "note": "live: red's original Japanese twin colour = zelenú",
+   "pass": 1
+  },
+  {
+   "id": "bd2ad24f-c45f-48a1-a9c4-c4c6c9f8bbfa",
+   "why": "dup_set",
+   "note": "same trade-evolution fact as b24955db; explanation even gives it away",
+   "pass": 1
+  },
+  {
+   "id": "3605df04-329f-40a1-8831-60ad12b6f0bc",
+   "why": "dup_set",
+   "note": "Bulbasaur #1 / Pikachu #25 covered by c86edd69 and 8fb5b4fc",
+   "pass": 1
+  },
+  {
+   "id": "1310f20e-c167-4e44-aa44-3bd5918481c7",
+   "why": "dup_live",
+   "note": "live: first Pokémon drawn = Rhydon",
+   "pass": 1
+  },
+  {
+   "id": "bd36d406-fa00-485b-b9f4-6e0b2e2d4b60",
+   "why": "dup_live",
+   "note": "live: Jigglypuff draws on sleepers' faces",
+   "pass": 1
+  },
+  {
+   "id": "9e4c1313-e18f-4bc1-ad08-844983b43650",
+   "why": "dup_set",
+   "note": "same as b644c862, which is shorter and has no lead-in",
+   "pass": 1
+  },
+  {
+   "id": "a433984c-d0ae-4ca6-a480-1c6a50e31d6d",
+   "why": "violence",
+   "note": "Pokémon dying in a tower fire",
+   "pass": 1
+  },
+  {
+   "id": "1ac45092-3cfd-4212-822e-f79f2909aca1",
+   "why": "may_change",
+   "note": "'v súčasnosti': the number of types could grow",
+   "pass": 1
+  },
+  {
+   "id": "388f451d-7b7b-490d-a2f3-a76e337ddf54",
+   "why": "dup_live",
+   "note": "live: Tajiri collected insects",
+   "pass": 1
+  },
+  {
+   "id": "ee04811b-0701-4e69-b6b0-0154c01e3fc2",
+   "why": "dup_set",
+   "note": "same as 8fb5b4fc",
+   "pass": 1
+  },
+  {
+   "id": "2e6e9258-b763-4eca-8210-7e57236e305f",
+   "why": "dup_set",
+   "note": "same as bc3ed2b3; also typo 'Hlavný mesto'",
+   "pass": 1
+  },
+  {
+   "id": "17bc1ca2-688f-418e-a818-8787eac080d8",
+   "why": "spoiler",
+   "note": "who wins the anime final",
+   "pass": 1
+  },
+  {
+   "id": "44325c3b-c631-4826-a166-04c5fe59aeed",
+   "why": "spoiler",
+   "note": "how a character's arc ends; mentions a loss",
+   "pass": 1
+  },
+  {
+   "id": "276e355d-066e-4311-b8e2-69e45aad5510",
+   "why": "spoiler",
+   "note": "Giovanni's secret identity",
+   "pass": 1
+  },
+  {
+   "id": "f1564f53-5e31-4afd-b428-dcad9dc2dd29",
+   "why": "spoiler",
+   "note": "final twist of the game: rival is champion",
+   "pass": 1
+  },
+  {
+   "id": "8b7c9be7-b655-4fd1-be5f-0feb6bf83ffe",
+   "why": "may_change",
+   "note": "record price; explanation (5M 2022) contradicts source (16.5M 2026)",
+   "pass": 1
+  },
+  {
+   "id": "377e678c-2e56-4d5b-8747-b95962a3eb26",
+   "why": "dup_live",
+   "note": "live: Ryan Reynolds voices Detective Pikachu",
+   "pass": 1
+  },
+  {
+   "id": "c9af937d-0c09-4bf5-b4b2-c9cef39bfe5a",
+   "why": "spoiler",
+   "note": "film ending, Ash turned to stone and revived",
+   "pass": 1
+  },
+  {
+   "id": "9bb54a1e-5955-45b5-b14b-3c5cea3756c3",
+   "why": "spoiler",
+   "note": "film twist, secret identity",
+   "pass": 1
+  },
+  {
+   "id": "d1adbbee-aecb-4080-854b-972fcc6db7a1",
+   "why": "dup_set",
+   "note": "same as d1e59864",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "dd0be304-729f-4cc5-b2fc-8c720a117002",
+   "field": "explanation",
+   "new": "Ditto sa premení na hocijakého partnera, a preto ho chovatelia v hrách lovia vo veľkom. Dvaja Ditto spolu však vajíčko nikdy nemajú.",
+   "why": "Fact is right (genderless Pokémon breed only with Ditto), but the explanation has a typo ('preho') and clumsy wording. The Bulbapedia page returned 403, so I couldn't re-read it."
+  },
+  {
+   "id": "2c700856-a60e-4d16-9492-daf31c0ddf86",
+   "field": "explanation",
+   "new": "Na akcii Pikachu Outbreak v prístavnej štvrti Minato Mirai v Jokohame pochodujú a tancujú ulicami stovky ľudí v kostýmoch Pikachua. Davy fanúšikov sa sem schádzajú v lete.",
+   "why": "Yokohama is correct and the event is annual in summer. 'Každý rok od roku 2014' is not supported: Time Out gives no start year, and the event was likely paused in 2020 and 2021. Remove that claim."
+  },
+  {
+   "id": "a36c13e9-fe9c-48bd-97fb-ee6f55b089cb",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Pokémon_Red,_Green,_Blue_and_Yellow",
+   "why": "Fact right (27 Feb 1996, Red and Green in Japan); source is a weak calendar site, replace with Wikipedia."
+  },
+  {
+   "id": "08228a8f-af2e-40b9-9dd0-8d5065129f96",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Snorlax",
+   "why": "Fact correct (Poké Flute wakes Snorlax in Red/Blue/Yellow); source_excerpt said 'not fetched', so use Wikipedia with a real excerpt."
+  },
+  {
+   "id": "08228a8f-af2e-40b9-9dd0-8d5065129f96",
+   "field": "source_excerpt",
+   "new": "In Red, Blue, and Yellow, the player must obtain the Poké Flute in order to wake up two Snorlax that block various routes in-game.",
+   "why": "Fact correct (Poké Flute wakes Snorlax in Red/Blue/Yellow); source_excerpt said 'not fetched', so use Wikipedia with a real excerpt."
+  },
+  {
+   "id": "017ed7af-1917-4011-a611-a370c2e3a322",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Eevee",
+   "why": "Eight evolutions confirmed; source_url had wrong domain (wikipedia.com), correct to .org."
+  },
+  {
+   "id": "8204e6fc-bbdb-46f0-999a-19ab5d5c1140",
+   "field": "explanation",
+   "new": "Ash zahliadol dúhového vtáka na konci prvej epizódy v roku 1997, viac než dva roky predtým, než Ho-Oh vôbec vyšiel v hrách Pokémon Gold a Silver.",
+   "why": "Ho-Oh v prvej epizóde je správne. Gold a Silver vyšli v Japonsku v novembri 1999, teda viac než dva a pol roka po epizóde z apríla 1997. Fráza „takmer dva roky“ je nepresná."
+  },
+  {
+   "id": "4bea5d33-040c-4d23-85a3-986f02a75b97",
+   "field": "explanation",
+   "new": "Hoenn vychádza z Kjúšú, najjužnejšieho z hlavných japonských ostrovov. Odtiaľ má tropické pláže a činnú sopku Mt. Chimney.",
+   "why": "Hoenn is based on Kyushu, so the answer is right. The Sakurajima claim in the explanation is not clearly supported, so I removed it. I didn't open the page in this session."
+  },
+  {
+   "id": "98f47ddf-0e80-44d1-a155-1b098523c5f4",
+   "field": "explanation",
+   "new": "Meowth sa ľudskú reč naučil sám, lebo chcel zapôsobiť na mačičku Meowzie. Tá ho aj tak odmietla.",
+   "why": "The answer Meowth is right. The Pay Day claim in the explanation is dubious and unsourced, so I removed it."
+  },
+  {
+   "id": "043b7e41-7afa-4c97-a016-c82468530108",
+   "field": "explanation",
+   "new": "Ash si na úteku pred Spearowmi vzal jej bicykel a Pikachu ho bleskom zničil. Misty s ním preto chodila, kým jej ho nenahradí.",
+   "why": "The bike reason is right. The claim about when she got the bike back is unverified, so I removed it."
+  }
+ ]
+}

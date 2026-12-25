@@ -27,15 +27,11 @@ struct SettingsView: View {
     @EnvironmentObject private var navModel: NavigationModel
     @Environment(\.openURL) private var openURL
 
-    /// Called when the user taps "Replay intro". Caller is responsible for
-    /// presenting the onboarding flow; this view only fires the callback.
-    /// Wired to `OnboardingViewModel.startOnboarding()` — must not clear
-    /// `hasCompletedOnboarding` (52.5 founder decision, tested in 52.9 suite).
-    var onReplayOnboarding: (() -> Void)? = nil
-
     // MARK: State
 
     @State private var showResetConfirmation = false
+    /// The settings as they were when the screen opened (`setting_changed`).
+    @State private var settingsOnOpen: QuizSettings?
     @State private var showDeleteConfirmation = false
     @StateObject private var account = AccountSettingsModel()
 
@@ -124,6 +120,11 @@ struct SettingsView: View {
         .task {
             account.reloadTokens()
         }
+        .onAppear { settingsOnOpen = viewModel.settings }
+        .onDisappear {
+            if let settingsOnOpen { viewModel.trackSettingsChanges(since: settingsOnOpen) }
+            settingsOnOpen = nil
+        }
         .onReceive(NotificationCenter.default.publisher(for: .authSignedInSessionDropped)) { _ in
             // A signed-in session was dropped out-of-band (refresh 401) — reload so the
             // account section reflects the fresh anon identity (I7).
@@ -207,14 +208,6 @@ struct SettingsView: View {
 
             hairline
 
-            // Release-visible recognizer diagnostics (#96 P2): asset state + the
-            // last command heard, so the founder can confirm on-device that
-            // recognition is armed and firing. Full failure reason → Sentry.
-            HangsValueRow(label: "Speech recognition", value: voiceCommandsDiagnostic)
-                .accessibilityIdentifier("settings-voice-commands-status")
-
-            hairline
-
             HangsToggleRow(
                 label: "Auto-confirm answers",
                 subtitle: "Your answer is sent automatically after \(Config.autoConfirmDelaySecs) seconds unless you change it",
@@ -258,19 +251,19 @@ struct SettingsView: View {
         groupSection(label: "language") {
             Menu {
                 ForEach(Language.selectableLanguages) { language in
-                    Button(language.nativeName) { viewModel.settings.language = language.id }
+                    Button(language.nativeName) { viewModel.chooseLanguage(language.id) }
                         .accessibilityIdentifier("settings.language.\(language.id)")
                 }
             } label: {
-                HangsConfigRow(
+                // #240.3: the row look without a button of its own, so VoiceOver
+                // reads the menu as one named control (was a nameless button).
+                HangsConfigRowLabel(
                     // Founder 2026-10-30: one language for everything — the
                     // interface follows it too (`InterfaceLanguage`).
                     label: "Quiz language",
                     value: Language.selectable(viewModel.settings.language).nativeName,
-                    subtitle: "Questions, voice and the whole app",
-                    action: {}
+                    subtitle: "Questions, voice and the whole app"
                 )
-                .allowsHitTesting(false)
             }
             .accessibilityIdentifier("settings-language-menu")
         }
@@ -289,7 +282,8 @@ struct SettingsView: View {
                 idPrefix: "settings.thinkingTime",
                 options: QuizSettings.thinkingTimeOptions,
                 selection: $viewModel.settings.thinkingTime,
-                display: Self.secondsDisplay
+                display: Self.thinkingTimeDisplay,
+                optionId: { $0 == QuizSettings.unlimitedThinkingTime ? "noLimit" : "\($0)" }
             )
             .accessibilityIdentifier("settings-thinking-time-menu")
 
@@ -312,7 +306,8 @@ struct SettingsView: View {
                 idPrefix: "settings.autoAdvance",
                 options: QuizSettings.autoAdvanceDelayOptions,
                 selection: $viewModel.settings.autoAdvanceDelay,
-                display: Self.secondsDisplay
+                display: Self.autoAdvanceDisplay,
+                optionId: { $0 == QuizSettings.waitForNextAutoAdvance ? "waitForNext" : "\($0)" }
             )
             .accessibilityIdentifier("settings-auto-advance-menu")
 
@@ -328,12 +323,10 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settings.answerReveal.\(mode.rawValue)")
                 }
             } label: {
-                HangsConfigRow(
+                HangsConfigRowLabel(
                     label: "When to show answers",
-                    value: viewModel.settings.answerRevealMode.displayName,
-                    action: {}
+                    value: viewModel.settings.answerRevealMode.displayName
                 )
-                .allowsHitTesting(false)
             }
             .accessibilityIdentifier("settings-answer-reveal-menu")
         }
@@ -345,29 +338,47 @@ struct SettingsView: View {
         idPrefix: String,
         options: [Int],
         selection: Binding<Int>,
-        display: @escaping (Int) -> String
+        display: @escaping (Int) -> String,
+        optionId: @escaping (Int) -> String = { "\($0)" }
     ) -> some View {
         // a11y-id: call-site — each caller names the menu (settings-*-menu)
         Menu {
             ForEach(options, id: \.self) { option in
                 Button(display(option)) { selection.wrappedValue = option }
-                    .accessibilityIdentifier("\(idPrefix).\(option)")
+                    .accessibilityIdentifier("\(idPrefix).\(optionId(option))")
             }
         } label: {
-            // a11y-id: menu label, not tappable (allowsHitTesting false); the caller names the menu
-            HangsConfigRow(
+            // #240.3: the row look without a button of its own, so VoiceOver
+            // reads the menu as one named control (was a nameless button).
+            HangsConfigRowLabel(
                 label: label,
                 value: display(selection.wrappedValue),
-                subtitle: subtitle,
-                action: {}
+                subtitle: subtitle
             )
-            .allowsHitTesting(false)
         }
     }
 
-    /// "10s"; 0 stays literal ("0s" = record immediately for thinking time).
+    /// "10s".
     private static func secondsDisplay(_ seconds: Int) -> String {
         String(localized: "\(seconds)s", bundle: .interface, locale: .interface, comment: "Seconds value in session settings, e.g. 10s")
+    }
+
+    /// #243.8: "10s", or "No limit".
+    private static func thinkingTimeDisplay(_ seconds: Int) -> String {
+        guard seconds == QuizSettings.unlimitedThinkingTime else { return secondsDisplay(seconds) }
+        return String(localized: "No limit", bundle: .interface, locale: .interface, comment: "Thinking time setting: no countdown, the question waits for the spoken answer command or a tap")
+    }
+
+    /// #243.8: "8s", "Right after the verdict" or "Wait for "next"".
+    private static func autoAdvanceDisplay(_ seconds: Int) -> String {
+        switch seconds {
+        case QuizSettings.rightAfterVerdictAutoAdvance:
+            String(localized: "Right after the verdict", bundle: .interface, locale: .interface, comment: "Auto-advance setting: the next question follows a short moment after the spoken verdict")
+        case QuizSettings.waitForNextAutoAdvance:
+            String(localized: "Wait for \"next\"", bundle: .interface, locale: .interface, comment: "Auto-advance setting: the result stays until the player taps Next or says the next command")
+        default:
+            secondsDisplay(seconds)
+        }
     }
 
     /// "10 questions" per the approved frame.
@@ -469,7 +480,7 @@ struct SettingsView: View {
         }
     }
 
-    private func signedInAccountGroup(tokens: AuthTokens) -> some View {
+    private func signedInAccountGroup(tokens _: AuthTokens) -> some View {
         groupSection(label: "account") {
             VStack(spacing: 0) {
                 HangsValueRow(label: "Signed in with", value: "Apple")
@@ -541,6 +552,12 @@ struct SettingsView: View {
             // a (possibly wrong) answer.
             return String(localized: "Loading…", bundle: .interface, locale: .interface, comment: "Settings subscription row value before usage has loaded")
         }
+        // #256: on the voice-only limit only voice answers are counted.
+        if let allowance = usage.voiceOnlyAllowance {
+            return usage.isPlus
+                ? String(localized: "Trubbo Plus · \(allowance.remaining) voice answers", bundle: .interface, locale: .interface, comment: "Settings subscription row value on the voice-only limit: Trubbo Plus with voice answers left this month")
+                : String(localized: "Free · \(allowance.remaining) voice answers", bundle: .interface, locale: .interface, comment: "Settings subscription row value on the voice-only limit: free plan with voice answers left this month (pack credits included)")
+        }
         if usage.isPlus {
             guard let remaining = usage.remaining, let limit = usage.questionsLimit else {
                 return "Trubbo Plus"
@@ -556,18 +573,6 @@ struct SettingsView: View {
     private var aboutGroup: some View {
         groupSection(label: "about") {
             HangsValueRow(label: "Version", value: appVersion)
-
-            hairline
-
-            HangsConfigRow(
-                label: "Replay intro",
-                value: "",
-                valueColor: Theme.Hangs.Colors.muted,
-                showsChevron: true
-            ) {
-                onReplayOnboarding?()
-            }
-            .accessibilityIdentifier("settings.replayOnboarding")
 
             hairline
 
@@ -611,7 +616,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
                 // EU AI Act Art. 50 transparency: users must be told they are
                 // interacting with AI-generated content.
-                Text("Questions and answer evaluation are AI-generated and may contain inaccuracies.")
+                Text("Questions are created and answers evaluated with the help of AI. Questions are checked against sources, but a mistake can still slip through now and then.")
                     .accessibilityIdentifier("settings.aiDisclosure")
 
                 // #209 (guideline 5.1.2(i)): the onboarding AI services disclosure,
@@ -698,7 +703,7 @@ struct SettingsView: View {
         }
     }
 
-    /// Release-visible readout of the voice-command recognizer state (#96 P2):
+    /// Tester-only readout of the voice-command recognizer state (#96 P2):
     /// master-toggle state, on-device asset availability, and the last command
     /// heard. Kept short for the row; the full failure reason goes to Sentry via
     /// `SilenceDetectionService.markCommandsUnavailable`.
@@ -740,6 +745,15 @@ struct SettingsView: View {
     /// for the replay tests (#197); unsent ones can still be exported here.
     private var voiceDiagnosticsGroup: some View {
         groupSection(label: "voice diagnostics") {
+            // Recognizer diagnostics (#96 P2): asset state + the last command
+            // heard, so the founder can confirm on-device that recognition is
+            // armed and firing. Full failure reason → Sentry. Tester-only since
+            // #243.2 (founder, TF 2026-11-22: players read it as noise).
+            HangsValueRow(label: "Speech recognition", value: voiceCommandsDiagnostic)
+                .accessibilityIdentifier("settings-voice-commands-status")
+
+            hairline
+
             HangsToggleRow(
                 label: "Mic voice processing",
                 subtitle: "Apple echo cancellation, noise suppression and gain control on the microphone, while sound plays from the iPhone or in Call Mode",
@@ -776,6 +790,20 @@ struct SettingsView: View {
                 )
             )
             .accessibilityIdentifier("settings.commandsDuringReadingToggle")
+
+            hairline
+
+            // #263.8: raw mic under the app's own voice, for the offline test
+            // of commands said while the app reads. Records only, never acts.
+            HangsToggleRow(
+                label: "Record during read-out",
+                subtitle: "Records the microphone while the app reads aloud over Bluetooth, CarPlay, AirPlay or wired audio, and sends it to the developer to test voice commands during reading",
+                isOn: Binding(
+                    get: { diagnostics.recordDuringReadout },
+                    set: diagnostics.setRecordDuringReadout
+                )
+            )
+            .accessibilityIdentifier("settings.recordDuringReadoutToggle")
 
             hairline
 
@@ -933,6 +961,15 @@ struct SettingsView: View {
                     HangsConfigRow(
                         label: "View Logs",
                         value: "OSLogStore",
+                        valueColor: Theme.Hangs.Colors.muted,
+                        action: {}
+                    )
+                    .allowsHitTesting(false)
+                }
+                NavigationLink(value: AppRoute.voiceButtonGallery) {
+                    HangsConfigRow(
+                        label: "Voice buttons",
+                        value: "#257",
                         valueColor: Theme.Hangs.Colors.muted,
                         action: {}
                     )

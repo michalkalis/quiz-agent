@@ -23,6 +23,8 @@ final class VoiceDiagnosticsSettingsModel: ObservableObject {
     @Published private(set) var avoidRejectedTranscriptOnRetry = VoicePipelineFlags.avoidRejectedTranscriptOnRetry
     /// #208.7: commands keep working while the question is read.
     @Published private(set) var commandsDuringReading = VoicePipelineFlags.commandsDuringReading
+    /// #263.8: keep the raw mic while the app reads aloud (car routes).
+    @Published private(set) var recordDuringReadout = VoicePipelineFlags.recordDuringReadout
     /// #204.9: while on, the app runs the three switches it tests itself and
     /// their manual rows are inactive.
     @Published private(set) var autoTesting = VoicePipelineFlags.autoTesting
@@ -95,6 +97,11 @@ final class VoiceDiagnosticsSettingsModel: ObservableObject {
     func setCommandsDuringReading(_ isOn: Bool) {
         commandsDuringReading = isOn
         VoicePipelineFlags.commandsDuringReading = isOn
+    }
+
+    func setRecordDuringReadout(_ isOn: Bool) {
+        recordDuringReadout = isOn
+        VoicePipelineFlags.recordDuringReadout = isOn
     }
 
     func setAvoidRejectedTranscriptOnRetry(_ isOn: Bool) {

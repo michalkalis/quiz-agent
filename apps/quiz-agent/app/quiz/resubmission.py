@@ -68,6 +68,8 @@ class IntentOutcome:
     score_delta: float = 0.0
     answered_delta: int = 0
     feedback_audio: Optional[bytes] = None
+    # 263.7: the parser found no answer in the words; they were graded as one anyway.
+    was_unclear: bool = False
 
 
 def _same_submission(new_text: str, graded_text: str) -> bool:
@@ -171,6 +173,7 @@ async def process_resubmission(
     include_audio: bool,
     result: "FlowResult",
     route: Optional[str] = None,
+    heard_is_answer: bool = False,
 ) -> "FlowResult":
     """Handle a submit for the question this session already graded (#133 1a).
 
@@ -221,6 +224,7 @@ async def process_resubmission(
         participant_id=participant_id,
         include_audio=include_audio,
         result=result,
+        heard_is_answer=heard_is_answer,
     )
 
     # An edit that parses to no answer must not destroy the verdict the client
@@ -263,6 +267,7 @@ async def process_resubmission(
             "difficulty": question.difficulty,
             "route": route,
             "is_regrade": True,
+            "was_unclear": outcome.was_unclear,
             "question_index": len(session.asked_question_ids),
             "age_band": session.age_band,
         },

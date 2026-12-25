@@ -1,12 +1,10 @@
 # texts
 0/10
-Geography
-Vedľa
-správna odpoveď
+Nesprávne
+Somewhere on the Rhône, I think Lyon or maybe Marseille
+Správna odpoveď
 Paris
-tvoja odpoveď: Somewhere on the Rhône, I think Lyon or maybe Marseille
 prečo
-vypočuj si
 Paris has been the capital of France since the 10th century.
 Zobraz otázku
 zdroj
@@ -15,12 +13,11 @@ Nastavenia
 # identifiers
 question.progress
 question.counter
-question.category
 result.verdict
-result.answer
 result.said
-result.hearIt
+result.answer
 result.explanation
+result.explanationRead
 result.metaRow
 result.showQuestion
 result.source

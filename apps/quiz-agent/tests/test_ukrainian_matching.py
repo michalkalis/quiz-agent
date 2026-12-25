@@ -89,12 +89,13 @@ def test_tse_before_a_value_still_picks_by_value():
     assert match_option("варіант Де", HISTORY) == "d"
 
 
-@pytest.mark.parametrize("label", ["A", "B", "C", "D"])
-def test_spoken_letter_label_round_trips_to_its_option(label):
-    """What the question audio says for a label must select that option."""
+@pytest.mark.parametrize("label", ["1", "2", "3", "4"])
+def test_spoken_ordinal_label_round_trips_to_its_option(label):
+    """Founder 2026-12-07: for number options the audio says «Перша», «Друга»…
+    (the recogniser confused the letters); that word must select the option."""
     labels = option_labels(YEARS)
     key = next(k for k, v in labels.items() if v == label)
-    assert match_option(spoken_label(label, "uk"), YEARS) == key
+    assert match_option(spoken_label(label, "uk", ordinal=True), YEARS) == key
 
 
 @pytest.mark.parametrize("label", ["1", "2", "3", "4"])
@@ -104,9 +105,14 @@ def test_spoken_number_label_round_trips_to_its_option(label):
     assert match_option(spoken_label(label, "uk"), CITIES) == key
 
 
-def test_recogniser_hints_follow_the_spoken_letters_without_a_lone_vowel():
-    """A bare "а" hint makes the recogniser hear a letter in road noise."""
-    assert label_keyterms(option_labels(YEARS), "uk") == ["бе", "це", "де"]
+def test_recogniser_hints_follow_the_spoken_ordinals():
+    """The hints are the words the audio actually says for number options."""
+    assert label_keyterms(option_labels(YEARS), "uk", ordinal=True) == [
+        "перша",
+        "друга",
+        "третя",
+        "четверта",
+    ]
 
 
 def test_number_noun_in_the_nominative_picks_its_option():
@@ -140,18 +146,19 @@ def test_ukrainian_names_are_not_numbers(value):
     assert not is_numeric_option(value)
 
 
-def test_a_question_with_ukrainian_amounts_is_lettered():
+def test_a_question_with_ukrainian_amounts_is_read_with_ordinals():
     """Numbered labels would let "два" mean option 2 while the answer "2
-    мільйони" sits in another slot; with letters, "два" never names a slot."""
+    мільйони" sits in another slot; with ordinal labels "два" never names a slot."""
     options = {
         "a": "2 мільйони",
         "b": "1 мільйон",
         "c": "5 мільйонів",
         "d": "10 мільйонів",
     }
-    assert label_scheme(options) == "letters"
+    assert label_scheme(options) == "ordinals"
     assert match_option("два", options) != "b"
-    assert match_option("бе", options) == "b"
+    assert match_option("друга", options) == "b"
+    assert match_option("бе", options) == "b"  # old builds still show letters
 
 
 # ── Lenient open answers in Cyrillic ─────────────────────────────────────────

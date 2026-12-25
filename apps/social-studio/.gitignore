@@ -11,3 +11,5 @@ public/brand/
 src/brand/
 # App Store screenshots + badge for the Pinned reel, copied by scripts/sync-brand.mjs (npm install)
 public/store/
+# house drawings copied from docs/design/illustrations by scripts/sync-brand.mjs
+public/illustrations/

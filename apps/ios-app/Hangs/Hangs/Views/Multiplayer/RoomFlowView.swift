@@ -13,8 +13,14 @@ struct RoomFlowView: View {
     @ObservedObject var viewModel: RoomViewModel
     @State private var confirmingLeave = false
     @State private var showingRules = false
+    @State private var reportPresentation: QuestionReportPresentation?
     /// #232 (5A): the host's packs for "What we play".
     var packs: MyPacksViewModel?
+    var createPack: MyPacksCreatePack?
+    /// #255: the ⋯ menu's "Report question" for every player; nil = no row.
+    var reportEntry: QuestionReportEntry?
+    /// The thank-you must show over this full-screen cover, not behind it.
+    var reportOutbox: QuestionReportOutbox?
     let onShowPlans: () -> Void
     let onClose: () -> Void
 
@@ -25,6 +31,9 @@ struct RoomFlowView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .background(Theme.Hangs.Colors.bg.ignoresSafeArea())
+        .overlay(alignment: .top) {
+            if let reportOutbox { QuestionReportNoticeHost(outbox: reportOutbox) }
+        }
         .dynamicTypeSize(...QuizTypeSize.screenCap)
         .onChange(of: scenePhase) { _, phase in
             switch phase {
@@ -45,7 +54,7 @@ struct RoomFlowView: View {
         .alert(
             "No free questions left",
             isPresented: Binding(
-                get: { viewModel.quotaReached && viewModel.screen == .lobby },
+                get: { viewModel.showsQuotaReached && viewModel.screen == .lobby },
                 set: { if !$0 { viewModel.quotaReached = false } }
             )
         ) {
@@ -61,6 +70,10 @@ struct RoomFlowView: View {
         ) {
             Button(viewModel.isHost ? "End game" : "Leave", role: .destructive, action: close)
         }
+        // #255: no hold on the game, unlike solo: the room's clocks run on.
+        .sheet(item: $reportPresentation) { presentation in
+            QuestionReportSheet(viewModel: presentation.viewModel)
+        }
         .sheet(isPresented: $showingRules) {
             RoomRulesSheet(viewModel: viewModel)
         }
@@ -72,20 +85,22 @@ struct RoomFlowView: View {
         }
     }
 
+    /// #249.4: while the game is played the bar is the solo quiz bar: ✕,
+    /// then the speaker + pause pill and ⋯ (`RoomGameControls`); before and
+    /// after it, ✕ and the title.
     private var topBar: some View {
         HStack {
             HangsNavChip(icon: "xmark", label: "Close", action: closeTapped)
                 .accessibilityIdentifier("room.close")
             Spacer()
-            Text("Play together")
-                .font(.hangsOverline)
-                .textCase(.uppercase)
-                .foregroundStyle(Theme.Hangs.Colors.sectionLabel)
-            Spacer()
-            if showsRulesButton {
-                HangsNavChip(icon: "gearshape", label: "Game rules", action: openRules)
-                    .accessibilityIdentifier("room.rules.open")
+            if isPlaying {
+                RoomGameControls(viewModel: viewModel, openRules: openRules, onReportQuestion: reportQuestionAction)
             } else {
+                Text("Play together")
+                    .font(.hangsOverline)
+                    .textCase(.uppercase)
+                    .foregroundStyle(Theme.Hangs.Colors.sectionLabel)
+                Spacer()
                 Color.clear.frame(width: Metrics.chipSide, height: Metrics.chipSide)
             }
         }
@@ -109,7 +124,7 @@ struct RoomFlowView: View {
             RoomStartView(viewModel: viewModel)
         case .lobby:
             if viewModel.isHost {
-                RoomLobbyHostView(viewModel: viewModel, packs: packs)
+                RoomLobbyHostView(viewModel: viewModel, packs: packs, createPack: createPack)
             } else {
                 RoomLobbyGuestView(viewModel: viewModel)
             }
@@ -119,6 +134,8 @@ struct RoomFlowView: View {
             RoomRevealView(viewModel: viewModel, holdsResults: false)
         case .roundWait:
             RoomRevealView(viewModel: viewModel, holdsResults: true)
+        case .awaitingQuestion:
+            RoomAwaitingQuestionView(viewModel: viewModel)
         case .finished:
             RoomFinalView(viewModel: viewModel, onShowPlans: showPlans, onClose: close)
         case .ended:
@@ -139,12 +156,22 @@ struct RoomFlowView: View {
         .accessibilityIdentifier("room.ended")
     }
 
-    /// #213.8: the host changes the rules mid-game; guests have no gear.
-    private var showsRulesButton: Bool {
-        guard viewModel.isHost else { return false }
-        return switch viewModel.screen {
-        case .question, .reveal, .roundWait: true
+    /// #213.8: the host changes the rules mid-game (under ⋯ since #249.4).
+    private var isPlaying: Bool {
+        switch viewModel.screen {
+        case .question, .reveal, .roundWait, .awaitingQuestion: true
         default: false
+        }
+    }
+
+    /// The question on screen (question or its reveal), reportable by host and guests.
+    private var reportQuestionAction: (() -> Void)? {
+        guard let reportEntry, let target = viewModel.reportTarget else { return nil }
+        let screen: QuestionReportScreen = viewModel.screen == .question ? .question : .result
+        return {
+            guard let model = reportEntry.makeViewModel(target.question.id, target.question.question, screen) else { return }
+            viewModel.questionReportOpened(screen: screen)
+            reportPresentation = QuestionReportPresentation(viewModel: model)
         }
     }
 

@@ -69,7 +69,10 @@ nonisolated enum HeroLanguage: String, CaseIterable {
             await withCheckedContinuation { FaceWindow.waiters.append($0) }
         }
         FaceWindow.isOpen = true
-        InterfaceLanguage.set(self == .uk ? rawValue : nil)
+        // "en" for sk/cs/en, never nil: nil is the host simulator's language, and a
+        // run on a Slovak simulator would build every code-made string in Slovak
+        // (#264.3). The baselines were recorded in English, so English it stays.
+        InterfaceLanguage.set(self == .uk ? rawValue : "en")
     }
 
     @MainActor
@@ -103,6 +106,8 @@ enum HeroScreen: String, CaseIterable {
     /// #188 G9: a wrong answer long enough that the meta row must wrap rather
     /// than cut the driver's answer to "…" at large text.
     case resultMissed
+    /// #248.2: a skip, a muted headline over the revealed answer, no "Your answer".
+    case resultSkipped
 
     func make() async -> AnyView {
         switch self {
@@ -112,7 +117,7 @@ enum HeroScreen: String, CaseIterable {
             let vm = QuizViewModel(
                 networkService: network,
                 audioService: MockAudioService(),
-                persistenceStore: MockPersistenceStore(),
+                persistenceStore: MockPersistenceStore.stillHome(),
                 silenceDetectionService: MockSilenceDetectionService(),
                 clock: AnyClock(TestClock())
             )
@@ -125,7 +130,7 @@ enum HeroScreen: String, CaseIterable {
             // #208: the frozen screen is the question being READ, which the bar
             // now only claims while a read really plays.
             vm.isPlayingQuestionTTS = true
-            return AnyView(QuestionView(viewModel: vm, debugSurfaces: false))
+            return AnyView(QuestionView(viewModel: vm, showsProvenance: false))
 
         case .questionMCQ:
             let vm = Self.quizViewModel()
@@ -133,7 +138,7 @@ enum HeroScreen: String, CaseIterable {
             vm.quizState = .askingQuestion
             vm.settings.thinkingTime = 30
             vm.thinkingTimeCountdown = 27
-            return AnyView(QuestionView(viewModel: vm, debugSurfaces: false))
+            return AnyView(QuestionView(viewModel: vm, showsProvenance: false))
 
         case .resultMissed:
             let vm = Self.quizViewModel()
@@ -146,14 +151,24 @@ enum HeroScreen: String, CaseIterable {
             vm.quizState = .showingResult(question: Question.preview, evaluation: evaluation)
             return AnyView(ResultView(viewModel: vm, debugSurfaces: false))
 
-        case .result:
+        case .resultSkipped:
             let vm = Self.quizViewModel()
             let evaluation = Evaluation(
-                userAnswer: "Paris", result: .correct, points: 1.0,
+                userAnswer: "", result: .skipped, points: 0.0,
                 correctAnswer: "Paris", questionId: Question.preview.id,
                 explanation: Question.preview.explanation
             )
             vm.quizState = .showingResult(question: Question.preview, evaluation: evaluation)
+            return AnyView(ResultView(viewModel: vm, debugSurfaces: false))
+
+        case .result:
+            let vm = Self.quizViewModel()
+            let evaluation = Evaluation(
+                userAnswer: "Paris", result: .correct, points: 1.0,
+                correctAnswer: "Paris", questionId: Question.previewFactChecked.id,
+                explanation: Question.previewFactChecked.explanation
+            )
+            vm.quizState = .showingResult(question: Question.previewFactChecked, evaluation: evaluation)
             return AnyView(ResultView(viewModel: vm, debugSurfaces: false))
 
         case .paywall:
@@ -222,12 +237,6 @@ private func buildTextContract(of screen: HeroScreen, in language: HeroLanguage)
                 lines.append(value)
             }
         }
-        // The bar title is a modifier, not a Text in the tree (TestFlight
-        // build 90: Home's showed "Play" in a Slovak app).
-        if screen == .home {
-            lines.append("# navigation title")
-            lines.append(HomeView.navigationTitle(in: language.locale))
-        }
         lines.append("# identifiers")
         for node in tree.findAll(where: { (try? $0.accessibilityIdentifier()) != nil }) {
             if let id = try? node.accessibilityIdentifier() {
@@ -243,6 +252,9 @@ private func buildTextContract(of screen: HeroScreen, in language: HeroLanguage)
 struct HeroScreenSnapshotTests {
     @Test("text contract", arguments: HeroScreen.allCases, HeroLanguage.allCases)
     func textContract(screen: HeroScreen, language: HeroLanguage) async throws {
+        // Code-made text speaks English whatever the simulator speaks (#264.3).
+        await HeroLanguage.en.enterInterfaceFace()
+        defer { HeroLanguage.leaveInterfaceFace() }
         let contract = try await buildTextContract(of: screen, in: language)
         assertSnapshot(of: contract, as: .lines, named: "\(screen.rawValue)-\(language.rawValue)")
     }

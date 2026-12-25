@@ -14,12 +14,21 @@
     import Foundation
     import Network
     import os
+    import UIKit
 
     @MainActor
     enum UITestSupport {
         /// True iff the app was launched with `--ui-test` in `CommandLine.arguments`.
         static var isUITesting: Bool {
             CommandLine.arguments.contains("--ui-test")
+        }
+
+        /// #264.2: `--ui-test-no-animations` switches UIKit/SwiftUI animations off,
+        /// so a slow CI runner never taps a control that is still sliding in.
+        /// Without the argument nothing changes.
+        static func disableAnimationsIfRequested() {
+            guard isUITesting, CommandLine.arguments.contains("--ui-test-no-animations") else { return }
+            UIView.setAnimationsEnabled(false)
         }
 
         /// The live mocks registered by `makeMockServices()`. A spoken answer is
@@ -78,6 +87,21 @@
             } else {
                 network.mockTextInputResponse = QuizResponse.previewAnswerCorrect
             }
+            // RS-57: the question after an answer or skip is multiple choice, so
+            // the quick-game note can be seen over answer tiles.
+            if CommandLine.arguments.contains("--ui-test-mcq-after-answer"),
+               let answer = network.mockTextInputResponse
+            {
+                network.mockTextInputResponse = QuizResponse(
+                    success: answer.success,
+                    message: answer.message,
+                    session: answer.session,
+                    currentQuestion: Question.previewMCQ,
+                    evaluation: answer.evaluation,
+                    feedbackReceived: answer.feedbackReceived,
+                    audio: answer.audio
+                )
+            }
 
             SharedQuizFixtures.configure(network)
             FamilyModeFixtures.configure(network)
@@ -117,6 +141,20 @@
                     code: VoiceLimitError.reachedCode, voiceAnswersUsed: 30, voiceAnswersLimit: 30,
                     resetsAt: "2099-01-01T00:00:00+00:00"
                 ))
+            }
+
+            // #256 RS-51: the voice-only limit with no voice answers left, so
+            // the notice stands from the first question.
+            if CommandLine.arguments.contains("--ui-test-voice-only-spent") {
+                var usage = UsageInfo(
+                    userId: "mock-subject", isPremium: false, questionsUsed: 40, questionsLimit: 150,
+                    remaining: 110, resetsAt: "2099-01-01T00:00:00+00:00", subscriptionStatus: "none", creditBalance: 0
+                )
+                usage.voiceOnly = true
+                usage.monthlyVoiceLimit = 100
+                usage.monthlyVoiceUsed = 100
+                usage.monthlyVoiceRemaining = 0
+                network.stubbedUsage = usage
             }
 
             // #123 Track B: seed the Home entitlement card's key visuals for the
@@ -168,6 +206,17 @@
 
             let audio = MockAudioService()
             let persistence = MockPersistenceStore()
+            // #257.4: a fresh install (nothing is asked yet, so turning Voice on
+            // on Home shows the explanation), and a microphone that will be
+            // refused when asked.
+            if CommandLine.arguments.contains("--ui-test-first-run") {
+                persistence.hasCompletedOnboarding = false
+                UserDefaults.standard.removeObject(forKey: AIProcessingConsent.consentedAtKey)
+                audio.micPermissionStatus = .undetermined
+            }
+            if CommandLine.arguments.contains("--ui-test-mic-refused") {
+                audio.micPermissionResult = false
+            }
 
             // #125: these were two independent `if` blocks where `--ui-test-long`
             // overwrote `--ui-test-mcq`, so the shape that actually broke in the
@@ -211,6 +260,14 @@
             // observable PRE-reveal window (options + listening pill still hidden
             // while the countdown runs), so that combination gets a few seconds.
             seededSettings.thinkingTime = wantsMCQ ? (wantsLong ? 5 : 1) : 30
+            // #243.8 made "right after the verdict" the default; the result
+            // scenarios keep the 8 s pause they were written against.
+            seededSettings.autoAdvanceDelay = 8
+            // #264 RS-52: a slow CI runner can take longer than 8 s to land a
+            // tap on the room's Next, so the reveal waits for the tap.
+            if CommandLine.arguments.contains("--ui-test-room-long-reveal") {
+                seededSettings.autoAdvanceDelay = 600
+            }
             // #190: store-screenshot mode — listing-quality content in the quiz
             // language, calm frames (no ticking pills), populated Home.
             if StoreScreenshotFixtures.isActive {
@@ -231,6 +288,13 @@
                 seededSettings.language = language
                 // No ticking pills: thinking / auto-advance countdowns never
                 // start — the scenes are seeded statically in AppState.
+            }
+            // #257.4: voice is set OFF explicitly here: these tests turn the Voice
+            // tile on to exercise the permission flow (a real first launch has
+            // voice on since 2026-12-20, its first Start asks instead).
+            if CommandLine.arguments.contains("--ui-test-first-run") {
+                seededSettings.silentMode = true
+                seededSettings.quickGame = true
             }
             persistence.savedSettings = seededSettings
             // #200 RS-24: the Home pack (the mock's delivered one) already played
@@ -256,6 +320,10 @@
             if !CommandLine.arguments.contains("--ui-test-commands-ready") {
                 silence.commandAvailability = .unavailable(reason: "UI-test mock")
             }
+            // #257.4: a fresh install has not been asked for speech recognition either.
+            if CommandLine.arguments.contains("--ui-test-first-run") {
+                silence.commandAvailability = .permissionNeeded
+            }
 
             // #212: a scripted room. The host's start goes through the mock
             // network; a guest's host is driven by `hangs-test://room/...`.
@@ -266,9 +334,27 @@
             }
             if CommandLine.arguments.contains("--ui-test-room-full") {
                 rooms.extraGuests = ["Peťo", "Zuzka"]
+                #if DEBUG
+                    // Store screenshots: lobby names that read naturally in the app language.
+                    switch StoreScreenshotFixtures.isActive ? StoreScreenshotFixtures.quizLanguage : "" {
+                    case "en": (rooms.otherName, rooms.extraGuests) = ("Emma", ["Jack", "Mia"])
+                    case "cs": rooms.extraGuests = ["Petr", "Zuzka"]
+                    default: break
+                    }
+                #endif
             }
             if CommandLine.arguments.contains("--ui-test-room-round") {
                 rooms.revealMode = .round
+            }
+            // #256.6b: the pack is still being made; the game waits after question 1.
+            if CommandLine.arguments.contains("--ui-test-room-pack-making") {
+                rooms.awaitsAfterQuestion = 1
+            }
+            // RS-54: the report detour (menu, sheet, thank-you) can outlast the
+            // 20 s answer window on a slow CI runner; the mock never reveals at
+            // time-out, so the question would sit on "Time's up" for good.
+            if CommandLine.arguments.contains("--ui-test-room-long-answer") {
+                rooms.answerWindowMs = 600_000
             }
 
             mockNetwork = network
@@ -294,9 +380,13 @@
         /// real batch path runs: the capture receives half a second of audio,
         /// the VAD reports the end of speech, the coordinator uploads the WAV,
         /// and the mock server hears `text` and grades it. Returns false —
-        /// the seam fails loudly — when no answer recording is armed.
+        /// the seam fails loudly — when no answer recording is armed within
+        /// `armWaitMs`. The default covers the few hops after the probe reads
+        /// `recording`. A longer wait lets a test speak into a recording that a
+        /// tap is about to open (RS-07): XCUITest can stall a minute per step,
+        /// far longer than that recording waits for speech.
         @discardableResult
-        static func injectSpokenAnswer(_ text: String) async -> Bool {
+        static func injectSpokenAnswer(_ text: String, armWaitMs: Int = 3000) async -> Bool {
             guard let network = mockNetwork, let silence = mockSilence else {
                 Logger.quiz.error("🧪 UITestSupport: injectSpokenAnswer called but no mocks are registered")
                 return false
@@ -304,7 +394,7 @@
             // The capture arms a few hops after the probe reads `recording`
             // (engine start, detector session): wait for it, bounded.
             var waitedMs = 0
-            while !(silence.isAnswerCaptureActive && silence.isAnswerDetectionActive), waitedMs < 3000 {
+            while !(silence.isAnswerCaptureActive && silence.isAnswerDetectionActive), waitedMs < armWaitMs {
                 try? await Task.sleep(for: .milliseconds(50))
                 waitedMs += 50
             }
@@ -372,7 +462,8 @@
         ///
         /// Supported URLs:
         /// - `hangs-test://stt/committed?text=foo` → the player answers "foo" into
-        ///   the open recording (`injectSpokenAnswer`; the path name predates #208.8)
+        ///   the open recording (`injectSpokenAnswer`; the path name predates #208.8);
+        ///   `&wait=<seconds>` waits that long for the recording to open (default 3)
         /// - `hangs-test://stt/connected`          → readiness ping, no effect
         /// - `hangs-test://recording/interrupt`    → an audio interruption (phone
         ///   call) hits the recording
@@ -380,6 +471,8 @@
         /// - `hangs-test://shared/open?text=<token>` → a friend's quiz link opens (#232)
         /// - `hangs-test://room/start`, `hangs-test://room/next` → a guest's host
         ///   starts the scripted game / moves on (#212)
+        /// - `hangs-test://room/packReady` → the pack still being made stores its
+        ///   next question; the host's phone picks it up on its next ask (#256.6b)
         /// - `hangs-test://network/condition?text=<profile>&calls=<name,name>` →
         ///   the network changes while the app runs (#235.5); `text=clear`
         ///   brings it back (`changeNetworkCondition`)
@@ -407,7 +500,8 @@
 
             switch (host, path) {
             case ("stt", "/committed"):
-                return await injectSpokenAnswer(text)
+                let waitSeconds = queryItems.first(where: { $0.name == "wait" })?.value.flatMap { Int($0) } ?? 3
+                return await injectSpokenAnswer(text, armWaitMs: waitSeconds * 1000)
             case ("stt", "/connected"):
                 return true
             case ("recording", "/interrupt"):
@@ -429,6 +523,10 @@
             case ("room", "/next"):
                 guard let mockRooms else { return false }
                 mockRooms.hostMovesOn()
+                return true
+            case ("room", "/packReady"):
+                guard let mockRooms else { return false }
+                mockRooms.packCatchesUp()
                 return true
             case ("network", "/condition"):
                 let calls = queryItems.first(where: { $0.name == "calls" })?.value

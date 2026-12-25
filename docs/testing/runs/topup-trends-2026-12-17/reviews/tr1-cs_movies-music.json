@@ -1,0 +1,115 @@
+{
+ "keep": [
+  "6575b61f-3c1b-4ab4-84a5-3c70db774473",
+  "0a51bb6e-9bd2-4472-ac7e-c53a0fe9955c",
+  "404bc106-d3c2-45da-96ad-e732678ca9c2",
+  "3aed7f7b-5127-4af1-b3fa-c3499b8eeb58",
+  "ab8d0edf-8052-48ab-967d-2dab6ffe0fa0",
+  "b7024132-15b3-4b70-a8dd-83722b3f699b",
+  "58b41b26-70b9-4328-9f19-96de6fd62595",
+  "8fdfca4f-adcc-44e6-9c07-4b91a5fad1b8",
+  "959e26d9-2072-4a77-8685-c4e45631d255",
+  "dcd36425-4959-4b1b-b795-8ba0e376b890",
+  "7aef44a1-39bc-4de7-a5fd-a68ac3f450aa",
+  "7e1f06df-1d24-4b71-98df-8bee1d2faba7",
+  "065594fd-2ef3-49a4-adc5-a501230dceb5",
+  "7f9f6f76-952c-4372-886c-297ad5a6b5a1",
+  "e36dcceb-9fc9-412d-ab92-7fa2200c093b",
+  "244bf420-16ba-4bdb-936b-c59f7d28ddb1",
+  "389303ed-a100-4900-9bbe-f445a7b56843",
+  "24e006c2-89d0-47e5-ba61-84f8b896bcc4"
+ ],
+ "drop": [
+  {
+   "id": "2d6dac6b-8817-40f6-99e0-64eb7db6805c",
+   "why": "tone",
+   "note": "Too easy and well known; the ABBA and Max Martin line in the explanation is filler.",
+   "pass": 1
+  },
+  {
+   "id": "5a929cf7-30e6-400b-b080-9a3b113c45a6",
+   "why": "may_change",
+   "note": "'The only one with four wins' is a running record; another artist could tie it.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "6575b61f-3c1b-4ab4-84a5-3c70db774473",
+   "field": "correct_answer",
+   "new": "Chvíli jen nehybně stál",
+   "why": "Wikipedia says he stood frozen for almost two minutes; the 'minute and a half' figure is not in the source and sources differ. Remove the exact duration."
+  },
+  {
+   "id": "6575b61f-3c1b-4ab4-84a5-3c70db774473",
+   "field": "possible_answers",
+   "new": {
+    "a": "Přejel moonwalkem celé pódium",
+    "b": "Chvíli jen nehybně stál",
+    "c": "Hodil svou rukavici do publika",
+    "d": "Seskočil k fanouškům z jeřábu nad stadionem"
+   },
+   "why": "Wikipedia says he stood frozen for almost two minutes; the 'minute and a half' figure is not in the source and sources differ. Remove the exact duration."
+  },
+  {
+   "id": "6575b61f-3c1b-4ab4-84a5-3c70db774473",
+   "field": "explanation",
+   "new": "Vystřelil zpod pódia a pak téměř dvě minuty nehnutě stál, zatímco stadion šílel. Jeho vystoupení tehdy přilákalo víc diváků než samotný zápas a od té doby si Super Bowl zve do přestávky největší hvězdy.",
+   "why": "Wikipedia says he stood frozen for almost two minutes; the 'minute and a half' figure is not in the source and sources differ. Remove the exact duration."
+  },
+  {
+   "id": "404bc106-d3c2-45da-96ad-e732678ca9c2",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Left_Shark",
+   "why": "Fact is right (Left Shark). Source URL uses an odd host, so use the en.wikipedia URL."
+  },
+  {
+   "id": "3aed7f7b-5127-4af1-b3fa-c3499b8eeb58",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Bad_Bunny",
+   "why": "Bad Bunny topped Spotify's global ranking in 2020, 2021 and 2022, and again in 2025. The cited NBC page is about 2025 and does not support the 2020-2022 claim, so use a better source."
+  },
+  {
+   "id": "3aed7f7b-5127-4af1-b3fa-c3499b8eeb58",
+   "field": "source_excerpt",
+   "new": "most-streamed artist on Spotify globally in 2020, 2021 and 2022",
+   "why": "Bad Bunny topped Spotify's global ranking in 2020, 2021 and 2022, and again in 2025. The cited NBC page is about 2025 and does not support the 2020-2022 claim, so use a better source."
+  },
+  {
+   "id": "ab8d0edf-8052-48ab-967d-2dab6ffe0fa0",
+   "field": "explanation",
+   "new": "Blinding Lights od The Weeknd tuhle hranici pokořila v lednu 2024. Už o rok dřív přitom předběhla Shape of You od Eda Sheerana jako nejstreamovanější skladba.",
+   "why": "Blinding Lights was the first to pass 4 billion Spotify streams, but in January 2024, not early 2023. In early 2023 it overtook Shape of You as the most-streamed song."
+  },
+  {
+   "id": "7aef44a1-39bc-4de7-a5fd-a68ac3f450aa",
+   "field": "explanation",
+   "new": "Cenu uděluje za nejlepší celovečerní film soutěže Karlovarský festival, který patří k nejstarším filmovým festivalům na světě.",
+   "why": "The answer Křišťálový glóbus is right. The explanation's description of the statuette as a female figure holding a crystal ball is not supported by the source, so remove it."
+  },
+  {
+   "id": "065594fd-2ef3-49a4-adc5-a501230dceb5",
+   "field": "explanation",
+   "new": "StarDance je česká verze formátu BBC Strictly Come Dancing. Ten se v desítkách zemí vysílá hlavně pod názvem Dancing with the Stars. První série od roku 2006 moderovali Marek Eben a Tereza Kostková.",
+   "why": "Premisa správná (StarDance je podle BBC Strictly Come Dancing). Věta, že ho moderují Eben s Kostkovou, je v přítomném čase, ale cs.wikipedia je uvádí jen u 1. až 14. série a u 15. moderátory neuvádí. Vyměnit za minulý čas."
+  },
+  {
+   "id": "7f9f6f76-952c-4372-886c-297ad5a6b5a1",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/C%C3%A9sar_Award",
+   "why": "Fakt je správný (cena je pojmenována po sochaři Césarovi Baldaccinim). Zdrojová URL má špatnou doménu, proto ji nahradit kanonickou."
+  },
+  {
+   "id": "24e006c2-89d0-47e5-ba61-84f8b896bcc4",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Georg_Solti",
+   "why": "Fakt je správný. Wikipedie o Solti potvrzuje jeho 31 cen a že Beyoncé jeho rekord v roce 2023 vyrovnala a pak překonala. Stránka o Beyoncé Soltiho nezmiňuje, proto změnit zdroj."
+  },
+  {
+   "id": "24e006c2-89d0-47e5-ba61-84f8b896bcc4",
+   "field": "source_excerpt",
+   "new": "Solti received 31 Grammy Awards for his recordings; Beyoncé tied his record and surpassed it in 2023.",
+   "why": "Fakt je správný. Wikipedie o Solti potvrzuje jeho 31 cen a že Beyoncé jeho rekord v roce 2023 vyrovnala a pak překonala. Stránka o Beyoncé Soltiho nezmiňuje, proto změnit zdroj."
+  }
+ ]
+}

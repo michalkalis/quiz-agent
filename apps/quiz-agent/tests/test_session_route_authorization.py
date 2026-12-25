@@ -33,6 +33,7 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from app.api import deps
+from app.api.routes import question_reports as question_reports_routes
 from app.api.routes import quiz as quiz_routes
 from app.api.routes import sessions as sessions_routes
 from app.api.routes import tts as tts_routes
@@ -63,6 +64,7 @@ def _session_scoped_routes():
         quiz_routes.router,
         voice_routes.router,
         tts_routes.router,
+        question_reports_routes.router,
     ):
         for route in router.routes:
             path = getattr(route, "path", "")

@@ -24,6 +24,7 @@ from app import feature_flags, llm_usage
 from app.corpus.fresh_pins import ENV_PINS, session_run  # noqa: F401  (re-export)
 
 OPUS = "claude-opus-5-5"
+GEN_OPUS = "claude-opus-5-6"  # the question writer, see fresh_pins
 SONNET = "claude-sonnet-5-5"
 HAIKU = "claude-haiku-5-5"
 EMBEDDING = "text-embedding-3-small"
@@ -48,7 +49,7 @@ class RoleMapError(RuntimeError):
 def expected_roles(lang: str) -> dict[str, str]:
     return {
         "gateway": "session" if session_run() else "direct",
-        "generation": OPUS,
+        "generation": GEN_OPUS,
         "gen_alt_share": "0",
         "critique": OPUS,
         "topicality": OPUS,
@@ -79,7 +80,7 @@ def resolve_roles(lang: str) -> dict[str, str]:
     critique = feature_flags.critique_model() or llm_factory.CRITIQUE
     return {
         "gateway": llm_factory.gateway(),
-        "generation": OPUS,
+        "generation": GEN_OPUS,
         "gen_alt_share": f"{llm_factory.GEN_ALT_SHARE:g}",
         "critique": critique,
         "topicality": (

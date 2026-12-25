@@ -25,18 +25,11 @@ import Testing
 @MainActor
 private func waitForAudioSettle(
     _ predicate: @MainActor () -> Bool,
-    timeoutMillis: Int = 20000,
+    timeoutMillis _: Int = 0,
     _ comment: Comment? = nil,
     sourceLocation: SourceLocation = #_sourceLocation
 ) async {
-    let deadline = ContinuousClock.now.advanced(by: .milliseconds(timeoutMillis))
-    while ContinuousClock.now < deadline {
-        if predicate() { return }
-        await Task.yield()
-        try? await Task.sleep(for: .milliseconds(5))
-    }
-    if predicate() { return }
-    Issue.record(comment ?? "audio-settle wait timed out after \(timeoutMillis)ms", sourceLocation: sourceLocation)
+    await pumpUntil(predicate, turns: 5000, comment ?? "audio-settle wait never reached its state", sourceLocation: sourceLocation)
 }
 
 @MainActor
@@ -74,6 +67,10 @@ private func makeDeferredViewModel() -> (QuizViewModel, MockNetworkService) {
     // auto-advance) may fire underneath and move the state out from under an
     // assertion while the shared main actor is busy with parallel suites.
     let (vm, network) = Fixtures.makeViewModelWithNetwork(clock: AnyClock(TestClock()))
+    // The hardware settle in the advance and the audio mock's playback are
+    // collapsed too (#264): waits below are turn-bounded, not wall-clock.
+    vm.settleClock = AnyClock(ImmediateClock())
+    (vm.audioService as? MockAudioService)?.playbackDurationNs = 0
     vm.settings.answerRevealMode = .endOfSet
     vm.currentSession = Fixtures.makeQuizSession()
     vm.currentQuestion = Fixtures.makeQuestion()

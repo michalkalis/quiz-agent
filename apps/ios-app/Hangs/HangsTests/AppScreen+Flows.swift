@@ -16,32 +16,35 @@ extension AppScreen {
     func makeFlow() async -> AnyView {
         switch self {
         case .settings: Self.settings()
-        case .onboardingPermission: await Self.onboarding(micAnswer: nil)
-        case .onboardingCommands: await Self.onboarding(micAnswer: true)
-        case .onboardingDenied: await Self.onboarding(micAnswer: false)
         case .signInIdle: Self.signIn(.idle)
         case .signInSigningIn: Self.signIn(.signingIn)
         case .signInFailed: Self.signIn(.failed)
         case .signInCredit: Self.signIn(.idle, purchase: .credit(questionCount: 100))
+        case .signInVoiceCredit: Self.signIn(.idle, purchase: .voiceCredit(voiceAnswers: 100))
         case .signInPack: Self.signIn(.idle, purchase: .customPack(name: "Harry Potter", questionCount: 30, colorKey: "order-1"))
         case .orderForm, .orderSummary, .orderPreparing, .orderReadyGenerating, .orderReady, .orderFailed, .orderStillPreparing:
             await makeOrder()
-        case .paywallPack, .paywallAllowanceSpent, .paywallOffline:
+        case .paywallPack, .paywallAllowanceSpent, .paywallOffline, .paywallVoiceOnly:
             await makePaywall()
-        case .homeCredits, .homeSubscriber, .homeGrace, .homeExpired, .homePacks, .homeCategories:
+        case .homeCredits, .homeSubscriber, .homeGrace, .homeExpired, .homePacks, .homePacksLongTitle, .homeCategories:
             await makeHome()
         case .myPacks:
             await makePacks()
         case .myPacksLoadFailed:
             await makePacksLoadFailed()
+        case .myPacksEmpty:
+            await makePacksEmpty()
+        case .myPacksSignIn:
+            await makePacksSignIn()
         case .dailyEndGood, .dailyEndWeak, .homeDaily, .homeDailyPlayed, .homeDailyOffer, .homeDailyPlayedBonus:
             await makeDaily()
         case .roomLobbyHost, .roomLobbyGuest, .roomQuestion, .roomQuestionHost, .roomReveal, .roomRevealTyped, .roomRevealPaused, .roomFinal, .roomFinalExpanded, .roomRules, .roomRulesLobby, .roomLobbyHostFull,
-             .roomQuestionReading, .roomQuestionGrading, .roomRevealCancelled, .roomFinalGuest, .roomRankingShareImage:
+             .roomQuestionReading, .roomQuestionGrading, .roomRevealCancelled, .roomFinalGuest, .roomRankingShareImage,
+             .roomQuestionPaused, .roomQuestionPausedHost, .roomQuestionTyped, .roomQuestionTypedHost, .roomQuestionRecording, .roomAwaitingQuestion, .roomLobbyHostKids, .roomFinalKids:
             await makeRoom()
         case .recapShareImage:
             makeRecapShareImage()
-        case .sharedQuizRanking, .homeSharedPaste, .roomContentPicker:
+        case .sharedQuizRanking, .homeSharedPaste, .roomContentPicker, .roomKidsPicker:
             await makeSharedQuiz()
         case .profile, .profileNewPlayer, .profileLoadFailed, .allStats:
             await makeProfile()
@@ -49,6 +52,12 @@ extension AppScreen {
             await makeFamily()
         case .homeSilent, .questionSilent, .questionSilentMCQ:
             makeSilent()
+        case .homeMultiplayer:
+            await makeHomeMultiplayer()
+        case .microphoneExplanation, .voiceExplanation:
+            makeMicrophoneExplanation()
+        case .questionReportSheet, .questionReportSheetFilled, .questionReportThanks, .resultAcceptOffer, .resultAccepted:
+            makeQuestionReport()
         default: preconditionFailure("\(self) is built in AppScreen+Quiz")
         }
     }
@@ -68,18 +77,6 @@ extension AppScreen {
             .environmentObject(appState)
             .environmentObject(NavigationModel())
         )
-    }
-
-    // MARK: Onboarding
-
-    /// #237: the microphone page (`micAnswer` nil), or the page the mic
-    /// answer leads to — commands when allowed, the denied page when not.
-    private static func onboarding(micAnswer: Bool?) async -> AnyView {
-        let audio = MockAudioService()
-        audio.micPermissionResult = micAnswer ?? true
-        let vm = OnboardingViewModel(audioService: audio, persistenceStore: MockPersistenceStore(), enableCommands: {})
-        if micAnswer != nil { await vm.requestMicPermission() }
-        return AnyView(OnboardingView(viewModel: vm))
     }
 
     // MARK: Contextual sign-in
@@ -142,7 +139,20 @@ extension AppScreen {
         case .orderPreparing, .orderStillPreparing: .mockPending
         case .orderReadyGenerating: .mockGenerating
         case .orderFailed: .mockFailed
+        case .orderReady:
+            // #256.3: a finished pack whose source check dropped some questions.
+            .mockDelivered.withFactCheck(passed: 23, dropped: 7)
         default: .mockDelivered
         }
+    }
+}
+
+extension OrderSnapshot {
+    /// #256.3: the same order with the server's fact-check counts.
+    func withFactCheck(passed: Int?, dropped: Int?) -> OrderSnapshot {
+        var copy = self
+        copy.factcheckPassedCount = passed
+        copy.factcheckDroppedCount = dropped
+        return copy
     }
 }

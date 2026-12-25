@@ -100,7 +100,7 @@ struct RecapStoryTests {
         model.recapShown(shown)
         #expect(model.latestRecap?.seen == true)
         model.recapShown(model.latestRecap!)
-        try? await Task.sleep(for: .milliseconds(50))
+        await pumpUntil({ service.seenIDs == ["r"] }, turns: 2000, "the server was never told the recap was seen")
         #expect(service.seenIDs == ["r"])
     }
 

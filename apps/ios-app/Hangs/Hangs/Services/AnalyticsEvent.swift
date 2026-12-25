@@ -14,8 +14,8 @@ import AVFAudio
 import Foundation
 
 enum AnalyticsEvent: Equatable {
-    case appOpened(launch: AppLaunchKind)
-    case onboardingFinished(outcome: OnboardingOutcome, step: String)
+    /// `language` = the app's language (the quiz language; the interface follows it).
+    case appOpened(launch: AppLaunchKind, language: String? = nil)
     /// `timezone` is the IANA identifier: `occurred_at` is UTC, so the local
     /// time of day a player plays at needs it (#213.1).
     /// `silentMode` (founder 2026-11-22): the quiz ran without any sound.
@@ -52,23 +52,24 @@ enum AnalyticsEvent: Equatable {
     case profileOpened(hasAccount: Bool)
     /// #213.5: the share sheet opened on the recap (#216.3: on its Profile card).
     case recapShared(kind: String)
-    /// #216.2: the Together tab came on screen.
+    /// #216.2: the Together tab came on screen. #257.8: now Home's Multiplayer sheet opened
+    /// (from the button or the nearby-game notice; the backend takes no property here).
     case togetherOpened
     /// #232: the player changed their name in the Profile.
     case playerNameChanged
     /// #213.8: the host changed a rule of a game together; `value` as sent
     /// ("round", "45", "true").
     /// #224.4: the host stayed on a reveal (paused) or let the game go on.
-    case roomPauseChanged(paused: Bool, question: Int)
+    /// #249.4: `phase` = reading, answering or revealed (an open question pauses too).
+    case roomPauseChanged(paused: Bool, question: Int, phase: String)
     /// #230.2: a guest switched reading aloud on their own phone on or off; `via` is nearby, qr or link.
-    case roomGuestReadAloud(on: Bool, via: String)
+    /// #249.4: `sameNetwork` = the join found the guest on the host's network (true / false / unknown).
+    case roomGuestReadAloud(on: Bool, via: String, sameNetwork: String)
     /// #240.9: the host's phone closed a game together (once per game);
     /// `questions` = the questions served so far.
     case roomClosed(reason: RoomCloseReason, players: Int, questions: Int)
     /// #240.9: the share sheet opened on the final ranking; `role` is host or guest.
     case roomRankingShared(role: String, players: Int)
-    /// #224.6: a step on the Home category deck; `to` is the category id or "all".
-    case homeCategoryStepped(direction: CategoryCycle.Direction, input: CategoryStepInput, to: String)
     /// #224.6: the multi-category picker opened, from the deck's button or the pill.
     case homeCategoryPickerOpened(source: CategoryPickerSource)
     /// TF build 90 (C1): the result's "Show question" sheet opened.
@@ -87,9 +88,27 @@ enum AnalyticsEvent: Equatable {
     case homeRoundLengthChanged(questions: Int)
     /// #224.8: a question was skipped (button or voice); `quick` = the quick quiz was on.
     case questionSkipped(quick: Bool)
+    /// #255: the report sheet opened from the ⋯ menu (sent reports are the
+    /// server's `question_reported`).
+    case questionReportOpened(screen: QuestionReportScreen)
+    /// #255 step 255.5: "Give me the point" was tapped after a report that said
+    /// the answer should have counted; `outcome` is how the call ended.
+    case answerAcceptTapped(outcome: AnswerAcceptOutcome)
+    /// #253.1: a quick game's time ran out on a question. `draftSent` = a
+    /// typed answer not sent yet went out; otherwise the question counts wrong.
+    /// #263.7 — beta feedback 2026-12-14: `retried` = the question had its one
+    /// re-ask ("didn't catch that") before the time ran out.
+    case quickAnswerTimedOut(mode: QuickTimeoutMode, kind: ResultQuestionKind, draftSent: Bool, retried: Bool)
+    /// #263.7: the app did not capture a spoken answer. `code` = what was
+    /// missed, `heardSpeech` = the voice detector heard the player, `outcome`
+    /// = what the app did (asked again, opened the no-answer sheet, or timed
+    /// the question out in a quick game).
+    case answerRetry(quick: Bool, code: AnswerMissCode, heardSpeech: Bool, outcome: AnswerMissOutcome)
     /// #233: the custom pack topic check before payment; `verdict` is
     /// ok / softened / blocked, or "error" when the check could not run.
     case packTopicChecked(verdict: String)
+    /// #256.6a: the host opened the custom-pack order from the together picker.
+    case packOrderOpened(source: PackOrderSource)
     /// #232: the first-launch "quiz link from a friend?" Paste button was used.
     case sharedQuizPasted(outcome: SharedQuizPasteOutcome)
     /// #236: the Home switch "Kvíz | S deťmi" changed the mode.
@@ -104,11 +123,32 @@ enum AnalyticsEvent: Equatable {
     /// #242: a quiz started with a free rotating extra category selected.
     case extraCategoryQuizStarted(category: String)
     case roomSettingsChanged(setting: RoomSettingKind, value: String, surface: RoomSettingsSurface)
+    /// #253: the microphone was asked for outside the first launch.
+    case micPermissionAsked(source: MicPermissionSource, granted: Bool)
+    /// #257.4: the explanation before the permissions, when "Voice" is turned on at Home.
+    case homeVoiceExplanation(outcome: HomeVoiceExplanationOutcome)
+    /// #253 / #257.3: the Home "All quiz settings" disclosure was opened.
+    case homePlaySettingsOpened
+    /// #257.5: a quiz was started by saying "start" on Home.
+    case homeVoiceStart
+    /// Batch 2 of the analytics audit: an error screen came up in a round.
+    /// `question` = the 1-based question on screen.
+    case errorShown(context: ErrorShownContext, kind: ErrorShownKind, question: Int)
+    /// A read-aloud (question, explanation, recap) failed: the app went silent.
+    case readAloudFailed(target: ReadAloudFailureTarget)
+    /// A guest could not join a game together; `via` as `RoomInvite.via`.
+    case roomJoinFailed(reason: RoomJoinFailure, via: String)
+    /// The paywall was open but the store returned no products.
+    case paywallProductsMissing(source: PaywallSource)
+    /// Batch 3 of the analytics audit: the system share sheet closed. `channel`
+    /// is the coarse bucket of the app picked; nil when nothing was sent.
+    case shareSheetClosed(content: ShareSheetContent, completed: Bool, channel: ShareChannel?)
+    /// A player changed a setting; `value` is a bool, a number or an enum code, never text.
+    case settingChanged(setting: String, value: AnalyticsValue)
 
     var name: String {
         switch self {
         case .appOpened: "app_opened"
-        case .onboardingFinished: "onboarding_finished"
         case .quizContext: "quiz_context"
         case .quizAbandoned: "quiz_abandoned"
         case .answerSubmitted: "answer_submitted"
@@ -132,7 +172,6 @@ enum AnalyticsEvent: Equatable {
         case .roomGuestReadAloud: "room_guest_read_aloud"
         case .roomClosed: "room_closed"
         case .roomRankingShared: "room_ranking_shared"
-        case .homeCategoryStepped: "home_category_stepped"
         case .homeCategoryPickerOpened: "home_category_picker_opened"
         case .resultQuestionOpened: "result_question_opened"
         case .quickGameChanged: "quick_game_changed"
@@ -141,23 +180,36 @@ enum AnalyticsEvent: Equatable {
         case .voiceLimitNoticeShown: "voice_limit_notice_shown"
         case .homeRoundLengthChanged: "home_round_length_changed"
         case .questionSkipped: "question_skipped"
+        case .questionReportOpened: "question_report_opened"
+        case .answerAcceptTapped: "answer_accept_tapped"
+        case .quickAnswerTimedOut: "quick_answer_timed_out"
+        case .answerRetry: "answer_retry"
         case .packTopicChecked: "pack_topic_checked"
+        case .packOrderOpened: "pack_order_opened"
         case .sharedQuizPasted: "shared_quiz_pasted"
         case .familyModeChanged: "family_mode_changed"
         case .familyBandSelected: "family_band_selected"
         case .familyTopicSelected: "family_topic_selected"
         case .familyTopicEmpty: "family_topic_empty"
         case .extraCategoryQuizStarted: "extra_category_quiz_started"
+        case .micPermissionAsked: "mic_permission_asked"
+        case .homeVoiceExplanation: "home_voice_explanation"
+        case .homePlaySettingsOpened: "home_play_settings_opened"
+        case .homeVoiceStart: "home_voice_start"
+        case .errorShown: "error_shown"
+        case .readAloudFailed: "read_aloud_failed"
+        case .roomJoinFailed: "room_join_failed"
+        case .paywallProductsMissing: "paywall_products_missing"
+        case .shareSheetClosed: "share_sheet_closed"
+        case .settingChanged: "setting_changed"
         }
     }
 
     /// A nil value (an unknown question id) leaves its key out.
     var properties: [String: AnalyticsValue] {
         let pairs: [(String, AnalyticsValue?)] = switch self {
-        case let .appOpened(launch):
-            [("launch", .string(launch.rawValue))]
-        case let .onboardingFinished(outcome, step):
-            [("outcome", .string(outcome.rawValue)), ("step", .string(step))]
+        case let .appOpened(launch, language):
+            [("launch", .string(launch.rawValue)), ("language", language.map { .string($0) })]
         case let .quizContext(audioRoute, voiceCommandsEnabled, entryPoint, timezone, quickGame, silentMode):
             [
                 ("audio_route", .string(audioRoute.rawValue)),
@@ -224,20 +276,18 @@ enum AnalyticsEvent: Equatable {
             [("has_account", .bool(hasAccount))]
         case let .recapShared(kind):
             [("kind", .string(kind))]
-        case .togetherOpened, .playerNameChanged, .homeSettingsOpened, .voiceLimitNoticeShown:
+        case .togetherOpened, .playerNameChanged, .homeSettingsOpened, .voiceLimitNoticeShown, .homePlaySettingsOpened, .homeVoiceStart:
             []
         case let .homeRoundLengthChanged(questions):
             [("questions", .int(questions))]
-        case let .roomPauseChanged(paused, question):
-            [("paused", .bool(paused)), ("question", .int(question))]
-        case let .roomGuestReadAloud(on, via):
-            [("on", .bool(on)), ("via", .string(via))]
+        case let .roomPauseChanged(paused, question, phase):
+            [("paused", .bool(paused)), ("question", .int(question)), ("phase", .string(phase))]
+        case let .roomGuestReadAloud(on, via, sameNetwork):
+            [("on", .bool(on)), ("via", .string(via)), ("same_network", .string(sameNetwork))]
         case let .roomClosed(reason, players, questions):
             [("reason", .string(reason.rawValue)), ("players", .int(players)), ("questions", .int(questions))]
         case let .roomRankingShared(role, players):
             [("role", .string(role)), ("players", .int(players))]
-        case let .homeCategoryStepped(direction, input, to):
-            [("direction", .string(direction.rawValue)), ("input", .string(input.rawValue)), ("to", .string(to))]
         case let .homeCategoryPickerOpened(source):
             [("source", .string(source.rawValue))]
         case let .resultQuestionOpened(kind, verdict):
@@ -248,8 +298,24 @@ enum AnalyticsEvent: Equatable {
             [("enabled", .bool(enabled))]
         case let .questionSkipped(quick):
             [("quick", .bool(quick))]
+        case let .questionReportOpened(screen):
+            [("screen", .string(screen.rawValue))]
+        case let .answerAcceptTapped(outcome):
+            [("outcome", .string(outcome.rawValue))]
+        case let .quickAnswerTimedOut(mode, kind, draftSent, retried):
+            [
+                ("mode", .string(mode.rawValue)), ("kind", .string(kind.rawValue)),
+                ("draft_sent", .bool(draftSent)), ("retried", .bool(retried)),
+            ]
+        case let .answerRetry(quick, code, heardSpeech, outcome):
+            [
+                ("quick", .bool(quick)), ("code", .string(code.rawValue)),
+                ("heard_speech", .bool(heardSpeech)), ("outcome", .string(outcome.rawValue)),
+            ]
         case let .packTopicChecked(verdict):
             [("verdict", .string(verdict))]
+        case let .packOrderOpened(source):
+            [("source", .string(source.rawValue))]
         case let .sharedQuizPasted(outcome):
             [("outcome", .string(outcome.rawValue))]
         case let .familyModeChanged(enabled):
@@ -262,6 +328,22 @@ enum AnalyticsEvent: Equatable {
             [("category", .string(category))]
         case let .roomSettingsChanged(setting, value, surface):
             [("setting", .string(setting.rawValue)), ("value", .string(value)), ("surface", .string(surface.rawValue))]
+        case let .micPermissionAsked(source, granted):
+            [("source", .string(source.rawValue)), ("granted", .bool(granted))]
+        case let .homeVoiceExplanation(outcome):
+            [("outcome", .string(outcome.rawValue))]
+        case let .errorShown(context, kind, question):
+            [("context", .string(context.rawValue)), ("kind", .string(kind.rawValue)), ("question", .int(question))]
+        case let .readAloudFailed(target):
+            [("target", .string(target.rawValue))]
+        case let .roomJoinFailed(reason, via):
+            [("reason", .string(reason.rawValue)), ("via", .string(via))]
+        case let .paywallProductsMissing(source):
+            [("source", .string(source.rawValue))]
+        case let .shareSheetClosed(content, completed, channel):
+            [("content", .string(content.rawValue)), ("completed", .bool(completed)), ("channel", channel.map { .string($0.rawValue) })]
+        case let .settingChanged(setting, value):
+            [("setting", .string(setting)), ("value", value)]
         }
         return pairs.reduce(into: [:]) { result, pair in
             if let value = pair.1 { result[pair.0] = value }
@@ -287,16 +369,18 @@ nonisolated enum AnalyticsValue: Encodable, Equatable, Sendable {
 
 // MARK: - Property values
 
+/// #255 step 255.5: how a taken point ended: the server gave it, the call
+/// failed (the button stays for a retry), or the server refused it.
+enum AnswerAcceptOutcome: String {
+    case ok
+    case failed
+    case refused
+}
+
 /// #232: what the pasted text was.
 enum SharedQuizPasteOutcome: String {
     case opened
     case notALink = "not_a_link"
-}
-
-/// How a Home category deck step was made.
-enum CategoryStepInput: String {
-    case tap
-    case voiceover
 }
 
 /// Where the multi-category picker was opened from on Home.
@@ -310,6 +394,32 @@ enum ResultQuestionKind: String {
     case mcq
 }
 
+/// #253.1: how the quick game was played when its time ran out.
+enum QuickTimeoutMode: String {
+    case voice
+    case silent
+}
+
+/// #263.7: what kind of answer the app did not capture.
+enum AnswerMissCode: String {
+    /// Nothing was heard in the answer window.
+    case silence
+    /// The player was heard, but no answer came out of it.
+    case notUnderstood = "not_understood"
+    /// A multiple-choice answer that named no single option.
+    case mcqUnmatched = "mcq_unmatched"
+}
+
+/// #263.7: what the app did about an answer it did not capture.
+enum AnswerMissOutcome: String {
+    /// "Didn't catch that" and the mic opened again for the same question.
+    case retry
+    /// The no-answer sheet (Repeat / Again / Next).
+    case sheet
+    /// A quick game's question was over and counts wrong.
+    case timeout
+}
+
 enum ResultQuestionVerdict: String {
     case correct
     case incorrect
@@ -321,24 +431,28 @@ enum AppLaunchKind: String {
     case foreground
 }
 
-/// #237: the onboarding is Microphone → Voice commands. `mic_granted` and
-/// `skipped` belong to the older three-page flow (builds before #237).
-enum OnboardingOutcome: String {
-    /// The mic was refused; the player left from the denied page.
-    case micDenied = "mic_denied"
-    /// "Maybe later" on the microphone page — the mic stays undecided.
-    case micLater = "mic_later"
-    /// Mic allowed, then "Turn on commands" (whatever iOS answered — see
-    /// `voice_commands_turned_on`).
-    case commandsOn = "commands_on"
-    /// Mic allowed, then "Not now" on the commands page.
-    case commandsLater = "commands_later"
+/// #237: where the player turned voice commands on. `onboarding` belongs
+/// to builds before #253 made the start setup the first launch.
+enum VoiceCommandsSource: String {
+    case listenBar = "listen_bar"
+    /// #257.4: turning "Voice" on at Home.
+    case homeVoice = "home_voice"
 }
 
-/// #237: where the player turned voice commands on.
-enum VoiceCommandsSource: String {
-    case onboarding
-    case listenBar = "listen_bar"
+/// #257.4: what the player did with the explanation before the permissions.
+enum HomeVoiceExplanationOutcome: String {
+    case shown
+    case continued
+    case notNow = "not_now"
+}
+
+/// #253: where the microphone was asked for, now that the first launch
+/// does not ask (founder 2026-12-02).
+enum MicPermissionSource: String {
+    /// The first voice quiz, when the setup was skipped or answered "off".
+    case quizStart = "quiz_start"
+    /// #257.4: turning "Voice" on at Home.
+    case homeVoice = "home_voice"
 }
 
 /// #237: what iOS answered the speech-recognition request.
@@ -421,6 +535,11 @@ enum QuizLeaveReason: String {
     case errorScreen = "error_screen"
 }
 
+/// #256.6a: the screen that opened the custom-pack order.
+enum PackOrderSource: String {
+    case roomContent = "room_content"
+}
+
 enum PaywallSource: String {
     case quota
     case home
@@ -469,6 +588,7 @@ enum RoomSettingKind: String {
     case revealMode = "reveal_mode"
     case thinkingSeconds = "thinking_seconds"
     case readsAloud = "reads_aloud"
+    case categories
 }
 
 /// #240.9: how a game together closed on the host's phone.
@@ -487,4 +607,102 @@ enum RoomCloseReason: String {
 enum RoomSettingsSurface: String {
     case lobby
     case inGame = "in_game"
+}
+
+/// Which step of a round an error screen came from (`ErrorContext`, as the audit names it).
+enum ErrorShownContext: String {
+    case start, submit, recording, general
+
+    init(_ context: ErrorContext) {
+        self = switch context {
+        case .initialization: .start
+        case .submission: .submit
+        case .recording: .recording
+        case .general: .general
+        }
+    }
+}
+
+/// What kind of failure the error screen shows, bucketed like `AppErrorModel.from`.
+enum ErrorShownKind: String {
+    case offline
+    case timeout
+    case server
+    case sessionLost = "session_lost"
+    case badResponse = "bad_response"
+    case other
+
+    init(_ error: Error?) {
+        if let urlError = error as? URLError {
+            switch urlError.code {
+            case .notConnectedToInternet, .networkConnectionLost: self = .offline
+            case .timedOut: self = .timeout
+            default: self = .other
+            }
+        } else if let networkError = error as? NetworkError {
+            switch networkError {
+            case .sessionNotFound, .questionMismatch: self = .sessionLost
+            case let .serverError(statusCode, _) where statusCode >= 500 || statusCode == 429: self = .server
+            case .decodingError, .invalidResponse: self = .badResponse
+            default: self = .other
+            }
+        } else {
+            self = .other
+        }
+    }
+}
+
+/// Which read-aloud went silent.
+enum ReadAloudFailureTarget: String {
+    case question, explanation, recap
+
+    init(_ target: ReadAloudTarget) {
+        self = switch target {
+        case .explanation: .explanation
+        case .recapSummary, .recapEntry: .recap
+        }
+    }
+}
+
+/// Why a guest could not join a game together (the same buckets `joinMessage` words).
+enum RoomJoinFailure: String {
+    case gone, full, offline, other
+
+    init(_ error: Error) {
+        if let urlError = error as? URLError,
+           [.notConnectedToInternet, .networkConnectionLost, .timedOut].contains(urlError.code)
+        {
+            self = .offline
+            return
+        }
+        self = switch error {
+        case NetworkError.serverError(statusCode: 404, _): .gone
+        case NetworkError.serverError(statusCode: 409, "Everyone needs the latest app to play a pack that is still being made"): .other
+        case NetworkError.serverError(statusCode: 409, _): .full
+        default: .other
+        }
+    }
+}
+
+/// What the share sheet carried (the data and diagnostics exports are not tracked).
+enum ShareSheetContent: String {
+    case quizLink = "quiz_link"
+    case ranking
+}
+
+/// The app a share went out through, in five fixed buckets. The raw activity
+/// type and the recipient are never sent.
+enum ShareChannel: String {
+    case messages, whatsapp, mail, copy, other
+
+    /// `activityType` is `UIActivity.ActivityType.rawValue`.
+    init(activityType: String?) {
+        switch activityType {
+        case "com.apple.UIKit.activity.Message": self = .messages
+        case "com.apple.UIKit.activity.Mail": self = .mail
+        case "com.apple.UIKit.activity.CopyToPasteboard": self = .copy
+        case let type? where type.lowercased().contains("whatsapp"): self = .whatsapp
+        default: self = .other
+        }
+    }
 }

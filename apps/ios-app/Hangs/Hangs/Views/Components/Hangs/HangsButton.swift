@@ -43,6 +43,9 @@ struct HangsPrimaryButton: View {
     var countdownSecondsRemaining: Int? = nil
     /// Full countdown duration the fill fraction is computed against.
     var countdownTotal: Int = 0
+    /// #251: `false` while the countdown is held (the app is still speaking):
+    /// the fill stays, the "Ns" chip waits until the seconds really run.
+    var showsCountdownSeconds: Bool = true
     /// #198: a fill other than the ink action, under white text — only the
     /// question screen's Stop (`Colors.listenStrong`, canvas Bg-Question).
     var tint: Color? = nil
@@ -51,8 +54,7 @@ struct HangsPrimaryButton: View {
     /// word ("Po-tvr-ď").
     var singleLineTitle: Bool = false
     /// #224: `false` = hug the content and centre, with `contentInset` on each
-    /// side, for a main action that sits above the floating tab bar and should
-    /// not out-span it.
+    /// side, for a main action that should not out-span the screen.
     var fillsWidth: Bool = true
     var contentInset: CGFloat = Theme.Hangs.Spacing.md
     let action: () -> Void
@@ -113,7 +115,7 @@ struct HangsPrimaryButton: View {
                     Image(systemName: trailingIcon)
                         .font(.system(size: 15, weight: .semibold))
                 }
-                if isCountingDown, let remaining = countdownSecondsRemaining {
+                if isCountingDown, showsCountdownSeconds, let remaining = countdownSecondsRemaining {
                     Text(verbatim: "\(remaining)s")
                         .font(.hangsMono(12, weight: .medium))
                         .padding(.vertical, 3)

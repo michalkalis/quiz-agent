@@ -138,6 +138,7 @@ class VerificationStage:
 
         kept: list[Question] = []
         dropped = 0
+        passed = 0
         withheld = 0
         # #166 increment 2: the fact-check runs on the direct Anthropic API,
         # invisible to both order-level cost signals (Tavily credits,
@@ -223,8 +224,13 @@ class VerificationStage:
                 )
                 continue
             kept.append(q)
+            passed += 1
 
         ctx.questions = kept
+        # #256.3: only questions that really got a verdict count. Evergreen
+        # skips and withheld (unchecked) questions are in neither number.
+        ctx.factcheck_passed += passed
+        ctx.factcheck_dropped += dropped
 
         if withheld:
             # Visibility for the outage class behind withholds (Anthropic

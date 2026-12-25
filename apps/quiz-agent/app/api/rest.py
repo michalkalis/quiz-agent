@@ -23,6 +23,8 @@ from .routes import (
     misc,
     provider_balances,
     public_questions,
+    accept_answer,
+    question_reports,
     question_stock,
     quiz,
     room_play,
@@ -48,6 +50,8 @@ router.include_router(tts.router)
 router.include_router(misc.router)
 router.include_router(entitlements.router)
 router.include_router(feedback.router)
+router.include_router(accept_answer.router)
+router.include_router(question_reports.router)
 router.include_router(hooks.router)
 router.include_router(analytics.router)
 router.include_router(provider_balances.router)

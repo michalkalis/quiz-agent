@@ -47,9 +47,9 @@ nonisolated enum Config {
     }
 
     /// The brand site's home page in the app's UI language: trubbo.app (en),
-    /// trubbo.app/sk/, trubbo.app/cs/ (`LANGS` in apps/website/build.py).
+    /// trubbo.app/sk/, trubbo.app/cs/, trubbo.app/uk/ (`LANGS` in apps/website/build.py).
     static func homePageURL(languageCode: String = InterfaceLanguage.code) -> URL {
-        let path = ["sk", "cs"].contains(languageCode) ? "/\(languageCode)/" : ""
+        let path = ["sk", "cs", "uk"].contains(languageCode) ? "/\(languageCode)/" : ""
         return URL(string: "https://trubbo.app\(path)")!
     }
 
@@ -202,11 +202,17 @@ nonisolated enum Config {
     /// empty transcript → confirmation sheet with an empty field (#171 B).
     static let speechStartWindow: TimeInterval = 5.0
 
-    /// #240.9 (founder 2026-11-18): the result moves on a short moment after
-    /// the spoken verdict ends, instead of a fixed 8 s from the moment the
-    /// result appears. Without a spoken verdict (muted, no audio) the result
-    /// keeps the Settings pause (`autoAdvanceDelay`), the time to read it.
-    static let pauseAfterSpokenVerdict = 3
+    /// #260 (tester feedback 2026-12-13): the longest an answer may run past
+    /// the first word before it is stopped and sent. A real answer is ≤ 3 s of
+    /// speech (`answer_captured` 2026-10..12: median 1.1 s); this bounds a
+    /// detector that keeps hearing noise as speech well before the cap.
+    static let answerAfterSpeechLimit: TimeInterval = 5.0
+
+    /// #243.8: "right after the verdict" with nothing spoken (Voice off, read
+    /// aloud off, no audio): the time to read the result off the screen.
+    /// #260 (founder 2026-12-13): 3 s, was 5. When the app does speak, the
+    /// result moves on the moment the speech ends (no pause after it).
+    static let resultReadingPause = 3
 
     /// #240.9: the longest the result waits for its spoken verdict (a slow
     /// download included) before the countdown starts anyway, so the result
@@ -229,11 +235,18 @@ nonisolated enum Config {
     static let silentReadingPauseMin: TimeInterval = 3
     static let silentReadingPauseMax: TimeInterval = 15
 
-    /// Countdown duration for auto-confirm (also controls re-record window) in
-    /// seconds. #171 Track F (founder 2026-09-05): 10 s read as "the app froze"
-    /// on the TF round — the driver has already spoken and is waiting to hear
-    /// the result. 5 s is still long enough to say "again" or tap Re-record.
-    static let autoConfirmDelaySecs: Int = 5
+    /// How long the answer confirmation sheet waits after the read-back before
+    /// it sends the answer (#260, founder 2026-12-13: testers found the old 5 s
+    /// countdown annoying; #263, 2026-12-14: one second left no time to say
+    /// "again", so 3 s). Nothing counts down on screen; it is just the
+    /// moment to say "again" or tap Again.
+    static let autoConfirmWindow: Duration = .seconds(3)
+    /// The window starts once the command listener is live; if the listener is
+    /// not live this long after the read-back ended, the answer is sent anyway.
+    static let autoConfirmListenerGrace: Duration = .seconds(4)
+    /// `autoConfirmWindow` in whole seconds: the settings copy, and the value
+    /// `autoConfirmCountdown` holds while the window runs (0 = not running).
+    static let autoConfirmDelaySecs: Int = 3
 
     // MARK: - Dictation (feedback, rating, pack prompt)
 

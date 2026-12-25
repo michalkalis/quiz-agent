@@ -9,8 +9,10 @@ Run before a weekly batch to see what works:
 - Facebook: reel views per Page (needs read_insights on FB_PAGE_TOKEN_*;
   without it the Page says so instead of failing).
 - YouTube: views of the latest Shorts from the public channel feed (no key).
-- TikTok: profile totals only (followers, likes, videos); per-video views
-  are only in the TikTok app (Creator tools > Analytics).
+- TikTok: profile totals (public page) plus per-video views of the posts
+  Buffer published (BUFFER_API_KEY; Buffer reads TikTok's own metrics, and its
+  reaction sum matches the profile's like count). Videos uploaded natively in
+  the TikTok app are not in Buffer.
 Token values are never printed.
 """
 
@@ -122,6 +124,40 @@ def youtube(top: int) -> None:
         show(name, [(int(v), f"{p[:10]} {t[:60]!r}") for p, t, v in entries], top)
 
 
+def tiktok_views(top: int) -> None:
+    """Per-video views of Buffer-published TikToks (see buffer_tiktok.py)."""
+    if not os.environ.get("BUFFER_API_KEY"):
+        print("TikTok views: no BUFFER_API_KEY")
+        return
+    import buffer_tiktok as bt  # same folder as this script
+
+    org = bt.gql("{ account { organizations { id } } }")["account"]["organizations"][0]
+    for account, channel in bt.tiktok_channels().items():
+        rows, after = [], None
+        while True:
+            page = bt.gql(
+                "query($o: OrganizationId!, $c: [ChannelId!], $a: String) {"
+                " posts(first: 100, after: $a, input: {organizationId: $o,"
+                " filter: {channelIds: $c, status: [sent]}}) {"
+                " pageInfo { hasNextPage endCursor }"
+                " edges { node { sentAt text metrics { type value } } } } }",
+                {"o": org["id"], "c": [channel], "a": after},
+            )["posts"]
+            for e in page["edges"]:
+                n = e["node"]
+                views = next(
+                    (m["value"] for m in n["metrics"] or [] if m["type"] == "views"), 0
+                )
+                rows.append((int(views), f"{n['sentAt'][:10]} {n['text'][:60]!r}"))
+            if not page["pageInfo"]["hasNextPage"]:
+                break
+            after = page["pageInfo"]["endCursor"]
+        print(f"TikTok {bt.CHANNELS[account]} via Buffer")
+        show(account, rows, top)
+        rows.sort(key=lambda r: r[1])
+        print(f"  last 10 by date: {sum(v for v, _ in rows[-10:])} views")
+
+
 def tiktok() -> None:
     for handle in TIKTOK:
         page = fetch(f"https://www.tiktok.com/@{handle}")
@@ -141,3 +177,4 @@ if __name__ == "__main__":
     facebook(top)
     youtube(top)
     tiktok()
+    tiktok_views(top)

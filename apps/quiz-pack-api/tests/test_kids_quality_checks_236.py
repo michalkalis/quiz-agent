@@ -33,10 +33,12 @@ BANDS = ("kids_4_6", "kids_7_9", "kids_10_12")
 # sha256 of the adult judge prompts rendered by the code BEFORE #236's band
 # work (origin/main 3e15aea4). A mismatch means an adult prompt changed: only
 # update these on a deliberate, founder-approved change to adult scoring.
+# Updated for #261 (founder 2026-12-13, plain questions by default): the
+# surprise and clever-framing rubrics no longer punish a direct stem.
 ADULT_PROMPT_SHA = {
-    "v1": "5e475ed8e6c0e8ceea83e1a50b0971edeb5dbcd5d95c11c38bee3835a69dc99b",
-    "v2": "92aa2a3dd5608e7d5a6d3fdc6d41cc937a3282d03c3e0c3bf0c80deae7c54819",
-    "v2_clustered": "c27018b39f79b32fb0bdd8ea9bc6fdc5f4057b837ff968a3e9c353823d377a63",
+    "v1": "bd6eb322852e79fff96f72665da0e3dc8185e07a70583db06a3241ffb66eda93",
+    "v2": "240132d11eda1a2f8fb549f8696aab6e609e413978b4977a7cae74929708c2a7",
+    "v2_clustered": "74df696bc59c9dabf0ab9cdacdd59c05c17e964f116eef25c179639b4ea36902",
     "casual": "6c6bf3187e97ae332cb3aa5eca0865ab84aa33dff26d7327bde376d28e9e61c3",
 }
 _GATES = {"v1": (False, False), "v2": (True, False), "v2_clustered": (True, True)}

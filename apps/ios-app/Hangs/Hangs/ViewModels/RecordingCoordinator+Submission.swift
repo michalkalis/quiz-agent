@@ -35,6 +35,7 @@ extension RecordingCoordinator {
         setIsAutoRecording(false)
         let heardSpeech = speechDetectedDuringAutoRecord
         speechDetectedDuringAutoRecord = false
+        stoppedRecordingHeardSpeech = heardSpeech
 
         if usesLegacyRecorder {
             // The no-engine fallback (see startLegacyRecorderFallback): M4A upload.
@@ -132,7 +133,9 @@ extension RecordingCoordinator {
                     questionText: question?.question,
                     options: question?.possibleAnswers,
                     firstSpeechMs: detection.firstSpeechMs,
-                    lastSpeechEndMs: detection.lastSpeechEndMs
+                    lastSpeechEndMs: detection.lastSpeechEndMs,
+                    micWarm: micWarm,
+                    promptToCaptureMs: promptToCaptureMs
                 )
             )
             await submitVoiceAnswer(audioData: upload.wav, fileName: "answer.wav", owner: attempt)
@@ -173,9 +176,8 @@ extension RecordingCoordinator {
         let recordingStamp = savedRecordingStamp
         savedRecordingStamp = nil
 
-        // #185 5.1: a new answer spoken on the confirmation sheet is uploaded
-        // from `.processing` already, and `.processing → .processing` is not a
-        // legal edge.
+        // An upload may start from `.processing` already (#185), and
+        // `.processing → .processing` is not a legal edge.
         if quizState() != .processing {
             transition(to: .processing)
         }
@@ -252,9 +254,7 @@ extension RecordingCoordinator {
                         return
                     }
                     self.attemptLedger.record(.network, "voiceSubmit.transcript", "len=\(evaluation.userAnswer.count)")
-                    // #185 5.1: a new answer spoken on the sheet may turn out
-                    // to be a command word the on-device recognizer missed.
-                    if self.resolveSpokenReplacement(evaluation.userAnswer) { return }
+                    if self.handleSpokenLineEcho(in: evaluation.userAnswer, owner: owner) { return }
                     self.pendingResponse = response
                     // #184 track D: the sheet opens AND the recognised answer is
                     // read back; auto-confirm + the "ok"/"again" window arm after.

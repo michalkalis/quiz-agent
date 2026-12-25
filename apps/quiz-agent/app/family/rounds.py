@@ -61,14 +61,13 @@ async def check_family_request(
     """The topic key of a valid family session request, or the HTTP error.
 
     Switched off → 403 first, so a closed mode tells nothing about topics.
-    A family round is solo play of the shared library: no pack, no room.
+    A family round is the shared library, never a pack. #257: it may be a
+    game together; the room checks the mode again and the builds.
     """
     if not await family_mode_on(settings, sessionmaker, channel):
         raise _error(403, "family_disabled", "Family mode is not available")
-    if body.pack_id or body.mode == "multiplayer":
-        raise _error(
-            400, "family_mode_conflict", "A family round is not a pack or a room"
-        )
+    if body.pack_id:
+        raise _error(400, "family_mode_conflict", "A family round is not a pack")
     categories = body.categories or []
     if len(categories) != 1 or not is_band_topic(body.age_band, categories[0]):
         raise _error(

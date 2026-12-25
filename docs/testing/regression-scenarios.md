@@ -61,7 +61,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-06 | `RSEditTests.testRS06…` | mock grades canned; asserts the flow, not the grade |
 | RS-07 | `RSEditTests.testRS07…` | |
 | RS-08 | `RSEditTests.testRS08…` | |
-| RS-09 | `RSMCQTests.testRS09…` | 3 launches: exact, inflected (`Jupitera`), unmatched |
+| RS-09 | `RSMCQTests.testRS09…` | 2 launches: an option's text (`Jupiter`), a free answer |
 | RS-10 | `RSMCQTests.testRS10…` | `processing` is transient on the mock; asserts result + no sheet |
 | RS-11 | unit only (`QuizViewModelTTSSpyTests`) | the sim half has no observable beyond RS-start |
 | RS-12 | `RSResultTests.testRS12…` | countdown lives inside `question.record`; asserts its y stays put |
@@ -75,7 +75,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-20 | `RSPaywallTests.testRS20…` | Restore with nothing → `paywall.nothingToRestore` |
 | RS-21 | `RSPaywallTests.testRS21…` | purchase → success branch, no `paywall.purchaseError` |
 | RS-24 | `RSPackTests.testRS24…` (+ unit `PackProgressTests`) | alert buttons matched by label (system alert) |
-| RS-25 | `RSDailyChallengeTests.testRS25…` (+ unit `QuizViewModelDailyChallengeTests`) | scripted mock challenge (`DailyChallengeFixtures`), questions skipped |
+| RS-25 | `RSDailyChallengeTests.testRS25…` (+ unit `QuizViewModelDailyChallengeTests`) | scripted mock challenge (`DailyChallengeFixtures`), questions 2 and 3 skipped (no result), the others typed |
 | RS-26 | `RSAppConfigTests.testRS26…` (+ unit `AppConfigStoreTests`) | DEBUG seed, no backend |
 | RS-27 | `RSAppConfigTests.testRS27…` (+ unit `AppConfigStoreTests`) | DEBUG seed; the store link itself is not opened |
 | RS-28 | `RSRoomTests.testRS28…` (+ unit `RoomViewModelTests`) | scripted mock room (`MockRoomService`), DEBUG seed |
@@ -84,7 +84,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-33 | `RSSharedQuizTests.testRS33a/b/c…` (+ unit `SharedQuizFlowTests`, `SharedQuizLinkTests`) | link delivered over the test listener; mocks answer for the server (`SharedQuizFixtures`); the friend's quiz is not played to its end (the round end is covered by unit tests and the `completionShare` / `sharedQuizRanking` snapshots) |
 | RS-35 | `RSNetworkTests.testRS35…` | `--ui-test-network-hold getUsage,syncEntitlements`, released over the test listener (a 3 s delay ran out during XCUITest's launch idle waits); app config is not on the mock network (it fails open) |
 | RS-36 | `RSNetworkTests.testRS36…` | typed answer; the network is switched off and back over the test listener (`/network/condition`); waits out the app's real 24 s `TransientRetry` window, the suite's slowest new scenario |
-| RS-37 | `RSNetworkTests.testRS37…` | build-87 tab-bar bug; slow `startQuiz` (3 s) |
+| RS-37 | `RSNetworkTests.testRS37…` | build-87 slow-start bug (was a tab bar); slow `startQuiz` (3 s) |
 | RS-38 | `RSNetworkTests.testRS38…` | `--ui-test-network server-error` on `startQuiz`, cleared over the test listener; found `error.root` stamped over `error.retry`/`error.home` (fixed in `ErrorView`) |
 | RS-39 | `RSPaywallTests.testRS39…` | `--ui-test-purchase-fail` (the purchase mock throws) |
 | RS-40 | `RSPaywallTests.testRS40…` | `--ui-test-purchase-cancel` (the purchase mock returns `.userCancelled`) |
@@ -92,10 +92,17 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-42 | `RSRoomTests.testRS42…` | Home button press; the host moves on over the test listener while the guest is away |
 | RS-43 | `RSSharedQuizTests.testRS43…` | slow `startSharedQuiz` so the waiting link's start is seen on Home |
 | RS-45 | `RSPaywallTests.testRS45…` (+ unit `SoloPaceAndRewardTests`) | `--ui-test-quota-mid-round` (the graded answer throws the 429 with a verdict); the timing of the paywall after the round end is unit only |
-| RS-46 | `RSResultTests.testRS46…` | Home `home.quickGame` on, so the skip skips the result screen |
+| RS-46 | `RSResultTests.testRS46…` | the Timed tile (`home.tile.timed`) switched on, so the skip skips the result screen |
 | RS-47 | `RSPaywallTests.testRS47…` (+ unit `VoiceAllowanceTests`) | `--ui-test-voice-limit` (every voice upload throws the 429 `voice_limit_reached`) |
-| RS-48 | `RSResultTests.testRS48…` (+ unit `SilentModeTests`) | Home `home.silentMode` on ("No sound") |
-| RS-start / correct / incorrect / long / mcq-long / mcq-long-options / paywall / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged |
+| RS-48 | `RSResultTests.testRS48…` (+ unit `SilentModeTests`) | the Voice tile (`home.tile.voice`) switched off |
+| RS-49 | `RSVoicePermissionTests.testRS49…` (+ unit `HomeVoicePermissionTests`, `MicPermissionAtFirstQuestionTests`) | `--ui-test-first-run` (fresh install, nothing asked), `--ui-test-mic-refused` |
+| RS-50 | `RSRoomTests.testRS50…` | `--app-config-multiplayer --app-config-shared-quiz` (the picker's pack section needs both switches) |
+| RS-51 | `RSPaywallTests.testRS51…` (+ unit `VoiceOnlyLimitNoticeTests`) | `--ui-test-voice-only-spent` (/usage on the voice-only limit with 0 voice answers left) |
+| RS-52 | `RSRoomTests.testRS52…` (+ unit `RoomPartialPackTests`) | `--ui-test-room-pack-making` (the mock room waits after question 1), `--ui-test-room-long-reveal` (the reveal waits for the Next tap); the pack's next question arrives over the test listener (`/room/packReady`); the picker, the refusals, the guest's view and leaving while waiting are unit only |
+| RS-53 | `RSQuestionReportTests.testRS53a/b/c…` (+ unit `QuestionReportViewModelTests`, `QuestionReportOutboxTests`) | b holds `downloadAudio` (as RS-16) so the result's auto-advance cannot beat the menu tap |
+| RS-56 | (frozen scenario, no XCUITest yet; unit `AcceptAnswerTests`) | `--ui-test` with the mock `acceptAnswer` answering the point; wrong answer, report with "My answer should have counted", "Give me the point" |
+| RS-57 | `RSQuickNoteTests.testRS57…` | the Voice tile off and the Timed tile on, so a skip shows the quick-game note (`question.quickSkipNote`); `--ui-test-quick-note-stays` turns the 4 s auto-hide off (unit `QuickGameTests` covers it), so a tap and a short swipe alone dismiss it |
+| RS-start / correct / incorrect / long / mcq-long / mcq-long-options / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged; the former `testRSPaywall` (free wall → close → Home) is now the closing step of RS-19 |
 | (a11y) | `A11yIdentifierTests.testHomeMenuItemsAreLocatableByIdentifier` | #180 track E guard: SwiftUI Menu items still expose their identifier to XCUITest |
 
 **Locators (#180 track E):** every query goes by `accessibilityIdentifier`;
@@ -279,14 +286,19 @@ on edit-tap and must not restart).
 4. Wait for `confirmation.state.transcript`
 5. Tap `confirmation.edit`
 6. Type `Berlin` into `confirmation.answerField`
-7. Tap `confirmation.reRecord`
-8. Wait up to 3s
+7. `curl -s "http://127.0.0.1:9999/stt/committed?text=Rome&wait=180" >/dev/null &`
+   (answers "Rome" the moment the new recording opens)
+8. Tap `confirmation.reRecord`; wait for the curl to return
 
 **Asserts**
-- `question.state` label is `askingQuestion`
-- No confirmation sheet visible (`confirmation.state.transcript` and
-  `confirmation.state.processing` both absent)
+- The sheet shows the new recording: `confirmation.answer` reads `Rome`, not `Berlin`
+- `question.counter` still reads `1/10` and no result screen appeared
 - `question.errorBanner` is **not** present
+
+Why not assert `askingQuestion`/`recording` right after the tap: those
+states last ~10 s (the re-recording ends without speech), while XCUITest
+on CI sometimes waits a minute per step for the app to go idle once the
+keyboard is up. The new answer's sheet stays until the player acts.
 - Log does **not** contain `✏️ Resubmitting edited answer`
 - App process is alive; no `EXC_*` in log
 
@@ -592,7 +604,7 @@ it pins the exact option set `setupAudioSession` applies, with zero hang surface
 **Asserts**
 - Media options contain `.allowBluetoothHFP` (and still `.allowBluetoothA2DP`).
 - `AudioMode.default` is `media` and carries HFP (pins the default against regression).
-- Every mode ducks others + defaults to speaker.
+- Every mode stops other audio (no mixing, no ducking — #243.1) + defaults to speaker.
 - (Test body documents *why* HFP must stay: Bluetooth mic access, not phone-call UI — fails the instant anyone strips it.)
 
 ---
@@ -614,7 +626,8 @@ throws the free-limit error).
 
 **Asserts:** `paywall-plan-monthly`, `paywall-plan-pack`, `paywall-restore-button`,
 `paywall-close-x-button` exist; purchase CTA enabled; the offline branch
-(`paywall-offline-retry-button`) is a FAIL. App alive.
+(`paywall-offline-retry-button`) is a FAIL. Then tap `paywall-close-x-button`:
+Home (`home.startQuiz`) is back. App alive.
 
 ---
 
@@ -703,16 +716,17 @@ App alive.
 **Type:** XCUITest (`RSDailyChallengeTests`). #205 (daily challenge: player vs the crowd).
 
 **Hypothesis:** The daily challenge plays through the ordinary quiz screens,
-shows the crowd strip only on the answers the server sent one for, ends on
-its own round end (Share + Home, never Play Again), and back on Home the day
+shows the crowd strip on answered questions (a skipped one goes straight on, #260), ends on
+its own round end (Share icon, Next quiz + Home, never Play Again), and back on Home the day
 shows as played instead of being offered again.
 
 **Steps:** launch with `--ui-test-daily-home` (server switch on, a scripted
-five-question challenge on the mocks); tap `home.daily.play`; skip each of
-the five questions and continue from each result; tap `daily.home`.
+five-question challenge on the mocks); tap `home.daily.play`; type an
+answer on questions 1, 4 and 5 and continue from each result; skip 2 and 3
+(no result screen); tap `daily.home`.
 
-**Asserts:** `result.crowd` present on results 3 and 4, absent on 1, 2 and 5;
-`daily.end`, `daily.tiles` and `daily.share` present, `completion.playAgain`
+**Asserts:** `result.crowd` present on the results of 1, 4 and 5, none after the skips;
+`daily.end`, `daily.tiles`, `daily.share` and `daily.nextQuiz` present, `completion.playAgain`
 absent; back Home `home.daily.open` present and `home.daily.play` gone. App
 alive.
 
@@ -752,7 +766,7 @@ present; card gone after dismiss. App alive.
 **Hypothesis:** The host's phone drives the game for everyone (read, open,
 next); a stalled step would leave every phone on one question.
 
-**Steps:** launch with `--app-config-multiplayer`; tap the Together tab (`tab.together`),
+**Steps:** launch with `--app-config-multiplayer`; tap Multiplayer on Home (`home.multiplayer`),
 `room.host`; give a name if asked; pick `room.rules.reveal` →
 `room.rules.reveal.question` (#240.9: now also the default);
 `room.start`; tap option B; `room.next`;
@@ -781,26 +795,25 @@ present, `room.final.away` absent. App alive.
 
 ---
 
-## RS-30: Profile: plan, All stats, Settings under the gear; a quiz hides the tab bar
+## RS-30: Profile from Home: plan, All stats, Settings under the gear; no tab bar
 
-**Type:** XCUITest (`RSProfileTests`). #213.4 (tab bar and Profile), #216.3
+**Type:** XCUITest (`RSProfileTests`). #213.4 (Profile; its tab bar was removed 2026-12-10, the Profile opens from Home's top left), #216.3
 (plan moved to Profile, stat cards behind All stats).
 
 **Hypothesis:** Settings opens from the gear on Home (TestFlight build 90
 feedback: Home had no way in) and from the Profile's gear; the plan now lives on the Profile, the stat cards behind "All stats"
-(open and locked, without the retired ones); a quiz keeps the full screen with
-no tab bar to wander off to.
+(open and locked, without the retired ones); the app has no tab bar.
 
 **Steps:** launch (mock stats: a seasoned player); tap `home.settings`, then
-back; tap `tab.profile`; tap
-`profile.allStats`, then back; tap `profile.settings`; tap `tab.play`; start a
-quiz.
+back; tap `home.profile`; tap
+`profile.allStats`, then back; tap `profile.settings`; back twice to Home; start
+a quiz.
 
 **Asserts:** `settings.voiceCommands` after the Home gear, back on Home;
 `home.planLabel` absent on Home;
 `home.planLabel` on the Profile; `profile.myPacks` absent;
 `profile.card.totals` in All stats, `profile.card.hard_questions` absent;
-`settings.voiceCommands` after the gear; `tab.profile` not hittable on the
+`settings.voiceCommands` after the gear; no tab bar on Home, Settings or the
 question screen. App alive. RS-pack-nav-start now opens Settings the same way
 and so also covers a quiz started from the Profile landing on Play.
 
@@ -815,7 +828,7 @@ and so also covers a quiz started from the Profile landing on Play.
 the Profile with Share ready (the picture rendered).
 
 **Steps:** launch (mock: a seasoned player with an unseen October recap); tap
-`tab.profile`.
+`home.profile`.
 
 **Asserts:** `profile.recap` and `recap.share` present. App alive.
 
@@ -829,7 +842,7 @@ the Profile with Share ready (the picture rendered).
 the group defaults (not the host's solo choices), a change shows at once,
 and a guest sees the host's rules without any control to change them.
 
-**Steps:** launch with `--app-config-multiplayer`; tap the Together tab (`tab.together`),
+**Steps:** launch with `--app-config-multiplayer`; tap Multiplayer on Home (`home.multiplayer`),
 `room.host`; give a name if asked; tap `room.rules.time` →
 `room.rules.time.45`. Relaunch; POST `/room/join?text=mock-token` to the
 test listener.
@@ -867,7 +880,7 @@ after Done. App alive.
 tests).
 
 **Hypothesis:** on a slow server the quiz start stays visibly in flight and
-cancellable on Home (the window in which a player can walk to another tab,
+cancellable on Home (the window in which a player can open the Profile,
 founder build 87), and the question still arrives once the server answers.
 
 **Steps:** launch with `--ui-test-network slow --ui-test-network-delay 4
@@ -886,15 +899,15 @@ reads `askingQuestion`, `home.cancelStart` gone. App alive.
 **Type:** XCUITest (`RSNetworkTests`). #235.5 (degraded conditions).
 
 **Hypothesis:** usage and the entitlement sync answering late (cold server,
-weak signal) must not block Home: Start and the tab bar work the whole time,
+weak signal) must not block Home: Start and the Profile button work the whole time,
 the plan says it is loading, then settles to the player's real plan.
 
 **Steps:** launch with `--ui-test-plan-subscriber --ui-test-network-hold
-getUsage,syncEntitlements` (both stay in flight); tap `tab.profile`, then
-`tab.play`; POST `/network/release`; tap `tab.profile`.
+getUsage,syncEntitlements` (both stay in flight); tap `home.profile`, then
+back; POST `/network/release`; tap `home.profile`.
 
-**Asserts:** while held: `home.startQuiz` and `tab.profile` hittable,
-`home.freePlanLoading` on the Profile, `home.startQuiz` hittable back on Play;
+**Asserts:** while held: `home.startQuiz` and `home.profile` hittable,
+`home.freePlanLoading` on the Profile, `home.startQuiz` hittable back on Home;
 after release `home.planManageButton`, loading gone, no
 `home.freePlanRetryButton`. App alive.
 
@@ -920,21 +933,21 @@ type "Paris" and send; wait ≤40 s; POST `/network/condition?text=clear`; tap
 
 ---
 
-## RS-37: A slow start finishes on the question after a tab switch
+## RS-37: A slow start finishes on the question after the Profile was opened
 
 **Type:** XCUITest (`RSNetworkTests`). #235.5; the build-87 bug (PR #799).
 
 **Hypothesis:** a quiz started on a slow server lands on its question even
-when the player walked to the Together tab meanwhile, and ending that quiz
-brings the tab bar back (on build 87 it vanished and the app had to be killed).
+when the player opened the Profile meanwhile, and ending that quiz
+brings Home back (on build 87 the tab bar vanished and the app had to be killed).
 
 **Steps:** launch with `--app-config-multiplayer --ui-test-network slow
 --ui-test-network-delay 3 --ui-test-network-calls startQuiz`; tap
-`home.startQuiz`; tap `tab.together` while `home.cancelStart` shows; wait for
+`home.startQuiz`; tap `home.profile` while `home.cancelStart` shows; wait for
 the question; X → "End Quiz".
 
 **Asserts:** `question.text` present with the probe at `askingQuestion`;
-after ending, `tab.together` present and hittable. App alive.
+after ending, `home.profile` present and hittable. App alive.
 
 ---
 
@@ -951,7 +964,7 @@ screen's `error.root` identifier; `ErrorView` now keeps its children's ids.)
 POST `/network/condition?text=clear`; start a quiz.
 
 **Asserts:** `error.title`, `error.retry`, `error.home` present, no
-`question.text`; Home with `tab.profile` after `error.home`; the next start
+`question.text`; Home with `home.profile` after `error.home`; the next start
 reaches the question. App alive.
 
 ---
@@ -1000,7 +1013,7 @@ then `?text=clear`; tap option B; `room.close` → "End game".
 
 **Asserts:** `room.connection` appears while offline and `room.close` is
 hittable; `room.connection` gone after the network is back; the reveal
-(`room.reveal.count`) after the answer; back on the Together tab
+(`room.reveal.count`) after the answer; back on Home (`home.multiplayer`)
 (`room.host`) after ending. App alive.
 
 ---
@@ -1015,7 +1028,7 @@ to the question the room is on, not the stale reveal.
 **Steps:** launch with `--app-config-multiplayer`; POST `/room/join?text=mock-token`,
 `/room/start`; tap option B; press Home; POST `/room/next`; bring the app back.
 
-**Asserts:** `room.answer.field` (question 2) present; `room.reveal.count`
+**Asserts:** `room.answer.type` (question 2, #249.5) present; `room.reveal.count`
 and `room.waitingForHost` absent. App alive.
 
 ---
@@ -1052,7 +1065,7 @@ questions), offers no "Send to a friend" (the server refuses to share a
 round with kids), and Play Again replays the family round.
 
 **Steps:** (a) launch with `--app-config-family --ui-test-family-repeats
---app-config-shared-quiz`; tap the "With kids" segment of `home.mode`,
+--app-config-shared-quiz`; tap the "With kids" switch (`home.kids`),
 `family.band.kids_4_6`, `home.startFamily`; tap `mcq.option.a` on each of
 6 questions, continuing from each result; tap `completion.playAgain`.
 (b) launch with `--app-config-family`, pick `family.band.kids_7_9`, skip 10
@@ -1092,7 +1105,7 @@ result screen, so the question screen stays up; the answer field the player
 opened must still close when the next question arrives (founder, TestFlight
 build 90: the field stayed open, Type greyed out).
 
-**Preconditions:** `--ui-test`; Home `home.quickGame` switched on.
+**Preconditions:** `--ui-test`; the Timed tile (`home.tile.timed`) switched on.
 
 **Steps:** start a quiz, tap `question.textInputToggle`, wait for
 `question.textField`, tap `question.skip`.
@@ -1131,19 +1144,66 @@ Answer tap opens `question.textField` and the probe stays `askingQuestion`
 **Type:** XCUITest (`RSResultTests`). "No sound" (founder 2026-11-22).
 
 **Hypothesis:** with the Home "No sound" switch on, nothing reads, listens or
-counts down: the question opens with the typed field ready, the mic never
-opens by itself, and the typed answer reaches a result that offers nothing
-to hear.
+counts down: the question offers Type (the field and its keyboard wait for
+it, #253.1), the mic never opens by itself, and the typed answer reaches a
+result that offers nothing to hear.
 
-**Preconditions:** `--ui-test`; Home `home.silentMode` switched on.
+**Preconditions:** `--ui-test`; the Voice tile (`home.tile.voice`) switched off.
 
-**Steps:** start a quiz; wait 5 s on the question; type "Paris" into
-`question.textField`, tap `question.textSubmit`.
+**Steps:** start a quiz; wait 5 s on the question; tap
+`question.textInputToggle`, type "Paris" into `question.textField`, tap
+`question.textSubmit`.
 
-**Asserts:** `question.textField` exists at once; `question.record` and
-`question.textInputToggle` do not; after 5 s the probe reads `askingQuestion`,
-no `question.stop`, no `listen-bar`; the result appears without
-`result.hearIt`. App alive.
+**Asserts:** `question.textInputToggle` exists at once; `question.textField`
+and `question.record` do not; after 5 s the probe reads `askingQuestion`,
+no `question.stop`, no `listen-bar`, still no field; Type opens the field;
+the result appears without `result.hearIt`. App alive.
+
+---
+
+## RS-49: A new player lands on Home; Voice asks for permissions behind our own explanation
+
+**Type:** XCUITest (`RSVoicePermissionTests`). #257.4 and #257.6 (founder 2026-12-08); replaced the start setup scenario of #253.
+
+**Hypothesis:** there is no start setup: a fresh install stands on Home at
+once (Voice off, Timed on) with the AI services note under Start. Turning
+Voice on while iOS has not been asked shows the app's own explanation first;
+"Not now" or a refusal leaves Voice off with a line under the tiles (and iOS
+Settings after a refusal); "Continue" turns Voice on. Players who already
+have Voice on are asked nothing. Every outcome is a unit test
+(`HomeVoicePermissionTests`); the quiz-start explanation is
+`MicPermissionAtFirstQuestionTests`.
+
+**Preconditions:** `--ui-test --ui-test-first-run` = a fresh install with the
+microphone and speech recognition never asked; `--ui-test-mic-refused` = iOS
+will refuse the microphone.
+
+**Steps and asserts:**
+- (a) Launch: Home (`home.startQuiz`), `home.aiDisclosure` shown, Voice tile off.
+  Tap Voice: `voiceExplanation.root`; Not now: `home.voice.notice`, tile off,
+  no `home.voice.openSettings`. Tap Voice again, Continue: tile on, the line gone.
+- (b) With `--ui-test-mic-refused`: Voice → Continue: `home.voice.openSettings`
+  shown, tile off.
+
+Every scenario asserts the app is alive.
+
+---
+
+## RS-50: The host orders a custom pack from "What we play"
+
+**Type:** XCUITest (`RSRoomTests`). #256.6a (custom topic for a group).
+
+**Hypothesis:** the host can order a pack from the together picker without
+leaving the game; closing the order form returns to the picker.
+
+**Preconditions:** `--ui-test --app-config-multiplayer --app-config-shared-quiz`.
+
+**Steps:** Multiplayer on Home (`home.multiplayer`), `room.host`, name if asked,
+`room.lobby.content`, `room.content.createPack`, `orderPack.close`,
+`room.content.cancel`.
+
+**Asserts:** `orderPack.prompt` shows after the row; `room.content.createPack`
+shows again after the close; `room.start` shows after Cancel. App alive.
 
 ---
 
@@ -1169,3 +1229,120 @@ No simulator covers these (#235.5). Run them on a phone with a TestFlight build;
 3. Phone call: take a call while a question is read, then another while recording. Expected: reading and recording stop; after the call the question is still there and can be answered.
 4. Siri / alarm: trigger Siri and let an alarm ring mid-question. Expected: the same as a call, no crash, no lost question.
 
+---
+
+## RS-51: Voice-only limit: the notice stands from the first question
+
+**Type:** XCUITest (`RSPaywallTests`). #256 voice-only limit (founder 2026-12-04, decision 1).
+
+**Hypothesis:** with `/usage` on the voice-only limit and no voice answers
+left, the quiz starts and goes on by tapping and typing; a narrow notice sits
+above the answers from the first question, its "More voice" button opens the
+offer, and closing the offer lands on the same question. The mic never opens.
+
+**Preconditions:** `--ui-test --ui-test-voice-only-spent` (`voice_only` true,
+100 of 100 voice answers used, no credits).
+
+**Steps:** start a quiz; wait for `question.voiceLimitNotice`; tap
+`question.voiceLimitMoreVoice`, wait for the paywall, tap its ✕; tap
+`question.record`; type "Paris" into `question.textField`, tap
+`question.textSubmit`.
+
+**Asserts:** the notice is on the first question and the state probe reads
+`askingQuestion` with no paywall; the offer carries `paywall.unlimitedLine`
+(256.5d: it speaks in voice answers); closing the paywall shows the notice again;
+Answer opens `question.textField` and the probe stays `askingQuestion` (no
+mic); the typed answer reaches the result. App alive.
+
+---
+
+## RS-52: The game waits for a pack still being made, then goes on
+
+**Type:** XCUITest (`RSRoomTests`). #256.6b (a game together on a custom pack
+still being made).
+
+**Hypothesis:** a game together that catches up with its pack waits instead of
+ending, the host can still leave, and the host's phone fetches the next
+question by itself once the pack stored it.
+
+**Preconditions:** `--ui-test --app-config-multiplayer --ui-test-room-pack-making
+--ui-test-room-long-reveal` (the mock room has no question after question 1
+until `/room/packReady`; the reveal waits for Next instead of moving on after 8 s).
+
+**Steps:** host a game (per-question reveal), answer `mcq.option.b`,
+`room.next`, wait for `room.awaitingQuestion`, POST `/room/packReady` over the
+test listener.
+
+**Asserts:** `room.awaitingQuestion` shows after Next, `room.final.winner` does
+not, `room.close` is hittable; `room.answer.type` (question 2) shows within
+15 s of `/room/packReady` and the waiting slot is gone. App alive.
+
+---
+
+## RS-53: A question report goes out with no reason ticked; Cancel changes nothing
+
+**Type:** XCUITest (`RSQuestionReportTests`). #255 (players can report a
+problem with a question); founder 2026-12-03: a bare report just flags the
+question.
+
+**Hypothesis:** the ⋯ menu's "Report question" row opens the sheet on the
+question and the result screen, Send works before any reason is ticked and
+shows the thank-you, and neither Send nor Cancel moves the quiz.
+
+**Preconditions:** `--ui-test`. b: a recorded answer "Paris" confirmed with
+`downloadAudio` held over the test listener, released once the sheet is open.
+
+**Steps:** a: start quiz, `question.moreMenu`, `report.entry`, `report.send`.
+b: reach the result, same three taps. c: start quiz, `question.moreMenu`,
+`report.entry`, `report.reason.unclear`, `report.cancel`.
+
+**Asserts:** `report.send` enabled with nothing ticked; after Send the sheet is
+gone and `report.notice` shows; a: same `question.text`; b: still on the result
+(`result.continue`), same `result.verdict`. c: no `report.notice`, same
+`question.text` and `question.counter`, probe `askingQuestion`/`recording`, no
+error banner. App alive.
+
+## RS-54: A player reports a question in a game together
+
+**Type:** XCUITest (`RSRoomTests`). #255 (players can report a problem with a
+question), reporting from a game together.
+
+**Hypothesis:** the game bar's ⋯ has "Report question"; the sheet opens over
+the live question, Send thanks the player and the game goes on untouched.
+
+**Preconditions:** `--ui-test --app-config-multiplayer` (scripted mock room).
+
+**Steps:** host a game, start, `room.moreMenu`, `report.entry`, `report.send`,
+then answer `room.option.b`.
+
+**Asserts:** sheet gone and `report.notice` shown after Send; the same question
+is still answerable; the reveal follows. App alive.
+
+## RS-55: Home says a game is nearby; the notice opens the Multiplayer sheet
+
+**Steps:** launch with `--app-config-multiplayer --ui-test-room-nearby`; `home.nearbyNotice`
+appears; tap it; `room.host` shows in the sheet; tap `room.close`; `home.multiplayer`
+is back on Home. App alive. (#257.8)
+
+## RS-56: A player takes the point for an answer that was not accepted
+
+**Type:** manual / `/regression` (unit coverage: `AcceptAnswerTests`). #255
+(players can report a problem with a question), step 255.5.
+
+**Hypothesis:** after a report with the reason "My answer should have
+counted", the thank-you on the result carries "Give me the point"; taking it
+turns the result right and the summary counts it.
+
+**Preconditions:** `--ui-test`, a solo quiz (not the daily challenge), the
+mock accept-answer endpoint answering the point.
+
+**Steps:** answer a question wrong; `⋯`, `report.entry`, tick "My answer should
+have counted", `report.send`; tap `result.acceptOffer.button`; Next to the
+end of the round.
+
+**Asserts:** after Send `result.acceptOffer` (not the fading `report.notice`)
+stays and Next (`result.continue`) is still visible; after the tap the verdict
+reads "Correct", `result.acceptedChip` shows and the offer is gone; the final
+summary lists the question as right with no mark and the score has the point.
+Failure (network): the offer stays with a failure line and the button works
+again.

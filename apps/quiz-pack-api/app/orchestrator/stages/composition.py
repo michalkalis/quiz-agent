@@ -45,9 +45,10 @@ PER_30_TF_CAP = 2
 # #236 (founder 2026-11-15): the T/F rarity rule is an adult taste call, and
 # in a 7-9 trial its cap of 1 per 10-pack dropped a good question. For a
 # child, "true or false?" read by a parent is a natural format, so it may
-# fill about a third of the pack (3 of 10). 4-6 has no cap: every question
-# there is two-option by design (`app.audience._SHAPE`), so a cap would only
-# throw away on-spec questions and buy top-up rounds. The T/F key-balance
+# fill about a third of the pack (3 of 10). 4-6 has no cap: its two-option
+# questions are yes/no or a pick of two by design (`app.audience._SHAPE`,
+# about a third of the pack since 2026-12-02), so a cap would only throw
+# away on-spec questions and buy top-up rounds. The T/F key-balance
 # guard (`craft_guards.tf_imbalance_excess`) still applies to every band.
 CHILD_PER_30_TF_CAP: dict[str, int | None] = {
     "kids_4_6": None,

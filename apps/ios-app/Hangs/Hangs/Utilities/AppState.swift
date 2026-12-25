@@ -30,6 +30,25 @@ final class AppState: ObservableObject {
     let analytics: AnalyticsClient
     /// Server-side switches: forced update, orders on/off, Home notice (#193 task 193.9).
     let appConfig = AppConfigStore()
+    /// #255: question reports waiting to be sent (the live NetworkService).
+    /// Lazy: built on first use, after `networkService` is set in either init.
+    private(set) lazy var questionReportOutbox: QuestionReportOutbox = {
+        #if DEBUG
+            if UITestSupport.isUITesting {
+                // The thank-you fades after 2.5 s on the wall clock; a busy CI runner
+                // can need longer than that just to look for it. Report scenarios
+                // keep it up for the whole test instead.
+                let noticeStays = CommandLine.arguments.contains("--ui-test-report-notice-stays")
+                return QuestionReportOutbox(
+                    network: networkService,
+                    defaults: UITestSupport.roomSettingsDefaults,
+                    noticeDuration: noticeStays ? .seconds(600) : QuestionReportNotice.duration
+                )
+            }
+        #endif
+        return QuestionReportOutbox(network: networkService)
+    }()
+
     /// #212: the same-room multiplayer endpoints (the live NetworkService).
     let roomService: RoomServiceProtocol
     /// #212: a join link that arrived, held until Home opens the game.
@@ -38,6 +57,7 @@ final class AppState: ObservableObject {
     let playerStatsService: PlayerStatsServiceProtocol
     /// #197: car answer recordings → backend (production only; nil in UI tests).
     private var answerRecordingUploader: AnswerRecordingUploader?
+    private var readoutRecordingUploader: AnswerRecordingUploader?
 
     /// The interface language's locale, set on the app root (founder
     /// 2026-10-30: the whole app speaks the quiz language).
@@ -178,8 +198,17 @@ final class AppState: ObservableObject {
         let uploader = AnswerRecordingUploader(transport: networkService)
         answerRecordingUploader = uploader
         uploader.requestUpload()
+        // #263.8: read-out clips (diagnostic) a previous run could not send.
+        let readoutUploader = AnswerRecordingUploader(
+            transport: ReadoutSampleTransport(network: networkService),
+            directory: ReadoutRecordingStore.directory(),
+            isEnabled: { VoicePipelineFlags.recordDuringReadout }
+        )
+        readoutRecordingUploader = readoutUploader
+        readoutUploader.requestUpload()
         let analytics = LiveAnalyticsClient(networkService: networkService)
         self.analytics = analytics
+        ShareSheetPresenter.analytics = analytics
         audioService = AudioService()
         let persistence = PersistenceStore()
         persistenceStore = persistence
@@ -227,11 +256,6 @@ final class AppState: ObservableObject {
         // app opened. Home command listening arms its own QUIET mixable session
         // (VoiceCommandCoordinator.syncCommandListenerWindow); the full quiz
         // session (with ducking) activates only in startNewQuiz.
-
-        // #131 Track E: diagnostic-only telemetry for the founder-reported
-        // hardware volume drift (media volume set to 0, rises during quiz
-        // play). Observe-only — never activates/reconfigures the session.
-        VolumeChangeMonitor.shared.start(audioService: audioService)
 
         // Check Apple credential state and register revocation observer (#61 task 61.6).
         // Runs asynchronously so it does not block app launch; a revoked credential
@@ -288,6 +312,10 @@ final class AppState: ObservableObject {
             await pendingRoomLeaves.resend(rooms: roomService, network: networkService)
         }
 
+        // #255: reports left on the phone go out when the network comes back
+        // (the window's activation flushes them on every app open too).
+        questionReportOutbox.startWatchingNetwork()
+
         Logger.quiz.info("🚀 AppState initialized")
         Logger.quiz.info("📍 API Base URL: \(Config.apiBaseURL, privacy: .public)")
         Logger.quiz.info("🔇 Silence detection: available")
@@ -326,6 +354,18 @@ final class AppState: ObservableObject {
         }
     #endif
 
+    /// #168 DD14: the servable language lists, fetched once per launch so the
+    /// pickers offer exactly what the backend accepts. Best-effort: a failure
+    /// leaves the cached/compiled lists. #231: then a player who has not picked
+    /// a language yet gets the phone's language from the fresh list.
+    func refreshLanguages(
+        refresh: () async -> Void = { await LanguageAvailability.shared.refresh() },
+        offered: () -> [Language] = { Language.selectableLanguages }
+    ) async {
+        await refresh()
+        quizViewModel?.followPhoneLanguage(offered: offered())
+    }
+
     /// The account changed (sign-out, deletion): the packs and the stats on
     /// screen belonged to the previous one.
     func identityChanged() {
@@ -351,7 +391,7 @@ final class AppState: ObservableObject {
         case .active:
             guard let launch = pendingAppOpen else { return }
             pendingAppOpen = nil
-            analytics.track(.appOpened(launch: launch))
+            analytics.track(.appOpened(launch: launch, language: quizViewModel?.settings.language))
         case .background:
             // A background phase before the first activation (launch order
             // varies) must not turn the cold open into a foreground one.
@@ -411,7 +451,14 @@ final class AppState: ObservableObject {
             settingsStore: roomSettingsStore,
             analytics: analytics,
             packsEnabled: { [appConfig] in appConfig.sharedQuizEnabled },
-            pendingLeaves: pendingRoomLeaves
+            extraCategories: { [quiz] in quiz.extraCatalog },
+            kidsCatalog: { [quiz] in
+                Dictionary(uniqueKeysWithValues: quiz.familyBands.map { ($0, quiz.familyTopics(for: $0)) })
+            },
+            homeKids: { quiz.kidsContentFromHome },
+            pendingLeaves: pendingRoomLeaves,
+            silence: silenceDetectionService,
+            usesVoiceOnlyLimit: { [quiz] in quiz.usesVoiceOnlyLimit }
         )
     }
 
@@ -446,6 +493,7 @@ final class AppState: ObservableObject {
             isLocallyEntitled: { storeManager.isPurchased },
             analytics: analytics,
             answerRecordingUploader: answerRecordingUploader,
+            readoutRecordingUploader: readoutRecordingUploader,
             voiceExperimentConfig: { [appConfig] in appConfig.voiceExperiment },
             sharedQuizEnabled: { [appConfig] in appConfig.sharedQuizEnabled }
         )
@@ -577,17 +625,17 @@ final class AppState: ObservableObject {
                 viewModel.settings.autoAdvanceDelay = 8
             }
             // `--ui-test-confirmation` (#171 Track D): land directly on the
-            // answer confirmation sheet with a pinned countdown, so the pause
+            // answer confirmation sheet with a pinned window, so the pause
             // pill / PAUSED badge can be driven without recording anything. The
             // countdown is a static value (no timer runs) — tapping Pause zeroes
-            // it, tapping Continue arms the REAL 5 s window.
+            // it, tapping Continue arms the REAL window.
             if CommandLine.arguments.contains("--ui-test-confirmation") {
                 viewModel.currentQuestion = Question.preview
                 viewModel.currentSession = QuizSession.preview(score: 2.0, answered: 2, correct: 2)
                 viewModel.quizState = .processing
                 viewModel.transcribedAnswer = "Bratislava"
                 viewModel.settings.autoConfirmEnabled = true
-                viewModel.autoConfirmCountdown = 5
+                viewModel.autoConfirmCountdown = Config.autoConfirmDelaySecs
                 viewModel.showAnswerConfirmation = true
             }
             // `--ui-test-result-nil-evaluation` (#127 req. 6/7): a genuinely nil

@@ -81,24 +81,6 @@ enum QuestionListenPhase: Equatable {
         }
     }
 
-    /// TF build 90 (founder): the strip between the question card and the
-    /// buttons appears only when it tells the player something they need: the
-    /// think countdown, the open mic, or an answer in flight. Reading the
-    /// question is audible, and the idle command bar advertised commands that
-    /// are heard unreliably, so both are gone (the commands keep working).
-    /// The one exception is the commands permission control (`hasCommandsAccessory`):
-    /// "Turn on" lives nowhere else after onboarding, and "Settings" is how a
-    /// refused microphone is fixed, so it stays, as the plain bar without a
-    /// countdown that carries only that control.
-    static func strip(_ phase: QuestionListenPhase?, hasCommandsAccessory: Bool) -> QuestionListenPhase? {
-        switch phase {
-        case let .thinking(_, total) where total > 0: phase
-        case .listening, .evaluating, .skipping: phase
-        case .readingQuestion, .thinking: hasCommandsAccessory ? .thinking(remaining: 0, total: 0) : nil
-        case nil: nil
-        }
-    }
-
     /// The commands this state actually routes, in the order the driver reads
     /// them. `.question` routes answer / repeat / next (`VoiceCommandLexicon`), but
     /// "answer" is deliberately withheld while the question is being read — saying

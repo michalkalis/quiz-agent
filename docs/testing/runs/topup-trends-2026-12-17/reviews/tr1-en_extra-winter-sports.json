@@ -1,0 +1,211 @@
+{
+ "keep": [
+  "e19d1d2f-0b75-441b-81c5-b4c27b02c837",
+  "1a5ac866-b975-4e76-8fbb-dc724928faa7",
+  "ddbd436d-d029-496b-a2ad-1029a3f12d74",
+  "62631889-7b56-42e3-9049-6f6b8e01b05c",
+  "d757afbf-861f-417b-9756-3dd73fcc7ce5",
+  "9e2aeeae-1bdc-4102-ba86-5720df399ba0",
+  "b2649623-b9b2-4db5-ac8f-6aeb2d10a205",
+  "46f90157-7d6b-4cf8-bbd4-fcf010d9f9ae",
+  "ae87b0ca-8f98-4c4e-a793-032224fa9ec3",
+  "2810c092-bbc5-431d-afdf-1386b864a407",
+  "f6bbd0a1-10df-4d58-bd8e-1f66d9b71a90",
+  "3efa71cf-0396-4caf-80e6-412f342c5f61",
+  "8ddb7d3c-0772-4020-89ad-daca89e8deab",
+  "59ba4ca3-f345-42f6-a195-3e441a94c89e",
+  "73478ff8-e051-4f7a-a845-455802f781ea",
+  "e08edf63-3e5e-4882-9b87-4f4eb7ff89e8",
+  "3fb7e929-b61a-449d-b207-a6056d5afa7e",
+  "481108ae-bb98-4104-84a8-c67f6ea3cfd0",
+  "3be97c38-9ef5-474e-ba02-492d553195ae",
+  "7af7c4c8-f3a4-490d-b3df-41d7fa18510a",
+  "f0623c05-e93e-4b2e-8e33-a6626394fa0d",
+  "72084399-c550-455d-b4f8-732a382cee9e",
+  "e7fda03a-2460-43c7-8108-be245637a33f",
+  "ba2f1115-64e7-401a-982e-670735649b01",
+  "51bbca36-569e-4c4e-9932-6a08e2e744a2",
+  "a7aeabac-4888-45c0-9e10-660c3d5d0b46",
+  "b93bb2eb-a338-4115-8503-1216dd159f98",
+  "9ba77da8-eb1e-4faf-8a62-21d5813e7fbe",
+  "9e8282e1-53fb-4631-8b83-87b437de148d",
+  "903e8564-5df3-425c-b154-79131c91dccb",
+  "9c26aa5d-09fa-4490-95f1-65a94079f954",
+  "4c1be619-84b3-4bb6-b760-ed10ab468f9b",
+  "447bbf5c-5439-4e30-b92b-f5367f46aac6",
+  "380578eb-0dce-4e33-a826-f1b3068a092d",
+  "68531a6f-d9ce-4149-a1ff-2dff86915666",
+  "af8b0c60-9e68-4532-a722-72fc135585fe",
+  "d7944384-014b-4b0a-b804-b69462b208fe",
+  "85abb634-ad64-434c-bae5-11e4ad5fcfaa",
+  "a28fe0cf-42af-4abd-84e0-85a97e0a33e6",
+  "53ffbcd2-439b-481d-8425-efaa0505eb8c",
+  "25e5a873-c30f-4b0a-8bc1-f593cd8511c9",
+  "5589b820-b478-4a65-af4a-ddee80d7e391",
+  "be827269-86f2-4e9a-a78a-636b3cadba19",
+  "827b83fd-d046-4868-be97-fa2b8527dd7a",
+  "1bd77259-0206-49e7-b7f4-e2400b76fcbb",
+  "8fadd9be-117a-43b0-9e75-927adab635a3",
+  "b112847e-c0af-40a3-8fe9-e2e779dd143c",
+  "2c5abd67-9462-436e-9260-a59d4b3a10c8",
+  "57dd9767-df18-4360-b2d2-3bdcb6a07871",
+  "970dc0c2-b62b-4a33-aa7c-478d7d8146ee",
+  "f51e4737-d416-4306-9d2b-404a4b3900a1",
+  "6d3147a9-4296-4d14-ad07-ad875f953369",
+  "bd3f9759-9ad0-41bb-805f-529636c533bf",
+  "67c36a26-db09-485f-afdb-753a8ea5962c",
+  "fc237a65-3caf-48a9-8658-012d890d4dc6",
+  "e6b5a852-d462-4771-9b18-8f796b68c455",
+  "36e6f314-dc7a-4b97-87eb-cef5c9abdd9f",
+  "6676233a-8457-4658-b6d7-edf14715c8bd",
+  "6826fe15-ae91-451d-961e-bb6f6593128a",
+  "0ebd1546-4d3d-4541-b48c-23dfff8d4879",
+  "6ab83df9-c81e-42ca-a90b-b8fd619ff260",
+  "8fd2eb4b-ed81-4dda-a8da-9501c3dbe243",
+  "7070adae-20b6-4f7a-b125-966dcdfcecf2",
+  "cd67d533-efc7-41e9-af2c-dd1770d4a763",
+  "1f4cb23f-894d-4a1e-ae00-8a80d955a3b4",
+  "28247eae-7cda-4160-8a98-a9a3b1d1a38c",
+  "09e2e864-bfad-47ef-9b08-4798f9d5640a",
+  "535e432d-b8c8-44d3-87a9-24b34985b699",
+  "cadd9452-2ed8-4cbb-846e-32b9dc429d63",
+  "88a9231b-4597-4759-835f-2642dc0bb6db",
+  "6ecffdad-31c9-4a6e-a7c5-f0c17e6ceb35",
+  "f4b795ad-7557-48f8-b4c8-b8d793ad710a",
+  "1278075a-07c7-4e59-afec-22bac5c49d9f"
+ ],
+ "drop": [
+  {
+   "id": "ebe7c4a1-fe6c-4ce9-b200-441c6fa71deb",
+   "why": "dup_set",
+   "note": "same Bolero kneeling fact as 62631889",
+   "pass": 1
+  },
+  {
+   "id": "cf7ae6dc-86ce-423e-b089-560e519b570e",
+   "why": "violence",
+   "note": "about avalanche deaths",
+   "pass": 1
+  },
+  {
+   "id": "b3946b5f-c4cc-48fe-ab4a-16ac094b6687",
+   "why": "violence",
+   "note": "mass brawl",
+   "pass": 1
+  },
+  {
+   "id": "b3d27f06-a466-4cfe-a3b0-bfdbf460bd22",
+   "why": "dup_live",
+   "note": "live: flame lit by sunlight and a mirror",
+   "pass": 1
+  },
+  {
+   "id": "b9749947-b194-4bb3-82fd-df345f97d428",
+   "why": "dup_live",
+   "note": "live: gold medal mostly silver",
+   "pass": 1
+  },
+  {
+   "id": "d13ced0e-c439-4568-9a28-f15d97ae554d",
+   "why": "may_change",
+   "note": "own source: the 2027 Winter Classic is on New Year's Eve",
+   "pass": 1
+  },
+  {
+   "id": "7d7e1218-e0a4-438c-bbf1-75c8b735e42b",
+   "why": "dup_live",
+   "note": "live: pucks frozen so they bounce less",
+   "pass": 1
+  },
+  {
+   "id": "9b4b3844-0ec4-4827-85be-3240360784eb",
+   "why": "dup_set",
+   "note": "same as f04741be; live already says California",
+   "pass": 1
+  },
+  {
+   "id": "f04741be-4b64-4b98-be29-b41538433a6b",
+   "why": "dup_live",
+   "note": "live Zamboni question says it was invented in California",
+   "pass": 1
+  },
+  {
+   "id": "8b99d019-ff52-415e-b838-c3921f243d5e",
+   "why": "dup_set",
+   "note": "explanation repeats the Eddie rule from d757afbf; easy question",
+   "pass": 1
+  },
+  {
+   "id": "9de0932d-60ca-4579-8c54-7597586b7baa",
+   "why": "dup_live",
+   "note": "live: V-style gives more lift",
+   "pass": 1
+  },
+  {
+   "id": "7828ab05-6fb4-4786-8faa-163669e4c9d3",
+   "why": "dup_live",
+   "note": "live: 150-metre penalty loop",
+   "pass": 1
+  },
+  {
+   "id": "f7cf7e8b-39fa-4a37-8c79-1c9088449e73",
+   "why": "dup_live",
+   "note": "live: the Axel takes off forwards",
+   "pass": 1
+  },
+  {
+   "id": "4c3e1f57-be9f-4213-bf33-98e6f3ee578f",
+   "why": "dup_live",
+   "note": "live: the Axel takes off forwards",
+   "pass": 1
+  },
+  {
+   "id": "7cad4ba7-ba74-488c-ac8b-90f1fb6a5be8",
+   "why": "dup_live",
+   "note": "live: clap skate with a hinge under the toe",
+   "pass": 1
+  },
+  {
+   "id": "d5b2f18f-870a-4227-8aab-78c9ab6795a7",
+   "why": "dup_live",
+   "note": "live: curling granite from an island off Scotland",
+   "pass": 1
+  },
+  {
+   "id": "b2217313-2ceb-40e6-bc89-5e9ce858feac",
+   "why": "verify_drop",
+   "note": "The answer is wrong. In the NHL and under IIHF rules a shorthanded team is not exempt from icing. Play stops and a face-off is held in its own zone, as the row's own source excerpt says. The explanation also contradicts that source.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "ddbd436d-d029-496b-a2ad-1029a3f12d74",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Shaun_White",
+   "why": "Fact is true (Wikipedia lists 2007 X Games XIII skateboard vert gold). The Columbian source only says 'first vert title since 2007', so use Wikipedia."
+  },
+  {
+   "id": "ddbd436d-d029-496b-a2ad-1029a3f12d74",
+   "field": "source_excerpt",
+   "new": "Gold medal, Vert, 2007 Los Angeles X Games XIII (skateboarding)",
+   "why": "Fact is true (Wikipedia lists 2007 X Games XIII skateboard vert gold). The Columbian source only says 'first vert title since 2007', so use Wikipedia."
+  },
+  {
+   "id": "6d3147a9-4296-4d14-ad07-ad875f953369",
+   "field": "alternative_answers",
+   "new": [
+    "Short track",
+    "Short-track skating",
+    "Short track speed skating 1000 m"
+   ],
+   "why": "Bradbury won the 1000 m short track in 2002. The alternative 'Speed skating' is too broad, since long track is a different discipline. Remove it."
+  },
+  {
+   "id": "88a9231b-4597-4759-835f-2642dc0bb6db",
+   "field": "explanation",
+   "new": "Olympic luge sliders average roughly 120 to 145 km/h, and the fastest recorded speeds are around 150 km/h. A luge sled has no brakes.",
+   "why": "The 140 km/h answer is supported by the source (120-145 km/h). The explanation's claim that luge is usually faster than bobsleigh is not supported by the source and is doubtful, so it is removed."
+  }
+ ]
+}

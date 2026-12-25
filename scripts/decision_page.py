@@ -8,8 +8,9 @@
 Usage:
     uv run scripts/decision_page.py spec.json [--session NAME] [--out FILE] [--no-open]
 
-The founder reads the page, clicks options, presses "Skopírovať odpovede" and
-pastes the block back into the session. The agent writes ONLY the spec; layout,
+The founder reads the page, clicks options, comments on any block or selected
+text (scripts/page_comments.py), presses "Skopírovať odpovede" and pastes the
+block back into the session. The agent writes ONLY the spec; layout,
 styling and the copy-back logic come from this template (see /decide).
 
 Spec (every text field accepts markdown; only `title` and `questions` are required):
@@ -35,7 +36,7 @@ Spec (every text field accepts markdown; only `title` and `questions` are requir
           "title": "Karta na domovskej obrazovke",
           "desc": "one line of consequence",
           "image": "path/to/screenshot.png",         # embedded into the page
-          "video": "path/to/clip.mp4",               # played from disk, not embedded
+          "video": "path/to/clip.mp4",               # copied next to the page (<page>-media/), not embedded
           "html": "<div>inline mockup</div>",        # rendered in an isolated frame
           "height": 420,                             # frame height for `html`
           "recommended": true
@@ -43,7 +44,8 @@ Spec (every text field accepts markdown; only `title` and `questions` are requir
       }]
     }
 
-Session name: --session, else ~/.claude/sessions/$CLAUDE_PID.json (never guessed).
+Session label: --session, else the short label from ~/.claude/sessions/$CLAUDE_PID.json,
+the same one the status line shows (e.g. 8a; never the wordy title, never guessed).
 Default output: <main checkout>/docs/artifacts/decisions/<session>-<slug>.html
 """
 
@@ -54,12 +56,15 @@ import json
 import mimetypes
 import os
 import re
+import shutil
 import subprocess
 import sys
 import unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 import markdown
+from page_comments import COMMENTS_CSS, COMMENTS_JS
 
 CSS = """
 :root{color-scheme:dark;--bg:#12141a;--panel:#1a1d26;--border:#2a2e3b;--fg:#d6dae3;
@@ -154,17 +159,29 @@ function answers() {
     if (note) lines.push('   poznámka: ' + note);
   });
   if (st.overall) lines.push('Celkovo: ' + st.overall);
+  const cm = PageComments.lines();
+  if (cm.length) lines.push('Komentáre:', ...cm);
   return lines.join('\\n');
 }
 function refresh() {
   const st = state();
   localStorage.setItem(KEY, JSON.stringify(st));
   const n = S.questions.filter(q => st['q:' + q.id] || st['n:' + q.id]).length;
-  document.getElementById('progress').textContent = 'Zodpovedané ' + n + ' z ' + S.questions.length;
+  const cm = PageComments.lines().length;
+  document.getElementById('progress').textContent = 'Zodpovedané ' + n + ' z ' + S.questions.length +
+    (cm ? ' · komentáre: ' + cm : '');
   document.getElementById('out').value = answers();
 }
 form.addEventListener('input', refresh);
-refresh();
+PageComments.init({
+  key: KEY + ':cm',
+  blocks: '.box li, section.sec > h2, section.sec summary, section.sec .body p, section.sec .body li, ' +
+    'section.sec .body pre, section.sec tbody tr, .q .ctx p, .opt',
+  inside: '.box li, .opt',
+  pinned: {label: 'Súhrn', placeholder: 'Tvoje vyjadrenie k súhrnu (voliteľné)',
+    place: box => document.querySelector('.summary').after(box)},
+  onChange: refresh,
+});
 document.getElementById('copy').addEventListener('click', async e => {
   const out = document.getElementById('out');
   out.style.display = 'block';
@@ -186,7 +203,7 @@ zoom.addEventListener('click', () => { zoom.style.display = 'none'; });
 PAGE = """<!doctype html>
 <html lang="sk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{session} · {title}</title><style>{css}</style>{head}</head>
+<title>{session} · {title}</title><style>{css}{comments_css}</style>{head}</head>
 <body><main>
 <span class="session">Session: {session}</span>
 <h1>{title}</h1>
@@ -204,6 +221,7 @@ PAGE = """<!doctype html>
 <button id="copy" type="button">Skopírovať odpovede</button></div></div>
 <div id="zoom"><img alt=""></div>
 <script type="application/json" id="spec">{data}</script>
+<script>{comments_js}</script>
 <script>{js}</script>
 </body></html>
 """
@@ -221,12 +239,17 @@ def slugify(text: str) -> str:
 def session_name(explicit: str | None) -> str:
     if explicit:
         return explicit
+    # The short label the status line shows ("8a"), never the wordy auto title:
+    # a derived name without the "quiz-agent-" prefix, else the session id's
+    # first two characters (same rule as ~/.claude/scripts/session-label.sh).
     pid = os.environ.get("CLAUDE_PID")
     path = Path.home() / ".claude" / "sessions" / f"{pid}.json"
     if pid and path.exists():
-        name = json.loads(path.read_text()).get("name")
-        if name:
-            return name
+        data = json.loads(path.read_text())
+        if data.get("nameSource") == "derived" and data.get("name"):
+            return data["name"].removeprefix("quiz-agent-")
+        if data.get("sessionId"):
+            return data["sessionId"][:2]
     sys.exit("Session name not found: pass --session NAME (never guess it).")
 
 
@@ -241,7 +264,7 @@ def default_out_dir() -> Path:
     return Path(common).parent / "docs" / "artifacts" / "decisions"
 
 
-def media(opt: dict, base: Path) -> str:
+def media(opt: dict, base: Path, media_dir: Path) -> str:
     if opt.get("image"):
         path = (base / opt["image"]).resolve()
         if not path.exists():
@@ -253,7 +276,16 @@ def media(opt: dict, base: Path) -> str:
         path = (base / opt["video"]).resolve()
         if not path.exists():
             sys.exit(f"Video not found: {path}")
-        return f'<div class="media"><video controls muted preload="metadata" src="{path.as_uri()}"></video></div>'
+        # Safari lets a file:// page read only its own folder: a video elsewhere fails to load
+        # (MEDIA_ERR_SRC_NOT_SUPPORTED) while Chrome plays it, so the clip goes next to the page.
+        media_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, media_dir / path.name)
+        src = quote(f"{media_dir.name}/{path.name}")
+        mime = mimetypes.guess_type(path.name)[0] or "video/mp4"
+        return (
+            f'<div class="media"><video controls muted playsinline preload="metadata">'
+            f'<source src="{src}" type="{mime}"></video></div>'
+        )
     if opt.get("html"):
         doc = html.escape(opt["html"], quote=True)
         return (
@@ -263,17 +295,17 @@ def media(opt: dict, base: Path) -> str:
     return ""
 
 
-def question(index: int, q: dict, base: Path) -> str:
+def question(index: int, q: dict, base: Path, media_dir: Path) -> str:
     kind = "checkbox" if q.get("multi") else "radio"
     opts = []
     for i, opt in enumerate(q["options"]):
         letter = chr(65 + i)
         rec = '<span class="rec">odporúčam</span>' if opt.get("recommended") else ""
         opts.append(
-            f'<label class="opt"><input type="{kind}" name="q:{html.escape(q["id"])}" value="{letter}">'
+            f'<label class="opt" data-cm-label="{index}{letter}: {html.escape(opt["title"])}"><input type="{kind}" name="q:{html.escape(q["id"])}" value="{letter}">'
             f'<span class="head"><span class="letter">{letter}</span>'
             f'<span class="t">{html.escape(opt["title"])}</span>{rec}</span>'
-            f'<div class="d">{md(opt.get("desc", ""))}</div>{media(opt, base)}</label>'
+            f'<div class="d">{md(opt.get("desc", ""))}</div>{media(opt, base, media_dir)}</label>'
         )
     hint = (
         '<div class="hint">Môžeš vybrať viac možností.</div>' if q.get("multi") else ""
@@ -321,6 +353,7 @@ def main() -> None:
     slug = slugify(spec["title"])
     out = args.out or default_out_dir() / f"{session}-{slug}.html"
     base = args.spec.resolve().parent
+    media_dir = out.parent / f"{out.stem}-media"
     data = {
         "session": session,
         "slug": slug,
@@ -338,6 +371,8 @@ def main() -> None:
         session=html.escape(session),
         title=html.escape(spec["title"]),
         css=CSS,
+        comments_css=COMMENTS_CSS,
+        comments_js=COMMENTS_JS,
         head=spec.get("head", ""),
         sections="\n".join(section(sec) for sec in spec.get("sections", [])),
         summary=md(spec.get("summary", "")),
@@ -345,7 +380,7 @@ def main() -> None:
         + box("Ako to funguje", spec.get("how", []))
         + box("Na čo si dať pozor", spec.get("risks", [])),
         questions="\n".join(
-            question(i, q, base) for i, q in enumerate(spec["questions"], 1)
+            question(i, q, base, media_dir) for i, q in enumerate(spec["questions"], 1)
         ),
         data=json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
         js=JS,

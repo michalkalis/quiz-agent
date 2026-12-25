@@ -7,12 +7,8 @@
 Підказки команд
 Показувати голосові команди, які можна сказати
 
-Розпізнавання мовлення
-Ready
-Розпізнавання мовлення
-Ready
 Автопідтвердження відповідей
-Відповідь надсилається автоматично через 5 секунди, якщо ти її не зміниш
+Відповідь надсилається автоматично через 3 секунди, якщо ти її не зміниш
 
 Мікрофон
 Automatic
@@ -31,14 +27,11 @@ English
 English
 Питання, голос і весь застосунок
 вікторина
-0s
+5s
 10s
-15s
+20s
 30s
-45s
-60s
-90s
-120s
+No limit
 Час на роздуми
 10s
 Час на роздуми
@@ -52,14 +45,14 @@ English
 8 questions
 Кількість питань у вікторині
 8 questions
-5s
+Right after the verdict
 8s
-10s
 15s
+Wait for "next"
 Автоперехід
-8s
+Right after the verdict
 Автоперехід
-8s
+Right after the verdict
 Пауза на результаті перед наступним питанням
 After each question
 At the end of the quiz
@@ -99,10 +92,6 @@ Loading…
 про застосунок
 Версія
 Версія
-Покажи вступ знову
-
-Покажи вступ знову
-
 Скинь історію питань
 0
 Скинь історію питань
@@ -116,7 +105,7 @@ Loading…
 
 Умови використання
 
-Питання й оцінку відповідей створює штучний інтелект, тож можливі неточності.
+Питання створює, а відповіді оцінює штучний інтелект. Питання ми перевіряємо за джерелами, але зрідка помилка все ж може трапитися.
 Твої голосові відповіді й теми, які ти пишеш для наборів, обробляють сервіси ШІ від OpenAI, Anthropic, ElevenLabs, Amazon і OpenRouter.
 відгук
 Надішли відгук
@@ -126,7 +115,6 @@ Loading…
 # identifiers
 settings.voiceCommands
 settings.voiceHints
-settings-voice-commands-status
 settings.autoConfirm
 settings-microphone-row
 settings-call-mode-toggle
@@ -135,24 +123,21 @@ settings.language.en
 settings.language.sk
 settings.language.cs
 settings-thinking-time-menu
-settings.thinkingTime.0
+settings.thinkingTime.5
 settings.thinkingTime.10
-settings.thinkingTime.15
+settings.thinkingTime.20
 settings.thinkingTime.30
-settings.thinkingTime.45
-settings.thinkingTime.60
-settings.thinkingTime.90
-settings.thinkingTime.120
+settings.thinkingTime.noLimit
 settings-question-count-menu
 settings.questionCount.5
 settings.questionCount.8
 settings.questionCount.10
 settings.questionCount.15
 settings-auto-advance-menu
-settings.autoAdvance.5
+settings.autoAdvance.0
 settings.autoAdvance.8
-settings.autoAdvance.10
 settings.autoAdvance.15
+settings.autoAdvance.waitForNext
 settings-answer-reveal-menu
 settings.answerReveal.per_question
 settings.answerReveal.end_of_set
@@ -166,10 +151,10 @@ packs.adminKeyField
 packs.saveAdminKey
 packs.createPack
 packs.myPacks
-settings.replayOnboarding
 settings.resetHistory
 settings.privacyPolicy
 settings.termsOfUse
 settings.aiDisclosure
 settings.aiServices
 settings.sendFeedback
+settings-voice-commands-status

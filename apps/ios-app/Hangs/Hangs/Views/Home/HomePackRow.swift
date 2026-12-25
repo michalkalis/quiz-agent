@@ -80,7 +80,7 @@ struct HomePackRow: View {
                 Text(verbatim: order.displayTitle)
                     .font(.hangsLabel)
                     .foregroundStyle(Theme.Hangs.Colors.ink)
-                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
                     .truncationMode(.tail)
                 detailLine
             }
@@ -101,6 +101,7 @@ struct HomePackRow: View {
             if order.topic != nil {
                 Text(verbatim: "· " + (Language.forCode(order.language)?.nativeName ?? order.language.uppercased()))
                     .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                     .accessibilityIdentifier("home.myPacks.language")
             }
         }

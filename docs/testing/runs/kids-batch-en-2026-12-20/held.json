@@ -1,0 +1,643 @@
+[
+ {
+  "id": "232fab57-bb29-5f92-ba13-172325d9755f",
+  "pilot_id": "dino-11",
+  "category": "family-dinosaurs",
+  "question": "What did some big plant-eating dinosaurs swallow to help mash their food?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:02:34.061568+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.88,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.88 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": 1391664212,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:02:22.364494+00:00",
+    "content_hash": "b963e98c3ba11fb69e401dbc573dbea5f1ed67d90f128466f2846c26e39d7a46"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "preferred",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "cbd6677c-2c3c-5a42-b1d8-f9af0a2be6de",
+  "pilot_id": "dino-17",
+  "category": "family-dinosaurs",
+  "question": "What did Spinosaurus have on its back, like a boat?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:03:21.009486+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.88,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.88 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": 10899300,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:03:13.901007+00:00",
+    "content_hash": "80e46dc11756cc2bf20c8080025516a04ca8ec6894781a1d79bab8187a9771bf"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "preferred",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "ba782498-edab-5160-984a-0d0251c371dd",
+  "pilot_id": "dino-19",
+  "category": "family-dinosaurs",
+  "question": "What colour were the shiny feathers of Microraptor?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:03:37.552210+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.88,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.88 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": 1388301992,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:03:27.851577+00:00",
+    "content_hash": "5496c7e4015866275818caf71a3a70cdff006a9d3850a4561a8d1665dc479559"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "preferred",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "3103b67b-4d0e-5af9-b38f-b9dbe981f057",
+  "pilot_id": "dino-24",
+  "category": "family-dinosaurs",
+  "question": "Did Maiasaura parents feed their babies in the nest?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:04:14.197321+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.88,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.88 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": 1390046099,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:04:06.327140+00:00",
+    "content_hash": "9fc5b4fb9beb86d78ac64bd7e4827de434b82fe2719d6de791bbf94bff7de8dd"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "preferred",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "57a5a0ba-dd4b-51aa-bb62-17d98ca02a27",
+  "pilot_id": "lego-25",
+  "category": "family-lego",
+  "question": "The LEGO Movie looks like real bricks moved by hand. How was it really made?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:15:50.071076+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.88,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.88 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": 1392454243,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:15:38.770800+00:00",
+    "content_hash": "da578bcc4e17bc1f707a9be37ee74bbda502fefeaf3f0e0aaccbb63f48e11f2f"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "preferred",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "8d9df3ff-2f05-5b29-9421-d8adab552816",
+  "pilot_id": "mc-04",
+  "category": "family-minecraft",
+  "question": "What does a sheared sheep eat to grow its wool back?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:17:54.051547+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.85,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.85 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": null,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:17:43.477363+00:00",
+    "content_hash": "78a16b701eaafb5ab2cba0894cd97916553a408faeef7c7c88bc5e5e6c8211e7"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "unknown",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "b05dcd58-09b0-59f9-940b-e972a364af5c",
+  "pilot_id": "mc-09",
+  "category": "family-minecraft",
+  "question": "What can pop out when you throw an egg?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:18:37.954991+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.72,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.72 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": null,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:18:24.412538+00:00",
+    "content_hash": "4e382df0f1c4be3c0c3a73227aac73ebcc181d1a54fee02cf97c0c6a3145195d"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "unknown",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "c3eb939e-cffe-52ba-830e-3af0d2b7aa23",
+  "pilot_id": "mc-10",
+  "category": "family-minecraft",
+  "question": "What does an axolotl sometimes do when it gets hurt underwater?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:18:50.648948+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.82,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.82 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": null,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:18:38.211138+00:00",
+    "content_hash": "2c1ab0f7d520056e9a7d0eae4849afa7bd1787552f0750ebe2837b2f94e80f14"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "unknown",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "ea36807a-ad38-551a-a65c-76dc7b57a7fb",
+  "pilot_id": "mc-13",
+  "category": "family-minecraft",
+  "question": "Where does a turtle always try to go back to lay its eggs?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_fail"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:19:21.229523+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "fail",
+    "findings": [
+     "false premise in the question contradicted: Turtles (as read without game context, i.e. turtles in general) always try to return to a specific place to lay eggs",
+     "explanation claim contradicted: A turtle always goes back to that exact spot to lay its eggs (stated as general fact; true only in Minecraft, overstated for real turtles)"
+    ],
+    "confidence": 0.3,
+    "cost_cents": 0.0,
+    "hold_reasons": [],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": null,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:19:06.252225+00:00",
+    "content_hash": "ee0e9add7ac86480c6874472611dcfac7b38b1665ba76b14d671af09b05a7728"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "unknown",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "91036847-3663-5c75-be9c-0d0faf31833e",
+  "pilot_id": "mc-14",
+  "category": "family-minecraft",
+  "question": "Which sea animal swims off to a shipwreck if you feed it raw fish?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:19:34.862846+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.7,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.70 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": null,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:19:21.439903+00:00",
+    "content_hash": "05ab79585a1ad5acdb40444e57bf4ce7f19c9d82593afdf26eeb146bd84b19f4"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "unknown",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "996a3da7-0b49-5caf-a4be-3eeb5d070e04",
+  "pilot_id": "mc-16",
+  "category": "family-minecraft",
+  "question": "Obsidian forms when water flows onto which hot liquid?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:19:54.044697+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.85,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.85 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": null,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:19:42.448172+00:00",
+    "content_hash": "6ad542d442b72e780383f1093aa6c958f43a770de7cf67490f9382664fe8049a"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "unknown",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "b732c7e8-5e0d-543a-abe5-e4c2f06e3835",
+  "pilot_id": "mc-23",
+  "category": "family-minecraft",
+  "question": "Which white item can make a plant grow instantly when you use it?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:20:50.222890+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.85,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.85 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": null,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:20:38.552383+00:00",
+    "content_hash": "70a2be3c6f211a97180454d4716a2a50e12d01211633d9e5eb6e256ab797bee0"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "unknown",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "62e8eb4e-c3d5-54da-8d98-290769997362",
+  "pilot_id": "mc-30",
+  "category": "family-minecraft",
+  "question": "What do parrots do when a jukebox plays music nearby?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:21:52.755094+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.85,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.85 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": null,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:21:42.226408+00:00",
+    "content_hash": "7e34b7f87c8835f681ba4d56987b821c7a147002d9ad3861f48aaca1dff0d907"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "unknown",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "7b032fd5-56d2-57b0-a47d-63b487b8ff4c",
+  "pilot_id": "mc-35",
+  "category": "family-minecraft",
+  "question": "What do you feed a wolf to tame it?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:22:44.657174+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.85,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.85 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": null,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:22:32.863636+00:00",
+    "content_hash": "2d81f55d62add915bdcda3ab964efb519f889e89c87fdc814815e496ebbc993a"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "unknown",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "1578c983-104e-53ef-870a-8c4ce26dc181",
+  "pilot_id": "hp-31",
+  "category": "family-harry-potter",
+  "question": "The Hufflepuff dormitories are hidden underneath which part of Hogwarts?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:27:30.376357+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.88,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.88 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": 1391141903,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:27:18.004357+00:00",
+    "content_hash": "ed4f5515631f7bb620e6c1ffa0a9b45605454b149a3590bb8f86736fd69c50dc"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "preferred",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ },
+ {
+  "id": "7ff4733c-2807-5786-abd8-f9f56ee22d75",
+  "pilot_id": "spy-32",
+  "category": "family-spies-and-codes",
+  "question": "If a plane's radio stops working completely, how can the control tower still send it messages?",
+  "status": "pending_review",
+  "gates": {
+   "reasons": [
+    "factcheck_hold"
+   ],
+   "verdict": "hold",
+   "version": "machine:gates-v2",
+   "checked_at": "2026-12-20T12:32:49.777451+00:00",
+   "fact_check": {
+    "model": "session:opus",
+    "verdict": "hold",
+    "findings": [],
+    "confidence": 0.88,
+    "cost_cents": 0.0,
+    "hold_reasons": [
+     "confidence 0.88 below bar 0.90"
+    ],
+    "excerpt_found": true,
+    "source_status": "ok",
+    "replacement_source_url": null
+   },
+   "source_fetch": {
+    "revid": 1372457592,
+    "reason": "",
+    "status": "ok",
+    "fetched_at": "2026-12-20T12:32:40.142927+00:00",
+    "content_hash": "217b5869fb1d1719db455f7c0910db21227f7d2e32565f05ad10ab38e4ad72cf"
+   },
+   "source_quality": {
+    "kind": "",
+    "verdict": "preferred",
+    "list_version": "2026-12-02.1"
+   }
+  }
+ }
+]

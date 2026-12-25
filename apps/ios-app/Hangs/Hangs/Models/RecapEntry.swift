@@ -18,7 +18,7 @@ struct RecapEntry: Identifiable, Equatable, Sendable {
     let id: Int
     let questionText: String
     let category: String
-    let result: Evaluation.EvaluationResult
+    private(set) var result: Evaluation.EvaluationResult
     /// What the driver answered, nil on a skip (nothing was said, #131 D).
     let userAnswerDisplay: String?
     /// The revealed answer: the short `headlineAnswer` gist when the evaluator
@@ -51,13 +51,46 @@ struct RecapEntry: Identifiable, Equatable, Sendable {
         correctAnswerDisplay = question.labelledAnswer(
             evaluation.headlineAnswer ?? evaluation.correctAnswer
         )
-        explanation = evaluation.explanation?.trimmingCharacters(in: .whitespacesAndNewlines)
-            .nilIfEmpty
+        // The question's own text is the fallback (the result card does the same), so a
+        // Timed game's end-of-round list still explains an answer the server did not echo.
+        explanation = (evaluation.explanation ?? question.explanation)?
+            .trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
         sourceUrl = question.sourceUrl
         difficulty = question.difficulty
     }
 }
 
+extension RecapEntry {
+    /// #251: a daily challenge question from the server, when this phone has no
+    /// answers of its own (reopened later, after a restart, or another phone).
+    /// The server keeps no answer text, so there is no "you said".
+    init(number: Int, review: DailyQuestionReview) {
+        id = number
+        questionText = review.question
+        category = ""
+        result = switch review.knew {
+        case true?: .correct
+        case false?: .incorrect
+        case nil: .skipped
+        }
+        userAnswerDisplay = nil
+        correctAnswerDisplay = review.answer
+        explanation = review.explanation?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
+        sourceUrl = review.sourceUrl
+        difficulty = ""
+    }
+}
+
 private extension String {
     var nilIfEmpty: String? { isEmpty ? nil : self }
+}
+
+extension RecapEntry {
+    /// #255 step 255.5: the player took the point; the summary shows the
+    /// question as an ordinary right one (no mark).
+    func acceptedByPlayer() -> RecapEntry {
+        var entry = self
+        entry.result = .correct
+        return entry
+    }
 }

@@ -15,7 +15,7 @@ Tokens:
   ``mcq_unmatched`` instead of being graded "incorrect". A submit the set has
   already ended for is refused with ``session_finished`` (#189).
 - ``option-labels`` — question audio reads the MCQ options with the served
-  ``option_labels`` ("1".."4", or "A".."D" when the options are numbers)
+  ``option_labels`` ("1".."4"; the voice reads ordinal words when the options are numbers)
   instead of the raw keys, matching what the client now displays.
 - ``voice-allowance`` — a voice answer past the free monthly voice allowance
   is refused with 429 ``voice_limit_reached`` (the client offers typing and

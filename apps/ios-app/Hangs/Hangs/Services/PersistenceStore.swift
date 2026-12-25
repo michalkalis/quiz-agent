@@ -44,6 +44,14 @@ protocol PersistenceStoreProtocol: Sendable {
     /// Load saved quiz settings (returns default if not found)
     func loadSettings() -> QuizSettings
 
+    /// #231: the phone's language while the quiz language still follows it —
+    /// from a fresh install until the player picks a language. Nil once they
+    /// have, and on an install from before this build (it may have picked one).
+    var unchosenPhoneLanguage: String? { get }
+
+    /// The player picked a quiz language: the phone's language never overrides it again.
+    func markLanguageChosen()
+
     // MARK: - Question History
 
     /// Library question IDs already served, oldest first. Packs keep their own
@@ -110,6 +118,28 @@ protocol PersistenceStoreProtocol: Sendable {
     var voiceLimitNoticeMonth: String? { get }
 
     func setVoiceLimitNoticeMonth(_ resetsAt: String)
+
+    /// #256: the `resets_at` of the month whose "Plus voice answers used up,
+    /// now the Voice pack" warning was shown (once a month).
+    var plusVoiceWarningMonth: String? { get }
+
+    func setPlusVoiceWarningMonth(_ resetsAt: String)
+
+    // MARK: - No-answer offer (#243.4)
+
+    /// How many times the player has heard the spoken no-answer offer, across
+    /// quizzes: the long line the first times, the short one after.
+    var noAnswerOfferHeardCount: Int { get }
+
+    func incrementNoAnswerOfferHeardCount()
+
+    // MARK: - Home tiles (#257.3)
+
+    /// Whether the player has touched a Home tile (Voice, Timed) yet; until
+    /// then the tiles draw attention to themselves.
+    var homeTilesTouched: Bool { get }
+
+    func markHomeTilesTouched()
 }
 
 /// Unified UserDefaults-based persistence storage.
@@ -132,8 +162,18 @@ final class PersistenceStore: PersistenceStoreProtocol {
     private let statsKey = "quiz_stats"
     private let signInPromptCountKey = "sign_in_prompt_shown_count"
     private let familySettingsKey = "family_settings"
+    /// true: the quiz language follows the phone; false: the player chose one;
+    /// absent: an install from before #231, never switched.
+    private let languageFollowsPhoneKey = "quiz_language_follows_phone_231"
     private let extraCategoriesKey = "extra_categories"
     private let voiceLimitNoticeKey = "voice_limit_notice_month"
+    private let plusVoiceWarningKey = "plus_voice_warning_month"
+    private let noAnswerOfferCountKey = "no_answer_offer_heard_count"
+    private let homeTilesTouchedKey = "home_tiles_touched_257"
+    /// Decided once, at the first load with no saved settings: does this
+    /// player start with voice on? Fresh install yes; an install that already
+    /// ran 1.4 (marker above present) keeps the voice-off it started with.
+    private let firstLaunchVoiceOnKey = "first_launch_voice_on_2026_12_20"
 
     /// How many library question ids the history keeps (#200, founder
     /// 2026-10-12). Only an exclusion list: older ids may come back, which is
@@ -217,7 +257,13 @@ final class PersistenceStore: PersistenceStoreProtocol {
         // Try to load saved settings
         guard let data = userDefaults.data(forKey: settingsKey) else {
             Logger.persistence.debug("📦 PersistenceStore: No saved settings found, using default")
-            return QuizSettings.firstLaunch(phoneLanguage: phoneLanguage)
+            if userDefaults.object(forKey: firstLaunchVoiceOnKey) == nil {
+                userDefaults.set(userDefaults.object(forKey: languageFollowsPhoneKey) == nil, forKey: firstLaunchVoiceOnKey)
+            }
+            if userDefaults.object(forKey: languageFollowsPhoneKey) == nil {
+                userDefaults.set(true, forKey: languageFollowsPhoneKey)
+            }
+            return QuizSettings.firstLaunch(phoneLanguage: phoneLanguage, voiceOn: userDefaults.bool(forKey: firstLaunchVoiceOnKey))
         }
 
         do {
@@ -232,6 +278,14 @@ final class PersistenceStore: PersistenceStoreProtocol {
             Logger.persistence.error("❌ PersistenceStore: Failed to decode settings: \(error, privacy: .public), using default")
             return QuizSettings.default
         }
+    }
+
+    var unchosenPhoneLanguage: String? {
+        userDefaults.bool(forKey: languageFollowsPhoneKey) ? phoneLanguage : nil
+    }
+
+    func markLanguageChosen() {
+        userDefaults.set(false, forKey: languageFollowsPhoneKey)
     }
 
     /// #216 (founder 2026-10-30): the default moved from Medium to Random. A
@@ -402,5 +456,30 @@ final class PersistenceStore: PersistenceStoreProtocol {
     func setVoiceLimitNoticeMonth(_ resetsAt: String) {
         userDefaults.set(resetsAt, forKey: voiceLimitNoticeKey)
     }
-}
 
+    var plusVoiceWarningMonth: String? {
+        userDefaults.string(forKey: plusVoiceWarningKey)
+    }
+
+    func setPlusVoiceWarningMonth(_ resetsAt: String) {
+        userDefaults.set(resetsAt, forKey: plusVoiceWarningKey)
+    }
+
+    // MARK: - No-answer offer (#243.4)
+
+    var noAnswerOfferHeardCount: Int {
+        userDefaults.integer(forKey: noAnswerOfferCountKey)
+    }
+
+    func incrementNoAnswerOfferHeardCount() {
+        userDefaults.set(noAnswerOfferHeardCount + 1, forKey: noAnswerOfferCountKey)
+    }
+
+    // MARK: - Home tiles (#257.3)
+
+    var homeTilesTouched: Bool { userDefaults.bool(forKey: homeTilesTouchedKey) }
+
+    func markHomeTilesTouched() {
+        userDefaults.set(true, forKey: homeTilesTouchedKey)
+    }
+}

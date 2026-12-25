@@ -14,9 +14,50 @@ struct HomePage {
         app.buttons["home.startQuiz"]
     }
 
-    /// "No sound" (founder 2026-11-22): the silent mode switch under Quick quiz.
-    var silentModeSwitch: XCUIElement {
-        app.switches["home.silentMode"].firstMatch
+    /// #257.3: a Home tile ("voice", "timed"). A switch with a picture; its
+    /// value reads "On" or "Off" (the UI tests pin English).
+    func tile(_ name: String) -> XCUIElement {
+        app.descendants(matching: .any)["home.tile.\(name)"]
+    }
+
+    func tileIsOn(_ name: String) -> Bool {
+        (tile(name).value as? String) == "On"
+    }
+
+    /// Taps a tile only when it is not already in the wanted state, then checks it.
+    func setTile(_ name: String, on: Bool, scenario: String) {
+        XCTAssertTrue(tile(name).waitForExistence(timeout: 5), "\(scenario): home.tile.\(name) missing")
+        if tileIsOn(name) != on { tile(name).waitAndTap() }
+        XCTAssertEqual(tileIsOn(name), on, "\(scenario): the \(name) tile did not turn \(on ? "on" : "off")")
+    }
+
+    /// #257.3: the quiet "With kids" switch above the category row.
+    var kidsSwitch: XCUIElement {
+        app.descendants(matching: .any)["home.kids"]
+    }
+
+    /// Flips the switch where the control itself sits (the trailing end of
+    /// the row): the row's centre is its label, and a tap there depends on
+    /// how the runtime hit-tests a Toggle row (red on CI, green locally).
+    /// `expecting` is what the flip must bring up (the age sheet's first band).
+    /// A tap that lands while Home is still settling on a slow runner is
+    /// lost without a trace (the switch just stays off), so the flip is
+    /// repeated once when the expected element does not show.
+    func flipKidsSwitch(expecting: XCUIElement? = nil) {
+        for attempt in 1 ... 2 {
+            if !kidsSwitch.isHittable { app.swipeUp() }
+            kidsSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+            guard let expecting, attempt == 1 else { return }
+            if expecting.waitForExistence(timeout: 5) { return }
+        }
+    }
+
+    /// Opens "All quiz settings" (question count, language, when to show answers).
+    func openAllSettings(scenario: String) {
+        let toggle = app.buttons["home.allSettings"]
+        if !toggle.isHittable { app.swipeUp() }
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10), "\(scenario): home.allSettings missing")
+        toggle.waitAndTap()
     }
 
     /// TestFlight build 90 (Home A1): the gear at the top opens Settings.
@@ -27,6 +68,14 @@ struct HomePage {
     /// While a start is in flight, Start turns into this Cancel control.
     var cancelStartButton: XCUIElement {
         app.buttons["home.cancelStart"]
+    }
+
+    /// Cancel can be used: it stands still inside the screen and is enabled.
+    /// Not an `isHittable` wait: on a slow runner that query itself fails the
+    /// test while the button's frame is settling ("activation point invalid").
+    func cancelStartIsUsable(timeout: TimeInterval = 3) -> Bool {
+        guard cancelStartButton.waitForSettledFrame(timeout: timeout), cancelStartButton.exists else { return false }
+        return cancelStartButton.isEnabled && app.windows.firstMatch.frame.contains(cancelStartButton.frame)
     }
 
     /// "Create your own pack" — opens the same order sheet as Settings.
@@ -59,21 +108,13 @@ struct HomePage {
         app.buttons["home.startFamily"]
     }
 
-    /// #236: the "With kids" half of the mode switch. A segment of a
-    /// segmented picker may not carry its tag's identifier, so the second
-    /// segment of `home.mode` stands in for it.
-    var familyModeSegment: XCUIElement {
-        let tagged = app.buttons["home.mode.family"]
-        return tagged.exists ? tagged : app.segmentedControls["home.mode"].buttons.element(boundBy: 1)
-    }
-
     /// #236: an age band in the first-flip sheet ("kids_4_6").
     func familyBand(_ band: String) -> XCUIElement {
         app.buttons["family.band.\(band)"]
     }
 
-    /// The "Create your own pack" row closes the packs card, below the deck
-    /// and the pills (Home order since 2026-10-13), so on a phone it starts
+    /// The "Create your own pack" row closes the packs card, below the setup
+    /// rows (Home order since #257.3), so on a phone it starts
     /// off screen: scroll Home until it is there.
     func revealCreatePack(maxSwipes: Int = 3) -> XCUIElement {
         let row = createPackButton
@@ -87,7 +128,7 @@ struct HomePage {
 
     /// Tap the Start Quiz button and return immediately (caller waits for destination).
     func tapStartQuiz() {
-        startQuizButton.tap()
+        startQuizButton.waitAndTap()
     }
 
     /// Assert the home screen is visible by checking the Start Quiz button exists.

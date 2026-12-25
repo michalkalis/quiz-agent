@@ -76,6 +76,14 @@ class LastEvaluation(BaseModel):
             "text) never touch this counter."
         ),
     )
+    self_accepted: bool = Field(
+        False,
+        description=(
+            "The player took the point for an answer the evaluator did not "
+            "accept (#255.5, accept-answer route). The stored verdict was then "
+            "turned into a correct one; this only records that it was by hand."
+        ),
+    )
     crowd: Optional[Dict[str, Any]] = Field(
         None,
         description=(
@@ -239,6 +247,16 @@ class QuizSession(BaseModel):
             "question in the session — not just the first"
         ),
     )
+    server_excluded_ids: List[str] = Field(
+        default_factory=list,
+        description=(
+            "#256: what the server remembers serving to this game's players. A "
+            "soft preference, applied while unseen questions remain; when it "
+            "would leave none the retriever falls back to the phone's list "
+            "alone (so the app's 'reset history' still works). Internal, never "
+            "sent to the client."
+        ),
+    )
     skipped_question_numbers: List[int] = Field(
         default_factory=list, description="Question numbers that were skipped"
     )
@@ -303,13 +321,10 @@ class QuizSession(BaseModel):
         ``is_quota_exempt``): the daily challenge (one attempt per player) and
         a pack played from a shared link (played once by that person, never
         handed on to a room). An owner's own finished pack and a shared corpus
-        round may be played together. #236: a round with kids (``age_band``)
-        stays solo in v1: it is one parent answering with the kids at one
-        phone, and a game together with a band is a later step."""
-        return (
-            bool(self.daily_challenge_date)
-            or bool(self.shared_quiz_id and self.pack_id)
-            or bool(self.age_band)
+        round may be played together. #257: so may a round with kids
+        (``age_band``), when family mode is on (checked in ``rooms.service``)."""
+        return bool(self.daily_challenge_date) or bool(
+            self.shared_quiz_id and self.pack_id
         )
 
     def is_multiplayer(self) -> bool:

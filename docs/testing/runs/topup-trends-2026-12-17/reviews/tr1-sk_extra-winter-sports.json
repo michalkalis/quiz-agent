@@ -1,0 +1,314 @@
+{
+ "keep": [
+  "279e6f9a-5ee9-4964-9285-98eb6b42ea69",
+  "88e31955-51e7-4895-9fe7-42c41e726ab4",
+  "effaf4c6-27ff-4440-82c3-f809fbabc950",
+  "fec20d00-44a1-4256-a3bd-ca4f0c41dd49",
+  "12ef5fc9-e196-4aa7-8ddb-2a0e05b55600",
+  "e8257c51-cd9c-4af7-b257-c8935f8a3330",
+  "76a40b88-e769-4cc9-88a2-11172a7f3db8",
+  "d59279d7-8ede-4411-87d7-a45681fc1198",
+  "430e6f0a-5eec-42dc-9dc7-460d5ab26ccd",
+  "121bc26b-32f9-45fb-bdb4-ffeba3297647",
+  "bda9c2bf-fe12-4e24-849a-611cdd9c8ebe",
+  "c7b24864-c170-4e29-9ca8-f2a75d4e32f1",
+  "b5ae727b-cd9f-456e-9930-79435ffb66cf",
+  "754a7528-dc90-4d25-ab9b-ff542c8cc1b5",
+  "88d7ae29-dd06-4209-ae41-1e760f3c13cd",
+  "7211e092-8b79-405d-a4ea-d1f4049d5ab3",
+  "c73c5770-a19a-4311-8c2c-bc72e5a89805",
+  "5dc37199-5406-41a6-bdd1-c328540378b3",
+  "7638126f-26a9-42f9-80a5-d3d5a5ac4a1f",
+  "9ba7e1fb-3261-4ad6-9176-7f04d4905b72",
+  "dfac8e69-7a65-470c-b323-0d02d68bb30e",
+  "17b010f0-b05d-4fb3-8a54-6ccba823f1e4",
+  "be27c0c9-5d4e-4d90-84cb-20d97ce1d731",
+  "e3d265e4-4a55-4873-8db8-46291f2afdd3",
+  "23f714a4-8fd4-4338-9e7c-fd64f1af52a9",
+  "2fbc882f-7b8b-4b0e-8dfd-d9863622d210",
+  "16ffb3f7-7674-49d9-ab9e-45d66142ac12",
+  "2acf77b6-8911-46d4-90f0-d68ad958c7ae",
+  "6fd8c04b-5a6f-413e-a4e7-66faed5a04ad",
+  "f4dd4acc-03f4-4e1c-a999-11809b868d94",
+  "0ab0c8eb-44ff-4911-a2aa-3eabebd63bdf",
+  "1b1fbd5f-6bf3-4a51-97af-c9c1190db759",
+  "81e573aa-1fa6-4d38-8cb7-bb9e9c7eccdb",
+  "942ab133-8288-4313-b8c3-a9e1f60b3b17",
+  "7af2eb22-d3c5-4cef-8445-a89b3d8a6149",
+  "d85a9a3e-d64f-438b-a1da-1aa7ed90d0ad",
+  "a721eab7-1c6e-4115-9fbf-706ee21d383e",
+  "6cb66213-7d7d-4f2f-8b1e-c14cd0c1b52d",
+  "bd6ed365-04b3-498c-bded-f6044a407243",
+  "a1a8a6b2-a3e6-4cee-9f8f-b3f9869c2ec4",
+  "d5333f6b-a41b-4f49-bbf2-d40dc7aed764",
+  "0311492a-2fbe-44a1-9fc2-8fc47a5bbed6",
+  "661ea093-cd20-40a1-9ebe-a0e081c3f6f8",
+  "1cae80e0-40ed-4220-83a7-01f56af5935e",
+  "242cc335-2477-48a5-97fd-2e7a53d61050",
+  "ab9711ef-0185-4716-b47d-68d71f84af66",
+  "995abd74-b614-4c3c-8668-0a285482b21f",
+  "32f3179b-56c2-4057-abdd-834b73f27953",
+  "c33dc5ae-8ef6-4ba6-b829-8b2f087ca53b",
+  "511fa2f9-1a02-47e2-9d2f-6743939215a0",
+  "a52e05a1-074d-4e63-8197-31d3f7bd043b",
+  "e64c3d47-7595-4c61-9037-d78330efb572",
+  "f4df1c93-3a57-45a1-bf7f-4232f0ef57e1",
+  "82ad66e7-3529-46e6-88eb-3bb566491b60",
+  "b0e58487-ca02-4a45-a21b-30b87e126f0a",
+  "ea5177b2-99a2-44f9-8ce0-ccb551de4b59",
+  "b41b1e81-354a-4add-aada-15a743a569a5",
+  "696579df-23c3-4fca-ac66-be48916f987b",
+  "c5b3ef33-fc8d-4ce6-8271-8fde03913b15",
+  "1950f346-5f50-4407-a3d0-af3034091ca2",
+  "7e1a32f6-5a2e-464f-9ced-98373cb8dcec",
+  "bad24afc-54cf-439d-9467-8846be8ef8e9",
+  "047e19a0-e945-46bf-8bf5-e7b152e8371a",
+  "36a85314-e996-4089-b8a7-a3404aba7f7d",
+  "d00d6eac-aebf-49ba-8af3-3140bd4c7249",
+  "0fe82d0e-ff01-4b01-a7c0-b7cfe8c2d8e6",
+  "7ecc8af3-4628-4443-9297-d44e94e68dc4",
+  "eaadef9d-8d33-4771-b0bb-1b13745d4ee8",
+  "94bcf7d3-c258-4b5f-8aff-64c3702be3cb",
+  "9c51dd08-1b51-4c0f-8ca0-50a7e01d56a8",
+  "1ed3c62c-e8a4-43ea-9507-f44dad6f3d14",
+  "e7f95d1b-df56-44de-9827-34aa41672978",
+  "df3d9c44-9dcd-4687-8fac-74c83a91915a",
+  "aeb4cf6a-9f01-4345-a976-c92f3daa8cad",
+  "fbd7da7e-f624-4e3f-94b5-756761bd89f6",
+  "fe2c8358-30d6-414b-b934-e41a9802b0da"
+ ],
+ "drop": [
+  {
+   "id": "a69fc535-9683-4458-b323-15c77cbeca8a",
+   "why": "dup_set",
+   "note": "same fact as 942ab133; explanation also wrong: Pittsburgh beat Detroit in 2009",
+   "pass": 1
+  },
+  {
+   "id": "6fbfbc84-5416-49e0-a066-6a74cc969c82",
+   "why": "dup_set",
+   "note": "same as 242cc335",
+   "pass": 1
+  },
+  {
+   "id": "0c4c7567-2314-4891-8142-e7025ee40496",
+   "why": "fact_doubt",
+   "note": "the order of the golds is reversed: the snowboard gold came a week after the super-G",
+   "pass": 1
+  },
+  {
+   "id": "68067015-17eb-4240-a3c9-4aacbd634880",
+   "why": "dup_live",
+   "note": "live avalanche question: the victim or their group",
+   "pass": 1
+  },
+  {
+   "id": "2bf383f6-4215-4c8c-8c1a-ada07a812d30",
+   "why": "dup_live",
+   "note": "live question about the Jamaican bob crew and the film",
+   "pass": 1
+  },
+  {
+   "id": "647e7e3e-29a6-4a6f-90bd-7781e32f9f81",
+   "why": "dup_live",
+   "note": "live says Eddie finished last in Calgary",
+   "pass": 1
+  },
+  {
+   "id": "5650b2c9-4831-4fdb-beaa-cfb8fcaa282e",
+   "why": "dup_set",
+   "note": "same as da6630d0; keeping one",
+   "pass": 1
+  },
+  {
+   "id": "e0047241-a572-4b67-9799-f23f7f59f664",
+   "why": "dup_set",
+   "note": "same as 17b010f0",
+   "pass": 1
+  },
+  {
+   "id": "12b6a766-894e-4fb0-9cee-ce5e17597cbb",
+   "why": "dup_live",
+   "note": "live calls Kuzminová a biathlete",
+   "pass": 1
+  },
+  {
+   "id": "7e05e71e-f3e7-4580-af11-85d6492ee383",
+   "why": "tone",
+   "note": "too obvious; 1b1fbd5f is the better puck question",
+   "pass": 1
+  },
+  {
+   "id": "a05152c3-4044-4854-8d60-c6276c02575b",
+   "why": "may_change",
+   "note": "his current club can change",
+   "pass": 1
+  },
+  {
+   "id": "1df09268-aa1a-4c42-a1e9-033e722272a5",
+   "why": "dup_live",
+   "note": "live question about Göteborg 2002",
+   "pass": 1
+  },
+  {
+   "id": "b9fb0f14-9e4f-4f56-a93a-020790542c2f",
+   "why": "dup_set",
+   "note": "same as 0311492a",
+   "pass": 1
+  },
+  {
+   "id": "1171488b-9bd0-4b5a-9ea6-2658e0e65cfe",
+   "why": "dup_live",
+   "note": "live says 'Britský skokan Eddie'",
+   "pass": 1
+  },
+  {
+   "id": "8a2887bc-93c1-4d37-b324-453fe0d5902c",
+   "why": "dup_live",
+   "note": "live Jamaican bob question names Calgary",
+   "pass": 1
+  },
+  {
+   "id": "da6630d0-0dad-430d-9aab-bfba79e4cda4",
+   "why": "dup_set",
+   "note": "same as 5650b2c9",
+   "pass": 1
+  },
+  {
+   "id": "f7f4c36f-5ab8-4cd7-89a3-9e681ad79f06",
+   "why": "fact_doubt",
+   "note": "world record: Domen Prevc 254.5 m in 2025, not Kraft",
+   "pass": 1
+  },
+  {
+   "id": "f9779bb0-70ba-4d2e-aeb8-687e492d0be4",
+   "why": "verify_drop",
+   "note": "Zdroj sa týka kontroverzného nového dresu s logom len inšpirovaným znakom (dvojkríž na hokejkách), nie štátnym znakom; tvrdenie o drese sa mení a je nejednoznačné.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "279e6f9a-5ee9-4964-9285-98eb6b42ea69",
+   "field": "correct_answer",
+   "new": "Zdeno Chára",
+   "why": "Fact correct (Chára 206 cm, tallest in NHL history; 175.1 km/h record in 2012). Guinness page says 2.04 m, which conflicts with the 206 cm in the explanation, so use Wikipedia. Slovak spelling is Chára."
+  },
+  {
+   "id": "279e6f9a-5ee9-4964-9285-98eb6b42ea69",
+   "field": "alternative_answers",
+   "new": [
+    "Chára",
+    "Zdeno Chara",
+    "Chara",
+    "Big Z"
+   ],
+   "why": "Fact correct (Chára 206 cm, tallest in NHL history; 175.1 km/h record in 2012). Guinness page says 2.04 m, which conflicts with the 206 cm in the explanation, so use Wikipedia. Slovak spelling is Chára."
+  },
+  {
+   "id": "279e6f9a-5ee9-4964-9285-98eb6b42ea69",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Zdeno_Chára",
+   "why": "Fact correct (Chára 206 cm, tallest in NHL history; 175.1 km/h record in 2012). Guinness page says 2.04 m, which conflicts with the 206 cm in the explanation, so use Wikipedia. Slovak spelling is Chára."
+  },
+  {
+   "id": "279e6f9a-5ee9-4964-9285-98eb6b42ea69",
+   "field": "source_excerpt",
+   "new": "Chára is 6 ft 9 in (206 cm), the tallest person ever to play in the NHL.",
+   "why": "Fact correct (Chára 206 cm, tallest in NHL history; 175.1 km/h record in 2012). Guinness page says 2.04 m, which conflicts with the 206 cm in the explanation, so use Wikipedia. Slovak spelling is Chára."
+  },
+  {
+   "id": "e8257c51-cd9c-4af7-b257-c8935f8a3330",
+   "field": "explanation",
+   "new": "V angličtine to bolo „The Flying Tomato“. Prezývka mu zostala až do zisku troch olympijských ziat v U-rampe.",
+   "why": "The nickname is supported. The claim that White disliked it is unsourced, and 'Lietajúce rajčiak' is ungrammatical."
+  },
+  {
+   "id": "e8257c51-cd9c-4af7-b257-c8935f8a3330",
+   "field": "alternative_answers",
+   "new": [
+    "Flying Tomato",
+    "The Flying Tomato",
+    "Lietajúci rajčiak",
+    "paradajka"
+   ],
+   "why": "The nickname is supported. The claim that White disliked it is unsourced, and 'Lietajúce rajčiak' is ungrammatical."
+  },
+  {
+   "id": "7211e092-8b79-405d-a4ea-d1f4049d5ab3",
+   "field": "explanation",
+   "new": "Kanada má na konte dvadsať zlatých, najviac zo všetkých krajín. Za oceánom je juniorský šampionát na Vianoce sviatkom, ktorý sledujú milióny ľudí.",
+   "why": "Kanada vedie (20 titulov), ale tvrdenie, že je to toľko ako všetky ostatné krajiny dokopy, je nepravdivé; oprava vysvetlenia."
+  },
+  {
+   "id": "c73c5770-a19a-4311-8c2c-bc72e5a89805",
+   "field": "explanation",
+   "new": "Slováci brali bronz v kanadskom Winnipegu po víťazstve nad Švédskom v zápase o tretie miesto.",
+   "why": "Bronz 1999 vo Winnipegu je správny, ale Slovensko získalo bronz aj v roku 2015, preto veta o jedinej medaile je zavádzajúca."
+  },
+  {
+   "id": "7638126f-26a9-42f9-80a5-d3d5a5ac4a1f",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Olympic_flame",
+   "why": "Fakt správny (slnečné lúče a parabolické zrkadlo); zdroj má podivnú doménu wikipedia.com, lepšia je en.wikipedia.org."
+  },
+  {
+   "id": "16ffb3f7-7674-49d9-ab9e-45d66142ac12",
+   "field": "explanation",
+   "new": "Navádzač ide pred pretekárom a hlasom mu hlási bránky a zákruty. Henrieta Farkašová získala svoje paralympijské zlato spolu s navádzačkou Natáliou Šubrtovou a medailu dostávajú obe.",
+   "why": "Fakt platí (navádzač, hlasové vedenie, Farkašová s Šubrtovou), ale v vysvetlení je gramatická chyba ('svoje paralympijské zlatá') a nepodložené tvrdenie o rádiových slúchadlách; zdroj nehovorí, že ide pred pretekárom len pri zjazdovom lyžovaní, preto upravené."
+  },
+  {
+   "id": "16ffb3f7-7674-49d9-ab9e-45d66142ac12",
+   "field": "alternative_answers",
+   "new": [
+    "navádzačka",
+    "guide",
+    "sprievodca",
+    "vodič"
+   ],
+   "why": "Fakt platí (navádzač, hlasové vedenie, Farkašová s Šubrtovou), ale v vysvetlení je gramatická chyba ('svoje paralympijské zlatá') a nepodložené tvrdenie o rádiových slúchadlách; zdroj nehovorí, že ide pred pretekárom len pri zjazdovom lyžovaní, preto upravené."
+  },
+  {
+   "id": "6fd8c04b-5a6f-413e-a4e7-66faed5a04ad",
+   "field": "correct_answer",
+   "new": "severské lyžovanie",
+   "why": "MS 1970 boli v severských disciplínach; 'klasické lyžovanie' nie je bežný slovenský názov. Správna odpoveď je severské lyžovanie."
+  },
+  {
+   "id": "6fd8c04b-5a6f-413e-a4e7-66faed5a04ad",
+   "field": "alternative_answers",
+   "new": [
+    "klasické lyžovanie",
+    "nordické lyžovanie",
+    "beh na lyžiach a skoky",
+    "bežecké lyžovanie a skoky"
+   ],
+   "why": "MS 1970 boli v severských disciplínach; 'klasické lyžovanie' nie je bežný slovenský názov. Správna odpoveď je severské lyžovanie."
+  },
+  {
+   "id": "f4dd4acc-03f4-4e1c-a999-11809b868d94",
+   "field": "explanation",
+   "new": "Kabínková lanovka zo Skalnatého plesa vás vyvezie na Lomnický štít do výšky 2634 metrov. Je to jedna z najznámejších lanoviek vo Vysokých Tatrách.",
+   "why": "Lanovka zo Skalnatého plesa vedie na Lomnický štít (2634 m), ale vysvetlenie uvádza nepresne trasu a rok (zdroj hovorí 1941, iné 1940), preto rok vypustiť."
+  },
+  {
+   "id": "f4dd4acc-03f4-4e1c-a999-11809b868d94",
+   "field": "source_url",
+   "new": "https://vt.sk/en/resort/resort-info/cableway-trips/lomnicky-peak",
+   "why": "Lanovka zo Skalnatého plesa vedie na Lomnický štít (2634 m), ale vysvetlenie uvádza nepresne trasu a rok (zdroj hovorí 1941, iné 1940), preto rok vypustiť."
+  },
+  {
+   "id": "1ed3c62c-e8a4-43ea-9507-f44dad6f3d14",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Skeleton_(sport)",
+   "why": "The fact is right, but the source_url has odd casing, so use the canonical Wikipedia page."
+  },
+  {
+   "id": "e7f95d1b-df56-44de-9827-34aa41672978",
+   "field": "explanation",
+   "new": "Nemec Felix Loch dosiahol vo Whistleri 153,937 km/h, čo je približne 154 km/h, teda viac, ako smiete ísť autom po diaľnici, a to ležal na saniach bez bŕzd.",
+   "why": "Range 130–160 km/h is right (about 154 km/h at Whistler). The explanation names Manuel Pfister, which the source does not support. The source credits Felix Loch with 153.937 km/h. I replaced the name with the sourced one and dropped the unverifiable detail about brakes."
+  }
+ ]
+}

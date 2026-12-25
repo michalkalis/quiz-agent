@@ -264,6 +264,9 @@ async def try_reuse(
         order.status = "delivered"
         order.delivered_at = datetime.now(UTC)
         order.reused_from_order_id = source_order.id
+        # #256.3: the copied questions were checked on the original order.
+        order.factcheck_passed_count = source_order.factcheck_passed_count
+        order.factcheck_dropped_count = source_order.factcheck_dropped_count
         order.llm_cost_usd = 0
         order.search_cost_cents = 0
         job.status = "done"

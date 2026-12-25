@@ -36,7 +36,7 @@ struct QuizSequenceRegressionTests {
         let outcome = await QuizSequenceHarness.replay(config: parsed.config, inputs: parsed.inputs)
 
         #expect(outcome.violation == nil, "\(outcome.violation.map { "\($0.invariant): \($0.detail)" } ?? "")")
-        #expect(outcome.run.vm.recapEntries.first?.userAnswerDisplay == "answer 1",
+        #expect(outcome.run.vm.recapEntries.first?.userAnswerDisplay == "reply 1",
                 "the countdown must still confirm the heard answer")
         #expect(outcome.run.vm.isPlayingAnswerReadBack == false, "a latched read-back keeps voice commands off")
     }
@@ -99,14 +99,13 @@ struct QuizSequenceRegressionTests {
         16:02:11.000 tap mute attempt=q_001#1 state=askingQuestion
         16:02:12.000 tap skip attempt=q_001#1 state=askingQuestion
         16:02:12.900 network quizResponse attempt=q_001#2 state=skipping skipped
-        16:02:14.000 tap next attempt=q_001#2 state=showingResult
         16:02:19.300 prompt questionReadOut.end attempt=q_002#3 state=askingQuestion completed
         """
         let parsed = QuizSequenceDump.parse(dump)
         #expect(parsed.config.readOutEndsFromDump)
         #expect(parsed.inputs.map(\.input) == [
             .readOutEnd, .tap(.pause), .tap(.pause), .tap(.mute), .tap(.mute),
-            .tap(.skip), .network(.textEvaluated), .tap(.next), .readOutEnd,
+            .tap(.skip), .network(.textEvaluated), .readOutEnd,
         ])
 
         let outcome = await QuizSequenceHarness.replay(config: parsed.config, inputs: parsed.inputs)
@@ -131,17 +130,25 @@ struct QuizSequenceRegressionTests {
     func commandAfterAnswerSentIsDropped(command: String) async {
         // #200: recorded with auto-record off, whose 30 s answer timer opened the
         // mic; auto-record is always on now, so a 30 s think window replays it.
+        // #243.4: question 1 was skipped from the second-miss sheet; a silent
+        // window then went back to thinking and was skipped by the Skip tap.
+        // #260/#263: the answer goes out `Config.autoConfirmWindow` (3 s) after
+        // the transcript, so the late command sits just past it (1 s, then 5 s before).
+        // #251: a silent window opens the Again/Skip sheet at once, so it is
+        // skipped there again — the prelude only has to get question 2 on
+        // screen. The mic tap moved 3 s later: the speech at 01:12.9 used to
+        // land in the spoken retry's recording, which silence no longer opens.
         let dump = """
         # quiz-sequence seed=186115 questions=4 mcq=4 thinking=30 autoConfirm=1 muted=0 commands=1 endOfSet=1 feedbackAudio=0 deafDetector=0
         00:00:00.000 state quizStart attempt=- state=idle
         00:00:32.242 tap mute attempt=q_001#1 state=askingQuestion
         00:00:52.891 tap confirm attempt=q_001#3 state=processing
         00:01:00.605 network quizResponse attempt=q_001#4 state=skipping correct
-        00:01:06.533 tap mic attempt=q_002#5 state=askingQuestion
+        00:01:09.533 tap mic attempt=q_002#5 state=askingQuestion
         00:01:12.919 speech vad.speechStarted attempt=q_002#7 state=recording
         00:01:14.234 speech vad.silenceAfterSpeech attempt=q_002#7 state=recording
         00:01:18.489 network voiceSubmit.transcript attempt=q_002#7 state=processing
-        00:01:23.585 command \(command) attempt=q_002#7 state=processing
+        00:01:21.550 command \(command) attempt=q_002#7 state=processing
         """
         let parsed = QuizSequenceDump.parse(dump)
         let outcome = await QuizSequenceHarness.replay(config: parsed.config, inputs: parsed.inputs)

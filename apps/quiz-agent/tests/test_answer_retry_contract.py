@@ -126,6 +126,7 @@ class _Transcriber:
 
     def __init__(self, text: str):
         self.text = text
+        self.stt_fallback = "none"
 
     def is_supported_format(self, filename) -> bool:
         return True
@@ -137,6 +138,7 @@ class _Transcriber:
             no_speech_prob=0.0,
             avg_logprob=-0.1,
             duration=1.0,
+            stt_fallback=self.stt_fallback,
         )
 
 
@@ -344,18 +346,81 @@ async def test_open_questions_keep_the_two_character_floor(client_for):
 # ── Coded "say it again" 400s ────────────────────────────────────────────────
 
 
-@pytest.mark.parametrize("route", SUBMITS)
-async def test_no_answer_is_coded_only_for_answer_codes_builds(client_for, route):
+async def test_text_route_still_answers_no_answer_coded_only_for_answer_codes_builds(
+    client_for,
+):
+    """Typed input keeps the "no_answer" 400. Founder 2026-12-15 (263.7) moved only
+    HEARD words (voice) to "graded like any other answer"."""
     legacy = _Harness(_open())
     coded = _Harness(_open(), capabilities=_CODES)
 
-    legacy_resp = await getattr(legacy, route)(await client_for(legacy), "hmm what")
-    coded_resp = await getattr(coded, route)(await client_for(coded), "hmm what")
+    legacy_resp = await legacy.text(await client_for(legacy), "hmm what")
+    coded_resp = await coded.text(await client_for(coded), "hmm what")
 
     assert legacy_resp.status_code == coded_resp.status_code == 400
     assert isinstance(legacy_resp.json()["detail"], str)
     assert coded_resp.json()["detail"]["code"] == "no_answer"
     _assert_untouched(coded)
+
+
+async def test_heard_words_the_parser_finds_unclear_are_graded_as_an_answer(
+    client_for,
+):
+    """Founder 2026-12-15 (263.7): "normalne ako aj ina odpoved. nemusis posudzovat
+    ci zachytene slova su odpoved alebo nie". Side talk is graded, not rejected."""
+    h = _Harness(_open(), capabilities=_CODES)
+    h.flow.answer_evaluator.evaluate = AsyncMock(return_value=("incorrect", 0.0))
+
+    resp = await h.voice(await client_for(h), "hmm what")
+
+    assert resp.status_code == 200
+    h.flow.answer_evaluator.evaluate.assert_awaited_once()
+    assert (
+        h.flow.answer_evaluator.evaluate.await_args.kwargs["user_answer"] == "hmm what"
+    )
+    body = resp.json()
+    assert body["evaluation"]["user_answer"] == "hmm what"
+    assert body["evaluation"]["result"] == "incorrect"
+    assert h.manager.stored.last_evaluation is not None
+
+
+async def test_unclear_side_talk_on_mcq_matching_no_option_is_still_unmatched(
+    client_for,
+):
+    """ "Which option?" is not a judgement about answer-ness; it stays."""
+    h = _Harness(_mcq(), capabilities=_CODES)
+
+    resp = await h.voice(await client_for(h), "hmm what")
+
+    assert resp.status_code == 400
+    assert resp.json()["detail"]["code"] == "mcq_unmatched"
+    assert resp.json()["detail"]["heard"] == "hmm what"
+    _assert_untouched(h)
+
+
+async def test_a_parsed_skip_stays_a_skip_on_voice(client_for):
+    """The only command intent the server acts on; the fallback must not eat it."""
+    h = _Harness(_open())
+    h.parser.parse = AsyncMock(
+        return_value=[{"intent_type": "skip", "extracted_data": {}}]
+    )
+
+    resp = await h.voice(await client_for(h), "I have no idea at all")
+
+    assert resp.json()["evaluation"]["result"] == "skipped"
+
+
+async def test_unclear_answer_is_marked_in_analytics(client_for):
+    h = _Harness(_open())
+    h.flow.answer_evaluator.evaluate = AsyncMock(return_value=("incorrect", 0.0))
+    emitted: list[dict] = []
+    h.flow.analytics = MagicMock()
+    h.flow.analytics.emit = lambda name, **kw: emitted.append((name, kw["properties"]))
+
+    assert (await h.voice(await client_for(h), "hmm what")).status_code == 200
+
+    props = [p for n, p in emitted if n == "answer_evaluated"]
+    assert props[0]["was_unclear"] is True
 
 
 async def test_no_speech_is_coded_only_for_answer_codes_builds(client_for):
@@ -460,12 +525,20 @@ def test_question_audio_reads_numbered_labels_in_the_counting_form(language, spo
     assert spoken_question_text(stem, _OPTIONS, session) == f"{stem} {spoken}"
 
 
-@pytest.mark.parametrize("language", ["sk", "cs", "en"])
-def test_letter_labels_stay_letters_when_the_options_are_numbers(language):
+@pytest.mark.parametrize(
+    "language,spoken",
+    [
+        ("sk", "Prvá: 1969. Druhá: 1970."),
+        ("cs", "První: 1969. Druhá: 1970."),
+        ("en", "First: 1969. Second: 1970."),
+    ],
+)
+def test_number_options_are_read_with_ordinal_words_not_letters(language, spoken):
+    """Founder 2026-12-07: the recogniser confused B/C/D, so letters are gone."""
     stem = "When did Apollo 11 land?"
     session = _session(["option-labels"])
     session.language = language
 
     assert spoken_question_text(stem, {"a": "1969", "b": "1970"}, session) == (
-        f"{stem} A: 1969. B: 1970."
+        f"{stem} {spoken}"
     )

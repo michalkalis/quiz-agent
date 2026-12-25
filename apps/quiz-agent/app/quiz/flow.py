@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 from ..analytics.recorder import AnalyticsRecorder
+from ..analytics.session_kind import game_kind, session_build_channel
 from ..client_capabilities import ANSWER_CODES, has_capability
 from ..daily_challenge.schemas import CrowdStrip
 from ..evaluation.evaluator import UNMATCHED, AnswerEvaluator
@@ -28,6 +29,7 @@ from ..session.manager import SessionManager
 from ..tts.number_normalization import normalize_numbers_for_tts
 from ..tts.spoken_text import spoken_question_text
 from ..tts.service import TTSService
+from ..usage import voice_only as voice_only_model
 from ..usage.tracker import UsageTracker
 
 from quiz_shared.models.question import Question
@@ -168,12 +170,15 @@ class QuizFlowService:
         analytics: Optional[AnalyticsRecorder] = None,
         daily_challenge: Any = None,
         shared_quiz: Any = None,
+        asked_history: Any = None,
     ):
         self.analytics = analytics or AnalyticsRecorder()
         # #205 DailyChallengeService; None without a database.
         self.daily_challenge = daily_challenge
         # #232 SharedQuizService (records shared-quiz results); None without DB.
         self.shared_quiz = shared_quiz
+        # #256 AskedHistory (server memory of served questions); None without a database.
+        self.asked_history = asked_history
         self.session_manager = session_manager
         self.input_parser = input_parser
         self.question_retriever = question_retriever
@@ -204,6 +209,7 @@ class QuizFlowService:
         next_question_task: Optional["asyncio.Task[Optional[Question]]"] = None,
         stage_ms: Optional[Dict[str, int]] = None,
         read_back: Optional[Callable[[str], Awaitable[Optional[bytes]]]] = None,
+        heard_is_answer: bool = False,
     ) -> FlowResult:
         """Process a user's answer through the full quiz flow.
 
@@ -227,6 +233,9 @@ class QuizFlowService:
                 added, and all of them ride on ``answer_evaluated``.
             read_back: #208.3 — synthesizes the extracted answer for the
                 confirmation read-back; started before the judge runs.
+            heard_is_answer: 263.7 — the words came from the microphone: whatever
+                was heard is graded as the answer even when the parser finds no
+                answer in it (founder 2026-12-15). Only the voice route sets it.
 
         Returns:
             FlowResult with evaluation, next question, audio info, etc.
@@ -241,6 +250,7 @@ class QuizFlowService:
                 include_audio=include_audio,
                 result=FlowResult(),
                 route=route,
+                heard_is_answer=heard_is_answer,
             )
 
         result = FlowResult()
@@ -265,6 +275,7 @@ class QuizFlowService:
             result=result,
             stage_ms=stage_ms,
             read_back=read_back,
+            heard_is_answer=heard_is_answer,
         )
 
         # Ghost-question guard (#66): a non-answer intent (rating, explanation
@@ -300,6 +311,7 @@ class QuizFlowService:
                 "difficulty": current_question.difficulty,
                 "route": route,
                 "is_regrade": False,
+                "was_unclear": outcome.was_unclear,
                 "question_index": len(session.asked_question_ids),
                 "age_band": session.age_band,
                 **(stage_ms or {}),
@@ -334,12 +346,14 @@ class QuizFlowService:
         # /start) but is never cut off mid-round, and the app gets no
         # purchase prompt while the kids play. Past the limit a question
         # spends a pack credit if there is one, else nothing
-        # (``record_question``), so nothing ever goes below zero.
+        # (``record_question``), so nothing ever goes below zero. #256 task
+        # 256.5b: a build on the voice-only model has no question limit.
         if (
             self.usage_tracker
             and session.user_id
             and not session.is_quota_exempt
             and not session.age_band
+            and not await voice_only_model.applies(self.usage_tracker, session)
         ):
             allowed, remaining, resets_at = await self.usage_tracker.check_limit(
                 session.user_id
@@ -417,6 +431,8 @@ class QuizFlowService:
                 ),
                 "is_pack": bool(session.pack_id),
                 "age_band": session.age_band,
+                "game_kind": game_kind(session),
+                "build_channel": session_build_channel(session),
             },
         )
 
@@ -527,7 +543,18 @@ class QuizFlowService:
             and session.user_id
             and not session.is_quota_exempt
         ):
-            await self.usage_tracker.record_question(session.user_id)
+            # #256 task 256.5b: on the voice-only model a question is only
+            # counted, never paid with the daily bonus or a pack credit.
+            # 256.5c: a room advances only on the host's request (/start,
+            # /rooms/{id}/next), so the header here is the host's.
+            if await voice_only_model.applies(
+                self.usage_tracker, session, room_host=True
+            ):
+                await self.usage_tracker.count_question(session.user_id)
+            else:
+                await self.usage_tracker.record_question(session.user_id)
+        if stored is not False and self.asked_history:
+            await self.asked_history.record(session, next_question.id)
 
         result.next_question_dict = translated_q_dict
 
@@ -566,6 +593,7 @@ class QuizFlowService:
         result: FlowResult,
         stage_ms: Optional[Dict[str, int]] = None,
         read_back: Optional[Callable[[str], Awaitable[Optional[bytes]]]] = None,
+        heard_is_answer: bool = False,
     ) -> IntentOutcome:
         """Parse ``answer_text`` and apply every intent it carries to session + result.
 
@@ -591,6 +619,25 @@ class QuizFlowService:
         timings["parse_ms"] = elapsed_ms(started)
 
         outcome = IntentOutcome()
+
+        # 263.7 (founder 2026-12-15): heard words are an answer like any other —
+        # the server does not judge whether they sound like one. Without an
+        # answer or a skip the parser found (unclear, rating only, a question),
+        # the whole transcript is the answer; rating intents still apply. The
+        # player confirms or re-says it on the app's own confirmation screen.
+        if (
+            heard_is_answer
+            and answer_text.strip()
+            and not any(i.get("intent_type") in ("answer", "skip") for i in intents)
+        ):
+            intents = [
+                *intents,
+                {
+                    "intent_type": "answer",
+                    "extracted_data": {"answer": answer_text.strip()},
+                },
+            ]
+            outcome.was_unclear = True
 
         # Process intents
         for intent in intents:

@@ -170,10 +170,10 @@ class Settings(BaseSettings):
     daily_cap_ai_gradings: int = 300
     # #207 (207.13): service-wide ElevenLabs credits per UTC day. Past it, new
     # speech uses the OpenAI voice/recogniser until midnight UTC, so one bad day
-    # cannot spend the month. 0 disables. Founder 2026-11-18: 20k, since the
-    # ElevenLabs grant (~33M credits a year, ~90k a day) replaced the 30k-a-month
-    # Starter plan and 5k was used up by evening, so players got the backup voice.
-    elevenlabs_daily_credit_budget: int = 20000
+    # cannot spend the month. 0 disables. Founder 2026-11-18: 20k; 2026-12-04: 60k
+    # (grant ~33M credits a year, ~90k a day, so headroom stays; 20k tripped and
+    # players got the backup voice). Server env: ELEVENLABS_DAILY_CREDIT_BUDGET.
+    elevenlabs_daily_credit_budget: int = 60000
     elevenlabs_tts_model: str = "eleven_v4_turbo"
     # #231: model for Cyrillic (Ukrainian) text, see tts/voices.py.
     elevenlabs_tts_model_cyrillic: str = "eleven_v3"
@@ -184,30 +184,59 @@ class Settings(BaseSettings):
     # backup voice no native speaker has heard.
     tts_primary_timeout_cyrillic_s: float = 8.0
     openai_tts_model: str = "tts-1"
-    # Founder 2026-11-18, after listening to George on Flash v2.5: "v appke en
-    # 1,1x a sk/cz 1,07x". v4 Turbo ignores `speed`, hence the model per
-    # language; sk/cs also name their language so Flash does not guess it.
-    # Keys: `model` (ElevenLabs), `speed` (both providers), `language_code`
-    # (ElevenLabs), `voice` (ElevenLabs voice id; founder 2026-11-19: Josef, a
-    # native Czech voice, reads Czech instead of George). A styled language gets its own cache keys, so the old clips
-    # stay in R2: rollback is `TTS_LANGUAGE_STYLES={}` (JSON), which makes the
-    # old v4 Turbo clips play again. Unlisted languages (uk on v3) are untouched.
+    # Founder 2026-12-07: eleven_v4 beat eleven_flash_v2_5 for en, sk and cs in
+    # a blind listening test (docs/testing/runs/voice-blind-test-2026-12-04/).
+    # Before that: Flash with a speed (founder 2026-11-18: en 1.1x, sk/cs 1.07x).
+    # v4 has no speed setting, so the request omits `speed` for it (providers.py)
+    # and the test clips the founder heard had none; `speed` stays in the entry
+    # because the backup OpenAI voice still reads at it. sk/cs also name their
+    # language. Keys: `model` (ElevenLabs), `speed` (OpenAI backup; ElevenLabs
+    # only for models that take it), `language_code` (ElevenLabs), `voice`
+    # (ElevenLabs voice id; founder 2026-11-19: Josef, a native Czech voice,
+    # reads Czech instead of George). A styled language's cache key includes the
+    # model, so Flash clips stay in R2: rollback is `TTS_LANGUAGE_STYLES` (JSON)
+    # with the previous flash entries (en/sk 1.1/1.07 as before, cs with Josef).
+    # Ukrainian only names its language (#231 follow-up, beta 2026-12-14): v3
+    # guesses the language of a short Cyrillic text and read answers in Russian.
+    # Model, voice and settings stay as they were (v3, stability 1.0).
     tts_language_styles: dict[str, dict[str, Any]] = Field(
         default_factory=lambda: {
-            "en": {"model": "eleven_flash_v2_5", "speed": 1.1},
-            "sk": {"model": "eleven_flash_v2_5", "speed": 1.07, "language_code": "sk"},
+            "en": {"model": "eleven_v4", "speed": 1.1},
+            "sk": {"model": "eleven_v4", "speed": 1.07, "language_code": "sk"},
             "cs": {
-                "model": "eleven_flash_v2_5",
+                "model": "eleven_v4",
                 "speed": 1.07,
                 "language_code": "cs",
                 "voice": "RxVyXZsJK1kay0fTKgd2",  # Josef, tts/voices.py
             },
+            "uk": {"language_code": "uk"},
         }
     )
     # Answer transcription (#208.1): OpenAI is the only answer recogniser
     # (ElevenLabs Scribe left the answer path after the 2026-10-16 replay).
     # Set to "whisper-1" to roll back to the pre-#184 model.
     stt_model: str = "gpt-transcribe"
+    # Founder decision 2026-12-07: when the recogniser above returns an EMPTY
+    # transcript (even after the unprimed second decoding), the same audio goes
+    # once to ElevenLabs Scribe and its text is used if non-empty. Measured on
+    # 79 founder-labelled recordings: production heard nothing on 7, Scribe
+    # heard 5 of those right. As the main recogniser Scribe was worse (51/79 vs
+    # 61/79), so it is a fallback only. Any failure/timeout = today's behaviour.
+    # 2026-12-10: also used once when the OpenAI call itself fails or is refused
+    # (credit exhausted, outage); on a Scribe miss the original error is raised.
+    stt_empty_fallback_enabled: bool = True
+    stt_empty_fallback_timeout_s: float = 4.0
+    # Beta shadow comparison (founder, 2026-12-10; app/voice/stt_shadow.py):
+    # TestFlight answers also go to Scribe in the background, pairs stored for
+    # the OpenAI-vs-ElevenLabs evaluation. On only with this AND the
+    # `stt_shadow_enabled` app switch. Never touches the game.
+    stt_shadow_enabled: bool = False
+    stt_shadow_model_id: str = "scribe_v3"
+    stt_shadow_keyterms: bool = False
+    stt_shadow_timeout_s: float = 8.0
+    stt_shadow_sample_rate: float = 1.0
+    stt_shadow_daily_credits: int = 1500
+    stt_shadow_text_retention_days: int = 30
     # #204.2: when a retry's transcript equals one the player already rejected,
     # re-recognise with another decoding (#208.1: no prompt, then sampled)
     # instead of grading the same wrong words again. Only acts when the client sends
@@ -278,6 +307,10 @@ class Settings(BaseSettings):
     # #205 205.8: extra questions for the rest of the local day after a player
     # finishes the daily challenge; spent before the monthly allowance. 0 = off.
     daily_bonus_questions: int = 10
+    # #248.5 (founder 2026-11-26, option B): this many right answers or more
+    # earn the extra on top of the base reward.
+    daily_bonus_top_score: int = 4
+    daily_bonus_top_score_extra: int = 5
     # #212 same-room multiplayer: on in dev/tests, off in prod until the
     # founder flips it (fly.toml [env] MULTIPLAYER_ENABLED).
     multiplayer_enabled: bool = True

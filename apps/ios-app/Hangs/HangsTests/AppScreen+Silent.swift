@@ -38,7 +38,7 @@ extension AppScreen {
         let vm = QuizViewModel(
             networkService: network,
             audioService: MockAudioService(),
-            persistenceStore: MockPersistenceStore(),
+            persistenceStore: MockPersistenceStore.stillHome(),
             silenceDetectionService: MockSilenceDetectionService(),
             clock: AnyClock(TestClock())
         )
@@ -53,6 +53,6 @@ extension AppScreen {
         vm.currentSession = Fixtures.makeActiveSession()
         vm.currentQuestion = question
         vm.quizState = .askingQuestion
-        return AnyView(QuestionView(viewModel: vm, debugSurfaces: false))
+        return AnyView(QuestionView(viewModel: vm, showsProvenance: false))
     }
 }

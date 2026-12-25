@@ -69,6 +69,16 @@ nonisolated struct DailyChallengeState: Codable, Sendable, Equatable {
     }
 }
 
+extension DailyChallengeState {
+    /// Extra questions the finished challenge left for today; nil when none
+    /// (not finished, used up, a subscriber, an older server). What the
+    /// daily round end shows and its spoken line says (#248).
+    var earnedBonusLeft: Int? {
+        guard status == .played, summary != nil, let left = bonusLeft, left > 0 else { return nil }
+        return left
+    }
+}
+
 /// A finished challenge, computed live by the server on every request.
 nonisolated struct DailySummary: Codable, Sendable, Equatable {
     let score: Int
@@ -82,10 +92,30 @@ nonisolated struct DailySummary: Codable, Sendable, Equatable {
     /// The rank line, only in the top half (used by the share text).
     let rank: String?
     let bestHit: DailyBestHit?
+    /// #251: the day's questions with answers and explanations, sent once the
+    /// player has finished; nil from an older server.
+    var questions: [DailyQuestionReview]? = nil
 
     enum CodingKeys: String, CodingKey {
-        case score, total, marks, players, comparison, rank
+        case score, total, marks, players, comparison, rank, questions
         case bestHit = "best_hit"
+    }
+}
+
+/// #251: one question of a finished challenge, to re-read later.
+nonisolated struct DailyQuestionReview: Codable, Sendable, Equatable {
+    let questionId: String
+    let question: String
+    let answer: String
+    let explanation: String?
+    let sourceUrl: String?
+    /// Knew it, missed it, or nil (never answered).
+    let knew: Bool?
+
+    enum CodingKeys: String, CodingKey {
+        case question, answer, explanation, knew
+        case questionId = "question_id"
+        case sourceUrl = "source_url"
     }
 }
 

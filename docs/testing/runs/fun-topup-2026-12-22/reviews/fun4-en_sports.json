@@ -1,0 +1,95 @@
+{
+ "keep": [
+  "f8f1e516-689c-4ad6-8bef-b0d247967d9f",
+  "86142cd8-0d36-4b33-8a50-1b334ad52218",
+  "ea7824cf-a8a6-4b3f-8ac4-b38b3e8d4906",
+  "b9332801-05a0-4762-9856-53d36e6d0615",
+  "8b2651c9-5ba9-44c6-982a-a2519621cf91",
+  "7dba8aec-8186-4949-8147-72c899fd35c3",
+  "dd37d97c-cda1-4523-b8e9-b99a66b79fbd",
+  "33544ffd-0107-4f2f-9cb9-ba284f2fdd9f",
+  "cbef8d5c-69c0-4a21-966b-1456a2e4144d",
+  "48c7a8b4-4893-4fd1-83f2-c20c64c4df6e",
+  "fa821279-1543-4a15-8cdc-8c4769e2c038",
+  "4b2d8506-619d-4cee-819f-6b5ef6e2f412",
+  "3d21b1a8-f47b-4c98-b3bc-c261cb37ab95",
+  "c69ae08f-5721-4cac-ab8f-c210fea72668",
+  "b3736965-9f11-4778-b9f7-8e36844cedb5",
+  "d5d0945f-e48f-4650-a649-fa7d0ba29a10",
+  "4c3359f2-f147-4873-8535-7a05bd241d30"
+ ],
+ "drop": [
+  {
+   "id": "ff5f1244-91be-418a-8f12-66a4051ac198",
+   "why": "violence",
+   "note": "Ear bite, a violent incident, and a cliché",
+   "pass": 1
+  },
+  {
+   "id": "704eeb8b-0e7c-4f91-afc6-60f792085439",
+   "why": "spoiler",
+   "note": "Explanation says who wins the film's big game",
+   "pass": 1
+  },
+  {
+   "id": "7f83191d-df39-4a3c-a24f-b1f4c475f64d",
+   "why": "dup_live",
+   "note": "A live question already says the stuntman skydived dressed as the Queen at London 2012",
+   "pass": 1
+  },
+  {
+   "id": "e97d3eea-6ea1-4b30-976f-0b4c8e3e614f",
+   "why": "dup_set",
+   "note": "The kept Forrest Gump question already gives away table tennis",
+   "pass": 1
+  },
+  {
+   "id": "db705f7a-fe55-4e07-9c75-b2d8351ddb3e",
+   "why": "dup_set",
+   "note": "Same answer, Sumo, as d5d0945f; kept the salt clue",
+   "pass": 1
+  },
+  {
+   "id": "781a6951-14f2-4983-a6af-8aa18c04478e",
+   "why": "dup_set",
+   "note": "Same Alice croquet scene as the kept hedgehog question",
+   "pass": 1
+  },
+  {
+   "id": "2a04d3c1-e41a-41f4-92ca-6c568390694c",
+   "why": "dup_set",
+   "note": "Same fact as c69ae08f; kept the open version, which works better by voice",
+   "pass": 1
+  },
+  {
+   "id": "4ae25915-a2eb-4883-8055-54786cd1358f",
+   "why": "dup_live",
+   "note": "A live question already names You'll Never Walk Alone as Liverpool's anthem",
+   "pass": 1
+  },
+  {
+   "id": "794011b9-3441-4767-9e38-d6783f8393cc",
+   "why": "violence",
+   "note": "Bullfighting is cruelty to animals",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "48c7a8b4-4893-4fd1-83f2-c20c64c4df6e",
+   "field": "explanation",
+   "new": "Mr Miyagi tries to catch a fly with chopsticks as a lesson in patience and focus. He says a man who can do it can accomplish anything.",
+   "why": "Answer (a fly) is right, but the explanation says Daniel then catches one. That is a plot outcome which the source frames as foreshadowing his win, and it is not needed. Remove it."
+  },
+  {
+   "id": "c69ae08f-5721-4cac-ab8f-c210fea72668",
+   "field": "alternative_answers",
+   "new": [
+    "A cheese wedge",
+    "A slice of cheese",
+    "Cheese wedge"
+   ],
+   "why": "Cheese is correct and the foam wedge is supported. The alternative 'Swiss cheese' is not supported, because the hat is a generic cheese wedge, so it should be removed."
+  }
+ ]
+}

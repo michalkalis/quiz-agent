@@ -1,0 +1,299 @@
+{
+ "keep": [
+  "f10974ac-cad2-4dff-ba77-e5f06ea5bde2",
+  "fcc8fe09-afed-4214-a69e-980b8abad11c",
+  "d05f7a1d-cb5a-40c1-bf8f-9530374ea77e",
+  "7d760391-04b6-4165-a47e-ae4e43700ac6",
+  "a4c35936-7fc6-49c0-ae95-1248570e5b09",
+  "89da0a17-c9fc-489d-a2c3-3230d046551f",
+  "729d07f0-3af5-4864-9a06-c0b7eaaeb827",
+  "b302a0e3-b741-408c-a04e-68960459989b",
+  "d824dddd-ea2a-4da1-8043-67c815fd8864",
+  "a5d27f2b-95e4-417e-9d06-e7cc3ba267c3",
+  "1548fd20-1fdf-48a7-b192-faef5db29079",
+  "05054077-e8ec-4cd1-a628-e1a3a5739a63",
+  "da58a348-5300-4612-a254-dc310b9a3738",
+  "81afc231-3d55-4471-aa69-92cfcbcccad7",
+  "41ee20bc-2660-4d89-8a25-5f4f6134057d",
+  "2d485386-6224-4d24-b31b-f59095d7b845",
+  "3652d7f0-44c5-40d0-b47b-849cab48e8e9",
+  "882a3682-f264-4537-9ed7-b4eceb66cbf9",
+  "3c836d94-6320-40bc-9437-3e29e74ca10f",
+  "171b6be2-be6f-4755-a78f-74d3f0ecb66a",
+  "3d389840-b0a2-467c-b67a-0966c429b6ce",
+  "71846e63-d31f-47a9-9ffd-1bd9517b2f4e",
+  "93884968-4472-46c2-849a-efdab6002b6e",
+  "331fce1b-1414-4a54-88ac-7d3f425142b4",
+  "68c056cc-2268-4327-875f-1003b49be7ac",
+  "27597b12-9967-427a-b5c2-95c17e3da94a",
+  "c6c52bbe-5f9d-4c15-96b2-28721bebba19"
+ ],
+ "drop": [
+  {
+   "id": "42fdbcc1-d541-43b0-a07e-8120ad322c05",
+   "why": "dup_live",
+   "note": "E.T. burial in New Mexico is already live",
+   "pass": 1
+  },
+  {
+   "id": "3b254dea-af8a-4c33-b41d-e8dd9342974e",
+   "why": "dup_live",
+   "note": "live T/F on accidental Space Invaders speedup",
+   "pass": 1
+  },
+  {
+   "id": "e89b79b8-464a-4a46-a596-631f23dde64d",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "d2abcd59-04fc-415f-b4a5-1a79ab72c30e",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "ba0d47e3-ae4c-4f04-835e-4e7bef6ebe22",
+   "why": "dup_set",
+   "note": "same as fcc8fe09; alt 'плотник' is a Russianism",
+   "pass": 1
+  },
+  {
+   "id": "0bf35db8-04d3-45b0-8ad2-0d1f70e812ee",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "f4ba6f62-e580-4b23-b9b2-c3485303842c",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "4711fff1-2076-410b-98f8-b7e0870cd073",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "18bcf97d-ec46-4006-8c5c-c9258534ec14",
+   "why": "not_voice",
+   "note": "MCQ options are long sentences",
+   "pass": 1
+  },
+  {
+   "id": "47727a82-12aa-4297-a8fa-b24357f6e865",
+   "why": "dup_set",
+   "note": "same as 81afc231",
+   "pass": 1
+  },
+  {
+   "id": "47d3bd04-7f66-4fa2-a964-0b342af6b439",
+   "why": "dup_live",
+   "note": "live T/F on CD Projekt localisation",
+   "pass": 1
+  },
+  {
+   "id": "64e1bbb5-6f7b-47d9-8db8-db98e4afe45e",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "48e32a45-f517-4ac1-b03e-3a073a646a46",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "505897b5-346a-4243-ac95-4079fb6040eb",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "01c81764-14a2-4367-91ef-53fd30b43fe1",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "892e16f5-d7ce-49b7-90be-46efddc835be",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "55983e44-ad82-4c99-b4d9-300dc0984548",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "e7a1a8d6-2b64-4210-83c4-ec6cdb74c286",
+   "why": "off_category",
+   "note": "Russian subject: the Moscow Metro, a train named after the cruiser Aurora, a journey across Russia; not allowed for uk",
+   "pass": 1
+  },
+  {
+   "id": "f2ca2088-d2ac-4112-a291-bc01af96a70a",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "847237b5-a00d-4a06-93c9-aa1f58eff26c",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "4593d27e-0099-4ad6-8b84-4ee733e6312f",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "13ad2424-c93b-4736-befe-ad45def66042",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "b9386bb7-b4d9-4cec-afe9-63df4008ff48",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "c3444460-2c5b-40dd-b7cf-84ba83784362",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "785e0811-e2ec-47e9-98a7-d136df7302c9",
+   "why": "dup_live",
+   "note": "same fact as live Peaches/Bowser question",
+   "pass": 1
+  },
+  {
+   "id": "1583b15c-8ff1-4d13-bc16-b67d26aaf2ea",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "d4a0d279-3ae6-4309-bb8c-980f01a19e58",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "c116a0d4-59e3-4229-bb90-9e07fe12d8e4",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "67a64af8-ca70-4cf0-8426-b49b40245f50",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "4c20ca3a-aec1-415b-8565-56ac9ba04aeb",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "fa6f9d6b-b0e4-469c-b9dc-89a84a141602",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "e7ebbbb5-3589-4009-ad92-c56bcf20f5eb",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "69ab5c4a-601b-48dd-88cc-b8d5b6cda5f6",
+   "why": "dup_live",
+   "note": "Candy Crush Sweden is already live",
+   "pass": 1
+  },
+  {
+   "id": "b1e14089-024e-4b62-851c-d20685283eb2",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "a8195f0e-df61-4db6-b271-481e7c1334b5",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "608baa8f-6740-482c-a581-42a893d37ada",
+   "why": "dup_set",
+   "note": "Lemmings group, kept a5d27f2b",
+   "pass": 1
+  },
+  {
+   "id": "8a9b1226-76bc-4891-bf0d-fa8c1d2fa557",
+   "why": "dup_set",
+   "note": "Lemmings group, kept a5d27f2b",
+   "pass": 1
+  },
+  {
+   "id": "83f6b488-0d02-4f98-bea1-f46106cb96d9",
+   "why": "dup_set",
+   "note": "Lemmings group, kept a5d27f2b",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "7d760391-04b6-4165-a47e-ae4e43700ac6",
+   "field": "explanation",
+   "new": "У Японії коло означає «правильно», а хрестик означає «помилка», як позначки вчителя в зошиті. Лише з PlayStation 5 Sony зробила хрестик кнопкою підтвердження і в японському системному меню.",
+   "why": "Fact right, but the explanation overstates: the PS5 swap applies to the system interface in Japan, while games keep their own mapping."
+  },
+  {
+   "id": "d824dddd-ea2a-4da1-8043-67c815fd8864",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Kirby_(character)",
+   "why": "Fact right (Kirby by Sakurai); replace fan-wiki source with Wikipedia."
+  },
+  {
+   "id": "27597b12-9967-427a-b5c2-95c17e3da94a",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_San_Andreas",
+   "why": "The answer is correct: San Fierro is based on San Francisco, Los Santos on Los Angeles and Las Venturas on Las Vegas. The row has no source_url, so I added the Wikipedia page."
+  },
+  {
+   "id": "27597b12-9967-427a-b5c2-95c17e3da94a",
+   "field": "source_excerpt",
+   "new": "San Fierro is based on San Francisco",
+   "why": "The answer is correct: San Fierro is based on San Francisco, Los Santos on Los Angeles and Las Venturas on Las Vegas. The row has no source_url, so I added the Wikipedia page."
+  },
+  {
+   "id": "c6c52bbe-5f9d-4c15-96b2-28721bebba19",
+   "field": "explanation",
+   "new": "Minecraft продали приблизно 425 мільйонів копій, і це одна з найбільших цифр серед усіх ігор. GTA V розійшлася тиражем близько 235 мільйонів копій.",
+   "why": "Minecraft is still the correct answer, with 425 million copies against 235 million for GTA V. The explanation is out of date: it says 300 million and 200 million and calls GTA V second. The list ranks GTA V third. I rewrote the explanation without a rank claim and replaced the stale excerpt."
+  },
+  {
+   "id": "c6c52bbe-5f9d-4c15-96b2-28721bebba19",
+   "field": "source_excerpt",
+   "new": "Minecraft: 425 million copies sold; Grand Theft Auto V: 235 million copies sold",
+   "why": "Minecraft is still the correct answer, with 425 million copies against 235 million for GTA V. The explanation is out of date: it says 300 million and 200 million and calls GTA V second. The list ranks GTA V third. I rewrote the explanation without a rank claim and replaced the stale excerpt."
+  }
+ ]
+}

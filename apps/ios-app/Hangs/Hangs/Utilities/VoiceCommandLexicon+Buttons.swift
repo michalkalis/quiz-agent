@@ -10,8 +10,11 @@
 //  never fires a command on another — except the retry titles, which mean
 //  "znova" everywhere "znova" is a command. Founder 2026-11-22: only buttons
 //  that do what one of the four commands does are words (Answer, Next, Again);
-//  "Na úvod" / "Home" are buttons only now. Every entry exists in sk / cs /
-//  en / uk (`VoiceCommandButtonWordTests`).
+//  "Na úvod" / "Home" are buttons only now. #243 decision 5 (2026-11-24) made
+//  "home" a command at the round end, so there the Home button's "Úvod" is a
+//  word again. #248 (2026-11-25): the round end's "Ďalší kvíz" button and
+//  its spoken „ďalší“ start the next quiz (`roundEndNextVariants`). Every
+//  entry exists in sk / cs / en / uk (`VoiceCommandButtonWordTests`).
 //
 
 import Foundation
@@ -31,7 +34,25 @@ extension VoiceCommandLexicon {
         case (.noAnswer, .next, .slovak): return ["dalej"]
         case (.noAnswer, .next, .czech): return ["dal", "dale"]
         case (.noAnswer, .next, .ukrainian): return ["далі"]
+        // The round end's Home button reads "Úvod" in sk / cs; en "Home" and
+        // uk "Додому" are the command words themselves.
+        case (.setEnd, .home, .slovak), (.setEnd, .home, .czech): return ["uvod"]
         default: return []
+        }
+    }
+
+    /// #248 (founder 2026-11-25): "next" at the round end starts the next
+    /// quiz. Said as „ďalší“ / „další“ / "next" / «далі», plus the founder's
+    /// „ďalšia“, „ďalej“ / „dál“, and the "Next quiz" button title (one token,
+    /// `buttonPhrases`); never required as the two words. Not the question's
+    /// skip synonyms ("preskoč", "skip", «пропусти»): a skip word starting a
+    /// whole new quiz would surprise.
+    static func roundEndNextVariants(for language: CommandLanguage) -> [String] {
+        switch language {
+        case .english: ["next", "nextquiz"]
+        case .slovak: ["dalsi", "dalsia", "dalej", "dalsikviz"]
+        case .czech: ["dalsi", "dal", "dale", "dalsikviz"]
+        case .ukrainian: ["далі", "наступна", "наступний", "наступне", "наступнавікторина"]
         }
     }
 
@@ -41,23 +62,26 @@ extension VoiceCommandLexicon {
     static func buttonPhrases(for language: CommandLanguage) -> [(words: [String], token: String)] {
         switch language {
         case .english:
-            return [(["play", "again"], "playagain")]
+            return [(["play", "again"], "playagain"), (["next", "quiz"], "nextquiz")]
         case .slovak:
-            return [(["skus", "znova"], "skusznova"), (["hraj", "znova"], "hrajznova")]
+            return [(["skus", "znova"], "skusznova"), (["hraj", "znova"], "hrajznova"), (["dalsi", "kviz"], "dalsikviz")]
         case .czech:
-            return [(["zkus", "znovu"], "zkusznovu"), (["hraj", "znovu"], "hrajznovu")]
+            return [(["zkus", "znovu"], "zkusznovu"), (["hraj", "znovu"], "hrajznovu"), (["dalsi", "kviz"], "dalsikviz")]
         case .ukrainian:
-            return [(["спробуй", "ще", "раз"], "спробуйщераз"), (["зіграй", "ще", "раз"], "зіграйщераз")]
+            return [
+                (["спробуй", "ще", "раз"], "спробуйщераз"), (["зіграй", "ще", "раз"], "зіграйщераз"),
+                (["наступна", "вікторина"], "наступнавікторина"),
+            ]
         }
     }
 
     /// The button titles in display spelling, for the recognizer's bias list.
     static func buttonVocabulary(for language: CommandLanguage) -> [String] {
         switch language {
-        case .english: return ["try again", "play again"]
-        case .slovak: return ["ďalej", "skús znova", "hraj znova"]
-        case .czech: return ["dál", "dále", "zkus znovu", "hraj znovu"]
-        case .ukrainian: return ["далі", "спробуй ще раз", "зіграй ще раз"]
+        case .english: return ["try again", "play again", "next quiz"]
+        case .slovak: return ["ďalej", "skús znova", "hraj znova", "úvod", "ďalší kvíz"]
+        case .czech: return ["dál", "dále", "zkus znovu", "hraj znovu", "úvod", "další kvíz"]
+        case .ukrainian: return ["далі", "спробуй ще раз", "зіграй ще раз", "наступна вікторина"]
         }
     }
 }

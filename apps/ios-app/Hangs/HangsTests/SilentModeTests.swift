@@ -5,9 +5,10 @@
 //  "No sound" (founder 2026-11-22): a switch on Home for playing where the
 //  phone must stay quiet. With it on, nothing in the quiz makes a sound or
 //  listens: no read aloud, no microphone (no permission prompt either), no
-//  voice commands, no tones, no spoken result. A question has no time limit,
-//  the typed field is open at once, and the player leaves it by sending or
-//  skipping. Nothing in a silent quiz may use up a free voice answer.
+//  voice commands, no tones, no spoken result. A question has no time limit
+//  (#253.1: except in the quick game), Type opens the typed field (#253.1:
+//  the keyboard that opened by itself covered the question), and the player
+//  leaves it by sending or skipping. Nothing in a silent quiz may use up a free voice answer.
 //
 
 import Clocks
@@ -124,7 +125,14 @@ struct SilentModeTests {
     func soundQuizStillSpeaks() async {
         let rig = makeRig(silent: false)
 
+        // #253: iOS asks only after the app's own explanation; the player
+        // reads it and taps "Allow Microphone".
+        let allow = Task {
+            await pumpUntil({ rig.vm.showsMicrophoneExplanation }, "no microphone explanation before the system prompt")
+            rig.vm.acknowledgeMicrophoneExplanation()
+        }
         await rig.vm.startNewQuiz()
+        await allow.value
 
         #expect(rig.audio.playOpusCallCount == 1)
         #expect(rig.audio.micPermissionRequestCount == 1)
@@ -194,7 +202,7 @@ struct SilentModeTests {
         rig.vm.quizState = .processing
 
         await rig.vm.handleQuizResponse(gradedResponse())
-        await pumpUntil({ rig.vm.autoAdvanceCountdown == rig.vm.settings.autoAdvanceDelay }, "the result did not count its pause")
+        await pumpUntil({ rig.vm.autoAdvanceCountdown == Config.resultReadingPause }, "the result did not count its pause")
         rig.vm.readExplanationAloud("Two and two make four.")
         await pumpUntil { true }
 
@@ -206,9 +214,10 @@ struct SilentModeTests {
 
     // MARK: - The screens
 
-    // WHY: typing is the way to answer, so the field is there from the start,
-    // with send and Skip; Answer (the mic), Type and the mute are not.
-    @Test("the open question shows the typed field and no voice controls")
+    // WHY: typing is the way to answer, so Type and Skip are there; Answer
+    // (the mic) and the mute are not. #253.1: the field (and its keyboard)
+    // waits for Type, it covered the question when it opened by itself.
+    @Test("the open question offers Type and Skip and no voice controls")
     func questionScreenIsTyped() async throws {
         let rig = makeRig()
         onQuestion(rig)
@@ -216,17 +225,17 @@ struct SilentModeTests {
         let view = QuestionView(viewModel: rig.vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            for id in ["question.textField", "question.textSubmit", "question.skip"] {
+            for id in ["question.textInputToggle", "question.skip"] {
                 #expect(throws: Never.self, "\(id) is missing") { try tree.find(viewWithAccessibilityIdentifier: id) }
             }
-            for id in ["question.record", "question.textInputToggle", "listen-bar", "question.replayGlyph"] {
+            for id in ["question.record", "question.textField", "question.repeat"] {
                 #expect(throws: (any Error).self, "\(id) is on a silent question") { try tree.find(viewWithAccessibilityIdentifier: id) }
             }
         }
     }
 
     // WHY: multiple choice is answered by a tap; no countdown bar or mic.
-    @Test("a silent multiple-choice question has its options and no listen bar")
+    @Test("a silent multiple-choice question is tapped, with Skip available")
     func mcqIsTapOnly() async throws {
         let rig = makeRig()
         onQuestion(rig, Question.previewMCQ)
@@ -235,7 +244,6 @@ struct SilentModeTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.skip") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
         }
     }
 
@@ -267,17 +275,26 @@ struct SilentModeTests {
         }
     }
 
-    // WHY: the switch must be findable where the round is set up, also in the
-    // family list, whose rounds play on the same question screen.
-    @Test("Home shows the No sound row, also with kids")
-    func homeRow() async throws {
-        let rig = makeRig(silent: false)
+    // WHY: a timed game without voice has neither control; the bar must not
+    // draw an empty glass circle for them (4 of 4 new players in 1.4).
+    @Test("the control pill keeps its glass only when there is a mute or a pause")
+    func controlPillBackgroundHiddenWithoutActions() {
+        #expect(QuizControlPill.backgroundVisibility(onMute: nil, onPause: nil) == .hidden)
+        #expect(QuizControlPill.backgroundVisibility(onMute: {}, onPause: nil) == .automatic)
+        #expect(QuizControlPill.backgroundVisibility(onMute: nil, onPause: {}) == .automatic)
+        #expect(QuizControlPill.backgroundVisibility(onMute: {}, onPause: {}) == .automatic)
+    }
+
+    // WHY: the player must see before Start that a quiet game is on. #253:
+    // the Home Voice tile shows the sound mode in play (#257.3).
+    @Test("Home's Voice tile shows the sound mode in play", arguments: [false, true])
+    func homeRow(silent: Bool) async throws {
+        let rig = makeRig(silent: silent)
+        #expect(rig.vm.isHomeVoiceOn == !silent)
         let view = HomeView(viewModel: rig.vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.silentMode") }
-            #expect(throws: Never.self) { try tree.find(text: "No sound") }
-            #expect(throws: Never.self) { try tree.find(text: "Read the questions, type the answers") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home.tile.voice") }
         }
     }
 

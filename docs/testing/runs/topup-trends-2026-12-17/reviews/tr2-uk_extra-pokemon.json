@@ -1,0 +1,140 @@
+{
+ "keep": [
+  "b8b943eb-0809-429b-9077-b406f9d07c1b",
+  "fd15902f-3a1c-40ed-befe-5006735ceede",
+  "5f28273b-171c-4e6c-84de-5ddc5b5703db",
+  "df50c4ea-45e9-4b6f-996c-2f7a6c8cf3b9",
+  "53999067-d215-4933-a6b0-a425e910942b",
+  "3d6ff4b0-eb3b-44a1-a7af-29d818c39051",
+  "dd1e7c23-9efb-47f0-bfd7-5a31b8ab0e0d",
+  "f669b3f6-167b-488e-945d-eb50a3bca927",
+  "9a24b07d-d02c-4bfa-9932-4623353f049a",
+  "5afadb22-4280-446e-8a22-6c42b6568079",
+  "cdfb7847-2666-4791-a222-293ad9f25eab",
+  "90871d32-457b-4db9-a58a-43a26e4317ee",
+  "a6bebd16-b932-4e9a-ba75-d4da464f1545",
+  "16a92b68-bbab-4582-99cc-884dd4e2c54b",
+  "ede678ab-be98-460b-8fd0-d277e2f660ca",
+  "0a13725a-833a-46d0-8539-c2d011188c10",
+  "e550b246-3a75-4adf-a0a6-30ae827cddde",
+  "0834a3db-6532-4b59-96f7-bec2ba98e0f3",
+  "dc6ad581-9c00-49b2-9487-3bcbb3092f80",
+  "7b5a9e78-5d0a-474f-b1ba-85ada7b8f973",
+  "b1e4a8e8-d8a0-4f8b-8542-d321aafd10fe",
+  "55efe460-b6fe-454a-96ee-eb1dbaacba44",
+  "5cb9c924-26e1-4d21-a10c-caca4206bb8e",
+  "36e18290-4ee3-400a-8442-3c12b5622dc4",
+  "22f18626-3e36-4a13-bdd0-d2831215d67f",
+  "e5ff7051-fb56-43fb-a0c5-a506145f734d",
+  "c4694813-371a-413e-b5a4-fa76840fb0cf",
+  "0f81d937-7eac-461b-a43f-14dc820a4a45",
+  "85342c6b-2365-4f4d-879b-751fd152bf1f",
+  "9d11b5ac-fc4f-4f2b-b8a3-4c6c5a3a887f",
+  "2102e234-f49a-4e0a-afde-9e943f3d26b8",
+  "4daa1d50-3a5e-4121-a076-1ff26c9da627",
+  "1a38d5c8-cbdd-4432-8a4e-0bf112d26f99",
+  "5d3c15eb-fd28-456a-8918-dc06ebc91f9c",
+  "8e2fc1f9-9685-4bb2-abc8-08b7cd9693ca",
+  "503cdb86-fc4a-4f82-81c1-0c00cc4e25f9"
+ ],
+ "drop": [
+  {
+   "id": "9bf00e07-b0f9-46f1-b860-0785ac2de734",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: Jigglypuff malює на обличчях",
+   "pass": 1
+  },
+  {
+   "id": "cd0435f0-8bcf-4a9e-8832-4db9a39be4a5",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: що болить у Psyduck",
+   "pass": 1
+  },
+  {
+   "id": "fe775071-2d15-4d5b-a522-50fa7d4d5f5c",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: Мяут заради кішки Мяузі",
+   "pass": 1
+  },
+  {
+   "id": "93d809f9-edb2-4ada-adf9-a82eda3ad4b6",
+   "why": "violence",
+   "note": "explanation: три покемони загинули в пожежі; excerpt not verbatim",
+   "pass": 1
+  },
+  {
+   "id": "c9c701aa-a803-4ab5-b774-f80ae3a872be",
+   "why": "violence",
+   "note": "«ледь не вбило», покинутий Чармандер",
+   "pass": 1
+  },
+  {
+   "id": "620ae141-6274-44e7-8199-e8d5a1ffc888",
+   "why": "dup_set",
+   "note": "same as b8b943eb (Greninja tongue scarf)",
+   "pass": 1
+  },
+  {
+   "id": "61688a86-3c16-4747-b982-ae166a6a6843",
+   "why": "violence",
+   "note": "кладовище покемонів, Lavender Town Syndrome",
+   "pass": 1
+  },
+  {
+   "id": "c39be334-7968-4794-ae5f-611fdce2b4fd",
+   "why": "violence",
+   "note": "легенда про дитячі самогубства",
+   "pass": 1
+  },
+  {
+   "id": "db2ace5b-c508-4d2a-9fd6-63b070f2eecc",
+   "why": "spoiler",
+   "note": "таємна особа Джованні як лідера стадіону",
+   "pass": 1
+  },
+  {
+   "id": "d06511d3-e024-49a1-83c4-c9f5f9f28604",
+   "why": "spoiler",
+   "note": "таємна особа Джованні; also dup of db2ace5b",
+   "pass": 1
+  },
+  {
+   "id": "dd048bad-914f-460a-a3c2-abd5218b9bfc",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT: Мяут заради кішки Мяузі",
+   "pass": 1
+  },
+  {
+   "id": "885ce605-5f06-4190-849d-847557fb3980",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT names Logan Paul with the Pikachu Illustrator card",
+   "pass": 1
+  },
+  {
+   "id": "7a76af47-ba5b-467d-86a3-ac339071a136",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT Jigglypuff song/sleep + marker",
+   "pass": 1
+  },
+  {
+   "id": "9219d4bc-4d07-4515-b80f-5a9fd441eba3",
+   "why": "spoiler",
+   "note": "The explanation says Sada's name comes from 'pasado' (past) and Turo's from 'futuro' (future). That hints at a secret identity and twist in Scarlet and Violet, so I dropped it as a spoiler.",
+   "pass": 2
+  },
+  {
+   "id": "b7aeb380-ef01-488c-84e7-8445551f0c84",
+   "why": "spoiler",
+   "note": "Question and explanation reveal the outcome of an episode's plot (Ash's Squirtle leaving Ash to lead the squad); the official Ukrainian name «Банда Сквіртлів» is also unverified.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "9a24b07d-d02c-4bfa-9932-4623353f049a",
+   "field": "source_url",
+   "new": "https://bulbapedia.bulbagarden.net/wiki/Professor_Elm",
+   "why": "The fact is right (Elm is named after the elm tree, 'в'яз'). The source is Giant Bomb, a fan wiki, so I replaced it with Bulbapedia."
+  }
+ ]
+}

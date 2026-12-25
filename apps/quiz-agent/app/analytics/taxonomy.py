@@ -10,11 +10,18 @@ data type.
 
 from __future__ import annotations
 
+# 2026-12-02: keys on both quiz funnel events. game_kind = solo | together |
+# kids | daily | pack | shared (the question reports' words); build_channel =
+# testflight | app_store from the session (``analytics/session_kind.py``):
+# only those two, since the server cannot tell a debug build from TestFlight.
+QUIZ_ROUND_PROPERTIES = frozenset({"game_kind", "build_channel"})
+
 # Emitted by this API, where the truth lives.
 SERVER_EVENTS: dict[str, frozenset[str]] = {
     # #236 family round: age_band = the round's content setting (never a
     # property of the player); repeats = it replays questions played before.
-    "quiz_started": frozenset(
+    "quiz_started": QUIZ_ROUND_PROPERTIES
+    | frozenset(
         {
             "category",
             "language",
@@ -35,6 +42,10 @@ SERVER_EVENTS: dict[str, frozenset[str]] = {
             "difficulty",
             "route",
             "is_regrade",
+            # 263.7: the parser found no answer in the words; graded as one anyway
+            "was_unclear",
+            # #255.5: the player took the point for a rejected answer
+            "self_accepted",
             "question_index",
             # #208.3: voice route stage durations (ms)
             "stt_ms",
@@ -48,9 +59,8 @@ SERVER_EVENTS: dict[str, frozenset[str]] = {
             "age_band",
         }
     ),
-    "quiz_completed": frozenset(
-        {"reason", "questions_asked", "score", "is_pack", "age_band"}
-    ),
+    "quiz_completed": QUIZ_ROUND_PROPERTIES
+    | frozenset({"reason", "questions_asked", "score", "is_pack", "age_band"}),
     "quota_hit": frozenset({"stage", "questions_used", "questions_limit", "plan"}),
     # 2026-11-21: a voice answer met the spent free voice allowance; enforced =
     # it was refused (false: a build the refusal is not switched on for).
@@ -59,18 +69,30 @@ SERVER_EVENTS: dict[str, frozenset[str]] = {
     ),
     # #240: reason = why the voice answer was turned away (see the doc);
     # transcript_chars = its length, never the text.
-    "transcription_failed": frozenset({"reason", "question_id", "transcript_chars"}),
+    # #249.5: multiplayer + room_id when the answer came from a game together.
+    "transcription_failed": frozenset(
+        {
+            "reason",
+            "question_id",
+            "transcript_chars",
+            "multiplayer",
+            "room_id",
+            "stt_fallback",
+        }
+    ),
     # #212.5: game together. Under the host (created, finished) or the
     # guest (joined; via = nearby | qr | link).
-    "room_created": frozenset({"room_id"}),
+    "room_created": frozenset({"room_id", "age_band"}),
     "room_joined": frozenset({"room_id", "via"}),
-    "room_finished": frozenset({"room_id", "reason", "players", "questions_asked"}),
+    "room_finished": frozenset(
+        {"room_id", "reason", "players", "questions_asked", "age_band"}
+    ),
     # #232.2: the host's finished custom pack became a game together.
     "room_with_pack": frozenset({"room_id"}),
     # #240.9: the first question of a game together was served (players incl.
     # the host; rematch = "play again" with the same people), and the host
     # started such a "play again" after a finished game.
-    "room_started": frozenset({"room_id", "players", "rematch"}),
+    "room_started": frozenset({"room_id", "players", "rematch", "age_band"}),
     "room_rematch": frozenset({"room_id", "players"}),
     # #232: share a quiz by link. kind = round | daily | pack; opened under the
     # player who starts it (source app) or anonymously from the website's play
@@ -82,6 +104,23 @@ SERVER_EVENTS: dict[str, frozenset[str]] = {
     # people in it besides the player); removed = one person taken out.
     "daily_crew_viewed": frozenset({"members"}),
     "daily_crew_member_removed": frozenset(),
+    # #255: a player reported a problem with a question. reasons = the reason
+    # keys joined by commas; screen = question | result; game_kind = solo |
+    # together | kids | daily | pack | shared; has_text = they wrote or said
+    # something (never the text); answered = the server has their answer;
+    # replaced = it replaced their earlier report of the same question.
+    "question_reported": frozenset(
+        {
+            "question_id",
+            "reasons",
+            "screen",
+            "game_kind",
+            "has_text",
+            "answered",
+            "language",
+            "replaced",
+        }
+    ),
     "store_event": frozenset(
         {"type", "product_id", "environment", "store", "period_type"}
     ),
@@ -94,7 +133,9 @@ CLIENT_COMMON_PROPERTIES = frozenset({"build_channel"})
 # Posted by the app — only what the server cannot observe itself. Each event
 # also allows CLIENT_COMMON_PROPERTIES (merged into CLIENT_EVENTS below).
 _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
-    "app_opened": frozenset({"launch"}),
+    # 2026-12-02: language = the quiz language (sk | cs | en | uk), so
+    # activation and return can be split by market.
+    "app_opened": frozenset({"launch", "language"}),
     "onboarding_finished": frozenset({"outcome", "step"}),
     "quiz_context": frozenset(
         {
@@ -174,11 +215,17 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     # #233: the topic check before a custom pack order answered
     # (verdict = ok | softened | blocked | error).
     "pack_topic_checked": frozenset({"verdict"}),
+    # #256: the custom pack order form opened (source = room_content, the
+    # "own topic for this group" row in the together-game picker).
+    "pack_order_opened": frozenset({"source"}),
     # #213.8: the host changed a rule of a game together (lobby or in game).
     "room_settings_changed": frozenset({"setting", "value", "surface"}),
     # #224.4: the host stayed on a reveal (paused) or let the game go on.
-    "room_pause_changed": frozenset({"paused", "question"}),
-    "room_guest_read_aloud": frozenset({"on", "via"}),
+    # #249.4: phase = reading | answering | revealed (an open question pauses
+    # too); same_network = the join found the guest on the host's network
+    # (true | false | unknown), which set the read-aloud default.
+    "room_pause_changed": frozenset({"paused", "question", "phase"}),
+    "room_guest_read_aloud": frozenset({"on", "via", "same_network"}),
     # #240.9: the host's phone closed a game together (reason = finished |
     # host_left | never_started | expired), and the share sheet opened on the
     # final ranking (role = host | guest).
@@ -202,6 +249,20 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     "voice_limit_notice_shown": frozenset(),
     "home_round_length_changed": frozenset({"questions"}),
     "question_skipped": frozenset({"quick"}),
+    # #255: the question report sheet opened from the quiz ⋯ menu (screen =
+    # question | result); a sent report is the server's question_reported.
+    "question_report_opened": frozenset({"screen"}),
+    # #255 step 255.5: "Give me the point" tapped after a report that said the
+    # answer should have counted (outcome = ok | failed | refused).
+    "answer_accept_tapped": frozenset({"outcome"}),
+    # #253.1: a quick game's time ran out on a question (mode = voice | silent,
+    # kind = open | mcq, draft_sent = a typed answer not sent yet went out).
+    # #263.7: retried = the question had its one "didn't catch that" re-ask.
+    "quick_answer_timed_out": frozenset({"mode", "kind", "draft_sent", "retried"}),
+    # #263.7 — beta feedback 2026-12-14: a spoken answer was not captured
+    # (code = silence | not_understood | mcq_unmatched, heard_speech = the
+    # voice detector heard the player, outcome = retry | sheet | timeout).
+    "answer_retry": frozenset({"quick", "code", "heard_speech", "outcome"}),
     # #204.9: one per recorded answer, for the automatic voice-settings test.
     "answer_captured": frozenset(
         {
@@ -241,6 +302,11 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
             "mic_open_delay_ms",
             "peak_db",
             "mic_permission",
+            # #263.9: mic_warm = the mic engine already ran when the answer
+            # started being kept; prompt_to_capture_ms = end of the spoken
+            # "Answer." / retry line → first kept buffer (absent without one).
+            "mic_warm",
+            "prompt_to_capture_ms",
         }
     ),
     # #236: the "S deťmi" mode on Home. band = the content setting
@@ -254,6 +320,47 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     "extra_category_quiz_started": frozenset({"category"}),
     # action = other_topic | home, on the end-of-round screen of a band round.
     "family_round_end_action": frozenset({"action"}),
+    # #253: the start setup before Home. trigger = first | update | new_day |
+    # manual (away on builds before 2026-12-02); who = this_phone | kids |
+    # multiplayer, pace = fast | explained, sound = voice | quiet (pace and
+    # sound left out when the branch skipped them); changed = an answer
+    # differs from the preselected one (left out on the first launch).
+    "start_setup_shown": frozenset({"trigger"}),
+    "start_setup_completed": frozenset({"who", "pace", "sound", "changed"}),
+    # step = who | age | pace | sound.
+    "start_setup_skipped": frozenset({"step"}),
+    "start_setup_step_viewed": frozenset({"step"}),
+    # source = never_again | same_choices (home_switch was a preview-only
+    # Home switch, removed before release, founder 2026-12-03).
+    "start_setup_auto_show_changed": frozenset({"enabled", "source"}),
+    # #253: the microphone asked for when needed, not on the first launch.
+    # source = setup | quiz_start.
+    "mic_permission_asked": frozenset({"source", "granted"}),
+    # #257.4: the explanation before the permissions when "Voice" is turned on
+    # at Home; outcome = shown | continued | not_now. (mic_permission_asked and
+    # voice_commands_turned_on carry source = home_voice for the answers.)
+    "home_voice_explanation": frozenset({"outcome"}),
+    # #253: the Home "How you play" card opened its sheet.
+    "home_play_settings_opened": frozenset(),
+    # #257.5: a quiz started by saying "start" on Home.
+    "home_voice_start": frozenset(),
+    # Analytics audit batch 2 (2026-12-02): failures the player sees.
+    # context = start | submit | recording | general; kind = offline | timeout
+    # | server | session_lost | bad_response | other; question = 1-based.
+    "error_shown": frozenset({"context", "kind", "question"}),
+    # target = question | explanation | recap.
+    "read_aloud_failed": frozenset({"target"}),
+    # reason = gone | full | offline | other; via = nearby | qr | link.
+    "room_join_failed": frozenset({"reason", "via"}),
+    # source as paywall_viewed.
+    "paywall_products_missing": frozenset({"source"}),
+    # content = quiz_link | ranking; completed = sent (not cancelled); channel =
+    # messages | whatsapp | mail | copy | other, only when completed.
+    "share_sheet_closed": frozenset({"content", "completed", "channel"}),
+    # setting = voice_commands | voice_hints | auto_confirm | thinking_seconds
+    # | auto_advance | reveal_mode | recording_sounds | language; value = the new
+    # bool, number or enum code, never text.
+    "setting_changed": frozenset({"setting", "value"}),
     "voice_experiment_guard": frozenset(
         {"flag", "reason", "from_route", "to_route", "exp_gen"}
     ),

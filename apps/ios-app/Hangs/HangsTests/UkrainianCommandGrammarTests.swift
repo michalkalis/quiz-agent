@@ -34,8 +34,20 @@ struct UkrainianCommandGrammarTests {
             #expect(ukrainian.contextualStrings?.contains(word) == true, "'\(word)' is not in the bias list")
         }
         // Founder 2026-11-22: these are no commands any more, so no bias.
-        for word in ["старт", "стоп", "пауза", "додому"] {
+        for word in ["стоп", "пауза"] {
             #expect(ukrainian.contextualStrings?.contains(word) != true, "'\(word)' must not be biased")
+        }
+        // #257.5: «старт» is Home's Start word again, and only Home's: it is in
+        // the Home bias list and in none of the quiz screens'.
+        #expect(ukrainian.contextualStrings(on: .home)?.contains("старт") == true)
+        for screen: VoiceCommandScreen in [.question, .confirmation, .noAnswer, .error, .setEnd] {
+            #expect(ukrainian.contextualStrings(on: screen)?.contains("старт") != true, "«старт» biased on \(screen)")
+        }
+        // #243 decision 5: «додому» is a command at the round end only, so
+        // only that screen's bias list carries it.
+        #expect(ukrainian.contextualStrings(on: .setEnd)?.contains("додому") == true)
+        for screen: VoiceCommandScreen in [.question, .confirmation, .noAnswer, .error] {
+            #expect(ukrainian.contextualStrings(on: screen)?.contains("додому") != true, "«додому» biased on \(screen)")
         }
     }
 
@@ -190,8 +202,11 @@ struct UkrainianCommandGrammarTests {
         #expect(VoiceCommandLexicon.spokenChips([.again], language: .ukrainian) == ["«ще раз»"])
         #expect(VoiceCommandLexicon.recognizingCaption(.next, language: .ukrainian) == "«пропусти»…")
         #expect(VoiceCommandLexicon.listeningCaption(language: .ukrainian) == "СЛУХАЮ КОМАНДИ")
-        #expect(SpokenPrompt.setFinishedLine(correct: 7, total: 10, commands: [.again], language: .ukrainian)
-            == "Готово, 7 з 10 правильно. Скажи ще раз.")
+        // #248: the Ukrainian round-end line and hint (uk needs a native check).
+        #expect(SpokenPrompt.setFinishedLine(correct: 7, total: 10, commands: [.next, .home], language: .ukrainian)
+            == "Готово. У тебе правильно 7 з 10 відповідей. Хочеш зіграти ще одну вікторину? Скажи: далі. "
+            + "Або відкрити головний екран? Скажи: додому.")
+        #expect(VoiceCommandLexicon.hint(on: .setEnd, language: .ukrainian) == "Скажи «далі» або «додому»")
     }
 
     /// WHY: the app runs from iOS 26, and a device whose dictation lacks

@@ -49,7 +49,7 @@ from quiz_shared.llm import factory as llm_factory
 
 from app import llm_usage, uk_policy
 from app.corpus import seed_gather
-from app.corpus.fresh_brief import AUDIENCE, freshness_window
+from app.corpus.fresh_brief import AUDIENCE, FUN_FACTS, freshness_window
 from app.corpus.seed_filters import (
     Seed,
     cite_filter,
@@ -106,6 +106,7 @@ A seed is one thing people talked about, one surprising angle a question can ask
 
 What to pick:
 - Fame first: pick a subject an ordinary adult who follows film, TV, music and celebrities only loosely has heard of, then find the surprising angle.
+- {fun_facts}
 - {scene}
 - Freshness: most seeds are about things that happened or came out {window}; the rest may be surprising facts about mega-famous films, songs, shows or games.
 - Skip award categories ("who won X"), directors, producers, puppeteers and other crew (famous singers and songwriters are fine), and topics only US audiences or fans would know.
@@ -151,6 +152,7 @@ def build_pick_prompt(
         today=today.isoformat(),
         count=TARGET_CANDIDATES,
         audience=AUDIENCE[lang],
+        fun_facts=FUN_FACTS,
         scene=_SCENE[lang],
         window=freshness_window(today),
         wiki=WIKI_LANGUAGE[lang],

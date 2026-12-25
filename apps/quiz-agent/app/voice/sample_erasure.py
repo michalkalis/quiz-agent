@@ -17,7 +17,7 @@ import logging
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ..db.models import VoiceSample
+from ..db.models import SttShadowPair, VoiceSample
 from .sample_storage import VoiceSampleStorage
 
 logger = logging.getLogger(__name__)
@@ -56,3 +56,10 @@ async def erase_voice_samples(
         delete(VoiceSample).where(VoiceSample.user_id.in_(subject_ids))
     )
     return len(keys)
+
+
+async def erase_stt_shadow_pairs(session: AsyncSession, subject_ids: list[str]) -> None:
+    """Beta shadow recognition pairs (2026-12-10): rows only, same transaction."""
+    await session.execute(
+        delete(SttShadowPair).where(SttShadowPair.user_id.in_(subject_ids))
+    )

@@ -101,6 +101,8 @@ import os
         // when shouldFailPlayback throws (the attempt still happened).
         var playOpusCallCount = 0
         var lastPlayedData: Data?
+        /// Every clip handed to `playOpusAudio`, in order.
+        var playedData: [Data] = []
 
         /// Stop spy (tap-to-replay restart contract): proves an in-flight TTS was
         /// actually stopped before the restarted playback, which is otherwise
@@ -139,8 +141,19 @@ import os
         /// the command window on Home applies the mixable, non-ducking session.
         var setupQuietListeningSessionCallCount = 0
 
-        func setupQuietListeningSession() throws {
+        /// Holds the quiet switch in flight until the test calls `releaseQuietSwitch()`.
+        var holdsQuietSwitch = false
+        private var heldQuietSwitch: CheckedContinuation<Void, Never>?
+
+        func setupQuietListeningSession() async throws {
             setupQuietListeningSessionCallCount += 1
+            guard holdsQuietSwitch else { return }
+            await withCheckedContinuation { heldQuietSwitch = $0 }
+        }
+
+        func releaseQuietSwitch() {
+            heldQuietSwitch?.resume()
+            heldQuietSwitch = nil
         }
 
         var setupPlaybackOnlySessionCallCount = 0
@@ -233,6 +246,7 @@ import os
         func playOpusAudio(_ data: Data) async throws -> TimeInterval {
             playOpusCallCount += 1
             lastPlayedData = data
+            playedData.append(data)
             if shouldFailPlayback {
                 throw AudioError.playbackFailed
             }
@@ -262,6 +276,12 @@ import os
         /// in flight until `stopPlayback()`, with no timer to race.
         var holdsPlaybackUntilStopped = false
         private var stoppableClip: CheckedContinuation<Bool, Never>?
+
+        /// #243.4: the held clip plays to its end (its caller returns normally).
+        func finishHeldClip() {
+            stoppableClip?.resume(returning: true)
+            stoppableClip = nil
+        }
 
         private(set) var isPlaybackPaused = false
         private var heldClip: CheckedContinuation<Bool, Never>?

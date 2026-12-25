@@ -101,6 +101,7 @@ class PersistStage:
                 result = await session.execute(stmt)
                 inserted = result.rowcount or 0
 
+            _flush_factcheck(order, ctx)
             await session.commit()
 
         ctx.pack_id = pack.id
@@ -209,6 +210,7 @@ class PersistStage:
                 inserted = (await session.execute(stmt)).rowcount or 0
             pack.actual_count = (pack.actual_count or 0) + inserted
             pack.generation_status = "generating"
+            _flush_factcheck(order, ctx)
             # Job progress = share of the pack that is playable; the client's
             # bar tracks questions ready, not which stage is running.
             if order.job_id is not None:
@@ -226,6 +228,20 @@ class PersistStage:
         )
         return pack
 
+    async def record_factcheck(self, ctx: OrderContext) -> None:
+        """Write fact-check counts that no batch carried (a round whose
+        survivors were all dropped, or the round before a shortfall failure)."""
+        if not (ctx.factcheck_passed or ctx.factcheck_dropped):
+            return
+        async with self._session_factory() as session:
+            order = await session.get(
+                GenerationOrder, ctx.order_id, with_for_update=True
+            )
+            if order is None:
+                raise LookupError(f"GenerationOrder {ctx.order_id} not found")
+            _flush_factcheck(order, ctx)
+            await session.commit()
+
     async def finalize(self, ctx: OrderContext, status: str) -> QuestionPack | None:
         """Close the pack: `complete` (all rounds done) or `failed`. Stamps
         `generated_at` so the row reads like a single-shot pack. No-op when
@@ -233,6 +249,21 @@ class PersistStage:
         if ctx.pack_id is None:
             return None
         return await mark_pack(self._session_factory, ctx.pack_id, status)
+
+
+def _flush_factcheck(order: GenerationOrder, ctx: OrderContext) -> None:
+    """#256.3: add this attempt's unsaved fact-check counts to the order's
+    running totals (NULL counts as 0) and zero them on the context."""
+    if not (ctx.factcheck_passed or ctx.factcheck_dropped):
+        return
+    order.factcheck_passed_count = (
+        order.factcheck_passed_count or 0
+    ) + ctx.factcheck_passed
+    order.factcheck_dropped_count = (
+        order.factcheck_dropped_count or 0
+    ) + ctx.factcheck_dropped
+    ctx.factcheck_passed = 0
+    ctx.factcheck_dropped = 0
 
 
 async def mark_pack(

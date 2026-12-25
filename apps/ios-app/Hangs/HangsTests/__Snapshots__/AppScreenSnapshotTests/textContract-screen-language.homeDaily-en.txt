@@ -1,87 +1,46 @@
 # texts
-daily challenge · Oct 15
-Five questions. The same for everyone.
-Play today
-Quiz
-Choose several
+setup-voice
+Voice
+Listens for commands
+setup-timed
+Timed
+No countdown
+Daily challenge
+5 questions
+Play
+Category
 All Categories
-8 questions
+Category
 All Categories
-Science & Nature
-8 questions
-Science & Nature
-History
-8 questions
-History
-Geography
-8 questions
-Geography
-Movies & Music
-8 questions
-Movies & Music
-Sports
-8 questions
-Sports
-Food & Drink
-8 questions
-Food & Drink
-Pop Culture
-8 questions
-Pop Culture
-English
-Slovenčina
-Čeština
-Quiz language
-Slovenčina
-Quiz language
-Slovenčina
+Difficulty
 Easy
 Medium
 Hard
 Random
 Difficulty
+Difficulty
+Easy
+Medium
+Hard
 Random
 Difficulty
-Random
-5
-8
-10
-15
-Number of questions
-8
-Number of questions
-8
-Quick quiz
-After "Next": next question, no explanation
-
-No sound
-Read the questions, type the answers
-
+Volume
+All quiz settings
+Profile
 trubbo
 Settings
 Start
 # identifiers
+home.tile.voice
+home.tile.timed
 home.daily
+home.daily.questionCount
 home.daily.play
-home.categories.chooseSeveral
-home.categoryDeck
-home.categoryDeck.previous
-home.categoryDeck.next
-home-language-menu
-home.language.en
-home.language.sk
-home.language.cs
-home-difficulty-menu
-home.difficulty.easy
-home.difficulty.medium
-home.difficulty.hard
-home.difficulty.random
-home.questionCount
-home.questionCount.5
-home.questionCount.8
-home.questionCount.10
-home.questionCount.15
-home.quickGame
-home.silentMode
+home-categories-menu
+home.difficulty
+home.difficulty
+home.volume
+home.allSettings
+home.profile
 home.settings
 home.startQuiz

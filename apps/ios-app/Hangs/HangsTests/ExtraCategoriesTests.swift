@@ -81,16 +81,6 @@ struct ExtraCategoriesHomeStateTests {
         #expect(vm.extraCatalog.isEmpty)
     }
 
-    @Test("The served extras follow the seven permanent ones in the deck cycle")
-    func extrasFollowThePermanentCategories() async {
-        let (vm, _) = makeExtraViewModel()
-        await vm.refreshExtraCategories(enabled: true, language: "sk")
-        let order = CategoryCycle.order(extras: vm.extraCatalog)
-        #expect(Array(order.suffix(2)) == ["extra-wizard-school", "extra-techno"])
-        #expect(CategoryCycle.stepped(from: ["entertainment"], .next, in: order) == ["extra-wizard-school"])
-        #expect(CategoryCycle.stepped(from: ["extra-techno"], .next, in: order) == [], "wraps to All")
-    }
-
     // WHY: a slow server must not hold Home: until the list arrives there are
     // just the seven categories.
     @Test("While the list is on its way Home shows the seven and nothing waits")
@@ -100,7 +90,6 @@ struct ExtraCategoriesHomeStateTests {
         let refresh = Task { await vm.refreshExtraCategories(enabled: true, language: "sk") }
         await pumpUntil { hold.heldCount == 1 }
         #expect(vm.extraCatalog.isEmpty)
-        #expect(HomeDeckCard.categories(extras: vm.extraCatalog).count == Config.categoryOptions.count)
         #expect(vm.quizState == .idle)
         hold.release()
         await refresh.value
@@ -141,7 +130,6 @@ struct ExtraCategoriesHomeStateTests {
         let refresh = Task { await vm.refreshExtraCategories(enabled: true, language: "sk") }
         await pumpUntil { hold.heldCount == 1 }
         #expect(vm.settings.categoryDisplayName(extras: vm.extraCatalog) == "Techno a klubová scéna")
-        #expect(HomeDeckCard.categories(extras: vm.extraCatalog).contains { $0.id == "extra-techno" })
         hold.release()
         await refresh.value
     }

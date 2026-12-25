@@ -65,7 +65,10 @@ struct HomeViewInspectorTests {
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
 
-            for id in ["home-language-menu", "home-difficulty-menu", "home.questionCount", "home.quickGame", "home.categories.chooseSeveral"] {
+            // #257.3: the tiles, the category row and difficulty are rows on
+            // Home; round length, language and answer timing sit behind
+            // "All quiz settings".
+            for id in ["home.tile.voice", "home.tile.timed", "home-categories-menu", "home.difficulty", "home.allSettings"] {
                 #expect(throws: Never.self) {
                     try tree.find(viewWithAccessibilityIdentifier: id)
                 }
@@ -129,6 +132,20 @@ struct HomeViewInspectorTests {
         }
     }
 
+    /// The toolbar button with this identifier. Looked up by identifier, not
+    /// position, so adding or moving a toolbar item cannot break the tests.
+    private func toolbarButton(_ view: HomeView, id: String) throws -> InspectableView<ViewType.Button> {
+        let toolbar = try view.inspect().scrollView().toolbar()
+        // Out-of-range items throw and are skipped.
+        for index in 0..<6 {
+            if let button = try? toolbar.item(index).button(),
+               (try? button.accessibilityIdentifier()) == id {
+                return button
+            }
+        }
+        throw InspectionError.viewNotFound(parent: "Home toolbar: no button \(id)")
+    }
+
     /// WHY (TestFlight build 90): Home had no way into Settings, so changing
     /// e.g. the round length meant finding the Profile tab. The gear must be
     /// there and must open Settings.
@@ -138,27 +155,37 @@ struct HomeViewInspectorTests {
         let view = HomeView(viewModel: makeViewModel(), onOpenSettings: { opened += 1 })
 
         try await ViewHosting.host(view) {
-            // The gear is a navigation-bar item (after the logo): the tree
-            // search does not enter the toolbar, so the test opens it there.
-            let gear = try view.inspect().scrollView().toolbar().item(1).button()
-            #expect(try gear.accessibilityIdentifier() == "home.settings")
-            try gear.tap()
+            // Navigation-bar items are not reached by the tree search.
+            try toolbarButton(view, id: "home.settings").tap()
         }
         #expect(opened == 1)
     }
 
-    /// WHY: at accessibility text sizes the deck and its "Choose several"
-    /// hide, so the categories must get their own row in the list, or there
-    /// is no way to pick one on Home.
-    @Test("at accessibility text sizes the categories get a row in the list")
-    func categoriesRowAtAccessibilitySizes() async throws {
+    /// WHY: Home has no tab bar any more; the Profile button at the top left
+    /// is the only way into Profile, so it must call the open-Profile handler.
+    @Test("Home's Profile button opens Profile")
+    func profileButtonOpensProfile() async throws {
+        var opened = 0
+        let view = HomeView(viewModel: makeViewModel(), onOpenProfile: { opened += 1 })
+
+        try await ViewHosting.host(view) {
+            try toolbarButton(view, id: "home.profile").tap()
+        }
+        #expect(opened == 1)
+    }
+
+    /// WHY: the large-text layout stacks the two tiles; the player must
+    /// still reach both switches and the category row there.
+    @Test("at accessibility text sizes the tiles and the category row are still there")
+    func tilesAtAccessibilitySizes() async throws {
         let view = HomeView(viewModel: makeViewModel())
             .environment(\.dynamicTypeSize, .accessibility2)
 
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "home-categories-menu") }
-            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "home.categories.chooseSeveral") }
+            for id in ["home.tile.voice", "home.tile.timed", "home-categories-menu", "home.startQuiz"] {
+                #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: id) }
+            }
         }
     }
 

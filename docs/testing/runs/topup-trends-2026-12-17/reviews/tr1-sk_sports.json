@@ -1,0 +1,15 @@
+{
+ "keep": [
+  "a9b53a5a-fee7-4a06-98a5-827e4b5cc1d3",
+  "3278b342-4009-4022-b275-f6d223ebca8f"
+ ],
+ "drop": [
+  {
+   "id": "a91b2628-d785-4ec0-9885-68d5a4287085",
+   "why": "dup_set",
+   "note": "Same 2022 draft fact as a9b53a5a, whose question already says Slafkovsky went before Nemec. This one is also an easy 50/50, so a9b53a5a is the better row.",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

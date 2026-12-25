@@ -29,9 +29,20 @@ struct QuestionPage {
         app.buttons["question.skip"]
     }
 
+    /// The quick game's "Skipped, correct: X" note over the next question
+    /// (a button for VoiceOver, so queried across element types).
+    var quickSkipNote: XCUIElement {
+        app.descendants(matching: .any)["question.quickSkipNote"]
+    }
+
     /// Hidden state probe (DEBUG only). Returns the current QuizState case name.
     var stateLabel: XCUIElement {
         app.staticTexts["question.state"]
+    }
+
+    /// "1/10" — which question of the round is up.
+    var counter: XCUIElement {
+        app.staticTexts["question.counter"]
     }
 
     var closeButton: XCUIElement {
@@ -57,6 +68,21 @@ struct QuestionPage {
         app.buttons["question.textSubmit"]
     }
 
+    /// Free tier split (2026-11-21): the once-a-month "voice answers used up"
+    /// notice and its quiet Trubbo Plus link.
+    var voiceLimitNotice: XCUIElement {
+        app.staticTexts["question.voiceLimitNotice"]
+    }
+
+    var voiceLimitPlusLink: XCUIElement {
+        app.buttons["question.voiceLimitPlus"]
+    }
+
+    /// #256 voice-only limit: the notice's "More voice" button (the paywall).
+    var voiceLimitMoreVoice: XCUIElement {
+        app.buttons["question.voiceLimitMoreVoice"]
+    }
+
     /// Current value of the hidden state probe ("" when the probe is absent,
     /// e.g. on Home).
     var stateValue: String {
@@ -68,26 +94,12 @@ struct QuestionPage {
         app.buttons["mcq.option.\(key)"]
     }
 
-    /// The docked ANSWER ListenBar (#125 — replaced the old listening pill).
-    /// Queried across element types: the caption is a combined a11y element,
-    /// not a button.
-    ///
-    /// #132 Track B docked the think-phase countdown in the SAME `listen-bar`
-    /// element ("THINK — LISTENING IN N S"), so the identifier alone no longer
-    /// tells "the mic is live" from "the mic is about to go live". Match the
-    /// answer-mode caption instead — it is the only one that opens with
-    /// "Listening —" (command mode reads "LISTENING FOR COMMANDS" / "LISTENING").
-    ///
-    /// Case-INSENSITIVE since #171 Track I: the bar uppercases its caption with
-    /// `.textCase(.uppercase)`, a display modifier that never reaches the a11y
-    /// label, and the MCQ caption's source key is now mixed case ("Listening —
-    /// say A–D or the answer"). Matching the rendered casing made this page
-    /// object silently blind to the MCQ bar.
+    /// The answer mic is live. #257.2: the hint bar is gone, so the one surface
+    /// that says it is the pink "Listening…" button, `question.stop` (tapping it
+    /// ends the recording). Kept under its old name: RS scenarios read it as
+    /// "the mic is live", not as a bar.
     var answerListenBarExists: Bool {
-        let predicate = NSPredicate(
-            format: "identifier == %@ AND label BEGINSWITH[c] %@", "listen-bar", "listening —"
-        )
-        return app.descendants(matching: .any).matching(predicate).count > 0
+        stopButton.exists
     }
 
     /// Wait for the question screen to appear (question.text must exist).
@@ -125,13 +137,30 @@ struct QuestionPage {
         XCTAssertEqual(result, .completed, "QuestionPage: still in '\(state)' after \(timeout)s")
     }
 
-    /// Label of the ANSWER ListenBar (nil while the bar is absent or in a
-    /// non-answer mode). Same case-insensitive match as `answerListenBarExists`.
-    var answerListenBarLabel: String? {
-        let predicate = NSPredicate(
-            format: "identifier == %@ AND label BEGINSWITH[c] %@", "listen-bar", "listening —"
+    /// Wait until the counter reads `label` ("2/5"): the round has reached
+    /// that question, not merely kept the previous one on screen.
+    func waitForCounter(_ label: String, timeout: TimeInterval = 20, scenario: String) {
+        let reached = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", label), object: counter)
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [reached], timeout: timeout), .completed,
+            "\(scenario): the counter reads '\(counter.exists ? counter.label : "-")', expected '\(label)'"
         )
-        let bar = app.descendants(matching: .any).matching(predicate).firstMatch
-        return bar.exists ? bar.label : nil
+    }
+
+    /// Skip, then wait until the round has moved on: the counter shows another
+    /// number, or is gone because the round ended. The old question's text is
+    /// still on screen right after a skip, so "the next question exists" would
+    /// let the next loop pass tap the outgoing question (#264.2).
+    func skipAndWaitForNext(timeout: TimeInterval = 15, scenario: String) {
+        XCTAssertTrue(counter.waitForExistence(timeout: timeout), "\(scenario): question.counter missing before the skip")
+        let before = counter.label
+        skipButton.waitAndTap()
+        let moved = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == false OR label != %@", before), object: counter
+        )
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [moved], timeout: timeout), .completed,
+            "\(scenario): the counter still reads '\(before)' after the skip"
+        )
     }
 }

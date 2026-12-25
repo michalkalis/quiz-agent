@@ -65,8 +65,8 @@ def question_to_dict(question: Question) -> Dict[str, Any]:
 def _with_option_labels(question_dict: Dict[str, Any]) -> Dict[str, Any]:
     """Stamp ``option_labels`` for the options this dict actually serves (#185 G).
 
-    Recomputed whenever the options change (translation), because the label
-    scheme depends on the option text: numbers → letters.
+    Recomputed whenever the options change (translation), because how the voice
+    reads the labels depends on the option text (numbers → ordinal words).
     """
     options = question_dict.get("possible_answers")
     if options:
@@ -262,6 +262,20 @@ async def translated_question_payload(
     A ``language_dependent`` question in a non-English session is still served
     (see ``_flag_language_dependent``), but it is reported to Sentry first.
     """
+    if question.language == language:
+        # #192: a native custom-pack question is already written in the
+        # session's language — nothing to translate (a "translation" of Slovak
+        # into Slovak only rewords it), and its wordplay belongs here.
+        return (
+            apply_review_badge(
+                question_to_dict(question),
+                question,
+                None,
+                language=language,
+                build_channel=build_channel,
+            ),
+            None,
+        )
     if language != "en" and question.language_dependent:
         _flag_language_dependent(question, language, session_id)
     question_dict = question_to_dict(question)

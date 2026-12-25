@@ -1,7 +1,9 @@
-# Fly.io configuration for quiz-pack-api — STAGING (issue #101 §3.2).
-# Needed because a TestFlight sandbox pack purchase fails JWS verification
-# against prod's storekit_environment=Production.
+# Fly.io configuration for quiz-pack-api — STAGING (backend only; #193 task
+# 193.10). Runbook: docs/setup/staging.md.
 # Deploy from repository root: `fly deploy -c apps/quiz-pack-api/fly.staging.toml`.
+# The worker group is kept at 0 machines (`fly scale count worker=0`): an idle
+# worker runs 24/7 (~$3/month) and its sweep would re-run copied prod orders
+# on paid LLM keys. Scale it to 1 only while rehearsing pack generation.
 app = "quiz-pack-api-staging"
 primary_region = "cdg"
 
@@ -9,12 +11,26 @@ primary_region = "cdg"
   dockerfile = "Dockerfile"
   build_context = "../.."
 
+# Same as prod: migrate before rollout, so a migration is rehearsed here first.
+[deploy]
+  release_command = "alembic upgrade head"
+
 [env]
   ENVIRONMENT = "staging"
 
 [processes]
   web = "uvicorn app.main:app --host 0.0.0.0 --port 8003"
   worker = "arq app.worker.WorkerSettings"
+
+# #207 207.29: the worker restarts after ANY exit, however often. Fly's default
+# (on-failure, 10 tries in 5 min) gave up during the 2026-10-16 host crash:
+# Redis and Postgres were unreachable for ~5 min, every boot exited within
+# seconds, and the worker then stayed stopped for 2.5 days. A requested stop
+# (`fly machine stop`) is still honoured. The web group keeps the default:
+# it scales to zero and is woken by the proxy.
+[[restart]]
+  policy = "always"
+  processes = ["worker"]
 
 [[vm]]
   processes = ["web", "worker"]

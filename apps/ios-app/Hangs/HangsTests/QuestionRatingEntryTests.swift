@@ -36,6 +36,57 @@ struct BuildChannelTests {
         #expect(BuildChannel.debugSurfacesEnabled(receiptURL: testFlight, isDebugBuild: false))
         #expect(BuildChannel.debugSurfacesEnabled(receiptURL: appStore, isDebugBuild: true))
     }
+
+    /// #209: App Review installs with a sandbox receipt, exactly like a
+    /// TestFlight tester. Only the compile-time App Store variant tells them
+    /// apart, so it must win over the receipt AND over a debug build, or the
+    /// reviewer sees the tester surfaces (guideline 2.2 rejection).
+    @Test("the App Store variant hides tester surfaces even with a sandbox receipt")
+    func appStoreVariantWins() {
+        let sandbox = URL(string: "file:///app/StoreKit/sandboxReceipt")!
+
+        #expect(BuildChannel.debugSurfacesEnabled(receiptURL: sandbox, isDebugBuild: false, isAppStoreBuild: true) == false)
+        #expect(BuildChannel.debugSurfacesEnabled(receiptURL: sandbox, isDebugBuild: true, isAppStoreBuild: true) == false)
+        #expect(BuildChannel.isTestFlight(receiptURL: sandbox, isAppStoreBuild: true) == false)
+        // The TestFlight build (no flag) keeps every tester surface.
+        #expect(BuildChannel.debugSurfacesEnabled(receiptURL: sandbox, isDebugBuild: false, isAppStoreBuild: false))
+        #expect(BuildChannel.isTestFlight(receiptURL: sandbox, isAppStoreBuild: false))
+    }
+
+    /// The test host is the TestFlight variant: if the flag leaked into it,
+    /// every gate test above would silently test the wrong build.
+    @Test("the test build is not the App Store variant")
+    func testHostIsNotAppStoreVariant() {
+        #expect(BuildChannel.isAppStoreBuild == false)
+    }
+}
+
+// MARK: - App Store variant: update gate (#209)
+
+@Suite("App Store variant — minimum version (#209)")
+@MainActor
+struct AppStoreVariantMinimumVersionTests {
+    /// App Review's sandbox receipt must not make the App Store build obey the
+    /// TestFlight minimum: a high `min_version_testflight` would lock the
+    /// reviewer out behind "update required".
+    @Test("the App Store variant uses the App Store minimum, not the TestFlight one")
+    func appStoreVariantUsesAppStoreMinimum() async {
+        let sandbox = URL(string: "file:///app/StoreKit/sandboxReceipt")!
+        let config = RemoteAppConfig(
+            minVersionAppStore: "1.0",
+            minVersionTestflight: "99.0",
+            ordersEnabled: true,
+            notice: nil
+        )
+        let store = AppConfigStore(
+            fetch: { config },
+            defaults: UserDefaults(suiteName: "AppStoreVariantMinimumVersionTests.\(UUID().uuidString)")!,
+            appVersion: "1.1",
+            isTestFlight: BuildChannel.isTestFlight(receiptURL: sandbox, isAppStoreBuild: true)
+        )
+        await store.refresh()
+        #expect(store.updateRequired == false)
+    }
 }
 
 // MARK: - Entry affordance on the two quiz screens
@@ -82,43 +133,28 @@ struct QuestionRatingEntryTests {
     func questionScreenHasNoFloatingChip(gateOpen: Bool) async throws {
         let view = QuestionView(viewModel: makeAskingViewModel(), ratingEntry: makeEntry(enabled: gateOpen))
         try await ViewHosting.host(view) {
-            #expect(throws: (any Error).self, "the overlay chip is what collided with the category") {
-                _ = try view.inspect().find(viewWithAccessibilityIdentifier: "rating.entry")
-            }
+            #expect(
+                (try? QuizToolbarInspection.bodyOccurrences(of: "rating.entry", in: view)) == 0,
+                "the overlay chip is what collided with the category"
+            )
             #expect(QuizToolbarInspection.hasToolbar(view), "it lives under the ⋯ menu now")
         }
     }
 
-    @Test("result screen shows the rating chip when the gate is open")
-    func resultScreenShowsChipWhenEnabled() async throws {
-        let view = ResultView(viewModel: makeResultViewModel(), ratingEntry: makeEntry(enabled: true))
+    /// #188 G9 (D9) did for the result what #173 did for the question: the
+    /// floating chips were what the result counter collided with at large text.
+    /// The row's gating is pinned on the menu component itself
+    /// (`QuizToolbarTests.overflowMenuGating`).
+    @Test("the result screen no longer overlays a floating rating chip",
+          arguments: [true, false])
+    func resultScreenHasNoFloatingChip(gateOpen: Bool) async throws {
+        let view = ResultView(viewModel: makeResultViewModel(), ratingEntry: makeEntry(enabled: gateOpen))
         try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(viewWithAccessibilityIdentifier: "rating.entry")
-            }
-        }
-    }
-
-    @Test("result screen hides the rating chip when the gate is closed")
-    func resultScreenHidesChipWhenDisabled() async throws {
-        let view = ResultView(viewModel: makeResultViewModel(), ratingEntry: makeEntry(enabled: false))
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: (any Error).self, "an App Store build must render no rating affordance") {
-                try tree.find(viewWithAccessibilityIdentifier: "rating.entry")
-            }
-        }
-    }
-
-    @Test("default construction (no entry passed) renders no chip at all")
-    func defaultConstructionHasNoChip() async throws {
-        let view = ResultView(viewModel: makeResultViewModel())
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: (any Error).self) {
-                try tree.find(viewWithAccessibilityIdentifier: "rating.entry")
-            }
+            #expect(
+                (try? QuizToolbarInspection.bodyOccurrences(of: "rating.entry", in: view)) == 0,
+                "the overlay chip is what collided with the counter"
+            )
+            #expect(QuizToolbarInspection.hasToolbar(view), "it lives under the ⋯ menu now")
         }
     }
 

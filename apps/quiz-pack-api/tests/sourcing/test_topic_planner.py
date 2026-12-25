@@ -34,14 +34,9 @@ from app.sourcing.topic_planner import TopicPlanner
 
 
 def _fake_client(content: str) -> SimpleNamespace:
-    """Minimal stand-in for the lazy ``openai_client`` the planner builds."""
-    resp = SimpleNamespace(
-        choices=[SimpleNamespace(message=SimpleNamespace(content=content))]
-    )
+    """Minimal stand-in for the lazy ``chat_model`` the planner builds."""
     return SimpleNamespace(
-        chat=SimpleNamespace(
-            completions=SimpleNamespace(create=AsyncMock(return_value=resp))
-        )
+        ainvoke=AsyncMock(return_value=SimpleNamespace(content=content))
     )
 
 
@@ -64,11 +59,7 @@ async def test_client_exception_returns_none(monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     planner = TopicPlanner()
     planner._client = SimpleNamespace(
-        chat=SimpleNamespace(
-            completions=SimpleNamespace(
-                create=AsyncMock(side_effect=RuntimeError("boom"))
-            )
-        )
+        ainvoke=AsyncMock(side_effect=RuntimeError("boom"))
     )
 
     assert await planner.propose() is None
@@ -131,3 +122,94 @@ def test_parse_empty_list_returns_none() -> None:
     rather than passing an empty topic list to the sources."""
     assert TopicPlanner()._parse("[]") is None
     assert TopicPlanner()._parse('[123, ""]') is None
+
+
+# --- #203 203.9: sub-themes of a customer pack -----------------------------
+# The same client and contract now sit on the generation path once per order,
+# so the fail-safe matters more there: a planner fault must leave the pack on
+# its whole topic, never fail a paid order.
+
+
+@pytest.mark.asyncio
+async def test_subthemes_capped_at_the_requested_count(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The quota arithmetic assumes at most `count` sub-themes; a chatty model
+    returning more must not inflate the plan. Sub-themes may be longer than a
+    pool topic (a narrow angle needs a few words), up to 80 chars."""
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    planner = TopicPlanner()
+    seventy = "the Weasley family and their many jobs at the Ministry of Magic ok"
+    planner._client = _fake_client(
+        f'["Quidditch rules", "{seventy}", "Hogwarts ghosts", "wands"]'
+    )
+
+    assert await planner.propose_subthemes("Harry Potter", "en", 3) == [
+        "Quidditch rules",
+        seventy,
+        "Hogwarts ghosts",
+    ]
+    prompt = planner._client.ainvoke.call_args.args[0]
+    # Customer text is fenced as data, and the count reaches the model.
+    assert "<request>\nHarry Potter\n</request>" in prompt
+    assert "exactly 3 NARROW sub-themes" in prompt
+
+
+@pytest.mark.asyncio
+async def test_subthemes_none_on_failure_or_empty_request(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    planner = TopicPlanner()
+    planner._client = SimpleNamespace(
+        ainvoke=AsyncMock(side_effect=RuntimeError("boom"))
+    )
+    assert await planner.propose_subthemes("Harry Potter", "sk", 9) is None
+    # Nothing to split → no model call at all.
+    assert await planner.propose_subthemes("  ", "en", 9) is None
+    assert planner._client.ainvoke.await_count == 1
+
+
+# --- #236: a child-band pack's sub-themes ------------------------------------
+# Second trial 2026-11-17: "Harry Potter through the real world: owls, potion
+# chemistry, real models for creatures and places" came back 3 of 4 about owls.
+# A child pack's planner must ask for small sub-themes and cover every angle
+# the request names; the adult planner prompt must not move a byte.
+
+# sha256 of the adult sub-theme prompt rendered by origin/main 61fe7bdc
+# (count=9, Slovak, "Harry Potter"), before the child wording existed.
+_ADULT_SUBTHEME_PROMPT_SHA = (
+    "0d1c10270ab72ad0bae57588a95f2574afa198828421bd193909448e27aadb66"
+)
+
+
+async def _subtheme_prompt(monkeypatch: pytest.MonkeyPatch, **kw) -> str:
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    planner = TopicPlanner()
+    planner._client = _fake_client('["a", "b", "c"]')
+    await planner.propose_subthemes("Harry Potter", "sk", 9, **kw)
+    return planner._client.ainvoke.call_args.args[0]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kw", [{}, {"audience": None}, {"audience": "adults"}])
+async def test_adult_subtheme_prompt_is_unchanged(
+    monkeypatch: pytest.MonkeyPatch, kw
+) -> None:
+    import hashlib
+
+    prompt = await _subtheme_prompt(monkeypatch, **kw)
+    assert hashlib.sha256(prompt.encode()).hexdigest() == _ADULT_SUBTHEME_PROMPT_SHA
+
+
+@pytest.mark.asyncio
+async def test_child_subtheme_prompt_asks_for_small_subthemes_covering_every_angle(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    prompt = await _subtheme_prompt(monkeypatch, audience="kids_10_12")
+    # The quota the plan really gives a child pack (1-2), not the adult 3-4:
+    # told "3 to 4 on each", a planner proposes broad sub-themes like "owls".
+    assert "the pack gets 1 to 2 questions on each" in prompt
+    assert "3 to 4" not in prompt
+    assert "a child aged 10-12" in prompt
+    assert "cover every one of them" in prompt

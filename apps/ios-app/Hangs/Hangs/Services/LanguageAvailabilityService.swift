@@ -3,7 +3,7 @@
 //  Hangs
 //
 //  #168 — batch translation pipeline SK/CS (DD14/DD15): which languages the
-//  app may currently OFFER. `Language.supportedLanguages` stays the full ten-code
+//  app may currently OFFER. `Language.supportedLanguages` stays the full
 //  display catalogue (names + native names); this decides which of them the
 //  three pickers actually list.
 //
@@ -22,8 +22,9 @@ import os
 
 /// `GET /api/v1/languages` → `{"quiz": [...], "pack_order": [...]}`.
 /// Mirrors `LanguagesResponse` in `apps/quiz-pack-api/app/api/v1/languages.py`.
-/// Two lists because they differ: quiz sessions serve any language with an
-/// approved corpus, while custom packs are still generated in English (DD15).
+/// Two lists because they can differ: quiz sessions serve any language with an
+/// approved corpus, while custom packs are offered only in the languages pack
+/// generation writes natively (#192: en, sk, cs).
 nonisolated struct ServableLanguages: Codable, Sendable, Equatable {
     let quiz: [String]
     let packOrder: [String]
@@ -44,30 +45,60 @@ nonisolated struct ServableLanguages: Codable, Sendable, Equatable {
 /// isolation. No mutable state of its own — nothing left to protect.
 nonisolated final class LanguageAvailability: @unchecked Sendable {
     /// The process-wide instance the pickers read.
-    static let shared = LanguageAvailability()
+    ///
+    /// Under unit tests it reads an empty store of its own, never the phone's:
+    /// a simulator the app had already run on carried a cached server list
+    /// (with Ukrainian), and tests that expect the compiled fallback failed
+    /// there (PhoneLanguageFollowTests on our own Mac, 2026-12-17).
+    static let shared: LanguageAvailability = {
+        guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil,
+              let isolated = UserDefaults(suiteName: "LanguageAvailability.tests.\(UUID().uuidString)")
+        else { return LanguageAvailability() }
+        return LanguageAvailability(defaults: isolated)
+    }()
 
-    /// Compiled fallback — the servable set as of #168, used until the first
-    /// successful fetch lands (fresh install, offline first launch).
+    /// Compiled fallback, used until the first successful fetch lands (fresh
+    /// install, offline first launch). Must mirror the server defaults in
+    /// `quiz_shared/languages.py`: the launch fetch hits quiz-pack-api, which is
+    /// often cold, so this list is what most first launches actually see. A
+    /// stale `["en"]` here coerced a Slovak quiz language to an English pack
+    /// order long after #192 made packs natively sk/cs.
     static let fallbackQuizCodes = ["en", "sk", "cs"]
-    static let fallbackPackOrderCodes = ["en"]
+    static let fallbackPackOrderCodes = ["en", "sk", "cs"]
 
     private static let quizKey = "servableQuizLanguages"
     private static let packOrderKey = "servablePackOrderLanguages"
 
-    private let defaults: UserDefaults
+    /// Languages the App Store variant never offers, whatever the server lists.
+    /// Founder 2026-11-27: Ukrainian stays in the TestFlight beta but is not yet
+    /// good enough for the store. The server list is global (it cannot tell the
+    /// two apps apart), so the store binary drops these itself; the build also
+    /// strips their `.lproj` so the store listing does not name the language.
+    static let storeHiddenCodes: Set<String> = ["uk"]
 
-    init(defaults: UserDefaults = .standard) {
+    private let defaults: UserDefaults
+    private let hiddenCodes: Set<String>
+
+    init(
+        defaults: UserDefaults = .standard,
+        hiddenCodes: Set<String> = BuildChannel.isAppStoreBuild ? LanguageAvailability.storeHiddenCodes : []
+    ) {
         self.defaults = defaults
+        self.hiddenCodes = hiddenCodes
     }
 
     /// Codes the quiz picker may offer (Home + Settings).
     var quizCodes: [String] {
-        cached(Self.quizKey) ?? Self.fallbackQuizCodes
+        offered(cached(Self.quizKey) ?? Self.fallbackQuizCodes)
     }
 
     /// Codes the custom-pack order form may offer.
     var packOrderCodes: [String] {
-        cached(Self.packOrderKey) ?? Self.fallbackPackOrderCodes
+        offered(cached(Self.packOrderKey) ?? Self.fallbackPackOrderCodes)
+    }
+
+    private func offered(_ codes: [String]) -> [String] {
+        codes.filter { !hiddenCodes.contains($0) }
     }
 
     private func cached(_ key: String) -> [String]? {

@@ -1,0 +1,60 @@
+{
+ "drop": [
+  {
+   "id": "0024bd32-c1e1-4070-ac7e-858d8e6c580c",
+   "why": "dup_set",
+   "note": "Rovnaký fakt ako b0d9f611. Ten je lepší, lebo má otvorenú odpoveď. Navyše to, že bobisti boli Jamajčania, už prezrádza otázka, ktorá je naživo."
+  },
+  {
+   "id": "d4dd4fa4-dd1a-4ac3-90dd-3e3fc7b5ca64",
+   "why": "dup_live",
+   "note": "Otázka naživo už hovorí o jamajskom štvorbobe v Calgary."
+  },
+  {
+   "id": "3ab25d5f-16b0-4228-87ca-459b15442415",
+   "why": "off_category",
+   "note": "Jazda na bicykli vo filme E.T. nie je šport."
+  },
+  {
+   "id": "61ebb894-0faa-4516-989b-94c0b2f87369",
+   "why": "dup_set",
+   "note": "Rovnaký fakt ako 6e315000. Ten je presnejší, lebo hovorí o rekreačných hráčoch."
+  },
+  {
+   "id": "b0d9f611-3da6-43e1-a97d-8eeb3045d412",
+   "why": "dup_live",
+   "note": "Otázka naživo už uvádza, že bobisti z filmu Kokosy na snehu sú Jamajčania."
+  },
+  {
+   "id": "0b6d317e-9588-4983-8940-d77af609805a",
+   "why": "dup_live",
+   "note": "Otázka naživo už uvádza, že za hetrik hádžu fanúšikovia čiapky na ľad."
+  }
+ ],
+ "keep": [
+  "32a1a3b9-7375-49d2-a40a-c0acb2e30559",
+  "13e727f7-5e26-4900-ae0a-f2711744463c",
+  "0f4f69be-424a-42a1-9a78-7e8f03e811d0",
+  "ed1355a3-0e15-4275-895c-310da728b4e3",
+  "b8930547-3541-4aeb-8d70-c4dfbb73da2d",
+  "852a1a44-60cf-4a71-8eeb-07df046f5e6f",
+  "f7f124ac-316c-40bc-9dc3-75f30c55564c",
+  "2c637aed-dab1-4518-b7de-717b1e6e9815",
+  "aa93ec68-141c-4364-b821-66770d6793e4",
+  "2b743683-14b5-43e2-b4b8-56da304789ac",
+  "c9715665-d2e9-47b0-bab1-d771c51dc898",
+  "6e315000-72af-46e5-adeb-1e09f122640e",
+  "b8fba1cb-a46e-4751-b7a7-0fafcf7d1e2a",
+  "0e33f49d-8875-415c-93ca-351f656a9342",
+  "7c4aaa3a-7cb6-4af6-b5b8-e7d6edbe1ff2",
+  "1cdd4592-a92a-48bd-98fb-986a218b98f0",
+  "63bfc989-eed2-42d3-b933-1bac3b794dfa",
+  "150a243a-d82f-4f9e-83ac-040062257309",
+  "922f2d1f-3e40-4196-a929-034ac15938e4",
+  "a976791e-a773-4141-8659-9bb2b292f9e2",
+  "4ecd581e-79cd-4ca9-a60d-48c2a6bda36f",
+  "0b15492e-4588-4a10-8c81-cfb0cb910197",
+  "8a1ba72e-5711-4bec-8056-c9c6f351e931",
+  "248b2264-cf48-47a0-bfc0-9dfdca68e2c7"
+ ]
+}

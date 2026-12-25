@@ -1,0 +1,13 @@
+# texts
+TVOJE ODPOVĚĎ
+Nothing heard
+Image('mic.fill') „Zopakuj“
+Image('mic.fill') „Znovu“
+Image('mic.fill') „Další“
+# identifiers
+confirmation.edit
+confirmation.noAnswer
+
+confirmation.repeatQuestion
+confirmation.reRecord
+confirmation.skip

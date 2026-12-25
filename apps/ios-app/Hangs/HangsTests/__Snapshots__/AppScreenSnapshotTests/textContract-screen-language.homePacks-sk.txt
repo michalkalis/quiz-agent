@@ -1,0 +1,19 @@
+# texts
+moje balíky
+Famous bridges of the world and the engineers who built them
+Odohrané 4 / 30
+· English
+history
+5 z 30 pripravených
+EN
+Preparing
+Vytvor si vlastný balík
+# identifiers
+home.myPacksSection
+home.myPacks.showAll
+home.myPacks.play
+home.myPacks.progress
+home.myPacks.language
+home.myPacks.play
+home.myPacks.readyCount
+home.createPack

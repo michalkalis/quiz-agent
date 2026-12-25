@@ -77,6 +77,7 @@ private func payingViewModel(
         clock: clock
     )
     vm.prompt = prompt
+    vm.selectDifficulty(.medium)
     vm.advanceToSummary()
     return vm
 }
@@ -94,13 +95,86 @@ private func expectNoRouteBackToForm(_ vm: OrderPackViewModel, _ what: String) {
 @MainActor
 @Suite("OrderPackViewModel")
 struct OrderPackViewModelTests {
-
     // MARK: - Validation bounds
+
+    // MARK: - Required difficulty (#224)
+
+    // WHY: generated packs came out too easy when the level was left to the
+    // model, so the buyer must choose one. A default would silently reintroduce
+    // that; the order must be blocked until a deliberate pick.
+    @Test("a valid topic alone is not enough: no difficulty, no order (#224)")
+    func difficultyIsRequired() {
+        let vm = makeOrderPackViewModel()
+        vm.prompt = "Space for kids"
+        #expect(vm.difficulty == nil, "no preselected difficulty")
+        #expect(!vm.isValid)
+        #expect(vm.isPromptValid)
+
+        vm.advanceToSummary()
+        #expect(vm.state == .editing, "the summary stays unreachable without a difficulty")
+
+        vm.selectDifficulty(.hard)
+        #expect(vm.isValid)
+        vm.advanceToSummary()
+        #expect(vm.state == .confirming)
+    }
+
+    @Test("the chosen difficulty travels in the order request (#224)")
+    func difficultyReachesTheRequest() async {
+        let service = MockPackOrderService()
+        let vm = makeOrderPackViewModel(service: service)
+        vm.prompt = "Space for kids"
+        vm.selectDifficulty(.hard)
+        vm.advanceToSummary()
+
+        await vm.submit()
+
+        #expect(service.capturedIntents.first?.difficulty == .hard)
+    }
+
+    // WHY: "Mix" is a deliberate choice, not the absence of one. It must unlock
+    // the order like any level, yet send nothing: the backend reads an absent
+    // difficulty as the mixed batch.
+    @Test("every one of the four choices unlocks the order; none is preselected (#224)",
+          arguments: PackDifficulty.allCases)
+    func anyChoiceUnlocksTheOrder(_ level: PackDifficulty) {
+        let vm = makeOrderPackViewModel()
+        vm.prompt = "Space for kids"
+        #expect(!vm.isValid)
+
+        vm.selectDifficulty(level)
+
+        #expect(vm.isValid)
+    }
+
+    @Test("Mix is chosen explicitly and the order carries it as a mixed batch (#224)")
+    func mixedIsAnExplicitChoice() async {
+        let service = MockPackOrderService()
+        let vm = makeOrderPackViewModel(service: service)
+        vm.prompt = "Space for kids"
+        vm.selectDifficulty(.mixed)
+        vm.advanceToSummary()
+        #expect(vm.state == .confirming)
+        #expect(vm.difficulty == .mixed, "the summary shows Mix, not a blank row")
+
+        await vm.submit()
+
+        #expect(service.capturedIntents.first?.difficulty == .mixed)
+    }
+
+    @Test("a new order starts with no difficulty picked (#224)")
+    func newOrderForgetsDifficulty() async {
+        let vm = payingViewModel()
+        await vm.submit()
+        vm.prepareForPresentation(defaultLanguage: "sk")
+        #expect(vm.difficulty == nil)
+    }
 
     @Test("a one-character prompt is valid — the 10-char floor is gone (#138)")
     func shortPromptIsValid() {
         let vm = makeOrderPackViewModel()
         vm.prompt = "a"
+        vm.selectDifficulty(.medium)
         #expect(vm.isValid)
     }
 
@@ -108,6 +182,7 @@ struct OrderPackViewModelTests {
     func emptyPromptIsInvalid() {
         let vm = makeOrderPackViewModel()
         vm.prompt = ""
+        vm.selectDifficulty(.medium)
         #expect(!vm.isValid)
     }
 
@@ -115,6 +190,7 @@ struct OrderPackViewModelTests {
     func whitespacePromptIsInvalid() {
         let vm = makeOrderPackViewModel()
         vm.prompt = "   \n  "
+        vm.selectDifficulty(.medium)
         #expect(!vm.isValid)
     }
 
@@ -122,6 +198,7 @@ struct OrderPackViewModelTests {
     func promptAtCeiling() {
         let vm = makeOrderPackViewModel()
         vm.prompt = String(repeating: "a", count: 1000)
+        vm.selectDifficulty(.medium)
         #expect(vm.isValid)
     }
 
@@ -129,6 +206,16 @@ struct OrderPackViewModelTests {
     func promptTooLong() {
         let vm = makeOrderPackViewModel()
         vm.prompt = String(repeating: "a", count: 1001)
+        vm.selectDifficulty(.medium)
+        #expect(!vm.isValid)
+    }
+
+    @Test("emoji count as the server counts them — no paid order refused for length")
+    func promptCountsScalars() {
+        let vm = makeOrderPackViewModel()
+        // 600 flags look like 600 characters but are 1200 scalars to the server.
+        vm.prompt = String(repeating: "🇸🇰", count: 600)
+        #expect(vm.trimmedPromptCount == 1200)
         #expect(!vm.isValid)
     }
 
@@ -138,6 +225,7 @@ struct OrderPackViewModelTests {
     func summaryRequiresValidPrompt() {
         let vm = makeOrderPackViewModel()
         vm.prompt = "  "
+        vm.selectDifficulty(.medium)
 
         vm.advanceToSummary()
 
@@ -148,6 +236,7 @@ struct OrderPackViewModelTests {
     func summaryAndBackBeforePurchase() {
         let vm = makeOrderPackViewModel()
         vm.prompt = "Space for kids"
+        vm.selectDifficulty(.medium)
 
         vm.advanceToSummary()
         #expect(vm.state == .confirming)
@@ -164,6 +253,7 @@ struct OrderPackViewModelTests {
         let service = MockPackOrderService()
         let vm = makeOrderPackViewModel(service: service)
         vm.prompt = "Space for kids"
+        vm.selectDifficulty(.medium)
 
         await vm.submit() // still .editing
 
@@ -236,22 +326,73 @@ struct OrderPackViewModelTests {
         #expect(vm.state == .editing)
         #expect(vm.orderId == nil, "a fresh form must not still point at the finished order")
         #expect(!vm.prompt.isEmpty, "the typed topic is kept — retyping it is pure friction")
-        // #168 DD15: packs are generated in English and only stamped with the
-        // code, so the order language degrades to the one orderable language
-        // rather than inheriting a quiz language the server would reject.
-        #expect(vm.language == "en", "a fresh order follows the current orderable language")
+        // A fresh order follows the quiz language again (packs are sk/cs native
+        // since #192), not whatever the finished order used.
+        #expect(vm.language == "sk", "a fresh order follows the current quiz language")
     }
 
     // MARK: - Language preselection
 
     @Test("a quiz language packs cannot be ordered in degrades instead of reaching the server")
     func languageDegradesToAnOrderableCode() {
-        // #168 DD15: the order picker offers `pack_order` (English-only today),
-        // not the quiz list — preselecting Slovak here would send the server a
-        // language it cannot generate a pack in.
-        let vm = makeOrderPackViewModel()
+        // The order picker offers the server's `pack_order` list, which can be
+        // narrower than the quiz one — preselecting a code outside it would
+        // send the server a language it cannot generate a pack in.
+        let vm = makeOrderPackViewModel(orderLanguageCodes: ["en"])
         vm.prepareForPresentation(defaultLanguage: "sk")
         #expect(vm.language == "en")
+    }
+
+    // WHY (TestFlight 2026-10-09): with the quiz in Slovak the form showed
+    // English, because the launch language fetch met a cold pack API and the
+    // compiled fallback was ["en"]. Slovak must preselect without any fetch.
+    @Test("a Slovak quiz language preselects a Slovak pack even before any language fetch")
+    func slovakQuizPreselectsSlovakPackOnFallback() {
+        let vm = makeOrderPackViewModel()
+        vm.prepareForPresentation(defaultLanguage: "sk")
+        #expect(vm.language == "sk")
+    }
+
+    // WHY: a stale cached list (e.g. an older ["en"]) must not stick for the
+    // session — opening the form re-fetches and fixes the preselection, but
+    // never overrides a language the user picked by hand.
+    @Test("opening the form re-fetches languages and redoes the preselection")
+    func refreshRedoesPreselection() async {
+        var codes = ["en"]
+        let vm = OrderPackViewModel(
+            service: MockPackOrderService(),
+            purchaseService: MockPackPurchaseService(),
+            adminKeyAvailable: { true },
+            orderLanguages: { Language.selectableLanguages(in: codes) },
+            refreshLanguages: { codes = ["en", "sk", "cs"] },
+            clock: AnyClock(ImmediateClock())
+        )
+        vm.prepareForPresentation(defaultLanguage: "sk")
+        #expect(vm.language == "en", "the stale list can't offer Slovak yet")
+
+        await vm.refreshOrderLanguages()
+        #expect(vm.language == "sk")
+        #expect(vm.availableLanguages.map(\.id) == ["en", "sk", "cs"])
+
+        vm.selectLanguage("en")
+        await vm.refreshOrderLanguages()
+        #expect(vm.language == "en", "an explicit pick survives a refresh")
+    }
+
+    // MARK: - Price
+
+    // WHY: the founder couldn't see what the pack costs before paying. The
+    // summary shows StoreKit's localized price, and nothing — never a guessed
+    // number — when StoreKit can't answer.
+    @Test("the summary price comes from StoreKit, and is absent when it can't load")
+    func priceLoadsFromPurchaseService() async {
+        let priced = makeOrderPackViewModel(purchaseService: MockPackPurchaseService(prices: [.thirty: "8,99 €"]))
+        await priced.loadPrice()
+        #expect(priced.packPrice == "8,99 €")
+
+        let unpriced = makeOrderPackViewModel(purchaseService: MockPackPurchaseService(prices: [:]))
+        await unpriced.loadPrice()
+        #expect(unpriced.packPrice == nil)
     }
 
     @Test("the form preselects the quiz language, and an explicit pick survives reopen")
@@ -321,7 +462,7 @@ struct OrderPackViewModelTests {
 
         let task = Task { await vm.submit() }
         await pumpUntil({
-            if case .polling(let snapshot?) = vm.state { snapshot.isPlayable } else { false }
+            if case let .polling(snapshot?) = vm.state { snapshot.isPlayable } else { false }
         }, "an in_progress order with a pack must be playable while the poll runs")
         await clock.advance(by: .seconds(1))
         await task.value
@@ -340,7 +481,7 @@ struct OrderPackViewModelTests {
 
         let task = Task { await vm.submit() }
         await pumpUntil({
-            if case .polling(let snapshot?) = vm.state { snapshot.isPlayable } else { false }
+            if case let .polling(snapshot?) = vm.state { snapshot.isPlayable } else { false }
         }, "the generating snapshot never became the playable polling state")
         let playable = vm.playableSnapshot
         vm.stop()
@@ -375,7 +516,7 @@ struct OrderPackViewModelTests {
 
         await vm.submit()
 
-        guard case .delivered(let snapshot) = vm.state else {
+        guard case let .delivered(snapshot) = vm.state else {
             Issue.record("expected .delivered, got \(vm.state)")
             return
         }
@@ -445,7 +586,7 @@ struct OrderPackViewModelTests {
 
         await vm.submit()
 
-        guard case .delivered(let snapshot) = vm.state else {
+        guard case let .delivered(snapshot) = vm.state else {
             Issue.record("expected .delivered after retrying a transient error, got \(vm.state)")
             return
         }
@@ -471,9 +612,10 @@ struct OrderPackViewModelTests {
 
     // An order stuck in in_progress (suspended worker, dropped job) would poll at
     // 1 Hz forever and never resolve the "Building your pack…" spinner. The overall
-    // deadline must surface a soft `.failed` — the copy points the user at My packs
-    // because generation may still be running server-side (not a hard failure).
-    @Test("the poll deadline surfaces a soft .failed instead of spinning forever on a stuck order")
+    // deadline ends the wait on `.stillPreparing`: generation may still be running
+    // server-side, so it must not read as a failure (#240, 240.9: the player
+    // landed on "Something went wrong" with a pack that was still coming).
+    @Test("the poll deadline ends on 'still preparing', never on a failure")
     func pollDeadlineSurfacesFailure() async {
         let service = MockPackOrderService(getResult: .success(.mockPending)) // never terminal
         let vm = payingViewModel(service: service)
@@ -484,17 +626,8 @@ struct OrderPackViewModelTests {
 
         await vm.submit()
 
-        guard case .failed(let message, let retryable) = vm.state else {
-            Issue.record("expected .failed from the deadline, got \(vm.state)")
-            return
-        }
-        // Assert it's the deadline's soft copy, not a generic error — the message
-        // is what tells the user the pack is still coming.
-        #expect(message == String(localized: "Still working — check My packs later."))
-        // WHY (review finding 2): the order is still pending/in_progress
-        // server-side, and the backend's retry endpoint 409s anything that isn't
-        // `failed`. Offering "Try again" here would hand the user a raw 409.
-        #expect(retryable == false, "a timed-out (still generating) order must not offer a retry")
+        #expect(vm.state == .stillPreparing, "a pack still being made ended as \(vm.state)")
+        #expect(vm.orderId != nil, "the paid order must stay addressable")
     }
 
     // WHY (review finding 2): the flag is not decoration — `retry()` itself must
@@ -510,10 +643,7 @@ struct OrderPackViewModelTests {
 
         #expect(service.retryOrderCallCount == 0)
         #expect(service.createOrderCallCount == 1, "and certainly no second paid order")
-        guard case .failed(_, retryable: false) = vm.state else {
-            Issue.record("expected the non-retryable failure to survive retry(), got \(vm.state)")
-            return
-        }
+        #expect(vm.state == .stillPreparing, "retry() changed the still-preparing state to \(vm.state)")
     }
 
     // WHY (review finding 1): THE double-charge door. Payment succeeded and the
@@ -528,8 +658,8 @@ struct OrderPackViewModelTests {
         vm.pollTimeoutSeconds = 5 // runs out the budget in five shipped 1 s iterations
 
         await vm.submit() // the never-terminal order exhausts the poll budget
-        guard case .failed = vm.state else {
-            Issue.record("expected .failed from the deadline, got \(vm.state)")
+        guard vm.state == .stillPreparing else {
+            Issue.record("expected .stillPreparing from the deadline, got \(vm.state)")
             return
         }
         let paidOrderId = vm.orderId
@@ -561,7 +691,7 @@ struct OrderPackViewModelTests {
         vm.pollTimeoutSeconds = 0 // budget already spent when the poll starts
 
         await vm.submit()
-        guard case .failed(_, retryable: false) = vm.state else {
+        guard vm.state == .stillPreparing else {
             Issue.record("expected the soft timeout, got \(vm.state)")
             return
         }
@@ -576,9 +706,9 @@ struct OrderPackViewModelTests {
     }
 
     // WHY: a resumed poll that times out again must land back on the same honest
-    // non-retryable failure — not a retryable one whose "Try again" the backend
+    // "still preparing", not a retryable failure whose "Try again" the backend
     // would 409, and not a reset form that would charge again.
-    @Test("a resumed poll that times out again returns to the non-retryable failure")
+    @Test("a resumed poll that times out again returns to 'still preparing'")
     func reopenAfterTimeoutCanTimeOutAgain() async {
         let service = MockPackOrderService(getResult: .success(.mockPending)) // never terminal
         let purchase = MockPackPurchaseService()
@@ -590,9 +720,7 @@ struct OrderPackViewModelTests {
 
         vm.prepareForPresentation(defaultLanguage: "sk")
 
-        await pumpUntil({
-            if case .failed(_, retryable: false) = vm.state { true } else { false }
-        }, "expected the soft timeout again, got \(vm.state)")
+        await pumpUntil({ vm.state == .stillPreparing }, "expected the soft timeout again, got \(vm.state)")
         #expect(vm.orderId == paidOrderId)
         #expect(purchase.purchaseCallCount == 1)
         #expect(service.createOrderCallCount == 1)
@@ -645,8 +773,8 @@ struct OrderPackViewModelTests {
     @Test("retry on an existing order re-enqueues it instead of creating a second paid order")
     func retryUsesBackendRetryWhenOrderExists() async {
         let service = MockPackOrderService(getResults: [
-            .success(.mockFailed),   // first poll: the order failed
-            .success(.mockDelivered) // after the retry: it delivers
+            .success(.mockFailed), // first poll: the order failed
+            .success(.mockDelivered), // after the retry: it delivers
         ])
         let vm = payingViewModel(service: service)
 
@@ -673,7 +801,7 @@ struct OrderPackViewModelTests {
     func retryCarriesTheOriginalPaymentProof() async {
         let service = MockPackOrderService(getResults: [
             .success(.mockFailed),
-            .success(.mockDelivered)
+            .success(.mockDelivered),
         ])
         let purchase = MockPackPurchaseService()
         let vm = payingViewModel(service: service, purchaseService: purchase, adminKeyAvailable: false)
@@ -875,7 +1003,7 @@ struct OrderPackViewModelTests {
         let vm = payingViewModel(service: service, purchaseService: purchase, adminKeyAvailable: false)
 
         await vm.submit() // pays, then create fails → proof stays pending
-        await vm.retry()  // must spend the SAME proof, not purchase again
+        await vm.retry() // must spend the SAME proof, not purchase again
 
         #expect(purchase.purchaseCallCount == 1)
         #expect(service.capturedIntents.count == 2)
@@ -949,6 +1077,90 @@ struct OrderPackViewModelTests {
         await pumpUntil({ if case .polling = vm.state { true } else { false } }, "create never handed over to the poll")
         expectNoRouteBackToForm(vm, "a paid order")
 
+        vm.stop()
+        await task.value
+    }
+}
+
+/// #217.4: the sign-in prompt after a custom pack. It may appear only once the
+/// server accepted the paid order: only then does the order sit on this
+/// phone's identity, which a sign-in moves to the account. Before that (a
+/// cancelled sheet, a failed create) there is nothing to keep, and an admin
+/// test order was never bought.
+@Suite("OrderPackViewModel — sign-in prompt after a pack (#217.4)")
+@MainActor
+struct OrderPackSignInPromptTests {
+    @Test("a paid, accepted order is offered once, as the pack the app shows")
+    func acceptedPaidOrder() async {
+        let vm = payingViewModel(adminKeyAvailable: false)
+
+        await vm.submit()
+
+        let delivered = OrderSnapshot.mockDelivered
+        #expect(vm.takeAcceptedPaidOrder() == .customPack(
+            name: delivered.displayTitle,
+            questionCount: delivered.targetCount,
+            colorKey: delivered.colorKey
+        ))
+        #expect(vm.takeAcceptedPaidOrder() == nil, "one prompt per order")
+    }
+
+    @Test("nothing is offered when the order never reached the server")
+    func createFailed() async {
+        let service = MockPackOrderService(createResult: .failure(.init()))
+        let vm = payingViewModel(service: service, adminKeyAvailable: false)
+
+        await vm.submit()
+
+        #expect(vm.takeAcceptedPaidOrder() == nil)
+    }
+
+    @Test("nothing is offered when the payment sheet was cancelled")
+    func paymentCancelled() async {
+        let purchase = MockPackPurchaseService(purchaseResult: .failure(.cancelled))
+        let vm = payingViewModel(purchaseService: purchase, adminKeyAvailable: false)
+
+        await vm.submit()
+
+        #expect(vm.takeAcceptedPaidOrder() == nil)
+    }
+
+    @Test("a Debug admin order was never bought and is not offered")
+    func adminOrder() async {
+        let vm = payingViewModel(adminKeyAvailable: true)
+
+        await vm.submit()
+
+        #expect(vm.takeAcceptedPaidOrder() == nil)
+    }
+
+    @Test("a refunded order is not offered: there is nothing left to keep")
+    func refundedOrder() async {
+        let service = MockPackOrderService(getResult: .success(.mockRefunded))
+        let vm = payingViewModel(service: service, adminKeyAvailable: false)
+
+        await vm.submit()
+
+        #expect(vm.takeAcceptedPaidOrder() == nil)
+    }
+
+    /// Closed while still generating: the snapshot's own title, count and
+    /// colour key (the order id until the pack exists), as Home shows it.
+    @Test("an order closed while generating is offered with its live snapshot")
+    func stillGenerating() async {
+        let clock = TestClock<Duration>()
+        let service = MockPackOrderService(getResult: .success(.mockPending))
+        let vm = payingViewModel(service: service, adminKeyAvailable: false, clock: AnyClock(clock))
+
+        let task = Task { await vm.submit() }
+        await pumpUntil({ if case .polling(.some) = vm.state { true } else { false } }, "create never handed over to the poll")
+
+        let pending = OrderSnapshot.mockPending
+        #expect(vm.takeAcceptedPaidOrder() == .customPack(
+            name: pending.displayTitle,
+            questionCount: pending.targetCount,
+            colorKey: pending.colorKey
+        ))
         vm.stop()
         await task.value
     }

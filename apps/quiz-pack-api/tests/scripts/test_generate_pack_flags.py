@@ -178,6 +178,22 @@ class TestExpiryClassifierWiring:
         assert stage._expiry_classifier is not None
 
 
+class TestTopicalityClassifierWiring:
+    """#195: the founder's corpus generation runs through this CLI, so the
+    default-ON topicality classifier must be wired here exactly as in the
+    worker — otherwise a CLI batch would ship with no fresh-question boost."""
+
+    def test_default_on_wires_classifier(self, monkeypatch):
+        monkeypatch.delenv("TOPICALITY_CLASSIFICATION", raising=False)
+        stage = TestExpiryClassifierWiring._generation_stage(monkeypatch)
+        assert stage._topicality_classifier is not None
+
+    def test_flag_off_leaves_classifier_dormant(self, monkeypatch):
+        monkeypatch.setenv("TOPICALITY_CLASSIFICATION", "0")
+        stage = TestExpiryClassifierWiring._generation_stage(monkeypatch)
+        assert stage._topicality_classifier is None
+
+
 class TestTopUpWiring:
     """2026-07-27 live-run F-b — the CLI omitted `TopUpStage`, so every pack
     that lost questions downstream just delivered short (the plain 100-question
@@ -256,6 +272,28 @@ class TestPerTopicCapFlag:
         )
         topup = next(s for s in built if isinstance(s, TopUpStage))
         assert topup._composition_stage._per_topic_cap == 5
+
+    def test_floor_fraction_reaches_the_topup_stage(self, monkeypatch):
+        """#195: a short corpus batch must keep its gate-clean survivors instead
+        of raising and writing nothing; absent flag keeps the 80% pack floor."""
+        from app.orchestrator.stages import TopUpStage
+        from app.orchestrator.stages.topup import FLOOR_FRACTION
+
+        monkeypatch.setenv("TAVILY_API_KEY", "tvly-test-placeholder")
+        monkeypatch.setenv("OPENAI_API_KEY", "sk-test-placeholder")
+        args = generate_pack._parse_args(
+            ["--prompt", "pop culture", "--floor-fraction", "0", "--dry-run"]
+        )
+        assert args.floor_fraction == 0.0
+
+        def topup(**levers):
+            built = generate_pack._build_stages(
+                persist=False, dedup_store=generate_pack._NoopQuestionStore(), **levers
+            )
+            return next(s for s in built if isinstance(s, TopUpStage))
+
+        assert topup(floor_fraction=args.floor_fraction)._floor_fraction == 0.0
+        assert topup()._floor_fraction == FLOOR_FRACTION
 
     def test_app_path_composition_stage_is_unchanged(self):
         """The lever is CLI-only. A paid customer order must never inherit a
@@ -493,10 +531,11 @@ class Test170SwitchInjection:
             "COVERAGE_STEERING",
             "DEDUP_QA_EMBEDDING",
             "ANSWER_CAP",
-            "DEDUP_GRAYZONE_JUDGE",
             "DEDUP_STRICTNESS_PER_CATEGORY",
         ):
             monkeypatch.delenv(name, raising=False)
+        # The judge defaults ON (test_generate_pack_session); "off" is explicit.
+        monkeypatch.setenv("DEDUP_GRAYZONE_JUDGE", "0")
         from app.orchestrator.stages import DedupStage, GenerationStage, TopUpStage
 
         stages = self._stages(monkeypatch)

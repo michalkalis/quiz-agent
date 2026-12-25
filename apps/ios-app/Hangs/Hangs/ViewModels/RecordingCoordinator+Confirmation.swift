@@ -43,6 +43,7 @@ extension RecordingCoordinator {
         }
         let owner = confirmationOwner ?? attemptLedger.current
         cancelAnswerReadBack()
+        cancelRetryPrompt() // #243.4: Next tapped over the no-answer sheet's offer
         cancelAutoConfirm()
         clearPause()
         // #100.2 / #79: the sheet flag is this call's single-flight token. A
@@ -75,6 +76,9 @@ extension RecordingCoordinator {
         let answer = transcribedAnswer.trimmingCharacters(in: .whitespacesAndNewlines)
         transcribedAnswer = ""
         noAnswerCaptured = false
+        // #186 (founder 2026-09-25): the answer on the sheet is sent — "stop"
+        // and "again" can no longer reopen the question (see rerecordAnswer).
+        if wasShowingSheet { attemptLedger.markAnswerSent() }
 
         // If we have a pending Whisper response, use it directly
         if let response = pendingResponse {
@@ -95,8 +99,9 @@ extension RecordingCoordinator {
             return
         }
 
-        // Streaming STT path: submit the transcribed text via /sessions/{id}/input
-        await resubmitAnswer(answer, silent)
+        // No graded upload to reuse (edited, or a typed sheet): submit the text via /sessions/{id}/input
+        // An edited transcript is the driver's typing, not a spoken answer.
+        await resubmitAnswer(answer, silent, !silent)
     }
 
     /// User tapped the pencil to edit the transcribed answer. Cancels the
@@ -152,9 +157,16 @@ extension RecordingCoordinator {
         // the "again" voice command becomes a no-op instead of spawning a second
         // startRecording() Task (two-engine crash class, #64/#77).
         guard quizState() == .processing else { return }
+        // #186 (founder 2026-09-25, found by the sequence harness): once the
+        // answer is sent, "again" is too late — dropped, not a reopened
+        // question racing the advance to the next one.
+        guard !attemptLedger.refuseAfterAnswerSent("rerecord.afterAnswerSent") else { return }
         // #186 step 1: the rejected recording's attempt ends here — its upload,
         // read-back or late 400 can no longer land on the re-record.
         let owner = attemptLedger.begin("rerecord")
+        // #204.2: the transcript on the sheet is what the driver just rejected
+        // (the recognizer's, not an edit typed over it).
+        rememberRejectedTranscript(preEditTranscript ?? transcribedAnswer)
         cancelAnswerReadBack()
         cancelAutoConfirm()
         clearPause()
@@ -172,7 +184,6 @@ extension RecordingCoordinator {
         transcriptWasEdited = false
         preEditTranscript = nil
         setIsRerecording(true)
-        cancelAnswerTimer()
         cancelThinkingTime()
         transition(to: .askingQuestion) // Transient bridge state before recording starts
         setErrorMessage(nil)
@@ -184,17 +195,18 @@ extension RecordingCoordinator {
 
     /// Cancel the processing operation and return to question state
     func cancelProcessing() {
+        // #186 (founder 2026-09-25): a sent answer cannot be taken back — a
+        // spoken "stop" after the confirm is dropped (see rerecordAnswer).
+        guard !attemptLedger.refuseAfterAnswerSent("cancelProcessing.afterAnswerSent") else { return }
         // #186 step 1: whatever the cancelled attempt still has in flight is void.
         attemptLedger.begin("cancelProcessing")
+        rememberRejectedTranscript(preEditTranscript ?? transcribedAnswer) // #204.2
         cancelAnswerReadBack()
         cancelAutoConfirm()
         clearPause()
         taskBag.cancel(.voiceSubmission)
-        taskBag.cancel(.sttCommitWatchdog)
-        cancelAnswerTimer()
         cancelAutoStopRecordingTimer()
         cancelSilenceDetection()
-        cleanupStreamingSTT()
         abandonAnswerCapture()
         setIsAutoRecording(false)
         speechDetectedDuringAutoRecord = false
@@ -205,7 +217,6 @@ extension RecordingCoordinator {
         transcriptWasEdited = false
         preEditTranscript = nil
         transcribedAnswer = ""
-        liveTranscript = ""
         transition(to: .askingQuestion)
         setErrorMessage(nil)
 

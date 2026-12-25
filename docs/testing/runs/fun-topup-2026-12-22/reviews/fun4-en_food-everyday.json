@@ -1,0 +1,64 @@
+{
+ "keep": [
+  "792e88b6-fbf2-400d-8d95-ed93673a243b",
+  "94695864-98cd-4eee-b304-589863071147",
+  "15a99a3c-3182-4dc8-9315-6c997b822469",
+  "36841b42-0780-4844-8d6a-56debef69858",
+  "ee219fb5-2a4a-426a-8fec-7d1681bc9e7f",
+  "8959cf33-a006-48c8-8f90-ef8d542ee5c4",
+  "d8aaed3d-788d-4575-94d4-73706cf36744",
+  "5f916f6d-3a75-468f-9175-1b6cb49799ff",
+  "26e4abaa-3b07-4a27-a4b5-d5fd7a12fc67",
+  "996c7d7f-34da-4072-88ec-3fca026750ab",
+  "be5aac7c-d402-4ef9-bfde-0e71f5c02907",
+  "e281608f-669f-4c0f-88f5-5ef452d39af8",
+  "260ab16a-3e7f-465c-b23e-1379deb42371",
+  "de60f7de-291f-449a-b7cb-0692de7ca485",
+  "38c5d44e-a9b6-4829-b292-92eaa8facca7",
+  "3c3089fa-2217-4d97-a6e2-0b024b365fb4",
+  "4c796adb-2ea0-4679-a67f-335566a808fc",
+  "e393528a-df8d-4f71-abdf-f07d62f8329c",
+  "ddd31868-87be-49ab-a282-d22f04d822b0",
+  "8c0bb723-43b8-42d1-9c59-d3c4400a7101",
+  "00952c1a-fe7d-4f1d-8695-8988c7929fb9"
+ ],
+ "drop": [
+  {
+   "id": "55490dbc-e280-4fe6-921a-62daf37dfe42",
+   "why": "dup_live",
+   "note": "LIVE already has Percy Spencer's melted chocolate bar and the microwave (the popcorn question)",
+   "pass": 1
+  },
+  {
+   "id": "03ecad61-2beb-41b3-bc42-e9208d9c4d49",
+   "why": "spoiler",
+   "note": "Names a character's fate in a story under 100 years old (book from 1964, plus the films); dropped because in doubt",
+   "pass": 1
+  },
+  {
+   "id": "48006c8f-c4c7-4362-981a-65b5e690d5ea",
+   "why": "dup_set",
+   "note": "Same answer, spaghetti, as 5f916f6d",
+   "pass": 1
+  },
+  {
+   "id": "40e9be33-bc56-4cf0-bc0d-2e136c910ccd",
+   "why": "tone",
+   "note": "Garlic and vampires is a cliché everyone knows",
+   "pass": 1
+  },
+  {
+   "id": "8b80208f-f346-4d50-8307-a3e12e7afc3b",
+   "why": "dup_live",
+   "note": "LIVE already asks about the meat that once went into mince pies",
+   "pass": 1
+  },
+  {
+   "id": "5493799a-39b2-4de3-be91-cacf676a3b1d",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT has the jeans watch pocket as a true-or-false question",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

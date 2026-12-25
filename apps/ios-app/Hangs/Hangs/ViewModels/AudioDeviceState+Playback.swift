@@ -22,15 +22,15 @@ extension AudioDeviceState {
         // no owner: it is session-scoped and identical across questions.)
         let owner = attemptLedger.current
 
-        // Mute guard: skip TTS but still start silence detection + timer/recording
+        // Mute guard: skip TTS but still start silence detection + timer/recording.
+        // #208: nobody read the question out, so the think window waits a
+        // silent reading pause first (voice commands are live through it).
         guard !isMuted() else {
             await startSilenceDetectionListening()
             guard isAskingQuestion(), attemptLedger.ownsQuestion(owner, "questionReadOut.mutedTail") else { return }
 
-            if settings().autoRecordEnabled, !isRerecording() {
-                startThinkingTimeCountdown()
-            } else {
-                startAnswerTimer()
+            if !isRerecording() {
+                startThinkingTimeCountdown(true)
             }
             return
         }
@@ -38,25 +38,89 @@ extension AudioDeviceState {
         // Stop silence detection before TTS to avoid AVAudioEngine + AVPlayer conflict
         // (SpeechAnalyzer's RealtimeMessenger crashes when both run simultaneously).
         // isPlayingQuestionTTS closes the command window for the duration (77.5).
+        // #208.7: unless an echo-cancelling listener is already live — then it
+        // stays up and the question's commands work during the read.
+        questionReadOutGeneration += 1
+        let generation = questionReadOutGeneration
+        let keptListener = beginQuestionRead()
         setPlayingQuestionTTS(true)
-        stopSilenceDetectionListening()
+        if !keptListener {
+            takeListenerDownForSpeech(recording: ReadoutClip(role: .question, url: urlString, text: nil))
+        }
 
-        await playQuestionTTSWithRetry(from: urlString)
+        let heard = await playQuestionTTSWithRetry(from: urlString, generation: generation)
+        endReadout()
+        // #186 step 2: when the read-out ended — the one timing a field dump
+        // needs to replay what the driver heard (and what cut it short).
+        attemptLedger.record(.prompt, "questionReadOut.end", heard ? "completed" : "cut")
 
-        // Restart silence detection (+ command listener) after TTS finishes.
-        setPlayingQuestionTTS(false)
-        await startSilenceDetectionListening()
+        // Restart silence detection (+ command listener) after TTS finishes —
+        // unless a replay took the read-out over (#186 step 2, found by the
+        // sequence harness): clearing the flag under it let the hands-free
+        // start open the mic over the replay. The replay's own tail does both.
+        if generation == questionReadOutGeneration {
+            // The think line comes next and arms the listener after itself:
+            // arming it here only to tear it down for the line was the pause
+            // the founder heard between the question and "Think." (TF b92).
+            await endQuestionReadOut(rearm: isRerecording() || !thinkLineFollowsRead())
+        }
 
-        // After TTS finishes (or was interrupted by barge-in), choose next path
+        // After TTS finishes (or was interrupted by barge-in): the think
+        // window, then auto-record (#200: always on). A re-record opens the mic
+        // on its own.
         guard isAskingQuestion(), attemptLedger.ownsQuestion(owner, "questionReadOut.tail") else { return }
 
-        if settings().autoRecordEnabled, !isRerecording() {
-            // Auto-record path: thinking time countdown → auto-start recording
-            startThinkingTimeCountdown()
-        } else {
-            // Legacy path: countdown timer → fixed duration recording
-            startAnswerTimer()
+        if !isRerecording() {
+            startThinkingTimeCountdown(false)
         }
+    }
+
+    /// A question read (or replay) this call still owns has ended: clear the
+    /// flag and bring the listener back — unless it stayed up through the read
+    /// (#208.7), where re-arming would only re-mint its streams and drop a
+    /// command said as the read ended.
+    private func endQuestionReadOut(rearm: Bool = true) async {
+        let stillLive = isListenerKeptThroughRead() && silenceDetectionService.isListening
+        endQuestionRead()
+        setPlayingQuestionTTS(false)
+        if rearm, !stillLive { await startSilenceDetectionListening() }
+    }
+
+    /// What became of the question read a pause held (#200).
+    enum HeldReadOut {
+        /// Nothing was being read when the quiz was paused.
+        case notHeld
+        /// The read goes on: the held clip plays on, or it was still
+        /// downloading and starts by itself now.
+        case continuing
+        /// The clip is gone (stopped, interrupted, muted meanwhile).
+        case lost
+    }
+
+    /// #200 (founder, TF 2026-10-12): a pause during the question read HOLDS
+    /// it instead of ending it, so play continues the sentence the driver was
+    /// hearing. `false` when no read is in flight — the caller silences
+    /// whatever else is playing.
+    func holdQuestionReadOut() -> Bool {
+        // An answer or a skip ends a pause without play: never inherit the
+        // hold such a pause left behind.
+        heldQuestionReadOut = nil
+        guard isAskingQuestion(), isPlayingQuestionTTS() else { return false }
+        heldQuestionReadOut = questionReadOutGeneration
+        // Nothing to hold yet while the clip downloads: `playQuestionClip`
+        // then never starts it.
+        _ = audioService.pausePlayback()
+        return true
+    }
+
+    /// #200: let go of the read `holdQuestionReadOut()` held and say what
+    /// became of it, so the caller never lets the think window run over a
+    /// question the driver only half heard.
+    func releaseQuestionReadOut() -> HeldReadOut {
+        guard let held = heldQuestionReadOut else { return .notHeld }
+        heldQuestionReadOut = nil
+        if audioService.resumePlayback() { return .continuing }
+        return isPlayingQuestionTTS() && held == questionReadOutGeneration ? .continuing : .lost
     }
 
     /// Read the question aloud, retrying ONCE after a short settle (#171).
@@ -73,13 +137,13 @@ extension AudioDeviceState {
     /// A supersede (barge-in, mute mid-read, a newer read) surfaces as
     /// `CancellationError` and must NOT be retried: the app would talk over
     /// whatever took over.
-    private func playQuestionTTSWithRetry(from urlString: String) async {
+    /// `true` when the question was read to its end.
+    private func playQuestionTTSWithRetry(from urlString: String, generation: Int) async -> Bool {
         do {
-            let audioData = try await networkService.downloadAudio(from: urlString)
-            _ = try await audioService.playOpusAudio(audioData)
-            return
+            try await playQuestionClip(from: urlString, generation: generation)
+            return true
         } catch is CancellationError {
-            return
+            return false
         } catch {
             Logger.audio.warning("⚠️ Failed to play question audio: \(error, privacy: .public)")
             // Don't fail the quiz if audio doesn't play — but fail loud to Sentry.
@@ -87,19 +151,34 @@ extension AudioDeviceState {
         }
 
         // Nothing to rescue if the question is gone or the user muted meanwhile.
-        guard isAskingQuestion(), !isMuted() else { return }
+        guard isAskingQuestion(), !isMuted() else { return false }
 
         try? await Task.sleep(for: .milliseconds(300))
 
         do {
-            let audioData = try await networkService.downloadAudio(from: urlString)
-            _ = try await audioService.playOpusAudio(audioData)
+            try await playQuestionClip(from: urlString, generation: generation)
+            return true
         } catch is CancellationError {
             // superseded — the newer owner speaks
         } catch {
             Logger.audio.warning("⚠️ Question audio retry failed: \(error, privacy: .public)")
             Self.reportAudioFailure(error, kind: "question-retry")
+            questionReadFailed()
         }
+        return false
+    }
+
+    /// One question clip: download, then play — unless a pause took hold of
+    /// this read while it downloaded (#200). Then it never starts
+    /// (`CancellationError`), and play reads the question again.
+    /// #235.2: the same when the player moved on while it downloaded (a tap to
+    /// answer, an option, mute): a late clip would read the question into the
+    /// open mic or over the result.
+    private func playQuestionClip(from urlString: String, generation: Int) async throws {
+        let audioData = try await networkService.downloadAudio(from: urlString)
+        guard heldQuestionReadOut != generation, isAskingQuestion(), !isMuted() else { throw CancellationError() }
+        noteReadoutPlayback(audioData)
+        _ = try await audioService.playOpusAudio(audioData)
     }
 
     /// Whether the on-demand "replay question" control can actually do something:
@@ -111,9 +190,9 @@ extension AudioDeviceState {
     }
 
     /// Replay/restart the current question's TTS on demand WITHOUT re-arming the
-    /// think/answer countdown or auto-record (Decision 2 of the voice-answer
+    /// think countdown or auto-record (Decision 2 of the voice-answer
     /// screen fix). Unlike `playQuestionAudio(from:)`, this plays audio only —
-    /// it never calls `startThinkingTimeCountdown()` / `startAnswerTimer()`, so
+    /// it never calls `startThinkingTimeCountdown()`, so
     /// a running countdown is left untouched and no new one is armed. Harmless
     /// no-op when muted (no audio to replay) or when no question URL is known.
     ///
@@ -125,7 +204,11 @@ extension AudioDeviceState {
     /// flag and re-arm the SpeechAnalyzer engine while the new AVPlayer playback
     /// is still going (the engine + player conflict documented above).
     func replayQuestionAudio() async {
-        guard !isMuted(), let urlString = currentQuestionAudioUrl() else { return }
+        // #185 (sequence harness seed 186209): never while an answer is being
+        // recorded or sent. A mic tap landing in the same instant owns the
+        // question — a replay after it would tear the recording's engine down
+        // and play under it, and the next prompt would cut it short.
+        guard !isMuted(), !isAnswerInProgress(), let urlString = currentQuestionAudioUrl() else { return }
 
         // Re-entrancy: neutralise any previous replay run FIRST so its tail
         // can't interleave with this one, then stop the in-flight TTS so this
@@ -136,17 +219,22 @@ extension AudioDeviceState {
         }
 
         let run = Task { [weak self] in
-            guard let self else { return }
+            guard let self, !self.isAnswerInProgress() else { return }
 
             // Stop silence detection before TTS to avoid the AVAudioEngine + AVPlayer
             // conflict (SpeechAnalyzer's RealtimeMessenger crashes if both run).
+            questionReadOutGeneration += 1
+            let generation = questionReadOutGeneration
+            let keptListener = beginQuestionRead() // #208.7, as in playQuestionAudio
             setPlayingQuestionTTS(true)
-            stopSilenceDetectionListening()
+            if !keptListener { stopSilenceDetectionListening() }
 
             do {
                 let audioData = try await networkService.downloadAudio(from: urlString)
                 _ = try await audioService.playOpusAudio(audioData)
+                attemptLedger.record(.prompt, "questionReplay.end", "completed") // #186 step 2
             } catch {
+                attemptLedger.record(.prompt, "questionReplay.end", "cut")
                 Logger.audio.warning("⚠️ Failed to replay question audio: \(error, privacy: .public)")
                 Self.reportAudioFailure(error, kind: "question-replay")
             }
@@ -156,24 +244,31 @@ extension AudioDeviceState {
             // leak `true` past the run, but re-arming the engine here would
             // race the newer run's playback.
             guard !Task.isCancelled else {
-                setPlayingQuestionTTS(false)
+                if generation == questionReadOutGeneration {
+                    endQuestionRead()
+                    setPlayingQuestionTTS(false)
+                }
                 return
             }
 
             // Restart silence detection (and barge-in) after TTS finishes — but
             // deliberately NO timer re-arming, unlike playQuestionAudio's tail.
-            setPlayingQuestionTTS(false)
-            await startSilenceDetectionListening()
+            // A newer read that took over owns the flag (#186 step 2).
+            guard generation == questionReadOutGeneration else { return }
+            await endQuestionReadOut()
         }
         taskBag.add(run, key: .questionReplay)
         await run.value
     }
 
-    /// Play feedback audio from URL, returning the playback duration
-    func playFeedbackAudio(from urlString: String) async -> TimeInterval {
-        await withCommandWindowClosed {
+    /// Play feedback audio from URL, returning the playback duration.
+    /// `rearmListener: false` leaves the command window closed after it: the
+    /// caller plays more app speech straight after and re-arms itself (#251).
+    func playFeedbackAudio(from urlString: String, rearmListener: Bool = true) async -> TimeInterval {
+        await withCommandWindowClosed(rearm: rearmListener, recording: ReadoutClip(role: .result, url: urlString)) {
             do {
                 let audioData = try await networkService.downloadAudio(from: urlString)
+                noteReadoutPlayback(audioData)
                 let duration = try await audioService.playOpusAudio(audioData)
                 return duration
             } catch {
@@ -185,9 +280,11 @@ extension AudioDeviceState {
     }
 
     /// Play feedback audio from base64 string, returning the playback duration
-    func playFeedbackAudioBase64(_ base64: String) async -> TimeInterval {
-        await withCommandWindowClosed {
+    /// (`rearmListener` as in `playFeedbackAudio(from:rearmListener:)`).
+    func playFeedbackAudioBase64(_ base64: String, rearmListener: Bool = true) async -> TimeInterval {
+        await withCommandWindowClosed(rearm: rearmListener, recording: ReadoutClip(role: .result)) {
             do {
+                noteReadoutPlayback(Data(base64Encoded: base64))
                 let duration = try await audioService.playOpusAudioFromBase64(base64)
                 return duration
             } catch {
@@ -197,6 +294,27 @@ extension AudioDeviceState {
         }
     }
 
+    /// #188 G1–G4: play an app-composed line (error, score, quota, explanation)
+    /// with the command window CLOSED, like the result feedback. Never re-arms:
+    /// what listens next depends on the screen, so the caller decides.
+    /// `keepsEngine` (#263.9): the line right before the answer mic — the
+    /// caller already closed the command window and held the engine for it
+    /// (`RecordingCoordinator.holdMicForPrompt`), so the engine stays up.
+    /// `readout` (#263.8): the clip the read-out diagnostic may record (the
+    /// explanation); `nil` for every other line.
+    func playAppSpeech(_ audio: Data, keepsEngine: Bool = false, readout: ReadoutClip? = nil) async {
+        setPlayingFeedbackTTS(true)
+        if !keepsEngine { takeListenerDownForSpeech(recording: readout) }
+        defer { setPlayingFeedbackTTS(false) }
+        noteReadoutPlayback(audio)
+        do {
+            _ = try await audioService.playOpusAudio(audio)
+        } catch {
+            Logger.audio.warning("⚠️ Failed to play app speech: \(error, privacy: .public)")
+        }
+        endReadout()
+    }
+
     /// Run feedback playback with the command window CLOSED (#119 root cause
     /// #3): `handleAnswerResponse` transitions to `.showingResult`, arms the
     /// command listener and only then plays the feedback, so the recognizer sat
@@ -204,13 +322,24 @@ extension AudioDeviceState {
     /// "you said proud answer proud" and "he is proud of you" are the app
     /// hearing itself. Mirrors what `playQuestionAudio` already does for the
     /// question read: flag + tear the listener down, play, then re-arm.
-    private func withCommandWindowClosed(_ play: () async -> TimeInterval) async -> TimeInterval {
+    ///
+    /// #251 (founder TF 2026-11-27, "pauza medzi odpoveďou a vysvetlením je
+    /// zbytočne dlhá"): `rearm: false` when the explanation follows the
+    /// verdict. Starting the recognizer only to tear it down for the next clip
+    /// put its whole start-up between the two lines.
+    private func withCommandWindowClosed(
+        rearm: Bool,
+        recording clip: ReadoutClip,
+        _ play: () async -> TimeInterval
+    ) async -> TimeInterval {
         setPlayingFeedbackTTS(true)
-        stopSilenceDetectionListening()
+        takeListenerDownForSpeech(recording: clip) // #263.8: the result's read-out diagnostic
 
         let duration = await play()
+        endReadout()
 
         setPlayingFeedbackTTS(false)
+        guard rearm else { return duration }
         // Auto-advance can start the NEXT question's read while long feedback is
         // still playing; that read owns the engine (and stopped it on the way
         // in), so re-arming here would put the mic live under question TTS.
@@ -226,8 +355,8 @@ extension AudioDeviceState {
     /// stop the in-flight TTS (founder bug 2026-07-11). The interrupted play run's
     /// tail (silence-detection restart + timer arming) proceeds as after barge-in.
     ///
-    /// #173: `setMuted` writes the QUIZ-scoped override, not the persisted
-    /// Settings preference — this mute dies with the current quiz.
+    /// #208 (founder 2026-10-16): `setMuted` writes the persisted preference,
+    /// so the mute holds for the next quiz until the player changes it.
     func toggleMute() async {
         setMuted(!isMuted())
         guard isMuted() else { return }

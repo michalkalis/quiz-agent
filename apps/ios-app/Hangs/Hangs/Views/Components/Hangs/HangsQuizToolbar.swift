@@ -21,6 +21,90 @@
 
 import SwiftUI
 
+/// #188 G9 (D9): the ONE quiz top bar, shared by the question and the result
+/// screen. The result screen used to draw its own row (✕ + logo + "03 / 10"
+/// counter) with the TestFlight chips floated over it, and at large text the
+/// counter landed on the chips and the logo's dot wrapped. Now both screens put
+/// sound and pause in the same place, and the counter lives in
+/// `HangsQuizProgressHeader` under the bar, where it scales down instead.
+///
+/// ✕ leading; the mute + pause pill trailing (#179 D2); everything else under ⋯
+/// — the HIG "More" rule (#173 decision 1).
+///
+/// A modifier rather than a `ToolbarContent` type on purpose: the items stay a
+/// plain `TupleToolbarContent` on the screen's own `.toolbar`, which is the shape
+/// the screens' toolbar tests and text contracts already walk.
+extension View {
+    func quizToolbar(
+        isMuted: Bool,
+        isPaused: Bool,
+        isPauseEnabled: Bool,
+        onClose: @escaping () -> Void,
+        onMute: (() -> Void)?,
+        onPause: (() -> Void)?,
+        onSettings: @escaping () -> Void,
+        onReportQuestion: (() -> Void)? = nil,
+        onFeedback: (() -> Void)? = nil,
+        onRateQuestion: (() -> Void)? = nil
+    ) -> some View {
+        toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button(action: onClose) {
+                    Image(systemName: "xmark")
+                }
+                .tint(Theme.Hangs.Colors.ink)
+                .accessibilityLabel(Text("Close quiz"))
+                .accessibilityIdentifier("question.closeButton")
+            }
+
+            // #179 D2: one joined pill, not a group the system spacing spreads
+            // into two unrelated buttons. The item is always emitted (the
+            // screens' text contracts walk it); with no mute and no pause (a
+            // quick game without voice) only its glass capsule is hidden, so no
+            // empty circle is drawn.
+            ToolbarItem(placement: .topBarTrailing) {
+                QuizControlPill(
+                    isMuted: isMuted,
+                    isPaused: isPaused,
+                    isPauseEnabled: isPauseEnabled,
+                    onMute: onMute,
+                    onPause: onPause
+                )
+            }
+            .sharedBackgroundVisibility(QuizControlPill.backgroundVisibility(onMute: onMute, onPause: onPause))
+
+            // Separates the live controls from the menu, so the ⋯ never reads
+            // as a third mid-question button.
+            if QuizControlPill.backgroundVisibility(onMute: onMute, onPause: onPause) == .automatic {
+                ToolbarSpacer(.fixed, placement: .topBarTrailing)
+            }
+
+            ToolbarItem(placement: .topBarTrailing) {
+                QuizOverflowMenu(
+                    onSettings: onSettings,
+                    onReportQuestion: onReportQuestion,
+                    onFeedback: onFeedback,
+                    onRateQuestion: onRateQuestion
+                )
+            }
+        }
+    }
+}
+
+/// #188 G9: how large Dynamic Type may make the quiz screens (question, answer
+/// sheet, result). At the largest accessibility sizes the MCQ options alone
+/// covered the screen (founder audit D7–D11). The founder found `.xxxLarge` too
+/// small (review 2026-10-07), so the cap is `.accessibility2`: the highest size
+/// at which the question stays visible, the options scroll behind their cue and
+/// no control text is cut. Screens outside the quiz are not capped.
+enum QuizTypeSize {
+    static let screenCap: DynamicTypeSize = .accessibility2
+    /// The question is display type (26–30 pt Anton) that already reads larger
+    /// than body text; one step under the screen cap keeps the stem above the
+    /// options instead of under the scroll cue (D11).
+    static let questionCap: DynamicTypeSize = .accessibility1
+}
+
 /// #179 D2 (founder 2026-09-15, variant A): the two mid-question controls are
 /// ONE visibly joined pill with a divider between them. They were already a
 /// `ToolbarItemGroup`, but the system spacing pushed them apart until they read
@@ -38,28 +122,55 @@ struct QuizControlPill: View {
     /// Pause is dead in the states that cannot be frozen — but a PAUSED quiz
     /// always keeps its way back (#173 decision 4).
     let isPauseEnabled: Bool
-    let onMute: () -> Void
-    let onPause: () -> Void
+    /// nil = no mute: a silent quiz (founder 2026-11-22) has no sound to mute.
+    let onMute: (() -> Void)?
+    /// nil = no pause: a guest of a game together (#249.4), whose game the host pauses.
+    let onPause: (() -> Void)?
+    /// #249.4: a game together draws the pill in its own bar, not the native
+    /// toolbar, so it gives the buttons the bar's full height to hit.
+    var buttonHeight: CGFloat = 30
+
+    /// Hidden when both actions are nil: the pill is an empty stack and the
+    /// system would still draw a glass capsule around it.
+    static func backgroundVisibility(onMute: (() -> Void)?, onPause: (() -> Void)?) -> Visibility {
+        onMute != nil || onPause != nil ? .automatic : .hidden
+    }
 
     var body: some View {
         HStack(spacing: 0) {
-            QuizMuteToolbarButton(isMuted: isMuted, action: onMute)
-                .frame(width: 42, height: 30)
+            if let onMute {
+                QuizMuteToolbarButton(isMuted: isMuted, action: onMute)
+                    .frame(width: 42, height: buttonHeight)
 
-            Rectangle()
-                .fill(Theme.Hangs.Colors.hairline)
-                .frame(width: 1, height: 18)
-                .accessibilityHidden(true)
+                if onPause != nil {
+                    Rectangle()
+                        .fill(Theme.Hangs.Colors.hairline)
+                        .frame(width: 1, height: 18)
+                        .accessibilityHidden(true)
+                }
+            }
 
-            QuizPauseToolbarButton(isPaused: isPaused, action: onPause)
-                .frame(width: 42, height: 30)
-                .disabled(!isPauseEnabled)
+            if let onPause {
+                QuizPauseToolbarButton(isPaused: isPaused, action: onPause)
+                    .frame(width: 42, height: buttonHeight)
+                    .disabled(!isPauseEnabled)
+            }
         }
         // Deliberately NO identifier on the pill: `accessibilityIdentifier` is
         // inherited, so one here overwrites `question.mute` / `question.pause`
         // on the children and both controls vanish from the UI-test tree
         // (caught by the #179 screenshot pass). The pill is chrome; the two
         // buttons inside it are what anything automated or assistive addresses.
+    }
+}
+
+private extension View {
+    /// #240.3: the pill draws each button in a 42×30 slot, under the HIG 44×44
+    /// minimum. The button itself is 44×44 and overflows its slot evenly, so
+    /// the icon stays where it was and the bar keeps its size; only the area
+    /// that answers a tap (and VoiceOver's frame) grows.
+    func quizControlHitArea() -> some View {
+        frame(minWidth: 44, minHeight: 44).contentShape(.rect)
     }
 }
 
@@ -76,8 +187,9 @@ struct QuizMuteToolbarButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: isMuted ? "speaker.slash.fill" : "speaker.wave.2")
+                .quizControlHitArea()
         }
-        .tint(isMuted ? Theme.Hangs.Colors.pink : Theme.Hangs.Colors.ink)
+        .tint(isMuted ? Theme.Hangs.Colors.action : Theme.Hangs.Colors.ink)
         .accessibilityLabel(isMuted ? Text("Unmute") : Text("Mute"))
         .accessibilityIdentifier("question.mute")
     }
@@ -96,6 +208,7 @@ struct QuizPauseToolbarButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: isPaused ? "play.fill" : "pause")
+                .quizControlHitArea()
         }
         .tint(isPaused ? Theme.Hangs.Colors.blue : Theme.Hangs.Colors.ink)
         .accessibilityLabel(isPaused ? Text("Continue") : Text("Pause"))
@@ -106,13 +219,24 @@ struct QuizPauseToolbarButton: View {
 /// The ⋯ menu: everything that is NOT a mid-question control. Feedback and
 /// Rate question keep their TestFlight/Debug gating — nil closure = no row,
 /// which is exactly what an App Store build passes.
+/// #255 (founder 2026-12-02): "Report question" is the top row in every
+/// build, the one way a player reports a question (no new buttons on the
+/// question or result screen); nil = no quiz to report from.
 struct QuizOverflowMenu: View {
     let onSettings: () -> Void
+    var onReportQuestion: (() -> Void)?
     var onFeedback: (() -> Void)?
     var onRateQuestion: (() -> Void)?
 
     var body: some View {
         Menu {
+            if let onReportQuestion {
+                Button(action: onReportQuestion) {
+                    Label("Report question", systemImage: "flag")
+                }
+                .accessibilityIdentifier("report.entry")
+            }
+
             Button(action: onSettings) {
                 Label("Settings", systemImage: "gearshape")
             }

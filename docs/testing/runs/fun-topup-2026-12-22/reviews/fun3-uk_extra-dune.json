@@ -1,0 +1,46 @@
+{
+ "keep": [
+  "90ebdb11-e671-4671-bcb3-9f3b36e7ed95",
+  "0d7d0476-a25a-42b1-ba99-6676cca359bc",
+  "43a68abf-4b67-4fc4-8fb6-ffb61267aead",
+  "ab430489-2ea8-4d77-8ddc-ec2d68abd73e",
+  "a5bf1531-4928-4f47-82fe-9903192c9e97",
+  "c99747d1-ff3a-4b51-b566-c1eb9df6d0cb",
+  "75c9fcf5-1d80-4257-8b59-3baa39058f79",
+  "a8e65ce4-7f32-427e-8bc7-e5c292e432b0"
+ ],
+ "drop": [
+  {
+   "id": "8e5b6d0d-6661-43b0-ab56-b5e0ace54677",
+   "why": "dup_set",
+   "note": "Same fact as 0d7d0476 (spitting as a sign of respect).",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "43a68abf-4b67-4fc4-8fb6-ffb61267aead",
+   "field": "correct_answer",
+   "new": "Дункан Айдахо",
+   "why": "The US state is «Айдахо» in Ukrainian, not «Айдаго». The Ukrainian name should be Дункан Айдахо, otherwise the answer does not match the state's name. Momoa played him in 2021, which Wikipedia confirms."
+  },
+  {
+   "id": "43a68abf-4b67-4fc4-8fb6-ffb61267aead",
+   "field": "alternative_answers",
+   "new": [
+    "Айдахо",
+    "Дункан",
+    "Дункан Айдаго",
+    "Айдаго",
+    "Duncan Idaho"
+   ],
+   "why": "The US state is «Айдахо» in Ukrainian, not «Айдаго». The Ukrainian name should be Дункан Айдахо, otherwise the answer does not match the state's name. Momoa played him in 2021, which Wikipedia confirms."
+  },
+  {
+   "id": "43a68abf-4b67-4fc4-8fb6-ffb61267aead",
+   "field": "explanation",
+   "new": "Айдахо — це штат на північному заході США. У фільмі 2021 року Дункана Айдахо зіграв Джейсон Момоа.",
+   "why": "The US state is «Айдахо» in Ukrainian, not «Айдаго». The Ukrainian name should be Дункан Айдахо, otherwise the answer does not match the state's name. Momoa played him in 2021, which Wikipedia confirms."
+  }
+ ]
+}

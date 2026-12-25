@@ -1,0 +1,36 @@
+# texts
+Правила гри
+1/2
+Science & Nature
+Which planet has the most known moons?
+Правильно: 2/2
+A
+Jupiter
+ніхто
+Saturn
+M
+J
+C
+Uranus
+ніхто
+D
+Neptune
+ніхто
+Чому
+Mock explanation.
+Далі
+# identifiers
+room.close
+question.mute
+question.pause
+room.moreMenu
+room.rules.open
+question.progress
+question.counter
+deck.category
+room.reveal.count
+room.reveal.option.a
+room.reveal.option.b
+room.reveal.option.c
+room.reveal.option.d
+room.next

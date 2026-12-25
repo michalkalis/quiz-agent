@@ -1,0 +1,8 @@
+# texts
+
+Building your pack…
+We check every question against sources, so it takes a few minutes.
+You can close the app. Your finished pack will be waiting in My packs.
+Got it
+# identifiers
+orderPack.gotIt

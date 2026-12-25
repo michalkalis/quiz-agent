@@ -78,7 +78,9 @@ struct EnergyVADTests {
         run.feed(cabin.segment(seconds: 1))
         var click = cabin.segment(seconds: 0.03)
         var noise = SeededNoise(seed: 7)
-        for index in click.indices { click[index] += 0.3 * noise.next() }
+        for index in click.indices {
+            click[index] += 0.3 * noise.next()
+        }
         run.feed(click)
         run.feed(cabin.segment(seconds: 1))
 
@@ -97,6 +99,32 @@ struct EnergyVADTests {
         run.feed(cabin.segment(seconds: 0.8, speechDb: -38))
 
         #expect(run.heardSpeech(between: 2.0, and: 2.8), "the second word was missed — floor stuck on the first")
+    }
+
+    /// WHY (#263.9, car test 2026-12-14): the driver answers the moment
+    /// "Answer." ends. A detector that calibrates first is deaf for its whole
+    /// calibration and measures the voice as part of the "noise"; one that
+    /// brings the cabin's floor from before the prompt hears the first word.
+    @Test("a floor measured before the recording hears an answer that starts at once; calibrating first cannot")
+    func carriedFloorHearsImmediateAnswer() {
+        var cabin = SyntheticCabin()
+        var before = DetectorRun()
+        before.feed(cabin.segment(seconds: 1)) // the think window: cabin only
+        let floor = before.vad.noiseFloorDb
+        #expect(floor != nil, "precondition: the window measured the cabin")
+
+        let answer = cabin.segment(seconds: 1.0, speechDb: -38) // spoken straight away
+        var carried = DetectorRun()
+        carried.vad = EnergyVAD(noiseFloorDb: floor)
+        carried.feed(answer)
+        var calibrating = DetectorRun()
+        calibrating.feed(answer)
+
+        #expect(carried.heardSpeech(between: 0, and: 0.15), "the carried floor missed the first word")
+        #expect(
+            !calibrating.heardSpeech(between: 0, and: VADTuning.noiseCalibrationSecs),
+            "the old start judged nothing during its calibration"
+        )
     }
 
     /// WHY: the tap hands over whichever format the analyzer negotiated

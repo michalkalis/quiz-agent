@@ -1,20 +1,25 @@
 # texts
-adults
 1/10
+GEOGRAPHY
+Repeat
 What is the capital of France?
-Reading the question
-Start
-Skip
+Answer
+Next
 askingQuestion
+Settings
 # identifiers
 question.progress
-question.category
 question.counter
+question.category
+question.repeat
 question.replay
 question.text
-question.replayGlyph
-listen-bar
 question.record
-question.textInputToggle
 question.skip
+question.textInputToggle
 question.state
+question.closeButton
+question.mute
+question.pause
+question.moreMenu
+question.settingsButton

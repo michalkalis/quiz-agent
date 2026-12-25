@@ -1,0 +1,5 @@
+# texts
+Sign in to see your packs
+Your ordered packs appear here once you're signed in.
+# identifiers
+myPacks.signIn

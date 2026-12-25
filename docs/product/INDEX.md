@@ -1,10 +1,10 @@
 # Product Index
 
-Dashboard of all PRDs and user-story sets. Updated by `/to-prd` and during `/triage` reviews.
+Dashboard of all PRDs and user-story sets. Updated by hand when a PRD's status changes.
 
 ## How to read this
 
-- **Status** — `Draft` (in progress), `Approved` (locked, implementation tracked via `docs/issues/`), `Shipped` (released), `Deferred` (paused, not rejected — see `.out-of-scope/` for rejections).
+- **Status** — `Draft` (in progress), `Approved` (locked, implementation tracked via `docs/issues/`), `Shipped` (released), `Deferred` (paused, not rejected).
 - **Implementation** — links to relevant issues so you can trace PRD → execution.
 
 ## PRDs
@@ -21,7 +21,7 @@ Dashboard of all PRDs and user-story sets. Updated by `/to-prd` and during `/tri
 
 ## Conventions
 
-- New PRD: save to `prds/<kebab-slug>.md` via `/to-prd` or `/write-prd`. Add a row above. Add a TODO line linking the PRD.
-- New user-story set: save to `stories/<kebab-slug>.md` via `/user-stories`.
+- New PRD: save to `prds/<kebab-slug>.md` Add a row above. Add a TODO line linking the PRD.
+- New user-story set: save to `stories/<kebab-slug>.md`.
 - A PRD ships when all its tracked issues reach `done` and the user explicitly marks the PRD `Shipped`.
-- `Deferred` ≠ `Wontfix`. Deferred PRDs sit here. Rejected concepts go to `.out-of-scope/`.
+- `Deferred` ≠ `Wontfix`. Deferred PRDs sit here. Rejected concepts get `wontfix` in their issue file.

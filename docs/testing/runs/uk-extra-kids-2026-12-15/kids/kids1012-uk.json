@@ -1,0 +1,1488 @@
+[
+  {
+    "id": "1d1d015a-c856-4359-9f88-9fe04c0364e8",
+    "question": "Яке видавництво з дивовижною назвою, схожою на заклинання, видало Гаррі Поттера українською?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Це перше приватне дитяче видавництво незалежної України. Його заснували в Києві 1992 року.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Гаррі_Поттер",
+    "source_excerpt": "Українську версію було випущено видавництвом А-ба-ба-га-ла-ма-га.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-02"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Ранок",
+      "b": "Фоліо",
+      "c": "А-ба-ба-га-ла-ма-га",
+      "d": "Віват"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "6ddfdb7a-aded-47f4-9f68-8b2341b0d576",
+    "question": "Віктор Морозов, який переклав Гаррі Поттера, відомий ще й іншою справою. Якою?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Він заснував одні з перших українських рок-гуртів, «Арніку» та «Quo vadis». А ще він один із засновників львівського театру-кабаре «Не журись!».",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Морозов_Віктор_Євгенович",
+    "source_excerpt": "засновник перших українських рок-гуртів «Quo vadis» та «Арніка»",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-03"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Лікує тварин",
+      "b": "Співає і грає рок",
+      "c": "Літає на літаках",
+      "d": "Пече торти"
+    },
+    "correct_answer": "b",
+    "alternative_answers": []
+  },
+  {
+    "id": "b8eefb27-fc3d-4292-ba54-9e5f35ed84bb",
+    "question": "Скільки гравців у кожній команді з квідичу?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Троє загоничів, двоє відбивачів, воротар і ловець. Разом якраз семеро.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Квідич",
+    "source_excerpt": "У кожній команді з квідичу — семеро гравців.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-04"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "сім",
+    "alternative_answers": [
+      "7",
+      "семеро",
+      "сім гравців"
+    ]
+  },
+  {
+    "id": "27aa86ba-9cdc-420b-89e1-bdc2d7ec42a1",
+    "question": "Скільки очок отримує команда в квідичі, коли закидає квафел у кільце?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Квафел — яскраво-червоний м'яч, завбільшки як футбольний. Загоничі кидають його один одному просто в польоті.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Квідич",
+    "source_excerpt": "За кожний забитий квафел команда дістає десять очок.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-05"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "десять",
+    "alternative_answers": [
+      "10",
+      "десять очок"
+    ]
+  },
+  {
+    "id": "2a86949a-82d1-47da-b6f9-b69f3ae363b3",
+    "question": "Що намагаються зробити бладжери під час гри в квідич?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Тому в кожній команді є двоє відбивачів. Вони відганяють бладжери від своїх гравців і спрямовують на суперників.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Квідич",
+    "source_excerpt": "Бладжери шугають довкола і намагаються збити гравців з їхніх мітел.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-06"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Збити гравців з мітел",
+      "b": "Сховатися від ловця",
+      "c": "Залетіти в кільце"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "8c93fd26-1827-42ef-9978-e7287fbed6ba",
+    "question": "Якого розміру золотий снич, за яким ганяється ловець у квідичі?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Снич золотавий і має крихітні срібні крильця. Тому помітити його в повітрі дуже непросто.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Квідич",
+    "source_excerpt": "м'яч, завбільшки з великий горіх, золотавий та з невеликими срібними крильцями",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-07"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Як кавун",
+      "b": "Як баскетбольний м'яч",
+      "c": "Як футбольний м'яч",
+      "d": "Як великий горіх"
+    },
+    "correct_answer": "d",
+    "alternative_answers": []
+  },
+  {
+    "id": "ec2b8f9e-97e6-4d81-bfe0-aa4a45aebbe4",
+    "question": "До якого гуртожитку Гоґвортсу потрапляють найрозумніші та найкмітливіші учні?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Хоробрі йдуть до Ґрифіндору, завзяті й чесні до Гафелпафу, а хитрі до Слизерину.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Гоґвортс",
+    "source_excerpt": "Рейвенклов — для розумних та кмітливих",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-08"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Ґрифіндор",
+      "b": "Рейвенклов",
+      "c": "Гафелпаф",
+      "d": "Слизерин"
+    },
+    "correct_answer": "b",
+    "alternative_answers": []
+  },
+  {
+    "id": "04113102-c338-420a-a3bb-11d88b724f1e",
+    "question": "Девіз Гоґвортсу написаний латиною. Що він означає українською?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Джоан Ролінґ хотіла, щоб девіз школи був не урочистим, а практичним. Порада справді корисна!",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Гоґвортс",
+    "source_excerpt": "«Draco dormiens nunquam titillandus», що з латини перекладається як «Ніколи не лоскочи сплячого дракона»",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-09"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Ніколи не лоскочи сплячого дракона",
+      "b": "Знання — це сила",
+      "c": "Разом ми сильніші"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "6cb4033b-25e6-48e9-953c-d4142da60086",
+    "question": "Прізвище Дамблдор походить від старого англійського діалектного слова. Що воно означає?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Дамблдор любить музику. Авторка уявляла, як він ходить і собі під ніс гуде, наче джміль.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Albus_Dumbledore",
+    "source_excerpt": "The name \"Dumbledore\" is borrowed from a dialectal word for \"bumblebee\".",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-10"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Борода",
+      "b": "Сова",
+      "c": "Джміль",
+      "d": "Чарівник"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "ae24a06c-084b-4f39-a1be-de9a3eee3ce3",
+    "question": "Звідки Джоан Ролінґ узяла ім'я для Герміони Ґрейнджер?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "У п'єсі Шекспіра «Зимова казка» є королева Герміона. Хоча, за словами авторки, спільного в цих героїнь мало.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Hermione_Granger",
+    "source_excerpt": "Hermione's first name was derived from a character in William Shakespeare's The Winter's Tale",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-11"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Так звали її бабусю",
+      "b": "З п'єси Шекспіра",
+      "c": "Вигадала сама"
+    },
+    "correct_answer": "b",
+    "alternative_answers": []
+  },
+  {
+    "id": "00a87db0-b8df-4f68-acfe-0f252f76ad08",
+    "question": "У якій країні стоїть кам'яний віадук Гленфіннан, який прозвали «мостом Гаррі Поттера»?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Віадук видно в чотирьох фільмах про Гаррі Поттера. Тепер туди щороку їдуть сотні тисяч туристів.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Glenfinnan_Viaduct",
+    "source_excerpt": "the viaduct is sometimes referred to as \"The Harry Potter Bridge\"",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-12"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Шотландія",
+    "alternative_answers": [
+      "Шотландії",
+      "у Шотландії",
+      "в Шотландії",
+      "Велика Британія",
+      "Британія"
+    ]
+  },
+  {
+    "id": "8f823cf6-952d-4c87-a5c7-21eeea6d8d4a",
+    "question": "Справжній англійський замок Алнік знімався у фільмах про Гаррі Поттера. Що він там зіграв?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Після фільмів у замок приїздить значно більше відвідувачів. Його показували і ззовні, і всередині.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Alnwick_Castle",
+    "source_excerpt": "its use as a stand-in for the exterior and interior of Hogwarts in the Harry Potter",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-13"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Банк чарівників",
+      "b": "Крамницю чарівних паличок",
+      "c": "Школу Гоґвортс"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "8cb89c29-8c9f-4e9e-b9fa-d757dbb7c302",
+    "question": "Де Джоан Ролінґ уперше вигадала Гаррі, Рона й Герміону?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Поїзд запізнювався на чотири години. Ручки в неї не було, тож вона вигадувала героїв просто в голові.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/J._K._Rowling",
+    "source_excerpt": "she was on a train delayed by four hours from Manchester to London, when the characters Harry Potter, Ron Weasley, and Hermione Granger came plainly into her mind",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-14"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "у поїзді",
+    "alternative_answers": [
+      "поїзд",
+      "потяг",
+      "у потязі",
+      "в поїзді",
+      "в потязі"
+    ]
+  },
+  {
+    "id": "1e513ecf-9cc4-4e87-8c14-5cd1ac0b326c",
+    "question": "Гаррі Поттер народився 31 липня. Хто зі справжніх людей теж святкує день народження цього дня?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Авторка подарувала героєві свій власний день народження. Тож вони святкують разом.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Гаррі_Поттер",
+    "source_excerpt": "День народження Гаррі й авторки книг, Джоан К. Ролінґ, збігається.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-15"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Джоан Ролінґ",
+    "alternative_answers": [
+      "Ролінґ",
+      "Роулінг",
+      "Джоан Роулінг",
+      "авторка",
+      "письменниця"
+    ]
+  },
+  {
+    "id": "b8d38b5b-91bd-4534-a39c-1ea4ae28fe53",
+    "question": "Яку пташку Геґрід подарував Гаррі на день народження?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Це була біла полярна сова. У світі чарівників сови носять листи й посилки, як листоноші.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Harry_Potter_characters",
+    "source_excerpt": "Harry's snowy owl, whom he got as a birthday gift from Rubeus Hagrid",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-17"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "сову",
+    "alternative_answers": [
+      "сова",
+      "білу сову",
+      "полярну сову",
+      "сніжну сову"
+    ]
+  },
+  {
+    "id": "0fb39fb0-77aa-45f9-9b2a-bf6492673205",
+    "question": "Скільки книжок в основній серії про Гаррі Поттера?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "В оригіналі їх видало британське видавництво Блумсбері. Українською їх переклав Віктор Морозов.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Гаррі_Поттер",
+    "source_excerpt": "серія романів із семи книжок",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-18"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "сім",
+    "alternative_answers": [
+      "7",
+      "сім книжок"
+    ]
+  },
+  {
+    "id": "21bb842e-3fa9-482b-9bd1-67506475b877",
+    "question": "У квідич тепер грають і звичайні люди на спортивному полі. Що кожен гравець тримає між ногами?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Літати вони не вміють, тож бігають. Замість мітли часто беруть пластикову трубку. Тепер цю гру називають квадбол, бо в ній чотири м'ячі.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Quidditch_(real-life_sport)",
+    "source_excerpt": "astride broomsticks (or items such as PVC pipes intended to simulate broomsticks)",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-19"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "мітлу",
+    "alternative_answers": [
+      "мітла",
+      "палицю",
+      "трубку",
+      "віник"
+    ]
+  },
+  {
+    "id": "a6ac92f0-9781-4ead-a02c-07c20191c258",
+    "question": "Слово «маґл» Ролінґ утворила від англійського «mug». Кого так називають в Англії?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Маґлами в книжках звуть людей без чарівних здібностей. Тож усі ми, найімовірніше, маґли!",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Muggle",
+    "source_excerpt": "Rowling created the word \"Muggle\" from \"mug\", an English term for someone who is easily fooled.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-20"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Простака, якого легко обдурити",
+      "b": "Силача",
+      "c": "Чарівника-початківця"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "cd77a352-1ecf-40b6-8353-1f29c9c3d9a3",
+    "question": "Студію під Лондоном, де тепер можна побачити декорації з фільмів про Гаррі Поттера, збудували на місці колишнього...",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Колись там будували літаки. Тепер можна зазирнути в хатинку Геґріда та кабінет Дамблдора.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Warner_Bros._Studio_Tour_London_–_The_Making_of_Harry_Potter",
+    "source_excerpt": "Leavesden Aerodrome was a British airfield created in 1940",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-21"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Зоопарку",
+      "b": "Стадіону",
+      "c": "Аеродрому",
+      "d": "Шахти"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "fdf8067e-ce6e-488f-88df-6432655768bd",
+    "question": "Старовинний критий ринок Леденголл у Лондоні знімали в першому фільмі про Гаррі. Що він там зображав?",
+    "topic": "Гаррі Поттер",
+    "category": "family-harry-potter",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "У фільмі ринок показує ту частину Лондона, де ховається паб «Дірявий казан». Через цей паб чарівники потрапляють на Алею Діаґон.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Leadenhall_Market",
+    "source_excerpt": "It was used to represent the area of London near the Leaky Cauldron and Diagon Alley",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "hp-22"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Вулиці біля Алеї Діаґон",
+      "b": "Вокзал",
+      "c": "Лікарню"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "e9529105-c522-4de5-a2a3-87b10c03cea0",
+    "question": "Семюел Морзе, який придумав абетку з крапок і тире, спершу прославився зовсім іншою справою. Якою?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Молодого Морзе вважали кумиром американських художників. Лише згодом він узявся за винаходи.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Семюел_Фінлі_Бріз_Морзе",
+    "source_excerpt": "американський винахідник і художник",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-01"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Був моряком",
+      "b": "Був шпигуном",
+      "c": "Був кухарем",
+      "d": "Був художником"
+    },
+    "correct_answer": "d",
+    "alternative_answers": []
+  },
+  {
+    "id": "a5761569-5f2f-43c5-97ea-db2aed4d8029",
+    "question": "Що насправді означають літери SOS у сигналі лиха?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Гарні фрази до SOS придумали вже потім. А сигнал обрали, бо його легко запам'ятати й розпізнати на слух.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/SOS",
+    "source_excerpt": "Це просто довільно вибрана послідовність, зручна для запам'ятовування і легко розпізнавана на слух.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-02"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "«Рятуйте наші душі»",
+      "b": "Нічого, їх просто легко передати",
+      "c": "«Корабель тоне»"
+    },
+    "correct_answer": "b",
+    "alternative_answers": []
+  },
+  {
+    "id": "6a6e30d3-4712-4b31-815a-98479f0b7f74",
+    "question": "Сигнал SOS в абетці Морзе складається з крапок і тире. Скільки крапок стоїть на самому початку?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Далі йдуть три тире і знову три крапки. Сигнал передають без пауз, наче одну довгу літеру.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Абетка_Морзе",
+    "source_excerpt": "«· · · - - - · · ·» (три крапки, три тире, три крапки)",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-03"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "три",
+    "alternative_answers": [
+      "3",
+      "три крапки"
+    ]
+  },
+  {
+    "id": "4d5033a5-99e6-4cdf-a68a-2f4fa1f76386",
+    "question": "Як моряки передають повідомлення абеткою Морзе з корабля на корабель без жодного звуку?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Для цього є сигнальні прожектори зі шторками. Абетка Морзе складається з коротких і довгих сигналів, тож крапка стає коротким спалахом, а тире довгим.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Абетка_Морзе",
+    "source_excerpt": "У ВМФ код Морзе застосовують у світловому зв'язку між кораблями, що здійснюється за допомогою спеціальних сигнальних прожекторів.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-04"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Димом із труби",
+      "b": "Кольоровою фарбою",
+      "c": "Спалахами світла"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "15ddaec1-e804-4943-9c7a-d0f1432ba818",
+    "question": "Для якого винаходу Семюел Морзе з друзями придумав свою абетку?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Абетку створили 1838 року. Сам апарат так і назвали: апарат Морзе.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Абетка_Морзе",
+    "source_excerpt": "для винайденого ними телеграфного апарата, який отримав назву апарат Морзе",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-05"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "телеграф",
+    "alternative_answers": [
+      "телеграфа",
+      "для телеграфу",
+      "телеграфний апарат",
+      "телеграфу"
+    ]
+  },
+  {
+    "id": "2cc1a428-f667-4f39-b4e5-3a9b4620fb67",
+    "question": "Юлій Цезар шифрував листи, замінюючи кожну літеру іншою, що стоїть далі в абетці. На скільки місць він зсував літери?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Замість A він писав D, замість B писав E. Такий шифр досі називають шифром Цезаря.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Шифр_Цезаря",
+    "source_excerpt": "шифр зсуву з ключем 3 — замість літери A підставляв D, замість B — E і так далі",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-06"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "На два",
+      "b": "На п'ять",
+      "c": "На сім",
+      "d": "На три"
+    },
+    "correct_answer": "d",
+    "alternative_answers": []
+  },
+  {
+    "id": "9d740c90-f4ac-44fc-8211-108c7d80cc77",
+    "question": "Розгадай шифр! Кожну літеру слова замінили наступною в абетці, і вийшло «ТІС»: літери Т, І, С. Яке слово заховано?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Т стоїть одразу після С, І після И, а С після Р. Це шифр зсуву, як у Цезаря, тільки на одну літеру.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Шифр_Цезаря",
+    "source_excerpt": "Шифр Цезаря або шифр зсуву",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-07"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "сир",
+    "alternative_answers": [
+      "СИР"
+    ]
+  },
+  {
+    "id": "e74457fa-cb52-470a-ac50-747527bcf79b",
+    "question": "Давньоримський поет Овідій радив писати таємні листи невидимим чорнилом. Яким напоєм?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Написане висихає і стає непомітним. А коли папір нагріти, літери проступають.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Симпатичне_чорнило",
+    "source_excerpt": "Овідій пропонував використовувати молоко як невидиме чорнило (проявляється після нагрівання).",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-08"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "молоком",
+    "alternative_answers": [
+      "молоко"
+    ]
+  },
+  {
+    "id": "640e8e51-b751-4ac5-82ac-dff873ecd996",
+    "question": "Спартанці писали таємні послання на шкіряній стрічці. На що її треба було намотати, щоб прочитати?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Розмотана стрічка показує лише безладні літери. Саму паличку для такого шифру греки називали скиталою.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Скитала",
+    "source_excerpt": "Являла собою дерев'яний циліндр, на який намотувалась шкіряна стрічка.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-09"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "на паличку",
+    "alternative_answers": [
+      "паличка",
+      "паличку",
+      "циліндр",
+      "на циліндр",
+      "палицю",
+      "на палицю"
+    ]
+  },
+  {
+    "id": "b9d95ac4-865b-441e-b6f4-3ed424c99e3b",
+    "question": "Давньогрецький правитель Гістієй сховав таємне послання так, що ніхто його не знайшов. Де саме?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Посланцеві поголили голову, написали лист і чекали, поки відросте волосся. Отримувач просто поголив його знову.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Steganography",
+    "source_excerpt": "Histiaeus sent a message to his vassal, Aristagoras, by shaving the head of his most trusted servant",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-10"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "У буханці хліба",
+      "b": "На голові посланця під волоссям",
+      "c": "У підошві черевика"
+    },
+    "correct_answer": "b",
+    "alternative_answers": []
+  },
+  {
+    "id": "80e97ee7-aa36-4238-a60a-fa8e8493424e",
+    "question": "Шифрувальна машина Енігма мала одну дивну особливість. Яку?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Здається дрібницею, але це була підказка для розгадувачів. Якщо в шифрі стоїть А, справжня літера точно не А.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Enigma_machine",
+    "source_excerpt": "no letter ever encrypted to itself. This was a severe cryptological flaw that was subsequently exploited by codebreakers.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-11"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Жодна літера не ставала сама собою",
+      "b": "Працювала лише вночі",
+      "c": "Шифрувала тільки голосні"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "0fb57c83-eae5-4f5b-bfe5-444c8d4891a0",
+    "question": "Найперша Енігма продавалася для бізнесу. Що в неї було вбудовано?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Машина важила близько 50 кілограмів, як двоє першокласників. Пізніші моделі замість друку засвічували лампочки з літерами.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Enigma_machine",
+    "source_excerpt": "The machine was heavy and bulky, incorporating a typewriter.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-12"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Телефон",
+      "b": "Годинник",
+      "c": "Друкарська машинка",
+      "d": "Фотоапарат"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "b528dfae-e4fe-428e-986d-c27a773c753c",
+    "question": "Як у Британії шукали людей, що вмітимуть розгадувати шифри в таємному маєтку Блечлі-Парк?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Найкращих розгадувачів потім таємно запрошували на «особливу роботу». Хто кмітливо розв'язує кросворди, той і з шифрами впорається.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Блечлі-Парк",
+    "source_excerpt": "газету Дейлі телеграф попросили організувати змагання з вирішування кросвордів",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-13"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Через лотерею",
+      "b": "Через конкурс кросвордів у газеті",
+      "c": "Через оголошення на вокзалі"
+    },
+    "correct_answer": "b",
+    "alternative_answers": []
+  },
+  {
+    "id": "81a80591-f154-4364-a084-c44408b29ab8",
+    "question": "Математик Алан Тюрінг, що розгадував шифри в Блечлі-Парку, мав ще одне велике захоплення. Яке?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Він бігав так добре, що майже потрапив на Олімпійські ігри 1948 року.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Алан_Тюрінг",
+    "source_excerpt": "бігав марафонські дистанції і за результатами майже пройшов кваліфікацію на участь в олімпійських іграх 1948 року",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-14"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Біг на марафонські дистанції",
+      "b": "Балет",
+      "c": "Шахові фокуси"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "dc8f12a5-d700-4e35-93de-7f5156631860",
+    "question": "Понад сто років тому аптекар Юліус Нойброннер чіпляв голубам дещо маленьке, щоб побачити місто згори. Що саме?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Крихітна камера клацала сама через деякий час. А ще Нойброннер доставляв голубами ліки.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Pigeon_photography",
+    "source_excerpt": "invented in 1907 by the German apothecary Julius Neubronner, who also used pigeons to deliver medications",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-15"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "фотоапарат",
+    "alternative_answers": [
+      "камеру",
+      "камера",
+      "фотокамеру",
+      "фотокамера"
+    ]
+  },
+  {
+    "id": "48231f9f-ffb9-4329-b91d-e79f6411de49",
+    "question": "Яку новину давні греки розсилали містами за допомогою голубів?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Голуби завжди повертаються додому. Тож їх привозили на ігри, а потім відпускали з новиною.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Голубина_пошта",
+    "source_excerpt": "Греки пересилали до різних міст інформацію щодо імен переможців на Олімпійських Іграх в цей же спосіб.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-16"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Імена переможців Олімпійських ігор",
+      "b": "Прогноз погоди",
+      "c": "Ціни на ринку"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "8e813f3d-4fc8-4bec-864d-323009fa96a5",
+    "question": "Як швидко летить поштовий голуб на далеку відстань?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "У середньому це близько 97 кілометрів на годину. А найшвидші голуби на коротких відстанях розганяються до 160.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Homing_pigeon",
+    "source_excerpt": "average flying speed over moderate 965 km (600 miles) distances is around 97 km/h",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-17"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Як людина пішки",
+      "b": "Як велосипедист",
+      "c": "Як реактивний літак",
+      "d": "Як автомобіль за містом"
+    },
+    "correct_answer": "d",
+    "alternative_answers": []
+  },
+  {
+    "id": "bcea27fd-2ede-42d2-97e1-c2e098107733",
+    "question": "Шпигуни вміли зменшити цілу сторінку тексту так, що вона ставала завбільшки з один розділовий знак. Який?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Такий кружечок має близько міліметра в діаметрі. Його називають мікрокрапкою, і в листі його майже не помітно.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Microdot",
+    "source_excerpt": "about the size and shape of a typographical dot, such as a period",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-18"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "крапку",
+    "alternative_answers": [
+      "крапка",
+      "з крапку"
+    ]
+  },
+  {
+    "id": "0d42bb52-4d93-44cd-a533-a346e3de26af",
+    "question": "Леонардо да Вінчі писав свої нотатки навпаки, справа наліво. Що допоможе їх легко прочитати?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Навіщо він так робив, досі точно не знає ніхто. А для інших людей Леонардо писав звичайно.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Mirror_writing",
+    "source_excerpt": "Leonardo da Vinci wrote most of his personal notes in mirror writing, using standard writing only if he intended his texts to be read by others.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-19"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "дзеркало",
+    "alternative_answers": [
+      "дзеркалом",
+      "люстерко",
+      "люстерком"
+    ]
+  },
+  {
+    "id": "1566cc5e-e979-4d54-99be-d5e47574e0ca",
+    "question": "Письменник Ієн Флемінг назвав шпигуна Джеймса Бонда на честь справжньої людини. Ким вона була?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Флемінг сам любив спостерігати за птахами. У нього була книжка справжнього Джеймса Бонда про птахів Вест-Індії.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/James_Bond",
+    "source_excerpt": "The name James Bond came from that of the American ornithologist James Bond",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-20"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Футболістом",
+      "b": "Шкільним учителем",
+      "c": "Знавцем птахів",
+      "d": "Пекарем"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "67e82630-6335-446c-9cb0-deb8b253f1de",
+    "question": "У шифрі Атбаш абетку перевертають: перша літера стає останньою, тож А стає Я. На яку літеру перетвориться Б?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "Друга літера стає передостанньою, а в українській абетці це Ю. Атбаш дуже давній: його придумали для єврейської абетки.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Atbash",
+    "source_excerpt": "a monoalphabetic substitution cipher originally used to encrypt the Hebrew alphabet",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-21"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Ю",
+    "alternative_answers": [
+      "ю",
+      "на Ю",
+      "літера Ю",
+      "літеру Ю"
+    ]
+  },
+  {
+    "id": "d8b0e970-b6f5-4a97-bb5d-8060e17edbec",
+    "question": "Який знаменитий камінь, знайдений 1799 року в Єгипті, допоміг ученим прочитати ієрогліфи?",
+    "topic": "Шпигуни та шифри",
+    "category": "family-spies-and-codes",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_10_12",
+    "age_appropriate": "all",
+    "explanation": "На ньому той самий указ записано трьома способами, зокрема грецькою. Порівнюючи їх, Шампольйон розгадав ієрогліфи.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Розетський_камінь",
+    "source_excerpt": "1822 року Жан-Франсуа Шампольйон доповів у Парижі про успішну транслітерацію єгипетських писемностей.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "sp-22"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Розетський камінь",
+    "alternative_answers": [
+      "Розетський",
+      "Розетта"
+    ]
+  }
+]

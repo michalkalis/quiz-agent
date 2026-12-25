@@ -1,0 +1,706 @@
+[
+  {
+    "pilot_id": "harry-potter-cs-01",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Čím se dá nejlépe porazit bubák, který se mění v to, čeho se nejvíc bojíš?",
+    "possible_answers": null,
+    "correct_answer": "Smíchem",
+    "alternative_answers": [
+      "smích",
+      "smát se mu",
+      "zasmát se"
+    ],
+    "explanation": "Bubáka dokonale zničí smích, když si ho představíš v legrační podobě.",
+    "source_url": "https://cs.wikipedia.org/wiki/Tvorové_ve_světě_Harryho_Pottera",
+    "source_excerpt": "Prostředkem, který jej dokonale zničí, je smích. Je potřeba ho donutit, aby na sebe vzal legrační podobu, tím, že si jej tak představíme."
+  },
+  {
+    "pilot_id": "harry-potter-cs-02",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Co musí pán dát domácímu skřítkovi, aby byl skřítek volný?",
+    "possible_answers": null,
+    "correct_answer": "Oblečení",
+    "alternative_answers": [
+      "kus oblečení",
+      "ponožku",
+      "šaty",
+      "nějaké oblečení"
+    ],
+    "explanation": "Když pán dá skřítkovi oblečení, znamená to, že je skřítek volný.",
+    "source_url": "https://cs.wikipedia.org/wiki/Tvorové_ve_světě_Harryho_Pottera",
+    "source_excerpt": "Pokud někdo z jeho pánů dá skřítkovi oblečení, znamená to, že je volný, sami se ale ze služby uvolnit nemohou a berou ji velmi vážně."
+  },
+  {
+    "pilot_id": "harry-potter-cs-03",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Co nejraději sbírá hrabák z Fantastických zvířat?",
+    "possible_answers": {
+      "a": "Blýskavé věci",
+      "b": "Kosti",
+      "c": "Šišky",
+      "d": "Kamínky"
+    },
+    "correct_answer": "a",
+    "alternative_answers": [],
+    "explanation": "Hrabák miluje blýskavé věci, třeba mince nebo lžičky, a schovává je do vaku na břiše.",
+    "source_url": "https://cs.wikipedia.org/wiki/Tvorové_ve_světě_Harryho_Pottera",
+    "source_excerpt": "Má velkou zálibu v blýskavých předmětech všeho druhu, ať už se jedná o mince, šperky nebo třeba čajové lžičky. Na břiše má vak, ve kterém nalezené věci schraňuje."
+  },
+  {
+    "pilot_id": "harry-potter-cs-04",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Který tvor dal jméno nejhorší známce v Bradavicích?",
+    "possible_answers": null,
+    "correct_answer": "Troll",
+    "alternative_answers": [
+      "trol",
+      "podle trolla"
+    ],
+    "explanation": "Trollové mají pověst velkých hlupáků, a tak je nejnižší známka v Bradavicích T jako troll.",
+    "source_url": "https://cs.wikipedia.org/wiki/Tvorové_ve_světě_Harryho_Pottera",
+    "source_excerpt": "Provází je taková pověst totální hlouposti, že na stupnici hodnocení používané v Bradavické škole je nejnižší známka T jako troll."
+  },
+  {
+    "pilot_id": "harry-potter-cs-05",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Do kterého stromu narazili Harry a Ron létajícím autem?",
+    "possible_answers": null,
+    "correct_answer": "Do vrby mlátičky",
+    "alternative_answers": [
+      "vrba mlátička",
+      "vrby mlátičky",
+      "do vrby"
+    ],
+    "explanation": "Harry a Ron narazili létajícím autem do vrby mlátičky a strom jim to pořádně oplatil.",
+    "source_url": "https://cs.wikipedia.org/wiki/Tvorové_ve_světě_Harryho_Pottera",
+    "source_excerpt": "Harry Potter a Ron Weasley se s Vrbou mlátičkou poprvé setkávají na začátku druhého dílu knihy (Harry Potter a Tajemná komnata), kdy do ní při cestě létajícím autem (Ford Anglia) narazili, což jim tento strom náležitě oplatil."
+  },
+  {
+    "pilot_id": "harry-potter-cs-06",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Jakou barvu mají rarachové, které profesor Lockhart pustil ve třídě z klece?",
+    "possible_answers": {
+      "a": "Zelenou",
+      "b": "Modrou",
+      "c": "Červenou",
+      "d": "Fialovou"
+    },
+    "correct_answer": "b",
+    "alternative_answers": [],
+    "explanation": "Rarach je kovově modrý, až 25 centimetrů vysoký a velice nezbedný.",
+    "source_url": "https://cs.wikipedia.org/wiki/Tvorové_ve_světě_Harryho_Pottera",
+    "source_excerpt": "Rarach (v originále Pixie) je kovově modrý, až 25 cm vysoký a velice nezbedný."
+  },
+  {
+    "pilot_id": "harry-potter-cs-07",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Co najdeš v krabičce s čokoládovou žabkou kromě žabky?",
+    "possible_answers": null,
+    "correct_answer": "Kartu se slavným kouzelníkem",
+    "alternative_answers": [
+      "kartičku",
+      "kartu",
+      "kartičku s kouzelníkem",
+      "sběratelskou kartičku"
+    ],
+    "explanation": "V krabičce ve tvaru pětiúhelníku je k žabce přiložena karta se slavným kouzelníkem.",
+    "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+    "source_excerpt": "V krabičce, v níž jsou zabaleny a která má tvar pětiúhelníku, je přiložena karta se slavným kouzelníkem."
+  },
+  {
+    "pilot_id": "harry-potter-cs-08",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Co udělá hulák, když ho neotevřeš?",
+    "possible_answers": null,
+    "correct_answer": "Vybuchne",
+    "alternative_answers": [
+      "bouchne",
+      "exploduje"
+    ],
+    "explanation": "Hulák je zářivě rudá obálka, která vybuchne, když se neotevře.",
+    "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+    "source_excerpt": "Je to zářivě rudá obálka, která když se neotevře tak vybuchne."
+  },
+  {
+    "pilot_id": "harry-potter-cs-09",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Kam hodí kouzelník letaxový prášek, když chce cestovat letaxovou sítí?",
+    "possible_answers": null,
+    "correct_answer": "Do krbu",
+    "alternative_answers": [
+      "krb",
+      "do ohně v krbu"
+    ],
+    "explanation": "Kouzelník hodí prášek do krbu, vstoupí do zeleného ohně a nahlas řekne, kam chce.",
+    "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+    "source_excerpt": "Spočívá ve vhození letaxového prášku do krbu a poté co se v krbu se objeví smaragdově zelený oheň, kouzelník vstoupí do krbu, vysloví jasně a nahlas název místa, kam chce přemístit."
+  },
+  {
+    "pilot_id": "harry-potter-cs-10",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Co udělá Moudrý klobouk každý rok, než si ho nasadí prváci?",
+    "possible_answers": null,
+    "correct_answer": "Zazpívá píseň",
+    "alternative_answers": [
+      "zazpívá",
+      "zpívá",
+      "zpívá píseň",
+      "zazpívá novou píseň"
+    ],
+    "explanation": "Moudrý klobouk každý rok odzpívá novou píseň a teprve potom si ho nasazují prváci.",
+    "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+    "source_excerpt": "Poté, co odzpívá píseň (každý rok novou), si jej nasazují prváci."
+  },
+  {
+    "pilot_id": "harry-potter-cs-11",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Co ukáže zrcadlo z Erisedu tomu, kdo se do něj podívá?",
+    "possible_answers": {
+      "a": "Jeho budoucnost",
+      "b": "Jeho nejhorší strach",
+      "c": "Jeho nejhlubší přání",
+      "d": "Jeho nejlepšího kamaráda"
+    },
+    "correct_answer": "c",
+    "alternative_answers": [],
+    "explanation": "Zrcadlo z Erisedu neukáže tvůj odraz, ale tvoje nejhlubší přání a touhy.",
+    "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+    "source_excerpt": "Tomu, kdo do něj pohlédne, neukáže jeho odraz, nýbrž jeho nejhlubší přání a touhy."
+  },
+  {
+    "pilot_id": "harry-potter-cs-12",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Jak končí věta, která otevře Pobertův plánek: Slavnostně přísahám, že jsem připraven…?",
+    "possible_answers": null,
+    "correct_answer": "Ke každé špatnosti",
+    "alternative_answers": [
+      "každé špatnosti",
+      "ke špatnosti"
+    ],
+    "explanation": "Když na plánek klepneš hůlkou a řekneš tuhle větu, Pobertův plánek se aktivuje.",
+    "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+    "source_excerpt": "Plánek se aktivuje tím, že na něj kouzelník klepne kouzelnou hůlkou, a řekne: „Slavnostně přísahám, že jsem připraven ke každé špatnosti.“"
+  },
+  {
+    "pilot_id": "harry-potter-cs-13",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Kolik pater má Záchranný kouzelnický autobus?",
+    "possible_answers": null,
+    "correct_answer": "Tři",
+    "alternative_answers": [
+      "tři patra",
+      "3"
+    ],
+    "explanation": "Záchranný autobus je fialový třípatrový autobus pro kouzelníky v nouzi.",
+    "source_url": "https://cs.wikipedia.org/wiki/Seznam_kouzelných_předmětů_z_Harryho_Pottera",
+    "source_excerpt": "Záchranný kouzelnický autobus je fialový třípatrový autobus, sloužící jako dopravní prostředek pro kouzelníky v nouzi."
+  },
+  {
+    "pilot_id": "harry-potter-cs-14",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Mezi kterými dvěma nástupišti je přepážka, přes kterou se projde na nástupiště devět a tři čtvrtě?",
+    "possible_answers": null,
+    "correct_answer": "Mezi nástupišti devět a deset",
+    "alternative_answers": [
+      "devět a deset",
+      "mezi devítkou a desítkou",
+      "mezi devátým a desátým"
+    ],
+    "explanation": "Na nástupiště devět a tři čtvrtě se dá dostat jen přes přepážku mezi nástupišti devět a deset.",
+    "source_url": "https://cs.wikipedia.org/wiki/Místa_v_Harrym_Potterovi",
+    "source_excerpt": "Lze se na něj dostat jen přes přepážku mezi nástupišti devět a deset."
+  },
+  {
+    "pilot_id": "harry-potter-cs-15",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Kdo spravuje kouzelnickou Gringottovu banku?",
+    "possible_answers": null,
+    "correct_answer": "Skřeti",
+    "alternative_answers": [
+      "skřet",
+      "skřetové"
+    ],
+    "explanation": "Gringottovu banku spravují skřeti a jsou v ní ukryty velké poklady kouzelnických rodin.",
+    "source_url": "https://cs.wikipedia.org/wiki/Místa_v_Harrym_Potterovi",
+    "source_excerpt": "Gringottovu banku spravují skřeti. V této bance jsou ukryty velké poklady kouzelnických rodin."
+  },
+  {
+    "pilot_id": "harry-potter-cs-16",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Čím se dá uspat Hagridův trojhlavý pes Chloupek?",
+    "possible_answers": null,
+    "correct_answer": "Hudbou",
+    "alternative_answers": [
+      "písní",
+      "hudba",
+      "zahrát mu",
+      "muzikou"
+    ],
+    "explanation": "Chloupka obejdeš jen tak, že mu zahraješ nějakou píseň a on usne.",
+    "source_url": "https://cs.wikipedia.org/wiki/Rubeus_Hagrid",
+    "source_excerpt": "Jediný způsob, jak ho obejít, byl zahrát mu nějakou píseň, po které usnul."
+  },
+  {
+    "pilot_id": "harry-potter-cs-17",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Na čem převáží Hagrid prváky přes jezero do Bradavic?",
+    "possible_answers": null,
+    "correct_answer": "Na člunech",
+    "alternative_answers": [
+      "čluny",
+      "na loďkách",
+      "loďky",
+      "na lodích"
+    ],
+    "explanation": "Hagrid na začátku školního roku převáží prváky přes jezero do školy na člunech.",
+    "source_url": "https://cs.wikipedia.org/wiki/Rubeus_Hagrid",
+    "source_excerpt": "Na začátku školního roku také převáží prvňáky na člunech přes jezero do školy."
+  },
+  {
+    "pilot_id": "harry-potter-cs-18",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Kolik starších bratrů má Ron Weasley?",
+    "possible_answers": null,
+    "correct_answer": "Pět",
+    "alternative_answers": [
+      "5",
+      "pět bratrů"
+    ],
+    "explanation": "Ron má pět starších bratrů, Billa, Charlieho, Percyho, Freda a George, a jednu mladší sestru Ginny.",
+    "source_url": "https://cs.wikipedia.org/wiki/Ron_Weasley",
+    "source_excerpt": "Má pět starších bratrů – Billa, Charlieho, Percyho, Freda a George – a jednu mladší sestru – Ginny."
+  },
+  {
+    "pilot_id": "harry-potter-cs-19",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Ronovi bratři mu kdysi proměnili oblíbenou hračku ve zvíře. Kterého zvířete se od té doby bojí?",
+    "possible_answers": null,
+    "correct_answer": "Pavouka",
+    "alternative_answers": [
+      "pavouk",
+      "pavouků"
+    ],
+    "explanation": "Fred a George proměnili Ronovu oblíbenou hračku v pavouka, a proto z nich má Ron strach.",
+    "source_url": "https://cs.wikipedia.org/wiki/Ron_Weasley",
+    "source_excerpt": "Jednou, když byl Ron malý, proměnili jeho bratři Fred a George jeho oblíbenou hračku v pavouka, a proto z nich má Ron nyní strach."
+  },
+  {
+    "pilot_id": "harry-potter-cs-20",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Jaké povolání mají Hermionini rodiče?",
+    "possible_answers": {
+      "a": "Jsou učitelé",
+      "b": "Jsou kuchaři",
+      "c": "Jsou hasiči",
+      "d": "Jsou zubaři"
+    },
+    "correct_answer": "d",
+    "alternative_answers": [],
+    "explanation": "Hermiona pochází z mudlovské rodiny a oba její rodiče jsou zubaři.",
+    "source_url": "https://cs.wikipedia.org/wiki/Hermiona_Grangerová",
+    "source_excerpt": "Hermiona je mudlovského původu, oba její rodiče jsou zubaři"
+  },
+  {
+    "pilot_id": "harry-potter-cs-21",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Jaké zvíře je Hermionin patron?",
+    "possible_answers": null,
+    "correct_answer": "Vydra",
+    "alternative_answers": [
+      "vydru"
+    ],
+    "explanation": "Hermionin patron je vydra, nejoblíbenější zvíře J. K. Rowlingové.",
+    "source_url": "https://cs.wikipedia.org/wiki/Hermiona_Grangerová",
+    "source_excerpt": "V Brumbálově armádě se naučí vykouzlit svého patrona – vydru (jedná se o nejoblíbenější zvíře J. K. Rowling"
+  },
+  {
+    "pilot_id": "harry-potter-cs-22",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "hard",
+    "type": "text",
+    "shape": "open",
+    "question": "Jaký hmyz znamenalo staré české slovo brumbál?",
+    "possible_answers": null,
+    "correct_answer": "Čmelák",
+    "alternative_answers": [
+      "čmeláka",
+      "čmeláci"
+    ],
+    "explanation": "Slovo dumbledore je staré označení čmeláka, stejně jako starší české brumbál.",
+    "source_url": "https://cs.wikipedia.org/wiki/Albus_Brumbál",
+    "source_excerpt": "Jméno Albus znamená v latině bílý, slovo dumbledore je archaický výraz pro čmeláka (stejně tak i starší české brumbál)."
+  },
+  {
+    "pilot_id": "harry-potter-cs-23",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Co se stane s Brumbálovým fénixem Fawkesem chvíli poté, co shoří?",
+    "possible_answers": null,
+    "correct_answer": "Znovu se zrodí z popela",
+    "alternative_answers": [
+      "zrodí se znovu",
+      "znovu se narodí",
+      "ožije",
+      "vstane z popela"
+    ],
+    "explanation": "Harry viděl, jak Fawkes shořel a po chvíli se znovu zrodil ze svého popela.",
+    "source_url": "https://cs.wikipedia.org/wiki/Albus_Brumbál",
+    "source_excerpt": "Před Harryho očima shořel, aby se po chvíli znovu zrodil ze svého popela."
+  },
+  {
+    "pilot_id": "harry-potter-cs-24",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Čím postříká vchod do mrzimorské společenské místnosti toho, kdo zaklepe heslo špatně?",
+    "possible_answers": {
+      "a": "Inkoustem",
+      "b": "Octem",
+      "c": "Bahnem",
+      "d": "Medem"
+    },
+    "correct_answer": "b",
+    "alternative_answers": [],
+    "explanation": "Heslo do Mrzimoru se klepe, a kdo ho zaklepe špatně, toho to postříká octem.",
+    "source_url": "https://cs.wikipedia.org/wiki/Škola_čar_a_kouzel_v_Bradavicích",
+    "source_excerpt": "Pokud je však heslo zaklepáno špatně, dotyčný je postříkán octem."
+  },
+  {
+    "pilot_id": "harry-potter-cs-25",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Na co se dívají zmijozelští z oken své společenské místnosti?",
+    "possible_answers": null,
+    "correct_answer": "Na dno jezera",
+    "alternative_answers": [
+      "dno jezera",
+      "do jezera",
+      "pod vodu",
+      "na ryby",
+      "jezero"
+    ],
+    "explanation": "Zmijozelská kolej je hluboko pod vodou, takže z oken je vidět dno jezera, ryby a jiní podvodní živočichové.",
+    "source_url": "https://cs.wikipedia.org/wiki/Škola_čar_a_kouzel_v_Bradavicích",
+    "source_excerpt": "Oproti všem ostatním se výrazně liší v tom, že všechny její místnosti jsou ukryté hluboko pod vodou. Její okna nabízejí velmi neobvyklý pohled na dno jezera obklopujího školu. Studenti za nimi můžou pozorovat ryby a jiné podvodní živočichy."
+  },
+  {
+    "pilot_id": "harry-potter-cs-26",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Jak končí heslo Bradavic: Nikdy nelechtej spícího…?",
+    "possible_answers": null,
+    "correct_answer": "Draka",
+    "alternative_answers": [
+      "drak",
+      "spícího draka"
+    ],
+    "explanation": "Latinské heslo Bradavic znamená Nikdy nelechtej spícího draka.",
+    "source_url": "https://cs.wikipedia.org/wiki/Škola_čar_a_kouzel_v_Bradavicích",
+    "source_excerpt": "Heslem školy je Draco dormiens nunquam titillandus – „Nikdy nelechtej spícího draka“."
+  },
+  {
+    "pilot_id": "harry-potter-cs-27",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Které kouzlo otevře zamčený zámek?",
+    "possible_answers": {
+      "a": "Lumos",
+      "b": "Accio",
+      "c": "Alohomora",
+      "d": "Riddikulus"
+    },
+    "correct_answer": "c",
+    "alternative_answers": [],
+    "explanation": "Alohomora otevře zamčený zámek, kdežto po kouzle Lumos z hůlky vytryskne světlo.",
+    "source_url": "https://cs.wikipedia.org/wiki/Škola_čar_a_kouzel_v_Bradavicích",
+    "source_excerpt": "V kouzelných formulích se žáci učí kouzla jako Lumos (z hůlky vytryskne světlo) nebo Alohomora (otevře zamčený zámek)."
+  },
+  {
+    "pilot_id": "harry-potter-cs-28",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Který bradavický předmět má jako jediný svůj protějšek ve skutečném světě?",
+    "possible_answers": {
+      "a": "Lektvary",
+      "b": "Přeměňování",
+      "c": "Kouzelné formule",
+      "d": "Astronomie"
+    },
+    "correct_answer": "d",
+    "alternative_answers": [],
+    "explanation": "Astronomie je jediný bradavický předmět, který má přímý protějšek ve skutečném světě.",
+    "source_url": "https://cs.wikipedia.org/wiki/Škola_čar_a_kouzel_v_Bradavicích",
+    "source_excerpt": "Astronomie je jediným předmětem v Bradavicích, který má svého přímého protějška ve skutečném světě."
+  },
+  {
+    "pilot_id": "harry-potter-cs-29",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "V jaké zvíře se umí proměnit profesorka McGonagallová?",
+    "possible_answers": null,
+    "correct_answer": "V kočku",
+    "alternative_answers": [
+      "kočka",
+      "kočku",
+      "v mourovatou kočku"
+    ],
+    "explanation": "Profesorka McGonagallová je zvěromág a umí se přeměnit v kočku.",
+    "source_url": "https://cs.wikipedia.org/wiki/Škola_čar_a_kouzel_v_Bradavicích",
+    "source_excerpt": "McGonagallová je zvěromág, umí se přeměnit v kočku."
+  },
+  {
+    "pilot_id": "harry-potter-cs-30",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Jak velká je zlatonka?",
+    "possible_answers": {
+      "a": "Jako hrášek",
+      "b": "Jako vlašský ořech",
+      "c": "Jako jablko",
+      "d": "Jako fotbalový míč"
+    },
+    "correct_answer": "b",
+    "alternative_answers": [],
+    "explanation": "Zlatonka je malý zlatý míček velký jako vlašský ořech, se stříbrnými křídly.",
+    "source_url": "https://cs.wikipedia.org/wiki/Famfrpál",
+    "source_excerpt": "Zlatonka (anglicky Golden snitch) je malý, třpytivě zlatý železný míček o velikosti vlašského ořechu se stříbrnými křídly."
+  },
+  {
+    "pilot_id": "harry-potter-cs-31",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "Kým je Harry ve famfrpálovém týmu Nebelvíru?",
+    "possible_answers": null,
+    "correct_answer": "Chytačem",
+    "alternative_answers": [
+      "chytač",
+      "na postu chytače"
+    ],
+    "explanation": "Harry se už v prvním ročníku stal nejmladším chytačem nebelvírského famfrpálového mužstva za sto let.",
+    "source_url": "https://cs.wikipedia.org/wiki/Harry_Potter_(postava)",
+    "source_excerpt": "Hned v prvním ročníku (ač to normálně není běžné) se stává nejmladším chytačem nebelvírského Famfrpálového mužstva za sto let, čímž kráčí ve stopách svého otce."
+  },
+  {
+    "pilot_id": "harry-potter-cs-32",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "easy",
+    "type": "text",
+    "shape": "open",
+    "question": "S jakými zvířaty umí Harry mluvit?",
+    "possible_answers": null,
+    "correct_answer": "S hady",
+    "alternative_answers": [
+      "hadi",
+      "s hadem",
+      "hady"
+    ],
+    "explanation": "Harry má takzvaný hadí jazyk, takže umí mluvit s hady.",
+    "source_url": "https://cs.wikipedia.org/wiki/Harry_Potter_(postava)",
+    "source_excerpt": "Harry zjišťuje, že disponuje tzv. hadím jazykem (umí mluvit s hady)."
+  },
+  {
+    "pilot_id": "harry-potter-cs-33",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "hard",
+    "type": "text",
+    "shape": "open",
+    "question": "Po kom má J. K. Rowlingová ve jméně písmeno K?",
+    "possible_answers": null,
+    "correct_answer": "Po babičce",
+    "alternative_answers": [
+      "babička",
+      "po své babičce",
+      "po babičce Kathleen",
+      "Kathleen"
+    ],
+    "explanation": "Rowlingová nemá prostřední jméno, a tak jako druhou iniciálu použila jméno své babičky Kathleen.",
+    "source_url": "https://cs.wikipedia.org/wiki/Joanne_Rowlingová",
+    "source_excerpt": "Joanne se zkrátilo na J., a protože Rowlingová nemá žádné prostřední jméno, použila jako druhou iniciálu jméno po své babičce Kathleen."
+  },
+  {
+    "pilot_id": "harry-potter-cs-34",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text_multichoice",
+    "shape": "multi",
+    "question": "Kde objevili filmaři Daniela Radcliffa, pozdějšího Harryho Pottera?",
+    "possible_answers": {
+      "a": "V divadle",
+      "b": "Na fotbalovém hřišti",
+      "c": "V cukrárně",
+      "d": "Ve vlaku"
+    },
+    "correct_answer": "a",
+    "alternative_answers": [],
+    "explanation": "Producent a scenárista si ho všimli v divadle, kde seděl hned za nimi.",
+    "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_(film_series)",
+    "source_excerpt": "In 2000, after a seven-month search, lead actor Daniel Radcliffe was discovered by producer David Heyman and writer Steve Kloves seated just behind them in a theatre."
+  },
+  {
+    "pilot_id": "harry-potter-cs-35",
+    "category": "family-harry-potter",
+    "topic": "Harry Potter",
+    "age_band": "kids_10_12",
+    "difficulty": "medium",
+    "type": "text",
+    "shape": "open",
+    "question": "Kolik let bylo Emmě Watsonové, když dostala roli Hermiony?",
+    "possible_answers": null,
+    "correct_answer": "Deset",
+    "alternative_answers": [
+      "10",
+      "deset let"
+    ],
+    "explanation": "Když Emmu Watsonovou vybrali pro roli Hermiony, bylo jí deset a hrála předtím jen ve školních představeních.",
+    "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_(film_series)",
+    "source_excerpt": "Also in 2000, the then-unknown British actors Emma Watson and Rupert Grint were selected from thousands of auditioning children to play the roles of Hermione Granger and Ron Weasley, respectively. Their only previous acting experience was in school plays. Grint was eleven years old and Watson ten at the time they were cast."
+  }
+]

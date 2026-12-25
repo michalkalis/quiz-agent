@@ -1,0 +1,1071 @@
+[
+ {
+  "id": "e62e2881-5b06-54d5-a7f4-e1191f93c312",
+  "question": "Terizinosaurus mal obrovské pazúry. Priťahoval si nimi rastliny či zvieratá?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Jeho dlhé pazúry boli asi vhodnejšie na priťahovanie rastlín než na útok či obranu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Therizinosaurus",
+  "source_excerpt": "The elongated hand claws of Therizinosaurus were possibly more efficient at pulling vegetation within reach than being used for active attack or defense because it has been believed they would have been relatively fragile.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b01",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Rastliny",
+   "b": "Zvieratá"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "7d87251f-2c52-5da3-a87b-06c0e81748d2",
+  "question": "Ťahal tyranosaurus chvost po zemi?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Tyranosaurus držal telo vodorovne a chvost vystretý dozadu, aby vyvážil ťažkú hlavu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+  "source_excerpt": "Modern representations in museums, art, and film show T. rex with its body approximately parallel to the ground with the tail extended behind the body to balance the head.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b02",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "6b1014b1-51a5-56b4-9d87-e8e1a461eb28",
+  "question": "Mali kačkozobé dinosaury v papuli viac zubov ako ty?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Vzadu v papuli mali tisíce zubov na rozomieľanie potravy.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Hadrosauridae",
+  "source_excerpt": "However, the back of the mouth contained thousands of teeth suitable for grinding food before it was swallowed.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b03",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "aa5f56e9-77b3-575a-899f-5edbb2fe9ef9",
+  "question": "Bola jedna kosť z nohy dinosaura patagotitana vyššia ako dospelý človek?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Jedna kosť z jeho nohy mala vyše dvoch metrov, čo je viac ako väčšina ľudí.",
+  "source": "generated",
+  "source_url": "https://www.nhm.ac.uk/discover/what-is-the-biggest-dinosaur.html",
+  "source_excerpt": "One of its leg bones alone was over two metres long – taller than most people!",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b04",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "e5b95d0a-6401-5a5f-8e07-339e59ca3919",
+  "question": "Žili prví ľudia v tom istom čase ako veľké dinosaury?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Dinosaury žili mnoho miliónov rokov predtým, ako sa objavili prví ľudia.",
+  "source": "generated",
+  "source_url": "https://www.nhm.ac.uk/discover/when-did-dinosaurs-live.html",
+  "source_excerpt": "Non-bird dinosaurs lived between about 245 and 66 million years ago, in a time known as the Mesozoic Era. This was many millions of years before the first modern humans, Homo sapiens, appeared.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b05",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "52a460a6-fa52-5da7-a328-f7afe0375430",
+  "question": "Akú farbu mali niektoré mikroraptory?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Niektoré mikroraptory mali takmer určite čierne sfarbenie s dúhovým leskom.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Microraptor",
+  "source_excerpt": "Bands of dark and light present on some specimens may indicate color patterns present in life, though at least some individuals almost certainly possessed an iridescent black coloration.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b06",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Ružovú",
+   "b": "Čiernu",
+   "c": "Zelenú"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "ad812237-2ad9-5b7f-9513-03d176bf497a",
+  "question": "Triceratops bol asi dvakrát dlhší a ťažší ako ktoré zviera?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Bol to najväčší rohatý dinosaurus, asi dvakrát dlhší a ťažší ako africký slon.",
+  "source": "generated",
+  "source_url": "https://www.nhm.ac.uk/discover/what-is-the-biggest-dinosaur.html",
+  "source_excerpt": "It was the largest ceratopsian dinosaur, about twice as long and heavy as an African elephant.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b07",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Pes",
+   "b": "Kôň",
+   "c": "Slon"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "ac8eee3b-19ac-5e40-ac7d-9edc5e6dfae8",
+  "question": "Aké veľké vajcia znášali obrovské dinosaury?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Aj obri medzi dinosaurami znášali vajcia nie väčšie ako pštrosie vajce.",
+  "source": "generated",
+  "source_url": "https://news.st-andrews.ac.uk/archive/size-matters-2/",
+  "source_excerpt": "The team say their work explains why the giants of the dinosaur world ended up producing eggs no larger than an ostrich egg.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b08",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Ako pštrosie",
+   "b": "Ako vaňa",
+   "c": "Ako auto"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "366207ea-7134-5673-af6f-4f6a8bf6ce45",
+  "question": "Čo mal pachycefalosaurus navrchu hlavy na ochranu mozgu?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Navrchu lebky mal kostenú kopulu hrubú až 25 centimetrov, ktorá chránila mozog.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Pachycephalosaurus",
+  "source_excerpt": "Pachycephalosaurus is famous for having a large, bony dome on top of its skull, up to 25 cm (10 in) thick, which safely cushioned its brain.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b09",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Dlhé rohy",
+   "b": "Hrubú kosť",
+   "c": "Mäkké perie"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "97a662dc-7f90-5760-8b88-a2218ccbd8cc",
+  "question": "Na čo sa podobal dlhý chvost diplodoka?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Diplodokus mal dlhý krk a dlhý chvost podobný biču.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Diplodocus",
+  "source_excerpt": "Among the best-known sauropods, Diplodocus were very large, long-necked, quadrupedal animals, with long, whip-like tails.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na bič",
+  "alternative_answers": [
+   "Bič",
+   "Ako bič"
+  ]
+ },
+ {
+  "id": "e90946e3-436f-50ac-be8d-dc46a74111b8",
+  "question": "Čo mal iguanodon na palci?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Jeho palce boli kužeľovité bodce, ktoré trčali nabok od troch hlavných prstov.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Iguanodon",
+  "source_excerpt": "The thumbs were conical spikes that stuck out away from the three main digits.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b11",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Bodec",
+  "alternative_answers": [
+   "Hrot",
+   "Osteň",
+   "Tŕň",
+   "Bodce"
+  ]
+ },
+ {
+  "id": "61a1c924-6a90-5f10-8972-ac140d6ee2ad",
+  "question": "Čo mal ankylosaurus na tele podobne ako korytnačka?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Telo ankylosaura pokrývali pancierové platne a krk kostené polkruhy.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Ankylosaurus",
+  "source_excerpt": "It was covered in armor plates, or osteoderms, with bony half-rings covering the neck",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Pancier",
+  "alternative_answers": [
+   "Brnenie",
+   "Kostený pancier"
+  ]
+ },
+ {
+  "id": "6df06d4b-d8b7-5eaa-8299-ffd1ac21e445",
+  "question": "Dinosaurus mei long spal s hlavou pod prednou nohou. Kto tak spí dnes?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Našli ho skameneného v polohe, v akej dnes odpočívajú vtáky.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Mei_long",
+  "source_excerpt": "snout nestled beneath one of the forelimbs and the legs neatly folded beneath the body, similar to the roosting position of modern birds.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b13"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b13",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Vtáky",
+  "alternative_answers": [
+   "Vták"
+  ]
+ },
+ {
+  "id": "fee2ddd8-65dd-5608-8dc0-0a8d04e557f3",
+  "question": "Čo nechávali dinosaury v blate, keď po ňom chodili?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Bylinožravé aj mäsožravé dinosaury zanechali v blate a piesku veľa stôp.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Fossil_trackway",
+  "source_excerpt": "the dinosaurs lived in the Triassic, Jurassic, and Cretaceous and left many trackways, both from plant-eaters and the meat-eaters, in various layers of mud and sand.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b14",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Stopy",
+  "alternative_answers": [
+   "Odtlačky",
+   "Šľapaje",
+   "Odtlačky nôh"
+  ]
+ },
+ {
+  "id": "2933f232-7c48-5361-adc1-641f22d35b48",
+  "question": "Čo mali na koži niektoré dinosaury, podobne ako jašterice?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Vedci našli skameneliny dinosaurov s odtlačkami šupinatej kože.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Dinosaur",
+  "source_excerpt": "Dinosaur fossils with scaly skin impressions have been found since the 19th century.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-b15"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-b15",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Šupiny",
+  "alternative_answers": []
+ },
+ {
+  "id": "e44734b7-1672-5bd5-b29f-06379d220276",
+  "question": "Čo urobí bzdocha, keď ju niekto vyruší?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Bzdocha vystrekne smradľavý postrek, keď ju niekto vyruší alebo ohrozí.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Pentatomidae",
+  "source_excerpt": "their ability to release a pungent defensive spray when threatened, disturbed, or crushed",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b01",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zasmradí",
+  "alternative_answers": [
+   "Smrdí",
+   "Zasmradí sa",
+   "Vypustí smrad",
+   "Zapácha",
+   "Postrieka ho smradom"
+  ]
+ },
+ {
+  "id": "9708f6d9-245b-58c9-93b0-271ab5e8519c",
+  "question": "Čo vysunie hviezdica z tela, keď žerie?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Hviezdica vysunie žalúdok von z tela a potravu strávi priamo ním.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Starfish",
+  "source_excerpt": "the cardial stomach can be everted from the organism's body to engulf and digest food.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b02",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Jazyk",
+   "b": "Žalúdok",
+   "c": "Zuby"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "184e7150-c27b-5277-92c8-33c2faafece5",
+  "question": "Čo na pláži vzniká aj z rybieho kakania?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Papagájové ryby ohryzú koraly a zvyšok vykakajú ako piesok na pláže.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Parrotfish",
+  "source_excerpt": "excrete it as sand, helping create small islands and the sandy beaches",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Piesok",
+  "alternative_answers": [
+   "Piesok na pláži"
+  ]
+ },
+ {
+  "id": "e217f49b-e95d-576f-90e8-75a2b7ad2acc",
+  "question": "Čo vyvráti sova po jedle, lebo to nestrávi?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Sovy vyvracajú časti koristi, ktoré nestrávia, napríklad kosti a srsť.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Owl",
+  "source_excerpt": "regurgitating the indigestible parts of their prey (such as bones, scales, and fur)",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b04",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Kosti",
+   "b": "Kamienky",
+   "c": "Lístie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "dd0af2e2-b852-5684-a222-403d9fe39f4d",
+  "question": "Ako včela uloží med do plástu?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Včely med do komôrok plástu vyvrátia a tak si ho uskladnia.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Honey",
+  "source_excerpt": "The honeycomb is made up of hundreds or thousands of hexagonal cells, into which the bees regurgitate honey for storage.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b05",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Vykaká ho",
+   "b": "Vyvráti ho",
+   "c": "Prilepí nohami"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "3df63ccf-17e4-5d5e-870a-d7f9651c23ae",
+  "question": "Vie kôň vracať?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Kone vracať nevedia, preto im pokazené trávenie môže rýchlo ublížiť.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Horse",
+  "source_excerpt": "Horses cannot vomit, so digestion problems can quickly cause colic",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b06",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "f2d4ce85-4840-5ae0-9e0c-65269a6e0aa4",
+  "question": "Prečo ti tečie z nosa, keď plačeš?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Slzy navyše odtekajú z oka kanálikom rovno do nosa.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Nasolacrimal_duct",
+  "source_excerpt": "Excess tears flow through the nasolacrimal duct which drains into the inferior nasal meatus. This is the reason the nose starts to run when a person is crying or has watery eyes from an allergy, and why one can sometimes taste eye drops.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b07",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Kvôli slzám",
+   "b": "Kvôli kriku"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "92d9d1aa-6aef-52f7-bafe-52199bdfa867",
+  "question": "Po ktorej zelenine môže byť cikanie červené?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Po zjedení cvikly môže byť cikanie červené alebo ružové.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Beeturia",
+  "source_excerpt": "Beeturia is the passing of red or pink urine after eating beetroots or foods colored with beetroot extract",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Po cvikle",
+  "alternative_answers": [
+   "Cvikla",
+   "Cvikle",
+   "Červená repa",
+   "Po červenej repe",
+   "Repa"
+  ]
+ },
+ {
+  "id": "4c09e1a7-c777-598e-8851-37b4e4bcc096",
+  "question": "Aké žlté jedlo niekedy vyjde v kakaní celé?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Kukurica sa v bruchu často nestrávi a vyjde von celá.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Human_feces",
+  "source_excerpt": "Common undigested foods found in human feces are seeds, nuts, and corn, mainly because of their high fiber content.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b09",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Kukurica",
+  "alternative_answers": [
+   "Kukuričné zrnká",
+   "Zrnká kukurice",
+   "Kukuričné zrná"
+  ]
+ },
+ {
+  "id": "5147f0f2-251c-5e13-b97d-bc52ec4a6826",
+  "question": "Čo urobí mačka so svojím kakaním?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Mačky zvyčajne zahrabú svoje kakanie hneď, ako sa vykakajú.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Cat_behavior",
+  "source_excerpt": "Cats tend to bury their feces after defecating and can be attracted to a litter box if it has attractant in it.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zahrabe ho",
+  "alternative_answers": [
+   "Zahrabe",
+   "Zakope ho",
+   "Zakope",
+   "Zahrabe ho do piesku",
+   "Schová ho"
+  ]
+ },
+ {
+  "id": "41d1cd21-2c4e-554a-8060-661b99e88f82",
+  "question": "Čo robí lama, keď chce inú lamu pokarhať?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Lamy na seba niekedy pľujú, keď chcú usmerniť slabšiu lamu v stáde.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Llama",
+  "source_excerpt": "Llamas are very social herd animals, however, and sometimes spit at each other to discipline lower-ranked llamas.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b11",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Pľuje",
+   "b": "Šteká",
+   "c": "Kváka"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "1d620297-ab23-5bf5-bcb8-ca7e0d4c495f",
+  "question": "Čo si pavúk často zje, hoci si to sám utkal?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Pavúky často zjedia svoju sieť, aby získali späť silu minutú na jej pradenie.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Spider_web",
+  "source_excerpt": "It is common for spiders to eat their own web daily to recoup some of the energy used in spinning.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Pavučinu",
+  "alternative_answers": [
+   "Sieť",
+   "Svoju sieť",
+   "Svoju pavučinu",
+   "Pavučina",
+   "Pavúčiu sieť"
+  ]
+ },
+ {
+  "id": "4e0313b9-161d-55f8-8c75-bc21e5a3e5d3",
+  "question": "Kŕmia holuby svoje mláďatá mliekom?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Holubí rodičia mláďatám vyvracajú zvláštne holubie mlieko.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Crop_milk",
+  "source_excerpt": "Crop milk is a secretion from the lining of the crop of parent birds in some species that is regurgitated to young birds. It is found among all pigeons and doves, where it is also referred to as pigeon milk.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b13"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b13",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "072e7b18-a251-5189-8627-e474d2580f24",
+  "question": "Sadajú si motýle aj na zvieracie kakanie?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Motýle sa často zhromažďujú na mokrej zemi aj na truse zvierat.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Mud-puddling",
+  "source_excerpt": "Where the conditions are suitable, conspicuous insects such as butterflies commonly form aggregations on wet soil, dung, or carrion.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b14",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "9b91d43b-852c-53c4-b504-a738f870e62f",
+  "question": "Načo slimák potrebuje sliz?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Slimák sa bez slizu nepohne a sliz je hlavne z vody.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Snail",
+  "source_excerpt": "their movement requires mucus, which is mostly composed of water",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-b15"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-b15",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Na lezenie",
+   "b": "Na umývanie"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ }
+]

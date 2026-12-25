@@ -27,9 +27,11 @@ from typing import TYPE_CHECKING, Any, Dict, Optional
 
 import sentry_sdk
 
+from quiz_shared.models.phase import SessionPhase
 from quiz_shared.models.session import LastEvaluation, QuizSession
 from quiz_shared.models.submit import AudioInfo, Evaluation
 
+from ..daily_challenge.schemas import CrowdStrip
 from .errors import QuestionMismatch, QuestionUnavailable
 from ..review_badge import apply_review_badge
 from ..serializers import (
@@ -66,6 +68,8 @@ class IntentOutcome:
     score_delta: float = 0.0
     answered_delta: int = 0
     feedback_audio: Optional[bytes] = None
+    # 263.7: the parser found no answer in the words; they were graded as one anyway.
+    was_unclear: bool = False
 
 
 def _same_submission(new_text: str, graded_text: str) -> bool:
@@ -92,6 +96,10 @@ def classify_submission(
     Pure and side-effect free, so callers can gate expensive work on it — the
     voice route checks it before paying for transcription.
     """
+    if reanswers_finished_session(session, submitted_question_id):
+        # #189: the set ended on this answer, so the current question IS the
+        # graded one — without this a re-answer would be graded as a first one.
+        return True
     if (
         submitted_question_id is None
         or submitted_question_id == session.current_question_id
@@ -101,6 +109,30 @@ def classify_submission(
     if previous is not None and previous.question_id == submitted_question_id:
         return True
     raise QuestionMismatch(session.current_question_id)
+
+
+def reanswers_finished_session(
+    session: QuizSession,
+    submitted_question_id: Optional[str],
+    answer_text: Optional[str] = None,
+) -> bool:
+    """Whether a submit to a FINISHED session re-answers its last graded question (#189).
+
+    The answer that ends a set is graded before the player confirms it, so
+    "again" on that confirmation re-submits to a session that is already
+    finished. It is re-graded exactly as on a live session. Anything else —
+    a skip (there is no next question to skip to), a legacy submit without
+    ``question_id``, any other id — is refused by the routes' phase guard.
+    ``answer_text`` is None on the voice route (unknown before transcription).
+    """
+    previous = session.last_evaluation
+    return (
+        session.phase == SessionPhase.FINISHED
+        and submitted_question_id is not None
+        and previous is not None
+        and previous.question_id == submitted_question_id
+        and (answer_text is None or answer_text.strip().lower() != "skip")
+    )
 
 
 def evaluation_record(
@@ -140,6 +172,8 @@ async def process_resubmission(
     participant_id: Optional[str],
     include_audio: bool,
     result: "FlowResult",
+    route: Optional[str] = None,
+    heard_is_answer: bool = False,
 ) -> "FlowResult":
     """Handle a submit for the question this session already graded (#133 1a).
 
@@ -190,6 +224,7 @@ async def process_resubmission(
         participant_id=participant_id,
         include_audio=include_audio,
         result=result,
+        heard_is_answer=heard_is_answer,
     )
 
     # An edit that parses to no answer must not destroy the verdict the client
@@ -215,7 +250,33 @@ async def process_resubmission(
         outcome=outcome,
         regrade_count=previous.regrade_count + 1,
     )
-    flow.session_manager.update_session(session)
+    if result.crowd is not None:
+        session.last_evaluation.crowd = result.crowd.model_dump()
+    session.question_results[previous.question_id] = result.evaluation.result
+    # #213: the corrected verdict supersedes the first ``answer_evaluated`` row;
+    # player stats keep the latest row per (session, question).
+    flow.analytics.emit(
+        "answer_evaluated",
+        subject_id=session.user_id,
+        session_id=session.session_id,
+        properties={
+            "question_id": previous.question_id,
+            "result": result.evaluation.result,
+            "category": question.category,
+            "question_type": question.type,
+            "difficulty": question.difficulty,
+            "route": route,
+            "is_regrade": True,
+            "was_unclear": outcome.was_unclear,
+            "question_index": len(session.asked_question_ids),
+            "age_band": session.age_band,
+        },
+    )
+    # #205: an edited transcript is the same attempt, corrected.
+    await flow._daily_record(
+        session, previous.question_id, result.evaluation.result, regrade=True
+    )
+    await flow.session_manager.update_session(session)
 
     result.next_question_dict = await _current_question_payload(flow, session)
     result.message = "Answer re-evaluated"
@@ -242,6 +303,8 @@ async def _replay_stored_verdict(
     """
     result.evaluation = previous.evaluation.model_copy(deep=True)
     result.feedback_received = list(previous.feedback_received)
+    if previous.crowd:
+        result.crowd = CrowdStrip(**previous.crowd)
     result.message = message
     result.next_question_dict = await _current_question_payload(flow, session)
     if include_audio:
@@ -258,9 +321,10 @@ async def _current_question_payload(
 
     Rebuilt from the stored serve-time translation record, never re-translated,
     so replaying a lost response costs no LLM call. None when there is no
-    current question or the row has since disappeared.
+    current question or the row has since disappeared — and on a finished
+    session (#189), whose current question is the graded one, not a next one.
     """
-    if not session.current_question_id:
+    if not session.current_question_id or session.phase == SessionPhase.FINISHED:
         return None
     question = await flow.question_retriever.get(session.current_question_id)
     if not question:
@@ -296,6 +360,6 @@ def _resubmitted_audio_info(
     was already warmed when it was served.
     """
     info = flow._build_audio_info(session.session_id, evaluation, feedback_audio)
-    if session.current_question_id:
+    if session.current_question_id and session.phase != SessionPhase.FINISHED:
         info.question_url = f"/api/v1/sessions/{session.session_id}/question/audio"
     return info

@@ -66,13 +66,13 @@ class _StubSessionManager:
         self._session = _session()
         self._lock = asyncio.Lock()
 
-    def get_session(self, session_id: str) -> QuizSession:
+    async def get_session(self, session_id: str) -> QuizSession:
         return self._session
 
-    def update_session(self, session: QuizSession) -> bool:
+    async def update_session(self, session: QuizSession) -> bool:
         return True
 
-    def session_lock(self, session_id: str) -> asyncio.Lock:
+    def session_lock(self, session_id: str, *, wait: bool = True) -> asyncio.Lock:
         return self._lock
 
 
@@ -144,6 +144,7 @@ def _app(
     flow = MagicMock()
     flow.classify_submission = MagicMock(return_value=False)
     flow.process_answer = AsyncMock(side_effect=process_answer_error)
+    flow.usage_tracker = None  # error mapping only, no quota
     app.dependency_overrides[deps.get_quiz_flow] = lambda: flow
 
     app.dependency_overrides[deps.get_voice_transcriber] = lambda: (
@@ -282,3 +283,14 @@ async def test_voice_rejects_an_oversized_upload_with_a_400(make_client):
 
     assert resp.status_code == 400
     assert resp.json()["detail"] == "File too large: 30.0 MB. Maximum: 25.0 MB"
+
+
+async def test_typed_input_is_capped_before_it_reaches_the_llm():
+    """#193: /input text feeds the LLM parser + evaluator, so an unbounded body
+    is unbounded spend. 1000 chars is far above any answer (or an on-device
+    transcript of a full 15 s recording) and must still validate; beyond is a 422."""
+    from pydantic import ValidationError
+
+    assert deps.SubmitInputRequest(input="x" * 1000).input
+    with pytest.raises(ValidationError):
+        deps.SubmitInputRequest(input="x" * 1001)

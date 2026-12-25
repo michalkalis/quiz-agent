@@ -89,7 +89,6 @@ struct PersistenceStoreSessionTests {
             categories: ["science-nature"],
             difficulty: "hard",
             autoAdvanceDelay: 5,
-            answerTimeLimit: 45,
             preferredInputDeviceId: "device_123"
         )
 
@@ -106,7 +105,11 @@ struct PersistenceStoreSessionTests {
 
         let loaded = store.loadSettings()
 
-        #expect(loaded == QuizSettings.default)
+        // Nothing saved means a new player: voice on and a countdown (#257 —
+        // Home as game setup), not the pre-#257 defaults a saved blob decodes to.
+        #expect(loaded == QuizSettings.firstLaunch(phoneLanguage: Bundle.main.preferredLocalizations.first))
+        #expect(!loaded.silentMode)
+        #expect(loaded.quickGame)
     }
 
     @Test("loadSettings returns .default when saved data is corrupt JSON")
@@ -181,6 +184,63 @@ struct PersistenceStoreSessionTests {
         #expect(store.loadSettings().isMuted == true)
     }
 
+    // MARK: - #216: default difficulty moved from Medium to Random
+
+    /// The founder's TestFlight phone still started on Medium after the default
+    /// changed: the old default was saved back to disk and reads like a pick.
+    /// A fresh install must start mixed without any saved blob.
+    @Test("a fresh install starts on the mixed difficulty")
+    func freshInstallStartsRandom() {
+        let (store, isolated) = makeStore()
+        _ = isolated
+
+        #expect(store.loadSettings().difficulty == "random")
+    }
+
+    @Test("a saved Medium moves to Random once; a later Medium pick sticks")
+    func savedMediumMovesOnce() {
+        let (store, isolated) = makeStore()
+        _ = isolated
+
+        var medium = QuizSettings.default
+        medium.difficulty = "medium"
+        store.saveSettings(medium)
+
+        #expect(store.loadSettings().difficulty == "random", "the old default must not survive the update")
+
+        store.saveSettings(medium)
+        #expect(store.loadSettings().difficulty == "medium", "Medium picked after the update is a real choice")
+    }
+
+    /// The launch reads settings twice: AppState for the speech recognizer's
+    /// language, then the quiz view model. The first read spent the one-time
+    /// marker and threw the moved value away, so the phone kept Medium after
+    /// the update that was meant to move it.
+    @Test("the move to Random survives the launch's second read of the settings")
+    func moveSurvivesASecondRead() {
+        let (store, isolated) = makeStore()
+        _ = isolated
+
+        var medium = QuizSettings.default
+        medium.difficulty = "medium"
+        store.saveSettings(medium)
+
+        _ = store.loadSettings() // AppState: the recognizer's language
+        #expect(store.loadSettings().difficulty == "random", "QuizViewModel's read got the old Medium back")
+    }
+
+    @Test("a saved Hard or Easy is a real choice and is never moved")
+    func otherDifficultiesStay() {
+        let (store, isolated) = makeStore()
+        _ = isolated
+
+        var hard = QuizSettings.default
+        hard.difficulty = "hard"
+        store.saveSettings(hard)
+
+        #expect(store.loadSettings().difficulty == "hard")
+    }
+
     // MARK: - Legacy Keys Ignored
 
     @Test("loadSettings ignores stale legacy individual keys")
@@ -194,8 +254,8 @@ struct PersistenceStoreSessionTests {
 
         let loaded = store.loadSettings()
 
-        // No migration — should return .default regardless of legacy keys
-        #expect(loaded == QuizSettings.default)
+        // No migration: the new-player settings regardless of legacy keys
+        #expect(loaded == QuizSettings.firstLaunch(phoneLanguage: Bundle.main.preferredLocalizations.first))
     }
 }
 
@@ -217,7 +277,7 @@ struct PersistenceStoreQuestionHistoryTests {
         let (store, isolated) = makeStore()
         _ = isolated
 
-        try store.addQuestionId("q_001")
+        store.addQuestionId("q_001")
 
         #expect(store.askedQuestionIds == ["q_001"])
     }
@@ -227,8 +287,8 @@ struct PersistenceStoreQuestionHistoryTests {
         let (store, isolated) = makeStore()
         _ = isolated
 
-        try store.addQuestionId("q_001")
-        try store.addQuestionId("q_001")
+        store.addQuestionId("q_001")
+        store.addQuestionId("q_001")
 
         #expect(store.askedQuestionIds == ["q_001"])
     }
@@ -238,8 +298,8 @@ struct PersistenceStoreQuestionHistoryTests {
         let (store, isolated) = makeStore()
         _ = isolated
 
-        try store.addQuestionId("q_001")
-        try store.addQuestionId("q_002")
+        store.addQuestionId("q_001")
+        store.addQuestionId("q_002")
         store.clearHistory()
 
         #expect(store.askedQuestionIds.isEmpty)
@@ -250,8 +310,8 @@ struct PersistenceStoreQuestionHistoryTests {
         let (store, isolated) = makeStore()
         _ = isolated
 
-        try store.addQuestionId("q_001")
-        try store.addQuestionId("q_002")
+        store.addQuestionId("q_001")
+        store.addQuestionId("q_002")
 
         #expect(store.getExclusionList() == store.askedQuestionIds)
     }
@@ -265,64 +325,120 @@ struct PersistenceStoreQuestionHistoryTests {
         #expect(store.getExclusionList() == [])
     }
 
-    // MARK: - Capacity
+    // MARK: - Window (#200)
 
-    @Test("isAtCapacity returns true at 500 questions")
-    func isAtCapacityAt500() throws {
+    /// WHY (#200, founder 2026-10-12): at 500 ids the old cap refused every
+    /// quiz start. The history is only an exclusion list, so past the window
+    /// the oldest ids drop off silently and a new question is always taken.
+    @Test("past the window the oldest ids drop off and the newest is kept")
+    func windowDropsOldest() {
         let (store, isolated) = makeStore()
-        _ = isolated
+        let window = PersistenceStore.historyWindow
+        // A full history as an earlier build left it on disk.
+        isolated.defaults.set((0 ..< window).map { "q_\($0)" }, forKey: "asked_question_history")
+        #expect(store.askedQuestionIds.count == window)
 
-        for i in 0 ..< 500 {
-            try store.addQuestionId("q_\(i)")
-        }
+        store.addQuestionId("q_new")
 
-        #expect(store.isAtCapacity == true)
+        #expect(store.askedQuestionIds.count == window, "the history must stay at the window")
+        #expect(store.askedQuestionIds.first == "q_1", "the oldest id drops off first")
+        #expect(store.askedQuestionIds.last == "q_new", "a new question is never refused")
     }
 
-    @Test("addQuestionId throws capacityReached at limit")
-    func addQuestionIdThrowsAtCapacity() throws {
+    // MARK: - Last play order (#236)
+
+    /// WHY (#236 design review 2026-11-18): a family round on a fully played
+    /// topic repeats the questions played longest ago, in the order of this
+    /// list. If a replayed question kept its first-play slot, it would stay
+    /// "oldest" forever and the topic would loop over the same few questions.
+    @Test("a question played again moves to the end of the history")
+    func replayMovesToTheEnd() {
         let (store, isolated) = makeStore()
         _ = isolated
-
-        for i in 0 ..< 500 {
-            try store.addQuestionId("q_\(i)")
+        for id in ["q_1", "q_2", "q_3"] {
+            store.addQuestionId(id)
         }
 
-        #expect(throws: QuestionHistoryError.capacityReached) {
-            try store.addQuestionId("q_overflow")
-        }
-        // Count should remain at 500
-        #expect(store.askedQuestionIds.count == 500)
+        store.addQuestionId("q_1")
+
+        #expect(store.askedQuestionIds == ["q_2", "q_3", "q_1"])
     }
 
-    // MARK: - Batch Operations
-
-    @Test("addQuestionIds batch-adds with deduplication")
-    func batchAddWithDedup() throws {
-        let (store, isolated) = makeStore()
-        _ = isolated
-
-        try store.addQuestionId("q_001")
-        try store.addQuestionIds(["q_001", "q_002", "q_003"])
-
-        #expect(store.askedQuestionIds == ["q_001", "q_002", "q_003"])
+    /// The server's refill rule (`app/family/rounds.py` pick_round): with no
+    /// unplayed question left, a round takes the topic's played questions in
+    /// the order of the history the app sends, oldest first.
+    private func serverRound(pool: [String], history: [String], size: Int) -> [String] {
+        Array(history.filter(pool.contains).prefix(size))
     }
 
-    @Test("addQuestionIds throws when batch would exceed capacity")
-    func batchAddThrowsWhenExceedingCapacity() throws {
+    @Test("two rounds in a row on a fully played topic do not get the same questions")
+    func consecutiveRoundsOnAPlayedTopicDiffer() {
         let (store, isolated) = makeStore()
         _ = isolated
-
-        // Fill to 499
-        for i in 0 ..< 499 {
-            try store.addQuestionId("q_\(i)")
+        let topic = (1 ... 10).map { "fam_\($0)" }
+        // The whole topic was played once, mixed with ordinary quiz questions.
+        for id in topic {
+            store.addQuestionId(id)
+            store.addQuestionId("lib_\(id)")
         }
 
-        // Adding 2 new IDs (dedup-aware) would push to 501
-        #expect(throws: QuestionHistoryError.capacityReached) {
-            try store.addQuestionIds(["q_new_1", "q_new_2"])
+        let first = serverRound(pool: topic, history: store.getExclusionList(), size: 6)
+        for id in first {
+            store.addQuestionId(id) // the app records each question as it is served
         }
-        // Count should remain at 499 (batch is all-or-nothing)
-        #expect(store.askedQuestionIds.count == 499)
+        let second = serverRound(pool: topic, history: store.getExclusionList(), size: 6)
+
+        #expect(first == Array(topic.prefix(6)))
+        #expect(second != first)
+        #expect(second == ["fam_7", "fam_8", "fam_9", "fam_10", "fam_1", "fam_2"], "the four not replayed come first")
+    }
+}
+
+// MARK: - Pack progress (#200)
+
+@Suite("PersistenceStore pack progress")
+@MainActor
+struct PersistenceStorePackProgressTests {
+    private func makeStore() -> (PersistenceStore, IsolatedDefaults) {
+        let isolated = IsolatedDefaults()
+        return (isolated.makeStore(), isolated)
+    }
+
+    /// WHY: each pack continues where this phone left it, so its ledger must
+    /// survive the app (a fresh store over the same defaults), stay per pack,
+    /// and count a question once however often it is shown.
+    @Test("a pack's played questions persist per pack, without duplicates")
+    func ledgerPersistsPerPack() {
+        let isolated = IsolatedDefaults()
+        let store = isolated.makeStore()
+
+        store.markPackQuestionPlayed("p1_q1", packId: "pack-1")
+        store.markPackQuestionPlayed("p1_q2", packId: "pack-1")
+        store.markPackQuestionPlayed("p1_q1", packId: "pack-1")
+        store.markPackQuestionPlayed("p2_q1", packId: "pack-2")
+
+        let relaunched = isolated.makeStore()
+        #expect(relaunched.playedPackQuestionIds(packId: "pack-1") == ["p1_q1", "p1_q2"])
+        #expect(relaunched.playedPackQuestionIds(packId: "pack-2") == ["p2_q1"])
+        #expect(relaunched.playedPackQuestionIds(packId: "pack-3").isEmpty)
+    }
+
+    /// WHY (founder 2026-10-12): resetting the question history must not
+    /// rewind a pack, and starting one pack over must not touch another.
+    @Test("history reset keeps pack progress; clearing one pack keeps the others")
+    func resetsAreIndependent() {
+        let (store, isolated) = makeStore()
+        _ = isolated
+        store.addQuestionId("lib_q1")
+        store.markPackQuestionPlayed("p1_q1", packId: "pack-1")
+        store.markPackQuestionPlayed("p2_q1", packId: "pack-2")
+
+        store.clearHistory()
+        #expect(store.askedQuestionIds.isEmpty)
+        #expect(store.playedPackQuestionIds(packId: "pack-1") == ["p1_q1"])
+
+        store.clearPackProgress(packId: "pack-1")
+        #expect(store.playedPackQuestionIds(packId: "pack-1").isEmpty)
+        #expect(store.playedPackQuestionIds(packId: "pack-2") == ["p2_q1"])
     }
 }

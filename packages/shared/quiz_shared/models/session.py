@@ -3,10 +3,11 @@
 import logging
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Union
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PrivateAttr
 
 from .participant import Participant
 from .phase import InvalidPhaseTransition, SessionPhase, is_valid_transition
+from .room import RoomGame
 from .submit import Evaluation
 
 logger = logging.getLogger(__name__)
@@ -75,6 +76,21 @@ class LastEvaluation(BaseModel):
             "text) never touch this counter."
         ),
     )
+    self_accepted: bool = Field(
+        False,
+        description=(
+            "The player took the point for an answer the evaluator did not "
+            "accept (#255.5, accept-answer route). The stored verdict was then "
+            "turned into a correct one; this only records that it was by hand."
+        ),
+    )
+    crowd: Optional[Dict[str, Any]] = Field(
+        None,
+        description=(
+            "#205: the daily-challenge crowd strip sent with this verdict, so a "
+            "replayed response shows it again."
+        ),
+    )
 
 
 class QuizSession(BaseModel):
@@ -84,6 +100,11 @@ class QuizSession(BaseModel):
     Tracks quiz progress, participants, and question history.
     """
 
+    # #207.20: the stored row's version this copy was read at (optimistic
+    # concurrency in quiz-agent's session store). Private: never serialized,
+    # never part of the API.
+    _store_version: int = PrivateAttr(default=0)
+
     # Identifiers
     session_id: str = Field(..., description="Unique session ID")
     user_id: Optional[str] = Field(None, description="User ID (for single-player)")
@@ -91,6 +112,8 @@ class QuizSession(BaseModel):
     # Multiplayer support (future)
     mode: str = Field("single", description="Mode: single | multiplayer")
     room_code: Optional[str] = Field(None, description="Room code for multiplayer")
+    # #212.2: answers, closes and results of a multiplayer room (None = solo).
+    room_game: Optional[RoomGame] = None
     participants: List[Participant] = Field(
         default_factory=list,
         description="Participants in session (1 for single, N for multiplayer)",
@@ -128,6 +151,14 @@ class QuizSession(BaseModel):
             "images are unsuitable while driving; user opts in per session."
         ),
     )
+    skip_local_questions: bool = Field(
+        False,
+        description=(
+            "Serve only universal questions (#206): skip ones tied to a single "
+            "country (`local_scope` set). Default off — local questions are "
+            "included; the player opts out per session."
+        ),
+    )
     preferred_topics: List[str] = Field(
         default_factory=list, description="Preferred topics: ['science', 'history']"
     )
@@ -152,6 +183,40 @@ class QuizSession(BaseModel):
             "the free monthly quota — a pack is paid, curated content."
         ),
     )
+    age_band: Optional[str] = Field(
+        None,
+        description=(
+            "#236: the child age band this session plays (`Question.age_band`, "
+            "e.g. 'kids_7_9'). None = an ordinary session, which is never served "
+            "a question written for a band; set → only questions of exactly "
+            "that band. A pack session ignores it (the pack is its own set)."
+        ),
+    )
+    daily_challenge_date: Optional[str] = Field(
+        None,
+        description=(
+            "Daily challenge (#205): the player's local date (YYYY-MM-DD) of the "
+            "challenge this session plays. Set → the session plays "
+            "``fixed_question_ids`` in order and is exempt from the free monthly "
+            "quota (the challenge has its own one-per-day guard)."
+        ),
+    )
+    fixed_question_ids: List[str] = Field(
+        default_factory=list,
+        description=(
+            "Questions this session plays, in order (#205 daily challenge, "
+            "#232 shared quiz). Empty → the retriever picks each question."
+        ),
+    )
+    shared_quiz_id: Optional[str] = Field(
+        None,
+        description=(
+            "#232 shared quiz: the share this session plays (started from a "
+            "link). Its ``fixed_question_ids`` are re-checked against this "
+            "session's own serving filters at play time, it is exempt from the "
+            "free monthly quota, and its finish records one result per person."
+        ),
+    )
 
     # Progress (single-player or aggregate)
     question_number: int = Field(0, description="Current question number (0-indexed)")
@@ -165,12 +230,31 @@ class QuizSession(BaseModel):
     asked_question_ids: List[str] = Field(
         default_factory=list, description="IDs of questions already asked this session"
     )
+    question_results: Dict[str, str] = Field(
+        default_factory=dict,
+        description=(
+            "#232 shared quiz: question_id → the solo player's latest verdict "
+            "(correct | partially_correct | incorrect | skipped), so a shared "
+            "quiz can show a mark per question. A game together keeps its "
+            "verdicts on ``room_game`` instead."
+        ),
+    )
     client_excluded_ids: List[str] = Field(
         default_factory=list,
         description=(
             "Client-supplied cross-session history (from /start's "
             "excluded_question_ids), excluded from retrieval for every "
             "question in the session — not just the first"
+        ),
+    )
+    server_excluded_ids: List[str] = Field(
+        default_factory=list,
+        description=(
+            "#256: what the server remembers serving to this game's players. A "
+            "soft preference, applied while unseen questions remain; when it "
+            "would leave none the retriever falls back to the phone's list "
+            "alone (so the app's 'reset history' still works). Internal, never "
+            "sent to the client."
         ),
     )
     skipped_question_numbers: List[int] = Field(
@@ -223,6 +307,25 @@ class QuizSession(BaseModel):
             if p.participant_id == participant_id:
                 return p
         return None
+
+    @property
+    def is_quota_exempt(self) -> bool:
+        """Custom-pack (#95, paid content), daily-challenge (#205, founder
+        decision 4) and shared-quiz (#232) sessions never draw on the free
+        monthly quota."""
+        return bool(self.pack_id or self.daily_challenge_date or self.shared_quiz_id)
+
+    @property
+    def is_solo_only(self) -> bool:
+        """Sessions that may not become a game together (#232 split this from
+        ``is_quota_exempt``): the daily challenge (one attempt per player) and
+        a pack played from a shared link (played once by that person, never
+        handed on to a room). An owner's own finished pack and a shared corpus
+        round may be played together. #257: so may a round with kids
+        (``age_band``), when family mode is on (checked in ``rooms.service``)."""
+        return bool(self.daily_challenge_date) or bool(
+            self.shared_quiz_id and self.pack_id
+        )
 
     def is_multiplayer(self) -> bool:
         """Check if session is multiplayer."""

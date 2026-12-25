@@ -1,0 +1,869 @@
+{
+ "run": "fresh-topup",
+ "date": "2026-12-17",
+ "iso_week": "2026-W51",
+ "dry_run": false,
+ "order": [
+  "en"
+ ],
+ "max_usd": 15.0,
+ "cap_hit": false,
+ "languages": {
+  "en": {
+   "status": "done",
+   "reason": null,
+   "seeds": 22,
+   "seed_candidates": 33,
+   "seed_digest_lines": 0,
+   "seed_harvested": 0,
+   "seed_dropped": {
+    "low_fame": 11
+   },
+   "page_check": {
+    "page_ok": 26,
+    "page_mismatch": 0,
+    "page_unchecked": 7
+   },
+   "domestic_share": null,
+   "fame_checked": true,
+   "cost": {
+    "seeds_usd": 0.0,
+    "seed_gather_usd": 0.0,
+    "seed_pick_usd": 0.0,
+    "total_usd": 0.0,
+    "model_usd": 0.0,
+    "factcheck_search_usd": 0.0
+   },
+   "unpriced_models": [
+    "session:haiku",
+    "session:opus",
+    "session:sonnet"
+   ],
+   "generated": 9,
+   "approved": 0,
+   "pending": 8,
+   "inserted": 8,
+   "dropped": {
+    "no_source_url": 1
+   },
+   "pending_reasons": {
+    "gates_v2=factcheck_unchecked:monthly budget reached": 8
+   },
+   "questions": [
+    {
+     "id": "b356ebf8-5d0f-4860-ac96-a087e9d03511",
+     "question": "The 2026 epic The Odyssey was the first feature film shot entirely on IMAX film cameras. Why did the crew have to wrap those cameras in bulky padded housings whenever the actors spoke?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "The cameras were too loud",
+     "alternative_answers": [
+      "Camera noise ruined the sound recording",
+      "To muffle the camera noise",
+      "So the microphones wouldn't pick up the camera",
+      "Noisy cameras drowned out the dialogue",
+      "Soundproofing for recording dialogue"
+     ],
+     "headline_answer": "The cameras were too loud",
+     "topic": "Film technology – The Odyssey (2026)",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [
+      "film",
+      "The Odyssey",
+      "IMAX",
+      "2026",
+      "filmmaking",
+      "behind the scenes"
+     ],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "en",
+     "pack_id": null,
+     "prompt_seed": "d7b5e9e8d708c837",
+     "created_at": "2026-12-17T10:18:34.628968",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.digitalcameraworld.com/photography/video-technique/how-christopher-nolan-made-a-300-pound-imax-camera-disappear-when-making-the-odyssey",
+     "source_excerpt": "IMAX Corp tailor-made an acoustically-insulated 'blimp' housing for the camera.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "open",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": null,
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "source_attribution": "fabricated_citation_stripped",
+       "topicality": {
+        "tier": "quarter",
+        "event_date": "2026-07-17",
+        "rationale": "Behind-the-scenes trivia about a major summer 2026 release; stays in conversation for a season."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Multiple sources say IMAX film cameras were too loud for synchronous dialogue, so IMAX built soundproof blimp housings; no newer event contradicts the first-entirely-on-IMAX claim.",
+       "local_scope": {
+        "scope": null,
+        "reason": "International film production trivia (IMAX cameras), not country-specific",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:24:54.631864+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Large-format IMAX film cameras whir and clatter loudly as the film runs through them, which would drown out the actors' lines. The padded 'blimps' muffled that noise so the dialogue could be recorded cleanly on set.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "35d8cea2-e5b1-4f9d-aea6-f058c0c1c0b3",
+     "question": "Which Hunger Games character is the teenage hero of the 2026 prequel Sunrise on the Reaping?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Haymitch Abernathy",
+     "alternative_answers": [
+      "Haymitch"
+     ],
+     "headline_answer": null,
+     "topic": "Film",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "en",
+     "pack_id": null,
+     "prompt_seed": "d7b5e9e8d708c837",
+     "created_at": "2026-12-17T10:20:15.238213",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://www.thewrap.com/the-hunger-games-sunrise-on-the-reaping-joseph-zada-whitney-peak",
+     "source_excerpt": "Joseph Zada and Whitney Peak Cast as Haymitch Abernathy, Lenore Dove Baird",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Players remember Haymitch as the drunken mentor. The prequel reveals him as a teenage tribute fighting for his life.",
+       "topicality": {
+        "tier": "quarter",
+        "event_date": "2026-11-20",
+        "rationale": "Recent Hunger Games prequel film release; fresh for a season."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Haymitch Abernathy (Joseph Zada) is the teenage protagonist of Sunrise on the Reaping, released Nov 20, 2026, per https://www.thewrap.com/the-hunger-games-sunrise-on-the-reaping-joseph-zada-whitney-peak",
+       "local_scope": {
+        "scope": null,
+        "reason": "Hunger Games franchise, globally known pop culture",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:24:54.768860+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "The cynical mentor Woody Harrelson played in the original films gets his own origin story, set at his own Games 24 years before Katniss's.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": "2027-02-18T00:00:00Z",
+     "local_scope": null
+    },
+    {
+     "id": "fa881983-43c4-4c56-92aa-549bd3c6af26",
+     "question": "Which company developed the video game Grand Theft Auto VI?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Rockstar Games",
+     "alternative_answers": [
+      "Rockstar",
+      "Rockstar North"
+     ],
+     "headline_answer": null,
+     "topic": "Video games",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "en",
+     "pack_id": null,
+     "prompt_seed": "d7b5e9e8d708c837",
+     "created_at": "2026-12-17T10:20:15.238244",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+     "source_excerpt": "Grand Theft Auto VI is a 2026 action-adventure game from Rockstar Games, the eighth main entry in the Grand Theft Auto series.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Almost everyone has heard of GTA, but fewer can name the studio behind it. Most will reach the answer with a proud 'of course'.",
+       "topicality": {
+        "tier": "year",
+        "event_date": "2026-11-19",
+        "rationale": "Hinges on the landmark GTA VI launch, a headline gaming event remembered for about a year."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.7,
+       "verification_notes": "Rockstar Games is credited as the developer of GTA VI (Rockstar North is the lead studio under that label); the release and delay news doesn't change this.",
+       "local_scope": {
+        "scope": null,
+        "reason": "Globally known video game and developer",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:24:55.005353+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Rockstar spent well over a decade on GTA VI after GTA V. The same studio also makes the Red Dead Redemption westerns.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": "2027-11-19T00:00:00Z",
+     "local_scope": null
+    },
+    {
+     "id": "2c1876ff-db68-41a9-b6d9-4b16030baace",
+     "question": "True or false: the 2026 film The Odyssey was shot entirely on IMAX film cameras?",
+     "type": "text_multichoice",
+     "possible_answers": {
+      "a": "True",
+      "b": "False"
+     },
+     "correct_answer": "True",
+     "alternative_answers": [],
+     "headline_answer": null,
+     "topic": "Film",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "en",
+     "pack_id": null,
+     "prompt_seed": "d7b5e9e8d708c837",
+     "created_at": "2026-12-17T10:20:15.238310",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)",
+     "source_excerpt": "the first feature film shot entirely on IMAX 70 mm film cameras",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "true_false",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "IMAX cameras are famously too loud for dialogue, so players assume a full IMAX shoot is impossible. It was done anyway.",
+       "topicality": {
+        "tier": "quarter",
+        "event_date": "2026-07-17",
+        "rationale": "Production fact about a major summer 2026 release; seasonal topicality."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Wikipedia, IMAX and Kodak all state The Odyssey was shot entirely on IMAX 70mm film cameras, and no newer source contradicts this.",
+       "local_scope": {
+        "scope": null,
+        "reason": "International film production trivia",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:24:55.144725+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "It was the first feature ever shot fully in IMAX. The cameras are so noisy they had to be wrapped in soundproof housings during dialogue scenes.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "989ce528-86b4-417c-93bc-69f007a63bd1",
+     "question": "Which green dinosaur, Mario's faithful steed, appears in The Super Mario Galaxy Movie?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Yoshi",
+     "alternative_answers": [],
+     "headline_answer": null,
+     "topic": "Film / video games",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "en",
+     "pack_id": null,
+     "prompt_seed": "d7b5e9e8d708c837",
+     "created_at": "2026-12-17T10:20:15.238438",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://au.variety.com/2026/film/global/super-mario-galaxy-movie-donald-glover-yoshi-34037/",
+     "source_excerpt": "Super Mario Galaxy Movie Casts Donald Glover as Yoshi",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "A warm, instant recognition for anyone who has ever held a Nintendo controller.",
+       "topicality": {
+        "tier": "quarter",
+        "event_date": "2026-04-03",
+        "rationale": "Tied to the spring 2026 Mario film release, though Yoshi itself is evergreen."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Yoshi appears in The Super Mario Galaxy Movie, voiced by Donald Glover, per Variety (https://au.variety.com/2026/film/global/super-mario-galaxy-movie-donald-glover-yoshi-34037/).",
+       "local_scope": {
+        "scope": null,
+        "reason": "Mario franchise, globally known",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:24:55.276223+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Yoshi was only teased at the end of the first Mario film and finally joins the adventure in the 2026 sequel. He has been eating enemies with his long tongue since 1990.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "a2e4b16d-ad57-46e0-a911-bd594619a3a3",
+     "question": "Which fruit are the yellow Minions famously obsessed with?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Banana",
+     "alternative_answers": [
+      "Bananas"
+     ],
+     "headline_answer": null,
+     "topic": "Animation",
+     "category": "entertainment",
+     "difficulty": "easy",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "en",
+     "pack_id": null,
+     "prompt_seed": "d7b5e9e8d708c837",
+     "created_at": "2026-12-17T10:20:15.238464",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/Minions_(Despicable_Me)",
+     "source_excerpt": "In the 2010 short film \"Banana\", the Minions are revealed to have an almost uncontrollable craving for fruit, especially bananas.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "An easy, smile-inducing warm-up about one of the biggest animated franchises on the planet.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Long-established pop-culture fact, not news."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Minions' banana obsession is well established; no newer events contradict it (https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/Minions_(Despicable_Me)).",
+       "local_scope": {
+        "scope": null,
+        "reason": "Minions, internationally known animated franchise",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "unknown",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:24:55.518810+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "The Minions shout 'banana' in their gibberish language and even sing a song called 'Banana'. They returned to cinemas in 2026 with Minions & Monsters.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "b30a80b8-a5a4-4b34-9e93-4b113b48f96b",
+     "question": "What colour are the endless rooms in the Backrooms internet legend?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Yellow",
+     "alternative_answers": [
+      "Mono-yellow",
+      "Mustard yellow"
+     ],
+     "headline_answer": null,
+     "topic": "Viral culture / film",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "en",
+     "pack_id": null,
+     "prompt_seed": "d7b5e9e8d708c837",
+     "created_at": "2026-12-17T10:20:15.238487",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/The_Backrooms",
+     "source_excerpt": "the madness of mono-yellow",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "A viral creepypasta many have scrolled past. Its one defining colour sticks in memory even for people who only glimpsed it.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Established internet folklore, not tied to a news event."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Wikipedia says the original 4chan post describes the Backrooms as 'mono-yellow', and the 2026 A24 film doesn't change that.",
+       "local_scope": {
+        "scope": null,
+        "reason": "Backrooms is an international internet legend",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:24:55.672501+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "The legend began as one eerie photo of a yellow office room posted online and grew into a YouTube horror series. That series became an A24 film in 2026.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    },
+    {
+     "id": "fe0951f8-1091-4e20-a652-e754f8a63dc3",
+     "question": "Under what name was Pac-Man originally released in Japan?",
+     "type": "text",
+     "possible_answers": null,
+     "correct_answer": "Puck Man",
+     "alternative_answers": [
+      "Puckman",
+      "Pakkuman"
+     ],
+     "headline_answer": null,
+     "topic": "Video games",
+     "category": "entertainment",
+     "difficulty": "medium",
+     "tags": [],
+     "language_dependent": false,
+     "age_appropriate": "all",
+     "age_band": null,
+     "language": "en",
+     "pack_id": null,
+     "prompt_seed": "d7b5e9e8d708c837",
+     "created_at": "2026-12-17T10:24:13.674721",
+     "created_by": null,
+     "source": "generated",
+     "source_url": "https://en.wikipedia.org/wiki/Pac-Man",
+     "source_excerpt": "Pac-Man, originally titled Puck Man in Japan, is a 1980 maze video game developed and published by Namco for arcades.",
+     "usage_count": 0,
+     "user_ratings": {},
+     "review_status": "pending_review",
+     "reviewed_by": null,
+     "reviewed_at": null,
+     "review_notes": null,
+     "quality_ratings": null,
+     "generation_metadata": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_version": "direct_v1",
+      "pipeline": null,
+      "generation_flow": "fun-redesign-72",
+      "generation_temperature": null,
+      "critique_model": null,
+      "critique_score": null,
+      "reasoning_pattern": "direct_knowledge",
+      "fact_ids": [],
+      "extra": {
+       "stage": "initial_generation",
+       "escape_hatch": true,
+       "gen_craft_guards": true,
+       "plain_stem": "2026-12-13b",
+       "why_interesting": "Everyone knows the name Pac-Man, so it is a surprise that it isn't the original. The answer is reachable because it is only one letter-sound away.",
+       "topicality": {
+        "tier": "none",
+        "event_date": null,
+        "rationale": "Classic video game history trivia."
+       },
+       "factcheck_tier": "web",
+       "verified": true,
+       "verification_score": 0.9,
+       "verification_notes": "Wikipedia confirms Pac-Man was originally titled Puck Man in Japan (released May 22, 1980); nothing newer changes this.",
+       "local_scope": {
+        "scope": null,
+        "reason": "Pac-Man history, internationally known video game trivia",
+        "model": "claude-sonnet-5-5"
+       },
+       "gates_v2": {
+        "version": "machine:gates-v2",
+        "source_quality": {
+         "verdict": "preferred",
+         "kind": "",
+         "list_version": "2026-12-02.1"
+        },
+        "fact_check": {
+         "verdict": "unchecked",
+         "hold_reasons": [
+          "monthly budget reached"
+         ]
+        },
+        "verdict": "hold",
+        "reasons": [
+         "factcheck_unchecked:monthly budget reached"
+        ],
+        "checked_at": "2026-12-17T09:24:55.815212+00:00"
+       }
+      },
+      "created_at": null
+     },
+     "cost_cents": null,
+     "media_url": null,
+     "image_subtype": null,
+     "media_duration_seconds": null,
+     "explanation": "Namco launched the game as Puck Man in 1980. It was renamed for America reportedly out of fear that vandals would scratch the P on arcade cabinets into a rude F.",
+     "embedding_model": "text-embedding-3-small",
+     "embedding_dim": 1536,
+     "subtopic": null,
+     "answer_key": null,
+     "embedding_qa_model": "text-embedding-3-small",
+     "expires_at": null,
+     "freshness_tag": null,
+     "boost_until": null,
+     "local_scope": null
+    }
+   ]
+  }
+ },
+ "spent_usd": 0.0
+}

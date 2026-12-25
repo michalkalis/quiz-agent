@@ -146,3 +146,148 @@ async def test_open_shape_ignores_answer_mismatch_but_honours_flags() -> None:
     result = await flagged.check(open_q)
     assert result.passed is False
     assert result.reason == "flagged_unclear"
+
+
+@pytest.mark.asyncio
+async def test_slovak_answer_with_another_ending_is_not_a_miss() -> None:
+    """#192 trial run: the blind model answered "Čachtická hrad" for
+    "Čachtický hrad" and the question was dropped as unanswerable. Slovak and
+    Czech inflect word endings, so a right answer in another form must pass —
+    otherwise native packs lose good questions and pay for extra top-ups."""
+    question = _question(
+        question="Na ktorom hrade zomrela v roku 1614 Alžbeta Báthoryová?",
+        correct_answer="Čachtický hrad",
+        language="sk",
+    )
+    checker = _checker_returning('{"answer": "Čachtická Hrad", "gave_up": false, "issue": null}')
+    assert (await checker.check(question)).passed is True
+
+    # Still strict: a different castle shares only the generic word.
+    checker = _checker_returning('{"answer": "Oravský hrad", "gave_up": false, "issue": null}')
+    assert (await checker.check(question)).passed is False
+
+
+def test_apostrophe_spelling_is_not_a_miss() -> None:
+    """2026-11-06 eval: "April Fools' Day" was dropped against "April Fool's
+    Day" because the apostrophe split "fool s". A right answer spelled with
+    the apostrophe elsewhere must pass, or good questions cost extra top-ups."""
+    assert _text_answers_match("April Fools' Day (1 April)", ["April Fool's Day"])
+    assert not _text_answers_match("Halloween", ["April Fool's Day"])
+
+
+@pytest.mark.asyncio
+async def test_slovak_short_words_in_a_longer_answer_still_match() -> None:
+    """2026-11-06 eval: "Pretože bol už mŕtvy" was dropped against "Bol mŕtvy":
+    the 3-letter word "bol" never met the 4-letter stem bar even though it is
+    the identical word. A right answer said in a full sentence must pass."""
+    question = _question(
+        question="Prečo sa Formosus na súde nemohol brániť?",
+        correct_answer="Bol mŕtvy",
+        language="sk",
+    )
+    checker = _checker_returning(
+        '{"answer": "Pretože bol už mŕtvy (exhumovaná mŕtvola).", "gave_up": false, "issue": null}'
+    )
+    assert (await checker.check(question)).passed is True
+
+    # Still strict: one shared short word alone is not the answer.
+    checker = _checker_returning('{"answer": "Bol chorý", "gave_up": false, "issue": null}')
+    assert (await checker.check(question)).passed is False
+
+
+def test_default_check_model_is_the_evaluated_one(monkeypatch: pytest.MonkeyPatch) -> None:
+    """#228.3: the founder approved Gemini 4 Argon for this check on eval data;
+    the shared flash-class ANSWERABILITY role must not silently come back."""
+    monkeypatch.delenv("ANSWERABILITY_MODEL", raising=False)
+    assert AnswerabilityChecker()._model == "google/gemini-4-argon"
+    monkeypatch.setenv("ANSWERABILITY_MODEL", "deepseek-v4-flash")
+    assert AnswerabilityChecker()._model == "deepseek-v4-flash"
+
+
+@pytest.mark.asyncio
+async def test_english_answers_get_no_stem_tolerance() -> None:
+    """Prefix matching is only safe for inflected languages; in English it would
+    let "Marseille" pass for "Mars landing site" style near-misses."""
+    question = _question(correct_answer="Mars rover")
+    checker = _checker_returning('{"answer": "Marseille rovers", "gave_up": false, "issue": null}')
+    assert (await checker.check(question)).passed is False
+
+
+# --- #201 casual-player leniency ---------------------------------------------
+
+
+@pytest.mark.asyncio
+async def test_casual_gate_skips_text_miss_for_covered_category(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A pre-cutoff blind model cannot know a fair 2026 fact; with the #201
+    check covering entertainment, a text miss is no longer a drop."""
+    monkeypatch.setenv("CASUAL_PLAYER_GATE", "shadow")
+    checker = _checker_returning('{"answer": "cinnamon", "gave_up": false, "issue": null}')
+
+    result = await checker.check(_question(category="entertainment"))
+
+    assert result.passed
+
+
+@pytest.mark.asyncio
+async def test_casual_gate_keeps_mcq_mismatch_drop(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The MCQ mismatch drop is the second-defensible-option guard — it must
+    survive the leniency, or the 3-option MCQs #201 adds go unguarded."""
+    monkeypatch.setenv("CASUAL_PLAYER_GATE", "1")
+    checker = _checker_returning('{"answer": "b", "gave_up": false, "issue": null}')
+
+    result = await checker.check(
+        _question(
+            category="entertainment",
+            possible_answers={"a": "Nutmeg", "b": "Cinnamon", "c": "Pepper"},
+        )
+    )
+
+    assert not result.passed
+    assert result.reason == "wrong_answer"
+
+
+@pytest.mark.asyncio
+async def test_casual_gate_off_keeps_text_miss_drop(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("CASUAL_PLAYER_GATE", raising=False)
+    checker = _checker_returning('{"answer": "cinnamon", "gave_up": false, "issue": null}')
+
+    result = await checker.check(_question(category="entertainment"))
+
+    assert result.reason == "wrong_answer"
+
+
+# --- 2026-12-12: OpenRouter 402 on a low balance ------------------------------
+
+
+@pytest.mark.asyncio
+async def test_provider_error_caps_output_and_is_logged(monkeypatch, caplog) -> None:
+    """Why: without an output cap OpenRouter reserves the model's full output
+    limit per request, so parallel checks ran out of credit (402) and the
+    questions shipped unchecked with no log line. The cap keeps the
+    reservation small; the warning makes an unchecked question visible."""
+    from quiz_shared.llm import factory as llm_factory
+
+    seen: dict[str, Any] = {}
+
+    class _Failing:
+        async def ainvoke(self, prompt: str) -> Any:
+            raise RuntimeError("402 in_flight_budget_exhausted")
+
+    def _chat_model(model: str, **kwargs: Any) -> _Failing:
+        seen.update(kwargs)
+        return _Failing()
+
+    monkeypatch.setattr(llm_factory, "chat_model", _chat_model)
+
+    with caplog.at_level("WARNING", logger="app.verification.answerability"):
+        result = await AnswerabilityChecker().check(_question())
+
+    assert result.reason == "check_unavailable"
+    assert 0 < seen["max_tokens"] <= 8192
+    assert "in_flight_budget_exhausted" in caplog.text

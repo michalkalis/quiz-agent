@@ -21,6 +21,9 @@ struct AnswerOption: View {
 
     let key: String
     let value: String
+    /// #185 track G: the badge glyph — the server's option label ("1".."4" or
+    /// "A".."D"); nil keeps the legacy letter from the key.
+    var label: String? = nil
     var state: State = .default
     /// #174: this option's answer is being evaluated — the letter badge becomes a
     /// spinner in place, so the loading state lives in the control that was tapped.
@@ -28,6 +31,8 @@ struct AnswerOption: View {
     /// Minimum row height. Defaults to 64pt (4-option MCQ); pass 80pt for the 2-option T/F variant.
     var minHeight: CGFloat = 64
     var action: (() -> Void)? = nil
+
+    private var badgeText: String { label ?? key.uppercased() }
 
     // MARK: - State → style mapping
 
@@ -56,12 +61,12 @@ struct AnswerOption: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(String(localized: "Option \(key.uppercased()): \(value)", comment: "Accessibility label for a multiple-choice option: letter and answer text"))
+        .accessibilityLabel(String(localized: "Option \(badgeText): \(value)", bundle: .interface, locale: .interface, comment: "Accessibility label for a multiple-choice option: letter and answer text"))
         .accessibilityIdentifier("mcq.option.\(key)")
     }
 
     private var row: some View {
-        HStack(spacing: Theme.Hangs.Spacing.md) {
+        HStack(spacing: Theme.Hangs.Spacing.sm) {
             ZStack {
                 Circle().fill(badgeFill)
                 if isLoading {
@@ -70,23 +75,28 @@ struct AnswerOption: View {
                         .tint(letterColor)
                         .accessibilityIdentifier("question.processingIndicator")
                 } else {
-                    Text(key.uppercased())
-                        .font(.hangsBody(17, weight: .bold))
+                    Text(verbatim: badgeText)
+                        .font(.hangsBody(AnswerOptionMetrics.letterSize, weight: .bold))
                         .foregroundColor(letterColor)
                 }
             }
-            .frame(width: 40, height: 40)
+            .frame(width: AnswerOptionMetrics.badge, height: AnswerOptionMetrics.badge)
 
             Text(value)
-                .font(.hangsBody(16, weight: .medium))
+                // #194: answer text is content — Rethink Sans.
+                .font(.hangsContentCompact)
                 .foregroundColor(Theme.Hangs.Colors.ink)
                 // #174 C2: this row is the layout long options fall back to, so
-                // it must never be the thing that truncates them. Three lines at
-                // (almost) full size — the row grows instead, and 0.9 is a floor
-                // the driver can still read from a windscreen mount.
-                .lineLimit(3)
-                .minimumScaleFactor(0.9)
+                // it must never be the thing that truncates them: the row grows.
+                // #188 G9 (D11): at large text the option was still cut ("…")
+                // because a scaled, wrapped text reported less height than it
+                // needed. Now it wraps at full size and claims its full height,
+                // never cut (every option lands here at large text, see
+                // `MCQOptionPicker.gridMaxTypeSize`); the options scroll on the
+                // question screen when they outgrow it.
+                .lineLimit(nil)
                 .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
 
             Spacer(minLength: Theme.Hangs.Spacing.sm)
 
@@ -100,14 +110,12 @@ struct AnswerOption: View {
                 .frame(width: 32, height: 32)
             }
         }
-        .padding(.horizontal, Theme.Hangs.Spacing.lg)
+        .padding(.horizontal, Theme.Hangs.Spacing.sm)
+        // #188 G9: a wrapped option keeps air above and below it inside its
+        // border (the 64pt floor used to provide it while text was one line).
+        .padding(.vertical, Theme.Hangs.Spacing.sm)
         .frame(maxWidth: .infinity, minHeight: minHeight)
-        .background(
-            RoundedRectangle(cornerRadius: 16).fill(Theme.Hangs.Colors.bgCard)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16).stroke(borderColor, lineWidth: 1.5)
-        )
+        .answerPlate(state)
     }
 }
 
@@ -121,25 +129,28 @@ extension AnswerOption.State {
     var borderColor: Color {
         switch self {
         case .default: return Theme.Hangs.Colors.subtleBorder
-        case .selected: return Theme.Hangs.Colors.accentPrimary
+        case .selected: return Theme.Hangs.Colors.action
         case .correct: return Theme.Hangs.Colors.greenCheck
-        case .incorrect: return Theme.Hangs.Colors.pink
+        case .incorrect: return Theme.Hangs.Colors.wrong
         }
     }
 
     var badgeFill: Color {
         switch self {
-        case .default: return Theme.Hangs.Colors.accentPrimarySoft
-        case .selected: return Theme.Hangs.Colors.accentPrimary
+        // #194 R-MCQ: the letter sits on a page-grey plate; the colour accent
+        // is kept for the one main action, so a chosen option turns ink.
+        case .default: return Theme.Hangs.Colors.bgInset
+        case .selected: return Theme.Hangs.Colors.action
         case .correct: return Theme.Hangs.Colors.greenCheck
-        case .incorrect: return Theme.Hangs.Colors.pink
+        case .incorrect: return Theme.Hangs.Colors.wrong
         }
     }
 
     var letterColor: Color {
         switch self {
-        case .default: return Theme.Hangs.Colors.accentPrimary
-        case .selected, .correct, .incorrect: return .white
+        case .default: return Theme.Hangs.Colors.ink
+        case .selected: return Theme.Hangs.Colors.textOnAction
+        case .correct, .incorrect: return .white
         }
     }
 
@@ -159,6 +170,29 @@ extension AnswerOption.State {
     }
 }
 
+private enum AnswerOptionMetrics {
+    /// R-MCQ letter plate, as tall as one line of option text.
+    static let badge: CGFloat = 28
+    static let letterSize: CGFloat = 14
+    /// R-MCQ option plate corners.
+    static let radius: CGFloat = 20
+}
+
+private extension View {
+    /// The white option plate with its state outline: a hairline at rest, a
+    /// firmer line once the option is chosen or revealed.
+    func answerPlate(_ state: AnswerOption.State) -> some View {
+        background(
+            RoundedRectangle(cornerRadius: AnswerOptionMetrics.radius, style: .continuous)
+                .fill(Theme.Hangs.Colors.bgCard)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: AnswerOptionMetrics.radius, style: .continuous)
+                .strokeBorder(state.borderColor, lineWidth: state == .default ? 1 : 2)
+        )
+    }
+}
+
 // MARK: - Answer tile (2×2 grid — #125 Variant A "Answer Grid")
 
 /// Compact half-width tile for the #125 2×2 MCQ grid: badge stacked over the
@@ -169,6 +203,8 @@ extension AnswerOption.State {
 struct AnswerTile: View {
     let key: String
     let value: String
+    /// #185 track G: see `AnswerOption.label`.
+    var label: String? = nil
     var state: AnswerOption.State = .default
     /// #174: this tile's answer is being evaluated — the letter badge becomes a
     /// spinner in place, so the loading state lives in the tile that was tapped
@@ -177,6 +213,8 @@ struct AnswerTile: View {
     /// SE-class shrinks the tile 88 → 76 and tightens the internal gap.
     var compact: Bool = false
     var action: (() -> Void)? = nil
+
+    private var badgeText: String { label ?? key.uppercased() }
 
     var body: some View {
         Group {
@@ -188,7 +226,7 @@ struct AnswerTile: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(String(localized: "Option \(key.uppercased()): \(value)", comment: "Accessibility label for a multiple-choice option: letter and answer text"))
+        .accessibilityLabel(String(localized: "Option \(badgeText): \(value)", bundle: .interface, locale: .interface, comment: "Accessibility label for a multiple-choice option: letter and answer text"))
         .accessibilityIdentifier("mcq.option.\(key)")
     }
 
@@ -205,15 +243,16 @@ struct AnswerTile: View {
                         .tint(state.letterColor)
                         .accessibilityIdentifier("question.processingIndicator")
                 } else {
-                    Text(key.uppercased())
-                        .font(.hangsBody(14, weight: .bold))
+                    Text(verbatim: badgeText)
+                        .font(.hangsBody(AnswerOptionMetrics.letterSize, weight: .bold))
                         .foregroundColor(state.letterColor)
                 }
             }
-            .frame(width: 28, height: 28)
+            .frame(width: AnswerOptionMetrics.badge, height: AnswerOptionMetrics.badge)
 
             Text(value)
-                .font(.hangsBody(16, weight: .semibold))
+                // #194 R-MCQ: a short option in the 2×2 grid reads a step larger.
+                .font(.hangsContent)
                 .foregroundColor(Theme.Hangs.Colors.ink)
                 // Slovak option texts run long; 2 lines truncated real answers
                 // mid-word (TF build 53 feedback). The grid row grows instead.
@@ -222,15 +261,10 @@ struct AnswerTile: View {
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Theme.Hangs.Spacing.sm)
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity, minHeight: compact ? 54 : 60, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 16).fill(Theme.Hangs.Colors.bgCard)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16).stroke(state.borderColor, lineWidth: 1.5)
-        )
+        .answerPlate(state)
     }
 }
 

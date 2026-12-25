@@ -1,0 +1,199 @@
+{
+ "keep": [
+  "faa9dceb",
+  "6fe99e53",
+  "76a154d7",
+  "cb613ce3",
+  "0194fe97",
+  "d35afb50",
+  "a3d24e98",
+  "511d376e",
+  "3c6b7de3",
+  "d50eb784",
+  "6a573a0e",
+  "3bd9c273",
+  "aae102a9",
+  "a111a828",
+  "9366037a",
+  "31a978ea",
+  "8f01b19a",
+  "a4abd9bd",
+  "645566b6",
+  "87e86896",
+  "55540dd6",
+  "b7f66fcc",
+  "80b301c0",
+  "ea562fdb",
+  "447d7b54",
+  "926cc73d",
+  "64175f25",
+  "7684a7e6",
+  "a4a8bdaf",
+  "5731b06e",
+  "4ab455ad",
+  "6243a736",
+  "c7769474",
+  "6cfae2e2"
+ ],
+ "fix": [
+  {
+   "id": "a637b055",
+   "changes": {
+    "explanation": "Сяйво горить у широкому кільці, авроральному овалі, довкола магнітного полюса, найчастіше близько 67-го градуса широти. Тромсе лежить просто під цим кільцем, а Північний полюс — усередині нього, тож там сяйво видно рідше.",
+    "source_url": "https://en.wikipedia.org/wiki/Aurora"
+   },
+   "why": "latitude band 65–75° not supported; auroral zone is centred on ~67° (6° wide)"
+  },
+  {
+   "id": "e05edaa3",
+   "changes": {
+    "source_url": "https://en.wikipedia.org/wiki/Toblerone"
+   },
+   "why": "NPR page unreachable; Wikipedia confirms Matterhorn, Swissness rules, Bratislava, Bern bear"
+  },
+  {
+   "id": "ae22f1bb",
+   "changes": {
+    "explanation": "Король Франциск I надав йому маєток біля замку Амбуаз. Леонардо привіз із собою «Мону Лізу», і саме тому вона сьогодні в Луврі."
+   },
+   "why": "Clos Lucé was given for his use, not gifted"
+  },
+  {
+   "id": "57dd2013",
+   "changes": {
+    "explanation": "Гаряча джерельна вода насичена карбонатом кальцію; на поверхні з неї виходить вуглекислий газ, і на схилі осідає білий камінь. Тому турки й назвали це місце «бавовняним замком»."
+   },
+   "why": "deposit forms by CO2 degassing at the surface, not by cooling"
+  },
+  {
+   "id": "491152ee",
+   "changes": {
+    "explanation": "Коли Мерилін Монро спитали, у чому вона спить, вона відповіла: «Chanel No. 5». Ця відповідь стала легендарною."
+   },
+   "why": "quote was just 'Chanel No. 5', not 'a few drops'; 'made the perfume a legend' overclaim"
+  },
+  {
+   "id": "d08ed72b",
+   "changes": {
+    "source_url": "https://en.wikipedia.org/wiki/The_Last_of_Us_(video_game)"
+   },
+   "why": "Smithsonian page 403; Wikipedia + NPR (kunc.org) confirm Planet Earth Cordyceps inspiration"
+  },
+  {
+   "id": "764f851a",
+   "changes": {
+    "explanation": "Смурфиків намалював бельгійський художник Пейо для коміксу 1958 року. Згодом їх прославив ще й американський мультсеріал."
+   },
+   "why": "source credits the US series with North American fame only, not world stardom"
+  },
+  {
+   "id": "c9a8ab2b",
+   "changes": {
+    "explanation": "Кравець Джейкоб Девіс шив міцні робочі штани й укріпив мідними заклепками кути кишень, де тканина рвалася найчастіше. У 1873 році вони з Леві Страуссом запатентували цю ідею.",
+    "source_url": "https://en.wikipedia.org/wiki/Jeans"
+   },
+   "why": "history.com 404; tool-stuffed pockets anecdote unsupported; Wikipedia confirms stress points/pocket corners, 1873 patent"
+  },
+  {
+   "id": "831cda30",
+   "changes": {
+    "explanation": "Через посуху люди зливали воду з басейнів, а хлопці з Догтауна каталися по їхніх похилих стінках. Так народився вертикальний скейтинг, який показали у фільмі «Lords of Dogtown»."
+   },
+   "why": "sneaking into backyards not supported by any source found"
+  },
+  {
+   "id": "abe31f98",
+   "changes": {
+    "explanation": "Разом з іншими м'язами щелепи жувальний м'яз стискає кутні зуби з силою до 90 кілограмів."
+   },
+   "why": "Guinness attribution unverified; 200 lb force is for all jaw muscles together (LOC)"
+  }
+ ],
+ "drop": [],
+ "opened": [
+  "faa9dceb",
+  "6fe99e53",
+  "76a154d7",
+  "cb613ce3",
+  "a637b055",
+  "e05edaa3",
+  "ae22f1bb",
+  "57dd2013",
+  "0194fe97",
+  "d35afb50",
+  "a3d24e98",
+  "511d376e",
+  "3c6b7de3",
+  "d50eb784",
+  "6a573a0e",
+  "3bd9c273",
+  "aae102a9",
+  "a111a828",
+  "9366037a",
+  "31a978ea",
+  "8f01b19a",
+  "491152ee",
+  "a4abd9bd",
+  "645566b6",
+  "87e86896",
+  "55540dd6",
+  "b7f66fcc",
+  "80b301c0",
+  "ea562fdb",
+  "447d7b54",
+  "926cc73d",
+  "64175f25",
+  "d08ed72b",
+  "7684a7e6",
+  "a4a8bdaf",
+  "764f851a",
+  "c9a8ab2b",
+  "831cda30",
+  "5731b06e",
+  "4ab455ad",
+  "abe31f98",
+  "6243a736",
+  "c7769474",
+  "6cfae2e2"
+ ],
+ "factual_errors": [
+  {
+   "id": "a637b055",
+   "why": "auroral oval latitude given as 65–75°; source: band centred on ~67°, ~6° wide"
+  },
+  {
+   "id": "ae22f1bb",
+   "why": "Francis I did not gift the manor; he gave Leonardo its use"
+  },
+  {
+   "id": "57dd2013",
+   "why": "travertine deposits through CO2 degassing, not cooling of the water"
+  },
+  {
+   "id": "491152ee",
+   "why": "Monroe's reply was 'Chanel No. 5', not 'just a few drops of Chanel No. 5'"
+  }
+ ],
+ "notes": [
+  {
+   "id": "e05edaa3",
+   "why": "NPR timed out twice; replaced with en.wikipedia Toblerone"
+  },
+  {
+   "id": "d08ed72b",
+   "why": "Smithsonian 403; replaced with en.wikipedia The Last of Us (video game); Druckmann/Planet Earth also on kunc.org NPR copy"
+  },
+  {
+   "id": "a637b055",
+   "why": "Alaska GI page gives no latitudes; replaced with en.wikipedia Aurora"
+  },
+  {
+   "id": "c9a8ab2b",
+   "why": "history.com 404; replaced with en.wikipedia Jeans"
+  },
+  {
+   "id": "abe31f98",
+   "why": "loc.gov 403; content confirmed via search snippet of the LOC page and Healthline citing LOC (200 lb on molars); kept LOC url"
+  }
+ ]
+}

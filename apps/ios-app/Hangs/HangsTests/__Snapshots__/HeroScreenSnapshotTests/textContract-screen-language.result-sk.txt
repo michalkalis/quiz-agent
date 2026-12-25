@@ -1,22 +1,26 @@
 # texts
-trubbo.
-00 / 10
-MÁŠ TO.
-tvoja odpoveď
+0/10
+Správne
 Paris
 prečo
-vypočuj si
 Paris has been the capital of France since the 10th century.
-zdroj
+Zobraz otázku
+Overené · zdroj
 Ďalej
-ZOSTAŇ
+Nastavenia
 # identifiers
-question.closeButton
-result.heroBanner
+question.progress
+question.counter
 result.verdict
-result.hearIt
+result.answer
 result.explanation
+result.explanationRead
 result.metaRow
+result.showQuestion
 result.source
 result.continue
-result.stayHere
+question.closeButton
+question.mute
+question.pause
+question.moreMenu
+question.settingsButton

@@ -114,7 +114,8 @@ struct PurchaseEdgeCaseScenarioTests {
 
         await loop.store.purchase(productID: StoreProduct.monthlySubId)
 
-        #expect(loop.store.purchaseState == .failed(message: StoreFailure().errorDescription!), "the reason must reach the paywall — a silent failure was the #96 re-prompt loop")
+        // #240: a readable try-again, never the store's own error text.
+        #expect(loop.store.purchaseState == .failed(message: StoreManager.purchaseFailureMessage(for: StoreFailure())), "the failure must reach the paywall — a silent failure was the #96 re-prompt loop")
         #expect(loop.store.isPurchased == false)
         #expect(loop.network.syncEntitlementsCallCount == syncsBefore, "nothing was bought — no bridge sync may fire")
 
@@ -198,6 +199,7 @@ struct PurchaseEdgeCaseScenarioTests {
             clock: AnyClock(ImmediateClock())
         )
         vm.prompt = "Ten questions about the Roman Empire"
+        vm.selectDifficulty(.medium)
         vm.advanceToSummary()
 
         await vm.submit()
@@ -211,7 +213,7 @@ struct PurchaseEdgeCaseScenarioTests {
         let suiteName = "PurchaseEdgeCaseScenarioTests.\(UUID().uuidString)"
         UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName)
         let durable = PendingPackPurchaseStore(suiteName: suiteName)
-        let approved = PackPaymentProof(transactionId: "990000000000321", productId: StoreKitPackPurchaseService.productId, jws: "approved.jws")
+        let approved = PackPaymentProof(transactionId: "990000000000321", productId: PackSize.thirty.productId, jws: "approved.jws")
         let captured = await StoreKitPackPurchaseService.captureAndFinish(
             store: durable, transactionId: approved.transactionId, productId: approved.productId, jws: approved.jws, finish: {}
         )
@@ -230,6 +232,7 @@ struct PurchaseEdgeCaseScenarioTests {
             clock: AnyClock(ImmediateClock())
         )
         relaunched.prompt = "Ten questions about the Roman Empire"
+        relaunched.selectDifficulty(.medium)
         relaunched.advanceToSummary()
         await relaunched.submit()
 

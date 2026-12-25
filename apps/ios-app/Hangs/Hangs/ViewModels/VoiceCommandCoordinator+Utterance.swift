@@ -12,7 +12,7 @@
 //    1. AT MOST ONE COMMAND PER UTTERANCE — the invariant that makes volatile
 //       results safe at all (`suppressionReason` / `noteCommandFired` /
 //       `endUtterance`).
-//    2. DESTRUCTIVE COMMANDS REQUIRE A FINAL RESULT (`requiresFinalResult`).
+//    2. "NEXT" REQUIRES A FINAL RESULT (`requiresFinalResult`).
 //    3. A VOLATILE MUST HAVE STOPPED GROWING before it may fire — the
 //       growing-hypothesis hole the matcher's content-token cap structurally
 //       cannot see. Two INDEPENDENT signals establish that, either one is
@@ -36,56 +36,23 @@ extension VoiceCommandCoordinator {
     ///
     /// A volatile hypothesis is revisable by design — the transcriber replaces
     /// it as more audio arrives — so acting on one is a bet that the word will
-    /// survive. That bet is fine when the worst case merely ACCELERATES what
-    /// would have happened anyway, and unacceptable when it destroys something.
-    /// That is a property of the ACTION, so it is screen-scoped: the same word
-    /// routes to different actions on different screens.
-    static func requiresFinalResult(_ command: VoiceCommand, on screen: VoiceCommandScreen) -> Bool {
-        // `ok` is the one word whose classification flips per screen. On the
-        // confirmation sheet it SUBMITS the answer, and the 10 s auto-confirm
-        // does NOT make that benign: that timer exists precisely so a wrong
-        // transcription can be caught with "again", and an early `ok` removes
-        // the escape before the founder can use it. Note the asymmetry it would
-        // otherwise create — `again` (the escape) waits for a final, so ambient
-        // speech would race the correction and win. "okay" is also the single
-        // highest-frequency backchannel in conversation.
-        if screen == .confirmation, command == .ok { return true }
-
-        switch command {
-        // Benign — worst case is an early version of the default outcome.
-        case .start: // opens the mic; a stray one is undone by re-recording
-            return false
-        case .ok: // on the RESULT screen only (see the override above), where
-            return false // advancing is the default outcome anyway
-        case .next: // the result screen auto-advances anyway
-            return false
-        case .repeatQuestion: // replays audio; loses nothing
-            return false
-
-        // Destructive — a revised hypothesis cannot undo these.
-        case .skip: // burns a freemium question (100/month) — unrecoverable
-            return true
-        case .again: // rerecordAnswer() DISCARDS the transcribed answer
-            return true
-        case .stop: // cancelProcessing() DISCARDS the in-flight answer
-            return true
-        // #171 Track D: pausing STOPS the command listener, so a false
-        // pause is the one command the driver cannot undo by voice — it
-        // forces a hand to the phone. Final results only.
-        case .pause:
-            return true
-        }
+    /// survive. Founder 2026-11-22: only "next" takes no such bet (it skips at
+    /// once, with no undo); the lenient commands never wait for a final, on
+    /// any screen (`CommandSensitivity.waitsForFinal`). "Again" at the set end
+    /// and on the error screen used to wait ~2 s. `screen` stays in the
+    /// signature: a rule that differs per screen belongs here.
+    static func requiresFinalResult(_ command: VoiceCommand, on _: VoiceCommandScreen) -> Bool {
+        command.sensitivity.waitsForFinal
     }
 
     /// Why a matched command was not routed. Emitted to Sentry (see
     /// `handleCommandTranscript`) because a true fire and a false fire log
     /// identically today, so field precision is otherwise unmeasurable — the
-    /// suppression counters and the beginSkipUndoWindow/abortSkipUndoWindow
-    /// pair are our only false-fire proxies.
+    /// suppression counters are our only false-fire proxies.
     enum CommandSuppression: String {
         /// A command already fired for this utterance.
         case utteranceLatch = "utterance-latch"
-        /// Destructive command seen on a revisable volatile hypothesis.
+        /// "Next" seen on a revisable volatile hypothesis.
         case awaitingFinal = "awaiting-final"
         /// Volatile hypothesis not yet proven stopped-growing — so still a
         /// possible sentence prefix. Arms the settle fallback.
@@ -116,6 +83,8 @@ extension VoiceCommandCoordinator {
         /// The NORMALIZED text it matched from — re-validated against
         /// `lastVolatileText` when the delay elapses.
         let text: String
+        /// What the recognizer actually said — for the TestFlight log (#185 3.5).
+        let heard: String
         /// The screen it matched on. A command must never land on a screen the
         /// founder left while we were waiting.
         let screen: VoiceCommandScreen
@@ -222,8 +191,8 @@ extension VoiceCommandCoordinator {
     /// extending the segment and pushing finalization past the window). Elapsed
     /// silence is independent evidence: it needs no cooperation from the
     /// transcriber, only the absence of a newer hypothesis.
-    func armVolatileSettle(_ command: VoiceCommand, text: String, on screen: VoiceCommandScreen) {
-        pendingVolatileSettle = PendingVolatileSettle(command: command, text: text, screen: screen)
+    func armVolatileSettle(_ command: VoiceCommand, text: String, heard: String, on screen: VoiceCommandScreen) {
+        pendingVolatileSettle = PendingVolatileSettle(command: command, text: text, heard: heard, screen: screen)
         let delay = volatileSettleDelay
         let clock = clock
         let task = Task { [weak self] in
@@ -271,8 +240,8 @@ extension VoiceCommandCoordinator {
         // `sincePrevMs: nil` — a settle fires on the ABSENCE of a newer
         // transcript, so there is no interval to report; `path` already says so.
         fireCommand(
-            pending.command, on: pending.screen, text: pending.text, path: .volatileSettle,
-            sincePrevMs: nil
+            pending.command, on: pending.screen, text: pending.text, heard: pending.heard,
+            path: .volatileSettle, sincePrevMs: nil
         )
     }
 
@@ -302,7 +271,7 @@ extension VoiceCommandCoordinator {
                 "screen": String(describing: pending.screen), "command": pending.command.rawValue,
                 "reason": CommandSuppression.settleSuperseded.rawValue,
                 "final": isFinal, "tokens": tokens,
-            ]
+            ].merging(Self.heardTextAttributes(pending.heard)) { current, _ in current }
         )
     }
 
@@ -313,7 +282,7 @@ extension VoiceCommandCoordinator {
             attributes: [
                 "screen": String(describing: pending.screen), "command": pending.command.rawValue,
                 "reason": reason.rawValue, "final": false, "path": CommandFirePath.volatileSettle.rawValue,
-            ]
+            ].merging(Self.heardTextAttributes(pending.heard)) { current, _ in current }
         )
     }
 
@@ -326,8 +295,8 @@ extension VoiceCommandCoordinator {
     /// an n-best hit is a fourth answer to it. `final` stays computed from
     /// `path` so the alternative path — finals only — still reports honestly.
     func fireCommand(
-        _ command: VoiceCommand, on screen: VoiceCommandScreen, text: String, path: CommandFirePath,
-        sincePrevMs: Int?, viaAlternative: Bool = false
+        _ command: VoiceCommand, on screen: VoiceCommandScreen, text: String, heard: String,
+        path: CommandFirePath, sincePrevMs: Int?, viaAlternative: Bool = false
     ) {
         SentryLog.info(
             "voice cmd matched",
@@ -337,11 +306,36 @@ extension VoiceCommandCoordinator {
                 "final": path == .finalResult, "tokens": text.split(separator: " ").count,
                 "path": viaAlternative ? "alternative" : path.rawValue,
                 "sincePrevMs": sincePrevMs ?? -1,
-            ]
+            ].merging(Self.heardTextAttributes(heard)) { current, _ in current }
         )
+        noteUtteranceMatched() // #208.7 utterance log
         noteCommandFired(command) // latch the utterance + start the cooldown
         applyCaptureEvent(.recognize) // ack (no phase change) — earcon seam for 77.10
-        handleRecognizedCommand(command)
+        showCommandFired(command, on: screen) // the preview fills before it clears
+        handleRecognizedCommand(
+            command, path: viaAlternative ? "alternative" : path.rawValue, speechEndMs: msSinceSpeechEnded()
+        )
+    }
+
+    /// Milliseconds since the driver stopped speaking, or `nil` when no end of
+    /// speech was seen (still speaking, or the speech detector never fired).
+    private func msSinceSpeechEnded() -> Int? {
+        lastSpeechEndAt.map { Int(($0.duration(to: clock.now).timeInterval * 1000).rounded()) }
+    }
+
+    // MARK: - What was heard (#185 3.5)
+
+    /// Whether command-path logs carry the recognized text. #185 3.5 turned it
+    /// on for TestFlight and debug builds; #207 (207.23) turned it off in every
+    /// build: the privacy policy does not name speech text among the data sent
+    /// to Sentry, so all builds keep the no-raw-speech rule (Logging.swift) and
+    /// log metadata only (length, tokens, command, screen, reason).
+    static let logsHeardText = false
+
+    /// The `text` attribute for a command-path log, or nothing when the build
+    /// may not log speech. Pure so the gate is testable without Sentry.
+    static func heardTextAttributes(_ heard: String, enabled: Bool = logsHeardText) -> [String: Any] {
+        enabled ? ["text": heard] : [:]
     }
 
     /// Latch the utterance and start the cooldown. Called ONLY on the path that
@@ -360,6 +354,8 @@ extension VoiceCommandCoordinator {
         lastVolatileText = nil // the next utterance's first volatile is unproven
         lastTranscriptAt = nil // …and its first transcript has no interval to report
         loggedVolatileThisUtterance = false // …and gets its own drop-log sample
+        utteranceBeganDuringRead = false // …and is judged on its own (#208.7)
+        lastSpeechEndAt = nil // …and its latency is measured from its own end of speech
         // A settle belongs to the utterance that armed it: a command must never
         // fire for an utterance that already ended or a listener that is gone.
         cancelVolatileSettle()

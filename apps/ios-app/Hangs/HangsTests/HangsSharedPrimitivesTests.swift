@@ -8,11 +8,7 @@
 //
 //  Coverage:
 //   · HangsBrandRow        — brand wordmark renders in tree
-//   · HangsStatusBar       — leading/trailing text renders
-//   · HangsStatChip        — value + uppercased label render, icon is optional
 //   · HangsProgressBar     — GeometryReader (fill-width) structure is present
-//   · HangsPageIndicator   — active/inactive dot color + width via testable props;
-//                            ForEach structure visible in inspector
 //   · CTA / secondary buttons — covered by HangsButtonInspectorTests.swift
 //
 
@@ -27,110 +23,26 @@ import ViewInspector
 @Suite("HangsBrandRow ViewInspector Tests")
 @MainActor
 struct HangsBrandRowInspectorTests {
-    @Test("Brand wordmark 'trubbo.' text renders in tree")
+    @Test("Brand wordmark 'trubbo' text renders in tree")
     func brandWordmarkRendersInTree() async throws {
         let view = HangsBrandRow()
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) {
-                try tree.find(text: "trubbo.")
+                try tree.find(text: "trubbo")
             }
         }
     }
 
     @Test("Right accessory view renders when provided")
     func rightAccessoryRendersWhenProvided() async throws {
-        let view = HangsBrandRow { HangsNavChip(icon: "gearshape") {} }
+        let view = HangsBrandRow { HangsNavChip(icon: "gearshape", label: "Settings") {} }
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
             #expect(throws: Never.self) {
                 try tree.find(ViewType.Image.self, where: {
                     try $0.actualImage().name() == "gearshape"
                 })
-            }
-        }
-    }
-}
-
-// MARK: - HangsStatusBar
-
-@Suite("HangsStatusBar ViewInspector Tests")
-@MainActor
-struct HangsStatusBarInspectorTests {
-    @Test("Leading string appears in rendered tree")
-    func leadingStringRendersInTree() async throws {
-        let view = HangsStatusBar(leading: "HANGS", trailing: "1/10")
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(text: "HANGS")
-            }
-        }
-    }
-
-    @Test("Trailing string appears in rendered tree")
-    func trailingStringRendersInTree() async throws {
-        let view = HangsStatusBar(leading: "HANGS", trailing: "1/10")
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(text: "1/10")
-            }
-        }
-    }
-}
-
-// MARK: - HangsStatChip
-
-@Suite("HangsStatChip ViewInspector Tests")
-@MainActor
-struct HangsStatChipInspectorTests {
-    @Test("Value text appears in rendered tree")
-    func valueTextRendersInTree() async throws {
-        let view = HangsStatChip(label: "streak", value: "47")
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(text: "47")
-            }
-        }
-    }
-
-    @Test("Label appears in rendered tree (uppercasing is a display modifier)")
-    func labelIsUppercasedAndRendersInTree() async throws {
-        let view = HangsStatChip(label: "streak", value: "47")
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            // #56: the label is a LocalizedStringKey rendered with a
-            // `.textCase(.uppercase)` *display* modifier (no longer a mutated
-            // String), so ViewInspector matches the source key "streak" — the
-            // uppercasing is applied at render time, not baked into the string.
-            #expect(throws: Never.self) {
-                try tree.find(text: "streak")
-            }
-        }
-    }
-
-    @Test("Optional icon renders when provided")
-    func optionalIconRendersWhenProvided() async throws {
-        let view = HangsStatChip(label: "score", value: "9.5", icon: "star.fill")
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(ViewType.Image.self, where: {
-                    try $0.actualImage().name() == "star.fill"
-                })
-            }
-        }
-    }
-
-    @Test("No icon renders when icon is omitted")
-    func noIconRendersWhenOmitted() async throws {
-        let view = HangsStatChip(label: "streak", value: "47")
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: (any Error).self) {
-                try tree.find(ViewType.Image.self, where: { _ in true })
             }
         }
     }
@@ -152,81 +64,34 @@ struct HangsProgressBarInspectorTests {
         }
     }
 
-    @Test("Clamps progress below zero to zero without crash")
-    func clampsBelowZero() async throws {
-        let view = HangsProgressBar(progress: -0.5)
-        try await ViewHosting.host(view) {
-            // renders without throwing
-            _ = try view.inspect()
-        }
-    }
-
-    @Test("Clamps progress above one to one without crash")
-    func clampsAboveOne() async throws {
-        let view = HangsProgressBar(progress: 1.5)
-        try await ViewHosting.host(view) {
-            _ = try view.inspect()
-        }
-    }
-}
-
-// MARK: - HangsPageIndicator
-
-@Suite("HangsPageIndicator Tests")
-struct HangsPageIndicatorTests {
-    // --- Pure unit tests on computed token/width properties ---
-
-    @Test("Active dot uses accentPrimary color token")
-    func activeDotUsesAccentPrimaryColor() {
-        let indicator = HangsPageIndicator(pageCount: 4, currentPage: 2)
-        #expect(indicator.dotColor(at: 2) == Theme.Hangs.Colors.accentPrimary)
-    }
-
-    @Test("Inactive dot uses hairline color token")
-    func inactiveDotUsesHairlineColor() {
-        let indicator = HangsPageIndicator(pageCount: 4, currentPage: 2)
-        #expect(indicator.dotColor(at: 0) == Theme.Hangs.Colors.hairline)
-        #expect(indicator.dotColor(at: 3) == Theme.Hangs.Colors.hairline)
-    }
-
-    @Test("Active dot is wider than inactive dot")
-    func activeDotIsWider() {
-        let indicator = HangsPageIndicator(pageCount: 3, currentPage: 1)
-        #expect(indicator.dotWidth(at: 1) > indicator.dotWidth(at: 0))
-        #expect(indicator.dotWidth(at: 1) > indicator.dotWidth(at: 2))
-    }
-
-    @Test("Active dot width is 20, inactive dot width is 8")
-    func dotWidthValues() {
-        let indicator = HangsPageIndicator(pageCount: 3, currentPage: 0)
-        #expect(indicator.dotWidth(at: 0) == 20)
-        #expect(indicator.dotWidth(at: 1) == 8)
-        #expect(indicator.dotWidth(at: 2) == 8)
-    }
-
-    @Test("Custom active/inactive colors are respected")
-    func customColorsAreRespected() {
-        let indicator = HangsPageIndicator(
-            pageCount: 2,
-            currentPage: 0,
-            activeColor: Theme.Hangs.Colors.pink,
-            inactiveColor: Theme.Hangs.Colors.muted
+    /// Pixel near the right end of a 100pt-wide bar. A filled bar shows the
+    /// action color there, an empty one the muted track.
+    private func rightEndPixel(progress: Double) throws -> [UInt8] {
+        let renderer = ImageRenderer(
+            content: HangsProgressBar(progress: progress)
+                .frame(width: 100, height: 3)
+                .environment(\.colorScheme, .light)
         )
-        #expect(indicator.dotColor(at: 0) == Theme.Hangs.Colors.pink)
-        #expect(indicator.dotColor(at: 1) == Theme.Hangs.Colors.muted)
+        renderer.scale = 1
+        let cgImage = try #require(renderer.cgImage, "render produced no image")
+        var pixel = [UInt8](repeating: 0, count: 4)
+        let context = try #require(CGContext(
+            data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ))
+        context.draw(cgImage, in: CGRect(x: -90, y: -1, width: cgImage.width, height: cgImage.height))
+        return pixel
     }
 
-    // --- ViewInspector structural test ---
-
-    @Test("ForEach structure is present in rendered tree")
-    @MainActor
-    func forEachStructureIsPresent() async throws {
-        let view = HangsPageIndicator(pageCount: 3, currentPage: 0)
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) {
-                try tree.find(ViewType.ForEach.self)
-            }
-        }
+    // WHY: a bad progress value (negative from a count underflow, >1 from an
+    // off-by-one) must never draw a fill wider than the track or a negative frame.
+    @Test("Clamps progress below zero to an empty bar, above one to a full bar")
+    func clampsToTrack() throws {
+        let empty = try rightEndPixel(progress: 0)
+        let full = try rightEndPixel(progress: 1)
+        #expect(empty != full, "control: the right end must differ between empty and full")
+        #expect(try rightEndPixel(progress: -0.5) == empty)
+        #expect(try rightEndPixel(progress: 1.5) == full)
     }
 }

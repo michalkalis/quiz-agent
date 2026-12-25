@@ -1,0 +1,50 @@
+{
+ "drop": [
+  {
+   "id": "125b6d0b-42e0-4601-b783-e8c1827001ec",
+   "why": "dup_live",
+   "note": "LIVE true/false about the stray cat Brando strokes in The Godfather"
+  },
+  {
+   "id": "bdc1b09a-41b3-45e8-880c-28d96d49febd",
+   "why": "dup_set",
+   "note": "same coconut fact as 29df1f00"
+  },
+  {
+   "id": "4281e0f2-5d35-4a75-9f6a-0319b48c4e02",
+   "why": "dup_live",
+   "note": "LIVE question already says Wilson is a volleyball"
+  },
+  {
+   "id": "f8aa7b21-fa2c-452c-8bf9-95c37a9623e2",
+   "why": "dup_set",
+   "note": "same Kirk mask fact as 3c1ec717"
+  },
+  {
+   "id": "6bc61666-7f0c-41b9-81bc-2a754b2ca4ff",
+   "why": "tone",
+   "note": "ogres are like onions is a cliche everyone knows"
+  }
+ ],
+ "keep": [
+  "3fa32522-f42f-48c9-8d45-ed42f6d5de50",
+  "3c1ec717-4aae-4f08-8975-f9d30f4efdfb",
+  "29df1f00-e28b-4cee-99b1-389a1b319b04",
+  "344a5a0e-2540-4bdd-990c-2679ed74c444",
+  "778e244f-f595-4784-b2cc-74e06f0cb6fd",
+  "aa82eb34-d489-404c-bcce-572f1f05ae59",
+  "5e8c7e01-1e58-4f99-b04d-e55318c2c9d3",
+  "f0178ea2-9f22-4e2d-805f-9393bccedc1b",
+  "a221236f-3e8c-4b23-9889-c0af1d6535c7",
+  "ce8cb351-0181-4398-af46-0a6ae8433878",
+  "09fc6dff-da7f-4afb-87d2-58f521178f3e",
+  "5723dd80-8bca-4625-9923-41b676aabe0c",
+  "0691c844-660c-4926-8ddf-5c6e1df20ace",
+  "5ab61f96-6a25-4095-87fc-d115236c9149",
+  "663de05d-b2c3-4bb2-8acb-fe7bc2194600",
+  "26dd8e9d-4e3d-4372-aeb0-1c7ddcc4a23d",
+  "f8b624cc-dd6f-4771-9ae4-ee14d0ca803a",
+  "d4baf332-0fd9-4f7b-949f-23aa99542981",
+  "655d8250-6106-414b-bd3a-f3ccf17e3468"
+ ]
+}

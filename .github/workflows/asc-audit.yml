@@ -2,20 +2,28 @@ name: asc-audit
 
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: "asc_audit (products/prices), asc_readiness_audit (TestFlight + listing) or asc_sales (downloads, purchases, subscriptions)"
+        default: asc_audit
+        type: choice
+        options: [asc_audit, asc_readiness_audit, asc_sales]
 
 jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install pyjwt cryptography requests
       - name: Read-only App Store Connect audit
         env:
-          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          # Sales reports need the Sales/Admin role, which only the admin key has.
+          ASC_API_KEY_ID: ${{ inputs.script == 'asc_sales' && secrets.ASC_ADMIN_API_KEY_ID || secrets.ASC_API_KEY_ID }}
           ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
-          ASC_API_KEY_CONTENT: ${{ secrets.ASC_API_KEY_CONTENT }}
-        run: python scripts/asc_audit.py
+          ASC_API_KEY_CONTENT: ${{ inputs.script == 'asc_sales' && secrets.ASC_ADMIN_API_KEY_CONTENT || secrets.ASC_API_KEY_CONTENT }}
+          ASC_VENDOR_NUMBER: ${{ secrets.ASC_VENDOR_NUMBER }}
+        run: python scripts/${{ inputs.script }}.py

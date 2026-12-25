@@ -16,12 +16,14 @@ final class MockSilenceDetectionService: SilenceDetectionServiceProtocol {
     // voice-commands fix): every make*Stream() call mints a fresh stream, so
     // tests that re-arm consumers exercise the same lifecycle as production.
     private let silenceChannel = StreamChannel<SilenceEvent>()
+    private let speechActivityChannel = StreamChannel<SpeechActivityEvent>()
     private let bargeInChannel = StreamChannel<Void>()
     private let commandChannel = StreamChannel<CommandTranscript>()
     private let commandAvailabilityChannel = StreamChannel<VoiceCommandAvailability>()
     private let inputLevelChannel = StreamChannel<InputLevel>()
 
     func makeSilenceEventStream() -> AsyncStream<SilenceEvent> { silenceChannel.makeStream() }
+    func makeSpeechActivityStream() -> AsyncStream<SpeechActivityEvent> { speechActivityChannel.makeStream() }
     func makeBargeInStream() -> AsyncStream<Void> { bargeInChannel.makeStream() }
     func makeCommandTranscriptStream() -> AsyncStream<CommandTranscript> { commandChannel.makeStream() }
     func makeCommandAvailabilityStream() -> AsyncStream<VoiceCommandAvailability> { commandAvailabilityChannel.makeStream() }
@@ -38,9 +40,26 @@ final class MockSilenceDetectionService: SilenceDetectionServiceProtocol {
     /// set another verdict to drive the defer-to-cap path.
     var noSpeechWindowVerdict: NoSpeechWindowVerdict = .quiet
 
-    func beginAnswerDetection(minSpeechDuration: TimeInterval) {
+    /// #263.9: how each detection session started (floor carried, lead ignored).
+    private(set) var answerDetectionStarts: [(carriesNoiseFloor: Bool, ignoredLeadSecs: TimeInterval)] = []
+
+    func beginAnswerDetection(minSpeechDuration: TimeInterval, carriesNoiseFloor: Bool, ignoredLeadSecs: TimeInterval) {
         answerDetectionMinSpeechDurations.append(minSpeechDuration)
+        answerDetectionStarts.append((carriesNoiseFloor, ignoredLeadSecs))
         isAnswerDetectionActive = true
+    }
+
+    /// #263.9: the prompt hold, and every call in order.
+    private(set) var isHeldForPrompt = false
+    private(set) var promptHolds: [Bool] = []
+    /// Whether a start now would arm voice processing. `true` by default: with
+    /// no engine live, the answer engine starts after the prompt, as before
+    /// #263.9; a test sets `false` for a car (A2DP) route.
+    var nextStartArmsVoiceProcessing = true
+
+    func holdCaptureForPrompt(_ held: Bool) {
+        isHeldForPrompt = held
+        promptHolds.append(held)
     }
 
     func endAnswerDetection() -> AnswerDetectionReport {
@@ -71,6 +90,8 @@ final class MockSilenceDetectionService: SilenceDetectionServiceProtocol {
     /// default for tests that don't care), cleared by `stopListening()`.
     private(set) var voiceProcessingStatus: VoiceProcessingStatus?
     var voiceProcessingOnStart: VoiceProcessingStatus?
+    /// #208.5: as the real service — a start with this `false` never arms.
+    var voiceProcessingAllowed = true
 
     /// #184 track B: the answer tee. `isAnswerCaptureActive` is what the
     /// recording tests assert where they used to assert `audio.isRecording`.
@@ -85,6 +106,21 @@ final class MockSilenceDetectionService: SilenceDetectionServiceProtocol {
     /// Push PCM into the active answer capture as the real tap would.
     func simulateAnswerAudio(_ pcm16: Data) {
         answerAudioSink?(pcm16)
+    }
+
+    /// #263.8: the read-out tee, and how often anyone touched it.
+    private(set) var readoutAudioSink: (@Sendable (ReadoutAudioChunk) -> Void)?
+    private(set) var readoutSinkSetCount = 0
+    var isReadoutCaptureActive: Bool { readoutAudioSink != nil }
+
+    func setReadoutAudioSink(_ sink: (@Sendable (ReadoutAudioChunk) -> Void)?) {
+        readoutAudioSink = sink
+        if sink != nil { readoutSinkSetCount += 1 }
+    }
+
+    /// Push raw mic audio into the read-out tee as the real tap would.
+    func simulateReadoutAudio(_ chunk: ReadoutAudioChunk) {
+        readoutAudioSink?(chunk)
     }
     var startListeningCallCount = 0
     var stopListeningCallCount = 0
@@ -119,13 +155,25 @@ final class MockSilenceDetectionService: SilenceDetectionServiceProtocol {
             return
         }
         isListening = true
-        voiceProcessingStatus = voiceProcessingOnStart
+        voiceProcessingStatus = voiceProcessingAllowed
+            ? voiceProcessingOnStart
+            : voiceProcessingOnStart.map {
+                VoiceProcessingStatus(mode: .offQuietSession, armed: false, outputPort: $0.outputPort)
+            }
     }
 
     func stopListening() {
         isListening = false
+        isHeldForPrompt = false
         voiceProcessingStatus = nil
         stopListeningCallCount += 1
+    }
+
+    /// The screen the listener was last told it listens for.
+    private(set) var commandScreen: VoiceCommandScreen?
+
+    func setCommandScreen(_ screen: VoiceCommandScreen?) {
+        commandScreen = screen
     }
 
     /// #175: every requested engine, in order — lets a test prove the window
@@ -136,12 +184,48 @@ final class MockSilenceDetectionService: SilenceDetectionServiceProtocol {
         commandEngineRequests.append(selection)
     }
 
+    /// #237: how many times the player turned commands on, and what the
+    /// system answers. A grant lands on `availabilityAfterGrant` (`.ready`
+    /// by default; `.installingAssets` holds the model download).
+    private(set) var enableCommandsCallCount = 0
+    var enableCommandsGrants = true
+    var availabilityAfterGrant: VoiceCommandAvailability = .ready
+    /// Runs while the "system prompt" is up — lets a test look at the quiz then.
+    var onEnableCommands: (@MainActor () -> Void)?
+
+    func enableCommands() async -> Bool {
+        enableCommandsCallCount += 1
+        onEnableCommands?()
+        commandAvailability = enableCommandsGrants ? availabilityAfterGrant : .permissionDenied
+        return enableCommandsGrants
+    }
+
     func setTTSPlaybackActive(_ active: Bool) {
         ttsPlaybackActive = active
     }
 
     func simulateSilenceEvent(_ event: SilenceEvent) {
         silenceChannel.yield(event)
+        // The real service raises the bar's edges from the same detector.
+        switch event {
+        case .speechStarted:
+            speechActivityChannel.yield(.began(levelDb: -30, noiseFloorDb: -50))
+        case .silenceAfterSpeech:
+            speechActivityChannel.yield(.paused(speechSecs: 0.6, peakDb: -25))
+            speechActivityChannel.yield(.ended)
+        }
+    }
+
+    /// #208.7: drive the command bar's speech edges alone.
+    func simulateSpeechActivity(_ event: SpeechActivityEvent) {
+        speechActivityChannel.yield(event)
+    }
+
+    /// #208.7: every `suspendSpeechEdges` call, in order.
+    private(set) var speechEdgeSuspensions: [Bool] = []
+
+    func suspendSpeechEdges(_ suspended: Bool) {
+        speechEdgeSuspensions.append(suspended)
     }
 
     func simulateBargeIn() {

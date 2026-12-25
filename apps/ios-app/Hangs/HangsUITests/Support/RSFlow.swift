@@ -13,14 +13,21 @@ import XCTest
 @MainActor
 enum RSFlow {
     /// Launch with `--ui-test` (mock services, HTTP listener) plus `extra` flags.
-    /// Portrait is forced first: the template launch tests rotate the simulator
-    /// and the orientation persists across launches (see RegressionTests.setUp).
+    /// Portrait is forced first: a landscape orientation left on the simulator
+    /// persists across launches (see RegressionTests.setUp).
     /// `--ui-test` (mock services, HTTP listener) with the UI pinned to
     /// English (#180 track E): locators go by accessibilityIdentifier, but the
     /// few labels XCUITest cannot avoid — system alert buttons, the StoreKit
     /// sheet — and the verdict/hero content assertions read English text, so
     /// the simulator's own language must not leak in.
-    static let baseLaunchArguments = ["--ui-test", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    ///
+    /// `--ui-test-no-animations` (#264.2): animations off, so no tap lands on a
+    /// control that is still moving on a slow runner. Every launch path uses
+    /// these arguments. No scenario asserts on an animation itself (each
+    /// asserts end states), so none opts out.
+    static let baseLaunchArguments = [
+        "--ui-test", "--ui-test-no-animations", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+    ]
 
     static func launch(_ extra: [String] = []) -> XCUIApplication {
         XCUIDevice.shared.orientation = .portrait
@@ -53,26 +60,26 @@ enum RSFlow {
         return question
     }
 
-    /// Tap Record and wait for `.recording` — committed STT events are only
-    /// consumed in that state (handleCommittedTranscript guard).
+    /// Tap Record and wait for `.recording` — a spoken answer can only be
+    /// injected into an armed recording.
     static func startRecording(_ question: QuestionPage) {
-        question.recordButton.tap()
+        question.recordButton.waitAndTap()
         question.waitForState("recording", timeout: 5)
     }
 
-    /// Record, inject one committed transcript, wait for the sheet's transcript branch.
+    /// Record, say one answer, wait for the sheet's transcript branch.
     static func recordAndCommit(
         _ app: XCUIApplication, question: QuestionPage, transcript: String,
         client: UITestClient, scenario: String
     ) async throws -> ConfirmationPage {
         startRecording(question)
-        try await client.sendSTTEvent(path: "/stt/committed", text: transcript)
+        try await client.sendSpokenAnswer(transcript)
         let confirmation = ConfirmationPage(app: app)
         confirmation.waitForTranscript(timeout: 10, scenario: scenario)
         return confirmation
     }
 
-    /// Full happy path to the result screen: start, record, commit, confirm.
+    /// Full happy path to the result screen: start, record, answer, confirm.
     static func reachResult(
         _ app: XCUIApplication, client: UITestClient, scenario: String
     ) async throws -> ResultPage {
@@ -80,7 +87,7 @@ enum RSFlow {
         let confirmation = try await recordAndCommit(
             app, question: question, transcript: "Paris", client: client, scenario: scenario
         )
-        confirmation.confirmButton.tap()
+        confirmation.confirmButton.waitAndTap()
         let result = ResultPage(app: app)
         result.waitForResult(timeout: 15)
         return result

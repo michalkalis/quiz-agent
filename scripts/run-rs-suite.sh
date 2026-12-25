@@ -4,7 +4,7 @@
 #
 # Usage: scripts/run-rs-suite.sh [SIM_UDID]
 #   SIM_UDID  simulator to use; default = first booted iPhone, else the
-#             `iPhone 17 Pro` destination by name.
+#             `iPhone 18 Pro` destination by name.
 #
 # Exit status: 0 when every scenario passed, 1 otherwise (or on build failure).
 # No LLM in the loop — this is the suite the /regression skill explores with,
@@ -30,23 +30,18 @@ fi
 if [ -n "$SIM" ]; then
     DEST="platform=iOS Simulator,id=$SIM"
 else
-    DEST="platform=iOS Simulator,name=iPhone 17 Pro"
+    DEST="platform=iOS Simulator,name=iPhone 18 Pro"
 fi
 
 LOG=$(mktemp -t rs-suite.XXXXXX)
 START=$SECONDS
 echo "RS suite: destination '$DEST', log $LOG" >&2
 
-# Every RS-NN class plus the slug-named originals; new classes must be added here.
+# The whole HangsUITests target: a hand-kept class list went stale and skipped
+# the room, shared quiz, network, pack, profile, daily and app-config scenarios.
 (cd "$PROJECT_DIR" && xcodebuild test -scheme Hangs-Local -destination "$DEST" \
     -parallel-testing-enabled NO \
-    -only-testing:HangsUITests/RegressionTests \
-    -only-testing:HangsUITests/RSRecordingTests \
-    -only-testing:HangsUITests/RSEditTests \
-    -only-testing:HangsUITests/RSMCQTests \
-    -only-testing:HangsUITests/RSResultTests \
-    -only-testing:HangsUITests/RSPaywallTests \
-    -only-testing:HangsUITests/A11yIdentifierTests \
+    -only-testing:HangsUITests \
     > "$LOG" 2>&1)
 XC_EXIT=$?
 ELAPSED=$((SECONDS - START))

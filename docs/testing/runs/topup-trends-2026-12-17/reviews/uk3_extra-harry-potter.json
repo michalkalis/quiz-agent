@@ -1,0 +1,146 @@
+{
+ "keep": [
+  "a3d23cd0-914d-494c-8d84-b99236cfb0f8",
+  "1c6b859a-06e7-4362-97e5-c384a8fda270",
+  "c02e41cd-3efb-4ad5-bd3e-b0bc83551324",
+  "dca8b695-5085-4690-a341-8d0562ac5d25",
+  "2d5c7ad1-b30b-40df-bab5-bf39bd144e5f",
+  "7345ba0b-825f-4ced-9f9a-4d3b4ad3ab07",
+  "99871b76-d745-497a-b661-86d49236cfe6",
+  "59d03915-35f8-44d0-9873-817bcacb5d06",
+  "cedd39a3-17a7-46b7-a105-ac5a3502a3db",
+  "f0983bbe-088f-4a61-88a9-000ca2fa52db",
+  "b8339103-d1fa-4156-b145-ca7f78477aa6",
+  "4f343e6b-1616-494e-ba50-d267cebb33cb",
+  "501d9587-9f85-4dab-b0fd-82bb6335b332",
+  "369cad77-a23e-492c-b97d-9a63d4364b59",
+  "222f8964-e1fe-4dd4-bff6-ea9186e0f1c4",
+  "19a69c97-d388-47ea-89fe-3eac8d2e7a79",
+  "c06df6aa-c1d4-4491-abe0-621a484761fe",
+  "00a4fff4-903f-41bc-b39d-7cd12c883298",
+  "dd446f6e-0a4f-428e-a739-7e528ad20b36",
+  "eaf6c0ca-54aa-4791-b75e-36828a308b80",
+  "7d420f41-fa38-4ae7-a616-d0608855d0d1",
+  "90037a52-eb67-4ba5-a148-b5ee2f3fe27e",
+  "6bc3c920-b903-49df-82e1-cab1adf635a3",
+  "ab3b57e9-55c0-4019-b85c-f92bde80ff10",
+  "716c9d6f-5a86-4691-bbae-8e58211a11a4"
+ ],
+ "drop": [
+  {
+   "id": "c4df1850-a614-4ad5-bebd-b3494931854e",
+   "why": "dup_live",
+   "note": "Live: «амортенція пахне всім однаково? Неправда»",
+   "pass": 1
+  },
+  {
+   "id": "ea8fd919-9403-45e8-a97f-73028a9d0144",
+   "why": "dup_live",
+   "note": "Same amortentia fact as the live true/false question and c4df1850",
+   "pass": 1
+  },
+  {
+   "id": "d65ed994-7121-4d0c-8b79-6939b55b7b1d",
+   "why": "dup_live",
+   "note": "Live: «рідке щастя» nickname of Felix Felicis, same answer: luck",
+   "pass": 1
+  },
+  {
+   "id": "cd441e81-0e3d-411a-9be1-8528e88fe782",
+   "why": "dup_live",
+   "note": "Live: «Хто подарував Гаррі мапу мародерів?»",
+   "pass": 1
+  },
+  {
+   "id": "6c00c7d5-1bd6-4e1a-9f3b-d433daf281a1",
+   "why": "dup_live",
+   "note": "Live: same Hogwarts motto question",
+   "pass": 1
+  },
+  {
+   "id": "e8a0bdae-93d1-4c1e-8c92-135a582329f1",
+   "why": "dup_live",
+   "note": "Live: «За яку збірну грав ловець Віктор Крум?»",
+   "pass": 1
+  },
+  {
+   "id": "0b13872d-ec4b-461e-9075-a879fd919bc4",
+   "why": "dup_live",
+   "note": "Live: quadball since 2022",
+   "pass": 1
+  },
+  {
+   "id": "b6220ff4-6ece-402d-a587-b1f6d559d365",
+   "why": "dup_live",
+   "note": "Live: true/false, a match can last several months",
+   "pass": 1
+  },
+  {
+   "id": "9b99b0fe-037a-456c-bdf4-b06dcd780a31",
+   "why": "dup_live",
+   "note": "Live: Leavesden used to build aircraft",
+   "pass": 1
+  },
+  {
+   "id": "1b4d5c6b-b009-4639-80d5-693d299b599f",
+   "why": "dup_live",
+   "note": "Live: the K comes from the grandmother's name",
+   "pass": 1
+  },
+  {
+   "id": "00795cd2-15ed-45fe-a69f-a1adfd9d2220",
+   "why": "dup_live",
+   "note": "Live: Rowling taught English in Portugal",
+   "pass": 1
+  },
+  {
+   "id": "214bc8aa-7e36-4247-aa63-8ad6264b9c97",
+   "why": "dup_live",
+   "note": "Live: shared birthday on 31 July",
+   "pass": 1
+  },
+  {
+   "id": "0ec57944-3a74-41c0-b869-a0b56cd84431",
+   "why": "dup_live",
+   "note": "Live: Morozov known as a musician",
+   "pass": 1
+  },
+  {
+   "id": "03ca736b-eac0-40c6-bf8e-91bef6ed945f",
+   "why": "dup_live",
+   "note": "Live: the pub to Diagon Alley is «Дірявий казан»",
+   "pass": 1
+  },
+  {
+   "id": "89b63072-d2e9-476b-9320-75bbca6a2829",
+   "why": "verify_drop",
+   "note": "Я не підтвердив, що в перекладі Морозова боґарт називається «ховчик». Пошук такого варіанта не дав, а PDF-джерело не читається. Без перевірки назви лишати питання не можна.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "dca8b695-5085-4690-a341-8d0562ac5d25",
+   "field": "correct_answer",
+   "new": "Ґілдерой Локарт",
+   "why": "Fact is right: Lockhart was a Ravenclaw (Rowling), and Cedric, Tonks and Ernie were Hufflepuffs. The official Ukrainian spelling is most likely «Ґілдерой Локарт», without the soft sign. I could not confirm this on a Ukrainian page, so please check it."
+  },
+  {
+   "id": "dca8b695-5085-4690-a341-8d0562ac5d25",
+   "field": "possible_answers",
+   "new": {
+    "a": "Седрик Діґорі",
+    "b": "Німфадора Тонкс",
+    "c": "Ерні Макміллан",
+    "d": "Ґілдерой Локарт"
+   },
+   "why": "Fact is right: Lockhart was a Ravenclaw (Rowling), and Cedric, Tonks and Ernie were Hufflepuffs. The official Ukrainian spelling is most likely «Ґілдерой Локарт», without the soft sign. I could not confirm this on a Ukrainian page, so please check it."
+  },
+  {
+   "id": "501d9587-9f85-4dab-b0fd-82bb6335b332",
+   "field": "explanation",
+   "new": "Лондонські автобуси двоповерхові, а чарівний має три поверхи. Для фільму його зібрали з двох справжніх лондонських двоповерхових автобусів.",
+   "why": "Три поверхи вірно. Для фільму автобус зібрали з двох автобусів AEC Regent III RT, а не з Routemaster, тож пояснення слід виправити. Це не перевірено на сторінці, а взято з пам'яті."
+  }
+ ]
+}

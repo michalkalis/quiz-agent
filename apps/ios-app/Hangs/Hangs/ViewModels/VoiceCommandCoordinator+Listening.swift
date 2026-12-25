@@ -16,6 +16,13 @@
 
 import Foundation
 
+/// #189: the confirmation/no-answer sheet's own listening-indicator state — see
+/// `VoiceCommandCoordinator.sheetListenerState`.
+enum SheetListenerState: Equatable {
+    case readingBack
+    case listening
+}
+
 extension VoiceCommandCoordinator {
     // MARK: - Window
 
@@ -42,12 +49,16 @@ extension VoiceCommandCoordinator {
         // Down during ANY TTS (the recognizer must never transcribe the app's
         // own playback — #119 widened this from question-only to feedback too)
         // and during any recording (the answer window is the Slovak ElevenLabs
-        // stream — time-disjoint from command listening).
-        if isPlayingTTS() || isRecordingActive { return false }
+        // stream — time-disjoint from command listening). #208.7: the one
+        // exception is the question read an echo-cancelling listener was kept
+        // up through (+Reading) — and only that engine: with it gone, nothing
+        // may start one under the playing clip.
+        if isRecordingActive { return false }
+        if isPlayingTTS(), !listensThroughQuestionRead { return false }
 
         // #171 Track D / #173: a paused quiz is frozen — every countdown is
         // cancelled and the mic must come down with them, or "paused" would
-        // still be listening for "potvrď". Gating HERE (not in
+        // still be listening for "znova". Gating HERE (not in
         // `currentCommandScreen`) is what makes a foreground return honour the
         // pause: `.active` re-runs `refreshCommandWindow()`, which finds capture
         // disallowed and tears the listener down again instead of re-arming.
@@ -64,7 +75,11 @@ extension VoiceCommandCoordinator {
     private var isCaptureSafeQuizState: Bool {
         switch quizState() {
         case .idle, .askingQuestion, .processing, .showingResult: true
-        default: false // startingQuiz / skipping / finished / error / recording
+        // #188 G1/G3: only once the screen's spoken line has played (and, at
+        // the set end, the released session is back up as the quiet one), so
+        // a tail resuming after the quiz ended still finds capture closed.
+        case .error, .finished: quizEndCommandsArmed()
+        default: false // startingQuiz / skipping / recording
         }
     }
 
@@ -76,11 +91,14 @@ extension VoiceCommandCoordinator {
         guard mayCaptureAudio else { return nil }
 
         switch quizState() {
-        case .idle: return .home
+        // #257.5: Home, between quizzes, only while the façade says it is armed.
+        case .idle: return isHomeStartArmed() ? .home : nil
         case .askingQuestion: return .question
-        case .processing: return .confirmation
-        case .showingResult: return .result
-        default: return nil // startingQuiz / skipping / finished / error / recording
+        case .processing: return isNoAnswerSheet() ? .noAnswer : .confirmation
+        case .showingResult: return resultNextCommandArmed() ? .result : nil
+        case .error: return .error
+        case .finished: return .setEnd
+        default: return nil // startingQuiz / skipping / recording
         }
     }
 
@@ -99,17 +117,51 @@ extension VoiceCommandCoordinator {
         return VoiceCommandLexicon.hint(on: screen, language: commandLanguage)
     }
 
+    /// #189 (founder feedback 2026-09-29): which state the confirmation/
+    /// no-answer sheet's OWN listening indicator is in, or `nil` when nothing
+    /// is coming at all (voice commands off, recognizer unavailable, paused,
+    /// backgrounded, or this isn't the sheet's quiz state). Unlike
+    /// `commandListenerHint` — which only ever reports LIVE, so the sheet had
+    /// no indicator during the read-back + engine-restart gap right after it
+    /// opened (~4 s: TTS, playback, engine settle) — this covers the sheet's
+    /// whole lifetime: `.readingBack` before the listener reports LIVE,
+    /// `.listening` once it has.
+    var sheetListenerState: SheetListenerState? {
+        guard settings().voiceCommandsEnabled, isAppForeground(), !isQuizPaused(),
+              commandAvailability == .ready, quizState() == .processing else { return nil }
+        return commandCapturePhase == .listening ? .listening : .readingBack
+    }
+
     /// Arm or tear down the command/VAD listener to match the current window.
     /// Idempotent (the underlying choke points are).
     func syncCommandListenerWindow() async {
+        // #189 H1: since #184 the shared engine IS the answer recorder, so a
+        // window sync during a recording must leave it alone — a return from
+        // Control Center, minimizing or the Settings toggle used to tear it
+        // down and the answer went deaf. The recording's own stop /
+        // interruption / background paths release the engine. A pause is the
+        // exception: it ends the recording (stop → submit), and the mic comes
+        // down with it (#173).
+        if isRecordingActive, !isQuizPaused() { return }
+        restartListenerIfCommandsBecameReady() // #237
         if let screen = currentCommandScreen {
-            // #136 (founder decision B): Home listening runs under the QUIET
+            // #136 (founder decision B): set-end listening runs under the QUIET
             // mixable session — external audio keeps playing while the app
-            // waits for "start". In-quiz windows keep whatever session
+            // waits for "next". In-quiz windows keep whatever session
             // startNewQuiz configured (ducking included).
-            if screen == .home {
-                configureQuietListeningSession()
+            if screen == .setEnd || screen == .home {
+                await configureQuietListeningSession()
+                // CARQUIZ-X: the switch suspends; if the window moved on
+                // meanwhile, arm the window that is current now.
+                guard currentCommandScreen == screen else { return await syncCommandListenerWindow() }
+                // #208.5: a quiz engine still up here would keep `.voiceChat`
+                // (call volume) there; the restart below comes up without it.
+                if silenceDetectionService.voiceProcessingStatus?.armed == true {
+                    stopSilenceDetectionListening()
+                }
             }
+            // The recognizer is biased toward this screen's commands only.
+            silenceDetectionService.setCommandScreen(screen)
             await startSilenceDetectionListening()
         } else {
             stopSilenceDetectionListening()
@@ -123,6 +175,31 @@ extension VoiceCommandCoordinator {
         Task { [weak self] in await self?.syncCommandListenerWindow() }
     }
 
+    /// #185 5.2 (founder 2026-09-24): bring the window up and report whether
+    /// the command listener is actually LIVE — engine running, consumer
+    /// listening. The confirmation countdown starts only then: in the car the
+    /// mic took up to 3 s to settle after the read-back ("command mic settled
+    /// late"), and the 5 s countdown was spent on a deaf mic. `false` (voice
+    /// commands off, recognizer unavailable, a failed start) means no listener
+    /// is coming, and the countdown must not wait for one.
+    func armCommandWindowReportingLive() async -> Bool {
+        await syncCommandListenerWindow()
+        // A start already in flight (another window sync, a route-change
+        // restart) owns the engine: ours returned at once, so wait for that
+        // one to settle — bounded, on the injected clock.
+        var waitedMs = 0
+        while silenceDetectionService.isStartingListening, waitedMs < Self.listenerSettleBudgetMs {
+            try? await clock.sleep(for: .milliseconds(100))
+            waitedMs += 100
+        }
+        return currentCommandScreen != nil
+            && commandCapturePhase == .listening
+            && silenceDetectionService.isListening
+    }
+
+    /// The real start settles the mic for up to 12 × 250 ms; a little over.
+    static let listenerSettleBudgetMs = 4000
+
     // MARK: - Consumer
 
     /// Start consuming English transcripts (volatile hypotheses AND finals) and
@@ -132,6 +209,10 @@ extension VoiceCommandCoordinator {
     /// the capture phase to `.armed → .listening`.
     func startCommandConsumer() {
         let service = silenceDetectionService
+        if let screen = currentCommandScreen {
+            service.setCommandScreen(screen)
+            openCommandWindowReport(on: screen)
+        }
         applyCaptureEvent(.arm)
         applyCaptureEvent(.listen)
 
@@ -157,14 +238,58 @@ extension VoiceCommandCoordinator {
             )
         }
         taskBag.add(task, key: .commandListener)
+        startCommandSpeechConsumer()
+        startCommandLevelFeed()
+    }
+
+    /// #263.5 (founder 2026-12-14, car test: "while I speak a command nothing
+    /// reacts"): the orb of every listening voice button follows the listener's
+    /// own mic level, smoothed like the recording button's. While the app
+    /// speaks, or an answer is recorded (that surface has its own meter), the
+    /// level is the app's own voice or not this listener's: held at rest.
+    private func startCommandLevelFeed() {
+        let levels = silenceDetectionService.makeInputLevelStream()
+        let meter = inputLevel
+        let task = Task { [weak self] in
+            for await level in levels {
+                guard let self, !Task.isCancelled else { break }
+                meter.ingest(self.isPlayingTTS() || self.isRecordingActive ? 0 : Double(level.normalized))
+            }
+        }
+        taskBag.add(task, key: .commandInputLevel)
+    }
+
+    /// #122 follow-up (TF 2026-10-07, founder: no feedback that the app heard a
+    /// command), #208.7: feed the VAD's speech edges into the "hearing" and
+    /// "processing" cues —
+    /// from their OWN channel, never the silence channel the answer recording's
+    /// auto-stop consumes (a channel serves one consumer).
+    private func startCommandSpeechConsumer() {
+        let events = silenceDetectionService.makeSpeechActivityStream()
+        let task = Task { [weak self] in
+            for await event in events {
+                guard let self, !Task.isCancelled else { break }
+                self.noteSpeechActivity(event)
+            }
+        }
+        taskBag.add(task, key: .commandSpeechEvents)
     }
 
     /// Stop the consumer loop and reset the capture phase to idle.
     func stopCommandConsumer() {
         taskBag.cancel(.commandListener)
+        taskBag.cancel(.commandSpeechEvents)
+        taskBag.cancel(.commandInputLevel)
+        inputLevel.reset()
+        flushUtteranceLog(screen: currentCommandScreen, outcome: "listenerStopped") // #208.7
+        closeCommandWindowReport()
+        // #208.7: a listener kept up through a read is gone — nothing may
+        // start a new one under the clip (`mayCaptureAudio`).
+        endQuestionRead()
         applyCaptureEvent(.reset)
         // A torn-down listener will never deliver the final that would have
         // ended the utterance, so the latch must not survive it (#119).
         endUtterance()
+        clearUnfiredCommandHeard()
     }
 }

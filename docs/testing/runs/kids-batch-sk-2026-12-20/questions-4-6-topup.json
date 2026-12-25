@@ -1,0 +1,293 @@
+[
+ {
+  "id": "2005f664-69b6-5d16-b252-74841b48732f",
+  "question": "Ktoré nohy mal brachiosaurus dlhšie, predné či zadné?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Brachiosaurus mal predné nohy dlhšie ako zadné, a tak sa mu chrbát zvažoval k chvostu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Brachiosaurus",
+  "source_excerpt": "Atypically, Brachiosaurus had longer forelimbs than hindlimbs, which resulted in a steeply inclined trunk and a proportionally shorter tail.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-t01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-t01",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Predné",
+   "b": "Zadné"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "76dde3a9-8dd4-5b24-854d-e67b53ae23f1",
+  "question": "Vedci zistili, akú farbu mali vajcia jedného dinosaura. Akú?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Vedci našli v škrupinách vajec jedného dinosaura farbivo, podľa ktorého boli vajcia modrozelené.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Heyuannia",
+  "source_excerpt": "Preservation of the pigments biliverdin and protoporphyrin in eggshells belonging to Heyuannia (parataxonomically classified as Macroolithus) indicate that they were blue-green in color.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-t02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-t02",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Ružovú",
+   "b": "Modrozelenú",
+   "c": "Fialovú"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "a224c9dc-60cf-5884-a305-8e385468d2f1",
+  "question": "Čo mal stegosaurus na konci chvosta?",
+  "topic": "Dinosaury",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Stegosaurus mal pri konci chvosta dva páry dlhých ostňov.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Stegosaurus",
+  "source_excerpt": "The quadrupedal Stegosaurus is one of the most easily identifiable dinosaur genera, due to the distinctive double row of kite-shaped plates rising vertically along the rounded back and the two pairs of long spikes extending horizontally near the end of the tail.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "dino-t03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "dino-t03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Ostne",
+  "alternative_answers": [
+   "ostne na chvoste",
+   "bodce",
+   "hroty",
+   "štyri ostne",
+   "pichliače"
+  ]
+ },
+ {
+  "id": "b0d4345b-75a6-5d5b-a4cc-f33b4093b08d",
+  "question": "Čo vidno na fotkách z vesmíru: tučniaky či ich kakanie?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Tučniaky sú na fotkách zo satelitu primalé, ale veľké škvrny z ich kakania na ľade vidno.",
+  "source": "generated",
+  "source_url": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2/Discovering_new_penguin_colonies_from_space",
+  "source_excerpt": "Although penguins are too small to show up in satellite images, giant stains on the ice from penguin droppings – known as guano – are easy to identify at the 10 m pixel resolution that the Copernicus Sentinel-2 mission offers.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-t01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-t01",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Tučniaky",
+   "b": "Ich kakanie"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "8caf1107-fba1-516b-862a-13fc90f5e1f4",
+  "question": "Čoho je najviac v tvojom kakaní?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "V čerstvom kakaní sú asi tri štvrtiny vody.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Human_feces",
+  "source_excerpt": "Fresh feces contains around 75% water and the remaining solid fraction is 84–93% organic solids along with some insoluble phosphate salts.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-t02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-t02",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Piesku",
+   "b": "Vody",
+   "c": "Kamienkov"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "e7f37411-990b-54c5-b83f-d66643326a1a",
+  "question": "Čo zje mláďa koaly od mamy, aby si zvyklo na listy?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Mláďa zje od mamy riedke kakanie, ktoré ho pripraví na eukalyptové listy.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Koala",
+  "source_excerpt": "Around this time, the mother prepares it for a eucalyptus diet by producing a faecal pap that the joey eats from her cloaca.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-t03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-t03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Kakanie",
+  "alternative_answers": [
+   "trus",
+   "bobky",
+   "hovienko",
+   "kaku",
+   "mamino kakanie"
+  ]
+ },
+ {
+  "id": "71ed9954-d015-5634-8c21-d4f9bb5fd338",
+  "question": "Keď si žaba zvlečie starú kožu, čo s ňou urobí?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Žaba si starú kožu posunie k hlave a rýchlo ju zje.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Frog",
+  "source_excerpt": "The sloughed skin is then worked towards the head where it is quickly eaten.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-t04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-t04",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zje ju",
+  "alternative_answers": [
+   "zje",
+   "zožerie ju",
+   "zožerie",
+   "zje si ju"
+  ]
+ },
+ {
+  "id": "3a24bf56-3ab8-52c5-82fa-12c32e72ee42",
+  "question": "Čo sú modré žilky v niektorých syroch?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Do týchto syrov sa pridáva jedlá pleseň, ktorá v nich vytvorí modrozelené žilky.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Blue_cheese",
+  "source_excerpt": "Blue cheese is any cheese made with the addition of cultures of edible molds, which create blue-green spots or veins through the cheese.",
+  "tags": [
+   "family",
+   "kids-batch-sk-2026-12-20",
+   "gross-t05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-sk-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-t05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Pleseň",
+  "alternative_answers": [
+   "plesne",
+   "plesnivina",
+   "jedlá pleseň"
+  ]
+ }
+]

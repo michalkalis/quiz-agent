@@ -3,8 +3,8 @@
 //  Hangs
 //
 //  The timer slice extracted from QuizViewModel (#113 T4): thinking-time,
-//  answer-timer, auto-stop-recording, auto-advance and auto-confirm
-//  start/cancel, plus the countdown state the views read.
+//  auto-stop-recording, auto-advance and auto-confirm start/cancel, plus the
+//  countdown state the views read.
 //
 
 import Combine
@@ -18,7 +18,7 @@ import os
 /// them down). The façade (QuizViewModel) owns this child, re-publishes its
 /// `objectWillChange`, and re-exposes the slice via permanent forwarding
 /// accessors (decision 2) — views never bind it directly. Cross-cluster
-/// state (`quizState`, `settings`, `isAutoRecording`, `isRerecording`,
+/// state (`quizState`, `settings`, `isAutoRecording`,
 /// `showAnswerConfirmation`, `autoConfirmCountdown` — confirmation-semantic,
 /// folds into `ConfirmationState` in T7) stays façade-resident and is
 /// reached ONLY through the injected closures below (decision 4 — a child
@@ -29,8 +29,9 @@ final class QuizTimersController: ObservableObject {
 
     // Auto-advance countdown for ResultView binding (single source of truth)
     @Published var autoAdvanceCountdown: Int = 0
-    // Answer timer countdown (visible on QuestionView)
-    @Published var answerTimerCountdown: Int = 0
+    /// #240.9: the length of the running countdown, which is no longer always
+    /// the Settings pause (a spoken verdict gets a short one), for its fill.
+    @Published var autoAdvanceTotal: Int = 0
     // Thinking time countdown (visible on QuestionView before auto-recording)
     @Published var thinkingTimeCountdown: Int = 0
     /// #131 Track B: seconds left of the auto-stop recording window. The founder
@@ -49,6 +50,26 @@ final class QuizTimersController: ObservableObject {
     /// off the sheet — confirming IS a resume.
     @Published var isPaused: Bool = false
 
+    /// #200 (founder, TF 2026-10-12): what the think window still had when the
+    /// quiz was paused. Play continues from it instead of a fresh full window.
+    private var heldThinkingSeconds = 0
+    /// #243.3: "Answer." is playing; the window has already run out.
+    private var isAnnouncingAnswer = false
+
+    /// Founder F3 + C2 (TF build 90): the player is typing an answer, so the
+    /// think window stands still and never opens the mic. Ends with the
+    /// question (`endTypingHold`).
+    @Published private(set) var isHeldForTyping = false
+
+    /// #253.1 (founder 2026-11-29): the quick game's typed answer runs against
+    /// the clock. Typing holds nothing; the window's end is the deadline
+    /// instead of the mic. Ends with the question (`endTypingHold`).
+    private(set) var isTypingAgainstDeadline = false
+
+    /// #253.1: the length of a quick-game deadline window (5 s or 15 s in a
+    /// silent quiz), the countdown's fill; nil = the think window's own length.
+    private(set) var deadlineWindowTotal: Int?
+
     /// The façade's shared task owner (decision 4 register/cancel handle).
     let taskBag: TaskBag
 
@@ -62,8 +83,10 @@ final class QuizTimersController: ObservableObject {
     // MARK: - Injected façade closures (decision 4 — scoped reads/writes, never a vm ref)
 
     let settings: @MainActor () -> QuizSettings
+    /// The think window's seconds: the preset, scaled for kids in a quick
+    /// game (#253). Defaults to the preset.
+    let thinkingTime: @MainActor () -> Int
     let quizState: @MainActor () -> QuizState
-    let isRerecording: @MainActor () -> Bool
     let setIsAutoRecording: @MainActor (Bool) -> Void
     let showAnswerConfirmation: @MainActor () -> Bool
     let setAutoConfirmCountdown: @MainActor (Int) -> Void
@@ -73,28 +96,47 @@ final class QuizTimersController: ObservableObject {
     /// Auto-confirm fire, carrying the attempt the countdown was armed for.
     let confirmAnswer: @MainActor (AttemptID) async -> Void
     let proceedToNextQuestion: @MainActor () async -> Void
+    /// #243.3: says the phase that starts ("Think." / "Answer."), returning
+    /// when the line has played or at once when nothing is said.
+    let announcePhase: @MainActor (PhaseCue) async -> Void
+    /// #263.9: the "Answer." line held the mic engine for a recording that
+    /// is not starting after all.
+    let releasePromptMic: @MainActor () -> Void
+    /// #253.1: a quick game's window ran out with no answer; the façade sends
+    /// the typed draft or times the question out. Called from the window's
+    /// own task, so the façade hands the work to a task of its own.
+    let deadlinePassed: @MainActor () -> Void
+
+    /// #243.3: the two moments of the think window the quiz speaks.
+    enum PhaseCue: Equatable {
+        case thinkStart(seconds: Int)
+        case answerStart
+    }
 
     init(
         taskBag: TaskBag,
         clock: AnyClock<Duration>,
         attemptLedger: AttemptLedger,
         settings: @escaping @MainActor () -> QuizSettings,
+        thinkingTime: (@MainActor () -> Int)? = nil,
         quizState: @escaping @MainActor () -> QuizState,
-        isRerecording: @escaping @MainActor () -> Bool,
         setIsAutoRecording: @escaping @MainActor (Bool) -> Void,
         showAnswerConfirmation: @escaping @MainActor () -> Bool,
         setAutoConfirmCountdown: @escaping @MainActor (Int) -> Void,
         startRecording: @escaping @MainActor () async -> Void,
         stopRecordingAndSubmit: @escaping @MainActor (RecordingStopReason) async -> Void,
         confirmAnswer: @escaping @MainActor (AttemptID) async -> Void,
-        proceedToNextQuestion: @escaping @MainActor () async -> Void
+        proceedToNextQuestion: @escaping @MainActor () async -> Void,
+        announcePhase: @escaping @MainActor (PhaseCue) async -> Void = { _ in },
+        releasePromptMic: @escaping @MainActor () -> Void = {},
+        deadlinePassed: @escaping @MainActor () -> Void = {}
     ) {
         self.taskBag = taskBag
         self.clock = clock
         self.attemptLedger = attemptLedger
         self.settings = settings
+        self.thinkingTime = thinkingTime ?? { settings().thinkingTime }
         self.quizState = quizState
-        self.isRerecording = isRerecording
         self.setIsAutoRecording = setIsAutoRecording
         self.showAnswerConfirmation = showAnswerConfirmation
         self.setAutoConfirmCountdown = setAutoConfirmCountdown
@@ -102,6 +144,9 @@ final class QuizTimersController: ObservableObject {
         self.stopRecordingAndSubmit = stopRecordingAndSubmit
         self.confirmAnswer = confirmAnswer
         self.proceedToNextQuestion = proceedToNextQuestion
+        self.announcePhase = announcePhase
+        self.releasePromptMic = releasePromptMic
+        self.deadlinePassed = deadlinePassed
     }
 
     /// T7 unified reset model: clears this child's own scoped state; task
@@ -109,8 +154,11 @@ final class QuizTimersController: ObservableObject {
     /// the façade's `resetState`/`transition` invokes this once T7 (S6b) lands.
     func reset() {
         autoAdvanceCountdown = 0
-        answerTimerCountdown = 0
         thinkingTimeCountdown = 0
+        heldThinkingSeconds = 0
+        isHeldForTyping = false
+        isTypingAgainstDeadline = false
+        deadlineWindowTotal = nil
         recordingCountdown = 0
         recordingCountdownTotal = 0
         isPaused = false
@@ -120,7 +168,14 @@ final class QuizTimersController: ObservableObject {
 
     /// Countdown before auto-recording starts, giving user time to think.
     /// Creates a fire-and-forget Task stored in `taskBag` under `.thinkingTime` for cancellation.
-    func startThinkingTimeCountdown() {
+    /// `heldSeconds` (#200) continues a window a pause held; 0 = the full window.
+    /// `readingPause` (#208): nothing read the question aloud, so the window
+    /// stands still at full for this long before it drains. Same task and key
+    /// as the countdown, so every cancel and pause hold covers it too.
+    /// `quickDeadline` (#253.1): a silent quick game's window of that many
+    /// seconds from the question's first frame. No line, no reading pause,
+    /// and its end is the deadline (`deadlinePassed`), never the mic.
+    func startThinkingTimeCountdown(resumingAt heldSeconds: Int = 0, readingPause: Duration = .zero, quickDeadline: Int? = nil) {
         // #173: paused means paused. The re-arm guard `startAutoConfirmIfEnabled`
         // has always had, applied to the window the QUESTION screen runs on —
         // without it a question-TTS tail resolved by the pause's own
@@ -130,28 +185,70 @@ final class QuizTimersController: ObservableObject {
             thinkingTimeCountdown = 0
             return
         }
+        // F3: a window armed while the player types (the read's tail, play
+        // after a pause) stands still at what it would have started from.
+        if isHeldForTyping {
+            // #243.8: a window without a limit holds nothing (never -1).
+            heldThinkingSeconds = max(heldSeconds > 0 ? heldSeconds : thinkingTime(), 0)
+            thinkingTimeCountdown = 0
+            return
+        }
 
-        let thinkingSeconds = settings().thinkingTime
+        let thinkingSeconds = heldSeconds > 0 ? heldSeconds : quickDeadline ?? thinkingTime()
 
         cancelThinkingTime()
+        deadlineWindowTotal = quickDeadline
         let owner = attemptLedger.current
+        // #208: full and still from the first frame of the reading pause.
+        if readingPause > .zero { thinkingTimeCountdown = max(thinkingSeconds, 0) }
 
         let task = Task { [weak self] in
             guard let self else { return }
 
+            if readingPause > .zero {
+                self.attemptLedger.record(.timer, "readingPause.start")
+                try? await self.clock.sleep(for: readingPause)
+                if Task.isCancelled { return }
+                guard self.quizState() == .askingQuestion,
+                      self.attemptLedger.ownsQuestion(owner, "readingPause.end")
+                else {
+                    if self.quizState() != .recording { self.thinkingTimeCountdown = 0 }
+                    return
+                }
+            }
+
+            // #243.8 (founder 2026-11-24): "No limit"
+            // (`QuizSettings.unlimitedThinkingTime`) says the short "Think."
+            // and shows no countdown; the mic opens only on "answer" or a
+            // tap, which the question's command window and button handle.
+            guard thinkingSeconds >= 0 else {
+                await self.announcePhase(.thinkStart(seconds: thinkingSeconds))
+                return
+            }
+
             guard thinkingSeconds > 0 else {
-                // No thinking time — start recording immediately (500ms delay like before)
+                // No thinking time — start recording immediately (500ms delay
+                // like before). No preset is 0 since #243.8; a stray 0 still
+                // ends in the answer window rather than a stuck question.
                 try? await self.clock.sleep(for: .milliseconds(Config.autoRecordDelayMs))
                 if Task.isCancelled { return }
                 guard self.quizState() == .askingQuestion,
                       self.attemptLedger.ownsQuestion(owner, "thinkingTime.fire") else { return }
-                self.attemptLedger.record(.timer, "thinkingTime.fire")
-                self.setIsAutoRecording(true)
-                await self.startRecording()
+                await self.windowEnded(owner: owner, isDeadline: quickDeadline != nil)
                 return
             }
 
             self.thinkingTimeCountdown = thinkingSeconds
+            // #243.3: a fresh window says so first and drains after the line,
+            // so the player keeps every second it names. A window a pause or
+            // typing held resumes without a word. A deadline says nothing.
+            if heldSeconds == 0, quickDeadline == nil {
+                await self.announcePhase(.thinkStart(seconds: thinkingSeconds))
+                guard !Task.isCancelled,
+                      self.quizState() == .askingQuestion,
+                      self.attemptLedger.ownsQuestion(owner, "thinkingTime.announced")
+                else { return }
+            }
             for i in stride(from: thinkingSeconds, through: 1, by: -1) {
                 if Task.isCancelled {
                     self.thinkingTimeCountdown = 0
@@ -179,11 +276,47 @@ final class QuizTimersController: ObservableObject {
 
             guard self.quizState() == .askingQuestion,
                   self.attemptLedger.ownsQuestion(owner, "thinkingTime.fire") else { return }
-            self.attemptLedger.record(.timer, "thinkingTime.fire")
-            self.setIsAutoRecording(true)
-            await self.startRecording()
+            await self.windowEnded(owner: owner, isDeadline: quickDeadline != nil)
         }
         taskBag.add(task, key: .thinkingTime)
+    }
+
+    /// #253.1: the window ran out. A quick game's deadline, or a typed answer
+    /// in one, ends the question; otherwise "Answer." and the mic.
+    private func windowEnded(owner: AttemptID, isDeadline: Bool) async {
+        guard isDeadline || isTypingAgainstDeadline else {
+            await announceAnswer(owner: owner)
+            return
+        }
+        attemptLedger.record(.timer, "quickDeadline.fire")
+        deadlinePassed()
+    }
+
+    /// #243.3: "Answer." right before the mic opens on its own, then the mic
+    /// (with its tone). A pause, a tap or a command that took over while the
+    /// line played wins: the mic then stays theirs.
+    private func announceAnswer(owner: AttemptID) async {
+        isAnnouncingAnswer = true
+        await announcePhase(.answerStart)
+        isAnnouncingAnswer = false
+        guard !Task.isCancelled,
+              quizState() == .askingQuestion,
+              attemptLedger.ownsQuestion(owner, "thinkingTime.fire")
+        else {
+            releasePromptMic() // #263.9: the engine held under the line
+            return
+        }
+        attemptLedger.record(.timer, "thinkingTime.fire")
+        setIsAutoRecording(true)
+        await startRecording()
+    }
+
+    /// #208: how long a silent question gets to be read off the screen before
+    /// the think window drains (`Config.silentReadingWordsPerSecond`, clamped).
+    nonisolated static func silentReadingPause(for questionText: String) -> Duration {
+        let words = questionText.split(whereSeparator: \.isWhitespace).count
+        let seconds = Double(words) / Config.silentReadingWordsPerSecond
+        return .seconds(min(max(seconds, Config.silentReadingPauseMin), Config.silentReadingPauseMax))
     }
 
     /// Cancel the thinking time countdown
@@ -192,54 +325,58 @@ final class QuizTimersController: ObservableObject {
         thinkingTimeCountdown = 0
     }
 
-    // MARK: - Answer Timer
-
-    /// Start countdown timer that auto-starts recording when it expires.
-    /// Skipped while `isRerecording` is true — re-record starts its own
-    /// recording immediately (#108A) instead of going through this countdown.
-    func startAnswerTimer() {
-        // #173: same pause guard as `startThinkingTimeCountdown` — these two are
-        // the one answer window, only ever one of them armed at a time.
-        guard !isPaused else {
-            answerTimerCountdown = 0
-            return
-        }
-
-        let limit = settings().answerTimeLimit
-        guard limit > 0, !isRerecording() else { return }
-
-        cancelAnswerTimer()
-        answerTimerCountdown = limit
-        let owner = attemptLedger.current
-
-        let task = Task { [weak self] in
-            guard let self else { return }
-
-            for remaining in (0 ... limit).reversed() {
-                if Task.isCancelled { return }
-                // Direct assignment is safe: Task inherits @MainActor isolation from QuizTimersController
-                self.answerTimerCountdown = remaining
-
-                if remaining > 0 {
-                    try? await self.clock.sleep(for: .seconds(1))
-                }
+    /// #200: freeze the think window for a pause, keeping what it had left.
+    /// Only the question screen's own window counts — the number can still
+    /// read for a frame after the mic opened (see the tick's `.recording` note).
+    func holdThinkingTime() {
+        // A typing hold already keeps the seconds; the stopped window reads 0.
+        if !isHeldForTyping {
+            heldThinkingSeconds = quizState() == .askingQuestion ? thinkingTimeCountdown : 0
+            // A pause during "Answer." resumes at the answer (one silent
+            // second, then the line and the mic), not a whole new window.
+            if isAnnouncingAnswer, quizState() == .askingQuestion {
+                heldThinkingSeconds = max(heldThinkingSeconds, 1)
             }
-
-            if Task.isCancelled { return }
-
-            // Auto-start recording when timer expires
-            guard self.quizState() == .askingQuestion,
-                  self.attemptLedger.ownsQuestion(owner, "answerTimer.fire") else { return }
-            self.attemptLedger.record(.timer, "answerTimer.fire")
-            await self.startRecording()
         }
-        taskBag.add(task, key: .answerTimer)
+        isAnnouncingAnswer = false
+        cancelThinkingTime()
     }
 
-    /// Cancel the answer countdown timer
-    func cancelAnswerTimer() {
-        taskBag.cancel(.answerTimer)
-        answerTimerCountdown = 0
+    /// F3: typing started. A running window keeps what it had left; during
+    /// the read nothing runs yet and the read's tail arms a held window.
+    func holdThinkingTimeForTyping() {
+        guard !isHeldForTyping else { return }
+        if !isPaused { heldThinkingSeconds = thinkingTimeCountdown }
+        isHeldForTyping = true
+        cancelThinkingTime()
+    }
+
+    /// #253.1: typing started in a quick game. The window keeps draining.
+    func typeAgainstDeadline() {
+        isTypingAgainstDeadline = true
+    }
+
+    /// F3: the question the player typed for is over (sent, skipped, ended).
+    func endTypingHold() {
+        isTypingAgainstDeadline = false
+        guard isHeldForTyping else { return }
+        isHeldForTyping = false
+        heldThinkingSeconds = 0
+    }
+
+    /// #200: the think seconds the question screen shows. While the quiz is paused
+    /// there, the countdown task is gone and the live count reads 0 — which the
+    /// listen bar takes for "the question is still being read" — so the seconds
+    /// the pause held stand in for it, frozen. A hold left behind by a pause
+    /// that ended without play is never shown (`isPaused` gates it).
+    var shownThinkingSeconds: Int {
+        (isPaused || isHeldForTyping) && quizState() == .askingQuestion ? heldThinkingSeconds : thinkingTimeCountdown
+    }
+
+    /// #200: the remainder `holdThinkingTime()` kept (0 = none); taking it clears it.
+    func takeHeldThinkingTime() -> Int {
+        defer { heldThinkingSeconds = 0 }
+        return heldThinkingSeconds
     }
 
     // MARK: - Auto-Stop Recording Timer
@@ -338,17 +475,35 @@ final class QuizTimersController: ObservableObject {
     /// (`recordingCountdownTotal == 0` is the button's "no countdown" contract).
     /// The hidden cap keeps running — a spoken answer still needs a backstop if
     /// no VAD commit ever arrives. Idempotent: every partial transcript calls it.
-    func speechDetectedDuringRecording() {
+    /// #260: the answer may now run at most `answerLimit` past this first word.
+    func speechDetectedDuringRecording(answerLimit: TimeInterval = Config.answerAfterSpeechLimit) {
         guard recordingCountdownTotal > 0 else { return }
         taskBag.cancel(.autoStopRecording)
         recordingCountdown = 0
         recordingCountdownTotal = 0
+        armAnswerLimit(answerLimit)
+    }
+
+    /// #260: noise the detector keeps taking for the voice must not hold the
+    /// mic open until the cap — the answer is sent `limit` after its first word.
+    private func armAnswerLimit(_ limit: TimeInterval) {
+        let clock = clock
+        let owner = attemptLedger.current
+        let task = Task { [weak self] in
+            try? await clock.sleep(for: .milliseconds(Int((limit * 1000).rounded())))
+            guard !Task.isCancelled, let self, self.quizState() == .recording,
+                  self.attemptLedger.owns(owner, "answerLimit.expired") else { return }
+            self.attemptLedger.record(.timer, "answerLimit.expired")
+            await self.stopRecordingAndSubmit(.cap)
+        }
+        taskBag.add(task, key: .answerLimit)
     }
 
     /// Cancel the recording window — both the visible countdown and the cap.
     func cancelAutoStopRecordingTimer() {
         taskBag.cancel(.autoStopRecording)
         taskBag.cancel(.recordingHardCap)
+        taskBag.cancel(.answerLimit)
         recordingCountdown = 0
         recordingCountdownTotal = 0
     }
@@ -369,6 +524,7 @@ final class QuizTimersController: ObservableObject {
         // `taskBag.add` cancels any previous task under .autoAdvance before
         // installing the new one, so double-fires can't leak a runner.
         autoAdvanceCountdown = duration
+        autoAdvanceTotal = duration
         let owner = attemptLedger.current
 
         let task = Task { [weak self] in
@@ -399,19 +555,31 @@ final class QuizTimersController: ObservableObject {
             guard self.attemptLedger.ownsQuestion(owner, "autoAdvance.fire") else { return }
             self.attemptLedger.record(.timer, "autoAdvance.fire")
 
-            await self.proceedToNextQuestion()
+            // #186 step 2 (found by the sequence harness): hand off to a fresh
+            // task, as auto-confirm does. The advance cancels `.autoAdvance` —
+            // THIS task — so running it here ran the whole advance cancelled:
+            // the next question's read-out ended the instant it began and a
+            // hands-free driver never heard it. The hand-off still answers to
+            // the same question ticket.
+            Task { [weak self] in
+                guard let self, self.attemptLedger.ownsQuestion(owner, "autoAdvance.handoff") else { return }
+                await self.proceedToNextQuestion()
+            }
         }
         taskBag.add(task, key: .autoAdvance)
     }
 
     // MARK: - Auto-Confirm Timer
 
-    /// Start a ticking auto-confirm countdown if enabled.
+    /// Start the auto-confirm window if enabled (#260: one wait, nothing
+    /// ticks on screen). `autoConfirmCountdown` holds `Config.autoConfirmDelaySecs`
+    /// while the window runs and 0 once it has run out or is not running.
     /// Cancelled by rerecordAnswer() or cancelProcessing().
-    /// `duration` is injectable for tests; production callers use the default.
+    /// `window` is injectable for tests; `.zero` confirms at once (speech on
+    /// the sheet that was not "again").
     /// The countdown field itself is façade-resident (confirmation-semantic,
     /// T7 moves it into `ConfirmationState`) — written via the injected closure.
-    func startAutoConfirmIfEnabled(duration: Int = Config.autoConfirmDelaySecs) {
+    func startAutoConfirmIfEnabled(window: Duration = Config.autoConfirmWindow) {
         // #171 Track D: paused means paused. This is the re-arm guard, not just
         // a cosmetic one — every path that would restart the window while the
         // sheet is frozen (a foreground return, a late TTS tail) lands here.
@@ -423,22 +591,19 @@ final class QuizTimersController: ObservableObject {
             setAutoConfirmCountdown(0)
             return
         }
-        setAutoConfirmCountdown(duration)
+        setAutoConfirmCountdown(Config.autoConfirmDelaySecs)
         let clock = clock
         let owner = attemptLedger.current
         let task = Task { [weak self] in
-            for remaining in (0 ..< duration).reversed() {
-                try? await clock.sleep(for: .seconds(1))
-                guard let self, !Task.isCancelled else { return }
-                // A pause that races this tick: stop counting rather than let
-                // the loop reach zero and auto-confirm behind the frozen sheet.
-                guard !self.isPaused else {
-                    self.setAutoConfirmCountdown(0)
-                    return
-                }
-                self.setAutoConfirmCountdown(remaining)
-            }
+            if window > .zero { try? await clock.sleep(for: window) }
             guard let self, !Task.isCancelled else { return }
+            // A pause that races the wait: stop rather than auto-confirm
+            // behind the frozen sheet.
+            guard !self.isPaused else {
+                self.setAutoConfirmCountdown(0)
+                return
+            }
+            self.setAutoConfirmCountdown(0)
             guard self.showAnswerConfirmation() else { return }
             // Hand off to a fresh task: confirmAnswer() cancels the auto-confirm
             // task (this one), and the streaming-path submit inside it is

@@ -1,0 +1,147 @@
+{
+ "keep": [
+  "090fe2e0-95cd-4013-aaf1-4aaac1f89f59",
+  "376d8d80-f890-4d56-90f2-5592c687f5f6",
+  "355175ad-6a41-41c2-991d-7689e7d594c5",
+  "ae9f85a8-ffa2-40e1-adcf-f513bae37994",
+  "40fe2d26-87a6-49ce-b09c-e21c23bb01ac",
+  "54ee2c34-de89-4b87-9abc-5ecb9728ff04",
+  "a1ee8ed8-b200-4044-ab69-c3fe2e830c62",
+  "b5a6fe36-f293-47a3-9113-ad2c0e40c011",
+  "c73a320a-4aa2-4d68-a1f7-e7693c53911c",
+  "e1526ef1-6ed8-4199-934e-7ab262e49c9b",
+  "d1f6aca0-c3c1-4c33-a9cf-4ae30d05a91d",
+  "8c09b817-0f61-4227-9c12-49c51fa9486a",
+  "dfd14dbd-d6ee-4bc4-86eb-beb01f9194c9",
+  "4dde7753-f9f0-4445-a4c1-004ff3a74c5a",
+  "532c3476-9313-4af1-af69-1d2a25654723",
+  "b1e2e28b-59a0-40e4-8f9f-d970f10e1e06",
+  "ae01df15-264e-4f0b-87f1-f47eba8953b8",
+  "76bb6258-c669-4442-811e-7bd31f2e447f",
+  "43fb89ed-7705-4924-920f-7c98ae85c0ba",
+  "5ca4750d-0765-4f5f-a543-ba457fbb14dc",
+  "2c198d58-bb74-4453-8c20-f4c98c474052",
+  "037c13f4-fa1b-4a04-9cc8-82ad286532d0",
+  "16bb6f02-1e77-4740-8ead-57e36787eddd",
+  "4a64eecc-4dc6-4057-9f5c-5bba2de58a27",
+  "466ada9d-1abe-473e-8b62-6d750eccf50b"
+ ],
+ "drop": [
+  {
+   "id": "2e22738f-ba92-4a6a-9d83-0f36861eba10",
+   "why": "dup_live",
+   "note": "live: samička Pikachu, chvost v tvare srdca",
+   "pass": 1
+  },
+  {
+   "id": "7407860f-0884-4356-bc6a-0cde8a3e1e52",
+   "why": "dup_live",
+   "note": "live: Greninja, jazyk ako šál",
+   "pass": 1
+  },
+  {
+   "id": "d4c13876-7f0b-4daa-9f3b-cde7a71f2a06",
+   "why": "dup_live",
+   "note": "live: Mew v Poké Ball Plus",
+   "pass": 1
+  },
+  {
+   "id": "e32a446c-7664-4dcc-9cbe-8683425b2c4b",
+   "why": "spoiler",
+   "note": "prezrádza tajnú identitu rivala Silvera",
+   "pass": 1
+  },
+  {
+   "id": "c65a421a-56a2-4945-afad-01a8da21378d",
+   "why": "dup_live",
+   "note": "live: Giovanni a Persian",
+   "pass": 1
+  },
+  {
+   "id": "ec288621-d65e-4f29-aece-33cb7adfc22a",
+   "why": "dup_live",
+   "note": "live: Game Freak bol herný časopis",
+   "pass": 1
+  },
+  {
+   "id": "bb3ef875-258e-447b-979c-175231f1c44b",
+   "why": "dup_live",
+   "note": "live: Rhydon ako prvý pokémon (extra-video-games)",
+   "pass": 1
+  },
+  {
+   "id": "bdb8867e-49a2-4424-9811-e8c108a0fe7d",
+   "why": "dup_live",
+   "note": "live: Misty a bicykel",
+   "pass": 1
+  },
+  {
+   "id": "e20da3a3-9a2b-4b8f-9c2c-261464e4c78c",
+   "why": "spoiler",
+   "note": "ako sa končí Brockova cesta v seriáli",
+   "pass": 1
+  },
+  {
+   "id": "da434f4d-b4f2-44d7-a234-796e6614f741",
+   "why": "dup_live",
+   "note": "live: Blaine a Seafoam Islands",
+   "pass": 1
+  },
+  {
+   "id": "5104dfee-4022-468e-ad4a-c3310605a245",
+   "why": "spoiler",
+   "note": "prezrádza zvrat na konci filmu Detective Pikachu",
+   "pass": 1
+  },
+  {
+   "id": "32cfa753-49e9-4de3-8167-f5b4ed2848eb",
+   "why": "dup_live",
+   "note": "live: Pokkén a Tekken",
+   "pass": 1
+  },
+  {
+   "id": "6f7a9fb0-f9a9-4e02-a492-4883d21036aa",
+   "why": "dup_live",
+   "note": "live: Hisui a Hokkaidó",
+   "pass": 1
+  },
+  {
+   "id": "0023569e-a817-473b-8687-dc4e88f1b33d",
+   "why": "dup_live",
+   "note": "live: Red a Green, zelená (extra-video-games)",
+   "pass": 1
+  },
+  {
+   "id": "fedb7b39-bcaf-4fc5-8973-f1eff172f496",
+   "why": "dup_live",
+   "note": "live: Tadžiri zbieral hmyz (extra-animation)",
+   "pass": 1
+  },
+  {
+   "id": "8a8f3992-1629-4ec3-8d4b-ed33c0e77399",
+   "why": "verify_drop",
+   "note": "The cited Den of Geek article does not confirm it. It calls the claim a widely told version, notes that Tajiri said Pikachu becoming the mascot wasn't his idea, and says it's unclear whether Clefairy was ever an early favorite. Wikipedia's Clefairy page doesn't state it either. The question presents it as settled fact, so it is unverified and disputed.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "43fb89ed-7705-4924-920f-7c98ae85c0ba",
+   "field": "explanation",
+   "new": "Koga sa v Johte pridal k Elitnej štvorke a jeho jedovatý gym vo Fuchsia City prevzala jeho dcéra Janine.",
+   "why": "Fakt o Kogovi je správny. Tvrdenie, že nahradil Lorelei, je zavádzajúce: v Johte má Elitná štvorka Willa, Koga, Bruna a Karen."
+  },
+  {
+   "id": "466ada9d-1abe-473e-8b62-6d750eccf50b",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Pokémon_Mystery_Dungeon:_Red_Rescue_Team_and_Blue_Rescue_Team",
+   "why": "Fact is supported: Wikipedia says the player's Pokémon is set by a personality quiz at the start of Red/Blue Rescue Team. The Bulbapedia source (a fan wiki) returned 403 here, so I replaced it with the Wikipedia page."
+  },
+  {
+   "id": "466ada9d-1abe-473e-8b62-6d750eccf50b",
+   "field": "source_excerpt",
+   "new": "The player's Pokémon is determined by a personality quiz at the start of the game.",
+   "why": "Fact is supported: Wikipedia says the player's Pokémon is set by a personality quiz at the start of Red/Blue Rescue Team. The Bulbapedia source (a fan wiki) returned 403 here, so I replaced it with the Wikipedia page."
+  }
+ ]
+}

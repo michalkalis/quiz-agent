@@ -1,0 +1,428 @@
+{
+ "themes": [
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Everyday Ukrainian dishes everyone knows: borshch, varenyky, holubtsi, salo, syrnyky, uzvar",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "The best-known figures of Ukrainian history: Shevchenko, Khmelnytskyi, Yaroslav the Wise, Lesia Ukrainka, Franko",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Ukraine on the map: the capital, the biggest cities, the main river, the seas, the highest mountain",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "entertainment",
+   "level": "easy",
+   "theme": "Fairy tales everyone knows from childhood: Kolobok, Ripka, Rukavychka, Cinderella, Little Red Riding Hood, Pinocchio",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "movies-music",
+   "level": "easy",
+   "theme": "Films everyone has seen: Home Alone, Titanic, The Lion King, Harry Potter, Avatar, Pirates of the Caribbean",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "sports",
+   "level": "easy",
+   "theme": "Football everyone knows: how many players, the World Cup, Messi and Ronaldo, Shevchenko, Dynamo and Shakhtar",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "Animals everyone knows: the biggest, the fastest, the tallest, what they eat, where they live",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "What common foods are made from: bread, cheese, butter, chocolate, raisins, popcorn, ketchup",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Famous capitals: Paris, London, Rome, Warsaw, Berlin, Tokyo, Washington",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "The human body basics: the heart, the lungs, bones, teeth, the five senses",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "Symbols of Ukraine everyone knows: the flag, the tryzub, the anthem, the hryvnia, Independence Day",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "entertainment",
+   "level": "easy",
+   "theme": "Books everyone knows: Harry Potter, The Little Prince, Winnie-the-Pooh, Sherlock Holmes, Kobzar",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "movies-music",
+   "level": "easy",
+   "theme": "Ukrainian songs and singers everyone knows: Chervona Ruta, Okean Elzy, Ruslana, Verka Serduchka, Tina Karol",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "sports",
+   "level": "easy",
+   "theme": "Ukrainian sports stars everyone knows: the Klitschko brothers, Usyk, Bubka, Svitolina, Mahuchikh",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Famous dishes and the countries they come from: pizza, sushi, paella, croissant, hamburger, khachapuri",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "World landmarks and their countries: the Eiffel Tower, the Colosseum, Big Ben, the Statue of Liberty, the pyramids",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "Space basics: the Sun, the Moon, the planets, stars, the first person in space, the first on the Moon",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "World history everyone learned at school: the pyramids, gladiators, knights, Columbus, the first flight to space",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "entertainment",
+   "level": "easy",
+   "theme": "Famous brands and what they make: Apple, Nike, Coca-Cola, IKEA, Toyota, LEGO, Samsung",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "movies-music",
+   "level": "easy",
+   "theme": "World music stars everyone knows: Michael Jackson, The Beatles, Queen, Madonna, Shakira, Ed Sheeran",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "sports",
+   "level": "easy",
+   "theme": "The Olympic Games everyone knows: the rings, the medals, the flame, summer and winter",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Fruit and vegetables by colour, taste and how they grow",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Continents and oceans: how many, the biggest, the coldest, where which country lies",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "Nature in Ukraine: the stork, the nightingale, kalyna, the sunflower, the oak, the wolf and the fox",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "Famous inventions and who made them: the light bulb, the telephone, the aeroplane, the printing press",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "entertainment",
+   "level": "easy",
+   "theme": "Games everyone has played: chess, checkers, dominoes, cards, Monopoly, hide and seek, tag",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "movies-music",
+   "level": "easy",
+   "theme": "Musical instruments everyone can name: piano, guitar, violin, drums, trumpet, bandura",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "sports",
+   "level": "easy",
+   "theme": "Basic rules of popular sports: basketball, volleyball, tennis, hockey, boxing",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Everyday drinks: tea, coffee, cocoa, milk, juice, kvass, lemonade",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Famous Ukrainian places everyone knows: Khreshchatyk, Lviv's Rynok square, the Odesa opera, Hoverla, Synevyr, Sofiivka",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "School science everyone remembers: water freezes and boils, gravity, the rainbow, magnets, the seasons",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "In the kitchen: what tools and appliances are for",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "Famous rulers of the world: Cleopatra, Julius Caesar, Napoleon, Queen Elizabeth II",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "entertainment",
+   "level": "easy",
+   "theme": "The internet and phones in everyday life: Google, YouTube, Instagram, TikTok, emoji, Wi-Fi",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "movies-music",
+   "level": "easy",
+   "theme": "Cartoons for the whole family: Frozen, Shrek, Madagascar, Cars, Kung Fu Panda, Mavka",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "sports",
+   "level": "easy",
+   "theme": "Sports gear: which ball, racket, stick or glove belongs to which sport",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Countries and what they are famous for: Japan, Egypt, Italy, Brazil, Australia, the Netherlands",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "Pets and farm animals: cats, dogs, cows, horses, hens and what they give us",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Sweets and desserts everyone knows: ice cream, honey, Kyiv cake, napoleon, pancakes",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "The Cossacks as everyone knows them: the Sich, the hetman, the sharovary and the oseledets, Khortytsia",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "entertainment",
+   "level": "easy",
+   "theme": "Famous cartoon and comic heroes: Mickey Mouse, Spider-Man, Batman, Shrek, the Minions, SpongeBob",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "movies-music",
+   "level": "easy",
+   "theme": "Famous actors and their best-known roles: Johnny Depp, Leonardo DiCaprio, Arnold Schwarzenegger, Jackie Chan, Jim Carrey",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "sports",
+   "level": "easy",
+   "theme": "World sports legends everyone knows: Usain Bolt, Michael Jordan, Muhammad Ali, Michael Schumacher, Serena Williams",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Ukraine's neighbours and their capitals",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "Plants and trees everyone knows: wheat, the apple tree, the oak, the willow, the rose, the cactus, mushrooms",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Everyday life basics: days, months, seasons, coins and banknotes, road signs and traffic lights",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "history",
+   "level": "easy",
+   "theme": "Old Kyiv everyone knows: the founders Kyi, Shchek, Khoryv and Lybid, Saint Sophia, the Golden Gate, the Lavra",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "entertainment",
+   "level": "easy",
+   "theme": "Popular TV shows and series everyone has heard of: Friends, Game of Thrones, Who Wants to Be a Millionaire, The Voice",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "movies-music",
+   "level": "easy",
+   "theme": "Christmas and New Year songs and films everyone knows: Shchedryk, Jingle Bells, Last Christmas, Home Alone, the Grinch",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "sports",
+   "level": "easy",
+   "theme": "Winter sports everyone knows: skiing, skating, hockey, biathlon, sledging, snowboarding",
+   "mcq": true,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "geography-world",
+   "level": "easy",
+   "theme": "Rivers, mountains and deserts everyone has heard of: the Nile, the Amazon, Everest, the Alps, the Sahara",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "science-nature",
+   "level": "easy",
+   "theme": "Weather and the sky: rain, snow, thunder and lightning, wind, clouds, day and night",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  },
+  {
+   "category": "food-everyday",
+   "level": "easy",
+   "theme": "Holiday tables and customs everyone knows: Easter paska and pysanky, Christmas kutia, birthday cake",
+   "mcq": false,
+   "n": 3,
+   "rule": "EVERY QUESTION MUST BE GENUINELY EASY: at least 6 of 10 ordinary Ukrainian adults, not quiz fans, must be able to say the answer at once. Famous people, places, works and school-level facts asked directly: no exact years, no numbers beyond the everyday ones, no second-most or lesser-known names, no trick wording, no niche detail about a famous thing. Easy must still be pleasant: pick facts people are glad to know and do not give the answer away in the question."
+  }
+ ]
+}

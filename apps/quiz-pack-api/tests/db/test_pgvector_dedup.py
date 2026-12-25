@@ -331,3 +331,45 @@ async def test_dedupstage_qa_branch_drops_same_fact_disjoint_wording(
             await stage.run(ctx_gap, _NullSink())
     finally:
         await _cleanup(factory, [corpus_id, gap_id])
+
+
+@pytest.mark.asyncio
+async def test_find_duplicates_scope_keeps_same_language_live_rows_only(
+    engine: AsyncEngine,
+) -> None:
+    """#229 — vector search and duplicate check audit, fix 4. The scope is in
+    SQL, before the 10-nearest limit: a Slovak row, an archived Czech row and
+    a customer-pack Czech row must not become the match for a Czech
+    candidate. Unscoped (legacy) calls still see every row."""
+    factory = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+    base = [0, 1, 2, 3, 4, 5, 6, 7]
+    store = PgvectorQuestionStore(
+        database_url=engine.url.render_as_string(hide_password=False),
+        embedder=lambda _text: _vec(base),
+    )
+    seed = PgvectorQuestionStore(session_factory=factory)
+    sk_id, cs_live_id, cs_archived_id, cs_pack_id = (uuid.uuid4() for _ in range(4))
+    order_id, pack_id = await _make_pack(factory)
+    try:
+        for qid, lang, status in (
+            (sk_id, "sk", "approved"),
+            (cs_live_id, "cs", "approved"),
+            (cs_archived_id, "cs", "archived"),
+            (cs_pack_id, "cs", "approved"),
+        ):
+            q = _make_question(qid, f"{lang} {status} {qid}", _vec(base))
+            q.language = lang
+            q.review_status = status
+            if qid == cs_pack_id:
+                q.pack_id = str(pack_id)
+            assert await seed.add(q)
+
+        unscoped = {q.id for q, _ in await store.find_duplicates("x", threshold=0.85)}
+        scoped = await store.find_duplicates(
+            "x", threshold=0.85, language="cs", live_only=True
+        )
+
+        assert {str(sk_id), str(cs_archived_id), str(cs_pack_id)} <= unscoped
+        assert [q.id for q, _ in scoped] == [str(cs_live_id)]
+    finally:
+        await _cleanup(factory, [sk_id, cs_live_id, cs_archived_id, cs_pack_id], order_id)

@@ -38,6 +38,26 @@ struct ConfirmationPage {
         )
     }
 
+    /// A sheet button tapped from the edit field. The software keyboard can
+    /// slide up a moment after the typing is done and lift the sheet's
+    /// buttons with it: a tap aimed at where the button was then lands on the
+    /// keyboard and nothing happens (RS-06 and RS-08 on the CI Mac, runs
+    /// 50018834305 and 50036126742). Confirm, Again and cancel-edit all take
+    /// the edit field away, so tap until it is gone.
+    private func tapFromEdit(_ button: XCUIElement) {
+        for _ in 0 ..< 3 {
+            button.waitAndTap()
+            let gone = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "exists == false"), object: answerField
+            )
+            if XCTWaiter.wait(for: [gone], timeout: 10) == .completed { return }
+        }
+    }
+
+    func reRecordFromEdit() { tapFromEdit(reRecordButton) }
+    func confirmFromEdit() { tapFromEdit(confirmButton) }
+    func cancelEdit() { tapFromEdit(editCancelButton) }
+
     func waitForDismissal(timeout: TimeInterval = 5, scenario: String) {
         let gone = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "exists == false"), object: confirmButton
@@ -53,9 +73,9 @@ struct ConfirmationPage {
     /// cursor is placed at the end of the (single-line) text and the old
     /// characters are deleted before typing.
     func replaceAnswer(with text: String, scenario: String) {
-        editButton.tap()
+        editButton.waitAndTap()
         XCTAssertTrue(
-            answerField.waitForExistence(timeout: 3),
+            answerField.waitForExistence(timeout: 10),
             "\(scenario): confirmation.answerField did not appear after tapping edit"
         )
         answerField.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()

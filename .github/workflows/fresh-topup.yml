@@ -1,0 +1,205 @@
+# Weekly fresh-entertainment top-up (#202 — weekly fresh entertainment job, task 202.4).
+#
+# Every Wednesday 03:00 UTC (05:00 Prague in summer, 04:00 in winter: fresh for
+# the weekend) a one-off Fly machine from the current quiz-pack-api image runs
+# `python -m app.corpus.fresh_topup`: seeds -> generation -> import, en/sk/cs,
+# hard cap $15 per run, Claude on the direct Anthropic API. The machine carries
+# the app's secrets (Anthropic, OpenAI for embeddings, DATABASE_URL, Sentry), so
+# GitHub only holds the app-scoped deploy token FLY_TOPUP_TOKEN.
+#
+# Why here: the repo is public, so Actions minutes are free (same pattern as
+# prod-monitor.yml). Not an ARQ cron: the Fly worker is stopped while orders go
+# to the session queue, and the same WorkerSettings runs on mba on the
+# subscription. Not an always-on machine: we would pay 7 days for ~1 h of work.
+#
+# Hetzner (#222 — moving the backend to Hetzner): with the repo variable
+# BACKEND_HOST=hetzner the same job runs on the server instead, as a one-off
+# `pack-topup` container (1 GB) from the deployed image, through the deploy
+# key's forced command (infra/hetzner/deploy-ssh.sh `topup`, which also caps
+# spend at $15). After the cutover the Fly app only forwards, so the Fly path
+# would find no web machine.
+#
+# Switch: the scheduled run is a no-op until the repo variable
+# FRESH_TOPUP_ENABLED is 'true' (founder approval, task 202.6). A manual run
+# (workflow_dispatch) always works and defaults to a dry run.
+#
+# The job prints its JSON summary (generated quiz questions, counts, cost) and
+# a compact human block between "=== FRESH-TOPUP SUMMARY ===" markers to the
+# machine log. `flyctl logs --no-tail` only returns the last ~100 lines, so the
+# log is streamed to machine.log from the start, uploaded as an artifact
+# (14 days) and the compact block goes to the run's step summary. Logs and
+# artifacts are public: print states and corpus content only, never customer
+# data or secrets.
+name: fresh-topup
+
+on:
+  schedule:
+    - cron: "0 3 * * 3"
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: "Languages, comma separated (subset of en,sk,cs)"
+        default: "en,sk,cs"
+        type: string
+      dry_run:
+        description: "Dry run: generate and report, write nothing to the DB"
+        default: true
+        type: boolean
+      count:
+        description: "Questions to generate per language"
+        default: "15"
+        type: string
+      max_usd:
+        description: "Hard spend cap for this run in USD (keep test runs low)"
+        default: "15"
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: fresh-topup
+  cancel-in-progress: false
+
+jobs:
+  topup:
+    if: github.event_name == 'workflow_dispatch' || vars.FRESH_TOPUP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_TOPUP_TOKEN }}
+      APP: quiz-pack-api
+      MACHINE_NAME: fresh-topup-${{ github.run_id }}-${{ github.run_attempt }}
+      LANGS: ${{ inputs.languages || 'en,sk,cs' }}
+      COUNT: ${{ inputs.count || '15' }}
+      MAX_USD: ${{ inputs.max_usd || '15' }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      SCHEDULED: ${{ github.event_name == 'schedule' }}
+    steps:
+      - uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1 # 1.6
+        if: vars.BACKEND_HOST != 'hetzner'
+
+      - name: Validate inputs
+        run: |
+          [[ "$LANGS" =~ ^(en|sk|cs)(,(en|sk|cs))*$ ]] || { echo "bad languages: $LANGS"; exit 1; }
+          [[ "$COUNT" =~ ^[0-9]{1,3}$ ]] || { echo "bad count: $COUNT"; exit 1; }
+          [[ "$MAX_USD" =~ ^[0-9]{1,2}(\.[0-9]{1,2})?$ ]] || { echo "bad max_usd: $MAX_USD"; exit 1; }
+
+      - name: Run the top-up on the Hetzner server
+        if: vars.BACKEND_HOST == 'hetzner'
+        env:
+          DEPLOY_KEY: ${{ secrets.HETZNER_DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.HETZNER_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' 'Host hetzner' '  HostName 2.31.163.95' '  User trubbo' \
+            '  IdentityFile ~/.ssh/deploy' '  IdentitiesOnly yes' '  ServerAliveInterval 60' > ~/.ssh/config
+          mode=write
+          [ "$DRY_RUN" = "true" ] && mode=dry
+          [ "$SCHEDULED" = "true" ] && mode=cron
+          # Same log file as the Fly path, so the summary and artifact steps below work unchanged.
+          set -o pipefail
+          ssh hetzner topup "$LANGS" "$COUNT" "$MAX_USD" "$mode" 2>&1 | tee machine.log
+
+      # The image and region of the app's current web machine = what is deployed.
+      - name: Resolve current image and region
+        if: vars.BACKEND_HOST != 'hetzner'
+        run: |
+          flyctl machines list --app "$APP" --json > machines.json
+          image=$(jq -r '[.[] | select(.config.metadata.fly_process_group == "web")][0].config.image // empty' machines.json)
+          region=$(jq -r '[.[] | select(.config.metadata.fly_process_group == "web")][0].region // empty' machines.json)
+          [ -n "$image" ] && [ -n "$region" ] || { echo "no web machine found"; exit 1; }
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+          echo "REGION=$region" >> "$GITHUB_ENV"
+          echo "image=$image region=$region"
+
+      # No --rm: a removed machine takes its exit code with it, and the
+      # workflow must fail when the job fails. The cleanup step destroys it.
+      # --vm-memory explicitly: fly.toml's [[vm]] does not apply to machine run.
+      # No env pins on the command: app secrets win over them. The job pins its own roles
+      # (app/corpus/fresh_pins.py) and refuses to start on any difference.
+      - name: Start the top-up machine
+        if: vars.BACKEND_HOST != 'hetzner'
+        run: |
+          args=(--languages "$LANGS" --count "$COUNT" --max-usd "$MAX_USD")
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          [ "$SCHEDULED" = "true" ] && args+=(--cron-checkin)
+          flyctl machine run "$IMAGE" \
+            --app "$APP" --name "$MACHINE_NAME" --region "$REGION" \
+            --restart no --vm-memory 1024 --detach \
+            -- python -m app.corpus.run_fresh_topup "${args[@]}" \
+            || echo "machine run returned non-zero (a job that exits fast does this); the exit code is checked below"
+          flyctl machines list --app "$APP" --json \
+            | jq -r --arg n "$MACHINE_NAME" '.[] | select(.name == $n) | .id' > machine_id
+          [ -s machine_id ] || { echo "machine did not start"; exit 1; }
+          echo "MACHINE_ID=$(cat machine_id)" >> "$GITHUB_ENV"
+          # Background processes outlive the step; stopped after the wait.
+          nohup flyctl logs --app "$APP" --machine "$(cat machine_id)" > machine.log 2>&1 &
+          echo $! > logs.pid
+
+      - name: Wait for the run to finish (max 2 h)
+        if: vars.BACKEND_HOST != 'hetzner'
+        run: |
+          for _ in $(seq 1 240); do
+            flyctl machines list --app "$APP" --json > machines.json
+            state=$(jq -r --arg id "$MACHINE_ID" '.[] | select(.id == $id) | .state' machines.json)
+            case "$state" in stopped|destroyed|failed) break ;; esac
+            sleep 30
+          done
+          echo "final state: $state"
+          [ "$state" = "stopped" ] || { echo "machine did not finish cleanly"; exit 1; }
+          # Events are newest first; exit_code is omitted when it is 0.
+          exit_event=$(jq -c --arg id "$MACHINE_ID" \
+            '.[] | select(.id == $id) | [.events[] | select(.type == "exit")][0].request.exit_event' machines.json)
+          echo "exit event: $exit_event"
+          code=$(echo "$exit_event" | jq -r '.exit_code // 0')
+          oom=$(echo "$exit_event" | jq -r '.oom_killed // false')
+          [ "$oom" = "false" ] || { echo "machine was OOM-killed"; exit 1; }
+          [ "$code" = "0" ] || { echo "fresh_topup exited $code"; exit 1; }
+
+      - name: Machine log
+        if: always() && env.MACHINE_ID != ''
+        run: |
+          sleep 15  # let the stream catch the last lines
+          [ -f logs.pid ] && kill "$(cat logs.pid)" 2>/dev/null || true
+          flyctl logs --app "$APP" --machine "$MACHINE_ID" --no-tail > tail.log 2>&1 || true
+          cat tail.log
+
+      - name: Run summary
+        if: always() && (env.MACHINE_ID != '' || vars.BACKEND_HOST == 'hetzner')
+        run: |
+          # Strip flyctl's "<time> app[<id>] <region> [info]" prefix, keep the block.
+          extract() {
+            sed -E 's/^[^ ]+ [^ ]+ [^ ]+ \[[a-z]+\]//' "$1" \
+              | sed -n '/=== FRESH-TOPUP SUMMARY ===/,/=== END FRESH-TOPUP SUMMARY ===/p'
+          }
+          block=$(extract machine.log 2>/dev/null)
+          [ -n "$block" ] || block=$(extract tail.log 2>/dev/null)
+          {
+            echo "## fresh-topup"
+            echo
+            if [ -n "$block" ]; then
+              echo '```'
+              echo "$block"
+              echo '```'
+            else
+              echo "No summary block in the machine log (see the machine-log artifact)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the machine log
+        if: always() && (env.MACHINE_ID != '' || vars.BACKEND_HOST == 'hetzner')
+        uses: actions/upload-artifact@v7
+        with:
+          name: fresh-topup-machine-log
+          path: |
+            machine.log
+            tail.log
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Destroy the machine
+        if: always() && env.MACHINE_ID != ''
+        run: flyctl machine destroy "$MACHINE_ID" --app "$APP" --force

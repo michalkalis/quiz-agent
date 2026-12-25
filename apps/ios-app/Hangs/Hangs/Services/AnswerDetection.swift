@@ -67,7 +67,13 @@ nonisolated enum RecordingStopReason: String, Sendable, Equatable {
 /// on "answer recording stopped" so the next car test proves which detector
 /// heard speech, whether audio reached them at all, and how loud it was.
 nonisolated struct AnswerDetectionReport: Sendable, Equatable {
+    /// #204: which detector decided the recording (A/B of the neural one).
+    var detector: AnswerSpeechDetector = .energy
     var energyHeardSpeech = false
+    /// `nil` when the neural detector did not run on this window.
+    var neuralHeardSpeech: Bool?
+    /// Highest Silero probability in the recording; `nil` when none scored.
+    var neuralPeakProbability: Float?
     var speechDetectorHeardSpeech = false
     /// Results Apple's `SpeechDetector` delivered (any kind) — expected 0 or
     /// errors only; `nil` when the detector is not paired at all.
@@ -82,6 +88,13 @@ nonisolated struct AnswerDetectionReport: Sendable, Equatable {
     var ambiguousMs = 0
     /// The blip bar this recording used (lower for multiple choice).
     var minSpeechMs = 0
+    /// #197.6: audio time (ms from recording start) where the energy detector
+    /// declared speech onset; `nil` when it never did. With `lastSpeechEndMs`
+    /// it tells a late start from a late stop when a recording runs to the cap.
+    var firstSpeechMs: Int?
+    /// Audio time where the LAST speech segment ended (level fell below the
+    /// release margin, before the silence hangover); `nil` when no speech.
+    var lastSpeechEndMs: Int?
 
     static let empty = AnswerDetectionReport()
 
@@ -97,6 +110,7 @@ nonisolated struct AnswerDetectionReport: Sendable, Equatable {
     /// Flat Sentry attributes (dB rounded to 0.1 so the values stay readable).
     var sentryAttributes: [String: Any] {
         var attributes: [String: Any] = [
+            "detector": detector.rawValue,
             "speechHeardBy": speechHeardBy,
             "speechDetectorResults": speechDetectorResults.map { "\($0)" } ?? "unpaired",
             "levelBuffers": levelBuffers,
@@ -104,8 +118,14 @@ nonisolated struct AnswerDetectionReport: Sendable, Equatable {
             "ambiguousMs": ambiguousMs,
             "minSpeechMs": minSpeechMs,
         ]
+        if let firstSpeechMs { attributes["firstSpeechMs"] = firstSpeechMs }
+        if let lastSpeechEndMs { attributes["lastSpeechEndMs"] = lastSpeechEndMs }
         if let noiseFloorDb { attributes["noiseFloorDb"] = Self.rounded(noiseFloorDb) }
         if let peakDb { attributes["peakDb"] = Self.rounded(peakDb) }
+        if let neuralHeardSpeech { attributes["neuralHeardSpeech"] = neuralHeardSpeech }
+        if let neuralPeakProbability {
+            attributes["neuralPeakProbability"] = (Double(neuralPeakProbability) * 100).rounded() / 100
+        }
         return attributes
     }
 

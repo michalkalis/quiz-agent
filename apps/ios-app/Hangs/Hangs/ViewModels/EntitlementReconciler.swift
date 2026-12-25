@@ -44,6 +44,17 @@ final class EntitlementReconciler: ObservableObject {
     /// a failed *refresh* over an already-loaded value keeps the stale card
     /// rather than blanking it.
     @Published private(set) var usageLoadState: UsageLoadState = .loading
+    /// The server refused a voice answer: this month's free voice answers are
+    /// used up (429 `voice_limit_reached`). Kept until a fresh `/usage` says
+    /// voice is open again (a new month, or Plus bought).
+    @Published var voiceRefusal: VoiceLimitError?
+    /// The question that shows the once-a-month voice limit notice.
+    @Published var voiceLimitNoticeQuestionId: String?
+    /// #256: the once-a-month "Plus voice answers used up, the next ones come
+    /// from your Voice pack" question is on screen.
+    @Published var showsPlusVoiceWarning = false
+    /// #256: the quiz (session id) the player chose to finish without voice.
+    @Published var voiceOffSessionId: String?
 
     private let networkService: NetworkServiceProtocol
 
@@ -121,6 +132,12 @@ final class EntitlementReconciler: ObservableObject {
         quotaLimitError = nil
     }
 
+    /// No voice answer this month: the server refused one, or `/usage` says
+    /// none is left. The mic then stays closed and the player types or taps.
+    var isVoiceAllowanceSpent: Bool {
+        voiceRefusal != nil || usageInfo?.isVoiceAllowanceSpent == true
+    }
+
     /// Proactive paywall entry (#93 subscription IAP — paywall was reachable
     /// only via the 429 quota handlers). Called from the Home free-plan card
     /// and the Settings subscription row. Clears any stale quota error first
@@ -192,8 +209,10 @@ final class EntitlementReconciler: ObservableObject {
         for attempt in 1 ... maxAttempts {
             guard !Task.isCancelled else { return }
             do {
-                usageInfo = try await networkService.getUsage()
+                let usage = try await networkService.getUsage()
+                usageInfo = usage
                 usageLoadState = .loaded
+                if !usage.isVoiceAllowanceSpent { voiceRefusal = nil }
                 return
             } catch {
                 guard attempt < maxAttempts else {
@@ -225,14 +244,17 @@ final class EntitlementReconciler: ObservableObject {
     /// restorePurchases()` uses this to detect a pack-only recovery, since
     /// `isPurchased` never reflects consumable packs (#102 finding 3); `.purchase()`
     /// uses it to decide between `.success` and `.activating` (#102 finding 4).
+    /// nil = the server could not be reached (#235 F6): restore then says so
+    /// instead of "nothing to restore".
     @discardableResult
-    func notifyPremiumPurchased() async -> Bool {
-        await syncEntitlementsWithRetry()
+    func notifyPremiumPurchased() async -> Bool? {
+        let synced = await syncEntitlementsWithRetry()
         // force: the value below is the purchase/restore VERDICT — it must come
         // from a fetch issued after the sync above, never from a launch/onAppear
         // fetch that was already in flight (#133 audit 1d).
         await refreshUsage(force: true)
-        return (usageInfo?.isPremium ?? false) || (usageInfo?.creditBalance ?? 0) > 0
+        guard synced else { return nil }
+        return (usageInfo?.isPlus ?? false) || (usageInfo?.creditBalance ?? 0) > 0
     }
 
     /// Re-syncs entitlements (bounded retry+backoff) then refreshes usage —
@@ -268,12 +290,14 @@ final class EntitlementReconciler: ObservableObject {
     /// purchase/sign-in event. Failure after the final attempt is logged only
     /// (Sentry breadcrumb via `SentryLog`) — the webhook still lands on its
     /// own; the client never grants anything itself.
-    private func syncEntitlementsWithRetry(maxAttempts: Int = 3) async {
+    /// Returns whether the server took the sync.
+    @discardableResult
+    private func syncEntitlementsWithRetry(maxAttempts: Int = 3) async -> Bool {
         for attempt in 1 ... maxAttempts {
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled else { return false }
             do {
                 try await networkService.syncEntitlements()
-                return
+                return true
             } catch {
                 guard attempt < maxAttempts else {
                     SentryLog.warn(
@@ -281,12 +305,13 @@ final class EntitlementReconciler: ObservableObject {
                         category: .network,
                         attributes: ["error": String(describing: error)]
                     )
-                    return
+                    return false
                 }
                 let backoffSeconds = 0.2 * pow(2.0, Double(attempt - 1))
                 try? await clock.sleep(for: .seconds(backoffSeconds))
             }
         }
+        return false
     }
 
     /// Bounded pre-paywall reconciliation (#102 finding 1): if RC's local
@@ -318,6 +343,6 @@ final class EntitlementReconciler: ObservableObject {
         // must reflect the resync above and not a fetch that predates it
         // (#133 audit 1d).
         await refreshUsage(force: true)
-        return (usageInfo?.isPremium ?? false) || (usageInfo?.creditBalance ?? 0) > 0
+        return (usageInfo?.isPlus ?? false) || (usageInfo?.creditBalance ?? 0) > 0
     }
 }

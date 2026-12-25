@@ -1,0 +1,2500 @@
+[
+ {
+  "id": "6163b4fd-fbbf-5fce-81ec-a0e4e0ee8cc6",
+  "question": "Kteří dinosauři žijí na světě ještě dnes?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Ptáci jsou jediní dinosauři, kteří přežili až do dneška.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Dinosaur",
+  "source_excerpt": "Birds are the sole surviving dinosaurs",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-01",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Ptáci",
+  "alternative_answers": [
+   "Ptactvo",
+   "Ptáčci"
+  ]
+ },
+ {
+  "id": "02540163-77f8-54ac-bbe1-f184600efbd1",
+  "question": "Kolik prstů měl tyranosaurus na své krátké ruce?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Krátké přední nohy tyranosaura byly silné a měly jen dva prsty s drápy.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+  "source_excerpt": "the forelimbs of Tyrannosaurus were short but unusually powerful for their size, and they had two clawed digits",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Dva",
+  "alternative_answers": [
+   "2",
+   "Dva prsty"
+  ]
+ },
+ {
+  "id": "5648ee64-9071-5e7e-b1c6-54184c289d62",
+  "question": "Co měl stegosaurus na zádech?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Stegosaurus měl na zádech vztyčené desky ve tvaru papírového draka.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Stegosaurus",
+  "source_excerpt": "characterized by the distinctive kite-shaped upright plates along their backs and spikes on their tails.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Desky",
+  "alternative_answers": [
+   "Destičky",
+   "Pláty",
+   "Kostěné desky"
+  ]
+ },
+ {
+  "id": "9e7852c1-6dbe-52c0-b575-45b289bd3a7b",
+  "question": "Co trčelo stegosaurovi z konce ocasu?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Na konci ocasu měl stegosaurus dva páry dlouhých bodců.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Stegosaurus",
+  "source_excerpt": "the two pairs of long spikes extending horizontally near the end of the tail",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-04",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Bodce",
+  "alternative_answers": [
+   "Ostny",
+   "Hroty",
+   "Trny"
+  ]
+ },
+ {
+  "id": "cba99311-91b4-58e5-b324-8ef97ada38c9",
+  "question": "Kolik rohů měl triceratops na hlavě?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Triceratops měl na lebce tři rohy.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Triceratops",
+  "source_excerpt": "Bearing a large bony frill, three horns on the skull, and a large, four-legged body,",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-05",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Tři",
+  "alternative_answers": [
+   "3",
+   "Tři rohy"
+  ]
+ },
+ {
+  "id": "baaeb2fb-818b-54fb-ac8d-b3c5bb3b0563",
+  "question": "Co měl triceratops vzadu na hlavě?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Triceratops měl vzadu na hlavě velký kostěný límec.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Triceratops",
+  "source_excerpt": "Bearing a large bony frill, three horns on the skull, and a large, four-legged body,",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-06",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Límec",
+  "alternative_answers": [
+   "Kostěný límec",
+   "Štít"
+  ]
+ },
+ {
+  "id": "f00fc346-196f-549b-a7f5-c4cab9e5a14a",
+  "question": "Čím trhal triceratops rostliny?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Triceratops měl na konci tlamy úzký zobák, kterým rostliny dobře uchopil a utrhl.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Triceratops",
+  "source_excerpt": "The jaws were tipped with a deep, narrow beak, believed to have been better at grasping and plucking than biting.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-07",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zobákem",
+  "alternative_answers": [
+   "Zobák",
+   "Tlamou se zobákem"
+  ]
+ },
+ {
+  "id": "c07988eb-b05d-57d6-8a26-9758d6da3743",
+  "question": "Co měl ankylosaurus na konci ocasu?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Kyj na konci ocasu ankylosaura tvořily dvě velké kostěné destičky.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Ankylosaurus",
+  "source_excerpt": "The tail club (or tail knob) of Ankylosaurus was composed of two large osteoderms",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-08",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Kyj",
+  "alternative_answers": [
+   "Palici",
+   "Kostěný kyj",
+   "Kouli",
+   "Paličku"
+  ]
+ },
+ {
+  "id": "255c2d59-134c-55e3-9058-e90213fb64d8",
+  "question": "Kterému dnešnímu zvířeti se brachiosaurus tělem nejvíc podobal?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Stavbou těla připomínal brachiosaurus žirafu víc než jakékoli jiné dnešní zvíře.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Brachiosaurus",
+  "source_excerpt": "The overall build of Brachiosaurus resembles a giraffe more than any other living animal.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-09",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Žirafě",
+  "alternative_answers": [
+   "Žirafa"
+  ]
+ },
+ {
+  "id": "0ecb67a7-f5a4-56c6-bbd5-e5d6f3bfaf81",
+  "question": "Kolik křídel měl dinosaurus Microraptor?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Microraptor měl křídlo na každé přední i zadní noze, celkem čtyři.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Microraptor",
+  "source_excerpt": "Microraptor had four wings, one on each of its forelimbs and hindlimbs",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-10",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Čtyři",
+  "alternative_answers": [
+   "4",
+   "Čtyři křídla"
+  ]
+ },
+ {
+  "id": "2d52d0eb-e392-5870-8021-d28d8506a663",
+  "question": "Jakou barvu peří měl Microraptor?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Microraptor byl skoro jistě černý a jeho peří se duhově lesklo.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Microraptor",
+  "source_excerpt": "at least some individuals almost certainly possessed an iridescent black coloration.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-11",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Černou",
+  "alternative_answers": [
+   "Černá",
+   "Černé",
+   "Lesklou černou"
+  ]
+ },
+ {
+  "id": "2687b57f-d36f-55f0-a248-d369bd0e3e3f",
+  "question": "Co lovil spinosaurus ve sladké vodě?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Spinosaurus lovil velké sladkovodní ryby.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Spinosaurus",
+  "source_excerpt": "lovil velké sladkovodní ryby, možná se živil částečně i mršinami",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Ryby",
+  "alternative_answers": [
+   "Velké ryby",
+   "Rybu",
+   "Rybami"
+  ]
+ },
+ {
+  "id": "389f2f85-33cf-59b2-b7df-adbedb1ed9fc",
+  "question": "Co měl edmontosaurus na hlavě, podobně jako kohout?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Hlavu edmontosaura zdobil masitý hřebínek, nejvíc podobný červenému hřebínku kohouta.",
+  "source": "generated",
+  "source_url": "https://sciencedaily.com/releases/2013/12/131212123315.htm",
+  "source_excerpt": "those dinosaurs' heads were adorned with a fleshy comb, most similar to the roosters' red crest.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-13"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-13",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Hřebínek",
+  "alternative_answers": [
+   "Hřeben",
+   "Kohoutí hřebínek",
+   "Masitý hřebínek"
+  ]
+ },
+ {
+  "id": "80225169-4dda-54c3-8723-a996b4d84f06",
+  "question": "Čím bylo pokryté tělo ankylosaura?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Ankylosaurus byl pokrytý pancéřovými pláty a krk mu chránily kostěné půlkruhy.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Ankylosaurus",
+  "source_excerpt": "It was covered in armor plates, or osteoderms, with bony half-rings covering the neck",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-14",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Pancířem",
+  "alternative_answers": [
+   "Pláty",
+   "Kostěnými pláty",
+   "Pancéřovými pláty",
+   "Brněním",
+   "Krunýřem"
+  ]
+ },
+ {
+  "id": "bef025f1-cb0f-5c4e-b779-e63a0fd523cd",
+  "question": "Kde měl velociraptor velký zahnutý dráp?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Velociraptor měl na každé zadní noze velký dráp zahnutý jako srp.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Velociraptor",
+  "source_excerpt": "an enlarged sickle-shaped claw on each hindfoot",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-15"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-15",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na noze",
+  "alternative_answers": [
+   "Na nohou",
+   "Na zadní noze",
+   "Na zadních nohou"
+  ]
+ },
+ {
+  "id": "d5d6bd98-c852-59a5-bc0c-abdc4892a49b",
+  "question": "Co nesl spinosaurus na hřbetě?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Hřbetní plachta spinosaura byla nejspíš velmi těžká.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Spinosaurus",
+  "source_excerpt": "Jeho Hřbetní plachta byla údajně velmi těžká, spíše přizpůsobená k pobytu ve vodě.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-16",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Plachtu",
+  "alternative_answers": [
+   "Plachta",
+   "Hřbetní plachtu"
+  ]
+ },
+ {
+  "id": "41baac78-c8e2-5d92-911d-af0f3ffd4718",
+  "question": "Jak velký byl ve skutečnosti velociraptor?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Velociraptor byl ve skutečnosti zhruba velký jako krocan.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Velociraptor",
+  "source_excerpt": "In reality, Velociraptor was roughly the size of a turkey",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-17"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-17",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Jako krocan",
+   "b": "Jako kůň",
+   "c": "Jako autobus"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "37425645-3848-592a-bf30-114a2a891896",
+  "question": "Obrovský stegosaurus měl malý mozek. Jako mozek kterého zvířete?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "I když byl stegosaurus obrovský, místo pro mozek měl malé, ne větší než pes.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Stegosaurus",
+  "source_excerpt": "Despite the animal's overall size, the braincase of Stegosaurus was small, being no larger than that of a dog.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-18"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-18",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Slona",
+   "b": "Psa",
+   "c": "Velryby"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "c42dddfc-3e2e-5857-be52-3b2756050d52",
+  "question": "Vejce maiasaury byla velká asi jako vejce kterého ptáka?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Vejce maiasaury byla zhruba tak velká jako pštrosí vejce.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Maiasaura",
+  "source_excerpt": "The eggs were about the size of ostrich eggs",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-19"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-19",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Vrabce",
+   "b": "Slepice",
+   "c": "Pštrosa"
+  },
+  "correct_answer": "c",
+  "alternative_answers": []
+ },
+ {
+  "id": "a507f16d-40e9-50e9-868d-5c80555bfa3c",
+  "question": "Čemu se tvarem podobaly zuby tyranosaura?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Zuby tyranosaura vypadaly spíš jako banány než jako dýky.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+  "source_excerpt": "like \"lethal bananas\" rather than daggers, more widely spaced and also had reinforcing ridges.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-20"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-20",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Jehlám",
+   "b": "Banánům",
+   "c": "Hřebenu"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "2cd456de-5a8b-5944-8e5b-b16bf24338ea",
+  "question": "Proč měl tyranosaurus dlouhý těžký ocas?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Těžký ocas vyvažoval tyranosaurovi jeho obrovskou hlavu a tělo.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+  "source_excerpt": "The tail was heavy and moderately long, in order to balance the massive head and torso",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-21"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-21",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Kvůli rovnováze",
+   "b": "Kvůli plavání",
+   "c": "Kvůli šplhání"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "2967ab3b-657d-5f71-ba7c-6c496c197958",
+  "question": "Čemu se podobal dlouhý ocas diplodoka?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Diplodok byl obrovský dinosaurus s dlouhým krkem a dlouhým ocasem jako bič.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Diplodocus",
+  "source_excerpt": "Diplodocus were very large, long-necked, quadrupedal animals, with long, whip-like tails.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-22"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-22",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Biči",
+   "b": "Kladivu",
+   "c": "Vějíři"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "b785f29d-eb9c-52b9-a289-ecf922febd3c",
+  "question": "Iguanodon měl na palci bodec. Kam ho vědci nejdřív omylem dali?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Na prvních obrázcích měl iguanodon bodec z palce na nose.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Iguanodon",
+  "source_excerpt": "In early restorations, the spike was placed on the animal's nose.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-23"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-23",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Na nos",
+   "b": "Na ocas",
+   "c": "Na záda"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "e5b8afd4-aa87-5ab6-a972-e36777bd21a8",
+  "question": "Jací dinosauři byli největší zvířata, která kdy chodila po souši?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Sauropodi, dinosauři s dlouhým krkem, byli největší zvířata, která kdy žila na souši.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Sauropoda",
+  "source_excerpt": "the group includes the largest animals to have ever lived on land",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-24"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-24",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Rohatí",
+   "b": "Dlouhokrcí",
+   "c": "Opeření"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "94e94917-9b6d-57a5-9b61-d44cbde2419c",
+  "question": "Tlama edmontosaura vypadala jako zobák kterého ptáka?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Široký předek tlamy edmontosaura měl tvar kachního zobáku.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Edmontosaurus",
+  "source_excerpt": "the broad front forming a duck-bill or spoon-bill shape",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-25"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-25",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Kachny",
+   "b": "Orla",
+   "c": "Papouška"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "02fc3f5a-3362-57ed-954c-b05ad9cde01d",
+  "question": "Našli vědci i zkamenělý trus dinosaurů?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Ze zkamenělého trusu, kterému se říká koprolit, vědci poznají, co dinosauři jedli.",
+  "source": "generated",
+  "source_url": "https://museum.wa.gov.au/explore/dinosaur-discovery/dinosaur-poo/",
+  "source_excerpt": "Dinosaurs feeding habits can be revealed by studying fossil dung called coprolites.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-26"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-26",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Ano",
+   "b": "Ne"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "2247b92c-a26a-52e3-9972-62e338590f78",
+  "question": "Byla největší dinosauří vejce větší nebo menší než největší ptačí?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "I ta největší dinosauří vejce byla menší než největší známá ptačí vejce.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Dinosaur_egg",
+  "source_excerpt": "even the largest non-avian dinosaur eggs (Megaloolithus) are smaller than the largest known bird eggs",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-27"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-27",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Větší",
+   "b": "Menší"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "e3b245fe-651d-511a-b8fc-9aee67990dd9",
+  "question": "Měl edmontosaurus v tlamě víc zubů než ty nebo méně?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Edmontosaurus měl v tlamě stovky zubů.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Edmontosaurus",
+  "source_excerpt": "dental batteries that contained hundreds of teeth",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-28"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-28",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Víc",
+   "b": "Méně"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "03e45902-d8bf-5552-9d1c-0cf43a6fdd2f",
+  "question": "Měl brachiosaurus delší přední nohy nebo zadní?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Brachiosaurus měl neobvykle delší přední nohy než zadní.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Brachiosaurus",
+  "source_excerpt": "Atypically, Brachiosaurus had longer forelimbs than hindlimbs",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-29"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-29",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Přední",
+   "b": "Zadní"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "f682d61d-f363-5736-a7b7-8782433bccfc",
+  "question": "Měl velociraptor peří nebo šupiny?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Velociraptor byl opeřený masožravec, který chodil po dvou nohách.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Velociraptor",
+  "source_excerpt": "It was a bipedal, feathered carnivore with a long tail",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-30"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-30",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Šupiny",
+   "b": "Peří"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "9ff95574-cd7a-5e95-b96c-9d086655fdee",
+  "question": "Hledala si mláďata maiasaury jídlo sama nebo je krmili rodiče?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Maiasaura krmila svá mláďata, dokud byla v hnízdě.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Maiasaura",
+  "source_excerpt": "Collected data at the site indicated that Maiasaura fed its young while they were in the nest",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-31"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-31",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Sama",
+   "b": "Rodiče"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "aa9ad1a5-70a2-5073-91d0-d469c0316cc7",
+  "question": "Oviraptora našli u vajec. Kradl je nebo na nich seděl?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Oviraptor vejce nekradl, seděl na nich a zahříval je.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Oviraptor",
+  "source_excerpt": "the specimen was actually brooding the eggs at the time of death, not preying on them.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-32"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-32",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Kradl",
+   "b": "Seděl"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "92e8880a-ff1a-5c67-a57d-23ee93cccb47",
+  "question": "Byl létající ptakoještěr dinosaurus?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Ptakoještěři nejsou dinosauři, jsou to jejich blízcí příbuzní.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/Ptakoještěři",
+  "source_excerpt": "Ptakoještěři nejsou dinosauři, ve skutečnosti jsou společně s krokodýly jejich sesterskou skupinou.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-33"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-33",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Ano",
+   "b": "Ne"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "4bf9a61e-73bf-57ba-bf42-24ed39d805b1",
+  "question": "Našly se kosti dinosaurů jen na jednom světadílu nebo na všech?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Zkameněliny dinosaurů se našly na každém světadílu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Dinosaur",
+  "source_excerpt": "represented on every continent by both extant species (birds) and fossil remains",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-34"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-34",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Na jednom",
+   "b": "Na všech"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "200c3e9a-09ae-5aac-ac6f-21f373acd140",
+  "question": "K čemu měl Parasaurolophus dlouhý hřeben na hlavě?",
+  "topic": "Dinosauři",
+  "category": "family-dinosaurs",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Vědci si myslí, že hřebenem mohl vydávat hluboké zvuky.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Parasaurolophus",
+  "source_excerpt": "to have used its crest as a resonating chamber to produce low frequency sounds",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "dinosaurs-cs-35"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "dinosaurs-cs-35",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "K troubení",
+   "b": "K plavání"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "71dbb634-fa4e-5b4c-9b2d-6d6736f14daf",
+  "question": "Válí se prasata v bahně, když je jim horko nebo zima?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Když je horko, prasata se válí v bahně a tím se ochladí.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Pig",
+  "source_excerpt": "At higher temperatures, pigs lose heat by wallowing in mud or water via evaporative cooling, although it has been suggested that wallowing may serve other functions, such as protection from sunburn, ecto-parasite control, and scent-marking.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-01",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Horko",
+   "b": "Zima"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "8ccf07ce-67f2-5d15-90f8-88670f0e5f2e",
+  "question": "Co udělá lama, když se zlobí na jinou lamu?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Lamy po sobě někdy plivou, když chtějí jinou lamu usměrnit.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Llama",
+  "source_excerpt": "Llamas are very social herd animals, however, and sometimes spit at each other to discipline lower-ranked llamas.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-02",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Plivne",
+   "b": "Zaštěká"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "3e2b2280-a494-5692-afa1-45db12b8fe95",
+  "question": "Kam odtékají slzy z oka?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Slzy odtékají z oka malým kanálkem rovnou do nosu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Nasolacrimal_duct",
+  "source_excerpt": "The nasolacrimal duct (also called the tear duct) carries tears from the lacrimal sac of the eye into the nasal cavity.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-03",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Do nosu",
+   "b": "Do uší"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "03e43392-4cc5-5e5b-9bc0-7260b3d83fb5",
+  "question": "Kolikrát žvýká kráva stejné jídlo?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Kráva je přežvýkavec: jídlo se jí vrátí ze žaludku do pusy a žvýká ho podruhé.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Cud",
+  "source_excerpt": "Cud is a portion of food that returns from a ruminant's stomach to the mouth to be chewed for the second time.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-04"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-04",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Jednou",
+   "b": "Dvakrát"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "6f25cb4f-d18d-59a1-b69a-0efd022ee070",
+  "question": "Čím hroch rozhazuje svůj trus do okolí?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Hroch kaká a přitom točí ocasem, takže trus rozhází kolem sebe.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Hippopotamus",
+  "source_excerpt": "Hippos engage in \"muck-spreading\" which involves defecating while spinning their tails to distribute the faeces over a greater area.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-05"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-05",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Ocasem",
+   "b": "Čumákem"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "6c28c52c-d2fb-57a7-9798-7a2b3fc32ba2",
+  "question": "Čím si ještěrka gekon čistí oči?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Gekon nemá víčka a neumí mrkat, a tak si oči čistí olizováním.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Gecko",
+  "source_excerpt": "Since they cannot blink, species without eyelids generally lick their own brilles when they need to clear them of dust and dirt, in order to keep them clean and moist.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-06",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Jazykem",
+   "b": "Tlapou"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "12033712-b52f-5007-bfa5-a733dc3ccf00",
+  "question": "Které zvíře vůbec neumí zvracet?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Koně zvracet neumějí, a proto pro ně bývají potíže s trávením vážné.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Horse",
+  "source_excerpt": "Horses cannot vomit, so digestion problems can quickly cause colic, a leading cause of death.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-07"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-07",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Kůň",
+   "b": "Pes"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "1e385495-3108-57f2-b4b9-ed5c9334c902",
+  "question": "Smrdí pot na nohou sám od sebe?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Pot sám nesmrdí, zápach dělají bakterie, kterým se v potu daří.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Foot_odor",
+  "source_excerpt": "Sweat itself is odorless, but it creates a beneficial environment for certain bacteria to grow, producing odorous substances.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-08"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-08",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Ano",
+   "b": "Ne"
+  },
+  "correct_answer": "b",
+  "alternative_answers": []
+ },
+ {
+  "id": "f90f5183-63bd-548f-93d6-37489c099939",
+  "question": "Jedí králíci některé své vlastní bobky?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Králíci některé bobky znovu snědí, aby z tvrdé rostlinné potravy dostali víc živin.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Rabbit",
+  "source_excerpt": "To get nutrients out of hard to digest fiber, rabbits ferment fiber in the cecum (part of the gastrointestinal tract) and then expel the contents as cecotropes, which are reingested (cecotrophy or refection).",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-09"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-09",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Ano",
+   "b": "Ne"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "3cf784eb-af18-5a40-8f3c-500fdb17dc9f",
+  "question": "Kolikrát jde medvěd během zimního spánku na záchod?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Medvěd vydrží celý zimní spánek bez jídla, pití, čůrání i kakání.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Bear",
+  "source_excerpt": "Bears normally do not wake during their hibernation, and can go the entire period without eating, drinking, urinating, or defecating.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-10",
+    "shape": "two"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Ani jednou",
+   "b": "Každý den"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "318a03c2-274d-5233-a9b5-bb33b7d9cf7e",
+  "question": "Jak vypadají bobky vombata?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Vombat dělá bobky ve tvaru kostek.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Wombat",
+  "source_excerpt": "Wombats leave distinctive cube-shaped faeces.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-11"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-11",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Jako kostky",
+   "b": "Jako koule",
+   "c": "Jako hvězdy"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "e8399ef2-a9a3-5064-a3e4-098ee962bbc1",
+  "question": "Jakou barvu má tekutina, kterou se hroch chrání před sluncem?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Kůže hrocha vylučuje červenou tekutinu, která ho chrání před sluncem jako krém.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Hippopotamus",
+  "source_excerpt": "Their skin secretes a natural, red-coloured sunscreen substance that is sometimes referred to as \"blood sweat\" but is neither blood nor sweat.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-12",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Červenou",
+   "b": "Modrou",
+   "c": "Zelenou"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "e98d578f-c969-58ff-a6fd-a0ac26526e28",
+  "question": "Co jí mládě koaly, aby si zvyklo na listy?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Máma koala dá mláděti zvláštní řídký trus, který ho připraví na eukalyptové listy.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Koala",
+  "source_excerpt": "Around this time, the mother prepares it for a eucalyptus diet by producing a faecal pap that the joey eats from her cloaca.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-13"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-13",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Mámin trus",
+   "b": "Med",
+   "c": "Banány"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "7c5f58e5-23ab-5fe1-b553-74778cc56675",
+  "question": "Co vysune hvězdice z těla, když jí mušli?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Hvězdice pootevře mušli, vsune do ní svůj žaludek a jídlo tráví přímo tam.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Starfish",
+  "source_excerpt": "Grasping the shellfish, the starfish slowly pries open the prey's shell, overcoming the clam's adductor muscle, and inserts its everted stomach into the crack to digest the soft tissues.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-14",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Žaludek",
+   "b": "Jazyk",
+   "c": "Zuby"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "60c88a6a-6711-5cb6-b278-40f75658c55a",
+  "question": "Odkud stříká skunk smradlavou tekutinu?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Skunk má u zadku žlázy, ze kterých umí vystříknout hodně smradlavou tekutinu.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Skunk",
+  "source_excerpt": "They are known for their ability to spray a liquid with a strong, unpleasant scent from their anal glands.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-15"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-15",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Ze zadku",
+   "b": "Z pusy",
+   "c": "Z uší"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "decaa9f6-aa6c-528b-8813-4db33a1ab3a4",
+  "question": "Co sova po jídle vyvrhne zobákem ven?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Sova vyvrhuje chuchvalce zvané vývržky a bývá v nich hodně kostí.",
+  "source": "generated",
+  "source_url": "https://cs.wikipedia.org/wiki/V%C3%BDvr%C5%BEek",
+  "source_excerpt": "Vývržky sov obsahují oproti vývržkům dravců mnohem více kostí.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-16",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Kosti",
+   "b": "Vajíčka",
+   "c": "Listí"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "237ac0b3-4403-5ba5-9a0c-c0c19e92953d",
+  "question": "Čím zahání jeden americký sup nepřátele od hnízda?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Kondor krocanovitý vyvrhne napůl strávené smradlavé maso a většina nepřátel od hnízda uteče.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Turkey_vulture",
+  "source_excerpt": "Its primary form of defense is regurgitating semi-digested meat, a foul-smelling substance, which deters most creatures intent on raiding a vulture nest.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-17"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-17",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Zvracením",
+   "b": "Zpíváním",
+   "c": "Tancem"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "0b19d477-f900-572a-922f-1cfd7d6ee2df",
+  "question": "Kam putuje většina hlenu z nosu?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Většinu hlenu z nosu spolkneme, ani si toho nevšimneme.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Mucus",
+  "source_excerpt": "Mucociliary action carries it down from the nasal passages and up from the rest of the tract to the pharynx, with most of it being swallowed subconsciously.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-18"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-18",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Do břicha",
+   "b": "Do uší",
+   "c": "Do očí"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "ae22dfca-d681-5e5d-b4a6-88faf04a9bd2",
+  "question": "Co se dá vyrobit ze sloního trusu?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Ze sloního trusu se opravdu vyrábí papír, poprvé ho vyrobili v Keni.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Dung_paper",
+  "source_excerpt": "Dung paper was invented by Kenyan conservationist Mike Bugara by late 1996, using African elephant dung.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-19"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-19",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Papír",
+   "b": "Čokoláda",
+   "c": "Sklo"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "f45b53b8-c0ae-5aa8-adc4-f043f3958251",
+  "question": "Co vyjde z břicha ven, když si krkneš?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Při jídle a pití spolkneme vzduch a krknutím ho zase pustíme ven.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Burping",
+  "source_excerpt": "Most of the air that is swallowed during eating and drinking cannot be absorbed in the gastrointestinal tract and is vented by way of belching.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-20"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-20",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Vzduch",
+  "alternative_answers": [
+   "plyn",
+   "vzduch z břicha"
+  ]
+ },
+ {
+  "id": "acd13cb5-d74f-52e1-a2c7-811b811c47af",
+  "question": "Čím moucha ochutnává jídlo?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Moucha má chuťové buňky na nohou, takže jídlo ochutná, když po něm přejde.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Housefly",
+  "source_excerpt": "Houseflies have chemoreceptors, organs of taste, on the tarsi of their legs, so they can identify foods such as sugars by walking over them.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-21"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-21",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Nohama",
+  "alternative_answers": [
+   "nohami",
+   "nohy",
+   "nožičkama",
+   "nožičkami"
+  ]
+ },
+ {
+  "id": "fe18af8a-178c-58fb-a893-de515e534782",
+  "question": "Z čeho dělají někteří brouci koule, které pak koulejí?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Tito brouci koulejí kouli z trusu a zahrabou ji jako zásobu jídla.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Dung_beetle",
+  "source_excerpt": "The \"rollers\" roll and bury a dung ball either for food storage or for making a brooding ball.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-22"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-22",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Z trusu",
+  "alternative_answers": [
+   "trus",
+   "z hnoje",
+   "hnůj",
+   "z kravinců"
+  ]
+ },
+ {
+  "id": "97cd6972-d638-5c0d-88c1-e23d3d402930",
+  "question": "Z čeho je chuchvalec, který kočka občas vyzvrací?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Kočka si olizuje srst a přitom spolyká chlupy.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Hairball",
+  "source_excerpt": "Cats are especially prone to hairball formation since they groom themselves by licking their fur, and thereby ingest it.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-23"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-23",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Z chlupů",
+  "alternative_answers": [
+   "chlupy",
+   "ze srsti",
+   "srst"
+  ]
+ },
+ {
+  "id": "365f82b7-f8a2-5376-a092-eeadae94e33d",
+  "question": "Kdy nám nejvíc smrdí z pusy?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "V noci je pusa v klidu, a tak dech po probuzení obvykle smrdí víc.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Halitosis",
+  "source_excerpt": "Since the mouth is exposed to less oxygen and is inactive during the night, the odour is usually worse upon awakening (\"morning breath\").",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-24"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-24",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Ráno",
+  "alternative_answers": [
+   "po probuzení",
+   "ráno po probuzení",
+   "když se probudíme"
+  ]
+ },
+ {
+  "id": "a9cf1b4e-5b53-5275-867d-aaf753873129",
+  "question": "Kam leze lenochod, když potřebuje kakat?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Lenochod slézá ze stromu na zem, aby se vykakal, asi jednou za osm dní.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Sloth",
+  "source_excerpt": "Sloths descend about once every eight days to defecate on the ground.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-25"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-25",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na zem",
+  "alternative_answers": [
+   "dolů",
+   "dolů na zem",
+   "ze stromu dolů"
+  ]
+ },
+ {
+  "id": "81adba07-4c7c-51fe-8840-89c462d1b379",
+  "question": "Čím si žába pomáhá polknout jídlo?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Žába polyká jídlo celé a oči jí pomáhají tlačit ho dolů do krku.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Frog",
+  "source_excerpt": "Frogs generally seize and ingest food by protruding their adhesive tongue and then swallow the item whole, often using their eyeballs and extraocular muscles to help pushing down the throat, and their digestive system is extremely efficient at converting what they eat into body mass.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-26"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-26",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Očima",
+  "alternative_answers": [
+   "oči",
+   "očními bulvami"
+  ]
+ },
+ {
+  "id": "77e68933-85f0-55a1-8c52-fe1ff871abc1",
+  "question": "Odkud pouští beruška hořké kapky, když ji něco vyruší?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Vyrušená beruška se brání kapkami hořké tekutiny, které vypustí z kolen.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Coccinellidae",
+  "source_excerpt": "When disturbed, coccinellids further defend themselves with reflex bleeding, exuding drops from their tibio-femoral (knee) joints, effectively presenting predators with a sample of their toxic and bitter body fluid.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-27"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-27",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Z kolen",
+  "alternative_answers": [
+   "kolena",
+   "z nohou",
+   "nohy",
+   "z kolínek"
+  ]
+ },
+ {
+  "id": "841c7058-c89f-5e42-b48f-7d529728af36",
+  "question": "Po jaké zelenině můžeš čůrat růžově?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Barvivo z červené řepy může moč zbarvit do růžova až do červena.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Beeturia",
+  "source_excerpt": "Beeturia is the passing of red or pink urine after eating beetroots or foods colored with beetroot extract or beetroot betalain pigments.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-28"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-28",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Po řepě",
+  "alternative_answers": [
+   "řepa",
+   "červená řepa",
+   "po červené řepě"
+  ]
+ },
+ {
+  "id": "c23b1a63-1634-5f5d-b6b1-d57f0432f975",
+  "question": "Kdo odnáší trus mláďat z ptačího hnízda?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Trus ptačích mláďat bývá v obalu, takže ho rodiče snadno odnesou z hnízda.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Fecal_sac",
+  "source_excerpt": "A fecal sac (also spelled faecal sac) is a mucous membrane, generally white or clear with a dark end, that surrounds the feces of some species of nestling birds. It allows parent birds to more easily remove fecal material from the nest.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-29"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-29",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Rodiče",
+  "alternative_answers": [
+   "ptačí rodiče",
+   "máma a táta",
+   "dospělí ptáci",
+   "máma"
+  ]
+ },
+ {
+  "id": "ec241ebd-b86d-5d91-a3c2-049c399e262a",
+  "question": "Co šnekovi pomáhá lézt i po stěně?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Šnek si pod nohou dělá vrstvu slizu, která ho udrží na stěně a pomáhá mu posouvat se.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Snail",
+  "source_excerpt": "The snail's foot, in combination with the mucus layer it secretes, is critical to its use of sliding suction to attach to and move across various substrates at any angle.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-30"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-30",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Sliz",
+  "alternative_answers": [
+   "hlen",
+   "slizká noha",
+   "jeho sliz"
+  ]
+ },
+ {
+  "id": "821940f6-b08f-5065-a179-8cac6dc8ca94",
+  "question": "Čím hýbeš, aby se ti ucho samo čistilo od mazu?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Kůže v uchu pomalu posouvá maz ven a pohyb čelisti tomu pomáhá.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Earwax",
+  "source_excerpt": "Cleaning of the ear canal occurs as a result of the \"conveyor belt\" process of epithelial migration, aided by jaw movement.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-31"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-31",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Čelistí",
+  "alternative_answers": [
+   "čelist",
+   "pusou",
+   "bradou"
+  ]
+ },
+ {
+  "id": "226b0a80-dc35-50b9-b3ce-43b2a4370b33",
+  "question": "Co polykají někteří ptáci, aby si rozemleli tvrdé jídlo?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Zvířata bez zubů polykají kamínky, které jim pomáhají tvrdé jídlo rozdrtit.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Gizzard",
+  "source_excerpt": "Some animals that lack teeth will swallow stones or grit to aid in fragmenting hard foods.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-32"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-32",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Kamínky",
+  "alternative_answers": [
+   "kameny",
+   "písek",
+   "štěrk"
+  ]
+ },
+ {
+  "id": "63882495-0824-59a2-bf8d-d6e51fa79dce",
+  "question": "Na co si čůrají tuleni, aby se na slunci ochladili?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "medium",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Tuleni se při vyhřívání ochlazují tím, že si čůrají na zadní ploutve.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Urohidrosis",
+  "source_excerpt": "The term is also used to describe the analogous behaviour in seals that cool themselves while basking by urinating on their hind flippers.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-33"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-33",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na ploutve",
+  "alternative_answers": [
+   "ploutve",
+   "na zadní ploutve",
+   "zadní ploutve"
+  ]
+ },
+ {
+  "id": "e864a729-b799-51ee-a44b-cee058ad12f6",
+  "question": "Co udělá kočka se svým trusem?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Kočky mají vrozený zvyk svůj trus zahrabat, a proto jsou docela čistotné.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Cat",
+  "source_excerpt": "Their rigorous grooming habits and instinct to bury their bodily waste make them generally much less messy than other domesticated animals.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-34"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-34",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Zahrabe ho",
+  "alternative_answers": [
+   "zahrabe",
+   "zakope ho",
+   "zakope",
+   "zahrabe ho do písku"
+  ]
+ },
+ {
+  "id": "35ef9517-6144-569e-97d7-b3cc6c78111a",
+  "question": "Co vysmrkáš z nosu i s prachem, který se v něm chytil?",
+  "topic": "Fuj, ale pravda",
+  "category": "family-gross-but-true",
+  "difficulty": "easy",
+  "language": "cs",
+  "age_band": "kids_4_6",
+  "age_appropriate": "all",
+  "explanation": "Prach a bacily se v nose zachytí v hlenu a nedostanou se dál do těla.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Mucus",
+  "source_excerpt": "Small particles such as dust, particulate pollutants, and allergens, as well as infectious agents and bacteria are caught in the viscous nasal or airway mucus and prevented from entering the system.",
+  "tags": [
+   "family",
+   "kids-batch-cs-2026-12-20",
+   "gross-but-true-cs-35"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-5 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-batch-cs-2026-12-20",
+   "extra": {
+    "pilot_id": "gross-but-true-cs-35",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Sopel",
+  "alternative_answers": [
+   "sople",
+   "hlen",
+   "hleny",
+   "soply"
+  ]
+ }
+]

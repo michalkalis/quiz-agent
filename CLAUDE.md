@@ -2,7 +2,7 @@
 
 Voice-first AI quiz platform for hands-free trivia while driving.
 
-Layout: `apps/quiz-agent` (FastAPI backend) · `apps/quiz-pack-api` (order/generation, issue #33) · `apps/web-ui` · `apps/ios-app` (SwiftUI) · `packages/shared` (Pydantic models).
+Layout: `apps/quiz-agent` (FastAPI backend) · `apps/quiz-pack-api` (order/generation, issue #33) · `apps/ios-app` (SwiftUI) · `packages/shared` (Pydantic models).
 Why split: `quiz-agent` serves the live quiz hot path (must stay fast/cheap); `quiz-pack-api` runs slow, LLM-heavy pack generation — separate deploys so generation load can never degrade gameplay.
 
 ## Tasks & Indices
@@ -32,6 +32,10 @@ Stack-specific commands (iOS build / test / schemes, Fly.io deploy) live in the 
 
 **HTML artifacts only on explicit request** (user asks for a report/dashboard/recap) or when the content is genuinely visual (status board, dependency diagram). Never hand-write the HTML shell: write the content as plain markdown, then wrap it via `uv run scripts/md2report.py <in.md> [out.html]` — dark theme, sticky TOC, tables, `<details>`, status badges (`<span class="badge ok|warn|bad|info">`) come from the template. Output lands in `docs/artifacts/<slug>.html` (gitignored); reply `open <path>`. **MD = persistent. HTML = throwaway.**
 
+**Founder decisions go on a decision page, not in chat (founder, 2026-11-21).** When a session needs the founder's product/UX judgment, has any question about the product or a change to it, has variants or screenshots to show, or has two or more questions, run `/decide` (the skill holds the how). The chat reply is then ≤ 3 lines. **No exception for a quick question (founder, 2026-12-17):** whenever the session needs anything from the founder (a decision, an answer, an approval, an action), it goes on an opened page; a question written only in chat does not count, the founder does not see it. A session with nothing to decide or look at ends with the normal short reply.
+
+**Every page for the founder is commentable (founder, 2026-12-14).** Both templates (`md2report.py`, `decision_page.py`) let the founder comment on any block, on any selected text, and in a field right under the summary; the comments come back in the pasted block as `Komentáre:` lines, each quoting what it refers to. So: open every page with a short summary, build pages only through the two templates (a hand-written page loses commenting; extend `scripts/page_comments.py` if a block type is missing), and treat each comment as an instruction: act on it or answer it, never re-ask.
+
 **Length caps (fail loud, don't silently exceed):**
 - Issue plans `docs/issues/issue-NN-*.md` — ≤ ~300 lines; link research/artifacts instead of inlining them.
 - Handoffs — ≤ ~80 lines.
@@ -42,7 +46,7 @@ Stack-specific commands (iOS build / test / schemes, Fly.io deploy) live in the 
 
 New files go in their typed home — never at repo root, never as plan/research docs inside an app.
 
-- **Repo-root docs:** only `README.md`, `CLAUDE.md`, `CONTEXT.md`. (Out-of-scope root entries that stay: `pyproject.toml`, `uv.lock`, `.env*`, `chroma_data/`, `infra/`, `design/` — the live Pencil source `design/quiz-agent.pen`.)
+- **Repo-root docs:** only `README.md`, `CLAUDE.md`, `CONTEXT.md`. (Out-of-scope root entries that stay: `pyproject.toml`, `uv.lock`, `skills-lock.json` (agent skills installer lock, must stay at root), `.env*`, `chroma_data/`, `infra/`, `design/` — `design/quiz-agent.pen`, the Pen file, no longer in use.)
 - **Apps:** each `apps/*` keeps exactly one `README.md`; no plan/research/setup docs inside app source.
 - **Everything else under `docs/` by type:** issues → `docs/issues/` · research → `docs/research/` · HTML reports → `docs/artifacts/` · handoffs → `docs/handoffs/` (archive old ones in `docs/handoffs/archive/`) · test runs → `docs/testing/runs/` · setup guides → `docs/setup/` · design → `docs/design/`.
 - **Outdated docs** → `docs/archive/<area>/`, never deleted ad hoc (git history is the safety net).
@@ -111,7 +115,7 @@ If a task genuinely won't fit, split it at a clean boundary, commit what's valid
 Keep going while a step doesn't need the founder; stop only when you can't continue without them, or before anything destructive. A turn that ends in text alone is a progress report, not a done-state — finish the whole task you were given.
 Before asking the user for anything — a decision, an answer, or an action for them to perform — first confirm you genuinely can't resolve it better yourself from the code, conventions, or a sensible default. Most questions never need to reach them: decide what you can, state the assumption, and proceed.
 **Always decide product matters *with* the user** (UX, scope, feature behavior, monetization, vision) — these need their input even when a reasonable default exists.
-When you do need them, **ask interactively during the session** (e.g. an in-session question prompt) with enough context to answer without digging. Never bury a question for the user inside a plan/issue/handoff doc where it gets lost — surface it live.
+When you do need them, **ask on an opened `/decide` page** with enough context to answer without digging (founder, 2026-12-17: every ask, a single quick question too; never only in chat). Never bury a question for the user inside a plan/issue/handoff doc where it gets lost — surface it live.
 When the user must perform an action outside the code (set a secret or API key, change a console/dashboard setting, run an auth or login flow), give **exact, numbered, step-by-step instructions** and assume zero prior knowledge — they rarely know how on their own.
 
 ## Rules files

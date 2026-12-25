@@ -1,0 +1,472 @@
+[
+ {
+  "id": "8f6221d1-d1e4-45d9-a515-28efd061589f",
+  "category": "entertainment",
+  "difficulty": "medium",
+  "question": "Ktorý z týchto hercov nikdy nehral Batmana vo filme?",
+  "correct_answer": "Henry Cavill",
+  "possible_answers": {
+   "a": "George Clooney",
+   "b": "Henry Cavill",
+   "c": "Ben Affleck",
+   "d": "Robert Pattinson"
+  },
+  "explanation": "Henry Cavill hral Supermana, dokonca proti Batmanovi Bena Afflecka vo filme Batman v Superman. Aj George Clooney si plášť obliekol, vo filme Batman a Robin z roku 1997."
+ },
+ {
+  "id": "87c4c32b-470d-4120-b99b-08e49f044d93",
+  "category": "entertainment",
+  "difficulty": "medium",
+  "question": "Ktoré jedlo podľa autora hry inšpirovalo tvar postavičky Pac-Mana?",
+  "correct_answer": "pizza",
+  "possible_answers": {
+   "a": "pizza",
+   "b": "palacinka",
+   "c": "syr",
+   "d": "koláč"
+  },
+  "explanation": "Toru Iwatani vraj obedoval pizzu, vybral si z nej jeden kúsok a v tom, čo ostalo, uvidel Pac-Mana. Tvar zároveň pripomína zjednodušený japonský znak pre ústa."
+ },
+ {
+  "id": "b774a126-f87b-423b-995d-afbdb0171e9c",
+  "category": "entertainment",
+  "difficulty": "easy",
+  "question": "Akou krátkou vetou Pat a Mat oslavujú každú svoju opravu?",
+  "correct_answer": "A je to!",
+  "possible_answers": null,
+  "explanation": "Táto veta sa tak zapísala do pamäti, že seriál sa neskôr oficiálne volal priamo „...A je to!“. Väčšinou ju povedia práve vtedy, keď je výsledok najväčšia katastrofa."
+ },
+ {
+  "id": "ff989ef2-4861-43a5-a689-8f2ee89b1faa",
+  "category": "entertainment",
+  "difficulty": "easy",
+  "question": "Čo si Krtko vyrobil v úplne prvom filme o ňom?",
+  "correct_answer": "nohavice",
+  "possible_answers": null,
+  "explanation": "Krtko chcel nohavice s veľkými vreckami a zvieratá mu pomohli celou cestou od ľanu na poli až po hotové nohavice."
+ },
+ {
+  "id": "ff7849c7-9a42-4743-affc-d84f6b06829f",
+  "category": "entertainment",
+  "difficulty": "medium",
+  "question": "Aké plemeno psa je Scooby-Doo?",
+  "correct_answer": "nemecká doga",
+  "possible_answers": null,
+  "explanation": "Výtvarník Iwao Takamoto si nechal od chovateľa vysvetliť, ako vyzerá ideálna doga, a potom nakreslil opak. Preto má Scooby krivé nohy, sklonený chrbát a malú podsadenú bradu."
+ },
+ {
+  "id": "d6c93ed6-643c-4dfe-b238-fa25dc24a3fa",
+  "category": "extra-christmas",
+  "difficulty": "easy",
+  "question": "Aký tvar má mať jadrovník v jablku rozkrojenom na Štedrý večer, aby sme boli zdraví?",
+  "correct_answer": "hviezda",
+  "possible_answers": null,
+  "explanation": "Jadrovník jablka má prirodzene päť komôrok, takže hviezdička vyjde takmer vždy. Krížik alebo červík vraj veštia chorobu."
+ },
+ {
+  "id": "2f9f4550-a705-44e6-9e0e-3afe3b1cc885",
+  "category": "extra-christmas",
+  "difficulty": "medium",
+  "question": "V akom jazyku pôvodne vznikla koleda Tichá noc?",
+  "correct_answer": "v nemčine",
+  "possible_answers": null,
+  "explanation": "Ako Stille Nacht ju prvý raz zaspievali na Vianoce 1818 v rakúskom Oberndorfe pri Salzburgu. Dnes ju spievajú v stovkách jazykov."
+ },
+ {
+  "id": "9e6ff651-5904-43a2-9bf1-c6f6958bae4f",
+  "category": "extra-harry-potter",
+  "difficulty": "easy",
+  "question": "Kde v dome Dursleyovcov spával malý Harry?",
+  "correct_answer": "v komôrke pod schodmi",
+  "possible_answers": null,
+  "explanation": "Budúci najslávnejší čarodejník vyrastal v komôrke s pavúkmi. Izbu dostal až vtedy, keď sa Dursleyovci zľakli listov z Rokfortu."
+ },
+ {
+  "id": "10238bc7-4b2d-421a-898e-057478080b7b",
+  "category": "extra-harry-potter",
+  "difficulty": "easy",
+  "question": "S akým zvieraťom sa Harry rozprával v zoologickej záhrade?",
+  "correct_answer": "s hadom",
+  "possible_answers": null,
+  "explanation": "Bol to veľký had, ktorý nikdy nevidel svoju rodnú Brazíliu. Harry mu nevedomky otvoril terárium a dnu skončil bratranec Dudley."
+ },
+ {
+  "id": "d3fe5edc-2832-4702-bd56-42901baa5d63",
+  "category": "extra-harry-potter",
+  "difficulty": "easy",
+  "question": "Kam nechcel Harry, aby ho Triediaci klobúk zaradil?",
+  "correct_answer": "do Slizolinu",
+  "possible_answers": null,
+  "explanation": "Klobúk mu vravel, že by v Slizoline mohol byť veľký. Harry si však opakoval „len nie Slizolin“, a tak skončil v Chrabromile."
+ },
+ {
+  "id": "4a619afe-140e-49e2-9130-bc5547f0e4dc",
+  "category": "extra-harry-potter",
+  "difficulty": "medium",
+  "question": "Akú chuť mala kúzelnícka fazuľka, ktorú v prvom filme zjedol Dumbledore?",
+  "correct_answer": "ušný maz",
+  "possible_answers": {
+   "a": "sopeľ",
+   "b": "ušný maz",
+   "c": "mydlo",
+   "d": "zhnité vajce"
+  },
+  "explanation": "Dumbledore priznal, že po jednej zlej skúsenosti v mladosti sa im vyhýba, a tentoraz chytil ušný maz. Ani najväčší čarodejník nemá pri týchto fazuľkách šťastie."
+ },
+ {
+  "id": "6a696eea-8932-4d12-a69d-66c942f8295c",
+  "category": "food-everyday",
+  "difficulty": "easy",
+  "question": "Z mlieka ktorého zvieraťa sa vyrába hlavná zložka slovenskej bryndze?",
+  "correct_answer": "ovčie",
+  "possible_answers": null,
+  "explanation": "Slovenská bryndza má v EÚ chránené zemepisné označenie a musí obsahovať aspoň polovicu ovčieho syra. Zvyšok môže byť kravský."
+ },
+ {
+  "id": "6d822a82-5cdd-4071-b632-83f6d5fb5e61",
+  "category": "food-everyday",
+  "difficulty": "easy",
+  "question": "Ktorá zelenina dáva boršču jeho typickú červenú farbu?",
+  "correct_answer": "cvikla",
+  "possible_answers": null,
+  "explanation": "Boršč pochádza z Ukrajiny a UNESCO zapísalo ukrajinskú kultúru varenia boršču medzi svetové nehmotné dedičstvo."
+ },
+ {
+  "id": "2133f795-3230-48c2-9046-4ffc0b75a6f4",
+  "category": "food-everyday",
+  "difficulty": "easy",
+  "question": "Ktorý nápoj vznikol v Československu ako domáca náhrada za Coca-Colu?",
+  "correct_answer": "Kofola",
+  "possible_answers": null,
+  "explanation": "Československo si nemohlo dovoliť dovážať západné limonády, a tak chemici vyvinuli vlastný sirup. Kofola sa začala predávať v roku 1960 a dodnes ju mnohí pijú radšej než jej americký vzor."
+ },
+ {
+  "id": "aefe1a8c-596c-4854-957d-ee1eabfe5e5e",
+  "category": "food-everyday",
+  "difficulty": "medium",
+  "question": "Ktorú sladkú potravinu našli archeológovia v egyptských hrobkách po tisícročiach stále jedlú?",
+  "correct_answer": "med",
+  "possible_answers": null,
+  "explanation": "Med obsahuje veľmi málo vody a je mierne kyslý, takže v ňom baktérie neprežijú. Preto sa nepokazí ani vtedy, keď v pohári časom skryštalizuje."
+ },
+ {
+  "id": "37a93d66-07bd-464f-ae0e-5a2a947fbfcd",
+  "category": "food-everyday",
+  "difficulty": "hard",
+  "question": "Čo vo vnútri kukuričného zrna spôsobí, že pri ohriatí praskne?",
+  "correct_answer": "voda",
+  "possible_answers": null,
+  "explanation": "Kvapka vody v zrne sa zmení na paru, tlak roztrhne tvrdú šupku a škrob sa nafúkne do bielej chrumkavej peny. Preto vyschnutá stará kukurica už takmer nepraská."
+ },
+ {
+  "id": "bec8a35f-b0f5-4ba2-b6bf-5196191c6357",
+  "category": "food-everyday",
+  "difficulty": "hard",
+  "question": "Nárečové krumple pochádzajú z nemčiny. Čo to slovo doslova znamená?",
+  "correct_answer": "zemná hruška",
+  "possible_answers": null,
+  "explanation": "Nemecké Grundbirne znamená hruška zo zeme. Francúzi to vymysleli podobne, ich pomme de terre je zemné jablko."
+ },
+ {
+  "id": "1ed8d01d-88a3-4767-ace1-691bc77bc544",
+  "category": "geography-world",
+  "difficulty": "medium",
+  "question": "Ktoré z týchto hlavných miest neleží na Dunaji?",
+  "correct_answer": "Bukurešť",
+  "possible_answers": {
+   "a": "Viedeň",
+   "b": "Budapešť",
+   "c": "Belehrad",
+   "d": "Bukurešť"
+  },
+  "explanation": "Bukurešť leží na malej rieke Dâmbovița, asi 60 kilometrov od Dunaja, hoci Dunaj tvorí veľkú časť južnej hranice Rumunska. Belehrad leží na sútoku Dunaja so Sávou."
+ },
+ {
+  "id": "05a1326d-ea01-4499-961c-87060a2b99f9",
+  "category": "geography-world",
+  "difficulty": "easy",
+  "question": "Najvyšší vrch Poľska leží priamo na hranici s ktorou krajinou?",
+  "correct_answer": "So Slovenskom",
+  "possible_answers": {
+   "a": "S Českom",
+   "b": "So Slovenskom",
+   "c": "S Ukrajinou",
+   "d": "S Nemeckom"
+  },
+  "explanation": "Je to Rysy vo Vysokých Tatrách. Poliaci majú najvyšší bod krajiny (2 499 m) na hrebeni so Slovenskom a mnohí Slováci na Rysy chodia bez toho, aby to tušili."
+ },
+ {
+  "id": "535ae9b6-0ca2-4ab5-85e3-8e79b8b4f377",
+  "category": "geography-world",
+  "difficulty": "medium",
+  "question": "Prečo je Socha slobody v New Yorku zelená?",
+  "correct_answer": "zoxidovaná meď",
+  "possible_answers": null,
+  "explanation": "Socha je z tenkých medených plechov a pôvodne sa leskla hnedo ako nový hrniec. Za pár desaťročí ju vzduch a dážď pokryli zelenou patinou, rovnakou, akú majú medené strechy našich kostolov."
+ },
+ {
+  "id": "51d39e2a-264f-4108-ad91-4ed60efddab5",
+  "category": "geography-world",
+  "difficulty": "medium",
+  "question": "Ktorý slávny chrám v Barcelone sa stavia už vyše sto rokov?",
+  "correct_answer": "Sagrada Família",
+  "possible_answers": null,
+  "explanation": "Základný kameň položili v roku 1882 a Antoni Gaudí na nej pracoval až do smrti. Žeriavy nad ňou patria k Barcelone rovnako ako jej veže."
+ },
+ {
+  "id": "76306125-e014-45aa-a375-2fb381f2a9eb",
+  "category": "geography-world",
+  "difficulty": "hard",
+  "question": "Na čo pôvodne slúžila šikmá veža v Pise?",
+  "correct_answer": "zvonica",
+  "possible_answers": null,
+  "explanation": "Je to samostatne stojaca zvonica katedrály, ktorá stojí hneď vedľa nej, a hore visí sedem zvonov. Nakloniť sa začala už počas stavby, pretože stojí na mäkkej pôde."
+ },
+ {
+  "id": "cd6ae1cd-c703-469f-91ee-36a4f37c4d89",
+  "category": "geography-world",
+  "difficulty": "medium",
+  "question": "Pravda alebo nepravda: Big Ben je oficiálny názov slávnej hodinovej veže v Londýne.",
+  "correct_answer": "Nepravda",
+  "possible_answers": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "explanation": "Big Ben je v skutočnosti prezývka obrovského zvona, ktorý v nej odbíja hodiny. Veža sa od roku 2012 oficiálne volá Alžbetina veža, Elizabeth Tower."
+ },
+ {
+  "id": "d841ef75-0cbc-4b3a-8b96-7c4f6b98689f",
+  "category": "history",
+  "difficulty": "easy",
+  "question": "Kde si Kolumbus myslel, že pristál, keď sa doplavil do Ameriky?",
+  "correct_answer": "v Indii",
+  "possible_answers": null,
+  "explanation": "Kolumbus do smrti veril, že sa dostal do Indie. Preto domorodcov nazval Indiánmi a ostrovy v Karibiku dodnes voláme Západné Indie."
+ },
+ {
+  "id": "3a1c95f1-c3fa-4182-ae06-2fe936c9edae",
+  "category": "history",
+  "difficulty": "easy",
+  "question": "Na ktorom kopci je pochovaný Milan Rastislav Štefánik?",
+  "correct_answer": "Bradlo",
+  "possible_answers": null,
+  "explanation": "Mohylu na Bradle navrhol architekt Dušan Jurkovič. Bradlo leží neďaleko Štefánikovej rodnej obce Košariská."
+ },
+ {
+  "id": "e64bfd65-fff6-47dd-8051-cd9abcf2e233",
+  "category": "history",
+  "difficulty": "medium",
+  "question": "V akom obchode si ľudia mohli kúpiť prvú Coca-Colu?",
+  "correct_answer": "v lekárni",
+  "possible_answers": null,
+  "explanation": "Vymyslel ju lekárnik John Pemberton a ponúkal ju ako povzbudzujúci nápoj proti únave a bolesti hlavy. Prvé poháre sa čapovali pri pulte so sódovkou v lekárni v Atlante."
+ },
+ {
+  "id": "047c4147-2d4a-4641-a4bd-7ef95a7a8197",
+  "category": "history",
+  "difficulty": "medium",
+  "question": "Pri práci na ktorom vojenskom prístroji objavili, že mikrovlny ohrievajú jedlo?",
+  "correct_answer": "radar",
+  "possible_answers": null,
+  "explanation": "Inžinierovi Percymu Spencerovi sa pri pokusoch s radarom roztopila čokoládová tyčinka vo vrecku. Hneď skúsil aj kukuricu a tá sa mu rozpukla na popcorn."
+ },
+ {
+  "id": "19c9ca1e-e3f7-45c9-a03d-857d99e39604",
+  "category": "movies-music",
+  "difficulty": "easy",
+  "question": "Pravda, či nepravda: plyšový Krtko sa raz dostal až do vesmíru?",
+  "correct_answer": "Pravda",
+  "possible_answers": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "explanation": "V roku 2011 ho americký astronaut Andrew Feustel vzal raketoplánom Endeavour (misia STS-134) na Medzinárodnú vesmírnu stanicu. Celý let trval takmer 16 dní."
+ },
+ {
+  "id": "3de242b8-786d-4ef1-b1c5-57c75653a634",
+  "category": "movies-music",
+  "difficulty": "medium",
+  "question": "Ktorý český spevák naspieval úvodnú pieseň seriálu Včielka Maja aj po nemecky?",
+  "correct_answer": "Karel Gott",
+  "possible_answers": null,
+  "explanation": "Gott spieval pieseň o Maji po česky aj po nemecky. V Nemecku ju dodnes poznajú ako jeden z jeho najznámejších hitov."
+ },
+ {
+  "id": "2497dfbc-f69a-42e2-9f54-ade016c0c206",
+  "category": "movies-music",
+  "difficulty": "hard",
+  "question": "Kto ako prvý nahral pieseň I Will Always Love You, ktorú preslávila Whitney Houston?",
+  "correct_answer": "Dolly Parton",
+  "possible_answers": null,
+  "explanation": "Dolly Parton ju napísala ako rozlúčku so svojím hudobným partnerom. Whitney z nej o takmer dvadsať rokov neskôr vo filme Osobný strážca urobila svetový hit."
+ },
+ {
+  "id": "3c413f24-a9ba-42ef-a606-0d9989aac682",
+  "category": "movies-music",
+  "difficulty": "easy",
+  "question": "Pravda alebo nepravda: Miro Žbirka mal mamu Angličanku.",
+  "correct_answer": "Pravda",
+  "possible_answers": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "explanation": "Pravda, Mekyho mama pochádzala z Anglicka, takže doma počúval angličtinu od malička. Aj preto neskôr nahrával piesne a albumy po anglicky."
+ },
+ {
+  "id": "1d56249a-1f21-47b2-b6b7-2e80a30f7359",
+  "category": "science-nature",
+  "difficulty": "easy",
+  "question": "Kto má v tele viac kostí: novorodenec, alebo dospelý človek?",
+  "correct_answer": "Novorodenec",
+  "possible_answers": {
+   "a": "Novorodenec",
+   "b": "Dospelý človek"
+  },
+  "explanation": "Bábätko sa rodí s približne 300 kosťami a chrupavkami, ktoré časom zrastajú, napríklad v lebke či v kostrči. Dospelý ich má nakoniec už len 206."
+ },
+ {
+  "id": "f37503f3-a69f-441b-8460-84c2e8e48a27",
+  "category": "science-nature",
+  "difficulty": "medium",
+  "question": "Ktorá časť ľudského tela nemá žiadne krvné cievy?",
+  "correct_answer": "rohovka oka",
+  "possible_answers": {
+   "a": "ušný lalôčik",
+   "b": "rohovka oka",
+   "c": "špička nosa",
+   "d": "pery"
+  },
+  "explanation": "Rohovka musí byť dokonale priehľadná, preto v nej nie sú cievy. Kyslík berie priamo zo vzduchu a zo slz a výživu z tekutiny vnútri oka."
+ },
+ {
+  "id": "5e9e0f92-c67f-4b85-b520-34c17db01512",
+  "category": "science-nature",
+  "difficulty": "easy",
+  "question": "Pravda alebo nepravda: ráno sme o kúsok vyšší ako večer.",
+  "correct_answer": "Pravda",
+  "possible_answers": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "explanation": "Cez deň chrbticu stláča váha tela a medzistavcové platničky strácajú vodu, takže večer sme asi o centimeter nižší. Cez noc v ľahu sa platničky znova nasajú a ráno sme zase vyšší."
+ },
+ {
+  "id": "d97769f3-7f0e-4643-a748-e6e3307a4e48",
+  "category": "science-nature",
+  "difficulty": "hard",
+  "question": "Ktorú zo základných chutí mačky vôbec necítia?",
+  "correct_answer": "Sladkú",
+  "possible_answers": null,
+  "explanation": "Mačkám nefunguje receptor na sladkú chuť, čo pri mäsožravcovi nevadí. Keď si mačka pýta šľahačku alebo zmrzlinu, láka ju tuk, nie cukor."
+ },
+ {
+  "id": "3083fa66-fe80-427b-8dcc-9b11a50f6fa7",
+  "category": "science-nature",
+  "difficulty": "medium",
+  "question": "Akú farbu má koža ľadového medveďa pod jeho srsťou?",
+  "correct_answer": "Čiernu",
+  "possible_answers": null,
+  "explanation": "Koža ľadového medveďa je čierna a lepšie pohlcuje teplo. Ani jeho srsť v skutočnosti nie je biela: chlpy sú priesvitné a duté a biele sa nám len zdajú."
+ },
+ {
+  "id": "73115346-f57f-49e3-9bfc-3adf7b0a05b6",
+  "category": "science-nature",
+  "difficulty": "hard",
+  "question": "Koľko krčných stavcov má žirafa?",
+  "correct_answer": "sedem",
+  "possible_answers": null,
+  "explanation": "Rovnako ako človek aj myš, len každý jej stavec meria okolo 25 centimetrov."
+ },
+ {
+  "id": "1c7a59e2-5aba-4ef4-9af0-6173a9ee3386",
+  "category": "sports",
+  "difficulty": "hard",
+  "question": "Prečo sa hokejové puky pred zápasom dávajú do mrazničky?",
+  "correct_answer": "aby neskákali",
+  "possible_answers": null,
+  "explanation": "Zmrznutá guma stuhne, takže puk po ľade kĺže naplocho a neodskakuje ako loptička. Počas zápasu ho preto rozhodcovia často vymieňajú za čerstvo zmrazený."
+ },
+ {
+  "id": "d98fcde0-e398-4794-a5b7-bdd37748c8e3",
+  "category": "sports",
+  "difficulty": "medium",
+  "question": "Koľko najviac bodov sa dá v šípkach získať troma hodmi?",
+  "correct_answer": "180",
+  "possible_answers": null,
+  "explanation": "Hráč musí všetkými troma šípkami trafiť úzky prúžok trojnásobnej dvadsiatky, teda 3 × 60. Býčie oko v strede má pritom len 50 bodov, takže stred terča tu nepomôže."
+ },
+ {
+  "id": "519ecacb-b1d7-4905-b986-d85bfc397843",
+  "category": "sports",
+  "difficulty": "medium",
+  "question": "Ktoré číslo nasleduje v tenisovom skóre po tridsiatke?",
+  "correct_answer": "štyridsať",
+  "possible_answers": null,
+  "explanation": "Logika by kázala 45, ale tenis počíta 15, 30, 40. Podľa jednej teórie sa štyridsaťpäť časom skrátilo, lebo sa ľahšie vyslovovalo."
+ },
+ {
+  "id": "02c4e9b4-1679-4737-8972-5ce7515225a3",
+  "category": "sports",
+  "difficulty": "medium",
+  "question": "Prečo má golfová loptička na povrchu desiatky malých jamiek?",
+  "correct_answer": "aby letela ďalej",
+  "possible_answers": null,
+  "explanation": "Jamky rozvíria tenkú vrstvu vzduchu pri povrchu, takže za loptičkou ostane menší úplav a zmenší sa odpor vzduchu. Úplne hladká loptička by po rovnakom údere doletela zhruba len do polovice vzdialenosti."
+ },
+ {
+  "id": "515b6227-cbcd-473a-942d-ea20e4f21113",
+  "category": "sports",
+  "difficulty": "medium",
+  "question": "Ktorú trať zabehol Emil Zátopek na olympiáde v Helsinkách prvý raz v živote a hneď vyhral?",
+  "correct_answer": "maratón",
+  "possible_answers": {
+   "a": "maratón",
+   "b": "1500 metrov",
+   "c": "3000 metrov cez prekážky",
+   "d": "400 metrov"
+  },
+  "explanation": "V Helsinkách v roku 1952 vyhral Zátopek päťku aj desiatku a potom sa narýchlo prihlásil na maratón, ktorý dovtedy nikdy nebežal. Vyhral ho s olympijským rekordom a dodnes je jediný, kto získal všetky tri zlatá na jednej olympiáde."
+ },
+ {
+  "id": "742dc670-bdab-4f12-bf78-441aded1f509",
+  "category": "sports",
+  "difficulty": "medium",
+  "question": "Ktorý z týchto slovenských športovcov nikdy nezískal olympijské zlato?",
+  "correct_answer": "Peter Sagan",
+  "possible_answers": {
+   "a": "Anastasia Kuzminová",
+   "b": "Matej Tóth",
+   "c": "Peter Sagan",
+   "d": "Michal Martikán"
+  },
+  "explanation": "Sagan sa stal trikrát po sebe majstrom sveta v cestnej cyklistike, no na olympiáde v Riu 2016 išiel na horskom bicykli a po defekte skončil ďaleko od medailí. Kuzminová, Tóth aj Martikán olympijské zlato majú."
+ },
+ {
+  "id": "54155f8d-1815-4a1d-be82-6f2acead59dd",
+  "category": "sports",
+  "difficulty": "easy",
+  "question": "Na pamiatku čoho nosil Jaromír Jágr na drese číslo 68?",
+  "correct_answer": "Vpádu vojsk Varšavskej zmluvy",
+  "possible_answers": {
+   "a": "Hokejového víťazstva nad ZSSR v Grenobli",
+   "b": "Vpádu vojsk Varšavskej zmluvy",
+   "c": "Roku narodenia jeho otca",
+   "d": "Čísla dresu jeho detského idolu"
+  },
+  "explanation": "Číslo 68 pripomína rok 1968, keď vojská Varšavskej zmluvy obsadili Československo. V tom roku zomrel vo väzení aj Jágrov starý otec."
+ },
+ {
+  "id": "12ef0258-2085-4046-b14c-3cf7dce73843",
+  "category": "sports",
+  "difficulty": "medium",
+  "question": "Kto strelil víťazný gól Slovenska vo finále MS v hokeji 2002?",
+  "correct_answer": "Peter Bondra",
+  "possible_answers": {
+   "a": "Miroslav Šatan",
+   "b": "Peter Bondra",
+   "c": "Žigmund Pálffy",
+   "d": "Marián Hossa"
+  },
+  "explanation": "Bondra rozhodol finále v Göteborgu necelé dve minúty pred koncom na 4:3 a Slovensko získalo prvý titul majstrov sveta."
+ }
+]

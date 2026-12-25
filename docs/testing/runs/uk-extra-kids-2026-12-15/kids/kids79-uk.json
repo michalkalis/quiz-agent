@@ -1,0 +1,1538 @@
+[
+  {
+    "id": "7ce43407-1f4b-48f5-9c12-a00a04f09cb5",
+    "question": "З якої країни студія Mojang, яка створила Minecraft?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Mojang — шведська студія. А Minecraft став найпродаванішою відеогрою за всю історію.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Minecraft",
+    "source_excerpt": "developed and published by the Swedish company Mojang Studios",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-01"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "З Фінляндії",
+      "b": "Зі Швеції",
+      "c": "З Канади",
+      "d": "З Норвегії"
+    },
+    "correct_answer": "b",
+    "alternative_answers": []
+  },
+  {
+    "id": "4c1c6ff1-a69d-45d9-a05a-7827569e7071",
+    "question": "Як називалася гра Minecraft у найперших версіях?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Англійською вона звалася Cave Game, тобто «Печерна гра». Нинішню назву гра отримала трохи згодом.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Minecraft",
+    "source_excerpt": "the first known versions of the game, then called Cave Game",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-02"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Світ кубиків",
+      "b": "Кам'яне королівство",
+      "c": "Печерна гра",
+      "d": "Маленький шахтар"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "7d0cf168-718d-457f-a527-f2b37a1813d5",
+    "question": "Яка велика компанія купила Minecraft у 2014 році?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Microsoft купила і гру, і саму студію Mojang. Відтоді Mojang працює у складі Microsoft.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Minecraft",
+    "source_excerpt": "In November 2014, Mojang and the Minecraft intellectual property were purchased by Microsoft",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-03"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Microsoft",
+      "b": "Sony",
+      "c": "Nintendo",
+      "d": "Google"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "5f99bb1b-d0a8-4658-b9b6-2bdd99cf36a3",
+    "question": "Звуки летючого ґаста записали від справжньої домашньої тварини. Від якої?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Композитор гри C418 записав свого кота, коли той бурчав спросоння. Так котяче невдоволення стало голосом ґаста.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Ghast",
+    "source_excerpt": "ghast sounds are taken from his pet cat, who makes them when disturbed while sleeping",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-04"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Кіт",
+    "alternative_answers": [
+      "кота",
+      "кішка",
+      "кішки",
+      "котик",
+      "від кота"
+    ]
+  },
+  {
+    "id": "28dd018b-b237-44f9-8a9b-695fbd09b222",
+    "question": "Аксолотль із Minecraft — справжня тварина. У якій країні він живе в природі?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Дикі аксолотлі живуть лише в озерах біля міста Мехіко. У повну версію Minecraft їх додали 2021 року.",
+    "source": "generated",
+    "source_url": "https://uk.wikipedia.org/wiki/Аксолотль",
+    "source_excerpt": "Аксолотль у природі мешкає лише в прісних водах озер Сочімілко та Чалко в долині Мехіко.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-05"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "В Австралії",
+      "b": "У Китаї",
+      "c": "У Бразилії",
+      "d": "У Мексиці"
+    },
+    "correct_answer": "d",
+    "alternative_answers": []
+  },
+  {
+    "id": "964df502-f1bc-443d-ad3c-0d6672363b1b",
+    "question": "Що часто робить маленька панда в Minecraft?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Малята панд у грі раз у раз чхають. А малята слабких панд чхають ще частіше.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Panda",
+    "source_excerpt": "Tend to sneeze more often as babies than regular baby pandas, and have half the health of other pandas.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-06"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Чхає",
+    "alternative_answers": [
+      "чхати",
+      "чихає",
+      "чхає часто"
+    ]
+  },
+  {
+    "id": "900eba9a-2206-44d3-8b2a-4582666ea8c3",
+    "question": "Скільки триває в Minecraft один день разом із ніччю?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "За одну справжню годину в грі встигають минути три дні й три ночі.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Daylight_cycle",
+    "source_excerpt": "The daylight cycle is a 20-minute-long cycle in a world between two main light settings: day and night.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-07"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "5 хвилин",
+      "b": "20 хвилин",
+      "c": "Одну годину",
+      "d": "Дві години"
+    },
+    "correct_answer": "b",
+    "alternative_answers": []
+  },
+  {
+    "id": "e4080f60-e665-43a6-ba66-9113e3577189",
+    "question": "Що треба поставити на два снігові блоки, щоб ожив сніговий голем?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Згодиться вирізаний гарбуз або гарбузовий ліхтар. Без голови сніговик так і лишиться купкою снігу.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Snow_Golem",
+    "source_excerpt": "Snow golems are created by stacking two snow blocks vertically",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-08"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Гарбуз",
+    "alternative_answers": [
+      "вирізаний гарбуз",
+      "гарбуза",
+      "гарбузовий ліхтар"
+    ]
+  },
+  {
+    "id": "9d67c4d9-376b-4211-98c0-84e087f0af0a",
+    "question": "Справжній обсидіан — це вулканічне скло. На що в грі треба налити воду, щоб він з'явився?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "У природі обсидіан теж народжується з лави, яка дуже швидко охолола. Гра повторює це по-своєму.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Obsidian",
+    "source_excerpt": "It is created when water flows over a lava source, or as part of structures.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-09"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "На лаву",
+    "alternative_answers": [
+      "лава",
+      "лаву"
+    ]
+  },
+  {
+    "id": "2e5ac088-bd27-4893-bc63-39a4bc3dd84c",
+    "question": "Що роблять папуги в Minecraft, коли поруч грає музика?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Папуга танцює біля музичного автомата з платівкою. А ще папуги вміють наслідувати звуки ворожих мобів поблизу.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Parrot",
+    "source_excerpt": "Parrots will dance near a jukebox if a music disc is inserted into it.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-10"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Співають",
+      "b": "Засинають",
+      "c": "Танцюють",
+      "d": "Відлітають"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "412d5b3b-8618-49c2-867f-fb95ea4a545a",
+    "question": "Від кого тікає кріпер у Minecraft?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Кріпери тікають від котів і оцелотів, і навіть швидше, ніж женуться за гравцем. Кіт біля дому — чудовий охоронець.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Creeper",
+    "source_excerpt": "Creepers flee from ocelots and cats within a 6-block radius, with faster movement than when pursuing a player.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-11"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Від кота",
+      "b": "Від курки",
+      "c": "Від корови",
+      "d": "Від свині"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "2d96b637-7fe7-4b4b-ae0f-7b6460e9110d",
+    "question": "Якою стане вівця в Minecraft, якщо дати їй ім'я jeb_?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Її вовна по черзі переливається всіма кольорами фарб. Це лише красивий ефект для очей.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Sheep",
+    "source_excerpt": "If a sheep is named jeb_, its wool cycles through all dye colors in order.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-12"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Веселковою",
+    "alternative_answers": [
+      "райдужною",
+      "різнокольоровою",
+      "кольоровою",
+      "веселка",
+      "усіх кольорів"
+    ]
+  },
+  {
+    "id": "8fc2f441-1729-41d3-8474-2f6466e5f178",
+    "question": "Що станеться з твариною в Minecraft, якщо назвати її Dinnerbone?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Так само діє й ім'я Grumm. Такі сховані жарти розробників гравці називають пасхалками.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Name_Tag",
+    "source_excerpt": "Any mob that receives the name \"Dinnerbone\" or \"Grumm\" is rendered upside down.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-13"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Стане велетнем",
+      "b": "Почне літати",
+      "c": "Стане невидимою",
+      "d": "Перевернеться догори ногами"
+    },
+    "correct_answer": "d",
+    "alternative_answers": []
+  },
+  {
+    "id": "3caf10ee-b217-42f4-85b6-560519452e82",
+    "question": "Що робить лама в Minecraft, коли на неї нападають?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Лама відповідає плювком. А на вовків лами плюються навіть без причини.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Llama",
+    "source_excerpt": "If attacked, it will retaliate using its spit.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-14"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Плюється",
+    "alternative_answers": [
+      "плює",
+      "плюватися",
+      "плювається"
+    ]
+  },
+  {
+    "id": "3818263c-2983-4cbd-a9bd-0026344a83d3",
+    "question": "Який завбільшки один блок у Minecraft, якщо міряти справжніми метрами?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Кожен блок — куб метр на метр на метр. Тож будинок у грі легко порівняти зі справжнім.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Block",
+    "source_excerpt": "The size of a block defaults to 1 cubic meter but can be resized via models.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-15"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Півметра",
+      "b": "Один метр",
+      "c": "Три метри",
+      "d": "Двадцять сантиметрів"
+    },
+    "correct_answer": "b",
+    "alternative_answers": []
+  },
+  {
+    "id": "29e71af1-69b3-4cfa-a78b-fd130bfa0b52",
+    "question": "Куди повертається черепаха в Minecraft, щоб відкласти яйця?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Хоч би як далеко вона запливла, черепаха пливе до місця, де сама з'явилася на світ.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Turtle",
+    "source_excerpt": "No matter how far away the turtle is, it always attempts to return to its home position to lay its eggs after breeding.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-16"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "На свій рідний пляж",
+      "b": "На найближчий острів",
+      "c": "До гравця",
+      "d": "На дно моря"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "913ae309-a0b1-4fed-a1de-110fc56e684c",
+    "question": "Куди завжди дивляться соняшники в Minecraft?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Тому соняшник допомагає не заблукати, коли сонця не видно. Сонце в грі теж сходить на сході.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Sunflower",
+    "source_excerpt": "Sunflowers always face east, making them useful for navigation if the sun is not visible.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-17"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "На схід",
+      "b": "На захід",
+      "c": "На гравця",
+      "d": "На північ"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "fa1d609b-8589-4ece-b221-6d6097bf846a",
+    "question": "Куди вказує стрілка компаса в Minecraft?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Справжній компас показує на північ. А в грі стрілка веде до точки появи, звідки починають нові гравці.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Compass",
+    "source_excerpt": "A compass is an item that points in the horizontal direction of the Overworld's spawn point.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-18"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "На північ",
+      "b": "На найближче село",
+      "c": "На точку появи у світі",
+      "d": "На закопаний скарб"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "7f5cb88b-0db6-48af-8f98-93d5ad9aacab",
+    "question": "Скільки шматків має торт у Minecraft?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Торт ставлять на землю й відкушують по шматку. Тож одним тортом можна пригостити цілу компанію.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Cake",
+    "source_excerpt": "It can be eaten by placing and using it, with each use consuming one of its seven slices.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-19"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Сім",
+    "alternative_answers": [
+      "7",
+      "сім шматків"
+    ]
+  },
+  {
+    "id": "2f0b7d43-f05c-402f-82e4-935db4f11ae0",
+    "question": "Яке прізвисько має Маркус Перссон, який створив Minecraft?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Нотч сам зробив перші версії гри 2009 року. Потім разом із другом він заснував студію Mojang.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Minecraft",
+    "source_excerpt": "The game was originally created by Markus \"Notch\" Persson using the Java programming language.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-20"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Нотч",
+    "alternative_answers": [
+      "Notch",
+      "Ноч"
+    ]
+  },
+  {
+    "id": "26e6d09e-3ba6-44d6-bb90-8259951389ed",
+    "question": "Що треба поставити під вуликом у Minecraft, щоб бджоли не сердилися?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Дим від багаття заспокоює бджіл, і тоді можна спокійно брати мед. Тільки диму ніщо не повинно заважати.",
+    "source": "generated",
+    "source_url": "https://minecraft.wiki/w/Beehive",
+    "source_excerpt": "unless there is a fire directly beneath it or a lit campfire within five blocks below",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-21"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Багаття",
+    "alternative_answers": [
+      "вогнище",
+      "вогонь",
+      "багаття під вуликом"
+    ]
+  },
+  {
+    "id": "612eb207-ddcd-4bc4-871b-767d06fd73ba",
+    "question": "Який актор зіграв Стіва у фільмі про Minecraft 2025 року?",
+    "topic": "Minecraft",
+    "category": "family-minecraft",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "У фільмі Стів багато років живе у світі Minecraft. Колись він продавав дверні ручки.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/A_Minecraft_Movie",
+    "source_excerpt": "Jack Black as Steve, a former doorknob salesman who has spent years living in the Overworld",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "mc-22"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Дуейн Джонсон",
+      "b": "Раян Рейнольдс",
+      "c": "Кріс Пратт",
+      "d": "Джек Блек"
+    },
+    "correct_answer": "d",
+    "alternative_answers": []
+  },
+  {
+    "id": "04fb701c-3d61-47a5-9cef-43334aec8207",
+    "question": "Що майстрував засновник LEGO, перш ніж почав робити іграшки?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Він робив і їхні крихітні моделі. Саме ці маленькі драбинки й дошки підказали йому ідею іграшок.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Lego",
+    "source_excerpt": "it was these tiny stepladders and ironing boards that inspired him to make toys",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-01"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Човни",
+      "b": "Годинники",
+      "c": "Драбини й прасувальні дошки",
+      "d": "Взуття"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "6855c802-0aae-410b-8386-e98c4c88c6f2",
+    "question": "Яку іграшкову тваринку з дзьобом, що відкривається, придумав засновник LEGO 1935 року?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Коли качку тягнули за собою, її дзьоб відкривався й закривався. Її робили аж до 1960 року.",
+    "source": "generated",
+    "source_url": "https://www.legohouse.com/en-gb/press-releases/exclusive-product-series",
+    "source_excerpt": "It has a moving beak which opens and closes when the duck is pulled back and forth.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-02"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Качку",
+    "alternative_answers": [
+      "качка",
+      "каченя",
+      "качечку"
+    ]
+  },
+  {
+    "id": "293346c9-6a67-4330-b718-d504b7731dec",
+    "question": "Назва LEGO складена з двох данських слів. Що вони означають?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Данською це leg godt. Назву вибрали 1934 року на конкурсі серед працівників фабрики.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Lego",
+    "source_excerpt": "The name is a contraction of \"leg godt\" (\"play well\"), chosen in a 1934 staff contest.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-03"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Грайся добре",
+    "alternative_answers": [
+      "грай добре",
+      "добре грайся",
+      "гратися добре",
+      "грати добре"
+    ]
+  },
+  {
+    "id": "4c99e680-bcb2-49d0-87f0-979c6c9e0670",
+    "question": "Чи з'єднається кубик LEGO 1958 року з кубиком, купленим сьогодні?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Форма кубика не змінилася від 1958 року. Тож старі бабусині кубики підходять до твоїх.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Lego",
+    "source_excerpt": "Lego bricks from 1958 still interlock with those made presently.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-04"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Ні, старий більший",
+      "b": "Так, вони з'єднаються",
+      "c": "Ні, старий менший"
+    },
+    "correct_answer": "b",
+    "alternative_answers": []
+  },
+  {
+    "id": "8a107ade-3602-4ae4-ad66-12080a4d8ab4",
+    "question": "Чому перші мініфігурки LEGO мали просте обличчя: дві крапки й усмішку?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Хто такий чоловічок, мала вирішувати уява дитини. Перші сучасні мініфігурки з'явилися 1978 року.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Lego_minifigure",
+    "source_excerpt": "determined by the child's imagination and play",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-05"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Бо так дешевше",
+      "b": "Бо фарби забракло",
+      "c": "Щоб дитина сама вигадала, хто це",
+      "d": "Через помилку на фабриці"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "39bb6a57-f0a4-44c3-a9a3-7321269cb91e",
+    "question": "З чого роблять пластик для LEGO-дерев, кущиків і листочків?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Це пластик із рослин, і перші такі деталі вийшли 2018 року. Виходить, рослини з рослин.",
+    "source": "generated",
+    "source_url": "https://www.lego.com/en-ae/aboutus/news/2019/october/lego-plants-made-from-plants",
+    "source_excerpt": "Production has started on a range of sustainable LEGO® elements made from plant-based plastic sourced from sugarcane.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-06"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "З картоплі",
+      "b": "З морських водоростей",
+      "c": "Із соснової живиці",
+      "d": "З цукрової тростини"
+    },
+    "correct_answer": "d",
+    "alternative_answers": []
+  },
+  {
+    "id": "a9bb5a34-22ac-4291-abd7-a5c26a113b77",
+    "question": "На яку планету полетіли три фігурки LEGO на космічному апараті «Юнона»?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Фігурки зробили з алюмінію, щоб вони витримали політ. Серед них учений Галілей із телескопом.",
+    "source": "generated",
+    "source_url": "https://www.jpl.nasa.gov/news/juno-spacecraft-to-carry-three-figurines-to-jupiter-orbit/",
+    "source_excerpt": "Three LEGO figurines representing the Roman god Jupiter, his wife Juno and Galileo Galilei",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-07"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Юпітер",
+    "alternative_answers": [
+      "на Юпітер",
+      "до Юпітера"
+    ]
+  },
+  {
+    "id": "8df5bdaa-e029-4099-9269-9923ac4ec8d9",
+    "question": "У скільки разів кубик DUPLO довший за звичайний кубик LEGO?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Він удвічі більший і в довжину, і в ширину, і у висоту. І все одно з'єднується зі звичайними кубиками.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Lego_Duplo",
+    "source_excerpt": "Duplo bricks are twice the size of traditional Lego bricks in each of their three dimensions.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-08"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Удвічі",
+    "alternative_answers": [
+      "вдвічі",
+      "у два рази",
+      "в два рази",
+      "у два",
+      "два",
+      "2"
+    ]
+  },
+  {
+    "id": "c9c850a4-878e-4835-9c3e-9d8ed9cd7777",
+    "question": "Яку будівлю LEGO випустила 2022 року як свій найвищий на той час набір?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Зібрана вежа заввишки 149 сантиметрів, тобто вища за багатьох першокласників.",
+    "source": "generated",
+    "source_url": "https://www.lego.com/en-ae/aboutus/news/2022/november/lego-eiffel-tower-set",
+    "source_excerpt": "The LEGO Group has today revealed its tallest build yet – the breath-taking new LEGO® Eiffel tower set.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-09"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Ейфелеву вежу",
+      "b": "Біг-Бен",
+      "c": "Статую Свободи",
+      "d": "Пізанську вежу"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "7275d18c-fe7d-4e53-b168-034fee12e633",
+    "question": "Що сховано знизу в кубику LEGO, щоб він міцно тримався?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Трубочки з'явилися 1958 року. Вони обхоплюють пупирці іншого кубика, і споруда не розвалюється.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Lego",
+    "source_excerpt": "with hollow tubes in the underside for better interlocking capability",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-10"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Порожні трубочки",
+      "b": "Магніти",
+      "c": "Клей",
+      "d": "Пружинки"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "e7ba2078-e380-41cf-8d9e-02bd462f1335",
+    "question": "З якої країни прийшла ідея пластикових кубиків, які згодом стали LEGO?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Британська фірма Kiddicraft робила кубики, що самі зчіплюються. Засновник LEGO зробив свої кубики за їхнім зразком.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Kiddicraft",
+    "source_excerpt": "Kiddicraft was a British toy company and brand",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-11"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "З Німеччини",
+      "b": "Зі США",
+      "c": "З Британії",
+      "d": "З Японії"
+    },
+    "correct_answer": "c",
+    "alternative_answers": []
+  },
+  {
+    "id": "d2330a07-c411-46bd-8ae0-81f6a1d4b2b8",
+    "question": "Як називаються парки розваг LEGO, де все збудовано з кубиків?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Перший такий парк відкрили 1968 року в данському містечку Біллунн, де й народилася LEGO.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Lego",
+    "source_excerpt": "the first Legoland Park was opened in Billund",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-12"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Леголенд",
+    "alternative_answers": [
+      "LEGOLAND",
+      "Леголенди"
+    ]
+  },
+  {
+    "id": "7052413c-943c-419f-88fb-0e120bbc0b14",
+    "question": "Кому й досі належить компанія LEGO?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Компанія переходить від покоління до покоління. Нею й сьогодні володіє родина Оле Кірка Крістіансена.",
+    "source": "generated",
+    "source_url": "https://www.lego.com/en-us/aboutus/lego-group/the-lego-group-history",
+    "source_excerpt": "The company has since passed from generation to generation and is to this day still owned by the Kirk Kristiansen family.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-13"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Уряду Данії",
+      "b": "Родині засновника",
+      "c": "Компанії Disney",
+      "d": "Дитячому клубу фанатів"
+    },
+    "correct_answer": "b",
+    "alternative_answers": []
+  },
+  {
+    "id": "48055b0a-b887-47a9-bada-fd6f12407b32",
+    "question": "Як з'явилися перші набори LEGO Minecraft?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Студія Mojang виклала ідею на сайті LEGO, і фанати за два дні дали їй десять тисяч голосів.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Lego_Minecraft",
+    "source_excerpt": "the signature objective was achieved within 2 days",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-14"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Їх замовив музей",
+      "b": "Їх придумав робот",
+      "c": "Їх виграли в лотерею",
+      "d": "Фанати проголосували за ідею"
+    },
+    "correct_answer": "d",
+    "alternative_answers": []
+  },
+  {
+    "id": "03bb4662-3288-4a8d-a31e-b00becff9c9a",
+    "question": "Набори за яким фільмом LEGO почала випускати 1999 року?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Це були одні з перших наборів LEGO з чужими героями. Того ж року вийшов і DUPLO з Вінні-Пухом.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Lego",
+    "source_excerpt": "the first Lego products featuring licensed intellectual property",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-15"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "«Зоряні війни»",
+      "b": "«Гаррі Поттер»",
+      "c": "«Людина-павук»",
+      "d": "«Тачки»"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "ae1c673e-0e1f-4356-a14d-39b68ac78406",
+    "question": "2006 року LEGO вважали найбільшим у світі виробником цих гумових кружечків. Що це?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Це крихітні шини для машинок LEGO. Фабрика робила їх сотні мільйонів на рік.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Lego",
+    "source_excerpt": "Lego could also be considered the world's number-one tyre manufacturer; the factory produces about 306 million small rubber tyres a year.",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-16"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "Шини",
+    "alternative_answers": [
+      "шина",
+      "колеса",
+      "покришки",
+      "гумові шини"
+    ]
+  },
+  {
+    "id": "9e4dbf69-1cd8-43cb-aca4-e923369c6737",
+    "question": "У якій сусідній з Україною країні є фабрика, де відливають кубики LEGO?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Кубики відливають у формах в угорському місті Ньїредьгаза, так само як і в данському Біллунні.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Lego",
+    "source_excerpt": "Moulding is done in Billund, Denmark; Nyíregyháza, Hungary",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-17"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "У Польщі",
+      "b": "У Румунії",
+      "c": "У Молдові",
+      "d": "В Угорщині"
+    },
+    "correct_answer": "d",
+    "alternative_answers": []
+  },
+  {
+    "id": "56cce213-35c7-4f65-a3c1-bee3e2de0f33",
+    "question": "1997 року хвиля змила з корабля контейнер LEGO. Що з нього досі знаходять на пляжах Англії?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "У контейнері було майже п'ять мільйонів деталей, чимало з них морських. Їх і досі знаходять, найчастіше після бурі.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Tokio_Express",
+    "source_excerpt": "octopuses, dragons, flippers and flowers",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-18"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Космонавтів",
+      "b": "Машинки й літачки",
+      "c": "Лицарські замки",
+      "d": "Восьминогів і драконів"
+    },
+    "correct_answer": "d",
+    "alternative_answers": []
+  },
+  {
+    "id": "c4025851-93f7-4206-a914-bd0763f43997",
+    "question": "Для кого LEGO зробила особливі кубики, пупирці яких складаються в літери?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Пупирці розташовані як точки шрифту Брайля, який читають пальцями. Надрукована літера дає змогу гратися разом і зрячим дітям.",
+    "source": "generated",
+    "source_url": "https://www.lego.com/en-de/braille-bricks/everything-you-need-to-know",
+    "source_excerpt": "studs arranged to correspond to numbers and letters in the braille system",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-19"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Для незрячих дітей",
+      "b": "Для малюків до року",
+      "c": "Для космонавтів",
+      "d": "Для вчителів математики"
+    },
+    "correct_answer": "a",
+    "alternative_answers": []
+  },
+  {
+    "id": "9ecd33c2-76a7-4026-86c8-939d8fc26cea",
+    "question": "Що збудував син засновника LEGO біля містечка Біллунн 1961 року?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "medium",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "Це була приватна злітна смуга з ангаром. Згодом на її місці виріс справжній аеропорт Біллунн.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/Billund_Airport",
+    "source_excerpt": "established a private 800-meter long runway and hangar",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-20"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "multi"
+      }
+    },
+    "type": "text_multichoice",
+    "possible_answers": {
+      "a": "Зоопарк",
+      "b": "Злітну смугу для літаків",
+      "c": "Залізницю",
+      "d": "Хмарочос"
+    },
+    "correct_answer": "b",
+    "alternative_answers": []
+  },
+  {
+    "id": "63bddb31-bb12-4acc-97d3-ed47a6d04cd7",
+    "question": "З якого матеріалу LEGO робила іграшки, доки не перейшла на пластик?",
+    "topic": "LEGO",
+    "category": "family-lego",
+    "difficulty": "easy",
+    "language": "uk",
+    "age_band": "kids_7_9",
+    "age_appropriate": "all",
+    "explanation": "1960 року згорів склад із дерев'яними іграшками. Після цього LEGO залишила тільки пластикові.",
+    "source": "generated",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Lego",
+    "source_excerpt": "A warehouse fire destroyed most of Lego's wooden toy inventory",
+    "tags": [
+      "family",
+      "uk-kids-2026-12-15",
+      "lg-21"
+    ],
+    "generation_metadata": {
+      "model": "claude-opus-5-5 (subscription session)",
+      "pipeline": "kids",
+      "generation_flow": "uk-kids-2026-12-15",
+      "extra": {
+        "shape": "open"
+      }
+    },
+    "type": "text",
+    "possible_answers": null,
+    "correct_answer": "З дерева",
+    "alternative_answers": [
+      "дерево",
+      "дерев'яні",
+      "з деревини",
+      "деревина"
+    ]
+  }
+]

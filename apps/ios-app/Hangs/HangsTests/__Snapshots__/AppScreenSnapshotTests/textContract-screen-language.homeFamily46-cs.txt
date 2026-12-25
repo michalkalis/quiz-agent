@@ -1,0 +1,48 @@
+# texts
+setup-voice
+Hlasem
+Poslouchá povely
+setup-timed
+Na čas
+Bez odpočtu
+setup-kids
+S dětmi
+4–6
+7–9
+10–12
+Věk
+4–6
+Věk
+4–6
+Dinosaury
+Fuj, ale pravda
+Tvoje telo
+Téma
+Dinosaury
+Téma
+Dinosaury
+Hlasitost
+Všechna nastavení kvízu
+Profil
+trubbo
+Nastavení
+Odpovídáš ty, děti hádají s tebou.
+Start s dětmi
+# identifiers
+home.tile.voice
+home.tile.timed
+home.kids
+home.band.menu
+home.band.kids_4_6
+home.band.kids_7_9
+home.band.kids_10_12
+home.topic.menu
+home.topic.family-dinosaurs
+home.topic.family-gross-but-true
+home.topic.family-your-body
+home.volume
+home.allSettings
+home.profile
+home.settings
+home.family.adultAnswers
+home.startFamily

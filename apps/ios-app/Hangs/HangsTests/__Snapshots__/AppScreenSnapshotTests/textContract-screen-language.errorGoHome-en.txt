@@ -1,0 +1,11 @@
+# texts
+OOPS
+Quiz ended
+This quiz is no longer active. Start a new quiz.
+Go Home
+# identifiers
+error.root
+error.icon
+error.title
+error.description
+error.home

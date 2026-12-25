@@ -51,11 +51,13 @@ Both default off until validated against the founder's 36-rating ground truth.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 
 import sentry_sdk
 
 from app import feature_flags
+from app.audience import is_child
 from app.orchestrator.context import OrderContext, StageResult
 from app.orchestrator.progress_sink import ProgressSink
 from app.scoring import craft_guards
@@ -70,8 +72,16 @@ from app.scoring.multi_model_scorer import (
     compute_distractor_quality,
     is_judge_verdict,
 )
+from app.verification.casual_player import (
+    CasualPlayerChecker,
+    CasualVerdict,
+    stamp_verdict,
+)
 
 logger = logging.getLogger(__name__)
+
+# #201: in-flight bound for the casual-player calls (same as answerability).
+_MAX_CONCURRENT_CASUAL_CHECKS = 8
 
 
 class JudgePanelUnavailable(RuntimeError):
@@ -161,6 +171,13 @@ def _shadow_veto_reason(model_scores: list[dict]) -> str | None:
     return None
 
 
+def _plain_stem_written(q) -> bool:
+    """#261: the question came from a prompt carrying the plain-stem rule (the
+    open puzzle slice and the kids prompt keep their own shape)."""
+    meta = q.generation_metadata
+    return meta is not None and "plain_stem" in meta.extra
+
+
 class ScoringStage:
     """Scores via MultiModelScorer; drops questions below the quality gate.
 
@@ -176,8 +193,51 @@ class ScoringStage:
 
     name = "scoring"
 
-    def __init__(self, scorer: MultiModelScorer | None) -> None:
+    def __init__(
+        self,
+        scorer: MultiModelScorer | None,
+        casual_checker: CasualPlayerChecker | None = None,
+    ) -> None:
         self._scorer = scorer
+        # #201: optional "casual player" check, gated per category by
+        # CASUAL_PLAYER_GATE / CASUAL_PLAYER_CATEGORIES. Lives here (not in
+        # its own stage) because scoring runs after verification attaches the
+        # direct-mode source, and TopUpStage reuses this same instance.
+        self._casual_checker = casual_checker
+
+    async def _casual_verdicts(
+        self, questions: list, audience: str | None = None
+    ) -> dict[str, CasualVerdict]:
+        """Verdicts for the questions the check covers; failures are omitted.
+
+        Fail-open inside a fail-closed stage: a checker error keeps the
+        question and never counts toward ``judge_failures``. A child-band
+        ``audience`` (#236) is judged for that band; an adult call is made
+        exactly as before.
+        """
+        band = {"audience": audience} if is_child(audience) else {}
+        if self._casual_checker is None:
+            return {}
+        covered = [
+            q for q in questions if feature_flags.casual_player_applies(q.category)
+        ]
+        if not covered:
+            return {}
+        floor = feature_flags.casual_player_floor()
+        semaphore = asyncio.Semaphore(_MAX_CONCURRENT_CASUAL_CHECKS)
+
+        async def _one(q):
+            async with semaphore:
+                return await self._casual_checker.check(q, floor, **band)
+
+        results = await asyncio.gather(
+            *(_one(q) for q in covered), return_exceptions=True
+        )
+        return {
+            q.id: r
+            for q, r in zip(covered, results)
+            if isinstance(r, CasualVerdict) and r.pct is not None
+        }
 
     async def run(self, ctx: OrderContext, sink: ProgressSink) -> StageResult:
         if not ctx.questions:
@@ -188,6 +248,9 @@ class ScoringStage:
 
         judges_on = self._scorer is not None
         scores_by_id: dict = {}
+        # #236: a child-band pack is judged for its band (same judges, quorum
+        # and gate); an adult call carries no audience, exactly as before.
+        band = {"audience": ctx.audience} if is_child(ctx.audience) else {}
         if judges_on:
             payload = [
                 {
@@ -200,7 +263,7 @@ class ScoringStage:
                 }
                 for q in ctx.questions
             ]
-            results = await self._scorer.score_batch(payload)
+            results = await self._scorer.score_batch(payload, **band)
             scores_by_id = {
                 r.get("id"): r.get("model_scores", [])
                 for r in results
@@ -222,6 +285,25 @@ class ScoringStage:
             if key is not None:
                 tf_items.append((q.id, key))
         tf_excess = set(craft_guards.tf_imbalance_excess(tf_items))
+        # #261: the "short context + question" form is the minority (founder:
+        # about one in five). Batch-level like the T/F balance: among stems
+        # written under the plain rule, context ones past the share are
+        # dropped and the top-up round regenerates the slot.
+        context_excess: set[str] = set()
+        if feature_flags.gen_plain_stem():
+            plain_stems = [q for q in ctx.questions if _plain_stem_written(q)]
+            context_ids = [
+                q.id
+                for q in plain_stems
+                if craft_guards.plain_stem_reason(q.question) is None
+                and craft_guards.is_context_stem(q.question)
+            ]
+            context_excess = set(
+                craft_guards.context_stem_excess(context_ids, len(plain_stems))
+            )
+
+        casual_mode = feature_flags.casual_player_gate()
+        casual_verdicts = await self._casual_verdicts(ctx.questions, ctx.audience)
 
         kept: list = []
         dropped = 0
@@ -230,6 +312,8 @@ class ScoringStage:
         craft_flagged = 0
         craft_dropped = 0
         undated_flagged = 0
+        casual_flagged = 0
+        casual_dropped = 0
         judge_failures = 0
         for q in ctx.questions:
             model_scores = scores_by_id.get(q.id, [])
@@ -252,7 +336,7 @@ class ScoringStage:
             # craft_guards.undated_record_reason): counted and logged for
             # every question, never a drop, even under CRAFT_GUARDS_ENFORCE.
             undated_reason = craft_guards.undated_record_reason(
-                q.question, q.explanation
+                q.question, q.explanation, language=q.language
             )
             if undated_reason is not None:
                 undated_flagged += 1
@@ -273,8 +357,20 @@ class ScoringStage:
                 )
             if craft_reason is None:
                 craft_reason = craft_guards.units_reason(
-                    q.question, q.correct_answer, q.possible_answers
+                    q.question, q.correct_answer, q.possible_answers,
+                    language=q.language,
                 )
+            # #261: only stems written under the plain-stem rule (the open
+            # puzzle slice and kids prompt keep their own shape). A dropped
+            # stem is regenerated by the top-up round like any craft drop.
+            if (
+                craft_reason is None
+                and feature_flags.gen_plain_stem()
+                and _plain_stem_written(q)
+            ):
+                craft_reason = craft_guards.plain_stem_reason(q.question)
+            if craft_reason is None and q.id in context_excess:
+                craft_reason = "context_stem_excess"
             if craft_reason is None and q.id in tf_excess:
                 craft_reason = "tf_key_imbalance"
             if craft_reason is not None:
@@ -317,6 +413,29 @@ class ScoringStage:
                         "(shadow mode: kept)",
                         q.id,
                         veto_reason,
+                    )
+
+            verdict = casual_verdicts.get(q.id)
+            if verdict is not None:
+                stamp_verdict(q, verdict, casual_mode)
+                if verdict.drop_reason is not None:
+                    if casual_mode == "on":
+                        casual_dropped += 1
+                        logger.warning(
+                            "ScoringStage casual-player dropped id=%s reason=%s "
+                            "pct=%s",
+                            q.id,
+                            verdict.drop_reason,
+                            verdict.pct,
+                        )
+                        continue
+                    casual_flagged += 1
+                    logger.warning(
+                        "ScoringStage casual-player would-drop id=%s reason=%s "
+                        "pct=%s (shadow mode: kept)",
+                        q.id,
+                        verdict.drop_reason,
+                        verdict.pct,
                     )
 
             if not judges_on:
@@ -373,6 +492,8 @@ class ScoringStage:
             "craft_flagged": craft_flagged,
             "craft_dropped": craft_dropped,
             "undated_shadow_flagged": undated_flagged,
+            "casual_flagged": casual_flagged,
+            "casual_dropped": casual_dropped,
             "judge_failures": judge_failures,
         }
         if judge_failures:

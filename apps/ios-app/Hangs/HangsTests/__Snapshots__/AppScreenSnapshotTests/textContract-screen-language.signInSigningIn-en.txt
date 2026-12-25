@@ -1,0 +1,13 @@
+# texts
+Trubbo Plus
+Save your Plus
+Signing in links Trubbo Plus to your Apple account, so it stays with you on a new phone or after reinstalling.
+Signing in…
+Maybe later
+# identifiers
+signInPrompt.root
+signInPrompt.hero
+signInPrompt.title
+signInPrompt.subtitle
+signInPrompt.signingIn
+signInPrompt.later

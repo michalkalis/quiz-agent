@@ -1,0 +1,132 @@
+{
+ "themes": [
+  {
+   "category": "science-nature",
+   "level": "spread",
+   "theme": "The human body and everyday science people meet at home",
+   "mcq": true,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "science-nature",
+   "level": "spread",
+   "theme": "Animals everybody knows: surprising but guessable facts about pets, farm and zoo animals",
+   "mcq": false,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "history",
+   "level": "spread",
+   "theme": "Famous moments and people of history every adult has heard of, world and Slovak/Czechoslovak",
+   "mcq": false,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "history",
+   "level": "spread",
+   "theme": "Everyday life in the past: how things we use daily came to be",
+   "mcq": false,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "geography-world",
+   "level": "spread",
+   "theme": "Countries, capitals, seas and mountains most people know; Slovakia and its neighbours included",
+   "mcq": true,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "geography-world",
+   "level": "spread",
+   "theme": "Famous places and landmarks people travel to on holiday",
+   "mcq": false,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "movies-music",
+   "level": "spread",
+   "theme": "Films everybody has seen: classics, family films, Czech and Slovak favourites",
+   "mcq": false,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "movies-music",
+   "level": "spread",
+   "theme": "Songs and singers everybody knows, world hits and Slovak and Czech evergreens",
+   "mcq": false,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "sports",
+   "level": "spread",
+   "theme": "Sport moments and stars that even non-fans know; Slovak and Czech heroes included",
+   "mcq": true,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "sports",
+   "level": "spread",
+   "theme": "Rules and oddities of popular sports that anyone can reason out",
+   "mcq": false,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "food-everyday",
+   "level": "spread",
+   "theme": "Food and drink on the Slovak table and famous dishes of the world",
+   "mcq": false,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "food-everyday",
+   "level": "spread",
+   "theme": "Everyday things: household, brands, words and habits everyone knows",
+   "mcq": false,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "entertainment",
+   "level": "spread",
+   "theme": "TV shows, series, games and celebrities that most adults know",
+   "mcq": true,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "entertainment",
+   "level": "spread",
+   "theme": "Fairy tales, cartoons and childhood classics adults remember",
+   "mcq": false,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "extra-christmas",
+   "level": "spread",
+   "theme": "Christmas as kept in Slovakia and Czechia: Christmas Eve dinner, carols, customs, plus world Christmas things everybody knows (no obscure customs of other countries)",
+   "mcq": false,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  },
+  {
+   "category": "extra-harry-potter",
+   "level": "spread",
+   "theme": "Harry Potter: main characters, Hogwarts, well-known moments from the first books and films that a casual viewer remembers (no spoilers of deaths or endings)",
+   "mcq": false,
+   "n": 4,
+   "rule": "FACT CHOICE IS THE WHOLE JOB HERE. Ask only about things an ordinary Slovak adult has heard of, and choose a fact where the answer is either known to most people or can be worked out or guessed with a bit of thought, and where hearing the answer feels good (a small surprise, a smile, 'of course!'). Reject: record-keeping trivia (exact years, who was first, minor names, numbers nobody remembers), customs or details of foreign countries that people here never meet, facts only fans or experts know, and facts that are simply dull even when known. Keep the question plain and direct, one short sentence; add a short context sentence only when the fact needs it. Aim for about half easy questions (most people at the table answer), the rest medium, hard only if the fact is a real gem. Better fewer questions than a weak one."
+  }
+ ]
+}

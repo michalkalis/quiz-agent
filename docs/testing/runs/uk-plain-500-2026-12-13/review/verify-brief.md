@@ -1,0 +1,10 @@
+Source-check pass (#261, after the first review). Read `editor-brief.md` in this folder first: its rules 1–7, the row format, the decision types and the JSON shape all apply. This pass differs in four points:
+
+1. OPEN THE SOURCE PAGE FOR EVERY ROW in your slice (WebFetch), not a sample. The first editors found a factual error in about 1 in 7 rows they checked, mostly in the explanation.
+2. Check against the source: the question, the correct answer, every alternative answer (same answer said differently, not a different answer), every MCQ option (no distractor may also be correct), and EVERY claim in the explanation (numbers, dates, shares, records, "first/only/largest", attributions, popular anecdotes stated as fact).
+3. If the source does not support a fact: search quickly for a better authoritative source (Wikipedia first: uk.wikipedia.org or en.wikipedia.org; then official/authoritative sites; never Russian sources: .ru, ru.wikipedia, Russian media), open it, and fix the row with source_url set to that page. If no authoritative source supports the question/answer, drop the row. If only an explanation detail is unsupported, fix by correcting or removing that detail (minimal edit).
+4. Fixes are minimal edits in natural Ukrainian and stay within the plain-question rule (one direct sentence, at most 18 words). Do not rewrite for taste. Known fact: the Day of Ukrainian Writing and Language is 27 October since 2023 (was 9 November); fix any row that states the old date as current.
+
+Output: the same JSON shape as in editor-brief.md, written to {OUT}. "opened" MUST list every id8 of your slice whose source (or replacement source) you actually fetched and read; it should be all of them. A row you could not open (fetch blocked, page gone) and could not confirm elsewhere is a drop with reason "source not verifiable". Also add a key "notes": [{"id": "id8", "why": "one line"}] only for rows whose check needed a replacement source.
+
+Return to me only: keep/fix/drop/opened counts, the number of factual errors with their id8s, and three examples in the form "id8: what was wrong → fixed/dropped". No other text.

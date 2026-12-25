@@ -1,0 +1,70 @@
+{
+ "drop": [
+  {
+   "id": "6dbae71e-24d5-47b5-b775-fbf6807b9be1",
+   "why": "dup_set",
+   "note": "Same banana peel fact as 4c65cbdf; banana is already the answer in 83c32565"
+  },
+  {
+   "id": "a2caafce-7fc3-48ed-aaff-e0f65ffbb0f9",
+   "why": "dup_set",
+   "note": "Same as 77c9832b, which is kept"
+  },
+  {
+   "id": "c7f67de4-c03d-4ea5-8c17-072b29ef373c",
+   "why": "dup_live",
+   "note": "LIVE already asks about salo in chocolate glaze"
+  },
+  {
+   "id": "ed989166-9d5b-44e5-8f84-5b73b3f269dd",
+   "why": "dup_set",
+   "note": "Same as 4b020cd0; the open question works better by voice"
+  },
+  {
+   "id": "4c65cbdf-f162-4b4d-94ed-9c55fbdd014b",
+   "why": "dup_set",
+   "note": "Banana is already the answer in 83c32565, and the slipping gag is a cliché"
+  },
+  {
+   "id": "c4607fc0-96fe-48b3-a152-c195465c76aa",
+   "why": "tone",
+   "note": "Russian source (mel.fm) and a Russian camp custom; not allowed for uk"
+  },
+  {
+   "id": "f2338c53-a54e-4397-8805-5e4bc02f17ae",
+   "why": "dup_live",
+   "note": "LIVE already asks where paella comes from"
+  },
+  {
+   "id": "86554ac0-c176-4506-9dab-1ce4e3a84b3f",
+   "why": "fact_doubt",
+   "note": "No source_url, and every question must have one"
+  }
+ ],
+ "keep": [
+  "77c9832b-5544-4165-9d75-3ef9fb3c2d1b",
+  "5bc729d4-07fd-4834-b4ce-af92031451df",
+  "1bdceb06-f4cf-4315-b3cf-a5f1d433c6de",
+  "fffa8b63-00bc-4884-94a6-dd225d22d804",
+  "5fb4a3cc-34cc-40b0-a5cb-950a3dade60a",
+  "a8f73cac-8c0d-43e4-bd4e-5a35520d2caa",
+  "a0f2dbb4-fed6-460e-94ef-c67e2fb5638e",
+  "f5fa909c-14c8-4cae-8a03-cee04f5b3e84",
+  "6c303bdc-fc74-4727-bcbe-240495b8aaec",
+  "9711e5e1-c75c-4276-b4a6-f3b37d86e202",
+  "d08b273e-ed73-4ab6-9a2c-935557138b32",
+  "2e626fbb-40d8-43c4-bfcd-55aeb9498c2e",
+  "3648eac3-72b0-4755-b61e-69bc5aa9974d",
+  "4b020cd0-0b94-4d3a-9474-857bc15046b9",
+  "9892d07f-9d9b-476e-8113-640142632768",
+  "a84e9c25-db59-4c4d-b7ef-65bc31113f76",
+  "fcd6db56-4d4c-4406-b8fc-aab4068ec458",
+  "94a68f88-10f7-4f2a-8cfe-757170b2001b",
+  "d26db677-fbb7-4470-8ef2-f41f2c04cffc",
+  "1e4fe3fe-9be6-495f-8870-e5f55aaa3d01",
+  "a53d4d09-5b73-4188-8b57-bae68d13963e",
+  "83c32565-8072-4462-8e00-e90c63b2c475",
+  "6479837b-b846-4f90-9266-01d7ddda3842",
+  "b945ad73-2597-4ff2-9c55-0dc7fef2c1f7"
+ ]
+}

@@ -17,9 +17,14 @@ permissions:
 
 jobs:
   claude-review:
+    # Dependabot PRs skip the Claude review (founder 2026-10-16: no subscription spend on
+    # version bumps); they are gated by backend/iOS CI and fastlane-check instead. A skipped
+    # job satisfies the required check.
+    if: github.event.pull_request.draft == false && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -29,4 +34,42 @@ jobs:
           plugins: "code-review@claude-code-plugins"
           plugin_marketplaces: "https://github.com/anthropics/claude-code.git"
           prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
-          claude_args: '--model claude-opus-5 --allowedTools "mcp__github_inline_comment__create_inline_comment"'
+          claude_args: '--model claude-opus-5-5 --allowedTools "mcp__github_inline_comment__create_inline_comment"'
+
+  # #189 — TF feedback 2026-09-29: automated copy check instead of a manual review of every text.
+  copy-review:
+    if: github.event.pull_request.draft == false && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - id: changed
+        run: |
+          if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -E '\.xcstrings$|VoiceCommandLexicon|SpokenPrompt|daily_challenge/copy\.py'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Deterministic first pass (copy-style rules); exits 1 only on error-level flags
+      # (Russian letters or words, Latin lookalikes in uk). Warnings stay in the log. main has 0 errors.
+      - if: steps.changed.outputs.run == 'true'
+        run: |
+          python3 scripts/copy_review/extract.py "$RUNNER_TEMP/rows.jsonl"
+          python3 scripts/copy_review/checks.py "$RUNNER_TEMP/rows.jsonl" "$RUNNER_TEMP/flags.jsonl"
+
+      - if: steps.changed.outputs.run == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Copy review of PR ${{ github.repository }}#${{ github.event.pull_request.number }}.
+            Read docs/design/copy-style.md. Run `git diff origin/${{ github.base_ref }}...HEAD` and review ONLY user-facing
+            texts this PR adds or changes (sk, cs, uk, en values in .xcstrings files, voice hints and spoken prompts in Swift,
+            crowd lines in apps/quiz-agent/app/daily_challenge/copy.py, including its uk lines). Apply the Ukrainian
+            rules 21 to 26 to uk texts (informal «ти», imperative buttons, no Russian, «вікторина», natural wording).
+            Ignore code, comments and unchanged texts. For each objective violation of a rule in copy-style.md, post one
+            inline comment on the changed line naming the rule and giving the exact replacement for every affected
+            language. Taste and tone are not findings. If there are no violations, post nothing.
+          claude_args: '--model claude-opus-5-5 --allowedTools "mcp__github_inline_comment__create_inline_comment,Read,Grep,Glob,Bash(git diff:*)"'

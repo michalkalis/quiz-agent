@@ -12,6 +12,7 @@
 //  identically for both question types.
 //
 //   1 `.readingQuestion` — the TTS is reading. Commands "repeat" / "skip".
+//                          Only while a read really plays (#208).
 //   2 `.thinking`        — the think window drains as a fill inside the bar
 //                          (#132 B). Commands "start" / "repeat" / "skip".
 //   3 `.listening`       — the answer mic is open. NO command chips: the app
@@ -51,7 +52,8 @@ enum QuestionListenPhase: Equatable {
         quizState: QuizState,
         answerWindowRemaining: Int,
         answerWindowTotal: Int,
-        answerKind: ListenBar.AnswerKind
+        answerKind: ListenBar.AnswerKind,
+        isReadingQuestion: Bool = false
     ) -> QuestionListenPhase? {
         switch quizState {
         case .recording:
@@ -62,10 +64,16 @@ enum QuestionListenPhase: Equatable {
         case .skipping:
             return .skipping
         case .askingQuestion:
-            // No window running yet = the question is still being read: the think
-            // countdown only starts once the TTS finishes.
-            guard answerWindowRemaining > 0 else { return .readingQuestion }
-            return .thinking(remaining: answerWindowRemaining, total: answerWindowTotal)
+            if answerWindowRemaining > 0 {
+                return .thinking(remaining: answerWindowRemaining, total: answerWindowTotal)
+            }
+            // #208 (TF 2026-10-16, finding 1): "Reading the question" only while a
+            // read really plays. "No window yet" alone also covers a muted question,
+            // one without audio, a retry bridge and a no-think-time setting, and the
+            // bar claimed a read there that nobody heard. Those get the command bar
+            // without a countdown: the question screen's words are live.
+            if isReadingQuestion { return .readingQuestion }
+            return .thinking(remaining: 0, total: 0)
         // #182 `.awaitingQuestion`: nothing to listen for — there is no question
         // on screen yet, and the waiting panel speaks for itself.
         case .idle, .startingQuiz, .awaitingQuestion, .showingResult, .finished, .error:
@@ -74,13 +82,13 @@ enum QuestionListenPhase: Equatable {
     }
 
     /// The commands this state actually routes, in the order the driver reads
-    /// them. `.question` routes start / repeat / skip (`VoiceCommandLexicon`), but
-    /// "start" is deliberately withheld while the question is being read — saying
+    /// them. `.question` routes answer / repeat / next (`VoiceCommandLexicon`), but
+    /// "answer" is deliberately withheld while the question is being read — saying
     /// it there opens the mic over the rest of the sentence.
     var commands: [VoiceCommand] {
         switch self {
-        case .readingQuestion: return [.repeatQuestion, .skip]
-        case .thinking: return [.start, .repeatQuestion, .skip]
+        case .readingQuestion: return [.repeatQuestion, .next]
+        case .thinking: return [.answer, .repeatQuestion, .next]
         case .listening, .evaluating, .skipping: return []
         }
     }
@@ -98,7 +106,7 @@ enum QuestionListenPhase: Equatable {
 
     /// The draining fill, iff this state has a window to drain (#132 B).
     var countdown: ListenBar.ThinkCountdown? {
-        guard case let .thinking(remaining, total) = self else { return nil }
+        guard case let .thinking(remaining, total) = self, total > 0 else { return nil }
         return .init(remaining: remaining, total: total)
     }
 
@@ -117,13 +125,46 @@ struct QuestionListenBar: View {
     /// #122 Variant C transient tint.
     var feedback: VoiceFeedbackPhase = .idle
 
+    /// #122 follow-up: the recognized-but-not-yet-fired command caption.
+    var recognizingWord: String? = nil
+
+    /// "What the app hears" (founder 2026-11-22).
+    var heard: CommandHeard? = nil
+
     /// Whether the command words may be shown at all: the Settings toggle AND an
     /// armed listener. A chip is a promise that the word will be heard.
     var showsWords: Bool = true
 
     var size: ListenBar.Size = .full
     var language: CommandLanguage = .english
+
+    /// #185 track F: the recording has heard the driver ("Hearing you…").
+    var speechHeard: Bool = false
+
+    /// #185 track F: the live mic level the bar breathes with while listening.
+    var inputLevel: RecordingInputLevel? = nil
+
+    /// #188 G11: seconds left in the recording window while listening — the
+    /// bar is the quiz's one countdown, so the Stop button no longer carries it.
+    var answerRemaining: Int? = nil
+
+    /// TF build 90: the retry or spelling hint, carried by the open mic's bar.
+    var answerNote: ListenBar.AnswerNote? = nil
+
     var onDismiss: (() -> Void)? = nil
+
+    /// #237: the commands control while commands wait on the permission
+    /// (`QuizViewModel.commandsAccessory(for:)`), and its two actions.
+    var commandsAccessory: ListenBar.CommandsAccessory? = nil
+    var onTurnOnCommands: (() -> Void)? = nil
+    var onOpenSettings: (() -> Void)? = nil
+
+    /// TF build 90: the slot the question screen keeps for this bar while it
+    /// is hidden — as tall as the bar's own floor in its tallest state, so the
+    /// card and the controls never move when it appears.
+    static func slotHeight(size: ListenBar.Size) -> CGFloat {
+        size == .full ? ListenBar.statusHeight : ListenBar.height(size: .slim, hasSubLine: true)
+    }
 
     private var words: [String] {
         guard showsWords else { return [] }
@@ -134,11 +175,20 @@ struct QuestionListenBar: View {
         ListenBar(
             mode: phase.barMode,
             feedback: feedback,
+            recognizingWord: recognizingWord,
+            heard: heard,
             commandWords: words,
             size: size,
             language: language,
             thinkCountdown: phase.countdown,
-            onDismiss: phase.isDismissable ? onDismiss : nil
+            speechHeard: speechHeard,
+            inputLevel: inputLevel,
+            answerRemaining: answerRemaining,
+            answerNote: answerNote,
+            onDismiss: phase.isDismissable ? onDismiss : nil,
+            commandsAccessory: commandsAccessory,
+            onTurnOnCommands: onTurnOnCommands,
+            onOpenSettings: onOpenSettings
         )
     }
 }

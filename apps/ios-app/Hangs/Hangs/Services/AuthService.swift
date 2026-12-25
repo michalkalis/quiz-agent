@@ -88,7 +88,7 @@ nonisolated struct AuthTokens: Codable, Sendable, Equatable {
 
 /// Minimal token-pair persistence, abstracted so unit tests can swap the
 /// Keychain for an in-memory store.
-protocol TokenStore: Sendable {
+nonisolated protocol TokenStore: Sendable {
     nonisolated func load() -> AuthTokens?
     nonisolated func save(_ tokens: AuthTokens)
     nonisolated func clear()
@@ -96,7 +96,7 @@ protocol TokenStore: Sendable {
 
 /// What NetworkService needs from the auth layer. Both methods degrade to `nil`
 /// rather than throwing so callers can fall back to the grace path.
-protocol AuthServiceProtocol: Sendable {
+nonisolated protocol AuthServiceProtocol: Sendable {
     /// A valid access token, bootstrapping a fresh identity on first use.
     /// Returns nil when auth is unavailable (backend 503 / offline).
     func accessToken() async -> String?
@@ -864,9 +864,9 @@ enum AuthError: LocalizedError, Sendable {
     var errorDescription: String? {
         switch self {
         case .notSignedIn:
-            return String(localized: "Not signed in", comment: "Auth error: no active session")
+            return String(localized: "Not signed in", bundle: .interface, locale: .interface, comment: "Auth error: no active session")
         case let .serverError(code):
-            return String(localized: "Server error (\(code))", comment: "Auth error: server returned non-2xx; placeholder is the HTTP status code")
+            return String(localized: "Server error (\(code))", bundle: .interface, locale: .interface, comment: "Auth error: server returned non-2xx; placeholder is the HTTP status code")
         }
     }
 }

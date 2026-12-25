@@ -1,0 +1,2926 @@
+[
+ {
+  "at": "2026-10-22T09:24:38.941Z",
+  "id": "003963e3-d826-46c4-8ee8-4fcad4325532",
+  "language": "en",
+  "chars": 86,
+  "credits": 0
+ },
+ {
+  "at": "2026-10-22T09:26:22.619Z",
+  "id": "5beff181-5929-4604-8ae8-c3ae17222abf",
+  "language": "en",
+  "chars": 175
+ },
+ {
+  "at": "2026-10-22T09:27:01.397Z",
+  "id": "9faf2e1f-847f-45e6-97df-5eec226c2688",
+  "language": "sk",
+  "chars": 74
+ },
+ {
+  "at": "2026-10-22T09:27:29.292Z",
+  "id": "ff61ac0c-1fef-431f-98d7-d37193d09079",
+  "language": "cs",
+  "chars": 81
+ },
+ {
+  "at": "2026-10-23T08:16:33.058Z",
+  "id": "3ae58406-795b-49e3-8218-8710000d12cd",
+  "language": "cs",
+  "chars": 187
+ },
+ {
+  "at": "2026-10-23T13:05:24.449Z",
+  "id": "ef458c41-a541-42e1-8950-8ccf4aa7b157",
+  "language": "cs",
+  "chars": 119
+ },
+ {
+  "at": "2026-10-23T13:06:16.204Z",
+  "id": "0518901b-e498-49a3-a574-20e0305fdc67",
+  "language": "sk",
+  "chars": 200
+ },
+ {
+  "at": "2026-10-23T13:06:49.028Z",
+  "id": "0f015294-0b9c-4a69-a383-3f7b41bb76e4",
+  "language": "en",
+  "chars": 123
+ },
+ {
+  "at": "2026-10-23T13:08:07.529Z",
+  "id": "b23b6cc5-0951-596a-8859-c2afa3029e64",
+  "language": "en",
+  "chars": 129
+ },
+ {
+  "at": "2026-10-23T13:08:38.867Z",
+  "id": "f1f90366-31fb-4c8c-aec7-05936446f1b1",
+  "language": "sk",
+  "chars": 138
+ },
+ {
+  "at": "2026-10-24T12:14:45.933Z",
+  "id": "003963e3-d826-46c4-8ee8-4fcad4325532",
+  "language": "en",
+  "chars": 180,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-24T12:18:55.350Z",
+  "id": "ff61ac0c-1fef-431f-98d7-d37193d09079",
+  "language": "cs",
+  "chars": 168,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-25T09:26:37.423Z",
+  "id": "a9450d1e-fc0c-40fe-af28-b2af439c6f19",
+  "language": "en",
+  "chars": 82,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T09:26:56.433Z",
+  "id": "4b346999-aae8-42be-901a-6f3445d8d458",
+  "language": "en",
+  "chars": 63,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T11:14:45.376Z",
+  "id": "7c63ba2d-f501-4564-bb50-40b37597fb2f",
+  "language": "en",
+  "chars": 81,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T11:15:14.158Z",
+  "id": "0e749807-09b4-4401-a97d-6c6a49b51622",
+  "language": "en",
+  "chars": 90,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T11:15:14.159Z",
+  "id": "0e749807-09b4-4401-a97d-6c6a49b51622",
+  "language": "en",
+  "chars": 207,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-25T14:11:05.562Z",
+  "id": "a9450d1e-fc0c-40fe-af28-b2af439c6f19",
+  "language": "en",
+  "chars": 158,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-25T14:12:05.755Z",
+  "id": "a22a3ae5-255d-4723-a9af-1f4e797dc8f1",
+  "language": "cs",
+  "chars": 103,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:12:05.756Z",
+  "id": "a22a3ae5-255d-4723-a9af-1f4e797dc8f1",
+  "language": "cs",
+  "chars": 126,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-25T14:14:50.748Z",
+  "id": "0a4fd580-cb14-4cd2-95af-f26af33c12bc",
+  "language": "en",
+  "chars": 89,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:15:42.754Z",
+  "id": "7b908edd-c1b9-4efe-9583-3af6eee14dd7",
+  "language": "en",
+  "chars": 103,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:16:12.703Z",
+  "id": "74c654c7-8d47-5ae7-ace1-f6d462e59db6",
+  "language": "en",
+  "chars": 95,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:16:12.704Z",
+  "id": "74c654c7-8d47-5ae7-ace1-f6d462e59db6",
+  "language": "en",
+  "chars": 162,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-25T14:17:16.553Z",
+  "id": "b6e8303d-8938-4dd4-819c-d588c2fe5a96",
+  "language": "cs",
+  "chars": 85,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:17:37.135Z",
+  "id": "9969caa3-a747-4289-b8fd-3cbe8c4a6229",
+  "language": "cs",
+  "chars": 98,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:18:08.448Z",
+  "id": "c5301e56-d6b9-4c41-b46e-e51b4cac33fa",
+  "language": "cs",
+  "chars": 124,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:18:08.449Z",
+  "id": "c5301e56-d6b9-4c41-b46e-e51b4cac33fa",
+  "language": "cs",
+  "chars": 133,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-25T14:19:47.888Z",
+  "id": "6d3e5a61-f775-4667-a04c-042824d46fde",
+  "language": "en",
+  "chars": 118,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:19:47.893Z",
+  "id": "6d3e5a61-f775-4667-a04c-042824d46fde",
+  "language": "en",
+  "chars": 205,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-25T14:21:00.941Z",
+  "id": "dd84906d-1008-4838-bb11-b226f1e0f7c1",
+  "language": "sk",
+  "chars": 123,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:21:00.945Z",
+  "id": "dd84906d-1008-4838-bb11-b226f1e0f7c1",
+  "language": "sk",
+  "chars": 117,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-25T14:21:49.398Z",
+  "id": "9e0334f6-496f-419c-9726-18ca2adf9592",
+  "language": "en",
+  "chars": 105,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:22:09.528Z",
+  "id": "47049a19-40af-40ee-8ddf-964df5670c91",
+  "language": "en",
+  "chars": 103,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:22:29.456Z",
+  "id": "d637a063-26c1-4e79-8ab0-2820be6a7d12",
+  "language": "en",
+  "chars": 101,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:23:00.011Z",
+  "id": "a20909a9-a454-487c-b3ad-087d9a1be8a9",
+  "language": "en",
+  "chars": 99,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:23:00.012Z",
+  "id": "a20909a9-a454-487c-b3ad-087d9a1be8a9",
+  "language": "en",
+  "chars": 193,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-25T14:24:24.901Z",
+  "id": "0288cfc4-8cd4-43de-a1e9-6f1e603b06ca",
+  "language": "cs",
+  "chars": 109,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:24:45.247Z",
+  "id": "b3eb4628-c2f8-4762-9cc2-b444f8736689",
+  "language": "cs",
+  "chars": 93,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:25:04.792Z",
+  "id": "682864b3-9356-46db-b496-06605e6df995",
+  "language": "cs",
+  "chars": 93,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:25:33.913Z",
+  "id": "d192e405-c28d-4d82-807f-bd48e943fae2",
+  "language": "cs",
+  "chars": 91,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:25:33.914Z",
+  "id": "d192e405-c28d-4d82-807f-bd48e943fae2",
+  "language": "cs",
+  "chars": 154,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-25T14:29:00.094Z",
+  "id": "5bc4d047-918c-4013-b807-bdc7f8ec6d77",
+  "language": "en",
+  "chars": 84,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:29:20.758Z",
+  "id": "38e6b0f8-ab57-4e03-bd5b-6b32590ba97f",
+  "language": "en",
+  "chars": 105,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:29:51.977Z",
+  "id": "f6d2289b-2aa4-4e1b-a0a8-ecb04c5973bd",
+  "language": "en",
+  "chars": 95,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:29:51.978Z",
+  "id": "f6d2289b-2aa4-4e1b-a0a8-ecb04c5973bd",
+  "language": "en",
+  "chars": 138,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-25T14:31:03.257Z",
+  "id": "03134bc3-3324-4a3e-9fd7-1ea01d5f0eae",
+  "language": "sk",
+  "chars": 83,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:31:24.770Z",
+  "id": "9e5af35d-c105-42b0-a73d-0eea16e08e2e",
+  "language": "sk",
+  "chars": 106,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:31:55.930Z",
+  "id": "6673cb78-90ee-4628-933c-7f2aa6d4d5dc",
+  "language": "sk",
+  "chars": 104,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T14:31:55.931Z",
+  "id": "6673cb78-90ee-4628-933c-7f2aa6d4d5dc",
+  "language": "sk",
+  "chars": 175,
+  "what": "explanation"
+ },
+ {
+  "at": "2026-10-25T16:48:01.911Z",
+  "id": "0a4fd580-cb14-4cd2-95af-f26af33c12bc",
+  "language": "en",
+  "chars": 18,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T16:48:22.881Z",
+  "id": "7b908edd-c1b9-4efe-9583-3af6eee14dd7",
+  "language": "en",
+  "chars": 15,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T16:48:42.395Z",
+  "id": "74c654c7-8d47-5ae7-ace1-f6d462e59db6",
+  "language": "en",
+  "chars": 6,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T16:57:14.760Z",
+  "id": "b6e8303d-8938-4dd4-819c-d588c2fe5a96",
+  "language": "cs",
+  "chars": 12,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T16:57:42.060Z",
+  "id": "9969caa3-a747-4289-b8fd-3cbe8c4a6229",
+  "language": "cs",
+  "chars": 104,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-25T16:57:42.061Z",
+  "id": "9969caa3-a747-4289-b8fd-3cbe8c4a6229",
+  "language": "cs",
+  "chars": 4,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T16:58:01.946Z",
+  "id": "c5301e56-d6b9-4c41-b46e-e51b4cac33fa",
+  "language": "cs",
+  "chars": 5,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:00:02.901Z",
+  "id": "003963e3-d826-46c4-8ee8-4fcad4325532",
+  "language": "en",
+  "chars": 4,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:00:24.704Z",
+  "id": "9e0334f6-496f-419c-9726-18ca2adf9592",
+  "language": "en",
+  "chars": 5,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:00:45.939Z",
+  "id": "47049a19-40af-40ee-8ddf-964df5670c91",
+  "language": "en",
+  "chars": 12,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:01:04.521Z",
+  "id": "d637a063-26c1-4e79-8ab0-2820be6a7d12",
+  "language": "en",
+  "chars": 6,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:01:26.766Z",
+  "id": "a20909a9-a454-487c-b3ad-087d9a1be8a9",
+  "language": "en",
+  "chars": 7,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:03:00.346Z",
+  "id": "ff61ac0c-1fef-431f-98d7-d37193d09079",
+  "language": "cs",
+  "chars": 4,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:03:19.343Z",
+  "id": "0288cfc4-8cd4-43de-a1e9-6f1e603b06ca",
+  "language": "cs",
+  "chars": 3,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:03:37.223Z",
+  "id": "b3eb4628-c2f8-4762-9cc2-b444f8736689",
+  "language": "cs",
+  "chars": 17,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:03:55.902Z",
+  "id": "682864b3-9356-46db-b496-06605e6df995",
+  "language": "cs",
+  "chars": 7,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:04:13.146Z",
+  "id": "d192e405-c28d-4d82-807f-bd48e943fae2",
+  "language": "cs",
+  "chars": 11,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:05:58.838Z",
+  "id": "5bc4d047-918c-4013-b807-bdc7f8ec6d77",
+  "language": "en",
+  "chars": 15,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:06:18.486Z",
+  "id": "38e6b0f8-ab57-4e03-bd5b-6b32590ba97f",
+  "language": "en",
+  "chars": 10,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:06:41.345Z",
+  "id": "f6d2289b-2aa4-4e1b-a0a8-ecb04c5973bd",
+  "language": "en",
+  "chars": 13,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:07:44.123Z",
+  "id": "03134bc3-3324-4a3e-9fd7-1ea01d5f0eae",
+  "language": "sk",
+  "chars": 7,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:08:01.603Z",
+  "id": "9e5af35d-c105-42b0-a73d-0eea16e08e2e",
+  "language": "sk",
+  "chars": 8,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T17:08:20.122Z",
+  "id": "6673cb78-90ee-4628-933c-7f2aa6d4d5dc",
+  "language": "sk",
+  "chars": 12,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:33:23.148Z",
+  "id": "a22a3ae5-255d-4723-a9af-1f4e797dc8f1",
+  "language": "cs",
+  "chars": 8,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:34:23.266Z",
+  "id": "a9450d1e-fc0c-40fe-af28-b2af439c6f19",
+  "language": "en",
+  "chars": 15,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:37:05.931Z",
+  "id": "0a4fd580-cb14-4cd2-95af-f26af33c12bc",
+  "language": "en",
+  "chars": 30,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:37:32.297Z",
+  "id": "7b908edd-c1b9-4efe-9583-3af6eee14dd7",
+  "language": "en",
+  "chars": 27,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:37:49.533Z",
+  "id": "74c654c7-8d47-5ae7-ace1-f6d462e59db6",
+  "language": "en",
+  "chars": 18,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:39:05.029Z",
+  "id": "b6e8303d-8938-4dd4-819c-d588c2fe5a96",
+  "language": "cs",
+  "chars": 32,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:39:23.940Z",
+  "id": "9969caa3-a747-4289-b8fd-3cbe8c4a6229",
+  "language": "cs",
+  "chars": 22,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:39:43.306Z",
+  "id": "c5301e56-d6b9-4c41-b46e-e51b4cac33fa",
+  "language": "cs",
+  "chars": 23,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:41:10.762Z",
+  "id": "6d3e5a61-f775-4667-a04c-042824d46fde",
+  "language": "en",
+  "chars": 19,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:41:53.467Z",
+  "id": "dd84906d-1008-4838-bb11-b226f1e0f7c1",
+  "language": "sk",
+  "chars": 7,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:42:36.422Z",
+  "id": "003963e3-d826-46c4-8ee8-4fcad4325532",
+  "language": "en",
+  "chars": 16,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:42:54.877Z",
+  "id": "9e0334f6-496f-419c-9726-18ca2adf9592",
+  "language": "en",
+  "chars": 17,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:43:22.232Z",
+  "id": "47049a19-40af-40ee-8ddf-964df5670c91",
+  "language": "en",
+  "chars": 24,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:43:40.940Z",
+  "id": "d637a063-26c1-4e79-8ab0-2820be6a7d12",
+  "language": "en",
+  "chars": 18,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:43:59.350Z",
+  "id": "a20909a9-a454-487c-b3ad-087d9a1be8a9",
+  "language": "en",
+  "chars": 19,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:45:16.719Z",
+  "id": "ff61ac0c-1fef-431f-98d7-d37193d09079",
+  "language": "cs",
+  "chars": 24,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:45:35.700Z",
+  "id": "0288cfc4-8cd4-43de-a1e9-6f1e603b06ca",
+  "language": "cs",
+  "chars": 21,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:45:55.027Z",
+  "id": "b3eb4628-c2f8-4762-9cc2-b444f8736689",
+  "language": "cs",
+  "chars": 35,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:46:17.572Z",
+  "id": "682864b3-9356-46db-b496-06605e6df995",
+  "language": "cs",
+  "chars": 27,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:46:36.021Z",
+  "id": "d192e405-c28d-4d82-807f-bd48e943fae2",
+  "language": "cs",
+  "chars": 29,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:49:42.809Z",
+  "id": "5bc4d047-918c-4013-b807-bdc7f8ec6d77",
+  "language": "en",
+  "chars": 27,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:50:03.023Z",
+  "id": "38e6b0f8-ab57-4e03-bd5b-6b32590ba97f",
+  "language": "en",
+  "chars": 22,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:50:23.119Z",
+  "id": "f6d2289b-2aa4-4e1b-a0a8-ecb04c5973bd",
+  "language": "en",
+  "chars": 25,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:51:19.850Z",
+  "id": "03134bc3-3324-4a3e-9fd7-1ea01d5f0eae",
+  "language": "sk",
+  "chars": 27,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:51:40.308Z",
+  "id": "9e5af35d-c105-42b0-a73d-0eea16e08e2e",
+  "language": "sk",
+  "chars": 26,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-25T20:51:58.474Z",
+  "id": "6673cb78-90ee-4628-933c-7f2aa6d4d5dc",
+  "language": "sk",
+  "chars": 30,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:26:13.685Z",
+  "id": "e8905437-f159-4a1a-8e4f-fde3ea49bf5b",
+  "language": "en",
+  "chars": 81,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:26:13.688Z",
+  "id": "e8905437-f159-4a1a-8e4f-fde3ea49bf5b",
+  "language": "en",
+  "chars": 6,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:28:20.129Z",
+  "id": "d7612898-70df-42a0-b5a1-fddafe9f52b7",
+  "language": "sk",
+  "chars": 122,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:28:20.134Z",
+  "id": "d7612898-70df-42a0-b5a1-fddafe9f52b7",
+  "language": "sk",
+  "chars": 17,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:30:32.943Z",
+  "id": "7c63ba2d-f501-4564-bb50-40b37597fb2f",
+  "language": "en",
+  "chars": 16,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:31:06.697Z",
+  "id": "237cf4f5-9369-41d2-8ea6-6dea84c3af48",
+  "language": "en",
+  "chars": 163,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:31:06.698Z",
+  "id": "237cf4f5-9369-41d2-8ea6-6dea84c3af48",
+  "language": "en",
+  "chars": 20,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:31:36.981Z",
+  "id": "54135c1a-7932-4e12-9dab-5bdca901a7b3",
+  "language": "en",
+  "chars": 161,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:31:36.983Z",
+  "id": "54135c1a-7932-4e12-9dab-5bdca901a7b3",
+  "language": "en",
+  "chars": 14,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:32:41.424Z",
+  "id": "67341d30-a8f9-43fb-8f33-9047597663fc",
+  "language": "sk",
+  "chars": 89,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:32:41.427Z",
+  "id": "67341d30-a8f9-43fb-8f33-9047597663fc",
+  "language": "sk",
+  "chars": 35,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:33:11.680Z",
+  "id": "64903dc6-0aa3-4af5-a95d-f88159f57c24",
+  "language": "sk",
+  "chars": 98,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:33:11.681Z",
+  "id": "64903dc6-0aa3-4af5-a95d-f88159f57c24",
+  "language": "sk",
+  "chars": 27,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:33:44.441Z",
+  "id": "7ee0bf16-da88-4f16-8e4d-3cc4a2b9adfd",
+  "language": "sk",
+  "chars": 174,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:33:44.442Z",
+  "id": "7ee0bf16-da88-4f16-8e4d-3cc4a2b9adfd",
+  "language": "sk",
+  "chars": 23,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:34:48.776Z",
+  "id": "42a10e74-2914-44d5-8d35-edc5e8ab759d",
+  "language": "en",
+  "chars": 100,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:34:48.781Z",
+  "id": "42a10e74-2914-44d5-8d35-edc5e8ab759d",
+  "language": "en",
+  "chars": 5,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:35:40.759Z",
+  "id": "ff30fdb2-2f8f-4df5-929c-9a837e4c0895",
+  "language": "cs",
+  "chars": 138,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:35:40.760Z",
+  "id": "ff30fdb2-2f8f-4df5-929c-9a837e4c0895",
+  "language": "cs",
+  "chars": 11,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:36:17.984Z",
+  "id": "0e749807-09b4-4401-a97d-6c6a49b51622",
+  "language": "en",
+  "chars": 17,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:36:46.209Z",
+  "id": "0843fba6-416c-47ec-8a4a-03c1014de63a",
+  "language": "en",
+  "chars": 109,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:36:46.210Z",
+  "id": "0843fba6-416c-47ec-8a4a-03c1014de63a",
+  "language": "en",
+  "chars": 25,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:37:15.448Z",
+  "id": "db96b047-8d5b-4332-95b3-fbfc50914428",
+  "language": "en",
+  "chars": 196,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:37:15.448Z",
+  "id": "db96b047-8d5b-4332-95b3-fbfc50914428",
+  "language": "en",
+  "chars": 23,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:37:43.476Z",
+  "id": "51db3704-0de3-45dd-8880-f6eb21f20cfd",
+  "language": "en",
+  "chars": 106,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:37:43.477Z",
+  "id": "51db3704-0de3-45dd-8880-f6eb21f20cfd",
+  "language": "en",
+  "chars": 31,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:38:12.340Z",
+  "id": "f600af54-aff6-42fc-acbe-97c4e274a546",
+  "language": "en",
+  "chars": 149,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:38:12.341Z",
+  "id": "f600af54-aff6-42fc-acbe-97c4e274a546",
+  "language": "en",
+  "chars": 46,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:39:36.197Z",
+  "id": "53557889-a301-4a26-9459-a96f9f25fccd",
+  "language": "sk",
+  "chars": 85,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:39:36.200Z",
+  "id": "53557889-a301-4a26-9459-a96f9f25fccd",
+  "language": "sk",
+  "chars": 26,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:40:06.463Z",
+  "id": "a478114b-8659-449c-8785-c4154d4f92be",
+  "language": "sk",
+  "chars": 96,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:40:06.463Z",
+  "id": "a478114b-8659-449c-8785-c4154d4f92be",
+  "language": "sk",
+  "chars": 22,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:40:40.583Z",
+  "id": "e03bb006-1542-4924-aabb-fb58b337c136",
+  "language": "sk",
+  "chars": 204,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:40:40.584Z",
+  "id": "e03bb006-1542-4924-aabb-fb58b337c136",
+  "language": "sk",
+  "chars": 32,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:41:12.165Z",
+  "id": "551a291c-54d1-4f65-a749-a07ec447749f",
+  "language": "sk",
+  "chars": 107,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:41:12.167Z",
+  "id": "551a291c-54d1-4f65-a749-a07ec447749f",
+  "language": "sk",
+  "chars": 24,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:41:41.782Z",
+  "id": "041eb080-6694-4956-8ddc-37be0c599497",
+  "language": "sk",
+  "chars": 175,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:41:41.783Z",
+  "id": "041eb080-6694-4956-8ddc-37be0c599497",
+  "language": "sk",
+  "chars": 42,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:44:39.990Z",
+  "id": "4b346999-aae8-42be-901a-6f3445d8d458",
+  "language": "en",
+  "chars": 18,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:45:10.720Z",
+  "id": "8232b84e-f94d-462e-874a-47c618670aae",
+  "language": "en",
+  "chars": 183,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:45:10.722Z",
+  "id": "8232b84e-f94d-462e-874a-47c618670aae",
+  "language": "en",
+  "chars": 19,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:45:41.089Z",
+  "id": "e8075361-4551-4821-851d-e7087460d26b",
+  "language": "en",
+  "chars": 92,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:45:41.091Z",
+  "id": "e8075361-4551-4821-851d-e7087460d26b",
+  "language": "en",
+  "chars": 25,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:46:48.323Z",
+  "id": "b56022d3-145e-4459-9548-f6bc1a3fb2e4",
+  "language": "cs",
+  "chars": 98,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:46:48.327Z",
+  "id": "b56022d3-145e-4459-9548-f6bc1a3fb2e4",
+  "language": "cs",
+  "chars": 61,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:47:19.465Z",
+  "id": "5ac96e6d-8cd3-4ac2-ac72-339b7471e70c",
+  "language": "cs",
+  "chars": 198,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:47:19.466Z",
+  "id": "5ac96e6d-8cd3-4ac2-ac72-339b7471e70c",
+  "language": "cs",
+  "chars": 24,
+  "what": "answer"
+ },
+ {
+  "at": "2026-10-27T13:47:48.295Z",
+  "id": "67383641-7239-4d1b-a9b1-7f84ab66935b",
+  "language": "cs",
+  "chars": 165,
+  "what": "question"
+ },
+ {
+  "at": "2026-10-27T13:47:48.296Z",
+  "id": "67383641-7239-4d1b-a9b1-7f84ab66935b",
+  "language": "cs",
+  "chars": 28,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:07:46.638Z",
+  "id": "10cd9730-d66f-4d0f-9c6c-58b9d44e1bcf",
+  "language": "en",
+  "chars": 9,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:09:30.527Z",
+  "id": "ffe2b860-714d-4346-aadc-df4a2bca9c9c",
+  "language": "sk",
+  "chars": 6,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:10:50.714Z",
+  "id": "f30607ef-bf42-4deb-9107-8078a4eca141",
+  "language": "en",
+  "chars": 81,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:10:50.715Z",
+  "id": "f30607ef-bf42-4deb-9107-8078a4eca141",
+  "language": "en",
+  "chars": 30,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:10:59.609Z",
+  "id": "6172d7e0-1ac3-4909-ac61-1c83284049b3",
+  "language": "en",
+  "chars": 23,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:11:09.459Z",
+  "id": "2008b006-db2a-4104-b561-26de7f5015e3",
+  "language": "en",
+  "chars": 21,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:12:00.188Z",
+  "id": "adfe95be-5b7c-4fda-b26b-d505dccd9093",
+  "language": "sk",
+  "chars": 76,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:12:00.193Z",
+  "id": "adfe95be-5b7c-4fda-b26b-d505dccd9093",
+  "language": "sk",
+  "chars": 28,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:12:13.947Z",
+  "id": "e0084f33-6e6a-49fc-a3bb-dc8ff2e692aa",
+  "language": "sk",
+  "chars": 95,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:12:13.948Z",
+  "id": "e0084f33-6e6a-49fc-a3bb-dc8ff2e692aa",
+  "language": "sk",
+  "chars": 33,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:12:27.363Z",
+  "id": "59c1b36b-7e75-4c32-917e-7fe220730c0f",
+  "language": "sk",
+  "chars": 192,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:12:27.363Z",
+  "id": "59c1b36b-7e75-4c32-917e-7fe220730c0f",
+  "language": "sk",
+  "chars": 25,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:13:34.543Z",
+  "id": "79e58051-51e6-4ca9-97f7-ad3a35625a13",
+  "language": "en",
+  "chars": 90,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:13:34.551Z",
+  "id": "79e58051-51e6-4ca9-97f7-ad3a35625a13",
+  "language": "en",
+  "chars": 5,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:14:14.816Z",
+  "id": "b4898637-3ae2-49d0-9e05-8cfd47ab6873",
+  "language": "en",
+  "chars": 78,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:14:14.819Z",
+  "id": "b4898637-3ae2-49d0-9e05-8cfd47ab6873",
+  "language": "en",
+  "chars": 40,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:14:25.186Z",
+  "id": "6cd4a18a-82b1-4bc0-a463-92a40478ddd9",
+  "language": "en",
+  "chars": 94,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:14:25.187Z",
+  "id": "6cd4a18a-82b1-4bc0-a463-92a40478ddd9",
+  "language": "en",
+  "chars": 19,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:14:36.707Z",
+  "id": "46da9f0f-fa47-400c-8204-17d36d5e95e9",
+  "language": "en",
+  "chars": 161,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:14:36.708Z",
+  "id": "46da9f0f-fa47-400c-8204-17d36d5e95e9",
+  "language": "en",
+  "chars": 25,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:14:47.751Z",
+  "id": "ee19cc76-0491-404c-a592-1532fec82229",
+  "language": "en",
+  "chars": 185,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:14:47.752Z",
+  "id": "ee19cc76-0491-404c-a592-1532fec82229",
+  "language": "en",
+  "chars": 20,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:14:57.549Z",
+  "id": "9f73c5dc-35f2-44ce-9778-e0e7ae5c8675",
+  "language": "en",
+  "chars": 98,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:14:57.550Z",
+  "id": "9f73c5dc-35f2-44ce-9778-e0e7ae5c8675",
+  "language": "en",
+  "chars": 19,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:17:15.486Z",
+  "id": "b6b5e315-eb80-47ae-bd29-e653881df319",
+  "language": "sk",
+  "chars": 85,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:17:15.490Z",
+  "id": "b6b5e315-eb80-47ae-bd29-e653881df319",
+  "language": "sk",
+  "chars": 28,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:17:22.912Z",
+  "id": "0218eaa6-8e68-4b2d-a32c-9b7044a68780",
+  "language": "sk",
+  "chars": 22,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:17:33.580Z",
+  "id": "d1bf4941-3ce7-486c-b019-67ea3050ce04",
+  "language": "sk",
+  "chars": 118,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:17:33.582Z",
+  "id": "d1bf4941-3ce7-486c-b019-67ea3050ce04",
+  "language": "sk",
+  "chars": 50,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:17:43.840Z",
+  "id": "c9985c8f-8b27-44dd-84a7-e3d2167a8470",
+  "language": "sk",
+  "chars": 101,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:17:43.842Z",
+  "id": "c9985c8f-8b27-44dd-84a7-e3d2167a8470",
+  "language": "sk",
+  "chars": 28,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:17:54.644Z",
+  "id": "fac1dc7c-3e47-4fb8-9985-cf1bf3e19ca2",
+  "language": "sk",
+  "chars": 113,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:17:54.645Z",
+  "id": "fac1dc7c-3e47-4fb8-9985-cf1bf3e19ca2",
+  "language": "sk",
+  "chars": 39,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:20:21.116Z",
+  "id": "f32924aa-366b-482c-be75-d347d594e5ee",
+  "language": "en",
+  "chars": 87,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:20:21.121Z",
+  "id": "f32924aa-366b-482c-be75-d347d594e5ee",
+  "language": "en",
+  "chars": 16,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:20:31.797Z",
+  "id": "7d06f93f-852f-41a0-af68-5b7b9d612bfc",
+  "language": "en",
+  "chars": 198,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:20:31.799Z",
+  "id": "7d06f93f-852f-41a0-af68-5b7b9d612bfc",
+  "language": "en",
+  "chars": 20,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:20:42.933Z",
+  "id": "13447f39-e4b7-4026-adb3-15f88ad6c8c6",
+  "language": "en",
+  "chars": 185,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:20:42.934Z",
+  "id": "13447f39-e4b7-4026-adb3-15f88ad6c8c6",
+  "language": "en",
+  "chars": 17,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:21:32.972Z",
+  "id": "cddde900-b4ea-43c2-86cc-d1303ca651c8",
+  "language": "cs",
+  "chars": 69,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:21:32.975Z",
+  "id": "cddde900-b4ea-43c2-86cc-d1303ca651c8",
+  "language": "cs",
+  "chars": 30,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:21:43.397Z",
+  "id": "f6104550-837a-4767-a835-460cbe30db1c",
+  "language": "cs",
+  "chars": 102,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:21:43.399Z",
+  "id": "f6104550-837a-4767-a835-460cbe30db1c",
+  "language": "cs",
+  "chars": 26,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-15T20:21:53.838Z",
+  "id": "bd5e0d88-f829-4450-b36b-603ae1cc195d",
+  "language": "cs",
+  "chars": 134,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-15T20:21:53.839Z",
+  "id": "bd5e0d88-f829-4450-b36b-603ae1cc195d",
+  "language": "cs",
+  "chars": 25,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:41:24.030Z",
+  "id": "10cd9730-d66f-4d0f-9c6c-58b9d44e1bcf",
+  "language": "en",
+  "chars": 115,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:41:50.217Z",
+  "id": "ffe2b860-714d-4346-aadc-df4a2bca9c9c",
+  "language": "sk",
+  "chars": 145,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:43:11.049Z",
+  "id": "f30607ef-bf42-4deb-9107-8078a4eca141",
+  "language": "en",
+  "chars": 236,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:43:21.446Z",
+  "id": "6172d7e0-1ac3-4909-ac61-1c83284049b3",
+  "language": "en",
+  "chars": 166,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:43:31.837Z",
+  "id": "2008b006-db2a-4104-b561-26de7f5015e3",
+  "language": "en",
+  "chars": 187,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:44:33.481Z",
+  "id": "adfe95be-5b7c-4fda-b26b-d505dccd9093",
+  "language": "sk",
+  "chars": 157,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:44:44.481Z",
+  "id": "e0084f33-6e6a-49fc-a3bb-dc8ff2e692aa",
+  "language": "sk",
+  "chars": 200,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:44:54.852Z",
+  "id": "59c1b36b-7e75-4c32-917e-7fe220730c0f",
+  "language": "sk",
+  "chars": 195,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:45:52.192Z",
+  "id": "79e58051-51e6-4ca9-97f7-ad3a35625a13",
+  "language": "en",
+  "chars": 157,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:46:21.277Z",
+  "id": "b4898637-3ae2-49d0-9e05-8cfd47ab6873",
+  "language": "en",
+  "chars": 247,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:46:31.339Z",
+  "id": "6cd4a18a-82b1-4bc0-a463-92a40478ddd9",
+  "language": "en",
+  "chars": 141,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:46:41.729Z",
+  "id": "46da9f0f-fa47-400c-8204-17d36d5e95e9",
+  "language": "en",
+  "chars": 181,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:46:52.210Z",
+  "id": "ee19cc76-0491-404c-a592-1532fec82229",
+  "language": "en",
+  "chars": 167,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:47:02.061Z",
+  "id": "9f73c5dc-35f2-44ce-9778-e0e7ae5c8675",
+  "language": "en",
+  "chars": 160,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:48:30.781Z",
+  "id": "b6b5e315-eb80-47ae-bd29-e653881df319",
+  "language": "sk",
+  "chars": 140,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:48:40.737Z",
+  "id": "0218eaa6-8e68-4b2d-a32c-9b7044a68780",
+  "language": "sk",
+  "chars": 141,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:48:51.248Z",
+  "id": "d1bf4941-3ce7-486c-b019-67ea3050ce04",
+  "language": "sk",
+  "chars": 203,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:49:01.710Z",
+  "id": "c9985c8f-8b27-44dd-84a7-e3d2167a8470",
+  "language": "sk",
+  "chars": 148,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:49:12.561Z",
+  "id": "fac1dc7c-3e47-4fb8-9985-cf1bf3e19ca2",
+  "language": "sk",
+  "chars": 252,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:51:20.627Z",
+  "id": "f32924aa-366b-482c-be75-d347d594e5ee",
+  "language": "en",
+  "chars": 170,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:51:29.382Z",
+  "id": "7d06f93f-852f-41a0-af68-5b7b9d612bfc",
+  "language": "en",
+  "chars": 240,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:51:38.140Z",
+  "id": "13447f39-e4b7-4026-adb3-15f88ad6c8c6",
+  "language": "en",
+  "chars": 164,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:52:33.532Z",
+  "id": "cddde900-b4ea-43c2-86cc-d1303ca651c8",
+  "language": "cs",
+  "chars": 194,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:52:42.786Z",
+  "id": "f6104550-837a-4767-a835-460cbe30db1c",
+  "language": "cs",
+  "chars": 180,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:52:50.873Z",
+  "id": "bd5e0d88-f829-4450-b36b-603ae1cc195d",
+  "language": "cs",
+  "chars": 116,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:55:07.469Z",
+  "id": "10cd9730-d66f-4d0f-9c6c-58b9d44e1bcf",
+  "language": "en",
+  "chars": 127,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:55:32.143Z",
+  "id": "ffe2b860-714d-4346-aadc-df4a2bca9c9c",
+  "language": "sk",
+  "chars": 165,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-16T09:58:35.993Z",
+  "id": "79e58051-51e6-4ca9-97f7-ad3a35625a13",
+  "language": "en",
+  "chars": 169,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T21:30:32.972Z",
+  "id": "b6b5e315-eb80-47ae-bd29-e653881df319",
+  "language": "sk",
+  "chars": 85,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:30:33.727Z",
+  "id": "b6b5e315-eb80-47ae-bd29-e653881df319",
+  "language": "sk",
+  "chars": 140,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:30:37.951Z",
+  "id": "0218eaa6-8e68-4b2d-a32c-9b7044a68780",
+  "language": "sk",
+  "chars": 124,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:30:38.650Z",
+  "id": "0218eaa6-8e68-4b2d-a32c-9b7044a68780",
+  "language": "sk",
+  "chars": 141,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:30:42.503Z",
+  "id": "d1bf4941-3ce7-486c-b019-67ea3050ce04",
+  "language": "sk",
+  "chars": 118,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:30:43.333Z",
+  "id": "d1bf4941-3ce7-486c-b019-67ea3050ce04",
+  "language": "sk",
+  "chars": 203,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:30:48.249Z",
+  "id": "c9985c8f-8b27-44dd-84a7-e3d2167a8470",
+  "language": "sk",
+  "chars": 101,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:30:48.951Z",
+  "id": "c9985c8f-8b27-44dd-84a7-e3d2167a8470",
+  "language": "sk",
+  "chars": 148,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:30:52.668Z",
+  "id": "fac1dc7c-3e47-4fb8-9985-cf1bf3e19ca2",
+  "language": "sk",
+  "chars": 113,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:30:53.678Z",
+  "id": "fac1dc7c-3e47-4fb8-9985-cf1bf3e19ca2",
+  "language": "sk",
+  "chars": 252,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:34:51.075Z",
+  "id": "b4898637-3ae2-49d0-9e05-8cfd47ab6873",
+  "language": "en",
+  "chars": 78,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:34:51.940Z",
+  "id": "b4898637-3ae2-49d0-9e05-8cfd47ab6873",
+  "language": "en",
+  "chars": 247,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:34:55.990Z",
+  "id": "6cd4a18a-82b1-4bc0-a463-92a40478ddd9",
+  "language": "en",
+  "chars": 94,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:34:56.631Z",
+  "id": "6cd4a18a-82b1-4bc0-a463-92a40478ddd9",
+  "language": "en",
+  "chars": 141,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:35:00.964Z",
+  "id": "46da9f0f-fa47-400c-8204-17d36d5e95e9",
+  "language": "en",
+  "chars": 161,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:35:01.785Z",
+  "id": "46da9f0f-fa47-400c-8204-17d36d5e95e9",
+  "language": "en",
+  "chars": 181,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:35:06.251Z",
+  "id": "ee19cc76-0491-404c-a592-1532fec82229",
+  "language": "en",
+  "chars": 185,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:35:06.970Z",
+  "id": "ee19cc76-0491-404c-a592-1532fec82229",
+  "language": "en",
+  "chars": 167,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:35:10.742Z",
+  "id": "9f73c5dc-35f2-44ce-9778-e0e7ae5c8675",
+  "language": "en",
+  "chars": 98,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:35:11.558Z",
+  "id": "9f73c5dc-35f2-44ce-9778-e0e7ae5c8675",
+  "language": "en",
+  "chars": 160,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:37:33.706Z",
+  "id": "79e58051-51e6-4ca9-97f7-ad3a35625a13",
+  "language": "en",
+  "chars": 90,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:37:34.427Z",
+  "id": "79e58051-51e6-4ca9-97f7-ad3a35625a13",
+  "language": "en",
+  "chars": 169,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:38:09.757Z",
+  "id": "f32924aa-366b-482c-be75-d347d594e5ee",
+  "language": "en",
+  "chars": 87,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:38:10.509Z",
+  "id": "f32924aa-366b-482c-be75-d347d594e5ee",
+  "language": "en",
+  "chars": 170,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:38:14.704Z",
+  "id": "7d06f93f-852f-41a0-af68-5b7b9d612bfc",
+  "language": "en",
+  "chars": 198,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:38:15.575Z",
+  "id": "7d06f93f-852f-41a0-af68-5b7b9d612bfc",
+  "language": "en",
+  "chars": 240,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:38:19.749Z",
+  "id": "13447f39-e4b7-4026-adb3-15f88ad6c8c6",
+  "language": "en",
+  "chars": 185,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:38:20.436Z",
+  "id": "13447f39-e4b7-4026-adb3-15f88ad6c8c6",
+  "language": "en",
+  "chars": 164,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:40:22.379Z",
+  "id": "cddde900-b4ea-43c2-86cc-d1303ca651c8",
+  "language": "cs",
+  "chars": 69,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:40:23.348Z",
+  "id": "cddde900-b4ea-43c2-86cc-d1303ca651c8",
+  "language": "cs",
+  "chars": 194,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:40:27.283Z",
+  "id": "f6104550-837a-4767-a835-460cbe30db1c",
+  "language": "cs",
+  "chars": 102,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:40:28.169Z",
+  "id": "f6104550-837a-4767-a835-460cbe30db1c",
+  "language": "cs",
+  "chars": 180,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:40:32.292Z",
+  "id": "bd5e0d88-f829-4450-b36b-603ae1cc195d",
+  "language": "cs",
+  "chars": 134,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T21:40:32.901Z",
+  "id": "bd5e0d88-f829-4450-b36b-603ae1cc195d",
+  "language": "cs",
+  "chars": 116,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T22:10:13.754Z",
+  "id": "74d5f281-5593-45e2-b9db-97c5fb2345d7",
+  "language": "sk",
+  "chars": 187,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-18T22:10:13.776Z",
+  "id": "74d5f281-5593-45e2-b9db-97c5fb2345d7",
+  "language": "sk",
+  "chars": 237,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T22:10:22.782Z",
+  "id": "12339e3d-ff67-4df9-9a79-37698a108016",
+  "language": "sk",
+  "chars": 112,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-18T22:10:22.784Z",
+  "id": "12339e3d-ff67-4df9-9a79-37698a108016",
+  "language": "sk",
+  "chars": 168,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T22:10:31.497Z",
+  "id": "03ac60b8-1c7d-42a9-9da9-462c03d5239e",
+  "language": "sk",
+  "chars": 172,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-18T22:10:31.499Z",
+  "id": "03ac60b8-1c7d-42a9-9da9-462c03d5239e",
+  "language": "sk",
+  "chars": 238,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T22:16:36.648Z",
+  "id": "2bd67f18-caca-4df7-a651-1801fd2dbb4e",
+  "language": "en",
+  "chars": 201,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-18T22:16:36.670Z",
+  "id": "2bd67f18-caca-4df7-a651-1801fd2dbb4e",
+  "language": "en",
+  "chars": 151,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T22:16:45.531Z",
+  "id": "20a0f4e4-b00d-4f7b-bdb2-705ff7852c85",
+  "language": "en",
+  "chars": 179,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-18T22:16:45.532Z",
+  "id": "20a0f4e4-b00d-4f7b-bdb2-705ff7852c85",
+  "language": "en",
+  "chars": 191,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T22:16:54.165Z",
+  "id": "63372a84-7777-4a4f-8a68-ae052984e518",
+  "language": "en",
+  "chars": 217,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-18T22:16:54.166Z",
+  "id": "63372a84-7777-4a4f-8a68-ae052984e518",
+  "language": "en",
+  "chars": 135,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T22:19:23.421Z",
+  "id": "4065c0bb-6ce5-42aa-96fd-fb11dc3be414",
+  "language": "cs",
+  "chars": 136,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-18T22:19:23.427Z",
+  "id": "4065c0bb-6ce5-42aa-96fd-fb11dc3be414",
+  "language": "cs",
+  "chars": 169,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T22:19:31.979Z",
+  "id": "159187d4-3d99-418f-ba03-16c5f0133a1d",
+  "language": "cs",
+  "chars": 141,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-18T22:19:31.980Z",
+  "id": "159187d4-3d99-418f-ba03-16c5f0133a1d",
+  "language": "cs",
+  "chars": 150,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T22:19:40.527Z",
+  "id": "b8eb51f5-be70-43d2-9556-1a25c062f5e8",
+  "language": "cs",
+  "chars": 148,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-18T22:19:40.530Z",
+  "id": "b8eb51f5-be70-43d2-9556-1a25c062f5e8",
+  "language": "cs",
+  "chars": 253,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T22:22:10.928Z",
+  "id": "3164feae-5e68-4f71-953b-eb51e6125487",
+  "language": "en",
+  "chars": 165,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-18T22:22:10.932Z",
+  "id": "3164feae-5e68-4f71-953b-eb51e6125487",
+  "language": "en",
+  "chars": 158,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T22:22:20.064Z",
+  "id": "1665056c-5de5-4065-8b96-5c6d7c3a56bd",
+  "language": "en",
+  "chars": 215,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-18T22:22:20.065Z",
+  "id": "1665056c-5de5-4065-8b96-5c6d7c3a56bd",
+  "language": "en",
+  "chars": 273,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T22:22:28.415Z",
+  "id": "a07de814-8fb9-4c6e-8771-20d58e7ee1c1",
+  "language": "en",
+  "chars": 159,
+  "what": "question"
+ },
+ {
+  "at": "2026-11-18T22:22:28.417Z",
+  "id": "a07de814-8fb9-4c6e-8771-20d58e7ee1c1",
+  "language": "en",
+  "chars": 164,
+  "what": "answer"
+ },
+ {
+  "at": "2026-11-18T22:31:49.166Z",
+  "id": "74d5f281-5593-45e2-b9db-97c5fb2345d7",
+  "language": "sk",
+  "chars": 187,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T22:31:50.112Z",
+  "id": "74d5f281-5593-45e2-b9db-97c5fb2345d7",
+  "language": "sk",
+  "chars": 237,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T22:31:54.126Z",
+  "id": "12339e3d-ff67-4df9-9a79-37698a108016",
+  "language": "sk",
+  "chars": 112,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T22:31:55.229Z",
+  "id": "12339e3d-ff67-4df9-9a79-37698a108016",
+  "language": "sk",
+  "chars": 168,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-18T22:31:59.268Z",
+  "id": "03ac60b8-1c7d-42a9-9da9-462c03d5239e",
+  "language": "sk",
+  "chars": 172,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-18T22:32:00.409Z",
+  "id": "03ac60b8-1c7d-42a9-9da9-462c03d5239e",
+  "language": "sk",
+  "chars": 238,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:24:46.295Z",
+  "id": "2bd67f18-caca-4df7-a651-1801fd2dbb4e",
+  "language": "en",
+  "chars": 151,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:24:50.491Z",
+  "id": "20a0f4e4-b00d-4f7b-bdb2-705ff7852c85",
+  "language": "en",
+  "chars": 179,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:24:51.390Z",
+  "id": "20a0f4e4-b00d-4f7b-bdb2-705ff7852c85",
+  "language": "en",
+  "chars": 191,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:24:55.913Z",
+  "id": "63372a84-7777-4a4f-8a68-ae052984e518",
+  "language": "en",
+  "chars": 217,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:24:56.833Z",
+  "id": "63372a84-7777-4a4f-8a68-ae052984e518",
+  "language": "en",
+  "chars": 135,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:25:25.410Z",
+  "id": "4065c0bb-6ce5-42aa-96fd-fb11dc3be414",
+  "language": "cs",
+  "chars": 136,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:25:26.269Z",
+  "id": "4065c0bb-6ce5-42aa-96fd-fb11dc3be414",
+  "language": "cs",
+  "chars": 169,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:25:30.661Z",
+  "id": "159187d4-3d99-418f-ba03-16c5f0133a1d",
+  "language": "cs",
+  "chars": 141,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:25:31.659Z",
+  "id": "159187d4-3d99-418f-ba03-16c5f0133a1d",
+  "language": "cs",
+  "chars": 150,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:25:35.695Z",
+  "id": "b8eb51f5-be70-43d2-9556-1a25c062f5e8",
+  "language": "cs",
+  "chars": 148,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:25:36.625Z",
+  "id": "b8eb51f5-be70-43d2-9556-1a25c062f5e8",
+  "language": "cs",
+  "chars": 253,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:26:15.789Z",
+  "id": "3164feae-5e68-4f71-953b-eb51e6125487",
+  "language": "en",
+  "chars": 165,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:26:16.730Z",
+  "id": "3164feae-5e68-4f71-953b-eb51e6125487",
+  "language": "en",
+  "chars": 158,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:26:21.087Z",
+  "id": "1665056c-5de5-4065-8b96-5c6d7c3a56bd",
+  "language": "en",
+  "chars": 215,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:26:22.133Z",
+  "id": "1665056c-5de5-4065-8b96-5c6d7c3a56bd",
+  "language": "en",
+  "chars": 273,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:26:26.709Z",
+  "id": "a07de814-8fb9-4c6e-8771-20d58e7ee1c1",
+  "language": "en",
+  "chars": 159,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:26:27.709Z",
+  "id": "a07de814-8fb9-4c6e-8771-20d58e7ee1c1",
+  "language": "en",
+  "chars": 164,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-19T09:34:52.997Z",
+  "id": "2bd67f18-caca-4df7-a651-1801fd2dbb4e",
+  "language": "en",
+  "chars": 201,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-19T16:55:07.371Z",
+  "id": "4065c0bb-6ce5-42aa-96fd-fb11dc3be414",
+  "language": "cs",
+  "chars": 136,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-19T16:55:08.102Z",
+  "id": "4065c0bb-6ce5-42aa-96fd-fb11dc3be414",
+  "language": "cs",
+  "chars": 169,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-19T16:55:13.436Z",
+  "id": "159187d4-3d99-418f-ba03-16c5f0133a1d",
+  "language": "cs",
+  "chars": 141,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-19T16:55:14.136Z",
+  "id": "159187d4-3d99-418f-ba03-16c5f0133a1d",
+  "language": "cs",
+  "chars": 150,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-11-19T16:55:19.744Z",
+  "id": "b8eb51f5-be70-43d2-9556-1a25c062f5e8",
+  "language": "cs",
+  "chars": 148,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-11-19T16:55:20.641Z",
+  "id": "b8eb51f5-be70-43d2-9556-1a25c062f5e8",
+  "language": "cs",
+  "chars": 253,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:51:27.614Z",
+  "id": "c70689aa-3c65-4582-ae33-42756d382e26",
+  "language": "en",
+  "chars": 158,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:51:28.216Z",
+  "id": "c70689aa-3c65-4582-ae33-42756d382e26",
+  "language": "en",
+  "chars": 198,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:52:01.439Z",
+  "id": "637e8559-0994-4c72-b594-2b49899a6a09",
+  "language": "cs",
+  "chars": 176,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:52:02.045Z",
+  "id": "637e8559-0994-4c72-b594-2b49899a6a09",
+  "language": "cs",
+  "chars": 174,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:53:15.985Z",
+  "id": "baa6e241-ad25-42b9-af54-a92dfa810f3e",
+  "language": "en",
+  "chars": 77,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:53:16.674Z",
+  "id": "baa6e241-ad25-42b9-af54-a92dfa810f3e",
+  "language": "en",
+  "chars": 215,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:53:21.693Z",
+  "id": "5b64e2c0-e612-41a2-b517-767bf4743c4f",
+  "language": "en",
+  "chars": 175,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:53:22.288Z",
+  "id": "5b64e2c0-e612-41a2-b517-767bf4743c4f",
+  "language": "en",
+  "chars": 171,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:53:29.045Z",
+  "id": "6303e77b-bb13-465e-90fe-b10064f23157",
+  "language": "en",
+  "chars": 148,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:53:29.664Z",
+  "id": "6303e77b-bb13-465e-90fe-b10064f23157",
+  "language": "en",
+  "chars": 187,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:54:16.857Z",
+  "id": "d85c3cf1-f2c1-4a9f-a183-c0b997bd4a82",
+  "language": "cs",
+  "chars": 98,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:54:17.655Z",
+  "id": "d85c3cf1-f2c1-4a9f-a183-c0b997bd4a82",
+  "language": "cs",
+  "chars": 260,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:54:23.851Z",
+  "id": "cce9052f-bda6-4937-a85c-1ffba0ec13fb",
+  "language": "cs",
+  "chars": 99,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:54:24.642Z",
+  "id": "cce9052f-bda6-4937-a85c-1ffba0ec13fb",
+  "language": "cs",
+  "chars": 177,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:54:29.848Z",
+  "id": "858783ea-bf97-4e56-be47-34e52390d685",
+  "language": "cs",
+  "chars": 194,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:54:30.561Z",
+  "id": "858783ea-bf97-4e56-be47-34e52390d685",
+  "language": "cs",
+  "chars": 222,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:55:25.219Z",
+  "id": "5bca93ec-0678-4f4f-b83c-b10648441c7b",
+  "language": "en",
+  "chars": 104,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:55:25.765Z",
+  "id": "5bca93ec-0678-4f4f-b83c-b10648441c7b",
+  "language": "en",
+  "chars": 137,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:55:48.971Z",
+  "id": "934996e6-7049-4c92-ac82-477698976bdb",
+  "language": "sk",
+  "chars": 95,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:55:49.657Z",
+  "id": "934996e6-7049-4c92-ac82-477698976bdb",
+  "language": "sk",
+  "chars": 206,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:56:14.279Z",
+  "id": "e73fdb39-96db-57a7-927d-8943185e9cea",
+  "language": "en",
+  "chars": 89,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:56:14.901Z",
+  "id": "e73fdb39-96db-57a7-927d-8943185e9cea",
+  "language": "en",
+  "chars": 178,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:56:19.935Z",
+  "id": "e17a7df7-6a7d-4b3e-8413-2b344b8db2d7",
+  "language": "en",
+  "chars": 100,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:56:20.538Z",
+  "id": "e17a7df7-6a7d-4b3e-8413-2b344b8db2d7",
+  "language": "en",
+  "chars": 178,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:56:25.554Z",
+  "id": "2fca7aad-9e4e-4a82-a400-e73b21c6edc6",
+  "language": "en",
+  "chars": 101,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:56:26.090Z",
+  "id": "2fca7aad-9e4e-4a82-a400-e73b21c6edc6",
+  "language": "en",
+  "chars": 132,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:56:31.109Z",
+  "id": "5461017e-1c91-4131-838f-5cf23708c368",
+  "language": "en",
+  "chars": 158,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:56:31.680Z",
+  "id": "5461017e-1c91-4131-838f-5cf23708c368",
+  "language": "en",
+  "chars": 182,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:56:36.949Z",
+  "id": "35013ffa-254b-44bc-8b22-7e87f6020f8e",
+  "language": "en",
+  "chars": 190,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:56:37.513Z",
+  "id": "35013ffa-254b-44bc-8b22-7e87f6020f8e",
+  "language": "en",
+  "chars": 191,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:57:48.368Z",
+  "id": "95034bb0-1d3c-4da6-a114-f45ba01959bd",
+  "language": "cs",
+  "chars": 51,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:57:49.127Z",
+  "id": "95034bb0-1d3c-4da6-a114-f45ba01959bd",
+  "language": "cs",
+  "chars": 170,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:57:54.320Z",
+  "id": "9baf6fad-356d-4bed-baa5-3ebf2fa186f6",
+  "language": "cs",
+  "chars": 98,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:57:55.004Z",
+  "id": "9baf6fad-356d-4bed-baa5-3ebf2fa186f6",
+  "language": "cs",
+  "chars": 201,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:58:00.575Z",
+  "id": "3bc2b263-bd21-415b-b16a-80f4b6a51d71",
+  "language": "cs",
+  "chars": 104,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:58:01.196Z",
+  "id": "3bc2b263-bd21-415b-b16a-80f4b6a51d71",
+  "language": "cs",
+  "chars": 169,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:58:05.555Z",
+  "id": "a4168ec9-6f22-4a5a-80e0-b102b995f863",
+  "language": "cs",
+  "chars": 220,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:58:06.176Z",
+  "id": "a4168ec9-6f22-4a5a-80e0-b102b995f863",
+  "language": "cs",
+  "chars": 193,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:58:12.290Z",
+  "id": "204a1da7-a74f-48cc-87cf-a538e35caf33",
+  "language": "cs",
+  "chars": 126,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T19:58:12.982Z",
+  "id": "204a1da7-a74f-48cc-87cf-a538e35caf33",
+  "language": "cs",
+  "chars": 175,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:00:25.449Z",
+  "id": "45daf916-a381-4020-af26-1249c352c0d7",
+  "language": "en",
+  "chars": 139,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:00:25.993Z",
+  "id": "45daf916-a381-4020-af26-1249c352c0d7",
+  "language": "en",
+  "chars": 140,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:00:31.737Z",
+  "id": "d675ab70-57f5-4ef4-8b62-0b6fdafff97f",
+  "language": "en",
+  "chars": 142,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:00:32.279Z",
+  "id": "d675ab70-57f5-4ef4-8b62-0b6fdafff97f",
+  "language": "en",
+  "chars": 169,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:00:38.272Z",
+  "id": "c37b0fee-2e25-4045-8d83-09d01e2190ab",
+  "language": "en",
+  "chars": 181,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:00:38.839Z",
+  "id": "c37b0fee-2e25-4045-8d83-09d01e2190ab",
+  "language": "en",
+  "chars": 159,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:01:24.203Z",
+  "id": "2a4b6b86-0b20-4b0f-9a70-e3446e108311",
+  "language": "sk",
+  "chars": 141,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:01:24.897Z",
+  "id": "2a4b6b86-0b20-4b0f-9a70-e3446e108311",
+  "language": "sk",
+  "chars": 226,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:01:30.311Z",
+  "id": "6cd6b96a-9f90-4c6b-b5f2-9fe2d1649499",
+  "language": "sk",
+  "chars": 140,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:01:30.897Z",
+  "id": "6cd6b96a-9f90-4c6b-b5f2-9fe2d1649499",
+  "language": "sk",
+  "chars": 178,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:01:37.071Z",
+  "id": "624b3a52-1177-4319-963b-0e16a9e47101",
+  "language": "sk",
+  "chars": 185,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:01:37.756Z",
+  "id": "624b3a52-1177-4319-963b-0e16a9e47101",
+  "language": "sk",
+  "chars": 192,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:03:03.936Z",
+  "id": "3481d009-b085-4852-9542-df2ea27faa3d",
+  "language": "en",
+  "chars": 156,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:03:04.702Z",
+  "id": "3481d009-b085-4852-9542-df2ea27faa3d",
+  "language": "en",
+  "chars": 173,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:03:39.555Z",
+  "id": "333f43d4-699c-4065-bdca-9a3f50ce32eb",
+  "language": "sk",
+  "chars": 148,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:03:40.296Z",
+  "id": "333f43d4-699c-4065-bdca-9a3f50ce32eb",
+  "language": "sk",
+  "chars": 152,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:05:04.362Z",
+  "id": "43981a32-63b8-4760-9b59-710f5181eca3",
+  "language": "en",
+  "chars": 161,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:05:04.810Z",
+  "id": "43981a32-63b8-4760-9b59-710f5181eca3",
+  "language": "en",
+  "chars": 132,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:05:10.001Z",
+  "id": "6874e964-b5e9-440f-b3b1-b08a060df6ad",
+  "language": "en",
+  "chars": 167,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:05:10.591Z",
+  "id": "6874e964-b5e9-440f-b3b1-b08a060df6ad",
+  "language": "en",
+  "chars": 207,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:05:15.904Z",
+  "id": "7344c130-c0aa-4322-b758-1849dcf629fa",
+  "language": "en",
+  "chars": 165,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:05:16.471Z",
+  "id": "7344c130-c0aa-4322-b758-1849dcf629fa",
+  "language": "en",
+  "chars": 155,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:06:04.593Z",
+  "id": "271a7292-9329-4514-9c20-47cacfb8334b",
+  "language": "sk",
+  "chars": 127,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:06:05.266Z",
+  "id": "271a7292-9329-4514-9c20-47cacfb8334b",
+  "language": "sk",
+  "chars": 180,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:06:10.719Z",
+  "id": "ddd0bf65-0fb0-4c41-ab4b-8bf242a730ac",
+  "language": "sk",
+  "chars": 181,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:06:11.365Z",
+  "id": "ddd0bf65-0fb0-4c41-ab4b-8bf242a730ac",
+  "language": "sk",
+  "chars": 162,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:06:16.885Z",
+  "id": "766076d3-6b5e-40c4-94eb-e5fd541ebb99",
+  "language": "sk",
+  "chars": 191,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:06:17.705Z",
+  "id": "766076d3-6b5e-40c4-94eb-e5fd541ebb99",
+  "language": "sk",
+  "chars": 256,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:07:15.453Z",
+  "id": "5188db92-629f-4b70-9111-b92b3ed88820",
+  "language": "en",
+  "chars": 96,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:07:16.137Z",
+  "id": "5188db92-629f-4b70-9111-b92b3ed88820",
+  "language": "en",
+  "chars": 198,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:07:39.070Z",
+  "id": "12548c53-ea95-4b0b-9fcc-9f9138342931",
+  "language": "cs",
+  "chars": 179,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:07:39.826Z",
+  "id": "12548c53-ea95-4b0b-9fcc-9f9138342931",
+  "language": "cs",
+  "chars": 216,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:08:07.819Z",
+  "id": "1264b939-b97d-4d92-a1ad-322e7be0c62e",
+  "language": "en",
+  "chars": 63,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:08:08.472Z",
+  "id": "1264b939-b97d-4d92-a1ad-322e7be0c62e",
+  "language": "en",
+  "chars": 176,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:08:13.170Z",
+  "id": "57da0e17-7f87-432b-833c-b97f590e9557",
+  "language": "en",
+  "chars": 110,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:08:13.790Z",
+  "id": "57da0e17-7f87-432b-833c-b97f590e9557",
+  "language": "en",
+  "chars": 208,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:08:18.969Z",
+  "id": "0ec6c0d0-e6cf-433c-bb91-fa8b8de90031",
+  "language": "en",
+  "chars": 95,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:08:19.533Z",
+  "id": "0ec6c0d0-e6cf-433c-bb91-fa8b8de90031",
+  "language": "en",
+  "chars": 167,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:08:24.524Z",
+  "id": "51420bbf-8c08-406f-b8d9-e98c1de729d3",
+  "language": "en",
+  "chars": 151,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:08:25.052Z",
+  "id": "51420bbf-8c08-406f-b8d9-e98c1de729d3",
+  "language": "en",
+  "chars": 159,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:08:29.490Z",
+  "id": "404794a8-b94e-4467-af03-7bac84b544f8",
+  "language": "en",
+  "chars": 193,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:08:30.366Z",
+  "id": "404794a8-b94e-4467-af03-7bac84b544f8",
+  "language": "en",
+  "chars": 342,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:09:50.056Z",
+  "id": "9fb5941a-e4dc-4dcc-922f-e4b112dc8826",
+  "language": "sk",
+  "chars": 83,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:09:50.748Z",
+  "id": "9fb5941a-e4dc-4dcc-922f-e4b112dc8826",
+  "language": "sk",
+  "chars": 202,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:09:56.531Z",
+  "id": "2944f5ef-f08e-4edb-a019-35d60c36ceb4",
+  "language": "sk",
+  "chars": 109,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:09:57.105Z",
+  "id": "2944f5ef-f08e-4edb-a019-35d60c36ceb4",
+  "language": "sk",
+  "chars": 136,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:10:01.886Z",
+  "id": "9afeb55d-7513-4bbc-9441-cb5d6227ec44",
+  "language": "sk",
+  "chars": 106,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:10:02.754Z",
+  "id": "9afeb55d-7513-4bbc-9441-cb5d6227ec44",
+  "language": "sk",
+  "chars": 188,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:10:07.934Z",
+  "id": "d99e581d-801b-4e71-937e-444e31c97329",
+  "language": "sk",
+  "chars": 181,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:10:08.890Z",
+  "id": "d99e581d-801b-4e71-937e-444e31c97329",
+  "language": "sk",
+  "chars": 247,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:10:15.050Z",
+  "id": "7fd14308-3807-429e-911e-b68a9070e35e",
+  "language": "sk",
+  "chars": 131,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:10:19.316Z",
+  "id": "7fd14308-3807-429e-911e-b68a9070e35e",
+  "language": "sk",
+  "chars": 164,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:14:56.393Z",
+  "id": "64b135a1-7c99-440f-a5c2-6acc44db3324",
+  "language": "en",
+  "chars": 185,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:14:56.974Z",
+  "id": "64b135a1-7c99-440f-a5c2-6acc44db3324",
+  "language": "en",
+  "chars": 164,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:15:02.142Z",
+  "id": "2f8926e5-9e8c-4e1b-86f9-b3d5ca1cd0e2",
+  "language": "en",
+  "chars": 195,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:15:02.736Z",
+  "id": "2f8926e5-9e8c-4e1b-86f9-b3d5ca1cd0e2",
+  "language": "en",
+  "chars": 170,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:15:08.271Z",
+  "id": "e5248b1e-1e68-4308-91ff-5c763ba28dc2",
+  "language": "en",
+  "chars": 171,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:15:08.832Z",
+  "id": "e5248b1e-1e68-4308-91ff-5c763ba28dc2",
+  "language": "en",
+  "chars": 189,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:16:05.112Z",
+  "id": "111dbb44-0fc3-4d06-902f-640a0d9e76cb",
+  "language": "cs",
+  "chars": 127,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:16:05.776Z",
+  "id": "111dbb44-0fc3-4d06-902f-640a0d9e76cb",
+  "language": "cs",
+  "chars": 168,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:16:11.474Z",
+  "id": "68dd0df0-4185-46df-b688-40146fa1dafe",
+  "language": "cs",
+  "chars": 125,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:16:12.024Z",
+  "id": "68dd0df0-4185-46df-b688-40146fa1dafe",
+  "language": "cs",
+  "chars": 143,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:16:17.547Z",
+  "id": "1191380d-f9b1-459d-b7f7-300ea87a4917",
+  "language": "cs",
+  "chars": 197,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:16:18.148Z",
+  "id": "1191380d-f9b1-459d-b7f7-300ea87a4917",
+  "language": "cs",
+  "chars": 188,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:18:09.430Z",
+  "id": "1bbc9d29-bc08-4e1f-ac17-79abe8c7ffaf",
+  "language": "en",
+  "chars": 63,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:18:10.036Z",
+  "id": "1bbc9d29-bc08-4e1f-ac17-79abe8c7ffaf",
+  "language": "en",
+  "chars": 145,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:20:16.146Z",
+  "id": "7f9638ee-3beb-490a-a931-0c8c9e3bce6f",
+  "language": "sk",
+  "chars": 77,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:20:16.860Z",
+  "id": "7f9638ee-3beb-490a-a931-0c8c9e3bce6f",
+  "language": "sk",
+  "chars": 213,
+  "what": "answer (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:21:55.710Z",
+  "id": "9109646c-9a66-495e-bf8e-53606f0d3283",
+  "language": "cs",
+  "chars": 86,
+  "what": "question (social voice)"
+ },
+ {
+  "at": "2026-12-01T20:21:56.360Z",
+  "id": "9109646c-9a66-495e-bf8e-53606f0d3283",
+  "language": "cs",
+  "chars": 172,
+  "what": "answer (social voice)"
+ }
+]

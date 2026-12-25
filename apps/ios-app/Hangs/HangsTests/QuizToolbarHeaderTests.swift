@@ -13,8 +13,8 @@
 //     counter was 1-based, so question 1 showed nothing and question 10 never
 //     filled. Question N lights N segments — both ends of the set pinned.
 //   - Pause: it used to exist only on the confirmation sheet. It has to freeze
-//     a running think window and an open mic, and resume has to hand back a
-//     FULL window (a pause that shortens the clock is not a pause).
+//     a running think window and an open mic (how play continues them, #200,
+//     is pinned in QuizPauseResumeTests).
 //   - Evaluating: the sheet stays up with its own button spinning, and every
 //     other control on it goes dead — a live Re-record over an in-flight
 //     submission is the race #133 V14 already had to fix once.
@@ -191,14 +191,11 @@ struct QuizToolbarTests {
         }
     }
 
-    /// The mute is one source of truth — but #173 Track A (founder decision 4)
-    /// made that source `isAudioMuted`, not the persisted flag. The toolbar
-    /// button silences the RUNNING quiz (`quizMuteOverride`, cleared at quiz
-    /// start) and every TTS guard reads the effective value; `settings.isMuted`
-    /// belongs to the Settings "Sound" toggle alone. Sharing one persisted flag
-    /// is precisely how finding 1a happened — a mute tapped mid-drive silenced
-    /// the first question of the NEXT quiz.
-    @Test("tapping the toolbar mute mutes the running quiz, not the persisted preference")
+    /// The mute is one source of truth. #208 (founder decision 2026-10-16)
+    /// reverses #173 Track A on purpose: the toolbar button now writes the
+    /// persisted `settings.isMuted`, the same switch as Settings › Sound, so a
+    /// mute tapped in one quiz holds for the next until the player changes it.
+    @Test("tapping the toolbar mute mutes the quiz and the saved preference")
     func toolbarMuteTogglesSetting() async throws {
         let vm = makeQuestionViewModel(question: Question.preview, state: .recording)
         vm.settings.isMuted = false
@@ -210,7 +207,7 @@ struct QuizToolbarTests {
             // toggleMute() is async (it also stops in-flight TTS), so drain.
             for _ in 0 ..< 50 where !vm.isAudioMuted { await Task.yield() }
             #expect(vm.isAudioMuted == true, "the quiz the driver is in must go quiet")
-            #expect(vm.settings.isMuted == false, "…but nothing about the next quiz may change")
+            #expect(vm.settings.isMuted == true, "…and stay quiet for the next quiz, as Settings shows")
         }
     }
 }
@@ -275,36 +272,18 @@ struct QuizToolbarPauseTests {
     /// a junction — and freezing it must also take the mic down, or "paused" is
     /// still listening.
     @Test("pause freezes a running think window and takes the mic down")
-    func pauseFromThinkingFreezesTheWindow() {
+    func pauseFromThinkingFreezesTheWindow() async {
         let vm = makeQuestionViewModel(question: Question.previewMCQ)
-        vm.settings.autoRecordEnabled = false
-        vm.settings.answerTimeLimit = 30
-        vm.quizTimersController.startAnswerTimer()
-        #expect(vm.answerTimerCountdown == 30, "precondition: the window is running")
+        vm.settings.thinkingTime = 30
+        vm.quizTimersController.startThinkingTimeCountdown()
+        await pumpUntil({ vm.thinkingTimeCountdown == 30 }, "precondition: the window is running")
 
         vm.togglePause()
 
         #expect(vm.isPaused)
-        #expect(vm.answerTimerCountdown == 0, "a pause that leaves the clock running is not a pause")
+        #expect(vm.thinkingTimeCountdown == 0, "a pause that leaves the clock running is not a pause")
+        #expect(vm.taskBag.contains(.thinkingTime) == false, "a pause that leaves the clock running is not a pause")
         #expect(vm.voiceCommandCoordinator.mayCaptureAudio == false, "the mic comes down with the pause")
-    }
-
-    /// Resume hands back a FULL window, never the remainder — the same rule the
-    /// confirmation sheet's pause already followed (#171 Track D).
-    @Test("resume re-arms the full window")
-    func resumeReArmsAFullWindow() {
-        let vm = makeQuestionViewModel(question: Question.previewMCQ)
-        vm.settings.autoRecordEnabled = false
-        vm.settings.answerTimeLimit = 30
-        vm.quizTimersController.startAnswerTimer()
-        vm.togglePause()
-        vm.answerTimerCountdown = 0
-
-        vm.togglePause()
-
-        #expect(vm.isPaused == false)
-        #expect(vm.answerTimerCountdown == 30, "resume must re-arm the whole window, not the remainder")
-        vm.quizTimersController.cancelAnswerTimer()
     }
 
     /// An open mic cannot simply be frozen — the stream is not resumable and the
@@ -330,18 +309,13 @@ struct QuizToolbarPauseTests {
     @Test("a late re-arm cannot restart the window while the quiz is paused")
     func pausedQuizRefusesToReArm() {
         let vm = makeQuestionViewModel(question: Question.preview)
-        vm.settings.autoRecordEnabled = false
-        vm.settings.answerTimeLimit = 30
+        vm.settings.thinkingTime = 5
         vm.togglePause()
 
         // Exactly what the TTS-completion tail calls on the question screen.
         vm.startRecordingOrTimer()
-        #expect(vm.answerTimerCountdown == 0, "a paused quiz must not re-arm the answer window")
-
-        vm.settings.autoRecordEnabled = true
-        vm.settings.thinkingTime = 5
-        vm.startRecordingOrTimer()
-        #expect(vm.thinkingTimeCountdown == 0, "…nor the thinking window")
+        #expect(vm.thinkingTimeCountdown == 0, "a paused quiz must not re-arm the think window")
+        #expect(vm.taskBag.contains(.thinkingTime) == false)
     }
 
     /// Finding 2 of the #173 review: pausing mid-recording LANDS on the
@@ -352,12 +326,12 @@ struct QuizToolbarPauseTests {
     /// it must actually resume. Whether the tap LANDS through the sheet is
     /// `presentationBackgroundInteraction`'s job and is checked on the simulator.
     @Test("a pause taken onto the confirmation sheet can be resumed from the toolbar")
-    func pausedSheetIsResumable() {
+    func pausedSheetIsResumable() async {
         let vm = makeQuestionViewModel(question: Question.preview, state: .processing)
         vm.settings.autoConfirmEnabled = true
         vm.transcribedAnswer = "Paris"
         vm.showAnswerConfirmation = true
-        vm.quizTimersController.startAutoConfirmIfEnabled(duration: 5)
+        vm.quizTimersController.startAutoConfirmIfEnabled()
 
         vm.togglePause()
         #expect(vm.isPaused)
@@ -369,6 +343,8 @@ struct QuizToolbarPauseTests {
         vm.togglePause()
 
         #expect(vm.isPaused == false)
+        // #185 5.2: the window re-arms once the listener is live again.
+        await pumpUntil({ vm.autoConfirmCountdown == Config.autoConfirmDelaySecs }, "resume never re-armed")
         #expect(vm.autoConfirmCountdown == Config.autoConfirmDelaySecs,
                 "resuming the sheet re-arms its full window")
         vm.quizTimersController.cancelAutoConfirm()
@@ -421,7 +397,6 @@ struct AnswerConfirmationEvaluatingTests {
             // on Re-record and blur what this suite is measuring.
             autoConfirmCountdown: 4,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             evaluatingAnswer: evaluating
@@ -430,12 +405,12 @@ struct AnswerConfirmationEvaluatingTests {
 
     /// The founder's finding 5: the full-screen "Vyhodnocujem" overlay was ugly
     /// and disowned the button that had just been pressed. The state belongs IN
-    /// that button — spinner + "Evaluating…", the same catalog key the overlay
-    /// used, so SK/CS need nothing new.
-    @Test("the primary button becomes the spinning Evaluating… control")
+    /// that button — spinner + "Processing…" (#185 track F: the same word the
+    /// question screen's bar and Stop button say for this wait).
+    @Test("the primary button becomes the spinning Processing… control")
     func primaryButtonShowsEvaluating() throws {
         let tree = try makeSheet(evaluating: "A · Textured wallpaper").inspect()
-        #expect(throws: Never.self) { try tree.find(text: "Evaluating…") }
+        #expect(throws: Never.self) { try tree.find(text: "Processing…") }
         #expect(throws: (any Error).self, "Confirm is not offered twice for one submission") {
             try tree.find(text: "Confirm")
         }
@@ -463,7 +438,6 @@ struct AnswerConfirmationEvaluatingTests {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             onCancel: {},
@@ -471,7 +445,7 @@ struct AnswerConfirmationEvaluatingTests {
         )
         let tree = try view.inspect()
 
-        #expect(throws: Never.self) { try tree.find(text: "Evaluating…") }
+        #expect(throws: Never.self) { try tree.find(text: "Processing…") }
         #expect(throws: Never.self, "the submitted answer stays on screen") {
             try tree.find(text: "Paris")
         }
@@ -518,7 +492,6 @@ struct AnswerConfirmationEvaluatingTests {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             onCancel: {},
@@ -529,7 +502,7 @@ struct AnswerConfirmationEvaluatingTests {
         #expect(throws: Never.self, "the edited words stay on screen") {
             try tree.find(text: "The Eiffel Tower")
         }
-        #expect(throws: Never.self) { try tree.find(text: "Evaluating…") }
+        #expect(throws: Never.self) { try tree.find(text: "Processing…") }
         #expect(throws: (any Error).self, "a live field here mutates the answer being graded") {
             _ = try tree.find(ViewType.TextField.self)
         }
@@ -547,14 +520,13 @@ struct AnswerConfirmationEvaluatingTests {
             transcribedAnswer: .constant(""),
             autoConfirmCountdown: 0,
             autoConfirmEnabled: true,
-            autoConfirmTotal: Config.autoConfirmDelaySecs,
             onConfirm: {},
             onReRecord: {},
             onCancel: {}
         )
         let tree = try view.inspect()
         #expect(throws: Never.self) { try tree.find(text: "Transcribing…") }
-        #expect(throws: (any Error).self) { try tree.find(text: "Evaluating…") }
+        #expect(throws: (any Error).self) { try tree.find(text: "Processing…") }
     }
 
     /// Everything else on the sheet is dead while the answer is in flight. A
@@ -595,19 +567,19 @@ struct MCQListenBarPlacementTests {
     /// The founder missed the banner entirely below the grid (finding 7). It is
     /// above the options now and carries the ✕ that hides it — MCQ only: the
     /// confirmation sheet and Home have nothing to make room for.
-    @Test("the MCQ bar carries the ✕; a bar without a dismiss handler does not")
+    @Test("the MCQ screen has no bar and no ✕ any more (#257.2); a bar without a dismiss handler has none")
     func dismissAffordanceIsOptIn() async throws {
         let vm = makeQuestionViewModel(question: Question.previewMCQ)
-        vm.settings.autoRecordEnabled = false
-        vm.settings.answerTimeLimit = 30
-        vm.answerTimerCountdown = 12
+        vm.settings.thinkingTime = 30
+        vm.settings.quickGame = true  // the answer-time line shows only in a Timed game (founder 2026-12-10)
+        vm.thinkingTimeCountdown = 12
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar") }
-            #expect(throws: Never.self, "the B1 banner must offer a way out") {
-                try tree.find(viewWithAccessibilityIdentifier: "listen-bar.dismiss")
-            }
+            // #257.2: the bar (and with it its ✕) is gone from the quiz; the think
+            // time is the quiet countdown line.
+            #expect(throws: (any Error).self) { try tree.find(viewWithAccessibilityIdentifier: "listen-bar.dismiss") }
+            #expect(throws: Never.self) { try tree.find(viewWithAccessibilityIdentifier: "question.countdown") }
         }
 
         let plain = ListenBar(mode: .command, commandHint: "Say start")
@@ -616,32 +588,6 @@ struct MCQListenBarPlacementTests {
                 _ = try plain.inspect().find(viewWithAccessibilityIdentifier: "listen-bar.dismiss")
             }
         }
-    }
-
-    /// The dismissal is scoped to the question on screen. A remembered dismissal
-    /// would quietly remove the only surface naming the hands-free commands for
-    /// the rest of the quiz — which is why this is a value with a question id in
-    /// it rather than a bare "hidden" flag.
-    @Test("a dismissal applies to its own question only")
-    func dismissIsScopedToTheCurrentQuestion() {
-        var dismissal = ListenBarDismissal()
-        #expect(dismissal.isHidden(questionId: "q1") == false)
-
-        dismissal.dismiss(questionId: "q1")
-
-        #expect(dismissal.isHidden(questionId: "q1"))
-        #expect(dismissal.isHidden(questionId: "q2") == false,
-                "the next question must arm its own bar")
-    }
-
-    /// #173 B1 "menšia výška": the bar sits between the stem and the options
-    /// now, so every point it takes is a point the options do not get. Home's
-    /// slim bar was never in anything's way and is untouched.
-    @Test("the quiz-size bar lost height; Home's slim bar is untouched")
-    func fullSizeBarIsShorter() {
-        #expect(ListenBar.height(size: .full, hasSubLine: true) == 48)
-        #expect(ListenBar.height(size: .full, hasSubLine: false) == 38)
-        #expect(ListenBar.height(size: .slim, hasSubLine: true) == 40)
     }
 }
 
@@ -654,16 +600,20 @@ struct QuestionReplayGlyphTests {
     /// as untappable. Both modes carry it again — and it is
     /// `arrow.counterclockwise`, not a speaker: a speaker glyph sitting next to a
     /// speaker-glyph mute toggle means two opposite things at once.
-    @Test("both modes show the replay glyph inside the replay tap target",
+    /// #194: the glyph moved to the card's top-right corner (its own twin
+    /// replay button, hidden from VoiceOver); the question block stays the
+    /// main replay target.
+    @Test("both modes show the Repeat button on the question card (#257.2)",
           arguments: [Question.previewMCQ, Question.preview])
-    func replayGlyphPresentInBothModes(question: Question) async throws {
+    func repeatButtonPresentInBothModes(question: Question) async throws {
         let vm = makeQuestionViewModel(question: question)
         let view = QuestionView(viewModel: vm)
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            let replay = try tree.find(viewWithAccessibilityIdentifier: "question.replay")
-            let glyph = try replay.find(viewWithAccessibilityIdentifier: "question.replayGlyph")
-            #expect(try glyph.image().actualImage().name() == "arrow.counterclockwise")
+            let repeatButton = try tree.find(viewWithAccessibilityIdentifier: "question.repeat")
+            #expect(throws: Never.self, "the word, not a glyph: reading it teaches the command") {
+                _ = try repeatButton.find(text: "Repeat")
+            }
         }
     }
 }

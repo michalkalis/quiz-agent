@@ -4,7 +4,7 @@
 //
 //  #184 — the batch answer pipeline (tracks A–D): PCM → WAV, the capture
 //  accumulator, the car-sample store, the record → VAD-stop → WAV upload flow on
-//  the shared mic engine, the realtime A/B switch, and the confirmation-sheet
+//  the shared mic engine, and the confirmation-sheet
 //  read-back of a voice answer. Every test says WHY the behaviour matters.
 //
 
@@ -122,13 +122,13 @@ struct AnswerRecordingStoreTests {
         #expect(AnswerRecordingStore.recordingCount(directory: dir) == 1)
         #expect(AnswerRecordingStore.files(directory: dir).map(\.pathExtension) == ["json", "wav"])
 
-        AnswerRecordingStore.attachTranscript("Bratislava", provider: "scribe", to: stamp!, directory: dir)
+        AnswerRecordingStore.recordOutcome(.init(decision: "correct", transcript: "Bratislava"), to: stamp!, directory: dir)
         let json = try Data(contentsOf: dir.appendingPathComponent("\(stamp!).json"))
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         let decoded = try decoder.decode(AnswerRecordingStore.Sidecar.self, from: json)
         #expect(decoded.transcript == "Bratislava")
-        #expect(decoded.provider == "scribe")
+        #expect(decoded.appDecision == "correct")
         #expect(decoded.language == "sk")
         #expect(decoded.voiceProcessing == true)
 
@@ -151,7 +151,6 @@ struct BatchAnswerFlowTests {
             audioService: audio,
             persistenceStore: MockPersistenceStore(),
             silenceDetectionService: silence,
-            sttService: nil,
             clock: clock
         )
         vm.currentSession = Fixtures.makeActiveSession()
@@ -217,7 +216,7 @@ struct BatchAnswerFlowTests {
     @Test("an engine armed by the command window is left running after the recording")
     func windowOwnedEngineSurvives() async {
         let (vm, silence, _, _) = makeVM()
-        vm.quizMuteOverride = true // no read-back, so no TTS teardown of the listener
+        vm.settings.isMuted = true // no read-back, so no TTS teardown of the listener
         await silence.startListening() // the window armed it
         await vm.recordingCoordinator.startRecording()
         #expect(vm.recordingCoordinator.startedListenerForAnswer == false)
@@ -246,34 +245,6 @@ struct BatchAnswerFlowTests {
         #expect(network.capturedVoiceAnswerFileName == "answer.m4a")
         #expect(vm.recordingCoordinator.usesLegacyRecorder == false)
     }
-
-    /// WHY: the realtime path is the founder's A/B switch — OFF must take the
-    /// batch capture even when an STT service is wired, ON must stream.
-    @Test("the realtime switch decides between streaming and the batch capture")
-    func realtimeSwitch() async {
-        for (enabled, expectStreaming) in [(false, false), (true, true)] {
-            let silence = MockSilenceDetectionService()
-            let audio = MockAudioService()
-            let stt = MockElevenLabsSTTService()
-            let vm = QuizViewModel(
-                networkService: Fixtures.makeFullMockNetwork(),
-                audioService: audio,
-                persistenceStore: MockPersistenceStore(),
-                silenceDetectionService: silence,
-                sttService: stt,
-                realtimeSTTEnabled: { enabled }
-            )
-            vm.currentSession = Fixtures.makeActiveSession()
-            vm.currentQuestion = Fixtures.makeQuestion()
-            vm.quizState = .askingQuestion
-
-            await vm.recordingCoordinator.startRecording()
-
-            #expect(vm.isStreamingSTT == expectStreaming, "realtimeSTTEnabled=\(enabled)")
-            #expect(silence.isAnswerCaptureActive == !expectStreaming, "realtimeSTTEnabled=\(enabled)")
-            vm.recordingCoordinator.cancelProcessing()
-        }
-    }
 }
 
 // MARK: - Read-back of the recognised voice answer (track D)
@@ -289,8 +260,7 @@ struct AnswerReadBackTests {
             networkService: network,
             audioService: audio,
             persistenceStore: MockPersistenceStore(),
-            silenceDetectionService: silence,
-            sttService: nil
+            silenceDetectionService: silence
         )
         vm.currentSession = Fixtures.makeActiveSession()
         vm.currentQuestion = Fixtures.makeQuestion()
@@ -323,7 +293,8 @@ struct AnswerReadBackTests {
         #expect(countdownWhilePlaying == 0, "auto-confirm must not run under the read-back")
 
         await pumpUntil({ !vm.isPlayingAnswerReadBack }, "read-back never finished")
-        #expect(vm.autoConfirmCountdown == Config.autoConfirmDelaySecs, "auto-confirm arms once the read-back is done")
+        // #251: the confirm-tip check sits between the read-back and the arming.
+        await pumpUntil({ vm.autoConfirmCountdown == Config.autoConfirmDelaySecs }, "auto-confirm never armed after the read-back")
     }
 
     /// WHY: mute wins everywhere TTS starts (#85) — and the sheet must still arm
@@ -331,7 +302,7 @@ struct AnswerReadBackTests {
     @Test("muted: no read-back, auto-confirm arms at once")
     func mutedSkipsReadBack() async {
         let (vm, silence, network, _) = makeVM()
-        vm.quizMuteOverride = true
+        vm.settings.isMuted = true
         await vm.recordingCoordinator.startRecording()
         silence.simulateAnswerAudio(Data(count: 16000))
 
@@ -341,19 +312,6 @@ struct AnswerReadBackTests {
         #expect(network.synthesizedTexts.isEmpty)
         #expect(vm.isPlayingAnswerReadBack == false)
         #expect(vm.autoConfirmCountdown == Config.autoConfirmDelaySecs)
-    }
-
-    /// WHY: the streaming path lands on the same sheet and must read back too.
-    @Test("a committed streaming transcript is read back")
-    func streamingTranscriptIsReadBack() async {
-        let (vm, _, network, _) = makeVM()
-        vm.quizState = .recording
-
-        await vm.recordingCoordinator.handleCommittedTranscript("Paris")
-
-        #expect(vm.showAnswerConfirmation)
-        #expect(vm.transcribedAnswer == "Paris")
-        await pumpUntil({ network.synthesizedTexts == ["Paris"] }, "the committed transcript was never spoken")
     }
 
     /// WHY: "again" spoken (or tapped) during the read-back must stop the app

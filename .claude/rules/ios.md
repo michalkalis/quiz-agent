@@ -7,6 +7,8 @@ paths: ["apps/ios-app/**"]
 - **Swift:** 6.0 (strict concurrency), **iOS:** 26.0+
 - **Architecture:** MVVM with Service Layer
 - **Voice-first** for hands-free driving use
+- **Layout & implementation rules:** `.claude/rules/ios-swiftui-layout.md`, `.claude/rules/ios-swift-conventions.md` and the component guide `.claude/rules/ios-components.md` (auto-loaded for `apps/ios-app/**/*.swift`; read them explicitly before creating a brand-new Swift file).
+- **Design catalog (#188 — unified design system):** run `/design-sync` before UI work (the founder may have proposed values or left comments in the claude.ai catalog) and after a PR touching `Theme.swift`, shared components or their snapshots merges (republish the catalog). Code is the truth; catalog edits are proposals.
 
 ## Knowledge Reference
 
@@ -23,10 +25,16 @@ swift-concurrency/, ios-mvvm/, ios-networking/, ios-audio/, ios-debugging/
 | Task | Command |
 |------|---------|
 | Open project | `open apps/ios-app/Hangs/Hangs.xcodeproj` |
-| Build (Local) | `cd apps/ios-app/Hangs && xcodebuild -scheme Hangs-Local -destination 'platform=iOS Simulator,name=iPhone 17 Pro'` |
-| Tests | `cd apps/ios-app/Hangs && xcodebuild test -scheme Hangs-Local -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -parallel-testing-enabled NO` (serialized — the suite is main-actor work on one process-wide serial executor, so in-process parallelism only starves it; see ios-ci.yml) |
+| Build (Local) | `cd apps/ios-app/Hangs && xcodebuild -scheme Hangs-Local -destination 'platform=iOS Simulator,name=iPhone 18 Pro'` |
+| Tests | `cd apps/ios-app/Hangs && xcodebuild test -scheme Hangs-Local -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -parallel-testing-enabled NO` (serialized — the suite is main-actor work on one process-wide serial executor, so in-process parallelism only starves it; see ios-ci.yml) |
+
+**Two release variants from the same code (#209 — App Store review cleanup).** A TestFlight build (`gh workflow run ios-release.yml -f environment=production`, on founder request) keeps every tester surface. The build submitted to App Review is the **App Store variant**: `gh workflow run ios-release.yml --ref main -f environment=production -f store=true`. It compiles the `APP_STORE` condition in (`APP_STORE_VARIANT=YES`, `Shared.xcconfig`), so `BuildChannel` reports no TestFlight even on App Review's sandbox receipt, is tagged `ios/<ver>-b<build>-store`, and is never sent to the external beta group. A new tester surface must key off `BuildChannel.debugSurfacesEnabled()` so the variant hides it; purchases never read `BuildChannel`.
 
 **Tests never wait on real time (#180 track A).** Every quiz-path timer, backoff and deadline sleeps on the one injected `AnyClock<Duration>` (`QuizViewModel(clock:)`, `Fixtures.makeViewModel(clock:)`; pack view models and `SilenceDetectionService` take `clock:` too). A test that owns time builds the model with `AnyClock(TestClock())` and `await clock.advance(by:)` to the SHIPPED boundary — just before it (nothing fired) and past it — instead of shrinking durations. Use integer `.milliseconds(...)` at a boundary (a fractional `Duration` can land 1 as short). Scheduling-only waits use `pumpUntil` (turn-bounded), never `Task.sleep`. `AnyClock(ImmediateClock())` is unsafe on any submit path (the user-facing timeout would fire at once). Audio hardware settles in `QuizViewModel` and the audio mock stay real time by design.
+
+### Build folders (disk space, founder 2026-11-25)
+
+Never pass a fresh `-derivedDataPath` per run (`dd1`, `dd2`, `dd-fix`…): each copy is ~6 GB, and one session filled ~100 GB of disk overnight. Use Xcode's default DerivedData, or one fixed folder per worktree that every build and test run of that worktree reuses. A second folder only for a genuinely separate build (e.g. Release vs Debug); delete it when that build is done.
 
 ## Accessibility identifiers (#180 track E)
 
@@ -41,13 +49,15 @@ The UI ships in sk/cs/en, so visible text is never a locator. `scripts/lint-a11y
 
 ## Snapshots (#180 track F)
 
-`HangsTests/HeroScreenSnapshotTests.swift` freezes Home / Question / Result / Paywall × sk/cs/en with swift-snapshot-testing; baselines are committed under `HangsTests/__Snapshots__/HeroScreenSnapshotTests/`.
+`HangsTests/HeroScreenSnapshotTests.swift` freezes Home / Question / Result / Paywall × sk/cs/en with swift-snapshot-testing; baselines are committed under `HangsTests/__Snapshots__/HeroScreenSnapshotTests/`. Shared components are frozen the same way per state (`ComponentSnapshotTests`, samples in `ComponentSamples+*.swift`: dark, light, dark at accessibility type) — a new shared component or state adds a sample.
 
 - **Text contract (`.txt`) gates every CI run.** Every rendered `Text` resolved for the language plus every accessibility identifier, in tree order. A lost translation, identifier or element fails the PR with a readable diff. It does not depend on the simulator runtime.
-- **Pixel snapshots (`.png`, 1×, dark, default + accessibility Dynamic Type)** catch layout drift the contract cannot see. Rendering differs between iOS runtimes, so they run only on the runtime they were recorded on (`SnapshotBaseline.iosVersion`, iOS 26.5 = both the local iPhone 17 Pro simulator and today's `macos-latest` runner) and are visibly *skipped* on any other runtime. Appearance, Dynamic Type, locale and layout direction are pinned on the view — the host simulator's settings must never reach a baseline (the first CI run rendered light mode against a dark baseline).
+- **Pixel snapshots (`.png`, 1×: dark at default + accessibility Dynamic Type, light at default — #194 redesign is light-first)** catch layout drift the contract cannot see. Rendering differs between iOS runtimes, so they run only on the runtime they were recorded on (`SnapshotBaseline.iosVersion`, iOS 27.0 = both the local iPhone 18 Pro simulator and the `xcode-27` CI runner, whose destination pins `OS=27.0`) and are visibly *skipped* on any other runtime. Appearance, Dynamic Type, locale and layout direction are pinned on the view — the host simulator's settings must never reach a baseline (the first CI run rendered light mode against a dark baseline).
+- **No pixels for system spinners (#264.3).** A screen or sample that renders a `ProgressView` is drawn by the OS and differs per machine: screens listed in `AppScreen.noPixels` keep only their text contract, component samples with a spinner are not sampled (precedent `voiceButton.busy`). `SnapshotSpinnerGuardTests` pins the list to what really renders a spinner. The code-made text language is pinned to English in every snapshot suite, so a simulator in another language changes nothing.
 - **Never re-record to turn a red run green.** A diff is either a bug (fix the code) or an intentional UI change (a human looks at the new render, then re-records on purpose):
   `TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all xcodebuild test … -only-testing:HangsTests/HeroScreenSnapshotTests`, then run once more without the variable and commit the new files with the UI change.
-- **Determinism:** fixed fixtures, `TestClock`, `debugSurfaces: false`, pinned `.colorScheme`/`.dynamicTypeSize`/`.locale`, time-relative copy anchored 12½ days out. `String(localized:)` values built outside SwiftUI stay in the process language; only `Text` keys switch with `\.locale`.
+- **Determinism:** fixed fixtures, `TestClock`, `debugSurfaces: false`, pinned `.colorScheme`/`.dynamicTypeSize`/`.locale`, time-relative copy anchored 12½ days out. `String(localized:)` values built outside SwiftUI stay in the process language (a unit-test process never follows the host app's quiz language); only `Text` keys switch with `\.locale`.
+- `AppScreenSnapshotTests` (#194 A2) freezes the remaining screens the same way (Settings, start setup (#253, replaced Onboarding ×3), Completion ×2, set recap, answer confirmation ×2, order-pack flow ×6, sign-in sheet ×3, error ×3): add an `AppScreen` case. Not covered: the confirmation sheet's editing branch (its `@State` is only set by tapping the pencil) and Settings below the Custom packs group (version row, host-dependent diagnostics).
 - Adding a hero-level screen = add a `HeroScreen` case; a new language = a `HeroLanguage` case; both re-record only their own files.
 
 ## Definition of done for an agent (#180 track H)
@@ -70,7 +80,7 @@ XcodeBuildMCP runs locally (no LLM of its own), but its `snapshot_ui` returns th
 All user-facing text lives in `Localizable.xcstrings` (English = source key). When adding strings:
 - **SwiftUI views:** use a string literal — `Text("Start")`, `Button`, `.navigationTitle`, `Label`. These are `LocalizedStringKey` and the compiler auto-extracts them. Never pass a runtime `String` where a literal belongs.
 - **Custom component static-text params:** type them `LocalizedStringKey` (not `String`) so call-site literals extract. Pass interpolation as a literal — `title: "Unlock — \(price)"` — never `String(localized:)` (a `String` won't convert to `LocalizedStringKey`).
-- **Non-view code** (ViewModels, Services, models, error enums) and `String`-typed contexts: wrap with `String(localized: "…", comment: "…")` — never a bare literal.
+- **Non-view code** (ViewModels, Services, models, error enums) and `String`-typed contexts: wrap with `String(localized: "…", bundle: .interface, locale: .interface, comment: "…")` — never a bare literal. The interface speaks the quiz language (founder 2026-10-30, `Utilities/InterfaceLanguage.swift`): `Text` follows the root `\.locale`, code-built text only through these two arguments (`scripts/lint-interface-language.py` in CI). A `static let` holding such text freezes the language of first use — make it a computed `static var`.
 - **Non-localizable display** (brand wordmark, raw values, `"\(n)%"`, SF-symbol names): use `Text(verbatim:)` so it's excluded from the catalog.
 - Casing: prefer `.textCase(.uppercase)` (display modifier) over `.uppercased()` (string mutation). Note: ViewInspector `find(text:)` then matches the source key, not the uppercased output.
 
@@ -95,7 +105,7 @@ Endpoints are authoritative in backend OpenAPI spec — `curl http://localhost:8
 
 ## Verification Altitude (#57)
 
-Tests — and the autonomous loop's gate — verify **the right flow and correct states, not design fidelity.** Write tests at this altitude:
+Tests verify **the right flow and correct states, not design fidelity.** Write tests at this altitude:
 
 - **Gate on flow, state-machine correctness, and presence of expected UI elements.** Assert the user can click through the flow and the expected buttons/text/elements are present and the state machine reaches the right state. This is what HangsTests already does (ViewInspector `find(text:)`/`find(button:)` structure assertions + `.stableDump`/`.dump` textual state snapshots + the `HangsUITests` RS click-through scenarios) — keep tests there.
 - **Do NOT gate on pixel / `.pen` design fidelity.** The screenshot-verify-against-`docs/design/frames/` step (#44/#52) is a *separate, non-gating* visual check, not part of `xcodebuild test`. The design is still moving, so 1:1-with-`.pen` would trip on cosmetic drift. It stays on-demand / human until the design stabilizes.

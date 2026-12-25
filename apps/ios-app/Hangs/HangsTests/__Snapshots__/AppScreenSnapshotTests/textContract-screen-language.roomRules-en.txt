@@ -1,0 +1,19 @@
+# texts
+Game rules
+Done
+Answer time
+15 s
+30 s
+45 s
+60 s
+Custom
+Answer time
+When to show answers
+After each question
+When to show answers
+After each question
+Changes apply from the next question. When to show answers can only be changed before the game.
+# identifiers
+room.rules.done
+room.rules.sheet.time
+room.rules.sheet.reveal

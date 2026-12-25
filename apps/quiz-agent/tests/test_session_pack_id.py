@@ -80,8 +80,8 @@ def _sessionmaker(owns: bool):
     """Fake ``async_sessionmaker``: ``owns`` decides whether the ownership SELECT
     returns a row. It ignores the SQL, so it verifies branching, not the query —
     that is ``tests/db/test_pack_ownership.py``'s job against real Postgres."""
-    # The SELECT now returns the pack's target_count (#182), not a bare 1.
-    row = (30,) if owns else None
+    # The SELECT returns the pack's target_count (#182) and language (#192).
+    row = (30, "sk") if owns else None
 
     def _maker():
         return _FakeDB(row)
@@ -99,7 +99,7 @@ async def _create(
         token_service=None,
         auth_sessionmaker=auth_sessionmaker,
     )
-    return manager.get_session(response.session_id)
+    return await manager.get_session(response.session_id)
 
 
 async def test_owned_pack_id_reaches_session():
@@ -110,6 +110,20 @@ async def test_owned_pack_id_reaches_session():
         auth_sessionmaker=_sessionmaker(owns=True),
     )
     assert session.pack_id == _PACK_ID
+
+
+async def test_pack_session_plays_in_the_pack_language():
+    """#192: a Slovak pack is written in Slovak. Played from an app set to
+    English it must still run in Slovak — an English session would grade the
+    spoken answers and pick voices against the wrong language, and translating
+    a native pack is exactly what native generation exists to avoid."""
+    manager = SessionManager()
+    session = await _create(
+        manager,
+        CreateSessionRequest(pack_id=_PACK_ID, language="en"),
+        auth_sessionmaker=_sessionmaker(owns=True),
+    )
+    assert session.language == "sk"
 
 
 async def test_unowned_pack_id_is_rejected():
@@ -145,13 +159,27 @@ async def test_absent_pack_id_leaves_session_unscoped():
     assert session.pack_id is None
 
 
-async def test_pack_session_length_is_the_pack_target_not_the_client_setting():
-    """#182: a 30-question pack must play all 30 — the client's "questions per
-    quiz" setting (default 10) used to silently truncate it."""
+async def test_pack_session_plays_the_settings_count_not_the_whole_pack():
+    """#200 (founder, 2026-10-12): a pack plays as many questions as the
+    player's "questions per quiz" setting — a 30-question pack started with
+    10 is a set of 10, and the next start continues with unheard questions.
+    (#182 used to force all 30, which ignored the setting the player chose.)"""
     manager = SessionManager()
     session = await _create(
         manager,
         CreateSessionRequest(pack_id=_PACK_ID, max_questions=10),
+        auth_sessionmaker=_sessionmaker(owns=True),
+    )
+    assert session.max_questions == 10
+
+
+async def test_pack_session_never_promises_more_than_the_pack_holds():
+    """A setting of 50 on a 30-question pack must announce 30: the app shows
+    "question N of max_questions", and a set that claims 50 would end at 30."""
+    manager = SessionManager()
+    session = await _create(
+        manager,
+        CreateSessionRequest(pack_id=_PACK_ID, max_questions=50),
         auth_sessionmaker=_sessionmaker(owns=True),
     )
     assert session.max_questions == 30

@@ -2,9 +2,10 @@
 //  RecordingCoordinator+Capture.swift
 //  Hangs
 //
-//  Capture lifecycle (#113 T5): toggle/start recording (batch + streaming),
-//  silence detection, the STT commit watchdog, and audio-interruption
-//  recovery. What an empty recording leads to lives in +EmptyAnswer (#185).
+//  Capture lifecycle (#113 T5): toggle/start recording, silence detection,
+//  and audio-interruption recovery. What an empty recording leads to lives in
+//  +EmptyAnswer (#185). #208.8: the answer is always recorded on the device and
+//  transcribed by the backend (OpenAI); the ElevenLabs realtime path is gone.
 //
 
 import Clocks
@@ -19,7 +20,6 @@ extension RecordingCoordinator {
     func toggleRecording() async {
         switch quizState() {
         case .askingQuestion:
-            cancelAnswerTimer()
             cancelThinkingTime()
             await startRecording(trigger: .tap)
         case .recording:
@@ -32,9 +32,38 @@ extension RecordingCoordinator {
 
     /// Start recording the user's voice answer
     /// Handles audio preparation, state transitions, and error rollback
-    /// Routes to streaming STT (ElevenLabs) or batch M4A (Whisper) based on feature flag
     /// `trigger` decides what happens to a question read-out in progress (+Trigger).
     func startRecording(trigger: RecordingTrigger = .tap) async {
+        // #263.9: a start that never reaches the sink gives back the engine
+        // the line before it held.
+        defer { releaseUnusedPromptHold() }
+        // Silent mode (founder 2026-11-22): nothing in the quiz listens. The
+        // think window never arms there; this covers every other way in.
+        guard !isSilentMode() else {
+            Logger.audio.info("🎙️ startRecording refused — silent mode")
+            return
+        }
+        // #240: iOS hands an app without mic access silence. Recording it
+        // uploaded an empty answer and the player heard "didn't catch that",
+        // twice per question. The listen bar says the mic is off instead
+        // (`.micOff`), and the question stays answerable by tapping or typing.
+        guard audioService.microphonePermissionStatus != .denied else {
+            if quizState() == .askingQuestion {
+                trackAnalytics(.voiceCaptureFailed(reason: .micDenied, questionId: currentQuestion()?.id))
+            }
+            Logger.audio.info("🎙️ startRecording refused — microphone access is denied")
+            return
+        }
+
+        // Free tier split (2026-11-21): no voice answers left this month. The
+        // mic stays closed, as with the mic denied above, and the question
+        // stays answerable by typing or tapping; the notice comes once.
+        guard !isVoiceAllowanceSpent() else {
+            Logger.audio.info("🎙️ startRecording refused — voice answers are used up this month")
+            if quizState() == .askingQuestion { voiceAllowanceSpent(nil) }
+            return
+        }
+
         // #185 (founder 2026-09-24): a manual start stops the read-out, the
         // hands-free one waits for it to end — see RecordingCoordinator+Trigger.
         let readOut = await resolveQuestionReadOut(for: trigger)
@@ -67,10 +96,6 @@ extension RecordingCoordinator {
             return
         }
 
-        // #110 Bug 2: starting an answer (voice or tap) supersedes any pending skip.
-        abortSkipUndoWindow()
-
-        cancelAnswerTimer()
         backgroundSuppressedRecordingAt = nil
         setErrorMessage(nil)
         // #186 step 1: a rejected edge (the quiz already left the question)
@@ -80,6 +105,9 @@ extension RecordingCoordinator {
         // Every recording is a new attempt: whatever the previous one still has
         // in flight (an upload, a transcript, a prompt) can no longer land here.
         let attempt = attemptLedger.begin("recording.\(trigger.rawValue)")
+        recordingTrigger = trigger
+        micOpenDelayMs = nil
+        recordingEchoLine = takeLastSpokenLine() // #243.4
         // After the transition, as #178 orders the MCQ tap: the interrupted
         // read's tail then sees `.recording` and arms no countdown.
         if readOut == .interrupt {
@@ -99,7 +127,9 @@ extension RecordingCoordinator {
         // the engine was still coming up, so it must not carry over from the
         // previous one.
         speechDetectedDuringAutoRecord = false
-        emitEarcon(.micLive) // 77.10 mic-live tone — the mic just opened
+        // 77.10's mic-live tone plays when audio starts being kept (#263.9:
+        // it used to play here, before the engine came up, and the player
+        // spoke into nothing) — `beginKeepingAnswerAudio`.
 
         // #131 Track B armed the recording window HERE, before the engine was up,
         // so the button never showed a blank countdown during the handshake.
@@ -112,30 +142,26 @@ extension RecordingCoordinator {
         // nothing to count down yet.
         //
         // The HIDDEN cap is armed here all the same. It is not a countdown, it
-        // is the promise that this recording ends: a handshake that never
-        // returns (dead socket, an engine that refuses to start) would
-        // otherwise leave the mic open in `.recording` with no deadline at all,
-        // which is the guarantee #131 Track B's arming used to carry.
+        // is the promise that this recording ends: an engine that never comes
+        // up would otherwise leave the mic open in `.recording` with no
+        // deadline at all, which is the guarantee #131 Track B's arming used
+        // to carry.
         armRecordingDeadAirCap(deadAirCap)
 
-        // #184: realtime is a runtime A/B choice now (VoicePipelineFlags); the
-        // default answer path is local VAD → WAV → backend batch transcription.
-        if Config.useElevenLabsSTT, sttService != nil, realtimeSTTEnabled() {
-            await startStreamingRecording(attempt: attempt)
-        } else {
-            await startBatchRecording(attempt: attempt)
-        }
+        // Local VAD → WAV → backend transcription (#184; the only path since #208.8).
+        await startBatchRecording(attempt: attempt)
     }
 
     /// Arm the recording window at the one moment it is honest: the mic is open.
     ///
     /// `hasSpeechSignal` is what decides its length (#173). The short "time to
-    /// start speaking" can only be retired by a streaming partial transcript or
-    /// auto-record's VAD; a path with neither keeps the dead-air cap as its
+    /// start speaking" can only be retired by the on-device VAD; a path without
+    /// it keeps the dead-air cap as its
     /// visible window, or the mic would close mid-sentence with nothing able to
     /// say the driver was speaking.
     private func armRecordingWindow(hasSpeechSignal: Bool) {
         startAutoStopRecordingTimer(hasSpeechSignal ? speechStartWindow : deadAirCap, deadAirCap)
+        micOpenDelayMs = attemptLedger.latency.elapsedMs(questionId: currentQuestion()?.id)
 
         // The driver may already have been heard while the engine was coming up
         // (auto-record's VAD fires `.speechStarted` exactly ONCE per recording).
@@ -150,19 +176,31 @@ extension RecordingCoordinator {
     /// The shared mic engine (SilenceDetectionService) is the recorder: its tap
     /// tees the post-voice-processing PCM the on-device VAD already sees into
     /// `answerCapture`, the VAD's silence-after-speech ends the recording for
-    /// EVERY batch recording (auto and manual — parity with the realtime path's
-    /// server VAD), and the WAV goes to the backend for Scribe v2 batch
-    /// transcription. No `AVAudioRecorder` next to the engine any more: that was
+    /// EVERY recording (auto and manual), and the WAV goes to the backend for
+    /// transcription (OpenAI since #208). No `AVAudioRecorder` next to the engine any more: that was
     /// a second mic client that never saw the voice processing (#64/#77 class).
     private func startBatchRecording(attempt: AttemptID) async {
         await audioService.prepareForRecording()
+        // #263.9: an engine already running (held under the line, or the
+        // command window's) records at once; its floor needs no calibration.
+        let engineWasUp = silenceDetectionService.isListening && !silenceDetectionService.isStartingListening
+        if promptMicHold == .kept { startedListenerForAnswer = true } // as when the recording started it
 
         // The engine is normally already up — the command window armed it after
         // the question TTS. Voice commands OFF (or a window that never armed)
         // means nobody did, so this recording starts it and later stops it.
+        // #189 H2: a start still in flight (the sheet's listener settling after
+        // the read-back, typically on Bluetooth) is adopted — but only once it
+        // has landed: the capture's sample rate is the one that start picks
+        // (8 kHz on a narrowband route), and until then there is no audio.
+        var listener = promptMicHold.map { "prompt.\($0.rawValue)" } ?? "window"
         if !silenceDetectionService.isListening, !silenceDetectionService.isStartingListening {
             startedListenerForAnswer = true
+            listener = "own"
             await silenceDetectionService.startListening()
+        } else if silenceDetectionService.isStartingListening {
+            listener = "adoptedStart"
+            await awaitListenerStartInFlight()
         }
 
         // #174: the dead-air cap armed in `startRecording` (or a teardown) may
@@ -181,25 +219,16 @@ extension RecordingCoordinator {
         // back to the plain recorder rather than refusing to record.
         guard silenceDetectionService.isListening || silenceDetectionService.isStartingListening else {
             startedListenerForAnswer = false
+            promptMicHold = nil
+            if silenceDetectionService.isHeldForPrompt { silenceDetectionService.holdCaptureForPrompt(false) }
             await startLegacyRecorderFallback()
             return
         }
 
         let sampleRate = Int(silenceDetectionService.answerAudioSampleRate)
-        let capture = answerCapture
-        capture.begin(sampleRate: sampleRate)
-        silenceDetectionService.setAnswerAudioSink { capture.append($0) }
-
         speechDetectedDuringAutoRecord = false
-        // #185 track A: a fresh detection session per recording — nothing the
-        // command window's VAD saw may decide this answer (H3) — with the lower
-        // blip bar when the whole answer can be one syllable ("c", "dva").
         noSpeechWindowDeferral = nil
-        silenceDetectionService.beginAnswerDetection(
-            minSpeechDuration: currentQuestion()?.isMultipleChoice == true
-                ? VADTuning.mcqMinSpeechDurationSecs
-                : VADTuning.minSpeechDurationSecs
-        )
+        beginKeepingAnswerAudio(sampleRate: sampleRate, engineWasUp: engineWasUp)
         startSilenceDetection(service: silenceDetectionService, attempt: attempt)
 
         // The capture is armed and the VAD's `.speechStarted` is the speech
@@ -212,6 +241,7 @@ extension RecordingCoordinator {
         let voiceProcessing = silenceDetectionService.voiceProcessingStatus
         SentryLog.info("answer recording started", category: .audio, attributes: [
             "path": "batch",
+            "listener": listener,
             "inputPort": VoiceProcessingPolicy.currentInputPort(),
             "outputPort": VoiceProcessingPolicy.currentOutputPort(),
             "inputHz": sampleRate,
@@ -227,6 +257,10 @@ extension RecordingCoordinator {
         do {
             try audioService.startRecording()
             usesLegacyRecorder = true
+            emitEarcon(.micLive) // #263.9: the recorder runs — talk now
+            micWarm = false
+            promptToCaptureMs = promptEndedAt.map { SilenceDetectionService.milliseconds($0.duration(to: clock.now)) }
+            promptEndedAt = nil
             SentryLog.warn("answer recording on legacy recorder", category: .audio, attributes: [
                 "reason": "mic_engine_unavailable",
                 "inputPort": VoiceProcessingPolicy.currentInputPort(),
@@ -236,12 +270,30 @@ extension RecordingCoordinator {
             armRecordingWindow(hasSpeechSignal: false)
         } catch {
             cancelAutoStopRecordingTimer() // mic never opened — drop the window
+            trackCaptureFailure(.recorderFailed)
             setIsAutoRecording(false)
             speechDetectedDuringAutoRecord = false
             transition(to: .askingQuestion)
-            setErrorMessage(String(localized: "Recording failed: \(error.localizedDescription)", comment: "Inline error when audio recording fails; placeholder is the underlying error"))
+            setErrorMessage(String(localized: "Recording failed: \(error.localizedDescription)", bundle: .interface, locale: .interface, comment: "Inline error when audio recording fails; placeholder is the underlying error"))
 
             Logger.audio.error("❌ Recording failed to start: \(error, privacy: .public)")
+        }
+    }
+
+    /// #189 H2: wait — bounded, on the injected clock — for a listener start
+    /// someone else began (the same budget the confirmation countdown waits
+    /// for it, `VoiceCommandCoordinator.listenerSettleBudgetMs`). A cancelled
+    /// recording stops waiting; the owner check after it decides what's next.
+    private func awaitListenerStartInFlight() async {
+        var waitedMs = 0
+        while silenceDetectionService.isStartingListening,
+              waitedMs < VoiceCommandCoordinator.listenerSettleBudgetMs {
+            do {
+                try await clock.sleep(for: .milliseconds(100))
+            } catch {
+                return
+            }
+            waitedMs += 100
         }
     }
 
@@ -255,6 +307,11 @@ extension RecordingCoordinator {
     /// Drop an in-progress batch capture without submitting — the teardown
     /// paths (interruption, background, a typed answer superseding the mic).
     func abandonAnswerCapture() {
+        if promptMicHold != nil {
+            promptMicHold = nil
+            silenceDetectionService.holdCaptureForPrompt(false)
+        }
+        promptEndedAt = nil
         silenceDetectionService.setAnswerAudioSink(nil)
         _ = silenceDetectionService.endAnswerDetection()
         answerCapture.cancel()
@@ -263,88 +320,6 @@ extension RecordingCoordinator {
         if usesLegacyRecorder {
             usesLegacyRecorder = false
             Task { [audioService] in _ = try? await audioService.stopRecording() }
-        }
-    }
-
-    /// Start streaming recording with ElevenLabs Scribe v2 Realtime STT
-    func startStreamingRecording(attempt: AttemptID) async {
-        guard let sttService else {
-            // Fallback to batch if STT service unavailable
-            await startBatchRecording(attempt: attempt)
-            return
-        }
-
-        // Flip UI flags up front so the LISTENING card appears the moment the
-        // user taps the mic, not after the WebSocket handshake + first partial.
-        // Catch block resets these on setup failure before falling back to batch.
-        liveTranscript = ""
-        isStreamingSTT = true
-
-        // #77 (77.7 / E-topology): converge on ONE AVAudioEngine. The shared
-        // VAD/command-listener engine (SilenceDetectionService) must be torn down
-        // BEFORE the ElevenLabs streaming engine spins up — the two must never run
-        // concurrently (the #64 two-engine crash config). Command listening and the
-        // answer stream are time-disjoint; this is the enforcement point.
-        stopSilenceDetectionListening()
-
-        do {
-            // 1. Get single-use token from backend
-            let token = try await networkService.fetchElevenLabsToken()
-
-            // 2. Connect to ElevenLabs WebSocket
-            let languageCode = currentSession()?.language ?? settings().language
-            try await sttService.connect(token: token, languageCode: languageCode)
-
-            // 3. Start listening for STT events
-            startSTTEventListener(sttService: sttService, attempt: attempt)
-
-            // 4. Start PCM recording and stream chunks to WebSocket
-            await audioService.prepareForRecording()
-            let sttRef = sttService
-            try await audioService.startStreamingRecording { pcmData in
-                Task {
-                    try? await sttRef.sendAudioChunk(pcmData)
-                }
-            }
-
-            // #174: same race as the batch path — the cap fired (or a teardown
-            // ran) during the token/WebSocket/engine handshake. Tear the stream
-            // down rather than arm a window nothing can close.
-            guard quizState() == .recording, attemptLedger.owns(attempt, "streamingRecording.handshake") else {
-                cleanupStreamingSTT()
-                Logger.stt.info("🎙️ Streaming recording ended during handshake — stream closed, no window armed")
-                return
-            }
-
-            // The mic is open and the event stream is live: partial transcripts
-            // are the speech signal, so this path gets the founder's 5 s.
-            armRecordingWindow(hasSpeechSignal: true)
-
-            Logger.stt.info("🎙️ Streaming STT recording started")
-
-        } catch is CancellationError {
-            // A teardown (scene-phase background, stop command) raced the streaming
-            // start's settle wait — recording must stay stopped, so no batch fallback.
-            cancelAutoStopRecordingTimer()
-            isStreamingSTT = false
-            liveTranscript = ""
-            await sttService.disconnect()
-            Logger.stt.info("🎙️ Streaming STT start cancelled by teardown — no fallback")
-        } catch {
-            // Fallback to batch recording on any setup failure
-            isStreamingSTT = false
-            liveTranscript = ""
-            await sttService.disconnect()
-
-            Logger.stt.warning("⚠️ Streaming STT setup failed, falling back to batch: \(error, privacy: .public)")
-
-            // Sentry: fallback metadata only — error type name, not the full description (may contain URLs/tokens).
-            SentryLog.warn("STT fallback", category: .stt, attributes: [
-                "reason": "streaming_setup_failed",
-                "error_type": String(describing: type(of: error)),
-            ])
-
-            await startBatchRecording(attempt: attempt)
         }
     }
 
@@ -378,17 +353,39 @@ extension RecordingCoordinator {
             }
         }
         taskBag.add(task, key: .silenceDetection)
+        startInputLevelFeed(service: service, attempt: attempt)
     }
 
-    /// The driver is audibly answering — recorded once per recording by BOTH
-    /// speech paths (on-device VAD above, and a content-bearing ElevenLabs
-    /// partial on the streaming path, which has no local VAD).
+    /// #185 track F: pipe the engine's per-buffer level into `inputLevel` for
+    /// the listen bar's glow — for this recording only. Acquired synchronously
+    /// like the silence stream; the owner check is the cheap equality path of
+    /// `owns`, so running it per buffer costs nothing until the attempt is
+    /// superseded, at which point the feed ends.
+    private func startInputLevelFeed(service: SilenceDetectionServiceProtocol, attempt: AttemptID) {
+        let levels = service.makeInputLevelStream()
+        let meter = inputLevel
+        let task = Task { [weak self] in
+            for await level in levels {
+                guard let self, !Task.isCancelled else { break }
+                guard self.quizState() == .recording else { continue }
+                guard self.attemptLedger.owns(attempt, "inputLevel") else { break }
+                meter.ingest(Double(level.normalized))
+            }
+        }
+        taskBag.add(task, key: .inputLevel)
+    }
+
+    /// The driver is audibly answering — recorded once per recording by the
+    /// on-device VAD.
     ///
     /// #173: this is also what retires the visible "time to start speaking"
-    /// countdown. The two signals are the same fact, so they share one funnel —
-    /// a path that set the flag without hiding the countdown would leave the
-    /// driver watching a 5 s clock run out under an answer already in progress.
+    /// countdown. The two are the same fact, so they share one funnel — setting
+    /// the flag without hiding the countdown would leave the driver watching a
+    /// 5 s clock run out under an answer already in progress.
     func noteSpeechStarted() {
+        // #185 track F (founder 2026-09-24): a gentle tone the moment the
+        // driver is first heard — once per recording; the flag is the gate.
+        if !speechDetectedDuringAutoRecord { emitEarcon(.speechStart) }
         speechDetectedDuringAutoRecord = true
         onSpeechStarted()
     }
@@ -399,11 +396,10 @@ extension RecordingCoordinator {
     /// the car the old detector heard nothing ever, so every answer was cut at
     /// 5 s. When the detector cannot vouch, the countdown just disappears and
     /// the hidden dead-air cap ends the recording instead — a late or quiet
-    /// answer is never cut off by a deaf detector. The realtime stream (partial
-    /// transcripts are its signal) and the legacy recorder (its window IS the
-    /// cap) keep the plain expiry.
+    /// answer is never cut off by a deaf detector. The legacy recorder (its
+    /// window IS the cap) keeps the plain expiry.
     func noSpeechWindowMayEndRecording() -> Bool {
-        guard !isStreamingSTT, !usesLegacyRecorder else { return true }
+        guard !usesLegacyRecorder else { return true }
         let verdict = silenceDetectionService.noSpeechWindowVerdict
         guard !verdict.mayEndRecording else { return true }
         noSpeechWindowDeferral = verdict
@@ -412,36 +408,11 @@ extension RecordingCoordinator {
         return false
     }
 
-    // MARK: - STT Commit Watchdog
-
-    /// Rescue net for the streaming path's fire-and-forget commit: if no
-    /// committed transcript resolves the state within `seconds`, clean up and
-    /// hand over to `handleTranscriptionFailure()` instead of leaving the UI
-    /// stuck on RECORDING. Cancelled by handleCommittedTranscript / cancelProcessing.
-    /// `seconds` is injectable for tests; production callers use the default.
-    func startCommitWatchdog(seconds: TimeInterval = Config.sttCommitWatchdogSecs, owner: AttemptID? = nil) {
-        let clock = clock
-        let owner = owner ?? attemptLedger.current
-        let task = Task { [weak self] in
-            try? await clock.sleep(for: .seconds(seconds))
-            guard let self, !Task.isCancelled else { return }
-            guard self.quizState() == .recording,
-                  self.attemptLedger.owns(owner, "sttCommitWatchdog") else { return }
-            self.attemptLedger.record(.timer, "sttCommitWatchdog.fired")
-
-            Logger.stt.warning("⏱️ STT commit watchdog fired — no committed transcript within \(seconds, privacy: .public)s")
-
-            self.cleanupStreamingSTT()
-            self.handleTranscriptionFailure(owner: owner)
-        }
-        taskBag.add(task, key: .sttCommitWatchdog)
-    }
-
     // MARK: - Audio Interruption
 
     /// Recover from an audio-session interruption (e.g. an incoming phone call)
-    /// that tore down streaming recording. Leaves `.recording`, resets streaming
-    /// STT, and clears the recording timers so no recording is stranded after the
+    /// that tore down the recording. Leaves `.recording`, drops the capture,
+    /// and clears the recording timers so no recording is stranded after the
     /// call (#67 Part A). No-op unless we were recording.
     func handleAudioInterruption() {
         guard quizState() == .recording else { return }
@@ -449,12 +420,11 @@ extension RecordingCoordinator {
         attemptLedger.begin("interruption")
         cancelAutoStopRecordingTimer()
         cancelSilenceDetection()
-        cleanupStreamingSTT()
         abandonAnswerCapture()
         setIsAutoRecording(false)
         speechDetectedDuringAutoRecord = false
         transition(to: .askingQuestion)
-        setErrorMessage(String(localized: "Recording interrupted. Tap the mic to try again.", comment: "Shown when a phone call or other audio interruption stops recording"))
+        setErrorMessage(String(localized: "Recording interrupted. Tap the mic to try again.", bundle: .interface, locale: .interface, comment: "Shown when a phone call or other audio interruption stops recording"))
         Logger.audio.warning("⚠️ Recording interrupted by audio session — reset to ready state")
     }
 }

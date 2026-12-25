@@ -1,0 +1,28 @@
+# texts
+The answer or a fact is wrong
+Problem with the source
+My answer should have counted
+The question is unclear
+More than one answer fits
+The question gives the answer away
+Language or translation mistake
+I've had this question before
+V ktorom roku padol Berlínsky múr?
+Type or say what's wrong (optional)
+Dictate
+Cancel
+Send
+# identifiers
+report.reason.wrong_fact
+report.reason.source
+report.reason.answer_rejected
+report.reason.unclear
+report.reason.many_answers
+report.reason.gives_away
+report.reason.language
+report.reason.repeated
+report.question
+report.text
+report.mic
+report.cancel
+report.send

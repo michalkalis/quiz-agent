@@ -9,14 +9,21 @@
 //  the command layer is English-only regardless of app language — a spoken cue
 //  would be jarring for the Slovak UI). Tones are locale-independent by design.
 //
-//  Four distinct cues, one per meaningful transition:
+//  Four cues, one per meaningful transition:
 //    • micLive    — the mic just opened (start recording)
+//    • speechStart — the driver was first heard in this recording
 //    • gotIt      — STOP: recording ended / was auto-submitted
-//    • skipConfirm — the skip undo-window opened (destructive, tap/say to abort)
 //    • commandAck — a spoken command was recognized
 //
-//  This ALSO delivers #68's record-start / record-stop earcon item (micLive +
-//  gotIt) — #68 should mark that delivered-by-#77.
+//  #188 G6 (founder 2026-10-06, after the car test: earcons were "really
+//  annoying and frequent"): only `micLive` played a tone, the rest were
+//  haptic-only; every cue keeps its haptic. Founder 2026-11-22: a recognised
+//  command gets one quiet, very short tick back, because the haptic alone is
+//  missed with the phone in a car mount. See `Earcon.hasTone`. (#185 track F
+//  earlier made every cue quieter and gave each a haptic, useful outside the
+//  car too. The skip-undo cue went with the undo window, 2026-11-22.)
+//
+//  This ALSO delivers #68's record-start earcon item (micLive).
 //
 //  Earcons are NEVER emitted during question TTS (the funnel that plays them —
 //  `QuizViewModel.emitEarcon` — guards on `isPlayingQuestionTTS`).
@@ -27,8 +34,8 @@
 //  over A2DP/CarPlay they can be swallowed entirely — so the founder heard no
 //  ack at all while driving. TTS already reaches the car speakers; these tones
 //  now take the same route, at the same volume the driver set for it. The tones
-//  are synthesized in memory (`EarconTone`) rather than bundled: four short
-//  sine cues, no assets, and the shapes stay editable in one place.
+//  is synthesized in memory (`EarconTone`) rather than bundled: a short
+//  sine cue, no assets, and the shape stays editable in one place.
 //
 
 import AudioToolbox
@@ -37,19 +44,55 @@ import CoreHaptics
 import Foundation
 import UIKit
 
-/// The four hands-free audio cues (77.10). Language-neutral tones — no words.
+/// The hands-free audio cues (77.10, #185 track F). Language-neutral tones — no words.
 enum Earcon: String, CaseIterable, Sendable, Equatable {
-    case micLive       // mic opened
-    case gotIt         // STOP: recording ended / auto-submitted
-    case skipConfirm   // skip undo-window opened
-    case commandAck    // a spoken command was recognized
+    case micLive // mic opened
+    case speechStart // #185 track F: the driver's answer was first heard
+    case gotIt // STOP: recording ended / auto-submitted
+    case commandAck // a spoken command was recognized
+    /// #263.5 (founder 2026-12-14): a command was attempted and matched nothing.
+    case notUnderstood
+
+
+    /// #188 G6 (founder 2026-10-06: earcons in the car were "really annoying and
+    /// frequent"): the single policy for which cues make a sound. The mic-live
+    /// tone ("the mic is open, talk now") and, since 2026-11-22, the command
+    /// tick ("I heard that word") earn one; the recording-state cues stay
+    /// haptic-only. Never a tone for a state, only for an event the player
+    /// caused or must act on.
+    var hasTone: Bool { self == .micLive || self == .commandAck || self == .notUnderstood }
+}
+
+/// The haptic that accompanies a cue (#185 track F: every cue has one). Pure so
+/// "no cue without a haptic" is assertable without a Taptic Engine.
+enum EarconHaptic: Equatable {
+    /// `UIImpactFeedbackGenerator(style: .soft)` at this intensity.
+    case soft(intensity: Double)
+    /// `UIImpactFeedbackGenerator(style: .light)` — "heard you".
+    case light
+
+    static func haptic(for earcon: Earcon) -> EarconHaptic {
+        switch earcon {
+        // The recording cues fire on every question, so they are the softest
+        // taps the engine makes — present, never a buzz to learn to ignore.
+        case .micLive: return .soft(intensity: 0.7)
+        case .speechStart: return .soft(intensity: 0.4)
+        case .gotIt: return .soft(intensity: 0.6)
+        case .commandAck: return .light
+        case .notUnderstood: return .soft(intensity: 0.5)
+        }
+    }
 }
 
 /// Seam so the earcon player can be mocked in tests (assert exactly-one cue per
 /// event, and none during TTS).
 @MainActor
 protocol EarconPlaying: AnyObject {
+    /// The tone and its haptic.
     func play(_ earcon: Earcon)
+    /// #185 track F (founder 2026-09-25): the haptic alone — "Recording
+    /// sounds" off silences the tone, the tap still confirms the event.
+    func playHaptic(_ earcon: Earcon)
 }
 
 /// Production earcon player: distinct built-in iOS system sounds per cue. System
@@ -59,12 +102,23 @@ protocol EarconPlaying: AnyObject {
 /// generated tones without touching any call site.
 @MainActor
 final class SystemEarconPlayer: EarconPlaying {
+    /// The one player of the process. Its cached `AVAudioPlayer`s must outlive
+    /// every cue they play: AVFoundation delivers `finishedPlaying:` to the
+    /// player on the main run loop after the tone ends, and a player released
+    /// mid-cue (its owner — a view model — went away within the 60–220 ms of a
+    /// tone) crashes there with EXC_BAD_ACCESS → abort. Seen as intermittent
+    /// "signal abrt" test crashes on CI (#186 step 2); a shared instance is
+    /// never released, so no cue can outlive its player.
+    static let shared = SystemEarconPlayer()
+
+    private init() {}
+
     /// Whether this device has a Taptic Engine. Cached — the capability query is
     /// not free and the answer cannot change at runtime.
     private static let supportsHaptics = CHHapticEngine.capabilitiesForHardware().supportsHaptics
 
     private let impact = UIImpactFeedbackGenerator(style: .light)
-    private let notification = UINotificationFeedbackGenerator()
+    private let softImpact = UIImpactFeedbackGenerator(style: .soft)
 
     /// One prepared player per cue, built on first use and kept — decoding and
     /// `prepareToPlay()` cost is paid once, off the moment the driver needs the
@@ -72,6 +126,10 @@ final class SystemEarconPlayer: EarconPlaying {
     private var players: [Earcon: AVAudioPlayer] = [:]
 
     func play(_ earcon: Earcon) {
+        guard earcon.hasTone else { // #188 G6: haptic-only cue
+            playHaptic(earcon)
+            return
+        }
         if let player = player(for: earcon) {
             player.currentTime = 0 // re-trigger rather than stack overlapping cues
             player.play()
@@ -81,7 +139,7 @@ final class SystemEarconPlayer: EarconPlaying {
             // cue at all if AVAudioPlayer construction ever fails.
             AudioServicesPlaySystemSound(Self.soundID(for: earcon))
         }
-        playHaptic(for: earcon)
+        playHaptic(earcon)
     }
 
     /// The cached player for `earcon`, synthesized on first request. Does NOT
@@ -98,37 +156,29 @@ final class SystemEarconPlayer: EarconPlaying {
         return player
     }
 
-    /// #119: `AudioServicesPlaySystemSound` routes through the SYSTEM-SOUND
-    /// channel, not the media session the founder turns up to hear feedback over
-    /// road noise — so the command ack can be inaudible in a moving car, and the
-    /// 2.5 s skip undo-window is only real protection if he can perceive that a
-    /// skip fired at all. Haptics survive ringer volume, silent mode and road
-    /// noise, so the two COMMAND cues get one alongside the tone. The recording
-    /// pair stays tone-only: it fires on every question and a buzz that often
-    /// would train him to ignore it.
-    private func playHaptic(for earcon: Earcon) {
+    /// #119: haptics survive ringer volume, silent mode and road noise, so the
+    /// command cues got one alongside the tone. #185 track F (founder
+    /// 2026-09-24): EVERY cue gets one now — outside the car (a party, a
+    /// cottage) the phone is in a hand and the tap carries the cue when the
+    /// quieter tone does not. The recording cues use the soft generator so
+    /// a tap on every question never becomes a buzz. This is the only place
+    /// the recording haptics fire (QuestionView's own `.sensoryFeedback` on
+    /// entering recording is gone — two taps per cue would be noise).
+    func playHaptic(_ earcon: Earcon) {
         guard Self.supportsHaptics else { return }
-        switch earcon {
-        case .commandAck:
-            impact.impactOccurred() // light tap — "heard you"
-        case .skipConfirm:
-            notification.notificationOccurred(.warning) // destructive, undoable for 2.5 s
-        case .micLive, .gotIt:
-            break
+        switch EarconHaptic.haptic(for: earcon) {
+        case let .soft(intensity):
+            softImpact.impactOccurred(intensity: intensity)
+        case .light:
+            impact.impactOccurred()
         }
     }
 
     /// Fallback only (see `play`) — the pre-#184 system sounds.
     private static func soundID(for earcon: Earcon) -> SystemSoundID {
-        switch earcon {
-        case .micLive:     return 1113 // begin_record.caf
-        case .gotIt:       return 1114 // end_record.caf
-        case .skipConfirm: return 1104 // Tock — distinct, cautionary
-        case .commandAck:  return 1057 // Tink — light acknowledgement
-        }
+        earcon == .micLive ? 1113 : 1104 // keyboard tock / begin_record.caf
     }
 }
-
 
 // MARK: - Tone synthesis (#184)
 
@@ -137,58 +187,85 @@ final class SystemEarconPlayer: EarconPlaying {
 /// cue into a 16-bit mono 44.1 kHz WAV, which `AVAudioPlayer(data:)` accepts
 /// directly.
 ///
-/// Each cue's SHAPE carries its meaning, since the driver cannot look:
-/// rising = something opened, falling = something closed, low repeated = a
-/// destructive action you may still undo, one high blip = "heard you".
+/// Two tones: rising two-step = "the mic OPENED" (#188 G6), and one soft
+/// tick = "heard that command" (founder 2026-11-22). The shape carries the
+/// meaning because the driver cannot look.
+///
+/// #185 track F (founder 2026-09-24: the tones were loud and grew tiresome):
+/// 6 dB quieter (peak 0.5 → 0.25, since lowered again, see `peak`), lower (660 → 880 Hz) and a 20 ms
+/// raised-cosine swell in and out instead of a 10 ms linear ramp — the hard
+/// edges were what made it read as a beep.
 enum EarconTone {
     /// One tone step, or — with a `nil` frequency — a silent gap.
     struct Segment: Sendable, Equatable {
         let frequency: Double?
         let duration: TimeInterval
+        /// Harmonics summed with the fundamental (1/k weights): 1 is a pure sine,
+        /// more make the rasp of a buzz that a small speaker can still carry.
+        var partials = 1
     }
 
     static let sampleRate: Double = 44100
-    /// Peak amplitude. Half scale: the cue must cut through road noise without
-    /// clipping when it mixes over TTS on the same session.
-    static let peak: Double = 0.5
-    /// Linear fade at each end of every TONE segment. Without it the waveform
-    /// starts mid-air and the discontinuity is audible as a click — which on a
-    /// car speaker is louder than the tone itself.
-    static let fadeDuration: TimeInterval = 0.010
+    /// Peak amplitude of the mic-live tone. The cue rides the same session and
+    /// volume as the TTS. History: build 90 (founder 2026-11-21: louder than
+    /// the questions) took it from 0.25 (-17.4 LUFS, as loud as the mastered
+    /// speech at -16 to -17) to 0.07, some 12 LU under the voice. Founder
+    /// 2026-12-14 (car test: "I don't know whether the app is processing"):
+    /// the signals must be clearly audible, a little quieter than the voice,
+    /// so 0.165 puts it about 4.5 LU under speech. `EarconLoudnessTests` guard
+    /// the gap against real question audio.
+    static let peak: Double = 0.165
+    /// The command tick's peak. 2026-12-14: audible, but still perceptibly
+    /// quieter than the mic tone (the "go" cue): about 2.5 LU under it, from
+    /// its 40 ms length as much as the peak. Measured, see `EarconLoudnessTests`.
+    static let tickPeak: Double = 0.155
+    /// The "not understood" buzz: 2-3 LU under the command tick (a quieter one, 5 LU, was not heard in the car), so it
+    /// never competes with an acknowledgement (founder 2026-12-14: faint,
+    /// short, does not disturb). Measured, see `EarconLoudnessTests`.
+    static let buzzPeak: Double = 0.15
 
-    /// The tone sequence for a cue.
+    static func peak(for earcon: Earcon) -> Double {
+        switch earcon {
+        case .commandAck: tickPeak
+        case .notUnderstood: buzzPeak
+        default: peak
+        }
+    }
+    /// Raised-cosine fade at each end of every TONE segment. Without it the
+    /// waveform starts mid-air and the discontinuity is audible as a click —
+    /// which on a car speaker is louder than the tone itself; the cosine shape
+    /// (#185 track F) also takes the edge off the attack.
+    static let fadeDuration: TimeInterval = 0.020
+
+    /// The tone sequence for a cue; empty for the haptic-only cues (#188 G6,
+    /// see `Earcon.hasTone`).
     static func segments(for earcon: Earcon) -> [Segment] {
         switch earcon {
-        // Rising two-step — the mic OPENED.
-        case .micLive:
-            return [Segment(frequency: 880, duration: 0.070), Segment(frequency: 1175, duration: 0.070)]
-        // The same two steps falling — the mic CLOSED. Deliberately the mirror
-        // of micLive so the pair is learnable as one gesture.
-        case .gotIt:
-            return [Segment(frequency: 1175, duration: 0.070), Segment(frequency: 880, duration: 0.070)]
-        // Low, repeated, with a gap — a warning shape, matching the 2.5 s undo
-        // window it announces.
-        case .skipConfirm:
-            return [
-                Segment(frequency: 440, duration: 0.090),
-                Segment(frequency: nil, duration: 0.040),
-                Segment(frequency: 440, duration: 0.090),
-            ]
-        // One short high blip — the cheapest possible "heard you"; it fires on
-        // every recognized command, so it must never feel heavy.
-        case .commandAck:
-            return [Segment(frequency: 1320, duration: 0.060)]
+        case .micLive: [Segment(frequency: 660, duration: 0.070), Segment(frequency: 880, duration: 0.070)]
+        // One 40 ms step: with the 20 ms fades at both ends it is a single
+        // soft swell, a "tock" rather than a beep, under the speech band's
+        // brightest part (the ear and the K-weighting both favour 2–4 kHz).
+        case .commandAck: [Segment(frequency: 1000, duration: 0.040)]
+        // #263.5: "heard you, but that was no command" — a faint low buzz, soft
+        // at both ends (the 20 ms fades), far from the bright ack tick. The
+        // overtones keep it audible on a phone speaker that drops 165 Hz alone.
+        case .notUnderstood: [Segment(frequency: 165, duration: 0.120, partials: 4)]
+        case .speechStart, .gotIt: []
         }
     }
 
     /// The WAV bytes for a cue.
     static func wavData(for earcon: Earcon) -> Data {
-        wavData(for: segments(for: earcon))
+        wavData(for: segments(for: earcon), peak: peak(for: earcon))
     }
 
     /// Render segments to a 16-bit mono PCM WAV (44-byte canonical RIFF header
     /// + samples).
-    static func wavData(for segments: [Segment], sampleRate: Double = EarconTone.sampleRate) -> Data {
+    static func wavData(
+        for segments: [Segment],
+        sampleRate: Double = EarconTone.sampleRate,
+        peak: Double = EarconTone.peak
+    ) -> Data {
         var samples: [Int16] = []
         for segment in segments {
             let count = Int((segment.duration * sampleRate).rounded())
@@ -199,15 +276,19 @@ enum EarconTone {
             }
             let fadeSamples = min(Int((fadeDuration * sampleRate).rounded()), count / 2)
             for index in 0 ..< count {
-                let value = sin(2 * .pi * frequency * Double(index) / sampleRate)
-                var envelope = 1.0
+                let value = (1 ... segment.partials).reduce(0.0) { sum, k in
+                    sum + sin(2 * .pi * frequency * Double(k) * Double(index) / sampleRate) / Double(k)
+                } / (1 ... segment.partials).reduce(0.0) { $0 + 1 / Double($1) }
+                var ramp = 1.0
                 if fadeSamples > 0 {
                     if index < fadeSamples {
-                        envelope = Double(index) / Double(fadeSamples)
+                        ramp = Double(index) / Double(fadeSamples)
                     } else if index >= count - fadeSamples {
-                        envelope = Double(count - 1 - index) / Double(fadeSamples)
+                        ramp = Double(count - 1 - index) / Double(fadeSamples)
                     }
                 }
+                // Raised cosine: 0 → 1 with a zero slope at both ends.
+                let envelope = 0.5 - 0.5 * cos(.pi * ramp)
                 let scaled = value * envelope * peak * Double(Int16.max)
                 samples.append(Int16(scaled.rounded()))
             }

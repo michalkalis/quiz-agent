@@ -1,0 +1,317 @@
+{
+ "keep": [
+  "d200e872-3fcf-44c8-a30f-5d4fc12f3412",
+  "3c002008-eb28-4f56-af60-0f83b29abce4",
+  "61960a8f-5ef7-4566-a308-dd3abe561747",
+  "f90897ad-5f46-4a58-b497-975332b5ba91",
+  "795e3608-1297-45ce-bd42-043083b6e0e3",
+  "eabf92de-1128-4ef8-b250-cf38780a62fd",
+  "a94531c8-d749-41b3-9e98-4af2df5d5b4f",
+  "9399ae7f-0e3f-41f3-b86b-62e206c760f0",
+  "99ecd651-d35f-4e22-91c5-17a881a43aa9",
+  "ed1e354c-3e97-459c-893e-2ac63e692c79",
+  "1a0b4771-0142-46e8-9272-7de27ad80ac6",
+  "bb64dfc3-23ed-4503-8874-788810804537",
+  "32452db7-32cb-433a-ba24-19a1aac1db64",
+  "e6e57c52-af0e-4652-a9f7-a9cafe7301ea",
+  "d209f11c-c87b-48c6-8ca5-09925665a1e1",
+  "3a49b847-19f5-4169-ab3b-fa96f44f04ff",
+  "acad01b2-c37e-4551-b1ec-e71169ec1369",
+  "026509cd-59da-4e28-a919-a37d80304158",
+  "46072d19-8b35-453d-9d79-3b17ef274642",
+  "07e6f650-c29a-4c89-b2cf-b31a3df90924",
+  "3860cec2-5672-4891-a2dc-13dac60ff60c"
+ ],
+ "drop": [
+  {
+   "id": "a3e1771a-68ae-40ef-8b17-93026e40a095",
+   "why": "dup_live",
+   "note": "TB-303 replacing a bass player is already live",
+   "pass": 1
+  },
+  {
+   "id": "f230a8fc-bfd5-4d45-a418-419f387dbfc1",
+   "why": "dup_live",
+   "note": "TB-303 bass guitar is already live",
+   "pass": 1
+  },
+  {
+   "id": "512d5a6a-877a-432d-b423-d52f1facf8a8",
+   "why": "dup_live",
+   "note": "TB-303 bass guitar is already live",
+   "pass": 1
+  },
+  {
+   "id": "029eba44-86a6-4d04-825a-8917f5b59eea",
+   "why": "dup_live",
+   "note": "New Order and the Haçienda are already live",
+   "pass": 1
+  },
+  {
+   "id": "aaebf712-9f4d-4f48-8afb-1e72f124426b",
+   "why": "dup_live",
+   "note": "Derrick May's elevator quote is already live",
+   "pass": 1
+  },
+  {
+   "id": "090a317c-d575-4866-91a1-561f14a7ac6f",
+   "why": "dup_live",
+   "note": "Berghain camera sticker is already live",
+   "pass": 1
+  },
+  {
+   "id": "4891f4bd-17a0-4656-8965-9bad1a44fb58",
+   "why": "dup_live",
+   "note": "Marquardt as photographer is already live",
+   "pass": 1
+  },
+  {
+   "id": "120951e5-0860-460e-9c3c-ed4b748c3469",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "7b4e566e-8a7d-4fe7-8591-6b61677baf56",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "f70c5120-f316-4153-a75a-bb8a34defe78",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "69e5aeb0-adef-4d3c-9238-b7487b2c039c",
+   "why": "dup_set",
+   "note": "same as 3c002008 and close to the live Tresor row",
+   "pass": 1
+  },
+  {
+   "id": "6b0c67cf-0108-40b5-9ca8-bb0a1e908206",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "837c7f3d-df58-43b4-ba4b-01679490d09c",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "9ce70a74-85d9-43ef-a339-837980f85748",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "68ca764c-79a3-4f25-9959-95f0c470d679",
+   "why": "dup_live",
+   "note": "live row already names the fortress above the Danube",
+   "pass": 1
+  },
+  {
+   "id": "19d703d2-e340-43ec-b0ef-ce28515a7b12",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "cf51cbe2-43b2-4af3-8bef-e4751cfbf22e",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "119cc9b7-1843-45fc-8072-5358e378bff0",
+   "why": "dup_live",
+   "note": "the faulty-transistor fact is already live; the source is also unverified",
+   "pass": 1
+  },
+  {
+   "id": "96f62d39-d792-4b86-bcad-f0c329ad82cc",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "66f5de8b-eeea-4529-9e69-c823236b93e2",
+   "why": "not_voice",
+   "note": "long answer phrase; the acid house story is already live",
+   "pass": 1
+  },
+  {
+   "id": "8a86a2d8-ad8f-4a15-82ef-f2c6bf43095f",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "c06530c9-ea69-44ab-9330-839f483e9519",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "622ea8ad-de8d-4e03-8188-7531ab992b90",
+   "why": "dup_live",
+   "note": "Kraftwerk as Detroit's inspiration, with the same quote, is already live",
+   "pass": 1
+  },
+  {
+   "id": "8e49ea55-ea1c-4eb1-b182-68e835e09a40",
+   "why": "dup_live",
+   "note": "Ibiza in 1987 is already live",
+   "pass": 1
+  },
+  {
+   "id": "0f7f0426-aadd-47db-b445-30a927b026b7",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "64d54b03-db3f-431e-b80c-c63ec5d83fc3",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "62344876-b2b7-4e0e-a2f7-e74a0d6e9eba",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "ed06db25-266a-47a0-b699-12419c7e995d",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "1d9bfbf7-01c7-436e-810f-5675a940d7bb",
+   "why": "dup_live",
+   "note": "Derbyshire working before synthesizers is already live",
+   "pass": 1
+  },
+  {
+   "id": "c0bdc9a3-0a26-4a90-b6cd-9bf6997e5b43",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "e3872e61-4495-452f-9d1c-0cbffebf75c7",
+   "why": "dup_live",
+   "note": "follows directly from the live row about Peggy Gou's country",
+   "pass": 1
+  },
+  {
+   "id": "eb3706ba-7424-460d-97ad-9d6d3cbaa543",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "f82cbeb7-767d-4989-8fec-961c4d929c8f",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "eb92f11e-3a4d-4e26-9cf6-4b3e2cb8ea18",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "fa7f4d01-8c0a-4ed7-a112-913e52fb9fa7",
+   "why": "tone",
+   "note": "lead-in sentence before the question",
+   "pass": 1
+  },
+  {
+   "id": "4852e93c-879c-4997-ab8f-a21af289294d",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "de89dad3-b16b-4eb6-a938-c018dcd25d84",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "c5239b2a-3cb2-45f8-bba5-071e79b61782",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "fa8f0bb2-0562-4192-8b92-d1045ad219f9",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "fe3940ee-6cfe-4eb9-b1ec-4e78d1a3e92c",
+   "why": "dup_live",
+   "note": "",
+   "pass": 1
+  },
+  {
+   "id": "2630ef9b-9f63-4c00-9f84-c75275c7dced",
+   "why": "dup_live",
+   "note": "Kalkbrenner starring in Berlin Calling is already live",
+   "pass": 1
+  },
+  {
+   "id": "20085327-61b8-452a-8c3b-ca2d2604462a",
+   "why": "not_voice",
+   "note": "a 'why' question with many possible phrasings",
+   "pass": 1
+  },
+  {
+   "id": "49926386-f1ef-49f1-8a6a-4e5ac791c688",
+   "why": "dup_set",
+   "note": "same as 3c002008",
+   "pass": 1
+  },
+  {
+   "id": "2f6b736d-cdc6-47c2-ab0a-7311708c9763",
+   "why": "not_voice",
+   "note": "a 'why' question with several defensible answers",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "3c002008-eb28-4f56-af60-0f83b29abce4",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Tresor_(club)",
+   "why": "Факт правильний: Tresor містився в сховищі універмагу Wertheim, а стіни були вкриті сейфовими скриньками. Джерело з каталогу музею слабке, тому краще дати сторінку Вікіпедії про клуб."
+  },
+  {
+   "id": "3c002008-eb28-4f56-af60-0f83b29abce4",
+   "field": "source_excerpt",
+   "new": "The club was located in the vault of the former Wertheim department store, with walls lined with safe deposit boxes.",
+   "why": "Факт правильний: Tresor містився в сховищі універмагу Wertheim, а стіни були вкриті сейфовими скриньками. Джерело з каталогу музею слабке, тому краще дати сторінку Вікіпедії про клуб."
+  },
+  {
+   "id": "d209f11c-c87b-48c6-8ca5-09925665a1e1",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Wipeout_(video_game)",
+   "why": "The fact is right: Wipeout appears in the club scene of Hackers (1995). The source_url uses the wrong domain (.com), so it needs correcting to .org."
+  },
+  {
+   "id": "3a49b847-19f5-4169-ab3b-fa96f44f04ff",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Roland_TR-808",
+   "why": "Roland is correct. The cited page does not mention Roland or the TR-808's early sales, so a better source is needed."
+  }
+ ]
+}

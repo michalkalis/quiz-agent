@@ -1,0 +1,25 @@
+{
+ "keep": [
+  "1d56249a-1f21-47b2-b6b7-2e80a30f7359",
+  "f37503f3-a69f-441b-8460-84c2e8e48a27",
+  "5e9e0f92-c67f-4b85-b520-34c17db01512",
+  "d97769f3-7f0e-4643-a748-e6e3307a4e48",
+  "3083fa66-fe80-427b-8dcc-9b11a50f6fa7",
+  "73115346-f57f-49e3-9bfc-3adf7b0a05b6"
+ ],
+ "drop": [
+  {
+   "id": "f2bb510d-d321-4ce4-8e3c-222ff42ab750",
+   "why": "dup_live",
+   "note": "LIVE already asks why fingertips wrinkle, through the cut-nerve true/false question; same nerve and blood-vessel fact",
+   "pass": 1
+  },
+  {
+   "id": "07a4b6ef-8b3b-435a-a75e-7e22d9001000",
+   "why": "tone",
+   "note": "Widely known fact; the question asks yes or no but the answer is 'Pravda', which sounds unnatural",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

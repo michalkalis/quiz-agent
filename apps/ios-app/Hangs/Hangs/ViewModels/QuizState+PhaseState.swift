@@ -18,14 +18,16 @@ struct RecordingState {
     // Capture-scoped — dropped whenever the quiz leaves the
     // recording/processing pair (`resetCaptureState`).
 
-    /// Live transcript from ElevenLabs (updates as user speaks)
-    var liveTranscript: String = ""
-
-    /// Whether streaming STT is active
-    var isStreamingSTT: Bool = false
-
     /// Whether speech has been detected during auto-record (for UI hints)
     var speechDetectedDuringAutoRecord: Bool = false
+
+    /// #243.4: whether the recording that just stopped heard speech at all —
+    /// the empty-answer funnel tells silence from a misunderstanding by it.
+    var stoppedRecordingHeardSpeech: Bool = false
+
+    /// #243.4: the app line spoken right before this recording opened the mic
+    /// — its words in front of the transcript are the app's echo.
+    var recordingEchoLine: String?
 
     /// Prevents concurrent stopRecordingAndSubmit calls (silence detection + user tap can race)
     var isStoppingRecording: Bool = false
@@ -35,6 +37,8 @@ struct RecordingState {
     /// until its recording stops. Keyed by question so a retry abandoned by a
     /// skip can never show on the next one.
     var emptyAnswerRetryHintQuestionKey: String?
+    /// …and which line it is (#185 track G: an unmatched MCQ answer has its own).
+    var emptyAnswerRetryPrompt: SpokenPrompt = .didNotCatch
 
     /// #171 Track H: when `startRecording()` was suppressed because the app was
     /// backgrounded (the think/answer countdown kept running and expired out of
@@ -42,6 +46,17 @@ struct RecordingState {
     /// mic if the answer window still has time, otherwise hand over to the
     /// no-answer confirmation sheet.
     var backgroundSuppressedRecordingAt: AnyClock<Duration>.Instant?
+
+    /// #240.9: who opened the mic for this recording, and how long after the
+    /// question became answerable (ms, pauses cut out; nil when unknown).
+    /// Read by `answer_captured` and by the length of the recording window.
+    var recordingTrigger: RecordingTrigger?
+    var micOpenDelayMs: Int?
+    /// #263.9: whether the engine was already running when the recording
+    /// started keeping audio, and ms from the end of the spoken prompt before
+    /// it ("Answer.", the retry line) to that moment; nil without a prompt.
+    var micWarm: Bool?
+    var promptToCaptureMs: Int?
 
     // Question-scoped — must SURVIVE pair exits (only full `reset()` clears
     // it): the audio URL is replayed from .showingResult.
@@ -57,14 +72,27 @@ struct RecordingState {
     /// the SECOND miss must still find the budget used and open the sheet.
     var emptyAnswerRetryQuestionKey: String?
 
+    /// #243.4: the last app line spoken on a question (`questionId ?? ""`),
+    /// taken by the next recording as its `recordingEchoLine`.
+    var lastSpokenLine: (questionKey: String, text: String)?
+
+    /// #204.2: the transcripts the player rejected on the current question —
+    /// sent with the next upload. Question-scoped for the same reason: the
+    /// re-record leaves the recording/processing pair before its upload.
+    var rejectedTranscripts = RejectedTranscripts()
+
     /// Drop only the capture-scoped subset (phase exit, decision 8).
     mutating func resetCaptureState() {
-        liveTranscript = ""
-        isStreamingSTT = false
         speechDetectedDuringAutoRecord = false
+        stoppedRecordingHeardSpeech = false
+        recordingEchoLine = nil
         isStoppingRecording = false
         backgroundSuppressedRecordingAt = nil
         emptyAnswerRetryHintQuestionKey = nil
+        recordingTrigger = nil
+        micOpenDelayMs = nil
+        micWarm = nil
+        promptToCaptureMs = nil
     }
 
     /// Drop the whole subset atomically (full teardown, T7 unified reset model).
@@ -114,6 +142,25 @@ struct ConfirmationState {
     /// façade's injected write closure (decision 4), never owning it.
     var autoConfirmCountdown: Int = 0
 
+    /// #185: why the auto-confirm countdown is NOT running on an open answer
+    /// sheet, or `nil` when it runs (or is off in Settings).
+    var countdownHold: ConfirmationCountdownHold?
+
+    /// Car test 2026-10-30: the answer this sheet last read back aloud, `nil`
+    /// when nothing was read (muted, empty). Its words are the app's own voice
+    /// to the sheet's listener — see RecordingCoordinator+ReadBackEcho.
+    var readBackText: String?
+
     /// Drop the whole subset atomically (T7 unified reset model).
     mutating func reset() { self = ConfirmationState() }
+}
+
+/// #185 (car test 2026-09-23): why an open answer sheet is not counting down.
+enum ConfirmationCountdownHold: String, Sendable, Equatable {
+    /// 5.2: the answer is being read back or the mic is still coming up — the
+    /// countdown starts once the command listener is live.
+    case awaitingListener
+    /// Someone is speaking (it may be "again"); resumes when the utterance
+    /// ends in anything else.
+    case speech
 }

@@ -1,0 +1,39 @@
+# texts
+Pravidla hry
+1/2
+M
+Michal
+J
+Jana
+SCIENCE & NATURE
+Which planet has the most known moons?
+Přemýšlej
+20 s
+A
+Jupiter
+B
+Saturn
+C
+Uranus
+D
+Neptune
+Ostatní uvidí tvou odpověď až po otázce.
+# identifiers
+room.close
+question.mute
+question.pause
+room.moreMenu
+room.rules.open
+question.progress
+question.counter
+room.question.players
+question.category
+room.readAgain
+question.text
+room.question.bar
+listen-bar
+listen-bar.seconds
+mcq.option.a
+mcq.option.b
+mcq.option.c
+mcq.option.d

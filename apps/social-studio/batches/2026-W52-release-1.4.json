@@ -1,0 +1,146 @@
+{
+ "week": "2026-W52-release-1.4",
+ "monday": null,
+ "created": "2026-12-18",
+ "note": "Trubbo announcement after 1.4. Founder approved 2026-12-21; staged 2026-12-22 (reels publish automatically, carousels are posted by hand with music).",
+ "posts": [
+  {
+   "key": "release-carousel-ig_en",
+   "account": "ig_en",
+   "day": "Wed",
+   "format": "carousel",
+   "language": "en",
+   "date": "2026-12-23",
+   "files": [
+    "release-1.4-en-0-cover.jpg",
+    "release-1.4-en-1.jpg",
+    "release-1.4-en-2.jpg",
+    "release-1.4-en-3.jpg",
+    "release-1.4-en-4.jpg"
+   ],
+   "caption": "Trubbo reads each question aloud and you answer in your own words. You hear right away whether you got it, with a short explanation and a source after every answer. Every question is checked against sources before you play it.\n\nPlay together with friends, each on your own phone. With kids, you get easier questions and topics they enjoy.\n\nFree on the App Store, link in bio.\n\n#trivia #quiz #iphone",
+   "youtube": null,
+   "voice": null,
+   "questions": [],
+   "status": "manual",
+   "note": "#265 Trubbo announcement after 1.4 (what Trubbo is). Approved by the founder 2026-12-21.",
+   "publish_at": "2026-12-23T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-0-cover.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-1.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-2.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-3.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-4.jpg"
+   ]
+  },
+  {
+   "key": "release-carousel-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Wed",
+   "format": "carousel",
+   "language": "sk",
+   "date": "2026-12-23",
+   "files": [
+    "release-1.4-sk-0-cover.jpg",
+    "release-1.4-sk-1.jpg",
+    "release-1.4-sk-2.jpg",
+    "release-1.4-sk-3.jpg",
+    "release-1.4-sk-4.jpg"
+   ],
+   "caption": "Trubbo ti prečíta otázku nahlas a ty odpovieš vlastnými slovami. Hneď vieš, či máš pravdu, a ku každej odpovedi dostaneš krátke vysvetlenie aj zdroj. Každú otázku pred hrou overíme podľa zdrojov.\n\nS kamarátmi hráš spolu, každý na svojom telefóne. S deťmi si zahráš ľahšie otázky a témy, ktoré ich bavia.\n\nZadarmo v App Store, odkaz v profile.\n\n#kvíz #kviz #iphone",
+   "youtube": null,
+   "voice": null,
+   "questions": [],
+   "status": "manual",
+   "note": "#265 Trubbo announcement after 1.4 (what Trubbo is). Approved by the founder 2026-12-21.",
+   "publish_at": "2026-12-23T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-sk-0-cover.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-sk-1.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-sk-2.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-sk-3.jpg",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-sk-4.jpg"
+   ]
+  },
+  {
+   "key": "release-reel-ig_en",
+   "account": "ig_en",
+   "day": "Tue",
+   "format": "pinned",
+   "language": "en",
+   "date": "2026-12-22",
+   "files": [
+    "release-1.4-en-reel.mp4",
+    "release-1.4-en-reel.jpg"
+   ],
+   "caption": "Trubbo reads you the question and you answer out loud, in your own words. Play together with friends, each on your own phone.\n\nFree on the App Store, link in bio.\n\n#trivia #quiz #iphone",
+   "youtube": {
+    "title": "Trubbo reads you the question and you answer out loud, in your own words",
+    "description": "Trubbo reads you the question and you answer out loud, in your own words. Play together with friends, each on your own phone.\n\nFree on the App Store, link in bio.\n\n#trivia #quiz #iphone"
+   },
+   "voice": "none (silent Pinned reel from the App Store screenshots)",
+   "ai_generated": false,
+   "questions": [],
+   "status": "approved",
+   "note": "#265 Trubbo announcement after 1.4 (what Trubbo is). Approved by the founder 2026-12-21.",
+   "publish_at": "2026-12-22T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-reel.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-en-reel.jpg"
+   ],
+   "tiktok_buffer": "6b2a2955b73269c5662ffdae"
+  },
+  {
+   "key": "release-reel-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Tue",
+   "format": "pinned",
+   "language": "cs",
+   "date": "2026-12-22",
+   "files": [
+    "release-1.4-cs-reel.mp4",
+    "release-1.4-cs-reel.jpg"
+   ],
+   "caption": "Trubbo ti přečte otázku a ty odpovíš nahlas, vlastními slovy. S kamarády hraješ spolu, každý na svém telefonu.\n\nZdarma v App Store, odkaz v profilu.\n\n#kvíz #kviz #iphone",
+   "youtube": {
+    "title": "Trubbo ti přečte otázku a ty odpovíš nahlas, vlastními slovy",
+    "description": "Trubbo ti přečte otázku a ty odpovíš nahlas, vlastními slovy. S kamarády hraješ spolu, každý na svém telefonu.\n\nZdarma v App Store, odkaz v profilu.\n\n#kvíz #kviz #iphone"
+   },
+   "voice": "none (silent Pinned reel from the App Store screenshots)",
+   "ai_generated": false,
+   "questions": [],
+   "status": "approved",
+   "note": "#265 Trubbo announcement after 1.4 (what Trubbo is). Approved by the founder 2026-12-21.",
+   "publish_at": "2026-12-22T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-cs-reel.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/release-1.4/release-1.4-cs-reel.jpg"
+   ],
+   "tiktok_buffer": "6b2a295657f52dcb110bb273"
+  }
+ ],
+ "alternates": {
+  "note": "SK/CZ posts one language each (carousel sk, reel cs). To swap, use these files and captions.",
+  "carousel_cs": {
+   "files": [
+    "release-1.4-cs-0-cover.jpg",
+    "release-1.4-cs-1.jpg",
+    "release-1.4-cs-2.jpg",
+    "release-1.4-cs-3.jpg",
+    "release-1.4-cs-4.jpg"
+   ],
+   "caption": "Trubbo ti přečte otázku nahlas a ty odpovíš vlastními slovy. Hned víš, jestli máš pravdu, a ke každé odpovědi dostaneš krátké vysvětlení i zdroj. Každou otázku před hrou ověříme podle zdrojů.\n\nS kamarády hraješ spolu, každý na svém telefonu. S dětmi si zahraješ lehčí otázky a témata, která je baví.\n\nZdarma v App Store, odkaz v profilu.\n\n#kvíz #kviz #iphone"
+  },
+  "reel_sk": {
+   "files": [
+    "release-1.4-sk-reel.mp4",
+    "release-1.4-sk-reel.jpg"
+   ],
+   "caption": "Trubbo ti prečíta otázku a ty odpovieš nahlas, vlastnými slovami. S kamarátmi hráš spolu, každý na svojom telefóne.\n\nZadarmo v App Store, odkaz v profile.\n\n#kvíz #kviz #iphone",
+   "youtube": {
+    "title": "Trubbo ti prečíta otázku a ty odpovieš nahlas, vlastnými slovami",
+    "description": "Trubbo ti prečíta otázku a ty odpovieš nahlas, vlastnými slovami. S kamarátmi hráš spolu, každý na svojom telefóne.\n\nZadarmo v App Store, odkaz v profile.\n\n#kvíz #kviz #iphone"
+   }
+  }
+ }
+}

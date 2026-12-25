@@ -21,6 +21,10 @@ from ..session_auth import require_session_ownership
 from ...auth.identity import AuthSubject, resolve_session_subject
 from ...auth.tokens import TokenService
 from ...client_capabilities import CAPABILITIES_HEADER, parse_capabilities
+from ...config import get_settings
+from ...extra_categories import check_extra_request
+from ...family.rounds import build_channel, check_family_request
+from ...family.topics import ROUND_SIZE
 from ...session.manager import SessionManager
 from ...rate_limit import limiter
 
@@ -28,9 +32,13 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-async def _require_pack_ownership(pack_id, subject_id, auth_sessionmaker) -> int:
+async def _require_pack_ownership(
+    pack_id, subject_id, auth_sessionmaker
+) -> tuple[int, str]:
     """Reject unless ``subject_id`` owns the custom pack ``pack_id``; return
-    the pack's ``target_count`` (#182: the session's authoritative length).
+    the pack's ``(target_count, language)`` — the cap on the session's length
+    (#182, #200) and its language (#192: a pack is generated natively in the
+    language it was ordered in, so it is always played in that language).
 
     Scoping a session to a ``pack_id`` both serves that pack's private, paid
     questions and bypasses the free monthly quota, so a client-supplied id must be
@@ -60,8 +68,11 @@ async def _require_pack_ownership(pack_id, subject_id, auth_sessionmaker) -> int
     async with auth_sessionmaker() as db:
         result = await db.execute(
             text(
-                "SELECT target_count FROM question_packs "
-                "WHERE id = :pid AND user_id = :uid LIMIT 1"
+                "SELECT target_count, language FROM question_packs p "
+                "WHERE id = :pid AND user_id = :uid "
+                # #240 (founder 2026-11-18): a refunded pack is played by nobody.
+                "AND NOT EXISTS (SELECT 1 FROM generation_orders o "
+                "WHERE o.id = p.order_id AND o.status = 'refunded') LIMIT 1"
             ),
             {"pid": pid, "uid": subject_id},
         )
@@ -73,7 +84,7 @@ async def _require_pack_ownership(pack_id, subject_id, auth_sessionmaker) -> int
                 pack_id,
             )
             raise HTTPException(status_code=404, detail="Pack not found")
-        return int(row[0])
+        return int(row[0]), str(row[1])
 
 
 @router.post(
@@ -108,22 +119,53 @@ async def create_session(
     # it BEFORE creating the session — and outside the try below, whose broad
     # ``except`` would otherwise turn the 404 into a 500.
     max_questions = body.max_questions
+    language = body.language
+    difficulty = body.difficulty
+    include_images = body.include_images
+    family_topic = None
+    if body.age_band:
+        # #236 family round: one topic of the band; the server, not the
+        # client, sets the round size, any difficulty within the band and
+        # no images. Checked before the pack (a family round never is one)
+        # and outside the try below, which would turn a 4xx into a 500.
+        family_topic = await check_family_request(
+            body, build_channel(request.headers), get_settings(), auth_sessionmaker
+        )
+        max_questions = ROUND_SIZE[body.age_band]
+        difficulty = "random"
+        include_images = False
+    # #242: an extra key that is not on offer now (rotated out, switch off) is
+    # refused up front, outside the try below (it would turn the 4xx into 500).
+    await check_extra_request(
+        body.categories or ([body.category] if body.category else []),
+        language,
+        get_settings(),
+        auth_sessionmaker,
+    )
     if body.pack_id:
-        # #182: a pack session is as long as the pack the customer ordered —
-        # the client's "questions per quiz" setting does not apply to it.
-        max_questions = await _require_pack_ownership(
+        # #200 (founder, 2026-10-12): a pack plays as many questions as the
+        # client's "questions per quiz" setting asks for — never more than the
+        # pack holds. Replaying it continues with the questions not yet heard
+        # (the client's history excludes them). Supersedes #182's "always the
+        # whole pack".
+        # #192: and it is played in the pack's own language — never translated
+        # into the client's quiz language. The client reads it back from the
+        # session for its voice stack.
+        target_count, language = await _require_pack_ownership(
             body.pack_id, subject.subject_id, auth_sessionmaker
         )
+        max_questions = min(body.max_questions, target_count)
     try:
-        session = session_manager.create_session(
+        session = await session_manager.create_session(
             max_questions=max_questions,
-            difficulty=body.difficulty,
+            difficulty=difficulty,
             user_id=subject.subject_id,
             mode=body.mode,
             ttl_minutes=body.ttl_minutes,
         )
-        session.language = body.language
-        session.include_images = body.include_images
+        session.language = language
+        session.include_images = include_images
+        session.skip_local_questions = body.skip_local_questions
         # TestFlight builds may see pending_review questions (founder rule,
         # 2026-08-28); the value is whitelisted so a garbage header can never
         # widen the pool — anything but the exact literal stays App Store-safe.
@@ -146,7 +188,13 @@ async def create_session(
         # retriever + quota bypass). Set last so it is authoritative.
         if body.pack_id:
             session.pack_id = body.pack_id
-        session_manager.update_session(session)
+        if family_topic:
+            # The topic rides on ``category`` too, so quiz_started carries it
+            # (a ``family-`` prefix keeps these rounds out of player stats).
+            session.age_band = body.age_band
+            session.category = family_topic
+            session.preferred_categories = [family_topic]
+        await session_manager.update_session(session)
         return session_to_response(session)
     except Exception as e:
         logger.error("Failed to create session: %s", e, exc_info=True)
@@ -160,7 +208,7 @@ async def get_session(
     subject: AuthSubject = Depends(require_auth_or_grace),
 ):
     """Get session state."""
-    session = session_manager.get_session(session_id)
+    session = await session_manager.get_session(session_id)
     require_session_ownership(session, subject, session_id=session_id)  # #144
     return session_to_response(session)
 
@@ -175,9 +223,9 @@ async def delete_session(
     # #144: load and authorize BEFORE mutating — otherwise a stranger's DELETE
     # destroys the session and only then learns it was not theirs.
     require_session_ownership(
-        session_manager.get_session(session_id), subject, session_id=session_id
+        await session_manager.get_session(session_id), subject, session_id=session_id
     )
-    session_manager.delete_session(session_id)
+    await session_manager.delete_session(session_id)
 
 
 @router.post("/sessions/{session_id}/extend", response_model=SessionResponse)
@@ -189,13 +237,19 @@ async def extend_session(
 ):
     """Extend session expiry time."""
     require_session_ownership(
-        session_manager.get_session(session_id), subject, session_id=session_id
+        await session_manager.get_session(session_id), subject, session_id=session_id
     )  # #144
-    success = session_manager.extend_session(session_id, minutes)
+    # #235.6: a zero/negative value used to expire the game it was meant to
+    # extend (and answer 500), a huge one overflowed the date (500). Checked
+    # here, not as a schema bound, so the published contract stays as it is;
+    # the app always sends 30. Same ceiling as a new session's ``ttl_minutes``.
+    if not 1 <= minutes <= 120:
+        raise HTTPException(status_code=400, detail="minutes must be 1 to 120")
+    success = await session_manager.extend_session(session_id, minutes)
     if not success:
         raise HTTPException(status_code=404, detail="Session not found")
 
-    session = session_manager.get_session(session_id)
+    session = await session_manager.get_session(session_id)
     return session_to_response(session)
 
 
@@ -216,9 +270,9 @@ async def add_participant(
     ``require_session_ownership``, not in a conditional here.
     """
     require_session_ownership(
-        session_manager.get_session(session_id), subject, session_id=session_id
+        await session_manager.get_session(session_id), subject, session_id=session_id
     )
-    participant = session_manager.add_participant(
+    participant = await session_manager.add_participant(
         session_id=session_id,
         display_name=request.display_name,
         user_id=request.user_id,
@@ -240,8 +294,8 @@ async def remove_participant(
 ):
     """Remove participant from session (owner-only, see ``add_participant``)."""
     require_session_ownership(
-        session_manager.get_session(session_id), subject, session_id=session_id
+        await session_manager.get_session(session_id), subject, session_id=session_id
     )  # #144
-    success = session_manager.remove_participant(session_id, participant_id)
+    success = await session_manager.remove_participant(session_id, participant_id)
     if not success:
         raise HTTPException(status_code=404, detail="Session or participant not found")

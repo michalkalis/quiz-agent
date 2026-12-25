@@ -2,178 +2,37 @@
 //  SetRecapView.swift
 //  Hangs
 //
-//  #132 Track E — end-of-set recap, founder pick 2026-07-29: variant C
-//  "Zoznam s rozbalením". Score hero on top, every question of the set as an
-//  expandable row (tap → your answer + explanation + hear-it), skipped
-//  questions as neutral rows. Replaces CompletionView at `.finished` ONLY when
-//  the reveal mode is `.endOfSet` — the per-question flow keeps today's
-//  CompletionView untouched.
+//  #132 Track E — end-of-set recap (reveal mode `.endOfSet`): every question
+//  of the set as an expandable row (tap → your answer + explanation + hear-it).
 //
-//  Deliberately NO ListenBar here: the command window never arms on
-//  `.finished` (VoiceCommandCoordinator maps it to nil), and a bar claiming
-//  "LISTENING" over a dead mic is exactly the lie #132 A removed. The mock
-//  sketched one; the shipped behavior wins. Narration is the hands-free
-//  affordance instead: auto-read on appear (autoRecordEnabled) + the CTA.
+//  #194 C5: the recap and the score screen are ONE end-of-round screen now
+//  (`RoundCompleteView`); this route adds the spoken summary, which still
+//  starts by itself hands-free. `SetRecapRow` below is that screen's row.
 //
 
 import SwiftUI
 
 struct SetRecapView: View {
     @ObservedObject var viewModel: QuizViewModel
-    @State private var expandedEntryId: Int?
-    /// #179: the source a row asked to open. ONE sheet for the whole list —
-    /// the rows just report the URL, they own no presentation state.
-    @State private var sourceSheet: RecapSource?
 
     var body: some View {
-        VStack(spacing: 0) {
-            HangsBrandRow {
-                HangsNavChip(icon: "xmark") { viewModel.resetToHome() }
-                    .accessibilityIdentifier("recap.close")
-            }
-
-            ScrollView {
-                VStack(spacing: 0) {
-                    hero
-                        .padding(.horizontal, 20)
-                        .padding(.top, 8)
-
-                    rowsList
-                        .padding(.horizontal, 20)
-                        .padding(.top, 16)
-                }
-                .padding(.bottom, 12)
-            }
-
-            ctaStack
-        }
-        .background(Theme.Hangs.Colors.bg.ignoresSafeArea())
-        // #179: the SAME in-app reader the result screen opens — a driver must
-        // never be thrown out to Safari mid-recap.
-        .sheet(item: $sourceSheet) { source in
-            SourceWebView(
-                url: source.id,
-                isPresented: Binding(
-                    get: { sourceSheet != nil },
-                    set: { if !$0 { sourceSheet = nil } }
-                )
+        // #194 C5: the end-of-set route draws the merged end-of-round screen.
+        RoundCompleteView(
+            viewModel: viewModel,
+            route: .recap,
+            summary: QuizCompleteSummary.from(
+                score: viewModel.score,
+                questionsAnswered: viewModel.questionsAnswered,
+                correctCount: viewModel.sessionCorrectCount,
+                incorrectCount: viewModel.sessionIncorrectCount,
+                maxQuestions: viewModel.currentSession?.maxQuestions
+                    ?? viewModel.settings.numberOfQuestions,
+                stats: viewModel.quizStats
             )
-        }
+        )
         .onAppear { viewModel.autoPlayRecapIfHandsFree() }
         .onDisappear { viewModel.stopRecapNarration() }
         .task { await viewModel.refreshUsage() }
-    }
-
-    // MARK: - Score hero
-
-    private var correctCount: Int { viewModel.recapEntries.filter(\.isCorrect).count }
-    private var skippedCount: Int { viewModel.recapEntries.filter(\.wasSkipped).count }
-    private var missedCount: Int { viewModel.recapEntries.count - correctCount - skippedCount }
-
-    private var hero: some View {
-        VStack(spacing: 10) {
-            Text("SET RESULT · \(viewModel.recapEntries.first.map { Config.categoryDisplayName(for: $0.category) } ?? "")")
-                .textCase(.uppercase)
-                .font(.hangsMono(11, weight: .medium))
-                .tracking(2)
-                .foregroundColor(Theme.Hangs.Colors.mutedFaint)
-
-            Text(verbatim: "\(correctCount)/\(viewModel.recapEntries.count)")
-                .font(.hangsNumberLG)
-                .tracking(-3)
-                .foregroundColor(Theme.Hangs.Colors.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-
-            HStack(spacing: 8) {
-                chip(glyph: "✓", Text("\(correctCount) CORRECT"),
-                     color: Theme.Hangs.Colors.successText,
-                     fill: Theme.Hangs.Colors.greenSoft)
-                chip(glyph: "✗", Text("\(missedCount) MISSED"),
-                     color: Theme.Hangs.Colors.pinkText,
-                     fill: Theme.Hangs.Colors.pinkSoft)
-                chip(glyph: "–", Text("\(skippedCount) SKIPPED"),
-                     color: Theme.Hangs.Colors.muted,
-                     fill: Theme.Hangs.Colors.neutralSoft)
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("recap.hero")
-    }
-
-    private func chip(glyph: String, _ label: Text, color: Color, fill: Color) -> some View {
-        HStack(spacing: 4) {
-            Text(verbatim: glyph)
-            label
-        }
-        .font(.hangsMono(11, weight: .semibold))
-        .tracking(0.5)
-        .foregroundColor(color)
-        .lineLimit(1)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 5)
-        .background(Capsule().fill(fill))
-    }
-
-    // MARK: - Rows
-
-    private var rowsList: some View {
-        VStack(spacing: 8) {
-            ForEach(viewModel.recapEntries) { entry in
-                SetRecapRow(
-                    entry: entry,
-                    isExpanded: expandedEntryId == entry.id,
-                    hearItDisabled: viewModel.isAudioMuted,
-                    onToggle: {
-                        withAnimation(.easeInOut(duration: 0.2)) {
-                            expandedEntryId = expandedEntryId == entry.id ? nil : entry.id
-                        }
-                    },
-                    onHearIt: { viewModel.playRecapEntryExplanation(entry) },
-                    onOpenSource: { sourceSheet = RecapSource(id: $0) }
-                )
-            }
-        }
-    }
-
-    // MARK: - CTA stack
-
-    private var ctaStack: some View {
-        VStack(spacing: 8) {
-            HangsPrimaryButton(
-                title: viewModel.isNarratingRecap ? "Stop summary" : "Play summary",
-                icon: viewModel.isNarratingRecap ? "stop.fill" : "speaker.wave.2",
-                height: 56
-            ) {
-                viewModel.toggleRecapNarration()
-            }
-            .disabled(viewModel.isAudioMuted)
-            .opacity(viewModel.isAudioMuted ? 0.5 : 1)
-            .accessibilityIdentifier("recap.playSummary")
-
-            HStack(spacing: 8) {
-                HangsSecondaryButton(
-                    title: "Play Again",
-                    icon: "arrow.counterclockwise",
-                    height: 48
-                ) {
-                    Task { await viewModel.startNewQuiz() }
-                }
-                .accessibilityIdentifier("recap.playAgain")
-
-                HangsSecondaryButton(
-                    title: "Home",
-                    icon: "house.fill",
-                    height: 48
-                ) {
-                    viewModel.resetToHome()
-                }
-                .accessibilityIdentifier("recap.home")
-            }
-        }
-        .padding(.horizontal, 20)
-        .padding(.bottom, 14)
     }
 }
 
@@ -185,20 +44,34 @@ struct RecapSource: Identifiable, Equatable {
     let id: String
 }
 
-/// One recap row. Collapsed: badge + 2-line stem + the revealed answer +
-/// chevron (the answer is visible without expanding — variant C's whole
-/// point is glanceability). Expanded: the full stem, "you said" (struck
-/// through — it was wrong), explanation, hear-it, source.
+/// One recap row inside `SetRecapView`'s grouped list (#189 finding 3).
+/// Collapsed: badge + 1-line question teaser + the revealed answer (wraps,
+/// never truncated — the answer is visible without expanding) + chevron.
+/// Expanded: the full question, the same answer, then "you said" (struck
+/// through — it was wrong), explanation, hear-it, source, all inset to the
+/// text column so they line up under the question rather than the badge.
 struct SetRecapRow: View {
     let entry: RecapEntry
     let isExpanded: Bool
     let hearItDisabled: Bool
+    /// #235 F3: this row's "hear it" could not be fetched; a note says so.
+    var hearItFailed = false
     let onToggle: () -> Void
     let onHearIt: () -> Void
     /// Reports the source URL the driver tapped. The row owns no presentation
     /// state — `SetRecapView` holds the one sheet for the whole list. Defaulted
     /// so a test can build a row without caring about the sheet.
     var onOpenSource: (String) -> Void = { _ in }
+
+    /// Badge box = the grid's badge column width (#189).
+    fileprivate static let badgeSize: CGFloat = 24
+    /// Gap between the badge column and the text column.
+    fileprivate static let columnGap: CGFloat = 12
+    fileprivate static let horizontalPadding: CGFloat = 16
+    /// Where the expanded content starts, and — from the group's edge — where
+    /// the inter-row hairline in `SetRecapView.rowsList` starts too.
+    fileprivate static let textColumnInset = badgeSize + columnGap
+    static let groupDividerInset = horizontalPadding + textColumnInset
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -210,59 +83,53 @@ struct SetRecapRow: View {
 
             if isExpanded {
                 expandedSection
+                    .padding(.leading, Self.textColumnInset)
             }
         }
-        .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Theme.Hangs.Colors.bgCard)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(Theme.Hangs.Colors.hairline, lineWidth: 1)
-        )
+        .padding(.horizontal, Self.horizontalPadding)
+        .padding(.vertical, Theme.Hangs.Spacing.sm)
         .accessibilityIdentifier("recap.row.\(entry.id)")
     }
 
     private var collapsedRow: some View {
-        HStack(spacing: 12) {
+        HStack(alignment: .top, spacing: Self.columnGap) {
             badge
 
-            Text(entry.questionText)
-                .font(.hangsBody(13, weight: .medium))
-                .foregroundColor(Theme.Hangs.Colors.muted)
-                // #179 finding 5: collapsed stays a 2-line teaser (the list is
-                // for glancing), expanded owes the driver the whole question —
-                // a truncated stem makes the answer under it unreadable.
-                .lineLimit(isExpanded ? nil : 2)
-                .multilineTextAlignment(.leading)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(entry.questionText)
+                    .font(.hangsCaption)
+                    .foregroundColor(isExpanded ? Theme.Hangs.Colors.ink : Theme.Hangs.Colors.muted)
+                    // #189 finding 3: collapsed is a 1-line teaser (the list is
+                    // for glancing, the answer under it carries the row),
+                    // expanded owes the driver the whole question.
+                    .lineLimit(isExpanded ? nil : 1)
+                    .truncationMode(.tail)
+                    .multilineTextAlignment(.leading)
 
-            Spacer(minLength: 8)
-
-            Text(entry.correctAnswerDisplay)
-                .textCase(.uppercase)
-                .font(.hangsMono(11, weight: .semibold))
-                .foregroundColor(Theme.Hangs.Colors.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .frame(maxWidth: 120, alignment: .trailing)
+                Text(entry.correctAnswerDisplay)
+                    // #194: answers are content — Rethink Sans.
+                    .font(.hangsContent)
+                    .foregroundColor(Theme.Hangs.Colors.ink)
+                    .multilineTextAlignment(.leading)
+            }
+            // A short question must not pull the chevron off the trailing edge.
+            .frame(maxWidth: .infinity, alignment: .leading)
 
             Image(systemName: isExpanded ? "chevron.down" : "chevron.right")
-                .font(.system(size: 12, weight: .semibold))
+                .font(.hangsCaption.weight(.semibold))
                 .foregroundColor(Theme.Hangs.Colors.mutedFaint)
         }
     }
 
-    /// ✓ teal-green / ✗ pink / – neutral dash (a skip is not a failure, #131 D).
+    /// #224 (canvas B4a): a bare glyph, no plate. A check in the success green is
+    /// the only colour; a miss is a quiet cross and a skip the quietest dash
+    /// (a skip is not a failure, #131 D).
     private var badge: some View {
-        ZStack {
-            Circle().fill(badgeFill)
-            Image(systemName: badgeSymbol)
-                .font(.system(size: 10, weight: .bold))
-                .foregroundColor(badgeColor)
-        }
-        .frame(width: 22, height: 22)
-        .accessibilityHidden(true)
+        Image(systemName: badgeSymbol)
+            .font(.hangsCaption.weight(.bold))
+            .foregroundStyle(badgeColor)
+            .frame(width: Self.badgeSize, height: Self.badgeSize)
+            .accessibilityHidden(true)
     }
 
     private var badgeSymbol: String {
@@ -271,36 +138,27 @@ struct SetRecapRow: View {
     }
 
     private var badgeColor: Color {
-        if entry.wasSkipped { return Theme.Hangs.Colors.muted }
-        return entry.isCorrect ? Theme.Hangs.Colors.successText : Theme.Hangs.Colors.pinkText
-    }
-
-    private var badgeFill: Color {
-        if entry.wasSkipped { return Theme.Hangs.Colors.neutralSoft }
-        return entry.isCorrect ? Theme.Hangs.Colors.greenSoft : Theme.Hangs.Colors.pinkSoft
+        if entry.wasSkipped { return Theme.Hangs.Colors.mutedFaint }
+        return entry.isCorrect ? Theme.Hangs.Colors.successText : Theme.Hangs.Colors.muted
     }
 
     private var expandedSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
             Rectangle()
                 .fill(Theme.Hangs.Colors.hairline)
                 .frame(height: 1)
-                .padding(.top, 12)
-                .padding(.bottom, 4)
+                .padding(.top, Theme.Hangs.Spacing.sm)
+                .padding(.bottom, Theme.Hangs.Spacing.xxs)
 
             // "you said" only when something wrong was actually said — never on
             // a correct answer (it IS the shown answer) or a skip (#131 D).
             if !entry.isCorrect, let said = entry.userAnswerDisplay {
                 HStack(spacing: 6) {
-                    Text("you said")
-                        .textCase(.uppercase)
-                        .font(.hangsMono(10, weight: .semibold))
-                        .tracking(1)
-                        .foregroundColor(Theme.Hangs.Colors.mutedFaint)
+                    HangsSectionLabel(text: "you said")
                     Text(said)
                         .strikethrough()
-                        .font(.hangsMono(10, weight: .semibold))
-                        .foregroundColor(Theme.Hangs.Colors.mutedFaint)
+                        .font(.hangsContent)
+                        .foregroundColor(Theme.Hangs.Colors.muted)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 }
@@ -309,23 +167,31 @@ struct SetRecapRow: View {
 
             if let explanation = entry.explanation {
                 Text(explanation)
-                    .font(.hangsBody(13.5))
+                    .font(.hangsBodyLG)
                     .foregroundColor(Theme.Hangs.Colors.ink)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Button(action: onHearIt) {
-                    HStack(spacing: 5) {
-                        Image(systemName: "speaker.wave.2")
-                            .font(.system(size: 11, weight: .semibold))
+                    // R-Complete: a page-grey chip, like the result card's.
+                    Label {
                         Text("hear it")
-                            .font(.hangsBody(13, weight: .semibold))
+                    } icon: {
+                        Image(systemName: "speaker.wave.2")
                     }
-                    .foregroundColor(Theme.Hangs.Colors.blueText)
+                    .font(.hangsCaption.weight(.semibold))
+                    .foregroundColor(Theme.Hangs.Colors.ink)
+                    .padding(.horizontal, Theme.Hangs.Spacing.sm)
+                    .frame(minHeight: Theme.Hangs.Spacing.xxl)
+                    .background(Capsule().fill(Theme.Hangs.Colors.bgInset))
                 }
                 .buttonStyle(.plain)
                 .disabled(hearItDisabled)
                 .opacity(hearItDisabled ? 0.4 : 1)
                 .accessibilityIdentifier("recap.row.\(entry.id).hearIt")
+
+                if hearItFailed {
+                    ReadAloudFailureNote(identifier: "recap.row.\(entry.id).hearItFailed")
+                }
             }
 
             // #179 finding 8: every revealed answer gets the same source link

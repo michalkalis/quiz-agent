@@ -20,9 +20,15 @@ import SwiftUI
 /// note 2.
 enum AppRoute: Hashable {
     case settings
+    /// The Profile, pushed from the button at Home's top left.
+    case profile
     case myPacks
+    /// #216.3: every stat card, behind the Profile's "All stats" row.
+    case allStats
     #if DEBUG
         case debugLog
+        /// #257.1: every state of the living voice buttons, with an audio-level slider.
+        case voiceButtonGallery
     #endif
 }
 
@@ -45,11 +51,18 @@ final class NavigationModel: ObservableObject {
     /// covering the fresh QuestionView.
     @Published var orderFlowPresented = false
 
-    /// Resets the whole nav surface — pushed path + the order sheet — in one
-    /// step, so no in-between state is ever observable.
+    /// Resets the whole nav surface — the pushed path + the order sheet —
+    /// in one step, so no in-between state is ever observable. A quiz started
+    /// from a pushed screen (a pack in My packs, a spoken "start") plays on
+    /// the root.
     func clearAll() {
         path = []
         orderFlowPresented = false
+    }
+
+    /// Home is on screen: the root with nothing pushed.
+    var isHomeOnTop: Bool {
+        path.isEmpty
     }
 
     /// Reactive teardown seam: called from ContentView's
@@ -58,8 +71,19 @@ final class NavigationModel: ObservableObject {
     /// predecessor (`.idle` today; `.error` too once #110's retry transition
     /// lands). QuizState's Equatable compares cases only (associated values
     /// ignored), so plain `==` already matches `.error(...)` correctly here.
+    ///
+    /// The start itself stays on Home, so the player can push the Profile while
+    /// a slow server answers. Every state after it is a quiz screen on the
+    /// root, so the quiz (or its error screen) must not arrive hidden behind the
+    /// Profile the player opened meanwhile.
     func handleQuizStateChange(_ new: QuizState) {
-        guard new == .startingQuiz else { return }
-        clearAll()
+        switch new {
+        case .startingQuiz:
+            clearAll()
+        case .idle:
+            break
+        default:
+            if path.contains(.profile) { path = [] }
+        }
     }
 }

@@ -13,12 +13,12 @@ struct QuestionRatingSheet: View {
     @ObservedObject var viewModel: QuestionRatingViewModel
     @Environment(\.dismiss) private var dismiss
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 5)
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Hangs.Spacing.xs), count: 5)
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.lg) {
                     if let questionText = viewModel.questionText {
                         Text(questionText)
                             .font(.hangsBody(14))
@@ -48,8 +48,10 @@ struct QuestionRatingSheet: View {
                     .disabled(!viewModel.canSubmit)
                     .accessibilityIdentifier("rating.submit")
                 }
-                .padding(20)
+                .padding(Theme.Hangs.Spacing.lg)
             }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
             .background(Theme.Hangs.Colors.bg.ignoresSafeArea())
             .navigationTitle("Rate question")
             .navigationBarTitleDisplayMode(.inline)
@@ -84,9 +86,9 @@ struct QuestionRatingSheet: View {
     // MARK: - Subviews
 
     private var scoreGrid: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HangsSectionLabel(text: "your rating", color: Theme.Hangs.Colors.pink)
-            LazyVGrid(columns: columns, spacing: 8) {
+        VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
+            HangsSectionLabel(text: "your rating")
+            LazyVGrid(columns: columns, spacing: Theme.Hangs.Spacing.xs) {
                 ForEach(Array(QuestionRatingViewModel.scoreRange), id: \.self) { score in
                     scoreButton(score)
                 }
@@ -108,7 +110,7 @@ struct QuestionRatingSheet: View {
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background(
                     RoundedRectangle(cornerRadius: Theme.Hangs.Radius.card, style: .continuous)
-                        .fill(selected ? Theme.Hangs.Colors.pink : Theme.Hangs.Colors.bgCard)
+                        .fill(selected ? Theme.Hangs.Colors.action : Theme.Hangs.Colors.bgCard)
                 )
         }
         .buttonStyle(.plain)
@@ -117,9 +119,9 @@ struct QuestionRatingSheet: View {
     }
 
     private var justificationEditor: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
             HStack {
-                HangsSectionLabel(text: "why? (optional)", color: Theme.Hangs.Colors.blue)
+                HangsSectionLabel(text: "why? (optional)")
                 Spacer()
                 if viewModel.voiceAvailable {
                     micButton
@@ -133,6 +135,7 @@ struct QuestionRatingSheet: View {
                     .scrollContentBackground(.hidden)
                     .disabled(viewModel.isSubmitting)
                     .accessibilityIdentifier("rating.justification")
+                    .limitLength($viewModel.justification, to: TextInputLimit.ratingReason)
                     .overlay(alignment: .topLeading) {
                         if viewModel.justification.isEmpty {
                             Text("Why this score? Say it or type it.")
@@ -145,13 +148,12 @@ struct QuestionRatingSheet: View {
                     }
             }
 
-            if !viewModel.partialTranscript.isEmpty {
-                Text(viewModel.partialTranscript)
+            if viewModel.isTranscribing {
+                Text("Transcribing…")
                     .font(.hangsBody(14))
                     .foregroundColor(Theme.Hangs.Colors.muted)
                     .italic()
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("rating.partialTranscript")
+                    .accessibilityIdentifier("rating.transcribing")
             }
 
             if let hint = micHint {
@@ -187,13 +189,16 @@ struct QuestionRatingSheet: View {
     /// Explains a disabled/denied mic so the rater isn't left tapping a dead button.
     private var micHint: String? {
         if viewModel.isBlockedByQuizRecording {
-            return String(localized: "Finish the quiz recording to dictate your note.", comment: "Rating panel: mic disabled because the quiz is currently recording")
+            return String(localized: "Finish the quiz recording to dictate your note.", bundle: .interface, locale: .interface, comment: "Rating panel: mic disabled because the quiz is currently recording")
         }
         if viewModel.micState == .denied {
-            return String(localized: "Microphone access is off — you can still type. Enable it in Settings to dictate.", comment: "Rating panel: mic disabled because permission was denied")
+            return String(localized: "Microphone access is off — you can still type. Enable it in Settings to dictate.", bundle: .interface, locale: .interface, comment: "Rating panel: mic disabled because permission was denied")
+        }
+        if viewModel.didFailTranscription {
+            return String(localized: "Couldn't transcribe that. Try again or type it.", bundle: .interface, locale: .interface, comment: "Dictation: the recording came back without text (offline, server error or nothing heard)")
         }
         if viewModel.didHitDictationCap {
-            return String(localized: "Reached the 2-minute dictation limit. Tap Dictate to add more.", comment: "Rating panel: dictation auto-stopped at the 120-second cap")
+            return String(localized: "Reached the 2-minute dictation limit. Tap Dictate to add more.", bundle: .interface, locale: .interface, comment: "Rating panel: dictation auto-stopped at the 120-second cap")
         }
         return nil
     }

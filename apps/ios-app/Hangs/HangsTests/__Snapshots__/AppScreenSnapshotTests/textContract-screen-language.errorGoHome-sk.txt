@@ -1,0 +1,11 @@
+# texts
+OJOJ
+Quiz ended
+This quiz is no longer active. Start a new quiz.
+Na úvod
+# identifiers
+error.root
+error.icon
+error.title
+error.description
+error.home

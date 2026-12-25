@@ -9,9 +9,10 @@
 //  — or from a machine-*rejected* one. The badge says which, in one word, in
 //  the row that already names the generating model.
 //
-//  TestFlight/Debug only: the backend omits the fields entirely for an App Store
-//  session AND the row is gated on `BuildChannel.debugSurfacesEnabled()`, so the
-//  App Store build shows nothing new even if a payload ever carried them.
+//  Debug builds only (#263: no longer TestFlight): the backend omits the fields
+//  entirely for an App Store session AND the row is gated on
+//  `BuildChannel.provenanceRowEnabled()`, so the App Store build shows nothing
+//  new even if a payload ever carried them.
 //
 
 import SwiftUI
@@ -48,11 +49,11 @@ struct ReviewBadgeStyle {
             label = "Translation · check"
             isUnknown = false
         case "translation_machine":
-            tint = Theme.Hangs.Colors.accentTeal
+            tint = Theme.Hangs.Colors.liveAccent
             label = "Translation · machine"
             isUnknown = false
         case "translation_live":
-            tint = Theme.Hangs.Colors.accentTeal
+            tint = Theme.Hangs.Colors.liveAccent
             label = "Translation · live"
             isUnknown = false
         case "translation_critical":
@@ -137,7 +138,7 @@ struct QuestionProvenanceRow: View {
 
     var body: some View {
         if isEnabled, hasContent {
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Hangs.Spacing.xs) {
                 if let generatedBy {
                     Text(verbatim: generatedBy)
                     separator
@@ -156,6 +157,7 @@ struct QuestionProvenanceRow: View {
             .minimumScaleFactor(0.6)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, horizontalPadding)
+            .padding(.top, Theme.Hangs.Spacing.xs)
             // Dev metadata, not driving copy: kept out of VoiceOver exactly as
             // the model caption was, while staying addressable for tests.
             .accessibilityHidden(true)

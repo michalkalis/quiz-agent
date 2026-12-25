@@ -17,7 +17,7 @@ struct FeedbackView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.lg) {
                     if let screenshot = viewModel.screenshot {
                         screenshotThumbnail(screenshot)
                     }
@@ -28,8 +28,8 @@ struct FeedbackView: View {
 
                     if let error = viewModel.errorMessage {
                         Text(error)
-                            .font(.hangsBody(14))
-                            .foregroundColor(Theme.Hangs.Colors.error)
+                            .font(.hangsBody.weight(.semibold))
+                            .foregroundStyle(Theme.Hangs.Colors.error)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("feedback.error")
                     }
@@ -44,8 +44,10 @@ struct FeedbackView: View {
                     .disabled(!viewModel.canSend || viewModel.sendState == .success)
                     .accessibilityIdentifier("feedback.send")
                 }
-                .padding(20)
+                .padding(Theme.Hangs.Spacing.md)
             }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
             .background(Theme.Hangs.Colors.bg.ignoresSafeArea())
             .navigationTitle("Send feedback")
             .navigationBarTitleDisplayMode(.inline)
@@ -84,8 +86,8 @@ struct FeedbackView: View {
     // MARK: - Subviews
 
     private func screenshotThumbnail(_ image: UIImage) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HangsSectionLabel(text: "screenshot", color: Theme.Hangs.Colors.blue)
+        VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
+            HangsSectionLabel(text: "screenshot")
             ZStack(alignment: .topTrailing) {
                 Image(uiImage: image)
                     .resizable()
@@ -104,7 +106,7 @@ struct FeedbackView: View {
                         .font(.system(size: 26))
                         .symbolRenderingMode(.palette)
                         .foregroundStyle(.white, Color.black.opacity(0.55))
-                        .padding(8)
+                        .padding(Theme.Hangs.Spacing.xs)
                 }
                 .accessibilityLabel("Remove screenshot")
                 .accessibilityIdentifier("feedback.removeScreenshot")
@@ -113,27 +115,28 @@ struct FeedbackView: View {
     }
 
     private var messageEditor: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
             HStack {
-                HangsSectionLabel(text: "your feedback", color: Theme.Hangs.Colors.pink)
+                HangsSectionLabel(text: "your feedback")
                 Spacer()
                 if viewModel.voiceAvailable {
                     micButton
                 }
             }
-            HangsCard(padding: EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10)) {
+            HangsCard(padding: EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12)) {
                 TextEditor(text: $viewModel.message)
-                    .font(.hangsBody(16))
-                    .foregroundColor(Theme.Hangs.Colors.ink)
+                    .font(.hangsBodyLG)
+                    .foregroundStyle(Theme.Hangs.Colors.ink)
                     .frame(minHeight: 140)
                     .scrollContentBackground(.hidden)
                     .disabled(viewModel.isSending)
                     .accessibilityIdentifier("feedback.message")
+                    .limitLength($viewModel.message, to: TextInputLimit.feedback)
                     .overlay(alignment: .topLeading) {
                         if viewModel.message.isEmpty {
                             Text("What went well or wrong? Say it or type it.")
-                                .font(.hangsBody(16))
-                                .foregroundColor(Theme.Hangs.Colors.muted)
+                                .font(.hangsBodyLG)
+                                .foregroundStyle(Theme.Hangs.Colors.muted)
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 10)
                                 .allowsHitTesting(false)
@@ -141,19 +144,18 @@ struct FeedbackView: View {
                     }
             }
 
-            if !viewModel.partialTranscript.isEmpty {
-                Text(viewModel.partialTranscript)
-                    .font(.hangsBody(14))
-                    .foregroundColor(Theme.Hangs.Colors.muted)
+            if viewModel.isTranscribing {
+                Text("Transcribing…")
+                    .font(.hangsBody)
+                    .foregroundStyle(Theme.Hangs.Colors.muted)
                     .italic()
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("feedback.partialTranscript")
+                    .accessibilityIdentifier("feedback.transcribing")
             }
 
             if let hint = micHint {
                 Text(hint)
-                    .font(.hangsBody(12))
-                    .foregroundColor(Theme.Hangs.Colors.muted)
+                    .font(.hangsCaption)
+                    .foregroundStyle(Theme.Hangs.Colors.muted)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("feedback.micHint")
             }
@@ -165,16 +167,22 @@ struct FeedbackView: View {
         Button {
             Task { await viewModel.toggleDictation() }
         } label: {
-            if viewModel.isDictating {
-                Label("Stop", systemImage: "stop.circle.fill")
-                    .font(.hangsBody(14, weight: .semibold))
-                    .foregroundColor(Theme.Hangs.Colors.error)
-            } else {
-                Label("Dictate", systemImage: "mic.fill")
-                    .font(.hangsBody(14, weight: .semibold))
-                    .foregroundColor(Theme.Hangs.Colors.blue)
+            // #194 C8: a glass pill; live green while it listens.
+            Group {
+                if viewModel.isDictating {
+                    Label("Stop", systemImage: "stop.circle.fill")
+                        .foregroundStyle(Theme.Hangs.Colors.live)
+                } else {
+                    Label("Dictate", systemImage: "mic.fill")
+                        .foregroundStyle(Theme.Hangs.Colors.ink)
+                }
             }
+            .font(.hangsBody.weight(.semibold))
+            .padding(.horizontal, Theme.Hangs.Spacing.md)
+            .frame(minHeight: Theme.Hangs.Radius.navRound * 2)
+            .glassEffect(.regular.interactive(), in: Capsule())
         }
+        .buttonStyle(.plain)
         .disabled(viewModel.micButtonDisabled)
         .opacity(viewModel.micButtonDisabled ? 0.4 : 1)
         .accessibilityIdentifier("feedback.mic")
@@ -183,21 +191,24 @@ struct FeedbackView: View {
     /// Explains a disabled/denied mic so the tester isn't left tapping a dead button.
     private var micHint: String? {
         if viewModel.isBlockedByQuizRecording {
-            return String(localized: "Finish the quiz recording to dictate feedback.", comment: "Feedback sheet: mic disabled because the quiz is currently recording")
+            return String(localized: "Finish the quiz recording to dictate feedback.", bundle: .interface, locale: .interface, comment: "Feedback sheet: mic disabled because the quiz is currently recording")
         }
         if viewModel.micState == .denied {
-            return String(localized: "Microphone access is off — you can still type. Enable it in Settings to dictate.", comment: "Feedback sheet: mic disabled because permission was denied")
+            return String(localized: "Microphone access is off — you can still type. Enable it in Settings to dictate.", bundle: .interface, locale: .interface, comment: "Feedback sheet: mic disabled because permission was denied")
+        }
+        if viewModel.didFailTranscription {
+            return String(localized: "Couldn't transcribe that. Try again or type it.", bundle: .interface, locale: .interface, comment: "Dictation: the recording came back without text (offline, server error or nothing heard)")
         }
         if viewModel.didHitDictationCap {
-            return String(localized: "Reached the 2-minute dictation limit. Tap Dictate to add more.", comment: "Feedback sheet: dictation auto-stopped at the 120-second cap")
+            return String(localized: "Reached the 2-minute dictation limit. Tap Dictate to add more.", bundle: .interface, locale: .interface, comment: "Feedback sheet: dictation auto-stopped at the 120-second cap")
         }
         return nil
     }
 
     private var whatGetsSentCaption: some View {
         Text("Sent with your note: a screenshot, recent app logs, your voice recording, and device info.")
-            .font(.hangsBody(13))
-            .foregroundColor(Theme.Hangs.Colors.muted)
+            .font(.hangsCaption)
+            .foregroundStyle(Theme.Hangs.Colors.muted)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("feedback.whatGetsSent")
     }

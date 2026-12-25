@@ -24,7 +24,7 @@ struct AmbientGlowWash: View {
 
     var body: some View {
         Group {
-            if phase != .idle {
+            if phase.litsGlow {
                 Rectangle()
                     .fill(EllipticalGradient(stops: stops, center: UnitPoint(x: 0.5, y: 1.0)))
                     .opacity(reduceMotion ? 0.85 : (pulsing ? 1.0 : 0.62))
@@ -45,7 +45,7 @@ struct AmbientGlowWash: View {
 
     // Teal wash on a match, amber on a miss (never red — nothing failed).
     private var stops: [Gradient.Stop] {
-        let tint = phase == .unmatched ? Theme.Hangs.Colors.warning : Theme.Hangs.Colors.accentTeal
+        let tint = phase == .unmatched ? Theme.Hangs.Colors.warning : Theme.Hangs.Colors.liveAccent
         let (peak, mid): (Double, Double) = phase == .unmatched ? (0.30, 0.10) : (0.42, 0.16)
         return [
             .init(color: tint.opacity(peak), location: 0),
@@ -69,7 +69,7 @@ struct GlowSweepLine: View {
     @State private var sweeping = false
     @State private var breathing = false
 
-    private var teal: Color { Theme.Hangs.Colors.accentTeal }
+    private var teal: Color { Theme.Hangs.Colors.liveAccent }
     private var amber: Color { Theme.Hangs.Colors.warning }
 
     var body: some View {
@@ -109,7 +109,7 @@ struct GlowSweepLine: View {
             .clipped()
         }
         .frame(height: 4)
-        .opacity(phase == .idle ? 0 : 1)
+        .opacity(phase.litsGlow ? 1 : 0)
         .animation(.easeInOut(duration: 0.25), value: phase)
         .id(phase) // restart sweep/breath cleanly on phase change
         .allowsHitTesting(false)

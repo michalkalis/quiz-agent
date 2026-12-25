@@ -15,6 +15,9 @@
 //     `metaRow`), and the MCQ one collided with the TestFlight chips. One row,
 //     one layout, both modes.
 //
+//  #188 G9 (D9): the result screen renders this header too (it had its own
+//  ✕ + logo + "03 / 10" row), so the question and the result share one top.
+//
 //  Segments only read as "question N of M" while you can count them at a glance,
 //  so a long set (> `maxSegments`) degrades to the linear bar — still 1-based.
 //
@@ -23,7 +26,9 @@ import SwiftUI
 
 struct HangsQuizProgressHeader: View {
     /// Display category, rendered lowercase (A3) — already localized by the caller.
-    let category: String
+    /// #194: nil when the screen prints the category on its card chip; the
+    /// header is then one row, progress + counter.
+    var category: String?
     /// 1-based index of the question ON SCREEN.
     let current: Int
     /// Questions in the set.
@@ -38,37 +43,58 @@ struct HangsQuizProgressHeader: View {
     static let maxSegments = 15
 
     var body: some View {
-        VStack(spacing: 6) {
-            if total > 0, total <= Self.maxSegments {
-                HangsSegmentedProgress(current: current, total: total, tint: tint)
-            } else {
-                // Same teal as the segments — the fallback is the same header,
-                // drawn differently, not a different progress indicator.
-                HangsProgressBar(
-                    progress: Self.linearProgress(current: current, total: total),
-                    tint: tint ?? Theme.Hangs.Colors.accentTeal
-                )
+        if let category {
+            VStack(spacing: 6) {
+                progress
+                    .padding(.horizontal, Theme.Hangs.Spacing.xl)
+                HStack(spacing: Theme.Hangs.Spacing.sm) {
+                    Text(verbatim: category.lowercased())
+                        .foregroundColor(Theme.Hangs.Colors.muted)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .accessibilityIdentifier("question.category")
+
+                    Spacer(minLength: 12)
+
+                    counter
+                }
+                // A3: smaller than the 11pt row it replaces — the header is a
+                // reference, not a headline.
+                .font(.hangsMono(10, weight: .medium))
+                .tracking(1.4)
+                .padding(.horizontal, Theme.Hangs.Spacing.xl)
             }
-
-            HStack(spacing: 12) {
-                Text(verbatim: category.lowercased())
-                    .foregroundColor(Theme.Hangs.Colors.muted)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .accessibilityIdentifier("question.category")
-
-                Spacer(minLength: 12)
-
-                Text(verbatim: Self.counterText(current: current, total: total))
-                    .foregroundColor(isRecording ? Theme.Hangs.Colors.pink : Theme.Hangs.Colors.muted)
-                    .accessibilityIdentifier("question.counter")
+        } else {
+            // #194 R-Question: segments and the counter share one row.
+            HStack(spacing: Theme.Hangs.Spacing.sm) {
+                progress
+                counter
+                    .font(.hangsOverline)
             }
-            // A3: smaller than the 11pt row it replaces — the header is a
-            // reference, not a headline.
-            .font(.hangsMono(10, weight: .medium))
-            .tracking(1.4)
-            .padding(.horizontal, 24)
+            .padding(.horizontal, Theme.Hangs.Spacing.lg)
         }
+    }
+
+    @ViewBuilder
+    private var progress: some View {
+        if total > 0, total <= Self.maxSegments {
+            HangsSegmentedProgress(current: current, total: total, tint: tint)
+        } else {
+            // Same teal as the segments — the fallback is the same header,
+            // drawn differently, not a different progress indicator.
+            HangsProgressBar(
+                progress: Self.linearProgress(current: current, total: total),
+                tint: tint ?? Theme.Hangs.Colors.ink
+            )
+        }
+    }
+
+    private var counter: some View {
+        Text(verbatim: Self.counterText(current: current, total: total))
+            .foregroundColor(isRecording || category == nil ? Theme.Hangs.Colors.ink : Theme.Hangs.Colors.muted)
+            .lineLimit(1)
+            .fixedSize()
+            .accessibilityIdentifier("question.counter")
     }
 
     /// 1-based fill for the linear fallback: question 1 of 10 is already 1/10
@@ -90,26 +116,32 @@ struct HangsSegmentedProgress: View {
     let current: Int
     let total: Int
     var tint: Color?
-
     /// Is the segment at this 0-based position lit? Question 1 lights segment 0.
     func isFilled(_ index: Int) -> Bool { index < current }
 
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Theme.Hangs.Spacing.xxs) {
             ForEach(0 ..< max(total, 0), id: \.self) { index in
                 Capsule()
                     .fill(isFilled(index)
-                        ? (tint ?? Theme.Hangs.Colors.accentTeal)
-                        : Theme.Hangs.Colors.mutedBorder)
+                        ? (tint ?? Theme.Hangs.Colors.ink)
+                        : Theme.Hangs.Colors.track)
                     .frame(height: 4)
             }
         }
-        .padding(.horizontal, 24)
         .animation(.easeInOut(duration: 0.25), value: current)
+        // #240.3: a 4 pt row is too thin to find with VoiceOver; its element
+        // is 44 pt tall, and the padding is taken back so nothing moves.
+        .padding(.vertical, Self.accessibilityInset)
+        .contentShape(.accessibility, .rect)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Question \(current) of \(total)"))
         .accessibilityIdentifier("question.progress")
+        .padding(.vertical, -Self.accessibilityInset)
     }
+
+    /// (44 pt HIG minimum − 4 pt segment) / 2.
+    private static let accessibilityInset: CGFloat = 20
 }
 
 #if DEBUG
@@ -118,6 +150,7 @@ struct HangsSegmentedProgress: View {
             HangsQuizProgressHeader(category: "Food and everyday life", current: 1, total: 10)
             HangsQuizProgressHeader(category: "Geography", current: 10, total: 10, isRecording: true)
             HangsQuizProgressHeader(category: "Long set", current: 7, total: 30)
+            HangsQuizProgressHeader(current: 4, total: 10)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .padding(.top, 40)

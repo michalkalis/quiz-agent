@@ -11,15 +11,18 @@ F8 (task 2.15) + the e2e assertion in task 2.11 depend on.
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import logging
 import uuid
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any
 
-from app import feature_flags
+from app import feature_flags, kids_check
+from app.audience import is_child
 from app.generation.advanced_generator import AdvancedQuestionGenerator
 from app.generation.answer_normalizer import AnswerNormalizer
+from app.generation.prompt_builder import house_style_version, order_brief_section
 from app.generation.classification import normalize_category, normalize_difficulty
 from app.generation.mcq_answer import is_bare_option_key, resolve_mcq_answer
 from app.generation.expiry_classifier import (
@@ -27,8 +30,14 @@ from app.generation.expiry_classifier import (
     Classification,
     ExpiryClassifier,
 )
+from app.generation.topicality_classifier import (
+    Topicality,
+    TopicalityClassifier,
+    apply_topicality,
+)
 from app.generation import inline_options
 from app.generation.pattern_routing import (
+    MCQ_EMPHASIS_MARKER,
     MCQ_ONLY_PATTERNS,
     PATTERNS_TO_MCQ,
     choose_question_type,
@@ -36,6 +45,8 @@ from app.generation.pattern_routing import (
 )
 from app.orchestrator.context import OrderContext, StageResult
 from app.orchestrator.progress_sink import ProgressSink
+from app.orchestrator.stages import subthemes
+from app.sourcing.topic_planner import TopicPlanner
 from app.verification.shape_classifier import ShapeClassifier
 from app.scoring.multi_model_scorer import _ANSWER_TAIL_MARKERS, _ANSWER_WORD_CAP
 from quiz_shared.models.question import GenerationProvenance, Question
@@ -110,6 +121,10 @@ _DETERMINISTIC_SPLIT_MARKERS = (
     " namely ",
     " due to ",
     " i.e.",
+    # #192: Slovak / Czech "because".
+    " pretože ",
+    " lebo ",
+    " protože ",
 )
 
 
@@ -148,6 +163,11 @@ def _merge_explanation(existing: str | None, tail: str) -> str:
     return f"{existing} {tail}".strip()
 
 
+def _player_request(ctx: OrderContext) -> str:
+    """The customer's own words, without the pipeline's MCQ-emphasis footer."""
+    return (ctx.prompt or "").split(MCQ_EMPHASIS_MARKER)[0].strip()
+
+
 def _compute_prompt_seed(
     prompt: str, language: str, category: str | None, theme: str | None
 ) -> str:
@@ -166,12 +186,22 @@ class GenerationStage:
         generator: AdvancedQuestionGenerator,
         answer_normalizer: AnswerNormalizer | None = None,
         expiry_classifier: ExpiryClassifier | None = None,
+        topicality_classifier: TopicalityClassifier | None = None,
         open_fraction: float = OPEN_SHAPE_FRACTION,
         shape_classifier: ShapeClassifier | None = None,
         coverage_allocator: CoverageAllocator | None = None,
         coverage_seed: int | None = None,
+        customer_order: bool = False,
+        subtheme_planner: subthemes.SubthemeProposer | None = None,
     ) -> None:
         self._generator = generator
+        # #203 203.9 change 2 — only the customer-pack worker passes
+        # `customer_order=True`; with `PACK_SUBTHEMES` on, its rounds after the
+        # first generate on narrow sub-themes (see `stages/subthemes.py`). The
+        # corpus CLI and #202 never pass it, so the flag cannot reach them.
+        # `ctx.pack_id` cannot stand in: it only exists after round 1 persists.
+        self._customer_order = customer_order
+        self._subtheme_planner = subtheme_planner
         # Issue #46 task 46.A2b — optional LLM normalizer for the ambiguous
         # comma-tailed remainder the deterministic splitter can't recover.
         # `None` keeps the 46.A2 fail-safe behaviour (those answers drop).
@@ -181,6 +211,10 @@ class GenerationStage:
         # present it classifies each question's temporal freshness so the
         # stamping loop below can set `expires_at`/`freshness_tag`.
         self._expiry_classifier = expiry_classifier
+        # Issue #195 — optional batched topicality classifier stamping the
+        # fresh-question boost (`boost_until`). `None` leaves every question
+        # unboosted (tests, and `TOPICALITY_CLASSIFICATION=0`).
+        self._topicality_classifier = topicality_classifier
         # Issue #46 task 46.B4c — fraction of `target_count` generated through
         # the open/lateral-puzzle prompt instead of the factual pipeline.
         self._open_fraction = open_fraction
@@ -218,17 +252,22 @@ class GenerationStage:
         if allocation is not None:
             coverage_kwargs["avoid_questions"] = list(allocation.avoid_questions)
 
-        # Issue #46 task 46.B4c — route the open-shape slice (~4% per audit) of
-        # the order through `question_generation_open.md`; the generator emits
-        # `headline_answer` + tags pure lateral puzzles `pipeline=logical_puzzle`
-        # (46.B4b). Issue #72 P1.5 — bare `round` dropped the slice to zero on a
-        # standard order (round(10 * 0.04) == 0), leaving the branch dead at the
-        # most common size. Floor at 1 once the order is at least a standard pack
-        # (`OPEN_SHAPE_MIN_ORDER`) while keeping `round`'s proportional ~4% slice
-        # at scale; smaller orders still round to zero and stay factual.
-        open_count = round(ctx.target_count * self._open_fraction)
-        if open_count == 0 and ctx.target_count >= OPEN_SHAPE_MIN_ORDER:
-            open_count = 1
+        # #203 203.9 — `None` = today's single call on the whole topic.
+        calls = None
+        if self._customer_order and feature_flags.pack_subthemes():
+            if self._subtheme_planner is None:
+                self._subtheme_planner = TopicPlanner()
+            calls = await subthemes.round_calls(
+                ctx,
+                self._subtheme_planner,
+                _player_request(ctx) or ctx.theme or ctx.category or "",
+            )
+
+        # #203 203.9 — read once, so the prompt and the stamp below agree.
+        # #236: the house style is the adults' taste brief; a child-band pack
+        # follows the kids prompt alone.
+        child = is_child(ctx.audience)
+        house_style = feature_flags.gen_house_style() and not child
 
         # Founder blind rating 2026-09-03 — the deterministic inline-option
         # repair. A question that recites "closer to 400 years, 1,400 years,
@@ -244,48 +283,158 @@ class GenerationStage:
         # question. The collector is call-local (a ContextVar), so two
         # concurrent orders in one worker cannot mix their counts.
         with inline_options.collect() as inline_counts:
-            questions = await self._generator.generate_questions(
-                count=ctx.target_count,
-                open_count=open_count,
-                # #166 D21b — best-of-N (overgen + critique + pairwise duels) is
-                # flag-gated and OFF by default: on D21b data critique predicted
-                # neither fun nor factuality, duels were ruled out in D21 (#164).
-                # BEST_OF_N=1 restores the full selection pipeline.
-                enable_best_of_n=feature_flags.best_of_n(),
-                # 2026-07-27 live-run F-e: None = mixed batch with per-question
-                # assessment; an explicit order difficulty becomes the prompt's
-                # target level (the model still reports its honest per-question
-                # value, normalized below).
-                difficulty=ctx.difficulty,
-                topics=topics,
-                categories=categories,
-                source_facts=ctx.facts or None,
-                # Issue #42 task 42.9b — the generator passes these into the
-                # `{mcq_patterns_section}` of the prompt so the LLM emits
-                # `possible_answers` + key-letter `correct_answer` for any
-                # MCQ-routed pattern. The downstream 42.9a step (below) then
-                # tags the question type from the LLM's chosen pattern.
-                mcq_patterns=set(PATTERNS_TO_MCQ),
-                # #42 task 42.20 blocker fix (root cause D): the order prompt is
-                # never handed to the generation LLM, so MCQ emphasis travels as
-                # this explicit bool and the generator injects the hard quota
-                # into `{mcq_patterns_section}` itself.
-                mcq_emphasis=ctx.mcq_emphasis,
-                # V18 (2026-07-30) — the gold-bias exemplar sampler keys off
-                # `question_type == "text_multichoice"`
-                # (`app/generation/examples.py:76`) and the example pack is built
-                # ONCE per invocation (`advanced_generator.py:445`), before the MCQ
-                # sub-batch fan-out. Leaving this at the "text" default meant
-                # MCQ-emphasis orders got type-blind exemplars — the MCQ sub-batches
-                # never saw the option-dict payload shape. `ctx.mcq_emphasis` is the
-                # trigger because `mcq_patterns` above is a constant (non-empty on
-                # every order, so it can't discriminate) and emphasis is the same
-                # flag the generator itself gates its MCQ path on
-                # (`advanced_generator.py:482`).
-                question_type="text_multichoice" if ctx.mcq_emphasis else "text",
-                **coverage_kwargs,
-            )
+            if calls is None or calls == [(None, ctx.target_count)]:
+                questions = await self._generate(
+                    ctx, ctx.target_count, topics, categories, coverage_kwargs,
+                    house_style,
+                )
+            else:
+                questions = await self._generate_subthemes(
+                    ctx, calls, topics, categories, coverage_kwargs, house_style
+                )
 
+        result = await self._postprocess(
+            ctx, questions, allocation, inline_counts, house_style
+        )
+        if child:
+            # #236: before the paid fact-check, so a dropped question costs
+            # no verification. Judge outage raises and fails the order.
+            ctx.questions, dropped = await kids_check.filter_questions(
+                ctx.questions, ctx.audience
+            )
+            result.info["questions"] = len(ctx.questions)
+            result.info["dropped_kids_length"] = dropped["length"]
+            result.info["dropped_kids_theme"] = dropped["theme"]
+        return result
+
+    async def _generate_subthemes(
+        self,
+        ctx: OrderContext,
+        calls: list[subthemes.Call],
+        topics: list[str] | None,
+        categories: list[str] | None,
+        coverage_kwargs: dict[str, Any],
+        house_style: bool,
+    ) -> list[Question]:
+        """#203 203.9: one generation call per sub-theme (topics = just that
+        sub-theme), a few concurrently. Concurrent calls cannot see each
+        other's questions; the in-pack cosine in DedupStage catches overlap."""
+        gate = asyncio.Semaphore(subthemes.SUBTHEME_CONCURRENCY)
+        plan = ctx.subtheme_plan or []
+
+        async def one(name: str | None, count: int) -> list[Question]:
+            async with gate:
+                batch = await self._generate(
+                    ctx,
+                    count,
+                    [name] if name else topics,
+                    categories,
+                    coverage_kwargs,
+                    house_style,
+                )
+            if name:
+                subthemes.stamp(batch, name, plan)
+            return batch
+
+        batches = await asyncio.gather(*(one(name, n) for name, n in calls))
+        logger.info(
+            "GenerationStage sub-theme round order_id=%s calls=%s",
+            ctx.order_id,
+            calls,
+        )
+        return [q for batch in batches for q in batch]
+
+    async def _generate(
+        self,
+        ctx: OrderContext,
+        count: int,
+        topics: list[str] | None,
+        categories: list[str] | None,
+        coverage_kwargs: dict[str, Any],
+        house_style: bool,
+    ) -> list[Question]:
+        # Issue #46 task 46.B4c — route the open-shape slice (~4% per audit) of
+        # the order through `question_generation_open.md`; the generator emits
+        # `headline_answer` + tags pure lateral puzzles `pipeline=logical_puzzle`
+        # (46.B4b). Issue #72 P1.5 — bare `round` dropped the slice to zero on a
+        # standard order (round(10 * 0.04) == 0), leaving the branch dead at the
+        # most common size. Floor at 1 once the order is at least a standard pack
+        # (`OPEN_SHAPE_MIN_ORDER`) while keeping `round`'s proportional ~4% slice
+        # at scale; smaller orders still round to zero and stay factual.
+        open_count = round(count * self._open_fraction)
+        if open_count == 0 and count >= OPEN_SHAPE_MIN_ORDER:
+            open_count = 1
+        # #236: the open slice uses the adult lateral-puzzle prompt; a
+        # child-band pack writes every question with the kids prompt.
+        if is_child(ctx.audience):
+            open_count = 0
+
+        return await self._generator.generate_questions(
+            count=count,
+            open_count=open_count,
+            # #166 D21b — best-of-N (overgen + critique + pairwise duels) is
+            # flag-gated and OFF by default: on D21b data critique predicted
+            # neither fun nor factuality, duels were ruled out in D21 (#164).
+            # BEST_OF_N=1 restores the full selection pipeline.
+            enable_best_of_n=feature_flags.best_of_n(),
+            # 2026-07-27 live-run F-e: None = mixed batch with per-question
+            # assessment; an explicit order difficulty becomes the prompt's
+            # target level (the model still reports its honest per-question
+            # value, normalized below).
+            difficulty=ctx.difficulty,
+            topics=topics,
+            categories=categories,
+            source_facts=ctx.facts or None,
+            # Issue #42 task 42.9b — the generator passes these into the
+            # `{mcq_patterns_section}` of the prompt so the LLM emits
+            # `possible_answers` + key-letter `correct_answer` for any
+            # MCQ-routed pattern. The downstream 42.9a step (below) then
+            # tags the question type from the LLM's chosen pattern.
+            mcq_patterns=set(PATTERNS_TO_MCQ),
+            # #42 task 42.20 blocker fix (root cause D): the order prompt is
+            # never handed to the generation LLM, so MCQ emphasis travels as
+            # this explicit bool and the generator injects the hard quota
+            # into `{mcq_patterns_section}` itself.
+            mcq_emphasis=ctx.mcq_emphasis,
+            # V18 (2026-07-30) — the gold-bias exemplar sampler keys off
+            # `question_type == "text_multichoice"`
+            # (`app/generation/examples.py:76`) and the example pack is built
+            # ONCE per invocation (`advanced_generator.py:445`), before the MCQ
+            # sub-batch fan-out. Leaving this at the "text" default meant
+            # MCQ-emphasis orders got type-blind exemplars — the MCQ sub-batches
+            # never saw the option-dict payload shape. `ctx.mcq_emphasis` is the
+            # trigger because `mcq_patterns` above is a constant (non-empty on
+            # every order, so it can't discriminate) and emphasis is the same
+            # flag the generator itself gates its MCQ path on
+            # (`advanced_generator.py:482`).
+            question_type="text_multichoice" if ctx.mcq_emphasis else "text",
+            # #192 — the player's request and the order language reach the
+            # generation LLM (root cause D of #42: until now `ctx.prompt`
+            # never did). The CLI's `--mcq-bias` footer is cut off: it is
+            # pipeline steering, carried by `mcq_emphasis` above.
+            # On a top-up round `ctx.questions` still holds the questions
+            # already accepted into the pack (TopUpStage merges after this
+            # stage), so the next round is told not to repeat their facts.
+            order_brief=order_brief_section(
+                (ctx.prompt or "").split(MCQ_EMPHASIS_MARKER)[0],
+                ctx.language,
+                [q.question for q in ctx.questions],
+                house_style=house_style,
+            ),
+            # #236: only a child-band call carries it, so an adult call stays
+            # identical to before (same convention as `coverage_kwargs`).
+            **({"audience": ctx.audience} if is_child(ctx.audience) else {}),
+            **coverage_kwargs,
+        )
+
+    async def _postprocess(
+        self,
+        ctx: OrderContext,
+        questions: list[Question],
+        allocation: CoverageAllocation | None,
+        inline_counts: inline_options.Counts,
+        house_style: bool,
+    ) -> StageResult:
         prompt_seed = _compute_prompt_seed(
             ctx.prompt, ctx.language, ctx.category, ctx.theme
         )
@@ -302,7 +451,16 @@ class GenerationStage:
             expiry_by_question = {
                 id(q): c for q, c in zip(questions, classifications)
             }
+        # Issue #195 — one batched topicality call per run, same fail-safe
+        # contract as the expiry classifier (never raises, `None` = unboosted).
+        topicality_by_question: dict[int, Topicality | None] = {}
+        if self._topicality_classifier is not None:
+            topicalities = await self._topicality_classifier.classify(questions)
+            topicality_by_question = {
+                id(q): t for q, t in zip(questions, topicalities)
+            }
         now = datetime.now(timezone.utc)
+        uncategorized: set[int] = set()
 
         for q in questions:
             # AdvancedQuestionGenerator inherits the Phase 1 `q_<hex>` id
@@ -325,10 +483,16 @@ class GenerationStage:
             # difficulty/category; normalize fail-safe so an off-vocabulary
             # value can never reach Postgres (difficulty → easy|medium|hard,
             # category → taxonomy id, with an explicit order category winning).
+            # An unclassifiable category is dropped after this loop
+            # (2026-11-21: no silent `general` bucket).
             q.difficulty = normalize_difficulty(
                 q.difficulty, default=ctx.difficulty or "medium"
             )
-            q.category = normalize_category(q.category, order_category=ctx.category)
+            category = normalize_category(q.category, order_category=ctx.category)
+            if category is None:
+                uncategorized.add(id(q))
+            else:
+                q.category = category
 
             provenance = q.generation_metadata or GenerationProvenance()
             # #160: never clobber the open branch's `logical_puzzle` marker —
@@ -336,7 +500,25 @@ class GenerationStage:
             # loop used to restore it afterwards; that loop is gone).
             if ctx.facts and provenance.pipeline != "logical_puzzle":
                 provenance = provenance.model_copy(update={"pipeline": "fact_first"})
+            # #203 203.9 — every path (worker, CLI, #202) proves it ran with
+            # the house style; flag off adds nothing.
+            if house_style:
+                provenance = provenance.model_copy(
+                    update={
+                        "extra": {
+                            **provenance.extra,
+                            "house_style": house_style_version(ctx.language),
+                        }
+                    }
+                )
             q.generation_metadata = provenance
+
+            # Issue #195 — fresh-question boost window + reviewable verdict
+            # (tier/event_date/rationale in provenance). After the provenance
+            # rewrite above so the verdict is not dropped.
+            topicality = topicality_by_question.get(id(q))
+            if topicality is not None:
+                apply_topicality(q, topicality, now)
 
             # #153 round-2: the old "pack_fallback" stamping (a sibling fact's
             # URL copied onto any question the generator couldn't attribute)
@@ -357,6 +539,26 @@ class GenerationStage:
                 if ttl is not None:
                     q.expires_at = now + ttl
                     q.freshness_tag = classification.content_class
+
+        # 2026-11-21 category review: a question the model filed under no
+        # taxonomy id used to be stored as `general`, which no picker offers
+        # (791 approved questions were reachable only via "all categories").
+        # Drop it loudly instead (counted in `dropped_uncategorized`); with
+        # the seven ids spelled out in the prompt this should stay near zero.
+        dropped_uncategorized = 0
+        classified: list[Question] = []
+        for q in questions:
+            if id(q) in uncategorized:
+                dropped_uncategorized += 1
+                logger.warning(
+                    "GenerationStage dropped question id=%s reason=uncategorized "
+                    "category=%r",
+                    q.id,
+                    q.category,
+                )
+                continue
+            classified.append(q)
+        questions = classified
 
         # Issue #42 task 42.7 + #46 task 46.A2 — post-generation brevity
         # validator, now **normalize-then-drop** instead of drop-only. A
@@ -647,6 +849,7 @@ class GenerationStage:
         return StageResult(
             info={
                 "questions": len(ctx.questions),
+                "dropped_uncategorized": dropped_uncategorized,
                 "dropped_quality": dropped_quality,
                 "normalized_quality": normalized_quality,
                 "dropped_mcq_missing_options": dropped_mcq_missing_options,

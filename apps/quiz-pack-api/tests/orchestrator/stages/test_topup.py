@@ -46,7 +46,7 @@ import pytest
 from app.orchestrator.context import OrderContext, StageResult
 from app.orchestrator.stages.topup import TopUpStage
 from app.sourcing.models import Fact
-from quiz_shared.models.question import Question
+from quiz_shared.models.question import GenerationProvenance, Question
 
 
 def _stub_question(text: str) -> Question:
@@ -831,3 +831,94 @@ async def test_library_is_skipped_when_the_stage_is_almost_out_of_time() -> None
     await stage.run(ctx, _CountingSink())
     assert library.calls == 0
     assert persist.finalized == "complete"
+
+
+# ── #228 228.9 — a rejected question must not come back reworded ──────────────
+
+
+class _RejectedSeenGenStage(_FakeGenStage):
+    def __init__(self) -> None:
+        super().__init__()
+        self.rejected_seen: list[list[str]] = []
+
+    async def run(self, ctx: OrderContext, sink: Any) -> StageResult:
+        self.rejected_seen.append(list(ctx.rejected_questions))
+        return await super().run(ctx, sink)
+
+
+@pytest.mark.asyncio
+async def test_next_round_is_told_what_the_gates_rejected() -> None:
+    """Trial 2026-12-26: later rounds knew only the accepted questions, so a
+    rejected fact was tried again until one wording slipped through."""
+    gen = _RejectedSeenGenStage()
+    ctx = _make_ctx(target_count=6, initial=0)
+
+    await _adaptive_stage(_FakePersistStage(), gen, _FakeHalfStage()).run(
+        ctx, _CountingSink()
+    )
+
+    # Round 1 asks for one and keeps it, round 2 asks for two and loses one.
+    assert gen.rejected_seen[:3] == [[], [], ["round2-1"]]
+    accepted = {q.question for q in ctx.questions}
+    assert not accepted & set(ctx.rejected_questions)
+
+
+@pytest.mark.asyncio
+async def test_unchecked_and_surplus_questions_are_not_called_rejected() -> None:
+    """A fact-check outage or a pack that is already full says nothing about
+    the question; barring its fact would only narrow the topic for no reason."""
+
+    class _OutageOnce:
+        name = "verifying"
+        done = False
+
+        async def run(self, ctx: OrderContext, sink: Any) -> StageResult:
+            if not self.done:
+                self.done = True
+                for q in ctx.questions:
+                    q.generation_metadata = GenerationProvenance(
+                        extra={"held_for_review": True}
+                    )
+                ctx.questions = []
+            return StageResult(info={}, cost_cents=0)
+
+    gen = _FakeGenStage()
+    stage = TopUpStage(
+        gen,
+        _OutageOnce(),
+        _FakeDropStage("scoring", 0),
+        _PassthroughDedupStage(),
+        persist_stage=_FakePersistStage(),
+        batch_schedule=(1, 2, 4),
+    )
+    ctx = _make_ctx(target_count=4, initial=0)
+    await stage.run(ctx, _CountingSink())
+
+    assert sum(gen.calls) > 5  # one lost to the outage, some trimmed as surplus
+    assert ctx.rejected_questions == []
+
+
+@pytest.mark.asyncio
+async def test_a_round_that_lost_everything_is_still_logged() -> None:
+    """The survival share of real orders decides whether PACK_DEEPEN is needed;
+    a log without the empty rounds would hide exactly the topics it is for."""
+
+    class _FirstRoundLost:
+        name = "scoring"
+        done = False
+
+        async def run(self, ctx: OrderContext, sink: Any) -> StageResult:
+            if not self.done:
+                self.done = True
+                ctx.questions = []
+            return StageResult(info={}, cost_cents=0)
+
+    sink = _CountingSink()
+    ctx = _make_ctx(target_count=3, initial=0)
+    result = await _adaptive_stage(
+        _FakePersistStage(), _FakeGenStage(), _FirstRoundLost()
+    ).run(ctx, sink)
+
+    rounds = [info for step, info in sink.steps if step == "round"]
+    assert (rounds[0]["asked"], rounds[0]["survived"], rounds[0]["ready"]) == (1, 0, 0)
+    assert sum(r["asked"] for r in rounds) == result.info["asked_total"]

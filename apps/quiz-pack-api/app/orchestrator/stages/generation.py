@@ -420,6 +420,7 @@ class GenerationStage:
                 ctx.language,
                 [q.question for q in ctx.questions],
                 house_style=house_style,
+                rejected=ctx.rejected_questions,
             ),
             # #236: only a child-band call carries it, so an adult call stays
             # identical to before (same convention as `coverage_kwargs`).

@@ -13,6 +13,7 @@ from quiz_shared.utils.text_normalization import normalize_text
 
 from .evaluation.mcq_matcher import option_labels
 from .review_badge import apply_review_badge
+from .sounds.library import media_credit
 from .stored_translation import stored_translation_record
 
 logger = logging.getLogger(__name__)
@@ -59,7 +60,10 @@ def question_to_dict(question: Question) -> Dict[str, Any]:
     always present, media/extra keys omitted when unset), so iOS decoding is
     unchanged while OpenAPI now sees a typed contract.
     """
-    return _with_option_labels(PublicQuestion.from_question(question).model_dump())
+    public = PublicQuestion.from_question(question)
+    if question.type == "audio":
+        public.media_credit = media_credit(question.media_url)
+    return _with_option_labels(public.model_dump())
 
 
 def _with_option_labels(question_dict: Dict[str, Any]) -> Dict[str, Any]:

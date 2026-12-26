@@ -17,6 +17,7 @@ from ..deps import (
     session_to_response,
 )
 from quiz_shared.models.participant import Participant
+from ... import app_switches
 from ..session_auth import require_session_ownership
 from ...auth.identity import AuthSubject, resolve_session_subject
 from ...auth.tokens import TokenService
@@ -165,6 +166,9 @@ async def create_session(
         )
         session.language = language
         session.include_images = include_images
+        session.include_sounds = body.include_sounds and await app_switches.is_on(
+            get_settings(), auth_sessionmaker, "sound_questions_enabled"
+        )
         session.skip_local_questions = body.skip_local_questions
         # TestFlight builds may see pending_review questions (founder rule,
         # 2026-08-28); the value is whitelisted so a garbage header can never

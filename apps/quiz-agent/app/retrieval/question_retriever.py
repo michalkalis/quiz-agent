@@ -26,12 +26,16 @@ from quiz_shared.database.pgvector_client import (
 from quiz_shared.utils.embeddings import generate_embedding_async, calculate_similarity
 
 from ..config import get_settings
+from ..sounds.library import clip_name
 
 T = TypeVar("T")
 
 # Founder 2026-12-25: about half of a mixed game is easy, hard stays a small share
 # (was 40/45/15 since 2026-12-15): players leave over boring, hard facts.
 MIXED_DIFFICULTY_WEIGHTS = {"easy": 0.50, "medium": 0.35, "hard": 0.15}
+
+# #267: at most one sound question in every ten.
+SOUND_BLOCK = 10
 
 
 def _record_difficulty_fallback(
@@ -403,6 +407,9 @@ class QuestionRetriever:
             )
         )
 
+        if sound := await self._sound_question(session, all_excluded_ids):
+            return sound
+
         logger.debug(
             "Excluding %d questions total (session: %d, client: %d)",
             len(all_excluded_ids),
@@ -455,6 +462,42 @@ class QuestionRetriever:
         selected = await self._select_with_semantic_diversity(candidates, session)
 
         return selected
+
+    async def _sound_question(
+        self, session: QuizSession, excluded_ids: List[str]
+    ) -> Optional[Question]:
+        """A sound question for this place in the mixed quiz, or None (#267).
+
+        Drawn on its own, because a few clips among thousands of questions
+        would never come up, and every other path keeps its type filter and so
+        never serves one. Founder 2026-12-26: only in the mixed quiz and at
+        most one in ten. Each block of ten gets one at a random place, never
+        its first (no opening with a sound, no two in a row), so a five
+        question quiz has one in 4 of 9 games.
+        """
+        if not session.include_sounds or (
+            session.pack_id or session.age_band or session.preferred_categories
+        ):
+            return None
+        place = len(session.asked_question_ids) % SOUND_BLOCK
+        if place == 0 or self._rng.random() >= 1 / (SOUND_BLOCK - place):
+            return None
+        if any(
+            q.type == "audio" for q in await self._get_recent_questions(session, place)
+        ):
+            return None
+        filters = self._build_metadata_filters(
+            session.current_difficulty, session, exclude_pulled=True
+        )
+        filters["type"] = "audio"
+        if session.current_difficulty == "random":
+            del filters["difficulty"]
+        rows = await self._store.sample(
+            filters=filters, n_results=5, excluded_ids=excluded_ids
+        )
+        return next(
+            (q for q in rows if clip_name(q.media_url) and not q.is_expired()), None
+        )
 
     def _build_semantic_query(self, session: QuizSession) -> str:
         """Build rich semantic query from session context.

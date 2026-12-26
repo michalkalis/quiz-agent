@@ -495,6 +495,7 @@ class PublicQuestionWire(TypedDict):
     translation_language: NotRequired[str]
     review_note: NotRequired[str]
     option_labels: NotRequired[Dict[str, str]]
+    media_credit: NotRequired[Dict[str, str]]
     fact_checked: NotRequired[bool]
 
 
@@ -572,6 +573,9 @@ class PublicQuestion(BaseModel):
     # served options by the app (``app.evaluation.mcq_matcher.option_labels``);
     # MCQ only, absent otherwise. Additive: clients that predate it ignore it.
     option_labels: Optional[Dict[str, str]] = None
+    # #267: author, licence and source of a sound question's clip, for the credit
+    # shown with the result. Absent for our own sounds and every other type.
+    media_credit: Optional[Dict[str, str]] = None
     # #256.2: true ONLY when a stored record shows the question passed the web
     # fact-check (`has_fact_check_record`). Unlike `review_badge` it reaches App
     # Store clients too. Additive and absent (never null/false) otherwise.
@@ -635,6 +639,8 @@ class PublicQuestion(BaseModel):
             wire["review_note"] = self.review_note
         if self.option_labels:
             wire["option_labels"] = self.option_labels
+        if self.media_credit:
+            wire["media_credit"] = self.media_credit
         if self.fact_checked:
             wire["fact_checked"] = True
         return wire

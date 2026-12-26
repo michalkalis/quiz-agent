@@ -151,6 +151,13 @@ class QuizSession(BaseModel):
             "images are unsuitable while driving; user opts in per session."
         ),
     )
+    include_sounds: bool = Field(
+        False,
+        description=(
+            "Whether sound questions may be served (#267). Default off: a build "
+            "that cannot play a clip would show a question nobody can answer."
+        ),
+    )
     skip_local_questions: bool = Field(
         False,
         description=(

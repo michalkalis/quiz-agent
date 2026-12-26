@@ -31,6 +31,7 @@ from .routes import (
     rooms,
     sessions,
     shared_quiz,
+    sounds,
     tts,
     voice,
     voice_experiment,
@@ -47,6 +48,7 @@ router.include_router(quiz.router)
 router.include_router(voice.router)
 router.include_router(dictation.router)
 router.include_router(tts.router)
+router.include_router(sounds.router)
 router.include_router(misc.router)
 router.include_router(entitlements.router)
 router.include_router(feedback.router)

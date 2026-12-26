@@ -1,7 +1,7 @@
 # #228 — Vlastný balík: vždy plný + menší balík s 10 otázkami
 
 **Triage:** enhancement · ready-for-agent
-**Status:** 228.1 nasadené 2026-11-05 (PR #742); 228.2 a doplnenie z knižnice (228.4) sú v kóde od 2026-12-26, vypnuté do skúšky 228.7; zvyšok čaká
+**Status:** 228.1 nasadené 2026-11-05 (PR #742); 228.2 a doplnenie z knižnice (228.4) sú v kóde od 2026-12-26, vypnuté; skúška 228.7 ich potrebu nepotvrdila; zvyšok čaká
 **Založené:** 2026-11-04 (founder)
 **Súvisí:** #227 — Trubbo Max (závisí od tohto), #182 — custom pack hrateľný od prvej otázky (rampa dávok), #143 — Custom-pack COGS reduction, #225 — rovnaké zadanie = hotové otázky, #229 — kontrola vyhľadávania a duplicít
 
@@ -85,7 +85,24 @@ Na objednávke: počet kôl, úspešnosť za kolo, počet z prehĺbenia / z kni�
   - [ ] doplnenie dodatočne a hranica vrátenia peňazí ~10 otázok (5): mení, kedy sa vracajú peniaze, preto až po skúške 228.7
 - [ ] 228.5 otázky navyše do korpusu (6)
 - [ ] 228.6 `pack_10`: meranie nákladu, ASC produkt, appka (7). Appka hotová (variant B: prepínač 10 | 30 v karte zhrnutia, cena zo StoreKitu, `question_count` v `purchase_result`); prepínač sa ukáže až keď StoreKit vráti `pack_10`, dovtedy ostáva len 30.
-- [ ] 228.7 overenie: 5 tém (2 úzke, 2 bežné, 1 osobná) sk/cs/en → vždy 30, kvalita bez zmeny. Spustiť s `PACK_DEEPEN=1` a `PACK_LIBRARY_FILL=1`, pozrieť nové uhly a každú otázku z knižnice (`library_question_id`), potom rozhodnúť o zapnutí. Platená skúška: strop nákladov ešte nie je schválený.
+- [~] 228.7 overenie na 5 témach: prebehlo 2026-12-26 len na predplatnom (founder: „Áno len z predplatného“, platená skúška sa nerobí). Výsledok a čo ostáva nižšie.
+- [ ] 228.8 zistiť skutočnú úspešnosť kôl z objednávok (`asked`/`survived` v krokoch `round`, `generation_jobs.step_log`; len čítanie). Ak je väčšinou nad 40 %, nové uhly netreba zapínať.
+- [ ] 228.9 vyradené otázky sa vracajú: ďalšie kolo pozná len prijaté otázky, nie vyradené, takže aspoň 5 vyradených prešlo po preformulovaní. Dať generátoru aj zoznam vyradených s dôvodom.
+
+### Výsledok skúšky 2026-12-26 (predplatné, bez platených služieb)
+
+| Balík | Výsledok | Prešlo / vygenerované |
+|---|---|---|
+| Slovenské hrady a legendy (sk) | 30/30 | 31/35 |
+| Večerníčky (cs) | 26, prerušené výpadkom prihlásenia | 26/34 |
+| Harry Potter (sk) | 30/30 | 31/32 |
+| Formula 1 (en) | 30/30 | 30/34 |
+| Kvíz pre otca (sk) | 30/30 | 31/35 |
+
+- Nové uhly sa nespustili ani raz (z každého kola prešlo aspoň 60 %), takže ich prínos **nie je overený**. Samostatne: z 35 návrhov kontrola zadania pustila 31, všetky v zadaní.
+- Úspešnosť je asi vyššia než naostro: časť kontrol robil Claude namiesto produkčných modelov. Neoverené: duplicity podľa významu, jazyková oprava, doplnenie z knižnice (potrebuje OpenAI embeddingy).
+- Kvalita (146 otázok prečítaných modelom, nie founderom): bez istej vecnej chyby; 2 mimo témy, 1 zopakovaný fakt, 1 anglický názov filmu v slovenskom balíku.
+- **Rozhodnutie:** oba vypínače ostávajú vypnuté, kým nie je hotové 228.8.
 
 ## TODO detail (migrované z TODO.md 2026-12-25)
 

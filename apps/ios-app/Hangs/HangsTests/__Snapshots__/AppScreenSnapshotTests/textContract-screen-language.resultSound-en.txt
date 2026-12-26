@@ -1,0 +1,30 @@
+# texts
+0/10
+Correct
+Jaguar
+why
+The jaguar's call is a row of short, rough grunts, and people compare it to a saw going through wood.
+Play sound
+Show question
+Verified · source
+Sound: About Zoos · CC BY 4.0 · edited
+Next
+Settings
+# identifiers
+question.progress
+question.counter
+result.verdict
+result.answer
+result.explanation
+result.explanationRead
+result.playSound
+result.metaRow
+result.showQuestion
+result.source
+result.soundCredit
+result.continue
+question.closeButton
+question.mute
+question.pause
+question.moreMenu
+question.settingsButton

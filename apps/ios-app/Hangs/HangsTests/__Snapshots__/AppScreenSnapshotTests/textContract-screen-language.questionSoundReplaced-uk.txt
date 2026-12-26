@@ -1,0 +1,27 @@
+# texts
+1/10
+Звук не завантажився, ось інше питання.
+GEOGRAPHY
+Повтори
+What is the capital of France?
+Відповідай
+Пропусти
+askingQuestion
+Налаштування
+# identifiers
+question.progress
+question.counter
+question.soundReplacedNote
+question.category
+question.repeat
+question.replay
+question.text
+question.record
+question.skip
+question.textInputToggle
+question.state
+question.closeButton
+question.mute
+question.pause
+question.moreMenu
+question.settingsButton

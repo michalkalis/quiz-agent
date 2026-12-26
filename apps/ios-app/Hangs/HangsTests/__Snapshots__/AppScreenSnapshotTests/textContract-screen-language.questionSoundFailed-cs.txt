@@ -1,0 +1,29 @@
+# texts
+1/10
+SCIENCE & NATURE
+Zopakuj
+Přehraj zvuk
+Zvuk teď nejde přehrát.
+Someone seems to be sawing wood in the rainforest. Which animal is it?
+Odpověz
+Další
+askingQuestion
+Nastavení
+# identifiers
+question.progress
+question.counter
+question.category
+question.repeat
+question.playSound
+question.soundFailed
+question.replay
+question.text
+question.record
+question.skip
+question.textInputToggle
+question.state
+question.closeButton
+question.mute
+question.pause
+question.moreMenu
+question.settingsButton

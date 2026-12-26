@@ -64,7 +64,10 @@ async def _tables(session) -> AsyncIterator[None]:  # noqa: F811
         """asked_questions (subject_id text, question_id text,
         asked_at timestamptz NOT NULL DEFAULT now(),
         PRIMARY KEY (subject_id, question_id))""",
-        "question_pulls (id serial PRIMARY KEY, question_id text, status text)",
+        """question_pulls (id uuid PRIMARY KEY, question_id text NOT NULL,
+        pulled_at timestamptz NOT NULL, reason_counts jsonb NOT NULL,
+        reporter_count integer NOT NULL, status text NOT NULL,
+        decided_at timestamptz)""",
         """anonymous_identities (anon_id text PRIMARY KEY, upgraded_to_user_id text,
         created_at timestamptz NOT NULL DEFAULT now(),
         last_seen_at timestamptz NOT NULL DEFAULT now())""",
@@ -200,7 +203,11 @@ async def test_pulled_played_and_already_given_questions_stay_out(session, sessi
         )
     )
     await session.execute(
-        text("INSERT INTO question_pulls (question_id, status) VALUES (:q, 'pulled')"),
+        text(
+            "INSERT INTO question_pulls (id, question_id, pulled_at, reason_counts,"
+            " reporter_count, status)"
+            " VALUES (gen_random_uuid(), :q, now(), '{}'::jsonb, 3, 'pulled')"
+        ),
         {"q": str(pulled.id)},
     )
     await session.execute(

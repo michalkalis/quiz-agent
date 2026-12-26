@@ -9,6 +9,8 @@ false-positive cases are the load-bearing half of this file.
 
 from __future__ import annotations
 
+import pytest
+
 from app.scoring import craft_guards
 from app.scoring.craft_guards import (
     long_answer_reason,
@@ -421,3 +423,28 @@ def test_initials_and_abbreviations_are_not_sentence_ends():
         == 2
     )
     assert craft_guards.explanation_sentence_count("") == 0
+
+
+@pytest.mark.parametrize(
+    ("question", "answer"),
+    [
+        ("Where did Kimi Räikkönen go after his car broke down?", "To his yacht"),
+        ("Podľa akej stavby dostalo meno auto Wartburg?", "Podľa hradu"),
+        ("Podle čeho dostal svůj název Trabant?", "Podle družice"),
+    ],
+)
+def test_shared_grammar_word_is_not_a_leak(question: str, answer: str) -> None:
+    """Trial 2026-12-26: good questions were dropped only because the stem and
+    the answer share a pronoun or a preposition, which tells the player nothing."""
+    assert stem_leak_reason(question, answer) is None
+
+
+def test_grammar_words_change_nothing_else() -> None:
+    """Ignoring "pod" must neither hide a real leak nor turn "pod zemou" into
+    one: the player still has to know under, not above."""
+    reason = stem_leak_reason(
+        "Kde v Bratislave pod hradom stojí socha?", "Pod Bratislavským hradom"
+    )
+    assert reason == "stem_leak(bratislavským,hradom)"
+    stem = "Arašidy kvitnú nad zemou, no struky dozrievajú inde. Kde?"
+    assert stem_leak_reason(stem, "Pod zemou") is None

@@ -43,6 +43,23 @@ _STOPWORDS = frozenset(
     """.split()
 )
 
+# #228 (trial 2026-12-26): grammar words of 3+ letters. "his" in the stem and
+# in "to his yacht", or "podľa" in both, dropped good questions. They never
+# count as leaked, but still count toward the answer's length: dropping them
+# altogether made "pod zemou" flag under a stem that says "nad zemou".
+# Left out on purpose: words with a meaning in another of our languages
+# (sk/cs "ten").
+_GRAMMAR_WORDS = frozenset(
+    """his her hers him she they them their our into onto over under after
+    before near behind between through
+    pod nad pri pre pred cez bez medzi podľa okolo vedľa jeho jej ich svoj
+    svoju svoje svojho svojej svojom svojich kde kto ako aký aká aké ktorý
+    ktorá ktoré ktorej ktorého
+    při pro před přes mezi podle kolem vedle její jejich svůj svou své svého
+    svém svých kdo jak jaký jaká jaké který která které kterého
+    """.split()
+)
+
 # Answer tokens shorter than this can only leak via an exact match; longer
 # ones also match on a shared 4-char prefix (catches British↔Britain,
 # dragonfly↔dragonflies) without firing on short accidental overlaps.
@@ -252,7 +269,7 @@ def stem_leak_reason(
     stem_tokens = _content_tokens(question)
 
     leaked: set[str] = set()
-    for a in answer_tokens:
+    for a in answer_tokens - _GRAMMAR_WORDS:
         if a in stem_tokens:
             leaked.add(a)
             continue

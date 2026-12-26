@@ -87,6 +87,12 @@ DEEPEN_MIN_ASKED = 4
 LIBRARY_FILL_TIMEOUT_S = 60.0
 
 
+def _never_checked(q) -> bool:
+    """Withheld because the fact-check was unavailable, not judged bad."""
+    meta = q.generation_metadata
+    return meta is not None and bool(meta.extra.get("held_for_review"))
+
+
 async def _run_substage(stage, ctx: OrderContext, sink: ProgressSink) -> StageResult:
     """Run one inner sub-stage with `llm_usage.current_stage` pointed at its
     own name (#153 Phase 0.5) — without this, every LLM call inside a top-up
@@ -203,7 +209,7 @@ class TopUpStage:
         survived: int | None = None,
         language_fix: dict | None = None,
     ) -> None:
-        """One `round` step per persisted batch so the order's step log / SSE
+        """One `round` step per round so the order's step log / SSE
         (and the client's progress bar via `job.progress`) track how many
         questions are playable, not just which stage is running."""
         target = max(ctx.target_count, 1)
@@ -371,6 +377,7 @@ class TopUpStage:
             # (now dedup-filtered) tail needs to pay for verify/score.
             old_kept = ctx.questions[:n_old]
             ctx.questions = ctx.questions[n_old:]
+            judged = ctx.questions
             if self._answerability_stage is not None:
                 cost_cents += (
                     await _run_substage(self._answerability_stage, ctx, sink)
@@ -381,6 +388,15 @@ class TopUpStage:
             cost_cents += (
                 await _run_substage(self._scoring_stage, ctx, sink)
             ).cost_cents
+            if incremental:
+                # Not the dedup drops before (their twin is already listed) nor
+                # the composition caps after (a sound question, one too many).
+                passed_ids = {q.id for q in ctx.questions}
+                ctx.rejected_questions += [
+                    q.question
+                    for q in judged
+                    if q.id not in passed_ids and not _never_checked(q)
+                ]
             ctx.questions = old_kept + ctx.questions
             if self._composition_stage is not None:
                 cost_cents += (
@@ -426,6 +442,11 @@ class TopUpStage:
                     # #256.3: nothing to save, but the round's fact-check
                     # drops still belong to the order.
                     await self._persist_stage.record_factcheck(ctx)
+                    # The yield log must hold the worst rounds too; without
+                    # them real orders look better than they are (#228 228.8).
+                    await self._emit_round(
+                        sink, ctx, rounds, asked=shortfall, survived=0
+                    )
             logger.info(
                 "TopUpStage round=%d shortfall=%d now=%d/%d",
                 rounds,

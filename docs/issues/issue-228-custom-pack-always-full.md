@@ -86,8 +86,8 @@ Na objednávke: počet kôl, úspešnosť za kolo, počet z prehĺbenia / z kni�
 - [ ] 228.5 otázky navyše do korpusu (6)
 - [ ] 228.6 `pack_10`: meranie nákladu, ASC produkt, appka (7). Appka hotová (variant B: prepínač 10 | 30 v karte zhrnutia, cena zo StoreKitu, `question_count` v `purchase_result`); prepínač sa ukáže až keď StoreKit vráti `pack_10`, dovtedy ostáva len 30.
 - [~] 228.7 overenie na 5 témach: prebehlo 2026-12-26 len na predplatnom (founder: „Áno len z predplatného“, platená skúška sa nerobí). Výsledok a čo ostáva nižšie.
-- [ ] 228.8 zistiť skutočnú úspešnosť kôl z objednávok (`asked`/`survived` v krokoch `round`, `generation_jobs.step_log`; len čítanie). Ak je väčšinou nad 40 %, nové uhly netreba zapínať.
-- [ ] 228.9 vyradené otázky sa vracajú: ďalšie kolo pozná len prijaté otázky, nie vyradené, takže aspoň 5 vyradených prešlo po preformulovaní. Dať generátoru aj zoznam vyradených s dôvodom.
+- [~] 228.8 skutočná úspešnosť kôl (produkcia len na čítanie, 2026-12-26): **vzorka je primalá**. 6 objednávok za celý čas, ani jedna preukázateľne od zákazníka z App Store, žiadna nemá uložené `asked`/`survived`. Z 3 dopočítaných behov prešlo 89/106 (84 %) a ani jedno z 13 kôl so 4 a viac otázkami nekleslo pod 40 %. Jediná neskoršia objednávka zlyhala na 0/30 pre vypnutý model kontroly faktov (opravené v PR 1224), to by nové uhly nevyriešili. Kolo, z ktorého neprešlo nič, sa doteraz nezapisovalo; od 228.9 sa zapisuje. Vyhodnotiť znova pri aspoň 20 skutočných objednávkach (odhad): súčet `asked`/`survived` z krokov `round`; súčty z kroku `topup` sa do `step_log` neukladajú.
+- [x] 228.9 vyradené otázky sa vracali: ďalšie kolo poznalo len prijaté otázky, takže aspoň 5 vyradených prešlo po preformulovaní. Generátor teraz dostáva aj zoznam vyradených v tomto pokuse (nie tie, ktoré kontrola nestihla overiť, ani nadbytočné). Nový pokus po zlyhaní zoznam nemá.
 
 ### Výsledok skúšky 2026-12-26 (predplatné, bez platených služieb)
 

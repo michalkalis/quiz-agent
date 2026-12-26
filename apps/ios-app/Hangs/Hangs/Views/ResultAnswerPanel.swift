@@ -239,12 +239,14 @@ extension ResultAnswerPanel.SaidLine {
 /// the rating panel's inline failure look. It goes with the next read that
 /// plays or with the screen.
 struct ReadAloudFailureNote: View {
+    var text: LocalizedStringKey = "Can't read it aloud right now."
+    var color: Color = Theme.Hangs.Colors.error
     let identifier: String
 
     var body: some View {
-        Text("Can't read it aloud right now.")
+        Text(text)
             .font(.hangsCaption)
-            .foregroundStyle(Theme.Hangs.Colors.error)
+            .foregroundStyle(color)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier(identifier)
     }

@@ -130,10 +130,18 @@ struct QuestionView: View {
                                 )
                                 .padding(.top, Metrics.quickNoteTop)
                                 .transition(.opacity.combined(with: .move(edge: .top)))
+                            } else if viewModel.showsSoundReplacedNote {
+                                QuickSkipNote(
+                                    message: .soundReplaced,
+                                    onDismiss: viewModel.dismissSoundReplacedNote
+                                )
+                                .padding(.top, Metrics.quickNoteTop)
+                                .transition(.opacity.combined(with: .move(edge: .top)))
                             }
                         }
                         .zIndex(1)
                         .animation(.easeInOut(duration: 0.25), value: viewModel.quickSkipNote)
+                        .animation(.easeInOut(duration: 0.25), value: viewModel.showsSoundReplacedNote)
 
                     if viewModel.quizState == .awaitingQuestion {
                         awaitingQuestionBody
@@ -504,6 +512,9 @@ struct QuestionView: View {
             }
         } content: {
             VStack(spacing: 0) {
+                if question.hasSound {
+                    playSound(noteColor: identity.style.text)
+                }
                 content()
                 answerTimeLine
             }
@@ -515,6 +526,23 @@ struct QuestionView: View {
             guard cardMotion, !reduceMotion else { return }
             cardArrival += 1
         }
+    }
+
+    /// #267 (founder 2026-12-26): only a small button above the question. Outside
+    /// the scroll region, so a long question that drifts to its end keeps it.
+    private func playSound(noteColor: Color) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            PlaySoundButton(look: .card, phase: viewModel.soundClipPhase, isEnabled: viewModel.canPlayQuestionSound) {
+                Task { await viewModel.playQuestionSound() }
+            }
+            .accessibilityIdentifier("question.playSound")
+            if viewModel.readAloudFailure == .sound {
+                ReadAloudFailureNote(
+                    text: "Can't play the sound right now.", color: noteColor, identifier: "question.soundFailed"
+                )
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// Founder 2026-12-10, "time belongs to the question": the answer time is a

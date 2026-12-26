@@ -108,6 +108,8 @@ extension RoomViewModel {
             categories: kids.map { [$0.topic.key] } ?? offeredCategories,
             userId: deviceId,
             includeImages: MultiplayerSettings.includeImageQuestions,
+            // #267: a guest's phone may not be able to play the clip.
+            includeSounds: false,
             skipLocalQuestions: !solo.includeLocalQuestions,
             packId: content.packId,
             ageBand: kids?.band.rawValue

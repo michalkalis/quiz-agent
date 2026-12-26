@@ -12,11 +12,40 @@
 import SwiftUI
 
 struct QuickSkipNote: View {
-    let correctAnswer: String
+    enum Message: Equatable {
+        case skipped(correctAnswer: String)
+        /// #267: the app left a sound question whose audio never loaded.
+        case soundReplaced
+    }
+
+    let message: Message
     var onDismiss: () -> Void = {}
 
+    init(correctAnswer: String, onDismiss: @escaping () -> Void = {}) {
+        self.init(message: .skipped(correctAnswer: correctAnswer), onDismiss: onDismiss)
+    }
+
+    init(message: Message, onDismiss: @escaping () -> Void = {}) {
+        self.message = message
+        self.onDismiss = onDismiss
+    }
+
+    private var text: Text {
+        switch message {
+        case let .skipped(correctAnswer): Text("Skipped, correct: \(correctAnswer)")
+        case .soundReplaced: Text("The sound didn't load, so here's another question.")
+        }
+    }
+
+    private var identifier: String {
+        switch message {
+        case .skipped: "question.quickSkipNote"
+        case .soundReplaced: "question.soundReplacedNote"
+        }
+    }
+
     var body: some View {
-        Text("Skipped, correct: \(correctAnswer)")
+        text
             .font(.hangsLabel)
             .foregroundStyle(Theme.Hangs.Colors.ink)
             .lineLimit(2)
@@ -40,7 +69,7 @@ struct QuickSkipNote: View {
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
             .accessibilityAction(named: "Dismiss", onDismiss)
-            .accessibilityIdentifier("question.quickSkipNote")
+            .accessibilityIdentifier(identifier)
     }
 }
 

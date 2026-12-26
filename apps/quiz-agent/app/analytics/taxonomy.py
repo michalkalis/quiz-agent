@@ -348,8 +348,13 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     # context = start | submit | recording | general; kind = offline | timeout
     # | server | session_lost | bad_response | other; question = 1-based.
     "error_shown": frozenset({"context", "kind", "question"}),
-    # target = question | explanation | recap.
+    # target = question | explanation | recap | sound.
     "read_aloud_failed": frozenset({"target"}),
+    # #267: the clip of a sound question played on its own; screen = question
+    # | result.
+    "sound_clip_played": frozenset({"screen"}),
+    # #267: a sound question nobody could hear was swapped for the next one.
+    "sound_question_replaced": frozenset(),
     # reason = gone | full | offline | other; via = nearby | qr | link.
     "room_join_failed": frozenset({"reason", "via"}),
     # source as paywall_viewed.

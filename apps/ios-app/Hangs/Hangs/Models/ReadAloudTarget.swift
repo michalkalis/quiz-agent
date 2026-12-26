@@ -13,4 +13,6 @@ enum ReadAloudTarget: Equatable {
     case explanation
     case recapSummary
     case recapEntry(Int)
+    /// #267: the clip of a sound question, on the question or on its result.
+    case sound
 }

@@ -90,7 +90,9 @@ Every app event also carries `build_channel` (app_store / testflight / debug, fr
 | `home_play_settings_opened` | the Home "How you play" card opened its sheet (#253) | none |
 | `home_voice_start` | #257.5: a quiz started by saying "start" on Home (a tap does not send it) | none |
 | `error_shown` | an error screen came up in a round (analytics audit 2026-12-02); with `quiz_abandoned` reason = error_screen it turns an abandon into a cause | `context` (start / submit / recording / general), `kind` (offline / timeout / server / session_lost / bad_response / other), `question` (1-based) |
-| `read_aloud_failed` | a read-aloud went silent: the question audio failed after its retry, or an explanation / recap could not be fetched | `target` (question / explanation / recap) |
+| `read_aloud_failed` | a read-aloud went silent: the question audio failed after its retry, or an explanation / recap / sound clip could not be fetched | `target` (question / explanation / recap / sound) |
+| `sound_clip_played` | the player tapped "Play sound" and the clip of a sound question started (#267, sound questions) | `screen` (question / result) |
+| `sound_question_replaced` | the audio of a sound question never loaded, so the question was skipped, not counted wrong, and the next one came (#267) | |
 | `room_join_failed` | a guest could not join a game together | `reason` (gone = 404 / full = 409 full or over / offline / other), `via` (nearby / qr / link) |
 | `paywall_products_missing` | the paywall was open and the store returned no products (once per paywall shown); separates price-load failures from low conversion | `source` (as `paywall_viewed`) |
 | `share_sheet_closed` | the system share sheet closed on a quiz link or the room ranking picture (analytics audit 2026-12-02); the data and diagnostics exports are not tracked | `content` (quiz_link / ranking), `completed` (sent, not cancelled), `channel` (messages / whatsapp / mail / copy / other, only when completed; the raw activity type and recipient are never sent) |

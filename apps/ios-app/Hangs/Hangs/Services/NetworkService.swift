@@ -14,7 +14,7 @@ import Sentry
 protocol NetworkServiceProtocol: Sendable {
     /// `ageBand` (#236): a family round of that band; `categories` then holds
     /// its one `family-*` topic. Nil = an ordinary quiz (the key is left out).
-    func createSession(maxQuestions: Int, difficulty: String, language: String, categories: [String], userId: String?, includeImages: Bool, skipLocalQuestions: Bool, packId: String?, ageBand: String?) async throws -> QuizSession
+    func createSession(maxQuestions: Int, difficulty: String, language: String, categories: [String], userId: String?, includeImages: Bool, includeSounds: Bool, skipLocalQuestions: Bool, packId: String?, ageBand: String?) async throws -> QuizSession
     /// #236: `GET /family/topics?language=` — per band the topics with a whole
     /// round in that language for this build's channel; empty with the switch off.
     func familyTopics(language: String) async throws -> FamilyTopicsResponse
@@ -419,7 +419,7 @@ actor NetworkService: NetworkServiceProtocol {
 
     // MARK: - Session Management
 
-    func createSession(maxQuestions: Int = 10, difficulty: String = "medium", language: String = "en", categories: [String] = [], userId: String? = nil, includeImages: Bool = false, skipLocalQuestions: Bool = false, packId: String? = nil, ageBand: String? = nil) async throws -> QuizSession {
+    func createSession(maxQuestions: Int = 10, difficulty: String = "medium", language: String = "en", categories: [String] = [], userId: String? = nil, includeImages: Bool = false, includeSounds: Bool = false, skipLocalQuestions: Bool = false, packId: String? = nil, ageBand: String? = nil) async throws -> QuizSession {
         let endpoint = baseURL.appendingPathComponent("/api/v1/sessions")
 
         let base = baseURL
@@ -447,6 +447,8 @@ actor NetworkService: NetworkServiceProtocol {
             "mode": "single",
             "language": language,
             "include_images": includeImages,
+            // #267: sound questions, only when the app reads questions aloud.
+            "include_sounds": includeSounds,
             // #206: only universal questions when the player switched local ones off.
             "skip_local_questions": skipLocalQuestions,
         ]

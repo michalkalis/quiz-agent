@@ -134,8 +134,12 @@ enum AnalyticsEvent: Equatable {
     /// Batch 2 of the analytics audit: an error screen came up in a round.
     /// `question` = the 1-based question on screen.
     case errorShown(context: ErrorShownContext, kind: ErrorShownKind, question: Int)
-    /// A read-aloud (question, explanation, recap) failed: the app went silent.
+    /// A read-aloud (question, explanation, recap, a question's sound) failed: the app went silent.
     case readAloudFailed(target: ReadAloudFailureTarget)
+    /// #267: "Play sound" played the clip of a sound question.
+    case soundClipPlayed(screen: QuestionReportScreen)
+    /// #267: a sound question whose audio could not be loaded made way for another.
+    case soundQuestionReplaced
     /// A guest could not join a game together; `via` as `RoomInvite.via`.
     case roomJoinFailed(reason: RoomJoinFailure, via: String)
     /// The paywall was open but the store returned no products.
@@ -198,6 +202,8 @@ enum AnalyticsEvent: Equatable {
         case .homeVoiceStart: "home_voice_start"
         case .errorShown: "error_shown"
         case .readAloudFailed: "read_aloud_failed"
+        case .soundClipPlayed: "sound_clip_played"
+        case .soundQuestionReplaced: "sound_question_replaced"
         case .roomJoinFailed: "room_join_failed"
         case .paywallProductsMissing: "paywall_products_missing"
         case .shareSheetClosed: "share_sheet_closed"
@@ -276,7 +282,8 @@ enum AnalyticsEvent: Equatable {
             [("has_account", .bool(hasAccount))]
         case let .recapShared(kind):
             [("kind", .string(kind))]
-        case .togetherOpened, .playerNameChanged, .homeSettingsOpened, .voiceLimitNoticeShown, .homePlaySettingsOpened, .homeVoiceStart:
+        case .togetherOpened, .playerNameChanged, .homeSettingsOpened, .voiceLimitNoticeShown, .homePlaySettingsOpened, .homeVoiceStart,
+             .soundQuestionReplaced:
             []
         case let .homeRoundLengthChanged(questions):
             [("questions", .int(questions))]
@@ -298,7 +305,7 @@ enum AnalyticsEvent: Equatable {
             [("enabled", .bool(enabled))]
         case let .questionSkipped(quick):
             [("quick", .bool(quick))]
-        case let .questionReportOpened(screen):
+        case let .questionReportOpened(screen), let .soundClipPlayed(screen):
             [("screen", .string(screen.rawValue))]
         case let .answerAcceptTapped(outcome):
             [("outcome", .string(outcome.rawValue))]
@@ -654,12 +661,13 @@ enum ErrorShownKind: String {
 
 /// Which read-aloud went silent.
 enum ReadAloudFailureTarget: String {
-    case question, explanation, recap
+    case question, explanation, recap, sound
 
     init(_ target: ReadAloudTarget) {
         self = switch target {
         case .explanation: .explanation
         case .recapSummary, .recapEntry: .recap
+        case .sound: .sound
         }
     }
 }

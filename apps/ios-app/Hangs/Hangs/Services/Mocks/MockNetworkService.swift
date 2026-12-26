@@ -159,6 +159,8 @@ import os
         /// Last `includeImages` value passed to `createSession` — asserts the Home
         /// toggle actually reaches the session request (#68).
         var capturedIncludeImages: Bool?
+        /// #267: last `includeSounds` value passed to `createSession`.
+        var capturedIncludeSounds: Bool?
         /// Last `skipLocalQuestions` sent with `createSession` / the availability
         /// probe — asserts the Categories switch reaches both requests (#206).
         var capturedSkipLocalQuestions: Bool?
@@ -226,7 +228,7 @@ import os
         var removeDailyCrewMemberError: Error?
         var removedDailyCrewMemberIds: [String] = []
 
-        func createSession(maxQuestions: Int, difficulty _: String, language _: String, categories: [String], userId _: String?, includeImages: Bool, skipLocalQuestions: Bool, packId: String?, ageBand: String?) async throws -> QuizSession {
+        func createSession(maxQuestions: Int, difficulty _: String, language _: String, categories: [String], userId _: String?, includeImages: Bool, includeSounds: Bool, skipLocalQuestions: Bool, packId: String?, ageBand: String?) async throws -> QuizSession {
             createSessionCallCount += 1
             capturedMaxQuestions = maxQuestions
             capturedPackId = packId
@@ -238,6 +240,7 @@ import os
             // deterministically cancel from `onCreateSession` and observe the throw.
             try Task.checkCancellation()
             capturedIncludeImages = includeImages
+            capturedIncludeSounds = includeSounds
             capturedSkipLocalQuestions = skipLocalQuestions
             capturedCategories = categories
             try await simulateNetwork(.createSession)

@@ -150,6 +150,11 @@ final class AudioDeviceState: ObservableObject {
     let thinkLineFollowsRead: @MainActor () -> Bool
     /// The question read failed twice: the driver heard nothing (analytics).
     let questionReadFailed: @MainActor () -> Void
+    /// #267: the question was read (or replayed) to its end.
+    let questionHeard: @MainActor () -> Void
+    /// #267: the read failed for good; `true` when the question made way for
+    /// another one, so nothing more happens here.
+    let replaceUnheardQuestion: @MainActor () async -> Bool
 
     // MARK: - Initialization
 
@@ -185,7 +190,9 @@ final class AudioDeviceState: ObservableObject {
         endQuestionRead: @escaping @MainActor () -> Void = {},
         isListenerKeptThroughRead: @escaping @MainActor () -> Bool = { false },
         thinkLineFollowsRead: @escaping @MainActor () -> Bool = { false },
-        questionReadFailed: @escaping @MainActor () -> Void = {}
+        questionReadFailed: @escaping @MainActor () -> Void = {},
+        questionHeard: @escaping @MainActor () -> Void = {},
+        replaceUnheardQuestion: @escaping @MainActor () async -> Bool = { false }
     ) {
         self.audioService = audioService
         self.networkService = networkService
@@ -219,6 +226,8 @@ final class AudioDeviceState: ObservableObject {
         self.isListenerKeptThroughRead = isListenerKeptThroughRead
         self.thinkLineFollowsRead = thinkLineFollowsRead
         self.questionReadFailed = questionReadFailed
+        self.questionHeard = questionHeard
+        self.replaceUnheardQuestion = replaceUnheardQuestion
     }
 
     /// T7 unified reset model: clears this child's own scoped device-UI state.

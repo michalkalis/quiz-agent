@@ -222,6 +222,7 @@ extension QuizViewModel {
     func readExplanationAloud(_ explanation: String) {
         // Silent mode reads nothing; the result offers no "hear it" there.
         guard !isSilentMode else { return }
+        soundClipPhase = .idle // #267: this read takes a playing clip over
         holdResultAutoAdvance()
         holdResultAutoAdvance()
         taskBag.add(Task { [weak self] in

@@ -48,11 +48,12 @@ extension AudioDeviceState {
             takeListenerDownForSpeech(recording: ReadoutClip(role: .question, url: urlString, text: nil))
         }
 
-        let heard = await playQuestionTTSWithRetry(from: urlString, generation: generation)
+        let outcome = await playQuestionTTSWithRetry(from: urlString, generation: generation)
         endReadout()
+        if outcome == .played { questionHeard() }
         // #186 step 2: when the read-out ended — the one timing a field dump
         // needs to replay what the driver heard (and what cut it short).
-        attemptLedger.record(.prompt, "questionReadOut.end", heard ? "completed" : "cut")
+        attemptLedger.record(.prompt, "questionReadOut.end", outcome == .played ? "completed" : "cut")
 
         // Restart silence detection (+ command listener) after TTS finishes —
         // unless a replay took the read-out over (#186 step 2, found by the
@@ -69,6 +70,10 @@ extension AudioDeviceState {
         // window, then auto-record (#200: always on). A re-record opens the mic
         // on its own.
         guard isAskingQuestion(), attemptLedger.ownsQuestion(owner, "questionReadOut.tail") else { return }
+
+        // #267: a sound question nobody heard cannot be answered; another one
+        // takes its place instead of a think window.
+        if outcome == .failed, await replaceUnheardQuestion() { return }
 
         if !isRerecording() {
             startThinkingTimeCountdown(false)
@@ -137,35 +142,41 @@ extension AudioDeviceState {
     /// A supersede (barge-in, mute mid-read, a newer read) surfaces as
     /// `CancellationError` and must NOT be retried: the app would talk over
     /// whatever took over.
-    /// `true` when the question was read to its end.
-    private func playQuestionTTSWithRetry(from urlString: String, generation: Int) async -> Bool {
+    private func playQuestionTTSWithRetry(from urlString: String, generation: Int) async -> ReadOutcome {
         do {
             try await playQuestionClip(from: urlString, generation: generation)
-            return true
+            return .played
         } catch is CancellationError {
-            return false
+            return .cut
         } catch {
             Logger.audio.warning("⚠️ Failed to play question audio: \(error, privacy: .public)")
             // Don't fail the quiz if audio doesn't play — but fail loud to Sentry.
             Self.reportAudioFailure(error, kind: "question")
         }
 
-        // Nothing to rescue if the question is gone or the user muted meanwhile.
-        guard isAskingQuestion(), !isMuted() else { return false }
+        // Nothing to rescue if the question is gone, the user muted meanwhile,
+        // or a newer read took over.
+        guard isAskingQuestion(), !isMuted(), generation == questionReadOutGeneration else { return .cut }
 
         try? await Task.sleep(for: .milliseconds(300))
 
         do {
             try await playQuestionClip(from: urlString, generation: generation)
-            return true
+            return .played
         } catch is CancellationError {
-            // superseded — the newer owner speaks
+            return .cut // superseded — the newer owner speaks
         } catch {
             Logger.audio.warning("⚠️ Question audio retry failed: \(error, privacy: .public)")
             Self.reportAudioFailure(error, kind: "question-retry")
             questionReadFailed()
+            return .failed
         }
-        return false
+    }
+
+    /// How a question read ended: to its end, stopped by something newer, or
+    /// never played although it was retried.
+    private enum ReadOutcome {
+        case played, cut, failed
     }
 
     /// One question clip: download, then play — unless a pause took hold of
@@ -174,9 +185,12 @@ extension AudioDeviceState {
     /// #235.2: the same when the player moved on while it downloaded (a tap to
     /// answer, an option, mute): a late clip would read the question into the
     /// open mic or over the result.
+    /// #267: and when a newer read (a replay, the sound on its own) took over
+    /// meanwhile: the late clip would cut it off.
     private func playQuestionClip(from urlString: String, generation: Int) async throws {
         let audioData = try await networkService.downloadAudio(from: urlString)
-        guard heldQuestionReadOut != generation, isAskingQuestion(), !isMuted() else { throw CancellationError() }
+        guard heldQuestionReadOut != generation, isAskingQuestion(), !isMuted(),
+              generation == questionReadOutGeneration else { throw CancellationError() }
         noteReadoutPlayback(audioData)
         _ = try await audioService.playOpusAudio(audioData)
     }
@@ -208,7 +222,33 @@ extension AudioDeviceState {
         // recorded or sent. A mic tap landing in the same instant owns the
         // question — a replay after it would tear the recording's engine down
         // and play under it, and the next prompt would cut it short.
-        guard !isMuted(), !isAnswerInProgress(), let urlString = currentQuestionAudioUrl() else { return }
+        guard !isMuted(), let urlString = currentQuestionAudioUrl() else { return }
+        await playOverQuestion(from: urlString, kind: "question-replay", onEnd: { [weak self] outcome in
+            if outcome == .played { self?.questionHeard() }
+        })
+    }
+
+    /// #267: the sound of a sound question on its own, on the replay's path, so
+    /// it obeys the same rules against the microphone, the command listener and
+    /// the countdown. A tap is explicit, so it plays in a muted quiz too.
+    func playQuestionSound(
+        from urlString: String,
+        onStart: @escaping @MainActor () -> Void,
+        onEnd: @escaping @MainActor (SoundClipOutcome) -> Void
+    ) async {
+        await playOverQuestion(from: urlString, kind: "question-sound", onStart: onStart, onEnd: onEnd)
+    }
+
+    /// Plays one clip while the question is open, without touching its countdown.
+    /// `onEnd` is not called when a newer clip or a teardown took over.
+    private func playOverQuestion(
+        from urlString: String,
+        kind: String,
+        onStart: @escaping @MainActor () -> Void = {},
+        onEnd: @escaping @MainActor (SoundClipOutcome) -> Void
+    ) async {
+        guard !isAnswerInProgress() else { return }
+        let owner = attemptLedger.current
 
         // Re-entrancy: neutralise any previous replay run FIRST so its tail
         // can't interleave with this one, then stop the in-flight TTS so this
@@ -229,14 +269,25 @@ extension AudioDeviceState {
             setPlayingQuestionTTS(true)
             if !keptListener { stopSilenceDetectionListening() }
 
+            let outcome: SoundClipOutcome
             do {
                 let audioData = try await networkService.downloadAudio(from: urlString)
+                // #267: a clip that lands after the player moved on (the mic is
+                // open, the answer is sent, the quiz is paused, the next
+                // question is up) must never start.
+                guard !Task.isCancelled, isAskingQuestion(), heldQuestionReadOut != generation,
+                      attemptLedger.ownsQuestion(owner, "questionReplay")
+                else { throw CancellationError() }
+                onStart()
                 _ = try await audioService.playOpusAudio(audioData)
                 attemptLedger.record(.prompt, "questionReplay.end", "completed") // #186 step 2
+                outcome = .played
             } catch {
                 attemptLedger.record(.prompt, "questionReplay.end", "cut")
-                Logger.audio.warning("⚠️ Failed to replay question audio: \(error, privacy: .public)")
-                Self.reportAudioFailure(error, kind: "question-replay")
+                Logger.audio.warning("⚠️ Failed to play \(kind, privacy: .public): \(error, privacy: .public)")
+                Self.reportAudioFailure(error, kind: kind)
+                let wasCut = error is CancellationError || (error as? URLError)?.code == .cancelled
+                outcome = wasCut ? .cut : .failed
             }
 
             // Cancelled = a newer tap (or teardown) took over: it owns the
@@ -250,6 +301,8 @@ extension AudioDeviceState {
                 }
                 return
             }
+
+            onEnd(outcome)
 
             // Restart silence detection (and barge-in) after TTS finishes — but
             // deliberately NO timer re-arming, unlike playQuestionAudio's tail.
@@ -302,17 +355,24 @@ extension AudioDeviceState {
     /// (`RecordingCoordinator.holdMicForPrompt`), so the engine stays up.
     /// `readout` (#263.8): the clip the read-out diagnostic may record (the
     /// explanation); `nil` for every other line.
-    func playAppSpeech(_ audio: Data, keepsEngine: Bool = false, readout: ReadoutClip? = nil) async {
+    /// `false` when the clip could not be played (being cut short is no failure).
+    @discardableResult
+    func playAppSpeech(_ audio: Data, keepsEngine: Bool = false, readout: ReadoutClip? = nil) async -> Bool {
         setPlayingFeedbackTTS(true)
         if !keepsEngine { takeListenerDownForSpeech(recording: readout) }
         defer { setPlayingFeedbackTTS(false) }
         noteReadoutPlayback(audio)
         do {
             _ = try await audioService.playOpusAudio(audio)
+        } catch is CancellationError {
+            // Cut short by whatever speaks or happens next.
         } catch {
             Logger.audio.warning("⚠️ Failed to play app speech: \(error, privacy: .public)")
+            endReadout()
+            return false
         }
         endReadout()
+        return true
     }
 
     /// Run feedback playback with the command window CLOSED (#119 root cause

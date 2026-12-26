@@ -9,6 +9,7 @@
 ## Robí sa a je na rade
 
 - [~] **#266 — Práca cez Projects**: fázy 1 a 2 hotové (pravidlá uvoľnené, prísna brána len pre App Store, repozitár upratený, princípy produktu, dizajnu a bezpečnosti schválené a v repozitári, overovacie zručnosti a príprava cloudu). Ostáva založiť projekt „Trubbo“, vyskúšať ho na malej a veľkej úlohe a zaviesť údržbové rutiny. [plán](../issues/issue-266-projects-workflow.md)
+- [~] **#267 — Zvukové otázky**: podoba vybraná, server hotový za vypnutým prepínačom. Ostáva appka (Mac), prvých 20 otázok a skúška v bete. [plán](../issues/issue-267-sound-questions.md)
 - [~] **#263 — Pripomienky z bety 2026-12-14**: všetko z decembra je v App Store. Ostáva zlúčiť nahrávanie počas čítania (PR #1261), vyhodnotiť z neho povely počas čítania a povely potichu. [plán](../issues/issue-263-beta-feedback-2026-12-14.md)
 - [~] **#265 — Verzia 1.4 do App Store**: 1.4 aj 1.5 sú vonku, príspevky schválené a zverejnené. Do 28. 12. sledovať pády, recenzie a nákupy; opraviť znenie 91 zadržaných detských otázok; prefotiť obrázky vlastných stránok v obchode. [plán](../issues/issue-265-app-store-1-4-release.md)
 - [~] **#241 — Vianoce 2026**: vianočné otázky majú prednosť do 27. 12. V ten deň zapnúť prednosť novoročným do 6. 1. (krok 241.6). [plán](../issues/issue-241-christmas-2026.md)
@@ -21,7 +22,6 @@
 
 ## Čaká na teba
 
-- [ ] **#267 — Zvukové otázky**: vyber na stránke s návrhom, ako majú vyzerať a kde sa majú objavovať. Potom sa začne programovať. [plán](../issues/issue-267-sound-questions.md)
 - [ ] **Projekt „Trubbo“ a strážne pravidlá** (#266 — Práca cez Projects): založ cloudové prostredie a projekt podľa otvorenej stránky s postupom. V session s Claudom spusti `/auto-mode-setup`, aby strážne pravidlá opisovali dnešný hosting.
 - [ ] **Zmiešaná hra s polovicou ľahkých** (#266 — Práca cez Projects): schváľ nasadenie servera, rozhodni o vlastných balíčkoch bez zvolenej obťažnosti a vyber veľmi známe svety, o ktorých sa majú dopísať otázky.
 - [ ] **Záložný hlas** (nové, zistené 2026-12-18): OpenAI 6. 1. 2027 vypne hlas `tts-1`, ktorý číta otázky, keď ElevenLabs neodpovie. Vyber náhradu: nový hlas OpenAI alebo druhý hlas ElevenLabs. Bez nej bude v tej chvíli ticho.

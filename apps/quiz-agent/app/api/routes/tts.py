@@ -20,6 +20,7 @@ from ...auth.identity import AuthSubject
 from ...session.manager import SessionBusy, SessionConflict, SessionManager
 from ...retrieval.question_retriever import QuestionRetriever
 from ...tts.number_normalization import normalize_numbers_for_tts
+from ...sounds.library import speech_with_clip
 from ...tts.spoken_text import spoken_question_text
 from ...config import get_settings
 from ...tts.service import TTSBilling, TTSBudgetExceeded, TTSService
@@ -192,6 +193,11 @@ async def question_audio_response(
         audio_data = await tts_service.synthesize_question(
             question_text=tts_text, language=session.language
         )
+
+        if session.include_sounds:
+            asked = await question_retriever.get(session.current_question_id)
+            if asked and asked.type == "audio":
+                audio_data = await speech_with_clip(audio_data, asked.media_url)
 
         return Response(
             content=audio_data,

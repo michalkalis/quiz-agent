@@ -1,6 +1,6 @@
 # #267 — Zvukové otázky (vlastné a voľné zvuky)
 
-**Triage:** enhancement · needs-info (návrh podoby v appke čaká na výber foundera; dovtedy sa nič neprogramuje)
+**Triage:** enhancement · in-progress (founder vybral podobu 2026-12-26, server hotový, nasleduje appka na Macu)
 
 ## Smer
 
@@ -20,37 +20,43 @@ Práva: [právny prieskum obrázkov a zvukov](../research/image-audio-questions-
 - Vyhráva zvuk, z ktorého sa odpoveď dá vypočuť, spočítať alebo vydedukovať (veža s hodinami, morzeovka, koleda odzadu, jaguár ako píla).
 - Prehráva vedomosť o skladbe, ktorú zvuk len sprevádza (Pre Elišku na Taiwane, kankán, Good Morning to All: „ťažké vedieť odpoveď“).
 - Test pri písaní: keby zvuk chýbal, bola by otázka horšia alebo nezodpovedateľná? Ak nie, je to textová otázka.
-- Ukážka má najviac 10 sekúnd.
+- Ukážka má najviac 12 sekúnd.
 - Znenie nesmie prezradiť to, čo má byť počuť.
 - Syntetický zvuk skutočnej veci musí niekto vypočuť. Siréna striedala dva tóny (435 a 580 Hz) a tým prekryla pokles výšky, o ktorý v otázke išlo.
 
 ## Navrhnuté správanie
 
-1. Trubbo prečíta otázku, zaznie ukážka, začne bežný čas na premýšľanie. Pri výbere z možností: otázka, ukážka, možnosti.
-2. „Zopakuj“ prehrá otázku aj ukážku, ťuknutie na zvuk len ukážku.
+1. Trubbo prečíta otázku, zaznie ukážka, začne bežný čas na premýšľanie. Pri výbere z možností: otázka, možnosti, ukážka (zvuk zaznie tesne pred odpoveďou).
+2. „Zopakuj“ prehrá otázku aj ukážku, tlačidlo „Prehraj zvuk“ len ukážku, kedykoľvek (founder: samostatne od otázky).
 3. Keď sa zvuk nenačíta, otázka sa vymení a nepočíta sa ako chyba.
 4. Autor a licencia sa ukážu až po odpovedi (pred ňou by mohli prezradiť odpoveď), spolu so súhrnným zoznamom v nastaveniach.
 5. Najviac jedna zvuková otázka z desiatich, nikdy nie prvá v kvíze.
-6. Spočiatku nie v dennej výzve, vlastných balíkoch, rodinnej sekcii ani zdieľaných kvízoch.
+6. Spočiatku nie vo vybraných kategóriách, dennej výzve, vlastných balíkoch, rodinnej sekcii, zdieľaných kvízoch ani v hre spolu.
 
-## Čaká na foundera
+## Rozhodnutia foundera (2026-12-26)
 
-Obrazovka počas prehrávania (vlna / veľké tlačidlo / malé tlačidlo) · prehratie zvuku pri výsledku · zmiešaný kvíz alebo vlastná kategória · správanie pri „Bez zvuku“ · nová ukážka s vlakom namiesto sirény. Odporúčanie: vlna, áno, zmiešaný kvíz, v tichu nepodávať.
+1. **Obrazovka:** len malé tlačidlo „Prehraj zvuk“ nad textom otázky, inak karta ako dnes.
+2. **Výsledok:** zvuk sa dá pustiť znova ťuknutím, tlačidlo však decentnejšie než v návrhu (nie sivý panel s vlnou). Autor zvuku je malým písmom dole.
+3. **Kde:** zmiešaný kvíz, najviac jedna z desiatich, **iba keď je zapnutý režim s hlasom**.
+4. **„Bez zvuku“:** zvukové otázky hráč nedostane.
+5. **Vlak** namiesto sirény: sedí, ide do prvej várky.
+6. Nahrávku musí byť možné pustiť znova samostatne, bez otázky.
 
 ## Technický smer
 
 - **Jedna nahrávka.** Server pripojí ukážku za prečítanú otázku a pošle ju cez existujúcu cestu zvuku otázky (`question_audio_response`). Appka tak nemení poradie zvuk → mikrofón, ktoré sa ladilo dlho, a CarPlay, opakovanie aj hra spolu idú tou istou cestou. Zamietnuté: druhý prehrávač v appke, lebo pridáva ďalšie miesto, kde sa môže prehrávanie zraziť s mikrofónom.
-- **Samostatná adresa ukážky** v `media_url` pre ťuknutie na zvuk a kartu výsledku. Typ `audio` server v modeli už má, appka zatiaľ nie.
-- **Staré verzie:** neznámy typ dekódujú ako text, takže by dostali otázku bez zmyslu. Server preto podá typ `audio` len appke, ktorá pri vytvorení kvízu ohlási novú schopnosť (rovnaký vzor ako `option-labels`), a pre istotu aj prepínač na serveri.
-- **Hra spolu:** podať len vtedy, keď schopnosť ohlásia všetky telefóny v miestnosti. Zvuk hrá ako doteraz hlas otázky.
-- **Práva v databáze:** nové polia pre autora, zdrojovú stránku, licenciu s verziou, úpravy a dátum overenia. Bez nich otázka neprejde schválením.
-- **Vypnutie jedného zvuku** do hodiny: archivovať otázku a zmazať súbor z úložiska aj z vyrovnávacej pamäte servera.
+- **Samostatná adresa ukážky** v `media_url` pre ťuknutie na zvuk a kartu výsledku. Súbory sú súčasťou servera (`app/sounds/clips`), nie v externom úložisku: nemá čo vypadnúť a práva sú vedľa nich.
+- **Staré verzie:** neznámy typ dekódujú ako text, takže by dostali otázku bez zmyslu. Server preto podá typ `audio` len appke, ktorá pri vytvorení kvízu pošle `include_sounds: true`, a len pri zapnutom prepínači `sound_questions_enabled`.
+- **Hra spolu:** zatiaľ vypnuté, appka hosťa nemusí zvuk vedieť prehrať.
+- **Práva v zozname pri súboroch** (`app/sounds/manifest.json`): autor, zdrojová stránka, licencia, úpravy, dátum overenia. Zvuk, ktorý v zozname nie je, server nepodá a otázku s ním nepoloží. Zmena databázy nie je potrebná.
+- **Výber:** samostatné žrebovanie mimo bežného výberu. V každej desiatke otázok je jedna zvuková na náhodnom mieste, nikdy nie prvá, takže nikdy nejdú dve po sebe.
+- **Vypnutie jedného zvuku** do hodiny: archivovať otázku alebo vypnúť prepínač; súbor zmizne pri ďalšom nasadení, telefón si ho pamätá najviac hodinu.
 
-## Kroky (po výbere foundera)
+## Kroky
 
-- [ ] 267.1 Server: polia práv, výber podľa schopnosti, strop na kvíz, spojenie hlasu s ukážkou, prepínač. Testy: stará appka typ `audio` nikdy nedostane, chýbajúca ukážka otázku vymení.
-- [ ] 267.2 Appka: karta s vlnou, prehratie ťuknutím, autor pri výsledku, výmena pri chybe. Testy na pomalé, chybné a prerušené sťahovanie. Udalosť pre štatistiky v tom istom PR. Potrebuje Mac.
-- [ ] 267.3 Obsah: asi 20 otázok v štýle obľúbených, overenie faktov, preklady (otázky viazané na jazyk len tam, kde sedia), slepé hodnotenie obťažnosti.
+- [x] 267.1 Server: práva, výber, strop, spojenie hlasu s ukážkou, prepínač (vypnutý), samostatná adresa ukážky. Nasadenie čaká na súhlas foundera.
+- [ ] 267.2 Appka: tlačidlo pri otázke a výsledku, autor pri výsledku, výmena pri chybe. `include_sounds` posielať len keď appka číta otázky nahlas a nie je „Bez zvuku“. Typ `audio` môže mať aj možnosti (výber z možností), `isMultipleChoice` dnes pozerá len na `text_multichoice`. Testy na pomalé, chybné a prerušené sťahovanie. Udalosť pre štatistiky v tom istom PR. Potrebuje Mac.
+- [ ] 267.3 Obsah: 15 ukážok je na serveri (5 zvierat, 9 obľúbených, vlak), doplniť na asi 20. Veža s hodinami je skrátená na tri hodiny, aby mala do 12 sekúnd. Znenia, overenie faktov, preklady (otázky viazané na jazyk len tam, kde sedia), slepé hodnotenie obťažnosti.
 - [ ] 267.4 Beta: founder skúša v telefóne aj v aute cez Bluetooth, kde môže byť zvuk pri zapnutom mikrofóne horší. Až potom App Store.
 
 **Peniaze:** zatiaľ nič. Hlas otázky ide cez dnešné čítanie, platené zdroje zvukov nie sú potrebné.

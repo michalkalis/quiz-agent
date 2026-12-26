@@ -249,6 +249,7 @@ extension AudioDeviceState {
     ) async {
         guard !isAnswerInProgress() else { return }
         let owner = attemptLedger.current
+        let startedOnQuestion = isAskingQuestion()
 
         // Re-entrancy: neutralise any previous replay run FIRST so its tail
         // can't interleave with this one, then stop the in-flight TTS so this
@@ -275,7 +276,8 @@ extension AudioDeviceState {
                 // #267: a clip that lands after the player moved on (the mic is
                 // open, the answer is sent, the quiz is paused, the next
                 // question is up) must never start.
-                guard !Task.isCancelled, isAskingQuestion(), heldQuestionReadOut != generation,
+                guard !Task.isCancelled, !isAnswerInProgress(), isAskingQuestion() == startedOnQuestion,
+                      heldQuestionReadOut != generation,
                       attemptLedger.ownsQuestion(owner, "questionReplay")
                 else { throw CancellationError() }
                 onStart()

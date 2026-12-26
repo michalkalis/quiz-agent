@@ -58,6 +58,8 @@ extension AppScreen {
             makeMicrophoneExplanation()
         case .questionReportSheet, .questionReportSheetFilled, .questionReportThanks, .resultAcceptOffer, .resultAccepted:
             makeQuestionReport()
+        case .questionSound, .questionSoundMCQ, .questionSoundFailed, .questionSoundReplaced, .resultSound, .resultSoundFailed:
+            makeSound()
         default: preconditionFailure("\(self) is built in AppScreen+Quiz")
         }
     }

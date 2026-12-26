@@ -26,6 +26,14 @@ nonisolated extension ComponentSample {
             ComponentSample("secondaryButton.disabled") { HangsSecondaryButton(title: "Settings", icon: "gearshape") {}.disabled(true) },
             ComponentSample("secondaryButton.longText") { HangsSecondaryButton(title: LocalizedStringKey(longSlovak)) {} },
             ComponentSample("ghostButton.default") { HangsGhostButton(title: "Restore purchases") {} },
+            // #267: loading has no sample, it shows a system spinner.
+            ComponentSample("playSoundButton.card") {
+                PlaySoundButton(look: .card, phase: .idle) {}.padding(12).background(Theme.Hangs.Category.style(for: "geography-world").fill)
+            },
+            ComponentSample("playSoundButton.cardPlaying") {
+                PlaySoundButton(look: .card, phase: .playing) {}.padding(12).background(Theme.Hangs.Category.style(for: "geography-world").fill)
+            },
+            ComponentSample("playSoundButton.quiet") { PlaySoundButton(look: .quiet, phase: .idle) {} },
             ComponentSample("skipButton.default") { QuestionSkipButton(isSkipping: false, isDisabled: false) {} },
             ComponentSample("skipButton.disabled") { QuestionSkipButton(isSkipping: false, isDisabled: true) {} },
             ComponentSample("navChip.default") { HangsNavChip(icon: "xmark", label: "Close") {} },

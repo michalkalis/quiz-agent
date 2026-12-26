@@ -102,6 +102,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-53 | `RSQuestionReportTests.testRS53a/b/c…` (+ unit `QuestionReportViewModelTests`, `QuestionReportOutboxTests`) | b holds `downloadAudio` (as RS-16) so the result's auto-advance cannot beat the menu tap |
 | RS-56 | (frozen scenario, no XCUITest yet; unit `AcceptAnswerTests`) | `--ui-test` with the mock `acceptAnswer` answering the point; wrong answer, report with "My answer should have counted", "Give me the point" |
 | RS-57 | `RSQuickNoteTests.testRS57…` | the Voice tile off and the Timed tile on, so a skip shows the quick-game note (`question.quickSkipNote`); `--ui-test-quick-note-stays` turns the 4 s auto-hide off (unit `QuickGameTests` covers it), so a tap and a short swipe alone dismiss it |
+| RS-58 | `RSSoundQuestionTests.testRS58…` | #267: `--ui-test-sound-question`; (b) adds an offline question audio, so the question is replaced and `question.soundReplacedNote` shows |
 | RS-start / correct / incorrect / long / mcq-long / mcq-long-options / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged; the former `testRSPaywall` (free wall → close → Home) is now the closing step of RS-19 |
 | (a11y) | `A11yIdentifierTests.testHomeMenuItemsAreLocatableByIdentifier` | #180 track E guard: SwiftUI Menu items still expose their identifier to XCUITest |
 
@@ -1346,3 +1347,20 @@ reads "Correct", `result.acceptedChip` shows and the offer is gone; the final
 summary lists the question as right with no mark and the score has the point.
 Failure (network): the offer stays with a failure line and the button works
 again.
+
+## RS-58: A question about a sound: the clip again, its author, and the way out
+
+**Type:** frozen XCUITest (`RSSoundQuestionTests`), unit coverage
+`SoundQuestionTests`. #267 (sound questions).
+
+**Preconditions:** `--ui-test-sound-question` (the first question is about a
+sound); for (b) also `--ui-test-network offline --ui-test-network-calls downloadAudio`.
+
+**Steps (a):** start a quiz, tap `question.playSound`, answer by voice, confirm;
+on the result tap `result.playSound`.
+**Steps (b):** start a quiz whose question audio never loads.
+
+**Asserts:** (a) the question stays open after the tap; the result shows
+`result.soundCredit` with the author; the tap on the result does not leave it.
+(b) `question.soundReplacedNote` over the next question, without the
+`question.playSound` button. App alive.

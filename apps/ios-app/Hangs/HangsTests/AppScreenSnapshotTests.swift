@@ -83,6 +83,9 @@ enum AppScreen: String, CaseIterable {
     /// #255.5: the wrong-answer result with the thank-you and "Give me the
     /// point", and the same result after the player took the point.
     case resultAcceptOffer, resultAccepted
+    /// #267: a sound question (open, with options), its result with the clip's
+    /// credit, and both with a clip that could not be loaded.
+    case questionSound, questionSoundMCQ, questionSoundFailed, questionSoundReplaced, resultSound, resultSoundFailed
 
     /// Settings is a long scroll view; a device-height frame would freeze only its
     /// first screenful, so it renders on a tall canvas instead — tall enough for

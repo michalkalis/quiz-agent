@@ -253,6 +253,17 @@ The pack is generated in rounds and these questions are already in it. Do not
 ask about the same facts again, not even from another angle (asking for the
 place when a question already asks for the person, or the reverse)."""
 
+# #228 228.9: without this list a rejected question came back reworded in a
+# later round until one version slipped through the checks (trial 2026-12-26:
+# at least 5 of 146). The checks judge the fact, so the fact is what is spent.
+_REJECTED_SECTION = """
+
+## REJECTED FOR THIS PACK
+
+Questions written for this pack earlier that failed its quality checks (wrong,
+unclear or not worth asking). Do not write them again: not reworded, not with a
+corrected answer, not from another angle. Use different facts instead."""
+
 
 # #203 203.9 — the house style (taste brief + hard rules) that made the
 # general corpus fun, for every generation path. Its own section after the
@@ -335,9 +346,11 @@ def order_brief_section(
     language: str,
     already_in_pack: Sequence[str] = (),
     house_style: bool = False,
+    rejected: Sequence[str] = (),
 ) -> str:
     """Per-order prompt tail: the player's request, the output language,
-    on a top-up round the questions the pack already holds and, with
+    on a top-up round the questions the pack already holds and the ones the
+    gates rejected, and, with
     ``house_style`` (``GEN_HOUSE_STYLE``), the house style section.
 
     Empty for an English order without a request and without house style, so
@@ -369,6 +382,8 @@ def order_brief_section(
         section += _ALREADY_IN_PACK_SECTION + "".join(
             f"\n- {q}" for q in already_in_pack
         )
+    if section and rejected:
+        section += _REJECTED_SECTION + "".join(f"\n- {q}" for q in rejected)
     # After the ALREADY IN THIS PACK check on purpose: house style must not
     # turn an English corpus top-up (no request) into one that lists the pack.
     if house_style:

@@ -88,6 +88,9 @@ class OrderContext:
     subthemes_tried: set[str] = field(default_factory=set)
     # Names that came from deepening, for the order's analytics.
     deepened_subthemes: set[str] = field(default_factory=set)
+    # #228 228.9: texts of the questions the gates rejected in this attempt's
+    # incremental rounds, so a later round is told not to bring them back.
+    rejected_questions: list[str] = field(default_factory=list)
     # #203 203.9 change 4: question id → question embedding, in memory only
     # (pack rows are persisted without embeddings), for the in-pack cosine.
     pack_embeddings: dict[str, list[float]] = field(default_factory=dict)

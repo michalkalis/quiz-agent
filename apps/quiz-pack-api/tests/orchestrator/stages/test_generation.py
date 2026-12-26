@@ -1681,6 +1681,17 @@ async def test_house_style_off_keeps_the_brief_and_stamps_nothing(monkeypatch) -
 
 
 @pytest.mark.asyncio
+async def test_rejected_questions_reach_the_generation_prompt() -> None:
+    """#228 228.9: the list helps only if the generator actually gets it."""
+    gen = _FakeGenerator([_stub_question(1)])
+    ctx = _make_ctx(prompt="Slovenské hrady", language="sk")
+    ctx.rejected_questions = ["Kto zjedol Bratislavský hrad?"]
+    await GenerationStage(gen).run(ctx, sink=_RecordingSink())  # type: ignore[arg-type]
+
+    assert "- Kto zjedol Bratislavský hrad?" in gen.calls[0]["order_brief"]
+
+
+@pytest.mark.asyncio
 async def test_house_style_on_reaches_the_prompt_and_is_stamped(monkeypatch) -> None:
     """#203 203.9 "done" = every generation path proves it ran with the house
     style through a stamp on the question, and the stamp must agree with the

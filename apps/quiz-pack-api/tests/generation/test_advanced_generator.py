@@ -330,6 +330,17 @@ def test_order_brief_section_player_cannot_close_the_request_fence() -> None:
     assert brief.count("<request>") == 1 and brief.count("</request>") == 1
 
 
+def test_order_brief_section_lists_rejected_questions_apart_from_the_pack() -> None:
+    """#228 228.9: the model must read a rejected question as spent, not as part
+    of the pack; an order with none keeps the prompt it had."""
+    plain = order_brief_section("Hrady", "sk", ["V balíku?"])
+    brief = order_brief_section("Hrady", "sk", ["V balíku?"], rejected=["Zlá?"])
+    pack_part, rejected_part = brief.split("## REJECTED FOR THIS PACK")
+    assert "- V balíku?" in pack_part and "- Zlá?" not in pack_part
+    assert "- Zlá?" in rejected_part and "not reworded" in rejected_part
+    assert order_brief_section("Hrady", "sk", ["V balíku?"], rejected=[]) == plain
+
+
 def test_order_brief_section_czech_names_slovak_as_the_interference_risk() -> None:
     """The commonest native-speaker complaint is Slovak forms leaking into Czech
     (and vice versa); the section must warn about the right neighbour."""

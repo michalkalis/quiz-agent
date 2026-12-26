@@ -21,6 +21,7 @@
 
 ## Čaká na teba
 
+- [ ] **#267 — Zvukové otázky**: vyber na stránke s návrhom, ako majú vyzerať a kde sa majú objavovať. Potom sa začne programovať. [plán](../issues/issue-267-sound-questions.md)
 - [ ] **Projekt „Trubbo“ a strážne pravidlá** (#266 — Práca cez Projects): založ cloudové prostredie a projekt podľa otvorenej stránky s postupom. V session s Claudom spusti `/auto-mode-setup`, aby strážne pravidlá opisovali dnešný hosting.
 - [ ] **Zmiešaná hra s polovicou ľahkých** (#266 — Práca cez Projects): schváľ nasadenie servera, rozhodni o vlastných balíčkoch bez zvolenej obťažnosti a vyber veľmi známe svety, o ktorých sa majú dopísať otázky.
 - [ ] **Záložný hlas** (nové, zistené 2026-12-18): OpenAI 6. 1. 2027 vypne hlas `tts-1`, ktorý číta otázky, keď ElevenLabs neodpovie. Vyber náhradu: nový hlas OpenAI alebo druhý hlas ElevenLabs. Bez nej bude v tej chvíli ticho.

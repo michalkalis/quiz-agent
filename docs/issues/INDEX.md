@@ -14,6 +14,7 @@ Dashboard of all `issue-NN-*.md` files. Updated by hand whenever a `**Triage:**`
 
 | # | Title | Triage | TODO | Notes |
 |---|---|---|---|---|
+| 267 | [Zvukové otázky: vlastné a voľné zvuky](issue-267-sound-questions.md) | enhancement · needs-info | `[ ]` #267 | 2026-12-26: skúšobné ukážky foundera bavili (14 z 23), návrh podoby v appke čaká na jeho výber |
 | 266 | [Práca cez Projects: founder riadi projekty, nie jednotlivé session](issue-266-projects-workflow.md) | enhancement · in-progress | `[~]` #266 | 2026-12-25: fáza 1 hotová až na dva kroky foundera; fáza 2 čaká na schválenie princípov |
 | 265 | [Verzia 1.4 do App Store: od textov po podanie na kontrolu](issue-265-app-store-1-4-release.md) | enhancement · in-progress | `[~]` #265 | 2026-12-18: founder rozhodol, príprava beží |
 | 264 | [Kontrola iOS appky: kratšia a bez falošných pádov](issue-264-ios-check-faster-reliable.md) | enhancement · done | `[x]` #264 | 2026-12-19: hotové; celá kontrola na našom Macu 60–74 min, tri behy po sebe zelené, rýchla kontrola pred malým buildom 18 min |

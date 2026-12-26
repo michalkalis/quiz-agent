@@ -1,0 +1,42 @@
+{
+ "drop": [
+  {
+   "id": "6aa64086-392f-4913-994a-e2a9d1ace0a3",
+   "why": "dup_set",
+   "note": "same fact as 91029fea, which is plainer"
+  },
+  {
+   "id": "9a61b5c7-65d3-4103-8063-a0d15d0bb3fd",
+   "why": "dup_set",
+   "note": "same wasabi-substitute fact as 2cc62420"
+  },
+  {
+   "id": "9effa740-2b8f-418e-95cc-835d42c91ce7",
+   "why": "dup_set",
+   "note": "same wedding plate fact as 8874ec64; also has a lead-in"
+  }
+ ],
+ "keep": [
+  "2cc62420-901b-49eb-ae49-013c7e429ecb",
+  "8874ec64-78ab-42db-913f-454c2c81eb88",
+  "63890e84-b5a3-4044-8a5f-2fb2578ccdaa",
+  "6a64b779-4c8f-4ce5-ade7-398b68b06e5c",
+  "bfd35394-a106-48ff-9dbe-1c7019787fd5",
+  "ab93470c-2d11-4aea-a3c2-473a08615a4a",
+  "25c8fb01-8c3e-45d8-b29a-1f55aa58d4c7",
+  "2e069389-7126-4d7f-b0dd-b462a2e1dc63",
+  "091d3623-2275-4839-95b6-a4f2d17f759a",
+  "2f41605e-1ff1-4b00-b1f6-ff8d6f7f65c9",
+  "6ee1d725-844f-4695-903b-b0e1e51585ce",
+  "32ee5e73-7eac-4add-8bd4-e3fb863f997e",
+  "9aa77608-d980-443a-ad29-30660dab0b88",
+  "348dfe53-3705-4466-bc12-06717640a36f",
+  "2a244fc8-1561-486b-8c46-e2d8ae0331d0",
+  "ed5aa7fc-be16-4be1-b7e1-a279b217b887",
+  "4c5dcb4b-cc89-45f7-ba99-4e04221f62d6",
+  "f5f721dd-321d-450a-9d46-8c90680f5269",
+  "f91682bd-cba7-498a-9a41-66b89f1c4b4f",
+  "91029fea-fd6b-470f-a360-29d38f225464",
+  "086da6e0-7d66-490f-b7e8-236c303f2482"
+ ]
+}

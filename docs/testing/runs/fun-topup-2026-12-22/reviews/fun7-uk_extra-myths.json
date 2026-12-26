@@ -1,0 +1,70 @@
+{
+ "keep": [
+  "b4a16780-d004-49d5-8ea1-cfa24631757f",
+  "b48ab1f7-3d31-4860-813e-bd5f003755da",
+  "bca10ca7-ce81-4007-82e5-7c8c6dff03f3",
+  "587b05da-b7d5-4b24-8e09-47aa043cc372",
+  "82a744f4-8500-43ba-b2df-96fc49cb41b7",
+  "38d55eda-79cb-4f4d-8b45-c6ff373a102a",
+  "f1911896-21e8-4c1a-a42b-0b0e387e550e",
+  "e294e96d-67fe-4870-b14e-d34811ec2d07",
+  "39bf1b0f-6c4f-4cbc-94ed-6bbd6f5965b0",
+  "cc7479c9-83ab-4241-bbc8-dbf4342a8e0c",
+  "6023a80b-0027-48fc-aeec-b5df939519cb",
+  "de627eaa-be83-4aa1-8113-b718bcf9fd44",
+  "70a8e43e-6602-4ec3-91e1-a3d03ff3bfc8",
+  "13d05209-ce47-4262-ae93-dc8598a64fc8",
+  "6c313eb4-a769-4ce6-980e-ff4d46ed6978"
+ ],
+ "drop": [
+  {
+   "id": "70d6e7ec-2ca6-491b-a175-b3d2a929d6e3",
+   "why": "dup_live",
+   "note": "Live question about the Styx already says the mother held him by the heel, which gives the answer away",
+   "pass": 1
+  },
+  {
+   "id": "e242fd88-bbcd-4057-96b4-684def5fd9ab",
+   "why": "dup_live",
+   "note": "Live: which god gave us the word 'panic' (Pan)",
+   "pass": 1
+  },
+  {
+   "id": "b8b67939-8bbc-43ae-840a-82a5e07005a1",
+   "why": "dup_live",
+   "note": "Live: Heracles held the sky in Atlas's place",
+   "pass": 1
+  },
+  {
+   "id": "ab803cf2-5a03-4e10-9491-f7c7e81bf4fe",
+   "why": "dup_live",
+   "note": "Live (history): Nika, the goddess behind the Nike name, is goddess of victory",
+   "pass": 1
+  },
+  {
+   "id": "4b2896a1-7cbf-4beb-b07e-36f1e2a06292",
+   "why": "dup_live",
+   "note": "Live: Medusa on the Versace logo",
+   "pass": 1
+  },
+  {
+   "id": "76feeef8-062b-4a54-bc36-7fe21f01b587",
+   "why": "dup_live",
+   "note": "Live: Medusa on the Versace logo",
+   "pass": 1
+  },
+  {
+   "id": "4b744f4a-46dd-41e3-a2a8-5bb6fb092b96",
+   "why": "dup_live",
+   "note": "Live: Thor's hammer Mjolnir; also a Norse myth, not Greek",
+   "pass": 1
+  },
+  {
+   "id": "0e95abcb-a27a-4bd9-9dca-28154248257d",
+   "why": "dup_live",
+   "note": "Live: the Styx question, mother holding Achilles by the heel; same fact as 70d6e7ec",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

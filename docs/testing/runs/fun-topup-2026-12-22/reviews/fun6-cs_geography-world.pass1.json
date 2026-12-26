@@ -1,0 +1,47 @@
+{
+ "drop": [
+  {
+   "id": "61470103-e40c-41e2-9e88-5b0eb9cdee65",
+   "why": "tone",
+   "note": "Spelling error: 'jakoby' should be 'jako by'. 'Kope do ostrova' also reads awkwardly."
+  }
+ ],
+ "keep": [
+  "3a7f8a23-3607-4820-871f-560e3f980de2",
+  "4abb26d1-7565-451c-86dc-aac2e0392df6",
+  "b88a78df-74c0-4139-a247-023302abd723",
+  "c01e7ca9-4ff2-4d96-bfe4-8e991e121651",
+  "30006b09-8fd0-4980-8757-2b2c9c12484f",
+  "1af4dc3b-d823-4ef6-9266-2b502fa11c4e",
+  "23928879-620b-4c94-8b3e-7bfb5ee91517",
+  "ac5853c4-cfe0-4cba-8b0b-b7a823cc8413",
+  "47baaba0-2411-484d-8437-488dedc822d3",
+  "78aade8b-c1df-457d-9db1-254f4c9b86d9",
+  "d16784cf-95e4-44f2-8caa-0690397866d4",
+  "51083be9-d1c6-4ec5-be4c-961947e34163",
+  "bdc38e45-4615-49ce-930c-503ecdbf5ed0",
+  "7e7fbef4-c27b-4a4e-84c1-794a8d82cef3",
+  "44be04ef-bde5-4685-9038-bd4631ca9809",
+  "929aec0a-6d74-459e-93a6-1a99da0ab285",
+  "b7ff89b1-281c-4e20-9e0e-02d07095f696",
+  "dcdb0eb0-fa41-4fdd-ae82-318b529ebc90",
+  "9e8d61ff-a270-4907-8217-bc36cda375af",
+  "cc6c9632-2afe-47f7-9ff2-945116dd25d0",
+  "66595a3d-ce7d-402d-bf98-9e6ebd0dfd01",
+  "38415112-9818-41ed-a395-677680324fa2",
+  "1583b285-698f-4fda-aaf4-e670f0595916",
+  "5f17bab0-983a-4d06-87ee-fb9aa75bc8d5",
+  "250c4535-8761-4944-8b41-159f500cc5f4",
+  "1bc55089-886e-42b5-aa76-94555a8278f2",
+  "53733d1f-9b69-4e70-a7e1-e4087399374d",
+  "030189af-92f8-44e5-bac1-3f28b3879818",
+  "f820d7dc-4b3a-43a9-ac82-7794fb7b2c41",
+  "4bfeffe1-5795-4bde-81f4-84a0b944b58e",
+  "5f551be2-214b-4784-96e0-c013137a5842",
+  "e803bb46-fa46-420e-b3ec-2c76a91dc12c",
+  "a3a7bed8-9138-4915-a979-d963d9757154",
+  "ab0270f8-4372-48f1-b488-eb8c61b158b7",
+  "0e1e63e9-c936-4cb3-a77f-8abe80249784",
+  "938511ea-77ef-4bc8-a004-cbbc0ebbc9b8"
+ ]
+}

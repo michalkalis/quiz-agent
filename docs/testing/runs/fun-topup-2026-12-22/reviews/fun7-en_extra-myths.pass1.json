@@ -1,0 +1,72 @@
+{
+ "drop": [
+  {
+   "id": "079eab34-cbf0-4916-941b-7fb00d8fd5e5",
+   "why": "dup_live",
+   "note": "LIVE already asks Odysseus's false name 'Nobody'"
+  },
+  {
+   "id": "827a6d10-0d03-48f4-8488-6cd8b592896a",
+   "why": "dup_live",
+   "note": "LIVE already has the dog Argos recognising Odysseus"
+  },
+  {
+   "id": "3dcd3203-90a2-4c85-afb7-fffe94020690",
+   "why": "dup_live",
+   "note": "LIVE already asks Pandora's jar"
+  },
+  {
+   "id": "123cc6ca-3392-4718-825b-68ba00f52db3",
+   "why": "dup_live",
+   "note": "LIVE already asks Mentor as an everyday word"
+  },
+  {
+   "id": "784468e7-0891-4df2-b259-2e4737269985",
+   "why": "dup_set",
+   "note": "same Midas fact as bf185a99; kept the open-answer version"
+  },
+  {
+   "id": "57b50036-1c97-4b55-92d7-244b71bdddd8",
+   "why": "off_category",
+   "note": "Norse myth; the category is Greek myths"
+  },
+  {
+   "id": "6b256607-0214-4758-bd78-4666dbb4bb93",
+   "why": "off_category",
+   "note": "Scandinavian folklore; LIVE also covers where the Kraken comes from"
+  },
+  {
+   "id": "b781bce0-a5ec-4174-8e20-7ed02c9b2023",
+   "why": "dup_set",
+   "note": "same answer Mars as 8e46c2a2; the bar is named after Forrest Mars, so it's a weak link to the myth"
+  },
+  {
+   "id": "49c99e5d-8d0d-461d-ab6a-70985f71dd91",
+   "why": "dup_live",
+   "note": "LIVE already asks peacock and Hera"
+  },
+  {
+   "id": "b74271fd-9b80-483e-b81d-ae5881d98a80",
+   "why": "dup_live",
+   "note": "LIVE question about Ariadne's ball of thread covers this fact"
+  },
+  {
+   "id": "122dbe94-ec07-4267-ae9e-2a5d092772a9",
+   "why": "dup_set",
+   "note": "overlaps 62adc9fa (its explanation mentions music); more Harry Potter than myth"
+  }
+ ],
+ "keep": [
+  "9480d427-a5ee-4cf4-935f-2bba3071e414",
+  "087fa273-e182-4cb7-a928-5c5d1a3320c2",
+  "ad7645de-89fc-4e79-baa3-65d20cdfbb63",
+  "5429d881-2889-474d-bc84-a91a4c6bf3e2",
+  "8e46c2a2-688a-42e0-b966-522e2fe4c0ac",
+  "41d0b370-49ca-4635-83e3-706ac263d00a",
+  "bf185a99-2147-4a26-a532-131795cbd621",
+  "62adc9fa-3562-4a65-bdf6-0114170314c9",
+  "9308bced-91a1-4dd1-87ab-92787d74a933",
+  "d12e5e62-b5d3-4799-8d75-9f7fa637da77",
+  "b17b9eeb-6b34-4b63-9ad1-95e8a2f1a60a"
+ ]
+}

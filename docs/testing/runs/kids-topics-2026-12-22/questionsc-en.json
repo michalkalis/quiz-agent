@@ -1,0 +1,286 @@
+[
+ {
+  "id": "2d5690f3-4d6d-523d-95bf-1e23ddfdded0",
+  "question": "Roblox always checks what your avatar is standing on, like grass or wood. What does it say when there is no floor under you?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "en",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "When your avatar is not standing on a floor, Roblox names the floor material as air.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Humanoid.md",
+  "source_excerpt": "When the Humanoid is not standing on a floor, the value of this property will be set to Air.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-01"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-01",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Air",
+  "alternative_answers": [
+   "The air",
+   "It says air"
+  ]
+ },
+ {
+  "id": "eff00731-2fd3-5cfb-b3a6-21a466fd8106",
+  "question": "The simplest Roblox body has just a head, a middle, arms and legs. Count them on yourself: how many parts is that?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "easy",
+  "language": "en",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "The basic Roblox character is built from only six parts.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Humanoid.md",
+  "source_excerpt": "A basic character rig that uses 6 parts for limbs.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-02"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-02",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Six",
+  "alternative_answers": [
+   "6",
+   "Six parts"
+  ]
+ },
+ {
+  "id": "cb6877ce-b2f5-59a6-96c5-587a741bf173",
+  "question": "The real Moon does something every month that the Moon in Roblox's sky cannot do. What is it?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "en",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "In Roblox, there is no way to change the Moon's phase, so it always stays the same.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Lighting.md",
+  "source_excerpt": "There is no way to change the moon's phase so this will always return 0.75.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-06"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-06",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Go through its phases",
+   "b": "Shine at night",
+   "c": "Move across the sky"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "3cef359b-bcc3-5835-92c5-eec0eb9076e7",
+  "question": "What was funny about the very first Roblox avatars when they went for a walk?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "en",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Early Roblox was extremely basic, and its avatars had not been animated yet.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Roblox",
+  "source_excerpt": "These early versions of Roblox were extremely basic, with player avatars having not been animated yet",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-10",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Their legs didn't move",
+   "b": "They only walked backwards",
+   "c": "They walked on their hands"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "4a70bce5-33a0-5e38-9d03-317462f0f395",
+  "question": "Your Roblox avatar is sitting on a chair. What do you make it do to get up, though you'd never do it at dinner?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "easy",
+  "language": "en",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "When a Roblox player jumps, they are removed from the seat.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Seat.md",
+  "source_excerpt": "When a player jumps, they are removed from the seat.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Jump",
+  "alternative_answers": [
+   "It jumps",
+   "Jumping",
+   "Jump up"
+  ]
+ },
+ {
+  "id": "b939013c-d198-5658-ad31-139725514617",
+  "question": "In Adopt Me!, four ordinary pets make one Neon pet, and four Neon pets make a Mega-Neon. How many ordinary pets do you need for a Mega-Neon?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "en",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Each of the four Neon pets is made from four ordinary ones, and four times four is sixteen.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Adopt_Me!",
+  "source_excerpt": "four fully grown neon pets can be combined into a \"Mega-Neon\" pet.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-16",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Sixteen",
+  "alternative_answers": [
+   "16",
+   "Sixteen pets"
+  ]
+ },
+ {
+  "id": "1edb7e35-f595-564f-9ff6-9bcbca0781fb",
+  "question": "In Steal a Brainrot, silly characters for sale glide past you like shopping at a supermarket checkout. What are they riding on?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "en",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "A conveyor belt runs through the middle of the map, and players can buy the characters from it.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Steal_a_Brainrot",
+  "source_excerpt": "A conveyor belt bisects the map, offering players the opportunity to purchase Brainrots",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-19"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-19",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "A conveyor belt",
+  "alternative_answers": [
+   "Conveyor belt",
+   "A moving belt",
+   "A belt"
+  ]
+ },
+ {
+  "id": "8afafc20-42bd-5954-94fe-391ed255c02b",
+  "question": "You add a fire to a pitch-dark cave in Roblox Studio, but you still can't see the walls. What does the fire not give?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "en",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Fire in Roblox Studio gives off no light on its own.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Fire.md",
+  "source_excerpt": "Fire objects emit no light on their own.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-21"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-21",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Light",
+  "alternative_answers": [
+   "Any light",
+   "It gives no light"
+  ]
+ }
+]

@@ -1,0 +1,78 @@
+{
+ "drop": [
+  {
+   "id": "1b0ece98-81a4-44db-a1a1-af0df1e0d116",
+   "why": "dup_live",
+   "note": "LIVE already asks which goddess made Echo only repeat other people's words; same fact"
+  },
+  {
+   "id": "3dbb90a5-ac5e-471c-ba23-cb7b235d7ba7",
+   "why": "dup_set",
+   "note": "same answer 'siréna' as 83226d46; players may answer 'morská panna', so kept the ambulance one"
+  },
+  {
+   "id": "1b15cd4d-5416-4240-8417-0c5d1ce17060",
+   "why": "off_category",
+   "note": "Norse myth; category subtopics are Greek and Roman only"
+  },
+  {
+   "id": "2e2c70ea-1883-4827-97e5-3fd539363afb",
+   "why": "dup_live",
+   "note": "LIVE already has Zeus as a bull carrying Europa to Crete"
+  },
+  {
+   "id": "1e509356-a6d7-4c9f-bd40-b469b1dddcc1",
+   "why": "off_category",
+   "note": "Slavic custom, not Greek or Roman myth"
+  },
+  {
+   "id": "a1e12d47-237b-4921-b340-16755660d927",
+   "why": "off_category",
+   "note": "Norse myth"
+  },
+  {
+   "id": "9e3febf6-aa4c-41f4-9e2e-787a2073529f",
+   "why": "violence",
+   "note": "built on the monster eating people"
+  },
+  {
+   "id": "22f3bf51-2be8-47ad-ad9a-b0c1e9a1270a",
+   "why": "dup_set",
+   "note": "identical to ea5eb4d2"
+  },
+  {
+   "id": "fea8eee6-605f-4c87-9a11-5fb7d573dab9",
+   "why": "dup_live",
+   "note": "LIVE already asks about the Medusa in the Versace logo"
+  },
+  {
+   "id": "e63c6889-2023-4933-8a46-1be882129d07",
+   "why": "tone",
+   "note": "explanation has a grammar error ('len čo začula hudba'); near-duplicate of LIVE question about Orpheus calming Cerberus with music"
+  },
+  {
+   "id": "d753eba0-99b2-448b-89c7-590673557203",
+   "why": "violence",
+   "note": "explanation dwells on the blinding with a hot stake; story overlaps LIVE question about blinding the Cyclops"
+  }
+ ],
+ "keep": [
+  "2ba825c4-d311-4d18-9c74-0684a86d78fb",
+  "0a4dfb5c-e9be-4d04-bf58-a0f2bc45822b",
+  "536372b7-6fb3-48de-b8e8-56e570874a2f",
+  "7d396338-99e9-47d6-9d87-21548ba79b61",
+  "65499688-5959-4abc-90ca-8bb903133adb",
+  "d8e3b788-e935-4b00-be72-f1214844b625",
+  "8074af48-24c7-4afa-92a4-cc4f41589688",
+  "0b175e39-7293-4be1-8f30-b30aa99439c1",
+  "4ffb5864-64bc-4a52-a5e3-d6802dadfaac",
+  "f000b84d-aec9-4854-8bce-00fa7aae8dc0",
+  "2e4515aa-25de-4b72-931d-7bf0cb7033c6",
+  "ea5eb4d2-15e7-4d9c-bad0-cf1560b20ad9",
+  "70be5759-3a0f-4e62-aaa3-a4baf292eff0",
+  "9e6d515e-4489-404e-8477-bb7f50cf6a87",
+  "83226d46-a26c-4ea9-8556-568d034a5925",
+  "73591757-3c38-4784-9930-f86332685adc",
+  "2fdcf535-2d52-4f80-bcb4-003094e99a86"
+ ]
+}

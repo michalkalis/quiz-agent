@@ -1,0 +1,53 @@
+{
+ "drop": [
+  {
+   "id": "f79bc751-448a-4c65-884e-113be63aa399",
+   "why": "dup_live",
+   "note": "Live already has the question about Iceland's Viking clap at the Euro"
+  },
+  {
+   "id": "3c78f05f-24f7-4fc5-bbe3-6741dfdeb97a",
+   "why": "dup_live",
+   "note": "Live row 'Proč mají Bohemians ve znaku klokana' already contains this fact"
+  },
+  {
+   "id": "b87a43ee-5bde-40ff-bfd5-a539ae812750",
+   "why": "dup_live",
+   "note": "Live already has the 'Kdo neskáče, není Čech' chant question"
+  },
+  {
+   "id": "af425278-1fa7-4853-9838-82f43543cdd7",
+   "why": "dup_live",
+   "note": "Bohemians kangaroo: already live, and the same fact as 3c78f05f"
+  },
+  {
+   "id": "526af806-45f0-448a-b904-1f562c154182",
+   "why": "dup_live",
+   "note": "Live already has the Italian flag vs. blue shirts (Savoy) question"
+  },
+  {
+   "id": "43786825-7915-44c1-83d4-af48deba2622",
+   "why": "dup_live",
+   "note": "Live already has Petr Čech playing ice hockey after football"
+  }
+ ],
+ "keep": [
+  "b0d3c125-3403-4971-9a04-4f9d4c3e917b",
+  "a021738d-b7dd-4893-b9e9-5ab29352bf85",
+  "8cccf506-ef59-456a-924b-587ef409db48",
+  "2e932ff6-c64a-4bc6-a3fe-64c5564d3f54",
+  "6e860be1-40ae-4629-836a-715c7e99b339",
+  "910c168f-d20e-444f-b4cd-ac2fa19247ae",
+  "c54ef679-dacc-472c-b2ee-eca75596d892",
+  "f043c57a-6543-469d-805a-dc568a1e034a",
+  "30c6b055-a597-44a4-ac60-61812e939251",
+  "72129b12-eef7-4065-939d-01373efed100",
+  "0f076380-611d-4d28-acc4-a03ea41851cb",
+  "adb6d2ef-64a1-42ee-bc7e-809aaf3b439e",
+  "8fbf8f06-c01b-422b-837f-8ffa99ccb362",
+  "1226bf03-5cbf-4c35-b0e2-4c56abd9846e",
+  "89054936-e3ea-46d4-8580-f962b8ee63e0",
+  "0cee8725-62e2-405e-8c13-e7e2ab18e1f6",
+  "c13b13b8-10dc-45fa-a289-963b83eb91c6"
+ ]
+}

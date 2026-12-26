@@ -1,0 +1,257 @@
+[
+ {
+  "id": "f69465fc-7f2c-5c1a-8a8c-82c78f60f6c5",
+  "question": "Keď v Robloxe zmeníš hlboký zvuk výbuchu na vysoký, znie, akoby na oslave praskla jedna ozdoba. Ktorá?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Čím vyšší tón výbuch dostane, tým viac pripomína prasknutie balóna.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/sound/dynamic-effects.md",
+  "source_excerpt": "pitch sounds up to make an explosion sound more like a balloon pop.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Balón",
+  "alternative_answers": [
+   "Balónik",
+   "Nafukovací balón",
+   "Prasknutý balón"
+  ]
+ },
+ {
+  "id": "e376259a-8efb-5b36-a023-3f4728127e80",
+  "question": "Čo bolo smiešne na úplne prvých postavičkách v Robloxe, keď sa niekam vybrali?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Prvé verzie Robloxu boli veľmi jednoduché a postavičky ešte neboli rozhýbané.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Roblox",
+  "source_excerpt": "These early versions of Roblox were extremely basic, with player avatars having not been animated yet",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-10",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Nehýbali nohami",
+   "b": "Chodili len dozadu",
+   "c": "Chodili po rukách"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "c2307812-4840-5ee3-b5a7-e75df067aa1b",
+  "question": "Tvoja postavička v Robloxe sedí na stoličke. Čo musí urobiť, aby z nej vstala, hoci doma pri večeri sa to nerobí?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Len čo hráč v Robloxe vyskočí, už na stoličke nesedí.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Seat.md",
+  "source_excerpt": "When a player jumps, they are removed from the seat.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Vyskočiť",
+  "alternative_answers": [
+   "Skočiť",
+   "Vyskočí",
+   "Skočí",
+   "Skok",
+   "Podskočiť"
+  ]
+ },
+ {
+  "id": "c348f1ef-1eee-5cb1-8472-f501ea0d4a43",
+  "question": "Dym a iskry vyzerajú v Robloxe ako skutočné, ale je to len šikovný trik. Z čoho sú?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Roblox vypúšťa ploché obrázky, ktoré spolu vyzerajú ako oheň, dym alebo iskry.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/effects/particle-emitters.md",
+  "source_excerpt": "Particle emitters emit 2D images to simulate special effects like fire, smoke, and sparks.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-14"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-14",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Z plochých obrázkov",
+   "b": "Z maličkých kociek",
+   "c": "Z videí skutočného dymu"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "b49d465e-66ab-5a6d-b143-3bf360e3b61c",
+  "question": "V hre Adopt Me! spojíš štyri obyčajné zvieratká do jedného neónového a štyri neónové do meganeónového. Koľko obyčajných naň potrebuješ?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Každé zo štyroch neónových zvieratiek vzniklo zo štyroch obyčajných a štyrikrát štyri je šestnásť.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Adopt_Me!",
+  "source_excerpt": "four fully grown neon pets can be combined into a \"Mega-Neon\" pet.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-16",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Šestnásť",
+  "alternative_answers": [
+   "16",
+   "Šestnásť zvieratiek"
+  ]
+ },
+ {
+  "id": "5f890c6b-196f-5933-8161-554883dd495f",
+  "question": "V hre Steal a Brainrot idú okolo teba bláznivé postavičky na predaj ako nákup pri pokladni. Na čom sa vezú?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Pás vedie stredom mapy a hráči si z neho môžu postavičky kupovať.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Steal_a_Brainrot",
+  "source_excerpt": "A conveyor belt bisects the map, offering players the opportunity to purchase Brainrots",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-19"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-19",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Na bežiacom páse",
+  "alternative_answers": [
+   "Na páse",
+   "Bežiaci pás",
+   "Pás",
+   "Na pohyblivom páse",
+   "Na dopravnom páse"
+  ]
+ },
+ {
+  "id": "979ba9d6-2a32-510c-b439-daa1efb73f16",
+  "question": "Niektoré oblečenie si postavička v Robloxe môže obliecť v akomkoľvek poradí. Čo smiešne potom môže nosiť?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "easy",
+  "language": "sk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Tričká, čiapky, kabáty aj topánky sa dajú vrstviť v ľubovoľnom poradí.",
+  "source": "generated",
+  "source_url": "https://about.roblox.com/newsroom/2021/10/bring-dynamic-self-metaverse-layered-clothing",
+  "source_excerpt": "Individual items like shirts, hats, outerwear, and shoes can be layered in any order",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-24"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-24",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "Tričko cez kabát",
+   "b": "Topánky na ušiach",
+   "c": "Čiapku na nohe"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ }
+]

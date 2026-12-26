@@ -1,0 +1,48 @@
+{
+ "keep": [
+  "684b0163-a476-41a3-92c1-2d86d4500bdf",
+  "2c2144e0-6449-4410-99b1-46d668c22913",
+  "5e7daa38-7189-406d-a012-ee767530e0ff",
+  "8f2e4972-9908-4e6b-a8f2-c9d24e6f1076",
+  "a000518e-a838-4cc9-b3a6-d321235e2c69",
+  "aaa2eaad-1004-4f81-96fd-5515215be6d6",
+  "283d7bbb-b9ca-451e-9b6a-8d74543b4a5d",
+  "c65ad98e-7420-4053-96ab-14066ca6d3f5",
+  "b93a3fad-898d-4009-965f-4f46527bfdf6",
+  "b373729c-5076-4bed-8923-8b3566efd710",
+  "074467de-90de-4362-b57c-2acaae241a65",
+  "287477dd-c412-430a-b7cf-d35993f27a97",
+  "5be3e8c3-5e54-4c0d-bedf-f144bd83617d",
+  "7b44b226-37dc-4d23-942f-218f7b782d2c",
+  "fc0d8d9d-fa6d-4e69-ba56-4f17c1c1edc0",
+  "2dd18dae-ea6a-447e-88d6-1ef3265f860e",
+  "0a5e7e0d-64b7-4901-b64f-3e0f3c24efd6",
+  "657e022d-c7c4-4511-a9e4-7ffdda001392",
+  "571c64fd-0331-451a-a192-3e48769e2ad0",
+  "7c84e45e-ffe1-43d4-a56e-88d350f702ae",
+  "a3d59208-1486-4db3-a416-d47ddc739e68",
+  "bba526b9-2d29-49d4-8092-826ee6256d5a"
+ ],
+ "drop": [
+  {
+   "id": "64b0b30f-d9d9-4842-a985-f2cc7fd28e5e",
+   "why": "dup_set",
+   "note": "Same fact as 684b0163. The 'if not other cats' lead-in also reads awkwardly.",
+   "pass": 1
+  },
+  {
+   "id": "0c941963-0c1d-417c-89ee-a3460b6ea627",
+   "why": "dup_live",
+   "note": "Already live: 'True or false: babies can get hiccups before they are even born?'",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "5e7daa38-7189-406d-a012-ee767530e0ff",
+   "field": "question",
+   "new": "Which famous New York skyscraper gets struck by lightning about twenty times a year?",
+   "why": "Fact is right (NWS: about 23 strikes a year). The King Kong climb is the film's climax, so I removed it to be safe. Identification works through the lightning clue and the New York skyscraper."
+  }
+ ]
+}

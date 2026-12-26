@@ -1,0 +1,66 @@
+{
+ "keep": [
+  "c49358a3-c919-43b9-ae82-097538aa2c3a",
+  "477adff4-9e9a-4b6d-9adf-d98c82fc4781",
+  "a0ecdb38-b20a-417c-a07b-b0bf8e2f59a5",
+  "7223022e-8329-400e-89cf-8e82c4b01f7c",
+  "ee06f7a9-4d78-4203-93eb-6f8064f82a49",
+  "e8cd8f2f-6d0c-4a3e-b801-28e621d9fd49",
+  "930ffb01-e19a-4a6d-883c-6ee14f00e1db",
+  "73f88933-94ca-463e-8fc4-349f799e2e95",
+  "9c6d5be1-2cb8-4711-a591-77f9d6dd0841",
+  "0139bbc0-b4fe-44db-ba7d-333bc89e187b",
+  "6eefb520-757b-47e3-b62f-2bad73fa4efa",
+  "082b99eb-efb4-45a8-9636-fb8d4cf07fc7",
+  "91b64940-7192-4026-931f-4e299c01f7c3",
+  "0c5e543f-9683-4e7b-987a-ca521413d044",
+  "e2ca638c-59e1-4de0-845f-098dab81b1f2",
+  "faba9fc1-4234-41d3-9dba-b11dcc192ab9",
+  "ce3da111-401a-4e45-8548-bca1cfd10b51",
+  "3460587b-f996-42ee-b149-a311dff542bb",
+  "121ee906-9baa-406f-87fd-c89ee64320ee",
+  "28577b5b-ef9b-4f44-8e85-07095a8dead1",
+  "ae31f9a4-8a91-428a-acbc-6ef3e9cc84d6",
+  "89a4b5aa-576e-473a-a69a-8fdd60a1a2cf",
+  "e7088ae4-6f5b-4e68-b9d6-98c47226b91e",
+  "0ee120ff-a461-4ebb-ae3a-f4602ba39a7d",
+  "dfeb6c8b-64f7-42ba-9732-b3b55da3e360",
+  "636e78d7-6847-415a-a590-d3372e09af9b",
+  "1166b9e8-846a-45a0-becf-17bf6a2e3361",
+  "6dc0ee69-425a-424d-8dff-4f78e52c6c11",
+  "f198eb16-4e70-4cfa-9da2-319fa3b121b3",
+  "c1b34670-1a94-4451-843e-2d11390fb379",
+  "08be0c97-630f-4590-b68e-8fddf13ac554",
+  "efb6e688-c569-45a1-b85c-3b1f2a0a3e6f",
+  "9d3ccd92-8fb5-4c6d-8a57-44292112c9fb",
+  "93e15679-6a0a-4442-9001-248ced427529",
+  "690a3991-fd2f-439c-846a-0b65f38a85a0",
+  "f6c59a1f-98b4-49d0-b78a-5b8161f9d83e",
+  "6c9648e5-0d74-4239-a84c-4ec856bc62bf",
+  "75d09c7d-54da-487e-ab91-db3e981b1f63",
+  "c3ece97e-91a2-4d72-9cf0-cf1b3c813c65",
+  "477a81c7-71d8-4f79-a9d4-6152f622349c"
+ ],
+ "drop": [
+  {
+   "id": "8292b336-c2a8-4390-8b43-eee5da071872",
+   "why": "violence",
+   "note": "The explanation dwells on Sims characters drowning from exhaustion",
+   "pass": 1
+  },
+  {
+   "id": "2f6e9f9e-f680-4d4f-8e06-7857694fd6be",
+   "why": "spoiler",
+   "note": "The explanation quotes Ken's late-film line about patriarchy not being about horses. That reveals a plot development and his arc. The only source is a tabloid. When in doubt, drop.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "75d09c7d-54da-487e-ab91-db3e981b1f63",
+   "field": "explanation",
+   "new": "Tvůrce soutěže Merv Griffin hrával šibenici se svou sestrou na rodinných výletech. V televizi k ní přidal velké kolo.",
+   "why": "Kolo štěstí vychází ze šibenice, což Wikipedie potvrzuje. Merv Griffin ji ale hrával se sestrou na rodinných výletech autem. Že to bylo jako dítě, stránka neříká, proto upravuji vysvětlení."
+  }
+ ]
+}

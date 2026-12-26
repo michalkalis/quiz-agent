@@ -14,7 +14,7 @@ set -a; source $MAIN/.env; set +a
 export OPENAI_API_KEY=sk-invalid-subscription-only-run
 unset ANTHROPIC_API_KEY OPENROUTER_API_KEY
 export LLM_GATEWAY=session GEN_PLAIN_STEM=1
-export LLM_ROLE_GEN=claude-opus-5-5 GENERATION_MODEL=claude-opus-5-5 GEN_ALT_SHARE=0 \
+export LLM_ROLE_GEN=claude-opus-5-6 GENERATION_MODEL=claude-opus-5-6 GEN_ALT_SHARE=0 \
   LLM_ROLE_CRITIQUE=claude-opus-5-5 CRITIQUE_MODEL=claude-opus-5-5 LLM_ROLE_FACTCHECK=claude-sonnet-5-5 \
   LLM_ROLE_DEDUP_JUDGE=claude-sonnet-5-5 VERIFY_MODEL=claude-opus-5-5 ANSWERABILITY_CHECK=1 \
   TOPICALITY_CLASSIFICATION=0 EXPIRY_CLASSIFICATION=0 CASUAL_PLAYER_GATE=off JUDGE_GATE=0 BEST_OF_N=0 \

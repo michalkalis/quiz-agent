@@ -7,7 +7,7 @@ import glob, json, subprocess, sys
 from pathlib import Path
 from quiz_shared.llm.session_cli import build_command, ensure_subscription_login, subprocess_env
 RUN = Path(__file__).parent; wave, lang = sys.argv[1], sys.argv[2]
-core = lambda l: [x for x in (RUN / "live" / f"live-{l}.txt").read_text().splitlines() if " | family-" not in x and (" | extra-" not in x or "-uk" in wave)]
+core = lambda l: [x for x in (RUN / "live" / f"live-{l}.txt").read_text().splitlines() if " | family-" not in x and (" | extra-" not in x or "-uk" in wave or wave.startswith("fun7"))]
 def merged(l):
     return [f"{q['question']} | {q['correct_answer']} | {q['category']}" for p in sorted(glob.glob(str(RUN / f"approved-fun*-{l}_*.json"))) if f"approved-{wave}_" not in p for q in json.loads(Path(p).read_text())]
 others = core(lang) + merged(lang) + (core("en") + merged("en") if lang in ("sk", "cs") else [])

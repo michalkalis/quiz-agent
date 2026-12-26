@@ -2,7 +2,7 @@
 //  PlaySoundButton.swift
 //  Hangs
 //
-//  #267 — sound questions: plays the clip on its own. A white pill on the
+//  #267 — sound questions: plays the clip on its own. A dark pill on the
 //  question card, plain text on the result (founder 2026-12-26: "decentnejšie").
 //
 
@@ -10,7 +10,7 @@ import SwiftUI
 
 struct PlaySoundButton: View {
     enum Look {
-        /// On a category card, in the look of the Repeat button beside it.
+        /// On a category card, right above the question text.
         case card
         /// On the result: no plate, as quiet as the source link.
         case quiet
@@ -24,7 +24,7 @@ struct PlaySoundButton: View {
     @ScaledMetric(relativeTo: .caption) private var glyphWidth: CGFloat = 16
 
     private enum Metrics {
-        static let pillHeight: CGFloat = 32
+        static let pillHeight: CGFloat = 34
         static let tapHeight: CGFloat = 44
     }
 
@@ -44,10 +44,10 @@ struct PlaySoundButton: View {
         switch look {
         case .card:
             content
-                .foregroundStyle(Theme.Hangs.Category.chipText)
+                .foregroundStyle(Theme.Hangs.Category.actionText)
                 .padding(.horizontal, Theme.Hangs.Spacing.sm)
                 .frame(minHeight: Metrics.pillHeight)
-                .background(Capsule().fill(Theme.Hangs.Category.chipFill))
+                .background(Capsule().fill(Theme.Hangs.Category.actionFill))
         case .quiet:
             content
                 .foregroundStyle(Theme.Hangs.Colors.muted)
@@ -68,7 +68,7 @@ struct PlaySoundButton: View {
     @ViewBuilder private var glyph: some View {
         switch phase {
         case .idle: Image(systemName: "play.fill")
-        case .loading: ProgressView().controlSize(.mini).tint(look == .card ? Theme.Hangs.Category.chipText : Theme.Hangs.Colors.muted)
+        case .loading: ProgressView().controlSize(.mini).tint(look == .card ? Theme.Hangs.Category.actionText : Theme.Hangs.Colors.muted)
         case .playing: Image(systemName: "speaker.wave.2.fill")
         }
     }

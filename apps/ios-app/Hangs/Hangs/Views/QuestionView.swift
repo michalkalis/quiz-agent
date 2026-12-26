@@ -512,9 +512,6 @@ struct QuestionView: View {
             }
         } content: {
             VStack(spacing: 0) {
-                if question.hasSound {
-                    playSound(noteColor: identity.style.text)
-                }
                 content()
                 answerTimeLine
             }
@@ -528,8 +525,21 @@ struct QuestionView: View {
         }
     }
 
-    /// #267 (founder 2026-12-26): only a small button above the question. Outside
-    /// the scroll region, so a long question that drifts to its end keeps it.
+    /// What the card's scroll region holds: the question and, for a sound
+    /// question, the "Play sound" pill right above its text (#267, founder
+    /// 2026-12-26). The pill stays outside the replay button: no button in a button.
+    @ViewBuilder private func stemContent(_ question: Question, minHeight: CGFloat = 0) -> some View {
+        if question.hasSound {
+            VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
+                playSound(noteColor: deckIdentity(question).style.text)
+                replayableQuestion(question)
+            }
+            .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .bottomLeading)
+        } else {
+            replayableQuestion(question, minHeight: minHeight)
+        }
+    }
+
     private func playSound(noteColor: Color) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             PlaySoundButton(look: .card, phase: viewModel.soundClipPhase, isEnabled: viewModel.canPlayQuestionSound) {
@@ -865,7 +875,7 @@ struct QuestionView: View {
         return questionCard(question) {
             GeometryReader { geo in
                 ScrollView(.vertical) {
-                    replayableQuestion(question)
+                    stemContent(question)
                         // The stem's NATURAL height, measured before the
                         // min-height frame below — measuring after it would feed
                         // the floor back into itself.
@@ -970,7 +980,7 @@ struct QuestionView: View {
             questionCard(question) {
                 GeometryReader { geo in
                     ScrollView(.vertical, showsIndicators: false) {
-                        replayableQuestion(question, minHeight: geo.size.height)
+                        stemContent(question, minHeight: geo.size.height)
                     }
                     .scrollPosition($stemScroll)
                     .onScrollGeometryChange(for: CGFloat.self) { g in

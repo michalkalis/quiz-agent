@@ -93,7 +93,7 @@ def _same_audience(column, value):
     return or_(column.is_(None), column == "adults")
 
 
-async def _identity_ids(session: AsyncSession, user_id: str) -> set[str]:
+async def identity_ids(session: AsyncSession, user_id: str) -> set[str]:
     """All ids of one person: the account plus every anon id linked to it.
 
     A signed-out device falls back to its linked anon id, so comparing raw ids
@@ -127,7 +127,7 @@ async def _find_source(
     )
 
     # Same player, same prompt again → new questions (founder 2026-11-02).
-    buyer_ids = await _identity_ids(session, order.user_id)
+    buyer_ids = await identity_ids(session, order.user_id)
     prior_own = await session.scalar(
         select(func.count())
         .select_from(o)

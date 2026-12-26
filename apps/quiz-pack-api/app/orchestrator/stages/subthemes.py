@@ -22,6 +22,13 @@ How it fits the #182 round walk (1 → 2 → 4 → 8 → 8 → rest, TopUpStage)
 - A planner failure (``None``) leaves the plan empty and the pack runs on the
   whole topic, as before. The order never fails because of the planner.
 
+Deepening (#228 228.2, ``PACK_DEEPEN``): when a round loses most of its
+questions, TopUpStage sets ``ctx.deepen_requested`` and the next round retires
+the sub-themes already tried, keeps the untried ones and fills the rest with
+new angles from the planner. The planner returns only angles a second check
+confirmed as inside the player's request; when it returns none, the plan stays
+as it was (fewer questions beat questions the player did not ask for).
+
 Arithmetic only, no model calls: the planner is the one judgment call.
 """
 
@@ -58,6 +65,13 @@ CHILD_MAX_QUOTA = 2
 # (a round of 8 is two or three calls).
 SUBTHEME_CONCURRENCY = 3
 
+# #228 228.2: planner calls for new angles per attempt, the wait for one of
+# them (it runs inside a round), and spare names asked for because the scope
+# check may reject some.
+MAX_DEEPENINGS = 2
+DEEPEN_TIMEOUT_S = 60.0
+SPARE_ANGLES = 2
+
 # Keys in `GenerationProvenance.extra`, persisted with the question row.
 SUBTHEME_KEY = "subtheme"
 PLAN_KEY = "subtheme_plan"
@@ -66,6 +80,16 @@ PLAN_KEY = "subtheme_plan"
 class SubthemeProposer(Protocol):
     async def propose_subthemes(
         self, request: str, language: str, count: int, audience: str | None = None
+    ) -> list[str] | None: ...
+
+    async def propose_angles(
+        self,
+        request: str,
+        language: str,
+        count: int,
+        tried: Sequence[str],
+        accepted: Sequence[str],
+        audience: str | None = None,
     ) -> list[str] | None: ...
 
 
@@ -120,8 +144,9 @@ def split_quotas(
 
 
 def restore_plan(questions: Sequence[Question]) -> list[dict[str, Any]] | None:
-    """The plan a previous attempt stamped onto its questions, if any."""
-    for q in questions:
+    """The plan a previous attempt stamped onto its questions, if any. The
+    newest stamp wins: a deepened plan (#228) replaces the first one."""
+    for q in reversed(questions):
         if stamp_of(q) is None:
             continue
         raw = q.generation_metadata.extra.get(PLAN_KEY)  # type: ignore[union-attr]
@@ -203,9 +228,70 @@ async def round_calls(
                     )
                 )
             return [(None, size)]
+    if ctx.deepen_requested:
+        ctx.deepen_requested = False
+        await _deepen(ctx, planner, request)
     if not ctx.subtheme_plan:
         return [(None, size)]
-    return allocate(ctx.subtheme_plan, ctx.questions, size)
+    calls = allocate(ctx.subtheme_plan, ctx.questions, size)
+    ctx.subthemes_tried.update(name for name, _ in calls if name)
+    return calls
+
+
+async def _deepen(ctx: OrderContext, planner: SubthemeProposer, request: str) -> None:
+    """Swap the tried sub-themes for new angles inside the request."""
+    if ctx.deepenings >= MAX_DEEPENINGS:
+        return
+    plan = ctx.subtheme_plan or []
+    done = Counter(stamp_of(q) for q in ctx.questions)
+    untried = [p for p in plan if p["name"] not in ctx.subthemes_tried]
+    # A retired sub-theme keeps what it delivered and is owed nothing more.
+    retired = [
+        {"name": p["name"], "quota": done.get(p["name"], 0)}
+        for p in plan
+        if p["name"] in ctx.subthemes_tried
+    ]
+    # An over-asking round (#228) is larger than the pack's remaining need;
+    # cover all of it, or the rest would go back to the whole topic.
+    need = max((ctx.pack_target or 0) - len(ctx.questions), ctx.target_count)
+    budget = need - sum(p["quota"] - done.get(p["name"], 0) for p in untried)
+    fresh: list[dict[str, Any]] = []
+    if budget > 0:
+        ctx.deepenings += 1
+        band = {"audience": ctx.audience} if is_child(ctx.audience) else {}
+        try:
+            names = await asyncio.wait_for(
+                planner.propose_angles(
+                    request,
+                    ctx.language,
+                    subtheme_count(budget, ctx.audience) + SPARE_ANGLES,
+                    [p["name"] for p in plan],
+                    [q.question for q in ctx.questions],
+                    **band,
+                ),
+                timeout=DEEPEN_TIMEOUT_S,
+            )
+        except Exception:  # a planner fault never fails the order
+            logger.warning(
+                "subthemes order_id=%s: deepening failed", ctx.order_id, exc_info=True
+            )
+            names = None
+        known = {p["name"].casefold() for p in plan}
+        names = [n for n in names or [] if n.casefold() not in known]
+        if not names:
+            logger.warning(
+                "subthemes order_id=%s: no new angle inside the request, "
+                "the plan stays as it was",
+                ctx.order_id,
+            )
+            return
+        fresh = split_quotas(names, budget, ctx.audience)
+        ctx.deepened_subthemes.update(p["name"] for p in fresh)
+    # New angles first on equal quotas: the first plan's yield was just poor.
+    ctx.subtheme_plan = retired + fresh + untried
+    logger.info(
+        "subthemes order_id=%s deepened plan=%s", ctx.order_id, ctx.subtheme_plan
+    )
 
 
 def _plan_from(

@@ -110,6 +110,17 @@ class _Planner:
         return None if self.names is None else self.names[:count]
 
 
+    # #228 228.2: angles the (scope-checked) planner offers when asked to deepen.
+    angles: list[str] | None = None
+
+    async def propose_angles(
+        self, request, language, count, tried, accepted, audience=None
+    ):
+        self.deepened = getattr(self, "deepened", [])
+        self.deepened.append((count, list(tried), list(accepted)))
+        return self.angles
+
+
 class _Store:
     """Embeddings + an empty corpus. Unscripted texts get random 256-dim
     vectors (pairwise cosine ~0.06 ± 0.06, far below 0.85)."""
@@ -152,6 +163,7 @@ def _walk(
     verify=None,
     customer_order: bool = True,
     in_pack_cosine: bool = True,
+    **topup: Any,
 ) -> TopUpStage:
     return TopUpStage(
         GenerationStage(gen, customer_order=customer_order, subtheme_planner=planner),
@@ -161,6 +173,7 @@ def _walk(
         composition_stage=CompositionStage(),
         persist_stage=persist or _FakePersistStage(),
         batch_schedule=(1, 2, 4, 8),
+        **topup,
     )
 
 
@@ -534,3 +547,157 @@ def test_child_quota_split_is_one_to_two_and_sums_to_the_budget(target: int) -> 
     quotas = [p["quota"] for p in subthemes.split_quotas(names, target - 1, band)]
     assert sum(quotas) == target - 1
     assert set(quotas) <= {1, 2}
+
+
+# ── #228 228.2 — deepening inside the request ────────────────────────────────
+# Intent: a narrow topic runs dry on its first sub-themes; asking them again
+# buys the same losses. The pack must move to new angles, and only to angles
+# the planner's scope check let through, because the player pays for the topic.
+
+DEEPER = [f"new angle {c}" for c in "KLMNOPQRSTUV"]
+
+
+class _DryThemesGate:
+    """Verification that lets nothing from the original sub-themes through."""
+
+    name = "verifying"
+
+    async def run(self, ctx: OrderContext, sink: Any) -> StageResult:
+        ctx.questions = [
+            q for q in ctx.questions if subthemes.stamp_of(q) not in SUBTHEMES
+        ]
+        return StageResult()
+
+
+@pytest.mark.usefixtures("subthemes_on")
+@pytest.mark.asyncio
+async def test_dry_subthemes_are_replaced_by_new_angles_and_the_pack_is_full() -> None:
+    gen, planner, ctx = _Generator(), _Planner(), _ctx()
+    planner.angles = DEEPER
+
+    result = await _run(
+        _walk(gen, planner, verify=_DryThemesGate(), deepen=True, max_rounds=8), ctx
+    )
+
+    assert len(ctx.questions) == 30
+    from_new = sum(n for name, n in _counts(ctx).items() if name in DEEPER)
+    assert from_new > 0
+    assert result.info["from_deepening"] == from_new
+    # The planner is told what to avoid: every used sub-theme and the pack.
+    _, tried, accepted = planner.deepened[0]
+    assert set(tried) == set(SUBTHEMES)
+    assert accepted
+    # A paid order may not keep buying planner calls.
+    assert len(planner.deepened) <= subthemes.MAX_DEEPENINGS
+
+
+@pytest.mark.usefixtures("subthemes_on")
+@pytest.mark.asyncio
+async def test_deepening_keeps_untried_subthemes_and_retires_tried_ones() -> None:
+    ctx = _ctx()
+    ctx.questions = [_question(i) for i in range(1, 4)]
+    ctx.subtheme_plan = [
+        {"name": "dry", "quota": 4},
+        {"name": "untried", "quota": 4},
+    ]
+    subthemes.stamp(ctx.questions[:1], "dry", ctx.subtheme_plan)
+    ctx.subthemes_tried = {"dry"}
+    ctx.deepen_requested = True
+    ctx.target_count = 8
+    planner = _Planner()
+    planner.angles = ["DRY", *DEEPER]  # a retired sub-theme must not come back
+
+    calls = await subthemes.round_calls(ctx, planner, "Harry Potter")
+
+    assert _quotas(ctx)["dry"] == 1  # what it delivered, nothing more owed
+    assert _quotas(ctx)["untried"] == 4
+    assert "DRY" not in _quotas(ctx)
+    assert all(name != "dry" for name, _ in calls)
+    assert sum(n for _, n in calls) == 8
+    assert (None, 8) not in calls
+
+
+@pytest.mark.usefixtures("subthemes_on")
+@pytest.mark.asyncio
+@pytest.mark.parametrize("angles", [None, []])
+async def test_no_confirmed_angle_leaves_the_plan_alone(angles) -> None:
+    """Nothing inside the request left to add: the pack goes on as before
+    rather than drifting to a topic the player did not order."""
+    ctx = _ctx()
+    ctx.questions = [_question(1)]
+    plan = [{"name": "dry", "quota": 4}]
+    ctx.subtheme_plan = plan
+    ctx.subthemes_tried = {"dry"}
+    ctx.deepen_requested = True
+    planner = _Planner()
+    planner.angles = angles
+
+    await subthemes.round_calls(ctx, planner, "Harry Potter")
+
+    assert ctx.subtheme_plan == plan
+
+
+@pytest.mark.usefixtures("subthemes_on")
+@pytest.mark.asyncio
+async def test_slow_or_broken_deepening_never_fails_the_order(monkeypatch) -> None:
+    monkeypatch.setattr(subthemes, "DEEPEN_TIMEOUT_S", 0.01)
+    planner = _Planner()
+    held = asyncio.Event()
+
+    async def _never(*args, **kwargs):
+        await held.wait()
+
+    planner.propose_angles = _never  # type: ignore[method-assign]
+    ctx = _ctx()
+
+    # Half the 8-question rounds are lost, enough to ask for new angles.
+    stage = _walk(
+        _Generator(), planner, verify=_FakeDropStage("verifying", 5),
+        deepen=True, max_rounds=10,
+    )
+    result = await _run(stage, ctx)
+
+    assert result.info["deepenings"] in range(1, subthemes.MAX_DEEPENINGS + 1)
+    assert result.info["from_deepening"] == 0
+    assert len(ctx.questions) >= 24
+
+
+@pytest.mark.usefixtures("subthemes_on")
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("deepen", "verify"),
+    [(False, _DryThemesGate()), (True, _FakeDropStage("verifying", 0))],
+)
+async def test_no_deepening_when_off_or_when_the_yield_is_good(deepen, verify) -> None:
+    planner, ctx = _Planner(), _ctx()
+    planner.angles = DEEPER
+    try:
+        await _run(_walk(_Generator(), planner, verify=verify, deepen=deepen), ctx)
+    except ValueError:
+        assert not deepen  # today's outcome of a dry topic: below the floor
+    assert not hasattr(planner, "deepened")
+
+
+def test_a_retry_resumes_the_deepened_plan() -> None:
+    old, new = [{"name": "dry", "quota": 4}], [{"name": "new angle", "quota": 3}]
+    first, later = _question(1), _question(2)
+    subthemes.stamp([first], "dry", old)
+    subthemes.stamp([later], "new angle", new)
+    assert subthemes.restore_plan([first, later]) == new
+
+
+@pytest.mark.parametrize("on", [False, True])
+def test_worker_uses_the_new_steps_only_when_switched_on(monkeypatch, on) -> None:
+    """#228: both steps wait for the five-topic trial, so merging or deploying
+    the code alone must not change what paying players get."""
+    from app.orchestrator.stages.library_fill import LibraryFill
+    from app.worker.tasks import _build_stages as build_worker_stages
+
+    for name in ("PACK_DEEPEN", "PACK_LIBRARY_FILL"):
+        monkeypatch.setenv(name, "1") if on else monkeypatch.delenv(name, raising=False)
+    keys = ("generator", "fact_verifier", "scorer", "fact_sourcer", "session_factory")
+    ctx = {k: object() for k in keys} | {"question_store": _Store()}
+    walk = next(s for s in build_worker_stages(ctx) if isinstance(s, TopUpStage))
+
+    assert walk._deepen is on
+    assert isinstance(walk._library_fill, LibraryFill) is on

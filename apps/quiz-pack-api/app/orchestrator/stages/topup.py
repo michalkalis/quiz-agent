@@ -36,6 +36,7 @@ questions exist yet, so nothing is spent).
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import math
 import time
@@ -46,8 +47,10 @@ from app.generation.advanced_generator import is_output_blocked
 from app.orchestrator.context import OrderContext, StageResult
 from app.orchestrator.progress_sink import ProgressSink
 from app.orchestrator.stages.dedup import DEFAULT_FACT_JACCARD_THRESHOLD
+from app.orchestrator.stages.library_fill import LibraryFill, pack_copy
 from app.orchestrator.stages.spent_facts import filter_spent_facts
 from app.orchestrator.stages.strictness import NO_STRICTNESS, Strictness
+from app.orchestrator.stages.subthemes import stamp_of
 
 logger = logging.getLogger(__name__)
 
@@ -74,6 +77,14 @@ MAX_TOPUP_ROUNDS = 2
 # cap bounds a single generation call.
 MIN_SURVIVAL_RATE = 0.25
 DEFAULT_MAX_ASK = 16
+
+# #228 228.2: a round of at least this many questions that keeps less than this
+# share means the sub-themes are running dry. A popular topic keeps about half
+# (measured 2026-11-04); a smaller round says nothing about the topic.
+DEEPEN_BELOW_SURVIVAL = 0.4
+DEEPEN_MIN_ASKED = 4
+# #228 228.4: longest the pack waits for library questions.
+LIBRARY_FILL_TIMEOUT_S = 60.0
 
 
 async def _run_substage(stage, ctx: OrderContext, sink: ProgressSink) -> StageResult:
@@ -110,6 +121,9 @@ class TopUpStage:
         time_budget_s: float | None = None,
         clock: Callable[[], float] = time.monotonic,
         language_stage=None,
+        deepen: bool = False,
+        library_fill: LibraryFill | None = None,
+        library_deadline_s: float | None = None,
     ) -> None:
         # #170 D6 — the same per-category profile DedupStage consults, so the
         # spent-fact filter and the dedup content check read ONE value (the
@@ -151,6 +165,12 @@ class TopUpStage:
         # PACK_LANGUAGE_FIX: incremental walk only — fixes each round's tail
         # right before it is persisted (saved questions never change).
         self._language_stage = language_stage
+        # #228, incremental walk only: ask for new angles after a poor round
+        # (PACK_DEEPEN) and fill the last seats from the library
+        # (PACK_LIBRARY_FILL).
+        self._deepen = deepen
+        self._library_fill = library_fill
+        self._library_deadline_s = library_deadline_s
 
     def _batch_size(self, round_index: int, resumed: bool) -> int:
         # A resumed attempt already has a playable prefix — skip the ramp.
@@ -200,6 +220,47 @@ class TopUpStage:
         await sink.publish(
             event_id, "round", min(int(ctx.locked_count / target * 100), 99), info=info
         )
+
+    async def _fill_from_library(
+        self, ctx: OrderContext, sink: ProgressSink, rounds: int, elapsed: float
+    ) -> None:
+        """#228 228.4: seat fitting approved questions on the free places.
+        Finding them is an extra: a fault or a slow answer leaves the pack as
+        it is."""
+        if self._library_deadline_s is not None and elapsed > self._library_deadline_s:
+            logger.warning(
+                "library fill order_id=%s skipped: no time left", ctx.order_id
+            )
+            return
+        own = ctx.questions
+        try:
+            async with asyncio.timeout(LIBRARY_FILL_TIMEOUT_S):
+                found = await self._library_fill.find(ctx)
+                if not found:
+                    return
+                # Same duplicate checks and caps as a generated round. Quality
+                # and fact checks were passed when the question was approved.
+                ctx.questions = own + found
+                await _run_substage(self._dedup_stage, ctx, sink)
+                if self._composition_stage is not None:
+                    await _run_substage(self._composition_stage, ctx, sink)
+                fitting = ctx.questions[len(own):]
+        except Exception:
+            logger.warning(
+                "library fill order_id=%s failed, the pack stays short",
+                ctx.order_id,
+                exc_info=True,
+            )
+            return
+        finally:
+            ctx.questions = own
+        copies = [pack_copy(q) for q in fitting[: ctx.target_count - len(own)]]
+        if not copies:
+            return
+        ctx.questions = own + copies
+        await self._persist_stage.persist_batch(ctx, copies)
+        ctx.locked_count = len(ctx.questions)
+        await self._emit_round(sink, ctx, rounds)
 
     async def run(self, ctx: OrderContext, sink: ProgressSink) -> StageResult:
         target = ctx.target_count
@@ -330,6 +391,12 @@ class TopUpStage:
                 survived = len(ctx.questions) - n_old
                 asked_total += shortfall
                 survived_total += max(survived, 0)
+                if (
+                    self._deepen
+                    and shortfall >= DEEPEN_MIN_ASKED
+                    and survived < shortfall * DEEPEN_BELOW_SURVIVAL
+                ):
+                    ctx.deepen_requested = True
                 if len(ctx.questions) > target:
                     # Asked for extra on purpose; the pack holds what was bought.
                     surplus += len(ctx.questions) - target
@@ -377,6 +444,15 @@ class TopUpStage:
                 + (" — time budget reached" if out_of_time else "")
             )
 
+        from_library = 0
+        # After the floor check on purpose: the library completes a pack that
+        # is good enough to deliver, it never rescues one that is not (that one
+        # is retried and keeps its seats for the player's own questions).
+        if incremental and self._library_fill is not None and final_count < target:
+            await self._fill_from_library(ctx, sink, rounds, self._clock() - started)
+            from_library = len(ctx.questions) - final_count
+            final_count = len(ctx.questions)
+
         info = {
             "final_count": final_count,
             "target_count": target,
@@ -389,6 +465,11 @@ class TopUpStage:
             info["survived_total"] = survived_total
             info["surplus"] = surplus
             info["out_of_time"] = out_of_time
+            info["deepenings"] = ctx.deepenings
+            info["from_deepening"] = sum(
+                stamp_of(q) in ctx.deepened_subthemes for q in ctx.questions
+            )
+            info["from_library"] = from_library
             pack = await self._persist_stage.finalize(ctx, "complete")
             if pack is None:
                 raise RuntimeError("incremental pipeline finished without a pack")

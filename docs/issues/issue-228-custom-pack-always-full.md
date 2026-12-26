@@ -1,7 +1,7 @@
 # #228 — Vlastný balík: vždy plný + menší balík s 10 otázkami
 
 **Triage:** enhancement · ready-for-agent
-**Status:** 228.1 nasadené 2026-11-05 (PR #742); zvyšok čaká
+**Status:** 228.1 nasadené 2026-11-05 (PR #742); 228.2 a doplnenie z knižnice (228.4) sú v kóde od 2026-12-26, vypnuté do skúšky 228.7; zvyšok čaká
 **Založené:** 2026-11-04 (founder)
 **Súvisí:** #227 — Trubbo Max (závisí od tohto), #182 — custom pack hrateľný od prvej otázky (rampa dávok), #143 — Custom-pack COGS reduction, #225 — rovnaké zadanie = hotové otázky, #229 — kontrola vyhľadávania a duplicít
 
@@ -77,12 +77,15 @@ Na objednávke: počet kôl, úspešnosť za kolo, počet z prehĺbenia / z kni�
 
 ## Úlohy
 - [x] 228.1 prispôsobené generovanie + rozpočet (1) + analytika — PR #742, nasadené 11-05. Naostro (prod nastavenie, sk): Harry Potter 30/30 (predtým 24), ~$3,00 bez hlasu, 26 min; slovenské hrady 30/30 (predtým 16, zlyhanie), ~$4,25 bez hlasu, 31 min. Úzka téma je drahšia, ako počítala ekonomika Max ($3,5 na balík) → prepočítať v 227.0. Výber 10 | 30 na obrazovke: variant B (#227).
-- [ ] 228.2 prehĺbenie v rámci zadania (2)
+- [x] 228.2 prehĺbenie v rámci zadania (2): kód hotový 2026-12-26, **vypnuté** (`PACK_DEEPEN=1` zapne, potrebuje `PACK_SUBTHEMES`). Keď z kola aspoň 4 otázok prejde menej než 40 %, ďalšie kolo odloží už skúšané podtémy, nechá neskúšané a doplní nové uhly; druhé volanie modelu overí, že patria celé do zadania. Najviac 2× na pokus. Keď sa nič nepotvrdí, plán ostáva.
 - [ ] 228.3 lepší model na kontrolu odpovedateľnosti (3): porovnanie na zahodených otázkach z meraní (presnosť pri nejasných otázkach sa nesmie zhoršiť), potom výmena; founder smer schválil 11-05
-- [ ] 228.4 doplnenie z knižnice + doplnenie dodatočne (4, 5)
+- [~] 228.4 doplnenie z knižnice + doplnenie dodatočne (4, 5)
+  - [x] z knižnice (4): kód hotový 2026-12-26, **vypnuté** (`PACK_LIBRARY_FILL=1` zapne). Tri podmienky podľa [auditu vyhľadávania](../research/vector-search-dedup-audit-2026-12-02.md) (časť 4): zadanie ≥ 0,50 en / ≥ 0,55 inak, 0,65–0,85 k otázke v balíku, model potvrdí. Len schválené, nestiahnuté otázky, ktoré hráč nehral ani nedostal v inom balíku; keď sa história nedá prečítať, nedoplní sa nič. Predpoklad: dopĺňa sa len balík, ktorý má aspoň 80 % vlastných otázok (inak by knižnica nahrádzala to, za čo hráč platí); pod 80 % platí dnešné opakovanie a vrátenie peňazí.
+  - Známe obmedzenie: hráč môže tú istú otázku neskôr dostať v bežnej hre, lebo balíky sa do histórie nezapisujú.
+  - [ ] doplnenie dodatočne a hranica vrátenia peňazí ~10 otázok (5): mení, kedy sa vracajú peniaze, preto až po skúške 228.7
 - [ ] 228.5 otázky navyše do korpusu (6)
 - [ ] 228.6 `pack_10`: meranie nákladu, ASC produkt, appka (7). Appka hotová (variant B: prepínač 10 | 30 v karte zhrnutia, cena zo StoreKitu, `question_count` v `purchase_result`); prepínač sa ukáže až keď StoreKit vráti `pack_10`, dovtedy ostáva len 30.
-- [ ] 228.7 overenie: 5 tém (2 úzke, 2 bežné, 1 osobná) sk/cs/en → vždy 30, kvalita bez zmeny
+- [ ] 228.7 overenie: 5 tém (2 úzke, 2 bežné, 1 osobná) sk/cs/en → vždy 30, kvalita bez zmeny. Spustiť s `PACK_DEEPEN=1` a `PACK_LIBRARY_FILL=1`, pozrieť nové uhly a každú otázku z knižnice (`library_question_id`), potom rozhodnúť o zapnutí. Platená skúška: strop nákladov ešte nie je schválený.
 
 ## TODO detail (migrované z TODO.md 2026-12-25)
 

@@ -43,6 +43,8 @@ OMITTABLE_KEYS = {
     "option_labels",
     # #256.2: only present (true) when a stored fact-check record exists.
     "fact_checked",
+    # #267: only present for a borrowed sound clip.
+    "media_credit",
 }
 # Answer-bearing fields that must not even exist as properties on the schema.
 # `headline_answer` is the gist the evaluator scores against, so listing it as

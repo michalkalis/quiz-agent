@@ -86,6 +86,13 @@ class CreateSessionRequest(BaseModel):
         default=False,
         description="Whether image-type questions may be served (#68, default off)",
     )
+    include_sounds: bool = Field(
+        default=False,
+        description=(
+            "Whether sound questions may be served (#267, default off). The app "
+            "sends it only when it reads questions aloud; older builds never do."
+        ),
+    )
     skip_local_questions: bool = Field(
         default=False,
         description=(

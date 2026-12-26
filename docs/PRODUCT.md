@@ -111,4 +111,4 @@ How it is done: [release flow](setup/release-flow.md).
 
 ## Decided against, for now
 
-Do not propose these again unless the founder reopens them: a hosted or conversational quiz, push notifications, streaks, home screen widget, Live Activity, interrupting Trubbo while it speaks, music clips in questions, loyalty gifts and stamps, paid categories, quiz as a service for companies, question translation on screen.
+Do not propose these again unless the founder reopens them: a hosted or conversational quiz, push notifications, streaks, home screen widget, Live Activity, interrupting Trubbo while it speaks, clips of real songs in questions (our own and free sounds are open since 2026-12-26, #267 — sound questions), loyalty gifts and stamps, paid categories, quiz as a service for companies, question translation on screen.

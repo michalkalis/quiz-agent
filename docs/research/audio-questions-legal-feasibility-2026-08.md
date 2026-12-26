@@ -1,5 +1,7 @@
 # Research: Audio otázky — čo sa dá legálne prehrávať v kvíze
 
+> Právne závery spresnil [prieskum z 26. 12. 2026](image-audio-questions-legal-2026-12-26.md); kde sa líšia, platí novší.
+
 **Dátum:** 2026-08-27 | **Zadanie:** founder 2026-08-19 — znova preveriť možnosti prehrávania zvukových ukážok v kvízových otázkach: pesničky, film/TV, voľné zvuky a ďalšie typy. Právne posúdenie + použiteľné zdroje/API per kategória + odporúčanie pre komerčnú freemium iOS appku (EU/SK jurisdikcia, App Store).
 
 ## Executive Summary

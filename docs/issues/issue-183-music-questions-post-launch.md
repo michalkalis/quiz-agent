@@ -10,6 +10,8 @@ Oprava 2026-09-18 (po augustovom researchi): Apple podmienky ukážok zakazujú 
 
 Research: [ai-music-licensing-quiz.md](../research/ai-music-licensing-quiz.md) · [audio-questions-legal-feasibility-2026-08.md](../research/audio-questions-legal-feasibility-2026-08.md)
 
+Doplnenie 2026-12-26: pravidlá App Store (5.2.5) zakazujú ukážky Apple Music v hre výslovne; ElevenLabs Music má na bežných plánoch strop príjmov pre hry; SOZA má verejnú sadzbu pre skladby v aplikáciách. Celý prehľad: [právny prieskum obrázkov a zvukov](../research/image-audio-questions-legal-2026-12-26.md).
+
 ## Rozhodnutie pre foundera (po launchi)
 
 | Cesta | Čo hráč dostane | Riziko |

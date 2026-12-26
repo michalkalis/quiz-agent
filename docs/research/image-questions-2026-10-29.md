@@ -1,5 +1,7 @@
 # Obrázkové otázky v Trubbo
 
+> Právne závery spresnil [prieskum z 26. 12. 2026](image-audio-questions-legal-2026-12-26.md); kde sa líšia, platí novší.
+
 Rešerš 2026-10-29 · bez generovania otázok, bez míňania API kreditov (len webové vyhľadávanie a čítanie kódu).
 Nadväzuje na #98 — geografické otázky kreslené priamo v appke a #68 — predvolené nastavenia pre jazdu.
 

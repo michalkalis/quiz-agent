@@ -145,6 +145,9 @@ enum AnalyticsEvent: Equatable {
     case shareSheetClosed(content: ShareSheetContent, completed: Bool, channel: ShareChannel?)
     /// A player changed a setting; `value` is a bool, a number or an enum code, never text.
     case settingChanged(setting: String, value: AnalyticsValue)
+    /// #263.8 (TestFlight only): a quiz records the read-out on its own;
+    /// `quiz` = which recordable quiz of this build it is (3 or 4).
+    case readoutAutoRecording(quiz: Int)
 
     var name: String {
         switch self {
@@ -202,6 +205,7 @@ enum AnalyticsEvent: Equatable {
         case .paywallProductsMissing: "paywall_products_missing"
         case .shareSheetClosed: "share_sheet_closed"
         case .settingChanged: "setting_changed"
+        case .readoutAutoRecording: "readout_auto_recording"
         }
     }
 
@@ -344,6 +348,8 @@ enum AnalyticsEvent: Equatable {
             [("content", .string(content.rawValue)), ("completed", .bool(completed)), ("channel", channel.map { .string($0.rawValue) })]
         case let .settingChanged(setting, value):
             [("setting", .string(setting)), ("value", value)]
+        case let .readoutAutoRecording(quiz):
+            [("quiz", .int(quiz))]
         }
         return pairs.reduce(into: [:]) { result, pair in
             if let value = pair.1 { result[pair.0] = value }

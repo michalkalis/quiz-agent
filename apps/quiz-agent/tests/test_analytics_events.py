@@ -289,6 +289,15 @@ async def test_home_voice_start_carries_nothing():
     assert clean_properties(CLIENT_EVENTS["home_voice_start"], {"name": "x"}) == {}
 
 
+async def test_readout_auto_recording_keeps_only_the_quiz_number():
+    # #263.8: counts the TestFlight quizzes that recorded the read-out on their
+    # own (the 3rd and 4th recordable quiz of a build); without the allowlist
+    # entry the server would drop every one and the schedule would look dead.
+    assert clean_properties(
+        CLIENT_EVENTS["readout_auto_recording"], {"quiz": 3, "route": "car"}
+    ) == {"quiz": 3}
+
+
 async def test_quick_game_events_keep_only_the_mode():
     # #224.8: compares skipping and finishing in the quick quiz with the
     # normal flow, and whether the switch gets used; nothing else rides along.

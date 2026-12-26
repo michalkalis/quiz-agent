@@ -364,6 +364,9 @@ _CLIENT_EVENT_KEYS: dict[str, frozenset[str]] = {
     "voice_experiment_guard": frozenset(
         {"flag", "reason", "from_route", "to_route", "exp_gen"}
     ),
+    # #263.8 (TestFlight only): a quiz records the microphone while the app
+    # reads, on its own; quiz = which recordable quiz of the build (3 or 4).
+    "readout_auto_recording": frozenset({"quiz"}),
 }
 
 CLIENT_EVENTS: dict[str, frozenset[str]] = {

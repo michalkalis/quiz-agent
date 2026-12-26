@@ -114,7 +114,8 @@ struct ResultView: View {
             onSettings: { showQuizSettings = true },
             onReportQuestion: reportQuestionAction,
             onFeedback: ratingEntry?.isEnabled == true ? ratingEntry?.openFeedback : nil,
-            onRateQuestion: rateQuestionAction
+            onRateQuestion: rateQuestionAction,
+            recordsReadout: viewModel.recordsReadoutAutomatically
         )
         // #155 (TestFlight/Debug only), via the ⋯ menu since #188 G9 — the
         // floating chips were what the counter collided with.

@@ -554,6 +554,30 @@ def pack_topup_time_budget_s() -> float:
     return float(_int_env("PACK_TOPUP_TIME_BUDGET_S", default=int(stage_timeout * 0.8)))
 
 
+def pack_deepen() -> bool:
+    """#228 228.2: when a customer round loses most of its questions, the next
+    rounds get new angles inside the player's request
+    (``orchestrator/stages/subthemes.py``). Needs ``PACK_SUBTHEMES``. OFF until
+    the five-topic trial (228.7); ``PACK_DEEPEN=1`` turns it on, OFF is
+    behaviour-identical to before."""
+    return _truthy(os.getenv("PACK_DEEPEN"))
+
+
+def pack_library_fill() -> bool:
+    """#228 228.4: the last missing questions of a customer pack that would be
+    delivered short come from closely matching approved questions
+    (``orchestrator/stages/library_fill.py``). OFF until the five-topic trial
+    (228.7); ``PACK_LIBRARY_FILL=1`` turns it on."""
+    return _truthy(os.getenv("PACK_LIBRARY_FILL"))
+
+
+def pack_library_deadline_s() -> float:
+    """#228 228.4: the library fill starts only this early in the stage. It is
+    an extra, so it must never push an order that can already be delivered over
+    ``STAGE_TIMEOUT_SECONDS``: two minutes stay free for it and the saving."""
+    return float(os.getenv("STAGE_TIMEOUT_SECONDS", "1200") or 1200) - 120.0
+
+
 def pack_subthemes() -> bool:
     """#203 203.9 changes 2 + 4: split a customer pack into narrow sub-themes
     (3-4 questions each) and drop a question whose embedding cosine to one

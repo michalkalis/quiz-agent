@@ -79,6 +79,15 @@ class OrderContext:
     # concurrently with round 1.
     subtheme_plan: list[dict[str, Any]] | None = None
     subtheme_task: Any = None
+    # #228 228.2 (PACK_DEEPEN): TopUpStage saw a round mostly lost to the gates
+    # and asks the next round for new angles inside the request.
+    deepen_requested: bool = False
+    # Planner calls spent on new angles so far (bounded per attempt).
+    deepenings: int = 0
+    # Sub-themes that already had a generation call in this attempt.
+    subthemes_tried: set[str] = field(default_factory=set)
+    # Names that came from deepening, for the order's analytics.
+    deepened_subthemes: set[str] = field(default_factory=set)
     # #203 203.9 change 4: question id → question embedding, in memory only
     # (pack rows are persisted without embeddings), for the in-pack cosine.
     pack_embeddings: dict[str, list[float]] = field(default_factory=dict)

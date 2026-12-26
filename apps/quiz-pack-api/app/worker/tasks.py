@@ -31,6 +31,7 @@ from app.orchestrator.progress_sink import DBProgressSink
 from app.orchestrator.stages.dedup import IN_PACK_JUDGE_MAX_CALLS
 from app.orchestrator.stages.grayzone_judge import GrayZoneJudge
 from app.orchestrator.stages.language_fix import LanguageFixStage
+from app.orchestrator.stages.library_fill import LibraryFill
 from app.orchestrator.stages.persist import fail_pack_in_session
 from app.orchestrator.stages import (
     AnswerabilityStage,
@@ -166,6 +167,13 @@ def _build_stages(ctx: Dict[str, Any]) -> list[Stage]:
                 language_stage=(
                     LanguageFixStage() if feature_flags.pack_language_fix() else None
                 ),
+                deepen=feature_flags.pack_deepen(),
+                library_fill=(
+                    LibraryFill(session_factory, ctx["question_store"])
+                    if feature_flags.pack_library_fill()
+                    else None
+                ),
+                library_deadline_s=feature_flags.pack_library_deadline_s(),
             ),
         ]
     stages += [

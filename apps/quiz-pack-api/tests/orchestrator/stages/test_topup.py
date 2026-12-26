@@ -720,3 +720,114 @@ async def test_blocked_topup_still_fails_loud(initial, floor, message) -> None:
         await _blocked_stage(_BlockedGenStage(message), floor_fraction=floor).run(
             ctx, _RecordingSink()
         )
+
+
+# ── #228 228.4 — the last seats from the library ─────────────────────────────
+# Intent (founder 2026-11-05): "ideálne by sa fakt nemalo dopĺňať". The library
+# completes a pack that would be delivered short, never replaces generation,
+# never rescues a pack below the floor, and never breaks a deliverable order.
+
+
+class _FakeLibrary:
+    def __init__(self, count: int = 0, exc: Exception | None = None) -> None:
+        self.found = [_stub_question(f"library {i}") for i in range(count)]
+        self.exc = exc
+        self.calls = 0
+
+    async def find(self, ctx: OrderContext) -> list[Question]:
+        self.calls += 1
+        if self.exc:
+            raise self.exc
+        return self.found
+
+
+def _short_stage(persist, library, survive: int, **kw) -> TopUpStage:
+    """A 10-pack whose single round keeps `survive` questions."""
+    return TopUpStage(
+        _FakeGenStage(),
+        _FakeKeepStage("verifying", survive),
+        _FakeDropStage("scoring", 0),
+        _PassthroughDedupStage(),
+        persist_stage=persist,
+        batch_schedule=(10,),
+        max_rounds=0,
+        library_fill=library,
+        **kw,
+    )
+
+
+@pytest.mark.asyncio
+async def test_library_fills_only_the_missing_seats_with_copies() -> None:
+    library, persist = _FakeLibrary(5), _FakePersistStage()
+    ctx = _make_ctx(target_count=10, initial=0)
+
+    result = await _short_stage(persist, library, 8).run(ctx, _CountingSink())
+
+    assert len(ctx.questions) == ctx.locked_count == 10
+    assert result.info["from_library"] == 2
+    saved = persist.batches[-1]
+    # Copies: the approved corpus row keeps its id and stays in the library.
+    assert [q.question for q in saved] == ["library 0", "library 1"]
+    assert not {q.id for q in saved} & {q.id for q in library.found}
+    assert persist.finalized == "complete"
+
+
+@pytest.mark.asyncio
+async def test_library_is_not_touched_when_the_pack_is_full() -> None:
+    library = _FakeLibrary(5)
+    ctx = _make_ctx(target_count=10, initial=0)
+    await _short_stage(_FakePersistStage(), library, 10).run(ctx, _CountingSink())
+    assert library.calls == 0
+
+
+@pytest.mark.asyncio
+async def test_library_never_rescues_a_pack_below_the_floor() -> None:
+    """Such an order is retried; its seats stay free for own questions."""
+    library, persist = _FakeLibrary(10), _FakePersistStage()
+    ctx = _make_ctx(target_count=10, initial=0)
+    with pytest.raises(ValueError, match="pack shortfall"):
+        await _short_stage(persist, library, 5).run(ctx, _CountingSink())
+    assert library.calls == 0
+    assert sum(len(b) for b in persist.batches) == 5
+
+
+@pytest.mark.asyncio
+async def test_library_fault_still_delivers_the_pack() -> None:
+    persist = _FakePersistStage()
+    ctx = _make_ctx(target_count=10, initial=0)
+    stage = _short_stage(persist, _FakeLibrary(exc=RuntimeError("db down")), 8)
+    result = await stage.run(ctx, _CountingSink())
+    assert len(ctx.questions) == 8
+    assert result.info["from_library"] == 0
+    assert persist.finalized == "complete"
+
+
+@pytest.mark.asyncio
+async def test_slow_library_still_delivers_the_pack(monkeypatch) -> None:
+    import asyncio
+
+    monkeypatch.setattr("app.orchestrator.stages.topup.LIBRARY_FILL_TIMEOUT_S", 0.01)
+    library, persist = _FakeLibrary(5), _FakePersistStage()
+
+    async def _never(ctx):
+        await asyncio.Event().wait()
+
+    library.find = _never  # type: ignore[method-assign]
+    ctx = _make_ctx(target_count=10, initial=0)
+    await _short_stage(persist, library, 8).run(ctx, _CountingSink())
+    assert len(ctx.questions) == 8
+    assert persist.finalized == "complete"
+
+
+@pytest.mark.asyncio
+async def test_library_is_skipped_when_the_stage_is_almost_out_of_time() -> None:
+    """The extra must not push a deliverable order over the stage timeout."""
+    library, persist = _FakeLibrary(5), _FakePersistStage()
+    ticks = iter(range(0, 10_000, 100))
+    ctx = _make_ctx(target_count=10, initial=0)
+    stage = _short_stage(
+        persist, library, 8, library_deadline_s=50, clock=lambda: next(ticks)
+    )
+    await stage.run(ctx, _CountingSink())
+    assert library.calls == 0
+    assert persist.finalized == "complete"

@@ -381,6 +381,13 @@ def build_stages(
             pack_store = PersistStage(AsyncSessionLocal)
         else:
             pack_store = InMemoryPackStage()
+        library_fill = None
+        if feature_flags.pack_library_fill():
+            # Reads the live corpus even on a dry run (needs DATABASE_URL).
+            from app.db.session import AsyncSessionLocal
+            from app.orchestrator.stages.library_fill import LibraryFill
+
+            library_fill = LibraryFill(AsyncSessionLocal, dedup_store)
         return [
             sourcing,
             TopUpStage(
@@ -395,6 +402,9 @@ def build_stages(
                 max_rounds=feature_flags.pack_topup_extra_rounds(),
                 max_ask=feature_flags.pack_max_ask(),
                 time_budget_s=feature_flags.pack_topup_time_budget_s(),
+                deepen=feature_flags.pack_deepen(),
+                library_fill=library_fill,
+                library_deadline_s=feature_flags.pack_library_deadline_s(),
                 **({} if floor_fraction is None else {"floor_fraction": floor_fraction}),
             ),
         ]

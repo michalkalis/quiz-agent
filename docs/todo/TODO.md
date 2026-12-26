@@ -51,7 +51,7 @@
 
 ### Hra a appka
 
-- [ ] **#228 — Vlastný balík vždy plný**: balík s 10 otázkami aj viac otázok na začiatku sú hotové. Ostáva prehĺbenie témy, doplnenie z knižnice a overenie na piatich témach. [plán](../issues/issue-228-custom-pack-always-full.md)
+- [~] **#228 — Vlastný balík vždy plný**: prehĺbenie témy a doplnenie z knižnice sú v kóde, ale vypnuté. Ostáva skúška na piatich témach (platená, treba schváliť strop), potom zapnutie, a lepší model na kontrolu odpovedateľnosti. [plán](../issues/issue-228-custom-pack-always-full.md)
 - [ ] **#227 — Trubbo Max**: 119,99 € mesačne, 20 vlastných balíkov, robiť po #228 (balík vždy plný). Plán hotový, nezačaté. [plán](../issues/issue-227-trubbo-max.md)
 - [ ] **Vlastný balík: „spokojný / upraviť zadanie“** po prvej otázke, vrátane vrátenia peňazí. Prieskum, nadväzuje na #182 — hrať hneď po prvej otázke. [plán](../issues/issue-182-incremental-pack-play.md)
 - [ ] **#117 — Hlasové „štart“ spustí balík, na ktorý sa pozeráš**. [plán](../issues/issue-117-voice-start-pack-context.md)

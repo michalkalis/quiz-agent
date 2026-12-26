@@ -246,6 +246,19 @@ async def test_unreadable_history_offers_nothing(session, session_factory, monke
 
 
 @pytest.mark.asyncio
+async def test_unreadable_identity_offers_nothing(session, session_factory, monkeypatch) -> None:  # noqa: F811
+    """Without the linked ids a question played signed out would look new."""
+    order = await _order(session)
+    session.add(_row("fits"))
+    await session.commit()
+    monkeypatch.setattr(
+        "app.pack_reuse._IDENTITY_QUERY", text("SELECT :uid FROM no_identities")
+    )
+    with pytest.raises(Exception, match="no_identities"):
+        await _found(session_factory, _ctx(order))
+
+
+@pytest.mark.asyncio
 async def test_a_copy_is_an_ordinary_pack_row_and_the_original_stays(session, session_factory) -> None:  # noqa: F811
     order = await _order(session)
     original = _row("fits", usage_count=7, reviewed_by="founder", explanation="why")

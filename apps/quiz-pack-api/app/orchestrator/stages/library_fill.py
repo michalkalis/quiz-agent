@@ -143,7 +143,7 @@ class LibraryFill:
             order = await session.get(GenerationOrder, ctx.order_id)
             # No owner (an admin order, a CLI trial) means no history to respect.
             if order is not None and order.user_id:
-                ids = sorted(await identity_ids(session, order.user_id))
+                ids = sorted(await identity_ids(session, order.user_id, strict=True))
                 stmt = stmt.where(_NEW_TO_PLAYER.bindparams(ids=ids))
             rows = await session.scalars(stmt.order_by(distance).limit(MAX_CANDIDATES))
             return [row_to_question(r) for r in rows]

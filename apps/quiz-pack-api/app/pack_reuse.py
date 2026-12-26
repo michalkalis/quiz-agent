@@ -93,17 +93,22 @@ def _same_audience(column, value):
     return or_(column.is_(None), column == "adults")
 
 
-async def identity_ids(session: AsyncSession, user_id: str) -> set[str]:
+async def identity_ids(
+    session: AsyncSession, user_id: str, *, strict: bool = False
+) -> set[str]:
     """All ids of one person: the account plus every anon id linked to it.
 
     A signed-out device falls back to its linked anon id, so comparing raw ids
     would treat the same person as a new player. quiz-agent owns the table;
-    a failed read keeps just the given id."""
+    a failed read keeps just the given id, or raises with ``strict`` (#228: the
+    library fill must not treat a question the person played as new)."""
     ids = {user_id}
     try:
         async with session.begin_nested():
             rows = (await session.execute(_IDENTITY_QUERY, {"uid": user_id})).all()
     except Exception as e:  # noqa: BLE001
+        if strict:
+            raise
         logger.warning("identity lookup failed, using the raw id: %r", e)
         return ids
     for anon_id, account_id in rows:

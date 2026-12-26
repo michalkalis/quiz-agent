@@ -1,7 +1,7 @@
 # #261 — Priame, jednoduché otázky
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-25: pravidlo platí pre nové otázky a najdlhšie staré sú skrátené. Ďalej skrátiť po týždňoch asi 2 500 stredne dlhých otázok z predplatného.
+**Status:** 2026-12-26: prvá týždenná dávka je pripravená, zatiaľ nezapísaná: 580 zo 600 najdlhších otázok skrátených a 160 zo 198 opráv textu prešlo kontrolami ([záznam](../testing/runs/shorten-week1-2026-12-26/README.md)). Po nej ostáva asi 2 000 otázok.
 **Zdroj:** founder 2026-12-13 (pripomienky testerov): otázky sú písané komplikovane, pred otázkou býva príbeh alebo zaujímavosť. „Čím jednoduchšia otázka, tým lepšie.“ Nové ukrajinské otázky už v tomto štýle.
 
 ## Stav (merané 2026-12-13 na vzorkách z repozitára, nie na celej produkcii)

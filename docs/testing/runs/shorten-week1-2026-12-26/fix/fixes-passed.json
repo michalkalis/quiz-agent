@@ -1,0 +1,1977 @@
+{
+ "fixes": [
+  {
+   "group": "language",
+   "id": "014795d0-ca06-4187-b329-1608205c8b24",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Celá minisérie vznikla v ateliérech na Barrandově, kde poušť postavili pod střechou s obřími malovanými horizonty. Kamera z ní dokonce získala cenu Emmy.",
+   "new": "Celá minisérie vznikla v ateliérech na Barrandově, kde poušť postavili pod střechou. Za kameru dokonce získala cenu Emmy."
+  },
+  {
+   "group": "language",
+   "id": "0284348d-2db1-4da4-a591-452bceb6d9ed",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Hawkeye prišiel do tímu až v roku 1965 v čísle 16, keď sa pôvodní členovia stiahli a Kapitán Amerika zostavil nový tím. Iron Man, Thor aj Ant-Man boli pri vzniku Avengers od začiatku.",
+   "new": "Hawkeye prišiel do tímu až v roku 1965 v čísle 16, keď sa pôvodní členovia stiahli. Iron Man, Thor aj Ant-Man boli pri vzniku Avengers od začiatku."
+  },
+  {
+   "group": "language",
+   "id": "0284348d-2db1-4da4-a591-452bceb6d9ed",
+   "lang": "sk",
+   "field": "question",
+   "old": "Traja z týchto hrdinov boli v prvom komikse Avengers z roku 1963, jeden sa k tímu pridal až o dva roky neskôr. Ktorý? a) Iron Man, b) Thor, c) Ant-Man, d) Hawkeye",
+   "new": "Ktorý z týchto hrdinov sa k Avengers pridal až dva roky po ich vzniku?"
+  },
+  {
+   "group": "language",
+   "id": "1d867417-12f8-4729-ad43-fc8277cf4e52",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Ktorú kaviareň v Edinburghu vlastne navštevovala, sa nevie celkom presne, no The Elephant House sa i tak volá „rodiskom Harryho Pottera“. Turistické prehliadky mestom chodia aj k hrobom, ktoré jej možno pomohli vymyslieť niektoré mená.",
+   "new": "Kaviareň The Elephant House v Edinburghu sa hrdí prívlastkom „rodisko Harryho Pottera“. Turisti chodia aj k hrobom s menami, ktoré spisovateľku možno inšpirovali."
+  },
+  {
+   "group": "language",
+   "id": "149e2d18-527a-43e0-bff0-72082e5b35a3",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Herzův netvor má peří, zobákovitou tvář a drápy. Ladné pohyby mu dodal baletní tanečník Vlastimil Harapes, který ho hraje.",
+   "new": "Herzův netvor má zobákovitou tvář a drápy. Ladné pohyby mu dodal baletní tanečník Vlastimil Harapes, který ho hraje."
+  },
+  {
+   "group": "language",
+   "id": "149e2d18-527a-43e0-bff0-72082e5b35a3",
+   "lang": "cs",
+   "field": "question",
+   "old": "Juraj Herz natočil Pannu a netvora skoro jako horor. Jeho netvor nevypadá jako lev ani jako medvěd. Na jaké zvíře maskéři a kostyméři vsadili?",
+   "new": "Které zvíře bylo předlohou pro netvora ve filmu Juraje Herze Panna a netvor?"
+  },
+  {
+   "group": "language",
+   "id": "321f759a-2060-4fa3-9175-772572e69f26",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Lotrando je syn starého zbojníka a remeslo má zdediť po ňom. Aj meno Lotrando je odvodené od slova lotor, teda darebák.",
+   "new": "Lotrando je syn starého zbojníka a remeslo má zdediť po ňom."
+  },
+  {
+   "group": "language",
+   "id": "321f759a-2060-4fa3-9175-772572e69f26",
+   "lang": "sk",
+   "field": "question",
+   "old": "Hrdina rozprávky Lotrando a Zubejda nie je princ ani rytier. Čím sa Lotrando živí, rovnako ako predtým jeho otec?",
+   "new": "Kto je Lotrandov otec v rozprávke Lotrando a Zubejda?"
+  },
+  {
+   "group": "language",
+   "id": "2a4b6b86-0b20-4b0f-9a70-e3446e108311",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Husacie krídlo mala každá gazdiná doma na zametanie popola z pece. V Luciin večer slúžilo aj na „očistenie“ domu od bosoriek a chorôb, a preto boli Lucie potichu a nikto ich nesmel spoznať.",
+   "new": "Husacie krídlo malo v Luciin večer „očistiť“ dom od bosoriek a chorôb. Lucie pri tom mlčali, aby ich nikto nespoznal."
+  },
+  {
+   "group": "language",
+   "id": "ed930d35-dfd0-4f4d-a863-2ce09b7dfadb",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Stálezelený rozmarýn měl připomínat lásku, která nevadne. Proto se o rozmarýnce zpívá v tolika lidových písních a dodnes se jeho snítky na mnoha svatbách připínají hostům.",
+   "new": "Stálezelený rozmarýn měl připomínat lásku, která nevadne. Proto se o rozmarýnce zpívá v tolika lidových písních."
+  },
+  {
+   "group": "language",
+   "id": "394ab4d9-6f84-45e0-908c-f4015fe0b13a",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Atrakcia Pirates of the Caribbean sa otvorila v kalifornskom Disneylande v roku 1967, takmer štyridsať rokov pred prvým filmom. Ako jednu z posledných na nej ešte pracoval sám Walt Disney.",
+   "new": "Atrakcia Pirates of the Caribbean sa otvorila v kalifornskom Disneylande v roku 1967. Bola to jedna z posledných, na ktorých ešte pracoval sám Walt Disney."
+  },
+  {
+   "group": "language",
+   "id": "c2d358d2-e3c2-4643-8232-f709cf3386f0",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Dišperanda je hravá narážka na taliansku „disperata“, teda zúfalá. Meno tak hneď prezrádza jej povahu.",
+   "new": "Dišperanda znie ako talianske „disperata“, teda zúfalá."
+  },
+  {
+   "group": "language",
+   "id": "8a9e9b7b-8a2d-4614-afeb-8181576dd1d9",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Škvoři se přes den schovávají ve tmě a v noci vylézají na lov mšic, takže si je zahrádkář tímhle květináčem ubytuje přímo u ovocného stromu. Pověra, že škvor lidem leze do uší, je mimochodem jen mýtus.",
+   "new": "Škvoři se přes den schovávají ve tmě a v noci vylézají na lov mšic, takže si je zahrádkář tímhle květináčem ubytuje přímo u ovocného stromu."
+  },
+  {
+   "group": "language",
+   "id": "9eabd9b0-01ed-4aa6-bfcf-3a9ceeb5f48d",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Na úzkej trati sa nedá predbiehať, a tak jazdci štartujú jednotlivo v odstupoch a idú proti stopkám. Celé preteky sa často rozhodnú o desatinu sekundy, hoci jazdu trvajúcu niekoľko minút ide každý úplne sám.",
+   "new": "Jazdci štartujú jednotlivo v odstupoch a bojujú s časom. O víťazovi často rozhodne desatina sekundy, hoci jazda trvá niekoľko minút."
+  },
+  {
+   "group": "language",
+   "id": "6057c291-a57d-4198-80f8-b6a3331a74c3",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Gaga sa k Addamsovcom hodila ako uliata a k seriálu pridala skladbu The Dead Dance, ktorá sa stala virálnou podobne ako kedysi Wednesdin tanec z prvej série.",
+   "new": "Gaga sa k Addamsovcom hodila ako uliata a k seriálu pridala skladbu The Dead Dance."
+  },
+  {
+   "group": "language",
+   "id": "0319fc56-485e-4f5b-a074-8647a8dd2f6d",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "V každom spreji je malá kovová alebo sklenená gulička. Pri trasení premieša farbivo, ktoré sa usadí na dne, aby farba striekala rovnomerne a nie len riedidlo.",
+   "new": "Malá kovová alebo sklenená gulička pri trasení premieša farbivo usadené na dne, aby sa farba striekala rovnomerne."
+  },
+  {
+   "group": "language",
+   "id": "0319fc56-485e-4f5b-a074-8647a8dd2f6d",
+   "lang": "sk",
+   "field": "question",
+   "old": "Keď sprejer pred maľovaním na legálnej stene zatrasie sprejom, vnútri plechovky to hlasno cvaká. Čo je vo vnútri a cvaká?",
+   "new": "Keď sprejer pred maľovaním zatrasie sprejom, v plechovke to hlasno cvaká. Čo v nej cvaká?"
+  },
+  {
+   "group": "language",
+   "id": "9f250e75-16ca-493c-af3a-db6fb6421a0c",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Andy Hildebrand rozebíral ozvěny zvukových vln odražených od podzemí. Na nápad prý přišel na večírku, když ho kdosi vyzval, ať vymyslí stroj, se kterým bude zpívat čistě.",
+   "new": "Andy Hildebrand rozebíral ozvěny zvukových vln odražených od podzemí. Na nápad prý přišel, když ho kdosi vyzval, ať vymyslí přístroj na čistý zpěv."
+  },
+  {
+   "group": "language",
+   "id": "793aab66-bcfc-4efc-a0c1-0869a7f7562a",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Martian Manhunter sa bojí ohňa, ktorý ho oslabuje až paralyzuje. Komiksy to vysvetľujú tým, že jeho rod na Marse zahubil mor, ktorý sa šíril ohňom.",
+   "new": "Martian Manhunter sa bojí ohňa, ktorý ho oslabuje až paralyzuje."
+  },
+  {
+   "group": "language",
+   "id": "793aab66-bcfc-4efc-a0c1-0869a7f7562a",
+   "lang": "sk",
+   "field": "question",
+   "old": "Superman má kryptonit. Aj druhý mimozemšťan z Ligy spravodlivosti, zelený Marťan Martian Manhunter, má jednu veľkú slabosť. Čoho sa bojí?",
+   "new": "Superman má kryptonit. Čo oslabuje zeleného Marťana Martian Manhuntera z Ligy spravodlivosti?"
+  },
+  {
+   "group": "language",
+   "id": "50cc9662-000b-4d02-a1a1-6ca84a57810d",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Smithfield je nejslavnější londýnská tržnice s masem a ve sklepích dnešního klubu dřív visely půlky prasat. Řezníci a ponocující tanečníci se tam ráno potkávali na chodníku.",
+   "new": "Smithfield je nejslavnější londýnská tržnice s masem. Řezníci a ponocující tanečníci se tam ráno potkávali na chodníku."
+  },
+  {
+   "group": "language",
+   "id": "50cc9662-000b-4d02-a1a1-6ca84a57810d",
+   "lang": "cs",
+   "field": "question",
+   "old": "The London club Fabric is housed in a former cold store, directly opposite the centuries-old Smithfield market. What did that market trade in?",
+   "new": "S čím se obchodovalo na londýnském trhu Smithfield, naproti kterému stojí klub Fabric?"
+  },
+  {
+   "group": "language",
+   "id": "78e4299b-1357-4eb7-94e4-8006f4b0039c",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Zdeněk Miler nechcel, aby Krtko rozprával ako dospelý herec, a tak jeho zvuky nahrali jeho malé dcéry. Preto Krtko znie tak detsky a krátke hlásky mu rozumejú deti na celom svete.",
+   "new": "Krtkove zvuky nahrali malé dcéry Zdeňka Milera. Preto Krtko znie tak detsky a rozumejú mu deti na celom svete."
+  },
+  {
+   "group": "language",
+   "id": "78e4299b-1357-4eb7-94e4-8006f4b0039c",
+   "lang": "sk",
+   "field": "question",
+   "old": "Krtko v rozprávkach skoro nehovorí, len sem-tam povie krátke slovo ako „ahoj“ alebo „hele“. Komu patril hlas, ktorý tieto hlásky nahral?",
+   "new": "Kto nahovoril Krtka v rozprávkach?"
+  },
+  {
+   "group": "language",
+   "id": "78e4299b-1357-4eb7-94e4-8006f4b0039c",
+   "lang": "sk",
+   "field": "possible_answers",
+   "old": {
+    "a": "dcéram autora Zdeňka Milera",
+    "b": "samotnému autorovi Zdeňkovi Milerovi",
+    "c": "známej českej dabingovej herečke"
+   },
+   "new": {
+    "a": "dcéry autora Zdeňka Milera",
+    "b": "sám autor Zdeněk Miler",
+    "c": "známa česká dabingová herečka"
+   }
+  },
+  {
+   "group": "language",
+   "id": "78e4299b-1357-4eb7-94e4-8006f4b0039c",
+   "lang": "sk",
+   "field": "correct_answer",
+   "old": "dcéram autora Zdeňka Milera",
+   "new": "dcéry autora Zdeňka Milera"
+  },
+  {
+   "group": "language",
+   "id": "5e69693a-5cf2-45d5-8144-bb62de271359",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Walt Disney nahováral Mickeyho sám od roku 1928 až do konca štyridsiatych rokov. Potom už na to popri vedení štúdia nemal čas.",
+   "new": "Walt Disney dával Mickeymu hlas sám od roku 1928. Neskôr už na to popri vedení štúdia nemal čas."
+  },
+  {
+   "group": "language",
+   "id": "5e69693a-5cf2-45d5-8144-bb62de271359",
+   "lang": "sk",
+   "field": "question",
+   "old": "Najslávnejšej kreslenej myši sveta dlhé roky nehovoril žiadny herec, ale človek, ktorého meno dnes pozná každé dieťa. Kto prvý nahováral Mickeyho Mousa?",
+   "new": "Kto ako prvý prepožičal hlas Mickeymu Mousovi?"
+  },
+  {
+   "group": "language",
+   "id": "48b5a463-71b2-4583-b222-6d5b3f8e5070",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Strašidlo hral Jiří Sovák. Herec, ktorého poznáme ako bručúna z mnohých komédií, tu ako duch zháňa pomoc u miestnych detí.",
+   "new": "Strašidlo hral Jiří Sovák, ktorého z mnohých komédií poznáme ako večného šomráka."
+  },
+  {
+   "group": "language",
+   "id": "662f0f58-5466-483c-b2ca-4f7b173eef8c",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "SL-1200 byl původně luxusní gramofon pro hi-fi nadšence, kteří si chtěli doma pouštět desky v co nejlepší kvalitě. DJové na něj narazili až později a díky jeho odolnosti a přesnému motoru z něj udělali klubovou legendu.",
+   "new": "SL-1200 byl původně gramofon pro hi-fi nadšence, kteří si chtěli doma pouštět desky v co nejlepší kvalitě. DJové na něj narazili až později a díky jeho odolnosti a přesnému motoru z něj udělali klubovou legendu."
+  },
+  {
+   "group": "language",
+   "id": "662f0f58-5466-483c-b2ca-4f7b173eef8c",
+   "lang": "cs",
+   "field": "question",
+   "old": "Gramofon Technics SL-1200 je dnes symbolem DJů po celém světě. Pro koho ho ale japonská firma na začátku sedmdesátých let původně vyrobila?",
+   "new": "Gramofon Technics SL-1200 je dnes symbolem DJů. Pro jaké použití ho ale japonská firma původně vyrobila?"
+  },
+  {
+   "group": "language",
+   "id": "41481705-3621-4b90-9c7f-6a63f90e1d9e",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Jarre zahral sériu koncertov v Pekingu a Šanghaji a vznikol z nich živý album Les Concerts en Chine. Mnohí diváci vtedy počuli syntetizátory a laserovú šou úplne prvýkrát v živote.",
+   "new": "Jarre zahral sériu koncertov v Pekingu a Šanghaji a vznikol z nich živý album Les Concerts en Chine."
+  },
+  {
+   "group": "language",
+   "id": "41481705-3621-4b90-9c7f-6a63f90e1d9e",
+   "lang": "sk",
+   "field": "question",
+   "old": "Jean-Michel Jarre v roku 1981 dostal pozvanie, aké nemal pred ním žiaden západný popový hudobník. Mohol koncertovať v obrovskej komunistickej krajine v Ázii, ktorá sa vtedy len opatrne otvárala svetu. V ktorej?",
+   "new": "Ktorá ázijská komunistická krajina pozvala v roku 1981 Jeana-Michela Jarra na koncerty?"
+  },
+  {
+   "group": "language",
+   "id": "a22f218d-841d-45ef-930a-2b5896b92ac5",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Zvuk, ktorý sa volá „pop and pour“, teda otvoriť a naliať, celý vznikol elektronicky. Generácie divákov ho brali ako obyčajnú fľašu kofoly z chladničky, no v skutočnosti počúvali syntetizátor.",
+   "new": "Zvuk, ktorý sa volá „pop and pour“, teda otvoriť a naliať, celý vznikol elektronicky. Generácie divákov počúvali syntetizátor."
+  },
+  {
+   "group": "language",
+   "id": "a22f218d-841d-45ef-930a-2b5896b92ac5",
+   "lang": "sk",
+   "field": "question",
+   "old": "Americká priekopníčka syntetizátorov Suzanne Ciani zarábala v sedemdesiatych rokoch na zvukoch do reklám. Jej najslávnejší zvuk vôbec nenahrala mikrofónom: zasyčanie otvorenej fľaše a bublanie nápoja v pohári vytvorila celý na syntetizátore. Pre ktorú značku?",
+   "new": "Pre ktorú značku nápojov vytvorila Suzanne Ciani na syntetizátore zvuk otvárania fľaše a nalievania?"
+  },
+  {
+   "group": "language",
+   "id": "56f883fe-7a72-4f92-add1-439cd8188ddb",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Ružová parochňa trochu mimo stredu hlavy je prvé, čo Katniss na Effie zaujme. Kapitol sa v jej podaní hneď od začiatku javí trochu smiešne.",
+   "new": "Kapitol sa v jej podaní hneď od začiatku javí trochu smiešne."
+  },
+  {
+   "group": "language",
+   "id": "56f883fe-7a72-4f92-add1-439cd8188ddb",
+   "lang": "sk",
+   "field": "question",
+   "old": "Effie Trinket príde na žrebovanie do Dištriktu 12 v parochni. Katniss pozná, že vlasy nie sú pravé, lebo sa jej trochu zošmykli. Akú farbu má Effie v knihe?",
+   "new": "Akú farbu má parochňa Effie Trinket na žrebovaní v knihe Hry o život?"
+  },
+  {
+   "group": "language",
+   "id": "815610eb-616c-4224-a4f9-c901c3d4e0c4",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Pekárnici v chudobnom Dištrikte 12 si nemôžu dovoliť zjesť vlastný tovar, ktorý sa dá predať. Peeta v knihe spomína, že doma jedli práve tie staré bochníky, ktoré nikto nechcel.",
+   "new": "Pekárova rodina si v chudobnom Dištrikte 12 nemôže dovoliť zjesť tovar, ktorý sa dá predať."
+  },
+  {
+   "group": "language",
+   "id": "93741718-4b55-40e0-b5b3-7f010791d35e",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Houba Cordyceps přiměje nakaženého mravence vylézt vysoko na rostlinu, kde se jí daří nejlépe. Právě dokument o ní přivedl tvůrce hry na nápad.",
+   "new": "Právě dokument o houbě Cordyceps přivedl tvůrce hry na nápad."
+  },
+  {
+   "group": "language",
+   "id": "93741718-4b55-40e0-b5b3-7f010791d35e",
+   "lang": "cs",
+   "field": "question",
+   "old": "Houbová nákaza ze seriálu The Last of Us si nevymysleli scenáristé. Podobná houba žije v tropických pralesích a dokáže převzít kontrolu nad chováním jednoho druhu hmyzu. Jakého?",
+   "new": "Který hmyz je obětí tropické houby, která inspirovala seriál The Last of Us?"
+  },
+  {
+   "group": "language",
+   "id": "2e461c28-1fd9-41a6-bb27-80b1169b2690",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Prvú verziu písal k skorej ukážke hry, no tá sa medzitým zrýchlila a pokojná hudba k behajúcemu a skáčucemu Mariovi nepasovala. Kondó preto napísal rýchlejšiu, poskakujúcu melódiu, ktorá kopíruje rytmus hrania.",
+   "new": "Prvú verziu písal Kondó k skorej ukážke hry. Potom napísal rýchlejšiu, poskakujúcu melódiu, ktorá kopíruje rytmus hrania."
+  },
+  {
+   "group": "language",
+   "id": "b567b67b-a93d-4360-b794-b2a1fceaed7f",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "JARVIS navrhne použiť zliatinu z vojenského satelitu, ktorej mráz vo vesmíre nevadí. Odtiaľ pochádza zlatá farba obleku, Tony k nej už len pridal červenú.",
+   "new": "Zliatine zo satelitu mráz vo vesmíre nevadí. Odtiaľ pochádza zlatá farba obleku, Tony k nej už len pridal červenú."
+  },
+  {
+   "group": "language",
+   "id": "b567b67b-a93d-4360-b794-b2a1fceaed7f",
+   "lang": "sk",
+   "field": "question",
+   "old": "Prvý lesklý oblek Iron Mana pri pokuse o výškový rekord obalila námraza a vypovedal. Tony preto nový oblek urobil zo zliatiny zlata a titánu. Z akého stroja ju požičal, keďže ten v mrazoch vysoko nad Zemou bez problémov funguje?",
+   "new": "Z akého zariadenia prevzal Tony Stark zliatinu zlata a titánu na oblek Iron Mana?"
+  },
+  {
+   "group": "language",
+   "id": "2622231c-6b0d-490b-9edb-63ee5cd4ccd0",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "HBO seriál ohlásilo už v roku 2019, dva roky pred premiérou prvej Duny. Na obrazovky sa však dostal až v novembri 2024.",
+   "new": "Na obrazovky sa však seriál od HBO dostal až v novembri 2024."
+  },
+  {
+   "group": "language",
+   "id": "fc2bf54c-26dc-4428-9a26-11d2e5e9c496",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Ze sedmé Duny se staly Hunters of Dune z roku 2006 a Sandworms of Dune z roku 2007. Příběh se do jedné knihy prostě nevešel.",
+   "new": "Ze sedmé Duny se staly Hunters of Dune z roku 2006 a Sandworms of Dune z roku 2007."
+  },
+  {
+   "group": "language",
+   "id": "fc2bf54c-26dc-4428-9a26-11d2e5e9c496",
+   "lang": "cs",
+   "field": "question",
+   "old": "Frank Herbert si naplánoval ještě sedmou Dunu, ale nenapsal ji. Jeho syn ji se spoluautorem dopsal podle otcových poznámek. Do kolika knih ji nakonec rozdělili?",
+   "new": "Sedmou Dunu dopsal Herbertův syn se spoluautorem podle otcových poznámek. Kolik knih z ní nakonec vzniklo?"
+  },
+  {
+   "group": "language",
+   "id": "fc2bf54c-26dc-4428-9a26-11d2e5e9c496",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "dvě",
+   "new": "Dvě"
+  },
+  {
+   "group": "language",
+   "id": "f5e12129-e738-4931-ab13-0c3128f0d548",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Na jihu Tuniska leží město Tataouine a nedaleko v Matmatě natáčeli Lukův podzemní domov. Ten dnes slouží jako hotel a fanoušci v něm můžou přespat.",
+   "new": "Na jihu Tuniska leží město Tataouine a v Matmatě natáčeli Lukův podzemní domov. Ten dnes slouží jako hotel a fanoušci v něm můžou přespat."
+  },
+  {
+   "group": "language",
+   "id": "f5e12129-e738-4931-ab13-0c3128f0d548",
+   "lang": "cs",
+   "field": "question",
+   "old": "Pouštní planeta Tatooine ze Hvězdných válek je Arrakis z Duny hodně podobná. Její jméno si ale George Lucas nevymyslel. Vzal ho od skutečného pouštního města v severní Africe, kde natáčel. Ve které zemi to město leží?",
+   "new": "Která severoafrická země má město, podle kterého se jmenuje planeta Tatooine z Hvězdných válek?"
+  },
+  {
+   "group": "language",
+   "id": "4f23f29d-727d-447e-97b3-ecb8b6c7535c",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Härkönen je ve Finsku běžné příjmení jako Räikkönen nebo Häkkinen. Finové se proto při čtení Duny často pobaveně usmívají.",
+   "new": "Härkönen je ve Finsku běžné příjmení jako Räikkönen nebo Häkkinen."
+  },
+  {
+   "group": "language",
+   "id": "4f23f29d-727d-447e-97b3-ecb8b6c7535c",
+   "lang": "cs",
+   "field": "question",
+   "old": "Jméno zlého rodu Harkonnenů zní cize a hrozivě. Ve skutečnosti ale jde o docela obyčejné příjmení z jedné severské země, kde spousta jmen končí na „-nen“. Ze které?",
+   "new": "Která severská země má běžné příjmení, které zní skoro jako Harkonnen z Duny?"
+  },
+  {
+   "group": "language",
+   "id": "818834b0-f637-45e1-8467-6222c0867f4d",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Paula měl hrát Jodorovského syn Brontis. Dva roky ho tvrdě trénoval v bojových uměních, což Brontis později v dokumentu popsal jako bolestivé a nemilosrdné.",
+   "new": "Paula měl hrát Jodorowského syn Brontis. Trénink bojových umění později v dokumentu popsal jako bolestivý a nemilosrdný."
+  },
+  {
+   "group": "language",
+   "id": "02b55ed9-9943-4d33-9ce6-b56d945b4439",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "O'Bannon napsal scénář Vetřelce a Gigera si přivedl s sebou. Temné biomechanické návrhy, které vznikly pro Dunu, tak skončily u slavné příšery Ridleyho Scotta.",
+   "new": "O'Bannon napsal scénář Vetřelce Ridleyho Scotta a Gigera si přivedl s sebou."
+  },
+  {
+   "group": "language",
+   "id": "7fbb702f-4dd9-440b-ad97-08e045e7a667",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Isaac sa narodil v hlavnom meste Guatemaly a ako malý sa s rodinou presťahoval do USA. Preto plynulo hovorí po španielsky.",
+   "new": "Isaac sa narodil v hlavnom meste Guatemaly a ako malý sa s rodinou presťahoval do USA."
+  },
+  {
+   "group": "language",
+   "id": "7fbb702f-4dd9-440b-ad97-08e045e7a667",
+   "lang": "sk",
+   "field": "question",
+   "old": "Vojvodu Leta, Paulovho otca, hrá Oscar Isaac. Narodil sa v stredoamerickej krajine, kde v pralese stoja mayské pyramídy Tikal. V ktorej?",
+   "new": "V ktorej stredoamerickej krajine sa narodil Oscar Isaac, vojvoda Leto z Duny?"
+  },
+  {
+   "group": "language",
+   "id": "26cc4497-053b-4852-928f-b3a2fe4d98eb",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Lawrence sa narodila v Louisville a Hutcherson v neďalekom mestečku Union, takže dvojica z Dištriktu 12 sú aj naozaj krajania.",
+   "new": "Lawrence sa narodila v Louisville a Hutcherson v mestečku Union, takže predstavitelia dvojice z Dištriktu 12 sú krajanmi aj v skutočnosti."
+  },
+  {
+   "group": "language",
+   "id": "6b4e9bfd-4d25-40bc-8d72-cef945b70947",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Lionsgate vzniklo ve Vancouveru, kde se natáčí spousta hollywoodských filmů. Teprve s velkými trháky se jeho těžiště přesunulo do Los Angeles.",
+   "new": "Lionsgate vzniklo ve Vancouveru, kde se natáčí spousta hollywoodských filmů."
+  },
+  {
+   "group": "language",
+   "id": "14a7c219-3f33-4fc9-b5b3-43f4a8f9df9f",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Hurikán umí nastražit oka a pasti tak, že se do nich chytí králíci i větší zvěř. S lukem Katniss se z nich stala dvojice, která uživí dvě rodiny.",
+   "new": "Hurikán umí nastražit oka a pasti tak, že se do nich chytí králíci. Společně s Katniss a jejím lukem tak uživí dvě rodiny."
+  },
+  {
+   "group": "language",
+   "id": "be66b888-3ce4-4b58-aa39-59cefc297f01",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Hermiona tipovala správně, jen motiv byl opačný: Harryho kmotr mu chtěl vynahradit dvanáct let narozenin. Profesorka McGonagallová koště mezitím nechala rozebrat a hledat na něm kletby.",
+   "new": "Hermiona tipovala správně, jen motiv Harryho kmotra byl opačný. Profesorka McGonagallová koště mezitím nechala rozebrat a hledat na něm kletby."
+  },
+  {
+   "group": "language",
+   "id": "c28a8701-cd52-4f88-b932-8c7aa3606bcd",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Akadémia vznikla vďaka bohatstvu strieborných a zlatých baní a učili sa na nej študenti z celej Európy, kým ju po roku 1918 nepresťahovali do Maďarska.",
+   "new": "Akadémia vznikla vďaka bohatstvu strieborných a zlatých baní a po roku 1918 ju presťahovali do Maďarska."
+  },
+  {
+   "group": "language",
+   "id": "543e62e5-3362-4da4-a9cf-8db5159e23e6",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Uvnitř plastové trubičky je tenká skleněná ampulka s jednou chemikálií. Když praskne, smíchá se s druhou a jejich reakce vydává světlo bez jakéhokoli tepla nebo baterie.",
+   "new": "Uvnitř plastové trubičky je tenká skleněná ampulka s jednou chemikálií. Když praskne, smíchá se s druhou a jejich reakce vydává světlo bez baterie."
+  },
+  {
+   "group": "language",
+   "id": "d788d6be-2129-425f-83f9-29f1abdca677",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Velký šedý Totoro z filmu Můj soused Totoro má v Bonniině pokoji pár vět. Šéf Pixaru John Lasseter byl s Mijazakim dlouholetý kamarád.",
+   "new": "Velký šedý Totoro je z filmu Můj soused Totoro. Šéf Pixaru John Lasseter byl s Mijazakim dlouholetý kamarád."
+  },
+  {
+   "group": "language",
+   "id": "d534c48c-9e5d-4d8f-b3d4-c23ba585e1e4",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Poprad sa vlieva do Dunajca, ten do Visly a Visla cez celé Poľsko až do Baltu. Cez Slovensko totiž prechádza hlavné európske rozvodie, ktoré je napríklad pri Štrbe označené aj tabuľou.",
+   "new": "Poprad sa vlieva do Dunajca, ten do Visly a Visla cez celé Poľsko až do Baltu. Cez Slovensko totiž prechádza hlavné európske rozvodie."
+  },
+  {
+   "group": "language",
+   "id": "fde0e606-f7c2-431b-8717-4e185b592961",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Jurko je Juraj Jánošík, ktorého Kubal nakreslil s veľkou dávkou humoru. Film sa dodnes vysiela na Slovensku.",
+   "new": "Jurko je Juraj Jánošík, ktorého Kubal nakreslil s veľkou dávkou humoru."
+  },
+  {
+   "group": "language",
+   "id": "fde0e606-f7c2-431b-8717-4e185b592961",
+   "lang": "sk",
+   "field": "question",
+   "old": "Prvý slovenský celovečerný kreslený film nakreslil Viktor Kubal a volá sa Zbojník Jurko. O ktorom skutočnom zbojníkovi je?",
+   "new": "O ktorom skutočnom zbojníkovi je Zbojník Jurko, prvý slovenský celovečerný kreslený film?"
+  },
+  {
+   "group": "language",
+   "id": "46e0312a-2b61-4c4e-afd0-a6bc2c8361c4",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Prostřední kuželka je král. Je nejvyšší a stojí uprostřed, chráněná ostatními osmi, takže ji jedinou koulí shodíte nejhůř.",
+   "new": "Prostřední kuželka je král. Je nejvyšší a stojí uprostřed, obklopená ostatními osmi."
+  },
+  {
+   "group": "language",
+   "id": "46e0312a-2b61-4c4e-afd0-a6bc2c8361c4",
+   "lang": "cs",
+   "field": "question",
+   "old": "Devět kuželek stojí na kuželně do kosočtverce a ta prostřední je o něco vyšší než ostatní. Jak se jí říká?",
+   "new": "Jak se říká prostřední, nejvyšší kuželce z devíti?"
+  },
+  {
+   "group": "language",
+   "id": "a4af55c5-9aec-4ef8-b315-e4c1d4dd3333",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Hrad na skale nad Oravským Podzámkom poslúžil ako sídlo grófa Orloka, prvého filmového upíra, a dodnes sa tam konajú nočné prehliadky.",
+   "new": "Hrad na skale nad Oravským Podzámkom poslúžil ako sídlo grófa Orloka a dodnes sa tam konajú nočné prehliadky."
+  },
+  {
+   "group": "language",
+   "id": "ff1056ea-9f9e-463b-a4f5-7d33b53865ef",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Mezinárodní značka zní Packeta, tedy anglické „packet“ s koncovkou, která připomíná slovanský původ. Zásilkovnou zůstala hlavně doma v Česku.",
+   "new": "Mezinárodní značka zní Packeta. Jméno Zásilkovna se používá hlavně v Česku."
+  },
+  {
+   "group": "language",
+   "id": "805dc897-9e9d-4c42-9c7f-246cf3941343",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Domorodci ukazovali francúzskemu moreplavcovi Cartierovi svoju osadu „kanata“. Ten si myslel, že je to meno celého kraja, a tak druhú najväčšiu krajinu sveta dodnes volajú „dedina“.",
+   "new": "Domorodci ukazovali francúzskemu moreplavcovi Cartierovi svoju osadu a volali ju „kanata“. Meno druhej najväčšej krajiny sveta tak vlastne znamená „dedina“."
+  },
+  {
+   "group": "language",
+   "id": "92a73d40-5549-4af8-8850-a31c8418dc0a",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "„Inox“ pochádza z francúzskeho slova inoxydable, teda nehrdzavejúci, a rovnaký nápis nájdete aj na nerezových drezoch a hrncoch. Zakladateľ Karl Elsener tak v jednom slove uctil mamu aj materiál, ktorý jeho nože preslávil.",
+   "new": "„Inox“ pochádza z francúzskeho slova inoxydable, teda nehrdzavejúci, a rovnaký nápis nájdete aj na nerezových drezoch a hrncoch."
+  },
+  {
+   "group": "language",
+   "id": "92a73d40-5549-4af8-8850-a31c8418dc0a",
+   "lang": "sk",
+   "field": "question",
+   "old": "Názov švajčiarskej firmy Victorinox, ktorá vyrába známe červené vreckové nože, spája meno zakladateľovej mamy Viktórie a skratku jedného materiálu. Akého?",
+   "new": "Ktorý materiál sa skrýva v druhej časti názvu švajčiarskej značky nožov Victorinox?"
+  },
+  {
+   "group": "language",
+   "id": "0aa9ea41-ce6a-4f70-a208-fd5502067e04",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Budín vtedy obsadili Turci, a tak sa Bratislava, vtedy Prešporok, stala hlavným a korunovačným mestom Uhorska. V Dóme svätého Martina sa konalo devätnásť korunovácií, dodnes ich pripomína pozlátená koruna na vrchole veže.",
+   "new": "Bratislava, vtedy Prešporok, sa stala hlavným a korunovačným mestom Uhorska. V Dóme svätého Martina sa konalo devätnásť korunovácií, dodnes ich pripomína pozlátená koruna na vrchole veže."
+  },
+  {
+   "group": "language",
+   "id": "d77e5bd2-eec2-4ff9-bfb8-0edbe72d9658",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "BE-cherovka a TON-ik dávají dohromady BETON. Tuhle hříčku vymysleli v Becherovce jako reklamní tah, aby jejich bylinný likér pili i mladí.",
+   "new": "Bylinný likér BE-cherovka a TON-ik dávají dohromady BETON."
+  },
+  {
+   "group": "language",
+   "id": "d77e5bd2-eec2-4ff9-bfb8-0edbe72d9658",
+   "lang": "cs",
+   "field": "question",
+   "old": "Oblíbený český drink Beton nemá s betonem nic společného. Jeho název vznikl spojením začátků názvů jeho dvou ingrediencí. Kterých?",
+   "new": "Které dvě ingredience daly začátky svých názvů českému drinku Beton?"
+  },
+  {
+   "group": "language",
+   "id": "ac3b20f1-6b5b-4980-83ae-6fc44bd6fc85",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Pub kvízy vznikli v britských krčmách v 70. rokoch minulého storočia. Majitelia nimi chceli prilákať hostí aj v slabé večery uprostred týždňa.",
+   "new": "Majitelia krčiem chceli pub kvízmi prilákať hostí aj v slabé večery uprostred týždňa."
+  },
+  {
+   "group": "language",
+   "id": "74af981a-e0e3-419c-a566-1e0e127527c6",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Vinted založili v roce 2008 ve Vilniusu, kde má dodnes centrálu. Stal se první litevskou firmou s hodnotou přes miliardu dolarů.",
+   "new": "Vinted založili v roce 2008 ve Vilniusu, kde má dodnes centrálu."
+  },
+  {
+   "group": "language",
+   "id": "e41735c9-4360-4c15-8a2a-dc16d6c79074",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Prvé keramické trpaslíky vyrábali v durínskom mestečku Gräfenroda. Inšpirovali sa nemeckými povesťami o škriatkoch, ktorí v horách strážia poklady a pomáhajú baníkom.",
+   "new": "Záhradní trpaslíci sú inšpirovaní nemeckými povesťami o škriatkoch, ktorí v horách strážia poklady a pomáhajú baníkom."
+  },
+  {
+   "group": "language",
+   "id": "8f1578ea-a74e-432a-85ea-f85596da623a",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Darude je Fin a v roce 2019 dokonce zpíval za Finsko na Eurovizi. Sandstorm mu ale nikdy nic nepřekonalo.",
+   "new": "Darude je Fin. Větší hit než Sandstorm už nikdy neměl."
+  },
+  {
+   "group": "language",
+   "id": "9871a103-9479-4ac4-8928-fb7870125a61",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Michal Prokop, veterán české rockové scény, tak v hlavních kategoriích přehrál celou mladší generaci.",
+   "new": "Michal Prokop je veterán české rockové scény."
+  },
+  {
+   "group": "language",
+   "id": "a7ca9152-a5c2-48b7-a7d8-75de42902ba1",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Psi se takhle protahují pokaždé, když vstanou ze spánku. Natáhnou přední tlapy dopředu a zadek vystrčí nahoru, takže jógu cvičí každý den, aniž by o tom věděli.",
+   "new": "Psi při protahování natáhnou přední tlapy dopředu a zadek vystrčí nahoru, takže jógu cvičí každý den, aniž by o tom věděli."
+  },
+  {
+   "group": "language",
+   "id": "a7ca9152-a5c2-48b7-a7d8-75de42902ba1",
+   "lang": "cs",
+   "field": "question",
+   "old": "Jedna z nejznámějších jógových pozic se jmenuje „pes hlavou dolů“: ruce a nohy na zemi, zadek nahoru, tělo jako obrácené V. Co dělá každý pes, podle čeho pozice dostala jméno?",
+   "new": "Jógová pozice „pes hlavou dolů“ napodobuje psa. Co pes dělá, když takhle stojí?"
+  },
+  {
+   "group": "language",
+   "id": "9c1a3631-b24a-4d47-a3b4-825f8f274e27",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "„Kruci“ vzniklo zkomolením slova krucifix, tedy kříž s Kristem, z latinského crux. Z původní zbožné přísahy se postupně stalo nevinné zaklení.",
+   "new": "„Kruci“ vzniklo zkomolením slova krucifix, tedy kříž s Kristem, z latinského crux."
+  },
+  {
+   "group": "language",
+   "id": "c90959f3-224a-477e-ad33-59b1dc7f9da4",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Vŕba na jar pučí ako prvá, a tak podľa ľudovej viery jej pružné prúty preniesli na dievčatá zdravie a sviežosť na celý rok.",
+   "new": "Podľa ľudovej viery mali pružné vŕbové prúty priniesť dievčatám zdravie a sviežosť na celý rok."
+  },
+  {
+   "group": "language",
+   "id": "bad43949-23bc-469d-8116-07a729c4e9ce",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Vegeta je anglicky vegetable, Kakarot carrot čili mrkev, Raditz radish čili ředkev a samotné slovo Saiyan je přesmyčka japonského „yasai“, tedy zelenina. Sedí ale i spodní prádlo: Bulma je podle kalhotek a její syn se jmenuje Trunks jako trenýrky.",
+   "new": "Jméno Vegeta pochází z anglického vegetable, Kakarot z carrot čili mrkev, Raditz z radish čili ředkev. Slovo Saiyan je přesmyčka japonského „yasai“, tedy zelenina."
+  },
+  {
+   "group": "language",
+   "id": "bad43949-23bc-469d-8116-07a729c4e9ce",
+   "lang": "cs",
+   "field": "question",
+   "old": "Autor Dragon Ballu dal celým rodinám postav jména podle jednoho tématu. Saiyanští bojovníci Vegeta, Kakarot a Raditz mají jméno podle čeho?",
+   "new": "Co se skrývá ve jménech bojovníků Vegeta, Kakarot a Raditz z Dragon Ballu?"
+  },
+  {
+   "group": "language",
+   "id": "ea1b3e3e-0888-44fb-9fec-526e10947205",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Na začiatku sedemdesiatych rokov ho v západnom Berlíne začali predávať v chlebe so šalátom a omáčkou ako rýchle jedlo do ruky. V Turecku sa dovtedy jedol najmä na tanieri.",
+   "new": "Na začiatku sedemdesiatych rokov ho v západnom Berlíne začali predávať v chlebe so šalátom ako rýchle jedlo do ruky."
+  },
+  {
+   "group": "language",
+   "id": "32b4d4d6-16f7-4704-90db-478784eb3d5f",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "V karte je malý čip s anténou, ktorý turniket prečíta rádiovými vlnami na vzdialenosť niekoľkých centimetrov. Preto sa odporúča nenosiť ju v tom istom vrecku ako mobil alebo kľúče, lebo môžu čítanie rušiť.",
+   "new": "V karte je malý čip s anténou, ktorý turniket prečíta rádiovými vlnami. Preto sa odporúča nenosiť ju v tom istom vrecku ako mobil, lebo môže čítanie rušiť."
+  },
+  {
+   "group": "language",
+   "id": "e3085ac3-afa4-49e7-9cd1-7ac4227e1497",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Do mája 2000 armáda úmyselne kazila civilné GPS a presnosť bola okolo sto metrov. Po vypnutí tohto rušenia klesla na pár metrov a už o dva dni niekto ukryl prvú kešku.",
+   "new": "Do mája 2000 armáda úmyselne kazila civilné GPS a odchýlka bola okolo sto metrov. Po vypnutí tohto rušenia sa zmenšila na pár metrov."
+  },
+  {
+   "group": "language",
+   "id": "e3085ac3-afa4-49e7-9cd1-7ac4227e1497",
+   "lang": "sk",
+   "field": "question",
+   "old": "Keď dnes nájdete kešku schovanú s presnosťou na pár metrov, môžete poďakovať americkej armáde. Čo armáda v roku 2000 prestala robiť so signálom GPS, vďaka čomu geocaching vôbec vznikol?",
+   "new": "Čo prestala americká armáda v roku 2000 robiť so signálom GPS, vďaka čomu vznikol geocaching?"
+  },
+  {
+   "group": "language",
+   "id": "095958b5-e7bb-477e-9c3c-720446691f27",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "V Nórsku ju vysielajú každé Vianoce od osemdesiatych rokov. Keď ju raz chceli z programu vynechať, diváci sa vzbúrili.",
+   "new": "Keď rozprávku v Nórsku raz chceli z programu vynechať, diváci sa vzbúrili."
+  },
+  {
+   "group": "kids",
+   "id": "379f2dcb-8c98-56aa-8a97-904ce55f7a81",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Obrovský kameň z vesmíru zatienil Slnko prachom. Prežili len dinosaury, z ktorých sú dnešné vtáky.",
+   "new": "Obrovský kameň z vesmíru zatienil Slnko prachom. Prežili len tie dinosaury, z ktorých sa stali vtáky."
+  },
+  {
+   "group": "kids",
+   "id": "a465d402-7d32-5d5a-a23b-7d57b29e53b8",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Hrebeň bol dutý ako trúbka. Vzduch v ňom hučal a dinosaurus sa tak zrejme volal so stádom.",
+   "new": "Hrebeň bol dutý ako trúbka. Vzduch v ňom hučal a dinosaurus tak zrejme volal na svoje stádo."
+  },
+  {
+   "group": "kids",
+   "id": "39fd083e-d6c0-5059-bae3-f110a8980439",
+   "lang": "sk",
+   "field": "question",
+   "old": "Na ktorých kontinentoch sa našli kosti dinosaurov?",
+   "new": "Kde na svete sa našli kosti dinosaurov?"
+  },
+  {
+   "group": "kids",
+   "id": "39fd083e-d6c0-5059-bae3-f110a8980439",
+   "lang": "sk",
+   "field": "possible_answers",
+   "old": {
+    "a": "Len Afrika",
+    "b": "Len Amerika",
+    "c": "Všade"
+   },
+   "new": {
+    "a": "Len v Afrike",
+    "b": "Len v Amerike",
+    "c": "Všade"
+   }
+  },
+  {
+   "group": "kids",
+   "id": "b62bb844-2a2b-5d41-b5ab-930cc2f32fb0",
+   "lang": "sk",
+   "field": "question",
+   "old": "Ktorý dinosaurus mal najsilnejšie zahryznutie?",
+   "new": "Ktorý dinosaurus vedel najsilnejšie zahryznúť?"
+  },
+  {
+   "group": "kids",
+   "id": "ce063926-2243-5184-b55a-a413eb590d99",
+   "lang": "sk",
+   "field": "possible_answers",
+   "old": {
+    "a": "Pokaká nohy",
+    "b": "Zje ľad",
+    "c": "Vyzlečie perie"
+   },
+   "new": {
+    "a": "Pokaká si nohy",
+    "b": "Zje ľad",
+    "c": "Vyzlečie perie"
+   }
+  },
+  {
+   "group": "kids",
+   "id": "1c2bb90f-5802-5d42-91ba-3316db86613e",
+   "lang": "sk",
+   "field": "possible_answers",
+   "old": {
+    "a": "Pokazené vajcia",
+    "b": "Ruže",
+    "c": "Čokoláda"
+   },
+   "new": {
+    "a": "Pokazené vajcia",
+    "b": "Ruže",
+    "c": "Čokoládu"
+   }
+  },
+  {
+   "group": "kids",
+   "id": "180053f0-d130-5c43-a78a-430177a8388a",
+   "lang": "sk",
+   "field": "question",
+   "old": "Po akom pití sa ti chce najviac grgať?",
+   "new": "Aké pitie ťa najviac núti grgať?"
+  },
+  {
+   "group": "kids",
+   "id": "180053f0-d130-5c43-a78a-430177a8388a",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Bublinky v pití sú plyn. V bruchu sa nezmestia, tak vyletia von ako grg.",
+   "new": "Bublinky v pití sú plyn. Do brucha sa nezmestia, tak vyletia von ako grg."
+  },
+  {
+   "group": "kids",
+   "id": "19d2da68-9561-59f4-bf18-dd3beed43756",
+   "lang": "sk",
+   "field": "question",
+   "old": "Čo chytá ušný maz, aby to nedošlo k bubienku?",
+   "new": "Čo zachytáva ušný maz, aby sa to nedostalo k ušnému bubienku?"
+  },
+  {
+   "group": "kids",
+   "id": "581dc565-4fb6-5cf5-9eca-3d5cb5191fe7",
+   "lang": "sk",
+   "field": "correct_answer",
+   "old": "Vode",
+   "new": "Voda"
+  },
+  {
+   "group": "kids",
+   "id": "e8a978c2-eaf3-51d9-a8d6-6a7d449a1fa5",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Kocky Duplo sú na každú stranu dvakrát väčšie. Vymysleli ich však tak, aby do seba s malými kockami pasovali.",
+   "new": "Kocky Duplo sú dvakrát dlhšie, širšie aj vyššie. Vymysleli ich však tak, aby do seba s malými kockami pasovali."
+  },
+  {
+   "group": "kids",
+   "id": "2ea4063d-09e3-5234-b011-91b9237a8b00",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Vlak z Manchestru do Londýna meškal štyri hodiny. Počas dlhého čakania ju napadol chlapec, ktorý ide do školy čarodejníkov.",
+   "new": "Vlak z Manchestru do Londýna meškal štyri hodiny. Počas dlhého čakania jej napadol príbeh o chlapcovi, ktorý ide do školy čarodejníkov."
+  },
+  {
+   "group": "kids",
+   "id": "c20a46e1-5b19-5d40-b1a4-c28e1cd7a5e3",
+   "lang": "sk",
+   "field": "question",
+   "old": "Rozlúšti šifru: každé písmeno posuň v anglickej abecede o jedno späť. Aké slovo je P, L, P?",
+   "new": "Aké slovo sa skrýva v šifre P, L, P, keď každé písmeno posunieš v anglickej abecede o jedno späť?"
+  },
+  {
+   "group": "kids",
+   "id": "c32ff4d2-1115-525f-a98a-b8dd2415517c",
+   "lang": "sk",
+   "field": "question",
+   "old": "Čím musíš v Minecrafte kŕmiť vlka, aby sa skrotil a bol tvoj?",
+   "new": "Čím v Minecrafte skrotíš vlka?"
+  },
+  {
+   "group": "kids",
+   "id": "fb2ca1a3-07ca-5b94-b2d3-8af1c0533487",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Heslo Rokfortu Draco dormiens nunquam titillandus znamená: nikdy nešteklí spiaceho draka.",
+   "new": "Heslo Rokfortu Draco dormiens nunquam titillandus znamená: nikdy neštekli spiaceho draka."
+  },
+  {
+   "group": "kids",
+   "id": "366207ea-7134-5673-af6f-4f6a8bf6ce45",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Navrchu lebky mal kostenú kopulu hrubú až 25 centimetrov, ktorá chránila mozog.",
+   "new": "Navrchu lebky mal kostenú kupolu hrubú až 25 centimetrov, ktorá chránila mozog."
+  },
+  {
+   "group": "kids",
+   "id": "5147f0f2-251c-5e13-b97d-bc52ec4a6826",
+   "lang": "sk",
+   "field": "question",
+   "old": "Čo urobí mačka so svojím kakaním?",
+   "new": "Čo urobí mačka so svojím hovienkom?"
+  },
+  {
+   "group": "kids",
+   "id": "5147f0f2-251c-5e13-b97d-bc52ec4a6826",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Mačky zvyčajne zahrabú svoje kakanie hneď, ako sa vykakajú.",
+   "new": "Mačky svoje hovienko zvyčajne hneď zahrabú."
+  },
+  {
+   "group": "kids",
+   "id": "4e0313b9-161d-55f8-8c75-bc21e5a3e5d3",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Holubí rodičia mláďatám vyvracajú zvláštne holubie mlieko.",
+   "new": "Holubí rodičia kŕmia mláďatá zvláštnym holubím mliekom."
+  },
+  {
+   "group": "kids",
+   "id": "92d9d1aa-6aef-52f7-bafe-52199bdfa867",
+   "lang": "sk",
+   "field": "question",
+   "old": "Po ktorej zelenine môže byť cikanie červené?",
+   "new": "Po ktorej zelenine môžeš cikať načerveno?"
+  },
+  {
+   "group": "kids",
+   "id": "92d9d1aa-6aef-52f7-bafe-52199bdfa867",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Po zjedení cvikly môže byť cikanie červené alebo ružové.",
+   "new": "Keď zješ cviklu, môžeš cikať načerveno alebo naružovo."
+  },
+  {
+   "group": "kids",
+   "id": "072e7b18-a251-5189-8627-e474d2580f24",
+   "lang": "sk",
+   "field": "question",
+   "old": "Sadajú si motýle aj na zvieracie kakanie?",
+   "new": "Sadajú si motýle aj na trus zvierat?"
+  },
+  {
+   "group": "kids",
+   "id": "5c271c0f-2f74-556f-8f87-265e767193d1",
+   "lang": "sk",
+   "field": "question",
+   "old": "Aký krompáč potrebuješ aspoň, aby si vykopal diamantovú rudu?",
+   "new": "Aký najslabší krompáč ti stačí na vykopanie diamantovej rudy?"
+  },
+  {
+   "group": "kids",
+   "id": "043f76ee-d9e1-56df-98e3-7d48c7c0f68c",
+   "lang": "sk",
+   "field": "question",
+   "old": "Akú sladkosť okrem bambusu si panda v Minecrafte rada zje?",
+   "new": "Ktorú sladkosť si panda v Minecrafte rada zje?"
+  },
+  {
+   "group": "kids",
+   "id": "043f76ee-d9e1-56df-98e3-7d48c7c0f68c",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Dospelé pandy si hľadajú na jedenie bambus a tortu.",
+   "new": "Dospelé pandy vyhľadávajú bambus a tortu."
+  },
+  {
+   "group": "kids",
+   "id": "f00fc346-196f-549b-a7f5-c4cab9e5a14a",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Triceratops měl na konci tlamy úzký zobák, kterým rostliny dobře uchopil a utrhl.",
+   "new": "Triceratops měl na konci tlamy úzký zobák, kterým dokázal rostliny dobře uchopit a utrhnout."
+  },
+  {
+   "group": "kids",
+   "id": "f62b9dcc-ad78-5ede-97f7-32af1ff1275a",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Kostičky LEGO z roku 1958 do sebe pořád zapadají s těmi dnešními.",
+   "new": "Kostičky LEGO z roku 1958 pořád pasují k těm dnešním."
+  },
+  {
+   "group": "kids",
+   "id": "a99deb4d-5aba-5d98-ad8a-56eba053aadf",
+   "lang": "cs",
+   "field": "question",
+   "old": "Co dostanou děti v Legolandu, když projedou autoškolu s malými autíčky?",
+   "new": "Co dostanou děti v Legolandu, když projdou autoškolou s malými autíčky?"
+  },
+  {
+   "group": "kids",
+   "id": "43188483-c024-5eb8-92be-8dbfd8776bf2",
+   "lang": "cs",
+   "field": "question",
+   "old": "Ve kterém městě se odehrávají stavebnice LEGO Friends?",
+   "new": "Ve kterém městě se odehrávají příběhy LEGO Friends?"
+  },
+  {
+   "group": "kids",
+   "id": "3aea7976-1191-544d-99e8-44cb348f44d0",
+   "lang": "cs",
+   "field": "question",
+   "old": "Na kolik kousků se dá sníst dort?",
+   "new": "Na kolik kousnutí sníš celý dort v Minecraftu?"
+  },
+  {
+   "group": "kids",
+   "id": "7be345e0-9e3f-5817-bc57-0455ba516e45",
+   "lang": "cs",
+   "field": "question",
+   "old": "Čím se dá nejlépe porazit bubák, který se mění v to, čeho se nejvíc bojíš?",
+   "new": "Čím nejlépe porazíš bubáka, který se mění v to, čeho se nejvíc bojíš?"
+  },
+  {
+   "group": "kids",
+   "id": "25d543d1-9de3-5952-b232-af1065eb0097",
+   "lang": "cs",
+   "field": "question",
+   "old": "Co musí pán dát domácímu skřítkovi, aby byl skřítek volný?",
+   "new": "Co musí pán dát domácímu skřítkovi, aby ho osvobodil?"
+  },
+  {
+   "group": "kids",
+   "id": "25d543d1-9de3-5952-b232-af1065eb0097",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Když pán dá skřítkovi oblečení, znamená to, že je skřítek volný.",
+   "new": "Když pán dá skřítkovi oblečení, skřítek je svobodný."
+  },
+  {
+   "group": "kids",
+   "id": "6fde11fb-269e-5511-940d-ccbb7150e763",
+   "lang": "cs",
+   "field": "question",
+   "old": "Jakou barvu mají rarachové, které profesor Lockhart pustil ve třídě z klece?",
+   "new": "Profesor Lockhart pustil ve třídě z klece rarachy. Jakou měli barvu?"
+  },
+  {
+   "group": "kids",
+   "id": "cc10d703-1798-5b29-a12d-0a13c5a8ded8",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Zmijozelská kolej je hluboko pod vodou, takže z oken je vidět dno jezera, ryby a jiní podvodní živočichové.",
+   "new": "Zmijozelská kolej je hluboko pod vodou, takže je z oken vidět dno jezera, ryby a další vodní živočichy."
+  },
+  {
+   "group": "kids",
+   "id": "8e707170-0ceb-59b0-9246-bb1ebcdd44a8",
+   "lang": "cs",
+   "field": "question",
+   "old": "Jakou lebku měl pachycefalosaurus nahoře na hlavě?",
+   "new": "Jakou měl pachycefalosaurus lebku na temeni hlavy?"
+  },
+  {
+   "group": "kids",
+   "id": "922f4444-babe-5bc9-b336-f70a12880770",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Jezevec v mrzimorském erbu symbolizuje zázemí a kolejní barvy jsou žlutá a černá.",
+   "new": "Mrzimorská kolej má i své barvy, žlutou a černou."
+  },
+  {
+   "group": "kids",
+   "id": "97354690-67fe-5436-a2da-8b22f5881508",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "V měchýři se v těle drží čůrání a ten zvířecí se dal uvnitř míče nafouknout.",
+   "new": "Měchýř je v těle váček na čůrání. Zvířecí měchýř se dal uvnitř míče nafouknout."
+  },
+  {
+   "group": "kids",
+   "id": "0a09eb4b-0752-5909-85cc-0187f937e20d",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Žralokovi drží zuby v dásních a celý život se mu vyměňují za nové.",
+   "new": "Žralokovi vypadávají zuby celý život a pokaždé mu dorostou nové."
+  },
+  {
+   "group": "kids",
+   "id": "9e563201-80b2-5bc1-8d30-5e6f883bbc81",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Černá kůže pohlcuje teplo a černý má lední medvěd i nos a pysky.",
+   "new": "Černá kůže pohlcuje teplo. Černý je i medvědův nos."
+  },
+  {
+   "group": "kids",
+   "id": "8682f2e9-5439-5264-bf7f-fba0bff70459",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Větší zvíře neznáme. Narozené mládě plejtváka přibere každý den asi 90 kilogramů!",
+   "new": "Větší zvíře neznáme. Mládě plejtváka po narození přibere každý den asi 90 kilogramů!"
+  },
+  {
+   "group": "kids",
+   "id": "9934c343-e07a-589c-9e35-babc6fb86622",
+   "lang": "cs",
+   "field": "question",
+   "old": "Zvíře jménem Paul proslulo tím, že tipovalo výsledky fotbalu. Vybíralo si jídlo z krabic s vlajkami. Co to bylo za zvíře?",
+   "new": "Zvíře jménem Paul proslulo tipováním fotbalových výsledků. Vybíralo si jídlo z krabic s vlajkami. Co to bylo za zvíře?"
+  },
+  {
+   "group": "kids",
+   "id": "9934c343-e07a-589c-9e35-babc6fb86622",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Ze které krabice se Paul najedl nejdřív, ten tým měl podle něj vyhrát.",
+   "new": "Paul tipoval výhru týmu, z jehož krabice si vzal jídlo jako první."
+  },
+  {
+   "group": "kids",
+   "id": "efc85f9d-cd7f-5008-95f7-5375f4e9eb64",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Srst ledního medvěda vypadá bílá, ale kůže pod ní je černá a pohlcuje teplo.",
+   "new": "Srst ledního medvěda vypadá bíle, ale kůže pod ní je černá a pohlcuje teplo."
+  },
+  {
+   "group": "kids",
+   "id": "4f19f21d-2f78-56f1-98ce-8dfc877cf90b",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Keď deti odmerali ráno a potom poobede, poobede boli o kúsok nižšie.",
+   "new": "Deti, ktoré sa odmerali ráno aj poobede, boli poobede o kúsok nižšie."
+  },
+  {
+   "group": "kids",
+   "id": "f01683d9-f809-5638-8b6d-86883df956d5",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Červené miesta na lícach mu vyrobia veľké množstvo elektriny.",
+   "new": "Červené miesta na lícach mu vyrábajú veľké množstvo elektriny."
+  },
+  {
+   "group": "kids",
+   "id": "91887638-7512-5214-85ee-fc2730bae6ab",
+   "lang": "sk",
+   "field": "question",
+   "old": "Tebe sa vymenia iba raz. Čo sa žralokovi vymieňa celý život?",
+   "new": "Tebe sa vymenia len raz, ale žralokovi sa vymieňajú celý život. Čo je to?"
+  },
+  {
+   "group": "kids",
+   "id": "91887638-7512-5214-85ee-fc2730bae6ab",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Žralokovi držia zuby v ďasnách a staré stále nahrádzajú nové.",
+   "new": "Žralokovi staré zuby vypadávajú a stále mu rastú nové."
+  },
+  {
+   "group": "kids",
+   "id": "21f81d8d-c889-5710-afe6-1932bad4e9f9",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Čierna koža pohlcuje teplo. Čierny má ľadový medveď aj nos a pysky.",
+   "new": "Čierna koža pohlcuje teplo. Ľadový medveď má čierny aj nos."
+  },
+  {
+   "group": "kids",
+   "id": "69d8338d-3180-52e1-8ade-276f927dc3f7",
+   "lang": "sk",
+   "field": "question",
+   "old": "Oviraptora nazvali zlodej vajec, lebo ho našli pri hniezde. Čie vajcia to v skutočnosti boli?",
+   "new": "Oviraptora nazvali zlodejom vajec, lebo ho našli pri hniezde. Čie vajcia to v skutočnosti boli?"
+  },
+  {
+   "group": "kids",
+   "id": "be7d3503-1cb9-5319-b004-10a5f822ae02",
+   "lang": "sk",
+   "field": "question",
+   "old": "Vedci balia skamenené kosti do toho istého, čo dáva lekár na zlomenú ruku. Do čoho?",
+   "new": "Vedci balia skameneliny do toho istého, čo dáva lekár na zlomenú ruku. Do čoho?"
+  },
+  {
+   "group": "kids",
+   "id": "efd37ddf-a316-5593-939a-6b1764d1f20c",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Prístroj z cikania získa vodu, ktorá sa ešte prefiltruje a vyčistí, a až potom sa pije.",
+   "new": "Prístroj získa z moču vodu, tá sa ešte prefiltruje a vyčistí, a až potom sa pije."
+  },
+  {
+   "group": "kids",
+   "id": "efd37ddf-a316-5593-939a-6b1764d1f20c",
+   "lang": "sk",
+   "field": "correct_answer",
+   "old": "Cikanie",
+   "new": "Moč"
+  },
+  {
+   "group": "kids",
+   "id": "efd37ddf-a316-5593-939a-6b1764d1f20c",
+   "lang": "sk",
+   "field": "alternative_answers",
+   "old": [
+    "Moč",
+    "Svoje cikanie",
+    "Svoj moč",
+    "Ciky"
+   ],
+   "new": [
+    "Moč",
+    "Svoje cikanie",
+    "Svoj moč",
+    "Ciky",
+    "Cikanie",
+    "Cikanky"
+   ]
+  },
+  {
+   "group": "kids",
+   "id": "70b9a496-932b-5218-8810-e5ed774855f5",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Vyvráti napoly strávené mäso a to hrozne smrdí.",
+   "new": "Vyvracia mäso, ktoré už napoly strávil, a to hrozne smrdí."
+  },
+  {
+   "group": "kids",
+   "id": "87c2d406-ef58-57db-8514-4d0440082b17",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "V zmrzline môže byť až polovica vzduchu!",
+   "new": "Vzduch tvorí až polovicu niektorých zmrzlín!"
+  },
+  {
+   "group": "kids",
+   "id": "c304438d-324e-5e4d-aa66-fef8b7f3ec4d",
+   "lang": "sk",
+   "field": "question",
+   "old": "Čo robí sliepka v Minecrafte, keď padá z výšky, a preto sa jej nič nestane?",
+   "new": "Čo robí sliepka v Minecrafte pri páde z výšky, že sa jej nič nestane?"
+  },
+  {
+   "group": "kids",
+   "id": "f5770846-864b-54e3-9c7d-97cc1fbce1f6",
+   "lang": "sk",
+   "field": "question",
+   "old": "Pred prvým finále majstrovstiev sveta vo futbale sa tímy hádali, s čou loptou budú hrať. Ako to vyriešili?",
+   "new": "Pred finále prvých majstrovstiev sveta vo futbale chcel každý tím hrať so svojou loptou. Ako to vyriešili?"
+  },
+  {
+   "group": "kids",
+   "id": "10c482b2-5dde-57e6-a1d8-bdebf10a9abc",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Z ktorej škatule sa Paul najedol najskôr, ten tím mal podľa neho vyhrať.",
+   "new": "Paul tipoval výhru toho tímu, z ktorého škatule sa najedol najskôr."
+  },
+  {
+   "group": "kids",
+   "id": "2b216913-54c2-54b3-8c61-8367e0f04c0b",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Vo vesmíre slzy nestekajú, ale zlepia sa dokopy do guľôčky.",
+   "new": "Vo vesmíre slzy nestekajú, ale spoja sa do guľôčky."
+  },
+  {
+   "group": "kids",
+   "id": "2b216913-54c2-54b3-8c61-8367e0f04c0b",
+   "lang": "sk",
+   "field": "possible_answers",
+   "old": {
+    "a": "Stečú mu po lícach",
+    "b": "Zlepia sa do guľôčky",
+    "c": "Okamžite zamrznú"
+   },
+   "new": {
+    "a": "Stečú mu po lícach",
+    "b": "Spoja sa do guľôčky",
+    "c": "Okamžite zamrznú"
+   }
+  },
+  {
+   "group": "kids",
+   "id": "fe49b27f-af50-519a-9622-1b21e8022a4b",
+   "lang": "sk",
+   "field": "question",
+   "old": "Rozosmeje väčšinu ľudí, keď si sami pošteklia chodidlá?",
+   "new": "Zasmeje sa väčšina ľudí, keď si sama pošteklí chodidlá?"
+  },
+  {
+   "group": "kids",
+   "id": "26b64205-ec12-554a-a445-6d6a2f25b67a",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Keď sa uvidelo vo vode, zistilo, že celý čas bolo mláďaťom labute.",
+   "new": "Keď káčatko uvidelo svoj odraz vo vode, zistilo, že je labuť."
+  },
+  {
+   "group": "kids",
+   "id": "c2bdd351-c87c-5609-a366-d3f9d376ccae",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Predavač skrútil vafľu tak, aby sa do nej dala dať zmrzlina.",
+   "new": "Predavač skrútil vafľu tak, aby sa do nej zmestila zmrzlina."
+  },
+  {
+   "group": "kids",
+   "id": "715bafe6-b6fb-53e7-8646-4efa26e711fd",
+   "lang": "sk",
+   "field": "question",
+   "old": "Aj vozík so štvorcovými kolesami môže ísť hladko, bez drgania. Akú cestu na to potrebuje?",
+   "new": "Aj vozík so štvorcovými kolesami môže ísť hladko a nehrkotať. Akú cestu na to potrebuje?"
+  },
+  {
+   "group": "kids",
+   "id": "c4160fe0-a267-5860-bf42-bf4694e13973",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Študenti na betónových kanoe dokonca pretekajú. Väčšina z nich je z betónu, ktorý je ľahší ako voda.",
+   "new": "Študenti na betónových kanoe dokonca pretekajú. Často ich vyrábajú z betónu, ktorý je ľahší ako voda."
+  },
+  {
+   "group": "kids",
+   "id": "ae470c73-8eb4-53d5-a213-2d55c9f17ab9",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Stvrdnutú kožu na chodidlách vo vesmíre takmer nepoužívajú, preto odpadne a pod ňou je nová, jemná.",
+   "new": "Vo vesmíre sa po chodidlách takmer nechodí, preto stvrdnutá koža odpadne a zostane nová, jemná."
+  },
+  {
+   "group": "kids",
+   "id": "92fd2357-a216-5adc-8d6a-bebbd7158905",
+   "lang": "sk",
+   "field": "question",
+   "old": "Môže sa bábätku štikútať, kým je ešte v maminom bruchu?",
+   "new": "Môže mať bábätko čkavku, kým je ešte v maminom bruchu?"
+  },
+  {
+   "group": "kids",
+   "id": "92fd2357-a216-5adc-8d6a-bebbd7158905",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Štikúta sa ľuďom v každom veku, dokonca aj bábätkám pred narodením.",
+   "new": "Čkavku majú ľudia v každom veku, dokonca aj bábätká pred narodením."
+  },
+  {
+   "group": "kids",
+   "id": "96ead2ec-9def-55b1-bcf5-b5bd094333c7",
+   "lang": "sk",
+   "field": "question",
+   "old": "Psy rady ňuchajú cikanie iných psov. Čím je pre ne ten pach?",
+   "new": "Psy rady oňuchávajú, kde cikali iné psy. Čím je pre ne ten pach?"
+  },
+  {
+   "group": "kids",
+   "id": "96ead2ec-9def-55b1-bcf5-b5bd094333c7",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Psy sa medzi sebou dorozumievajú aj pachmi v cikaní.",
+   "new": "Psy sa medzi sebou dorozumievajú aj pachom moču."
+  },
+  {
+   "group": "kids",
+   "id": "7cab37af-a117-59f6-b783-ddf6883f4156",
+   "lang": "sk",
+   "field": "question",
+   "old": "Morská sliznatka vyzerá ako had a je celá od slizu. Čo zo seba uviaže, aby ho zotrela?",
+   "new": "Morská sliznatka vyzerá ako had a je celá od slizu. Čo urobí zo svojho tela, aby sliz zotrela?"
+  },
+  {
+   "group": "kids",
+   "id": "ad9bcded-0b65-5d43-970b-66fa92d00a5e",
+   "lang": "sk",
+   "field": "question",
+   "old": "V jednej hre na Robloxe si strážiš kus nábytku a súperom sa ho snažíš zničiť. Doma ho používaš každú noc. Čo je to?",
+   "new": "V jednej hre na Robloxe brániš svoj kus nábytku pred súpermi. Doma ho používaš každú noc. Čo je to?"
+  },
+  {
+   "group": "kids",
+   "id": "6f6f73bc-8fcc-579b-b2d4-877f64699f3a",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Hráči sa mohli porozprávať s Gruom a získať mimonské vajíčko.",
+   "new": "Hráči sa mohli porozprávať s Gruom a získať vajíčko Mimoňov."
+  },
+  {
+   "group": "kids",
+   "id": "ef35a84c-3296-5cce-964e-4a47ceeac2e1",
+   "lang": "sk",
+   "field": "question",
+   "old": "Atlético Madrid má červeno-biele pruhované dresy, a tak ho zo žartu volajú výrobcovia niečoho mäkkého, na čom sa spí. Čoho?",
+   "new": "Ktorú časť postele pripomína prezývka hráčov Atlética Madrid v červeno-bielych pruhovaných dresoch?"
+  },
+  {
+   "group": "kids",
+   "id": "ef35a84c-3296-5cce-964e-4a47ceeac2e1",
+   "lang": "sk",
+   "field": "correct_answer",
+   "old": "Matracov",
+   "new": "Matrac"
+  },
+  {
+   "group": "kids",
+   "id": "ef35a84c-3296-5cce-964e-4a47ceeac2e1",
+   "lang": "sk",
+   "field": "alternative_answers",
+   "old": [
+    "Matrace",
+    "Matrac",
+    "Matraca"
+   ],
+   "new": [
+    "Matrace",
+    "Matrac",
+    "Matraca",
+    "Matracov"
+   ]
+  },
+  {
+   "group": "kids",
+   "id": "442599fd-7701-571f-bec8-440db36388f4",
+   "lang": "sk",
+   "field": "question",
+   "old": "Kedysi dávno ľudia dávali do futbalovej lopty časť zvieracieho tela a nafúkli ju ako balón. Čo to bolo?",
+   "new": "Kedysi dávno ľudia vkladali do futbalovej lopty časť zvieracieho tela, ktorú nafúkli ako balón. Čo to bolo?"
+  },
+  {
+   "group": "kids",
+   "id": "c5abf504-2790-5379-9d0e-5a2ae3a8ebab",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Všetci sa tvárili, že šaty vidia, až kým dieťa nezvolalo pravdu.",
+   "new": "Všetci sa tvárili, že šaty vidia, až kým jedno dieťa nepovedalo pravdu."
+  },
+  {
+   "group": "kids",
+   "id": "c8c89427-f6f9-51ed-85c4-5cbe2e7243c4",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Vědci si myslí, že kostičky se lépe skládají na sebe a tak snadno se neodkutálejí.",
+   "new": "Vědci si myslí, že se kostičky lépe skládají na sebe a neodkutálejí se."
+  },
+  {
+   "group": "kids",
+   "id": "d3d01487-f119-52c2-a622-fecf7e981049",
+   "lang": "cs",
+   "field": "question",
+   "old": "Obloha ve hrách na Robloxu vypadá nekonečná. Který tvar se za ní ale ve skutečnosti skrývá?",
+   "new": "Obloha ve hrách na Robloxu vypadá nekonečně. Který tvar se za ní ale ve skutečnosti skrývá?"
+  },
+  {
+   "group": "kids",
+   "id": "e3949b27-1c97-54c6-b154-a3452a234ff3",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Hráči si mohli promluvit s Gruem a pořídit si od něj mimoní vajíčko.",
+   "new": "Hráči si mohli promluvit s Gruem a pořídit si od něj vajíčko Mimoňů."
+  },
+  {
+   "group": "kids",
+   "id": "c22c8048-8ad0-59fe-863b-29b34d4b4a57",
+   "lang": "cs",
+   "field": "question",
+   "old": "Německý fotbalový klub z Kolína nad Rýnem má za maskota zvíře s rohy a bradkou. Které?",
+   "new": "Které zvíře s rohy a bradkou je maskotem fotbalového klubu z Kolína nad Rýnem?"
+  },
+  {
+   "group": "kids",
+   "id": "c22c8048-8ad0-59fe-863b-29b34d4b4a57",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "Kozla",
+   "new": "Kozel"
+  },
+  {
+   "group": "kids",
+   "id": "30bfd77c-72ab-5538-bf81-a5d78eedc270",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Část slz neteče po tvářích, ale steče dovnitř do nosu.",
+   "new": "Část slz neteče po tvářích, ale stéká zevnitř do nosu."
+  },
+  {
+   "group": "kids",
+   "id": "14bb9192-93ec-55c2-bb62-67ad47fb34f0",
+   "lang": "cs",
+   "field": "question",
+   "old": "Pokémon Sudowoodo rád všechny plete. Za co z lesa se vydává?",
+   "new": "Pokémon Sudowoodo rád všechny plete. Za co se v lese vydává?"
+  },
+  {
+   "group": "kids",
+   "id": "caa97737-6ba9-58bd-9a57-3f34253f510c",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Jmenovala se Paul. Kterou krabici otevřela první, ten tým měl podle ní vyhrát.",
+   "new": "Chobotnice se jmenovala Paul. Tipovala vítězství týmu, jehož krabici otevřela jako první."
+  },
+  {
+   "group": "kids",
+   "id": "82203602-f076-5fba-8d54-6553a4e1a73a",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Vědci si myslí, že kostičky se dají lépe vršit na sebe a tak snadno se neodkutálejí.",
+   "new": "Vědci si myslí, že se kostičky dají lépe vršit na sebe a neodkutálejí se."
+  },
+  {
+   "group": "kids",
+   "id": "d10d5cf3-eef0-5c28-b0e1-c309b0e4eb23",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Jeden druh komárů přitahuje pach limburského sýra úplně stejně jako pach lidských nohou.",
+   "new": "Pach limburského sýra přitahuje jeden druh komárů úplně stejně jako pach lidských nohou."
+  },
+  {
+   "group": "kids",
+   "id": "b82fec18-54bc-5fd1-9b43-0655c120847f",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Po úderu hmota zhoustne a chová se jako pevná látka. Přes velkou nádobu s ní se dá dokonce rychle přejít.",
+   "new": "Po úderu hmota ztuhne a chová se jako pevná látka. Dá se po ní dokonce rychle přeběhnout."
+  },
+  {
+   "group": "kids",
+   "id": "1bcb9c87-3344-5f9c-8af9-e3540f7529d7",
+   "lang": "sk",
+   "field": "question",
+   "old": "Kde sa ti ohýba ruka a čudne to zabrní, keď sa tam buchneš?",
+   "new": "Kde sa ti ohýba ruka a nepríjemne to tŕpne, keď sa tam buchneš?"
+  },
+  {
+   "group": "kids",
+   "id": "1bcb9c87-3344-5f9c-8af9-e3540f7529d7",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "V lakti je nerv medzi kosťou a kožou, preto to po buchnutí zabrní.",
+   "new": "V lakti je nerv medzi kosťou a kožou, preto po buchnutí ruka stŕpne."
+  },
+  {
+   "group": "kids",
+   "id": "9ee750b0-4417-5a99-9818-7a201be45884",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Jeden druh komára priťahuje pach syra limburger rovnako ako pach ľudských nôh.",
+   "new": "Pach syra limburger priťahuje jeden druh komára rovnako ako pach ľudských nôh."
+  },
+  {
+   "group": "kids",
+   "id": "b15e7e5c-1621-526e-aba5-f8932bac1cf4",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Chlieb starne najrýchlejšie, keď je mu zima, ale ešte nemrzne. Presne tak je v chladničke.",
+   "new": "Chlieb starne najrýchlejšie v chlade tesne nad bodom mrazu, a taký je aj v chladničke."
+  },
+  {
+   "group": "kids",
+   "id": "10b18d7e-6a77-5d24-9b00-be20ee9bcfa8",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Svíčka postupně uhořívala od čárky k čárce, a tak ukazovala čas jako hodiny.",
+   "new": "Svíčka postupně odhořívala od čárky k čárce, a tak ukazovala čas jako hodiny."
+  },
+  {
+   "group": "kids",
+   "id": "8aec6bd6-70ad-5a74-82e9-3d121acd4f22",
+   "lang": "cs",
+   "field": "question",
+   "old": "Děti vesničanů v Minecraftu spolu rády běhají po vesnici. Na co to vypadá, že si hrají?",
+   "new": "Děti vesničanů v Minecraftu rády běhají po vesnici. Na co si nejspíš hrají?"
+  },
+  {
+   "group": "kids",
+   "id": "700dc651-54de-588e-891f-945c3bbde38d",
+   "lang": "cs",
+   "field": "question",
+   "old": "Děláš želé z želatiny a přidáš do něj čerstvý ananas. Jak to dopadne?",
+   "new": "Připravuješ želé ze želatiny a přidáš do něj čerstvý ananas. Jak to dopadne?"
+  },
+  {
+   "group": "kids",
+   "id": "700dc651-54de-588e-891f-945c3bbde38d",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Čerstvý ananas rozloží želatinu na moc malé kousky, takže želé nedrží pohromadě. S ananasem z konzervy se povede.",
+   "new": "Čerstvý ananas rozloží želatinu na moc malé kousky, takže želé nedrží pohromadě. S ananasem z konzervy ztuhne."
+  },
+  {
+   "group": "kids",
+   "id": "516089b4-2425-59fd-aa4b-2116c6759c32",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Ztvrdlá kůže na chodidlech se tam skoro nepoužívá, a tak odpadne a zůstane po ní nová, jemná.",
+   "new": "Ve vesmíru astronauti skoro nechodí, a tak ztvrdlá kůže odpadne a zůstane nová, jemná."
+  },
+  {
+   "group": "options",
+   "id": "57feeb68-1509-4853-8c90-745808f689af",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Pomalý procesor stíhal menej postáv prekresľovať rýchlejšie. Autor si to všimol a nechal to tak, lebo hra bola napínavejšia.",
+   "new": "Čím menej postáv ostalo, tým rýchlejšie ich pomalý procesor stíhal kresliť. Autor si to všimol a nechal to tak, lebo hra bola napínavejšia."
+  },
+  {
+   "group": "options",
+   "id": "57feeb68-1509-4853-8c90-745808f689af",
+   "lang": "sk",
+   "field": "possible_answers",
+   "old": {
+    "a": "Počítač mal menej postáv na vykreslenie",
+    "b": "Automat tak nútil hráča hodiť ďalšiu mincu",
+    "c": "Každý zásah votrelcom pridal rýchlosť ako trest"
+   },
+   "new": {
+    "a": "Počítač kreslil menej postáv",
+    "b": "Automat tak pýtal ďalšiu mincu",
+    "c": "Bol to trest za každý zásah"
+   }
+  },
+  {
+   "group": "options",
+   "id": "57feeb68-1509-4853-8c90-745808f689af",
+   "lang": "sk",
+   "field": "correct_answer",
+   "old": "Počítač mal menej postáv na vykreslenie",
+   "new": "Počítač kreslil menej postáv"
+  },
+  {
+   "group": "options",
+   "id": "c7758a7c-b5c9-44a2-9229-4d739f3e41d9",
+   "lang": "uk",
+   "field": "possible_answers",
+   "old": {
+    "a": "Занурений у кислоту, він її не вбирав",
+    "b": "Його довго не могли видобути з руди",
+    "c": "Він важчий за будь-який відомий тоді метал",
+    "d": "Його вперше знайшли в горах Греції"
+   },
+   "new": {
+    "a": "Занурений у кислоту, він її не вбирав",
+    "b": "Його довго не могли видобути з руди",
+    "c": "Він був найважчим відомим металом",
+    "d": "Його вперше знайшли в горах Греції"
+   }
+  },
+  {
+   "group": "options",
+   "id": "5dde5ea4-9cb6-4fc2-a817-379c295e586a",
+   "lang": "cs",
+   "field": "possible_answers",
+   "old": {
+    "a": "Papír omezovaly válečné restrikce méně než ostatní zboží",
+    "b": "Knihy rozdávala dětem zdarma islandská vláda",
+    "c": "Kvůli zatemnění se po večerech nesmělo vycházet z domu"
+   },
+   "new": {
+    "a": "Na papír platila mírnější omezení",
+    "b": "Vláda je dávala dětem zdarma",
+    "c": "Kvůli zatemnění se večer nesmělo ven"
+   }
+  },
+  {
+   "group": "options",
+   "id": "5dde5ea4-9cb6-4fc2-a817-379c295e586a",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "Papír omezovaly válečné restrikce méně než ostatní zboží",
+   "new": "Na papír platila mírnější omezení"
+  },
+  {
+   "group": "options",
+   "id": "cb7abd7c-4ef2-4585-9717-1c91dabe7a8e",
+   "lang": "sk",
+   "field": "possible_answers",
+   "old": {
+    "a": "pre Ježiška, ktorý prinesie darčeky",
+    "b": "pre pocestného alebo nečakaného hosťa",
+    "c": "pre domáce zvieratá, ktoré dostanú zvyšky"
+   },
+   "new": {
+    "a": "pre Ježiška",
+    "b": "pre pocestného alebo hosťa",
+    "c": "pre domáce zvieratá"
+   }
+  },
+  {
+   "group": "options",
+   "id": "cb7abd7c-4ef2-4585-9717-1c91dabe7a8e",
+   "lang": "sk",
+   "field": "correct_answer",
+   "old": "pre pocestného alebo nečakaného hosťa",
+   "new": "pre pocestného alebo hosťa"
+  },
+  {
+   "group": "options",
+   "id": "d56ccfc9-b203-4bb0-900c-6ef4095a0425",
+   "lang": "sk",
+   "field": "possible_answers",
+   "old": {
+    "a": "aby ich v noci nezobrala líška",
+    "b": "aby znášali vajcia doma do hniezda, nie inde",
+    "c": "aby do jari pribrali a boli tučné"
+   },
+   "new": {
+    "a": "aby ich v noci nezobrala líška",
+    "b": "aby znášali vajcia doma, nie inde",
+    "c": "aby do jari pribrali a boli tučné"
+   }
+  },
+  {
+   "group": "options",
+   "id": "d56ccfc9-b203-4bb0-900c-6ef4095a0425",
+   "lang": "sk",
+   "field": "correct_answer",
+   "old": "aby znášali vajcia doma do hniezda, nie inde",
+   "new": "aby znášali vajcia doma, nie inde"
+  },
+  {
+   "group": "options",
+   "id": "e0eb352e-e3d8-4b0f-8211-58a072ed0bba",
+   "lang": "cs",
+   "field": "possible_answers",
+   "old": {
+    "a": "Přenese toho, kdo ho má, kamkoli si přeje",
+    "b": "Udělá toho, kdo ho má, neviditelným",
+    "c": "Promění toho, kdo ho má, v kohokoli jiného"
+   },
+   "new": {
+    "a": "Přenese majitele, kam si přeje",
+    "b": "Udělá majitele neviditelným",
+    "c": "Promění majitele v kohokoli jiného"
+   }
+  },
+  {
+   "group": "options",
+   "id": "e0eb352e-e3d8-4b0f-8211-58a072ed0bba",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "Přenese toho, kdo ho má, kamkoli si přeje",
+   "new": "Přenese majitele, kam si přeje"
+  },
+  {
+   "group": "options",
+   "id": "addb629c-4658-4f25-9334-af5973ef3ebe",
+   "lang": "sk",
+   "field": "question",
+   "old": "Najvýraznejší zvuk Zimmerovej hudby k Dune je ženský hlas americkej speváčky Loire Cotler, ktorý znie skoro ako bojový pokrik. Prečo chcel Zimmer, aby hudbu viedol práve ženský hlas?",
+   "new": "Prečo chcel Hans Zimmer, aby hudbu k filmu Duna viedol ženský hlas?"
+  },
+  {
+   "group": "options",
+   "id": "addb629c-4658-4f25-9334-af5973ef3ebe",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Zimmer chcel, aby ženský hlas niesol hudbu, lebo vo svete Duny ťahajú za skutočné nitky moci práve ženy. Loire Cotler je speváčka, ktorá hlasom pracuje ako s rytmickým nástrojom.",
+   "new": "Zimmer chcel, aby ženský hlas niesol hudbu, lebo vo svete Duny ťahajú za skutočné nitky moci práve ženy. Speváčka Loire Cotler používa hlas ako rytmický nástroj."
+  },
+  {
+   "group": "options",
+   "id": "addb629c-4658-4f25-9334-af5973ef3ebe",
+   "lang": "sk",
+   "field": "possible_answers",
+   "old": {
+    "a": "Vo svete Duny majú skutočnú moc ženy",
+    "b": "Ženský hlas lepšie prenikne cez hluk púštneho vetra",
+    "c": "Tak to bolo v hudbe k Lynchovej Dune"
+   },
+   "new": {
+    "a": "Vo svete Duny majú skutočnú moc ženy",
+    "b": "Ženský hlas prenikne cez hluk vetra",
+    "c": "Tak to bolo v hudbe k Lynchovej Dune"
+   }
+  },
+  {
+   "group": "options",
+   "id": "37f1785c-1afb-4cac-851c-0add50a4409b",
+   "lang": "cs",
+   "field": "possible_answers",
+   "old": {
+    "a": "Denně mu měl vařit kuchař z jeho oblíbené restaurace",
+    "b": "Slíbil mu, že bude spolurežírovat",
+    "c": "Daroval mu obraz od Salvadora Dalího"
+   },
+   "new": {
+    "a": "Slíbil mu jeho oblíbeného kuchaře",
+    "b": "Slíbil mu spolurežii",
+    "c": "Daroval mu Dalího obraz"
+   }
+  },
+  {
+   "group": "options",
+   "id": "37f1785c-1afb-4cac-851c-0add50a4409b",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "Denně mu měl vařit kuchař z jeho oblíbené restaurace",
+   "new": "Slíbil mu jeho oblíbeného kuchaře"
+  },
+  {
+   "group": "options",
+   "id": "82cce8d4-c283-417f-a6b7-e4bdaace8c08",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Štít odrazí všechno, co letí rychle, ale pomalu zasunutou čepel propustí. Proto se šermíři v Duně učí útočit pomalu.",
+   "new": "Štít odrazí všechno, co letí rychle, ale pomalou čepel propustí. Proto se šermíři v Duně učí útočit pomalu."
+  },
+  {
+   "group": "options",
+   "id": "82cce8d4-c283-417f-a6b7-e4bdaace8c08",
+   "lang": "cs",
+   "field": "possible_answers",
+   "old": {
+    "a": "písek z pouště ucpává hlavně zbraní",
+    "b": "osobní štít zastaví rychlou střelu, ale pomalou čepel ne",
+    "c": "střelný prach zakázal císař"
+   },
+   "new": {
+    "a": "písek z pouště ucpává hlavně zbraní",
+    "b": "osobní štít nezastaví pomalou čepel",
+    "c": "střelný prach zakázal císař"
+   }
+  },
+  {
+   "group": "options",
+   "id": "82cce8d4-c283-417f-a6b7-e4bdaace8c08",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "osobní štít zastaví rychlou střelu, ale pomalou čepel ne",
+   "new": "osobní štít nezastaví pomalou čepel"
+  },
+  {
+   "group": "options",
+   "id": "5390f840-9a77-44bf-a38d-461ed8379b5e",
+   "lang": "en",
+   "field": "possible_answers",
+   "old": {
+    "a": "Earth's spin gives rockets a free speed boost there",
+    "b": "Tropical air is thinner, so rockets face less drag",
+    "c": "The rainforest absorbs launch noise and vibration",
+    "d": "The local weather has no wind at high altitude"
+   },
+   "new": {
+    "a": "Earth's spin gives an extra speed boost",
+    "b": "Thinner tropical air means less drag",
+    "c": "The rainforest absorbs launch noise",
+    "d": "There is no wind at high altitude"
+   }
+  },
+  {
+   "group": "options",
+   "id": "5390f840-9a77-44bf-a38d-461ed8379b5e",
+   "lang": "en",
+   "field": "correct_answer",
+   "old": "Earth's spin gives rockets a free speed boost there",
+   "new": "Earth's spin gives an extra speed boost"
+  },
+  {
+   "group": "options",
+   "id": "464c0205-7c1d-48e1-987a-11e4f1697530",
+   "lang": "cs",
+   "field": "possible_answers",
+   "old": {
+    "a": "Průvod na Den svatého Patrika v New Yorku",
+    "b": "Průvod Macy's na Den díkůvzdání v New Yorku",
+    "c": "Průvod růží v Pasadeně",
+    "d": "Halloweenský průvod v Greenwich Village"
+   },
+   "new": {
+    "a": "Průvod na Den svatého Patrika",
+    "b": "Průvod Macy's na Den díkůvzdání",
+    "c": "Průvod růží v Pasadeně",
+    "d": "Halloweenský průvod v Greenwich Village"
+   }
+  },
+  {
+   "group": "options",
+   "id": "464c0205-7c1d-48e1-987a-11e4f1697530",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "Průvod Macy's na Den díkůvzdání v New Yorku",
+   "new": "Průvod Macy's na Den díkůvzdání"
+  },
+  {
+   "group": "options",
+   "id": "ea63924a-a660-4888-8ec9-0d8e72e1d1b6",
+   "lang": "cs",
+   "field": "question",
+   "old": "Redaktor, který první Harry Potter přijal k vydání, dal Rowlingové hned na začátku dobře míněnou radu. Jakou?",
+   "new": "Jakou radu dal Rowlingové redaktor, který přijal k vydání prvního Harryho Pottera?"
+  },
+  {
+   "group": "options",
+   "id": "ea63924a-a660-4888-8ec9-0d8e72e1d1b6",
+   "lang": "cs",
+   "field": "possible_answers",
+   "old": {
+    "a": "Ať si najde stálou práci, z dětských knih se nevyžije",
+    "b": "Ať knihu přepíše pro dospělé čtenáře, tam jsou peníze",
+    "c": "Ať se přestěhuje do Londýna, blíž k nakladatelům"
+   },
+   "new": {
+    "a": "Ať si najde stálou práci",
+    "b": "Ať knihu přepíše pro dospělé",
+    "c": "Ať se přestěhuje do Londýna"
+   }
+  },
+  {
+   "group": "options",
+   "id": "ea63924a-a660-4888-8ec9-0d8e72e1d1b6",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "Ať si najde stálou práci, z dětských knih se nevyžije",
+   "new": "Ať si najde stálou práci"
+  },
+  {
+   "group": "options",
+   "id": "00a4fff4-903f-41bc-b39d-7cd12c883298",
+   "lang": "uk",
+   "field": "possible_answers",
+   "old": {
+    "a": "Деніел Редкліфф погано переносив кольорові лінзи",
+    "b": "Зелені очі зливалися з фоном хромакею",
+    "c": "Так попросила сама Джоан Ролінг",
+    "d": "Продюсери вирішили, що блакитні виразніші"
+   },
+   "new": {
+    "a": "Редкліфф погано переносив лінзи",
+    "b": "Зелені очі зливалися з фоном хромакею",
+    "c": "Так попросила сама Джоан Ролінг",
+    "d": "Блакитні здалися виразнішими"
+   }
+  },
+  {
+   "group": "options",
+   "id": "00a4fff4-903f-41bc-b39d-7cd12c883298",
+   "lang": "uk",
+   "field": "correct_answer",
+   "old": "Деніел Редкліфф погано переносив кольорові лінзи",
+   "new": "Редкліфф погано переносив лінзи"
+  },
+  {
+   "group": "options",
+   "id": "92597499-7ef1-4b6f-a03b-8b82aebe7b29",
+   "lang": "uk",
+   "field": "possible_answers",
+   "old": {
+    "a": "Нематеріальної культурної спадщини Німеччини",
+    "b": "Світової спадщини ЮНЕСКО",
+    "c": "Пам'яток архітектури Берліна"
+   },
+   "new": {
+    "a": "Нематеріальної спадщини Німеччини",
+    "b": "Світової спадщини ЮНЕСКО",
+    "c": "Пам'яток архітектури Берліна"
+   }
+  },
+  {
+   "group": "options",
+   "id": "92597499-7ef1-4b6f-a03b-8b82aebe7b29",
+   "lang": "uk",
+   "field": "correct_answer",
+   "old": "Нематеріальної культурної спадщини Німеччини",
+   "new": "Нематеріальної спадщини Німеччини"
+  },
+  {
+   "group": "options",
+   "id": "5f3d7553-5707-4cf7-ac7b-ff3a0b1cbeb9",
+   "lang": "cs",
+   "field": "possible_answers",
+   "old": {
+    "a": "Oscary dlouhodobě bojkotuje",
+    "b": "Byl na koncertním turné v Evropě",
+    "c": "Zrovna nahrával hudbu k Duně: Části druhé"
+   },
+   "new": {
+    "a": "Oscary dlouhodobě bojkotuje",
+    "b": "Byl na koncertním turné v Evropě",
+    "c": "Nahrával hudbu k druhé Duně"
+   }
+  }
+ ]
+}

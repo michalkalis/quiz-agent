@@ -1,0 +1,268 @@
+[
+ {
+  "id": "745730ed-d84f-4535-be22-c3e0a963d4d2",
+  "group": "language",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Aké ovocie má v logu ibizský klub Pacha?"
+ },
+ {
+  "id": "831c622b-09c6-483d-ba4b-d8c8ea582250",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "question": "Autor Wonder Woman, která nosí laso pravdy, pomáhal vyvinout přístroj se stejným účelem. Který přístroj to byl?"
+ },
+ {
+  "id": "467b4b0b-80b2-4b59-bd58-bb7fc1271b79",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Lidé jim léta říkali „sodexovky“. Pod jakým novým jménem dnes tahle firma v Česku vydává stravenky a stravenkové karty?"
+ },
+ {
+  "id": "4a84ef59-0204-45cc-98f9-c1c248dc78bd",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "question": "Kovové stavebnice Merkur se celé generace vyrábějí v jednom východočeském městečku nedaleko Adršpašských skal. Jeho jméno zní stejně jako nábytek, na který si dáváte knihy. Které město to je?"
+ },
+ {
+  "id": "7c2f3403-a4a1-435b-a037-1e1025fcc7f5",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Hra Sonic the Hedgehog na Mega Drivu začíná krátkým zpívaným „SEGA!“. Kolik místa na kazetě ten dvouvteřinový výkřik zabral?"
+ },
+ {
+  "id": "a262b4bd-afa0-426a-8a7a-7c7fb0753ea6",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "question": "Olivia Williams hraje v Duně: Proroctví jednu ze sester Harkonnenových. V jednom z nejslavnějších duchařských filmů devadesátých let hrála manželku dětského psychologa, kterého ztvárnil Bruce Willis. O jaký film jde?"
+ },
+ {
+  "id": "181d3ec1-fc97-4ebc-8021-189649928cf7",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Kteří skuteční kočovníci z arabských pouští byli předlohou pro pouštní lid v Duně?"
+ },
+ {
+  "id": "3b7f0965-eec6-453a-807e-5fe04f96d5a1",
+  "group": "language",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "question": "Jediná stála drotárska expozícia na svete sa nachádza na hrade, ktorý stojí pri sútoku Váhu a Kysuce. V ktorom meste ju nájdete?"
+ },
+ {
+  "id": "37425645-3848-592a-bf30-114a2a891896",
+  "group": "kids",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "question": "Obrovský stegosaurus měl malý mozek. Jako mozek kterého zvířete?"
+ },
+ {
+  "id": "547dab0f-dfaf-5e3e-87e3-3087b84e7b78",
+  "group": "kids",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "question": "Nemecký útočník Miroslav Klose dal raz gól rukou a rozhodca mu ho uznal. Čo prekvapivé potom Klose urobil?"
+ },
+ {
+  "id": "bf8c3dab-6ef1-4a48-a7d7-8dcaeabda232",
+  "group": "options",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Najslávnejšia herná postava dostala meno po skutočnom Mariovi z Ameriky. Kto to bol?"
+ },
+ {
+  "id": "d273536f-7683-4d66-92cb-ace0d59bcb47",
+  "group": "language",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "question": "Slávne piešťanské liečivé bahno nepochádza z močiara. Sú to usadeniny rieky, ktoré nasiakli horúcou minerálnou vodou. Ktorej rieky?"
+ },
+ {
+  "id": "a30c8585-0886-4703-8d0a-5aa87db8fc11",
+  "group": "language",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "question": "V Mijazakiho filme o dievčatku Čihiro rodičia bez dovolenia zjedia hostinu pre duchov a premenia sa na zvieratá. Na aké? Na žaby, na prasatá, alebo na vrany?"
+ },
+ {
+  "id": "539f52bd-3ec4-4d24-83e8-baa145db08b8",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Co potřeboval vibrační modul Rumble Pak v ovladači Nintenda 64, aby fungoval?"
+ },
+ {
+  "id": "ae5b4834-7cfb-4045-98ac-5559556fef42",
+  "group": "language",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "question": "Arénu z Vražednej pomsty s plážou a džungľou nakrútili v skutočnej prírode. V ktorom americkom štáte?"
+ },
+ {
+  "id": "405c055e-555b-4846-84ab-f96c70831188",
+  "group": "language",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "question": "Gokuov najslávnejší útok v Dragon Balle, Kamehameha, znie ako vymyslený bojový pokrik. V skutočnosti nesie meno skutočného kráľa. Ktorému súostroviu vládol?"
+ },
+ {
+  "id": "e216a7f0-58fa-4d7a-be3b-654370afab62",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Moderátor Caesar Flickerman si na každé hry nechá obarvit vlasy jinak. Jakou barvu má v prvním filmu?"
+ },
+ {
+  "id": "9ff29eee-ea5a-4666-a540-c8451950a255",
+  "group": "language",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "question": "Henry Cavill, neskorší Superman, bol ako dvadsaťdvaročný vo finále konkurzu na úplne inú filmovú ikonu. Prehral len preto, že ho mali za príliš mladého, a úlohu napokon dostal Daniel Craig. O ktorú postavu išlo?"
+ },
+ {
+  "id": "feb10a2d-8a1c-4bca-a778-97c337d1bce5",
+  "group": "language",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Ktorá obľúbená surovina stála pri zrode Kofoly? Chemici hľadali využitie pre zvyšky z jej spracovania."
+ },
+ {
+  "id": "cc55146d-b442-443f-97d3-f2d637fea320",
+  "group": "language",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Daniel Radcliffe počas natáčania Harryho Pottera zlomil veľa prútikov. Nie v súbojoch pred kamerou, ale medzi zábermi, z obyčajnej nudy. Čo s nimi robil?"
+ },
+ {
+  "id": "0b15f0d2-ca7f-43b5-bd99-5fc7838d2400",
+  "group": "language",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "question": "Záhradkári zakopú do záhona pohárik až po okraj a nalejú doň obyčajný nápoj. Slizniaky ho zacítia, vlezú dnu a utopia sa. Aký nápoj to je?"
+ },
+ {
+  "id": "7a16f89c-9730-578e-a561-24ce32e56899",
+  "group": "kids",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "question": "Kdo má v LEGO City spolu s policisty nejvíc stavebnic?"
+ },
+ {
+  "id": "db0c3201-7285-4748-9183-1b24022706f4",
+  "group": "options",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Werichův král si v pohádce Byl jednou jeden král zavolá své tři dcery a každé se zeptá, jak moc ho má ráda. Proč to chce vědět?"
+ },
+ {
+  "id": "5eeeb715-57c1-4072-80be-1fa7bf6a8c67",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Která automobilka postavila prototyp, ze kterého vznikl Batmobil pro seriál s Adamem Westem?"
+ },
+ {
+  "id": "31876aba-a312-49b8-824c-38d4ea4771b2",
+  "group": "language",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "question": "Americký minisériál Duna z roku 2000 nenakrúcali na žiadnej púšti. Piesok navozili do ateliérov v Prahe, kde vznikli aj desiatky československých filmov a rozprávok. Ako sa tieto ateliéry volajú?"
+ },
+ {
+  "id": "5376fb80-b439-4e6a-bb2d-3a2db117e36e",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "question": "Ve filmu VALL-I se malý robot ráno dobije ze slunce a vydá zvuk, který miliony lidí znají z kanceláře. Při zapnutí počítačů jaké značky se ozývá?"
+ },
+ {
+  "id": "57f8d6b0-8e56-402f-bb1f-f97509abfe58",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Původní jméno Dumbledore je staré anglické slovo pro jeden druh hmyzu. Autorka si ředitele Bradavic totiž představovala, jak si pořád něco brouká. O jaký hmyz jde?"
+ },
+ {
+  "id": "180feb12-5836-45e3-9200-2b4c302444e5",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "question": "Love Parade později táhla Berlínem přes milion lidí. Kolik jich ale přišlo na úplně první ročník?"
+ },
+ {
+  "id": "db372878-4a53-4ef5-b257-310131d2fd13",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "question": "Kdo zpívá v technu, které slyšíte ve filmu Lola běží o život?"
+ },
+ {
+  "id": "9d35525e-3464-476c-bd94-ce22072042ae",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "question": "Které středoevropské hlavní město hostilo natáčení seriálu Duna: Proroctví?"
+ },
+ {
+  "id": "873a8ec5-e829-43be-8e6d-f308060d0286",
+  "group": "language",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Nakladatelství, které vydalo Dunu, lidé znali z úplně jiných knih. Co to bylo za knihy?"
+ },
+ {
+  "id": "7d6008ec-c4b4-5b37-a5cf-31a265bb00a8",
+  "group": "kids",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "question": "Ktorý vták má podobný zobák, ako mal parasaurolofus?"
+ },
+ {
+  "id": "e6769d28-b68e-5783-8db0-fad6b94975a3",
+  "group": "kids",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Jakou barvu má nejvzácnější axolotl?"
+ },
+ {
+  "id": "61b883eb-7c0b-5069-af47-cd845ea41a90",
+  "group": "kids",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Ronovi bratři mu kdysi proměnili oblíbenou hračku ve zvíře. Kterého zvířete se od té doby bojí?"
+ },
+ {
+  "id": "298d4a90-7cbf-5f18-8203-ca5484e7ab19",
+  "group": "kids",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Největší stavbu, jakou kdy vytvořili živí tvorové, najdeme v moři u Austrálie. Kteří drobní živočichové ji postavili?"
+ },
+ {
+  "id": "74251fee-b3e6-5ebb-ad50-286d219bf783",
+  "group": "kids",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "question": "Kto prvý navrhol meno pre Pluto?"
+ },
+ {
+  "id": "2189a87c-be69-494a-997d-8f127d202af7",
+  "group": "options",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "question": "Jaké prvenství mají v dějinách sci-fi Herbertovy Děti Duny?"
+ },
+ {
+  "id": "4e17f0df-5668-415f-882f-ba984b90b6e0",
+  "group": "options",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "question": "Zakladatel Rolandu Ikutaro Kakehashi dostal technickou cenu Grammy. Za co?"
+ }
+]

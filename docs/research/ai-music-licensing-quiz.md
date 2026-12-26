@@ -1,5 +1,7 @@
 # Research: AI hudba (Suno & spol.) a licencie pre hudobné otázky v kvíze
 
+> Právne závery spresnil [prieskum z 26. 12. 2026](image-audio-questions-legal-2026-12-26.md); kde sa líšia, platí novší.
+
 **Date:** 2026-09-16 (oprava Apple ukážok 2026-09-18) | **Query:** Dá sa cez Suno/AI vygenerovať „upravená“ verzia reálnej pesničky a tým obísť licencie? Ako inak využiť AI hudbu v appke?
 
 ## Executive Summary

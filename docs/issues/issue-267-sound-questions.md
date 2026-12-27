@@ -1,6 +1,6 @@
 # #267 — Zvukové otázky (vlastné a voľné zvuky)
 
-**Triage:** enhancement · in-progress (founder vybral podobu 2026-12-26, server hotový, nasleduje appka na Macu)
+**Triage:** enhancement · in-progress (founder vybral podobu 2026-12-26, server aj appka hotové, nasleduje obsah a zoznam autorov)
 
 ## Smer
 
@@ -55,7 +55,8 @@ Práva: [právny prieskum obrázkov a zvukov](../research/image-audio-questions-
 ## Kroky
 
 - [x] 267.1 Server: práva, výber, strop, spojenie hlasu s ukážkou, prepínač (vypnutý), samostatná adresa ukážky. Nasadenie čaká na súhlas foundera.
-- [ ] 267.2 Appka: tlačidlo pri otázke a výsledku, autor pri výsledku, výmena pri chybe. `include_sounds` posielať len keď appka číta otázky nahlas a nie je „Bez zvuku“. Typ `audio` môže mať aj možnosti (výber z možností), `isMultipleChoice` dnes pozerá len na `text_multichoice`. Testy na pomalé, chybné a prerušené sťahovanie. Udalosť pre štatistiky v tom istom PR. Potrebuje Mac.
+- [x] 267.2 Appka: tlačidlo „Prehraj zvuk“ pri otázke (aj s možnosťami) a tichšie pri výsledku, autor a licencia pod zdrojom výsledku, výmena otázky, ktorej zvuk sa nenačíta. `include_sounds` ide len zo zmiešaného kvízu, ktorý appka číta nahlas (nie „Bez zvuku“, nie stlmený). Udalosti `sound_clip_played`, `sound_question_replaced`. Scenár RS-58.
+- [ ] 267.2b Pred betou: súhrnný zoznam autorov zvukov v nastaveniach (bod 4 vyššie). Autor je dnes len na karte výsledku, takže po preskočení otázky a v kvíze s odpoveďami až na konci ho hráč nevidí.
 - [ ] 267.3 Obsah: 15 ukážok je na serveri (5 zvierat, 9 obľúbených, vlak), doplniť na asi 20. Veža s hodinami je skrátená na tri hodiny, aby mala do 12 sekúnd. Znenia, overenie faktov, preklady (otázky viazané na jazyk len tam, kde sedia), slepé hodnotenie obťažnosti.
   - 2026-12-27: 15 otázok prešlo nezávislým overením faktov (dve znenia opravené: abeceda, hoboj). Súbor na vloženie: `docs/testing/runs/sound-questions-2026-12-27/en.json`, slovenské znenia v `sk-reference.json`. Founder schválil nasadenie servera, vloženie len pre betu a zapnutie prepínača. Chýba asi 5 zvukov (Wikimedia zatiaľ odmieta sťahovanie).
 - [ ] 267.4 Beta: founder skúša v telefóne aj v aute cez Bluetooth, kde môže byť zvuk pri zapnutom mikrofóne horší. Až potom App Store.

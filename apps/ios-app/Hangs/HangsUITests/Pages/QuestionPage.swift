@@ -35,6 +35,16 @@ struct QuestionPage {
         app.descendants(matching: .any)["question.quickSkipNote"]
     }
 
+    /// #267: plays only the clip of a sound question.
+    var playSoundButton: XCUIElement {
+        app.buttons["question.playSound"]
+    }
+
+    /// #267: "The sound didn't load, so here's another question."
+    var soundReplacedNote: XCUIElement {
+        app.descendants(matching: .any)["question.soundReplacedNote"]
+    }
+
     /// Hidden state probe (DEBUG only). Returns the current QuizState case name.
     var stateLabel: XCUIElement {
         app.staticTexts["question.state"]

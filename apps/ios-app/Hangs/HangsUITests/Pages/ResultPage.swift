@@ -27,6 +27,16 @@ struct ResultPage {
         app.buttons["result.explanationRead"]
     }
 
+    /// #267: the clip of a sound question again.
+    var playSoundButton: XCUIElement {
+        app.buttons["result.playSound"]
+    }
+
+    /// #267: the clip's author and licence; opens the page it comes from.
+    var soundCredit: XCUIElement {
+        app.buttons["result.soundCredit"]
+    }
+
     /// The quiz toolbar's pause: holds the auto-advance ⇄ resumes it (TF
     /// build 90: the footer's STAY/RESUME pill is gone).
     var pauseButton: XCUIElement {

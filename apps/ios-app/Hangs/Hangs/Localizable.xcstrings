@@ -26624,6 +26624,121 @@
           }
         }
       }
+    },
+    "Play sound" : {
+      "comment" : "#267: button that plays only the sound a question is about, on the question and on its result",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přehraj zvuk"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prehraj zvuk"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Послухай звук"
+          }
+        }
+      }
+    },
+    "Can't play the sound right now." : {
+      "comment" : "#267: note under \"Play sound\" when the sound could not be loaded",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvuk teď nejde přehrát."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvuk sa teraz nedá prehrať."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зараз не вдається відтворити звук."
+          }
+        }
+      }
+    },
+    "Sound: %@" : {
+      "comment" : "#267: credit of a sound under the result; placeholder is its author and licence, e.g. About Zoos · CC BY 4.0",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvuk: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvuk: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук: %@"
+          }
+        }
+      }
+    },
+    "Sound: %@ · edited" : {
+      "comment" : "#267: as \"Sound: %@\", for a sound we changed (shortened, repeated)",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvuk: %@ · upraveno"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvuk: %@ · upravené"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук: %@ · змінено"
+          }
+        }
+      }
+    },
+    "The sound didn't load, so here's another question." : {
+      "comment" : "#267: note on the next question after a sound question whose sound could not be loaded",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvuk se nenačetl, tady je jiná otázka."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvuk sa nenačítal, tu je iná otázka."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук не завантажився, ось інше питання."
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

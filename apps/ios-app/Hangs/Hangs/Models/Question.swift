@@ -59,15 +59,24 @@ nonisolated struct Question: Codable, Identifiable, Equatable, Sendable {
     /// passed the web fact-check. Absent otherwise, and sent to every build
     /// (unlike `reviewBadge`). Drives "Verified · source" on the result card.
     let factChecked: Bool?
+    /// #267: author and licence of a sound question's clip; absent for our own
+    /// sounds. Shown with the result only, it could give the answer away.
+    let mediaCredit: MediaCredit?
+
+    /// #267: a sound question whose clip can be played on its own.
+    var hasSound: Bool {
+        type == .audio && mediaUrl != nil
+    }
 
     /// Whether this question has an associated image
     var hasImage: Bool {
         type == .image && mediaUrl != nil
     }
 
-    /// Whether this is a multiple-choice question with options
+    /// Whether this is a multiple-choice question with options. A sound
+    /// question (#267) may have them too.
     var isMultipleChoice: Bool {
-        type == .textMultichoice && possibleAnswers?.isEmpty == false
+        (type == .textMultichoice || type == .audio) && possibleAnswers?.isEmpty == false
     }
 
     /// Sorted answer options for consistent A/B/C/D display order
@@ -102,6 +111,7 @@ nonisolated struct Question: Codable, Identifiable, Equatable, Sendable {
         case reviewNote = "review_note"
         case optionLabels = "option_labels"
         case factChecked = "fact_checked"
+        case mediaCredit = "media_credit"
     }
 
     /// Backward-compatible decoder — `ageAppropriate` is optional so existing
@@ -133,6 +143,7 @@ nonisolated struct Question: Codable, Identifiable, Equatable, Sendable {
         reviewNote = try container.decodeIfPresent(String.self, forKey: .reviewNote)
         optionLabels = try container.decodeIfPresent([String: String].self, forKey: .optionLabels)
         factChecked = try container.decodeIfPresent(Bool.self, forKey: .factChecked)
+        mediaCredit = try container.decodeIfPresent(MediaCredit.self, forKey: .mediaCredit)
     }
 
     init(
@@ -160,7 +171,8 @@ nonisolated struct Question: Codable, Identifiable, Equatable, Sendable {
         translationLanguage: String? = nil,
         reviewNote: String? = nil,
         optionLabels: [String: String]? = nil,
-        factChecked: Bool? = nil
+        factChecked: Bool? = nil,
+        mediaCredit: MediaCredit? = nil
     ) {
         self.id = id
         self.question = question
@@ -187,6 +199,7 @@ nonisolated struct Question: Codable, Identifiable, Equatable, Sendable {
         self.reviewNote = reviewNote
         self.optionLabels = optionLabels
         self.factChecked = factChecked
+        self.mediaCredit = mediaCredit
     }
 }
 
@@ -196,6 +209,8 @@ extension Question {
         case text
         case textMultichoice = "text_multichoice"
         case image
+        /// #267: the question is about a sound (`mediaUrl`).
+        case audio
 
         /// Safe decoder — maps unknown type values to .text so old app versions
         /// don't crash when the backend introduces new question types.

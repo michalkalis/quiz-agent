@@ -47,6 +47,8 @@ struct ResultView: View {
     // gates any content (Variant C never hides the answer behind an appear).
     @State private var didAppear = false
     @State private var showSourceWebView = false
+    /// #267: the page the clip on this result comes from.
+    @State private var soundSource: SoundSource?
     @State private var showEndQuizConfirmation = false
     @State private var showQuizSettings = false
     @State private var showQuestionSheet = false
@@ -156,6 +158,12 @@ struct ResultView: View {
                 SourceWebView(url: sourceUrl, isPresented: $showSourceWebView)
             }
         }
+        .sheet(item: $soundSource) { source in
+            SourceWebView(url: source.url, isPresented: Binding(
+                get: { soundSource != nil },
+                set: { if !$0 { soundSource = nil } }
+            ))
+        }
         // #81 follow-up (founder 2026-07-06): the X must confirm before quitting.
         .alert("End Quiz?", isPresented: $showEndQuizConfirmation) {
             Button("Continue", role: .cancel, action: viewModel.releaseQuestionAfterModal)
@@ -203,6 +211,13 @@ struct ResultView: View {
                     // Timed shows the explanation but never adds a control (#260).
                     showsHearItChip: !viewModel.readsExplanationOnResult && !viewModel.isQuickGame
                 )
+                if !viewModel.isSilentMode, resultQuestionModel?.hasSound == true {
+                    ResultSoundRow(
+                        phase: viewModel.soundClipPhase,
+                        playFailed: viewModel.readAloudFailure == .sound,
+                        onPlay: viewModel.playResultSound
+                    )
+                }
                 ResultMetaRow(
                     sourceDomain: sourceDomain,
                     sourceVerified: (viewModel.resultQuestion ?? viewModel.currentQuestion)?.factChecked == true,
@@ -212,6 +227,12 @@ struct ResultView: View {
                     onShowQuestion: showQuestionAction,
                     onOpenSource: { showSourceWebView = true }
                 )
+                if let credit = resultQuestionModel?.mediaCredit {
+                    ResultSoundCredit(credit: credit) { page in
+                        viewModel.holdResultAutoAdvance()
+                        soundSource = SoundSource(url: page)
+                    }
+                }
             }
         }
         .hangsCardArrival(trigger: cardReveal)
@@ -432,6 +453,11 @@ struct ResultView: View {
         case .unknown: return .impact
         }
     }
+}
+
+private struct SoundSource: Identifiable {
+    let url: String
+    var id: String { url }
 }
 
 #if DEBUG

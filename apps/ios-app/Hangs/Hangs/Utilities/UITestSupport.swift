@@ -87,6 +87,15 @@
             } else {
                 network.mockTextInputResponse = QuizResponse.previewAnswerCorrect
             }
+            // RS-58 (#267): the first question is about a sound.
+            if CommandLine.arguments.contains("--ui-test-sound-question") {
+                let start = QuizResponse.previewStartQuiz
+                network.mockResponse = QuizResponse(
+                    success: start.success, message: start.message, session: start.session,
+                    currentQuestion: Question.previewSound, evaluation: nil,
+                    feedbackReceived: start.feedbackReceived, audio: start.audio
+                )
+            }
             // RS-57: the question after an answer or skip is multiple choice, so
             // the quick-game note can be seen over answer tiles.
             if CommandLine.arguments.contains("--ui-test-mcq-after-answer"),

@@ -264,6 +264,10 @@ extension Theme.Hangs {
         /// readable on every category fill.
         static let chipFill = Color(hex: Palette.white)
         static let chipText = inkText
+        /// #267: a small action printed on a card (Play sound): white on ink in
+        /// both modes.
+        static let actionFill = inkText
+        static let actionText = Color(hex: Palette.white)
 
         static func style(for id: String?) -> Style {
             switch id {

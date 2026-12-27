@@ -45,6 +45,7 @@ enum TaskKey: Hashable, Sendable {
     case quickSkipNote // #224.8: the "Skipped, correct: X" note leaves by itself
     case quickDeadline // #253.1: a quick game's time ran out; the draft or the timeout goes out
     case explanationReadOut // #188 G4: "hear it" on the result reads the explanation
+    case soundReplacedNote // #267: "the sound didn't load" leaves by itself
     case roundEndPaywall // #240.9: the paywall after a round the monthly limit ended
     case voiceLimitPrompt // 2026-11-21: the once-a-month "voice answers used up" line
     case commandHeardClear // 2026-11-22: the fired preview clears after a short hold

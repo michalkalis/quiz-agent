@@ -126,7 +126,11 @@ final class QuizViewModel: ObservableObject {
 
     @Published var quizState: QuizState = .idle {
         // #235 F3: a "can't be read" note belongs to the screen it was shown on.
-        didSet { if quizState != oldValue, readAloudFailure != nil { readAloudFailure = nil } }
+        didSet {
+            guard quizState != oldValue else { return }
+            if readAloudFailure != nil { readAloudFailure = nil }
+            if soundClipPhase != .idle { soundClipPhase = .idle }
+        }
     }
 
     @Published var currentQuestion: Question? {
@@ -257,6 +261,14 @@ final class QuizViewModel: ObservableObject {
     /// says so next to the button. Cleared by the next read that plays and
     /// by any screen change (`quizState`).
     @Published var readAloudFailure: ReadAloudTarget?
+    /// #267: what the "Play sound" button of the question or result does now.
+    @Published var soundClipPhase: SoundClipPhase = .idle
+    /// #267: the note that a sound question made way for the one on screen.
+    @Published var showsSoundReplacedNote = false
+    /// #267: the question whose audio (with its clip) was heard to the end.
+    var heardQuestionId: String?
+    /// #267: the sound question the app is leaving because it could not play it.
+    var unplayableQuestionId: String?
     /// The screen that opened the paywall now showing (analytics only).
     var paywallSource: PaywallSource?
     /// Test seam (#200): the recap reads itself aloud on appear. Auto-record,
@@ -1004,7 +1016,7 @@ final class QuizViewModel: ObservableObject {
 
     // Next question data (from response, displayed after showing results)
     private var nextQuestionAudioUrl: String?
-    private var nextQuestion: Question?
+    private(set) var nextQuestion: Question?
 
     /// #182: the last server response said the next question is not ready yet
     /// (the custom pack is still generating). Read by the advance path, which
@@ -1201,7 +1213,9 @@ final class QuizViewModel: ObservableObject {
             endQuestionRead: { [weak self] in self?.voiceCommandCoordinator.endQuestionRead() },
             isListenerKeptThroughRead: { [weak self] in self?.voiceCommandCoordinator.listenerKeptThroughRead ?? false },
             thinkLineFollowsRead: { [weak self] in self?.thinkLineFollowsRead ?? false },
-            questionReadFailed: { [weak self] in self?.trackAnalytics(.readAloudFailed(target: .question)) }
+            questionReadFailed: { [weak self] in self?.trackAnalytics(.readAloudFailed(target: .question)) },
+            questionHeard: { [weak self] in self?.noteQuestionHeard() },
+            replaceUnheardQuestion: { [weak self] in await self?.replaceUnheardSoundQuestion() ?? false }
         )
         state.readoutRecorder = ReadoutRecorder(
             isEnabled: { [weak self] in
@@ -1658,6 +1672,7 @@ final class QuizViewModel: ObservableObject {
                         categories: activeFamily.map { [$0.topic] } ?? settings.categories,
                         userId: persistenceStore.deviceId,
                         includeImages: activeFamily == nil && settings.includeImageQuestions,
+                        includeSounds: pack == nil && activeFamily == nil && settings.categories.isEmpty && readsQuestionsAloud,
                         skipLocalQuestions: !settings.includeLocalQuestions,
                         packId: pack?.packId,
                         ageBand: activeFamily?.band.rawValue
@@ -2422,7 +2437,9 @@ final class QuizViewModel: ObservableObject {
 
     /// Skip the current question. `timedOut` (#253.1): a quick game's time ran
     /// out; the same request, counted as a wrong answer when it comes back.
-    func submitSkip(timedOut: Bool = false) async {
+    /// `unplayable` (#267): the app itself leaves a sound question it could not
+    /// play, so it is not reported as the player's skip.
+    func submitSkip(timedOut: Bool = false, unplayable: Bool = false) async {
         // A skip is legal only while the question is open (.askingQuestion) or is
         // being voice-answered (.recording) — mirroring submitMCQAnswer. The MCQ
         // Skip button stays enabled through the 1-3 s evaluation, and
@@ -2458,7 +2475,10 @@ final class QuizViewModel: ObservableObject {
         guard transition(to: .skipping) else { return }
         errorMessage = nil
         quickTimeoutQuestionId = timedOut ? currentQuestion?.id : nil
-        trackAnalytics(timedOut ? quickTimedOutEvent(draftSent: false) : .questionSkipped(quick: settings.quickGame))
+        unplayableQuestionId = unplayable ? currentQuestion?.id : nil
+        if !unplayable {
+            trackAnalytics(timedOut ? quickTimedOutEvent(draftSent: false) : .questionSkipped(quick: settings.quickGame))
+        }
 
         // Stop any playing question audio immediately
         await audioDeviceState.stopAnyPlayingAudio()
@@ -2874,7 +2894,11 @@ final class QuizViewModel: ObservableObject {
         // goes straight on too; the crowd strip stays on answered questions.
         let explicitSkip = evaluation.result == .skipped
         if answerRevealMode == .endOfSet || explicitSkip {
-            if explicitSkip, isQuickGame { showQuickSkipNote(evaluation.correctAnswer) }
+            if unplayableQuestionId == question.id {
+                showSoundReplacedNote()
+            } else if explicitSkip, isQuickGame {
+                showQuickSkipNote(evaluation.correctAnswer)
+            }
             taskBag.add(Task { [weak self] in
                 guard let self, self.attemptLedger.ownsQuestion(resultOwner, "deferredAdvance") else { return }
                 await self.advanceToNextQuestionOrFinish()
@@ -3188,6 +3212,7 @@ final class QuizViewModel: ObservableObject {
         // the quiz is torn down (resetToHome / endQuiz / paywall reset).
         audioService.deactivateSession()
         quickSkipNote = nil
+        showsSoundReplacedNote = false
         quickTimeoutQuestionId = nil
         typedAnswerDraft = nil
         currentQuestion = nil

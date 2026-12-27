@@ -77,7 +77,7 @@ struct NetworkConditionTests {
 
         _ = try await network.createSession(
             maxQuestions: 5, difficulty: "medium", language: "en", categories: [], userId: nil,
-            includeImages: false, skipLocalQuestions: false, packId: nil, ageBand: nil
+            includeImages: false, includeSounds: false, skipLocalQuestions: false, packId: nil, ageBand: nil
         )
         let call = startQuiz(network)
         await pumpUntil { call.finished }

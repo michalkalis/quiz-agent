@@ -130,10 +130,18 @@ struct QuestionView: View {
                                 )
                                 .padding(.top, Metrics.quickNoteTop)
                                 .transition(.opacity.combined(with: .move(edge: .top)))
+                            } else if viewModel.showsSoundReplacedNote {
+                                QuickSkipNote(
+                                    message: .soundReplaced,
+                                    onDismiss: viewModel.dismissSoundReplacedNote
+                                )
+                                .padding(.top, Metrics.quickNoteTop)
+                                .transition(.opacity.combined(with: .move(edge: .top)))
                             }
                         }
                         .zIndex(1)
                         .animation(.easeInOut(duration: 0.25), value: viewModel.quickSkipNote)
+                        .animation(.easeInOut(duration: 0.25), value: viewModel.showsSoundReplacedNote)
 
                     if viewModel.quizState == .awaitingQuestion {
                         awaitingQuestionBody
@@ -517,6 +525,36 @@ struct QuestionView: View {
         }
     }
 
+    /// What the card's scroll region holds: the question and, for a sound
+    /// question, the "Play sound" pill right above its text (#267, founder
+    /// 2026-12-26). The pill stays outside the replay button: no button in a button.
+    @ViewBuilder private func stemContent(_ question: Question, minHeight: CGFloat = 0) -> some View {
+        if question.hasSound {
+            VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
+                playSound(noteColor: deckIdentity(question).style.text)
+                replayableQuestion(question)
+            }
+            .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .bottomLeading)
+        } else {
+            replayableQuestion(question, minHeight: minHeight)
+        }
+    }
+
+    private func playSound(noteColor: Color) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            PlaySoundButton(look: .card, phase: viewModel.soundClipPhase, isEnabled: viewModel.canPlayQuestionSound) {
+                Task { await viewModel.playQuestionSound() }
+            }
+            .accessibilityIdentifier("question.playSound")
+            if viewModel.readAloudFailure == .sound {
+                ReadAloudFailureNote(
+                    text: "Can't play the sound right now.", color: noteColor, identifier: "question.soundFailed"
+                )
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     /// Founder 2026-12-10, "time belongs to the question": the answer time is a
     /// thin line on the bottom edge of the card, in every solo mode. Its slot is
     /// kept while a window is set so the text does not jump when it appears.
@@ -837,7 +875,7 @@ struct QuestionView: View {
         return questionCard(question) {
             GeometryReader { geo in
                 ScrollView(.vertical) {
-                    replayableQuestion(question)
+                    stemContent(question)
                         // The stem's NATURAL height, measured before the
                         // min-height frame below — measuring after it would feed
                         // the floor back into itself.
@@ -942,7 +980,7 @@ struct QuestionView: View {
             questionCard(question) {
                 GeometryReader { geo in
                     ScrollView(.vertical, showsIndicators: false) {
-                        replayableQuestion(question, minHeight: geo.size.height)
+                        stemContent(question, minHeight: geo.size.height)
                     }
                     .scrollPosition($stemScroll)
                     .onScrollGeometryChange(for: CGFloat.self) { g in

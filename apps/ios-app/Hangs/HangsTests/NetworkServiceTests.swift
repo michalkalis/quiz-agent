@@ -866,6 +866,33 @@ extension NetworkServiceTests {
     }
 }
 
+extension NetworkServiceTests {
+    /// WHY: a clip without a licence link or a change comes with nulls (or
+    /// without the keys); one such author must not empty the whole list.
+    @Test("soundCredits reads the authors from its path, optional fields included")
+    func soundCredits() async throws {
+        let service = makeService()
+        let captured = OSAllocatedUnfairLock<URLRequest?>(initialState: nil)
+        StubURLProtocol.handler = { req in
+            captured.withLock { $0 = req }
+            return (.make(status: 200), Data(#"""
+            {"credits":[
+              {"author":"About Zoos","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","source_page":"https://example.org/jaguar","changes":"shortened"},
+              {"author":"NOAA","license":"Public domain","license_url":null,"source_page":"https://example.org/whale"}
+            ]}
+            """#.utf8))
+        }
+        defer { StubURLProtocol.handler = nil }
+
+        let credits = try await service.soundCredits().credits
+
+        #expect(captured.withLock { $0 }?.url?.path == "/api/v1/sound-credits")
+        #expect(credits.map(\.author) == ["About Zoos", "NOAA"])
+        #expect(credits.map(\.sourcePage) == ["https://example.org/jaguar", "https://example.org/whale"])
+        #expect(credits.map(\.changes) == ["shortened", nil])
+    }
+}
+
 // MARK: - StubAuthService
 
 /// Deterministic AuthService for NetworkService retry tests: hands out a fixed

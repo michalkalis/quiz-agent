@@ -24,6 +24,16 @@ extension AppScreen {
         }
     }
 
+    /// Already answered, so the baseline shows the settled screen.
+    func makeSoundCredits() async -> AnyView {
+        let network = MockNetworkService()
+        if self == .soundCreditsFailed { network.setNetworkCondition(.offline, for: [.soundCredits]) }
+        if self == .soundCreditsEmpty { network.stubbedSoundCredits = SoundCreditsResponse(credits: []) }
+        let model = SoundCreditsViewModel(service: network)
+        await model.start()
+        return AnyView(SoundCreditsView(viewModel: model))
+    }
+
     private static func soundQuestion(_ question: Question, _ change: (QuizViewModel) -> Void = { _ in }) -> AnyView {
         let vm = Fixtures.makeViewModel(clock: AnyClock(TestClock()))
         vm.currentSession = Fixtures.makeActiveSession()

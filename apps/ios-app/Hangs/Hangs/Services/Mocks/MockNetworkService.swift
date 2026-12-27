@@ -286,6 +286,14 @@ import os
             return stubbedExtraCategories
         }
 
+        /// #267: what `soundCredits` answers.
+        var stubbedSoundCredits = SoundCreditsResponse(credits: MediaCredit.previewList)
+
+        func soundCredits() async throws -> SoundCreditsResponse {
+            try await simulateNetwork(.soundCredits)
+            return stubbedSoundCredits
+        }
+
         /// #174: when set, the pre-flight probe reports this instead of "plenty".
         /// `nil` means the corpus can serve whatever was requested, so the
         /// existing tests keep starting quizzes without touching the alert path.

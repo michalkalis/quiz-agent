@@ -60,6 +60,8 @@ extension AppScreen {
             makeQuestionReport()
         case .questionSound, .questionSoundMCQ, .questionSoundFailed, .questionSoundReplaced, .resultSound, .resultSoundFailed:
             makeSound()
+        case .soundCredits, .soundCreditsFailed, .soundCreditsEmpty:
+            await makeSoundCredits()
         default: preconditionFailure("\(self) is built in AppScreen+Quiz")
         }
     }

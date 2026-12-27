@@ -1,0 +1,6 @@
+# texts
+Couldn't load the sound authors
+Retry
+# identifiers
+soundCredits.failed
+soundCredits.retry

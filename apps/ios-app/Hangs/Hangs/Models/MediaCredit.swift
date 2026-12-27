@@ -24,3 +24,8 @@ nonisolated struct MediaCredit: Codable, Equatable, Sendable {
         case changes
     }
 }
+
+/// `GET /api/v1/sound-credits`: the credits of every clip made by someone else.
+nonisolated struct SoundCreditsResponse: Codable, Equatable, Sendable {
+    let credits: [MediaCredit]
+}

@@ -1,0 +1,4 @@
+# texts
+Поки що немає звуків інших авторів
+# identifiers
+soundCredits.empty

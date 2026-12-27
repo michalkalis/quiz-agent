@@ -57,4 +57,34 @@ final nonisolated class RSSoundQuestionTests: XCTestCase {
         question.waitForState("askingQuestion", timeout: 10)
         RSFlow.assertAlive(app, "RS-58b")
     }
+
+    // MARK: RS-59 — The sound authors are listed in Settings
+
+    // A player who skips a sound question never sees the credit on the
+    // result, so the list must be reachable without playing.
+    @MainActor
+    func testRS59SettingsListsSoundAuthors() {
+        let app = RSFlow.launch()
+        let settings = SettingsPage(app: app)
+        settings.openSettings()
+        settings.openSoundCredits()
+        XCTAssertTrue(settings.firstSoundAuthor.waitForExistence(timeout: 5), "RS-59: no author in the list")
+        XCTAssertTrue(settings.firstSoundAuthor.label.contains("About Zoos"), "RS-59: the row reads '\(settings.firstSoundAuthor.label)'")
+        XCTAssertTrue(settings.firstSoundAuthor.label.contains("CC BY 4.0"), "RS-59: the licence is missing")
+        RSFlow.assertAlive(app, "RS-59")
+    }
+
+    @MainActor
+    func testRS59bSoundAuthorsOfflineOffersRetryAndWayBack() {
+        let app = RSFlow.launch(["--ui-test-network", "offline", "--ui-test-network-calls", "soundCredits"])
+        let settings = SettingsPage(app: app)
+        settings.openSettings()
+        settings.openSoundCredits()
+        XCTAssertTrue(settings.soundCreditsFailed.waitForExistence(timeout: 5), "RS-59b: a failed load says nothing")
+        settings.soundCreditsRetry.waitAndTap()
+        XCTAssertTrue(settings.soundCreditsRetry.waitForExistence(timeout: 5), "RS-59b: no second try after a failed one")
+        app.navigationBars.buttons.firstMatch.waitAndTap()
+        XCTAssertTrue(settings.soundCreditsRow.waitForExistence(timeout: 5), "RS-59b: no way back to Settings")
+        RSFlow.assertAlive(app, "RS-59b")
+    }
 }

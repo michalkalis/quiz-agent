@@ -25,6 +25,8 @@ enum AppRoute: Hashable {
     case myPacks
     /// #216.3: every stat card, behind the Profile's "All stats" row.
     case allStats
+    /// #267: who made the sounds, behind the Settings row.
+    case soundCredits
     #if DEBUG
         case debugLog
         /// #257.1: every state of the living voice buttons, with an audio-level slider.

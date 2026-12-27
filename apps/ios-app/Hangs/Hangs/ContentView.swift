@@ -307,6 +307,8 @@ struct ContentView: View {
             )
         case .allStats:
             ProfileStatsView(viewModel: appState.profileViewModel)
+        case .soundCredits:
+            SoundCreditsView(viewModel: SoundCreditsViewModel(service: appState.networkService))
         #if DEBUG
             case .debugLog:
                 DebugLogView()

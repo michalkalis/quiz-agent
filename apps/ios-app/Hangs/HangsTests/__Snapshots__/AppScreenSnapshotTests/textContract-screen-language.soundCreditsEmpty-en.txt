@@ -1,0 +1,4 @@
+# texts
+No sounds by other authors yet
+# identifiers
+soundCredits.empty

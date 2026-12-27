@@ -24,7 +24,6 @@
 
 - [ ] **Projekt „Trubbo“ a strážne pravidlá** (#266 — Práca cez Projects): založ cloudové prostredie a projekt podľa otvorenej stránky s postupom. V session s Claudom spusti `/auto-mode-setup`, aby strážne pravidlá opisovali dnešný hosting.
 - [ ] **Zmiešaná hra s polovicou ľahkých** (#266 — Práca cez Projects): schváľ nasadenie servera, rozhodni o vlastných balíčkoch bez zvolenej obťažnosti a vyber veľmi známe svety, o ktorých sa majú dopísať otázky.
-- [ ] **Záložný hlas** (nové, zistené 2026-12-18): OpenAI 6. 1. 2027 vypne hlas `tts-1`, ktorý číta otázky, keď ElevenLabs neodpovie. Vyber náhradu: nový hlas OpenAI alebo druhý hlas ElevenLabs. Bez nej bude v tej chvíli ticho.
 - [ ] **Jazda v aute s betou** (#263 — pripomienky z bety): zapni „Record during read-out“, zahraj dva kvízy a skús povely aj počas čítania. Sleduj, či nenaskočí hovor, či sa zastaví hudba a či sa nestráca začiatok odpovede. [plán](../issues/issue-263-beta-feedback-2026-12-14.md)
 - [ ] **Telefonát uprostred otázky** (#67 — prerušenie zvuku): počas otázky si nechaj zavolať, zlož a pozri, či kvíz pokračuje a mikrofón počúva. [plán](../issues/issue-67-audio-interruption-and-barge-in.md)
 - [ ] **Skúška nákupov** (#217 — verejné vydanie v App Store): v bete kúp balík otázok a vlastný balík (nič sa neplatí), zmaž appku, nainštaluj ju znova, prihlás sa a over, že všetko ostalo. Kroky sú v 217.10. [plán](../issues/issue-217-app-store-launch.md)
@@ -106,10 +105,12 @@
 - [ ] **Nestabilné testy appky RS-07 a RS-17**: po #264 (spoľahlivejšia kontrola) boli tri behy zelené, overiť a zavrieť. [detail](TODO-details.md)
 - [ ] **Drobné resty z #185 — test v aute**: test dlhého výsledku RS, rozdeliť `SettingsView.swift`, zastarané komentáre. [detail](TODO-details.md)
 - [ ] **Zmazať skúšobnú stránku schránky** trubbo.app/clip-test.html (#232 — zdieľanie kvízu odkazom, krok 232.0). [plán](../issues/issue-232-referral-and-pack-sharing.md)
+- [ ] **Zásady súkromia bez záložného hlasu**: po nasadení servera vyškrtnúť pri OpenAI „záložnú syntézu hlasu“ (sk, cs, en).
 - [ ] **Zosúladiť dokumenty so skutočnosťou**: README oboch serverov ešte opisujú Fly a ChromaDB. [detail](TODO-details.md)
 
 ## Hotové za posledný mesiac
 
+- [x] 2026-12-27 **Záložný hlas zrušený** (rozhodnutie zakladateľa: žiadna nová služba, záloha k ElevenLabs nie je potrebná). OpenAI ho vypína 6. 1. 2027. Keď ElevenLabs neodpovie, otázka ostane na obrazovke bez čítania. Platí od najbližšieho nasadenia servera.
 - [x] 2026-12-20 **#236 — Sekcia „S deťmi“** naživo aj v App Store. [plán](../issues/issue-236-family-section.md)
 - [x] 2026-12-19 **#264 — Kratšia a spoľahlivá kontrola iOS appky**. [plán](../issues/issue-264-ios-check-faster-reliable.md)
 - [x] 2026-12-14 **#260 — Pripomienky testerov**: potvrdenie, koniec nahrávania, vysvetlenie vždy. [plán](../issues/issue-260-tester-feedback-2026-12-13.md)

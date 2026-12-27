@@ -20,7 +20,7 @@ os.environ.setdefault("OPENAI_API_KEY", "sk-test")
 import pytest
 from app.config import get_settings
 from app.tts.cache import TTSCache
-from app.tts.providers import ElevenLabsTTSProvider, OpenAITTSProvider
+from app.tts.providers import ElevenLabsTTSProvider
 from app.tts.service import TTSService, primary_cache_voice
 from app.tts.voices import ELEVENLABS_VOICES, SpeechStyle
 
@@ -277,22 +277,3 @@ def test_read_only_tools_compute_the_apps_key():
             f"questions/{TTSCache._hash(None, 'Q?', primary_cache_voice(GEORGE, lang))}.opus"
             == svc.remote_key_for("Q?", lang)
         )
-
-
-@pytest.mark.asyncio
-async def test_fallback_voice_reads_at_the_language_speed():
-    """A backup clip should not sound slower than the George clips around it."""
-    provider = OpenAITTSProvider()
-    sent = {}
-
-    class Speech:
-        async def create(self, **kwargs):
-            sent.update(kwargs)
-            return type("R", (), {"content": b"mp3"})()
-
-    provider.client = type("C", (), {"audio": type("A", (), {"speech": Speech()})()})()
-    svc, _ = _service()
-    await provider.synthesize("Otázka?", "nova", svc.style_for("sk"))
-    assert sent["speed"] == 1.07
-    await provider.synthesize("Питання?", "nova", svc.style_for("uk"))
-    assert sent["speed"] == 1.0

@@ -54,7 +54,6 @@ class FakeR2:
 
 @pytest.fixture(autouse=True)
 def _env(monkeypatch):
-    monkeypatch.setenv("TTS_FALLBACK_PROVIDER", "none")
     monkeypatch.setattr("app.tts.service.boost_volume", lambda audio: audio)
 
 

@@ -22,7 +22,6 @@ import httpx
 import openai
 import pytest
 from app.monitoring import provider_alerts
-from app.tts.providers import OpenAITTSProvider
 from app.voice.transcriber import VoiceTranscriber
 
 NO_CREDIT = {
@@ -139,19 +138,3 @@ async def test_transcription_refusal_alerts_and_still_raises(sentry):
             language="sk",
         )
     assert [a["tags"]["openai_service"] for a in sentry.alerts] == ["stt"]
-
-
-@pytest.mark.asyncio
-async def test_tts_fallback_refusal_alerts_and_still_raises(sentry):
-    provider = OpenAITTSProvider.__new__(OpenAITTSProvider)
-    provider.model = "tts-1"
-
-    async def _refuse(**_):
-        raise _status_error(openai.RateLimitError, 429, NO_CREDIT)
-
-    provider.client = SimpleNamespace(
-        audio=SimpleNamespace(speech=SimpleNamespace(create=_refuse))
-    )
-    with pytest.raises(openai.RateLimitError):
-        await provider.synthesize("Ahoj", "alloy")
-    assert [a["tags"]["openai_service"] for a in sentry.alerts] == ["tts"]

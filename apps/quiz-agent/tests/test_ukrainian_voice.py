@@ -43,14 +43,11 @@ def test_ukrainian_requests_pin_the_stable_voice_setting_others_are_unchanged():
 def test_service_wires_the_cyrillic_model_from_settings():
     settings = SimpleNamespace(
         elevenlabs_tts_model="eleven_v4_turbo",
-        openai_tts_model="tts-1",
         elevenlabs_tts_model_cyrillic="eleven_multilingual_v2",
     )
     provider = _resolve_provider("elevenlabs", settings)
     assert provider.model_for("Київ") == "eleven_multilingual_v2"
     assert provider.model_for("Kyjev") == "eleven_v4_turbo"
-    # The OpenAI fallback has no per-script model and must still build.
-    assert _resolve_provider("openai", settings) is not None
 
 
 @pytest.mark.parametrize(

@@ -6,17 +6,7 @@ Defines voice configurations and pre-generated feedback audio content.
 from dataclasses import dataclass
 from typing import Any, Dict, List, Mapping, Optional
 
-# Voice profiles for different use cases (OpenAI TTS — the backup provider)
-VOICE_PROFILES: Dict[str, str] = {
-    "default": "nova",  # Female, warm, clear (best for quiz questions)
-    "alternate": "shimmer",  # Female, upbeat (for positive feedback)
-    "formal": "onyx",  # Male, authoritative (optional alternative)
-}
-
-OPENAI_DEFAULT_VOICE = VOICE_PROFILES["default"]
-OPENAI_DEFAULT_MODEL = "tts-1"
-
-# ElevenLabs voice ids (the primary provider). George won the 2026-07-26
+# ElevenLabs voice ids (the only voice vendor). George won the 2026-07-26
 # listening test on both English and Slovak reads; the rest are the other
 # shortlisted premade voices, kept so switching host voice is a config change.
 ELEVENLABS_VOICES: Dict[str, str] = {
@@ -61,11 +51,10 @@ ELEVENLABS_OUTPUT_FORMAT = "mp3_44100_128"
 class SpeechStyle:
     """How one quiz language is read (`TTS_LANGUAGE_STYLES`, config.py).
 
-    ``model`` is the ElevenLabs model for that language (the OpenAI backup keeps
-    its own model), ``speed`` applies to both providers, ``language_code`` is
-    sent to ElevenLabs so Flash does not guess the language from the text,
+    ``model`` is the ElevenLabs model for that language, ``speed`` is sent to
+    models that take one, ``language_code`` is sent so Flash does not guess the language from the text,
     ``voice`` is the ElevenLabs voice id that reads the language (None = the
-    provider's default voice; the OpenAI backup keeps its own voice).
+    provider's default voice).
     """
 
     model: Optional[str] = None
@@ -132,9 +121,3 @@ STATIC_FEEDBACK: Dict[str, List[str]] = {
         "Next question.",
     ],
 }
-
-# Audio format configuration
-# MP3 format: Universally supported by iOS AVPlayer (unlike OggOpus)
-# Note: Opus is NOT natively supported by AVPlayer in Ogg containers
-TTS_FORMAT = "mp3"
-TTS_SPEED = 1.0  # Normal speech speed

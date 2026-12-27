@@ -37,8 +37,6 @@ DIRECT_OPENAI = {
     "FACTCHECK",
     "PINNED_FACTCHECK_MODEL",
     "stt_model",
-    "openai_tts_model",
-    "OPENAI_DEFAULT_MODEL",
     "FALLBACK_MODEL",
     "EMBED",
 }

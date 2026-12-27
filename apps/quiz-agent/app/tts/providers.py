@@ -1,12 +1,11 @@
-"""Pluggable TTS synthesis backends (ElevenLabs / OpenAI).
+"""Speech synthesis backend (ElevenLabs).
 
-Founder call 2026-07-26: ElevenLabs becomes the primary voice (George reads
-both English and Slovak well), with the incumbent OpenAI TTS kept as a live
-backup rather than deleted — so the two must be swappable by config, not by
-code change. `TTS_PROVIDER` picks the primary; `TTS_FALLBACK_PROVIDER` picks
-who covers a synthesis failure (quota exhausted, upstream 5xx). Caching,
-volume boost and the static-feedback tier stay in `TTSService`, which is
-provider-agnostic — a provider here only turns text into MP3 bytes.
+ElevenLabs is the only voice (founder, 2026-12-27): OpenAI shuts down the
+`tts-1` voice that used to cover its failures on 2027-01-06, and a backup is
+not worth another vendor. `TTSService` can still take a `fallback_provider`,
+but none is configured. Caching, volume boost and the static-feedback tier stay
+in `TTSService`, which is provider-agnostic: a provider here only turns text
+into MP3 bytes.
 """
 
 from __future__ import annotations
@@ -18,13 +17,8 @@ import re
 from typing import Optional, Protocol, runtime_checkable
 
 import httpx
-import openai
-from quiz_shared.llm import factory as llm_factory
 
-from ..monitoring.provider_alerts import (
-    report_elevenlabs_refusal,
-    report_openai_refusal,
-)
+from ..monitoring.provider_alerts import report_elevenlabs_refusal
 from .voices import (
     ELEVENLABS_CYRILLIC_MODEL,
     ELEVENLABS_CYRILLIC_STABILITY,
@@ -32,11 +26,7 @@ from .voices import (
     ELEVENLABS_DEFAULT_MODEL,
     ELEVENLABS_DEFAULT_VOICE,
     ELEVENLABS_OUTPUT_FORMAT,
-    OPENAI_DEFAULT_MODEL,
-    OPENAI_DEFAULT_VOICE,
-    TTS_FORMAT,
     ELEVENLABS_NO_SPEED_MODELS,
-    TTS_SPEED,
     SpeechStyle,
 )
 
@@ -56,8 +46,7 @@ ELEVENLABS_TIMEOUT_SECONDS = 30.0
 # instead. The app stops waiting for question audio after 10 s
 # (iOS `audioDownloadTimeout`), and a slow, not failed, ElevenLabs used to hold
 # the request for the whole 30 s above, so the player heard nothing. 6 s leaves
-# the backup (OpenAI tts-1, a question-length clip in a couple of seconds) about
-# 4 s plus the volume boost and cache write inside those 10 s. It is the same
+# the backup about 4 s plus the volume boost and cache write inside those 10 s. It is the same
 # split the answer path uses: Claude gets 6 s, its fallback the rest
 # (`CLAUDE_TIMEOUT_S` in hot_path_llm). A healthy primary answers a question in
 # a second or two, so the limit only trips when it is truly slow.
@@ -81,44 +70,9 @@ class TTSProvider(Protocol):
     ) -> bytes: ...
 
 
-class OpenAITTSProvider:
-    """The incumbent backend (kept as backup, see module docstring)."""
-
-    name = "openai"
-
-    def __init__(self, model: str = OPENAI_DEFAULT_MODEL, voice: Optional[str] = None):
-        # TTS is direct-only: OpenRouter does not serve OpenAI TTS (issue #53).
-        self.client = llm_factory.openai_client(async_=True, direct=True)
-        self.model = model
-        self.default_voice = voice or OPENAI_DEFAULT_VOICE
-
-    async def synthesize(
-        self, text: str, voice: str, style: Optional[SpeechStyle] = None
-    ) -> bytes:
-        # The backup reads at the language's speed too, so a fallback clip
-        # does not sound slower than the George clips around it.
-        speed = style.speed if style and style.speed else TTS_SPEED
-        try:
-            response = await self.client.audio.speech.create(
-                model=self.model,
-                voice=voice,
-                input=text,
-                response_format=TTS_FORMAT,
-                speed=speed,
-            )
-        except openai.APIStatusError as exc:
-            report_openai_refusal("tts", exc)
-            raise
-        return response.content
-
-
 class ElevenLabsTTSProvider:
-    """Primary backend. Shares `ELEVENLABS_API_KEY` with realtime STT.
-
-    That shared key is why a synthesis failure must not be fatal: the key
-    carries one credit budget for both reading questions *and* transcribing
-    answers, so exhausting it would otherwise take the whole voice loop down.
-    """
+    """The quiz voice. Shares `ELEVENLABS_API_KEY` with the Scribe retry of an
+    empty answer transcript, so one credit budget covers both."""
 
     name = "elevenlabs"
 
@@ -190,11 +144,11 @@ class ElevenLabsTTSProvider:
             )
 
         if response.status_code != 200:
-            # #200: a quota/auth refusal is silent otherwise — the fallback
-            # voice keeps the quiz going, so only an alert gets it noticed.
+            # #200: a quota/auth refusal is silent otherwise : the quiz goes
+            # on without the voice, so only an alert gets it noticed.
             report_elevenlabs_refusal("tts", response.status_code, response.text)
             # Quota exhaustion arrives as 401 quota_exceeded, not 429 — surface
-            # the upstream body so the log says *why* the fallback kicked in.
+            # the upstream body so the log says *why* there is no voice.
             raise RuntimeError(
                 f"ElevenLabs TTS {response.status_code}: {response.text[:200]}"
             )
@@ -204,7 +158,6 @@ class ElevenLabsTTSProvider:
 
 _BUILDERS = {
     "elevenlabs": ElevenLabsTTSProvider,
-    "openai": OpenAITTSProvider,
 }
 
 
@@ -214,7 +167,7 @@ def build_provider(
     voice: Optional[str] = None,
     cyrillic_model: Optional[str] = None,
 ) -> TTSProvider:
-    """Instantiate a provider by name (`elevenlabs` / `openai`)."""
+    """Instantiate a provider by name (`elevenlabs`)."""
     builder = _BUILDERS.get(name.strip().lower())
     if builder is None:
         raise ValueError(

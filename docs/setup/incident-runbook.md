@@ -38,7 +38,7 @@ Všetko cez `PUT /api/v1/admin/app-switches`, príkazy a hodnoty v [app-switches
 - **Minimálna verzia** (`min_version_app_store` / `min_version_testflight`): keď je chyba v konkrétnom builde a oprava je už v App Store / TestFlight.
 - **Odporúčaná verzia** (`recommended_version_*`, #214 — odporúčaná aktualizácia a údržba): nová verzia je vonku a chceme hráčov jemne posunúť, bez blokovania.
 - **Údržba** (`maintenance_enabled` + `maintenance_*`): kvíz by aj tak zlyhal (migrácia, výpadok providera, rozbité otázky); spolu s oznamom pre staršie buildy.
-- Automatické poistky, ktoré netreba prepínať: záložný hlas pri dennom strope ElevenLabs, záložný hodnotiteľ odpovedí na priamom OpenAI, prepnutie embeddingov z OpenRouter na OpenAI pri kritickom kredite (príde v maile).
+- Automatické poistky, ktoré netreba prepínať: záložný hodnotiteľ odpovedí na priamom OpenAI, prepnutie embeddingov z OpenRouter na OpenAI pri kritickom kredite (príde v maile).
 - Celé AI na kanonických providerov: `LLM_GATEWAY=direct` v `env/quiz-agent.env` a `env/quiz-pack-api.env` na serveri, potom `docker compose up -d --force-recreate quiz-agent pack-web` (+ `--profile worker … pack-worker`, ak beží); reštartuje kontajnery, preto až keď prepínače nestačia. Pozri `.claude/rules/backend.md`.
 
 ## 4. Rollback backendu

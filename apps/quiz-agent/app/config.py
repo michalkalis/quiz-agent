@@ -131,14 +131,11 @@ class Settings(BaseSettings):
     # None (unset/invalid) = fail closed — RC ingest refuses to process.
     rc_allowed_environment: Optional[frozenset[str]] = None
     # TTS backend selection (founder call 2026-07-26: ElevenLabs/George becomes
-    # the quiz voice, OpenAI TTS stays wired up as the backup rather than being
-    # deleted). `tts_fallback_provider` set to "none"/empty disables failover.
-    # `tts_voice` overrides the provider's default voice — an ElevenLabs voice
-    # id or an OpenAI voice name, so it only makes sense alongside a pinned
-    # `tts_provider`. `tts_cache_dir` is a per-machine L1 since
+    # the quiz voice; the only one since 2026-12-27, when he dropped the OpenAI
+    # backup that OpenAI shuts down on 2027-01-06).
+    # `tts_voice` overrides the default voice (an ElevenLabs voice id). `tts_cache_dir` is a per-machine L1 since
     # #207.20; the shared copy is the private R2 bucket (``tts.remote_cache``).
     tts_provider: str = "elevenlabs"
-    tts_fallback_provider: Optional[str] = "openai"
     tts_voice: Optional[str] = None
     tts_cache_dir: str = "./data/tts_cache"
     # #200: LRU cap for synthesized clips. A question clip is shared by every
@@ -151,8 +148,8 @@ class Settings(BaseSettings):
     # STT; eleven_v4_turbo bills 0.2 credit/char, measured 2026-10-26 —
     # multilingual_v2 was 0.4). Heavy
     # legit play: ~100 answer read-backs (~40 chars) + a few recaps is ~5-6k,
-    # so 10k never blocks it. Over budget -> OpenAI fallback, not an
-    # error. 0 disables the cap.
+    # so 10k never blocks it. Over budget -> 429, the app
+    # shows the text without reading it. 0 disables the cap.
     tts_synthesize_daily_char_budget: int = 10000
     # #207 (207.13): per-user daily caps so one account, or one leaked attested
     # identity, cannot drain provider credit. Sized from the heaviest real day
@@ -168,9 +165,9 @@ class Settings(BaseSettings):
     # #218.7: AI (LLM) answer gradings per player per UTC day. Not a 429: past it
     # that player's answers are graded by the fast deterministic path only.
     daily_cap_ai_gradings: int = 300
-    # #207 (207.13): service-wide ElevenLabs credits per UTC day. Past it, new
-    # speech uses the OpenAI voice/recogniser until midnight UTC, so one bad day
-    # cannot spend the month. 0 disables. Founder 2026-11-18: 20k; 2026-12-04: 60k
+    # #207 (207.13): service-wide ElevenLabs credits per UTC day. It pauses
+    # new speech only when a backup voice exists; without one (since 2026-12-27)
+    # questions keep their voice and the balance alert is the guard. 0 disables. Founder 2026-11-18: 20k; 2026-12-04: 60k
     # (grant ~33M credits a year, ~90k a day, so headroom stays; 20k tripped and
     # players got the backup voice). Server env: ELEVENLABS_DAILY_CREDIT_BUDGET.
     elevenlabs_daily_credit_budget: int = 60000
@@ -178,20 +175,19 @@ class Settings(BaseSettings):
     # #231: model for Cyrillic (Ukrainian) text, see tts/voices.py.
     elevenlabs_tts_model_cyrillic: str = "eleven_v3"
     # #231: how long that slower model (~3.5 s a question vs ~1.6 s) may take
-    # before the backup voice speaks; Latin text keeps `PRIMARY_TTS_TIMEOUT_S`
+    # before a backup voice, if one is configured, speaks; Latin text keeps `PRIMARY_TTS_TIMEOUT_S`
     # (6 s). 8 s is the top of the founder's 6–8 s range for the primary's share
     # of the app's 10 s wait, so a long Ukrainian question rarely falls to a
     # backup voice no native speaker has heard.
     tts_primary_timeout_cyrillic_s: float = 8.0
-    openai_tts_model: str = "tts-1"
     # Founder 2026-12-07: eleven_v4 beat eleven_flash_v2_5 for en, sk and cs in
     # a blind listening test (docs/testing/runs/voice-blind-test-2026-12-04/).
     # Before that: Flash with a speed (founder 2026-11-18: en 1.1x, sk/cs 1.07x).
     # v4 has no speed setting, so the request omits `speed` for it (providers.py)
     # and the test clips the founder heard had none; `speed` stays in the entry
-    # because the backup OpenAI voice still reads at it. sk/cs also name their
-    # language. Keys: `model` (ElevenLabs), `speed` (OpenAI backup; ElevenLabs
-    # only for models that take it), `language_code` (ElevenLabs), `voice`
+    # because it is part of the cache key of every clip made so far. sk/cs also name their
+    # language. Keys: `model` (ElevenLabs), `speed` (only
+    # for models that take it), `language_code` (ElevenLabs), `voice`
     # (ElevenLabs voice id; founder 2026-11-19: Josef, a native Czech voice,
     # reads Czech instead of George). A styled language's cache key includes the
     # model, so Flash clips stay in R2: rollback is `TTS_LANGUAGE_STYLES` (JSON)

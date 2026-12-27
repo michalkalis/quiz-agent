@@ -54,11 +54,11 @@ Práva: [právny prieskum obrázkov a zvukov](../research/image-audio-questions-
 
 ## Kroky
 
-- [x] 267.1 Server: práva, výber, strop, spojenie hlasu s ukážkou, prepínač (vypnutý), samostatná adresa ukážky. Nasadenie čaká na súhlas foundera.
+- [x] 267.1 Server: práva, výber, strop, spojenie hlasu s ukážkou, prepínač, samostatná adresa ukážky. V produkcii od 2026-12-27, prepínač `sound_questions_enabled` zapnutý (súhlas foundera). Otázky sú `pending_review`, takže App Store ich nedostane.
 - [x] 267.2 Appka: tlačidlo „Prehraj zvuk“ pri otázke (aj s možnosťami) a tichšie pri výsledku, autor a licencia pod zdrojom výsledku, výmena otázky, ktorej zvuk sa nenačíta. `include_sounds` ide len zo zmiešaného kvízu, ktorý appka číta nahlas (nie „Bez zvuku“, nie stlmený). Udalosti `sound_clip_played`, `sound_question_replaced`. Scenár RS-58.
-- [ ] 267.2b Pred betou: súhrnný zoznam autorov zvukov v nastaveniach (bod 4 vyššie). Autor je dnes len na karte výsledku, takže po preskočení otázky a v kvíze s odpoveďami až na konci ho hráč nevidí.
+- [ ] 267.2b Pred betou: súhrnný zoznam autorov zvukov v nastaveniach (bod 4 vyššie). Autor je dnes len na karte výsledku, takže po preskočení otázky a v kvíze s odpoveďami až na konci ho hráč nevidí. Server: `GET /api/v1/sound-credits` (čaká na nasadenie), ostáva obrazovka v appke.
 - [ ] 267.3 Obsah: 15 ukážok je na serveri (5 zvierat, 9 obľúbených, vlak), doplniť na asi 20. Veža s hodinami je skrátená na tri hodiny, aby mala do 12 sekúnd. Znenia, overenie faktov, preklady (otázky viazané na jazyk len tam, kde sedia), slepé hodnotenie obťažnosti.
-  - 2026-12-27: 15 otázok prešlo nezávislým overením faktov (dve znenia opravené: abeceda, hoboj). Súbor na vloženie: `docs/testing/runs/sound-questions-2026-12-27/en.json`, slovenské znenia v `sk-reference.json`. Founder schválil nasadenie servera, vloženie len pre betu a zapnutie prepínača. Chýba asi 5 zvukov (Wikimedia zatiaľ odmieta sťahovanie).
+  - 2026-12-27: 15 otázok prešlo nezávislým overením faktov (dve znenia opravené: abeceda, hoboj). Súbor na vloženie: `docs/testing/runs/sound-questions-2026-12-27/en.json`, slovenské znenia v `sk-reference.json`. Founder schválil nasadenie servera, vloženie len pre betu a zapnutie prepínača. Vložené a preložené cez subscription na Macu do sk a cs (`translate_corpus.py --ids-file`). Ukrajinčina nie: tá ide len z otázok napísaných rovno po ukrajinsky. Chýba asi 5 zvukov (Wikimedia zatiaľ odmieta sťahovanie).
 - [ ] 267.4 Beta: founder skúša v telefóne aj v aute cez Bluetooth, kde môže byť zvuk pri zapnutom mikrofóne horší. Až potom App Store.
 
 **Peniaze:** zatiaľ nič. Hlas otázky ide cez dnešné čítanie, platené zdroje zvukov nie sú potrebné.

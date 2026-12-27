@@ -245,3 +245,26 @@ async def test_the_sound_button_gets_the_clip_and_nothing_else():
         assert len(ok.content) > 1000
         for name in ("clip-99.mp3", "manifest.json", "..%2Fmanifest.json"):
             assert (await client.get(f"/api/v1/sounds/{name}")).status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_settings_list_credits_every_borrowed_clip():
+    """CC BY obliges us to name the author even when the player skips the
+    question, so no borrowed clip may be missing from the list."""
+    app = FastAPI()
+    app.state.limiter = sounds.limiter
+    app.include_router(sounds.router, prefix="/api/v1")
+    async with AsyncClient(
+        transport=ASGITransport(app=app), base_url="http://t"
+    ) as client:
+        response = await client.get("/api/v1/sound-credits")
+
+    assert response.status_code == 200
+    listed = [(c["author"], c["license"]) for c in response.json()["credits"]]
+    borrowed = [
+        (e["author"], e["license"])
+        for e in library.manifest().values()
+        if e["license"] != library.OWN_WORK
+    ]
+    assert borrowed and sorted(listed) == sorted(borrowed)
+    assert all(c["source_page"] for c in response.json()["credits"])

@@ -1,7 +1,7 @@
 # #228 — Vlastný balík: vždy plný + menší balík s 10 otázkami
 
 **Triage:** enhancement · ready-for-agent
-**Status:** 228.1 nasadené 2026-11-05 (PR #742); 228.2 a doplnenie z knižnice (228.4) sú v kóde od 2026-12-26, vypnuté; skúška 228.7 ich potrebu nepotvrdila; zvyšok čaká
+**Status:** 228.1 nasadené 2026-11-05 (PR #742); 228.2 a doplnenie z knižnice (228.4) sú v kóde od 2026-12-26, vypnuté; skúška 228.7 ich potrebu nepotvrdila; 228.9 a 228.10 nasadené 2026-12-27; zvyšok čaká
 **Založené:** 2026-11-04 (founder)
 **Súvisí:** #227 — Trubbo Max (závisí od tohto), #182 — custom pack hrateľný od prvej otázky (rampa dávok), #143 — Custom-pack COGS reduction, #225 — rovnaké zadanie = hotové otázky, #229 — kontrola vyhľadávania a duplicít
 

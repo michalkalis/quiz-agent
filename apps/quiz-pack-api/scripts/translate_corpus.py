@@ -18,6 +18,8 @@ written only by `ingest` (pending rows), `verify` (verdicts + the
 Under `LLM_GATEWAY=session` every LLM leg runs on the Claude Code subscription
 (#169); the model actually used is recorded in each row's provenance.
 
+`--ids-file` narrows `plan`, `submit` and `verify` to the questions it lists.
+
 `--database-url` defaults to `DATABASE_URL`; pass `$PROD_DATABASE_URL` for prod.
 """
 
@@ -27,6 +29,7 @@ import argparse
 import asyncio
 import json
 import sys
+import uuid
 from collections import Counter
 from pathlib import Path
 
@@ -61,13 +64,23 @@ def _parse_args(argv=None) -> argparse.Namespace:
             help="comma-separated review channels that count as work",
         )
 
+    def only(sp):
+        sp.add_argument(
+            "--ids-file",
+            type=Path,
+            default=None,
+            help="only these questions: a file with one question id per line",
+        )
+
     s = sub.add_parser("plan", help="work set + estimate (default, free)")
     lang(s)
     channels(s)
+    only(s)
 
     s = sub.add_parser("submit", help="translate the work set into a job JSONL")
     lang(s)
     channels(s)
+    only(s)
     s.add_argument("--limit", type=int, required=True)
     s.add_argument("--confirm", action="store_true", help="required: this step spends")
     s.add_argument(
@@ -84,6 +97,7 @@ def _parse_args(argv=None) -> argparse.Namespace:
 
     s = sub.add_parser("verify", help="run the gate over pending rows")
     lang(s)
+    only(s)
     s.add_argument("--limit", type=int, required=True)
     s.add_argument("--confirm", action="store_true", help="required: this step spends")
     s.add_argument("--concurrency", type=int, default=4)
@@ -157,14 +171,46 @@ def _statuses(arg: str) -> list[str]:
     return [s.strip() for s in arg.split(",") if s.strip()]
 
 
-async def _work(engine, language: str, statuses: list[str]) -> list[dict]:
+def _wanted_ids(path: Path | None) -> list[str] | None:
+    """The ids in ``--ids-file``, normalised; ``None`` = no filter.
+
+    An empty file stops the run: it must never widen to the whole queue.
+    """
+    if path is None:
+        return None
+    lines = path.read_text(encoding="utf-8").splitlines()
+    ids = [str(uuid.UUID(line.strip())) for line in lines if line.strip()]
+    if not ids:
+        raise SystemExit(f"--ids-file {path} names no question")
+    return ids
+
+
+async def _work(
+    engine, language: str, statuses: list[str], ids: list[str] | None = None
+) -> list[dict]:
     rows = await ws.fetch_source_rows(engine, statuses)
     states = await ws.fetch_translation_states(engine, language)
-    return ws.work_set(rows, states)
+    work = ws.work_set(rows, states)
+    if ids is None:
+        return work
+    wanted = set(ids)
+    work = [r for r in work if str(r["id"]) in wanted]
+    if skipped := wanted - {str(r["id"]) for r in work}:
+        print(
+            f"{len(skipped)} id(s) from --ids-file need no translation or are not "
+            "in these channels: " + ", ".join(sorted(skipped)),
+            file=sys.stderr,
+        )
+    return work
 
 
 async def cmd_plan(args, engine) -> int:
-    work = await _work(engine, args.language, _statuses(args.review_status))
+    work = await _work(
+        engine,
+        args.language,
+        _statuses(args.review_status),
+        _wanted_ids(args.ids_file),
+    )
     model = tr.TRANSLATION_MODEL[args.language]
     transport, used = tr.resolve_transport(model)
     cells = Counter((r["category"], r["difficulty"]) for r in work)
@@ -197,7 +243,12 @@ async def cmd_submit(args, engine) -> int:
                 "review_status": args.review_status,
             }
         )
-    work = await _work(engine, args.language, _statuses(args.review_status))
+    work = await _work(
+        engine,
+        args.language,
+        _statuses(args.review_status),
+        _wanted_ids(args.ids_file),
+    )
     done = job.done_qids()
     todo = [r for r in work if str(r["id"]) not in done][: args.limit]
     print(
@@ -262,6 +313,7 @@ async def cmd_verify(args, engine) -> int:
         answerability_model=args.answerability_model,
         status=args.status,
         only_answerability_flips=args.only_answerability_flips,
+        question_ids=_wanted_ids(args.ids_file),
     )
     print(f"verify --language {args.language}: {dict(outcomes)}")
     return 0

@@ -3,10 +3,10 @@
 ElevenLabs Starter is 30k credits a month and cannot be topped up; question
 audio, answer read-backs and speech recognition all draw on it. The per-user
 caps (``caps.py``) bound one account; this bounds the whole service: once
-today's spend reaches ``ELEVENLABS_DAILY_CREDIT_BUDGET``, new speech goes to
-the OpenAI voice and recogniser that already back ElevenLabs up, so one bad
-day (many accounts, or a bug) cannot use up the month. Audio already cached
-keeps playing in the ElevenLabs voice; tomorrow ElevenLabs is back.
+today's spend reaches ``ELEVENLABS_DAILY_CREDIT_BUDGET``, the Scribe retry of
+an empty transcript stops until tomorrow. Question audio keeps going: there is
+no backup voice to hand over to, and the founder chose reading over silence
+(2026-12-27). The balance alert warns when the credit runs low.
 
 Today's spend is measured, not estimated: ElevenLabs reports credits used in
 the billing period (``character_count``), so today = now − the first reading

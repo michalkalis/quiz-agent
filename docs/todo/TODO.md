@@ -105,12 +105,11 @@
 - [ ] **Nestabilné testy appky RS-07 a RS-17**: po #264 (spoľahlivejšia kontrola) boli tri behy zelené, overiť a zavrieť. [detail](TODO-details.md)
 - [ ] **Drobné resty z #185 — test v aute**: test dlhého výsledku RS, rozdeliť `SettingsView.swift`, zastarané komentáre. [detail](TODO-details.md)
 - [ ] **Zmazať skúšobnú stránku schránky** trubbo.app/clip-test.html (#232 — zdieľanie kvízu odkazom, krok 232.0). [plán](../issues/issue-232-referral-and-pack-sharing.md)
-- [ ] **Zásady súkromia bez záložného hlasu**: po nasadení servera vyškrtnúť pri OpenAI „záložnú syntézu hlasu“ (sk, cs, en).
 - [ ] **Zosúladiť dokumenty so skutočnosťou**: README oboch serverov ešte opisujú Fly a ChromaDB. [detail](TODO-details.md)
 
 ## Hotové za posledný mesiac
 
-- [x] 2026-12-27 **Záložný hlas zrušený** (rozhodnutie zakladateľa: žiadna nová služba, záloha k ElevenLabs nie je potrebná). OpenAI ho vypína 6. 1. 2027. Keď ElevenLabs neodpovie, otázka ostane na obrazovke bez čítania. Platí od najbližšieho nasadenia servera.
+- [x] 2026-12-27 **Záložný hlas zrušený** (rozhodnutie zakladateľa: žiadna nová služba, záloha k ElevenLabs nie je potrebná). OpenAI ho vypína 6. 1. 2027. Keď ElevenLabs neodpovie, otázka ostane na obrazovke bez čítania. Nasadené 2026-12-27.
 - [x] 2026-12-20 **#236 — Sekcia „S deťmi“** naživo aj v App Store. [plán](../issues/issue-236-family-section.md)
 - [x] 2026-12-19 **#264 — Kratšia a spoľahlivá kontrola iOS appky**. [plán](../issues/issue-264-ios-check-faster-reliable.md)
 - [x] 2026-12-14 **#260 — Pripomienky testerov**: potvrdenie, koniec nahrávania, vysvetlenie vždy. [plán](../issues/issue-260-tester-feedback-2026-12-13.md)

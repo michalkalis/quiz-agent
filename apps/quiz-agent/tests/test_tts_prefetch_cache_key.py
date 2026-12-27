@@ -60,7 +60,6 @@ class CountingProvider:
 @pytest.fixture(autouse=True)
 def _isolated_tts(tmp_path, monkeypatch):
     monkeypatch.setenv("TTS_CACHE_DIR", str(tmp_path / "tts_cache"))
-    monkeypatch.setenv("TTS_FALLBACK_PROVIDER", "none")
     from app import rate_limit
 
     monkeypatch.setattr(rate_limit.limiter, "enabled", False)

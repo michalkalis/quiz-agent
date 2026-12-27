@@ -104,7 +104,6 @@ def boost_volume(
 def _model_for(name: str, settings) -> Optional[str]:
     return {
         "elevenlabs": settings.elevenlabs_tts_model,
-        "openai": settings.openai_tts_model,
     }.get(name.strip().lower())
 
 
@@ -113,9 +112,7 @@ def _resolve_provider(
 ) -> Optional[TTSProvider]:
     """Build a provider from a config name; None/"none" means "not configured".
 
-    `voice` is only ever passed for the primary: a `TTS_VOICE` override is an
-    ElevenLabs voice id or an OpenAI voice name, and handing one to the other
-    vendor would break the very failover it is meant to survive.
+    `voice` is the `TTS_VOICE` override, an ElevenLabs voice id.
     """
     if name is None or not name.strip() or name.strip().lower() == "none":
         return None
@@ -129,7 +126,7 @@ def _resolve_provider(
 
 def _style_model(provider: TTSProvider, style: SpeechStyle) -> Optional[str]:
     """The model that reads a styled language: the style's model is an
-    ElevenLabs one, the OpenAI backup keeps its own."""
+    ElevenLabs one, a backup of another vendor keeps its own."""
     if provider.name == "elevenlabs" and style.model:
         return style.model
     return getattr(provider, "model", None)
@@ -180,11 +177,11 @@ class TTSService:
     """Text-to-Speech service with caching and concurrency control.
 
     Features:
-    - Pluggable synthesis backend (ElevenLabs primary, OpenAI backup)
-    - Automatic failover to the backup provider on synthesis failure
+    - Pluggable synthesis backend (ElevenLabs)
+    - Failover to a backup provider when one is passed in (none today)
     - 3-tier caching (static, LRU, dynamic)
     - Concurrency limiting (max 20 concurrent requests)
-    - Multilingual support (both providers speak 30+ languages)
+    - Multilingual support (30+ languages)
     - MP3 format (universally supported by iOS AVPlayer)
 
     Usage:
@@ -206,8 +203,7 @@ class TTSService:
 
         Args:
             provider: Synthesis backend; defaults to `TTS_PROVIDER` (elevenlabs)
-            fallback_provider: Backend used when the primary fails; defaults to
-                `TTS_FALLBACK_PROVIDER` (openai). Set to "none" to disable.
+            fallback_provider: Backend used when the primary fails (default: none)
             cache_dir: Directory for audio cache; defaults to `TTS_CACHE_DIR`
             max_concurrent: Max concurrent TTS API requests
             max_cache_mb: Max cache size in megabytes; defaults to `TTS_CACHE_MAX_MB`
@@ -219,21 +215,8 @@ class TTSService:
         if self.provider is None:
             raise ValueError("TTS_PROVIDER must name a provider, not 'none'")
 
-        self.fallback = fallback_provider or _resolve_provider(
-            settings.tts_fallback_provider, settings
-        )
-        if self.fallback is not None and self.fallback.name == self.provider.name:
-            # Swapping is meant to be a one-line change: flipping `TTS_PROVIDER`
-            # to the configured fallback makes the *other* engine the backup,
-            # rather than silently leaving the deploy with no backup at all.
-            # (Two providers exist; revisit if a third is ever added.)
-            self.fallback = _resolve_provider(
-                next(
-                    (n for n in ("elevenlabs", "openai") if n != self.provider.name),
-                    None,
-                ),
-                settings,
-            )
+        # No backup voice is configured (founder, 2026-12-27; see providers.py).
+        self.fallback = fallback_provider
 
         # Per-language model/speed (`TTS_LANGUAGE_STYLES`, founder 2026-11-18).
         self.styles = dict(settings.tts_language_styles or {})
@@ -284,8 +267,8 @@ class TTSService:
     ) -> bytes:
         """Synthesize text to speech with caching, failing over to the backup.
 
-        Supports any language - both providers detect the language from the
-        input text and speak it correctly.
+        Supports any language - the provider detects the language from the
+        input text and speaks it correctly.
 
         Args:
             text: Text to synthesize (any language)
@@ -621,8 +604,7 @@ class TTSService:
 
         Called on server startup to ensure instant feedback playback. Skipped
         for phrases already on disk, so the real cost is paid once per provider
-        per cache volume: ~50 ElevenLabs credits (~240 chars at 0.2 credit/char on v4 Turbo) or ~$0.005 on
-        OpenAI. Note that an ephemeral cache dir turns "once" into "every
+        per cache volume: ~50 ElevenLabs credits (~240 chars at 0.2 credit/char on v4 Turbo). Note that an ephemeral cache dir turns "once" into "every
         deploy" — see `TTS_CACHE_DIR`.
 
         This creates audio files for all feedback variants:

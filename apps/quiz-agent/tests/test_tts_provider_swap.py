@@ -1,20 +1,15 @@
-"""TTS backend selection and failover (founder call 2026-07-26).
+"""TTS voice selection and failover.
 
-Why this matters: the quiz voice moved from OpenAI TTS to ElevenLabs (George),
-but OpenAI was deliberately kept wired up as a live backup rather than deleted,
-on the explicit condition that swapping the two stays a config change. Two
-things can therefore break silently and are pinned here:
+ElevenLabs (George) is the only configured voice: the founder dropped the
+OpenAI backup on 2026-12-27, because OpenAI shuts its voice down on 2027-01-06.
+Pinned here:
 
-1. The swap. If `TTS_PROVIDER` stops selecting the backend — or flipping it
-   leaves a deploy with no backup — the "keep the old one as backup" decision
-   is dead and nobody finds out until the voice is gone.
-2. The failover. ElevenLabs bills reading questions and transcribing answers
-   from ONE shared credit budget, so hitting the quota wall mid-drive is a
-   realistic failure. It must degrade to the other voice, never to silence.
+1. The shipped default has no backup, and a server that still carries the old
+   backup setting starts normally.
+2. The failover itself, which `TTSService` keeps for a backup passed in.
 
-The provider-namespaced static cache is pinned for the same reason: without it
-a swapped provider replays the previous vendor's voice out of a warm cache, so
-the swap appears to do nothing.
+The provider-namespaced static cache is pinned too: without it a swapped
+provider replays the previous vendor's voice out of a warm cache.
 """
 
 import asyncio
@@ -51,35 +46,39 @@ def _isolated_config(tmp_path, monkeypatch):
     monkeypatch.setenv("TTS_CACHE_DIR", str(tmp_path / "tts_cache"))
     monkeypatch.setenv("ELEVENLABS_API_KEY", "test-key")
     monkeypatch.delenv("TTS_PROVIDER", raising=False)
-    monkeypatch.delenv("TTS_FALLBACK_PROVIDER", raising=False)
     monkeypatch.delenv("TTS_VOICE", raising=False)
 
 
 class TestBackendSelection:
-    async def test_default_is_elevenlabs_george_with_openai_backup(self):
-        """The shipped default IS the founder's decision — assert it explicitly."""
+    async def test_default_is_elevenlabs_george_without_a_backup(self, monkeypatch):
+        """The shipped default IS the founder's decision. The production server
+        may still carry the old backup setting: it must not bring back a voice
+        that OpenAI has shut down, nor stop the server from starting."""
+        monkeypatch.setenv("TTS_FALLBACK_PROVIDER", "openai")
+        monkeypatch.setenv("OPENAI_TTS_MODEL", "tts-1")
         service = TTSService()
 
         assert service.provider.name == "elevenlabs"
         assert service.provider.default_voice == ELEVENLABS_VOICES["george"]
-        assert service.fallback.name == "openai"
+        assert service.fallback is None
 
-    async def test_flipping_the_provider_swaps_both_roles(self, monkeypatch):
-        """One env var must move the old engine back into the driving seat.
+    async def test_slow_voice_is_not_cut_off_when_nothing_else_can_speak(
+        self, monkeypatch
+    ):
+        """The early cut-off exists to hand over to a backup. Without one it
+        would only turn a late question into a silent one: the clip has to
+        finish and be cached, so the app's second try plays it."""
+        monkeypatch.setattr("app.tts.service.PRIMARY_TTS_TIMEOUT_S", 0.01)
+        primary = GatedProvider("elevenlabs", "george-id", audio=b"george-audio")
+        service = TTSService(provider=primary)
 
-        The backup has to follow it the other way: a deploy that swaps to
-        OpenAI and silently ends up with no fallback is the failure this whole
-        arrangement exists to prevent.
-        """
-        monkeypatch.setenv("TTS_PROVIDER", "openai")
-        service = TTSService()
+        read = asyncio.create_task(service.synthesize("Question one."))
+        await asyncio.sleep(0.05)
+        assert not read.done()
+        primary.release.set()
 
-        assert service.provider.name == "openai"
-        assert service.fallback.name == "elevenlabs"
-
-    async def test_fallback_can_be_switched_off(self, monkeypatch):
-        monkeypatch.setenv("TTS_FALLBACK_PROVIDER", "none")
-        assert TTSService().fallback is None
+        assert await read == b"george-audio"
+        assert service.cache.get("Question one.", "george-id") == b"george-audio"
 
     async def test_cache_holds_the_whole_corpus_by_default(self, monkeypatch):
         """#200: every evicted question clip is bought again from ElevenLabs.
@@ -93,17 +92,9 @@ class TestBackendSelection:
         monkeypatch.setenv("TTS_CACHE_MAX_MB", "200")
         assert TTSService().cache.max_size_bytes == 200 * 1024 * 1024
 
-    async def test_voice_override_applies_to_primary_only(self, monkeypatch):
-        """A voice override is vendor-specific, so it must not poison the backup.
-
-        An ElevenLabs voice id handed to OpenAI would make the fallback fail on
-        exactly the request it was supposed to rescue.
-        """
+    async def test_voice_override(self, monkeypatch):
         monkeypatch.setenv("TTS_VOICE", ELEVENLABS_VOICES["alice"])
-        service = TTSService()
-
-        assert service.provider.default_voice == ELEVENLABS_VOICES["alice"]
-        assert service.fallback.default_voice == "nova"
+        assert TTSService().provider.default_voice == ELEVENLABS_VOICES["alice"]
 
     async def test_unknown_provider_fails_loudly(self, monkeypatch):
         monkeypatch.setenv("TTS_PROVIDER", "coqui")
@@ -143,7 +134,6 @@ class TestFailover:
     async def test_no_backup_configured_surfaces_the_primary_error(self):
         primary = FakeProvider("elevenlabs", "george-id", fails=True)
         service = TTSService(provider=primary, fallback_provider=None)
-        service.fallback = None
 
         with pytest.raises(RuntimeError, match="quota exhausted"):
             await service.synthesize("Question one.")

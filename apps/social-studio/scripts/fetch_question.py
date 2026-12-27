@@ -36,11 +36,12 @@ from app.tts.cache import TTSCache
 from app.tts.number_normalization import normalize_numbers_for_tts
 from app.tts.service import primary_cache_voice
 from app.tts.spoken_text import spoken_question_text
-from app.tts.voices import ELEVENLABS_VOICES, VOICE_PROFILES
+from app.tts.voices import ELEVENLABS_VOICES
 from botocore.config import Config
 
 # Every voice the app has used; the active one (TTS_VOICE or George) first.
-VOICES = list(ELEVENLABS_VOICES.values()) + list(VOICE_PROFILES.values())
+# "nova" is the OpenAI backup voice, dropped 2026-12-27; its old clips remain.
+VOICES = [*ELEVENLABS_VOICES.values(), "nova"]
 if os.environ.get("TTS_VOICE"):
     VOICES.insert(0, os.environ["TTS_VOICE"])
 

@@ -1,0 +1,261 @@
+[
+ {
+  "id": "q_sound_01",
+  "question": "It sounds like a donkey, but it wears a tailcoat and swims very well. What is it?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-01.mp3",
+  "correct_answer": "Penguin",
+  "possible_answers": null,
+  "topic": "Nature",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "African penguins bray so convincingly that they are also called jackass penguins.",
+  "source_url": "https://gizmodo.com/why-do-so-many-penguins-sound-just-like-donkeys-at-las-1732843829",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_02",
+  "question": "This is how the fastest animal on land chirps. Which animal is it?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-02.mp3",
+  "correct_answer": "Cheetah",
+  "possible_answers": null,
+  "topic": "Nature",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "A cheetah cannot roar like a lion. It chirps, meows and purrs. Mothers and cubs call each other by chirping.",
+  "source_url": "https://seaworld.org/animals/all-about/cheetah/communication/",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_03",
+  "question": "The song of this animal is flying through space on the golden record of the Voyager probes. Who is singing?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-03.mp3",
+  "correct_answer": "Whale",
+  "possible_answers": null,
+  "topic": "Nature",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "The record carries humpback whales. This clip is another recording of the same species.",
+  "source_url": "https://en.wikipedia.org/wiki/Voyager_Golden_Record",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_04",
+  "question": "It sounds as if someone were sawing wood in a South American rainforest. It is a spotted big cat. Which one?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-04.mp3",
+  "correct_answer": "Jaguar",
+  "possible_answers": null,
+  "topic": "Nature",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "In English this call is really named the saw.",
+  "source_url": "https://www.wwf.org.uk/gowild/wild-vids/quick-clips/caught-camera-jaguar",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_05",
+  "question": "This hen is telling the whole yard what she has just done. What was it?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-05.mp3",
+  "correct_answer": "She laid an egg",
+  "possible_answers": null,
+  "topic": "Nature",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "Keepers call the loud cackling after laying the egg song.",
+  "source_url": "https://gaildamerow.com/what-is-a-hens-egg-song/",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_06",
+  "question": "Old Nokia phones beeped like this. In Morse code they were saying what had just arrived. What was it?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-06.mp3",
+  "correct_answer": "A text message (SMS)",
+  "possible_answers": null,
+  "topic": "Technology",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "Three short, two long, three short: S, M, S.",
+  "source_url": "https://www.xatakamovil.com/movil-y-sociedad/tonos-moviles-nokia-escondian-mensajes-secretos-codigo-morse",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_07",
+  "question": "English speaking children sing about a little star to this tune. Which 26 things do they also learn by heart with it?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-07.mp3",
+  "correct_answer": "The letters of the alphabet",
+  "possible_answers": null,
+  "topic": "Music",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "The alphabet song and the star share one old French tune. Mozart wrote variations on it.",
+  "source_url": "https://en.wikipedia.org/wiki/Ah!_vous_dirai-je,_maman",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_08",
+  "question": "Before a concert the orchestra usually tunes to one instrument. Which one plays the first note?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-08.mp3",
+  "correct_answer": "Oboe",
+  "possible_answers": null,
+  "topic": "Music",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "The oboe has a clear, penetrating tone that everyone can hear. If there is a piano on stage, the oboe takes its note from the piano.",
+  "source_url": "https://www.rockfordsymphony.com/faqs/why-does-the-orchestra-tune-to-the-oboe",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_09",
+  "question": "The tower first strikes four quarters on a high bell, then the full hours on a low bell. What time is it?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-09.mp3",
+  "correct_answer": "Three o'clock",
+  "possible_answers": null,
+  "topic": "Logic",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "Four high strokes mean a full hour, three low ones give its number. Anyone who counted them all got seven.",
+  "source_url": "https://de.wikipedia.org/wiki/Uhrschlag",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_10",
+  "question": "This Christmas carol is playing backwards. Which one is it?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-10.mp3",
+  "correct_answer": "Silent Night",
+  "possible_answers": null,
+  "topic": "Music",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "In a reversed recording the notes rise out of silence and end with the stroke, which is why it sounds so odd.",
+  "source_url": "https://www.animations.physics.unsw.edu.au/jw/timbre-envelope.htm",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_11",
+  "question": "These two notes sound so unpleasant together that they were nicknamed after a certain being. Which one?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-11.mp3",
+  "correct_answer": "The devil",
+  "possible_answers": null,
+  "topic": "Music",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "Musicians called it the devil in music. The story that the church banned it is more of a legend.",
+  "source_url": "https://www.classical-music.com/features/musical-terms/tritone",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_12",
+  "question": "If you count how fast a cricket chirps, you can estimate something you have a device for at home. What is it?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-12.mp3",
+  "correct_answer": "Temperature",
+  "possible_answers": null,
+  "topic": "Nature",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "The warmer it is, the faster it chirps. Count the chirps in 8 seconds, add 5, and you get roughly degrees Celsius.",
+  "source_url": "https://en.wikipedia.org/wiki/Dolbear%27s_law",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_13",
+  "question": "What does the musician never do while playing this strange instrument?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-13.mp3",
+  "correct_answer": "Touch it",
+  "possible_answers": null,
+  "topic": "Music",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "It is called a theremin. It is played by moving the hands in the air, which changes the electromagnetic field around its antennas.",
+  "source_url": "https://airandspace.si.edu/stories/editorial/apollo-playlist-part-2-music-inside-apollo-musical-critique-outside-apollo",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_14",
+  "question": "Grieg could not stand this piece of his, now famous. What did he say it reeks of?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-14.mp3",
+  "correct_answer": "b",
+  "possible_answers": {
+   "a": "Fish",
+   "b": "Cow dung",
+   "c": "Old cheese"
+  },
+  "topic": "Music",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "He found In the Hall of the Mountain King too Norwegian and wrote that he could not bear to hear it.",
+  "source_url": "https://en.wikipedia.org/wiki/In_the_Hall_of_the_Mountain_King",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "q_sound_15",
+  "question": "You are standing by the tracks and the train blows the same horn all the time. Why did the tone drop halfway?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-15.mp3",
+  "correct_answer": "The train passed you",
+  "possible_answers": null,
+  "topic": "Science",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "As it comes closer, the sound waves are squeezed and the tone is higher. Once it passes, the tone falls. This is the Doppler effect.",
+  "source_url": "https://www.theconversation.com/explainer-the-doppler-effect-7475",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ }
+]

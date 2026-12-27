@@ -1,0 +1,92 @@
+[
+ {
+  "id": "q_sound_01",
+  "question": "Znie to ako somár, ale nosí frak a výborne pláva. Kto to je?",
+  "answer": "Tučniak",
+  "explanation": "Tučniaky okuliarnaté z južnej Afriky hýkajú tak presvedčivo, že im angličtina hovorí aj somárske tučniaky."
+ },
+ {
+  "id": "q_sound_02",
+  "question": "Takto pípa najrýchlejšie zviera na súši. Ktoré to je?",
+  "answer": "Gepard",
+  "explanation": "Gepard nevie revať ako lev. Zato pípa, mňauká a pradie. Pípaním sa volajú najmä matky s mláďatami."
+ },
+ {
+  "id": "q_sound_03",
+  "question": "Spev tohto zvieraťa letí vesmírom na zlatých platniach sond Voyager. Kto spieva?",
+  "answer": "Veľryba",
+  "explanation": "Na platni sú veľryby vráskavce dlhoplutvé. Ukážka je iná nahrávka rovnakého druhu, nie tá z platne."
+ },
+ {
+  "id": "q_sound_04",
+  "question": "Znie to, akoby niekto v juhoamerickom pralese pílil drevo. Je to však škvrnitá šelma. Ktorá?",
+  "answer": "Jaguár",
+  "explanation": "Tomuto volaniu sa po anglicky naozaj hovorí píla."
+ },
+ {
+  "id": "q_sound_05",
+  "question": "Táto sliepka práve oznamuje celému dvoru, čo sa jej podarilo. Čo to bolo?",
+  "answer": "Zniesla vajce",
+  "explanation": "Hlasnému kotkodákaniu po znesení vajca chovatelia hovoria vajíčková pieseň."
+ },
+ {
+  "id": "q_sound_06",
+  "question": "Takto pípali staré Nokie. V morzeovke tým hovorili, čo práve prišlo. Čo to bolo?",
+  "answer": "SMS",
+  "explanation": "Tri krátke, dva dlhé, tri krátke: S, M, S. Telefón doslova vypípal, že prišla SMS."
+ },
+ {
+  "id": "q_sound_07",
+  "question": "Na túto melódiu spievajú anglicky hovoriace deti o hviezdičke. Ktorých 26 vecí sa na ňu učia naspamäť?",
+  "answer": "Písmená abecedy",
+  "explanation": "Abeceda aj hviezdička majú rovnakú melódiu, starú francúzsku pesničku. Mozart na ňu napísal variácie."
+ },
+ {
+  "id": "q_sound_08",
+  "question": "Pred koncertom sa orchester zvyčajne ladí podľa jedného nástroja. Ktorý hrá ten prvý tón?",
+  "answer": "Hoboj",
+  "explanation": "Hoboj má jasný, prenikavý tón, ktorý počujú všetci. Ak je na pódiu klavír, hoboj si berie tón od neho."
+ },
+ {
+  "id": "q_sound_09",
+  "question": "Veža najprv vysokým zvonom odbije štyri štvrťhodiny, potom nízkym zvonom celé hodiny. Koľko je hodín?",
+  "answer": "Tri",
+  "explanation": "Štyri vysoké údery znamenajú celú hodinu, tri nízke jej číslo. Kto rátal všetky, má sedem."
+ },
+ {
+  "id": "q_sound_10",
+  "question": "Táto vianočná pesnička hrá odzadu. Ktorá to je?",
+  "answer": "Tichá noc",
+  "explanation": "Pri obrátenej nahrávke sa tóny vynárajú z ticha a končia úderom, preto znie tak čudne."
+ },
+ {
+  "id": "q_sound_11",
+  "question": "Tieto dva tóny spolu znejú tak nepríjemne, že dostali prezývku podľa jednej bytosti. Ktorej?",
+  "answer": "Diabla",
+  "explanation": "Hudobníci mu hovorili diabol v hudbe. Že ho cirkev zakázala, je skôr legenda."
+ },
+ {
+  "id": "q_sound_12",
+  "question": "Keď spočítaš, ako rýchlo cvrček cvrliká, vieš odhadnúť niečo, na čo máš doma prístroj. Čo?",
+  "answer": "Teplotu",
+  "explanation": "Čím je teplejšie, tým rýchlejšie cvrliká. Spočítaj cvrliknutia za 8 sekúnd, pridaj 5 a máš približne stupne Celzia."
+ },
+ {
+  "id": "q_sound_13",
+  "question": "Album s týmto zvláštnym nástrojom si Neil Armstrong vzal na cestu k Mesiacu. Čo hudobník pri hraní vôbec nerobí?",
+  "answer": "Nedotýka sa nástroja",
+  "explanation": "Volá sa teremin. Hrá sa naň pohybom rúk vo vzduchu, ktorý mení elektromagnetické pole okolo antén."
+ },
+ {
+  "id": "q_sound_14",
+  "question": "Grieg vlastnú slávnu skladbu neznášal. Napísal, že z nej niečo páchne. Čo? A: ryby, B: kravské lajná, C: starý syr.",
+  "answer": "B: kravské lajná",
+  "explanation": "Skladba V sieni kráľa hôr sa mu zdala prehnane nórska. Napísal, že ju nevie ani počúvať."
+ },
+ {
+  "id": "q_sound_15",
+  "question": "Stojíš pri koľajach a vlak celý čas trúbi rovnako. Prečo tón v polovici klesol?",
+  "answer": "Vlak prešiel okolo teba",
+  "explanation": "Keď sa vlak blíži, zvukové vlny sa stláčajú a tón je vyšší. Keď prejde, tón klesne. Volá sa to Dopplerov jav."
+ }
+]

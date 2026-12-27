@@ -59,6 +59,7 @@ Práva: [právny prieskum obrázkov a zvukov](../research/image-audio-questions-
 - [ ] 267.2b Pred betou: súhrnný zoznam autorov zvukov v nastaveniach (bod 4 vyššie). Autor je dnes len na karte výsledku, takže po preskočení otázky a v kvíze s odpoveďami až na konci ho hráč nevidí.
 - [ ] 267.3 Obsah: 15 ukážok je na serveri (5 zvierat, 9 obľúbených, vlak), doplniť na asi 20. Veža s hodinami je skrátená na tri hodiny, aby mala do 12 sekúnd. Znenia, overenie faktov, preklady (otázky viazané na jazyk len tam, kde sedia), slepé hodnotenie obťažnosti.
   - 2026-12-27: 15 otázok prešlo nezávislým overením faktov (dve znenia opravené: abeceda, hoboj). Súbor na vloženie: `docs/testing/runs/sound-questions-2026-12-27/en.json`, slovenské znenia v `sk-reference.json`. Founder schválil nasadenie servera, vloženie len pre betu a zapnutie prepínača. Chýba asi 5 zvukov (Wikimedia zatiaľ odmieta sťahovanie).
+  - 2026-12-27: všetkých 15 je v produkcii ako `pending_review` (len beta), preklady sk a cs schválila automatická kontrola (15 z 15 v oboch). Ukrajinčina sa neprekladá, tam sa hrajú len otázky písané priamo po ukrajinsky. Identifikátory: `ids.txt` v tom istom priečinku.
 - [ ] 267.4 Beta: founder skúša v telefóne aj v aute cez Bluetooth, kde môže byť zvuk pri zapnutom mikrofóne horší. Až potom App Store.
 
 **Peniaze:** zatiaľ nič. Hlas otázky ide cez dnešné čítanie, platené zdroje zvukov nie sú potrebné.

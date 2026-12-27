@@ -86,6 +86,8 @@ enum AppScreen: String, CaseIterable {
     /// #267: a sound question (open, with options), its result with the clip's
     /// credit, and both with a clip that could not be loaded.
     case questionSound, questionSoundMCQ, questionSoundFailed, questionSoundReplaced, resultSound, resultSoundFailed
+    /// #267: the list of sound authors behind the Settings row, and without an answer or an author.
+    case soundCredits, soundCreditsFailed, soundCreditsEmpty
 
     /// Settings is a long scroll view; a device-height frame would freeze only its
     /// first screenful, so it renders on a tall canvas instead — tall enough for

@@ -1,0 +1,4 @@
+# texts
+Zatiaľ tu nie sú žiadne zvuky od iných autorov
+# identifiers
+soundCredits.empty

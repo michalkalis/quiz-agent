@@ -1,0 +1,6 @@
+# texts
+Autorov zvukov sa nepodarilo načítať
+Skús znova
+# identifiers
+soundCredits.failed
+soundCredits.retry

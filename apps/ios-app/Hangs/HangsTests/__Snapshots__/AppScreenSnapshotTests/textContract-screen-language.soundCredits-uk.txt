@@ -1,0 +1,9 @@
+# texts
+Деякі звуки в запитаннях створили інші люди. Торкнися автора, щоб відкрити сторінку, з якої взято звук.
+About Zoos
+CC BY 4.0 · змінено
+National Oceanic and Atmospheric Administration
+Public domain
+# identifiers
+soundCredits.author.0
+soundCredits.author.1

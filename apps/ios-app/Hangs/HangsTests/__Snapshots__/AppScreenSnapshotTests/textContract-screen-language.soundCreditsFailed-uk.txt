@@ -1,0 +1,6 @@
+# texts
+Не вдалося завантажити авторів звуків
+Спробуй ще раз
+# identifiers
+soundCredits.failed
+soundCredits.retry

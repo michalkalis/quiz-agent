@@ -197,6 +197,29 @@
         }
       }
     },
+    "%@ · edited" : {
+      "comment" : "#267: licence of a sound we changed (shortened, repeated); placeholder is the licence, e.g. CC BY 4.0",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · upraveno"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · upravené"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · змінено"
+          }
+        }
+      }
+    },
     "%@ · heard \"%@\"" : {
       "comment" : "Voice-command status with the last recognized command word appended",
       "localizations" : {
@@ -5579,6 +5602,28 @@
         }
       }
     },
+    "Couldn't load the sound authors" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autory zvuků se nepodařilo načíst"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorov zvukov sa nepodarilo načítať"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося завантажити авторів звуків"
+          }
+        }
+      }
+    },
     "Couldn't load your packs" : {
       "localizations" : {
         "cs" : {
@@ -6535,6 +6580,28 @@
         }
       }
     },
+    "No sounds by other authors yet" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatím tu nejsou žádné zvuky od jiných autorů"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatiaľ tu nie sú žiadne zvuky od iných autorov"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поки що немає звуків інших авторів"
+          }
+        }
+      }
+    },
     "Only a finished pack can be played together. Pick it again once all its questions are ready." : {
       "comment" : "Hra spolu: the server refused a custom pack that is not finished (feature off or the host's app too old)",
       "localizations" : {
@@ -6691,6 +6758,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Збережи голосові відповіді"
+          }
+        }
+      }
+    },
+    "Some sounds in the questions were made by other people. Tap an author to open the page the sound comes from." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Některé zvuky v otázkách vytvořili jiní lidé. Klepni na autora a otevře se stránka, ze které zvuk pochází."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niektoré zvuky v otázkach vytvorili iní ľudia. Ťukni na autora a otvorí sa stránka, z ktorej zvuk pochádza."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Деякі звуки в запитаннях створили інші люди. Торкнися автора, щоб відкрити сторінку, з якої взято звук."
+          }
+        }
+      }
+    },
+    "Sound authors" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoři zvuků"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autori zvukov"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автори звуків"
           }
         }
       }
@@ -6965,6 +7076,28 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Unknown author" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neznámý autor"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neznámy autor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Невідомий автор"
           }
         }
       }

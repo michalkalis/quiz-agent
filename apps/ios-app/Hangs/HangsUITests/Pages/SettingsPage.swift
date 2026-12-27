@@ -28,6 +28,23 @@ struct SettingsPage {
         )
     }
 
+    // MARK: - Settings → sound authors (#267)
+
+    var soundCreditsRow: XCUIElement { app.buttons["settings.soundCredits"] }
+    var firstSoundAuthor: XCUIElement { app.buttons["soundCredits.author.0"] }
+    var soundCreditsFailed: XCUIElement { app.staticTexts["soundCredits.failed"] }
+    var soundCreditsRetry: XCUIElement { app.buttons["soundCredits.retry"] }
+
+    /// The row is in About, at the end of a long list.
+    func openSoundCredits() {
+        var swipes = 0
+        while !(soundCreditsRow.exists && soundCreditsRow.isHittable), swipes < 8 {
+            app.scrollViews.firstMatch.swipeUp()
+            swipes += 1
+        }
+        soundCreditsRow.waitAndTap()
+    }
+
     // MARK: - Settings → order sheet
 
     var createPackButton: XCUIElement {

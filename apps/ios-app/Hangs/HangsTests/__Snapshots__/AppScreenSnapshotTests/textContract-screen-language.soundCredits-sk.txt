@@ -1,0 +1,9 @@
+# texts
+Niektoré zvuky v otázkach vytvorili iní ľudia. Ťukni na autora a otvorí sa stránka, z ktorej zvuk pochádza.
+About Zoos
+CC BY 4.0 · upravené
+National Oceanic and Atmospheric Administration
+Public domain
+# identifiers
+soundCredits.author.0
+soundCredits.author.1

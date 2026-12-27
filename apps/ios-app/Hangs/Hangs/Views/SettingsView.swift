@@ -613,6 +613,14 @@ struct SettingsView: View {
             }
             .accessibilityIdentifier("settings.termsOfUse")
 
+            hairline
+
+            NavigationLink(value: AppRoute.soundCredits) {
+                HangsConfigRow(label: "Sound authors", value: "", valueColor: Theme.Hangs.Colors.muted, showsChevron: true, action: {})
+                    .allowsHitTesting(false)
+            }
+            .accessibilityIdentifier("settings.soundCredits")
+
             VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
                 // EU AI Act Art. 50 transparency: users must be told they are
                 // interacting with AI-generated content.

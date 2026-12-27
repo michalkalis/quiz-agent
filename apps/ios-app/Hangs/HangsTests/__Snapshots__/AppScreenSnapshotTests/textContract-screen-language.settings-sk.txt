@@ -154,6 +154,7 @@ packs.myPacks
 settings.resetHistory
 settings.privacyPolicy
 settings.termsOfUse
+settings.soundCredits
 settings.aiDisclosure
 settings.aiServices
 settings.sendFeedback

@@ -103,6 +103,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-56 | (frozen scenario, no XCUITest yet; unit `AcceptAnswerTests`) | `--ui-test` with the mock `acceptAnswer` answering the point; wrong answer, report with "My answer should have counted", "Give me the point" |
 | RS-57 | `RSQuickNoteTests.testRS57…` | the Voice tile off and the Timed tile on, so a skip shows the quick-game note (`question.quickSkipNote`); `--ui-test-quick-note-stays` turns the 4 s auto-hide off (unit `QuickGameTests` covers it), so a tap and a short swipe alone dismiss it |
 | RS-58 | `RSSoundQuestionTests.testRS58…` | #267: `--ui-test-sound-question`; (b) adds an offline question audio, so the question is replaced and `question.soundReplacedNote` shows |
+| RS-59 | `RSSoundQuestionTests.testRS59…` | #267: the sound authors in Settings; (b) adds `--ui-test-network offline --ui-test-network-calls soundCredits` |
 | RS-start / correct / incorrect / long / mcq-long / mcq-long-options / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged; the former `testRSPaywall` (free wall → close → Home) is now the closing step of RS-19 |
 | (a11y) | `A11yIdentifierTests.testHomeMenuItemsAreLocatableByIdentifier` | #180 track E guard: SwiftUI Menu items still expose their identifier to XCUITest |
 
@@ -1364,3 +1365,17 @@ on the result tap `result.playSound`.
 `result.soundCredit` with the author; the tap on the result does not leave it.
 (b) `question.soundReplacedNote` over the next question, without the
 `question.playSound` button. App alive.
+
+## RS-59: The sound authors are listed in Settings
+
+**Type:** frozen XCUITest (`RSSoundQuestionTests`), unit coverage
+`SoundCreditsTests`. #267 (sound questions).
+
+**Preconditions:** none; for (b) `--ui-test-network offline --ui-test-network-calls soundCredits`.
+
+**Steps:** open Settings, scroll to About, tap `settings.soundCredits`; for (b)
+also tap `soundCredits.retry`, then the back button.
+
+**Asserts:** (a) `soundCredits.author.0` names the author and the licence. (b)
+`soundCredits.failed` with `soundCredits.retry`, which stays after another
+failed try; back returns to Settings. App alive.

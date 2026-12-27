@@ -61,6 +61,13 @@ def media_credit(media_url: Optional[str]) -> Optional[dict[str, str]]:
     return {k: manifest()[name][k] for k in keys if manifest()[name].get(k)}
 
 
+def all_credits() -> list[dict[str, str]]:
+    """Every credit we owe, for the list in the app's settings. The result card
+    alone does not reach a player who skips the question."""
+    credits = (media_credit(URL_PREFIX + name) for name in sorted(manifest()))
+    return [c for c in credits if c is not None]
+
+
 @lru_cache(maxsize=64)
 def _joined(speech: bytes, name: str) -> bytes:
     from pydub import AudioSegment

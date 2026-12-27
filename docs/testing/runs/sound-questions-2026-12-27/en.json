@@ -1,6 +1,6 @@
 [
  {
-  "id": "q_sound_01",
+  "id": "55daa3ed-45df-5e8a-affa-1eec5b28da3c",
   "question": "It sounds like a donkey, but it wears a tailcoat and swims very well. What is it?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-01.mp3",
@@ -17,7 +17,7 @@
   ]
  },
  {
-  "id": "q_sound_02",
+  "id": "3cd382ce-988e-5103-891c-10505bde02f6",
   "question": "This is how the fastest animal on land chirps. Which animal is it?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-02.mp3",
@@ -34,7 +34,7 @@
   ]
  },
  {
-  "id": "q_sound_03",
+  "id": "7da86a85-d830-552b-a467-08194c60e94c",
   "question": "The song of this animal is flying through space on the golden record of the Voyager probes. Who is singing?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-03.mp3",
@@ -51,7 +51,7 @@
   ]
  },
  {
-  "id": "q_sound_04",
+  "id": "16c92c80-df15-5072-a1c1-7be69a3e2538",
   "question": "It sounds as if someone were sawing wood in a South American rainforest. It is a spotted big cat. Which one?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-04.mp3",
@@ -68,7 +68,7 @@
   ]
  },
  {
-  "id": "q_sound_05",
+  "id": "f50a4846-c075-5b34-af8c-a99e387ec7ea",
   "question": "This hen is telling the whole yard what she has just done. What was it?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-05.mp3",
@@ -85,7 +85,7 @@
   ]
  },
  {
-  "id": "q_sound_06",
+  "id": "233cd421-d85d-5372-bcb6-c9ecbef662ec",
   "question": "Old Nokia phones beeped like this. In Morse code they were saying what had just arrived. What was it?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-06.mp3",
@@ -102,7 +102,7 @@
   ]
  },
  {
-  "id": "q_sound_07",
+  "id": "54fc4d05-a4de-5117-a3f5-fd9353778e86",
   "question": "English speaking children sing about a little star to this tune. Which 26 things do they also learn by heart with it?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-07.mp3",
@@ -119,7 +119,7 @@
   ]
  },
  {
-  "id": "q_sound_08",
+  "id": "45789377-7b7c-5a68-95a0-459a7ac03e6f",
   "question": "Before a concert the orchestra usually tunes to one instrument. Which one plays the first note?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-08.mp3",
@@ -136,7 +136,7 @@
   ]
  },
  {
-  "id": "q_sound_09",
+  "id": "80544027-f2dc-5c11-909e-e5bcac75720b",
   "question": "The tower first strikes four quarters on a high bell, then the full hours on a low bell. What time is it?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-09.mp3",
@@ -153,7 +153,7 @@
   ]
  },
  {
-  "id": "q_sound_10",
+  "id": "f9d139e2-c9ca-5593-800f-5b0d95010326",
   "question": "This Christmas carol is playing backwards. Which one is it?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-10.mp3",
@@ -170,7 +170,7 @@
   ]
  },
  {
-  "id": "q_sound_11",
+  "id": "e21b225f-1f8c-5120-8239-7f0e00ae21aa",
   "question": "These two notes sound so unpleasant together that they were nicknamed after a certain being. Which one?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-11.mp3",
@@ -187,7 +187,7 @@
   ]
  },
  {
-  "id": "q_sound_12",
+  "id": "1612d3c3-5715-5eb7-b18c-766e78b64a84",
   "question": "If you count how fast a cricket chirps, you can estimate something you have a device for at home. What is it?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-12.mp3",
@@ -204,7 +204,7 @@
   ]
  },
  {
-  "id": "q_sound_13",
+  "id": "ea73f709-1bcc-55fb-ab1f-6cdecad268a4",
   "question": "What does the musician never do while playing this strange instrument?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-13.mp3",
@@ -221,7 +221,7 @@
   ]
  },
  {
-  "id": "q_sound_14",
+  "id": "654d56ee-0e7c-558c-ab60-34c94256d6a5",
   "question": "Grieg could not stand this piece of his, now famous. What did he say it reeks of?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-14.mp3",
@@ -242,7 +242,7 @@
   ]
  },
  {
-  "id": "q_sound_15",
+  "id": "31e5d132-78a0-56f8-8f00-bfc343389b22",
   "question": "You are standing by the tracks and the train blows the same horn all the time. Why did the tone drop halfway?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-15.mp3",

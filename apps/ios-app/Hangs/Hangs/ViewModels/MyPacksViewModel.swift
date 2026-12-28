@@ -119,6 +119,13 @@ final class MyPacksViewModel: ObservableObject {
         return PackProgress(played: min(played, total), total: total)
     }
 
+    /// #117: the pack "Start" plays in My packs; nil with none or several
+    /// Start quiz buttons in the list.
+    var onlyPlayablePack: PackPlay? {
+        let packs = orders.filter(\.isPlayable).compactMap(\.packPlay)
+        return packs.count == 1 ? packs.first : nil
+    }
+
     /// "Try again" on a `failed` row (#146). The order was already PAID for, so
     /// this re-enqueues THAT order via `POST /v1/orders/{id}/retry` — never a
     /// second create. Since #146 the account bearer alone authorises it, which

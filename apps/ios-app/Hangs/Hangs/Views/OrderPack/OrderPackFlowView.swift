@@ -18,6 +18,9 @@ struct OrderPackFlowView: View {
     @ObservedObject var viewModel: OrderPackViewModel
     /// Voice input for the topic prompt, on the app's shared audio + STT.
     @StateObject private var dictation: TextDictation
+    /// #117: lets "Start" press the ready pack's button. Nil inside a game
+    /// together, where that button only returns to the picker.
+    private let voiceStart: QuizViewModel?
     /// Play the delivered pack by its packId (ContentView.playPack).
     let onPlayPack: (String) -> Void
     /// Close the sheet. Owned by the presenter so quiz-start teardown and the
@@ -29,11 +32,13 @@ struct OrderPackFlowView: View {
         viewModel: OrderPackViewModel,
         voice: FeedbackVoiceServices? = nil,
         networkService: NetworkServiceProtocol? = nil,
+        voiceStart: QuizViewModel? = nil,
         onPlayPack: @escaping (String) -> Void,
         onClose: @escaping () -> Void
     ) {
         self.viewModel = viewModel
         _dictation = StateObject(wrappedValue: TextDictation(voice: voice, networkService: networkService))
+        self.voiceStart = voiceStart
         self.onPlayPack = onPlayPack
         self.onClose = onClose
     }
@@ -132,6 +137,7 @@ struct OrderPackFlowView: View {
             readyCount: snapshot.readyCount,
             targetCount: snapshot.targetCount,
             factCheck: snapshot.factCheckSummary,
+            voice: voiceStart.map { PackStartVoice(viewModel: $0, screen: .orderReady) },
             onPlayPack: { packId in
                 // Close first: the sheet must not survive the quiz start it
                 // triggers.

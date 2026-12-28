@@ -364,7 +364,8 @@ extension VoiceCommandCoordinator {
         case (.setEnd, .home):
             goHome()
 
-        // #257.5: Home — "start" starts the quiz like a tap on Start.
+        // #257.5: Home — "start" starts the quiz like a tap on Start; on a pack
+        // screen like a tap on that pack's Start quiz (#117).
         case (.home, .start):
             Task { [weak self] in await self?.startNewQuiz() }
 

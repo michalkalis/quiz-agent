@@ -91,7 +91,8 @@ extension VoiceCommandCoordinator {
         guard mayCaptureAudio else { return nil }
 
         switch quizState() {
-        // #257.5: Home, between quizzes, only while the façade says it is armed.
+        // #257.5: Home (or a pack's Start quiz, #117), between quizzes, only
+        // while the façade says it is armed.
         case .idle: return isHomeStartArmed() ? .home : nil
         case .askingQuestion: return .question
         case .processing: return isNoAnswerSheet() ? .noAnswer : .confirmation

@@ -47,4 +47,57 @@ final nonisolated class RSPackTests: XCTestCase {
         question.waitForQuestion(timeout: 15)
         RSFlow.assertAlive(app, "RS-24")
     }
+
+    // MARK: RS-60 — "Start" said on a pack screen plays that pack (#117)
+
+    // Regression guarded: on the finished order and in My packs the word did
+    // nothing (before #257.5 it started an ordinary quiz). The mock opens a
+    // pack's quiz with its own question, so an ordinary quiz fails here.
+    @MainActor
+    func testRS60aStartOnTheFinishedOrderPlaysThatPack() async throws {
+        let app = RSFlow.launch(["--ui-test-commands-ready"])
+        let settings = SettingsPage(app: app)
+        settings.openSettings()
+        settings.openCreatePack()
+        settings.submitOrder()
+        XCTAssertTrue(settings.startQuizButton.waitForExistence(timeout: 10), "RS-60a: the order never got ready")
+
+        try await sayStart()
+        assertPackQuiz(app, "RS-60a")
+        XCTAssertFalse(settings.startQuizButton.exists, "RS-60a: the order sheet still covers the quiz")
+    }
+
+    @MainActor
+    func testRS60bStartInMyPacksPlaysTheOnlyPack() async throws {
+        let app = RSFlow.launch(["--ui-test-commands-ready"])
+        let home = HomePage(app: app)
+        home.assertVisible()
+        let start = home.openMyPacks()
+        XCTAssertTrue(start.waitForExistence(timeout: 10), "RS-60b: My packs shows no Start quiz")
+
+        try await sayStart()
+        assertPackQuiz(app, "RS-60b")
+    }
+
+    /// The button lives a moment after it appears; the word is said again
+    /// until then, as a player would. A quiz under way ignores it.
+    @MainActor
+    private func sayStart() async throws {
+        let client = UITestClient()
+        for _ in 0 ..< 3 {
+            try await client.sendCommand("start")
+            try await Task.sleep(for: .milliseconds(700))
+        }
+    }
+
+    @MainActor
+    private func assertPackQuiz(_ app: XCUIApplication, _ scenario: String) {
+        let question = QuestionPage(app: app)
+        question.waitForQuestion(timeout: 15)
+        XCTAssertTrue(
+            question.questionText.label.contains("sulfuric acid"),
+            "\(scenario): 'start' opened an ordinary quiz: \(question.questionText.label)"
+        )
+        RSFlow.assertAlive(app, scenario)
+    }
 }

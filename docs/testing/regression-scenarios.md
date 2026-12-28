@@ -104,6 +104,7 @@ scenarios**; once a scenario is verified it is frozen here, not re-driven.
 | RS-57 | `RSQuickNoteTests.testRS57…` | the Voice tile off and the Timed tile on, so a skip shows the quick-game note (`question.quickSkipNote`); `--ui-test-quick-note-stays` turns the 4 s auto-hide off (unit `QuickGameTests` covers it), so a tap and a short swipe alone dismiss it |
 | RS-58 | `RSSoundQuestionTests.testRS58…` | #267: `--ui-test-sound-question`; (b) adds an offline question audio, so the question is replaced and `question.soundReplacedNote` shows |
 | RS-59 | `RSSoundQuestionTests.testRS59…` | #267: the sound authors in Settings; (b) adds `--ui-test-network offline --ui-test-network-calls soundCredits` |
+| RS-60 | `RSPackTests.testRS60a/b…` (+ unit `PackVoiceStartTests`) | #117: `--ui-test-commands-ready`; the mock opens a pack's quiz with its own question, so an ordinary quiz fails it |
 | RS-start / correct / incorrect / long / mcq-long / mcq-long-options / pack-nav-start | `RegressionTests.testRS<Slug>` | older slug-named family, unchanged; the former `testRSPaywall` (free wall → close → Home) is now the closing step of RS-19 |
 | (a11y) | `A11yIdentifierTests.testHomeMenuItemsAreLocatableByIdentifier` | #180 track E guard: SwiftUI Menu items still expose their identifier to XCUITest |
 
@@ -1379,3 +1380,17 @@ also tap `soundCredits.retry`, then the back button.
 **Asserts:** (a) `soundCredits.author.0` names the author and the licence. (b)
 `soundCredits.failed` with `soundCredits.retry`, which stays after another
 failed try; back returns to Settings. App alive.
+
+## RS-60: "Start" said on a pack screen plays that pack
+
+**Type:** frozen XCUITest (`RSPackTests`), unit coverage `PackVoiceStartTests`.
+#117 (voice "start" plays the visible delivered pack).
+
+**Preconditions:** `--ui-test-commands-ready` (Voice on, both permissions
+granted). The word comes over the test listener (`/command/send`).
+
+**Steps:** (a) Settings, order a pack, wait for `Start quiz`, say "start".
+(b) Home, "Show all" under the packs, one playable pack in the list, say "start".
+
+**Asserts:** the question of the pack's own quiz opens ("sulfuric acid"), not
+the ordinary one; (a) the order sheet is gone. App alive.

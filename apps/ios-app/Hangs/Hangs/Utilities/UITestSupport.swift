@@ -81,6 +81,14 @@
             network.mockSession = QuizResponse.previewStartQuiz.session
             network.mockResponse = QuizResponse.previewStartQuiz
             network.tracksSessionScore = true
+            // #117 RS-60: a pack's quiz opens with a question of its own, so a
+            // scenario can tell it from an ordinary quiz.
+            let plainStart = QuizResponse.previewStartQuiz
+            network.mockPackResponse = QuizResponse(
+                success: plainStart.success, message: plainStart.message, session: plainStart.session,
+                currentQuestion: Question.previewHard, evaluation: nil,
+                feedbackReceived: plainStart.feedbackReceived, audio: plainStart.audio
+            )
 
             if CommandLine.arguments.contains("--ui-test-incorrect") {
                 network.mockTextInputResponse = QuizResponse.previewAnswerIncorrect

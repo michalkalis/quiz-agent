@@ -112,6 +112,8 @@ struct OrderPackReadyStep: View {
     var targetCount: Int = 0
     /// #256.3: nil while generating or for older orders; then no line is shown.
     var factCheck: FactCheckSummary?
+    /// #117: "Start" can be said here; nil inside a game together.
+    var voice: PackStartVoice?
     let onPlayPack: (String) -> Void
     let onClose: () -> Void
 
@@ -152,10 +154,8 @@ struct OrderPackReadyStep: View {
             .frame(maxWidth: .infinity)
 
             if let packId {
-                HangsPrimaryButton(title: "Start quiz", icon: "play.fill") {
-                    onPlayPack(packId)
-                }
-                .accessibilityIdentifier("orderProgress.startQuiz")
+                PackStartButton(packId: packId, voice: voice) { onPlayPack(packId) }
+                    .accessibilityIdentifier("orderProgress.startQuiz")
             }
 
             HangsSecondaryButton(title: "Close", action: onClose)

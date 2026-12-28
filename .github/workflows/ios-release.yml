@@ -223,8 +223,12 @@ jobs:
             mkdir -p "$INSTALL_DIR"
             echo "$INSTALL_DIR" >> "$GITHUB_PATH"
             export PATH="$INSTALL_DIR:$PATH"
+            # The installer also edits ~/.zshrc and adds an agent skill to ~/.claude:
+            # give it a throwaway home so the owner's files stay untouched.
+            INSTALL_HOME="$RUNNER_TEMP/sentry-home"
+            mkdir -p "$INSTALL_HOME"
           fi
-          curl -sL https://sentry.io/get-cli/ | bash
+          curl -sL https://sentry.io/get-cli/ | HOME="${INSTALL_HOME:-$HOME}" bash
           sentry-cli --version
 
       - name: Create isolated keychain
@@ -323,5 +327,5 @@ jobs:
           if [ "$RUNNER_ENVIRONMENT" = "github-hosted" ]; then
             rm -rf ~/Library/MobileDevice/Provisioning\ Profiles/*.mobileprovision 2>/dev/null || true
           else
-            rm -rf apps/ios-app/Hangs/build "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/bin"
+            rm -rf apps/ios-app/Hangs/build "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/bin" "$RUNNER_TEMP/sentry-home"
           fi

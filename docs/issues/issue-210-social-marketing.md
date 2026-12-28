@@ -81,7 +81,7 @@ Numbers it is measured against (read 2026-12-28):
 | TikTok EN / SK/CZ | 2,278 / 4,126 in 28 each | 17 Nov to 1 Dec: 170 to 1,071 a video | since 5 Dec almost all at 0 to 1, both accounts |
 | YouTube, latest 15 | 557 / 978 | flags round 244, "why cut the apple across" 235 | most under 50 |
 
-- **TikTok since 5 December is a distribution problem, not a content one:** 24 videos, 254 views, 253 of them on one. The cause is unknown; only the app shows it (video analytics, account status), so the founder has to look.
+- **TikTok since 5 December is a distribution problem, not a content one:** the last 12 videos of each account have 256 views together, 253 of them on one. The cause is unknown; only the app shows it (video analytics, account status), so the founder has to look.
 - **Decision rule after 10 January:** keep the format if its median on Instagram is above the account's usual ~115 for rounds; otherwise stop.
 
 ## Hard rules

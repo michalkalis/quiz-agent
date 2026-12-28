@@ -1,0 +1,40 @@
+{
+ "drop": [
+  {
+   "id": "2cdc22f8-158c-4e68-91d3-6a604b8a1afb",
+   "why": "dup_live",
+   "note": "LIVE already has the traffic lights question about the cards"
+  },
+  {
+   "id": "1997002f-bc11-4a46-ac92-962a77834c1f",
+   "why": "off_category",
+   "note": "American football (Gallaudet huddle), not soccer"
+  },
+  {
+   "id": "73e5e7dc-41c1-4188-8141-b81b6a8e64d1",
+   "why": "off_category",
+   "note": "Super Bowl / NFL trophy, not soccer"
+  },
+  {
+   "id": "875697a3-9f7f-4b89-969b-b7e4f114f7d1",
+   "why": "dup_live",
+   "note": "LIVE already has the Messi napkin question"
+  }
+ ],
+ "keep": [
+  "b72722a8-7a2a-42af-af84-10c29d0057fd",
+  "0e2997e4-c5a3-4d0e-b463-1bce1064931e",
+  "59da8586-1b5c-4b54-8f20-90d5da75dbc3",
+  "6b6d17c2-0045-4300-8aef-bf89fc9d389d",
+  "df1c3569-87ef-4332-84bc-dd747d1b2934",
+  "b8c52e4a-06c1-4c2c-ac08-75fb1d8673f3",
+  "45a31cb5-e399-4ab4-bdbb-8725b6c05635",
+  "26af59b5-446c-421f-8bc0-20a1f23bda9c",
+  "1e6ba1d6-9064-4ba4-af43-fce5b09ddfbd",
+  "eadd6e76-5573-4ac6-ba05-f06bd89b9fe7",
+  "395d28a9-4aa4-42a3-bffd-ab8ec612f047",
+  "13455ea2-aae3-440e-af26-01b81c335acc",
+  "6c4f12bf-33b1-485b-b6c6-5318ca21a50e",
+  "02f12cd6-b57c-44b3-ac02-fb7bdc0ed27b"
+ ]
+}

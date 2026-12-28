@@ -1,0 +1,45 @@
+{
+ "drop": [
+  {
+   "id": "88f07788-3a81-4b3a-adf4-47962964fbac",
+   "why": "dup_set",
+   "note": "Same fact as 036b3823 (Chewbacca inspired by Lucas's dog). Keeping the open-answer version."
+  },
+  {
+   "id": "c02eaeaa-daf6-4f17-b05c-5bd757b57669",
+   "why": "violence",
+   "note": "The explanation dwells on Murphy being shot to death by criminals."
+  },
+  {
+   "id": "2fe63a7d-fcd9-4011-9884-fc6f5412a40f",
+   "why": "spoiler",
+   "note": "Donkey and Dragon's babies are only revealed at the end of Shrek 2. The alternative 'S dragonkou' also sounds odd."
+  }
+ ],
+ "keep": [
+  "d09f2f71-3af4-48ce-89dd-b49f85e244d2",
+  "ffd8976b-e884-4bea-8276-8bc746bc0133",
+  "b026ba52-7528-4858-abac-1bac7ab505e8",
+  "d21bb29c-926c-40c9-a944-1383c04d64a0",
+  "4531558b-bd7b-4fef-a49b-e017b6dd2caa",
+  "193e7b6f-f2f6-447b-9856-8d8e3b166064",
+  "51d4f120-f71c-469b-898d-81c91767823b",
+  "581f5bd0-e9ec-4671-ab33-fe924bae90d6",
+  "490a990d-110e-47a1-a452-bf0dc8e87acd",
+  "d0180b35-63a1-407c-8fbc-f15a5872f72f",
+  "036b3823-4e0f-47ea-91c5-45ce5fc0cfb7",
+  "0e898497-c03d-4f8a-a5b7-5b4a1e995247",
+  "ea80744e-96d0-46db-b38d-a1afbd869589",
+  "2ec98e22-6877-4173-b0c0-47202b8aa552",
+  "e5130bf4-2dd3-4624-a927-b852a0c43160",
+  "704a1194-1de5-4f08-a051-6df65179ee8b",
+  "2220bcba-de3b-45f8-aa11-66c5babc2efe",
+  "e753b7f7-25d3-4bb5-8b13-fb17cc786671",
+  "3dcfa4fb-ac1a-40ff-988f-8d6fbb59dc1b",
+  "225e1b67-0694-4e76-9015-c644821cbfee",
+  "14d69521-4cc5-4713-9580-a5e3bbd5f4f3",
+  "f2a3f6ee-1f40-4e88-90c5-9bd5cf537e35",
+  "097d897e-a4a2-43e0-b3ce-2573c9bf4c77",
+  "5e5e0443-2df9-4884-97e0-77b0c76f7953"
+ ]
+}

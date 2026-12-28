@@ -40,6 +40,18 @@ Untranslated English rows also reach sk/cs players (translated while playing) an
   the ski "pizza" question (sk, plus its cs twin) went out; a real case with a political background (Kuciak) is not a quiz topic.
 - The 173 rows held on 12-18 (`fun_hold`) are still pending_review (beta).
 
+## Second request, evening 12-22: more topics and languages (`fun6`, `fun7`)
+- Founder: treat the comments from page 49 as general lessons (natural sentence, no slang or saying ordinary adults do not know,
+  reality shows are fine, no real crimes or political affairs even through a film). They are in the writer, judge and review prompts
+  here and in the weekly job (PR #1312, deployed 12-22).
+- `fun6-<lang>`: thinnest core categories per language. Inserted 511, approved 469.
+- `fun7-<lang>`: extra categories football, winter sports, Pokémon, myths, all four languages. Inserted 160, approved 141
+  (en 44/45, sk 29/34, cs 33/39, uk 35/42).
+- Fun core rows after (`matrix-after2.txt`): smallest category en 110 (was 87), sk 87 (was 65), cs 89 (was 61), uk 96 (was 75).
+- Writer claude-opus-5-6, judge and review claude-opus-5-5, all on the subscription.
+- Kids topics of the same evening: `../kids-topics-2026-12-22/README.md`.
+- 33 weak rows remain in the sk/cs view: 30 are translations judged weak only for sk/cs players (their English row is fine for
+  English players, archiving it would take it from everybody), 3 are own rows kept or judged after the archive (reality shows).
+
 ## Open
-- Next run: tell the judge that reality shows are not fans-only; set the writer to claude-opus-5-6 in `run_n.sh` (PR #1310).
-- Still few easy fun rows: cs sports, cs science, en history.
+- Easy fun rows are still few in en history (27), cs science (29), cs sports (30), sk sports (31).

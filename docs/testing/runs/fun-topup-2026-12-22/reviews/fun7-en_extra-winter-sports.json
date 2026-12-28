@@ -1,0 +1,57 @@
+{
+ "keep": [
+  "02a1944c-42bf-403e-97a8-f4465d70c9aa",
+  "96fa9aa8-a206-46f3-b0dc-d3577fc8fdda",
+  "d152f118-c9a9-4ece-861d-ec1d1cd50b1a",
+  "dd5c0237-a7ed-47b7-a32e-4f0dcabcffb8",
+  "678eec79-d2c7-4506-ba3b-4b0088dad990",
+  "af52e318-cdf3-47b5-ab91-e2a98fe7a2b0",
+  "1e69c42b-b492-403a-81fa-d66642a7943e",
+  "f715347b-e38a-4a2e-93bf-d164c0b34f1e",
+  "16227606-7bd9-45f7-b251-a0342b99222b",
+  "8826e13d-8797-4908-aa99-f7c61e122c5c",
+  "b22088db-c43c-4fe9-9cef-a3a063e8da63",
+  "0e46dfcd-b989-4946-afb5-51599641d43c",
+  "eea55d43-a626-40a0-a289-757c9577eb33"
+ ],
+ "drop": [
+  {
+   "id": "4aa6a68a-c39b-40d2-a5c1-427f9d517d15",
+   "why": "dup_live",
+   "note": "LIVE already asks why NHL pucks are frozen (so they bounce less)",
+   "pass": 1
+  },
+  {
+   "id": "20e2c5e8-9046-4a2f-a0c4-d2eef6794547",
+   "why": "dup_live",
+   "note": "LIVE has Scottish curling granite (Ailsa Craig) and 'sliding granite stone = curling'",
+   "pass": 1
+  },
+  {
+   "id": "e968a258-afcb-4c02-80e5-a9086786380c",
+   "why": "dup_set",
+   "note": "Same fact as 02a1944c; that one is better, and here the answer is obvious",
+   "pass": 1
+  },
+  {
+   "id": "e4919b5a-d6df-44cb-ac85-bc6ca2794ff0",
+   "why": "dup_live",
+   "note": "LIVE already has 'what rule did ski jumping bring in after Eddie the Eagle', which gives away the sport",
+   "pass": 1
+  },
+  {
+   "id": "9535a7df-b9ea-4399-9171-043c8c7a5544",
+   "why": "dup_live",
+   "note": "LIVE asks about curling sweeping twice (sweeping in front of the stone, and that it makes the stone curl less)",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "8826e13d-8797-4908-aa99-f7c61e122c5c",
+   "field": "explanation",
+   "new": "She won it at Val d'Isère in the French Alps, where winners traditionally receive a cow or calf as a prize.",
+   "why": "NBC confirms Vonn received a cow or calf as a Val d'Isère prize. The page does not say she kept the animal instead of prize money, so that claim in the explanation is unsupported and should be removed."
+  }
+ ]
+}

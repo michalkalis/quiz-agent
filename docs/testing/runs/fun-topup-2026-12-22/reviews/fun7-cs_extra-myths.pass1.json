@@ -1,0 +1,61 @@
+{
+ "drop": [
+  {
+   "id": "32c86bf1-079e-4521-9313-3e18d537827e",
+   "why": "dup_live",
+   "note": "Live already has: Milky Way from Hera's milk"
+  },
+  {
+   "id": "6051cfa7-6154-4aed-be47-e0542c003a39",
+   "why": "dup_live",
+   "note": "Live already has: panika named after Pan"
+  },
+  {
+   "id": "40a2dfae-dfc8-4b00-b700-4a8df1371350",
+   "why": "dup_set",
+   "note": "Same fact as 80565b46 (only Echo's voice was left); kept the open-answer version"
+  },
+  {
+   "id": "01dd2ebf-764a-40f6-887c-c9316679e2e4",
+   "why": "off_category",
+   "note": "Norse myth, the category covers Greek myths"
+  },
+  {
+   "id": "4b92b08c-9aa4-4bb2-a5d4-b6ddae5abaa2",
+   "why": "off_category",
+   "note": "Czech legend, not a Greek myth"
+  },
+  {
+   "id": "3851cd6b-ee9b-4ec4-bc47-a1d1a3f7835b",
+   "why": "dup_set",
+   "note": "Same Maserati trident as d1bc93c0"
+  },
+  {
+   "id": "22c6ed9b-fbed-407f-817a-f453655e86e1",
+   "why": "dup_live",
+   "note": "Live already has: Medusa in the Versace logo"
+  }
+ ],
+ "keep": [
+  "ad8f1d07-3b33-45c8-aa82-dee7470c55c2",
+  "23f6095c-8e79-4451-b98e-5c32042b069d",
+  "063b656e-ecb2-4ad6-938c-f6241bf36e88",
+  "80565b46-eda0-41e0-aca0-a14f83c7ccf6",
+  "7b121e32-b3ff-4948-8f58-43a6f3c51aac",
+  "2e2610b7-c2b8-46f6-9231-93ca6686b2df",
+  "d1bc93c0-77f2-42b3-9e87-fdc404ed6d7a",
+  "cbf8e87e-51db-424a-95c1-35573a1d33de",
+  "89a74c2f-aa4d-4a05-b54e-aee5e9377fb5",
+  "894c22d4-adfc-456e-82cc-982480d28e86",
+  "dafd7607-84c6-43f2-854d-b94497f55e04",
+  "f93c4a95-85df-4860-b4b4-54519aa3befc",
+  "664c8d2a-e968-4600-8c10-d513a838b7d7",
+  "7c47ae61-23bd-40c9-b09c-f599a9805681",
+  "4ca9f850-4ed9-4eb1-bee8-6f7385cff782",
+  "4c637fab-5043-4fcd-ab83-b71f9103b7d0",
+  "74f29e4d-136a-49d2-a8a1-946167a3fe56",
+  "8253a426-faed-4886-85a9-a33de74bac45",
+  "4c8ddb9a-e5b1-4eb4-a49f-f6642fb8600c",
+  "95d33870-92bd-44e2-9251-a122e1461f30"
+ ]
+}

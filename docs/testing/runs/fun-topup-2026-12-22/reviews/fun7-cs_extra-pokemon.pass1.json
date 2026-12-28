@@ -1,0 +1,37 @@
+{
+ "drop": [
+  {
+   "id": "f08a6f4d-3e5e-4b5c-824f-0627fedb3551",
+   "why": "dup_set",
+   "note": "same carp fact as 203f6642"
+  },
+  {
+   "id": "efb47a67-ad01-4b2d-92f1-750b62a2f225",
+   "why": "dup_set",
+   "note": "same carp fact as 203f6642"
+  },
+  {
+   "id": "58097a9a-aaec-4304-87f8-643ee53fd4bb",
+   "why": "dup_set",
+   "note": "same tail flame fact as 065581b3"
+  },
+  {
+   "id": "b4d815d1-ebe1-4852-967e-8bb5e0e318ee",
+   "why": "dup_live",
+   "note": "LIVE: Čím Psyduck neustále trpí? bolestí hlavy"
+  }
+ ],
+ "keep": [
+  "cbce7353-cac3-49ed-9915-62cd418474e0",
+  "e1cc6be5-26f2-4757-b0df-39217f86366d",
+  "21d1a9bd-e378-45e1-a096-00a7b0edd4ec",
+  "45620a29-db08-4740-8ba1-16d9506ffaae",
+  "517dc776-1bc7-4190-b8d8-46ee78a9156a",
+  "d4e17f75-31b3-4da6-8127-fb569cc09dec",
+  "203f6642-3540-41ee-b434-7c919723532d",
+  "065581b3-8c8e-42f4-8cf6-356d97d4ac8e",
+  "c6db40c3-81b1-4161-a7fd-17c4c5e062b5",
+  "5ef2e97d-e545-4d25-8797-70ea0d221337",
+  "cbb84a0c-428d-44dd-9789-eb518df72a55"
+ ]
+}

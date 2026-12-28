@@ -1,0 +1,102 @@
+{
+ "keep": [
+  "24584b02-e0ea-40a6-8eec-7bce30699592",
+  "cdb9b9e3-1d46-4d18-b7ea-bf51d0d70fc8",
+  "6bfefc40-8153-476c-8c0d-908a1fa218fa",
+  "013386a6-14ed-455b-bf52-5f1309a687de",
+  "05cef78b-20a6-4d2a-9720-b37dc5271fa7",
+  "01196ca7-b04e-470c-b9c7-5bfaf99249a4",
+  "d54e73ed-6e46-4a3d-95e9-fcb157d2f0fa",
+  "3eaeb764-581c-483c-8d00-bb9e4c4dbc6a",
+  "1ef33d51-4c1f-42ee-aeda-ab892255bf96",
+  "5c413fdb-ecb4-4b98-91c1-094933728c0a",
+  "b1477069-a7c8-4ae2-82f5-5544a0b74630",
+  "e7e468eb-4023-4844-9fe3-6045e94cb285",
+  "71751bcc-eb23-4f44-b4f0-794315cc8ba8",
+  "90d83869-4a96-4db5-975f-9f23bcb16662",
+  "77e16145-1bb7-4e45-bd89-936a01fd0df6",
+  "b2ac49c3-4a2c-4f3e-8511-6a8a49557ea9",
+  "73fadffc-a851-4094-b1cf-43d45da9366a",
+  "312d04df-3336-4328-acd7-b71f66708b1f",
+  "acb2ffdc-7961-4209-a3e6-f38a6b63e3a4",
+  "6ed83ce6-e30a-4cd1-ac68-9a18b1845383",
+  "ae38a984-a74e-49f2-943f-9f04df9d4cb5",
+  "f2773919-412d-4e90-93e9-c54c1b8ce798",
+  "5c1a5c44-68d1-4738-8fb5-98a99a417619",
+  "43924539-be2d-4ec0-9c35-f9b078873f18",
+  "00aafa18-3e9c-4be9-aed0-0a15bbf64bb9",
+  "48009b02-23cf-4348-a045-f5fddcd7c22c",
+  "e40b8b9f-3652-43b3-be7f-2c57928a144e",
+  "df56f066-87dd-4672-afee-56a61e4bb358",
+  "1e0ad5e1-8148-46e2-bee6-98313893f32d"
+ ],
+ "drop": [
+  {
+   "id": "221fa8d1-5efa-4d21-bee7-5e97bad3f8a5",
+   "why": "dup_live",
+   "note": "LIVE already has Vlhová and the reindeer in Levi",
+   "pass": 1
+  },
+  {
+   "id": "81bf0897-791f-43df-801a-e7a3d756c540",
+   "why": "dup_live",
+   "note": "LIVE hat-trick question already says fans throw caps",
+   "pass": 1
+  },
+  {
+   "id": "ac7a9316-0e56-42de-81a6-e9d46a89cc30",
+   "why": "dup_live",
+   "note": "LIVE question already says the Kokosy na snehu team was Jamaican",
+   "pass": 1
+  },
+  {
+   "id": "50bf37dc-a923-405c-b2b7-bf1ed56fe283",
+   "why": "dup_live",
+   "note": "LIVE true/false says the gold medal is mostly silver",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "01196ca7-b04e-470c-b9c7-5bfaf99249a4",
+   "field": "correct_answer",
+   "new": "Podľa kruhu, v ktorom sa kedysi zápasilo",
+   "why": "Wikipedia says the name is a relic of contests fought in a roughly drawn circle on the ground. The 'circle of spectators' version is only supported by a weak source. Reworded the answer to the supported fact, and the other options stay wrong."
+  },
+  {
+   "id": "01196ca7-b04e-470c-b9c7-5bfaf99249a4",
+   "field": "possible_answers",
+   "new": {
+    "a": "Podľa zvonenia gongu",
+    "b": "Podľa prsteňa pre víťaza",
+    "c": "Podľa kruhu, v ktorom sa kedysi zápasilo",
+    "d": "Podľa priezviska vynálezcu"
+   },
+   "why": "Wikipedia says the name is a relic of contests fought in a roughly drawn circle on the ground. The 'circle of spectators' version is only supported by a weak source. Reworded the answer to the supported fact, and the other options stay wrong."
+  },
+  {
+   "id": "01196ca7-b04e-470c-b9c7-5bfaf99249a4",
+   "field": "explanation",
+   "new": "Anglické slovo ring znamená aj kruh. Kedysi sa zápasilo v kruhu nakreslenom na zemi a názov ostal, aj keď je ring dnes štvorcový.",
+   "why": "Wikipedia says the name is a relic of contests fought in a roughly drawn circle on the ground. The 'circle of spectators' version is only supported by a weak source. Reworded the answer to the supported fact, and the other options stay wrong."
+  },
+  {
+   "id": "01196ca7-b04e-470c-b9c7-5bfaf99249a4",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Boxing_ring",
+   "why": "Wikipedia says the name is a relic of contests fought in a roughly drawn circle on the ground. The 'circle of spectators' version is only supported by a weak source. Reworded the answer to the supported fact, and the other options stay wrong."
+  },
+  {
+   "id": "01196ca7-b04e-470c-b9c7-5bfaf99249a4",
+   "field": "source_excerpt",
+   "new": "The name \"ring\" is a relic from when contests were fought in a roughly drawn circle on the ground.",
+   "why": "Wikipedia says the name is a relic of contests fought in a roughly drawn circle on the ground. The 'circle of spectators' version is only supported by a weak source. Reworded the answer to the supported fact, and the other options stay wrong."
+  },
+  {
+   "id": "312d04df-3336-4328-acd7-b71f66708b1f",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Tennis_ball",
+   "why": "Yellow balls adopted in 1972 for better TV visibility. The source URL could not be fetched, but Wikipedia confirms the fact."
+  }
+ ]
+}

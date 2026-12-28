@@ -1,0 +1,105 @@
+{
+ "keep": [
+  "0a734be4-2ed8-43c3-86f4-713c45749758",
+  "516bafd7-df66-435a-8ec3-f4f530272ea4",
+  "750803b2-070f-4769-84a8-3c87e7d28210",
+  "de5afe9f-26dc-4378-9827-198df4935d42",
+  "50362cd2-b1b5-487c-aad1-eb5f42381054",
+  "256fc0ba-31d8-48f9-897a-3be7c2240d0b",
+  "5c30d4cd-6a95-44fe-a487-7260dceb09f1",
+  "8f8f0b88-c211-48bc-b734-1e3f33a7db61",
+  "409cd444-a1e8-4935-853b-7420835f37a7",
+  "4608f6c5-138c-49c2-954d-a498ee79a3c4",
+  "166b3970-e3d4-42e0-9ab4-8bc1ea1106dd",
+  "8d38f480-36ac-4f7e-bfde-00265d44c363",
+  "58627b80-03b8-4baa-9aa0-c18d7b1a01e1",
+  "45a40245-23dc-49da-91e1-76ead05d4eac",
+  "7fd780ab-9d42-4117-9771-1693bb456583",
+  "a69ce0f7-af7c-489e-ae1f-c2fdcfe936ec",
+  "e7d37540-6940-41f1-ac93-6d8c477a23db",
+  "2dfcfb6a-f321-4b30-9dc6-957b3c8ef5b0",
+  "70eb0af0-00be-4259-94b5-bb23bb18740b",
+  "87ebf3fc-bba8-4dbc-a4cd-393d3d3184a6",
+  "3170694e-a581-4326-bfce-0b2833463480",
+  "a74dcb2f-977d-4aa7-a3e6-a7ab71ed2eb1",
+  "8ec2f931-be5c-4fc7-a786-777404035eab",
+  "3ce51bbe-ea1e-41fe-82e1-490f6f9dfbef",
+  "0e4c0369-a8eb-4350-86d5-498dcb5ae3a2",
+  "fd0d1376-069e-4d70-bd11-8286f1600a73",
+  "37a2e8ba-e860-4e63-81be-78e5c462e11f",
+  "069bf17f-24b1-41e6-a1e0-2f097206a87b",
+  "e8820f43-fe15-4ec7-ac7c-d8d9753f2f76",
+  "96f8bcb2-43d6-4aaa-bbc2-6851a7535e48",
+  "b7dc608d-e4d1-4b0a-8f55-aca3b49e6dcc",
+  "a3ad332e-a427-472b-9ad0-0b04611f0439",
+  "53d88bbb-5361-49b1-9440-35c63c13e4bf",
+  "220c5395-cafd-4e87-9832-1f53f1c30416",
+  "f8a66ad0-4d94-4e47-8ebb-476e038e578b",
+  "4d3066a9-98e3-44ec-9ab1-988c336aafd7",
+  "46185e93-bac4-4431-b7fb-3db5fb2aac03",
+  "1242558e-f88a-4204-82a3-8c998f008d45",
+  "d3192a08-065c-406f-b1a1-3b5092b221d3",
+  "58ec61de-ed2c-41e7-886a-7815992e223f",
+  "2b545b4d-2f1d-454d-838b-c87932f4398b",
+  "0b958164-a9ae-448b-94fb-2ea49a980c0d",
+  "7ffd40e7-7689-463f-b1a4-3850f5db955c",
+  "d6b3b0d6-ddc9-4c6f-98b7-102855add537",
+  "781502aa-8708-4442-9c78-b367aae9155f",
+  "b3a5157a-1464-4fec-910e-cd4879aee74b",
+  "c5bcf699-60f4-4bd5-bf67-4be7df2a62aa",
+  "5b9ad294-d3d3-48d1-9312-49f5f2c44389",
+  "0a3224ec-91a8-4fe8-b57f-2ba7d18a843e"
+ ],
+ "drop": [
+  {
+   "id": "be4bbb83-7ef0-4457-bca2-48aeda7fef45",
+   "why": "dup_set",
+   "note": "Same fact as 069bf17f (the Elbe carries Czech water through a German city). The wording is also awkward and the excerpt is not a verbatim quote.",
+   "pass": 1
+  },
+  {
+   "id": "b6e8a5de-5870-444a-8ddb-52749bfc3aef",
+   "why": "dup_set",
+   "note": "Same idea as 7ffd40e7 (Paris lies further north than a Slovak city). Kept the Košice version, which is more surprising.",
+   "pass": 1
+  },
+  {
+   "id": "152f748f-a151-46c8-be61-6ada26f9180a",
+   "why": "fact_doubt",
+   "note": "No source_url or excerpt. The fact seems right, but a question without a source can't be kept.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "e7d37540-6940-41f1-ac93-6d8c477a23db",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Prague",
+   "why": "Fakt platí (Praha cca 14,4° V, Viedeň 16,4° V), no zdroj uvádza iba súradnice Viedne; lepší je zdroj s Prahou."
+  },
+  {
+   "id": "e7d37540-6940-41f1-ac93-6d8c477a23db",
+   "field": "source_excerpt",
+   "new": "50°05′15″N 14°25′17″E",
+   "why": "Fakt platí (Praha cca 14,4° V, Viedeň 16,4° V), no zdroj uvádza iba súradnice Viedne; lepší je zdroj s Prahou."
+  },
+  {
+   "id": "87ebf3fc-bba8-4dbc-a4cd-393d3d3184a6",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Juliet%27s_House",
+   "why": "Fakt platí (Verona, balkón pristavaný v 20. storočí), ale zdrojová stránka je o vstupe a tvrdenie nepodporuje; lepší zdroj je Wikipédia."
+  },
+  {
+   "id": "87ebf3fc-bba8-4dbc-a4cd-393d3d3184a6",
+   "field": "source_excerpt",
+   "new": "Juliet's House (Casa di Giulietta) is a 14th-century building in Verona, Italy, with a balcony added in the 20th century.",
+   "why": "Fakt platí (Verona, balkón pristavaný v 20. storočí), ale zdrojová stránka je o vstupe a tvrdenie nepodporuje; lepší zdroj je Wikipédia."
+  },
+  {
+   "id": "1242558e-f88a-4204-82a3-8c998f008d45",
+   "field": "explanation",
+   "new": "Veža je zo železa a to sa v horúčave rozťahuje. Rozdiel je malý, rádovo milimetre až pár centimetrov.",
+   "why": "Tepelná rozťažnosť je správna príčina. Oficiálny zdroj ale uvádza len milimetre až niekoľko centimetrov, takže vysvetlenie treba zmierniť."
+  }
+ ]
+}

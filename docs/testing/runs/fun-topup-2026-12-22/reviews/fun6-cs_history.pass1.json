@@ -1,0 +1,27 @@
+{
+ "drop": [
+  {
+   "id": "cef70f2f-23a4-4fa0-baa9-bc46abbb4e76",
+   "why": "dup_live",
+   "note": "LIVE already asks why embalmers kept the heart and threw out the brain"
+  }
+ ],
+ "keep": [
+  "bb7d3a34-c395-4ce4-8b5e-270579ac9b15",
+  "528be549-71d1-4fef-90dc-76111d317c5f",
+  "63d3647a-8dcb-4396-bbeb-ca8aba96575f",
+  "98405420-b523-49dd-b0f6-69dbad70c91d",
+  "4b7442a7-8d8c-442d-b062-5cc227c389eb",
+  "19b3236e-2a6a-4b50-8710-e9ad8e002a1a",
+  "3a9417b8-8a0a-4925-b897-e28fed84f008",
+  "9479de55-7f52-4086-b422-24bacba086f5",
+  "052041e5-4714-4b56-969e-c83db7e9a61e",
+  "6b1166e9-fdde-476b-94f8-422438ff2526",
+  "f57df857-e3ca-43b6-96e5-86034244cc54",
+  "e5b0a00e-f770-4a61-89d2-2da14f530594",
+  "01c3b879-6049-4184-9cae-ed5b102ea763",
+  "d52c26b6-ef78-4c33-8b65-34030891e4ee",
+  "d8334433-1669-48d0-9537-b724a42f38e6",
+  "494bafbc-0c4f-4c7c-a0b3-b91ab8fcfaaa"
+ ]
+}

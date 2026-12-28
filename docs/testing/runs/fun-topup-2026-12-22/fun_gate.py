@@ -35,6 +35,9 @@ for i in range(0, len(rows), 50):
               "a custom or detail of a foreign country people here never meet = foreign_detail; a fact only real fans or experts know "
               "(for a fan category: only hard-core fans, not casual ones) = fans_only; about a subject most have never heard of = obscure; "
               "nearly impossible to answer or guess = too_hard; simply dull even when known = dull. "
+              "Also weak: the fact rests on slang, a nickname or a saying many adults there have never heard, or the sentence sounds odd, forced or "
+              "grammatically off when read aloud (= obscure); a real crime, scandal or political affair, even through a film about it (= dull). "
+              "Popular TV, talent and reality shows are not niche: who won, who hosts, what happens in them is fine for ordinary adults. "
               "Verdicts: good = clearly fun; ok = acceptable, nobody minds it; weak = the group would shrug or groan, it should not be served. "
               "Be honest, not generous: weak is the right verdict for random facts. Judge each question on its own.\n" + "\n".join(lines) +
               '\nReturn JSON {"rows": [{"n", "verdict", "reason"}]} with every number exactly once; reason is "" unless the verdict is weak.')

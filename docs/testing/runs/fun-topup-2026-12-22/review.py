@@ -110,7 +110,7 @@ Judge EVERY candidate row, one entry per id: why = "ok" to keep, otherwise the d
 - dup_set: asks the same fact or has essentially the same answer as another candidate or as a row in ALREADY_KEPT (keep the better one of a candidate pair, drop the other).
 - dup_live: same fact as a line in LIVE (questions already live in the app).
 - not_voice: answer cannot be given clearly by voice in one short phrase (long phrase, list, spelling-dependent, several defensible answers).
-- tone: cliche everyone knows, boring, preachy, or text that sounds machine-written; for sk/cs also clearly translated rather than native, or Czech/Slovak mixed up; for uk also clearly translated, Russianisms or surzhyk, a name not in the form Ukrainians use. In every language: a question that is not plain and direct (a story or long lead-in before the question; most questions must be one short sentence).
+- tone: rests on slang, a nickname or a saying many ordinary adults of the country have never heard, a wrong verb or case, an odd or forced sentence, cliche everyone knows, boring, preachy, or text that sounds machine-written; for sk/cs also clearly translated rather than native, or Czech/Slovak mixed up; for uk also clearly translated, Russianisms or surzhyk, a name not in the form Ukrainians use. In every language: a question that is not plain and direct (a story or long lead-in before the question; most questions must be one short sentence).
 - may_change: answer can change with time (current records, 'latest', ongoing counts).
 - off_category: not about the category.
 - spoiler: see SPOILER CHECK below.

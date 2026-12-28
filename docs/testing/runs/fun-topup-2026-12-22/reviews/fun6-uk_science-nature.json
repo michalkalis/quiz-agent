@@ -1,0 +1,48 @@
+{
+ "keep": [
+  "139a17a8-0515-470f-83bb-881ba77129a8",
+  "8e4eddde-cf06-47b8-8734-79cc7b9e5eec",
+  "2bdf45e3-e68a-4738-9641-6126dc130520",
+  "1218e297-888a-4cec-b4e4-07b13b23674b",
+  "75d7ad05-9f8f-49ed-8151-f99eac386946",
+  "8bb49c65-fb94-4709-a5c1-63b260e9fe42",
+  "de95dcca-c33e-4955-9df1-f87231bc094a",
+  "473c4cb9-af32-4991-a796-10a4ae8d313c",
+  "707b2cdb-2082-49f7-828f-33fa25a8a148",
+  "59d28168-9dd3-4852-848f-a61285930295",
+  "efd41d8e-187e-4bac-9cc8-b2679eac82e0",
+  "2b6a4ce6-c09e-42be-83d5-12ec05bec868",
+  "f6aa1cbe-66ed-4a45-a90b-424e9719079c",
+  "c0171d81-5d8c-4b5a-af19-b226243b4088",
+  "98c2116a-ffaf-4870-87d8-64a27586ce13",
+  "bba64c20-d500-48eb-b577-f07efd90ea9f",
+  "b1d2af7e-b798-4dca-a2eb-6cb03d3e5bc6",
+  "60a0a4a2-8665-4b5b-a295-1203e31f3ea5",
+  "96fa388b-cc7a-46fa-92ab-b4961638b558",
+  "9434f9ee-1cca-4fcd-8677-ea06c85d884a",
+  "12a8439d-4de2-4e26-9e89-c48b496dafe4",
+  "e41de000-2f3e-49e8-ad62-2516fb5bd3f0",
+  "72f842f4-e7e8-4eb1-b740-38cee13d9ff1",
+  "3b5b223c-d94b-4f77-8831-56daf670b8b5",
+  "a4fb64f3-1715-4181-99b5-6985efcdf62d",
+  "a27c54e2-52b9-4256-ac0c-b1f806961d50",
+  "b8d986de-63ad-4bee-8344-756d02536ebd",
+  "419e0e8a-af33-4d65-8bb4-a743c50da641"
+ ],
+ "drop": [
+  {
+   "id": "d4dcb09f-e7da-426f-97dc-ec92c35a0557",
+   "why": "dup_set",
+   "note": "Same fact as 75d7ad05 (bees show the way to flowers by dancing). Kept 75d7ad05 because its explanation is better.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "2b6a4ce6-c09e-42be-83d5-12ec05bec868",
+   "field": "source_url",
+   "new": "https://uk.wikipedia.org/wiki/Зозуля_звичайна",
+   "why": "The cuckoo-counting-years folk belief is well known; only the male calls 'cuckoo', and the female makes a bubbling trill."
+  }
+ ]
+}

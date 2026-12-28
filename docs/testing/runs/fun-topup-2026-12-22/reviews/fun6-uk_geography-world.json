@@ -1,0 +1,40 @@
+{
+ "keep": [
+  "bbdeb102-8d17-44fb-b986-c262cc250b0b",
+  "8afc6466-578c-44b7-9277-5f3fd3101a29",
+  "4316a71e-9b5a-40f7-9a8f-380ea16ad563",
+  "50625bea-b181-49c0-8407-57034afc4e55",
+  "b40d7cc4-4386-46cb-8780-739383925f25",
+  "79664401-b54a-4b28-9c96-6d3e88974be4",
+  "bc7b97aa-7170-490e-9beb-c710764e486e",
+  "f32696b0-7409-4319-aaa2-72b717ebd4d5",
+  "bfd5ace9-861c-45a3-9a97-539ffb1fd601",
+  "46e33116-c34e-41b7-a897-4b4ba6d8a4bd",
+  "3e2dd45a-4d1b-4028-9400-5f8c80ea306e",
+  "919fb0d2-2ba7-4cc4-9381-1c8eea568884",
+  "6b20ef00-b4e1-4211-872f-d79938fdb27c",
+  "347d7065-5495-491a-9ce9-8ccb6ff93494",
+  "8199aec1-33d4-452f-95e6-184de41f5e61",
+  "4fd7dcea-fb2f-41b5-8f87-0f1270e82fbd",
+  "2a6ae773-24b6-417a-b92f-4e0f4d06a7ce",
+  "94e62ddf-2b9c-4798-9a1f-bb48684b7c7a",
+  "5489f28f-4345-49d5-ac3a-df2d5eee68a2",
+  "66b7e6d4-a2e5-40bb-9793-5226c5d044e9",
+  "25314c1f-7072-4d22-9079-711b92bfc1fd",
+  "9eb5acad-cdb4-4cf9-894e-5ad20b098331",
+  "fde05e04-f523-4f1a-a9f7-5a076a2c9c50",
+  "ec7388b2-c3bd-4d9f-a8c4-934b0699a20c",
+  "e98ea454-9360-431c-a197-61aa02729a86",
+  "1c411579-e420-4bc9-a214-b005bc01a873",
+  "b41c82f0-62b3-4e14-9dd3-8d8b5611f30c"
+ ],
+ "drop": [
+  {
+   "id": "f5f41b03-8051-4f8b-8db2-eccfe52d8ba5",
+   "why": "dup_set",
+   "note": "Same answer (Dubai) as f32696b0, which is the stronger row.",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

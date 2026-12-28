@@ -1,0 +1,258 @@
+[
+ {
+  "id": "d36e6927-4601-5f98-9c4d-c36613255da4",
+  "question": "Якщо звук вибуху в Roblox зробити набагато вищим, здається, ніби луснула одна святкова прикраса. Яка?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "uk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Що вищий звук вибуху, то більше він схожий на те, як лускає кулька.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/sound/dynamic-effects.md",
+  "source_excerpt": "pitch sounds up to make an explosion sound more like a balloon pop.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-03"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-03",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Повітряна кулька",
+  "alternative_answers": [
+   "Кулька",
+   "Куля",
+   "Повітряна куля",
+   "Надувна кулька"
+  ]
+ },
+ {
+  "id": "f80a829a-f1ce-5ddc-a66c-ca30d263d0aa",
+  "question": "Що було кумедного в найперших персонажів Roblox, коли вони кудись ішли?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "uk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Перші версії Roblox були дуже простими, і рухи персонажів ще не були анімовані.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Roblox",
+  "source_excerpt": "These early versions of Roblox were extremely basic, with player avatars having not been animated yet",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-10"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-10",
+    "shape": "multi"
+   }
+  },
+  "type": "text_multichoice",
+  "possible_answers": {
+   "a": "У них не рухалися ноги",
+   "b": "Вони ходили тільки назад",
+   "c": "Вони ходили на руках"
+  },
+  "correct_answer": "a",
+  "alternative_answers": []
+ },
+ {
+  "id": "f05a63a4-7291-53e0-ab0a-4dac2b72ecf2",
+  "question": "Твій персонаж у Roblox сидить на стільці. Що йому треба зробити, щоб встати, хоча за вечерею так не роблять?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "easy",
+  "language": "uk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Щойно персонаж підстрибує, він уже не сидить на місці.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Seat.md",
+  "source_excerpt": "When a player jumps, they are removed from the seat.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-12"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-12",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Підстрибнути",
+  "alternative_answers": [
+   "Стрибнути",
+   "Стрибок",
+   "Підскочити",
+   "Зробити стрибок"
+  ]
+ },
+ {
+  "id": "93960caf-cf35-54fb-a562-e517713d58a2",
+  "question": "В Adopt Me! з чотирьох звичайних улюбленців виходить один неоновий, а з чотирьох неонових один меганеоновий. Скільки звичайних потрібно на одного меганеонового?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "uk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Для меганеонового потрібні чотири неонові, а кожен із них зроблений із чотирьох звичайних. Чотири на чотири буде шістнадцять.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Adopt_Me!",
+  "source_excerpt": "four fully grown neon pets can be combined into a \"Mega-Neon\" pet.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-16"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-16",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Шістнадцять",
+  "alternative_answers": [
+   "16",
+   "Шістнадцять улюбленців"
+  ]
+ },
+ {
+  "id": "e055477d-b62a-5d95-bd2a-9fcc749ac94d",
+  "question": "До Adopt Me! якось завітав Ґру з мультфільму «Нікчемний я». Гравці отримували яйце, назване на честь його маленьких жовтих помічників. Хто вони?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "easy",
+  "language": "uk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Щоб отримати яйце посіпаки, треба було поговорити з Ґру.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Adopt_Me!",
+  "source_excerpt": "The event allowed players to talk to Gru to adopt a Zodiac Minion Egg.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-17"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-17",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Посіпаки",
+  "alternative_answers": [
+   "Посіпака",
+   "Міньйони",
+   "Міньйон",
+   "Мініони"
+  ]
+ },
+ {
+  "id": "f0f0c704-2a82-5337-8c5b-92dc5d1a8448",
+  "question": "У Steal a Brainrot кумедні персонажі на продаж проїжджають повз тебе, як продукти на касі в супермаркеті. На чому вони їдуть?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "uk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Конвеєр ділить карту навпіл, і гравці можуть купувати персонажів просто з нього.",
+  "source": "generated",
+  "source_url": "https://en.wikipedia.org/wiki/Steal_a_Brainrot",
+  "source_excerpt": "A conveyor belt bisects the map, offering players the opportunity to purchase Brainrots",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-19"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-19",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "На конвеєрі",
+  "alternative_answers": [
+   "Конвеєр",
+   "На конвеєрній стрічці",
+   "На стрічці",
+   "На рухомій стрічці",
+   "На транспортері"
+  ]
+ },
+ {
+  "id": "5202767a-878a-56ff-9987-b92f1c6874e8",
+  "question": "У Roblox Studio ти розпалюєш вогонь у темній печері, але стін усе одно не видно. Чого не дає цей вогонь?",
+  "topic": "Roblox",
+  "category": "family-roblox",
+  "difficulty": "medium",
+  "language": "uk",
+  "age_band": "kids_10_12",
+  "age_appropriate": "all",
+  "explanation": "Сам по собі вогонь у Roblox Studio не світить.",
+  "source": "generated",
+  "source_url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Fire.md",
+  "source_excerpt": "Fire objects emit no light on their own.",
+  "tags": [
+   "family",
+   "kids-topics-2026-12-22",
+   "1012-robloxc-21"
+  ],
+  "generation_metadata": {
+   "model": "claude-opus-5-6 (subscription session)",
+   "pipeline": "kids",
+   "generation_flow": "kids-topics-2026-12-22",
+   "extra": {
+    "pilot_id": "1012-robloxc-21",
+    "shape": "open"
+   }
+  },
+  "type": "text",
+  "possible_answers": null,
+  "correct_answer": "Світла",
+  "alternative_answers": [
+   "Світло",
+   "Він не світить",
+   "Освітлення"
+  ]
+ }
+]

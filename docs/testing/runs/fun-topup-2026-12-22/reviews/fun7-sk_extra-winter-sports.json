@@ -1,0 +1,84 @@
+{
+ "keep": [
+  "8150a339-1787-4d25-bebc-28fc874c3256",
+  "6697ba3c-310a-49ca-bd8b-f0ca19902d40",
+  "835208be-d638-45ae-9962-abfcf1209c70",
+  "c04df8d8-e220-45a4-88d4-80ebf45b0cd8",
+  "22e0e642-021f-46ba-9020-22aee1b81add",
+  "cd70f9d3-963a-4bd2-b263-28f9ee68b0f6",
+  "3ab66b25-1b9e-4e55-aac6-5ef3bfc571f1",
+  "1306dee2-3436-49f9-91ba-a8347a79f63a",
+  "d0f2bf42-fa95-464d-be0f-289dff1310eb",
+  "4ba91663-30f6-4584-a7c1-d1c20c14654f",
+  "37669692-edf0-4ba2-a2af-83d6e3496f6e"
+ ],
+ "drop": [
+  {
+   "id": "57feaaeb-c0cf-4c4e-917f-67ec6e1e694b",
+   "why": "dup_live",
+   "note": "A LIVE question already says that fans throw caps onto the ice for a hat trick.",
+   "pass": 1
+  },
+  {
+   "id": "0df9655c-6e5e-41dc-b1d2-4ad120d48223",
+   "why": "dup_live",
+   "note": "LIVE already has the biathlon penalty loops ('za zlú mušku behajú trestné kolá').",
+   "pass": 1
+  },
+  {
+   "id": "9e0ecd17-4f7b-4e33-9c9e-0557655e9eb8",
+   "why": "dup_set",
+   "note": "Same Nepela stadium fact as cd70f9d3.",
+   "pass": 1
+  },
+  {
+   "id": "1d34613e-d549-4f8a-8916-8514b3eabb54",
+   "why": "dup_live",
+   "note": "LIVE already has Bradbury winning because his rivals fell.",
+   "pass": 1
+  },
+  {
+   "id": "da8f28e9-ee56-4602-bb6b-11550ae813bf",
+   "why": "dup_live",
+   "note": "LIVE already asks why curlers sweep the ice.",
+   "pass": 1
+  },
+  {
+   "id": "214cda62-d7d0-4f83-a68d-a8481f2f1607",
+   "why": "dup_live",
+   "note": "LIVE already asks which sport is played sweeping with a broom (curling).",
+   "pass": 1
+  },
+  {
+   "id": "295f9bde-5471-4181-90a5-39fb23770383",
+   "why": "dup_live",
+   "note": "A LIVE question already names the Jamaican bobsleigh team behind Kokosy na snehu.",
+   "pass": 1
+  },
+  {
+   "id": "ba848bda-0c98-482c-af82-3e77ddea2e65",
+   "why": "dup_live",
+   "note": "LIVE already asks which sport has penalty loops for misses (biathlon).",
+   "pass": 1
+  },
+  {
+   "id": "a0091d7c-445b-4a74-b0cc-cd46e26f4055",
+   "why": "dup_live",
+   "note": "A LIVE question already names the Jamaican bobsleigh team behind Kokosy na snehu.",
+   "pass": 1
+  },
+  {
+   "id": "f731aea7-bbbc-47e5-b7af-4f9c30e7fe06",
+   "why": "dup_live",
+   "note": "LIVE already asks why curlers sweep the ice.",
+   "pass": 1
+  },
+  {
+   "id": "58e34eb5-74f9-4575-bb24-08ab89b98dc1",
+   "why": "dup_set",
+   "note": "Same Ledecká goggles fact as 4ba91663.",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

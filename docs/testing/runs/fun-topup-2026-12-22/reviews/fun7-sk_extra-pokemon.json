@@ -1,0 +1,55 @@
+{
+ "keep": [
+  "e6a5ca13-95a2-411c-9cec-9ad4548571d3",
+  "c4cebf49-ae89-479f-be93-e1116eeeec9f",
+  "f42c8691-40ef-409b-a9af-fc8d2c48622a",
+  "44edb8dd-513f-4602-ba21-c5206b4d3917",
+  "c1e8c91b-14e2-45c5-b2b3-07e6403f6276",
+  "4d7c9741-49eb-47c7-b790-f3ea9887c44a",
+  "f7503441-77de-4caa-bd37-6cbd13e71ac6",
+  "91e8cd8b-53bd-4182-b130-0de23a970572",
+  "62d27639-6552-45fa-9269-f6eee9aa6438",
+  "33d18ddd-16e1-4c07-bd03-df26d896cf0f",
+  "b8518204-2827-4582-a949-af6e3c8437f6"
+ ],
+ "drop": [
+  {
+   "id": "e93fa825-a138-4e2a-af48-52c534dbfb8d",
+   "why": "dup_set",
+   "note": "Same tail-flame fact as 4d7c9741, which I kept because it is more surprising",
+   "pass": 1
+  },
+  {
+   "id": "b1417027-183c-42ec-8a98-1d5c47ddae5c",
+   "why": "dup_set",
+   "note": "Same headache fact as f7503441, which I kept because it fits the 'Which Pokémon is it?' subtopic",
+   "pass": 1
+  },
+  {
+   "id": "d16fcc67-1bc9-4948-82a8-ea96b4d4aeba",
+   "why": "dup_live",
+   "note": "LIVE already asks how Jigglypuff gets back at the audience (it draws on their faces)",
+   "pass": 1
+  },
+  {
+   "id": "27bfecba-2109-4f27-996b-a594df5a7073",
+   "why": "dup_live",
+   "note": "The LIVE Jigglypuff question already states the sleep-song fact in its lead",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "e6a5ca13-95a2-411c-9cec-9ad4548571d3",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Team_Rocket",
+   "why": "Fakt (Team Rocket zvyčajne odletí) je správny a všeobecne známy. Zdroj je ale článok o možnom tragickom konci Team Rocket, takže je lepšie dať neutrálny zdroj."
+  },
+  {
+   "id": "e6a5ca13-95a2-411c-9cec-9ad4548571d3",
+   "field": "source_excerpt",
+   "new": "Most notably, they travel in a Meowth-shaped hot air balloon throughout the show",
+   "why": "Fakt (Team Rocket zvyčajne odletí) je správny a všeobecne známy. Zdroj je ale článok o možnom tragickom konci Team Rocket, takže je lepšie dať neutrálny zdroj."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "keep": [
+  "3a3aa1c6-e49a-4a83-b1d3-85e511cfd168",
+  "5f34623e-c831-41d5-8ce1-8dea9b75bac1",
+  "2d73a0bf-610a-407d-bfd0-d4b94b57c51c",
+  "2daef4f2-5327-4d82-86cf-b56af4a27227",
+  "ce682ca2-f966-4817-8c58-f1102925ed6a",
+  "c8426c48-d92c-4ff6-ae2e-ceb5663f0579",
+  "52ad7851-4ace-49a1-826e-479a07eb2406",
+  "12884da8-e5b5-4754-b806-9946258c39ca",
+  "97cba147-8915-4b7b-8aec-aabaa8837897",
+  "9d3a9f99-9f15-4dd4-85e5-02abd218df84"
+ ],
+ "drop": [
+  {
+   "id": "a98c98d0-c95e-4f4d-9e26-6010347ed353",
+   "why": "dup_set",
+   "note": "Same fact as 3a3aa1c6, which is better worded (\"забирає з льоду\" sounds odd)",
+   "pass": 1
+  },
+  {
+   "id": "869aaa91-1fc0-4d43-b13f-1a07a038e376",
+   "why": "dup_live",
+   "note": "LIVE already has Baiul's 1994 Olympic gold in figure skating",
+   "pass": 1
+  },
+  {
+   "id": "98c6cdef-e9d6-4111-8df8-dd18eed7d997",
+   "why": "dup_set",
+   "note": "Same fact (penalty loop for a miss) as 97cba147; LIVE also already mentions the penalty loop",
+   "pass": 1
+  },
+  {
+   "id": "c001965d-73e9-43f5-b6c6-67cf2696d453",
+   "why": "dup_live",
+   "note": "LIVE has the true/false question on why curlers sweep",
+   "pass": 1
+  },
+  {
+   "id": "d05d2fab-9ea0-470f-a874-cf380aa4fb86",
+   "why": "dup_live",
+   "note": "LIVE has the V-style ski jumping question",
+   "pass": 1
+  },
+  {
+   "id": "c278b400-c88b-4112-b576-60f295b6752f",
+   "why": "dup_live",
+   "note": "Almost word for word the same as the LIVE V-letter question",
+   "pass": 1
+  },
+  {
+   "id": "769d0c45-2ba1-4595-b456-ace101e94d6d",
+   "why": "dup_live",
+   "note": "LIVE has \"the gold medal is mostly silver\"",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

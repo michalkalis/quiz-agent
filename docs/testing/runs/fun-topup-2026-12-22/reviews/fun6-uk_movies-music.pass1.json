@@ -1,0 +1,56 @@
+{
+ "drop": [
+  {
+   "id": "f97e7db3-a47f-4a4d-a589-d639ea367a12",
+   "why": "spoiler",
+   "note": "Explanation gives away that Vader is Luke's father"
+  },
+  {
+   "id": "4629a465-24f8-42ba-9e91-a9786ed488ce",
+   "why": "dup_set",
+   "note": "Same WALL-E cockroach fact as c05e5e2e, which is the better version"
+  },
+  {
+   "id": "7f3fabfb-65c4-43c6-9404-c3b8b053a2ac",
+   "why": "violence",
+   "note": "The answer is 'hired killers', and the explanation reveals a plot turn"
+  },
+  {
+   "id": "81733a64-967d-4d7a-b7ed-e24ff79363f2",
+   "why": "tone",
+   "note": "Built on the 1961 Soviet film made by a Russian studio (Gorky Film Studio). For uk, no Russian subjects"
+  },
+  {
+   "id": "214f1282-dd95-4e89-9ddb-6c8eb16712a9",
+   "why": "spoiler",
+   "note": "The wedding dress in the third nut gives away the ending; the answer 'clothes' is also vague"
+  }
+ ],
+ "keep": [
+  "0d369765-3b21-4c96-8965-3665699322d9",
+  "1781f552-9a62-49ae-9ea6-7f93ba40dff1",
+  "95f3d76a-fb37-4716-9a64-b17cc1f87268",
+  "c67fed22-8a35-4c8a-9251-3774a6d6389d",
+  "38618ac8-63e8-43b6-993d-77f90056b984",
+  "34f54bfe-830c-4772-a60b-f3495dfadd90",
+  "c05e5e2e-f9f0-4629-a9d9-1a62089a41f7",
+  "29321074-3b46-4543-88a5-736ef5859721",
+  "1cb1e338-60fe-4525-a147-68e427d674dc",
+  "304f10d7-64a8-47f8-aa26-17277743dd1c",
+  "9145d380-19db-4881-a4a2-4edb7d5447b5",
+  "d9df64c7-dc86-4bba-9423-b3aa95c29ad3",
+  "eb507ce0-5a82-47e7-b725-3e430c9b7b2c",
+  "f439dfe1-a566-449b-821d-e7937fd8296a",
+  "bd4b7e97-0d73-440b-9104-45c37ea581f9",
+  "bff47cfb-178a-4ece-b609-b21aabfd7948",
+  "d6b1117a-7df4-47c2-896e-840a8a78418d",
+  "1aa8926f-804b-49a1-baec-312bcf31912d",
+  "b946f8f4-4ad7-4618-909a-026933756180",
+  "abe8b342-9458-4586-82d0-4be27fa8fc59",
+  "90f957e7-a7a9-4467-b298-14ec633a3bde",
+  "972cadeb-9fa1-493a-a1d7-ecefbcd329d8",
+  "d65e0345-278a-4764-a322-4b845080e8bc",
+  "b8fbc385-e5c6-46d8-8ff8-17eba1a1261c",
+  "2a82708b-dd8c-49d4-86e1-fe5564a10468"
+ ]
+}

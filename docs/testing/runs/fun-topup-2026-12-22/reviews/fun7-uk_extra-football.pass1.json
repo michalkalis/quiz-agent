@@ -1,0 +1,67 @@
+{
+ "drop": [
+  {
+   "id": "7955705e-ca2b-4c34-9a50-6f49c5bfd14a",
+   "why": "dup_live",
+   "note": "LIVE already has the vuvuzela question for the 2010 World Cup in South Africa"
+  },
+  {
+   "id": "bfba8cda-7815-4ebc-958f-6b5bbf809825",
+   "why": "dup_live",
+   "note": "LIVE: Shevchenko's two headers against Sweden at Euro 2012"
+  },
+  {
+   "id": "567a396e-d1a2-461c-9984-7f040758b841",
+   "why": "dup_live",
+   "note": "LIVE: the traffic light gave the idea for the cards"
+  },
+  {
+   "id": "fd2e7eb4-5d68-4117-84e9-befdee5e8a0c",
+   "why": "dup_live",
+   "note": "LIVE: Beckham married a member of the Spice Girls"
+  },
+  {
+   "id": "1096ce1c-0d55-4751-93cd-82e7930bddd0",
+   "why": "dup_live",
+   "note": "LIVE: Shevchenko's headers against Sweden"
+  },
+  {
+   "id": "e4061f18-80b8-49fb-bd5d-f9429cb17e7b",
+   "why": "dup_live",
+   "note": "LIVE: vuvuzelas"
+  },
+  {
+   "id": "80c4381d-6d8f-4294-aabd-7e16d7ce20d2",
+   "why": "dup_set",
+   "note": "Same fact as 9af58229; the open-answer version is better"
+  },
+  {
+   "id": "3e996b07-9780-4e68-9a0b-b0ea15a8abed",
+   "why": "dup_live",
+   "note": "LIVE: Zidane's headbutt on Materazzi in the 2006 final"
+  },
+  {
+   "id": "89540eeb-a741-43c4-a478-851c0cbd3e2b",
+   "why": "dup_live",
+   "note": "LIVE: Shevchenko's decisive penalty in the 2003 final"
+  },
+  {
+   "id": "dd0cdfb6-56e4-4a9a-b1b7-1b41248ba0fd",
+   "why": "dup_live",
+   "note": "LIVE: Messi's contract on a napkin"
+  }
+ ],
+ "keep": [
+  "c4e00353-f629-4d1e-b3a0-438c9fff8beb",
+  "2022b998-cc75-4e70-b06d-7de9497259b3",
+  "b5f9ca26-966b-4a0b-921a-cf98de6ea580",
+  "f735e094-0cc3-417a-8413-0bcd9fecc31c",
+  "a8769e50-e0f2-485b-84a1-688e3d589c88",
+  "5e024f87-9f36-491f-8bc2-845629afd624",
+  "bcbaee4a-8da7-4633-859b-9e91656fe609",
+  "be689f61-bff0-49cb-b41b-226e9761c10d",
+  "a05fada5-fa23-4196-81b0-db129b02a099",
+  "6b589b8f-5354-4d7a-977d-d31035301b86",
+  "9af58229-df99-44f5-9286-0fce9a7af561"
+ ]
+}

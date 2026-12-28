@@ -1,0 +1,41 @@
+{
+ "keep": [
+  "913a2c95-4458-465d-a511-3669af39c1fe",
+  "12a5f6c9-cf23-4823-bb55-bdfa6ab81a68",
+  "6c0b6499-1992-407c-be55-d47972b50208",
+  "9930ab9b-a8c1-4501-88d1-d6da1edf6982",
+  "05b3de93-5853-454c-9fdf-3e49659e5651",
+  "3c36ce9f-51bc-4793-88fd-5ac6e36320e5",
+  "214de8e2-c754-4b9d-aee7-4d857e64b58d",
+  "2fc37056-db56-4320-8b31-277d738fef56",
+  "e7f1278a-0b13-4f34-ad1a-dccb5f08ecfa",
+  "8aca0799-243e-49f8-830d-12608122ac0f"
+ ],
+ "drop": [
+  {
+   "id": "316b8f7b-07c6-4a8a-b608-c877116db29d",
+   "why": "dup_live",
+   "note": "Live already has Pikachu's 'chu' = mouse squeak; same answer and fact",
+   "pass": 1
+  },
+  {
+   "id": "e8843f64-b80e-4a9f-845c-a22c4ef2ec9c",
+   "why": "violence",
+   "note": "Answer is death",
+   "pass": 1
+  },
+  {
+   "id": "61389438-edb2-423f-82ee-ab28ed7edf7b",
+   "why": "dup_live",
+   "note": "Live has Jigglypuff drawing on sleepers' faces; also overlaps 05b3de93",
+   "pass": 1
+  },
+  {
+   "id": "67bb2608-0ffa-4cc5-b187-70a14965d662",
+   "why": "dup_live",
+   "note": "Live: Psyduck's constant headache",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

@@ -1,0 +1,80 @@
+{
+ "keep": [
+  "d2f3e353-7589-4486-8608-19d8c233ac6c",
+  "b36b3fca-d550-4722-8f8b-4f42158f55d9",
+  "04bebc79-2d87-40f7-ae48-c89376fcc70f",
+  "4a77ce68-65a8-4aaf-949d-a5fdc747ae53",
+  "1e2ac6a5-82c4-424b-a56e-d0f173728aa9",
+  "d31fc39a-fa23-40e5-a3a0-fc9dd55e967f",
+  "59fdc8f8-1457-465b-bf86-c4e186aeb41e",
+  "4fd47ea7-1550-4bc2-8ddb-a82a462255d9",
+  "d2f1609a-7115-4514-a529-a57cf487a4ab",
+  "7567704c-8079-457d-8064-485b85ab6d0e",
+  "22c4636d-54cc-4c8e-8509-e059b565d5d5",
+  "2d91351c-8417-44e2-817b-f15fa4af5188",
+  "64ecd20e-7b54-44d9-a8ae-0d5eb369bae0",
+  "201af74a-ef08-4fbc-bb12-fbef60fdaf80",
+  "e3b9b95a-b46f-40f4-be5d-12cba814e697",
+  "536b5e31-d595-409d-af95-3639f92abfcd",
+  "ae37211c-06c6-4986-8f7c-360155dbe557",
+  "96a15b1f-f13d-4e39-a819-0e1105832b1f"
+ ],
+ "drop": [
+  {
+   "id": "aaa7330f-8e4c-4f82-9bd8-cab74be297cd",
+   "why": "dup_set",
+   "note": "same Coca-Cola/water press-conference fact as 64ecd20e; question gives away Coca-Cola",
+   "pass": 1
+  },
+  {
+   "id": "f3c78ba2-e4b1-4e1a-9392-1ba29b9303da",
+   "why": "dup_set",
+   "note": "same answer Iceland as 2d91351c and each explanation repeats the other's fact; keep the clap row",
+   "pass": 1
+  },
+  {
+   "id": "e5b38e85-4ef5-48e5-9cf8-8a7f3a3f40b3",
+   "why": "dup_live",
+   "note": "identical question live (Že čaká dieťa)",
+   "pass": 1
+  },
+  {
+   "id": "da65e390-8231-4233-9c81-a2c4675509d1",
+   "why": "dup_set",
+   "note": "same shirt removal yellow card fact as 4a77ce68",
+   "pass": 1
+  },
+  {
+   "id": "b1ce9ca6-13e5-4fc8-9b10-26ba97b1ed41",
+   "why": "dup_live",
+   "note": "Madeira airport named after Ronaldo already live",
+   "pass": 1
+  },
+  {
+   "id": "c37eb872-9650-47f4-8758-e790bf964fca",
+   "why": "dup_set",
+   "note": "same Hamšík mohawk fact as 4fd47ea7",
+   "pass": 1
+  },
+  {
+   "id": "6bd23bf9-73e1-4315-bd36-e282f5a2598b",
+   "why": "dup_live",
+   "note": "Messi napkin contract already live",
+   "pass": 1
+  },
+  {
+   "id": "06df4b55-2ee7-4425-84c7-092e5e3ee5d5",
+   "why": "dup_set",
+   "note": "overlaps 96a15b1f (Juventus, Stará dáma); keep the more surprising Latin meaning row",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "4a77ce68-65a8-4aaf-949d-a5fdc747ae53",
+   "field": "explanation",
+   "new": "Vyzlečenie dresu pri oslave gólu sa podľa pravidiel IFAB trestá žltou kartou.",
+   "why": "The IFAB Laws say removing the shirt in a celebration is a yellow card. The claim that it applies even when the goal is disallowed isn't supported by the source, so it is removed."
+  }
+ ]
+}

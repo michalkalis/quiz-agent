@@ -1,0 +1,85 @@
+{
+ "keep": [
+  "faf61008-c617-4be7-b713-8c5b694c94d2",
+  "feba564d-320e-48a2-949a-cbd383de7cd0",
+  "7e7f687a-90d1-42a4-90c3-cc54c15a6dff",
+  "054df73a-d958-493b-bd93-2fa9f650767a",
+  "31bd711b-533a-48ca-bdda-23f756a41e93",
+  "54340df3-4051-4efe-9c48-0fcec0797976",
+  "12e85a33-433f-4db0-ae3c-8714e8805220",
+  "df245311-cb9e-465e-a79e-d14dfa89dab0",
+  "2d6db3c1-f430-4b8d-9583-a1e5a44cb7ee",
+  "02df29fe-f8db-4a04-b493-e0fee2a6818a",
+  "d1f40199-7b33-4b22-aec0-46d75a7257a8",
+  "35b81d00-faff-47a4-a23d-b5e611c30c12"
+ ],
+ "drop": [
+  {
+   "id": "bd363389-bab1-48b9-bdd6-c200c5dbcca3",
+   "why": "dup_live",
+   "note": "LIVE already has the NHL playoff beard (the shave rule)",
+   "pass": 1
+  },
+  {
+   "id": "f9f131ed-fa10-44bf-b460-421a95a8762f",
+   "why": "dup_set",
+   "note": "Same fact as d1f40199. Kept the one with her current name; 'v barvách trikolory' is also doubtful",
+   "pass": 1
+  },
+  {
+   "id": "12483238-6081-4ce0-bf14-fce4fd7c9b10",
+   "why": "dup_live",
+   "note": "LIVE: 'kolečko navíc za špatnou mušku' = biatlon",
+   "pass": 1
+  },
+  {
+   "id": "dfe3f76b-c1da-4d8d-bfd7-92302e97c6c4",
+   "why": "not_voice",
+   "note": "Skeleton also has a push start before jumping on, so there is more than one defensible answer",
+   "pass": 1
+  },
+  {
+   "id": "97469a96-af52-4c6f-9c41-5d288e74fbb3",
+   "why": "dup_live",
+   "note": "LIVE: Ledecká won the super-G on Shiffrin's borrowed skis",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "faf61008-c617-4be7-b713-8c5b694c94d2",
+   "field": "correct_answer",
+   "new": "Klobouky",
+   "why": "Tradice je házet klobouky (hat trick); vysvětlení říká klobouk, ale odpověď je čepice. Sjednotit na klobouky, čepice přijmout jako alternativu."
+  },
+  {
+   "id": "faf61008-c617-4be7-b713-8c5b694c94d2",
+   "field": "alternative_answers",
+   "new": [
+    "Čepice",
+    "Klobouk",
+    "Čepici"
+   ],
+   "why": "Tradice je házet klobouky (hat trick); vysvětlení říká klobouk, ale odpověď je čepice. Sjednotit na klobouky, čepice přijmout jako alternativu."
+  },
+  {
+   "id": "faf61008-c617-4be7-b713-8c5b694c94d2",
+   "field": "possible_answers",
+   "new": {
+    "a": "Šály",
+    "b": "Plyšáky",
+    "c": "Klobouky",
+    "d": "Rukavice"
+   },
+   "why": "Tradice je házet klobouky (hat trick); vysvětlení říká klobouk, ale odpověď je čepice. Sjednotit na klobouky, čepice přijmout jako alternativu."
+  },
+  {
+   "id": "02df29fe-f8db-4a04-b493-e0fee2a6818a",
+   "field": "alternative_answers",
+   "new": [
+    "Curlingu"
+   ],
+   "why": "Fakt platí (Chess on Ice), ale alternativa „Kerlink“ je chybná."
+  }
+ ]
+}

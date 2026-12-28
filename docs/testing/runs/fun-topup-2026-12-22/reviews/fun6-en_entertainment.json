@@ -1,0 +1,43 @@
+{
+ "keep": [
+  "f0f084f0-420b-4f2b-8cc6-e8d7bf63c752",
+  "aeb0659b-5139-47cc-a817-36e4b1569bca",
+  "4f26a859-c851-463e-aeac-f035fc1202fd",
+  "01b0208c-dd14-4171-a034-3d78bc5c72e0",
+  "7dbdd08b-21b8-4286-bec4-d2fcad4ee980",
+  "b24e9d1c-fdf3-4cc2-8b6c-0152a3e0cbf4",
+  "25a646d3-e60a-476c-93c1-037522d17b12",
+  "9f57418a-bdd2-45d0-8692-cf435ed9f81b",
+  "0fd44015-d665-4b44-8b19-6fb3bbe0da5b",
+  "cea1d781-62fb-4922-bc50-0b0048c79cea",
+  "966d1833-4ba4-427e-9ce0-2562067b1a04",
+  "cac53186-697b-483b-bc66-45c053f0cbdb",
+  "acc06f48-cf37-4a4e-a185-5093ff0331a6",
+  "103a13bf-7209-4bac-9b1c-eda4443adefc",
+  "88a78b75-6e80-4a19-9db8-2b74f180d30b",
+  "ea8e9cec-baac-43bb-a335-c2c389a6b29c",
+  "683f3713-3dea-4db4-b5cf-70576c9fb737",
+  "c055dd8b-1dff-4797-a415-ccea4ccb44b9"
+ ],
+ "drop": [],
+ "fix": [
+  {
+   "id": "25a646d3-e60a-476c-93c1-037522d17b12",
+   "field": "explanation",
+   "new": "Sims in the original game needed the pool ladder to get in and out of the water. Without one, they could not leave the pool.",
+   "why": "The ladder fact is supported, but the source does not support the drowning claim in the explanation, so I removed it."
+  },
+  {
+   "id": "ea8e9cec-baac-43bb-a335-c2c389a6b29c",
+   "field": "source_url",
+   "new": "https://www.mashed.com/1495956/paul-hollywood-handshakes-explained/",
+   "why": "The Hollywood handshake is well documented (many outlets), but the source_url is a 2026 news article about a specific season's elimination, which is a poor and potentially spoilery source for an evergreen fact. Swap to a general page."
+  },
+  {
+   "id": "ea8e9cec-baac-43bb-a335-c2c389a6b29c",
+   "field": "source_excerpt",
+   "new": "Paul Hollywood's handshake is the Great British Bake Off's highest praise for a baker's work.",
+   "why": "The Hollywood handshake is well documented (many outlets), but the source_url is a 2026 news article about a specific season's elimination, which is a poor and potentially spoilery source for an evergreen fact. Swap to a general page."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "keep": [
+  "e5b0a00e-f770-4a61-89d2-2da14f530594",
+  "4b7442a7-8d8c-442d-b062-5cc227c389eb",
+  "f57df857-e3ca-43b6-96e5-86034244cc54",
+  "19b3236e-2a6a-4b50-8710-e9ad8e002a1a",
+  "3a9417b8-8a0a-4925-b897-e28fed84f008",
+  "d52c26b6-ef78-4c33-8b65-34030891e4ee",
+  "6b1166e9-fdde-476b-94f8-422438ff2526",
+  "d8334433-1669-48d0-9537-b724a42f38e6",
+  "01c3b879-6049-4184-9cae-ed5b102ea763",
+  "98405420-b523-49dd-b0f6-69dbad70c91d",
+  "9479de55-7f52-4086-b422-24bacba086f5",
+  "bb7d3a34-c395-4ce4-8b5e-270579ac9b15",
+  "494bafbc-0c4f-4c7c-a0b3-b91ab8fcfaaa",
+  "052041e5-4714-4b56-969e-c83db7e9a61e",
+  "528be549-71d1-4fef-90dc-76111d317c5f"
+ ],
+ "drop": [
+  {
+   "id": "cef70f2f-23a4-4fa0-baa9-bc46abbb4e76",
+   "why": "dup_live",
+   "note": "LIVE already asks why embalmers kept the heart and threw out the brain",
+   "pass": 1
+  },
+  {
+   "id": "63d3647a-8dcb-4396-bbeb-ca8aba96575f",
+   "why": "verify_drop",
+   "note": "cs Wikipedia Samoobsluha does not say customers had to take a basket to be let in under socialism. The cited sk page is generic. The premise is unsupported.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "d8334433-1669-48d0-9537-b724a42f38e6",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Ancient_Olympic_Games",
+   "why": "The fact is right: the stadion sprint was the only event at the first 13 Games. The cited Penn page is a listing page that does not support it, so the source is replaced with English Wikipedia, which does."
+  },
+  {
+   "id": "d8334433-1669-48d0-9537-b724a42f38e6",
+   "field": "source_excerpt",
+   "new": "The only event recorded at the first thirteen games was the stade, a straight-line sprint of just over 192 metres",
+   "why": "The fact is right: the stadion sprint was the only event at the first 13 Games. The cited Penn page is a listing page that does not support it, so the source is replaced with English Wikipedia, which does."
+  }
+ ]
+}

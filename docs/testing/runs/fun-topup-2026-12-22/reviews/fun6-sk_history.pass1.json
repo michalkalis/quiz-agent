@@ -1,0 +1,90 @@
+{
+ "drop": [
+  {
+   "id": "7c69fa74-7a58-4229-af45-40bcd73550d7",
+   "why": "dup_live",
+   "note": "LIVE question already states the brain was pulled out through the nose"
+  },
+  {
+   "id": "bf10c4d1-4faa-4e77-a6a0-cf5e0e6d8954",
+   "why": "dup_set",
+   "note": "same fact as 6c36be84, and this row has no source"
+  },
+  {
+   "id": "11278af9-61d0-4fd0-84c4-e5cbefa6e48e",
+   "why": "off_category",
+   "note": "pop music question, not history"
+  },
+  {
+   "id": "b95de185-5807-4569-9e70-3e0584d18308",
+   "why": "spoiler",
+   "note": "explanation gives away the empress's disguise as a page in the film"
+  },
+  {
+   "id": "c9203059-6c78-4908-8c30-ac786165226b",
+   "why": "dup_live",
+   "note": "LIVE already has Svätopluk's rods"
+  },
+  {
+   "id": "c4abe821-1183-409d-a563-28d36a444b34",
+   "why": "tone",
+   "note": "cliché everyone knows, and literature rather than history"
+  },
+  {
+   "id": "3537c9e7-49c8-41e1-90b1-a7e8491b8a3d",
+   "why": "dup_set",
+   "note": "same answer Česko as dbae4293; keeping the sugar cube"
+  },
+  {
+   "id": "e1738449-59fa-4c47-84f9-1993ef7cf98f",
+   "why": "dup_set",
+   "note": "same answer (urine) as 97430eda"
+  }
+ ],
+ "keep": [
+  "56d1a754-d831-4aa7-81bd-521dcfae4191",
+  "2897524c-f202-4bff-8589-e2cb3eda4930",
+  "dbae4293-0818-4fde-8244-1a7a4f52fb80",
+  "27b8bf0d-010b-4c7e-8856-3786fe9ed215",
+  "7d88c144-2b2d-44fc-9b48-27fbf630ddb9",
+  "a597d81e-0076-448a-bda6-fceb57553c4a",
+  "2318647e-9cff-4b0b-a53c-c3cf1521b84f",
+  "8afd53e3-090b-4799-b1dd-0394fee0f7bb",
+  "ad91ce17-03f5-4f0f-a91c-f92b1c1ac5a0",
+  "834ed016-f950-41e9-b5aa-9d23388d2d14",
+  "31788f49-3dfa-4407-b124-05eeba0a516e",
+  "ff501013-e471-40ae-9c10-e6c4706c1b9a",
+  "6e6e41f0-4549-4593-8465-4e89fccbcd77",
+  "3bf12223-e967-49fc-9390-c10649cbcb44",
+  "c0650c5b-68d9-4a0b-8739-54543630cbd1",
+  "32301ea6-49ce-4197-b9f8-af779834f7ab",
+  "2fd900d2-1428-42d5-b447-e1610adf40e9",
+  "9422e7a0-4c18-4fac-96af-ed9cf8d7af07",
+  "d293e762-d85c-4461-a17c-fe705b677082",
+  "4e909986-553f-40cb-94f2-80ec942e842c",
+  "84ba4241-a7cb-470c-bcc2-c6bfe75cf35e",
+  "a918ddc4-f73f-4214-b3db-b946203a418d",
+  "9c358543-5106-47b9-bd1f-26e9205859ed",
+  "6df5d776-9c38-4a18-9214-c85ad9ecdb9f",
+  "0fe905f1-af5d-4f81-8da3-a0e054d755d3",
+  "e08b0c36-c467-4434-9eac-0d68cf0ce873",
+  "0a608c8f-d017-4cb5-82f9-3c0b279ae237",
+  "97ca3f42-54e3-4f6b-9bcc-c45e8d0d44a8",
+  "418f508c-a894-417b-809f-6d6991f981a0",
+  "8d70ee62-fba7-4e13-9dab-57c2afd562b7",
+  "97430eda-01d0-48a5-bb26-b4fcdc856fd4",
+  "dce447a0-ced5-4770-8ced-b8221e4a4614",
+  "ea8114fb-cc8b-4bfe-8686-9e97b3aba950",
+  "a4f1719c-c390-4684-bfc4-4c946f2cb58e",
+  "e78e60e5-ca4c-411c-8121-ba17c5d50433",
+  "64eb6294-ab45-4d0c-8ccb-8fa650eaf4b7",
+  "75d30607-4756-4693-880e-6bd5f4a73749",
+  "5256a750-2938-49a4-8785-0b41808531ac",
+  "6c36be84-b8c2-4d53-8cbd-c2f5912fd8fe",
+  "fae605db-899a-4e9d-a7d4-b05a1a2bacd4",
+  "60738e27-ff32-43d0-b263-17cac6aa26ef",
+  "04360630-b1a8-4f4d-9eb8-a9dec1f0a6de",
+  "00e8a982-4c0c-4dce-aad1-46c99edb1d83",
+  "e93f0780-3393-4e2a-bcdb-73fb8e84588e"
+ ]
+}

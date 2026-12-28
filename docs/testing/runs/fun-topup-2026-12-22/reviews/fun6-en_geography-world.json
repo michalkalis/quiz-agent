@@ -1,0 +1,56 @@
+{
+ "keep": [
+  "2421eb4f-9a93-419b-9527-239546afe4c9",
+  "e2befcfd-4b8c-4a29-9d61-ca775a1b90ab",
+  "c136efd2-8393-4211-b280-a8f7c2f86f37",
+  "e06f106f-be45-49c6-ace0-14f766e03a01",
+  "d72ff0bd-8911-4e4e-a3f2-403c7228c525",
+  "0f72cdd9-b9f8-404c-9f1b-139e94eff367",
+  "0a632e94-a42e-442f-bc32-6e39113a0c33",
+  "657ecbf1-6227-4658-a62e-256c13c3c332",
+  "11af209b-a7cf-4db1-965d-f1f37933d1f0",
+  "bf97fb22-6853-4f68-b9c6-b8bdb93b514d",
+  "a4de7aee-4cc1-48e6-b464-d84633520f8c",
+  "b108921c-4bc4-41d3-8004-b19187a39fe6",
+  "271dd4e0-211f-4b9f-af3e-d71f7cc54951",
+  "e99a8786-6f30-4b44-94b2-0345343df510",
+  "e42d27a9-ddf4-457d-8455-6d704220b33e",
+  "f7ba6a71-7849-4697-95f9-2e3b7472eeab",
+  "721ab783-3dd1-47cb-b7ce-7fef46cdd5d7",
+  "e132fe67-65c9-40e5-a9b1-d9a4642955c4",
+  "6c61a8c6-5c1c-4b56-8c06-bc904055c34f",
+  "72efc243-2ca7-4a60-af9a-af6faccd36bc",
+  "87f4e4fa-e10e-43a9-a52c-0443790c4600",
+  "da7b08b0-2d38-4f77-8307-d28b961dbd86",
+  "e1ab09f0-6f01-4460-b0b8-38cbba74bd8f",
+  "1f70f7ff-7499-4e14-b643-e6e1d01bb5db",
+  "c4ba62d2-5d3b-4b23-b53f-400621384f0b"
+ ],
+ "drop": [
+  {
+   "id": "51ec427b-4ca5-493e-a7d0-91842d84997a",
+   "why": "dup_live",
+   "note": "LIVE already asks about the unicorn as Scotland's national animal",
+   "pass": 1
+  },
+  {
+   "id": "ee68e8fd-4f93-4e90-99c0-7154938d5be6",
+   "why": "dup_live",
+   "note": "LIVE: 'Which capital city has another country completely inside it? Rome' is the same fact",
+   "pass": 1
+  },
+  {
+   "id": "32530f9d-1ede-416b-8822-77cbae1d4dc5",
+   "why": "may_change",
+   "note": "'still unfinished 140 years later' will stop being true as building nears completion (main tower finished in 2026)",
+   "pass": 1
+  },
+  {
+   "id": "31c84797-06ff-4ae7-ae2b-1f2294365f7d",
+   "why": "dup_live",
+   "note": "LIVE already has the Paris padlock bridge whose locks were too heavy",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

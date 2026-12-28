@@ -1,0 +1,40 @@
+{
+ "drop": [
+  {
+   "id": "d447dbf9-5ee7-4b7f-a252-56787a7ecbc2",
+   "why": "dup_set",
+   "note": "same fact as 22895052: brain removed through the nose"
+  },
+  {
+   "id": "a0b7e78a-b9a6-4ad4-bffd-778202a41b8a",
+   "why": "tone",
+   "note": "cliche everyone knows; literary rather than knights history"
+  }
+ ],
+ "keep": [
+  "4d75579b-9d2b-451e-a33f-b6cb1b3e8d1c",
+  "5b6135b2-0582-4338-9a44-d62bac572cd7",
+  "787e4ee0-2a9f-4c15-af27-0804b2a3d993",
+  "c470e247-9ad3-45e1-aa28-f8b0bcc5069a",
+  "fdd90ac0-299b-4ae2-8ff9-5380dbf21984",
+  "f2e46841-27e1-4177-8de9-503b6fcacf45",
+  "56e324f8-1c45-4134-af25-11edd8bec5bd",
+  "674f95b1-52b4-4f6f-967d-d3969aaecbe0",
+  "a453b633-9ce2-4bb9-b5ec-c6881e783e1d",
+  "1d783a07-ef00-4b04-9f87-59513cfb6955",
+  "78f288b0-4f73-4e49-b374-e1e624dd725c",
+  "412a892e-de4d-4775-9763-071ff2093659",
+  "935e0f27-043d-45d5-b581-42a18a5d10aa",
+  "c4c94528-cb15-4895-b1cb-3507e9f3220d",
+  "ca7648bd-2522-4065-b3d6-5618813e4ab4",
+  "398f59cb-64d1-4c09-9473-51aeab2c0dec",
+  "917f9d13-5b0b-4cb3-ae65-5f909b054293",
+  "19eec207-e8fe-4af9-b4ca-2ed922513872",
+  "4ec5c89c-bd4f-4f5a-8d41-ec3a4d351f79",
+  "e232acd7-5528-4de1-ad2b-9e238bfcca26",
+  "6232fb7f-1c06-481b-a98f-a0040c3cf163",
+  "cf18fab3-c150-4abd-9afe-95c0c7b5f896",
+  "22895052-8255-44cf-9215-2bfd7b7b1926",
+  "82403ff4-06ad-4326-bef4-2cfbc9756560"
+ ]
+}

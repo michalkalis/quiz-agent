@@ -1,0 +1,415 @@
+{
+ "week": "2026-W53-sounds",
+ "monday": "2026-12-28",
+ "created": "2026-12-28T18:12:52.408Z",
+ "posts": [
+  {
+   "key": "12-31-ig_en",
+   "account": "ig_en",
+   "day": "Thu",
+   "format": "sound",
+   "language": "en",
+   "size": 1,
+   "date": "2026-12-31",
+   "files": [
+    "sound-tower-en.mp4",
+    "sound-tower-en.jpg"
+   ],
+   "caption": "The tower first strikes four quarters on a high bell, then the full hours on a low bell. What time is it?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts",
+   "youtube": {
+    "title": "The tower first strikes four quarters on a high bell, then the full hours on a low bell. What…",
+    "description": "The tower first strikes four quarters on a high bell, then the full hours on a low bell. What time is it?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "80544027-f2dc-5c11-909e-e5bcac75720b",
+     "category": "general",
+     "question": "The tower first strikes four quarters on a high bell, then the full hours on a low bell. What time is it?",
+     "answer": "Three o'clock",
+     "options": [],
+     "explanation": "Four high strokes mean a full hour, three low ones give its number. Anyone who counted them all got seven.",
+     "source_url": "https://de.wikipedia.org/wiki/Uhrschlag"
+    }
+   ],
+   "note": "zvuková otázka"
+  },
+  {
+   "key": "12-31-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Thu",
+   "format": "sound",
+   "language": "sk",
+   "size": 1,
+   "date": "2026-12-31",
+   "files": [
+    "sound-tower-sk.mp4",
+    "sound-tower-sk.jpg"
+   ],
+   "caption": "Veža najprv vysokým zvonom odbije štyri štvrťhodiny, potom nízkym zvonom celé hodiny. Koľko je hodín?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti",
+   "youtube": {
+    "title": "Veža najprv vysokým zvonom odbije štyri štvrťhodiny, potom nízkym zvonom celé hodiny. Koľko je…",
+    "description": "Veža najprv vysokým zvonom odbije štyri štvrťhodiny, potom nízkym zvonom celé hodiny. Koľko je hodín?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "80544027-f2dc-5c11-909e-e5bcac75720b",
+     "category": "general",
+     "question": "Veža najprv vysokým zvonom odbije štyri štvrťhodiny, potom nízkym zvonom celé hodiny. Koľko je hodín?",
+     "answer": "Tri",
+     "options": [],
+     "explanation": "Štyri vysoké údery znamenajú celú hodinu, tri nízke jej číslo. Kto rátal všetky, má sedem.",
+     "source_url": "https://de.wikipedia.org/wiki/Uhrschlag"
+    }
+   ],
+   "note": "zvuková otázka"
+  },
+  {
+   "key": "01-02-ig_en",
+   "account": "ig_en",
+   "day": "Sat",
+   "format": "sound",
+   "language": "en",
+   "size": 1,
+   "date": "2027-01-02",
+   "files": [
+    "sound-penguin-en.mp4",
+    "sound-penguin-en.jpg"
+   ],
+   "caption": "It sounds like a donkey, but it wears a tailcoat and swims very well. What is it?\n\nDid the sound give it away?\n\n#guessthesound #trivia #quiz #funfacts\n\nSound: L. Favaro et al., CC BY 4.0, edited\nhttps://commons.wikimedia.org/wiki/File:Vocal-individuality-cues-in-the-African-penguin-(Spheniscus-demersus)-a-source-filter-theory-srep17255-s2.oga\nhttps://creativecommons.org/licenses/by/4.0/",
+   "youtube": {
+    "title": "It sounds like a donkey, but it wears a tailcoat and swims very well. What is it?",
+    "description": "It sounds like a donkey, but it wears a tailcoat and swims very well. What is it?\n\nDid the sound give it away?\n\n#guessthesound #trivia #quiz #funfacts\n\nSound: L. Favaro et al., CC BY 4.0, edited\nhttps://commons.wikimedia.org/wiki/File:Vocal-individuality-cues-in-the-African-penguin-(Spheniscus-demersus)-a-source-filter-theory-srep17255-s2.oga\nhttps://creativecommons.org/licenses/by/4.0/"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "55daa3ed-45df-5e8a-affa-1eec5b28da3c",
+     "category": "general",
+     "question": "It sounds like a donkey, but it wears a tailcoat and swims very well. What is it?",
+     "answer": "Penguin",
+     "options": [],
+     "explanation": "African penguins bray so convincingly that they are also called jackass penguins.",
+     "source_url": "https://gizmodo.com/why-do-so-many-penguins-sound-just-like-donkeys-at-las-1732843829"
+    }
+   ],
+   "note": "zvuková otázka"
+  },
+  {
+   "key": "01-02-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Sat",
+   "format": "sound",
+   "language": "cs",
+   "size": 1,
+   "date": "2027-01-02",
+   "files": [
+    "sound-penguin-cs.mp4",
+    "sound-penguin-cs.jpg"
+   ],
+   "caption": "Hýká jako osel, ale nosí frak a výborně plave. Které zvíře to je?\n\nProzradil ti to zvuk?\n\n#uhodnizvuk #kvíz #kviz #zajímavosti\n\nZvuk: L. Favaro et al., CC BY 4.0, upraveno\nhttps://commons.wikimedia.org/wiki/File:Vocal-individuality-cues-in-the-African-penguin-(Spheniscus-demersus)-a-source-filter-theory-srep17255-s2.oga\nhttps://creativecommons.org/licenses/by/4.0/",
+   "youtube": {
+    "title": "Hýká jako osel, ale nosí frak a výborně plave. Které zvíře to je?",
+    "description": "Hýká jako osel, ale nosí frak a výborně plave. Které zvíře to je?\n\nProzradil ti to zvuk?\n\n#uhodnizvuk #kvíz #kviz #zajímavosti\n\nZvuk: L. Favaro et al., CC BY 4.0, upraveno\nhttps://commons.wikimedia.org/wiki/File:Vocal-individuality-cues-in-the-African-penguin-(Spheniscus-demersus)-a-source-filter-theory-srep17255-s2.oga\nhttps://creativecommons.org/licenses/by/4.0/"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "55daa3ed-45df-5e8a-affa-1eec5b28da3c",
+     "category": "general",
+     "question": "Hýká jako osel, ale nosí frak a výborně plave. Které zvíře to je?",
+     "answer": "Tučňák",
+     "options": [],
+     "explanation": "Tučňáci brýloví hýkají tak přesvědčivě, že se jim v angličtině říká také „jackass penguins“, tedy „oslí tučňáci“.",
+     "source_url": "https://gizmodo.com/why-do-so-many-penguins-sound-just-like-donkeys-at-las-1732843829"
+    }
+   ],
+   "note": "zvuková otázka"
+  },
+  {
+   "key": "01-04-ig_en",
+   "account": "ig_en",
+   "day": "Mon",
+   "format": "round",
+   "language": "en",
+   "size": 3,
+   "date": "2027-01-04",
+   "files": [
+    "sound-cheetah-nokia-hen-en.mp4",
+    "sound-cheetah-nokia-hen-en.jpg"
+   ],
+   "caption": "3 sounds. Can you get them all?\n\nHow many did you get right?\n\n#guessthesound #trivia #quiz #funfacts\n\nSound: D. Smirnova et al., CC BY 4.0, edited\nhttps://commons.wikimedia.org/wiki/File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga\nhttps://creativecommons.org/licenses/by/4.0/",
+   "youtube": {
+    "title": "3 sounds. Can you get them all?",
+    "description": "3 sounds. Can you get them all?\n\nHow many did you get right?\n\n#guessthesound #trivia #quiz #funfacts\n\nSound: D. Smirnova et al., CC BY 4.0, edited\nhttps://commons.wikimedia.org/wiki/File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga\nhttps://creativecommons.org/licenses/by/4.0/"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "3cd382ce-988e-5103-891c-10505bde02f6",
+     "category": "general",
+     "question": "This is how the fastest animal on land chirps. Which animal is it?",
+     "answer": "Cheetah",
+     "options": [],
+     "explanation": "A cheetah cannot roar like a lion. It chirps, meows and purrs. Mothers and cubs call each other by chirping.",
+     "source_url": "https://seaworld.org/animals/all-about/cheetah/communication/"
+    },
+    {
+     "id": "233cd421-d85d-5372-bcb6-c9ecbef662ec",
+     "category": "general",
+     "question": "Old Nokia phones beeped like this. In Morse code they were saying what had just arrived. What was it?",
+     "answer": "A text message (SMS)",
+     "options": [],
+     "explanation": "Three short, two long, three short: S, M, S.",
+     "source_url": "https://www.xatakamovil.com/movil-y-sociedad/tonos-moviles-nokia-escondian-mensajes-secretos-codigo-morse"
+    },
+    {
+     "id": "f50a4846-c075-5b34-af8c-a99e387ec7ea",
+     "category": "general",
+     "question": "This hen is telling the whole yard what she has just done. What was it?",
+     "answer": "She laid an egg",
+     "options": [],
+     "explanation": "Keepers call the loud cackling after laying the egg song.",
+     "source_url": "https://gaildamerow.com/what-is-a-hens-egg-song/"
+    }
+   ],
+   "note": "zvuková otázka"
+  },
+  {
+   "key": "01-04-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Mon",
+   "format": "round",
+   "language": "sk",
+   "size": 3,
+   "date": "2027-01-04",
+   "files": [
+    "sound-cheetah-nokia-hen-sk.mp4",
+    "sound-cheetah-nokia-hen-sk.jpg"
+   ],
+   "caption": "3 zvuky. Uhádneš všetky?\n\nKoľko máš správne?\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti\n\nZvuk: D. Smirnova et al., CC BY 4.0, upravené\nhttps://commons.wikimedia.org/wiki/File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga\nhttps://creativecommons.org/licenses/by/4.0/",
+   "youtube": {
+    "title": "3 zvuky. Uhádneš všetky?",
+    "description": "3 zvuky. Uhádneš všetky?\n\nKoľko máš správne?\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti\n\nZvuk: D. Smirnova et al., CC BY 4.0, upravené\nhttps://commons.wikimedia.org/wiki/File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga\nhttps://creativecommons.org/licenses/by/4.0/"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "3cd382ce-988e-5103-891c-10505bde02f6",
+     "category": "general",
+     "question": "Takto pípa najrýchlejšie zviera na súši. Ktoré to je?",
+     "answer": "Gepard",
+     "options": [],
+     "explanation": "Gepard nevie revať ako lev. Zato pípa, mňauká a pradie. Pípaním sa volajú najmä matky s mláďatami.",
+     "source_url": "https://seaworld.org/animals/all-about/cheetah/communication/"
+    },
+    {
+     "id": "233cd421-d85d-5372-bcb6-c9ecbef662ec",
+     "category": "general",
+     "question": "Takto pípali staré Nokie. V morzeovke tým hovorili, čo práve prišlo. Čo to bolo?",
+     "answer": "SMS",
+     "options": [],
+     "explanation": "Tri krátke, dva dlhé, tri krátke: S, M, S.",
+     "source_url": "https://www.xatakamovil.com/movil-y-sociedad/tonos-moviles-nokia-escondian-mensajes-secretos-codigo-morse"
+    },
+    {
+     "id": "f50a4846-c075-5b34-af8c-a99e387ec7ea",
+     "category": "general",
+     "question": "Táto sliepka práve oznamuje celému dvoru, čo sa jej podarilo. Čo to bolo?",
+     "answer": "Zniesla vajce",
+     "options": [],
+     "explanation": "Hlasnému kotkodákaniu po znesení vajca chovatelia hovoria vajíčková pieseň.",
+     "source_url": "https://gaildamerow.com/what-is-a-hens-egg-song/"
+    }
+   ],
+   "note": "zvuková otázka"
+  },
+  {
+   "key": "01-06-ig_en",
+   "account": "ig_en",
+   "day": "Wed",
+   "format": "sound",
+   "language": "en",
+   "size": 1,
+   "date": "2027-01-06",
+   "files": [
+    "sound-jaguar-en.mp4",
+    "sound-jaguar-en.jpg"
+   ],
+   "caption": "It sounds as if someone were sawing wood in a South American rainforest. It is a spotted big cat. Which one?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts\n\nSound: About Zoos, CC BY 4.0, edited\nhttps://commons.wikimedia.org/wiki/File:Jaguar_saw.flac\nhttps://creativecommons.org/licenses/by/4.0/",
+   "youtube": {
+    "title": "It sounds as if someone were sawing wood in a South American rainforest. It is a spotted big…",
+    "description": "It sounds as if someone were sawing wood in a South American rainforest. It is a spotted big cat. Which one?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts\n\nSound: About Zoos, CC BY 4.0, edited\nhttps://commons.wikimedia.org/wiki/File:Jaguar_saw.flac\nhttps://creativecommons.org/licenses/by/4.0/"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "16c92c80-df15-5072-a1c1-7be69a3e2538",
+     "category": "general",
+     "question": "It sounds as if someone were sawing wood in a South American rainforest. It is a spotted big cat. Which one?",
+     "answer": "Jaguar",
+     "options": [],
+     "explanation": "In English this call is really named the saw.",
+     "source_url": "https://www.wwf.org.uk/gowild/wild-vids/quick-clips/caught-camera-jaguar"
+    }
+   ],
+   "note": "zvuková otázka"
+  },
+  {
+   "key": "01-06-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Wed",
+   "format": "sound",
+   "language": "cs",
+   "size": 1,
+   "date": "2027-01-06",
+   "files": [
+    "sound-jaguar-cs.mp4",
+    "sound-jaguar-cs.jpg"
+   ],
+   "caption": "V jihoamerickém deštném pralese se ozývá zvuk, jako by někdo řezal dřevo. Vydává ho velká skvrnitá kočkovitá šelma. Která kočkovitá šelma to je?\n\nProzradil ti to zvuk?\n\nTrubbo, kvíz, který hraješ hlasem. Zdarma v App Store, odkaz v profilu.\n\n#uhodnizvuk #kvíz #kviz #zajímavosti\n\nZvuk: About Zoos, CC BY 4.0, upraveno\nhttps://commons.wikimedia.org/wiki/File:Jaguar_saw.flac\nhttps://creativecommons.org/licenses/by/4.0/",
+   "youtube": {
+    "title": "V jihoamerickém deštném pralese se ozývá zvuk, jako by někdo řezal dřevo. Vydává ho velká…",
+    "description": "V jihoamerickém deštném pralese se ozývá zvuk, jako by někdo řezal dřevo. Vydává ho velká skvrnitá kočkovitá šelma. Která kočkovitá šelma to je?\n\nProzradil ti to zvuk?\n\nTrubbo, kvíz, který hraješ hlasem. Zdarma v App Store, odkaz v profilu.\n\n#uhodnizvuk #kvíz #kviz #zajímavosti\n\nZvuk: About Zoos, CC BY 4.0, upraveno\nhttps://commons.wikimedia.org/wiki/File:Jaguar_saw.flac\nhttps://creativecommons.org/licenses/by/4.0/"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "16c92c80-df15-5072-a1c1-7be69a3e2538",
+     "category": "general",
+     "question": "V jihoamerickém deštném pralese se ozývá zvuk, jako by někdo řezal dřevo. Vydává ho velká skvrnitá kočkovitá šelma. Která kočkovitá šelma to je?",
+     "answer": "Jaguár",
+     "options": [],
+     "explanation": "V angličtině se tomuto volání opravdu říká „saw“, tedy pila.",
+     "source_url": "https://www.wwf.org.uk/gowild/wild-vids/quick-clips/caught-camera-jaguar"
+    }
+   ],
+   "note": "zvuková otázka"
+  },
+  {
+   "key": "01-08-ig_en",
+   "account": "ig_en",
+   "day": "Fri",
+   "format": "sound",
+   "language": "en",
+   "size": 1,
+   "date": "2027-01-08",
+   "files": [
+    "sound-train-en.mp4",
+    "sound-train-en.jpg"
+   ],
+   "caption": "You are standing by the tracks and the train blows the same horn all the time. Why did the tone drop halfway?\n\nDid the sound give it away?\n\n#guessthesound #trivia #quiz #funfacts",
+   "youtube": {
+    "title": "You are standing by the tracks and the train blows the same horn all the time. Why did the tone…",
+    "description": "You are standing by the tracks and the train blows the same horn all the time. Why did the tone drop halfway?\n\nDid the sound give it away?\n\n#guessthesound #trivia #quiz #funfacts"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "31e5d132-78a0-56f8-8f00-bfc343389b22",
+     "category": "general",
+     "question": "You are standing by the tracks and the train blows the same horn all the time. Why did the tone drop halfway?",
+     "answer": "The train passed you",
+     "options": [],
+     "explanation": "As it comes closer, the sound waves are squeezed and the tone is higher. Once it passes, the tone falls. This is the Doppler effect.",
+     "source_url": "https://www.theconversation.com/explainer-the-doppler-effect-7475"
+    }
+   ],
+   "note": "zvuková otázka"
+  },
+  {
+   "key": "01-08-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Fri",
+   "format": "sound",
+   "language": "sk",
+   "size": 1,
+   "date": "2027-01-08",
+   "files": [
+    "sound-train-sk.mp4",
+    "sound-train-sk.jpg"
+   ],
+   "caption": "Stojíš pri koľajach a vlak celý čas trúbi rovnako. Prečo tón v polovici klesol?\n\nPrezradil ti to zvuk?\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti",
+   "youtube": {
+    "title": "Stojíš pri koľajach a vlak celý čas trúbi rovnako. Prečo tón v polovici klesol?",
+    "description": "Stojíš pri koľajach a vlak celý čas trúbi rovnako. Prečo tón v polovici klesol?\n\nPrezradil ti to zvuk?\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "31e5d132-78a0-56f8-8f00-bfc343389b22",
+     "category": "general",
+     "question": "Stojíš pri koľajach a vlak celý čas trúbi rovnako. Prečo tón v polovici klesol?",
+     "answer": "Vlak prešiel okolo teba",
+     "options": [],
+     "explanation": "Keď sa vlak blíži, zvukové vlny sa stláčajú a tón je vyšší. Keď prejde, tón klesne. Volá sa to Dopplerov jav.",
+     "source_url": "https://www.theconversation.com/explainer-the-doppler-effect-7475"
+    }
+   ],
+   "note": "zvuková otázka"
+  },
+  {
+   "key": "01-10-ig_en",
+   "account": "ig_en",
+   "day": "Sun",
+   "format": "sound",
+   "language": "en",
+   "size": 1,
+   "date": "2027-01-10",
+   "files": [
+    "sound-cricket-en.mp4",
+    "sound-cricket-en.jpg"
+   ],
+   "caption": "If you count how fast a cricket chirps, you can estimate something you have a device for at home. What is it?\n\nDid the sound give it away?\n\n#guessthesound #trivia #quiz #funfacts",
+   "youtube": {
+    "title": "If you count how fast a cricket chirps, you can estimate something you have a device for at…",
+    "description": "If you count how fast a cricket chirps, you can estimate something you have a device for at home. What is it?\n\nDid the sound give it away?\n\n#guessthesound #trivia #quiz #funfacts"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "1612d3c3-5715-5eb7-b18c-766e78b64a84",
+     "category": "general",
+     "question": "If you count how fast a cricket chirps, you can estimate something you have a device for at home. What is it?",
+     "answer": "Temperature",
+     "options": [],
+     "explanation": "The warmer it is, the faster it chirps. Count the chirps in 8 seconds, add 5, and you get roughly degrees Celsius.",
+     "source_url": "https://en.wikipedia.org/wiki/Dolbear%27s_law"
+    }
+   ],
+   "note": "zvuková otázka"
+  },
+  {
+   "key": "01-10-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Sun",
+   "format": "sound",
+   "language": "cs",
+   "size": 1,
+   "date": "2027-01-10",
+   "files": [
+    "sound-cricket-cs.mp4",
+    "sound-cricket-cs.jpg"
+   ],
+   "caption": "Když spočítáte, jak rychle cvrček cvrká, můžete odhadnout něco, na co máte doma měřicí přístroj. Kterou veličinu tak odhadnete?\n\nProzradil ti to zvuk?\n\n#uhodnizvuk #kvíz #kviz #zajímavosti",
+   "youtube": {
+    "title": "Když spočítáte, jak rychle cvrček cvrká, můžete odhadnout něco, na co máte doma měřicí přístroj.…",
+    "description": "Když spočítáte, jak rychle cvrček cvrká, můžete odhadnout něco, na co máte doma měřicí přístroj. Kterou veličinu tak odhadnete?\n\nProzradil ti to zvuk?\n\n#uhodnizvuk #kvíz #kviz #zajímavosti"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "1612d3c3-5715-5eb7-b18c-766e78b64a84",
+     "category": "general",
+     "question": "Když spočítáte, jak rychle cvrček cvrká, můžete odhadnout něco, na co máte doma měřicí přístroj. Kterou veličinu tak odhadnete?",
+     "answer": "Teplota",
+     "options": [],
+     "explanation": "Čím je tepleji, tím rychleji cvrček cvrká. Spočítejte cvrknutí za 8 sekund, přičtěte 5 a dostanete přibližnou teplotu ve stupních Celsia.",
+     "source_url": "https://en.wikipedia.org/wiki/Dolbear%27s_law"
+    }
+   ],
+   "note": "zvuková otázka"
+  }
+ ]
+}

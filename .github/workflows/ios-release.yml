@@ -254,7 +254,7 @@ jobs:
           APP_STORE_VARIANT: ${{ inputs.store && 'YES' || 'NO' }}
         # environment input picks the lane: staging → beta (Hangs-Staging), production → release (Hangs-Prod).
         # caffeinate: our own Mac falls asleep under load; it ends with the build.
-        run: caffeinate -dimsu bundle exec fastlane ios ${{ inputs.environment == 'production' && 'release' || 'beta' }}
+        run: caffeinate -ims bundle exec fastlane ios ${{ inputs.environment == 'production' && 'release' || 'beta' }}
 
       - name: Upload build artifacts
         # Before the tag step, so a tagging problem cannot lose the dSYM.

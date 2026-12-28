@@ -24,7 +24,6 @@
 ## Čaká na teba
 
 - [ ] **Projekt „Trubbo“ a strážne pravidlá** (#266 — Práca cez Projects): založ cloudové prostredie a projekt podľa otvorenej stránky s postupom. V session s Claudom spusti `/auto-mode-setup`, aby strážne pravidlá opisovali dnešný hosting.
-- [ ] **Zmiešaná hra s polovicou ľahkých** (#266 — Práca cez Projects): schváľ nasadenie servera, rozhodni o vlastných balíčkoch bez zvolenej obťažnosti a vyber veľmi známe svety, o ktorých sa majú dopísať otázky.
 - [ ] **Jazda v aute s betou** (#263 — pripomienky z bety): zapni „Record during read-out“, zahraj dva kvízy a skús povely aj počas čítania. Sleduj, či nenaskočí hovor, či sa zastaví hudba a či sa nestráca začiatok odpovede. [plán](../issues/issue-263-beta-feedback-2026-12-14.md)
 - [ ] **Telefonát uprostred otázky** (#67 — prerušenie zvuku): počas otázky si nechaj zavolať, zlož a pozri, či kvíz pokračuje a mikrofón počúva. [plán](../issues/issue-67-audio-interruption-and-barge-in.md)
 - [ ] **Skúška nákupov** (#217 — verejné vydanie v App Store): v bete kúp balík otázok a vlastný balík (nič sa neplatí), zmaž appku, nainštaluj ju znova, prihlás sa a over, že všetko ostalo. Kroky sú v 217.10. [plán](../issues/issue-217-app-store-launch.md)
@@ -111,6 +110,7 @@
 
 ## Hotové za posledný mesiac
 
+- [x] 2026-12-28 **Zmiešaná hra s polovicou ľahkých** (#266 — Práca cez Projects): server nasadený 25. 12., pribudlo 582 schválených otázok (en, sk, cs), väčšina ľahké, aj o svetoznámych svetoch. [záznam](../testing/runs/fun-topup-2026-12-28/PROGRESS.md)
 - [x] 2026-12-27 **Záložný hlas zrušený** (rozhodnutie zakladateľa: žiadna nová služba, záloha k ElevenLabs nie je potrebná). OpenAI ho vypína 6. 1. 2027. Keď ElevenLabs neodpovie, otázka ostane na obrazovke bez čítania. Nasadené 2026-12-27.
 - [x] 2026-12-20 **#236 — Sekcia „S deťmi“** naživo aj v App Store. [plán](../issues/issue-236-family-section.md)
 - [x] 2026-12-19 **#264 — Kratšia a spoľahlivá kontrola iOS appky**. [plán](../issues/issue-264-ios-check-faster-reliable.md)

@@ -1,0 +1,112 @@
+{
+ "keep": [
+  "fa0ce2c9-74a7-48de-96c4-2a4ff061aa7e",
+  "4347b19a-38f3-499b-908f-db205eba74e5",
+  "f32c46c3-7b36-4a57-b95a-f10daba9226d",
+  "b2cf1dfd-13b4-4160-b6ee-f3f13ab61b43",
+  "68f0420a-5c87-43d0-8341-df075554e418",
+  "95e3e399-bd21-47c7-80ad-34ef770a9a09",
+  "43e89bc5-26a0-455e-b804-e36658adef6f",
+  "2ef760a1-e461-438e-8421-dd237d4c2a12",
+  "38d44afa-8823-451c-ae43-114e3c5cd5a0",
+  "602e9994-b57d-47ba-a4ad-a1696ddcd8e7",
+  "de39d6f4-54ea-4bab-8a84-42e04b42f9d9",
+  "03f4d6d6-261c-46fc-bdda-b25d0aca7b38",
+  "00fe0baf-711a-4f0f-85b4-23aae3d5426b",
+  "216a147e-6ed0-4d93-b357-f2e86a333c6f",
+  "c6a96711-eb90-4356-8fd9-f5d03c1dce1e",
+  "a05d5a2c-ab05-43eb-9d0c-7da33e3c115f",
+  "3bf9b6d9-70a0-47b7-9423-d88d4e4c74ab",
+  "89b86c1b-2113-4534-a4e7-2e2c674ba13d",
+  "12ed4057-c3ab-4ab6-aae8-d1994caf0b11",
+  "6526f0f1-fe3e-4be6-ada9-df33eff9e813",
+  "565bcea5-bdd7-4f7d-9580-b787158c7bce",
+  "952154af-0cec-4135-a6d2-fba6eb52ccaf",
+  "50256832-e989-4307-85ac-a91d9db28415",
+  "14d5f0eb-689d-4838-8595-fc3613ff0fe8",
+  "5ba900a8-519a-48b2-9b42-6bca2fafacb8",
+  "28b78bb0-c024-409e-be1c-4415fd960fb0",
+  "1ac44c2c-9dbf-4cd0-9b24-df8a5b7036a7",
+  "02cd6593-6cb8-4284-bf57-728aaf3b4f3f",
+  "203dd726-6178-49be-8291-87f1c23878dd",
+  "758730d1-9528-4e1e-ae1c-f024d36fa928",
+  "359f2731-e4e9-4f0a-826a-ff11254da34e",
+  "46454baa-f0a0-483e-b3d9-5c2a302f615c",
+  "abcde6f8-a62c-456f-88f4-d66284611952",
+  "21c29856-c6e4-457c-a561-0d26449ecc96",
+  "431b376a-5327-49a1-b96a-62037017c8b5",
+  "0e9ab52f-d350-4efa-9f21-d602281b076c",
+  "c61a8be9-48ec-42a6-abb3-76495861620f",
+  "49a4338f-4064-4dd0-a1ac-f7e57863f619",
+  "f4c742e0-5cbf-4c94-9f26-ed664005b6f1",
+  "bca2676f-2d7b-4e11-9971-4b8138035e12",
+  "2f17fb42-9576-4937-8564-2dc08d1f1a82",
+  "a17d06d4-415c-410b-962f-4152084186a8",
+  "321950f1-8a13-4df4-9d6f-77cc88173154",
+  "1d1483f3-2e8a-4e0b-9c58-738cd959c31b",
+  "91d3df13-9bbf-4fbd-96ff-69d86124b717",
+  "b225f946-619a-42e2-9f11-6f17bf2e62ed"
+ ],
+ "drop": [
+  {
+   "id": "d7311202-22fb-4130-a15f-3f0e91bb193d",
+   "why": "dup_live",
+   "note": "The live question about Ross's capuchin monkey Marcel already gives this away",
+   "pass": 1
+  },
+  {
+   "id": "6dd0b7dc-708f-4309-bc16-7b8f45284d68",
+   "why": "dup_live",
+   "note": "A live question already says Rumcajs was a shoemaker in Jičín",
+   "pass": 1
+  },
+  {
+   "id": "61c29deb-65bf-462e-8bbb-327acd014ca6",
+   "why": "verify_drop",
+   "note": "The question says 'nejspíš', so the answer is ambiguous (gorilla, ape, Tarzan or King Kong). The accepted answers are also muddled, and the explanation is about real gorillas rather than the pantomime.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "602e9994-b57d-47ba-a4ad-a1696ddcd8e7",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Hedgehog_in_the_Cage",
+   "why": "The fact is right: the Ježek v kleci puzzle appears in Foglar's Rychlé šípy and Stínadla stories. The source URL uses the odd host wikipedia.com, so I replaced it with the canonical one."
+  },
+  {
+   "id": "12ed4057-c3ab-4ab6-aae8-d1994caf0b11",
+   "field": "explanation",
+   "new": "Klasická Barbie stojí pořád na špičkách, aby jí seděly lodičky. Novější panenky už ale mívají i ploché nohy.",
+   "why": "The answer is supported (the page says the feet are on tip-toes, ready for high heels). The 2015 adjustable-ankle sentence in the explanation is not in the source, so I removed it."
+  },
+  {
+   "id": "1ac44c2c-9dbf-4cd0-9b24-df8a5b7036a7",
+   "field": "alternative_answers",
+   "new": [
+    "kníry",
+    "knírek",
+    "vousy pod nosem"
+   ],
+   "why": "The fact is right: the king of hearts is the only king without a moustache. But 'vousy' and 'fousy' are wrong as accepted answers, because he does have a beard. They should be removed."
+  },
+  {
+   "id": "0e9ab52f-d350-4efa-9f21-d602281b076c",
+   "field": "source_url",
+   "new": "https://entertainment.howstuffworks.com/arts/circus-arts/lion-taming.htm",
+   "why": "Židle je správně, ale uvedený Wikipedia zdroj důvod nepodporuje (jen zmiňuje Clydea Beattyho jako průkopníka židle). Vysvětlení o čtyřech nohách je trenérské tvrzení, ne vědecký fakt, proto ho zmírňujeme a měníme zdroj."
+  },
+  {
+   "id": "0e9ab52f-d350-4efa-9f21-d602281b076c",
+   "field": "explanation",
+   "new": "Krotitel míří na lva nohami židle. Podle krotitelů se lev snaží soustředit na všechny čtyři nohy najednou a zmatený ztrácí jistotu.",
+   "why": "Židle je správně, ale uvedený Wikipedia zdroj důvod nepodporuje (jen zmiňuje Clydea Beattyho jako průkopníka židle). Vysvětlení o čtyřech nohách je trenérské tvrzení, ne vědecký fakt, proto ho zmírňujeme a měníme zdroj."
+  },
+  {
+   "id": "1d1483f3-2e8a-4e0b-9c58-738cd959c31b",
+   "field": "explanation",
+   "new": "Obraz se jmenuje Vertumnus a císař je na něm složený z ovoce, zeleniny a květin.",
+   "why": "Wikipedia uvádí, že portrét je složen z ovoce, květin a zeleniny. Konkrétní detail 'hruška místo nosu a jablka místo tváří' ve zdroji není, takže ho z vysvětlení vyřazujeme."
+  }
+ ]
+}

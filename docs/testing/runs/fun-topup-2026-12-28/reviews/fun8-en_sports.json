@@ -1,0 +1,101 @@
+{
+ "keep": [
+  "3b46d4ff-b84b-41dc-b572-1f92128ba0cb",
+  "5928c45a-2897-483a-acc3-4813f5f489e4",
+  "55ffbc82-f021-48a0-a6af-ab5784d797e7",
+  "547207f5-6f2d-4e5d-974c-fa1cb9344972",
+  "30b7d98c-46f7-4f4c-9d51-e3bb951818f6",
+  "807c750f-80ed-4d50-abd4-f109ecc030b0",
+  "3fa0fe79-b848-43c3-8da0-96aa60b71d16",
+  "e6ff4065-7239-4a0f-992b-fdc45413162d",
+  "9539a98a-7700-4ae9-9dee-4b3126207814",
+  "b261a1b2-8a02-440b-9e22-b1893ffeceb9",
+  "ba94c2d7-0c4f-4dbf-ae50-392ee3010b04",
+  "f02ecc85-fc8a-44d3-a882-e5576742b042",
+  "da91b1de-9b17-4f33-a5d7-9735b1cee028",
+  "18e2d985-77bb-473a-a1e9-36125962374b",
+  "4a2e5f69-78a4-49de-aeb1-7d276a77f1ac",
+  "690af974-03fe-4526-962e-a54ba9456f16",
+  "4dbae12f-af64-49ad-96bc-b5283e84e0b7",
+  "ac9b9fb1-3df5-4b5d-a244-7a02dedc22c6",
+  "cfd66b82-74d6-4a51-8dcd-e3ad45d3050e",
+  "39cba915-18be-4a9b-8ea4-d400a473d9cf",
+  "9b9bd2e8-54cf-4372-a949-de21ad803aeb",
+  "cb4b642d-ebad-4b2b-868e-8611b87361a3",
+  "c81bc1c6-8496-44c4-acdc-6291c308c3dc",
+  "6b8454f5-a37d-410f-8e91-b91f5431403f",
+  "619c1eb0-d584-4486-9604-afe4a82446ed",
+  "11c10ce8-6fd9-471d-8e36-23cbe19d212d",
+  "5958eb39-1a9a-4e9f-a9e6-cb45d86d03e1",
+  "6d08f587-2422-4962-af45-5d1e795cfb1d",
+  "db589d07-7d67-4304-adc9-2afbe1d02f6f",
+  "4167c9da-9cae-4d4c-b62a-6e9a81bd8e6f",
+  "ab60c6d5-25ce-4666-a8ea-4c69fba763ab",
+  "0928d310-a2f7-4f9d-b0c7-61b437a5e20f",
+  "efc7853b-01a3-4ee3-a4d0-a1cec32bdaef",
+  "788bd909-13d3-426a-a53b-a9f255947c5f",
+  "4c59ec83-e56d-4f16-99e7-92000ecaeae0",
+  "166a714d-1d41-4eed-8cc3-2c6b5cce6f35",
+  "c43b9b35-1334-4ff2-95fb-f84030daced9",
+  "c5563855-ca88-439c-91fc-c15c73917980",
+  "dc19dc0e-efdc-4508-b570-81fa0ad5047a"
+ ],
+ "drop": [
+  {
+   "id": "fcdfa4ee-1296-444a-8604-f7447fc92b24",
+   "why": "dup_set",
+   "note": "same as 9b9bd2e8; kept the open-answer one",
+   "pass": 1
+  },
+  {
+   "id": "5832c4cc-b4b4-423e-9daf-49ded9e8d7bc",
+   "why": "off_category",
+   "note": "invention story, not sport",
+   "pass": 1
+  },
+  {
+   "id": "0ecde478-4bc5-457f-a4e7-bed809a177c5",
+   "why": "violence",
+   "note": "Squid Game is a death game; several game names also defensible",
+   "pass": 1
+  },
+  {
+   "id": "8bdffd42-c686-4947-9641-cb5f9fdd0b50",
+   "why": "dup_live",
+   "note": "live: who asks champions to bite their medals",
+   "pass": 1
+  },
+  {
+   "id": "baee045e-0508-4e22-9158-a5e52ba1a443",
+   "why": "dup_set",
+   "note": "same as 547207f5",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "4167c9da-9cae-4d4c-b62a-6e9a81bd8e6f",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Netherlands_national_football_team",
+   "why": "Fact is right (orange; flag red-white-blue), but the royal-house page does not mention football fans. Better source."
+  },
+  {
+   "id": "4167c9da-9cae-4d4c-b62a-6e9a81bd8e6f",
+   "field": "source_excerpt",
+   "new": "The team's colour is orange, after the House of Orange-Nassau.",
+   "why": "Fact is right (orange; flag red-white-blue), but the royal-house page does not mention football fans. Better source."
+  },
+  {
+   "id": "c43b9b35-1334-4ff2-95fb-f84030daced9",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Golf_ball",
+   "why": "Cheek dimples are supported by the Dimple page, but that page says nothing about golf balls. The golf-ball half needs a source that covers it. The Golf ball article covers dimples reducing drag."
+  },
+  {
+   "id": "c43b9b35-1334-4ff2-95fb-f84030daced9",
+   "field": "source_excerpt",
+   "new": "Golf balls have dimples, small indentations on the surface, that reduce aerodynamic drag.",
+   "why": "Cheek dimples are supported by the Dimple page, but that page says nothing about golf balls. The golf-ball half needs a source that covers it. The Golf ball article covers dimples reducing drag."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "keep": [
+  "fecc5493-5e59-4a49-8f07-38b0620c4f72",
+  "7871c308-5721-48c0-87f6-3a68a00d5287",
+  "af412836-749b-4bdc-899c-624c1255128b",
+  "f21972e6-a5be-4655-bfe1-18341d534764",
+  "bef8b709-1de3-4cc3-a710-fac809237c42",
+  "8995b64d-273d-44d4-be00-3d19a418bdbc",
+  "fe72198e-eb66-4ba0-b5c4-d6a4e6f84649",
+  "8211b742-3969-4023-80a7-a609ca61e38f",
+  "2acbb918-f0b7-4cdf-b569-b17d25b02d13",
+  "9ec1aba4-c245-48c0-a833-3617c282f7fb",
+  "0d955741-f86d-4791-86c8-672d3a24063d",
+  "492d14ad-d6cb-4c14-9d0c-32b655abbce3",
+  "d60dd36c-5f42-4fd0-826f-a4862bf7ec2b",
+  "f5e16acb-2869-4214-b291-177d9d362cdf",
+  "25370beb-db55-4d96-af81-74b257a321cb",
+  "f13c3623-8fa8-48ed-9a81-ac016b2b8954",
+  "c2ed1f88-4398-4899-83b8-5ef622968ba1",
+  "9f15bfa3-fe77-4be9-bc06-19a26a7bffee",
+  "5e705217-9240-4726-82c1-17779bffcc54",
+  "e595fe10-8e6d-49f9-8897-ff5bcb85b77d",
+  "d64bff54-b1d8-493a-870c-55a7c9fd7e8c",
+  "bcbf8138-eb44-44da-93c0-f330df36f852",
+  "0cddc3bd-98f0-43ea-b013-1a7d07304b2a",
+  "7ac2950c-1e4a-448a-81be-375f2b5d3811",
+  "5f9f5918-eeca-45ff-8f0d-a3eae75f96e3",
+  "162b16ea-9fae-4bde-ab46-5880c1020d29",
+  "7eb24143-602e-445f-860b-7728fc3a3805",
+  "b3cf9cd9-5aa3-4d36-84fd-f7effe36ce8c",
+  "8b65beaa-0f28-465a-a102-af0c9d59328a",
+  "aa842a0a-4417-45a5-a417-e971a391a924",
+  "b32a5c0c-174a-4a91-8f44-47dbf260e575",
+  "cc9b9c1e-ffeb-4361-ba35-c381205e267b",
+  "0859f08d-d897-45d7-a85f-90ed24923178",
+  "ec4d1c6a-921e-486f-a47c-45bd857c2e70",
+  "539b4f02-0dc4-42aa-be4f-040318e45194",
+  "2104f357-1a13-4635-bb31-6a8bb65343ba",
+  "6f1b521e-d958-4bfe-b41f-d629dfed7104",
+  "3d4873a7-d772-4ba4-8f4e-498268289a07",
+  "bb90c112-ebc5-4ca5-8510-bd6ffc468307",
+  "bc1a92bc-b6e8-4306-9b55-a5d3cdd89140",
+  "5c51c96e-afe4-4267-9e07-16964bc3cf9d",
+  "0479c987-f51b-498a-9c22-d6b94a37df15",
+  "b9b4afb1-05f9-4841-aa1a-374f31d03273",
+  "9a8dc92c-c56b-4787-8075-544b5555cf93",
+  "fb9d7acc-ba7d-4b4a-8eae-c506ea24ad8f",
+  "1d8cd7bb-851a-4357-bc5b-7b077987bced",
+  "3df4c8f7-2152-4ef1-a170-9df8c76d9102",
+  "1467f79b-3288-47b9-b45c-afa3de5a4023",
+  "deb19a23-4241-4755-bafb-24a20ddf69f8",
+  "d8ad9faa-90ee-40a0-8a87-73550103210b",
+  "e973477e-b09e-4c5a-a315-9f48565db899",
+  "eb8ec90b-0412-47a5-b189-69b67a0b298e",
+  "cb10a1fc-bdfa-4017-8707-6e4d085c43c0",
+  "537d0a6b-a8ed-4742-bcb0-c780d3a08569",
+  "7b53c0b0-85c8-412a-86d9-65611811e566",
+  "093c05c8-1c55-4fac-a996-a69dd090fe79",
+  "34524c0b-6bc4-4413-b2e7-38b7286a45f6",
+  "0a3a8337-c34a-4106-977e-aa047d419db8"
+ ],
+ "drop": [
+  {
+   "id": "79051c18-2b72-47df-a17a-2598e557a243",
+   "why": "dup_set",
+   "note": "same cinnamon bark fact as 0479c987; kept the multiple-choice version",
+   "pass": 1
+  },
+  {
+   "id": "44892fec-268b-4523-ab18-a04843ccf438",
+   "why": "violence",
+   "note": "forensics and crime scenes, also weak fit for the category",
+   "pass": 1
+  },
+  {
+   "id": "53b25ca5-b0c1-49bb-86f8-113c6fbef1df",
+   "why": "dup_set",
+   "note": "same princess and pea fact as fb9d7acc",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "af412836-749b-4bdc-899c-624c1255128b",
+   "field": "alternative_answers",
+   "new": [
+    "Meringues",
+    "A meringue"
+   ],
+   "why": "Meringue is correct, but Pavlova is a different dessert (a meringue-based cake), so it should not be an accepted alternative."
+  },
+  {
+   "id": "f21972e6-a5be-4655-bfe1-18341d534764",
+   "field": "alternative_answers",
+   "new": [
+    "Beef jerky"
+   ],
+   "why": "Jerky is correct, but biltong is a distinct South African dried meat (typically air-dried and cured in vinegar), not an accepted synonym."
+  },
+  {
+   "id": "8995b64d-273d-44d4-be00-3d19a418bdbc",
+   "field": "explanation",
+   "new": "The monarch sends a free birthday message, in practice a card, for 100th birthdays, and for 60th wedding anniversaries too.",
+   "why": "The gov.uk page says the King sends a 'message' (in practice a card) for the 100th birthday. The answer is correct. The explanation should be tied to the source wording."
+  }
+ ]
+}

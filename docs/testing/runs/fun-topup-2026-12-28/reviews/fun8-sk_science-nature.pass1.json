@@ -1,0 +1,87 @@
+{
+ "drop": [
+  {
+   "id": "d0073367-6991-4658-b16a-d1a0c910d944",
+   "why": "dup_live",
+   "note": "live: Krt si pod zemou zakladá špajzu... dážďovky"
+  },
+  {
+   "id": "0d76f37b-fdb5-4329-bd0d-9e5432cc079f",
+   "why": "tone",
+   "note": "brňavka is sourced from a Czech dictionary; it may be a Czechism many Slovaks do not use"
+  },
+  {
+   "id": "2174fbdb-40da-41ac-8cdb-6145f9955ee7",
+   "why": "dup_set",
+   "note": "same giraffe fact as 469b22d8"
+  },
+  {
+   "id": "7dbaa7d3-eec5-447e-9683-fc717b6315d2",
+   "why": "violence",
+   "note": "rests on the female killing and eating the male"
+  },
+  {
+   "id": "4e806f6c-8f9a-43d0-a506-b9b0f442ea76",
+   "why": "off_category",
+   "note": "socialist-era custom, not science or nature"
+  },
+  {
+   "id": "70f40e9d-abfb-48cd-8d2b-e909dcf2a003",
+   "why": "dup_set",
+   "note": "same dalmatian fact as 56c96c47"
+  }
+ ],
+ "keep": [
+  "cec07dac-08a0-4c66-8c3e-abf19665e73b",
+  "aa4d47a6-cff9-4ab1-b199-d1074a67a27b",
+  "172b535f-8cff-41a5-b172-013e097af32c",
+  "c74dd8cc-8e86-487b-b375-fd0dde5d29e8",
+  "dff00e15-b043-4abc-bd21-4f688bd137d4",
+  "581dbc58-db5e-42f9-b3ef-d45b55e0449c",
+  "ed4429f2-9631-4f7c-b9d1-5c5284c8f0ad",
+  "e172791d-0b6e-4018-bfde-3dce05fd1fba",
+  "86f7bff3-6b9a-4ddb-93d0-d096523a5da3",
+  "6402b988-d6f5-4117-8edc-6470d1f95a46",
+  "20916b9c-3269-4979-9c75-d4a6de7cf947",
+  "87ead650-e3ea-4424-8b01-72ccaf02ea38",
+  "26d8cd23-a59b-4aef-8452-836079d5ab50",
+  "c9fda1e0-1140-46a2-a026-af3d57ee40c2",
+  "6fd51172-5ec0-47b4-a9a1-2b55d6b290f1",
+  "e3c6897b-f2b2-4ae5-8790-b4de9b6f0ecd",
+  "9ff38ace-fb3f-4a96-9bc3-765650992e65",
+  "69378ba7-b146-4a44-be6c-354735586e19",
+  "c2b723e8-6df5-464c-9e48-5f42d7d4bbd9",
+  "cb1a4e6d-d49c-48ef-acb9-e29d4fe39e66",
+  "d37faa7b-5cac-41af-b60c-74f592129273",
+  "21a8454b-2c2c-4dd4-a8fc-25ce572810a1",
+  "9fc2f7cf-9fac-492a-8567-a486c74d03d0",
+  "439a0bbf-e911-496c-89a3-c61957f1bed4",
+  "b01721b3-b3be-4ee9-9e65-219b2a912d79",
+  "c8b36054-e48b-4381-b26e-c06cc042af13",
+  "45b218e5-00e8-46b8-b3ce-fb5b082c398d",
+  "084acdda-331b-4184-b8b6-eeb5c26f7df2",
+  "8475f470-392b-4f22-9d50-3d62a47eccda",
+  "d3402923-eed7-4076-a366-511363bd2942",
+  "3beb12dd-61e8-44a1-b919-b09dbd33c6c4",
+  "fc1c647a-9255-4b34-8a5b-caf861a4aadc",
+  "7890a344-6727-47bc-8356-23d0f32c0a38",
+  "469b22d8-14d0-4f57-985d-aaae4b29ffa1",
+  "63434145-c227-44d4-8315-b5483744b9e4",
+  "e0f14686-7fca-4527-bf81-889485ad7d52",
+  "78b486b1-f152-48e4-a673-dda52721fbf7",
+  "150d1752-60ff-4325-84af-c7dfbbcfc8a3",
+  "fd02eac2-8425-4d5d-84ed-67801bcb3f0c",
+  "f71b60d0-30ca-4f7d-813f-78bd24e57cff",
+  "4d9583ea-a90e-4e43-a40d-193ba389c556",
+  "80eca536-8581-4afe-b73d-60b1fb2e7395",
+  "99702efa-8f5f-4c3d-b0d5-aa5569a13404",
+  "fec95fa4-2dbf-417c-9831-d32c27ff9cb2",
+  "bcac0f25-ea1d-4cc4-b287-0a0b2903ee2c",
+  "9196fa97-a5f8-4158-9f73-33953018a99f",
+  "e3947041-1866-4902-99c9-5312ad65a494",
+  "e97d3489-2926-4a21-b0ef-d7c1b08536a3",
+  "56c96c47-6003-4706-8f8b-8208986077d7",
+  "97d8e095-8ac8-4962-b7b7-c4680a9925c6",
+  "3836a165-2763-4268-95e0-48ea36b4c7c6"
+ ]
+}

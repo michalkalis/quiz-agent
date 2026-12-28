@@ -1,0 +1,68 @@
+{
+ "drop": [
+  {
+   "id": "ef5ce76f-12b2-4703-b2f5-cdbd5d25d9c0",
+   "why": "tone",
+   "note": "Simpsonovci a Mimoni v otázke prezradia odpoveď, otázka je príliš ľahká a pôsobí strojovo"
+  },
+  {
+   "id": "260288c3-caa0-47ca-a677-10ccf6327084",
+   "why": "may_change",
+   "note": "„najsledovanejšie video“ je rekord, ktorý sa môže zmeniť"
+  },
+  {
+   "id": "e8137639-199c-4d1d-97d9-7dab87677d73",
+   "why": "dup_set",
+   "note": "rovnaký fakt ako 5c5aa045 (Mr. Bean šoféruje z kresla na streche)"
+  }
+ ],
+ "keep": [
+  "1a6085e1-32ba-4cfb-bdac-d79199871152",
+  "bd11e538-2909-443b-9115-323ea501c10f",
+  "dfef8618-8555-46ae-9eca-cb4d998bce66",
+  "37103974-c936-4e83-bad7-a59f8d21f8b1",
+  "9086067f-44b2-48ea-9639-b7ea7c72c366",
+  "5c5aa045-77f5-4e4e-bd46-67b46fe91d7d",
+  "5b497bba-be72-476f-b168-8cf5c1b19c37",
+  "4ef5fff7-de22-4ee9-9ab5-576a46b8cdaa",
+  "9aca5ec5-8eb8-4403-88fd-545b3a82088a",
+  "827254f5-a062-4683-815a-4a417c7dea47",
+  "0a3ce57e-16d8-45cc-a75f-cfc76e4ab8e4",
+  "0734496d-3c48-44df-97c3-36ba60a3bcff",
+  "c21546ea-4aef-40e8-a9b4-0e8108dab039",
+  "a4c90216-c5b8-4b18-80ac-db312746620c",
+  "bcd077d0-02aa-4742-b7a6-a9e9c8e6dda3",
+  "87c5f7d1-4c98-4b70-8b29-1b7fcb4667d7",
+  "8dc814d8-1ded-4c77-a6ba-368877a679f5",
+  "e96cecfe-ce85-4730-b9ed-c9f016462e72",
+  "cc10fea7-ae9f-4527-b208-6b4387bba6ec",
+  "d32cda57-a1d0-4f44-8c43-e317307d3825",
+  "f5b94908-8afe-43a3-b1fe-4c45e958c380",
+  "6b0ce458-7f24-40a8-a31c-ceaf33a13950",
+  "a2a342da-cbce-4468-91b8-962ad5a7cfae",
+  "581e0985-5a4d-49bf-8d1e-8bbe9530b571",
+  "befbb893-55f7-40cb-b624-1f20c50f2206",
+  "46612476-f2a2-45ac-8721-12cd2c630ad7",
+  "8bc8e013-fc9a-4c68-9b48-444696781f19",
+  "d1e68044-c95e-4075-834a-c1e72bad23ae",
+  "d99b2d4c-7c58-4e6d-ba77-bcedc9822fcf",
+  "1c7c9b63-9b58-43c5-abf7-eb5c5345b541",
+  "2292ed79-3caf-4f2b-aec3-ce686edfd654",
+  "172ae932-e66b-436b-a94b-ccdb7bd63de2",
+  "a791036d-ef8c-45db-aa1f-e47e9c4f5437",
+  "fcb5de89-73f6-4c33-9414-3ef0565b7748",
+  "7875c24c-8679-4032-813d-68006cefd5e6",
+  "3d659405-5a56-46e2-a638-7e04164f7fab",
+  "34c9d410-bc77-4578-9b78-8cd6946e33af",
+  "8109c3f7-1387-4e13-818f-3ff59778b720",
+  "071fcba5-6626-4c2b-afe2-35df21f8bafe",
+  "08b4eb7f-086b-428a-bc1b-523ab1584f2c",
+  "e8587bf2-2fde-4f61-8919-142e0151b242",
+  "d2baa5e2-9141-4895-82dd-9c3d0caa43a6",
+  "ab0dabea-af92-4dad-a5ef-667e25602488",
+  "efb7f20f-84a2-4593-a852-130aff268906",
+  "bc26437c-a5be-4414-87b2-bf5169fdb067",
+  "ba634918-5c6f-4778-b3bd-55e32c1808bf",
+  "87f43fb8-5fb2-43c2-a67a-48b50bca076b"
+ ]
+}

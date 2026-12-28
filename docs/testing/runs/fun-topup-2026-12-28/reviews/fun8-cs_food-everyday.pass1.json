@@ -1,0 +1,101 @@
+{
+ "drop": [
+  {
+   "id": "37eb6765-6712-4bf3-858f-63b8e5a3cf91",
+   "why": "tone",
+   "note": "Saying is reversed: the goat is made the gardener, not the gardener made out of the goat."
+  },
+  {
+   "id": "ec3b5c13-bad8-4d40-800d-f9cb9d4c73d8",
+   "why": "dup_set",
+   "note": "Same fact as 49035d40 (cotton candy dentist)."
+  },
+  {
+   "id": "b3fb9802-97ab-4bbb-ae4c-0f5f1d65856d",
+   "why": "dup_set",
+   "note": "Same fact as 06266427 (vanilla orchid)."
+  },
+  {
+   "id": "c717e25a-9e2d-42fc-8c3c-9405b830b2e7",
+   "why": "dup_set",
+   "note": "Same fact as e2344f48, which is worded better."
+  },
+  {
+   "id": "d6a02bd6-342e-435a-ab45-e09284dac65d",
+   "why": "dup_live",
+   "note": "Live: red peppers are green before they ripen."
+  },
+  {
+   "id": "2e35014c-6bcc-4198-af3d-bbd1dcb07026",
+   "why": "dup_live",
+   "note": "Live already has the Moravian vrabec trick (it is pork)."
+  },
+  {
+   "id": "4891b6ee-1581-4fde-8f45-cfc08e2c2f8a",
+   "why": "dup_set",
+   "note": "Same fact as 0e758d22."
+  },
+  {
+   "id": "8a8415ed-f496-4b5e-8616-eb2c31087bcf",
+   "why": "dup_set",
+   "note": "Same fact as 2cca45a1 (horseradish as wasabi)."
+  }
+ ],
+ "keep": [
+  "2847f047-bca1-44a5-b4cb-4301d340561b",
+  "fbb02314-9da1-471a-a8ce-94fea964c612",
+  "2d044e16-2229-4f64-b08e-965da78e70bd",
+  "a7aefccd-7377-4982-a85c-5ee0ed25196a",
+  "f36927bc-6304-41d6-87a0-762b703efcf8",
+  "a4e0ee99-16e2-40fe-9700-1a433b85a21a",
+  "33c1a055-653a-469b-9f35-1240bd7125f2",
+  "f81406ff-8746-449b-9770-4bf3c9f407b3",
+  "b9bdebec-3d1c-4eac-b172-0ea7a3fcbc2e",
+  "06266427-b876-428d-8f3d-36a439f0caa3",
+  "6785aaff-9693-49fc-badb-ca54dbbac101",
+  "7f83f43f-ca57-4df0-b8a0-a89b6732857f",
+  "4027bf37-2682-41c7-b34c-5818580e0237",
+  "ae59b91a-c753-45ad-a221-8af8ea0016bd",
+  "f15424b4-4258-4524-9a51-d7533d98dcd2",
+  "4237f021-bb49-4d09-80f5-96f7cc475b2c",
+  "f7ed4b44-2daa-468c-b5de-540bb1e5dab5",
+  "97720175-fbd7-43c5-aeac-7ded82d5ca54",
+  "a213e26e-22b1-4cf6-abc9-183090176145",
+  "49035d40-ec23-4a77-a823-ba6a195bcfc4",
+  "6b681080-e3ea-44f1-b100-11e7062e71c5",
+  "fa01dbd8-df8e-4785-a1bc-5c160248f110",
+  "b63eed92-fed6-4b74-8cc9-d73fb2747877",
+  "e9706130-28a3-4309-ac24-15fb21683d77",
+  "c6807fc6-2b0c-4271-9164-e7e08b52d0bd",
+  "e2a2091e-be62-4d56-86a2-16b0c3c620a8",
+  "83459795-582b-4ee2-9c6d-e4c1d92d7960",
+  "5cc80d42-bbc5-4bc8-bbd6-d249ec44d359",
+  "53a677db-543f-4804-9dc5-024b33c665b7",
+  "76f8da2c-6c14-49fb-8774-e0ef8e2699c3",
+  "4023984d-6da5-4ac8-b081-33e06744d24d",
+  "b4e04387-0fc7-4040-81ab-0020a9cc31f9",
+  "504c9222-bd67-4527-b7ab-0dc2b4052340",
+  "2cca45a1-69e9-401c-8f2c-54188600925d",
+  "93d38e10-01d6-4ba7-9b88-e981a893e847",
+  "23cc9421-26e4-4e10-af69-89173c16ff60",
+  "0e758d22-17a1-4d71-b4f1-b76f4aaa3227",
+  "325d559c-5b68-4f8f-8fa3-de6be64ec8be",
+  "8c887842-0109-42c1-b854-1c138c2579ca",
+  "3ad98352-fb2d-4112-b503-3873d0514088",
+  "3eb313bf-4630-41c4-8db3-483596d56d77",
+  "09801168-7a16-42de-80c4-3c98cb734ecc",
+  "c4ecc8b9-0d53-4b03-bc06-388e71016245",
+  "91994b25-232c-48fc-981c-7cb5e66cce7c",
+  "d756d1c8-8b10-485f-aa35-e60b89a0e635",
+  "4572d8ea-e178-435d-9b10-74790e0b535a",
+  "791cf1dd-0c81-40d5-9661-030b7007f730",
+  "cf956a77-d067-47c5-98ff-0f8e8ac03912",
+  "1f03f190-e517-4405-b5f4-ea5f3ae10232",
+  "46a16d0f-2dd9-4ebb-9fc6-e69576a29e41",
+  "8908b00e-f634-452f-b50f-4891eecdfd54",
+  "63dbbe07-54ce-4fec-847c-c9bd9d5f8e2a",
+  "42d54e28-c3af-43e6-825b-dfebdd2884f9",
+  "32b78a69-7cbf-456f-959a-4fd48b8abe56",
+  "e2344f48-2b1c-4c5d-b410-e5123f1fcca5"
+ ]
+}

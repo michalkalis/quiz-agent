@@ -1,0 +1,98 @@
+{
+ "drop": [
+  {
+   "id": "bceddc1f-89e8-44e4-ae94-ee829897b699",
+   "why": "dup_set",
+   "note": "same Arctic fox tail-blanket fact as f03b59c8"
+  },
+  {
+   "id": "925e7ff0-dcca-4f85-a8c4-8baa9f26f0a8",
+   "why": "off_category",
+   "note": "pop song trivia, not science"
+  },
+  {
+   "id": "8101a6af-9231-4f31-bd5a-3d88626ea8d8",
+   "why": "dup_live",
+   "note": "live: Who do adult pet cats mostly meow at? People"
+  },
+  {
+   "id": "eb718382-7472-4d74-8b05-b48c639b5961",
+   "why": "dup_live",
+   "note": "live: Which popular pet can catch a yawn from its owner?"
+  },
+  {
+   "id": "1acde6a8-0754-4daf-92dc-b86a550d4daf",
+   "why": "dup_live",
+   "note": "live: mistletoe grows on other trees"
+  },
+  {
+   "id": "1a462e95-aa33-4ef2-a204-d127f624212f",
+   "why": "dup_live",
+   "note": "live: pineapples don't grow on trees"
+  },
+  {
+   "id": "eea2f7eb-2598-4700-af0e-9066f080ad5a",
+   "why": "dup_set",
+   "note": "same cork-from-bark fact as da46a979"
+  },
+  {
+   "id": "be2c5c1a-3404-4af0-9589-8c593fc24247",
+   "why": "off_category",
+   "note": "video game trivia, not nature"
+  },
+  {
+   "id": "5ae98308-0b6a-46bf-a7d3-d7db8100c899",
+   "why": "dup_live",
+   "note": "live: Apollo bootprints stay on the Moon for millions of years"
+  }
+ ],
+ "keep": [
+  "be871c0b-0511-4d6e-b9e6-de5de0d4e5b6",
+  "da46a979-4ede-440b-96f3-82628e2f0057",
+  "dbe5ef65-d56a-4f3c-8d3a-92273bd6a4c2",
+  "13f8c645-31b4-444c-a13e-501c98bb261b",
+  "d82fb4c0-c7eb-44dc-83c2-354e42e525cb",
+  "ea76620d-327f-40e8-a0c2-48b82dcc6bec",
+  "23c6d1d8-6ce2-4ace-9836-286a161268b8",
+  "2985e802-7d31-4704-b1a4-9d32187fe597",
+  "3b47ff57-524a-46b0-b4a3-d4d8481a13bc",
+  "f7302763-a171-4b9d-9196-309d4325968b",
+  "dec9a48f-6951-4838-a366-6ae3d40c2e09",
+  "d28f40c8-91bd-41a9-a583-9563bb9597d7",
+  "12795def-e700-4a07-a2ee-3ed0a5867136",
+  "c829dc84-498d-4f56-b580-c4c9727360b0",
+  "ee770064-457e-44cc-a535-e88063f358bb",
+  "1592d017-72da-4da9-a264-63df036b9521",
+  "d3c9e1cd-298b-4a71-8809-d891d798fe2a",
+  "b9d17e6e-a9f8-4b40-bf4c-2154d4bde344",
+  "4a3159d7-523a-4324-a351-b9851543befa",
+  "0050b34a-9579-44ce-b3c3-1d56c584628c",
+  "27c8a57e-8a3b-4c08-a198-d8f060af91c1",
+  "f03b59c8-94da-41ab-8a8d-429a91b581e9",
+  "b9dacf20-4d77-4052-a1e7-5dfbb493eaf6",
+  "79e55e00-02e7-4772-a363-f373d4131e7e",
+  "98d71e3e-32fc-4aec-8db4-9b646cbdff83",
+  "bca60269-81a6-48e7-9292-a7c2609d8537",
+  "40043634-1867-4a29-b974-c5d4b13bc752",
+  "fb31db4d-31b1-4cd4-b88d-09646da6c0ae",
+  "e0da9249-81c7-48e8-935a-36edabf4f217",
+  "e7735f56-f292-423a-99a3-5276103a70ac",
+  "66ff6025-b086-44ec-8f47-ffe0614fb6b3",
+  "01bede62-e88f-4840-94dd-a48086151a39",
+  "9806bb30-8c6b-426d-a102-fc5ef3c71fe1",
+  "fcb04690-a71d-433c-846c-9ced019d139b",
+  "60796b7e-f057-456e-8f1b-9be04a3dcb2e",
+  "8978b75c-098a-4bd4-8c30-d332fe54b0cc",
+  "8f59cc97-cc7a-4a86-a17a-24e3b8d9114d",
+  "cda7a6ad-034c-4ea0-9f23-7e11a6d9bacc",
+  "e947fb3a-d2aa-4e04-a891-0809905ca204",
+  "797c1947-ca99-458d-bcee-fc89a0fed8ca",
+  "48d5592b-dd42-4480-b788-7a3d44a96ba2",
+  "88dcf2f6-db15-465f-99a4-c43f0c81f012",
+  "22760826-b6d9-4606-8ce1-1ae96db85acf",
+  "bb1177e7-bf46-4f61-99e7-d979e53f1c18",
+  "7b0d291e-a0e5-4cb7-8e60-71301c950cfe",
+  "6ed0698a-5007-460e-a071-798121ba57dd",
+  "05a2b529-7639-4395-bb88-165965ff51f5"
+ ]
+}

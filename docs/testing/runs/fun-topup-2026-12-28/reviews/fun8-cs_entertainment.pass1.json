@@ -1,0 +1,63 @@
+{
+ "drop": [
+  {
+   "id": "d7311202-22fb-4130-a15f-3f0e91bb193d",
+   "why": "dup_live",
+   "note": "The live question about Ross's capuchin monkey Marcel already gives this away"
+  },
+  {
+   "id": "6dd0b7dc-708f-4309-bc16-7b8f45284d68",
+   "why": "dup_live",
+   "note": "A live question already says Rumcajs was a shoemaker in Jičín"
+  }
+ ],
+ "keep": [
+  "c6a96711-eb90-4356-8fd9-f5d03c1dce1e",
+  "f4c742e0-5cbf-4c94-9f26-ed664005b6f1",
+  "abcde6f8-a62c-456f-88f4-d66284611952",
+  "a05d5a2c-ab05-43eb-9d0c-7da33e3c115f",
+  "5ba900a8-519a-48b2-9b42-6bca2fafacb8",
+  "a17d06d4-415c-410b-962f-4152084186a8",
+  "4347b19a-38f3-499b-908f-db205eba74e5",
+  "f32c46c3-7b36-4a57-b95a-f10daba9226d",
+  "565bcea5-bdd7-4f7d-9580-b787158c7bce",
+  "1d1483f3-2e8a-4e0b-9c58-738cd959c31b",
+  "6526f0f1-fe3e-4be6-ada9-df33eff9e813",
+  "359f2731-e4e9-4f0a-826a-ff11254da34e",
+  "758730d1-9528-4e1e-ae1c-f024d36fa928",
+  "14d5f0eb-689d-4838-8595-fc3613ff0fe8",
+  "216a147e-6ed0-4d93-b357-f2e86a333c6f",
+  "602e9994-b57d-47ba-a4ad-a1696ddcd8e7",
+  "952154af-0cec-4135-a6d2-fba6eb52ccaf",
+  "21c29856-c6e4-457c-a561-0d26449ecc96",
+  "95e3e399-bd21-47c7-80ad-34ef770a9a09",
+  "b2cf1dfd-13b4-4160-b6ee-f3f13ab61b43",
+  "50256832-e989-4307-85ac-a91d9db28415",
+  "2ef760a1-e461-438e-8421-dd237d4c2a12",
+  "de39d6f4-54ea-4bab-8a84-42e04b42f9d9",
+  "00fe0baf-711a-4f0f-85b4-23aae3d5426b",
+  "43e89bc5-26a0-455e-b804-e36658adef6f",
+  "38d44afa-8823-451c-ae43-114e3c5cd5a0",
+  "03f4d6d6-261c-46fc-bdda-b25d0aca7b38",
+  "1ac44c2c-9dbf-4cd0-9b24-df8a5b7036a7",
+  "89b86c1b-2113-4534-a4e7-2e2c674ba13d",
+  "b225f946-619a-42e2-9f11-6f17bf2e62ed",
+  "68f0420a-5c87-43d0-8341-df075554e418",
+  "49a4338f-4064-4dd0-a1ac-f7e57863f619",
+  "28b78bb0-c024-409e-be1c-4415fd960fb0",
+  "fa0ce2c9-74a7-48de-96c4-2a4ff061aa7e",
+  "321950f1-8a13-4df4-9d6f-77cc88173154",
+  "91d3df13-9bbf-4fbd-96ff-69d86124b717",
+  "12ed4057-c3ab-4ab6-aae8-d1994caf0b11",
+  "3bf9b6d9-70a0-47b7-9423-d88d4e4c74ab",
+  "02cd6593-6cb8-4284-bf57-728aaf3b4f3f",
+  "2f17fb42-9576-4937-8564-2dc08d1f1a82",
+  "c61a8be9-48ec-42a6-abb3-76495861620f",
+  "bca2676f-2d7b-4e11-9971-4b8138035e12",
+  "431b376a-5327-49a1-b96a-62037017c8b5",
+  "61c29deb-65bf-462e-8bbb-327acd014ca6",
+  "46454baa-f0a0-483e-b3d9-5c2a302f615c",
+  "0e9ab52f-d350-4efa-9f21-d602281b076c",
+  "203dd726-6178-49be-8291-87f1c23878dd"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "drop": [
+  {
+   "id": "3e51bbb0-9285-42c4-9e9e-1c6ab0c09955",
+   "why": "dup_live",
+   "note": "Same fact as the live Lesotho/South Africa question, asked the other way round"
+  },
+  {
+   "id": "f0659d3d-dc5f-48ec-b6d4-48d768fcd675",
+   "why": "dup_set",
+   "note": "Same fact as a4b8f030 (Peru); the country version is more specific"
+  },
+  {
+   "id": "a6d98183-23dd-4384-8076-f1cab88ec5eb",
+   "why": "dup_set",
+   "note": "Same answer (camel) as 45b1d53c; the feral Australian camels fact fits geography better"
+  },
+  {
+   "id": "1dbd9d73-42a7-4e97-951a-bccf52064ab2",
+   "why": "dup_set",
+   "note": "Same answer (penguins) as 4e62dbaa; the Christmas card wording is forced and the fact is well known"
+  },
+  {
+   "id": "22a61d6b-6f4a-467b-a0eb-9fea2e0a6509",
+   "why": "dup_live",
+   "note": "The live set already has the Pont des Arts padlocks question"
+  },
+  {
+   "id": "aab990cf-a0e7-47f8-b622-20384e1eb050",
+   "why": "violence",
+   "note": "Soldiers with machine guns killing emus"
+  }
+ ],
+ "keep": [
+  "c8e44a8c-d933-4385-aaca-990e447c421c",
+  "74bb6811-ec09-4407-a3f2-7be66fa46b12",
+  "cc13b5e3-e4e7-4092-9394-3d78b5981f18",
+  "e2105a73-5906-4bad-8db9-534cfd44a315",
+  "4b13969a-1a23-4120-8d5a-daa3b9cd850a",
+  "ea970e84-5265-473a-9363-0eaf1869d6bf",
+  "7991917b-ac32-4853-a1ea-b8775b7004ad",
+  "411e5d23-866f-45cb-8020-00454e78b095",
+  "dd5037f8-bcfb-4a62-97da-4a62ee61eee0",
+  "d936f8a1-da57-4b26-9a8b-ee3320ad3b1a",
+  "61726bd2-c4b2-4e3a-93fc-787735a4df7c",
+  "4e62dbaa-5a5c-46c5-8686-b66fba11d563",
+  "6e7227e4-bb72-41df-b79c-03d75bf8def1",
+  "3a4bac13-527c-4b71-aab7-de0e354c44e0",
+  "8c9e92e1-ad97-4c1e-916d-a12bfa48a0bc",
+  "14eb4e0e-785a-44c0-a751-b3eac7c7251e",
+  "8cdd4bf7-e1e8-4119-82c2-568c7e4adbaa",
+  "37789280-5ad8-4bb1-8fa4-a42676489733",
+  "514c492a-2429-42f2-a129-84eac763a203",
+  "e986896e-8f0e-4ff2-a068-597c6aa0a2a1",
+  "aa5a2db6-f26e-46ca-946b-52bff3bbc641",
+  "45b1d53c-8add-43ff-85e8-997d9d5f9c79",
+  "1c43adf5-9f07-4481-aa71-70a211c76bf6",
+  "17809acc-ab9a-4804-a5c2-7325d8df9563",
+  "b72ab065-1d2a-4935-9f85-4d62b1d592f8",
+  "a4b8f030-0ee6-462c-aff3-f96b003b4b94",
+  "2e6aa14f-32fa-4cd4-9f8b-e6bcf47543be",
+  "82970b20-ce97-45b3-afc2-ebedf27ec93a",
+  "42cc6eae-f272-4c44-b12c-28ffe83e1e69",
+  "090cd948-ecd2-4573-b6fd-46896093f21a",
+  "e2f1d2c9-b9c4-49aa-8367-01e84706c340",
+  "a1b9ec9d-c493-4446-af55-d9c61934b3f1",
+  "ca0980aa-88ec-4f9c-938f-56a2e6d5f613",
+  "ef296ab2-80ec-48c8-9cc5-f532489c557d",
+  "ac9e03bb-7b72-4420-beb0-a05d351823bf",
+  "f5544822-bd47-4b22-adbb-053e314cbcc0",
+  "04d2b6d1-b2f4-43df-9855-183212980506",
+  "b09678ca-aa44-453d-8198-ebc3ff63cfaa"
+ ]
+}

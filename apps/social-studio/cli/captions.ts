@@ -10,11 +10,12 @@ export type PostFormat = 'five' | 'abc' | 'carousel' | 'round';
 
 // Open questions, never "comment A or B" or "comment your score": Instagram does not
 // recommend posts that ask for a specific comment (founder 2026-10-25 + research).
-const T: Record<Language, {five: string; abc: string; carousel: string; app: string; tags: string[]}> = {
+const T: Record<Language, {five: string; abc: string; carousel: string; sound: string; app: string; tags: string[]}> = {
 	en: {
 		five: 'Did you know it before the reveal?',
 		abc: 'Which one is it? The answer comes at the end.',
 		carousel: 'How many did you get right?',
+		sound: 'Did the sound give it away?',
 		app: 'Trubbo, trivia you answer out loud. Free on the App Store, link in bio.',
 		tags: ['#trivia', '#quiz'],
 	},
@@ -22,6 +23,7 @@ const T: Record<Language, {five: string; abc: string; carousel: string; app: str
 		five: 'Vieš to skôr, ako prezradíme odpoveď?',
 		abc: 'Ktorá je správna? Odpoveď je na konci.',
 		carousel: 'Koľko máš správne?',
+		sound: 'Prezradil ti to zvuk?',
 		app: 'Trubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.',
 		tags: ['#kvíz', '#kviz'],
 	},
@@ -29,6 +31,7 @@ const T: Record<Language, {five: string; abc: string; carousel: string; app: str
 		five: 'Víš to dřív, než prozradíme odpověď?',
 		abc: 'Která je správná? Odpověď je na konci.',
 		carousel: 'Kolik máš správně?',
+		sound: 'Prozradil ti to zvuk?',
 		app: 'Trubbo, kvíz, který hraješ hlasem. Zdarma v App Store, odkaz v profilu.',
 		tags: ['#kvíz', '#kviz'],
 	},
@@ -46,7 +49,7 @@ const CATEGORY_TAG: Record<string, Record<Language, string>> = {
 	general: {en: '#funfacts', sk: '#zaujímavosti', cs: '#zajímavosti'},
 };
 
-export function hashtags(language: Language, categories: string[], format: PostFormat, extra: string[] = []): string[] {
+export function hashtags(language: Language, categories: string[], format: PostFormat | 'sound', extra: string[] = []): string[] {
 	const tags = [...new Set([...extra, ...T[language].tags])];
 	for (const c of new Set(categories)) {
 		const t = CATEGORY_TAG[c]?.[language];
@@ -58,7 +61,7 @@ export function hashtags(language: Language, categories: string[], format: PostF
 }
 
 /** `firstLine` = the question (reels), the round title (carousel) or the hook line (round). */
-export function caption(o: {language: Language; format: PostFormat; firstLine: string; categories: string[]; nameApp: boolean; tags?: string[]}): string {
+export function caption(o: {language: Language; format: PostFormat | 'sound'; firstLine: string; categories: string[]; nameApp: boolean; tags?: string[]}): string {
 	const t = T[o.language];
 	// A round asks for a score, like the carousel.
 	const prompt = o.format === 'round' ? t.carousel : t[o.format];

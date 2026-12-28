@@ -98,3 +98,29 @@ export type RoundProps = {
 	/** Replaces the language's opening line ("3 trivia questions…"), e.g. for a holiday round. */
 	openLine?: string;
 };
+
+type VoiceClip = {src: string; ms: number};
+/** One sound of a "guess the sound" reel. */
+export type SoundItem = {
+	question: string;
+	answer: string;
+	explanation: string;
+	/** Drawing of the answer (SoundArt.tsx). */
+	art: string;
+	/** A question category; only its colour is used. */
+	tint: string;
+	/** `levels`: loudness per frame, `bars`: the whole clip as wave bars, both 0 to 1. */
+	clip: VoiceClip & {levels: number[]; bars: number[]};
+	questionVoice: VoiceClip | null;
+	/** The answer and its explanation. */
+	answerVoice: VoiceClip | null;
+	/** Author and licence of a sound that asks for it. */
+	credit: string | null;
+};
+/** "Guess the sound" reel (cli/sound.ts): one sound, or a round of three. */
+export type SoundProps = {
+	language: Language;
+	/** Opening line, on screen while the first sound plays for the first time. */
+	hook: string;
+	items: SoundItem[];
+};

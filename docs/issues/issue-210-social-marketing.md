@@ -1,7 +1,7 @@
 # Issue #210 — Marketing: sociálne siete s AI obsahom (Instagram, YouTube Shorts; TikTok later)
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-25: týždenná dávka beží. Ďalej A/B test 3D opičky „Rozcuchaná v plyši“ proti dnešnej na sieťach (PR #1309), appka a web sa do výsledku nemenia. Predošlé označenie: enhancement · ready-for-agent
+**Status:** 2026-12-28: po 22. 12. nebolo naplánované nič. Pripravená prvá várka „Uhádni zvuk“ (12 videí, 31. 12. až 10. 1.), čaká na schválenie foundera. A/B test 3D opičky (PR #1309) čaká na výber prostredia.
 
 **Created:** 2026-10-19 · **Founder:** Michal · **Source:** [research](../research/social-marketing-2026-10-19.md) (tools, channels, market size) + launch playbook PR #148 (organic App Store launch marketing: ASO, Apple featuring, Reddit, nano-influencers)
 
@@ -67,6 +67,22 @@ More visibility and more pack / Trubbo Plus purchases through short-form social 
 15. **Carousel answers right after each question (2026-11-04, supersedes the answers slides at the end):** cover, then question, answer, question, answer. The answer slide shows a quiet "Next question →" (variant A of three on https://claude.ai/artifact/CPpTZTY1i1K6HCFE1e2Yi8); the last one asks "How many did you get?". Instagram takes at most 10 slides, so a round has 4 questions (was 7). Cover "Swipe" is "Listuj" in sk/cs (founder: "Přejeď" was the wrong word). Trigger: the cs part 2 carousel (11-03) asked what on the chimney sweep's clothing to grab for luck, but the superstition is your own button. Deleted and reposted 11-04 with the mistletoe question instead; the question and its sk twin are fixed in prod. The W45 Saturday carousels were re-rendered to the new format.
 16. **Carousels with music, posted by hand (2026-11-04):** carousels with music can show in the Reels tab, but the API cannot add music to them (the Audio API is for reels only, with Facebook Login), so the founder posts them from the phone with a track from Meta's Sound Collection (both accounts are business accounts). `stage_week.py` marks carousels `manual`, `export_manual.py` hands them over through iCloud Drive. sk/cs cover line "Prvá otázka →" / "První otázka →" ("Listuj" kept only on the reposted cs part 2).
 17. **Full weekly batch again (2026-12-01):** back to the October format, 7 posts per account per week (Mon one question, Tue carousel, Wed round of 3, Thu A/B/C, Fri round of 5, Sat carousel, Sun round of 3), until the founder's own filmed videos arrive. Every reel goes to all four channels of its account: Instagram, Facebook, YouTube Shorts (the SK/CZ channel gets its own title from the manifest too) and TikTok via Buffer. SK/CZ Thursday falls back to a one-question reel when no reviewed sk/cs MCQ fits. Holiday rounds are hand-picked with `npm run batch -- --fixed` (W50 + W51: Advent Sundays and 16 Dec, #241 Christmas questions). W50 + W51 (7 to 20 Dec, 28 posts) on the approval page; 221 more questions content-reviewed (en 89, sk 62, cs 70).
+
+## Content without filming: "Guess the sound" (2026-12-28)
+
+Founder: keep the socials going at no cost, ideally without him filming. New format from the sound questions he rated in #267 (sound questions): the sound itself opens the video, so there is a hook without a person on camera, and it shows what the app does (listen, answer). Singles of ~18 s and rounds of three; every other day, so question rounds and the mascot test still fit between.
+
+Numbers it is measured against (read 2026-12-28):
+
+| Channel | Views | What worked | What did not |
+|---|---|---|---|
+| Instagram EN | 2,955 in 36 posts | rounds of 3 and 5: 110 to 372 | December singles 8 to 48, carousels 10 to 14 |
+| Instagram SK/CZ | 3,311 in 35 | rounds and local topics 110 to 179 | December singles 14 to 26, carousels 12 to 23 |
+| TikTok EN / SK/CZ | 2,278 / 4,126 in 28 each | 17 Nov to 1 Dec: 170 to 1,071 a video | since 5 Dec almost all at 0 to 1, both accounts |
+| YouTube, latest 15 | 557 / 978 | flags round 244, "why cut the apple across" 235 | most under 50 |
+
+- **TikTok since 5 December is a distribution problem, not a content one:** 24 videos, 254 views, 253 of them on one. The cause is unknown; only the app shows it (video analytics, account status), so the founder has to look.
+- **Decision rule after 10 January:** keep the format if its median on Instagram is above the account's usual ~115 for rounds; otherwise stop.
 
 ## Hard rules
 

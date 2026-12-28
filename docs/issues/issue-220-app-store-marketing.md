@@ -137,6 +137,11 @@ Kandidáti na štart (nie finál, doplní 220.2):
 - [ ] **220.14 Druhá kategória Hry › Kvízy** · agent
   Čo: nastaviť s najbližšou verziou; pred tým overiť, že druhá kategória nemení nárok na CarPlay (#97).
 
+- [~] **220.15 Denný kvíz na webe a oslovenie** · agent, founder rozhoduje
+  Prieskum 2026-12-28: [rast bez natáčania](../research/growth-without-video-2026-12-28.md). Brzdí nás dosah (asi 12 stiahnutí za 30 dní), nie cena.
+  Čo: päť overených otázok denne na trubbo.app bez inštalácie (sk, cs), výsledok na zdieľanie; potom oslovenie podcastu, médií a organizátorov kvízov s odkazom. Hrateľná ukážka existuje, stavba čaká na súhlas foundera.
+  Hotové: kvíz naživo v sk a cs, meria sa dohranie, zdieľanie a klik do App Store, oslovenia odoslané po súhlase.
+
 ## Otázky pre foundera
 
 1. **Názov v obchode:** pridať k „Trubbo“ popis, napr. „Trubbo: Hlasový kvíz“ (sk/cs) a „Trubbo: Voice Trivia Quiz“ (en)? Na ploche iPhonu ostane „Trubbo“. *Odporúčam áno, názov je najsilnejšie pole a dnes je takmer prázdny.*

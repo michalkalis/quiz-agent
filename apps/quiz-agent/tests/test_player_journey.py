@@ -15,6 +15,7 @@ from app.analytics.journey import metrics as m
 from app.analytics.journey.load import load
 from app.analytics.journey.render import page
 from app.db.models import AnonymousIdentity
+from sqlalchemy import text
 
 from tests._stats_helpers import event, store
 
@@ -53,10 +54,27 @@ def visit(pid, sid, when, *, answers=5, done=True, channel="app_store", **starte
     return rows
 
 
-async def _report(db, rows, audience="store"):
+async def _report(db, rows, audience="store", custom_pack=()):
+    """The question bank belongs to quiz-pack-api, so its table is there or not
+    depending on the test database. A temporary one hides either case."""
     await store(db, rows)
-    async with db() as s:
-        return m.build(await load(s, audience), NOW)
+    async with db.kw["bind"].connect() as conn:
+        await conn.execute(
+            text(
+                "CREATE TEMP TABLE questions "
+                "(id text, question text, language text, pack_id text)"
+            )
+        )
+        await conn.execute(
+            text("INSERT INTO questions VALUES (:id, 'Text ' || :id, 'sk', :pack)"),
+            [
+                {"id": q, "pack": "own" if q in custom_pack else None}
+                for q in (f"q{i}" for i in range(5))
+            ],
+        )
+        await conn.commit()
+        async with db(bind=conn) as s:
+            return m.build(await load(s, audience), NOW)
 
 
 def steps(r):
@@ -211,6 +229,16 @@ async def test_time_that_ran_out_is_not_read_as_a_skip(db_sessionmaker):
     assert (played.results, played.timed, played.timeouts, played.seconds) == (
         ("skipped", "skipped", "correct", "partially_correct"), True, 1, 90.0,
     )  # fmt: skip
+
+
+@pytest.mark.asyncio
+async def test_a_players_own_pack_never_reaches_the_question_lists(db_sessionmaker):
+    """The text of a custom pack is the player's own topic: it is private, and
+    it says nothing about how hard our questions are."""
+    r = await _report(
+        db_sessionmaker, visit("p", "s1", ago(20), answers=3), custom_pack={"q1"}
+    )
+    assert r.difficulty["easy"] == m.Share(2, 2)
 
 
 @pytest.mark.asyncio

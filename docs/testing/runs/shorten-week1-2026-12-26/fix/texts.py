@@ -198,3 +198,48 @@ _up(OPTIONS, "bf8c3dab", o={"c": "americký šampión v hre Donkey Kong"})
 OPTIONS["bf8c3dab"]["o"] = {"a": "muž, čo prenajímal Nintendu sklad", "b": "kuchár z obľúbenej reštaurácie", "c": "americký šampión v hre Donkey Kong"}
 _up(KIDS, "ef35a84c", q="Podľa ktorej časti postele majú prezývku hráči Atlética Madrid v červeno-bielych pruhovaných dresoch?", a="Podľa matraca", alt=["Matrac", "Matrace", "Matracov"])
 _up(KIDS, "ef35a84c", q="Ktorú časť postele pripomína prezývka hráčov Atlética Madrid v červeno-bielych pruhovaných dresoch?", a="Matrac", alt=["Matrace", "Matracov"])
+# Round two (2026-12-28): texts the gates held; explanations cut back to what the source says.
+ROUND2 = {
+"745730ed": dict(e="Dve čerešne sú symbolom klubu Pacha na Ibize."),
+"831c622b": dict(e="William Moulton Marston vymyslel test krevního tlaku, který se stal součástí detektoru lži."),
+"4a84ef59": dict(q="Které východočeské město je domovem stavebnic Merkur?", e="Stavebnice Merkur se vyrábějí v Polici nad Metují."),
+"7c2f3403": dict(q="Kolik místa na kazetě zabral zpívaný výkřik „SEGA!“ ve hře Sonic the Hedgehog?", e="Podle tvůrce hry Yujiho Naky zabral nahraný hlas osminu celé kazety."),
+"a262b4bd": dict(q="Ve kterém slavném duchařském filmu hrála Olivia Williams manželku Bruce Willise?", a="V Šestém smyslu", alt=["Šestý smysl"], e="V Šestém smyslu z roku 1999 hrála Annu, ženu psychologa, který se snaží pomoct malému chlapci."),
+"181d3ec1": dict(e="Pouštní lid z Duny, Fremeni, má předlohu v beduínech a v africkém národu Sanů."),
+"37425645": dict(e="Stegosaurus byl obrovský, ale jeho mozek nebyl větší než psí."),
+"547dab0f": dict(q="Nemecký útočník Miroslav Klose dal raz gól rukou a rozhodca mu ho uznal. Čo potom Klose prekvapivo urobil?", e="Klose to rozhodcovi priznal a ten gól napokon neuznal."),
+"bf8c3dab": dict(e="Mario Segale prenajímal americkej pobočke Nintenda sklad. Hrdinu hry pomenovali po ňom."),
+"d273536f": dict(q="Ktorá rieka prináša usadeniny, z ktorých vzniká piešťanské liečivé bahno?", e="Bahno vzniká hlavne z jemných naplavenín Váhu."),
+"a30c8585": dict(q="Na aké zvieratá sa premenia rodičia dievčatka Čihiro v Mijazakiho filme?", e="Z rodičov sa stanú prasatá a Čihiro ich musí zachrániť."),
+"539f52bd": dict(e="Rumble Pak potřeboval dvě vlastní baterie."),
+"ae5b4834": dict(q="Ktorý americký štát poskytol pláže a džungľu pre arénu vo filme Vražedná pomsta?"),
+"405c055e": dict(q="Ktoré súostrovie zjednotil kráľ, podľa ktorého sa volá Gokuov útok Kamehameha?", e="Kráľ Kamehameha Prvý zjednotil Havajské ostrovy."),
+"9ff29eee": dict(q="Ktorú slávnu rolu dostal Daniel Craig, lebo Henry Cavill bol na ňu príliš mladý?", a="Jamesa Bonda", alt=["James Bond", "Bond", "agent 007"], e="Producenti filmu Casino Royale Cavilla vážne zvažovali, no chceli staršieho Bonda."),
+"feb10a2d": dict(e="Pri pražení kávy zostával prebytočný kofeín a chemici preň hľadali využitie. Tak vznikla Kofola."),
+"cc55146d": dict(q="Čo robil Daniel Radcliffe s prútikmi pri nakrúcaní Harryho Pottera, že ich toľko zlomil?", e="Radcliffe si prútikom počas nakrúcania bubnoval po nohe, až kým sa nezlomil."),
+"7a16f89c": dict(e="Hasičských a policejních stavebnic vychází v LEGO City nejvíc."),
+"5eeeb715": dict(e="Byl to koncept Lincoln Futura. Do podoby Batmobilu ho přestavěl George Barris."),
+"31876aba": dict(q="Ako sa volajú pražské ateliéry, kde nakrútili americký minisériál Duna z roku 2000?", e="Celý minisériál vznikol pod strechou pražských ateliérov Barrandov."),
+"5376fb80": dict(q="Zvuk počítačů které značky vydá robot VALL-I, když se dobije ze slunce?", a="Apple", e="Je to slavný zvuk startujícího Macintoshe."),
+"57f8d6b0": dict(q="Který hmyz se staroanglicky řekne dumbledore?", e="Rowlingová si představovala, jak si Brumbál pro sebe brouká."),
+"180feb12": dict(e="Na první ročník přišlo asi sto padesát lidí z technoscény."),
+"db372878": dict(e="Skladbu Believe zpívá sama představitelka Loly Franka Potente."),
+"9d35525e": dict(q="Jak se jmenuje středoevropské hlavní město, kde se natáčel seriál Duna: Proroctví?", e="Seriál se natáčel hlavně v budapešťských ateliérech Origo, kde vznikaly i filmové Duny."),
+"873a8ec5": dict(e="Nakladatelství Chilton proslulo hlavně příručkami na opravy aut."),
+"7d6008ec": dict(q="Ktorý vták má zobák podobný zobáku parasaurolofa?", e="Parasaurolofus patril medzi dinosaury s kačacím zobákom."),
+"e6769d28": dict(q="Jakou barvu má nejvzácnější axolotl v Minecraftu?", e="Modrý axolotl se v Minecraftu narodí jen velmi vzácně."),
+"61b883eb": dict(e="Fred a George proměnili malému Ronovi hračku v pavouka. Od té doby má z pavouků strach."),
+"298d4a90": dict(q="Kteří drobní živočichové postavili Velký bariérový útes u Austrálie?"),
+"74251fee": dict(q="Kto prvý navrhol meno Pluto?", e="Venetia Burneyová mala jedenásť rokov, keď meno navrhla."),
+"db0c3201": dict(e="Král chce svěřit vládu té dceři, která ho má ráda nejvíc."),
+"2189a87c": dict(q="Co dokázaly Herbertovy Děti Duny jako první sci-fi kniha?", o={"a": "stát se bestsellerem v pevné vazbě", "b": "vyjít naráz ve dvaceti jazycích", "c": "dostat se do povinné četby"}),
+"4e17f0df": dict(o={"a": "za společnou řeč nástrojů", "b": "za zkreslovací kytarový efekt", "c": "za elektronické domácí piano"}, e="Kakehashi s Davem Smithem stál u zrodu MIDI, díky kterému se domluví nástroje různých značek."),
+}
+for _g in (ADULT, KIDS, OPTIONS):
+    for _k in ROUND2.keys() & _g.keys(): _g[_k] = {**_g[_k], **ROUND2[_k]}
+for _k in ROUND2.keys() - KIDS.keys() - OPTIONS.keys(): ADULT.setdefault(_k, ROUND2[_k])
+_up(ADULT, "a262b4bd", q="Ve kterém slavném duchařském filmu hrála Olivia Williams manželku postavy Bruce Willise?")
+_up(ADULT, "5376fb80", q="Robot VALL-I vydá po dobití zvuk startujícího počítače. Od které značky?", a="Apple")
+_up(ADULT, "180feb12", q="Kolik lidí přišlo na úplně první ročník Love Parade v Berlíně?")
+_up(ADULT, "cc55146d", e="Radcliffe si počas nakrúcania bubnoval prútikom po nohe, a tak sa mu často zlomil.")
+_up(KIDS, "547dab0f", e="Klose sa rozhodcovi priznal a gól neplatil.")

@@ -19,6 +19,10 @@ struct RoomQuestionCard: View {
     let canReplay: Bool
     /// Guest: the host's phone is reading the question aloud right now.
     let hostIsReading: Bool
+    /// Set while the keyboard is up: on a small phone the card gives up height so
+    /// that the top bar and the answer field stay on the screen, and a little
+    /// more while the "paused" line is shown too.
+    var typingHeight: TypingHeight?
     let replay: () -> Void
 
     @State private var scroll = ScrollPosition()
@@ -52,7 +56,7 @@ struct RoomQuestionCard: View {
             // a11y-id: the replay button in the card header is the accessible "read again"
             .onTapGesture { if isHost, canReplay { replay() } }
         }
-        .frame(minHeight: Metrics.minHeight)
+        .frame(minHeight: typingHeight?.rawValue ?? Metrics.minHeight)
     }
 
     @ViewBuilder
@@ -92,6 +96,11 @@ struct RoomQuestionCard: View {
         withAnimation(.linear(duration: QuestionStemAutoScroll.driftDuration(overflow: overflow))) {
             scroll.scrollTo(edge: .bottom)
         }
+    }
+
+    enum TypingHeight: CGFloat {
+        case playing = 130
+        case paused = 98
     }
 
     private enum Metrics {

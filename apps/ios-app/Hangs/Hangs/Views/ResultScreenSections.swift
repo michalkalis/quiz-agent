@@ -109,12 +109,6 @@ struct ResultMetaRow: View {
     var onShowQuestion: (() -> Void)? = nil
     let onOpenSource: () -> Void
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    private var stacksLinkBelowChip: Bool {
-        sourceVerified && onShowQuestion != nil && dynamicTypeSize.isAccessibilitySize
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
             if reviewBadge != nil || crowd != nil {
@@ -129,22 +123,18 @@ struct ResultMetaRow: View {
                     }
                 }
             }
-            // The longer "Verified · source" caption would squeeze the chip to a
-            // single letter at accessibility sizes, so there it takes its own line.
-            let layout = stacksLinkBelowChip
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs))
-                : AnyLayout(HStackLayout(spacing: Theme.Hangs.Spacing.xs))
-            layout {
-                if let onShowQuestion {
-                    ResultCardChip(title: "Show question", systemImage: "doc.text", action: onShowQuestion)
-                        .accessibilityIdentifier("result.showQuestion")
-                }
-                if !stacksLinkBelowChip {
+            // Side by side while both captions fit; the longer "Verified · source"
+            // (small phone, long language, large text) would cut the chip's
+            // words, so there the link takes its own line.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.Hangs.Spacing.xs) {
+                    questionChip
                     Spacer(minLength: Theme.Hangs.Spacing.xs)
+                    sourceLink
                 }
-                if let sourceDomain {
-                    HangsSourceLink(domain: sourceDomain, isVerified: sourceVerified, color: tint, action: onOpenSource)
-                        .accessibilityIdentifier("result.source")
+                VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
+                    questionChip
+                    sourceLink
                 }
             }
             if let reviewNote {
@@ -160,6 +150,22 @@ struct ResultMetaRow: View {
         // badge inside keep their own identifiers (a bare container id replaces them).
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("result.metaRow")
+    }
+
+    @ViewBuilder
+    private var questionChip: some View {
+        if let onShowQuestion {
+            ResultCardChip(title: "Show question", systemImage: "doc.text", action: onShowQuestion)
+                .accessibilityIdentifier("result.showQuestion")
+        }
+    }
+
+    @ViewBuilder
+    private var sourceLink: some View {
+        if let sourceDomain {
+            HangsSourceLink(domain: sourceDomain, isVerified: sourceVerified, color: tint, action: onOpenSource)
+                .accessibilityIdentifier("result.source")
+        }
     }
 }
 

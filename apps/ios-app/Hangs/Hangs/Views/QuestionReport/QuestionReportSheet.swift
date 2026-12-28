@@ -51,6 +51,15 @@ struct QuestionReportSheet: View {
             .navigationTitle("Report question")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                // The system title is cut with "…" between two word buttons on
+                // a small phone in Ukrainian; this one shrinks to fit instead.
+                ToolbarItem(placement: .principal) {
+                    Text("Report question")
+                        .font(.headline)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                        .accessibilityAddTraits(.isHeader)
+                }
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel", action: cancel)
                         .accessibilityIdentifier("report.cancel")

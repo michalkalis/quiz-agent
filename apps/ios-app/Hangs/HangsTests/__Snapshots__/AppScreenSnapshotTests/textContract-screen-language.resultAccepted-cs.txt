@@ -9,6 +9,8 @@ proč
 Paris has been the capital of France since the 10th century.
 Zobraz otázku
 zdroj
+Zobraz otázku
+zdroj
 Dál
 Nastavení
 # identifiers
@@ -20,6 +22,8 @@ result.acceptedChip
 result.answer
 result.explanation
 result.metaRow
+result.showQuestion
+result.source
 result.showQuestion
 result.source
 result.continue

@@ -8,6 +8,8 @@ Přehraj zvuk
 Zvuk teď nejde přehrát.
 Zobraz otázku
 Ověřeno · zdroj
+Zobraz otázku
+Ověřeno · zdroj
 Zvuk: About Zoos · CC BY 4.0 · upraveno
 Dál
 Nastavení
@@ -21,6 +23,8 @@ result.explanationRead
 result.playSound
 result.soundFailed
 result.metaRow
+result.showQuestion
+result.source
 result.showQuestion
 result.source
 result.soundCredit

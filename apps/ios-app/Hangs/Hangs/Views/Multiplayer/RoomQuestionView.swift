@@ -20,8 +20,13 @@ struct RoomQuestionView: View {
         TimelineView(.periodic(from: .now, by: 0.5)) { _ in
             VStack(spacing: Theme.Hangs.Spacing.sm) {
                 if let round = viewModel.round {
-                    HangsQuizProgressHeader(current: round.number, total: viewModel.state?.maxQuestions ?? round.number)
-                    RoomPlayersStrip(players: viewModel.players, answered: Set(round.answered))
+                    VStack(spacing: 0) {
+                        HangsQuizProgressHeader(current: round.number, total: viewModel.state?.maxQuestions ?? round.number)
+                        collapsibleWhileTyping {
+                            RoomPlayersStrip(players: viewModel.players, answered: Set(round.answered))
+                                .padding(.top, Theme.Hangs.Spacing.sm)
+                        }
+                    }
                     if viewModel.isPaused {
                         pausedLine
                     }
@@ -31,8 +36,12 @@ struct RoomQuestionView: View {
                             isHost: viewModel.isHost,
                             canReplay: viewModel.settings.readsAloud && !viewModel.isReadingAloud && !viewModel.isPaused,
                             hostIsReading: round.phase == .reading && !round.isPaused && !viewModel.guestReadsAloud,
+                            typingHeight: isTyping ? (viewModel.isPaused ? .paused : .playing) : nil,
                             replay: viewModel.readAgain
                         )
+                        // While typing the card is laid out last, so what is left
+                        // above its minimum decides whether the faces still fit.
+                        .layoutPriority(isTyping ? -1 : 0)
                         RoomListenBar(
                             phase: viewModel.listenPhase,
                             secondsLeft: viewModel.secondsLeft(),
@@ -51,21 +60,35 @@ struct RoomQuestionView: View {
         }
     }
 
+    private var isTyping: Bool { typing || !viewModel.typedAnswer.isEmpty }
+
     // MARK: - Sections
+
+    /// #240.3: with the keyboard up a small phone has no room for everything.
+    /// The top bar, the question and the field stay; the faces give way first,
+    /// then the plain note. A phone with enough room shows both as before.
+    private func collapsibleWhileTyping(@ViewBuilder _ content: () -> some View) -> some View {
+        ViewThatFits(in: .vertical) {
+            content()
+            if isTyping { Color.clear.frame(height: 0) }
+        }
+    }
 
     @ViewBuilder
     private func answerArea(_ question: Question, round: RoomState.Round) -> some View {
         if let answer = viewModel.yourAnswerText, round.yourAnswer != nil {
             lockedCard(answer)
         } else if question.isMultipleChoice {
-            MCQOptionPicker(
-                options: question.sortedAnswerOptions,
-                labels: question.optionLabels,
-                onSelect: { key, _ in Task { await viewModel.submitOption(key: key) } },
-                externalSelectedKey: .constant(viewModel.submittingAnswer),
-                isSubmitting: viewModel.submittingAnswer != nil
-            )
-            .disabled(!viewModel.canAnswer)
+            RoomOptionsScroll {
+                MCQOptionPicker(
+                    options: question.sortedAnswerOptions,
+                    labels: question.optionLabels,
+                    onSelect: { key, _ in Task { await viewModel.submitOption(key: key) } },
+                    externalSelectedKey: .constant(viewModel.submittingAnswer),
+                    isSubmitting: viewModel.submittingAnswer != nil
+                )
+                .disabled(!viewModel.canAnswer)
+            }
         } else {
             RoomOpenAnswerControls(
                 viewModel: viewModel,
@@ -142,9 +165,11 @@ struct RoomQuestionView: View {
         } else if round.yourAnswer == nil, let note = viewModel.voiceNote {
             voiceNoteLine(note)
         } else if round.yourAnswer == nil {
-            Text("The others see your answer after the question.")
-                .font(.hangsCaption)
-                .foregroundStyle(Theme.Hangs.Colors.muted)
+            collapsibleWhileTyping {
+                Text("The others see your answer after the question.")
+                    .font(.hangsCaption)
+                    .foregroundStyle(Theme.Hangs.Colors.muted)
+            }
         }
     }
 

@@ -108,6 +108,8 @@ struct RoomAnswerRows: View {
                         mark(row)
                     }
                     .padding(.horizontal, Theme.Hangs.Spacing.md)
+                    // A two-line answer keeps clear of the dividers; a one-line row stays 52 pt.
+                    .padding(.vertical, Theme.Hangs.Spacing.xxs)
                     .frame(minHeight: Metrics.rowHeight)
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("room.reveal.row.\(row.id)")

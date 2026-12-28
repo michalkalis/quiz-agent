@@ -10,6 +10,7 @@ Táto otázka už bola
 V ktorom roku padol Berlínsky múr?
 Napíš alebo povedz, čo nesedí (nepovinné)
 Diktuj
+Nahlás otázku
 Zruš
 Pošli
 # identifiers

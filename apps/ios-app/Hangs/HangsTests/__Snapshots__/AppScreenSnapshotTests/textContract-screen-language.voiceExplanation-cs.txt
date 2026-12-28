@@ -2,10 +2,13 @@
 setup-voice
 Hraj hlasem
 Trubbo potřebuje mikrofon, aby slyšel tvoje odpovědi, a rozpoznávání řeči, aby rozuměl povelům.
+Hraj hlasem
+Trubbo potřebuje mikrofon, aby slyšel tvoje odpovědi, a rozpoznávání řeči, aby rozuměl povelům.
 Pokračuj
 Teď ne
 # identifiers
 voiceExplanation.root
+voiceExplanation.note
 voiceExplanation.note
 voiceExplanation.continue
 voiceExplanation.notNow

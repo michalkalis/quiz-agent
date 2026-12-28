@@ -36,6 +36,11 @@ on:
         type: boolean
         required: false
         default: false
+      own_mac:
+        description: "Build on our own Mac (runner mba) instead of a GitHub machine. For days when GitHub assigns no xcode-27 machine (job cancelled after 15 minutes in the queue). The Mac must stay awake"
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   # Prevent parallel release runs stepping on each other (match cert locks, build number races).
@@ -96,7 +101,10 @@ jobs:
     # skip this job too.
     if: ${{ !cancelled() && needs.gate.result == 'success' }}
     # xcode-27: GitHub's Xcode 27 image (public preview, runner-images#14404).
-    runs-on: xcode-27
+    # own_mac: that pool had no machine three times in a row on 2026-12-28.
+    # Every step below that installs into or cleans up the machine is told
+    # apart, because our Mac is somebody's computer and not a throwaway one.
+    runs-on: ${{ inputs.own_mac && fromJSON('["self-hosted", "macOS", "trubbo-ui"]') || 'xcode-27' }}
     timeout-minutes: 45
     permissions:
       # write: the job tags the built commit (ios/<version>-b<build>) after upload.
@@ -133,6 +141,14 @@ jobs:
           echo "::error::store: true needs environment: production"
           exit 1
 
+      - name: Guard — our own Mac builds only main
+        # Signing secrets reach a machine that outlives the job, so only
+        # reviewed code may run next to them.
+        if: inputs.own_mac && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::own_mac: true builds only from main"
+          exit 1
+
       - name: Guard — required secrets present
         # Fail fast with a friendly message if any secret is missing, instead of leaking
         # cryptic fastlane errors later.
@@ -156,8 +172,11 @@ jobs:
       - name: Select Xcode 27.0
         # No fallback: an archive built with another Xcode would not be the build we tested.
         run: |
-          sudo xcode-select -s /Applications/Xcode_27.0.app/Contents/Developer
+          if [ "$RUNNER_ENVIRONMENT" = "github-hosted" ]; then
+            sudo xcode-select -s /Applications/Xcode_27.0.app/Contents/Developer
+          fi
           xcodebuild -version
+          xcodebuild -version | grep -qx "Xcode 27.0"
 
       - name: Configure SSH for match repo
         # webfactory/ssh-agent loads the deploy key into an ephemeral ssh-agent.
@@ -170,20 +189,41 @@ jobs:
         # Avoid "Host key verification failed" when match clones over SSH.
         run: |
           mkdir -p ~/.ssh
+          if ssh-keygen -F github.com > /dev/null 2>&1; then exit 0; fi
           ssh-keyscan -t ed25519,rsa github.com >> ~/.ssh/known_hosts
 
       - name: Set up Ruby
+        if: runner.environment == 'github-hosted'
         uses: ruby/setup-ruby@651ff0d62c5c79bed6d53ec518387aae20e72c1a # v1.329.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
           working-directory: apps/ios-app/Hangs
 
+      - name: Set up Ruby (own Mac)
+        # setup-ruby has no prebuilt Ruby for a self-hosted Mac; use Homebrew's.
+        # The gems stay inside the checkout.
+        if: runner.environment != 'github-hosted'
+        working-directory: apps/ios-app/Hangs
+        run: |
+          RUBY_BIN="$(/opt/homebrew/bin/brew --prefix ruby)/bin"
+          echo "$RUBY_BIN" >> "$GITHUB_PATH"
+          export PATH="$RUBY_BIN:$PATH"
+          ruby --version
+          echo "BUNDLE_PATH=$RUNNER_TEMP/bundle" >> "$GITHUB_ENV"
+          BUNDLE_PATH="$RUNNER_TEMP/bundle" bundle install
+
       - name: Install sentry-cli
         # The Xcode "Upload Debug Symbols to Sentry" build phase calls sentry-cli during
         # archive. Pin the install rather than relying on whatever happens to be on the
         # runner, so dSYM upload can't silently disappear.
         run: |
+          if [ "$RUNNER_ENVIRONMENT" != "github-hosted" ]; then
+            export INSTALL_DIR="$RUNNER_TEMP/bin"
+            mkdir -p "$INSTALL_DIR"
+            echo "$INSTALL_DIR" >> "$GITHUB_PATH"
+            export PATH="$INSTALL_DIR:$PATH"
+          fi
           curl -sL https://sentry.io/get-cli/ | bash
           sentry-cli --version
 
@@ -213,7 +253,8 @@ jobs:
           # newest TestFlight build of both apps, so the tag below stays unique.
           APP_STORE_VARIANT: ${{ inputs.store && 'YES' || 'NO' }}
         # environment input picks the lane: staging → beta (Hangs-Staging), production → release (Hangs-Prod).
-        run: bundle exec fastlane ios ${{ inputs.environment == 'production' && 'release' || 'beta' }}
+        # caffeinate: our own Mac falls asleep under load; it ends with the build.
+        run: caffeinate -ims bundle exec fastlane ios ${{ inputs.environment == 'production' && 'release' || 'beta' }}
 
       - name: Upload build artifacts
         # Before the tag step, so a tagging problem cannot lose the dSYM.
@@ -278,4 +319,9 @@ jobs:
           # Defense-in-depth: remove any stray credential material that could be
           # picked up by an unexpected later step or cached by mistake.
           find "$RUNNER_TEMP" -type f \( -name "*.p8" -o -name "*.p12" -o -name "*.mobileprovision" -o -name "AuthKey_*.p8" \) -delete 2>/dev/null || true
-          rm -rf ~/Library/MobileDevice/Provisioning\ Profiles/*.mobileprovision 2>/dev/null || true
+          # Our own Mac keeps its profiles: other work on it signs with them.
+          if [ "$RUNNER_ENVIRONMENT" = "github-hosted" ]; then
+            rm -rf ~/Library/MobileDevice/Provisioning\ Profiles/*.mobileprovision 2>/dev/null || true
+          else
+            rm -rf apps/ios-app/Hangs/build "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/bin"
+          fi

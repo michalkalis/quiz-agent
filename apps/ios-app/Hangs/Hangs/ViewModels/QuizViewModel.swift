@@ -840,16 +840,19 @@ final class QuizViewModel: ObservableObject {
     /// flow via `defer` so exactly one session is created, mirroring `isSubmittingAnswer`.
     var isStarting = false
 
-    /// #257.5: what covers Home, for the spoken "Start" (`isHomeStartArmed`).
-    /// A change re-syncs the command window at once, so a sheet coming up or
-    /// Home leaving the screen stops the microphone in the same turn.
     /// #257.5: the start Home's Start button (tap or word) has under way, so a
     /// second word or tap in the same breath cannot start a second quiz.
     var homeStartTask: Task<Void, Never>?
 
+    /// #257.5: what covers Home, for the spoken "Start" (`isHomeStartArmed`).
+    /// A change re-syncs the command window at once, so a sheet coming up or
+    /// Home leaving the screen stops the microphone in the same turn.
     var homeVoiceScreen = HomeVoiceScreenState() {
         didSet { if oldValue != homeVoiceScreen { homeVoiceScreenChanged() } }
     }
+
+    /// #117: the pack buttons "Start" may press (`armedPackStart`).
+    var packVoiceTargets: [PackVoiceScreen: PackVoiceTarget] = [:]
 
     // MARK: - Auto-Record State
 
@@ -1272,8 +1275,8 @@ final class QuizViewModel: ObservableObject {
                 try? await self?.audioService.setupQuietListeningSession()
             },
             emitEarcon: { [weak self] in self?.emitEarcon($0) },
-            // #257.5: the spoken "start" on Home takes the Start button's path.
-            startNewQuiz: { [weak self] in _ = self?.startFromHome(byVoice: true) },
+            // #257.5, #117: the spoken "start" presses the visible Start button.
+            startNewQuiz: { [weak self] in self?.startByVoice() },
             startRecording: { [weak self] in await self?.recordingCoordinator.startRecording(trigger: .voiceCommand) },
             repeatQuestion: { [weak self] in await self?.repeatQuestion() },
             skipQuestion: { [weak self] in await self?.submitSkip() },
@@ -1308,7 +1311,7 @@ final class QuizViewModel: ObservableObject {
                 guard let recording = self?.recordingCoordinator, recording.showAnswerConfirmation else { return nil }
                 return recording.readBackText
             },
-            isHomeStartArmed: { [weak self] in self?.isHomeStartArmed ?? false },
+            isHomeStartArmed: { [weak self] in self.map { $0.isHomeStartArmed || $0.armedPackStart != nil } ?? false },
             isCommandOffered: { [weak self] in self?.offersCommand($1, on: $0) ?? true }
         )
     }

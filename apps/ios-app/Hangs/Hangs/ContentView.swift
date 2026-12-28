@@ -224,8 +224,21 @@ struct ContentView: View {
     /// Home's own sheets are reported by HomeView; a start in flight or a quiz
     /// is the quiz state, which the view model reads itself.
     private var homeOnScreenForVoice: Bool {
-        viewModel.quizScreen == .home && navModel.isHomeOnTop && room == nil
-            && !togetherEntry.isSheetUp && !viewModel.showPaywall && !navModel.orderFlowPresented
+        navModel.isHomeOnTop && !navModel.orderFlowPresented && isRootUncoveredForVoice
+    }
+
+    /// #117: the pack screen in front, whose Start quiz button "Start" may press.
+    private var packScreenForVoice: PackVoiceScreen? {
+        guard isRootUncoveredForVoice else { return nil }
+        if navModel.orderFlowPresented { return .orderReady }
+        return navModel.path.last == .myPacks ? .myPacks : nil
+    }
+
+    /// No quiz, game together, sheet or cover from here; the order sheet is
+    /// left to the caller, it has a Start quiz button of its own.
+    private var isRootUncoveredForVoice: Bool {
+        viewModel.quizScreen == .home && room == nil
+            && !togetherEntry.isSheetUp && !viewModel.showPaywall
             && !viewModel.showsMicrophoneExplanation && signInPrompt.presented == nil
             && feedbackPresentation == nil && viewModel.sharedQuizComparison == nil
     }
@@ -303,7 +316,8 @@ struct ContentView: View {
                     orderViewModel: appState.orderPackViewModel,
                     appConfig: appState.appConfig,
                     defaultLanguage: viewModel.settings.language
-                )
+                ),
+                voiceStart: viewModel
             )
         case .allStats:
             ProfileStatsView(viewModel: appState.profileViewModel)
@@ -407,6 +421,7 @@ struct ContentView: View {
                 viewModel: appState.orderPackViewModel,
                 voice: appState.makeFeedbackVoice(for: viewModel),
                 networkService: appState.networkService,
+                voiceStart: viewModel,
                 // A pack just delivered: its size is unknown here and nothing of
                 // it was played, so the start never asks to start over.
                 onPlayPack: { playPack(PackPlay(packId: $0, questionCount: nil)) },
@@ -478,6 +493,9 @@ struct ContentView: View {
         }
         .onChange(of: homeOnScreenForVoice, initial: true) { _, onScreen in
             viewModel.homeVoiceScreen.homeOnScreen = onScreen
+        }
+        .onChange(of: packScreenForVoice, initial: true) { _, screen in
+            viewModel.homeVoiceScreen.packScreen = screen
         }
         .onChange(of: viewModel.quizScreen) { _, _ in
             openPendingInvite()

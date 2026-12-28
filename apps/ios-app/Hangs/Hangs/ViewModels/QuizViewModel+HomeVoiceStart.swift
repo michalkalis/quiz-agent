@@ -21,6 +21,10 @@ struct HomeVoiceScreenState: Equatable {
     /// A sheet of Home's own is up (categories, age, microphone, voice
     /// explanation). Set by HomeView.
     var homeSheetUp = false
+    /// #117: the pack screen in front (My packs pushed, or the order sheet),
+    /// nil when there is none or something from the app's root covers it. Set
+    /// by ContentView.
+    var packScreen: PackVoiceScreen?
 }
 
 extension QuizViewModel {
@@ -28,7 +32,14 @@ extension QuizViewModel {
     /// reason to stop listening at once; the window sync reads this on each
     /// change (`homeVoiceScreen`, Voice switch, quiz state, scene phase).
     var isHomeStartArmed: Bool {
-        guard homeVoiceScreen.homeOnScreen, !homeVoiceScreen.homeSheetUp else { return false }
+        guard homeVoiceScreen.homeOnScreen, !homeVoiceScreen.homeSheetUp, maySayStartBetweenQuizzes else { return false }
+        // The kids' Start is dead until a round is chosen.
+        return !isFamilyModeOn || familyRound != nil
+    }
+
+    /// What Home's Start and a pack's Start quiz (#117) share: no quiz under
+    /// way, voice on, everything already allowed, no alert over the button.
+    var maySayStartBetweenQuizzes: Bool {
         guard quizState == .idle, quizScreen == .home, !isStarting else { return false }
         // Voice is the other side of silent mode (`isHomeVoiceOn`).
         guard isHomeVoiceOn else { return false }
@@ -36,10 +47,8 @@ extension QuizViewModel {
         guard audioService.microphonePermissionStatus == .granted,
               silenceDetectionService.commandAvailability == .ready else { return false }
         // The alerts that sit over Home hold Start too.
-        guard questionShortfall == nil, packRestartOffer == nil,
-              sharedQuizNotice == nil, extraCategoryNotice == nil else { return false }
-        // The kids' Start is dead until a round is chosen.
-        return !isFamilyModeOn || familyRound != nil
+        return questionShortfall == nil && packRestartOffer == nil
+            && sharedQuizNotice == nil && extraCategoryNotice == nil
     }
 
     /// The Start button's way in, for the tap and the spoken word: one path, so
@@ -62,6 +71,11 @@ extension QuizViewModel {
     /// The living Start button's look: the orb while Home listens, then the
     /// short mint flash once the word matched.
     var homeStartLivingState: LivingVoiceButtonState {
+        armedPackStart == nil ? spokenStartState : .idle
+    }
+
+    /// The look of whichever button "Start" would press now.
+    var spokenStartState: LivingVoiceButtonState {
         guard voiceCommandCoordinator.currentCommandScreen == .home,
               voiceCommandCoordinator.commandCapturePhase == .listening else { return .idle }
         if let heard = commandHeard, heard.command == .start, heard.hasFired { return .recognized }

@@ -122,6 +122,9 @@ import os
         var createSessionErrorSparesPackSessions = false
         /// The `packId` of the most recent `createSession` call (nil = free quiz).
         var capturedPackId: String?
+        /// #117: what a pack's quiz opens with, so a UI test can tell it from
+        /// an ordinary one. Nil: `mockResponse`, as for every quiz.
+        var mockPackResponse: QuizResponse?
         /// When > 0, `createSession` throws a transient cold-start error
         /// (`URLError.timedOut`) this many times before succeeding, decrementing
         /// on each call — lets a test assert the FIX3 bounded transient-retry
@@ -327,7 +330,7 @@ import os
             if shouldFail {
                 throw NetworkError.invalidResponse
             }
-            guard let response = mockResponse else {
+            guard let response = (capturedPackId == nil ? nil : mockPackResponse) ?? mockResponse else {
                 throw NetworkError.invalidResponse
             }
             return response

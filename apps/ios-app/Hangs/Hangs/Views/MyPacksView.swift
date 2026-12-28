@@ -22,11 +22,17 @@ struct MyPacksView: View {
     /// #194 C8: the "Create a pack" entry at the bottom of the list (canvas
     /// Bg-MyPacks). Nil in tests and previews, which render the list alone.
     let createPack: MyPacksCreatePack?
+    /// #117: lets "Start" press the one Start quiz button of the list.
+    private let voiceStart: QuizViewModel?
 
-    init(viewModel: MyPacksViewModel, onPlayPack: @escaping (PackPlay) -> Void, createPack: MyPacksCreatePack? = nil) {
+    init(
+        viewModel: MyPacksViewModel, onPlayPack: @escaping (PackPlay) -> Void,
+        createPack: MyPacksCreatePack? = nil, voiceStart: QuizViewModel? = nil
+    ) {
         self.viewModel = viewModel
         self.onPlayPack = onPlayPack
         self.createPack = createPack
+        self.voiceStart = voiceStart
     }
 
     var body: some View {
@@ -62,6 +68,7 @@ struct MyPacksView: View {
             if let createPack {
                 OrderPackFlowView(
                     viewModel: createPack.orderViewModel,
+                    voiceStart: voiceStart,
                     onPlayPack: { onPlayPack(PackPlay(packId: $0, questionCount: nil)) },
                     onClose: { showingOrderFlow = false }
                 )
@@ -143,10 +150,8 @@ struct MyPacksView: View {
     @ViewBuilder
     private func actions(_ order: OrderSnapshot) -> some View {
         if order.isPlayable, let pack = order.packPlay {
-            HangsPrimaryButton(title: "Start quiz", icon: "play.fill", height: 48) {
-                onPlayPack(pack)
-            }
-            .accessibilityIdentifier("myPacks.startQuiz")
+            PackStartButton(packId: pack.packId, height: 48, voice: packVoice) { onPlayPack(pack) }
+                .accessibilityIdentifier("myPacks.startQuiz")
         } else if order.isRetryable {
             // #146: the ONLY in-app way back for a paid order that failed
             // server-side. The order flow's own "Try again" is gone the
@@ -159,6 +164,18 @@ struct MyPacksView: View {
             }
             .accessibilityIdentifier("myPacks.retry")
             .disabled(viewModel.retryingOrderIds.contains(order.orderId))
+        }
+    }
+
+    /// #117: with several playable packs the word would have to guess, so
+    /// nothing listens; a sheet or the retry alert over the list stops it too.
+    private var packVoice: PackStartVoice? {
+        guard viewModel.onlyPlayablePack != nil else { return nil }
+        return voiceStart.map {
+            PackStartVoice(
+                viewModel: $0, screen: .myPacks,
+                isUncovered: !showingOrderFlow && viewModel.retryErrorMessage == nil
+            )
         }
     }
 

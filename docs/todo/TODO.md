@@ -55,7 +55,7 @@
 - [~] **#228 — Vlastný balík vždy plný**: prehĺbenie témy a doplnenie z knižnice sú v kóde, ale vypnuté. Skúška na piatich témach (26. 12., predplatné) ich ani raz nepotrebovala. Vyradené otázky sa už nevracajú (228.9, nasadené 27. 12.). Skutočných objednávok je na vyhodnotenie primálo (6), znova pri 20. Ostáva lepší model na kontrolu odpovedateľnosti. [plán](../issues/issue-228-custom-pack-always-full.md)
 - [ ] **#227 — Trubbo Max**: 119,99 € mesačne, 20 vlastných balíkov, robiť po #228 (balík vždy plný). Plán hotový, nezačaté. [plán](../issues/issue-227-trubbo-max.md)
 - [ ] **Vlastný balík: „spokojný / upraviť zadanie“** po prvej otázke, vrátane vrátenia peňazí. Prieskum, nadväzuje na #182 — hrať hneď po prvej otázke. [plán](../issues/issue-182-incremental-pack-play.md)
-- [ ] **#117 — Hlasové „štart“ spustí balík, na ktorý sa pozeráš**. [plán](../issues/issue-117-voice-start-pack-context.md)
+- [x] **#117 — Hlasové „štart“ spustí balík, na ktorý sa pozeráš**: hotové 12-28, ide do ďalšej verzie. [plán](../issues/issue-117-voice-start-pack-context.md)
 - [ ] **#245 — Siri veta pre každý režim**: napríklad „Hey Siri, denná výzva v Trubbo“. [rešerš](../research/song-clip-quiz-2026-11-22.md)
 - [ ] **#244 — Rýchle nápovedy**: čoraz ľahšie nápovedy, kto uhádne skôr, má viac bodov. [rešerš](../research/song-clip-quiz-2026-11-22.md)
 - [ ] **#247 — Živý kvíz s tebou na streame**: diváci sa pripoja QR kódom. [rešerš](../research/live-hosted-stream-quiz-2026-11-25.md)

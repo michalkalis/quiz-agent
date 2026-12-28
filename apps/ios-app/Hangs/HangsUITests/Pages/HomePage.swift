@@ -93,6 +93,18 @@ struct HomePage {
         app.staticTexts["home.myPacks.progress"].firstMatch
     }
 
+    /// Home's "Show all" under the packs, then the first Start quiz of the list.
+    func openMyPacks() -> XCUIElement {
+        let showAll = app.buttons["home.myPacks.showAll"]
+        var swipes = 0
+        while !(showAll.waitForExistence(timeout: 2) && showAll.frame.maxY < startQuizButton.frame.minY - 8), swipes < 6 {
+            app.scrollViews.firstMatch.swipeUp()
+            swipes += 1
+        }
+        showAll.waitAndTap()
+        return app.buttons["myPacks.startQuiz"].firstMatch
+    }
+
     /// #205: the daily challenge card's play pill (not played yet).
     var dailyPlayButton: XCUIElement {
         app.buttons["home.daily.play"]

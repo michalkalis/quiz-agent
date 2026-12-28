@@ -1,8 +1,21 @@
 # Issue 117: Voice "start" plays the visible delivered pack (pack-context command routing)
 
-**Triage:** feature · triaged
-**Status:** Filed 2026-07-20 from [#111 — navigation as owned state](issue-111-navigation-owned-state.md) § Execution residual **R1**; founder confirmed the follow-up interactively 2026-07-20. Needs light issue prep (direction + tracks) before implementation.
+**Triage:** feature · done
+**Status:** Done 2026-12-28 (see "What was built"). Earlier: filed 2026-07-20 from [#111 — navigation as owned state](issue-111-navigation-owned-state.md) § Execution residual **R1**; founder confirmed the follow-up interactively 2026-07-20.
 **Created:** 2026-07-20
+
+## What was built (2026-12-28)
+
+The text below is from July. Since 257.5 (Home and living voice buttons) the word was listened for only while Home was in front, so on the pack screens "start" no longer started a wrong quiz, it did nothing.
+
+- **Order ready:** "start" presses the sheet's own Start quiz button, with that pack.
+- **My packs:** the same, only while exactly one pack in the list has a Start quiz button. With several, nothing listens.
+- The button reports itself while it is on screen and uncovered; a sheet, an alert or scrolling it away takes the word back. Neither screen can start an ordinary quiz by voice.
+- Conditions, microphone session and look are Home's (`QuizViewModel+HomeVoiceStart`): Voice on, both permissions already granted, no prompt, no sound, the living button while it listens.
+- A pack played to the end still asks before it starts over.
+- Analytics: the existing voice command event, no new one.
+
+Code: `QuizViewModel+PackVoiceStart.swift`, `PackStartButton.swift`. Tests: `PackVoiceStartTests`, RS-60 (the mock gives a pack its own question, so an ordinary quiz fails the scenario). Not testable on a simulator: how well the microphone hears the word.
 
 ## Why
 

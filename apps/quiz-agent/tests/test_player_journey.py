@@ -179,6 +179,39 @@ async def test_funnel_waits_a_week_and_each_step_needs_the_previous_one(
 
 
 @pytest.mark.asyncio
+async def test_time_that_ran_out_is_not_read_as_a_skip(db_sessionmaker):
+    """The server records both as "skipped". One says the question was dull,
+    the other that the clock is too fast: opposite fixes."""
+    rows = visit("p", "s1", ago(20), answers=3, done=False)
+    for row in rows:
+        if row.name == "answer_evaluated" and row.properties["question_id"] != "q2":
+            row.properties = {**row.properties, "result": "skipped"}
+    rows.append(
+        event(
+            "quick_answer_timed_out",
+            "p",
+            "s1",
+            ago(20, 1),
+            "ios",
+            mode="voice",
+            draft_sent=False,
+        )
+    )
+    rows.append(event("quiz_context", "p", "s1", ago(20), "ios", quick_game=True))
+    rows.append(
+        event("quiz_abandoned", "p", "s1", ago(20, 2), "ios", reason="end_quiz")
+    )
+    r = await _report(db_sessionmaker, rows)
+    assert r.answer_kinds == Counter(correct=1, late=1, skipped=1)
+    assert r.first_question.stayed == {"skipped": m.Share(1, 1)}
+    assert r.difficulty["easy"] == m.Share(1, 1)
+    played = r.stories[0].rounds[0]
+    assert (played.results, played.timed, played.timeouts, played.seconds) == (
+        ("skipped", "skipped", "correct"), True, 1, 90.0,
+    )  # fmt: skip
+
+
+@pytest.mark.asyncio
 async def test_page_shows_shares_but_never_who_played(db_sessionmaker):
     """The page leaves the server; an id on it would tie a person to habits."""
     rows = visit("secret-player-id", "secret-session", ago(20))

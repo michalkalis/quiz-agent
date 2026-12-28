@@ -354,26 +354,56 @@ def days_word(n: int) -> str:
     return "o deň" if n == 1 else f"o {n} dni" if n < 5 else f"o {n} dní"
 
 
+RESULT = {
+    "correct": ("✓", "ok", "správne"),
+    "incorrect": ("✕", "no", "nesprávne"),
+    "partially_correct": ("≈", "ok", "čiastočne správne"),
+    "skipped": ("↷", "sk", "bez odpovede"),
+}
+ANSWER = {
+    "correct": "Správne",
+    "wrong": "Nesprávne",
+    "skipped": "Preskočené",
+    "late": "Vypršal čas",
+}
+
+
+def marks(results: tuple[str, ...]) -> str:
+    """One sign per question, in the order played."""
+    out = "".join(
+        f'<i class="m {cls}" data-tip="{i}. otázka: {name}">{sign}</i>'
+        for i, (sign, cls, name) in enumerate(
+            (RESULT.get(x, ("?", "sk", "neznáme")) for x in results), 1
+        )
+    )
+    return f'<span class="marks">{out}</span>' if out else ""
+
+
 def story(s: Story) -> str:
     """One player's rounds as a row of small cards, oldest first."""
     cards = []
     for r in s.rounds[:12]:
         planned = f" z {r.planned}" if r.planned else ""
-        notes = [f"{r.answers}{planned} otázok", f"{r.correct} správne"]
+        notes = [f"{r.answers}{planned} otázok"]
+        if r.timed:
+            notes.append("na čas")
+        if r.timeouts:
+            notes.append(f"čas vypršal {r.timeouts}×")
         if r.voice_answers or r.voice_failed:
             notes.append(f"hlasom {r.voice_answers}")
         if r.voice_failed:
             notes.append(f"hlas zlyhal {r.voice_failed}×")
         end, color = END[r.end]
+        after = f" po {_wait(r.seconds)}" if r.seconds is not None else ""
         cards.append(
             f"<li><small>{days_word(r.day_after)}</small>"
             f"<b>{e(KIND.get(r.kind or '?', r.kind or '?'))}</b>"
-            f"<span>{e(', '.join(notes))}</span>"
-            f'<span><i class="dot {color}"></i>{e(end)}</span></li>'
+            f"{marks(r.results)}<span>{e(', '.join(notes))}</span>"
+            f'<span><i class="dot {color}"></i>{e(end)}{after}</span></li>'
         )
     if len(s.rounds) > 12:
         cards.append(f"<li><b>a ďalších {len(s.rounds) - 12}</b></li>")
-    marks = [
+    tags = [
         label
         for on, label in (
             (s.limit, "narazil na limit"),
@@ -384,14 +414,14 @@ def story(s: Story) -> str:
     ]
     if not s.rounds:
         did = [HABIT[x].lower() for x in s.first_day_events if x in HABIT]
-        marks.append(
+        tags.append(
             "kvíz nespustil" + (f" ({', '.join(did)})" if did else ", nič iné neskúsil")
         )
     head = (
         f"{s.first_day:%-d. %-m.}, {LANGUAGE.get(s.language, s.language)}, "
         f"verzia {s.app_version}"
     )
-    tail = f" · {', '.join(marks)}" if marks else ""
+    tail = f" · {', '.join(tags)}" if tags else ""
     return (
         f'<div class="story"><p>{e(head)}{e(tail)}</p>'
         + (f"<ol>{''.join(cards)}</ol>" if cards else "")
@@ -429,7 +459,9 @@ def body(r: Report, audience: str) -> str:
             ),
             tile("Noví za 7 dní", num(r.new_7), f"týždeň predtým {r.new_7_before}"),
             tile(
-                "Hrali za 28 dní", num(r.active_28), f"z {num(r.players)} za celý čas"
+                "Hrali za 28 dní",
+                num(r.active_28),
+                f"z {num(r.played)}, čo hrali niekedy",
             ),
             tile(
                 "Od otvorenia po odpoveď",
@@ -471,7 +503,8 @@ def body(r: Report, audience: str) -> str:
         section(
             "Poslední hráči, jeden po druhom",
             "Bez mena a bez čísla hráča. Kým je ich málo, povie toto viac než percentá: "
-            "vidno, kde presne kto skončil.",
+            "vidno, kde presne kto skončil. ✓ správne, ✕ nesprávne, ↷ bez odpovede (preskočená "
+            "alebo vypršal čas).",
             "".join(story(x) for x in r.stories[:10]),
             details("Ďalší", "".join(story(x) for x in r.stories[10:]))
             if len(r.stories) > 10
@@ -556,6 +589,30 @@ def body(r: Report, audience: str) -> str:
             else "",
         ),
         section(
+            "Úplne prvá otázka",
+            "Ako dopadla prvá otázka, ktorú hráč v Trubbe dostal, a či pokračoval druhou.",
+            table(
+                ["Prvá otázka", "Hráčov", "Pokračovali druhou"],
+                [
+                    [
+                        e(RESULT.get(k, ("", "", "neznáme"))[2].capitalize()),
+                        str(n),
+                        cases(r.first_question.stayed[k]),
+                    ]
+                    for k, n in r.first_question.results.most_common()
+                ],
+            ),
+        ),
+        section(
+            "Ako dopadnú otázky",
+            "Všetky otázky, ktoré hráči dostali.",
+            *(
+                bar(ANSWER[k], Share(r.answer_kinds[k], r.answer_kinds.total()))
+                for k in ANSWER
+                if r.answer_kinds[k]
+            ),
+        ),
+        section(
             "Priebeh kvízu",
             "Koľko spustených kvízov sa dostalo aspoň po danú otázku a ako skončili.",
             *(bar(f"{k}. otázka", s) for k, s in r.survival if s.n),
@@ -612,7 +669,7 @@ def body(r: Report, audience: str) -> str:
         ),
         section(
             "Otázky",
-            "Či štítok obťažnosti sedí s tým, ako ľudia naozaj odpovedajú.",
+            "Podiel správnych, keď hráč odpovedal. Preskočené sa nerátajú.",
             *(
                 bar(DIFFICULTY[k].capitalize(), r.difficulty[k], "s2")
                 for k in ("easy", "medium", "hard")
@@ -678,6 +735,8 @@ th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
 .story{border-top:1px solid var(--line);padding:12px 0}.story p{margin:0;font-size:15px}
 .story ol{list-style:none;margin:8px 0 0;padding:0;display:flex;gap:8px;overflow-x:auto}
 .story li{flex:0 0 150px;background:var(--bg);border-radius:12px;padding:9px 11px;font-size:13px;display:flex;flex-direction:column}
+.marks{display:flex;flex-wrap:wrap;gap:3px;margin:5px 0}.m{font-style:normal;font-size:11px;line-height:17px;width:17px;text-align:center;
+border-radius:5px;border:1px solid var(--line);color:var(--ink)}.ok{border-color:#0aac23}.no{border-color:#dc3c3d}.sk{color:var(--ink2)}
 .story small,.story span{color:var(--ink2)}.s7{background:#6a4ce2}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}

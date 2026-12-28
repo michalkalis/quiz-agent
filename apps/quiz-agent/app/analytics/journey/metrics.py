@@ -583,12 +583,48 @@ def odd_questions(data: Data, min_answers: int = 8, limit: int = 12):
     )
 
 
+def answer_kinds(data: Data) -> Counter:
+    """What becomes of the questions people see. The server cannot tell a tap on
+    "skip" from time that ran out, only the app can."""
+    out: Counter = Counter()
+    timeouts = {r.session_id: r.timeouts for r in data.rounds}
+    for x in data.plays:
+        late = min(x.skipped, timeouts.get(x.session_id, 0))
+        out["correct"] += x.correct
+        out["late"] += late
+        out["skipped"] += x.skipped - late
+        out["wrong"] += x.answers - x.correct - x.skipped
+    return +out
+
+
+@dataclass(frozen=True)
+class FirstQuestion:
+    """The very first question of a player's life in the app."""
+
+    results: Counter
+    stayed: dict[str, Share]  # result -> went on to a second question
+
+
+def first_question(data: Data) -> FirstQuestion:
+    first: dict[str, Play] = {}
+    for x in sorted(data.plays, key=lambda x: x.first_at):
+        first.setdefault(x.pid, x)
+    by: dict[str, list[Play]] = defaultdict(list)
+    for x in first.values():
+        by[x.results[0]].append(x)
+    return FirstQuestion(
+        Counter({k: len(v) for k, v in by.items()}),
+        {k: share(v, lambda x: x.answers > 1) for k, v in by.items()},
+    )
+
+
 def difficulty_truth(data: Data) -> dict[str, Share]:
+    """Right answers among the questions somebody tried to answer."""
     out: dict[str, list[int]] = defaultdict(lambda: [0, 0])
     for q in data.questions:
         if q.difficulty:
             out[q.difficulty][0] += q.correct
-            out[q.difficulty][1] += q.answers
+            out[q.difficulty][1] += q.answers - q.skipped
     return {k: Share(*v) for k, v in out.items()}
 
 
@@ -602,6 +638,10 @@ class StoryRound:
     planned: int | None
     voice_answers: int
     voice_failed: int
+    results: tuple[str, ...]
+    timed: bool
+    timeouts: int
+    seconds: float | None
     end: str  # as in round_ends, or "guest" for somebody else's game
 
 
@@ -665,6 +705,10 @@ def stories(data: Data, newest: int = 40) -> list[Story]:
                         planned=r.max_questions if r else None,
                         voice_answers=x.voice_answers if x else 0,
                         voice_failed=failed[p.pid, sid],
+                        results=x.results if x else (),
+                        timed=r.timed if r else False,
+                        timeouts=r.timeouts if r else 0,
+                        seconds=r.seconds if r else None,
                         end=round_end(r) if r else "guest",
                     ),
                 )
@@ -717,6 +761,9 @@ class Report:
     odd: tuple[list, list, list]
     difficulty: dict[str, Share]
     stories: list[Story]
+    played: int
+    answer_kinds: Counter
+    first_question: FirstQuestion
 
 
 def build(data: Data, now: datetime) -> Report:
@@ -785,4 +832,7 @@ def build(data: Data, now: datetime) -> Report:
         odd=odd_questions(data),
         difficulty=difficulty_truth(data),
         stories=stories(data),
+        played=len(days),
+        answer_kinds=answer_kinds(data),
+        first_question=first_question(data),
     )

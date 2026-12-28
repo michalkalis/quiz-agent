@@ -65,6 +65,8 @@ class Play:
     correct: int
     skipped: int
     voice_answers: int
+    results: tuple[str, ...]  # result of each question, in the order played
+    first_difficulty: str | None
 
 
 @dataclass(frozen=True)
@@ -83,6 +85,9 @@ class Round:
     error_shown: bool
     audio_route: str | None
     silent: bool
+    timed: bool  # the game against the clock was on
+    timeouts: int  # questions whose time ran out; the server calls them skipped
+    seconds: float | None  # from the start to the recorded end
 
 
 @dataclass(frozen=True)
@@ -186,7 +191,8 @@ async def _plays(session, pids) -> list[Play]:
         + """
 , ans AS (
   SELECT DISTINCT ON (pid, session_id, p->>'question_id')
-         pid, session_id, occurred_at, p->>'result' AS result, p->>'route' AS route
+         pid, session_id, occurred_at, p->>'result' AS result, p->>'route' AS route,
+         p->>'difficulty' AS difficulty
   FROM ev
   WHERE name = 'answer_evaluated' AND pid = ANY(:pids) AND session_id IS NOT NULL
   ORDER BY pid, session_id, p->>'question_id', occurred_at DESC, received_at DESC
@@ -195,11 +201,14 @@ SELECT pid, session_id, (min(occurred_at) AT TIME ZONE :zone)::date,
        min(occurred_at), count(*),
        count(*) FILTER (WHERE result = 'correct'),
        count(*) FILTER (WHERE result = 'skipped'),
-       count(*) FILTER (WHERE route = 'voice')
+       count(*) FILTER (WHERE route = 'voice'),
+       array_agg(coalesce(result, '?') ORDER BY occurred_at),
+       (array_agg(difficulty ORDER BY occurred_at))[1]
 FROM ans GROUP BY pid, session_id
 """
     )
-    return [Play(*r) for r in await _rows(session, sql, pids=pids, zone=ZONE)]
+    rows = await _rows(session, sql, pids=pids, zone=ZONE)
+    return [Play(*r[:8], tuple(r[8]), r[9]) for r in rows]
 
 
 async def _rounds(session, pids) -> list[Round]:
@@ -218,9 +227,16 @@ async def _rounds(session, pids) -> list[Round]:
          bool_or(name = 'error_shown') AS err,
          max(p->>'audio_route') FILTER (WHERE name = 'quiz_context') AS route,
          coalesce(bool_or((p->>'silent_mode') = 'true')
-                  FILTER (WHERE name = 'quiz_context'), false) AS silent
+                  FILTER (WHERE name = 'quiz_context'), false) AS silent,
+         coalesce(bool_or((p->>'quick_game') = 'true')
+                  FILTER (WHERE name = 'quiz_context'), false) AS timed,
+         count(*) FILTER (WHERE name = 'quick_answer_timed_out'
+                          AND (p->>'draft_sent') IS DISTINCT FROM 'true') AS timeouts,
+         min(occurred_at) FILTER (WHERE name IN ('quiz_completed', 'quiz_abandoned'))
+           AS ended_at
   FROM ev
-  WHERE name IN ('quiz_completed', 'quiz_abandoned', 'error_shown', 'quiz_context')
+  WHERE name IN ('quiz_completed', 'quiz_abandoned', 'error_shown', 'quiz_context',
+                 'quick_answer_timed_out')
     AND session_id IN (SELECT session_id FROM s)
   GROUP BY session_id
 )
@@ -228,7 +244,9 @@ SELECT s.pid, s.session_id, s.occurred_at, s.p->>'game_kind', s.p->>'language',
        CASE WHEN jsonb_typeof(s.p->'max_questions') = 'number'
             THEN (s.p->>'max_questions')::float::int END,
        rest.completed, rest.abandon, coalesce(rest.abandoned, false),
-       coalesce(rest.err, false), rest.route, coalesce(rest.silent, false)
+       coalesce(rest.err, false), rest.route, coalesce(rest.silent, false),
+       coalesce(rest.timed, false), coalesce(rest.timeouts, 0),
+       extract(epoch FROM rest.ended_at - s.occurred_at)::float
 FROM s LEFT JOIN rest USING (session_id)
 """
     )

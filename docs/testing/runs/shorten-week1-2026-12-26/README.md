@@ -1,6 +1,6 @@
 # #261 — priame, jednoduché otázky: prvá týždenná dávka (2026-12-26)
 
-Do produkcie sa zatiaľ nič nezapísalo. Prepis, kontroly aj skúška išli z predplatného, platené kľúče boli vypnuté.
+**Zapísané v produkcii 2026-12-28 po súhlase foundera.** Prepis, kontroly aj skúška išli z predplatného, platené kľúče boli vypnuté.
 
 ## Skrátenie
 
@@ -25,7 +25,20 @@ Opravy sú písané ručne (`fix/texts.py`), kontrola významu je iné zadanie (
 
 Prešlo 160 (`fix/fixes-passed.json`), neprešlo 38 (`fix/held.json`, treba druhé kolo). Pri zápise bežia brány znova, výsledok sa môže o pár otázok líšiť.
 
-## Zápis (po súhlase)
+## Výsledok zápisu (2026-12-28)
+
+| | pripravené | zapísané | zadržané |
+|---|---|---|---|
+| skrátené otázky | 580 | 394 (en 184, cs 102, sk 100, uk 8) | 186: fakty 149, jazyk 35, iné 2 |
+| #238 — brány kvality otázok: sk/cs jazyk | 89 | 79 | 10 |
+| detské otázky | 90 | 86 | 4 |
+| #259 — krátke možnosti | 19 | 16 | 3 |
+
+Spolu 575 zapísaných, z toho 165 vrátených do hry. Kontrola v databáze (`run.sh verify`): každý zapísaný text je schválený presne v tomto znení a má nový vyhľadávací vektor, žiadna zadržaná otázka sa nezmenila. Opravy zahŕňajú druhé kolo (`fix/round2.json`).
+
+**Zadržané skrátené otázky hrajú ďalej v starom znení.** Pri 106 našla dnešná kontrola faktov nález: 86 len vo vysvetlení, 20 v otázke alebo odpovedi. Zoznam s nálezmi: `not-written.json`. Čo s nimi, rozhodne founder.
+
+## Postup zápisu
 
 - skrátené: `shorten_questions.py apply --factcheck subscription --paid-sample 0 --execute`, po 100;
 - opravy: `apply_reviewed_fixes.py --fixes-file fix/fixes-passed.json --factcheck subscription --paid-sample 0 --execute`.

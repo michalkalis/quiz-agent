@@ -1,0 +1,655 @@
+{
+ "fixes": [
+  {
+   "group": "language",
+   "id": "745730ed-d84f-4535-be22-c3e0a963d4d2",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Dve čerešne na stopke sú logom klubu už od sedemdesiatych rokov. Dnes sa s nimi predáva všetko od uterákov po hotelové izby.",
+   "new": "Dve čerešne sú symbolom klubu Pacha na Ibize."
+  },
+  {
+   "group": "language",
+   "id": "745730ed-d84f-4535-be22-c3e0a963d4d2",
+   "lang": "sk",
+   "field": "question",
+   "old": "Logo ibizského klubu Pacha poznajú ľudia na celom svete z tričiek aj tašiek. Tvorí ho dvojica červeného ovocia. Sú to jahody, maliny, alebo čerešne?",
+   "new": "Aké ovocie má v logu ibizský klub Pacha?"
+  },
+  {
+   "group": "language",
+   "id": "5eeeb715-57c1-4072-80be-1fa7bf6a8c67",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Byl to koncept Lincoln Futura, který na autosalonech nikoho moc nezaujal. Úpravce George Barris ho prý koupil za symbolický dolar a předělal ho za pár týdnů.",
+   "new": "Byl to koncept Lincoln Futura. Do podoby Batmobilu ho přestavěl George Barris."
+  },
+  {
+   "group": "language",
+   "id": "5eeeb715-57c1-4072-80be-1fa7bf6a8c67",
+   "lang": "cs",
+   "field": "question",
+   "old": "Slavný Batmobil ze seriálu s Adamem Westem nepostavili od nuly. Upravili ho z vystavovacího prototypu jedné automobilky, který nikdy nešel do výroby. Které značky ten prototyp byl?",
+   "new": "Která automobilka postavila prototyp, ze kterého vznikl Batmobil pro seriál s Adamem Westem?"
+  },
+  {
+   "group": "language",
+   "id": "831c622b-09c6-483d-ba4b-d8c8ea582250",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "William Moulton Marston zjistil, že když člověk lže, stoupá mu krevní tlak, a podílel se tak na vzniku detektoru lži. Myšlenku pak přenesl do komiksu jako laso pravdy.",
+   "new": "William Moulton Marston vymyslel test krevního tlaku, který se stal součástí detektoru lži."
+  },
+  {
+   "group": "language",
+   "id": "831c622b-09c6-483d-ba4b-d8c8ea582250",
+   "lang": "cs",
+   "field": "question",
+   "old": "Wonder Woman nosí kouzelné laso. Kdo se do něj chytí, musí mluvit pravdu. Její autor byl psycholog a pracoval na vývoji přístroje se stejným účelem. Jakého?",
+   "new": "Autor Wonder Woman, která nosí laso pravdy, pomáhal vyvinout přístroj se stejným účelem. Který přístroj to byl?"
+  },
+  {
+   "group": "language",
+   "id": "d273536f-7683-4d66-92cb-ace0d59bcb47",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Bahno vzniká z jemných naplavenín Váhu, ktoré roky „dozrievajú“ v horúcej sírnej termálnej vode. Preto ho kúpele ťažia práve v okolí starého koryta tejto rieky.",
+   "new": "Bahno vzniká hlavne z jemných naplavenín Váhu."
+  },
+  {
+   "group": "language",
+   "id": "d273536f-7683-4d66-92cb-ace0d59bcb47",
+   "lang": "sk",
+   "field": "question",
+   "old": "Slávne piešťanské liečivé bahno nepochádza z močiara. Sú to usadeniny rieky, ktoré nasiakli horúcou minerálnou vodou. Ktorej rieky?",
+   "new": "Ktorá rieka prináša usadeniny, z ktorých vzniká piešťanské liečivé bahno?"
+  },
+  {
+   "group": "language",
+   "id": "4a84ef59-0204-45cc-98f9-c1c248dc78bd",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Merkur se v Policích nad Metují vyrábí už od dvacátých let minulého století. Dodnes je to jedna z mála kovových stavebnic na světě, která se stále vyrábí v původní podobě.",
+   "new": "Stavebnice Merkur se vyrábějí v Polici nad Metují."
+  },
+  {
+   "group": "language",
+   "id": "4a84ef59-0204-45cc-98f9-c1c248dc78bd",
+   "lang": "cs",
+   "field": "question",
+   "old": "Kovové stavebnice Merkur se celé generace vyrábějí v jednom východočeském městečku nedaleko Adršpašských skal. Jeho jméno zní stejně jako nábytek, na který si dáváte knihy. Které město to je?",
+   "new": "Které východočeské město je domovem stavebnic Merkur?"
+  },
+  {
+   "group": "language",
+   "id": "31876aba-a312-49b8-824c-38d4ea4771b2",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Celý Arrakis vrátane dún vznikol pod strechou na Barrandove, oblohu tvorili obrovské maľované pozadia. Do Prahy sa štáb vrátil aj pri pokračovaní o tri roky neskôr.",
+   "new": "Celý minisériál vznikol pod strechou pražských ateliérov Barrandov."
+  },
+  {
+   "group": "language",
+   "id": "31876aba-a312-49b8-824c-38d4ea4771b2",
+   "lang": "sk",
+   "field": "question",
+   "old": "Americký minisériál Duna z roku 2000 nenakrúcali na žiadnej púšti. Piesok navozili do ateliérov v Prahe, kde vznikli aj desiatky československých filmov a rozprávok. Ako sa tieto ateliéry volajú?",
+   "new": "Ako sa volajú pražské ateliéry, kde nakrútili americký minisériál Duna z roku 2000?"
+  },
+  {
+   "group": "language",
+   "id": "a30c8585-0886-4703-8d0a-5aa87db8fc11",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Z rodičov sa stanú prasatá a Čihiro ich musí medzi celým stádom spoznať. Mijazaki tak podľa vlastných slov kritizoval ľudí, ktorí sa nevedia ovládať pri jedle.",
+   "new": "Z rodičov sa stanú prasatá a Čihiro ich musí zachrániť."
+  },
+  {
+   "group": "language",
+   "id": "a30c8585-0886-4703-8d0a-5aa87db8fc11",
+   "lang": "sk",
+   "field": "question",
+   "old": "V Mijazakiho filme o dievčatku Čihiro rodičia bez dovolenia zjedia hostinu pre duchov a premenia sa na zvieratá. Na aké? Na žaby, na prasatá, alebo na vrany?",
+   "new": "Na aké zvieratá sa premenia rodičia dievčatka Čihiro v Mijazakiho filme?"
+  },
+  {
+   "group": "language",
+   "id": "5376fb80-b439-4e6a-bb2d-3a2db117e36e",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Je to slavné zahrání při startu Macintoshe. Steve Jobs přitom tehdy vedl Pixar a zároveň Apple.",
+   "new": "Je to slavný zvuk startujícího Macintoshe."
+  },
+  {
+   "group": "language",
+   "id": "5376fb80-b439-4e6a-bb2d-3a2db117e36e",
+   "lang": "cs",
+   "field": "question",
+   "old": "Ve filmu VALL-I se malý robot ráno dobije ze slunce a vydá zvuk, který miliony lidí znají z kanceláře. Při zapnutí počítačů jaké značky se ozývá?",
+   "new": "Robot VALL-I vydá po dobití zvuk startujícího počítače. Od které značky?"
+  },
+  {
+   "group": "language",
+   "id": "57f8d6b0-8e56-402f-bb1f-f97509abfe58",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Dumbledore je staroanglicky čmelák. Překladatel Pavel Medek to bzučení zachránil i v češtině, když z něj udělal Brumbála.",
+   "new": "Rowlingová si představovala, jak si Brumbál pro sebe brouká."
+  },
+  {
+   "group": "language",
+   "id": "57f8d6b0-8e56-402f-bb1f-f97509abfe58",
+   "lang": "cs",
+   "field": "question",
+   "old": "Původní jméno Dumbledore je staré anglické slovo pro jeden druh hmyzu. Autorka si ředitele Bradavic totiž představovala, jak si pořád něco brouká. O jaký hmyz jde?",
+   "new": "Který hmyz se staroanglicky řekne dumbledore?"
+  },
+  {
+   "group": "language",
+   "id": "180feb12-5836-45e3-9200-2b4c302444e5",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Zakladatel Dr. Motte vyrazil do ulic jen s asi stovkou a půl kamarádů a jednou dodávkou s hudbou. Z toho za deset let vyrostla největší taneční akce na světě.",
+   "new": "Na první ročník přišlo asi sto padesát lidí z technoscény."
+  },
+  {
+   "group": "language",
+   "id": "180feb12-5836-45e3-9200-2b4c302444e5",
+   "lang": "cs",
+   "field": "question",
+   "old": "Love Parade později táhla Berlínem přes milion lidí. Kolik jich ale přišlo na úplně první ročník?",
+   "new": "Kolik lidí přišlo na úplně první ročník Love Parade v Berlíně?"
+  },
+  {
+   "group": "language",
+   "id": "db372878-4a53-4ef5-b257-310131d2fd13",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Zpívá sama Lola, tedy Franka Potente. Režisér chtěl, aby hudba a hrdinka zněly jako jeden člověk, a tak ji postavil i k mikrofonu.",
+   "new": "Skladbu Believe zpívá sama představitelka Loly Franka Potente."
+  },
+  {
+   "group": "language",
+   "id": "db372878-4a53-4ef5-b257-310131d2fd13",
+   "lang": "cs",
+   "field": "question",
+   "old": "Techno, které v Lola běží o život žene hrdinku ulicemi Berlína, napsal režisér Tom Tykwer spolu s kolegy. Do písniček ale nazpíval hlas, který diváci znají z plátna. Kdo zpívá?",
+   "new": "Kdo zpívá v technu, které slyšíte ve filmu Lola běží o život?"
+  },
+  {
+   "group": "language",
+   "id": "539f52bd-3ec4-4d24-83e8-baa145db08b8",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Ovladač neměl dost proudu na motorek s vibracemi, a tak Rumble Pak potřeboval dvě vlastní tužkové baterie AAA.",
+   "new": "Rumble Pak potřeboval dvě vlastní baterie."
+  },
+  {
+   "group": "language",
+   "id": "539f52bd-3ec4-4d24-83e8-baa145db08b8",
+   "lang": "cs",
+   "field": "question",
+   "old": "Vibrace do ovladačů přinesl v 90. letech Rumble Pak, malý modul, který se zastrčil do ovladače Nintenda 64. Co do něj musel hráč vložit, aby se vůbec třásl?",
+   "new": "Co potřeboval vibrační modul Rumble Pak v ovladači Nintenda 64, aby fungoval?"
+  },
+  {
+   "group": "language",
+   "id": "7c2f3403-a4a1-435b-a037-1e1025fcc7f5",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Nahraný hlas byl na tehdejších kazetách nesmírně drahý na paměť, takže to krátké zvolání sebralo zhruba osminu celé hry. Tvůrci ho přesto nechali, protože se hned stalo poznávacím znamením Segy.",
+   "new": "Podle tvůrce hry Yujiho Naky zabral nahraný hlas osminu celé kazety."
+  },
+  {
+   "group": "language",
+   "id": "7c2f3403-a4a1-435b-a037-1e1025fcc7f5",
+   "lang": "cs",
+   "field": "question",
+   "old": "Hra Sonic the Hedgehog na Mega Drivu začíná krátkým zpívaným „SEGA!“. Kolik místa na kazetě ten dvouvteřinový výkřik zabral?",
+   "new": "Kolik místa na kazetě zabral zpívaný výkřik „SEGA!“ ve hře Sonic the Hedgehog?"
+  },
+  {
+   "group": "language",
+   "id": "a262b4bd-afa0-426a-8a7a-7c7fb0753ea6",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Ve Šestém smyslu z roku 1999 hrála Annu, ženu psychologa, který se snaží pomoct malému chlapci. Film přinesl M. Night Shyamalanovi šest nominací na Oscara.",
+   "new": "V Šestém smyslu z roku 1999 hrála Annu, ženu psychologa, který se snaží pomoct malému chlapci."
+  },
+  {
+   "group": "language",
+   "id": "a262b4bd-afa0-426a-8a7a-7c7fb0753ea6",
+   "lang": "cs",
+   "field": "question",
+   "old": "Olivia Williams hraje v Duně: Proroctví jednu ze sester Harkonnenových. V jednom z nejslavnějších duchařských filmů devadesátých let hrála manželku dětského psychologa, kterého ztvárnil Bruce Willis. O jaký film jde?",
+   "new": "Ve kterém slavném duchařském filmu hrála Olivia Williams manželku postavy Bruce Willise?"
+  },
+  {
+   "group": "language",
+   "id": "a262b4bd-afa0-426a-8a7a-7c7fb0753ea6",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "Šestý smysl",
+   "new": "V Šestém smyslu"
+  },
+  {
+   "group": "language",
+   "id": "a262b4bd-afa0-426a-8a7a-7c7fb0753ea6",
+   "lang": "cs",
+   "field": "alternative_answers",
+   "old": [
+    "The Sixth Sense"
+   ],
+   "new": [
+    "The Sixth Sense",
+    "Šestý smysl"
+   ]
+  },
+  {
+   "group": "language",
+   "id": "9d35525e-3464-476c-bd94-ce22072042ae",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Proroctví se natáčelo hlavně v budapešťských ateliérech a pouštní záběry vznikaly v Jordánsku. Maďarská metropole se díky Duně stala druhým domovem Arrakis.",
+   "new": "Seriál se natáčel hlavně v budapešťských ateliérech Origo, kde vznikaly i filmové Duny."
+  },
+  {
+   "group": "language",
+   "id": "9d35525e-3464-476c-bd94-ce22072042ae",
+   "lang": "cs",
+   "field": "question",
+   "old": "Starší seriálová Duna z roku 2000 se točila v Praze. HBO pro Duna: Proroctví vybralo studia v jiném středoevropském hlavním městě, jen pár hodin cesty od nás. Ve kterém?",
+   "new": "Jak se jmenuje středoevropské hlavní město, kde se natáčel seriál Duna: Proroctví?"
+  },
+  {
+   "group": "language",
+   "id": "181d3ec1-fc97-4ebc-8021-189649928cf7",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Herbert hodně četl o beduínech a jejich kodexu cti, pohostinnosti a hospodaření s každou kapkou vody. Do Fremenů pak přenesl i spoustu arabských slov.",
+   "new": "Pouštní lid z Duny, Fremeni, má předlohu v beduínech a v africkém národu Sanů."
+  },
+  {
+   "group": "language",
+   "id": "181d3ec1-fc97-4ebc-8021-189649928cf7",
+   "lang": "cs",
+   "field": "question",
+   "old": "Pouštní lid z Duny umí přežít tam, kde by nikdo jiný nevydržel, a pouští se pohybuje po celých kmenech. Podle kterých skutečných kočovníků z arabských pouští je Frank Herbert vymyslel?",
+   "new": "Kteří skuteční kočovníci z arabských pouští byli předlohou pro pouštní lid v Duně?"
+  },
+  {
+   "group": "language",
+   "id": "873a8ec5-e829-43be-8e6d-f308060d0286",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Nakladatelství Chilton se živilo hlavně dílenskými manuály k autům. Duna u něj byla spíš sázka do loterie, která ale vyšla.",
+   "new": "Nakladatelství Chilton proslulo hlavně příručkami na opravy aut."
+  },
+  {
+   "group": "language",
+   "id": "873a8ec5-e829-43be-8e6d-f308060d0286",
+   "lang": "cs",
+   "field": "question",
+   "old": "Nejslavnější sci-fi román všech dob nakonec nevydalo žádné literární nakladatelství. Duna vyšla u firmy, kterou lidé znali z úplně jiných knih. Z jakých?",
+   "new": "Nakladatelství, které vydalo Dunu, lidé znali z úplně jiných knih. Co to bylo za knihy?"
+  },
+  {
+   "group": "language",
+   "id": "ae5b4834-7cfb-4045-98ac-5559556fef42",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Štáb nakrúcal na ostrove Oahu a herci kvôli tomu trávili celé dni v teplom mori a vlhkej džungli.",
+   "new": "Štáb nakrúcal na ostrove Oahu."
+  },
+  {
+   "group": "language",
+   "id": "ae5b4834-7cfb-4045-98ac-5559556fef42",
+   "lang": "sk",
+   "field": "question",
+   "old": "Aréna vo Vražednej pomste je tropický ostrov s plážou, slanou vodou a hustou džungľou. Natočili ju v skutočnej prírode, aj keď v Amerike. V ktorom americkom štáte?",
+   "new": "Ktorý americký štát poskytol pláže a džungľu pre arénu vo filme Vražedná pomsta?"
+  },
+  {
+   "group": "language",
+   "id": "405c055e-555b-4846-84ab-f96c70831188",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Kráľ Kamehameha Prvý zjednotil Havajské ostrovy. Toriyamovi meno pre útok vraj navrhla jeho manželka, lebo jej znelo silno.",
+   "new": "Kráľ Kamehameha Prvý zjednotil Havajské ostrovy."
+  },
+  {
+   "group": "language",
+   "id": "405c055e-555b-4846-84ab-f96c70831188",
+   "lang": "sk",
+   "field": "question",
+   "old": "Gokuov najslávnejší útok v Dragon Balle, Kamehameha, znie ako vymyslený bojový pokrik. V skutočnosti nesie meno skutočného kráľa. Ktorému súostroviu vládol?",
+   "new": "Ktoré súostrovie zjednotil kráľ, podľa ktorého sa volá Gokuov útok Kamehameha?"
+  },
+  {
+   "group": "language",
+   "id": "9ff29eee-ea5a-4666-a540-c8451950a255",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Producenti Casino Royale vraj Cavilla zvažovali do poslednej chvíle. O pár rokov neskôr si zahral aspoň agenta v Krycie meno U.N.C.L.E. a britského špióna aj v Mission: Impossible – Fallout.",
+   "new": "Producenti filmu Casino Royale Cavilla vážne zvažovali, no chceli staršieho Bonda."
+  },
+  {
+   "group": "language",
+   "id": "9ff29eee-ea5a-4666-a540-c8451950a255",
+   "lang": "sk",
+   "field": "question",
+   "old": "Henry Cavill, neskorší Superman, bol ako dvadsaťdvaročný vo finále konkurzu na úplne inú filmovú ikonu. Prehral len preto, že ho mali za príliš mladého, a úlohu napokon dostal Daniel Craig. O ktorú postavu išlo?",
+   "new": "Ktorú slávnu rolu dostal Daniel Craig, lebo Henry Cavill bol na ňu príliš mladý?"
+  },
+  {
+   "group": "language",
+   "id": "9ff29eee-ea5a-4666-a540-c8451950a255",
+   "lang": "sk",
+   "field": "correct_answer",
+   "old": "James Bond",
+   "new": "Jamesa Bonda"
+  },
+  {
+   "group": "language",
+   "id": "9ff29eee-ea5a-4666-a540-c8451950a255",
+   "lang": "sk",
+   "field": "alternative_answers",
+   "old": [
+    "Bond",
+    "agent 007",
+    "007"
+   ],
+   "new": [
+    "Bond",
+    "agent 007",
+    "007",
+    "James Bond"
+   ]
+  },
+  {
+   "group": "language",
+   "id": "feb10a2d-8a1c-4bca-a778-97c337d1bce5",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Pri pražení kávy zostával nevyužitý kofeín. Z výskumu vznikol sirup Kofo a z neho v roku 1960 Kofola, takže jej názov má kávu doslova v sebe.",
+   "new": "Pri pražení kávy zostával prebytočný kofeín a chemici preň hľadali využitie. Tak vznikla Kofola."
+  },
+  {
+   "group": "language",
+   "id": "feb10a2d-8a1c-4bca-a778-97c337d1bce5",
+   "lang": "sk",
+   "field": "question",
+   "old": "Kofola sa nezrodila v limonádovke, ale vo farmaceutickom podniku. Chemici tam hľadali, čo urobiť so zvyškami, ktoré vznikali pri spracovaní jednej obľúbenej suroviny. Akej?",
+   "new": "Ktorá obľúbená surovina stála pri zrode Kofoly? Chemici hľadali využitie pre zvyšky z jej spracovania."
+  },
+  {
+   "group": "language",
+   "id": "cc55146d-b442-443f-97d3-f2d637fea320",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Radcliffe je vášnivý bubeník a prútiky mu medzi zábermi slúžili ako paličky, takže rekvizitári mu ich museli stále vyrábať nové. Sám odhadoval, že ich takto zlomil zhruba sedemdesiat až osemdesiat.",
+   "new": "Radcliffe si počas nakrúcania bubnoval prútikom po nohe, a tak sa mu často zlomil."
+  },
+  {
+   "group": "language",
+   "id": "cc55146d-b442-443f-97d3-f2d637fea320",
+   "lang": "sk",
+   "field": "question",
+   "old": "Daniel Radcliffe počas natáčania Harryho Pottera zlomil veľa prútikov. Nie v súbojoch pred kamerou, ale medzi zábermi, z obyčajnej nudy. Čo s nimi robil?",
+   "new": "Čo robil Daniel Radcliffe s prútikmi pri nakrúcaní Harryho Pottera, že ich toľko zlomil?"
+  },
+  {
+   "group": "kids",
+   "id": "7d6008ec-c4b4-5b37-a5cf-31a265bb00a8",
+   "lang": "sk",
+   "field": "question",
+   "old": "Zobák parasaurolofa sa podobal zobáku ktorého vtáka?",
+   "new": "Ktorý vták má zobák podobný zobáku parasaurolofa?"
+  },
+  {
+   "group": "kids",
+   "id": "7d6008ec-c4b4-5b37-a5cf-31a265bb00a8",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Patril medzi dinosaury s kačacím zobákom. Ním spásal rastliny.",
+   "new": "Parasaurolofus patril medzi dinosaury s kačacím zobákom."
+  },
+  {
+   "group": "kids",
+   "id": "37425645-3848-592a-bf30-114a2a891896",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "I když byl stegosaurus obrovský, místo pro mozek měl malé, ne větší než pes.",
+   "new": "Stegosaurus byl obrovský, ale jeho mozek nebyl větší než psí."
+  },
+  {
+   "group": "kids",
+   "id": "e6769d28-b68e-5783-8db0-fad6b94975a3",
+   "lang": "cs",
+   "field": "question",
+   "old": "Jakou barvu má nejvzácnější axolotl?",
+   "new": "Jakou barvu má nejvzácnější axolotl v Minecraftu?"
+  },
+  {
+   "group": "kids",
+   "id": "e6769d28-b68e-5783-8db0-fad6b94975a3",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Modrý axolotl je vzácná barva, mládě ji dostane jen výjimečně.",
+   "new": "Modrý axolotl se v Minecraftu narodí jen velmi vzácně."
+  },
+  {
+   "group": "kids",
+   "id": "61b883eb-7c0b-5069-af47-cd845ea41a90",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Fred a George proměnili Ronovu oblíbenou hračku v pavouka, a proto z nich má Ron strach.",
+   "new": "Fred a George proměnili malému Ronovi hračku v pavouka. Od té doby má z pavouků strach."
+  },
+  {
+   "group": "kids",
+   "id": "7a16f89c-9730-578e-a561-24ce32e56899",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Hasiči a policie patří v LEGO City k hlavním stavebnicím po celou dobu, co tahle řada existuje.",
+   "new": "Hasičských a policejních stavebnic vychází v LEGO City nejvíc."
+  },
+  {
+   "group": "kids",
+   "id": "298d4a90-7cbf-5f18-8203-ca5484e7ab19",
+   "lang": "cs",
+   "field": "question",
+   "old": "Největší stavbu, jakou kdy vytvořili živí tvorové, najdeme v moři u Austrálie. Kteří drobní živočichové ji postavili?",
+   "new": "Kteří drobní živočichové postavili Velký bariérový útes u Austrálie?"
+  },
+  {
+   "group": "kids",
+   "id": "298d4a90-7cbf-5f18-8203-ca5484e7ab19",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "Koráli",
+   "new": "Koráloví polypi"
+  },
+  {
+   "group": "kids",
+   "id": "298d4a90-7cbf-5f18-8203-ca5484e7ab19",
+   "lang": "cs",
+   "field": "alternative_answers",
+   "old": [
+    "korály",
+    "korál",
+    "koráloví polypi",
+    "polypi"
+   ],
+   "new": [
+    "korály",
+    "korál",
+    "koráloví polypi",
+    "polypi",
+    "Korály",
+    "Koráli",
+    "Polypi"
+   ]
+  },
+  {
+   "group": "kids",
+   "id": "74251fee-b3e6-5ebb-ad50-286d219bf783",
+   "lang": "sk",
+   "field": "question",
+   "old": "Kto prvý navrhol, aby sa Pluto volalo práve Pluto?",
+   "new": "Kto prvý navrhol meno Pluto?"
+  },
+  {
+   "group": "kids",
+   "id": "74251fee-b3e6-5ebb-ad50-286d219bf783",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Venetia Burneyová mala len jedenásť rokov, keď navrhla meno Pluto.",
+   "new": "Venetia Burneyová mala jedenásť rokov, keď meno navrhla."
+  },
+  {
+   "group": "kids",
+   "id": "547dab0f-dfaf-5e3e-87e3-3087b84e7b78",
+   "lang": "sk",
+   "field": "question",
+   "old": "Nemecký útočník Miroslav Klose dal raz gól rukou a rozhodca mu ho uznal. Čo prekvapivé potom Klose urobil?",
+   "new": "Nemecký útočník Miroslav Klose dal raz gól rukou a rozhodca mu ho uznal. Čo potom Klose prekvapivo urobil?"
+  },
+  {
+   "group": "kids",
+   "id": "547dab0f-dfaf-5e3e-87e3-3087b84e7b78",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Klose sa rozhodcovi priznal a ten gól zrušil.",
+   "new": "Klose sa rozhodcovi priznal a gól neplatil."
+  },
+  {
+   "group": "options",
+   "id": "2189a87c-be69-494a-997d-8f127d202af7",
+   "lang": "cs",
+   "field": "question",
+   "old": "Třetí Herbertova kniha Děti Duny přepsala dějiny sci-fi literatury. Čím?",
+   "new": "Co dokázaly Herbertovy Děti Duny jako první sci-fi kniha?"
+  },
+  {
+   "group": "options",
+   "id": "2189a87c-be69-494a-997d-8f127d202af7",
+   "lang": "cs",
+   "field": "possible_answers",
+   "old": {
+    "a": "jako první sci-fi v pevné vazbě se stala bestsellerem",
+    "b": "jako první sci-fi vyšla současně ve dvaceti jazycích",
+    "c": "jako první sci-fi ji dávali školákům jako povinnou četbu"
+   },
+   "new": {
+    "a": "stát se bestsellerem v pevné vazbě",
+    "b": "vyjít naráz ve dvaceti jazycích",
+    "c": "dostat se do povinné četby"
+   }
+  },
+  {
+   "group": "options",
+   "id": "2189a87c-be69-494a-997d-8f127d202af7",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "jako první sci-fi v pevné vazbě se stala bestsellerem",
+   "new": "stát se bestsellerem v pevné vazbě"
+  },
+  {
+   "group": "options",
+   "id": "4e17f0df-5668-415f-882f-ba984b90b6e0",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Kakehashi s Davem Smithem stál u zrodu MIDI, tedy dohody o tom, jak si nástroje různých značek posílají noty. Díky ní dnes klávesy kterékoli firmy ovládnou počítač nebo jiný syntezátor.",
+   "new": "Kakehashi s Davem Smithem stál u zrodu MIDI, díky kterému se domluví nástroje různých značek."
+  },
+  {
+   "group": "options",
+   "id": "4e17f0df-5668-415f-882f-ba984b90b6e0",
+   "lang": "cs",
+   "field": "possible_answers",
+   "old": {
+    "a": "za jazyk, kterým si nástroje posílají noty",
+    "b": "za první kytarový efekt se zkreslením",
+    "c": "za první elektronické piano do obýváku"
+   },
+   "new": {
+    "a": "za společnou řeč nástrojů",
+    "b": "za zkreslovací kytarový efekt",
+    "c": "za elektronické domácí piano"
+   }
+  },
+  {
+   "group": "options",
+   "id": "4e17f0df-5668-415f-882f-ba984b90b6e0",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "za jazyk, kterým si nástroje posílají noty",
+   "new": "za společnou řeč nástrojů"
+  },
+  {
+   "group": "options",
+   "id": "bf8c3dab-6ef1-4a48-a7d7-8dcaeabda232",
+   "lang": "sk",
+   "field": "explanation",
+   "old": "Mario Segale prenajímal Nintendu sklad pri Seattli a vraj prišiel osobne urgovať nájomné. Zamestnancom tak utkvel v pamäti, že po ňom pomenovali hrdinu.",
+   "new": "Mario Segale prenajímal americkej pobočke Nintenda sklad. Hrdinu hry pomenovali po ňom."
+  },
+  {
+   "group": "options",
+   "id": "bf8c3dab-6ef1-4a48-a7d7-8dcaeabda232",
+   "lang": "sk",
+   "field": "possible_answers",
+   "old": {
+    "a": "majiteľ skladu, ktorý Nintendo v Amerike prenajímalo",
+    "b": "taliansky kuchár z obľúbenej reštaurácie tvorcov",
+    "c": "prvý americký rekordér v hre Donkey Kong"
+   },
+   "new": {
+    "a": "muž, čo prenajímal Nintendu sklad",
+    "b": "kuchár z obľúbenej reštaurácie",
+    "c": "americký šampión v hre Donkey Kong"
+   }
+  },
+  {
+   "group": "options",
+   "id": "bf8c3dab-6ef1-4a48-a7d7-8dcaeabda232",
+   "lang": "sk",
+   "field": "correct_answer",
+   "old": "majiteľ skladu, ktorý Nintendo v Amerike prenajímalo",
+   "new": "muž, čo prenajímal Nintendu sklad"
+  },
+  {
+   "group": "options",
+   "id": "db0c3201-7285-4748-9183-1b24022706f4",
+   "lang": "cs",
+   "field": "explanation",
+   "old": "Král chce vybrat nástupkyni, a právě proto ho tolik urazí, když ho nejmladší Maruška přirovná k obyčejné soli.",
+   "new": "Král chce svěřit vládu té dceři, která ho má ráda nejvíc."
+  },
+  {
+   "group": "options",
+   "id": "db0c3201-7285-4748-9183-1b24022706f4",
+   "lang": "cs",
+   "field": "possible_answers",
+   "old": {
+    "a": "Podle toho vybere, která po něm usedne na trůn",
+    "b": "Podle toho vybere, kterou provdá jako první",
+    "c": "Podle toho rozdělí mezi dcery poklad"
+   },
+   "new": {
+    "a": "Vybírá, která usedne na trůn",
+    "b": "Vybírá, kterou provdá jako první",
+    "c": "Chce mezi ně rozdělit poklad"
+   }
+  },
+  {
+   "group": "options",
+   "id": "db0c3201-7285-4748-9183-1b24022706f4",
+   "lang": "cs",
+   "field": "correct_answer",
+   "old": "Podle toho vybere, která po něm usedne na trůn",
+   "new": "Vybírá, která usedne na trůn"
+  }
+ ]
+}

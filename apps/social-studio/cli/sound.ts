@@ -8,14 +8,14 @@
 // --silent renders without it, so a layout can be checked where there is no ElevenLabs key.
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {copyFileSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import type {Language, SoundItem, SoundProps} from '../src/types';
 import {barsOf, levelsOf} from './loudness';
-import {APP_DIR, BATCH_DIR, PUBLIC_AUDIO_DIR} from './paths';
+import {APP_DIR, BATCH_DIR, PUBLIC_AUDIO_DIR, VOICE_LEDGER} from './paths';
 import {caption, youtubeTitle} from './captions';
 import {creditCaption, creditLine, type Rights} from './soundRights';
 import {ownClip} from './voice';
@@ -59,9 +59,14 @@ const samples = (file: string) => {
 	return new Int16Array(raw.buffer.slice(raw.byteOffset + data, raw.byteOffset + data + Math.floor((raw.length - data) / 2) * 2));
 };
 
-async function voice(text: string, language: Language): Promise<{src: string; ms: number} | null> {
+const ledger = () => (existsSync(VOICE_LEDGER) ? JSON.parse(readFileSync(VOICE_LEDGER, 'utf8')) : []);
+const logVoice = (id: string, language: Language, chars: number) =>
+	writeFileSync(VOICE_LEDGER, JSON.stringify([...ledger(), {at: new Date().toISOString(), id, language, chars, what: 'sound reel (social voice)'}], null, 1));
+
+async function voice(id: string, text: string, language: Language): Promise<{src: string; ms: number} | null> {
 	if (values.silent) return null;
-	const {bytes} = await ownClip(text, language);
+	const {bytes, made} = await ownClip(text, language);
+	if (made) logVoice(id, language, made);
 	const name = `${createHash('sha1').update(bytes).digest('hex').slice(0, 16)}.mp3`;
 	const file = path.join(PUBLIC_AUDIO_DIR, name);
 	writeFileSync(file, bytes);
@@ -84,8 +89,8 @@ async function loadItem(art: string, language: Language): Promise<{hook: string;
 			art,
 			tint: q.tint,
 			clip: {src: `audio/${q.clip}`, ms: audioDurationMs(src), levels: levelsOf(pcm, 16000 / FPS), bars: barsOf(pcm, WAVE_BARS)},
-			questionVoice: await voice(shown.question, language),
-			answerVoice: await voice(`${shown.answer}. ${shown.explanation}`, language),
+			questionVoice: await voice(q.id, shown.question, language),
+			answerVoice: await voice(q.id, `${shown.answer}. ${shown.explanation}`, language),
 			credit: creditLine(rights[q.clip], language),
 		},
 	};

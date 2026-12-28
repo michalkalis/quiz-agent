@@ -126,7 +126,7 @@ function questions(p) {
 function card(p) {
   const s = decisions[docId(p)] || {};
   const art = el('article', {class: 'post', id: 'post-' + docId(p), 'data-status': s.status || 'open'});
-  const voice = p.voice ? (p.voice.startsWith('social voice') ? 'hlas: nový rýchlejší' : p.voice === 'made this week' ? 'hlas: nový klip' : p.voice === 'existing app clip' ? 'hlas: klip z appky' : p.voice === 'app voice: questions + answers' ? 'hlas: otázky + odpovede' : p.voice === 'app voice: question + answer' ? 'hlas: otázka + odpoveď' : 'hlas: otázka + vysvetlenie') : '';
+  const voice = p.voice ? (p.voice.startsWith('social voice') ? 'hlas: otázky + odpovede' : p.voice === 'made this week' ? 'hlas: nový klip' : p.voice === 'existing app clip' ? 'hlas: klip z appky' : p.voice === 'app voice: questions + answers' ? 'hlas: otázky + odpovede' : p.voice === 'app voice: question + answer' ? 'hlas: otázka + odpoveď' : 'hlas: otázka + vysvetlenie') : '';
   const meta = el('div', {class: 'meta'}, el('b', {text: `${DAYS[p.day]} ${fmtDate(p.date)} o ${slotTime(p)}`}),
     el('span', {class: 'pill', text: FORMATS[p.format] + (p.size ? ` (${p.size})` : '')}), el('span', {text: LANGS[p.language]}), voice && el('span', {text: voice}),
     p.note && el('span', {class: 'pill', text: p.note}));

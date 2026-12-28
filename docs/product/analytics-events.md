@@ -3,7 +3,7 @@
 > **Tool: own Postgres table `analytics_events`** (quiz-agent DB) — decision revised 2026-10-07 in issue #51 (product analytics); Sentry stays for crashes/health only.
 > **Allowlist in code:** `apps/quiz-agent/app/analytics/taxonomy.py` is the source of truth — names and property keys not listed there are dropped, never stored. Change both together.
 > **No PII:** no transcript or answer text, no names/emails. Identity = the anonymous/account `subject_id` (same id `daily_usage` uses). Rows are deleted on account erase.
-> **Viewing:** ask Claude to query the table (recipes below). Dashboard deferred.
+> **Viewing:** the player journey report (#268 — deep analytics): `apps/quiz-agent/scripts/player_journey_report.py`, one private HTML page. For anything else ask Claude to query the table (recipes below).
 > Founder-approved: original 10 events 2026-07-14; extra groups (money, voice & controls, usage context, first run) 2026-10-07; automatic voice-settings test (#204 task 204.9) 2026-10-14.
 
 ## Server events (emitted by the API — where the truth lives)

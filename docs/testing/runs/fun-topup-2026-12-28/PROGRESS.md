@@ -23,6 +23,6 @@ Easy fun rows are still fewest in sports (sk 37, cs 46), cs history (41), cs mov
 
 ## Second wave the same evening (fun9)
 - 94 subtopics, different for every language, sports first (`make_themes9.py`, `chain9.sh`). 375 candidates -> 246 judged fun -> 203 after review -> 167 after twins;
-  only 17 to 19 % left as twins instead of half. Inserted 167, approved 154 (en 44, sk 56, cs 54). Difficulty of the 167: easy 108, medium 59.
+  19 % (cs) and 24 % (sk) left as twins instead of about half. Inserted 167, approved 154 (en 44, sk 56, cs 54). Difficulty of the 167: easy 108, medium 59.
 - Both waves together: 789 rows, 736 approved, checked in the production database. Stock after: `matrix-after-fun9.txt`.
 - Easy fun rows in sports now: en 66 (31 before fun8), sk 47 (31), cs 55 (30). Weekly subscription usage 29 %.

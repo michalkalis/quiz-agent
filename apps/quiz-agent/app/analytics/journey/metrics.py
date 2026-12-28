@@ -476,19 +476,7 @@ def round_survival(data: Data, up_to: int = 10) -> list[tuple[int, Share]]:
 
 
 def round_ends(data: Data) -> Counter:
-    """How started rounds end. "vanished" = no end was ever recorded: the app
-    was closed or the phone put away."""
-    out: Counter = Counter()
-    for r in data.rounds:
-        if r.completed_reason == "usage_limit":
-            out["limit"] += 1
-        elif r.completed_reason in FINISHED:
-            out["finished"] += 1
-        elif r.abandoned:
-            out["error" if r.abandon_reason == "error_screen" else "quit"] += 1
-        else:
-            out["vanished"] += 1
-    return out
+    return Counter(round_end(r) for r in data.rounds)
 
 
 @dataclass(frozen=True)
@@ -558,6 +546,7 @@ def offers(data: Data) -> list[OfferRow]:
     return sorted(rows, key=lambda r: -r.players)
 
 
+LIMIT_EVENTS = ("quota_hit", "voice_quota_hit", "voice_limit_notice_shown")
 MONEY_STEPS = ("active", "limit", "paywall", "tried", "bought")
 
 
@@ -567,7 +556,7 @@ def money_steps(data: Data) -> list[tuple[str, int]]:
     who: dict[str, set[str]] = defaultdict(set)
     who["active"] = {x.pid for x in data.plays}
     for m in data.money:
-        if m.name in ("quota_hit", "voice_quota_hit", "voice_limit_notice_shown"):
+        if m.name in LIMIT_EVENTS:
             who["limit"].add(m.pid)
         elif m.name == "paywall_viewed":
             who["paywall"].add(m.pid)
@@ -603,6 +592,99 @@ def difficulty_truth(data: Data) -> dict[str, Share]:
     return {k: Share(*v) for k, v in out.items()}
 
 
+# ── one player at a time ────────────────────────────────────────────────────
+@dataclass(frozen=True)
+class StoryRound:
+    day_after: int  # days since the first open
+    kind: str | None
+    answers: int
+    correct: int
+    planned: int | None
+    voice_answers: int
+    voice_failed: int
+    end: str  # as in round_ends, or "guest" for somebody else's game
+
+
+@dataclass(frozen=True)
+class Story:
+    """What one player went through, without anything that says who it was."""
+
+    first_day: date
+    language: str
+    app_version: str
+    rounds: list[StoryRound]
+    first_day_events: list[str]
+    limit: bool
+    paywall: bool
+    bought: bool
+
+
+def round_end(r) -> str:
+    """ "vanished" = no end was ever recorded: the app was closed or the phone
+    put away."""
+    if r.completed_reason == "usage_limit":
+        return "limit"
+    if r.completed_reason in FINISHED:
+        return "finished"
+    if r.abandoned:
+        return "error" if r.abandon_reason == "error_screen" else "quit"
+    return "vanished"
+
+
+def stories(data: Data, newest: int = 40) -> list[Story]:
+    """The newest players one by one. While a handful of people install the app
+    each week, reading ten journeys says more than any percentage of them."""
+    plays: dict[str, dict[str, Play]] = defaultdict(dict)
+    for x in data.plays:
+        plays[x.pid][x.session_id] = x
+    own = defaultdict(dict)
+    for r in data.rounds:
+        own[r.pid][r.session_id] = r
+    failed = Counter((v.pid, v.session_id) for v in data.voice if v.failed)
+    events = defaultdict(set)
+    for e in data.first_day:
+        events[e.pid].add(e.name)
+    money = defaultdict(list)
+    for x in data.money:
+        money[x.pid].append(x)
+    out = []
+    for p in sorted(data.players, key=lambda p: p.first_seen, reverse=True)[:newest]:
+        first = local_day(p.first_seen)
+        rows = []
+        for sid in own[p.pid].keys() | plays[p.pid].keys():
+            r, x = own[p.pid].get(sid), plays[p.pid].get(sid)
+            at = r.started_at if r else x.first_at
+            rows.append(
+                (
+                    at,
+                    StoryRound(
+                        day_after=(local_day(at) - first).days,
+                        kind=r.game_kind if r else "together",
+                        answers=x.answers if x else 0,
+                        correct=x.correct if x else 0,
+                        planned=r.max_questions if r else None,
+                        voice_answers=x.voice_answers if x else 0,
+                        voice_failed=failed[p.pid, sid],
+                        end=round_end(r) if r else "guest",
+                    ),
+                )
+            )
+        mine = money[p.pid]
+        out.append(
+            Story(
+                first_day=first,
+                language=p.language or "?",
+                app_version=p.app_version or "?",
+                rounds=[r for _, r in sorted(rows, key=lambda i: i[0])],
+                first_day_events=sorted(events[p.pid]),
+                limit=any(m.name in LIMIT_EVENTS for m in mine),
+                paywall=any(m.name == "paywall_viewed" for m in mine),
+                bought=any(_bought(m) for m in mine),
+            )
+        )
+    return out
+
+
 # ── all of it ───────────────────────────────────────────────────────────────
 @dataclass(frozen=True)
 class Report:
@@ -634,6 +716,7 @@ class Report:
     offers: list[OfferRow]
     odd: tuple[list, list, list]
     difficulty: dict[str, Share]
+    stories: list[Story]
 
 
 def build(data: Data, now: datetime) -> Report:
@@ -701,4 +784,5 @@ def build(data: Data, now: datetime) -> Report:
         offers=offers(data),
         odd=odd_questions(data),
         difficulty=difficulty_truth(data),
+        stories=stories(data),
     )

@@ -18,6 +18,7 @@ from .metrics import (
     Growth,
     Report,
     Share,
+    Story,
     week_start,
 )
 
@@ -89,6 +90,7 @@ END = {
     "vanished": ("Zavretá appka", "s3"),
     "error": ("Chyba", "s8"),
     "limit": ("Limit", "s4"),
+    "guest": ("Hosť v hre", "s7"),
 }
 OFFER = {
     "quota": "Vyčerpaný mesačný limit",
@@ -346,6 +348,57 @@ def question_rows(qs) -> str:
     )
 
 
+def days_word(n: int) -> str:
+    if n == 0:
+        return "prvý deň"
+    return "o deň" if n == 1 else f"o {n} dni" if n < 5 else f"o {n} dní"
+
+
+def story(s: Story) -> str:
+    """One player's rounds as a row of small cards, oldest first."""
+    cards = []
+    for r in s.rounds[:12]:
+        planned = f" z {r.planned}" if r.planned else ""
+        notes = [f"{r.answers}{planned} otázok", f"{r.correct} správne"]
+        if r.voice_answers or r.voice_failed:
+            notes.append(f"hlasom {r.voice_answers}")
+        if r.voice_failed:
+            notes.append(f"hlas zlyhal {r.voice_failed}×")
+        end, color = END[r.end]
+        cards.append(
+            f"<li><small>{days_word(r.day_after)}</small>"
+            f"<b>{e(KIND.get(r.kind or '?', r.kind or '?'))}</b>"
+            f"<span>{e(', '.join(notes))}</span>"
+            f'<span><i class="dot {color}"></i>{e(end)}</span></li>'
+        )
+    if len(s.rounds) > 12:
+        cards.append(f"<li><b>a ďalších {len(s.rounds) - 12}</b></li>")
+    marks = [
+        label
+        for on, label in (
+            (s.limit, "narazil na limit"),
+            (s.paywall, "videl ponuku"),
+            (s.bought, "kúpil"),
+        )
+        if on
+    ]
+    if not s.rounds:
+        did = [HABIT[x].lower() for x in s.first_day_events if x in HABIT]
+        marks.append(
+            "kvíz nespustil" + (f" ({', '.join(did)})" if did else ", nič iné neskúsil")
+        )
+    head = (
+        f"{s.first_day:%-d. %-m.}, {LANGUAGE.get(s.language, s.language)}, "
+        f"verzia {s.app_version}"
+    )
+    tail = f" · {', '.join(marks)}" if marks else ""
+    return (
+        f'<div class="story"><p>{e(head)}{e(tail)}</p>'
+        + (f"<ol>{''.join(cards)}</ol>" if cards else "")
+        + "</div>"
+    )
+
+
 def _wait(seconds: float | None) -> str:
     if seconds is None:
         return "–"
@@ -413,6 +466,15 @@ def body(r: Report, audience: str) -> str:
                 "Podľa verzie pri prvom otvorení", split_table(r.funnel_by_version, str)
             )
             if r.funnel_by_language
+            else "",
+        ),
+        section(
+            "Poslední hráči, jeden po druhom",
+            "Bez mena a bez čísla hráča. Kým je ich málo, povie toto viac než percentá: "
+            "vidno, kde presne kto skončil.",
+            "".join(story(x) for x in r.stories[:10]),
+            details("Ďalší", "".join(story(x) for x in r.stories[10:]))
+            if len(r.stories) > 10
             else "",
         ),
         section(
@@ -613,6 +675,10 @@ th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
 .h3{background:var(--h3)}.h4{background:var(--h4)}.h5{background:var(--h5)}.h6{background:var(--h6)}
 .few{color:var(--ink2);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 5px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.dot:not([class*=" s"]){background:var(--s1)}
+.story{border-top:1px solid var(--line);padding:12px 0}.story p{margin:0;font-size:15px}
+.story ol{list-style:none;margin:8px 0 0;padding:0;display:flex;gap:8px;overflow-x:auto}
+.story li{flex:0 0 150px;background:var(--bg);border-radius:12px;padding:9px 11px;font-size:13px;display:flex;flex-direction:column}
+.story small,.story span{color:var(--ink2)}.s7{background:#6a4ce2}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .cols{display:flex;align-items:flex-end;gap:2px;height:210px;margin:14px 0 30px;border-bottom:1px solid var(--line)}

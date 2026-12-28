@@ -90,6 +90,7 @@ class Voice:
     """Voice capture in one (player, round, question)."""
 
     pid: str
+    session_id: str
     at: datetime
     failed: bool
 
@@ -240,7 +241,7 @@ async def _voice(session, pids) -> list[Voice]:
     sql = (
         _EV
         + """
-SELECT pid, min(occurred_at),
+SELECT pid, session_id, min(occurred_at),
        bool_or(name IN ('voice_capture_failed', 'transcription_failed', 'answer_retry')
                OR (p->>'is_retry') = 'true')
 FROM ev

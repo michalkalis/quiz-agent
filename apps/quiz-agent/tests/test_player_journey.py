@@ -171,6 +171,11 @@ async def test_funnel_waits_a_week_and_each_step_needs_the_previous_one(
     }  # fmt: skip
     assert dict(r.survival)[3] == m.Share(3, 4)
     assert r.ends == Counter(finished=3, vanished=1)
+    # Newest first, each player's rounds in the order they were played.
+    told = [[(x.day_after, x.answers, x.end) for x in s.rounds] for s in r.stories]
+    assert told[0] == [(0, 5, "finished")]
+    assert [(0, 5, "finished"), (3, 5, "finished")] in told
+    assert [(0, 2, "vanished")] in told and [] in told
 
 
 @pytest.mark.asyncio

@@ -1,0 +1,69 @@
+{
+ "keep": [
+  "307f0c20-906a-4863-9f95-9419dffe76c0",
+  "6490cbc5-aeaa-4f02-8c7b-4732c0e484cb",
+  "2ff5125c-3897-47bb-9f87-0962b17db082",
+  "7216b4e7-0d8c-498d-94ce-d8f560a36dd9",
+  "2926ff43-5da6-4e9b-b146-599e249a3f9b",
+  "abff28ae-187a-44b5-a39b-244551326c43",
+  "c496a518-b4ab-4926-bc85-1be35ddd6c7d",
+  "f131abb3-699c-427b-b688-244b1361e709",
+  "7d0dafea-64f0-4ddf-a3a5-966fe7d54d33",
+  "b1815d21-f678-4e0f-b81d-77ac5327927c",
+  "f5d9ea9e-2009-49c6-a641-250a33b864fd",
+  "d5d96ed1-ee20-40cc-8ff9-0dee151a84eb",
+  "764d0a2c-b3b6-4556-ac44-df6f47bd7ac7",
+  "6e1ea18a-cc08-425c-810a-485acced99a3",
+  "73d1cc8a-3d5e-4d63-929c-ed90aadcc2bc",
+  "e15edb75-d93b-4160-9560-1d6b7ee2d2ed",
+  "394dcd75-3df8-4d4c-8834-62bcb34ed704",
+  "562e4170-f179-446b-a561-66a87c8fd29a",
+  "8f6ebbb5-1c98-48f6-92d1-8854a72f06cc",
+  "003332f1-f0d3-4b70-822c-5685a77b22ea"
+ ],
+ "drop": [
+  {
+   "id": "c25d2150-739e-498d-85cd-d4555da4313a",
+   "why": "spoiler",
+   "note": "The flying car escape happens at the film's end, and the explanation says Juve is left empty-handed, which gives away who wins.",
+   "pass": 1
+  },
+  {
+   "id": "85fdf0ed-18a8-4c48-875d-706a340bab04",
+   "why": "dup_set",
+   "note": "The watermelon from Dirty Dancing is already in ALREADY_KEPT.",
+   "pass": 1
+  },
+  {
+   "id": "f30c97e6-2b75-44de-a0d6-26ab2aadbea9",
+   "why": "spoiler",
+   "note": "The explanation gives away the ending: the young people get their prom in the end.",
+   "pass": 1
+  },
+  {
+   "id": "c3a02bb3-4d30-428b-ad51-2e4ccb4946e8",
+   "why": "dup_set",
+   "note": "Same fact as 7d0dafea.",
+   "pass": 1
+  },
+  {
+   "id": "c830c74e-f0b6-495b-8b8d-a73a9ef67931",
+   "why": "dup_set",
+   "note": "Same fact as f131abb3, and wrongly filed under the wedding and New Year's hits topic.",
+   "pass": 1
+  },
+  {
+   "id": "0f6b3b88-3a86-4173-ac41-b7bf8d5ff499",
+   "why": "dup_set",
+   "note": "The owl from Three Wishes for Cinderella is already in ALREADY_KEPT.",
+   "pass": 1
+  },
+  {
+   "id": "6ecf82d7-ad9d-42cd-b74d-c99726ba255a",
+   "why": "not_verified",
+   "note": "missing from pass 2 output",
+   "pass": 2
+  }
+ ],
+ "fix": []
+}

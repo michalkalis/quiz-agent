@@ -110,7 +110,7 @@
 
 ## Hotové za posledný mesiac
 
-- [x] 2026-12-28 **Zmiešaná hra s polovicou ľahkých** (#266 — Práca cez Projects): server nasadený 25. 12., pribudlo 582 schválených otázok (en, sk, cs), väčšina ľahké, aj o svetoznámych svetoch. [záznam](../testing/runs/fun-topup-2026-12-28/PROGRESS.md)
+- [x] 2026-12-28 **Zmiešaná hra s polovicou ľahkých** (#266 — Práca cez Projects): server nasadený 25. 12., pribudlo 736 schválených otázok (en, sk, cs), väčšina ľahké, aj o svetoznámych svetoch. [záznam](../testing/runs/fun-topup-2026-12-28/PROGRESS.md)
 - [x] 2026-12-27 **Záložný hlas zrušený** (rozhodnutie zakladateľa: žiadna nová služba, záloha k ElevenLabs nie je potrebná). OpenAI ho vypína 6. 1. 2027. Keď ElevenLabs neodpovie, otázka ostane na obrazovke bez čítania. Nasadené 2026-12-27.
 - [x] 2026-12-20 **#236 — Sekcia „S deťmi“** naživo aj v App Store. [plán](../issues/issue-236-family-section.md)
 - [x] 2026-12-19 **#264 — Kratšia a spoľahlivá kontrola iOS appky**. [plán](../issues/issue-264-ios-check-faster-reliable.md)

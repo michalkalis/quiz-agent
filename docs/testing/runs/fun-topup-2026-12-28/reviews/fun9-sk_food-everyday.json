@@ -1,0 +1,37 @@
+{
+ "keep": [
+  "430c157d-8389-4099-b514-ea42f90450ae",
+  "cd134246-fc47-4d53-8c89-4d2200833c43",
+  "dcf8db3a-e710-4d0e-bb32-4c817f6f9ef4",
+  "0450a58e-dcdc-4554-96e6-34ba23f5779a",
+  "b2cea869-9120-47db-a576-54c24655814b",
+  "75e3152b-b144-46a0-bc3a-6b142bc24fd2",
+  "643f6bb7-3318-4ed3-a6e5-a9377d345eef",
+  "47cce677-b1e3-43b8-be42-0e0effd31f4d",
+  "85373192-7b95-4537-8b08-2eea8b76bd7e",
+  "7dccd09f-9b08-4e10-95af-de6f8db135bd",
+  "0d4b9348-f989-445b-a1ae-9038c91f8478",
+  "635d9796-380b-4409-933a-f4d5ff81605a",
+  "db2ea754-0316-4814-b741-93e3ced035ee",
+  "6a1bc8a4-8141-4889-a8ea-5bcd7c424a98",
+  "6eb4abed-f365-4103-ad50-497ee704f304",
+  "44d59384-aab2-4ba5-97eb-cebab7d35464",
+  "21e09f61-f46b-473b-8401-ca4a602091b8",
+  "6cd1d5d0-b8a2-4c9f-baab-b42d03b0e4a7",
+  "7797d02a-ce63-4b28-bc56-090ab91fb1d3",
+  "99b1a485-82d3-4186-a0b0-ff671fcbc1b4",
+  "b1c76722-32fe-46f7-bdac-bc0b1b581f55",
+  "8e388295-40c3-410b-9d6f-d51c3f12da6f",
+  "2c0589ef-8e5e-47b1-8123-c5300e3a3167",
+  "53696cd3-e60f-421e-a4d0-08c2ddbc5072"
+ ],
+ "drop": [
+  {
+   "id": "5b278fe6-d904-4667-939c-bfc4f9fffa21",
+   "why": "dup_set",
+   "note": "Same fact as 430c157d; that one is shorter and its explanation leaves out the death omen.",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

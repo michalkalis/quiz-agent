@@ -45,6 +45,7 @@ async def _served(monkeypatch, store, count: int) -> list[str]:
         AsyncMock(side_effect=lambda candidates, _session: candidates[0]),
     )
     session = _session("random")
+    session.server_excluded_ids = ["played-before"]  # a first quiz opens easy
     return [
         (await retriever.get_next_question(session)).difficulty for _ in range(count)
     ]

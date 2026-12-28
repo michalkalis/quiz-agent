@@ -49,4 +49,4 @@ Nič nové sa nezbiera, zásady ani údaje v App Store sa nemenia („štatistik
 - [x] **268.2** Prvé spustenie na živých údajoch a vyhodnotenie. Výsledky sú len v súkromnom prehľade.
 - [x] **268.3** Doplniť udalosti len tam, kde prehľad nevie odpovedať. Zatiaľ netreba žiadnu: chýba počet hráčov, nie druhy udalostí.
 - [ ] **268.4** Pravidelné obnovovanie (spôsob rozhodne founder).
-- [ ] **268.5** Prvý kvíz nového hráča podľa rozhodnutia foundera a porovnanie pred a po.
+- [ ] **268.5** Prvý kvíz nového hráča podľa rozhodnutia foundera a porovnanie pred a po. Odporúčaná možnosť (dve ľahké otázky s možnosťami na úvod, potom bežný mix) je naprogramovaná v PR, ktoré čaká na jeho áno.

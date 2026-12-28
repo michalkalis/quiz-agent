@@ -1,0 +1,75 @@
+{
+ "drop": [
+  {
+   "id": "1f5e4450-7ae6-4852-8caf-3879bfb0e9c4",
+   "why": "dup_set",
+   "note": "Same sumo salt fact as 1430ac75. Kept the open-answer version."
+  },
+  {
+   "id": "b9f51d64-cc33-4b1b-9947-e40bfb2d8654",
+   "why": "dup_set",
+   "note": "Same traffic light fact as c1e93026. Kept the open-answer version."
+  },
+  {
+   "id": "16c42be1-42cf-4d0f-a838-9c3718374116",
+   "why": "dup_live",
+   "note": "LIVE already asks about the Olympic rope climb. Also, Šupčík won in 1924, not 1928."
+  },
+  {
+   "id": "aa1d1a33-fb63-4fc1-9f58-ebaa55a56fe9",
+   "why": "dup_set",
+   "note": "Same Djokovič grass fact as 75d4517e, which has the better source."
+  },
+  {
+   "id": "6115e93e-b76d-4c38-90af-8cb90ec73750",
+   "why": "dup_set",
+   "note": "Same Penguins fact as f20ee29e, which is kept."
+  }
+ ],
+ "keep": [
+  "a1b47111-77a2-4233-a05b-08c10cdd4381",
+  "695a8e64-7220-4cc3-a70a-8f8eefe605cb",
+  "936f3a75-8444-42bd-8256-e885c2b63887",
+  "7bd96bc7-c90f-496f-97b0-9c43d9eb6f8a",
+  "c1e93026-5c30-4ad2-84dd-d461fd6429b6",
+  "3ddaaa8b-943d-419c-a8c2-353a2927dec3",
+  "850643ec-d7cf-46a8-bd6f-07efa6178728",
+  "bbba0586-7e76-422a-a904-d7e23161c216",
+  "8d398990-b066-46b5-927a-3afc848b1213",
+  "83015390-8516-4545-a1df-01d8e8d69fc8",
+  "1e3ab739-1f99-4f7b-bc96-4d393eb042ed",
+  "792fd8d7-1528-49bb-9f66-0b1d0c89a2a8",
+  "0750ba00-f9c0-4391-89ab-697ef195b30a",
+  "f27a2f32-48b0-4a5c-acfd-610ded6fb941",
+  "2a481dcb-300c-4a30-a84d-2ede51223d2d",
+  "e3dc5986-4efc-4b0a-bec8-bc6261f40c31",
+  "a1b196a3-cd16-40f0-ba1b-7ab83c0b9d49",
+  "ce162705-3cc4-4d08-9f0d-46f0b7c8e2a5",
+  "61a15db3-e70a-443b-8d62-46484f3f72ad",
+  "aae58819-9a71-4abb-a5a5-314567bf6226",
+  "75d4517e-a7b8-4d0a-8130-b982f837030f",
+  "768a1a6d-f0d0-40d4-9655-b3192a3b2aef",
+  "ac3502a1-e76f-479d-ba2d-e3647d8b57ce",
+  "e1078432-f86f-42e4-9490-c9ada5d63f83",
+  "be8a1388-6166-4687-b28e-4fc622dab4a9",
+  "cffd96b7-0ac8-42bf-8bc1-18047d627fd9",
+  "19b1f111-d186-40bd-aeba-1cefc8911b4a",
+  "717d9c51-a10f-45a0-888b-d72636907fd9",
+  "bd71310f-fb75-49b0-ab45-6502165856cb",
+  "cc9212f6-60b3-4523-938f-3eab070a1496",
+  "70a00f0b-62aa-4171-bf8d-7137c889389f",
+  "e6279a32-1efc-4360-94d7-05f48c404566",
+  "e7ad6589-02f3-4add-8be5-73ba9cfbb42f",
+  "dfdb476a-31ab-467e-aebf-2bf59d152ba5",
+  "113c6acc-c480-48bc-af2f-cae25ccaface",
+  "13084960-54a8-4a5c-849c-cfc367e5b691",
+  "27d0d48f-6b2e-475b-ba1a-0146842d27ab",
+  "f20ee29e-df7d-4f76-82f1-f4f171596a67",
+  "bf44d3a6-4068-4ec9-9e3c-9df7645536f3",
+  "bdb7efb7-0119-46be-9e1e-67308ece2edb",
+  "1430ac75-f9cd-4c25-9f4f-1b64caf52440",
+  "37b8f4ce-c388-41ce-846e-014093727e01",
+  "9f216a66-4992-402c-86ad-c33b2d05a2f9",
+  "49dcd87b-3965-43a2-82ad-f46c62bb308c"
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "keep": [
+  "86e01d53-1e00-4e20-8e0b-0cf73868f7f9",
+  "51cd7e01-010a-4673-97eb-3fdee431aeb9",
+  "ebe0cff5-3a74-48e9-a2fe-135d2123105d",
+  "9ea1a21f-b60f-454b-be8b-72901d5b19b0",
+  "b15065ea-2899-49ff-a471-74e8175abe00",
+  "093f170f-23cf-4d73-af15-4835728baed1",
+  "02bbf097-3608-4105-adf2-c23f44012b4b",
+  "b0b7f0a3-550e-4d48-8a16-3e04d04a5a7e",
+  "bd8312d0-926e-4257-bfcf-1587c7acff8d",
+  "40908cf7-b5f7-4b5a-a660-1c95e6f7e723",
+  "3182f5a2-dae8-4d38-9321-248ae10bad0c",
+  "8cfe1749-a658-4586-a4b1-cfd33e3ac163",
+  "daabfc15-0ce9-4603-b195-ef91d3081fef",
+  "a82a50c9-360f-445d-a5e9-122c5e323c96",
+  "ad9f7fc1-807e-447f-9936-0fdd97728dda",
+  "14ae95f6-c209-4e7b-82c8-16730195a55f",
+  "0580f8c4-ea0a-4333-8a69-3aa91bfd0824",
+  "c05ac035-a6c6-4a54-ad57-64bd499ef551",
+  "1570f705-8b3d-4d98-aa19-52615ca0201e",
+  "56bf4991-4f66-4d41-9d7c-e6b734ffa9e6",
+  "9df3c97f-774e-4de7-8bf8-297af153b3a5",
+  "fad045b3-81d1-4735-83fd-dd3397f2ba30",
+  "665d0abb-9c55-4b79-8bbd-ee56aa4e3334",
+  "ec518519-519a-4e33-9007-5804177617f7",
+  "7cb8fa0a-280b-4e8d-916d-ac3ef943cf23",
+  "118b1a26-0cc3-47c2-9fd4-88a5b4f92b47",
+  "fa53eb07-4f24-4d88-8e3a-1b29307c9f98",
+  "6650737c-2cba-4d12-8040-a42e94503d7d",
+  "b6350d4a-aea8-4279-9613-1df0422b93b0",
+  "bcf95e45-eb44-478a-94f3-6045a9a3b2ae",
+  "cbb8a104-7527-4c89-921c-4b9d3762c49b",
+  "a6a8cd11-3447-455b-92cc-0490fc155b58",
+  "70c3082d-66d5-4baf-902e-715548088155",
+  "6b4b0c8c-41a7-4526-96f9-8aeb4ccd1afd",
+  "310eecc6-412e-443f-8af8-5b4bade793d5",
+  "171af259-7995-4703-9474-4683eccbb5bd"
+ ],
+ "drop": [
+  {
+   "id": "229dd4f9-277a-4e73-88a0-2cec388692e8",
+   "why": "dup_set",
+   "note": "Same as b0b7f0a3, which accepts more spoken answers",
+   "pass": 1
+  },
+  {
+   "id": "f4900cd1-7898-4115-bc75-623a00482e36",
+   "why": "dup_live",
+   "note": "LIVE already has high heels as men's footwear; calling heels a 'women's shoe' at Louis XIV's court is also anachronistic",
+   "pass": 1
+  },
+  {
+   "id": "3447eccf-90b9-4af6-9169-ac5c9f32a58e",
+   "why": "dup_live",
+   "note": "LIVE already asks how long after the tin can the can opener came",
+   "pass": 1
+  },
+  {
+   "id": "cec32ede-05e2-4aa2-a12e-4ea1ff0a847b",
+   "why": "dup_live",
+   "note": "LIVE already has winding cassette tape with a pencil",
+   "pass": 1
+  },
+  {
+   "id": "44ed09de-e196-454a-8f49-2bfae688d3b6",
+   "why": "dup_set",
+   "note": "Same hand-stencil fact as 40908cf7, whose explanation already covers blowing the paint",
+   "pass": 1
+  },
+  {
+   "id": "2074fec9-f719-4f73-9ff8-e9f58e3c7f41",
+   "why": "dup_live",
+   "note": "LIVE question already says the brain was pulled out through the nose",
+   "pass": 1
+  },
+  {
+   "id": "01732d0b-1222-443a-934b-83440c35ca3d",
+   "why": "dup_live",
+   "note": "LIVE already has two questions on Bluetooth and Harald Bluetooth",
+   "pass": 1
+  },
+  {
+   "id": "1e43379e-0652-4f82-ad81-5afadd33e8b9",
+   "why": "dup_live",
+   "note": "LIVE already covers Leonardo's mirror writing",
+   "pass": 1
+  },
+  {
+   "id": "71054b0a-c429-458c-a72e-2ba963d43b55",
+   "why": "violence",
+   "note": "About the Titanic disaster; the alternative answer 'Glasses' is also too loose",
+   "pass": 1
+  },
+  {
+   "id": "d42e7194-d414-4775-8d9d-3436833c3017",
+   "why": "dup_live",
+   "note": "LIVE already has the true or false question on Washington's wooden teeth",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "86e01d53-1e00-4e20-8e0b-0cf73868f7f9",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Pet_Rock",
+   "why": "Fact is right: Pet Rock craze of 1975, boxes with ventilation holes, and a manual. The source URL uses the odd host en.wikipedia.com."
+  },
+  {
+   "id": "3182f5a2-dae8-4d38-9321-248ae10bad0c",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Mezhyrich",
+   "why": "Mammoth-bone dwellings at Mezhyrich are well documented. The Leiden page leaves open whether the structures were homes, so a better source is needed."
+  },
+  {
+   "id": "3182f5a2-dae8-4d38-9321-248ae10bad0c",
+   "field": "source_excerpt",
+   "new": "Mezhyrich ... Upper Paleolithic site with dwellings built of mammoth bones",
+   "why": "Mammoth-bone dwellings at Mezhyrich are well documented. The Leiden page leaves open whether the structures were homes, so a better source is needed."
+  }
+ ]
+}

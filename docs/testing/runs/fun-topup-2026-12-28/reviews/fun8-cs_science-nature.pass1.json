@@ -1,0 +1,110 @@
+{
+ "drop": [
+  {
+   "id": "cce0f9bc-bbc1-4941-9cf3-456dd736dae9",
+   "why": "dup_set",
+   "note": "same cat vs Bolt fact as 59d908d2"
+  },
+  {
+   "id": "92dfb2d0-3ac5-4b95-81c4-f3ca088d6f0a",
+   "why": "dup_set",
+   "note": "same sea otters holding paws fact as 72957653"
+  },
+  {
+   "id": "8de4a564-d72e-4ad2-a56d-cf73c32e5664",
+   "why": "dup_set",
+   "note": "same butterfly tastes with its feet fact as e3987f62"
+  },
+  {
+   "id": "ce1dcbe2-b97e-4c4f-a72b-2e2ea9550364",
+   "why": "dup_live",
+   "note": "live: polar bear skin colour under its fur, black"
+  },
+  {
+   "id": "68872d77-4fd7-44c1-a077-fea3d4ab8ad6",
+   "why": "dup_set",
+   "note": "same dog nose print fact as 67963ef4"
+  },
+  {
+   "id": "e57e2777-5e6f-4994-b78c-e3834142d30a",
+   "why": "dup_set",
+   "note": "same tastes with its feet answer as the butterfly row e3987f62"
+  },
+  {
+   "id": "2f530498-12cb-4e0b-a857-528bc631a816",
+   "why": "dup_set",
+   "note": "same hermit crab shell fact as 4c95644c"
+  },
+  {
+   "id": "dc246567-f47c-4045-9bb3-f884046b1874",
+   "why": "off_category",
+   "note": "socialist-era culture and history, not nature"
+  },
+  {
+   "id": "63f1a278-e168-4369-8111-aae0936866f3",
+   "why": "tone",
+   "note": "cliche everyone knows"
+  }
+ ],
+ "keep": [
+  "5aded78d-6f12-49fd-b3e7-39c45ae773b4",
+  "96d27952-350b-45ea-addc-637efcc2896f",
+  "aa58b3ad-c7d0-4bc6-85fc-bfd36c66f20a",
+  "67d638bd-613b-4cfc-865d-d3197267c10b",
+  "007a83eb-a323-4643-bd0e-80784c8f7abf",
+  "37b8dfe4-3c0a-4415-8d96-18d23e93be0f",
+  "bb825a99-6363-4dff-9e0f-041f22543b6f",
+  "74750986-243d-41ab-b0d3-13c06a043af7",
+  "7adfd2b1-6529-4e65-badc-54961d393482",
+  "da87e971-c7a3-474b-b6e2-8decf71a1dbb",
+  "a2bf9944-62bf-415c-adf1-4ab23004aaad",
+  "840d11db-86ce-4157-a965-f22f3910b505",
+  "a481647e-55af-47c1-a5d7-8405ae488884",
+  "ecb38d6f-17ce-43d3-b608-b622aa9c75ff",
+  "d852c9a7-f26e-4d72-8325-9553a57c704d",
+  "45fb360c-5fc6-42b7-8bc2-3c556f8fc228",
+  "c2d8fd7d-d5cd-4d13-8ee2-e449e9edfe3b",
+  "109592d3-77e7-473a-a583-3ca5c7cd8172",
+  "ec1abefa-fb58-44a5-a9a2-a43cfb00c506",
+  "3a6c78e1-cea5-45b7-aefc-a6f967c4b8c5",
+  "4c95644c-9c9b-4de4-8fbf-92a657f22035",
+  "636c39a3-be26-42ff-a83e-736c5ba1e5e6",
+  "a0a31c8b-3609-44d9-8200-614096d1ae95",
+  "7009e7e7-9c05-47de-a9db-7bc2fc5eb2b2",
+  "f71e0dea-d1ee-4e6c-b60e-396311e54cb1",
+  "c711bda3-9f94-41b1-b790-5315a9a7cdda",
+  "756a1327-6e55-4c2c-a8a6-992c41a58253",
+  "41b55237-be64-49e7-bf0a-642a9b099003",
+  "59d908d2-26c5-4236-930c-714225cf436c",
+  "01787b1c-b212-419c-8315-e76e3f7cd413",
+  "e017e3aa-5986-46fa-86a3-9e65e6086312",
+  "67963ef4-0d6e-4c61-8d64-016f9ae2416a",
+  "ec4c8538-0623-463a-a385-33726578a8af",
+  "b19e016d-8d6b-4e42-a0cf-ba9f94986edb",
+  "03608c0b-a5ef-4e9f-a150-b4bc805c6bc9",
+  "803a0d7c-a334-4e25-b2e5-fb3c29d8c854",
+  "a39330e6-293b-4551-a040-3695536f01a3",
+  "41de8bcd-921c-4a71-a91a-d9dbe6de9bce",
+  "7260a84f-b37c-45b6-8f12-ae82021ecaaa",
+  "8e939468-360f-468c-92fe-0392fc180da4",
+  "3bc0d3b3-87a8-436a-a744-b47f940ae6b9",
+  "91d22004-9015-467d-9e54-5ac30b2326fc",
+  "54b6676e-c459-4e63-a453-f566617967ac",
+  "72957653-2a26-42a8-9687-a628a30bb072",
+  "e3987f62-5436-4862-a3e0-69a9abde7308",
+  "a1c314b3-f39b-4195-a6c9-065b292e67b3",
+  "80bfa640-ab33-4920-ba88-aaf6333573df",
+  "c56354a7-f837-4a2d-96d8-2527621f7636",
+  "b090dcfd-23c1-4e37-8426-a14978aea575",
+  "9870d65d-0ced-457a-8615-d9ec92c1dbe5",
+  "7c62e141-d2a7-4ebc-a796-663f4f1789fc",
+  "38db0522-73b4-40ca-9536-821ee733ff7b",
+  "aa2f1bc0-bbe2-4017-921a-043c17f9e529",
+  "86b9907e-883f-4b4d-b324-4453c58a2b92",
+  "13e447cf-2899-43e9-9c86-3b33f30d8980",
+  "691d3eb5-ab5a-428d-a7e8-719c1b722b0c",
+  "3e30339b-cd3c-490e-a63e-45ec4bf7577c",
+  "d37a8dd8-8bbc-45ca-8ba0-c4325f039616",
+  "838cc42a-aa51-4421-b0ba-efb7e9c6c1f8"
+ ]
+}

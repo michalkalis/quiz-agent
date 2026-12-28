@@ -1,0 +1,32 @@
+en category: all | weak | good | good easy/medium/hard
+   sports             152 |   0 | 109 | 31/65/13
+   food-everyday      161 |   0 | 110 | 43/60/7
+   geography-world    164 |   0 | 111 | 56/48/7
+   history            159 |   0 | 117 | 27/83/7
+   movies-music       173 |   0 | 126 | 46/68/12
+   science-nature     217 |   0 | 130 | 51/74/5
+   entertainment      203 |   0 | 132 | 53/75/4
+sk category: all | weak | good | good easy/medium/hard
+   sports             124 |   1 |  87 | 31/52/4
+   movies-music       132 |   2 |  89 | 33/51/5
+   food-everyday      126 |   0 |  93 | 36/47/10
+   science-nature     165 |   1 |  95 | 39/49/7
+   geography-world    151 |   1 |  96 | 50/43/3
+   history            146 |   1 |  96 | 44/43/9
+   entertainment      177 |   9 | 105 | 45/55/5
+cs category: all | weak | good | good easy/medium/hard
+   sports             123 |   2 |  89 | 30/53/6
+   food-everyday      115 |   1 |  90 | 46/42/2
+   science-nature     141 |   3 |  94 | 29/62/3
+   geography-world    134 |   1 |  98 | 51/43/4
+   movies-music       131 |   2 | 100 | 33/66/1
+   history            145 |   0 | 104 | 31/67/6
+   entertainment      195 |  12 | 105 | 47/52/6
+uk category: all | weak | good | good easy/medium/hard
+   sports             144 |   0 |  96 | 38/46/12
+   food-everyday      154 |   0 |  99 | 49/35/15
+   history            159 |   0 | 101 | 42/46/13
+   science-nature     150 |   0 | 103 | 58/38/7
+   movies-music       153 |   0 | 105 | 35/55/15
+   entertainment      155 |   0 | 105 | 58/38/9
+   geography-world    167 |   0 | 106 | 54/44/8

@@ -1,0 +1,22 @@
+# Fun question top-up 2026-12-28 (wave fun8: easy core questions)
+
+Why: founder 12-28: new questions may be generated. The mixed game serves about half easy questions since 12-25, but only about a
+third of the fun core stock was easy (`matrix-before.txt`). Thinnest in easy: sports, movies-music, history, science.
+
+- Scope: 132 new subtopics in sk, cs and en, all asked as easy (`make_themes8.py`). World-famous fictional worlds (Harry Potter, Star Wars,
+  classic Disney, The Lord of the Rings, Bond, The Simpsons and similar) are now in the mixed game, as `docs/PRODUCT.md` allows; the list was chosen by the agent.
+- Ukrainian left out: beta only, and 505 prepared questions wait for the founder's yes (#261 — plain, direct questions).
+- Pipeline and rules unchanged from `../fun-topup-2026-12-22/PROGRESS.md`; writer claude-opus-5-6, judge and review claude-opus-5-5, web check claude-sonnet-5-5,
+  all on the subscription. `chain8.sh` = generation to merge, then `twins.py` (en first), read by the driver (`driver_drop.py`), `import_wave.sh`.
+
+## Result
+- 1574 candidates -> 1113 judged fun -> 968 after review and web check -> 627 after twins -> 622 inserted, 582 approved
+  (en 276/283, sk 153/163, cs 153/176). The other 40 are pending_review (beta only). Checked in the production database: 622 rows, all with an embedding.
+- Blind difficulty of the 622: easy 384, medium 226, hard 12.
+- Fun rows per core category after (`matrix-after.txt`): smallest en 141 (was 109), sk 103 (was 87), cs 108 (was 89).
+- Paid spend 0 apart from the embeddings. Weekly subscription usage went from 19 % to 27 %, other sessions included.
+
+## Lesson for the next wave
+The same subtopics in all three languages cost about half of the sk and cs rows: they were twins of the new English ones, which sk and cs players
+also get (translated while playing). Give each language its own subtopics.
+Easy fun rows are still fewest in sports (sk 37, cs 46), cs history (41), cs movies-music (43) and en history (43).

@@ -1,0 +1,111 @@
+{
+ "keep": [
+  "1220bd96-c1eb-4299-994a-2124041cb3fa",
+  "f37b5ce7-3651-4da3-8220-e620f3a374a4",
+  "6b57aef1-00a7-4cdc-b1f3-b318ed43a828",
+  "4ad9770b-42fc-412b-a152-30ad093a073e",
+  "7d89232e-e9db-43eb-ad21-8bc60cc5cb1a",
+  "e6048a81-aa6e-4955-b1bc-7219d2908d85",
+  "55236a84-d857-4b8c-a9de-fed18a923103",
+  "0c19b7ae-c3a7-4555-9ba7-ea5cd1125e40",
+  "7197b3bb-7eed-42b0-a117-7f8948a98480",
+  "9115dad3-2955-4627-bfde-5c2881c59fbd",
+  "5ac0d1e8-c3ce-4e3b-ba4f-a4e4148bbf42",
+  "171f02e2-5263-4fbc-92b3-d87fc2eb675a",
+  "a36c730c-d1a4-4167-835e-b6335002c9c4",
+  "d923d296-16ec-4c86-b9e0-ee937b3576ab",
+  "5880b14c-65e7-4653-b4a4-c2f86e6d0495",
+  "3d0ce79a-2e82-42d9-af75-da4df3e4ef67",
+  "48201d3f-3207-40e1-8587-b3c96acd62b9",
+  "e54d17ea-0167-4ec5-9dd9-6d6ec1fee3f6",
+  "22a9a0b0-4865-4a21-9d74-8e126008fb17",
+  "7e20297b-f641-4f20-9fc8-0340203fea6d",
+  "95672171-6671-4d84-bf71-c22d1dafabb0",
+  "6555bd9b-964e-45c9-b3cf-2c0624d1106c",
+  "7aaa2e7b-f9af-4e91-abfd-2ba217ccbad0",
+  "19dd6320-ad8c-4a00-80c8-a27a2f1794e1",
+  "d3e5dc65-e601-4394-8c48-a059c4339316",
+  "320151a1-f7b5-47d1-b2d9-777db2624ad0",
+  "cb1d0f84-b4b9-4dc5-921c-cfeb05a8b448",
+  "17d2d32a-1293-4873-a3cf-4f1a774705e1",
+  "6f82919f-6a5b-453b-8a13-ef41f0537711",
+  "8cc5b59b-7e9d-4b55-86f3-fe27f5600edd",
+  "bdbf08a7-bbe7-4fa3-9e72-de2b6941c738",
+  "a49c75ae-a4ad-4c1c-ac7a-c0497c28e8bf",
+  "c3b9436c-81c5-4dae-9ddf-4212229d7c7c",
+  "db6a47d5-7a8a-4326-ae18-6142b480ca33",
+  "2fc320af-0434-4c1b-897a-d699ef5fc2f8",
+  "03ecb394-0b6c-4d3a-addb-ff6546974090",
+  "676e4523-a5f9-4d2a-8623-a92778e5ff39",
+  "942826cd-e997-4b20-8253-eb8984253e2f",
+  "322639cc-b32e-4304-91c6-8d61751f4ca9"
+ ],
+ "drop": [
+  {
+   "id": "cbdaaab4-f7ae-4f85-b721-6d382827fbe0",
+   "why": "dup_set",
+   "note": "Same fact as 1220bd96, which is worded more simply",
+   "pass": 1
+  },
+  {
+   "id": "b14861ce-34c6-4ef8-ad3b-66b9d48a34ea",
+   "why": "dup_live",
+   "note": "LIVE already asks how long people waited for the can opener after the can",
+   "pass": 1
+  },
+  {
+   "id": "ee978c63-7cfa-4ae0-bf76-5071e18e1613",
+   "why": "dup_set",
+   "note": "Same fact as e6048a81",
+   "pass": 1
+  },
+  {
+   "id": "68566c1a-6a3d-42ea-a72e-0a8c07ddccc8",
+   "why": "dup_live",
+   "note": "LIVE already has Bluetooth named after the 10th-century king",
+   "pass": 1
+  },
+  {
+   "id": "147ee0c1-8eee-4667-871c-10fa8f35d333",
+   "why": "tone",
+   "note": "Clumsy question wording, and the explanation says 'oslovská lavice' where Czech uses 'oslí lavice'",
+   "pass": 1
+  },
+  {
+   "id": "4897e35d-2e65-466b-9f52-b624493d3f2e",
+   "why": "violence",
+   "note": "Drum made from the skin of a dead man (flaying)",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "95672171-6671-4d84-bf71-c22d1dafabb0",
+   "field": "alternative_answers",
+   "new": [
+    "Tatra 87",
+    "Tatrou",
+    "tatrovka"
+   ],
+   "why": "Tatra 87 a rok 1947 sedí. Alternativa „Tatraplan“ je jiný model (Tatra 600), a zdroj nepotvrzuje odjezd z Prahy (cesta začala u továrny v Kopřivnici)."
+  },
+  {
+   "id": "95672171-6671-4d84-bf71-c22d1dafabb0",
+   "field": "explanation",
+   "new": "Na cestu vyrazili v roce 1947 a nejeli terénním autem, ale osobní Tatrou 87.",
+   "why": "Tatra 87 a rok 1947 sedí. Alternativa „Tatraplan“ je jiný model (Tatra 600), a zdroj nepotvrzuje odjezd z Prahy (cesta začala u továrny v Kopřivnici)."
+  },
+  {
+   "id": "7aaa2e7b-f9af-4e91-abfd-2ba217ccbad0",
+   "field": "explanation",
+   "new": "Einstein ponožky nenosil, protože je považoval za zbytečnou komplikaci a nechtěl je pořád látat.",
+   "why": "Že Einstein ponožky nenosil, zdroj potvrzuje. Vysvětlení s dírou na palci ale zdroj neuvádí; jako důvod uvádí jednoduchost a nutnost je látat."
+  },
+  {
+   "id": "d3e5dc65-e601-4394-8c48-a059c4339316",
+   "field": "explanation",
+   "new": "Ceduli nad pianem popsal spisovatel Oscar Wilde po návštěvě hornického Leadvillu. Stálo na ní: Prosíme, nestřílejte na pianistu, dělá, co může.",
+   "why": "Cedule s pianistou je doložená (Wilde ji popsal v Leadville), ale zdroje místo označují jako herní sál/hornický sál, ne jednoznačně saloon. Zjemněno vysvětlení."
+  }
+ ]
+}

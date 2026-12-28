@@ -1,0 +1,88 @@
+{
+ "drop": [
+  {
+   "id": "21845a15-878c-4df9-86a2-1e400b0b9193",
+   "why": "fact_doubt",
+   "note": "In the 1984 film Miyagi catches the fly on his first try. Daniel only manages it in Part II, so both the question and the explanation are shaky."
+  },
+  {
+   "id": "e75216be-89e5-4306-aeae-cefd72e3b612",
+   "why": "off_category",
+   "note": "This is about how Velcro was invented, not about sport or hiking."
+  },
+  {
+   "id": "0307a508-5b61-429c-8e2d-d616de2e9972",
+   "why": "off_category",
+   "note": "This is about coins, not sport."
+  },
+  {
+   "id": "d4789205-3013-4f89-9a3b-dd53f21ac056",
+   "why": "dup_set",
+   "note": "Same fact as 47d44d5a, which has better answer options."
+  },
+  {
+   "id": "9af890a0-bfdb-4913-b929-ed23937a7398",
+   "why": "violence",
+   "note": "The whole premise is a deadly game."
+  },
+  {
+   "id": "019100ca-3915-4359-9f79-1756baa322a7",
+   "why": "dup_live",
+   "note": "A live question already names the Jamaican bobsled team from Kokosy na snehu."
+  },
+  {
+   "id": "1ffc09c4-a5e6-4ac6-9a03-6df749759c63",
+   "why": "dup_set",
+   "note": "Same fact as aeb91158."
+  },
+  {
+   "id": "a1d37450-053c-444c-810a-da1518c165ea",
+   "why": "dup_set",
+   "note": "Same fact as aeb91158."
+  },
+  {
+   "id": "d1084872-3b34-4cd5-b9e0-5a750cc91313",
+   "why": "dup_set",
+   "note": "Same fact as 0d966b14."
+  },
+  {
+   "id": "a6a4f93a-5988-424c-b5a0-3652216367af",
+   "why": "dup_set",
+   "note": "Same fact as 08aa2d07."
+  }
+ ],
+ "keep": [
+  "a5fbbf09-a2a4-40e1-8eae-e386067243d8",
+  "05f02233-7332-4779-881b-b3c9aa58b6e0",
+  "e73c6be1-0630-4d9a-86d2-6cef1de2a9f0",
+  "76231681-2198-40c9-995b-418d2961adfd",
+  "d5f6452a-1f1f-4eb6-80bd-edb4fa422d06",
+  "0d966b14-8807-48ff-882f-9bf90ba38587",
+  "70dad91b-8f47-44c1-a58f-7de61ec859ec",
+  "700d118a-5c08-4fd7-9fee-c8984e02a0e4",
+  "f8a6adaa-4445-44c9-a148-20332271a8e2",
+  "5d83e44b-2cb5-4976-9590-080bfd1167d7",
+  "2b34f039-560a-43be-8b8a-70cb4bd5ff1f",
+  "f7758b26-9644-4228-a964-d023edc6febb",
+  "5276dc60-b103-461c-8d76-ed6eb0c74109",
+  "aeb91158-f458-4803-9fbc-8bfc120046bd",
+  "8065c97b-0295-42eb-83f0-bedc48e7434a",
+  "02866c87-199e-446d-a230-7dd1ada02c32",
+  "08aa2d07-855b-4895-92b3-29264ae04320",
+  "c2cd65e5-9daa-48f1-856e-a72245f540f2",
+  "a9c24144-63cb-4c36-8d06-114f3a657d3f",
+  "25dba221-2b76-4431-b900-195637b009d2",
+  "718236a2-daf2-4500-9346-7c94a0dbff5b",
+  "0c1e59dd-a98b-4c2e-b990-cab5457f72ea",
+  "86df8218-192b-4e6f-8999-3855de6149c8",
+  "47d44d5a-17e9-4cae-a4f3-ebd23131e112",
+  "f5582091-2994-49d8-9393-f7b708873dbe",
+  "2e09b81e-00eb-4d00-b2c7-65afcae58ce4",
+  "a7b68323-b91b-4e90-8a44-f40399b98c32",
+  "20d49056-ec34-44e5-9cd1-56817c2e18ed",
+  "f4126ac2-73dd-43ca-bcb7-51eaf3653295",
+  "ff1d60b7-795c-475a-9028-80e8d45ab9bb",
+  "a8884ad6-73f9-4fbb-9dcc-f2e29bbaaa5d",
+  "9eefeb65-50fe-4140-9e26-9a10dec99d54"
+ ]
+}

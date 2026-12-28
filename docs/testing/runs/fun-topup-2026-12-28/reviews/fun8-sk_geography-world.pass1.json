@@ -1,0 +1,73 @@
+{
+ "drop": [
+  {
+   "id": "553ce32a-bee8-4472-bcb8-e9a8132e5b77",
+   "why": "dup_set",
+   "note": "same fact as 10c15a00 (black gondolas), weaker wording"
+  },
+  {
+   "id": "2ed46e63-8a4d-472c-a7bd-6de978be4594",
+   "why": "dup_live",
+   "note": "identical live question about polar bear and penguin"
+  },
+  {
+   "id": "1a78ba48-e0a9-4f24-acec-673c30314a2e",
+   "why": "dup_set",
+   "note": "same fact as cba74bc1 (No kangaroos in Austria)"
+  },
+  {
+   "id": "e1221230-399c-4259-94ac-13f282776451",
+   "why": "dup_set",
+   "note": "same boot kicks Sicily fact as 46856012"
+  }
+ ],
+ "keep": [
+  "8b49813c-8b8a-4e9f-a284-58b0c618e585",
+  "73982070-326e-4e19-89f2-879da611cbec",
+  "77a677de-a03f-4ddc-afd3-c2838601cd47",
+  "e4e0adce-9501-4824-8a9d-0ff90c54d795",
+  "9eeb95d9-cf8f-47de-9ac6-d12d8d3880e1",
+  "3f72170b-0d83-4c01-b920-a075773b811f",
+  "196127fd-c105-4834-9904-062b186721ee",
+  "afa27263-cf35-41b6-877c-99a92ce2911a",
+  "da4ee856-95d5-48c2-b82b-b587c82fe041",
+  "c8cdddc3-3b23-4d8c-9bfc-8376e6974bfb",
+  "1569c178-52a4-4a4f-b2c0-9528574c2a7f",
+  "a79aa033-fcb1-458f-b8f8-7aebcfe4f841",
+  "54b4be3c-f82d-4976-b1e8-83f1180d1f3c",
+  "f2ef621a-36ff-4c00-a5ed-7be97c182127",
+  "0660548d-49c5-4558-a6bf-73abf56448ad",
+  "1876fb61-be0a-44e3-82a6-f7f28be78f0c",
+  "e063aa45-56ac-47b1-a750-598a58c5b28b",
+  "611ac341-d05f-4d10-b6a1-4ee5a71ccae9",
+  "78361097-8067-45fc-9711-2cb75d149e20",
+  "3408c135-ae1a-4531-aa24-543e34183725",
+  "46856012-b7d6-4937-9b48-1a3bb1ece715",
+  "f9a098d9-aa72-4fea-89b8-bfd1869ba9eb",
+  "239a5276-fc9d-4c0f-ad91-08ede77a8ebb",
+  "5326dc38-6514-47ba-9d79-d2537ac40a98",
+  "b4e3ae0f-b492-4423-932f-2d276b5c991f",
+  "e52a1674-d843-4838-98c8-44981b955fba",
+  "3ab6c1da-9121-4779-aa5b-5b2813f4c9c2",
+  "38c28da6-6373-4493-b183-12bb8fef384d",
+  "df827579-db2a-49ca-8b43-a52629512c78",
+  "5c18c176-c444-45a0-94a5-6aed232fee8d",
+  "6124899c-58f0-4682-b7c1-172e7b4ce0b6",
+  "a037a41b-bba5-44af-b792-da284953300a",
+  "70720145-1fb7-4613-87ef-c5883d3d6720",
+  "c6859e19-501c-4f79-b3f2-b75a40266b62",
+  "15fcb537-7e3b-458e-a25e-984dcf3a7b4e",
+  "9967b833-c072-441f-9b84-5a6fd8ae13c3",
+  "cba74bc1-c3bc-4c03-a81e-d3211104741c",
+  "76d882b1-f7ea-4931-b94e-b1e0fc76f3f1",
+  "ba84de94-20d9-4ec8-9fe5-ba2ab505b600",
+  "f3c2c7a3-6ffc-4ba6-a989-b8e4ee440cc6",
+  "4979906f-ea2e-43a7-bf83-9b8142d0ef31",
+  "6c6f7fa4-baaa-4ad6-ba26-a302acbe31cb",
+  "e6a40b4c-d0f6-4f30-8227-b8fe0202d992",
+  "10c15a00-cdcc-4932-b277-f118055c77c7",
+  "83750b01-a80c-4a37-9b8f-6e7fd050f2c5",
+  "839fb846-294f-43d7-8005-02d94fa1def5",
+  "33b6c0e5-6a65-47ef-8d8e-243bb164cbf2"
+ ]
+}

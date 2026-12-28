@@ -1,0 +1,153 @@
+{
+ "keep": [
+  "c166855a-0ce1-4a66-b7af-c0328bd30805",
+  "fd9ae44a-927e-4d5b-8b5c-0df5bcba3478",
+  "6c77349c-5259-49c4-a9a8-80e3951f0443",
+  "81b1ae95-3533-4867-b4ea-3f59b94a8c1e",
+  "a4981f44-99dd-4393-a8e6-72ce3bc3420c",
+  "ff864625-9838-4f59-9ae7-a0fcff460063",
+  "af81c266-478c-4f4d-9eaf-d8d336b697e2",
+  "c5b4cd04-1464-47a3-8e78-196da88b8e8d",
+  "7338863c-c97d-4846-859e-a82dd5382942",
+  "392ad506-cdc7-4f14-9db0-fa11480b6138",
+  "33be3f0e-99f1-4037-8a9e-fc47db4807f6",
+  "a000b7ea-420b-48e0-9998-75087e85a7a8",
+  "0e18015e-8957-4675-80e4-781cc85de69f",
+  "e8a2cbf0-3833-4975-a69a-becb69f6d3d0",
+  "dff9a8a6-a04d-46c6-9f47-b0fbb0b04b32",
+  "87bd4626-1800-4d12-9321-4cb83851fb9c",
+  "0b3f8eb4-3925-4a35-bca7-62ec5b79d598",
+  "d4fc05d6-3b22-416d-9a09-d669ed0e0f34",
+  "6aa2f17a-1202-4350-b313-b1c3267d08a9",
+  "38af22e9-b2a0-4c07-af37-aeb4d71254db",
+  "83040a0b-24d6-4985-b16e-6dcf6289d0de",
+  "d6f937a5-3558-45a3-a4be-839bcf79a0ab",
+  "4bc7d022-1aaf-4760-bf47-7d4f19fa8068",
+  "ebb1738e-30ea-42f0-a523-34f42c2fb194",
+  "66e16189-197a-4fb4-8e31-1ece3c330df0",
+  "ae3916c9-538a-4a4b-a600-fa24631ce1bb",
+  "b3d4a44c-8dfd-4844-923a-645b4a7ebc30",
+  "d9a6b4d8-7dbc-49af-8697-96ab3686aff9",
+  "81f7f259-a5a7-4657-9fc9-a2c38905af54",
+  "85326242-6ad4-4fdd-8225-539bb4e264e3",
+  "0a9d9baa-fe86-4921-b1f8-3f9f3b426aa5",
+  "26ed7e1d-d7c2-44db-ac79-673b346a54b4",
+  "7029b6f0-df4e-4bf4-b18a-cbc55af7281c",
+  "29f75d37-84bf-4ecd-9454-85d6bab11964",
+  "ebb636ff-97da-4aad-a0c7-ddd0d8095747",
+  "53f1b9b1-12e8-40e4-af1f-2d40dcd140ec",
+  "1fb0442a-f328-4b68-8330-09d5df73bad2",
+  "f1ce761f-3ace-4827-9367-9f33e6b79202",
+  "c683aa52-d2af-40f4-9ae9-4327807aaebe",
+  "6eeb9bbd-8729-4035-b091-316953013ab1",
+  "c8728d02-8b26-4ad8-8c11-f742c301610c",
+  "9d0296a1-259a-4418-8eec-53a6ab401623",
+  "f4ea26f5-1233-4d95-9030-2c9c6d01d2f1"
+ ],
+ "drop": [
+  {
+   "id": "2439466d-1b5a-4dc0-b4f3-593f2be3f90f",
+   "why": "off_category",
+   "note": "penguin egg is not food or everyday",
+   "pass": 1
+  },
+  {
+   "id": "9995b880-2571-4924-a5c9-4c25cb0e18ea",
+   "why": "off_category",
+   "note": "ear anatomy, only a pun on tools",
+   "pass": 1
+  },
+  {
+   "id": "ff00aa0b-4d40-4011-83a1-b0741be412e4",
+   "why": "dup_set",
+   "note": "same fact as f4ea26f5 (Allen key in flat-pack furniture)",
+   "pass": 1
+  },
+  {
+   "id": "67b22150-cca1-4e1c-9831-af1877f43bec",
+   "why": "dup_live",
+   "note": "live already asks zavináč = sleď / @",
+   "pass": 1
+  },
+  {
+   "id": "fdb097f2-9dcc-4fcd-afbb-c88c5b24880b",
+   "why": "may_change",
+   "note": "brand ambassador can change",
+   "pass": 1
+  },
+  {
+   "id": "c547aec8-8c1a-4998-9b34-5a583e484087",
+   "why": "dup_live",
+   "note": "live Hawaiian pizza question covers pineapple on pizza and Canada",
+   "pass": 1
+  },
+  {
+   "id": "a60a7885-0d19-4fd9-8111-a2aa2b401908",
+   "why": "dup_set",
+   "note": "same fact as b3d4a44c (cinnamon is bark)",
+   "pass": 1
+  },
+  {
+   "id": "f163112b-1005-4623-b0c6-2466a0bd5f7b",
+   "why": "tone",
+   "note": "cliche, pandemic context",
+   "pass": 1
+  },
+  {
+   "id": "d7d8e82d-2cbb-40d4-95b0-69cc85df9e0f",
+   "why": "off_category",
+   "note": "zebra, only a pyjama pun",
+   "pass": 1
+  },
+  {
+   "id": "35d41a2c-a7c9-4b61-a1e4-e75531e85bdb",
+   "why": "dup_set",
+   "note": "same as c683aa52 (cotton banknotes)",
+   "pass": 1
+  },
+  {
+   "id": "da90447b-e9a8-4a18-915c-9659cc247617",
+   "why": "dup_set",
+   "note": "same as 53f1b9b1 (gum in freezer)",
+   "pass": 1
+  },
+  {
+   "id": "42fd91d6-b90d-42a7-9848-3eb08779f1d9",
+   "why": "dup_set",
+   "note": "same as 81f7f259 (princess and the pea)",
+   "pass": 1
+  },
+  {
+   "id": "ccaa2ee3-955f-44e6-b69d-f25e90c21dc7",
+   "why": "verify_drop",
+   "note": "Zdroj potvrdzuje len jeden tanier a lyžicu pre novomanželov, nespomína polievku ani kŕmenie. Že je to práve polievka, som nenašiel potvrdené. Vyhľadávanie ho tiež nepotvrdilo. Zvyk sa líši podľa regiónu a neexistuje jedna obhájiteľná odpoveď.",
+   "pass": 2
+  },
+  {
+   "id": "c9485198-d5d0-496f-a0ae-c6f5f764f23e",
+   "why": "verify_drop",
+   "note": "The source shows Tell on the Ober of Acorns (Slovak horník), not on a seven. The question says sevens, and the explanation says horníky and dolníky, so the two contradict each other. The wording is ambiguous and the fact is not supported as written.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "83040a0b-24d6-4985-b16e-6dcf6289d0de",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Paprika",
+   "why": "The fact is right, but the source only covers the Csaba sausage. Paprika on Wikipedia supports goulash/pörkölt and the American origin."
+  },
+  {
+   "id": "83040a0b-24d6-4985-b16e-6dcf6289d0de",
+   "field": "source_excerpt",
+   "new": "Hungary's best-known national dishes both incorporate paprika",
+   "why": "The fact is right, but the source only covers the Csaba sausage. Paprika on Wikipedia supports goulash/pörkölt and the American origin."
+  },
+  {
+   "id": "9d0296a1-259a-4418-8eec-53a6ab401623",
+   "field": "explanation",
+   "new": "Harry vyrastal u tety a strýka Dursleyovcov a spával v komore pod schodmi.",
+   "why": "The premise is correct: Harry lived in the cupboard under the stairs with the Dursleys. The explanation describes a plot detail of the first story (the letters and the move), and a new Harry Potter adaptation is imminent. It is not a spoiler for a novel from 1997, but I replaced it with a neutral explanation to be safe."
+  }
+ ]
+}

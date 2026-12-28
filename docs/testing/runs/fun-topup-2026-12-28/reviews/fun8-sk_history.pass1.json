@@ -1,0 +1,67 @@
+{
+ "drop": [
+  {
+   "id": "35534704-867b-4c36-9bb9-cc933496e7e9",
+   "why": "dup_set",
+   "note": "Same fact as 352e8845, which has the shorter answer 'Kufor'"
+  },
+  {
+   "id": "132650d3-2159-4e71-9699-698c5d565d18",
+   "why": "dup_live",
+   "note": "A live question about embalmers already says the brain was pulled out through the nose"
+  },
+  {
+   "id": "035b7177-7a84-4f38-b079-00ceb51b3b4c",
+   "why": "dup_live",
+   "note": "Live already has Bluetooth named after the Danish king"
+  },
+  {
+   "id": "4037c7f5-c79d-49d7-85d3-e3d39ff71445",
+   "why": "off_category",
+   "note": "A catchphrase from a comic, not history"
+  }
+ ],
+ "keep": [
+  "f3e1cd49-1952-4c3f-8e64-6c986ec0f65d",
+  "ac846ed2-e737-4737-b717-f8556731b374",
+  "fc7c8b36-eb6f-4383-81b8-a91e4d213e3f",
+  "2d9a49be-f139-4173-a90f-ee2518d66626",
+  "be460fa3-a63d-4bb1-8e74-f9a4ca1e4eb1",
+  "e9194fd1-8b5c-4ea3-ad84-0334ab243a09",
+  "223d0242-2556-4e5a-b8cf-3b1b3e31d510",
+  "fe153c99-289b-4a8c-bacb-b349d5d66424",
+  "ba6f0c7b-9880-49eb-83c3-06e49554223f",
+  "3b29ae94-a992-45c7-afe4-803e2cb4de55",
+  "3a756db1-d504-427d-8eab-40d35fb0429d",
+  "8c0f0c89-889a-40d4-8e9f-7db052d4efc9",
+  "d6f50efe-9e05-4d25-bc96-855ba0dfc915",
+  "bde4b3ad-c9f8-43a0-bb65-a1ba3c05f3a3",
+  "3449d8c9-0f28-4fc4-ac7c-03b05b0761cf",
+  "aa1bcde9-3ff5-40ca-8e50-6255103f3308",
+  "de8bfaf2-3101-414d-aa63-9d73a5a5246d",
+  "4f1c73f4-1e29-4982-a793-0c442b791343",
+  "bfbc63bb-c3e4-46a4-abf3-7f6b4e365113",
+  "68a511c7-b3a9-470a-bac1-8feedee422ff",
+  "1ed02444-b312-4e87-92e5-86383477586e",
+  "a5fef72c-c5c2-4511-8b3a-05468005f522",
+  "11d69689-c86c-43ff-8354-e68f82dbfe2e",
+  "b079b27d-2807-4ef5-a764-6151478c45af",
+  "171fdf3f-1e48-46e7-b551-1493d463ccdb",
+  "701d093d-9c19-400a-8d08-aa45a861e8d5",
+  "c3cfec80-c83a-447c-aedd-aac267eb0395",
+  "d1d38ebb-6113-4cf5-ba1c-b96a21d2f83b",
+  "7b160b98-ab47-4f38-a4c8-1260f87c74d1",
+  "1d6f9ad2-e850-404d-bfb6-9730ec05be7f",
+  "ab7b43ab-4e91-4b41-8e5a-581b3e6312e3",
+  "66950013-608e-476d-9bfc-6839580694cb",
+  "42bf7a4b-f75c-4c32-9d49-ff3db8bb9f84",
+  "352e8845-45ea-4800-b4b2-0a469763c216",
+  "59982b19-bb26-4418-b100-d60a030345f7",
+  "3c98f467-4731-4ccb-94eb-617cf315f55c",
+  "ca3dbf82-9eb0-4451-aea8-d467b311ad22",
+  "3660cf0a-23f7-443c-8569-4bbb865cd476",
+  "ef4b6df9-7323-4e8f-a4b5-f1526a1ff728",
+  "7503da2c-66b6-4478-bc99-636844147cc2",
+  "01486b82-6db6-4f12-a976-9397da4c424f"
+ ]
+}

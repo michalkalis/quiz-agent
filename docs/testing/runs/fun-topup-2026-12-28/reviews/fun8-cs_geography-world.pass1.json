@@ -1,0 +1,48 @@
+{
+ "drop": [
+  {
+   "id": "e624c8f7-c7a4-443a-9cf0-6432377d62f1",
+   "why": "may_change",
+   "note": "main towers finished in 2026, full completion planned for the 2030s; 'still unfinished' will go out of date"
+  }
+ ],
+ "keep": [
+  "4c9a9b49-e8b6-4269-a96c-ef38784762ec",
+  "9f7001b5-46e5-461d-be88-2eb6c9e05f09",
+  "28bc8915-23eb-40ab-9a59-ffb76698e637",
+  "4678cd73-d472-453f-930c-4e9361cd5636",
+  "8e4ff996-dcb5-43f5-ad69-f3598016add3",
+  "bd64daf9-76e2-4d62-88dc-b2bb0c99a2a5",
+  "d5eb4d2e-1720-4400-afa4-0cd993b056a4",
+  "a3908a0b-61c7-4087-84fe-66005a4c2830",
+  "ef704a88-7a7a-4de2-a403-0eda3fa52f28",
+  "825222b7-23ac-4666-8344-55f1246d2e85",
+  "12d1e497-45ce-4a4d-a48e-1b05c17db74d",
+  "7f35974e-431f-45b4-b955-dee92c240b0c",
+  "2dd0b9b3-394a-4ca7-b6f8-abd46d40b925",
+  "eedded9f-7297-4927-8d81-0db966c7524c",
+  "946223ec-ef69-4310-8fce-318befdc34f2",
+  "a8a9274d-2ebe-45b6-aeae-a048e55798e6",
+  "786c942c-7078-4d74-befe-d14f622c3267",
+  "771bf997-bb75-4c64-a14f-cb275f5f662e",
+  "e660bb13-098b-4c03-aae7-0af45a72ea2d",
+  "08453312-ef77-4e82-b3bb-eeaa530ea530",
+  "b7186ad3-99e9-4d13-9c24-550eafa2aaa3",
+  "f6f835eb-bd53-495e-8f57-68c1883727d6",
+  "96df4dad-bede-41cb-99f7-4a2c03a4f385",
+  "2c1c3675-b0a7-4128-9ed8-0ddb2fbec267",
+  "ed589fff-b9bd-4ac8-8cb3-1e87fc9d7f6f",
+  "a044bdbe-0d37-4307-966c-2b6f69e7806b",
+  "99ee383a-8270-4489-9c13-a77416198e96",
+  "c07dad29-d4e8-49c5-947b-75ed0cceb350",
+  "9db47811-2921-4d19-8723-c4f33b8f78b2",
+  "77ab9add-8f67-4b5a-bce1-059a586fb6a3",
+  "6745fc20-efa8-4b0b-88ca-cb5d0d5e099a",
+  "904859ad-7b9b-4e60-8502-4ad43de728e5",
+  "fc8273a7-629e-46b1-8d9b-01b93df753df",
+  "0e1a435e-ea2e-477c-bfd0-4e9a251b5895",
+  "7dbdf994-ad74-40cd-b608-d3228e2f287b",
+  "3693b84a-49c3-4366-9f24-5cc0b49212d4",
+  "bf72a795-7d2a-4979-91ce-2aedac88fc31"
+ ]
+}

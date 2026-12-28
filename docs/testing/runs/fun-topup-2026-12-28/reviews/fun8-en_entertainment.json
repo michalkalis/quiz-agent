@@ -1,0 +1,113 @@
+{
+ "keep": [
+  "dfbbe08a-c2d4-4941-ba9e-7f43dd44bacd",
+  "7beca6c1-c03e-44cc-b59e-7fd7b0b92e9a",
+  "3665882b-0db7-4c67-a8b8-af0543af92e6",
+  "7dd94244-1284-45dc-8d84-0541a4c3b13a",
+  "04e5856d-a60e-4fb2-ba93-a904f6cba154",
+  "372a537d-4b6a-4e22-a7c0-4493919904e3",
+  "21c6b79b-4e4b-460a-b2e0-297afd625a9d",
+  "6b579dea-bfeb-42c0-8bfd-ef5248036ba7",
+  "258cebbc-76c6-43b6-9d1e-f3641bebdbe1",
+  "4df7cf1e-ea8c-4023-a7cd-3c1f68d33355",
+  "617febc3-6889-49d7-ab58-6a1623c498e0",
+  "03ecfb38-4ff3-431a-845d-9daaf7ce352a",
+  "8d1ebddd-05ff-4a1d-9fdb-925a688e4655",
+  "8ae92ff8-9f08-4830-a127-f082e64bff5d",
+  "b62843bf-f18f-4a33-bb0a-a9eb55debe56",
+  "b0cd72c7-ca91-4ce3-8cb2-e54f660d6c0b",
+  "8979c3b6-98fe-457b-90f1-944231e417f9",
+  "99e8a09d-93cf-4d2a-a0ab-c0acb3e5d062",
+  "4499570a-914d-40cd-b5ab-f415692ac61c",
+  "461b0e31-e5ad-4389-977d-4eda5a22184c",
+  "1fd21d55-2d93-40d6-8139-9cbd51f6960a",
+  "d4ff1882-5ad3-4c91-beaa-12aa10101605",
+  "1e1bb322-1082-4590-b70e-9b7e5fefe7f0",
+  "6630c0fd-5bb0-4f55-a6aa-0d58a2c21b3d",
+  "df30cc12-c530-449b-a0d1-55ff9604c347",
+  "55749659-e190-4a0a-9b59-b1501ee3636c",
+  "025eaec1-bc65-4eee-b347-6a1e75d370f2",
+  "74c78ced-0075-400a-979c-e105e99c67fc",
+  "f9f47d10-2fac-48b4-9b19-c9395f88c9e7",
+  "b2613064-8f6c-4776-a636-ffd4f8dfc8ba",
+  "842ee119-8c96-49fb-88e0-d92d9799f02c",
+  "53f76c41-1d39-458a-9f47-d8715f6874fd",
+  "58ea026a-5a9a-4546-bffd-02e8a9ae7df8",
+  "01045fff-3edc-454d-8596-cd72774a5a9a",
+  "36048694-3b24-4a5a-a18a-8db128dadb97",
+  "560c0b83-8cd4-489d-971a-7f9b49f007a4",
+  "95328308-df01-4381-b992-0242af9663c6",
+  "8e3704bc-4798-4b9e-8377-868793bc3bc0",
+  "aeca5ea2-f214-406e-8d90-5a50306f4071",
+  "27de14ec-07fe-4ced-a584-0f906d9b4e21",
+  "29a521fe-bb03-490f-926d-02bbfe699cb7",
+  "bf639c1c-7f3c-41fc-892f-5fe1e4b4b470",
+  "7089c6f0-9174-4633-a82c-6287702e453c",
+  "6312e4c1-7b5e-4078-90c9-d5f22fc21c29",
+  "a2dbbfde-6b1b-43db-8d0a-aaeccbdb17ca",
+  "ef3dc7f0-08f8-41b5-8200-8c1a56189ed2",
+  "865830ed-333c-4b9d-a0f5-f2a4f3008bca",
+  "be2b5034-d5b0-4938-9bc2-4fcf31004074",
+  "fdc548f3-27dd-474d-acff-454bce18a470",
+  "317f3e71-69aa-466c-86b3-7086df30f285",
+  "ccb9c387-f5e5-46b6-b9df-c602f0625f4c",
+  "7ab488f8-ed49-409a-8f71-80979b1756f8"
+ ],
+ "drop": [
+  {
+   "id": "6bce66de-18fb-493f-ac82-b0f0a09017f4",
+   "why": "spoiler",
+   "note": "Explanation gives away Dumbo's climax: he flies without the feather",
+   "pass": 1
+  },
+  {
+   "id": "a92f9637-0db2-4be5-aacf-e08a11f00ec9",
+   "why": "spoiler",
+   "note": "Same fact as 6bce66de, and it also gives away the climax (drops the feather mid-air and flies)",
+   "pass": 1
+  },
+  {
+   "id": "512ada43-71c4-44e7-8b1e-42bda531bec4",
+   "why": "dup_set",
+   "note": "Same fact as 1fd21d55",
+   "pass": 1
+  },
+  {
+   "id": "f3dedf6b-f396-4b1e-a972-5461d4bfecf3",
+   "why": "spoiler",
+   "note": "The fact is right, but the question and explanation rest on Peter Parker's secret identity. Under the strict secret-identity rule this is dropped.",
+   "pass": 2
+  }
+ ],
+ "fix": [
+  {
+   "id": "025eaec1-bc65-4eee-b347-6a1e75d370f2",
+   "field": "explanation",
+   "new": "Her feet are permanently arched, so she stands on tiptoe even when barefoot.",
+   "why": "The fact is fine (the classic Barbie's feet are arched for heels). The explanation refers to a plot moment of the 2023 film, which breaks the no-film-plot rule, so remove it."
+  },
+  {
+   "id": "6312e4c1-7b5e-4078-90c9-d5f22fc21c29",
+   "field": "correct_answer",
+   "new": "Jell-O",
+   "why": "In the US Office, Jim puts the stapler in Jell-O. The canonical answer should be Jell-O, with jelly accepted."
+  },
+  {
+   "id": "6312e4c1-7b5e-4078-90c9-d5f22fc21c29",
+   "field": "alternative_answers",
+   "new": [
+    "Jello",
+    "Jelly",
+    "Gelatin",
+    "Gelatine"
+   ],
+   "why": "In the US Office, Jim puts the stapler in Jell-O. The canonical answer should be Jell-O, with jelly accepted."
+  },
+  {
+   "id": "6312e4c1-7b5e-4078-90c9-d5f22fc21c29",
+   "field": "explanation",
+   "new": "Jim puts Dwight's stapler in Jell-O. In the British original, Tim plays the same prank on Gareth.",
+   "why": "In the US Office, Jim puts the stapler in Jell-O. The canonical answer should be Jell-O, with jelly accepted."
+  }
+ ]
+}

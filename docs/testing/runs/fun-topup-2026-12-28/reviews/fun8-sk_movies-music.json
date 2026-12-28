@@ -1,0 +1,135 @@
+{
+ "keep": [
+  "203195cb-104b-4f3c-805b-7c13fabfafbe",
+  "8bf27d11-43aa-4a29-ae9b-a797131c2dcc",
+  "580fc870-5eec-4e6b-9b10-4a6580c7693c",
+  "4ba2da67-ce67-4ff3-8568-8058adc42b7a",
+  "9ec9cdf0-796b-4eb5-a8d9-bca1a952636d",
+  "14aa9009-ef44-48b9-bf60-c65a5c1850b6",
+  "450d627d-ad57-4235-912a-91ba28c3358d",
+  "2e5b8cbb-75c3-4d48-9597-5ae7a65ba321",
+  "4c894f1d-3609-490d-9af2-db0a9ffefada",
+  "b0926849-f3dc-42c0-a63e-48b1c723dadf",
+  "8d479c23-e7df-4b3a-a43a-a97bfdec224a",
+  "465035d5-d236-45dd-9fd8-3efec72aa57d",
+  "4a7b65a0-e9c5-446e-97b5-c4ff2478abd9",
+  "21ff5110-8f6d-45ca-9b77-3b511e9ad1a0",
+  "53a30508-1f4e-434c-ac92-f5e401f945e2",
+  "500b680f-a028-444c-94b2-580c4649f193",
+  "7cd7fbdc-91ea-44b7-8baa-afe1751ed36e",
+  "9b32c365-4dd4-4632-83cd-75ad7ecfbcef",
+  "7bd1f9e8-c2ab-4d63-adb0-8914b59de5e5",
+  "6e567ca3-0f07-46fc-83b1-9b6355a3c939",
+  "afbcae05-ca35-4321-8821-feb5fb29cd82",
+  "0697dcd7-b758-485d-b8df-652fb5d5595a",
+  "cce99313-2fab-49ed-b69d-672aae59fd11",
+  "6dee0311-abe3-439c-84f0-eac1c49ff27b",
+  "fcc7a843-c533-47f7-bc27-c222c94f7ecd",
+  "196f9578-cbac-4845-acbf-eb39ea2c3192",
+  "fa6d6f57-0020-434f-b825-6e21e66cd8c9",
+  "9d8ab9b7-739f-4ea7-a6af-e2f8a562b419",
+  "d73b45b4-83b9-4a25-a20a-1950126fa497",
+  "0954e569-7772-4de8-a54a-ab472b0ad80c",
+  "6ef7a5f9-4ae0-4d3a-ab2b-c36efd27697f",
+  "47692379-fb20-481e-8b43-747833531b9b",
+  "b835cd04-a5f4-4419-9957-398efc62d4b9",
+  "98ce74f9-fa19-4477-b7c2-cf097e3d8f39",
+  "6d221712-712b-41d8-b373-b94959c93826",
+  "206e16e0-9284-4f9a-ab32-aa8ade79a11c",
+  "b5c04b00-7736-4ec3-b126-ebafd908c386",
+  "77943778-7e05-4960-9112-4f1755934f1f",
+  "6ee33b1c-2117-4819-8252-aa92d91c9505",
+  "e7c46a1b-bcdf-4058-89e4-3b53bbbf7d1a",
+  "afe4629d-05ce-4fec-a66c-e9d68f3e1f03",
+  "53afc709-6197-42db-be3b-51db6bcc23b3",
+  "91a29ac6-d6ee-4513-bc7a-3ddf6089127c",
+  "81879175-dbb4-4975-8d84-8711ad2ea375",
+  "aa265eb2-ac20-49b8-9a97-6cd1544660d0",
+  "1e60af09-4c99-4343-9136-6afab898b5e3",
+  "7348f549-d8ba-4f15-87c4-ee8526a615c1",
+  "f0ebe28d-7471-40fe-91b2-3856a2eba1b8",
+  "1c1ab270-19c0-4515-8fcf-e27e76067a30",
+  "0847e671-d08a-4155-aff7-3c7293c720b3",
+  "be15b86c-3275-4caf-aaaf-5cfe9048a3f2",
+  "d9e031a0-e6b6-4c78-990c-740cd212627b",
+  "ec0723c7-83bf-4f6f-b903-b88a34516d0f",
+  "2d2b8ea2-9add-44ee-8e1f-2d150e330a00",
+  "e05e9459-ae00-44ed-9e84-53dba8a3ac2c"
+ ],
+ "drop": [
+  {
+   "id": "fab20041-636a-4cad-9650-e65fa2622386",
+   "why": "dup_set",
+   "note": "rovnaký fakt ako 8bf27d11",
+   "pass": 1
+  },
+  {
+   "id": "542f1c44-a993-44e6-8dd2-bb082e70ea74",
+   "why": "spoiler",
+   "note": "svadobné šaty z tretieho orieška naznačujú koniec filmu, teda svadbu",
+   "pass": 1
+  },
+  {
+   "id": "367e14d7-cc5c-46cf-8071-bbe2e9b8c071",
+   "why": "spoiler",
+   "note": "prezrádza, ako sa skončí vzťah Oslíka a Dračice",
+   "pass": 1
+  },
+  {
+   "id": "b5fc8c2e-16b9-4b34-83f3-81ed09c63c88",
+   "why": "dup_live",
+   "note": "živá otázka o šimpanzovi Bubblesovi Michaela Jacksona",
+   "pass": 1
+  },
+  {
+   "id": "1198c252-cdba-423e-9ca0-e68165f10d86",
+   "why": "dup_live",
+   "note": "živá otázka o obale Abbey Road a priechode pre chodcov",
+   "pass": 1
+  },
+  {
+   "id": "5fde1ca2-1843-4e66-bbc5-3bbdb4e88c9b",
+   "why": "tone",
+   "note": "„svieti dvakrát“ je neprirodzená a zavádzajúca formulácia",
+   "pass": 1
+  },
+  {
+   "id": "05e4dabb-0ab5-4c55-bc68-633c9d25c9e1",
+   "why": "dup_set",
+   "note": "rovnaký fakt ako fcc7a843",
+   "pass": 1
+  },
+  {
+   "id": "ce172f66-c158-43d8-9036-8a61cfcf20f0",
+   "why": "not_voice",
+   "note": "viac možných odpovedí (Šarlih, môj biely brat, brat)",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "196f9578-cbac-4845-acbf-eb39ea2c3192",
+   "field": "explanation",
+   "new": "Je to úvod prvého filmu s Indianom Jonesom, Dobyvatelia stratenej archy. Hrdina uteká z chrámu so zlatou soškou a za ním sa valí obrovský balvan.",
+   "why": "Boulder fact is supported, but the explanation claim that Ford ran without a stunt double is not supported by the source; removed."
+  },
+  {
+   "id": "77943778-7e05-4960-9112-4f1755934f1f",
+   "field": "source_url",
+   "new": "https://www.surfertoday.com/skateboarding/fun-facts-about-skateboarding-in-back-to-the-future",
+   "why": "The fact is right (Marty skateboards to school and skitches rides; in 1955 he turns a scooter into a skateboard). The IMDb source excerpt was unverified and the Wikipedia plot doesn't mention it, so the source is swapped to one that covers it."
+  },
+  {
+   "id": "77943778-7e05-4960-9112-4f1755934f1f",
+   "field": "source_excerpt",
+   "new": "Marty McFly skateboards and hitches rides on vehicles; in 1955 he makes a skateboard from a scooter.",
+   "why": "The fact is right (Marty skateboards to school and skitches rides; in 1955 he turns a scooter into a skateboard). The IMDb source excerpt was unverified and the Wikipedia plot doesn't mention it, so the source is swapped to one that covers it."
+  },
+  {
+   "id": "e05e9459-ae00-44ed-9e84-53dba8a3ac2c",
+   "field": "explanation",
+   "new": "Terence Hill hrá pištoľníka Trinityho, ktorý v úvode filmu zje panvicu fazule.",
+   "why": "The beans scene is confirmed. I can't verify that he eats the beans with bread, so I removed that from the explanation."
+  }
+ ]
+}

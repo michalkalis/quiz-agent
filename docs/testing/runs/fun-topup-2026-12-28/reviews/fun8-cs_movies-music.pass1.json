@@ -1,0 +1,124 @@
+{
+ "drop": [
+  {
+   "id": "52567e6a-5b34-4b53-9e09-a53d68e5cfa8",
+   "why": "tone",
+   "note": "forced sentence 'když bude v lidové písničce sedávat'"
+  },
+  {
+   "id": "6b9534db-871b-4fee-a8ea-044640d0c51a",
+   "why": "off_category",
+   "note": "popcorn physics, not cinema/music"
+  },
+  {
+   "id": "5afd2357-d9f5-4498-a3a7-7735f5410b48",
+   "why": "tone",
+   "note": "overlaps the Pinocchio question kept in this set; kept the one naming the cricket"
+  },
+  {
+   "id": "af56148f-1d52-4914-8a6b-46b21e985e56",
+   "why": "dup_set",
+   "note": "same as eb020f2b"
+  },
+  {
+   "id": "029d5220-2f19-4f3c-9219-8430f9062884",
+   "why": "dup_live",
+   "note": "live Casino Royale Karlovy Vary / Pupp question"
+  },
+  {
+   "id": "5e1937f1-cc91-4c1a-8b82-d6f40cfde9a9",
+   "why": "dup_live",
+   "note": "live Nemo dentist aquarium"
+  },
+  {
+   "id": "a3bde4ce-b126-4934-b4d2-d90033114a3a",
+   "why": "tone",
+   "note": "overlaps the Superman disguise question kept in this set; kept the phone booth"
+  },
+  {
+   "id": "d5b06089-5516-46d5-8765-d258dc2ca212",
+   "why": "dup_live",
+   "note": "live Home Alone tarantula"
+  },
+  {
+   "id": "f66b15e9-cbdb-41b6-ba38-e018d6300a6f",
+   "why": "dup_live",
+   "note": "live Beatles rooftop concert"
+  },
+  {
+   "id": "422bf975-7f15-469e-abed-634915d085ec",
+   "why": "dup_live",
+   "note": "live stomp stomp clap Queen"
+  },
+  {
+   "id": "30472509-fa21-4263-b9aa-d34f30d4560d",
+   "why": "dup_set",
+   "note": "same as 1bd4cd40"
+  },
+  {
+   "id": "c23748d5-f166-402e-b37d-e04523ccb33c",
+   "why": "dup_set",
+   "note": "same as b9dd3c59"
+  },
+  {
+   "id": "22260c7f-4497-4984-a3e3-105d86213bb3",
+   "why": "tone",
+   "note": "'šneky' for Leia's buns is an English nickname, Czechs say drdoly"
+  }
+ ],
+ "keep": [
+  "93021d44-d46b-49d1-96e9-0d7879ab8760",
+  "6470ae4e-0be5-41b9-af5c-3846d9a92d28",
+  "8afd3e7f-18c4-44b0-9f70-8c497fe9abd9",
+  "157e62a5-4b18-4035-9854-65d2b0770229",
+  "2eb16620-8b11-4eb0-bb03-6422b199f282",
+  "ae759310-7dd9-41f5-9604-cfeabe33464e",
+  "accb2895-c296-4d77-96bf-8f135c24ce50",
+  "83c2aed6-97f0-48ae-ade6-219c2606bf36",
+  "db733ca0-b49b-449d-a597-553e169139b0",
+  "3a035b59-a7b4-444e-a74f-dc7507e67199",
+  "ff636d1d-b0ff-4b81-ad7e-1f48d94f7ce2",
+  "1bd4cd40-fbf6-46ee-90a8-512d65d41ff2",
+  "dca31d0d-e08a-4f72-876f-c6a4afe9083d",
+  "b6acf1c9-366a-4266-9dfc-816098125a67",
+  "14df319c-f3d8-413a-a159-179776ebd63e",
+  "16a832a8-17c5-45d6-9dc0-3805b8e211c4",
+  "f5de2c59-f002-4bb4-aa5a-f4a8229f3aa2",
+  "01199685-7fa3-4a8c-9306-ba3d8cfc3edc",
+  "693b1232-3719-4dc3-9426-0e592f62ba0e",
+  "a519fce1-f1fc-4de6-9498-2931f4cd677d",
+  "48f60dfe-f995-4dc4-aa9e-f90354911ec9",
+  "69014864-4a63-4887-9deb-1aa223ac6372",
+  "802344c2-8a3a-4842-b75d-bbc858de7f58",
+  "7efd95c6-0ca4-4558-be6d-658abeeb05d1",
+  "f16bbf84-6ace-4475-9928-3bb7e74381fb",
+  "7eb0cb28-9500-44d2-a9eb-b1ec1649041c",
+  "dafd95f1-396d-4dcf-b165-a763b8b4d7c1",
+  "ad0b86aa-c961-41d9-9d5a-10b0b95b8be0",
+  "b6f7d81b-5bad-4691-8648-a82355469fb9",
+  "8df25b3f-450a-4ea0-8174-c77074741f4f",
+  "b9dd3c59-0b90-4f4d-996d-26876bab67d5",
+  "6838da50-c549-451b-8bd9-5a482616ace1",
+  "a3ce4121-1a87-4439-a738-44ae2b880878",
+  "8387b134-c66f-4e8f-9055-3e0b508518ae",
+  "e3449763-9e43-4f01-ab52-cf8000337a5d",
+  "f95e3abe-68ae-4d26-8f48-2649fb749000",
+  "8fcf64ca-6257-4dbd-afdf-f271a33bad24",
+  "eb020f2b-35ad-4255-ab3f-1c89eee3da86",
+  "609de340-1690-4c1d-9919-8f0fc7865aaa",
+  "28072ed5-3c00-4679-8d1f-488a370be890",
+  "eac594f1-5f8c-49de-83e9-964b23182c0e",
+  "6d04d5b9-031b-4d58-99a1-329b47d61a5f",
+  "dfe64e8d-dbf2-4cb6-b329-85255feca7db",
+  "9d39dd6a-cff8-4678-a930-538c901d7949",
+  "3efcb4a8-a789-45df-86d4-f61da83d33e7",
+  "d9d40945-9e8e-4395-a733-70c7d3b3c8fc",
+  "72ca9ccb-b53e-4161-a942-22ace040ba11",
+  "d39cee7e-0beb-48f5-8aa7-d7b537848dad",
+  "3624ebb7-8d21-49d3-97bb-f68b2975f356",
+  "efb149bb-361e-4fc1-a71b-94dc28fd6110",
+  "bdebe3f6-b090-4009-8da1-0b80e1514991",
+  "80f0c186-7a02-478f-9892-127db02d4119",
+  "a4b0d138-e2ef-4f0c-a2dd-ec385b35c496"
+ ]
+}

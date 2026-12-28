@@ -7,6 +7,8 @@ The jaguar's call is a row of short, rough grunts, and people compare it to a sa
 Послухай звук
 Покажи питання
 Перевірено · джерело
+Покажи питання
+Перевірено · джерело
 Звук: About Zoos · CC BY 4.0 · змінено
 Далі
 Налаштування
@@ -19,6 +21,8 @@ result.explanation
 result.explanationRead
 result.playSound
 result.metaRow
+result.showQuestion
+result.source
 result.showQuestion
 result.source
 result.soundCredit

@@ -2,10 +2,13 @@
 setup-voice
 Грай голосом
 Trubbo потребує мікрофона, щоб чути твої відповіді, і розпізнавання мовлення, щоб розуміти команди.
+Грай голосом
+Trubbo потребує мікрофона, щоб чути твої відповіді, і розпізнавання мовлення, щоб розуміти команди.
 Продовж
 Не зараз
 # identifiers
 voiceExplanation.root
+voiceExplanation.note
 voiceExplanation.note
 voiceExplanation.continue
 voiceExplanation.notNow

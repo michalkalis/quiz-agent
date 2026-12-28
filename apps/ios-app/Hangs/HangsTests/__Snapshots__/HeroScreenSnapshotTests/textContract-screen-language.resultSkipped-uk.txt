@@ -7,6 +7,8 @@ Paris
 Paris has been the capital of France since the 10th century.
 Покажи питання
 джерело
+Покажи питання
+джерело
 Далі
 Налаштування
 # identifiers
@@ -17,6 +19,8 @@ result.answer
 result.explanation
 result.explanationRead
 result.metaRow
+result.showQuestion
+result.source
 result.showQuestion
 result.source
 result.continue

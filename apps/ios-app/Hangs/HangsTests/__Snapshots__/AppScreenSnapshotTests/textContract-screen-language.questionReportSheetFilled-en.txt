@@ -10,6 +10,7 @@ I've had this question before
 V ktorom roku padol Berlínsky múr?
 Type or say what's wrong (optional)
 Dictate
+Report question
 Cancel
 Send
 # identifiers

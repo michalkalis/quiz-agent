@@ -58,7 +58,10 @@ struct RoomRevealView: View {
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollIndicators(.hidden)
+                // The cards keep their shadow, but scrolled content stops at the
+                // progress row and the footer: unclipped it slid over ✕ and pause.
                 .scrollClipDisabled()
+                .clipShape(SideOverflowClip(overflow: Theme.Hangs.Spacing.md))
                 RoomNextFooter(viewModel: viewModel)
             }
         }
@@ -202,5 +205,14 @@ struct RoomCancelledNote: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("room.reveal.cancelled")
+    }
+}
+
+/// Clips at the top and bottom edge and leaves the sides room for a shadow.
+private nonisolated struct SideOverflowClip: Shape {
+    let overflow: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        Path(rect.insetBy(dx: -overflow, dy: 0))
     }
 }

@@ -16,21 +16,17 @@ struct VoiceExplanationSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.md) {
-            Image("setup-voice")
-                .resizable()
-                .scaledToFit()
-                .frame(height: 96)
-                .accessibilityHidden(true)
-            Text("Play by voice")
-                .font(.hangsTitle)
-                .foregroundStyle(Theme.Hangs.Colors.ink)
-                .accessibilityAddTraits(.isHeader)
-            Text("Trubbo needs the microphone to hear your answers and speech recognition to understand commands.")
-                .font(.hangsBody)
-                .foregroundStyle(Theme.Hangs.Colors.muted)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("voiceExplanation.note")
-            Spacer(minLength: 0)
+            // #240.3: half of a small phone is too short for everything. The
+            // buttons always stay, the picture gives way, the text can scroll.
+            ViewThatFits(in: .vertical) {
+                VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.md) {
+                    picture
+                    words
+                }
+                ScrollView { words }
+                    .scrollBounceBehavior(.basedOnSize)
+            }
+            .frame(maxHeight: .infinity, alignment: .topLeading)
             HangsPrimaryButton(title: "Continue", action: onContinue)
                 .accessibilityIdentifier("voiceExplanation.continue")
             HangsGhostButton(title: "Not now", color: Theme.Hangs.Colors.muted, action: onNotNow)
@@ -44,5 +40,28 @@ struct VoiceExplanationSheet: View {
         // A container of its own, so the id does not cover the children's ids.
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("voiceExplanation.root")
+    }
+
+    private var picture: some View {
+        Image("setup-voice")
+            .resizable()
+            .scaledToFit()
+            .frame(height: 96)
+            .accessibilityHidden(true)
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.md) {
+            Text("Play by voice")
+                .font(.hangsTitle)
+                .foregroundStyle(Theme.Hangs.Colors.ink)
+                .accessibilityAddTraits(.isHeader)
+            Text("Trubbo needs the microphone to hear your answers and speech recognition to understand commands.")
+                .font(.hangsBody)
+                .foregroundStyle(Theme.Hangs.Colors.muted)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("voiceExplanation.note")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

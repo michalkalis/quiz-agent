@@ -18,7 +18,7 @@
 - [~] **#238 — Brány kvality otázok**: brány bežia, 300 stiahnutých otázok je späť v hre. Ostáva nový preklad 37 prekladov a jazyková oprava 89 slovenských a českých otázok. [plán](../issues/issue-238-question-qa-gates.md)
 - [~] **#210 — Marketing na sociálnych sieťach**: od 22. 12. nič nevychádzalo; prvá várka „Uhádni zvuk“ (12 videí bez natáčania) čaká na tvoje schválenie. Potom A/B test 3D opičky „Rozcuchaná v plyši“ proti dnešnej na sieťach (PR #1309), appka a web sa do výsledku nemenia. [plán](../issues/issue-210-social-marketing.md)
 - [~] **#220 — App Store marketing (ASO)**: do 12. 1. zodpovedať „nie“ na dve nové otázky Apple k veku (randenie, zdieľanie polohy). Potom ukážkové video a druhá kategória Hry › Kvízy. [plán](../issues/issue-220-app-store-marketing.md)
-- [~] **#240 — Kvalita appky z predplatného**: ostáva nasadenie odolné voči výpadku spojenia (PR #1090), robot hráč pre hlas, kontrola na malom telefóne a s dlhými textami. Kontrast a rast písma otvoríme s tebou neskôr. [plán](../issues/issue-240-quality-program-from-subscription.md)
+- [~] **#240 — Kvalita appky z predplatného**: ostáva nasadenie odolné voči výpadku spojenia (PR #1090), robot hráč pre hlas. Kontrola na malom telefóne a s dlhými textami hotová 12-28. Kontrast a rast písma otvoríme s tebou neskôr. [plán](../issues/issue-240-quality-program-from-subscription.md)
 - [~] **#258 — Porovnanie rozpoznávania odpovedí OpenAI a ElevenLabs v bete**: hotové a tebou schválené (texty 30 dní). Treba zapnúť na serveri a pri asi 1 000 odpovediach vyhodnotiť. [plán](../issues/issue-258-stt-shadow-comparison.md)
 
 ## Čaká na teba

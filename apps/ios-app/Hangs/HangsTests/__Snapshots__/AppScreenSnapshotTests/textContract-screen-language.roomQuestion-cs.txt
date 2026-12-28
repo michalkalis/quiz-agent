@@ -28,6 +28,7 @@ question.text
 room.question.bar
 listen-bar
 listen-bar.seconds
+room.question.options
 mcq.option.a
 mcq.option.b
 mcq.option.c

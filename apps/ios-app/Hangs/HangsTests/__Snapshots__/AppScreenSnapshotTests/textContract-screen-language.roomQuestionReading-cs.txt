@@ -26,6 +26,7 @@ question.category
 question.text
 room.question.bar
 listen-bar
+room.question.options
 mcq.option.a
 mcq.option.b
 mcq.option.c

@@ -103,7 +103,7 @@
         private var closed: [RoomState.Round] = []
         private var finishedReason: String?
 
-        let script: [Script] = [
+        var script: [Script] = [
             Script(
                 question: MockRoomService.question(
                     id: "mq1",

@@ -8,6 +8,8 @@ Play sound
 Can't play the sound right now.
 Show question
 Verified · source
+Show question
+Verified · source
 Sound: About Zoos · CC BY 4.0 · edited
 Next
 Settings
@@ -21,6 +23,8 @@ result.explanationRead
 result.playSound
 result.soundFailed
 result.metaRow
+result.showQuestion
+result.source
 result.showQuestion
 result.source
 result.soundCredit

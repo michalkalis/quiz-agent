@@ -1,0 +1,232 @@
+{
+ "fixes": [
+  {
+   "id": "26591f55-b005-4212-84b1-b7d74921314b",
+   "field": "question",
+   "old": "Britský důstojník T. E. Lawrence, jedna z předloh pro Paula z Duny, sepsal o životě mezi beduíny v poušti tlustou knihu vzpomínek. Kolik pilířů moudrosti je v jejím názvu?",
+   "new": "Kolik pilířů moudrosti má v názvu kniha vzpomínek T. E. Lawrence?"
+  },
+  {
+   "id": "26591f55-b005-4212-84b1-b7d74921314b",
+   "field": "explanation",
+   "old": "Kniha se jmenuje Sedm pilířů moudrosti a název si Lawrence vypůjčil z biblické knihy Přísloví: „Moudrost si vystavěla dům, vytesala sedm sloupů.“",
+   "new": "Kniha se jmenuje Sedm pilířů moudrosti. Lawrence v ní popisuje své zážitky z arabského povstání proti Osmanské říši."
+  },
+  {
+   "id": "71c1bc58-0cab-4afc-9b42-e5e8d6574421",
+   "field": "question",
+   "old": "Rorýsi, kteří v létě s pištěním krouží nad paneláky, umějí v letu jíst, pít i spát. Co pak za zbytek roku, až deset měsíců v kuse, neudělají ani jednou?",
+   "new": "Rorýsi umějí v letu jíst, pít i spát. Co díky tomu až deset měsíců v kuse neudělají ani jednou?"
+  },
+  {
+   "id": "71c1bc58-0cab-4afc-9b42-e5e8d6574421",
+   "field": "explanation",
+   "old": "Mladý rorýs, který vylétne z hnízda, často nepřistane, dokud si sám nezačne stavět hnízdo, a to může být i za dva roky. Rorýs taky skoro neumí odstartovat ze země, takže na zemi je bezmocný.",
+   "new": "Rorýs obecný vydrží ve vzduchu až deset měsíců bez přistání."
+  },
+  {
+   "id": "cf934c73-b8e2-45e4-bb38-6f57b6063ab5",
+   "field": "question",
+   "old": "Jeff Mills patrí k najslávnejším detroitským techno DJ-om a kedysi hral vo svojich setoch na troch gramofónoch naraz. S kým však neskôr začal hrávať svoje skladby v koncertných sálach?",
+   "new": "S kým začal detroitský techno DJ Jeff Mills hrávať svoje skladby v koncertných sálach?"
+  },
+  {
+   "id": "cf934c73-b8e2-45e4-bb38-6f57b6063ab5",
+   "field": "explanation",
+   "old": "Mills vystupuje so symfonickými orchestrami, napríklad s filharmóniou v Montpellier, ktorá hrala jeho techno klasiku „The Bells“ na husliach a dychových nástrojoch.",
+   "new": "Mills v roku 2005 vystúpil so 70-členným filharmonickým orchestrom z Montpellier a z koncertu vyšiel živý album."
+  },
+  {
+   "id": "7156041f-eadd-41a0-a0d9-ae0df240f2b9",
+   "field": "question",
+   "old": "1965 року житель села Межиріч на Черкащині наткнувся на щелепу мамонта. Так знайшли житла з кісток мамонтів віком близько 15 тисяч років. А що він тоді копав біля своєї хати?",
+   "new": "Що копав біля своєї хати житель села Межиріч, коли натрапив на щелепу мамонта?"
+  },
+  {
+   "id": "7156041f-eadd-41a0-a0d9-ae0df240f2b9",
+   "field": "explanation",
+   "old": "Чоловік розширював погріб, а під землею лежала одна з найдавніших «будівель» Європи: її стіни склали з сотень мамонтових щелеп, викладених ялинкою.",
+   "new": "1965 року він розширював погріб і викопав нижню щелепу мамонта. Так знайшли житла з кісток мамонтів."
+  },
+  {
+   "id": "b1ad2318-3cf6-4ad4-ac71-42983e327b22",
+   "field": "question",
+   "old": "Kameraman Greig Fraser natočil první Dunu Denise Villeneuva digitální kamerou. Hotový obraz ale nechal vytisknout na klasický filmový pás a pak ho znovu naskenoval do počítače. Proč takovou oklikou?",
+   "new": "Kameraman natočil první Dunu Denise Villeneuva digitálně, obraz ale nechal vytisknout na filmový pás a znovu naskenovat. Proč to udělal?"
+  },
+  {
+   "id": "b1ad2318-3cf6-4ad4-ac71-42983e327b22",
+   "field": "explanation",
+   "old": "Digitální obraz byl na Fraserův vkus příliš ostrý a čistý. Průchod přes filmový pás mu dodal jemné zrno a měkčí barvy, takže poušť Arrakis působí víc jako starý velkofilm než jako počítačová hra.",
+   "new": "Film se točil digitálně, pak se obraz přenesl na filmový pás a znovu naskenoval."
+  },
+  {
+   "id": "450e01e6-7cee-4685-bd0e-4c3ff504b511",
+   "field": "question",
+   "old": "1356 року король Казимир III дав Львову право на самоврядування: місто саме обирало раду й судило своїх міщан. Це право назвали на честь німецького міста на Ельбі. Якого?",
+   "new": "Яке німецьке місто дало назву праву на самоврядування, що його Львову 1356 року надав Казимир III?"
+  },
+  {
+   "id": "450e01e6-7cee-4685-bd0e-4c3ff504b511",
+   "field": "explanation",
+   "old": "Магдебург першим записав такі міські порядки, і за його зразком жили сотні міст Центральної та Східної Європи. Львівська міська рада засідала в ратуші на площі Ринок, і ратуша стоїть там і сьогодні.",
+   "new": "Львів отримав магдебурзьке право від Казимира III 1356 року."
+  },
+  {
+   "id": "5c1f3dcc-b0bf-4fc7-b555-fdfbddd0cc24",
+   "field": "question",
+   "old": "V knihách má Harry zelené oči po mámě, ve filmech je má ale Daniel Radcliffe modré. Tvůrci mu zelené kontaktní čočky původně opravdu nasadili. Proč to nakonec vzdali?",
+   "new": "Tvůrci původně nasadili Danielu Radcliffovi pro roli Harryho zelené kontaktní čočky. Co je přimělo to vzdát?"
+  },
+  {
+   "id": "5c1f3dcc-b0bf-4fc7-b555-fdfbddd0cc24",
+   "field": "explanation",
+   "old": "Radcliffe měl na čočky alergickou reakci a oči mu silně slzely a zčervenaly. Harry si tak ve filmech nechal hercovy vlastní modré oči a oči jeho maminky Lily musela hrát mladá herečka, která je má taky modré.",
+   "new": "Radcliffe měl na zelené čočky silnou reakci, a tak má Harry ve filmech modré oči."
+  },
+  {
+   "id": "c3de804e-f0a8-4a73-b3d1-0befe1d6f023",
+   "field": "question",
+   "old": "Podle staré lidové víry škodily čarodějnice o téhle noci hlavně jednomu druhu domácích zvířat. Hospodáři se báli, že jim čarodějnice vezmou mléko, a proto chránili chlévy. O která zvířata šlo?",
+   "new": "Která zvířata podle staré lidové víry čarodějnice o téhle noci připravovaly o mléko?"
+  },
+  {
+   "id": "c3de804e-f0a8-4a73-b3d1-0befe1d6f023",
+   "field": "explanation",
+   "old": "Na dveře chléva se proto dávaly drny trávy, větvičky nebo křížky. Ohně na kopcích měly čarodějnice odehnat dřív, než se dobytek na jaře poprvé vyžene na pastvu.",
+   "new": "Lidé věřili, že čarodějnice škodí dobytku a kravám berou mléko."
+  },
+  {
+   "id": "bb15be8e-2f93-4b6d-9602-b56761d7118f",
+   "field": "question",
+   "old": "Punč si Britové přivezli z Indie a jeho jméno podle tradičního výkladu pochází z hindského slova pro číslo. Udává, z kolika surovin se nápoj míchal. O jaké číslo jde?",
+   "new": "Které číslo se podle tradičního výkladu skrývá v názvu punče?"
+  },
+  {
+   "id": "bb15be8e-2f93-4b6d-9602-b56761d7118f",
+   "field": "explanation",
+   "old": "Pět surovin: alkohol, cukr, šťáva z citronu nebo limetky, voda a koření. Do Anglie ho koncem 17. století přivezli zaměstnanci Východoindické společnosti.",
+   "new": "Název se obvykle odvozuje od hindského slova pro pět, protože se nápoj často připravoval z pěti surovin."
+  },
+  {
+   "id": "6763d96d-fc57-4cfc-a43c-fcc36cff0636",
+   "field": "question",
+   "old": "The US standards agency NIST, whose password advice is copied by companies worldwide, now tells employers to stop forcing staff to do what every 90 days or so?",
+   "new": "US standards agency NIST now tells employers to stop making staff do what every 90 days or so?"
+  },
+  {
+   "id": "6763d96d-fc57-4cfc-a43c-fcc36cff0636",
+   "field": "explanation",
+   "old": "Forced changes push people into predictable tweaks like Summer2025! becoming Autumn2025!, so NIST now says a password should only be changed if there is evidence it has been compromised.",
+   "new": "NIST's guidelines say that passwords should not have to be changed periodically."
+  },
+  {
+   "id": "382d42f0-d501-4a46-a7d5-177bd177be7b",
+   "field": "question",
+   "old": "In The Ballad of Songbirds and Snakes, Rachel Zegler's songs as Lucy Gray sound rawer and less polished than in most movie musicals. That's because the director skipped a usual filmmaking trick. What did she do instead?",
+   "new": "How did Rachel Zegler perform her songs while filming The Ballad of Songbirds and Snakes?"
+  },
+  {
+   "id": "382d42f0-d501-4a46-a7d5-177bd177be7b",
+   "field": "explanation",
+   "old": "Most films have actors mime to a song recorded earlier in a studio, but director Francis Lawrence had Rachel Zegler sing Lucy Gray's songs live in front of the camera.",
+   "new": "Rachel Zegler, who plays Lucy Gray, did all of her singing live on set."
+  },
+  {
+   "id": "b1503eb1-9439-4890-92ad-fcc48fbf9169",
+   "field": "question",
+   "old": "V druhom Kingdom Come sa Henry dostane do bohatého stredovekého mesta Kuttenberg. Ťažilo sa tam striebro a razili sa tam groše pre celé kráľovstvo. Ako sa toto mesto volá dnes?",
+   "new": "Ako sa dnes volá mesto Kuttenberg, kam sa Henry dostane v druhom Kingdom Come?"
+  },
+  {
+   "id": "b1503eb1-9439-4890-92ad-fcc48fbf9169",
+   "field": "explanation",
+   "old": "Kuttenberg je starý nemecký názov Kutnej Hory, ktorá vďaka striebru patrila k najbohatším mestám Európy. Dnes je mesto aj s Chrámom svätej Barbory a Kostnicou v Sedlci zapísané v zozname UNESCO.",
+   "new": "Kuttenberg je nemecký názov Kutnej Hory. Z tamojšieho striebra sa razili pražské groše."
+  },
+  {
+   "id": "f426729d-5541-40b9-b4f4-6bc72c3b3bf7",
+   "field": "question",
+   "old": "Lidé zvenku jim říkají sprejeři, ale sami autoři graffiti si tak skoro nikdy neříkají. Jaké anglické slovo pro sebe používají, i když se víc hodí ke spisovateli než k malíři?",
+   "new": "Anglické slovo, kterým si říkají autoři graffiti, se hodí spíš ke spisovateli než k malíři. Jaké je to slovo?"
+  },
+  {
+   "id": "f426729d-5541-40b9-b4f4-6bc72c3b3bf7",
+   "field": "explanation",
+   "old": "Graffiti začalo tím, že lidé psali po zdech svá jména, takže se jejich autorům dodnes říká writeři. Celá subkultura se tomu říká writing.",
+   "new": "Slovo writer znamená anglicky pisatel nebo spisovatel."
+  },
+  {
+   "id": "f61ee80f-572c-4d29-8b59-0521d16d723b",
+   "field": "question",
+   "old": "At the end of the first Harry Potter book, Dumbledore bravely tries a Bertie Bott's Every Flavour Bean that looks like toffee. What flavour does it turn out to be?",
+   "new": "In the first Harry Potter book, what flavour is Dumbledore's toffee-looking Every Flavour Bean?"
+  },
+  {
+   "id": "f61ee80f-572c-4d29-8b59-0521d16d723b",
+   "field": "explanation",
+   "old": "\"Alas! Earwax!\" he sighs. He had already sworn off the beans years earlier, after getting a vomit-flavoured one.",
+   "new": "Dumbledore picks a golden-brown bean and chokes on it. It turns out to be earwax."
+  },
+  {
+   "id": "42428c0a-afa3-4910-9774-62b4cf86ca92",
+   "field": "question",
+   "old": "Manchesterský klub Haçienda byl na konci osmdesátých let každou noc narvaný k prasknutí, a přesto skoro nevydělával. Bar totiž téměř nic neutržil. Co lidé na parketu pili místo piva?",
+   "new": "Co pili koncem osmdesátých let lidé v manchesterském klubu Haçienda místo piva?"
+  },
+  {
+   "id": "42428c0a-afa3-4910-9774-62b4cf86ca92",
+   "field": "explanation",
+   "old": "Na vlně extáze lidé tančili do rána, ale alkohol je nezajímal a kupovali jen vodu. Klub, který vlastnila i kapela New Order, tak léta prodělával.",
+   "new": "Klub vydělával na alkoholu příliš málo."
+  },
+  {
+   "id": "d7912572-35f8-4f26-ae35-1e8008e57ede",
+   "field": "question",
+   "old": "У 2000 році «Барселона» дуже боялася втратити 13-річного Мессі, тож директор клубу Карлес Решак уклав з його родиною угоду просто за столиком у ресторані. На чому він її написав?",
+   "new": "На чому директор «Барселони» Карлес Решак написав угоду з родиною 13-річного Мессі?"
+  },
+  {
+   "id": "d7912572-35f8-4f26-ae35-1e8008e57ede",
+   "field": "explanation",
+   "old": "Решак написав зобов'язання на паперовій серветці, щоб батько Мессі не повіз сина на перегляди в інші клуби. У 2024 році цю серветку продали на аукціоні майже за мільйон євро.",
+   "new": "Решак узяв паперову серветку зі столика в ресторані й написав на ній зобов'язання."
+  },
+  {
+   "id": "e81fd1e9-bd36-483b-8810-d93d864ff71e",
+   "field": "question",
+   "old": "In a famous 1960s hidden-camera prank, a stranger stepped into a lift full of actors who were all standing facing the back wall. What did the stranger usually do?",
+   "new": "In a 1960s hidden-camera prank, actors in a lift all faced the back wall. What did a newcomer usually do?"
+  },
+  {
+   "id": "e81fd1e9-bd36-483b-8810-d93d864ff71e",
+   "field": "explanation",
+   "old": "In the TV show Candid Camera, one passenger after another quietly turned around to match the crowd, even though nobody said a word. It's a classic demonstration of how strongly we copy others to avoid feeling odd.",
+   "new": "The stunt comes from the TV show Candid Camera."
+  },
+  {
+   "id": "6172d7e0-1ac3-4909-ac61-1c83284049b3",
+   "field": "question",
+   "old": "In Breaking Bad, chemistry teacher Walter White takes a criminal alias borrowed from a famous German physicist. That physicist is best known for a principle named after what?",
+   "new": "In Breaking Bad, Walter White borrows his alias from a German physicist. What is that physicist's famous principle named after?"
+  },
+  {
+   "id": "6172d7e0-1ac3-4909-ac61-1c83284049b3",
+   "field": "explanation",
+   "old": "The alias is Heisenberg, after Werner Heisenberg's uncertainty principle. It suits a man whose true identity the police can never be sure of.",
+   "new": "The alias is Heisenberg, a nod to the physicist Werner Heisenberg."
+  },
+  {
+   "id": "68441417-1c09-4ec4-980b-0cd180c00f67",
+   "field": "question",
+   "old": "Перший електричний трамвай Києва 1892 року пустили не на рівній вулиці, а на маршруті між Подолом і Хрещатиком, де до того мучилися коні конки. Що саме їм заважало?",
+   "new": "У 1892 році в Києві пустили перший електричний трамвай між Подолом і Хрещатиком. Що там заважало коням конки?"
+  },
+  {
+   "id": "68441417-1c09-4ec4-980b-0cd180c00f67",
+   "field": "explanation",
+   "old": "Олександрівський, нині Володимирський, узвіз був таким крутим, що конці часом допрягали додаткових коней. Електродвигун витягав вагон угору без них, і цей трамвай став одним із перших в усій імперії.",
+   "new": "Через нахил у 90 проміле коні не змогли б там працювати."
+  }
+ ]
+}

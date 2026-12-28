@@ -16,6 +16,8 @@ case $1 in
   dry) $S[@] apply --worklist $RUN/batch.json --database-url "$DB" --factcheck subscription --paid-sample 0 --dry-run ;;
   report) $S[@] report --worklist $RUN/batch.json --md $RUN/pairs.md ;;
   sql) $PY $RUN/counts.py "$DB" ;;
+  explain) $PY $RUN/explain_fix.py ;;
+  pull) $PY $RUN/pull.py "$DB" ${@:2} ;;
   verify) $PY $RUN/verify_written.py "$DB" ;;
   rehearse-copy) $PY $RUN/rehearse.py copy "$DB" ;;
   rehearse) for k in 0 1 2; do $PY $RUN/rehearse.py run $k 3 & done; wait ;;

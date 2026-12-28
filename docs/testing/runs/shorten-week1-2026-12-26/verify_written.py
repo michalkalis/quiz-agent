@@ -13,6 +13,7 @@ for f in glob.glob(str(run / "shard-*.json")):
     for i in json.load(open(f))["items"]:
         if i.get("apply") == "approved": want[i["id"]] = {"question": i["rewrite"]["question"], "explanation": i["rewrite"]["explanation"]}
         elif i.get("apply") == "gate_hold": keep[i["id"]] = {"question": i["question"]}
+for i in want: keep.pop(i, None)
 async def main():
     c = await asyncpg.connect(re.sub(r"^postgresql\+\w+", "postgresql", sys.argv[1]))
     for t in ("json", "jsonb"): await c.set_type_codec(t, encoder=json.dumps, decoder=json.loads, schema="pg_catalog")

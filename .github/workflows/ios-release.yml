@@ -227,6 +227,9 @@ jobs:
             # give it a throwaway home so the owner's files stay untouched.
             INSTALL_HOME="$RUNNER_TEMP/sentry-home"
             mkdir -p "$INSTALL_HOME"
+            # Its database can hold credentials, also when the build calls it later.
+            export SENTRY_CONFIG_DIR="$INSTALL_HOME/config"
+            echo "SENTRY_CONFIG_DIR=$SENTRY_CONFIG_DIR" >> "$GITHUB_ENV"
           fi
           curl -sL https://sentry.io/get-cli/ | HOME="${INSTALL_HOME:-$HOME}" bash
           sentry-cli --version

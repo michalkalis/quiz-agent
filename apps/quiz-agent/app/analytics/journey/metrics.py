@@ -593,7 +593,9 @@ def answer_kinds(data: Data) -> Counter:
         out["correct"] += x.correct
         out["late"] += late
         out["skipped"] += x.skipped - late
-        out["wrong"] += x.answers - x.correct - x.skipped
+        partly = x.results.count("partially_correct")
+        out["partly"] += partly
+        out["wrong"] += x.answers - x.correct - x.skipped - partly
     return +out
 
 

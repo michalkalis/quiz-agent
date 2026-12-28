@@ -14,7 +14,7 @@ Dashboard of all `issue-NN-*.md` files. Updated by hand whenever a `**Triage:**`
 
 | # | Title | Triage | TODO | Notes |
 |---|---|---|---|---|
-| 268 | [Hĺbková analytika: cesta hráča od inštalácie po nákup](issue-268-deep-analytics.md) | enhancement · in-progress | `[~]` #268 | 2026-12-28: prehľad hotový, prvé spustenie na živých údajoch beží |
+| 268 | [Hĺbková analytika: cesta hráča od inštalácie po nákup](issue-268-deep-analytics.md) | enhancement · in-progress | `[~]` #268 | 2026-12-28: prehľad hotový a vyhodnotený; čaká na rozhodnutie o prvom kvíze |
 | 267 | [Zvukové otázky: vlastné a voľné zvuky](issue-267-sound-questions.md) | enhancement · in-progress | `[~]` #267 | 2026-12-27: server v produkcii a zapnutý, appka zlúčená, zoznam autorov zvukov v nastaveniach hotový, 15 otázok len pre betu; nasleduje skúška v bete |
 | 266 | [Práca cez Projects: founder riadi projekty, nie jednotlivé session](issue-266-projects-workflow.md) | enhancement · in-progress | `[~]` #266 | 2026-12-25: fáza 1 hotová až na dva kroky foundera; fáza 2 čaká na schválenie princípov |
 | 265 | [Verzia 1.4 do App Store: od textov po podanie na kontrolu](issue-265-app-store-1-4-release.md) | enhancement · in-progress | `[~]` #265 | 2026-12-18: founder rozhodol, príprava beží |

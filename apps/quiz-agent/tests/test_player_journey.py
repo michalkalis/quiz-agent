@@ -182,10 +182,12 @@ async def test_funnel_waits_a_week_and_each_step_needs_the_previous_one(
 async def test_time_that_ran_out_is_not_read_as_a_skip(db_sessionmaker):
     """The server records both as "skipped". One says the question was dull,
     the other that the clock is too fast: opposite fixes."""
-    rows = visit("p", "s1", ago(20), answers=3, done=False)
+    rows = visit("p", "s1", ago(20), answers=4, done=False)
+    results = {"q0": "skipped", "q1": "skipped", "q3": "partially_correct"}
     for row in rows:
-        if row.name == "answer_evaluated" and row.properties["question_id"] != "q2":
-            row.properties = {**row.properties, "result": "skipped"}
+        if row.properties.get("question_id") in results:
+            result = results[row.properties["question_id"]]
+            row.properties = {**row.properties, "result": result}
     rows.append(
         event(
             "quick_answer_timed_out",
@@ -202,12 +204,12 @@ async def test_time_that_ran_out_is_not_read_as_a_skip(db_sessionmaker):
         event("quiz_abandoned", "p", "s1", ago(20, 2), "ios", reason="end_quiz")
     )
     r = await _report(db_sessionmaker, rows)
-    assert r.answer_kinds == Counter(correct=1, late=1, skipped=1)
+    assert r.answer_kinds == Counter(correct=1, partly=1, late=1, skipped=1)
     assert r.first_question.stayed == {"skipped": m.Share(1, 1)}
-    assert r.difficulty["easy"] == m.Share(1, 1)
+    assert r.difficulty["easy"] == m.Share(1, 2)
     played = r.stories[0].rounds[0]
     assert (played.results, played.timed, played.timeouts, played.seconds) == (
-        ("skipped", "skipped", "correct"), True, 1, 90.0,
+        ("skipped", "skipped", "correct", "partially_correct"), True, 1, 90.0,
     )  # fmt: skip
 
 

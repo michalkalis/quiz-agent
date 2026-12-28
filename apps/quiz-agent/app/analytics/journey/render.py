@@ -309,6 +309,12 @@ def findings(r: Report) -> list[str]:
             f"<b>Hlas zachytí odpoveď na prvý raz v {pct(voice.value)} prípadov</b> "
             f"({cases(voice)})."
         )
+    first = r.first_question.results
+    if first.total() >= 10 and first["correct"] / first.total() < 0.3:
+        out.append(
+            f"<b>Prvú otázku trafí málokto:</b> správne ju malo {first['correct']} "
+            f"z {first.total()} hráčov. Prvý dojem je teda neúspech."
+        )
     if (r.top_player_share or 0) >= 0.25:
         out.append(
             f"<b>Pozor na skreslenie:</b> jeden hráč dal {pct(r.top_player_share)} "
@@ -362,6 +368,7 @@ RESULT = {
 }
 ANSWER = {
     "correct": "Správne",
+    "partly": "Čiastočne správne",
     "wrong": "Nesprávne",
     "skipped": "Preskočené",
     "late": "Vypršal čas",
@@ -503,7 +510,7 @@ def body(r: Report, audience: str) -> str:
         section(
             "Poslední hráči, jeden po druhom",
             "Bez mena a bez čísla hráča. Kým je ich málo, povie toto viac než percentá: "
-            "vidno, kde presne kto skončil. ✓ správne, ✕ nesprávne, ↷ bez odpovede (preskočená "
+            "vidno, kde presne kto skončil. ✓ správne, ≈ čiastočne, ✕ nesprávne, ↷ bez odpovede (preskočená "
             "alebo vypršal čas).",
             "".join(story(x) for x in r.stories[:10]),
             details("Ďalší", "".join(story(x) for x in r.stories[10:]))

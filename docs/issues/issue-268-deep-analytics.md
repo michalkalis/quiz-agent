@@ -1,7 +1,7 @@
 # #268 — Hĺbková analytika: cesta hráča od inštalácie po nákup
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-28: prehľad je hotový a beží nad živými údajmi len na čítanie. Čaká sa na prvé vyhodnotenie s founderom.
+**Status:** 2026-12-28: prehľad je hotový a prvý raz vyhodnotený na živých údajoch. Čaká sa na rozhodnutie foundera, čo zmeniť v prvom kvíze.
 **Súvisí:** #51 — produktová analytika (zber udalostí), [zoznam udalostí](../product/analytics-events.md), [medzery z 2026-12-02](../research/analytics-gaps-2026-12-02.md)
 
 ## Cieľ
@@ -27,7 +27,7 @@ Zbierame dosť (asi 80 druhov udalostí), ale nikto to nečítal: existovali len
 3. Kto hrá každý týždeň (stavy hráčov) a čo by najviac pomohlo
 4. Návraty po 1, 7 a 30 dňoch a podľa týždňa prvého kvízu
 5. Čo v prvý deň súvisí s návratom
-6. Kde sa kvíz končí, podľa druhu hry
+6. Úplne prvá otázka, ako dopadnú otázky (vypršaný čas oddelene od preskočenia) a kde sa kvíz končí
 7. Hlas na prvý raz, limity, ponuky a nákupy
 8. Otázky, pri ktorých štítok obťažnosti nesedí
 
@@ -46,6 +46,7 @@ Nič nové sa nezbiera, zásady ani údaje v App Store sa nemenia („štatistik
 ## Úlohy
 
 - [x] **268.1** Prehľad cesty hráča s testami.
-- [ ] **268.2** Prvé spustenie na živých údajoch a vyhodnotenie.
-- [ ] **268.3** Doplniť udalosti len tam, kde prehľad nevie odpovedať.
+- [x] **268.2** Prvé spustenie na živých údajoch a vyhodnotenie. Výsledky sú len v súkromnom prehľade.
+- [x] **268.3** Doplniť udalosti len tam, kde prehľad nevie odpovedať. Zatiaľ netreba žiadnu: chýba počet hráčov, nie druhy udalostí.
 - [ ] **268.4** Pravidelné obnovovanie (spôsob rozhodne founder).
+- [ ] **268.5** Prvý kvíz nového hráča podľa rozhodnutia foundera a porovnanie pred a po.

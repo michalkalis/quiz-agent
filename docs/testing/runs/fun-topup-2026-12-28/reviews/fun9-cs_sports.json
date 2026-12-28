@@ -1,0 +1,82 @@
+{
+ "keep": [
+  "090022c4-22d0-4516-bab8-f467fe315c57",
+  "ffad2267-cab7-43b2-8924-0c36a7938690",
+  "dfac0788-4347-4482-8533-5b01d32ac9f8",
+  "278d091b-5056-4f4a-b2ec-f20e51168b8e",
+  "8ed58599-e924-41f8-84af-666009986d63",
+  "bb54a017-17bd-48a6-99bb-187bde65335f",
+  "132b27b7-e15a-450c-a676-9d42e6dd4c56",
+  "7e12d680-a6f3-4fe4-a08b-f46d2bece50c",
+  "865a2e8e-6ac4-45b8-9f70-d53188f16479",
+  "ae6fa8a1-af9a-4618-8f83-d2fbbb4ceda3",
+  "540f50a3-e392-4f12-98de-4da9d5f19dc7",
+  "50beccd6-9aa8-4d97-8d50-015238b1e130",
+  "ba957eda-4412-44ba-9275-efa444391704",
+  "d96462ce-1432-4143-b90a-061d4ec62db1",
+  "70119b63-dbbf-401b-9915-59d1c3be31fd",
+  "ded0e31c-4fb7-42d5-b8fb-8a98c9877850",
+  "90786b8b-9a04-41ea-88a1-2b64f96d67f5",
+  "030ec7db-221f-4666-b140-d2245747d381",
+  "e1e6270d-d6a9-4291-b2ae-60ef30614803",
+  "f6cd53d2-d159-496e-8d4e-3501d14d0dc3",
+  "589a3977-f846-4c6e-aa04-0f7d5f51dbdf",
+  "041f941b-7550-4cc2-ab8e-6fe3fa6fae76",
+  "9054457a-1856-4180-8f52-86bea8f7706b",
+  "d8e611fe-f38e-44a8-b8c7-543b75b3ccc6",
+  "bf8ca8d7-dff9-4ae6-b911-a6a4c9c4c330",
+  "325cd697-a6b9-46a9-a360-3b9cd7451d27"
+ ],
+ "drop": [
+  {
+   "id": "1f4abe5f-f8ad-49ab-ab1f-bb9582df486f",
+   "why": "dup_live",
+   "note": "LIVE already has the question about Jágr's military salute after a goal",
+   "pass": 1
+  },
+  {
+   "id": "47ca6571-311d-44b1-9761-047df4861872",
+   "why": "dup_live",
+   "note": "LIVE already has the question about Ledecká's dad and the song Sliby se maj plnit",
+   "pass": 1
+  },
+  {
+   "id": "40d8fa57-36b5-48cb-885d-484d5c43c1a0",
+   "why": "tone",
+   "note": "forced link between Taxis and taxi; the two words have nothing to do with each other",
+   "pass": 1
+  },
+  {
+   "id": "93fd8bf1-2616-48da-a8e9-00fdad9e9ebd",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT has the same gelatine question about artistic swimmers",
+   "pass": 1
+  },
+  {
+   "id": "a544da82-cedf-49aa-96fd-17c2cd1ec615",
+   "why": "dup_live",
+   "note": "a LIVE question already says the Nagano semifinal against Canada was decided by shootouts",
+   "pass": 1
+  },
+  {
+   "id": "5935299a-3afb-4177-88ac-02ce762e2ff6",
+   "why": "dup_set",
+   "note": "same fact as bf8ca8d7 (potato sacks), which is the cleaner wording",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "50beccd6-9aa8-4d97-8d50-015238b1e130",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Table_tennis",
+   "why": "The fact is right (the name imitates the sound of the game), but the row has no source_url."
+  },
+  {
+   "id": "50beccd6-9aa8-4d97-8d50-015238b1e130",
+   "field": "source_excerpt",
+   "new": "The onomatopoeia \"ping-pong\" imitates the sound of the game.",
+   "why": "The fact is right (the name imitates the sound of the game), but the row has no source_url."
+  }
+ ]
+}

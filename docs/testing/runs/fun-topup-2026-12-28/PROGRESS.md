@@ -20,3 +20,9 @@ third of the fun core stock was easy (`matrix-before.txt`). Thinnest in easy: sp
 The same subtopics in all three languages cost about half of the sk and cs rows: they were twins of the new English ones, which sk and cs players
 also get (translated while playing). Give each language its own subtopics.
 Easy fun rows are still fewest in sports (sk 37, cs 46), cs history (41), cs movies-music (43) and en history (43).
+
+## Second wave the same evening (fun9)
+- 94 subtopics, different for every language, sports first (`make_themes9.py`, `chain9.sh`). 375 candidates -> 246 judged fun -> 203 after review -> 167 after twins;
+  19 % (cs) and 24 % (sk) left as twins instead of about half. Inserted 167, approved 154 (en 44, sk 56, cs 54). Difficulty of the 167: easy 108, medium 59.
+- Both waves together: 789 rows, 736 approved, checked in the production database. Stock after: `matrix-after-fun9.txt`.
+- Easy fun rows in sports now: en 66 (31 before fun8), sk 47 (31), cs 55 (30). Weekly subscription usage 29 %.

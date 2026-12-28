@@ -1,0 +1,61 @@
+{
+ "keep": [
+  "c5313e64-e2d0-405f-8ccc-33e45736a3ac",
+  "33eab814-b80c-4ebe-84ca-dd857ef79843",
+  "03823e1d-5762-4432-913e-08957d89dd88",
+  "ff2471da-0b63-4c26-ad2a-ab688add6853",
+  "379ec8c3-46f7-4f84-b50b-13cbff36710a",
+  "3a74445b-cd11-4fd9-9e2e-d12589a1470f",
+  "441ef00d-5456-4fd6-a004-80e2f9e73a18",
+  "3e977051-4287-4b59-bc10-5d62ad3eb13f",
+  "66755731-f2cd-45ca-971c-e9aba0f37abe",
+  "e2adb742-a531-483d-8d1d-36eba0cc974c",
+  "cb4796af-c1a9-4594-9fcb-4e4c3999dc8c",
+  "40e7d7a4-86fc-495e-955f-c2f9ab46ae60",
+  "48d0f63a-272b-4a39-ba99-d969afbf08fb",
+  "8a5de146-30b1-450e-8b26-1297b6b71edf",
+  "200a6a70-834d-4110-9b9e-869c1951ae17",
+  "aafc2a2a-cc8e-4136-9598-b4762fd656d0",
+  "a2bd7e40-709f-45a6-bebb-3b5534b104f2",
+  "f6ef720d-ec33-416c-8c8c-0c2fee27705e",
+  "b2d1bd9b-5269-4292-9775-812f13707f90",
+  "ac031880-ce9f-4f4a-88f8-42d552580bff",
+  "bbcfed8c-8777-4162-bdfc-de516675122f",
+  "d80ca432-4b70-40cd-877c-2d5dae66cd48",
+  "0398ff6d-6821-422a-a0d9-cf850879c7d8",
+  "fd6a38ba-eaa5-4791-821f-c62afb877505",
+  "48493f49-8484-4d84-b666-669032e17e7c",
+  "938f825e-d5d3-48cd-815c-9d3be92bfce7",
+  "cb931c59-13da-44fa-988b-ccb3cc03cbf2",
+  "e5a8b071-615a-4d51-8da2-a1804559b965",
+  "e6016cbd-795b-4c27-ae2c-ad8b86e458a8"
+ ],
+ "drop": [
+  {
+   "id": "2e8847f7-d6c9-4c7e-9a52-7ec2e4f89d48",
+   "why": "dup_live",
+   "note": "LIVE: True or false: George Washington wore false teeth made of wood",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "ac031880-ce9f-4f4a-88f8-42d552580bff",
+   "field": "source_excerpt",
+   "new": "Friend David, I do not think we shall need a call bell as Hello! can be heard 10 to 20 feet away.",
+   "why": "Fact correct (Edison 'Hello', Bell 'ahoy'), but source_excerpt is truncated and does not show the fact; replace with the full sentence."
+  },
+  {
+   "id": "48493f49-8484-4d84-b666-669032e17e7c",
+   "field": "source_url",
+   "new": "https://www.nps.gov/stli/historyculture/statue-statistics.htm",
+   "why": "Washington's nose is 21 ft (6.4 m) per NPS. The Statue's nose is 4 ft 6 in (1.37 m) per the NPS statue statistics. The current source covers only Washington, so the source should be one that covers both noses."
+  },
+  {
+   "id": "48493f49-8484-4d84-b666-669032e17e7c",
+   "field": "source_excerpt",
+   "new": "Length of nose 4'6\" (1.37 m); Washington's nose on Mount Rushmore is 21 feet (6.4 m) (nps.gov/moru)",
+   "why": "Washington's nose is 21 ft (6.4 m) per NPS. The Statue's nose is 4 ft 6 in (1.37 m) per the NPS statue statistics. The current source covers only Washington, so the source should be one that covers both noses."
+  }
+ ]
+}

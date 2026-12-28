@@ -1,0 +1,76 @@
+{
+ "drop": [
+  {
+   "id": "e989c95b-7280-4524-8871-de00c33ceb39",
+   "why": "dup_live",
+   "note": "LIVE already asks which Slovak player could use a longer stick in the NHL (Chára)"
+  },
+  {
+   "id": "ad85c08d-cb46-40b5-8760-5391c219c29d",
+   "why": "spoiler",
+   "note": "implies who survives in Titanic and mentions a dead officer"
+  },
+  {
+   "id": "94eefae2-7ae7-4292-9463-8ccfd3fc1f6d",
+   "why": "tone",
+   "note": "the explanation uses the Czechism 'páči ruku' and dwells on choking"
+  },
+  {
+   "id": "1d60a2f6-7f11-4804-8183-019812d6bf7f",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT has the cards coloured after a traffic light"
+  },
+  {
+   "id": "288f1bfb-e5a4-4eca-8398-fabe46600990",
+   "why": "off_category",
+   "note": "Japanese monkeys in hot springs, not sport"
+  },
+  {
+   "id": "776140de-0f0b-4fa9-a6a9-4fc2e1781669",
+   "why": "off_category",
+   "note": "a Frozen film fact with no sport in it"
+  },
+  {
+   "id": "dcc48b44-178e-483c-b276-8571a3d2ced8",
+   "why": "dup_live",
+   "note": "LIVE already says an Olympic gold medal is mostly silver"
+  },
+  {
+   "id": "36397607-7cc7-4e05-b8ae-94ccb119f785",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT has Puma, founded by the Adidas founder's brother"
+  },
+  {
+   "id": "ae59b795-34d6-489a-9ba1-e0bd6d1e7962",
+   "why": "dup_live",
+   "note": "LIVE already has fans throwing hats onto the ice for a hat-trick"
+  }
+ ],
+ "keep": [
+  "02168182-53c1-40ef-ab28-bf684404b82b",
+  "7e9c9e71-3ec7-456d-a102-77bd4c0545a3",
+  "46ff1a09-e153-4a44-824c-e70943b1a5b6",
+  "5091d1b6-5a9f-4c14-ba1f-45f0ad88d601",
+  "33edd520-ef9a-436b-a6e6-046fa1174484",
+  "fe7f9220-b09e-42dc-aafc-b522c768c4e8",
+  "293052b9-f644-42e8-806d-03ed14728167",
+  "7fa1b488-32bc-413f-a119-5c0ccee3ef5c",
+  "97633eba-f6bf-4245-aaa7-675332d4a999",
+  "b3b11fc3-7585-4998-9092-dac27d7b8361",
+  "2dce107f-36ed-4823-a067-bd3a5668daf9",
+  "90140498-4259-416a-99b4-727e1407af97",
+  "964def33-8058-4f98-876c-467038092922",
+  "7872a87b-8d76-40f9-a8f4-3c7151c1b876",
+  "eba03384-39bb-4260-ac6e-a16a3216fa3d",
+  "165892c9-1dde-4704-b405-6689b079afb6",
+  "24cc1e2e-dd7a-45cd-9ac4-f5b13500a1f2",
+  "3f8ac92d-e1fc-4d9f-8023-99f0baf8afa3",
+  "ddc4cd5b-102f-435e-bd2b-40418aa453e7",
+  "e6b500b9-ab39-49f1-be08-74784a441d23",
+  "6abe645d-c4ba-4027-ad0c-9dc5cfdee5c3",
+  "677a79a4-8b3e-4262-8895-13136a3343b4",
+  "1c13bbd8-9041-4580-bc8f-809566e6dcde",
+  "58f0cab2-27a9-4cf0-9771-2e6c14e6bf82",
+  "eb5dfae6-0292-404d-b447-fbd2fc569892"
+ ]
+}

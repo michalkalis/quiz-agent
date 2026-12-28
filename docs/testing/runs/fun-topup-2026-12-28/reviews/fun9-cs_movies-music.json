@@ -1,0 +1,63 @@
+{
+ "keep": [
+  "49829fc9-64d3-4c62-bee7-017bd588d096",
+  "6d43168c-2e69-405d-a7b7-d6779f86e8c2",
+  "0c159950-867e-4d89-94d7-1858d2a709da",
+  "3cf31bc8-ea21-4c7b-812c-0a0094135904",
+  "ef9dfb99-8e5e-4f1a-b1f3-63948ae336af",
+  "8420e26d-e1ba-496c-ba82-b7ac0879587a",
+  "1c341374-1b5d-4263-a535-cff0a686f823",
+  "461b2f39-c172-49c7-a751-15890ea6eefd",
+  "cf8a2fac-93b6-4539-b14a-cccae3bfdcb1",
+  "67108ffe-9356-4798-9aed-887fbb3a5630",
+  "4cae37bc-94a9-402e-9a98-301cef08ac83",
+  "c72cd6d7-4a10-42dd-9376-2f3cf56f733d",
+  "db38472b-0a9b-4ae7-bd67-d816c849845f",
+  "dc3d161c-a499-47c6-80b3-a0debb569917",
+  "6441e796-55d4-4269-910b-6b9b5a615d58",
+  "ae2dfe8d-de82-4177-b589-04a7ff1144bd",
+  "561a0db4-f128-437a-83e0-e714d2cf24a5",
+  "8b2fb9b4-fbe4-43f3-b0c9-8f1e4f47bafe",
+  "a22bbec4-ba0d-443d-90a5-7f0ba28aa3c0",
+  "43e5dd0c-97e8-460d-add8-bc28474569fb"
+ ],
+ "drop": [
+  {
+   "id": "fadaee16-b755-411d-8cac-88e3a1bfd909",
+   "why": "dup_set",
+   "note": "Same fact as kept question about Jožin and the crop-dusting plane",
+   "pass": 1
+  },
+  {
+   "id": "70fb125a-d76b-4fd7-98b7-d2959dd59f61",
+   "why": "violence",
+   "note": "About a convict waiting to be hanged; also has a long lead-in",
+   "pass": 1
+  },
+  {
+   "id": "487c658f-2567-4ada-9ca2-37b20e7b223d",
+   "why": "spoiler",
+   "note": "Gives away how the film ends (what the Golem does at the end)",
+   "pass": 1
+  },
+  {
+   "id": "e20b2a22-efa4-4897-ac35-9e813a83c7e5",
+   "why": "dup_live",
+   "note": "Too close to the live Škoda lásky = Beer Barrel Polka question; the answer is given away by that title",
+   "pass": 1
+  },
+  {
+   "id": "49b1c495-9f23-4358-a6ec-6bffabfa7b7d",
+   "why": "spoiler",
+   "note": "Reveals the king's secret identity in disguise; dropped because when in doubt we drop",
+   "pass": 1
+  },
+  {
+   "id": "0015fa61-37d4-4fdd-94da-0018c59af363",
+   "why": "dup_live",
+   "note": "Live question already asks about the snowball that hits the prince in Tři oříšky pro Popelku",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

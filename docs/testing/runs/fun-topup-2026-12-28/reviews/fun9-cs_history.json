@@ -1,0 +1,77 @@
+{
+ "keep": [
+  "aa141275-dd4d-4eef-bbd3-6ef2ccb1cea2",
+  "b9751739-8b3b-440e-8f32-fd45c0c68ba1",
+  "791cb1d4-982d-44ba-bdc6-f76a62af1b67",
+  "7075f204-5322-48cd-9401-3528f320d03c",
+  "40f8ca34-fa48-4abd-ab9d-befee2fd58f4",
+  "e48e16ad-71e7-4880-95c1-632bb883e4b7",
+  "444d76aa-3c54-4076-960b-99a0b34eb7da",
+  "82271609-a3f1-4723-b5c5-1d8de136ed53",
+  "fdc52d54-b12a-4e3c-8f59-badb2c5bfdab",
+  "fc935c78-70db-4acd-a40c-d4889c51b509",
+  "30f7bda7-b4eb-44d1-962a-15a7fcb46a97",
+  "ec94cac2-6016-49d7-973a-0dbae28de3ab",
+  "5066962d-b4ec-469f-b4fb-9ea4ceed9ba0",
+  "0f5c17f8-3768-4b47-a78c-f37bf189b20e",
+  "835cbd6c-9b83-40dd-bc22-df9872ae98e5",
+  "eed280d4-a963-4db0-b58f-894895758077",
+  "e376dfcd-03a9-4f95-99c2-e3fd04143257",
+  "2fae5854-5c0f-460e-944a-b39addf30197",
+  "00284050-c82d-4d30-8034-30061a35c93b",
+  "b5507a6b-2495-4b14-8e3d-1695fe40689b",
+  "22fcd241-6c2b-49f7-b3fc-ef5a42988dd5",
+  "46737993-b405-4e91-bd03-a5c01f7957ae",
+  "9ec293e0-cef6-439a-8967-72f3615e0c89",
+  "3dc63d2d-bb58-45de-99ad-cb22aa989902",
+  "99472831-bf1e-402f-b9be-81013318d39c",
+  "30ae8394-648d-4b59-a8fb-8edb66e22f0e",
+  "1138340c-c675-4dc9-91b2-2e746b30b83e",
+  "0c0736bc-c449-4343-a10b-c3ff5affacf1"
+ ],
+ "drop": [
+  {
+   "id": "2b2d8798-47ef-4c87-8c5b-eb99f847f188",
+   "why": "dup_live",
+   "note": "LIVE already asks about switching from left to right in 1939",
+   "pass": 1
+  },
+  {
+   "id": "7960434d-6073-4ca9-b1af-43fd554db3c2",
+   "why": "dup_set",
+   "note": "ALREADY_KEPT has the cassette and pencil question",
+   "pass": 1
+  },
+  {
+   "id": "9fc8260b-219d-482d-b0ff-f3d1aeddf1d6",
+   "why": "violence",
+   "note": "drum made from a dead man's skin",
+   "pass": 1
+  },
+  {
+   "id": "d6ea457b-f821-49bf-8052-e331d108422b",
+   "why": "dup_set",
+   "note": "same Dvořák and trains fact as 46737993",
+   "pass": 1
+  },
+  {
+   "id": "48c02aa9-b503-4798-acf9-e82d4b4bb182",
+   "why": "dup_set",
+   "note": "same Dvořák and trains fact as 46737993",
+   "pass": 1
+  },
+  {
+   "id": "ff7f3649-6306-4c28-bcb8-c1fa537b30f1",
+   "why": "dup_set",
+   "note": "same eggs-in-mortar fact as 30f7bda7",
+   "pass": 1
+  },
+  {
+   "id": "82c78497-cde6-4257-935b-d3544a0f3ee6",
+   "why": "dup_set",
+   "note": "same hard-boiled Velvary eggs fact as 1138340c",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

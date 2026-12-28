@@ -1,0 +1,73 @@
+{
+ "keep": [
+  "126247fa-e671-4416-a316-d3cc03db6cd3",
+  "7d005554-a31b-4063-af6d-26fe7861af46",
+  "b2409754-c6c2-4519-a9c2-22371838686b",
+  "fbb12993-a8bd-4d04-9fa1-2c9274086548",
+  "20bbd274-2337-41d7-98ab-9d2c57d4ec71",
+  "2a85a11e-ff4f-4299-adfc-4b3ad1f14a94",
+  "0305328a-0d5b-4a53-8c1e-3c64eb99fe8e",
+  "feba5bfa-f1dc-408b-983b-a946322d8e57",
+  "c3e85bbb-e560-4e2e-bbea-be716df5653b",
+  "ddb3ef42-e034-4867-936a-08429c7d826d",
+  "6f6f466a-4980-4c51-b1ba-e8b60cc4944b",
+  "5a77220d-3b15-4e53-873a-42ab19323f2b",
+  "7db1f711-000b-41ce-ba26-d36f56fd4be3"
+ ],
+ "drop": [
+  {
+   "id": "29b30830-6e9c-4cf7-9e5c-4e4ee5c53e1e",
+   "why": "off_category",
+   "note": "a fairy tale, not history; 'partii baníkov' sounds forced",
+   "pass": 1
+  },
+  {
+   "id": "5669e769-d7e7-41a2-beb4-27d1ce5de193",
+   "why": "violence",
+   "note": "dwells on Jánošík's execution on a hook",
+   "pass": 1
+  },
+  {
+   "id": "885440a7-d307-4d08-a347-09ed298ec7e0",
+   "why": "dup_live",
+   "note": "a live question already tells the Svätopluk rods story",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "2a85a11e-ff4f-4299-adfc-4b3ad1f14a94",
+   "field": "alternative_answers",
+   "new": [
+    "sedacia časť",
+    "pozadie",
+    "zadnica"
+   ],
+   "why": "The Wikipedia page on the miner's apron (Arschleder) confirms the leather worn at the back protects the seat. The vulgar alternative 'riť' is harmless to keep, but could be removed."
+  },
+  {
+   "id": "0305328a-0d5b-4a53-8c1e-3c64eb99fe8e",
+   "field": "source_excerpt",
+   "new": "first film: How Mole Got His Trousers (Jak krtek ke kalhotkám přišel), 1957",
+   "why": "The first film is 'Jak krtek ke kalhotkám přišel' (1957), so trousers is right. The source_excerpt only mentions the premiere and does not support the answer. Replace it with the film title."
+  },
+  {
+   "id": "7db1f711-000b-41ce-ba26-d36f56fd4be3",
+   "field": "question",
+   "new": "Pod akým stromom podľa tradície kráľ Matej Korvín pri Bojnickom zámku usporadúval snemy a hostiny?",
+   "why": "Answer lipa is supported, but the source says Matthias held assemblies and feasts under the lindens, not that he liked to sit there. The quote is misworded in the explanation, and it was a closing formula of charters, not an opening."
+  },
+  {
+   "id": "7db1f711-000b-41ce-ba26-d36f56fd4be3",
+   "field": "explanation",
+   "new": "Pri zámku rastie stará Lipa kráľa Mateja. Listiny datované v Bojniciach sa vraj končili slovami „pod našimi milými lipami bojnickými“.",
+   "why": "Answer lipa is supported, but the source says Matthias held assemblies and feasts under the lindens, not that he liked to sit there. The quote is misworded in the explanation, and it was a closing formula of charters, not an opening."
+  },
+  {
+   "id": "7db1f711-000b-41ce-ba26-d36f56fd4be3",
+   "field": "source_excerpt",
+   "new": "V 15. storočí pod nimi kráľ Matej Korvín usporadúval snemy a hostiny.",
+   "why": "Answer lipa is supported, but the source says Matthias held assemblies and feasts under the lindens, not that he liked to sit there. The quote is misworded in the explanation, and it was a closing formula of charters, not an opening."
+  }
+ ]
+}

@@ -141,6 +141,14 @@ jobs:
           echo "::error::store: true needs environment: production"
           exit 1
 
+      - name: Guard — our own Mac builds only main
+        # Signing secrets reach a machine that outlives the job, so only
+        # reviewed code may run next to them.
+        if: inputs.own_mac && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::own_mac: true builds only from main"
+          exit 1
+
       - name: Guard — required secrets present
         # Fail fast with a friendly message if any secret is missing, instead of leaking
         # cryptic fastlane errors later.

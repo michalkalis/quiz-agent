@@ -36,7 +36,22 @@ Prešlo 160 (`fix/fixes-passed.json`), neprešlo 38 (`fix/held.json`, treba druh
 
 Spolu 575 zapísaných, z toho 165 vrátených do hry. Kontrola v databáze (`run.sh verify`): každý zapísaný text je schválený presne v tomto znení a má nový vyhľadávací vektor, žiadna zadržaná otázka sa nezmenila. Opravy zahŕňajú druhé kolo (`fix/round2.json`).
 
-**Zadržané skrátené otázky hrajú ďalej v starom znení.** Pri 106 našla dnešná kontrola faktov nález: 86 len vo vysvetlení, 20 v otázke alebo odpovedi. Zoznam s nálezmi: `not-written.json`. Čo s nimi, rozhodne founder.
+**Zadržané skrátené otázky hrajú ďalej v starom znení.** Pri 106 našla dnešná kontrola faktov nález: 86 len vo vysvetlení, 20 v otázke alebo odpovedi. Zoznam s nálezmi: `not-written.json`.
+
+## Otázky s vecným nálezom (2026-12-28, súhlas foundera)
+
+| skupina | spolu | opravené a skrátené v hre | ostáva |
+|---|---|---|---|
+| nález len vo vysvetlení | 86 | 80 | 6 hrá v starom znení |
+| nález v otázke alebo odpovedi | 20 | 12 | 8 je stiahnutých z hry |
+
+- Všetkých 20 bolo najprv stiahnutých (`pull.py`, nález je uložený pri otázke, späť sa vracia zmenou stavu na schválené).
+- Sporné tvrdenie sa z vysvetlenia odstránilo (`explain_fix.py`), pri 19 otázkach až ručne v druhom kole (`disputed_round2.py`). Texty: `fix/disputed.json`, `fix/disputed2.json`. Každý zapísaný text prešiel celými bránami.
+- Ostáva v starom znení: `26591f55`, `b1ad2318`, `6763d96d`, `382d42f0`, `d7912572`, `e81fd1e9`.
+- Mimo hry: `825504cd`, `585289e2`, `86006328`, `e4e914c0` (oprava neprešla), `b4b12343`, `4e2d9a9c`, `35ae6287`, `6c0a1ff4` (sporný samotný fakt, oprava sa neskúšala).
+- Nezhoda kontroly: fakt o vode namiesto piva v klube Haçienda v češtine prešiel (`42428c0a`, v hre), v angličtine nie (`35ae6287`, mimo hry). Treba posúdiť spolu.
+
+Kontrola v databáze po všetkých zápisoch: 667 zapísaných textov, 0 chybných, 107 zadržaných nezmenených.
 
 ## Postup zápisu
 

@@ -10,6 +10,6 @@ nc -z localhost 15432 2>/dev/null || { nohup ssh -N -o BatchMode=yes -o ExitOnFo
 cd $CODE/apps/quiz-pack-api; PY=$MAIN/.venv/bin/python
 C=(--database-url "$DB" --applied-by claude-thread-2026-12-28 --factcheck subscription --paid-sample 0 --execute)
 case $1 in
-  fixes) $PY scripts/apply_reviewed_fixes.py --fixes-file $RUN/$2 --reason language_fix --out $RUN/fix/applied.jsonl $C ;;
+  fixes) $PY scripts/apply_reviewed_fixes.py --fixes-file $RUN/$2 --reason ${REASON:-language_fix} --out ${OUT:-$RUN/fix/applied.jsonl} $C ;;
   shorten) $PY scripts/shorten_questions.py apply --worklist $RUN/$2 $C ${@:3} ;;
 esac

@@ -1,0 +1,1212 @@
+{
+ "fixes": [
+  {
+   "id": "825504cd-6a56-4267-8183-2fd9a63b58fc",
+   "field": "question",
+   "old": "V Age of Ultron hraje důležitou roli smyšlená východoevropská země Sokovie. Její hrady a horské vesnice ale filmaři natáčeli v alpském údolí v úplně jiném koutě Evropy. Ve které zemi?",
+   "new": "Ve které zemi natáčeli hrady smyšlené Sokovie z filmu Avengers: Age of Ultron?"
+  },
+  {
+   "id": "825504cd-6a56-4267-8183-2fd9a63b58fc",
+   "field": "explanation",
+   "old": "Sokovii hrálo Aostské údolí na severu Itálie, hlavně mohutná pevnost Bard. Ve filmu z ní je základna padouchů.",
+   "new": "Hrady a horské vesnice natáčeli v údolí Aosta na severu Itálie."
+  },
+  {
+   "id": "825504cd-6a56-4267-8183-2fd9a63b58fc",
+   "field": "correct_answer",
+   "old": "Itálie",
+   "new": "V Itálii"
+  },
+  {
+   "id": "825504cd-6a56-4267-8183-2fd9a63b58fc",
+   "field": "alternative_answers",
+   "old": [
+    "v Itálii"
+   ],
+   "new": [
+    "Itálie",
+    "v Itálii"
+   ]
+  },
+  {
+   "id": "939f08b1-d50f-4d0b-8191-dcbc667f3a90",
+   "field": "question",
+   "old": "In October 2026, DC topped the box office with a film about a shape-shifting Batman villain whose name tells you what his body is made of. What substance is it?",
+   "new": "A shape-shifting Batman villain got his own film in 2026. What is his body made of?"
+  },
+  {
+   "id": "939f08b1-d50f-4d0b-8191-dcbc667f3a90",
+   "field": "explanation",
+   "old": "The film is Clayface, and it opened at number one in North America with about 24 million dollars. That is a rare top spot for a lesser-known Batman villain.",
+   "new": "The villain is Clayface."
+  },
+  {
+   "id": "f36eea30-38e9-4051-8d22-19ca0de1d62e",
+   "field": "question",
+   "old": "Po druhej časti Drozdajky to vyzeralo, že sa filmy z Panemu skončili. Nový film, Balada o vtákoch a hadoch, prišiel až neskôr, opäť v novembri. Koľko rokov fanúšikovia čakali?",
+   "new": "Koľko rokov po druhej časti Drozdajky prišiel do kín ďalší film zo sveta Hier o život?"
+  },
+  {
+   "id": "f36eea30-38e9-4051-8d22-19ca0de1d62e",
+   "field": "explanation",
+   "old": "Od novembra 2015 do novembra 2023 to bolo presne osem rokov. Za ten čas Collinsová stihla napísať prequel, podľa ktorého film vznikol.",
+   "new": "Od novembra 2015 do novembra 2023 ubehlo presne osem rokov."
+  },
+  {
+   "id": "5596fa9d-fed1-4492-a588-d0b824b52353",
+   "field": "question",
+   "old": "V pohádce Byl jednou jeden král hraje krále Jan Werich. V menší roli se v ní objeví ještě jeden král, totiž komik, kterému Češi přezdívali „král komiků“. Kdo to je?",
+   "new": "Který komik přezdívaný „král komiků“ hraje rádce Atakdále v pohádce Byl jednou jeden král?"
+  },
+  {
+   "id": "5596fa9d-fed1-4492-a588-d0b824b52353",
+   "field": "explanation",
+   "old": "Po válce Buriana perzekvovali a k filmu se skoro nedostal, takže tahle pohádka patří k jeho vzácným pozdním rolím. Ve filmu se tak sešli dva největší komici první republiky.",
+   "new": "Krále hraje Jan Werich a jeho rádce Vlasta Burian."
+  },
+  {
+   "id": "585289e2-e16a-4250-bf7e-8fdfd35bc197",
+   "field": "question",
+   "old": "Today you see the ollie done on streets, over curbs and down stairs. But the first ollies in the 1970s weren't done on flat ground. Where were those skaters riding?",
+   "new": "In the 1970s, where did skaters first learn aerials without holding the board?"
+  },
+  {
+   "id": "585289e2-e16a-4250-bf7e-8fdfd35bc197",
+   "field": "explanation",
+   "old": "The ollie was born on the curved walls of bowls and drained pools. A few years later Rodney Mullen worked out how to do it on flat ground, and that opened the door to all of street skating.",
+   "new": "The move was learned in bowls and pools. Rodney Mullen later took it to flat ground."
+  },
+  {
+   "id": "e4e914c0-68c8-4e04-bffa-94f93f6fb506",
+   "field": "question",
+   "old": "Lietajúce príšery ghasty v Minecrafte vydávajú strašidelné zavýjanie, z ktorého hráčom behá mráz po chrbte. Autor hudby C418 ten zvuk nenahral v štúdiu, ale doma. Kto ho v skutočnosti vydával?",
+   "new": "Ktoré zviera autora hudby C418 počuť v zvukoch ghastov v Minecrafte?"
+  },
+  {
+   "id": "e4e914c0-68c8-4e04-bffa-94f93f6fb506",
+   "field": "explanation",
+   "old": "Ghasty znejú ako skladateľova mačka, ktorú nahral, keď ju vyrušil zo spánku. Najdesivejší zvuk Minecraftu teda patrí rozospatej mačke.",
+   "new": "Zvuky ghastov pochádzajú od mačky, ktorú niečo vyrušilo zo spánku."
+  },
+  {
+   "id": "e4e914c0-68c8-4e04-bffa-94f93f6fb506",
+   "field": "correct_answer",
+   "old": "jeho mačka",
+   "new": "mačka"
+  },
+  {
+   "id": "e4e914c0-68c8-4e04-bffa-94f93f6fb506",
+   "field": "alternative_answers",
+   "old": [
+    "mačka",
+    "mačka C418",
+    "kocúr"
+   ],
+   "new": [
+    "jeho mačka",
+    "mačka",
+    "mačka C418",
+    "kocúr"
+   ]
+  },
+  {
+   "id": "a256df90-22e2-4066-a10d-e280d49d962c",
+   "field": "question",
+   "old": "Daft Punk se léta ukazovali jen v robotických helmách. Novinářům to vysvětlovali vtipnou historkou o nehodě ve studiu. Co jim tam podle ní 9. září 1999 vybuchlo do obličeje?",
+   "new": "Co podle historky Daft Punk vybuchlo ve studiu, než se z nich stali roboti?"
+  },
+  {
+   "id": "a256df90-22e2-4066-a10d-e280d49d962c",
+   "field": "explanation",
+   "old": "Podle jejich verze explodoval sampler, se kterým zrovna pracovali, a když se probrali, byli z nich roboti.",
+   "new": "Podle jejich verze jim sampler explodoval 9. září 1999."
+  },
+  {
+   "id": "170fb736-4c03-4daa-aa42-4667ed407e40",
+   "field": "question",
+   "old": "Angličan Jonas Hanway vraj ako prvý muž v Londýne začal v 18. storočí bežne nosiť dáždnik. Najviac naňho pokrikovali muži, ktorí v daždi za peniaze vozili ľudí. Kto to bol?",
+   "new": "Kto v Londýne pokrikoval na Jonasa Hanwaya, lebo nosil dáždnik?"
+  },
+  {
+   "id": "170fb736-4c03-4daa-aa42-4667ed407e40",
+   "field": "explanation",
+   "old": "Kočiši drožiek naňho hulákali a dorážali, no Hanway vytrval a nakoniec nad nimi zvíťazil, dáždnik sa v Londýne ujal.",
+   "new": "Hanway bol jeden z prvých mužov v Londýne, ktorí bežne nosili dáždnik. Kočiši drožiek naňho hulákali."
+  },
+  {
+   "id": "4ea5ff0a-25b5-4ca7-83f4-3c34a0512f6f",
+   "field": "question",
+   "old": "Svatý Mikuláš zemřel jako biskup v Myře na území dnešního Turecka. O staletí později jeho ostatky odvezli námořníci do jednoho přístavu na jihu Itálie, kde jsou dodnes. Do kterého města?",
+   "new": "Které italské město získalo v roce 1087 ostatky svatého Mikuláše?"
+  },
+  {
+   "id": "4ea5ff0a-25b5-4ca7-83f4-3c34a0512f6f",
+   "field": "explanation",
+   "old": "Námořníci z Bari ostatky z Myry v roce 1087 prostě odvezli a o dva roky později je papež uložil do hrobky pod oltářem nového kostela v Bari. Dodnes je to hlavní svatyně svatého Mikuláše.",
+   "new": "Námořníci z Bari odvezli ostatky z Myry a do města dorazily 9. května 1087."
+  },
+  {
+   "id": "962c45a0-7c02-4a4c-928a-e958c802ec1a",
+   "field": "question",
+   "old": "V Arabele sa medzi kráľmi, čarodejníkmi a vílami zjaví aj postava, ktorú Slováci poznali z francúzskych komédií s Louisom de Funèsom. Je to zločinec v modrej maske. Ako sa volá?",
+   "new": "Ktorý maskovaný zločinec z francúzskych filmov sa zjaví aj v seriáli Arabela?"
+  },
+  {
+   "id": "962c45a0-7c02-4a4c-928a-e958c802ec1a",
+   "field": "explanation",
+   "old": "Do rozprávkovej ríše v Arabele zavítal aj filmový Fantomas, známy z francúzskych komédií s Louisom de Funèsom.",
+   "new": "V Arabele Fantomas pomôže dať všetko do poriadku."
+  },
+  {
+   "id": "3c1a274a-5cb2-4df0-8866-77d6971e2732",
+   "field": "question",
+   "old": "The cartoon sailor on boxes of Cap'n Crunch calls himself a captain, but his sleeve shows only three stripes. By navy rules, what rank does that actually make him?",
+   "new": "In the US Navy, which rank wears three stripes, one fewer than a captain?"
+  },
+  {
+   "id": "3c1a274a-5cb2-4df0-8866-77d6971e2732",
+   "field": "explanation",
+   "old": "A navy captain wears four stripes, so three stripes make him a commander. Fans pointed this out online in 2013, and the 'Cap'n' was caught claiming a promotion he never got.",
+   "new": "A navy captain wears four stripes. Cap'n Crunch was drawn with three, so fans joked that he was only a commander."
+  },
+  {
+   "id": "a059cd83-3911-4937-8caf-87f345981a7f",
+   "field": "question",
+   "old": "Paródiu na Hunger Games s názvom The Starving Games natočila dvojica, ktorá predtým spolupísala scenár k veľmi slávnej paródii na tínedžerské horory ako Vrieskaj. Ako sa tá paródia volá?",
+   "new": "Ktorú slávnu paródiu na horory spolupísali autori paródie The Starving Games?"
+  },
+  {
+   "id": "a059cd83-3911-4937-8caf-87f345981a7f",
+   "field": "explanation",
+   "old": "Jason Friedberg a Aaron Seltzer si zobrali na mušku aj Spartu či Súmrak, takže Panem bol pre nich len ďalší cieľ.",
+   "new": "Jason Friedberg a Aaron Seltzer patrili medzi scenáristov filmu Scary Movie."
+  },
+  {
+   "id": "63e33a6f-ca96-4bc4-a5b8-e69e9a9d163b",
+   "field": "question",
+   "old": "Česká televize uvedla na podzim 2026 dvoudílný film podle bestselleru Kateřiny Tučkové Vyhnání Gerty Schnirch. Titulní hrdinku v něm hrají dvě herečky, Barbora Váchová a Milena Steinmasslová. Proč?",
+   "new": "Proč hrdinku filmu podle románu Vyhnání Gerty Schnirch hrají dvě herečky?"
+  },
+  {
+   "id": "63e33a6f-ca96-4bc4-a5b8-e69e9a9d163b",
+   "field": "explanation",
+   "old": "Příběh sleduje Gertu po desítky let, od roku 1945, kdy ji s malou dcerou vyženou z Brna na takzvaný brněnský pochod smrti, až do stáří. Proto mladou Gertu hraje Barbora Váchová a starší Gertu Milena Steinmasslová.",
+   "new": "Mladší Gertu hraje Barbora Váchová a starší Milena Steinmasslová."
+  },
+  {
+   "id": "8b02b457-4594-45b9-a55f-ac783980f581",
+   "field": "question",
+   "old": "On the classic Technics SL-1200 turntable, DJs use a slider to speed a record up or slow it down so two songs play in time. How far can that slider change the speed? Which is it?",
+   "new": "What is the most the pitch slider on a classic Technics SL-1200 can change the speed?"
+  },
+  {
+   "id": "8b02b457-4594-45b9-a55f-ac783980f581",
+   "field": "explanation",
+   "old": "The slider goes about 8 percent either way.",
+   "new": "The slider goes from minus 8 to plus 8 percent, so DJs can match the beats of two songs."
+  },
+  {
+   "id": "86006328-945c-4ac3-ad6b-2338630cb663",
+   "field": "question",
+   "old": "Herecký rod Prachařů začal Iljou, pokračoval jeho synem Davidem a dnes ho drží třetí generace, kterou znáte z filmů i z moderování v televizi. Jak se jmenuje Davidův syn?",
+   "new": "Který herec je synem Davida Prachaře a vnukem Ilji Prachaře?"
+  },
+  {
+   "id": "86006328-945c-4ac3-ad6b-2338630cb663",
+   "field": "explanation",
+   "old": "Jakub Prachař je vnukem Ilji Prachaře. Herectví se v rodině dědí už přes tři generace.",
+   "new": "Herectví se v rodině Prachařů dědí už tři generace."
+  },
+  {
+   "id": "94144350-9945-48ee-83d7-e9873283609f",
+   "field": "question",
+   "old": "Gary Ross directed the first Hunger Games film. Years earlier, he co-wrote a comedy where a 12-year-old boy makes a wish and wakes up as Tom Hanks. Which film?",
+   "new": "In which comedy does a boy make a wish and wake up as Tom Hanks?"
+  },
+  {
+   "id": "94144350-9945-48ee-83d7-e9873283609f",
+   "field": "explanation",
+   "old": "Ross co-wrote Big and earned an Oscar nomination for its screenplay. That giant floor piano scene and Panem come from the same pen.",
+   "new": "The boy wishes to be big, and he wakes up in the body of an adult."
+  },
+  {
+   "id": "4521d23c-93f6-44c9-90e2-ce8061772484",
+   "field": "question",
+   "old": "Katniss competes in the 74th Hunger Games. The first prequel book, The Ballad of Songbirds and Snakes, goes back 64 years earlier. Which edition of the Games is it set around?",
+   "new": "Which edition of the Hunger Games is The Ballad of Songbirds and Snakes set around?"
+  },
+  {
+   "id": "4521d23c-93f6-44c9-90e2-ce8061772484",
+   "field": "explanation",
+   "old": "Seventy-four minus sixty-four gives the 10th Hunger Games. Back then the Games were a much cruder affair, with barely any audience.",
+   "new": "The prequel goes back 64 years before Katniss's 74th Games, which makes it the 10th. Back then the Games were a much cruder affair."
+  },
+  {
+   "id": "3059adf1-6d2b-47c5-a0c9-21df12b39fdb",
+   "field": "question",
+   "old": "Атол Кірітіматі в Тихому океані зустрічає Новий рік одним із перших на планеті. Його назва — це місцева вимова англійського слова, яке дав острову Джеймс Кук. Що означає це слово?",
+   "new": "Що означає англійське слово, від якого походить назва атола Кірітіматі?"
+  },
+  {
+   "id": "3059adf1-6d2b-47c5-a0c9-21df12b39fdb",
+   "field": "explanation",
+   "old": "Кук висадився на атолі напередодні Різдва 1777 року й назвав його Christmas Island. Мовою кірибаті це слово звучить як «Кірітіматі».",
+   "new": "Кук назвав атол Christmas Island. Сьогодні атол зустрічає Новий рік одним із перших на планеті."
+  },
+  {
+   "id": "010ce67f-b3b9-4db4-a3c0-56efc412fc97",
+   "field": "question",
+   "old": "Slávnu znelku seriálu Doctor Who vytvorila Delia Derbyshire v štúdiu BBC ešte bez syntetizátora. Každý tón nahrala zvlášť a potom ich ručne spájala nožnicami a lepidlom. Na čo ich nahrávala?",
+   "new": "Čo slúžilo Delii Derbyshire ako nosič pri nahrávaní znelky seriálu Doctor Who?"
+  },
+  {
+   "id": "010ce67f-b3b9-4db4-a3c0-56efc412fc97",
+   "field": "explanation",
+   "old": "Kúsky pásky strihala a zlepovala jeden po druhom. Skladateľ Ron Grainer sa vraj pri prvom vypočutí začudoval: „To som napísal ja?“",
+   "new": "Delia Derbyshire v štúdiu BBC ešte nemala syntetizátor, a tak každý tón nahrala zvlášť a kúsky pásky ručne strihala a zlepovala. Skladateľ Ron Grainer sa vraj pri prvom vypočutí začudoval: „To som napísal ja?“"
+  },
+  {
+   "id": "03898d13-e5d2-4665-986b-2bd12441ca40",
+   "field": "question",
+   "old": "The Nintendo 64's Rumble Pak plugged into the bottom of the controller and made it shake. The console couldn't power it, so what did you have to put inside it?",
+   "new": "What did you have to put inside the Nintendo 64's Rumble Pak?"
+  },
+  {
+   "id": "03898d13-e5d2-4665-986b-2bd12441ca40",
+   "field": "explanation",
+   "old": "The shaking motor needed more power than the controller port could supply, so the Rumble Pak ran on its own pair of AAA batteries.",
+   "new": "The Rumble Pak's shaking motor ran on its own pair of AAA batteries."
+  },
+  {
+   "id": "54f072f0-5be8-4a48-affc-90f7e0b5d88d",
+   "field": "question",
+   "old": "In the Red Bull Air Race, stunt planes raced low through gates made of tall pylons. What was special about those pylons, so a plane that clipped one didn't crash?",
+   "new": "What made the Red Bull Air Race pylons safe for planes to clip?"
+  },
+  {
+   "id": "54f072f0-5be8-4a48-affc-90f7e0b5d88d",
+   "field": "explanation",
+   "old": "The pylons are giant air-filled fabric cones that simply tear apart when a wingtip slices through them. The pilot just gets a time penalty, and the crew inflates a fresh one.",
+   "new": "The pylons are giant air-filled fabric cones that simply tear apart when a wingtip slices through them, and the pilot just gets a time penalty."
+  },
+  {
+   "id": "59165749-1fcf-4644-820d-7bed4b3880c0",
+   "field": "question",
+   "old": "In the Harry Potter books, the secret way into the Hogwarts kitchens is a painting of a bowl of fruit. Which fruit do you have to tickle to get in?",
+   "new": "In Harry Potter, which fruit do you tickle to get into the Hogwarts kitchens?"
+  },
+  {
+   "id": "59165749-1fcf-4644-820d-7bed4b3880c0",
+   "field": "explanation",
+   "old": "Tickle the pear and it squirms, giggles, and turns into a big green door handle. Fred and George found it years before Harry did.",
+   "new": "The entrance is a painting of a bowl of fruit: tickle the pear and it squirms, giggles, and turns into a big green door handle."
+  },
+  {
+   "id": "43981a32-63b8-4760-9b59-710f5181eca3",
+   "field": "question",
+   "old": "Today tinsel is cheap and shiny plastic. But when it was first made in Germany about four hundred years ago, it was cut from thin strips of which precious metal?",
+   "new": "When tinsel was first made in Germany, it was cut from which precious metal?"
+  },
+  {
+   "id": "43981a32-63b8-4760-9b59-710f5181eca3",
+   "field": "explanation",
+   "old": "Real silver tarnished black in candlelight, which is one reason cheaper metals and eventually plastic took over.",
+   "new": "Tinsel was first made about four hundred years ago, and cheaper metals and eventually plastic took over."
+  },
+  {
+   "id": "9e32ef1d-3abb-4824-8898-e434ba673dd7",
+   "field": "question",
+   "old": "Шевченко розповів одну історію двічі: спершу в поемі, а потім на олійній картині з тією самою назвою. На ній дівчина, яку покинув офіцер, лишилася сама з дитиною. Як звати героїню?",
+   "new": "Як звати героїню поеми й картини Шевченка про дівчину, яку покинув офіцер?"
+  },
+  {
+   "id": "9e32ef1d-3abb-4824-8898-e434ba673dd7",
+   "field": "explanation",
+   "old": "Картину «Катерина» Шевченко написав 1842 року. Це одна з небагатьох його робіт, де поет і художник розповідають ту саму історію.",
+   "new": "Олійну картину «Катерина», названу так само, як і поему, Шевченко написав 1842 року."
+  },
+  {
+   "id": "14121c46-8832-40d4-8328-7f7f807d3a52",
+   "field": "question",
+   "old": "Markíza v septembri 2026 spustila 4. sériu seriálu Sľub. Jeho hrdinka Zuzana Fraňová prišla na začiatku školského roka 1984 na základnú školu, no nie ako žiačka. Akú tam má prácu?",
+   "new": "Akú prácu má na základnej škole Zuzana Fraňová, hrdinka seriálu Sľub?"
+  },
+  {
+   "id": "14121c46-8832-40d4-8328-7f7f807d3a52",
+   "field": "explanation",
+   "old": "Zuzanu, ktorá učí na ZŠ SNP, hrá Adriána Brnčalová. Celý seriál sa začína jej prvým dňom v novej škole.",
+   "new": "Zuzanu, ktorá učí na ZŠ SNP, hrá Adriána Brnčalová. Štvrtú sériu seriálu Markíza spustila v septembri 2026."
+  },
+  {
+   "id": "884afeed-ecb9-458d-9bc0-73a61cc21e79",
+   "field": "question",
+   "old": "Ralph Fiennes nosil ako Voldemort plešatú masku a falošné žily. Jednu časť tváre mu však nijaký maskér zakryť nedokázal, a tak ju potom vo filme po zábere vymazali počítačom. Ktorú?",
+   "new": "Ktorú časť tváre Ralpha Fiennesa ako Voldemorta vo filme vymazali počítačom?"
+  },
+  {
+   "id": "884afeed-ecb9-458d-9bc0-73a61cc21e79",
+   "field": "explanation",
+   "old": "Hadie štrbiny namiesto nosa sú digitálny trik. Fiennes pri nakrúcaní mal vlastný nos, efektári ho odstraňovali záber po zábere.",
+   "new": "Fiennes nosil falošné žily, nos mu však maskéri zakryť nedokázali. Hadie štrbiny namiesto nosa sú digitálny trik: efektári mu vlastný nos odstraňovali záber po zábere."
+  },
+  {
+   "id": "74f48272-c091-4337-832c-b0132d30eed8",
+   "field": "question",
+   "old": "Podle známé legendy si italský hrabě Negroni ve Florencii objednal koktejl Americano, ale chtěl ho silnější. Barman proto místo sodovky přilil lihovinu, a tak vznikl koktejl Negroni. Kterou lihovinu přilil?",
+   "new": "Kterou lihovinu podle legendy přilil barman do Americana místo sodovky, čímž vznikl koktejl Negroni?"
+  },
+  {
+   "id": "74f48272-c091-4337-832c-b0132d30eed8",
+   "field": "explanation",
+   "old": "Negroni je dodnes jen Campari, červený vermut a gin, každého třetina. Barman tedy změnil jedinou věc a vytvořil jeden z nejslavnějších koktejlů světa.",
+   "new": "Italský hrabě Negroni chtěl ve Florencii silnější Americano a barman mu tak vytvořil jeden z nejslavnějších koktejlů světa. Negroni je dodnes jen Campari, červený vermut a gin, od každého třetina."
+  },
+  {
+   "id": "d042757e-771f-40a7-9890-ea9116984d65",
+   "field": "question",
+   "old": "Jedna z najslávnejších skladieb chicagského house sa volá Can You Feel It. V jej známej verzii znie cez snivý syntetizátor slávny prejav, ktorý začína slovami o sne. Kto ho povedal?",
+   "new": "Do jednej verzie house skladby Can You Feel It vložili slávny prejav o sne. Kto ho predniesol?"
+  },
+  {
+   "id": "d042757e-771f-40a7-9890-ea9116984d65",
+   "field": "explanation",
+   "old": "Prejav I Have a Dream sa vďaka tejto verzii dostal na tanečné parkety v Chicagu aj v Európe. House od začiatku nebol len o tanci, ale aj o spolupatričnosti.",
+   "new": "House od začiatku nebol len o tanci, ale aj o spolupatričnosti."
+  },
+  {
+   "id": "17a04a10-42d0-4090-a467-f2bd58ce3e06",
+   "field": "question",
+   "old": "Ještě na jaře 1939 se v Čechách a na Moravě jezdilo vlevo, stejně jako dnes v Británii. Kdo nebo co tehdy přinutilo řidiče přejet ze dne na den doprava?",
+   "new": "Co v roce 1939 přinutilo české a moravské řidiče přejít z jízdy vlevo na jízdu vpravo?"
+  },
+  {
+   "id": "17a04a10-42d0-4090-a467-f2bd58ce3e06",
+   "field": "explanation",
+   "old": "Přechod doprava sice Československo plánovalo už dřív, ale nakonec ho narychlo provedli nacisté po obsazení země v březnu 1939. Jejich kolony jezdily vpravo a nechtěly se srážet s domácími řidiči.",
+   "new": "Do jara 1939 se u nás jezdilo vlevo jako dnes v Británii a přechod doprava Československo plánovalo už dřív. Nakonec ho ale narychlo provedli nacisté po obsazení země v březnu 1939."
+  },
+  {
+   "id": "af134097-238f-41b1-a346-1784b47ecee7",
+   "field": "question",
+   "old": "Science fiction used to be sold mostly as cheap paperbacks. In 1976, the third Dune novel became one of the first science-fiction books to be a bestseller in what format?",
+   "new": "The third Dune novel was among the first science-fiction bestsellers in which format?"
+  },
+  {
+   "id": "af134097-238f-41b1-a346-1784b47ecee7",
+   "field": "explanation",
+   "old": "Children of Dune broke into the hardcover bestseller lists, which was a first for the genre. It showed publishers that science-fiction readers would pay full price.",
+   "new": "Science fiction was mostly sold as cheap paperbacks, but in 1976 Children of Dune made the hardcover bestseller lists."
+  },
+  {
+   "id": "da135dbf-7316-4bba-b169-4c03db380bbb",
+   "field": "question",
+   "old": "The talking Woody toys and Toy Story video games often don't feature Tom Hanks. Instead, Woody is voiced by a man called Jim Hanks. How is he related to Tom?",
+   "new": "How is Jim Hanks, Woody's voice in many toys and games, related to Tom Hanks?"
+  },
+  {
+   "id": "da135dbf-7316-4bba-b169-4c03db380bbb",
+   "field": "explanation",
+   "old": "Jim is Tom's younger brother, and his voice is so close that most children playing with a talking Woody never notice the difference.",
+   "new": "Jim is Tom's younger brother, and his voice is close to Tom's."
+  },
+  {
+   "id": "3d0aee25-08f0-4fde-acb9-afe8078cb21c",
+   "field": "question",
+   "old": "Sunrise on the Reaping prišiel do kín v novembri, rovnako ako takmer všetky filmy z Panemu. Výnimkou je úplne prvý film z roku 2012. V ktorom mesiaci mal premiéru?",
+   "new": "V ktorom mesiaci mal premiéru úplne prvý film z Panemu?"
+  },
+  {
+   "id": "3d0aee25-08f0-4fde-acb9-afe8078cb21c",
+   "field": "explanation",
+   "old": "Prvý diel mal premiéru v marci 2012. Odvtedy si Lionsgate vyhradil pre Panem november, tesne pred Vianocami.",
+   "new": "Prvý diel mal premiéru v marci 2012. Odvtedy si Lionsgate vyhradil pre Panem november a v novembri prišiel do kín aj Sunrise on the Reaping."
+  },
+  {
+   "id": "34c93908-46c8-4e53-b6e0-450adbf9a20d",
+   "field": "question",
+   "old": "Štúdio DNEG robilo efekty pre obe nové Duny. Predtým vytvorilo pre Christophera Nolana čiernu dieru takú presnú, že o nej fyzici napísali odborný článok. V ktorom filme ju vidíte?",
+   "new": "V ktorom filme Christophera Nolana sa objavuje čierna diera, o ktorej fyzici napísali odborný článok?"
+  },
+  {
+   "id": "34c93908-46c8-4e53-b6e0-450adbf9a20d",
+   "field": "explanation",
+   "old": "Pri výpočtoch pomáhal fyzik Kip Thorne, neskorší nositeľ Nobelovej ceny. Obraz svetla ohnutého okolo čiernej diery ukázal vedcom aj nové detaily.",
+   "new": "Vytvorilo ju štúdio DNEG a pri výpočtoch pomáhal fyzik Kip Thorne, neskorší nositeľ Nobelovej ceny. Obraz svetla ohnutého okolo čiernej diery ukázal vedcom aj nové detaily."
+  },
+  {
+   "id": "26591f55-b005-4212-84b1-b7d74921314b",
+   "field": "question",
+   "old": "Britský důstojník T. E. Lawrence, jedna z předloh pro Paula z Duny, sepsal o životě mezi beduíny v poušti tlustou knihu vzpomínek. Kolik pilířů moudrosti je v jejím názvu?",
+   "new": "Kolik pilířů moudrosti má v názvu kniha vzpomínek T. E. Lawrence?"
+  },
+  {
+   "id": "26591f55-b005-4212-84b1-b7d74921314b",
+   "field": "explanation",
+   "old": "Kniha se jmenuje Sedm pilířů moudrosti a název si Lawrence vypůjčil z biblické knihy Přísloví: „Moudrost si vystavěla dům, vytesala sedm sloupů.“",
+   "new": "Tlustá kniha vypráví o životě mezi beduíny v poušti a její autor byl jednou z předloh pro Paula z Duny. Název si Lawrence vypůjčil z biblické knihy Přísloví: „Moudrost si vystavěla dům, vytesala sedm sloupů.“"
+  },
+  {
+   "id": "5c086f45-86b2-4271-bce0-1269007408d1",
+   "field": "question",
+   "old": "Frank Herbert si nechal poznámky k plánovanej siedmej knihe o Dune. Rodina ich roky nehľadala, pretože ležali zamknuté na mieste, kde sa bežne schovávajú šperky a dôležité listiny. Kde?",
+   "new": "Kde ležali zamknuté poznámky Franka Herberta k plánovanej siedmej knihe o Dune?"
+  },
+  {
+   "id": "65d09e4f-ee8b-4146-8d7f-92cc87e4be3a",
+   "field": "question",
+   "old": "Trish Summerville designed the costumes for Catching Fire. Before Panem, she created the black leather and piercings of a punk computer hacker in a David Fincher thriller. Which film?",
+   "new": "In which David Fincher thriller did Trish Summerville design the costumes of a punk computer hacker?"
+  },
+  {
+   "id": "65d09e4f-ee8b-4146-8d7f-92cc87e4be3a",
+   "field": "explanation",
+   "old": "Summerville designed Rooney Mara's look as Lisbeth Salander in 2011, then moved on to the Capitol's colourful excess in Catching Fire.",
+   "new": "Summerville designed Rooney Mara's black leather as Lisbeth Salander in 2011, then moved on to the Capitol's colourful excess in Catching Fire."
+  },
+  {
+   "id": "8f731fc7-4f7f-4e08-90c7-b22c3334c849",
+   "field": "question",
+   "old": "The Diplomat hit number one on Netflix with its fourth season in October 2026. When the series begins, Keri Russell's character is sent as US ambassador to which country?",
+   "new": "In The Diplomat, Keri Russell's character is sent as US ambassador to which country?"
+  },
+  {
+   "id": "71c1bc58-0cab-4afc-9b42-e5e8d6574421",
+   "field": "question",
+   "old": "Rorýsi, kteří v létě s pištěním krouží nad paneláky, umějí v letu jíst, pít i spát. Co pak za zbytek roku, až deset měsíců v kuse, neudělají ani jednou?",
+   "new": "Rorýsi umějí v letu jíst, pít i spát. Co díky tomu až deset měsíců v kuse neudělají ani jednou?"
+  },
+  {
+   "id": "71c1bc58-0cab-4afc-9b42-e5e8d6574421",
+   "field": "explanation",
+   "old": "Mladý rorýs, který vylétne z hnízda, často nepřistane, dokud si sám nezačne stavět hnízdo, a to může být i za dva roky. Rorýs taky skoro neumí odstartovat ze země, takže na zemi je bezmocný.",
+   "new": "Mladý rorýs, který vylétne z hnízda, často nepřistane, dokud si sám nezačne stavět hnízdo, a to může být i za dva roky."
+  },
+  {
+   "id": "6142df39-bd80-4a25-b082-b95c9b2b2d71",
+   "field": "question",
+   "old": "In 2026's The Social Reckoning, Succession star Jeremy Strong plays Mark Zuckerberg. Which actor first played the Facebook founder back in 2010, and later played Superman's enemy Lex Luthor?",
+   "new": "Which actor played Mark Zuckerberg in 2010's The Social Network?"
+  },
+  {
+   "id": "6142df39-bd80-4a25-b082-b95c9b2b2d71",
+   "field": "explanation",
+   "old": "Jesse Eisenberg played Zuckerberg in The Social Network and then Lex Luthor in Batman v Superman. For the follow-up, the role passed to Jeremy Strong.",
+   "new": "Jesse Eisenberg played Zuckerberg in The Social Network and later played Lex Luthor. For the 2026 follow-up, The Social Reckoning, the role passed to Jeremy Strong."
+  },
+  {
+   "id": "ca5e46bf-8bec-4a66-81f4-d3d51d2ed5be",
+   "field": "question",
+   "old": "1958 року на Всесвітній виставці в Брюсселі кінокритики з різних країн обрали дванадцять найкращих фільмів усіх часів. До списку потрапив німий фільм Олександра Довженка 1930 року. Як він називається?",
+   "new": "Як називається німий фільм Олександра Довженка 1930 року?"
+  },
+  {
+   "id": "ca5e46bf-8bec-4a66-81f4-d3d51d2ed5be",
+   "field": "explanation",
+   "old": "«Земля» опинилася в одному списку з фільмами Чапліна та Ейзенштейна. Найвідоміша її сцена — нічний танець героя путівцем серед села.",
+   "new": "1958 року на Всесвітній виставці в Брюсселі кінокритики включили «Землю» до дванадцяти найкращих фільмів усіх часів, поряд із фільмами Чапліна та Ейзенштейна."
+  },
+  {
+   "id": "1eb69655-0bce-4313-ad0b-e473c609cc17",
+   "field": "question",
+   "old": "In Olympic sprinting, a runner can be disqualified for a false start even after the gun has fired, if they react too quickly. How fast is too fast?",
+   "new": "In sprinting, what reaction time after the gun counts as a false start?"
+  },
+  {
+   "id": "1eb69655-0bce-4313-ad0b-e473c609cc17",
+   "field": "explanation",
+   "old": "Electronic timing flags any reaction quicker than 0.100 seconds as a false start. The limit rests on tests showing the brain cannot hear and process the start sound faster than that.",
+   "new": "Electronic timing flags any reaction quicker than 0.100 seconds as a false start."
+  },
+  {
+   "id": "5149b18c-8097-4e45-a4ae-b41b9689a18d",
+   "field": "question",
+   "old": "Arcimboldův portrét Rudolfa II. složený z ovoce a zeleniny dnes nevisí na Pražském hradě, ale na zámku v cizině. Do které země ho odvezli vojáci jako válečnou kořist?",
+   "new": "Která země získala jako válečnou kořist Arcimboldův portrét Rudolfa II. z ovoce a zeleniny?"
+  },
+  {
+   "id": "5149b18c-8097-4e45-a4ae-b41b9689a18d",
+   "field": "explanation",
+   "old": "Obraz po třicetileté válce zabrala švédská armáda. Dnes visí ve sbírkách zámku Skokloster ve Švédsku.",
+   "new": "Obraz zabrala švédská armáda. Dnes visí ve sbírkách zámku Skokloster ve Švédsku."
+  },
+  {
+   "id": "46a6f864-5310-4a57-9392-86839156f0a6",
+   "field": "question",
+   "old": "Bratislava bola od roku 1563 do roku 1830 korunovačným mestom uhorských kráľov. Prečo sa korunovácie presunuli práve do Bratislavy, keď sa dovtedy po stáročia konali inde v Uhorsku?",
+   "new": "Prečo sa korunovácie uhorských kráľov v rokoch 1563 až 1830 konali v Bratislave?"
+  },
+  {
+   "id": "46a6f864-5310-4a57-9392-86839156f0a6",
+   "field": "explanation",
+   "old": "Po bitke pri Moháči a páde Budína ovládli osmanskí Turci stred Uhorska aj s korunovačným Stoličným Belehradom, a tak sa hlavným mestom aj miestom korunovácií stala Bratislava, bezpečne ďaleko od tureckej hranice a blízko Viedne. V Dóme svätého Martina tu korunovali 11 kráľov a 8 kráľovských manželiek, vrátane Márie Terézie.",
+   "new": "Po bitke pri Moháči a páde Budína ovládli osmanskí Turci stred Uhorska aj s korunovačným Stoličným Belehradom, a tak sa hlavným mestom aj miestom korunovácií stala Bratislava, bezpečne ďaleko od tureckej hranice a blízko Viedne. V Dóme svätého Martina tu korunovali 11 kráľov, vrátane Márie Terézie."
+  },
+  {
+   "id": "cf934c73-b8e2-45e4-bb38-6f57b6063ab5",
+   "field": "question",
+   "old": "Jeff Mills patrí k najslávnejším detroitským techno DJ-om a kedysi hral vo svojich setoch na troch gramofónoch naraz. S kým však neskôr začal hrávať svoje skladby v koncertných sálach?",
+   "new": "S kým začal detroitský techno DJ Jeff Mills hrávať svoje skladby v koncertných sálach?"
+  },
+  {
+   "id": "cf934c73-b8e2-45e4-bb38-6f57b6063ab5",
+   "field": "explanation",
+   "old": "Mills vystupuje so symfonickými orchestrami, napríklad s filharmóniou v Montpellier, ktorá hrala jeho techno klasiku „The Bells“ na husliach a dychových nástrojoch.",
+   "new": "Mills kedysi hrával vo svojich setoch na troch gramofónoch naraz. Neskôr začal vystupovať so symfonickými orchestrami, napríklad s filharmóniou v Montpellier, ktorá hrala jeho techno klasiku „The Bells“ na dychových nástrojoch."
+  },
+  {
+   "id": "e7cc0cbd-5987-47a2-bfed-b19812b91dd2",
+   "field": "question",
+   "old": "Sleep scientists say the most powerful way to reset your body clock after a long flight is not a pill or coffee. It's free and comes from the sky. What is it?",
+   "new": "What free thing from the sky best resets your body clock after a long flight?"
+  },
+  {
+   "id": "4e7e1b18-581a-41ab-b6fa-4640582f2f88",
+   "field": "question",
+   "old": "Around 1906, one of the first electronic instruments weighed about 200 tonnes and filled a building in New York. Listeners didn't visit it; the music came to them. Through what?",
+   "new": "Through what did the Telharmonium, an early electronic instrument, send its music to listeners?"
+  },
+  {
+   "id": "4e7e1b18-581a-41ab-b6fa-4640582f2f88",
+   "field": "explanation",
+   "old": "The Telharmonium piped music into hotels, restaurants and homes over the phone network, a kind of streaming service a century early. It also made interference on other people's phone calls.",
+   "new": "Around 1906 the Telharmonium, which weighed about 200 tonnes, piped music into hotels, restaurants and homes over the phone network. It was a kind of streaming service a century early, and it also made interference on other people's phone calls."
+  },
+  {
+   "id": "40cf3fc8-601a-4fef-b4f1-77afbea98b70",
+   "field": "question",
+   "old": "Many window cleaners now skip soap entirely and just rinse the glass with ultra-purified water, then let it dry on its own. Why does it dry without leaving any spots?",
+   "new": "Why does ultra-purified water dry on glass without leaving spots?"
+  },
+  {
+   "id": "40cf3fc8-601a-4fef-b4f1-77afbea98b70",
+   "field": "explanation",
+   "old": "Water spots are dissolved minerals such as calcium left behind when tap water evaporates. Purified water carries none, so nothing stays on the glass, and it even pulls dirt into itself as it rinses.",
+   "new": "Water spots are dissolved minerals such as calcium left behind when tap water evaporates. Purified water carries none, so nothing stays on the glass."
+  },
+  {
+   "id": "7156041f-eadd-41a0-a0d9-ae0df240f2b9",
+   "field": "question",
+   "old": "1965 року житель села Межиріч на Черкащині наткнувся на щелепу мамонта. Так знайшли житла з кісток мамонтів віком близько 15 тисяч років. А що він тоді копав біля своєї хати?",
+   "new": "Що копав біля своєї хати житель села Межиріч, коли натрапив на щелепу мамонта?"
+  },
+  {
+   "id": "7156041f-eadd-41a0-a0d9-ae0df240f2b9",
+   "field": "explanation",
+   "old": "Чоловік розширював погріб, а під землею лежала одна з найдавніших «будівель» Європи: її стіни склали з сотень мамонтових щелеп, викладених ялинкою.",
+   "new": "Так 1965 року на Черкащині знайшли житла з кісток мамонтів віком близько 15 тисяч років. Чоловік розширював погріб, а під землею лежала одна з найдавніших «будівель» Європи."
+  },
+  {
+   "id": "342f82c8-1e01-4f3c-9417-1ed57c47bd14",
+   "field": "question",
+   "old": "A big hallway mirror can create a Wi-Fi dead zone behind it, even though plain glass lets the signal through. What is hiding in the mirror that blocks the Wi-Fi?",
+   "new": "What hidden layer inside a mirror blocks Wi-Fi signals?"
+  },
+  {
+   "id": "342f82c8-1e01-4f3c-9417-1ed57c47bd14",
+   "field": "explanation",
+   "old": "Every mirror has a very thin layer of metal behind the glass, usually silver or aluminium. The same layer that bounces light back to show your reflection also bounces the radio waves back toward the router.",
+   "new": "Plain glass lets Wi-Fi through, but the metal layer in a mirror that bounces light back to show your reflection also bounces the radio waves back toward the router. That means a big mirror can leave a dead zone behind it."
+  },
+  {
+   "id": "e2de48a3-af78-485b-bcca-c084a92803dd",
+   "field": "question",
+   "old": "Tomorrowland, one of the world's biggest electronic music festivals, takes place in a small Belgian town whose name is a word for a loud bang. What is the town called?",
+   "new": "Which Belgian town, whose name is a word for a loud bang, hosts Tomorrowland?"
+  },
+  {
+   "id": "e2de48a3-af78-485b-bcca-c084a92803dd",
+   "field": "explanation",
+   "old": "Tomorrowland really is held in Boom, near Antwerp, at a lakeside park called De Schorre. It's hard to imagine a better address for a festival built on bass.",
+   "new": "Tomorrowland, one of the world's biggest electronic music festivals, really is held in Boom, near Antwerp. It's hard to imagine a better address for a festival built on bass."
+  },
+  {
+   "id": "003f6f12-ae97-4835-91bf-0716577f90d9",
+   "field": "question",
+   "old": "Kto chcel v osemdesiatych rokoch u nás kúpiť počítač Atari či ZX Spectrum, v bežnom obchode ho väčšinou nenašiel. V ktorých predajniach ich predávali za špeciálne poukážky, takzvané bony?",
+   "new": "Ako sa volala sieť predajní, kde sa v osemdesiatych rokoch kupovali počítače Atari či ZX Spectrum za bony?"
+  },
+  {
+   "id": "003f6f12-ae97-4835-91bf-0716577f90d9",
+   "field": "explanation",
+   "old": "Západné počítače sa dali kúpiť najmä v Tuzexe a bony sa často zháňali načierno.",
+   "new": "V bežnom obchode sa západné počítače väčšinou nedali zohnať. Bony sa pritom často zháňali načierno."
+  },
+  {
+   "id": "c7f0f6a2-6d13-4718-8104-9a04a606d22b",
+   "field": "question",
+   "old": "Skladbu Born Slippy od Underworld proslavil film Trainspotting. Její podivný název si kapela ale nevymyslela, převzala ho od zvířete, na které si vsadila a vyhrála. Co to bylo za zvíře?",
+   "new": "Jaké zvíře dalo jméno skladbě Born Slippy od Underworld?"
+  },
+  {
+   "id": "c7f0f6a2-6d13-4718-8104-9a04a606d22b",
+   "field": "explanation",
+   "old": "Born Slippy se jmenoval závodní chrt, na kterého si Underworld vsadili na psích dostizích. Výhra jim udělala takovou radost, že po něm pojmenovali skladbu.",
+   "new": "Born Slippy se jmenoval závodní chrt, na kterého si Underworld vsadili na psích dostizích, a po něm pak pojmenovali skladbu."
+  },
+  {
+   "id": "93d9fd4f-3bec-4a98-84bc-8196c528d686",
+   "field": "question",
+   "old": "Jeden z nejstarších vánočních trhů v Německu, ten v Drážďanech, se jmenuje Striezelmarkt. Pojmenovali ho po pečivu, které se tam prodávalo a které dodnes kupujeme i u nás. Po jakém?",
+   "new": "Po jakém pečivu je pojmenován drážďanský vánoční trh Striezelmarkt?"
+  },
+  {
+   "id": "93d9fd4f-3bec-4a98-84bc-8196c528d686",
+   "field": "explanation",
+   "old": "Striezel je staré označení pro štolu. Vrcholem trhu je Drážďanská slavnost štoly v sobotu před druhou adventní nedělí, kdy se upeče obří štola a slavnostně se nakrojí.",
+   "new": "Drážďanský Striezelmarkt patří k nejstarším vánočním trhům v Německu a Striezel je staré označení pro štolu. Vrcholem trhu je Drážďanská slavnost štoly v sobotu před druhou adventní nedělí, kdy se slavnostně nakrojí obří štola."
+  },
+  {
+   "id": "6294c360-f40f-4185-a573-f0a7e7ed8813",
+   "field": "question",
+   "old": "První organizovaný hokejový zápas pod střechou se hrál v roce 1875 v Montrealu, v kryté hale plné diváků. Hráči tehdy místo míčku použili plochou dřevěnou placku, předchůdkyni puku. Proč?",
+   "new": "Proč se při prvním organizovaném hokejovém zápase v hale hrálo s plochou dřevěnou plackou místo míčku?"
+  },
+  {
+   "id": "6294c360-f40f-4185-a573-f0a7e7ed8813",
+   "field": "explanation",
+   "old": "Míček by létal do hlediště a rozbíjel okna. Plochá dřevěná placka měla po ledě klouzat a nezvedat se.",
+   "new": "Zápas se hrál v roce 1875 v Montrealu v hale a míček by létal do hlediště a rozbíjel okna. Plochá dřevěná placka měla po ledě klouzat a nezvedat se."
+  },
+  {
+   "id": "13447f39-e4b7-4026-adb3-15f88ad6c8c6",
+   "field": "question",
+   "old": "Dancers in Harlem's drag ballrooms competed by snapping into frozen poses copied from the models in one famous fashion magazine, and the dance took that magazine's name. Which magazine?",
+   "new": "Which fashion magazine gave its name to the ballroom dance of frozen model poses?"
+  },
+  {
+   "id": "13447f39-e4b7-4026-adb3-15f88ad6c8c6",
+   "field": "explanation",
+   "old": "Voguing was mimicking Vogue's cover poses long before Madonna's 1990 song made it a worldwide craze, and she borrowed it from the ballroom scene.",
+   "new": "Voguing was born in Harlem's drag ballrooms long before Madonna's 1990 song made it a worldwide craze. She borrowed it from the ballroom scene."
+  },
+  {
+   "id": "96825be2-42a3-4a65-91e3-96a3ee9a4109",
+   "field": "question",
+   "old": "Nápad na chlapca, ktorý nevie, že je čarodejník, prišiel Rowlingovej počas štvorhodinového meškania. Nemala pri sebe ani funkčné pero, tak si všetko vymýšľala len v hlave. Kde vtedy sedela?",
+   "new": "Kde sedela Rowlingová, keď jej prišiel nápad na chlapca, ktorý nevie, že je čarodejník?"
+  },
+  {
+   "id": "96825be2-42a3-4a65-91e3-96a3ee9a4109",
+   "field": "explanation",
+   "old": "Sedela vo vlaku z Manchestru do Londýna, ktorý mal meškanie. Možno aj preto Harry odchádza do Rokfortu vlakom z londýnskej stanice King's Cross.",
+   "new": "Sedela vo vlaku z Manchestru do Londýna, ktorý meškal štyri hodiny, a nemala pri sebe ani funkčné pero."
+  },
+  {
+   "id": "b1ad2318-3cf6-4ad4-ac71-42983e327b22",
+   "field": "question",
+   "old": "Kameraman Greig Fraser natočil první Dunu Denise Villeneuva digitální kamerou. Hotový obraz ale nechal vytisknout na klasický filmový pás a pak ho znovu naskenoval do počítače. Proč takovou oklikou?",
+   "new": "Kameraman natočil první Dunu Denise Villeneuva digitálně, obraz ale nechal vytisknout na filmový pás a znovu naskenovat. Proč to udělal?"
+  },
+  {
+   "id": "b1ad2318-3cf6-4ad4-ac71-42983e327b22",
+   "field": "explanation",
+   "old": "Digitální obraz byl na Fraserův vkus příliš ostrý a čistý. Průchod přes filmový pás mu dodal jemné zrno a měkčí barvy, takže poušť Arrakis působí víc jako starý velkofilm než jako počítačová hra.",
+   "new": "Digitální obraz byl na vkus kameramana Greiga Frasera příliš ostrý a čistý, a tak mu průchod přes filmový pás dodal jemné zrno."
+  },
+  {
+   "id": "348cfdb4-3ecd-4263-a715-a5566955c1f1",
+   "field": "question",
+   "old": "Britský DJ, kterého znáte z hitů Praise You a Right Here, Right Now, natočil skladbu s názvem Everybody Needs a 303, tedy Každý potřebuje 303. Kdo to je?",
+   "new": "Který britský DJ natočil skladbu Everybody Needs a 303?"
+  },
+  {
+   "id": "348cfdb4-3ecd-4263-a715-a5566955c1f1",
+   "field": "explanation",
+   "old": "Fatboy Slim tím vzdal hold Rolandu TB-303, jehož kvákavý a pištivý zvuk mu otevřel cestu k tanečním hitům. Vlastním jménem se jmenuje Norman Cook.",
+   "new": "Fatboy Slim, známý z hitů Praise You a Right Here, Right Now, tím vzdal hold Rolandu TB-303 s jeho kvákavým a pištivým zvukem. Jeho občanské jméno je Norman Cook."
+  },
+  {
+   "id": "450e01e6-7cee-4685-bd0e-4c3ff504b511",
+   "field": "question",
+   "old": "1356 року король Казимир III дав Львову право на самоврядування: місто саме обирало раду й судило своїх міщан. Це право назвали на честь німецького міста на Ельбі. Якого?",
+   "new": "Яке німецьке місто дало назву праву на самоврядування, що його Львову 1356 року надав Казимир III?"
+  },
+  {
+   "id": "450e01e6-7cee-4685-bd0e-4c3ff504b511",
+   "field": "explanation",
+   "old": "Магдебург першим записав такі міські порядки, і за його зразком жили сотні міст Центральної та Східної Європи. Львівська міська рада засідала в ратуші на площі Ринок, і ратуша стоїть там і сьогодні.",
+   "new": "Завдяки цьому праву місто саме обирало раду й судило своїх міщан, а за зразком Магдебурга жили сотні міст Центральної та Східної Європи. Львівська міська рада засідала в ратуші на площі Ринок, і ратуша стоїть там і сьогодні."
+  },
+  {
+   "id": "5c1f3dcc-b0bf-4fc7-b555-fdfbddd0cc24",
+   "field": "question",
+   "old": "V knihách má Harry zelené oči po mámě, ve filmech je má ale Daniel Radcliffe modré. Tvůrci mu zelené kontaktní čočky původně opravdu nasadili. Proč to nakonec vzdali?",
+   "new": "Tvůrci původně nasadili Danielu Radcliffovi pro roli Harryho zelené kontaktní čočky. Co je přimělo to vzdát?"
+  },
+  {
+   "id": "5c1f3dcc-b0bf-4fc7-b555-fdfbddd0cc24",
+   "field": "explanation",
+   "old": "Radcliffe měl na čočky alergickou reakci a oči mu silně slzely a zčervenaly. Harry si tak ve filmech nechal hercovy vlastní modré oči a oči jeho maminky Lily musela hrát mladá herečka, která je má taky modré.",
+   "new": "Radcliffe měl na čočky alergickou reakci, oči mu silně slzely a zčervenaly. Harry, který má v knihách zelené oči po mámě, si tak ve filmech nechal hercovy vlastní modré oči."
+  },
+  {
+   "id": "39e5a425-a2d3-44b3-8b76-707b665aaf42",
+   "field": "question",
+   "old": "Holešovický Cross Club vypadá zvenku i uvnitř jako obří stroj z nějakého sci-fi filmu, plný ozubených kol, trubek a blikajících soch. Z čeho je ta výzdoba hlavně postavená?",
+   "new": "Z čeho je hlavně postavená výzdoba holešovického Cross Clubu?"
+  },
+  {
+   "id": "39e5a425-a2d3-44b3-8b76-707b665aaf42",
+   "field": "explanation",
+   "old": "Výzdobu klubu tvoří vyřazené strojní součástky a kovový odpad, svařené do soch, které se často i hýbou. Z hromady šrotu se tak stala jedna z nejfotografovanějších staveb v Holešovicích.",
+   "new": "Klub připomíná obří stroj ze sci-fi filmu a jeho výzdobu tvoří vyřazené strojní součástky a kovový odpad, které se často i hýbou."
+  },
+  {
+   "id": "6a281445-e3f1-4f11-a3e2-172333cbc213",
+   "field": "question",
+   "old": "Dota 2 je hra od Valve, no jej predchodca vôbec nebol samostatná hra. Bola to mapa, ktorú si fanúšikovia postavili v editore strategickej hry od konkurenčného Blizzardu. V ktorej hre?",
+   "new": "Ktorá strategická hra od Blizzardu mala editor, v ktorom fanúšikovia postavili predchodcu Doty 2?"
+  },
+  {
+   "id": "6a281445-e3f1-4f11-a3e2-172333cbc213",
+   "field": "explanation",
+   "old": "Pôvodná DotA bola mapa do Warcraftu III, ktorú si hráči posielali ako súbor. Z tejto mapy neskôr vyrástol celý žáner, do ktorého patrí aj League of Legends.",
+   "new": "Pôvodná DotA bola mapa do Warcraftu III, ktorú si hráči posielali ako súbor, a jej pokračovaním je Dota 2 od Valve."
+  },
+  {
+   "id": "0730a1c5-daa7-497e-adac-5edf637bf3da",
+   "field": "question",
+   "old": "Viola Davisová, ktorá v Balade hrá šialenú vedkyňu doktorku Gaulovú, má Oscara, Emmy aj divadelnú cenu Tony. Hudobnú cenu Grammy, ktorá jej zbierku doplnila, však nedostala za spev. Za čo?",
+   "new": "Za čo dostala herečka Viola Davisová hudobnú cenu Grammy?"
+  },
+  {
+   "id": "0730a1c5-daa7-497e-adac-5edf637bf3da",
+   "field": "explanation",
+   "old": "Davisová sama načítala audioknihu svojich memoárov Finding Me a v roku 2023 za ňu dostala Grammy. Stala sa tak jednou z mála ľudí, ktorí majú všetky štyri veľké ceny.",
+   "new": "Davisová sama načítala audioknihu svojich memoárov Finding Me a v roku 2023 za ňu dostala Grammy. Popri Oscarovi, Emmy a cene Tony sa tak stala jednou z mála ľudí, ktorí majú všetky štyri veľké ceny."
+  },
+  {
+   "id": "8319a429-f5ed-46fb-a442-bc462101c666",
+   "field": "question",
+   "old": "У кожному оці є місце, де взагалі немає світлочутливих клітин, бо саме звідти виходить зоровий нерв. Ми цієї дірки ніколи не помічаємо, бо мозок домальовує картинку. Як називають це місце?",
+   "new": "Як називають місце в оці, де немає світлочутливих клітин?"
+  },
+  {
+   "id": "8319a429-f5ed-46fb-a442-bc462101c666",
+   "field": "explanation",
+   "old": "Сліпа пляма є в кожного, і її легко знайти: заплющ одне око й повільно наближай до себе намальовану крапку, і в якийсь момент вона просто зникне. Ми не бачимо дірки, бо мозок заповнює її тим, що бачить навколо, і тим, що бачить друге око.",
+   "new": "Сліпа пляма є в кожному оці, бо саме звідти виходить зоровий нерв, а дірки ми не помічаємо, бо мозок заповнює її тим, що бачить навколо, і тим, що бачить друге око."
+  },
+  {
+   "id": "01becc35-8012-4949-8e9c-7a1121ef7a8a",
+   "field": "question",
+   "old": "A huge golden shrine said to hold the bones of the Three Kings is the reason one city has three crowns on its coat of arms. Which city is it?",
+   "new": "Which city's coat of arms has three crowns for the Three Kings?"
+  },
+  {
+   "id": "01becc35-8012-4949-8e9c-7a1121ef7a8a",
+   "field": "explanation",
+   "old": "Archbishop Rainald of Dassel brought the relics to Cologne in 1164 and made it a major pilgrimage destination. The old church was too small for all the pilgrims, so the city designed the enormous cathedral it has today.",
+   "new": "A huge golden shrine is said to hold the bones of the Three Kings, which Archbishop Rainald of Dassel brought to Cologne in 1164, making it a major pilgrimage destination. The old church was too small for all the pilgrims."
+  },
+  {
+   "id": "847cedf5-7e39-4317-912c-b0c3a1ac9f90",
+   "field": "question",
+   "old": "In Mario Kart, when you drive off the edge of the track, a little turtle floating on a cloud fishes you back up with a fishing rod. What's his name?",
+   "new": "What's the name of the cloud-riding turtle that fishes you back onto the track in Mario Kart?"
+  },
+  {
+   "id": "847cedf5-7e39-4317-912c-b0c3a1ac9f90",
+   "field": "explanation",
+   "old": "Lakitu is the series' unofficial race marshal. He also holds up the starting lights and waves the lap and finish flags.",
+   "new": "Lakitu is the series' unofficial race marshal. He also holds up the starting lights and waves the finish flag."
+  },
+  {
+   "id": "c3de804e-f0a8-4a73-b3d1-0befe1d6f023",
+   "field": "question",
+   "old": "Podle staré lidové víry škodily čarodějnice o téhle noci hlavně jednomu druhu domácích zvířat. Hospodáři se báli, že jim čarodějnice vezmou mléko, a proto chránili chlévy. O která zvířata šlo?",
+   "new": "Která zvířata podle staré lidové víry čarodějnice o téhle noci připravovaly o mléko?"
+  },
+  {
+   "id": "c3de804e-f0a8-4a73-b3d1-0befe1d6f023",
+   "field": "explanation",
+   "old": "Na dveře chléva se proto dávaly drny trávy, větvičky nebo křížky. Ohně na kopcích měly čarodějnice odehnat dřív, než se dobytek na jaře poprvé vyžene na pastvu.",
+   "new": "Hospodáři proto chránili chlévy a na jejich dveře dávali větvičky nebo křížky. Ohně na kopcích měly čarodějnice odehnat dřív, než se dobytek na jaře poprvé vyžene na pastvu."
+  },
+  {
+   "id": "0a4aa66c-923b-4eff-ac68-5c11700df0de",
+   "field": "question",
+   "old": "Kreslený Batman z devadesátých let působí temněji než jiné animáky, Gotham v něm vypadá jako věčná noc. Výtvarníci na to šli přesně opačně než ostatní studia. Jak to udělali?",
+   "new": "Gotham v kresleném Batmanovi z devadesátých let působí jako věčná noc. Co dělali výtvarníci opačně než ostatní studia?"
+  },
+  {
+   "id": "0a4aa66c-923b-4eff-ac68-5c11700df0de",
+   "field": "explanation",
+   "old": "Pozadí kreslených seriálů se běžně malovalo na bílý papír, tvůrci Batmana ho ale malovali na černý a světlými barvami do něj přidávali jen okna, lampy a světlo reflektorů. Tak vznikl styl „dark deco“ a Gotham, kde snad nikdy nesvítá.",
+   "new": "Pozadí kreslených seriálů se běžně malovalo na bílý papír, tvůrci Batmana ho ale malovali na černý. Tak vznikl styl „dark deco“ a Gotham, kde snad nikdy nesvítá."
+  },
+  {
+   "id": "3241c654-5204-4ecf-9de8-e4647877a851",
+   "field": "question",
+   "old": "The doner kebab in bread, with salad and sauce, is usually said to have been invented not in Turkey but by Turkish immigrants in a European capital. Which city?",
+   "new": "Turkish immigrants are usually said to have invented the doner kebab in bread. In which European capital?"
+  },
+  {
+   "id": "3241c654-5204-4ecf-9de8-e4647877a851",
+   "field": "explanation",
+   "old": "Turkish immigrants in Berlin put the spit-roasted meat into bread with salad and sauce as a quick lunch for busy workers. That sandwich became one of Germany's most popular fast foods.",
+   "new": "Turkish immigrants in Berlin put the spit-roasted meat into bread as a quick lunch for busy workers. That sandwich became one of Germany's most popular fast foods."
+  },
+  {
+   "id": "37276a59-7f5f-4818-bf9d-c572e2f024ca",
+   "field": "question",
+   "old": "In 2024 Germany gave Berlin techno an official honour, putting it on the same national list as traditional crafts, folk dances and centuries-old festivals. What is that list called?",
+   "new": "In 2024, Berlin techno was added to Germany's national list of what?"
+  },
+  {
+   "id": "37276a59-7f5f-4818-bf9d-c572e2f024ca",
+   "field": "explanation",
+   "old": "Berlin techno culture joined Germany's national inventory of intangible cultural heritage. A scene born in abandoned buildings is now officially protected tradition.",
+   "new": "Berlin techno culture, a scene born in abandoned buildings, joined Germany's national inventory of intangible cultural heritage, alongside traditional crafts, folk dances and centuries-old festivals."
+  },
+  {
+   "id": "47536151-5a20-4e27-9342-8ec2ef883fdb",
+   "field": "question",
+   "old": "Keď v roku 1965 do komiksových Avengers prišli súrodenci Quicksilver a Scarlet Witch, nemali čistý štít. Predtým patrili do partie zlých mutantov. Ktorý známy zloduch z X-Men ju viedol?",
+   "new": "Ktorý zloduch z X-Men viedol skupinu, do ktorej patrili Quicksilver a Scarlet Witch?"
+  },
+  {
+   "id": "47536151-5a20-4e27-9342-8ec2ef883fdb",
+   "field": "explanation",
+   "old": "Obaja začínali v Magnetovom Bratstve zlých mutantov a bojovali proti X-Men. Kapitán Amerika im napriek tomu dal šancu a v Avengers sa z nich stali hrdinovia.",
+   "new": "Obaja začínali v Magnetovom Bratstve zlých mutantov a bojovali proti X-Men. Napriek tomu v roku 1965 prišli do komiksových Avengers, kde sa z nich stali hrdinovia."
+  },
+  {
+   "id": "40dc71c1-3883-457a-8c40-37267a27a7fb",
+   "field": "question",
+   "old": "Will Wright dostal nápad na The Sims ve chvíli, kdy musel znovu shánět úplně všechno do domácnosti, od nábytku po kartáček na zuby. Co ho o celý dům připravilo?",
+   "new": "Co připravilo Willa Wrighta o dům a přivedlo ho k nápadu na The Sims?"
+  },
+  {
+   "id": "40dc71c1-3883-457a-8c40-37267a27a7fb",
+   "field": "explanation",
+   "old": "Velký požár v Oaklandu v roce 1991 mu spálil dům. Když pak znovu zařizoval domácnost, uvědomil si, kolik věcí člověk k životu potřebuje, a tak vznikla hra o běžném životě.",
+   "new": "Velký požár v Oaklandu v roce 1991 mu spálil dům. Pak znovu sháněl do domácnosti úplně všechno, od nábytku po kartáček na zuby, a tak vznikla hra o běžném životě."
+  },
+  {
+   "id": "bb15be8e-2f93-4b6d-9602-b56761d7118f",
+   "field": "question",
+   "old": "Punč si Britové přivezli z Indie a jeho jméno podle tradičního výkladu pochází z hindského slova pro číslo. Udává, z kolika surovin se nápoj míchal. O jaké číslo jde?",
+   "new": "Které číslo se podle tradičního výkladu skrývá v názvu punče?"
+  },
+  {
+   "id": "bb15be8e-2f93-4b6d-9602-b56761d7118f",
+   "field": "explanation",
+   "old": "Pět surovin: alkohol, cukr, šťáva z citronu nebo limetky, voda a koření. Do Anglie ho koncem 17. století přivezli zaměstnanci Východoindické společnosti.",
+   "new": "Punč se skládá z pěti surovin: alkoholu, cukru, šťávy z citronu nebo limetky, vody a koření. Do Anglie ho z Indie koncem 17. století přivezli zaměstnanci Východoindické společnosti."
+  },
+  {
+   "id": "c46f22f9-3f9f-43ac-a1e7-13f318f344a7",
+   "field": "question",
+   "old": "Když Česko vstoupilo do Evropské unie, musel se tuzemský rum přejmenovat na Tuzemák. Z jaké rostliny, kterou ten český vůbec neobsahuje, se podle unijních pravidel musí vyrábět pravý rum?",
+   "new": "Z jaké rostliny se podle pravidel Evropské unie musí vyrábět pravý rum?"
+  },
+  {
+   "id": "c46f22f9-3f9f-43ac-a1e7-13f318f344a7",
+   "field": "explanation",
+   "old": "Rum smí být jen destilát z cukrové třtiny, zatímco Tuzemák je ochucený líh, tradičně vyráběný z cukrové řepy nebo brambor. Chuť zůstala stejná, změnila se jen etiketa.",
+   "new": "Tuzemák je ochucený líh, tradičně vyráběný z cukrové řepy nebo brambor."
+  },
+  {
+   "id": "dd4c0d2d-8dde-4a95-bcc6-acf7b40e1ae8",
+   "field": "question",
+   "old": "Velká bitva o New York v prvních Avengers se z velké části netočila na Manhattanu. Za New York se tehdy přestrojily ulice jiného amerického města ve státě Ohio. Kterého?",
+   "new": "Které americké město ve státě Ohio se v prvních Avengers proměnilo v New York?"
+  },
+  {
+   "id": "dd4c0d2d-8dde-4a95-bcc6-acf7b40e1ae8",
+   "field": "explanation",
+   "old": "Filmaři v roce 2011 na několik týdnů zavřeli centrum Clevelandu, rozházeli po něm trosky a vraky aut a postavili kulisy newyorských obchodů. Místní tak měli Manhattan přímo před domem.",
+   "new": "Filmaři rozházeli po centru Clevelandu trosky a vraky aut a postavili kulisy newyorských obchodů. Místní tak měli Manhattan přímo před domem."
+  },
+  {
+   "id": "488abe78-215e-47a9-ba71-19a9e3c72f96",
+   "field": "question",
+   "old": "Katniss si v Kapitolu hned všimne, jak divně tam lidé mluví. Pravda, nebo nepravda: Podle ní Kapitolané končí skoro každou větu stoupavě, jako by se na něco ptali.",
+   "new": "Pravda, nebo nepravda: Podle Katniss končí Kapitolané skoro každou větu stoupavě, jako by se na něco ptali."
+  },
+  {
+   "id": "488abe78-215e-47a9-ba71-19a9e3c72f96",
+   "field": "explanation",
+   "old": "Katniss to v knize u kapitolských lidí v Přípravném centru opravdu zaznamenává: věty jim stoupají, jako by se na něco ptali. Přízvuk je součástí jejich zvláštní kapitolské módy.",
+   "new": "Katniss to v knize u kapitolských lidí v Přípravném centru opravdu zaznamenává: věty jim stoupají, jako by se na něco ptali."
+  },
+  {
+   "id": "6763d96d-fc57-4cfc-a43c-fcc36cff0636",
+   "field": "question",
+   "old": "The US standards agency NIST, whose password advice is copied by companies worldwide, now tells employers to stop forcing staff to do what every 90 days or so?",
+   "new": "US standards agency NIST now tells employers to stop making staff do what every 90 days or so?"
+  },
+  {
+   "id": "13d5be60-a02a-4aca-a3ac-364c1ba8c3dd",
+   "field": "question",
+   "old": "Pohádku Hrátky s čertem z roku 1956 natočil režisér Josef… Jeho příjmení slyšíte i ve zprávách o nadzvukových letadlech, když se mluví o jejich rychlosti. Jak se jmenoval?",
+   "new": "Jaké příjmení měl režisér Josef, který natočil pohádku Hrátky s čertem z roku 1956?"
+  },
+  {
+   "id": "13d5be60-a02a-4aca-a3ac-364c1ba8c3dd",
+   "field": "explanation",
+   "old": "Režisér Josef Mach a rakouský fyzik Ernst Mach, podle kterého se jmenuje Machovo číslo, jsou jen jmenovci. Čerti v Hrátkách se ale točili docela svižně.",
+   "new": "Stejné příjmení nesl rakouský fyzik Ernst Mach, podle kterého se jmenuje Machovo číslo. Čerti v Hrátkách se točili docela svižně."
+  },
+  {
+   "id": "566e9e41-7eee-459f-b0eb-91de025d7448",
+   "field": "question",
+   "old": "Na otvorení olympijských hier v Aténach v roku 2004 nehral pri nástupe športovcov orchester, ale holandský trance DJ, ktorý tam miešal naživo pre celý svet. Kto to bol?",
+   "new": "Ktorý holandský DJ hral naživo pri nástupe športovcov na otvorení olympiády v Aténach v roku 2004?"
+  },
+  {
+   "id": "566e9e41-7eee-459f-b0eb-91de025d7448",
+   "field": "explanation",
+   "old": "Tiësto hral počas nástupu viac ako desaťtisíc športovcov. Bolo to prvýkrát, čo dostal tento priestor na olympiáde DJ.",
+   "new": "Trance DJ Tiësto hral počas nástupu viac ako desaťtisíc športovcov. Bolo to prvýkrát, čo na olympijskom ceremoniáli vystúpil DJ."
+  },
+  {
+   "id": "5c3a4eb0-d947-4c91-ab63-0a7039fa3d57",
+   "field": "question",
+   "old": "Captain America wasn't actually a founding Avenger. He joined in the fourth comic, after the team found him in a rather chilly state. What was he trapped in?",
+   "new": "What was Captain America trapped in when the Avengers found him?"
+  },
+  {
+   "id": "5c3a4eb0-d947-4c91-ab63-0a7039fa3d57",
+   "field": "explanation",
+   "old": "The Avengers found Cap frozen in ice in the North Atlantic and thawed him out. He was a man from the Second World War waking up in the 1960s.",
+   "new": "Cap wasn't a founding Avenger. He was a man from the Second World War waking up in the 1960s."
+  },
+  {
+   "id": "382d42f0-d501-4a46-a7d5-177bd177be7b",
+   "field": "question",
+   "old": "In The Ballad of Songbirds and Snakes, Rachel Zegler's songs as Lucy Gray sound rawer and less polished than in most movie musicals. That's because the director skipped a usual filmmaking trick. What did she do instead?",
+   "new": "How did Rachel Zegler perform her songs while filming The Ballad of Songbirds and Snakes?"
+  },
+  {
+   "id": "382d42f0-d501-4a46-a7d5-177bd177be7b",
+   "field": "explanation",
+   "old": "Most films have actors mime to a song recorded earlier in a studio, but director Francis Lawrence had Rachel Zegler sing Lucy Gray's songs live in front of the camera.",
+   "new": "Most films have actors mime to a song recorded earlier in a studio, but Rachel Zegler sang Lucy Gray's songs live in front of the camera. That's why they sound rawer and less polished than in most movie musicals."
+  },
+  {
+   "id": "589cd671-199a-42e1-b23c-93c8d44c7a0d",
+   "field": "question",
+   "old": "In Catching Fire, Effie shows up in a dress covered in butterflies. It was real high fashion from a British fashion house named after its late founder, Lee. Which house?",
+   "new": "Which fashion house made Effie's butterfly dress in Catching Fire?"
+  },
+  {
+   "id": "589cd671-199a-42e1-b23c-93c8d44c7a0d",
+   "field": "explanation",
+   "old": "Effie's butterfly dress came from Alexander McQueen's runway. For once the Capitol's wildest look came straight from real-world fashion.",
+   "new": "The dress came from the runway of Alexander McQueen, the British house named after its late founder, Lee Alexander McQueen."
+  },
+  {
+   "id": "13aed4df-e669-434a-a15d-a9d8b97bb273",
+   "field": "question",
+   "old": "Judianna Makovsky designed the costumes for the first Hunger Games film. Ten years before that, she got an Oscar nomination for dressing a group of young wizards at a school in a castle. Which film?",
+   "new": "Which wizard film earned costume designer Judianna Makovsky an Oscar nomination?"
+  },
+  {
+   "id": "13aed4df-e669-434a-a15d-a9d8b97bb273",
+   "field": "explanation",
+   "old": "Makovsky designed the first Hogwarts robes and uniforms before she dressed the reaping crowds of District 12.",
+   "new": "Makovsky designed the first Hogwarts robes and uniforms. She also dressed the reaping crowds of District 12 in the first Hunger Games film."
+  },
+  {
+   "id": "d6d32059-0626-4de1-a87c-158449079651",
+   "field": "question",
+   "old": "Ancient Sumerian beer was unfiltered and full of solid bits left over from brewing. So people drank it from the pot using what simple tool that we still use today?",
+   "new": "What did ancient Sumerians use to drink their unfiltered beer from the pot?"
+  },
+  {
+   "id": "d6d32059-0626-4de1-a87c-158449079651",
+   "field": "explanation",
+   "old": "The Sumerians made the first known straws and used them for drinking beer, with strainer tips to keep out the solid bits. One found in a Sumerian tomb is a gold tube inlaid with blue lapis lazuli.",
+   "new": "The Sumerians used straws for drinking beer, with strainer tips to keep out the solid bits. One found in a Sumerian tomb is a gold tube inlaid with blue lapis lazuli."
+  },
+  {
+   "id": "c1aaf2b0-9e71-4306-92bb-694a8ce26ebb",
+   "field": "question",
+   "old": "Dresden's Striezelmarkt is one of the world's oldest Christmas markets. Its name comes from the old local word for a famous Christmas bake that is still sold there. Which bake?",
+   "new": "Which Christmas bake gave Dresden's Striezelmarkt its name?"
+  },
+  {
+   "id": "c1aaf2b0-9e71-4306-92bb-694a8ce26ebb",
+   "field": "explanation",
+   "old": "'Strüzel' or 'Stroczel' was the name of the cake sold at the market, known today as Stollen or Christstollen. Dresden even holds its own Stollen Festival on Advent weekends.",
+   "new": "'Strüzel' or 'Stroczel' was the name of the cake sold at this market, one of the world's oldest, known today as Stollen or Christstollen. Dresden even holds its own Stollen Festival."
+  },
+  {
+   "id": "b1503eb1-9439-4890-92ad-fcc48fbf9169",
+   "field": "question",
+   "old": "V druhom Kingdom Come sa Henry dostane do bohatého stredovekého mesta Kuttenberg. Ťažilo sa tam striebro a razili sa tam groše pre celé kráľovstvo. Ako sa toto mesto volá dnes?",
+   "new": "Ako sa dnes volá mesto Kuttenberg, kam sa Henry dostane v druhom Kingdom Come?"
+  },
+  {
+   "id": "b1503eb1-9439-4890-92ad-fcc48fbf9169",
+   "field": "explanation",
+   "old": "Kuttenberg je starý nemecký názov Kutnej Hory, ktorá vďaka striebru patrila k najbohatším mestám Európy. Dnes je mesto aj s Chrámom svätej Barbory a Kostnicou v Sedlci zapísané v zozname UNESCO.",
+   "new": "Kuttenberg je starý nemecký názov Kutnej Hory, kde sa ťažilo striebro a razili groše pre celé kráľovstvo. Dnes je mesto aj s Chrámom svätej Barbory a Kostnicou v Sedlci zapísané v zozname UNESCO."
+  },
+  {
+   "id": "f426729d-5541-40b9-b4f4-6bc72c3b3bf7",
+   "field": "question",
+   "old": "Lidé zvenku jim říkají sprejeři, ale sami autoři graffiti si tak skoro nikdy neříkají. Jaké anglické slovo pro sebe používají, i když se víc hodí ke spisovateli než k malíři?",
+   "new": "Anglické slovo, kterým si říkají autoři graffiti, se hodí spíš ke spisovateli než k malíři. Jaké je to slovo?"
+  },
+  {
+   "id": "f426729d-5541-40b9-b4f4-6bc72c3b3bf7",
+   "field": "explanation",
+   "old": "Graffiti začalo tím, že lidé psali po zdech svá jména, takže se jejich autorům dodnes říká writeři. Celá subkultura se tomu říká writing.",
+   "new": "Lidé zvenku jim říkají sprejeři, ale sami autoři si říkají writeři. Celé subkultuře se říká writing."
+  },
+  {
+   "id": "053d821c-c66a-4fed-a739-29cfa91d6daa",
+   "field": "question",
+   "old": "Do 18. série reality šou Farma na Markíze v roku 2026 sa jeden zo súťažiacich dostal spôsobom, aký v histórii Farmy dovtedy nebol. Kto a ako o ňom rozhodol?",
+   "new": "Jeden súťažiaci sa do 18. série Farmy na Markíze dostal spôsobom, aký tu ešte nebol. Kto a ako o ňom rozhodol?"
+  },
+  {
+   "id": "053d821c-c66a-4fed-a739-29cfa91d6daa",
+   "field": "explanation",
+   "old": "Markíza v lete 2026 po prvý raz v histórii Farmy nechala divákov rozhodnúť, kto bude jedným z farmárov, a ľudia hlasovali na webe relácie. Doteraz o všetkých účastníkoch rozhodovala výlučne produkcia pri kastingu.",
+   "new": "Markíza v lete 2026 po prvý raz v histórii Farmy nechala divákov rozhodnúť, kto bude jedným z farmárov, a ľudia hlasovali na webe relácie."
+  },
+  {
+   "id": "20e29ee9-ed89-47dc-b852-eaa68c212ac5",
+   "field": "question",
+   "old": "Vo filme Berlin Calling hrá techno DJ-a, ktorý po drogách skončí na psychiatrii, skutočný berlínsky DJ. Zložil aj hudbu k filmu vrátane hitu Sky and Sand. Ako sa volá?",
+   "new": "Ktorý skutočný berlínsky DJ hrá vo filme Berlin Calling techno DJ-a?"
+  },
+  {
+   "id": "20e29ee9-ed89-47dc-b852-eaa68c212ac5",
+   "field": "explanation",
+   "old": "Paul Kalkbrenner si zahral v podstate trochu temnejšiu verziu seba. Vďaka filmu sa z neho stala hviezda veľkých festivalov.",
+   "new": "Paul Kalkbrenner si zahral DJ-a, ktorý po drogách skončí na psychiatrii, a zložil aj hudbu k filmu vrátane hitu Sky and Sand. Vďaka filmu sa z neho stala hviezda veľkých festivalov."
+  },
+  {
+   "id": "381056a6-aab4-4f0d-a0e2-846208e0c405",
+   "field": "question",
+   "old": "Troškova rozprávka O princezně Jasněnce a létajícím ševci vznikla podľa knižnej predlohy. Napísal ju ten istý spisovateľ, podľa ktorého hry vznikla čiernobiela klasika Hrátky s čertem. Kto to bol?",
+   "new": "Kto napísal knižnú predlohu Troškovej rozprávky O princezně Jasněnce a létajícím ševci?"
+  },
+  {
+   "id": "381056a6-aab4-4f0d-a0e2-846208e0c405",
+   "field": "explanation",
+   "old": "Jan Drda vydal knihu České pohádky a z nej pochádza aj príbeh o odvážnom ševcovi a princeznej Jasněnke.",
+   "new": "Jan Drda vydal knihu České pohádky a z nej pochádza aj príbeh o odvážnom obuvníkovi a princeznej Jasněnke. Podľa jeho hry vznikla aj klasika Hrátky s čertem."
+  },
+  {
+   "id": "3e7688a5-6169-4dc3-9d62-4a2e1895cc5b",
+   "field": "question",
+   "old": "Slobodné dievča si na Štedrý večer sadne chrbtom k dverám a hodí papuču cez plece. Ktorá časť papuče musí mieriť k dverám, aby sa podľa tradície do roka vydalo?",
+   "new": "Na Štedrý večer hádže slobodné dievča papuču cez plece. Ktorá časť papuče musí mieriť k dverám, aby sa do roka vydalo?"
+  },
+  {
+   "id": "42428c0a-afa3-4910-9774-62b4cf86ca92",
+   "field": "question",
+   "old": "Manchesterský klub Haçienda byl na konci osmdesátých let každou noc narvaný k prasknutí, a přesto skoro nevydělával. Bar totiž téměř nic neutržil. Co lidé na parketu pili místo piva?",
+   "new": "Co pili koncem osmdesátých let lidé v manchesterském klubu Haçienda místo piva?"
+  },
+  {
+   "id": "42428c0a-afa3-4910-9774-62b4cf86ca92",
+   "field": "explanation",
+   "old": "Na vlně extáze lidé tančili do rána, ale alkohol je nezajímal a kupovali jen vodu. Klub, který vlastnila i kapela New Order, tak léta prodělával.",
+   "new": "Alkohol lidi nezajímal a kupovali jen vodu. Klub, který vlastnila i kapela New Order, byl každou noc plný, a přesto léta prodělával."
+  },
+  {
+   "id": "7e877896-04b2-43a5-ada2-f414b6e53438",
+   "field": "question",
+   "old": "Vladimír Dlouhý hraje v S čerty nejsou žerty Petra Máchala. O pár let dřív hrál jiného Petra, mladíka, do kterého se zamiluje princezna z Říše pohádek. Ve kterém seriálu?",
+   "new": "Jak se jmenuje seriál, kde Vladimír Dlouhý hrál Petra, do kterého se zamiluje pohádková princezna?"
+  },
+  {
+   "id": "7e877896-04b2-43a5-ada2-f414b6e53438",
+   "field": "explanation",
+   "old": "V Arabele hrál Petra Majera, syna pohádkáře, a Arabela kvůli němu utíká z Říše pohádek do obyčejného světa. Dlouhý tak v obou rolích dostal stejné křestní jméno.",
+   "new": "V Arabele hrál Petra Majera, syna pohádkáře. Stejné křestní jméno dostal i jako Petr Máchal v pohádce S čerty nejsou žerty."
+  },
+  {
+   "id": "5838edc4-f7db-450a-94c8-110082fb0ce2",
+   "field": "question",
+   "old": "England and Australia fight over the Ashes in cricket, but the original little urn almost never leaves its museum, no matter who wins. In which city is it kept?",
+   "new": "In which city is the original Ashes urn kept?"
+  },
+  {
+   "id": "5838edc4-f7db-450a-94c8-110082fb0ce2",
+   "field": "explanation",
+   "old": "It sits in the MCC Museum at Lord's Cricket Ground in London. Since the late 1990s, the winning captain has been handed an urn-shaped Waterford Crystal trophy instead.",
+   "new": "Since the late 1990s, the winning captain has been handed an urn-shaped Waterford Crystal trophy instead."
+  },
+  {
+   "id": "d7912572-35f8-4f26-ae35-1e8008e57ede",
+   "field": "question",
+   "old": "У 2000 році «Барселона» дуже боялася втратити 13-річного Мессі, тож директор клубу Карлес Решак уклав з його родиною угоду просто за столиком у ресторані. На чому він її написав?",
+   "new": "На чому директор «Барселони» Карлес Решак написав угоду з родиною 13-річного Мессі?"
+  },
+  {
+   "id": "d7912572-35f8-4f26-ae35-1e8008e57ede",
+   "field": "explanation",
+   "old": "Решак написав зобов'язання на паперовій серветці, щоб батько Мессі не повіз сина на перегляди в інші клуби. У 2024 році цю серветку продали на аукціоні майже за мільйон євро.",
+   "new": "У 2000 році Решак за столиком у ресторані написав зобов'язання на паперовій серветці, щоб батько Мессі не повіз сина на перегляди в інші клуби."
+  },
+  {
+   "id": "e81fd1e9-bd36-483b-8810-d93d864ff71e",
+   "field": "question",
+   "old": "In a famous 1960s hidden-camera prank, a stranger stepped into a lift full of actors who were all standing facing the back wall. What did the stranger usually do?",
+   "new": "In a 1960s hidden-camera prank, actors in a lift all faced the back wall. What did a newcomer usually do?"
+  },
+  {
+   "id": "e81fd1e9-bd36-483b-8810-d93d864ff71e",
+   "field": "explanation",
+   "old": "In the TV show Candid Camera, one passenger after another quietly turned around to match the crowd, even though nobody said a word. It's a classic demonstration of how strongly we copy others to avoid feeling odd.",
+   "new": "In the TV show Candid Camera, one passenger after another quietly turned around to match the crowd. It's a classic demonstration of how strongly we copy others to avoid feeling odd."
+  },
+  {
+   "id": "bc471ce6-09d0-4c28-828e-a313bfe0d3eb",
+   "field": "question",
+   "old": "V německém filmu Berlin Calling skončí slavný DJ po drogách na psychiatrii. Nehraje ho herec, ale skutečný berlínský techno producent, který k filmu složil i hudbu. Kdo to je?",
+   "new": "Který berlínský techno producent hraje hlavní roli ve filmu Berlin Calling a složil k němu i hudbu?"
+  },
+  {
+   "id": "bc471ce6-09d0-4c28-828e-a313bfe0d3eb",
+   "field": "explanation",
+   "old": "Paul Kalkbrenner. Píseň Sky and Sand z filmu se stala hymnou berlínských klubů a z místního DJ udělala hvězdu velkých festivalů.",
+   "new": "Paul Kalkbrenner ve filmu hraje slavného dýdžeje, který po drogách skončí na psychiatrii. Píseň Sky and Sand z filmu se stala hymnou berlínských klubů."
+  },
+  {
+   "id": "32573016-621e-46bf-ac4f-be723b851e96",
+   "field": "question",
+   "old": "V jedné české firemní budově z třicátých let se dochovala ředitelská kancelář, která je zároveň výtahem a jezdí i s ředitelem mezi patry. Ve kterém městě ji najdete?",
+   "new": "Které české město se může pochlubit dochovanou ředitelskou kanceláří, která je zároveň výtahem?"
+  },
+  {
+   "id": "32573016-621e-46bf-ac4f-be723b851e96",
+   "field": "explanation",
+   "old": "Pojízdnou kancelář si nechal postavit Jan Antonín Baťa v takzvaném mrakodrapu, Budově 21, dnešním sídle Zlínského kraje. Mohl tak dohlížet na kterékoli oddělení, aniž by opustil svůj stůl.",
+   "new": "Pojízdnou kancelář si ve třicátých letech nechal postavit Jan Antonín Baťa v takzvaném mrakodrapu, Budově 21, dnešním sídle Zlínského kraje."
+  },
+  {
+   "id": "db88cfbe-81dd-4417-88cc-ee7345f44449",
+   "field": "question",
+   "old": "V Erbenově Kytici se duše zemřelé matky promění v drobnou vonnou bylinku, aby mohla utěšovat své sirotky. Babičky z ní dodnes vaří čaj na kašel. Která bylinka to je?",
+   "new": "V Erbenově Kytici se duše zemřelé matky promění v drobnou bylinku. Která bylinka to je?"
+  },
+  {
+   "id": "db88cfbe-81dd-4417-88cc-ee7345f44449",
+   "field": "explanation",
+   "old": "Jméno mateřídouška znamená doslova „matčina dušička“, a Erben z toho udělal celou báseň. Je to divoký příbuzný tymiánu, a proto tak pomáhá na kašel.",
+   "new": "Jméno mateřídouška znamená doslova „matčina dušička“ a Erben z toho udělal celou báseň. Je to divoký příbuzný tymiánu."
+  },
+  {
+   "id": "6172d7e0-1ac3-4909-ac61-1c83284049b3",
+   "field": "question",
+   "old": "In Breaking Bad, chemistry teacher Walter White takes a criminal alias borrowed from a famous German physicist. That physicist is best known for a principle named after what?",
+   "new": "In Breaking Bad, Walter White borrows his alias from a German physicist. What is that physicist's famous principle named after?"
+  },
+  {
+   "id": "6172d7e0-1ac3-4909-ac61-1c83284049b3",
+   "field": "explanation",
+   "old": "The alias is Heisenberg, after Werner Heisenberg's uncertainty principle. It suits a man whose true identity the police can never be sure of.",
+   "new": "The alias is Heisenberg, after Werner Heisenberg's uncertainty principle."
+  }
+ ]
+}

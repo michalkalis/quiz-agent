@@ -1,7 +1,7 @@
 # #261 — Priame, jednoduché otázky
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-28: prvá týždenná dávka je v produkcii: 394 z 580 skrátených otázok a 181 zo 198 opráv textu prešlo bránami ([záznam](../testing/runs/shorten-week1-2026-12-26/README.md)). Ďalej: 106 živých otázok s vecným nálezom (20 v otázke alebo odpovedi) a ďalšie dávky z asi 2 000 dlhých otázok.
+**Status:** 2026-12-28: prvá týždenná dávka je v produkcii: 394 z 580 skrátených otázok a 181 zo 198 opráv textu prešlo bránami ([záznam](../testing/runs/shorten-week1-2026-12-26/README.md)). Zo 106 otázok s vecným nálezom je 92 opravených, 8 ostáva mimo hry a 6 hrá v starom znení. Ďalej: ďalšie dávky z asi 2 000 dlhých otázok.
 **Zdroj:** founder 2026-12-13 (pripomienky testerov): otázky sú písané komplikovane, pred otázkou býva príbeh alebo zaujímavosť. „Čím jednoduchšia otázka, tým lepšie.“ Nové ukrajinské otázky už v tomto štýle.
 
 ## Stav (merané 2026-12-13 na vzorkách z repozitára, nie na celej produkcii)

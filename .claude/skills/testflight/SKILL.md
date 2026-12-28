@@ -100,6 +100,8 @@ gh api repos/michalkalis/quiz-agent/actions/runners -q '.runners[] | [.name, .st
 gh workflow run ios-release.yml --ref main -f environment=production -f notes="<short release notes>"
 ```
 
+**No GitHub machine:** the upload job can sit in the queue and be cancelled after 15 minutes ("The job was not acquired by Runner of type hosted"; three times in a row on 2026-12-28). Add `-f own_mac=true` to build on our Mac `mba` instead. It must stay awake for about half an hour, and one job at a time runs on it. When the same app code already passed its check in the cancelled run, `-f skip_checks=true` saves repeating it.
+
 Add `-f quick_check=true` for the quick level (step 3). Notes are optional. Keep them short — they show up in workflow run metadata, not in TestFlight itself.
 
 ### 5. Watch the run

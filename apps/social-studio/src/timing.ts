@@ -82,3 +82,25 @@ export const roundTimeline = (questionMs: number[], answers: {answerMs: number; 
 	}
 	return {steps, countdownMs, reveals, endStart: start, totalMs: start + END_MS};
 };
+
+/** Sound reel: the first clip opens the video (its first seconds); then for each sound the question, the whole
+ * clip while the time runs, the answer. Without a voice the texts stay up for their reading time. */
+const SOUND_HOOK_MAX_MS = 2800;
+const SOUND_HOOK_MIN_MS = 2000;
+export type SoundLengths = {clipMs: number; questionMs: number; answerMs: number; questionChars: number; whyChars: number};
+export const soundTimeline = (items: SoundLengths[]) => {
+	const hookClipEnd = Math.min(items[0].clipMs, SOUND_HOOK_MAX_MS);
+	let at = Math.max(SOUND_HOOK_MIN_MS, hookClipEnd);
+	const steps = items.map((o) => {
+		const question = at;
+		const questionVoice = question + LEAD_MS;
+		const listen = questionVoice + (o.questionMs || Math.max(2500, o.questionChars * WHY_MS_PER_CHAR)) + 200;
+		const reveal = listen + Math.max(5000, o.clipMs + 1500);
+		const answerVoice = reveal + ANSWER_LEAD_MS;
+		const spoken = spokenAnswer(answerVoice, o.answerMs);
+		const why = spoken?.whyStart ?? answerVoice + 500;
+		at = spoken?.end ?? why + whyHoldMs(o.whyChars, 6500);
+		return {question, questionVoice, listen, reveal, answerVoice, why, end: at};
+	});
+	return {hookClipEnd, steps, end: at, totalMs: at + END_MS};
+};

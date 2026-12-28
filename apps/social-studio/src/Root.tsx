@@ -6,9 +6,10 @@ import type {AppDemoProps} from './demoTypes';
 import {Pinned, pinnedSeconds, type PinnedProps} from './Pinned';
 import {Reel} from './Reel';
 import {Round} from './Round';
-import {HOOK_SOLO_MS, LEAD_MS, reelTimeline, roundTimeline} from './timing';
+import {Sound, soundLengths} from './Sound';
+import {HOOK_SOLO_MS, LEAD_MS, reelTimeline, roundTimeline, soundTimeline} from './timing';
 import {loadBrandFonts} from './theme';
-import type {CarouselSlideProps, ReelProps, RoundProps} from './types';
+import type {CarouselSlideProps, ReelProps, RoundProps, SoundProps} from './types';
 
 loadBrandFonts();
 
@@ -93,6 +94,25 @@ const roundMetadata: CalculateMetadataFunction<RoundProps> = ({props}) => ({
 	),
 });
 
+const SOUND_SAMPLE: SoundProps = {
+	language: 'en',
+	hook: 'This is not a donkey.',
+	items: [
+		{
+			question: 'It sounds like a donkey, but it wears a tailcoat and swims very well. What is it?',
+			answer: 'Penguin',
+			explanation: 'African penguins bray so convincingly that they are also called jackass penguins.',
+			art: 'penguin',
+			tint: 'geography-world',
+			// Copied there by `npm run sound -- penguin`.
+			clip: {src: 'audio/clip-01.mp3', ms: 1620, levels: [], bars: Array(36).fill(0.5)},
+			questionVoice: null,
+			answerVoice: null,
+			credit: null,
+		},
+	],
+};
+
 // Preview data for `npm run studio` only; renders pass a script with --props (demo/example-en.json).
 const DEMO_SAMPLE: AppDemoProps = {
 	language: 'en',
@@ -137,6 +157,16 @@ export const RemotionRoot: React.FC = () => (
 			durationInFrames={1500}
 			defaultProps={ROUND_SAMPLE}
 			calculateMetadata={roundMetadata}
+		/>
+		<Composition
+			id="Sound"
+			component={Sound}
+			width={1080}
+			height={1920}
+			fps={FPS}
+			durationInFrames={600}
+			defaultProps={SOUND_SAMPLE}
+			calculateMetadata={({props}) => ({durationInFrames: Math.ceil((soundTimeline(props.items.map(soundLengths)).totalMs / 1000) * FPS)})}
 		/>
 		<Composition
 			id="Pinned"

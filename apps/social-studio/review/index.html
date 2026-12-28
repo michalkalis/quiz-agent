@@ -70,7 +70,7 @@ textarea { width: 100%; box-sizing: border-box; font: 14px var(--font); border: 
 
 <script>
 const ACCOUNTS = {ig_en: 'Instagram EN · @trubboapp', ig_skcz: 'Instagram SK/CZ · @trubboapp.sk'};
-const FORMATS = {five: '1 otázka', abc: 'A, B alebo C', carousel: 'Karusel', round: 'Kolo otázok'};
+const FORMATS = {five: '1 otázka', abc: 'A, B alebo C', carousel: 'Karusel', round: 'Kolo otázok', sound: 'Uhádni zvuk'};
 // Publishing slot per account (stage_week.py SLOTS), shown in Slovak time.
 const SLOT = {ig_en: {hh: 18, tz: 'Europe/London'}, ig_skcz: {hh: 18, tz: 'Europe/Bratislava'}};
 const REELS_TO = 'Instagram · Facebook · YouTube Shorts · TikTok';
@@ -126,7 +126,7 @@ function questions(p) {
 function card(p) {
   const s = decisions[docId(p)] || {};
   const art = el('article', {class: 'post', id: 'post-' + docId(p), 'data-status': s.status || 'open'});
-  const voice = p.voice ? (p.voice.startsWith('social voice') ? 'hlas: nový rýchlejší' : p.voice === 'made this week' ? 'hlas: nový klip' : p.voice === 'existing app clip' ? 'hlas: klip z appky' : p.voice === 'app voice: questions + answers' ? 'hlas: otázky + odpovede' : p.voice === 'app voice: question + answer' ? 'hlas: otázka + odpoveď' : 'hlas: otázka + vysvetlenie') : '';
+  const voice = p.voice ? (p.voice.startsWith('social voice') ? 'hlas: otázky + odpovede' : p.voice === 'made this week' ? 'hlas: nový klip' : p.voice === 'existing app clip' ? 'hlas: klip z appky' : p.voice === 'app voice: questions + answers' ? 'hlas: otázky + odpovede' : p.voice === 'app voice: question + answer' ? 'hlas: otázka + odpoveď' : 'hlas: otázka + vysvetlenie') : '';
   const meta = el('div', {class: 'meta'}, el('b', {text: `${DAYS[p.day]} ${fmtDate(p.date)} o ${slotTime(p)}`}),
     el('span', {class: 'pill', text: FORMATS[p.format] + (p.size ? ` (${p.size})` : '')}), el('span', {text: LANGS[p.language]}), voice && el('span', {text: voice}),
     p.note && el('span', {class: 'pill', text: p.note}));

@@ -1,45 +1,85 @@
 [
 	{
-		"id": "55daa3ed-45df-5e8a-affa-1eec5b28da3c", "source_url": "https://gizmodo.com/why-do-so-many-penguins-sound-just-like-donkeys-at-las-1732843829", "clip": "clip-01.mp3", "art": "penguin", "tint": "geography-world",
-		"en": {"hook": "This is not a donkey.", "question": "It sounds like a donkey, but it wears a tailcoat and swims very well. What is it?", "answer": "Penguin", "explanation": "African penguins bray so convincingly that they are also called jackass penguins."},
-		"sk": {"hook": "Toto nie je somár.", "question": "Znie to ako somár, ale nosí frak a výborne pláva. Kto to je?", "answer": "Tučniak", "explanation": "Tučniaky okuliarnaté z južnej Afriky hýkajú tak presvedčivo, že im angličtina hovorí aj somárske tučniaky."},
-		"cs": {"hook": "Tohle není osel.", "question": "Hýká jako osel, ale nosí frak a výborně plave. Které zvíře to je?", "answer": "Tučňák", "explanation": "Tučňáci brýloví z jižní Afriky hýkají tak přesvědčivě, že se jim v angličtině říká také oslí tučňáci."}
+		"id": "55daa3ed-45df-5e8a-affa-1eec5b28da3c",
+		"source_url": "https://gizmodo.com/why-do-so-many-penguins-sound-just-like-donkeys-at-las-1732843829",
+		"clip": "clip-01.mp3",
+		"art": "penguin",
+		"source_link": "https://commons.wikimedia.org/?curid=52624607",
+		"hookPart": [400, 1576],
+		"tint": "geography-world",
+		"en": {"question": "What animal is this?", "answer": "Penguin", "explanation": "The African penguin brays like a donkey. That is why it is also called the jackass penguin."},
+		"sk": {"question": "Ktoré zviera počuješ?", "answer": "Tučniak", "explanation": "Tučniak okuliarnatý hýka ako somár. Po anglicky ho preto volajú aj somársky tučniak."},
+		"cs": {"question": "Které zvíře slyšíš?", "answer": "Tučňák", "explanation": "Tučňák brýlový hýká jako osel. Anglicky se mu proto říká také oslí tučňák."}
 	},
 	{
-		"id": "f50a4846-c075-5b34-af8c-a99e387ec7ea", "source_url": "https://gaildamerow.com/what-is-a-hens-egg-song/", "clip": "clip-05.mp3", "art": "hen", "tint": "sports",
-		"en": {"hook": "Do you speak hen?", "question": "This hen is telling the whole yard what she has just done. What was it?", "answer": "She laid an egg", "explanation": "Keepers call the loud cackling after laying the egg song."},
-		"sk": {"hook": "Rozumieš sliepkam?", "question": "Táto sliepka práve oznamuje celému dvoru, čo sa jej podarilo. Čo to bolo?", "answer": "Zniesla vajce", "explanation": "Hlasnému kotkodákaniu po znesení vajca chovatelia hovoria vajíčková pieseň."}
+		"id": "f50a4846-c075-5b34-af8c-a99e387ec7ea",
+		"source_url": "https://gaildamerow.com/what-is-a-hens-egg-song/",
+		"clip": "clip-05.mp3",
+		"art": "hen",
+		"tint": "sports",
+		"en": {"question": "What has this hen just done?", "answer": "Laid an egg", "explanation": "This loud cackling after laying is called the egg song."},
+		"sk": {"question": "Čo práve urobila táto sliepka?", "answer": "Zniesla vajce", "explanation": "Po znesení vajca sliepky hlasno kotkodákajú."}
 	},
 	{
-		"id": "233cd421-d85d-5372-bcb6-c9ecbef662ec", "source_url": "https://www.xatakamovil.com/movil-y-sociedad/tonos-moviles-nokia-escondian-mensajes-secretos-codigo-morse", "clip": "clip-06.mp3", "art": "nokia", "tint": "food-everyday",
-		"en": {"hook": "Remember this beep?", "question": "Old Nokia phones beeped like this. In Morse code they were saying what had just arrived. What was it?", "answer": "A text message (SMS)", "explanation": "Three short, two long, three short: S, M, S."},
-		"sk": {"hook": "Pamätáš si toto pípanie?", "question": "Takto pípali staré Nokie. V morzeovke tým hovorili, čo práve prišlo. Čo to bolo?", "answer": "SMS", "explanation": "Tri krátke, dva dlhé, tri krátke: S, M, S."}
+		"id": "233cd421-d85d-5372-bcb6-c9ecbef662ec",
+		"source_url": "https://www.xatakamovil.com/movil-y-sociedad/tonos-moviles-nokia-escondian-mensajes-secretos-codigo-morse",
+		"clip": "clip-06.mp3",
+		"art": "nokia",
+		"playMs": 2600,
+		"tint": "food-everyday",
+		"en": {"question": "What did this Nokia beep mean?", "answer": "New text", "explanation": "It is Morse code: three short, two long, three short. S, M, S."},
+		"sk": {"question": "Čo znamenalo toto pípanie Nokie?", "answer": "Prišla SMS", "explanation": "Je to morzeovka: tri krátke, dva dlhé, tri krátke. S, M, S."}
 	},
 	{
-		"id": "80544027-f2dc-5c11-909e-e5bcac75720b", "source_url": "https://de.wikipedia.org/wiki/Uhrschlag", "clip": "clip-09.mp3", "art": "tower", "tint": "movies-music",
-		"en": {"hook": "What time is it?", "question": "The tower first strikes four quarters on a high bell, then the full hours on a low bell. What time is it?", "answer": "Three o'clock", "explanation": "Four high strokes mean a full hour, three low ones give its number. Anyone who counted them all got seven."},
-		"sk": {"hook": "Koľko je hodín?", "question": "Veža najprv vysokým zvonom odbije štyri štvrťhodiny, potom nízkym zvonom celé hodiny. Koľko je hodín?", "answer": "Tri", "explanation": "Štyri vysoké údery znamenajú celú hodinu, tri nízke jej číslo. Kto rátal všetky, má sedem."}
+		"id": "80544027-f2dc-5c11-909e-e5bcac75720b",
+		"source_url": "https://de.wikipedia.org/wiki/Uhrschlag",
+		"clip": "clip-09.mp3",
+		"art": "tower",
+		"noCount": true,
+		"hookPart": [150, 1880],
+		"tint": "movies-music",
+		"en": {"question": "What time is it?", "answer": "Three", "explanation": "Four high strokes: a full hour.\nThree low ones: three o'clock."},
+		"sk": {"question": "Koľko je hodín?", "answer": "Tri", "explanation": "Štyri vysoké údery: celá hodina.\nTri nízke: tri hodiny."}
 	},
 	{
-		"id": "16c92c80-df15-5072-a1c1-7be69a3e2538", "source_url": "https://www.wwf.org.uk/gowild/wild-vids/quick-clips/caught-camera-jaguar", "clip": "clip-04.mp3", "art": "jaguar", "tint": "science-nature",
-		"en": {"hook": "Nobody is sawing here.", "question": "It sounds as if someone were sawing wood in a South American rainforest. It is a spotted big cat. Which one?", "answer": "Jaguar", "explanation": "In English this call is really named the saw."},
-		"sk": {"hook": "Tu nikto nepíli.", "question": "Znie to, akoby niekto v juhoamerickom pralese pílil drevo. Je to však škvrnitá šelma. Ktorá?", "answer": "Jaguár", "explanation": "Tomuto volaniu sa po anglicky naozaj hovorí píla."},
-		"cs": {"hook": "Tady nikdo neřeže.", "question": "Zní to, jako by někdo v jihoamerickém pralese řezal dřevo. Je to ale skvrnitá šelma. Která?", "answer": "Jaguár", "explanation": "Tomuhle volání se v angličtině opravdu říká pila."}
+		"id": "16c92c80-df15-5072-a1c1-7be69a3e2538",
+		"source_url": "https://www.wwf.org.uk/gowild/wild-vids/quick-clips/caught-camera-jaguar",
+		"clip": "clip-04.mp3",
+		"art": "jaguar",
+		"source_link": "https://commons.wikimedia.org/?curid=112996041",
+		"tint": "science-nature",
+		"en": {"question": "What animal is this?", "answer": "Jaguar", "explanation": "This call of the jaguar is known as the saw."},
+		"sk": {"question": "Ktoré zviera počuješ?", "answer": "Jaguár", "explanation": "Tomuto volaniu jaguára sa po anglicky hovorí píla."},
+		"cs": {"question": "Které zvíře slyšíš?", "answer": "Jaguár", "explanation": "Tomuto volání jaguára se anglicky říká pila."}
 	},
 	{
-		"id": "31e5d132-78a0-56f8-8f00-bfc343389b22", "source_url": "https://www.theconversation.com/explainer-the-doppler-effect-7475", "clip": "clip-15.mp3", "art": "train", "tint": "history",
-		"en": {"hook": "Why did the tone drop?", "question": "You are standing by the tracks and the train blows the same horn all the time. Why did the tone drop halfway?", "answer": "The train passed you", "explanation": "As it comes closer, the sound waves are squeezed and the tone is higher. Once it passes, the tone falls. This is the Doppler effect."},
-		"sk": {"hook": "Prečo ten tón klesol?", "question": "Stojíš pri koľajach a vlak celý čas trúbi rovnako. Prečo tón v polovici klesol?", "answer": "Vlak prešiel okolo teba", "explanation": "Keď sa vlak blíži, zvukové vlny sa stláčajú a tón je vyšší. Keď prejde, tón klesne. Volá sa to Dopplerov jav."}
+		"id": "31e5d132-78a0-56f8-8f00-bfc343389b22",
+		"source_url": "https://www.theconversation.com/explainer-the-doppler-effect-7475",
+		"clip": "clip-15.mp3",
+		"art": "train",
+		"hookPart": [1900, 4700],
+		"tint": "history",
+		"en": {"question": "Why does the horn drop in pitch?", "answer": "The train passed", "explanation": "As the train comes closer, the tone is higher. As it moves away, the tone falls. This is the Doppler effect."},
+		"sk": {"question": "Prečo trúbenie zrazu znie hlbšie?", "answer": "Vlak prešiel okolo", "explanation": "Keď sa vlak blíži, tón je vyšší. Keď sa vzďaľuje, tón klesne. Je to Dopplerov jav."}
 	},
 	{
-		"id": "3cd382ce-988e-5103-891c-10505bde02f6", "source_url": "https://seaworld.org/animals/all-about/cheetah/communication/", "clip": "clip-02.mp3", "art": "cheetah", "tint": "entertainment",
-		"en": {"hook": "This is not a bird.", "question": "This is how the fastest animal on land chirps. Which animal is it?", "answer": "Cheetah", "explanation": "A cheetah cannot roar like a lion. It chirps, meows and purrs. Mothers and cubs call each other by chirping."},
-		"sk": {"hook": "Toto nie je vták.", "question": "Takto pípa najrýchlejšie zviera na súši. Ktoré to je?", "answer": "Gepard", "explanation": "Gepard nevie revať ako lev. Zato pípa, mňauká a pradie. Pípaním sa volajú najmä matky s mláďatami."}
+		"id": "3cd382ce-988e-5103-891c-10505bde02f6",
+		"source_url": "https://seaworld.org/animals/all-about/cheetah/communication/",
+		"clip": "clip-02.mp3",
+		"art": "cheetah",
+		"source_link": "https://commons.wikimedia.org/?curid=50264946",
+		"tint": "entertainment",
+		"en": {"question": "What animal is this?", "answer": "Cheetah", "explanation": "A cheetah cannot roar like a lion. It chirps, meows and purrs."},
+		"sk": {"question": "Ktoré zviera počuješ?", "answer": "Gepard", "explanation": "Gepard nevie revať ako lev. Pípa, mňauká a pradie."}
 	},
 	{
-		"id": "1612d3c3-5715-5eb7-b18c-766e78b64a84", "source_url": "https://en.wikipedia.org/wiki/Dolbear%27s_law", "clip": "clip-12.mp3", "art": "cricket", "tint": "science-nature",
-		"en": {"hook": "What can a cricket tell you?", "question": "If you count how fast a cricket chirps, you can estimate something you have a device for at home. What is it?", "answer": "Temperature", "explanation": "The warmer it is, the faster it chirps. Count the chirps in 8 seconds, add 5, and you get roughly degrees Celsius."},
-		"sk": {"hook": "Čo ti prezradí cvrček?", "question": "Keď spočítaš, ako rýchlo cvrček cvrliká, vieš odhadnúť niečo, na čo máš doma prístroj. Čo?", "answer": "Teplotu", "explanation": "Čím je teplejšie, tým rýchlejšie cvrliká. Spočítaj cvrliknutia za 8 sekúnd, pridaj 5 a máš približne stupne Celzia."},
-		"cs": {"hook": "Co ti prozradí cvrček?", "question": "Když spočítáš, jak rychle cvrček cvrká, můžeš odhadnout něco, na co máš doma přístroj. Co?", "answer": "Teplotu", "explanation": "Čím je tepleji, tím rychleji cvrká. Spočítej cvrknutí za 8 sekund, přičti 5 a máš přibližně stupně Celsia."}
+		"id": "1612d3c3-5715-5eb7-b18c-766e78b64a84",
+		"source_url": "https://en.wikipedia.org/wiki/Dolbear%27s_law",
+		"clip": "clip-12.mp3",
+		"art": "cricket",
+		"tint": "science-nature",
+		"en": {"question": "What can you tell from how fast a cricket chirps?", "answer": "Temperature", "explanation": "The warmer it is, the faster it chirps. Count the chirps in 8 seconds, add 5, and you get roughly degrees Celsius."},
+		"sk": {"question": "Čo zistíš z rýchlosti cvrlikania?", "answer": "Teplotu", "explanation": "Čím je teplejšie, tým rýchlejšie cvrček cvrliká. Spočítaj cvrliknutia za 8 sekúnd, pridaj 5 a máš približne stupne Celzia."},
+		"cs": {"question": "Co zjistíš z rychlosti cvrkání?", "answer": "Teplotu", "explanation": "Čím je tepleji, tím rychleji cvrček cvrká. Spočítej cvrknutí za 8 sekund, přičti 5 a máš přibližně stupně Celsia."}
 	}
 ]

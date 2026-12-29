@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {soundTimeline} from '../src/timing';
+import {SOUND_HOOK_MAX_MS, soundTimeline} from '../src/timing';
 import {barsOf, levelsOf} from './loudness';
 import {creditCaption, creditLine, type Rights} from './soundRights';
 
@@ -23,7 +23,7 @@ test('a CC BY sound is credited with author, licence, change and links; our own 
 
 // The player must hear the whole sound before the answer comes, and in a round the next question waits for the voice.
 test('the answer never cuts the sound and a round never overlaps', () => {
-	const one = {clipMs: 10100, questionMs: 4000, answerMs: 6000, questionChars: 80, whyChars: 90};
+	const one = {hookMs: 2400, clipMs: 10100, questionMs: 4000, answerMs: 6000, questionChars: 80, whyChars: 90};
 	const t = soundTimeline([one, one, one]);
 	for (const [i, s] of t.steps.entries()) {
 		assert.ok(s.listen >= s.questionVoice + one.questionMs);
@@ -37,4 +37,21 @@ test('loudness follows the clip: silence is 0, the loudest part is 1', () => {
 	const pcm = new Int16Array(400).fill(0, 0, 200).fill(8000, 200, 400);
 	assert.deepEqual(barsOf(pcm, 4), [0, 0, 1, 1]);
 	assert.equal(levelsOf(pcm, 100).length, 4);
+});
+
+// The caption stands under the video: a source address with the animal's name in it is a spoiler.
+test('no credit link in a caption names the answer', () => {
+	for (const q of json('../sounds/questions.json')) {
+		const text = creditCaption(rights[q.clip], 'en', q.source_link);
+		if (text) assert.ok(!text.toLowerCase().includes(q.art), `${q.art}: ${text}`);
+	}
+});
+
+// The opening part is hand-picked for some sounds; outside the clip the video would open with silence.
+test('a hand-picked opening is short enough to be an opening', () => {
+	for (const q of json('../sounds/questions.json')) {
+		if (!q.hookPart) continue;
+		const [from, to] = q.hookPart;
+		assert.ok(from >= 0 && to > from && to - from <= SOUND_HOOK_MAX_MS, q.art);
+	}
 });

@@ -20,6 +20,8 @@ type Copy = {
 	score: string;
 	/** Fixed hook line of a round reel (research 2026-10-25: true by construction). */
 	roundHook: (n: number) => string;
+	/** Guess the sound: the series name in two lines, then what to do now (founder 2026-12-29: it must be clear that you listen and guess). */
+	sound: {title: [string, string]; on: string; listen: string; guess: string};
 	/** Opening line that says on its own what the reel is (founder 2026-10-27, variant A): `n` questions in a round, null = one question. */
 	openLine: (n: number | null) => string;
 };
@@ -37,6 +39,7 @@ export const COPY: Record<Language, Copy> = {
 		next: 'Next question',
 		score: 'How many did you get?',
 		roundHook: (n) => `Can you get ${n} out of ${n}?`,
+		sound: {title: ['Guess', 'the sound'], on: 'Sound on', listen: 'Listen', guess: 'Your guess?'},
 		openLine: (n) => (n === null ? 'One trivia question. Can you get it?' : `${n}\u00a0trivia questions. Can you get all ${n}?`),
 	},
 	sk: {
@@ -50,6 +53,7 @@ export const COPY: Record<Language, Copy> = {
 		next: 'Ďalšia otázka',
 		score: 'Koľko máš správne?',
 		roundHook: (n) => (n === 3 ? 'Trafíš všetky tri?' : n === 5 ? 'Trafíš všetkých päť?' : `Trafíš všetkých ${n}?`),
+		sound: {title: ['Uhádni', 'zvuk'], on: 'Zapni zvuk', listen: 'Počúvaj', guess: 'Tvoj tip?'},
 		openLine: (n) => (n === null ? 'Kvízová otázka. Trafíš ju?' : `${n}\u00a0${n < 5 ? 'kvízové otázky' : 'kvízových otázok'}. Trafíš všetky?`),
 	},
 	cs: {
@@ -63,6 +67,7 @@ export const COPY: Record<Language, Copy> = {
 		next: 'Další otázka',
 		score: 'Kolik máš správně?',
 		roundHook: (n) => (n === 3 ? 'Trefíš všechny tři?' : n === 5 ? 'Trefíš všech pět?' : `Trefíš všech ${n}?`),
+		sound: {title: ['Uhodni', 'zvuk'], on: 'Zapni zvuk', listen: 'Poslouchej', guess: 'Tvůj tip?'},
 		openLine: (n) => (n === null ? 'Kvízová otázka. Trefíš ji?' : `${n}\u00a0${n < 5 ? 'kvízové otázky' : 'kvízových otázek'}. Trefíš všechny?`),
 	},
 };

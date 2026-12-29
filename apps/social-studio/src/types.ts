@@ -110,7 +110,16 @@ export type SoundItem = {
 	/** A question category; only its colour is used. */
 	tint: string;
 	/** `levels`: loudness per frame, `bars`: the whole clip as wave bars, both 0 to 1. */
-	clip: VoiceClip & {levels: number[]; bars: number[]};
+	clip: VoiceClip & {
+		levels: number[];
+		bars: number[];
+		/** The part that opens the video: it must sound at once, fit the opening line and not give the answer away. */
+		hook: {fromMs: number; ms: number};
+		/** How many times in a row it plays while the time runs (a very short one twice). */
+		plays: number;
+	};
+	/** No 3, 2, 1 on screen: the answer itself is such a number. */
+	noCount?: boolean;
 	questionVoice: VoiceClip | null;
 	/** The answer and its explanation. */
 	answerVoice: VoiceClip | null;
@@ -120,7 +129,8 @@ export type SoundItem = {
 /** "Guess the sound" reel (cli/sound.ts): one sound, or a round of three. */
 export type SoundProps = {
 	language: Language;
-	/** Opening line, on screen while the first sound plays for the first time. */
-	hook: string;
+	/** Opening line of a round; a single sound opens with its question. */
+	hook?: string;
 	items: SoundItem[];
+	look?: 'box' | 'photo';
 };

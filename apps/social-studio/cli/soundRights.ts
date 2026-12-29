@@ -19,8 +19,9 @@ export const creditLine = (r: Rights, language: Language): string | null => {
 	return `${w.sound}: ${r.author}, ${r.license}${r.changes ? `, ${w.edited}` : ''}`;
 };
 
-/** The same with the links, for the post's caption. */
-export const creditCaption = (r: Rights, language: Language): string | null => {
+/** The same with the links, for the post's caption. `source`: the source page under an address that does not name the
+ * animal (Commons `?curid=`), since the file name would give the answer away. */
+export const creditCaption = (r: Rights, language: Language, source = r.source_page): string | null => {
 	const line = creditLine(r, language);
-	return line && `${line}\n${r.source_page}\n${r.license_url}`;
+	return line && `${line}\n${source}\n${r.license_url}`;
 };

@@ -9,9 +9,11 @@ import {Round} from './Round';
 import {Sound, soundLengths} from './Sound';
 import {HOOK_SOLO_MS, LEAD_MS, reelTimeline, roundTimeline, soundTimeline} from './timing';
 import {loadBrandFonts} from './theme';
+import {loadLookFonts} from './SoundPhoto';
 import type {CarouselSlideProps, ReelProps, RoundProps, SoundProps} from './types';
 
 loadBrandFonts();
+loadLookFonts();
 
 const FPS = 30;
 
@@ -96,16 +98,15 @@ const roundMetadata: CalculateMetadataFunction<RoundProps> = ({props}) => ({
 
 const SOUND_SAMPLE: SoundProps = {
 	language: 'en',
-	hook: 'This is not a donkey.',
 	items: [
 		{
-			question: 'It sounds like a donkey, but it wears a tailcoat and swims very well. What is it?',
+			question: 'What animal is this?',
 			answer: 'Penguin',
-			explanation: 'African penguins bray so convincingly that they are also called jackass penguins.',
+			explanation: 'The African penguin brays like a donkey.',
 			art: 'penguin',
 			tint: 'geography-world',
 			// Copied there by `npm run sound -- penguin`.
-			clip: {src: 'audio/clip-01.mp3', ms: 1620, levels: [], bars: Array(36).fill(0.5)},
+			clip: {src: 'audio/clip-01.mp3', ms: 1620, levels: [], bars: Array(36).fill(0.5), hook: {fromMs: 0, ms: 1620}, plays: 2},
 			questionVoice: null,
 			answerVoice: null,
 			credit: null,

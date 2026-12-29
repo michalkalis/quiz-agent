@@ -100,12 +100,13 @@ _SHAPE: dict[str, str] = {
     ),
     "kids_7_9": (
         "Early school years. Everyday words; a hard word only when it IS the "
-        "answer and the question leads the child to it. One sentence, two at "
-        "most."
+        "answer and the question leads the child to it. One sentence; "
+        "a second only when the question cannot be understood without it."
     ),
     "kids_10_12": (
         "Older primary school. A little reasoning or a fun connection is "
-        "welcome. Plain words, no jargon. One or two short sentences."
+        "welcome. Plain words, no jargon. One short sentence; a second "
+        "only when the question cannot be understood without it."
     ),
 }
 

@@ -327,8 +327,8 @@ def long_explanation_reason(explanation: str | None) -> str | None:
     return None
 
 
-#: #261 (founder 2026-12-13): "the simpler the question, the better", mostly
-#: direct, occasionally with a story. Under ``GEN_PLAIN_STEM`` a direct stem is
+#: #261 (founder 2026-12-13): "the simpler the question, the better".
+#: Under ``GEN_PLAIN_STEM`` a direct stem is
 #: one sentence (prompt aims for 15 words; this is the hard cap) and about one
 #: in five may be a short context sentence + the question (two sentences, cap
 #: below). The context form stays a minority of each batch (share below).
@@ -372,8 +372,8 @@ def is_context_stem(question: str | None) -> bool:
 def context_stem_excess(context_ids: list[str], batch_size: int) -> list[str]:
     """Ids of context-form stems beyond the batch allowance, in batch order.
 
-    The founder wants about one in five questions with a short context; the
-    rest direct. A batch may hold at most 30 % of them (rounded down, at least
+    Context is for questions that cannot be understood without it (founder
+    2026-12-29), so it stays a minority. A batch may hold at most 30 % of them (rounded down, at least
     one), keeping the earliest; later ones are dropped and regenerated.
     """
     allowed = max(1, math.floor(CONTEXT_STEM_MAX_SHARE * batch_size))

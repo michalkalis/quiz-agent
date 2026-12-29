@@ -1,7 +1,7 @@
 # #261 — Priame, jednoduché otázky
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-29: v produkcii sú dve dávky skrátených otázok, [prvá](../testing/runs/shorten-week1-2026-12-26/README.md) (394) a [druhá](../testing/runs/shorten-week2-2026-12-28/README.md) (677), a všetky sporné otázky z prvej sú opravené. Čaká na foundera: návrh „priamo, bez ozdôb“ pre otázky v hre a zadania pre generovanie ([audit](../testing/runs/direct-questions-2026-12-29/README.md)).
+**Status:** 2026-12-29: v produkcii sú dve dávky skrátených otázok, [prvá](../testing/runs/shorten-week1-2026-12-26/README.md) (394) a [druhá](../testing/runs/shorten-week2-2026-12-28/README.md) (677), a všetky sporné otázky z prvej sú opravené. Founder schválil „priamo, bez ozdôb“ pre otázky v hre aj zadania pre generovanie, prepis beží ([audit](../testing/runs/direct-questions-2026-12-29/README.md)).
 **Zdroj:** founder 2026-12-13 (pripomienky testerov): otázky sú písané komplikovane, pred otázkou býva príbeh alebo zaujímavosť. „Čím jednoduchšia otázka, tým lepšie.“ Nové ukrajinské otázky už v tomto štýle.
 
 ## Stav (merané 2026-12-13 na vzorkách z repozitára, nie na celej produkcii)
@@ -26,7 +26,7 @@ Otázka je väčšinou jedna priama veta, ktorú hráč pochopí na jedno počut
 ## Priamo, bez ozdôb a nič nepravdivé (founder 2026-12-29)
 
 - Platí pre všetky nové otázky, znenie je v `docs/PRODUCT.md` (časť Questions). Krátky kontext ostáva len tam, kde bez neho otázka nemá jednu správnu odpoveď alebo sa jej nedá rozumieť.
-- **Čaká na foundera:** (1) otázky, ktoré už sú v hre, sa menia až po schválení návrhu s ukážkami; (2) zadanie pre automatické generovanie a skracovanie (`_PLAIN_STEM_SECTION`, detské zadanie, `question_shorten.md`) sa podľa `docs/PRODUCT.md` mení len po slepom porovnaní a so súhlasom foundera. Dovtedy hotové otázky z automatu podľa pravidla kontroluje ten, kto ich nahráva.
+- **Schválené 2026-12-29:** (1) prepísať všetky ozdobené otázky v hre (3 116), beží; (2) 12 zvukových otázok, hotové; (3) pravidlo aj v zadaniach pre automatické písanie, detské otázky a skracovanie: [porovnanie naslepo](../testing/runs/direct-prompt-compare-2026-12-29/README.md) dopadlo nie horšie (ozdobených 16 % → 8 %), verzia pravidla `2026-12-29`.
 
 ## Zadržanie dlhých otázok (rozhodnutie 5)
 

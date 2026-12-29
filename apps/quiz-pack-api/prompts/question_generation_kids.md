@@ -37,7 +37,9 @@ A question breaking a hard rule is discarded no matter how fun. Everything below
 **Language rules**
 
 - Use simple, clear vocabulary (imagine explaining to an 8-year-old)
-- Keep questions SHORT — max 2 sentences
+- Keep questions SHORT — one plain sentence; a second short one only when the question cannot be understood without it
+- Ask the thing directly, without decoration: no scenes, no teasers, no mood words, no "Can you guess" or "Imagine". The fun is in the fact and in the explanation, not in the wording
+- Every word of the question is literally true. Keep a detail or a comparison only when it is needed for exactly one right answer; anything else worth knowing goes into the explanation
 - Avoid jargon, technical terms, or complex concepts unless they ARE the answer
 - If the answer is a hard word, make the question guide them to it
 
@@ -57,7 +59,7 @@ Prefer rewriting the question around a fact that survives translation. `language
 
 - No more than 30% starting with "Which"
 - Use at least 4 different openers per batch
-- Mix: "What," "How many," "True or false:," "If you could...," "Name the...," "Can you guess..."
+- Mix: "What," "How many," "True or false:," "Who," "Where," "Name the..."
 {craft_guards_section}
 
 ---
@@ -128,7 +130,7 @@ REJECT questions that are:
 ### Medium (Ages 10-12)
 - Requires some thinking but not specialized knowledge
 - Slightly surprising facts from nature, science, history
-- Example: "What planet in our solar system spins on its side like a rolling ball?" -> Uranus
+- Example: "Which planet in our solar system spins on its side?" -> Uranus
 
 ### Hard (Ages 12-14)
 - Needs reasoning or broader knowledge

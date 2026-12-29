@@ -37,7 +37,7 @@ MIXED_DIFFICULTY_WEIGHTS = {"easy": 0.50, "medium": 0.35, "hard": 0.15}
 # #267: at most one sound question in every ten.
 SOUND_BLOCK = 10
 
-# #268.5: how many easy questions with options open a player's very first quiz.
+# #268.5: how many easy questions open a player's very first quiz.
 FIRST_QUIZ_OPENING = 2
 
 
@@ -471,8 +471,8 @@ class QuestionRetriever:
     async def _opening_question(
         self, session: QuizSession, excluded_ids: List[str]
     ) -> Optional[Question]:
-        """An easy question with options for the start of a player's very first
-        quiz, or None (#268.5).
+        """An easy question of any type for the start of a player's very first
+        quiz, or None (#268.5, founder 2026-12-29: not only ones with options).
 
         New = neither the phone nor the server remembers a question (in a game
         together: for none of the players). A chosen difficulty is respected.
@@ -488,7 +488,6 @@ class QuestionRetriever:
         ):
             return None
         filters = self._build_metadata_filters("easy", session, exclude_pulled=True)
-        filters["type"] = "text_multichoice"
         rows = await self._retrieve_candidates_semantic(
             None, filters, 50, excluded_ids, category_balanced=True
         )

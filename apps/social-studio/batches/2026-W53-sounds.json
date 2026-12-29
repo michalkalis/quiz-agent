@@ -32,7 +32,14 @@
      "source_url": "https://de.wikipedia.org/wiki/Uhrschlag"
     }
    ],
-   "note": "zvuková otázka, úvod gramofón"
+   "note": "zvuková otázka, úvod gramofón",
+   "status": "approved",
+   "publish_at": "2026-12-31T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-tower-en.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-tower-en.jpg"
+   ],
+   "tiktok_buffer": "6b33c02fee76f8b08ef9402e"
   },
   {
    "key": "12-31-ig_skcz",
@@ -63,7 +70,14 @@
      "source_url": "https://de.wikipedia.org/wiki/Uhrschlag"
     }
    ],
-   "note": "zvuková otázka, úvod reproduktor"
+   "note": "zvuková otázka, úvod reproduktor",
+   "status": "approved",
+   "publish_at": "2026-12-31T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-tower-sk.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-tower-sk.jpg"
+   ],
+   "tiktok_buffer": "6b33c02f131484acaeff0691"
   },
   {
    "key": "01-02-ig_en",
@@ -94,7 +108,14 @@
      "source_url": "https://gizmodo.com/why-do-so-many-penguins-sound-just-like-donkeys-at-las-1732843829"
     }
    ],
-   "note": "zvuková otázka, úvod reproduktor"
+   "note": "zvuková otázka, úvod reproduktor",
+   "status": "approved",
+   "publish_at": "2027-01-02T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-penguin-en.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-penguin-en.jpg"
+   ],
+   "tiktok_buffer": "6b33c031f825697b2243a8b1"
   },
   {
    "key": "01-02-ig_skcz",
@@ -125,7 +146,14 @@
      "source_url": "https://gizmodo.com/why-do-so-many-penguins-sound-just-like-donkeys-at-las-1732843829"
     }
    ],
-   "note": "zvuková otázka, úvod gramofón"
+   "note": "zvuková otázka, úvod gramofón",
+   "status": "approved",
+   "publish_at": "2027-01-02T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-penguin-cs.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-penguin-cs.jpg"
+   ],
+   "tiktok_buffer": "6b33c032131484acaeff0692"
   },
   {
    "key": "01-04-ig_en",
@@ -174,7 +202,14 @@
      "source_url": "https://gaildamerow.com/what-is-a-hens-egg-song/"
     }
    ],
-   "note": "zvuková otázka, úvod gramofón"
+   "note": "zvuková otázka, úvod gramofón",
+   "status": "approved",
+   "publish_at": "2027-01-04T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cheetah-nokia-hen-en.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cheetah-nokia-hen-en.jpg"
+   ],
+   "tiktok_buffer": "6b33c033929979eff74506be"
   },
   {
    "key": "01-04-ig_skcz",
@@ -223,7 +258,14 @@
      "source_url": "https://gaildamerow.com/what-is-a-hens-egg-song/"
     }
    ],
-   "note": "zvuková otázka, úvod reproduktor"
+   "note": "zvuková otázka, úvod reproduktor",
+   "status": "approved",
+   "publish_at": "2027-01-04T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cheetah-nokia-hen-sk.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cheetah-nokia-hen-sk.jpg"
+   ],
+   "tiktok_buffer": "6b33c03483506ddaddc228fe"
   },
   {
    "key": "01-06-ig_en",
@@ -254,7 +296,14 @@
      "source_url": "https://www.wwf.org.uk/gowild/wild-vids/quick-clips/caught-camera-jaguar"
     }
    ],
-   "note": "zvuková otázka, úvod reproduktor"
+   "note": "zvuková otázka, úvod reproduktor",
+   "status": "approved",
+   "publish_at": "2027-01-06T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-jaguar-en.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-jaguar-en.jpg"
+   ],
+   "tiktok_buffer": "6b33c0352a68e87cc65a1f1f"
   },
   {
    "key": "01-06-ig_skcz",
@@ -285,7 +334,14 @@
      "source_url": "https://www.wwf.org.uk/gowild/wild-vids/quick-clips/caught-camera-jaguar"
     }
    ],
-   "note": "zvuková otázka, úvod gramofón"
+   "note": "zvuková otázka, úvod gramofón",
+   "status": "approved",
+   "publish_at": "2027-01-06T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-jaguar-cs.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-jaguar-cs.jpg"
+   ],
+   "tiktok_buffer": "6b33c036ee76f8b08ef94374"
   },
   {
    "key": "01-08-ig_en",
@@ -316,7 +372,14 @@
      "source_url": "https://www.theconversation.com/explainer-the-doppler-effect-7475"
     }
    ],
-   "note": "zvuková otázka, úvod gramofón"
+   "note": "zvuková otázka, úvod gramofón",
+   "status": "approved",
+   "publish_at": "2027-01-08T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-train-en.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-train-en.jpg"
+   ],
+   "tiktok_buffer": "6b33c037929979eff7450801"
   },
   {
    "key": "01-08-ig_skcz",
@@ -347,7 +410,14 @@
      "source_url": "https://www.theconversation.com/explainer-the-doppler-effect-7475"
     }
    ],
-   "note": "zvuková otázka, úvod reproduktor"
+   "note": "zvuková otázka, úvod reproduktor",
+   "status": "approved",
+   "publish_at": "2027-01-08T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-train-sk.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-train-sk.jpg"
+   ],
+   "tiktok_buffer": "6b33c038816c717eb721f9be"
   },
   {
    "key": "01-10-ig_en",
@@ -378,7 +448,14 @@
      "source_url": "https://en.wikipedia.org/wiki/Dolbear%27s_law"
     }
    ],
-   "note": "zvuková otázka, úvod reproduktor"
+   "note": "zvuková otázka, úvod reproduktor",
+   "status": "approved",
+   "publish_at": "2027-01-10T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cricket-en.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cricket-en.jpg"
+   ],
+   "tiktok_buffer": "6b33c039131484acaeff079a"
   },
   {
    "key": "01-10-ig_skcz",
@@ -409,7 +486,14 @@
      "source_url": "https://en.wikipedia.org/wiki/Dolbear%27s_law"
     }
    ],
-   "note": "zvuková otázka, úvod gramofón"
+   "note": "zvuková otázka, úvod gramofón",
+   "status": "approved",
+   "publish_at": "2027-01-10T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cricket-cs.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cricket-cs.jpg"
+   ],
+   "tiktok_buffer": "6b33c03a8c7ad6599fc7b07d"
   }
  ]
 }

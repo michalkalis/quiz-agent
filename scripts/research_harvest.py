@@ -142,6 +142,9 @@ def appstore_iaps(client, app_id: str, country: str) -> list[dict]:
     return out
 
 
+MAX_BLOCKS = 3  # each refused page already waited minutes in get_json
+
+
 def appstore_reviews(client, corpus, app, countries, pages, log) -> int:
     n = 0
     for country in countries:
@@ -159,7 +162,11 @@ def appstore_reviews(client, corpus, app, countries, pages, log) -> int:
                     time.sleep(0.5)
                 except (httpx.HTTPError, json.JSONDecodeError) as e:
                     log["errors"].append(f"reviews {app['name']}/{country} p{page}: {e!r}")
+                    log["appstore_blocks"] = log.get("appstore_blocks", 0) + 1
+                    if log["appstore_blocks"] >= MAX_BLOCKS:
+                        return n
                     break
+                log["appstore_blocks"] = 0
                 if isinstance(entries, dict):
                     entries = [entries]
                 fresh = 0
@@ -350,7 +357,11 @@ def cmd_harvest(plan, out, only: str | None = None) -> None:
     ):  # re-run one source (e.g. after a rate limit) and keep the other sources' log
         plan = {k: v for k, v in plan.items() if k == only}
         if log_path.exists():
-            log = json.loads(log_path.read_text()) | {only: {}, "errors": []}
+            log = json.loads(log_path.read_text()) | {
+                only: {},
+                "errors": [],
+                "appstore_blocks": 0,
+            }
     with httpx.Client(headers={"User-Agent": UA}, timeout=30) as client:
         if cfg := plan.get("appstore"):
             apps = appstore_find_apps(client, cfg)
@@ -370,6 +381,11 @@ def cmd_harvest(plan, out, only: str | None = None) -> None:
                     cfg.get("pages", 10),
                     log,
                 )
+                if log.get("appstore_blocks", 0) >= MAX_BLOCKS:
+                    log["errors"].append(
+                        f"app store blocked, stopped at {app['name']}: later apps have no new reviews"
+                    )
+                    break
                 print(
                     f"  app store · {app['name'][:40]:40} +{log['appstore'][app['name']]}",
                     flush=True,

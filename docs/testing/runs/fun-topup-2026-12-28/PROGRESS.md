@@ -5,7 +5,7 @@ third of the fun core stock was easy (`matrix-before.txt`). Thinnest in easy: sp
 
 - Scope: 132 new subtopics in sk, cs and en, all asked as easy (`make_themes8.py`). World-famous fictional worlds (Harry Potter, Star Wars,
   classic Disney, The Lord of the Rings, Bond, The Simpsons and similar) are now in the mixed game, as `docs/PRODUCT.md` allows; the list was chosen by the agent.
-- Ukrainian left out: beta only, and 505 prepared questions wait for the founder's yes (#261 — plain, direct questions).
+- Ukrainian left out by mistake: the task list said 505 prepared questions were waiting, but they had been imported on 12-13 and 14 (see wave fun10).
 - Pipeline and rules unchanged from `../fun-topup-2026-12-22/PROGRESS.md`; writer claude-opus-5-6, judge and review claude-opus-5-5, web check claude-sonnet-5-5,
   all on the subscription. `chain8.sh` = generation to merge, then `twins.py` (en first), read by the driver (`driver_drop.py`), `import_wave.sh`.
 
@@ -26,3 +26,11 @@ Easy fun rows are still fewest in sports (sk 37, cs 46), cs history (41), cs mov
   19 % (cs) and 24 % (sk) left as twins instead of about half. Inserted 167, approved 154 (en 44, sk 56, cs 54). Difficulty of the 167: easy 108, medium 59.
 - Both waves together: 789 rows, 736 approved, checked in the production database. Stock after: `matrix-after-fun9.txt`.
 - Easy fun rows in sports now: en 66 (31 before fun8), sk 47 (31), cs 55 (30). Weekly subscription usage 29 %.
+
+## Independent critic, 2026-12-29
+Founder's ask: somebody independent who says what is good, what is bad and what to improve. `apps/quiz-pack-api/scripts/critic_review.py` reads finished
+questions with a different model than the writer and the judges, by ear and without knowing the author; five known-weak questions are hidden in every fifty. It only advises.
+- 736 approved questions: average 3.23 of 5, hidden controls 2.53. Scores 2/3/4/5: 46/481/203/6. Most frequent: too_obvious 147, cliche 87, answer_given_away 41.
+- The critic was not told that easy questions are wanted, so part of too_obvious is by design.
+- Lessons for the next wave are in `lessons.py` (append to LEVEL). Baseline to beat: 3.23.
+- Proposal of 46 questions to archive and 24 to fix: `critic/navrh-uprav.md`. Waits for the founder; nothing in the database has changed.

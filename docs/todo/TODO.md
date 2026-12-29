@@ -32,7 +32,6 @@
 - [ ] **Ukrajinčina** (#231): v bete zapnutá, v App Store vypnutá. Daj ju prejsť rodenému hovorcovi v bete a pošli pripomienky; podľa nich pôjde do App Store aj na web (PR #859). [plán](../issues/issue-231-ukrainian.md)
 - [ ] **92 anglických otázok** (#261 — priame otázky): môžem pustiť späť 92 anglických, ktorým kontrola faktov dala istotu pod 90 % bez konkrétnej chyby? [plán](../issues/issue-261-plain-direct-questions.md)
 - [ ] **Web: 150 otázok zadarmo** (#220 — App Store marketing): web stále sľubuje 30 mesačne, v skutočnosti je ich 150. Povedz „áno“ a zlúčim opravu (PR #1308). [plán](../issues/issue-220-app-store-marketing.md)
-- [ ] **Hodnotenie otázok v dennom kvíze na webe** (#220 — App Store marketing, krok 220.15): po každej otázke „Páčila sa ti otázka?“ Áno alebo Nie. Povedz „áno“ a spustím ho. Oslovovanie médií je odložené, kým ho sám neotvoríš. Do 1. 2. 2027 treba doplniť ďalšie otázky, 12. 1. vyhodnotiť, koľko ľudí dohrá. [plán](../issues/issue-220-app-store-marketing.md)
 - [ ] **Prví testeri mimo rodiny** (#215): schváľ alebo uprav texty na oslovenie organizátorov kvízov a vyber 1 až 2 skupiny na Facebooku. [texty](https://claude.ai/artifact/9TMMNNpifxSEUK12HCu1Bh) · [plán](../issues/issue-215-superfan-testers.md)
 - [ ] **Štítok pri nastaveniach** (#252 — ukrajinčina a nastavenia na Úvode): chceš ho ešte? Úvod sa odvtedy prerobil, odporúčam vynechať. Ostatné z tejto úlohy je v App Store. [plán](../issues/issue-252-uk-feedback-home-labels.md)
 - [ ] **Drobnosti v účtoch**: v Upstash zmaž starú databázu Redis (už ju nič nepoužíva) a v Gmaile si nastav podpis s opičkou. [detail](TODO-details.md)
@@ -40,6 +39,7 @@
 ## Čaká na dátum alebo na Apple
 
 - [ ] **6. 1.: týždenné čerstvé otázky** (#202): 23. 12. beh nič neschválil, lebo decembrový strop kontroly faktov 10 USD je minutý, a slovenčina spadla na filtri modelu. V januári overiť, že prešiel. [plán](../issues/issue-202-weekly-fresh-entertainment-job.md)
+- [ ] **12. 1.: denný kvíz na webe** (#220 — App Store marketing, krok 220.15): naživo od 29. 12. aj s hodnotením otázok. Pozrieť, koľko ľudí dohrá (cieľ 60 %) a ktoré otázky sa nepáčili. Do 1. 2. 2027 doplniť ďalšie dni. Oslovovanie médií je odložené, kým ho neotvorí founder. [plán](../issues/issue-220-app-store-marketing.md)
 - [ ] **Do 31. 1.: výmena extra kategórií** (#242): bežia Harry Potter, filmy, videohry, Vianoce aj trendové kategórie. Pripraviť ďalšiu výmenu a po nej vyhodnotiť, koľko sa hrajú. [plán](../issues/issue-242-extra-categories-rotation.md)
 - [ ] **Koniec januára: hudobné kolo** (#246 — hádanie pesničiek): zopakovať prieskum a pozrieť, či Honk! udržal svoj režim. Dovtedy nič. [rešerš](../research/song-clip-quiz-2026-11-22.md)
 - [ ] **Január: vyhodnotiť prehľad hráča** (#213 — Prehľad hráča a Profil): koľko ľudí otvorilo a zdieľalo prvý mesačný prehľad. Všetko ostatné je hotové. [plán](../issues/issue-213-player-recap-profile.md)

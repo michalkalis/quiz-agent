@@ -29,18 +29,20 @@ FIX = {
  "2c0589ef": (None, ["studeno", "sulc"], None),
  "6aa2f17a": (None, ["vanilkový puding", "šodó"], None),
  "25dba221": (None, ["kondenzácia", "zrazená para"], None),
+ "a4981f44": ("Okolo ktorého horúceho jedla chodí podľa známeho porekadla mačka?", [], None),
  "fd9ae44a": ("Čo má podľa známeho porekadla na hlave človek, ktorý sám nie je bez viny?", [], None),
+ "3ab6c1da": (None, ["Amerika"], None),
  "bcd077d0": (None, [], "vysvetlenie: „mesačný krok“ → „moonwalk“"),
 }
-pull = [r for r in res if r["score"] <= 2]
+# founder, 2026-12-29: "boli aj dobre vyradene niektore otazky, ktore zneli divne alebo neboli zaujimave"; the driver's pick of those
+ODD = "6c77349c 0450a58e cd134246 24cc1e2e 3eb313bf f81406ff ec94cac2 278d091b ff636d1d 37b8dfe4 f21972e6 4a3159d7 cc9b9c1e 8e3704bc".split()
+pull = [by[i] for i in ODD]
 assert not {r["id"][:8] for r in pull} & set(FIX)
 (D / "proposal.json").write_text(json.dumps({
     "archive": [r["id"] for r in pull],
     "fix": [{"id": by[k]["id"], "question": q, "accept": a, "other": o} for k, (q, a, o) in FIX.items()]}, ensure_ascii=False, indent=1))
-L = {"sk": "Slovenské", "cs": "České", "en": "Anglické"}
-m = ["# Návrh úprav po kritikovi, 29. 12.", "", f"Zatiaľ sa nič nezmenilo. Vyradiť: {len(pull)} otázok. Opraviť: {len(FIX)} otázok.", "", "## Vyradiť (dajú sa kedykoľvek vrátiť)"]
-for l in ("sk", "cs", "en"):
-    m += ["", f"### {L[l]}", ""] + [f"- {r['question']} **{r['correct_answer']}**" for r in pull if r["language"] == l]
+m = ["# Návrh úprav otázok, 29. 12.", "", f"Zatiaľ sa nič nezmenilo. Vyradiť: {len(pull)} otázok. Opraviť: {len(FIX)} otázok.", "", "## Vyradiť (dajú sa kedykoľvek vrátiť)", ""]
+m += [f"- {r['question']} **{r['correct_answer']}**" for r in pull]
 m += ["", "## Opraviť"]
 for k, (q, a, o) in FIX.items():
     m += ["", f"- {by[k]['question']} **{by[k]['correct_answer']}**"]

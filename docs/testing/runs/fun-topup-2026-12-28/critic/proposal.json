@@ -1,51 +1,19 @@
 {
  "archive": [
-  "5aded78d-6f12-49fd-b3e7-39c45ae773b4",
-  "320151a1-f7b5-47d1-b2d9-777db2624ad0",
-  "cb1d0f84-b4b9-4dc5-921c-cfeb05a8b448",
-  "ded0e31c-4fb7-42d5-b8fb-8a98c9877850",
-  "c61a8be9-48ec-42a6-abb3-76495861620f",
-  "803a0d7c-a334-4e25-b2e5-fb3c29d8c854",
-  "ecb38d6f-17ce-43d3-b608-b622aa9c75ff",
-  "a3908a0b-61c7-4087-84fe-66005a4c2830",
-  "cf956a77-d067-47c5-98ff-0f8e8ac03912",
-  "717d9c51-a10f-45a0-888b-d72636907fd9",
-  "ec94cac2-6016-49d7-973a-0dbae28de3ab",
-  "f81406ff-8746-449b-9770-4bf3c9f407b3",
-  "278d091b-5056-4f4a-b2ec-f20e51168b8e",
-  "bb825a99-6363-4dff-9e0f-041f22543b6f",
-  "3eb313bf-4630-41c4-8db3-483596d56d77",
-  "37b8dfe4-3c0a-4415-8d96-18d23e93be0f",
-  "e376dfcd-03a9-4f95-99c2-e3fd04143257",
-  "ff636d1d-b0ff-4b81-ad7e-1f48d94f7ce2",
-  "22760826-b6d9-4606-8ce1-1ae96db85acf",
-  "bef8b709-1de3-4cc3-a710-fac809237c42",
-  "e2f1d2c9-b9c4-49aa-8367-01e84706c340",
-  "6bb440ca-d75c-4f21-995c-cee99b0bb2d4",
-  "dbe5ef65-d56a-4f3c-8d3a-92273bd6a4c2",
-  "99e8a09d-93cf-4d2a-a0ab-c0acb3e5d062",
-  "171af259-7995-4703-9474-4683eccbb5bd",
-  "6b8454f5-a37d-410f-8e91-b91f5431403f",
-  "fe72198e-eb66-4ba0-b5c4-d6a4e6f84649",
-  "8e3704bc-4798-4b9e-8377-868793bc3bc0",
-  "c81bc1c6-8496-44c4-acdc-6291c308c3dc",
-  "f21972e6-a5be-4655-bfe1-18341d534764",
-  "cc9b9c1e-ffeb-4361-ba35-c381205e267b",
-  "4a3159d7-523a-4324-a351-b9851543befa",
-  "9b9bd2e8-54cf-4372-a949-de21ad803aeb",
-  "a2dbbfde-6b1b-43db-8d0a-aaeccbdb17ca",
-  "1570f705-8b3d-4d98-aa19-52615ca0201e",
   "6c77349c-5259-49c4-a9a8-80e3951f0443",
   "0450a58e-dcdc-4554-96e6-34ba23f5779a",
-  "24cc1e2e-dd7a-45cd-9ac4-f5b13500a1f2",
   "cd134246-fc47-4d53-8c89-4d2200833c43",
-  "6124899c-58f0-4682-b7c1-172e7b4ce0b6",
-  "a4981f44-99dd-4393-a8e6-72ce3bc3420c",
-  "8d479c23-e7df-4b3a-a43a-a97bfdec224a",
-  "df827579-db2a-49ca-8b43-a52629512c78",
-  "e96cecfe-ce85-4730-b9ed-c9f016462e72",
-  "86df8218-192b-4e6f-8999-3855de6149c8",
-  "3ab6c1da-9121-4779-aa5b-5b2813f4c9c2"
+  "24cc1e2e-dd7a-45cd-9ac4-f5b13500a1f2",
+  "3eb313bf-4630-41c4-8db3-483596d56d77",
+  "f81406ff-8746-449b-9770-4bf3c9f407b3",
+  "ec94cac2-6016-49d7-973a-0dbae28de3ab",
+  "278d091b-5056-4f4a-b2ec-f20e51168b8e",
+  "ff636d1d-b0ff-4b81-ad7e-1f48d94f7ce2",
+  "37b8dfe4-3c0a-4415-8d96-18d23e93be0f",
+  "f21972e6-a5be-4655-bfe1-18341d534764",
+  "4a3159d7-523a-4324-a351-b9851543befa",
+  "cc9b9c1e-ffeb-4361-ba35-c381205e267b",
+  "8e3704bc-4798-4b9e-8377-868793bc3bc0"
  ],
  "fix": [
   {
@@ -210,9 +178,23 @@
    "other": null
   },
   {
+   "id": "a4981f44-99dd-4393-a8e6-72ce3bc3420c",
+   "question": "Okolo ktorého horúceho jedla chodí podľa známeho porekadla mačka?",
+   "accept": [],
+   "other": null
+  },
+  {
    "id": "fd9ae44a-927e-4d5b-8b5c-0df5bcba3478",
    "question": "Čo má podľa známeho porekadla na hlave človek, ktorý sám nie je bez viny?",
    "accept": [],
+   "other": null
+  },
+  {
+   "id": "3ab6c1da-9121-4779-aa5b-5b2813f4c9c2",
+   "question": null,
+   "accept": [
+    "Amerika"
+   ],
    "other": null
   },
   {

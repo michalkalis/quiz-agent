@@ -31,7 +31,7 @@
 - [ ] **Hra spolu počas hovoru** (#230 — hra spolu na diaľku): zavolaj niekomu mimo domu cez WhatsApp, pošli mu odkaz a zahrajte si. Povedz, či počul otázku a či nebola ozvena. [plán](../issues/issue-230-together-remote.md)
 - [ ] **Ukrajinčina** (#231): v bete zapnutá, v App Store vypnutá. Daj ju prejsť rodenému hovorcovi v bete a pošli pripomienky; podľa nich pôjde do App Store aj na web (PR #859). [plán](../issues/issue-231-ukrainian.md)
 - [ ] **92 anglických otázok** (#261 — priame otázky): môžem pustiť späť 92 anglických, ktorým kontrola faktov dala istotu pod 90 % bez konkrétnej chyby? [plán](../issues/issue-261-plain-direct-questions.md)
-- [ ] **Kritik otázok** (#261 — priame otázky): môžem 46 najslabších otázok vyradiť a 24 opraviť? Vyradené sa dajú vrátiť. [zoznam](../testing/runs/fun-topup-2026-12-28/critic/navrh-uprav.md)
+- [ ] **14 otázok vyradiť, 26 opraviť** (#261 — priame otázky): sú kostrbaté alebo nudné, pri opravách ide o znenie a uznané odpovede. Môžem? [zoznam](../testing/runs/fun-topup-2026-12-28/critic/navrh-uprav.md)
 - [ ] **Web: 150 otázok zadarmo** (#220 — App Store marketing): web stále sľubuje 30 mesačne, v skutočnosti je ich 150. Povedz „áno“ a zlúčim opravu (PR #1308). [plán](../issues/issue-220-app-store-marketing.md)
 - [ ] **Denný kvíz na webe bez inštalácie** (#220 — App Store marketing, krok 220.15): rozhodni, či ho postaviť. Prieskum hovorí, že je to najlepší krok k viac stiahnutiam zadarmo. [prieskum](../research/growth-without-video-2026-12-28.md)
 - [ ] **Prví testeri mimo rodiny** (#215): schváľ alebo uprav texty na oslovenie organizátorov kvízov a vyber 1 až 2 skupiny na Facebooku. [texty](https://claude.ai/artifact/9TMMNNpifxSEUK12HCu1Bh) · [plán](../issues/issue-215-superfan-testers.md)

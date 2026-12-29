@@ -1,0 +1,47 @@
+{
+ "drop": [
+  {
+   "id": "bd1b14ec-d42e-4894-b5cc-f0d2b62927f4",
+   "why": "dup_live",
+   "note": "LIVE already has the Sicily as a ball by the toe of the Italian boot question"
+  },
+  {
+   "id": "350bb171-83cd-49eb-b69d-2a97375c1948",
+   "why": "dup_set",
+   "note": "Same Havana fact as 9ecf3e59, which has the clearer question and explanation"
+  },
+  {
+   "id": "f29cbe04-8fb4-4cec-8f21-652b052fd16d",
+   "why": "dup_set",
+   "note": "Same camel fat fact as 0ff5f697, which is shorter and has the better source"
+  },
+  {
+   "id": "b52a4c8a-40df-4b52-b98c-3e86cd29c0dc",
+   "why": "off_category",
+   "note": "A language question, not geography. The 'don't be offended' joke also leans on a Russian-language meaning."
+  }
+ ],
+ "keep": [
+  "606adf3f-e7e3-483f-bce9-14526804087f",
+  "97c70559-68bc-4548-a08f-5c6bdc014ac7",
+  "5029883f-324c-43fb-8061-f10eff308890",
+  "f0d6c5bf-27cb-495b-9152-1d13ba23f9e7",
+  "63d26cd2-c675-43b2-81fb-002a5b6465c1",
+  "c32b2dd4-0d4a-4808-88ed-47b767e86d28",
+  "970ed29c-9a95-4545-8b9a-654d50cc2342",
+  "9ecf3e59-3022-4ae8-83fb-41af876ced2d",
+  "2ea4e4ed-77c5-4626-be6e-c281b949b8dc",
+  "9380278a-cf17-4e0b-8f51-032d36b3c8c5",
+  "af68d8d6-f55f-48f3-8799-89ae1cd6e4f9",
+  "90e2d1c1-631c-421a-b0a4-932926ea02ea",
+  "098a7bf6-60ec-471f-87a1-5c257af51133",
+  "a5320d76-93ec-46c9-bdf0-b260b83b04f9",
+  "90329993-ac63-4b4e-b9d9-d936b2488f34",
+  "1a8530e3-9644-45a8-a977-2559c5627896",
+  "98e35ffc-c742-4b43-b235-c4872d83fd89",
+  "a2c91760-604d-4c54-8a88-38bb06cdf6d9",
+  "086e68c3-61b9-4802-913b-9ba719670083",
+  "96c8650f-0c5c-4aae-9f5e-dee1692eab6c",
+  "0ff5f697-4fbb-4af8-9a4c-bc316e4fb96c"
+ ]
+}

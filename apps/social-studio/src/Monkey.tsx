@@ -12,18 +12,7 @@ const PUPILS = [
 	{cx: 123, cy: 103},
 ];
 
-/** Drawn over the ears of the master SVG (sound reels: "you listen here"). */
-const Headphones = () => (
-	<g>
-		<path d="M26 96 C26 38 60 10 100 10 C140 10 174 38 174 96" fill="none" stroke="#111216" strokeWidth={11} strokeLinecap="round" />
-		<rect x={12} y={84} width={27} height={50} rx={13} fill="#111216" />
-		<rect x={161} y={84} width={27} height={50} rx={13} fill="#111216" />
-		<rect x={18} y={96} width={7} height={26} rx={3.5} fill="#FFFFFF" />
-		<rect x={175} y={96} width={7} height={26} rx={3.5} fill="#FFFFFF" />
-	</g>
-);
-
-export const Monkey: React.FC<{size: number; mood?: Mood; delay?: number; headphones?: boolean}> = ({size, mood = 'idle', delay = 0, headphones = false}) => {
+export const Monkey: React.FC<{size: number; mood?: Mood; delay?: number}> = ({size, mood = 'idle', delay = 0}) => {
 	const frame = useCurrentFrame() - delay;
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
@@ -55,7 +44,6 @@ export const Monkey: React.FC<{size: number; mood?: Mood; delay?: number; headph
 				</g>
 			))}
 			<g dangerouslySetInnerHTML={{__html: MASCOT_FACE}} />
-			{headphones ? <Headphones /> : null}
 		</svg>
 	);
 };

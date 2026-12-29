@@ -2,17 +2,17 @@
 	"week": "2026-W53-sounds",
 	"monday": "2026-12-28",
 	"posts": [
-		{"date": "2026-12-31", "account": "ig_en", "language": "en", "look": "box", "sounds": ["tower"]},
-		{"date": "2026-12-31", "account": "ig_skcz", "language": "sk", "look": "photo", "sounds": ["tower"]},
-		{"date": "2027-01-02", "account": "ig_en", "language": "en", "look": "photo", "sounds": ["penguin"]},
-		{"date": "2027-01-02", "account": "ig_skcz", "language": "cs", "look": "box", "sounds": ["penguin"]},
-		{"date": "2027-01-04", "account": "ig_en", "language": "en", "look": "box", "sounds": ["cheetah", "nokia", "hen"]},
-		{"date": "2027-01-04", "account": "ig_skcz", "language": "sk", "look": "photo", "sounds": ["cheetah", "nokia", "hen"]},
-		{"date": "2027-01-06", "account": "ig_en", "language": "en", "look": "photo", "sounds": ["jaguar"]},
-		{"date": "2027-01-06", "account": "ig_skcz", "language": "cs", "look": "box", "sounds": ["jaguar"]},
-		{"date": "2027-01-08", "account": "ig_en", "language": "en", "look": "box", "sounds": ["train"]},
-		{"date": "2027-01-08", "account": "ig_skcz", "language": "sk", "look": "photo", "sounds": ["train"]},
-		{"date": "2027-01-10", "account": "ig_en", "language": "en", "look": "photo", "sounds": ["cricket"]},
-		{"date": "2027-01-10", "account": "ig_skcz", "language": "cs", "look": "box", "sounds": ["cricket"]}
+		{"date": "2026-12-31", "account": "ig_en", "language": "en", "source": "gramophone", "sounds": ["tower"]},
+		{"date": "2026-12-31", "account": "ig_skcz", "language": "sk", "source": "speaker", "sounds": ["tower"]},
+		{"date": "2027-01-02", "account": "ig_en", "language": "en", "source": "speaker", "sounds": ["penguin"]},
+		{"date": "2027-01-02", "account": "ig_skcz", "language": "cs", "source": "gramophone", "sounds": ["penguin"]},
+		{"date": "2027-01-04", "account": "ig_en", "language": "en", "source": "gramophone", "sounds": ["cheetah", "nokia", "hen"]},
+		{"date": "2027-01-04", "account": "ig_skcz", "language": "sk", "source": "speaker", "sounds": ["cheetah", "nokia", "hen"]},
+		{"date": "2027-01-06", "account": "ig_en", "language": "en", "source": "speaker", "sounds": ["jaguar"]},
+		{"date": "2027-01-06", "account": "ig_skcz", "language": "cs", "source": "gramophone", "sounds": ["jaguar"]},
+		{"date": "2027-01-08", "account": "ig_en", "language": "en", "source": "gramophone", "sounds": ["train"]},
+		{"date": "2027-01-08", "account": "ig_skcz", "language": "sk", "source": "speaker", "sounds": ["train"]},
+		{"date": "2027-01-10", "account": "ig_en", "language": "en", "source": "speaker", "sounds": ["cricket"]},
+		{"date": "2027-01-10", "account": "ig_skcz", "language": "cs", "source": "gramophone", "sounds": ["cricket"]}
 	]
 }

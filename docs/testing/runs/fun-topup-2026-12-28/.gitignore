@@ -3,3 +3,7 @@ live/
 verify/
 judge/input-*.json
 logs/
+critic/rows-*.json
+critic/controls.json
+critic/*.parts/
+__pycache__/

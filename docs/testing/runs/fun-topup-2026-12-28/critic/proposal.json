@@ -1,0 +1,225 @@
+{
+ "archive": [
+  "5aded78d-6f12-49fd-b3e7-39c45ae773b4",
+  "320151a1-f7b5-47d1-b2d9-777db2624ad0",
+  "cb1d0f84-b4b9-4dc5-921c-cfeb05a8b448",
+  "ded0e31c-4fb7-42d5-b8fb-8a98c9877850",
+  "c61a8be9-48ec-42a6-abb3-76495861620f",
+  "803a0d7c-a334-4e25-b2e5-fb3c29d8c854",
+  "ecb38d6f-17ce-43d3-b608-b622aa9c75ff",
+  "a3908a0b-61c7-4087-84fe-66005a4c2830",
+  "cf956a77-d067-47c5-98ff-0f8e8ac03912",
+  "717d9c51-a10f-45a0-888b-d72636907fd9",
+  "ec94cac2-6016-49d7-973a-0dbae28de3ab",
+  "f81406ff-8746-449b-9770-4bf3c9f407b3",
+  "278d091b-5056-4f4a-b2ec-f20e51168b8e",
+  "bb825a99-6363-4dff-9e0f-041f22543b6f",
+  "3eb313bf-4630-41c4-8db3-483596d56d77",
+  "37b8dfe4-3c0a-4415-8d96-18d23e93be0f",
+  "e376dfcd-03a9-4f95-99c2-e3fd04143257",
+  "ff636d1d-b0ff-4b81-ad7e-1f48d94f7ce2",
+  "22760826-b6d9-4606-8ce1-1ae96db85acf",
+  "bef8b709-1de3-4cc3-a710-fac809237c42",
+  "e2f1d2c9-b9c4-49aa-8367-01e84706c340",
+  "6bb440ca-d75c-4f21-995c-cee99b0bb2d4",
+  "dbe5ef65-d56a-4f3c-8d3a-92273bd6a4c2",
+  "99e8a09d-93cf-4d2a-a0ab-c0acb3e5d062",
+  "171af259-7995-4703-9474-4683eccbb5bd",
+  "6b8454f5-a37d-410f-8e91-b91f5431403f",
+  "fe72198e-eb66-4ba0-b5c4-d6a4e6f84649",
+  "8e3704bc-4798-4b9e-8377-868793bc3bc0",
+  "c81bc1c6-8496-44c4-acdc-6291c308c3dc",
+  "f21972e6-a5be-4655-bfe1-18341d534764",
+  "cc9b9c1e-ffeb-4361-ba35-c381205e267b",
+  "4a3159d7-523a-4324-a351-b9851543befa",
+  "9b9bd2e8-54cf-4372-a949-de21ad803aeb",
+  "a2dbbfde-6b1b-43db-8d0a-aaeccbdb17ca",
+  "1570f705-8b3d-4d98-aa19-52615ca0201e",
+  "6c77349c-5259-49c4-a9a8-80e3951f0443",
+  "0450a58e-dcdc-4554-96e6-34ba23f5779a",
+  "24cc1e2e-dd7a-45cd-9ac4-f5b13500a1f2",
+  "cd134246-fc47-4d53-8c89-4d2200833c43",
+  "6124899c-58f0-4682-b7c1-172e7b4ce0b6",
+  "a4981f44-99dd-4393-a8e6-72ce3bc3420c",
+  "8d479c23-e7df-4b3a-a43a-a97bfdec224a",
+  "df827579-db2a-49ca-8b43-a52629512c78",
+  "e96cecfe-ce85-4730-b9ed-c9f016462e72",
+  "86df8218-192b-4e6f-8999-3855de6149c8",
+  "3ab6c1da-9121-4779-aa5b-5b2813f4c9c2"
+ ],
+ "fix": [
+  {
+   "id": "118b1a26-0cc3-47c2-9fd4-88a5b4f92b47",
+   "question": "Which farm animal flew in a hot-air balloon with a duck and a rooster in 1783?",
+   "accept": [],
+   "other": null
+  },
+  {
+   "id": "33eab814-b80c-4ebe-84ca-dd857ef79843",
+   "question": "Which holiday did the deeply religious Pilgrims refuse to celebrate?",
+   "accept": [],
+   "other": null
+  },
+  {
+   "id": "379ec8c3-46f7-4f84-b50b-13cbff36710a",
+   "question": "Some Prohibition bootleggers wore shoes that left which animal's footprints?",
+   "accept": [],
+   "other": null
+  },
+  {
+   "id": "b6350d4a-aea8-4279-9613-1df0422b93b0",
+   "question": "Mozart wrote piano variations on the tune of which nursery rhyme?",
+   "accept": [],
+   "other": null
+  },
+  {
+   "id": "6b579dea-bfeb-42c0-8bfd-ef5248036ba7",
+   "question": "Which common sweet can't you buy in Disneyland's shops?",
+   "accept": [
+    "Gum"
+   ],
+   "other": null
+  },
+  {
+   "id": "be2b5034-d5b0-4938-9bc2-4fcf31004074",
+   "question": "What shape is painted across David Bowie's face on the cover of Aladdin Sane?",
+   "accept": [
+    "Lightning"
+   ],
+   "other": null
+  },
+  {
+   "id": "1da510f6-eba9-4ef0-9c9e-a4dd6289cf64",
+   "question": "Which South African president wore a rugby shirt to hand over the 1995 Rugby World Cup trophy?",
+   "accept": [],
+   "other": null
+  },
+  {
+   "id": "f7eb757a-944f-4c70-b6f6-8e6b981b1c12",
+   "question": "What are there two of in the sky above Luke Skywalker's home planet?",
+   "accept": [],
+   "other": null
+  },
+  {
+   "id": "8b5aab60-6916-4b60-a622-469e65004236",
+   "question": "Which machine from a shop counter can you hear at the start of Pink Floyd's song Money?",
+   "accept": [
+    "A till"
+   ],
+   "other": null
+  },
+  {
+   "id": "c8e44a8c-d933-4385-aaca-990e447c421c",
+   "question": null,
+   "accept": [],
+   "other": "vysvetlenie: „about 33 kilometres“ → „about 21 miles, or 33 kilometres,“"
+  },
+  {
+   "id": "3a74445b-cd11-4fd9-9e2e-d12589a1470f",
+   "question": null,
+   "accept": [],
+   "other": "možnosť „A grocery shop“ → „A grocery store“"
+  },
+  {
+   "id": "14eb4e0e-785a-44c0-a751-b3eac7c7251e",
+   "question": null,
+   "accept": [
+    "Oil drums"
+   ],
+   "other": null
+  },
+  {
+   "id": "cbb8a104-7527-4c89-921c-4b9d3762c49b",
+   "question": null,
+   "accept": [
+    "Young men",
+    "Men"
+   ],
+   "other": null
+  },
+  {
+   "id": "5a64e865-6ea9-4c0d-8705-e8c5900191c4",
+   "question": null,
+   "accept": [
+    "Cinnamon buns"
+   ],
+   "other": null
+  },
+  {
+   "id": "3624ebb7-8d21-49d3-97bb-f68b2975f356",
+   "question": null,
+   "accept": [
+    "Na předním skle"
+   ],
+   "other": "odpoveď „Na předním skle“ → „Na čelním skle“"
+  },
+  {
+   "id": "fdc52d54-b12a-4e3c-8f59-badb2c5bfdab",
+   "question": "Přes co skákaly holky, když si to dvě kamarádky natáhly kolem kotníků?",
+   "accept": [],
+   "other": null
+  },
+  {
+   "id": "791cf1dd-0c81-40d5-9661-030b7007f730",
+   "question": null,
+   "accept": [],
+   "other": "možnosť „Svědek“ → „Hostinský“ (svedok niekde naozaj platí)"
+  },
+  {
+   "id": "53a677db-543f-4804-9dc5-024b33c665b7",
+   "question": null,
+   "accept": [
+    "Zajíc"
+   ],
+   "other": null
+  },
+  {
+   "id": "f6cd53d2-d159-496e-8d4e-3501d14d0dc3",
+   "question": null,
+   "accept": [
+    "Mísa",
+    "Tác"
+   ],
+   "other": null
+  },
+  {
+   "id": "2c0589ef-8e5e-47b1-8123-c5300e3a3167",
+   "question": null,
+   "accept": [
+    "studeno",
+    "sulc"
+   ],
+   "other": null
+  },
+  {
+   "id": "6aa2f17a-1202-4350-b313-b1c3267d08a9",
+   "question": null,
+   "accept": [
+    "vanilkový puding",
+    "šodó"
+   ],
+   "other": null
+  },
+  {
+   "id": "25dba221-2b76-4431-b900-195637b009d2",
+   "question": null,
+   "accept": [
+    "kondenzácia",
+    "zrazená para"
+   ],
+   "other": null
+  },
+  {
+   "id": "fd9ae44a-927e-4d5b-8b5c-0df5bcba3478",
+   "question": "Čo má podľa známeho porekadla na hlave človek, ktorý sám nie je bez viny?",
+   "accept": [],
+   "other": null
+  },
+  {
+   "id": "bcd077d0-02aa-4742-b7a6-a9e9c8e6dda3",
+   "question": null,
+   "accept": [],
+   "other": "vysvetlenie: „mesačný krok“ → „moonwalk“"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # #261 — 500 plain, direct Ukrainian questions (2026-12-13)
 
-Dry run of #261 (plain, direct questions) at full batch size. The result is `merged-uk.json`, 505 native Ukrainian questions. Nothing was imported into any database, nothing was written to production, and no paid API was called.
+Dry run of #261 (plain, direct questions) at full batch size. The result is `merged-uk.json`, 505 native Ukrainian questions. The batch run itself wrote nothing to a database. **Imported to production afterwards, on 2026-12-13 and 14** (status 2026-12-29: 266 approved, 155 pending_review, 84 archived).
 
 ## How it was run
 
@@ -87,4 +87,4 @@ Weekly limit (all models): 21 % at the start of the run, 31 % when generation en
 
 ## Import
 
-`run_import.sh` imports `merged-uk.json` into production through an SSH tunnel. It runs as a dry run by default and was **not** executed. When to import is the founder's call: with `--execute`, rows that pass every uk gate and the fact-check become approved, and the rest stay `pending_review`.
+`run_import.sh` imports `merged-uk.json` into production through an SSH tunnel. It runs as a dry run by default. All 505 rows are in production since 2026-12-14. With `--execute`, rows that pass every uk gate and the fact-check become approved, and the rest stay `pending_review`.

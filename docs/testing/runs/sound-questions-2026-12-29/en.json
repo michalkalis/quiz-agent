@@ -1,7 +1,7 @@
 [
  {
   "id": "029bfdb2-12f0-5307-a814-9a1e416b4d96",
-  "question": "This melody dates from 1861. Almost a hundred years later Elvis Presley sang a love song to it. Which one?",
+  "question": "Which Elvis Presley hit has this melody?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-16.mp3",
   "correct_answer": "Love Me Tender",
@@ -18,7 +18,7 @@
  },
  {
   "id": "4873777d-de8f-565d-9934-df60e2cd696e",
-  "question": "In 2019 Maroon 5 built a hit on this Baroque piece. Which hit?",
+  "question": "Which Maroon 5 hit was made from this piece?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-17.mp3",
   "correct_answer": "Memories",
@@ -35,7 +35,7 @@
  },
  {
   "id": "bb281261-d33f-51f1-9cf6-2f1f0c657f33",
-  "question": "We played this cheerful song sadly. When do people usually sing it?",
+  "question": "When do people sing this song?",
   "type": "audio",
   "media_url": "/api/v1/sounds/clip-18.mp3",
   "correct_answer": "At a birthday",

@@ -139,7 +139,7 @@ Kandidáti na štart (nie finál, doplní 220.2):
 
 - [~] **220.15 Denný kvíz na webe a oslovenie** · agent, founder schvaľuje spustenie
   Prieskum 2026-12-28: [rast bez natáčania](../research/growth-without-video-2026-12-28.md). Brzdí nás dosah, nie cena. Founder 2026-12-29: postaviť, po slovensky a česky.
-  Hotové v PR: `/sk/denny-kviz/` a `/cs/denni-kviz/`, päť otázok denne na ťuknutie, vysvetlenie a zdroj, výsledok na zdieľanie bez prezradenia odpovedí, iPhone vedie do App Store (kampaň `web_<lang>_daily`). Zásoba 36 dní v každom jazyku z vĺn fun8 a fun9 (len otázky schválené v produkcii, nesprávne možnosti napísal agent), od 30. 12.; po 3. 2. 2027 sa začne opakovať, dovtedy pridať ďalšie dni. Anonymné počítadlá `web_daily` (otvorené, dohrané, zdieľané, App Store) potrebujú nasadenie servera.
+  Hotové v PR: `/sk/denny-kviz/` a `/cs/denni-kviz/`, päť otázok denne na ťuknutie, vysvetlenie a zdroj, výsledok na zdieľanie bez prezradenia odpovedí, iPhone vedie do App Store (kampaň `web_<lang>_daily`). Zásoba 34 dní v každom jazyku z vĺn fun8 a fun9 (len otázky schválené v produkcii, bez tých, ktoré kritik 29. 12. navrhol vyradiť alebo opraviť; nesprávne možnosti napísal agent), od 30. 12.; po 1. 2. 2027 sa začne opakovať, dovtedy pridať ďalšie dni. Anonymné počítadlá `web_daily` (otvorené, dohrané, zdieľané, App Store) potrebujú nasadenie servera.
   Ostáva: founder pozrie stránku, potom zlúčiť (tým je naživo), nasadiť server, po jeho súhlase poslať oslovenia. Po 2 týždňoch vyhodnotiť (cieľ 60 % dohrá).
 
 ## Otázky pre foundera

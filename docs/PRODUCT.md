@@ -45,6 +45,11 @@ Quality of the questions is the product. It may not drop to save cost or to suit
 
 - **A question is good when an ordinary adult can know or guess it and the answer pleases them.** Leave out lesser known facts, award lists and film crews. Fewer questions are better than dull ones.
 - **Direct wording.** One plain sentence; about one in five may have a short context first. The surprise belongs in the choice of fact and in the explanation. Why: the question is heard once, not read twice.
+- **No decoration, nothing untrue** (founder, 2026-12-29). Applies to every new question, sound and song questions included, and to questions in posts and videos.
+  - Ask the thing itself. No comparison or "as if" image, no mood words, no scene, no second fact, no talking to the player. Not "It sounds as if someone were sawing wood. Which big cat is it?" but "Which big cat makes this sound?"
+  - Every sentence in the question has to be literally true. A song or a singer does not "advise you" to do anything.
+  - Keep a detail only if the question would otherwise have more than one right answer or could not be understood. Test: take it out; if the same one answer is still right, leave it out.
+  - Why: decoration tires and puts people off, and false claims cost trust.
 - **No clue that gives the answer away, no ambiguity, no clichés.**
 - **The mixed game is about half easy, and hard questions stay a small share** (founder, 2026-12-25). New questions follow the same balance. Why: people stay when they get answers right. The exact split is a detail of the code.
 - **Difficulty is measured, not guessed.** Labels come from an independent blind rating, not from the author. If the chosen difficulty runs out, serve another one quietly and log it.

@@ -1,0 +1,662 @@
+{
+ "8e3704bc-4798-4b9e-8377-868793bc3bc0": {
+  "id": "8e3704bc-4798-4b9e-8377-868793bc3bc0",
+  "language": "en",
+  "category": "entertainment",
+  "review_status": "approved",
+  "question": "In a famous YouTube video, which part of his big brother does baby Charlie bite?",
+  "possible_answers": null,
+  "correct_answer": "His finger",
+  "alternative_answers": [
+   "Finger",
+   "A finger",
+   "Harry's finger"
+  ],
+  "headline_answer": null,
+  "explanation": "Big brother Harry puts his finger in Charlie's mouth, and Charlie bites down on it."
+ },
+ "25dba221-2b76-4431-b900-195637b009d2": {
+  "id": "25dba221-2b76-4431-b900-195637b009d2",
+  "language": "sk",
+  "category": "sports",
+  "review_status": "approved",
+  "question": "Z čoho býva stan ráno zvnútra mokrý, aj keď v noci nepršalo?",
+  "possible_answers": null,
+  "correct_answer": "z nášho dychu",
+  "alternative_answers": [
+   "z dychu",
+   "z dýchania",
+   "dych",
+   "z vydychovanej pary",
+   "zo zrazenej pary",
+   "kondenzácia",
+   "z kondenzácie"
+  ],
+  "headline_answer": null,
+  "explanation": "Vo vydychovanom vzduchu je vodná para. Tá sa na chladnej stene stanu zráža na kvapky, preto pomáha stan vetrať."
+ },
+ "278d091b-5056-4f4a-b2ec-f20e51168b8e": {
+  "id": "278d091b-5056-4f4a-b2ec-f20e51168b8e",
+  "language": "cs",
+  "category": "sports",
+  "review_status": "approved",
+  "question": "Jaká plavidla z klád projížděla propustmi vltavských jezů dávno před vodáky?",
+  "possible_answers": null,
+  "correct_answer": "Vory",
+  "alternative_answers": [
+   "vor",
+   "dřevěné vory",
+   "vory"
+  ],
+  "headline_answer": null,
+  "explanation": "Voraři po Vltavě plavili dřevo svázané do vorů a jezy překonávali právě propustmi."
+ },
+ "fd9ae44a-927e-4d5b-8b5c-0df5bcba3478": {
+  "id": "fd9ae44a-927e-4d5b-8b5c-0df5bcba3478",
+  "language": "sk",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Čo má podľa známeho rčenia na hlave človek, ktorý sám nie je bez viny?",
+  "possible_answers": null,
+  "correct_answer": "maslo",
+  "alternative_answers": [
+   "má maslo na hlave",
+   "maslo na hlave"
+  ],
+  "headline_answer": null,
+  "explanation": "Keď má niekto maslo na hlave, má sám niečo na svedomí."
+ },
+ "6c77349c-5259-49c4-a9a8-80e3951f0443": {
+  "id": "6c77349c-5259-49c4-a9a8-80e3951f0443",
+  "language": "sk",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Ktoré zviera urobí z komára človek, ktorý rád preháňa?",
+  "possible_answers": null,
+  "correct_answer": "somára",
+  "alternative_answers": [
+   "somár",
+   "osla",
+   "osol"
+  ],
+  "headline_answer": null,
+  "explanation": "Robiť z komára somára znamená zveličovať, teda urobiť z maličkosti veľkú vec."
+ },
+ "a4981f44-99dd-4393-a8e6-72ce3bc3420c": {
+  "id": "a4981f44-99dd-4393-a8e6-72ce3bc3420c",
+  "language": "sk",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Okolo ktorého horúceho jedla chodí podľa známeho rčenia mačka?",
+  "possible_answers": null,
+  "correct_answer": "okolo kaše",
+  "alternative_answers": [
+   "kaša",
+   "kaše",
+   "horúca kaša",
+   "okolo horúcej kaše"
+  ],
+  "headline_answer": null,
+  "explanation": "Ako mačka okolo horúcej kaše chodí ten, kto sa bojí povedať nepríjemnú vec priamo."
+ },
+ "cd134246-fc47-4d53-8c89-4d2200833c43": {
+  "id": "cd134246-fc47-4d53-8c89-4d2200833c43",
+  "language": "sk",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Čo do teba hodil ten, komu to máš podľa príslovia vrátiť chlebom?",
+  "possible_answers": null,
+  "correct_answer": "kameň",
+  "alternative_answers": [
+   "kameňom",
+   "skala",
+   "kameň do teba"
+  ],
+  "headline_answer": null,
+  "explanation": "Príslovie znie: Kto do teba kameňom, ty do neho chlebom. Radí odplatiť zlo dobrom."
+ },
+ "0450a58e-dcdc-4554-96e6-34ba23f5779a": {
+  "id": "0450a58e-dcdc-4554-96e6-34ba23f5779a",
+  "language": "sk",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Z akého kovu má podľa príslovia remeslo dno?",
+  "possible_answers": null,
+  "correct_answer": "zo zlata",
+  "alternative_answers": [
+   "zlato",
+   "zlaté",
+   "zlaté dno"
+  ],
+  "headline_answer": null,
+  "explanation": "Remeslo má zlaté dno. Príslovie hovorí, že kto ovláda remeslo, ten sa ním dobre uživí."
+ },
+ "6aa2f17a-1202-4350-b313-b1c3267d08a9": {
+  "id": "6aa2f17a-1202-4350-b313-b1c3267d08a9",
+  "language": "sk",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Čím sa polievajú dukátové buchtičky?",
+  "possible_answers": null,
+  "correct_answer": "vanilkovým krémom",
+  "alternative_answers": [
+   "vanilkový krém",
+   "vanilkovou omáčkou",
+   "vanilková omáčka",
+   "vanilkovým pudingom",
+   "vanilkový puding",
+   "pudingom",
+   "krémom",
+   "vanilkou",
+   "šodó"
+  ],
+  "headline_answer": null,
+  "explanation": "Dukátové buchtičky sú malé kúsky kysnutého cesta, ktoré sa podávajú s teplým vanilkovým krémom. Pomenovali ich podľa dukátov, teda zlatých mincí."
+ },
+ "118b1a26-0cc3-47c2-9fd4-88a5b4f92b47": {
+  "id": "118b1a26-0cc3-47c2-9fd4-88a5b4f92b47",
+  "language": "en",
+  "category": "history",
+  "review_status": "approved",
+  "question": "Which woolly farm animal flew in a hot-air balloon with a duck and a rooster in 1783?",
+  "possible_answers": null,
+  "correct_answer": "A sheep",
+  "alternative_answers": [
+   "Sheep",
+   "Lamb"
+  ],
+  "headline_answer": null,
+  "explanation": "The Montgolfier brothers sent the three animals up from Versailles in France, and they came down alive."
+ },
+ "b6350d4a-aea8-4279-9613-1df0422b93b0": {
+  "id": "b6350d4a-aea8-4279-9613-1df0422b93b0",
+  "language": "en",
+  "category": "history",
+  "review_status": "approved",
+  "question": "Mozart wrote piano variations on the tune of which children's bedtime song?",
+  "possible_answers": null,
+  "correct_answer": "Twinkle, Twinkle, Little Star",
+  "alternative_answers": [
+   "Twinkle Twinkle",
+   "Ah vous dirai-je, Maman",
+   "The Alphabet Song",
+   "Baa, Baa, Black Sheep"
+  ],
+  "headline_answer": null,
+  "explanation": "Mozart knew the tune as a French song called Ah vous dirai-je, Maman, and he wrote twelve piano variations on it."
+ },
+ "cbb8a104-7527-4c89-921c-4b9d3762c49b": {
+  "id": "cbb8a104-7527-4c89-921c-4b9d3762c49b",
+  "language": "en",
+  "category": "history",
+  "review_status": "approved",
+  "question": "In Shakespeare's day, who played female roles like Juliet on the London stage?",
+  "possible_answers": null,
+  "correct_answer": "Boys",
+  "alternative_answers": [
+   "Men",
+   "Young men",
+   "Male actors",
+   "Boy actors",
+   "Teenage boys"
+  ],
+  "headline_answer": null,
+  "explanation": "Women did not act in the professional theatre companies of Shakespeare's England, so boys and young men played parts like Juliet."
+ },
+ "3ab6c1da-9121-4779-aa5b-5b2813f4c9c2": {
+  "id": "3ab6c1da-9121-4779-aa5b-5b2813f4c9c2",
+  "language": "sk",
+  "category": "geography-world",
+  "review_status": "approved",
+  "question": "Na ktorom svetadiele sa narodil pápež František?",
+  "possible_answers": null,
+  "correct_answer": "Južná Amerika",
+  "alternative_answers": [
+   "v Južnej Amerike",
+   "juhoamerický svetadiel"
+  ],
+  "headline_answer": null,
+  "explanation": "Pápež František sa narodil v Buenos Aires, hlavnom meste Argentíny."
+ },
+ "3eb313bf-4630-41c4-8db3-483596d56d77": {
+  "id": "3eb313bf-4630-41c4-8db3-483596d56d77",
+  "language": "cs",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Které zvíře podle rčení dělá z komára ten, kdo přehání?",
+  "possible_answers": null,
+  "correct_answer": "Velblouda",
+  "alternative_answers": [
+   "velbloud"
+  ],
+  "headline_answer": null,
+  "explanation": "Dělat z komára velblouda znamená udělat z maličkosti velký problém."
+ },
+ "bcd077d0-02aa-4742-b7a6-a9e9c8e6dda3": {
+  "id": "bcd077d0-02aa-4742-b7a6-a9e9c8e6dda3",
+  "language": "sk",
+  "category": "entertainment",
+  "review_status": "approved",
+  "question": "Ktorý doplnok nosil Michael Jackson na pódiu iba jeden, hoci sa predáva v pároch?",
+  "possible_answers": null,
+  "correct_answer": "rukavica",
+  "alternative_answers": [
+   "rukavicu",
+   "jedna rukavica",
+   "biela rukavica",
+   "trblietavá rukavica"
+  ],
+  "headline_answer": null,
+  "explanation": "Trblietavú rukavicu mal na jednej ruke aj vtedy, keď v televízii predviedol svoj slávny mesačný krok."
+ },
+ "14eb4e0e-785a-44c0-a751-b3eac7c7251e": {
+  "id": "14eb4e0e-785a-44c0-a751-b3eac7c7251e",
+  "language": "en",
+  "category": "geography-world",
+  "review_status": "approved",
+  "question": "What containers are Caribbean steel drums traditionally made from?",
+  "possible_answers": null,
+  "correct_answer": "Oil barrels",
+  "alternative_answers": [
+   "Oil drums",
+   "Barrels",
+   "Metal barrels",
+   "Oil cans",
+   "55-gallon drums"
+  ],
+  "headline_answer": null,
+  "explanation": "The instrument comes from Trinidad and Tobago, where players hammered the ends of oil barrels into shape to make different notes."
+ },
+ "c8e44a8c-d933-4385-aaca-990e447c421c": {
+  "id": "c8e44a8c-d933-4385-aaca-990e447c421c",
+  "language": "en",
+  "category": "geography-world",
+  "review_status": "approved",
+  "question": "True or false: on a clear day, you can see France from England with the naked eye.",
+  "possible_answers": {
+   "a": "True",
+   "b": "False"
+  },
+  "correct_answer": "True",
+  "alternative_answers": [],
+  "headline_answer": null,
+  "explanation": "From the White Cliffs of Dover you can see the French coast on a clear day. The Channel is only about 33 kilometres wide there."
+ },
+ "ff636d1d-b0ff-4b81-ad7e-1f48d94f7ce2": {
+  "id": "ff636d1d-b0ff-4b81-ad7e-1f48d94f7ce2",
+  "language": "cs",
+  "category": "movies-music",
+  "review_status": "approved",
+  "question": "Co hobiti obvykle nenosí na nohou?",
+  "possible_answers": null,
+  "correct_answer": "Boty",
+  "alternative_answers": [
+   "Obuv",
+   "Žádné boty",
+   "Chodí bosi"
+  ],
+  "headline_answer": null,
+  "explanation": "Hobiti mají tuhá chodidla a na nohou husté kudrnaté chlupy, takže chodí většinou bosi."
+ },
+ "3624ebb7-8d21-49d3-97bb-f68b2975f356": {
+  "id": "3624ebb7-8d21-49d3-97bb-f68b2975f356",
+  "language": "cs",
+  "category": "movies-music",
+  "review_status": "approved",
+  "question": "Na které části karoserie mají postavy z animovaného filmu Auta oči?",
+  "possible_answers": null,
+  "correct_answer": "Na předním skle",
+  "alternative_answers": [
+   "přední sklo",
+   "čelní sklo",
+   "na čelním skle",
+   "na skle",
+   "na okně"
+  ],
+  "headline_answer": null,
+  "explanation": "Blesk McQueen i jeho kamarádi mají oči na čelním skle, i když by u auta člověk čekal spíš světlomety."
+ },
+ "791cf1dd-0c81-40d5-9661-030b7007f730": {
+  "id": "791cf1dd-0c81-40d5-9661-030b7007f730",
+  "language": "cs",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Kdo podle tradice zaplatí v hospodě útratu, když kamarádi na svatbě unesou nevěstu?",
+  "possible_answers": {
+   "a": "Otec nevěsty",
+   "b": "Ženich",
+   "c": "Svědek",
+   "d": "Únosci"
+  },
+  "correct_answer": "Ženich",
+  "alternative_answers": [],
+  "headline_answer": null,
+  "explanation": "Ženich musí nevěstu najít a vykoupit ji tím, že zaplatí, co s únosci propila."
+ },
+ "f81406ff-8746-449b-9770-4bf3c9f407b3": {
+  "id": "f81406ff-8746-449b-9770-4bf3c9f407b3",
+  "language": "cs",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Kolem jakého jídla podle rčení chodí jako kočka ten, kdo nechce mluvit přímo?",
+  "possible_answers": null,
+  "correct_answer": "Kolem horké kaše",
+  "alternative_answers": [
+   "kaše",
+   "horká kaše",
+   "kolem kaše"
+  ],
+  "headline_answer": null,
+  "explanation": "Chodit kolem horké kaše znamená vyhýbat se tomu, co je potřeba říct."
+ },
+ "53a677db-543f-4804-9dc5-024b33c665b7": {
+  "id": "53a677db-543f-4804-9dc5-024b33c665b7",
+  "language": "cs",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Které zvíře bubnuje v reklamách na baterie Duracell?",
+  "possible_answers": null,
+  "correct_answer": "Králík",
+  "alternative_answers": [
+   "Králíček",
+   "Růžový králík",
+   "Růžový králíček",
+   "Zajíc",
+   "Zajíček"
+  ],
+  "headline_answer": null,
+  "explanation": "Růžový králíček Duracell v reklamách vydrží bubnovat déle než hračky s obyčejnými bateriemi."
+ },
+ "4a3159d7-523a-4324-a351-b9851543befa": {
+  "id": "4a3159d7-523a-4324-a351-b9851543befa",
+  "language": "en",
+  "category": "science-nature",
+  "review_status": "approved",
+  "question": "Which star is closest to Earth?",
+  "possible_answers": null,
+  "correct_answer": "The Sun",
+  "alternative_answers": [
+   "Sun",
+   "Our Sun"
+  ],
+  "headline_answer": null,
+  "explanation": "The Sun is a star like the ones you see at night. It looks so much bigger and brighter because it is so much closer to us."
+ },
+ "37b8dfe4-3c0a-4415-8d96-18d23e93be0f": {
+  "id": "37b8dfe4-3c0a-4415-8d96-18d23e93be0f",
+  "language": "cs",
+  "category": "science-nature",
+  "review_status": "approved",
+  "question": "Která planeta se jmenuje stejně jako palivo do jaderných elektráren?",
+  "possible_answers": null,
+  "correct_answer": "Uran",
+  "alternative_answers": [
+   "planeta Uran"
+  ],
+  "headline_answer": null,
+  "explanation": "Uran je planeta, ale také kov, ze kterého se vyrábí palivo pro jaderné elektrárny."
+ },
+ "6b579dea-bfeb-42c0-8bfd-ef5248036ba7": {
+  "id": "6b579dea-bfeb-42c0-8bfd-ef5248036ba7",
+  "language": "en",
+  "category": "entertainment",
+  "review_status": "approved",
+  "question": "Which common sweet treat will you not find on sale in Disneyland's shops?",
+  "possible_answers": null,
+  "correct_answer": "Chewing gum",
+  "alternative_answers": [
+   "Gum",
+   "Bubble gum",
+   "Bubblegum"
+  ],
+  "headline_answer": null,
+  "explanation": "Disney parks don't sell gum, because they don't want it stuck to the ground and the rides."
+ },
+ "be2b5034-d5b0-4938-9bc2-4fcf31004074": {
+  "id": "be2b5034-d5b0-4938-9bc2-4fcf31004074",
+  "language": "en",
+  "category": "entertainment",
+  "review_status": "approved",
+  "question": "What shape is painted across David Bowie's face in his most famous portrait?",
+  "possible_answers": null,
+  "correct_answer": "A lightning bolt",
+  "alternative_answers": [
+   "Lightning bolt",
+   "Lightning",
+   "Lightning flash",
+   "A flash",
+   "A bolt"
+  ],
+  "headline_answer": null,
+  "explanation": "The red and blue lightning bolt appears on the cover of his album Aladdin Sane."
+ },
+ "f21972e6-a5be-4655-bfe1-18341d534764": {
+  "id": "f21972e6-a5be-4655-bfe1-18341d534764",
+  "language": "en",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Which chewy snack do you get when you season and dry thin strips of beef?",
+  "possible_answers": null,
+  "correct_answer": "Jerky",
+  "alternative_answers": [
+   "Beef jerky"
+  ],
+  "headline_answer": null,
+  "explanation": "Drying takes out the moisture that bacteria need to grow, so the meat keeps without a fridge."
+ },
+ "cc9b9c1e-ffeb-4361-ba35-c381205e267b": {
+  "id": "cc9b9c1e-ffeb-4361-ba35-c381205e267b",
+  "language": "en",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Which vegetable do the British bake and serve in its jacket?",
+  "possible_answers": null,
+  "correct_answer": "Potato",
+  "alternative_answers": [
+   "A potato",
+   "Jacket potato",
+   "Baked potato"
+  ],
+  "headline_answer": null,
+  "explanation": "The jacket is the potato's skin. The British call the dish a jacket potato, and Americans call it a baked potato."
+ },
+ "8b5aab60-6916-4b60-a622-469e65004236": {
+  "id": "8b5aab60-6916-4b60-a622-469e65004236",
+  "language": "en",
+  "category": "movies-music",
+  "review_status": "approved",
+  "question": "Which shop machine can you hear at the start of Pink Floyd's song Money?",
+  "possible_answers": null,
+  "correct_answer": "A cash register",
+  "alternative_answers": [
+   "Cash register",
+   "Till",
+   "A till",
+   "Cash till"
+  ],
+  "headline_answer": null,
+  "explanation": "The song opens with a rhythmic loop of sound effects, including a ringing cash register and clinking coins."
+ },
+ "5a64e865-6ea9-4c0d-8705-e8c5900191c4": {
+  "id": "5a64e865-6ea9-4c0d-8705-e8c5900191c4",
+  "language": "en",
+  "category": "movies-music",
+  "review_status": "approved",
+  "question": "Which sweet bakery treat is Princess Leia's famous hairstyle often compared to?",
+  "possible_answers": null,
+  "correct_answer": "Cinnamon rolls",
+  "alternative_answers": [
+   "Cinnamon buns",
+   "Cinnamon roll",
+   "Cinnamon bun",
+   "Cinnamon swirls",
+   "Buns"
+  ],
+  "headline_answer": null,
+  "explanation": "In the original Star Wars film, Leia wears her hair in a big round coil over each ear. People often call them cinnamon buns."
+ },
+ "f7eb757a-944f-4c70-b6f6-8e6b981b1c12": {
+  "id": "f7eb757a-944f-4c70-b6f6-8e6b981b1c12",
+  "language": "en",
+  "category": "movies-music",
+  "review_status": "approved",
+  "question": "What does Luke Skywalker's desert home planet have two of in its sky?",
+  "possible_answers": null,
+  "correct_answer": "Suns",
+  "alternative_answers": [
+   "Sun",
+   "Two suns",
+   "Twin suns"
+  ],
+  "headline_answer": null,
+  "explanation": "Luke grows up on the desert planet Tatooine. In the original film, he stands outside his home and watches both suns going down."
+ },
+ "1da510f6-eba9-4ef0-9c9e-a4dd6289cf64": {
+  "id": "1da510f6-eba9-4ef0-9c9e-a4dd6289cf64",
+  "language": "en",
+  "category": "sports",
+  "review_status": "approved",
+  "question": "Which South African president wore a rugby shirt to present the 1995 Rugby World Cup?",
+  "possible_answers": null,
+  "correct_answer": "Nelson Mandela",
+  "alternative_answers": [
+   "Mandela"
+  ],
+  "headline_answer": null,
+  "explanation": "Mandela wore a Springbok shirt as he handed the trophy to South Africa's captain, Francois Pienaar. The film Invictus tells the story."
+ },
+ "2c0589ef-8e5e-47b1-8123-c5300e3a3167": {
+  "id": "2c0589ef-8e5e-47b1-8123-c5300e3a3167",
+  "language": "sk",
+  "category": "food-everyday",
+  "review_status": "approved",
+  "question": "Ktoré studené jedlo z prasacích nožičiek sa vám po zohriatí roztečie na tanieri?",
+  "possible_answers": null,
+  "correct_answer": "huspenina",
+  "alternative_answers": [
+   "studeno",
+   "sulc",
+   "kočonina",
+   "aspik"
+  ],
+  "headline_answer": null,
+  "explanation": "Huspeninu drží pokope želatína, ktorá sa pri varení uvoľní z nožičiek a kože. V teple sa znova roztopí."
+ },
+ "f6cd53d2-d159-496e-8d4e-3501d14d0dc3": {
+  "id": "f6cd53d2-d159-496e-8d4e-3501d14d0dc3",
+  "language": "cs",
+  "category": "sports",
+  "review_status": "approved",
+  "question": "Který kus nádobí připomíná trofej, kterou dostala Petra Kvitová za vítězství ve Wimbledonu?",
+  "possible_answers": null,
+  "correct_answer": "Talíř",
+  "alternative_answers": [
+   "mísa",
+   "tác",
+   "podnos",
+   "stříbrný talíř"
+  ],
+  "headline_answer": null,
+  "explanation": "Vítězka wimbledonské dvouhry dostává kulatou stříbrnou mísu, která vypadá jako velký ozdobný talíř. Vítěz mužské dvouhry dostává pohár."
+ },
+ "33eab814-b80c-4ebe-84ca-dd857ef79843": {
+  "id": "33eab814-b80c-4ebe-84ca-dd857ef79843",
+  "language": "en",
+  "category": "history",
+  "review_status": "approved",
+  "question": "Which December holiday did the deeply religious Pilgrims refuse to celebrate?",
+  "possible_answers": null,
+  "correct_answer": "Christmas",
+  "alternative_answers": [
+   "Christmas Day",
+   "Xmas"
+  ],
+  "headline_answer": null,
+  "explanation": "The Pilgrims rejected Christmas because they found no basis for it in the Bible."
+ },
+ "379ec8c3-46f7-4f84-b50b-13cbff36710a": {
+  "id": "379ec8c3-46f7-4f84-b50b-13cbff36710a",
+  "language": "en",
+  "category": "history",
+  "review_status": "approved",
+  "question": "Some Prohibition bootleggers crossed meadows in shoes that left which animal's footprints?",
+  "possible_answers": {
+   "a": "Bear",
+   "b": "Dog",
+   "c": "Cow",
+   "d": "Wolf"
+  },
+  "correct_answer": "Cow",
+  "alternative_answers": [],
+  "headline_answer": null,
+  "explanation": "They fixed wooden blocks carved like cow hooves to their shoes. That hid their human footprints from the agents looking for illegal alcohol."
+ },
+ "3a74445b-cd11-4fd9-9e2e-d12589a1470f": {
+  "id": "3a74445b-cd11-4fd9-9e2e-d12589a1470f",
+  "language": "en",
+  "category": "history",
+  "review_status": "approved",
+  "question": "In which kind of shop could Americans legally buy whiskey during Prohibition?",
+  "possible_answers": {
+   "a": "A barber shop",
+   "b": "A pharmacy",
+   "c": "A grocery shop",
+   "d": "A tobacco shop"
+  },
+  "correct_answer": "A pharmacy",
+  "alternative_answers": [],
+  "headline_answer": null,
+  "explanation": "Doctors could prescribe whiskey as medicine, and pharmacies were allowed to sell it to patients with a prescription."
+ },
+ "24cc1e2e-dd7a-45cd-9ac4-f5b13500a1f2": {
+  "id": "24cc1e2e-dd7a-45cd-9ac4-f5b13500a1f2",
+  "language": "sk",
+  "category": "sports",
+  "review_status": "approved",
+  "question": "Ktorý slovenský hokejista zo zlatého tímu z roku 2002 má priezvisko ako pán pekla?",
+  "possible_answers": null,
+  "correct_answer": "Miroslav Šatan",
+  "alternative_answers": [
+   "Šatan",
+   "Miro Šatan"
+  ],
+  "headline_answer": null,
+  "explanation": "Miroslav Šatan bol kapitánom tímu, ktorý v roku 2002 získal pre Slovensko titul majstrov sveta."
+ },
+ "fdc52d54-b12a-4e3c-8f59-badb2c5bfdab": {
+  "id": "fdc52d54-b12a-4e3c-8f59-badb2c5bfdab",
+  "language": "cs",
+  "category": "history",
+  "review_status": "approved",
+  "question": "Co si holky natahovaly kolem kotníků, aby přes to kamarádka mohla skákat?",
+  "possible_answers": null,
+  "correct_answer": "Gumu",
+  "alternative_answers": [
+   "Guma",
+   "Prádlová guma",
+   "Prádlovou gumu",
+   "Gumička",
+   "Gumičku",
+   "Skákací guma"
+  ],
+  "headline_answer": null,
+  "explanation": "Dvě holky stály proti sobě s gumou kolem nohou a třetí přes ni skákala. Když se jí to povedlo, guma se posunula výš."
+ },
+ "ec94cac2-6016-49d7-973a-0dbae28de3ab": {
+  "id": "ec94cac2-6016-49d7-973a-0dbae28de3ab",
+  "language": "cs",
+  "category": "history",
+  "review_status": "approved",
+  "question": "Co dal Komenský dětem v učebnici Orbis pictus ke slovíčkům, aby se jim lépe učila?",
+  "possible_answers": null,
+  "correct_answer": "Obrázky",
+  "alternative_answers": [
+   "Obrázek",
+   "Ilustrace",
+   "Kresby",
+   "Obrazy"
+  ],
+  "headline_answer": null,
+  "explanation": "Děti v knize viděly, co které slovo znamená. Název Orbis pictus se překládá jako Svět v obrazech."
+ }
+}

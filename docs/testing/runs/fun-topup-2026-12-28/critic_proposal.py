@@ -41,7 +41,7 @@ assert not {r["id"][:8] for r in pull} & set(FIX)
 (D / "proposal.json").write_text(json.dumps({
     "archive": [r["id"] for r in pull],
     "fix": [{"id": by[k]["id"], "question": q, "accept": a, "other": o} for k, (q, a, o) in FIX.items()]}, ensure_ascii=False, indent=1))
-m = ["# Návrh úprav otázok, 29. 12.", "", f"Zatiaľ sa nič nezmenilo. Vyradiť: {len(pull)} otázok. Opraviť: {len(FIX)} otázok.", "", "## Vyradiť (dajú sa kedykoľvek vrátiť)", ""]
+m = ["# Návrh úprav otázok, 29. 12.", "", f"Schválené a vykonané 29. 12., výsledok je v PROGRESS.md. Vyradiť: {len(pull)} otázok. Opraviť: {len(FIX)} otázok.", "", "## Vyradiť (dajú sa kedykoľvek vrátiť)", ""]
 m += [f"- {r['question']} **{r['correct_answer']}**" for r in pull]
 m += ["", "## Opraviť"]
 for k, (q, a, o) in FIX.items():

@@ -1,0 +1,181 @@
+{
+ "fixes": [
+  {
+   "id": "118b1a26-0cc3-47c2-9fd4-88a5b4f92b47",
+   "field": "question",
+   "old": "Which woolly farm animal flew in a hot-air balloon with a duck and a rooster in 1783?",
+   "new": "Which farm animal flew in a hot-air balloon with a duck and a rooster in 1783?"
+  },
+  {
+   "id": "33eab814-b80c-4ebe-84ca-dd857ef79843",
+   "field": "question",
+   "old": "Which December holiday did the deeply religious Pilgrims refuse to celebrate?",
+   "new": "Which holiday did the deeply religious Pilgrims refuse to celebrate?"
+  },
+  {
+   "id": "379ec8c3-46f7-4f84-b50b-13cbff36710a",
+   "field": "question",
+   "old": "Some Prohibition bootleggers crossed meadows in shoes that left which animal's footprints?",
+   "new": "Some Prohibition bootleggers wore shoes that left which animal's footprints?"
+  },
+  {
+   "id": "b6350d4a-aea8-4279-9613-1df0422b93b0",
+   "field": "question",
+   "old": "Mozart wrote piano variations on the tune of which children's bedtime song?",
+   "new": "Mozart wrote piano variations on the tune of which nursery rhyme?"
+  },
+  {
+   "id": "6b579dea-bfeb-42c0-8bfd-ef5248036ba7",
+   "field": "question",
+   "old": "Which common sweet treat will you not find on sale in Disneyland's shops?",
+   "new": "Which common sweet can't you buy in Disneyland's shops?"
+  },
+  {
+   "id": "be2b5034-d5b0-4938-9bc2-4fcf31004074",
+   "field": "question",
+   "old": "What shape is painted across David Bowie's face in his most famous portrait?",
+   "new": "What shape is painted across David Bowie's face on the cover of Aladdin Sane?"
+  },
+  {
+   "id": "1da510f6-eba9-4ef0-9c9e-a4dd6289cf64",
+   "field": "question",
+   "old": "Which South African president wore a rugby shirt to present the 1995 Rugby World Cup?",
+   "new": "Which South African president wore a rugby shirt to hand over the 1995 Rugby World Cup trophy?"
+  },
+  {
+   "id": "f7eb757a-944f-4c70-b6f6-8e6b981b1c12",
+   "field": "question",
+   "old": "What does Luke Skywalker's desert home planet have two of in its sky?",
+   "new": "What are there two of in the sky above Luke Skywalker's home planet?"
+  },
+  {
+   "id": "8b5aab60-6916-4b60-a622-469e65004236",
+   "field": "question",
+   "old": "Which shop machine can you hear at the start of Pink Floyd's song Money?",
+   "new": "Which machine from a shop counter can you hear at the start of Pink Floyd's song Money?"
+  },
+  {
+   "id": "c8e44a8c-d933-4385-aaca-990e447c421c",
+   "field": "explanation",
+   "old": "From the White Cliffs of Dover you can see the French coast on a clear day. The Channel is only about 33 kilometres wide there.",
+   "new": "From the White Cliffs of Dover you can see the French coast on a clear day. The Channel is only about 21 miles, or 33 kilometres, wide there."
+  },
+  {
+   "id": "3a74445b-cd11-4fd9-9e2e-d12589a1470f",
+   "field": "possible_answers",
+   "old": {
+    "a": "A barber shop",
+    "b": "A pharmacy",
+    "c": "A grocery shop",
+    "d": "A tobacco shop"
+   },
+   "new": {
+    "a": "A barber shop",
+    "b": "A pharmacy",
+    "c": "A grocery store",
+    "d": "A tobacco shop"
+   }
+  },
+  {
+   "id": "3624ebb7-8d21-49d3-97bb-f68b2975f356",
+   "field": "alternative_answers",
+   "old": [
+    "přední sklo",
+    "čelní sklo",
+    "na čelním skle",
+    "na skle",
+    "na okně"
+   ],
+   "new": [
+    "přední sklo",
+    "čelní sklo",
+    "na čelním skle",
+    "na skle",
+    "na okně",
+    "Na předním skle"
+   ]
+  },
+  {
+   "id": "3624ebb7-8d21-49d3-97bb-f68b2975f356",
+   "field": "correct_answer",
+   "old": "Na předním skle",
+   "new": "Na čelním skle"
+  },
+  {
+   "id": "fdc52d54-b12a-4e3c-8f59-badb2c5bfdab",
+   "field": "question",
+   "old": "Co si holky natahovaly kolem kotníků, aby přes to kamarádka mohla skákat?",
+   "new": "Přes co skákaly holky, když si to dvě kamarádky natáhly kolem kotníků?"
+  },
+  {
+   "id": "791cf1dd-0c81-40d5-9661-030b7007f730",
+   "field": "possible_answers",
+   "old": {
+    "a": "Otec nevěsty",
+    "b": "Ženich",
+    "c": "Svědek",
+    "d": "Únosci"
+   },
+   "new": {
+    "a": "Otec nevěsty",
+    "b": "Ženich",
+    "c": "Hostinský",
+    "d": "Únosci"
+   }
+  },
+  {
+   "id": "25dba221-2b76-4431-b900-195637b009d2",
+   "field": "alternative_answers",
+   "old": [
+    "z dychu",
+    "z dýchania",
+    "dych",
+    "z vydychovanej pary",
+    "zo zrazenej pary",
+    "kondenzácia",
+    "z kondenzácie"
+   ],
+   "new": [
+    "z dychu",
+    "z dýchania",
+    "dych",
+    "z vydychovanej pary",
+    "zo zrazenej pary",
+    "kondenzácia",
+    "z kondenzácie",
+    "zrazená para"
+   ]
+  },
+  {
+   "id": "a4981f44-99dd-4393-a8e6-72ce3bc3420c",
+   "field": "question",
+   "old": "Okolo ktorého horúceho jedla chodí podľa známeho rčenia mačka?",
+   "new": "Okolo ktorého horúceho jedla chodí podľa známeho porekadla mačka?"
+  },
+  {
+   "id": "fd9ae44a-927e-4d5b-8b5c-0df5bcba3478",
+   "field": "question",
+   "old": "Čo má podľa známeho rčenia na hlave človek, ktorý sám nie je bez viny?",
+   "new": "Čo má podľa známeho porekadla na hlave človek, ktorý sám nie je bez viny?"
+  },
+  {
+   "id": "3ab6c1da-9121-4779-aa5b-5b2813f4c9c2",
+   "field": "alternative_answers",
+   "old": [
+    "v Južnej Amerike",
+    "juhoamerický svetadiel"
+   ],
+   "new": [
+    "v Južnej Amerike",
+    "juhoamerický svetadiel",
+    "Amerika"
+   ]
+  },
+  {
+   "id": "bcd077d0-02aa-4742-b7a6-a9e9c8e6dda3",
+   "field": "explanation",
+   "old": "Trblietavú rukavicu mal na jednej ruke aj vtedy, keď v televízii predviedol svoj slávny mesačný krok.",
+   "new": "Trblietavú rukavicu mal na jednej ruke aj vtedy, keď v televízii predviedol svoj slávny moonwalk."
+  }
+ ]
+}

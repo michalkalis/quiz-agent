@@ -93,7 +93,8 @@ async def _write(engine: AsyncEngine, item: dict[str, Any], q: Any, actor: str) 
         row = question_to_row(q)
         result = await conn.execute(
             update(QuestionRow)
-            .where(QuestionRow.id == qid, QuestionRow.review_status == PENDING)
+            # Still approved when only `alternative_answers` changed: the trigger watches visible text.
+            .where(QuestionRow.id == qid, QuestionRow.review_status.in_((PENDING, "approved")))
             .values(review_status="approved", reviewed_by=row.reviewed_by,
                     reviewed_at=row.reviewed_at, provenance=row.provenance,
                     approval_revoked=null() if now.approval_revoked is None

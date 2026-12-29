@@ -1,6 +1,6 @@
 # Návrh úprav otázok, 29. 12.
 
-Zatiaľ sa nič nezmenilo. Vyradiť: 14 otázok. Opraviť: 26 otázok.
+Schválené a vykonané 29. 12., výsledok je v PROGRESS.md. Vyradiť: 14 otázok. Opraviť: 26 otázok.
 
 ## Vyradiť (dajú sa kedykoľvek vrátiť)
 

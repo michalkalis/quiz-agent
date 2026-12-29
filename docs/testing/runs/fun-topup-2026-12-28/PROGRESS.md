@@ -38,4 +38,8 @@ Easy fun rows are still fewest in sports (sk 37, cs 46), cs history (41), cs mov
 - The founder read the list and kept question after question ("toto je napriklad ok", "toto je tiez zaujimava otazka", "aj toto je zaujimave"), then: "mozno netreba robit
   takeho povrchneho kritika, kedze mame poriadne kontroly". The script is removed; the result stays in `critic/`.
 - Then: "ale teda boli aj dobre vyradene niektore otazky, ktore zneli divne alebo neboli zaujimave". The driver picked 14 of those to archive.
-- Also worth it: 26 small fixes (another answer to accept, unnatural wording), `critic/navrh-uprav.md`. Both wait for the founder's yes. Rules kept: `lessons.py`.
+- Founder's yes on 2026-12-29 to archive 14 and fix 26. Archived 14 (`founder_archive.py`, `--undo` restores them). Of the 26, 7 needed nothing: the critic had not seen
+  the accepted answers, which already held what it missed. 18 fixes are in the database through the approval gates and approved (`critic/applied.jsonl`, rows before the
+  change in `critic/before.json`, `check_fixes.py`). 1 was refused by the language gate (accept "Amerika" for the birthplace of Pope Francis); that question plays unchanged.
+- `apply_reviewed_fixes.py` stopped on a fix that only adds an accepted answer; corrected with a test. Rules kept for the next wave: `lessons.py`.
+- Approved in this run after the change: 889 (en 316, sk 205, cs 201, uk 167).

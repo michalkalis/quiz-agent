@@ -11,6 +11,8 @@ export type LookCtx = {
 	opening: string;
 	on: string;
 	listenLabel: string;
+	/** After the sound, while there is no countdown. */
+	guess: string;
 	tagline: string;
 	soon: string;
 	/** Loudness now, or some frames ago. */
@@ -85,14 +87,16 @@ const measure = (family: string, text: string, wdth: number, wght: number) => {
 const LEADING = 0.88;
 const fitHeadline = (text: string, width: number, height: number, max: number) => {
 	const words = tie(text).split(' ');
-	const best = {size: 0, lines: [text]};
 	const wide = (l: string) => measure('Archivo', l, 62, 850) - l.length * 1.2 + (l.match(/\s/g)?.length ?? 0) * 8 + (l.match(/[ľďť](?=[bdfhkltíľ])/gu)?.length ?? 0) * 7;
-	for (let cut = 0; cut < 2 ** (words.length - 1); cut++) {
+	const all = Array.from({length: 2 ** (words.length - 1)}, (_, cut) => {
 		const lines = [words[0]];
 		words.slice(1).forEach((w, i) => ((cut >> i) & 1 ? lines.push(w) : (lines[lines.length - 1] += ` ${w}`)));
-		const size = Math.min(max, (width / Math.max(...lines.map(wide))) * 100, height / (lines.length * LEADING));
-		if (size > best.size + 0.5) Object.assign(best, {size, lines});
-	}
+		const widths = lines.map(wide);
+		return {lines, size: Math.min(max, (width / Math.max(...widths)) * 100, height / (lines.length * LEADING)), even: Math.min(...widths) / Math.max(...widths)};
+	});
+	// Nearly as large but with more even lines looks better than one word alone on a line.
+	const top = Math.max(...all.map((o) => o.size));
+	const best = all.filter((o) => o.size >= top * 0.86).reduce((a, b) => (b.even > a.even ? b : a));
 	return best;
 };
 
@@ -104,7 +108,7 @@ const PLACE: Record<string, {h: number; left: number; top: number}> = {
 	hen: {h: 1060, left: -24, top: 960},
 	nokia: {h: 1330, left: 500, top: 680},
 	cricket: {h: 1230, left: 330, top: 720},
-	tower: {h: 1080, left: 330, top: 780},
+	tower: {h: 960, left: 225, top: 935},
 	train: {h: 1060, left: 120, top: 1190},
 };
 
@@ -166,7 +170,7 @@ export const PhotoLook: React.FC<{c: LookCtx}> = ({c}) => {
 			) : c.listening || c.first ? (
 				<div style={{position: 'absolute', left: 48, top: 1165, display: 'flex', alignItems: 'center', gap: 24}}>
 					<Speaker size={62} color={PAPER} level={c.level(0)} />
-					<div style={{...type(76, 760, 75), lineHeight: 1}}>{c.listening ? c.listenLabel : c.on}</div>
+					<div style={{...type(76, 760, 75), lineHeight: 1}}>{c.heard >= 1 ? c.guess : c.listening ? c.listenLabel : c.on}</div>
 				</div>
 			) : null}
 			{c.listening && !c.count ? (

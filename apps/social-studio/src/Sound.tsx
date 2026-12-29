@@ -117,7 +117,7 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items, look}) => {
 			<AbsoluteFill style={{fontFamily: FONT}}>
 				{audio}
 				<PhotoLook
-					c={{phase, item: items[k], opening: hook ?? question, on: copy.sound.on, listenLabel: copy.sound.listen, tagline: copy.tagline, soon: copy.soon, level, listening, heard, first: k === 0, of: items.length > 1 ? `${k + 1}/${items.length}` : null, count: counting ? Math.max(1, left) : null, since: {question: frame - f(step.question, fps), listen: frame - f(step.listen, fps), answer: frame - f(step.reveal, fps), why: frame - f(step.why, fps), end: frame - f(t.end, fps)}}}
+					c={{phase, item: items[k], opening: hook ?? question, on: copy.sound.on, listenLabel: copy.sound.listen, guess: copy.sound.guess, tagline: copy.tagline, soon: copy.soon, level, listening, heard, first: k === 0, of: items.length > 1 ? `${k + 1}/${items.length}` : null, count: counting ? Math.max(1, left) : null, since: {question: frame - f(step.question, fps), listen: frame - f(step.listen, fps), answer: frame - f(step.reveal, fps), why: frame - f(step.why, fps), end: frame - f(t.end, fps)}}}
 				/>
 			</AbsoluteFill>
 		);

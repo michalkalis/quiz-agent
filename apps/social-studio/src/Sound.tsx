@@ -41,8 +41,8 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items, source, intr
 		const heard = at - t.steps[i].listen;
 		return heard >= 0 && heard < c.ms * c.plays ? (c.levels[Math.floor(((heard % c.ms) / 1000) * fps)] ?? 0) : 0;
 	};
-	/** Falls off over a few frames so it does not flicker. */
-	const level = phase === 'end' ? 0 : Math.max(...[0, 1, 2, 3, 4].map((d) => (frame - d < 0 ? 0 : raw(frame - d) * 0.78 ** d)));
+	/** Three frames up, nine down to nothing: a chirp seven times a second must not shake the picture. */
+	const level = Math.max(...Array.from({length: 11}, (_, i) => i - 2).map((d) => (frame < d ? 0 : raw(frame - d) * (d < 0 ? 1 + d / 3 : 1 - d / 9))));
 	const voice = (v: {src: string} | null | undefined, at: number, key: string) =>
 		v ? (
 			<Sequence key={key} from={f(at, fps)}>

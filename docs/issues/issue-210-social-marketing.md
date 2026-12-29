@@ -1,7 +1,7 @@
 # Issue #210 — Marketing: sociálne siete s AI obsahom (Instagram, YouTube Shorts; TikTok later)
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-29: founder vybral pre „Uhádni zvuk“ (12 videí, 31. 12. až 10. 1.) červený vzhľad s fotkou, ide do A/B testu proti krabici. Otázky sú prepísané na priame. Hlas sa nahráva, potom várka čaká na schválenie foundera. A/B test 3D opičky (PR #1309) čaká na výber prostredia.
+**Status:** 2026-12-29: founder vybral pre „Uhádni zvuk“ (12 videí, 31. 12. až 10. 1.) červený vzhľad s fotkou, ide do A/B testu proti krabici. Otázky sú prepísané na priame. Várka s hlasom je hotová a čaká na schválenie foundera; nič nie je naplánované. A/B test 3D opičky (PR #1309) čaká na výber prostredia.
 
 **Created:** 2026-10-19 · **Founder:** Michal · **Source:** [research](../research/social-marketing-2026-10-19.md) (tools, channels, market size) + launch playbook PR #148 (organic App Store launch marketing: ASO, Apple featuring, Reddit, nano-influencers)
 

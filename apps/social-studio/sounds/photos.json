@@ -61,5 +61,40 @@
 		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
 		"source_url": "https://www.pexels.com/photo/close-up-of-retro-iron-bell-hanging-on-wood-bar-15835089/",
 		"edit": "cropped to 3013x3456 at 1500,0 of 4513x3456, scaled down to 2614x3000; background removed; rope removed"
+	},
+	{
+		"art": "speaker-1",
+		"author": "Atlantic Ambience",
+		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
+		"source_url": "https://www.pexels.com/photo/close-up-of-a-speaker-12955830/",
+		"edit": "scaled down to 2000x3000 of 4000x6000"
+	},
+	{
+		"art": "speaker-2",
+		"author": "Anna Pou",
+		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
+		"source_url": "https://www.pexels.com/photo/a-close-up-shot-of-a-subwoofer-8133000/",
+		"edit": "cropped to 2500x3000 at 2230,0 of 6000x4000"
+	},
+	{
+		"art": "gramophone-1",
+		"author": "Alessandro Antonio Serra",
+		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
+		"source_url": "https://www.pexels.com/photo/vintage-gramophone-with-golden-brass-horn-32492064/",
+		"edit": "cropped to 4000x4600 at 0,0 of 4000x6000 so that the maker's label is out of the picture, scaled down to 2609x3000"
+	},
+	{
+		"art": "gramophone-2",
+		"author": "Diana",
+		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
+		"source_url": "https://www.pexels.com/photo/vintage-gramophone-with-brass-horn-on-display-37210767/",
+		"edit": "scaled down to 2000x3000 of 3810x5715"
+	},
+	{
+		"art": "horn-1",
+		"author": "Luca Betti",
+		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
+		"source_url": "https://www.pexels.com/photo/two-megaphones-on-a-blue-sky-17973953/",
+		"edit": "none"
 	}
 ]

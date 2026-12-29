@@ -1,4 +1,4 @@
-// npm run sound -- [art[+art+art],…] [--lang en|sk|cs] [--silent] [--look box|photo] [--out DIR] [--still MS,MS] (stills only; negative = from the end)
+// npm run sound -- [art[+art+art],…] [--lang en|sk|cs] [--silent] [--source speaker|gramophone] [--out DIR] [--still MS,MS] (stills only; negative = from the end)
 //   npm run sound -- penguin,hen --lang sk            two reels, one sound each
 //   npm run sound -- jaguar+hen+penguin --lang en     one reel, a round of three
 //   npm run sound -- --plan sounds/plan-2026-W53.json   all posts of the plan + batches/<week>.json for the approval page
@@ -13,7 +13,8 @@ import path from 'node:path';
 import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
-import type {Language, SoundItem, SoundProps} from '../src/types';
+import type {Language, SoundItem, SoundProps, SoundSource} from '../src/types';
+import {COPY} from '../src/copy';
 import {SOUND_HOOK_MAX_MS} from '../src/timing';
 import {barsOf, levelsOf} from './loudness';
 import {APP_DIR, BATCH_DIR, PUBLIC_AUDIO_DIR, VOICE_LEDGER} from './paths';
@@ -23,23 +24,23 @@ import {ownClip} from './voice';
 import {audioDurationMs} from './whisper';
 
 type Texts = {question: string; answer: string; explanation: string};
-export type SoundQuestion = {id: string; source_url: string; clip: string; art: string; tint: string; hookPart?: [number, number]; playMs?: number; noCount?: boolean; source_link?: string} & Partial<Record<Language, Texts>>;
+export type SoundQuestion = {id: string; source_url: string; clip: string; art: string; hookPart?: [number, number]; playMs?: number; noCount?: boolean; source_link?: string} & Partial<Record<Language, Texts>>;
 
 const {values, positionals} = parseArgs({
 	allowPositionals: true,
-	options: {lang: {type: 'string', default: 'en'}, silent: {type: 'boolean', default: false}, out: {type: 'string'}, still: {type: 'string'}, plan: {type: 'string'}, look: {type: 'string'}},
+	options: {lang: {type: 'string', default: 'en'}, silent: {type: 'boolean', default: false}, out: {type: 'string'}, still: {type: 'string'}, plan: {type: 'string'}, source: {type: 'string', default: 'speaker'}},
 });
 /** Who gets which sound when: `sounds` = one art name, or three for a round. */
-type Plan = {week: string; monday: string; posts: {date: string; account: string; language: Language; sounds: string[]; look?: SoundProps['look']}[]};
+type Plan = {week: string; monday: string; posts: {date: string; account: string; language: Language; sounds: string[]; source?: SoundSource}[]};
 const plan = values.plan ? (JSON.parse(readFileSync(values.plan, 'utf8')) as Plan) : null;
 const SOUNDS = path.resolve(APP_DIR, '../quiz-agent/app/sounds');
 const FPS = 30;
 const WAVE_BARS = 36;
 /** Opening line of a round (three or four sounds). */
 const ROUND_HOOK: Record<Language, (n: number) => string> = {
-	en: (n) => `${n}\u00a0sounds. Can you get them all?`,
-	sk: (n) => `${n}\u00a0zvuky. Uhádneš všetky?`,
-	cs: (n) => `${n}\u00a0zvuky. Uhodneš všechny?`,
+	en: (n) => `Can you guess ${n}\u00a0sounds?`,
+	sk: (n) => `Uhádneš ${n}\u00a0zvuky?`,
+	cs: (n) => `Uhodneš ${n}\u00a0zvuky?`,
 };
 /** Cover = the opening screen at the loudest moment of its first two seconds, when the picture moves most. */
 const coverMs = ({clip}: SoundItem) => {
@@ -53,7 +54,7 @@ const browserExecutable = process.env.REMOTION_BROWSER ?? null;
 
 const all = JSON.parse(readFileSync(path.join(APP_DIR, 'sounds', 'questions.json'), 'utf8')) as SoundQuestion[];
 const rights = JSON.parse(readFileSync(path.join(SOUNDS, 'manifest.json'), 'utf8')) as Record<string, Rights>;
-const wanted: {language: Language; sounds: string[]; look?: SoundProps['look']}[] = plan?.posts ?? (positionals[0]?.split(',') ?? all.map((q) => q.art)).map((spec) => ({language: values.lang as Language, sounds: spec.split('+')}));
+const wanted: {language: Language; sounds: string[]; source?: SoundSource}[] = plan?.posts ?? (positionals[0]?.split(',') ?? all.map((q) => q.art)).map((spec) => ({language: values.lang as Language, sounds: spec.split('+')}));
 mkdirSync(PUBLIC_AUDIO_DIR, {recursive: true});
 mkdirSync(out, {recursive: true});
 
@@ -91,7 +92,6 @@ async function loadItem(art: string, language: Language): Promise<SoundItem> {
 	return {
 		...texts,
 		art,
-		tint: q.tint,
 		clip: {src: `audio/${q.clip}`, ms: clipMs, levels: levelsOf(pcm, 16000 / FPS), bars: barsOf(pcm, WAVE_BARS), hook: {fromMs: from, ms: to - from}, plays: clipMs < 3000 ? 2 : 1},
 		noCount: q.noCount,
 		questionVoice: await voice(q.id, texts.question, language),
@@ -101,12 +101,13 @@ async function loadItem(art: string, language: Language): Promise<SoundItem> {
 }
 
 const jobs: {name: string; props: SoundProps}[] = [];
-for (const {language, sounds, look} of wanted) {
+for (const {language, sounds, source} of wanted) {
 	const loaded: Awaited<ReturnType<typeof loadItem>>[] = [];
 	for (const art of sounds) loaded.push(await loadItem(art, language));
+	const hook = loaded.length > 1 ? ROUND_HOOK[language](loaded.length) : undefined;
 	jobs.push({
 		name: `sound-${sounds.join('-')}-${language}`,
-		props: {language, hook: loaded.length > 1 ? ROUND_HOOK[language](loaded.length) : undefined, items: loaded, look: look ?? (values.look as SoundProps['look'])},
+		props: {language, hook, items: loaded, source: source ?? (values.source as SoundSource), introVoice: await voice('intro', hook ?? COPY[language].sound.title, language)},
 	});
 }
 
@@ -135,7 +136,7 @@ if (plan && !values.still) {
 			youtube: {title: youtubeTitle(props.hook ?? props.items[0].question), description: full},
 			voice: values.silent ? 'none' : 'social voice: questions + answers',
 			questions: questions.map((q, k) => ({id: q.id, category: 'general', question: props.items[k].question, answer: props.items[k].answer, options: [], explanation: props.items[k].explanation, source_url: q.source_url})),
-			note: `zvuková otázka, vzhľad ${p.look === 'photo' ? 'fotka' : 'krabica'}`,
+			note: `zvuková otázka, úvod ${p.source === 'gramophone' ? 'gramofón' : 'reproduktor'}`,
 		};
 	});
 	const file = path.join(BATCH_DIR, `${plan.week}.json`);

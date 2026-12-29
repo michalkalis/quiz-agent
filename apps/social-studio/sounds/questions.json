@@ -6,7 +6,6 @@
 		"art": "penguin",
 		"source_link": "https://commons.wikimedia.org/?curid=52624607",
 		"hookPart": [400, 1576],
-		"tint": "geography-world",
 		"en": {"question": "What animal is this?", "answer": "Penguin", "explanation": "The African penguin brays like a donkey. That is why it is also called the jackass penguin."},
 		"sk": {"question": "Ktoré zviera počuješ?", "answer": "Tučniak", "explanation": "Tučniak okuliarnatý hýka ako somár. Po anglicky ho preto volajú aj somársky tučniak."},
 		"cs": {"question": "Které zvíře slyšíš?", "answer": "Tučňák", "explanation": "Tučňák brýlový hýká jako osel. Anglicky se mu proto říká také oslí tučňák."}
@@ -16,7 +15,6 @@
 		"source_url": "https://gaildamerow.com/what-is-a-hens-egg-song/",
 		"clip": "clip-05.mp3",
 		"art": "hen",
-		"tint": "sports",
 		"en": {"question": "What has this hen just done?", "answer": "Laid an egg", "explanation": "This loud cackling after laying is called the egg song."},
 		"sk": {"question": "Čo práve urobila táto sliepka?", "answer": "Zniesla vajce", "explanation": "Po znesení vajca sliepky hlasno kotkodákajú."}
 	},
@@ -26,7 +24,6 @@
 		"clip": "clip-06.mp3",
 		"art": "nokia",
 		"playMs": 2600,
-		"tint": "food-everyday",
 		"en": {"question": "What did this Nokia beep mean?", "answer": "New text", "explanation": "It is Morse code: three short, two long, three short. S, M, S."},
 		"sk": {"question": "Čo znamenalo toto pípanie Nokie?", "answer": "Prišla SMS", "explanation": "Je to morzeovka: tri krátke, dva dlhé, tri krátke. S, M, S."}
 	},
@@ -36,10 +33,9 @@
 		"clip": "clip-09.mp3",
 		"art": "tower",
 		"noCount": true,
-		"hookPart": [150, 1880],
-		"tint": "movies-music",
-		"en": {"question": "What time is it?", "answer": "Three", "explanation": "Four high strokes: a full hour.\nThree low ones: three o'clock."},
-		"sk": {"question": "Koľko je hodín?", "answer": "Tri", "explanation": "Štyri vysoké údery: celá hodina.\nTri nízke: tri hodiny."}
+		"hookPart": [150, 1000],
+		"en": {"question": "What time is the bell striking?", "answer": "Three", "explanation": "Four high strokes: a full hour.\nThree low ones: three o'clock."},
+		"sk": {"question": "Koľko hodín odbíja zvon?", "answer": "Tri", "explanation": "Štyri vysoké údery: celá hodina.\nTri nízke: tri hodiny."}
 	},
 	{
 		"id": "16c92c80-df15-5072-a1c1-7be69a3e2538",
@@ -47,7 +43,6 @@
 		"clip": "clip-04.mp3",
 		"art": "jaguar",
 		"source_link": "https://commons.wikimedia.org/?curid=112996041",
-		"tint": "science-nature",
 		"en": {"question": "What animal is this?", "answer": "Jaguar", "explanation": "This call of the jaguar is known as the saw."},
 		"sk": {"question": "Ktoré zviera počuješ?", "answer": "Jaguár", "explanation": "Tomuto volaniu jaguára sa po anglicky hovorí píla."},
 		"cs": {"question": "Které zvíře slyšíš?", "answer": "Jaguár", "explanation": "Tomuto volání jaguára se anglicky říká pila."}
@@ -58,7 +53,6 @@
 		"clip": "clip-15.mp3",
 		"art": "train",
 		"hookPart": [1900, 4700],
-		"tint": "history",
 		"en": {"question": "Why does the horn drop in pitch?", "answer": "The train passed", "explanation": "As the train comes closer, the tone is higher. As it moves away, the tone falls. This is the Doppler effect."},
 		"sk": {"question": "Prečo trúbenie zrazu znie hlbšie?", "answer": "Vlak prešiel okolo", "explanation": "Keď sa vlak blíži, tón je vyšší. Keď sa vzďaľuje, tón klesne. Je to Dopplerov jav."}
 	},
@@ -68,7 +62,6 @@
 		"clip": "clip-02.mp3",
 		"art": "cheetah",
 		"source_link": "https://commons.wikimedia.org/?curid=50264946",
-		"tint": "entertainment",
 		"en": {"question": "What animal is this?", "answer": "Cheetah", "explanation": "A cheetah cannot roar like a lion. It chirps, meows and purrs."},
 		"sk": {"question": "Ktoré zviera počuješ?", "answer": "Gepard", "explanation": "Gepard nevie revať ako lev. Pípa, mňauká a pradie."}
 	},
@@ -77,7 +70,6 @@
 		"source_url": "https://en.wikipedia.org/wiki/Dolbear%27s_law",
 		"clip": "clip-12.mp3",
 		"art": "cricket",
-		"tint": "science-nature",
 		"en": {"question": "What can you tell from how fast a cricket chirps?", "answer": "Temperature", "explanation": "The warmer it is, the faster it chirps. Count the chirps in 8 seconds, add 5, and you get roughly degrees Celsius."},
 		"sk": {"question": "Čo zistíš z rýchlosti cvrlikania?", "answer": "Teplotu", "explanation": "Čím je teplejšie, tým rýchlejšie cvrček cvrliká. Spočítaj cvrliknutia za 8 sekúnd, pridaj 5 a máš približne stupne Celzia."},
 		"cs": {"question": "Co zjistíš z rychlosti cvrkání?", "answer": "Teplotu", "explanation": "Čím je tepleji, tím rychleji cvrček cvrká. Spočítej cvrknutí za 8 sekund, přičti 5 a máš přibližně stupně Celsia."}

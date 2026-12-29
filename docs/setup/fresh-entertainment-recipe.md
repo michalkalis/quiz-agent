@@ -17,7 +17,7 @@ Collect ~25 seed facts per language with web research on the day of the run. Eac
 - **Fame first:** check the subject's monthly pageviews with `entity_fame.py views`. Drop seeds from the bottom third.
 - **sk / cs:** about 7 in 10 seeds come from the domestic scene: Slovak or Czech celebrities, reality and TV shows, domestic hits and moments. The rest are world mega-hits known there.
 - **Skip:** award categories ("who won X"), directors, producers, puppeteers and other crew, and US-only or fan-only topics.
-- **No decoration, nothing untrue (founder 2026-12-29):** the rule is in `docs/PRODUCT.md`, Questions. The generation prompt does not carry it yet, so read the finished questions against it before import.
+- **No decoration, nothing untrue (founder 2026-12-29):** the rule is in `docs/PRODUCT.md`, Questions. The generation prompts carry it since 2026-12-29 (`docs/testing/runs/direct-prompt-compare-2026-12-29/`); still read the finished questions against it before import.
 - Every fact still needs a trusted `source_url`: Wikipedia, then domain authorities, then reputable media. No aggregators or tabloids.
 
 ## Brief (`--prompt`)

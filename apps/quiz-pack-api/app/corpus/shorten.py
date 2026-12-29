@@ -27,7 +27,7 @@ from app.corpus.overlong_hold import HOLD_KEY, HOLD_KIND, word_count
 from app.corpus.text_edit import VISIBLE_FIELDS, approval_fingerprint
 from app.scoring import craft_guards as cg
 
-PROMPT_VERSION = "shorten-2026-12-13c"
+PROMPT_VERSION = "shorten-2026-12-29"
 # Work-item states (the work list carries one per item).
 PLANNED = "planned"
 AFTER_PARENT = "after_parent"  # re-translate from the shortened English parent

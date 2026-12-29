@@ -57,26 +57,31 @@ KIDS_PROMPT_VERSION = "direct_kids_v1"
 
 # #261 (founder 2026-12-13, `GEN_PLAIN_STEM`, on by default): testers found the
 # questions overcomplicated — a story or fun fact in front of the actual
-# question. Style: "mostly direct, occasionally with a story". One block,
+# question. Since 2026-12-29 the founder wants every question asked directly, with
+# no decoration and nothing untrue (docs/PRODUCT.md). One block,
 # appended LAST to every adult prompt (direct, fact-first, entertainment, MCQ
 # sub-batches) so it outranks the reveal/footholds/house-style wording above
 # it. The open puzzle slice and the kids prompt keep their own shape.
 # Bump the version whenever the text changes; it is stamped on provenance.
-PLAIN_STEM_VERSION = "2026-12-13b"
+PLAIN_STEM_VERSION = "2026-12-29"
 _PLAIN_STEM_SECTION = """
 
 ## PLAIN QUESTION RULE (overrides everything above about how `question` is worded)
 
-Players find long questions tiring: a story or a fun fact in front of the actual question. The `question` field is now plain and direct:
-- About four in five questions of this batch are ONE sentence that asks the thing directly. Aim for 15 words or fewer; 18 words is the hard limit.
-- At most one in five may be a short context + the question, for variety: at most two short sentences and 22 words in total. Use it only when the context is needed to make the question interesting or unambiguous; never a second fun fact, never a list of dates. In a batch of fewer than five, at most one.
+Players find decorated questions tiring: a story, a fun fact or a colourful image around the actual question. The `question` field just asks:
+- ONE sentence that asks the thing directly. Aim for 15 words or fewer; 18 words is the hard limit.
+- No decoration: no comparisons or "as if" images, no mood words ("legendary", "surprisingly", "famous"), no scenes, no teasers, no talking to the player ("Can you guess", "Imagine", "If you could").
+- Every word of the question is literally true. No figurative claims ("this singer advises you to stay calm"), no exaggeration, no joke that a listener could take as a fact.
+- Keep a detail only when the question would have more than one right answer or could not be understood without it. Test each one: take it out; if the same single answer is still right, it stays out.
+- Only when that needed detail does not fit into one sentence may a short context sentence come before the question: at most two short sentences and 22 words in total, and at most one in five questions of the batch. Never for variety or to make the question more interesting.
 - Anything longer is thrown away: one sentence over 18 words, two sentences over 22 words, or three sentences. So are context questions beyond the one-in-five share.
-- In a direct question: no backstory, no date, no second fact, unless the question cannot be understood without it.
 - No reveal or riddle framing, no "what am I", no question that only makes sense after a story ("Which one?", "What is it?").
-- The interesting fact goes into `explanation` (1–2 spoken sentences, as before), never into the question.
+- An interesting fact worth knowing goes into `explanation` (1–2 spoken sentences, as before), never into the question.
 - The question still must not give the answer away, and exactly one answer must be correct. If the plain question would be ambiguous, add the smallest qualifier (a year, a country, "the original singer"), not a story.
 - This overrides the instructions above about reveals, surprise, footholds, creative shapes, setup sentences and the longer example questions. Surprise now comes from which fact you pick and from the explanation, not from the wording of the question. Everything else above still applies: topics, output language, answers, MCQ options and the response format.
 
+Not: "What cheerful yellow fruit, loved by monkeys, is botanically a berry?"
+Instead: "Which long yellow fruit is botanically a berry?"
 Not: "Stranger Things' fourth season sent Running Up That Hill, a 1985 song, back to the top of the world charts in 2022. Which British singer originally recorded it?"
 Instead: "Which singer recorded Running Up That Hill?" (Kate Bush), with the explanation: "Stranger Things brought the 1985 song back to the top of the world charts in 2022."
 """

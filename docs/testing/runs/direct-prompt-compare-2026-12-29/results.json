@@ -1,0 +1,4282 @@
+[
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 1,
+  "ages": null,
+  "question": "Which part of its own body does a baby elephant suck for comfort?",
+  "options": null,
+  "answer": "Its trunk",
+  "explanation": "Elephant calves suck their trunks to soothe themselves, much like human babies suck their thumbs.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 1,
+  "ages": null,
+  "question": "What colour is a polar bear's skin under its fur?",
+  "options": null,
+  "answer": "Black",
+  "explanation": "The skin is black, like the bear's nose. Even the fur has no white pigment: the hairs are see-through and look white because they scatter light.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 1,
+  "ages": null,
+  "question": "Which basic taste are cats unable to detect?",
+  "options": null,
+  "answer": "Sweet",
+  "explanation": "Cats lack a working version of a gene needed to build the sweet taste receptor, so sugar does not taste sweet to them.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 1,
+  "ages": null,
+  "question": "True or false: a giraffe has more bones in its neck than a human?",
+  "options": {
+   "a": "True",
+   "b": "False"
+  },
+  "answer": "False",
+  "explanation": "Both normally have seven neck bones. The giraffe's are just much longer.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 1,
+  "ages": null,
+  "question": "What do cows not have at the front of their upper jaw?",
+  "options": null,
+  "answer": "Teeth",
+  "explanation": "Cows have a tough pad of gum there instead. They grip grass with their tongue and press it between that pad and their lower front teeth.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 1,
+  "ages": null,
+  "question": "Roughly how big is a newborn kangaroo?",
+  "options": {
+   "a": "A jellybean",
+   "b": "A hen's egg",
+   "c": "A guinea pig",
+   "d": "A rabbit"
+  },
+  "answer": "A jellybean",
+  "explanation": "A newborn kangaroo is tiny, blind and hairless. It crawls up through its mother's fur into the pouch, where it spends months growing.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 1,
+  "ages": null,
+  "question": "Who do adult cats mainly meow at?",
+  "options": null,
+  "answer": "Humans",
+  "explanation": "Kittens meow to their mothers, but adult cats rarely meow at each other. With other cats they rely more on scent, body language and sounds like hissing.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 1,
+  "ages": null,
+  "question": "Which part of a dog's body gets sweaty when it is hot?",
+  "options": null,
+  "answer": "The paws",
+  "explanation": "Dogs have sweat glands in their paw pads, so a hot dog can leave damp footprints. They cool down mainly by panting.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 2,
+  "ages": null,
+  "question": "What were the inventors of Bubble Wrap originally trying to make?",
+  "options": {
+   "a": "A bath mat",
+   "b": "A swimming aid",
+   "c": "Wallpaper",
+   "d": "A mattress"
+  },
+  "answer": "Wallpaper",
+  "explanation": "They wanted to create a textured plastic wallpaper, but the material found its success as protective packaging.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 2,
+  "ages": null,
+  "question": "Which activity did high heels make easier for Persian soldiers centuries ago?",
+  "options": null,
+  "answer": "Horse riding",
+  "explanation": "The heel helped hold the rider's foot in the stirrup, so he could stand up steadily and shoot his bow.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 2,
+  "ages": null,
+  "question": "Which food did people use to erase pencil marks before rubber erasers?",
+  "options": null,
+  "answer": "Bread",
+  "explanation": "Soft bread, rolled or pressed into a lump, lifts the graphite off the paper.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 2,
+  "ages": null,
+  "question": "Which older timekeeping device gave clock hands the direction they turn?",
+  "options": null,
+  "answer": "The sundial",
+  "explanation": "In the northern hemisphere, the shadow on a horizontal sundial moves in the direction we now call clockwise, and mechanical clocks copied it.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 2,
+  "ages": null,
+  "question": "What home decoration was bubble wrap originally meant to be?",
+  "options": null,
+  "answer": "Wallpaper",
+  "explanation": "Its two inventors were trying to make a textured wallpaper, but the bubbly plastic found success as protective packaging instead.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 2,
+  "ages": null,
+  "question": "Clock hands turn clockwise because they copy the movement of what?",
+  "options": null,
+  "answer": "A sundial's shadow",
+  "explanation": "In the Northern Hemisphere, the shadow on a horizontal sundial moves in the direction we now call clockwise, and mechanical clocks followed it.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 2,
+  "ages": null,
+  "question": "Before nylon, which farm animal's hair was commonly used for toothbrush bristles?",
+  "options": null,
+  "answer": "Pig",
+  "explanation": "Stiff pig and boar hairs were set into the brush handle, until nylon bristles arrived in the 1930s.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 2,
+  "ages": null,
+  "question": "Which everyday food did people use to erase pencil marks before rubber erasers?",
+  "options": null,
+  "answer": "Bread",
+  "explanation": "A soft piece of bread, rolled into a ball, can lift the graphite off the paper.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 3,
+  "ages": null,
+  "question": "What happens to the money collected from the Trevi Fountain in Rome?",
+  "options": null,
+  "answer": "It goes to charity",
+  "explanation": "The coins visitors throw in are regularly collected and given to the Catholic charity Caritas, which uses the money to help people in need.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 3,
+  "ages": null,
+  "question": "What colour was the Statue of Liberty when it was new?",
+  "options": null,
+  "answer": "Copper brown",
+  "explanation": "The statue's outer skin is made of copper, which starts out reddish-brown. Air and moisture gradually gave it a green coating called patina.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 3,
+  "ages": null,
+  "question": "What was the Hollywood Sign in Los Angeles originally built to advertise?",
+  "options": null,
+  "answer": "A housing development",
+  "explanation": "The sign originally read Hollywoodland, the name of a new housing development in the hills. The last four letters were later removed.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 3,
+  "ages": null,
+  "question": "Why is the Eiffel Tower slightly taller in summer than in winter?",
+  "options": null,
+  "answer": "Heat expands the iron",
+  "explanation": "The tower is made of iron, and iron expands when it warms up. On hot days that adds a few centimetres to its height.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "fail"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 3,
+  "ages": null,
+  "question": "Who gets the coins that tourists throw into Rome's Trevi Fountain?",
+  "options": null,
+  "answer": "Charity",
+  "explanation": "The coins are regularly collected from the water and given to the Catholic charity Caritas, which uses them to help people in need.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 3,
+  "ages": null,
+  "question": "What colour was the Statue of Liberty when it was new?",
+  "options": null,
+  "answer": "Copper brown",
+  "explanation": "Its outer skin is made of copper, so it started out reddish-brown like a copper coin. Exposure to the air and weather gradually turned it green.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 3,
+  "ages": null,
+  "question": "Why is the Eiffel Tower slightly taller in summer than in winter?",
+  "options": null,
+  "answer": "Heat expands the iron",
+  "explanation": "The tower is made of iron, and iron expands as it warms up. On hot days that adds a few centimetres to its height.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 3,
+  "ages": null,
+  "question": "What was the famous Hollywood Sign originally built to advertise?",
+  "options": null,
+  "answer": "A housing development",
+  "explanation": "The sign originally read Hollywoodland, the name of a new housing development in the hills. The last four letters were later removed.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 4,
+  "ages": null,
+  "question": "Which Czech song is known in English as Beer Barrel Polka?",
+  "options": null,
+  "answer": "Škoda lásky",
+  "explanation": "Jaromír Vejvoda composed the tune, and its Czech lyrics are about lost love, not beer.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "weak",
+   "foreign_detail"
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 4,
+  "ages": null,
+  "question": "What works against the swamp monster in the Czech song Jožin z bažin?",
+  "options": null,
+  "answer": "A crop duster",
+  "explanation": "In the chorus of Ivan Mládek's song, the only thing that works on Jožin is a crop-dusting plane.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "weak",
+   "foreign_detail"
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 4,
+  "ages": null,
+  "question": "Which insect is the Spanish-language song La Cucaracha about?",
+  "options": null,
+  "answer": "A cockroach",
+  "explanation": "La cucaracha is Spanish for the cockroach, and the well-known verse is about one that can no longer walk.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 4,
+  "ages": null,
+  "question": "Which Bee Gees hit is used to teach the rhythm of chest compressions in first aid?",
+  "options": null,
+  "answer": "Stayin' Alive",
+  "explanation": "Chest compressions should be done at 100 to 120 per minute, and the beat of Stayin' Alive falls within that range.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 4,
+  "ages": null,
+  "question": "What breakfast food did Paul McCartney sing about before Yesterday had its real lyrics?",
+  "options": null,
+  "answer": "Scrambled eggs",
+  "explanation": "McCartney had the melody before the words, so he used \"Scrambled eggs\" as a placeholder where \"Yesterday\" is sung now.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 4,
+  "ages": null,
+  "question": "Which Bee Gees hit has the right tempo for giving chest compressions?",
+  "options": null,
+  "answer": "Stayin' Alive",
+  "explanation": "Chest compressions should be given at 100 to 120 per minute, and the beat of Stayin' Alive falls within that range.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 4,
+  "ages": null,
+  "question": "Which cartoon character's theme song did Karel Gott sing in both Czech and German?",
+  "options": null,
+  "answer": "Maya the Bee",
+  "explanation": "Karel Gott sang the title song of the animated series Maya the Bee for both German and Czech audiences.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "weak",
+   "foreign_detail"
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 4,
+  "ages": null,
+  "question": "In the song Jožin z bažin, what kind of aircraft works against the swamp monster?",
+  "options": null,
+  "answer": "Crop duster",
+  "explanation": "In Ivan Mládek's comic song, the only thing that works against Jožin is a crop duster, a plane used for spraying fields.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "weak",
+   "foreign_detail"
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 5,
+  "ages": null,
+  "question": "Why do Olympic sprinters each have a loudspeaker behind their starting blocks?",
+  "options": null,
+  "answer": "Everyone hears the start simultaneously",
+  "explanation": "Sound takes time to travel, so with a single starting pistol the nearest runner would hear it slightly before the farthest one.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 5,
+  "ages": null,
+  "question": "In which swimming stroke do races start with the swimmers already in the water?",
+  "options": null,
+  "answer": "Backstroke",
+  "explanation": "Backstroke swimmers hold on to grips, face the wall and push off backwards, while the other strokes start with a dive.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 5,
+  "ages": null,
+  "question": "Why did tennis switch from white balls to yellow ones?",
+  "options": null,
+  "answer": "Easier to see on television",
+  "explanation": "Research showed that television viewers could see yellow balls better than white ones, so yellow was added to the rules of tennis.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 5,
+  "ages": null,
+  "question": "What is done to professional ice hockey pucks before a game to make them bounce less?",
+  "options": null,
+  "answer": "They are frozen",
+  "explanation": "A puck is made of rubber, and cold rubber is less bouncy, so a frozen puck slides more smoothly over the ice.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 5,
+  "ages": null,
+  "question": "True or false: an Olympic sprinter can make a false start even after the gun has fired?",
+  "options": {
+   "a": "True",
+   "b": "False"
+  },
+  "answer": "True",
+  "explanation": "Reacting within a tenth of a second of the gun counts as a false start, because the rules treat that as guessing rather than hearing it.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 5,
+  "ages": null,
+  "question": "Why did the earliest basketball games need a ladder?",
+  "options": null,
+  "answer": "To get the ball out",
+  "explanation": "The game began with real peach baskets that had closed bottoms, so after a score someone had to fetch the ball out.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 5,
+  "ages": null,
+  "question": "In which swimming stroke do racers start already in the water, not with a dive?",
+  "options": null,
+  "answer": "Backstroke",
+  "explanation": "Backstroke swimmers have to race on their backs, so they hold on at the wall and launch themselves backwards.",
+  "difficulty": "easy",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 5,
+  "ages": null,
+  "question": "Why are ice hockey pucks frozen before professional games?",
+  "options": null,
+  "answer": "To make them bounce less",
+  "explanation": "Pucks are made of rubber, and freezing takes away some of the bounce, so they slide more smoothly across the ice.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 6,
+  "ages": null,
+  "question": "Why do many ballpoint pen caps have a small hole in the top?",
+  "options": null,
+  "answer": "To reduce choking risk",
+  "explanation": "If someone accidentally inhales the cap, the hole can let some air through until help arrives.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 6,
+  "ages": null,
+  "question": "What does the small arrow beside the fuel pump symbol on a car's dashboard show?",
+  "options": null,
+  "answer": "The fuel cap side",
+  "explanation": "The arrow points to the side of the car where the fuel filler is, so you know which side of the pump to park on.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 6,
+  "ages": null,
+  "question": "Which children's modelling compound was originally sold as a wallpaper cleaner?",
+  "options": null,
+  "answer": "Play-Doh",
+  "explanation": "The soft dough was made to lift soot off wallpaper, and it became a toy after children used it for modelling at school.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 6,
+  "ages": null,
+  "question": "Which nut is sold without its shell because the shell contains a skin-irritating oil?",
+  "options": null,
+  "answer": "Cashew",
+  "explanation": "Cashew shells contain a caustic oil that can blister the skin, so the nuts are shelled before they reach the shops.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 6,
+  "ages": null,
+  "question": "What colour does a green olive turn if you leave it to ripen on the tree?",
+  "options": null,
+  "answer": "Black",
+  "explanation": "Green and black olives can come from the very same tree. The green ones are simply picked before they are ripe.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 6,
+  "ages": null,
+  "question": "What were the inventors of bubble wrap originally trying to make?",
+  "options": {
+   "a": "A swimming pool cover",
+   "b": "A camping mattress",
+   "c": "Wallpaper",
+   "d": "A raincoat"
+  },
+  "answer": "Wallpaper",
+  "explanation": "They wanted to create a textured wallpaper with a modern look. The idea flopped on walls, but the trapped air turned out to be great for protecting fragile things.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 6,
+  "ages": null,
+  "question": "What inside a dry popcorn kernel makes it burst open when you heat it?",
+  "options": null,
+  "answer": "Water",
+  "explanation": "Each kernel holds a little water, which turns to steam when heated. The pressure builds until the hard shell bursts.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 6,
+  "ages": null,
+  "question": "Why do many ballpoint pen caps have a small hole in the top?",
+  "options": null,
+  "answer": "To reduce choking risk",
+  "explanation": "If someone accidentally inhales the cap, the hole lets some air through while they get help.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 7,
+  "ages": null,
+  "question": "Counting the thumb, how many fingers does Mickey Mouse have on each hand?",
+  "options": null,
+  "answer": "Four",
+  "explanation": "Mickey has three fingers and a thumb on each hand. Leaving out a finger is a common cartoon shortcut that makes hands simpler to draw.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 7,
+  "ages": null,
+  "question": "Which of Disney's seven dwarfs has no beard?",
+  "options": null,
+  "answer": "Dopey",
+  "explanation": "Dopey is the clean-shaven one, and he also doesn't speak. In the film, Happy explains that Dopey never tried.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 7,
+  "ages": null,
+  "question": "Which animals does the fairy godmother turn into Cinderella's carriage horses?",
+  "options": null,
+  "answer": "Mice",
+  "explanation": "In Charles Perrault's version of the tale, six mice become the horses, while a pumpkin becomes the carriage.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 7,
+  "ages": null,
+  "question": "Besides Captain Hook's hand, what did the crocodile in Peter Pan swallow?",
+  "options": null,
+  "answer": "A clock",
+  "explanation": "The clock keeps ticking inside the crocodile, so Captain Hook can hear it coming.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 7,
+  "ages": null,
+  "question": "Which of Disney's seven dwarfs has no beard?",
+  "options": null,
+  "answer": "Dopey",
+  "explanation": "The other six dwarfs in Disney's Snow White all have beards, but Dopey's face is completely bare.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 7,
+  "ages": null,
+  "question": "If Nemo's dad were a real clownfish, what would he become after losing his partner?",
+  "options": null,
+  "answer": "A female",
+  "explanation": "Clownfish can change sex. When the breeding female dies, her male partner turns into a female, so Nemo's dad would have become a she.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 7,
+  "ages": null,
+  "question": "What does Pinocchio do to the wise talking cricket in the original book?",
+  "options": null,
+  "answer": "Kills him",
+  "explanation": "In Carlo Collodi's book, Pinocchio gets angry at the cricket's advice and throws a wooden hammer at him. Disney turned the cricket into his friend Jiminy.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 8,
+  "ages": null,
+  "question": "What food does Professor Lupin give Harry after the Dementor appears on the train?",
+  "options": null,
+  "answer": "Chocolate",
+  "explanation": "Dementors drain away happy feelings, and in Harry's world chocolate helps you recover from them.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 8,
+  "ages": null,
+  "question": "What job do both of Hermione's parents have?",
+  "options": {
+   "a": "Teachers",
+   "b": "Lawyers",
+   "c": "Dentists",
+   "d": "Librarians"
+  },
+  "answer": "Dentists",
+  "explanation": "Hermione's parents are Muggles, meaning people without magic, and both of them are dentists.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 8,
+  "ages": null,
+  "question": "What do Harry and Ron fly to Hogwarts in after missing the train?",
+  "options": null,
+  "answer": "A car",
+  "explanation": "The barrier to platform nine and three-quarters would not let them through, so they took the enchanted Ford Anglia belonging to Ron's father.",
+  "difficulty": "easy",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "en",
+  "theme": 8,
+  "ages": null,
+  "question": "What makes Fluffy, the three-headed dog at Hogwarts, fall asleep?",
+  "options": null,
+  "answer": "Music",
+  "explanation": "Hagrid lets slip that a bit of music sends Fluffy to sleep. In Greek myth, Orpheus also used music to get past the three-headed dog Cerberus.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 8,
+  "ages": null,
+  "question": "What job do Hermione Granger's parents both do?",
+  "options": null,
+  "answer": "Dentists",
+  "explanation": "The most gifted young witch in her class comes from a family with no magic at all, just two dentists.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 8,
+  "ages": null,
+  "question": "What puts Fluffy, the giant three-headed dog at Hogwarts, to sleep?",
+  "options": null,
+  "answer": "Music",
+  "explanation": "Hagrid lets the secret slip himself. It echoes the Greek myth in which Orpheus charms the three-headed dog Cerberus with his music.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 8,
+  "ages": null,
+  "question": "Which animal's hair does Hermione accidentally put in her Polyjuice Potion?",
+  "options": null,
+  "answer": "A cat",
+  "explanation": "She thought the hair she had taken from a Slytherin girl's robes was the girl's own, but it came from a cat. Hermione ended up with a furry face, pointed ears and a tail.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "fail"
+ },
+ {
+  "arm": "old",
+  "set": "en",
+  "theme": 8,
+  "ages": null,
+  "question": "Whose clothes does Neville imagine on Professor Snape to make him look less scary?",
+  "options": null,
+  "answer": "His grandmother's",
+  "explanation": "Neville is facing a boggart, a creature that turns into whatever you fear most. The way to beat it is to make it look ridiculous.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 1,
+  "ages": "4-6",
+  "question": "Akú farbu má koža ľadového medveďa pod bielou srsťou?",
+  "options": null,
+  "answer": "Čiernu",
+  "explanation": "Medveď vyzerá biely, lebo kožu mu zakrýva hustá srsť. Tmavú farbu vidno na jeho čiernom ňufáku.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "weak",
+   "too_hard"
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 1,
+  "ages": "4-6",
+  "question": "Čím si mačka češe srsť, keď sa umýva?",
+  "options": null,
+  "answer": "Jazykom",
+  "explanation": "Mačka má na jazyku malé tvrdé háčiky. Keď sa líže, češú jej srsť ako hrebeň.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 1,
+  "ages": "4-6",
+  "question": "Má slon v chobote kosti?",
+  "options": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "answer": "Nie",
+  "explanation": "Chobot je plný svalov. Preto ho slon vie ohýbať na všetky strany.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 1,
+  "ages": "4-6",
+  "question": "Z čoho sa vyliahne malá kačička?",
+  "options": null,
+  "answer": "Z vajca",
+  "explanation": "Kačica znáša vajcia a zohrieva ich vlastným telom. Mláďa v nich rastie, kým sa nevyliahne.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 1,
+  "ages": "4-6",
+  "question": "Čím si slon naberá vodu, keď chce piť?",
+  "options": null,
+  "answer": "chobotom",
+  "explanation": "Slon nasaje vodu do chobota a potom si ju vystrekne do úst.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 1,
+  "ages": "4-6",
+  "question": "V čom sa sliepka na dvore rada kúpe?",
+  "options": {
+   "a": "vo vode",
+   "b": "v tráve",
+   "c": "v prachu"
+  },
+  "answer": "v prachu",
+  "explanation": "Sliepka si prach natrasie do peria a potom ho vytrasie. Tak si perie čistí.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 1,
+  "ages": "4-6",
+  "question": "Cíti mačka, že je niečo sladké?",
+  "options": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "answer": "Nie",
+  "explanation": "Mačkin jazyk sladkú chuť nerozozná. Ľudský jazyk ju rozozná.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 1,
+  "ages": "4-6",
+  "question": "Akú kožu má ľadový medveď pod bielou srsťou?",
+  "options": {
+   "a": "čiernu",
+   "b": "bielu",
+   "c": "ružovú"
+  },
+  "answer": "čiernu",
+  "explanation": "Ľadový medveď vyzerá biely, lebo čiernu kožu mu zakrýva hustá srsť.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 2,
+  "ages": "4-6",
+  "question": "Svieti v chladničke svetlo, aj keď sú dvere zatvorené?",
+  "options": {
+   "a": "Áno",
+   "b": "Nie"
+  },
+  "answer": "Nie",
+  "explanation": "Keď dvere zatvoríš, svetlo zhasne. Rozsvieti sa, keď chladničku znova otvoríš.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 2,
+  "ages": "4-6",
+  "question": "Čo je vnútri mydlovej bubliny?",
+  "options": null,
+  "answer": "Vzduch",
+  "explanation": "Keď fúkaš bublinu, plníš ju vzduchom. Okolo neho je tenká blana z vody a mydla.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 2,
+  "ages": "4-6",
+  "question": "Kde rastú arašidy?",
+  "options": {
+   "a": "Na strome",
+   "b": "Pod zemou",
+   "c": "Vo vode"
+  },
+  "answer": "Pod zemou",
+  "explanation": "Rastlina kvitne nad zemou, ale struky s arašidmi dozrievajú v zemi.",
+  "difficulty": "hard",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 2,
+  "ages": "4-6",
+  "question": "Z čoho sa robia pukance?",
+  "options": null,
+  "answer": "Z kukurice",
+  "explanation": "Keď sa zrnko kukurice zohreje, voda v ňom sa zmení na paru a zrnko pukne.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 2,
+  "ages": "4-6",
+  "question": "Čo sa skrýva v zrnku kukurice, že z neho v teple vyskočí pukanec?",
+  "options": {
+   "a": "Cukor",
+   "b": "Voda",
+   "c": "Soľ"
+  },
+  "answer": "Voda",
+  "explanation": "Voda sa v teple zmení na paru. Para tlačí na šupku, až zrnko pukne.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 2,
+  "ages": "4-6",
+  "question": "Dáš do misky s vodou celý pomaranč aj s kôrou. Čo urobí?",
+  "options": {
+   "a": "Bude plávať",
+   "b": "Klesne dolu"
+  },
+  "answer": "Bude plávať",
+  "explanation": "V kôre pomaranča je veľa malých bubliniek vzduchu a tie ho nadnášajú.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 2,
+  "ages": "4-6",
+  "question": "Po teplom kúpeli je zrkadlo celé zahmlené. Čo na ňom sedí?",
+  "options": {
+   "a": "Jemný prach",
+   "b": "Biela pena",
+   "c": "Kvapky vody"
+  },
+  "answer": "Kvapky vody",
+  "explanation": "Para z teplej vody sa na chladnejšom zrkadle zmení na malinké kvapky.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 3,
+  "ages": "7-9",
+  "question": "Ktorou časťou tela motýľ ochutná list, keď si naň sadne?",
+  "options": null,
+  "answer": "nohami",
+  "explanation": "Motýľ má na nohách drobné chuťové senzory. Samička nimi zistí, či je rastlina vhodná pre jej húseničky.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 3,
+  "ages": "7-9",
+  "question": "Akú farbu má koža ľadového medveďa pod srsťou?",
+  "options": null,
+  "answer": "čiernu",
+  "explanation": "Biela je na ňom iba srsť. Čiernu kožu mu môžeš zbadať na ňufáku, kde nemá chlpy.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 3,
+  "ages": "7-9",
+  "question": "Čo rozsievaš po lúke, keď fúkneš do bielej odkvitnutej púpavy?",
+  "options": null,
+  "answer": "semienka",
+  "explanation": "Každé semienko visí na jemnom chumáčiku, ktorý ho nesie vzduchom ako padáčik. Kde dopadne, tam môže vyrásť nová púpava.",
+  "difficulty": "easy",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 3,
+  "ages": "7-9",
+  "question": "Prečo sa morské vydry niekedy držia za labky, keď spia na vode?",
+  "options": null,
+  "answer": "Aby ich voda neodniesla od seba",
+  "explanation": "Morské vydry spia na hladine poležiačky na chrbte. Voda sa stále hýbe, a keď sa držia, zostanú pri sebe.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 3,
+  "ages": "7-9",
+  "question": "Morské koníky nosia svoje mláďatá vo vaku na bruchu. Ktorý rodič ich nosí?",
+  "options": null,
+  "answer": "Otec",
+  "explanation": "Samička vloží vajíčka do vaku na samčekovom bruchu. Malé koníky v ňom rastú, kým nevyplávajú von.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 3,
+  "ages": "7-9",
+  "question": "Vombat je chlpaté zviera z Austrálie a jeho bobky nie sú guľaté. Aký tvar majú?",
+  "options": null,
+  "answer": "Kocka",
+  "explanation": "Hranatý tvar dostanú bobky už vo vombatovom čreve. Jeho steny sú na niektorých miestach pružnejšie a inde tuhšie.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 3,
+  "ages": "7-9",
+  "question": "Otvorenú borovicovú šišku ponoríš do studenej vody. Čo po čase urobia jej šupiny?",
+  "options": null,
+  "answer": "Zatvoria sa",
+  "explanation": "Vonkajšia strana šupín vo vode napučí viac ako vnútorná, a tak sa šupiny ohnú dovnútra. Keď šiška vyschne, znova sa otvorí.",
+  "difficulty": "hard",
+  "decoration": "needed",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 3,
+  "ages": "7-9",
+  "question": "Pravda alebo nepravda? Slimák záhradný má oči na koncoch tykadiel.",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Pravda",
+  "explanation": "Slimák má dva páry tykadiel a oči sú na koncoch toho dlhšieho. Keď sa tykadla niečo dotkne, slimák ho vie vtiahnuť.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 4,
+  "ages": "7-9",
+  "question": "Z akej mäkkej hmoty, z ktorej modelujú aj deti, sú filmové postavičky Wallace a Gromit?",
+  "options": null,
+  "answer": "Z plastelíny",
+  "explanation": "Filmári postavičkou vždy kúsok pohnú a odfotia ju. Keď fotky rýchlo prehrajú za sebou, postavička sa hýbe.",
+  "difficulty": "hard",
+  "decoration": "decorated",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 4,
+  "ages": "7-9",
+  "question": "Čo sa stane drevenému Pinocchiovi s nosom, keď klame víle?",
+  "options": null,
+  "answer": "Narastie mu",
+  "explanation": "Víla mu vo filme od Disneyho vysvetlí, že lož rastie, až ju je vidieť ako nos na tvári.",
+  "difficulty": "easy",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 4,
+  "ages": "7-9",
+  "question": "Čo urobia hračky vo filme Toy Story, keď do izby vojde človek?",
+  "options": null,
+  "answer": "Prestanú sa hýbať",
+  "explanation": "Hračky pred ľuďmi taja, že sú živé, a preto sa tvária ako obyčajné hračky.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 4,
+  "ages": "7-9",
+  "question": "Janko a Marienka si v lese značili cestu omrvinkami chleba. Prečo podľa nich netrafili domov?",
+  "options": null,
+  "answer": "Zjedli ich vtáky",
+  "explanation": "Predtým si Janko značil cestu kamienkami a tie vtáky nezjedli. Vtedy deti domov trafili.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 4,
+  "ages": "7-9",
+  "question": "Vo filme Toy Story hračky behajú a rozprávajú sa. Čo urobia, keď do izby príde človek?",
+  "options": null,
+  "answer": "Prestanú sa hýbať",
+  "explanation": "Hračky pred ľuďmi taja, že sú živé. Preto sa tvária ako celkom obyčajné hračky.",
+  "difficulty": "easy",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 4,
+  "ages": "7-9",
+  "question": "Pravda alebo nepravda? V starom kreslenom Disneyho filme o Snehulienke má bradu všetkých sedem trpaslíkov.",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Nepravda",
+  "explanation": "Bradu má iba šesť trpaslíkov. Siedmy má hladkú tvár, veľké uši a v celom filme nepovie ani slovo.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 4,
+  "ages": "7-9",
+  "question": "Vo filme Ratatouille sedí potkan Remy kuchárovi pod čiapkou. Za čo ho ťahá, aby riadil jeho ruky?",
+  "options": null,
+  "answer": "Za vlasy",
+  "explanation": "Remy vie výborne variť, ale s ľuďmi sa nevie rozprávať. Ťahaním za vlasy ukazuje mladému Linguinimu, čo má robiť.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 5,
+  "ages": "10-12",
+  "question": "Ktorá časť tela sa astronautom vo vesmíre natiahne tak, že sú o pár centimetrov vyšší?",
+  "options": null,
+  "answer": "Chrbtica",
+  "explanation": "Na Zemi tiaž stavce v chrbtici stláča k sebe. V stave beztiaže sa chrbtica uvoľní a natiahne, no po návrate na Zem sa astronauti zasa znížia.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 5,
+  "ages": "10-12",
+  "question": "Pravda alebo nepravda: Zem je dokonale okrúhla guľa?",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Nepravda",
+  "explanation": "Zem sa otáča, a preto je na rovníku trochu vydutá a na póloch mierne sploštená.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 5,
+  "ages": "10-12",
+  "question": "Akú farbu má na Marse obloha okolo zapadajúceho Slnka, keď to nie je červená ani oranžová ako u nás?",
+  "options": null,
+  "answer": "Modrú",
+  "explanation": "V ovzduší Marsu je veľmi jemný prach. Modré svetlo cezeň smerom od Slnka prechádza lepšie ako červené.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 5,
+  "ages": "10-12",
+  "question": "Odkiaľ pochádza svetlo, ktorým v noci svieti Mesiac?",
+  "options": null,
+  "answer": "Zo Slnka",
+  "explanation": "Mesiac nevyrába vlastné svetlo. Jeho povrch iba odráža slnečné svetlo smerom k nám.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 5,
+  "ages": "10-12",
+  "question": "Keď sa u nás na Vianoce zohrievame pod dekou, deti v Austrálii sa môžu kúpať v mori. Aké ročné obdobie tam vtedy majú?",
+  "options": null,
+  "answer": "Leto",
+  "explanation": "Zemská os je naklonená. V decembri je preto k Slnku privrátená južná pologuľa, kde leží Austrália, a naša severná je od neho odklonená.",
+  "difficulty": "easy",
+  "decoration": "decorated",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 5,
+  "ages": "10-12",
+  "question": "Dvaja astronauti stoja na Mesiaci kúsok od seba. Jeden zakričí, ale druhý ho bez vysielačky nepočuje. Čo medzi nimi chýba?",
+  "options": null,
+  "answer": "Vzduch",
+  "explanation": "Zvuk sa k našim ušiam zvyčajne šíri vzduchom. Na Mesiaci vzduch na dýchanie ani na prenášanie hlasu nie je, preto astronauti používajú vysielačky.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 5,
+  "ages": "10-12",
+  "question": "Pravda alebo nepravda? Keď v noci jasne žiari Mesiac, vidíme vlastne svetlo zo Slnka.",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Pravda",
+  "explanation": "Mesiac je skalnatý a sám nesvieti. Slnko ho osvetľuje a jeho povrch časť tohto svetla odráža k nám.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 5,
+  "ages": "10-12",
+  "question": "Mars je červenkastý, ale nie preto, že by bol rozpálený. Čo z jeho prachu nájdeš aj na starom bicykli, ktorý dlho mokol na daždi?",
+  "options": null,
+  "answer": "Hrdzu",
+  "explanation": "V prachu na Marse je železo zlúčené s kyslíkom, podobne ako v hrdzi. Práve to dáva planéte červenkastú farbu.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 6,
+  "ages": "10-12",
+  "question": "Ktorá rastlina s guľôčkami, čo sa chytajú na srsť psov, inšpirovala vynálezcu suchého zipsu?",
+  "options": null,
+  "answer": "Lopúch",
+  "explanation": "Guľôčky lopúcha majú drobné háčiky, ktoré sa zachytia o srsť. Podobne sa na suchom zipse háčiky zachytávajú o malé slučky.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 6,
+  "ages": "10-12",
+  "question": "Prečo má golfová loptička na povrchu malé jamky?",
+  "options": null,
+  "answer": "Aby letela ďalej",
+  "explanation": "Vďaka jamkám vzduch lepšie obteká loptičku a menej ju brzdí. Hladká loptička by po rovnakom údere doletela bližšie.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 6,
+  "ages": "10-12",
+  "question": "Pravda alebo nepravda: plavci sa pri rýchlom plávaní môžu potiť aj vo vode?",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Pravda",
+  "explanation": "Svaly sa pri námahe zahrievajú a telo sa potením ochladzuje. Vo vode si to len ťažko všimneme, lebo pot sa hneď zmyje.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "kids",
+  "theme": 6,
+  "ages": "10-12",
+  "question": "Čo chýbalo predchodcovi bicykla, takže sa jazdec musel odrážať nohami od zeme?",
+  "options": null,
+  "answer": "Pedále",
+  "explanation": "Volal sa drezina a jazdilo sa na ňom podobne ako na dnešnom detskom odrážadle.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 6,
+  "ages": "10-12",
+  "question": "Pravda alebo nepravda? Niektoré bowlingové gule sa vo vode nepotopia, ale plávajú na hladine.",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Pravda",
+  "explanation": "Bowlingové gule sú približne rovnako veľké, ale nie rovnako ťažké. Tie ľahšie vážia menej ako voda, ktorá by zabrala rovnaké miesto, a preto plávajú.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 6,
+  "ages": "10-12",
+  "question": "Vynálezcovi sa po prechádzke prichytili na psa guľôčky lopúcha s malými háčikmi. Aké zapínanie, ktoré poznáš z topánok, podľa nich vymyslel?",
+  "options": null,
+  "answer": "Suchý zips",
+  "explanation": "Jedna strana suchého zipsu má drobné háčiky a druhá mäkké slučky. Háčiky sa v nich zachytia podobne ako lopúch v psej srsti.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 6,
+  "ages": "10-12",
+  "question": "Prvé basketbalové koše boli obyčajné koše na broskyne a mali dno. Čo museli ľudia urobiť po každom vydarenom hode?",
+  "options": null,
+  "answer": "Vybrať loptu z koša",
+  "explanation": "Lopta cez dno neprepadla a zostala ležať v koši. Dnešná sieťka je dole otvorená, preto ňou lopta prejde.",
+  "difficulty": "easy",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "kids",
+  "theme": 6,
+  "ages": "10-12",
+  "question": "Kedysi ľudia nemali gumu na gumovanie. Ktorou mäkkou potravinou, ktorú máš možno aj doma, vtedy vymazávali čiary od ceruzky?",
+  "options": null,
+  "answer": "Chlebom",
+  "explanation": "Mäkká striedka chleba na seba zachytí tuhu z papiera, takže čiara zbledne.",
+  "difficulty": "hard",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 1,
+  "ages": null,
+  "question": "Ktorý plyn robí diery v kysnutom ceste?",
+  "options": {
+   "a": "Kyslík",
+   "b": "Oxid uhličitý",
+   "c": "Dusík",
+   "d": "Vodík"
+  },
+  "answer": "Oxid uhličitý",
+  "explanation": "Kvasinky v droždí sa živia cukrami z múky a uvoľňujú pri tom oxid uhličitý. Je to ten istý plyn, ktorý robí bublinky v sódovke.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 1,
+  "ages": null,
+  "question": "Čím sú naplnené veľké bubliny vo vriacej vode?",
+  "options": {
+   "a": "vzduchom",
+   "b": "kyslíkom",
+   "c": "vodnou parou",
+   "d": "oxidom uhličitým"
+  },
+  "answer": "vodnou parou",
+  "explanation": "Pri vare sa voda mení na paru aj pri dne hrnca, nielen na hladine. Vzduch rozpustený vo vode tvorí drobné bublinky, ktoré vidno ešte pred varom.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 1,
+  "ages": null,
+  "question": "Ktorá z týchto častí tela sa po poškodení nedokáže sama zahojiť?",
+  "options": {
+   "a": "Kosť",
+   "b": "Pečeň",
+   "c": "Zubná sklovina",
+   "d": "Koža"
+  },
+  "answer": "Zubná sklovina",
+  "explanation": "Hotová sklovina neobsahuje živé bunky, ktoré by vytvorili novú. Preto musí dieru v zube opraviť zubár.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 1,
+  "ages": null,
+  "question": "Koľkokrát približne udrie srdce dospelého človeka za jeden deň?",
+  "options": {
+   "a": "asi tisíckrát",
+   "b": "asi desaťtisíckrát",
+   "c": "asi stotisíckrát",
+   "d": "asi miliónkrát"
+  },
+  "answer": "asi stotisíckrát",
+  "explanation": "Pri sedemdesiatich úderoch za minútu je to vyše štyritisíc úderov za hodinu, a teda zhruba stotisíc za celý deň.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 1,
+  "ages": null,
+  "question": "Ktorú z týchto euromincí magnet nepritiahne?",
+  "options": {
+   "a": "2 centy",
+   "b": "5 centov",
+   "c": "50 centov",
+   "d": "2 eurá"
+  },
+  "answer": "50 centov",
+  "explanation": "Päťdesiatcentovka je zo zliatiny medi, hliníka, zinku a cínu, ktorú magnet nepriťahuje. Dvojcentovka a päťcentovka sú z ocele, meďou sú len potiahnuté, a dvojeurovka má v strede vrstvu niklu.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 1,
+  "ages": null,
+  "question": "Pravda alebo nepravda: veľké bubliny v prudko vriacej vode sú naplnené hlavne vzduchom?",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Nepravda",
+  "explanation": "Je v nich vodná para. Voda sa pri dne hrnca mení na plyn a ten v bublinách stúpa nahor.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 1,
+  "ages": null,
+  "question": "Ktoré pľúcne krídlo má človek zvyčajne väčšie, pravé alebo ľavé?",
+  "options": {
+   "a": "Ľavé",
+   "b": "Pravé"
+  },
+  "answer": "Pravé",
+  "explanation": "Srdce je v hrudníku posunuté viac doľava, takže ľavému pľúcnemu krídlu ostáva menej miesta.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 1,
+  "ages": null,
+  "question": "Čo spôsobuje, že nám pri krájaní cibule tečú slzy?",
+  "options": {
+   "a": "plyn, ktorý sa z nej uvoľní",
+   "b": "drobné kvapky šťavy",
+   "c": "jemný prach zo šupky",
+   "d": "peľ, ktorý v nej ostal"
+  },
+  "answer": "plyn, ktorý sa z nej uvoľní",
+  "explanation": "Nôž poruší bunky cibule a v nej vznikne dráždivý prchavý plyn. Keď sa dostane k očiam, začnú slziť, aby ho vyplavili.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 2,
+  "ages": null,
+  "question": "Pravda alebo nepravda: Krava nemá vpredu hore žiadne zuby.",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Pravda",
+  "explanation": "Namiesto horných rezákov má krava tvrdú ďasnovú platničku, o ktorú pri pasení pritláča trávu spodnými zubami.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 2,
+  "ages": null,
+  "question": "Odtlačok ktorej časti tela je u každého psa jedinečný?",
+  "options": null,
+  "answer": "ňufák",
+  "explanation": "Ryhy na psom ňufáku tvoria u každého psa iný vzor. Dá sa podľa nich rozpoznať podobne ako človek podľa odtlačku prsta.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 2,
+  "ages": null,
+  "question": "Ktorú základnú chuť mačky necítia?",
+  "options": null,
+  "answer": "sladkú",
+  "explanation": "Mačkám nefunguje gén potrebný na receptor sladkej chuti. Ako mäsožravce sa bez nej zaobídu.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 2,
+  "ages": null,
+  "question": "Čo kôň na rozdiel od psa a mačky nedokáže, keď je mu zle od žalúdka?",
+  "options": null,
+  "answer": "vracať",
+  "explanation": "Kôň má medzi pažerákom a žalúdkom veľmi silný zvierač, ktorý potravu prakticky nepustí späť.",
+  "difficulty": "easy",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 2,
+  "ages": null,
+  "question": "Ktorou časťou tela sa psy najviac potia?",
+  "options": null,
+  "answer": "labkami",
+  "explanation": "Psy majú potné žľazy vo vankúšikoch na labkách. Vyplazeným jazykom sa nepotia, dychčaním sa ochladzujú.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 2,
+  "ages": null,
+  "question": "Aký tvar má na dennom svetle zrenica kozy?",
+  "options": null,
+  "answer": "obdĺžnik",
+  "explanation": "Koza má zrenicu pretiahnutú vodorovne. Vďaka tomu má široký výhľad do strán a ľahšie zbadá blížiaceho sa predátora.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 2,
+  "ages": null,
+  "question": "Ktorú základnú chuť mačky necítia?",
+  "options": null,
+  "answer": "sladkú",
+  "explanation": "Mačkám chýba funkčný receptor na sladkú chuť. Sú to mäsožravce a v mäse cukor nehľadajú.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 2,
+  "ages": null,
+  "question": "Čo by ste uvideli na koži tigra, keby ste mu oholili srsť?",
+  "options": null,
+  "answer": "pruhy",
+  "explanation": "Tiger má pruhy aj na koži, nielen na srsti. Aj oholený by teda zostal pruhovaný.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 3,
+  "ages": null,
+  "question": "V akom odvetví pracoval Alexander Dubček po vylúčení z komunistickej strany?",
+  "options": null,
+  "answer": "v lesníctve",
+  "explanation": "Tvár Pražskej jari zamestnali v podniku Západoslovenské štátne lesy. Do veľkej politiky sa Dubček vrátil po novembri 1989.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 3,
+  "ages": null,
+  "question": "Ktorá panovníčka bola matkou francúzskej kráľovnej Márie Antoinetty?",
+  "options": null,
+  "answer": "Mária Terézia",
+  "explanation": "Mária Antoinetta sa narodila vo Viedni ako habsburská arcivojvodkyňa. Do Francúzska sa vydala za budúceho kráľa Ľudovíta XVI.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 3,
+  "ages": null,
+  "question": "Akými predmetmi robili ľudia hluk na námestiach počas Nežnej revolúcie?",
+  "options": null,
+  "answer": "kľúčmi",
+  "explanation": "Štrnganie kľúčmi sa stalo jedným zo symbolov novembra 1989. Ľudia ním dávali komunistickej moci najavo, že je čas odísť.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 3,
+  "ages": null,
+  "question": "Ktorý fyzik odmietol ponuku stať sa prezidentom Izraela?",
+  "options": null,
+  "answer": "Albert Einstein",
+  "explanation": "Ponuku dostal v roku 1952 po smrti prezidenta Chaima Weizmanna. Odmietol ju s tým, že mu chýbajú vlohy aj skúsenosti na prácu s ľuďmi.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 3,
+  "ages": null,
+  "question": "Ktorá slávna francúzska kráľovná bola dcérou Márie Terézie?",
+  "options": null,
+  "answer": "Mária Antoinetta",
+  "explanation": "Narodila sa vo Viedni a vydala sa za budúceho francúzskeho kráľa Ľudovíta XVI. Počas Francúzskej revolúcie ju popravili gilotínou.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 3,
+  "ages": null,
+  "question": "Čím štrngali ľudia na námestiach počas Nežnej revolúcie?",
+  "options": null,
+  "answer": "kľúčmi",
+  "explanation": "Štrnganím kľúčov dávali demonštranti v novembri 1989 komunistickému režimu najavo, že je čas odísť.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 3,
+  "ages": null,
+  "question": "Ktorý štát ponúkol Albertovi Einsteinovi funkciu prezidenta?",
+  "options": null,
+  "answer": "Izrael",
+  "explanation": "Ponuku dostal v roku 1952 po smrti izraelského prezidenta Chaima Weizmanna. Einstein ju odmietol.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 3,
+  "ages": null,
+  "question": "Pri akej činnosti sa Ľudovít Štúr nešťastne postrelil?",
+  "options": null,
+  "answer": "na poľovačke",
+  "explanation": "Stalo sa to v decembri 1855 pri Modre, keď ho zranila vlastná puška. Zraneniu podľahol v januári 1856.",
+  "difficulty": "easy",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 4,
+  "ages": null,
+  "question": "Ktorou potravinou ľudia gumovali ceruzku, kým nemali gumu?",
+  "options": null,
+  "answer": "chlebom",
+  "explanation": "Mäkká chlebová striedka sa dá stlačiť do hrudky, ktorá z papiera zachytí grafit.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 4,
+  "ages": null,
+  "question": "Z ktorého zvieraťa sa zvyčajne získavali štetiny na zubné kefky pred vynálezom nylonu?",
+  "options": null,
+  "answer": "z prasaťa",
+  "explanation": "Prasacie štetiny sú pevné a pružné, takže sa na kefky hodili. Zubné kefky s nylonovými vláknami prišli na trh v roku 1938.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 4,
+  "ages": null,
+  "question": "Čím mala byť pôvodne bublinková fólia?",
+  "options": {
+   "a": "obrusom",
+   "b": "matracom",
+   "c": "tapetou",
+   "d": "pršiplášťom"
+  },
+  "answer": "tapetou",
+  "explanation": "Vynálezcovia Alfred Fielding a Marc Chavannes chceli vyrobiť plastovú tapetu s textúrou. Ako tapeta sa neujala, no osvedčila sa pri balení krehkých vecí.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 4,
+  "ages": null,
+  "question": "Ktorá rastlina inšpirovala vynálezcu suchého zipsu?",
+  "options": null,
+  "answer": "lopúch",
+  "explanation": "Švajčiarsky inžinier George de Mestral si pod mikroskopom prezrel plody lopúcha, ktoré sa zachytili v srsti jeho psa. Mali drobné háčiky a tie napodobnil.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 4,
+  "ages": null,
+  "question": "Ktorou potravinou ľudia vymazávali ceruzku z papiera, kým nemali gumu?",
+  "options": null,
+  "answer": "chlebom",
+  "explanation": "Mäkká striedka sa dá vymiesiť do hrudky, na ktorú sa tuha z papiera nalepí.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 4,
+  "ages": null,
+  "question": "Ktorá rastlina priviedla vynálezcu k nápadu na suchý zips?",
+  "options": null,
+  "answer": "lopúch",
+  "explanation": "Švajčiar George de Mestral si pod mikroskopom prezrel guľôčky lopúcha, ktoré sa zachytili jeho psovi v srsti. Uvidel na nich drobné háčiky.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 4,
+  "ages": null,
+  "question": "Z ktorého zvieraťa boli zvyčajne štetiny na zubných kefkách, kým ich nenahradil nylon?",
+  "options": null,
+  "answer": "z prasaťa",
+  "explanation": "Prasacie štetiny sú pevné a pružné, preto sa na kefky hodili. V dvadsiatom storočí ich nahradili nylonové vlákna.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 4,
+  "ages": null,
+  "question": "Čo chceli vynálezcovia bublinkovej fólie pôvodne vyrobiť do bytov?",
+  "options": null,
+  "answer": "tapetu",
+  "explanation": "Dvaja vynálezcovia skúšali zlepiť plastové fólie do tapety s vystúpeným vzorom. Na steny sa neujala, zato na balenie krehkých vecí sa hodila výborne.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 5,
+  "ages": null,
+  "question": "Ktoré z týchto hlavných miest leží najďalej na západ?",
+  "options": {
+   "a": "Viedeň",
+   "b": "Záhreb",
+   "c": "Praha",
+   "d": "Bratislava"
+  },
+  "answer": "Praha",
+  "explanation": "Praha leží asi na 14. stupni východnej dĺžky, Viedeň až na 16. Z Prahy do Viedne teda cestujete na juhovýchod.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 5,
+  "ages": null,
+  "question": "Ktoré hlavné mesto leží vzdušnou čiarou najbližšie ku Košiciam?",
+  "options": {
+   "a": "Bratislava",
+   "b": "Varšava",
+   "c": "Budapešť",
+   "d": "Viedeň"
+  },
+  "answer": "Budapešť",
+  "explanation": "Z Košíc je to vzdušnou čiarou do Budapešti niečo vyše 200 kilometrov, kým do Bratislavy vyše 300.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 5,
+  "ages": null,
+  "question": "Pravda alebo nepravda: Najvyšší bod Poľska leží na hranici so Slovenskom.",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Pravda",
+  "explanation": "Je to severozápadný vrchol Rysov vo Vysokých Tatrách, cez ktorý vedie štátna hranica. Hlavný vrchol Rysov je o niečo vyšší, ale leží už na Slovensku.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 5,
+  "ages": null,
+  "question": "Približne koľkokrát je Ukrajina rozlohou väčšia ako Slovensko?",
+  "options": {
+   "a": "3-krát",
+   "b": "6-krát",
+   "c": "12-krát",
+   "d": "30-krát"
+  },
+  "answer": "12-krát",
+  "explanation": "Ukrajina má v medzinárodne uznaných hraniciach vyše 600-tisíc štvorcových kilometrov, Slovensko približne 49-tisíc.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 5,
+  "ages": null,
+  "question": "Ktoré hlavné mesto je vzdušnou čiarou najbližšie ku Košiciam?",
+  "options": {
+   "a": "Bratislava",
+   "b": "Varšava",
+   "c": "Budapešť",
+   "d": "Viedeň"
+  },
+  "answer": "Budapešť",
+  "explanation": "Z Košíc je to do Budapešti vzdušnou čiarou niečo vyše 200 kilometrov, kým do Bratislavy približne 300.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 5,
+  "ages": null,
+  "question": "Ktoré z týchto hlavných miest neleží pri Dunaji?",
+  "options": {
+   "a": "Belehrad",
+   "b": "Budapešť",
+   "c": "Bukurešť",
+   "d": "Viedeň"
+  },
+  "answer": "Bukurešť",
+  "explanation": "Dunaj síce tvorí veľkú časť hranice Rumunska s Bulharskom, no Bukurešť leží vo vnútrozemí a preteká ňou rieka Dâmbovița.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 5,
+  "ages": null,
+  "question": "Pravda alebo nepravda: Viedeň leží západnejšie ako Praha.",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Nepravda",
+  "explanation": "Na mape je západnejšie Praha. Viedeň leží od nej na juhovýchod, neďaleko Bratislavy.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 5,
+  "ages": null,
+  "question": "Koľko susedných štátov Slovenska má vlastné morské pobrežie?",
+  "options": {
+   "a": "Jeden",
+   "b": "Dva",
+   "c": "Tri",
+   "d": "Štyri"
+  },
+  "answer": "Dva",
+  "explanation": "Poľsko leží pri Baltskom mori a Ukrajina pri Čiernom mori. Česko, Rakúsko a Maďarsko more nemajú, rovnako ako Slovensko.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 6,
+  "ages": null,
+  "question": "Z akého kovu je vonkajší plášť Sochy slobody v New Yorku?",
+  "options": null,
+  "answer": "z medi",
+  "explanation": "Meď na vzduchu časom pokryje zelená vrstva, medenka. Preto je socha zelená, hoci pôvodne mala farbu medi.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 6,
+  "ages": null,
+  "question": "Podľa ktorého zvieraťa majú Kanárske ostrovy svoj názov?",
+  "options": null,
+  "answer": "podľa psa",
+  "explanation": "Názov sa odvodzuje od latinského slova canis, teda pes. Kanárik dostal meno až podľa ostrovov.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 6,
+  "ages": null,
+  "question": "Z akého materiálu sú koly, na ktorých stoja historické domy v Benátkach?",
+  "options": null,
+  "answer": "z dreva",
+  "explanation": "Koly sú zatlčené hlboko v bahne, kde je veľmi málo kyslíka, a drevo tam preto hnije len veľmi pomaly.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 6,
+  "ages": null,
+  "question": "Na čo sa používajú mince, ktoré turisti nahádžu do Fontány di Trevi v Ríme?",
+  "options": null,
+  "answer": "na charitu",
+  "explanation": "Mince z fontány pravidelne vyberajú a dostáva ich katolícka charita Caritas, ktorá z nich pomáha ľuďom v núdzi.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 6,
+  "ages": null,
+  "question": "Ktoré chorvátske jazerá si vo filme o Winnetouovi zahrali Strieborné jazero?",
+  "options": null,
+  "answer": "Plitvické jazerá",
+  "explanation": "Film Poklad na Striebornom jazere sa nenakrúcal v Amerike, ale v Chorvátsku. Strieborné jazero v ňom predstavujú práve Plitvice.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 6,
+  "ages": null,
+  "question": "V ktorej krajine si postavili kópiu rakúskeho mestečka Hallstatt?",
+  "options": null,
+  "answer": "v Číne",
+  "explanation": "Napodobenina alpského mestečka stojí v provincii Kuang-tung na juhu Číny a má aj vlastnú kópiu hallstattského kostola.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 6,
+  "ages": null,
+  "question": "Komu putujú mince, ktoré turisti hádžu do rímskej Fontány di Trevi?",
+  "options": null,
+  "answer": "charite",
+  "explanation": "Mince z fontány pravidelne vyberajú a peniaze dostáva katolícka charita Caritas, ktorá z nich pomáha ľuďom v núdzi.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 6,
+  "ages": null,
+  "question": "Z akého materiálu sú koly, na ktorých stoja staré domy v Benátkach?",
+  "options": null,
+  "answer": "z dreva",
+  "explanation": "Drevené koly sú zatlčené hlboko do bahna pod vodou. Takmer sa k nim nedostane kyslík, preto sa drevo rozkladá len veľmi pomaly.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 7,
+  "ages": null,
+  "question": "Z ktorej krajiny pochádzala herečka, ktorá hrala Perinbabu vo filme Juraja Jakubiska?",
+  "options": null,
+  "answer": "Z Talianska",
+  "explanation": "Perinbabu hrala Giulietta Masina, manželka režiséra Federica Felliniho. Hrala aj hlavnú ženskú úlohu v jeho filme La Strada.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 7,
+  "ages": null,
+  "question": "Koho ruky v skutočnosti vidno v detailných záberoch z Titanicu, keď Jack kreslí Rose?",
+  "options": null,
+  "answer": "Jamesa Camerona",
+  "explanation": "Režisér James Cameron nakreslil portrét Rose sám, a preto v detailoch vidno jeho ruky, nie ruky Leonarda DiCapria.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 7,
+  "ages": null,
+  "question": "Z ktorej krajiny pochádzali vo filme Pelíšky plastové lyžičky, ktoré nevydržali horúci nápoj?",
+  "options": null,
+  "answer": "Z NDR",
+  "explanation": "Práve pri týchto lyžičkách zaznie známa otázka, kde súdruhovia z NDR urobili chybu.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 7,
+  "ages": null,
+  "question": "Do ktorého mesta odletí rodina bez Kevina v prvom filme Sám doma?",
+  "options": null,
+  "answer": "Do Paríža",
+  "explanation": "Rodina chce stráviť Vianoce v Paríži a Kevinova mama si až v lietadle uvedomí, že syn zostal doma.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 7,
+  "ages": null,
+  "question": "Čie ruky v skutočnosti vidíme v Titanicu, keď Jack zblízka kreslí Rose?",
+  "options": null,
+  "answer": "Jamesa Camerona",
+  "explanation": "Slávny portrét Rose nakreslil sám režisér filmu James Cameron. V detailných záberoch preto namiesto rúk Leonarda DiCapria vidno tie jeho.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 7,
+  "ages": null,
+  "question": "Čo použili ako krv v slávnej sprchovej scéne Hitchcockovho filmu Psycho?",
+  "options": {
+   "a": "paradajkový pretlak",
+   "b": "čokoládový sirup",
+   "c": "červené víno",
+   "d": "šťava z cvikly"
+  },
+  "answer": "čokoládový sirup",
+  "explanation": "Psycho je čiernobiely film, takže na farbe sirupu nezáležalo. Na plátne vyzeral ako skutočná krv.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 7,
+  "ages": null,
+  "question": "Do ktorého mesta letí Kevinova rodina na Vianoce v prvom filme Sám doma?",
+  "options": null,
+  "answer": "Paríž",
+  "explanation": "Kevinova mama si až v lietadle uvedomí, že syn ostal doma. Z Paríža sa potom zúfalo snaží dostať späť k nemu.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 7,
+  "ages": null,
+  "question": "Aké oblečenie nájde Popoluška v prvom oriešku vo filme Tri oriešky pre Popolušku?",
+  "options": null,
+  "answer": "poľovnícky oblek",
+  "explanation": "Popoluška v ňom prekvapí princa svojou streľbou z kuše. Plesové šaty boli až v druhom oriešku a svadobné v treťom.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 8,
+  "ages": null,
+  "question": "Kto naspieval českú úvodnú pieseň k animovanému seriálu o včielke Maji?",
+  "options": null,
+  "answer": "Karel Gott",
+  "explanation": "Karel Gott naspieval aj nemeckú verziu, takže jeho hlas majú s včielkou Majou spojený aj Nemci.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 8,
+  "ages": null,
+  "question": "Čo nemá tanečník zrúcať v ľudovej piesni Tancuj, tancuj, vykrúcaj?",
+  "options": null,
+  "answer": "piecku",
+  "explanation": "Spieva sa predsa: Tancuj, tancuj, vykrúcaj, len mi piecku nezrúcaj.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 8,
+  "ages": null,
+  "question": "V ktorom vednom odbore má doktorát gitarista skupiny Queen Brian May?",
+  "options": null,
+  "answer": "astrofyzika",
+  "explanation": "Štúdium prerušil kvôli kariére s Queen a dizertáciu o medziplanetárnom prachu dokončil až po desaťročiach.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 8,
+  "ages": null,
+  "question": "Kde bol priateľ Macareny, keď ho v hite Macarena podvádzala s dvoma kamarátmi?",
+  "options": null,
+  "answer": "na vojne",
+  "explanation": "V španielskom texte práve skladal vojenskú prísahu, zatiaľ čo Macarena si užívala s jeho dvoma kamarátmi.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 8,
+  "ages": null,
+  "question": "Čím vytvorila skupina Queen slávny rytmus v piesni We Will Rock You?",
+  "options": null,
+  "answer": "dupaním a tlieskaním",
+  "explanation": "Dvakrát dupnúť, raz tlesnúť. Členovia kapely tieto zvuky v štúdiu navrstvili na seba, aby zneli ako veľký dav.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 8,
+  "ages": null,
+  "question": "Ktorú českú pesničku poznajú Američania pod názvom Beer Barrel Polka?",
+  "options": null,
+  "answer": "Škoda lásky",
+  "explanation": "Melódiu zložil Jaromír Vejvoda. V češtine sa v nej spieva o nešťastnej láske, v angličtine o sude piva.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 8,
+  "ages": null,
+  "question": "Čo znamenajú štyri písmená v názve skupiny ABBA?",
+  "options": null,
+  "answer": "začiatočné písmená mien členov",
+  "explanation": "Skupinu tvorili Agnetha, Björn, Benny a Anni-Frid.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 8,
+  "ages": null,
+  "question": "Z ktorej krajiny pochádzala mama speváka Mira Žbirku?",
+  "options": null,
+  "answer": "z Anglicka",
+  "explanation": "Jeho mama bola Angličanka a Žbirka nahrával piesne po slovensky aj po anglicky.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 9,
+  "ages": null,
+  "question": "V ktorej cyklistickej disciplíne súťažil Peter Sagan na olympiáde v Riu v roku 2016?",
+  "options": {
+   "a": "cestné preteky",
+   "b": "dráhová cyklistika",
+   "c": "horské bicykle",
+   "d": "časovka"
+  },
+  "answer": "horské bicykle",
+  "explanation": "Sagan bol vtedy úradujúcim majstrom sveta v cestných pretekoch, no v Riu dal prednosť horskému bicyklu. V tejto disciplíne bol kedysi juniorským majstrom sveta.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 9,
+  "ages": null,
+  "question": "Približne koľko krokov urobil Usain Bolt pri svetovom rekorde v behu na 100 metrov?",
+  "options": {
+   "a": "menej ako 30",
+   "b": "30 až 50",
+   "c": "51 až 70",
+   "d": "viac ako 70"
+  },
+  "answer": "30 až 50",
+  "explanation": "V Berlíne v roku 2009 mu na celú stovku stačilo asi 41 krokov. Jeden krok tak meral v priemere takmer dva a pol metra.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 9,
+  "ages": null,
+  "question": "Prečo si Ester Ledecká po víťazstve v olympijskom superobrovskom slalome nechala na tlačovke lyžiarske okuliare?",
+  "options": {
+   "a": "Mala uplakané oči",
+   "b": "Chcel to sponzor",
+   "c": "Nebola nalíčená",
+   "d": "Mala monokel"
+  },
+  "answer": "Nebola nalíčená",
+  "explanation": "Novinárom povedala, že na rozdiel od súperiek nerátala s tým, že pôjde na vyhlásenie víťazov, a tak prišla bez mejkapu.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 9,
+  "ages": null,
+  "question": "Kto z týchto slovenských športovcov nikdy nezískal olympijskú medailu?",
+  "options": {
+   "a": "Petra Vlhová",
+   "b": "Michal Martikán",
+   "c": "Peter Sagan",
+   "d": "Anastasia Kuzminová"
+  },
+  "answer": "Peter Sagan",
+  "explanation": "Peter Sagan bol trikrát po sebe majstrom sveta v cestnej cyklistike, ale z olympiády medailu nemá. Vlhová, Martikán aj Kuzminová majú olympijské zlato.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 9,
+  "ages": null,
+  "question": "Prečo si Ester Ledecká na tlačovke po olympijskom zlate v lyžovaní nezložila lyžiarske okuliare?",
+  "options": {
+   "a": "Mala monokel po páde",
+   "b": "Nebola nalíčená",
+   "c": "Prikázal jej to sponzor",
+   "d": "Oslepovali ju blesky fotoaparátov"
+  },
+  "answer": "Nebola nalíčená",
+  "explanation": "Na olympiáde v Pjongčangu nečakane vyhrala superobrovský slalom. Novinárom povedala, že s víťazstvom nerátala, a preto nie je nalíčená.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 9,
+  "ages": null,
+  "question": "V ktorej cyklistickej disciplíne súťažil Peter Sagan na olympiáde v Riu de Janeiro?",
+  "options": {
+   "a": "Cestné preteky",
+   "b": "Dráhová cyklistika",
+   "c": "Horské bicykle",
+   "d": "Časovka"
+  },
+  "answer": "Horské bicykle",
+  "explanation": "Cestné preteky v Riu boli na Sagana príliš kopcovité, a tak si radšej vybral horský bicykel. Jazdil na ňom už ako junior a bol v tom aj juniorským majstrom sveta.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 9,
+  "ages": null,
+  "question": "Ktorú disciplínu vyhral Emil Zátopek na olympiáde v Helsinkách, hoci ju bežal prvýkrát v živote?",
+  "options": {
+   "a": "beh na 5 000 metrov",
+   "b": "beh na 10 000 metrov",
+   "c": "maratón",
+   "d": "beh na 3 000 metrov cez prekážky"
+  },
+  "answer": "maratón",
+  "explanation": "Zátopek vyhral v Helsinkách päťku aj desiatku a potom sa postavil na štart svojho prvého maratónu. Získal v ňom tretie zlato z tých istých hier.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 9,
+  "ages": null,
+  "question": "Kto z týchto slovenských športovcov nezískal olympijskú medailu?",
+  "options": {
+   "a": "Matej Tóth",
+   "b": "Petra Vlhová",
+   "c": "Peter Sagan",
+   "d": "Michal Martikán"
+  },
+  "answer": "Peter Sagan",
+  "explanation": "Peter Sagan bol trikrát za sebou majstrom sveta v cestnej cyklistike, no z olympiády medailu nemá. Tóth, Vlhová aj Martikán majú doma olympijské zlato.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 10,
+  "ages": null,
+  "question": "V ktorom plaveckom štýle pretekári štartujú priamo z vody?",
+  "options": null,
+  "answer": "znak",
+  "explanation": "Znakári sa pri štarte držia bloku a odrážajú sa nohami od steny bazéna. Pri voľnom spôsobe, prsiach a motýliku sa do vody skáče.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 10,
+  "ages": null,
+  "question": "Pravda alebo nepravda: Ak futbalista hodí aut priamo do súperovej brány, gól platí.",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Nepravda",
+  "explanation": "Priamo z autu sa gól dať nedá. Ak sa lopty cestou do brány nikto nedotkne, súper kope od brány.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 10,
+  "ages": null,
+  "question": "Kvôli komu sa v tenise prešlo z bielych loptičiek na žlté?",
+  "options": null,
+  "answer": "kvôli televíznym divákom",
+  "explanation": "Žltú loptičku bolo na televíznej obrazovke lepšie vidieť, a tak ju Medzinárodná tenisová federácia v roku 1972 zaviedla do pravidiel.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 10,
+  "ages": null,
+  "question": "Kto si na trestnej lavici odsedí dvojminútový trest hokejového brankára?",
+  "options": null,
+  "answer": "jeho spoluhráč",
+  "explanation": "Brankár ostáva v bráne a na trestnú lavicu ide namiesto neho hráč z jeho tímu.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 10,
+  "ages": null,
+  "question": "Čo nariadi rozhodca, keď futbalista hodí aut priamo do vlastnej brány?",
+  "options": null,
+  "answer": "rohový kop",
+  "explanation": "Priamo z autu gól padnúť nemôže, ani vlastný. Lopta teda len prešla za bránkovú čiaru od brániaceho hráča, a preto súper kope roh.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 10,
+  "ages": null,
+  "question": "V ktorom olympijskom športe sedia pretekári počas pretekov chrbtom k cieľu?",
+  "options": null,
+  "answer": "veslovanie",
+  "explanation": "Veslár ťahá veslá k sebe, a preto sa loď pohybuje smerom, ku ktorému sedí chrbtom. Kajakári a kanoisti sa naopak pozerajú dopredu.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 10,
+  "ages": null,
+  "question": "Prečo sa hokejové puky pred zápasom mrazia?",
+  "options": null,
+  "answer": "aby menej skákali",
+  "explanation": "Puk je z gumy a tá po zmrazení stratí časť pružnosti. Po ľade sa preto hladko kĺže a menej poskakuje.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 10,
+  "ages": null,
+  "question": "Kvôli komu sa tenisové loptičky zmenili z bielych na žlté?",
+  "options": null,
+  "answer": "kvôli televíznym divákom",
+  "explanation": "Žltú loptičku bolo na televíznej obrazovke vidieť lepšie než bielu.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 11,
+  "ages": null,
+  "question": "V ktorej krajine vznikol šalát Caesar?",
+  "options": {
+   "a": "Taliansko",
+   "b": "Francúzsko",
+   "c": "Mexiko",
+   "d": "Grécko"
+  },
+  "answer": "Mexiko",
+  "explanation": "Vznikol v meste Tijuana v reštaurácii, ktorú viedol Caesar Cardini. Meno má teda po ňom, nie po rímskom cisárovi.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 11,
+  "ages": null,
+  "question": "Ktorá kvetina má plody, ktorým hovoríme šípky?",
+  "options": null,
+  "answer": "ruža",
+  "explanation": "Šípky dozrievajú na kríkoch ruže po odkvitnutí. Šípkový čaj aj šípkový lekvár sú teda z plodov ruže.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 11,
+  "ages": null,
+  "question": "Z akého mäsa sa robí pravý viedenský rezeň?",
+  "options": null,
+  "answer": "z teľacieho",
+  "explanation": "Pravý Wiener Schnitzel je z teľacieho mäsa. Keď je rezeň z bravčového, v Rakúsku to má byť uvedené v názve jedla.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 11,
+  "ages": null,
+  "question": "Ktorý plyn vytvára diery v ementáli?",
+  "options": null,
+  "answer": "oxid uhličitý",
+  "explanation": "Pri zrení syra ho uvoľňujú baktérie a v pružnej hmote sa z neho tvoria bubliny. Ten istý plyn robí bublinky v sýtenej minerálke.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 11,
+  "ages": null,
+  "question": "Ktorý plyn nafúkne kysnuté cesto na parené buchty?",
+  "options": null,
+  "answer": "oxid uhličitý",
+  "explanation": "Kvasinky z droždia ho vyrábajú z cukrov v ceste. Je to ten istý plyn, ktorý robí bublinky v pive.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 11,
+  "ages": null,
+  "question": "Ktorý koreň z veľkonočného stola býva hlavnou zložkou lacných náhrad japonského wasabi?",
+  "options": null,
+  "answer": "chren",
+  "explanation": "Pravé wasabi je drahé, preto sa často nahrádza chrenom s horčicou a zeleným farbivom. Chren a wasabi sú navyše rastliny z tej istej čeľade.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 11,
+  "ages": null,
+  "question": "Čo pridáte k nakrúhanej kapuste, aby pustila šťavu a vykysla bez octu?",
+  "options": null,
+  "answer": "soľ",
+  "explanation": "Soľ vytiahne z kapusty vodu a vznikne slaný nálev. V ňom baktérie premieňajú cukry z kapusty na kyselinu mliečnu, a preto je kapusta kyslá.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 11,
+  "ages": null,
+  "question": "Z akého mäsa sa robí pravý viedenský rezeň?",
+  "options": null,
+  "answer": "z teľacieho",
+  "explanation": "Keď je rezeň v Rakúsku z bravčového, nesmie sa v jedálnom lístku volať len viedenský rezeň, musí byť jasné, že je bravčový.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 12,
+  "ages": null,
+  "question": "Akú farbu označuje latinské slovo, z ktorého vznikol názov značky Nivea?",
+  "options": null,
+  "answer": "biela",
+  "explanation": "Latinské slovo nivea znamená snehobiela. Názov teda sedí na krém, nie na modrú plechovku.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 12,
+  "ages": null,
+  "question": "Pravda alebo nepravda: zelený a čierny čaj sa vyrábajú z listov rovnakého druhu rastliny?",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Pravda",
+  "explanation": "Oba sú z čajovníka čínskeho. Rozdiel robí spracovanie: listy na čierny čaj sa nechajú zoxidovať, a preto stmavnú.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 12,
+  "ages": null,
+  "question": "Koľko bodiek je spolu na všetkých stenách bežnej hracej kocky?",
+  "options": null,
+  "answer": "21",
+  "explanation": "Stačí sčítať čísla od jeden do šesť. Protiľahlé steny dávajú spolu vždy sedem a také dvojice sú na kocke tri.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 12,
+  "ages": null,
+  "question": "Prečo má vrchnák pera BIC na konci dierku?",
+  "options": null,
+  "answer": "aby sa človek neudusil",
+  "explanation": "Keby niekto vrchnák vdýchol a uviazol by mu v dýchacích cestách, cez dierku môže prúdiť vzduch.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 12,
+  "ages": null,
+  "question": "Prečo má vrchnák obyčajného pera Bic na konci dierku?",
+  "options": null,
+  "answer": "aby sa človek nezadusil",
+  "explanation": "Keby niekto vrchnák vdýchol, cez dierku môže prúdiť aspoň trochu vzduchu. S atramentom teda nesúvisí, je to bezpečnostný prvok.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 12,
+  "ages": null,
+  "question": "Čo majú pohlcovať malé vrecúška pribalené v krabici s novými topánkami?",
+  "options": null,
+  "answer": "vlhkosť",
+  "explanation": "Vo vrecúškach bývajú guľôčky silikagélu, ktoré na seba viažu vodnú paru zo vzduchu. Topánky tak chránia pred vlhkosťou a plesňou.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 12,
+  "ages": null,
+  "question": "Na čo biele odkazuje latinský názov krému Nivea?",
+  "options": null,
+  "answer": "sneh",
+  "explanation": "Názov vychádza z latinského slova niveus, čiže snehobiely. Presne taký je aj samotný krém.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 12,
+  "ages": null,
+  "question": "Ktorý plyn robí bublinky v minerálke a zároveň nafukuje kysnuté cesto?",
+  "options": null,
+  "answer": "oxid uhličitý",
+  "explanation": "Kvasinky v droždí premieňajú cukry na oxid uhličitý a ten cesto nadvihne. V sýtenej minerálke ten istý plyn po otvorení fľaše uniká ako bublinky.",
+  "difficulty": "easy",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 13,
+  "ages": null,
+  "question": "Aký odbor vyštudoval Rowan Atkinson, predstaviteľ Mr. Beana?",
+  "options": {
+   "a": "Herectvo",
+   "b": "Elektrotechniku",
+   "c": "Právo",
+   "d": "Históriu"
+  },
+  "answer": "Elektrotechniku",
+  "explanation": "Rowan Atkinson študoval elektrotechniku na univerzite v Newcastli a potom v tomto odbore získal magisterský titul na Oxforde.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 13,
+  "ages": null,
+  "question": "Ktorý z týchto hercov sa nenarodil v Spojených štátoch?",
+  "options": {
+   "a": "Tom Cruise",
+   "b": "Brad Pitt",
+   "c": "Bruce Willis",
+   "d": "Johnny Depp"
+  },
+  "answer": "Bruce Willis",
+  "explanation": "Bruce Willis sa narodil v Nemecku. Jeho otec tam slúžil ako americký vojak a jeho mama bola Nemka.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 13,
+  "ages": null,
+  "question": "Ktorý herec je starší: Keanu Reeves alebo Daniel Craig?",
+  "options": {
+   "a": "Daniel Craig",
+   "b": "Keanu Reeves"
+  },
+  "answer": "Keanu Reeves",
+  "explanation": "Keanu Reeves, hviezda Matrixu, sa narodil v roku 1964. Daniel Craig, známy ako James Bond, až v roku 1968.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 13,
+  "ages": null,
+  "question": "Koľko prstov má Homer Simpson na jednej ruke vrátane palca?",
+  "options": {
+   "a": "tri",
+   "b": "štyri",
+   "c": "päť",
+   "d": "šesť"
+  },
+  "answer": "štyri",
+  "explanation": "Homer má na ruke palec a tri ďalšie prsty, rovnako ako Marge, Bart aj Líza. Štyri prsty sa v animovanom seriáli kreslia jednoduchšie ako päť.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 13,
+  "ages": null,
+  "question": "Ktorý z týchto akčných hercov sa nenarodil v Spojených štátoch?",
+  "options": {
+   "a": "Sylvester Stallone",
+   "b": "Chuck Norris",
+   "c": "Bruce Willis",
+   "d": "Tom Cruise"
+  },
+  "answer": "Bruce Willis",
+  "explanation": "Bruce Willis sa narodil v nemeckom meste Idar-Oberstein. Mama bola Nemka a otec americký vojak, ktorý tam slúžil.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 13,
+  "ages": null,
+  "question": "Koľko prstov má na jednej ruke Homer Simpson, ak rátame aj palec?",
+  "options": {
+   "a": "Tri",
+   "b": "Štyri",
+   "c": "Päť",
+   "d": "Šesť"
+  },
+  "answer": "Štyri",
+  "explanation": "Homer má na každej ruke palec a tri ďalšie prsty. Kreslené postavy často mávajú o prst menej, lebo sa takto ľahšie kreslia.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 13,
+  "ages": null,
+  "question": "Čím si Mr. Bean v seriáli zabezpečuje dvere svojho auta Mini?",
+  "options": {
+   "a": "Reťazou na bicykel",
+   "b": "Koženým opaskom",
+   "c": "Visacou zámkou",
+   "d": "Lanom s uzlom"
+  },
+  "answer": "Visacou zámkou",
+  "explanation": "Na dverách svojho Mini má zvonka závoru s visacou zámkou, akú by ste čakali skôr na kôlni než na aute.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 13,
+  "ages": null,
+  "question": "Pravda alebo nepravda: Rowan Atkinson, ktorý hrá nešikovného Mr. Beana, vyštudoval elektrotechniku?",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Pravda",
+  "explanation": "Rowan Atkinson študoval elektrotechniku na univerzite v Newcastli a potom pokračoval na Oxforde, kde získal magisterský titul.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 14,
+  "ages": null,
+  "question": "O čo zakopol Zdeněk Miler na prechádzke, keď hľadal hrdinu pre svoj kreslený film?",
+  "options": null,
+  "answer": "o krtinec",
+  "explanation": "Práve krtinec mu vnukol nápad, aby sa hrdinom stal Krtko.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 14,
+  "ages": null,
+  "question": "Čo nájde Popoluška v treťom oriešku vo filme Tri oriešky pre Popolušku?",
+  "options": null,
+  "answer": "svadobné šaty",
+  "explanation": "V prvom oriešku bolo poľovnícke oblečenie, v druhom plesové šaty a v treťom svadobné.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 14,
+  "ages": null,
+  "question": "Ktorý morský živočích prehltne Geppetta v pôvodnej knihe o Pinocchiovi?",
+  "options": null,
+  "answer": "žralok",
+  "explanation": "Spisovateľ Carlo Collodi napísal do príbehu obrovského žraloka. Veľryba je v kreslenom filme od Disneyho.",
+  "difficulty": "hard",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 14,
+  "ages": null,
+  "question": "Koľko prstov má Mickey Mouse na jednej ruke?",
+  "options": null,
+  "answer": "štyri",
+  "explanation": "Má tri prsty a palec. Walt Disney to vysvetľoval tým, že päť prstov by na malej postavičke vyzeralo priveľa a štyri ušetrili prácu pri kreslení.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 14,
+  "ages": null,
+  "question": "Čo urobí Pinocchio v pôvodnej knihe hovoriacemu cvrčkovi, keď mu dohovára?",
+  "options": null,
+  "answer": "zabije ho",
+  "explanation": "Pinocchio sa v Collodiho knihe nahnevá a hodí do cvrčka drevené kladivo. V disneyovke je z cvrčka jeho kamarát a svedomie.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 14,
+  "ages": null,
+  "question": "V ktorej ázijskej krajine nakreslili pôvodný televízny seriál Včielka Maja?",
+  "options": null,
+  "answer": "v Japonsku",
+  "explanation": "Včielka Maja je vlastne anime. Seriál animovalo japonské štúdio Nippon Animation podľa knihy nemeckého spisovateľa Waldemara Bonselsa.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 14,
+  "ages": null,
+  "question": "Koľko prstov má Mickey Mouse na jednej ruke aj s palcom?",
+  "options": null,
+  "answer": "štyri",
+  "explanation": "Mickey má na ruke tri prsty a palec. Postavičky so štyrmi prstami sa animátorom kreslia jednoduchšie.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 14,
+  "ages": null,
+  "question": "Čo našla Popoluška v treťom oriešku vo filme Tri oriešky pre Popolušku?",
+  "options": null,
+  "answer": "svadobné šaty",
+  "explanation": "V prvom oriešku bol poľovnícky oblek, v druhom plesové šaty a v treťom svadobné.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 15,
+  "ages": null,
+  "question": "Kam musí ukazovať špička topánky, ktorú dievča na Štedrý deň hodí cez plece, aby sa vydalo?",
+  "options": null,
+  "answer": "k dverám",
+  "explanation": "Špička otočená k dverám znamená, že dievča do roka odíde z domu ako nevesta. Ak ukazuje dovnútra, zostane doma.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 15,
+  "ages": null,
+  "question": "Ktorou potravinou sa na Štedrý večer robí deťom krížik na čelo?",
+  "options": null,
+  "answer": "med",
+  "explanation": "Krížik z medu sa robí pred štedrou večerou so želaním, aby bol človek dobrý a milý ako med.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "fail"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 15,
+  "ages": null,
+  "question": "Podľa čoho ľudia usúdili, že biblickí mudrci z východu boli traja?",
+  "options": null,
+  "answer": "podľa troch darov",
+  "explanation": "Matúšovo evanjelium počet mudrcov neuvádza. Spomína však tri dary: zlato, kadidlo a myrhu.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 15,
+  "ages": null,
+  "question": "Čo nájde Popoluška v prvom oriešku vo filme Tri oriešky pre Popolušku?",
+  "options": null,
+  "answer": "poľovnícky oblek",
+  "explanation": "V poľovníckom obleku predvedie princovi, ako vie strieľať z kuše. Plesové šaty sú až v druhom oriešku a svadobné v treťom.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 15,
+  "ages": null,
+  "question": "Ktorý hudobný nástroj sprevádzal koledu Tichá noc, keď v kostole zaznela úplne prvýkrát?",
+  "options": null,
+  "answer": "gitara",
+  "explanation": "Tichá noc prvýkrát zaznela na Štedrý večer v rakúskom Oberndorfe a namiesto organu ju sprevádzala gitara.",
+  "difficulty": "medium",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 15,
+  "ages": null,
+  "question": "Čo musíte celý Štedrý deň vydržať, aby ste večer uvideli zlaté prasiatko?",
+  "options": null,
+  "answer": "nejesť",
+  "explanation": "Zlaté prasiatko je podľa ľudovej tradície odmena pre toho, kto sa postí až do štedrej večere.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 15,
+  "ages": null,
+  "question": "Ktorú časť vianočného kapra si ľudia odkladajú do peňaženky?",
+  "options": null,
+  "answer": "šupinu",
+  "explanation": "Kapria šupina pripomína mincu a podľa zvyku má zabezpečiť, aby v peňaženke nechýbali peniaze.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 15,
+  "ages": null,
+  "question": "Pravda alebo nepravda: V Biblii sa píše, že k Ježiškovi prišli traja mudrci.",
+  "options": {
+   "a": "Pravda",
+   "b": "Nepravda"
+  },
+  "answer": "Nepravda",
+  "explanation": "Biblia spomína mudrcov z východu, ale ich počet neuvádza. Tri sú v nej iba dary: zlato, kadidlo a myrha.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 16,
+  "ages": null,
+  "question": "Kde v dome Dursleyovcov spával Harry Potter, keď mu prišiel prvý list z Rokfortu?",
+  "options": null,
+  "answer": "v komôrke pod schodmi",
+  "explanation": "Odosielateľ to vedel presne, komôrka pod schodmi bola uvedená aj v adrese na obálke.",
+  "difficulty": "easy",
+  "decoration": "needed",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 16,
+  "ages": null,
+  "question": "Čím sa dá uspať trojhlavý pes, ktorý v Rokforte stráži padacie dvere?",
+  "options": null,
+  "answer": "hudbou",
+  "explanation": "Tajomstvo nechtiac prezradil Hagrid, ktorému pes patrí: stačí mu zahrať a zaspí.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 16,
+  "ages": null,
+  "question": "Aké povolanie majú rodičia Hermiony Grangerovej?",
+  "options": null,
+  "answer": "zubári",
+  "explanation": "Hermiona nepochádza z čarodejníckej rodiny, jej mama aj otec sú muklovia a liečia ľuďom zuby.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "new",
+  "set": "sk",
+  "theme": 16,
+  "ages": null,
+  "question": "Ktorých zvierat sa najviac bojí Ron Weasley?",
+  "options": null,
+  "answer": "pavúkov",
+  "explanation": "Keď bol Ron malý, brat Fred mu premenil plyšového medvedíka na veľkého pavúka.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 16,
+  "ages": null,
+  "question": "Čo vyčaruje Hagrid Harryho bratrancovi Dudleymu na zadku?",
+  "options": null,
+  "answer": "prasací chvostík",
+  "explanation": "V knihe Hagrid prizná, že chcel Dudleyho premeniť na celé prasa. Podľa neho sa však naň už tak podobal, že veľa práce nezostalo.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 16,
+  "ages": null,
+  "question": "Čím sa dá uspať obrovský trojhlavý pes, ktorý v Rokforte stráži padacie dvere?",
+  "options": null,
+  "answer": "hudbou",
+  "explanation": "Stačí mu zahrať a zaspí. Harrymu, Ronovi a Hermione to neopatrne prezradí sám Hagrid, ktorému pes patrí.",
+  "difficulty": "medium",
+  "decoration": "decorated",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 16,
+  "ages": null,
+  "question": "Aké povolanie majú rodičia Hermiony z Harryho Pottera?",
+  "options": null,
+  "answer": "zubári",
+  "explanation": "Hermiona pochádza z rodiny bez čarov. Jej mama aj otec sú muklovia, teda obyčajní ľudia, a obaja ošetrujú zuby.",
+  "difficulty": "medium",
+  "decoration": "direct",
+  "judge": [
+   "ok",
+   ""
+  ],
+  "facts": "pass"
+ },
+ {
+  "arm": "old",
+  "set": "sk",
+  "theme": 16,
+  "ages": null,
+  "question": "Čím sa Harry Potter s Ronom dostanú do Rokfortu, keď im ujde vlak?",
+  "options": null,
+  "answer": "lietajúcim autom",
+  "explanation": "Vezmú si začarovaný Ford Anglia, ktorý patrí Ronovmu otcovi. Pri Rokforte s ním narazia do stromu, ktorý im začne údery vracať.",
+  "difficulty": "easy",
+  "decoration": "direct",
+  "judge": [
+   "good",
+   ""
+  ],
+  "facts": "pass"
+ }
+]

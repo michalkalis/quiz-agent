@@ -7,7 +7,7 @@ import {fitWhy} from './fitWhy';
 import {Monkey} from './Monkey';
 import {SAFE, f, ms} from './ReelParts';
 import {SoundArt} from './SoundArt';
-import {PhotoLook} from './SoundPhoto';
+import {Big, PhotoLook} from './SoundPhoto';
 import {Box, Burst, Rays, secondOf} from './SoundStage';
 import {FONT, INK, SURF, tintFor} from './theme';
 import {soundTimeline} from './timing';
@@ -18,13 +18,6 @@ const WIDTH = 1080 - SAFE.left - (SAFE.right - 50);
 /** Drawings that need their own colour whatever the background is (a green jaguar reads wrong). */
 const ART_ACCENT: Record<string, string> = {jaguar: '#FF9A3D', cheetah: '#FFD23F'};
 const COUNT_FROM = 3;
-
-/** ľ, ď and ť run into a tall next letter at display size ("Koľko" read as "Kolko"), so they get a little room. */
-const Big: React.FC<{text: string}> = ({text}) => (
-	<>
-		{text.split(/([ľďť])(?=[bdfhkltíľ])/u).map((part, i) => (i % 2 ? <span key={i} style={{marginRight: '0.07em'}}>{part}</span> : part))}
-	</>
-);
 
 /** Loudspeaker drawn in the house line; its waves follow the sound. */
 const SpeakerIcon: React.FC<{size: number; color: string; level: number}> = ({size, color, level}) => (

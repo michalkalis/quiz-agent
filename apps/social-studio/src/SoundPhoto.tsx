@@ -42,6 +42,13 @@ export const loadLookFonts = () => {
 
 const INK = '#14110F';
 const PAPER = '#F5F1EA';
+/** ľ, ď and ť run into a tall next letter at display size ("Koľko" read as "Kolko"), so they get a little room. */
+export const Big: React.FC<{text: string}> = ({text}) => (
+	<>
+		{text.split(/([ľďť])(?=[bdfhkltíľ])/u).map((part, i) => (i % 2 ? <span key={i} style={{marginRight: '0.07em'}}>{part}</span> : part))}
+	</>
+);
+
 /** Fast start, long soft landing: things arrive, they do not bounce. */
 const out = (frames: number, over = 14) => interpolate(frames, [0, over], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.16, 1, 0.3, 1)});
 const Speaker: React.FC<{size: number; color: string; level: number}> = ({size, color, level}) => (
@@ -75,7 +82,7 @@ const LEADING = 0.88;
 const fitHeadline = (text: string, width: number, height: number, max: number) => {
 	const words = tie(text).split(' ');
 	const best = {size: 0, lines: [text]};
-	const wide = (l: string) => measure('Archivo', l, 62, 850) - l.length * 1.2 + (l.match(/\s/g)?.length ?? 0) * 8;
+	const wide = (l: string) => measure('Archivo', l, 62, 850) - l.length * 1.2 + (l.match(/\s/g)?.length ?? 0) * 8 + (l.match(/[ľďť](?=[bdfhkltíľ])/gu)?.length ?? 0) * 7;
 	for (let cut = 0; cut < 2 ** (words.length - 1); cut++) {
 		const lines = [words[0]];
 		words.slice(1).forEach((w, i) => ((cut >> i) & 1 ? lines.push(w) : (lines[lines.length - 1] += ` ${w}`)));
@@ -93,8 +100,8 @@ const PLACE: Record<string, {h: number; left: number; top: number}> = {
 	hen: {h: 1060, left: -24, top: 960},
 	nokia: {h: 1330, left: 500, top: 680},
 	cricket: {h: 1230, left: 330, top: 720},
-	tower: {h: 1200, left: 420, top: 760},
-	train: {h: 1200, left: 420, top: 760},
+	tower: {h: 1080, left: 330, top: 780},
+	train: {h: 1060, left: 120, top: 1190},
 };
 
 export const PhotoLook: React.FC<{c: LookCtx}> = ({c}) => {
@@ -107,7 +114,7 @@ export const PhotoLook: React.FC<{c: LookCtx}> = ({c}) => {
 		const end = c.phase === 'end';
 		return (
 			<AbsoluteFill style={{background: RED, color: INK}}>
-				<div style={{...type(answerSize), position: 'absolute', left: 44, top: 250, width: 1000, whiteSpace: 'nowrap', color: PAPER}}>{end ? 'Trubbo' : c.item.answer}</div>
+				<div style={{...type(answerSize), position: 'absolute', left: 44, top: 250, width: 1000, whiteSpace: 'nowrap', color: PAPER}}>{end ? 'Trubbo' : <Big text={c.item.answer} />}</div>
 				<Img
 					src={staticFile(`looks/${c.item.art}-cut.png`)}
 					style={{position: 'absolute', height: photo.h, left: photo.left + (1 - p) * 90, top: photo.top + (1 - p) * 900, transform: `rotate(${(1 - p) * 7}deg) scale(${1 + Math.max(0, c.since.answer) * 0.00025})`, transformOrigin: '50% 0%'}}
@@ -130,31 +137,33 @@ export const PhotoLook: React.FC<{c: LookCtx}> = ({c}) => {
 	}
 	// Until the answer there is only the listening ear: a photo of the animal would give it away.
 	const text = c.phase === 'hook' ? c.opening : c.item.question;
-	const head = fitHeadline(text, 984, 720, 330);
+	const head = fitHeadline(text, 984, 610, 330);
 	const z = 1 + c.level(0) * 0.025 + (c.count ? (4 - c.count) * 0.09 : 0);
 	const bars = c.item.clip.bars;
 	return (
 		<AbsoluteFill style={{background: RED, color: PAPER, overflow: 'hidden'}}>
-			<Img src={staticFile('looks/ear.jpg')} style={{position: 'absolute', width: 1080, height: 1920, objectFit: 'cover', transform: `scale(${z})`, transformOrigin: '60% 62%', mixBlendMode: 'multiply'}} />
+			<Img src={staticFile('looks/ear.jpg')} style={{position: 'absolute', left: 0, top: 190, width: 1080, height: 1920, transform: `scale(${z})`, transformOrigin: '100% 60%', mixBlendMode: 'multiply'}} />
 			<div style={{...type(head.size), lineHeight: LEADING, position: 'absolute', left: 44, top: 250, whiteSpace: 'nowrap'}}>
 				{head.lines.map((l) => (
-					<div key={l}>{l}</div>
+					<div key={l}>
+						<Big text={l} />
+					</div>
 				))}
 			</div>
 			{c.count ? (
-				<div style={{...type(520), position: 'absolute', left: 40, top: 1010, lineHeight: 0.8}}>{c.count}</div>
+				<div style={{...type(520), position: 'absolute', left: 40, top: 920, lineHeight: 0.8}}>{c.count}</div>
 			) : (
-				<div style={{position: 'absolute', left: 48, top: 1350, display: 'flex', alignItems: 'center', gap: 24}}>
+				<div style={{position: 'absolute', left: 48, top: 1262, display: 'flex', alignItems: 'center', gap: 24}}>
 					<Speaker size={62} color={PAPER} level={c.level(0)} />
 					<div style={{...type(76, 760, 75), lineHeight: 1}}>{c.listening ? c.listenLabel : c.on}</div>
 				</div>
 			)}
 			{c.listening && !c.count ? (
-				<svg width={1080} height={300} style={{position: 'absolute', top: 1030, left: 0}}>
+				<svg width={1080} height={240} style={{position: 'absolute', top: 1380, left: 0}}>
 					{Array.from({length: 90}, (_, i) => {
 						const v = bars[Math.floor((((i / 90) * c.item.clip.plays) % 1) * bars.length)] ?? 0;
-						const bh = Math.max(5, v * 280);
-						return <rect key={i} x={48 + i * 10.96} y={150 - bh / 2} width={7} height={bh} fill={PAPER} opacity={i / 90 < c.heard ? 1 : 0.34} />;
+						const bh = Math.max(5, v * 230);
+						return <rect key={i} x={48 + i * 10.96} y={120 - bh / 2} width={7} height={bh} fill={PAPER} opacity={i / 90 < c.heard ? 1 : 0.34} />;
 					})}
 				</svg>
 			) : null}

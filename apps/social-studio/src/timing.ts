@@ -85,6 +85,8 @@ export const roundTimeline = (questionMs: number[], answers: {answerMs: number; 
 
 /** Sound reel: a part of the first clip opens the video (`hookMs`); then for each sound the question, the whole
  * clip while the time runs, the answer. Without a voice the texts stay up for their reading time. */
+/** 3, 2, 1 starts only once the sound is over, so nobody has to listen and count at the same time. */
+export const SOUND_COUNT_MS = 3000;
 export const SOUND_HOOK_MAX_MS = 2800;
 const SOUND_HOOK_MIN_MS = 2000;
 /** `clipMs`: all playings of the clip together. */
@@ -96,7 +98,7 @@ export const soundTimeline = (items: SoundLengths[]) => {
 		const question = at;
 		const questionVoice = question + LEAD_MS;
 		const listen = questionVoice + (o.questionMs || Math.max(2500, o.questionChars * WHY_MS_PER_CHAR)) + 200;
-		const reveal = listen + Math.max(5000, o.clipMs + 1500);
+		const reveal = listen + Math.max(5000, o.clipMs + SOUND_COUNT_MS);
 		const answerVoice = reveal + ANSWER_LEAD_MS;
 		const spoken = spokenAnswer(answerVoice, o.answerMs);
 		const why = spoken?.whyStart ?? answerVoice + 500;

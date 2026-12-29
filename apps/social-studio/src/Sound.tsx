@@ -124,7 +124,7 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items, look}) => {
 			<AbsoluteFill style={{fontFamily: FONT}}>
 				{audio}
 				<Look
-					c={{phase, item: items[k], hook, ...copy.sound, tagline: copy.tagline, soon: copy.soon, level, listening, heard, count: counting ? Math.max(1, left) : null, frame, since: {question: enter(step.question), listen: enter(step.listen), answer: enter(step.reveal, 14), why: enter(step.why), end: enter(t.end)}}}
+					c={{phase, item: items[k], hook, ...copy.sound, tagline: copy.tagline, soon: copy.soon, level, listening, heard, count: counting ? Math.max(1, left) : null, frame, since: {question: frame - f(step.question, fps), listen: frame - f(step.listen, fps), answer: frame - f(step.reveal, fps), why: frame - f(step.why, fps), end: frame - f(t.end, fps)}}}
 				/>
 			</AbsoluteFill>
 		);

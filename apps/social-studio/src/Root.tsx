@@ -9,9 +9,11 @@ import {Round} from './Round';
 import {Sound, soundLengths} from './Sound';
 import {HOOK_SOLO_MS, LEAD_MS, reelTimeline, roundTimeline, soundTimeline} from './timing';
 import {loadBrandFonts} from './theme';
+import {loadLookFonts} from './SoundLooks';
 import type {CarouselSlideProps, ReelProps, RoundProps, SoundProps} from './types';
 
 loadBrandFonts();
+loadLookFonts();
 
 const FPS = 30;
 

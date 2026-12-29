@@ -1,17 +1,14 @@
-// Four other looks for the "guess the sound" reel, for the founder to compare (2026-12-29). Same timeline and audio as Sound.tsx.
+// Two art directions for the "guess the sound" reel, for the founder to compare (2026-12-29). Timeline and audio come
+// from Sound.tsx. Shared idea: a real photo or real letters carry the picture, one thing at a time, and nothing decorates.
 import React from 'react';
-import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {fitWhy} from './fitWhy';
-import {Monkey} from './Monkey';
-import {SoundArt} from './SoundArt';
-import {INK, SURF} from './theme';
+import {AbsoluteFill, Easing, Img, cancelRender, continueRender, delayRender, interpolate, staticFile} from 'remotion';
+import bearings from './anybodyBearings.json';
 import type {SoundItem} from './types';
 
 export type LookCtx = {
 	phase: 'hook' | 'question' | 'answer' | 'end';
 	item: SoundItem;
 	hook: string;
-	title: [string, string];
 	on: string;
 	listen: string;
 	guess: string;
@@ -19,218 +16,275 @@ export type LookCtx = {
 	soon: string;
 	/** Loudness now, or some frames ago. */
 	level: (ago: number) => number;
-	/** The sound runs in the question phase. */
 	listening: boolean;
-	/** 0 to 1 through the clip. */
+	/** 0 to 1 through the sound. */
 	heard: number;
-	/** 3, 2, 1 or null. */
 	count: number | null;
 	frame: number;
-	/** Springs 0 to 1 since the moment. */
+	/** Frames since the moment (negative before it). */
 	since: {question: number; listen: number; answer: number; why: number; end: number};
 };
-export type LookName = 'photo' | 'night' | 'letters' | 'chat';
+export type LookName = 'cover' | 'type';
 
-const L = 80;
-const W = 920;
-const Center: React.FC<{top: number; children: React.ReactNode; style?: React.CSSProperties}> = ({top, children, style}) => (
-	<div style={{position: 'absolute', left: L, width: W, top, textAlign: 'center', ...style}}>{children}</div>
-);
+export const loadLookFonts = () => {
+	if (typeof document === 'undefined') return;
+	const handle = delayRender('look fonts');
+	const faces = ['Archivo', 'Anybody'].flatMap((name) =>
+		[
+			['latin', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122'],
+			['latin-ext', 'U+0100-02BA,U+1E00-1E9F'],
+		].map(([sub, unicodeRange]) => new FontFace(name, `url(${staticFile(`fonts/${name}-${sub}.woff2`)}) format("woff2")`, {weight: '100 1000', stretch: '25% 151%', unicodeRange})),
+	);
+	Promise.all(faces.map((f) => f.load()))
+		.then((all) => {
+			all.forEach((f) => (document.fonts as unknown as Set<FontFace>).add(f));
+			continueRender(handle);
+		})
+		.catch((e) => cancelRender(e));
+};
+
+const INK = '#14110F';
+const PAPER = '#F5F1EA';
+/** Fast start, long soft landing: things arrive, they do not bounce. */
+const out = (frames: number, over = 14) => interpolate(frames, [0, over], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.16, 1, 0.3, 1)});
 const Speaker: React.FC<{size: number; color: string; level: number}> = ({size, color, level}) => (
-	<svg viewBox="0 0 48 40" width={(size * 48) / 40} height={size} style={{flexShrink: 0}}>
-		<path d="M4 14 H11 L21 5 V35 L11 26 H4 Z" fill={color} stroke={color} strokeWidth={4} strokeLinejoin="round" />
-		<path d="M29 13 a10 10 0 0 1 0 14" fill="none" stroke={color} strokeWidth={4.5} strokeLinecap="round" opacity={0.35 + 0.65 * Math.min(1, level * 2)} />
-		<path d="M36 6 a20 20 0 0 1 0 28" fill="none" stroke={color} strokeWidth={4.5} strokeLinecap="round" opacity={0.35 + 0.65 * Math.min(1, level * 1.2)} />
+	<svg viewBox="0 0 46 40" width={(size * 46) / 40} height={size} style={{flexShrink: 0, display: 'block'}}>
+		<path d="M3 14 H11 L22 4 V36 L11 26 H3 Z" fill={color} />
+		<path d="M28 13 a9.5 9.5 0 0 1 0 14" fill="none" stroke={color} strokeWidth={4} opacity={level > 0.08 ? 1 : 0.3} />
+		<path d="M34 6.5 a19 19 0 0 1 0 27" fill="none" stroke={color} strokeWidth={4} opacity={level > 0.35 ? 1 : 0.3} />
 	</svg>
 );
-const Bars: React.FC<{bars: number[]; heard: number; color: string; height: number; w?: number}> = ({bars, heard, color, height, w = 10}) => (
-	<div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', height, flex: 1}}>
-		{bars.map((b, i) => (
-			<div key={i} style={{width: w, borderRadius: w / 2, height: Math.max(w, b * height), background: color, opacity: i / bars.length < heard ? 1 : 0.35}} />
-		))}
-	</div>
-);
-const End: React.FC<{c: LookCtx; bg: string; fg: string}> = ({c, bg, fg}) => (
-	<AbsoluteFill style={{background: bg, color: fg, alignItems: 'center', paddingTop: 480}}>
-		<Monkey size={330} mood="happy" headphones />
-		<div style={{fontSize: 170, fontWeight: 800, letterSpacing: '-0.03em', marginTop: 40}}>Trubbo</div>
-		<div style={{fontSize: 60, fontWeight: 700}}>{c.tagline}</div>
-		<div style={{fontSize: 46, fontWeight: 600, marginTop: 24}}>{c.soon}</div>
-	</AbsoluteFill>
-);
 
-/** A real photo in coarse pixels that get finer with the countdown. */
-const Photo: React.FC<{c: LookCtx}> = ({c}) => {
-	if (c.phase === 'end') return <End c={c} bg="#2C45F5" fg={SURF} />;
-	const open = c.phase === 'answer';
-	const grid = open ? null : c.count === 1 ? '18x32' : c.count ? '13x23' : '9x16';
-	const q = fitWhy(c.item.question, {width: W - 40, maxLines: 5, size: 70, minSize: 50, weight: 700}).size;
-	const photoEnd = 'linear-gradient(180deg, rgba(8,9,14,0) 38%, rgba(8,9,14,.8) 56%, rgba(8,9,14,.94) 72%)';
-	const shade = (a: number, b: number) => `linear-gradient(180deg, rgba(8,9,14,${a}) 0%, rgba(8,9,14,${a * 0.75}) 34%, rgba(8,9,14,0) 48%, rgba(8,9,14,0) 58%, rgba(8,9,14,${b}) 76%)`;
-	return (
-		<AbsoluteFill style={{background: INK, color: SURF}}>
-			<Img src={staticFile(`looks/${c.item.art}${grid ? `-${grid}.png` : '.jpg'}`)} style={{position: 'absolute', width: 1080, height: 1920, imageRendering: grid ? 'pixelated' : 'auto', transform: `scale(${open ? 1.12 - 0.12 * c.since.answer : 1.02 + c.level(0) * 0.07})`}} />
-			<AbsoluteFill style={{background: open ? photoEnd : shade(0.62, 0.1)}} />
-			{c.phase === 'hook' ? (
-				<>
-					<Center top={235} style={{fontSize: 215, fontWeight: 800, lineHeight: 0.92, letterSpacing: '-0.03em'}}>{c.title.map((t) => <div key={t}>{t}</div>)}</Center>
-					<Center top={690} style={{fontSize: 74, fontWeight: 700}}>{c.hook}</Center>
-				</>
-			) : null}
-			{c.phase === 'question' ? <Center top={245} style={{fontSize: q, fontWeight: 700, lineHeight: 1.18, letterSpacing: -0.8, textWrap: 'balance', opacity: c.since.question}}>{c.item.question}</Center> : null}
-			{!open ? (
-				<div style={{position: 'absolute', left: 540 - 190, top: 960, width: 380, height: 380, borderRadius: 190, background: SURF, color: INK, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${1 + c.level(0) * 0.18})`, boxShadow: `0 0 0 ${20 + c.level(2) * 60}px rgba(255,255,255,.28)`}}>
-					{c.count ? <div style={{fontSize: 270, fontWeight: 800}}>{c.count}</div> : <Speaker size={190} color={INK} level={c.level(0)} />}
-				</div>
-			) : null}
-			{!open ? <Center top={1385} style={{fontSize: 62, fontWeight: 800, textShadow: '0 2px 24px rgba(0,0,0,.6)'}}>{c.phase === 'hook' ? c.on : c.listening ? (c.heard < 1 ? c.listen : c.guess) : ''}</Center> : null}
-			{open ? (
-				<div style={{position: 'absolute', left: L, width: W, bottom: 480}}>
-					<div style={{fontSize: fitWhy(c.item.answer, {width: W, maxLines: 1, size: 190, minSize: 70, weight: 800}).size, fontWeight: 800, lineHeight: 1, letterSpacing: '-0.03em', transform: `translateY(${(1 - c.since.answer) * 60}px)`}}>{c.item.answer}</div>
-					<div style={{fontSize: 50, fontWeight: 600, lineHeight: 1.25, marginTop: 24, opacity: c.since.why}}>{c.item.explanation}</div>
-					{c.item.credit ? <div style={{fontSize: 24, marginTop: 18, opacity: c.since.why}}>{c.item.credit}</div> : null}
-				</div>
-			) : null}
-		</AbsoluteFill>
-	);
+/* ---------- measuring variable type ---------- */
+
+const cache = new Map<string, number>();
+/** One-letter words never end a line (Slovak and Czech typesetting). */
+const tie = (t: string) => t.replace(/(?<=^|\s)(\p{L})\s/gu, '$1\u00a0');
+const measure = (family: string, text: string, wdth: number, wght: number) => {
+	const key = `${family}|${text}|${wdth}|${wght}`;
+	const hit = cache.get(key);
+	if (hit) return hit;
+	const el = document.createElement('span');
+	el.style.cssText = `position:absolute;visibility:hidden;white-space:pre;font:100px ${family};font-kerning:normal;font-variation-settings:"wdth" ${wdth},"wght" ${wght}`;
+	el.textContent = text;
+	document.body.appendChild(el);
+	const w = el.getBoundingClientRect().width;
+	el.remove();
+	if (document.fonts.check(`100px ${family}`, text)) cache.set(key, w);
+	return w;
+};
+/** The width setting at which `text` in this size is `width` wide; `squeeze` is what the font cannot do itself. */
+const widthFor = (family: string, text: string, size: number, width: number, wght: number, lo: number, hi: number) => {
+	const want = (width / size) * 100;
+	let a = lo;
+	let b = hi;
+	for (let i = 0; i < 7; i++) {
+		const m = (a + b) / 2;
+		if (measure(family, text, m, wght) < want) a = m;
+		else b = m;
+	}
+	const wdth = Math.round(((a + b) / 2) * 4) / 4;
+	return {wdth, squeeze: want / measure(family, text, wdth, wght)};
 };
 
-/** Dark and quiet: one ring drawn by the sound, small text, nothing else. */
-const Night: React.FC<{c: LookCtx}> = ({c}) => {
-	const BG = '#0D0F1A';
-	const ACC = '#FFD23F';
-	if (c.phase === 'end') return <End c={c} bg="#2C45F5" fg={SURF} />;
-	const n = 96;
-	const open = c.phase === 'answer';
-	const cy = open ? 810 : 940;
-	const q = fitWhy(c.item.question, {width: W, maxLines: 4, size: 64, minSize: 48, weight: 600}).size;
-	return (
-		<AbsoluteFill style={{background: BG, color: SURF}}>
-			<svg width={1080} height={1920} style={{position: 'absolute'}}>
-				{Array.from({length: n}, (_, i) => {
-					const a = (i / n) * 2 * Math.PI - Math.PI / 2;
-					const bar = c.item.clip.bars[Math.floor((Math.abs(((i * 2) % (2 * n)) - n) / n) * (c.item.clip.bars.length - 1))] ?? 0;
-					const loud = c.level(Math.floor(Math.abs(i - n / 2) / 8));
-					const r = 300;
-					const h = 14 + (0.35 + 0.65 * bar) * loud * 130 + (Math.sin(i * 1.7) + 1) * loud * 26;
-					const lit = c.phase === 'question' && c.listening ? i / n < c.heard : c.phase !== 'question';
-					return <line key={i} x1={540 + r * Math.cos(a)} y1={cy + r * Math.sin(a)} x2={540 + (r + h) * Math.cos(a)} y2={cy + (r + h) * Math.sin(a)} stroke={lit ? ACC : '#5A6080'} strokeWidth={10} strokeLinecap="round" />;
-				})}
-				{open ? <circle cx={540} cy={cy} r={272 * c.since.answer} fill="#F4EFE8" /> : null}
-			</svg>
-			{open ? (
-				<div style={{position: 'absolute', left: 540 - 235, top: cy - 147, transform: `scale(${c.since.answer * 1.55})`}}><SoundArt name={c.item.art} accent="#2C45F5" width={470} /></div>
-			) : (
-				<div style={{position: 'absolute', left: 0, right: 0, top: cy - 170, textAlign: 'center', fontSize: 270, lineHeight: '340px', fontWeight: 700, color: c.count ? ACC : SURF}}>{c.count ?? '?'}</div>
-			)}
-			{c.phase === 'hook' ? (
-				<>
-					<Center top={250} style={{fontSize: 150, fontWeight: 700, letterSpacing: '-0.025em'}}>{c.title.join(' ')}</Center>
-					<Center top={440} style={{fontSize: 66, fontWeight: 500, color: '#B9BED6'}}>{c.hook}</Center>
-				</>
-			) : null}
-			{c.phase === 'question' ? <Center top={270} style={{fontSize: q, fontWeight: 600, lineHeight: 1.25, textWrap: 'balance', opacity: c.since.question}}>{c.item.question}</Center> : null}
-			{open ? <Center top={320} style={{fontSize: fitWhy(c.item.answer, {width: W, maxLines: 1, size: 150, minSize: 64, weight: 700}).size, fontWeight: 700, letterSpacing: '-0.025em', opacity: c.since.answer}}>{c.item.answer}</Center> : null}
-			{open ? <Center top={1400} style={{fontSize: 46, fontWeight: 500, lineHeight: 1.28, color: '#D5D9EA', opacity: c.since.why, top: undefined, bottom: 470}}>{c.item.explanation}{c.item.credit ? <div style={{fontSize: 22, marginTop: 12}}>{c.item.credit}</div> : null}</Center> : null}
-			{!open ? (
-				<Center top={1400} style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 22, fontSize: 52, fontWeight: 600, color: ACC}}>
-					{c.phase === 'hook' || c.listening ? <Speaker size={50} color={ACC} level={c.level(0)} /> : null}
-					{c.phase === 'hook' ? c.on : c.listening ? (c.heard < 1 ? c.listen : c.guess) : ''}
-				</Center>
-			) : null}
-		</AbsoluteFill>
-	);
+/** Where each photo sits: `h`, `left`, `top` of the cut-out, and the crops from the hook (texture only) through 3, 2, 1. */
+type Place = {h: number; left: number; top: number};
+const PHOTOS: Record<string, {cover: Place; type: Place; crops: Array<{z: number; x: number; y: number}>}> = {
+	penguin: {
+		cover: {h: 1640, left: 440, top: 640},
+		type: {h: 1600, left: 24, top: 672},
+		crops: [{z: 4.3, x: 0.3, y: 0.42}, {z: 3.6, x: 0.32, y: 0.52}, {z: 3, x: 0.35, y: 0.57}, {z: 2.5, x: 0.37, y: 0.6}],
+	},
+	jaguar: {
+		cover: {h: 1330, left: 462, top: 690},
+		type: {h: 1370, left: 34, top: 676},
+		crops: [{z: 4.3, x: 0.46, y: 0.2}, {z: 3.7, x: 0.46, y: 0.2}, {z: 3.1, x: 0.47, y: 0.22}, {z: 2.5, x: 0.47, y: 0.25}],
+	},
 };
 
-/** Poster of huge letters that stretch with the sound. */
-const Letters: React.FC<{c: LookCtx}> = ({c}) => {
-	const PAPER = '#F4EFE8';
-	const RED = '#FF4B2B';
-	if (c.phase === 'end') return <End c={c} bg={RED} fg={INK} />;
-	const row = (text: string, i: number, size: number, stretch: boolean) => (
-		<div key={text + i} style={{display: 'flex', justifyContent: 'center', height: size * 0.98, alignItems: 'flex-end'}}>
-			{[...text].map((ch, j) => {
-				const v = stretch ? c.level(((j * 3 + i * 2) % 7) + 0) * (0.35 + 0.65 * Math.abs(Math.sin(j * 2.1 + i * 1.3 + Math.floor(c.frame / 3)))) : 0;
-				return <span key={j} style={{display: 'inline-block', whiteSpace: 'pre', fontSize: size, lineHeight: 1, fontWeight: 800, letterSpacing: '-0.03em', transformOrigin: '50% 82%', transform: `scaleY(${1 + v * 0.55})`}}>{ch}</span>;
-			})}
-		</div>
-	);
-	const fit = (t: string, max: number) => fitWhy(t, {width: W, maxLines: 1, size: max, minSize: 80, weight: 800}).size;
-	if (c.phase === 'answer')
+/* ---------- 1. cover: a real animal, one flat colour, big condensed letters ---------- */
+
+const Cover: React.FC<{c: LookCtx}> = ({c}) => {
+	const photo = PHOTOS[c.item.art];
+	const RED = '#FF4E2A';
+	const type = (size: number, wght = 850, wdth = 62): React.CSSProperties => ({fontFamily: 'Archivo', fontSize: size, fontVariationSettings: `"wdth" ${wdth}, "wght" ${wght}`, lineHeight: 0.86, letterSpacing: '-0.012em', wordSpacing: '0.08em'});
+	if (c.phase === 'answer' || c.phase === 'end') {
+		const p = out(c.since.answer, 16);
+		const answerSize = Math.min(470, (985 / measure('Archivo', c.item.answer, 62, 850)) * 100);
+		const end = c.phase === 'end';
 		return (
 			<AbsoluteFill style={{background: RED, color: INK}}>
-				<Center top={245}>{row(c.item.answer, 0, fit(c.item.answer, 300), false)}</Center>
-				<div style={{position: 'absolute', left: 540 - 460, width: 920, top: 520, transform: `translateY(${(1 - c.since.answer) * 200}px) scale(${0.6 + 0.4 * c.since.answer})`}}><div style={{width: 600, height: 600, borderRadius: 300, background: PAPER, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto'}}><SoundArt name={c.item.art} accent={INK} width={740} /></div></div>
-				<div style={{position: 'absolute', left: L, width: W, top: 1160, fontSize: 52, fontWeight: 700, lineHeight: 1.2, opacity: c.since.why}}>{c.item.explanation}{c.item.credit ? <div style={{fontSize: 24, fontWeight: 500, marginTop: 14}}>{c.item.credit}</div> : null}</div>
+				<div style={{...type(answerSize), position: 'absolute', left: 44, top: 250, width: 1000, whiteSpace: 'nowrap', color: PAPER}}>{end ? 'Trubbo' : c.item.answer}</div>
+				<Img
+					src={staticFile(`looks/${c.item.art}-cut.png`)}
+					style={{position: 'absolute', height: photo.cover.h, left: photo.cover.left + (1 - p) * 90, top: photo.cover.top + (1 - p) * 900, transform: `rotate(${(1 - p) * 7}deg) scale(${1 + Math.max(0, c.since.answer) * 0.00025})`, transformOrigin: '50% 0%'}}
+				/>
+				<div style={{position: 'absolute', left: 48, top: 730, width: 400}}>
+					{end ? (
+						<>
+							<div style={{...type(72, 720, 74), lineHeight: 1}}>{c.tagline}</div>
+							<div style={{...type(42, 520, 82), lineHeight: 1.15, marginTop: 34, whiteSpace: 'nowrap'}}>{c.soon}</div>
+						</>
+					) : (
+						<div style={{opacity: out(c.since.why, 8), transform: `translateY(${(1 - out(c.since.why)) * 24}px)`}}>
+							<div style={{...type(46, 560, 80), lineHeight: 1.15, letterSpacing: 0, wordSpacing: 0, textWrap: 'pretty'}}>{tie(c.item.explanation)}</div>
+							{c.item.credit ? <div style={{...type(30, 480, 74), lineHeight: 1.2, letterSpacing: 0, wordSpacing: 0, marginTop: 28}}>{c.item.credit}</div> : null}
+						</div>
+					)}
+				</div>
 			</AbsoluteFill>
 		);
-	const words = c.phase === 'hook' ? c.title : c.listening && !c.count ? [c.listen] : [];
-	const size = Math.min(...(words.length ? words.map((w) => fit(w, c.phase === 'hook' ? 330 : 300)) : [100]));
+	}
+	// So close that the photo is only a texture; every second of the countdown cuts one step back.
+	const step = photo.crops[c.count ? 4 - c.count : 0];
+	const z = step.z * (1 + c.level(0) * 0.03 + Math.max(0, c.since.question) * 0.00022);
+	const w = 1280 * z;
+	const h = 1920 * z;
+	const bars = c.item.clip.bars;
 	return (
-		<AbsoluteFill style={{background: PAPER, color: INK}}>
+		<AbsoluteFill style={{background: RED, color: PAPER, overflow: 'hidden'}}>
+			<Img src={staticFile(`looks/${c.item.art}-bw.jpg`)} style={{position: 'absolute', width: w, height: h, maxWidth: 'none', left: 540 - w * step.x, top: 960 - h * step.y, mixBlendMode: 'multiply'}} />
+			<AbsoluteFill style={{background: INK, opacity: 0.26}} />
 			{c.phase === 'hook' ? (
 				<>
-					<Center top={330}>{words.map((w, i) => row(w, i, size, true))}</Center>
-					<div style={{position: 'absolute', left: 0, right: 0, top: 1010, height: 250, background: RED, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: fit(c.hook, 100), fontWeight: 800, letterSpacing: '-0.03em'}}>{c.hook}</div>
-					<Center top={1320} style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 26, fontSize: 70, fontWeight: 800}}><Speaker size={70} color={INK} level={c.level(0)} />{c.on}</Center>
+					<div style={{...type(400), position: 'absolute', left: 38, top: 262}}>
+						{['Čo je', 'to za', 'zvuk?'].map((l) => (
+							<div key={l}>{l}</div>
+						))}
+					</div>
 				</>
 			) : (
-				<>
-					<div style={{position: 'absolute', left: L, width: W, top: 245, fontSize: fitWhy(c.item.question, {width: W, maxLines: 5, size: 84, minSize: 56, weight: 800}).size, fontWeight: 800, lineHeight: 1.08, letterSpacing: '-0.025em', textWrap: 'balance', opacity: c.since.question}}>{c.item.question}</div>
-					<div style={{position: 'absolute', left: 0, right: 0, top: 800, height: 600, background: c.count ? INK : RED, color: c.count ? PAPER : INK, display: 'flex', alignItems: 'center', justifyContent: 'center', }}>
-						{c.count ? <div style={{fontSize: 620, lineHeight: 1, fontWeight: 800}}>{c.count}</div> : c.listening ? <div>{row(c.listen, 0, size, true)}</div> : <div style={{fontSize: 520, fontWeight: 800, lineHeight: 1}}>?</div>}
-					</div>
-				</>
+				<div style={{...type(124, 760), position: 'absolute', left: 48, top: 262, width: 980, lineHeight: 0.98, textWrap: 'balance'}}>{tie(c.item.question)}</div>
 			)}
-		</AbsoluteFill>
-	);
-};
-
-/** A chat: somebody sends you a voice message and you have to say who it is. */
-const Chat: React.FC<{c: LookCtx}> = ({c}) => {
-	const BLUE = '#2C45F5';
-	if (c.phase === 'end') return <End c={c} bg={BLUE} fg={SURF} />;
-	const bubble: React.CSSProperties = {background: SURF, color: INK, borderRadius: 52, borderBottomLeftRadius: 14, padding: '34px 44px 38px', fontWeight: 600, lineHeight: 1.2, maxWidth: 860, boxSizing: 'border-box'};
-	const mine: React.CSSProperties = {...bubble, background: BLUE, color: SURF, borderBottomLeftRadius: 52, borderBottomRightRadius: 14, alignSelf: 'flex-end'};
-	const pop = (p: number, right = false): React.CSSProperties => ({opacity: Math.min(1, p * 1.6), transform: `scale(${0.8 + 0.2 * p})`, transformOrigin: right ? '100% 100%' : '0 100%'});
-	const heard = c.phase === 'hook' ? Math.min(1, c.frame / 40) : c.phase === 'question' && c.listening ? c.heard : c.phase === 'answer' ? 1 : 0;
-	const voiceNote = (
-		<div style={{...bubble, width: c.phase === 'hook' ? 920 : 860, maxWidth: 920, display: 'flex', alignItems: 'center', gap: 32, padding: '48px 48px', transform: `scale(${1 + c.level(0) * 0.045}) rotate(${Math.sin(c.frame * 1.9) * c.level(0) * 1.2}deg)`}}>
-			<div style={{width: 128, height: 128, borderRadius: 64, background: BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}><Speaker size={62} color={SURF} level={c.level(0)} /></div>
-			<Bars bars={Array.from({length: c.phase === 'question' ? c.item.clip.plays : 1}, () => c.item.clip.bars.filter((_, i) => c.phase !== 'question' || i % c.item.clip.plays === 0)).flat()} heard={heard} color={INK} height={c.phase === 'hook' ? 260 : 130} w={10} />
-		</div>
-	);
-	return (
-		<AbsoluteFill style={{background: '#7FA4FF', color: INK}}>
-			<div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 460, background: SURF}}>
-				<div style={{position: 'absolute', left: L, bottom: 36, display: 'flex', alignItems: 'center', gap: 34}}>
-					<div style={{width: 160, height: 160, borderRadius: 80, background: '#FFD23F', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Monkey size={120} mood="thinking" /></div>
-					<div>
-						<div style={{fontSize: 92, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1}}>{c.title.join(' ')}</div>
-						<div style={{fontSize: 46, fontWeight: 600, color: BLUE, marginTop: 10}}>{c.phase === 'hook' ? c.on : c.count ? `${c.guess} ${c.count}` : c.listening ? c.listen : 'Trubbo'}</div>
-					</div>
+			{c.count ? (
+				<div style={{...type(560), position: 'absolute', left: 40, top: 960, lineHeight: 0.8}}>{c.count}</div>
+			) : c.phase === 'hook' || c.listening ? (
+				<div style={{position: 'absolute', left: 48, top: 1325, display: 'flex', alignItems: 'center', gap: 24}}>
+					<Speaker size={62} color={PAPER} level={c.level(0)} />
+					<div style={{...type(76, 760, 75), lineHeight: 1}}>{c.phase === 'hook' ? c.on : c.listen}</div>
 				</div>
-			</div>
-			<div style={{position: 'absolute', left: L, width: W, top: 510, display: 'flex', flexDirection: 'column', gap: 30, alignItems: 'flex-start'}}>
-				{c.phase !== 'answer' ? voiceNote : null}
-				{c.phase === 'hook' ? <div style={{...bubble, fontSize: fitWhy(c.hook, {width: 760, maxLines: 1, size: 116, minSize: 60, weight: 800}).size, fontWeight: 800, letterSpacing: '-0.03em', whiteSpace: 'nowrap'}}>{c.hook}</div> : null}
-				{c.phase === 'hook' ? <div style={{...mine, ...pop(Math.min(1, Math.max(0, (c.frame - 24) / 8)), true), fontSize: 90, fontWeight: 800}}>{c.on}</div> : null}
-				{c.phase === 'question' ? <div style={{...bubble, ...pop(c.since.question), fontSize: fitWhy(c.item.question, {width: 760, maxLines: 5, size: 70, minSize: 48, weight: 600}).size}}>{c.item.question}</div> : null}
-				{c.phase === 'question' && c.listening ? (
-					<div style={{...mine, ...pop(c.since.listen, true), fontSize: 90, fontWeight: 800, minWidth: 220, textAlign: 'center'}}>{c.count ?? <span style={{letterSpacing: 10}}>{'...'.slice(0, 1 + (Math.floor(c.frame / 10) % 3))}</span>}</div>
-				) : null}
-				{c.phase === 'answer' ? (
-					<>
-						<div style={{...bubble, ...pop(c.since.answer), padding: 28, width: 800, background: SURF}}>
-							<div style={{background: '#FFD23F', borderRadius: 34, padding: '20px 0'}}><SoundArt name={c.item.art} accent={BLUE} width={744} /></div>
-							<div style={{fontSize: fitWhy(c.item.answer, {width: 720, maxLines: 1, size: 120, minSize: 60, weight: 800}).size, fontWeight: 800, letterSpacing: '-0.03em', padding: '16px 14px 0', lineHeight: 1.1}}>{c.item.answer}</div>
-						</div>
-						<div style={{...bubble, ...pop(c.since.why), fontSize: 42}}>{c.item.explanation}{c.item.credit ? <div style={{fontSize: 22, marginTop: 10}}>{c.item.credit}</div> : null}</div>
-					</>
-				) : null}
-			</div>
+			) : null}
+			{c.listening && !c.count ? (
+				<svg width={1080} height={300} style={{position: 'absolute', top: 1000, left: 0}}>
+					{Array.from({length: 90}, (_, i) => {
+						const v = bars[Math.floor(((i / 90) * c.item.clip.plays % 1) * bars.length)] ?? 0;
+						const bh = Math.max(5, v * 280);
+						return <rect key={i} x={48 + i * 10.96} y={150 - bh / 2} width={7} height={bh} fill={PAPER} opacity={i / 90 < c.heard ? 1 : 0.34} />;
+					})}
+				</svg>
+			) : null}
 		</AbsoluteFill>
 	);
 };
 
-export const LOOKS: Record<LookName, React.FC<{c: LookCtx}>> = {photo: Photo, night: Night, letters: Letters, chat: Chat};
+/* ---------- 2. type: letters are the sound; the font itself gets wider and taller, nothing is stretched ---------- */
+
+const CAP = 0.72;
+/** One line that fills `width` and is `height` tall (capital letters). */
+/** Air on the left and right of a glyph at weight 900, in em, at widths 50, 100 and 150 (read from the font file). */
+const bearing = (ch: string, side: 0 | 1, wdth: number) => {
+	const t = (bearings as Record<string, number[][]>)[ch];
+	if (!t) return 0;
+	const k = wdth < 100 ? 0 : 1;
+	const p = (wdth - 50 - k * 50) / 50;
+	return t[k][side] + (t[k + 1][side] - t[k][side]) * p;
+};
+const Fill: React.FC<{text: string; x: number; y: number; width: number; height: number; color: string}> = ({text, x, y, width, height, color}) => {
+	const size = height / CAP;
+	// The outer edges of the ink, not of the glyph boxes, meet the margins.
+	const {wdth: rough} = widthFor('Anybody', text, size, width, 900, 50, 150);
+	const air = (w: number) => (bearing(text[0], 0, w) + bearing(text[text.length - 1], 1, w)) * size;
+	const {wdth} = widthFor('Anybody', text, size, width + air(rough), 900, 50, 150);
+	const squeeze = width / ((measure('Anybody', text, wdth, 900) * size) / 100 - air(wdth));
+	const left = x - bearing(text[0], 0, wdth) * size * squeeze;
+	return (
+		<svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={1080} height={1920}>
+			<text x={0} y={0} transform={`translate(${left} ${y + height}) scale(${squeeze} 1)`} fontSize={size} fill={color} style={{fontFamily: 'Anybody', fontVariationSettings: `"wdth" ${wdth}, "wght" 900`, whiteSpace: 'pre'}}>
+				{text}
+			</text>
+		</svg>
+	);
+};
+const Type: React.FC<{c: LookCtx}> = ({c}) => {
+	const BG = '#F6E500';
+	const X = 40;
+	const W = 1000;
+	const text = (size: number, wght = 720, wdth = 78): React.CSSProperties => ({fontFamily: 'Anybody', fontSize: size, fontVariationSettings: `"wdth" ${wdth}, "wght" ${wght}`, lineHeight: 1.13, letterSpacing: '-0.01em', wordSpacing: '0.06em'});
+	/** Slow loudness: quick to rise, slow to fall, so letters breathe instead of shaking. */
+	const swell = (ago: number) => {
+		let sum = 0;
+		for (let d = 0; d < 5; d++) sum += c.level(ago + d);
+		return sum / 5;
+	};
+	/** Rows share a fixed height; the sound runs through them from the bottom up. */
+	const rows = (lines: string[], top: number, height: number, gap: number, gain: number) => {
+		const weight = lines.map((_, i) => 1 + gain * swell((lines.length - 1 - i) * 4));
+		const sum = weight.reduce((a, b) => a + b, 0);
+		let y = top;
+		return lines.map((l, i) => {
+			const h = ((height - gap * (lines.length - 1)) * weight[i]) / sum;
+			const row = <Fill key={l} text={l} x={X} y={y} width={W} height={h} color={INK} />;
+			y += h + gap;
+			return row;
+		});
+	};
+	/** One word whose letters push each other aside. */
+	const word = (w: string, top: number, height: number, color: string, gain: number) => {
+		const letters = [...w];
+		const base = letters.map((l) => measure('Anybody', l, 80, 900));
+		const share = letters.map((_, i) => base[i] * (1 + gain * swell(i)));
+		const sum = share.reduce((a, b) => a + b, 0);
+		const GAP = 9;
+		let x = X;
+		return letters.map((l, i) => {
+			const width = (share[i] / sum) * (W - GAP * (letters.length - 1));
+			const el = <Fill key={i} text={l} x={x} y={top} width={width} height={height} color={color} />;
+			x += width + GAP;
+			return el;
+		});
+	};
+	if (c.phase === 'answer' || c.phase === 'end') {
+		const p = out(c.since.answer, 14);
+		const end = c.phase === 'end';
+		return (
+			<AbsoluteFill style={{background: BG, color: INK, overflow: 'hidden'}}>
+				<Fill text={(end ? 'Trubbo' : c.item.answer).toLocaleUpperCase('sk')} x={X} y={300} width={W} height={180 + 150 * p} color={INK} />
+				<Img src={staticFile(`looks/${c.item.art}-cut.png`)} style={{position: 'absolute', height: PHOTOS[c.item.art].type.h, left: PHOTOS[c.item.art].type.left - (1 - p) * 60, top: PHOTOS[c.item.art].type.top + (1 - p) * 900, filter: 'grayscale(1) contrast(1.12)', transformOrigin: '50% 0%', transform: `rotate(${-(1 - p) * 6}deg) scale(${1 + Math.max(0, c.since.answer) * 0.00025})`}} />
+				<div style={{position: 'absolute', left: 690, top: 722, width: 352, opacity: end ? 1 : out(c.since.why, 8)}}>
+					{end ? (
+						<>
+							<div style={text(60, 800, 70)}>{c.tagline}</div>
+							<div style={{...text(36, 560, 80), marginTop: 28}}>{c.soon}</div>
+						</>
+					) : (
+						<>
+							<div style={{...text(43, 620, 72), lineHeight: 1.16, textWrap: 'pretty'}}>{tie(c.item.explanation)}</div>
+							{c.item.credit ? <div style={{...text(28, 520, 70), lineHeight: 1.2, marginTop: 26}}>{c.item.credit}</div> : null}
+						</>
+					)}
+				</div>
+			</AbsoluteFill>
+		);
+	}
+	return (
+		<AbsoluteFill style={{background: BG, color: INK, overflow: 'hidden'}}>
+			{c.phase === 'hook' ? (
+				rows(['ČO JE', 'TO ZA', 'ZVUK?'], 320, 960, 34, 2.6)
+			) : (
+				<div style={{...text(104, 800, 66), position: 'absolute', left: X, top: 262, width: 990, textWrap: 'balance'}}>{tie(c.item.question)}</div>
+			)}
+			{c.phase === 'question' && !c.listening ? <Fill text="?" x={X} y={850} width={300 + 700 * out(c.since.question, 14)} height={430} color={INK} /> : null}
+			{c.phase === 'question' && c.count ? <Fill text={String(c.count)} x={X} y={850} width={W} height={430} color={INK} /> : null}
+			{c.phase === 'question' && c.listening && !c.count ? word(c.listen.toLocaleUpperCase('sk'), 850, 430, INK, 2.6) : null}
+			{c.phase === 'hook' ? (
+				<div style={{position: 'absolute', left: X + 4, top: 1335, display: 'flex', alignItems: 'center', gap: 22}}>
+					<Speaker size={62} color={INK} level={c.level(0)} />
+					<div style={text(66, 800, 78)}>{c.on}</div>
+				</div>
+			) : null}
+			
+		</AbsoluteFill>
+	);
+};
+
+export const LOOKS: Record<LookName, React.FC<{c: LookCtx}>> = {cover: Cover, type: Type};

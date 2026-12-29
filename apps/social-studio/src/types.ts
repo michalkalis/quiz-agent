@@ -132,5 +132,5 @@ export type SoundProps = {
 	/** Opening line, on screen while the first sound plays for the first time. */
 	hook: string;
 	items: SoundItem[];
-	look?: 'box' | 'photo' | 'night' | 'letters' | 'chat';
+	look?: 'box' | 'cover' | 'type';
 };

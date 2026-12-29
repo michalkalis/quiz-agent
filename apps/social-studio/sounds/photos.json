@@ -1,0 +1,16 @@
+[
+	{
+		"art": "penguin",
+		"author": "see source page",
+		"license": "CC0 1.0",
+		"source_url": "https://commons.wikimedia.org/wiki/File:Full-body_portrait_of_an_African_penguin.jpg",
+		"edit": "cropped, cut out and in greyscale; background, a stray feather and a twig removed, belly lightened"
+	},
+	{
+		"art": "jaguar",
+		"author": "Levi Novey, U.S. Fish and Wildlife Service",
+		"license": "Public domain (U.S. federal government work)",
+		"source_url": "https://commons.wikimedia.org/wiki/File:Jaguar_(53662058807).jpg",
+		"edit": "cropped to 1080 wide, cut out and in greyscale (background removed)"
+	}
+]

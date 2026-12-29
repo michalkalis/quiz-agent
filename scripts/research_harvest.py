@@ -64,7 +64,7 @@ def get_json(client: httpx.Client, url: str, pause: float = 2.0, **params):
     """GET with backoff. Archive APIs answer 422/429 when asked too fast - wait and retry, don't hammer."""
     for attempt in range(5):
         r = client.get(url, params=params or None)
-        if r.status_code in (422, 429) or r.status_code >= 500:
+        if r.status_code in (403, 422, 429) or r.status_code >= 500:
             time.sleep(pause * (attempt + 1))
             continue
         r.raise_for_status()
@@ -142,7 +142,7 @@ def appstore_iaps(client, app_id: str, country: str) -> list[dict]:
     return out
 
 
-def appstore_reviews(client, corpus, app, countries, pages) -> int:
+def appstore_reviews(client, corpus, app, countries, pages, log) -> int:
     n = 0
     for country in countries:
         for sort in ("mostrecent", "mosthelpful"):
@@ -152,8 +152,13 @@ def appstore_reviews(client, corpus, app, countries, pages) -> int:
                     f"/id={app['id']}/sortby={sort}/json"
                 )
                 try:
-                    entries = get_json(client, url).get("feed", {}).get("entry", [])
-                except (httpx.HTTPError, json.JSONDecodeError):
+                    # Apple answers 403 when asked too fast; a long pause clears it.
+                    entries = (
+                        get_json(client, url, pause=20).get("feed", {}).get("entry", [])
+                    )
+                    time.sleep(0.5)
+                except (httpx.HTTPError, json.JSONDecodeError) as e:
+                    log["errors"].append(f"reviews {app['name']}/{country} p{page}: {e!r}")
                     break
                 if isinstance(entries, dict):
                     entries = [entries]
@@ -363,6 +368,7 @@ def cmd_harvest(plan, out, only: str | None = None) -> None:
                     app,
                     cfg.get("countries", ["us"]),
                     cfg.get("pages", 10),
+                    log,
                 )
                 print(
                     f"  app store · {app['name'][:40]:40} +{log['appstore'][app['name']]}",

@@ -1,7 +1,7 @@
 {
  "week": "2026-W53-sounds",
  "monday": "2026-12-28",
- "created": "2026-12-29T12:12:09.109Z",
+ "created": "2026-12-29T13:35:52.990Z",
  "posts": [
   {
    "key": "12-31-ig_en",
@@ -15,24 +15,31 @@
     "sound-tower-en.mp4",
     "sound-tower-en.jpg"
    ],
-   "caption": "What time is it?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts",
+   "caption": "What time is the bell striking?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts",
    "youtube": {
-    "title": "What time is it?",
-    "description": "What time is it?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts"
+    "title": "What time is the bell striking?",
+    "description": "What time is the bell striking?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts"
    },
    "voice": "social voice: questions + answers",
    "questions": [
     {
      "id": "80544027-f2dc-5c11-909e-e5bcac75720b",
      "category": "general",
-     "question": "What time is it?",
+     "question": "What time is the bell striking?",
      "answer": "Three",
      "options": [],
      "explanation": "Four high strokes: a full hour.\nThree low ones: three o'clock.",
      "source_url": "https://de.wikipedia.org/wiki/Uhrschlag"
     }
    ],
-   "note": "zvuková otázka, vzhľad krabica"
+   "note": "zvuková otázka, úvod gramofón",
+   "status": "approved",
+   "publish_at": "2026-12-31T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-tower-en.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-tower-en.jpg"
+   ],
+   "tiktok_buffer": "6b33c02fee76f8b08ef9402e"
   },
   {
    "key": "12-31-ig_skcz",
@@ -46,24 +53,31 @@
     "sound-tower-sk.mp4",
     "sound-tower-sk.jpg"
    ],
-   "caption": "Koľko je hodín?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti",
+   "caption": "Koľko hodín odbíja zvon?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti",
    "youtube": {
-    "title": "Koľko je hodín?",
-    "description": "Koľko je hodín?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti"
+    "title": "Koľko hodín odbíja zvon?",
+    "description": "Koľko hodín odbíja zvon?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti"
    },
    "voice": "social voice: questions + answers",
    "questions": [
     {
      "id": "80544027-f2dc-5c11-909e-e5bcac75720b",
      "category": "general",
-     "question": "Koľko je hodín?",
+     "question": "Koľko hodín odbíja zvon?",
      "answer": "Tri",
      "options": [],
      "explanation": "Štyri vysoké údery: celá hodina.\nTri nízke: tri hodiny.",
      "source_url": "https://de.wikipedia.org/wiki/Uhrschlag"
     }
    ],
-   "note": "zvuková otázka, vzhľad fotka"
+   "note": "zvuková otázka, úvod reproduktor",
+   "status": "approved",
+   "publish_at": "2026-12-31T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-tower-sk.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-tower-sk.jpg"
+   ],
+   "tiktok_buffer": "6b33c02f131484acaeff0691"
   },
   {
    "key": "01-02-ig_en",
@@ -94,7 +108,14 @@
      "source_url": "https://gizmodo.com/why-do-so-many-penguins-sound-just-like-donkeys-at-las-1732843829"
     }
    ],
-   "note": "zvuková otázka, vzhľad fotka"
+   "note": "zvuková otázka, úvod reproduktor",
+   "status": "approved",
+   "publish_at": "2027-01-02T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-penguin-en.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-penguin-en.jpg"
+   ],
+   "tiktok_buffer": "6b33c031f825697b2243a8b1"
   },
   {
    "key": "01-02-ig_skcz",
@@ -125,7 +146,14 @@
      "source_url": "https://gizmodo.com/why-do-so-many-penguins-sound-just-like-donkeys-at-las-1732843829"
     }
    ],
-   "note": "zvuková otázka, vzhľad krabica"
+   "note": "zvuková otázka, úvod gramofón",
+   "status": "approved",
+   "publish_at": "2027-01-02T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-penguin-cs.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-penguin-cs.jpg"
+   ],
+   "tiktok_buffer": "6b33c032131484acaeff0692"
   },
   {
    "key": "01-04-ig_en",
@@ -139,10 +167,10 @@
     "sound-cheetah-nokia-hen-en.mp4",
     "sound-cheetah-nokia-hen-en.jpg"
    ],
-   "caption": "3 sounds. Can you get them all?\n\nHow many did you get right?\n\n#guessthesound #trivia #quiz #funfacts\n\nSound: D. Smirnova et al., CC BY 4.0, edited\nhttps://commons.wikimedia.org/?curid=50264946\nhttps://creativecommons.org/licenses/by/4.0/",
+   "caption": "Can you guess 3 sounds?\n\nHow many did you get right?\n\n#guessthesound #trivia #quiz #funfacts\n\nSound: D. Smirnova et al., CC BY 4.0, edited\nhttps://commons.wikimedia.org/?curid=50264946\nhttps://creativecommons.org/licenses/by/4.0/",
    "youtube": {
-    "title": "3 sounds. Can you get them all?",
-    "description": "3 sounds. Can you get them all?\n\nHow many did you get right?\n\n#guessthesound #trivia #quiz #funfacts\n\nSound: D. Smirnova et al., CC BY 4.0, edited\nhttps://commons.wikimedia.org/?curid=50264946\nhttps://creativecommons.org/licenses/by/4.0/"
+    "title": "Can you guess 3 sounds?",
+    "description": "Can you guess 3 sounds?\n\nHow many did you get right?\n\n#guessthesound #trivia #quiz #funfacts\n\nSound: D. Smirnova et al., CC BY 4.0, edited\nhttps://commons.wikimedia.org/?curid=50264946\nhttps://creativecommons.org/licenses/by/4.0/"
    },
    "voice": "social voice: questions + answers",
    "questions": [
@@ -174,7 +202,14 @@
      "source_url": "https://gaildamerow.com/what-is-a-hens-egg-song/"
     }
    ],
-   "note": "zvuková otázka, vzhľad krabica"
+   "note": "zvuková otázka, úvod gramofón",
+   "status": "approved",
+   "publish_at": "2027-01-04T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cheetah-nokia-hen-en.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cheetah-nokia-hen-en.jpg"
+   ],
+   "tiktok_buffer": "6b33c033929979eff74506be"
   },
   {
    "key": "01-04-ig_skcz",
@@ -188,10 +223,10 @@
     "sound-cheetah-nokia-hen-sk.mp4",
     "sound-cheetah-nokia-hen-sk.jpg"
    ],
-   "caption": "3 zvuky. Uhádneš všetky?\n\nKoľko máš správne?\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti\n\nZvuk: D. Smirnova et al., CC BY 4.0, upravené\nhttps://commons.wikimedia.org/?curid=50264946\nhttps://creativecommons.org/licenses/by/4.0/",
+   "caption": "Uhádneš 3 zvuky?\n\nKoľko máš správne?\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti\n\nZvuk: D. Smirnova et al., CC BY 4.0, upravené\nhttps://commons.wikimedia.org/?curid=50264946\nhttps://creativecommons.org/licenses/by/4.0/",
    "youtube": {
-    "title": "3 zvuky. Uhádneš všetky?",
-    "description": "3 zvuky. Uhádneš všetky?\n\nKoľko máš správne?\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti\n\nZvuk: D. Smirnova et al., CC BY 4.0, upravené\nhttps://commons.wikimedia.org/?curid=50264946\nhttps://creativecommons.org/licenses/by/4.0/"
+    "title": "Uhádneš 3 zvuky?",
+    "description": "Uhádneš 3 zvuky?\n\nKoľko máš správne?\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti\n\nZvuk: D. Smirnova et al., CC BY 4.0, upravené\nhttps://commons.wikimedia.org/?curid=50264946\nhttps://creativecommons.org/licenses/by/4.0/"
    },
    "voice": "social voice: questions + answers",
    "questions": [
@@ -223,7 +258,14 @@
      "source_url": "https://gaildamerow.com/what-is-a-hens-egg-song/"
     }
    ],
-   "note": "zvuková otázka, vzhľad fotka"
+   "note": "zvuková otázka, úvod reproduktor",
+   "status": "approved",
+   "publish_at": "2027-01-04T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cheetah-nokia-hen-sk.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cheetah-nokia-hen-sk.jpg"
+   ],
+   "tiktok_buffer": "6b33c03483506ddaddc228fe"
   },
   {
    "key": "01-06-ig_en",
@@ -254,7 +296,14 @@
      "source_url": "https://www.wwf.org.uk/gowild/wild-vids/quick-clips/caught-camera-jaguar"
     }
    ],
-   "note": "zvuková otázka, vzhľad fotka"
+   "note": "zvuková otázka, úvod reproduktor",
+   "status": "approved",
+   "publish_at": "2027-01-06T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-jaguar-en.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-jaguar-en.jpg"
+   ],
+   "tiktok_buffer": "6b33c0352a68e87cc65a1f1f"
   },
   {
    "key": "01-06-ig_skcz",
@@ -285,7 +334,14 @@
      "source_url": "https://www.wwf.org.uk/gowild/wild-vids/quick-clips/caught-camera-jaguar"
     }
    ],
-   "note": "zvuková otázka, vzhľad krabica"
+   "note": "zvuková otázka, úvod gramofón",
+   "status": "approved",
+   "publish_at": "2027-01-06T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-jaguar-cs.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-jaguar-cs.jpg"
+   ],
+   "tiktok_buffer": "6b33c036ee76f8b08ef94374"
   },
   {
    "key": "01-08-ig_en",
@@ -316,7 +372,14 @@
      "source_url": "https://www.theconversation.com/explainer-the-doppler-effect-7475"
     }
    ],
-   "note": "zvuková otázka, vzhľad krabica"
+   "note": "zvuková otázka, úvod gramofón",
+   "status": "approved",
+   "publish_at": "2027-01-08T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-train-en.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-train-en.jpg"
+   ],
+   "tiktok_buffer": "6b33c037929979eff7450801"
   },
   {
    "key": "01-08-ig_skcz",
@@ -347,7 +410,14 @@
      "source_url": "https://www.theconversation.com/explainer-the-doppler-effect-7475"
     }
    ],
-   "note": "zvuková otázka, vzhľad fotka"
+   "note": "zvuková otázka, úvod reproduktor",
+   "status": "approved",
+   "publish_at": "2027-01-08T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-train-sk.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-train-sk.jpg"
+   ],
+   "tiktok_buffer": "6b33c038816c717eb721f9be"
   },
   {
    "key": "01-10-ig_en",
@@ -378,7 +448,14 @@
      "source_url": "https://en.wikipedia.org/wiki/Dolbear%27s_law"
     }
    ],
-   "note": "zvuková otázka, vzhľad fotka"
+   "note": "zvuková otázka, úvod reproduktor",
+   "status": "approved",
+   "publish_at": "2027-01-10T18:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cricket-en.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cricket-en.jpg"
+   ],
+   "tiktok_buffer": "6b33c039131484acaeff079a"
   },
   {
    "key": "01-10-ig_skcz",
@@ -409,7 +486,14 @@
      "source_url": "https://en.wikipedia.org/wiki/Dolbear%27s_law"
     }
    ],
-   "note": "zvuková otázka, vzhľad krabica"
+   "note": "zvuková otázka, úvod gramofón",
+   "status": "approved",
+   "publish_at": "2027-01-10T17:00:00Z",
+   "media_urls": [
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cricket-cs.mp4",
+    "https://pub-93c1fbd068fe48a6848d4e647fe1596e.r2.dev/social/2026-W53-sounds/sound-cricket-cs.jpg"
+   ],
+   "tiktok_buffer": "6b33c03a8c7ad6599fc7b07d"
   }
  ]
 }

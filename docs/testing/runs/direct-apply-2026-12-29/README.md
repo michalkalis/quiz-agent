@@ -13,7 +13,7 @@ Medián dĺžky prepísaných otázok klesol z 19 na 11 slov. Overenie v databá
 
 Prečo 402 ostalo po starom (`not-written.json`): návrh znenia neprešiel kontrolou 168, jazyková kontrola 108, istota pod 90 % bez konkrétnej chyby 64, kontrola faktov našla rozpor 33, nepodložené tvrdenie 23, zdroj na zozname zakázaných 6.
 
-**Otvorené:** 33 otázok s rozporom vo faktoch je v hre so starým textom (pôvodne 84, po oprave podľa nálezov ich prešlo 42 a 9 má už len iný dôvod). Pri časti sa nález týka aj odpovede, časť nálezov je prehnane prísna. Rozhodne founder.
+**Rozpory vo faktoch:** 84 otázok malo rozpor; 42 prešlo po oprave podľa nálezov, 9 má už len iný dôvod. Zvyšných 33 je so súhlasom foundera (2026-12-29) stiahnutých z App Store (`pull.py`, stav `pending_review`, hrajú sa len v bete). Z nich je 20 ručne opravených (`fix_pulled.py`, zápis cez rovnaké brány) a späť v hre. **13 ostáva stiahnutých:** 8 opráv neprešlo kontrolou a 5 sa neopravovalo, lebo je sporná samotná odpoveď alebo zadanie (Dřevorubec, Kofo, Pikachu, Prim, Dedo Mráz). Spolu je teda v novom znení 2 652 otázok. `not-written.json` je stav pred stiahnutím.
 
 Preklady: 64 prepísaných anglických otázok malo uložený preklad. Zo 117 prekladov je 116 v novom znení schválených, 1 neprešiel. 12 zvukových otázok je zmenených aj s 24 prekladmi, ostávajú len v bete.
 

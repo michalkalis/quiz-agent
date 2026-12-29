@@ -9,7 +9,7 @@ import {Round} from './Round';
 import {Sound, soundLengths} from './Sound';
 import {HOOK_SOLO_MS, LEAD_MS, reelTimeline, roundTimeline, soundTimeline} from './timing';
 import {loadBrandFonts} from './theme';
-import {loadLookFonts} from './SoundLooks';
+import {loadLookFonts} from './SoundPhoto';
 import type {CarouselSlideProps, ReelProps, RoundProps, SoundProps} from './types';
 
 loadBrandFonts();
@@ -98,7 +98,6 @@ const roundMetadata: CalculateMetadataFunction<RoundProps> = ({props}) => ({
 
 const SOUND_SAMPLE: SoundProps = {
 	language: 'en',
-	hook: 'This is not a donkey.',
 	items: [
 		{
 			question: 'It sounds like a donkey, but it wears a tailcoat and swims very well. What is it?',

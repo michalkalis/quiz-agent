@@ -7,7 +7,7 @@ import {fitWhy} from './fitWhy';
 import {Monkey} from './Monkey';
 import {SAFE, f, ms} from './ReelParts';
 import {SoundArt} from './SoundArt';
-import {LOOKS} from './SoundLooks';
+import {PhotoLook} from './SoundPhoto';
 import {Box, Burst, Rays, secondOf} from './SoundStage';
 import {FONT, INK, SURF, tintFor} from './theme';
 import {soundTimeline} from './timing';
@@ -82,7 +82,7 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items, look}) => {
 	for (let fr = 0; fr <= frame; fr++) turn += raw(fr) * 0.012;
 
 	const titleSize = Math.min(...copy.sound.title.map((line) => fitWhy(line, {width: WIDTH, maxLines: 1, size: 250, minSize: 120, weight: 800}).size));
-	const hookSize = fitWhy(hook, {width: WIDTH - 130, maxLines: 1, size: 78, minSize: 50, weight: 700}).size;
+	const hookSize = fitWhy(hook ?? '', {width: WIDTH - 130, maxLines: 1, size: 78, minSize: 50, weight: 700}).size;
 	const questionSize = fitWhy(question, {width: WIDTH - 104, maxLines: 5, size: 68, minSize: 50, weight: 700}).size;
 	const answerSize = fitWhy(answer, {width: WIDTH - 112, maxLines: 1, size: 170, minSize: 60, weight: 800}).size;
 	const why = fitWhy(explanation, {width: WIDTH - 112, maxLines: 6, size: 54, minSize: 38, weight: 600});
@@ -117,14 +117,13 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items, look}) => {
 			))}
 		</>
 	);
-	if (look && look !== 'box') {
-		const Look = LOOKS[look];
+	if (look === 'photo') {
 		const heard = Math.max(0, now - step.listen) / (clip.ms * clip.plays);
 		return (
 			<AbsoluteFill style={{fontFamily: FONT}}>
 				{audio}
-				<Look
-					c={{phase, item: items[k], hook, ...copy.sound, tagline: copy.tagline, soon: copy.soon, level, listening, heard, count: counting ? Math.max(1, left) : null, frame, since: {question: frame - f(step.question, fps), listen: frame - f(step.listen, fps), answer: frame - f(step.reveal, fps), why: frame - f(step.why, fps), end: frame - f(t.end, fps)}}}
+				<PhotoLook
+					c={{phase, item: items[k], opening: hook ?? question, on: copy.sound.on, listenLabel: copy.sound.listen, tagline: copy.tagline, soon: copy.soon, level, listening, heard, count: counting ? Math.max(1, left) : null, since: {question: frame - f(step.question, fps), listen: frame - f(step.listen, fps), answer: frame - f(step.reveal, fps), why: frame - f(step.why, fps), end: frame - f(t.end, fps)}}}
 				/>
 			</AbsoluteFill>
 		);
@@ -164,9 +163,11 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items, look}) => {
 								</div>
 							))}
 						</div>
+						{hook ? (
 						<div style={{marginTop: 44, background: SURF, color: INK, borderRadius: 34, padding: '20px 44px 24px', fontSize: hookSize, fontWeight: 700, letterSpacing: -1, whiteSpace: 'nowrap', transform: 'rotate(-3deg)'}}>
 							<Big text={hook} />
 						</div>
+						) : null}
 					</div>
 					<div style={{position: 'absolute', left: 0, right: 0, top: 1385, display: 'flex', justifyContent: 'center'}}>
 						<div style={{display: 'flex', alignItems: 'center', gap: 26, background: INK, color: SURF, borderRadius: 70, padding: '24px 50px 26px', fontSize: 60, fontWeight: 800}}>

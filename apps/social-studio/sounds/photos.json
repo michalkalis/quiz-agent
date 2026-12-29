@@ -12,5 +12,33 @@
 		"license": "Public domain (U.S. federal government work)",
 		"source_url": "https://commons.wikimedia.org/wiki/File:Jaguar_(53662058807).jpg",
 		"edit": "cropped to 1080 wide, cut out and in greyscale (background removed)"
+	},
+	{
+		"art": "cheetah",
+		"author": "MC1 Eric Dietrich, U.S. Navy",
+		"license": "Public domain (U.S. federal government work)",
+		"source_url": "https://commons.wikimedia.org/wiki/File:A_cheetah_is_seen_at_the_Serengeti_National_Park_in_Tanzania_Nov._13,_2013_131113-N-LE393-1060.jpg",
+		"edit": "cropped to 1866x3318 at 346,0 of 2212x3318, scaled down to 1080x1920; background removed"
+	},
+	{
+		"art": "hen",
+		"author": "Drcbrothephotographer",
+		"license": "CC0 1.0",
+		"source_url": "https://commons.wikimedia.org/wiki/File:Korean_native_hen_from_Guri_Insectarium_(2).jpg",
+		"edit": "cropped to 1944x3456 at 1974,0 of 4608x3456, scaled down to 1080x1920; background removed"
+	},
+	{
+		"art": "nokia",
+		"author": "Corvettec6r",
+		"license": "CC0 1.0",
+		"source_url": "https://commons.wikimedia.org/wiki/File:Nokia_3330_white.JPG",
+		"edit": "cropped to 1544x2745 at 303,0 of 2070x2745, scaled down to 1080x1920; background removed"
+	},
+	{
+		"art": "cricket",
+		"author": "IvanTortuga",
+		"license": "Public domain (released by the author)",
+		"source_url": "https://commons.wikimedia.org/wiki/File:Cricket34.JPG",
+		"edit": "cropped to 1080x1920 at 1352,562 of 3888x2592, not resized; background removed"
 	}
 ]

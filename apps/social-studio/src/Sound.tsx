@@ -71,8 +71,11 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items, look}) => {
 	const raw = (fr: number) => {
 		const at = ms(fr, fps);
 		if (at < t.hookClipEnd) return items[0].clip.levels[Math.floor(((at + items[0].clip.hook.fromMs) / 1000) * fps)] ?? 0;
-		const heard = at - step.listen;
-		return heard >= 0 && heard < clip.ms * clip.plays ? (clip.levels[Math.floor(((heard % clip.ms) / 1000) * fps)] ?? 0) : 0;
+		const i = t.steps.findIndex((o) => at < o.end);
+		if (i < 0) return 0;
+		const c = items[i].clip;
+		const heard = at - t.steps[i].listen;
+		return heard >= 0 && heard < c.ms * c.plays ? (c.levels[Math.floor(((heard % c.ms) / 1000) * fps)] ?? 0) : 0;
 	};
 	const level = (ago: number) => (phase === 'end' ? 0 : Math.max(...[0, 1, 2, 3, 4].map((d) => (frame - ago - d < 0 ? 0 : raw(frame - ago - d) * 0.78 ** d))));
 	let turn = 0;

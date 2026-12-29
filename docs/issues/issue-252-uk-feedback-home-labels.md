@@ -6,7 +6,7 @@
 ## Pripomienky foundera
 
 1. UA „Щоденний виклик“ → „Щоденний челендж“ (appka aj zdieľaná karta na serveri).
-2. UA obtiažnosť „Випадкова“ → „Випадкова складність“.
+2. UA obtiažnosť „Випадкова“ → „Випадкова складність“. Od 2026-12-29 „Мікс“ (founder): dlhé znenie bolo na Úvode odrezané.
 3. Úvod: nad kartami „Kategória“ namiesto „Kvíz“; „Jazyk“ namiesto „Jazyk kvízu“ (všetky jazyky; Nastavenia nechávajú „Jazyk kvízu“ vedľa jazyka appky).
 4. „Herný režim“ hneď pod jazykom, výber Rýchla hra / S vysvetlením s popisom. Rýchla hra skrýva vysvetlenie a zdroj na výsledku (denná výzva a hra s deťmi nie).
 5. „Režim zvuku“ namiesto prepínača „Bez zvuku“: Audio hra / Písomná hra s popisom.

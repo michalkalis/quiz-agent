@@ -56,9 +56,24 @@ async def test_finished_is_counted_without_a_player():
         "language": "sk",
         "platform": "ios",
         "score": 4,
+        "question_id": None,
+        "liked": None,
     }
-    # The recorder drops keys outside the allowlist, so all four must be on it.
+    # The recorder drops keys outside the allowlist, so all of them must be on it.
     assert set(kw["properties"]) == SERVER_EVENTS["web_daily"]
+
+
+async def test_a_rating_says_which_question_and_nothing_about_the_player():
+    question = "7d0dafea-64f0-4ddf-a3a5-966fe7d54d33"
+    resp, spy = await _post(
+        f"step=rated&language=sk&platform=other&question_id={question}&liked=false"
+    )
+
+    assert resp.status_code == 204
+    [(_, kw)] = spy.calls
+    assert set(kw) == {"properties"}  # no subject_id, no session_id
+    assert kw["properties"]["question_id"] == question
+    assert kw["properties"]["liked"] is False  # a dislike must not get lost as "empty"
 
 
 @pytest.mark.parametrize(
@@ -69,6 +84,7 @@ async def test_finished_is_counted_without_a_player():
         "step=opened&language=sk&platform=Mozilla",
         "step=finished&language=sk&platform=ios&score=6",
         "language=sk&platform=ios",
+        "step=rated&language=sk&platform=ios&question_id=free-text&liked=true",
     ],
 )
 async def test_free_text_is_refused_and_never_stored(query):

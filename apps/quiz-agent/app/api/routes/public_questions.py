@@ -11,6 +11,7 @@ unreviewed rows must never leak through a door that needs no login.
 from __future__ import annotations
 
 from typing import Any, Literal
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from quiz_shared.languages import servable_quiz_languages
@@ -84,10 +85,12 @@ async def fresh_questions(
 @limiter.limit("30/minute")
 async def web_daily(
     request: Request,
-    step: Literal["opened", "finished", "shared", "store"],
+    step: Literal["opened", "finished", "shared", "store", "rated"],
     language: Literal["sk", "cs"],
     platform: Literal["ios", "other"],
     score: int | None = Query(None, ge=0, le=5),
+    question_id: UUID | None = None,
+    liked: bool | None = None,
     analytics: AnalyticsRecorder = Depends(get_analytics),
 ) -> None:
     """Count one step of the daily web quiz. Nothing about the visitor is stored.
@@ -95,6 +98,7 @@ async def web_daily(
     Query parameters and no body, so the page's ``sendBeacon`` needs no CORS
     preflight and still leaves when the visitor closes the page.
     """
+    rated = step == "rated"
     analytics.emit(
         "web_daily",
         properties={
@@ -102,5 +106,7 @@ async def web_daily(
             "language": language,
             "platform": platform,
             "score": score if step == "finished" else None,
+            "question_id": str(question_id) if rated and question_id else None,
+            "liked": liked if rated else None,
         },
     )

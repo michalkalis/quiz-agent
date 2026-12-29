@@ -1,63 +1,23 @@
-# Návrh úprav po kritikovi, 29. 12.
+# Návrh úprav otázok, 29. 12.
 
-Zatiaľ sa nič nezmenilo. Vyradiť: 46 otázok. Opraviť: 24 otázok.
+Schválené a vykonané 29. 12., výsledok je v PROGRESS.md. Vyradiť: 14 otázok. Opraviť: 26 otázok.
 
 ## Vyradiť (dajú sa kedykoľvek vrátiť)
 
-### Slovenské
-
 - Ktoré zviera urobí z komára človek, ktorý rád preháňa? **somára**
 - Z akého kovu má podľa príslovia remeslo dno? **zo zlata**
-- Ktorý slovenský hokejista zo zlatého tímu z roku 2002 má priezvisko ako pán pekla? **Miroslav Šatan**
 - Čo do teba hodil ten, komu to máš podľa príslovia vrátiť chlebom? **kameň**
-- Z ktorej krajiny pochádzajú bodkované šaty s volánmi, v ktorých sa tancuje flamenco? **Španielsko**
-- Okolo ktorého horúceho jedla chodí podľa známeho rčenia mačka? **okolo kaše**
-- Ktorú časť oblečenia si tanečnice pri kankáne dvíhajú a mávajú ňou? **sukňu**
-- V ktorej krajine si dovolenkári kupujú ako suvenír obrázok namaľovaný na papyruse? **Egypt**
-- Čo hádže po nepriateľoch Kapitán Amerika? **štít**
-- Koho držia futbalisti za ruku, keď nastupujú na veľký zápas? **deti**
-- Na ktorom svetadiele sa narodil pápež František? **Južná Amerika**
-
-### České
-
-- Které zvíře z našich zahrad má přední tlapy jako dvě lopaty? **Krtek**
-- Před čím chránil kovboje šátek přes ústa a nos, když hnali stádo? **Před prachem**
-- Které dnes běžné kalhoty nosili původně hlavně horníci a dělníci na americkém Západě? **Džíny**
-- Kterou část těla chrání na dlouhém výletě měkká vložka v cyklistických kalhotách? **zadek**
-- Který šéfkuchař zachraňoval špatné restaurace v pořadu Ano, šéfe!? **Zdeněk Pohlreich**
-- Jakou barevnou podívanou na noční obloze způsobují částice ze Slunce? **Polární záři**
-- Které těleso se děti dřív učily ve škole jako devátou planetu? **Pluto**
-- Čím jezdí záchranka k pacientům v historickém centru Benátek? **Motorovým člunem**
-- Kterým kusem nábytku se Lucinka poprvé dostane do Narnie? **Skříní**
-- Jakou barvu má obrazně kůň, který v soutěži nečekaně porazí favority? **černou**
-- Co dal Komenský dětem v učebnici Orbis pictus ke slovíčkům, aby se jim lépe učila? **Obrázky**
-- Kolem jakého jídla podle rčení chodí jako kočka ten, kdo nechce mluvit přímo? **Kolem horké kaše**
-- Jaká plavidla z klád projížděla propustmi vltavských jezů dávno před vodáky? **Vory**
-- Který pták hnízdí na komínech a vypadá, jako by si natáhl červené punčochy? **Čáp**
+- Ktorý slovenský hokejista zo zlatého tímu z roku 2002 má priezvisko ako pán pekla? **Miroslav Šatan**
 - Které zvíře podle rčení dělá z komára ten, kdo přehání? **Velblouda**
-- Která planeta se jmenuje stejně jako palivo do jaderných elektráren? **Uran**
-- Co lidem ve středověkých městských lázních trhali lazebníci? **Zuby**
+- Kolem jakého jídla podle rčení chodí jako kočka ten, kdo nechce mluvit přímo? **Kolem horké kaše**
+- Co dal Komenský dětem v učebnici Orbis pictus ke slovíčkům, aby se jim lépe učila? **Obrázky**
+- Jaká plavidla z klád projížděla propustmi vltavských jezů dávno před vodáky? **Vory**
 - Co hobiti obvykle nenosí na nohou? **Boty**
-
-### Anglické
-
-- Which animal has a ringed tail and looks like it's wearing a burglar's mask? **Raccoon**
-- Which animal gets its tail pinned on by blindfolded children in a classic birthday party game? **A donkey**
-- Which US state likes to boast that everything there is bigger? **Texas**
-- What did Forrest Gump's mother always say life was like? **A box of chocolates**
-- Which body part does a snake flick in and out to pick up smells? **Its tongue**
-- Which part of his body does Tarzan beat with his fists as he gives his famous yell? **His chest**
-- Which insect did the boxer Muhammad Ali say he floated like? **A butterfly**
-- Which cartoon star leads the Looney Tunes alongside Michael Jordan in Space Jam? **Bugs Bunny**
-- According to the proverb, where should you never look a gift horse? **In the mouth**
-- In a famous YouTube video, which part of his big brother does baby Charlie bite? **His finger**
-- Which sport made Arnold Schwarzenegger famous before he became a film star? **Bodybuilding**
+- Která planeta se jmenuje stejně jako palivo do jaderných elektráren? **Uran**
 - Which chewy snack do you get when you season and dry thin strips of beef? **Jerky**
-- Which vegetable do the British bake and serve in its jacket? **Potato**
 - Which star is closest to Earth? **The Sun**
-- Which kitchen gadget did the boxer George Foreman famously put his name on? **A grill**
-- What do coaches on The Voice turn around when they want a singer? **Their chairs**
-- Which chocolate bar shares its name with the Roman god of war? **Mars**
+- Which vegetable do the British bake and serve in its jacket? **Potato**
+- In a famous YouTube video, which part of his big brother does baby Charlie bite? **His finger**
 
 ## Opraviť
 
@@ -131,8 +91,14 @@ Zatiaľ sa nič nezmenilo. Vyradiť: 46 otázok. Opraviť: 24 otázok.
 - Z čoho býva stan ráno zvnútra mokrý, aj keď v noci nepršalo? **z nášho dychu**
   - uznať aj: kondenzácia, zrazená para
 
+- Okolo ktorého horúceho jedla chodí podľa známeho rčenia mačka? **okolo kaše**
+  - nové znenie: Okolo ktorého horúceho jedla chodí podľa známeho porekadla mačka?
+
 - Čo má podľa známeho rčenia na hlave človek, ktorý sám nie je bez viny? **maslo**
   - nové znenie: Čo má podľa známeho porekadla na hlave človek, ktorý sám nie je bez viny?
+
+- Na ktorom svetadiele sa narodil pápež František? **Južná Amerika**
+  - uznať aj: Amerika
 
 - Ktorý doplnok nosil Michael Jackson na pódiu iba jeden, hoci sa predáva v pároch? **rukavica**
   - vysvetlenie: „mesačný krok“ → „moonwalk“

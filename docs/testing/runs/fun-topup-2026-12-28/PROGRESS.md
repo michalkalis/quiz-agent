@@ -27,10 +27,19 @@ Easy fun rows are still fewest in sports (sk 37, cs 46), cs history (41), cs mov
 - Both waves together: 789 rows, 736 approved, checked in the production database. Stock after: `matrix-after-fun9.txt`.
 - Easy fun rows in sports now: en 66 (31 before fun8), sk 47 (31), cs 55 (30). Weekly subscription usage 29 %.
 
-## Independent critic, 2026-12-29
-Founder's ask: somebody independent who says what is good, what is bad and what to improve. `apps/quiz-pack-api/scripts/critic_review.py` reads finished
-questions with a different model than the writer and the judges, by ear and without knowing the author; five known-weak questions are hidden in every fifty. It only advises.
-- 736 approved questions: average 3.23 of 5, hidden controls 2.53. Scores 2/3/4/5: 46/481/203/6. Most frequent: too_obvious 147, cliche 87, answer_given_away 41.
-- The critic was not told that easy questions are wanted, so part of too_obvious is by design.
-- Lessons for the next wave are in `lessons.py` (append to LEVEL). Baseline to beat: 3.23.
-- Proposal of 46 questions to archive and 24 to fix: `critic/navrh-uprav.md`. Waits for the founder; nothing in the database has changed.
+## Ukrainian wave, 2026-12-29 (fun10-uk, beta only)
+- 90 easy subtopics from fun8 (`make_themes10.py`, `chain10.sh`). 355 candidates -> 241 judged fun -> 217 after review and web check -> 194 after twins -> 189 after the
+  driver's reading (`driver_drop10.py`: nothing close to the war). Inserted 189, approved 167, 22 pending_review; checked in the production database, all with an embedding.
+- Blind difficulty of the 217: easy 138, medium 78, hard 1. Paid spend 0 apart from the embeddings.
+- The whole run in production: 978 rows, 903 approved (en 320, sk 209, cs 207, uk 167).
+
+## Independent critic, 2026-12-29: tried and dropped
+- A different model than the writer and the judges scored the 736 approved questions by ear (average 3.23, hidden known-weak controls 2.53) and proposed 46 to archive.
+- The founder read the list and kept question after question ("toto je napriklad ok", "toto je tiez zaujimava otazka", "aj toto je zaujimave"), then: "mozno netreba robit
+  takeho povrchneho kritika, kedze mame poriadne kontroly". The script is removed; the result stays in `critic/`.
+- Then: "ale teda boli aj dobre vyradene niektore otazky, ktore zneli divne alebo neboli zaujimave". The driver picked 14 of those to archive.
+- Founder's yes on 2026-12-29 to archive 14 and fix 26. Archived 14 (`founder_archive.py`, `--undo` restores them). Of the 26, 7 needed nothing: the critic had not seen
+  the accepted answers, which already held what it missed. 18 fixes are in the database through the approval gates and approved (`critic/applied.jsonl`, rows before the
+  change in `critic/before.json`, `check_fixes.py`). 1 was refused by the language gate (accept "Amerika" for the birthplace of Pope Francis); that question plays unchanged.
+- `apply_reviewed_fixes.py` stopped on a fix that only adds an accepted answer; corrected with a test. Rules kept for the next wave: `lessons.py`.
+- Approved in this run after the change: 889 (en 316, sk 205, cs 201, uk 167).

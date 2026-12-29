@@ -96,6 +96,21 @@ async def test_passing_fix_plays_under_an_approval_of_the_new_text(engine, seede
     assert (audit["old"], audit["new"]) == ({"explanation": OLD_E}, {"explanation": NEW_E})
 
 
+async def test_accepting_one_more_answer_keeps_a_live_question_playing(engine, seeded) -> None:
+    """The accepted answers are not visible text, so the row is never demoted; the fix must still be written."""
+    qid = await _seed(engine, seeded, status="approved")
+    async with engine.connect() as c:
+        old = (await c.execute(text("SELECT alternative_answers FROM questions WHERE id = :id"), {"id": qid})).scalar_one()
+    new = [*(old or []), "One more"]
+
+    [item] = await _run(engine, [_fix(qid, "alternative_answers", old, new)])
+
+    async with engine.connect() as c:
+        stored = (await c.execute(text("SELECT alternative_answers FROM questions WHERE id = :id"), {"id": qid})).scalar_one()
+    assert (item["state"], stored) == (rf.APPLIED, new)
+    assert (await _row(engine, qid))["review_status"] == "approved"
+
+
 async def test_options_and_their_answer_change_together(engine, seeded) -> None:
     qid = await _seed(engine, seeded)
     old, new = {"a": "Kate Bush", "b": "x" * 50}, {"a": "Kate Bush", "b": "Björk"}

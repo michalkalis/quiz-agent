@@ -55,6 +55,10 @@ The visual twin of `copy-style.md`. Read it before any work that changes how the
 
 34. **One caption style** (founder, 2026-12-02). What Trubbo or the narrator says sits as large, bold Rethink Sans in one band above the screen, centred, at most three lines, straight on the flat category colour with no box behind it. Its colour is the category's text colour: white on cobalt, rose and violet, ink on mandarin, mint, yellow and lime. Words appear as they are spoken; in the karaoke form the whole line is there from the start, faint, and each word turns solid when spoken. One spoken line on screen at a time. What the player says is a white pill bubble with ink text near the bottom of the frame. No emoji, icons, outlines or gradients in captions; solid caption text meets 4.5:1 on every category colour, faint karaoke words at least 3:1.
 
+## Sound reels on social media (exception to rules 14, 16 and 22)
+
+36. **The "guess the sound" reels use one flat red (`#FF4E2A`), one real photo and one large text in Archivo condensed** (founder, 2026-12-29, #210 — social marketing). Photos are public domain, CC0 or under the Pexels licence (editing and commercial use allowed), with author and source in `apps/social-studio/sounds/photos.json`. Until the answer only a neutral listening photo is shown; the thing that makes the sound appears with the answer. The question is asked plainly, with no hints or jokes around it.
+
 ## Avoid by default (the tell-tale signs of generated design)
 
 Not strict (founder, 2026-12-02): avoid these unless one clearly serves the content, and say why in the PR. Review mentions them in its summary, not as blocking findings. Source: research `docs/research/design-bez-ai-vzhladu-2026-12-02.md`.

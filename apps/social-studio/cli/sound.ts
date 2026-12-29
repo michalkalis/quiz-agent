@@ -1,4 +1,4 @@
-// npm run sound -- [art[+art+art],…] [--lang en|sk|cs] [--silent] [--out DIR] [--still MS,MS] (stills only; negative = from the end)
+// npm run sound -- [art[+art+art],…] [--lang en|sk|cs] [--silent] [--look box|photo] [--out DIR] [--still MS,MS] (stills only; negative = from the end)
 //   npm run sound -- penguin,hen --lang sk            two reels, one sound each
 //   npm run sound -- jaguar+hen+penguin --lang en     one reel, a round of three
 //   npm run sound -- --plan sounds/plan-2026-W53.json   all posts of the plan + batches/<week>.json for the approval page
@@ -22,7 +22,7 @@ import {creditCaption, creditLine, type Rights} from './soundRights';
 import {ownClip} from './voice';
 import {audioDurationMs} from './whisper';
 
-type Texts = {hook: string; question: string; answer: string; explanation: string};
+type Texts = {question: string; answer: string; explanation: string};
 export type SoundQuestion = {id: string; source_url: string; clip: string; art: string; tint: string; hookPart?: [number, number]; playMs?: number; noCount?: boolean; source_link?: string} & Partial<Record<Language, Texts>>;
 
 const {values, positionals} = parseArgs({
@@ -30,7 +30,7 @@ const {values, positionals} = parseArgs({
 	options: {lang: {type: 'string', default: 'en'}, silent: {type: 'boolean', default: false}, out: {type: 'string'}, still: {type: 'string'}, plan: {type: 'string'}, look: {type: 'string'}},
 });
 /** Who gets which sound when: `sounds` = one art name, or three for a round. */
-type Plan = {week: string; monday: string; posts: {date: string; account: string; language: Language; sounds: string[]}[]};
+type Plan = {week: string; monday: string; posts: {date: string; account: string; language: Language; sounds: string[]; look?: SoundProps['look']}[]};
 const plan = values.plan ? (JSON.parse(readFileSync(values.plan, 'utf8')) as Plan) : null;
 const SOUNDS = path.resolve(APP_DIR, '../quiz-agent/app/sounds');
 const FPS = 30;
@@ -53,7 +53,7 @@ const browserExecutable = process.env.REMOTION_BROWSER ?? null;
 
 const all = JSON.parse(readFileSync(path.join(APP_DIR, 'sounds', 'questions.json'), 'utf8')) as SoundQuestion[];
 const rights = JSON.parse(readFileSync(path.join(SOUNDS, 'manifest.json'), 'utf8')) as Record<string, Rights>;
-const wanted: {language: Language; sounds: string[]}[] = plan?.posts ?? (positionals[0]?.split(',') ?? all.map((q) => q.art)).map((spec) => ({language: values.lang as Language, sounds: spec.split('+')}));
+const wanted: {language: Language; sounds: string[]; look?: SoundProps['look']}[] = plan?.posts ?? (positionals[0]?.split(',') ?? all.map((q) => q.art)).map((spec) => ({language: values.lang as Language, sounds: spec.split('+')}));
 mkdirSync(PUBLIC_AUDIO_DIR, {recursive: true});
 mkdirSync(out, {recursive: true});
 
@@ -78,39 +78,35 @@ async function voice(id: string, text: string, language: Language): Promise<{src
 	return {src: `audio/${name}`, ms: audioDurationMs(file)};
 }
 
-async function loadItem(art: string, language: Language): Promise<{hook: string; item: SoundItem}> {
+async function loadItem(art: string, language: Language): Promise<SoundItem> {
 	const q = all.find((x) => x.art === art);
 	const texts = q?.[language];
 	if (!q || !texts) throw new Error(`"${art}" has no ${language} text in sounds/questions.json`);
 	if (!rights[q.clip]) throw new Error(`${q.clip} has no rights in app/sounds/manifest.json`);
-	const {hook, ...shown} = texts;
 	const src = path.join(SOUNDS, 'clips', q.clip);
 	copyFileSync(src, path.join(PUBLIC_AUDIO_DIR, q.clip));
 	const clipMs = q.playMs ?? audioDurationMs(src);
 	const pcm = samples(src).slice(0, Math.round(clipMs * 16));
 	const [from, to] = q.hookPart ?? [0, Math.min(clipMs, SOUND_HOOK_MAX_MS)];
 	return {
-		hook,
-		item: {
-			...shown,
-			art,
-			tint: q.tint,
-			clip: {src: `audio/${q.clip}`, ms: clipMs, levels: levelsOf(pcm, 16000 / FPS), bars: barsOf(pcm, WAVE_BARS), hook: {fromMs: from, ms: to - from}, plays: clipMs < 3000 ? 2 : 1},
-			noCount: q.noCount,
-			questionVoice: await voice(q.id, shown.question, language),
-			answerVoice: await voice(q.id, `${shown.answer}. ${shown.explanation}`, language),
-			credit: creditLine(rights[q.clip], language),
-		},
+		...texts,
+		art,
+		tint: q.tint,
+		clip: {src: `audio/${q.clip}`, ms: clipMs, levels: levelsOf(pcm, 16000 / FPS), bars: barsOf(pcm, WAVE_BARS), hook: {fromMs: from, ms: to - from}, plays: clipMs < 3000 ? 2 : 1},
+		noCount: q.noCount,
+		questionVoice: await voice(q.id, texts.question, language),
+		answerVoice: await voice(q.id, `${texts.answer}. ${texts.explanation}`, language),
+		credit: creditLine(rights[q.clip], language),
 	};
 }
 
 const jobs: {name: string; props: SoundProps}[] = [];
-for (const {language, sounds} of wanted) {
+for (const {language, sounds, look} of wanted) {
 	const loaded: Awaited<ReturnType<typeof loadItem>>[] = [];
 	for (const art of sounds) loaded.push(await loadItem(art, language));
 	jobs.push({
 		name: `sound-${sounds.join('-')}-${language}`,
-		props: {language, hook: loaded.length > 1 ? ROUND_HOOK[language](loaded.length) : loaded[0].hook, items: loaded.map((l) => l.item), look: values.look as SoundProps['look']},
+		props: {language, hook: loaded.length > 1 ? ROUND_HOOK[language](loaded.length) : undefined, items: loaded, look: look ?? (values.look as SoundProps['look'])},
 	});
 }
 
@@ -123,7 +119,7 @@ if (plan && !values.still) {
 		const questions = p.sounds.map((art) => all.find((q) => q.art === art)!);
 		// The app is named in every third post of an account, from its first one.
 		const n = (named[p.account] = (named[p.account] ?? -1) + 1);
-		const text = caption({language: p.language, format: round ? 'round' : 'sound', firstLine: round ? props.hook : props.items[0].question, categories: ['general'], nameApp: n % 3 === 0, tags: [TAG[p.language]]});
+		const text = caption({language: p.language, format: round ? 'round' : 'sound', firstLine: props.hook ?? props.items[0].question, categories: ['general'], nameApp: n % 3 === 0, tags: [TAG[p.language]]});
 		const credits = questions.map((q) => creditCaption(rights[q.clip], p.language, q.source_link)).filter(Boolean);
 		const full = [text, ...credits].join('\n\n');
 		return {
@@ -136,10 +132,10 @@ if (plan && !values.still) {
 			date: p.date,
 			files: [`${name}.mp4`, `${name}.jpg`],
 			caption: full,
-			youtube: {title: youtubeTitle(round ? props.hook : props.items[0].question), description: full},
+			youtube: {title: youtubeTitle(props.hook ?? props.items[0].question), description: full},
 			voice: values.silent ? 'none' : 'social voice: questions + answers',
 			questions: questions.map((q, k) => ({id: q.id, category: 'general', question: props.items[k].question, answer: props.items[k].answer, options: [], explanation: props.items[k].explanation, source_url: q.source_url})),
-			note: 'zvuková otázka',
+			note: `zvuková otázka, vzhľad ${p.look === 'photo' ? 'fotka' : 'krabica'}`,
 		};
 	});
 	const file = path.join(BATCH_DIR, `${plan.week}.json`);

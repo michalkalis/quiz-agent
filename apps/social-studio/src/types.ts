@@ -129,8 +129,8 @@ export type SoundItem = {
 /** "Guess the sound" reel (cli/sound.ts): one sound, or a round of three. */
 export type SoundProps = {
 	language: Language;
-	/** Opening line, on screen while the first sound plays for the first time. */
-	hook: string;
+	/** Opening line of a round; a single sound opens with its question. */
+	hook?: string;
 	items: SoundItem[];
-	look?: 'box' | 'photo' | 'night' | 'letters' | 'chat';
+	look?: 'box' | 'photo';
 };

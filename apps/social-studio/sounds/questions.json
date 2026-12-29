@@ -1,6 +1,6 @@
 [
 	{
-		"id": "55daa3ed-45df-5e8a-affa-1eec5b28da3c", "source_url": "https://gizmodo.com/why-do-so-many-penguins-sound-just-like-donkeys-at-las-1732843829", "clip": "clip-01.mp3", "art": "penguin", "hookPart": [400, 1576], "tint": "geography-world",
+		"id": "55daa3ed-45df-5e8a-affa-1eec5b28da3c", "source_url": "https://gizmodo.com/why-do-so-many-penguins-sound-just-like-donkeys-at-las-1732843829", "clip": "clip-01.mp3", "art": "penguin", "source_link": "https://commons.wikimedia.org/?curid=52624607", "hookPart": [400, 1576], "tint": "geography-world",
 		"en": {"hook": "This is not a donkey.", "question": "It sounds like a donkey, but it wears a tailcoat and swims very well. What is it?", "answer": "Penguin", "explanation": "African penguins bray so convincingly that they are also called jackass penguins."},
 		"sk": {"hook": "Toto nie je somár.", "question": "Znie to ako somár, ale nosí frak a výborne pláva. Kto to je?", "answer": "Tučniak", "explanation": "Tučniaky okuliarnaté z južnej Afriky hýkajú tak presvedčivo, že ich po anglicky volajú aj somárske tučniaky."},
 		"cs": {"hook": "Tohle není osel.", "question": "Hýká jako osel, ale nosí frak a výborně plave. Které zvíře to je?", "answer": "Tučňák", "explanation": "Tučňáci brýloví z jižní Afriky hýkají tak přesvědčivě, že se jim v angličtině říká také oslí tučňáci."}
@@ -11,17 +11,17 @@
 		"sk": {"hook": "Rozumieš sliepkam?", "question": "Táto sliepka práve oznamuje celému dvoru, čo sa jej podarilo. Čo to bolo?", "answer": "Zniesla vajce", "explanation": "Hlasnému kotkodákaniu po znesení vajca chovatelia hovoria vajíčková pieseň."}
 	},
 	{
-		"id": "233cd421-d85d-5372-bcb6-c9ecbef662ec", "source_url": "https://www.xatakamovil.com/movil-y-sociedad/tonos-moviles-nokia-escondian-mensajes-secretos-codigo-morse", "clip": "clip-06.mp3", "art": "nokia", "tint": "food-everyday",
+		"id": "233cd421-d85d-5372-bcb6-c9ecbef662ec", "source_url": "https://www.xatakamovil.com/movil-y-sociedad/tonos-moviles-nokia-escondian-mensajes-secretos-codigo-morse", "clip": "clip-06.mp3", "art": "nokia", "playMs": 2600, "tint": "food-everyday",
 		"en": {"hook": "Remember this beep?", "question": "Old Nokia phones beeped like this. In Morse code they were saying what had just arrived. What was it?", "answer": "A text message (SMS)", "explanation": "Three short, two long, three short: S, M, S."},
 		"sk": {"hook": "Pamätáš si toto pípanie?", "question": "Takto pípali staré Nokie. V morzeovke tým hovorili, čo práve prišlo. Čo to bolo?", "answer": "SMS", "explanation": "Tri krátke, dva dlhé, tri krátke: S, M, S."}
 	},
 	{
-		"id": "80544027-f2dc-5c11-909e-e5bcac75720b", "source_url": "https://de.wikipedia.org/wiki/Uhrschlag", "clip": "clip-09.mp3", "art": "tower", "hookPart": [7500, 9900], "tint": "movies-music",
+		"id": "80544027-f2dc-5c11-909e-e5bcac75720b", "source_url": "https://de.wikipedia.org/wiki/Uhrschlag", "clip": "clip-09.mp3", "art": "tower", "noCount": true, "hookPart": [7500, 9900], "tint": "movies-music",
 		"en": {"hook": "What time is it?", "question": "The high bell strikes the quarters, the low bell the full hours. What time is it?", "answer": "Three o'clock", "explanation": "Four high strokes mean a full hour, three low ones give its number. Anyone who counted them all got seven."},
 		"sk": {"hook": "Koľko je hodín?", "question": "Vysoký zvon odbíja štvrťhodiny, nízky celé hodiny. Koľko je hodín?", "answer": "Tri", "explanation": "Štyri vysoké údery znamenajú celú hodinu, tri nízke jej číslo. Kto rátal všetky, má sedem."}
 	},
 	{
-		"id": "16c92c80-df15-5072-a1c1-7be69a3e2538", "source_url": "https://www.wwf.org.uk/gowild/wild-vids/quick-clips/caught-camera-jaguar", "clip": "clip-04.mp3", "art": "jaguar", "tint": "science-nature",
+		"id": "16c92c80-df15-5072-a1c1-7be69a3e2538", "source_url": "https://www.wwf.org.uk/gowild/wild-vids/quick-clips/caught-camera-jaguar", "clip": "clip-04.mp3", "art": "jaguar", "source_link": "https://commons.wikimedia.org/?curid=112996041", "tint": "science-nature",
 		"en": {"hook": "Nobody is sawing here.", "question": "It sounds as if someone were sawing wood in a South American rainforest. It is a spotted big cat. Which one?", "answer": "Jaguar", "explanation": "In English this call is really named the saw."},
 		"sk": {"hook": "Tu nikto nepíli.", "question": "Znie to, akoby niekto v juhoamerickom pralese pílil drevo. Je to však škvrnitá šelma. Ktorá?", "answer": "Jaguár", "explanation": "Tomuto volaniu sa po anglicky naozaj hovorí píla."},
 		"cs": {"hook": "Tady nikdo neřeže.", "question": "Zní to, jako by někdo v jihoamerickém pralese řezal dřevo. Je to ale skvrnitá šelma. Která?", "answer": "Jaguár", "explanation": "Tomuhle volání se v angličtině opravdu říká pila."}
@@ -32,7 +32,7 @@
 		"sk": {"hook": "Prečo ten tón klesol?", "question": "Stojíš pri koľajach a vlak celý čas trúbi rovnako. Prečo tón v polovici klesol?", "answer": "Vlak prešiel okolo teba", "explanation": "Keď sa vlak blíži, zvukové vlny sa stláčajú a tón je vyšší. Keď prejde, tón klesne. Volá sa to Dopplerov jav."}
 	},
 	{
-		"id": "3cd382ce-988e-5103-891c-10505bde02f6", "source_url": "https://seaworld.org/animals/all-about/cheetah/communication/", "clip": "clip-02.mp3", "art": "cheetah", "tint": "entertainment",
+		"id": "3cd382ce-988e-5103-891c-10505bde02f6", "source_url": "https://seaworld.org/animals/all-about/cheetah/communication/", "clip": "clip-02.mp3", "art": "cheetah", "source_link": "https://commons.wikimedia.org/?curid=50264946", "tint": "entertainment",
 		"en": {"hook": "This is not a bird.", "question": "This is how the fastest animal on land chirps. Which animal is it?", "answer": "Cheetah", "explanation": "A cheetah cannot roar like a lion. It chirps, meows and purrs. Mothers and cubs call each other by chirping."},
 		"sk": {"hook": "Toto nie je vták.", "question": "Takto pípa najrýchlejšie zviera na súši. Ktoré to je?", "answer": "Gepard", "explanation": "Gepard nevie revať ako lev. Zato pípa, mňauká a pradie. Pípaním sa volajú najmä matky s mláďatami."}
 	},

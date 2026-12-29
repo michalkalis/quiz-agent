@@ -118,6 +118,8 @@ export type SoundItem = {
 		/** How many times in a row it plays while the time runs (a very short one twice). */
 		plays: number;
 	};
+	/** No 3, 2, 1 on screen: the answer itself is such a number. */
+	noCount?: boolean;
 	questionVoice: VoiceClip | null;
 	/** The answer and its explanation. */
 	answerVoice: VoiceClip | null;
@@ -130,4 +132,5 @@ export type SoundProps = {
 	/** Opening line, on screen while the first sound plays for the first time. */
 	hook: string;
 	items: SoundItem[];
+	look?: 'box' | 'photo' | 'night' | 'letters' | 'chat';
 };

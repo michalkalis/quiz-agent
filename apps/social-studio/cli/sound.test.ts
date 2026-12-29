@@ -39,6 +39,14 @@ test('loudness follows the clip: silence is 0, the loudest part is 1', () => {
 	assert.equal(levelsOf(pcm, 100).length, 4);
 });
 
+// The caption stands under the video: a source address with the animal's name in it is a spoiler.
+test('no credit link in a caption names the answer', () => {
+	for (const q of json('../sounds/questions.json')) {
+		const text = creditCaption(rights[q.clip], 'en', q.source_link);
+		if (text) assert.ok(!text.toLowerCase().includes(q.art), `${q.art}: ${text}`);
+	}
+});
+
 // The opening part is hand-picked for some sounds; outside the clip the video would open with silence.
 test('a hand-picked opening is short enough to be an opening', () => {
 	for (const q of json('../sounds/questions.json')) {

@@ -23,11 +23,11 @@ import {ownClip} from './voice';
 import {audioDurationMs} from './whisper';
 
 type Texts = {hook: string; question: string; answer: string; explanation: string};
-export type SoundQuestion = {id: string; source_url: string; clip: string; art: string; tint: string; hookPart?: [number, number]} & Partial<Record<Language, Texts>>;
+export type SoundQuestion = {id: string; source_url: string; clip: string; art: string; tint: string; hookPart?: [number, number]; playMs?: number; noCount?: boolean; source_link?: string} & Partial<Record<Language, Texts>>;
 
 const {values, positionals} = parseArgs({
 	allowPositionals: true,
-	options: {lang: {type: 'string', default: 'en'}, silent: {type: 'boolean', default: false}, out: {type: 'string'}, still: {type: 'string'}, plan: {type: 'string'}},
+	options: {lang: {type: 'string', default: 'en'}, silent: {type: 'boolean', default: false}, out: {type: 'string'}, still: {type: 'string'}, plan: {type: 'string'}, look: {type: 'string'}},
 });
 /** Who gets which sound when: `sounds` = one art name, or three for a round. */
 type Plan = {week: string; monday: string; posts: {date: string; account: string; language: Language; sounds: string[]}[]};
@@ -86,8 +86,8 @@ async function loadItem(art: string, language: Language): Promise<{hook: string;
 	const {hook, ...shown} = texts;
 	const src = path.join(SOUNDS, 'clips', q.clip);
 	copyFileSync(src, path.join(PUBLIC_AUDIO_DIR, q.clip));
-	const pcm = samples(src);
-	const clipMs = audioDurationMs(src);
+	const clipMs = q.playMs ?? audioDurationMs(src);
+	const pcm = samples(src).slice(0, Math.round(clipMs * 16));
 	const [from, to] = q.hookPart ?? [0, Math.min(clipMs, SOUND_HOOK_MAX_MS)];
 	return {
 		hook,
@@ -95,7 +95,8 @@ async function loadItem(art: string, language: Language): Promise<{hook: string;
 			...shown,
 			art,
 			tint: q.tint,
-			clip: {src: `audio/${q.clip}`, ms: clipMs, levels: levelsOf(pcm, 16000 / FPS), bars: barsOf(pcm, WAVE_BARS), hook: {fromMs: from, ms: to - from}, plays: clipMs < 2000 ? 2 : 1},
+			clip: {src: `audio/${q.clip}`, ms: clipMs, levels: levelsOf(pcm, 16000 / FPS), bars: barsOf(pcm, WAVE_BARS), hook: {fromMs: from, ms: to - from}, plays: clipMs < 3000 ? 2 : 1},
+			noCount: q.noCount,
 			questionVoice: await voice(q.id, shown.question, language),
 			answerVoice: await voice(q.id, `${shown.answer}. ${shown.explanation}`, language),
 			credit: creditLine(rights[q.clip], language),
@@ -109,7 +110,7 @@ for (const {language, sounds} of wanted) {
 	for (const art of sounds) loaded.push(await loadItem(art, language));
 	jobs.push({
 		name: `sound-${sounds.join('-')}-${language}`,
-		props: {language, hook: loaded.length > 1 ? ROUND_HOOK[language](loaded.length) : loaded[0].hook, items: loaded.map((l) => l.item)},
+		props: {language, hook: loaded.length > 1 ? ROUND_HOOK[language](loaded.length) : loaded[0].hook, items: loaded.map((l) => l.item), look: values.look as SoundProps['look']},
 	});
 }
 
@@ -123,7 +124,7 @@ if (plan && !values.still) {
 		// The app is named in every third post of an account, from its first one.
 		const n = (named[p.account] = (named[p.account] ?? -1) + 1);
 		const text = caption({language: p.language, format: round ? 'round' : 'sound', firstLine: round ? props.hook : props.items[0].question, categories: ['general'], nameApp: n % 3 === 0, tags: [TAG[p.language]]});
-		const credits = questions.map((q) => creditCaption(rights[q.clip], p.language)).filter(Boolean);
+		const credits = questions.map((q) => creditCaption(rights[q.clip], p.language, q.source_link)).filter(Boolean);
 		const full = [text, ...credits].join('\n\n');
 		return {
 			key: `${p.date.slice(5)}-${p.account}`,

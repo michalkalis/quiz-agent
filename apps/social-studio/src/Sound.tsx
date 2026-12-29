@@ -7,6 +7,7 @@ import {fitWhy} from './fitWhy';
 import {Monkey} from './Monkey';
 import {SAFE, f, ms} from './ReelParts';
 import {SoundArt} from './SoundArt';
+import {LOOKS} from './SoundLooks';
 import {Box, Burst, Rays, secondOf} from './SoundStage';
 import {FONT, INK, SURF, tintFor} from './theme';
 import {soundTimeline} from './timing';
@@ -52,7 +53,7 @@ export const soundLengths = (it: SoundItem) => ({
 	whyChars: it.explanation.length,
 });
 
-export const Sound: React.FC<SoundProps> = ({language, hook, items}) => {
+export const Sound: React.FC<SoundProps> = ({language, hook, items, look}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const now = ms(frame, fps);
@@ -60,7 +61,7 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items}) => {
 	const t = soundTimeline(items.map(soundLengths));
 	const k = Math.max(0, now >= t.end ? items.length - 1 : t.steps.findIndex((s) => now < s.end));
 	const step = t.steps[k];
-	const {question, answer, explanation, art, clip, credit, tint: category} = items[k];
+	const {question, answer, explanation, art, clip, credit, noCount, tint: category} = items[k];
 	const tint = tintFor(category);
 	const second = secondOf(tint.bg);
 	const enter = (at: number, damping = 18) => spring({frame: frame - f(at, fps), fps, config: {damping, mass: 0.7}});
@@ -90,13 +91,13 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items}) => {
 		) : null;
 
 	const left = Math.ceil((step.reveal - now) / 1000);
-	const counting = phase === 'question' && now >= step.listen && left <= COUNT_FROM;
+	const counting = phase === 'question' && now >= step.listen && left <= COUNT_FROM && !noCount;
 	const listening = phase === 'question' && now >= step.listen;
 	const sign = counting ? String(Math.max(1, left)) : '?';
 	const reveal = phase === 'answer' ? enter(step.reveal, 13) : 0;
 
-	return (
-		<AbsoluteFill style={{backgroundColor: tint.bg, fontFamily: FONT, color: tint.onBg, overflow: 'hidden'}}>
+	const audio = (
+		<>
 			<Sequence durationInFrames={f(t.hookClipEnd, fps)}>
 				<Audio src={staticFile(items[0].clip.src)} trimBefore={f(items[0].clip.hook.fromMs, fps)} volume={(fr) => interpolate(ms(fr, fps), [t.hookClipEnd - 250, t.hookClipEnd], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
 			</Sequence>
@@ -111,6 +112,24 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items}) => {
 					{voice(it.answerVoice, t.steps[i].answerVoice, 'a')}
 				</React.Fragment>
 			))}
+		</>
+	);
+	if (look && look !== 'box') {
+		const Look = LOOKS[look];
+		const heard = Math.max(0, now - step.listen) / (clip.ms * clip.plays);
+		return (
+			<AbsoluteFill style={{fontFamily: FONT}}>
+				{audio}
+				<Look
+					c={{phase, item: items[k], hook, ...copy.sound, tagline: copy.tagline, soon: copy.soon, level, listening, heard, count: counting ? Math.max(1, left) : null, frame, since: {question: enter(step.question), listen: enter(step.listen), answer: enter(step.reveal, 14), why: enter(step.why), end: enter(t.end)}}}
+				/>
+			</AbsoluteFill>
+		);
+	}
+
+	return (
+		<AbsoluteFill style={{backgroundColor: tint.bg, fontFamily: FONT, color: tint.onBg, overflow: 'hidden'}}>
+			{audio}
 
 			<Rays cy={phase === 'answer' ? 720 : 1100} color={tint.deep} turn={turn} />
 
@@ -125,7 +144,7 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items}) => {
 						open={reveal}
 					/>
 					{phase !== 'answer' ? (
-						<div style={{position: 'absolute', left: 50, top: 1205, transform: `rotate(${-6 + level(0) * 5}deg)`}}>
+						<div style={{position: 'absolute', left: 50, top: 1130, transform: `rotate(${-6 + level(0) * 5}deg)`}}>
 							<Monkey size={250} mood="thinking" headphones />
 						</div>
 					) : null}
@@ -146,7 +165,7 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items}) => {
 							<Big text={hook} />
 						</div>
 					</div>
-					<div style={{position: 'absolute', left: 110, right: 0, top: 1372, display: 'flex', justifyContent: 'center'}}>
+					<div style={{position: 'absolute', left: 0, right: 0, top: 1385, display: 'flex', justifyContent: 'center'}}>
 						<div style={{display: 'flex', alignItems: 'center', gap: 26, background: INK, color: SURF, borderRadius: 70, padding: '24px 50px 26px', fontSize: 60, fontWeight: 800}}>
 							<SpeakerIcon size={60} color={SURF} level={level(0)} />
 							{copy.sound.on}

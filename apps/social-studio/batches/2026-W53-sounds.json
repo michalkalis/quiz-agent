@@ -1,7 +1,7 @@
 {
  "week": "2026-W53-sounds",
  "monday": "2026-12-28",
- "created": "2026-12-28T18:36:42.385Z",
+ "created": "2026-12-29T09:51:20.844Z",
  "posts": [
   {
    "key": "12-31-ig_en",
@@ -15,17 +15,17 @@
     "sound-tower-en.mp4",
     "sound-tower-en.jpg"
    ],
-   "caption": "The tower first strikes four quarters on a high bell, then the full hours on a low bell. What time is it?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts",
+   "caption": "The high bell strikes the quarters, the low bell the full hours. What time is it?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts",
    "youtube": {
-    "title": "The tower first strikes four quarters on a high bell, then the full hours on a low bell. What…",
-    "description": "The tower first strikes four quarters on a high bell, then the full hours on a low bell. What time is it?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts"
+    "title": "The high bell strikes the quarters, the low bell the full hours. What time is it?",
+    "description": "The high bell strikes the quarters, the low bell the full hours. What time is it?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts"
    },
    "voice": "social voice: questions + answers",
    "questions": [
     {
      "id": "80544027-f2dc-5c11-909e-e5bcac75720b",
      "category": "general",
-     "question": "The tower first strikes four quarters on a high bell, then the full hours on a low bell. What time is it?",
+     "question": "The high bell strikes the quarters, the low bell the full hours. What time is it?",
      "answer": "Three o'clock",
      "options": [],
      "explanation": "Four high strokes mean a full hour, three low ones give its number. Anyone who counted them all got seven.",
@@ -46,17 +46,17 @@
     "sound-tower-sk.mp4",
     "sound-tower-sk.jpg"
    ],
-   "caption": "Veža najprv vysokým zvonom odbije štyri štvrťhodiny, potom nízkym zvonom celé hodiny. Koľko je hodín?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti",
+   "caption": "Vysoký zvon odbíja štvrťhodiny, nízky celé hodiny. Koľko je hodín?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti",
    "youtube": {
-    "title": "Veža najprv vysokým zvonom odbije štyri štvrťhodiny, potom nízkym zvonom celé hodiny. Koľko je…",
-    "description": "Veža najprv vysokým zvonom odbije štyri štvrťhodiny, potom nízkym zvonom celé hodiny. Koľko je hodín?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti"
+    "title": "Vysoký zvon odbíja štvrťhodiny, nízky celé hodiny. Koľko je hodín?",
+    "description": "Vysoký zvon odbíja štvrťhodiny, nízky celé hodiny. Koľko je hodín?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti"
    },
    "voice": "social voice: questions + answers",
    "questions": [
     {
      "id": "80544027-f2dc-5c11-909e-e5bcac75720b",
      "category": "general",
-     "question": "Veža najprv vysokým zvonom odbije štyri štvrťhodiny, potom nízkym zvonom celé hodiny. Koľko je hodín?",
+     "question": "Vysoký zvon odbíja štvrťhodiny, nízky celé hodiny. Koľko je hodín?",
      "answer": "Tri",
      "options": [],
      "explanation": "Štyri vysoké údery znamenajú celú hodinu, tri nízke jej číslo. Kto rátal všetky, má sedem.",

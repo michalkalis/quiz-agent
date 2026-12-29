@@ -49,7 +49,7 @@ export const Burst: React.FC<{cx: number; cy: number; r: number; scale: number}>
 /** `level(ago)`: loudness now, or `ago` frames earlier. `sign`: what is written on the front. `open`: 0 shut to 1 lid gone. */
 type BoxProps = {bg: string; level: (ago: number) => number; frame: number; sign: string; signScale: number; open: number};
 
-const BOX = {x: 215, y: 1035, w: 650, h: 390};
+const BOX = {x: 215, y: 985, w: 650, h: 370};
 export const Box: React.FC<BoxProps> = ({bg, level, frame, sign, signScale, open}) => {
 	const c = secondOf(bg);
 	const now = level(0);

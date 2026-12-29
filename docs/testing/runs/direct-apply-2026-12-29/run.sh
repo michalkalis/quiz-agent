@@ -21,6 +21,7 @@ case $1 in
   leftovers) $PY $RUN/leftovers.py "$DB" ${@:2} ;;
   rest) $PY $RUN/rest/pick.py "$DB" && $PY $RUN/../direct-questions-2026-12-29/scan.py $RUN/rest/in.json $RUN/rest/scan.json && $PY $RUN/rest/build.py "$DB" && $PY $RUN/check_all.py $RUN/rest/batch.json verify && $PY $RUN/check_all.py $RUN/rest/batch.json retry ;;
   stale) $PY $RUN/stale.py "$DB" $RUN ;;
+  repair-facts) $PY $RUN/repair_facts.py ${@:2} ;;
   repair) $PY $RUN/repair.py ${@:2} ;;
   build) $PY $RUN/build.py "$DB" ;;
   check) $PY $RUN/check_all.py $RUN/$2 $3 ;;

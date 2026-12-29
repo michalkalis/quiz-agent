@@ -225,30 +225,6 @@
   "findings": []
  },
  {
-  "id": "32a29f6c-fdd8-4423-a33f-a73ff15dcbd7",
-  "lang": "cs",
-  "live_question": "Cibulák je modrý hlavně z praktického důvodu: barva se maluje pod glazuru a téměř žádná jiná by v peci nepřežila. Který kov dává cibuláku jeho typickou modř?",
-  "proposed": "Který kov dává cibuláku jeho typickou modř?",
-  "answer": "kobalt",
-  "live_explanation": "Oxid kobaltu vydrží výpal kolem 1 400 °C a pod glazurou nevybledne, proto zůstane talíř z Dubí modrý i po desítkách let v myčce.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Metodu malby kobaltovou modří pod glazuru zavedli v Míšni."
-  ]
- },
- {
-  "id": "2589def3-64ed-438e-b194-b60ca90ab532",
-  "lang": "cs",
-  "live_question": "Obrovská futuristická hala, ve které ve filmu Vražedná pomsta bydlí splátci v Kapitolu, není kulisa. Je to skutečná budova v centru Atlanty. Co v ní najdete normálně?",
-  "proposed": "Hala, ve které ve filmu Vražedná pomsta bydlí splátci v Kapitolu, je skutečná budova v centru Atlanty. Co v ní ve skutečnosti sídlí?",
-  "answer": "hotel",
-  "live_explanation": "Je to atrium hotelu Marriott Marquis v Atlantě. Fanoušci se tam dodnes jezdí fotit a mohou tam i přespat jako splátci.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: The film's Czech title is \"Vražedná pomsta\"."
-  ]
- },
- {
   "id": "29171309-8ccc-42c6-b0f5-8daccd83b2aa",
   "lang": "cs",
   "live_question": "Jakého typu je Pokémon Sudowoodo, který jen předstírá, že je strom?",
@@ -285,18 +261,6 @@
   ]
  },
  {
-  "id": "2c00a40a-1de2-4e2d-a40d-e48f7c78a786",
-  "lang": "cs",
-  "live_question": "Převlečená za mladého myslivce Popelka na honu zahanbí prince i jeho kumpány ve střelbě. Z jaké zbraně střílí?",
-  "proposed": "Z jaké zbraně střílí Popelka na honu?",
-  "answer": "z kuše",
-  "live_explanation": "Popelka trefí z kuše dravého ptáka, kterého se princ trefit nedokázal, a dostane za to prsten.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: The prince was unable to hit the bird of prey, i.e. he tried and missed."
-  ]
- },
- {
   "id": "2c75d24b-181f-4243-ad45-e9ad0ce8be27",
   "lang": "cs",
   "live_question": "Den svatého Štěpána patřil koledníkům, ale čeledínům a děvečkám přinášel ještě jednu možnost. Co mohli ten den udělat?",
@@ -305,19 +269,6 @@
   "live_explanation": "Na Štěpána čeledínům a děvečkám většinou končila služba. Buď si ji u pána prodloužili, nebo sbalili uzlíček a odešli pracovat jinam, a za dobře odvedenou práci často dostali aspoň koláč.",
   "why": "wording failed its check",
   "findings": []
- },
- {
-  "id": "2caba9b4-6050-4b4c-8128-0b34294f7465",
-  "lang": "cs",
-  "live_question": "Třetí řada reality show Zrádci v září 2026 nezačala v televizi, ale nejdřív na internetu. Na které streamovací službě měla premiéru?",
-  "proposed": "Na které streamovací službě měla v září 2026 premiéru třetí řada reality show Zrádci?",
-  "answer": "Prima+",
-  "live_explanation": "Nové díly šly nejdřív na placenou službu Prima+ a do běžného vysílání se dostaly až potom. Na streamu byli diváci o krok napřed.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Všechny nové díly se v televizi vysílaly až následující neděli po premiéře na Prima+.",
-   "explanation contradicts its own source_excerpt"
-  ]
  },
  {
   "id": "3449e1cf-ed11-47af-aff1-038e92811f22",
@@ -384,18 +335,6 @@
   "findings": [
    "answer: grammar “Prase”",
    "options: grammar “Prase”"
-  ]
- },
- {
-  "id": "5805d3ce-233d-49e4-8735-688a4eb572d8",
-  "lang": "cs",
-  "live_question": "Taylor Swift nahrála pro první Hunger Games tichou ukolébavku Safe & Sound, a nebyla na to sama. S jakým americkým folkovým duem ji nazpívala?",
-  "proposed": "S jakým americkým folkovým duem nazpívala Taylor Swift pro první Hunger Games píseň Safe & Sound?",
-  "answer": "The Civil Wars",
-  "live_explanation": "Duo The Civil Wars tvořili Joy Williamsová a John Paul White. Píseň s nimi získala cenu Grammy za nejlepší píseň napsanou pro film.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Safe & Sound won the Grammy Award for best song written for a film."
   ]
  },
  {
@@ -706,18 +645,6 @@
   "findings": []
  },
  {
-  "id": "8211e239-cda0-4b00-bb4f-c4789ad11361",
-  "lang": "cs",
-  "live_question": "Scénář k oběma dílům Síly vzdoru napsal Peter Craig. Jeho maminka je slavná herečka se dvěma Oscary, která hrála třeba maminku Forresta Gumpa. Kdo to je?",
-  "proposed": "Matka scenáristy Petera Craiga je herečka se dvěma Oscary, která hrála maminku Forresta Gumpa. Kdo to je?",
-  "answer": "Sally Fieldová",
-  "live_explanation": "Peter Craig je syn Sally Fieldové. Než se dostal k Panemu, napsal například scénář k bostonskému kriminálnímu filmu Město zlodějů.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: The Czech title of The Town (2010) is \"Město zlodějů\"."
-  ]
- },
- {
   "id": "82a04627-0a08-4ce4-b123-9a494feb8f21",
   "lang": "cs",
   "live_question": "Spider-Manův protivník Mysterio nemá žádné nadpřirozené schopnosti. Svoje iluze, mlhu a přízraky si vyrábí sám. Čím se v komiksech živil, než se dal na zločin?",
@@ -750,19 +677,6 @@
   "live_explanation": "Ve městě vypukl záškrt a sérum dovezlo dvacet střídajících se spřežení po trase dlouhé asi 1 000 kilometrů, což dnes připomíná závod Iditarod. Psa Balta, který vedl poslední úsek, dodnes připomíná socha v newyorském Central Parku.",
   "why": "wording failed its check",
   "findings": []
- },
- {
-  "id": "89cbf664-15e7-4081-ac01-e03478ff2789",
-  "lang": "cs",
-  "live_question": "Deadpool je nejukecanější hrdina komiksů. Když se poprvé objevil ve filmu X-Men Origins: Wolverine, fanoušci zuřili. Co filmaři té postavě udělali?",
-  "proposed": "Deadpool je nejukecanější hrdina komiksů. Co mu filmaři udělali, když se poprvé objevil ve filmu X-Men Origins: Wolverine?",
-  "answer": "Zašili mu pusu",
-  "live_explanation": "Hrdinovi, kterému se přezdívá žoldák s pusou, sešili rty a vzali mu hlas. Ryan Reynolds si z toho pak v obou filmech Deadpool dělal legraci.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question unsupported: Deadpool is the most talkative hero in comics.",
-   "explanation claim contradicted: Ryan Reynolds later called it the single most foolish studio note of all time."
-  ]
  },
  {
   "id": "913fb9e7-6b36-5bc7-a3dd-08f05589bb8d",
@@ -1023,7 +937,7 @@
   "live_explanation": "Brian Eno, otec ambientní hudby a producent U2, napsal pro Dunu skladbu Prophecy Theme. O deset let později složil i zhruba šestisekundovou znělku, která hrála při každém spuštění Windows 95, a podle svých slov ji skládal jako desítky drobných miniatur.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "explanation claim contradicted: The track Prophecy Theme was written by Brian Eno (as sole named author)."
+   "explanation claim contradicted: Prophecy Theme was written by Brian Eno (as sole named author)."
   ]
  },
  {
@@ -1062,27 +976,15 @@
   ]
  },
  {
-  "id": "bd19b87f-d229-4b5a-8dd8-5b7f70a17dc7",
-  "lang": "cs",
-  "live_question": "Jak se jmenovala technoparty, kterou v roce 2005 na louce u Mlýnce na Tachovsku rozehnaly stovky policistů a která pak týdny rozdělovala celé Česko?",
-  "proposed": "Jak se jmenovala technoparty, kterou v roce 2005 na louce u Mlýnce na Tachovsku rozehnaly stovky policistů?",
-  "answer": "CzechTek",
-  "live_explanation": "Policie proti tisícům tanečníků nasadila vodní děla i slzný plyn. Spor o to, jestli šlo o nutný zásah, nebo o přehnanou brutalitu, se dostal až do Poslanecké sněmovny.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: Technoparty rozehnaly stovky policistů."
-  ]
- },
- {
   "id": "bd37b450-a563-401f-9d06-14e7bed58f4a",
   "lang": "cs",
   "live_question": "Natalie Dormerová si kvůli roli režisérky Cressidy opravdu oholila půl hlavy. Co má Cressida na oholené hlavě vytetované?",
   "proposed": "Co má na oholené hlavě vytetované režisérka Cressida, kterou hraje Natalie Dormerová?",
   "answer": "zelené úponky",
   "live_explanation": "Cressida má hlavu pokrytou zelenými popínavými úponky. Dormerová kvůli tomu zahodila elegantní účesy, které nosila v dobových rolích.",
-  "why": "factcheck_fail contradicted",
+  "why": "language_fail",
   "findings": [
-   "explanation claim contradicted: For the role of Cressida, Dormer had her head (as a whole) shaved smooth every day"
+   "explanation: unnatural “Kvůli roli Cressidy Dormerové každý den hladce holili hlavu.”"
   ]
  },
  {
@@ -1209,8 +1111,7 @@
   "live_explanation": "Legendy Duny se odehrávají asi deset tisíc let před Paulem. Pro srovnání: tolik let uplynulo i u nás od konce poslední doby ledové.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "false premise in the question contradicted: The trilogy's Czech title is 'Legendy Duny'.",
-   "explanation claim contradicted: The trilogy is called 'Legendy Duny' in Czech."
+   "false premise in the question contradicted: The trilogy by Brian Herbert and Kevin J. Anderson is titled 'Legendy Duny' in Czech."
   ]
  },
  {
@@ -1227,13 +1128,13 @@
   "id": "ccc323b7-c1ed-49a4-9989-ddff75c5d08d",
   "lang": "cs",
   "live_question": "Z jaké dětské stavebnice sestavil Otto Wichterle přístroj, na kterém o Vánocích 1961 doma odlil první měkké kontaktní čočky?",
-  "proposed": "Z jaké dětské stavebnice sestavil Otto Wichterle přístroj, na kterém odlil první měkké kontaktní čočky?",
+  "proposed": "Z jaké dětské stavebnice sestavil Otto Wichterle přístroj, na kterém poprvé vyrobil měkké kontaktní čočky?",
   "answer": "Merkur",
   "live_explanation": "Přístroj poháněl dynamem z jízdního kola a z jeho odstředivého lití vznikla metoda, kterou se pak měkké čočky vyráběly ve velkém.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "false premise in the question contradicted: Na přístroji z Merkuru odlil Wichterle vůbec první měkké kontaktní čočky.",
-   "explanation claim contradicted: Čočky vyrobené o Vánocích 1961 byly Wichterleho první měkké čočky."
+   "false premise in the question contradicted: Na přístroji z dětské stavebnice Wichterle vyrobil měkké kontaktní čočky vůbec poprvé.",
+   "explanation claim contradicted: Wichterle vyrobil měkké kontaktní čočky poprvé až o Vánocích 1961."
   ]
  },
  {
@@ -1257,18 +1158,6 @@
   "live_explanation": "Bradavice se anglicky řeknou Hogwarts, a proto se ten dinosaurus jmenuje hogwartsia.",
   "why": "wording failed its check",
   "findings": []
- },
- {
-  "id": "cf908f34-28b2-50d3-ad28-030215e84af8",
-  "lang": "cs",
-  "live_question": "Maskot mistrovství světa ve fotbale v Mexiku měl knír a velký klobouk. Co to bylo?",
-  "proposed": "Co bylo maskotem mistrovství světa ve fotbale v Mexiku?",
-  "answer": "b",
-  "live_explanation": "Byla to paprička jalapeño, která k mexickému jídlu prostě patří.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: The phrase 'the World Cup in Mexico' without a year identifies a single tournament with a single mascot"
-  ]
  },
  {
   "id": "d03e3332-f35f-4269-875f-0b6590603187",
@@ -1351,7 +1240,8 @@
   "live_explanation": "Teknival je zkrátka technový festival. Psaní s „k“ pochází z free party scény ve Francii a Británii, kde se tomuto syrovému stylu říká tekno.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "explanation claim contradicted: Tekno means the same thing as techno (\"tekno, tedy techno\")."
+   "answer claim contradicted: The two words that form teknival are techno and festival.",
+   "correct answer is wrong"
   ]
  },
  {
@@ -1380,13 +1270,13 @@
   "id": "d6633a3e-3934-4d89-86c4-dbd3dfea9cbe",
   "lang": "cs",
   "live_question": "Kofola vznikla v Československu jako náhrada za Coca-Colu. Při pražení které suroviny zbýval kofein, pro který se hledalo využití, a tak z něj nakonec vznikla limonáda?",
-  "proposed": "Při pražení které suroviny zbýval odpadní kofein, se kterým si stát nevěděl rady?",
+  "proposed": "Po pražení které suroviny se hromadil odpadní kofein, se kterým si stát nevěděl rady?",
   "answer": "Kávy",
   "live_explanation": "Kofola se zrodila z odpadu: při pražení kávy vznikal přebytečný kofein a výzkumníci pro něj hledali uplatnění. Výsledkem byl sirup Kofo, podle kterého dostala Kofola jméno.",
-  "why": "factcheck_fail contradicted",
+  "why": "factcheck_fail",
   "findings": [
-   "false premise in the question contradicted: Stát si nevěděl rady s odpadním kofeinem z pražení kávy.",
-   "explanation claim contradicted: Stát nevěděl, co s odpadním kofeinem dělat."
+   "false premise in the question unsupported: Stát si s odpadním kofeinem nevěděl rady.",
+   "explanation claim unsupported: Stát nevěděl, co s odpadním kofeinem dělat."
   ]
  },
  {
@@ -1410,7 +1300,7 @@
   "live_explanation": "Šlo o Steva Jobse, který v Atari pracoval, a Steva Wozniaka, který většinu zapojení vymyslel. V roce 1976 spolu založili Apple.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "explanation claim contradicted: Both Wozniak and Jobs were working for Atari at the time of Breakout."
+   "explanation claim contradicted: Steve Wozniak was working for Atari when Breakout was created."
   ]
  },
  {
@@ -1610,7 +1500,7 @@
   "live_explanation": "Ewa Farna pochází z polské menšiny na Těšínsku a vyrůstala ve Vendryni u Třince. Vydává alba česky i polsky.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "answer claim contradicted: U Farnových se doma mluvilo polsky.",
+   "answer claim contradicted: U Ewy Farné se doma mluvilo polsky.",
    "correct answer is wrong"
   ]
  },
@@ -1628,13 +1518,13 @@
   "id": "fe1efa30-0699-4bd9-b445-67e72c57a903",
   "lang": "cs",
   "live_question": "Slovenskou pohádku Galoše štěstí natočil režisér, který z Krásky a zvířete předtím udělal temnou, skoro hororovou Pannu a netvora. Kdo to je?",
-  "proposed": "Slovenskou pohádku Galoše štěstí natočil režisér, který předtím natočil Pannu a netvora. Kdo to je?",
+  "proposed": "Pohádku Galoše štěstí (slovensky Galoše šťastia) natočil režisér, který předtím natočil Pannu a netvora. Kdo to je?",
   "answer": "Juraj Herz",
   "live_explanation": "Juraj Herz byl rodák z Kežmarku a mistr ponurých nálad. I v Galoších štěstí je pod pohádkovým povrchem pořádná dávka melancholie.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "false premise in the question contradicted: The film's Czech title is Galoše štěstí",
-   "explanation claim contradicted: The film Herz directed is titled Galoše štěstí in Czech"
+   "false premise in the question contradicted: The film's Czech title is Galoše štěstí.",
+   "explanation claim contradicted: Juraj Herz directed a film whose Czech title is Galoše štěstí."
   ]
  },
  {
@@ -1708,30 +1598,6 @@
   "live_explanation": "Brunei sits on Borneo's northern coast and is the only sovereign state entirely on the island. Its wealth comes from its extensive petroleum and natural gas fields.",
   "why": "wording failed its check",
   "findings": []
- },
- {
-  "id": "1828aa13-fd11-5211-9fa2-d26d8275d03a",
-  "lang": "en",
-  "live_question": "Have dinosaur bones been found in Antarctica, the land of ice?",
-  "proposed": "Have dinosaur bones been found in Antarctica?",
-  "answer": "a",
-  "live_explanation": "Cryolophosaurus was the second dinosaur ever discovered in Antarctica.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Cryolophosaurus was the second dinosaur found in Antarctica."
-  ]
- },
- {
-  "id": "1ebc22c3-7b86-441a-837f-b067950e4f0e",
-  "lang": "en",
-  "live_question": "Drake reached the US top five again in October 2026 with 'Solar Eclipse'. He often calls his hometown 'The 6'. Which city is that?",
-  "proposed": "Drake often calls his hometown 'The 6'. Which city is that?",
-  "answer": "Toronto",
-  "live_explanation": "The nickname comes from Toronto's 416 area code and the six cities that merged to form modern Toronto, and Drake made it world famous through his album Views.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: The nickname 'The 6' comes from Toronto's 416 area code."
-  ]
  },
  {
   "id": "22b5df3a-7e15-4277-b157-f2410e78f75a",
@@ -1817,19 +1683,6 @@
   "findings": []
  },
  {
-  "id": "2e07a0da-244b-4251-be7b-cf2181a15cf8",
-  "lang": "en",
-  "live_question": "Rio de Janeiro means 'River of January', yet the city has no big river. What did the Portuguese sailors who named it actually mistake for a river?",
-  "proposed": "Rio de Janeiro means 'River of January'. What did the Portuguese sailors who named it mistake for a river?",
-  "answer": "A bay",
-  "live_explanation": "In January 1502 the sailors took the narrow entrance of Guanabara Bay for the mouth of a large river. The mistaken name has stuck for over five centuries.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: The Portuguese sailors who named Rio de Janeiro mistook something else for a river (stated as established fact).",
-   "explanation claim contradicted: The sailors took the entrance of Guanabara Bay for the mouth of a large river, making the name a mistake (stated as established fact)."
-  ]
- },
- {
   "id": "383b985f-087d-4ab9-a109-f67786d80903",
   "lang": "en",
   "live_question": "What has London's Smithfield Market traded in for centuries?",
@@ -1848,18 +1701,6 @@
   "live_explanation": "Scalp hair grows a little over a centimetre a month, so a year adds about 15 cm, roughly the length of a pencil. That's why a fringe needs trimming every few weeks.",
   "why": "factcheck_hold",
   "findings": []
- },
- {
-  "id": "43ce43f8-bf0e-4544-88c1-692edecbf715",
-  "lang": "en",
-  "live_question": "Which shiny item, dropped overboard at lunch, reportedly inspired one of the oldest metal fishing lures?",
-  "proposed": "Which shiny item reportedly inspired one of the oldest metal fishing lures?",
-  "answer": "A spoon",
-  "live_explanation": "That is why the wobbling metal lure is still called a 'spoon'. Its flash and flutter look like a wounded little fish to a hungry predator.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: The metal fishing lure reportedly inspired by the dropped item (Buel's spoon lure) is one of the oldest metal fishing lures."
-  ]
  },
  {
   "id": "4462e4c4-3fab-4928-bce8-a18471b5b576",
@@ -1901,18 +1742,6 @@
   "why": "factcheck_fail",
   "findings": [
    "false premise in the question unsupported: The flights over the terrace occurred every few minutes."
-  ]
- },
- {
-  "id": "5964b52c-f658-4bc3-9242-db69d69371c7",
-  "lang": "en",
-  "live_question": "Bolivia's Salar de Uyuni is the world's largest salt flat. Beneath its white crust lies one of Earth's biggest stores of which light metal?",
-  "proposed": "Beneath the crust of Bolivia's Salar de Uyuni lies one of Earth's biggest stores of which light metal?",
-  "answer": "Lithium",
-  "live_explanation": "The salt crust covers a pool of brine exceptionally rich in lithium. Bolivia holds about 22% of the world's known lithium resources, most of them in the Salar de Uyuni.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: The brine under the salt crust holds lithium at a concentration of about 0.3%."
   ]
  },
  {
@@ -2004,10 +1833,7 @@
   "live_explanation": "Shazam is the magic word that turns young Billy Batson into the hero, so DC simply used it as his name.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "false premise in the question contradicted: Captain Marvel is only a former name of the hero, not his current one",
-   "answer claim contradicted: The hero is known today as Shazam",
-   "explanation claim contradicted: DC named the hero Shazam simply because it was his magic word",
-   "correct answer is wrong"
+   "explanation claim contradicted: The hero now goes by Shazam, no longer by Captain Marvel"
   ]
  },
  {
@@ -2101,9 +1927,8 @@
   "live_explanation": "In Tudor times the rectangular pie was shaped like the manger, often with a little pastry baby Jesus on the lid, and its spices stood for the Wise Men. Only after the Reformation did the mince pie turn round.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "explanation claim contradicted: In Tudor times the rectangular mince pie was shaped like the manger.",
-   "explanation claim contradicted: Tudor mince pies often had a pastry baby Jesus on the lid.",
-   "explanation claim contradicted: In Tudor times the spices in the mince pie stood for the Wise Men."
+   "explanation claim contradicted: In the Tudor period mince pies were rectangular and shaped like a manger (stated as historical fact).",
+   "explanation claim contradicted: Tudor mince pies often had a pastry baby Jesus on the lid (stated as historical fact)."
   ]
  },
  {
@@ -2171,18 +1996,6 @@
   ]
  },
  {
-  "id": "f60e4849-0423-4598-aa5b-86c1b201d22c",
-  "lang": "en",
-  "live_question": "DNEG, the London effects company that created Dune's sandworms, had earlier won an Oscar for its glowing black hole in a Christopher Nolan space film. Which one?",
-  "proposed": "Which Christopher Nolan space film won an Oscar for its glowing black hole?",
-  "answer": "Interstellar",
-  "live_explanation": "DNEG's Interstellar black hole was so carefully calculated that the team even published a scientific paper on it. The same company later filled Arrakis with sand and worms.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: The film won its Oscar specifically for its glowing black hole."
-  ]
- },
- {
   "id": "f688266d-1b2d-4deb-991d-c87afeb5fcb8",
   "lang": "en",
   "live_question": "T. E. Lawrence, one of the real men behind Dune, wrote a famous book about his years among Arab desert tribes. Its title is 'Seven' something 'of Wisdom'. Seven what?",
@@ -2239,18 +2052,6 @@
   ]
  },
  {
-  "id": "11154b99-0772-4264-89eb-852bf81b845a",
-  "lang": "sk",
-  "live_question": "Na horskej dráhe Capitol Bullet Train sa môžete zviezť rýchlovlakom z Kapitolu. Jazdí v parku Motiongate v Spojených arabských emirátoch. V ktorom meste?",
-  "proposed": "Ktoré mesto v Spojených arabských emirátoch má park Motiongate s horskou dráhou Capitol Bullet Train?",
-  "answer": "Dubaj",
-  "live_explanation": "Motiongate Dubai otvorili v roku 2016 a Panem tam dostal celú vlastnú zónu vrátane vlaku, ktorý vystrelí z miesta ako tribúti do Kapitolu.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Panem has an entire zone of its own at Motiongate Dubai."
-  ]
- },
- {
   "id": "117deb93-8443-48a8-80ee-2ae6710a6957",
   "lang": "sk",
   "live_question": "V komiksoch si Peter Parker pavučinu vyrábal sám a strieľal ju z prístrojov na zápästiach. Ktorý herec hral filmového Spider-Mana, ktorému pavučina vychádzala priamo z tela?",
@@ -2259,8 +2060,7 @@
   "live_explanation": "Sam Raimi usúdil, že stredoškolák, ktorý v garáži vymyslí dokonalé lepidlo, nie je uveriteľný, a tak dal Maguirovmu Spider-Manovi pavučinu ako súčasť mutácie. Andrew Garfield aj Tom Holland sa už vrátili k pôvodným prístrojom.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "false premise in the question contradicted: Only one actor has played a film Spider-Man whose webbing came directly from his body, so no other answer is correct.",
-   "explanation claim unsupported: Raimi's reasoning referred to a high school student inventing the adhesive in a garage."
+   "false premise in the question contradicted: Only one actor (Tobey Maguire) has played a film Spider-Man whose webbing came directly from his body, so no other answer is correct."
   ]
  },
  {
@@ -2327,12 +2127,12 @@
   "id": "09e0cec8-9107-470d-becc-d7e95bbc34a2",
   "lang": "sk",
   "live_question": "Elegantné sídlo prezidenta Snowa vo Vražednej pomste je skutočná vila v Atlante. Volá sa podľa vtáka, ktorý sa objavuje v jej výzdobe. Akého vtáka?",
-  "proposed": "Sídlo prezidenta Snowa vo Vražednej pomste je skutočná vila v Atlante. Ktorý vták jej dal meno?",
+  "proposed": "Sídlo prezidenta Snowa vo filme Hunger Games: Vražedná pomsta je skutočná vila v Atlante. Ktorý vták jej dal meno?",
   "answer": "labuť",
   "live_explanation": "Volá sa Swan House, teda Labutí dom. Postavili ho koncom 20. rokov minulého storočia a dnes patrí k Atlantskému historickému centru.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "false premise in the question contradicted: The Slovak title of the Hunger Games instalment Catching Fire is \"Vražedná pomsta\"."
+   "false premise in the question contradicted: The Slovak title of the film The Hunger Games: Catching Fire is 'Hunger Games: Vražedná pomsta'"
   ]
  },
  {
@@ -2361,14 +2161,11 @@
   "id": "18e8df83-935a-4f0b-aa7d-812c8b9cf95e",
   "lang": "sk",
   "live_question": "Elvisovo sídlo Graceland v Memphise ročne navštívi zhruba šesťstotisíc ľudí. Z domov v Spojených štátoch ho v počte návštevníkov vraj predbehne iba jeden. Ktorý?",
-  "proposed": "Ktorý jediný dom v Spojených štátoch má vraj viac návštevníkov ako Elvisovo sídlo Graceland?",
+  "proposed": "Ktorý dom v Spojených štátoch sa uvádza ako jediný navštevovanejší než Elvisovo sídlo Graceland?",
   "answer": "Biely dom",
   "live_explanation": "Graceland je po Bielom dome druhý najnavštevovanejší dom v Spojených štátoch.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: Only one home in the United States has more visitors than Graceland (hedged with 'vraj').",
-   "explanation claim contradicted: Graceland is the second most visited home in the United States after the White House (hedged with 'vraj')."
-  ]
+  "why": "factcheck_hold",
+  "findings": []
  },
  {
   "id": "1a761cd9-c053-5699-bbd9-ab58ba89c792",
@@ -2468,10 +2265,8 @@
   "proposed": "Divoké zubry v Poľsku vyhubili krátko po prvej svetovej vojne. Odkiaľ sa vrátili do Belovežského pralesa?",
   "answer": "zo zoologických záhrad",
   "live_explanation": "Vo voľnej prírode zubor úplne vyhynul. V roku 1927 zostalo na svete len 48 zubrov, všetky v zoologických záhradách, a z ich chovu sa zubry vrátili do prírody.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: The last wild European bison in Poland was killed in 1921."
-  ]
+  "why": "factcheck_hold",
+  "findings": []
  },
  {
   "id": "31bdfece-dda7-4bb3-9020-19e490ab07c8",
@@ -2521,12 +2316,12 @@
   "id": "3d9751e8-27fb-4a05-84ba-a6e172f65849",
   "lang": "sk",
   "live_question": "Effie má vo Vražednej pomste šaty celé posiate motýľmi. Nie sú to filmový výmysel, pochádzajú zo skutočnej kolekcie slávneho módneho domu. Ktorého?",
-  "proposed": "Effie má vo Vražednej pomste šaty posiate motýľmi zo skutočnej kolekcie módneho domu. Ktorého?",
+  "proposed": "Effie má vo filme Hry o život: Vražedná pomsta šaty posiate motýľmi zo skutočnej kolekcie módneho domu. Ktorého?",
   "answer": "Alexander McQueen",
   "live_explanation": "Kostýmová výtvarníčka siahla po šatách Alexander McQueen. Ukázalo sa, že skutočná vysoká móda vyzerá ako stvorená pre Kapitol.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "false premise in the question contradicted: The film in which Effie wears the butterfly dress (The Hunger Games: Catching Fire) is titled 'Vražedná pomsta' in Slovak."
+   "false premise in the question contradicted: The film's Slovak title is 'Hry o život: Vražedná pomsta'."
   ]
  },
  {
@@ -2548,30 +2343,6 @@
   "live_explanation": "Vďaka pylónu s vyhliadkou UFO vo výške približne 85 metrov ho Svetová federácia veľkých veží prijala medzi seba. Je to jediný most v klube, ktorý inak tvoria najslávnejšie veže sveta.",
   "why": "factcheck_hold",
   "findings": []
- },
- {
-  "id": "4930a671-a2f3-5486-83bf-ab11fa41d7c4",
-  "lang": "sk",
-  "live_question": "Po štipľavej papričke ťa pália ústa. Ktorý studený nápoj z chladničky ti pomôže oveľa viac ako voda?",
-  "proposed": "Po štipľavej papričke ťa pália ústa. Ktorý nápoj ti pomôže oveľa viac ako voda?",
-  "answer": "Mlieko",
-  "live_explanation": "V mlieku je kazeín, ktorý pálenie zmierni, kým obyčajná voda väčšinou nepomôže.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Plain water mostly does not help against the burning."
-  ]
- },
- {
-  "id": "4a630fa6-9f38-4ef9-b842-6e902b42e766",
-  "lang": "sk",
-  "live_question": "Hrdinka bábkového filmu Coraline sa na plátne usmieva, mračí aj plače. Animátori jej pritom stále vymieňali celé tváre, ktorých mali pripravené tisíce. Akou modernou technológiou tieto tváričky vyrobili?",
-  "proposed": "Animátori bábkového filmu Coraline hrdinke stále vymieňali celé tváre, ktorých mali pripravené tisíce. Akou modernou technológiou tieto tváre vyrobili?",
-  "answer": "3D tlačou",
-  "live_explanation": "Štúdio Laika tváre vytlačilo na 3D tlačiarni z hornej a dolnej polovice, ktoré sa dali rôzne kombinovať, a tak vzniklo obrovské množstvo výrazov. Švík medzi polovicami potom museli z každého záberu digitálne vyretušovať.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: The animators kept swapping whole faces on the heroine puppet"
-  ]
  },
  {
   "id": "565264e3-2c48-43fc-a393-a98e24bf1852",
@@ -2736,19 +2507,6 @@
   "findings": []
  },
  {
-  "id": "65ce6aca-b3f3-44f6-94f0-b939e2a87acf",
-  "lang": "sk",
-  "live_question": "Srbský festival Exit vznikol a dlhé roky sa konal v mohutnej pevnosti nad Dunajom, ktorú prezývajú Gibraltár na Dunaji. Pri ktorom meste stojí?",
-  "proposed": "Srbský festival Exit vznikol v pevnosti nad Dunajom. Pri ktorom meste sa táto pevnosť nachádza?",
-  "answer": "Nový Sad",
-  "live_explanation": "Petrovaradínska pevnosť stojí na skale priamo oproti centru Nového Sadu. Dunaj, ktorý tečie popod ňu, predtým prejde aj popod Bratislavský hrad.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: The Exit festival originated in a fortress above the Danube.",
-   "explanation claim contradicted: The festival is currently held at Petrovaradin Fortress."
-  ]
- },
- {
   "id": "66c23dfb-f18d-4871-9d05-1bfa8dcf8822",
   "lang": "sk",
   "live_question": "Šéf londýnskeho vydavateľstva si nebol istý, či rukopis o Harrym Potterovi vydať. Rozhodnúť mu pomohol osemročný čitateľ, ktorý po prvej kapitole chcel ďalšie. Kto to bol?",
@@ -2842,18 +2600,6 @@
   "findings": []
  },
  {
-  "id": "739f3c5b-1312-48f0-b6e7-27dd956187d1",
-  "lang": "sk",
-  "live_question": "Vystatovaný Ivan v Mrázikovi vystrelí na medvedicu s mláďatami a za trest ho starček z lesa začaruje. Na aké zviera ho premení?",
-  "proposed": "Na aké zviera premení starček z lesa Ivana v Mrázikovi?",
-  "answer": "medveďa",
-  "live_explanation": "Ivanovi narastie medvedia hlava a zbaví sa jej, až keď sa naučí byť skromný a pomáhať. Vďaka tomu je to hádam najznámejšia lekcia pokory v rozprávkach.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Ivan gets rid of the bear's head only when he learns to be modest."
-  ]
- },
- {
   "id": "73e674a3-59ca-5205-a741-30232c170cb9",
   "lang": "sk",
   "live_question": "Tajnú správu sa dalo zmenšiť na fotku takú drobnú, že ju nikto nezbadal. Aká veľká bývala?",
@@ -2877,13 +2623,12 @@
   "id": "761118ec-9796-422c-ade7-8d66807c9a8a",
   "lang": "sk",
   "live_question": "Prvý prequel, kniha Balada o vtákoch a hadoch z roku 2020, sa vracia do čias, keď boli Hladové hry ešte mladé. Koľké v poradí sa v knihe konajú?",
-  "proposed": "Koľké v poradí Hladové hry sa konajú v knihe Balada o vtákoch a hadoch?",
+  "proposed": "Koľké v poradí Hry o život sa konajú v knihe Suzanne Collinsovej Balada o vtákoch a hadoch?",
   "answer": "desiate",
   "live_explanation": "Sú to desiate Hry, vyše šesťdesiat rokov pred Katniss. Hlavnou postavou je osemnásťročný Coriolanus Snow, ktorý má v Hrách po prvý raz robiť mentora.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "false premise in the question contradicted: The book's Slovak title is 'Balada o vtákoch a hadoch'",
-   "false premise in the question contradicted: The Games in the book are called 'Hladové hry' in Slovak"
+   "false premise in the question contradicted: The Slovak title of Suzanne Collins's book is 'Balada o vtákoch a hadoch'"
   ]
  },
  {
@@ -2907,19 +2652,6 @@
   "findings": []
  },
  {
-  "id": "782cdbda-db44-4b3b-bf9b-72498a738da9",
-  "lang": "sk",
-  "live_question": "Najobávanejší vyhadzovač berlínskeho klubu Berghain, Sven Marquardt s tetovaniami po celej tvári, sa už vo východnom Berlíne venoval umeleckému remeslu, ktorým sa preslávil aj mimo klubu. Akému?",
-  "proposed": "Aké umelecké remeslo preslávilo Svena Marquardta, vyhadzovača berlínskeho klubu Berghain, aj mimo klubu?",
-  "answer": "fotografovanie",
-  "live_explanation": "Marquardt je uznávaný fotograf, ktorý fotil pre módne časopisy NDR a dnes vystavuje v galériách. Muž, ktorý v klube zakazuje fotiť, je teda sám fotograf.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim unsupported: Marquardt is Berghain's most feared bouncer",
-   "explanation claim contradicted: Marquardt has tattoos all over his entire face"
-  ]
- },
- {
   "id": "783a3cdd-135d-4b8c-a20a-e915e0812d3e",
   "lang": "sk",
   "live_question": "Boney M. spievali Rivers of Babylon aj Daddy Cool a všetci štyria, ktorých ste videli na pódiu, pochádzali z Karibiku. V ktorej krajine však skupinu zostavil producent?",
@@ -2938,18 +2670,6 @@
   "live_explanation": "Už ako dieťa ju na mýte zarazilo, aký krutý odkaz tým Kréta posielala Aténam. Rovnako Kapitol žrebovaním detí pripomína dištriktom, kto vládne. A Théseus sa vtedy prihlásil dobrovoľne.",
   "why": "wording failed its check",
   "findings": []
- },
- {
-  "id": "862495b4-be4f-475a-b45f-519dde5e0586",
-  "lang": "sk",
-  "live_question": "Počas štedrej večere sa podľa tradície nesmelo vstávať od stola. Kto vstal, toho vraj do roka čakalo nešťastie. Jeden človek však vstávať smel, ba musel. Kto?",
-  "proposed": "Počas štedrej večere sa podľa tradície nesmelo vstávať od stola. Kto jediný smel vstávať?",
-  "answer": "gazdiná",
-  "live_explanation": "Gazdiná obsluhovala všetkých členov rodiny, a tak jediná smela od stola vstať. Ostatní museli sedieť, lebo podľa povery by inak zomreli.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Gazdiná bola bez výnimky jediná, kto smel od stola vstávať (zdroj uvádza len „zvyčajne“)."
-  ]
  },
  {
   "id": "879a46af-49cc-4b73-8628-9bc6330f5bfc",
@@ -2979,12 +2699,12 @@
   "id": "83d1d824-601f-4979-ba18-85d4e55be6b3",
   "lang": "sk",
   "live_question": "V animovanom Super Mario Bros. vo filme spieva zloduch Bowser zamilovanú baladu Peaches. V anglickom origináli ju naspieval herec a rocker zo skupiny Tenacious D. Kto to je?",
-  "proposed": "Kto naspieval v anglickom origináli Bowserovu baladu Peaches z animovaného filmu Super Mario Bros.?",
+  "proposed": "Kto naspieval v anglickom origináli Bowserovu baladu Peaches z animovaného filmu Super Mario Bros. vo filme?",
   "answer": "Jack Black",
   "live_explanation": "Jack Black s Bowserovou baladou dokonca prenikol do americkej hitparády Billboard Hot 100.",
-  "why": "factcheck_fail contradicted",
+  "why": "language_fail",
   "findings": [
-   "false premise in the question contradicted: The animated film's title is \"Super Mario Bros.\""
+   "question: unnatural “z animovaného filmu Super Mario Bros. vo filme”"
   ]
  },
  {
@@ -3008,18 +2728,6 @@
   "live_explanation": "Na zadnej strane je európsky preukaz zdravotného poistenia, s ktorým vás nevyhnutne ošetria v celej Európskej únii, ale aj v Nórsku či vo Švajčiarsku. Pred cestou sa však oplatí skontrolovať jeho platnosť, lebo ju má vyznačenú samostatne.",
   "why": "factcheck_hold",
   "findings": []
- },
- {
-  "id": "8f19e3d6-b630-4482-b240-ca5dc0b8b734",
-  "lang": "sk",
-  "live_question": "V Disneyho filme čarodejnica Uršula vytiahne Ariel hlas do mušle. V pôvodnej Andersenovej rozprávke to morská čarodejnica urobí oveľa krutejšie. Čo malej morskej víle odreže?",
-  "proposed": "Čo odreže morská čarodejnica malej morskej víle v pôvodnej Andersenovej rozprávke?",
-  "answer": "jazyk",
-  "live_explanation": "Čarodejnica jej odreže jazyk, takže víla zostane navždy nemá. Navyše jej každý krok na ľudských nohách bolí, ako keby stúpala po ostrých nožoch.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Because her tongue is cut off, the little mermaid remains mute forever."
-  ]
  },
  {
   "id": "8fda3f06-766c-4d9b-9da4-ae2997b5e56e",
@@ -3106,18 +2814,6 @@
   "findings": []
  },
  {
-  "id": "8c673282-dfa2-4ba0-bb3b-bb072f9d626f",
-  "lang": "sk",
-  "live_question": "Keď Turci obsadili Budín, Uhorsko si muselo nájsť nové hlavné mesto. Ktoré mesto, dnes hlavné mesto iného štátu, ním zostalo vyše 200 rokov?",
-  "proposed": "Ktoré mesto sa stalo hlavným mestom Uhorska, keď Turci obsadili Budín?",
-  "answer": "Bratislava",
-  "live_explanation": "Prešporok bol hlavným mestom Uhorska a v Dóme svätého Martina korunovali uhorských kráľov. Preto má dóm na veži dodnes pozlátenú korunu.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: Bratislava became the capital of Hungary when the Turks occupied Buda"
-  ]
- },
- {
   "id": "8ccf8c82-39ab-4893-817f-dd16051ebba9",
   "lang": "sk",
   "live_question": "Kým CD Projekt stvoril Zaklínača, prekladal do poľštiny cudzie hry. Ktorá slávna hra s poľským dabingom mu priniesla prvý veľký úspech?",
@@ -3194,18 +2890,6 @@
   "live_explanation": "Lýrochvost vie napodobniť aj autoalarm, štekot psa alebo plač bábätka.",
   "why": "wording failed its check",
   "findings": []
- },
- {
-  "id": "97dbb6db-88e0-429e-9945-c7b5a59a027a",
-  "lang": "sk",
-  "live_question": "Klip The Chemical Brothers Star Guitar ukazuje celý čas len krajinu za oknom. Stĺpy, továrne a stromy sa mihajú presne do rytmu hudby. Z čoho sa na tú krajinu pozeráme?",
-  "proposed": "Klip The Chemical Brothers Star Guitar ukazuje celý čas len krajinu za oknom. Z čoho sa na tú krajinu pozeráme?",
-  "answer": "z vlaku",
-  "live_explanation": "Režisér Michel Gondry naplánoval jazdu vlakom tak, aby každý objekt za oknom zodpovedal jednému zvuku v skladbe. Vyzerá to ako náhoda, no je to presný hudobný zápis.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: The whole video was filmed in one continuous take from the window of a moving train"
-  ]
  },
  {
   "id": "9e96e1c0-fc67-4463-bea5-da0ef8c63562",
@@ -3316,22 +3000,9 @@
   "proposed": "Paláce, chodby a vnútrajšky lodí z Duny postavili v štúdiách kúsok od slovenských hraníc. V ktorom meste?",
   "answer": "Budapešť",
   "live_explanation": "Oba filmy nakrúcali v budapeštianskych štúdiách Origo, kam sa Hollywood v posledných rokoch rád vracia. Odtiaľ je to do Bratislavy necelé tri hodiny autom.",
-  "why": "factcheck_fail contradicted",
+  "why": "language_fail",
   "findings": [
-   "explanation claim contradicted: Dune has only two parts ('obe časti Duny').",
-   "explanation claim contradicted: The drive from the Budapest studios to Bratislava takes just under three hours."
-  ]
- },
- {
-  "id": "aa578ae9-0df3-45c4-b22d-94e8bb48b05d",
-  "lang": "sk",
-  "live_question": "Pri filme Drozdajka 2. časť si Kapitol zahralo aj skutočné obrovské sídlisko z 80. rokov, kde dodnes bývajú ľudia. Pri ktorom európskom meste stojí?",
-  "proposed": "Vo filme Drozdajka 2. časť poslúžilo ako Kapitol aj skutočné sídlisko. Pri ktorom európskom meste stojí?",
-  "answer": "Paríž",
-  "live_explanation": "Ide o komplex Abraxas v Noisy-le-Grand na okraji Paríža. Jeho mohutné stĺpy a betónové fasády vyzerajú ako palác diktátora aj bez trikov.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: The film's Slovak title is \"Drozdajka 2. časť\"."
+   "explanation: neighbour “Hlavné natáčanie”"
   ]
  },
  {
@@ -3355,7 +3026,7 @@
   "live_explanation": "Villeneuve chcel stroj, ktorý pôsobí ako ťažký vrtuľník a zároveň ako živá vážka.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "explanation claim contradicted: The ornithopters in the new Dune have four wings."
+   "explanation claim contradicted: The ornithopters look as if they had four wings, like a dragonfly."
   ]
  },
  {
@@ -3453,19 +3124,6 @@
   "findings": []
  },
  {
-  "id": "b6ef1b7d-651f-43c2-a948-25ffbd02d521",
-  "lang": "sk",
-  "live_question": "Starí Slovania vraj slávili zimný slnovrat ako Kračún. U nás z toho slova ostali len zvyšky v nárečiach, no jeden náš sused podľa neho dodnes volá Vianoce. Ktorý?",
-  "proposed": "Starí Slovania vraj slávili zimný slnovrat ako Kračún. Ktorý náš sused podľa tohto slova dodnes volá Vianoce?",
-  "answer": "Maďarsko",
-  "live_explanation": "Staré slovo Kračún sa u nás zachovalo už len v Novohrade a v časti Hontu a Zemplína. Maďari majú Karácsony a podobné slovo používajú aj Ukrajinci, Bulhari či Rumuni.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "options claim contradicted: No other neighbour of Slovakia is also a correct answer.",
-   "explanation claim contradicted: In Slovakia the word Kračún survives only in Novohrad and parts of Hont and Zemplín."
-  ]
- },
- {
   "id": "ba4c6509-cc4a-4723-8f7d-dd1facb8f35e",
   "lang": "sk",
   "live_question": "Všetci poznajú stavanie mája. Ako sa ľudovo volá veselá slávnosť na konci mesiaca, keď mládenci máj zase zložia na zem?",
@@ -3479,14 +3137,13 @@
   "id": "bb73a118-05af-4215-a0dd-03b21c50d8ef",
   "lang": "sk",
   "live_question": "Katnissina mladšia sestra Prim sa celým menom volá Primrose. Rovnako ako Katniss dostala meno po rastline. Po ktorom jarnom kvete?",
-  "proposed": "Katnissina mladšia sestra Prim sa celým menom volá Primrose. Po ktorom jarnom kvete dostala meno?",
+  "proposed": "Katnissina mladšia sestra Prim sa celým menom volá Primrose. Po ktorom kvete dostala meno?",
   "answer": "prvosienka",
   "live_explanation": "Primrose je anglický názov prvosienky, jedného z prvých kvetov na jar. Obe sestry teda nesú mená z prírody, ktorú ich otec tak miloval.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "false premise in the question contradicted: The flower Prim was named after is a spring flower.",
-   "answer claim contradicted: Prim was named after the prvosienka (Primula).",
-   "explanation claim unsupported: The sisters' father loved nature very much.",
+   "answer claim contradicted: The flower Prim was named after is the prvosienka (Primula).",
+   "explanation claim contradicted: Prim therefore got her name from the prvosienka flower.",
    "correct answer is wrong"
   ]
  },
@@ -3518,12 +3175,13 @@
   "id": "be19aebb-ece1-49d7-a6b5-b3d54ecfb36c",
   "lang": "sk",
   "live_question": "Kazachstan je najväčšia krajina sveta bez prístupu k oceánu, a predsa má takmer dvetisíc kilometrov pobrežia. Pri ktorom „mori“ leží, hoci je to v skutočnosti jazero?",
-  "proposed": "Pri ktorom „mori“ leží Kazachstan, hoci je to v skutočnosti jazero?",
+  "proposed": "Pri ktorom „mori“ leží Kazachstan, hoci sa často označuje za najväčšie jazero na svete?",
   "answer": "Kaspické more",
   "live_explanation": "Kaspické more nemá spojenie so svetovým oceánom, preto ho geografi považujú za najväčšie jazero na Zemi. Je väčšie ako celé Nemecko.",
-  "why": "factcheck_fail contradicted",
+  "why": "language_fail",
   "findings": [
-   "answer claim contradicted: The Caspian Sea is the only 'sea' bordering Kazakhstan that is actually a lake, so no other answer is correct."
+   "answer: grammar “Kaspické more”",
+   "question: unnatural “hoci sa často označuje za najväčšie jazero na svete”"
   ]
  },
  {
@@ -3768,18 +3426,6 @@
   "findings": []
  },
  {
-  "id": "de15fdde-e005-4650-bb6a-3f8a7daf389e",
-  "lang": "sk",
-  "live_question": "Katniss s lukom a vrkočom vyšla v roku 2012 aj ako zberateľská bábika od firmy Mattel. Pod ktorou slávnou značkou bábik?",
-  "proposed": "Pod ktorou značkou bábik vyšla v roku 2012 Katniss ako zberateľská bábika od firmy Mattel?",
-  "answer": "Barbie",
-  "live_explanation": "Katniss sa stala Barbie z kolekcie pre zberateľov. Bábika mala luk, toulec aj zlatú brošňu sojky.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: The doll had a gold brooch depicting a jay (sojka)."
-  ]
- },
- {
   "id": "dfe3257a-fe7d-4113-8d6e-c411205d496e",
   "lang": "sk",
   "live_question": "Giulietta Masina, naša Perinbaba, sa vo svete preslávila ako dojemná malá klaunka s veľkými očami. Kritici ju preto prezývali ženským... kým?",
@@ -3834,9 +3480,7 @@
   "live_explanation": "Novoročný Dedo Mráz bol útokom režimu na kresťanské Vianoce, a preto darčeky nosil až na Nový rok. Ľudia si však doma aj tak ďalej nechali Mikuláša a Ježiška.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "answer claim contradicted: The Dedo Mráz promoted in 1950s Czechoslovakia brought gifts on New Year's Day (na Nový rok).",
-   "explanation claim contradicted: Dedo Mráz did not bring gifts until New Year's Day (až na Nový rok).",
-   "explanation claim unsupported: The New Year timing of the gifts was a consequence of the attack on Christian Christmas.",
+   "answer claim contradicted: The Dedo Mráz promoted in 1950s Czechoslovakia brought gifts on New Year's Day.",
    "correct answer is wrong"
   ]
  },
@@ -3849,7 +3493,7 @@
   "live_explanation": "Značka CoverGirl vydala v roku 2013 kolekciu Capitol Collection. Kapitol tak na chvíľu ožil v drogériách, aj keď ho film zosmiešňuje práve pre márnivosť.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "false premise in the question contradicted: The Slovak title of the film The Hunger Games: Catching Fire is 'Hry o život: Vražedná pomsta'."
+   "false premise in the question contradicted: Film The Hunger Games: Catching Fire sa po slovensky volá Hry o život: Vražedná pomsta"
   ]
  },
  {
@@ -3862,18 +3506,6 @@
   "why": "language_fail",
   "findings": [
    "answer: grammar “obočie”"
-  ]
- },
- {
-  "id": "e70c3ef9-34d2-4be7-9e91-cb6f6c23325f",
-  "lang": "sk",
-  "live_question": "Mladí Slováci si často šetria na hypotéku ešte u rodičov. V akom priemernom veku sa podľa Eurostatu od rodičov odsťahujú?",
-  "proposed": "V akom priemernom veku sa mladí Slováci podľa Eurostatu odsťahujú od rodičov?",
-  "answer": "okolo 31 rokov",
-  "live_explanation": "Mladí Slováci odchádzajú z domu v priemere okolo tridsiatky, čo je jeden z najvyšších vekov v Európskej únii. Švédi či Fíni sa osamostatnia už okolo dvadsaťjeden rokov, takmer o desať rokov skôr.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Swedes leave home at approximately 21 years, almost ten years earlier than Slovaks."
   ]
  },
  {
@@ -3898,20 +3530,6 @@
   "why": "factcheck_fail",
   "findings": [
    "explanation claim unsupported: The outline that used the name 'Free Men' was Herbert's earliest outline."
-  ]
- },
- {
-  "id": "ebb5f367-742b-4f51-9b29-d441cd267f37",
-  "lang": "sk",
-  "live_question": "Starí táborníci varujú: keď v noci prší, nedotýkajte sa zvnútra plachty stanu. Čo sa stane na mieste, kde sa jej dotknete?",
-  "proposed": "Čo sa stane, keď sa v noci počas dažďa dotknete zvnútra plachty stanu?",
-  "answer": "Začne presakovať voda",
-  "live_explanation": "Na mokrej látke drží vodu povrchové napätie, ale dotyk ho naruší a voda si po prste nájde cestu dnu. Potom vám na spacák kvapká presne z miesta, kde ste sa dotkli.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: Touching the inside of a tent fly during rain has this effect on tents in general, with no restriction on material.",
-   "answer claim contradicted: When you touch the tent fly from the inside in rain, water starts to leak through (stated without limiting it to untreated cotton or canvas).",
-   "correct answer is wrong"
   ]
  },
  {
@@ -3995,9 +3613,9 @@
   "proposed": "Ako sa volá čarodejnica, ktorú vo Vorlíčkovej Dívke na koštěti hrá speváčka Petra Černocká?",
   "answer": "Saxana",
   "live_explanation": "Saxana je drzá čarodejnica, ktorá po škole nechce vyrastať ďalšie storočia. Vorlíček sa k nej vrátil v rozprávke Saxána a Lexikon kouzel.",
-  "why": "factcheck_fail contradicted",
+  "why": "language_fail",
   "findings": [
-   "explanation claim contradicted: Saxana was frozen in time for 300 years as punishment before finding herself in the modern world"
+   "question: neighbour “Vorlíčkovej Dívke na koštěti”"
   ]
  },
  {
@@ -4019,18 +3637,6 @@
   "live_explanation": "Hagrid bol chrabromilčan. Dumbledore mu po vylúčení dal prácu hájnika, takže na Rokforte vlastne zostal navždy.",
   "why": "factcheck_hold",
   "findings": []
- },
- {
-  "id": "fb83a1b9-d4bd-4616-bf76-f0acb5b12cd7",
-  "lang": "sk",
-  "live_question": "Slávny ibizský klub Space mal otvorenú terasu, kde sa tancovalo pod holým nebom. Ľudia na nej pravidelne jasali a dvíhali ruky k oblohe. Čo im preletúvalo nad hlavami?",
-  "proposed": "Slávny ibizský klub Space mal otvorenú terasu, kde sa tancovalo pod holým nebom. Čo prelietavalo ľuďom na nej nad hlavami?",
-  "answer": "lietadlá",
-  "live_explanation": "Klub stál hneď pri ibizskom letisku, takže nad terasou nízko štartovali lietadlá. Hukot motorov a jasot davu patrili k typickému zvuku leta na Ibize.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: The club stood right next to Ibiza airport."
-  ]
  },
  {
   "id": "fcbf7a10-47e1-4324-bbe7-a9225ad0f036",
@@ -4057,19 +3663,6 @@
   ]
  },
  {
-  "id": "febd54b5-6228-484b-8ca8-2b7692dafe9e",
-  "lang": "sk",
-  "live_question": "Sonicove červené topánky s bielym pásom a prackou nenakreslili len tak naslepo. Grafika Naota Óšimu inšpirovali čižmy, ktoré mal na obale albumu Bad jeden slávny spevák. Ktorý?",
-  "proposed": "Čižmy ktorého speváka z obalu albumu Bad inšpirovali Sonicove červené topánky?",
-  "answer": "Michael Jackson",
-  "live_explanation": "Óšima zobral Jacksonove čižmy z obalu albumu Bad a prifarbil ich na červeno a bielo podľa Santa Clausa.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question unsupported: The boots that inspired Sonic's shoes are the ones on the cover of the album Bad",
-   "explanation claim contradicted: Ohshima took the shoes' red and white colour from Santa Claus, as opposed to the Bad cover"
-  ]
- },
- {
   "id": "ffbe00dd-339c-44d5-888d-cac00646dd31",
   "lang": "sk",
   "live_question": "V Alpách stojí pevnosť Bard, kde nakrúcali film Avengers 2: Vek Ultrona. Ktorá krajina ju má na svojom území?",
@@ -4078,7 +3671,7 @@
   "live_explanation": "Pevnosť Bard v talianskom údolí Aosta neďaleko hraníc so Švajčiarskom a Francúzskom hrala vo filme vymyslenú krajinu Sokovia. Dnes je v nej múzeum Álp, ktoré si môže prezrieť ktokoľvek.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "explanation claim contradicted: The Slovak title of the film is \"Avengers: Vek Ultronu\"."
+   "explanation claim contradicted: The film's Slovak title is given exactly as in the explanation, without the number 2 (official title: Avengers 2: Vek Ultrona)."
   ]
  },
  {
@@ -4110,18 +3703,6 @@
   "live_explanation": "Француз Адольф Адан 1847 року поклав на музику вірш Пласида Каппо «Minuit, chrétiens». Шістьма роками раніше Париж уперше побачив його балет «Жізель», який і досі ставлять у театрах світу.",
   "why": "wording failed its check",
   "findings": []
- },
- {
-  "id": "347dcb1b-a7d1-4e75-8d7a-0caf4c408c18",
-  "lang": "uk",
-  "live_question": "Біля закарпатського села Ділове, над Тисою, стоїть стела. Ще за Австро-Угорщини геодезисти позначили нею важливу точку на мапі. Яку?",
-  "proposed": "Яку точку на мапі позначає стела біля закарпатського села Ділове?",
-  "answer": "Географічний центр Європи",
-  "live_explanation": "За розрахунками австрійських геодезистів, саме тут, у Карпатах над Тисою, лежить центр Європи. Інші країни теж мають свої «центри», але закарпатський знак один із найстаріших.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: The stela asked about is the 1887 marker set up by Austro-Hungarian geographers."
-  ]
  },
  {
   "id": "40801771-78f6-44b9-b2e2-760937aff727",
@@ -4274,18 +3855,6 @@
   "findings": []
  },
  {
-  "id": "635528f5-a1e2-4f46-bdad-89fa0135c766",
-  "lang": "uk",
-  "live_question": "Найзахідніша точка України лежить біля міста, де потягам до Угорщини та Словаччини міняють колісні пари. Що це за місто?",
-  "proposed": "Біля якого міста лежить найзахідніша точка України?",
-  "answer": "Чоп",
-  "live_explanation": "Сама точка лежить біля села Соломоново поруч із Чопом, над Тисою. А колісні пари тут міняють, бо в Україні колія ширша, ніж у західних сусідів.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Найзахідніша точка України розташована за півтора кілометра від села Соломоново."
-  ]
- },
- {
   "id": "6714ad0f-26f6-4aba-bfdf-99158e27317e",
   "lang": "uk",
   "live_question": "Метт Ґрейнінґ узяв імена Гомера, Мардж, Лізи й Меґґі з власної родини. Кого з його рідних звали Гомером?",
@@ -4294,7 +3863,7 @@
   "live_explanation": "Мардж названа на честь його мами Марґарет, а Ліза й Меґґі на честь сестер. Лише Барта Ґрейнінґ вигадав: переставив літери в англійському слові brat, тобто «шибеник».",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "false premise in the question contradicted: Only one of Groening's relatives, his father, was named Homer, so no other answer is also correct."
+   "false premise in the question contradicted: The father is the only relative of Matt Groening named Homer, so no other answer is also correct."
   ]
  },
  {
@@ -4341,13 +3910,12 @@
   "id": "841d775e-6167-47f0-881e-903bef821c47",
   "lang": "uk",
   "live_question": "Дерев'яний дев'ятибанний Троїцький собор на Дніпропетровщині козацький тесляр звів так, що в усій будівлі немає жодного предмета, без якого важко уявити звичайну дерев'яну хату. Якого?",
-  "proposed": "Козацький тесляр звів Троїцький собор на Дніпропетровщині без деталі, звичної для кожної дерев'яної хати. Чого немає в усьому соборі?",
+  "proposed": "Козацький тесляр звів Троїцький собор на Дніпропетровщині без деталі, звичної для кожної дерев'яної хати. Чого він не використав, будуючи собор?",
   "answer": "Цвяха",
   "live_explanation": "Яким Погрібняк скріпив увесь собор дерев'яними врубками й шипами, без жодного цвяха. Собор стоїть досі і належить до найвищих дерев'яних храмів України.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "answer claim contradicted: There are no nails anywhere in the cathedral (present tense, the whole building).",
-   "correct answer is wrong"
+   "false premise in the question contradicted: Nails are a usual component of every wooden house (хата)"
   ]
  },
  {
@@ -4411,18 +3979,6 @@
   "findings": []
  },
  {
-  "id": "98757607-54c7-4c7b-bc94-e6fd32ecd62c",
-  "lang": "uk",
-  "live_question": "Бакоту на Дністрі колись називали столицею цілого краю, а сьогодні туди їдуть по краєвиди і скельний монастир. Самого ж села вже немає. Що з ним сталося?",
-  "proposed": "Що сталося із селом Бакота на Дністрі?",
-  "answer": "Його затопили",
-  "live_explanation": "1981 року, коли будували Новодністровську ГЕС, Бакоту затопило водосховище. Мешканців переселили, а над водою лишився тільки скельний монастир на схилі.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Мешканців Бакоти виселили до сусідніх міст"
-  ]
- },
- {
   "id": "98783c05-ebb1-49d9-9d06-bac37019db44",
   "lang": "uk",
   "live_question": "Театр у Чернівцях спроєктували віденці Фельнер і Гельмер. Вони ж звели ще один театр в Україні, мабуть, найвідоміший у країні. Який саме?",
@@ -4449,9 +4005,9 @@
   "proposed": "На честь кого названо промені, які українець Іван Пулюй отримував ще до їхнього офіційного відкриття?",
   "answer": "Рентгена",
   "live_explanation": "Вільгельм Рентген оголосив про відкриття наприкінці 1895 року і отримав за нього першу в історії Нобелівську премію з фізики. Знімки Пулюя ж тоді вражали світ своєю чіткістю.",
-  "why": "factcheck_fail contradicted",
+  "why": "factcheck_fail",
   "findings": [
-   "false premise in the question contradicted: Puluj was obtaining X-rays before their official discovery by Röntgen"
+   "false premise in the question unsupported: Puluj was already obtaining X-rays before their official discovery by Röntgen."
   ]
  },
  {
@@ -4513,20 +4069,6 @@
   "live_explanation": "Лід розриває клітини листя, тому після розморожування воно стає м'яким, ніби його ошпарили. І нічого не треба виловлювати з каструлі з окропом.",
   "why": "factcheck_hold",
   "findings": []
- },
- {
-  "id": "c6902341-9075-499b-9cf7-5f2ed2765284",
-  "lang": "uk",
-  "live_question": "«Нова пошта» починала не в Києві, а в іншому обласному центрі, де відкрила свої перші відділення. У якому?",
-  "proposed": "У якому місті «Нова пошта» відкрила свої перші відділення?",
-  "answer": "Полтава",
-  "live_explanation": "Компанію заснували в Полтаві, звідки вона розрослася на всю країну. Сьогодні в неї тисячі відділень і поштоматів.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: Перші відділення «Нової пошти» відкрилися в одному місті",
-   "answer claim contradicted: Полтава — єдина правильна відповідь на питання, де відкрилися перші відділення «Нової пошти»",
-   "correct answer is wrong"
-  ]
  },
  {
   "id": "c6a9df05-b274-44e3-a58c-a15da30ea6d5",
@@ -4633,7 +4175,7 @@
   "live_explanation": "Бринзу роблять вівчарі просто на полонині: овечий сир солять і витримують. Звідси її гострий солонуватий смак, якого не дасть коров'яче молоко.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "false premise in the question contradicted: Genuine Hutsul bryndza, without further qualification, is made predominantly from the milk of one particular animal, the sheep",
+   "false premise in the question contradicted: Genuine Hutsul bryndza as a general category is made predominantly from the milk of one particular animal, the sheep",
    "answer claim contradicted: Sheep is the only correct answer; cow is not also a valid answer for genuine Hutsul bryndza",
    "correct answer is wrong"
   ]
@@ -4657,19 +4199,6 @@
   "live_explanation": "У пральних порошках бувають оптичні відбілювачі: вони поглинають невидимий ультрафіолет і віддають видиме синювате світло.",
   "why": "wording failed its check",
   "findings": []
- },
- {
-  "id": "f580a442-4e06-4f23-b81c-54178c8f2e60",
-  "lang": "uk",
-  "live_question": "Під Львівською оперою досі тече те, що колись бачили на поверхні всі львів'яни. Що саме?",
-  "proposed": "Під Львівською оперою тече те, що колись бачили всі львів'яни. Що це?",
-  "answer": "Річка Полтва",
-  "live_explanation": "Полтву сховали в підземний колектор, і над її руслом звели і театр, і проспект Свободи. Річка тече під центром Львова й сьогодні.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: Під будівлею Львівської опери тече річка (Полтва).",
-   "explanation claim contradicted: Театр звели над руслом Полтви."
-  ]
  },
  {
   "id": "f607d864-7db2-4a13-9054-8ec3d343ce4a",
@@ -4702,18 +4231,6 @@
   "findings": []
  },
  {
-  "id": "f77883ae-5dc4-4ced-b252-097cb64b6d84",
-  "lang": "uk",
-  "live_question": "Свої знамениті квіти петриківські майстри здавна малюють саморобним пензликом. Його роблять із шерсті тварини, яка живе майже в кожній хаті. Якої?",
-  "proposed": "Петриківські майстри малюють квіти саморобним пензликом із шерсті тварини, яка живе майже в кожній хаті. Якої?",
-  "answer": "Кота",
-  "live_explanation": "Найкращою для пензля вважають шерсть із котячої спинки чи хвоста. Вона тонка й пружна, тому мазок виходить гострим, як пелюстка.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: Кіт живе майже в кожній хаті"
-  ]
- },
- {
   "id": "fbd0185e-8906-509b-9df7-6361406b94f5",
   "lang": "uk",
   "live_question": "Що в слона під водою замість дихальної трубки?",
@@ -4724,18 +4241,6 @@
   "findings": []
  },
  {
-  "id": "044bf206-2137-5061-b83b-765bb3b74805",
-  "lang": "en",
-  "live_question": "For Live Aid in 1985, David Bowie recorded a UK chart-topping duet cover of 'Dancing in the Street' with which fellow rock legend?",
-  "proposed": "Which rock legend recorded the 1985 duet 'Dancing in the Street' with David Bowie?",
-  "answer": "Mick Jagger",
-  "live_explanation": "The video premiered at Live Aid and the single topped the UK chart while reaching number seven in the US; the two stars were actually close friends for over four decades.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Bowie and Jagger were close friends for over four decades."
-  ]
- },
- {
   "id": "1c868920-3ff3-4b21-bb37-7c77044f59b9",
   "lang": "en",
   "live_question": "A sperm whale hunts squid more than a kilometre below the surface. How long can it hold its breath on a single dive?",
@@ -4744,18 +4249,6 @@
   "live_explanation": "Sperm whales routinely dive for 45 minutes and can stay under for around 90 minutes on a deep hunt. They manage this by storing oxygen in their muscles and blood rather than their lungs, slowing their heart rate, and letting their ribcage collapse under pressure.",
   "why": "factcheck_hold",
   "findings": []
- },
- {
-  "id": "17b070d2-e6a3-51cf-a671-b1e793af4ce2",
-  "lang": "en",
-  "live_question": "Scientists warn that the wreck of the Titanic, resting almost four kilometres deep, may largely disintegrate within a few decades. What is slowly eating away its iron hull?",
-  "proposed": "What is slowly eating away the iron hull of the Titanic wreck?",
-  "answer": "Bacteria",
-  "live_explanation": "Iron-eating microbes — one species is even named Halomonas titanicae after the ship — are devouring the hull and leaving behind icicle-like rust formations called rusticles.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "false premise in the question contradicted: The Titanic's hull was an iron hull"
-  ]
  },
  {
   "id": "3b833c76-724b-4594-a465-1bfcd2b27fc7",
@@ -4818,18 +4311,6 @@
   "findings": []
  },
  {
-  "id": "6cd4a18a-82b1-4bc0-a463-92a40478ddd9",
-  "lang": "en",
-  "live_question": "The puzzle cube invented by architecture professor Ernő Rubik in 1974 came from which country?",
-  "proposed": "The puzzle cube invented by Ernő Rubik came from which country?",
-  "answer": "Hungary",
-  "live_explanation": "Rubik built it in Budapest as a teaching aid for spatial thinking and reportedly took a month to solve his own creation.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Rubik built the cube as a teaching aid for spatial thinking."
-  ]
- },
- {
   "id": "701816cb-9f3a-4dfb-9ef3-f457a258e904",
   "lang": "en",
   "live_question": "The Blair Witch Project earned around 250 million dollars worldwide in 1999. Roughly how much did it cost to shoot?",
@@ -4860,7 +4341,7 @@
   "live_explanation": "Cashew trees are in the same botanical family as poison ivy and mango, and the shell must be roasted or steamed off before the nut can be touched safely.",
   "why": "factcheck_fail contradicted",
   "findings": [
-   "explanation claim contradicted: The cashew shell must be roasted or steamed off before the nut can be touched safely."
+   "explanation claim contradicted: All plants in the family Anacardiaceae contain urushiol."
   ]
  },
  {
@@ -4872,18 +4353,6 @@
   "live_explanation": "Astronomers spotted an unknown yellow line in the Sun's spectrum and named the element after Helios, the Greek sun god, 27 years before it was found on Earth in 1895.",
   "why": "factcheck_hold",
   "findings": []
- },
- {
-  "id": "cb16489b-0ef0-4534-8a12-07c0a7617e5c",
-  "lang": "en",
-  "live_question": "Which planet is hotter at the surface: Mercury, closest to the Sun, or Venus?",
-  "proposed": "Which planet is hotter at the surface: Mercury or Venus?",
-  "answer": "b",
-  "live_explanation": "Venus is the hottest planet, around 460C, because its thick clouds trap the Sun's heat in a runaway greenhouse effect, beating even Mercury.",
-  "why": "factcheck_fail contradicted",
-  "findings": [
-   "explanation claim contradicted: Venus is the hottest planet because its thick clouds trap the Sun's heat in a runaway greenhouse effect."
-  ]
  },
  {
   "id": "cb491406-0b94-4bc9-8d4e-9a4d8a49f1e7",

@@ -17,7 +17,8 @@ Return only JSON: {"items":[{"n":1,"question":"...","explanation":"..."}]}
 """
 async def main():
     e = build_engine(sys.argv[1])
-    ids = [i["id"] for i in json.load(open(run / "parents.json"))["items"] if i.get("apply") == "approved"]
+    par = {i["id"] for i in json.load(open(run / "parents.json"))["items"]}
+    ids = sorted({i["id"] for f in [run / "parents.json", *run.glob("shard-r4*.json")] for i in json.load(open(f))["items"] if i["id"] in par and i.get("apply") == "approved"})
     async with e.connect() as c:
         rows = [dict(r) for r in (await c.execute(text("select t.id tid, t.question_id qid, t.language, t.status, t.question oldq, t.explanation oldx, t.correct_answer, t.possible_answers, q.question enq, q.explanation enx from question_translations t join questions q on q.id=t.question_id where t.question_id=any(:i) and t.status in ('approved','stale')"), {"i": [uuid.UUID(i) for i in ids]})).mappings()]
     done = json.loads(out.read_text()) if out.exists() else {}

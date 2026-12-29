@@ -22,6 +22,7 @@ Práva: [právny prieskum obrázkov a zvukov](../research/image-audio-questions-
 - Test pri písaní: keby zvuk chýbal, bola by otázka horšia alebo nezodpovedateľná? Ak nie, je to textová otázka.
 - Ukážka má najviac 12 sekúnd.
 - Znenie nesmie prezradiť to, čo má byť počuť.
+- Pýtať sa priamo, bez ozdôb a bez nepravdivých tvrdení (founder 2026-12-29, `docs/PRODUCT.md`): „Ktorá mačkovitá šelma vydáva tento zvuk?“, nie „Znie to, akoby niekto pílil drevo“.
 - Syntetický zvuk skutočnej veci musí niekto vypočuť. Siréna striedala dva tóny (435 a 580 Hz) a tým prekryla pokles výšky, o ktorý v otázke išlo.
 
 ## Navrhnuté správanie

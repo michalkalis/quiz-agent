@@ -23,6 +23,11 @@ Otázka je väčšinou jedna priama veta, ktorú hráč pochopí na jedno počut
 4. **500 nových ukrajinských otázok** podľa nového pravidla.
 5. **Hranica dlhej otázky: teraz 30 slov, potom postupne prísnejšie** (cieľ: jedna veta do 18 slov alebo dve vety spolu do 22). Text otázky nad hranicou (slová = medzerami oddelené časti textu otázky, bez možností) vypadne z App Store verzie; skrátené otázky sa vracajú, keď prejdú kontrolami. Merané 2026-12-13 (schválené texty pre dospelých): en 1 852 → 1 314, sk 1 667 → 1 289, cs 1 653 → 1 328, uk 300 → 271; pod 30 otázok padne len uk jedlo (19 z 20).
 
+## Priamo, bez ozdôb a nič nepravdivé (founder 2026-12-29)
+
+- Platí pre všetky nové otázky, znenie je v `docs/PRODUCT.md` (časť Questions). Krátky kontext ostáva len tam, kde bez neho otázka nemá jednu správnu odpoveď alebo sa jej nedá rozumieť.
+- **Čaká na foundera:** (1) otázky, ktoré už sú v hre, sa menia až po schválení návrhu s ukážkami; (2) zadanie pre automatické generovanie a skracovanie (`_PLAIN_STEM_SECTION`, detské zadanie, `question_shorten.md`) sa podľa `docs/PRODUCT.md` mení len po slepom porovnaní a so súhlasom foundera. Dovtedy hotové otázky z automatu podľa pravidla kontroluje ten, kto ich nahráva.
+
 ## Zadržanie dlhých otázok (rozhodnutie 5)
 
 Skript `apps/quiz-pack-api/scripts/hold_overlong_questions.py` (jadro `app/corpus/overlong_hold.py`), bez novej migrácie:
